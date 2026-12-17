@@ -1,0 +1,18 @@
+'RingReadout.square_parity' depends on axioms: [propext, Quot.sound]
+'RingReadout.cube_parity' depends on axioms: [propext, Quot.sound]
+'RingReadout.square_corner' depends on axioms: [propext, Quot.sound]
+'RingReadout.cube_corner' depends on axioms: [propext, Quot.sound]
+'RingReadout.incompatible' does not depend on any axioms
+'RingReadout.no_square' depends on axioms: [propext, Quot.sound]
+'RingReadout.no_cube' depends on axioms: [propext, Quot.sound]
+'RingReadout.intersections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingReadout.common_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingReadout.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingReadout.cover_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingReadout.merge_length' depends on axioms: [propext]
+'RingReadout.count_insert' depends on axioms: [propext, Quot.sound]
+'RingReadout.initial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingReadout.merge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingReadout.component_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingReadout.resource_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingReadout.calibrated_of_cover' does not depend on any axioms
