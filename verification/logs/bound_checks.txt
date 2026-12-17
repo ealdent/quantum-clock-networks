@@ -8,4 +8,4 @@ m   direct M    triangle M   m*(1-triangle M)
  32 0.984482792 0.989634475 0.331696784
  64 0.992216297 0.994804848 0.332489760
 128 0.996101168 0.997399177 0.332905379
-Capped Schmidt conversion, 3 nonuniform qutrit sectors passed
+Capped Schmidt conversion, 3 qutrit sectors, 122 common cells passed
