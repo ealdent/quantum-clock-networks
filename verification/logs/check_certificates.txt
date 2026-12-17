@@ -1,0 +1,4 @@
+Square middle block and rank jump confirmed.
+Triangle filter, success probability 1/4, and all edge weights confirmed.
+Partial transposes and flip paths confirmed for all endpoint patterns.
+Angular weights checked. Mean upper bound 0.5919562814313445
