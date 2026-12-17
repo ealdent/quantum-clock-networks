@@ -1,0 +1,9 @@
+Triangle: all 16 settings x 32 branches x 16 decoded outcomes agree
+Mean cosine per edge 0.6035533906, reversed-sign control zero
+N=3 codewords=16 success=0.4294575215 score=0.6035533906
+N=4 codewords=64 success=0.2320292771 score=0.5517766953
+N=5 codewords=256 success=0.1204654314 score=0.5258883476
+N=6 codewords=1024 success=0.0613611219 score=0.5129441738
+Mode weights verified on every edge for N=3..12
+Triangle path and two-edge transpose steps verified (N=4..9)
+Deficit coefficients kappa=0.1206922826, c0=0.0728442364

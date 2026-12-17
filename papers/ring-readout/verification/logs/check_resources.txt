@@ -1,0 +1,9 @@
+N=4 partitions=15 cover=8 witness size 2/3=7/0 minimum largest block=2 hub links=2
+N=5 partitions=52 cover=16 witness size 2/3=31/5 minimum largest block=3 hub links=3
+N=6 partitions=203 cover=34 witness size 2/3=165/4 minimum largest block=3 hub links=4
+N=7 partitions=877 cover=71 witness size 2/3=785/21 minimum largest block=4 hub links=5
+N=8 partitions=4140 cover=158 witness size 2/3=3954/28 minimum largest block=4 hub links=6
+N=9 partitions=21147 cover=349 witness size 2/3=20713/85 minimum largest block=5 hub links=7
+Detector tests=64 (N=4..6), cut multiplicities N=4..9
+Concurrence floor=0.1464466094, entropy per cut=0.0483768322 bits
+Total entropy lower bound coefficient=0.0120942080 bits per station
