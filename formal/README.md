@@ -1,15 +1,16 @@
 # Scope of the Lean proofs
 
-The two Lean modules formalize finite steps in Sections 1–5. The [historical log](historical-lean-log.txt) is an extract from an earlier run with Lean 4.24.0. All 58 names match the two source files. The reported dependencies are limited to propositional extensionality, classical choice and the quotient construction. This log was not regenerated during repository assembly.
+The two Lean modules formalize finite steps in Sections 1–5. The [historical log](historical-lean-log.txt) is an extract from an earlier run with Lean 4.24.0. All 58 names match the two source files. The reported dependencies are limited to propositional extensionality, classical choice and the quotient construction. A [fresh audit during the AI review](https://github.com/ealdent/quantum-clock-networks/blob/8835d39678aa6f305659e7547bcb3ed81bc3a68c/review/logs/shipped-checks.txt#L25-L32) reproduced all 64 lines before the final pass summary.
+
+The review also [instantiated the tree theorem](https://github.com/ealdent/quantum-clock-networks/blob/8835d39678aa6f305659e7547bcb3ed81bc3a68c/review/NonVacuity.lean) on two stations sharing a balanced link. It found a summed moment of 1/2. This example remains on the review branch, separate from the 58 declarations counted here.
 
 The two-pair inequality in Theorem 5 and the angular estimate in Section 11 are written proofs. Neither is formalized here. The Lean results for the original obstruction start from scalar hypotheses. The derivation from the quantum model requires further work.
 
 ## Reproduce the audit
 
-Install Lean through elan, enter this directory and run the following commands. The toolchain file and Lake configuration specify Lean and Mathlib 4.24.0.
+Install Lean through elan, enter this directory and run the following commands. The toolchain file specifies Lean 4.24.0. The [manifest](lake-manifest.json) pins Mathlib v4.24.0 and its dependencies to the revisions used by the review. Running `lake update` can change these pins.
 
 ```sh
-lake update
 lake exe cache get
 python3 audit.py
 ```
