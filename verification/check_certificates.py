@@ -3,7 +3,7 @@ Checks the written paths, counts and coefficients, without presupposing
 the result. The reductions to these finite checks require the paper proof.
 """
 from collections import Counter
-from itertools import product, permutations
+from itertools import pairwise, product, permutations
 from math import sqrt, pi, cos, isclose
 
 
@@ -113,31 +113,67 @@ def check_paths():
     return three
 
 
+ARCS = frozenset({1, 2, 3})
+O = 'O'  # Common normalized sector of the two constant words.
+
+
+def angle_leg(p, q, calibrated):
+    """Derive the Section 11 angle and check its contrast before averaging."""
+    if q == O:
+        p, q = q, p
+    if p == O:
+        assert q != O and len(q) in (1, 2)
+        # U_m is one flip from 000, V_m is one flip from 111.
+        origin = frozenset() if len(q) == 1 else ARCS
+        changed = origin ^ q
+        name = ('eta' if len(q) == 1 else 'zeta', *changed)
+    else:
+        small, large = sorted((p, q), key=len)
+        assert len(small) == 1 and len(large) == 2
+        changed = small ^ large
+        name = ('xi', *small, *(ARCS - large))
+    assert len(changed) == 1, (p, q, 'expected a single flip')
+    assert changed <= calibrated, (p, q, 'uncalibrated contrast', changed)
+    return name
+
+
 def check_angles(three):
-    # Track every named calibrated angle in both averaged inequalities.
-    central=Counter()
-    outer=Counter()
-    for i,j,k in permutations([1,2,3]):
-        full={i,j,k}
-        one=lambda a: encode(3,[a])
-        two=lambda a: encode(3,full-{a})
-        def permuted(word):
-            bits=next(x for x in assignments(3) if local_digits(x)==word)
-            return encode(3,[l for l,x in zip((i,j,k),bits) if x])
-        assert [(permuted(u),permuted(v)) for u,v in three]==[
-            (one(k),one(j)),(one(j),two(i)),(one(j),two(j)),(one(i),two(j)),(two(j),two(k))]
-        def x(m,n):
-            assert m!=n and full-{m,n} <= {j,k}
-            return ('x',m,n)
-        central.update([('a',k),('a',j),x(j,i),('a',j),('b',j),x(i,j),('b',j),('b',k)])
-        outer.update([x(k,i),x(j,i),x(j,i),('a',j),('b',j),x(i,j),x(i,j),x(i,k)])
-    for cnt,ca,cb in [(central,6,2),(outer,2,6)]:
-        assert len(cnt)==12
-        assert all(n==(cb if key[0]=='x' else ca) for key,n in cnt.items())
-    M=(1+sqrt(2))/4
-    print("Angular weights checked. Mean upper bound",M*cos(pi/16))
+    central, outer = Counter(), Counter()
+    U = {m: frozenset({m}) for m in ARCS}
+    V = {m: ARCS - U[m] for m in ARCS}
+    for i, j, k in permutations(ARCS):
+        # Decode the five actual Section 10 terms under this relabelling.
+        high = {local_digits(bits): frozenset(m for m, bit in zip((i, j, k), bits) if bit)
+                for bits in assignments(3)}
+        ends = [(high[u], high[v]) for u, v in three]
+        assert ends == [(U[k], U[j]), (U[j], V[i]), (U[j], V[j]),
+                        (U[i], V[j]), (V[j], V[k])]
+        for counts, first, fifth in [(central, O, O), (outer, V[i], U[i])]:
+            via = [(first,), (), (O,), (), (fifth,)]
+            for (start, end), middle in zip(ends, via, strict=True):
+                for p, q in pairwise((start, *middle, end)):
+                    counts[angle_leg(p, q, {j, k})] += 1
+
+    for counts, a, b in [(central, 6, 2), (outer, 2, 6)]:
+        expected = {(kind, m): a for kind in ('eta', 'zeta') for m in ARCS}
+        expected.update({('xi', m, n): b for m, n in permutations(ARCS, 2)})
+        assert counts == expected
+    # The positive combination in Section 11 has coefficients sqrt(2), 1
+    # on the central and outer means. Both constraints meet at (r, r).
+    x, y = (3 * sqrt(2) - 1) / 16, (3 - sqrt(2)) / 16
+    assert min(x, y) > 0
+    r = pi / 16
+    for label, coefficient in [(('eta', 1), sqrt(2)), (('xi', 1, 2), 1)]:
+        assert isclose(x * central[label] + y * outer[label], coefficient)
+    assert isclose((x + y) * pi / 2, (1 + sqrt(2)) * r)
+    M = (1 + sqrt(2)) / 4
+    upper = M * cos(r)
+    assert isclose(upper, 0.591956281431, abs_tol=1e-12, rel_tol=0)
+    print("Angular weights checked. Mean upper bound", upper)
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("These checks require assertions. Run Python without -O.")
     square_and_triangle()
     check_angles(check_paths())
