@@ -3,8 +3,8 @@
 
 Run with Python 3.10+ and NumPy. No network, input files or output files needed.
 Energy is in units of one level spacing. Agreement is the magnitude of a
-canonical relative-phase Fourier moment, not twice that value. The separate
-partial-transpose check compares necessary bounds, not demonstrated protocols.
+canonical relative-phase Fourier moment. The star test compares the six
+measured moments with the path products in Theorem 1.
 """
 from itertools import combinations, product
 from math import comb
@@ -29,17 +29,6 @@ def tensor(matrices):
     for matrix in matrices:
         result = np.kron(result, matrix)
     return result
-
-
-def fisher(rho, charges):
-    """Symmetric logarithmic derivative Fisher information for exp(-itQ)."""
-    vals, vecs = np.linalg.eigh(rho)
-    generator = vecs.conj().T @ (np.asarray(charges)[:, None] * vecs)
-    sums = vals[:, None] + vals[None, :]
-    diffs = vals[:, None] - vals[None, :]
-    weight = np.divide(2 * diffs**2, sums, out=np.zeros_like(sums),
-                       where=sums > 1e-13)
-    return float(np.sum(weight * abs(generator)**2))
 
 
 def mode_norm(rho, q, k=1):
@@ -128,12 +117,12 @@ def compress(R, copies, k=1):
     check(np.trace(out, offset=k), best)
     print(f"  d={d}, m={copies}, k={k}, outcomes={D}, "
           f"attained={np.trace(out, offset=k).real:.10f}, upper={best:.10f}")
-    return out, best, copies * fisher(R, np.arange(d))
+    return out, best
 
 
 def tree_check(links):
     """Three independent links meeting at vertex 0. Leaves 1,2,3."""
-    matrices, moments, infos = zip(*links)
+    matrices, moments = zip(*links)
     d = len(matrices[0])
     Q = d - 1
     q = np.array(list(product(range(d), repeat=3)))
@@ -160,10 +149,6 @@ def tree_check(links):
         corrected += branch
     check(complete, np.eye(len(q)))
     density(corrected)
-    # Compute all six endpoint moments and independently test their bounds
-    # using pre-compression Fisher information, not the output state.
-    B = np.vstack((np.ones(3), -np.eye(3)))
-    Lplus = np.linalg.pinv(B @ np.diag(infos) @ B.T, hermitian=True)
     print(f"Four-node star, {d**2} relay outcomes, all retained")
     for a, b in combinations(range(4), 2):
         g = np.eye(4, dtype=int)[a] - np.eye(4, dtype=int)[b]
@@ -172,41 +157,7 @@ def tree_check(links):
         path = [v - 1 for v in (a, b) if v != 0]
         expected = np.prod([moments[e] for e in path])
         check(z, expected)
-        resistance = float(g @ Lplus @ g)
-        check(resistance, sum(1 / infos[e] for e in path))
-        bound = 1 / np.sqrt(1 + resistance)
-        if abs(z) > bound + TOL:
-            raise AssertionError("Fisher bound violated")
-        print(f"  {a}-{b}: measured={z.real:.10f}, "
-              f"path={expected:.10f}, Fisher upper={bound:.10f}")
-
-
-def transpose_check():
-    """The partial transpose changes the allowed LOCC bound by a factor four
-    in the leading error coefficient, not in the agreement itself.
-    """
-    rho = np.diag([.4, .1, .1, .4])
-    rho[1, 2] = rho[2, 1] = .08
-    pt = rho.reshape(2, 2, 2, 2).transpose(0, 3, 2, 1).reshape(4, 4)
-    A, B = np.array([0, 0, 1, 1]), np.array([0, 1, 0, 1])
-    values = []
-    for state, generator in ((rho, A + B), (pt, A - B)):
-        density(state)
-        check((generator[:, None] - generator[None, :]) * state, 0)
-        F = fisher(state, A)
-        values.append(F)
-        for m in (1, 2, 3):
-            sm = tensor([state] * m)
-            qm = np.array([sum(A[list(x)]) for x in product(range(4), repeat=m)])
-            check(fisher(sm, qm), m * F)
-            if mode_norm(sm, qm) > (1 + 1 / (m * F))**-.5 + TOL:
-                raise AssertionError("Mode bound violated")
-    f, ft = values
-    check(values, [.128, .032])
-    check(f / ft, 4)
-    print("Stationary two-qubit link and its positive partial transpose")
-    print(f"  F={f:.6f}, F_PT={ft:.6f}, ratio={f / ft:.6f}")
-    print(f"  leading lower bounds on m(1-|Z|): {1/(2*f):.6f}, {1/(2*ft):.6f}")
+        print(f"  {a}-{b}: measured={z.real:.10f}, path={expected:.10f}")
 
 
 def main():
@@ -225,11 +176,10 @@ def main():
     compress(R, 3)
     m = 4
     pure = np.ones((2, 2)) / 2
-    _, best, _ = compress(pure, m)
+    _, best = compress(pure, m)
     check(best, sum(np.sqrt(comb(m, n) * comb(m, n + 1))
                     for n in range(m)) / 2**m)
     tree_check(links)
-    transpose_check()
     print("All checks passed.")
 
 

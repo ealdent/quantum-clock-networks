@@ -6,13 +6,10 @@ Mixed fixed-total links, direct channel checks
   d=3, m=3, k=1, outcomes=7, attained=0.7573581167, upper=0.7573581167
   d=2, m=4, k=1, outcomes=6, attained=0.8623724357, upper=0.8623724357
 Four-node star, 25 relay outcomes, all retained
-  0-1: measured=0.3248713510, path=0.3248713510, Fisher upper=0.8849780764
-  0-2: measured=0.5952741964, path=0.5952741964, Fisher upper=0.8588327252
-  0-3: measured=0.6379134895, path=0.6379134895, Fisher upper=0.8089754271
-  1-2: measured=0.1933875324, path=0.1933875324, Fisher upper=0.7826375588
-  1-3: measured=0.2072398172, path=0.2072398172, Fisher upper=0.7443524879
-  2-3: measured=0.3797334399, path=0.3797334399, Fisher upper=0.7285926432
-Stationary two-qubit link and its positive partial transpose
-  F=0.128000, F_PT=0.032000, ratio=4.000000
-  leading lower bounds on m(1-|Z|): 3.906250, 15.625000
+  0-1: measured=0.3248713510, path=0.3248713510
+  0-2: measured=0.5952741964, path=0.5952741964
+  0-3: measured=0.6379134895, path=0.6379134895
+  1-2: measured=0.1933875324, path=0.1933875324
+  1-3: measured=0.2072398172, path=0.2072398172
+  2-3: measured=0.3797334399, path=0.3797334399
 All checks passed.

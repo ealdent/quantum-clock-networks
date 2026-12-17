@@ -1,6 +1,6 @@
 # A two-pair obstruction to optimal phase estimation in quantum networks
 
-**Working draft for verification** by [Jason Adams](https://github.com/ealdent). The mathematical arguments and code were developed with substantial assistance from OpenAI's ChatGPT. See [authorship and AI contributions](AUTHORSHIP.md). Independent review is pending.
+**Working draft for verification** by [Jason Adams](https://github.com/ealdent). The mathematical arguments and code were developed with substantial assistance from OpenAI's ChatGPT. See [authorship and AI contributions](AUTHORSHIP.md). Human review is pending.
 
 [Read the proof (PDF)](paper/cycle-obstruction.pdf) · [LaTeX source](paper/cycle-obstruction.tex) · [Scope of the Lean proofs](formal/README.md)
 
@@ -22,6 +22,8 @@ where $p$ is the smallest positive probability of a sector on the face defined i
 
 On the balanced two-level triangle, the proposed upper bound on the mean of three separately calibrated scores is approximately **0.591956**. The ceiling for a single chosen pair is approximately **0.603553**. The exact three-pair optimum remains open in this draft.
 
+A [separate AI review](https://github.com/ealdent/quantum-clock-networks/blob/8835d39678aa6f305659e7547bcb3ed81bc3a68c/review/REVIEW.md) reports a numerical estimate of **0.589319** for an upper bound on the mean. It comes from a floating-point optimization over measurements positive under every partial transpose. A rigorous improvement to the analytic bound would require additional work. The review's wrong-edit tests target the [original sources](https://github.com/ealdent/quantum-clock-networks/tree/c8f572b0644eb855971156a6409e100b4a65a2cd), so run those tests on the review branch.
+
 | Manuscript sections | Contents |
 | --- | --- |
 | 1–2 | Model, joint bound and simultaneous tree protocol |
@@ -33,13 +35,15 @@ On the balanced two-level triangle, the proposed upper bound on the mean of thre
 
 ## Reproduce the checks
 
-Run commands from the repository root with Python 3.10 or later and assertions enabled. The first check uses only the standard library.
+Before rebuilding, verify the distributed files from the repository root. Use `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS. Generated PDFs can vary with the build time and TeX version.
+
+Run the checks with Python 3.10 or later and assertions enabled. The first check uses only the standard library.
 
 ```sh
 python3 verification/check_certificates.py
 ```
 
-This enumerates the square and triangle examples, tests the partial-transpose paths for the three endpoint arrangements and checks the angular multiplicities. The reduction to those paths is a mathematical step in the manuscript.
+This enumerates the square and triangle examples and tests the partial-transpose paths for all three endpoint arrangements. For Section 11 it derives each leg from the Section 10 endpoints, checks that the leg flips exactly one calibrated arc, then verifies the multiplicities and the weighted combination of the two inequalities. The reduction to these paths is a mathematical step in the manuscript.
 
 For the numerical tests, use a virtual environment.
 
@@ -51,27 +55,27 @@ python verification/network_checks.py
 python verification/bound_checks.py
 ```
 
-The network tests include a four-station tree, mixed links and a separate partial-transpose example. The bound tests cover the Section 5 estimate, phase relays and finite concentration examples. Section 11 gives a tighter triangle estimate, checked separately by `check_certificates.py`. [Example output](verification/logs/) was generated with Python 3.12.16 and NumPy 2.3.5.
+- `network_checks.py` checks mixed-link compression and compares the measured moments for all six pairs of a four-station tree with the path products of Theorem 1.
+- `bound_checks.py` checks the Section 5 coefficient rounding, substitutes the bound back into the equation for the limiting error and tests the relay scores. For Section 7 it uses one partition of 122 cells for three sectors. It checks completeness on their direct sum, the probability of each outcome and preservation of coherent sector amplitudes. This tests the concentration step on a finite example. The full routing protocol and asymptotic estimate still rely on the written proof.
+
+[Example output](verification/logs/) was generated with Python 3.12.16 and NumPy 2.3.5.
 
 ## Lean and manuscript builds
 
-With elan installed, use the pinned Lean and Mathlib versions in [formal/](formal/).
+With elan installed, start in the repository root. The [Lake manifest](formal/lake-manifest.json) pins the dependency revisions used in the review. Reserve `lake update` for intentionally refreshing those pins.
 
 ```sh
 cd formal
-lake update
 lake exe cache get
 python3 audit.py
 ```
 
-The 58 declarations in the two Lean modules cover parts of the original arguments. The [historical audit extract](formal/historical-lean-log.txt) comes from an earlier run. The quantum reduction, Theorem 5 and the Section 11 bound still require independent verification. See [the formalization notes](formal/README.md) for the assumptions and missing steps.
+The 58 declarations in the two Lean modules cover parts of the original arguments. [The review run](https://github.com/ealdent/quantum-clock-networks/blob/8835d39678aa6f305659e7547bcb3ed81bc3a68c/review/logs/shipped-checks.txt#L25-L32) reproduced the [historical audit extract](formal/historical-lean-log.txt) line for line before printing the final pass summary. The quantum reduction, Theorem 5 and the Section 11 bound have no Lean proof here. See [the formalization notes](formal/README.md) for the assumptions and missing steps.
 
-To build the PDF with a standard TeX Live installation, start in the repository root.
+To build the PDF from the repository root, use pdfLaTeX with the packages listed at the top of the [source](paper/cycle-obstruction.tex). Minimal TeX Live installations may need `tlmgr install fancyhdr microtype` first.
 
 ```sh
 cd paper
 pdflatex -no-shell-escape -halt-on-error cycle-obstruction.tex
 pdflatex -no-shell-escape -halt-on-error cycle-obstruction.tex
 ```
-
-To verify the files as distributed, run `shasum -a 256 -c SHA256SUMS` at the repository root before rebuilding. Generated PDFs can vary with the build time and TeX version.
