@@ -112,7 +112,7 @@ Each case makes one wrong edit to a temporary copy of a script or Lean file and 
 
 There are no blocking issues. The notes below are optional, none affects correctness, and they are ordered by how much they matter.
 
-Suggested fixes, each one tested, are in [issue 1](https://github.com/ealdent/quantum-clock-networks/issues/1). It numbers the fixable findings 1 to 6: its item 1 is finding 2a here, item 2 is 2b with 2d, item 3 is 2c, item 4 is finding 3, item 5 is finding 5 and item 6 is finding 6.
+Suggested fixes are in [issue 1](https://github.com/ealdent/quantum-clock-networks/issues/1), with tested code for its items 1 to 3. It numbers the fixable findings 1 to 6: its item 1 is finding 2a here, item 2 is 2b with 2d, item 3 is 2c, item 4 is finding 3, item 5 is finding 5 and item 6 is finding 6.
 
 **1. The headline results rest on the written proof alone.**
 Lean covers finite algebra for Sections 1 to 5, starting from scalar hypotheses. `check_certificates.py` covers the combinatorial skeleton of Section 10 (which words, which swaps, how many flips), not the reduction that leads to it. The repository says both things plainly.
