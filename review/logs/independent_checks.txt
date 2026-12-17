@@ -1,0 +1,53 @@
+python 3.12.16, numpy 2.3.5, cvxpy 1.9.4
+
+A1. Section 5 relay on the balanced triangle, simulated from its Kraus operators
+   completeness on all 64 basis inputs: ok
+   one calibration per pair : [0.55901699 0.55901699 0.55901699]   paper: sqrt(5)/4 = 0.5590169944
+   jointly consistent, mean : 0.5580127   paper: 0.5580127019   (grid search over corrections)
+   ceiling M = 0.6035533906
+A2. The same relay written as the matrix H of Section 9 (checks the SDP conventions)
+   smallest eigenvalue per partial transpose: none: -8.44e-16, (0,): -9.30e-16, (1,): -7.30e-16, (2,): -1.15e-15
+   scores read off H: 0.5590169944, 0.5590169944   expected sqrt(5)/4 each
+A3. Theorem 3 on the balanced triangle: explicit one-way LOCC protocol for the pair (0,1)
+   16 product Kraus operators, complete on all 64 inputs: ok
+   Z = 0.6035533906+0.0e+00i with no per-branch calibration   M = 0.6035533906
+
+B1. Sanity of the SDP on the balanced triangle
+   two pairs, positivity only (no partial transposes): 1.20710678   expected 2M = 1.20710678
+   one pair, all partial transposes: 0.60355339 (certified <= 0.60355345)   expected M = 0.60355339
+   two pairs with PPT: 1.17863837 with the symmetry reduction (354 vars), 1.17863837 without it (1940 vars)
+
+B2. Theorem 5: best two-pair score for PPT measurements against p/(64 D^2)
+   triangle, balanced, D=1            shared vertex  M_g+M_h=1.2071068  max S_g+S_h: 1.1786384 (certified <= 1.1786384)
+                                                     deficit >= 0.028468   paper bound p/(64 D^2) = 0.001953   ratio   14.6   consistent   [354 vars, 20 blocks, min eig -4.2e-12]
+   triangle, unbalanced #1, D=1       shared vertex  M_g+M_h=1.0883082  max S_g+S_h: 1.0691680 (certified <= 1.0691680)
+                                                     deficit >= 0.019140   paper bound p/(64 D^2) = 0.000383   ratio   49.9   consistent   [354 vars, 20 blocks, min eig +1.7e-11]
+   triangle, unbalanced #2, D=1       shared vertex  M_g+M_h=1.1466486  max S_g+S_h: 1.1192031 (certified <= 1.1192031)
+                                                     deficit >= 0.027445   paper bound p/(64 D^2) = 0.000473   ratio   58.1   consistent   [354 vars, 20 blocks, min eig +1.5e-11]
+   triangle, unbalanced #3, D=1       shared vertex  M_g+M_h=1.1533977  max S_g+S_h: 1.1294352 (certified <= 1.1294352)
+                                                     deficit >= 0.023963   paper bound p/(64 D^2) = 0.000672   ratio   35.7   consistent   [354 vars, 20 blocks, min eig +3.5e-12]
+   square, balanced, D=1              shared vertex  M_g+M_h=1.1035534  max S_g+S_h: 1.0893192 (certified <= 1.0893194)  [solver status: optimal_inaccurate]
+                                                     deficit >= 0.014234   paper bound p/(64 D^2) = 0.000977   ratio   14.6   consistent   [2124 vars, 136 blocks, min eig +4.6e-10]
+   square, balanced, D=1              shared vertex  M_g+M_h=0.9785534  max S_g+S_h: 0.9643192 (certified <= 0.9643196)  [solver status: optimal_inaccurate]
+                                                     deficit >= 0.014234   paper bound p/(64 D^2) = 0.000977   ratio   14.6   consistent   [2124 vars, 136 blocks, min eig +1.4e-09]
+   square, balanced, D=1              alternating    M_g+M_h=0.8535534  max S_g+S_h: 0.8255139 (certified <= 0.8255139)
+                                                     deficit >= 0.028040   paper bound p/(64 D^2) = 0.000977   ratio   28.7   consistent   [1802 vars, 168 blocks, min eig +8.3e-12]
+   square, balanced, D=1              nonalternating M_g+M_h=1.1035534  max S_g+S_h: 1.0664603 (certified <= 1.0664603)
+                                                     deficit >= 0.037093   paper bound p/(64 D^2) = 0.000977   ratio   38.0   consistent   [1802 vars, 168 blocks, min eig -1.0e-08]
+   square, unbalanced, D=1            alternating    M_g+M_h=0.8208647  max S_g+S_h: 0.7928694 (certified <= 0.7928694)
+                                                     deficit >= 0.027995   paper bound p/(64 D^2) = 0.000366   ratio   76.4   consistent   [1802 vars, 168 blocks, min eig -7.2e-12]
+   square, unbalanced, D=1            nonalternating M_g+M_h=1.0826497  max S_g+S_h: 1.0467553 (certified <= 1.0467554)  [solver status: optimal_inaccurate]
+                                                     deficit >= 0.035894   paper bound p/(64 D^2) = 0.000366   ratio   98.0   consistent   [1802 vars, 168 blocks, min eig +6.4e-11]
+   (next case uses the first-order solver SCS; its primal point is approximate, the bound is still certified)
+   triangle, balanced, D=2            shared vertex  M_g+M_h=1.5840193  max S_g+S_h: 1.5761307 (certified <= 1.5761327)
+                                                     deficit >= 0.007887   paper bound p/(64 D^2) = 0.000145   ratio   54.5   consistent   [33465 vars, 44 blocks, min eig -1.7e-07]
+
+B3. Section 11: mean of three separately calibrated scores on the balanced triangle
+   linking = weak   (  12 equalities): max mean score 0.58931919  (certified <= 0.58931919)   [1062 vars, min eig +1.1e-10, eq residual 1.1e-16]
+   linking = strong ( 306 equalities): max mean score 0.58931918  (certified <= 0.58931923)   [1062 vars, min eig +8.6e-10, eq residual 2.6e-15]
+   paper: M cos(pi/16) = 0.59195628      relay (achievable) = 0.55901699      ceiling M = 0.60355339
+   half the two-pair optimum of B2 = 0.58931919: the mean of three scores is the mean over the three choices of two pairs, so it cannot exceed this
+   at the weak optimum: mean central angle a = 0.217084, mean outer angle b = 0.218355
+   6a+2b = 1.739211, 2a+6b = 1.744297, both should be >= pi/2 = 1.570796
+
+All independent checks passed.

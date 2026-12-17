@@ -1,0 +1,94 @@
+Reproduction of the repository's own checks. Generated 2026-12-17.
+
+== 1. Checksums: sha256sum -c SHA256SUMS ==
+.gitignore: OK
+AUTHORSHIP.md: OK
+README.md: OK
+formal/Cycle.lean: OK
+formal/README.md: OK
+formal/Tree.lean: OK
+formal/audit.py: OK
+formal/historical-lean-log.txt: OK
+formal/lakefile.toml: OK
+formal/lean-toolchain: OK
+paper/cycle-obstruction.pdf: OK
+paper/cycle-obstruction.tex: OK
+verification/bound_checks.py: OK
+verification/check_certificates.py: OK
+verification/logs/bound_checks.txt: OK
+verification/logs/check_certificates.txt: OK
+verification/logs/network_checks.txt: OK
+verification/network_checks.py: OK
+verification/requirements.txt: OK
+exit code 0
+
+== 2. Lean ==
+lean --version: 4.24.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release
+toolchain file: leanprover/lean4:v4.24.0
+resolved packages: mathlib@f897ebcf72, plausible@dfd06ebfe8, LeanSearchClient@99657ad92e, importGraph@d768126816, proofwidgets@556caed0ea, aesop@725ac8cd67, Qq@dea6a3361f, batteries@8da40b72fe, Cli@91c18fa628
+Tree.lean: 49 theorem/lemma declarations, 0 occurrences of sorry/admit/axiom/native_decide/implemented_by/unsafe
+Cycle.lean: 9 theorem/lemma declarations, 0 occurrences of sorry/admit/axiom/native_decide/implemented_by/unsafe
+audit result: PASS: 58 named theorems and lemmas, 2 modules. No extra axioms reported.
+the 64 lines of audit output before that result are identical to formal/historical-lean-log.txt and are not repeated here
+
+== 3. Python scripts against the committed logs ==
+python 3.10.22, numpy 1.26.4
+   check_certificates.py: exit code 0, output identical to verification/logs/check_certificates.txt
+   network_checks.py: exit code 0, output identical to verification/logs/network_checks.txt
+   bound_checks.py: exit code 0, output identical to verification/logs/bound_checks.txt
+python 3.12.16, numpy 2.3.5
+   check_certificates.py: exit code 0, output identical to verification/logs/check_certificates.txt
+   network_checks.py: exit code 0, output identical to verification/logs/network_checks.txt
+   bound_checks.py: exit code 0, output identical to verification/logs/bound_checks.txt
+python 3.14.10, numpy 2.5.5
+   check_certificates.py: exit code 0, output identical to verification/logs/check_certificates.txt
+   network_checks.py: exit code 0, output identical to verification/logs/network_checks.txt
+   bound_checks.py: exit code 0, output identical to verification/logs/bound_checks.txt
+with warnings turned into errors (python -W error): the same nine runs again exit with code 0, identical output, nothing on stderr
+
+== 4. Paper: pdflatex -no-shell-escape -halt-on-error, run twice on a copy ==
+pass 1 exit code 0
+pass 2 exit code 0
+pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)
+overfull boxes: 0, undefined references: 0, LaTeX warnings: 0
+pages: shipped 15, rebuilt 15
+extracted text (pdftotext): 7035 tokens shipped, 7052 tokens rebuilt
+runs of tokens that differ: 64, 34 distinct. All of them, with counts:
+   14 x  shipped: P                          rebuilt: ∑︁
+    6 x  shipped: X                          rebuilt: ∑︂
+    5 x  shipped: Xq                         rebuilt: ∑︂ √︂
+    4 x  shipped: p                          rebuilt: √︁
+    3 x  shipped: q                          rebuilt: √︂
+    3 x  shipped: 7→                         rebuilt: ↦→
+    2 x  shipped: X X                        rebuilt: ∑︂ ∑︂
+    1 x  shipped: Y                          rebuilt: ∏︂
+    1 x  shipped: i                          rebuilt: ]︂
+    1 x  shipped: h                          rebuilt: [︂
+    1 x  shipped: X X X                      rebuilt: ∑︂ ∑︂ ∑︂
+    1 x  shipped: Q Q                        rebuilt: ∏︁ ∏︁
+    1 x  shipped: storagepfor                rebuilt: storage√︁for
+    1 x  shipped: P p                        rebuilt: ∑︁ √︁
+    1 x  shipped: Q p                        rebuilt: ∏︁ √︁
+    1 x  shipped: (nothing)                  rebuilt: ⃓ ⃓ ⃓ ⃓
+    1 x  shipped: E[eig·θ                    rebuilt: ⃓E[eig·θ
+    1 x  shipped: s] .                       rebuilt: s]⃓.
+    1 x  shipped: X Z                        rebuilt: ⃓ ⃓ ∑︂ ⃓∫︂ ⃓ ⃓
+    1 x  shipped: ⟨ψ|Uα†                     rebuilt: ⟨ψ|U †
+    1 x  shipped: dµ(α)                      rebuilt: dµ(α)⃓
+    1 x  shipped: (nothing)                  rebuilt: α ⃓ ⃓
+    1 x  shipped: N                          rebuilt: ⨂︁
+    1 x  shipped: O                          rebuilt: ⨂︂
+    1 x  shipped: Xp                         rebuilt: ∑︂ √︁
+    1 x  shipped: \uf8eb \uf8f6              rebuilt: ⎛ ⎞
+    1 x  shipped: \uf8ec \uf8f7 \uf8ec       rebuilt: ⎜ ⎟ ⎜
+    1 x  shipped: \uf8ed1                    rebuilt: ⎝1
+    1 x  shipped: 1\uf8f7 \uf8f8,            rebuilt: 1⎟ ⎠,
+    1 x  shipped: \uf8eb\u221a \uf8f6        rebuilt: ⎛√ ⎞
+    1 x  shipped: q \uf8f7 \uf8ec \uf8ec     rebuilt: √︂ ⎟ ⎜ ⎜
+    1 x  shipped: \uf8ed                     rebuilt: ⎝
+    1 x  shipped: 1\uf8f7 \uf8f8.            rebuilt: 1⎟ ⎠.
+    1 x  shipped: X \x01                     rebuilt: ∑︂(︁ )︁
+Every run is a large operator, root, bracket or arrow. The shipped file (pdfTeX 1.40.26) exposes those glyphs
+as letters such as P, X, Q, p, q or as private-use codes; the rebuilt file maps them to Unicode. One subscript
+is extracted at a different position. No sentence, number or formula differs.
+The header date is fixed in the source; \today is not used.

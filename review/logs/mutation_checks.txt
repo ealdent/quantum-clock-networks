@@ -1,0 +1,27 @@
+Python checks under one wrong edit each
+  rejected                   check_certificates.py  three-arc path: wrong inserted word
+  rejected                   check_certificates.py  three-arc path: wrong flip count
+  rejected                   check_certificates.py  alternating path: wrong inserted word
+  rejected                   check_certificates.py  nonalternating case: wrong tested arcs
+  rejected                   check_certificates.py  triangle filter: wrong amplitude
+  rejected                   check_certificates.py  square: wrong column order of the middle block
+  rejected                   bound_checks.py        relay: wrong outcome weight
+  rejected                   bound_checks.py        relay: wrong consistent score
+  rejected                   bound_checks.py        concentration: sampler not normalised
+  rejected                   network_checks.py      tree relay: wrong Fourier angles
+  rejected                   network_checks.py      tree relay: wrong sign of the leaf correction
+  survives, as noted         check_certificates.py  EXPECTED TO SURVIVE: Section 11 leg relabelled; only totals over all six orderings are counted
+  survives, as noted         bound_checks.py        EXPECTED TO SURVIVE: the Section 5 bound is printed, never checked
+  survives, as noted         bound_checks.py        EXPECTED TO SURVIVE: this assertion restates the line above it
+Lean files under one wrong edit each (unedited, both files pass formal/audit.py)
+  rejected                   Cycle.lean             cycle_obstruction: proof replaced by sorry   [warning: declaration uses 'sorry']
+  rejected                   Cycle.lean             cycle_obstruction: orthogonality of the constant corners weakened   [error: Application type mismatch: The argument]
+  rejected                   Cycle.lean             cycle_obstruction: probe norm bound loosened from 1 to 2   [error: linarith failed to find a contradiction]
+  rejected                   Cycle.lean             branch_bound: constant 1/4 replaced by 1/8   [error: Application type mismatch: The argument]
+  rejected                   Cycle.lean             tangent: wrong slope of the supporting line   [error: Tactic `rewrite` failed: Did not find an occurrence of the patt]
+  rejected                   Tree.lean              tree_synchronization: nonnegativity of the link entries dropped   [error: Application type mismatch: The argument]
+  rejected                   Tree.lean              Response.contraction: two-by-two minor bound loosened   [error: linarith failed to find a contradiction]
+Lean: the tree theorem applied to one concrete network (review/NonVacuity.lean)
+  compiles                   Tree.lean              two stations, one balanced two-level link: summed branch moments = 1/2
+
+All intended failures were detected.
