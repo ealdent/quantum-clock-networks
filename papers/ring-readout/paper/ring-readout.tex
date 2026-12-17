@@ -1,0 +1,285 @@
+\newcommand{\running}{QUANTUM NETWORKS\quad /\quad RING READOUT}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.92in,right=0.92in,top=0.96in,bottom=0.93in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{lmodern,amssymb,amsmath,booktabs,xcolor,graphicx,fancyhdr,microtype}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162F42}
+\definecolor{sea}{HTML}{096A65}
+\definecolor{earth}{HTML}{A54828}
+\definecolor{muted}{HTML}{496074}
+\definecolor{fog}{HTML}{EFF6F5}
+\hypersetup{urlcolor=sea,linkcolor=sea,pdfauthor={Jason Adams}}
+\setlength\parindent{0pt}\setlength\parskip{6pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\setlength\abovedisplayshortskip{4pt}\setlength\belowdisplayshortskip{4pt}
+\setlength\jot{4pt}
+\renewcommand{\arraystretch}{1.17}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}\running}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}17 DECEMBER 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}QUANTUM CLOCK NETWORKS II\qquad $\cdot$\qquad Working draft}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand\headrulewidth{0.35pt}
+\newcommand{\head}[2]{\clearpage\pdfbookmark[0]{#2}{p#1}{\sffamily\color{earth}\small\bfseries #1}\par\vspace{1pt}{\sffamily\color{ink}\bfseries\fontsize{21}{24}\selectfont #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\sffamily\large\color{sea}\bfseries #1}\par\nopagebreak}
+\newcommand{\take}[1]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\capn}[1]{{\small\color{muted}#1\par}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\id}{\mathbb I}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\R}{\mathbb R}
+\newcommand{\refp}[1]{{\color{sea}\small[#1]}}
+\newcommand{\fig}[1]{\par\centerline{\includegraphics[width=.93\linewidth]{#1.pdf}}}
+\newcommand{\source}[3]{\par\hangindent=1.85em\hangafter=1\makebox[1.85em][l]{\bfseries\color{sea}#1}\href{#2}{#3}}
+\newcommand{\op}{\operatorname}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sign}{\operatorname{sgn}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\heading}[1]{{\sffamily\fontsize{28}{31}\selectfont\bfseries #1\par}\vspace{3pt}}
+\newcommand{\result}[1]{\textcolor{earth}{\bfseries #1.}\ }
+\setlength\parskip{5pt}
+\setlength\emergencystretch{1.5em}
+
+\hypersetup{pdftitle={The entanglement cost of phase readout on a ring}}
+\newcommand{\ar}[2]{\href{https://arxiv.org/pdf/#1}{#2}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\ii}{\mathrm{i}}
+\begin{document}\color{ink}\raggedbottom
+\newcommand{\firstpaper}{\href{https://github.com/ealdent/quantum-clock-networks/blob/1a0daf5dd077a209f3ccfd3b008e9645f20d2b42/paper/cycle-obstruction.pdf}{Paper I}}
+\newcommand{\ketbra}[1]{\ket{#1}\bra{#1}}
+\pdfbookmark[0]{Overview}{front}
+\heading{The entanglement cost of phase\\readout on a ring}
+{\sffamily\large Jason Adams\quad\textcolor{sea}{\href{https://github.com/ealdent}{@ealdent}}\par}
+\capn{Quantum Clock Networks, Paper II. Public working draft for verification.}
+\sub{Abstract}
+Each edge of a ring supplies a balanced entangled pair. Every station imprints its own unknown phase on both of its qubits. How many additional Bell pairs must the stations share to estimate all neighboring phase differences as accurately as a receiver holding all the probes? With a uniform prior and mean cosine score, the cost grows linearly in the number of stations. The improvement at stake shrinks exponentially.
+
+For a fixed partition of stations with free joint operations inside each block, we give an exact criterion. Some block must contain an endpoint of every sensing edge. This separates the size of a joint measurement from the number of Bell pairs needed to implement it. We also give a quantitative bound for imperfect readout and a lower bound on the total entanglement entropy of independent pure auxiliary links.
+
+\sub{Main results}
+For $N\ge3$ let $R_N$ be the minimum number of extra ideal Bell pairs required to attain the unrestricted optimum $M_N$ on every edge in one run. Our bounds are
+\[
+ \boxed{\quad M_N=\tfrac12+(\sqrt2-1)2^{1-N},\qquad
+ \lceil N/2\rceil-1\le R_N\le N-2.\quad}
+\]
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Stations & Extra pairs for exact attainment & $M_N-1/2$\\
+\midrule
+3 & 1 & $0.10355339$\\
+4 & 1--2 & $0.05177670$\\
+6 & 2--4 & $0.01294417$\\
+10 & 4--8 & $0.00080901$\\
+20 & 9--18 & $0.00000079$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\take{\textbf{Interpretation.} A local protocol already reaches $1/2$. Recovering 95\% of the remaining gain requires a linear number of extra pairs. For any fixed absolute tolerance, sufficiently large rings need no extra pairs. The exact general cost beyond the triangle remains open here.}
+\capn{Jason Adams posed the research questions and directed the investigation. OpenAI's ChatGPT contributed mathematical arguments, literature searches, writing and verification code. Independent human review is pending. No priority claim is made.}
+
+\head{01}{The experiment and the joint receiver}
+\sub{One copy, with every trial scored}
+Use stations $j=1,\ldots,N$ with indices modulo $N$. On the oriented edge $j\to j+1$ put $(\ket{01}+\ket{10})/\sqrt2$. At site $j$ let $n_j$ count the excitations of the two local qubits. Draw $\alpha_j$ independently and uniformly on the circle and apply $U_\alpha=\exp(-\ii\sum_j\alpha_j n_j)$. The receive operation starts after this encoding. For outcome $s$ report an angle $\widehat\phi_j(s)$ for every edge. Write
+\[
+ g_j=e_j-e_{j+1},\qquad \phi_j=g_j\cdot\alpha,\qquad
+ S_j=\E\cos(\widehat\phi_j(s)-\phi_j),\qquad
+ \overline S=N^{-1}\sum_jS_j .
+\]
+Reports need not sum to zero. Every outcome counts, including failed attempts. We allow destructive local operations in agreed bases and unlimited classical communication (LOCC). Auxiliary Bell pairs on arbitrary station pairs are preassigned independently of the signals and isolated from the encoding. We count these extra pairs only. There are no other shared quantum resources or quantum transmissions unless explicitly stated.
+
+\sub{One degenerate sector}
+Let $z_j$ be the bit at the initial endpoint of edge $j$. A physical word $\ket z$ has occupations $(z_j,1-z_j)$ on that edge. Its vector of local totals is $x_j=1+z_j-z_{j-1}$. At zero phases each word has amplitude $2^{-N/2}$. Two words with identical totals differ by a constant vector, so only $\mathbf0$ and $\mathbf1$ coincide in charge. Let $P_x$ be the sector probability and $\psi_x$ its normalized zero-phase vector. The signal is
+\[
+ \ket{\Psi_\alpha}=\sum_{x:P_x>0}\sqrt{P_x}\,e^{-\ii x\cdot\alpha}\ket{\psi_x}.
+\]
+With measurement effects $E_s$, Fourier orthogonality selects $x,x+g_j$ in the first moment. For each such pair, positivity and completeness imply
+$\sum_s|\bra{\psi_{x+g_j}}E_s\ket{\psi_x}|\le1$ by Cauchy--Schwarz. Thus
+\[
+ S_j\le\sum_x\sqrt{P_xP_{x+g_j}}=M_N . \tag{1}
+\]
+Missing sectors give zero. Sums over outcomes can be integrals against the trace measure of the effects.
+
+\textbf{Counting the overlaps.} The $2^{N-1}$ flips of bit $j$ from zero to one give distinct ordered pairs of totals. Indeed, the starting bit fixes any common shift. Any other solution differs from such a flip by a constant integer vector, so the exceptional step changes all other bits from one to zero, with bit $j$ fixed. It duplicates one of the steps involving a constant word. Exactly two weights are $\sqrt2\,2^{-N}$ and the rest are $2^{-N}$, giving the displayed value of $M_N$. Section 2 attains all these bounds.
+
+\head{02}{A finite receiver and its implementation}
+\sub{A joint measurement attaining every bound}
+Fix the common origin $\alpha_1=0$ and label the last $N-1$ charges of $x$ by $x'$. This is injective on occupied sectors because the total charge is $N$. Map $\psi_x$ to $\ket{x'}$ in $N-1$ four-level registers. Extend the isometry on the word space by assigning the antisymmetric constant combination to the unused label $(3,\ldots,3)$. The receiver may complete its action arbitrarily outside that space.
+
+Apply the positive-sign discrete Fourier transform to each register. For outcome $t$ with $t_1=0$ and each remaining $t_i$ a quarter turn, report $g_j\cdot t$ on edge $j$. With $G=4^{N-1}$ the outcome probability is
+\[
+ p(t\mid\alpha)=G^{-1}\left|\sum_x\sqrt{P_x}\,e^{\ii x\cdot(t-\alpha)}\right|^2 .
+\]
+The Fourier sum against the cosine picks out exactly the terms in (1). Each coordinate difference has magnitude at most two, and adding a first harmonic leaves magnitude at most three, so no nonzero multiple of four can enter. The same argument permits a quarter-turn prior for evaluating any fixed receiver, even with continuous reports. This specializes the covariant method of \ar{quant-ph/0304126}{Macchiavello, Sec.~II}.
+
+\sub{Upper bound by concentrating the input}
+A single logical qubit $a\ket{01}+b\ket{10}$ can be retained at either endpoint. The other endpoint measures in the $X$ basis and sends its sign. If the first endpoint keeps the state, its unnormalized amplitudes are $(\pm a,b)/\sqrt2$. A sign correction restores $(a,b)$ up to global phase. When keeping the second, also exchange its basis labels. Both signs are equally likely for every input. The corrected operation on this subspace is proportional to an isometry, including for inputs entangled with other systems.
+
+Choose a hub. Keep its two incident signals there. For the other $N-2$ edges, retain one qubit at an endpoint and teleport it to the hub using one extra Bell pair and classical communication per qubit \doi{10.1103/PhysRevLett.70.1895}{(Bennett et al.)}. The hub can perform the joint measurement above. Thus $R_N\le N-2$.
+
+\sub{An explicit reference score}
+Without any extra pairs, measure both ends of every edge in the $X$ basis. The product of the signs has mean $\cos\phi_j$. Report zero for positive parity and $\pi$ otherwise. The score is $\E\cos^2\phi_j=1/2$. Hence $\Delta_N=M_N-1/2$ is an upper bound on the advantage over the \emph{best} unassisted protocol. We normalize errors by this explicit baseline throughout.
+
+
+\head{03}{What equality forces on every receiver}
+\sub{Calibrating a forest}
+Let $F$ be any proper subset of the sensing edges. For each outcome $s$, solve
+$g_j\cdot\beta_s=\widehat\phi_j(s)$ modulo $2\pi$ for $j\in F$ by integrating along the forest. We need no consistent calibration around the full ring. On the \emph{full physical input space} of $2N$ qubits set
+\[
+ V_s=U_{\beta_s},\qquad H=\sum_s V_s^\dagger E_s V_s .
+\]
+As $V_s$ acts by a common phase on each sector, $\Pi_x H\Pi_x=\Pi_x$ for every total-sector projector $\Pi_x$. In particular all computational basis diagonals are one. Calibration is an algebraic device using the actual reported angles.
+
+Factor $H$ as a Gram matrix. Write $W_z$ for the image of $\ket z$ and $C_x$ for the image of $\psi_x$ under a map $T$ with $T^\dagger T=H$. All are unit vectors. At the double sector write
+\[
+ C=(W_{\mathbf0}+W_{\mathbf1})/\sqrt2,\qquad
+ \langle W_{\mathbf0},W_{\mathbf1}\rangle=0 .
+\]
+For $j\in F$, the term selected by integrating $e^{\ii(\widehat\phi_j-\phi_j)}$ is $e^{\ii\widehat\phi_j(s)}\bra{\psi_{x+g_j}} E_s\ket{\psi_x}$. Summing over outcomes yields $\langle C_{x+g_j}, C_x\rangle$. Subtract its real part from one to obtain the exact deficit
+\[
+ \boxed{2\delta_j=\sum_{x:P_xP_{x+g_j}>0}\sqrt{P_xP_{x+g_j}}\,
+          \|C_x-C_{x+g_j}\|^2,\qquad \delta_j=M_N-S_j .} \tag{2}
+\]
+At equality every positive-weight step agrees as a vector, for every calibrated edge.
+
+\sub{Product rows across blocks}
+Give arbitrary joint operations to each connected component of the graph of \emph{auxiliary} Bell pairs, including isolated stations. Only classical messages cross between these blocks. The physical sensing pairs remain inputs. Across blocks the induced measurement effects on the full input are separable, since the operations for a fixed classical record factor across blocks. This remains true under limits by closedness of the finite-dimensional separable cone.
+
+Refine each separable effect into rank-one product effects $\ketbra{a_s}$ and retain the original reports. We can take $(T\psi)(s)=\bra{a_s}V_s\ket\psi$. Thus $W_z(s)$ factors into one function of the visible bits per block. For general outcomes, decompose the trace-normalized effect density into pure product projectors. A measurable choice exists by compactness and measurable selection for the closed fibers of a finite convex decomposition. Equivalently one may work with product refinements of finite transcripts. The equations hold almost everywhere.
+
+\head{04}{An exact criterion for joint access}
+\take{\result{Theorem 1}Fix a partition of the $N\ge4$ stations into blocks. With free joint operations inside each block and only classical communication between blocks, simultaneous optimality is possible if and only if one block contains a vertex cover of the sensing ring. The least possible size of the largest block is $\lceil N/2\rceil$.}
+\sub{Necessity}
+Label each sensing edge by its one or two incident blocks. Suppose no block touches every edge. Pick an edge and, for each block on its label, pick an edge that misses that block. Removing repetitions gives a family $F$ of two or three edges with empty common intersection. It is a proper subset because $N\ge4$.
+
+Calibrate $F$ as in Section 3. Write $w_z=W_z(s)$ and $c=C(s)$ for one product row. On a set of positive measure $c\ne0$ since $\|C\|=1$. Freeze the bits outside $F$ at zero. Every nonempty subset of flips in $F$ gives a nonconstant word. By (2), reaching it from the central sector one flip at a time makes its amplitude equal to $c$. This holds on a common full-measure set since the number of steps is finite.
+
+Let $z(u)$ denote the word with flipped set $u\subseteq F$. Product structure gives
+\[
+ \prod_{|u|\ {\rm even}} w_{z(u)}
+   =\prod_{|u|\ {\rm odd}} w_{z(u)} . \tag{3}
+\]
+For each block, choose a variable in $F$ it cannot see. Toggling that variable matches its local factors on the two sides, with multiplicity. This is the parity counting argument of \ar{1407.5425}{Lee et al., Lemmas 7--8} applied to complex amplitudes. On rows with $c\ne0$, cancelling all common factors gives $w_{\mathbf0}=c$. Repeat from the all-ones word with downward flips. The same calibration and same central sector give $w_{\mathbf1}=c$. This contradicts $c=(w_{\mathbf0}+w_{\mathbf1})/\sqrt2$.
+
+\sub{Sufficiency and size}
+If a block touches every edge, compress each logical signal into the block using the sign measurements of Section 2. The block can implement the joint receiver. Every vertex touches two edges, so covering $N$ edges needs at least $\lceil N/2\rceil$ vertices. Taking every other vertex, including the last for odd $N$, suffices.
+
+For example, on six stations $\{1,3,5\}$ can read all the signals jointly with local help. If instead the only nonsingleton block is $\{1,2,3\}$, two edges escape it and optimal readout is impossible. The argument establishes necessity even for separable effects across the partition.
+
+\head{05}{Bell pairs, messages and the triangle}
+\take{\result{Theorem 2}For every $N\ge3$ the exact cost satisfies $\lceil N/2\rceil-1\le R_N\le N-2$. The same bounds apply to the worst-case number of single-qubit transmissions without prior auxiliary entanglement when classical records determine the routes.}
+\sub{Counting components}
+Each extra pair can merge at most two components. A connected block of size $m$ therefore costs at least $m-1$ links. For $N\ge4$ Theorem 1 proves the lower bound. Section 2 proves the upper bound. With free joint access a block can implement arbitrary measurements on its inputs. A spanning tree of Bell pairs need not supply that power.
+
+For the message version, fix the full classical record of a finite protocol. Join the sender and receiver of each quantum message in that record. Across the resulting components the transcript effect factors since only fixed classical data pass between them. Refine into product rows for each record. All refinements retain the original reports. Apply (2) to every possible two- or three-edge forest, taking a common full-measure set. The property $c\ne0$ is independent of the forest, because both constant words acquire the same phase. For each such row the argument of Section 4 forces a covering component. A worst-case limit of $r$ transmissions gives component size at most $r+1$. Directly sending the $N-2$ compressed qubits suffices. This argument excludes coherent superpositions of routes.
+
+\sub{The exceptional case $N=3$}
+For isolated stations all three labels intersect pairwise. The full three-edge set is not a forest. Here is a short obstruction using partial transpose, adapted from \firstpaper{}, Sections 9--11. Without assistance $H$ stays positive after transposing any subset of sites, by separability and locality of the calibration. Each transpose has unit diagonal, hence defines a Gram distance on physical basis words.
+
+Label the three sites in cyclic order by the binary digits $2z_i+z_{i+1}$, a local relabeling at site $i+1$. To transpose a site in a matrix entry, swap its digits between the two arguments. In the metric transposed on digit 2 route $030$ to $303$ via $110,223$. Undo the swap on each leg. In the metrics transposed on digit 3 split the first and last resulting legs through $122$ and $211$ respectively. Undoing those swaps gives
+\[
+ \sqrt2=d(000,333)\le d(012,120)+d(120,132)+d(120,213)
+       +d(201,213)+d(213,321).
+\]
+For readability $d$ is ordinary Euclidean Gram distance. Calibrate edges 2 and 3. From each constant word, their flips reach all nonconstant words with that first bit. At optimality all six images thus equal $C$, making the right side zero. Hence $R_3=1$. One qubit transmission also suffices.
+
+
+\head{06}{Accuracy with a limited budget}
+\take{\result{Theorem 3}Let $N\ge4$ and allow at most $r$ preassigned Bell pairs. With $(a)_+=\max(a,0)$, $\kappa=(2-\sqrt2)/(9/2+1/(2\sqrt2))$ and $\Delta_N=M_N-1/2$,
+\[
+ \frac{M_N-\overline S}{\Delta_N}\ \ge\
+ \frac{\kappa}{4(\sqrt2-1)}\left(1-\frac{2r+2}{N}\right)_+ . \tag{4}
+\]}
+\sub{Two edges with disjoint block labels}
+Let $e,f$ be such a pair. In (2) calibrate just these edges. Denote the images of the two singleton words and the double flip by $U,V,T_2$, respectively. With Gram distance $d$ set
+\[
+ a=d(U,T_2),\quad b=d(V,T_2),\quad u=d(C,U),\quad v=d(C,V).
+\]
+Transpose all blocks meeting $f$ in the full computational basis. This preserves positivity of $H$ by separability. The new unit-diagonal Gram matrix gives a second distance. In the new metric the distance between the singleton words is $d(W_{\mathbf0},T_2)$, because transposition interchanges their $f$-bits and none of their $e$-bits. The two legs through the double flip change on just one side of this cut. Their real inner products are unchanged. Hence $d(W_{\mathbf0},T_2)\le a+b$. The original metric gives
+\[
+ \sqrt{2-\sqrt2}=d(W_{\mathbf0},C)\le a+b+\min(a+u,b+v)
+ \le\tfrac32(a+b)+\tfrac12(u+v).
+\]
+Cauchy--Schwarz yields $a^2+b^2+\sqrt2(u^2+v^2)\ge\kappa$. Repeat at the all-ones corner. For $N\ge4$ the four steps and their complements are distinct in the two edge sums. Each internal step weighs $2^{-N}$ and each central step $\sqrt2\,2^{-N}$. Equation (2) now gives $\delta_e+\delta_f\ge\kappa\,2^{-N}$.
+
+\sub{How many such pairs can be charged?}
+Greedily remove pairs of edges with disjoint labels until no pair remains. The remaining labels intersect pairwise. Either they share a block, covering at most $2(r+1)$ edges, or they are pairs drawn from three blocks. Indeed, absent a common block, two labels $\{A,B\},\{A,C\}$ force a label $\{B,C\}$, and no other type can meet all three. These blocks contain at most $r+3$ stations, spanning at most $r+3$ edges of a cycle. For $r\ge1$ this is at most $2r+2$. With $r=0$ the ring contains no triangle. Thus at least $(N-2r-2)_+/2$ disjoint pairs of tests contribute. Summing the deficits proves (4). Randomizing the allocation independently of the signals preserves the bound by averaging.
+
+\head{07}{Pure auxiliary links of arbitrary strength}
+\capn{This section changes the resource measure. We count initial entanglement entropy in bits across independent pure links. The operational task and all scores remain the same.}
+\result{Proposition 4}Let $N\ge4$. Suppose a finite LOCC protocol attains every $M_N$ using a tensor product of arbitrary finite-dimensional pure bipartite auxiliary states between stations. If $E_{\rm tot}$ is the sum of their entanglement entropies, then
+\[
+ E_{\rm tot}\ge\frac N4 h_2\!\left(\frac{1-\sqrt{1-a^2}}{2}\right)
+  \simeq 0.0120942\,N,\qquad a=\tfrac12(1-1/\sqrt2),
+\]
+where $h_2$ is binary entropy. For ideal Bell pairs Theorem 2 gives a better coefficient.
+
+\sub{A diagnostic input}
+Take the cut consisting of two adjacent stations versus the rest. Grant free joint operations on each side. Choose an edge $e$ internal to the first side and $f$ internal to the second. Freeze all other logical bits at zero. Every crossing signal on these four test inputs is a fixed product basis state. Each side can therefore prepare its own logical input entangled with a local reference at no cost across the cut.
+
+Refine the physical protocol by recording local Kraus indices and measuring every residual local quantum output in a fixed basis after the original reports. Keep those reports. With pure initial auxiliary states this gives one linear functional on the physical probe space per complete record. This refinement is implementable on both sides of the cut and preserves every score. An arbitrary algebraic splitting of the effects would not suffice for this step.
+
+\sub{What every optimal receiver produces}
+Calibrate $e,f$ as in Section 3. By (2), the four amplitudes of a refined row, arranged by the two logical bits, form
+\[
+ D_s=\begin{pmatrix} w_{\mathbf0}(s)&c(s)\\c(s)&c(s)\end{pmatrix},
+ \quad \|c\|=1,\quad \langle c,w_{\mathbf0}\rangle=1/\sqrt2 .
+\]
+Calibration only rephases rows and columns of the uncalibrated matrix. Supply each logical qubit as half of a local maximally entangled pair. The two retained references have unnormalized coefficient matrix $D_s/2$ up to local phases. Outcome probabilities $p_s$ and pure-state concurrences $C_s$ obey
+\[
+ \sum_s p_sC_s=\tfrac12\sum_s|\det D_s|
+ \ge\tfrac12|\langle c,w_{\mathbf0}-c\rangle|=a.
+\]
+The pure-state entropy is increasing and convex in concurrence \ar{quant-ph/9709029}{(Wootters, Eqs.~6--8)}. Jensen's inequality and average entanglement monotonicity therefore charge at least $h_2((1-\sqrt{1-a^2})/2)$ bits across this cut. Sum over all $N$ adjacent-pair cuts, counting complementary cuts with multiplicity. Each auxiliary link crosses at most four cuts, proving the claim.
+
+\head{08}{An equivalent ensemble for decoding}
+\sub{Four phase symbols and one constraint}
+The quarter-turn ensemble of Section 2 is a code with $G=4^{N-1}$ equiprobable signals. Set $k_j=-2\phi_j/\pi\bmod 4$. Up to a global phase each signal is
+\[
+ \ket{\Psi_k}=\bigotimes_{j=1}^N
+       \frac{\ket{01}+\ii^{k_j}\ket{10}}{\sqrt2},\qquad
+ \sum_{j=1}^N k_j=0\pmod 4 .
+\]
+Every such word in $\mathbb Z_4^N$ comes from exactly one choice of quarter turns with the first site fixed. The two halves of each symbol stay at their original stations. A decision $\widehat k$ yields $\widehat\phi_j=-\pi\widehat k_j/2$. The cosine and exact-word objectives are distinct.
+
+\result{Proposition 5}The maximum success probability for identifying the entire word is
+\[
+ p^*=\frac1G\left(\sum_x\sqrt{P_x}\right)^2
+     =\frac{(2^N-2+\sqrt2)^2}{2^N\,4^{N-1}} .
+\]
+Any receiver attaining $p^*$ also attains $M_N$ simultaneously for all edges when its word is converted into angles. Consequently the exact-cost bounds of Theorem 2 and the block criterion of Theorem 1 apply to optimal whole-word discrimination as well.
+
+\sub{Proof}
+Let $U_k$ denote the site encoding from the fixed-origin phases corresponding to word $k$. Aggregate effects with common reports to $E_k$ and set $H=\sum_kU_k^\dagger E_kU_k$. Its restriction to each individual sector is the identity. The success probability is
+\[
+ \frac1G\bra{\Psi_{\mathbf0}}H\ket{\Psi_{\mathbf0}}
+  =\frac1G\sum_{x,y}\sqrt{P_xP_y}\operatorname{Re}\bra{\psi_y}H\ket{\psi_x}.
+\]
+Every real part is at most one by positivity. The Fourier receiver of Section 2 attains equality at the correct word. Conversely, equality forces all these entries on occupied sectors to be one. In particular the first-harmonic steps in (2) coincide. This proves necessity, and the block or teleportation receiver can implement that same Fourier measurement. We do not assume that every optimal angle receiver guesses whole words optimally.
+
+\sub{Relation to earlier decoding results}
+The value of $p^*$ also follows from the square-root measurement for symmetric pure ensembles \ar{quant-ph/0005132}{(Eldar and Forney, Theorem 4)} and \ar{2501.12376}{Zhou et al., Lemma 14 and Proposition 15}. Here the spatial distribution of the two halves of each symbol determines the implementation cost. The parity constraint invalidates the independent-prior hypothesis of \ar{1312.5205}{Wallden, Dunjko and Andersson, Theorem 3}.
+
+
+\head{09}{Scope, prior work and verification}
+\sub{Which accuracy requires a growing resource?}
+The coefficient in (4) is approximately $0.07284424$. To recover at least $95\%$ of $\Delta_N$ above the parity score, (4) requires $r\ge(1-0.05/c_0)N/2-1$, where $c_0=\kappa/[4(\sqrt2-1)]$. This is approximately $0.156802N-1$. For an absolute error of $10^{-3}$ in mean cosine, zero extra pairs already suffice from $N=10$ onward. We give no optimal tradeoff curve. Theorems 1--3 concern one uniformly phased copy. They do not address asymptotic sensitivity around known phases or the cost of establishing local control bases.
+
+\sub{Relationship to the cycle obstruction}
+\firstpaper{} gives a two-pair obstruction on a broader class of cycles without this auxiliary supply. Sections 8--11 of that paper develop the measurement formulation, calibrated Gram argument and triangle paths. Here we ask what resources suffice and what all simultaneous optimizers require. Section 5 uses only the exact contradiction on three stations. Paper I also bounds the unassisted triangle mean by $M_3\cos(\pi/16)$ under positivity after all partial transposes.
+
+\sub{Related measurement tasks}
+\ar{2611.14695}{Q. Miao, \emph{Faithful filtering of constrained quantum records}}, Theorem 2, gives a collective advantage on loops for a binary zero-false-positive filtering task. Proposition 2 characterizes faithful endpoint projection by a block containing a path of whole bond probes. A related paper, \ar{2611.14295}{\emph{Reading long-range information from a separable quantum record requires entangled measurements}}, gives a triangle separation and a sector-overlap formula in Proposition S3 and Eq.~(S40). Here each edge is split between two stations. The task requires unconditional estimates of all edge angles. Our block condition is a vertex cover.
+
+\ar{2108.01726}{Abiuso et al.} study a single-photon ring and \ar{2406.09510}{Boreiri et al., Eq.~(B38)}, discuss the two circulating configurations. The use of partial transpose follows \ar{quant-ph/9604005}{Peres}, with an interferometric application in \ar{1108.1829}{Tsang}. Section 7 adapts the entanglement-production method of \ar{0809.2264}{Bandyopadhyay et al., Proposition 2} by restricting all optimal receivers to a four-dimensional test space.
+
+\sub{Verification boundary}
+The accompanying Lean file proves the parity contradictions, covering argument and merge count assuming the calibrated scalar hypotheses. The quantum reduction, triangle, upper protocol, quantitative estimate, entropy and coding arguments remain written proofs. Python checks enumerate finite partitions and exercise decoding and detector calculations. They cannot establish optimality over all protocols. See the companion README for the exact scope, reproducible commands and contribution statement.
+\end{document}
