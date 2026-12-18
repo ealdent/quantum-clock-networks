@@ -74,7 +74,9 @@ Let $B$ have columns $b_e=e_u-e_v$ on a finite oriented graph. The two stations 
 \]
 Known coefficient phases can be removed diagonally. Numbers are energies in units of the common gap. Local rotations are $U(\alpha)=\exp(-i\sum_v\alpha_v N_v)$ with $N_v$ the total local number. A clock is one nondegenerate output ladder per station. Its canonical phase readout \cite{pellonpaa} has density $\ket\theta\bra\theta$ against $d\theta/(2\pi)$, where $\ket\theta=\sum_n e^{-in\theta}\ket n$. Relative moments can be evaluated jointly without positing a device that reads absolute phase for free.
 
-We allow local operations and classical communication (LOCC) with invariant flags, product stationary ancillas and no extra shared entanglement. Each local instrument is number covariant \cite{frames,gour}. For the upper bounds we enlarge this class to allow separable product Kraus branches with a definite charge shift at each site and joint trace preservation. A local covariant map admits this refinement by diagonalizing its Choi matrix within eigenspaces of output minus input charge. Composition adds shifts. All runs count. For a stronger converse let each pair calibrate each branch separately,
+We allow local operations and classical communication (LOCC) with invariant flags, product stationary ancillas and no extra shared entanglement. Each local instrument is number covariant \cite{frames,gour}. For the upper bounds we enlarge this class to allow separable product Kraus branches with a definite charge shift at each site and joint trace preservation. Composition adds shifts. All runs count.
+
+The input is finite dimensional. For finite or countable output ladders we use normal instruments (in the adjoint picture). Their positive Choi operators are trace class. For continuous records take densities against the trace of the Choi measure. The matrix entries have densities, positive on every finite block almost everywhere, with diagonal sum one. Covariance makes each density block diagonal in output minus input charge. The columns of its positive square root in a charge basis give a countable measurable Kraus refinement with definite shifts. Each shift block is finite for a nondegenerate ladder. For a stronger converse let each pair calibrate each branch separately,
 \[
  g=k(e_a-e_b),\quad Z_g=\E e^{ig\cdot\theta},\quad
  S_g=\sum_s p_s|Z_{g|s}|,\qquad |Z_g|\le S_g .
@@ -188,7 +190,7 @@ Writing $x=\cos(S/3)$ gives the best unnormalized mean $G=x/2+x^2/2-1/4$. Its de
 In series, measure the junction total and Fourier erase the labels within it. Given that total, each external occupation determines both link occupations. The residual phase is therefore removable at one terminal. All operations preserve total number, using local fixed-number storage for measured registers. This proves the inductive claim. Averaging the terminal moments gives $\sum_{h,n}\sqrt{P(h,n)P(h,n+k)}=M_g$, since the commanded shift leaves every helper total unchanged.
 
 \sub{Extensions beyond equal widths}
-\textbf{Induced cycles of length at least four.} For a single nondegenerate link per edge the proof extends to arbitrary positive widths. After the calibration of Section 3, change either of two nonincident edges, or both, from zero to maximum. The three new configurations have unique totals. Product locality gives $W_0 C=C^2$ branchwise because no station sees both changes. Hence $W_0=C$ on the support of $C$, and everywhere by equal unit norms. But $\langle C,W_0\rangle$ is the normalized amplitude of the zero configuration in its sector, strictly below one since a common unit increment also occurs.
+\textbf{Induced cycles of length at least four.} The proof extends to arbitrary positive widths, including finite copies per edge. After the calibration of Section 3, change either of two nonincident edges, or both, from zero to maximum. The three new corners are unique within their sectors. Each has a minimum and a maximum, so no nonzero common increment is possible. Product locality gives $W_0 C=C^2$ branchwise because no station sees both changes. Hence $W_0=C$ on the support of $C$, and everywhere by equal unit norms. But $\langle C,W_0\rangle$ is the normalized amplitude of the zero configuration in its sector, strictly below one since a common unit increment also occurs. For repeated links use the sum of the widths on each edge. The two extreme strings remain unique product inputs and full support supplies the unit increment. Degeneracy at intermediate occupations does not affect the argument.
 
 \textbf{Unequal triangles.} The two extreme configurations need not collide. The six mixed corners still give $C^3=W_0P_*Q_*=W_1P_*Q_*$. The arithmetic--geometric mean applied separately to these identities forces equal moduli $|W_0|=|W_1|=|C|$ and then $W_0=W_1$. Hence their amplitudes divided by the square roots of their respective sector probabilities must coincide. This generically fails.
 
@@ -207,13 +209,14 @@ Within that sector write $\lambda$ as a mixture of uniform distributions on $K$-
 
 To preserve superpositions announce a tuple $(S_t)_t$. In sector $t$ multiply its map by $\prod_{s\ne t}\sqrt{p_s(S_s)}$. Every tuple has identical probability across sectors. The other end conditionally relabels. This separates the compressed pure charge link from an independent neutral maximally entangled pair of rank $K$.
 
-Only compressed labels of dimension polynomial in $m$ remain on a fixed graph, so routing them and the controls along a spanning tree takes $O(\log m)$ neutral entangled bits per tree edge. Choose $K$ accordingly. Failed runs produce arbitrary clocks and count. Projecting out probability $\delta$ changes the unit amplitude vector of totals by at most $\sqrt{2\delta}$, so every overlap changes by at most $2\sqrt{2\delta}$. This proves the upper estimate without external assistance. A common random number can index the subset outcomes efficiently in bits. For each $t$, partition $[0,K)$ into intervals of lengths $K\lambda_i$. A uniform point in $[0,1)$ and its $K-1$ integer translates select $K$ labels with inclusion probabilities $K\lambda_i$. Refine the breakpoints modulo one jointly for all $t$, weighting each branch by its common cell length. This replaces the product of subset counts by at most the total number of strings plus one, hence $O(m)$ message bits per edge. The local circuit complexity remains unbounded by this argument.
+Only compressed labels of dimension polynomial in $m$ remain on a fixed graph, so routing them and the controls along a spanning tree takes $O(\log m)$ neutral entangled bits per tree edge. Choose $K$ accordingly. On failure output fixed number eigenstates, so every nonzero moment vanishes on that run.
+
+Write $q_x$ for the joint probability of totals $x$ and success on all edges. The filters commute with the totals, so $q_x\le P(x)$ and $\sum_xq_x=1-\delta$ for total failure probability $\delta$. Set $a_x=\sqrt{P(x)}$, $c_x=\sqrt{q_x}$. Counting failures gives $Z_g=\sum_x c_xc_{x+g}$ for $g\ne0$. Since $\|a-c\|_2^2\le\sum_x(P(x)-q_x)=\delta$, Cauchy--Schwarz gives $M_g-Z_g\le(\|a\|_2+\|c\|_2)\|a-c\|_2\le2\sqrt\delta$. The union bound over edges makes this exponentially small.
+
+To limit communication, partition $[0,K)$ into intervals of lengths $K\lambda_i$ for each $t$. A uniform point in $[0,1)$ and its $K-1$ integer translates select $K$ labels with inclusion probabilities $K\lambda_i$. Refine all breakpoints modulo one across sectors. Weight each cell by its length. The cell count is at most one plus the number of strings, hence $O(m)$ message bits per edge. This gives no circuit complexity bound.
 
 \head{08}{From clocks to distributed measurements}
-Restate the first-harmonic problem for a uniform prior over independent site phases. The measurement formulation also permits a stronger converse.
-
-\sub{Fix the input and the benchmark}
-Each oriented edge $uv$ supplies a pure state $\sum_{n=0}^{D_e}a_{en}\ket n_u\ket{D_e-n}_v$ with every coefficient positive and the squared coefficients summing to one. The whole input $\ket\psi$ is their tensor product. Let $x$ be the vector of local number totals, $\Pi_x$ its projector, $P_x=\|\Pi_x\psi\|^2$ and $\psi_x=\Pi_x\psi/\sqrt{P_x}$ when occupied. For a pair $a,b$ write $g=e_a-e_b$. The first phase moment has ceiling
+Use the pure full-support input $\ket\psi$ of Section 1. Write $\Pi_x$ for the projector onto local totals $x$, $P_x=\|\Pi_x\psi\|^2$ and $\psi_x=\Pi_x\psi/\sqrt{P_x}$ when occupied. For a pair $a,b$ write $g=e_a-e_b$. The first phase moment has ceiling
 \[
  M_g=\sum_x\sqrt{P_xP_{x+g}} .
 \]
@@ -227,7 +230,9 @@ Apply $U_\alpha=\exp(-\ii\sum_v\alpha_vN_v)$ with independent uniform phases. Fo
 \]
 Here $\mu$ is normalized uniform measure and $N_v$ is the number operator at site $v$. Each reported angle can cancel the argument of its own integral. The common phase is redundant.
 
-\textbf{From measurements to clocks.} Refine separable effects into products of rank-one effects $E_s=\bigotimes_v\ket{u_{sv}}\bra{u_{sv}}$. Refinement can only improve the score. Define local maps
+\textbf{Finite refinement.} On a $d$-dimensional input write a separable POVM as $E(B)=d\int_B F_s\,d\nu(s)$ with $\nu$ its trace measure divided by $d$. The $F_s$ are trace-one separable effects almost everywhere. Append to $F_s$ the moduli of the integrals above evaluated at $F_s$ for the finitely many pairs. This continuous image of a compact set is compact. By Carath\'eodory's theorem its mean is a finite convex combination. Multiplying by $d$ preserves completeness and all scores.
+
+\textbf{From measurements to clocks.} Each separable effect splits into finitely many rank-one products $E_s=\bigotimes_v\ket{u_{sv}}\bra{u_{sv}}$. Refinement can only improve the score. Define local maps
 \[
  K_{sv}=\sum_q\ket q\bra{u_{sv}}\Pi_{v,q},\qquad K_s=\bigotimes_v K_{sv}.
 \]
