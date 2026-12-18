@@ -1,4 +1,4 @@
-Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
 
 Tree.lean 49 theorems / lemmas
 'Relational.Tree.pos_side' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -51,7 +51,6 @@ Tree.lean 49 theorems / lemmas
 'Relational.Tree.branch_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Relational.Tree.tree_synchronization' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-
 Cycle.lean 9 theorems / lemmas
 'ClockCycle.product_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClockCycle.cubic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -62,3 +61,30 @@ Cycle.lean 9 theorems / lemmas
 'ClockCycle.saturation_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClockCycle.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ClockCycle.flux_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Readout.lean 24 theorems / lemmas
+'ClockReadout.chord_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReadout.chord_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReadout.perpendicular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReadout.angle_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReadout.arc_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReadout.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReadout.gram_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReadout.Frame.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReadout.Frame.via' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReadout.Frame.via_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReadout.Frame.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReadout.five_segments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReadout.shared_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReadout.alternating_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReadout.nonalternating_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReadout.two_pair_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReadout.Overlaps.routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReadout.Overlaps.average_routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReadout.arc_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReadout.truncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReadout.supporting_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReadout.jensen_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReadout.weighted_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReadout.balanced_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 82 named theorems and lemmas, 3 modules. No extra axioms reported.
