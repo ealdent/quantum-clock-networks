@@ -87,6 +87,29 @@ def most_unmatched(labels):
     return result
 
 
+def check_pair_bound(labels, r):
+    """Test the two counting claims and the resulting loss in Section 6.
+
+    In units of b/2, try deficits 0, 1 or 2. The zero edges must have
+    pairwise intersecting labels. Any edge disjoint from one of them
+    must cost 2. Every other nonzero edge can cost 1 simultaneously.
+    """
+    n = len(labels)
+    k = n - 2*r - 2
+    disjoint = [sum(1 << j for j, other in enumerate(labels)
+                    if label.isdisjoint(other)) for label in labels]
+    assert all(mask.bit_count() >= k - 1 for mask in disjoint)
+
+    def visit(start, zeros, forced):
+        assert zeros <= 2*r + 2
+        assert n - zeros + forced.bit_count() >= min(n, 2*max(k, 0))
+        for i in range(start, n):
+            if not (forced & (1 << i)):
+                visit(i+1, zeros+1, forced | disjoint[i])
+
+    visit(0, 0, 0)
+
+
 def check_partitions():
     # Negative controls. A proper forest cannot witness the ungrouped
     # triangle. If one block sees both variable bits, parity need not balance.
@@ -107,6 +130,7 @@ def check_partitions():
             # auxiliary links giving these connected components.
             r = sum(len(group) - 1 for group in groups)
             assert most_unmatched(labels) <= 2 * r + 2, pi
+            check_pair_bound(labels, r)
             f = obstruction(labels)
             counts[len(f)] += 1
             # Compare the obstruction with the independent recipient search.
@@ -122,6 +146,7 @@ def check_partitions():
         print(f"N={n} partitions={bell_number} cover={counts[0]} "
               f"witness size 2/3={counts[2]}/{counts[3]} "
               f"minimum largest block={smallest} hub links={n-2}")
+    print("Pair incidence, intersecting families and half-unit deficits verified (N=4..9)")
 
 
 def entropy(p):

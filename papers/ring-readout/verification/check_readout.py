@@ -1,11 +1,12 @@
-"""Finite decoder, mode and path checks. Python 3.10+, standard library.
+"""Finite decoder, mode, path and Gram checks. Python 3.10+, standard library.
 
-Indices in this file start at zero. Angles are in quarter turns. All branch
-weights are unconditional: summing probabilities includes every branch.
+Indices start at zero. Grid angles are in quarter turns. All branch weights
+are unconditional: summing probabilities includes every branch.
 """
+from cmath import exp
 from collections import Counter
 from itertools import combinations, product
-from math import sqrt
+from math import dist, sqrt
 
 
 def close(x, y):
@@ -126,6 +127,35 @@ def joint_scores():
     print("Mode weights verified on every edge for N=3..12")
 
 
+def damped_receiver():
+    """Compare all reported probabilities off the grid and check completeness."""
+    s = sqrt(2)-1
+    for n in range(3, 7):
+        grid = turns(n)
+        words = list(product(range(2), repeat=n))
+        alpha = tuple(0.37*j*j for j in range(n))  # radians
+        state = {z: exp(-1j*dot(charges(z), alpha))/sqrt(2**n) for z in words}
+        direct = receiver(state, grid)
+        rows = []
+        for t, prob in zip(grid, direct, strict=True):
+            k = code(t)  # reports -k in quarter turns
+            bra = [1j**(-dot(k, z) % 4)/sqrt(2*len(grid)) for z in words]
+            for corner in (-1, 0):  # damp the all-ones or all-zeros amplitude
+                row = bra.copy()
+                row[corner] *= s
+                close(abs(dot(row, state.values()))**2, prob/2)
+                rows.append(row)
+        dark = [sqrt(s)] + [0]*(len(words)-2) + [-sqrt(s)]
+        close(abs(dot(dark, state.values()))**2, 0)
+        rows.append(dark)
+        # Include the dark outcome when testing the entire word space.
+        columns = list(zip(*rows, strict=True))
+        for i, x in enumerate(columns):
+            for j, y in enumerate(columns[:i+1]):
+                close(dot((a.conjugate() for a in x), y), int(i == j))
+    print("Damped receiver complete, all reports agree for one off-grid input per N=3..6")
+
+
 def transpose(pair, sites):
     a, b = map(list, pair)
     for site in sites:
@@ -164,18 +194,58 @@ def paths():
                     return digit(tuple(initial ^ (i in flips) for i in range(n)))
                 corner, u, v, double = label(), label(e), label(f), label(e, f)
                 assert transpose((u, v), sites) == (double, corner)
+                assert transpose((corner, double), sites) == (v, u)
                 for x in (u, v):
+                    assert set(transpose((x, corner), sites)) == {x, corner}
                     assert set(transpose((x, double), sites)) == {x, double}
                     used.add(frozenset(('center', x)))
                     used.add(frozenset((x, double)))
             assert len(used) == 8
-    # Weighted squared norm of the dual coefficients in the Cauchy step.
-    norm = sum(x*x/w for x, w in [(1.5, 1), (1.5, 1), (.5, sqrt(2)), (.5, sqrt(2))])
-    kappa = (2-sqrt(2))/norm
-    c0 = kappa/(4*(sqrt(2)-1))
-    close(c0, 0.07284423640594938)
     print("Triangle path and two-edge transpose steps verified (N=4..9)")
-    print(f"Deficit coefficients kappa={kappa:.10f}, c0={c0:.10f}")
+
+
+def gram_loss(t):
+    """Evaluate the Section 6 witness in the five-vector relaxation."""
+    m = 1/sqrt(1+t*t)
+    q = t*m
+    a, d = (1, 0, 0), (0, 1, 0)
+    b = (2*m*m-1, 2*m*q, 0)
+    direction = tuple(sum(coords) for coords in zip(a, b, d, strict=True))
+    scale = m/sqrt(dot(direction, direction))
+    u, v = [(scale*direction[0], scale*direction[1], sign*q) for sign in (1, -1)]
+    c = tuple((x+y)/sqrt(2) for x, y in zip(a, d, strict=True))
+    for vector in (a, b, u, v, d, c):
+        close(dot(vector, vector), 1)
+    close(dot(a, d), 0)
+    # Check invariance of the entire real four-word Gram under transposing f.
+    words = {(0, 0): a, (1, 0): u, (0, 1): v, (1, 1): b}
+    for i, j, k, l in product(range(2), repeat=4):
+        close(dot(words[i, j], words[k, l]), dot(words[i, l], words[k, j]))
+    loss = sum(dist(s, b)**2 + sqrt(2)*dist(s, c)**2 for s in (u, v))
+    close(loss, 4*(1+sqrt(2)-sqrt(5+4*t+t*t)/(1+t*t)))
+    return loss
+
+
+def deficit():
+    # Bisect the increasing cubic on an interval bracketing its positive root.
+    lo, hi = 0., 1.
+    for _ in range(55):
+        t = (lo+hi)/2
+        if t*(t+3)**2 < 2:
+            lo = t
+        else:
+            hi = t
+    t = (lo+hi)/2
+    close(t*(t+3)**2, 2)
+    kappa = gram_loss(t)
+    assert gram_loss(0) > kappa and gram_loss(1) > kappa
+    c0 = kappa/(4*(sqrt(2)-1))
+    slope = (1-0.05/(2*c0))/2
+    close(kappa, 0.36204997867074873)
+    close(c0, 0.2185164921909528)
+    close(slope, 0.44279607971614)
+    print(f"Five-vector Gram witness verified at t={t:.10f}")
+    print(f"Deficit coefficients kappa={kappa:.10f}, c0={c0:.10f}, 95% slope={slope:.10f}")
 
 
 if __name__ == '__main__':
@@ -183,4 +253,6 @@ if __name__ == '__main__':
         raise SystemExit('Assertions are disabled. Run without -O.')
     triangle()
     joint_scores()
+    damped_receiver()
     paths()
+    deficit()
