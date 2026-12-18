@@ -297,7 +297,7 @@ The two singleton words connect via the triple with high arcs $2,3,4$. Each of t
 Label the disjoint tested arcs 1 and 3. Transpose the groups touching arc 3. The distance from $W_\varnothing$ to $W_{\{1,3\}}$ becomes the transposed distance between the two singleton words. Route it through their union. Each step changes only one side of the transpose, preserving the real inner product, so costs at most $b$. Complementing bits gives the same bound at the opposite end. Both mixed words lie within $2b$ of the common sector vector. Thus $\sqrt2\le8b$, proving Theorem 5 by squaring.
 
 \head{11}{An analytic bound on the balanced triangle}
-\capn{This upper bound has not been peer reviewed or verified in Lean. It concerns the mean of three separately calibrated first moments.}
+\capn{This bound concerns three separately calibrated moments. Lean checks the argument from calibrated overlaps (Section 14). Human review is pending.}
 \take{For a balanced triangle the joint unrestricted ceiling per pair is $M=(1+\sqrt2)/4\approx0.603553$. The argument below gives
 \[
  \overline S=(S_1+S_2+S_3)/3\ \le\ M\cos(\pi/16)\ \approx\ 0.591956 .
@@ -388,9 +388,13 @@ Yu, Duan and Ying \cite{ppt} study bipartite state discrimination with PPT measu
 \sub{Proofs and checks}
 \textbf{Written argument.} The two-pair claim rests on (3), positivity of every partial transpose and the explicit paths in Section 10. The key distinction is between the common normalized sector vector and the two orthogonal constant configurations inside its sector. Only the normalized sector can be used as a common intermediate point for the calibrated steps. The transposed paths operate on product inputs, including labels with mismatched link ends.
 
-\textbf{Partial formalization.} The source files \texttt{Tree.lean} and \texttt{Cycle.lean} treat finite reductions of the original tree and cycle arguments. In particular, \texttt{ClockCycle.cycle\_obstruction} assumes the six calibrated corner equalities and the normalization and orthogonality constraints. Its conclusion is a contradiction. The operational derivation of those hypotheses and the two-pair theorem have no end-to-end Lean verification here.
+\textbf{Partial formalization.} Lean checks 82 named theorems and lemmas in three files. \texttt{Tree.lean} and \texttt{Cycle.lean} treat finite parts of the original arguments. The result \texttt{ClockCycle.cycle\_obstruction} assumes the six calibrated corner equalities, normalization and orthogonality.
 
-\textbf{Finite calculations.} The companion programs test the triangle and square, the paths for all three endpoint patterns, the angular multiplicities, the relay and a finite concentration example. Numerical results depend on the assumptions in each calculation. Enumeration checks the stated paths after reduction to arc words. The reduction itself requires the argument in Sections 9--10.
+\texttt{Readout.lean} starts with positive unit-diagonal matrices on the product labels and the central sector. It requires positivity of the indicated partial transposes on product labels alone. Given orthogonality of the constant corners and the individual flip bounds of Section 9, Lean proves all three path bounds and the inequality of Theorem 5. For Section 11 it assumes a compatible matrix for each ordering of the calibrated overlaps and proves the mean bound, including the two routes, averaging and the cosine estimate.
+
+The derivation of these data from the quantum model remains a written argument. This includes the measurement reduction, face isolation, calibration, (3) and identification of the twelve weights in the triangle score.
+
+\textbf{Finite calculations.} The companion programs test the triangle and square, the paths for all three endpoint patterns, the angular multiplicities, the relay and a finite concentration example. Numerical results depend on the assumptions in each calculation. Enumeration checks the stated paths after reduction to arc words. The identification of the arc words with physical inputs uses Section 9.
 
 \textbf{Numerical comparison.} A \href{https://github.com/ealdent/quantum-clock-networks/blob/8835d39678aa6f305659e7547bcb3ed81bc3a68c/review/REVIEW.md}{separate AI review by Claude} reports a two-pair optimum near $1.1786384$ for the balanced triangle under the partial-transpose constraints. This suggests a deficit near $0.028468$, compared with $1/512$ guaranteed by Theorem 5. Averaging the three two-pair sums counts each score twice, so the computed value suggests a mean ceiling near $0.589319$, below the analytic $0.591956$. The calculation uses floating-point arithmetic. It neither certifies a sharper inequality nor establishes attainability by local operations.
 
