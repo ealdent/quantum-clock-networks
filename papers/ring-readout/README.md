@@ -20,17 +20,20 @@ The paper distinguishes two questions that give different design constraints.
 - **Which stations must be able to act together?** With unrestricted joint operations inside fixed groups, one group must touch every sensing edge, and that is sufficient. The smallest possible largest group has $\lceil N/2\rceil$ stations. On a six-station ring, stations 1, 3 and 5 can form that group. Stations 1, 2 and 3 cannot if the others are isolated.
 - **How many Bell pairs implement the measurement?** Connecting a group gives a lower bound. Free joint operations inside that group are an extra assumption. The upper bound uses a concrete teleportation protocol.
 
-The local parity strategy already attains $1/2$. Recovering 95% of the remaining improvement requires a linear supply of Bell pairs. The improvement itself shrinks exponentially. For a fixed absolute tolerance of 0.001 in mean cosine, zero extra pairs suffice for every ring with at least ten stations.
+The local parity strategy already attains $1/2$. For $N\ge4$, Theorem 3 gives a lower bound of approximately $0.442796N-1$ extra Bell pairs to recover at least 95% of the remaining improvement in the mean score. The improvement itself shrinks exponentially. For a fixed absolute tolerance of 0.001 in mean cosine, zero extra pairs suffice for every ring with at least ten stations.
+
+Theorem 3 uses a bound on five vectors associated with two edges whose endpoint blocks are disjoint. Section 9 constructs vectors that attain this bound under the stated positivity constraints. The example establishes sharpness for that step alone. A full measurement must satisfy additional constraints.
 
 ## Guide to the arguments
 
 | Sections | Result |
 | --- | --- |
-| 1–3 | Charge sectors, joint optimum, explicit decoder and a sum-of-squares identity for the loss |
+| 1–3 | Charge sectors, joint optimum, explicit decoder, loss identity and a finite representation for arbitrary measurable reports |
 | 4–5 | Exact group criterion, auxiliary pair count, classical routing of quantum messages and the triangle case |
 | 6 | Quantitative loss when only a limited number of extra Bell pairs are available |
 | 7 | A lower bound on the sum of initial entanglement entropies for independent pure auxiliary links |
 | 8–9 | Four-symbol code interpretation, relation to earlier work and verification limits |
+| Appendix A | Two extensions of the same signal measurement and why one rank test leaves the four-station cost open |
 
 ## Reproduce the checks
 
@@ -43,8 +46,8 @@ python3 verification/check_readout.py
 python3 verification/check_resources.py
 ```
 
-- [check_readout.py](verification/check_readout.py) compares every triangle teleportation branch with the unrestricted receiver at all 16 quarter-turn settings. Reversing the estimate sign gives a zero-score negative control. It checks sector weights through 12 stations, whole-word probabilities through six and the partial-transpose paths used in Sections 5–6.
-- [check_resources.py](verification/check_resources.py) tests all 26,434 partitions for four through nine stations. It compares endpoint allocations with the missing-block obstruction, counts multiplicities on both cubes and checks the worst unmatched count over all greedy orders. It also tests 64 restrictions of joint measurement effects for the entropy argument, with two different completions outside the signal span.
+- [check_readout.py](verification/check_readout.py) compares every triangle teleportation branch with the unrestricted receiver at all 16 quarter-turn settings. Reversing the estimate sign gives a zero-score negative control. It checks sector weights through 12 stations, whole-word probabilities through six and the partial-transpose steps used in Sections 5–6. It also evaluates the five-vector example, checks its invariance under partial transpose on the four words and independently computes the loss from the vectors. It compares both receivers at phase settings outside the quarter-turn grid.
+- [check_resources.py](verification/check_resources.py) tests all 26,434 partitions for four through nine stations. It compares endpoint allocations with the missing-block obstruction, counts multiplicities on both cubes and checks the incidence and intersection bounds used to combine the pair deficits. It also tests 64 restrictions of joint measurement effects for the entropy argument, with two different completions outside the signal span.
 
 The partial formalization uses Lean 4.24.0 and its standard library. With that toolchain available, run
 
