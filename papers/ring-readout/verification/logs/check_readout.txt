@@ -5,5 +5,7 @@ N=4 codewords=64 success=0.2320292771 score=0.5517766953
 N=5 codewords=256 success=0.1204654314 score=0.5258883476
 N=6 codewords=1024 success=0.0613611219 score=0.5129441738
 Mode weights verified on every edge for N=3..12
+Damped receiver complete, all reports agree for one off-grid input per N=3..6
 Triangle path and two-edge transpose steps verified (N=4..9)
-Deficit coefficients kappa=0.1206922826, c0=0.0728442364
+Five-vector Gram witness verified at t=0.1958233454
+Deficit coefficients kappa=0.3620499787, c0=0.2185164922, 95% slope=0.4427960797
