@@ -1,0 +1,353 @@
+1
+00:00:00,880 --> 00:00:02,332
+Scout, want a ball?
+
+2
+00:00:02,850 --> 00:00:04,105
+How about two?
+
+3
+00:00:04,399 --> 00:00:06,284
+Watch them go around the circle.
+
+4
+00:00:06,590 --> 00:00:07,757
+Which one's ahead?
+
+5
+00:00:08,832 --> 00:00:11,201
+The yellow one! By how much?
+
+6
+00:00:11,854 --> 00:00:12,994
+A quarter of a lap.
+
+7
+00:00:13,784 --> 00:00:16,640
+Now draw a line from
+the middle to each ball.
+
+8
+00:00:16,914 --> 00:00:19,273
+Look at that. Two clock hands!
+
+9
+00:00:19,392 --> 00:00:21,107
+You just compared two clocks.
+
+10
+00:00:21,995 --> 00:00:23,616
+So what's a quantum clock?
+
+11
+00:00:23,731 --> 00:00:27,432
+A clock needs something that repeats,
+like a swinging pendulum.
+
+12
+00:00:27,545 --> 00:00:31,086
+In a quantum clock,
+an atom can give us that steady rhythm.
+
+13
+00:00:31,338 --> 00:00:34,260
+We prepare the atom
+in two energy states at once.
+
+14
+00:00:34,518 --> 00:00:38,136
+The two parts drift in and
+out of step, over and over.
+
+15
+00:00:38,719 --> 00:00:41,700
+We draw a hand to show where
+we are in that rhythm.
+
+16
+00:00:41,966 --> 00:00:44,320
+Physicists call that position the phase.
+
+17
+00:00:45,140 --> 00:00:47,537
+Put one of these clocks
+in each of two labs.
+
+18
+00:00:47,584 --> 00:00:50,548
+We still want to know
+how far ahead the yellow hand is.
+
+19
+00:00:50,615 --> 00:00:53,505
+But atoms don't have little
+hands we can peek at.
+
+20
+00:00:54,039 --> 00:00:55,760
+So how do we compare them?
+
+21
+00:00:56,698 --> 00:01:00,555
+We give the labs one tiny packet
+of light to share. A photon.
+
+22
+00:01:00,681 --> 00:01:04,898
+That one photon is spread across two paths,
+one to each lab.
+
+23
+00:01:05,170 --> 00:01:08,200
+Each lab uses its own clock
+to measure its end.
+
+24
+00:01:08,819 --> 00:01:11,288
+Each reading looks random on its own.
+
+25
+00:01:11,634 --> 00:01:13,800
+But measure the gap
+between those readings,
+
+26
+00:01:13,855 --> 00:01:16,592
+and we have a clue about
+the gap between the clocks.
+
+27
+00:01:17,508 --> 00:01:19,745
+Let's use that clue to make a guess.
+
+28
+00:01:20,090 --> 00:01:23,006
+Play again, with a fresh photon each time.
+
+29
+00:01:23,761 --> 00:01:27,150
+The closer our guesses are,
+on average, the higher we score.
+
+30
+00:01:27,401 --> 00:01:28,904
+And every guess counts.
+
+31
+00:01:29,098 --> 00:01:31,324
+So what's the best score we could get?
+
+32
+00:01:32,213 --> 00:01:34,621
+Imagine we could bring
+all the quantum pieces
+
+33
+00:01:34,676 --> 00:01:36,866
+to one place and measure them together.
+
+34
+00:01:37,105 --> 00:01:38,814
+That's our best possible view.
+
+35
+00:01:38,908 --> 00:01:41,284
+Let's mark that score with a star.
+
+36
+00:01:41,884 --> 00:01:43,922
+Now leave the pieces in separate labs.
+
+37
+00:01:43,969 --> 00:01:46,351
+The labs can send messages to each other.
+
+38
+00:01:46,425 --> 00:01:48,340
+Can they still reach the star?
+
+39
+00:01:49,423 --> 00:01:51,406
+Let's try three labs in a row.
+
+40
+00:01:51,626 --> 00:01:53,698
+The first two share a photon.
+
+41
+00:01:53,885 --> 00:01:55,745
+The last two share another.
+
+42
+00:01:56,278 --> 00:01:58,213
+Want to compare the two ends?
+
+43
+00:01:58,909 --> 00:02:03,155
+The middle lab can compare its two
+links and pass along what it learns.
+
+44
+00:02:03,369 --> 00:02:05,953
+Each pair has its own star to aim for.
+
+45
+00:02:06,416 --> 00:02:10,540
+And in a chain, the labs can reach
+all three stars in the same game.
+
+46
+00:02:11,659 --> 00:02:12,953
+Now connect the ends.
+
+47
+00:02:13,000 --> 00:02:14,469
+We've made a triangle!
+
+48
+00:02:14,720 --> 00:02:17,175
+That extra photon gives us more clues.
+
+49
+00:02:17,655 --> 00:02:19,892
+So the best possible scores go up.
+
+50
+00:02:20,104 --> 00:02:21,480
+And up go the stars.
+
+51
+00:02:22,134 --> 00:02:23,998
+Pick the two bottom labs.
+
+52
+00:02:24,296 --> 00:02:27,647
+With help from the top one,
+they can still reach their star.
+
+53
+00:02:28,228 --> 00:02:31,828
+Can a second pair reach its star
+in that very same game?
+
+54
+00:02:33,070 --> 00:02:34,208
+Here's the surprise.
+
+55
+00:02:34,907 --> 00:02:37,785
+Our math says that if
+one pair reaches its star,
+
+56
+00:02:37,840 --> 00:02:40,039
+every other pair has to fall short.
+
+57
+00:02:41,047 --> 00:02:42,603
+So the extra link helps.
+
+58
+00:02:42,650 --> 00:02:45,556
+But the new stars are too
+high to reach together.
+
+59
+00:02:45,894 --> 00:02:48,360
+The same thing happens on bigger rings.
+
+60
+00:02:48,978 --> 00:02:51,711
+Let the labs share more
+photons on each link,
+
+61
+00:02:51,766 --> 00:02:53,996
+and they can get closer and closer.
+
+62
+00:02:54,198 --> 00:02:57,063
+They still can't quite
+reach those stars together.
+
+63
+00:02:58,262 --> 00:02:59,955
+What else can we do with this?
+
+64
+00:03:00,240 --> 00:03:02,663
+Remember how the yellow hand pulled ahead?
+
+65
+00:03:03,230 --> 00:03:07,316
+A stronger magnetic field can make
+an atom's hand turn faster.
+
+66
+00:03:07,474 --> 00:03:10,004
+Wait the same amount
+of time in both places.
+
+67
+00:03:10,213 --> 00:03:14,134
+Now the gap between the hands tells us
+how different the fields are.
+
+68
+00:03:15,122 --> 00:03:16,881
+Light has a rhythm too.
+
+69
+00:03:17,063 --> 00:03:19,434
+Send it through two pieces of glass.
+
+70
+00:03:20,026 --> 00:03:23,201
+The thicker piece slows
+the wave down for longer.
+
+71
+00:03:23,451 --> 00:03:25,609
+See how the peaks no longer line up?
+
+72
+00:03:25,795 --> 00:03:29,322
+That gap gives us a clue about
+the thickness of the glass.
+
+73
+00:03:30,446 --> 00:03:32,923
+So, clocks, magnets, glass.
+
+74
+00:03:33,055 --> 00:03:37,498
+In all three cases, we're asking
+how far one rhythm is ahead of another.
+
+75
+00:03:37,767 --> 00:03:42,315
+Use the same quantum links and the same
+rules, and you get the same puzzle.
+
+76
+00:03:42,975 --> 00:03:46,937
+Do we want the best answer for one pair,
+or good answers for everybody?
+
+77
+00:03:47,671 --> 00:03:49,074
+What would you pick, Scout?
+
+78
+00:03:50,594 --> 00:03:52,825
+Of course. Both tennis balls.
+
+79
+00:03:54,197 --> 00:03:57,367
+These results are in a working
+draft by Jason Adams.
+
+80
+00:03:57,422 --> 00:04:00,151
+The full argument still
+needs human review.

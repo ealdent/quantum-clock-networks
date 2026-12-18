@@ -1,0 +1,555 @@
+1
+00:00:00,820 --> 00:00:03,452
+Three labs are trying
+to compare their clocks.
+
+2
+00:00:03,966 --> 00:00:07,961
+Give them one more quantum link,
+and every pair can get a better answer.
+
+3
+00:00:08,688 --> 00:00:09,898
+Here's the catch.
+
+4
+00:00:10,111 --> 00:00:12,729
+They can no longer all
+do their best at once.
+
+5
+00:00:13,300 --> 00:00:15,826
+Why would a better network force a choice?
+
+6
+00:00:17,170 --> 00:00:19,858
+To see what we're measuring,
+follow Dobby's gaze.
+
+7
+00:00:20,258 --> 00:00:22,790
+Two tennis balls are circling
+the same track.
+
+8
+00:00:23,712 --> 00:00:24,922
+Freeze the picture.
+
+9
+00:00:25,547 --> 00:00:28,030
+The yellow ball is
+a quarter of a lap ahead.
+
+10
+00:00:29,279 --> 00:00:31,684
+Draw a line from the center to each ball.
+
+11
+00:00:32,182 --> 00:00:35,760
+That lead is now a quarter
+turn between two clock hands.
+
+12
+00:00:36,235 --> 00:00:39,397
+Even as the hands move,
+the gap stays the same.
+
+13
+00:00:40,285 --> 00:00:41,906
+So what's a quantum clock?
+
+14
+00:00:42,021 --> 00:00:45,722
+A clock needs something that repeats,
+like a swinging pendulum.
+
+15
+00:00:45,835 --> 00:00:49,376
+In a quantum clock,
+an atom can give us that steady rhythm.
+
+16
+00:00:49,628 --> 00:00:52,550
+We prepare the atom
+in two energy states at once.
+
+17
+00:00:52,808 --> 00:00:56,426
+The two parts drift in and
+out of step, over and over.
+
+18
+00:00:57,009 --> 00:00:59,991
+We draw a hand to show where
+we are in that rhythm.
+
+19
+00:01:00,257 --> 00:01:02,610
+Physicists call that position the phase.
+
+20
+00:01:03,430 --> 00:01:05,827
+Put one of these clocks
+in each of two labs.
+
+21
+00:01:05,874 --> 00:01:08,838
+We still want to know
+how far ahead the yellow hand is.
+
+22
+00:01:08,905 --> 00:01:11,795
+But atoms don't have little
+hands we can peek at.
+
+23
+00:01:12,329 --> 00:01:14,050
+So how do we compare them?
+
+24
+00:01:14,988 --> 00:01:18,845
+We give the labs one tiny packet
+of light to share. A photon.
+
+25
+00:01:18,972 --> 00:01:23,188
+That one photon is spread across two paths,
+one to each lab.
+
+26
+00:01:23,460 --> 00:01:26,490
+Each lab uses its own clock
+to measure its end.
+
+27
+00:01:27,109 --> 00:01:29,579
+Each reading looks random on its own.
+
+28
+00:01:29,925 --> 00:01:32,095
+But measure the gap
+between those readings,
+
+29
+00:01:32,145 --> 00:01:34,882
+and we have a clue about
+the gap between the clocks.
+
+30
+00:01:35,799 --> 00:01:38,035
+Let's use that clue to make a guess.
+
+31
+00:01:38,380 --> 00:01:41,297
+Play again, with a fresh photon each time.
+
+32
+00:01:42,051 --> 00:01:45,440
+The closer our guesses are,
+on average, the higher we score.
+
+33
+00:01:45,691 --> 00:01:47,194
+And every guess counts.
+
+34
+00:01:47,389 --> 00:01:49,614
+So what's the best score we could get?
+
+35
+00:01:50,503 --> 00:01:52,917
+Imagine we could bring
+all the quantum pieces
+
+36
+00:01:52,967 --> 00:01:55,156
+to one place and measure them together.
+
+37
+00:01:55,395 --> 00:01:57,104
+That's our best possible view.
+
+38
+00:01:57,199 --> 00:01:59,574
+Let's mark that score with a star.
+
+39
+00:02:00,174 --> 00:02:02,212
+Now leave the pieces in separate labs.
+
+40
+00:02:02,259 --> 00:02:04,641
+The labs can send messages to each other.
+
+41
+00:02:04,715 --> 00:02:06,630
+Can they still reach the star?
+
+42
+00:02:07,713 --> 00:02:09,697
+Let's try three labs in a row.
+
+43
+00:02:09,916 --> 00:02:11,988
+The first two share a photon.
+
+44
+00:02:12,176 --> 00:02:14,035
+The last two share another.
+
+45
+00:02:14,568 --> 00:02:16,503
+Want to compare the two ends?
+
+46
+00:02:17,199 --> 00:02:21,445
+The middle lab can compare its two
+links and pass along what it learns.
+
+47
+00:02:21,659 --> 00:02:24,243
+Each pair has its own star to aim for.
+
+48
+00:02:24,706 --> 00:02:28,830
+And in a chain, the labs can reach
+all three stars in the same game.
+
+49
+00:02:30,183 --> 00:02:31,427
+Let's slow down here.
+
+50
+00:02:31,882 --> 00:02:36,548
+To compare the two bottom clocks,
+A and B, we've had just one route.
+
+51
+00:02:37,089 --> 00:02:38,299
+Through C.
+
+52
+00:02:39,006 --> 00:02:41,626
+Now give A and B a photon of their own.
+
+53
+00:02:42,416 --> 00:02:45,117
+We have a direct route,
+and a route through C.
+
+54
+00:02:45,540 --> 00:02:47,540
+A joint measurement can use both.
+
+55
+00:02:48,255 --> 00:02:50,305
+That's why the star moves up.
+
+56
+00:02:50,893 --> 00:02:53,064
+And the same goes for the other two pairs.
+
+57
+00:02:54,383 --> 00:02:57,799
+Why can't the labs just keep
+doing what worked in the chain?
+
+58
+00:02:58,720 --> 00:02:59,930
+Let's try it.
+
+59
+00:03:00,516 --> 00:03:03,245
+When C combines its two links,
+the measurement
+
+60
+00:03:03,295 --> 00:03:05,046
+can shift the timing signal.
+
+61
+00:03:05,609 --> 00:03:07,651
+We'll draw the signal as an arrow.
+
+62
+00:03:07,701 --> 00:03:10,101
+The longer it is, the better our clue.
+
+63
+00:03:11,094 --> 00:03:13,896
+Suppose the arrow flips by half a turn.
+
+64
+00:03:14,519 --> 00:03:17,123
+C knows that happened,
+and sends a message.
+
+65
+00:03:17,854 --> 00:03:20,929
+With only one route,
+we can just turn the arrow back.
+
+66
+00:03:22,594 --> 00:03:24,416
+Now put the direct link back.
+
+67
+00:03:25,062 --> 00:03:28,290
+With this method,
+both routes feed into the same reading.
+
+68
+00:03:28,900 --> 00:03:30,268
+Picture them as waves.
+
+69
+00:03:30,957 --> 00:03:33,907
+When the peaks line up,
+the waves reinforce each other.
+
+70
+00:03:35,180 --> 00:03:37,915
+But what happens when
+the signal through C flips?
+
+71
+00:03:39,005 --> 00:03:41,836
+Its peaks now land
+in the other wave's valleys.
+
+72
+00:03:42,872 --> 00:03:45,711
+They partly cancel, leaving a weaker clue.
+
+73
+00:03:46,587 --> 00:03:49,513
+Even if we know about the flip,
+look at what's left.
+
+74
+00:03:50,743 --> 00:03:53,662
+We can turn that arrow,
+but we can't make it longer.
+
+75
+00:03:55,163 --> 00:03:58,989
+Those weaker readings bring down
+our average. We miss the star.
+
+76
+00:03:59,850 --> 00:04:01,078
+Can we do better?
+
+77
+00:04:01,827 --> 00:04:03,462
+For A and B, yes.
+
+78
+00:04:04,313 --> 00:04:08,057
+Have C mix the light from
+its two links and count photons.
+
+79
+00:04:08,797 --> 00:04:11,523
+There were two photons
+on those links to start with.
+
+80
+00:04:12,313 --> 00:04:14,097
+Say C finds one.
+
+81
+00:04:14,987 --> 00:04:17,900
+That leaves one photon
+shared between A and B.
+
+82
+00:04:18,659 --> 00:04:20,261
+And because C mixed the light,
+
+83
+00:04:20,311 --> 00:04:22,843
+the count doesn't tell
+us which side it's on.
+
+84
+00:04:23,859 --> 00:04:26,668
+That's a second quantum
+link for our bottom pair.
+
+85
+00:04:27,724 --> 00:04:30,744
+Even counting the times
+C gets zero or two,
+
+86
+00:04:30,794 --> 00:04:33,506
+this method earns A and B their star.
+
+87
+00:04:35,050 --> 00:04:36,260
+What did that cost?
+
+88
+00:04:36,805 --> 00:04:39,532
+Remember how two different
+energies gave us a beat?
+
+89
+00:04:40,196 --> 00:04:43,825
+Here, different photon counts
+give C those different energies.
+
+90
+00:04:44,544 --> 00:04:47,844
+Measuring the exact count
+leaves just one energy.
+
+91
+00:04:48,499 --> 00:04:50,774
+There's no longer a beat to read at C.
+
+92
+00:04:51,700 --> 00:04:54,023
+That's fine for comparing A with B.
+
+93
+00:04:54,644 --> 00:04:57,650
+But both of the other
+comparisons need C's clock.
+
+94
+00:04:59,220 --> 00:05:00,836
+So C has two jobs.
+
+95
+00:05:01,416 --> 00:05:04,135
+It's a bridge for one pair,
+and a clock for the others.
+
+96
+00:05:05,125 --> 00:05:08,338
+Could a more delicate measurement
+do both jobs perfectly?
+
+97
+00:05:09,438 --> 00:05:12,090
+That's the question we tackled
+in our working draft.
+
+98
+00:05:12,376 --> 00:05:15,722
+We considered every way the labs
+could measure their own pieces
+
+99
+00:05:15,772 --> 00:05:17,012
+and exchange messages.
+
+100
+00:05:18,206 --> 00:05:20,979
+We found that if one pair
+reaches its new star,
+
+101
+00:05:21,029 --> 00:05:23,071
+every other pair must fall short.
+
+102
+00:05:24,479 --> 00:05:26,035
+So the extra link helps.
+
+103
+00:05:26,082 --> 00:05:28,988
+But the new stars are too
+high to reach together.
+
+104
+00:05:29,325 --> 00:05:31,792
+The same thing happens on bigger rings.
+
+105
+00:05:32,410 --> 00:05:35,147
+Let the labs share more
+photons on each link,
+
+106
+00:05:35,197 --> 00:05:37,427
+and they can get closer and closer.
+
+107
+00:05:37,629 --> 00:05:40,494
+They still can't quite
+reach those stars together.
+
+108
+00:05:41,693 --> 00:05:43,386
+What else can we do with this?
+
+109
+00:05:43,672 --> 00:05:46,095
+Remember how the yellow hand pulled ahead?
+
+110
+00:05:46,662 --> 00:05:50,748
+A stronger magnetic field can make
+an atom's hand turn faster.
+
+111
+00:05:50,905 --> 00:05:53,436
+Wait the same amount
+of time in both places.
+
+112
+00:05:53,645 --> 00:05:57,565
+Now the gap between the hands tells us
+how different the fields are.
+
+113
+00:05:58,554 --> 00:06:00,312
+Light has a rhythm too.
+
+114
+00:06:00,495 --> 00:06:02,865
+Send it through two pieces of glass.
+
+115
+00:06:03,458 --> 00:06:06,633
+The thicker piece slows
+the wave down for longer.
+
+116
+00:06:06,882 --> 00:06:09,041
+See how the peaks no longer line up?
+
+117
+00:06:09,226 --> 00:06:12,754
+That gap gives us a clue about
+the thickness of the glass.
+
+118
+00:06:13,878 --> 00:06:16,355
+So, clocks, magnets, glass.
+
+119
+00:06:16,486 --> 00:06:20,929
+In all three cases, we're asking
+how far one rhythm is ahead of another.
+
+120
+00:06:21,199 --> 00:06:25,746
+Use the same quantum links and the same
+rules, and you get the same puzzle.
+
+121
+00:06:26,407 --> 00:06:30,369
+Do we want the best answer for one pair,
+or good answers for everybody?
+
+122
+00:06:31,538 --> 00:06:32,748
+And Dobby?
+
+123
+00:06:33,615 --> 00:06:35,477
+He's keeping both tennis balls.
