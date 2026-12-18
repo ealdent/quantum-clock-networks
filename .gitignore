@@ -2,10 +2,10 @@
 __pycache__/
 *.py[cod]
 .DS_Store
-formal/.lake/
-formal/*.olean
-formal/Check*.lean
-paper/*.aux
-paper/*.out
-paper/*.log
-paper/*.synctex.gz
+**/formal/.lake/
+**/formal/*.olean
+**/formal/Check*.lean
+**/paper/*.aux
+**/paper/*.out
+**/paper/*.log
+**/paper/*.synctex.gz
