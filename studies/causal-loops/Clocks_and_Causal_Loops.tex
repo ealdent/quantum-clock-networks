@@ -1,0 +1,393 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.91in,top=0.92in,bottom=0.9in,headheight=15pt]{geometry}
+\usepackage{fix-cm}
+\usepackage{amsmath,amssymb,graphicx,booktabs,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{122C42}\definecolor{sea}{HTML}{006D70}\definecolor{light}{HTML}{E9F5F3}\definecolor{warm}{HTML}{A3402B}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Clocks and causal loops},pdfauthor={Research draft for Jason Adams}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\sffamily\small QUANTUM CLOCK NETWORKS\quad /\quad RESEARCH NOTE}
+\fancyhead[R]{\color{ink}\sffamily\small 18 DEC 2026}
+\fancyfoot[L]{\color{ink}\sffamily\footnotesize Private draft for Jason Adams \quad $\cdot$ \quad Candidate results for verification}
+\fancyfoot[R]{\color{sea}\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.35pt}\renewcommand{\footrulewidth}{0pt}
+\linespread{1.065}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\newcommand{\pg}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{p#1}{\color{warm}\sffamily\bfseries #1}\par{\color{ink}\sffamily\bfseries\fontsize{20}{23}\selectfont #2\par}\vspace{3pt}}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{sea}#1}\par\nopagebreak}
+\newcommand{\point}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-18pt\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\tr}{\operatorname{Tr}}\newcommand{\diam}{\operatorname{diam}}\newcommand{\E}{\mathbb E}\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle #1|}\newcommand{\id}{\mathbb I}\newcommand{\ar}[2]{\href{https://arxiv.org/abs/#1}{#2}}\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\code}[1]{\texttt{#1}}
+\begin{document}
+\pdfbookmark[1]{The question}{start}
+{\fontsize{32}{35}\selectfont\sffamily\bfseries\color{ink}Clocks and causal loops\par}
+{\sffamily\large\color{sea}Can a stationary quantum world contain the cause of its own history?\par}
+\vspace{5pt}
+Suppose a future astronomer measures Hawking radiation. Did that reading bring about the history that produced the astronomer? Quantum theory lets a later result change what we infer about the past. A stronger claim would let a choice of what to measure change the past itself. A test of that claim has to compare different choices of action.
+\point{\textbf{The main result.} In a finite network, if we can repeat the same process independently and each laboratory can compare matching inputs and prepare matching outputs across repetitions, consistency forces at least one common order of the laboratories. One fixed local comparison on $2n$ replicas suffices for $n$ laboratories. The comparison needs no shared clock phase. In the worst case all $2n$ are necessary with phase-covariant controls.}
+\hd{Three consequences}
+\textbf{A loop can survive one use.} A known three-party example gives a unique answer to every local choice. Joining two instances lets a single bit flip move it between two answers and no answer. This is a counterexample to reasoning from one consistent history alone.
+\par\textbf{Repeated experiments can share a hidden direction.} Under infinite exchangeability a consistent family with the comparison access above is a mixture of fixed-order components. For a ring we compute the least correlation between trials needed to keep the same apparent loop in the average.
+\par\textbf{What can many observers agree on?} In a stationary model with an isolated finite clock, perfect copies of its exact tick across many observers require an interaction that reaches every reader at once. A robust bound survives errors. A constructive example lets arbitrarily many readers agree on coarse time with a fixed clock size at fixed accuracy, using just $O(\log m)$ levels per reader for $m$ observers under the stated readout. With independent reader Hamiltonians, even arbitrary local decoders need logarithmic energy bandwidth and logarithmically many distinct levels for fixed joint accuracy above chance. With two ticks and no communication, the best probability that everyone is right approaches $81.83\%$ (p. 18).
+\hd{Scope and provenance}
+These are finite-dimensional mathematical results. A repeatable laboratory process is a stronger assumption than the existence of a single universe. We assume physical subsystems, the input and output roles of their ports, and specified allowed operations. We derive neither those roles nor a universal origin, duration or preferred direction of time.
+\par\small Prepared for Jason Adams with mathematical development, writing, code and checking by OpenAI ChatGPT. Theorems below are candidates for independent review. Claims about new contributions exclude established results and carry no priority guarantee. See pp. 2 and 21 for sources and verification.
+\pg{01}{What the literature already settles}
+\small
+\hd{A universe that helps cause itself}
+\ar{astro-ph/9712344}{Gott and Li (1998)} considered a universe with a closed-timelike-curve region in its ancestry. Their assumptions already include spacetime geometry. \doi{10.1103/PhysRevD.44.3197}{Deutsch (1991)} imposed a fixed-point condition on a density operator traversing a loop. \doi{10.1103/PhysRevLett.106.040403}{Lloyd et al. (2011)} studied a different prescription using postselection. A fixed point of a quantum channel, a consistent classical story and a normalized quantum process are three different requirements.
+\hd{Loops under changes of local action}
+\ar{1703.00779}{Baumeler et al.} give consistent reversible extensions of classical examples with cyclic dependencies. \ar{2004.12921}{Baumeler and Tselentis} show that under unrestricted deterministic interventions, the existence of a setting with multiple fixed points is equivalent to the existence of some setting with none. \ar{2609.39735}{Dourdent et al. (2026)} distinguish cyclic causation from forbidden signalling loops for deterministic classical processes. These results answer much of the original logical question.
+\hd{Relational time and the role of the observer}
+\doi{10.1103/PhysRevD.27.2885}{Page and Wootters} express change through conditional states. \ar{2312.05202}{Alonso-Serrano, Schuster and Visser} explicitly ask about time travel in that construction. \ar{2409.06479}{Chataignier et al.} explain the limitations of cycle counting. \ar{2105.02304}{Baumann et al.} embed controlled orders in clock histories. \ar{2603.08845}{Baumann and Lock (2026)} emphasize the distinction between changing a history and implementing an intervention. \ar{2603.12283}{Ferradini et al.} connect direction-neutral tensor networks to operational signalling. \ar{2610.09845}{Strasberg} studies redundant records of past events. We distinguish those from the current phase copied into multiple readers.
+\hd{The closest overlap with the comparison result}
+\ar{1706.05532}{Jia and Sakharwade} give a support criterion for products. \ar{1806.10374}{Allard Gu\'erin et al.} prove a composition obstruction. A \href{https://hexagonmath.org/2612.03659v1}{preprint by Lin Tao}, posted 18 December 2026 and labelled primarily AI-generated, states the unrestricted $n$-copy bound, shortest blocking families, schedule variants and stability exponent $1/n$. We rederive the needed combinatorics and give it full prior-art credit. \ar{2508.17075}{Ibnouhsein} considers symmetry of the process with unrestricted operations. Here the \emph{controls} are restricted.
+\point{The specific questions pursued here concern a single phase-independent test, the exact frequency cost of hiding a loop, the correlations needed to repeat it, and the locality cost of copying a clock reading. The targeted search found no exact match to this combination.}
+\normalsize
+\pg{02}{One use, two uses, and one flipped bit}
+A consistent set of equations can determine every answer without putting one laboratory first. Start with the known three-party binary process of the Ara\'ujo--Feix and Baumeler--Wolf family, up to conventions. Laboratories output $a,b,c$. The environment returns the inputs
+\[
+ (x_A,x_B,x_C)=w(a,b,c)=((1-b)c,\ (1-c)a,\ (1-a)b).
+\]
+Each laboratory freely chooses a deterministic function from its input bit to its output bit. Consistency demands exactly one solution of $x=w(f_A(x_A),f_B(x_B),f_C(x_C))$. Checking the eight candidate triples for each of the $4^3$ choices gives exactly one every time. The finite verification is in \code{Loop.lean}. Convex mixing of local functions gives normalized stochastic probabilities. A diagonal encoding also works against local quantum channels, since only their classical transition probabilities enter.
+\hd{Why there is no universally first laboratory}
+Hold $c=0$. Then $x_B=a$ and $x_A=0$. Hold $c=1$. Then $x_A=1-b$ and $x_B=0$. The direction available between $A$ and $B$ depends on $C$. Cyclic symmetry gives the other pairs. These choices exhibit several possible directions. They do not send a freely chosen message around a closed path within one use.
+\hd{A specific failure of independent reuse}
+In two copies, set $c_1=0,c_2=1$, $b_1=a_2=0$ and $b_2=x_{B1}$. Alice can choose either rule below using $x_{A2}=1-b_2$. The other nontrivial input is $x_{B1}=a_1$.
+\begin{center}
+\begin{tabular}{lll}
+\toprule Alice's rule & Reduced equation & Solutions for the two copies\\\midrule
+$a_1=1-x_{A2}$ & $x_{B1}=x_{B1}$ & Two, one for each bit\\
+$a_1=x_{A2}$ & $x_{B1}=1-x_{B1}$ & None\\\bottomrule
+\end{tabular}
+\end{center}
+For the first rule the two input triples are $(0,b,0)$ and $(1-b,0,b)$, $b\in\{0,1\}$. No auxiliary choice fixes $b$. In the second case there is no consistent history. A determined unique answer to every one-use experiment therefore gives no guarantee about unrestricted joint access to two independent repetitions.
+\point{\textbf{Which premise fails?} A laboratory with strictly sequential access may have to emit its first output before receiving its second input. Alice then cannot implement the proposed wiring. That ordering restriction is physical information. The rest of this note tests exactly what follows when the specified joint access is available.}
+\pg{03}{Reconstructing order from a tensor}
+\small
+Let $n\ge2$ laboratories have finite input and output spaces $I_i,O_i$ of dimensions $u_i,v_i$. Choose a Choi convention in which a channel has matrix $M_i\ge0$ with $\tr_{O_i}M_i=\id_{I_i}$. Set $D_O=\prod_i v_i$, $D=\prod_i u_i v_i$. A candidate process is $W=D_O\rho$ for a density matrix $\rho$. Normalization requires
+\[
+ N_\rho(M)=D_O\tr[\rho\,\bigotimes_i M_i]=1
+\]
+for every allowed tuple of deterministic channels. This is an extra test on a stationary state. A state by itself only assigns probabilities to measurements. We adopt the standard complex finite-dimensional process model and its linear probability rule.
+\hd{The support criterion}
+Take Hermitian bases on elementary wires with $B_0=\id$ and $\tr(B_aB_b)=d\delta_{ab}$ on a wire of dimension $d$. Write $\rho=D^{-1}\sum_t x_t B_t$ using product words, $x_0=1$. Use only nonzero coefficients. Let $I(t),O(t)$ list the ports with active (traceless) input and output factors.
+\par A fixed total order is compatible precisely when the last active port of each nonscalar word has input activity alone. Indeed the last laboratory's output must factor out as a maximally mixed wire in $\rho$. Trace away that laboratory and repeat the condition on the remaining marginal. These are the recursive deterministic quantum comb normalizations. In this basis each recursion retains exactly the words avoiding the removed laboratory. Conversely factoring at each step gives all the recursions, including normalization.
+\par A family of words \emph{blocks} if $S=\bigcup O(t)\ne\varnothing$ and $\bigcup I(t)\subseteq S$. The latest port in $S$ rules out an order. Conversely remove any port with no active output among remaining words, discarding the words touching it. If stuck with ports left, their surviving words block. Selecting one word per remaining output suffices. Hence a blocker of size at most $n$ exists exactly when there is no compatible order. Repeat selected words to reach length $n$.
+\hd{A clock-independent reconstruction procedure}
+For each remaining set $S$ and $i\in S$ compute, with $\rho_S$ its marginal,
+\[
+ L_i(S)=\tr\rho_S^2-v_i^{-1}\tr[(\tr_{O_i}\rho_S)^2].
+\]
+This is the squared Hilbert--Schmidt norm after subtracting the maximally mixed $O_i$ factor times the rest. Its zeros give exactly the possible next deletions in the recursion. Branch over all zeros to list all compatible orders. A zero does not guarantee the rest succeeds. With two copies of the \emph{state}, each purity is a product-of-swaps expectation, without a phase origin. This access differs from plugging channels into two copies of a process. Exact zeros require an ideal limit.
+\normalsize
+\pg{04}{One comparison for every possible order}
+\small
+\textbf{Theorem 1 (candidate).} Assume the tensor assigned to $2n$ replicas is $\rho^{\otimes 2n}$ up to regrouping. Each laboratory can access its $2n$ inputs and prepare its $2n$ outputs together. Partition the replicas into two matched blocks of $k=n$. At port $i$ put $U_i=u_i^k$, $V_i=v_i^k$ and let $F_I,F_O$ swap its two input and output blocks respectively. For any fixed $0<\lambda\le1/2$, use the single channel
+\[
+ J_i=V_i^{-2}\left[\id+\lambda F_I\otimes(F_O-\id/V_i)\right].
+\]
+Then $N_{\rho^{\otimes 2n}}(J)=1$ exactly when $\rho$ admits a compatible fixed order. Otherwise this expression is strictly greater than one. The theorem applies even when one-use validity has yet to be established.
+\hd{Physical content of the channel}
+Measure swap parity $s=\pm1$ on the inputs and prepare $[\id+s\lambda(F_O-\id/V_i)]/V_i^2$. Its eigenvalues are nonnegative and its trace is one since $\tr F_O=V_i$. Swap projectors are real, so transposing the measured effect gives the displayed Choi matrix. The channel commutes with identical changes of basis on the two input blocks and independently on the two output blocks. Each swap is a product of $k$ disjoint pair swaps. To prepare the output, draw pair signs $t_j=\pm1$ with probabilities
+\[
+ \left[1+s\lambda\left(\prod_jt_j-v_i^{-k}\right)\right]\prod_j\left[(1+t_j/v_i)/2\right]
+\]
+and prepare the maximally mixed state on each selected pair sector. This uses a classical parity record. It needs neither a phase reference nor a global entangling operation across laboratories. Pair matching, storage and the ability to supply these states are real resources. Covariance alone does not guarantee a given apparatus can implement them.
+\hd{Proof by a sum of squares}
+For a length-$k$ word chain $w=(t_1,\ldots,t_k)$ let $x_w=\prod_j x_{t_j}$. Expand both blocks. The identity $\tr[F(A\otimes B)]=\tr(AB)$ kills unequal basis labels. At a port the identity summand of the comparison selects scalar labels in both blocks. The centered output swap removes scalar outputs. Thus the local diagonal weights are $1$ for inactive ports, zero for input-only ports and $b_i=\lambda/(U_iV_i)$ for any active output. Multiplying gives the exact identity
+\[
+ \boxed{N_{\rho^{\otimes 2k}}(J)-1=
+ \sum_{w\ \mathrm{blocks}} x_w^2 \prod_{i\in\cup_j O(t_j)} b_i.}
+\]
+Only the all-scalar word gives the baseline one. All surviving terms have positive weight. The previous page with $k=n$ completes the proof. An excess diagnoses an inconsistent set of assumptions. No physical experiment yields a total probability greater than one.
+\normalsize
+\pg{05}{When missing clock phases double the cost}
+\small
+Use a time translation on each laboratory's Choi space with generator $G_i=H_{O_i}-H_{I_i}^{T}$ (identities suppressed). Permit local channels commuting with the collective generator over replicas. The input sign accounts for the dual input. Stationarity below uses this convention. A Choi density commuting with $\sum_i G_i$ represents an ordinary stationary state with a dual input Hamiltonian after adding a harmless scalar shift.
+\hd{The exact obstruction}
+In an energy eigenbasis use matrix units off diagonal, traceless diagonal basis elements, and identity. These are orthogonal frequency eigenoperators. At $k$ replicas a failure of normalization is possible exactly if a blocking word of length $k$ has net frequency zero separately at every port. Indeed allowed channels span the depolarizing point plus all invariant Hermitian perturbations with zero output partial trace, by taking sufficiently small perturbations of either sign. Expand the multilinear normalization about that point. Requiring unity for every independent perturbation kills each nonconstant coefficient. Complexifying the perturbations separates individual matrix units. The forbidden terms are exactly those just described. The same proof dropping the frequency condition gives the unrestricted test. This uses full access to the indicated channel class.
+\par If the first unrestricted failure is at $k_*$, taking each term and its adjoint shows
+$k_*\le k_{\rm cov}\le2k_*$. The fixed comparison of Theorem 1 achieves the upper bound without knowing the offending terms.
+\hd{A stationary ring with a sharp threshold}
+On each edge $i$ let $Q_i$ be the product of single raising matrix units on output $i$ and input $i+1$, each of gap $g_i$ in positive integer units, with identities elsewhere. Put $E_i=Q_i+Q_i^\dagger$ and
+\[
+ \rho_\epsilon=D^{-1}(\id+\epsilon\sum_i E_i),\qquad 0<\epsilon<1/n.
+\]
+Each $E_i$ has norm one and total Choi charge zero. Positivity follows by the triangle inequality. Each term has an input-only endpoint, so every one-use normalization holds. Blocking requires all edges, hence $k_*=n$. Let $s_i$ be the signed count of edge $i$. Neutrality requires $g_i s_i=F$ independent of $i$. If $F=0$, each edge needs both signs. Otherwise $|F|$ is a positive multiple of $L=\operatorname{lcm}(g_1,\ldots,g_n)$. Both minimum counts are attainable and extra slots can be scalar. Thus
+\[
+ \boxed{k_{\rm cov}=\min\left\{2n,\ \sum_i L/g_i\right\}.}
+\]
+For gaps $(3,1,\ldots,1)$ the second count is $3n-2\ge2n$. Identical three-level wires of energies $0,1,3$ suffice. With $r$ gaps one and $n-r$ gaps two, $0<r<n$, the threshold is $n+r$. For three laboratories the possible thresholds already fill the entire interval.
+\begin{center}\includegraphics[width=.89\linewidth]{gaps.pdf}\end{center}
+\normalsize
+\pg{06}{How much can a small defect hide?}
+\small
+\hd{The same worst case with identical qubits}
+For $n\ge3$ take qubits of equal unit gap. Index ports from zero. A term may carry several local charges. At source 0 use both input and output for charge $-2$, with input charges $+1$ at 1 and 2. At source 1 use both for $-2$, with input charges $+1$ at 0 and 2. Each remaining source $i$ has output charge $-1$ and input charge $+1$ at $i+1\pmod n$. Realize each charge by the appropriate raising or lowering matrix unit with the dual input sign. Include each term with its adjoint and the same positive coefficient as on page 6.
+\par Each term has an input-only target and zero total charge. The directed cycle within these requirements forces coverage of every source. Local neutrality first gives $s_0=2s_1$ and $s_2=s_0+s_1$, then $s_i=s_2$ for $i\ge2$. The nonzero solution costs at least $3n-3\ge2n$. Zero flux costs $2n$, attained in pairs. This variant uses interactions involving three laboratories. For two identical nondegenerate qubit laboratories the worst threshold for globally invariant valid processes without a fixed order is three. Each direction must have a word with an output at its source and only input at its target. Its charge vector is zero or $\pm(1,-1)$. Match two neutral words, orient two charged words oppositely, or pair the only charged direction with its adjoint and add a neutral reverse word. A diagonal $Z\otimes Z$ link and an opposite raising pair plus adjoint attain three.
+\hd{Stability for the single comparison}
+Let $\eta=N(J)-1$ for the fixed $2n$ test, $\beta=\prod_i b_i$, and $\delta=(\eta/\beta)^{1/(2n)}$. If $\delta<1$, remove all nonscalar basis coefficients with $|x_t|\le\delta$. The survivors admit an order. Otherwise a length-$n$ blocking word would contribute more than $\eta$. Write the retained density candidate as $A$. Orthogonality gives $\|\rho-A\|_\infty\le\|\rho-A\|_2\le r=\sqrt{D}\delta$. Therefore $\sigma=(A+r\id)/(1+Dr)$ is positive, normalized and ordered, with
+\[
+ \tfrac12\|\rho-\sigma\|_1\le \frac{3Dr}{2(1+Dr)}.
+\]
+Indeed the numerator of the difference is $\rho-A+Dr(\rho-\id/D)$. For larger defects use the trivial trace-distance bound one.
+\par In the qubit ring, every order forbids some edge $i$. Since $\tr(\rho E_i)=\epsilon/2$, the trace distance to that order is at least $\epsilon/4$, attained for a suitable order by deleting just that edge. All surviving length-$n$ words traverse the ring once. Thus $\eta=n!(\epsilon^2/2)^n\beta$, giving the sharp exponent $1/(2n)$. Small signals can be extraordinarily difficult to resolve. Copy count is not statistical sample complexity.
+\normalsize
+\pg{07}{What if repetitions share a memory?}
+\small
+\textbf{Theorem 2 (candidate).} Let $\Omega_j$ be positive trace-one tensors on $j$ identical trials for every $j$, permutation symmetric and consistent under ordinary partial trace. If just the $2n$-trial comparison of Theorem 1 gives one, the family has a representation
+\[
+ \Omega_j=\int \sigma^{\otimes j}\,d\mu(\sigma)
+\]
+with almost every $\sigma$ compatible with a fixed order. The order may depend on $\sigma$. Conversely such families pass every grouped deterministic-channel test at every size.
+\par\textbf{Proof.} Apply the finite-dimensional infinite quantum de Finetti theorem to states [p. 21]. The excess is linear in $\Omega_{2n}$ and nonnegative on every tensor power by Theorem 1, so vanishes almost everywhere. In the reverse direction, copies of a common ordered comb remain ordered when the corresponding ports are grouped. Integrate. The new hypothesis relative to ordinary exchangeable trials is the ability to run the comparison between trials.
+\hd{A measurable price for a loop in the marginal}
+Let $\rho=\Omega_1$ and $F$ swap two whole trials. The excess overlap is
+\[
+ V=\tr(F\Omega_2)-\tr\rho^2=\int\|\sigma-\rho\|_2^2\,d\mu.
+\]
+Hence $V=0$ forces a common ordered process. Pairwise independence suffices. For the qubit ring on p. 6, put $y_i=2\tr(\sigma E_i)$. At least one $y_i$ vanishes in each component. Since $\E y_i=\epsilon$, Cauchy--Schwarz gives
+\[
+ n^2\epsilon^2\le\E(\sum_i y_i)^2\le(n-1)\E\sum_i y_i^2,
+ \qquad \boxed{V\ge\frac{n\epsilon^2}{2D(n-1)}}.
+\]
+The last step is projection onto the orthogonal $E_i$ of squared norm $D/2$. Equality holds by choosing one missing edge uniformly once and retaining it across all trials. Set the other coefficients to $n\epsilon/(n-1)$. Every component is positive and ordered. This is a squared-norm cost, with no conversion to bits of physical memory assumed.
+\hd{Dropping exact exchangeability}
+Given arbitrarily large joint density tensors with common single-trial marginal, average over ordered samples without replacement. If the mean comparison excess on distinct $2n$-tuples tends to zero, compactness and a diagonal subsequence give an infinite exchangeable limit. Partial tracing a sampled tuple gives the smaller sampled marginal. Every limiting mean pair overlap therefore obeys the same bound. This applies, for example, if all required joint tests pass and mean pair correlations vanish, in which case the common marginal must itself admit a fixed order. No dynamics or uniform mixing rate is assumed.
+\normalsize
+\pg{08}{Can a clock reading select its own cause?}
+\small
+The comparison theorem concerns an operational process. The following bridge specifies when a stationary clock can change the order read from a candidate process. Set $\hbar=1$. Take an isolated clock $C$ and a world $R$ with $[\varrho,H_C+K_R]=0$, and use clock effects $P(t)=e^{-itH_C}P(0)e^{itH_C}$. The group parameter labels internal readings. It need not represent a physical preparation in external time.
+\hd{Free motion preserves every compatible order}
+If the conditional state exists, its denominator is constant, and moving the clock rotation through the trace gives
+\[
+ \sigma_R(t)=\frac{\tr_C[(P(t)\otimes\id)\varrho]}{\tr[(P(t)\otimes\id)\varrho]}
+             =e^{-itK_R}\sigma_R(0)e^{itK_R}.
+\]
+If the evolution factors over the individual input and output wires and an unobserved remainder, the reduced Choi density $\rho(t)$ is a product rotation of $\rho(0)$. All $L_i(S)$ and the swap excess are invariant. Thus \emph{every compatible order is the same at every reading}. The same holds if both blocks of the repeated test share an unknown common phase. Averaging the identical excesses cannot repair failure. Independently randomizing the phase of each trial changes the premise.
+\par More quantitatively write $K_R=K_{\rm free}+V$ with $K_{\rm free}$ of that factorized form. In the interaction picture, integrating the commutator norm after centering $V$ gives
+\[
+ \tfrac12\|\rho(t)-U_{\rm free}(t)\rho(0)U_{\rm free}^\dagger(t)\|_1
+       \le |t|\diam(V)/2,
+\]
+where $U_{\rm free}$ denotes the wire factors and $\diam$ is spectral width. A measured gain of $s$ in trace distance from a previously compatible order therefore costs $|t|\diam(V)\ge 2s$. A pure conditional state on all wires cannot itself be a repeatable process if every output is nontrivial. The last output would have to factor out maximally mixed. A discarded subsystem or a different interface is then essential.
+\hd{The bootstrap question as an intervention test}
+A first measurement does not appear in the conditional-state equation. If an early record $r$ and a later choice $z$ occur in that order in every component, summing the later outcomes gives $p(r\mid\mathrm{do}(z))$ independent of $z$, provided the other instruments, processes and component weights are unchanged by that intervention. This follows by contracting the normalized later channels from the last port backwards. Conditioning on a particular future outcome can change the inferred distribution. It cannot by itself establish the intervention dependence.
+\point{Artificial clocks and black holes face the same logical test. A future reading would have to change an earlier observable under a freely varied action, or the proposed self-dependence needs a different, explicitly stated meaning.}
+\normalsize
+\pg{09}{The cost of perfect clock records}
+\small
+For $d\ge2$ let $H_C\ket{j}=j\omega\ket{j}$, $0\le j<d$, $\omega>0$, and let $\ket{t}_F=d^{-1/2}\sum_j e^{-2\pi ijt/d}\ket j$ be its $d$ orthogonal ticks. A record means that a fixed measurement on each of $m\ge1$ disjoint reader subsystems guesses a label $b(t)$ of this measurement with probability one. Partition projectors are $P_b=\sum_{t:b(t)=b}\ket t_F\!{}_F\bra t$. Assume stationarity for $H_C+K$, with $K=\sum_\alpha L_\alpha+V$ on the world. Each $L_\alpha$ omits at least one reader. It may touch arbitrary mediators. $V$ contains the residual terms.
+\hd{Theorem 3 (candidate, exact optimum)}
+Over all such worlds with unrestricted ancillary space, the least possible spectral width is
+\[
+ \boxed{\min\diam V=2\inf\{\|H_C-A\|_\infty:A=A^\dagger,\ [A,P_b]=0\text{ for all }b\}.}
+\]
+All unqualified operator norms are spectral norms. For full ticks the answer is $(d-1)\omega$. For a binary partition $P,\id-P$ it is $2\|PH_C(\id-P)\|_\infty$. Every nonconstant coarse label therefore costs something even when the record is only one bit.
+\hd{Proof of necessity}
+Locally dilate the reader measurements to orthogonal projections $R_{ib}$ using private ancillas, extending $K$ by identities. A stationary mixture can be decomposed into pure energy eigenvectors. Zero error holds in every positive-weight component. In one, write $\Psi=\sum_j\ket j\chi_j$. Then $K\chi_j=(E-j\omega)\chi_j$, so the nonzero vectors are orthogonal. Perfect agreement gives $R_{ib}\Psi=P_b\Psi$, suppressing identity factors. Consequently $[\rho_C,P_b]=0$ by tracing over the world. Thus $p_j=\|\chi_j\|^2$ equals $p_l$ whenever $(P_b)_{jl}\ne0$.
+\par Each $P_b$ is circulant in energy. Its nonzero offsets, over all $b$, generate a subgroup of $\mathbb Z_d$, say the multiples of $q$ with $q\mid d$. The weights are constant on each coset. Choose an occupied coset. The normalized $\chi_j$ there identify an invariant record subspace for every $R_{ib}$, with matrix $P_b^T$ restricted to that coset. This follows by comparing coefficients in $R_{ib}\Psi=P_b\Psi$. A term omitting reader $i$ commutes with its projections. After compression it still commutes with every $P_b^T$ because those reader projections preserve the subspace. The compression of $K$ is $E\id-H_C$. Centering $V$ costs at most $\diam(V)/2$ in operator norm. Transposing proves the lower bound on that coset.
+\par The cosets $r+qj$, $0\le r<q$, have identical projector matrices and clock energies differing only by a scalar. The optimal error on one extends to all by direct sum, and restriction cannot increase it. This proves necessity without assuming a fully populated clock spectrum.
+\normalsize
+\pg{10}{Attainment, and the effect of distance}
+\small
+\hd{A stationary construction attaining the minimum}
+Use a world ancilla with basis indexed by ticks. Set $w_t=\ket t_{\rm anc}\ket{b(t)}^{\otimes m}$ and $\Psi=d^{-1/2}\sum_t\ket t_F w_t$. In the tick basis put $-A^T$ on the ancilla for an optimal block-diagonal $A$. It acts within each label. On the span of the $w_t$ put $V=-(H_C-A)^T$ in that basis and extend by zero. This makes $\Psi$ a zero-energy eigenvector. The width is at most twice the optimal norm, so necessity proves equality. The finite-dimensional minimum exists by closure and boundedness of a minimizing sequence.
+\par For exact ticks, a diagonal-in-time $A$ has identical mean in both extremal energy modes. Testing them gives twice the norm at least $(d-1)\omega$, and the scalar midpoint suffices. For two labels the off-diagonal block is untouched by any admissible $A$ and retaining just that block and its adjoint attains the minimum.
+\par If $P$ selects a fraction $p$ of ticks, write $a_j=\bra j P\ket0$. Then $\sum_{j>0}|a_j|^2=p(1-p)$ and $|a_j|=|a_{d-j}|$. Since $\|[H_C,P]\|=\|PH_C(\id-P)\|$, testing the commutator on $\ket0$ and pairing $j,d-j$ gives
+\[
+ \diam V\ \ge\ 2\omega\sqrt{\sum_{j>0}j^2|a_j|^2}\ \ge\ d\omega\sqrt{p(1-p)}.
+\]
+For even $d$ alternating labels have only the nonconstant offset $d/2$, attaining the last bound. More generally a block label may hide substantial dynamics within each label.
+\hd{An independent two-reader accuracy test}
+Let $p_A,p_B$ be the success probabilities for the exact tick. At $t_*=\pi/(d\omega)$ stationarity rotates the second reader's measurement along with the clock. If the rotated measurement still commutes with the first, the two guesses have a joint measurement. Conditioning on its two outcomes bounds the sum of correct probabilities by the largest eigenvalue of the sum of two rank-one tick projectors. Their largest possible overlap is the geometric sum at a half tick. Thus
+\[
+ p_A+p_B\le 1+\frac{1}{d\sin(\pi/(2d))}.
+\]
+Commutation holds for noninteracting readers on separate factors. If a compatible substitute for the rotated measurement changes the second success probability by at most $\delta$, add $\delta$ to the bound. For example, replacing evolution by a split Hamiltonian across a cut costs at most $|t_*|\diam(K_{\rm cut})/2$ for the removed cross-cut terms. For $d=2$, $\ket{100}/\sqrt2+(\ket{010}+\ket{001})/2$ at equal gaps, measured in the two-tick bases, saturates the bound with both probabilities $0.853553\ldots$.
+\normalsize
+\pg{11}{A robust bound for many observers}
+\small
+Perfect agreement is a strong requirement. Here is a bound with correlated errors and interacting readers. Suppose $m>2k$ and each $L_\alpha$ touches at most $k$ readers. Put
+\[
+ J=\sum_\alpha\diam L_\alpha,\quad r=\frac{m-2k}{4m},\quad
+ g=\omega\lfloor d/2\rfloor,\quad B=\Pr(e>r),\quad \epsilon=\E e,
+\]
+where $e$ is the fraction of wrong exact-tick guesses in a simultaneous comparison. Allow any additional full-system term $V$, including clock coupling. For $H=H_C+\sum L_\alpha+V$ put $h=\diam V+\|[\varrho,H]\|_1$.
+\hd{Theorem 4 (candidate)}
+\[
+ \boxed{g(1-2B)\le h+\frac{kJ}{mr}B,\qquad
+ g(1-4\epsilon)\le h+\frac{kJ}{mr^2}\epsilon.}
+\]
+For fixed $k,g>0$, $h=0$, and $J\le jm$ with constant $j$, even arbitrarily many readers have limiting inferior mean error at least $g/(4g+16kj)$. This bounds the actual disagreement with the finest clock label. Redefining the task changes the bound.
+\hd{Proof}
+Let $a=\lfloor d/2\rfloor$ and $Z$ shift each clock energy index $l$ to $l+a\bmod d$. In the tick basis write its eigenvalues as $z_t$. Weight the same shift by $g/(E_{l+a\bmod d}-E_l)$ to obtain a contraction $T$ satisfying $[H_C,T]=gZ$. Use private projective dilations as before. On each reader outcome string define a diagonal contraction
+\[
+ M=\sum_t\bar z_t f(N_t/m),\qquad
+ f(x)=\min(1,\max(0,(x-1/2)/r)),
+\]
+where $N_t$ counts votes for tick $t$. At most one term is active. If $e\le r$ the correct phase wins with weight one. Also $\mathrm{Re}(z_tM)\ge1-4e$ pointwise for the true tick $t$. Indeed for $e<1/4$ the correct count is on the plateau, for $1/4\le e<1/2$ its weight is nonnegative, and for $e\ge1/2$ the bound is at most $-1$.
+\par Delete the votes touched by $L_\alpha$, keeping denominator $m$, to get $M_{\rm out}$. It commutes with $L_\alpha$ and differs from $M$ by at most $k/(mr)$ in norm. An outside winner stays the winner. On outside counts reaching $1/2+r$, the commutator $[L_\alpha,M]$ vanishes on both sides. The complementary sector has probability at most $B$, since $1-r-k/m=1/2+r$. Centering $L_\alpha$ therefore bounds $|\langle T\otimes[L_\alpha,M]\rangle|$ by $\diam(L_\alpha)kB/(mr)$. Apply the commutator of $H$ with $T\otimes M$, use $B\le\epsilon/r$ for the second bound and the trace-norm residual for imperfect stationarity.
+\normalsize
+\pg{12}{How a shared coarse time can still emerge}
+\small
+\textbf{Theorem 5 (candidate construction).} Take $b$ equal contiguous phase bins of $d$ Fourier ticks, $b\mid d$, $m\ge2$ readers and an integer $L\ge2$. Use independent number Hamiltonians with common gap $\omega$. There is a pure total-energy eigenstate for which the probability that \emph{any} reader gives the wrong bin satisfies
+\[
+ P_{\rm fail}\le \frac b d+b\sin\frac{\pi}{2(d+1)}
+                     + b\sqrt{m-1}\sin\frac{\pi}{2(L+1)}.
+\]
+At fixed target error and number of bins the clock dimension can be independent of the number of readers. The cost moves to the readers, particularly one large energy register. This is an existence result for correlated phase readings, with no writing dynamics assumed.
+\hd{Construction and proof}
+Write $s_j^{(N)}=\sqrt{2/(N+1)}\sin[\pi(j+1)/(N+1)]$ for $0\le j<N$, and $M=(m-1)(L-1)$. With indices $0\le q<d$, $0\le j_i<L$, take
+\[
+ \sum_{q,\mathbf j}s_q^{(d)}
+  \left(\prod_{i<m}s_{j_i}^{(L)}\right)
+  \ket{d-1-q}_C\ket{j_1,\ldots,j_{m-1}}\ket{M+q-\textstyle\sum_{i<m}j_i}_{m}.
+\]
+The last label is in $[0,M+d-1]$. Every term has energy $\omega(M+d-1)$ and the amplitudes have squared sum one. Conditional on the uniformly distributed clock tick at $\theta=2\pi t/d$, measure each reader with phase effects $\ket{\phi}\bra{\phi}\,d\phi/(2\pi)$, $\ket{\phi}=\sum_j e^{-ij\phi}\ket j$. The joint density in phase coordinates factors as
+\[
+ f_d(\phi_m-\theta)\prod_{i<m} f_L(\phi_i-\phi_m),\qquad
+ f_N(x)=\frac1{2\pi}\left|\sum_j s_j^{(N)}e^{ijx}\right|^2 .
+\]
+Thus no observer needs another observer's outcome. For a wrapped error $X\sim f_N$, $\E\cos X=\sum_j s_js_{j+1}=\cos(\pi/(N+1))$ by the sine recurrence with zero endpoints. Since $|X|\le\pi|\sin(X/2)|$, its root mean square is at most $\pi\sin(\pi/(2(N+1)))$.
+\par Place bin boundaries halfway between ticks. All guesses succeed unless $\theta$ lies within $R=|\phi_m-\theta|+\max_{i<m}|\phi_i-\phi_m|$ of a boundary, using circular distances. The errors are independent of $\theta$. Counting uniform grid points bounds failure by $b/d+b\E R/\pi$. Bound the maximum by the Euclidean norm and use the second moments above.
+\point{For 100 readers, 10 bins, $d=10{,}000$ and $L=30{,}000$, the bound is below $0.78\%$. These comparisons assume calibrated phase measurements. They are a different resource from the invariant swap comparisons.}
+\normalsize
+\pg{13}{How big does each reader need to be?}
+\small
+\textbf{Theorem 6 (candidate, matching growth rates).} Fix $b\ge2$ equal contiguous phase bins and a target probability $0<p_*<1$ that every reader reports the clock's bin correctly. Choose a sufficiently large but fixed clock dimension $d$ divisible by $b$. For independent equal-gap number Hamiltonians and the local canonical phase measurements on p. 13, the smallest possible maximum number of consecutive levels per reader grows as $\Theta(\log m)$. The constants depend on $b,p_*$. The upper bound uses a pure energy eigenstate. The lower bound even permits arbitrary entangled states. Pages 15--16 extend the bandwidth bound to arbitrary local measurements for success above chance.
+\hd{Upper bound without a large central register}
+Give each reader amplitudes $\binom Nj/\sqrt{\binom{2N}N}$ for $0\le j\le N$, initially as a mathematical product. The normalized phase density is proportional to $\cos^{2N}(x/2)$ on $[-\pi,\pi]$ with prefactor at most $(2N+1)/(2\pi)$ by the largest binomial coefficient. For $0<u<\pi$, let $F$ mean some reader is farther than $u$ from reader 1. If every phase is within $u/2$ of zero this cannot occur. The union bound and $\cos y\le e^{-y^2/2}$ for $|y|\le\pi/2$ give
+\[
+ \Pr(F)\le m(2N+1)e^{-Nu^2/16}.
+\]
+The joint effect of $F$ commutes with total number by common rotation invariance. Decomposing the product by total number, at least one normalized sector $\chi$ does at least as well. Use that sector directly. This is an existence argument and gives no efficient preparation procedure.
+\par Add $d-1$ empty levels to reader 1 and let $S_1^q$ translate its occupied number states up by $q$. Use $\sum_q s_q^{(d)}\ket{d-1-q}_C S_1^q\chi$. Its total energy is sharp. Before shifting, the phase density of $\chi$ is invariant under common rotation, so $\phi_1$ is uniform independently of the relative phases. For tick $\theta$ the shift multiplies this density by $2\pi f_d(\phi_1-\theta)$. Thus failure is bounded by
+\[
+ b/d+b\sin[\pi/(2(d+1))]+bu/\pi+m(2N+1)e^{-Nu^2/16}.
+\]
+Choose $d$ large, then $u$ small, then $N=C\log m$ rounded up with $C>16/u^2$ for large $m$. Maximum dimension is $N+d$.
+\hd{Lower bound by polynomial interpolation}
+For a normalized amplitude polynomial $P(z)=\sum_{j=0}^N c_j z^j$, the circle supremum is at least one. A target bin's complement contains a semicircle. Take $N+1$ nodes spaced by $\pi/(N+1)$ on it. Chord distances are at least $2|i-j|/(N+1)$. Lagrange interpolation gives $1\le C_N\max_j |P(z_j)|$ with $C_N=2^N(N+1)^N/N!\le e(2e)^N$. Slide the first node over one spacing and integrate the sum of squares. The leakage is at least $\delta_N=1/[2(N+1)C_N^2]$. Each bin effect has norm at most $1-\delta_N$. Even conditioned on any tick, joint success is at most $(1-\delta_N)^m$ by tensor norms, forcing $N=\Omega(\log m)$.
+\normalsize
+\pg{14}{Any local measurement faces a bandwidth limit}
+\small
+\textbf{Theorem 7 (candidate).} Fix $b\ge2$ and $1/b<p_*<1$. Let $d$ be any multiple of $b$. Suppose $m$ readers, without communicating, can \emph{all} guess the same correct bin of a uniform $d$-tick clock with probability at least $p_*$. Each reader uses an arbitrary fixed local measurement. Assume finite dimensions and stationarity for
+\[
+ H=H_C+\sum_{l=1}^m H_l+H_{\rm rest}
+\]
+on separate factors, allowing arbitrary entanglement. Write $W=\max_l\diam(H_l)/\omega$. Then $W=\Omega_{b,p_*}(\log m)$ uniformly in $d$. For sufficiently large fixed $d$, p. 14 attains this scaling for contiguous bins. At $p_*\le1/b$ a constant guess costs nothing.
+\hd{Step 1. Stationarity thickens the tick constraints}
+Use units $\omega=1$. Dilate each measurement to a local projection measurement with private ancillas of zero Hamiltonian. Write $Q_i$ for the product projector that all readers guess bin $i$, and $Q_i(s)=U(s)^\dagger Q_iU(s)$ for their product rotation. By p. 9 the joint reader state at angle $s$ is $U(s)\rho U(s)^\dagger$ for $\rho$ at zero. Its trace distance over a displacement $x$ is at most $(d-1)|x|/2$. Indeed each stationary energy eigencomponent conditions to a world superposition supported within a band of width $d-1$. Center the generator on that band, integrate the commutator, trace out the rest and mix. Every component has uniform Fourier tick weights, so the mixing weights are unchanged.
+\par Set $\gamma=p_*-1/b$. Average $Q_i(s)$ over intervals of width $2\gamma/d$ centered on all ticks in bin $i$, giving $A_i$. Use real centers in $[0,2\pi)$ without wrapping. Intervals are disjoint with total length $\ell=2\gamma/b$ per bin. The success decrease is at most $\gamma/2$, so $\|\sum_i A_i\|\ge1+b\gamma/2$. All unmarked norms here are operator norms.
+\hd{Step 2. Extract two incompatible answers with overlap}
+The block Gram matrix $(\sqrt{A_i}\sqrt{A_j})_{ij}$ has the same norm as the sum, by writing both as the two products of one rectangular operator with its adjoint. Its diagonal blocks have norm at most one. Bounding its off-diagonal quadratic form by the largest block norm times $b-1$ gives some $i\ne j$ with
+\[
+ \|\sqrt{A_i}\sqrt{A_j}\|^2\ge\alpha=\left[\frac{b\gamma}{2(b-1)}\right]^2.
+\]
+Average in $\sqrt{A_j} A_i\sqrt{A_j}$. Some $s_0$ then has $\|Q_i(s_0) A_j Q_i(s_0)\|\ge\alpha$. Rotate back, obtaining $Q=Q_i$, $P=Q_j$, $A=\E_s P(s)$ on translated intervals of total length $\ell$, $|s|<8$. Importantly $Q_l P_l=0$ locally, where the subscripts now denote each reader's factors in $Q,P$. For every positive integer $r$, the scalar spectral Jensen inequality on a maximizing unit vector in $Q$ gives $\|QA^r Q\|\ge\alpha^r$.
+\normalsize
+\pg{15}{Why entanglement cannot remove this cost}
+\small
+\hd{Step 3. Sample the rotated projections}
+Center each $H_l$ by a scalar, which does not change a rotated projector. Put
+\[
+ N=\max(1,\lceil16\mathrm e W\rceil),\quad r=2N,\quad
+ h=\ell\alpha^2/(16N),\quad C=256\mathrm e/(\ell\alpha^2).
+\]
+Expand $A^r$ as the mean of ordered products of $r$ independently sampled $P(s)$, even though the operators need not commute. Except with probability at most $(\alpha^2/2)^N$ the sample contains $N+1$ points separated pairwise by at least $h$. Otherwise a maximal separated subset of at most $N$ sample indices covers the samples by radius-$h$ intervals. Pad to $N$ indices. Conditional on those centers, the other $N$ points all lie in their union with probability at most $(2Nh/\ell)^N$. There are at most $4^N$ choices of centers.
+\hd{Step 4. Bound every local product on that same sample}
+For one reader take a unit vector $v$ in $Q_l$ and set $v_0=v$, $v_j=P_l(s_j)v_{j-1}$. The lost squared norm is $\delta=1-\|v_r\|^2=\sum_j\|v_j-v_{j-1}\|^2$ by orthogonal projection. Hence $\|(1-P_l(s_j))v\|\le\|v-v_j\|\le\sqrt{r\delta}$. Since $P_lv=0$, the real function
+\[
+ f(s)=\mathrm{Re}\langle v,e^{-isH_l}v\rangle
+\]
+has $f(0)=1$, $|f(s_j)|\le\sqrt{r\delta}$ and $|f^{(N+1)}|\le W^{N+1}$. Interpolate at the $N+1$ separated points. At zero the remainder is bounded by $(8W)^{N+1}/(N+1)!\le1/2$. In increasing node order, denominator products are at least $h^N j!(N-j)!$, numerator products at most $8^N$. Thus the absolute weights sum to at most $(16/h)^N/N!\le C^N$. This forces $\delta\ge 1/(4rC^{2N})$ for every such $v$.
+\hd{Step 5. Multiply operator norms, keeping the state arbitrary}
+For a good sample, the product acting on $Q$ has norm at most $\exp[-m/(8r C^{2N})]$ by the tensor product rule. No factorization of the state has been used. The bad samples contribute at most their probability. Combining with Step 2 gives
+\[
+ \alpha^{2N}\le (\alpha^2/2)^N+e^{-m/(16N C^{2N})},\qquad
+ m\le16N C^{2N}\big(\log2+2N\log(1/\alpha)\big).
+\]
+This proves the logarithmic lower bound with conservative constants. The same argument on any subset of readers bounds the number with small bandwidth. Apply it to the $\lceil\sqrt m\rceil$ smallest widths. All but at most $\lceil\sqrt m\rceil$ readers require width at least a constant times $\omega\log m$ for large $m$. This applies to one joint success event. It says much less about individual accuracies or records read after communication.
+\normalsize
+\pg{16}{Large gaps alone cannot replace more levels}
+\small
+\textbf{Theorem 8 (candidate).} Under the hypotheses of Theorem 7, the largest number $n$ of distinct reader energies is also $\Omega_{b,p_*}(\log m)$, regardless of degeneracies and gap sizes. The construction on p. 14 simultaneously attains this and the bandwidth order. This statement counts distinct energies, not the number of qubits.
+\hd{Replace bandwidth by the number of frequencies}
+Keep the translated sets and $Q,P,A,\alpha,\ell$ on p. 15. Set $r=2n$. For each reader pad its frequencies to $n$ distinct real numbers $\lambda_j$ and form the row $u(s)=(e^{-i\lambda_j s})_{j=1}^n$. The response $\langle v,U_l(s)v\rangle$ is a linear combination of these entries, even for a degenerate spectrum. Local measurement dilation adds no new energies.
+\par We use the Tur\'an--Nazarov inequality (\ar{1107.0039}{Theorem 1.1 in this account}). For any such exponential sum $f$, interval $I=[-8,8]$ and measurable subset $E$ of positive length,
+\[
+ \sup_I |f|\le (C_0 |I|/|E|)^{n-1}\sup_E |f|.
+\]
+Take $C_0\ge1$ universal. Choose $0<c<\alpha^2\ell/(256C_0)$. If $f(0)=1$, the fraction of the sampling set where $|f|\le c^n$ is at most $\alpha^2/16$. Otherwise the inequality gives a strict upper bound below one. The one-frequency case holds directly.
+\hd{A bound uniform over the local input vector}
+For a fixed reader and the $r$ random nodes, choose $n-1$ sampled rows which together with $u(0)$ maximize the absolute determinant. It is nonzero almost surely. Indeed the rows on any interval span by independence of exponentials. A new random row lies in a previously fixed proper span with probability zero by analyticity. Express every remaining row in the selected basis. Each coefficient on a sampled basis row has modulus at most one by determinant replacement. The coefficient $f(s)$ on $u(0)$ is itself an exponential sum with $f(0)=1$.
+\par If for some unit $v\in Q_l$ the squared loss on p. 16 is below $c^{2n}/(rn^2)$, the response at every sample is smaller in modulus than $c^n/n$. Its value at zero is one. The basis expansion forces $|f|\le c^n$ on all remaining nodes. For each \emph{fixed} choice of indices condition on its rows before using the sublevel estimate. Union over choices bounds this reader's bad probability by $4^n(\alpha^2/16)^n\le\alpha^r/4$.
+\par By Markov's inequality at least half the readers have the stated loss lower bound except with probability at most $\alpha^r/2$. Thus $\alpha^r/2\le \exp[-mc^{2n}/(4rn^2)]$, implying $m\le4rn^2 c^{-2n}(\log 2+r\log(1/\alpha))$. This argument needs no statistical independence of reader outcomes. Only the auxiliary integration nodes in the proof are independent.
+\normalsize
+\pg{17}{The best possible agreement across many readers}
+\small
+\textbf{Theorem 9 (candidate).} Fix any equal-size partition of the $d$ ticks into $b\ge2$ labels. Under the independent Hamiltonians of Theorem 7 let $p_m$ be the supremum probability of all $m$ correct, with arbitrary finite readers. Write $R(s)=\exp(-isH_C/\omega)$. Then
+\[
+ \boxed{\lim_{m\to\infty}p_m=\Lambda:=\max_{\|\psi\|=1}\frac1{2\pi}
+   \int_0^{2\pi}\max_i \bra\psi R(s)^\dagger P_i R(s)\ket\psi\,ds.}
+\]
+Every fixed target strictly between $1/b$ and $\Lambda$ has matching logarithmic costs for the maximum reader bandwidth and distinct energy count. No target above $\Lambda$ persists for arbitrarily many readers. The rate at the endpoint is left open.
+\hd{Upper bound from compatible guesses}
+Joint success is at most mean individual success. In the individual score of reader $j$, rotate both its measurement and the clock projectors through $s_j=2\pi j/m$. Stationarity leaves that score unchanged because the free evolution factors. All the rotated readers can be measured jointly on their separate systems. Conditional on their answers the clock has a single density matrix. Each score is bounded by the largest bin probability at its angle in this conditional state. By convexity the maximum of the average over states is attained on a pure state. The Riemann sums converge uniformly in $\psi$ by compactness and continuity. This bounds the limiting superior by $\Lambda$.
+\hd{Matching lower bound with an unexpected control}
+Take a maximizing $\psi$ and a product of the binomial reader states on p. 14. Average their joint product state with the clock over a common uniform rotation $s$. This gives a stationary, fully separable mixture. Given $s$, each reader estimates it by the calibrated canonical phase measurement and chooses the largest clock-bin probability at the estimate. The maximizing decision changes at finitely many points because each pairwise difference is a trigonometric polynomial. Break identical ties consistently. Excluding radius $u$ about each of $K$ decision boundaries costs at most $Ku/\pi$ in success. Off this region all decisions are correct relative to the maximizer unless an error exceeds $u$, with probability at most $m(2N+1)e^{-Nu^2/4}$. Thus every target below $\Lambda$ is attained eventually with $N=O(\log m)$, choosing a sufficiently small fixed $u$ first. By linearity, some pure total-energy sector of the original product performs at least as well as its average.
+\par The limit exceeds $1/b$ by trying a tick eigenvector near its own angle. It is below one because a continuous circle of rotated states cannot stay in one proper bin subspace (all energy modes have nonzero amplitudes at every tick), or switch between orthogonal subspaces with certainty.
+\point{For a two-tick clock the best equatorial state gives $\Lambda=\frac12+\frac1\pi\simeq81.83\%$ by averaging $(1+|\cos s|)/2$. Agreement alone cannot certify entanglement or the creation of time. The observation protocol still uses calibrated measurements.}
+\normalsize
+\pg{18}{What would certify a quantum advantage?}
+\small
+For the independent clock and reader model, every stationary state separable across clock versus readers and remainder obeys the $\Lambda$ bound \emph{for any number of readers}, even on each individual score. Decompose into products and average the entire system over one clock period. The state stays invariant. At each angle the reader distribution of a product component is independent of the clock and can do at most as well as its best bin. Integrate and use convexity. Thus a larger individual score witnesses entanglement under these assumptions.
+\hd{An illustrative qubit calculation}
+The independent two-reader example on p. 11 has individual success $85.36\%$ and joint success $(1+1/\sqrt2)^2/4\simeq72.86\%$. It beats the separable individual limit, but the advantage disappears when both answers must be correct in the same trial.
+\par For $m$ readers use the angles $j\pi/m$ in the upper-bound argument of p. 18, since the maximum over the two answers is half-turn periodic. For a unit equatorial vector, sum the absolute projections on these axes. Orient each axis toward the vector. The $m$ selected directions are consecutive vertices of the regular $2m$-gon (resolve endpoints consistently). Their vector sum has length $1/\sin(\pi/(2m))$ by the geometric series. Thus both the mean score and the joint score obey
+\[
+ p\le\frac12+\frac1{2m\sin(\pi/(2m))}.
+\]
+\begin{center}\includegraphics[width=.93\linewidth]{agreement.pdf}\end{center}
+\textbf{Interpretation.} The green curve is an upper bound. Attainability for the finite joint task is left open. This planar geometry also appears in \ar{1604.08724}{Uola et al.} on joint measurements. Related tasks include \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC4893182/}{monogamy-of-entanglement games} and \ar{quant-ph/0603078}{asymptotic cloning}. The present optimization has freely chosen stationary preparations, independent generators and a simultaneous clock-label score.
+\par If every local reader effect must commute with its own generator, the conditional outcome probabilities are independent of the tick by p. 9. Individual success is then $1/b$. Calibrated phase-sensitive readout matters. The reference-independent comparison on p. 5 addresses consistency of a process, a different question.
+\normalsize
+\pg{19}{A clock that appears to reverse an order}
+\small
+Here is a single stationary model that makes the distinction between a shared condition and a causal loop explicit. It connects the two parts of this note and gives a check on the interpretation of the earlier Bell-ring and arrow calculations.
+\hd{Build two alternatives}
+Take two laboratories with qubit ports, $Z$ the diagonal Pauli operator, and
+\[
+ \rho_0=(\id+Z_{O_A}Z_{I_B})/16,\qquad
+ \rho_1=(\id+Z_{O_B}Z_{I_A})/16.
+\]
+The first sends a classical bit from $A$ to $B$, the second from $B$ to $A$. Each is a valid fixed-order tensor. For $j$ trials purify $\rho_b^{\otimes j}$ on a larger world and append $m$ perfectly distinguishable records of $b$, obtaining orthogonal $w_b$. For a qubit clock with tick states $\ket{+},\ket{-}$ take
+\[
+ \Psi=(\ket{+}w_0+\ket{-}w_1)/\sqrt2,\qquad
+ K=\frac{\omega}{2}(\ket{w_0}\bra{w_1}+\ket{w_1}\bra{w_0}).
+\]
+Together with $H_C=\omega\ket1\bra1$ this has total energy $\omega/2$. The world term has width $\omega$ and reaches all records, attaining the exact cost. The two tick readings select opposite directions. For an intermediate phase $\theta$, tracing out the records gives
+\[
+ \Omega_j(\theta)=\cos^2(\theta/2)\rho_0^{\otimes j}
+                    +\sin^2(\theta/2)\rho_1^{\otimes j}.
+\]
+These are compatible marginals as $j$ varies. Each finite purification and generator can depend on $j$. This does not construct a single infinite Hamiltonian.
+\hd{Two ways of repeating the same marginal}
+At $\theta=\pi/2$, the one-trial tensor admits no fixed order. All the $\Omega_j$ above pass every grouped channel test. Drawing a fresh independent direction for each trial instead gives $\Omega_1^{\otimes j}$. For $j=2$ cross-connect $A$'s second input to its first output and $B$'s first input to its second output, with unused outputs fixed. For one of the four direction choices this closes a perfect bit loop. Each other branch has one solution for each draw of the two unbiased source bits, hence weight one. Copying gives total weight $5/4$, inverting gives $3/4$. The common direction removes that contradiction.
+\point{\textbf{What has emerged?} A clock outcome can identify a consistent direction shared by many records. This example puts the two alternatives into $K$ and chooses the port roles. Its operational interpretation uses the process rule separately. A physical implementation would have to derive those interventions from the stationary dynamics. No backward signal or future-triggered creation event follows.}
+\normalsize
+\pg{20}{Verification and research boundary}
+\small
+\hd{What the code establishes}
+The companion archive contains reproducible checks with Lean 4.24.0 core, Python and NumPy. The Lean sources verify the following steps. The source and audit logs give the exact hypotheses and dependencies.
+\par\textbf{\code{Loop.lean}} checks the eight candidate inputs under all binary local truth tables and the two cross-wirings. \textbf{\code{Cover.lean}} proves order reconstruction by elimination, the $n$-term obstruction and the doubled neutral certificate. \textbf{\code{Swap.lean}} proves the scalar kernel identity and strict excess criterion for the finite expansion after the trace calculation.
+\par\textbf{\code{GapRing.lean}} proves the integer threshold including padding, and the equal-gap multiport variant under its charge equations. \textbf{\code{Memory.lean}} proves the finite weighted vector inequalities. \textbf{\code{Record.lean}} proves the off-diagonal compression obstruction for exact ticks. \textbf{\code{Majority.lean}} checks the vote bounds used on page 12. \textbf{\code{Phase.lean}} checks energy accounting and phase separation on page 13. \textbf{\code{Projection.lean}} verifies the projection path and interpolation loss inequalities given the scalar interpolation bound on page 16.
+\par\textbf{\code{Scores.lean}} checks the finite weighted comparison underlying p. 18, conditional on the individual score and single-state bounds. The run log reports each declaration, including helpers, and checks its dependencies against the standard Lean axioms. The Python scripts include direct channel contractions, energy-sector tests, projection losses and exact checks on the two wiring examples.
+\par Matrix positivity and channel interpretation, exchangeability, Hilbert-space compression and spectral and probability arguments are analytic proofs. Numerical checks stress examples. The code does not constitute a kernel verification of the whole manuscript.
+\hd{Additional sources and checks on interpretation}
+\ar{1506.05449}{Oreshkov and Giarmatzi} distinguish causal correlations and causal separability. \ar{quant-ph/0104088}{Caves, Fuchs and Schack} give the state de Finetti representation used on p. 8. \ar{2403.10316}{Costa, Barrett and Shrapnel} give process extensions with explicit consistency assumptions. The infinite symmetry assumption here concerns density tensors. The grouped comparison adds a cross-trial test.
+\par\ar{quant-ph/0112138}{Janzing and Beth} constrain copying timing information. \ar{1105.0587}{Facchi et al.} study few-body Hamiltonians and nondegenerate entangled eigenstates. Our record statements concern arbitrary stationary states with a specified clock and disjoint readers. \ar{2604.21805}{Stoica} discusses how the meaning of observables constrains the choice of clock. \ar{1310.4691}{Moreva et al.} give an optical illustration of conditional evolution. For existing phase-concentration and synchronization ideas see \ar{2302.06899}{special functions in phase estimation}, \ar{1310.2155}{parameter bounds} and \ar{2510.16895}{multiparty synchronization}.
+\par\ar{2201.11832}{Wechs, Branciard and Oreshkov} study delocalized implementations. \ar{2408.13387}{Vilasini and Renner} and \ar{2605.08351}{Salzger and Vilasini} impose distinct embedding and laboratory restrictions. Joint comparisons, access to inputs before outputs, and the physical meanings of the laboratories must be justified separately.
+\hd{The next discriminating calculation}
+Specify a local stationary Hamiltonian with internal settings, inaccessible environment and coarse records. Derive the intervention probabilities for independently varied settings, without postselection. Check whether a fixed port interface and the grouped comparison actually arise, or a local schedule forbids it. A physically derived violation of independence or access would identify which premise fails. A static correlation alone would leave the bootstrap question undecided.
+\end{document}

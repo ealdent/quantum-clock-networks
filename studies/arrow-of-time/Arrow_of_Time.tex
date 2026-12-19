@@ -1,0 +1,413 @@
+\input{shared}
+\newcommand{\MG}{M}
+\newcommand{\ab}{a_N}
+\newcommand{\cs}{\mathcal C}
+\newcommand{\limn}{\lim_{N\to\infty}}
+\pdfbookmark[0]{Answer}{answer}
+\heading{Can equal ends develop\\an arrow of time?}
+\capn{Private research note for Jason Adams \quad $\cdot$ \quad Stationary quantum networks}
+
+\sub{A qualified yes, with a measurable distinction}
+A symmetric network can contain two stable alternatives. Inside one, a particular end of an interval has more entanglement and more accessible records. Inside the other, the ends exchange roles. No term prepares either end. The complete finite state gives equal weight to both. This leaves the question of a unique cosmic future open.
+
+A danger is that the two histories could be the same movie with different clock zeros. In the first model, two frequencies let three cells distinguish the alternatives statistically even after the clock has been discarded. A second, spatially local model makes the number of recoverable classical bits calculable.
+
+\fig{order}
+\capn{Left, the limiting entropy of one side of an ordinary pair of qubits at field $g=0.6$. Shading marks the interval being compared. Right, exact finite spin calculations and the large-system limit. The finite residual above $g=1$ comes from sorting fluctuations by sign.}
+
+\take{\textbf{The cost.} We replace a low-entropy condition at one time with a symmetric rule selecting an ordered stationary state. Section 10 bounds how atypical that order is among unrestricted solutions. The model explains how the two ends become different within a branch. It leaves the choice of physical subsystems, the clock observable and the origin of the ordering law as inputs.}
+
+\sub{Where to look}
+Sections 1--8 derive the phase transition, observer limits and clock-independent sign. Sections 9--11 examine what was supplied. Sections 12--15c give a second construction on a ring. Appendices A and B prove when intermediate entropy actually increases. The closing pages separate prior work, analytical claims, numerical checks and Lean proofs.
+
+\capn{Research draft developed with substantial mathematical, computational and writing contributions from OpenAI's ChatGPT. The results require independent review. No priority or experimental claim is made.}
+
+\head{01}{What could emerge spontaneously?}
+\sub{The test left by the earlier network}
+Our previous model of causal order allowed many routes through an undirected graph. A special marker and unused memory still distinguished the two ends of each route. Here we isolate the missing question. Can a microscopic law treat both ends equally and still produce a stable record of which end has lower entropy?
+
+\textbf{Symmetry obstruction.} Let $\Theta$ be an antiunitary transformation reversing a clock reading $t$ to $-t$. Suppose a state is invariant and the subsystem whose entropy is measured is preserved, including its tensor split. Then its two conditional reduced states are related by an antiunitary, so their spectra agree. A unique finite stationary ground ray of a $\Theta$-invariant Hamiltonian is invariant. No nonzero unconditional end contrast is possible under these hypotheses.
+
+If $\Theta$ exchanges records $+$ and $-$, the conclusion instead reads
+\[
+ p_+=p_-,\qquad S_+(t)=S_-(-t).
+\]
+The first equality presumes the probabilities are taken unconditionally or at a reversal-fixed reading. We will obtain exactly equal branch probabilities at every phase. Within one branch the two entropies may differ.
+
+\sub{How to distinguish a phase from a statistical trick}
+Sorting independent fair coins by majority gives a typical excess of order $\sqrt N$. It always produces a direction on an odd number of coins. The following demands are stronger.
+
+\textbf{Macroscopic contrast.} The difference divided by the number of cells must stay positive in the limit. A control with the same clock and readout should lose it.
+
+\textbf{Internal accessibility.} A fragment much smaller than the whole system should predict the same sign as the rest. For the strongest test the fragment should work without being given the phase of the clock.
+
+\textbf{Stability.} Projected branches should become approximate eigenstates of the symmetric law. A field of vanishing total strength should be able to select a sign when the system becomes large.
+
+\take{These are statements about symmetry breaking in a sequence of stationary states. No external time at which an invariant universe suddenly chooses a branch is assumed or derived.}
+
+Throughout the main text entropy uses base two and $\hbar=1$. A branch means a normalized component with a specified record. The observer is an allowed measurement of physical degrees of freedom. A dynamical model of observers is a separate requirement.
+
+\head{02}{A stationary law with no endpoint term}
+Take odd $N$. Each of $N$ identical logical cells has Pauli operators $X_i,Y_i,Z_i$ in a fixed real computational basis. Time reversal $K$ is complex conjugation in this basis, appropriate for spinless two-level systems. The matrices $X_i,Z_i$ are even and $Y_i$ is odd. Use
+\[
+ M=-N^{-1}\sum_i Y_i,\quad B=N^{-1}\sum_i X_i,\quad D=N^{-1}\sum_i Z_i,
+ \qquad F_g=-\tfrac N2(M^2+2gB),\quad g>0.
+\]
+This is a collective Ising magnet in a transverse field. $K$ and $X^{\otimes N}$ reverse $M$ and preserve $F_g$. Pairwise alignment is built into the energy. Its sign is free.
+
+\sub{A real, additive Page--Wootters constraint}
+Give the cells integer frequencies $\nu_i=1$ or $2$. Write
+\[
+ H_D=\sum_i \nu_i(\id+X_i)/2=\sum_{n=0}^{\sum_i\nu_i} n P_n,\quad
+ C=\sum_n n\ketbra n,\quad
+ V=\sum_n\ket n_C\otimes P_n .
+\]
+The physical space is the kernel of $\cs=H_D-C$ with tensor identities understood. $V^\dagger V=I$ and $VV^\dagger$ projects onto that kernel. The clock energy is $-C$, which can be shifted by a constant. Select the ground of $V F_g V^\dagger$ on this space. Equivalently use that operator plus a positive multiple of $I-VV^\dagger$ on its complement. The ground energy is negative. All terms are real and commute with $\cs$.
+
+The phase bras $\sum_n e^{-\ii nt}\bra n$ with measure $dt/(2\pi)$ resolve the clock identity on a full period. For \emph{every} seed $\phi$ the stationary state $V\phi$ has exact uniform phase density and conditional data
+\[
+ \phi(t)=e^{-\ii tH_D}\phi,\qquad K\phi(t)=(K\phi)(-t).
+\]
+This is a finite covariant phase measurement. Individual continuous points have zero probability. Narrow bins approximate the indicated conditional values.
+
+\take{There are two distinct equations. The additive equation supplies relational dynamics. The second operator selects a state among its solutions. Without the second, every seed works. No term contains an initial or final clock projector.}
+
+The selector can share a large clock. Resolve each one- or two-cell matrix element by its energy change $d$ and accompany it with the truncated clock shift $\ket n\mapsto\ket{n+d}$. On the constraint space this is exactly the dressed element. Bounded degree is addressed independently in Section 12.
+
+\head{03}{An exact identity for the endpoint difference}
+\sub{What the entropy measures}
+Let $I$ be the $n$ frequency-one cells. In the main limit $n/N$ is bounded below. Encode each of these qubits into two physical subsystems $A_i,B_i$ by the real isometry
+\[
+ \ket0\longmapsto\ket{00},\qquad
+ \ket1\longmapsto q^{-1/2}\sum_{a=1}^q\ket{aa},\qquad q\ge2.
+\]
+All other degrees of freedom belong to the complement of $A=\bigotimes_{i\in I} A_i$. This assigns unequal entanglement to two local states. Neither local state is required at an endpoint. Section 9 removes the separate orthogonal labels.
+
+For the logical $Z$-string law $p_t$ on $I$, tracing the other halves kills every cross term between distinct strings. The block for string $z$ has $q^{|z|}$ equal eigenvalues. Consequently
+\[
+ S_A(t)=H_2(p_t)+(\log_2 q)\,\E_t |z|.
+\]
+Here $|z|$ counts ones and $H_2$ denotes Shannon entropy in bits. For pure conditional data this is entanglement entropy across the chosen split.
+
+\sub{Endpoint identity for every seed}
+Advancing from $-\pi/2$ to $\pi/2$ flips every frequency-one cell up to phases. Thus the two string distributions are complements and their Shannon entropies agree. At the positive endpoint the Heisenberg observable $Z_i$ equals $Y_i$, and at the negative endpoint it equals $-Y_i$. Therefore
+\[
+ \boxed{\quad S_A(\pi/2)-S_A(-\pi/2)=(\log_2 q)\sum_{i\in I}\avg{-Y_i}_{\phi}.\quad}
+\]
+This also holds for mixed seeds, as an identity of reduced entropies. It need not imply monotonicity between the endpoints.
+
+Let $\Omega$ be the symmetric ground vector of $F_g$. Denote the spectral signs of $M$ by $P_\pm^M$ and set $\phi_\pm=\sqrt 2 P_\pm^M\Omega$. The two probabilities are exactly $1/2$. Permutation invariance in seed coordinates gives the main formula
+\[
+ \Delta S_\pm=\pm n(\log_2 q)\,a_N,\qquad
+ a_N=\avg{|M|}_\Omega,\qquad
+ \avg{M^2}\le a_N\le\sqrt{\avg{M^2}} .
+\]
+\take{An extensive entropy difference is equivalent here to persistent mean squared magnetization. Neither a choice of sign nor a low-entropy endpoint appears in the selection rule.}
+
+\head{04}{A finite bound that survives perturbations}
+Use the eigenbasis of $-Y$ with vectors $e^{\ii s\pi/4}(\ket0-\ii s\ket1)/\sqrt2$, $s=\pm1$. In this basis $X$ simply interchanges the two labels. The off-diagonal entries of $F_g$ are negative on a connected cube. Positivity of the ground vector and uniqueness follow from Perron--Frobenius after a scalar shift and sign reversal. The positive amplitudes are invariant under permutations and sign flip. $K$ exchanges the labels, so $\Omega$ is real in the original basis.
+
+\sub{Ordered regime}
+Write $x=\avg B$ and use the collective spin inequality $B^2+M^2+D^2\le 1+2/N$, obtained from total spin at most $N/2$. For $0<g\le1$, a product with one-cell means $(X,-Y,Z)=(g,\sqrt{1-g^2},0)$ gives
+\[
+ \avg{M^2}+2g x\ge1+g^2-\ell .
+\]
+Here $\ell=0$ for the exact ground. For any perturbed ground with an additional Hermitian term of norm $\epsilon N$, comparison to this same product permits $\ell=4\epsilon$. A state at excess energy $\delta N$ over the unperturbed minimum permits $\ell=2\delta$.
+
+Subtracting the trial bound from the collective spin bound gives
+\[
+ \avg{(B-g)^2+D^2}\le 2/N+\ell,\quad
+ \avg{|M|}\ge \avg{M^2}\ge 1-g^2-\ell-2g\sqrt{2/N+\ell}.
+\]
+No permutation assumption enters these inequalities. For a $K$-symmetric state the sign weights are still equal. For one frequency on every site, the lower bound transfers directly to the positive-branch entropy difference per cell in units $\log_2q$. If only $b$ sites are harmonic spectators, the sum on the observed sites is at least $N\avg{|M|}-b$.
+
+\sub{Disordered control}
+For $g\ge1$, the all-$X$ positive trial gives $\avg{M^2}+2gx\ge 2g-\ell$. Put $u=1-x$. Then
+\[
+ u^2+2(g-1)u\le2/N+\ell,\qquad a_N^2\le2/N+2u.
+\]
+The exact symmetric ground therefore loses the entropy difference per site for all $g\ge1$, even with majority sorting. Section 6 resolves the rates.
+
+\take{Alignment is essential. The same clock, the same endpoint readout and the same conditional rule produce no macroscopic contrast in the disordered regime. The perturbation estimate alone does not guarantee a stable or locally readable branch.}
+
+\head{05}{The two signs become stable states}
+In the symmetric basis with $k$ negative spins, let $f_k>0$ be the normalized ground amplitudes, $y_k=1-2k/N$, and put $L=-2E_0/N$. Counting single flips between adjacent levels gives
+\[
+ (L-y_k^2)f_k=w_{k-1} f_{k-1}+w_k f_{k+1},\qquad
+ w_k=\frac{2g}N\sqrt{(N-k)(k+1)},\quad w_{-1}=w_N=0.
+\]
+Here $f_k^2$ is the probability of the entire level. For $g<1$ set $m=\sqrt{1-g^2}$. Concavity of the square root and the product trial give, with $u_k=\sqrt{1-y_k^2+2/N}$,
+\[
+ L\ge 1+g^2,\qquad
+ y_k^2+w_{k-1}+w_k\le y_k^2+2g u_k=1+g^2+2/N-(u_k-g)^2 .
+\]
+On $||y_k|-m|\ge\delta/2$ the row sum is below $L$ by some $c>0$ for all large $N$. The eigenvalue is at most $1+2g$ by operator norm. Each such amplitude is at most $\rho=1-c/(1+2g)<1$ times the maximum neighboring amplitude. Every walk from $||y_k|-m|\ge\delta$ needs at least $\lfloor N\delta/4\rfloor$ steps to escape that estimate. Iteration and $f_k\le1$ give
+\[
+ \Pr\big(\big||M|-m\big|\ge\delta\big)
+ \le (N+1)\rho^{2\lfloor N\delta/4\rfloor}.
+\]
+Thus $a_N\to m$. All constants here may depend on the fixed $g,\delta$.
+
+\sub{Stability and a field of vanishing total norm}
+The sign cut crosses only the central link. Consequently
+$\|(F_g-E_0)\phi_\pm\|=\sqrt2\|[F_g,P_\pm^M]\Omega\|\le C N e^{-c'N}$.
+This bounds drift in norm up to phase by the residual times external duration under $F_g$. The orthogonal sign-flipped trial also bounds the first gap from above by an exponentially small number. Both branches solve the additive clock equation exactly.
+
+Add $-\lambda_N M$ with $\lambda_N\downarrow0$ more slowly than that residual, for instance $1/N$. Comparing the new ground to $\phi_+$ forces $\avg M\ge a_N-o(1)$. Section 4 implies $x\to g$ and the spin bound gives $\limsup\avg{M^2}\le m^2$. Hence $M$ concentrates at $+m$. The opposite field selects $-m$. Removing the field at each finite $N$ first gives zero mean.
+
+\take{Only this noncommutation of limits is spontaneous symmetry breaking in the usual thermodynamic sense. Sorting a finite sample by majority alone would be insufficient.}
+
+\head{06}{How the difference disappears}
+\sub{Scaling law for the absolute magnetization}
+Write $g_N=1+\lambda N^{-2/3}$ for fixed real $\lambda$. Let $\psi_\lambda$ be the positive normalized ground function on the real line of
+\[
+ \mathcal H_\lambda=-4\frac{d^2}{du^2}+\left(\lambda+\frac{u^2}{2}\right)^2 .
+\]
+The same finite spin problem gives the following limits.
+\[
+ \begin{array}{lll}
+ 0<g<1 & a_N\to\sqrt{1-g^2} & \text{fixed field},\\
+ g=g_N & N^{1/3}a_N\to\int |u|\,|\psi_\lambda(u)|^2\,du & \text{critical window},\\
+ g>1 & \sqrt N\,a_N\to \sqrt{2/\pi}\,[g/(g-1)]^{1/4} & \text{fixed field}.
+ \end{array}
+\]
+The exponents have a substantial history in the collective spin literature. We need the distribution and its absolute moment because an observer sorts by sign. Section 6b derives them directly.
+
+\fig{transition}
+\capn{Left, probabilities of whole spin levels before sorting by sign. Right, exact discrete probabilities divided by the grid spacing at $g=1$. The two peaks in the ordered phase support a stable sign. A small residual sign on the right can still give a large total entropy difference.}
+
+\sub{A useful finite-size trap}
+At $g=1$ the continuum coefficient is approximately $0.7740$. With one thousand frequency-one cells the leading formula at $q=2$ would give about 77 bits of endpoint difference. Yet the difference \emph{per cell} tends to zero. In the symmetric finite matrix the scaled values are $0.7954,0.7850,0.7794,0.7766$ for $N=101,1001,10001,100001$. These are numerical diagonalizations, not measurements.
+
+\head{06b}{Proof of the distributional limits}
+The exact quadratic form for an upper edge $U$ minus the normalized spin operator $M^2+2gB$ is
+\[
+ \sum_{k=0}^{N-1} w_k|f_{k+1}-f_k|^2+\sum_{k=0}^N V_k |f_k|^2,\qquad
+ V_k=U-y_k^2-w_k-w_{k-1}.
+\]
+Here $f$ is any normalized amplitude vector on the symmetric levels. At critical scaling take $U=1+g^2+2/N$, $u=N^{1/3}y$, grid spacing $h=2N^{-2/3}$ and multiply the form by $N^{4/3}$. Then $w_k\to1$ on compact $u$-sets. With $s=\sqrt{1-y^2+2/N}$, the sum of weights is
+$g(\sqrt{s^2+2y/N}+\sqrt{s^2-2y/N})$. Thus $V_k\ge(s-g)^2$, and on compact sets the difference is $O(y^2/N^2)$. Consequently
+\[
+ N^{4/3} V_k\to(\lambda+u^2/2)^2
+ \quad\text{locally uniformly},\qquad
+ N^{4/3}V_k\ge c u^4-C.
+\]
+For the last inequality rationalize $s-g$ and use bounded $s+g$ and bounded $N^{2/3}(1+2/N-g^2)$. The rescaled gradient coefficient is $N^{4/3}h^2=4$.
+
+\sub{Compactness and identification}
+Sample any smooth compactly supported test function at the grid points, multiplied by $\sqrt h$, and renormalize. Riemann sums give its continuum energy. Density in the form norm follows by cutoff then smoothing. This gives the upper bound and a bounded sequence of minimizing energies.
+
+Use piecewise constant functions with values $f_k/\sqrt h$ on centered cells and zero elsewhere. The potential bound controls fourth moments, hence the mass outside large compact sets. On any fixed compact interval the linear interpolants have bounded squared derivative integral since $w_k$ there is bounded below. Their local squared difference from the step functions is $O(h^2)$. Compactness on bounded intervals and a diagonal subsequence therefore give strong $L^2$ convergence globally for the step functions. The limit has norm one. Lower semicontinuity on each compact interval gives the kinetic lower bound, and uniform potential convergence gives the potential term. Both terms are nonnegative. Exhaust the line. The positive ground function is unique by the one-dimensional ground-state theorem, so the whole sequence converges. The moment bound gives convergence of the absolute moment.
+
+\sub{Fixed field above the transition}
+Use $U=2g+2g/N$, $u=\sqrt N y$ and multiply by $N$. Now $V_k\ge (g-1)y^2+g(s-1)^2$, with the same compact-set remainder. The limit is $-4g\,d^2/du^2+(g-1)u^2$. The proof uses a second moment bound. Its Gaussian ground density has variance $\sqrt{g/(g-1)}$, giving Section 6.
+
+\head{07}{How much of the network must an observer see?}
+First allow access to $k$ logical cells in seed coordinates. A physical observable on them is implemented using those cells and the compensating clock shifts of Section 2. Only this algebra is allowed in the lower bounds. The observer is asked to distinguish the two sign-conditioned states with equal prior probability.
+
+\sub{Ordered phase}
+For the proof, condition on a complete spin string. The observer samples $2r$ sites uniformly without replacement and reads $-Y$ with independent label error $\eta<1/2$. Let $W=\Pr(|M|<d)$ for $0<d<m$. Majority with ties counted as errors satisfies
+\[
+ P_{\rm err}\le W+(1-W)\big[1-(1-2\eta)^2d^2\big]^r.
+\]
+Indeed the exponential moment of the sample sum at any real tilt is bounded by that of draws with replacement by the elementary symmetric mean inequality. Minimize the binary moment $p e^{-s}+(1-p)e^s$ for the correct probability $p\ge(1+(1-2\eta)d)/2$. Permutation symmetry permits any fixed fragment. Section 5 makes $W$ exponentially small. A logarithmic fragment therefore suffices for agreement of polynomially many observers by the union bound. No independence of observers is required.
+
+\sub{Critical window}
+The sharp size scale is $N^{2/3}$. For $k/N^{2/3}\to\infty$, a sample mean has conditional variance at most $1/k$ without readout noise. First exclude $|M|\le cN^{-1/3}$, then use Chebyshev outside and let $c\downarrow0$. Section 6b makes the excluded limiting probability vanish. Fixed independent readout noise below one half only changes constants.
+
+\textbf{Lower bound for any joint quantum measurement.} Section 6b and the eigenvalue formula give $1-\avg B_\Omega=O(N^{-2/3})$. The central level probabilities are $O(h)$ by the local one-dimensional Sobolev bound on the interpolants. Cutting the central link therefore changes $\avg B$ by $O(h)$, so each sign state has one-site $X$-negative probability $O(N^{-2/3})$. The projector union bound implies fidelity squared at least $1-O(kN^{-2/3})$ with the all-$X$ positive product on a fragment of size $k$. For $k=o(N^{2/3})$ the trace distance between its two states tends to zero.
+
+\take{A critical sample can show many more bits at one end and still be locally indistinguishable from its reversal. The size threshold concerns discrimination of the projected alternatives, even when those alternatives are not stable energy eigenstates.}
+
+\head{07b}{What a small observer cannot infer}
+\sub{The disordered side}
+For fixed $g>1$, even an arbitrary joint quantum measurement on $k=o(N)$ seed cells loses the sign. A direct sharp cut would introduce a large artificial gradient. Instead smooth it.
+
+Let $u=\sqrt N y$, and multiply the positive ground amplitudes by $b(u)$, equal to zero on $u\le0$, increasing linearly to one at $\epsilon>0$, and constant thereafter. Normalize and do the same for the opposite branch. For fixed small $\epsilon$, Section 6b implies that the squared norm discrepancy from each sharp branch is $O(\epsilon)+o(1)$ by bounded Gaussian density. The smoothing changes adjacent multipliers by at most $2/(\epsilon\sqrt N)$.
+
+The unscaled nonnegative quadratic form of Section 6b has value $O_g(1/N)$ on the ground state. Multiplication cannot increase its potential term before normalization. By the squared triangle inequality and bounded weights the new gradient term is $O_{g,\epsilon}(1/N)$. The normalization is bounded away from zero. Equivalently the new state satisfies $\avg{M^2}+2g\avg B\ge 2g-O_{g,\epsilon}(1/N)$. Section 4 implies $1-\avg B=O_{g,\epsilon}(1/N)$. The same fidelity argument works for every $k=o(N)$. Then send $\epsilon$ to zero. Reading all $N$ always succeeds by definition.
+
+\sub{Is a measurement inventing its own branch?}
+Suppose a binary projector $Q$ identifies $\phi_+$ with error at most $\epsilon$ in either branch. Since $\Omega=(\phi_++\phi_-)/\sqrt2$,
+\[
+ \|\sqrt2 Q\Omega-\phi_+\|\le
+ \|(I-Q)\phi_+\|+\|Q\phi_-\|\le2\sqrt\epsilon .
+\]
+Hence its outcome probability approaches $1/2$, and its normalized state approaches the macroscopic branch. The same applies to the other sign. A local majority measurement with only a binary output can implement this argument. Reading every individual spin can produce stronger disturbance.
+
+\take{A finite pure ground state still has coherence between the alternatives. An unread projection can destroy that coherence. The bound identifies a family of consistent conditional predictions. It is no mechanism for a literal stochastic collapse of the entire state.}
+
+The projectors need only commute with the additive constraint on its physical space. They need not commute with the state-selecting operator. Demanding unrestricted observables inside a unique one-dimensional ground space would leave only scalars.
+
+\head{08}{Could the opposite direction just be a time shift?}
+With only frequency one the answer is yes. A half-turn acts as $X^{\otimes N}$ up to phase and exchanges $\phi_+$ and $\phi_-$. Tracing out the clock then gives identical data states. Merely reporting two signs would overstate the distinction.
+
+\fig{resonance}
+\capn{Teal and rust show the two branch signals. Dashed black is the teal signal delayed by half a turn. It matches rust on the left and returns to teal on the right.}
+
+\sub{A witness that does not need the clock}
+Use two cells at frequency one and a third at frequency two. In the $X$ energy basis define $L=\ket{+x}\bra{-x}=(Z-\ii Y)/2$ and
+\[
+ T=L_1L_2 L_3^\dagger,\qquad J=-\ii(T-T^\dagger).
+\]
+Then $\|J\|=1$, $KJK=-J$ and $[J,H_D]=0$ since $1+1-2=0$. Its expectation survives tracing out the clock, which dephases only between unequal total data energies.
+
+In the ordered phase the one-cell expectations $(X,-Y,Z)$ tend to $(g,\pm m,0)$ in $\phi_\pm$. Indeed Section 4 controls $\avg B_\Omega$, the cut changes it exponentially little, the $M$ mean follows from Section 5 and $X^{\otimes N}K$ fixes each branch and reverses $Z$. The limiting vector has length one, so every fixed marginal converges to the corresponding product by the projector union bound. Consequently
+\[
+ \limn\avg J_{\pm}=2\operatorname{Im}[(\pm\ii m/2)^2(\mp\ii m/2)]=\pm m^3/4 .
+\]
+A shift of time origin cannot change this number. With a growing number $b$ of disjoint triples, the variance of their mean is $O(1/b)+o(1)$ because each six-cell covariance vanishes by the same product limit. Hence even $b\to\infty$ with $b=o(N)$ suffices to read the branch with vanishing error.
+
+\take{This removes the single-frequency ambiguity for a specified physical energy basis and reversal. Switching which quadrature is called positive still exchanges the names of the branches.}
+
+\input{resolution}
+\head{09}{Is the arrow an artifact of the encoding?}
+\sub{Two ordinary qubits per cell}
+Remove the disjoint labels and use the subspace spanned by
+\[
+ \ket0_L=\ket{00},\qquad
+ \ket1_L=(\ket{01}+\ket{10})/\sqrt2 .
+\]
+For $\alpha\ket0_L+\gamma\ket1_L$ set $p=|\gamma|^2$. The two-by-two coefficient matrix has determinant $-\gamma^2/2$. The reduced density matrix has trace one and determinant $p^2/4$. Its entropy in bits is
+\[
+ s(p)=h_2\!\left((1-\sqrt{1-p^2})/2\right),\quad
+ h_2(x)=-x\log_2x-(1-x)\log_2(1-x).
+\]
+The function is strictly increasing on $[0,1]$. Section 8 gives a pure limiting logical state with $p_\pm(t)=(1\pm m\sin t)/2$ for each frequency-one site. Hence the limiting single-pair entropy is strictly monotone in opposite directions on $[-\pi/2,\pi/2]$.
+
+\sub{The entire observed subsystem follows}
+Convergence of one-cell density matrices alone need not settle an extensive entropy. Here total correlation contracts under separate channels from the logical cells to their $A$ halves, by relative entropy monotonicity against the product of the marginals. With $\rho_i$ the logical one-site states this gives
+\[
+ 0\le\sum_{i\in I} S(A_i)-S(A)\le
+ \sum_{i\in I}S(\rho_i)-S(\rho_I)\le n S(\rho_1).
+\]
+The right side divided by $n$ tends to zero since the limiting logical state is pure. This bound is uniform in phase, as are one-cell trace distances under local rotations and partial traces. Thus $S_\pm(A,t)/n\to s(p_\pm(t))$ uniformly. Strict monotonicity refers to the limiting curve. A finite curve can still have small reversals.
+
+\sub{How special is the chosen pair?}
+For any real orthonormal pair of vectors in two qubits the squared determinants at the two limiting endpoints are polynomials in the embedding, for fixed $g$. Their difference is nonzero in the example above. On the connected real Stiefel manifold of pairs its zero set has invariant measure zero by real analyticity. Thus a generic such split gives a nonzero limiting contrast. Its sign and intermediate shape depend on the split. The same total correlation proof applies.
+
+\take{One can also make the contrast identically zero by storing both logical basis states entirely on $A$ and keeping $B$ fixed. A preferred physical decomposition matters.}
+
+\head{09b}{Does it survive positive temperature?}
+Replace the ground ray in seed coordinates by $\rho_{\beta,g}\propto e^{-\beta F_g}$, $\beta>0$. Its image under $V$ is still exactly stationary for the additive constraint. The temperature belongs to the state-selection rule. After projection onto a sign, Section 3 now gives a reduced entropy difference. Let $s_\beta=0$ for $\beta\le1$, otherwise the positive root of $s=\tanh(\beta s)$.
+
+\take{\textbf{Thermal limit.} With the disjoint code, the magnitude of the gain per frequency-one cell in units $\log_2 q$ tends to
+\[
+ a(\beta,g)=\sqrt{\max(0,s_\beta^2-g^2)} .
+\]
+This is the known quantum Curie--Weiss transition expressed as a relational entropy observable. A full-rank state on the constraint space can carry the effect.}
+
+\sub{Proof by total spin sectors}
+For spin $j$ set $r=2j/N$. Its multiplicity is
+$\binom{N}{N/2-j}-\binom{N}{N/2-j-1}$, by subtracting dimensions of adjacent magnetization spaces. The logarithm per cell is $h((1-r)/2)+O(\ln N/N)$ uniformly, with $h$ the binary entropy in nats. The spin block itself has dimension at most $N+1$. There $B^2+M^2+D^2=r^2+2r/N$ and
+\[
+ M^2+2gB=r^2+2r/N+g^2-(B-g)^2-D^2 .
+\]
+Thus its maximum eigenvalue is $\ell(r)+O(1/N)$ with $\ell(r)=r^2+g^2$ for $r\ge g$ and $2gr$ otherwise. The upper bound uses $B\le r$, and the lower bound uses a spin coherent state pointing along $(\min(g,r),\sqrt{(r^2-g^2)_+},0)$ in normalized mean coordinates. Such states are symmetric products of $2j$ spins, with fluctuations squared $O(1/N)$ after normalization.
+
+The typical $r$ maximizes $h((1-r)/2)+\beta\ell(r)/2$. Its derivative is $-\operatorname{atanh}r+\beta\max(g,r)$. The unique maximizer is $s_\beta$ if $s_\beta>g$, otherwise $\tanh(\beta g)$. Outside every fixed neighborhood the weight is exponentially small. Within each block an energy-density deficit bounded away from zero also has exponentially small Gibbs weight by the polynomial dimension.
+
+Consequently $B$ concentrates at $\min(g,r)$ and $\avg{D^2}\to0$ at the maximizing $r$, by the displayed squares. When $g>r$, subtract $(g-r)^2$ and use $(B-g)^2-(r-g)^2\ge(B-r)^2$. The Casimir identity then gives concentration of $M^2$ at $(r^2-g^2)_+$ in mean square by boundedness. This proves the formula.
+
+\head{10}{The amount of order that must be supplied}
+\sub{A sharp cost for any seed}
+Let $P$ be the measured $-Y$ string law of any seed, $U$ the uniform law on $N$ bits and $a=\E_P|M|$. Let $h_2$ denote binary entropy in bits. The following bound applies with no Hamiltonian assumption.
+\[
+ \boxed{\quad N-S(\rho)\ \ge\ D_2(P\Vert U)\
+ \ge N\left[1-h_2\!\left(\frac{1+a}{2}\right)\right]-1 .\quad}
+\]
+Here $D_2$ denotes ordinary relative entropy with base-two logarithms. The first inequality follows from dephasing. For the second, record the sign of the sum and multiply every measured spin by that sign. The pair of records recovers the original string. The sign costs at most one bit. Subadditivity and concavity bound the entropy of the aligned string by $N h_2((1+a)/2)$.
+
+The rate is sharp. Mix two equally likely independent spin laws of opposite mean $\pm a$. The absolute sample mean tends to $a$, and the entropy lies between $N h_2((1+a)/2)$ and one bit more. A symmetric mixture of two uniform shells with magnetizations $\pm a$ gives the same rate along admissible sizes. For the pure ground model the measured entropy also attains the rate, because conditional on a spin count all strings are equally likely and the count costs only $O(\log N)$ bits. Its global von Neumann entropy is zero.
+
+\sub{Uniformly random stationary states}
+The additive constraint alone permits a maximally mixed seed and all pure seeds. A uniformly random pure seed has mean density $I/2^N$, as does a uniformly random real unit vector. Fix $0<d<a_0\le1$. A state with $\avg{|M|}\ge a_0$ must put probability at least $(a_0-d)/(1-d)$ on $|M|\ge d$. The uniform spin tail is at most $2e^{-Nd^2/2}$ by the exponential moment bound. Averaging over seeds and applying Markov gives
+\[
+ \Pr_{\rm seed}\{\avg{|M|}\ge a_0\}
+ \le \frac{2(1-d)}{a_0-d}\,e^{-Nd^2/2}.
+\]
+This tests a fixed observable and fixed factorization. An analyst choosing the split after seeing the state is conducting a different test.
+
+\take{At $g=0.6$, $a\to0.8$. Producing this contrast requires at least $0.5310$ bits of measured order per cell asymptotically. Learning one sign bit can reveal the order because the many-body law already supplied it.}
+
+\head{11}{What the symmetry does and does not explain}
+\sub{Which reversal is physically relevant?}
+For one frequency, $X^{\otimes N}K$ fixes a branch. For both frequencies this remains a symmetry of the seed selector and free data Hamiltonian. It exchanges a product state with an entangled state in each observed cell. It fails to preserve the local entropy question. The ordinary spinless reversal $K$ does preserve it.
+
+There is a useful uniqueness test. Within either two-dimensional code of Sections 3 and 9, the only product ray is $\ket0_L$. A product of local antiunitary coordinate changes, meaning complex conjugation followed by separate local unitaries, preserving the code must fix that ray and then the orthogonal ray. Preserving $X$ also fixes the relative phase. Thus on an observed cell the admissible reversal is $K$ up to a scalar. Encoding the harmonic cells the same way and requiring their local splits to be preserved likewise fixes their convention. The three-cell witness then rules out reversal by a mere change of clock origin. More general changes of clock observable remain possible.
+
+\sub{What is still assumed?}
+\textbf{Orientation of a record.} The positive sign is a name. Which end has more recoverable information is a measurable relation once the accessible observables are fixed. Both signs have equal weight, and both internal descriptions can call their less entangled end the past.
+
+\textbf{Choice of law.} The conditional evolution is generated by $H_D$, not by $F_g$. Conjugating by $V$ identifies the constraint space with the seed. The mathematics of ordering is that of an existing magnet. The new question is what the order predicts for internal clocks. The phase reference in the dressed interaction and the collective alignment energy are physical assumptions. The second construction trades the shared clock for a frustrated ring.
+
+\textbf{Recurrence.} A periodic scalar entropy cannot increase strictly around a closed orbit. Even the two-frequency model returns. Chirality, meaning that reversal changes an observable invariant under clock shifts, survives this objection. A permanent thermodynamic gradient does not.
+
+\textbf{Causal claims.} The earlier route model addressed changes of local programs. Here the observable is the accessibility of records. Disjoint local trace-preserving operations on one fixed state cannot signal to its complement. Section 15c concerns information about a conserved source. The formation of new choices and durable memories along an unbounded history remains unresolved.
+
+\take{One can remove the assumption that one named end starts blank. This leaves a symmetric physical law favoring correlations, a subsystem structure, and a conditional interpretation of the clock.}
+
+\input{kink}
+\input{grain}
+\input{anchor}
+
+\head{16}{Where this sits in the literature}
+\sub{The closest conceptual precedents}
+\textbf{Clocks and symmetry breaking.} \ar{2601.01666}{Susskind, Sections 2--4} discusses forward and backward clocks, an Ising analogy, and odd observables correlated at long distance. See also \ar{2603.12434}{the follow-up on de Sitter space}. \ar{2605.16316}{Vaid} proposes a gauge transition for common time orientation. These are preprints about gravitational settings. Our reversal acts as a global physical symmetry. We derive a particular many-body correlation and an entropy difference, with no claim about gravity or breaking a gauge redundancy.
+
+\textbf{Arrows inside a stationary state.} \ar{2105.14017}{Albrecht, Baunach and Arrasmith} analyze decohering and reversed histories in equilibrium, including an energy eigenstate. A \doi{10.1016/j.physleta.2026.131456}{2026 paper in Physics Letters A} obtains conditional entropy growth in a Page--Wootters model using noise channels. \ar{2311.08486}{Guff, Shastry and Rocco} derive opposing arrows for open systems. \ar{1503.08500}{Polonyi} analyzes environment boundary conditions and time reversal. Conditional arrows and spontaneous symmetry breaking as an explanation of time asymmetry both have precedents.
+
+\textbf{Boundary conditions.} \ar{1104.1733}{Hartle and Hertog} analyze fluctuation arrows in no-boundary cosmology. \ar{1409.0917}{Barbour, Koslowski and Mercati} derive opposing complexity arrows in a classical gravitational model. \ar{2405.03418}{Al-Khalili and Chen} distinguish low entanglement from the thermodynamic Past Hypothesis. Our entropy is tied to a specified partition. There is no calculation of the low gravitational entropy of an early universe.
+
+\sub{Mathematical ingredients}
+The relational construction builds on \doi{10.1103/PhysRevD.27.2885}{Page and Wootters} and \ar{1912.00033}{H\"ohn, Smith and Lock}. \ar{2608.16732}{Stoica} highlights the problem of choosing a preferred clock observable. \ar{1312.0680}{Marvian and Spekkens} study the harmonic decomposition of asymmetry. The fixed-frequency parity criterion is an application of this type of decomposition.
+
+The spin physics is established. See \ar{cond-mat/0408624}{Dusuel and Vidal} on finite-size critical exponents and \ar{0804.1605}{Chayes, Crawford, Ioffe and Levit} on the quantum Curie--Weiss phase diagram. Sections 14--15 cite the exact chain inputs. The projection, concentration, entropy, and coding arguments use standard techniques.
+
+\take{The narrower candidates for a literature comparison are the odd-resonance test for these branches, the observer-size threshold, the equality between local record rate and magnetization, and the sharp monotonicity criteria. This is a targeted review. It cannot certify novelty.}
+
+\head{17}{Formal verification and numerical checks}
+\sub{What Lean checks}
+Seven standalone files were compiled in Lean 4.24.0 with warnings treated as errors. The 101 printed axiom reports use only the usual Lean foundations. The count refers to named declarations, including technical lemmas. No admitted proofs or custom axioms were used.
+
+\textbf{Spectra.lean} verifies stationary coefficient matching, clock conditioning and tracing, resonant matrix elements and the entropy change of two reindexed flat block spectra given their multiplicities, weights and logarithm laws.
+
+\textbf{Transition.lean} derives the finite variational inequalities from moment and trial bounds in an ordered ring. It also proves the row deficit and exponential iteration from the recurrence. \textbf{Barrier.lean} gives the exact minimum peak of the classical complete-graph disagreement count along bounded spin flips and a separate quantum variational bound from support near the sign cut.
+
+\textbf{Chirality.lean} proves polynomial phase cancellation, reversal and the three-cell resonance. \textbf{ResonantParity.lean} proves the occupation parity test, common scaling, the odd-frequency obstruction, a mixed-parity construction, and the minimum of three changed cells for positive frequencies.
+
+\textbf{Observer.lean} proves the noisy majority tail bound for samples with and without replacement, for arbitrary finite integer weights. \textbf{Gauge.lean} verifies the joint-flip change of basis, matrix action, endpoint transport, symmetry and weighted count identities.
+
+\sub{What was tested separately}
+\textbf{Collective model.} Direct complex matrices for $N=3,5,7$ verify the phase law, reduced spectra or counts, the symmetry and the witness. Even-parity tridiagonal computations reach $N=100001$. The Gibbs code compares 48 spin-block and dense cases. Enumeration covers 923 frequency multisets of up to six cells, with 548 admitting odd resonances.
+
+\textbf{Ring and appendices.} The ring tests include 112 histories, three full logical parent matrices through dimension 16384, sixteen form factors and energy splittings, and small binary source tables. Additional tests evaluate conditional entropies, derivative bounds, finite increments and the spectator criterion. Finite tests cannot verify the infinite-size limits.
+
+\take{\textbf{Outside Lean.} The physical Hilbert-space reductions, continuum and finite-temperature limits, quantum discrimination, chain solution, coding theorems and entropy inequalities beyond the stated algebraic reductions have analytical arguments. They have not been machine-verified end to end. No experiment or independent peer review has been performed.}
+
+\head{18}{What this buys the emergent-time argument}
+\sub{The strongest supported statement}
+There exist real, time-independent quantum laws with an additive stationary clock constraint and no endpoint preference, for which a symmetry-broken branch predicts a macroscopic difference between opposite readings. A small internal fragment can identify the branch. Under an explicit frequency condition, the sign survives discarding the clock. In a different bounded-degree construction, the gain in accessible classical information has a calculable rate.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.295\linewidth}p{.64\linewidth}@{}}
+\toprule
+Question & Result under the stated assumptions\\
+\midrule
+Which end is lower? & Either, with exactly equal weights before conditioning.\\[3pt]
+Could a shift explain it? & Yes for one frequency. An odd resonance can rule this out even without the clock.\\[3pt]
+Could it be a fluctuation? & The difference per cell vanishes without order. A nonzero limiting difference requires an extensive entropy deficit in the measured spin law.\\[3pt]
+Do records grow? & The ring permits a reversible change in the accessibility of a pre-existing source. The best conditional rate is the ordered moment.\\[3pt]
+Does entropy always grow? & No. It can dip near the far endpoint or be hidden by coarse clock readings. Every finite periodic model here returns.\\[3pt]
+Have we obtained a unique future? & No. No collapse, irreversible cosmological history or unique time observable has been derived.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{The next discriminating test}
+A stronger problem would require one local model to provide all three features together. It would have a clock-independent sign, an unbounded interval with a positive density of genuinely new records under a specified intervention rule, and an internally justified selection of the relevant low-energy sector. The present constructions distribute those features across different models and do not derive such a sector from the unconstrained clock equation.
+
+One quantitative obstruction is immediate. For a fixed accessible memory of dimension $d$, a sustained gain of $c>0$ bits per event for $L$ events requires $\log_2 d\ge cL$, since no entropy or classical information stored there can exceed $\log_2 d$. Any infinite-duration claim needs a growing memory, a sector of infinite capacity, or a different operational definition of the arrow.
+
+\take{The direction of a history can be a collective property of a stationary state. Why the universe realizes the requisite structure, and why observers experience passage, remain open.}
+\end{document}

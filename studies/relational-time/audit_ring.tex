@@ -1,0 +1,26 @@
+\head{07}{Implications and checks}
+\sub{Putting the cases together}
+In either geometry no parent and child can realize the transition forced by Section 3. The contradiction rules out even a sequence with mean score approaching $M_N$ for fixed $N$. Since every edge score is at most $M_N$, convergence of the mean would force convergence on every edge. The argument does not give an explicit distance to the optimum.
+
+For completeness, $N-2$ pairs always suffice. Keep both incident signals at a hub. On each other edge, measure one half in the $X$ basis and correct the sign at the other endpoint. On the single-excitation subspace this transfers the logical qubit up to an outcome-dependent local correction. Teleport the $N-2$ remaining logical qubits to the hub and use the Fourier receiver of \paperII{}, Section 2. Thus the two smallest cases beyond the triangle have matching bounds.
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Stations & Earlier interval & Proposed interval\\
+\midrule
+4 & 1--2 & 2\\
+5 & 2--3 & 3\\
+6 & 2--4 & 3--4\\
+7 & 3--5 & 4--5\\
+8 & 3--6 & 4--6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{Where to try to break this proof}
+\textbf{Physical inputs.} Completeness is imposed on the full receiver input, including the swapped configurations. Only the actual encoded ensemble is scored. A measurement specified solely on the signal span must admit a physical LOCC extension to qualify.
+
+\textbf{Limits.} Prefix effects are normalized using the maximally mixed physical input, which is only a proof device. Allow arbitrary finite trees with no common depth bound, counting local refinements as steps. For standard Borel outcomes and finite-dimensional local instruments, use densities under the trace law, refining with the measurable columns of the square root of each Choi density. Child sums then become conditional expectations. The conclusion concerns score limits of such protocols. Compare the general study of product paths in \doi{10.1103/PhysRevA.105.022207}{Cohen, Local approximation of multipartite quantum measurements}. We do not use a necessity theorem about paths as a substitute for the stopping argument.
+
+\textbf{Verification.} The file \texttt{ring\_algebra.py} checks minors symbolically and enumerates minimum covers through 13 stations. The probabilistic and support arguments, particularly Section 6, need independent scrutiny. The proof concerns ideal Bell pairs and independent phase encoding. It makes no claim about the creation of time.

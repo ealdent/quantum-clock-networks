@@ -1,0 +1,41 @@
+\head{08b}{Exactly when can the clock be discarded?}
+\result{Frequency criterion}Allow arbitrary positive integer frequencies. Fix a finite fragment $S$ and let $N$ grow through odd sizes in the ordered phase. Its two branches remain distinguishable with nonzero limiting advantage after discarding the clock \emph{if and only if} there is a relation
+\[
+ \sum_{i\in S}\epsilon_i\nu_i=0,\qquad
+ \epsilon_i\in\{-1,0,1\},\qquad
+ \#\{i:\epsilon_i\ne0\}\text{ odd}.
+\]
+If no such relation exists, the two reduced states agree exactly at every size. The least number of cells needed for a nonzero limiting advantage is the least odd support of a relation among the available frequencies.
+
+\sub{Proof}
+The two seeds differ by $X^{\otimes N}$, which factorizes over the fragment and its complement. Tracing out the clock averages over a common phase. After tracing the other cells this removes precisely the matrix elements between unequal fragment energies, since their phase differences integrate to zero. In the $X$ basis let $x_i=1$ mean the positive eigenvalue. The element between $x,x'$ can survive only if their weighted energies agree. The branch flip multiplies it by $(-1)^{|x|+|x'|}$. Thus a difference requires the stated relation with $\epsilon=x-x'$. This necessity works even for a fragment as large as the system.
+
+Conversely take a relation of odd size $d$. Multiply $L_i$ on its positive sites and $L_i^\dagger$ on its negative sites to form $T$. As in Section 8 the Hermitian observable $-\ii(T-T^\dagger)$ has norm one and commutes with $H_D$. Its two limiting means have opposite signs and magnitude $2(m/2)^d$ by the product limit. With equal priors, measuring its sign with random tie breaking gives success $1/2+(m/2)^d$ in the limit.
+
+\sub{Practical classification}
+Divide all frequencies by their greatest common divisor. If the remaining integers are all odd, parity rules out any witness. A common time shift then interchanges signs. If both parities occur and enough copies are available, take an odd frequency $a$ and an even frequency $b$. Reduce the pair by their own common divisor. With reduced values $a',b'$, use $b'$ copies of $a$ against $a'$ of $b$. This is minimal for those two species by coprimality. For finite inventories one must check availability.
+
+\take{For frequencies 1 and 2 the minimum is three. No individual cell and no pair of cells can reveal the sign after clock removal. An apparatus measuring a time-reversal-odd quadrature still needs a convention for labeling its outputs.}
+
+\input{witness}
+\head{08d}{Agreement without an absolute sign}
+The two signs are exchanged by time reversal. A detector constrained to be even under that symmetry has equal statistics in either branch when applied in isolation. This limitation matters when the system includes the observer.
+
+\sub{An invariant test of agreement}
+Take two disjoint groups of $b$ triples of the form in Section 8. Let $A_b,B_b$ be their mean $J$ observables. They commute with the free generator, each other and the clock readout. Their product is even under reversal. Write $j=m^3/4>0$. In either branch,
+\[
+ \avg{(A_b\mp j)^2},\ \avg{(B_b\mp j)^2}\ \longrightarrow\ 0
+ \qquad (N,b\to\infty,\ 6b\le N).
+\]
+Only the one- and two-triple marginals enter. We assume enough cells of both frequencies. Thus the two groups agree on a sign with probability tending to one. In fact $(A_b B_b-j^2)\phi_\pm$ tends to zero in norm by the triangle inequality and boundedness. Linearity gives the same result on $\Omega$. No assumption of an incoherent mixture is needed.
+
+A second even test relates the sign to the clock. Take a disjoint group of $n'$ frequency-one cells and let $R$ be their mean of $-Z_i$, a normalized count on the physical code. At phase $t$, the branch mean tends to $\pm m\sin t$. As $n'\to\infty$ its variance tends to zero uniformly by the one- and two-cell product limit. Therefore the joint statistic
+\[
+                 \sin(t)\, A_b\,R
+\]
+is even, with conditional mean converging to $j m\sin^2 t$ in the full coherent state. The sign reversal of the clock reading cancels that of $A_b$. Its average over clock phase tends to $m^4/8$. One can test this with a phase reading and commuting measurements on disjoint fragments. It correlates a branch label with a count at the same reading.
+
+\sub{Finite-size control}
+By Section 5 and the quadratic form of Section 6b, $\E[(u_k-g)^2]\le2/N$ for fixed $g<1$. Hence $\E||M|-m|\le [2/N+(2+g)\sqrt{2/N}]/m$ for $N\ge3$. Section 4 controls $B$ equally well up to the exponentially small central cut. The single-cell infidelity to its limiting pure branch is $O_g(N^{-1/2})$. For fixed $d$ cells the trace distance is therefore $O_g(\sqrt d\,N^{-1/4})$. In particular the second moments above have errors $O_g(1/b+N^{-1/4})$ for the triple means.
+
+\take{Agreement and its correlation with the observed cells are accessible without naming either direction as the future. Absolute sign remains conventional.}

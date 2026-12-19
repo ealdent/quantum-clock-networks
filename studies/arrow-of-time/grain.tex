@@ -1,0 +1,156 @@
+\head{A1}{What if the clock forgets event identities?}
+\textbf{Independent model.} The appendix replaces the main spin dynamics by a coherent version of a classical Curie--Weiss distribution. It isolates a problem for a clock that reports how many flags are up but forgets which ones. We use natural logarithms throughout the appendix. Divide by $\ln 2$ to obtain bits.
+
+Let $N$ be odd. Take independent flag and spin strings $C,B\in\{0,1\}^N$ with
+\[
+ \pi(c)=\frac{1}{(N+1)\binom N{|c|}},\qquad
+ P(b)=Z^{-1}\exp[\beta M(b)^2/(2N)],\quad M(b)=\sum_i(-1)^{b_i}.
+\]
+Here $|c|$ counts ones. At each site encode zero by $\ket{00}_{AD}$ and one by
+$q^{-1/2}\sum_{j=1}^q\ket{jj}_{AD}$ for integer $q\ge 1$. Write $V$ for the product of these isometries. The pure state
+\[
+ \ket{\Psi}=\sum_{c,b}\sqrt{\pi(c)P(b)}\,\ket c\, V\ket{c\oplus b}
+\]
+is invariant under complementing every clock bit, which exchanges the two signs of $M$ at fixed encoded data. The flat distribution of counts is specified to avoid rare ends. It assigns neither end a special role.
+
+\sub{A stationary parent}
+For each bit and each fixed setting of the others, penalize the complement of the normalized two-component vector of square roots of the two conditional probabilities. Use these positive projectors for both independent strings, then conjugate by the controlled bit flips and encode. Penalize states outside the code. The prescribed amplitudes annihilate every term. Their ratios are fixed on all edges of a connected cube, proving uniqueness. This construction allows controls involving the whole system. Related thermal constructions include \doi{10.1103/PhysRevLett.99.030603}{Somma, Batista and Ortiz}.
+
+\take{Select the branch $M>0$ by reading the sign of the relative spins. This event has probability $1/2$ at every count $k=|C|$. All subsequent entropies condition on that sign. The other sign reverses the count profile. Projection need not preserve the exact ground state.}
+
+\sub{What the observer can compare}
+The code label is readable on either side of a pair. Comparing that label with its own flag reveals the relative spin without resolving the internal entangled index. This makes the sign an observable of the state. The calculation below asks what remains if only that sign and the total count are kept. It does not supply a reversible agent that autonomously forgets the remaining flags.
+
+\head{A2}{A clock can hide the arrow}
+In the positive branch set $R=|B|$, $p_N=\E R/N$, $m_N=1-2p_N$. Given $k$, let $Y_k=C\oplus B$. Tracing out the flags and register $D$ leaves $A$ diagonal. Each distinct $y$ occupies its own block of $q^{|y|}$ equal weights. Thus
+\[
+ S_k=H(Y_k)+N x_k\ln q,\qquad x_k=p_N+m_N k/N.
+\]
+The entropy is a subsystem entropy of a generally mixed conditional state. Knowing the full flags replaces $H(Y_k)$ by $H(B)$ and gives constant slope $m_N\ln q$. Forgetting them preserves $S_N-S_0=N m_N\ln q$.
+
+\sub{An exact finite calculation}
+Given $R=r$, the overlap $J$ of the two sets of ones has probability
+$\binom rj\binom{N-r}{k-j}/\binom Nk$ at $j$. Hence $L=|Y_k|=R+k-2J$. Permutation symmetry gives
+\[
+ H(Y_k)=H(L)+\E\ln\binom NL,\qquad H(Y_{N-k})=H(Y_k).
+\]
+Suppose $R/N$ converges in probability to $p<1/2$. Set $m=1-2p$ and $h(x)=-x\ln x-(1-x)\ln(1-x)$. Uniformly in $t=k/N$,
+\[
+ S_k/N=h(p+mt)+(p+mt)\ln q+o(1).
+\]
+Indeed $\Var(L/N)\le\Var(R/N)+1/[4(N-1)]$ for $N>1$ by the overlap law. The error replacing the normalized log binomial by $h$ is at most $\ln(N+1)/N$, and $H(L)$ has the same normalized bound. Uniform continuity finishes the proof.
+
+\take{For $0<x<1$ the limiting slope is $m\ln[q(1-x)/x]$ with $x=p+mt$. If $q<(1-p)/p$ (threshold $+\infty$ for $p=0$), the entropy falls on a terminal interval despite a net gain for $q>1$. Even perfect ordering ($p=0$) cannot prevent this at fixed $q$.}
+
+\sub{Example}
+At $m=0.8$ and $q=2$, the fraction of high pairs runs from $0.1$ to $0.9$. Entropy per site peaks when that fraction is $2/3$, at $t=17/24$. The extra uncertainty about which pairs changed masks the final part of the increase one sees with all flags available.
+
+The limiting curve alone says little about finite increments near the critical value $q=9$. In particular, convergence per site cannot by itself exclude small oscillations between adjacent counts.
+
+\head{A3}{Bounding every single increment}
+\result{Lemma}Let $B$ have full support. Assume each conditional bias
+$a_i=\E[(-1)^{B_i}\mid B_{-i}]$ is nonnegative. With uniform flags in each layer independent of $B$, write $F_k=H(Y_k)$ and $g(z)=z\ln[(1+z)/(1-z)]$. Then
+\[
+ |F_{k+1}-F_k|\le N^{-1}\sum_i \E\,g(a_i).
+\]
+No independence of the spins within $B$ is needed.
+
+\sub{Proof}
+Write $P_k$ for the law of $Y_k$. Sample a uniform index $i$, then a uniform $k$-subset $C$ missing $i$. Adding $i$ gives a uniform $(k+1)$-subset, so $Y_{k+1}=Y_k\oplus e_i$ under this coupling. Nonnegativity of the relative entropy of $P_{k+1}$ against $P_k$ gives
+\[
+ F_{k+1}-F_k\le\E\ln\frac{P_k(Y_k)}{P_k(Y_k\oplus e_i)} .
+\]
+Fix $i$ and the remaining output $Y_{k,-i}$. Under the ordinary layer law, let $a,b$ be the conditional means of $(-1)^{B_i}$ with $C_i=0,1$ respectively. Both are nonnegative by averaging the conditional spin biases. Put $w=\Pr(C_i=0\mid Y_{k,-i})$. An absent conditional term has weight zero. The ordinary output spin mean at $i$ is
+\[
+ v=wa-(1-w)b\le a.
+\]
+The distinguished-index coupling uses the ordinary law conditioned on $C_i=0$. Thus the conditional expected log ratio in the display equals
+\[
+ a\ln\frac{1+v}{1-v}\le g(a)
+ \le \E[g(a_i)\mid Y_{k,-i},C_i=0],
+\]
+by convexity, since $g''(z)=4/(1-z^2)^2$. Average over the remaining output and index, using independence of $B$ and $C$. Complementing the flags gives $F_k=F_{N-k}$ and proves the opposite inequality.
+
+\capn{The positive branch has a hard cutoff and fails full support. The next step removes that obstruction with exponentially small error.}
+
+\head{A4}{An exact threshold, including equality}
+Fix $\beta>1$. The unique $m\in(0,1)$ solving $m=\tanh(\beta m)$ maximizes
+$\phi(s)=h((1-s)/2)+\beta s^2/2$ on $[0,1]$, since $\phi'(s)=\beta s-\operatorname{atanh}s$. Thus $w=1-\beta(1-m^2)>0$. The binomial bounds in A2 show exponential concentration of $M/N$ about $m$ on the positive branch, so $m_N\to m$.
+
+\result{Theorem}Every increment $S_{k+1}-S_k$ is strictly positive for all sufficiently large odd $N$ exactly when $q\ge e^{2\beta m}$. Indeed
+\[
+ \lim_{N\to\infty}\min_{k<N}(S_{k+1}-S_k)=m(\ln q-2\beta m).
+\]
+A2 gives the upper bound by averaging the last $\epsilon N$ increments and taking $\epsilon\downarrow0$. Here $(1+m)/(1-m)=e^{2\beta m}$.
+
+\sub{Proof of the lower bound}
+Replace every unnormalized negative-spin-total weight by $e^{\beta/(2N)}$, retaining all positive weights. In this auxiliary law let $\lambda=\E M/N$ and $\delta=\Pr(M<0)$. Since $\phi(m)>\ln 2$, $\delta$ is exponentially small. It is the total variation distance to the positive branch. For $U=(M-(-1)^{B_i})/N$, the conditional bias is $a_i=\tanh(\beta U)$ for $U\ge0$ and zero otherwise. A3 bounds the entropy increment in magnitude by $2\beta\E[U a_i]$.
+
+The function $f(u)=u\coth(\beta u)$ is convex for $u>0$ since $f''(u)=2\beta[\beta u\coth(\beta u)-1]/\sinh^2(\beta u)$. Its tangent at $m$ gives $u-a_i\ge(w/m)(u-m)a_i$ for $U=u\ge0$, including zero by continuity. Since $\E(U-a_i)=-\lambda/N$ and $U<0$ implies $M<0$,
+\[
+ \E[U a_i]\le m\lambda(1-1/(wN))+(m/w)\delta .
+\]
+Coupling the two laws costs at most $h(\delta)+\delta N\ln 2$ per entropy by conditioning on disagreement. Using $\lambda\le m_N$ for $N>1/w$ gives, for some $c>0$,
+\[
+ S_{k+1}-S_k\ge m_N(\ln q-2\beta m)+2\beta m m_N/(wN)-O(e^{-cN}).
+\]
+The positive $1/N$ term settles equality.
+
+\sub{Finite checks}
+At $m=0.8$ take $\beta=(\ln9)/1.6$. The overlap sum in A2 gives the following minima in natural entropy units, rounded to four decimal places.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$N$ & $q=8$ & $q=9$ & A4 lower bound at $q=9$\\
+\midrule
+51 & $+0.0328$ & $+0.1215$ & $-0.7006$\\
+201 & $-0.0629$ & $+0.0304$ & $+0.0170$\\
+401 & $-0.0787$ & $+0.0151$ & $+0.0086$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\capn{The bound subtracts $(2\beta m/w)\delta+2[h(\delta)+\delta N\ln 2]$ explicitly. A negative lower bound gives no sign guarantee. The case $q=8$ illustrates why the theorem concerns eventual behavior.}
+
+\head{A5}{How much of the clock must be retained?}
+Allow a classical record $T$ generated solely from $C$, possibly at random. The observer knows $k$. All conditional entropies below average over the record values within that layer. We demand nondecreasing entropy in the positive branch and the reversed trend in the negative branch. A single record need not make every individual trajectory monotone.
+
+Write $I_k$ for mutual information within layer $k$. Reading the record reduces entropy by $I_k(Y_k;T)\le I_k(C;T)$. The two endpoint entropies cannot change. Therefore
+\[
+ \max_k I_k(C;T)\ \ge\ \max_k (S_k-S_N).
+\]
+For $q<(1-p)/p$ the right side divided by $N$ converges to
+\[
+ \ln(1+q)-h(p)-(1-p)\ln q
+ =D_{\rm KL}\bigl({\rm Bern}(1-p)\,\Vert\,{\rm Bern}(q/(1+q))\bigr)>0
+\]
+by maximizing A2 at $x=q/(1+q)$. Here $D_{\rm KL}$ denotes relative entropy. The clock must retain information proportional to system size.
+
+\sub{Sharp finite optimum for perfect order}
+Suppose $B=0$ with certainty in this branch. Set
+\[
+ b_k=\min\left\{\ln\binom Nk,\ k\ln q,\ (N-k)\ln q\right\}.
+\]
+Disclose $C$ with probability $1-b_k/\ln\binom Nk$, otherwise report an erasure. At deterministic endpoints use a constant. Then the observed entropy equals $b_k+k\ln q$. The sequence $b_k$ is concave and symmetric with first increment at most $\ln q$, so the desired monotonicity holds. The other branch reverses it.
+\[
+ \max_k I_k(C;T)=\max_k\left[\ln\binom Nk-(N-k)\ln q\right].
+\]
+This saturates the lower bound, with limiting information per site $\ln(1+1/q)$. This erasure protocol optimizes mutual information. Its alphabet may be much larger than necessary.
+
+\take{The information here concerns which flags are up at a given count. It is a separate resource from the single bit identifying the sign of the phase. Both estimates treat classical information available to an observer, with no assumption about erasure work.}
+
+\head{A6}{Sharp storage rate with imperfect order}
+For exchangeable $B$ as in A2 with the opposite law given by spin inversion, with $0\le p<1/2$, put $t=\min(k,N-k)/N$. Define $a(t)\in[0,t]$ by
+\[
+ h(p+ma(t))=\min\{h(p+mt),\ h(p)+tm\ln q\}.
+\]
+\result{Theorem}The minimum worst-layer log alphabet size of $T$, divided by $N$, tends to $\max_{0\le t\le1/2}[h(t)-h(a(t))]$. Randomized records are allowed. This describes storage if only the layer and record survive.
+
+\textbf{Converse.} Set $G_k=H(Y_k\mid T)$ within a layer. The two monotonicities give $|G_{k+1}-G_k|\le m_N\ln q$ since exchanging branches complements $Y_k$. Also $G_k\le F_k$, $G_0=G_N=H(B)$. Thus $G_k/N\le h(p+ma(t))+o(1)$. Couple $B$ to independent Bernoulli-$p$ noise by using a common random permutation and respective counts, independently of $(C,T)$. Expected Hamming difference is $o(N)$, costing $o(N)$ entropy by subadditivity of the difference string. The \doi{10.1109/TIT.1973.1055107}{Wyner--Ziv binary entropy inequality} with conditional averaging gives
+\[
+ G_k/N\ge h(p+m h^{-1}(H(C\mid T)/N))-o(1),
+\]
+using the inverse on $[0,1/2]$. This conditional version follows by applying the binary noise bound for each record and Jensen's inequality to its convex right-hand side. The error is uniform in the record since the same coupling works for every channel from the flags. Hence $\ln|\mathcal T|\ge I_k(C;T)\ge N[h(t)-h(a(t))-o(1)]$.
+
+\textbf{Construction.} Target $G_k^*=\min_j[F_j+|j-k|m_N\ln q]$. It has the required slope bound. A2 and concavity give $G_k^*/N=h(p+ma(t))+o(1)$ uniformly, since on each side of $k$ the limiting minimum occurs at an endpoint. Complement flags if necessary to work at weight $Nt$. Cover that layer by binary centers within distance $Nd$. For $0<d<t$, choose center frequency $(t-d)/(1-2d)$ and conditional flip rate $d$ in each center class. Round joint counts preserving $Nt$. Each center covers $\exp[Nh(d)+O(\ln N)]$ such strings within $Nd+O(1)$ by binomial bounds. To make the covering step explicit, let $L$ count strings in the layer and $K$ the strings of this joint type at each center. By permutation symmetry a uniform center of that weight covers each fixed string with probability $K/L$. Drawing $\lceil (L/K)(1+\ln L)\rceil$ independent centers leaves fewer than one uncovered string in expectation. This gives a cover of log size $N[h(t)-h(d)]+O(\ln N)$.
+
+Report a covering center chosen deterministically for each string. The entropy of the output relative to it is at most $N h(p_N+m_N d+O(1/N))$ by subadditivity. Take $d$ just below $a(t)$ to undershoot the target, then independently erase the center with a suitable probability to attain $G_k^*$ exactly, since erasure gives $F_k\ge G_k^*$. Rigorously use $d=a(t)-\epsilon$ for $a(t)>\epsilon$, otherwise start from full disclosure, which gives $H(B)\le G_k^*$ since mixing translations of $B$ cannot lower entropy. The entropy gap for fixed $\epsilon$ is uniform by strict increase. Erasure adds one symbol. Send $\epsilon\downarrow0$ after $N\to\infty$.

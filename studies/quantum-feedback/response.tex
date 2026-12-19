@@ -1,0 +1,200 @@
+\head{C1}{A precision limit for two stationary settings}
+Consider any finite Hamiltonian $H=H_0+\sum_i V_i$ with arbitrary tunable Hermitian terms confined to single labs. The readout is fixed. Two record words $e,f$ differ at two or more labs, so $P_e V_iP_f=0$ for their joint record projections. In particular $P_e H P_f$ cannot change. This argument also allows larger controls whenever their regions each miss at least one differing lab.
+
+\sub{No phase or sign assumption}
+First suppose $P_e,P_f$ have rank one. At a setting called balanced, the unique ground state $\psi$ puts probabilities $p,q\ge1/2-\epsilon$ on the two words, with $0\le\epsilon<1/2$. Write $\Delta$ for its spectral gap and $W_b$ for the full spectral width. A second setting, of width $W_d$, has a ground state putting probability at least $1-\delta$ on $f$, with $0\le\delta\le1/2$.
+
+\take{$\displaystyle \Delta\ \le\ 2W_b\epsilon+2W_d\sqrt{\delta(1-\delta)}.$
+
+The estimate permits arbitrary complex controls and leakage into other records. For comparable bounded widths the gap must close as both errors vanish. Diverging energy scales can evade this version.}
+
+\textbf{Lower bound on the fixed coupling.} Subtract each ground energy. At balance put $Q=I-\ketbra{\psi}$ and decompose
+\[
+ H_b=\tfrac12(W_b+\Delta)Q+R,\qquad
+ R=QRQ,\quad \|R\|\le\tfrac12(W_b-\Delta).
+\]
+The spectral theorem and the reverse triangle inequality give, for $t=|\bra e H_0\ket f|$,
+\[
+ 2t\ge(W_b+\Delta)\sqrt{pq}-(W_b-\Delta)\sqrt{(1-p)(1-q)}
+        \ge\Delta-2W_b\epsilon .
+\]
+
+\textbf{Upper bound from the second setting.} In vector $\ket f$ the mean $\mu=\bra f H_d\ket f$ is at most $W_d\delta$. Since $H_d^2\le W_d H_d$,
+\[
+ t^2\le\|(H_d-\mu I)\ket f\|^2
+       \le\mu(W_d-\mu)\le W_d^2\delta(1-\delta).
+\]
+The first step uses orthogonality of the two words. Combining the two bounds proves the claim.
+
+\capn{Both tests have operational meaning in the table $a,(a,b)$. Hold $b$ fixed and bias $a$ from fair to nearly deterministic. This two-setting estimate already applies to that simpler requirement. Page C3 isolates the extra cost of changing a feedback policy. Exact zeros here may also be approximated by positive choices, with their deviations included in the errors.}
+
+\head{C2}{Sharpness and the cost of hidden records}
+\sub{A pair of settings that attains the bound}
+On two spins take $e=00$, $f=11$. Let $s=\sqrt{\delta}$, $c=\sqrt{1-\delta}$, $0<\delta\le1/2$. At the near-deterministic setting put the following block on $(e,f)$ and energy one on both remaining words, without other couplings.
+\[
+               H_d|_{e,f}=\begin{pmatrix}c^2&-sc\\-sc&s^2\end{pmatrix}.
+\]
+Its ground vector is $s\ket e+c\ket f$. Add the same local diagonal term $\tfrac12\operatorname{diag}(sc-c^2,sc-s^2)$ at each spin. The pair block becomes $sc(I-X)$, where $X$ exchanges the two words, and both other energies become $1/2+sc\ge2sc$. The balanced ground state is exact, its gap is $2sc$ and $W_d=1$. This saturates C1 for $\epsilon=0$.
+
+\sub{How large a hidden system must be}
+Now allow arbitrary ranks. Choose $r$ distinct alternatives $e_i$, each differing from $f$ at two or more labs. Suppose each pair $(e_i,f)$ has a balanced setting as in C1, with gap $\Delta_i$, width $W_i$ and error $\epsilon_i$. There is also one near-deterministic setting for $f$ as in C1. Let
+\[
+        T=\sum_i P_{e_i}H_0P_f,\qquad J=\|T\|,\qquad d=\operatorname{rank} P_f .
+\]
+Here $d$ counts all microscopic dimensions consistent with $f$, including any unread environment.
+
+\take{$\displaystyle
+ \sum_{i=1}^r(\Delta_i/2-W_i\epsilon_i)_+^2
+    \le (d-1)J^2+W_d^2\delta(1-\delta),
+ \qquad x_+=\max(0,x).$}
+
+In the balanced setting for $i$, normalize the ground vector's projections onto $e_i$ and $f$. The proof on C1 with these two vectors bounds $\|P_{e_i}T\|$ from below, even though the vectors may depend on $i$. The sum of squared operator norms cannot exceed $\tr(T^\dagger T)$ by orthogonality of the output subspaces. To evaluate this trace take as first vector in the domain the normalized $f$ projection of the near-deterministic ground state. C1's variance bound applies to the entire column, since its output lies in the orthogonal complement of $f$. Each remaining column costs at most $J^2$.
+
+\capn{For exact settings with a common positive lower gap $\Delta$ and $J>0$, one needs $d\ge1+r(\Delta/2J)^2$. With $q$ options at B, the words $f=(1,(1,b_*))$ and $e_i=(0,(0,i))$ give $r=q$. This bound quantifies a resource for evading the rank-one obstruction. It does not certify that the hidden states are accessible.}
+
+\head{C3}{A feedback test immune to a strong root field}
+In the binary two-lab test the permitted basis words are $\ket{a,(a,b)}$, abbreviated here to $\ket{ab}$. Assume the ground vectors are supported there and each such word has one amplitude. Allow any Hermitian on-site controls. Set
+\[
+               e=00,\qquad z=01,\qquad f=10 .
+\]
+A first B policy favors $b=1$ when $a=0$ and $b=0$ when $a=1$. Use two A controls with this same B. Demand probabilities at least $A^2$ on $z$ for one test and $A^2$ on $f$ for the other. In each, the smaller of the two amplitudes has magnitude at most $B<A$ and the total probability outside $z,f$ is at most $\eta$. Here $A,B$ are nonnegative amplitude bounds.
+
+\sub{Eliminate A's unknown energy scale}
+Compress to the permitted span. A's control becomes scalar in each $a$ block because the second lab also records $a$. Absorb a constant into the energy and write the remaining, fixed operator as $K$ with $\|K\|\le L$. Assume the probability of $a=0$ is at least $h^2>0$ in both tests. This just requires keeping both root options appreciably populated.
+
+Let $D_s$ be A's scalar on $a=0$ and $E_s$ the ground energy. Projecting the eigenvalue equation onto this block gives $|D_s-E_s|\le L/h$. In the $e$ row write the state as $\alpha z+\beta f+\xi$ using the indicated basis vectors. The term from $\xi$ has magnitude at most $R=L(1+1/h)\sqrt{\eta}$. Put $u=|K_{ez}|$ and $t=|K_{ef}|$. The two equations imply
+\[
+                    Au\le Bt+R,\qquad At\le Bu+R .
+\]
+Hence $(A-B)t\le R$ by considering the larger of $u,t$.
+
+\sub{Change the feedback policy}
+Use a third setting favoring $b=0$ at both memories with a balanced root. If it has gap $\Delta$, width $W_b$ and probabilities on $e,f$ each at least $1/2-\epsilon$, the fixed entry $t$ must satisfy C1. Consequently
+\[
+             \Delta\le2W_b\epsilon+
+                   \frac{2L(1+1/h)\sqrt{\eta}}{A-B}.
+\]
+Only the first B policy and the fixed interactions enter $L$. The first two A fields may have unbounded strengths across a family of experiments. The bound still weakens if the B energy grows or the evidence for both root options disappears.
+
+\capn{\texttt{Response.lean} checks the scalar and finite-sum estimates after spectral and matrix inequalities have been supplied. The quantum reductions and the two-spin saturation example are written proofs.}
+
+\head{C4}{A dimension test with no energy ceiling}
+Suppose a root with $m\ge2$ labels $a$ is copied at a second lab. The second lab has $q_a\ge2$ possible answers at memory $a$. Allow finite hidden dimensions in every joint record sector. Restrict to the span of valid records. A unique ground vector supported there stays unique upon compression. Assume the compressed Hamiltonian has blocks
+\[
+          H_{aa}=D_a(p)I+C_a(t),\qquad H_{ab}=T_{ab}\quad(a\ne b),
+\]
+where $p$ is the requested root distribution, and $t$ specifies one conditional answer law per memory. The fixed cross blocks follow from the two copies. Scalar root controls follow if the root has just one local dimension per label. Controls at the other lab can be arbitrary, including noncommuting changes within blocks. Require the exact joint law $p_a t_a(x)$ in a unique ground state for \emph{all positive} $p,t$. No uniform gap, norm bound or regularity in the settings is required.
+
+\sub{A common constrained energy}
+Remove the $D$ terms. Let $F_t(p)$ minimize the remaining energy on vectors with blocks $\sqrt{p_a}u_a$ for unit $u_a$. The ground-state condition gives
+\[
+ F_t(p')-F_t(p)\ge -D(p)\cdot(p'-p).
+\]
+Every $F_t$ has the same supporting slope at each interior point. Indeed, partition a segment from $p$ to $p'$ into $N$ equal pieces. On each piece every increment lies between its two endpoint slopes along $p'-p$ divided by $N$. The difference of the total increments for any two $t$ is bounded by the endpoint slope difference divided by $N$. Thus $F_t$ differ only by constants. Continuity to the boundary follows by minimization over a fixed compact set of unit vectors.
+
+\sub{What an almost certain root must store}
+Fix $b$, let $G_b(t)$ be the ground space of $C_b(t)$, and take $p_a=h^2w_a^2$ for $a\ne b$, with positive $w_a$ and the remaining mass on $b$. As $h\downarrow0$,
+\[
+ F_t(p)-F_t(e_b)=-2h\,\tau_b(w)+o(h),\qquad
+ \tau_b(w)=\max_{\substack{v\in G_b(t)\\\|v\|=1}}
+                    \sum_{a\ne b}w_a\|T_{ab}v\|.
+\]
+Indeed the zeroth-order energy is $\avg{u_b,C_bu_b}$, and the linear coefficient is $2\sum_{a\ne b}w_a\Re\avg{u_a,T_{ab}u_b}$, with uniform quadratic remainder for fixed controls $t$. Trial vectors minimizing these two terms successively give the upper bound. Any convergent subsequence of minimizers in the limit must first minimize the zeroth-order term and then the linear one, since the excess over the zeroth-order minimum is nonnegative. This proves the expansion. Thus $\tau_b$ is independent of $t$. A limiting $v=u_b$ has answer law $t_b$, and every nonzero $T_{ab}v$ after normalization has law $t_a$.
+
+\head{C5}{A hidden record of the unused answers}
+Call $a\ne b$ active when $\tau_b(e_a)>0$, extending the formula by continuity. At least one is active. Otherwise every vector in $G_b(t)$ is uncoupled. A ground vector with all root weights positive must then be orthogonal to this entire eigenspace by uniqueness. Its normalized $b$ component cannot converge into $G_b(t)$ as required on C4.
+
+For positive weights every maximizer has nonzero images on all active edges. If one vanishes, perturb $v$ by $\pm s u$ with a unit $u\perp v$ in $G_b(t)$ having nonzero image there. Before normalizing, the average norm on every other edge cannot decrease, and that edge gains linearly. Normalization costs only order $s^2$. Moreover at $w=\mathbf1$ the edge norm is at least
+$2[\tau_b(\mathbf1)-\tau_b(\mathbf1-e_a/2)]>0$
+by testing the same maximizer at reduced weight and using strict increase. This lower bound is independent of $t$.
+
+\sub{A uniform gap forces every other label to be active}
+If $a$ were inactive, the projector $P$ onto $G_b(t)$ could couple only to blocks other than $a,b$. Fix $t$, put $p_b=1-\gamma$, $p_a=\gamma-\xi$ and distribute mass $\xi$ on the rest. For small fixed $\gamma>0$, $z=\avg{P}$ in the ground state obeys $1/2\le z\le1-\gamma$. Indeed every constrained minimizer approaches the ground space at $b$ as $p_b\to1$ by compactness. After subtracting the ground energy the trial vector $P\psi$ has energy $-\bra\psi PH(I-P)\ket\psi$, so
+$\Delta\gamma/2\le\Delta z(1-z)\le C\sqrt\xi$
+for fixed cross-block norm bound $C$. Sending $\xi$ to zero contradicts a uniform positive gap. Two labels already force activity by the first paragraph.
+
+\sub{Two lower bounds on the same microscopic dimension}
+Approach any deterministic assignment of answers $x_a$ by positive $t$, fixing the desired answer $x_b=j$. Take a convergent subsequence of the maximizing vectors from C4 at $w=\mathbf1$. This gives a unit vector $v_x$ in record sector $(b,j)$, dimension $d_{bj}$. Each active image $T_{ab}v_x$ is nonzero and lies entirely in answer sector $x_a$. One baseline assignment and all changes to a single active answer give linearly independent vectors. Indeed projecting the corresponding image onto the changed answer isolates just its coefficient. Thus
+\[
+                    d_{bj}\ge1+\sum_{a\ {\rm active}}(q_a-1).
+\]
+For a binary root this forces room for every answer at the other memory. Storing one answer per memory realizes precisely this dimension for the valid table.
+
+Let $J_a=\|T_{ab}\|$. For each active $a$ one can read $x_a$ from $v_x$ with no incorrect answers, allowing erasures. Use effects $T_{ab}^\dagger P_{a,k}T_{ab}/J_a^2$ compressed to $(b,j)$ for answer $k$, and the remaining positive effect for erasure. For independent uniform answers the success rate is $s_a=\E_x\|T_{ab}v_x\|^2/J_a^2$. Then
+\[
+ \log d_{bj}\ge\sum_{a\ {\rm active}}s_a\log q_a
+ \ \ge\ \frac{\tau_b(\mathbf1)^2}{\sum_{a\ {\rm active}}J_a^2}\min_{a\ {\rm active}}\log q_a .
+\]
+For the first step, expand the information of the quantum register about the classical answers by the chain rule. Each term conditional on previous answers is at least the information obtained by that answer's measurement, by the Holevo bound. Only an erasure leaves uncertainty. Total information is at most $\log d_{bj}$. The second step is Cauchy--Schwarz. Compare \ar{quant-ph/9904093}{Nayak on random access codes}.
+
+\capn{For $m-1$ active edges of equal norm $J$ and equal alphabet size $q$, write $\eta=\tau_b(\mathbf1)/[(m-1)J]$. Then $d_{bj}\ge q^{\eta^2(m-1)}$. This is a dimension bound, with no assumption that an observer can perform these measurements.}
+
+\head{C6}{Compression by a quantum control at the second lab}
+Here is an exact construction for the setting of C4 with $q$ answers per memory. Choose any connected undirected graph on the $m$ root labels. Write $M_b$ for degree. A reads $b$. B reads a copy of $b$ and an answer $j$, with hidden coordinates $(a,k)$, where $a$ is a neighbor of $b$ and $k$ another answer. Thus $d_{bj}=M_b q$. Call an agreeing state a slot $(b,a)$ with two answer registers. Both orientations occur.
+
+\sub{Three independent terms}
+On agreeing states take $I-S$ with $S:(b,a,j,k)\mapsto(a,b,k,j)$. On mismatches take $3I$ instead. This is fixed. Write $v_b(j)=\sqrt{t_b(j)}$ for any desired conditional answers. B adds the projector $I-\ketbra{\chi_b}$ on its block labelled $b$, where
+\[
+ g_{ba}=\ket{a}\otimes v_b\otimes v_a,\qquad
+ \chi_b=M_b^{-1/2}\sum_{a\sim b}g_{ba}.
+\]
+These projectors generally do not commute across settings. A adds only $D_b(p)$ on its label. There is no scheduled swap. $S$ occurs in a static interaction and is its own inverse.
+
+The agreeing subspace with one vector $g_{ba}$ per slot is invariant. Its matrix before A's fields is the Laplacian of a connected graph. Reverse slots are joined with weight one and distinct slots sharing $b$ with weight $1/M_b$. This matrix is independent of $t$.
+
+\sub{Choosing A's fields}
+Minimize that scalar Laplacian's quadratic form subject to $\sum_{a\sim b}r_{ba}^2=p_b$ in each block. A minimizer exists and may be taken nonnegative by absolute values. A zero adjacent to a positive component could be increased by a small amount, compensating a positive entry of its block at second order. This lowers energy to first order, impossible. Hence $r>0$. Lagrange multipliers give local fields with
+\[
+ (2+D_b)r_{ba}=r_{ab}+\bar r_b,\qquad
+         \bar r_b=M_b^{-1}\sum_{c\sim b}r_{bc}.
+\]
+On writing amplitudes as $r_{ba}f_{ba}$ the resulting form is a sum over edges $uv$ of weight times $r_u r_v |f_u-f_v|^2$. The unique ground ray therefore has $f$ constant and energy zero.
+
+The orthogonal complement within agreeing records splits into pairs of reverse slots with diagonal $2+D_b,2+D_a$ and coupling a negative unitary. The same two-slot matrix with diagonals reduced by $1/M_b,1/M_a$ is a positive semidefinite principal submatrix on the invariant space. So this complement costs at least $1/\max M_b$. Mismatches cost more than one since $D_b>-2$. Thus the full ground vector $\sum_{ba}r_{ba} g_{ba}$ with the matching root labels restored gives exactly $p_b t_b(j)$.
+
+\head{C7}{The price of compressing the hidden answers}
+A cycle uses only $2q$ hidden dimensions per displayed word for any $m\ge3$. For two labels one edge uses $q$, attaining the C5 lower bound. This saves space relative to an independently prepared program. Here the entire policy at B determines a new local operator. Dimension counts the physical state space per record, not the description length of that operator.
+
+\sub{Why a sparse graph can lose its gap}
+Take nonadjacent labels $b,c$ and let their probabilities approach $1/2$ each. Subtract the ground energy. Projecting the ground vector onto label $b$ gives a trial vector with squared norm off the ground ray $p_b(1-p_b)$. Its energy equals minus the cross term to the other labels by the eigenvalue equation. Since the swap only connects neighbors and has norm one,
+\[
+         \Delta p_b(1-p_b)\le\sqrt{p_b\sum_{a\sim b}p_a}.
+\]
+The gap closes even though the fields may diverge. This argument applies whenever the other controls preserve the root blocks and the fixed coupling has the stated support and norm.
+
+\sub{A complete graph has a uniform gap}
+Take $M=m-1$ and $L=M\sqrt{2M}$. Write $Q_s$ for the sum in the transformed form on edges sharing a root label and $Q_r$ for the reverse-slot terms. For each $a\ne b$,
+\[
+ p_b\le Lr_{ba},\qquad p_a r_{bc}\le2L r_{ba}\quad(c\ne b).
+\]
+Indeed with $s_b=\sum_a r_{ba}$ over neighbors, summing C6 gives $(2+D_b)s_b=s_b+\sum_a r_{ab}\le\sqrt{2M}$. The first inequality follows from $r_{ba}\ge s_b/[M(2+D_b)]$ and $s_b^2\ge p_b$. For the second, $(2+D_b)r_{bc}\le2$ and $(2+D_b)r_{ba}\ge r_{ab}\ge p_a/L$.
+
+The variance of $f$ under weights $r_u^2$ is $\sum_{u<v}r_u^2r_v^2|f_u-f_v|^2$. Within a root block this costs at most $M Q_s$. For distinct blocks $b,a$ use the path $bc,ba,ab,ad$, allowing zero steps, and bound the square by three times the sum of squared differences. The middle terms cost at most $3L^2Q_r$ by $p_bp_a\le L^2r_{ba}r_{ab}$. Outer terms cost at most
+\[
+       3\sum_{b,a,c}p_a r_{bc}^2|f_{bc}-f_{ba}|^2\le12LM Q_s ,
+\]
+counting each unordered within-block edge twice. The variational principle and C6 now give
+$\Delta\ge1/\max\{M+12LM,3L^2\}$, independent of both policies.
+
+\take{Combining C5 and C7, the minimum dimension per displayed word under the C4 assumptions and a uniform positive gap lies between $1+(m-1)(q-1)$ and $(m-1)q$. The bounds coincide at $m=2$. The upper bound is less than twice the lower bound for all $q\ge2$.}
+
+\capn{The complete graph uses $(m-1)q$ hidden dimensions. Each $J_a=1$ but $\|T_{ab}\chi_b\|=1/\sqrt M$, so C5 has $\eta=1/\sqrt M$. The construction assigns distinct roles to the labs. It does not derive those roles from symmetry.}
+
+\head{C8}{Is noncommutation essential for this family?}
+Fix the swap interaction of C6, including the mismatch penalty, and require the same complete coherent ground rays for every positive $p,t$. Allow replacement of \emph{both} controllers by arbitrary Hermitian $A(p)$ and $B(t)$ on their respective physical registers, even if they mix labels. Suppose some label $b$ has at least two neighbors and $q\ge2$.
+
+\take{The operators $B(t)$ cannot all commute. This proves a requirement for the given interaction and rays. Reproducing only the visible probabilities, changing the fixed interaction, or adding further dimensions are different problems.}
+
+\sub{The root biases explore every slot direction}
+Fix $t$. Write $h_b(p)=\sum_{a\sim b} r_{ba}g_{ba}$ for the B vector in branch $b$, with squared norm $p_b$. The vectors $h_b(p)$ span the entire slot space $U_b(t)=\op{span}\{g_{ba}:a\sim b\}$, even restricting to $p$ with pairwise distinct entries. Indeed, as $p$ approaches certainty at $b$, any limiting minimizer in C6 is uniform on that block. To see this, compare with the trial amplitudes uniform in each block. At the limit the reverse-slot energy is fixed and the within-block energy vanishes for that trial.
+
+Next approach equal probabilities on $a,b$ alone. Take a convergent subsequence. Both $2+D_b$ and $2+D_a$ stay bounded by summing their row equations as on C7, using their own degrees. The averages of the corresponding positive rows stay bounded below, so $r_{ab}$ stays positive in the limit. For every other neighbor $c$ of $b$, $r_{cb}\to0$. By C6 the limiting $b$ row is constant except for a strictly larger entry at $a$. Varying $a$ proves the span claim by finite dimensionality.
+
+\sub{The action on these slots is forced}
+In the block with root label $b$ and B memory also $b$, the eigenvalue equation implies
+\[
+    B_{bb}(t) h_b(p)=(I-\ketbra{\chi_b}) h_b(p)+\lambda_{p,t,b} h_b(p),
+\]
+since the fixed term cancels and the root term here is scalar. The difference of the two operators is Hermitian. At fixed $b,t$ all $h_b(p)$ have positive pairwise inner products, hence the same eigenvalue $\lambda_{p,t,b}$. Moreover mismatch $(a,b)$ requires $A_{ab} h_b+B_{ba}h_a=0$. Pairing this with $h_b$ and comparing the conjugate equation for $(b,a)$ gives $A_{ab}(p_b-p_a)=0$. At distinct $p$ this kills all off-block actions of B on the branch vectors, and thus on each $U_b(t)$ by spanning.
+
+Consequently $\chi_b$ and $w_a=g_{ba}-\chi_b/\sqrt{M_b}$ are eigenvectors of the full $B(t)$ with eigenvalues differing by one. If the family commuted it would have a common eigenbasis. Vary only $v_a$. Two distinct choices must give $\chi_b$ with identical coordinate support, since there are finitely many subsets. This forces $\avg{w'_a,\chi_b}=0$. But the overlap is $(1-1/M_b)(\avg{v'_a,v_a}-1)/\sqrt{M_b}\ne0$, a contradiction.

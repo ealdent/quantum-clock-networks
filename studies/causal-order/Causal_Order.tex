@@ -1,0 +1,182 @@
+\input{shared}
+\pdfbookmark[0]{Main result}{start}
+\heading{Can a stationary network\\choose an order of events?}
+\capn{Private research note for Jason Adams \quad $\cdot$ \quad Candidate theorems and tests}
+
+\sub{The same two events in opposite orders}
+In our earlier two-clock model we specified which gate acted at each tick. Here we give a network an undirected graph, a reference marker, a mobile marker and blank memories. Every link obeys the same reversible rule. There is no list of events, no preferred vertex and no external time variable in the constraint.
+
+Both routes below occur in a single stationary state. The starting vertex $r$ is the reading of the reference marker. The letters $A,B$ label the same two links in both drawings. The arrows show the order inferred from the recorded route.
+\fig{square}
+A classical bit written at $A$ can be detected at $B$ in the left record. With the same underlying rule, a bit written at $B$ can be detected at $A$ in the right one. Both records have positive probability for every choice of programs.
+
+\take{\textbf{Main result.} With a fixed reference reading, all link events admit a common causal order exactly when the graph contains no simple cycle of length four or greater. If visits to vertices are the events, the criterion is that the graph be a tree. The model produces conditional order. Its blank memories and the different roles of the markers still distinguish the two ends of a history.}
+
+\sub{What would count as an explanation?}
+Sections 1--4 specify a stationary state and an intervention test. Sections 5--8 recover the order, quantify disagreement and derive an internal count. Sections 9--9d show interference and recover an order with just one bit of distributed data purity. Sections 10--11 bound energy gaps. Sections 12--13 locate the remaining assumptions and give the checks. The companion note \emph{From Bell pairs to a causal process} asks whether the original clock state can itself supply an intervention law.
+
+\capn{Developed with substantial mathematical and computational assistance from OpenAI's ChatGPT. These are proposed proofs for independent review. No claim of publication priority or experimental observation is made.}
+
+\head{01}{What has to be derived}
+\sub{Three different questions}
+\textbf{Which records require which others?} This is a question about the support of one probability distribution. Seeing a filled $B$ might always imply a filled $A$. A common cause can produce the same implication.
+
+\textbf{Which choices affect which records?} This requires an intervention rule. We specify independent local programs, varying settings on one link while holding the others fixed. We compare observable records across the resulting stationary solutions. Section 4 shows how the same law occurs inside a single state containing the programs.
+
+\textbf{Why is there a future?} The first two answers can coexist with a reversible equation and zero probability current. They do not establish a direction of time for the universe.
+
+\sub{An obstruction for any snapshot}
+Suppose laboratories have disjoint tensor factors of a fixed density operator $\rho$. Each chooses a local instrument, a family of quantum operations that sums to a trace-preserving channel. For any subset $D$ the probability of any joint outcome on $D$ is obtained by summing over the other outcomes. In the Heisenberg description the other channels send the identity to the identity. Thus for settings $x$, results $y$ and effects $E$,
+\[
+ p(y_D\mid x)=\tr\left(\rho\left[\bigotimes_{i\in D} E^{x_i}_{y_i}\otimes I_{\bar D}\right]\right).
+\]
+No outside choice can change this marginal. This requires neither stationarity nor a product state. Every order satisfies the resulting independence tests. Including joint outcomes catches effects that are invisible to individual receivers.
+
+\take{Entanglement alone cannot produce a directed communication test on a fixed snapshot. A positive result must say exactly which extra structure turns settings into alternative histories.}
+
+\sub{Criterion for a common order}
+A list containing every laboratory once is compatible if for every prefix $D$ the entire law of its records is independent of all other settings. Unvisited laboratories output a distinct symbol. This criterion refers to the recorded classical input--output laws for all allowed settings. With independent settings, ordinary conditional factorization realizes any such law sequentially in the indicated order, using arbitrary conditional kernels on unreachable pasts. It does not imply that the physical implementation used that sequence.
+
+\head{02}{Local rules without a gate schedule}
+\sub{Registers}
+Let $G=(V,E)$ be finite, connected and simple, $N=|V|\ge2$. Work in the sector with one reference particle $R$ at $r$ and one mobile particle $L$ at $u$. They can coincide. The mobile particle carries a finite quantum system. Each edge has a binary flag and a fresh memory, including any environment used by its instrument. The set of marked edges is $F$. Denote the data amplitude in a general state by $\psi_{r,u,F}$. A tensor-product implementation can use occupations at vertices with the carrier attached to the mobile particle. We set the energy of each unit penalty to one.
+
+\sub{A positive Hamiltonian specified by its quadratic form}
+\textbf{1. Degrees.} Charge a penalty $\|\psi_{r,u,F}\|^2$ for each vertex whose flagged degree violates the following table.
+\begin{center}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Position & Allowed marked degrees\\
+\midrule
+Exactly one marker & 1\\
+Both markers & 0\\
+Neither marker & 0 or 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{2. Paired motion.} For every edge $uv$ and every $F$ include
+$\|\psi_{u,u,F}-\psi_{v,v,F}\|^2$ once. This term ignores flags, including invalid configurations. This detail removes spurious closed loops.
+
+\textbf{3. Single motion.} For each orientation $u\to v$ of each edge $e=uv$, whenever $r\ne v$ and no marked edge touches $v$, include
+\[
+ \left\|\psi_{r,v,F\cup\{e\}}-V_e\psi_{r,u,F}\right\|^2 .
+\]
+The unitary $V_e$ acts on the carrier and the local memory. Crossing an empty edge in either spatial direction uses the same gate. The Hermitian reverse matrix element uses $V_e^\dagger$. These sums over spectator indices specify local operators. They do not require reading a distant reference, since $r\ne v$ means absence at $v$.
+
+\textbf{4. Blank boundary.} At coincidence penalize any carrier component orthogonal to a fixed pure input. At the same vertex penalize nonblank components of each incident memory. These are local projectors. Their common data vector at empty coincidence is denoted $\Omega$.
+
+The range of these terms is a vertex neighborhood. Their number of controls can grow with degree. The rule singles out empty records and a mobile role. It never specifies which event comes next among available neighbors.
+
+\head{03}{Solving the stationary constraint}
+A simple path $p$ starts at $r$, ends at $u$, and visits no vertex twice. The length-zero path at each $r$ is included. Set $\ket p=\ket{r,u,F(p)}$. The root and marked edges determine the route uniquely on these labels. Write $V_p=V_{e_\ell}\cdots V_{e_1}$ for the product encountered from the root and $V_\emptyset=I$. Let $\mathcal P$ be all these rooted paths and $M=|\mathcal P|$.
+\take{\textbf{Ground-state theorem.} In the specified particle sector there is exactly one normalized zero-energy ray,
+\[
+ \ket{\Psi}=M^{-1/2}\sum_{p\in\mathcal P}\ket p\otimes V_p\ket\Omega .
+\]
+All route probabilities are $1/M$, for every choice of the gates.}
+
+\sub{Proof of necessity}
+Each summand in the energy is nonnegative and must vanish separately. A valid marked graph has maximum degree two. When the particles differ they are the only vertices of odd degree. The marked edges consist of one simple path between them and possibly disjoint cycles. At coincidence only the cycles can remain.
+
+At the mobile endpoint of a nonempty path exactly one flagged edge meets the particle. Remove that edge and place the mobile particle at its neighbor. This is the inverse of a permitted single motion. All degree conditions remain valid. Repeating gives a coincidence with precisely the original disjoint cycles left over. Amplitudes are related by unitaries at each step.
+
+If any cycle remains, the coincidence amplitude with those flags has the same value at every vertex by paired motion and connectedness. Placing the coincident particles on that cycle violates the degree rule, forcing this common amplitude to be zero. Thus every configuration with an extra cycle has zero amplitude.
+
+With no flags, all coincidence amplitudes are again equal. The pinning projectors at all the vertices together test the entire input, so their common amplitude is a scalar multiple of $\Omega$. Reversing the retractions forces the displayed product.
+
+\sub{Proof of sufficiency}
+From a true path a single motion either appends a previously unvisited vertex or removes the unique last edge. The condition excluding the reference prevents a return to it. A nonempty genuine path never has coincident markers. Paired motion on an empty path connects two empty paths. Consequently no term links a proposed nonzero amplitude to a forbidden configuration, and each displayed local equation is satisfied. Orthogonality of labels and unitarity give normalization.
+
+\head{04}{What counts as an intervention}
+\sub{Settings can live inside the state}
+For each edge introduce a finite program register $P_e$ with labels $x_e$ and replace its gate by $\sum_x\ketbra{x}\otimes V_e(x)$. At coincidence pin each incident program to $\sum_x\sqrt{\pi_e(x)}\ket x$ with strictly positive probabilities. The pin is tested at an empty input within the solution. The same pinning rule at nonempty coincidences is harmless since they have zero amplitude. These local input states are independent.
+
+The previous proof gives a single pure stationary state
+\[
+ \ket{\Xi}=\sum_x\sqrt{\pi(x)}\ket{x}\ket{\Psi_x},
+ \qquad \pi(x)=\prod_e\pi_e(x_e).
+\]
+This construction uses a fixed, programmable Hamiltonian. Projecting the program registers onto $x$ gives exactly the same normalized history as replacing the program pins by those basis inputs. Moreover, pinning just one program to a chosen value gives its conditional branch, with the other program probabilities unchanged. The latter comparison changes only local boundary terms. It checks the model's intervention semantics. A conditional table alone cannot certify that an external experimenter could change the past.
+
+\sub{Exact response law}
+A finite instrument at a visited edge is implemented by a unitary on the carrier and its fresh memory. Store the outcome in orthogonal states, retaining the environment. With repeated labels excluded, every instrument receives a fresh local register. Let $\mathcal I_{e,y}^{x}$ be the resulting completely positive map for outcome $y$. Read the route in the marker and flag basis. Given root $r$, let $\mathcal P_r$ contain the $m_r$ paths starting there. For a full transcript $y$, including absence symbols, the law is
+\[
+ p(y\mid x,r)=\frac{1}{m_r}\sum_{p\in\mathcal P_r}
+  \one_{\rm pattern}(p,y)\,
+ \tr\left[\mathcal I_{e_\ell,y_{e_\ell}}^{x_{e_\ell}}\circ\cdots\circ
+ \mathcal I_{e_1,y_{e_1}}^{x_{e_1}}(\rho_0)\right] .
+\]
+The indicator matches visits and absences. This follows by orthogonal projection on the labels and tracing each private environment. Here $\rho_0$ is the carrier input. The root has probability $m_r/M$, independent of the settings. Conditioning on a root selects a specified reference class without filtering outcomes by success. All paths in it count.
+
+\sub{What was supplied}
+The model permits independently specified programs at a blank boundary. The gates describe what each site does if encountered. The distribution of the orders follows from the common spatial rule. Inputs are prepared or internally recorded. A local operation on an already prepared stationary state is still subject to Section 1.
+
+\head{05}{A test for the entire past of a set}
+Fix the root. For an event set $D$, let $b(D)$ be the probability a path encounters any event outside $D$ and subsequently one inside $D$. Let $\mathcal L(D)$ be the supremum of the total variation distance of the joint classical records on $D$ over pairs of settings that agree everywhere on $D$. Total variation is the largest difference in the probability of a test event.
+
+\take{\textbf{Exact response theorem.} For an instrument menu containing the elementary operations below and a carrier of dimension at least two,
+\[
+ \mathcal L(D)=b(D).
+\]
+For a single source $i$ changed at fixed other settings, the analogous supremum at receiver $j\ne i$ equals $\Pr(i\text{ occurs before }j)$. These formulas hold for any setting-independent path probabilities.}
+
+\sub{Proof}
+On a path with no outside visit before an inside visit, the records of $D$ are a prefix, possibly empty. Summing all later outcomes leaves their joint probability unchanged by trace preservation. On the other paths the distance is at most one. Convexity and the common mixture weights give the upper bound.
+
+For equality initialize a bit to zero. Every inside laboratory copies the arriving computational bit into its memory and passes it on. Every outside laboratory either always sets the outgoing bit to zero or always sets it to one. Storing the previous value in a private environment implements a reset reversibly on the enlarged system. The event that some inside laboratory saw a one has probabilities zero and $b(D)$. The witness for one ordered pair changes only the source to write a one, reads at the receiver, and lets the remaining laboratories pass the bit on. There is no cancellation across routes.
+
+\sub{Two relations with different meanings}
+Write $i\prec_{\rm may}j$ if some route has $i$ before $j$. Write $i\prec_{\rm must}j$ if $j$ occurs somewhere and every route containing $j$ has $i$ earlier. The second relation is a strict partial order by transitivity within each route. Since every prefix occurs, it is also the implication that flag $j$ requires flag $i$ for distinct represented events. For the converse take the prefix ending at $j$.
+
+A common ordering exists exactly when the first relation has no directed cycle. A topological sort then respects every route and every prefix has zero leakage. Conversely any inverted pair violates the prefix test by the one-bit witness. These tests refer to the whole family of allowed settings. Restricting every gate to the identity would erase the operational distinction.
+
+\head{06}{Which geometries admit a common order?}
+\sub{Events on edges}
+\take{For a given root of a connected simple graph, a common order exists exactly when every simple cycle is a triangle. In that case a common rank for $e=uv$ is
+\[
+ h(e)=\dist(r,u)+\dist(r,v)-1 .
+\]
+Distances are ordinary graph distances. Break ties arbitrarily.}
+
+\textbf{Obstruction.} If a simple cycle has at least four edges, choose a shortest path from the root to its vertex set. That path reaches the cycle for the first time at its last vertex. Continue around the cycle in either direction, stopping before returning to the entry. The two resulting paths share the edges other than the two incident to the entry. They visit at least two of these in opposite orders. Chords do not prevent either path. Section 5 gives incompatible effects in the two directions.
+
+\textbf{Sufficiency.} Every nonbridge edge lies on a simple cycle, hence on a triangle. Two triangles cannot share an edge because their other sides would form a four-cycle. Deleting the three edges of any triangle separates its three vertices. Otherwise choose an external path connecting two of them with no triangle vertex inside. It has length at least two, and closing it via the third vertex gives a cycle of length at least four.
+
+Consequently a simple path from the root enters any bridge or triangle through its unique root-side vertex. For entry distance $d$, the other vertices are at distance $d+1$. In a triangle the path can take an entry edge of rank $2d$ and optionally the opposite edge of rank $2d+1$. It cannot return to the entry. A new block begins at distance $d+1$. The ranks therefore increase strictly.
+
+\sub{Events at vertices}
+Instead apply $V_v$ on entry to $v$ from any neighbor, using a private memory at $v$. Pin that memory locally at coincidence. Do not count the starting vertex as a visit. The identical path proof holds. Now any cycle of length at least three has at least two nonentry vertices that can be visited in opposite orders. On a tree distance increases on every route. Thus a common order exists precisely for trees.
+
+\sub{What an observer loses by ignoring the root}
+In the edge model with the root hidden, any two distinct edges lie together on a simple path. For disjoint edges join their closest endpoints by a shortest path and extend by the two edges. Reversing that path provides the opposite order. With at least two edges no global list fits all settings. This is a mixture of ordinary orders for classical route readout, with no closed causal loop in any run.
+
+\head{07}{The exact cost of insisting on one order}
+Take the $N$-cycle with $N\ge3$ and fix its root. Number its edges clockwise $1,\ldots,N$. The $2N-1$ equally probable routes are the empty one and all nonempty prefixes of lengths $1,\ldots,N-1$ in both directions. For a proposed order $\pi$, let $B(\pi)$ be the probability that the observed route is not a subsequence of $\pi$. Let $L(\pi)$ be the largest leakage over prefixes of $\pi$.
+
+\take{\textbf{Sharp ring law.} In this model
+\[
+ \min_\pi L(\pi)=\min_\pi B(\pi)=\frac{N-3}{2N-1}.
+\]
+The smallest possible worst violation tends to one half. This score concerns response across ordered cuts. The phase-readout loss of the original ring problem measures a different experiment.}
+
+\sub{Proof, including arbitrary route weights}
+Use any fixed distribution on the same routes. Write $C(k),A(k)$ for the unconditional probabilities of a clockwise or counterclockwise route of length at least $k$. Both are zero for $k\ge N$. For $2\le j\le N-1$ put
+\[
+ b_j=C(j+1)+A(N-j+2).
+\]
+In any order let $j$ be the last of the interior edges $2,\ldots,N-1$. Just before $j$ the prefix includes every other interior edge. Any clockwise route reaching $j+1$ has an exterior event $j$ before an interior one, unless $j+1=N$, in which case that route is absent. The reverse statement applies at $j-1$. Hence $L(\pi)\ge\min_j b_j$.
+
+Always $L(\pi)\le B(\pi)$, since an inversion across a prefix is an inversion of the proposed order. For any $j$ choose
+\[
+ (1,2,\ldots,j-1,\ N,N-1,\ldots,j+1,\ j).
+\]
+It respects precisely the clockwise prefixes through length $j$ and the counterclockwise ones through length $N-j+1$, truncated at $N-1$. Its failure probability is $b_j$. Choosing a minimizer proves both equalities. For uniform weights the two failed counts are $N-j-1$ and $j-2$.
+
+\sub{Statistical meaning}
+For a fixed order, any model obeying all its prefix independences lies at least $L(\pi)/2$ away in worst-setting total variation by the triangle inequality applied to a witnessing pair of settings. Replacing the violating routes with an order-compatible experiment gives an upper bound $B(\pi)$. The next section sharpens this distance estimate as the carrier alphabet grows.
+
+\input{clock_layer}
+\input{parity}
+\input{price}
+\input{limits}
+\end{document}

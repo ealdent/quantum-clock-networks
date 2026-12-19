@@ -1,0 +1,66 @@
+\head{07}{Can a clock change a stable record?}
+Consider a finite clock $C$ and a finite system containing a binary record. Fix the decomposition $H=H_C+H_S+V$ in advance. Assume $[H,\rho]=0$. Let $M$ be the record's yes effect, $0\le M\le I$, with $[H_S,M]=0$. It would stay fixed under free system evolution. Read a period-$T$ clock with effects $E(t)$ covariant under $H_C$, normalized with $dt/T$. Assume its marginal is uniform. Let $p(t)$ be the conditional yes probability and $\Delta_\rho V$ the standard deviation of $V$.
+
+\take{\textbf{A record contrast bound.} Write $\phi(t)=2\arcsin\sqrt{p(t)}$. Then
+\[
+ \boxed{\quad \Delta_\rho V\ \ge\ \frac{\hbar}{T}
+       \bigl(\max_t\phi(t)-\min_t\phi(t)\bigr) .\quad}
+\]
+Without coupling the record distribution cannot vary with the clock. A record that changes from certainly no to certainly yes requires $\Delta_\rho V\ge\pi\hbar/T$.}
+
+\sub{Proof by a test shift}
+Shift $\rho$ by the free generator $H_0=H_C+H_S$ for an auxiliary parameter $\tau$. Joint measurement of the clock and the record gives the same uniform clock marginal and conditional probability $p(t-\tau)$, since $M$ is freely conserved. At $\tau=0$ the state derivative is $\ii[V,\rho]/\hbar$ by stationarity. Its quantum Fisher information equals that for generator $-V$, at most $4(\Delta_\rho V)^2/\hbar^2$. The classical Fisher information of the measurement cannot exceed it. Thus
+\[
+ \frac{1}{T}\int_0^T |\phi'(t)|^2dt
+ =\frac1T\int_0^T\frac{p'(t)^2}{p(t)(1-p(t))}\,dt
+ \le \frac{4(\Delta_\rho V)^2}{\hbar^2}.
+\]
+For endpoints $p=0,1$ use the almost-everywhere expression, or mix in an arbitrarily small fair coin and pass to the limit in the final bound. A periodic curve traverses its range at least twice. Cauchy--Schwarz bounds its total variation by $2T\Delta_\rho V/\hbar$, proving the claim.
+
+\sub{A sharp example and a limitation}
+Use $H_C=\hbar\omega\,\operatorname{diag}(0,1,2)$, $H_S=0$, $V=\hbar\omega\,\operatorname{diag}(1/2,1/2,-1)\otimes Z$, and $(\ket{00}+\ket{11})/\sqrt2$. Both branches have total energy $\hbar\omega/2$. A canonical clock with vector $\sum_{k=0}^2 e^{-\ii k\omega t}\ket k$ and $M=\ketbra{+}$ in the $X$ basis give $p(t)=(1+\cos\omega t)/2$ and $\Delta_\rho V=\hbar\omega/2$. The bound is tight. On the populated clock levels $V$ acts like a local field. A contrast witnesses failure of the specified free model, without certifying a causal act of writing.
+
+\head{08}{A test with a decisive control}
+\sub{Four qubits at three stations}
+Prepare $\ket{\psi^+}_{a h_1}\ket{\psi^+}_{h_2 b}$. The total excitation number is two. Randomize a common phase, keep all trials and choose one of two measurements at the helper.
+
+\textbf{Coherent choice.} Resolve zero, one or two excitations and, in the one-excitation sector, measure $(\ket{01}\pm\ket{10})/\sqrt2$. Send the sector and sign independently of message arrival time. Correct a minus sign by a local $Z$ at $b$.
+
+\textbf{Control.} Measure the same total charge but resolve which qubit was excited in the one-excitation sector. Record both outcomes. As a second control, erase the coherent sign before the endpoints can use it. The unconditional endpoint state without feedforward is $I/4$ for either measurement.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Setting & $P(N_h=1)$ & $S$ given $N_h=1$ & All-trial $S$\\
+\midrule
+Coherent, sign used & $1/2$ & $1/2$ & $1/4$\\
+Which qubit recorded & $1/2$ & $0$ & $0$\\
+Coherent, sign unavailable & $1/2$ & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $S$ is the mean cosine between canonical phase readings. Fourier integration yields $S=\operatorname{Re}\rho_{01,10}=\langle X\otimes X+Y\otimes Y\rangle/4$ for the endpoints. This joint observable conserves total charge. The middle measurement erases which-link information within a degenerate sector. The other sectors give product number states. Local implementations of the two correlators assume calibrated bases.
+
+\sub{What could falsify the explanation?}
+For a trusted two-qubit state that is separable, positivity under partial transpose implies $|\rho_{01,10}|\le\sqrt{p_{00}p_{11}}$. Measure both leakage probabilities on the \emph{same conditioned ensemble}. A contrast exceeding that bound beyond statistical and calibration errors witnesses entanglement. Verify the output distributions and retain failure counts. There is no test of the origin of time here. Ordinary quantum theory with external time predicts exactly this table, too.
+
+\sub{The next discriminating question}
+Require two stable memory registers. Let a controllable event precede a later readout in the conditional history. Change the event while fixing the clock marginal. Test that later records respond, earlier records remain unchanged and two choices of clock agree on joint probabilities after calibration. A construction with a circuit schedule built in can test those predictions. Explaining why that schedule or an arrow of time exists needs additional physics.
+
+\input{histories}
+\head{09}{Precedents and verification limits}
+\sub{Where this note fits}
+\textbf{Relational time.} \doi{10.1103/PhysRevD.27.2885}{Page and Wootters (1983)} introduced conditional dynamics in a stationary description. \ar{2409.06479}{Chataignier, H\"ohn, Lock and Mele} analyze the limitations of periodic clocks. \ar{1712.00081}{Smith and Ahmadi} treat interacting clocks. \ar{1504.04215}{Giovannetti, Lloyd and Maccone} discuss sequential records. \ar{1710.00707}{Moreva et al.} already demonstrated two-time correlations. A single successful interference experiment cannot establish that time is fundamental or emergent.
+
+\textbf{Generator inference.} \ar{1712.01850}{Qi and Ranard} infer Hamiltonians using the covariance kernel of a state. \ar{2101.03148}{Bernardi, De Lazzari and Gesmundo, Corollary 3.7}, characterize graph tensor symmetries. \ar{1610.09051}{Gao, Brodzki and Mukherjee} connect synchronization to transport around loops. Sections 1--2 specialize these ideas to a specified class of local clock generators. Other choices of subsystem structure or admissible generators can give other answers.
+
+\textbf{Assistance and readout.} \doi{10.1038/s41467-021-22353-3}{Yadin et al.} discuss conditional Fisher information. \ar{1809.06017}{Zhou, Zou and Jiang} use adaptive local measurements with vanishing diagonals. \ar{quant-ph/0306023}{Janzing and Beth} study stationary clocks and communication. \ar{1008.0967}{Chiribella et al., around Eq.~(6)}, already attain the unrestricted phase score with one-way communication in the presence of degeneracies. \ar{1102.0786}{Demkowicz-Dobrza\'nski} treats optimal phase estimation beyond Fisher information. \ar{1209.0362}{Taddei et al.} develop information-based quantum speed limits. The questions here concern the restrictions on helpers, the cost of labels that carry no time, and the change of a freely conserved record.
+
+\textbf{Spectral limits.} \ar{1105.0587}{Facchi et al.} already give the half-system threshold for a binary Greenberger--Horne--Zeilinger state. \ar{1606.07712}{Daki\'c and Radonji\'c} bound gaps for separated superpositions. Our polynomial argument is closely related to \href{https://www.cs.yale.edu/homes/spielman/561/2012/lect18-12.pdf}{Chung, Faber and Manteuffel's graph diameter method}. We have not established priority for the sharp inequalities or constructions.
+
+\sub{Scope of the checks}
+The companion files include the mathematical sources, Python tests, and a small Lean 4.24.0 proof of the alternating-sign recurrence and its consequences. Lean assumes the recurrence. The reduction from spin operators, the information bounds and the record argument are written proofs. The numerical tests probe small examples, including path scaling, the experiment, the record bound, the two-memory history and the extremal spectra. They do not establish optimality or laboratory feasibility.
+
+The model of \paperII{} assigns unknown local phases and scores all differences in one trial. Here the generator calculation uses its balanced state before unknown rotations. The helper problem selects one pair. The two-laboratory problem gives each laboratory joint control. The different resource measures cannot be substituted for one another.
+
+\take{\textbf{What remains unresolved.} The calculations explain the accessibility of periodic change under stated assumptions. They leave the existence of a physical Hamiltonian, a scale in seconds, the origin of causal order and the direction of time unexplained.}

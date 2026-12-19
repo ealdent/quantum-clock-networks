@@ -1,0 +1,51 @@
+\head{B1}{How many alternatives can one eigenstate record?}
+Let $H=\sum_a h_a$ be finite with normalized eigenvector $\psi$ of energy $\lambda$. A program label $X$ with law $p$ and a string $Y$ of record symbols are read by local projective measurements on disjoint factors. Each $h_a$ has spectral width $w_a$ and touches $k_a\le k$ record factors. No independence or order is assumed.
+
+For each label choose a set of record strings $S_x$ separated from every other such set by Hamming distance at least $2t+4k$, $t>0$. Write $\eta=\Pr(Y\notin S_X)$ and $\beta=\Pr(Y\notin\bigcup_x S_x)\le\eta$. Set
+\[
+ L=\sum_a w_a k_a/(2t),\qquad C=\sum_a w_a k_a^2/(4t^2).
+\]
+Let $N(E)$ count eigenvalues with multiplicity within $E>0$ of $\lambda$, and $M_n$ be the mass of the $n$ likeliest labels, padding with zeros.
+\take{For any eigenstate, $M_{N(E)}\ge1-\eta-\beta L^2/E^2$. For a ground state also $M_{N(E)}\ge1-\eta-\beta C/E$. Perfect separated records force a degeneracy at least the number of positive-probability labels.}
+
+\sub{Proof by localized trial vectors}
+Let $f_x(Y)$ equal one within distance $k$ of $S_x$, then decrease linearly to zero over distance $t$ and remain zero. Use zero for an empty set. The vectors $v_x=f_x\psi$ are mutually orthogonal. Even their residuals $(H-\lambda)v_x=[H,f_x]\psi$ have disjoint record supports, since a term changes at most $k$ symbols and the enlarged supports have radius strictly below $2k+t$.
+
+Block each term by the untouched record symbols. At most one ramp is nonzero per block. A block meeting any $S_x$ has only constant functions. Other blocks have total probability $\beta$ or less, and the oscillation of any ramp there is at most $k_a/t$. Subtracting spectral midpoints gives
+$\|[h_a,f_x]\|\le w_a k_a/(2t)$ on a block. The triangle inequality across terms in the direct sum over $x$ gives $\sum_x\|(H-\lambda)v_x\|^2\le\beta L^2$. Likewise
+\[
+ \sum_x\avg{v_x,(H-\lambda)v_x}
+   =\tfrac12\sum_{a,x}\avg{\psi,[f_x,[h_a,f_x]]\psi}\le\beta C
+\]
+by applying the oscillation bound twice. Here $\avg{u,v}$ denotes an inner product. In detail, a term restricted to a block has norm at most $w_a/2$ after a scalar shift, and the shifted ramp has norm at most $k_a/(2t)$. Each commutation costs at most twice the latter norm. For a fixed term only one component $x$ can contribute on each block, which prevents any factor equal to the number of labels.
+
+\sub{Why the unassigned probability matters}
+If every possible observed string lies in one of the separated sets, $\beta=0$, even when the program label is sometimes inferred incorrectly. In this case applying $H$ to one sector of $\psi$ cannot reach the support of any other sector, even allowing one term to act on each side. Each nonzero sector is already an eigenvector. Exact degeneracy is compatible with a positive excitation gap above the whole ground space.
+
+\head{B2}{What locality charges for redundancy}
+\sub{Counting proof, continued}
+Use the nonnegative operator $(H-\lambda)^2$ with cutoff $T=E^2$, or $H-\lambda$ with $T=E$ at the ground. Let $a_x$ be its quadratic form on $v_x$. Nonzero vectors with $a_x\le T\|v_x\|^2$ span a space of Rayleigh quotients at most $T$ by disjoint supports, including those of the residuals. The minimum--maximum principle bounds their number by $N(E)$. Every excluded label has
+\[
+ p_x\le\Pr(X=x,Y\notin S_x)+\|v_x\|^2
+ \le\Pr(X=x,Y\notin S_x)+a_x/T .
+\]
+Sum and apply B1. For perfect records take $E$ down to zero.
+
+For $m$ fair independent bits each with $n$ separate records, allow up to $n/4$ errors per bit in its decoding set. The sets have distance at least $n/2$. At $n\ge16k$ take $t=n/8$. With bounded $k$ and bounded total incident spectral width per record, $C=O(m/n)$. If $\eta\le1/4$, at least $2^{m-1}$ levels lie within $4\beta C$ of the ground, counting multiplicity and using the limit if $\beta=0$. This statement assumes a small decoding error and does not infer it from redundancy.
+
+\sub{Weak records without a decoding assumption}
+In a unique ground state of gap $\Delta$, let $\pi\in(0,1)$ be the probability of one of two program choices. For each receiver $j$, let $d_j$ be the trace distance of its two conditional states (half their trace norm difference) and $W_j=\sum_{a:\,a\text{ touches }j}w_a k_a>0$. Then
+\[
+              4\pi(1-\pi)\Delta \sum_j d_j^2/W_j\le1.
+\]
+Choose Hermitian contractions $B_j$ with conditional mean difference $2d_j$. For $F=\sum_j u_j B_j$, total variance gives $\Var F\ge4\pi(1-\pi)(\sum_j u_j d_j)^2$. Also
+\[
+ \Delta\Var F\le\tfrac12\avg{[F,[H,F]]}
+ \le\sum_a w_a\Big(\sum_{j\text{ touched by }a}|u_j|\Big)^2
+ \le\sum_j W_j u_j^2.
+\]
+Use $u_j=d_j/W_j$. If calibration errors are at most $b_j,c_j$ in trace distance, one may substitute the target distance reduced by $b_j+c_j$, floored at zero.
+
+For several controls, choose orthonormal zero-mean real functions $g_i(X)$ and fixed receiver contractions $B_j$. Form $A_{ij}=\avg{g_i B_j}/\sqrt{W_j}$. Having $r$ singular values at least $s>0$ forces at least $r$ excited eigenvectors within $2/s^2$ of the unique ground. Set $u_j=z_j/\sqrt{W_j}$ for complex $z$ in their right singular subspace. Bessel's inequality against $g_i\psi$ gives $\|(F-\avg F)\psi\|^2\ge\|Az\|^2\ge s^2\|z\|^2$. Splitting $z$ into real and imaginary parts and using $\|v+\ii w\|^2\le2(\|v\|^2+\|w\|^2)$ after applying $\sqrt{H-\lambda}$ bounds the centered trial energy by $2\|z\|^2$. Apply the minimum--maximum principle.
+
+\capn{Compare \ar{1703.10133}{Crosson and Bowen} on spectral isoperimetry and \ar{1606.07712}{Daki\'c and Radonji\'c} on macroscopic superpositions. These bounds constrain records of any origin, including a common cause. They cannot establish the intervention premise.}

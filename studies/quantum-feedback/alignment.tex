@@ -1,0 +1,59 @@
+\head{16f}{A symmetric interaction that sorts the labs}
+Can an energy law favor order without specifying any earlier lab? Here is a sufficient mechanism. It also shows the price of the Bell records in Section 16e is attainable. It introduces a binary orientation degree of freedom per edge. It does not posit a list of permitted histories.
+
+\sub{Why alignment can select an order}
+Start on \emph{any} simple graph with a two-state spin on each edge. Its two endpoints see opposite signs. Call the positive endpoint the tail of an arrow, and count the tails at each vertex as $d_i$. Reward a score $\sum_i U_i(d_i)$, with strictly increasing increments $a_i(t)=U_i(t+1)-U_i(t)$. Extend the scores by one increment at the maximum if needed.
+
+\take{\textbf{Local criterion.} Every configuration whose score cannot be improved by flipping a single edge is acyclic. Indeed for any $i\to j$ stability gives
+\[
+ a_j(d_j)\le a_i(d_i-1)<a_i(d_i).
+\]
+A scalar computed from the incident spins strictly decreases along each edge. A loop would make it strictly less than itself.}
+Even positive edge weights work if the $U_i$ are differentiable strictly convex functions of total outgoing weight. Divide the one-edge inequality by the edge weight and compare the two secants to the endpoint derivatives. The derivatives strictly decrease. This part is a classical observation about orientations. No quantum feature is needed to create a ranking once such interactions are supplied.
+
+\sub{The fully symmetric case}
+On the complete graph choose
+\[
+         V(s)=\binom n3-\sum_i\binom{d_i(s)}2 .
+\]
+Only pairs of incident spins interact. In spin variables the linear parts sum to a constant, leaving a reward for agreement at each site. The law respects every lab permutation and simultaneous reversal. Each transitive triple contributes one to the sum through its unique source. A cyclic triple contributes zero. Thus $V$ is a nonnegative integer, exactly the number of cyclic triples. Its zeros are all $n!$ total orders. A fully directed tournament is an input space, not a hypothesis of transitivity.
+
+\capn{This uses the standard tournament score identity. See \href{https://www.cambridge.org/core/services/aop-cambridge-core/content/view/4B8382F669E504C8D0EA4A38C99BE647/S0008439500054825a.pdf}{The maximum number of strongly connected subtournaments}. See also \href{https://www.sciencedirect.com/science/article/abs/pii/S0167637708000850}{Minimum entropy orientations} for related graph objectives. Choosing an alignment interaction favors order energetically. Stationarity by itself supplies no reason for that sign of the coupling.}
+
+\head{16g}{One pure state with all orders present}
+Here is a physical realization with no time coordinate. Use the previous spins $s$ and Bell ports of 16a. For each edge $e$ and trial $\ell$ include a four-valued auxiliary label $z_{e\ell}$. Code it into the two Bell links as label zero in the spin direction and label $z_{e\ell}$ in the reverse direction. Also keep the orthogonal auxiliary copy of $z_{e\ell}$. Let $b_{e\ell}=\one\{z_{e\ell}\ne0\}$.
+
+\sub{Diagonal energy}
+Use $V(s)$ computed from the \emph{actual spins}. Add unit penalties for each violation of the Bell coding rule. Add hidden integer registers $D_i\in[0,n-1]$ and $C_e\in[0,N]$ and the energy
+\[
+   \sum_i(D_i-d_i(s))^2+\frac1N\sum_e(C_e-\sum_\ell b_{e\ell})^2 .
+\]
+The common legal subspace is spanned by all orders and all words $z$, with all other labels fixed by them. Each illegal basis vector has energy at least $1/N$.
+
+\sub{Two positive terms that mix legal words}
+\textbf{Label term.} For each $e,\ell$ and fixed spin, group the four local coded states for $z_{e\ell}=0,1,2,3$ with $C_e=c+b_{e\ell}$, for each $0\le c\le N-1$. Inside each four-dimensional block add identity minus the projector onto the uniform vector. Include both Bell labels, the auxiliary label and the count in that block. Act as zero off the blocks. This updates the count consistently.
+
+\textbf{Spin term.} If $C_e=0$ and the spin points from $i$ to $j$ with $D_i=D_j+1$, couple that hidden configuration $u$ to $v$ with the spin reversed and the two $D$ values interchanged. Add $\gamma(\ket u-\ket v)(\bra u-\bra v)$ once per unordered local transition, $\gamma>0$. No trial port is touched. On a legal order these are exactly swaps of neighboring ranks. When the count vanishes all paired Bell labels there are zero, so the swap preserves the code.
+
+\take{\textbf{Theorem 12.} The unique ground state is the equal-amplitude sum of all legal basis vectors, normalized by $(n!\,4^{MN})^{-1/2}$. Every energy term annihilates it. The label terms connect all words in one order. At the all-zero word adjacent swaps connect all orders. Zero energy therefore forces all amplitudes equal.}
+Tracing out hidden systems and auxiliary labels gives exactly the uniform mixture described in 16e. Conditional on a spin record, the remaining process is a full network of directed quantum wires. Reversing every spin, exchanging the two links and complementing the degree registers preserves the law. The finite ground vector itself respects this symmetry.
+
+\head{16h}{The gap bound has the right scale}
+Count as a trial all its Bell systems and auxiliary labels. The spins and integer registers are outside these regions. Expand the count squares. Each $b_{e\ell}$ couples to the count by $(1-2C_e)b_{e\ell}/N$ and to each other trial on that edge by $2b_{e\ell}b_{em}/N$. Including the coding penalty and label projector gives $k=2$ for $N\ge2$ and $J\le6M$ independent of $N$. This measures incident spectral widths at the trials. It allows large hidden terms.
+
+\take{\textbf{Theorem 13.} Let $\lambda_n>0$ be the gap of the unnormalized graph Laplacian of neighboring swaps on permutations. For $h=4^{-N}$ and $R_N=\sum_{j=1}^N\binom Nj 3^j/j$,
+\[
+ \min\left\{\frac1N,\frac{1}{1+(3/\lambda_n)\max\{R_N,1/(\gamma h)\}}\right\}
+ \ \le\ \Delta\ \le\ \frac{4\gamma h}{n}.
+\]
+Thus at fixed $n$ the gap scales as $4^{-N}$ for $\gamma=1$ and as $N4^{-N}$ for $\gamma=N$. The latter attains the scale of Theorem 11.}
+
+\textbf{Proof.} The legal subspace is invariant, and the orthogonal complement costs at least $1/N$. On the legal space identify amplitudes with a function $f$ under uniform counting probability. Write the two quadratic forms as $E_z,E_s$. The within-order variance averaged over orders is at most $E_z$ by the commuting single-label projections. For an order $o$ write $m_o$ for its mean and $m_{o,e}$ for its mean with all $N$ labels of edge $e$ fixed at zero. Then
+\[
+               |m_{o,e}-m_o|^2\le R_N E_{z,e}(o).
+\]
+Average over other labels and expand in characters of the $N$ four-valued labels. Cauchy--Schwarz at zero with weights equal to the number $j$ of active digits gives the inequality. There are $\binom Nj3^j$ such characters, and their reset energy is $j$. Averaging can only reduce that energy.
+
+For neighbors $o,o'$ insert $m_{o,e},m_{o',e}$ between their means. Bound the squared difference by three times the sum of the three squared differences. Sum over unordered neighbors and divide by $n!$. Each endpoint cost occurs at most once per edge and order. Jensen bounds the middle costs by $E_s/(\gamma h)$. Thus $\Var_o m_o\le3(R_NE_z+E_s/(\gamma h))/\lambda_n$. Add the within-order variance. For the upper bound use the sign of a fixed pair, which changes by two only if adjacent (probability $2/n$) with zero labels (probability $h$). Each graph edge is counted once. Finally $1/j\le2/(j+1)$ gives $R_N\le8\cdot4^N/[3(N+1)]$. \qedmark
+
+\capn{The count dimension grows as $N+1$. The sharp construction also spends hidden flip strength of order $N$. No uniform bound on all microscopic degrees or a spatial geometry was imposed. For the general method behind gap upper bounds from cuts see \ar{1703.10133}{Crosson and Bowen}.}

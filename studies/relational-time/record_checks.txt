@@ -1,0 +1,4 @@
+sign used middle-sector S, all-trial S: 0.5 0.25
+which qubit middle-sector S, all-trial S: 0.0 0.0
+sign erased middle-sector S, all-trial S: 0.0 0.0
+record probabilities verified, interaction spread 0.5

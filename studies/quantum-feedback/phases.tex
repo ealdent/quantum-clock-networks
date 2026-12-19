@@ -1,0 +1,119 @@
+\head{B1}{Arbitrary local quantum controls without hidden records}
+\sub{No structural order assumption}
+Use the one-use support $\Omega$ in A1. A local symbol $r_i=(m_i,x_i)$ contains its memory and option. Each memory block has at least two options. Give each local symbol a basis vector. A complete word is the tensor product of those vectors. For every strictly positive policy let $v_i(r_i)=\sqrt{\pi_i(x_i\mid m_i)}$.
+
+\take{\textbf{No hidden multiplicity.} Suppose the Hamiltonian on the full tensor product is
+\[
+                 H+\sum_i D_i(v_i).
+\]
+Here $H$ is any fixed Hermitian operator. Each $D_i$ is an arbitrary Hermitian operator on lab $i$ alone, possibly changing its memory, depending only on its own policy. Require a unique ground vector supported on $\Omega$ with $|\psi(r)|=\prod_i v_i(r_i)$. Such a family exists exactly when every memory is constant on $\Omega$.}
+
+All phases may vary with all policies. Fields may diverge near the boundary. No continuity of the fields, positive lower bound on the gap, real matrix convention or restriction on the interaction size of $H$ is needed. If every memory is constant, consistency forces all label tuples to occur. Independent single-site projectors onto the complements of the desired local vectors suffice.
+
+\sub{A substitution that must fail}
+Two different valid words must disagree on the option at some site with the same memory. Otherwise a single deterministic table could admit both. Hence fixing all other symbols leaves a set of allowed symbols at one site, called a fiber, lying in a single memory block.
+
+Take any $x,s\in\Omega$ with different memory tuples. We claim there is a site $i$ with $u=x_i$, $v=s_i$ different in the same block and some fiber $S$ containing $u$ but excluding $v$. If all such substitutions were allowed in every context, make them one at a time in $x$. The resulting valid word would still differ in memory from $s$, but have no same-memory disagreement in options. This contradicts the preceding paragraph. There is also some $j\ne i$ with $x_j\ne s_j$ since a memory changes there.
+
+\sub{What must be shown}
+We will prove $H_{xs}=0$ for every such pair. Single-site fields also have zero entries there since two or more sites differ. Once this is proved, split the full-support ground vector by memory tuple. Subtract the ground energy. Its expectation is a sum of nonnegative contributions, one per nonzero part. The sum vanishes, so each part is a ground vector, contradicting uniqueness. This reasoning allows couplings to forbidden words.
+
+\head{B2}{Bounding an unbounded local control}
+Use $i,u,v,S$ from B1 and any fiber $T$ containing $v$. In the chosen block put amplitude $\epsilon$ on $u$, $\epsilon^2$ on each remaining option other than $v$, and the positive normalizing amplitude on $v$. In all other blocks at $i$ approach any deterministic choices. Keep all entries positive.
+
+\sub{Two reference slices}
+Fix strictly positive reference policies elsewhere. Write $W_0=\sum_{k\ne i}D_k$ there and let $E_0$ be the ground energy. Put $A=D_i-E_0I$. The reference eigenvector satisfies
+\[
+         (A\otimes I)\psi_0=-(H+W_0)\psi_0 .
+\]
+Slice it at the outside symbols defining $S$ and $T$, respectively. Divide each local vector by the product of the corresponding outside amplitudes, fixed positive numbers. Call the two vectors $g,h$. Then for all sufficiently small $\epsilon$,
+\[
+ \|Ag\|,\|Ah\|\le C,\qquad
+ \|g\|\le2\epsilon,\quad |g_u|=\epsilon,\quad g_v=0,\quad
+ \|g-g_u e_u\|=O(\epsilon^2).
+\]
+Here $e_u$ is the local basis vector. The $v$ entry of $h$ has modulus approaching one and its other entries have joint norm at most $2\epsilon$. The bounds on $Ag,Ah$ include components on \emph{forbidden} words. This is where we use physical single-site operators on the full tensor product.
+
+\sub{Change every other policy}
+Fix any other strictly positive policies off $i$, writing $W$ for their fields and $E$ for the new ground energy. By the minimum principle $|E-E_0|\le\|W-W_0\|$. Let $b=\prod_{k\ne i}v_k(x_k)$ and let $w$ be the new ground vector sliced at $x_{-i}$. Its fiber is in the same block. Thus
+\[
+      w=\alpha h+z,\qquad |\alpha|\le b,\qquad
+      \|z\|\le4\epsilon b ,
+\]
+by matching the $v$ entry, using zero if absent. Hermiticity now gives
+\[
+    |\langle g,Aw\rangle|
+        \le |\alpha|\,\|g\|\,\|Ah\|+\|Ag\|\,\|z\|
+        \le 6C\epsilon b .
+\]
+The key constant depends only on the reference and $H$. The test fields can be arbitrarily large at different settings.
+
+\capn{A hard projection of an arbitrary local matrix onto valid words can discard the very components used in the proof. If the fields are diagonal the projected version works too, since no such components arise.}
+
+\head{B3}{The order of mathematical limits matters}
+\sub{Extract a matrix entry}
+Pair the new eigenvector equation at outside symbols $x_{-i}$ with $g/\epsilon$. Its $A$ term is bounded by $6Cb$. The remaining terms besides $H$ are $W$ and the energy difference. Both preserve the local symbol at $i$. The norm of the part of the new state with symbol in $S$ is at most $2\epsilon$, since the option probabilities in $S$ sum to at most $4\epsilon^2$ within their block. The memory occurrence is independent of the local table by A1. These remaining terms thus vanish for each fixed choice of outside policies. Since $g/\epsilon$ approaches $e_u$ up to phase,
+\[
+             \limsup_{\epsilon\downarrow0}|(H\psi)_x|\le 6Cb .
+\]
+Now approach deterministic outside policies selecting $s_k$ at each encountered memory of $s$. At $j$ also exclude $x_j$, which is possible even if its memory differs since each block has two or more options. Thus $b\to0$. In the successive limits the probability at $s$ tends to one. Irrespective of phases,
+\[
+ |H_{xs}|\,|\psi_s|\le |(H\psi)_x|+
+                   \|H\|\sqrt{1-|\psi_s|^2}.
+\]
+The result is $H_{xs}=0$, completing B1. These limits quantify a family of static equations. They prescribe no physical chronology.
+
+\sub{What extra states can change}
+In A2 the fields can address counterfactual entries of a table, including entries outside the observed symbol. Can one recover the visible probabilities while allowing the local biases to see \emph{only the displayed symbol}? Yes. Use the same basis as A2, with one vector per table $t$ on the valid subspace and the unused entries as hidden information. A cell $e=(i,m)$ is active at $t$ when $m_i(r(t))=m$. 
+
+Varying that cell alone cannot change its own activity by A1. More generally if two tables agree on the active cells of the first, they give the same word, since it is a valid solution for both. Join tables by an undirected edge whenever they differ in a single active cell. Take all possible replacements in that cell. The changed cell remains active at the other endpoint. Other memories may change.
+
+\take{In B1 there is only one amplitude direction at a given record. Here the same visible record has many independent directions. A fixed coupling can retain the amplitudes for different, unobserved responses. No chronological order of the laboratories is needed.}
+
+\head{B4}{A selector that reads only visible symbols}
+\sub{Why the active graph is connected}
+Write $M=\sum_i M_i$ for the number of table cells. To change a particular cell $e$, pick a witness table where it is active. Until its first activation, change any currently active mismatch toward the witness value. Such a mismatch exists, since agreement on all active cells would give the witness word. Each move resolves one mismatch and never uses $e$, so at most $M-1$ moves suffice.
+
+Change $e$ and retrace the path, retaining its new value. At all previous vertices $e$ was inactive, so changing it leaves their active sets unchanged. Each reversed edge is therefore allowed, by checking it at its destination. This resets $e$ alone in at most $2M-1$ moves. Resetting cells individually proves diameter at most $M(2M-1)$. These paths prove graph connectivity. The Hamiltonian does not need to execute a search.
+
+\sub{Choose a unique state}
+On the valid basis take the fixed Laplacian of this graph with edge weight $1/q_i$ for changes at $i$. On the forbidden subspace take a fixed scalar energy $n+1$ for $n$ laboratories, without cross terms. Add at each site only
+\[
+   D_i(r_i)=\frac{\sum_b v_e(b)}{q_i\,v_e(x_i)}-1,\qquad
+   e=(i,m_i),\qquad v_e(b)=\sqrt{\pi_i(b\mid m_i)} .
+\]
+This diagonal term acts identically on every hidden state of the displayed symbol. It exceeds $-1$, so forbidden words stay above one. On the active graph put $V(t)=\prod_e v_e(t_e)$. For any complex function $f$ its quadratic form on the vector $V f$ is
+\[
+        \sum_{\{s,t\}\ {\rm edge}}\frac{V(s)V(t)}{q_{i(s,t)}}|f(s)-f(t)|^2 ,
+\]
+by expansion. Connectivity gives a unique ground vector $V$. Its squared amplitudes sum to one, and grouping by displayed records gives the required law by A1. All of this works for a single-use cyclic process.
+
+\sub{The cost of activity}
+For $q_{\max}=\max_i q_i$ and $\pi_{\min}=\min_t V(t)^2$ the gap is at least
+\[
+                2\pi_{\min}/[q_{\max}M(2M-1)] .
+\]
+Indeed the variance of $f$ is half its mean squared difference at two independent draws. Bound each difference along a shortest path by Cauchy--Schwarz and use the minimum edge weight in the quadratic form. The lower bound can be very small.
+
+\head{B5}{When active updates are forced}
+Require the same positive amplitudes $V(t)$ on the table basis and local diagonal fields seeing only the displayed symbol. The fixed Hamiltonian is otherwise arbitrary. We classify its compression to valid words.
+
+\sub{Only one active entry can change}
+Use the divided rows $F_s$ of A3. Changing an inactive table entry of $s$ leaves the displayed word unchanged, so it leaves $F_s$ unchanged for every policy. Regard the amplitudes as arbitrary positive, unnormalized variables in these ratios, since normalization cancels. A term changing this inactive entry has a negative exponent on its old value. The new reference row has no such term. Distinct target tables give distinct Laurent monomials, forcing every such coefficient to vanish.
+
+By A3 at most one lab's table can change. Thus only a single active cell $e$ may change. For two reference rows displaying the same local symbol at its site, the difference of their $F$'s is independent of this site's amplitudes. Matching coefficients gives a common matrix element $h_e(a,b)$ for the change $a\to b$ at that cell, regardless of other entries. The coefficients are real since every $F_s$ is real and the monomials are independent. Hermiticity gives symmetry.
+
+\sub{Signs, connectivity and a necessary upper bound}
+Subtract the ground energy. Restrict $V$ to the subset of tables with $t_e=a$ and put it to zero elsewhere. Its nonnegative energy equals minus the cross term to the complementary subset, hence
+\[
+          -\Pr(e\ {\rm active})\,v_e(a)\sum_{b\ne a} h_e(a,b)v_e(b)\ge0 .
+\]
+Activity is independent of $t_e$, with strictly positive probability. Concentrating on each $b$ forces $h_e(a,b)\le0$. The edges of nonzero weight must connect the choices of every cell, else the full table graph splits and uniqueness fails by B1's energy argument. Conversely connected choices in each cell suffice. Use paths within that cell for each replacement in B4, with weights $-h_e(a,b)$ and the corresponding diagonal ground-state adjustment.
+
+Let $\delta_e$ denote the gap of this one-cell Laplacian with diagonal adjusted to kill $v_e$. Test the full Hamiltonian on $V(t)f(t_e)$, where $v_e f$ is a first excited eigenvector of that cell. The divided equations fix the diagonal, so the same edge form as B4 applies. Only active changes at $e$ contribute. Therefore
+\[
+                  \Delta\le \Pr(e\ {\rm active})\,\delta_e .
+\]
+Even arbitrary couplings to forbidden words cannot raise this variational upper bound. A rare memory can close the gap while its own conditional policy stays fixed.
+
+\capn{\texttt{Phases.lean} checks the blocked substitution, common memory in a fiber, scalar pairing estimate, nested limit from the scalar bounds, activation invariance and the reset and diameter bounds. The matrix reductions and spectral classification are written proofs.}

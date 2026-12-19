@@ -1,0 +1,49 @@
+\head{05}{Reading one clock from another}
+Split the balanced ring into two labs. Ignore internal pairs of fixed local energy. The $m$ crossing pairs ($m$ even on a ring, any $m\ge1$ for parallel pairs), with a common gap $\hbar\omega$ and known phases, give
+\[
+ \ket{\Omega}=2^{-m/2}\sum_{x\in\{0,1\}^m}\ket{x}_A\ket{\bar x}_B,\qquad
+ (N_A+N_B)\ket{\Omega}=m\ket{\Omega}.
+\]
+Here $\bar x$ complements all bits and $N$ counts ones. Each lab has joint control and trusted, mutually calibrated covariant phase readout. We assume this apparatus. No other shared quantum resource is supplied. We condition throughout on any independent shared randomness. Lab $A$ reads an angle $t$ and sends only an invariant discrete label $\ell$ to $B$. Neither message timing nor any other channel reveals $t$. Lab $B$ estimates $t$ by $u$ and scores $S=\E\cos(u-t)$ over all trials.
+
+\sub{Exact conditional motion}
+Write $U(t)=e^{-\ii Nt}$ on each side, $d_k=\binom mk$ for $0\le k\le m$ and zero otherwise, $D=\max d_k$. Against $dt/(2\pi)$ the effect density is $U_A(t)E_\ell U_A(t)^\dagger$ with $E_\ell\ge0$ and $\sum_\ell E_{\ell,kk}=I_{d_k}$ on each number block. With $J\ket x=\ket{\bar x}$, direct contraction gives the unnormalized state
+\[
+ \sigma_\ell(t)=2^{-m}U_B(t)J E_\ell^{\mathsf T}J^\dagger U_B(t)^\dagger,\qquad
+ p_\ell=\tr\sigma_\ell(t)=2^{-m}\tr E_\ell .
+\]
+Thus $t$ is uniform even given $\ell$. Each normalized conditional state evolves with generator $N_B$.
+
+\sub{What the reading alone can predict}
+Averaging $B$'s estimator over joint translations of state and report preserves $S$. Its covariant seed has identity diagonal blocks, so its adjacent blocks are contractions by positivity. Fourier integration selects adjacent blocks only. Trace duality gives
+\[
+ S\le 2^{-m}\sum_{\ell,k}\|E_{\ell,k,k+1}\|_1,\qquad
+ S_{\rm none}=2^{-m}\sum_k\min(d_k,d_{k+1})=1-D/2^m .
+\]
+Indeed with one label $A$'s adjacent blocks are also contractions. Both labs attain the bound using the Gram seed mapping basis index $j=1,\ldots,d_k$ in every sector to the same unit vector $e_j$, matching indices through $J$. The last equality uses unimodality.
+
+This construction already attains quantum Fisher information $m$ for the angle. The conditional state mixes orthogonal pure ladders indexed by $j$, each uniform on sectors with $d_k\ge j$. Each has mean number $m/2$ by symmetry. Their average pure-state information is four times the full binomial variance, hence $m$. Orthogonal invariant supports make this the mixture's information. The general bound $4\operatorname{Var}(N_B)$ gives the same ceiling on average, since the unconditional marginal is maximally mixed.
+
+\head{06}{The price of a more accurate reading}
+\sub{Exact optimum and label entropy}
+Factor $E_{\ell,ik}=V_{\ell,i}^\dagger V_{\ell,k}$ and put $a_{\ell,k}=\tr E_{\ell,kk}$. Trace-norm duality and Hilbert--Schmidt Cauchy--Schwarz, then Cauchy--Schwarz over labels, give
+\[
+ S\le 2^{-m}\sum_{\ell,k}\sqrt{a_{\ell,k}a_{\ell,k+1}}
+ \le 2^{-m}\sum_k\sqrt{d_k d_{k+1}}=S_* .
+\]
+Equality requires $a_{\ell,k}=p_\ell d_k$ throughout. For each positive-probability label, $V_{\ell,0}$ has rank one. If $V_{\ell,k}$ has range a line, projecting $V_{\ell,k+1}$ onto that line leaves the product unchanged. Equality in the first bound forces the projection to preserve its full squared norm. Induction gives rank one for the seed. Its diagonal blocks are bounded by identity, so $p_\ell D\le1$. Thus at least $D$ labels and Shannon entropy $\log_2 D$ bits are necessary, even conditional on shared randomness.
+
+For $\ell=0,\ldots,D-1$ use $E_\ell=\ket{v_\ell}\bra{v_\ell}$ with entries $D^{-1/2}e^{2\pi\ii\ell j/D}$ for $1\le j\le d_k$. Fourier orthogonality gives completeness. Each label is equiprobable. Lab $B$ removes the known phases and maps each occupied sector direction to index one in the preceding Gram detector, filling out orthonormal bases within sectors. Adjacent overlaps now attain $S_*$.
+
+\sub{A single bit changes the scaling}
+For $1\le j\le d$ let $f_d(j)=\cos(\pi(j-1/2)/(2d))$, zero elsewhere, with $f_0=0$. In each sector of size $d$ take the two Gram maps
+\[
+ j\longmapsto f_d(j)e_j,\qquad j\longmapsto f_d(d+1-j)e_{d+1-j}.
+\]
+Squared weights add to one by reflection. Lab $B$ matches the indicated ordering given the bit. Each label contributes the same adjacent dot products. For $d=d_k$, $e=d_{k+1}$, summing from $k=-1$ through $m$ gives
+\[
+ 1-S_{\rm bit}=2^{-m}\sum_k\|f_d-f_e\|^2
+ \le\frac{\pi^2}{4\cdot 2^m}\sum_k\frac{(d-e)^2}{\max(d,e)}
+ \le\frac{\pi^2}{m+1}.
+\]
+For $0<d\le e$ compare the cosine at arguments scaled to $[0,1]$ and clipped at one. They differ by at most $(e-d)/e$ before multiplication by $\pi/2$. The zero case is immediate. Finally $(d-e)/(d+e)=(2k+1-m)/(m+1)$ and $d+e=\binom{m+1}{k+1}$ give $\sum (d-e)^2/(d+e)=2^{m+1}/(m+1)$. The same identity gives $1-S_*=2^{-m-1}\sum(\sqrt d-\sqrt e)^2\ge1/[2(m+1)]$. One bit therefore achieves order $1/m$ loss versus order $1/\sqrt m$ without a label by Stirling's formula.

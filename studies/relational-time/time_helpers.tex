@@ -1,0 +1,52 @@
+\head{03}{How much time can helpers reveal?}
+Use a known pure state of finite stations with integer charges $N_i$, local Hamiltonians $\hbar\omega N_i$ and fixed total charge. Choose clock $a$ and target $b$. All other stations are helpers. Their adaptive local measurements leave classical records only, with effects commuting with each helper's total charge. No extra shared resources are supplied. Given their records, $a$ measures a covariant phase $\theta=\omega t$ modulo $2\pi$, possibly with an invariant flag $j$. Covariance means each effect density is $e^{-\ii\theta N_a}E_j(0)e^{\ii\theta N_a}$ against $d\theta/(2\pi)$.
+
+\take{\textbf{Conditional time information.} Let $Y$ be the vector of helper charges under the joint charge distribution. The largest quantum Fisher information of the conditional state of $b$ with respect to $t$, averaged over all records and flags, is
+\[
+ \mathcal F_{a\to b}=4\omega^2\,\E\operatorname{Var}(N_a\mid Y).
+\]
+This optimizes a single choice of endpoints. Every trial contributes.}
+
+\sub{Upper bound}
+Dephasing in $Y$ changes no allowed statistics or conditional state since the helpers' effects commute with $Y$. The resulting orthogonal pure sectors persist under a test shift $e^{-\ii\omega\tau N_a}$. Their probabilities stay fixed, so the shifted state's quantum Fisher information is the average of $4\omega^2\operatorname{Var}(N_a\mid Y)$. Read the helpers and clock, retaining all outcomes and $b$. Fixed total charge makes the conditional clock marginal stationary, hence the phase uniform for each record and flag. Covariance replaces $t$ by $t-\tau$ in the conditional family. Its average information therefore equals the output information for $\tau$, bounded by the input by data processing.
+
+\sub{Attainment with local measurements}
+Measure $Y=y$ and let $\mu=\E[N_a\mid y]$. In each current pure branch $\psi$, the next helper $i$ forms
+\[
+ K_i=\tr_{\ne i}\bigl[(N_a-\mu)\ket{\psi}\bra{\psi}\bigr].
+\]
+It is Hermitian and traceless when the mean is $\mu$. Measure within the fixed local charge in a Fourier basis of its eigenbasis. Every diagonal entry of $K_i$ vanishes there, preserving the mean in every nonzero branch. Repeating this step leaves pure endpoint states and preserves the average variance by the law of total variance.
+
+Use Schmidt bases $\ket{n,\ell}$ at $a$ within charges $n$. With $D$ the largest local multiplicity, use clock effect vectors
+\[
+ D^{-1/2}\sum_{n,\ell}e^{-\ii n\theta+2\pi\ii j\ell/D}\ket{n,\ell},
+ \qquad 0\le j<D .
+\]
+Fourier orthogonality gives completeness. The complementary Schmidt vectors at $b$ are orthogonal, so each conditional pure state keeps the branch charge distribution reflected about half the remaining total. Its time information is exactly four times its charge variance times $\omega^2$.
+
+\head{04}{Activated clocks and network resistance}
+\sub{A chain with no direct endpoint correlation}
+Give each edge of a length-$L$ path the state $(\ket{01}+\ket{10})/\sqrt2$. For $L>1$ the endpoint marginal is a product. Reading one endpoint alone leaves the other unchanged. Yet the best conditional information with helper records is
+\[
+ \mathcal F_{a\to b}=\omega^2\,2^{1-L}.
+\]
+Indeed, orient the path and write $z_i$ for the initial bit on link $i$. Internal charges $1+z_{i+1}-z_i$ determine the word unless all charges are one. That event has probability $2^{1-L}$ and leaves two equiprobable constant words, giving conditional variance $1/4$ at $a$. In this sector each helper measures in the $(\ket{01}\pm\ket{10})/\sqrt2$ basis. The signs determine the relative phase of a balanced endpoint pair. Every other sector gives zero information.
+
+On a ring, the two arcs of lengths $L_1,L_2$ are independent and have disjoint interiors. Conditional variances add. Thus
+\[
+ \mathcal F_{a\to b}=\omega^2(2^{1-L_1}+2^{1-L_2}).
+\]
+Discarding helper records before any corrections restores the original endpoint marginal, as required by no signaling. The records reveal a relation that the endpoints alone could not use. No absolute time origin or direction follows.
+
+\sub{What the electrical comparison measures}
+On a connected graph use independent pure links of fixed total charge. Give edge $e$ conductance $c_e>0$ equal to the variance of its charge at either endpoint. For real potentials with $u_a=1$ and $u_b=0$, independence and opposite charge fluctuations give the unit-voltage variational formula
+\[
+ C_{\rm eff}=\min_u\sum_{e=ij} c_e(u_i-u_j)^2
+ =\min_{\beta}\operatorname{Var}(N_a-\beta\cdot Y).
+\]
+In the last expression set helper potentials to $-\beta$. Thus effective conductance, the reciprocal of effective resistance, measures the error of the best affine prediction of $N_a$ from $Y$. Orthogonality of conditional expectation gives the exact gap
+\[
+ C_{\rm eff}-\frac{\mathcal F_{a\to b}}{4\omega^2}
+ =\min_{\gamma,\beta}\E\bigl[(\E[N_a\mid Y]-\gamma-\beta\cdot Y)^2\bigr].
+\]
+Equality with the electrical ceiling holds precisely for an affine conditional mean on the support. On the balanced path $4\omega^2 C_{\rm eff}=\omega^2/L$. The single-copy result is strictly smaller for $L\ge3$, despite every edge having the same local clock quality.

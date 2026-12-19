@@ -1,0 +1,10 @@
+N=2 variance agrees, nullities (Bell, one mixed, all mixed) = [3, 0, 0]
+N=3 variance agrees, nullities (Bell, one mixed, all mixed) = [1, 0, 0]
+N=4 variance agrees, nullities (Bell, one mixed, all mixed) = [3, 0, 0]
+Exact conditional variances and conductance bounds: 8 paths, 35 rings
+ m   no label     one bit     full label
+ 2   0.50000000   0.65328148   0.70710678
+ 4   0.62500000   0.74840479   0.86237244
+ 8   0.72656250   0.82995855   0.93752297
+16   0.80361938   0.89743908   0.96910940
+Binomial identity and loss bounds verified for m=1..16

@@ -1,0 +1,18 @@
+\head{08b}{Can the law identify the same switch?}
+\sub{Use a coupling already present at a site}
+Suppose a physical register $h=0,1,\dots,q$ at site $i$ with $q=q_i$ gives conditional weights proportional to $w(r_i)^h$ on the otherwise uniform table, with $w>0$. Use a specified local coupling, without fitting it after seeing the desired answer. This need not involve heating or a time sequence.
+
+For integer $w$, one fixed diagonal Hamiltonian realizes the law. Give every record the same base multiplicity. At level $h$ allow each of $h$ auxiliary registers independently any value from 1 to $w(r_i)$ and pin the remaining $q-h$ to 1. Penalize violations locally. Conditional on $h$, the normalized ground projector counts exactly $w(r_i)^h$ states per base state. No memory partition is used to define the penalty. The projector is an explicit state assumption.
+
+\take{\textbf{Test.} In a reusable representation, the joint distribution of all \emph{other private labels} stays unchanged through levels $1,\ldots,q$ if and only if every memory block has the same multiset of $w$ values. If all values within each block are distinct, matching by $w$ fixes the same switch across memories up to one global relabelling.}
+
+\textbf{Proof.} Fix all other labels $u$. The memory $m=m_i(u)$ is then determined independently of site $i$'s own label. Its block $B_m$ is traversed once. The unnormalized tilt of the marginal of $u$ is
+\[
+                 z_h(m)=q^{-1}\sum_{s\in B_m} w(s)^h .
+\]
+Full support implies unchanged odds exactly when this is constant over reachable $m$. Equal power sums through $q$ give equal elementary symmetric polynomials by Newton's identities, hence equal multisets of roots. The converse holds at every level. With a distinct score per option the sorted rank is the only score-preserving match. Then each level biases just this setting. Equal scores leave precisely the permutations within ties. \qedmark
+
+\sub{What becomes identifiable}
+In the three-lab example, rows of weights $(1,3),(1,3)$ at B physically single out $b$. Rows $(1,3),(3,1)$ single out $a\oplus b$. Both leave the other labels alone. In contrast $(2,6),(3,5)$ pass level one but fail level two since $40\ne34$. A single setting can therefore hide a bias.
+
+With a separating probe at every site, $q_i$ must equal the number of distinct local scores. Use these counts in Section 7 and then check each block's scores. This gives a recognition test with no supplied menu sizes. Different qualifying probes can pick different switches. Which of them the observer can use remains a physical question.

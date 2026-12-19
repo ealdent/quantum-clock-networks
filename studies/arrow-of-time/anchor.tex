@@ -1,0 +1,91 @@
+\head{B1}{A continuous arrow with a sharp threshold}
+An extensive difference between two clock readings can coexist with a dip in entropy just before the high end. Here is an exact test for monotonicity of the \emph{entire} observed subsystem. It uses extra registers. All entropies in B1--B3 use natural logarithms.
+
+\sub{A symmetric pure state with internal labels}
+Take $N$ active logical cells, $N$ hidden tags and $k$ additional spectator spins, with $k$ odd. Write $L=N+k$ and use the $-Y$ eigenstates
+$\ket{s}_y=(\ket{0}-\ii s\ket{1})/\sqrt{2}$, $s=\pm1$.
+Complex conjugation $K$ interchanges the two labels. For any strictly positive law $\mu(s)=\mu(-s)$ on $L$ spins, form
+\[
+ \ket{\Omega}=\sum_{s}\sqrt{\mu(s)}\,
+ \ket{s_{1:N}}_{y,\mathrm{tags}}\ket{s_{N+1:L}}_{y,\mathrm{spectators}}
+ \ket{s_{1:N}}_{y,\mathrm{active}} .
+\]
+The tags preserve orthogonal alternatives without selecting either sign. The map $W$ copying the active labels from the tag basis is a real isometry. To see a symmetric parent explicitly, let $G$ sum, over the $L$ label spins, the following projectors controlled by the other labels. At site $i$ project onto the orthogonal complement of
+$\sum_{u=\pm1}\sqrt{\mu(s_i=u\mid s_{-i})}\ket{u}_y$.
+The sum is real by inversion symmetry. Zero energy fixes all neighboring amplitude ratios, hence the unique normalized ground ray by connectivity.
+
+For $H_D=\sum_i(I+X_i)/2=\sum_n nP_n$ on the active cells, set
+$V=\sum_{n=0}^N\ket{n}_C\otimes P_n$ with identities on bystanders.
+Then $J=VW$ gives a real parent $JGJ^\dagger+I-JJ^\dagger$. Its ground state $V\ket{\Omega}$ obeys $(H_D-n_C)V\ket{\Omega}=0$. This parent is generally nonlocal. It commutes with the constraint since $J$ takes values in its kernel. The phase bras $\sum_n e^{-\ii nt}\bra{n}$ with measure $dt/(2\pi)$ resolve the clock identity. Phases are uniform. They give the conditional state $e^{-\ii tH_D}\ket{\Omega}$. Conjugation sends $t$ to $-t$.
+
+\sub{Which subsystem grows?}
+Condition on the spectator majority $R=+1$ and call the resulting active label law $P$. The sign has probability $1/2$ at every phase. The conditional state remains pure. Tracing out tags, spectators and the $B$ halves of the cells makes the $A$ state diagonal. The real encoding $\ket{0}\mapsto\ket{00}_{AB}$, $\ket{1}\mapsto q^{-1/2}\sum_{a=1}^q\ket{aa}_{AB}$ has disjoint local supports and $q\ge1$ integer. For $-\pi/2\le t\le\pi/2$ the measured $Z$ sign $z_i$ obeys
+\[
+ \E[z_i\mid s_i]=-s_i\sin t,\qquad
+ z_i=s_i(-1)^{F_i},\qquad F_i\ \text{independent Bernoulli}\big(r(t)\big),
+ \quad r(t)=\tfrac{1+\sin t}{2}.
+\]
+Each negative $z_i$ multiplies the number of equal eigenvalues in its sector by $q$.
+
+\take{The random flips above are a formula for the conditional spectrum at one phase. The system evolves by reversible rotations. No bath, random sequence of kicks, or repeated measurements are needed. The construction prescribes a special correlation with the tags at the symmetry point $t=0$, but never a label at either endpoint.}
+
+\head{B2}{The entropy cost of flipping one label}
+Let $P_r$ be the law of $z$ in B1, $m_i=\E_P s_i$, and $P^{(i)}(s)=P(s^{(i)})$ with $s^{(i)}$ obtained by flipping site $i$. The exact spectrum on B1 gives
+\[
+ S_A(r)=H(P_r)+\sum_{i=1}^N \left(\frac{1-m_i}{2}+r m_i\right)\ln q .
+\]
+The endpoint difference is $(\sum_i m_i)\ln q$ since a global flip preserves Shannon entropy $H$. For the opposite spectator reading the profile is reflected.
+
+\take{\textbf{Monotonicity criterion.} For any full-support $P$, the entropy $S_A$ is nondecreasing throughout this half-period if and only if
+\[
+ \left(\sum_i m_i\right)\ln q\ \ge\ \Lambda(P),
+ \qquad \Lambda(P)=\sum_i D\big(P\Vert P^{(i)}\big).
+\]
+Here $D(P\Vert Q)=\sum_s P(s)\ln(P(s)/Q(s))$ is relative entropy.}
+
+\sub{Proof}
+First let each flip probability vary independently. Fixing the other output bits $z_{-i}$, write $b_i=\E[s_i\mid s_{-i}]$, $b'_i=\E[b_i\mid z_{-i}]=\E[s_i\mid z_{-i}]$.
+The law of $z_{-i}$ is independent of $r_i$. Differentiating the binary entropy of $z_i$ conditional on $z_{-i}$ gives
+\[
+ \partial_{r_i}H(z)=\E\, g_{1-2r_i}(b'_i),\qquad
+ g_a(b)=b\ln\frac{1+ab}{1-ab}.
+\]
+For $|a|\le1$ we have $|g_a(b)|\le g_1(b)$ and $g_1''(b)=4/(1-b^2)^2$. By conditional Jensen and the two probabilities of $s_i$ at fixed $s_{-i}$,
+\[
+ \big|\partial_{r_i}H(z)\big|\le \E g_1(b'_i)\le\E g_1(b_i)
+ =D\big(P\Vert P^{(i)}\big).
+\]
+Sum along the diagonal $r_i=r$. At $r=1$, $z_{-i}$ determines $s_{-i}$ and $g_{-1}=-g_1$. Thus $dH(P_r)/dr$ attains its minimum $-\Lambda(P)$ at the right endpoint. This proves both directions since $r(t)$ increases continuously from zero to one.
+
+\sub{Why keep the spectators separate?}
+If instead one filters active labels to a proper nonempty subset, some zero-probability string borders the support. Noise of size $\epsilon$ populates such strings by order $\epsilon$, adding a positive term of order $\epsilon\ln(1/\epsilon)$ to $H(P_{1-\epsilon})-H(P_1)$. The linear gain cannot compensate for any fixed finite $q$. A hard majority cut on the active labels therefore forces a terminal dip in this tagged construction.
+
+\head{B3}{A collective transition and a local readout}
+Use the Curie--Weiss distribution
+$\mu(s)\propto\exp[\beta M^2/(2L)]$, $M=\sum_{j=1}^L s_j$, $\beta>0$.
+Write $c=\E_\mu[s_i s_j]$ for distinct sites and $m=\E_\mu[s_i\mid R=+]$ for an active site. The endpoint gain is $Nm\ln q$. For fixed positive spectator total $d$, opposite active totals $a,-a$ have weight ratio $e^{2\beta ad/L}>1$ for $a>0$, so $m>0$. With one spectator, symmetry gives $m=c>0$. Indeed $c=(\E M^2-L)/(L(L-1))$ vanishes at $\beta=0$ and grows strictly with $\beta$ by the variance of $M^2$.
+
+\take{\textbf{One spectator.} For every $N\ge1$ the entropy is nondecreasing throughout the half-period exactly when
+\[
+ \ln q \ \ge\ \frac{2\beta N}{N+1}.
+\]
+For example $\beta=1.5$ and $N=9$ require integer $q\ge15$. The endpoint gain stays positive even at $q=2$.}
+
+\sub{Proof and extension to a majority}
+Let $Q$ be the law of all labels given $R=+$. An active spin flip leaves this event unchanged. Every pair product is even under global inversion, hence its conditional mean remains $c$. Consequently
+\[
+ D(Q\Vert Q^{(i)})=\E_Q\,\frac{2\beta}{L}s_i(M-s_i)
+   =\frac{2\beta(L-1)}{L}c.
+\]
+With one spectator its value is fixed, so discarding it loses no divergence. Apply B2 and cancel $c$. For general odd $k$, convexity on B2 and the log-sum inequality upon discarding the spectators give
+\[
+ g_1(m)\ \le\ \frac{\Lambda(P)}{N}\ \le\ \frac{2\beta(L-1)}{L}c.
+\]
+
+\sub{Many observations, vanishing fraction of the system}
+For $\beta>1$ let $u>0$ solve $u=\tanh(\beta u)$. The magnetization magnitude $|M|/L$ concentrates at $u$ by maximizing the binary entropy plus $\beta(M/L)^2/2$, so $c\to u^2$. One spectator thus yields an asymptotic gain of $u^2\ln q$ per site. When $k\to\infty$ and $k/L\to0$, sampling without replacement conditional on $M$ gives spectator-mean variance at most $1/k$. Hence $R$ predicts $\sign M$ with error tending to zero. Exchangeability gives $m=\E[s_i R]\to u$. Both bounds now converge to $2\beta u^2$.
+
+The sharp threshold $\Lambda(P)/(Nm)$ for $\ln q$ therefore tends to $2\beta u$. For $\beta\le1$ the endpoint gain per site vanishes for either readout since $|M|/L\to0$. The lower bound uses $g_1(u)=2\beta u^2$. No phase yields perpetual increase around a full clock cycle.
+
+\sub{What an observer can conclude}
+One spectator only predicts the sign of the ordered phase with limiting probability $(1+u)/2$. Indeed its correlation with $\sign M$ is $\E|M|/L$. Its conditional entropy gradient can be extensive even with that residual error. Many spectators establish reliable agreement about the sign. Neither readout supplies an external direction or derives the tensor decomposition that defines the entropy.

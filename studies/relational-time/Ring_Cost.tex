@@ -1,0 +1,82 @@
+\input{header2}
+\pdfbookmark[0]{The claim}{start}
+\heading{How many Bell pairs does\\a small ring need?}
+\capn{Private proof attempt for Jason Adams \quad $\cdot$ \quad Companion to \paperII{}, commit 798f4ba}
+\sub{Proposed strengthening}
+Put one balanced, single-excitation pair on each edge of an $N$-station ring. Draw independent uniform phases at the stations. Each phase acts on both local qubits, with generator their total excitation number. Measure once, allowing destructive local operations and classical communication (LOCC). Report all adjacent differences and score each by the mean cosine of its error. Count every trial. Let $R_N$ count the fewest preassigned extra ideal Bell pairs sufficient to reach the unrestricted score on every edge. These pairs bypass the encoding. There are no other shared quantum resources.
+
+\take{\textbf{Candidate theorem.} For $N\ge4$, within finite LOCC and its closure in the scores,
+\[
+ \boxed{\qquad \lceil N/2\rceil\le R_N\le N-2.\qquad}
+\]
+In particular $R_4=2$ and $R_5=3$. The earlier argument in \paperII{} gives $\lceil N/2\rceil-1$ as the lower bound. The new step excludes equality in that bound.}
+
+\sub{Why a rank test alone misses the obstruction}
+Appendix A of \paperII{} gives a second optimal measurement. Its vectors all pass a rank-two test after compression. The important feature of both the example and the proposed proof is a set of outcomes with zero probability on every encoded signal. These outcomes still matter for completeness on the physical input space. We call them \emph{dark} when they have nonzero weight on the individual constant words.
+
+The proof below first forces such outcomes, then tests whether any sequence of local operations can reach them. The key step tracks probabilities on additional basis inputs that a receiver has to handle even though they are never actually sent. No assumption of initial compression is needed.
+
+\sub{Scope of review}
+Sections 1--4 suffice for four stations and every even ring. Sections 5--6 address the additional odd case. The argument assumes the block criterion of \paperII{}, summarized in Section 1. The limiting step uses a fixed finite input space even as the number of rounds grows. The proof gives no numerical gap and leaves the general exact cost for $N\ge6$ open.
+
+\capn{Mathematical argument developed with OpenAI's ChatGPT. This is a new working hypothesis with a written proof for scrutiny. It has no independent human verification or formal proof. The accompanying symbolic and finite checks cover selected steps only.}
+
+\head{01}{Networks at the previous lower bound}
+\sub{Reduce the possible allocation}
+Let $m=\lceil N/2\rceil$. Section 4 of \paperII{} proves that a connected component of the auxiliary links must touch every sensing edge, even for separable effects across the components. Briefly, if the incident block labels have empty intersection, two or three edges already witness it. They form a forest. At equality one can calibrate the reports on the forest. In a product row, all nonempty flips of these bits from either constant word then have the same central amplitude $c$. The product over even subsets equals the product over odd subsets because each block misses a bit. For $c\ne0$ cancellation forces both constants to equal $c$, impossible since their sum is $\sqrt2 c$. Completeness requires such a row. Compactness of normalized product rows and reports extends this test to score limits.
+
+With only $m-1$ extra pairs, the covering component must consist of exactly $m$ stations connected by a tree. All other stations are isolated in the auxiliary graph. The unassisted vertices are independent on the sensing ring. Counting edges gives $2m-N$ sensing edges internal to the cover, zero for even $N$ and one for odd $N$. There are finitely many allocations, so a convergent optimal sequence can be taken with fixed allocation. Independently randomizing the allocation cannot improve the best mean.
+
+\sub{Grant extra joint operations}
+A sensing bit is the bit at the initial endpoint of its oriented edge. Its other endpoint holds the complement. In the following local basis relabelings, both copies are indexed by the same bit.
+
+\textbf{One-leaf case.} If a tree leaf $A$ has both neighbors outside the cover, retain those neighbors as separate satellites $P,Q$. Grant all remaining stations free joint control as hub $B$. One auxiliary Bell pair crosses from $A$ to $B$. The leaf sees $x=ab$, the satellites see $(a,c)$ and $(b,d)$, and $B$ sees every remaining bit, including the two distinct bits $c,d$. This covers every even ring.
+
+\textbf{Two-leaf case.} Otherwise the only possible leaves are the two ends $A,C$ of the unique internal sensing edge. The tree is a path between them. Group its nonempty interior and all other stations except the two adjacent satellites into $B$. There is one auxiliary Bell pair from each end to $B$. The endpoints see $(t,a)$ and $(t,b)$, where $t$ is the internal sensing bit. The satellites again see $(a,c),(b,d)$ and $B$ sees the remaining bits.
+
+In either case restrict the remaining bits at $B$ to four distinct strings indexed by $y=cd$. Choose the constant strings for $00,11$ and any extensions for $01,10$. Each string gives a distinct basis input at $B$. The restrictions retain both global constants and introduce no new ones.
+
+\head{02}{Why dark outcomes are necessary}
+\sub{Saturation fixes every other word}
+Write $z$ for an unrestricted binary edge word and $x_j=1+z_j-z_{j-1}$ for its station charges. Different words have different charges except $\mathbf0,\mathbf1$, which form the normalized central signal vector $(\ket{\mathbf0}+\ket{\mathbf1})/\sqrt2$. For a fine product effect, contract the receiver bra with the assisting Bell pairs and denote its word amplitudes by $b_z$.
+
+For edge $j$ the Fourier bound is $M_N=1/2+(\sqrt2-1)2^{1-N}$. Indeed the $2^{N-1}$ forward flips give all distinct ordered charge steps, two weighted by $\sqrt2\,2^{-N}$ and the rest by $2^{-N}$. Each normalized sector vector gives a response of squared norm one over all rows by completeness. The score sums the real inner products of adjacent responses after multiplication by the reported phases. Equality forces the two responses to coincide after this correction, since the difference has zero squared norm. See \paperII{}, Eqs.~(1)--(2).
+
+Equivalently a forward flip multiplies the response by $e^{\ii\widehat\phi_j}$, using the central response $c=(b_{\mathbf0}+b_{\mathbf1})/\sqrt2$ at either constant. Every proper nonempty subset of flips can be reached from the empty set. If $c\ne0$ the full set forces the product of all reported phases to be one. Divide out their wordwise product and $c$. Every nonconstant entry is now one and the two remaining entries $u,v$ satisfy $u+v=\sqrt2$. This is a \emph{regular} row. If $c=0$, only opposite amplitudes on the two constants can survive.
+
+\sub{An algebraic restriction on regular rows}
+In the one-leaf case the row on the selected words has form $F_{ab,cd}P(a,c)Q(b,d)$, where $F$ has rank at most two by contraction with one Bell pair. The satellites are nowhere zero. Divide out their entries. Word phases split into row and column factors even for our four chosen strings. Rescale rows and columns to normalize each reciprocal satellite table to ones except for its last entry $X$ or $Y$, both nonzero. The resulting matrix has rank at most two.
+\[
+ \begin{pmatrix}u&1&1&1\\1&X&1&X\\1&1&Y&Y\\1&X&Y&vXY\end{pmatrix}.
+\]
+Deleting the last row and first column gives minor $-(X-1)(Y-1)$. If $X=1\ne Y$, the leading and trailing minors force $u=v=1$, impossible. Likewise with $X,Y$ exchanged. At $X=Y=1$ another minor gives $(u-1)(v-1)=0$. Thus one entry is one and the other $s=\sqrt2-1$. Section 5 gives the same conclusion in the two-leaf case.
+
+\head{03}{A stopping argument for score limits}
+\sub{Use all physical inputs}
+Suppose finite protocols have scores tending to the optimum. Refine each into a local tree, recording individual Kraus outcomes and local final basis measurements without changing the reports. Use the full input, including the assisting qubits before their Bell state is inserted. Internal resources of a grouped hub are fixed local ancillas. Under the maximally mixed input, each prefix effect divided by its trace is a product of trace-one local effects $F$. Only one factor changes per step. Write $p_z(F)=\bra{z,\mathrm{Bell}}F\ket{z,\mathrm{Bell}}$, so $0\le p_z\le1$. Each $p_z$ is a martingale under this reference law, by summing the children. At the root it equals $1/D$ for input dimension $D$.
+
+Terminal normalized rank-one factors and angle reports lie in a compact set. Along a subsequence their laws converge weakly. The limiting weighted measurement is complete ($\E F=I/D$) and exactly optimal by continuity of the finitely many score moments. Section 2 applies almost surely, with amplitudes scaled for trace-one effects. All nonconstant $p_z$ have one value $q$. Regular corner weights sum to $(1+s^2)q$. Both dark weights are equal. Hence the expected weight of either corner on dark rows is $(1-s^2)/(2D)>0$.
+
+\sub{A constraint that survives arbitrarily many rounds}
+Swap one satellite input between two nonconstant words $z,z'$ to obtain two valid physical inputs $w,w'$, possibly outside the code. The satellite holds no assisting qubit. Product form gives $p_w p_{w'}=p_zp_{z'}=q^2$ at limiting terminals. Both swapped weights average $1/D$, as does $q$. Equality in the arithmetic--geometric mean inequality forces $p_w=p_{w'}=q$ almost surely, including dark rows.
+
+Fix $q$ to mean one nonconstant weight at arbitrary prefixes. All deviations $p_z-q$ on nonconstant or swapped inputs are bounded martingales with terminal absolute expectations tending to zero. The maximal inequality gives a sequence $\epsilon\downarrow0$ for which all deviations are at most $\epsilon$ along the entire path with probability tending to one.
+
+Fix $c>0$ giving limiting mass $d>0$ to dark rows with both corners above $c$. Fix $0<\eta<cd/8$. For each $\epsilon=1/k$ choose a sufficiently late protocol. The open event with terminal corners above $c$ and $q<\eta\epsilon^{1/3}$ has probability above $d/2$ by weak convergence. The sum of terminal absolute deviations in expectation can be made below $\epsilon^2$, costing at most $\epsilon$ in probability by the maximal inequality. By optional stopping, the probability that either corner ever falls below $\eta$ and ends above $c$ is at most $2\eta/c$. Hence for large $k$ there are paths satisfying all deviation bounds, both corners always at least $\eta$, and the terminal inequality.
+
+\head{04}{Why a single Bell link fails}
+\sub{The parent and child}
+On each selected path stop at the first node where $q<\epsilon^{1/3}\min(p_{\mathbf0},p_{\mathbf1})$. It exists and is not the root. Pass to a subsequence with the same acting party and convergent normalized parent and child factors. The child limit is dark on the words. At the parent $q\ge\eta\epsilon^{1/3}$, so all its nonconstant and swapped probabilities equal $(1+o(1))q$.
+
+At each satellite all four basis diagonals at the parent therefore approach $1/4$. Indeed choose any two satellite patterns, extend to nonconstants and divide a swapped weight by its original weight. Only that satellite diagonal changes. Its four entries sum to one. Once parent $q$ has positive limit, a satellite cannot be the acting party. A corner and a nonconstant sharing that satellite input would be multiplied by the same factor, at least $\eta$ since the corner stays above $\eta$. Their child probabilities cannot then be positive and zero respectively. We must still exclude a vanishing parent $q$ in both geometries.
+
+\sub{The parent cannot itself tend to darkness}
+In the one-leaf case divide out satellite probabilities. For fixed hub inputs the Bell expectation is $\tr(M_x N_y)$ with positive $2\times2$ blocks, one transposed and the factor $1/2$ absorbed. Thus the two corners stay positive and all other entries equal $(1+o(1))q'$ for $q'=16q$. Write $0,1$ for indices $00,11$ and $j$ for $01$.
+
+Suppose $q'\to0$. At the limit $\tr(M_0 N_1)=\tr(M_1 N_0)=0$ and both diagonal products have positive trace. Thus $M_0,M_1$ have distinct one-dimensional ranges, and so do $N_0,N_1$. Both sums stay uniformly positive definite along the sequence. From $\tr[M_j(N_0+N_1)]=O(q')$ and its counterpart for $N_j$, both middle blocks have trace $O(q')$. Their product has trace $O((q')^2)$, contradicting $\tr(M_jN_j)\sim q'$.
+
+\sub{The final step}
+Now parent $q$ has positive limit, excluding a satellite jump. If a hub acts, both satellites stay flat. Apply the same two-corner argument at the dark child. Its middle block at the unchanged hub must vanish, since it pairs to zero with a positive definite sum. This contradicts positive parent weights. Section 6 handles the two-leaf alternative.
+\input{odd}
+\input{audit_ring}
+\end{document}

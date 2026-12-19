@@ -1,0 +1,117 @@
+\head{C1}{What does a static imitation cost?}
+
+An observer sees $n$ independent records of the \emph{same} setting. How often can a source with no channel from the setting to the observer imitate that response by keeping only selected runs? This question makes sense even if nobody has labeled the settings by time.
+
+\sub{The experiment}
+Fix a nonempty family $\mathcal F$ of states on $\mathbb C^d$. The two laboratories share a state independent of the setting. One lab learns the requested $\rho\in\mathcal F$ and records success or failure by a local measurement. On success the other lab must have state $\rho^{\otimes n}$, before any correction. The success flag is used only to sort the data. Allow collective measurements, unlimited prior entanglement and a new source design for each $n$.
+
+Write $p_n$ for the largest guaranteed success probability over settings. In positive semidefinite order its reciprocal is
+\[
+ K_n=p_n^{-1}=\min_T\big\{\tr T\ \big|\ T\ge\rho^{\otimes n}
+                   \text{ for every }\rho\in\mathcal F\big\}.
+\]
+Indeed, if success is at least $p>0$, the common unconditioned marginal $\omega$ dominates $p\rho^{\otimes n}$, so $T=\omega/p$ works. Conversely, purify $T/\tr T$ in an eigenbasis. Use the local success effect
+$(T^{-1/2}\rho^{\otimes n}T^{-1/2})^{\mathsf T}$ on the support. It lies between zero and identity and prepares the unnormalized state $\rho^{\otimes n}/\tr T$. A minimizer exists by compactness after imposing $\tr T\le d^n$.
+
+For $m$ settings, semidefinite duality gives $K_n=mP_{\rm guess}$ for optimal discrimination with a uniform prior. The dual variables are positive measurement effects summing to identity, and $2\id$ is strictly feasible in the primal. This is the steering relation of \ar{1102.0361}{Bae, Hwang and Han, Eqs.\ (11)--(14)}.
+
+\sub{The dimension theorem}
+Set $f(\rho,\sigma)=\|\sqrt\rho\sqrt\sigma\|_1$ and $b=\sqrt{2-2f}$, the Bures distance. Let $N(r)$ be the fewest closed $b$-balls of radius $r$ centered in $\mathcal F$ covering it.
+
+\take{There are positive constants depending only on $d$ such that, for every family and every $n\ge1$,
+\[
+         c_d\, N(n^{-1/2})\ \le\ K_n\ \le\ C_d\, N(n^{-1/2}).
+\]
+No smooth parameterization, full rank, or commutation is required.}
+
+The common setting matters. For a finite family, if a different setting can be requested on every copy in any combination, the exact reciprocal success is $K_1^n$. Tensoring a one-copy dominating operator proves the upper bound. Product measurements achieving the one-copy discrimination optimum prove the reverse bound by summing success over all strings. With a common setting, $K_n\le m$ for all $n$, since a sum of the $m$ targets dominates each one.
+
+\head{C2}{One operator covers a whole ball}
+
+\sub{Move to vectors}
+Assume $d\ge2$, since $d=1$ gives $K_n=N(r)=1$. Purify the center of a ball by a unit vector $\phi$ in dimension $D=d^2$. Every state $\rho$ in the ball has a purification $\psi$ with $\|\psi-\phi\|\le n^{-1/2}$. To see this, view purifications as matrices $\sqrt\rho\,U$ with $U$ unitary, using the Euclidean norm of their entries. Maximizing the real inner product with the fixed purification gives the trace norm of the product of the two square roots by singular value decomposition. Thus the minimum distance equals $b$. In particular, any choices of purifications are at least $b$ apart.
+
+\sub{Count directions perpendicular to the center}
+Write $\psi=a\phi+u$ with $u\perp\phi$ and $\|u\|\le n^{-1/2}$. In the symmetric tensor space, let $P_j$ project onto the sector with exactly $j$ factors in $\phi^\perp$. The positions of the $j$ factors in the expansion give mutually orthogonal terms. Hence
+\[
+ \|P_j\psi^{\otimes n}\|
+ =\binom nj^{1/2}|a|^{n-j}\|u\|^j
+ \le (j!)^{-1/2}=w_j,\qquad
+ \tr P_j=\binom{j+D-2}{D-2}.
+\]
+The rank counts ways of distributing $j$ factors among $D-1$ perpendicular basis vectors. It is independent of $n$ for fixed $j\le n$.
+
+For any test vector $z$, Cauchy--Schwarz gives
+\[
+ |\langle z,\psi^{\otimes n}\rangle|^2
+ \le\left(\sum_{j=0}^n w_j\|P_jz\|\right)^2
+ \le \left(\sum_{j\ge0}w_j\right)\sum_{j=0}^n w_j\langle z,P_jz\rangle .
+\]
+Consequently $A=(\sum_{j\ge0}w_j)\sum_{j=0}^n w_j P_j$ dominates the pure state of every such vector power. Its trace is at most
+\[
+ C_d=\left(\sum_{j\ge0}w_j\right)
+       \left(\sum_{j\ge0}w_j\binom{j+D-2}{D-2}\right)<\infty .
+\]
+The factorial controls the polynomial growth of the ranks. Tracing out all purifying factors preserves the inequality and trace, giving one operator dominating every $\rho^{\otimes n}$ in the ball. Summing these operators over a smallest cover proves the upper bound.
+
+\take{The source may correlate the copies before selection. The requested output on a successful run is an exact product. Requiring the source itself to split into independent pieces would change the optimization.}
+
+\head{C3}{Separated states force a cost}
+
+\sub{Count distinguishable alternatives}
+Choose a maximal set of $M$ states at mutual distances $>r=L/\sqrt n$, where $L\ge1$ will depend only on $d$. Their $r$-balls cover $\mathcal F$. For any center, the number of chosen states within $ar$ is at most $(2a+1)^{2D}$. Align purifications to that center as on C2. Disjoint Euclidean balls of radius $r/2$ then fit inside a ball of radius $(a+1/2)r$ in real dimension $2D$. Applying the same argument to a maximal $n^{-1/2}$-separated subset of each covering ball gives
+\[
+                 N(n^{-1/2})\le M(2L+1)^{2D}.
+\]
+
+\sub{A collective measurement}
+Write $\sigma_i=\rho_i^{\otimes n}$, $V=[\sqrt{\sigma_1}\ \cdots\ \sqrt{\sigma_M}]$, $G=V^\dagger V$ and $B$ for the block diagonal of $G$. The measurement effects $E_i=(VV^\dagger)^{-1/2}\sigma_i(VV^\dagger)^{-1/2}$ sum to the joint support projector. Inverses act on that support. Since $V^\dagger(VV^\dagger)^{-1/2}V=\sqrt G$, the total error satisfies
+\[
+\begin{aligned}
+ \sum_i (1-\tr E_i\sigma_i)
+ &=\sum_{i\ne j}\|(\sqrt G)_{ji}\|_2^2
+ \le\|\sqrt G-\sqrt B\|_2^2\\
+ &\le\|G-B\|_1
+ \le\sum_{i\ne j} f(\rho_i,\rho_j)^n .
+\end{aligned}
+\]
+Here $\|\cdot\|_2$ is the Hilbert--Schmidt norm. For $X=\sqrt G-\sqrt B$, the trace norm dominates $\tr[\sign(X)(G-B)]=\tr[|X|(\sqrt G+\sqrt B)]\ge\tr X^2$ by evaluating in an eigenbasis of $X$. The last step sums off-diagonal block trace norms, multiplicative on tensor products. Compare \ar{1908.08312}{Montanaro, proof of Lemma 3}.
+
+For each $i$, group neighbors by $\ell r<b\le(\ell+1)r$. Since $f^n\le e^{-nb^2/2}$, the row sum excluding $i$ is bounded by
+\[
+       \sum_{\ell\ge1}(2\ell+3)^{2D}e^{-\ell^2 L^2/2}\le 1/2
+\]
+for fixed sufficiently large $L$. Every feasible $T$ has $\tr T\ge\sum_i\tr E_i\sigma_i\ge M/2$. This proves C1 with $c_d=1/[2(2L+1)^{2D}]$.
+
+For a fixed finite set of $m$ distinct states one can skip the packing step. If $m>1$ and $a<1$ is the largest pairwise root fidelity $f$ between different states, this argument gives
+\[
+         m-m(m-1)a^n\le K_n\le m .
+\]
+The optimum tends to the cost of choosing one of the $m$ alternatives uniformly and discarding every mismatch.
+
+\head{C4}{What the exponent can identify}
+
+\sub{A dimension without coordinates}
+The upper box dimension of the response family in the Bures metric is
+\[
+ \limsup_{r\downarrow0}\frac{\log N(r)}{\log(1/r)}
+     =\limsup_{n\to\infty}\frac{-2\log p_n}{\log n}.
+\]
+The same equality holds for lower limits. C1 gives the result on the sequence $n^{-1/2}$, and monotonicity fills the intervening radii. A regular compact $k$-dimensional patch with distances comparable to Euclidean ones has $p_n$ of order $n^{-k/2}$ by volume comparison.
+
+This exponent survives a fixed trace-distance error $\epsilon<1$ on the whole conditional block. On C3 choose $L$ so the sum of off-diagonal root fidelities in each row is at most $(1-\epsilon)/2$. Testing approximate targets in place of $\sigma_i$ reduces each success probability by at most $\epsilon$, leaving the lower bound $M(1-\epsilon)/2$. The exact construction still supplies the upper bound.
+
+\sub{One parameter can fill two dimensions}
+For $\psi(t)=(1,e^{\ii t},e^{\ii\sqrt2t})/\sqrt3$, $t\in\R$, the ray has one nonzero tangent direction. The phases are dense in the two-torus, since shifts $t\mapsto t+2\pi m$ generate an irrational rotation of the second phase. Taking the closure leaves every domination constraint unchanged.
+
+With independent phases, the squared distance for small increments $(u,v)$ is
+\[
+ 2-\frac23|1+e^{\ii u}+e^{\ii v}|
+   =\frac{2}{9}(u^2-uv+v^2)+O((|u|+|v|)^4).
+\]
+Thus the full orbit has $p_n$ of order $1/n$, while any fixed nontrivial bounded interval gives $1/\sqrt n$. The exponent measures distinguishable records across the allowed range. It cannot determine how many temporal coordinates generated them.
+
+\sub{Connections to earlier work}
+For diagonal states with probabilities $q$, removing off-diagonal entries of $T$ preserves feasibility. Thus $K_n=\sum_{y^n}\sup_q\prod_i q(y_i)$, the Shtarkov sum of universal coding. See \ar{1701.01103}{Yagli, Altu\u{g} and Verd\'u}. For these diagonal outputs and finitely many settings of full prior support, $\log K_n$ is maximal leakage by \ar{1807.07878}{Issa, Wagner and Kamath, Theorem 1}.
+
+\capn{Related quantum tasks use different error criteria. \ar{0806.1091}{Hayashi} studies universal approximation under relative entropy. \ar{1701.03372}{Yang, Bai, Chiribella and Hayashi} obtain half a logarithm per parameter for asymptotically faithful compression in their models. Here a single fixed marginal must support every request by local postselection.}

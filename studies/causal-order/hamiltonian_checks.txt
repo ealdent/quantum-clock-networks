@@ -1,0 +1,8 @@
+Exact integer null vectors and modular rank certificates, prime 65537
+Path4: dimension 256, simple paths 16, rank 255, exact ground nullity 1
+Star4: dimension 256, simple paths 16, rank 255, exact ground nullity 1
+K3: dimension 144, simple paths 15, rank 143, exact ground nullity 1
+Triangle with pendant: dimension 512, simple paths 26, rank 511, exact ground nullity 1
+K4: dimension 2048, simple paths 64, rank 2047, exact ground nullity 1
+K4 without carrier pin: exact nullity 2
+K4 with guarded paired hopping: exact nullity 5, four stray triangles

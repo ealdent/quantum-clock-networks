@@ -1,0 +1,98 @@
+\head{B1}{Counting time directions with two copies}
+
+For an ordered pair $p=(x,y)$ let $s(p)$ be the supremum absolute change in a binary outcome probability at $y$ when a binary setting at $x$ changes. Fix the other operations during each test. Work in one branch and write $\tau p=(y,x)$. No ordering of the sites is supplied.
+
+\sub{The composition assumption}
+Any two opposite tests can run on independent copies. At each site feed the local output on one copy into the local setting on the other. Assume the resulting weights sum to within $\eta$ of one. For column-stochastic binary channels $P,Q$ the weight sum is
+\[
+  \sum_{i,j}P_{ji}Q_{ij}=\tr(PQ)=1+\det P\det Q.
+\]
+Indeed $PQ$ has eigenvalue one. Each determinant is the signed probability change, so independent suprema give $s(p)s(\tau p)\le\eta$. This assumes more than validity on one copy. See \ar{1706.05532}{Jia and Sakharwade} on composition obstructions.
+
+\sub{A finite test}
+Consider a chain $p_0,\ldots,p_N=\tau p_0$. Suppose the larger response at each pair is at least $\delta>0$ and each response changes by at most $\kappa<\delta$ per step. Then
+\[
+                  \eta\ \ge\ \delta(\delta-\kappa).
+\]
+A tie gives $\eta\ge\delta^2$. Otherwise the larger direction switches somewhere. At that step's endpoint the new winner reaches at least $\delta$ and the old one retains at least $\delta-\kappa$. The bound is tight for the scalar constraints, using $(\delta,\delta-\kappa)$ and its swap. For continuous responses on a path, uniform continuity gives $\eta\ge\delta^2$.
+
+If estimates at every pair err by at most $\epsilon$ per response and give bounds $\hat\delta,\hat\kappa$, use $\delta=\hat\delta-\epsilon$ and $\kappa=\hat\kappa+2\epsilon$ whenever $\hat\delta>\hat\kappa+3\epsilon$. A lower bound on the stronger response alone does not certify the step sizes of both responses.
+
+\sub{A quadratic transmission region}
+In a chart take $p(v)=(x-v/2,x+v/2)$ for $|v|=r>0$. Suppose $q(v)>0$ for a real quadratic form implies transmission in at least one direction. Assume continuity and $\eta=0$. A positive two-plane would give a semicircle from $v$ to $-v$ with a strictly positive minimum signal by compactness. The path bound forbids it. Thus if $q$ has a positive direction its positive index is one.
+
+More generally, assume $s$ continuous. Where $\max(s,s\circ\tau)>\sqrt\eta$ the product bound excludes ties. The sign of $s-s\circ\tau$ then chooses an orientation of each unordered pair continuously. Any other continuous choice differs by a sign constant on each connected region of unordered pairs, since their ratio is continuous, swap-invariant and discrete.
+
+\take{An indefinite nondegenerate form then has Lorentzian signature. The test neither supplies that form nor requires a one-dimensional space of events.}
+
+\head{B2}{How sharply must the response turn off?}
+
+On a connected swap-invariant analytic domain, a fixed real analytic contrast $f(p)$ and its available reverse obey $f(p)f(\tau p)=0$ under exact composition. A nonzero patch would give an open patch of zeros after reversal, forcing $f$ to vanish everywhere by analytic continuation. A genuine front therefore needs some assumption to fail.
+
+\sub{A sharp finite-band version}
+Along a circle of pairs with $p(t+\pi)=\tau p(t)$ take a fixed signed contrast $f(t)$, a real trigonometric polynomial of degree at most $d\ge1$. Define $\delta=\|f\|_\infty>0$ and $M=\|f(t)f(t+\pi)\|_\infty$. Then
+\[
+ \eta\ \ge\ M\ \ge\ \delta^2/K_d,\qquad
+ K_d=\frac12\prod_{j=1}^{d}
+ \left[4\cos^2\!\left(\frac{(2j-1)\pi}{8d}\right)\right]^2 .
+\]
+The second inequality is sharp, even for $f$ depending only on $\cos t$. For $d=1$ the unavoidable defect is at least $(3-2\sqrt2)\delta^2$. The signal may be arbitrarily weak or absent at some pairs, unlike the uniform hypothesis on B1.
+
+The result also applies to a supremum over probes of common degree bound when every probe's reverse is available. Take the supremum of the individual peak bounds. The supremum response itself need not have finite degree.
+
+If a degree-$d$ probe $g$ only approximates the actual contrast to uniform error $\epsilon<\delta$, its peak is at least $\delta-\epsilon$. Expanding the product gives the robust test
+\[
+          (\delta-\epsilon)^2/K_d\le\eta+2\delta\epsilon+\epsilon^2 .
+\]
+
+\sub{Proof, complex growth}
+Rotate to $|f(0)|=\delta$. Put $P(z)=z^d f(t)$ on $z=e^{\ii t}$, a polynomial of degree at most $2d$. Its even product $P(z)P(-z)=Q(z^2)$ defines a polynomial $Q$ of degree at most $2d$. Then
+\[
+ B(t)=e^{-\ii dt}Q(e^{\ii t})=(-1)^d f(t/2)f(t/2+\pi)
+\]
+is real on the circle with degree at most $d$ and norm $M>0$ since $P$ is nonzero.
+
+For the Chebyshev polynomial $T_m$, the function $T_m(B/M)$ has degree at most $md$ in angular harmonics and real-axis norm at most one. Multiplying by $z^{md}$ and using the maximum modulus principle in the disk gives
+\[
+ |T_m(B(t+\ii u)/M)|\le e^{md|u|}
+\]
+for $u\ge0$, and conjugation gives $u<0$. Write $B(t+\ii u)/M=(w+w^{-1})/2$ with $|w|\ge1$. For $|w|>1$, taking $m$th roots of $|(w^m+w^{-m})/2|$ and passing to the limit gives $|w|\le e^{d|u|}$. This also holds for $|w|=1$. Thus $|B(t+\ii u)|\le M\cosh(du)$. At $t+\ii u=\pi-\ii\log x$,
+\[
+                 |Q(-x)|\le M(1+x^{2d})/2 \quad(x>0).
+\]
+
+\head{B3}{The extremal probe and its cost}
+
+\sub{Proof, the value at the peak}
+Set $R(z)=(1+z)^{2d}P((1-z)/(1+z))$, a polynomial. With $\avg{\cdot}$ the uniform angular average, Jensen's inequality for the subharmonic function $\log|R|$ gives
+\[
+\begin{aligned}
+ \log\delta^2=2\log|R(0)|
+ &\le \avg{\log|R(e^{\ii t})R(e^{-\ii t})|}\\
+ &=\avg{\log\!\left(|1+e^{\ii t}|^{4d}|Q(-\tan^2(t/2))|\right)}
+ \ \le\ \log M+C_d .
+\end{aligned}
+\]
+The two arguments of $P$ are $\mp\ii\tan(t/2)$. Inserting the bound on $Q$ from B2 defines the universal constant
+\[
+ C_d=\avg{\log\!\left(|1+e^{\ii t}|^{4d}(1+\tan^{4d}(t/2))/2\right)} .
+\]
+All isolated logarithmic singularities are integrable.
+
+\sub{Attainment}
+Take $\theta_j=(2j-1)\pi/(4d)$ and $P_*(z)=2^{-1/2}\prod_{j=1}^d(z^2+2z\cos\theta_j+1)$. Its roots are exactly the left half-plane roots of $1+z^{4d}$, so $Q_*(z)=(1+z^{2d})/2$. The real probe
+\[
+ f_*(t)=2^{-1/2}\prod_{j=1}^d 2(\cos t+\cos\theta_j)
+\]
+peaks in absolute value at zero and has $M_*=1$. The disk maps into the right half-plane, so $R_*$ has no interior zeros and the mean-value bound is exact. The bound on $Q_*(-x)$ is exact too. Thus $e^{C_d}=|P_*(1)|^2=K_d$. Rescaling gives a binary contrast via probabilities $(1\pm f)/2$ for any peak at most one. Saturation by a process under all wirings remains open here.
+
+With $m>2d$ sampled pairs at $t_j=\pi j/m$, $0\le j<m$, at least one product magnitude reaches $\delta^2/(K_d\sqrt{2d+1})$. Indeed their squares average to the squared norm of the Fourier coefficients of $B$ by discrete orthogonality on the doubled angles. Cauchy--Schwarz bounds $M$ by $\sqrt{2d+1}$ times that norm.
+
+\sub{Angular bandwidth}
+Write $G=\sum_{k\ge0}(-1)^k/(2k+1)^2$ and $h(x)=\log(2\cos x)$. Integrating the real part of the series for $\log(1+r e^{2\ii x})$ on $[0,\pi/4]$ and letting $r\uparrow1$ gives $\int_0^{\pi/4}h(x)\,dx=G/2$. The integrated series converges absolutely. Now $\log(2K_d)$ is four times the sum of $h$ at $d$ midpoints. Since $-2\le h''\le0$, integrating the quadratic Taylor error on each cell gives
+\[
+ 0\le\log(2K_d)-(8G/\pi)d\le \pi^2/(48d).
+\]
+Consequently $d\ge (\pi/8G)[\log(2\delta^2/\eta)-\pi^2/48]$ for $\eta>0$. Converting angular degree to physical energy needs a model.
+
+\capn{The constant matches the interval factor bound of Kneser and Borwein for equal degrees. See \href{https://math.okstate.edu/people/igor/ipp1.pdf}{Pritsker and Ruscheweyh, Eqs.\ (1.2)--(1.4)}, and \doi{10.1112/blms/26.5.449}{Boyd} on circle product norms.}

@@ -1,0 +1,11 @@
+Verified exact conditions for rank at most two with nonzero X and Y
+N= 4 minimum size=2 covers=2
+N= 5 minimum size=3 covers=5
+N= 6 minimum size=3 covers=2
+N= 7 minimum size=4 covers=7
+N= 8 minimum size=4 covers=2
+N= 9 minimum size=5 covers=9
+N=10 minimum size=5 covers=2
+N=11 minimum size=6 covers=11
+N=12 minimum size=6 covers=2
+N=13 minimum size=7 covers=13

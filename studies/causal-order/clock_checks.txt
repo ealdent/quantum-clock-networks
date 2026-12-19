@@ -1,0 +1,4 @@
+Bit protocol realizes the predicted joint violation on 136868 (route, subset) cases
+Coherent route swap has expectation -1 or +1, dephased swap zero
+All layer isometries on K6 checked with five vertex gates
+Weighted radial sector and descendant inequalities checked at n=2..50 (not a full gap proof)

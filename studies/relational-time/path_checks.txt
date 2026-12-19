@@ -1,0 +1,7 @@
+Exact conditional variances and both finite bounds checked for K=1..5, L=1..6
+L=3 K= 1 efficiency 0.7500000
+L=3 K= 2 efficiency 0.9375000
+L=3 K= 4 efficiency 0.9878532
+L=3 K= 8 efficiency 0.9973619
+L=3 K=16 efficiency 0.9993831
+L=3 K=32 efficiency 0.9998507

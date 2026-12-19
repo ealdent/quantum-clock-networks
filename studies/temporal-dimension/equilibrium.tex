@@ -1,0 +1,135 @@
+\head{A1}{What equilibrium response can reveal}
+A local field changes one term of a stationary Hamiltonian. Recompute the equilibrium state and read another laboratory. This experiment needs no schedule. Could it reveal a causal order? In a broad class it recovers the undirected interaction graph while its binary response pattern loses even the distinction between neighbors and distant sites.
+
+\sub{The fixed physical inputs}
+Take a finite tensor product of sites of finite dimension $d_i\ge2$ and a Hermitian $H$. All sites are available for independent Hermitian fields $h_i$. Expand $H$ in a product basis of identities and traceless Hermitian matrices. Combine the terms with exactly the same nonidentity support $S$ into $H_S$. Join $i,j$ when some nonzero $H_S$ contains both. These supports are intrinsic to the specified tensor factors. A genuine three-body term joins all three pairs. This graph does not distinguish that term from three pair couplings.
+
+Write $K=H+\sum_i h_i$ and $F_\beta(K)=-\beta^{-1}\ln\tr e^{-\beta K}$ at fixed $0<\beta<\infty$. At zero temperature use the lowest eigenvalue $F_\infty$ near a unique ground state. A field direction $A$ has $D_AF=\avg A$. For fixed nonscalar probes $A_i,B_j$ on distinct sites, set
+\[
+  \chi_{ij}=D_{A_i}D_{B_j}F=D_{B_j}D_{A_i}F .
+\]
+The same probe is used both as a field direction and as the readout in the reverse comparison. The equality follows from scalar differentiation. It holds also for a smooth eigenenergy branch. A finite rectangle of field changes gives the same integrated cross-response in either direction, by integrating the first derivatives along its opposite sides.
+
+\sub{Three levels of information}
+\textbf{Binary response.} At finite temperature and a generic local background, every pair within a connected component has nonzero reciprocal susceptibility. Disconnected pairs have zero response. Generic here means outside a set of measure zero with empty interior, for any fixed finite list of probe pairs.
+
+\textbf{Scaling.} With controllable strong local fields the decay exponent of the same response determines the graph distance. This holds also for the ground state.
+
+\textbf{Coefficients.} Varying the field directions while retaining the leading coefficients of pair responses determines all multisite terms of $H$. With the one-site means it determines the entire Hamiltonian up to an additive constant. Exact identification may require exponentially many settings.
+
+\sub{Limits on the claims}
+Arbitrary fields need not be available under a superselection rule or a restriction to one clock sector. The proof assumes independent access to every tensor factor. Binary support ignores exponentially or polynomially small magnitudes. Extracting graph distances by an asymptotic power requires ideal data and carries no uniform experimental precision guarantee.
+
+\take{A hierarchy of equilibrium signal strengths can encode geometry with no time orientation. Recomputing equilibrium is a comparison of preparations. It supplies no rule for intervention within a single history.}
+
+\head{A2}{How distance enters the field expansion}
+Let $v_i$ be unit vectors and $w_i>0$. Pin the system with $tW$, where
+\[
+ W=\sum_i w_i(I-\ketbra{v_i}),\qquad t\longrightarrow+\infty.
+\]
+For connected distinct sites let $\ell$ be their graph distance. With $A=A_i$, $B=B_j$, the claim is
+\[
+ D_A D_B F_\beta(tW+H)=C(W)t^{-1-\ell}+O(t^{-2-\ell}),
+ \qquad C(W)\ne0\quad\text{for generic pins}.
+\]
+Take the large-field limit at fixed finite system size and fixed $\beta\in(0,\infty]$. Constants can depend on the system, pins and temperature. If the sites are disconnected, tensor factorization gives zero.
+
+\sub{Control of the thermal derivatives}
+Give each perturbation its own complex coefficient and write
+\[
+ K(z)=W+\sum_S z_S H_S+aA+bB .
+\]
+Use a fixed polydisc on which the perturbation norm is below $w_*/8$, where $w_*=\min_i w_i$. The unperturbed ground is a simple product with gap $w_*$. The resolvent bound for the Hermitian $W$ puts every perturbed eigenvalue within $w_*/8$ of its spectrum. A contour around zero of radius $w_*/2$ encloses just one eigenvalue $e(z)$, analytic by the contour formula and continuity of the enclosed multiplicity. Every other eigenvalue has real part at least $3w_*/4$ above $\operatorname{Re}e$.
+
+For finite $\beta$ the factor $e^{\beta t e(z)}\tr e^{-\beta t K(z)}$ differs from one by at most $(D-1)e^{-3\beta t w_*/4}$ in dimension $D$, using eigenvalues with multiplicity. Its analytic logarithm near one is uniformly exponentially small for large $t$. Therefore $F_\beta(tK(z))=t e(z)+O(e^{-3\beta t w_*/4})$, with the same error for any fixed derivatives on a smaller polydisc by Cauchy's estimates. For $\beta=\infty$ the ground expression is exact on the real slice.
+
+The same argument works with independent coordinates for $H/t$ in a fixed Hermitian basis. For $H$ in any fixed bounded ball, the Taylor remainder after degree one in $H/t$ for $e$ and its probe derivatives is uniformly $O(t^{-2})$ even after one derivative with respect to $H$. Indeed the differentiated series still starts at $t^{-2}$, since differentiating $H/t$ supplies another $1/t$. The thermal error stays exponentially small under this differentiation.
+
+\sub{Counting factors}
+Evaluate at $z_S=1/t$ and $a=b=0$. Physical probe derivatives each bring $1/t$. In the series for $e$, coefficients involving disconnected groups of supports vanish since setting unused variables to zero gives additive energies on disjoint factors. A monomial linear in each probe needs at least $\ell$ interaction factors to connect them. This proves the upper bound. Compare the linked cluster method of \ar{0707.1894}{Bravyi, DiVincenzo and Loss}. The remaining question is whether the leading coefficient can vanish identically.
+
+\head{A3}{Why a shortest chain transmits}
+\sub{A single-site fact}
+For two nonscalar Hermitians $A,C$ on one site, some pure vector $v$ has
+\[
+ \operatorname{Re}\bra v AC\ket v-\avg A_v\avg C_v\ne0 .
+\]
+Otherwise choose any two eigenvectors $x,y$ of $A$ with distinct eigenvalues $a,b$. In $v=\sqrt p\,x+e^{\ii\theta}\sqrt{1-p}\,y$ the covariance divided by $a-b$ is
+\[
+ p(1-p)(C_{xx}-C_{yy})
+ +(1-2p)\sqrt{p(1-p)}\,\operatorname{Re}(e^{\ii\theta}C_{xy}).
+\]
+Setting $p=1/2$ gives equal diagonal entries. Varying the phase at another interior $p$ forces the cross entry to vanish. The eigenvectors were arbitrary within the eigenspaces, so polarization makes $C$ scalar, a contradiction.
+
+\sub{Contraction along a path}
+Consider a chain of $\ell+1$ vertices whose only multisite terms are nonzero bonds $J_{r,r+1}$, each traceless on either site after tracing out the other. At the minimum degree in A2 the coefficient uses each bond once. One-site terms cannot contribute at this degree. Number chain sites starting at 1. Differentiate the first bond's coefficient at zero. At that cut the ground state factors for small real remaining parameters. The derivative is the expectation of the bond in this product state.
+
+Differentiate also with respect to the left probe $A$. At zero probe the derivative of the left ground vector in orthogonal gauge is $-(I-\ketbra{v_1})A v_1/w_1$ by the one-site eigenvalue equation. Consequently these two differentiations have exactly the effect of a single new probe on site 2,
+\[
+ A'=-w_1^{-1}\bra{v_1}\{A-\avg A_{v_1} I,J_{12}\}\ket{v_1}.
+\]
+Braces denote the anticommutator. Specifically the derivative is now $\avg{A'}$ in the remaining chain, the first derivative of its energy in direction $A'$.
+
+Some traceless Hermitian functional on site 2 contracts $J_{12}$ to a nonscalar $C$ on site 1. By the covariance fact one can choose $v_1$ so the same functional on $A'$ is nonzero. Therefore $A'$ is nonscalar. Continue through the chain. On the last site the mixed derivative is $-2/w_{\ell+1}$ times the stated covariance of the final probe and $B$, nonzero for a suitable last pin. This proves nonvanishing for some chain pins at any positive weights.
+
+\sub{A stronger consequence of the single-site fact}
+Write $P_i=\ketbra{v_i}$ and $T_i=\{A_i-\tr(A_iP_i)I,P_i\}$ for one fixed nonscalar $A_i$ at each site. The traceless $T_i$ span the real space of traceless Hermitians as the pin varies. Indeed $\tr(C T_i)$ is twice the covariance above, so only scalars annihilate the span. With a small field $a_i A_i$ added to the one-site term of $W$, the derivative of its ground projector is $-T_i/w_i$. This gives a direct inversion formula on the next page.
+
+\head{A4}{Removing the chain assumption}
+Choose a shortest path from $i$ to $j$. It has no chord, so every support meets it in at most two consecutive sites. Pin the other sites to a product vector $u$ by giving them a common weight $L\to\infty$.
+
+\sub{The compressed path retains its bonds}
+For each path edge, expand $H$ in the traceless basis on both endpoints. Some coefficient on the spectator space is nonzero by the definition of an edge and absence of chords. Its expectation in $u$ cannot vanish identically since product projectors span the Hermitians. By real analyticity a generic $u$ retains all path bonds simultaneously in $\bra u H\ket u$.
+
+\sub{Convergence of the leading coefficient}
+Choose pins on this compressed chain by A3. To pass back to finite $L$, fix a contour about zero with radius half the smallest path weight. The unperturbed resolvent on the spectator ground subspace is exactly the path resolvent. On its complement it is $O(1/L)$ uniformly along the contour. Every fixed Taylor coefficient of
+\[
+ e(z)=\frac{1}{2\pi\ii}\oint \zeta\,\tr[(\zeta I-K(z))^{-1}]\,d\zeta
+\]
+is a finite sum of integrated products of these unperturbed resolvents and perturbations. In the limit the resolvents insert the spectator ground projection on each side of every perturbation. The coefficient thus converges to that for the compressed chain, with terms acting on the same bond summed at equal coupling. This limit is nonzero at the chosen pins, so some finite $L$ works.
+
+For fixed $H,A,B$, $C(W)$ is real analytic on the connected manifold of positive weights and unit vectors. The zero set of a nontrivial real analytic function there has measure zero and empty interior, as does any finite union of such sets. This proves the distance claim.
+
+\textbf{From strong fields to any open box.} At finite temperature $\chi_{ij}$ is real analytic on the entire connected space of local backgrounds and nonzero somewhere for each connected pair. Thus generically in any open box the response graph consists of complete components. Ground state crossings can obstruct this continuation at zero temperature.
+
+\sub{Reconstruction from fixed local readouts}
+In A2 the term linear in $H/t$ is its expectation in the product of perturbed one-site ground states. Put $P_{\bar S}=\bigotimes_{k\notin S}P_k$ and order factors by site. Differentiating by A3 gives, at $tW+H$ with $B_j=A_j$,
+\[
+\begin{aligned}
+\lim_{t\to\infty} t^2 w_iw_j\chi_{ij}
+  &=\tr[H(T_i\otimes T_j\otimes P_{\overline{\{i,j\}}})],\\
+\lim_{t\to\infty} t w_i(\avg{A_i}-\tr(A_iP_i))
+  &=-\tr[H(T_i\otimes P_{\overline{\{i\}}})].
+\end{aligned}
+\]
+Since projectors span and the $T_i$ span the traceless part, the first line recovers every coefficient with at least two nonidentity factors. The second alone recovers every nonscalar term. A finite basis of settings suffices for these limits.
+
+\head{A5}{Controls, checks and interpretation}
+\sub{Finite fields suffice on a bounded ball}
+Fix $\tr H=0$ and a ball $\|H\|_2\le R$ in Hilbert--Schmidt norm. Stack the scaled one-site means on the left of A4's second formula at finitely many spanning settings. Their limiting linear map $M$ has smallest singular value $\sigma>0$. By A2 the error map has derivative norm $O_R(1/t)$ uniformly on the ball. Thus at sufficiently large finite $t$, integrating along any segment bounds the distance between data vectors below by $\frac12\sigma\|H-H'\|_2$ and above by $(\|M\|+\frac12\sigma)\|H-H'\|_2$. This stability concerns scaled data. Raw measurement errors are amplified by $t w_i$.
+
+\sub{The rank test has a control case}
+For finite positive inverse temperature let $\rho$ be the Gibbs state and $V=\sum_i a_i A_i$ a combination of fixed nonscalar probes, one per site. With $\widetilde V=V-\avg V I$, differentiating the matrix exponential gives
+\[
+ -D_V^2 F_\beta=\beta\int_0^1
+ \tr(\rho^s\widetilde V\rho^{1-s}\widetilde V)\,ds .
+\]
+In the eigenbasis of $\rho$ every squared entry of $\widetilde V$ has strictly positive weight. This vanishes only for scalar $V$, which requires every $a_i=0$ by independence of the traceless one-site parts. Thus the complete response matrix including self-responses is negative definite, even if the underlying interaction graph is a line. A one-dimensional spatial support does not imply a rank-one response to arbitrary independent fields.
+
+\sub{A soluble coefficient and an exceptional cancellation}
+Take a chain of qubits with pins $\ket0$, unit weights, bonds $X_r X_{r+1}$ and both endpoint probes $X$. A3 gives $C=(-2)^{\ell+1}$. The numerical test uses spectral divided differences of the Gibbs function at $\beta=0.7$. Its slope is $\log_2|\chi(22)/\chi(44)|$ and the last column is $44^{\ell+1}\chi(44)/C$.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Distance & Predicted exponent & Measured slope & Ratio\\
+\midrule
+1 & 2 & 2.000 & 1.0000\\
+2 & 3 & 3.000 & 1.0000\\
+3 & 4 & 4.000 & 1.0000\\
+4 & 5 & 5.000 & 1.0000\\
+5 & 6 & 6.000 & 1.0000\\
+\bottomrule
+\end{tabular}
+\end{center}
+The entries are rounded. Sixteen complex chains also pass the coefficient test after extrapolation. On a diamond with opposite products of bond signs along two shortest paths, the leading coefficients cancel for symmetric pins. Doubling one intermediate weight restores a nonzero coefficient. A five-site system with a three-body coupling and a disconnected site tests sixteen backgrounds. For three qubits, the two inversion formulas reach ranks $54=3\cdot 3^2+3^3$ and $63=4^3-1$ with a fixed $Z$ probe per site.
+

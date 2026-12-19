@@ -1,0 +1,119 @@
+\head{16a}{An order test with entangled pairs}
+Can we get a common direction from a \emph{finite} quantum state without assuming exchangeability, a hidden order, a first lab or a schedule? There is a sharp answer for a network with enough separate ports. We will first derive a property of the records. Section 16c then identifies what the underlying two-lab operator has to be.
+
+\sub{The experiment on the process density}
+Give each pair of labs two distinct links, one for each possible direction. On link $ij$ put an outgoing qubit at $i$ and an incoming qubit at $j$, for each of $N\ge1$ trials. All these qubits are separate. Assume the joint normalization of Section 13 on the $N$ trials. No independence or permutation symmetry is required yet.
+
+On each link measure the Bell basis on its two endpoints, with label $0$ for $(\ket{00}+\ket{11})/\sqrt2$. Call the string $x_{ij}\in\{0,1,2,3\}^N$. These measurements commute. They are a mathematical diagnostic on the normalized density. Reading a Bell label jointly across two labs is an extra experimental capability. Local observers need not have it.
+
+\sub{The vanishing rule}
+For any product of functions on distinct directed links, its expectation is zero if \emph{every participating lab has an outgoing factor whose uniform mean is zero}. Indeed expand each function in the product basis of the constant and the three nonconstant Bell characters per trial. These last three diagonal observables are Pauli products, up to sign. A centered function always contributes at least one such product. At each participating lab each expanded monomial therefore has zero outgoing partial trace. Test identity plus or minus that local Pauli string as in D4 and average with the product of the signs. Disjoint ports prevent cancellation of Pauli factors on a single qubit.
+
+\sub{An exact pair law}
+On a pair write $x=x_{ij}$, $y=x_{ji}$, $u=4^{-N}$ for each uniform atom, and $r,s$ for the two marginal mass functions. Center the two atom indicators. The rule gives
+\[
+ p(x,y)=r(x)u+us(y)-u^2=q_f(x)u+u q_r(y).
+\]
+Here $q_f=r-a$, $q_r=s-(u-a)$, with $a=\min r$. The two functions are nonnegative by positivity at a minimizing $x$, and their masses sum to one. Thus $q=q_f+q_r$ is a probability law. Under reversal symmetry choose $a=u/2$ instead, so $q_f=q_r=q/2$. No common hidden variable across pairs has been assumed.
+
+\take{In each trial the sum of the two target Bell probabilities is $\tfrac14+\Pr_q(x_\ell=0)\le\tfrac54$. Equality on every trial forces $q$ to be concentrated on the all-zero string. Thus one direction is perfect, with the other uniformly random in this joint readout.}
+
+\head{16b}{Why different pairs cannot form a loop}
+Take $M=\binom n2$ unordered pairs. At saturation on all trials and pairs, draw $i\prec j$ when $x_{ij}$ is all zero and $x_{ji}$ is not. Leave a double zero unresolved.
+
+\take{\textbf{Theorem 9.} The resolved arrows are acyclic with probability one. The $M$ unresolved indicators are mutually independent with probability $h=4^{-N}$ each. Consequently
+\[
+         \Pr(\text{every pair resolved and transitive})=(1-4^{-N})^M.
+\]
+With full lab permutation symmetry, all $n!$ orders have equal probability conditional on complete resolution. For ten labs and six trials the success probability is $98.907\%$.}
+
+\textbf{Proof including errors.} More generally accept a string in a common set $G$ of uniform mass $0<h\le1/2$. Draw an arrow for accepted forward and rejected reverse. Put $\eta=\max_{\rm pairs}q(G^c)$ and use
+\[
+ z(x)=\frac{\one_G(x)-h}{1-h},\qquad
+ W_{ij}=(1-h)(1-z(x_{ij})z(x_{ji})).
+\]
+The expected product of $W$ over \emph{any} $m$ edges is $(1-h)^m$. Every other term in its expansion contains a nonempty collection of edges with both directions centered. Apply the vanishing rule. The three values of $W$ are $0$ for double acceptance, $1$ for a decision and $(1-2h)/(1-h)$ for double rejection. At saturation with $G=\{0^N\}$ the last case has zero probability. The subset moments are exactly independence. In general double rejection has probability at most $(1-h)\eta$, so the all-resolved probability lies between $(1-h)^M-M(1-2h)\eta$ and $(1-h)^M$.
+
+For a directed simple cycle of length $s\ge3$ multiply $z(x_{ij})\one_{G^c}(x_{ji})$ along it. The mean is zero by the same rule. The product is one when every indicated arrow is present. Else it vanishes unless some pair is doubly rejected, in which case its magnitude is at most $h/(1-h)$. Thus the cycle probability is at most $sh\eta$. This excludes every cycle at saturation. A fully decided relation lacking a directed triangle is transitive. Symmetry permutes its total orders freely and transitively. \qedmark
+
+\sub{A robust finite guarantee}
+Subtract $6\binom n3 h\eta$ from the lower bound for complete resolution to guarantee transitivity as well. If each pair's trial-average sum is at least $5/4-\delta$, the mean fraction of nonzero digits under $q$ is at most $\delta$. Accept fewer than half nonzero. Then $\eta\le2\delta$ by Markov and $h\le e^{-N/8}$ by Hoeffding under the uniform law. The actual $h$ is the binomial tail for parameter $3/4$. These estimates allow correlated errors. They retain exact channel normalization.
+
+\head{16c}{What the quantum state must contain}
+Group the trials of one pair into links of endpoint dimension $d=2^N$. Trace out everything else. Write $P$ for the target rank-one Bell projector of a whole link, $Q=I-P$, $S=I_O\otimes\mathcal L(I_{\rm in})$ for operators leaving its output untouched, and $E$ for the full operator space on one link.
+
+\take{\textbf{Theorem 10.} At saturation the two-link marginal $H$ has the unique form
+\[
+ H=(I_O/d\otimes B_f)\otimes P+P\otimes(I_O/d\otimes B_r),
+ \quad B_f,B_r\ge0,\quad\tr(B_f+B_r)=1 .
+\]
+Each term transmits a full quantum system perfectly in one direction, with an independent source state on the unused input and a maximally mixed terminal output. The traces are the two mixing weights. Under pair symmetry each is $1/2$.}
+
+\textbf{Proof.} Normalization with independent signed channel perturbations implies
+$H\in S\otimes E+E\otimes S$. Indeed every product of two operators with zero partial trace on their respective outputs has zero expectation, after regrouping factors at the labs and expanding in product bases. The orthogonal complement of that product space is the indicated sum. The pair law gives $\tr[(Q\otimes Q)H]=0$. Positivity removes the entire corresponding block of rows and columns.
+
+Compression $C(X)=QXQ$ is injective on $S$. For every input vector $b$ one can choose a unit output vector $a$ with $a\otimes b$ orthogonal to the Bell vector. Evaluating $C(I\otimes B)$ on those products recovers every quadratic form of $B$, hence $B$.
+
+Choose a linear inverse on $C(S)$, extend it linearly into $S$, and compose with $C$ to get $R$. It fixes $S$. By expansion on the above sum of spaces,
+\[
+         H=(R\otimes\id)H+(\id\otimes R)H-(R\otimes R)H .
+\]
+The last term vanishes. Compressing the first link on both sides by $Q$ leaves support only on $Q\otimes P$, so the first term belongs to $S\otimes\mathrm{span}(P)$. The second has the reverse form. Compress again on the first link to isolate its coefficient, and use the same product vectors to obtain positivity and uniqueness. Repeat on the second link. \qedmark
+
+\capn{This upgrades a probability statement to an operator statement on each pair. It does not assert a joint convex decomposition of the full network. The scalar tradeoff follows already from the crossed-channel argument in \ar{2402.04213}{Santos et al.}, Eqs.~64--65, by testing the complementary Bell projectors with channel normalization. See also \ar{2110.03233}{Milz et al.} on signalling robustness.}
+
+\head{16d}{Stability of the quantum conclusion}
+The two-wire result is robust to genuinely quantum perturbations. Keep exact joint channel normalization, but allow
+\[
+      \epsilon=\tr[(Q\otimes Q)H]>0 .
+\]
+For example $\epsilon\le(1-4^{-N})N\delta$ in the average-error setting of 16b, by a union bound under $q$. This particular guarantee concerns a perfect wire across the whole block. Identifying an order by majority is considerably more tolerant.
+
+\take{There is a normalized mixture of the form in Theorem 10 within trace distance
+\[
+ \min\{1,\ c\sqrt{2\epsilon}+3(2c+c^2)\epsilon\},\qquad
+ c=\frac{1+1/(d^2-1)}{1-2/d^2}\le\frac83 .
+\]
+The constants are upper estimates. Trace distance means half the trace norm of the difference.}
+
+\textbf{Proof.} For $A=\tr_O(QXQ)/d$ use the explicit reconstruction
+\[
+ R(X)=I_O\otimes
+     \frac{A-\tr(A)I/[d(d^2-1)]}{1-2/d^2}.
+\]
+For $X=I_O\otimes B$, the Bell identities give $A=(1-2/d^2)B+\tr(B)I/d^3$, verifying the inverse. Partial trace is contractive in trace norm by operator-norm duality. The formula therefore bounds the trace-norm amplification by $c$, also with arbitrary spectators.
+
+Use the three-term decomposition on 16c. Keep the $P$ block of the second link in the first term and the $P$ block of the first link in the second. Their sum $H'$ has the desired linear form, still with possibly indefinite coefficients. Discarding the two $Q$ diagonal blocks and the last term costs at most $L=(2c+c^2)\epsilon$ in trace norm because each uses the double-$Q$ compression. The off-diagonal blocks discarded in the first term cost at most $2c\sqrt{\epsilon\,\tr[(Q\otimes P)H]}$. Factor through $\sqrt H$ and use the Hilbert--Schmidt inequality. Add the reverse bound to obtain $2c\sqrt{2\epsilon}$ for all off-diagonal losses.
+
+The compressions of $H-H'$ to $Q\otimes P$ and $P\otimes Q$ together have trace norm at most $L$ since those off-diagonal losses compress to zero. In each negative input eigendirection at least $d-1$ orthogonal output directions avoid the Bell vector. Positivity of $H$ thus bounds the trace cost of clipping both coefficients to positive parts by $dL/(d-1)\le2L$. The remaining normalization costs at most $3L$ since the discarded off-diagonal blocks are traceless. If the clipped operator is zero the bound is trivial. Add the costs and halve. \qedmark
+
+\head{16e}{An exponentially small energy gap}
+Assume the measured qubits are physical subsystems of a unique pure ground state, possibly with other registers. Use the interaction bounds of Section 16. Pick just one saturated pair symmetric under exchanging the two directions. The remaining pairs need no symmetry. The disjoint regions here are the $N$ trials, with $1\le k\le N$.
+
+\take{\textbf{Theorem 11.} Write $h=4^{-N}$. A Hamiltonian of spectral gap $\Delta$ realizing these records must satisfy
+\[
+           \Delta\ \le\ NJ\,\frac{h\sqrt{16^k-1}}{1-h^2}.
+\]
+At fixed interaction range in trial count and fixed incident energy budget, the unique ground state becomes exponentially hard to separate in energy from other states.}
+
+\textbf{Proof.} Let $A$ project on $x=0^N,y\ne0^N$. Its probability is $p=(1-h)/2$. For ground vector $\psi$ the variational principle gives
+\[
+  \Delta p(1-p)\le-\operatorname{Re}
+       \bra{\psi} A H(I-A)\ket{\psi}.
+\]
+Subtract the ground energy and expand, using $H\psi=E_0\psi$ for the original Hamiltonian. Here $H$ denotes the physical Hamiltonian.
+
+A term touching a trial subset $S$ cannot connect different Bell labels outside $S$. On the ground-state support, an $A$ word and a complementary word can therefore connect only when both strings are zero outside $S$. This holds even for coherent superpositions. The corresponding probabilities on the two sides are
+\[
+       a=(4^{|S|}-1)h/2,\qquad b=(4^{|S|}+1)h/2 .
+\]
+Shift the term by its spectral midpoint. Its contribution is at most half its width times $\sqrt{ab}$. The sum of widths of terms touching trials is at most $NJ$. Divide by $p(1-p)=(1-h^2)/4$. \qedmark
+
+\sub{A noisy cut that can retain the exponential}
+Let $D$ be the excess count of zero digits in $x$ over $y$, $r=\Pr(|D|\le2k)<1$. With pair symmetry take $A=\one_{\{D>0\}}$. Both endpoints of a crossing term are in this band. Then $\sqrt{ab}\le r/2$ and $p(1-p)\ge(1-r^2)/4$, so $\Delta\le NJr/(1-r^2)$. For $T$ the count of zeros and any threshold $t$,
+\[
+       r\le\Pr_q(T\le t)+\Pr_{\rm uniform}(T\ge t-2k).
+\]
+Exponential tails on the right suffice. A good mean alone does not give those tails.
+
+\capn{Attainability of the records follows by mixing uniformly over total orders, using Bell links in every forward direction and fully mixed reverse links, with the same order across all trials. Removing last labs verifies normalization. This example uses order. The necessity arguments did not assume that mixture or the existence of a local gapped realization.}

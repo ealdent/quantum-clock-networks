@@ -1,0 +1,276 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking Alignment.lean
+'Alignment.triangle_count' does not depend on any axioms
+'Alignment.strict_edge' depends on axioms: [propext, Quot.sound]
+'Alignment.walk_decreases' depends on axioms: [propext]
+'Alignment.acyclic' depends on axioms: [propext, Quot.sound]
+'Alignment.swap_degrees' depends on axioms: [propext, Quot.sound]
+'Alignment.variance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alignment.point_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Ancillary.lean
+'Ancillary.cylinder' depends on axioms: [propext, Quot.sound]
+'Ancillary.unqueried' does not depend on any axioms
+'Ancillary.no_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ancillary.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ancillary.query' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ancillary.three_samples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ancillary.two_contexts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ancillary.Loop.loop_iff' depends on axioms: [propext, Quot.sound]
+'Ancillary.Loop.solved' depends on axioms: [propext, Quot.sound]
+'Ancillary.Loop.cyclic_witness' does not depend on any axioms
+'Ancillary.Loop.fixed_zeros' depends on axioms: [propext, Quot.sound]
+'Ancillary.Loop.rotate' depends on axioms: [propext, Quot.sound]
+'Ancillary.Loop.two_copies' does not depend on any axioms
+Checking Branches.lean
+'Branches.sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Branches.moment_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Branches.no_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Branches.nonzero_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Branches.doubled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Branches.covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Branches.telescoping' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Commuting.lean
+'Commuting.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commuting.incomparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commuting.distinct_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commuting.finite_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Comparator.lean
+'Comparator.linear_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comparator.rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comparator.proportional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comparator.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comparator.pin_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Estimates.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Estimates.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Estimates.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Estimates.partial_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Estimates.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Estimates.group_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Estimates.center_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gadgets.lean
+'PairSimulator.reflection_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairSimulator.paired_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairSimulator.schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairSimulator.complete_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairSimulator.unit_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairSimulator.ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairSimulator.codimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairSimulator.retained_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairSimulator.reduced_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairSimulator.second_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gibbs.lean
+'GibbsCorner.commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GibbsCorner.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GibbsCorner.mixed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GibbsCorner.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GibbsCorner.four_settings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GibbsCorner.block_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GibbsCorner.all_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Histogram.lean
+'Histogram.sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Histogram.affinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Histogram.term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Histogram.sum_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Histogram.minorize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Histogram.pin_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Histogram.projection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Masks.lean
+'Masks.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Masks.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Masks.resolved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Orientation.lean
+'Orientation.pair_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orientation.positive_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orientation.pair_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orientation.centering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orientation.triangle_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orientation.tournament' does not depend on any axioms
+'Orientation.cycle_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orientation.no_positive_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orientation.two_wires' does not depend on any axioms
+'Orientation.boundary_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orientation.gap_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Phases.lean
+'Phases.at_self' depends on axioms: [propext]
+'Phases.away' depends on axioms: [propext]
+'Phases.unchanged' depends on axioms: [propext, Quot.sound]
+'Phases.patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phases.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phases.one_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phases.inactive' does not depend on any axioms
+'Phases.enabled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phases.reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phases.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phases.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phases.squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phases.small_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phases.nested_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Ports.lean
+'Ports.disjoint_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ports.absorb_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ports.rank_frame' depends on axioms: [propext, Quot.sound]
+'Ports.rank_one_slot' does not depend on any axioms
+'Ports.common_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ports.frame_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ports.strict_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ports.purity_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ports.Terms.last_sub' does not depend on any axioms
+'Ports.Terms.safe' depends on axioms: [propext]
+'Ports.Terms.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ports.Terms.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ports.Terms.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ports.Terms.transitive_silence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ports.Terms.sharp' does not depend on any axioms
+Checking Process.lean
+'GroundProcess.pauli_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroundProcess.scaled_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroundProcess.first_lab_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroundProcess.advantage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroundProcess.clash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroundProcess.bell' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Response.lean
+'QuantumResponse.square_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumResponse.product_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumResponse.root_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumResponse.root_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumResponse.centered_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumResponse.precise_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumResponse.exact_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumResponse.two_settings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumResponse.three_settings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumResponse.mass_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumResponse.hidden_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumResponse.slope_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumResponse.active_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumResponse.independent_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumResponse.norm_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Slots.lean
+'QuantumSlots.flip_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumSlots.row_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumSlots.edge_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumSlots.square_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumSlots.edge_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumSlots.zero_propagates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumSlots.two_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumSlots.slot_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumSlots.outer_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumSlots.three_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuantumSlots.energy_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThermalSupport.lean
+'ThermalSupport.lift' does not depend on any axioms
+'ThermalSupport.enabled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSupport.changed' depends on axioms: [propext]
+'ThermalSupport.no_other' depends on axioms: [propext]
+'ThermalSupport.reachable_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSupport.reset_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSupport.constant_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Triangle.lean
+'Triangle.reflection' depends on axioms: [propext]
+'Triangle.cyclic' depends on axioms: [propext]
+'Triangle.exterior_zero' depends on axioms: [propext]
+'Triangle.exterior_one' depends on axioms: [propext]
+'Triangle.all_words' depends on axioms: [propext]
+'Triangle.memory_formula' depends on axioms: [propext]
+'Triangle.boundary' depends on axioms: [propext]
+'Triangle.herald' depends on axioms: [propext]
+'Triangle.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.single_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangle.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+Alignment.lean 7 theorems and 7 audits
+Ancillary.lean 13 theorems and 13 audits
+Branches.lean 7 theorems and 7 audits
+Commuting.lean 4 theorems and 4 audits
+Comparator.lean 12 theorems and 12 audits
+Gadgets.lean 10 theorems and 10 audits
+Gibbs.lean 7 theorems and 7 audits
+Histogram.lean 7 theorems and 7 audits
+Masks.lean 3 theorems and 3 audits
+Orientation.lean 11 theorems and 11 audits
+Phases.lean 14 theorems and 14 audits
+Ports.lean 15 theorems and 15 audits
+Process.lean 6 theorems and 6 audits
+Response.lean 15 theorems and 15 audits
+Slots.lean 11 theorems and 11 audits
+ThermalSupport.lean 7 theorems and 7 audits
+Triangle.lean 11 theorems and 11 audits
+160 theorem declarations
+Running alignment_checks.py
+Alignment: 2 labs, 2 orientations and 2 stable orders
+Alignment: 3 labs, 8 orientations and 6 stable orders
+Alignment: 4 labs, 64 orientations and 24 stable orders
+Alignment: 5 labs, 1024 orientations and 120 stable orders
+Alignment: 6 labs, 32768 orientations and 720 stable orders
+Legal block n=2 N=1 gamma=1 dim=8 lower=0.14285714 gap=0.17712434 upper=0.5
+Legal block n=2 N=2 gamma=1 dim=32 lower=0.04 gap=0.052753578 upper=0.125
+Legal block n=2 N=2 gamma=2 dim=32 lower=0.059701493 gap=0.066311065 upper=0.25
+Legal block n=2 N=3 gamma=1 dim=128 lower=0.010309278 gap=0.015674662 upper=0.03125
+Legal block n=2 N=3 gamma=3 dim=128 lower=0.020725389 gap=0.023466372 upper=0.09375
+Legal block n=2 N=5 gamma=1 dim=2048 lower=0.00065061809 gap=0.001231563 upper=0.001953125
+Legal block n=2 N=5 gamma=5 dim=2048 lower=0.0022184016 gap=0.0024844411 upper=0.009765625
+Legal block n=2 N=6 gamma=1 dim=8192 lower=0.00016273393 gap=0.00032998532 upper=0.00048828125
+Legal block n=2 N=6 gamma=6 dim=8192 lower=0.0006781845 gap=0.0007553529 upper=0.0029296875
+Legal block n=3 N=1 gamma=1 dim=384 lower=0.076923077 gap=0.10111064 upper=0.33333333
+Legal block n=3 N=2 gamma=1 dim=24576 lower=0.020408163 gap=0.027171678 upper=0.083333333
+Legal block n=3 N=2 gamma=2 dim=24576 lower=0.030769231 gap=0.03493795 upper=0.16666667
+Running ancillary_checks.py
+loop 64 programs, 512 states, 3 full spectra and visible laws verified
+chain 32 programs, 128 states, 3 full spectra and visible laws verified
+Running branches_checks.py
+Labs 2 first possible signed conflict 4 contributing strings 6 covariance bound saturated 1/16
+Labs 3 first possible signed conflict 6 contributing strings 90 covariance bound saturated 2/81
+Labs 4 first possible signed conflict 8 contributing strings 2520 covariance bound saturated 3/256
+Labs 5 first possible signed conflict 10 contributing strings 113400 covariance bound saturated 4/625
+Labs 6 first possible signed conflict 12 contributing strings 7484400 covariance bound saturated 5/1296
+Running comparator_checks.py
+24 complex linear maps tested including all eigenvalues and gap inequality.
+Triangle, 27 unmarked pair partitions, exactly one viable. All 64 policies pass.
+10 complex triangle cases verified in the invariant 512-state sector.
+Boundary error 0.5 gap 0.036303415 lower 0.00625
+Boundary error 0.25 gap 0.0216164505 lower 0.0046875
+Boundary error 0.1 gap 0.0092175273 lower 0.00225
+Boundary error 0.05 gap 0.0046917163 lower 0.0011875
+Boundary error 0.01 gap 0.0009509846 lower 0.0002475
+Boundary error 0.001 gap 9.53762e-05 lower 2.4975e-05
+Boundary error 0.0001 gap 9.5404e-06 lower 2.4998e-06
+Boundary error 0 gap 0.0 lower 0.0
+Full witness incl unselected outcomes 2.2807764064044154
+Program error 0 win fraction 1.0
+Program error 0.05 win fraction 0.89125
+Program error 0.23 win fraction 0.56185
+Program error 0.5 win fraction 0.25
+Running gadgets_checks.py
+Cubes: 9 full graph spectra, largest trace error at s=64,256,1024 [0.00470564 0.00119597 0.00030024]
+Paths: two coherent feedback programs, largest first-stage trace error 0.00022764
+Running gibbs_checks.py
+Gibbs: 120 response scores, 60 four-setting tests, 52 within the F3 small-error regime.
+Gibbs: 101 conditional leaf models match both readout bases.
+Running histogram_checks.py
+Count comparison: 8 full coherent spectra, 8 cyclic count kernels, 20 chain trials passed.
+Running locality_checks.py
+Local nullities (1,2,3 labs) [np.int64(5), np.int64(1), np.int64(1)]
+Local nullities (1,2,3 labs) [np.int64(4), np.int64(1), np.int64(1)]
+Local nullities (1,2,3 labs) [np.int64(1), np.int64(1), np.int64(1)]
+All 15 nonempty two-bit supports agree with sampled local kernels.
+Running orientation_checks.py
+Bell digits [1, 0, 0, 0] tested 3402 zero coefficients, total order fraction 0.421875
+Bell digits [9, 1, 1, 1] tested 3402 zero coefficients, total order fraction 0.22216796875
+Bell link dimension 2 supported mixed-output kernel dimension 8
+Bell link dimension 3 supported mixed-output kernel dimension 18
+Running phases_checks.py
+Active loop 64 tables, diameter 9 five complete spectra, visible laws and both gap bounds checked.
+Active chain 32 tables, diameter 6 five complete spectra, visible laws and both gap bounds checked.
+Running ports_checks.py
+Ports: checked 120 joint channel normalizations and environmental frames.
+Ports: n-copy term tests through n=5, four explicit two-copy contractions.
+Running process_checks.py
+Two-party game: all eight settings, win probability 0.8535533905932737
+Copy normalization with joint channels [1.4999999999999998, 0.5000000000000001]
+80 random complex instrument pairs verified against the response formula.
+Running response_checks.py
+C1-C2: 64 sharp two-spin pairs checked
+C6-C7: complete graph, full spectra and readout laws 24
+C7: rare root weight 0.2500000 cycle gap 0.38196601 complete gap 0.54257289
+C7: rare root weight 0.0400000 cycle gap 0.06379658 complete gap 0.52080134
+C7: rare root weight 0.0025000 cycle gap 0.00467201 complete gap 0.60989842
+C7: rare root weight 0.0001000 cycle gap 0.00019721 complete gap 0.58385177
+C7: rare root weight 0.0000100 cycle gap 0.00001991 complete gap 0.57940612

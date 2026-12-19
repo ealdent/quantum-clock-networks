@@ -1,0 +1,34 @@
+\head{12}{Where an arrow enters}
+\sub{Can one observe a direction without modifying anything?}
+The root, flags and carrier records are joint Born observations on a stationary state. They can distinguish alternative internal histories. Their probability current across every allowed transition is zero. Indeed the transported neighboring amplitudes are positive real multiples of each other, so the imaginary part of their overlap vanishes. There is no motion of probability through the graph in external time.
+
+For a one-dimensional ground space, any observable restricted to that space is scalar. If arbitrary readouts are required to commute with the constraint and act inside that single space, the present calculation does not provide autonomous laboratory operations there. Relational correlations, changes of preparation and interventions during an already existing history are different physical questions.
+
+\sub{A test against concealed schedules}
+The old two-clock construction specified the three gates in order. This model permits the same event programs on every permutation in Section 9. It derives the route distribution and the criterion for common order. It assumes an undirected geometry, a register decomposition, a distinction between the markers, a low-entropy boundary, an update rule that records first visits, and access to alternative local programs. The last two assumptions make the histories interpretable as experiments.
+
+\textbf{Symmetry test.} Any rule extracting a relation without external labels should commute with relabelling the data. A symmetry exchanging two events then prohibits a strict inferred preference between them. In a fully symmetric complete graph the stabilizer of $r$ exchanges any other two vertices. Even a perfect ground state cannot single out one of their permutations by such a rule. A recorded branch can do so, because the branch breaks the symmetry.
+
+\textbf{Removing the input.} Without the pins in Section 2 every common input extends to a zero-energy history. In particular the carrier can start maximally mixed. For reversible carrier-only programs the state on the carrier at any single route is then maximally mixed, regardless of the gate choices. Sections 9b--9d use a different resource, a global parity bias with no pure data qubit. At zero bias all data unitaries leave the maximally mixed data unchanged on every route.
+
+\take{\textbf{A stricter next target.} Require a symmetry exchanging both possible ends of a history, no distinguished blank at either end, and a microscopic mechanism producing a stable internal record of which end has lower entropy. Test which laboratories can influence later joint records in each branch. The symmetry test rules out a unique label-independent global preference. It leaves open an internally observed branch preference.}
+
+\sub{A limitation of the clock reading}
+The depth in Section 8 is a count of recorded events. It supplies no duration in seconds. It also does not prove that a causal order picked by internal agents is the only possible interpretation of the entire stationary wavefunction.
+
+\head{13}{Evidence, prior work and open checks}
+\sub{Precedents}
+\textbf{Relational histories.} \doi{10.1103/PhysRevD.27.2885}{Page and Wootters} describe conditional dynamics in a stationary state. \ar{gr-qc/0008046}{Halliwell} studied detectors and trajectories in a time-independent constraint. \ar{2007.00513}{Dias} relates events and records to an emergent order. \ar{2105.02304}{Baumann, Krumm, Gu\'erin and Brukner} study coherent orders in multi-clock histories. \ar{2308.10967}{Hausmann, Schmidhuber and Castro-Ruiz} and \ar{2603.08845}{Baumann and Lock} analyze temporal reference frames and measurement events. The markers here define a discrete constraint model. A full change of quantum clock frames has not been constructed.
+
+\textbf{Causality.} \ar{1811.05485}{Cotler, Han, Qi and Yang} study inference of influence from many-body states. \ar{2603.12283}{Ferradini, Mazzola and Vilasini} connect direction-agnostic tensor networks to signalling. These are direct precedents for the broad question. The proposed contribution here is the specific stationary construction and its classifications and bounds.
+
+\textbf{Hamiltonians.} Graph propagation with unitary labels and control of history weights have a substantial literature, including \ar{1605.01718}{Bausch, Cubitt and Ozols} and \ar{1609.08571}{Bausch and Crosson}. Gate-order interference has been demonstrated experimentally by \ar{1412.4006}{Procopio et al.} No priority claim is made for these ideas or for the new deductions.
+
+\sub{What was checked}
+\textbf{Hamiltonians.} The Python program \texttt{hamiltonian\_checks.py} constructs the full matrix on flags, both markers and a qubit, with noncommuting rational gates. Integer null vectors and rank certificates modulo 65537 prove exact nullity one in five examples through dimension 2048. On $K_4$, removing the carrier pin gives nullity two. Allowing paired hopping only when incident flags are clear gives nullity five. The four extra solutions carry stray triangles. These finite tests omit the instrument memories.
+
+\textbf{Graphs.} \texttt{graph\_checks.py} tests every labelled connected simple graph on at most six vertices with a fixed root, covering 27,476 graphs and 847,611 routes. It checks the classifications, ranks and support implications. Enumeration of all 46,230 candidate orders for rings of size three through eight recovers both uniform minima. \texttt{parity\_checks.py} also tests the two distributed detectors using direct gate actions.
+
+\textbf{Formal work.} Lean verifies the abstract propagation equations after reduction to paths, the order relations, deterministic cut witness, block and cycle certificates, uniform ring counts, local parity transport and word recognition. It does not prove the Hilbert-space reduction, graph decomposition theorem, quantum optimization or gap estimates. See the source bundle for theorem names and axiom reports.
+
+\capn{All illustrations and numerical tests are theoretical. Verification so far consists of derivations, computational checks and AI review. Independent research review and an exhaustive priority search remain outstanding.}

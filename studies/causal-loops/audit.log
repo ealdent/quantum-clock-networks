@@ -1,0 +1,148 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Cover.lean 15 theorems
+'_private.Cover.0.ClockCover.allPorts' depends on axioms: [propext]
+'_private.Cover.0.ClockCover.maximumRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockCover.ordered_excludes_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockCover.sink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Cover.0.ClockCover.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockCover.ordered_of_no_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockCover.block_iff_no_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Cover.0.ClockCover.selectOutputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockCover.extract_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockCover.short_block_iff_no_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockCover.exact_block_iff_no_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockCover.paired_length' depends on axioms: [propext, Quot.sound]
+'ClockCover.paired_mem' depends on axioms: [propext, Quot.sound]
+'ClockCover.paired_neutral' depends on axioms: [propext, Quot.sound]
+'ClockCover.neutral_block_iff_no_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+GapRing.lean 22 theorems
+'GapRing.allOccupied' depends on axioms: [propext, Quot.sound]
+'GapRing.constantFlux' depends on axioms: [propext, Quot.sound]
+'GapRing.totalBound' depends on axioms: [propext, Quot.sound]
+'GapRing.totalFormula' depends on axioms: [propext, Quot.sound]
+'GapRing.unrestrictedBound' depends on axioms: [propext, Quot.sound]
+'GapRing.zeroFluxBound' depends on axioms: [propext, Quot.sound]
+'GapRing.nonzeroFluxBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapRing.thresholdBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapRing.doubledAttains' depends on axioms: [propext, Quot.sound]
+'GapRing.windingAttains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapRing.exactMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapRing.threeIsSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapRing.periodPositive' depends on axioms: [propext, Quot.sound]
+'GapRing.dividesPeriod' depends on axioms: [propext, Quot.sound]
+'GapRing.periodDivides' depends on axioms: [propext, Quot.sound]
+'GapRing.totalMono' depends on axioms: [propext, Quot.sound]
+'GapRing.windingBound' depends on axioms: [propext, Quot.sound]
+'GapRing.windingCostAttained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapRing.exactAtCopies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GapRing.resonantFlow' depends on axioms: [propext, Quot.sound]
+'GapRing.resonantBound' depends on axioms: [propext, Quot.sound]
+'GapRing.resonantMinimum' depends on axioms: [propext, Quot.sound]
+Loop.lean 8 theorems
+'BitLoop.allGates' does not depend on any axioms
+'BitLoop.allInputs' depends on axioms: [propext]
+'BitLoop.distinct' does not depend on any axioms
+'BitLoop.membership' depends on axioms: [propext]
+'BitLoop.single' does not depend on any axioms
+'BitLoop.routed' depends on axioms: [propext]
+'BitLoop.contradiction' depends on axioms: [propext]
+'BitLoop.bootstrap' depends on axioms: [propext]
+Majority.lean 12 theorems
+'ClockMajority.active_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockMajority.plateau_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockMajority.ramp_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockMajority.unique_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockMajority.completion_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockMajority.frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockMajority.outside_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockMajority.unsaturated_implies_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockMajority.good_loss' depends on axioms: [propext, Quot.sound]
+'ClockMajority.tail_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockMajority.tail_count' depends on axioms: [propext, Quot.sound]
+'ClockMajority.average_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Memory.lean 10 theorems
+'Bootstrap.Memory.positiveDenominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bootstrap.Memory.shiftedNonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bootstrap.Memory.withMissingEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Memory.0.Bootstrap.Memory.optimize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bootstrap.Memory.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bootstrap.Memory.weightedShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bootstrap.Memory.memoryCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bootstrap.Memory.expandDispersion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bootstrap.Memory.weightedDispersion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bootstrap.Memory.varianceCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Phase.lean 6 theorems
+'CoarseClock.sumBound' depends on axioms: [propext, Quot.sound]
+'CoarseClock.shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoarseClock.distinctLabel' depends on axioms: [propext, Quot.sound]
+'CoarseClock.shiftSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoarseClock.phaseSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoarseClock.sameBin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Projection.lean 12 theorems
+'ClockProjection.jumpCount' depends on axioms: [propext]
+'ClockProjection.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockProjection.lengthNonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockProjection.nodeDistance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockProjection.squareMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockProjection.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockProjection.castNonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockProjection.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockProjection.pathBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockProjection.residualBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockProjection.weightedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockProjection.interpolationLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Record.lean 7 theorems
+'ClockRecord.bypass_entry_zero' does not depend on any axioms
+'ClockRecord.orthogonal' does not depend on any axioms
+'_private.Record.0.ClockRecord.local_sum_zero' depends on axioms: [propext, Quot.sound]
+'ClockRecord.project_clock' depends on axioms: [propext, Quot.sound]
+'ClockRecord.compressed_balance' depends on axioms: [propext, Quot.sound]
+'ClockRecord.no_tick' depends on axioms: [propext, Quot.sound]
+'ClockRecord.equal_diagonal_tests' depends on axioms: [propext, Quot.sound]
+Scores.lean 5 theorems
+'ScoreBound.plusSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScoreBound.transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScoreBound.sumBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScoreBound.scaleSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScoreBound.rotatedBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Swap.lean 6 theorems
+'SwapCheck.local_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapCheck.factor_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapCheck.product_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapCheck.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapCheck.sum_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwapCheck.excess_iff_no_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean audit passed for 103 theorem declarations (including helpers).
+check_loops.py
+All 64 binary local settings and two repeated direction mixtures passed
+Exact scalar memory saturation passed for 2 to 12 laboratories
+Integer thresholds passed for 3900 labelled gap profiles
+Exact-direction eigenstate and 51 conditional angle marginals passed
+check_majority.py
+Exact perfect-record spectra passed for d=2,3,4
+Random local operator checks passed: 49
+Ising m=6, k=2, g=0.060181509, J=17.20, error=0.05794268, tail=0.26772756, correlation=0.98381805
+Two qubit witnesses, success probability each=0.853553391
+Binary clock partitions checked: 1004
+check_readers.py
+Direct stationary coarse clock tests
+  d=6, b=2, m=3, L=3, all correct=0.6074259, failure upper=1.860767
+  d=8, b=4, m=3, L=4, all correct=0.4187070, failure upper=2.942657
+  d=10, b=2, m=2, L=12, all correct=0.9021731, failure upper=0.725703
+  d=20, b=2, m=2, L=25, all correct=0.9499714, failure upper=0.370217
+Product phase average versus sharp energy sectors
+  d=2, b=2, m=2, N=5, twirled=0.6567002, best sector=0.6806976
+  d=4, b=2, m=3, N=3, twirled=0.5451010, best sector=0.5682788
+  d=6, b=3, m=2, N=5, twirled=0.5761352, best sector=0.5982256
+Qubit integral 0.8183098862
+1000 projection steps passed for random complex bases and real energy gaps
+150 maximal determinant interpolation tests passed
+check_swap.py
+18 complex density tests; maximum error 4.16e-16
+Choi positivity, trace preservation and collective covariance passed
+open two-port ring, 2 copies: excess 0.000000000
+open two-port ring, 4 copies: excess 0.000000000
+closed two-port ring, 2 copies: excess 0.000000000
+closed two-port ring, 4 copies: excess 0.000012500
+gaps (3, 1): neutral covered words for 1..4 copies = [0, 0, 0, 32]
+gaps (3, 1, 1): neutral covered words for 1..6 copies = [0, 0, 0, 0, 0, 720]

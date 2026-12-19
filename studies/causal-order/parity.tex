@@ -1,0 +1,67 @@
+\head{09b}{Removing every pure data input}
+\sub{Can the information about order be entirely distributed?}
+The preceding detector used a clean carrier and blank instrument memories. Here is a stricter model. No data input is pure, no data pin appears in the Hamiltonian and every proper subset of the input data qubits is maximally mixed. A single global parity bias is enough to read out the weight of any selected visiting order. The marker and flag structure is retained.
+
+\sub{A uniform interaction, including at the root}
+Use vertex events with a memory at every vertex. Count the root itself as the first visited vertex. Remove all input pins. For paired motion between $u$ and $v$, use the symmetric term
+\[
+ \|V_u^\dagger\psi_{u,u,F}-V_v^\dagger\psi_{v,v,F}\|^2 .
+\]
+Each $V_u$ acts on the carrier and the local memory. On single motion into $v$ use $V_v$ as before. The proof of Section 3 applies to $V_u^\dagger\psi_{u,u,F}$ at coincidence. Thus the entire data space is mapped isometrically into the kernel, with no selected data vector. For paths listed by their visited vertices define
+\[
+ J\chi=M^{-1/2}\sum_{p=(v_1,\ldots,v_\ell)}\ket p
+       \otimes V_{v_\ell}\cdots V_{v_1}\chi .
+\]
+The former empty route now contains the single root visit. There is no change to path probabilities. The same local programmable rule can realize all tests below by putting independent uniformly mixed classical program labels at each vertex. Each gate is block diagonal in that label. Reading the labels and conditioning gives the corresponding fixed-setting calculation.
+
+\sub{One correlation, invisible on every proper input subset}
+Each data register holds $b$ bits, $2^b-1\ge N$. With $h=(N+1)b$, prescribe the common input density and stationary state
+\[
+ \rho_s=2^{-h}(I+s Z^{\otimes h}),\qquad \Gamma_s=J\rho_sJ^\dagger,\qquad 0\le s\le1 .
+\]
+The partial trace of any one data qubit kills the entire second term. The eigenvalues are $(1\pm s)2^{-h}$, each with multiplicity $2^{h-1}$. Its entropy deficit in bits relative to the maximum on the data space is
+\[
+ h-S(\rho_s)=1-h_2((1+s)/2),
+\]
+where $h_2$ is binary entropy. At $s=1$ the input is the uniform even-parity ensemble. The deficit is exactly one bit irrespective of graph size. This bias is specified by the stationary state in a degenerate kernel. The Hamiltonian permits $s=0$ as well.
+
+\head{09c}{A detector for any proposed permutation}
+Let $\pi$ be a proposed visit order of all $N$ vertices. A detector at $f=\pi_N$ returns a sign, taken as zero for an absent visit. The other memories are ignored. No test selects or rejects routes.
+\take{\textbf{Order readout.} With suitable reversible local settings,
+\[
+ \E_{\Gamma_s}[\text{detector sign}]=s\,\Pr(p=\pi).
+\]
+The same identity holds conditional on an independently read root. One can test every permutation with the same setting menu. The menu cannot change the path probabilities.}
+
+\sub{Proof}
+Write $Z_a|x\rangle=(-1)^{a\cdot x}|x\rangle$ for a nonzero binary vector $a$ of length $b$, using arithmetic modulo two. Let $z$ be the all-ones label. Assign distinct nonzero labels $a_i$ to the vertices, with $a_{\pi_1}=z$. Any $Z_a$ can be changed to any other $Z_c$ by an invertible binary basis change. This follows by extending each nonzero linear functional to a basis of the dual space.
+
+Suppose the incoming carrier factor in the parity term is $Z_c$. At vertex $i$ first change its untouched memory factor $Z_z$ to $Z_{a_i}$. Apply bitwise controlled addition from memory to carrier. This involution sends the two factors to
+\[
+ Z_c^{\rm carrier}\otimes Z_{a_i+c}^{\rm memory}.
+\]
+A mismatch leaves a traceless memory and kills the signal when that memory is ignored forever. On a match the memory becomes identity. At a nonterminal vertex change the carrier label to the prescribed successor's label. At $f$ swap carrier and memory after addition, then measure $Z_{a_f}$ on the memory. A mismatch there leaves a traceless carrier when it is discarded.
+
+If the detector is visited before all the other vertices, a still untouched input factor is traceless. Later gates cannot affect its private output. A missing visit also cannot contribute. On a full route ending at $f$, matching every input label forces the first name and each successor, hence the exact word $\pi$. On that word the detector retains precisely $s Z_{a_f}$ relative to the mixed background, giving mean $s$. The identity term always gives zero. This proves the formula.
+
+\sub{How to interpret the query}
+The proposed sequence is encoded in the analysis settings. It tests the weight of that word in the stationary distribution. It cannot create a missing word. The next test needs no proposed full sequence.
+
+\head{09d}{A local test for neighbors in a history}
+\sub{Two probes and a final detector}
+One qubit per register now suffices. Use the same parity input. At every ordinary visit let $A$ be the controlled addition from memory to carrier. At the final detector $f$ apply $A$, swap and measure $Z$ on its memory. Choose distinct $i,j\ne f$. Use $HA$ at $i$ and $AH$ at $j$, where $H$ here is a Hadamard on the carrier and operators act right to left. Every other nondetector visit uses $A$.
+
+\take{The mean sign equals $s$ times the probability of a complete route ending at $f$ in which $i$ is immediately followed by $j$. No complete candidate schedule is entered.}
+
+The ordinary visit sends $Z_C Z_i$ to $Z_C$ and sends $X_C Z_i$ to $X_C Z_i$. Thus $i$ changes the surviving carrier factor to $X_C$. Only $j$ can convert it back to $Z_C$ before the next addition. An intervening ordinary visit leaves its memory traceless, and if $j$ occurs first it too leaves its memory traceless. The same argument as in Section 9c removes incomplete or early-detector routes. For $N\ge3$, testing ordered pairs recovers the word if there is just one full route ending at $f$ and $s>0$. The positive pairs form the chain before $f$. With a distribution of orders it gives weighted adjacency statistics, which in general do not determine that distribution.
+
+\sub{Sharp entropy cost}
+Consider any unitary protocol on the given data space on one specified route, followed by a balanced binary projective measurement with mean $t$. A maximally mixed input gives a fair coin. Relative entropy cannot increase under measurement, so in bits
+\[
+ \log_2\dim\mathcal H_{\rm data}-S(\rho)
+ \ \ge\ 1-h_2((1+t)/2).
+\]
+On a matching route either construction attains equality with $t=s$. A certain sign requires exactly one bit of input entropy deficit under these rules. The bound counts all data used by the unitary, assumes no additional pure ancilla, and excludes the route labels and choice of setting. It is not a thermodynamic cost for the whole apparatus.
+
+\sub{What happened to causation?}
+Conditional on a full route, every strict prefix has maximally mixed input data even jointly. Reversible probes there cannot change those local statistics. Nevertheless final responses can reveal the internal order. These are higher-order tests of composition. The preparation is diagonal and the full permutation test even uses classical reversible gates. This mechanism alone cannot establish a specifically quantum origin of time. On a complete graph a particular word has tiny probability, so exact mathematical recovery may be statistically expensive.

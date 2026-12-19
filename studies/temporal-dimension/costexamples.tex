@@ -1,0 +1,24 @@
+\head{C5}{One common setting, two exact costs}
+One qubit can span either a circle of pure states or the entire sphere. The same laboratory with the same output dimension therefore gives two different prices for imitating responses by selecting successful trials.
+
+\sub{Equator}
+Write $\psi(\theta)=(\ket0+e^{\ii\theta}\ket1)/\sqrt2$. In the symmetric excitation basis $\ket j$ the $n$-copy vector has amplitudes $a_j e^{\ii j\theta}$ with $a_j=\sqrt{2^{-n}\binom nj}$. Compress any dominating operator of C1 to the symmetric space and average it over phase. This preserves all the domination inequalities and cannot raise the trace. The result is diagonal with positive entries $t_j$.
+
+Domination of the rank-one projector is equivalent to $\sum_j a_j^2/t_j\le1$, by conjugating with the inverse square root of the diagonal operator. Cauchy--Schwarz now gives $\sum_j t_j\ge(\sum_j a_j)^2$. Taking $t_j=a_j\sum_k a_k$ attains this bound. Hence
+\[
+              p_n=\left(\sum_{j=0}^n\sqrt{2^{-n}\binom nj}\right)^{-2}.
+\]
+
+\sub{Full sphere}
+The projector onto the symmetric space dominates every target, giving $K_n\le n+1$. Conversely a dominating operator has expectation at least one in every vector power. Average over the phase and over $u\in[0,1]$ in $\sqrt{1-u}\ket0+e^{\ii\theta}\sqrt u\ket1$. The average projector has zero off-diagonal entries and diagonal entries $\binom nj\int_0^1u^j(1-u)^{n-j}du=1/(n+1)$. Thus its trace pairing with any feasible operator forces trace at least $n+1$ and $p_n=1/(n+1)$.
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}\toprule
+Copies of the same request & Equator success & Sphere success\\\midrule
+4 & 22.411\% & 20.000\%\\
+16 & 10.162\% & 5.882\%\\
+64 & 5.007\% & 1.538\%\\
+256 & 2.496\% & 0.389\%\\\bottomrule
+\end{tabular}
+\end{center}
+\capn{Exact formulas evaluated numerically. These are optimal guaranteed acceptance rates for postselected remote state preparation with a freshly optimized shared source at each block size. They do not apply to a static model permitted to change its entire source when the setting changes.}

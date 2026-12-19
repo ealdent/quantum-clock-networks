@@ -1,0 +1,5 @@
+Zero-partial-trace witnesses and defect transition matrices checked at d=2..6
+Open chains have uniform local residues and minimal variance, closed rings fail at n=3..5, d=2..4
+Dense ring distance, overlap, witness and polarization bounds passed in 9 cases
+All open-chain rank orders checked for 2..7 stations, 2^(n-1) unmarked and 1 marked
+Backward and forward monomial support tests passed for 4095 labelled digraphs at fixed rank

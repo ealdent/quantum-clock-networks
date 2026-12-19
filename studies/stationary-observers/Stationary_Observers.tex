@@ -1,0 +1,468 @@
+\input{shared}
+\newcommand{\M}{\mathcal M}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\suppp}{\operatorname{supp}}
+\newcommand{\qedmark}{\hfill{\color{sea}$\square$}}
+\pdfbookmark[0]{Answer in brief}{start}
+{\sffamily\small\bfseries\color{earth} RESEARCH NOTE\qquad 18 DECEMBER 2026\qquad PRIVATE DRAFT}\par
+\vspace{7pt}
+\heading{What can a stationary\\observer change?}
+{\large Recovering memory, independent choices and order from unlabelled records}\par
+\sub{A conditional yes, and a limit}
+A stationary quantum universe can contain devices whose local settings are independently variable and whose responses fit together across arbitrarily many uses. In a finite class we can discover which part of each device's record plays the role of memory and which part admits a choice. The test starts with no clock, no sequence of laboratories and no labelled input or output.
+
+\fig{reading}
+
+\capn{The three laboratories share undirected equalities between bits. On the top row, letters only identify equal values. The bottom row is inferred if each laboratory must contribute one independent bit and the three bits exhaust the record. No order is supplied to the search.}
+
+\sub{Why this reaches only part of the goal}
+Changing a local policy in a constraint and acting on one share of an already completed state are physically different. The first can change the compatible remote records. The second, if deterministic and strictly local, leaves every disjoint marginal unchanged. Even a complete record of the inferred order can leave some counterfactuals ambiguous.
+
+\take{An order-free test of local policy replacement can force a common order. Stable records alone leave the odds open. For a class of branching networks, Sections 19b--19e give the exact interaction size needed to select a unique ground state and show how a local term can bias one independent choice. Sections 19f--19h prove an obstruction when each observer instead needs arbitrary feedback from memory.}
+
+\capn{Private working draft prepared with substantial AI assistance. Includes written proofs, targeted literature comparisons and a companion archive of Lean and numerical checks. No claim of scientific priority or independent review.}
+
+\head{01}{The question that can actually be tested}
+Take a finite Hamiltonian $H$, a stationary density matrix $\rho$ with $[H,\rho]=0$, and candidate accessible regions. A zero-energy constraint on pure states is a special case. These data do not yet label any observable as an intervention. We distinguish three demands.
+
+\sub{Alternatives inside a single universe}
+A laboratory can read a local memory and has several physically supported options at the same memory. A policy specifies which option to use for each memory. Independent laboratories may each use their own policy. We test whether these local rules pick a consistent joint record and whether the law gives their private settings the predicted frequencies. The choice may be a random seed. No claim about human volition is needed.
+
+\sub{A change of a local rule}
+A physically specified positive term or field selects a local alternative, without retuning other couplings. The resulting global solution must agree with the proposed internal branch. Sections 9--11 show how to test this with actual Hamiltonians, including a single law that contains the alternative policies. A label that produces no change in any other record is an available but ineffective control.
+
+\sub{An operation on the completed state}
+A trace-preserving operation $\Lambda_A$ confined to $A$ satisfies
+\[
+        \tr_A[(\Lambda_A\otimes{\rm id}_B)(\rho_{AB})]=\rho_B
+\]
+because its adjoint preserves identity. This holds for all correlations, constraints and local auxiliary systems. A postselected branch is a different object. Appendix A gives a necessary and sufficient support test on an entire quantum code, including successful filters. A global transformation that changes a remote record necessarily extends beyond the laboratory.
+
+\sub{What has changed since the earlier notes}
+\emph{Internal Interventions} started with candidate preparation terms or special excitation spectra. \emph{Temporal Dimension} derived an order from consistency of supplied interventions. Here the central inverse problem starts earlier. Given only local record alphabets and their joint support, which options and memories, if any, could pass a simultaneous replacement test? Can we identify all the orders that fit? Which predictions survive the choice of labels?
+
+\capn{For the main argument read Sections 2--8b. Sections 9--12 address physical implementation and statistical selection. Sections 19b--19h give a sharp cost, a unique ground-state construction and its limit for feedback. Appendices A--D cover locality, record stability, energy and the problem of labelling identical observers.}
+
+\head{02}{Recover a record without choosing its basis}
+\sub{What must be supplied}
+Suppose a candidate laboratory has at least three disjoint fragments. The fragments and their observable algebras are physical input. The recorded basis need not be. Write $v=\sqrt\rho$ as a vector of columns, with local observables acting on the left. Solve the real linear equations for Hermitian operators
+\[
+                      A_1v=A_2v=A_3v ,
+\]
+each supported on its own fragment. Discard directions that annihilate the local reduced support. This is a test for exactly the same readable observable on all three shares.
+
+\sub{Why these readings are classical}
+Each $A_i$ preserves the support of its own reduced state. Indeed the action on another fragment cannot introduce components outside that support, and Hermiticity gives a reducing subspace. For any two solutions $A,B$, commutativity of operators on disjoint shares gives
+\[
+ A_1 B_1 v=A_1B_3v=B_3 A_2v=A_2 B_3v
+              =A_2B_1v=B_1 A_1v .
+\]
+A local operator killing $v$ vanishes on the corresponding reduced support, by the squared norm identity $\|Ov\|_2^2=\tr(O^\dagger O\rho)$. Thus the recovered operators commute there. The products also copy, by moving the two factors between fragments and using this commutation. The real solutions on support generate a finite commutative observable algebra. Its minimal nonzero projections give the finest common classical alphabet, unique up to renaming. With only two fragments a maximally entangled pair permits every observable and its transpose, including incompatible choices.
+
+\sub{The data for the inverse problem}
+Take disjoint record families at the different laboratories, or more generally commuting record projections. Let $R_i$ denote the recovered symbol and let $\Omega$ be the set of complete record tuples of nonzero probability. A tuple can stand for many quantum states. We do not order the tuples. One can also start directly with physically distinguished classical record registers.
+
+\take{This finds classical information only relative to the chosen fragments. It cannot infer a privileged subsystem decomposition from a bare vector. Perfect agreement gives sharp statements. Approximate agreement by itself need not determine a unique alphabet.}
+
+\capn{Compare \ar{1608.05377}{Riedel on redundant records}. The companion code recovers 240 local axes up to sign in 80 independently rotated three-fragment pure states by solving the linear equations.}
+
+\head{03}{An order-free definition of usable choices}
+\sub{The finite, fully recorded case}
+There are $n\ge1$ laboratories. Use only symbols appearing in $\Omega$. Test candidate local menu sizes $q_i\ge2$ with
+\[
+                           |\Omega|=Q=\prod_i q_i .
+\]
+This is a strong completeness assumption. Given a policy at every site there will be no further unresolved randomness in the \emph{record tuple}. Unrecorded microscopic states are unrestricted. One can enumerate all factorizations of $|\Omega|$ satisfying the local divisibilities. If $|\Omega|=2^n$ and every site contributes at least two options, the sizes must all be two. Section 14 treats unresolved record noise with supplied candidate bits.
+
+\sub{The unknowns}
+Try partitioning the local symbols at site $i$ into blocks of size $q_i$. Within a block the memory is the same. The members are its options. Neither the partition nor a correspondence between options in different blocks is supplied. A deterministic policy picks one member of each block. The requirement is that every tuple of local policies admit exactly one complete record in $\Omega$.
+
+\sub{What it means to combine experiments}
+Test $k$ independently available instances, with support $\Omega^k$. At each site a local policy may jointly select one member of each of the $k$ displayed blocks as a function of that site's tuple of blocks. This is one simultaneous local relation. We require exactly one consistent stack for every tuple of such policies. No laboratory is given any other laboratory's record in this test. In particular there is no rule saying which laboratory goes first.
+
+For each policy, a port label can be assigned within each block so that that policy corresponds to label zero. Conversely fixed labels and such permutations define policies. When all stacks are uniform, unique consistency is equivalent to independent uniform labels for \emph{every} such recoding. For general states this is first a test of possibility. We check weights separately.
+
+\take{The test specifies how alternatives could be used, including joint access to local memories across replicas. It does not assume they pass, or that the physical universe supplies those replicas. Section 7 computes the answer from a single support. Section 10 gives an example with the policy devices in the stationary law.}
+
+\head{04}{A finite criterion for every repetition}
+For fixed local blocks write $m_i(r)$ for the block containing $r_i$. Call two different records \emph{exclusive at $i$} when their $m_i$ agree there but their $r_i$ differ. No local deterministic policy can then allow both. Conversely, if no site has this property, prescribe the indicated action on each encountered memory and extend arbitrarily elsewhere. Both records survive. This is the pairwise-exclusion test of \ar{2609.39735}{Dourdent et al.} for a fixed interface.
+
+If there is at most one survivor for every policy there is exactly one. Under independent uniformly random selections in each block, any particular record survives with probability $1/Q$. The mean number is $|\Omega|/Q=1$. The identical argument applies to $k$ instances using $Q^k$.
+
+\sub{The obstruction}
+A nonempty set $K$ of laboratories is obstructed when for every $j\in K$ some pair of records agrees everywhere outside $K$ but differs in $m_j$. The pairs may be different for different $j$.
+
+\textbf{Theorem 1.} The following are equivalent.
+
+\begin{enumerate}\setlength\itemsep{1pt}
+\item All finite repetitions pass the local policy test.
+\item There is no obstructed set.
+\item There exists a listing of the laboratories in which each memory is determined by the records strictly before it.
+\end{enumerate}
+
+\textbf{Proof.} Given a failed repetition, two distinct stacks survive a common policy. Let $K$ be all sites with some record difference across the stacks. Every site in $K$ has a memory difference on at least one trial, since otherwise its policy would require identical records. The contributing pairs agree outside $K$. Conversely, choose one witnessing pair for each member of an obstructed set. Stack the left records and the right records. Outside $K$ there is no difference. Inside, the memory tuples differ. A common joint policy therefore admits both stacks.
+
+In the absence of an obstruction, among the remaining sites some memory is determined by the already listed records. List that site next, starting with the empty prefix. Continue to exhaustion. Conversely the first member of any proposed obstruction in such a listing has its memory fixed by records outside the set, a contradiction. \qedmark
+
+\capn{No schedule occurs in items 1 or 2. Item 3 is a consequence. Different valid listings may disagree about the precedence of particular sites.}
+
+\head{05}{How many copies does the test need?}
+\sub{The sharp answer is at most $n-1$ for $n\ge2$}
+A proper obstructed set needs at most $n-1$ pairs. If the full set is obstructed, every memory varies. Some pair of records must differ in at least two memory coordinates. Otherwise relative to any fixed record each change would affect only one memory, and combining two different such changes would give a pair differing in two. Start with this pair, then choose at most one more per remaining memory. This proves the upper bound. For one laboratory test one copy. Any shorter failure can be padded by identical records on both sides.
+
+\sub{Why two copies need not suffice}
+For $n\ge3$ take $s=n-1$ binary sites arranged on a ring and a selector site with $s$ choices $c$. The selector has constant memory. At ring site $j$ the complete record is $(m_j,x_j)$, with $x_j$ a free bit, and
+\[
+                   m_j=\one\{c=j-1\}\,x_{j-1}
+                        \quad\text{(indices modulo $s$)}.
+\]
+Include each of the $s\,2^s$ records once. At any particular selector value only one link can transmit. A single experiment is consistent.
+
+In a colliding pair of stacks the selector values must match in every trial, because its memory tuple is constant. At most one ring memory can differ per trial. If any site differs in record, its memory must differ somewhere. Its predecessor must therefore differ in record as well. Going around the ring forces differences at every site. At least $s$ trials are required. For each value of $c$, compare all bits zero against just $x_c=1$. The resulting $s$ pairs cover all memories and collide. This proves sharpness.
+
+\sub{A check on every three-bit mechanism of this type}
+Give each of three sites a bit $x_i$ and let $m_i$ be any Boolean function of the other two bits. There are $16^3=4096$ systems. Exhaustive tests found 3,352 failures at one use, 256 first failures at two uses, and 488 systems passing all repetitions. An independent enumeration of single-copy local policies and a check of the dependency graphs agree.
+
+\take{A selector shared across copies can change the conclusion. The bound concerns independent copies and full local joint policies. Restricting the allowed policies or correlating the selectors changes the problem.}
+
+
+\head{06}{Recover the order and the local blocks}
+Theorem 1 tested a \emph{proposed} partition. Here we remove that prior knowledge. For support identification alone put equal weight on each element of $\Omega$. Use base-two Shannon entropy $\HH$. This auxiliary uniform distribution is a counting device. Actual physical weights are tested in Section 11.
+
+For a group $S$ define its excess information by
+\[
+             f(S)=\HH(R_S)-\sum_{i\in S}\log_2 q_i .
+\]
+Call $S$ tight if $f(S)=0$. Write $j\preceq i$ if every tight set containing $i$ also contains $j$. The relation is a preorder. Write $P_i=\{j:j\preceq i,\ j\ne i\}$.
+
+\take{\textbf{Theorem 2.} Reusable partitions exist exactly when all three tests pass.
+
+1. Every $f(S)\ge0$, with $f(V)=0$ on the whole set of sites.
+
+2. The tight sets separate distinct sites, meaning that for each pair some tight set contains just one. Equivalently, $\preceq$ is antisymmetric.
+
+3. Group the records by $R_{P_i}$. In each group the supported values of $R_i$ form a set of size $q_i$. For a given site any two of those sets are identical or disjoint.
+
+The sets in test 3 are the unique memory blocks on the observed symbols. The admissible listings are precisely the linear extensions of $\preceq$.}
+
+\sub{Proof of necessity}
+Label the options in each block by $1,\dots,q_i$. Call the resulting local label $X_i$. Each complete label tuple picks one record by the policy test. Thus the $X_i$ are independent and uniform under the counting law. Since $R_S$ determines $X_S$,
+\[
+                f(S)=\HH(R_S\mid X_S)\ge0 .
+\]
+A valid prefix is tight by recursive reconstruction, so the tight sets separate sites.
+
+For the next step, submodularity of Shannon entropy gives $f(S)+f(T)\ge f(S\cup T)+f(S\cap T)$. Nonnegativity makes tight sets closed under union and intersection. Intersecting all tight sets containing $i$ gives its principal lower set. Every downward-closed set is a union of those, hence tight. The converse is immediate. In particular $P_i$ and $P_i\cup\{i\}$ are tight.
+
+\capn{The correspondence between greedy orders and a partial order at an extreme point of a polymatroid is classical. See \doi{10.1287/moor.10.3.367}{Bixby, Cunningham and Topkis}. The extra issue here is whether each lab can decode its own memory.}
+
+\head{07}{Why the test is sufficient and constructive}
+\sub{Finish the proof}
+In a valid representation $m_i$ is a function of the earlier labels. By tightness of $P_i\cup\{i\}$ it is also a function of $X_{P_i}$ and $X_i$. Varying $X_i$ with all earlier labels held fixed shows that this last dependence can be removed. Tightness of $P_i$ lets us use $R_{P_i}$ in place of $X_{P_i}$. Each of the $q_i$ values of $X_i$ occurs at that memory, so the conditional support is its entire block. This proves test 3 and uniqueness on support.
+
+Conversely take the sets found in test 3. They partition the used local symbols. Label them arbitrarily within each block. In any linear extension, two records with identical labels must agree site by site. Indeed their predecessors agree, so the current block agrees, and its label picks just one symbol. Injection between two sets of size $Q$ is bijection. The memories are functions of earlier records, so every stack is reconstructible recursively under any local policies. Every valid prefix was tight, so no other listing can work. \qedmark
+
+\sub{A practical search that avoids entropies}
+Start with $S=\varnothing$. For each unlisted site group rows by the current prefix $R_S$. Accept any site whose conditional support sets have size $q_i$ and are equal or disjoint. Add it to $S$. If no site qualifies, reject. On completion the reconstruction argument proves validity.
+
+To see why greed cannot cause a false rejection, suppose some solution exists. The current prefix is tight by induction. A passing site satisfies $\HH(R_i|R_S)\le\log_2 q_i$ by support size. Test 1 gives the reverse inequality. Hence the enlarged prefix is tight. Every tight prefix can be extended by a minimal remaining site, and its rows contain a whole block because its label is independent of the prefix. This also shows why no separate test of row uniformity is needed under the counting law.
+
+After acceptance, forbid one site $j$ and repeat until stuck. All remaining sites except $j$ are precisely its strict successors, since all other sites can be listed without using $j$. Repeating for every site takes $O(n^3)$ grouping tests on an explicit table. The table itself can be exponentially large.
+
+\take{For unknown $q_i$, keep all viable menu sizes. When appending a site its common row size fixes $q_i$ on that path. Search over subsets and retain all complete paths. Do not infer a unique order if different size assignments disagree.}
+
+\head{08}{Which effects are actually identified?}
+\sub{Every immediate comparison transmits in some context}
+A cover $j\prec i$ means there is no strictly intermediate site. Let $S=P_i\setminus\{j\}$. This is downward closed. So are $S\cup\{j\}$ and $P_i\cup\{i\}$, but $S\cup\{i\}$ is not. Hence
+\[
+ I(R_i;R_j\mid R_S)
+       =\HH(R_i\mid R_S)-\log_2 q_i>0 .
+\]
+At some fixed $R_S$, two choices at $j$ therefore give different conditional laws at $i$. Each is uniform on a memory block. Distinct blocks are disjoint. Fix the background policies realizing that $R_S$ and change only $j$'s selection at its encountered memory. The memory at $i$ distinguishes the two choices perfectly. No direction of propagation was supplied.
+
+Conversely an effect from $j$ to $i$ must face forward in every valid listing. If $i$ came first, its prefix would be unchanged. The transitive closure of the effects found across contexts is therefore exactly the inferred order. It does not follow that all the links can transmit simultaneously in one context.
+
+\sub{The invariant prediction is for specified local policies}
+For independent private randomization with local selection probabilities $\pi_i(s\mid m)$, the probability of the record $r\in\Omega$ is
+\[
+               \Pr_\pi(r)=\prod_i\pi_i(r_i\mid m_i(r_i)).
+\]
+This follows by resolving any compatible listing. It is independent of which listing was used. Thus specifying a physical local policy resolves any naming conventions.
+
+\sub{An important counterfactual that remains ambiguous}
+In the cover example on page 1, keep the setting at B fixed and change $a$. If B's switch is $b$, then $b$ stays fixed. If its switch is $a\oplus b$, then $b$ flips. Both are valid independently uniform settings for the very same records, yet C sees opposite answers about whether B passed on the change. This ambiguity is exactly a separate permutation of the options in each memory block.
+
+\take{An order can be identifiable even when an instruction to hold the other settings fixed has no unique meaning. The needed extra evidence is a physical correspondence between options at different memories, such as a specified knob or a reproducible policy.}
+
+\input{spectral}
+\head{09}{A stationary model with actual local terms}
+\sub{Recovering the law's alternatives}
+Suppose the zero-energy space $K$ of $H\ge0$ is invariant under the record projections. Let $P_r$ be the projection within $K$ for tuple $r$, of rank $d_r>0$. For a physical policy $\sigma_i$, the local projector $L_i$ accepts exactly the symbols it selects, one per memory block. The Hamiltonian
+\[
+                  H_\sigma=H+\sum_i \gamma_i(I-L_i),\qquad \gamma_i>0
+\]
+has kernel exactly $P_rK$ for the unique compatible $r$. This follows from positivity and intersection of kernels. Only local terms have changed. With some sites left unpinned, the kernel is the direct sum over the compatible records. For a uniform state on $K$, conditioning on those local tests gives the normalized projector on the modified kernel. If all $d_r$ agree, unspecified independent settings keep their uniform prior. A unique record need not give a unique microscopic vector.
+
+\sub{One fixed Hamiltonian includes the policies}
+Give each lab two local registers. $T_i$ names a function $t_i$ from local record symbols to $q_i$ labels, and $C_i$ stores one label. Include a positive diagonal penalty for $C_i\ne t_i(R_i)$. One can include \emph{all} local functions in the menus without selecting a memory or an arrow. For each record tuple and menu tuple exactly one string $C$ is accepted. In the uniform state on this extended kernel
+\[
+        \Pr(C=c\mid T=t)
+        =\frac{\sum_{r:\,t_i(r_i)=c_i\ \forall i}d_r}{\sum_{r\in\Omega}d_r}.
+\]
+There is no time variable. This is a single stationary probability law for every tested policy. With equal $d_r$, and with the functions restricted for analysis to bijections within the recovered blocks, this probability is exactly $1/Q$. The same construction on replica arrays uses functions of local tuples of symbols.
+
+\sub{What this establishes}
+Fixing $T_i,C_i$ at one site changes only a local term and selects the same record distribution as the corresponding internal alternative. This is physical modularity in the constraint sense. The equality penalty itself is symmetric as a relation between compatible values. The register can equally be viewed as recording the answer. No algebraic rearrangement of it proves that the observer dynamically initiated a distant event.
+
+\capn{If only some branches of a stationary state are known, check the full kernel for additional solutions. A test on observed support alone cannot rule out unseen ground sectors.}
+
+\head{10}{A reversible ring with no assigned start}
+Use three independent binary variables $a,b,c$. At each adjacent pair of labs place two physical registers constrained to agree on their common bit. The Hamiltonian is a sum of undirected equality penalties $(I-Z_u Z_v)/2$. Its normalized ground projector is uniform on eight configurations. Additional replicas of each record can be imposed by identical terms. There is no boundary spin prepared in a special state.
+
+\sub{All records visible}
+The records are $(c,a),(a,b),(b,c)$. A binary choice at each site exhausts the three bits. Every individual record has two bits of entropy. No singleton is tight, so no site can start a compatible listing. This rules out \emph{every} division of these local symbols into two-element blocks under the stated test.
+
+\sub{Hide one local copy, without changing the law}
+Remove access to $c$ at A, retaining it at C. The records are now $a,(a,b),(b,c)$. All tight sets are $\varnothing$, A, AB and ABC. The test infers A before B before C. Restoring the missing access destroys this conclusion. The asymmetry here is the pattern of access. Choosing a different missing copy can reverse the path. This is an example of observer dependence.
+
+\sub{Check the controller odds inside the law}
+As a diagnostic subset of the full menus use the same four two-entry Boolean tables per lab. This choice of probes is separate from the equality Hamiltonian. On the closed ring set $C_i=x_i\oplus g_i(m_i)$ using the displayed pair in memory, option order. On the open version A has constant memory, so the second table entry is ignored. Count compatible record tuples for each of the $4^3\cdot 2^3=512$ policy and label assignments.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Accessible records & None & Exactly one & Two \\\midrule
+All copies & 32 & 448 & 32\\
+One hidden & 0 & 512 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+On the full ring any constant table breaks the functional loop. If all three tables are permutations, the composed permutation has zero or two fixed points. That explains the counts directly.
+
+\take{The ring supplies a physical counterexample to an unconditional emergence claim. The same stationary Hamiltonian and state support different answers depending on what observers can access. Hiding the copy is an explicit change of experimental access, not spontaneous symmetry breaking.}
+
+
+\head{11}{Can independence emerge on its own?}
+\sub{An exact obstruction}
+Suppose every local record has $m$ exact disjoint copies, and each term of $H$ touches at most $k$ copies of each record with $m>2k$. Start with a stationary state. Within each occupied energy, split an eigenvector in the support by the complete joint record. Applying $H-E$ to a component changes at most $k$ copies per site. A strict majority at every site still identifies the component. The resulting vectors are orthogonal and sum to zero. Thus each component is an eigenvector at the same energy. This also verifies the kernel invariance needed in Section 9 when the original state has full support on the ground space.
+
+Any distribution on the recorded alternatives can now be made stationary by mixing their normalized components. In a single energy eigenspace even coherent superpositions with arbitrary amplitudes stay at that energy. Thus the protection of alternatives cannot, on its own, select their independent probabilities. Two fair bits can be reweighted to $(1+\theta(-1)^{x+y})/4$ with $|\theta|<1$, leaving both marginal laws and every energy unchanged. Appendix C proves a quantitative extension.
+
+\sub{Test the actual weights separately}
+Once the partition and a compatible order are found, write $D_i$ for the earlier sites. Suppose the desired independent option laws are $p_i$ with full support. In the physical distribution, examine each conditional probability row of $R_i$ given $R_{D_i}$.
+
+A local relabelling gives these independent laws if and only if each row has probabilities $p_i$ up to permutation on its block, and rows using the same block assign the same probability to each of its symbols. Necessity follows by independence. For sufficiency choose the label matching separately per block and apply the chain rule. Distinct prescribed probabilities fix the labels up to a global naming convention. Equal probabilities leave the corresponding permutations undetermined.
+
+\sub{Approximate data}
+For a fixed candidate and order let $e_i$ be the actual-prefix average total variation between each observed conditional row and the proposed kernel. Extend the latter arbitrarily to missing prefixes. For actual law $P$ and proposed law $Q_*$,
+\[
+         \tfrac12\max_i e_i\le \tv(P,Q_*)\le\sum_i e_i .
+\]
+The lower bound inserts the target kernel after the actual prefix and uses contraction and the triangle inequality. Replacing kernels one at a time, starting at the end, gives the upper bound. This assesses a candidate. Small average errors cannot certify unobserved rare policies.
+
+\head{12}{How much symmetry is enough?}
+\sub{An exact route and a typical route}
+In one energy shell, if transformations preserving the state transitively permute the complete record sectors, their probabilities agree. For equal-rank sectors the normalized shell projector is one physical example. If the sectors have different ranks, it instead weights them in proportion to rank. No counting argument alone replaces the Born rule.
+
+Suppose there are $Q$ record sectors of equal rank $r$ and the pure state is sampled uniformly on the complex unit sphere of that shell. Write $w_s$ for the sector probabilities. A normalized complex Gaussian gives $w_s=G_s/\sum G_j$ with independent sums $G_s$ of $r$ mean-one exponential variables. Consequently
+\[
+ \E\,\tv(w,\mathrm{uniform})\le
+        \tfrac12\sqrt{\frac{Q-1}{Qr+1}}.
+\]
+Indeed the squared norm moments of normalized Gaussian blocks give $\E w_s^2=r(r+1)/(Qr(Qr+1))$. Apply Cauchy--Schwarz to the deviations.
+
+\sub{All possible policy choices at once}
+For $0<e<1$, applying the exponential moment bound to the gamma sums gives $\Pr(|G_s/r-1|>e)\le2\exp(-re^2/4)$. Outside a set of measure at most $2Q\exp(-re^2/4)$,
+\[
+              \max_s|Qw_s-1|\le \frac{2e}{1-e}.
+\]
+Every bijective recoding in Section 3 just permutes these weights. Thus the same event controls every admissible naming convention, even when there are exponentially many. For any fixed accuracy this costs rank of order $\log Q$. Conversely if $r=o(\log Q)$, then for any fixed $a>0$, $\Pr(G_s\le ar)\ge(1-e^{-a})^r$. Independence and concentration of the total show $\min_s Qw_s\to0$ in probability. Hence sublogarithmic rank cannot maintain uniform relative calibration.
+
+\fig{typical}
+
+\capn{Simulation with $Q=256$. Sector ranks are the number of microscopic states per record pattern. Uniform random sampling on a sphere is an explicit typicality assumption. It is not a prediction that any particular universe is randomly sampled.}
+
+\head{13}{What the entropy test alone would miss}
+\sub{Identical entropies, different abilities}
+Consider eight equiprobable pairs of records. A has four options and B has two. For each A value, B can take either of the two connected values in the figure.
+
+\fig{contexts}
+
+In both laws the complete entropy vector is $(2,2,3)$ bits for A, B and AB. The allocation is $(2,1)$ bits. The only possible order is A first. On the left the B options come in matching blocks $\{0,1\}$ and $\{2,3\}$. On the right the blocks would be $\{a,a+1\bmod4\}$. They overlap without coinciding, so B cannot tell its own memory from its record. Even all subset entropies together fail to decide the problem.
+
+\sub{The laboratory budget can carry the arrow}
+Let A record $(C,U)$ and B record $(C,V)$ for three independent uniform bits. With $(q_A,q_B)=(4,2)$, A supplies $C$ and B reads it. With $(2,4)$, B supplies $C$ and A reads it. Both interpretations pass all repetitions. The actual control capacity or an additional physical coupling is required to choose. Even within a chosen interpretation, alternative constant-label comparisons need a calibrated correspondence across memories.
+
+\sub{The order can be empty}
+If each laboratory simply records an independent bit of its own, every subset is tight. Every policy test passes and no choice affects any other site. Usable variation and influence are different claims.
+
+\take{These are three independent checks. The local blocks must be recoverable. The menu sizes and cross-memory identifications must be physically justified. Finally an effect must be present. A silent source can be perfectly calibrated.}
+
+\capn{The support search in the archive checked all 1,820 possible four-row subsets of two four-symbol sites at budgets $(2,2)$. It accepted 108. It also agreed with direct listing enumeration on 300 relabelled four-site tests, half with a row changed or redrawn.}
+
+\head{14}{Allow noise and noncommuting readouts}
+The preceding reconstruction exhausts the visible records with options. Here is a different test when noise or quantum data remain. It takes candidate setting bits as input and asks about reversible transformations of an entire stationary sector.
+
+\sub{What is protected?}
+Let $\A$ be a specified finite-dimensional algebra of allowed logical operators on a sector. It might be the full matrix algebra there, or an algebra restricted by conserved quantities. We test availability of all its unitaries algebraically. This is an upper limit on what a physical set of generators can realize. Write $\tau_\alpha$ for normalized trace in each simple block. Treating all blocks separately prevents cancellation across sectors.
+
+Let $Z_i=Z_i^\dagger$, $Z_i^2=I$, be commuting binary settings in $\A$. Let $\B_i$ be local readout algebras in $\A$, commuting between sites and with all settings. Within a site they need not commute. For a set $S$ of sites whose readouts must be held fixed, form the algebra $\mathcal D$ generated by all $Z_j$ for $j\ne i$ and all $\B_j$ for $j\in S$.
+
+\textbf{Reversal criterion.} There exists a Hermitian unitary $F\in\A$ commuting with $\mathcal D$ and satisfying $FZ_iF=-Z_i$ exactly when
+\[
+              \tau_\alpha(Z_i D)=0\quad
+                   \text{for every }D\in\mathcal D,\ \text{every }\alpha.
+\]
+Necessity follows by conjugating under the trace. For sufficiency, in each block decompose the represented algebra as $\bigoplus_b M_{d_b}\otimes I_{m_b}$. Since $Z_i$ commutes with it, each summand has $Z_i=I_{d_b}\otimes Z_b$. The test means the two multiplicities $p_b,m_b-p_b$ of $Z_b$ are equal. Exchange their orthonormal bases. The sum of these swaps works.
+
+\sub{An exact error formula}
+For maximally mixed input in a block of dimension $D_\alpha$, read the bit, apply a unitary preserving $\mathcal D$ and reread. The minimum probability it fails to reverse is
+\[
+      \delta_i^\alpha(S)=
+       \frac{\sum_b d_b|2p_b-m_b|}{D_\alpha}
+       =\max_{D\in\mathcal D,\ \|D\|\le1}|\tau_\alpha(Z_iD)|.
+\]
+At most the smaller multiplicity can transfer each way. Pairing bases attains it. Choose the sign of the imbalance on each summand for the dual equality. This logical test does not grant spatially local implementation.
+
+\head{15}{One test for reversible control across copies}
+\sub{The masking experiment}
+For a finite number of tensor copies, let a bit at site $i$ in copy $a$ be read as
+\[
+        U_{ia}=Z_i^{(a)}B_{ia}.
+\]
+Here $B_{ia}$ is a Hermitian sign, with square identity, formed only from the site's readouts in \emph{other} copies. At each site use commuting masks and acyclic dependencies of copy labels. Concretely the readout in copy $b$ used for bit $a$ gives an arrow $b\to a$ for that site's wiring. Different sites may arrange copies differently. The identity mask is allowed. This is a narrower policy class than Section 3.
+
+\textbf{Theorem 3.} The following conditions are equivalent.
+\begin{enumerate}\setlength\itemsep{1pt}
+\item In some common listing, each $Z_i$ admits the reversal of Section 14 protecting all earlier readouts and every other setting.
+\item On every finite number of copies the masked bits have the uniform joint law under every product of normalized sector traces.
+\item Item 2 holds through $n$ copies.
+\end{enumerate}
+The bare settings themselves must be jointly fair under this test. Sector-uniform calibration is a property to verify, not an axiom about arbitrary $\rho$.
+
+\sub{From protected flips to the masked experiment}
+For each mask put $P=(I-B_{ia})/2$ and form $W=(I-P)+PF_i^{(a)}$. These two factors act on different copies. Then $W$ is a Hermitian unitary and $WZ_i^{(a)}W=U_{ia}$. It fixes all other bare settings. To change all settings by one conjugation, first conjugate the list by the gate for the earliest site, proceeding forward in the common order. Within a site use the dependency order, so a readout's own copy has been processed before a mask using it. Each subsequent gate preserves all masks already introduced. Thus the entire list is unitarily equivalent to the bare list. The latter has every nonempty sign product of trace zero by reversing one factor. Expansion of the joint spectral projectors gives uniformity.
+
+\capn{In the Heisenberg description the stated order is the order of successive conjugations of the observables. The argument constructs a mathematical unitary after the order is inferred. It does not posit a dynamical sequence in the original stationary state.}
+
+\head{16}{A calibration failure exposes a missing flip}
+\sub{Proof of the converse}
+Try to choose the last site among a remaining set $K$ by asking for a reversal protecting all other remaining readouts and all other settings. If this succeeds, remove that site and continue. If it stalls, for each $i\in K$ some simple block $\alpha_i$ has a nonzero trace witness. Since the readout algebras commute across sites and the setting algebra is spanned by its sign characters, choose
+\[
+          c_i=\tau_{\alpha_i}\left(
+             Z_i\prod_{j\in T_i} Z_j
+             \prod_{j\in K\setminus\{i\}} B_{ij}\right)\ne0 ,
+\]
+where $i\notin T_i$, and $B_{ij}$ is a sign in $\B_j$. These products span the test algebra because a projection is half of identity plus a sign, and spectral projections span a finite matrix algebra.
+
+Use a distinct copy $i$ for each witness and mask only site $j$'s bit in its own copy $j$ by the product of the $B_{ij}$ coming from the other copies. At each site only one setting uses other records. Multiply all these masked bits and the unmasked bits from each $T_i$ in copy $i$. Its trace in the product sector is exactly $\prod_{i\in K}c_i\ne0$. No setting appears twice. This contradicts item 3. Thus the construction cannot stall, proving the theorem. \qedmark
+
+\sub{A quantitative warning}
+The indicated sign product distinguishes the mask distribution from uniform by total variation at least $\tfrac12\prod_i|c_i|$. It can be very small. With unresolved output randomness the bound of $n$ copies is sharp for these tests. Take classical signs with
+\[
+       p(z,y)=2^{-2n}\left(1+\sum_{i=1}^n
+                           a_i z_i\prod_{j\ne i}y_j\right),
+       \qquad a_i>0,\quad \sum_i a_i<1,\quad n\ge2 .
+\]
+Use only the diagonal algebra generated by $y_j$ at site $j$ for readout. Rational choices give an exact uniform microstate realization by multiplicities in one full matrix block. After summing over settings, a nonzero masked moment needs at most one selected setting in each copy. In any selected copy with source $i$ it needs every other site's readout sign there. By locality each other site must therefore have a selected setting in another copy. Fewer than $n$ copies cannot work. At $n$, the displayed witnesses give the product $\prod_i a_i$. This explains the different threshold from Section 5, where no output randomness remained after fixing the choices.
+
+
+\head{17}{When fewer possible settings mean more control}
+There is an especially sharp test of the unmarked problem for linear constraints. Each site has a pair of raw symbols over the finite field $\mathbb F_q$. The allowed record tuples are an affine space of dimension $n$ with uniform weights. Subtract a reference tuple. At each site try one nonzero linear reading of the pair up to nonzero scalar multiples. There are $q+1$ possible directions. Count the tuples of readings that give independent uniform symbols, or equivalently a bijection to $\mathbb F_q^n$. Call the count $N$.
+
+\take{\textbf{Theorem 4.} If $N>0$, then $N\ge q^n$. Equality holds exactly when there is a reusable representation with one $q$-valued choice per site. Each site then has a uniquely excluded direction, its incoming reading. Otherwise $N\ge(q+1)q^{n-1}$.}
+
+\sub{Counting proof}
+Hold all but one reading fixed. If one completion is invertible, the determinant as a function of the remaining two coefficients is a nonzero linear form. Exactly one projective direction fails. Every occupied coordinate line therefore has exactly $q$ successes. Slice on one coordinate. There are at least $q$ nonempty slices and each satisfies the same property. Induction gives $q^n$. If any coordinate has all $q+1$ symbols represented, slicing there gives the larger bound. Otherwise the support lies in a product of sets of size $q$ and must fill it by the lower bound. Conversely a full product of that size attains equality.
+
+\sub{Why equality enforces an order}
+Choose one successful tuple $x$ as coordinates. At each site the excluded direction $y_i$ is independent of $x_i$ as a linear form on the raw pair. On the allowed records $y=Mx$ for some matrix $M$. Replacing the $x$ readings by the $y$ readings on a nonempty subset $S$ must fail. Its determinant up to sign is $\det M_{S,S}$. Thus every nonempty principal minor vanishes.
+
+Join $j$ to $i$ when $M_{ij}\ne0$. A shortest directed cycle would have no additional edge among its vertices, since that would give a shorter cycle, including any self-loop. Its principal determinant is therefore a single nonzero product up to sign. This contradiction gives a listing in which each $y_i$ depends only on earlier symbols. This is the memory required by Theorem 1. A constant $y_i$ on the support is allowed.
+
+\head{18}{The converse and a sharp exception}
+\sub{Nonlinear relabelling cannot evade this count}
+Suppose a reusable representation exists, even one obtained by arbitrary permutations of local symbols. Take a valid listing. At every site the raw pair, conditioned on all earlier records, ranges over exactly $q$ values by Theorem 2. In the linear model this set is a translate of one fixed one-dimensional subspace of the local plane. Its annihilator is an excluded linear reading. Every other direction gives a bijection on each of the lines.
+
+Choosing nonexcluded directions everywhere permits recursive recovery of the full records. Any tuple selecting an excluded direction is singular. Indeed at the first such position its value is determined by the earlier successful readings. This proves $N=q^n$ and the converse in Section 17.
+
+\sub{The smallest excess}
+On two sites take raw pairs $(a,b)$ and $(b,a)$. For each of the $q+1$ first directions exactly $q$ second directions work. Adding independent sites with records $(c_i,0)$ gives $(q+1)q^{n-1}$ for any $n\ge2$. The extra possibilities express ambiguity about which site supplies which information.
+
+In fact the successful tuples at this second size always have this combinatorial form, up to renaming symbols and coordinates. Slice at a coordinate with full projection. Each of the $q+1$ slices is a minimum box of size $q^{n-1}$. Their union has size $(q+1)q^{n-2}$ since each occupied line has $q$ successes. Two slices thus intersect in at least $(q-1)q^{n-2}$ entries. Boxes differing in $t$ omitted symbols intersect in $q^{n-1-t}(q-1)^t$, forcing $t\le1$. The omissions can vary along only one common coordinate. All $q+1$ omissions there must be distinct by the line count. This is a forbidden permutation on two slots, times an ordinary box on the rest.
+
+\sub{Numerical cross-check}
+Enumerating all zero-diagonal binary matrices on four sites gave 543 minimum cases out of 4,096, with smallest counts 16 and 24. On three sites over three symbols there were 109 minimum cases out of 729, with counts 27 and 36. In every case the minimum agreed with an independent acyclicity test.
+
+\capn{The determinant argument concerns finite linear records. The support test of Sections 4--7 needs no linearity, binary alphabet, or special interaction graph. The count of possible coordinate systems is not the number of independent physical controls.}
+
+\head{19}{Can the alternatives be reached coherently?}
+\sub{Reversible actions on the space of solutions}
+Suppose there is an inferred order, with binary settings. Grant, for each site $i$, an involution $F_i$ of the microscopic solution set flipping its setting alone and preserving all strictly earlier records. These moves need not commute. Let $\Omega_0$ be the set of solutions with settings all zero. Starting with any $\omega_0\in\Omega_0$, apply $F_i$ when $x_i=1$ in increasing order. This defines a bijection
+\[
+                     W:\{0,1\}^n\times\Omega_0\longrightarrow\Omega_{\rm micro}.
+\]
+To invert it, read the settings and undo the same flips in reverse order. Records up through $i$ depend only on the prefix of $x$ and $\omega_0$ since later flips preserve them. Conjugating the ordinary coordinate toggles by $W$ gives mutually commuting flips preserving the same earlier records and all shared invariants. Their permutation matrices implement the same action coherently on orthogonal solution labels.
+
+A physical limitation remains. These constructed flips may be highly nonlocal. Appendix A identifies exactly which supports are sufficient. The claim about the solution space does not imply that a person at one site can apply a global permutation.
+
+\sub{A microscopic connectivity test}
+Given legal reversible elementary moves on a classical constraint system, form their undirected graph. If each individual edge transposition is available, they generate the full permutation group on each connected component. Indeed conjugating along a path realizes a transposition of its endpoints. Within each component and for each protected record value, the two bit counts must match for an exact protected flip. Matching entries proves sufficiency. If protection must hold at every intermediate move, first delete all edges changing that record, then test the new components.
+
+When the elementary operations are simultaneous permutations of many edges, connectivity alone is insufficient. For example the cyclic rotations on six positions act transitively, but no rotation exchanges the plus positions $\{0,1,3\}$ with the minus positions $\{2,4,5\}$. Their clockwise gaps are $(1,2,3)$ and $(2,1,3)$, which are not cyclic shifts. The exact question is membership in the subgroup preserving the protected labels and interchanging the two sign classes.
+
+\take{An algebraic solution, the group generated by a device, and a deterministic operation confined to one tensor factor are three levels of accessibility. The strongest version is excluded whenever a distant sharp record must change.}
+
+\input{locality}
+\input{autonomy}
+\head{20}{The strongest conclusion and the next test}
+\sub{What has emerged}
+The memory and choice split in Section 6 is determined by the records and the menu sizes, up to the stated label freedom. In the fully recorded finite model, allowing all independent local policies on repeated systems is enough to recover a common partial order. The proof supplies a criterion that requires no time label even in its input. A cover in that order can carry a perfect signal in a suitable background. The local Hamiltonian construction shows how a single stationary law can contain the required alternatives and their counterfactual comparisons.
+
+For forests the required support of a reversible operation can fix the meanings of switches. The exact cost of a unique ground state then follows from distances between observed words. With any strict order, Theorem 7 excludes fully independent diagonal control of all feedback policies under the stated coherence assumptions.
+
+The noisy quantum criterion addresses a separate question. Given a proposed set of settings and allowed logical operations, it tests their reversibility in the presence of arbitrary protected readout algebras. It does not generally identify unmarked switches in an arbitrary noisy quantum state.
+
+\sub{What has not emerged}
+The existence of a chosen collection of accessible subsystems, the relevant algebra of moves, the physical availability of repeated trials and the sampling measure on stationary states are significant assumptions. Robust record storage can imply extensive spectral degeneracy, making the relative weights \emph{less} constrained by stationarity. Neither assignment of uniform weights by convention nor existence of a stationary ground state explains an entropy arrow.
+
+\sub{A proposed falsification experiment}
+Start with a Hamiltonian and a fixed inventory of locally realizable perturbations. Identify the common record algebra on disjoint fragments before looking for an order. Reserve a subset of physical controller couplings for validation. Enumerate every menu allocation compatible with the known capacities, retaining ambiguous ones. Fit no ordering from the held-out couplings.
+
+For each surviving model predict which local choices must leave a specified distant marginal unchanged, which cover relations admit perfectly distinguishable responses and which controller combinations should have missing or excess ground sectors. Compute the perturbed spectra independently of the conditional prediction. Test access to one additional fragment. If a prediction fails, reject that interpretation. If all pass, compare against the static equality-constraint realization, which can also pass. A claim about genuine propagation needs a further physical distinction.
+
+\take{The remaining target is a mechanism that selects the accessible operations and the statistical weights from simpler and independently testable physical structure. Any universal inference from stationarity alone must confront both the reweighting obstruction and local no-signalling.}
+
+\head{21}{Provenance and verification}
+\sub{Closest results located}
+\ar{2609.39735}{Dourdent et al.} give the one-use pairwise-exclusion and completeness characterization for deterministic processes. The proof here explicitly builds on that observation. \ar{1706.05532}{Jia and Sakharwade} establish that products of valid processes can be invalid. \ar{2403.10316}{Costa, Barrett and Shrapnel} study exchangeable processes. The present repeated-use test requires independent record support and permits joint local policies.
+
+\doi{10.1287/moor.10.3.367}{Bixby, Cunningham and Topkis} already describe the partial order of greedy representations of a polymatroid extreme point. \ar{1502.04433}{Chitambar, Fortescue and Hsieh} discuss block independence and common functions. Compare \ar{2110.06082}{Gao and Aragam} for conditional entropy and causal ordering. Recovering the memory partition requires more than the entropy vector.
+
+\ar{2603.12283}{Ferradini, Mazzola and Vilasini} study the emergence of causal order using tensor networks and freely chosen interventions. \ar{2603.08845}{Baumann and Lock} treat timed interactions in temporal reference frames. \ar{2311.08882}{Friend and Kissinger} analyze identification of quantum causal influences. These results address related questions. The ground-state construction on 19e uses a standard weighted Laplacian identity. Compare \ar{cond-mat/0311345}{Henley on Rokhsar--Kivelson points}. The literature check was targeted. The combined results here need independent mathematical and historical review.
+
+\sub{What the formal proof covers}
+Fourteen standalone files passed Lean 4.24.0 with warnings treated as errors, 189 theorem declarations including helpers. Every declaration has an axiom audit. Only standard Lean axioms occur. The full proofs of Theorems 5--7 are written arguments with selected steps checked in Lean.
+
+{\small
+\begin{tabular}{@{}p{.24\linewidth}p{.71\linewidth}@{}}\toprule
+Files & Checked part \\\midrule
+Conflict, Selector & Collision and order equivalence, finite bound and sharp selector family.\\
+Tight, Fibers & Tight-set order given submodularity, support partitions and reconstruction for a given listing.\\
+Calibration & Two-option probe test, normalization and unique matching.\\
+Feedback & Finite two-lab obstruction after the row reduction.\\
+Locality & Region test, parent dependence, cut and energy identities.\\
+Dressing, Imbalance & Reversible relabelling, triangular masks and optimal finite matching.\\
+Pointer, Support & Operator identities, protected controlled reversal, trace bias and leakage algebra.\\
+BoxCount & Minimum, equality case, next-size gap and two-coordinate witness.\\
+Records, Rigid & Selected support, spectral counting and error implications of Appendices B and C.\\\bottomrule
+\end{tabular}\par}
+\capn{Shannon entropy and quantum spectral facts, the full operator-algebra and Hamiltonian arguments, typicality, determinant criterion and address construction are written proofs. Numerical tests use synthetic data. See the archive for exact assumptions, code and run transcript.}
+\input{support}
+\input{records}
+\input{rigid}
+\input{address}
+\end{document}
+

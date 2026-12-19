@@ -1,0 +1,235 @@
+\input{shared}
+\hypersetup{pdftitle={What survives a change of clock?}}
+\pdfbookmark[0]{Research direction}{start}
+\heading{What survives a change of clock?}
+\capn{Research direction for Jason Adams \quad $\cdot$ \quad A test of the emergent-time argument}
+\sub{The question that changes the research program}
+Take away the name of the clock and the labels attached to its readings. Keep the physical laboratories and what they can observe. Which features of a history must two observers still agree on? The answer could be an order up to reversal, a higher-dimensional space of possibilities, or no recoverable order at all.
+
+The previous note, \emph{Arrow of Time}, exhibited a macroscopic difference in entanglement between two readings of a stationary clock. Its second frequency excluded a change of time origin as an explanation. A more general change of \emph{measured clock observable} has a different effect. It can erase that entropy difference while leaving the clock-free sign intact.
+
+\fig{contrast}
+\capn{One ordered branch at $g=0.6$. Teal and rust are distinct readouts of the same clock. Left, the mean of the normalized record $-\bar Z$. Right, the absolute endpoint entropy contrast in bits per observed cell at $q=2$, standard deviation of the record at phase zero, and mean of the clock-free three-cell observable. These are theory curves.}
+
+\take{\textbf{The broader result.} For any two ways of resolving one density matrix into conditional states, their predictions for the same physical quantities can be matched with error bounded by the uncertainties within those states. This statement needs no clock, spin model or Hamiltonian. It constrains which histories can disagree. An additional geometric condition is needed to recover their order.}
+
+\sub{Recommended stopping rule}
+Keep a construction only when it tests a claim that also makes sense without that construction. The next target is to derive, or rule out, an effectively one-dimensional order from records with no supplied timestamps. Sections 4--6 specify the gap and give a counterexample to an unconditional claim.
+
+\capn{Private working note prepared with OpenAI's ChatGPT. Candidate deductions, numerical checks and a targeted literature comparison. No priority claim or independent peer review.}
+
+\head{01}{A clock that hides the earlier arrow}
+\sub{Change the readout while keeping the physical state fixed}
+Use a branch of the earlier example. The data Hamiltonian is $H=\sum_i\nu_i(I+X_i)/2$, with frequencies 1 and 2, spectral projectors $P_k$, and $U(t)=e^{-\ii t H}$. The stationary vector is $\sum_k\ket k_C P_k\phi$, where $\phi$ is held fixed. The standard phase bras $\sum_k e^{-\ii kt}\bra k$ yield $U(t)\phi$. Instead use
+\[
+ \sum_k d_k e^{-\ii kt}\bra k,\qquad
+ d_k=(-1)^{\lfloor k/2\rfloor}=+,+,-,-,+,+,-,-,\ldots
+\]
+Both phase measurements with measure $dt/(2\pi)$ resolve the identity. They transform the same way under clock translations and complex conjugation, have identical overlaps between readings, and yield uniform probabilities. The second is physically different. A reset would require a constant ratio $d_{k+1}/d_k$. Here the ratios alternate.
+
+Let $P=U(\pi)$ and $D=\sum_k d_k P_k$. Checking the four residue classes gives
+\[
+ D=\cos(\pi H/2)+\sin(\pi H/2)
+   =\tfrac{1+\ii}{2}U(\pi/2)(I-\ii P).
+\]
+The new conditional data are $U(t)D\phi$, a coherent combination of two half-period-separated alternatives. Every data observable commuting with $H$ has unchanged statistics. In particular the three-cell sign test in the previous note survives.
+
+\sub{The entropy difference per cell vanishes}
+On the $n$ frequency-one sites let $Q=-\bar Y$, $R=-\bar Z$ be averages of Pauli operators. Assume $\mu=\avg Q_\phi\to m>0$ and $\sigma^2=\Var_\phi Q\to0$ as $n\to\infty$. These are the ordered-branch properties. For any operator $A$,
+\[
+ 2|\mu|\,|\avg{AP}|\le 2\sigma\|A\|+\|[Q,A]\|
+\]
+by $\{Q,AP\}=[Q,A]P$ and Cauchy--Schwarz. For $A=U(t+\pi/2)^\dagger R U(t+\pi/2)$, $PAP=-A$, $\|A\|\le1$, $\|[Q,A]\|\le 2/n$. Hence
+\[
+ |\avg R_{U(t)D\phi}|=|\avg{AP}_\phi|\le(\sigma+1/n)/|\mu|
+\]
+uniformly in $t$. In the earlier disjoint code, the entropy equals the Shannon entropy of the bit string plus $\log_2q$ times the expected number of ones. Half a turn complements the string. The absolute difference divided by $n\log_2q$ is exactly the absolute mean above.
+
+\take{At $t=0$, $DR^2D=Q^2$. The new variance of $R$ tends to $m^2$. The mean disappeared because the clock mixed macroscopically different records. No claim of constant entropy at all intermediate phases follows.}
+
+\head{02}{How far does that counterexample reach?}
+\sub{Removing the special entanglement code}
+Assume bounded cell dimensions after a fixed local encoding. Consider any split into observed and unobserved parts inside the cells with $\log_2\dim A=O(n)$. The two rephased conditional vectors a half-period apart have the form
+\[
+ U(t+\pi/2)(\phi\mp\ii P\phi)/\sqrt2
+\]
+up to scalar phases. A unitary supported on a vanishing fraction of cells almost exchanges these vectors.
+
+Indeed choose an odd number $r\to\infty$ with $r=o(n)$ and let $Q_S$ be the same spin average on a uniform $r$-subset of the frequency-one sites. Counting diagonal and off-diagonal pairs gives
+\[
+ \E_S\avg{(Q_S-\mu)^2}
+ =\sigma^2+\frac{n-r}{r(n-1)}\avg{I-Q^2}\le\sigma^2+1/r .
+\]
+Pick a subset attaining at most this bound. The sign unitary $B=\sign(Q_S)$ approximates identity on $\phi$ with vector error at most $2\sqrt{\sigma^2+1/r}/\mu$ by the spectral tail bound. It anticommutes with $P$, so it approximates minus identity on $P\phi$ equally well. After conjugating by $U(t+\pi/2)$ its support is still $r$ cells because the evolution factorizes. Extend the encoded unitary arbitrarily on the unused subspace of these cells.
+
+The vector error in the exchange is at most $\epsilon=2\sqrt{2(\sigma^2+1/r)}/\mu$. A unitary on $r$ cells changes $S(A)$ by at most $2r\log_2 d$ if each cell has dimension at most $d$, by deleting and reinstating the affected observed parts. Trace distance contracts on restriction. Entropy continuity thus gives, for large $n$,
+\[
+ |\Delta S_A|\le 2r\log_2d+\epsilon\log_2\dim A+h_2(\epsilon)=o(n).
+\]
+Here $h_2$ is binary entropy in bits. The result covers the ordinary two-qubit encoding as well. It concerns opposite readings. A different entropy profile can remain.
+
+\sub{Why the branch has to stay fixed}
+The comparison uses the same branch of the same stationary state before either measurement. Reassigning branches using a new clock would confound two changes. In the two-frequency example with many triples, the clock-independent sign detector gives a way to approximate this conditioning. A clock reading alone does not select a branch.
+
+\take{The comparison refutes sufficiency of clock covariance and uniform ticking for a particular entropy contrast. It does not make the two readouts equally good at resolving a laboratory history. That difference suggests a general mathematical test.}
+
+\head{03}{A comparison theorem with no clock in it}
+\sub{What two descriptions must share}
+Let $\rho=\sum_i F_i=\sum_j G_j$ be two arbitrary positive decompositions of the same finite-dimensional density operator. Write $F_i=p_i\rho_i$, $G_j=q_j\sigma_j$ and omit zero weights. Examples include conditioning the same laboratories on two alternative clock measurements and then ignoring the clock outcome. Require the same unconditional record state on the same physical observables. No joint performance of the two measurements is assumed.
+
+For a fixed list of Hermitian observables $O_a$, let $x_{ia}=\tr(\rho_i O_a)$ and $y_{ja}=\tr(\sigma_j O_a)$. Define $\epsilon_F^2=\sum_{i,a}p_i\Var_{\rho_i}O_a$, and similarly for $G$. The observables can fail to commute. Write $S=\sqrt\rho$ with inverse on its support.
+
+\take{\textbf{Matching inequality.} There is one joint distribution for the two lists of labels, independent of the chosen observables, with the stated marginals and
+\[
+ \pi_{ij}=\tr(F_i S^{-1}G_j S^{-1}),\qquad
+ \left(\sum_{ij}\pi_{ij}\|x_i-y_j\|^2\right)^{1/2}\le\epsilon_F+\epsilon_G .
+\]
+This is a mathematical matching. It need not be a physically implementable joint measurement or match the labels in chronological order.}
+
+\sub{Proof}
+Put $E_i=S^{-1}F_iS^{-1}$ and $D_j=S^{-1}G_jS^{-1}$. Each family sums to the support projector. The coupling is nonnegative by positivity of both factors $F_i,D_j$ and summation gives the marginals. On Hermitian matrices use the real semi-inner product $(A,B)_S=\tr(S A S B)$. For one observable $O$ put $A=\sum_i x_iE_i$ and $B=\sum_j y_j D_j$, with scalar $x_i,y_j$ in this paragraph.
+\[
+ (A,O)_S=\E x^2,\quad (A,B)_S=\E_\pi xy,\quad
+ \|A\|_S^2\le\tr(\rho A^2)\le\E x^2 .
+\]
+The first inequality uses the arithmetic--geometric mean on pairs of eigenvalues of $\rho$. The second follows by expanding $\sum_i(x_i I-A)E_i(x_i I-A)\ge0$ on the support.
+
+Set $\alpha^2=\E x^2-\|A\|_S^2$ and similarly $\gamma^2$ for $B$. The squared distance of $(A,\alpha,0)$ and $(B,0,\gamma)$ is exactly $\E_\pi(x-y)^2$. Their squared distances to $(O,0,0)$ are $\|O\|_S^2-\E x^2$ and $\|O\|_S^2-\E y^2$. Each is at most the respective average conditional variance. Take direct sums over observables and apply the triangle inequality. Integrals give the identical proof for continuous outcomes.
+
+\head{04}{When do sharp descriptions even exist?}
+Take any sequence of finite-dimensional states $\rho_N$ and a fixed number $d$ of Hermitian contractions $O_1,\ldots,O_d$ which may depend on $N$. By a \emph{sharp description} we mean a sequence of positive decompositions with total average conditional variance tending to zero. No time variable or tensor factorization is required. Use the unnormalized Hilbert--Schmidt norm $\|A\|_2^2=\tr A^\dagger A$. With $S=\sqrt{\rho_N}$ define
+\[
+ b=\max_i\|[O_i,S]\|_2,\qquad
+ c=\max_{ij}\|[O_i,O_j]S\|_2 .
+\]
+\take{\textbf{Criterion.} A sharp description exists if and only if $b\to0$ and $c\to0$. This is an ensemble statement. A given physical clock may have access to only a small subset of those ensembles.}
+
+\sub{Necessity}
+For each $O_i$ the proof in Section 3 gives
+$\tr(\rho O_i^2)-\E x_i^2\ge\tr(\rho O_i^2)-\tr(S O_i S O_i)=\tfrac12\|[O_i,S]\|_2^2$,
+where $x_i$ now denotes its conditional mean. Within each component subtract its two means in the commutator. For component state $\tau$,
+\[
+ \|[O_i,O_j]\sqrt\tau\|_2
+ \le2\sqrt{\Var_\tau O_i}+2\sqrt{\Var_\tau O_j}.
+\]
+Square and average. The squared left side is linear in $\tau$, giving $c\to0$.
+
+\sub{Sufficiency without a rate}
+For fixed $\delta>0$ choose finitely many real continuous windows $h_l$ on $[-1,1]$ such that $\sum_l h_l^2=1$ and each is supported within $\delta$ of $t_l$. For every label string $a$ form $K_a=h_{a_d}(O_d)\cdots h_{a_1}(O_1)$. Then $F_a=S K_a^\dagger K_a S$ sum to $\rho$. The average variance for $O_i$ is at most
+\[
+ \sum_a\|(O_i-t_{a_i})S K_a^\dagger\|_2^2 .
+\]
+Move $S$ to the far right and $O_i-t_{a_i}$ through the preceding windows to its own window. Each term changes by $o(1)$ in norm. Indeed polynomial approximation gives $[h(O_j),S]\to0$ and $[O_i,h(O_j)]S\to0$ in that norm by expanding powers. Commuting $S$ past any bounded suffix of windows justifies the latter estimate inside products. All counts are fixed at this stage.
+
+Sum squared norms first over preceding labels by completeness. Then use $\sum_l (O_i-t_l)^2 h_l(O_i)^2\le\delta^2 I$ and sum remaining labels. The result is at most $\delta^2+o(1)$. Take the large-system limit, then shrink $\delta$.
+
+\head{04b}{A finite bound independent of system size}
+For any width $s>0$ one can choose a single ensemble with average conditional variance $v_i$ of each $O_i$ bounded by
+\[
+ v_i\le s^2+\left(b+\frac{(i-1)c}{2s}+
+                    \frac{\sqrt3(i-1)^2 b}{4s^2}\right)^2 .
+\]
+This gives a rate for Section 4. At fixed $d$, the root mean squared uncertainty is $O_d(\sqrt c+b^{1/3})$ for small defects, by choosing $s=\sqrt c+b^{1/3}$ when nonzero. The bound is independent of the Hilbert-space dimension. No claim of optimal constants is made.
+
+\sub{Gaussian windows and the Fourier estimate}
+Replace each window by $h_t(A)=(2\pi s^2)^{-1/4}\exp[-(A-tI)^2/(4s^2)]$, integrating its squared operator over the real line to obtain identity. Form $K_t$ as before and set $G(t)=S K_t^\dagger$. The conditional variance is bounded by the integral of $\|(O_i-t_i)G(t)\|_2^2$ because using the actual conditional mean minimizes quadratic error.
+
+Under the unitary Fourier transform with kernel $e^{-\ii u t}$,
+\[
+ \widehat G(u)=\left(\prod_j \widehat h_0(u_j)\right)
+ S\,e^{-\ii u_1 O_1}\cdots e^{-\ii u_d O_d},
+\]
+where $\widehat h_0$ is the transform of the scalar centered window. Its squared modulus is a probability density with variance $1/(4s^2)$. By Parseval apply $O_i-\ii\partial_{u_i}$ on this side. After removing the scalar Gaussian and all right unitaries the residual is
+\[
+ O_i S-S U O_i U^\dagger + 2\ii s^2 u_i S,\qquad
+ U=\prod_{j<i} e^{-\ii u_j O_j}.
+\]
+The final term contributes $s^2$ and the cross term integrates to zero by independence and symmetry of $u_i$.
+
+\sub{Bounding the noncommuting part}
+Write $T=\sum_{j<i}|u_j|$. The remaining norm is at most $b+cT+bT^2$. To see this, telescope $U O_i U^\dagger$ by extending its prefix from the left, integrating each conjugation along its parameter. At accumulated absolute length $v$ the prefix unitary $W$ obeys $\|[S,W]\|_2\le bv$ by differentiating the exponentials. The corresponding integrand $\|S W[O_j,O_i]W^\dagger\|_2$ is at most $c+2bv$ by commuting $S$ to the right of $W$ and taking adjoints. Integration gives $cT+bT^2$.
+
+Finally $\|T\|_{L^2}\le(i-1)/(2s)$ and $\|T^2\|_{L^2}\le\sqrt3(i-1)^2/(4s^2)$ by the Gaussian second and fourth moments and the triangle inequality. This proves the bound.
+
+\head{05}{When do records determine an order?}
+\sub{A conditional reconstruction theorem}
+Suppose two descriptions of the same record state are sharp in the sense of Section 4. The conditional mean vectors live in a fixed compact box. If one distribution of means converges, Section 3 implies the other converges to exactly the same probability law. Indeed, every Lipschitz test function has a difference of expectations bounded by its Lipschitz constant times $\epsilon_F+\epsilon_G$. This conclusion uses no parameterization.
+
+Now suppose each clock independently gives a continuous, one-to-one limiting path of record means on a circle, with normalized uniform readings. More precisely assume convergence in mean square of the respective paths to these embeddings. The common probability law has support equal to the image of either curve, by compactness and full support of the readings. Therefore
+\[
+ y^{-1}\circ x:S^1\longrightarrow S^1
+\]
+is a continuous bijection preserving uniform measure. A circle homeomorphism either preserves or reverses cyclic order. Preservation of arc lengths fixes it to a rotation or a reflection followed by a rotation. On a compact interval the possibilities are identity and reversal with uniform readings. With other full-support measures the order argument still holds, but the corresponding calibrations need not be linear.
+
+\take{\textbf{What is reconstructed?} Observers agree on which records lie between which others on an interval, or on the cyclic arrangement up to reversal on a circle. No causal relation, time unit, elapsed duration or preferred future follows from that geometry alone.}
+
+\sub{Why the hypotheses matter}
+With an arbitrary permutation of a finite list of sharp records, the same snapshot distribution supports different orders. Continuity excludes jumps. A double traversal of the same circle has exactly the same uniform law as a single traversal. Injectivity excludes repeated visits. A loop with a crossing might be traversed in more than one way. Finer records may resolve the crossing, or they may be unavailable.
+
+\sub{One finite control}
+For two uniformly parameterized unit-period loops, suppose the first is $L$-Lipschitz and a point lies distance $r$ from the other image. The fraction of readings within parameter distance $r/(2L)$ of that point is at least $\min(1,r/L)$. Those readings incur matching distance at least $r/2$. Thus $(r^2/4)\min(1,r/L)\le(\epsilon_F+\epsilon_G)^2$. Exchange the loops for a two-sided control. Constant paths are immediate. Proximity of images alone still does not control chronological alignment near a crossing.
+
+\head{05b}{A sharp reference constrains other observables}
+A stronger conclusion is possible if a shared generator exists. Suppose two data seeds $\rho_1,\rho_2$ have the same time average over a period $2\pi$ under a common integer-spectrum $H$. This is automatic for two covariant readouts of the same stationary clock and data state when their conditional dynamics use that generator and uniform phase. The following argument requires neither a spin model nor commuting records.
+
+Let $L$ be uniformly bounded with $[H,L]=L$. Suppose both seeds make its real and imaginary quadratures sharp, with $\ell_j=\tr(\rho_j L)$ staying bounded away from zero. Their second moments $\tr(\rho_j L^\dagger L)$ and $\tr(\rho_j LL^\dagger)$ agree between seeds since both operators commute with $H$. Thus $|\ell_1|-|\ell_2|\to0$. Write $\ell_2=e^{\ii\tau}\ell_1+o(1)$ for some possibly size-dependent $\tau$.
+
+\sub{Recovering predictions up to one common origin}
+For any fixed integer $k\ge0$ and uniformly bounded $A_k$ satisfying $[H,A_k]=kA_k$, the observable product $A_k(L^\dagger)^k$ has frequency zero. Its mean is the same in both seeds. Furthermore
+\[
+ \left|\avg{A_k(L^\dagger)^k}_j-\avg{A_k}_j(\ell_j^*)^k\right|
+ \le \|A_k\|\, k \|L\|^{k-1}
+ \|(L^\dagger-\ell_j^*)\sqrt{\rho_j}\|_2
+\]
+for $k\ge1$ by factoring the difference of powers and applying Cauchy--Schwarz. The final factor vanishes by quadrature sharpness. Divide by the nonvanishing amplitude. For negative frequencies take adjoints. The result is
+\[
+ \avg{A_k}_2=e^{\ii k\tau}\avg{A_k}_1+o(1).
+\]
+The same shift works for all bounded observables with a fixed finite set of harmonics. They need not themselves be sharp. This does not control unbounded bandwidth, nor does it discover $H$.
+
+\sub{A simple explanation for Section 1}
+Take $L=\overline{Z-\ii Y}$ on the frequency-one cells. For any seed the squared magnitude of its mean plus the sum of the two quadrature variances equals $\avg{\bar Z^2+\bar Y^2}$. The operator on the right commutes with $H$. Redistributing the clock phases can move the signal into fluctuations but cannot change this total.
+
+\take{Sharpness is independently testable through within-reading fluctuations. It does not refer to the sign of an entropy change. The alternative readout in Section 1 fails this test.}
+
+\head{06}{The obstruction to a universal clock}
+\sub{Sharp agreement is compatible with arbitrary geometry}
+Let $\mu$ be any probability law on a fixed compact box $[-1,1]^d$. Give each coordinate a bank of $N$ binary records. Conditional on $x$ sampled from $\mu$, set the records in bank $i$ independently to signs with mean $x_i$. Use the resulting diagonal density operator. The averaged sign of each bank has conditional variance $(1-x_i^2)/N$. Thus the description becomes sharp. The same construction works for an interval, a circle, a branching tree, a two-dimensional disk or a disconnected dust of points. A real diagonal Hamiltonian commutes with the density operator. One may purify it in an auxiliary register with matching opposite energies to get a stationary pure state.
+
+There is an even stricter control. Duplicate each bit in a separate register. Every microscopic bit now has perfect redundancy. Reading any fixed positive fraction of a bank still estimates the same mean accurately. None of this restricts $\mu$ to be one-dimensional. These are static data. They illustrate why an inferred curve might describe a configuration variable with no dynamical role whatsoever.
+
+\sub{The next problem}
+\textbf{Inputs.} Specify a stationary state, a constraint and the physically accessible local observables. Do not designate a clock, time origin, measurement sequence, preferred sign or blank boundary. Identify candidate records using independent tests such as agreement of separated fragments and stability to losing a small fraction of them.
+
+\textbf{Target.} Determine when a nontrivial, one-dimensional common coordinate is identifiable from \emph{several} laboratories. Permit independent local variables and spacelike-incomparable events. An entire universe need not lie on one curve. The target could be a shared coordinate across local descriptions, or a partial order of related events.
+
+\textbf{Decisive test.} Hold out a laboratory or a freely varied local term of the constraint. Infer the common structure from the others. Ask whether it predicts relations among the held-out records across those changes. Include a static copy model with identical passive marginals, two independent clocks, and a model with recurrences. A criterion that calls all of them one time has failed. A successful result must explain which changes are physical interventions. Varying a Hamiltonian parameter by itself is a comparison of models.
+
+\take{This separates two research questions. Which observations force an agreed order? Which additional physics makes that order temporal? The first admits rigorous partial answers here. The second remains open.}
+
+\head{07}{Verification and relation to prior work}
+\sub{What is already known}
+\ar{1912.00033}{H\"ohn, Smith and Lock} relate several approaches to relational dynamics and use covariant clock measurements. \ar{2604.21805}{Stoica's April 2026 preprint} discusses the ambiguity of the clock--world split. His \ar{2608.16732}{August preprint} emphasizes ambiguity of the clock observable even at a fixed split and argues for intrinsic pointer observables. The interpretations are contested. The explicit calculation in Section 1 concerns two covariant readouts in a specified stationary branch.
+
+\ar{2603.08845}{Baumann and Lock} study operational causal relations under changes of temporal frame. Their analysis highlights the importance of how interventions are modeled. \ar{1608.05377}{Riedel} relates spatial redundancy to constraints on branch decompositions. Redundancy gives an important candidate criterion for physical records. It does not by itself imply a unique time.
+
+\ar{1111.5933}{Ogata} proves a norm approximation result for macroscopic spin averages. Sections 3--4b instead ask about simultaneous sharpness of ensemble components in a given state. The term $\frac12\|[O,\sqrt{\rho}]\|_2^2$ is the Wigner--Yanase skew information. Optimization of conditional variances over quantum ensembles has a substantial literature, including \ar{1109.2831}{T\'oth and Petz} and \ar{1302.5311}{Yu}. No claim is made that the matching inequality or the criterion is new.
+
+\sub{Numerical cross-checks}
+The companion Python script tests the matching inequality on 500 pairs of random decompositions, each with four Hermitian observables, including singular density operators. It also constructs the previous collective model with $N-1$ cells at frequency one and one at frequency two. The state-selection Hamiltonian is $-N(M^2+2g\bar X)/2$, $M=-\bar Y$ on all $N$ cells. Project its ground vector onto $M>0$ and normalize. At $g=0.6$, the signed entropy change from $-\pi/2$ to $\pi/2$ in bits per observed cell at $q=2$ is
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$N$ & Original & Rephased & Rephased $\Var R$ at 0 & Invariant $\avg J$\\
+\midrule
+3 & 0.6880 & $-0.5762$ & 0.6880 & 0.0940\\
+5 & 0.6373 & $-0.2647$ & 0.5396 & 0.0596\\
+7 & 0.6361 & $-0.1451$ & 0.5113 & 0.0660\\
+9 & 0.6542 & $-0.0826$ & 0.5176 & 0.0755\\
+Limit & 0.8000 & 0 & 0.6400 & 0.1280\\
+\bottomrule
+\end{tabular}
+\end{center}
+\capn{Here $J=-\ii(T-T^\dagger)$ with $T=L_1L_2L_N^\dagger$ and $L_i=(Z_i-\ii Y_i)/2$. The limiting row uses the ordered-phase derivation in \emph{Arrow of Time} and Sections 1--2. The tests are floating-point checks. The arguments in this follow-up are analytical and have not been verified in Lean or independently peer-reviewed.}
+\end{document}
+

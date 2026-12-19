@@ -1,0 +1,79 @@
+\head{C1}{When a choice becomes an energy label}
+
+A stationary mixture may show many different choices even when almost every occupied energy determines which one is seen. This distinction matters if the proposed observer must work within a fixed energy sector. Here each fragment attempts to record the \emph{whole} choice. We allow correlated errors and arbitrary excited states.
+
+\sub{A sharp threshold with perfect copies}
+Let $H=\sum_b h_b$ be finite. On each of $m$ disjoint fragments measure a projective record with a common finite alphabet. Each term touches at most $k$ fragments. Other degrees of freedom are unrestricted. Suppose $[H,\rho]=0$ and all $m$ answers always agree.
+
+\take{If $m>2k$, conditioning on any recorded answer leaves a stationary state. Within an energy eigenspace every occupied alternative gives an orthogonal vector at that same energy. In a simple spectrum the answer is determined by the energy, even if its unconditional distribution looks perfectly random.}
+
+To prove this, diagonalize $\rho$ within each occupied energy. Every resulting vector $\psi$ of positive weight has perfect agreement, since the probability of a disagreement is nonnegative. Split $\psi=\sum_a\psi_a$ by unanimous answer. For energy $\lambda$, every term of $(H-\lambda)\psi_a$ lies in the sector with a strict majority for $a$. At most $k$ answers can have changed. These majority sectors are mutually orthogonal. Since the residuals sum to zero, each vanishes. Summing over the mixture proves stationarity of every branch, including branches of a non-pure state.
+
+\sub{A local pin can select a label}
+Suppose $\psi$ is a pure ground state whose nonzero $\psi_a$ span the entire ground space. Adding any positive multiple of $I-P_{j,a}$ at fragment $j$, where $P_{j,a}$ tests letter $a$, selects the normalized $\psi_a$ as unique ground state. Indeed the new ground space is precisely the intersection with the range of that projector. Yet every operator missing even one fragment has zero matrix elements between different $\psi_a$, because the untouched record distinguishes them. A local change of the constraint selects a solution. A local unitary on the fixed state cannot switch the complete record.
+
+\sub{Why strict inequality matters}
+Take $m=2k$ qubits with $k\ge2$. Let $H_0$ count neighboring disagreements along a chain and $V$ be the product of Pauli $X$ on the left half minus the corresponding product on the right. For $0<s<1/2$, the balanced plus superposition of the two unanimous strings is a simple eigenvector of $H_0+sV$ at zero. Neither unanimous string is an eigenvector.
+
+Indeed, on the complement of the unanimous pair the compression of $H_0+sV$ is strictly positive since $\|V\|\le2$. The unanimous block vanishes. Eliminating the complement thus leaves the negative of a positive quadratic form in the off-diagonal coupling. Its kernel is precisely the plus superposition because $V$ couples only the minus superposition to the complement.
+
+\capn{The half-size threshold for these cat states and closely related constructions appear in \ar{1105.0587}{Facchi et al.} The argument above applies to arbitrary record projectors with any additional environment. It does not require a unique ground state.}
+
+\head{C2}{A quantitative test for imperfect records}
+
+Assume $m\ge4k$, $m\ge2$, and $\sum_{b:\,b\text{ touches }j}\|h_b\|\le g$ for each fragment $j$. Let $B_a$ be the fraction of records showing $a$, a commuting family of operators. Take $X$ to be a most frequent symbol with ties resolved by a fixed rule, or an additional jointly readable label. Write $\pi$ for its law, $u=\Pr(B_X<7/8)$. For the most frequent symbol, $u\le8\epsilon$ if $\epsilon$ is the mean disagreement of a random distinct pair. Indeed $1-\max_a B_a\le1-\sum_a B_a^2$ pointwise.
+
+\sub{A collective reading with a small commutator}
+Define $F_a=\min(1,\max(0,8B_a-4))$. Their supports are orthogonal and $\sum_a F_a^2\le I$. For each $h_b$, split into blocks by the untouched records. If $k_b$ fragments are touched, the range of $F_a$ in a block has width at most $8k_b/m$. Subtract its midpoint in the commutator. Summing over $b$ gives $\|[H,F_a]\|\le8g$.
+
+The commutator annihilates all input configurations except possibly $1/4<B_a<7/8$, because a term changes the fraction by at most $1/4$. At most three such symbols occur on any configuration and none occurs if $B_X\ge7/8$. Thus, with $\|\cdot\|_2$ the Hilbert--Schmidt norm,
+\[
+     \sum_a\|[H,F_a]\sqrt\rho\|_2^2\le192g^2u .
+\]
+This bound does not require stationarity. Put $\sigma=\|(H-\lambda)\sqrt\rho\|_2$ for any chosen energy $\lambda$. The triangle inequality in the direct sum over $a$ gives
+\[
+       \sum_a\|(H-\lambda)F_a\sqrt\rho\|_2^2
+           \le(\sigma+\sqrt{192u}\,g)^2 .
+\]
+
+\sub{Conditioning approximately preserves stationarity}
+If $[H,\rho]=0$, the unnormalized $W_a=F_a\rho F_a$ satisfy
+\[
+    \sum_a \|[H,W_a]\|_1 \le 2\sqrt{192u}\,g .
+\]
+Indeed each commutator splits into $[H,F_a]\rho F_a$ and its negative adjoint. Apply the trace-norm product bound, Cauchy--Schwarz over $a$ and $\sum_a\tr W_a\le1$. Rare normalized branches need not individually be stable.
+
+\sub{Concentration in one energy band}
+Let $D$ count eigenvalues with multiplicity between $\lambda-r$ and $\lambda+r$, $r>0$. Let $M_D(\pi)$ sum the $D$ largest probabilities, padding with zeros.
+
+\take{$\displaystyle M_D(\pi)\ \ge\ 1-u-\frac{(\sigma+\sqrt{192u}\,g)^2}{r^2}.$}
+
+The proof on C3 works even when the residual vectors overlap. It also covers coherent states of small energy spread. The number 192 is a convenient uniform constant with no claim of optimality.
+
+\head{C3}{What an observer can infer from energy}
+
+\sub{Proof of the band bound}
+Let $P$ be the band projection, $R_a$ the support projection of $F_a$ and $W_a=F_a\rho F_a$. Write $w_a=\tr W_a$, $z_a=\Pr(X=a,B_a<7/8)$ and $e_a=\tr[(I-P)W_a]$. On successful records $F_X=1$, so $\pi_a\le w_a+z_a$. The spectral theorem and C2 give $\sum_a e_a\le(\sigma+\sqrt{192u}\,g)^2/r^2$.
+
+Set $t_a=\min(1,\tr PR_a)$. Then $\sum_a t_a\le D$. Since $W_a\le w_a R_a$, we have $w_a-e_a\le w_a t_a$, hence $\pi_a(1-t_a)\le z_a+e_a$. The sum $\sum_a\pi_a t_a$ is maximized by assigning unit weight to the $D$ likeliest letters. Summing proves C2.
+
+\sub{Apply the bound to a general stationary state}
+Measure energy first with its spectral projections. This leaves the unconditioned stationary state unchanged. Given energy $\lambda$, let $D_\lambda$ be its band count at radius $r$. Conditional energy spread is zero. Choose the $D_\lambda$ most likely answers as a list $L_\lambda$. Averaging the conditional bounds gives
+\[
+             \Pr(X\notin L_\lambda)\le u\,[1+192(g/r)^2].
+\]
+In a simple spectrum with $r$ below the minimum spacing, the lists are singletons. Dense spectra can make this prediction weak. Conversely a fair $n$-bit label within a fixed energy requires at least $2^n(1-u[1+192(g/r)^2])$ nearby levels. If conditional copy errors are independent with probabilities at most $p<1/8$, Hoeffding's inequality gives $u\le e^{-2m(1/8-p)^2}$. For $g>0$ and $u>0$ take $r=g u^{1/4}$. Then the missing fraction is at most $u+192\sqrt u$, even in an exponentially narrow band in this independent-error regime.
+
+\sub{A law that preserves records can leave their odds free}
+In C1, arbitrary mixtures of the conditional branches remain stationary under the same $H$. For one pure eigenstate, arbitrary superpositions of its normalized branches even retain the same energy. Two recorded fair independent bits can therefore be reweighted to $q(x,y)=(1+\theta(-1)^{x+y})/4$, $|\theta|\le1$, retaining both fair marginals and changing their correlation. Stationarity alone cannot force independence in this regime.
+
+For imperfect copies, take any distribution $q$ supported where $w_a>0$. The state $\tau=\sum_{a:w_a>0} q_aW_a/w_a$ has exactly the majority law $q$ because $F_a$ vanishes outside a strict majority for $a$. The C2 commutator argument with these weights gives
+\[
+            \|[H,\tau]\|_1\le 16\sqrt3\,g
+                   \sqrt{u\sum_{a:w_a>0}q_a^2/w_a}.
+\]
+This only controls approximate stationarity when the chosen branches have sufficient weight.
+
+These tests apply equally to records of a common cause. Energy predictability is a diagnostic of the state. An inhabitant may have no way of measuring global energy or changing a label.
+
+\capn{In \texttt{Rigid.lean} the matrix support argument, vote inequalities and list bound given projection budgets are checked. The operator norm estimates and spectral interpretation are written arguments.}
