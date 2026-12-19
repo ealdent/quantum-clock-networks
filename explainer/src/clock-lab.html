@@ -19,6 +19,7 @@
       <button data-lab="apparatus" aria-pressed="false">Timing reference</button>
       <button data-lab="universal" aria-pressed="false">One detector</button>
       <button data-lab="tolerance" aria-pressed="false">Error tolerance</button>
+      <button data-lab="event" aria-pressed="false">Grouped answers</button>
     </div>
     <div data-pane="records">
       <h3>Can you recover the arrows?</h3>
@@ -854,6 +855,53 @@
         <a href="#emergence/158">Full operator</a>
         <a href="#emergence/159">Six ticks</a>
         <a href="#check/time/check_clock_tolerance">Test →</a>
+      </div>
+    </div>
+    <div data-pane="event" hidden>
+      <h3>What if the reader combines answers?</h3>
+      <p>Report the difference A − B around the dial. A reader can then ask if that difference belongs to any group of k offsets. Choose how large a group must pass the energy test. Bigger groups can make the test harder until they reach half the dial.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="eventChart" viewBox="0 0 340 332" role="img" aria-labelledby="eventTitle"></svg>
+          <figcaption><span class="clock-solid">■ Yes, in the group</span><span>□ No</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="eventTicks">Ticks per dial <output id="eventD" for="eventTicks"></output></label>
+          <input type="range" id="eventTicks" min="2" max="12" value="6">
+          <label for="eventCount">Group size k <output id="eventK" for="eventCount"></output></label>
+          <input type="range" id="eventCount" min="1" max="5" value="3">
+          <div class="lab-row">
+            <button data-group-test="single">One answer</button>
+            <button data-group-test="all">Every group</button>
+          </div>
+          <label for="eventError">Allowed error ε <output id="eventE" for="eventError"></output></label>
+          <input type="range" id="eventError" min="0" max="1" step="0.001" value="0.1">
+          <div class="lab-row">
+            <button data-group-error="0">Exact</button>
+            <button data-group-error="0.1">0.1</button>
+            <button data-group-error="0.75">0.75</button>
+            <button data-group-error="1">1</button>
+          </div>
+          <p id="eventExample"></p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Blind guess</dt><dd id="eventBase"></dd></div>
+        <div><dt>Best score</dt><dd id="eventScore"></dd></div>
+        <div><dt>Read directly</dt><dd id="eventMix"></dd></div>
+        <div><dt>Perfect at ε</dt><dd id="eventCost"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="eventStatus"></strong><span id="eventWhy"></span>
+      </div>
+      <p id="eventCompare"></p>
+      <small>Every input pair is equally likely. The detector has global access, preserves the sharp settings exactly and faces the error test at one extra uniform setting. Unit coupling. The score counts the exact offset on every run, including when the detector guesses. Grouping the labels tests the measurement, while scoring still uses the original report.</small>
+      <div class="lab-footer">
+        <a href="#emergence/161">Guarantee</a>
+        <a href="#emergence/163">One change</a>
+        <a href="#emergence/165">Offset proof</a>
+        <a href="#emergence/168">Six ticks</a>
+        <a href="#check/time/check_clock_event">Test →</a>
       </div>
     </div>
   </section>

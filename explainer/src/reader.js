@@ -33,7 +33,8 @@
     [124, "Coherent access to a record"], [129, "Invariant observations"],
     [132, "Paying for a timing reference"], [137, "Small energy spread"], [140, "Mixtures and precision"],
     [143, "One detector across interventions"], [147, "The local observer"], [149, "Partial support"], [151, "Conservation errors"],
-    [153, "Per-answer error"], [156, "Optimal decision"], [158, "Full detector cost"], [160, "Grouped answers"]
+    [153, "Per-answer error"], [156, "Optimal decision"], [158, "Full detector cost"], [161, "Grouped answers"],
+    [163, "A single change"], [164, "Hardest question"], [165, "Optimal offset"], [168, "Six-tick comparison"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

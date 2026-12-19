@@ -6,7 +6,7 @@ In brief, a supplied local rule can select coherent histories with a readable pa
 
 A [Bell experiment](../../explainer/index.html#time?lab=bell) distinguishes coherent opposite orders from a classical lottery with identical snapshot probabilities. [Two internal observers](../../explainer/index.html#time?lab=memory) can store settings and answers with the same conditional predictions as a particular local intervention. Forcing the settings has a calculable energy cost. The [two-ring construction](../../explainer/index.html#emergence/65) gives exact samples of quantum evolution with no coupling between the rings. The [same stationary preparation](../../explainer/index.html#time?lab=twins) can fail or pass depending on the detector. With [more rings](../../explainer/index.html#time?lab=register) each clock can tell the other’s time exactly. A separate joint measurement reads the relative offset while respecting total energy. A [static interaction](../../explainer/index.html#emergence/91) selects the synchronized state uniquely above a sharp coupling threshold.
 
-A [third observer](../../explainer/index.html#time?lab=memory-copy) needs a quantifiable interaction to predict the shared tick from a separate stationary memory. Allowing some mismatches leads to a [sharp limit on three-way agreement](../../explainer/index.html#time?lab=triple) without interaction. Two [internal switches](../../explainer/index.html#time?lab=offset) can write the relative displacement while preserving free energy. [Coherent access](../../explainer/index.html#time?lab=flag) improves detection, unless the observer must commute with the entire interacting law or the other setting masks the first. Reproducing the best coherent local readout with a conserving apparatus requires [unbounded reference spread](../../explainer/index.html#emergence/141) in the limit. A [single detector](../../explainer/index.html#emergence/143) conserving energy across the sharp baseline and a joint full-support test is blind to the entire legal subspace at fixed reference state. The [price of perfect guesses](../../explainer/index.html#emergence/153) under one extra uniform test decreases with the number of labels if conservation error is assessed separately for each pair. None of these results establishes a preferred flow of time.
+A [third observer](../../explainer/index.html#time?lab=memory-copy) needs a quantifiable interaction to predict the shared tick from a separate stationary memory. Allowing some mismatches leads to a [sharp limit on three-way agreement](../../explainer/index.html#time?lab=triple) without interaction. Two [internal switches](../../explainer/index.html#time?lab=offset) can write the relative displacement while preserving free energy. [Coherent access](../../explainer/index.html#time?lab=flag) improves detection, unless the observer must commute with the entire interacting law or the other setting masks the first. Reproducing the best coherent local readout with a conserving apparatus requires [unbounded reference spread](../../explainer/index.html#emergence/141) in the limit. A [single detector](../../explainer/index.html#emergence/143) conserving energy across the sharp baseline and a joint full-support test is blind to the entire legal subspace at fixed reference state. The [price of perfect guesses](../../explainer/index.html#emergence/153) under one extra uniform test decreases with the number of labels if conservation error is assessed separately for each pair. Protecting [every grouping](../../explainer/index.html#emergence/161) keeps that cost near the coupling magnitude. None of these results establishes a preferred flow of time.
 
 ## 1. What would count as the emergence of time?
 
@@ -14,7 +14,7 @@ Suppose a single state describes the whole network and never changes under its H
 
 The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two writes, a flip and an order. Here a local rule decides **which configurations are coupled**, without a list of events or a designated first site. A history means a pattern of mutually consistent records. The amplitudes refer to configurations, not to a random movie of configurations.
 
-### Seventeen tests
+### Eighteen tests
 
 1. **Selection.** Include inconsistent records and cycles in the basis. Does the lowest energy force a consistent order? [Yes for one local flip rule](../../explainer/index.html#emergence/4). Yet the [range of its responses](../../explainer/index.html#emergence/6) is severely limited.
 2. **Accessible order.** Can distant inputs matter and can we deduce direction after hiding the clocks? On a frustrated ring the answer depends on which records are accessible. [Keeping settings](../../explainer/index.html#proof/ClockNetwork.Records.certified_limit) gives a limiting mean of two certified arrows per three sites. [Hiding them](../../explainer/index.html#proof/ClockNetwork.Records.output_law) can erase every clue to the origin.
@@ -38,6 +38,8 @@ The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two
 16. **One detector across interventions.** A common detector can read the input dials directly when only sharp settings are required. [A joint superposition](../../explainer/index.html#time?lab=universal) removes even that possibility. With partial support, [connected groups determine the exact score](../../explainer/index.html#emergence/150).
 
 17. **An error allowance for each answer.** A [uniform joint setting](../../explainer/index.html#time?lab=tolerance) gives an exact tradeoff between conservation and success. The [optimal measurement](../../explainer/index.html#emergence/157) needs no reference. Combining several answers into one event can increase its error.
+
+18. **Grouping answers.** [The best offset score](../../explainer/index.html#time?lab=event) depends on which sets of answers must obey the same energy bound. With every group tested, [perfect recovery](../../explainer/index.html#emergence/161) costs the coupling magnitude at any even number of ticks.
 
 ### What is given at the start?
 
@@ -4625,10 +4627,176 @@ $$
 $$
 With both sources ready, the two uniform-source penalties have sum zero on the first vector and two on the second. Their commutator with that projector therefore has norm **at least one** at unit coupling. The two vectors are orthogonal. All other terms commute with a diagonal reading of the sources. The increase is already present in the same detector, without a change to the clock or reference.
 
-Consequently a tolerance for each answer must specify the final alphabet. One could demand the bound for every event, including all ways of merging outcomes. It would be unsafe to use the perfect-reading threshold of [§153](../../explainer/index.html#emergence/153) for that stronger test.
+Consequently a tolerance for each answer must specify the final alphabet. One could demand the bound for every event, including all ways of merging outcomes. The [stronger test](../../explainer/index.html#emergence/161) has a different sharp threshold.
 
 ### Numerical cross-checks
 
 The [experiment](../../explainer/index.html#check/time/check_clock_tolerance) varies $d$ from 2 through 12 and independently minimizes the cost for fixed $t$, then searches for the largest affordable $t$. It checks the full 256-dimensional two-tick matrix with both signs of the coupling, the different ready sectors, and nonsymmetric measurements with a degenerate reference spectrum. The parity check uses the sum of the selected projectors. [Try the three regions](../../explainer/index.html#time?lab=tolerance) and compare the probability of a particular wrong answer to the total mass of errors.
 
 **Files** [check_clock_tolerance.py](check_clock_tolerance.py)
+
+## 161. An error budget that survives combining answers
+
+Suppose an observer publishes the offset between two clock dials. A reader can ask whether the offset lies in a chosen set, even after the observer finishes. If the conservation guarantee is to survive that step, it must hold for the sum of the effects in the set. [Compare the tests](../../explainer/index.html#time?lab=event).
+
+We keep the setup of [§153](../../explainer/index.html#emergence/153). The same global measurement with a fixed independent reference must conserve the sharp settings exactly. At the extra uniform joint setting require, for each tested event $S$,
+$$
+ T_S=\sum_{i\in S} T_i,\qquad
+ \|[T_S,J_+]\|_{\mathrm{op}}\le\varepsilon .
+$$
+A binary test has the same error for yes and no since their effects add to identity. For many outcomes the distinction between separate answers and **every event** matters.
+
+### What can be recovered
+
+Put $p_*=\lfloor d/2\rfloor/d$ and define
+$$
+ G(p)=2|a|\sqrt{p(1-p)},\qquad G_*=G(p_*).
+$$
+
+* With every event tested, the exact threshold for perfect recovery is $G_*$ for [both input labels](../../explainer/index.html#proof/ClockNetwork.Event.perfect) and also for [their difference](../../explainer/index.html#proof/ClockNetwork.Event.lag_perfect). It equals $|a|$ when $d$ is even.
+* With a smaller allowance, the optimal [offset success](../../explainer/index.html#proof/ClockNetwork.Event.best) is
+$$
+ \frac{1+(d-1)\min(1,\varepsilon/G_*)}{d}.
+$$
+* Testing each offset separately replaces $G_*$ by $G(1/d)$. The per-pair threshold in [§153](../../explainer/index.html#emergence/153) is different again. The alphabet and permitted combinations are part of the experiment.
+
+These results concern the response probabilities of a single measurement when the inputs are definite and uniformly distributed. The coherent setting is a conservation test. It is never counted as an additional pair to guess.
+
+**Files** [ClockEventGroups.lean](ClockEventGroups.lean) · [ClockEventThreshold.lean](ClockEventThreshold.lean)
+
+## 162. What one row of the detector can reveal
+
+For a direct yes probability $f(q)\in[0,1]$ at each pair $q$, use the [diagonal effect](../../explainer/index.html#proof/ClockNetwork.Event.test_reads) on the input registers. At the extra setting only the two uniform selectors contribute to its commutator. Fix all other coordinates and look along one line of the grid.
+
+Let $e$ be the unit uniform vector on that line and $w_i=(f_i-c)e_i$ for a real constant $c$. Removing the coupling and an inessential sign, the [line operator](../../explainer/index.html#proof/ClockNetwork.Event.line_eq) is
+$$
+ K=e w^\dagger-w e^\dagger .
+$$
+A constant shifts $w$ along $e$ and cancels from $K$. Taking $c$ equal to the mean makes $w$ orthogonal to $e$. On their span $K$ is a rotation by a right angle times $\|w\|$ when $w\ne0$, and it vanishes outside. Thus its squared norm is the variance of the response along the line. Lean proves the [upper bound](../../explainer/index.html#proof/ClockNetwork.Event.line_bound) for any centering constant. The vector $e$ witnesses equality at the mean.
+
+### Two simultaneous directions
+
+For a zero-or-one question with $k$ yes entries on a line, the variance is [exactly](../../explainer/index.html#proof/ClockNetwork.Event.at_fraction) $(k/d)(1-k/d)$. Its [maximum](../../explainer/index.html#proof/ClockNetwork.Event.highest) occurs at a nearest integer to $d/2$. On each fixed flag, device and reference slice, either direction may be off. Add the two line bounds in norm. This [bounds every binary grouping](../../explainer/index.html#proof/ClockNetwork.Event.group_bound) of a direct pair reading by $G_*$ on the whole space, including all illegal words.
+
+**Files** [ClockEventPair.lean](ClockEventPair.lean) · [ClockEventLine.lean](ClockEventLine.lean) · [ClockEventCoin.lean](ClockEventCoin.lean) · [ClockEventSlices.lean](ClockEventSlices.lean) · [ClockEventAny.lean](ClockEventAny.lean) · [ClockEventHalves.lean](ClockEventHalves.lean)
+
+## 163. A sharp test of a single change
+
+Hold B fixed at $y$ and replace $x$ by $z\ne x$ on A. For an arbitrary yes effect $T$, let $f(q)$ denote its yes probability on input $q$. The [largest possible contrast](../../explainer/index.html#proof/ClockNetwork.Event.binary) is
+$$
+ |f(x,y)-f(z,y)|_{\max}
+ =\min\left(1,\frac{\sqrt{2d}\,\varepsilon}{|a|}\right).
+$$
+Here we require the single yes-or-no question to pass. This improves the [single-entry estimate](../../explainer/index.html#emergence/151).
+
+### Use the whole row as one probe
+
+Compress $[T,J_+]$ to the initial cells with the fixed reference. By [§154](../../explainer/index.html#emergence/154) its real matrix $C$ has entries $(a/d)(f(w)-f(q))$ from column $w$ to row $q$ on neighboring pairs. [Diagonal real parts vanish](../../explainer/index.html#proof/ClockNetwork.Event.diagonal) by skew symmetry. On real coefficient vectors,
+$$
+ |u^T C v|\le\varepsilon\|u\|\|v\|.
+$$
+Use the row indicator for $u$ and the signed difference of the two chosen cells for $v$. Their norms are $\sqrt d$ and $\sqrt 2$. All other responses [cancel](../../explainer/index.html#proof/ClockNetwork.Event.difference), leaving $a(f(x,y)-f(z,y))$. The probability range supplies the remaining cap of one.
+
+### A binary rule that attains it
+
+Call the displayed maximum $\lambda$. Answer yes with probability $(1+\lambda)/2$ at $x$, $(1-\lambda)/2$ at $z$, and $1/2$ elsewhere. Ignore B. The line variance is [exactly](../../explainer/index.html#proof/ClockNetwork.Event.tilted_cost) $\lambda^2/(2d)$. The [one-dial bound](../../explainer/index.html#proof/ClockNetwork.Event.single) puts its error within budget. At six ticks and unit coupling, $\varepsilon=0.0001$ allows a probability difference of approximately $0.0003464102$.
+
+**Files** [ClockEventMatrix.lean](ClockEventMatrix.lean) · [ClockEventSigns.lean](ClockEventSigns.lean) · [ClockEventBound.lean](ClockEventBound.lean) · [ClockEventOptimal.lean](ClockEventOptimal.lean)
+
+## 164. The hardest question about a pair
+
+Choose a binary pattern $F$ with a fraction $p$ of yes cells on **every** row and column, where $0<p<1$. For example, ask whether $x+y$ modulo $d$ belongs to a set of $k$ residues. Translation is a bijection, so [every line has density](../../explainer/index.html#proof/ClockNetwork.Event.sum_regular) $p=k/d$.
+
+For a detector with actual yes probability $f(q)$ define
+$$
+ B=\frac{\sum_q (F(q)-p) f(q)}{d^2 p(1-p)} .
+$$
+Under uniform inputs, $B$ is the difference between the average yes rates on the two true classes. Perfect classification gives $B=1$.
+
+### Eliminate the two marginal responses
+
+Take $v$ to be the all-ones vector and $u=F-p$ in the [bilinear bound](../../explainer/index.html#proof/ClockNetwork.Event.bilinear). Each output $(Cv)_q$ equals $a$ times the sum of the row and column means of $f$ minus $2af(q)$. Both means [cancel](../../explainer/index.html#proof/ClockNetwork.Event.cancel) against $u$. Since $\|v\|=d$ and $\|u\|=d\sqrt{p(1-p)}$, the remaining term gives the reference-independent [contrast inequality](../../explainer/index.html#proof/ClockNetwork.Event.response_bound)
+$$
+ G(p)|B|\le\varepsilon .
+$$
+
+A perfect pair reading would answer the question for $k=\lfloor d/2\rfloor$ perfectly, so it costs at least $G_*$. [§162](../../explainer/index.html#emergence/162) proves the matching upper bound. For [even $d$](../../explainer/index.html#proof/ClockNetwork.Event.even) the price is $|a|$. For [odd $d$](../../explainer/index.html#proof/ClockNetwork.Event.odd_sq) it is $|a|\sqrt{1-1/d^2}$. In either case the price tends to $|a|$ at fixed coupling. This resolves the [parity example](../../explainer/index.html#emergence/160) for every possible joint detector.
+
+The proof also covers imperfect guesses. Correctly reporting a pair guarantees correct group membership. The [resulting bound](../../explainer/index.html#proof/ClockNetwork.Event.robust) on pair success is $1-p_*(1-\varepsilon/G_*)$. Reporting just the difference of the pair gives [a stronger restriction](../../explainer/index.html#proof/ClockNetwork.Event.pair_bound_by_lag) below. Neither argument claims an exact intermediate score for both labels with every group tested.
+
+**Files** [ClockEventRegular.lean](ClockEventRegular.lean) · [ClockEventCorrelation.lean](ClockEventCorrelation.lean) · [ClockEventSignal.lean](ClockEventSignal.lean) · [ClockEventUnion.lean](ClockEventUnion.lean) · [ClockEventAccuracy.lean](ClockEventAccuracy.lean)
+
+## 165. Guess the offset without guessing the two settings
+
+The intervention [writes the difference](../../explainer/index.html#emergence/109) $D(q)=x-y$ modulo $d$. Suppose the observer has the same global access as before but now reports only this difference. Fix an integer $1\le k<d$. Impose the error bound on every group of $k$ possible reports. Continue to require positivity, normalization and exact conservation of the sharp settings for every answer.
+
+Let $P(j\mid q)$ be the report probabilities and $A$ the mean of $P(D(q)\mid q)$ over all inputs. The [exact maximum](../../explainer/index.html#proof/ClockNetwork.Event.with_size) is
+$$
+ \begin{aligned}
+ A_{\max}&=\frac{1+(d-1)\lambda}{d},\\
+ \lambda&=\min(1,\varepsilon/G(k/d)).
+ \end{aligned}
+$$
+In particular this covers $k=1$. It is the optimal probability of guessing the offset on **every run**. There is no conditioning on the stored flag. This observer can see both source registers, which is a different access assumption from [a local pointer](../../explainer/index.html#emergence/124).
+
+### Reduction to binary questions
+
+Choose a set $S$ of $k$ offsets. Define $F_S$ to indicate whether the true difference lies in $S$. It [has density](../../explainer/index.html#proof/ClockNetwork.Event.same_density) $p=k/d$ in every row and column. The probability that the reported difference lies in $S$ is
+$$
+ f_S(q)=\sum_{j\in S} P(j\mid q).
+$$
+The [previous bound](../../explainer/index.html#emergence/164) gives $B_S\le\varepsilon/G(p)$ for each such set. We need to relate these binary contrasts to $A$ without assuming symmetry of the original errors.
+
+**Files** [ClockEventLag.lean](ClockEventLag.lean) · [ClockEventLagUpper.lean](ClockEventLagUpper.lean)
+
+## 166. Shuffling the question removes the unknown error pattern
+
+Shuffle a fixed set of $k$ labels by a uniform random permutation. Write $I_i$ for membership of label $i$ in the shuffled set. Each label is [present with probability](../../explainer/index.html#proof/ClockNetwork.Event.frequency) $p$. For a true label $i$ and report $j$,
+$$
+ \mathbb E[(I_i-p)I_j]=
+ \begin{cases}
+ p(1-p) & j=i,\\
+ -\frac{p(1-p)}{d-1} & j\ne i .
+ \end{cases}
+$$
+The first case uses $I_i^2=I_i$. The second follows because all the other labels can be [exchanged](../../explainer/index.html#proof/ClockNetwork.Event.common_value) while fixing $i$. The sum over $j$ vanishes since the number of yes labels is constant. This is sampling without replacement.
+
+Multiply each identity by $P(j\mid q)$ with $i=D(q)$ and sum over reports, then over inputs. All wrong probabilities for that input enter only through their total. Lean [evaluates the sum](../../explainer/index.html#proof/ClockNetwork.Event.average) over the permutation group, giving
+$$
+ \mathbb E[B_S]=\frac{dA-1}{d-1}.
+$$
+Every $B_S$ obeys the upper bound from [§165](../../explainer/index.html#emergence/165). Taking the expectation proves the required ceiling. The shuffling is part of the proof. No randomized choice of the actual intervention or exchangeability of the physical detector has been assumed.
+
+**Files** [ClockEventShuffle.lean](ClockEventShuffle.lean) · [ClockEventCovariance.lean](ClockEventCovariance.lean) · [ClockEventAverage.lean](ClockEventAverage.lean)
+
+## 167. A detector that meets every group constraint
+
+With probability $\lambda$ read the source labels and report their true difference. Otherwise give an independent uniform answer. For any set $S$ of possible answers its effect is
+$$
+ T_S=\lambda\,\Pi_S+
+ (1-\lambda)\frac{|S|}{d}\,\mathbf 1 ,
+$$
+where $\Pi_S$ projects onto inputs with difference in $S$. This is a single [normalized detector](../../explainer/index.html#proof/ClockNetwork.Event.normalized) before any question is chosen. The constant term [drops out](../../explainer/index.html#proof/ClockNetwork.Event.blend_defect) of the commutator. Every line of $\Pi_S$ has the same density, so [the whole error](../../explainer/index.html#proof/ClockNetwork.Event.priced) is at most $\lambda G(|S|/d)$.
+
+For sets of fixed size $k$, take $\lambda=\min(1,\varepsilon/G(k/d))$. This proves [attainment](../../explainer/index.html#proof/ClockNetwork.Event.meets). To handle **every** set at once, use $G_*$ in place of $G(k/d)$. The same detector [passes all tests](../../explainer/index.html#proof/ClockNetwork.Event.all_accepted) and saturates the bound at the group size closest to half.
+
+A detector that reports both inputs under every group constraint can [always be used](../../explainer/index.html#proof/ClockNetwork.Event.forget_valid) to report the difference. Any correctly identified pair yields a correct difference. Consequently the optimum for the offset also [bounds the pair score](../../explainer/index.html#proof/ClockNetwork.Event.pair_bound_by_lag). The reverse conversion would require more information.
+
+**Files** [ClockEventDialQuestion.lean](ClockEventDialQuestion.lean) · [ClockEventRandom.lean](ClockEventRandom.lean) · [ClockEventLagOptimal.lean](ClockEventLagOptimal.lean) · [ClockEventLagAll.lean](ClockEventLagAll.lean) · [ClockEventForget.lean](ClockEventForget.lean)
+
+## 168. What six ticks tell an observer
+
+At $d=6$, $a=1$ and $\varepsilon=0.1$, the exact rates depend on the question. Each row refers to its own measurement task.
+
+* **Name both inputs**, checking only individual pairs. The [best score](../../explainer/index.html#emergence/159) is about $24.93\%$ and perfect reading costs $\sqrt{10}/6$ per pair.
+* **Name the difference**, checking only individual offsets. The [score](../../explainer/index.html#proof/ClockNetwork.Event.six_single) is $1/6+\sqrt5/20$, about $27.85\%$. The [perfect threshold](../../explainer/index.html#proof/ClockNetwork.Event.six_one) is $\sqrt5/3$.
+* **Name the difference**, checking every group. The [score](../../explainer/index.html#proof/ClockNetwork.Event.six_quarter) is exactly $1/4$, up from a blind $1/6$. The price of perfect reading is [one](../../explainer/index.html#proof/ClockNetwork.Event.six_fee).
+* **Name both inputs**, checking every group. Perfect reading also costs one. At this intermediate allowance the individual-pair ceiling still applies, since singletons are groups too.
+
+### Checks and interpretation
+
+The [independent calculation](../../explainer/index.html#check/time/check_clock_event) enumerates every binary response table up to four ticks, exploiting equal costs for complements. It computes singular values for offset groups through twelve ticks. Through six ticks it maximizes over arbitrary stochastic tables with only the relevant coherent-probe inequalities, testing sizes through half the alphabet. This relaxation agrees with the physical construction. The program separately checks that construction on the source slices.
+
+[Change the number of ticks or the tested group](../../explainer/index.html#time?lab=event). At fixed coupling the price of a single offset falls toward zero, while protecting all combinations keeps the perfect threshold near $|a|$. The calculations expose a possible source of apparent time information. An observer with access to the controls can reconstruct a difference without watching time pass. The [local observer with exact sharp conservation](../../explainer/index.html#emergence/147) is still blind. To test for time available from the clock itself, it matters which degrees of freedom the observer can read.
+
+**Files** [ClockEventRates.lean](ClockEventRates.lean) · [check_clock_event.py](check_clock_event.py)

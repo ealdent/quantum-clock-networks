@@ -1180,6 +1180,49 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.Tolerance.best")
     goto("time?lab=tolerance")
     print("PASS: per-answer tolerance, both regimes and perfect reading from two through twelve ticks", flush=True)
+
+    goto("time?lab=event")
+    expect(find("#eventD")).to_have_text("6")
+    expect(find("#eventK")).to_have_text("3")
+    expect(find("#eventMix")).to_have_text("10.00%")
+    expect(find("#eventScore")).to_have_text("25.00%")
+    expect(find("#eventCost")).to_have_text("1.000000")
+    center("#eventChart")
+    capture("clock-event")
+    find('[data-group-test="single"]').click()
+    expect(find("#eventK")).to_have_text("1")
+    expect(find("#eventScore")).to_have_text("27.85%")
+    expect(find("#eventCost")).to_have_text("0.745356")
+    find('[data-group-error="0.75"]').click()
+    expect(find("#eventScore")).to_have_text("100.00%")
+    find('[data-group-test="all"]').click()
+    expect(find("#eventScore")).to_have_text("79.17%")
+    find('[data-group-error="0"]').click()
+    expect(find("#eventScore")).to_have_text("16.67%")
+    expect(find("#eventWhy")).to_contain_text("uniform guess")
+    find('[data-group-error="0.1"]').click()
+    for d in (2, 5, 6, 7, 12):
+        find("#eventTicks").fill(str(d))
+        expect(find("#eventK")).to_have_text(str(d//2))
+        for k in range(1, d):
+            find("#eventCount").fill(str(k))
+            cost = 2*math.sqrt(k*(d-k))/d
+            expect(find("#eventCost")).to_have_text(f"{cost:.6f}")
+            expect(find("#eventScore")).to_have_text(f"{100*(1+(d-1)*.1/cost)/d:.2f}%")
+            expect(find("#eventTitle")).to_contain_text(f"{k} per row and column")
+            expect(find('#eventChart rect[fill="var(--sea)"]')).to_have_count(d*k)
+        find('[data-group-test="all"]').click()
+    center("#eventChart")
+    capture("clock-event-twelve")
+    find("#eventTicks").fill("6")
+    find("#eventError").fill("0.05")
+    expect(find("#eventScore")).to_have_text("20.83%")
+    find('[data-group-error="0.1"]').click()
+    goto("emergence/161")
+    find('.derivation a[href="#proof/ClockNetwork.Event.best"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Event.best")
+    goto("time?lab=event")
+    print("PASS: binary group counts, rounding, complements and exact offset scores", flush=True)
     find('#clockIndex a[href="#emergence/27"]').click()
     find('.derivation a[href="#proof/ClockNetwork.Records.universal_iff"]').click()
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.Records.universal_iff")
@@ -1369,7 +1412,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#phaseArc .tip")).to_have_count(2)
     center(".prediction")
     capture("mobile-record")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event"):
         goto(f"time?lab={name}")
         expect(find(f'[data-pane="{name}"]')).to_be_visible()
         if name == "register":
@@ -1392,6 +1435,8 @@ def run(browser, url, screenshots, all_routes):
             center("#universalChart")
         if name == "tolerance":
             center("#toleranceChart")
+        if name == "event":
+            center("#eventChart")
         fit()
         capture("mobile-clock-" + name)
     for mode in ("neighbors", "trial"):
@@ -1406,7 +1451,7 @@ def run(browser, url, screenshots, all_routes):
         capture("mobile-switch-" + lab)
         fit()
     goto("time")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event"):
         find(f'[data-lab="{name}"]').click()
         if name == "register":
             find('[data-pane="register"] summary').click()

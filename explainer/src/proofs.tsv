@@ -916,3 +916,31 @@ time	ClockToleranceFull	3,4,12,13,14	Sum the estimates over all device, flag and
 time	ClockToleranceRealization	3,4,12,13,14	Verify the responses and the matching necessary cost for every symmetric rule.	Tightness follows by reusing the coherent probe.
 time	ClockToleranceSix	3,4,12,13,14	Evaluate the linear branch, transition, one-tenth error and perfect threshold at six ticks.	Positive unit coupling.
 time	ClockToleranceResolution	3,4,12,13,14	Give a sufficient number of labels for perfect success at any fixed positive tolerance.	Stationary histories without a ground-state assumption.
+time	ClockEventGroups	3,4,12,13,14	Define the all-event requirement for pairs and prove it for the direct reading at the stated threshold.	The test applies to every subset of the reported pairs.
+time	ClockEventThreshold	3,4,12,13,14	Prove necessity of the threshold, sufficiency and the even case for pair identification.	Does not give the complete intermediate pair curve.
+time	ClockEventPair	3,4,12,13,14	Bound a difference of two rank-one maps by removing a real parallel component.	The reference vector of the rank-one map has unit norm.
+time	ClockEventLine	3,4,12,13,14	Bound one uniform-selector commutator by the root mean square about any center.	The mean gives the smallest bound.
+time	ClockEventCoin	3,4,12,13,14	Implement any bounded probability function as a common binary effect with the specified responses.	This construction uses direct access to the source dials.
+time	ClockEventSlices	3,4,12,13,14	Compute the residual as the sum of the enabled line maps on each physical slice.	Includes all flags and reference coordinates.
+time	ClockEventAny	3,4,12,13,14	Combine the line estimates and isolate the cost when only the first dial is used.	Either one or two source selectors may contribute.
+time	ClockEventHalves	3,4,12,13,14	Prove the integer maximum of the binary variance and the corresponding uniform line bound.	Keeps the rounding for odd tick counts.
+time	ClockEventMatrix	3,4,12,13,14	Bound real bilinear tests of the compressed physical commutator on arbitrary start-cell superpositions.	Only the real part is required on the diagonal.
+time	ClockEventSigns	3,4,12,13,14	Evaluate the row indicator and signed pair probes.	The two chosen entries must be distinct.
+time	ClockEventBound	3,4,12,13,14	Cancel the unknown row responses and bound the probability contrast.	Holds for any finite reference in the fixed initial state.
+time	ClockEventOptimal	3,4,12,13,14	Reach the contrast by randomizing the response at two input labels.	B is fixed and only A is changed.
+time	ClockEventRegular	3,4,12,13,14	Construct equal-density patterns from a modular sum and compute their centered squared lengths.	Any subset of the indicated cardinality works.
+time	ClockEventCorrelation	3,4,12,13,14	Use zero row and column sums to cancel both marginal terms of the response.	The resulting signal depends on the joint correlation.
+time	ClockEventSignal	3,4,12,13,14	Bound the conditional probability contrast for a regular binary pattern.	Both classes are nonempty.
+time	ClockEventUnion	3,4,12,13,14	Bound binary membership errors by the error of the original reported label.	Uses positivity and the probability bound on unions.
+time	ClockEventAccuracy	3,4,12,13,14	Transfer near-perfect pair success to a balanced membership question.	A necessary bound that can be strengthened by reporting the difference.
+time	ClockEventLag	3,4,12,13,14	Define offset success, prove regularity of each group and sum the probabilities of its outcomes.	The reports have d possible values and no failure event.
+time	ClockEventLagUpper	3,4,12,13,14	Bound success using every group of a given cardinality and the probability cap.	The sharp tests remain exact for each reported offset.
+time	ClockEventShuffle	3,4,12,13,14	Relabel a fixed set by permutations and evaluate its single-label inclusion frequency.	The group size stays fixed.
+time	ClockEventCovariance	3,4,12,13,14	Evaluate the two-label inclusion covariance using swaps and a zero-sum identity.	The negative term is needed for all distinct labels.
+time	ClockEventAverage	3,4,12,13,14	Sum the conditional contrasts over all shuffles and recover the mean correct-offset probability.	Allows a different error distribution at every true input.
+time	ClockEventDialQuestion	3,4,12,13,14	Compute the line variances of an offset question and the commutator of a mixture with a constant coin.	Works on the entire state space.
+time	ClockEventRandom	3,4,12,13,14	Implement one randomized offset measurement and bound the norm for every subset of outcomes.	The detector is fixed before the subset is selected.
+time	ClockEventLagOptimal	3,4,12,13,14	Prove the matching optimum for tests of a fixed group size.	A group has at least one and fewer than d labels.
+time	ClockEventLagAll	3,4,12,13,14	Establish the optimal score for all groups simultaneously and the exact threshold for a perfect offset.	The nearest half split is the binding condition.
+time	ClockEventForget	3,4,12,13,14	Convert a valid pair measurement into an offset measurement without losing successful trials.	This gives an upper bound for the pair task.
+time	ClockEventRates	3,4,12,13,14	Give the odd threshold, the price per offset and exact six-tick evaluations at one tenth of an energy unit.	The six-tick examples have positive unit coupling.

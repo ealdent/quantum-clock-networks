@@ -1434,5 +1434,58 @@ function createClockLab(clocks) {
     render();
   }
   errorAllowance();
+
+  function questionGroups() {
+    const length=get("eventTicks"), count=get("eventCount"), error=get("eventError");
+    let mode="all";
+    function render() {
+      const d=+length.value, eps=+error.value, half=Math.floor(d/2);
+      count.max=d-1;
+      if (mode) count.value=mode==="all" ? half : 1;
+      const k=+count.value;
+      const cost=j=>2*Math.sqrt(j*(d-j))/d;
+      const share=j=>Math.min(1,eps/cost(j));
+      const score=j=>(1+(d-1)*share(j))/d;
+      const hardest=k===half || d-k===half;
+      each("[data-group-test]",btn=>btn.setAttribute("aria-pressed",String(mode===btn.dataset.groupTest)));
+      each("[data-group-error]",btn=>btn.setAttribute("aria-pressed",String(eps===+btn.dataset.groupError)));
+      set("eventD",d);
+      set("eventK",k);
+      set("eventE",eps.toFixed(3));
+      set("eventBase",pct(1/d));
+      set("eventScore",pct(score(k)));
+      set("eventMix",pct(share(k)));
+      set("eventCost",cost(k).toFixed(6));
+      const name=k===1 ? "offset 0" : "offsets 0 through "+(k-1);
+      set("eventExample","The grid highlights "+name+". Each row and column contains "+k+" highlighted "+(k===1 ? "cell." : "cells.")+" The numbers are the actual differences.");
+      set("eventStatus",mode==="all" ? "Every grouping must pass" : "Every group of "+k+" "+(k===1 ? "offset must pass" : "offsets must pass"));
+      set("eventWhy",eps===0 ? "Only the uniform guess survives exact conservation. No reported offset has an advantage." :
+        share(k)===1 ? "Always report the difference directly. The selected error budget covers that measurement." :
+        "Report the true difference on "+pct(share(k))+" of trials. Guess uniformly on the rest. Even a guess is correct once in "+d+" trials on average.");
+      set("eventCompare",`With single answers the best score is ${pct(score(1))}. Requiring every group gives ${pct(score(half))}. ${hardest ?
+        "The displayed group size already imposes the full restriction." :
+        "Testing groups of "+(d-k)+" gives the same result as "+k+" because complements have the same error."}`);
+      const cell=266/d, center=t=>(t+.5)*cell;
+      let labels="", squares="";
+      for (const x of ints(d)) {
+        labels+=`<text x="${53+center(x)}" y="44">${x}</text><text x="35" y="${54+center(x)+5}">${x}</text>`;
+        for (const y of ints(d)) {
+          const diff=(x-y+d)%d, yes=diff<k;
+          squares+=`<g transform="translate(${53+cell*y} ${54+cell*x})">
+            <rect x="1" y="1" rx="${d>8 ? 3 : 5}" width="${cell-2}" height="${cell-2}" fill="${yes ? "var(--sea)" : "#dae7de"}"/>
+            <text x="${cell/2}" y="${cell/2+5}" style="fill:${yes ? "#fff" : "var(--deep)"};font-size:${d>9 ? 12 : d<5 ? 18 : 14}px">${diff}</text>
+          </g>`;
+        }
+      }
+      get("eventChart").innerHTML=`<title id="eventTitle">Difference A minus B modulo ${d}. Highlighted ${name}, ${k} per row and column. Best success ${pct(score(k))}.</title>
+        <text x="186" y="18">Input B</text><text transform="translate(13 187) rotate(-90)">Input A</text>${labels}${squares}`;
+    }
+    each("[data-group-test]",btn=>btn.onclick=()=>{mode=btn.dataset.groupTest; render();});
+    each("[data-group-error]",btn=>btn.onclick=()=>{error.value=btn.dataset.groupError; render();});
+    count.oninput=()=>{mode="";render();};
+    length.oninput=error.oninput=render;
+    render();
+  }
+  questionGroups();
   return show;
 }
