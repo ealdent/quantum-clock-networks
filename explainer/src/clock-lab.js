@@ -1090,5 +1090,80 @@ function createClockLab(clocks) {
     offsetExperiment();
   });
   offsetExperiment();
+
+  // Compare actual levels of F + aK. The two cubic roots have rational
+  // enclosures in ClockOffsetPrecision and ClockOffsetTop. The ring
+  // frequency comes from the same shape calculation as the two-ring lab.
+  function couplingBudget() {
+    const t=.133801737490977495, L=5.917285993093533;
+    const N=get("couplingN"), D=get("couplingD"), A=get("couplingA");
+    const option=n=>new Option(String(n),String(n));
+    N.replaceChildren(...[3,4,5,6,7,8,9,10,12,16,24].map(option));
+    N.value=6;
+    let d=6, a=1;
+    function render() {
+      const n=+N.value, delta=twinProfile(n).delta;
+      const clock=(d-1)*delta, resting=a*t, threshold=clock/t;
+      const raw=resting/delta;
+      const count=Math.abs(raw-Math.round(raw))<1e-10 ? Math.round(raw) : raw;
+      const limit=Math.ceil(count);
+      const surplus=count===d-1 ? 0 : resting-clock;
+      const values=new Set([...ints(23).map(i=>i+2),d,limit,limit+1]);
+      D.replaceChildren(...Array.from(values).filter(i=>i>=2).sort((a,b)=>a-b).map(option));
+      D.value=d;
+      A.max=Math.max(2,Math.ceil(a));
+      A.value=a;
+      set("couplingValue",a.toFixed(5));
+      set("couplingLimit",limit<2 ? "None" : limit);
+      set("couplingStep",(2*Math.PI/(d*delta)).toFixed(4));
+      set("couplingNorm",(a*L).toFixed(5));
+      set("couplingHalf",(a*L/2).toFixed(5));
+      const result=surplus>0 ? "The clock wins" : surplus<0 ? "The resting banks win" : "Two states tie";
+      set("couplingWinner",result);
+      set("couplingReason",surplus===0 ?
+        "Both states minimize energy. A unique clock requires a strictly larger coupling." :
+        (surplus>0 ? "The gap is about " : "The clock lies above the minimum by about ")+
+        Math.abs(surplus).toFixed(7)+". The crossing is at a = "+threshold.toFixed(6)+".");
+      set("couplingStory","With "+n+" sites and "+(n%4 ? 4 : n+1)+" colors, the chosen levels are "+
+        delta.toFixed(8)+" apart. Each bank uses "+(d-1)+(d===2 ? " ring." : " rings.")+
+        (limit<2 ? " No clock with two or more ticks wins at this strength." :
+         " The fastest uniquely selected clock here has "+limit+" ticks, spaced "+
+         (2*Math.PI/(limit*delta)).toFixed(4)+" apart.")+
+        (surplus<=0 ? " The displayed interval still describes the intended orbit." : ""));
+      get("couplingFit").disabled=limit<2;
+      get("couplingFit").onclick=()=>{ d=limit; render(); };
+      const width=300/Math.max(clock,resting);
+      function bar(y,name,value,color) {
+        return `<text class="left" x="18" y="${y}">${name}</text>
+          <text class="right" x="318" y="${y}">${value.toFixed(7)}</text>
+          <rect x="18" y="${y+9}" width="300" height="20" rx="4" fill="#dbe4df"/>
+          <rect x="18" y="${y+9}" width="${value*width}" height="20" rx="4" fill="${color}"/>`;
+      }
+      const end=Math.max(a,threshold)*1.16, mark=18+300*threshold/end, where=18+300*a/end;
+      get("couplingChart").innerHTML=`<title id="couplingTitle">${result}. The clock needs ${clock.toFixed(7)} and the alternative ${resting.toFixed(7)} above the common floor.</title>
+        <text x="170" y="24">Energy above the free minimum</text>
+        ${bar(61,"Prepared clock",clock,"var(--sea)")}
+        ${bar(120,"Both banks at rest",resting,"var(--rust)")}
+        <path d="M18 172H318" class="lab-track"/>
+        <text x="170" y="199">Which state wins as a increases?</text>
+        <text class="left" x="18" y="231">Rest</text>
+        <text class="right" x="318" y="231">Clock</text>
+        <path d="M18 249H${mark}" stroke="var(--rust)" stroke-width="7"/>
+        <path d="M${mark} 249H318" stroke="var(--sea)" stroke-width="7"/>
+        <path d="M${mark} 236v31" stroke="var(--deep)" stroke-width="2" stroke-dasharray="3 2"/>
+        <circle cx="${where}" cy="249" r="6.2" fill="white" stroke="var(--deep)" stroke-width="3"/>
+        <text x="170" y="291">Tie at a = ${threshold.toFixed(6)}</text>`;
+    }
+    N.addEventListener("change",render);
+    D.addEventListener("change",()=>{ d=+D.value; render(); });
+    A.addEventListener("input",()=>{ a=+A.value; render(); });
+    get("couplingNext").onclick=()=>{ d++; render(); };
+    each("[data-strength]",button=>button.onclick=()=>{
+      a={unit:1,raw:1/L,center:2/L,tie:(d-1)*twinProfile(+N.value).delta/t}[button.dataset.strength];
+      render();
+    });
+    render();
+  }
+  couplingBudget();
   return show;
 }

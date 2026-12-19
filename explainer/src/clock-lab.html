@@ -14,6 +14,7 @@
       <button data-lab="memory-copy" aria-pressed="false">Third observer</button>
       <button data-lab="triple" aria-pressed="false">Three clocks</button>
       <button data-lab="offset" aria-pressed="false">Writing an offset</button>
+      <button data-lab="coupling" aria-pressed="false">Coupling budget</button>
     </div>
     <div data-pane="records">
       <h3>Can you recover the arrows?</h3>
@@ -604,6 +605,53 @@
         <a href="#emergence/113">Gap</a>
         <a href="#emergence/116">Separation</a>
         <a href="#check/time/check_clock_offset">Test →</a>
+      </div>
+    </div>
+    <div data-pane="coupling" hidden>
+      <h3>Can the clock beat two banks at rest?</h3>
+      <p>Start at six sites and unit coupling. The six-tick clock wins. Add one tick without changing the interaction. The resting banks save enough energy to win instead.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="couplingChart" viewBox="0 0 340 316" role="img" aria-labelledby="couplingTitle"></svg>
+          <figcaption>Lower energy wins. Both bars omit the free minimum. The circle marks the current coupling and the dashed line marks the tie.</figcaption>
+        </figure>
+        <div class="lab-controls">
+          <div class="lab-select pairs">
+            <label>Sites per ring<select id="couplingN"></select></label>
+            <label>Ticks<select id="couplingD"></select></label>
+          </div>
+          <label for="couplingA">Coupling a <output id="couplingValue" for="couplingA"></output></label>
+          <input id="couplingA" type="range" min="0" max="2" step="any" value="1">
+          <div class="lab-row">
+            <button data-strength="unit">a = 1</button>
+            <button data-strength="tie">Tie</button>
+            <button data-strength="raw">Norm 1</button>
+            <button data-strength="center">Centered 1</button>
+          </div>
+          <div class="lab-stat" aria-live="polite" aria-atomic="true">
+            <strong id="couplingWinner"></strong><span id="couplingReason"></span>
+          </div>
+          <div class="lab-row">
+            <button id="couplingFit">Most ticks</button>
+            <button id="couplingNext">One more</button>
+          </div>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Tick ceiling</dt><dd id="couplingLimit"></dd></div>
+        <div><dt>Tick interval</dt><dd id="couplingStep"></dd></div>
+        <div><dt>Norm</dt><dd id="couplingNorm"></dd></div>
+        <div><dt>Centered norm</dt><dd id="couplingHalf"></dd></div>
+      </dl>
+      <p id="couplingStory"></p>
+      <small>The norm prices the entire preparation term. Centering subtracts a constant energy and leaves the outcome unchanged. The interval measures spacing along a conditional free-clock orbit. The resting alternative still pays for its failed initialization.</small>
+      <div class="lab-footer">
+        <a href="#time?lab=offset">Write an offset</a>
+        <a href="#emergence/118">Crossing</a>
+        <a href="#emergence/120">Six ticks</a>
+        <a href="#emergence/122">Energy zero</a>
+        <a href="#emergence/123">Large rings</a>
+        <a href="#check/time/check_clock_coupling">Test →</a>
       </div>
     </div>
   </section>

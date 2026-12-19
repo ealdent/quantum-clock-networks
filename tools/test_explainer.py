@@ -924,6 +924,64 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.Offset.hidden_distance")
     goto("time?lab=offset")
     print("PASS: forced settings, readout distributions and total variation for 2–12 ticks", flush=True)
+
+    goto("time?lab=coupling")
+    expect(find("#couplingWinner")).to_have_text("The clock wins")
+    expect(find("#couplingReason")).to_contain_text("0.0119998")
+    expect(find("#couplingLimit")).to_have_text("6")
+    expect(find("#couplingNorm")).to_have_text("5.91729")
+    center("#couplingChart")
+    capture("clock-coupling")
+    find("#couplingNext").click()
+    expect(find("#couplingD")).to_have_value("7")
+    expect(find("#couplingWinner")).to_have_text("The resting banks win")
+    expect(find("#couplingReason")).to_contain_text("0.0123606")
+    center("#couplingChart")
+    capture("clock-coupling-seven")
+    find('#couplingD').select_option("6")
+    find('[data-strength="tie"]').click()
+    expect(find("#couplingValue")).to_have_text("0.91032")
+    expect(find("#couplingWinner")).to_have_text("Two states tie")
+    expect(find("#couplingLimit")).to_have_text("5")
+    find('[data-strength="raw"]').click()
+    expect(find("#couplingNorm")).to_have_text("1.00000")
+    expect(find("#couplingFit")).to_be_disabled()
+    find('[data-strength="center"]').click()
+    expect(find("#couplingHalf")).to_have_text("1.00000")
+    find("#couplingFit").click()
+    expect(find("#couplingD")).to_have_value("2")
+    expect(find("#couplingWinner")).to_have_text("The clock wins")
+    find('[data-strength="unit"]').click()
+    source = (ROOT / "studies/formal/check_clock_coupling.txt").read_text()
+    for row in source.splitlines():
+        if not row.startswith("ring "):
+            continue
+        _, n, delta, cap, step = row.split()
+        find("#couplingN").select_option(n)
+        if int(cap) < 2:
+            expect(find("#couplingLimit")).to_have_text("None")
+            expect(find("#couplingFit")).to_be_disabled()
+            continue
+        expect(find("#couplingLimit")).to_have_text(cap)
+        find("#couplingFit").click()
+        expect(find("#couplingD")).to_have_value(cap)
+        expect(find("#couplingWinner")).to_have_text("The clock wins")
+        gap = float(find("#couplingStep").text_content())
+        assert abs(gap-float(step)) < .000051
+        assert abs(float(delta)-2*math.pi/(gap*int(cap))) < 2e-7
+        find("#couplingNext").click()
+        expect(find("#couplingWinner")).to_have_text("The resting banks win")
+    find("#couplingD").select_option("6")
+    find("#couplingN").select_option("6")
+    find("#couplingA").fill("0")
+    expect(find("#couplingLimit")).to_have_text("None")
+    find("#couplingA").fill("1")
+    expect(find("#couplingWinner")).to_have_text("The clock wins")
+    goto("emergence/120")
+    find('.derivation a[href="#proof/ClockNetwork.Offset.six_cutoff"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Offset.six_cutoff")
+    goto("time?lab=coupling")
+    print("PASS: free energy, strict ties, norm budgets and computed ceilings from 3 to 24 sites", flush=True)
     find('#clockIndex a[href="#emergence/27"]').click()
     find('.derivation a[href="#proof/ClockNetwork.Records.universal_iff"]').click()
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.Records.universal_iff")
@@ -1113,7 +1171,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#phaseArc .tip")).to_have_count(2)
     center(".prediction")
     capture("mobile-record")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling"):
         goto(f"time?lab={name}")
         expect(find(f'[data-pane="{name}"]')).to_be_visible()
         if name == "register":
@@ -1126,6 +1184,8 @@ def run(browser, url, screenshots, all_routes):
             center("#tripleChart")
         if name == "offset":
             center("#offsetChart")
+        if name == "coupling":
+            center("#couplingChart")
         fit()
         capture("mobile-clock-" + name)
     for mode in ("neighbors", "trial"):
@@ -1140,7 +1200,7 @@ def run(browser, url, screenshots, all_routes):
         capture("mobile-switch-" + lab)
         fit()
     goto("time")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling"):
         find(f'[data-lab="{name}"]').click()
         if name == "register":
             find('[data-pane="register"] summary').click()

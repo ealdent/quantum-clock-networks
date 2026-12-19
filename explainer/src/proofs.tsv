@@ -731,8 +731,8 @@ time	ClockOffsetEdge	3,4,12,13,14	Derive the endpoint estimate from an exact com
 time	ClockOffsetWalk	3,4,12,13,14	Sum all five edge inequalities and the three illegal-word costs.	The initial mass is charged separately.
 time	ClockOffsetPinned	3,4,12,13,14	Combine the sector estimate with the two private tests at initialization.	The initial subtraction coefficient can differ from the global projection.
 time	ClockOffsetStability	3,4,12,13,14	Bound the squared distance to the intended ray by the total energy.	The estimate is homogeneous and permits unnormalized states.
-time	ClockOffsetTrial	3,4,12,13,14	Use a nonzero pointer label as an admissible orthogonal error.	The original sources remain fixed.
-time	ClockOffsetTrialNorm	3,4,12,13,14	Evaluate the mass and prove orthogonality at every word.	A distinct starting label is required.
+time	ClockOffsetTrial	3,4,12,13,14	Propagate an arbitrary device with the positive profile through both gate orders.	The original sources remain fixed.
+time	ClockOffsetTrialNorm	3,4,12,13,14	Evaluate the mass and prove orthogonality at every word.	The starting device must be orthogonal to the intended one for a perpendicular trial.
 time	ClockOffsetTrialEnergy	3,4,12,13,14	Compute all nine residual energies on the trial state.	Five scalar differences and one initialization error remain.
 time	ClockOffsetGap	3,4,12,13,14	Attain the exact minimum on the orthogonal complement for every pair of sources.	The theorem requires at least two pointer labels.
 time	ClockOffsetTensor	3,4,12,13,14	Commute independent actions by expanding each map in coordinate vectors.	The spaces are finite.
@@ -743,3 +743,34 @@ time	ClockOffsetPhysical	3,4,12,13,14	Apply the conservation argument to entire 
 time	ClockOffsetResult	3,4,12,13,14	Combine conservation, selection, the exact gap and the observed response on frustrated rings.	The flags prescribe the available operations.
 time	ClockOffsetBias	3,4,12,13,14	Construct a pure source interpolating between uniform and fixed label probabilities.	The dial concentration parameter differs from the actual probability of its favored label.
 time	ClockOffsetDetectability	3,4,12,13,14	Compute the total variation between two forced reports with and without side information.	The common unfinished outcome contributes zero.
+time	ClockOffsetFloor	3,4,12,13,14	Lift the free one-ring lower bound through the banks, pointer and controls.	The bound needs a one-ring energy floor.
+time	ClockOffsetCarry	3,4,12,13,14	Transport an arbitrary initial device through the two commuting paths and the write gate.	The maps are isometries on legal words.
+time	ClockOffsetSectors	3,4,12,13,14	Keep the trial vector in its initial free energy sector, including after weighting the branches.	The gates must conserve free energy.
+time	ClockOffsetVacuum	3,4,12,13,14	Exhibit both banks at rest and prove the resulting device is orthogonal to the requested one.	Uses two or more ticks and positive splitting.
+time	ClockOffsetJoint	3,4,12,13,14	Add free energy to the preparation law and identify the energy of every intended encoded state with the right sources.	Changing the coupling preserves the target eigenvector, but can change the ground state.
+time	ClockOffsetJointBound	3,4,12,13,14	Bound the restored energy of every vector by its weights parallel and perpendicular to the target.	The sign of the resulting surplus matters.
+time	ClockOffsetJointSharp	3,4,12,13,14	Attain the exact minimum on the orthogonal complement as well as on the whole space.	Requires a free floor vector with incorrect initialization.
+time	ClockOffsetCrossover	3,4,12,13,14	Characterize precisely when energy at most the target energy forces the target ray.	Equality already allows a competitor.
+time	ClockOffsetThreshold	3,4,12,13,14	Derive the exact coupling threshold for the intervention Hamiltonian on physical clock banks.	The flags, sources and pointer have no separate bare energy.
+time	ClockOffsetTriangle	3,4,12,13,14	Identify every legal shape with the blank or a unique position in a triangular array.	Uses the legal single-wave shape space.
+time	ClockOffsetBranches	3,4,12,13,14	Verify the two successor rules and the special blank edge against physical adjacency.	The top row cannot write again.
+time	ClockOffsetTestVector	3,4,12,13,14	Transfer integer rows into the symmetric pinned action on physical shapes.	The integer pin used here has strength one.
+time	ClockOffsetSixTable	3,4,12,13,14	Check all sixteen integer residuals in the Lean kernel.	The table is specific to six sites.
+time	ClockOffsetSixRate	3,4,12,13,14	Use strict positivity of the physical mode to bound its frequency in an interval of width 10⁻¹⁸.	This frequency need not be the full spectral gap.
+time	ClockOffsetPrecision	3,4,12,13,14	Certify the pin, the six-tick critical strength and the positive unit-coupling surplus by rational bounds.	The last two bounds use the six-site splitting.
+time	ClockOffsetCapacity	3,4,12,13,14	Translate the sharp threshold into a tick ceiling and prove the six-site cutoff at unit coupling.	The clock architecture has d−1 rings in each bank.
+time	ClockOffsetFidelity	3,4,12,13,14	Turn mean excess energy into a lower bound on target overlap for arbitrary finite mixtures.	The surplus must be positive.
+time	ClockOffsetTop	3,4,12,13,14	Construct the positive heights for the highest alternating mode and certify its cubic root.	This root belongs to the fully charged flag graph.
+time	ClockOffsetBudget	3,4,12,13,14	Bound each source penalty by its ready weight and characterize saturation.	The source vectors must be normalized for the upper bound.
+time	ClockOffsetUpperWalk	3,4,12,13,14	Weight every propagation edge to obtain an operator-wide energy upper bound.	Includes forbidden flag words.
+time	ClockOffsetUpperState	3,4,12,13,14	Construct perpendicular sources and an alternating trial state.	Each source must have dimension at least two.
+time	ClockOffsetUpperMass	3,4,12,13,14	Evaluate the signed state's mass, source allowances and edge costs.	The trial device starts orthogonal to the required initialization.
+time	ClockOffsetCeiling	3,4,12,13,14	Achieve all three pins and the full propagation ceiling at once.	This high-energy state is a norm witness.
+time	ClockOffsetNorm	3,4,12,13,14	Bound the square of a positive Hermitian map and prove equality implies an eigenstate.	Finite coordinate spaces.
+time	ClockOffsetStrength	3,4,12,13,14	Certify the exact positive-law norm by exhibiting a top eigenvector.	The interaction includes the shared law and both source terms.
+time	ClockOffsetCenter	3,4,12,13,14	Minimize a finite positive operator's norm over additive energy constants using both endpoint states.	Only real scalar shifts of the identity are allowed.
+time	ClockOffsetConvention	3,4,12,13,14	Derive the exact number of selectable ticks under a centered interaction budget.	The free Hamiltonian is held fixed.
+time	ClockOffsetUnitBudget	3,4,12,13,14	Resolve the six-site example at operator norm one with and without a free energy origin.	A unit coefficient multiplying K has a different cost.
+time	ClockOffsetReserve	3,4,12,13,14	Round the desired frequency bandwidth to a tick count and bound the exact surplus.	A clock needs the rounded count to reach two.
+time	ClockOffsetScaling	3,4,12,13,14	Take the joint limit of count, bandwidth, interval and surplus along any growing sequence of ring sizes.	The chosen one-winding splitting tends to zero.
+time	ClockOffsetResolution	3,4,12,13,14	Attain the fastest asymptotic sampling interval compatible with the prescribed energy margin.	Time means the free bank's conditional orbit, with the coupling and margin fixed.

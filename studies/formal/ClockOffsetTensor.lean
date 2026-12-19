@@ -1,4 +1,4 @@
-import Formal.ClockOffsetGap
+import Formal.ClockOffsetStability
 
 /-!
 Lift commutation relations to independent registers.

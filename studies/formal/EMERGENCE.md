@@ -2,7 +2,11 @@
 
 A new mathematical extension to [Relational Time](../relational-time/Relational_Time.pdf). The [offline reader](../../explainer/index.html#time) includes experiments, the detailed derivation and links from each result to its Lean hypotheses. The proposals here warrant independent review. “New” refers to additions to this collection. There is no claim of priority or empirical evidence.
 
-In brief, a supplied local rule can select coherent histories with a readable partial order. Some such laws fail over long distances. A frustrated ring sustains a positive density of decodable records, given a ground-state assumption and a memory convention. Even when the ground state is degenerate, all its alternatives agree on the accessible records. A different extension adds two quantum hands with a relative phase. A [Bell experiment](../../explainer/index.html#time?lab=bell) distinguishes coherent opposite orders from a classical lottery with identical snapshot probabilities. [Two internal observers](../../explainer/index.html#time?lab=memory) can store settings and answers with the same conditional predictions as a particular local intervention. Forcing the settings has a calculable energy cost. The [two-ring construction](../../explainer/index.html#emergence/65) gives exact samples of quantum evolution with no coupling between the rings. The [same stationary preparation](../../explainer/index.html#time?lab=twins) can fail or pass depending on the detector. With [more rings](../../explainer/index.html#time?lab=register) each clock can tell the other’s time exactly. A separate joint measurement reads the relative offset while respecting total energy. A [static interaction](../../explainer/index.html#emergence/91) selects the synchronized state uniquely above a sharp coupling threshold. A [third observer](../../explainer/index.html#time?lab=memory-copy) needs a quantifiable interaction to predict the shared tick from a separate stationary memory. Allowing some mismatches leads to a [sharp limit on three-way agreement](../../explainer/index.html#time?lab=triple) without interaction. Two [internal switches](../../explainer/index.html#time?lab=offset) can write the relative displacement while preserving free energy. None of these results establishes a preferred flow of time.
+In brief, a supplied local rule can select coherent histories with a readable partial order. Some such laws fail over long distances. A frustrated ring sustains a positive density of decodable records, given a ground-state assumption and a memory convention. Even when the ground state is degenerate, all its alternatives agree on the accessible records. A different extension adds two quantum hands with a relative phase.
+
+A [Bell experiment](../../explainer/index.html#time?lab=bell) distinguishes coherent opposite orders from a classical lottery with identical snapshot probabilities. [Two internal observers](../../explainer/index.html#time?lab=memory) can store settings and answers with the same conditional predictions as a particular local intervention. Forcing the settings has a calculable energy cost. The [two-ring construction](../../explainer/index.html#emergence/65) gives exact samples of quantum evolution with no coupling between the rings. The [same stationary preparation](../../explainer/index.html#time?lab=twins) can fail or pass depending on the detector. With [more rings](../../explainer/index.html#time?lab=register) each clock can tell the other’s time exactly. A separate joint measurement reads the relative offset while respecting total energy. A [static interaction](../../explainer/index.html#emergence/91) selects the synchronized state uniquely above a sharp coupling threshold.
+
+A [third observer](../../explainer/index.html#time?lab=memory-copy) needs a quantifiable interaction to predict the shared tick from a separate stationary memory. Allowing some mismatches leads to a [sharp limit on three-way agreement](../../explainer/index.html#time?lab=triple) without interaction. Two [internal switches](../../explainer/index.html#time?lab=offset) can write the relative displacement while preserving free energy. None of these results establishes a preferred flow of time.
 
 ## 1. What would count as the emergence of time?
 
@@ -10,7 +14,7 @@ Suppose a single state describes the whole network and never changes under its H
 
 The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two writes, a flip and an order. Here a local rule decides **which configurations are coupled**, without a list of events or a designated first site. A history means a pattern of mutually consistent records. The amplitudes refer to configurations, not to a random movie of configurations.
 
-### Twelve tests
+### Thirteen tests
 
 1. **Selection.** Include inconsistent records and cycles in the basis. Does the lowest energy force a consistent order? [Yes for one local flip rule](../../explainer/index.html#emergence/4). Yet the [range of its responses](../../explainer/index.html#emergence/6) is severely limited.
 2. **Accessible order.** Can distant inputs matter and can we deduce direction after hiding the clocks? On a frustrated ring the answer depends on which records are accessible. [Keeping settings](../../explainer/index.html#proof/ClockNetwork.Records.certified_limit) gives a limiting mean of two certified arrows per three sites. [Hiding them](../../explainer/index.html#proof/ClockNetwork.Records.output_law) can erase every clue to the origin.
@@ -23,8 +27,9 @@ The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two
 9. **Static selection.** Can a Hamiltonian favor the shared clock over the unexcited rings? [Above one spacing](../../explainer/index.html#emergence/93) three local rules suffice. The [gap](../../explainer/index.html#emergence/94) bounds the failure probability in the joint test.
 10. **A witness.** Can a memory tell what time it is without looking at either clock? With perfect agreement and additive dynamics [even an ideal memory gets only chance](../../explainer/index.html#emergence/96). The [optimal prediction curve](../../explainer/index.html#emergence/100) tells exactly what changes with a budget for interaction.
 11. **Sharing time.** Can three uncoupled clocks all agree? With these detectors the [optimal three-way score](../../explainer/index.html#emergence/105) is 75% for any even number of ticks. Requiring a more reliable first pair [changes the optimum](../../explainer/index.html#emergence/107).
-
 12. **Changing a record.** Can a physically specified intervention leave a readable trace? Changing one [private source](../../explainer/index.html#emergence/111) changes the alignment of two banks. Whether that change is visible [depends on what the observer reads](../../explainer/index.html#emergence/116).
+
+13. **Energy budget.** Can the prepared comparison remain the lowest state when the rings pay for their excitations? [Six ticks fit at unit coupling](../../explainer/index.html#time?lab=coupling) for six-site, four-color rings. A seventh makes the resting alternative cheaper. [The tick interval has a sharp limiting bound](../../explainer/index.html#emergence/123).
 
 ### What is given at the start?
 
@@ -3529,7 +3534,7 @@ The [independent calculation](../../explainer/index.html#check/time/check_clock_
 
 ### What was supplied
 
-An internal setting can control a measurable displacement while all terms preserve free energy. The preparation Hamiltonian specifies the initial alignment, the two possible controls, the joint comparison and the blank pointer. Energy conservation alone cannot supply these choices. The gap above concerns $K$ alone. Adding the free energy to the preparation Hamiltonian can change its ground state. Neither a physical relaxation process nor a preferred future follows from this construction.
+An internal setting can control a measurable displacement while all terms preserve free energy. The preparation Hamiltonian specifies the initial alignment, the two possible controls, the joint comparison and the blank pointer. Energy conservation alone cannot supply these choices. The gap above concerns $K$ alone. Adding the free energy to the preparation Hamiltonian produces a [sharp crossing](../../explainer/index.html#emergence/118). Neither a physical relaxation process nor a preferred future follows from this construction.
 
 **Files** [ClockOffsetTensor.lean](ClockOffsetTensor.lean) · [ClockOffsetInvariance.lean](ClockOffsetInvariance.lean) · [ClockOffsetSourceEnergy.lean](ClockOffsetSourceEnergy.lean) · [ClockOffsetRuleEnergy.lean](ClockOffsetRuleEnergy.lean) · [ClockOffsetPhysical.lean](ClockOffsetPhysical.lean) · [ClockOffsetResult.lean](ClockOffsetResult.lean) · [check_clock_offset.py](check_clock_offset.py)
 
@@ -3550,3 +3555,203 @@ The two distributions differ only at the two favored outputs. Total variation, h
 The [interactive comparison](../../explainer/index.html#time?lab=offset) uses $z=x+1$ modulo $d$. Its bars show probabilities over all trials. Dividing by $1/5$ gives the corresponding separation among the completed trials. The score is for these reports. It leaves open what a detector could do with coherent access to the flag and memory.
 
 **Files** [ClockOffsetBias.lean](ClockOffsetBias.lean) · [ClockOffsetDetectability.lean](ClockOffsetDetectability.lean)
+
+## 117. Restoring the free clock Hamiltonian
+
+An interaction can favor a beautiful clock state and still lose to an idle device. In the [two-source comparison](../../explainer/index.html#emergence/109), write $K$ for the preparation law including both private sources, $F$ for the sum of the free ring Hamiltonians and $a\ge0$ for the strength multiplying $K$. Use the same normalized sources, degenerate flags and pointer in
+$$
+ H_a=F+aK.
+$$
+The [earlier selector](../../explainer/index.html#emergence/93) used different penalties and did not write this comparison. Its threshold does not apply here.
+
+There are $m=d-1$ rings on each side, $d\ge2$. A ring has a level at $1$ and a standing wave at $1+\delta$. With the intended controls the prepared state $u$ has exactly $m$ excitations between the two banks. Every offset written by the controls has the same energy. So $K u=0$ and
+$$
+ H_a u=E u,\qquad E=2m+m\delta.
+$$
+Yet [all the rings can rest](../../explainer/index.html#proof/ClockNetwork.Offset.vacuum_energy) with free energy $2m$. This is the [floor on the whole space](../../explainer/index.html#proof/ClockNetwork.Offset.floor_all), including the unused states of each ring. Both banks at rest means index $d-1$ on the descending ladder and $0$ on the ascending one. The energy difference makes that initial device [orthogonal](../../explainer/index.html#proof/ClockNetwork.Offset.vacuum_orth) to the intended one.
+
+We have to compare these two energy savings on the **same vector**. Send any initial device through the five legal flag words, acting on it with the dials and the write gate whenever required. The two independent dials commute on the entire device. Their order gives the same state at the join. Since [each branch preserves energy](../../explainer/index.html#proof/ClockNetwork.Offset.sector), a vector beginning in any free energy sector stays in it even after weighting the five branches unequally. In particular, the at-rest alternative can follow every instruction.
+
+**Files** [ClockOffsetFloor.lean](ClockOffsetFloor.lean) · [ClockOffsetCarry.lean](ClockOffsetCarry.lean) · [ClockOffsetSectors.lean](ClockOffsetSectors.lean) · [ClockOffsetVacuum.lean](ClockOffsetVacuum.lean) · [ClockOffsetJoint.lean](ClockOffsetJoint.lean)
+
+## 118. A sharp threshold for an internal intervention
+
+Let $t=0.13380173749\ldots$ be the [gap of the preparation law](../../explainer/index.html#emergence/113). The lowest energy of a normalized state orthogonal to $u$ is **exactly**
+$$
+ C=2m+at.
+$$
+The lower bound follows by adding $F\ge2m I$ and $K\ge t I$ on that subspace. To attain it, start both banks at rest, use the indicated source amplitudes and weight the legal words by the [positive five-site profile](../../explainer/index.html#emergence/114). The profile pays one initial pin and the propagation differences. The private pins vanish because a source has not acted on any branch where it is tested. The [same trial](../../explainer/index.html#proof/ClockNetwork.Offset.competitor) has free energy $2m$ and preparation cost $t$.
+
+Decomposing an arbitrary unit vector $v$ along and across $u$ gives the [sharp inequality](../../explainer/index.html#proof/ClockNetwork.Offset.joint_bound)
+$$
+ \langle H_a\rangle_v \ge E p+C(1-p),
+$$
+
+$$
+ p=|\langle u,v\rangle|^2.
+$$
+The [minimum](../../explainer/index.html#proof/ClockNetwork.Offset.ground_minimum) is $\min(E,C)$. Subtracting $E$ defines the signed surplus
+$$
+ s=at-m\delta.
+$$
+
+- **Positive.** The prepared clock is the unique ground ray and the spectral gap above it is $s$.
+- **Zero.** The clock ties an orthogonal ground state. Energy minimization cannot select it uniquely.
+- **Negative.** The clock remains stationary, but the ground energy lies below it by $-s$.
+
+The [full result](../../explainer/index.html#proof/ClockNetwork.Offset.transition) includes both attainable minima. For each [frustrated physical ring](../../explainer/index.html#proof/ClockNetwork.Offset.physical) the critical coupling is
+$$
+ a_*=\frac{(d-1)\delta}{t}.
+$$
+The clock wins strictly above $a_*$. This holds equally for a fixed input, a supported mask, or new normalized sources with no initial support. The last case requires a replacement of the source law. It cannot be implemented by conditioning on a zero-probability outcome.
+
+**Files** [ClockOffsetJointBound.lean](ClockOffsetJointBound.lean) · [ClockOffsetJointSharp.lean](ClockOffsetJointSharp.lean) · [ClockOffsetCrossover.lean](ClockOffsetCrossover.lean) · [ClockOffsetThreshold.lean](ClockOffsetThreshold.lean)
+
+## 119. A frequency certificate made of sixteen integers
+
+A tiny numerical error at a crossing can reverse which state wins. For six sites we can [enclose the splitting](../../explainer/index.html#proof/ClockNetwork.Offset.six_rate) without trusting an eigensolver.
+
+Use the [shape problem](../../explainer/index.html#emergence/66). The sixteen shapes consist of the blank and a triangle of rows $k=1,\ldots,5$, with positions $0\le i<k$. A write takes $(k,i)$ to $(k+1,i)$ or $(k+1,i+1)$ while there is another row. The blank has just one neighbor. Lean proves the [enumeration](../../explainer/index.html#proof/ClockNetwork.Offset.tiles) and the [edge test](../../explainer/index.html#proof/ClockNetwork.Offset.edge_iff) describe the original shapes. The blank pin $4\sin^2(\pi/6)$ equals one. The resulting matrix $M$ has integer entries.
+
+Compute an approximate lowest eigenvector and scale the blank to $10^{21}$. Round all entries to give a positive integer vector $v$. For
+$$
+ L_0=24360395953998750,
+$$
+Lean [checks every row](../../explainer/index.html#proof/ClockNetwork.Offset.six_rows) of the [integer table](../../explainer/index.html#source/studies/formal/ClockOffsetSixTable.lean) by reduction to integer arithmetic.
+$$
+ L_0 v_i\le10^{18}(Mv)_i
+$$
+
+$$
+ 10^{18}(Mv)_i\le(L_0+1)v_i
+$$
+
+Why does this certify the physical frequency? Pair these inequalities with the true positive mode $w$. Symmetry moves $M$ onto $w$ and $Mw=\delta w$. Now divide by $10^{18}\langle w,v\rangle>0$. The [enclosure argument](../../explainer/index.html#proof/ClockNetwork.Offset.enclosure) gives
+$$
+ \frac{L_0}{10^{18}}\le\delta\le
+ \frac{L_0+1}{10^{18}}.
+$$
+Only positivity and the exact rows enter the final proof. This is the level spacing of the chosen wave. Other sectors of the free ring can have smaller splittings.
+
+**Files** [ClockOffsetTriangle.lean](ClockOffsetTriangle.lean) · [ClockOffsetBranches.lean](ClockOffsetBranches.lean) · [ClockOffsetTestVector.lean](ClockOffsetTestVector.lean) · [ClockOffsetSixTable.lean](ClockOffsetSixTable.lean) · [ClockOffsetSixRate.lean](ClockOffsetSixRate.lean)
+
+## 120. Six ticks win and seven lose
+
+Take six sites and four colors on each ring. Let $d$ count the different time labels. In this experiment $d$ also controls how many rings we use. With unit coupling, [uniqueness holds exactly for $2\le d\le6$](../../explainer/index.html#proof/ClockNetwork.Offset.six_cutoff), for every pair of input states. The six sites here specify the device that supplies a level spacing. The [six-party Bell cost](../../explainer/index.html#cost) addresses a separate measurement task.
+
+To see how close the choice is, use the small positive root $t$ of $x^3-8x^2+16x-2=0$. Monotonicity below one [bounds it](../../explainer/index.html#proof/ClockNetwork.Offset.pin_interval) within $10^{-18}$. Combining both rational enclosures at six ticks gives
+$$
+ 0.9103168767012991\le a_*
+$$
+
+$$
+ a_*\le0.9103168767012992 .
+$$
+At $a=1$ the [positive margin](../../explainer/index.html#proof/ClockNetwork.Offset.six_surplus) is about $0.011999758$. A seventh label requires another ring on **each** side, adding one excitation in total. The margin drops by $\delta$ to about $-0.012360638$. [Try the threshold](../../explainer/index.html#time?lab=coupling).
+
+For general $a\ge0$, $\delta>0$, the [largest allowed count](../../explainer/index.html#proof/ClockNetwork.Offset.fits_bank) is
+$$
+ d_{\max}=\left\lceil\frac{at}{\delta}\right\rceil .
+$$
+A result below two means no qualifying clock. Rounding up follows from the strict inequality $d-1<at/\delta$. If that ratio is already an integer, the next count creates a tie.
+
+### An energy test for the prepared state
+
+Let $\rho$ be any normalized mixture, with measured mean energy $E+\epsilon$. When $s>0$ the [fidelity guarantee](../../explainer/index.html#proof/ClockNetwork.Offset.certified) is
+$$
+ \langle u|\rho|u\rangle\ge1-\epsilon/s.
+$$
+It follows by averaging the bound on vectors. An equal energy excess becomes less informative as the crossing approaches. At six ticks and unit coupling an excess of $0.0001$ still certifies more than $99.16\%$ weight on the intended state.
+
+**Files** [ClockOffsetPrecision.lean](ClockOffsetPrecision.lean) · [ClockOffsetCapacity.lean](ClockOffsetCapacity.lean) · [ClockOffsetFidelity.lean](ClockOffsetFidelity.lean)
+
+## 121. How large is the preparation interaction?
+
+Saying $a=1$ chooses a coefficient. To compare energy budgets, we also need the largest possible cost of the whole preparation law. For every pair of normalized sources and every $d\ge2$, the [exact operator norm](../../explainer/index.html#proof/ClockNetwork.Offset.norm_exact) is
+$$
+ \|K\|=L=5.91728599309\ldots
+$$
+Here $L$ is the [root in the stated interval](../../explainer/index.html#proof/ClockNetwork.Offset.top_exists) of
+$$
+ L^3-8L^2+13L-4=0.
+$$
+
+### Upper bound
+
+Each private pin costs at most the weight on which its source is ready. The initial pin costs at most the weight of the blank word. This gives diagonal allowances $(3,1,1,0,0)$ on the five valid words in the order $000,100,010,110,111$. Each forbidden word costs at most three including its own rejection. For an edge with isometry $U$ and positive heights $h,k$, set $P=1+k/h$ and $Q=1+h/k$. Expanding $\|hv+kUu\|^2\ge0$ gives
+$$
+ \|v-Uu\|^2 \le P\|u\|^2+Q\|v\|^2 .
+$$
+Choose the heights $(2,b,b,c,e)$ where
+$$
+ b=L-5,\qquad c=(L-3)b-2,
+$$
+
+$$
+ e=c/(L-1).
+$$
+They are positive. The cubic makes the coefficient of each legal word after summing [exactly $L$](../../explainer/index.html#proof/ClockNetwork.Offset.upper_walk).
+
+### A state reaching the bound
+
+Choose each input perpendicular to the corresponding requested source. Start with the wrong pointer. Propagate the device along the same paths, with signed heights $(2,-b,-b,c,-e)$. The signs alternate across every edge. The initialization pin, both source bounds and every edge inequality [attain equality together](../../explainer/index.html#proof/ClockNetwork.Offset.saturate). Normalizing gives an eigenstate at $L$. This also proves that [the norm of $aK$](../../explainer/index.html#proof/ClockNetwork.Offset.calibration) is $aL$, independent of the number of time labels.
+
+**Files** [ClockOffsetTop.lean](ClockOffsetTop.lean) · [ClockOffsetBudget.lean](ClockOffsetBudget.lean) · [ClockOffsetUpperWalk.lean](ClockOffsetUpperWalk.lean) · [ClockOffsetUpperState.lean](ClockOffsetUpperState.lean) · [ClockOffsetUpperMass.lean](ClockOffsetUpperMass.lean) · [ClockOffsetCeiling.lean](ClockOffsetCeiling.lean) · [ClockOffsetNorm.lean](ClockOffsetNorm.lean) · [ClockOffsetStrength.lean](ClockOffsetStrength.lean)
+
+## 122. Does the energy zero count against the budget?
+
+Adding a multiple of the identity moves all energies by the same amount. Eigenvectors, energy differences and the predicted records stay fixed. There are two useful ways to price the same apparatus.
+
+1. Charge the positive Hamiltonian exactly as written. This costs $aL$.
+2. Allow the zero of energy to float. The [least possible norm](../../explainer/index.html#proof/ClockNetwork.Offset.centered) becomes
+$$
+ \min_z\|aK-zI\|=aL/2.
+$$
+
+For the lower bound, look at the actual endpoint states. The norm is at least $\max(|z|,|aL-z|)$. To [attain the bound](../../explainer/index.html#proof/ClockNetwork.Offset.least_shift), center at $z=aL/2$. Expand the squared norm of the shifted operator on an arbitrary vector and use
+$$
+ \|Kv\|^2 \le L\langle v,Kv\rangle .
+$$
+The terms containing $\langle v,Kv\rangle$ cancel. This proves the bound on the entire device.
+
+Given a centered norm budget $B\ge0$, one can afford at most $a=2B/L$. At that coupling, the [necessary and sufficient condition](../../explainer/index.html#proof/ClockNetwork.Offset.under_budget) is
+$$
+ d\le \left\lceil\frac{2Bt}{L\delta}\right\rceil .
+$$
+For the original positive operator, remove the factor of two. With six-site, four-color rings the six-tick crossing occurs near $5.386605304$ in the first convention and $2.693302652$ in the second. The exact inequalities at the crossing remain strict.
+
+With $B=1$ the [unshifted rule](../../explainer/index.html#proof/ClockNetwork.Offset.six_unshifted) admits no $d\ge2$ at this ring size. The [centered rule](../../explainer/index.html#proof/ClockNetwork.Offset.six_centered) admits exactly $d=2$. These are constraints on a single family of preparation operators. Different architectures or requirements on spatial locality can change their cost.
+
+**Files** [ClockOffsetCenter.lean](ClockOffsetCenter.lean) · [ClockOffsetConvention.lean](ClockOffsetConvention.lean) · [ClockOffsetUnitBudget.lean](ClockOffsetUnitBudget.lean)
+
+## 123. More labels at a fixed energy budget
+
+Do larger rings give a finer physical time grid? Hold $a>0$ fixed. Require an energy surplus above a chosen margin $\mu$, with $0\le\mu<at$. The [interval between successive conditional readings](../../explainer/index.html#emergence/87) of the free clock bank is
+$$
+ \Delta\tau=\frac{2\pi}{d\delta}.
+$$
+The intended history includes branches with different known offsets. For a given offset the conditional orbit has this same interval, with its origin shifted. This calibration makes no prediction for how long an intervention takes.
+
+Define $b=at-\mu$. For every design in this family with $s\ge\mu$, the [finite bound](../../explainer/index.html#proof/ClockNetwork.Offset.fastest) follows from $d\delta\le b+\delta$.
+$$
+ \Delta\tau\ge\frac{2\pi}{b+\delta}.
+$$
+Choose $d=\lceil b/\delta\rceil$ as soon as this is at least two. Then $b\le d\delta<b+\delta$ and the [actual surplus](../../explainer/index.html#proof/ClockNetwork.Offset.reserve) obeys
+$$
+ \mu<s\le\mu+\delta.
+$$
+Along any sequence of growing ring sizes $n$ with frustrated color choices, the [frequency law](../../explainer/index.html#emergence/66) gives $n^4\delta\to8\pi^2$. Lean proves both the [attained limits](../../explainer/index.html#proof/ClockNetwork.Offset.optimal_rate) and [optimality](../../explainer/index.html#proof/ClockNetwork.Offset.interval_floor) among convergent intervals respecting that margin.
+$$
+ \frac{d}{n^4}\longrightarrow\frac{b}{8\pi^2},
+$$
+
+$$
+ s\longrightarrow\mu,\qquad
+ \Delta\tau\longrightarrow\frac{2\pi}{b}.
+$$
+
+At unit coupling, taking as many labels as possible drives the surplus toward zero and gives an asymptotic interval of about $46.958922$. Setting $\mu=0.01$ instead gives $50.751996$. Finite counts round up, so particular intervals can lie below the limit. The [calculation](../../explainer/index.html#check/time/check_clock_coupling) checks the small matrices, the sixteen integers and the shape problem through 128 sites.
+
+More distinguishable readings fit because the period $2\pi/\delta$ grows. At fixed interaction budget the limiting interval stays positive. This tradeoff concerns the specified rings, wave, private preparation terms and comparison gate. It places no universal lower bound on time.
+
+**Files** [ClockOffsetReserve.lean](ClockOffsetReserve.lean) · [ClockOffsetScaling.lean](ClockOffsetScaling.lean) · [ClockOffsetResolution.lean](ClockOffsetResolution.lean) · [check_clock_coupling.py](check_clock_coupling.py)

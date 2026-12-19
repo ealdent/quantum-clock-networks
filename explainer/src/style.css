@@ -618,8 +618,11 @@ video { display:block; width:100%; max-height:70vh; aspect-ratio:16/9; border-ra
   .lab-stat { padding:10px; }
 }
 
-#selectionChart text, #copyChart text, #tripleChart text, #offsetChart text { font:550 14px var(--sans); }
+#selectionChart text, #copyChart text, #tripleChart text, #offsetChart text, #couplingChart text { font:550 14px var(--sans); }
 #tripleGrid, #offsetDetails { margin-top:14px; }
+#couplingChart text.left { text-anchor:start; }
+#couplingChart text.right { text-anchor:end; font-variant-numeric:tabular-nums; }
+#couplingFit:disabled { color:#667873; background:transparent; cursor:default; }
 #offsetChart text.bits { font:500 12px var(--mono); fill:#435e55; }
 #offsetDetails table { font:520 14px var(--sans); font-variant-numeric:tabular-nums; }
 #offsetDetails td, #offsetDetails th { padding:6px 4px; }
