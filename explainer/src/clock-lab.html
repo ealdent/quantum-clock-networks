@@ -21,6 +21,7 @@
       <button data-lab="tolerance" aria-pressed="false">Error tolerance</button>
       <button data-lab="event" aria-pressed="false">Grouped answers</button>
       <button data-lab="monitor" aria-pressed="false">Pointer and light</button>
+      <button data-lab="reservoir" aria-pressed="false">Finite reference</button>
     </div>
     <div data-pane="records">
       <h3>Can you recover the arrows?</h3>
@@ -949,6 +950,50 @@
         <a href="#emergence/173">Offset proof</a>
         <a href="#emergence/174">Binary proof</a>
         <a href="#check/time/check_clock_monitor">Test →</a>
+      </div>
+    </div>
+    <div data-pane="reservoir" hidden>
+      <h3>How close can a finite reference get?</h3>
+      <p>Use one energy ladder for each basis label of a fixed six-tick system. The apparatus conserves total energy exactly. Its only error is a uniform guess on a calculable fraction of trials. Find the first ladder that gets within 0.0001 of the ideal score.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="reservoirChart" viewBox="0 0 340 292" role="img" aria-labelledby="reservoirTitle"></svg>
+          <figcaption><span class="clock-solid">● Shortfall</span><span class="clock-warm">┄ Target</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <div class="lab-row">
+            <button data-reference-game="guess">Guess one of six</button>
+            <button data-reference-game="binary">Binary contrast</button>
+          </div>
+          <label for="reservoirSteps">Levels per ladder <output id="reservoirN" for="reservoirSteps"></output></label>
+          <input type="range" id="reservoirSteps" min="1" max="800" value="393">
+          <div class="lab-row">
+            <button data-levels="1">One level</button>
+            <button data-levels="miss">Last miss</button>
+            <button data-levels="pass">First pass</button>
+            <button data-levels="800">800</button>
+          </div>
+          <p id="reservoirTask"></p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Uniform guesses</dt><dd id="reservoirMix"></dd></div>
+        <div><dt>Actual score</dt><dd id="reservoirScore"></dd></div>
+        <div><dt>Shortfall</dt><dd id="reservoirGap"></dd></div>
+        <div><dt>Variance factor</dt><dd id="reservoirV"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="reservoirStatus"></strong><span id="reservoirWhy"></span>
+      </div>
+      <p id="reservoirRule"></p>
+      <small>Unit coupling, known second setting, full visibility. The vertical scale is logarithmic. Each step down is a tenfold improvement. The cost is for <a href="#emergence/176">one fixed Hamiltonian</a>. The <a href="#time?lab=apparatus">necessary spread</a> refers to a different quantity.</small>
+      <div class="lab-footer">
+        <a href="#emergence/177">Energy transfer</a>
+        <a href="#emergence/179">Ladder</a>
+        <a href="#emergence/181">Variance</a>
+        <a href="#emergence/182">Sharp order</a>
+        <a href="#emergence/183">First pass</a>
+        <a href="#check/time/check_clock_reservoir">Test →</a>
       </div>
     </div>
   </section>

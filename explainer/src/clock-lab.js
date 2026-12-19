@@ -1542,5 +1542,57 @@ function createClockLab(clocks) {
     render();
   }
   readPointer();
+
+  function finiteReference() {
+    const steps=get("reservoirSteps");
+    let game="guess", preset="pass";
+    function render() {
+      const guess=game==="guess", m=guess ? 6 : 2;
+      const ideal=guess ? (.5+((5+Math.sqrt(7))/6)**2)/5 : Math.sqrt(3)/5;
+      const base=guess ? 1/6 : 0;
+      function trial(n) {
+        const square=(n+1)**2;
+        const h=1-5/(square+1), t=h*h;
+        const p=m*(1-t)/(t+m*(1-t));
+        return {p, loss:p*(ideal-base), variance:h*(square+5)/28};
+      }
+      const goal=.0001;
+      let first=1;
+      while (first<800 && trial(first).loss>goal) first++;
+      if (preset) steps.value=preset==="pass" ? first : preset==="miss" ? first-1 : +preset;
+      const n=+steps.value, {p,loss,variance}=trial(n);
+      each("[data-reference-game]",btn=>btn.setAttribute("aria-pressed",String(game===btn.dataset.referenceGame)));
+      each("[data-levels]",btn=>btn.setAttribute("aria-pressed",String(preset===btn.dataset.levels)));
+      set("reservoirN",n);
+      set("reservoirMix",(p*100).toFixed(5)+"%");
+      set("reservoirGap",loss.toFixed(8));
+      set("reservoirScore",((ideal-loss)*100).toFixed(4)+"%");
+      set("reservoirV",variance.toFixed(2));
+      set("reservoirTask",guess ?
+        "Ideal accuracy is "+(ideal*100).toFixed(4)+"%. A uniform guess is right once in six trials." :
+        "The ideal change in the probability of yes is "+(ideal*100).toFixed(4)+"%. A uniform guess has zero contrast.");
+      set("reservoirStatus",loss<=goal ? "Within 0.0001 of the ideal" : "Outside the target");
+      set("reservoirWhy",`The first passing ladder here has ${first} levels. At ${first-1} levels the shortfall is ${trial(first-1).loss.toFixed(8)}. At ${first} it is ${trial(first).loss.toFixed(8)}.`);
+      set("reservoirRule",`Multiply the variance factor by the sum of squared deviations of all system energies from their average. For a system of dimension D this recipe uses ${n}ᴰ reference states.`);
+      const X=i=>66+254*(i-1)/799, Y=e=>30-40*Math.log10(e);
+      const grid=ints(6).map(j=>`<path d="M66 ${30+40*j}H320" stroke="${j===4 ? "var(--rust)" : "#bdcec7"}" stroke-dasharray="${j===4 ? "6 4" : "2 4"}" stroke-width="${j===4 ? 2.4 : 1}"/>
+        <text x="31" y="${35+40*j}">${(10**-j).toFixed(j)}</text>`).join("");
+      const curve=ints(800).map(i=>X(i+1).toFixed(2)+","+Y(trial(i+1).loss).toFixed(2)).join(" ");
+      get("reservoirChart").innerHTML=`<title id="reservoirTitle">${guess ? "Guess" : "Contrast"} falls short of the ideal by ${loss.toFixed(8)} at ${n} levels per ladder. First pass at ${first}.</title>
+        <text x="186" y="16">Absolute shortfall</text>
+        <rect x="66" y="190" width="254" height="40" fill="#deeee4"/>
+        ${grid}
+        <polyline points="${curve}" stroke="var(--sea)" fill="none" stroke-width="3"/>
+        <path d="M${X(n)} 30V230" stroke="var(--deep)" stroke-width="1.25"/>
+        <circle cx="${X(n)}" cy="${Y(loss)}" r="6.5" fill="var(--sea)" stroke="white" stroke-width="2"/>
+        <text x="66" y="252">1</text><text x="193" y="252">400</text><text x="320" y="252">800</text>
+        <text x="193" y="279">Levels per ladder</text>`;
+    }
+    each("[data-reference-game]",btn=>btn.onclick=()=>{game=btn.dataset.referenceGame;render();});
+    each("[data-levels]",btn=>btn.onclick=()=>{preset=btn.dataset.levels;render();});
+    steps.oninput=()=>{preset="";render();};
+    render();
+  }
+  finiteReference();
   return show;
 }

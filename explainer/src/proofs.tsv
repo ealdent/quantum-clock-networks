@@ -972,3 +972,41 @@ time	ClockMonitorBinary	3,4,12,13,14	Bound the change of any binary local respon
 time	ClockMonitorMidway	3,4,12,13,14	Choose two opposite responses and a midpoint for an incomplete reading.	A hidden bit requires the same rule in both sectors.
 time	ClockMonitorDistinguish	3,4,12,13,14	Attain both binary bounds for every pair of different offsets.	The reported quantity is a probability difference.
 time	ClockMonitorAdvantage	3,4,12,13,14	Locate the peak improvement from a visible completion bit in both tests.	Measures probability differences on the full history.
+time	ClockReservoirOrder	3,4,12,13,14	Define inverse-error order by explicit positive constants on an interval and derive it from a two-sided bound.	The resource is variance and the independent variable is absolute score shortfall.
+time	ClockReservoirScaling	3,4,12,13,14	Establish the sharp order for guessing and binary detection on the clock banks.	The bias and visibility are positive and the system and coupling stay fixed.
+time	ClockReservoirBasis	3,4,12,13,14	Define an orthonormal energy basis with complete expansion and recover the operator action.	Indices may carry repeated energies.
+time	ClockReservoirSpectrum	3,4,12,13,14	Construct the required basis from any finite Hermitian operator using Mathlib.	Finite systems only.
+time	ClockReservoirShift	3,4,12,13,14	Represent energy translations and form a controlled transfer on the entire joint space.	A common real overlap is required by the subsequent formulas.
+time	ClockReservoirIsometry	3,4,12,13,14	Prove preservation of arbitrary input norms and exact energy intertwining.	The auxiliary output space can be larger than the input.
+time	ClockReservoirRead	3,4,12,13,14	Pull the label effect back and prove exact commutation.	The operator is joint on the system and reference.
+time	ClockReservoirPOVM	3,4,12,13,14	Prove full normalization for isometric compression and for the energy transfer.	The outcomes are implemented together.
+time	ClockReservoirVisibility	3,4,12,13,14	Compute the compressed effect by summing the matrix entries with their overlap factors.	The diagonal is taken in the chosen basis even at degeneracies.
+time	ClockReservoirDilution	3,4,12,13,14	Prove bounds and normalization of the retained signal and uniform contribution.	The overlap belongs to the unit interval.
+time	ClockReservoirComplement	3,4,12,13,14	Use a diagonal complementary effect to correct energy-dependent bias.	The target is a normalized measurement.
+time	ClockReservoirRestore	3,4,12,13,14	Construct a complete measurement on the energy label with the corrected effects.	Each numerator is positive.
+time	ClockReservoirCalibration	3,4,12,13,14	Recover the desired measurement mixed with a uniform guess on every input.	The signal fraction depends on the number of outcomes.
+time	ClockReservoirInstrument	3,4,12,13,14	Prove joint realization and obtain the individual calibration identities.	The claim concerns the effects and makes no assertion about postmeasurement states.
+time	ClockReservoirParabola	3,4,12,13,14	Evaluate both polynomial sums by finite differences and prove positive norm.	There is at least one occupied level.
+time	ClockReservoirMoments	3,4,12,13,14	Calculate exact centered level moments and the ratio of the neighboring sum to the squared norm.	The endpoint zeros are outside the input support.
+time	ClockReservoirProfile	3,4,12,13,14	Normalize and prove the one-ladder overlap, mean and variance.	The probabilities are squared amplitudes.
+time	ClockReservoirScatter	3,4,12,13,14	Extend vectors by zero under injective coordinate maps and factor product embeddings.	The larger coordinate space is only used for the transfer.
+time	ClockReservoirEndpoint	3,4,12,13,14	Compute the overlap of the lower and upper embeddings, including the unused endpoint.	The ladder is not periodic.
+time	ClockReservoirArray	3,4,12,13,14	Construct the reference tensor product and prove a uniform pairwise overlap.	The construction uses one coordinate per basis index.
+time	ClockReservoirEnergy	3,4,12,13,14	Prove the exact energy balance and supply the required family of translations.	The reference depends on the fixed system spectrum.
+time	ClockReservoirIndependence	3,4,12,13,14	Factor expectations for the product profile and evaluate all pairs of centered coordinates.	The prepared reference is independent of the signal.
+time	ClockReservoirVariance	3,4,12,13,14	Sum the individual energy variances and prove the exact total for any origin.	The energies carry their multiplicities.
+time	ClockReservoirOrigin	3,4,12,13,14	Minimize this variance over common energy shifts.	There is no minimization over all ancillary designs here.
+time	ClockReservoirTradeoff	3,4,12,13,14	Bound the product of the fallback fraction with the level variance.	The system factor still multiplies this bound.
+time	ClockReservoirLength	3,4,12,13,14	Choose a finite ladder length for any requested nonzero allowance up to one.	The guarantee is sufficient.
+time	ClockReservoirUniversal	3,4,12,13,14	Implement any finite measurement with a fixed coherent reference at the stated cost.	The joint effects depend on the target measurement and fixed Hamiltonian.
+time	ClockReservoirLimit	3,4,12,13,14	Prove the exact asymptotic coefficient of the fallback and level-variance product.	This is a limit for the constructed family.
+time	ClockReservoirDiluted	3,4,12,13,14	Define the diluted local meter and lift its effects to the full system.	The fallback is uniform over the meter's answers.
+time	ClockReservoirLocal	3,4,12,13,14	Implement the entire diluted local measurement with a joint conserving family.	All effects share one reference and one fixed law.
+time	ClockReservoirScores	3,4,12,13,14	Compute the conditional probabilities and overall scores after adding uniform answers.	The original measurement and the fallback part both contribute.
+time	ClockReservoirGaps	3,4,12,13,14	Evaluate the exact losses of optimal measurements and bound each loss by its fallback probability.	Visibility and bias are probabilities in the physical bounds.
+time	ClockReservoirAccuracy	3,4,12,13,14	Exhibit a finite reference and normalized commuting effects reaching each requested shortfall.	The two tasks use different numbers of answers.
+time	ClockReservoirPrices	3,4,12,13,14	Define the set of attainable variances and prove bounds for its infimum.	There is no premise of a minimizing apparatus.
+time	ClockReservoirSandwich	3,4,12,13,14	Combine the necessary and sufficient variance bounds for both games.	The upper and lower constants can differ.
+time	ClockReservoirCutoff	3,4,12,13,14	Prove monotone improvement and turn adjacent checks into a first-success theorem.	Applies to the explicit ladder recipe.
+time	ClockReservoirSix	3,4,12,13,14	Certify the first lengths and the corresponding variance factors for the six-tick games.	The absolute shortfall is 0.0001.
+time	ClockReservoirPhysical	3,4,12,13,14	Verify both length thresholds using the full ten-ring system at fixed private terms.	This theorem does not identify the least dimension over other designs.

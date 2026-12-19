@@ -14,7 +14,7 @@ Suppose a single state describes the whole network and never changes under its H
 
 The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two writes, a flip and an order. Here a local rule decides **which configurations are coupled**, without a list of events or a designated first site. A history means a pattern of mutually consistent records. The amplitudes refer to configurations, not to a random movie of configurations.
 
-### Nineteen tests
+### Twenty tests
 
 1. **Selection.** Include inconsistent records and cycles in the basis. Does the lowest energy force a consistent order? [Yes for one local flip rule](../../explainer/index.html#emergence/4). Yet the [range of its responses](../../explainer/index.html#emergence/6) is severely limited.
 2. **Accessible order.** Can distant inputs matter and can we deduce direction after hiding the clocks? On a frustrated ring the answer depends on which records are accessible. [Keeping settings](../../explainer/index.html#proof/ClockNetwork.Records.certified_limit) gives a limiting mean of two certified arrows per three sites. [Hiding them](../../explainer/index.html#proof/ClockNetwork.Records.output_law) can erase every clue to the origin.
@@ -42,6 +42,8 @@ The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two
 18. **Grouping answers.** [The best offset score](../../explainer/index.html#time?lab=event) depends on which sets of answers must obey the same energy bound. With every group tested, [perfect recovery](../../explainer/index.html#emergence/161) costs the coupling magnitude at any even number of ticks.
 
 19. **Reading a sealed device.** With a common allowance at all settings, the [pointer and a completion light](../../explainer/index.html#time?lab=monitor) permit [a precise set of response probabilities](../../explainer/index.html#emergence/172). Even an independent quantum reference cannot enlarge that set.
+
+20. **Constructing the reference.** Can exact conservation and a finite clock ever approach the ideal? For a fixed law a [bank of ladders](../../explainer/index.html#time?lab=reservoir) gives a matching [inverse dependence of energy variance on shortfall](../../explainer/index.html#emergence/182).
 
 ### What is given at the start?
 
@@ -3944,7 +3946,7 @@ Finally collect the matrix blocks of $K_c$ between all pairs of hidden coordinat
 
 The [local obstruction](../../explainer/index.html#emergence/130) says the flag and pointer become useless when their effects have to conserve the interacting energy. Now give the apparatus its own quantum system, in a state chosen independently of the unknown input. This tests how much timing information the observer has to bring.
 
-[Try the reference bounds](../../explainer/index.html#time?lab=apparatus) at six settings and full visibility. With no energy spread, guessing the input succeeds one time in six. The best possible unrestricted success is about $42.48\%$. Even with a reference, approaching that second number has a cost. These sections derive upper bounds on the score. They do not assume either bound is attained.
+[Try the reference bounds](../../explainer/index.html#time?lab=apparatus) at six settings and full visibility. With no energy spread, guessing the input succeeds one time in six. The best possible unrestricted success is about $42.48\%$. Even with a reference, approaching that second number has a cost. These sections derive upper bounds on the score. They do not assume either bound is attained. A [finite construction](../../explainer/index.html#emergence/176) later settles how quickly the required energy variance must grow.
 
 ### What must the apparatus reproduce?
 
@@ -4962,3 +4964,193 @@ The [numerical experiment](../../explainer/index.html#check/time/check_clock_mon
 These are limits on the ability to **read** a stationary comparison. Completion is part of the preparation rule. The flag alone gives no reason to regard one side of the comparison as the future.
 
 **Files** [ClockMonitorAdvantage.lean](ClockMonitorAdvantage.lean) · [check_clock_monitor.py](check_clock_monitor.py)
+
+## 176. A finite reference that actually works
+
+The [earlier obstruction](../../explainer/index.html#emergence/141) forces unbounded energy spread as an observer approaches the best coherent score. It did not tell us whether **any** finite reference could get arbitrarily close. For one fixed interacting Hamiltonian, the answer is yes. [Build the reference](../../explainer/index.html#time?lab=reservoir) and compare adjacent sizes.
+
+For either of the two [clock games](../../explainer/index.html#emergence/124), let $V_*(\epsilon)$ be the infimum of the energy variance of a finite, independently prepared reference that achieves a score within $\epsilon$ of the unrestricted optimum. Both games require one joint measurement that conserves the total energy exactly and is calibrated on **every input**.
+
+At fixed system size, nonzero coupling, positive visibility and positive bias, the [guessing](../../explainer/index.html#proof/ClockNetwork.Reservoir.guess_order) and [binary](../../explainer/index.html#proof/ClockNetwork.Reservoir.event_order) costs obey
+$$
+ c/\epsilon\le V_*(\epsilon)\le C/\epsilon
+$$
+for sufficiently small positive $\epsilon$. The constants are positive and independent of the desired accuracy. The required **standard deviation** therefore grows like the inverse square root of the score shortfall. No optimal coefficient is asserted.
+
+### Which Hamiltonian is fixed?
+
+Choose the two private terms and coupling once. Demand that the joint measurement commute with that Hamiltonian plus the reference energy. Calibrate its effective action on all vectors, then evaluate that action on the same test ensembles as before. The construction may use the chosen Hamiltonian. It makes no promise of conservation at a different source law. That stronger requirement is central to the [common detector obstruction](../../explainer/index.html#emergence/143).
+
+The construction below works for **any finite-dimensional Hermitian Hamiltonian** and any measurement with finitely many outcomes. Conservation is exact. The approximation consists of deliberately replacing some outcomes by a uniform guess.
+
+**Files** [ClockReservoirOrder.lean](ClockReservoirOrder.lean) · [ClockReservoirScaling.lean](ClockReservoirScaling.lean)
+
+## 177. Move the energy and keep the label
+
+Let $H$ act on a space of dimension $D$. Choose a complete orthonormal energy basis indexed by $i$, with energies $E_i$. Lean [transports the finite spectral theorem](../../explainer/index.html#proof/ClockNetwork.Reservoir.symmetric) into the clock representation, including repeated energies. The basis change [preserves inner products](../../explainer/index.html#proof/ClockNetwork.Reservoir.parseval).
+
+Give the reference an input Hamiltonian $R$, a normalized state $\xi$ and an output space with law $R'$. Suppose for now there are isometries $U_i$ from the input to the output satisfying
+$$
+ R'U_i=U_i R+E_i U_i.
+$$
+This lets us move the energy associated with $i$ into the reference and keep $i$ as an ordinary label. Define the map
+$$
+ V(|i\rangle\otimes u)=|i\rangle\otimes U_i u.
+$$
+The label on the right has zero energy. The map [preserves norms](../../explainer/index.html#proof/ClockNetwork.Reservoir.deposit_iso) and [intertwines the energies](../../explainer/index.html#proof/ClockNetwork.Reservoir.transfers) on the entire joint input, including entangled vectors.
+
+### A measurement on the remaining label
+
+Take any measurement $W_k$ on that label. On the original joint space, use
+$$
+ T_k=V^\dagger(W_k\otimes I)V.
+$$
+Each $T_k$ [commutes with total energy](../../explainer/index.html#proof/ClockNetwork.Reservoir.reading_invariant), and the effects [sum to the identity](../../explainer/index.html#proof/ClockNetwork.Reservoir.joint_measurement). One interaction and one complete set of joint effects suffice for all answers. For this statement the isometry is a way to define a joint measurement. Its existence does not imply a spatially local implementation, a particular readout time or reuse of an unchanged reference.
+
+**Files** [ClockReservoirBasis.lean](ClockReservoirBasis.lean) · [ClockReservoirSpectrum.lean](ClockReservoirSpectrum.lean) · [ClockReservoirShift.lean](ClockReservoirShift.lean) · [ClockReservoirIsometry.lean](ClockReservoirIsometry.lean) · [ClockReservoirRead.lean](ClockReservoirRead.lean) · [ClockReservoirPOVM.lean](ClockReservoirPOVM.lean)
+
+## 178. Correct the leftover diagonal bias
+
+Suppose that the displaced reference states have the same real overlap $t\in[0,1]$ for each pair of **different basis indices**. For any measurement $W_k$ on the remaining label the [effective effect](../../explainer/index.html#proof/ClockNetwork.Reservoir.reduce) in the energy basis is
+$$
+ tW_k+(1-t)\mathcal D(W_k),
+$$
+where $\mathcal D$ keeps just the diagonal in this basis. Indeed the matrix element between $i$ and $j$ gets multiplied by $\langle U_i\xi,U_j\xi\rangle$. The diagonal is unchanged.
+
+For an intended measurement $M_k$ on a small part of the clock, the extra diagonal term could depend on the hidden part. This would violate calibration to a local detector on general inputs. We can remove that bias exactly.
+
+### A positive correction
+
+For $m$ outcomes, use
+$$
+ W_k=\frac{M_k+(1-t)(I-\mathcal D(M_k))}
+ {t+m(1-t)} .
+$$
+Each numerator is [positive](../../explainer/index.html#proof/ClockNetwork.Reservoir.positive_backup) because each diagonal entry of $M_k$ is at most one. The numerators [sum to the denominator times identity](../../explainer/index.html#proof/ClockNetwork.Reservoir.restored_total). In particular these are effects of [one measurement](../../explainer/index.html#proof/ClockNetwork.Reservoir.corrected_measurement).
+
+Inserting this expression into the previous display [cancels the unwanted diagonal](../../explainer/index.html#proof/ClockNetwork.Reservoir.calibrated). The effective result on arbitrary inputs is
+$$
+ (1-p)M_k+\frac p m I,\qquad
+ p=\frac{m(1-t)}{t+m(1-t)}.
+$$
+Every event probability changes by at most $p$. The [joint implementation](../../explainer/index.html#proof/ClockNetwork.Reservoir.measurement) gives all outcomes simultaneously, even though an earlier necessary bound would have allowed a different measurement for each effect.
+
+**Files** [ClockReservoirVisibility.lean](ClockReservoirVisibility.lean) · [ClockReservoirDilution.lean](ClockReservoirDilution.lean) · [ClockReservoirComplement.lean](ClockReservoirComplement.lean) · [ClockReservoirRestore.lean](ClockReservoirRestore.lean) · [ClockReservoirCalibration.lean](ClockReservoirCalibration.lean) · [ClockReservoirInstrument.lean](ClockReservoirInstrument.lean)
+
+## 179. A finite ladder with soft edges
+
+Number the $n$ levels by $k=1,\ldots,n$, set $M=n+1$ and choose the unnormalized real amplitudes
+$$
+ a_k=k(M-k),\qquad a_0=a_M=0 .
+$$
+They are symmetric about $M/2$. The zeros are useful when the state moves by one level. Let $D_0=\sum_k a_k^2$ and $A_0=\sum_k a_k a_{k+1}$ with the same range of summation. The [two](../../explainer/index.html#proof/ClockNetwork.Reservoir.sum_square) [sums](../../explainer/index.html#proof/ClockNetwork.Reservoir.sum_neighbor) give
+$$
+ \begin{aligned}
+ D_0&=M(M^2-1)(M^2+1)/30,\\
+ A_0&=M(M^2-1)(M^2-4)/30 .
+ \end{aligned}
+$$
+Divide the amplitudes by $\sqrt{D_0}$. The [overlap with a one-step shift](../../explainer/index.html#proof/ClockNetwork.Reservoir.neighbors) and the [variance of the level number](../../explainer/index.html#proof/ClockNetwork.Reservoir.second) are
+$$
+ h=1-\frac5{M^2+1},
+ \qquad v_n=\frac{h(M^2+5)}{28}.
+$$
+
+### Checking the finite identities
+
+The summands are polynomials. For each one the proof supplies a polynomial $G$ with $G(0)=0$ and $G(k)-G(k-1)$ equal to the summand. Adding the differences gives $G(n)$. In particular the [centered first moment](../../explainer/index.html#proof/ClockNetwork.Reservoir.sum_center) is zero, and the unnormalized [second moment](../../explainer/index.html#proof/ClockNetwork.Reservoir.sum_width) is $A_0(M^2+5)/28$. This argument includes $n=1$, where the only state has zero variance and zero overlap with its shift.
+
+**Files** [ClockReservoirParabola.lean](ClockReservoirParabola.lean) · [ClockReservoirMoments.lean](ClockReservoirMoments.lean) · [ClockReservoirProfile.lean](ClockReservoirProfile.lean)
+
+## 180. One shift for each possible system energy
+
+Take a tensor product of $D$ identical ladders, one per basis index. Give ladder $i$ energy spacing $E_i-c$ for a common origin $c$. Its energy at level $k$ is $(E_i-c)(k-M/2)$. These coordinates allow signed energies. A common constant can be added to both input and output energies without changing commutators or variances.
+
+The input is the [normalized product](../../explainer/index.html#proof/ClockNetwork.Reservoir.normal) of the ladder states. In the enlarged output each coordinate can run from 1 through $n+1$. On branch $i$, increment just coordinate $i$ and leave the other coordinates alone. Add $c$ once to the output energy. The [energy difference](../../explainer/index.html#proof/ClockNetwork.Reservoir.balance_energy) is then exactly $E_i$, even when gaps have no common unit.
+
+A translated state has zero amplitude at its new first level. Every untranslated coordinate has zero amplitude at the new last level. Extending by zero is an [isometry](../../explainer/index.html#proof/ClockNetwork.Reservoir.scatter_iso). There is no wraparound. The [one-coordinate overlap](../../explainer/index.html#proof/ClockNetwork.Reservoir.one_step) includes both boundaries. Any two different branches disagree on exactly two coordinates, hence their [common overlap](../../explainer/index.html#proof/ClockNetwork.Reservoir.overlap) is
+$$
+ t=h^2 .
+$$
+
+This is an existence proof with a significant size cost. The input reference has [dimension](../../explainer/index.html#proof/ClockNetwork.Reservoir.dimensions) $n^D$, where $D$ counts all input basis vectors, including repeated energies and illegal clock words. Even a finite example can be far outside direct simulation. There is no claim that this dimension is necessary.
+
+**Files** [ClockReservoirScatter.lean](ClockReservoirScatter.lean) · [ClockReservoirEndpoint.lean](ClockReservoirEndpoint.lean) · [ClockReservoirArray.lean](ClockReservoirArray.lean) · [ClockReservoirEnergy.lean](ClockReservoirEnergy.lean)
+
+## 181. What this reference costs
+
+Put $\bar E=D^{-1}\sum_i E_i$ on a nonempty system. Subtracting the average minimizes
+$$
+ S=\sum_i (E_i-\bar E)^2
+$$
+over choices of common origin. The [exact variance](../../explainer/index.html#proof/ClockNetwork.Reservoir.variance) for this [choice](../../explainer/index.html#proof/ClockNetwork.Reservoir.cheapest) is $v_n S$. This is a sum over the spectrum with multiplicities. It is not the energy variance of the unknown input. Cross terms vanish by [independence](../../explainer/index.html#proof/ClockNetwork.Reservoir.covariance) of the ladder positions.
+
+### A finite accuracy guarantee
+
+Write $F=(n+1)^2+1$. Then $h=1-5/F$ and
+$$
+ p\le m(1-h^2)\le 10m/F,\qquad
+ v_n\le F/28 .
+$$
+For $0<\delta\le1$ the [integer choice](../../explainer/index.html#proof/ClockNetwork.Reservoir.tolerance)
+$$
+ n=\left\lfloor\sqrt{10m/\delta}\right\rfloor
+$$
+gives $10m/\delta\le F\le20m/\delta$. Therefore the [finite reference theorem](../../explainer/index.html#proof/ClockNetwork.Reservoir.precision) supplies a state that works for any requested $m$-outcome measurement, with the joint effects chosen for that measurement. It has
+$$
+ p\le\delta,\qquad
+ \sigma^2\le 5mS/(7\delta).
+$$
+
+For these particular states, the product $p v_n$ is [at most](../../explainer/index.html#proof/ClockNetwork.Reservoir.product_bound) $5m/14$ and [tends to](../../explainer/index.html#proof/ClockNetwork.Reservoir.limit_product) that number. Substitute $x=1/F$ in the exact expression. The numerator after cancellation is $m(10-25x)(1-5x)(1+4x)$. The denominator tends to 28. Multiplying by $S$ gives the limit for $p\sigma^2$. This is a coefficient of the construction, separate from optimization over all possible references.
+
+**Files** [ClockReservoirIndependence.lean](ClockReservoirIndependence.lean) · [ClockReservoirVariance.lean](ClockReservoirVariance.lean) · [ClockReservoirOrigin.lean](ClockReservoirOrigin.lean) · [ClockReservoirTradeoff.lean](ClockReservoirTradeoff.lean) · [ClockReservoirLength.lean](ClockReservoirLength.lean) · [ClockReservoirUniversal.lean](ClockReservoirUniversal.lean) · [ClockReservoirLimit.lean](ClockReservoirLimit.lean)
+
+## 182. Match the lower bound on the clock games
+
+The [local detector](../../explainer/index.html#proof/ClockNetwork.Reservoir.joint_local) of interest is a measurement of the last flag and pointer. The apparatus may act jointly on the full clock and reference. Calibration makes the effective effects equal to the local ones with uniform fallback everywhere on the system. The apparatus therefore satisfies the [same requirement](../../explainer/index.html#proof/ClockNetwork.Reservoir.local_rule) used for the lower bound.
+
+### Which scores suffer?
+
+Let $S_*$ denote the [best guessing score](../../explainer/index.html#emergence/126), and $T_*$ the [best binary contrast](../../explainer/index.html#emergence/128). Choose an optimal ideal measurement in each game. The exact losses are
+$$
+ \begin{aligned}
+ S_*-S_{\mathrm{obs}}&=p_d(S_*-1/d),\\
+ T_*-T_{\mathrm{obs}}&=p_2 T_* .
+ \end{aligned}
+$$
+Here $p_m$ is the fallback probability with $m$ outcomes at the same ladder length. A uniform answer is right once in $d$ attempts and cancels in the difference of the two yes probabilities. Lean [proves the first identity](../../explainer/index.html#proof/ClockNetwork.Reservoir.guess_loss) and [the second](../../explainer/index.html#proof/ClockNetwork.Reservoir.event_loss) with arbitrary visibility and bias in the unit interval. Either loss is at most its corresponding fallback probability.
+
+### The infimum over all reference designs
+
+For a requested shortfall $0<\epsilon\le1$, choose $\delta=\epsilon$ in [the reference theorem](../../explainer/index.html#emergence/181). The price set is nonempty by the [guessing](../../explainer/index.html#proof/ClockNetwork.Reservoir.finite_guess) and [binary](../../explainer/index.html#proof/ClockNetwork.Reservoir.finite_event) constructions. Let $C_{\mathrm{game}}$ be the corresponding [probe coefficient](../../explainer/index.html#emergence/141) and $L$ the [norm of the preparation operator](../../explainer/index.html#emergence/121). Combining the estimates yields
+$$
+ \frac{C_{\mathrm{game}}}{\epsilon}-(aL/2)^2
+ \le V_*(\epsilon)
+ \le \frac{5mS}{7\epsilon}.
+$$
+
+The [two](../../explainer/index.html#proof/ClockNetwork.Reservoir.guess_bounds) [inequalities](../../explainer/index.html#proof/ClockNetwork.Reservoir.event_bounds) use the infimum. There is no assumption that a minimizing instrument exists. If $C_{\mathrm{game}}>0$, sufficiently small errors absorb the additive term into half of the leading lower bound. That proves [the order statement](../../explainer/index.html#emergence/176). At zero visibility, zero bias or zero coupling the positive lower coefficient used here vanishes.
+
+**Files** [ClockReservoirDiluted.lean](ClockReservoirDiluted.lean) · [ClockReservoirLocal.lean](ClockReservoirLocal.lean) · [ClockReservoirScores.lean](ClockReservoirScores.lean) · [ClockReservoirGaps.lean](ClockReservoirGaps.lean) · [ClockReservoirAccuracy.lean](ClockReservoirAccuracy.lean) · [ClockReservoirPrices.lean](ClockReservoirPrices.lean) · [ClockReservoirSandwich.lean](ClockReservoirSandwich.lean)
+
+## 183. The first working ladders for six ticks
+
+Set the coupling, bias and visibility to one. Take the [six-tick target](../../explainer/index.html#emergence/141) of at most $0.0001$ absolute shortfall. [Switch between games](../../explainer/index.html#time?lab=reservoir) to see where each construction first passes.
+
+| Game | Levels | Shortfall |
+| --- | ---: | ---: |
+| Guess, last miss | 392 | 0.0001002303 |
+| Guess, first pass | 393 | 0.0000997224 |
+| Binary, last miss | 262 | 0.0001001439 |
+| Binary, first pass | 263 | 0.0000993868 |
+
+The adjacent checks and [monotonicity](../../explainer/index.html#proof/ClockNetwork.Reservoir.decreases) settle the first successful sizes for [guessing](../../explainer/index.html#proof/ClockNetwork.Reservoir.guessing_physical) and [binary detection](../../explainer/index.html#proof/ClockNetwork.Reservoir.binary_physical) on the actual clock model. At those sizes the reference variances are about $5544.14 S$ and $2489.14 S$, respectively. Here $S$ still depends on the entire fixed Hamiltonian. The [previous numbers](../../explainer/index.html#emergence/141), 8.82796 and 27.58707, were **lower bounds on standard deviation**. They cannot be compared directly with ladder lengths.
+
+### Checking the physical interpretation
+
+The [independent calculation](../../explainer/index.html#check/time/check_clock_reservoir) constructs complete joint matrices for small systems. It uses random complex energy bases and normalized measurements, a degenerate spectrum, and one with gaps of 1 and $\sqrt2$ above the lowest level. It checks positivity, normalization, energy conservation and the **full induced matrix** of every effect, both before and after the correction.
+
+For the large example it sums one-dimensional ladder amplitudes and checks all shorter lengths. The exact tensor factors avoid allocating the full ten-ring matrix. Nothing here supplies a free internal reference. Preparing the auxiliary state already supplies coherence across energies. The cost of that resource is precisely what this experiment quantifies.
+
+**Files** [ClockReservoirCutoff.lean](ClockReservoirCutoff.lean) · [ClockReservoirSix.lean](ClockReservoirSix.lean) · [ClockReservoirPhysical.lean](ClockReservoirPhysical.lean) · [check_clock_reservoir.py](check_clock_reservoir.py)

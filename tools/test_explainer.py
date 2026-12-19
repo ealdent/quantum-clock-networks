@@ -1262,6 +1262,41 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.Monitor.best")
     goto("time?lab=monitor")
     print("PASS: local pointer, completion bit and binary readout extrema", flush=True)
+
+    goto("time?lab=reservoir")
+    expect(find("#reservoirN")).to_have_text("393")
+    expect(find("#reservoirGap")).to_have_text("0.00009972")
+    expect(find("#reservoirV")).to_have_text("5544.14")
+    center("#reservoirChart")
+    capture("clock-reservoir")
+    for game, first, ideal, base, m in (
+        ("guess", 393, (.5 + ((5 + 7**.5)/6)**2)/5, 1/6, 6),
+        ("binary", 263, 3**.5/5, 0, 2),
+    ):
+        find(f'[data-reference-game="{game}"]').click()
+        for key,n in (("1",1),("pass",first),("miss",first-1),("800",800),("",103)):
+            if key:
+                find(f'[data-levels="{key}"]').click()
+            else:
+                find("#reservoirSteps").fill(str(n))
+            h = 1-5/((n+1)**2+1)
+            p = m*(1-h*h)/(h*h+m*(1-h*h))
+            gap = p*(ideal-base)
+            expect(find("#reservoirN")).to_have_text(str(n))
+            expect(find("#reservoirGap")).to_have_text(f"{gap:.8f}")
+            expect(find("#reservoirScore")).to_have_text(f"{100*(ideal-gap):.4f}%")
+            expect(find("#reservoirMix")).to_have_text(f"{100*p:.5f}%")
+            expect(find("#reservoirTitle")).to_contain_text(f"First pass at {first}")
+            expect(find("#reservoirStatus")).to_contain_text("Within" if n>=first else "Outside")
+            if game=="binary" and n==first-1:
+                center("#reservoirChart")
+                capture("clock-reservoir-miss")
+    find('[data-levels="pass"]').click()
+    goto("emergence/176")
+    find('.derivation a[href="#proof/ClockNetwork.Reservoir.guess_order"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Reservoir.guess_order")
+    goto("time?lab=reservoir")
+    print("PASS: finite reference design, cutoff, variance factor and both games", flush=True)
     find('#clockIndex a[href="#emergence/27"]').click()
     find('.derivation a[href="#proof/ClockNetwork.Records.universal_iff"]').click()
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.Records.universal_iff")
@@ -1451,7 +1486,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#phaseArc .tip")).to_have_count(2)
     center(".prediction")
     capture("mobile-record")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir"):
         goto(f"time?lab={name}")
         expect(find(f'[data-pane="{name}"]')).to_be_visible()
         if name == "register":
@@ -1478,6 +1513,8 @@ def run(browser, url, screenshots, all_routes):
             center("#eventChart")
         if name == "monitor":
             center("#monitorChart")
+        if name == "reservoir":
+            center("#reservoirChart")
         fit()
         capture("mobile-clock-" + name)
     for mode in ("neighbors", "trial"):
@@ -1492,7 +1529,7 @@ def run(browser, url, screenshots, all_routes):
         capture("mobile-switch-" + lab)
         fit()
     goto("time")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir"):
         find(f'[data-lab="{name}"]').click()
         if name == "register":
             find('[data-pane="register"] summary').click()

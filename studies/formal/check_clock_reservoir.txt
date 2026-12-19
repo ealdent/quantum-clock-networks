@@ -1,0 +1,10 @@
+dimension 2  answers 2  levels 1  joint size 2  retained 0.0000000000
+dimension 2  answers 3  levels 5  joint size 50  retained 0.4973288004
+dimension 3  answers 4  levels 3  joint size 81  retained 0.1988950276
+dimension 4  answers 6  levels 2  joint size 64  retained 0.0526315789
+dimension 3  answers 2  levels 2  joint size 24  retained 0.1428571429
+answers 6  levels 392  fallback 0.0003883432  shortfall 0.0001002303  variance factor 5516.035710
+answers 6  levels 393  fallback 0.0003863751  shortfall 0.0000997224  variance factor 5544.142853
+answers 2  levels 262  fallback 0.0002890904  shortfall 0.0001001439  variance factor 2470.321418
+answers 2  levels 263  fallback 0.0002869049  shortfall 0.0000993868  variance factor 2489.142847
+PASS: isometry, conservation, normalized effects, calibration, variance and cutoffs
