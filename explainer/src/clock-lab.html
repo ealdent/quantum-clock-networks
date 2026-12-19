@@ -16,6 +16,7 @@
       <button data-lab="offset" aria-pressed="false">Writing an offset</button>
       <button data-lab="coupling" aria-pressed="false">Coupling budget</button>
       <button data-lab="flag" aria-pressed="false">Coherent readout</button>
+      <button data-lab="apparatus" aria-pressed="false">Timing reference</button>
     </div>
     <div data-pane="records">
       <h3>Can you recover the arrows?</h3>
@@ -698,6 +699,62 @@
         <a href="#emergence/128">Two inputs</a>
         <a href="#emergence/130">Invariant effects</a>
         <a href="#check/time/check_clock_flag">Test →</a>
+      </div>
+    </div>
+    <div data-pane="apparatus" hidden>
+      <h3>How good a clock must the observer bring?</h3>
+      <p>Give the observer a reference and let the joint measurement conserve the full interacting energy. Can it recover the <a href="#time?lab=flag">ideal signal</a> on the last flag and pointer? Try six inputs, a known second setting and unit coupling.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="apparatusChart" viewBox="0 0 340 302" role="img" aria-labelledby="apparatusTitle"></svg>
+          <figcaption><span id="apparatusLegend" class="clock-solid">● Upper bound</span><span id="apparatusLine" class="clock-warm">– – Ideal</span><span>··· Required σ</span></figcaption>
+          <label class="lab-check"><input type="checkbox" id="apparatusZoom"> Magnify small gaps on a log scale</label>
+        </figure>
+        <div class="lab-controls">
+          <fieldset>
+            <legend>Measurement task</legend>
+            <div class="lab-row">
+              <button data-reference="guess" aria-pressed="true">Guess the input</button>
+              <button data-reference="change" aria-pressed="false">Detect a change</button>
+            </div>
+          </fieldset>
+          <label for="apparatusSpread">Energy spread σ <output id="apparatusSigma" for="apparatusSpread"></output></label>
+          <input id="apparatusSpread" type="range" min="0" max="400" value="200">
+          <div class="lab-row">
+            <button data-spread="0">Zero</button>
+            <button data-spread="10">0.01</button>
+            <button data-spread="200">1</button>
+            <button data-spread="300">10</button>
+          </div>
+          <label for="apparatusVisibility">Coherence left <output id="apparatusV" for="apparatusVisibility"></output></label>
+          <input id="apparatusVisibility" type="range" min="0" max="100" value="100">
+          <label for="apparatusTolerance">Allowed shortfall</label>
+          <select id="apparatusTolerance">
+            <option value="0.05">5 percentage points</option>
+            <option value="0.01">1 percentage point</option>
+            <option value="0.001">0.1 percentage points</option>
+            <option value="0.0001" selected>0.01 percentage points</option>
+            <option value="0.00001">0.001 percentage points</option>
+          </select>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Upper bound</dt><dd id="apparatusMax"></dd></div>
+        <div><dt>Ideal</dt><dd id="apparatusIdeal"></dd></div>
+        <div><dt>Target</dt><dd id="apparatusTarget"></dd></div>
+        <div><dt>Required σ ≥</dt><dd id="apparatusFloor"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="apparatusStatus"></strong><span id="apparatusWhy"></span>
+      </div>
+      <p id="apparatusStory"></p>
+      <small>σ is the standard deviation of the reference energy. The curved line combines two necessary bounds. Points below it may still be impossible. Calibration must reproduce the same local effect on every input for a fixed Hamiltonian. Every trial counts.</small>
+      <div class="lab-footer">
+        <a href="#emergence/132">What is required?</a>
+        <a href="#emergence/139">Two bounds</a>
+        <a href="#emergence/140">Classical mixture</a>
+        <a href="#emergence/141">Six-setting proof</a>
+        <a href="#check/time/check_clock_apparatus">Test →</a>
       </div>
     </div>
   </section>

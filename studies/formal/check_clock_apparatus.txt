@@ -1,0 +1,12 @@
+d=2  all eight words  matrix dimension 144  probe identities agree
+d=3  all eight words  matrix dimension 384  probe identities agree
+Preparation gap 0.133801737491  norm 5.917285993094  ratio 0.022612011258
+six inputs  ideal scores        0.4247639617  0.3464101615
+spread needed for error .0001  8.82796434  27.58707651
+spread   0.00  ceilings       0.1666666667  0.0000000000
+spread   0.01  ceilings       0.1726666667  0.0120000000
+spread   0.10  ceilings       0.2266666667  0.1200000000
+spread   1.00  ceilings       0.4238751945  0.3385176618
+spread  10.00  ceilings       0.4246842526  0.3457023223
+spread 100.00  ceilings       0.4247630956  0.3464024702
+PASS: invariant tests, classical mixtures, clock probes, stability and precision

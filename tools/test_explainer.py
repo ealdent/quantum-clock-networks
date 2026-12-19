@@ -1023,6 +1023,61 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.Flag.scalar_iff")
     goto("time?lab=flag")
     print("PASS: joint detection, flag collapse, binary separation and full invariance", flush=True)
+
+    goto("time?lab=apparatus")
+    expect(find("#apparatusMax")).to_have_text("42.3875%")
+    expect(find("#apparatusFloor")).to_have_text("8.82796")
+    expect(find("#apparatusStatus")).to_contain_text("ruled out")
+    center("#apparatusChart")
+    capture("clock-apparatus")
+    find("#apparatusZoom").check()
+    expect(find("#apparatusLegend")).to_have_text("● Gap bound")
+    expect(find("#apparatusTitle")).to_contain_text("Gap bound")
+    center("#apparatusChart")
+    capture("clock-apparatus-gap")
+    find("#apparatusZoom").uncheck()
+    find('[data-spread="300"]').click()
+    expect(find("#apparatusStatus")).to_contain_text("open")
+    find('[data-reference="change"]').click()
+    expect(find("#apparatusFloor")).to_have_text("27.58707")
+    expect(find("#apparatusStatus")).to_contain_text("ruled out")
+    find('[data-spread="10"]').click()
+    expect(find("#apparatusMax")).to_have_text("1.2000%")
+    find('[data-spread="0"]').click()
+    expect(find("#apparatusMax")).to_have_text("0.0000%")
+    expect(find("#apparatusWhy")).to_contain_text("no timing signal")
+    center("#apparatusChart")
+    capture("clock-apparatus-zero")
+    for task in ("change", "guess"):
+        find(f'[data-reference="{task}"]').click()
+        for v in (0, 35, 100):
+            find("#apparatusVisibility").fill(str(v))
+            e = v/100
+            F, R = math.sqrt(1+2*e**2), math.sqrt(1+6*e**2)
+            if task == "change":
+                base, slope, best, C = 0, 2/5, F/5, 2*e**4/(5*F**3)
+            else:
+                base, slope = 1/6, 1/5
+                best = ((4-e**2)/6+(5+R)**2/36)/5
+                C = (5+R)*e**4/(18*R**4)
+            slope *= math.sqrt(1+2*(1+e)**2)
+            c = 5.917285993093533**2/4
+            for pos, sigma in ((0,0), (10,.01), (100,.1), (150,math.sqrt(.1)), (200,1), (300,10), (400,100)):
+                find("#apparatusSpread").fill(str(pos))
+                score = min(base+slope*sigma,best-C/(c+sigma**2))
+                assert abs(float(find("#apparatusMax").text_content().strip("%"))-100*score) < .00005001
+            for eps in ("0.05","0.01","0.001","0.0001","0.00001"):
+                find("#apparatusTolerance").select_option(eps)
+                reported = float(find("#apparatusFloor").text_content())
+                true = max((best-float(eps)-base)/slope, math.sqrt(max(0,C/float(eps)-c)))
+                assert -1e-11 <= true-reported < .00001001
+    find("#apparatusTolerance").select_option("0.0001")
+    find('[data-spread="200"]').click()
+    goto("emergence/141")
+    find('.derivation a[href="#proof/ClockNetwork.Apparatus.six_guess"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Apparatus.six_guess")
+    goto("time?lab=apparatus")
+    print("PASS: energy spread, two detector bounds and five accuracy targets", flush=True)
     find('#clockIndex a[href="#emergence/27"]').click()
     find('.derivation a[href="#proof/ClockNetwork.Records.universal_iff"]').click()
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.Records.universal_iff")
@@ -1212,7 +1267,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#phaseArc .tip")).to_have_count(2)
     center(".prediction")
     capture("mobile-record")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus"):
         goto(f"time?lab={name}")
         expect(find(f'[data-pane="{name}"]')).to_be_visible()
         if name == "register":
@@ -1229,6 +1284,8 @@ def run(browser, url, screenshots, all_routes):
             center("#couplingChart")
         if name == "flag":
             center("#flagChart")
+        if name == "apparatus":
+            center("#apparatusChart")
         fit()
         capture("mobile-clock-" + name)
     for mode in ("neighbors", "trial"):
@@ -1243,7 +1300,7 @@ def run(browser, url, screenshots, all_routes):
         capture("mobile-switch-" + lab)
         fit()
     goto("time")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus"):
         find(f'[data-lab="{name}"]').click()
         if name == "register":
             find('[data-pane="register"] summary').click()

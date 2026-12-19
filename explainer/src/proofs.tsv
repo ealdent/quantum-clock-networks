@@ -800,3 +800,39 @@ time	ClockFlagSupport	3,4,12,13,14	Uniform control amplitudes force the same eig
 time	ClockFlagLastRow	3,4,12,13,14	Recover the stored row of the common Hamiltonian directly from the residuals.	Only the final comparison couples to this row.
 time	ClockFlagAllRows	3,4,12,13,14	Use the write isometry to extend scalar action to all unused pointer states.	Requires the full operator commutation relation.
 time	ClockFlagScalar	3,4,12,13,14	Prove the complete local commutant is scalar at nonzero coupling and deduce input-independent outcome probabilities.	This restricts the final flag and pointer alone.
+time	ClockApparatusEffect	3,4,12,13,14	Bounds the squared action of an effect and its complement by their probabilities.	The effect is a Hermitian positive contraction.
+time	ClockApparatusProduct	3,4,12,13,14	Proves how orthogonal matrix elements and centered second moments change on adjoining a reference.	The joint input is a product.
+time	ClockApparatusReference	3,4,12,13,14	Defines calibration and proves the finite-reference penalty.	Calibration holds on all clock inputs.
+time	ClockApparatusPullback	3,4,12,13,14	Pulls a conserving isometry and invariant readout back to one invariant effect.	The isometry intertwines the two specified Hamiltonians.
+time	ClockApparatusConservation	3,4,12,13,14	Splits a conserved matrix element into two error terms and proves the two-state inequality.	The real part suffices for the chosen test states.
+time	ClockApparatusProbes	3,4,12,13,14	Embeds arbitrary local vectors in orthogonal even and odd hidden configurations.	The probes need not be legal histories.
+time	ClockApparatusAction	3,4,12,13,14	Identifies their masses, local responses and exact free energies.	The free bank Hamiltonian leaves the local registers untouched.
+time	ClockApparatusSegments	3,4,12,13,14	Evaluates the two dial gates and private terms on the probes.	Both control values are zero.
+time	ClockApparatusEdges	3,4,12,13,14	Sums the nine residual terms to obtain twice the negative idle overlap.	The reference is absent at this stage.
+time	ClockApparatusHamiltonian	3,4,12,13,14	Computes the full off-diagonal matrix element and centers the interacting energy.	Each private source is normalized for the second moment bound.
+time	ClockApparatusLocal	3,4,12,13,14	Converts the matrix element into an error bound for every outcome of a local detector.	The joint test must realize the lifted effect everywhere.
+time	ClockApparatusIdle	3,4,12,13,14	Computes the shared idle block of the binary modes and of the rotated guessing directions.	The two overlaps use only the idle components of the full vectors.
+time	ClockApparatusBinary	3,4,12,13,14	Charges a positive loss to any change of event probability at finite spread.	The two inputs differ and the coherent loss is strict for positive bias and visibility.
+time	ClockApparatusDiagonal	3,4,12,13,14	Resolves each coherent packet into its own rotated vector and a common correction.	The sum of the rotated vectors has squared length d.
+time	ClockApparatusNear	3,4,12,13,14	Bounds total error on the orthogonal basis by the loss on coherent packets.	No assumptions on the form of the local measurement beyond positivity and completeness.
+time	ClockApparatusErrors	3,4,12,13,14	Tests every nonzero label against label zero, counting the error on zero once.	All d outcomes share the same reference budget.
+time	ClockApparatusGuess	3,4,12,13,14	Proves a quantitative deficit from the unrestricted guessing optimum.	It supplies an upper bound on attainable scores, with strict loss at nonzero coupling, visibility and bias for d ≥ 2.
+time	ClockApparatusCompression	3,4,12,13,14	Uses real polarization to identify off-diagonal real parts on product inputs.	Calibration applies to sums of arbitrary vectors.
+time	ClockApparatusDeviation	3,4,12,13,14	Centers the joint effect and bounds both matrix elements involving the reference deviation.	Centering uses orthogonality to the reference state.
+time	ClockApparatusResponse	3,4,12,13,14	Bounds the effective commutator by the reference standard deviation.	The system Hamiltonian and effective effect are Hermitian.
+time	ClockApparatusInvariant	3,4,12,13,14	Proves that zero variance forces an invariant effect and every such local outcome is scalar.	The scalar conclusion needs a nonzero coupling.
+time	ClockApparatusShared	3,4,12,13,14	Reduces the effective commutator to two inner products of shared tests.	The clock observer acts on the last flag and pointer only.
+time	ClockApparatusTerminal	3,4,12,13,14	Constructs two end-of-comparison probes and calculates their norms.	Each probe has the same bank displacement on all its branches.
+time	ClockApparatusJunction	3,4,12,13,14	Reduces the relevant test inner products to two arms and the write gate.	Only earlier flags are varied, with both dials set to zero.
+time	ClockApparatusJump	3,4,12,13,14	Uses the unitary comparison to evaluate the idle and stored entries.	The readout gate implements the conditional shift on these vectors.
+time	ClockApparatusImprint	3,4,12,13,14	Tunes the two side amplitudes to match the local coherence term.	The detector is Hermitian.
+time	ClockApparatusContrast	3,4,12,13,14	Identifies the probability contrast and bounds it by the energy spread.	The bound compares to a common idle probability and needs nonzero coupling.
+time	ClockApparatusLow	3,4,12,13,14	Bounds guessing advantage and event separation linearly in the standard deviation.	The initial reference is independent of the unknown input. The bound is useful near zero spread.
+time	ClockApparatusBlocks	3,4,12,13,14	Builds effects on independent sectors and verifies the direct-sum identities.	All label sets and spaces are finite.
+time	ClockApparatusPool	3,4,12,13,14	Purifies a family of reference states and subtracts each conditional mean.	The variance is the weighted mean of the variances within those states.
+time	ClockApparatusEnsemble	3,4,12,13,14	Combines conditionally invariant tests into a calibrated test on the larger reference.	Only the average test has to reproduce the desired effect.
+time	ClockApparatusMixture	3,4,12,13,14	Applies the charge bounds to mixtures and rules out a signal from a lottery of sharp energies.	The classical distribution is independent of the unknown input.
+time	ClockApparatusCost	3,4,12,13,14	Inverts both coherent deficits into lower bounds on variance at a requested shortfall.	A positive charge needs nonzero coupling, visibility and bias.
+time	ClockApparatusPrecision	3,4,12,13,14	Certifies the exact coefficients and conservative decimal lower bounds on the standard deviation.	Unit coupling, full coherence, a known second setting and absolute shortfall 0.0001.
+time	ClockApparatusSix	3,4,12,13,14	Applies the precision statements to the actual six-tick construction.	There are six possible inputs, with six sites per ring and five rings per bank.
+time	ClockApparatusLimit	3,4,12,13,14	Proves divergence of required variance for any sequence approaching either ideal score.	The reference and observable may vary along the sequence. The clock law and game stay fixed.

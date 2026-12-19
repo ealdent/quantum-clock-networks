@@ -6,7 +6,7 @@ In brief, a supplied local rule can select coherent histories with a readable pa
 
 A [Bell experiment](../../explainer/index.html#time?lab=bell) distinguishes coherent opposite orders from a classical lottery with identical snapshot probabilities. [Two internal observers](../../explainer/index.html#time?lab=memory) can store settings and answers with the same conditional predictions as a particular local intervention. Forcing the settings has a calculable energy cost. The [two-ring construction](../../explainer/index.html#emergence/65) gives exact samples of quantum evolution with no coupling between the rings. The [same stationary preparation](../../explainer/index.html#time?lab=twins) can fail or pass depending on the detector. With [more rings](../../explainer/index.html#time?lab=register) each clock can tell the other’s time exactly. A separate joint measurement reads the relative offset while respecting total energy. A [static interaction](../../explainer/index.html#emergence/91) selects the synchronized state uniquely above a sharp coupling threshold.
 
-A [third observer](../../explainer/index.html#time?lab=memory-copy) needs a quantifiable interaction to predict the shared tick from a separate stationary memory. Allowing some mismatches leads to a [sharp limit on three-way agreement](../../explainer/index.html#time?lab=triple) without interaction. Two [internal switches](../../explainer/index.html#time?lab=offset) can write the relative displacement while preserving free energy. [Coherent access](../../explainer/index.html#time?lab=flag) improves detection, unless the observer must commute with the entire interacting law or the other setting masks the first. None of these results establishes a preferred flow of time.
+A [third observer](../../explainer/index.html#time?lab=memory-copy) needs a quantifiable interaction to predict the shared tick from a separate stationary memory. Allowing some mismatches leads to a [sharp limit on three-way agreement](../../explainer/index.html#time?lab=triple) without interaction. Two [internal switches](../../explainer/index.html#time?lab=offset) can write the relative displacement while preserving free energy. [Coherent access](../../explainer/index.html#time?lab=flag) improves detection, unless the observer must commute with the entire interacting law or the other setting masks the first. Reproducing the best coherent local readout with a conserving apparatus requires [unbounded reference spread](../../explainer/index.html#emergence/141) in the limit. None of these results establishes a preferred flow of time.
 
 ## 1. What would count as the emergence of time?
 
@@ -14,7 +14,7 @@ Suppose a single state describes the whole network and never changes under its H
 
 The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two writes, a flip and an order. Here a local rule decides **which configurations are coupled**, without a list of events or a designated first site. A history means a pattern of mutually consistent records. The amplitudes refer to configurations, not to a random movie of configurations.
 
-### Fourteen tests
+### Fifteen tests
 
 1. **Selection.** Include inconsistent records and cycles in the basis. Does the lowest energy force a consistent order? [Yes for one local flip rule](../../explainer/index.html#emergence/4). Yet the [range of its responses](../../explainer/index.html#emergence/6) is severely limited.
 2. **Accessible order.** Can distant inputs matter and can we deduce direction after hiding the clocks? On a frustrated ring the answer depends on which records are accessible. [Keeping settings](../../explainer/index.html#proof/ClockNetwork.Records.certified_limit) gives a limiting mean of two certified arrows per three sites. [Hiding them](../../explainer/index.html#proof/ClockNetwork.Records.output_law) can erase every clue to the origin.
@@ -32,6 +32,8 @@ The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two
 13. **Energy budget.** Can the prepared comparison remain the lowest state when the rings pay for their excitations? [Six ticks fit at unit coupling](../../explainer/index.html#time?lab=coupling) for six-site, four-color rings. A seventh makes the resting alternative cheaper. [The tick interval has a sharp limiting bound](../../explainer/index.html#emergence/123).
 
 14. **Reading a record.** Does asking about completion first lose a usable quantum signal? [Yes](../../explainer/index.html#time?lab=flag), when the second setting is biased and the phase survives. A [fully invariant detector confined to the flag and pointer](../../explainer/index.html#emergence/130) sees no signal.
+
+15. **The observer’s reference.** Can an ancillary clock restore the ideal signal under exact conservation? A [finite reference](../../explainer/index.html#time?lab=apparatus) falls short for a biased second dial and surviving phase. Achieving the coherent limit forces [energy variance to diverge](../../explainer/index.html#emergence/141) under calibration on every input.
 
 ### What is given at the start?
 
@@ -3929,3 +3931,309 @@ where $V$ has columns $w_j$ and $D$ is the mean length in the [mode calculation]
 Finally collect the matrix blocks of $K_c$ between all pairs of hidden coordinates. Commutation on the last two registers requires commutation with every such block. The two- and three-tick examples have local operator spaces of dimensions 16 and 36. The numerical nullity is one in each case. The [general proof](../../explainer/index.html#emergence/130) gives the reason and removes any dependence on numerical rank tolerances.
 
 **Files** [check_clock_flag.py](check_clock_flag.py)
+
+## 132. Can a timing reference restore the signal?
+
+The [local obstruction](../../explainer/index.html#emergence/130) says the flag and pointer become useless when their effects have to conserve the interacting energy. Now give the apparatus its own quantum system, in a state chosen independently of the unknown input. This tests how much timing information the observer has to bring.
+
+[Try the reference bounds](../../explainer/index.html#time?lab=apparatus) at six settings and full visibility. With no energy spread, guessing the input succeeds one time in six. The best possible unrestricted success is about $42.48\%$. Even with a reference, approaching that second number has a cost. These sections derive upper bounds on the score. They do not assume either bound is attained.
+
+### What must the apparatus reproduce?
+
+Let $H$ be the [coupled Hamiltonian](../../explainer/index.html#emergence/117) for one fixed pair of private terms. Let $R$ act on a finite reference in a unit vector $\xi$. Write
+$$
+ \mu=\langle\xi,R\xi\rangle,\qquad
+ \sigma^2=\|(R-\mu)\xi\|^2,
+$$
+
+$$
+ J=H\otimes I+I\otimes R.
+$$
+For a local result represented by the effect $M$ on the last flag and pointer, let $\widehat M$ act by identity on all other clock coordinates. Require a joint effect $0\le T\le I$ satisfying
+$$
+ [J,T]=0,
+$$
+
+$$
+ \langle u\otimes\xi,T(u\otimes\xi)\rangle
+    =\langle u,\widehat M u\rangle
+\quad (\forall u).
+$$
+This [calibration rule](../../explainer/index.html#source/studies/formal/ClockApparatusReference.lean) permits the apparatus to touch the entire system. Only the effective measurement is local. For a lower bound on required resources we even allow a separate joint test of each outcome with the same reference. Any joint measurement reproducing the requested local measurement obeys this requirement.
+
+**The quantifier matters.** Matching a table on a few selected histories permits a detector to read a dial directly. The results below require matching on arbitrary inputs, including illegal flag words and superpositions. The scores use the same effective detector for all choices in the game. Its calibration for even one fixed Hamiltonian is necessary if it must work throughout a family of source replacements. The theorems do not supply a device that switches those Hamiltonians. Visibility loss describes the states reaching the detector. Preparing the reference and introducing noise are separate operations.
+
+### A physical measurement model
+
+An isometry $V$ into a larger space with $VJ=J'V$, followed by an effect $S$ commuting with $J'$, gives $T=V^\dagger S V$. Lean [checks positivity and commutation](../../explainer/index.html#proof/ClockNetwork.Apparatus.implemented) and the resulting calibration. This includes an energy-preserving unitary and an invariant pointer. No repeatability or return of an unchanged reference is assumed.
+
+**Files** [ClockApparatusEffect.lean](ClockApparatusEffect.lean) · [ClockApparatusProduct.lean](ClockApparatusProduct.lean) · [ClockApparatusReference.lean](ClockApparatusReference.lean) · [ClockApparatusPullback.lean](ClockApparatusPullback.lean)
+
+## 133. The cost of two opposite answers
+
+Choose orthogonal unit inputs $u,v$ on the whole clock. Suppose a local result should be nearly certain on $u$ and nearly impossible on $v$. Write $m(u)=\langle u,\widehat M u\rangle$. For any real center $e$ suppose
+$$
+ \|(H-e)u\|^2,\ \|(H-e)v\|^2\le C.
+$$
+The [conservation inequality](../../explainer/index.html#proof/ClockNetwork.Apparatus.Reference.penalty) is
+$$
+ \big(\operatorname{Re}\langle u,(H-e)v\rangle\big)^2
+$$
+
+$$
+ {}\le 2(C+\sigma^2)\big(1-m(u)+m(v)\big).
+$$
+To see this, put $U=u\otimes\xi$, $V=v\otimes\xi$ and $D=J-(e+\mu)I$. Because $T$ commutes with $D$, [split the matrix element](../../explainer/index.html#proof/ClockNetwork.Apparatus.cancel) as
+$$
+ \langle U,DV\rangle=
+ \langle (I-T)U,DV\rangle+\langle DU,TV\rangle.
+$$
+By positivity and contraction the squared lengths of $(I-T)U$ and $TV$ are bounded by $1-m(u)$ and $m(v)$. On the other side, each [squared length](../../explainer/index.html#proof/ClockNetwork.Apparatus.centered_product) is at most $C+\sigma^2$ because the reference deviation has mean zero. Cauchy–Schwarz and $(x+y)^2\le2(x^2+y^2)$ finish the proof. Orthogonality removes the reference term on the left.
+
+### How to use this on the clock
+
+We may test the local detector on vectors $f,g$ of our choice. Their [embedding](../../explainer/index.html#proof/ClockNetwork.Apparatus.same) into the clock uses both dials at zero and the bank state $\Omega_0$ of zero relative displacement. On the **first two flags** take
+$$
+ E=(|00\rangle+|11\rangle)/\sqrt2,
+$$
+
+$$
+ O=(|01\rangle+|10\rangle)/\sqrt2 .
+$$
+Use $E$ with $f$ and $O$ with $g$. This makes the full inputs orthogonal regardless of $\langle f,g\rangle$. The [two local probabilities](../../explainer/index.html#proof/ClockNetwork.Apparatus.probe_mean) are exactly the ones on $f$ and $g$. Both inputs have the [same free energy](../../explainer/index.html#proof/ClockNetwork.Apparatus.probe_energy), even when the last flag and pointer are arbitrary.
+
+**Files** [ClockApparatusConservation.lean](ClockApparatusConservation.lean) · [ClockApparatusProbes.lean](ClockApparatusProbes.lean) · [ClockApparatusAction.lean](ClockApparatusAction.lean)
+
+## 134. Why the four dial edges matter
+
+For a local vector $f$ write $f_0(j)=f(0,j)$, its entire idle block. Between the [two probes](../../explainer/index.html#emergence/133) the [Hamiltonian matrix element](../../explainer/index.html#proof/ClockNetwork.Apparatus.across) is
+$$
+ \langle E,f|(H-e)|O,g\rangle=-2a\langle f_0,g_0\rangle.
+$$
+The notation suppresses the dials and the banks. In each private term the earlier flags are unchanged, so it has zero matrix element. Initialization and the three illegal words also preserve those flags. Writing the comparison keeps both earlier flags equal to one. Only the [four dial edges](../../explainer/index.html#proof/ClockNetwork.Apparatus.edge_total) connect opposite parities. Each contributes $-1/2$ times the idle overlap before scaling by $a$. Both dial operations act trivially at setting zero.
+
+Let $L=5.917285993\ldots$ be the [exact top energy](../../explainer/index.html#emergence/121) of the preparation term $K$, with normalized private sources and $d\ge2$. Center at the common free energy plus $aL/2$. On either probe $(H-e)$ now acts as $a(K-LI/2)$. The [centered norm estimate](../../explainer/index.html#proof/ClockNetwork.Apparatus.controlled) gives
+$$
+ C=(aL/2)^2,\qquad W=(aL/2)^2+\sigma^2 .
+$$
+For any outcome and any two unit vectors on the flag and pointer, [combine both facts](../../explainer/index.html#proof/ClockNetwork.Apparatus.budget) to obtain
+$$
+ 2a^2\big(\operatorname{Re}\langle f_0,g_0\rangle\big)^2
+$$
+
+$$
+ {}\le W \big(1-\langle f,Mf\rangle+\langle g,Mg\rangle\big).
+$$
+The right side counts both kinds of error. The result uses the bound on $K$ only. There is no factor for the full energy range of the free banks.
+
+**Files** [ClockApparatusSegments.lean](ClockApparatusSegments.lean) · [ClockApparatusEdges.lean](ClockApparatusEdges.lean) · [ClockApparatusHamiltonian.lean](ClockApparatusHamiltonian.lean) · [ClockApparatusLocal.lean](ClockApparatusLocal.lean)
+
+## 135. Why the best binary test needs unbounded spread
+
+Use a nonzero coupling $a$, a second dial with bias $0\le b\le1$ and visibility $0\le\eta\le1$. In the [binary detection game](../../explainer/index.html#emergence/128) the change in probability of one event is
+$$
+ \Delta = \frac{bF}{5}
+ \big(\langle f,Mf\rangle-\langle g,Mg\rangle\big),
+$$
+
+$$
+ F=\sqrt{1+2\eta^2},
+$$
+where $f$ and $g$ are the two orthogonal modes of the state difference. Each has [the same idle component](../../explainer/index.html#proof/ClockNetwork.Apparatus.idle_plus), namely $(\eta/F)|0\rangle$. Thus $\langle f_0,g_0\rangle=(\eta/F)^2$, even though $\langle f,g\rangle=0$.
+
+Apply the [probe inequality](../../explainer/index.html#emergence/134) in both orders to get the [event bound](../../explainer/index.html#proof/ClockNetwork.Apparatus.event)
+$$
+ |\Delta| \le T - C_T/W,
+$$
+
+$$
+ T=bF/5,\qquad C_T=2Ta^2(\eta/F)^4.
+$$
+With $b,\eta>0$ the shortfall is strictly positive for every finite reference. The bound holds for every named outcome. A binary grouping of a single physical measurement also obeys it, since the sum of the effects for the grouped outcomes is an effect. For equally likely alternatives, the corresponding probability of a correct decision is at most $(1+T-C_T/W)/2$.
+
+The correction here vanishes at zero visibility because the binary modes then have no idle component. That says only that this argument stops giving a strict loss. A [second estimate](../../explainer/index.html#emergence/139) applies even at zero visibility.
+
+**Files** [ClockApparatusIdle.lean](ClockApparatusIdle.lean) · [ClockApparatusBinary.lean](ClockApparatusBinary.lean)
+
+## 136. Guessing all settings nearly perfectly on the rotated basis
+
+The [optimal detector](../../explainer/index.html#emergence/127) distinguishes $d$ orthogonal vectors $h_i$. Could another measurement attain the same score without separating them? The following quantitative argument tests **all** detectors.
+
+Keep $R=\sqrt{1+d\eta^2}$ and $D=(d-1+R)/d$ from the guessing problem. Here $R$ denotes a length. The reference Hamiltonian enters only through its variance. Let $s=\sum_j h_j$ and $\kappa=D-1\ge0$. The [packet identity](../../explainer/index.html#proof/ClockNetwork.Apparatus.split_tag) gives
+$$
+ w_i=h_i+\kappa s,\qquad \|s\|^2=d.
+$$
+Write $m_i(v)=\langle v,M_i v\rangle$ for outcome $i$ of a measurement. Dropping the nonnegative term $\kappa m_i(h_i-s)$ gives
+$$
+ m_i(w_i)\le Dm_i(h_i)+\kappa Dm_i(s).
+$$
+By completeness $\sum_i m_i(s)=d$. With $P=\sum_i m_i(h_i)$ this implies [stability](../../explainer/index.html#proof/ClockNetwork.Apparatus.stability) of the optimum,
+$$
+ dD^2-\sum_i m_i(w_i)\ge D(d-P).
+$$
+In particular, the ideal coherent score at positive bias requires zero total error $d-P$ on the orthogonal directions.
+
+### Count all the errors once
+
+Compare each $h_i$ for $i\ne0$ with the same $h_0$, using outcome $i$. The idle overlap is $(\eta/R)^2$. The sum of the wrong reports on $h_0$ is $1-m_0(h_0)$, so the [combined bound](../../explainer/index.html#proof/ClockNetwork.Apparatus.errors) counts the errors for all $d$ inputs exactly once,
+$$
+ 2(d-1)a^2(\eta/R)^4 \le W(d-P).
+$$
+The success formula contributes the factor $b/(5d)$. Therefore the [actual score](../../explainer/index.html#proof/ClockNetwork.Apparatus.guessing) satisfies
+$$
+ S_{\mathrm{obs}}\le S_d(\eta,b)-C_S/W,
+$$
+
+$$
+ C_S=\frac{2bD(d-1)a^2}{5d}(\eta/R)^4.
+$$
+This shows a [strict loss](../../explainer/index.html#proof/ClockNetwork.Apparatus.loss_pos) for $d\ge2$ with $b,\eta>0$. All $d$ guesses and all five legal words count.
+
+**Files** [ClockApparatusDiagonal.lean](ClockApparatusDiagonal.lean) · [ClockApparatusNear.lean](ClockApparatusNear.lean) · [ClockApparatusErrors.lean](ClockApparatusErrors.lean) · [ClockApparatusGuess.lean](ClockApparatusGuess.lean)
+
+## 137. What changes when the reference barely moves?
+
+Near $\sigma=0$, the [large-spread estimate](../../explainer/index.html#emergence/135) still permits a sizable signal. To see what a nearly stationary reference can actually do, examine the commutator itself.
+
+For arbitrary clock vectors $u,v$ write
+$$
+ B(u,v)=\operatorname{Re}\langle Hu,\widehat M v\rangle
+         -\operatorname{Re}\langle\widehat M u,Hv\rangle .
+$$
+This is the real matrix element of $[H,\widehat M]$. Calibration on $u,v$ and $u+v$ gives equality of the corresponding [real cross terms](../../explainer/index.html#proof/ClockNetwork.Apparatus.compressed) for the effective and joint detectors. Expanding $[J,T]=0$ on product inputs cancels all contributions from the mean energy of the reference. Only $\zeta=(R-\mu)\xi$ remains, with $\langle\xi,\zeta\rangle=0$.
+
+Each of the two remaining terms is a real matrix element between a vector containing $\xi$ and one containing $\zeta$. We can [subtract $I/2$ from $T$](../../explainer/index.html#proof/ClockNetwork.Apparatus.half_bound) because those vectors are orthogonal. The operator left over has norm at most $1/2$. Adding the two bounds gives
+$$
+ |B(u,v)|\le \sigma\|u\|\|v\|.
+$$
+Lean proves the [squared inequality](../../explainer/index.html#proof/ClockNetwork.Apparatus.spread) without requiring $u$ and $v$ to be normalized.
+
+When $\sigma=0$, testing every real matrix element [forces commutation](../../explainer/index.html#proof/ClockNetwork.Apparatus.stationary) on the clock itself. The [local scalar theorem](../../explainer/index.html#emergence/130) now makes every [effective outcome](../../explainer/index.html#proof/ClockNetwork.Apparatus.powerless) input independent. This eliminates the signal even if the joint effect acts globally, provided it reproduces a local effect on all inputs.
+
+**Files** [ClockApparatusCompression.lean](ClockApparatusCompression.lean) · [ClockApparatusDeviation.lean](ClockApparatusDeviation.lean) · [ClockApparatusResponse.lean](ClockApparatusResponse.lean) · [ClockApparatusInvariant.lean](ClockApparatusInvariant.lean)
+
+## 138. One probability hidden in a matrix element
+
+A near-commuting detector need not be exactly scalar. We can get a numerical prediction without estimating the distance to the scalar operators. For one outcome of a local detector put
+$$
+ m_r=\langle r,Mr\rangle,\quad m_j=\langle z_j,Mz_j\rangle,
+$$
+
+$$
+ c_j=\operatorname{Re}\langle r,Mz_j\rangle.
+$$
+The [probability](../../explainer/index.html#emergence/125) for offset $j$ is $p_j=(4m_r+m_j+2\eta c_j)/5$. We seek a matrix element measuring precisely $p_j-m_r$.
+
+Again fix both input dials to zero. Use bank displacement $j$ on both sides of the matrix element. That choice is allowed as a test of calibration even if the prepared history uses another displacement. Choose the unnormalized clock inputs
+$$
+ u=(|11\rangle+(1+\eta)(|10\rangle+|01\rangle))\otimes r,
+$$
+
+$$
+ v=|11\rangle\otimes z_j
+$$
+with the bank and dial factors suppressed. Only the first two flags appear outside the local vectors. The second norm is one and the [first squared norm](../../explainer/index.html#proof/ClockNetwork.Apparatus.terminal_mass) is $1+2(1+\eta)^2$.
+
+The [free and private terms cancel](../../explainer/index.html#proof/ClockNetwork.Apparatus.shared_part) in $B(u,v)$. To see the rest, [evaluate the tests](../../explainer/index.html#proof/ClockNetwork.Apparatus.junction) at the comparison with a general side amplitude $g$.
+
+- Two adjacent edges contribute $2(1-g)c_j$. Setting $g=1+\eta$ gives $-2\eta c_j$.
+- The [write gate](../../explainer/index.html#proof/ClockNetwork.Apparatus.jump_entry) carries the blank pointer to label $j$. Its contribution is $m_r-m_j$. The real cross terms from this edge cancel by Hermiticity.
+- All other terms have a zero endpoint on one side.
+
+It follows that [the exact matrix element](../../explainer/index.html#proof/ClockNetwork.Apparatus.contrast) is
+$$
+ B(u,v)=a(m_r-m_j-2\eta c_j)
+$$
+
+$$
+ {}=5a(m_r-p_j).
+$$
+Choosing the side amplitude to match the surviving coherence makes this one test work even when visibility is zero.
+
+**Files** [ClockApparatusShared.lean](ClockApparatusShared.lean) · [ClockApparatusTerminal.lean](ClockApparatusTerminal.lean) · [ClockApparatusJunction.lean](ClockApparatusJunction.lean) · [ClockApparatusJump.lean](ClockApparatusJump.lean) · [ClockApparatusImprint.lean](ClockApparatusImprint.lean) · [ClockApparatusContrast.lean](ClockApparatusContrast.lean)
+
+## 139. Two ceilings for one detector
+
+Combine [the commutator estimate](../../explainer/index.html#emergence/137) with [the probability identity](../../explainer/index.html#emergence/138). Every event obeys
+$$
+ |p_j-m_r|\le A,
+$$
+
+$$
+ A=\frac{\sigma}{5|a|}\sqrt{1+2(1+\eta)^2}.
+$$
+The idle probability is the same for every $j$. Comparing two different inputs therefore [costs at most twice this radius](../../explainer/index.html#proof/ClockNetwork.Apparatus.low_event). For guessing, the idle probabilities of the $d$ answers sum to one. Dividing the sum of the $d$ bounds by $d$ gives a [single radius of advantage](../../explainer/index.html#proof/ClockNetwork.Apparatus.low_guess). The uniform part of the second dial gives zero advantage in either case.
+
+The [interactive plot](../../explainer/index.html#time?lab=apparatus) takes the smaller upper bound at each spread,
+$$
+ |\Delta|\le \min(2bA,\ T-C_T/W),
+$$
+$$
+ S_{\mathrm{obs}}\le \min(1/d+bA,\ S_d-C_S/W).
+$$
+At $d=6$, $a=b=\eta=1$ and $\sigma=0.01$, this limits the success probability to $17.27\%$ after rounding. The event separation is at most $1.20\%$. With zero spread, uniform random guessing and an input-independent binary report attain the two ceilings exactly.
+
+The change of slope in the plot is where the better inequality changes. It does not certify a physical transition. These are bounds on two different objectives and their respective optimal detectors may differ.
+
+**Files** [ClockApparatusLow.lean](ClockApparatusLow.lean)
+
+## 140. Does a classical lottery of energies help?
+
+Choose reference preparations $\xi_i$ with probabilities $\pi_i$ independent of the unknown input. Let $R_i$ have mean $\mu_i$ and variance $\sigma_i^2$ in its preparation. Even allow the apparatus to **know** the label and choose a different invariant joint test $T_i$. Require only the average response to be calibrated for every clock input.
+
+Keep the classical label in an orthogonal register. For this proof take the auxiliary pure vector and block Hamiltonian
+$$
+ |\Xi\rangle=\sum_i\sqrt{\pi_i}|i\rangle|\xi_i\rangle,
+$$
+
+$$
+ R'=\bigoplus_i(R_i-\mu_i I).
+$$
+The direct sum of the tests commutes with the new total energy. Subtracting a scalar in a block leaves that block's commutator unchanged. The [test average](../../explainer/index.html#proof/ClockNetwork.Apparatus.pool_mean) equals the response of the old lottery because the joint effect has no off-diagonal label blocks. This gives an [equivalent calibrated test](../../explainer/index.html#proof/ClockNetwork.Apparatus.pooled_effect) for the purpose of the bound, with [variance](../../explainer/index.html#proof/ClockNetwork.Apparatus.pool_variance)
+$$
+ \sigma_{\mathrm{eff}}^2=\sum_i\pi_i\sigma_i^2.
+$$
+This is a mathematical reduction. No coherent preparation of the lottery is required in the experiment.
+
+Use $\sigma_{\mathrm{eff}}$ throughout the [two bounds](../../explainer/index.html#emergence/139). In particular, [guessing](../../explainer/index.html#proof/ClockNetwork.Apparatus.mixed_guess) and [change detection](../../explainer/index.html#proof/ClockNetwork.Apparatus.mixed_event) cannot exploit the classical variance of the different block means to evade the charge. For an arbitrary mixture on the same finite apparatus take its pure-state ensemble with the same Hamiltonian and the same test in each block. Every such decomposition gives a valid bound. A [mixture of energy eigenstates](../../explainer/index.html#proof/ClockNetwork.Apparatus.incoherent) has zero usable spread, however broad its energy histogram.
+
+**Files** [ClockApparatusBlocks.lean](ClockApparatusBlocks.lean) · [ClockApparatusPool.lean](ClockApparatusPool.lean) · [ClockApparatusEnsemble.lean](ClockApparatusEnsemble.lean) · [ClockApparatusMixture.lean](ClockApparatusMixture.lean)
+
+## 141. How much spread does a requested accuracy demand?
+
+Fix $a\ne0$, $b>0$, $\eta>0$ and $d\ge2$. Let $\epsilon>0$ be an allowed absolute shortfall from the unrestricted score. The [guessing](../../explainer/index.html#proof/ClockNetwork.Apparatus.guess_cost) and [binary](../../explainer/index.html#proof/ClockNetwork.Apparatus.event_cost) inequalities have the same form,
+$$
+ C\le \epsilon \big((aL/2)^2+\sigma^2\big).
+$$
+Here $C$ is $C_S$ from [the guessing proof](../../explainer/index.html#emergence/136) or $C_T$ from [the binary proof](../../explainer/index.html#emergence/135). Both are strictly positive in this range. As $\epsilon$ decreases to zero, the variance must tend to infinity. Lean allows a **different** finite reference space, Hamiltonian and initial state at every step, along with different calibrated detectors. See the [limit for guessing](../../explainer/index.html#proof/ClockNetwork.Apparatus.near_guess) and the [limit for an event](../../explainer/index.html#proof/ClockNetwork.Apparatus.near_event). A growing number of internal levels does not by itself ensure the required growth in spread.
+
+### A six-setting numerical target
+
+At $a=b=\eta=1$, $d=6$, the exact charges simplify to
+$$
+ C_S=\frac{5+\sqrt7}{882},\qquad C_T=\frac{2\sqrt3}{45}.
+$$
+Aim for an absolute shortfall of $0.0001$, or $0.01$ percentage points. Insert the [upper endpoint for $L$](../../explainer/index.html#emergence/121) and rational lower endpoints for both square roots. On the two banks of five six-site rings each, Lean proves
+$$
+ S_{\mathrm{obs}}\ge S_6-0.0001\quad\Longrightarrow\quad \sigma\ge8.82796,
+$$
+$$
+ |\Delta|\ge T-0.0001\quad\Longrightarrow\quad \sigma\ge27.58707.
+$$
+Both certified values round **down**. [The first](../../explainer/index.html#proof/ClockNetwork.Apparatus.six_guess) concerns a probability of guessing among six labels. [The second](../../explainer/index.html#proof/ClockNetwork.Apparatus.six_event) concerns the difference in a yes probability between two named inputs. The same error tolerance for binary *success* would allow twice the shortfall in the second line.
+
+These numbers measure reference **energy standard deviation** in the clock units. They are necessary conditions for these detectors. They give neither the time to run the experiment nor an energy bill per invocation.
+
+**Files** [ClockApparatusCost.lean](ClockApparatusCost.lean) · [ClockApparatusPrecision.lean](ClockApparatusPrecision.lean) · [ClockApparatusSix.lean](ClockApparatusSix.lean) · [ClockApparatusLimit.lean](ClockApparatusLimit.lean)
+
+## 142. Independent apparatus checks
+
+[See the matrix checks](../../explainer/index.html#check/time/check_clock_apparatus). The program tests three parts separately.
+
+1. Generate positive contractions on equal-total-energy sectors of a four-level system and a four-level reference. Compress them onto random reference states, then onto energy eigenstates. Compare the commutator norm and the two-state inequality with their predicted bounds. A second calculation keeps a classical label and verifies both the weighted effective effect and the within-label variance.
+2. Build the common eight-word clock Hamiltonian with extra unused bank coordinates at two and three settings. These matrices have dimensions 144 and 384. The program tests the even-to-odd block and the end-of-comparison commutator directly, including partial visibility. It adds random operators on the hidden registers to check the cancellation independently.
+3. At two through twelve settings, a singular value decomposition reconstructs the rotated directions. The script mixes the ideal detector with random measurements and checks the error count and stability inequality. It then obtains $L$ by diagonalizing the five-word matrix and evaluates both ceilings.
+
+For example, at unit spread the two six-setting ceilings at full visibility and bias are approximately $0.42387519$ for guessing and $0.33851766$ for separation. The [Lean proof](../../explainer/index.html#emergence/141) covers arbitrary finite reference dimension. The finite matrix examples check numerical interpretations of its formulas.
+
+**Files** [check_clock_apparatus.py](check_clock_apparatus.py)

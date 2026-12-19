@@ -1221,5 +1221,72 @@ function createClockLab(clocks) {
     render();
   }
   flagObserver();
+
+  function referenceReadout() {
+    let goal="guess";
+    const halfSq=(5.917285993093534/2)**2;
+    const spread=x=>x<=100 ? x/1000 : 10**(x/100-2);
+    const display=p=>(100*p).toFixed(4)+"%";
+    function render() {
+      const control=get("apparatusSpread"), position=+control.value, sigma=spread(position);
+      const eta=+get("apparatusVisibility").value/100, error=+get("apparatusTolerance").value;
+      const binary=goal==="change", common=binary ? 0 : 1/6;
+      const R=Math.sqrt(1+6*eta*eta), D=(5+R)/6, F=Math.sqrt(1+2*eta*eta);
+      const ideal=binary ? F/5 : ((4-eta*eta)/6+D*D)/5;
+      const slope=(binary ? 2 : 1)*Math.sqrt(1+2*(1+eta)**2)/5;
+      const charge=binary ? 2*ideal*(eta/F)**4 : D/3*(eta/R)**4;
+      const limit=s=>Math.min(common+s*slope,ideal-charge/(halfSq+s*s));
+      const target=ideal-error, bound=limit(sigma);
+      const need=Math.max((target-common)/slope, Math.sqrt(Math.max(0,charge/error-halfSq)));
+      const below=sigma+1e-12<need;
+      const sigmaText=+sigma.toFixed(5);
+      each("[data-reference]",btn=>btn.setAttribute("aria-pressed",String(goal===btn.dataset.reference)));
+      each("[data-spread]",btn=>btn.setAttribute("aria-pressed",String(position===+btn.dataset.spread)));
+      control.setAttribute("aria-valuetext",String(sigmaText)+" energy units");
+      set("apparatusSigma",sigmaText);
+      set("apparatusV",Math.round(eta*100)+"%");
+      set("apparatusMax",display(bound));
+      set("apparatusIdeal",display(ideal));
+      set("apparatusTarget",display(target));
+      set("apparatusFloor",(Math.floor(need*1e5)/1e5).toFixed(5));
+      set("apparatusStatus",below ? "Target ruled out at this spread" : "These bounds leave the target open");
+      set("apparatusWhy",sigma===0 ? "A sharp energy or a classical mixture of sharp energies carries no timing signal. The effective local measurement gives the same answer distribution for every input." :
+        (common+sigma*slope<=ideal-charge/(halfSq+sigma*sigma) ?
+          "The stronger bound here comes from the change in a single event probability near zero spread." :
+          eta>0 ? "A finite reference must leave a gap, even if rounding makes the upper bound look ideal." :
+          "At zero coherence the second bound adds no penalty. Whether this spread suffices is a separate question."));
+      set("apparatusStory",(binary ? "Separation is the change in one yes probability for a specified pair of inputs. The upper bound gives at most "+display((1+bound)/2)+" correct binary decisions with equal priors. " :
+        "Success means naming one of six equally likely settings. Random guessing gets "+display(1/6)+". ")+
+        "The required spread is a lower bound rounded down to five decimal places.");
+      const zoom=get("apparatusZoom").checked;
+      const X=x=>72+245*x/400;
+      const Y=p=>zoom ? 51-191*Math.log10(Math.max(p,1e-6))/6 : 242-191*p/.5;
+      const plotted=p=>zoom ? ideal-p : p;
+      const points=ints(401).map(x=>X(x)+","+Y(plotted(limit(spread(x))))).join(" ");
+      const levels=zoom ? [1,.1,.01,.001,.0001,.00001,.000001] : [0,.1,.2,.3,.4,.5];
+      const grid=levels.map(p=>
+        `<path d="M72 ${Y(p)}H317" class="lab-track"/><text x="32" y="${Y(p)+4}">${zoom ? (p===1e-6 ? "≤.0001" : +(100*p).toFixed(4)) : Math.round(100*p)+"%"}</text>`).join("");
+      const ticks=[0,100,200,300,400].map(x=>
+        `<text x="${X(x)}" y="263">${spread(x)}</text>`).join("");
+      const title=zoom ? "Gap bound in percentage points" : binary ? "Event separation" : "Probability of a correct guess";
+      set("apparatusLegend",zoom ? "● Gap bound" : "● Upper bound");
+      set("apparatusLine",zoom ? "– – Allowed gap" : "– – Ideal");
+      const cutoff=need<=.1 ? 1000*need : (2+Math.log10(need))*100;
+      const marker=Y(plotted(bound));
+      get("apparatusChart").innerHTML=`<title id="apparatusTitle">${title}. Upper bound ${display(bound)} with energy spread ${sigmaText}. Ideal ${display(ideal)}. Required spread at least ${Math.floor(need*1e5)/1e5}.</title>
+        <text x="170" y="22">${title}</text>${grid}
+        <polyline points="${points}" stroke="var(--sea)" stroke-width="3" fill="none"/>
+        <path d="M72 ${Y(zoom ? error : ideal)}H317" class="lab-doubt"/>
+        <path d="M${X(cutoff)} 51V242" stroke="#394b48" stroke-width="1.8" stroke-dasharray="2 4"/>
+        <path d="M${X(position)} 242V${marker}" stroke="#4b6058" stroke-dasharray="2 3"/>
+        <circle cx="${X(position)}" cy="${marker}" r="5.5" fill="var(--sea)" stroke="white" stroke-width="2"/>
+        ${ticks}<text x="174" y="290">Energy spread σ · log scale above 0.1</text>`;
+    }
+    each("[data-reference]",btn=>btn.onclick=()=>{goal=btn.dataset.reference; render();});
+    each("[data-spread]",btn=>btn.onclick=()=>{get("apparatusSpread").value=btn.dataset.spread; render();});
+    for (const id of ["apparatusVisibility","apparatusSpread","apparatusTolerance","apparatusZoom"]) get(id).addEventListener("input",render);
+    render();
+  }
+  referenceReadout();
   return show;
 }
