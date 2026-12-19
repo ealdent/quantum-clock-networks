@@ -6,7 +6,7 @@ In brief, a supplied local rule can select coherent histories with a readable pa
 
 A [Bell experiment](../../explainer/index.html#time?lab=bell) distinguishes coherent opposite orders from a classical lottery with identical snapshot probabilities. [Two internal observers](../../explainer/index.html#time?lab=memory) can store settings and answers with the same conditional predictions as a particular local intervention. Forcing the settings has a calculable energy cost. The [two-ring construction](../../explainer/index.html#emergence/65) gives exact samples of quantum evolution with no coupling between the rings. The [same stationary preparation](../../explainer/index.html#time?lab=twins) can fail or pass depending on the detector. With [more rings](../../explainer/index.html#time?lab=register) each clock can tell the other’s time exactly. A separate joint measurement reads the relative offset while respecting total energy. A [static interaction](../../explainer/index.html#emergence/91) selects the synchronized state uniquely above a sharp coupling threshold.
 
-A [third observer](../../explainer/index.html#time?lab=memory-copy) needs a quantifiable interaction to predict the shared tick from a separate stationary memory. Allowing some mismatches leads to a [sharp limit on three-way agreement](../../explainer/index.html#time?lab=triple) without interaction. Two [internal switches](../../explainer/index.html#time?lab=offset) can write the relative displacement while preserving free energy. [Coherent access](../../explainer/index.html#time?lab=flag) improves detection, unless the observer must commute with the entire interacting law or the other setting masks the first. Reproducing the best coherent local readout with a conserving apparatus requires [unbounded reference spread](../../explainer/index.html#emergence/141) in the limit. A [single detector](../../explainer/index.html#emergence/143) conserving energy across the sharp baseline and a joint full-support test is blind to the entire legal subspace at fixed reference state. The [price of perfect guesses](../../explainer/index.html#emergence/153) under one extra uniform test decreases with the number of labels if conservation error is assessed separately for each pair. Protecting [every grouping](../../explainer/index.html#emergence/161) keeps that cost near the coupling magnitude. None of these results establishes a preferred flow of time.
+A [third observer](../../explainer/index.html#time?lab=memory-copy) needs a quantifiable interaction to predict the shared tick from a separate stationary memory. Allowing some mismatches leads to a [sharp limit on three-way agreement](../../explainer/index.html#time?lab=triple) without interaction. Two [internal switches](../../explainer/index.html#time?lab=offset) can write the relative displacement while preserving free energy. [Coherent access](../../explainer/index.html#time?lab=flag) improves detection, unless the observer must commute with the entire interacting law or the other setting masks the first. Reproducing the best coherent local readout with a conserving apparatus requires [unbounded reference spread](../../explainer/index.html#emergence/141) in the limit. A [single detector](../../explainer/index.html#emergence/143) conserving energy across the sharp baseline and a joint full-support test is blind to the entire legal subspace at fixed reference state. The [price of perfect guesses](../../explainer/index.html#emergence/153) under one extra uniform test decreases with the number of labels if conservation error is assessed separately for each pair. Protecting [every grouping](../../explainer/index.html#emergence/161) keeps that cost near the coupling magnitude. A different experiment restricts access to the [pointer and a completion light](../../explainer/index.html#time?lab=monitor) and permits the same error at all settings. None of these results establishes a preferred flow of time.
 
 ## 1. What would count as the emergence of time?
 
@@ -14,7 +14,7 @@ Suppose a single state describes the whole network and never changes under its H
 
 The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two writes, a flip and an order. Here a local rule decides **which configurations are coupled**, without a list of events or a designated first site. A history means a pattern of mutually consistent records. The amplitudes refer to configurations, not to a random movie of configurations.
 
-### Eighteen tests
+### Nineteen tests
 
 1. **Selection.** Include inconsistent records and cycles in the basis. Does the lowest energy force a consistent order? [Yes for one local flip rule](../../explainer/index.html#emergence/4). Yet the [range of its responses](../../explainer/index.html#emergence/6) is severely limited.
 2. **Accessible order.** Can distant inputs matter and can we deduce direction after hiding the clocks? On a frustrated ring the answer depends on which records are accessible. [Keeping settings](../../explainer/index.html#proof/ClockNetwork.Records.certified_limit) gives a limiting mean of two certified arrows per three sites. [Hiding them](../../explainer/index.html#proof/ClockNetwork.Records.output_law) can erase every clue to the origin.
@@ -40,6 +40,8 @@ The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two
 17. **An error allowance for each answer.** A [uniform joint setting](../../explainer/index.html#time?lab=tolerance) gives an exact tradeoff between conservation and success. The [optimal measurement](../../explainer/index.html#emergence/157) needs no reference. Combining several answers into one event can increase its error.
 
 18. **Grouping answers.** [The best offset score](../../explainer/index.html#time?lab=event) depends on which sets of answers must obey the same energy bound. With every group tested, [perfect recovery](../../explainer/index.html#emergence/161) costs the coupling magnitude at any even number of ticks.
+
+19. **Reading a sealed device.** With a common allowance at all settings, the [pointer and a completion light](../../explainer/index.html#time?lab=monitor) permit [a precise set of response probabilities](../../explainer/index.html#emergence/172). Even an independent quantum reference cannot enlarge that set.
 
 ### What is given at the start?
 
@@ -4800,3 +4802,163 @@ The [independent calculation](../../explainer/index.html#check/time/check_clock_
 [Change the number of ticks or the tested group](../../explainer/index.html#time?lab=event). At fixed coupling the price of a single offset falls toward zero, while protecting all combinations keeps the perfect threshold near $|a|$. The calculations expose a possible source of apparent time information. An observer with access to the controls can reconstruct a difference without watching time pass. The [local observer with exact sharp conservation](../../explainer/index.html#emergence/147) is still blind. To test for time available from the clock itself, it matters which degrees of freedom the observer can read.
 
 **Files** [ClockEventRates.lean](ClockEventRates.lean) · [check_clock_event.py](check_clock_event.py)
+
+## 169. Who can read the written record?
+
+An observer with access to the two inputs can calculate the answer without checking the pointer. Suppose instead that a sealed device exposes only its pointer. A second version also exposes a lamp saying whether the write has finished. Does the lamp help an observer subject to an energy constraint? [Compare both observers](../../explainer/index.html#time?lab=monitor).
+
+### The experiment
+
+Use the [intervention circuit](../../explainer/index.html#emergence/108) with $d\ge2$ ticks. Draw $x,y$ independently and uniformly. Ask for the offset $s=x-y$ modulo $d$ on **every trial**. For the observed state take the corresponding sharp stationary history. We also consider the change in the probability of a yes answer between two different offsets.
+
+The observer has an independent finite reference $Y$ in a fixed unit state $r$. A measurement on the pointer and $Y$ may depend on the last flag $c$ if the lamp is visible. In operator language there is one block $M_c$ at each flag value, with no matrix elements between different flag values. With the lamp hidden $M_0=M_1$. Every other wire is untouched. This allows arbitrary joint effects within a block, including interference between pointer values.
+
+For every group of answers require
+$$
+ \|[T,J_{\phi,\psi}]\|_{\mathrm{op}}\le\varepsilon,
+ \qquad b=\varepsilon/|a|,
+$$
+where $a\ne0$ is the interaction coefficient. The same detector must work for **all** normalized source settings $(\phi,\psi)$. Here $J$ includes both banks, the full preparation Hamiltonian and the reference Hamiltonian. The bare pointer energy is zero.
+
+This changes two conditions from the [global detector](../../explainer/index.html#emergence/161). We restrict the accessible wires, and allow the same error at the sharp settings as everywhere else. Exact conservation at even one sharp setting would force this local observer back to chance.
+
+**Files** [ClockMonitorLocal.lean](ClockMonitorLocal.lean) · [ClockMonitorReport.lean](ClockMonitorReport.lean)
+
+## 170. One matrix element constrains every pair of readings
+
+Write $f_c(j)$ for the yes probability on the pointer value $j$ and reference $r$, conditional on the bit being $c$. The fully interacting problem implies
+$$
+ \boxed{|f_1(k)-f_0(j)|\le b}
+ \quad\text{for every }j,k .
+$$
+
+### Why test a pointer that starts away from zero?
+
+The commutator is bounded on the **entire** Hilbert space. Fix the source labels and set $s=k-j$. Use two unit vectors with the same reference and the same bank state $\Omega_s$.
+
+* Put $u$ at the both-ready stage with pointer $j$.
+* Put $v$ at the stored stage with pointer $k$.
+
+The write carries the first device vector to the second. The only matrix element of $J$ connecting these stages is the [write term](../../explainer/index.html#proof/ClockNetwork.Monitor.last), with coefficient $-a$. The measurement leaves the stages intact. Hence
+$$
+ \operatorname{Re}\langle v,[T,J]u\rangle
+ =a\big(f_0(j)-f_1(k)\big).
+$$
+
+[Taking absolute values](../../explainer/index.html#proof/ClockNetwork.Monitor.necessary) proves the constraint at any one normalized source setting. It holds even when $Y$ has a large energy spread. A check confined to legal input histories with initial pointer zero would miss most of these tests.
+
+On a [sharp history](../../explainer/index.html#proof/ClockNetwork.Monitor.response), four stages have probability $1/5$ each and show $c=0,j=0$. The fifth shows $c=1,j=s$. Thus on the entire trial
+$$
+ P(\text{yes}\mid x,y)=\frac{4 f_0(0)+ f_1(x-y)}5.
+$$
+The first four terms have the same response for all offsets. Conditioning on completion would divide out the factor of five and change the task.
+
+**Files** [ClockMonitorPacket.lean](ClockMonitorPacket.lean) · [ClockMonitorLast.lean](ClockMonitorLast.lean) · [ClockMonitorTransfer.lean](ClockMonitorTransfer.lean) · [ClockMonitorNecessary.lean](ClockMonitorNecessary.lean) · [ClockMonitorResponse.lean](ClockMonitorResponse.lean)
+
+## 171. Why the pointer bound is exact on the full space
+
+Take any two rows of real probabilities $f_0,f_1$ obeying the preceding inequalities. Multiply each pointer component by $f_c(j)$, independently of the reference. This is a [positive contraction](../../explainer/index.html#proof/ClockNetwork.Monitor.paint_effect) with exactly the desired responses.
+
+The meter commutes with the source pins, the free banks and the reference. The [initial projector](../../explainer/index.html#proof/ClockNetwork.Monitor.start_row) commutes because its vector has pointer zero. Each of the four side operations carries the pointer unchanged. The illegal-word penalties commute too. The [only surviving terms](../../explainer/index.html#proof/ClockNetwork.Monitor.weak_change) are the off-diagonal blocks of the write edge.
+
+### No loss in a norm estimate
+
+Let $D_c$ denote the multiplier, $W$ the write unitary and $B=D_1 W-WD_0$. Put $h$ at the midpoint of the smallest and largest entries in $f_0$, with $r_0$ half their distance. Every number in $f_1$ must be within $b$ of **both** endpoints of this interval. Consequently
+$$
+ \|D_0-hI\|\le r_0,\qquad
+ \|D_1-hI\|\le b-r_0 .
+$$
+Subtract $hI$ inside each term of $B$. The two scalar contributions cancel. Unitarity and the triangle inequality give [the bound](../../explainer/index.html#proof/ClockNetwork.Monitor.jump_bound) $\|B\|\le b$, including the part of the banks outside the clock subspace.
+
+The two surviving blocks are $B$ and $-B^\dagger$ up to sign and the coupling. Their inputs and outputs occupy disjoint stages. Their norms therefore do not add. Lean [bounds the full form](../../explainer/index.html#proof/ClockNetwork.Monitor.graph_bound) on arbitrary vectors and [restores the coupling and the reference](../../explainer/index.html#proof/ClockNetwork.Monitor.sufficient). Together with the probe, this gives the exact operator cost for a diagonal effect,
+$$
+ |a|\max_{j,k}|f_1(k)-f_0(j)|.
+$$
+More generally the [table theorem](../../explainer/index.html#proof/ClockNetwork.Monitor.tables) classifies the achievable yes probabilities. Other operators realizing the same table may cost more.
+
+**Files** [ClockMonitorDiagonal.lean](ClockMonitorDiagonal.lean) · [ClockMonitorEstimates.lean](ClockMonitorEstimates.lean) · [ClockMonitorMidpoint.lean](ClockMonitorMidpoint.lean) · [ClockMonitorSelector.lean](ClockMonitorSelector.lean) · [ClockMonitorEdges.lean](ClockMonitorEdges.lean) · [ClockMonitorWeak.lean](ClockMonitorWeak.lean) · [ClockMonitorFull.lean](ClockMonitorFull.lean) · [ClockMonitorTables.lean](ClockMonitorTables.lean)
+
+## 172. Replacing the reference by a table of probabilities
+
+For $d$ answers let $P_{cj}$ be the whole distribution of answers for each column $(c,j)$. There is a single [necessary and sufficient test](../../explainer/index.html#proof/ClockNetwork.Monitor.exactly).
+
+1. Each column is a probability vector.
+2. When the completion bit is hidden, the two columns at the same $j$ coincide.
+3. For every $j,k$ the total variation distance between $P_{0j}$ and $P_{1k}$ is at most $b$.
+
+Here total variation means the maximum absolute probability difference over **all** events. Applying [the probe](../../explainer/index.html#emergence/170) to each sum of effects gives necessity. Conversely, build a diagonal meter for every answer. Its columns sum to one. Each event is a diagonal effect to which [the full bound](../../explainer/index.html#emergence/171) applies. These meters [preserve every answer probability](../../explainer/index.html#proof/ClockNetwork.Monitor.same_law) on every sharp history.
+
+In particular, for this task a reference of any finite size can be eliminated. The statement concerns statistics on the designated histories. It does not give equality of the physical operators on general input states. A detector with coherent access to the flag, or a global conserving apparatus whose **induced** probabilities reproduce a local measurement, has more freedom. Those are the questions of [coherent readout](../../explainer/index.html#emergence/124) and [apparatus calibration](../../explainer/index.html#emergence/132).
+
+**Files** [ClockMonitorEvents.lean](ClockMonitorEvents.lean) · [ClockMonitorMenu.lean](ClockMonitorMenu.lean) · [ClockMonitorEquivalent.lean](ClockMonitorEquivalent.lean)
+
+## 173. How often can the pointer name the correct offset?
+
+Let $u=1/d$ be the chance score and $R=1-u$ the improvement available on a completed write. The [exact probabilities](../../explainer/index.html#proof/ClockNetwork.Monitor.best) of naming the offset are
+$$
+ \begin{aligned}
+ P_{\mathrm{pointer}}&=u+\tfrac15 R\min(1,b),\\
+ P_{\mathrm{lamp}}&=u+\tfrac15\min(R,b).
+ \end{aligned}
+$$
+The [same ceilings](../../explainer/index.html#proof/ClockNetwork.Monitor.best_single) hold even if each separate answer is checked at only one common setting. A single meter for each access rule attains the bound with every event and every setting tested. [Apply the result to the physical clock banks](../../explainer/index.html#proof/ClockNetwork.Monitor.physical).
+
+### Upper bound
+
+Let $A$ be the average success on completed writes. The [all-trial score](../../explainer/index.html#proof/ClockNetwork.Monitor.actual) is $(4u+A)/5$. For each label $i$, compare its hit probability at $(1,i)$ with the probability of answering $i$ at $(0,0)$. The latter probabilities sum to one. Each difference is at most $b$. With a hidden flag **one of these differences vanishes** because $i=0$ uses the same pointer value twice. Summing gives $A\le u+b$ with the lamp, or $A\le u+Rb$ without it. Always $A\le1$.
+
+### Attainment
+
+With probability $t$ return the pointer, otherwise draw uniformly from all labels. Choose
+$$
+ \begin{aligned}
+ t_{\mathrm{pointer}}&=\min(1,b),\\
+ t_{\mathrm{lamp}}&=\min(1,b/R).
+ \end{aligned}
+$$
+When the lamp is visible and off, always draw uniformly. Without the lamp, the largest event difference between two columns is $t$. With the lamp, a point mass differs from uniform by at most $R$ on every event, so the worst difference is $tR$. Thus [the proposed measurement passes](../../explainer/index.html#proof/ClockNetwork.Monitor.allowed). Its conditional accuracy is $u+tR$, giving [equality](../../explainer/index.html#proof/ClockNetwork.Monitor.achieved).
+
+**Files** [ClockMonitorUpper.lean](ClockMonitorUpper.lean) · [ClockMonitorCoin.lean](ClockMonitorCoin.lean) · [ClockMonitorContrast.lean](ClockMonitorContrast.lean) · [ClockMonitorRate.lean](ClockMonitorRate.lean) · [ClockMonitorOptimum.lean](ClockMonitorOptimum.lean) · [ClockMonitorPhysical.lean](ClockMonitorPhysical.lean)
+
+## 174. A yes-or-no test gains more from the flag
+
+Take any two inputs with different offsets. Optimize the absolute change in the probability of a yes answer. The [two sharp contrasts](../../explainer/index.html#proof/ClockNetwork.Monitor.distinguish) are
+$$
+ \begin{aligned}
+ C_{\mathrm{pointer}}&=\tfrac15\min(1,b),\\
+ C_{\mathrm{lamp}}&=\tfrac15\min(1,2b).
+ \end{aligned}
+$$
+
+The unfinished terms cancel. A pointer-only observer has to keep any two readings within $b$. An observer with the lamp can give the two completed readings opposite displacements of size $b$ from the **same** unfinished response. Probability bounds clip the separation at one. All contrasts on histories get the same factor $1/5$.
+
+To attain either result, set $w=5C$. Give the first offset the response $(1+w)/2$ and every other offset $(1-w)/2$. With the lamp, answer yes half of the time before the write. Otherwise use the same table at both stages. The [midpoint construction](../../explainer/index.html#proof/ClockNetwork.Monitor.midway_ok) works even when every source setting must pass.
+
+The contrast is a difference of probabilities. With equal prior odds the corresponding best binary guessing probability is $(1+C)/2$. Thus a contrast of $0.04$ means 52% correct.
+
+**Files** [ClockMonitorBinary.lean](ClockMonitorBinary.lean) · [ClockMonitorMidway.lean](ClockMonitorMidway.lean) · [ClockMonitorDistinguish.lean](ClockMonitorDistinguish.lean)
+
+## 175. Six ticks behind a sealed interface
+
+Take $|a|=1$ and $\varepsilon=0.1$. [Vary the allowance](../../explainer/index.html#time?lab=monitor) or jump to the [proof of the gap](../../explainer/index.html#proof/ClockNetwork.Monitor.six_gap).
+
+| Access | Correct offset | Yes contrast |
+| --- | ---: | ---: |
+| Pointer | $11/60$ | $1/50$ |
+| Pointer and light | $14/75$ | $1/25$ |
+
+The lamp buys one additional correct offset per 300 trials on average. It doubles the binary contrast. Both offset curves [saturate at one third](../../explainer/index.html#proof/ClockNetwork.Monitor.six_ceiling), the chance contribution on four trials in five plus a perfect completed reading. At zero allowance both fall to one sixth. Reaching the ceiling takes an allowance of $1$ for the pointer alone or $5/6$ with the light.
+
+Here we guess the actual difference $x-y$. Every pair with that difference gives the same reduced state. This produces the same uniform ensemble of offsets as fixing $y$ and varying $x$. With [coherent flag access](../../explainer/index.html#emergence/124) and no restriction from the interacting law, the same six-tick ensemble permits about 42.48% correct.
+
+### Where is the lamp worth the most?
+
+The [largest increase in accuracy](../../explainer/index.html#proof/ClockNetwork.Monitor.most) occurs at $b=1-1/d$. It equals $(d-1)/(5d^2)$, or $1/36$ at six ticks. The [largest increase in binary contrast](../../explainer/index.html#proof/ClockNetwork.Monitor.binary_most) occurs at $b=1/2$ and equals $1/10$ regardless of dial size. Each gain grows until the observer with the light reaches the ceiling. Then the pointer alone catches up.
+
+### Independent checks
+
+The [numerical experiment](../../explainer/index.html#check/time/check_clock_monitor) solves 272 linear programs for two through six ticks, keeping a separate variable for every conditional probability. It tests single answers and arbitrary events, without imposing a symmetric solution. Separately it checks the full commutator in dimension 1,152 at two ticks. The matrix includes both inputs, all eight flag words, unused bank levels and a two-level reference. Random diagonal tables attain the predicted cost. An effect that couples the reference to the pointer satisfies the lower bound. The full write matrix is also tested through six ticks.
+
+These are limits on the ability to **read** a stationary comparison. Completion is part of the preparation rule. The flag alone gives no reason to regard one side of the comparison as the future.
+
+**Files** [ClockMonitorAdvantage.lean](ClockMonitorAdvantage.lean) · [check_clock_monitor.py](check_clock_monitor.py)

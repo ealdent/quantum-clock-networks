@@ -20,6 +20,7 @@
       <button data-lab="universal" aria-pressed="false">One detector</button>
       <button data-lab="tolerance" aria-pressed="false">Error tolerance</button>
       <button data-lab="event" aria-pressed="false">Grouped answers</button>
+      <button data-lab="monitor" aria-pressed="false">Pointer and light</button>
     </div>
     <div data-pane="records">
       <h3>Can you recover the arrows?</h3>
@@ -902,6 +903,52 @@
         <a href="#emergence/165">Offset proof</a>
         <a href="#emergence/168">Six ticks</a>
         <a href="#check/time/check_clock_event">Test →</a>
+      </div>
+    </div>
+    <div data-pane="monitor" hidden>
+      <h3>How much does a completion light help?</h3>
+      <p>The inputs are sealed away. A pointer shows zero on four of the five stages and the true offset on the last. Give one observer a light that comes on when the write is complete. How much more can that observer learn under the same conservation requirement?</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="monitorChart" viewBox="0 0 340 284" role="img" aria-labelledby="monitorTitle"></svg>
+          <figcaption><span class="clock-warm">◆ Pointer only</span><span class="clock-solid">● With light</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <div class="lab-row">
+            <button data-monitor-mode="offset">Name the offset</button>
+            <button data-monitor-mode="binary">Yes or no</button>
+          </div>
+          <label for="monitorTicks">Ticks per dial <output id="monitorD" for="monitorTicks"></output></label>
+          <input type="range" id="monitorTicks" min="2" max="12" value="6">
+          <label for="monitorError">Error ÷ coupling <output id="monitorE" for="monitorError"></output></label>
+          <input type="range" id="monitorError" min="0" max="1" step="0.0001" value="0.1">
+          <div class="lab-row">
+            <button data-monitor-budget="0">Exact</button>
+            <button data-monitor-budget="0.1">0.1</button>
+            <button data-monitor-budget="peak">Biggest gain</button>
+            <button data-monitor-budget="1">1</button>
+          </div>
+          <p id="monitorTask"></p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Pointer only</dt><dd id="monitorPointer"></dd></div>
+        <div><dt>With light</dt><dd id="monitorLamp"></dd></div>
+        <div><dt>Gain in points</dt><dd id="monitorGain"></dd></div>
+        <div><dt>Ceiling</dt><dd id="monitorCap"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="monitorStatus"></strong><span id="monitorWhy"></span>
+      </div>
+      <p id="monitorRule"></p>
+      <small>All trials count. The same error bound holds for every group at every setting, including sharp settings. Each observer may have its own finite reference. The light is a classical bit. The <a href="#time?lab=flag">coherent readout</a> experiment allows interference between its two states.</small>
+      <div class="lab-footer">
+        <a href="#emergence/169">Experiment</a>
+        <a href="#emergence/170">Write edge</a>
+        <a href="#emergence/172">Exact tables</a>
+        <a href="#emergence/173">Offset proof</a>
+        <a href="#emergence/174">Binary proof</a>
+        <a href="#check/time/check_clock_monitor">Test →</a>
       </div>
     </div>
   </section>

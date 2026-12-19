@@ -944,3 +944,31 @@ time	ClockEventLagOptimal	3,4,12,13,14	Prove the matching optimum for tests of a
 time	ClockEventLagAll	3,4,12,13,14	Establish the optimal score for all groups simultaneously and the exact threshold for a perfect offset.	The nearest half split is the binding condition.
 time	ClockEventForget	3,4,12,13,14	Convert a valid pair measurement into an offset measurement without losing successful trials.	This gives an upper bound for the pair task.
 time	ClockEventRates	3,4,12,13,14	Give the odd threshold, the price per offset and exact six-tick evaluations at one tenth of an energy unit.	The six-tick examples have positive unit coupling.
+time	ClockMonitorLocal	3,4,12,13,14	Define the accessible systems, joint effects, conditional response and admissible range.	The completion bit is a classical control.
+time	ClockMonitorReport	3,4,12,13,14	Define both tests, normalize the event probabilities and derive the score on all trials.	The score uses one fixed independent reference.
+time	ClockMonitorPacket	3,4,12,13,14	Insert a pointer and reference wave into one stage, preserving its norm and the detector action.	The offset and the source labels may be independent on the probe.
+time	ClockMonitorLast	3,4,12,13,14	Evaluate the stored row for a state at the preceding stage.	The two source vectors are normalized.
+time	ClockMonitorTransfer	3,4,12,13,14	Transfer inner products across the write in both directions.	The transfer uses the physical clock states of the bank pair.
+time	ClockMonitorNecessary	3,4,12,13,14	Isolate the response difference and bound it by the operator tolerance.	This is a full-space commutator test.
+time	ClockMonitorResponse	3,4,12,13,14	Sum the physical probabilities on all recorded stages to obtain the one-fifth law.	There is no postselection on the final bit.
+time	ClockMonitorDiagonal	3,4,12,13,14	Construct diagonal effects and control centered multipliers by their response ranges.	The entries are real probabilities.
+time	ClockMonitorEstimates	3,4,12,13,14	Convert quadratic-form estimates into squared norm bounds.	The vector spaces are finite.
+time	ClockMonitorMidpoint	3,4,12,13,14	Center the two ranges to bound the difference across the unitary write.	The argument includes the complementary bank space.
+time	ClockMonitorSelector	3,4,12,13,14	Commute the reading through the initial projector and the bank controls.	The free energy is independent of the pointer.
+time	ClockMonitorEdges	3,4,12,13,14	Cancel eight rules and evaluate the remaining write form.	Both adjacent flag sectors are retained.
+time	ClockMonitorWeak	3,4,12,13,14	Prove the graph commutator bound with no factor of two.	The inequality is for arbitrary vectors including the invalid sectors.
+time	ClockMonitorFull	3,4,12,13,14	Restore all terms of the interacting law and the reference.	The free term acts on the two banks.
+time	ClockMonitorTables	3,4,12,13,14	Establish the necessary and sufficient condition on the conditional yes probabilities.	For an arbitrary physical effect the criterion applies to its table.
+time	ClockMonitorEvents	3,4,12,13,14	Show that sums over answer sets are effects with the summed probabilities.	The outcomes form a finite normalized measurement.
+time	ClockMonitorMenu	3,4,12,13,14	Translate the protected measurement into a stochastic table constrained on every event.	The same independent reference is used in every column.
+time	ClockMonitorEquivalent	3,4,12,13,14	Build a diagonal meter for every feasible table and recover all sharp-history probabilities.	No assertion of operator equality on other inputs.
+time	ClockMonitorUpper	3,4,12,13,14	Bound the correct offset probability from the repeated zero reading and column normalization.	Requires just one normalized law and individual answers.
+time	ClockMonitorCoin	3,4,12,13,14	Construct the randomized pointer reading and compute all event probabilities.	An unfinished lamp triggers a uniform guess when visible.
+time	ClockMonitorContrast	3,4,12,13,14	Prove the exact event allowance for the two randomized readings.	All labels remain possible on an uninformative draw.
+time	ClockMonitorRate	3,4,12,13,14	Select the largest allowed fraction of truthful reports.	At least two labels are required.
+time	ClockMonitorOptimum	3,4,12,13,14	Show the same optimal score for the weak and strong tests with either access rule.	All trials are counted equally.
+time	ClockMonitorPhysical	3,4,12,13,14	Apply the score to clock banks and evaluate both six-tick ceilings.	The error budget is normalized by the coupling magnitude.
+time	ClockMonitorBinary	3,4,12,13,14	Bound the change of any binary local response between two offsets.	The contrast is unconditional.
+time	ClockMonitorMidway	3,4,12,13,14	Choose two opposite responses and a midpoint for an incomplete reading.	A hidden bit requires the same rule in both sectors.
+time	ClockMonitorDistinguish	3,4,12,13,14	Attain both binary bounds for every pair of different offsets.	The reported quantity is a probability difference.
+time	ClockMonitorAdvantage	3,4,12,13,14	Locate the peak improvement from a visible completion bit in both tests.	Measures probability differences on the full history.

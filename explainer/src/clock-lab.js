@@ -1487,5 +1487,60 @@ function createClockLab(clocks) {
     render();
   }
   questionGroups();
+
+  function readPointer() {
+    const ticks=get("monitorTicks"), slider=get("monitorError");
+    let mode="offset", preset="0.1";
+    function render() {
+      const d=+ticks.value, binary=mode==="binary", u=binary ? 0 : 1/d;
+      const gain=(1-u)/5, peak=binary ? .5 : 1-u;
+      const b=preset==="peak" ? peak : preset ? +preset : +slider.value;
+      if (preset) slider.value=b;
+      each("[data-monitor-mode]",btn=>btn.setAttribute("aria-pressed",String(mode===btn.dataset.monitorMode)));
+      each("[data-monitor-budget]",btn=>btn.setAttribute("aria-pressed",String(preset===btn.dataset.monitorBudget)));
+      const pointer=u+b*gain, lamp=u+gain*Math.min(1,b/peak);
+      set("monitorD",d);
+      set("monitorE",b.toFixed(preset==="peak" ? 6 : 4));
+      set("monitorPointer",pct(pointer));
+      set("monitorLamp",pct(lamp));
+      set("monitorGain",(100*(lamp-pointer)).toFixed(3));
+      set("monitorCap",pct(u+gain));
+      set("monitorTask",binary ?
+        "Compare two different offsets. The chart shows the largest change in the probability of a yes answer. This depends only on the write stage, so changing the dial size has no effect." :
+        "Guess the exact difference A − B. Every pair is equally likely. Even a uniform guess gets "+pct(u)+" correct.");
+      set("monitorStatus",b===0 ? "Neither observer learns the offset" :
+        b===1 ? "The pointer alone reaches the ceiling" :
+        b===peak ? "The light makes its biggest difference here" :
+        b<peak ? "The light buys a larger signal" : "The pointer is catching up");
+      set("monitorWhy",binary ?
+        `For equally likely alternatives the best guessing probabilities are ${pct((1+pointer)/2)} without the light and ${pct((1+lamp)/2)} with it.` :
+        `The observer with the light guesses uniformly when it is off. When it is on, report the pointer on ${pct(Math.min(1,b/peak))} of trials and guess uniformly on the rest.`);
+      set("monitorRule",binary ?
+        "Before completion, the light lets the observer use a neutral yes probability of 50%. Two different completed readings can then move in opposite directions. Only one stage in five shows this difference." :
+        "Without the light, zero could mean either unfinished or a genuine match. Use the pointer on "+pct(b)+" of all trials. The light reaches the ceiling first at an allowance of "+peak.toFixed(6)+".");
+      const X=t=>74+t*246, Y=t=>223-185*t;
+      const grid=[0,.5,1].map(t=>`<path d="M74 ${Y(t)}H320" stroke="#adbbb7" stroke-dasharray="3 4"/>
+        <text x="34" y="${Y(t)+5}">${pct(u+gain*t)}</text>`).join("");
+      const x=X(b), y=Y(b), z=Y(Math.min(1,b/peak));
+      const label=binary ? "Change in yes probability" : "Correct offsets";
+      get("monitorChart").innerHTML=`<title id="monitorTitle">${label} for ${d} ticks. Pointer alone ${pct(pointer)}, with completion light ${pct(lamp)}.</title>
+        <text x="192" y="17">${label}</text>
+        <path d="M74 223 L${X(peak)} 38 H320 Z" fill="#d6e9dd"/>
+        ${grid}
+        <path d="M74 223 L${X(peak)} 38 H320" stroke="var(--sea)" stroke-width="3" fill="none"/>
+        <path d="M74 223 L320 38" stroke="var(--rust)" stroke-width="3" stroke-dasharray="7 4"/>
+        <path d="M${x} 29 V229" stroke="var(--deep)" stroke-width="1.5"/>
+        <circle cx="${x}" cy="${z}" r="7.5" fill="var(--sea)" stroke="white" stroke-width="2"/>
+        <path d="M${x} ${y-5.5}l5.5 5.5-5.5 5.5-5.5-5.5z" fill="var(--rust)" stroke="white" stroke-width="1.2"/>
+        <text x="74" y="245">0</text><text x="197" y="245">0.5</text><text x="320" y="245">1</text>
+        <text x="197" y="271">Error ÷ coupling magnitude</text>`;
+    }
+    each("[data-monitor-mode]",btn=>btn.onclick=()=>{mode=btn.dataset.monitorMode;render();});
+    each("[data-monitor-budget]",btn=>btn.onclick=()=>{preset=btn.dataset.monitorBudget;render();});
+    ticks.oninput=render;
+    slider.oninput=()=>{preset="";render();};
+    render();
+  }
+  readPointer();
   return show;
 }

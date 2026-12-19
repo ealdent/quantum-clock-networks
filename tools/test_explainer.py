@@ -1223,6 +1223,45 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.Event.best")
     goto("time?lab=event")
     print("PASS: binary group counts, rounding, complements and exact offset scores", flush=True)
+
+    goto("time?lab=monitor")
+    expect(find("#monitorD")).to_have_text("6")
+    expect(find("#monitorPointer")).to_have_text("18.33%")
+    expect(find("#monitorLamp")).to_have_text("18.67%")
+    expect(find("#monitorGain")).to_have_text("0.333")
+    expect(find("#monitorCap")).to_have_text("33.33%")
+    center("#monitorChart")
+    capture("clock-monitor")
+    find('[data-monitor-mode="binary"]').click()
+    expect(find("#monitorPointer")).to_have_text("2.00%")
+    expect(find("#monitorLamp")).to_have_text("4.00%")
+    expect(find("#monitorWhy")).to_contain_text("52.00%")
+    find('[data-monitor-budget="peak"]').click()
+    expect(find("#monitorGain")).to_have_text("10.000")
+    expect(find("#monitorTitle")).to_contain_text("Change in yes probability")
+    center("#monitorChart")
+    capture("clock-monitor-peak")
+    find("#monitorTicks").fill("12")
+    expect(find("#monitorGain")).to_have_text("10.000")
+    find('[data-monitor-mode="offset"]').click()
+    for d in (12, 7, 2, 6):
+        find("#monitorTicks").fill(str(d))
+        expect(find("#monitorE")).to_have_text(f"{1-1/d:.6f}")
+        expect(find("#monitorGain")).to_have_text(f"{20*(d-1)/(d*d):.3f}")
+        expect(find("#monitorLamp")).to_have_text(f"{20+80/d:.2f}%")
+    find("#monitorError").fill("0.9")
+    expect(find("#monitorPointer")).to_have_text("31.67%")
+    expect(find("#monitorGain")).to_have_text("1.667")
+    for bound, val in (("0", "16.67%"), ("1", "33.33%")):
+        find(f'[data-monitor-budget="{bound}"]').click()
+        expect(find("#monitorPointer")).to_have_text(val)
+        expect(find("#monitorLamp")).to_have_text(val)
+    find('[data-monitor-budget="0.1"]').click()
+    goto("emergence/173")
+    find('.derivation a[href="#proof/ClockNetwork.Monitor.best"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Monitor.best")
+    goto("time?lab=monitor")
+    print("PASS: local pointer, completion bit and binary readout extrema", flush=True)
     find('#clockIndex a[href="#emergence/27"]').click()
     find('.derivation a[href="#proof/ClockNetwork.Records.universal_iff"]').click()
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.Records.universal_iff")
@@ -1412,7 +1451,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#phaseArc .tip")).to_have_count(2)
     center(".prediction")
     capture("mobile-record")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor"):
         goto(f"time?lab={name}")
         expect(find(f'[data-pane="{name}"]')).to_be_visible()
         if name == "register":
@@ -1437,6 +1476,8 @@ def run(browser, url, screenshots, all_routes):
             center("#toleranceChart")
         if name == "event":
             center("#eventChart")
+        if name == "monitor":
+            center("#monitorChart")
         fit()
         capture("mobile-clock-" + name)
     for mode in ("neighbors", "trial"):
@@ -1451,7 +1492,7 @@ def run(browser, url, screenshots, all_routes):
         capture("mobile-switch-" + lab)
         fit()
     goto("time")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor"):
         find(f'[data-lab="{name}"]').click()
         if name == "register":
             find('[data-pane="register"] summary').click()

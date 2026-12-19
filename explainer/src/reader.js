@@ -34,7 +34,8 @@
     [132, "Paying for a timing reference"], [137, "Small energy spread"], [140, "Mixtures and precision"],
     [143, "One detector across interventions"], [147, "The local observer"], [149, "Partial support"], [151, "Conservation errors"],
     [153, "Per-answer error"], [156, "Optimal decision"], [158, "Full detector cost"], [161, "Grouped answers"],
-    [163, "A single change"], [164, "Hardest question"], [165, "Optimal offset"], [168, "Six-tick comparison"]
+    [163, "A single change"], [164, "Hardest question"], [165, "Optimal offset"], [168, "Six-tick comparison"],
+    [169, "A sealed pointer"], [170, "The write edge"], [172, "Local tables"], [173, "Offset score"], [174, "Yes or no"], [175, "The completion light"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];
