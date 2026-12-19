@@ -636,3 +636,37 @@ time	ClockSelectorRemainder	3,4,12,13,14	Subtract a normalized eigenvector and c
 time	ClockSelectorFidelity	3,4,12,13,14	Derive an invariant mixed-state certificate and a lower energy bound for all separable mixtures.	The inequality is informative only below one gap.
 time	ClockSelectorScale	3,4,12,13,14	Prove the large-tick limit at fixed coupling and evaluate the six-tick path rate.	The coupling is strictly supercritical for the limit.
 time	ClockSelectorCalibration	3,4,12,13,14	Specialize the gap and test to physical rings and prove the simultaneous large-size limit.	The weak-coupling limit holds at a fixed ratio above one.
+time	ClockWitnessNoCopy	3,4,12,13,14	Factor every perfectly agreeing energy eigenstate and prove chance guessing for stationary mixtures.	The Hamiltonian is additive and the spacing is nonzero.
+time	ClockWitnessBanks	3,4,12,13,14	Specialize the energy grid and chance theorem to the physical bank construction, including six ticks.	Each bank contains identical rings with the specified two selected levels.
+time	ClockWitnessOutcome	3,4,12,13,14	Compute joint responses for arbitrary inputs using the detectors that label unused modes uniformly.	The random answers on the two complements are independent.
+time	ClockWitnessTotal	3,4,12,13,14	Sum diagonal responses and separate matching projections from random answers.	Both measurements use the same number of labels.
+time	ClockWitnessSupport	3,4,12,13,14	Bound the unmatched weight and prove that perfect agreement forces matching support.	One label would give no such constraint.
+time	ClockWitnessAgreement	3,4,12,13,14	Trace out any finite memory and prove equivalence of perfect agreement and the matched expansion.	The expansion is for a pure vector, including subnormalized components of mixtures.
+time	ClockWitnessGuess	3,4,12,13,14	Compute the conditional memory state and its prediction probability for any meter.	The memory detector has no energy restriction.
+time	ClockWitnessFourier	3,4,12,13,14	Invert the Fourier transform and preserve the total mass of vector-valued tags.	The tick probabilities are encoded in the vectors.
+time	ClockWitnessBundle	3,4,12,13,14	Prove coefficient recovery and orthogonality for a clock state with memory vectors.	The clock family can be incomplete.
+time	ClockWitnessMatched	3,4,12,13,14	Express the matched state in independent energy coordinates.	The two time bases have opposite Fourier signs.
+time	ClockWitnessAdditive	3,4,12,13,14	Build an operator sum on distinct tensor factors and define squared energy error.	No interaction appears in this sum.
+time	ClockWitnessColumns	3,4,12,13,14	Evaluate squared error by orthogonal clock columns, retaining memory dynamics.	The columns are free eigenstates.
+time	ClockWitnessMoments	3,4,12,13,14	Derive the mean and second moment for ordinary integer shifts with a fixed residue.	The shift in energy is not computed modulo the clock period.
+time	ClockWitnessCancellation	3,4,12,13,14	Cancel the mixed memory and clock term in the squared energy error.	All count pairs of one residue share the same memory vector.
+time	ClockWitnessVariance	3,4,12,13,14	Prove the exact error decomposition for an arbitrary target energy.	The clock operator satisfies the stated ladder equations.
+time	ClockWitnessSilence	3,4,12,13,14	Show that vanishing penalty is equivalent to identical memory vectors at all ticks.	Uniformity and phase agreement are both consequences.
+time	ClockWitnessSharp	3,4,12,13,14	Factor a perfectly agreeing eigenstate and prove the converse.	A nonzero local spacing is essential.
+time	ClockWitnessPerfect	3,4,12,13,14	Prove that exact decoding by positive effects forces pairwise orthogonality of all nonzero tags.	There is no requirement of a uniform prior.
+time	ClockWitnessFlat	3,4,12,13,14	Prove uniform Fourier masses even for biased perfectly readable tags.	This concerns Fourier indices, not the tick probabilities.
+time	ClockWitnessMean	3,4,12,13,14	Sum the finite energy costs with an exact polynomial identity.	Each Fourier index is included once.
+time	ClockWitnessWidth	3,4,12,13,14	Bound the squared energy error at any center and the interaction required in an eigenstate.	The clocks agree on every trial and the memory is perfectly readable.
+time	ClockWitnessWeights	3,4,12,13,14	Derive weighted Cauchy inequalities directly from positivity of each memory effect.	The auxiliary weights must be strictly positive.
+time	ClockWitnessScore	3,4,12,13,14	Bound all readouts by a weighted sum of Fourier masses.	The objective is single-shot success on the memory.
+time	ClockWitnessPointer	3,4,12,13,14	Calculate the tag masses, cost and readout for explicit orthogonal Fourier axes.	The chosen memory has d basis states.
+time	ClockWitnessOptimal	3,4,12,13,14	Normalize the reciprocal weights and prove the measurement bound is attained.	Each choice of weights produces its own saturating state.
+time	ClockWitnessSupportLine	3,4,12,13,14	Relate the weighted estimate to the clock energy cost at any nonnegative parameter.	A nonzero energy offset in the memory can cost extra.
+time	ClockWitnessTradeoff	3,4,12,13,14	Compare every memory with a concrete optimal one at the same budget.	The clocks must still agree perfectly.
+time	ClockWitnessRange	3,4,12,13,14	Show that the parametric curve covers every positive budget up to the full-record threshold.	The zero endpoint is proved separately.
+time	ClockWitnessMixed	3,4,12,13,14	Extend bounds on prediction to arbitrary finite mixtures and stationary interacting mixtures.	Normalization is imposed on the whole ensemble.
+time	ClockWitnessCenter	3,4,12,13,14	Center the residual at the mean energy and prove orthogonality.	The bare clock operator is Hermitian.
+time	ClockWitnessCancel	3,4,12,13,14	Cancel a centered error with a Hermitian term and bound its action on every vector.	The construction can be global across both clocks and memory.
+time	ClockWitnessPerturb	3,4,12,13,14	Prove the exact necessary and sufficient operator size for a fixed target at its mean.	The result concerns eigenstates, without a ground-state guarantee.
+time	ClockWitnessCoupling	3,4,12,13,14	Give matching upper and lower bounds including a perfectly readable interacting example.	The correction may couple every part of the system.
+time	ClockWitnessAction	3,4,12,13,14	Multiply the minimum strength by the physical interval, bound it below and take the large-tick limit.	The spacing is positive. This is not a speed limit for writing a record.

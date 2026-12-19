@@ -11,6 +11,7 @@
       <button data-lab="twins" aria-pressed="false">Two rings</button>
       <button data-lab="register" aria-pressed="false">Perfect ticks</button>
       <button data-lab="selection" aria-pressed="false">Preparation</button>
+      <button data-lab="memory-copy" aria-pressed="false">Third observer</button>
     </div>
     <div data-pane="records">
       <h3>Can you recover the arrows?</h3>
@@ -462,6 +463,41 @@
         <a href="#emergence/94">Exact gap</a>
         <a href="#emergence/95">Energy certificate</a>
         <a href="#check/time/check_clock_selector">Spectrum →</a>
+      </div>
+    </div>
+    <div data-pane="memory-copy" hidden>
+      <h3>Can a third observer know the time?</h3>
+      <p>The two banks agree on every trial. Give a third observer access only to a memory prepared with them. How often can that observer predict the common tick? Turn up the allowed interaction while keeping the whole system stationary.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="copyChart" viewBox="0 0 340 310" role="img" aria-labelledby="copyTitle"></svg>
+          <figcaption><span class="clock-solid">━ Best possible</span><span class="clock-warm">┄ Blind guess</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="copyD">Ticks <output id="copyTicks" for="copyD"></output></label>
+          <input id="copyD" type="range" min="2" max="12" value="6">
+          <label for="copyBudget">Interaction budget <output id="copyShare" for="copyBudget"></output></label>
+          <input id="copyBudget" type="range" min="0" max="100" value="50">
+          <small>100% is the least interaction strength that allows a perfect record. Try 0% first.</small>
+          <div class="lab-stat" aria-live="polite" aria-atomic="true">
+            <strong id="copyAnswer"></strong><span id="copyReason"></span>
+          </div>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Blind guess</dt><dd id="copyBlind"></dd></div>
+        <div><dt>Best prediction</dt><dd id="copyBest"></dd></div>
+        <div><dt>Norm budget</dt><dd id="copyNorm"></dd></div>
+        <div><dt>Perfect record</dt><dd id="copyFull"></dd></div>
+      </dl>
+      <p id="copyScale"></p>
+      <small>Both banks use their full Fourier detectors. The memory may have any finite size, any Hamiltonian and any measurement. The curve is attainable with a specially chosen interaction spanning both banks and the memory. It describes stationary correlations. It gives no procedure for writing a record in time.</small>
+      <div class="lab-footer">
+        <a href="#emergence/96">Zero coupling</a>
+        <a href="#emergence/98">Energy cost</a>
+        <a href="#emergence/100">Optimal measurement</a>
+        <a href="#emergence/101">Sharp threshold</a>
+        <a href="#check/time/check_clock_witness">Test →</a>
       </div>
     </div>
   </section>

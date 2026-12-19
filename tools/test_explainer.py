@@ -784,6 +784,47 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.Selection.twice_spacing")
     goto("time?lab=selection")
     print("PASS: selection threshold, competing errors and mixed-state bound for 2–12 ticks", flush=True)
+
+    goto("time?lab=memory-copy")
+    expect(find("#copyTicks")).to_have_text("6")
+    expect(find("#copyFull")).to_have_text("0.058836")
+    expect(find("#copyScale")).to_contain_text("2.52922")
+    center("#copyChart")
+    capture("clock-memory-copy")
+    for d in range(2, 13):
+        find("#copyD").fill(str(d))
+        costs = [q*(d-q) for q in range(d)]
+        variance = sum(costs)/d
+        limit = math.sqrt(variance)*0.02436039595
+        expect(find("#copyFull")).to_have_text(f"{limit:.6f}")
+        previous = 0
+        for percent in (0, 1, 10, 50, 90, 99, 100):
+            find("#copyBudget").fill(str(percent))
+            target = variance*(percent/100)**2
+            lo, hi = 0., 1e6
+            for _ in range(80):
+                multiplier = (lo+hi)/2
+                weights = [1/(1+multiplier*c) for c in costs]
+                energy = sum(c*w*w for c, w in zip(costs, weights))/sum(w*w for w in weights)
+                if energy < target:
+                    hi = multiplier
+                else:
+                    lo = multiplier
+            score = sum(weights)**2/(d*sum(w*w for w in weights)) if percent else 1/d
+            actual = float(find("#copyBest").text_content().strip("%"))/100
+            assert abs(actual-score) < 0.00005001 and actual >= previous
+            previous = actual
+            expect(find("#copyNorm")).to_have_text(f"{limit*percent/100:.6f}")
+            expect(find("#copyBlind")).to_have_text(f"{100/d:.2f}%")
+            if percent in (0, 100):
+                expect(find("#copyAnswer")).to_have_text("No information" if not percent else "A perfect record")
+    find("#copyD").fill("6")
+    find("#copyBudget").fill("50")
+    goto("emergence/101")
+    find('.derivation a[href="#proof/ClockNetwork.Witness.attainable"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Witness.attainable")
+    goto("time?lab=memory-copy")
+    print("PASS: exact record threshold and best observer prediction for 2–12 ticks", flush=True)
     find('#clockIndex a[href="#emergence/27"]').click()
     find('.derivation a[href="#proof/ClockNetwork.Records.universal_iff"]').click()
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.Records.universal_iff")
@@ -973,13 +1014,15 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#phaseArc .tip")).to_have_count(2)
     center(".prediction")
     capture("mobile-record")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy"):
         goto(f"time?lab={name}")
         expect(find(f'[data-pane="{name}"]')).to_be_visible()
         if name == "register":
             center("#bankTable")
         if name == "selection":
             center("#selectionChart")
+        if name == "memory-copy":
+            center("#copyChart")
         fit()
         capture("mobile-clock-" + name)
     for mode in ("neighbors", "trial"):
@@ -994,7 +1037,7 @@ def run(browser, url, screenshots, all_routes):
         capture("mobile-switch-" + lab)
         fit()
     goto("time")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy"):
         find(f'[data-lab="{name}"]').click()
         if name == "register":
             find('[data-pane="register"] summary').click()

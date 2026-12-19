@@ -618,4 +618,4 @@ video { display:block; width:100%; max-height:70vh; aspect-ratio:16/9; border-ra
   .lab-stat { padding:10px; }
 }
 
-#selectionChart text { font:550 14px var(--sans); }
+#selectionChart text, #copyChart text { font:550 14px var(--sans); }

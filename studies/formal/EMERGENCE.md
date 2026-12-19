@@ -2,7 +2,7 @@
 
 A new mathematical extension to [Relational Time](../relational-time/Relational_Time.pdf). The [offline reader](../../explainer/index.html#time) includes experiments, the detailed derivation and links from each result to its Lean hypotheses. The proposals here warrant independent review. “New” refers to additions to this collection. There is no claim of priority or empirical evidence.
 
-In brief, a supplied local rule can select coherent histories with a readable partial order. Some such laws fail over long distances. A frustrated ring sustains a positive density of decodable records, given a ground-state assumption and a memory convention. Even when the ground state is degenerate, all its alternatives agree on the accessible records. A different extension adds two quantum hands with a relative phase. A [Bell experiment](../../explainer/index.html#time?lab=bell) distinguishes coherent opposite orders from a classical lottery with identical snapshot probabilities. [Two internal observers](../../explainer/index.html#time?lab=memory) can store settings and answers with the same conditional predictions as a particular local intervention. Forcing the settings has a calculable energy cost. The [two-ring construction](../../explainer/index.html#emergence/65) gives exact samples of quantum evolution with no coupling between the rings. The [same stationary preparation](../../explainer/index.html#time?lab=twins) can fail or pass depending on the detector. With [more rings](../../explainer/index.html#time?lab=register) each clock can tell the other’s time exactly. A separate joint measurement reads the relative offset while respecting total energy. A [static interaction](../../explainer/index.html#emergence/91) selects the synchronized state uniquely above a sharp coupling threshold. None of these results establishes a preferred flow of time.
+In brief, a supplied local rule can select coherent histories with a readable partial order. Some such laws fail over long distances. A frustrated ring sustains a positive density of decodable records, given a ground-state assumption and a memory convention. Even when the ground state is degenerate, all its alternatives agree on the accessible records. A different extension adds two quantum hands with a relative phase. A [Bell experiment](../../explainer/index.html#time?lab=bell) distinguishes coherent opposite orders from a classical lottery with identical snapshot probabilities. [Two internal observers](../../explainer/index.html#time?lab=memory) can store settings and answers with the same conditional predictions as a particular local intervention. Forcing the settings has a calculable energy cost. The [two-ring construction](../../explainer/index.html#emergence/65) gives exact samples of quantum evolution with no coupling between the rings. The [same stationary preparation](../../explainer/index.html#time?lab=twins) can fail or pass depending on the detector. With [more rings](../../explainer/index.html#time?lab=register) each clock can tell the other’s time exactly. A separate joint measurement reads the relative offset while respecting total energy. A [static interaction](../../explainer/index.html#emergence/91) selects the synchronized state uniquely above a sharp coupling threshold. A [third observer](../../explainer/index.html#time?lab=memory-copy) needs a quantifiable interaction to predict the shared tick from a separate stationary memory. None of these results establishes a preferred flow of time.
 
 ## 1. What would count as the emergence of time?
 
@@ -10,7 +10,7 @@ Suppose a single state describes the whole network and never changes under its H
 
 The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two writes, a flip and an order. Here a local rule decides **which configurations are coupled**, without a list of events or a designated first site. A history means a pattern of mutually consistent records. The amplitudes refer to configurations, not to a random movie of configurations.
 
-### Nine tests
+### Ten tests
 
 1. **Selection.** Include inconsistent records and cycles in the basis. Does the lowest energy force a consistent order? [Yes for one local flip rule](../../explainer/index.html#emergence/4). Yet the [range of its responses](../../explainer/index.html#emergence/6) is severely limited.
 2. **Accessible order.** Can distant inputs matter and can we deduce direction after hiding the clocks? On a frustrated ring the answer depends on which records are accessible. [Keeping settings](../../explainer/index.html#proof/ClockNetwork.Records.certified_limit) gives a limiting mean of two certified arrows per three sites. [Hiding them](../../explainer/index.html#proof/ClockNetwork.Records.output_law) can erase every clue to the origin.
@@ -21,6 +21,7 @@ The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two
 7. **Dynamics.** Can the full state conditioned on a reading follow the original Hamiltonian? [Yes for one winding](../../explainer/index.html#emergence/69). Mixing the directions gives a [counterexample](../../explainer/index.html#emergence/75) with the same wall statistics. A phase measurement on a [whole ring](../../explainer/index.html#emergence/77) or a [single neighborhood](../../explainer/index.html#emergence/80) recovers a clock. The two signals have very different strengths.
 8. **Synchronization.** Can a uniform reading predict the other clock perfectly? On two rings the evolution test [limits the best possible guess](../../explainer/index.html#emergence/84). With identical two-level rings, [five on each side](../../explainer/index.html#emergence/89) are necessary and sufficient for six perfectly readable samples. A [separable copy](../../explainer/index.html#emergence/90) can reproduce the timing table but fails a joint coherence test.
 9. **Static selection.** Can a Hamiltonian favor the shared clock over the unexcited rings? [Above one spacing](../../explainer/index.html#emergence/93) three local rules suffice. The [gap](../../explainer/index.html#emergence/94) bounds the failure probability in the joint test.
+10. **A witness.** Can a memory tell what time it is without looking at either clock? With perfect agreement and additive dynamics [even an ideal memory gets only chance](../../explainer/index.html#emergence/96). The [optimal prediction curve](../../explainer/index.html#emergence/100) tells exactly what changes with a budget for interaction.
 
 ### What is given at the start?
 
@@ -2957,3 +2958,208 @@ There is [no restriction on the relative growth](../../explainer/index.html#proo
 The [spectrum experiment](../../explainer/index.html#check/time/check_clock_selector) uses the spacing computed from the ring matrix for six sites. It constructs all products of two levels per ring through twelve rings, plus a three-level example and complex basis rotations. It diagonalizes the whole resulting matrix, using exact connected blocks for the larger cases. At threshold the ten-ring two-level model has 105 minimizing directions. The theorem guarantees at least six and permits further degeneracy in the full ring model. The numerical count applies only to the stated finite example.
 
 **Files** [ClockSelectorRemainder.lean](ClockSelectorRemainder.lean) · [ClockSelectorFidelity.lean](ClockSelectorFidelity.lean) · [ClockSelectorScale.lean](ClockSelectorScale.lean) · [ClockSelectorCalibration.lean](ClockSelectorCalibration.lean) · [check_clock_selector.py](check_clock_selector.py)
+
+## 96. Can an internal witness remember the time?
+
+The [two banks](../../explainer/index.html#emergence/85) agree on every trial. Can a third observer, with no access to the banks, know their common reading? If this were possible at no cost, the stationary state could distribute many independent records of a time label.
+
+**In this model the answer is no.** Suppose
+
+* The two clock Hamiltonians and the memory Hamiltonian add. The memory may have any finite dimension and internal dynamics.
+* The joint state is a mixture of eigenvectors of that sum. Coherences within an eigenspace are allowed.
+* Both complete Fourier detectors produce the same answer with probability one. There are $d\ge2$ labels and the energy spacing $\delta$ is nonzero.
+
+Then [every possible measurement on the memory](../../explainer/index.html#proof/ClockNetwork.Witness.stationary) guesses the common label with probability exactly $1/d$. At six ticks that is [one chance in six](../../explainer/index.html#proof/ClockNetwork.Witness.six_hidden). The conclusion concerns a record already present inside the state. A message reporting a clock reading to the witness would change the experiment.
+
+### Where the assumptions enter
+
+The clocks have complementary energy ladders. Keep the notation $a_i,b_j$ for the two sets of count states. The energy on $a_i\otimes b_j$ is
+
+$$
+ E_*+(j-i)\delta,
+$$
+
+with the difference taken in the integers from $-(d-1)$ to $d-1$. This is the [physical bank Hamiltonian](../../explainer/index.html#proof/ClockNetwork.Witness.bank_ladder) without a selection term. Other energies and degeneracies can exist. The memory is an additional system. Its readout is completely unrestricted, even if that readout uses a phase reference.
+
+The state is stationary, while the hypotheses of [internal intervention](../../explainer/index.html#internal) ask for more. Calling a label a switch also calls for a replacement operation and a test of what changes. Here we first ask the weaker question of whether the memory contains a label at all.
+
+### What remains possible
+
+The [relative offset](../../explainer/index.html#emergence/88) is a different variable. All terms of a fixed offset state have the same energy. One can correlate different offsets with distinct memory states of a common energy. On each trial the memory can then tell how far the banks differ. It still cannot tell which absolute label one bank reads. The [coupled example](../../explainer/index.html#emergence/101) identifies exactly how much interaction suffices to escape the common-label restriction.
+
+**Files** [ClockWitnessNoCopy.lean](ClockWitnessNoCopy.lean) · [ClockWitnessBanks.lean](ClockWitnessBanks.lean)
+
+## 97. Why perfect agreement forces a special state
+
+Consider one pure component of the preparation. Denote the orthogonal time vectors by $A_t$ and $B_t$. They live inside the actual clock spaces. The detectors also return uniformly random answers on their orthogonal complements.
+
+For a unit vector let $N$ be the weight inside both time subspaces, and let $M$ be the weight on the span of the matching products $A_t\otimes B_t$. The [full probability table](../../explainer/index.html#proof/ClockNetwork.Witness.table), traced over the memory, gives
+
+$$
+ P(\mathrm{agree})=M+(1-N)/d.
+$$
+
+The first term is the probability of two matching sharp labels. If at least one detector uses its uniform part, the chance of a match is $1/d$. Cross terms between the sharp and complementary subspaces vanish because each measurement effect is block diagonal. A memory can be correlated with both the sharp and the remaining parts.
+
+Since $M\le N\le1$, perfect agreement implies $M=N=1$. This holds separately in every component of a mixture because none can score above one. Thus [the most general pure state](../../explainer/index.html#proof/ClockNetwork.Witness.agrees_iff) compatible with perfect agreement is
+
+$$
+ u=\sum_t A_t\otimes B_t\otimes w_t,
+$$
+$$
+ \sum_t\|w_t\|^2=1.
+$$
+
+The memory vectors $w_t$ need not be normalized, distinct or even nonzero. Their squared norms give the prior probabilities. Measuring A and ignoring B leaves the [unnormalized memory density](../../explainer/index.html#proof/ClockNetwork.Witness.observed) $|w_t\rangle\langle w_t|$. A witness using any complete measurement $\{Q_t\}$ therefore scores
+
+$$
+ G=\sum_t\langle w_t|Q_t|w_t\rangle.
+$$
+
+The reduction has used only actual probabilities. It assumes neither an ideal initial clock state nor a restriction to the two levels of each physical ring.
+
+**Files** [ClockWitnessOutcome.lean](ClockWitnessOutcome.lean) · [ClockWitnessTotal.lean](ClockWitnessTotal.lean) · [ClockWitnessSupport.lean](ClockWitnessSupport.lean) · [ClockWitnessAgreement.lean](ClockWitnessAgreement.lean) · [ClockWitnessGuess.lean](ClockWitnessGuess.lean)
+
+## 98. Two energies for the same memory vector
+
+The clock labels repeat modulo $d$. The energy ladder has ends. That difference is the entire obstruction.
+
+Take the discrete Fourier transform of the [memory vectors](../../explainer/index.html#emergence/97),
+
+$$
+ v_q=d^{-1/2}\sum_t e^{2\pi i qt/d} w_t .
+$$
+
+Because the clocks use opposite Fourier signs, the [coefficient](../../explainer/index.html#proof/ClockNetwork.Witness.energy_form) of $a_i\otimes b_j$ in the global vector is $v_q/\sqrt d$ with $q=i-j\bmod d$. Each residue has $d$ count pairs. Their energy shifts in units of $\delta$ are
+
+| Shift | Multiplicity |
+|---|---|
+| $-q$ | $d-q$ |
+| $d-q$ | $q$ |
+
+At $d=6,q=1$ five pairs differ by $-1$ and the wraparound pair differs by $+5$. A nonzero $v_1$ would have to compensate both shifts at exactly the same total energy. A fixed Hamiltonian cannot give one vector two distinct eigenvalues.
+
+### An identity that also prices errors
+
+Write $F$ for the free two-bank operator, $H$ for the memory operator and $J=F\otimes I+I\otimes H$. Let $\sigma^2(e)$ denote $\|(J-E_*-e)u\|^2$. The [exact identity](../../explainer/index.html#proof/ClockNetwork.Witness.variance) is
+
+$$
+ \sigma^2(e)=D(e)+\delta^2 C,
+$$
+$$
+ D(e)=\sum_t\|(H-e)w_t\|^2,
+$$
+$$
+ C=\sum_q q(d-q)\|v_q\|^2.
+$$
+
+For each $q$ the two integer shifts [average to zero](../../explainer/index.html#proof/ClockNetwork.Witness.average). Their [mean square](../../explainer/index.html#proof/ClockNetwork.Witness.second) is $q(d-q)$. Expanding the squared norms cancels the cross terms even for nonorthogonal memory vectors. Fourier norm preservation gives $D(e)$ in the original labels.
+
+At an exact total energy both nonnegative terms vanish. For $\delta\ne0$ only $v_0$ remains. Inverting the transform gives $w_t=v_0/\sqrt d$ at every label. Thus the full state [factors](../../explainer/index.html#proof/ClockNetwork.Witness.independent) as $\Omega\otimes v_0$. A mixture can mix memory states and energies, but every component has the same pure clock factor. This proves [the chance result](../../explainer/index.html#emergence/96).
+
+**Files** [ClockWitnessFourier.lean](ClockWitnessFourier.lean) · [ClockWitnessBundle.lean](ClockWitnessBundle.lean) · [ClockWitnessMatched.lean](ClockWitnessMatched.lean) · [ClockWitnessAdditive.lean](ClockWitnessAdditive.lean) · [ClockWitnessColumns.lean](ClockWitnessColumns.lean) · [ClockWitnessMoments.lean](ClockWitnessMoments.lean) · [ClockWitnessCancellation.lean](ClockWitnessCancellation.lean) · [ClockWitnessVariance.lean](ClockWitnessVariance.lean) · [ClockWitnessSilence.lean](ClockWitnessSilence.lean) · [ClockWitnessSharp.lean](ClockWitnessSharp.lean)
+
+## 99. The energy cost of a readable timestamp
+
+Suppose a memory can identify the tick with certainty while both clocks still agree. This forces $w_t$ and $w_s$ to be orthogonal whenever $t\ne s$.
+
+Indeed each wrong outcome has zero probability. For a positive measurement effect, vanishing expectation in one vector makes its matrix element against every other vector vanish. Apply this [positivity argument](../../explainer/index.html#proof/ClockNetwork.Witness.orthogonal) to each effect and add them to the identity. It still works if some ticks have zero prior probability.
+
+Consequently every Fourier component has [squared norm](../../explainer/index.html#proof/ClockNetwork.Witness.flat) $1/d$ for a normalized source. Substituting in [the energy identity](../../explainer/index.html#emergence/98),
+
+$$
+ \sum_q q(d-q)/d=(d^2-1)/6.
+$$
+
+This gives an [energy width bound](../../explainer/index.html#proof/ClockNetwork.Witness.width) even when the center is chosen optimally. For a memory with any private Hamiltonian the standard deviation of the **additive** energy must satisfy
+
+$$
+ \sigma\ge|\delta|\sqrt{(d^2-1)/6}.
+$$
+
+At six ticks the variance costs at least $35\delta^2/6$. A memory with all its energies equal and orthogonal labels $w_t=|t\rangle/\sqrt d$ attains it. Tracing out this memory leaves exactly the [time lottery](../../explainer/index.html#emergence/90). Its energy expectation can equal the desired energy even while the variance reveals the record.
+
+This is a statement about an existing correlation. A proof that physically operating a particular instrument creates the record would have to supply that instrument.
+
+**Files** [ClockWitnessPerfect.lean](ClockWitnessPerfect.lean) · [ClockWitnessFlat.lean](ClockWitnessFlat.lean) · [ClockWitnessMean.lean](ClockWitnessMean.lean) · [ClockWitnessWidth.lean](ClockWitnessWidth.lean)
+
+## 100. How well can a partial record do?
+
+Keep the clocks in perfect agreement and allow the observer to make mistakes. Let $c_q=q(d-q)$ and $p_q=\|v_q\|^2$. These masses sum to one. For any positive numbers $b_q$, every possible memory detector obeys
+
+$$
+ G\le\left(\frac1d\sum_q b_q^{-1}\right)
+       \sum_q b_q p_q .
+$$
+
+This [weighted inequality](../../explainer/index.html#proof/ClockNetwork.Witness.score_bound) follows by expanding each positive effect in the Fourier components of $w_t$. Bound each cross term by the two diagonal terms with reciprocal weights. Sum over the guesses and use completeness. No assumption of a projective meter or a pure conditional memory enters the upper bound.
+
+### Choose the weights to test energy
+
+For any $\lambda\ge0$ take $b_q=1+\lambda c_q$. With $R=d^{-1}\sum_q b_q^{-1}$ and the free energy variance $\sigma^2$, [the resulting line](../../explainer/index.html#proof/ClockNetwork.Witness.linear_bound) gives
+
+$$
+ G\le R(1+\lambda\sigma^2/\delta^2).
+$$
+
+### A memory that saturates the bound
+
+Give the memory $d$ orthogonal states of equal energy. Use amplitudes
+
+$$
+ r_q=\frac{b_q^{-1}}{\sqrt{\sum_j b_j^{-2}}},
+ \qquad v_q=r_q|q\rangle .
+$$
+
+Read the conjugate Fourier basis on the memory. The [actual score](../../explainer/index.html#proof/ClockNetwork.Witness.written_score) and variance are
+
+$$
+ G_*=\frac{(\sum_q r_q)^2}{d},
+ \quad \sigma_*^2=\delta^2\sum_q c_q r_q^2 .
+$$
+
+These choices give equality. At any free variance budget $\sigma_*^2$, [no other memory](../../explainer/index.html#proof/ClockNetwork.Witness.limited) can achieve a larger score. The same [bound for mixtures](../../explainer/index.html#proof/ClockNetwork.Witness.mixed_limit) holds by summing the unnormalized inequalities. At $\lambda=0$ the memory is perfect. As $\lambda$ increases without bound the variance goes to zero. A [continuity proof](../../explainer/index.html#proof/ClockNetwork.Witness.coverage) shows that **every intermediate positive budget occurs**. The zero endpoint is [chance](../../explainer/index.html#emergence/96).
+
+So a prediction rate and a measured energy width can test this particular account of what the observer knows. For six ticks $\lambda=0.1$ gives roughly 94.42% success.
+
+**Files** [ClockWitnessWeights.lean](ClockWitnessWeights.lean) · [ClockWitnessScore.lean](ClockWitnessScore.lean) · [ClockWitnessPointer.lean](ClockWitnessPointer.lean) · [ClockWitnessOptimal.lean](ClockWitnessOptimal.lean) · [ClockWitnessSupportLine.lean](ClockWitnessSupportLine.lean) · [ClockWitnessTradeoff.lean](ClockWitnessTradeoff.lean) · [ClockWitnessRange.lean](ClockWitnessRange.lean) · [ClockWitnessMixed.lean](ClockWitnessMixed.lean)
+
+## 101. How much interaction makes the record stationary?
+
+The [free bound](../../explainer/index.html#emergence/99) has a direct implication for an internal controller. Suppose $u$ has unit norm and is an exact eigenstate of $J+V$ at energy $r$, where $J$ is the additive energy. Then
+
+$$
+ (J-r)u=-Vu.
+$$
+
+The free squared error is at most $\|V\|^2$, with the operator norm taken on the full space. Every [partial-record upper bound](../../explainer/index.html#emergence/100) therefore applies with $\|V\|$ as the width budget. Lean proves it also for [mixtures of interacting eigenstates](../../explainer/index.html#proof/ClockNetwork.Witness.mixed_ceiling).
+
+### A matching interaction
+
+Pick the optimal record of the previous section with memory Hamiltonian zero. Write $z=(J-E_*)u$. This residual is [orthogonal to the target](../../explainer/index.html#proof/ClockNetwork.Witness.centered). The Hermitian term
+
+$$
+ V=-|z\rangle\langle u|-|u\rangle\langle z|
+$$
+
+sends $u$ to $-z$ and vanishes outside their span. Its [exact norm](../../explainer/index.html#proof/ClockNetwork.Witness.correction) is $\|z\|$. This realizes the [entire optimal curve](../../explainer/index.html#proof/ClockNetwork.Witness.attainable) in stationary eigenstates. In particular, the **minimum interaction norm** for two agreeing clocks and a [perfectly readable third record](../../explainer/index.html#proof/ClockNetwork.Witness.perfectly_readable) is
+
+$$
+ g_*=\delta\sqrt{(d^2-1)/6}
+$$
+
+for positive spacing. The constructed term generally acts on both banks and the memory. It is global, state dependent in its design and fixed once chosen. It need not select a ground state, provide a causal writing process or satisfy [the intervention conditions](../../explainer/index.html#internal). A local replacement of the recording device is a stronger physical requirement.
+
+### Does a slower clock make it free?
+
+Use the [interval between readings](../../explainer/index.html#emergence/87) $\Delta t=2\pi/(d\delta)$. In units with $\hbar=1$ the [product](../../explainer/index.html#proof/ClockNetwork.Witness.action) obeys
+
+$$
+ g_*\Delta t=2\pi\sqrt{(1-d^{-2})/6}.
+$$
+
+It is at least $\pi/\sqrt2$ and tends to $2\pi/\sqrt6$. Six ticks with $n=6,q=4$ give $g_*\approx0.058836$, $\Delta t\approx42.9877$ and product $2.52922$. Reducing the spacing makes the necessary coupling weaker while stretching the clock period. This product compares two scales. It does not measure elapsed preparation time.
+
+The [matrix experiment](../../explainer/index.html#check/time/check_clock_witness) tests all sizes from 2 to 12 ticks. It includes nonorthogonal tags, a zero prior, arbitrary memory energies, general measurement effects, extra clock states and the action of the optimal correction. Through six ticks it also diagonalizes the explicit interaction for two choices of parameter. [Try the observer](../../explainer/index.html#time?lab=memory-copy).
+
+**Files** [ClockWitnessCenter.lean](ClockWitnessCenter.lean) · [ClockWitnessCancel.lean](ClockWitnessCancel.lean) · [ClockWitnessPerturb.lean](ClockWitnessPerturb.lean) · [ClockWitnessCoupling.lean](ClockWitnessCoupling.lean) · [ClockWitnessAction.lean](ClockWitnessAction.lean) · [check_clock_witness.py](check_clock_witness.py)

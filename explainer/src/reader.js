@@ -24,7 +24,9 @@
     [65, "Two stationary rings"], [70, "Energy and static copies"],
     [72, "Current and calibration"], [74, "The direction test"],
     [76, "A clock for both signs"], [79, "Reading one neighborhood"],
-    [81, "How well can clocks agree?"], [85, "Perfect clocks from many rings"]
+    [81, "How well can clocks agree?"], [85, "Perfect clocks from many rings"],
+    [91, "Selecting synchronized clocks"], [96, "What a third observer can know"],
+    [99, "The cost of a readable record"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

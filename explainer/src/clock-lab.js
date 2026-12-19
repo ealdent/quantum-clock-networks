@@ -880,5 +880,60 @@ function createClockLab(clocks) {
   }
   each("#selectionD, #selectionA, #selectionE",el=>el.oninput=selection);
   selection();
+
+  // t = 1/(1+λ). At t=0 only residue zero remains.
+  function recordCurve(d,t) {
+    let sum=1, norm=1, cost=0;
+    for (let q=1;q<d;q++) {
+      const c=q*(d-q), a=t/(t+(1-t)*c);
+      sum+=a;
+      norm+=a*a;
+      cost+=c*a*a;
+    }
+    return {budget:Math.sqrt(6*cost/(norm*(d*d-1))), score:sum*sum/(norm*d)};
+  }
+  function copyMemory() {
+    const d=+get("copyD").value, b=+get("copyBudget").value/100;
+    const delta=twinProfile(6).delta, limit=delta*Math.sqrt((d*d-1)/6);
+    const spacing=2*Math.PI/(d*delta);
+    let lo=0, hi=1;
+    for (let i=0;i<54;i++) {
+      const m=(lo+hi)/2;
+      if (recordCurve(d,m).budget<b) lo=m;
+      else hi=m;
+    }
+    const best=recordCurve(d,b===0 || b===1 ? b : (lo+hi)/2).score;
+    set("copyTicks",d);
+    set("copyShare",Math.round(100*b)+"%");
+    set("copyBlind",pct(1/d));
+    set("copyBest",pct(best));
+    set("copyNorm",(limit*b).toFixed(6));
+    set("copyFull",limit.toFixed(6));
+    set("copyAnswer",b===0 ? "No information" : b===1 ? "A perfect record" : pct(best)+" correct");
+    set("copyReason",b===0 ? "The memory is independent of the two clocks. Every guess succeeds on one trial in "+d+"." :
+      b===1 ? "A memory with "+d+" distinguishable states can now identify every common tick." :
+      "Even the best measurement misses "+pct(1-best)+" of the ticks. The clocks themselves always agree.");
+    set("copyScale","For six sites and four colors, one tick takes "+spacing.toFixed(4)+
+      " inverse energy units. Multiplying this interval by the minimum strength for a perfect record gives "+
+      (spacing*limit).toFixed(5)+". Changing the ring spacing leaves this product fixed.");
+    const x=t=>46+270*t, y=t=>249-219*t;
+    const ticks=[0,.25,.5,.75,1];
+    const curve=ints(241).map(i=>{
+      const point=recordCurve(d,i/240);
+      return (i?"L":"M")+x(point.budget).toFixed(3)+" "+y(point.score).toFixed(3);
+    }).join("");
+    get("copyChart").innerHTML=`<title id="copyTitle">At ${Math.round(100*b)}% strength, the best prediction is ${pct(best)}. Chance is ${pct(1/d)}.</title>
+      <text x="181" y="15">Correct predictions</text>
+      ${ticks.map(t=>`<path d="M46 ${y(t)}H316" stroke="#c6d4cc"/>
+        <text x="21" y="${y(t)+5}">${100*t}%</text><text x="${x(t)}" y="270">${100*t}%</text>`).join("")}
+      <text x="181" y="300">Fraction of perfect record strength</text>
+      <path d="${curve}V${y(1/d)}H46Z" fill="#007269" opacity=".09"/>
+      <path d="M46 ${y(1/d)}H316" stroke="#a64c24" stroke-width="2" stroke-dasharray="5 4"/>
+      <path d="M${x(b)} 249V${y(best)}H46" stroke="#294844" fill="none" stroke-width="1.4"/>
+      <path d="${curve}" fill="none" stroke="#006860" stroke-width="4"/>
+      <circle cx="${x(b)}" cy="${y(best)}" r="6.8" stroke="white" stroke-width="2" fill="#006860"/>`;
+  }
+  each("#copyD, #copyBudget",el=>el.oninput=copyMemory);
+  copyMemory();
   return show;
 }
