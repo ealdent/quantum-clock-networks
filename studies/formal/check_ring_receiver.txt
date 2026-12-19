@@ -1,0 +1,6 @@
+N=3  extra pairs=1  joint rows=65  live sender records=32  every edge=0.603553391
+Infinite record, N=4  depths=0..8  full-record score=0.496773562
+N=4  extra pairs=2  joint rows=257  live sender records=256  every edge=0.551776695
+N=5  extra pairs=3  joint rows=1025  live sender records=2048  every edge=0.525888348
+N=6  extra pairs=4  joint rows=4097  live sender records=16384  every edge=0.512944174
+Passed frame, dark outcome, phase average, coherent transfer and cutoff tests.

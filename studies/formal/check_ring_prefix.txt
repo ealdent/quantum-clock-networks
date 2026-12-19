@@ -1,0 +1,3 @@
+N=4  tests per table=256  one-site splits=48  interpolations=288  two-site controls rejected=12/12
+N=5  tests per table=256  one-site splits=60  interpolations=360  two-site controls rejected=12/12
+Passed mixed-prefix, terminal, off-code swap, corner and interpolation checks.
