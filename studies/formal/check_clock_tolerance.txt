@@ -1,0 +1,15 @@
+physical dimension 256  all eight words  both signs of the coupling checked
+d= 2  transition 0.3726779962  success there 0.6666666667  perfect 0.7071067812
+d= 3  transition 0.2129588550  success there 0.4285714286  perfect 0.6666666667
+d= 6  transition 0.0731261855  success there 0.1935483871  perfect 0.5270462767
+d=12  transition 0.0250234656  success there 0.0902255639  perfect 0.3908679800
+six ticks  error 0.0000000000  correct 0.0277777778  one wrong 0.2777777778  two wrong 0.6944444444
+six ticks  error 0.0001000000  correct 0.0280044690  one wrong 0.2785007388  two wrong 0.6934947922
+six ticks  error 0.0100000000  correct 0.0504468953  one wrong 0.3500738823  two wrong 0.5994792224
+six ticks  error 0.0500000000  correct 0.1411233654  one wrong 0.6392583003  two wrong 0.2196183343
+six ticks  error 0.0731261855  correct 0.1935483871  one wrong 0.8064516129  two wrong 0.0000000000
+six ticks  error 0.1000000000  correct 0.2493228122  one wrong 0.7506771878  two wrong 0.0000000000
+six ticks  error 0.2500000000  correct 0.5199144548  one wrong 0.4800855452  two wrong 0.0000000000
+six ticks  error 0.5000000000  correct 0.9533380204  one wrong 0.0466619796  two wrong 0.0000000000
+six ticks  error 0.5270462767  correct 1.0000000000  one wrong 0.0000000000  two wrong 0.0000000000
+PASS: reference blocks, per-answer commutators, independent optimization and grouped control

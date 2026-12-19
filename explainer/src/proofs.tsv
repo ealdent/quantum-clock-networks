@@ -883,3 +883,36 @@ time	ClockUniversalOptimum	3,4,12,13,14	Proves the greatest possible score and t
 time	ClockUniversalResidual	3,4,12,13,14	Expresses a commutator entry exactly through the difference of sharp outcome probabilities.	The additional law may fail to commute with the detector.
 time	ClockUniversalError	3,4,12,13,14	Converts an operator norm bound into a weighted probability contrast.	The original sharp laws must still commute exactly.
 time	ClockUniversalStable	3,4,12,13,14	Bounds contrast on all ordered input pairs at a uniform extra setting.	This bound uses two single-dial steps and need not be optimal.
+time	ClockToleranceOptimum	3,4,12,13,14	Combines the quantum upper bound with an attaining randomized detector and proves the perfect threshold.	The per-answer norm tolerance applies at the joint uniform setting, with the sharp baseline still exact.
+time	ClockToleranceGrid	3,4,12,13,14	Splits the input grid into a corner, two sides and the remaining rectangle.	There are d possible labels on each wire.
+time	ClockToleranceAverages	3,4,12,13,14	Computes the averages on the three classes for a single outcome.	One row may have any sum over inputs.
+time	ClockToleranceSide	3,4,12,13,14	Computes the coherent vector supported on inputs with one error.	The unnormalized vector has squared norm twice d minus two.
+time	ClockToleranceProbe	3,4,12,13,14	Embeds this vector on physical initial cells with the reference attached.	The reference can have any Hamiltonian and is normalized.
+time	ClockToleranceElement	3,4,12,13,14	Evaluates residual entries between distinct initial cells.	Both additional source vectors are uniform.
+time	ClockToleranceEven	3,4,12,13,14	Computes the output at the correct input.	Only one-coordinate changes contribute.
+time	ClockToleranceRemote	3,4,12,13,14	Sums the output at double errors using the row and column neighbor counts.	The two nonzero contributions at each such input may interfere.
+time	ClockToleranceProjection	3,4,12,13,14	Bounds two orthogonal projections by the entire output norm.	Unobserved coordinates may carry more norm.
+time	ClockToleranceNecessary	3,4,12,13,14	Forces the per-answer disk constraint from a physical commutator bound.	Works for arbitrary joint effects with the exact sharp symmetries.
+time	ClockToleranceConvex	3,4,12,13,14	Averages the two squared differences without increasing the cost bound.	Uses the uniform measure over all proposed pairs.
+time	ClockToleranceTable	3,4,12,13,14	Converts any conditional probability table into a normalized three-number rule with the same score.	The columns, indexed by true inputs, sum to one.
+time	ClockToleranceUpper	3,4,12,13,14	Bounds every common detector by the scalar maximum.	All individual effects satisfy the stated operator norm budget.
+time	ClockToleranceScheme	3,4,12,13,14	Expresses success and the nonnegativity constraint through two differences.	The scheme parameter is the number d minus one.
+time	ClockToleranceCertificate	3,4,12,13,14	Build probabilities and prove the supporting inequality.	Competitors can reverse the ordering of the probabilities.
+time	ClockToleranceRadius	3,4,12,13,14	Locate the first contact between the optimum on the disk and the zero-double-error line.	The formal threshold is the squared radius.
+time	ClockToleranceFirst	3,4,12,13,14	Optimize in the direction of the objective up to the first contact.	Includes the random rule at radius zero.
+time	ClockToleranceBoundary	3,4,12,13,14	Establish contact with the relevant line segment throughout the second range.	Uses continuity of the squared radius along the segment.
+time	ClockToleranceSecond	3,4,12,13,14	Select the smaller root and prove optimality on the second range.	The bound holds over the entire feasible region.
+time	ClockToleranceScalar	3,4,12,13,14	Prove attainment, the global maximum and the perfect-score threshold for the scalar problem.	The physical lift is separate.
+time	ClockToleranceGuess	3,4,12,13,14	Assign the three probabilities by distance between a true pair and a reported pair.	Every column and row sums to one.
+time	ClockToleranceDetector	3,4,12,13,14	Construct a single diagonal measurement and prove completeness and sharp conservation.	Uses global access to the source labels.
+time	ClockToleranceReady	3,4,12,13,14	Compute the action of replacing a sharp selector by a uniform one.	The ready flag determines when a selector acts.
+time	ClockToleranceDifference	3,4,12,13,14	Express the full commutator as weighted differences on a grid of two dial values.	All other coordinates remain fixed.
+time	ClockToleranceLines	3,4,12,13,14	Reduce a line of the grid to one distinguished value and the remaining values.	Only probability differences contribute.
+time	ClockToleranceEntries	3,4,12,13,14	Calculate the central, outer and two one-error outputs.	The two ready indicators may switch independently.
+time	ClockToleranceCauchy	3,4,12,13,14	Bound complex sums and two-term weighted differences.	These inequalities are independent of the number of labels.
+time	ClockToleranceCorner	3,4,12,13,14	Bound outputs at the central pair and at all points with two errors.	An input in the one-error set reaches at most m outer points.
+time	ClockToleranceStripe	3,4,12,13,14	Bound the complementary block and combine the squared norms.	Uses both orientations of the one-error set.
+time	ClockToleranceFull	3,4,12,13,14	Sum the estimates over all device, flag and reference coordinates.	The operator inequality holds on arbitrary vectors.
+time	ClockToleranceRealization	3,4,12,13,14	Verify the responses and the matching necessary cost for every symmetric rule.	Tightness follows by reusing the coherent probe.
+time	ClockToleranceSix	3,4,12,13,14	Evaluate the linear branch, transition, one-tenth error and perfect threshold at six ticks.	Positive unit coupling.
+time	ClockToleranceResolution	3,4,12,13,14	Give a sufficient number of labels for perfect success at any fixed positive tolerance.	Stationary histories without a ground-state assumption.

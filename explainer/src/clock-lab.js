@@ -1369,5 +1369,70 @@ function createClockLab(clocks) {
     render();
   }
   commonDetector();
+
+  function errorAllowance() {
+    const ticks=get("toleranceTicks"), input=get("toleranceError");
+    let selected="";
+    function render() {
+      const d=+ticks.value, m=d-1, c=2*m+1, length=Math.hypot(m+2,m);
+      const g=Math.sqrt(2*m)/d, turn=g*length/(m+2+c*m);
+      const examples={zero:0,small:.0001,turn,perfect:g};
+      // Keep exact transition values even when they fall between slider steps.
+      const eps=selected ? examples[selected] : +input.value;
+      if (selected) input.value=eps;
+      each("[data-allowance]",b=>b.setAttribute("aria-pressed",String(eps===examples[b.dataset.allowance])));
+      set("toleranceD",d);
+      set("toleranceE",eps.toFixed(selected==="turn" || selected==="perfect" ? 6 : 4));
+      set("toleranceCosts",`Double errors vanish at ε ≈ ${turn.toFixed(6)}. Perfect reading starts at ε ≈ ${g.toFixed(6)}.`);
+      function probabilities(e) {
+        if (e>=g) return [1,0,0];
+        const r=e/g;
+        if (e<turn) {
+          const x=(m+2)*r/length, y=m*r/length;
+          const u=Math.max(0,(1-x-c*y)/(d*d));
+          return [(1+m*r*length)/(d*d),2*m*(u+y),m*m*u];
+        }
+        const y=(c-Math.sqrt(Math.max(0,(1+c*c)*r*r-1)))/(1+c*c);
+        return [1-2*m*y,2*m*y,0];
+      }
+      const [t,one,both]=probabilities(eps);
+      const X=e=>47+269*Math.min(1,e/g), Y=p=>235-204*p;
+      const samples=[...ints(161).map(i=>g*i/160),turn].sort((a,b)=>a-b);
+      const edge=f=>samples.map(e=>X(e).toFixed(2)+","+Y(f(probabilities(e))).toFixed(2)).join(" ");
+      const x=X(eps), y=Y(t);
+      const grid=[0,.25,.5,.75,1].map(p=>`<line x1="47" x2="316" y1="${Y(p)}" y2="${Y(p)}" stroke="#fff" opacity=".7"/>
+        <text x="21" y="${Y(p)+5}">${100*p}%</text>`).join("");
+      get("toleranceChart").innerHTML=`<title id="toleranceTitle">${d} ticks per dial. ${pct(t)} correct, ${pct(one)} one wrong, ${pct(both)} both wrong at the selected error.</title>
+        <defs><pattern id="toleranceHatch" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#dbe5de"/><path d="M-1 5L5 -1M1 7L7 1" stroke="#647c73" stroke-width="1.4"/></pattern></defs>
+        <rect x="47" y="31" width="269" height="204" fill="url(#toleranceHatch)"/>
+        <polygon points="47,235 ${edge(v=>1-v[2])} 316,235" fill="#d58451"/>
+        <polygon points="47,235 ${edge(v=>v[0])} 316,235" fill="var(--sea)"/>
+        ${grid}
+        <path d="M${X(turn)} 27 V235" stroke="var(--deep)" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <text x="${X(turn)}" y="18">Transition</text>
+        <path d="M${x} 28 V238" stroke="var(--deep)" stroke-width="2"/>
+        <circle cx="${x}" cy="${y}" r="6" fill="var(--deep)" stroke="#fff" stroke-width="2.5"/>
+        <text x="47" y="255">0</text>
+        <text x="181.5" y="255">${(g/2).toFixed(3)}</text>
+        <text x="316" y="255">${g.toFixed(3)}</text>
+        <text x="181.5" y="282">Error per answer, up to perfect reading</text>`;
+      set("toleranceBase",pct(1/(d*d)));
+      set("toleranceHit",pct(t));
+      set("toleranceNear",pct(one));
+      set("toleranceFar",pct(both));
+      set("toleranceStatus",eps===0 ? "The detector guesses blindly" : eps<turn ? "Both labels can be wrong" :
+        eps<g ? "At least one label is always right" : "Every pair can be identified");
+      set("toleranceWhy",eps===0 ? `Every pair has the same chance of being reported. The ${d*d} answers reveal nothing about the input.` :
+        eps<turn ? "The best score grows linearly as the allowance rises. Some guesses still change both inputs." :
+        eps<g ? "The best rule spends all its errors on pairs that differ in just one place." :
+        "Simply report the input pair. The chart ends where this first becomes possible.");
+      set("toleranceRule",`For any given input, the optimal symmetric rule reports it with probability ${pct(t)}. Each of the ${2*m} guesses with one wrong label gets ${pct(one/(2*m))}. ${m===1 ? "The remaining guess gets" : "Each of the "+m*m+" guesses with both labels wrong gets"} ${pct(both/(m*m))}.`);
+    }
+    each("[data-allowance]",b=>b.onclick=()=>{selected=b.dataset.allowance; render();});
+    ticks.oninput=render;
+    input.oninput=()=>{selected=""; render();};
+    render();
+  }
+  errorAllowance();
   return show;
 }

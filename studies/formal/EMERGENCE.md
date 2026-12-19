@@ -6,7 +6,7 @@ In brief, a supplied local rule can select coherent histories with a readable pa
 
 A [Bell experiment](../../explainer/index.html#time?lab=bell) distinguishes coherent opposite orders from a classical lottery with identical snapshot probabilities. [Two internal observers](../../explainer/index.html#time?lab=memory) can store settings and answers with the same conditional predictions as a particular local intervention. Forcing the settings has a calculable energy cost. The [two-ring construction](../../explainer/index.html#emergence/65) gives exact samples of quantum evolution with no coupling between the rings. The [same stationary preparation](../../explainer/index.html#time?lab=twins) can fail or pass depending on the detector. With [more rings](../../explainer/index.html#time?lab=register) each clock can tell the other’s time exactly. A separate joint measurement reads the relative offset while respecting total energy. A [static interaction](../../explainer/index.html#emergence/91) selects the synchronized state uniquely above a sharp coupling threshold.
 
-A [third observer](../../explainer/index.html#time?lab=memory-copy) needs a quantifiable interaction to predict the shared tick from a separate stationary memory. Allowing some mismatches leads to a [sharp limit on three-way agreement](../../explainer/index.html#time?lab=triple) without interaction. Two [internal switches](../../explainer/index.html#time?lab=offset) can write the relative displacement while preserving free energy. [Coherent access](../../explainer/index.html#time?lab=flag) improves detection, unless the observer must commute with the entire interacting law or the other setting masks the first. Reproducing the best coherent local readout with a conserving apparatus requires [unbounded reference spread](../../explainer/index.html#emergence/141) in the limit. A [single detector](../../explainer/index.html#emergence/143) conserving energy across the sharp baseline and a joint full-support test is blind to the entire legal subspace at fixed reference state. None of these results establishes a preferred flow of time.
+A [third observer](../../explainer/index.html#time?lab=memory-copy) needs a quantifiable interaction to predict the shared tick from a separate stationary memory. Allowing some mismatches leads to a [sharp limit on three-way agreement](../../explainer/index.html#time?lab=triple) without interaction. Two [internal switches](../../explainer/index.html#time?lab=offset) can write the relative displacement while preserving free energy. [Coherent access](../../explainer/index.html#time?lab=flag) improves detection, unless the observer must commute with the entire interacting law or the other setting masks the first. Reproducing the best coherent local readout with a conserving apparatus requires [unbounded reference spread](../../explainer/index.html#emergence/141) in the limit. A [single detector](../../explainer/index.html#emergence/143) conserving energy across the sharp baseline and a joint full-support test is blind to the entire legal subspace at fixed reference state. The [price of perfect guesses](../../explainer/index.html#emergence/153) under one extra uniform test decreases with the number of labels if conservation error is assessed separately for each pair. None of these results establishes a preferred flow of time.
 
 ## 1. What would count as the emergence of time?
 
@@ -14,7 +14,7 @@ Suppose a single state describes the whole network and never changes under its H
 
 The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two writes, a flip and an order. Here a local rule decides **which configurations are coupled**, without a list of events or a designated first site. A history means a pattern of mutually consistent records. The amplitudes refer to configurations, not to a random movie of configurations.
 
-### Sixteen tests
+### Seventeen tests
 
 1. **Selection.** Include inconsistent records and cycles in the basis. Does the lowest energy force a consistent order? [Yes for one local flip rule](../../explainer/index.html#emergence/4). Yet the [range of its responses](../../explainer/index.html#emergence/6) is severely limited.
 2. **Accessible order.** Can distant inputs matter and can we deduce direction after hiding the clocks? On a frustrated ring the answer depends on which records are accessible. [Keeping settings](../../explainer/index.html#proof/ClockNetwork.Records.certified_limit) gives a limiting mean of two certified arrows per three sites. [Hiding them](../../explainer/index.html#proof/ClockNetwork.Records.output_law) can erase every clue to the origin.
@@ -36,6 +36,8 @@ The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two
 15. **The observer’s reference.** Can an ancillary clock restore the ideal signal under exact conservation? A [finite reference](../../explainer/index.html#time?lab=apparatus) falls short for a biased second dial and surviving phase. Achieving the coherent limit forces [energy variance to diverge](../../explainer/index.html#emergence/141) under calibration on every input.
 
 16. **One detector across interventions.** A common detector can read the input dials directly when only sharp settings are required. [A joint superposition](../../explainer/index.html#time?lab=universal) removes even that possibility. With partial support, [connected groups determine the exact score](../../explainer/index.html#emergence/150).
+
+17. **An error allowance for each answer.** A [uniform joint setting](../../explainer/index.html#time?lab=tolerance) gives an exact tradeoff between conservation and success. The [optimal measurement](../../explainer/index.html#emergence/157) needs no reference. Combining several answers into one event can increase its error.
 
 ### What is given at the start?
 
@@ -4373,9 +4375,9 @@ If simultaneous replacement is unavailable, add the uniform source on one wire a
 
 For each dial draw one vertex per input label. Join two whenever **one** extra source vector on that dial has both amplitudes nonzero. Take connected components, including isolated vertices. For example supports $\{0,1\}$ and $\{1,2\}$ connect all three labels even when no vector contains both $0$ and $2$. The two dials give separate graphs.
 
-**Classification.** A family of response blocks is possible precisely when each is a reference effect commuting with $R$ and it is constant on each pair of components. The [joint test theorem](../../explainer/index.html#proof/ClockNetwork.Universal.exact_tests) allows any indexed collection of extra settings. The [equivalence relation](../../explainer/index.html#proof/ClockNetwork.Universal.grouping) gives the transitive closure. The sharp settings of [`143](../../explainer/index.html#emergence/143) are always included.
+**Classification.** A family of response blocks is possible precisely when each is a reference effect commuting with $R$ and it is constant on each pair of components. The [joint test theorem](../../explainer/index.html#proof/ClockNetwork.Universal.exact_tests) allows any indexed collection of extra settings. The [equivalence relation](../../explainer/index.html#proof/ClockNetwork.Universal.grouping) gives the transitive closure. The sharp settings of [§143](../../explainer/index.html#emergence/143) are always included.
 
-Necessity follows from the two single-coordinate equations. For sufficiency, use the direct construction from [`146](../../explainer/index.html#emergence/146). A controlled reference operation commutes with a system term if it agrees at both ends of every nonzero matrix entry. For a private pin, the [full-space entry calculation](../../explainer/index.html#proof/ClockNetwork.Universal.neighbors) shows that any entry changing a dial connects two values in the same support. The controlled effect therefore [commutes separately](../../explainer/index.html#proof/ClockNetwork.Universal.extra) with the extra changes. This proves sufficiency even outside the five-stage subspace.
+Necessity follows from the two single-coordinate equations. For sufficiency, use the direct construction from [§146](../../explainer/index.html#emergence/146). A controlled reference operation commutes with a system term if it agrees at both ends of every nonzero matrix entry. For a private pin, the [full-space entry calculation](../../explainer/index.html#proof/ClockNetwork.Universal.neighbors) shows that any entry changing a dial connects two values in the same support. The controlled effect therefore [commutes separately](../../explainer/index.html#proof/ClockNetwork.Universal.extra) with the extra changes. This proves sufficiency even outside the five-stage subspace.
 
 **Files** [ClockUniversalBySite.lean](ClockUniversalBySite.lean) · [ClockUniversalExtension.lean](ClockUniversalExtension.lean) · [ClockUniversalFamily.lean](ClockUniversalFamily.lean) · [ClockUniversalComponents.lean](ClockUniversalComponents.lean)
 
@@ -4446,3 +4448,187 @@ The resonant column adds a three-dimensional reference with two degenerate level
 **Implication for internal time.** A stationary preparation can contain a perfect clock correlation and a readable relative offset. A single energy-conserving detector used unchanged across these interventions loses the very distinction the pointer records. The extra assumption about a shared detector matters. A laboratory might change its dynamics together with the controls, or the apparatus and its program might themselves be degrees of freedom of a larger autonomous system. A model of that kind must specify its preparation, its accessible record and the resources that let it distinguish operations. The result here concerns the five-stage subspace. Measuring an individual clock hand can take a state outside it. This leaves the possibility of other internal observables open.
 
 **Files** [check_clock_universal.py](check_clock_universal.py)
+
+## 153. When the common detector nearly conserves energy
+
+With [one joint superposition](../../explainer/index.html#emergence/148) added to the sharp baseline, exact conservation leaves only a random guess of the ordered pair. How quickly can that change? [Vary the allowed error](../../explainer/index.html#time?lab=tolerance) to see the exact maximum, including when the best rule stops getting both labels wrong.
+
+Keep $d\ge2$, $a\ne0$, the same $2d-1$ sharp tests and an independent finite reference in a fixed unit state. Write $J_+$ for the joint Hamiltonian with a uniform coherent source on each dial. One measurement reports a pair $p$ on every run. Its positive effects $T_p$ sum to identity. They commute with every sharp test exactly. Require
+$$
+ \|T_p J_+-J_+T_p\|_{\mathrm{op}}\le\varepsilon
+$$
+for **each of the $d^2$ final answers**, with $\varepsilon\ge0$. This is an energy-unit tolerance. It applies to arbitrary vectors, including invalid flag sectors, and refers to the final effects after any merging of raw outcomes. It does not bound every sum of the final effects. A bound on an entire measurement channel would be another assumption.
+
+### Result for this preparation
+
+The [best success probability](../../explainer/index.html#proof/ClockNetwork.Tolerance.best) for the uniform sharp pair game is independent of the reference. A randomized reading of the input dials attains it. Perfect success occurs [if and only if](../../explainer/index.html#proof/ClockNetwork.Tolerance.perfect)
+$$
+ \varepsilon\ge g,\qquad g=\frac{|a|\sqrt{2(d-1)}}d .
+$$
+At six ticks and unit coupling the threshold is $\sqrt{10}/6$, about $0.527046$. A tolerance of $0.1$ permits about $24.93\%$ success. These are probabilities of identifying the selected inputs. The winning detector need never inspect the clock hands.
+
+The proof will reduce an unrestricted quantum measurement to three real numbers, optimize them and lift the result back to the full operator. The construction uses global access. An observer who has [no input information at the start](../../explainer/index.html#emergence/147) remains blind as long as the sharp baseline is exact.
+
+**Files** [ClockToleranceOptimum.lean](ClockToleranceOptimum.lean)
+
+## 154. Compressing the commutator to three numbers
+
+Fix a reported answer $p$. For actual input $q$, let $f(q)$ be the probability of reporting $p$. Put $m=d-1$. Separate the input grid into the single correct pair, the set $B$ of $2m$ pairs with one wrong label, and the set $D$ of $m^2$ pairs with two wrong labels. Define
+$$
+ t=f(p),\qquad s=\frac{\sum_B f}{2m},\qquad
+ u=\frac{\sum_D f}{m^2}.
+$$
+These are averages over true inputs for one outcome. At this stage we have no symmetry or normalization across a row.
+
+In the initial cells with the same reference state, the [commutator entry](../../explainer/index.html#proof/ClockNetwork.Tolerance.element) between distinct $q,w$ is zero when both labels differ. If exactly one label differs it is
+$$
+ (a/d)\bigl(f(w)-f(q)\bigr).
+$$
+This follows from [the exact residual](../../explainer/index.html#emergence/151) and the uniform amplitudes. No assumption about the behavior of the measurement outside these cells has entered.
+
+### Why a coherent probe gives a stronger bound
+
+Let $v_q$ be the initial cell for $q$ tensored with the reference vector. Apply $C_p=T_pJ_+-J_+T_p$ to
+$$
+ b=\frac{\sum_{q\in B}v_q}{\sqrt{2m}}.
+$$
+Project the output onto the two orthogonal unit vectors $v_p$ and $w=m^{-1}\sum_{q\in D}v_q$. The [first component](../../explainer/index.html#proof/ClockNetwork.Tolerance.center) is $(a/d)\sqrt{2m}(s-t)$. For the [second](../../explainer/index.html#proof/ClockNetwork.Tolerance.outer_sum), each point of $D$ touches two points of $B$, and each point of $B$ touches $m$ points of $D$. The result is $(a/d)\sqrt{2m}(s-u)$.
+
+The squared lengths add, so [every row satisfies](../../explainer/index.html#proof/ClockNetwork.Tolerance.necessary)
+$$
+ g^2\big((t-s)^2+(s-u)^2\big)\le\varepsilon^2 .
+$$
+Lean uses the unnormalized sum of the $2m$ cells and the equivalent squared inequality. A single entry bound would miss the joint restriction on the two differences.
+
+**Files** [ClockToleranceGrid.lean](ClockToleranceGrid.lean) · [ClockToleranceAverages.lean](ClockToleranceAverages.lean) · [ClockToleranceSide.lean](ClockToleranceSide.lean) · [ClockToleranceProbe.lean](ClockToleranceProbe.lean) · [ClockToleranceElement.lean](ClockToleranceElement.lean) · [ClockToleranceEven.lean](ClockToleranceEven.lean) · [ClockToleranceRemote.lean](ClockToleranceRemote.lean) · [ClockToleranceProjection.lean](ClockToleranceProjection.lean) · [ClockToleranceNecessary.lean](ClockToleranceNecessary.lean)
+
+## 155. Why a quantum reference cannot lift the ceiling
+
+Average $t,s,u$ over all $d^2$ reported answers, retaining the same letters. The first number is the desired success rate. Each true input has total outcome probability one, so the averages [satisfy](../../explainer/index.html#proof/ClockNetwork.Tolerance.normalized)
+$$
+ t+2ms+m^2u=1,\qquad t,s,u\ge0 .
+$$
+A square of an average is at most the average of squares. Apply that [twice](../../explainer/index.html#proof/ClockNetwork.Tolerance.table_cost), to $t-s$ and $s-u$. The averaged point obeys the same disk constraint as each row. That proves the [upper bound](../../explainer/index.html#proof/ClockNetwork.Tolerance.upper) without assuming that the original detector treats labels symmetrically.
+
+Now write $x=t-s$ and $y=s-u$. Solving for the probabilities gives
+$$
+ d^2t=1+m\big((m+2)x+my\big),
+$$
+$$
+ d^2u=1-x-(2m+1)y,\qquad s=u+y.
+$$
+Thus $x^2+y^2\le r^2$ with $r=\varepsilon/g$. Also $x+(2m+1)y\le1$ since the probability of a particular double error cannot be negative. Even if the original measurement favored wrong answers in some rows, this reduction remains valid.
+
+**Files** [ClockToleranceConvex.lean](ClockToleranceConvex.lean) · [ClockToleranceTable.lean](ClockToleranceTable.lean) · [ClockToleranceUpper.lean](ClockToleranceUpper.lean) · [ClockToleranceScheme.lean](ClockToleranceScheme.lean)
+
+## 156. Two ways the optimal rule spends its allowance
+
+Let $c=2m+1$, $L=\sqrt{(m+2)^2+m^2}$ and $D=m+2+cm$. The change in behavior happens at $r_0=L/D$, strictly between zero and one. The optimal success probability $t$ has a short [piecewise formula](../../explainer/index.html#proof/ClockNetwork.Tolerance.scalar).
+
+### While both labels can be wrong
+
+For $0\le r\le r_0$, the furthest point of the disk in the direction $(m+2,m)$ still has $u\ge0$. By [Cauchy–Schwarz](../../explainer/index.html#proof/ClockNetwork.Tolerance.radial),
+$$
+ (x,y)=\frac{r}{L}(m+2,m),\qquad
+ t=\frac{1+mrL}{d^2}.
+$$
+At zero error all pairs are equally likely. At $r_0$ the double errors disappear.
+
+### Once one label is always right
+
+For $r_0\le r\le1$, take $u=0$, so $x=1-cy$ and $s=y$. The [smaller root](../../explainer/index.html#proof/ClockNetwork.Tolerance.smaller) of $(1-cy)^2+y^2=r^2$ gives
+$$
+ y=\frac{c-\sqrt{(c^2+1)r^2-1}}{c^2+1},
+ \quad t=1-2my .
+$$
+Why can't a different rule that still makes double errors do better? At this point $(x,y)$ the objective vector can be written as
+$$
+ (m+2,m)=\lambda(x,y)+\mu(1,c)
+$$
+with
+$$
+ \lambda=\frac{c(m+2)-m}{cx-y},\quad
+ \mu=\frac{mx-(m+2)y}{cx-y}.
+$$
+Both coefficients are [nonnegative](../../explainer/index.html#proof/ClockNetwork.Tolerance.sign) on the chosen segment. Moving to any other feasible point has nonpositive dot product with each of $(x,y)$ and $(1,c)$, by the disk and the line constraint respectively. This [certifies the maximum](../../explainer/index.html#proof/ClockNetwork.Tolerance.support), even against competitors with negative differences. For $r\ge1$, always answering correctly is feasible.
+
+**Files** [ClockToleranceCertificate.lean](ClockToleranceCertificate.lean) · [ClockToleranceRadius.lean](ClockToleranceRadius.lean) · [ClockToleranceFirst.lean](ClockToleranceFirst.lean) · [ClockToleranceBoundary.lean](ClockToleranceBoundary.lean) · [ClockToleranceSecond.lean](ClockToleranceSecond.lean) · [ClockToleranceScalar.lean](ClockToleranceScalar.lean)
+
+## 157. Turning the rule into one measurement
+
+Use the same rule for every reported pair $p$. Assign the value $f_p(q)=t,s,u$ according to whether the true pair $q$ differs in zero, one or two places. At fixed $q$ these values [sum to one](../../explainer/index.html#proof/ClockNetwork.Tolerance.payouts). For every complete configuration $(q,h)$, with $h$ collecting the flags, device and reference coordinates, set
+$$
+ (T_p v)(q,h)=f_p(q)v(q,h).
+$$
+These are [positive effects](../../explainer/index.html#proof/ClockNetwork.Tolerance.effect) and their [sum is identity](../../explainer/index.html#proof/ClockNetwork.Tolerance.total). They commute with [every sharp law](../../explainer/index.html#proof/ClockNetwork.Tolerance.sharp). Each sharp history has a fixed pair $q$ throughout, so this detector [reproduces](../../explainer/index.html#proof/ClockNetwork.Tolerance.realizes) exactly the prescribed table. It reads the dials and uses a classical randomizer.
+
+### Where the energy error enters
+
+The graph, the free part and the reference all commute with the detector. Only the source selectors change. For a uniform source, the one-dial projection replaces a function by its [average](../../explainer/index.html#proof/ClockNetwork.Tolerance.flat_mean). Fix $h$. Put $\alpha,\beta$ equal to one when the corresponding dial selector acts and zero otherwise. For adjacent pairs $q,w$ that differ on A or B let $b_{qw}$ be $\alpha$ or $\beta$ respectively. Then [the commutator acts](../../explainer/index.html#proof/ClockNetwork.Tolerance.output_eq) on this slice as
+$$
+ (C_p v)_q=\frac{a}{d}\sum_{w\sim q}
+ b_{qw}\big(f_p(w)-f_p(q)\big)v_w .
+$$
+Only edges between the one-error set and its complement contribute. This formula holds for every word of the three flags. No restriction to a low-energy sector is needed.
+
+**Files** [ClockToleranceGuess.lean](ClockToleranceGuess.lean) · [ClockToleranceDetector.lean](ClockToleranceDetector.lean) · [ClockToleranceReady.lean](ClockToleranceReady.lean) · [ClockToleranceDifference.lean](ClockToleranceDifference.lean)
+
+## 158. Why the compressed bound is sharp on the whole space
+
+Work in one slice from [§157](../../explainer/index.html#emergence/157) and remove the factor $a/d$ temporarily. Call the resulting matrix $K$. Write $v_B$ for the part supported on the $2m$ one-error neighbors. The output on the central pair is a sum of at most $2m$ entries with coefficient $-x$. Hence
+$$
+ |(K v_B)_p|^2\le 2m x^2\|v_B\|^2 .
+$$
+Each point with two errors receives at most two contributions, of coefficient $y$. Each one-error input appears at most $m$ times. Summing $|z+w|^2\le2(|z|^2+|w|^2)$ gives
+$$
+ \sum_{q\in D}|(K v_B)_q|^2
+ \le 2m y^2\|v_B\|^2 .
+$$
+This [bounds the block](../../explainer/index.html#proof/ClockNetwork.Tolerance.outside_bound) going from the one-error set to its complement. The reverse block is its negative adjoint, so has the same norm. Lean also [bounds it directly](../../explainer/index.html#proof/ClockNetwork.Tolerance.stripes) by applying Cauchy–Schwarz along each row and column.
+
+The two outputs have disjoint support. Restore $a/d$, square and [sum over slices](../../explainer/index.html#proof/ClockNetwork.Tolerance.sufficient). Combining this with [the lower bound](../../explainer/index.html#proof/ClockNetwork.Tolerance.exact_price) gives the full price for **any** symmetric rule,
+$$
+ \|C_p\|_{\mathrm{op}}=g\sqrt{(t-s)^2+(s-u)^2}.
+$$
+The scalar optimum is therefore attainable as a physical effect on the whole model. Together [§§154–158](../../explainer/index.html#emergence/154) show why the answer is exact even when the competing detectors use a quantum reference or behave differently on every label.
+
+**Files** [ClockToleranceLines.lean](ClockToleranceLines.lean) · [ClockToleranceEntries.lean](ClockToleranceEntries.lean) · [ClockToleranceCauchy.lean](ClockToleranceCauchy.lean) · [ClockToleranceCorner.lean](ClockToleranceCorner.lean) · [ClockToleranceStripe.lean](ClockToleranceStripe.lean) · [ClockToleranceFull.lean](ClockToleranceFull.lean) · [ClockToleranceRealization.lean](ClockToleranceRealization.lean)
+
+## 159. Six ticks and the limit of many labels
+
+Set $d=6$ and $a=1$. Here “six” counts *dial values*. The number of sites on the underlying rings and the [six-station Bell cost](../../explainer/index.html#cost) are independent parameters.
+
+* From zero up to $\varepsilon_0=\sqrt{185}/186$, the [success rate](../../explainer/index.html#proof/ClockNetwork.Tolerance.six_low) is $1/36+\varepsilon\sqrt{185}/6$.
+* At that [transition](../../explainer/index.html#proof/ClockNetwork.Tolerance.six_kink) it is $6/31$. The remaining $25/31$ is spread uniformly over the ten one-error answers.
+* At $\varepsilon=0.1$ the [exact rate](../../explainer/index.html#proof/ClockNetwork.Tolerance.six_tenth) is $(6+5\sqrt{424/125})/61$, about $0.249323$.
+* [Perfect reading](../../explainer/index.html#proof/ClockNetwork.Tolerance.six_perfect) first becomes possible at $\sqrt{10}/6$.
+
+### What happens at fixed error
+
+As $d$ increases at fixed $|a|$, the price $g$ for reading a specific pair falls like $|a|\sqrt{2/d}$. In particular, for any positive $\varepsilon$ there is [a perfect detector](../../explainer/index.html#proof/ClockNetwork.Tolerance.large_test) as soon as
+$$
+ d\ge 2a^2/\varepsilon^2 .
+$$
+This is a sufficient size and need not be the first such integer. At exactly zero error the optimal score $1/d^2$ instead tends to zero. The order of the two limits matters.
+
+This statement holds for the prepared histories, which remain stationary. Keeping them **unique ground states** as $d$ grows requires a separate check of [the preparation threshold](../../explainer/index.html#emergence/117). In particular one cannot hold the ring spacing and coupling fixed and assume that ground-state condition for arbitrarily many ticks.
+
+**Files** [ClockToleranceSix.lean](ClockToleranceSix.lean) · [ClockToleranceResolution.lean](ClockToleranceResolution.lean)
+
+## 160. What gets counted as one answer
+
+At $d=6$ and $a=1$ a perfect reading of both dials costs $\sqrt{10}/6$ for each final effect. Now turn that exact same reading into a single yes-or-no question. Does the sum of the labels have even parity? The energy error can grow.
+
+For even $d$, let $s$ be the normalized alternating-sign vector on one dial and $e$ the uniform vector. The even-parity projector maps $e\otimes e$ to
+$$
+ \tfrac12(e\otimes e+s\otimes s).
+$$
+With both sources ready, the two uniform-source penalties have sum zero on the first vector and two on the second. Their commutator with that projector therefore has norm **at least one** at unit coupling. The two vectors are orthogonal. All other terms commute with a diagonal reading of the sources. The increase is already present in the same detector, without a change to the clock or reference.
+
+Consequently a tolerance for each answer must specify the final alphabet. One could demand the bound for every event, including all ways of merging outcomes. It would be unsafe to use the perfect-reading threshold of [§153](../../explainer/index.html#emergence/153) for that stronger test.
+
+### Numerical cross-checks
+
+The [experiment](../../explainer/index.html#check/time/check_clock_tolerance) varies $d$ from 2 through 12 and independently minimizes the cost for fixed $t$, then searches for the largest affordable $t$. It checks the full 256-dimensional two-tick matrix with both signs of the coupling, the different ready sectors, and nonsymmetric measurements with a degenerate reference spectrum. The parity check uses the sum of the selected projectors. [Try the three regions](../../explainer/index.html#time?lab=tolerance) and compare the probability of a particular wrong answer to the total mass of errors.
+
+**Files** [check_clock_tolerance.py](check_clock_tolerance.py)

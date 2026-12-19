@@ -18,6 +18,7 @@
       <button data-lab="flag" aria-pressed="false">Coherent readout</button>
       <button data-lab="apparatus" aria-pressed="false">Timing reference</button>
       <button data-lab="universal" aria-pressed="false">One detector</button>
+      <button data-lab="tolerance" aria-pressed="false">Error tolerance</button>
     </div>
     <div data-pane="records">
       <h3>Can you recover the arrows?</h3>
@@ -812,6 +813,47 @@
         <a href="#emergence/149">Support rule</a>
         <a href="#emergence/150">Best score</a>
         <a href="#check/time/check_clock_universal">Test →</a>
+      </div>
+    </div>
+    <div data-pane="tolerance" hidden>
+      <h3>How much can a small conservation error reveal?</h3>
+      <p>Guess both inputs with one detector. It still conserves energy exactly for the sharp settings. Allow a small error for each answer under one extra setting, a uniform superposition on both dials. The bands show how the best rule distributes its guesses.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="toleranceChart" viewBox="0 0 340 294" role="img" aria-labelledby="toleranceTitle"></svg>
+          <figcaption><span class="clock-solid">■ Correct</span><span class="clock-warm">■ One wrong</span><span>▧ Both wrong</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="toleranceTicks">Ticks per dial <output id="toleranceD" for="toleranceTicks"></output></label>
+          <input id="toleranceTicks" type="range" min="2" max="12" value="6">
+          <label for="toleranceError">Error ε per answer <output id="toleranceE" for="toleranceError"></output></label>
+          <input id="toleranceError" type="range" min="0" max="1" step="0.0001" value="0.1">
+          <div class="lab-row intervention-presets">
+            <button data-allowance="zero">Exact</button>
+            <button data-allowance="small">0.0001</button>
+            <button data-allowance="turn">Transition</button>
+            <button data-allowance="perfect">Perfect reading</button>
+          </div>
+          <p id="toleranceCosts"></p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Blind guess</dt><dd id="toleranceBase"></dd></div>
+        <div><dt>Best score</dt><dd id="toleranceHit"></dd></div>
+        <div><dt>One wrong</dt><dd id="toleranceNear"></dd></div>
+        <div><dt>Both wrong</dt><dd id="toleranceFar"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="toleranceStatus"></strong><span id="toleranceWhy"></span>
+      </div>
+      <p id="toleranceRule"></p>
+      <small>Unit coupling, uniform inputs and an independent reference. The allowed error is a commutator norm in energy units. The optimal detector reads the source dials directly. A pointer observer with no initial input signal stays blind. Combining several answers into one event can <a href="#emergence/160">increase the error</a>.</small>
+      <div class="lab-footer">
+        <a href="#emergence/153">Assumptions</a>
+        <a href="#emergence/156">Two branches</a>
+        <a href="#emergence/158">Full operator</a>
+        <a href="#emergence/159">Six ticks</a>
+        <a href="#check/time/check_clock_tolerance">Test →</a>
       </div>
     </div>
   </section>

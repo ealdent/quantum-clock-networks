@@ -1130,6 +1130,56 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.Universal.best")
     goto("time?lab=universal")
     print("PASS: common detector, sharp laws, linked settings, distinct groups and pair guesses", flush=True)
+
+    goto("time?lab=tolerance")
+    expect(find("#toleranceD")).to_have_text("6")
+    expect(find("#toleranceHit")).to_have_text("24.93%")
+    expect(find("#toleranceNear")).to_have_text("75.07%")
+    expect(find("#toleranceFar")).to_have_text("0%")
+    expect(find("#toleranceRule")).to_contain_text("10 guesses")
+    center("#toleranceChart")
+    capture("clock-tolerance")
+    find('[data-allowance="zero"]').click()
+    expect(find("#toleranceStatus")).to_contain_text("blindly")
+    expect(find("#toleranceHit")).to_have_text("2.78%")
+    expect(find("#toleranceFar")).to_have_text("69.44%")
+    find('[data-allowance="small"]').click()
+    expect(find("#toleranceHit")).to_have_text("2.80%")
+    expect(find("#toleranceFar")).to_have_text("69.35%")
+    find('[data-allowance="turn"]').click()
+    expect(find("#toleranceE")).to_have_text("0.073126")
+    expect(find("#toleranceHit")).to_have_text("19.35%")
+    expect(find("#toleranceFar")).to_have_text("0%")
+    for d in range(2, 13):
+        ticks = find("#toleranceTicks")
+        ticks.fill(str(d))
+        m = d-1
+        g = math.sqrt(2*m)/d
+        s = m/(m+2+(2*m+1)*m)
+        expect(find("#toleranceHit")).to_have_text(f"{100*(1-2*m*s):.2f}%")
+        expect(find("#toleranceFar")).to_have_text("0%")
+        find('[data-allowance="perfect"]').click()
+        expect(find("#toleranceHit")).to_have_text("100.00%")
+        expect(find("#toleranceE")).to_have_text(f"{g:.6f}")
+        find("#toleranceError").fill("0.01")
+        first = (1 + m*math.hypot(m+2, m)*0.01/g)/d**2
+        expect(find("#toleranceHit")).to_have_text(f"{100*first:.2f}%")
+        expect(find("#toleranceStatus")).to_contain_text("Both labels")
+        find('[data-allowance="turn"]').click()
+    find("#toleranceTicks").fill("6")
+    find("#toleranceError").fill("0.05")
+    expect(find("#toleranceTitle")).to_contain_text("14.11% correct")
+    center("#toleranceChart")
+    capture("clock-tolerance-low")
+    find("#toleranceError").fill("1")
+    expect(find("#toleranceNear")).to_have_text("0%")
+    expect(find("#toleranceStatus")).to_contain_text("Every pair")
+    find("#toleranceError").fill("0.1")
+    goto("emergence/153")
+    find('.derivation a[href="#proof/ClockNetwork.Tolerance.best"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Tolerance.best")
+    goto("time?lab=tolerance")
+    print("PASS: per-answer tolerance, both regimes and perfect reading from two through twelve ticks", flush=True)
     find('#clockIndex a[href="#emergence/27"]').click()
     find('.derivation a[href="#proof/ClockNetwork.Records.universal_iff"]').click()
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.Records.universal_iff")
@@ -1319,7 +1369,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#phaseArc .tip")).to_have_count(2)
     center(".prediction")
     capture("mobile-record")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance"):
         goto(f"time?lab={name}")
         expect(find(f'[data-pane="{name}"]')).to_be_visible()
         if name == "register":
@@ -1340,6 +1390,8 @@ def run(browser, url, screenshots, all_routes):
             center("#apparatusChart")
         if name == "universal":
             center("#universalChart")
+        if name == "tolerance":
+            center("#toleranceChart")
         fit()
         capture("mobile-clock-" + name)
     for mode in ("neighbors", "trial"):
@@ -1354,7 +1406,7 @@ def run(browser, url, screenshots, all_routes):
         capture("mobile-switch-" + lab)
         fit()
     goto("time")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance"):
         find(f'[data-lab="{name}"]').click()
         if name == "register":
             find('[data-pane="register"] summary').click()

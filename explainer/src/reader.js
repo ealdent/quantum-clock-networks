@@ -32,7 +32,8 @@
     [117, "The cost of a working clock"], [121, "Energy budgets and tick intervals"],
     [124, "Coherent access to a record"], [129, "Invariant observations"],
     [132, "Paying for a timing reference"], [137, "Small energy spread"], [140, "Mixtures and precision"],
-    [143, "One detector across interventions"], [147, "The local observer"], [149, "Partial support"], [151, "Conservation errors"]
+    [143, "One detector across interventions"], [147, "The local observer"], [149, "Partial support"], [151, "Conservation errors"],
+    [153, "Per-answer error"], [156, "Optimal decision"], [158, "Full detector cost"], [160, "Grouped answers"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];
