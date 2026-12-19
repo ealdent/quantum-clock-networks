@@ -878,6 +878,52 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.Witness.six_certificates")
     goto("time?lab=triple")
     print("PASS: three clocks, independent bounds and excitation grids for 2–12 ticks", flush=True)
+
+    goto("time?lab=offset")
+    expect(find("#offsetX")).to_have_value("4")
+    expect(find("#offsetY")).to_have_value("1")
+    expect(find("#offsetTV")).to_have_text("20.00%")
+    expect(find("#offsetReason")).to_contain_text("from 3 to 4")
+    center("#offsetChart")
+    capture("clock-offset")
+    find('[data-bias="0"]').click()
+    expect(find("#offsetTV")).to_have_text("0%")
+    expect(find("#offsetReason")).to_contain_text("3.33%")
+    find("#offsetRead").check()
+    expect(find("#offsetTV")).to_have_text("20.00%")
+    expect(find("#offsetGiven")).to_have_text("100.00%")
+    find('[data-bias="50"]').click()
+    find("#offsetRead").uncheck()
+    center("#offsetChart")
+    capture("clock-offset-half")
+    find("#offsetDetails summary").click()
+    for d in range(2, 13):
+        find("#offsetD").fill(str(d))
+        find("#offsetX").select_option(str(d-1))
+        find("#offsetY").select_option(str(d//2))
+        for t, read in [(0, False), (36, False), (97, True), (100, False)]:
+            find("#offsetRead").set_checked(read)
+            find("#offsetB").fill(str(t))
+            diff = 1 if read else t/100
+            tv = float(find("#offsetTV").text_content().strip("%"))
+            assert abs(tv-20*diff) < 1e-8
+            data = find("#offsetTable tr").evaluate_all(
+                "rows=>rows.map(r=>Array.from(r.querySelectorAll('td'),c=>parseFloat(c.textContent)))")
+            assert len(data) == d+1 and data[0] == [80, 80]
+            for col, force in enumerate((d-1, 0)):
+                for m in range(d):
+                    peak = force if read else (force-d//2) % d
+                    expected = 20*((1-diff)/d+(m == peak)*diff)
+                    assert abs(data[m+1][col]-expected) < .005001
+    find("#offsetD").fill("6")
+    find("#offsetX").select_option("4")
+    find("#offsetY").select_option("1")
+    find("#offsetDetails summary").click()
+    goto("emergence/116")
+    find('.derivation a[href="#proof/ClockNetwork.Offset.hidden_distance"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Offset.hidden_distance")
+    goto("time?lab=offset")
+    print("PASS: forced settings, readout distributions and total variation for 2–12 ticks", flush=True)
     find('#clockIndex a[href="#emergence/27"]').click()
     find('.derivation a[href="#proof/ClockNetwork.Records.universal_iff"]').click()
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.Records.universal_iff")
@@ -1067,7 +1113,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#phaseArc .tip")).to_have_count(2)
     center(".prediction")
     capture("mobile-record")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset"):
         goto(f"time?lab={name}")
         expect(find(f'[data-pane="{name}"]')).to_be_visible()
         if name == "register":
@@ -1078,6 +1124,8 @@ def run(browser, url, screenshots, all_routes):
             center("#copyChart")
         if name == "triple":
             center("#tripleChart")
+        if name == "offset":
+            center("#offsetChart")
         fit()
         capture("mobile-clock-" + name)
     for mode in ("neighbors", "trial"):
@@ -1092,7 +1140,7 @@ def run(browser, url, screenshots, all_routes):
         capture("mobile-switch-" + lab)
         fit()
     goto("time")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset"):
         find(f'[data-lab="{name}"]').click()
         if name == "register":
             find('[data-pane="register"] summary').click()

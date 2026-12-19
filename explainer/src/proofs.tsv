@@ -700,3 +700,46 @@ time	ClockWitnessContinuity	3,4,12,13,14	Show every intermediate requirement occ
 time	ClockWitnessExact	3,4,12,13,14	Optimize over arbitrary finite stationary memories and show that physical banks attain the result.	The first two detectors and their Hamiltonians are fixed.
 time	ClockWitnessPrecision	3,4,12,13,14	Evaluate a rational feasible point and an upper line at 99 percent agreement.	These inequalities use no floating-point calculation.
 time	ClockWitnessPriceResult	3,4,12,13,14	Prove the sharp six-tick thresholds and an interval of width 10⁻⁸ at 99 percent.	Tests concern unconditional scores on the additive model.
+time	ClockOffsetGate	3,4,12,13,14	Extend a diagonal phase operation by the identity and prove conservation.	The selected vectors must be energy eigenvectors for the commutation claim.
+time	ClockOffsetUnitary	3,4,12,13,14	Compute products, adjoints, inverses and inner products of the gates.	The action includes the entire orthogonal complement.
+time	ClockOffsetPointer	3,4,12,13,14	Translate the pointer by a bank offset using Fourier phases.	The pointer is a separate finite factor.
+time	ClockOffsetNondemolition	3,4,12,13,14	Keep the definite displacement intact while writing it with an invariant gate.	A coherent sum can entangle with the record.
+time	ClockOffsetLocal	3,4,12,13,14	Use opposite phase conventions for the two independent dials.	Each dial may act on its whole bank.
+time	ClockOffsetProgram	3,4,12,13,14	Prove the same written difference in both orders of the bank controls.	The write itself is joint.
+time	ClockOffsetFlags	3,4,12,13,14	Define all eight words and compute the branch weights.	The initialized, two single, combined and stored words are the five allowed ones.
+time	ClockOffsetRules	3,4,12,13,14	Give nine linear tests and solve them for each pair of settings.	The two dials can be applied in either order.
+time	ClockOffsetKernel	3,4,12,13,14	Recover every common solution from its initialization amplitudes.	Each pair of settings contributes one free amplitude.
+time	ClockOffsetIsometry	3,4,12,13,14	Prove that the encoding preserves inner products, sums and scalar multiplication.	The common space includes entangled setting vectors.
+time	ClockOffsetPort	3,4,12,13,14	Prove that a ready source can vary without changing the remaining state on that word.	The opposite setting is held fixed.
+time	ClockOffsetCompression	3,4,12,13,14	Restrict arbitrary source matrices to the full common kernel.	Checking a single expectation would be weaker.
+time	ClockOffsetPin	3,4,12,13,14	Express each source test by its local orthogonal projector.	A source vector has unit norm.
+time	ClockOffsetPinCost	3,4,12,13,14	Compute the exact contribution of a private term on the encoded space.	The two-fifths factor applies after compression.
+time	ClockOffsetProduct	3,4,12,13,14	Solve the simultaneous row and column constraints.	Zero source amplitudes are permitted.
+time	ClockOffsetLaw	3,4,12,13,14	Characterize zero total penalty as exactly one ray.	This characterization assumes normalized pure sources.
+time	ClockOffsetQuadratic	3,4,12,13,14	Build Hermitian penalties from linear tests with arbitrary finite output spaces.	All inner products are finite sums.
+time	ClockOffsetPenalties	3,4,12,13,14	Construct common and private test maps and recover their quadratic forms.	Illegal words remain in the Hilbert space.
+time	ClockOffsetHamiltonian	3,4,12,13,14	Realize the stationary law as a positive Hermitian operator with one ground ray.	The common and both private terms are specified.
+time	ClockOffsetMasks	3,4,12,13,14	Show that fixing either or both labels preserves the common constraints.	The unnormalized identity includes zero probabilities.
+time	ClockOffsetControl	3,4,12,13,14	Identify the selected branch with the solution of the replacement law.	Normalizing a selected event requires positive weight.
+time	ClockOffsetReadout	3,4,12,13,14	Trace away both banks and derive the full setting, flag and pointer probabilities.	The event includes the flag, so zero and blank are distinguishable.
+time	ClockOffsetResponse	3,4,12,13,14	Recover the intervention with the other setting or hide it by averaging over that setting.	The stated observation reads labels in the given basis.
+time	ClockOffsetProductBound	3,4,12,13,14	Bound the distance from a product ray by the two factor penalties.	The two projections act on separate factors.
+time	ClockOffsetInitial	3,4,12,13,14	Control the distance to the joint initial ray at 000.	All the private penalties away from 000 can be discarded for this bound.
+time	ClockOffsetTransport	3,4,12,13,14	Lift the three unitaries to norm-preserving operations on entangled inputs.	This includes the unused bank space.
+time	ClockOffsetProfile	3,4,12,13,14	Exhibit a positive five-word mode and bracket its energy by rationals.	The bracket uses unit test coefficients.
+time	ClockOffsetEdge	3,4,12,13,14	Derive the endpoint estimate from an exact completed square.	Individual endpoint terms may be negative.
+time	ClockOffsetWalk	3,4,12,13,14	Sum all five edge inequalities and the three illegal-word costs.	The initial mass is charged separately.
+time	ClockOffsetPinned	3,4,12,13,14	Combine the sector estimate with the two private tests at initialization.	The initial subtraction coefficient can differ from the global projection.
+time	ClockOffsetStability	3,4,12,13,14	Bound the squared distance to the intended ray by the total energy.	The estimate is homogeneous and permits unnormalized states.
+time	ClockOffsetTrial	3,4,12,13,14	Use a nonzero pointer label as an admissible orthogonal error.	The original sources remain fixed.
+time	ClockOffsetTrialNorm	3,4,12,13,14	Evaluate the mass and prove orthogonality at every word.	A distinct starting label is required.
+time	ClockOffsetTrialEnergy	3,4,12,13,14	Compute all nine residual energies on the trial state.	Five scalar differences and one initialization error remain.
+time	ClockOffsetGap	3,4,12,13,14	Attain the exact minimum on the orthogonal complement for every pair of sources.	The theorem requires at least two pointer labels.
+time	ClockOffsetTensor	3,4,12,13,14	Commute independent actions by expanding each map in coordinate vectors.	The spaces are finite.
+time	ClockOffsetInvariance	3,4,12,13,14	Transfer an intertwining relation to the positive operator of a test.	Both energy operators are Hermitian.
+time	ClockOffsetSourceEnergy	3,4,12,13,14	Show each local source term commutes with the free device energy.	The source and its own activation flag have zero free energy.
+time	ClockOffsetRuleEnergy	3,4,12,13,14	Prove full commutation for initialization, propagation and storage.	Requires conserving gates and a definite initial energy.
+time	ClockOffsetPhysical	3,4,12,13,14	Apply the conservation argument to entire clock banks.	Operations on a bank can involve many rings.
+time	ClockOffsetResult	3,4,12,13,14	Combine conservation, selection, the exact gap and the observed response on frustrated rings.	The flags prescribe the available operations.
+time	ClockOffsetBias	3,4,12,13,14	Construct a pure source interpolating between uniform and fixed label probabilities.	The dial concentration parameter differs from the actual probability of its favored label.
+time	ClockOffsetDetectability	3,4,12,13,14	Compute the total variation between two forced reports with and without side information.	The common unfinished outcome contributes zero.

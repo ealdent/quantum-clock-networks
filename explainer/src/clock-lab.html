@@ -13,6 +13,7 @@
       <button data-lab="selection" aria-pressed="false">Preparation</button>
       <button data-lab="memory-copy" aria-pressed="false">Third observer</button>
       <button data-lab="triple" aria-pressed="false">Three clocks</button>
+      <button data-lab="offset" aria-pressed="false">Writing an offset</button>
     </div>
     <div data-pane="records">
       <h3>Can you recover the arrows?</h3>
@@ -550,6 +551,59 @@
         <a href="#emergence/106">Construction</a>
         <a href="#emergence/107">Optimum</a>
         <a href="#check/time/check_clock_triple">Test →</a>
+      </div>
+    </div>
+    <div data-pane="offset" hidden>
+      <h3>Can the observer see a one-tick change?</h3>
+      <p>Change the first setting by one tick. The second dial adds uncertainty to the difference. Try hiding its setting, then give it back to the observer.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="offsetChart" viewBox="0 0 340 324" role="img" aria-labelledby="offsetTitle"></svg>
+          <figcaption><span id="offsetFirst" class="clock-solid"></span><span id="offsetOther" class="clock-warm"></span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="offsetD">Ticks <output id="offsetTicks" for="offsetD"></output></label>
+          <input id="offsetD" type="range" min="2" max="12" value="6">
+          <div class="lab-select pairs">
+            <label>Force A<select id="offsetX"></select></label>
+            <label>Favor on B<select id="offsetY"></select></label>
+          </div>
+          <label for="offsetB">Bias toward B’s label <output id="offsetBias" for="offsetB"></output></label>
+          <input id="offsetB" type="range" min="0" max="100" value="100">
+          <div class="lab-row">
+            <button data-bias="0">Uniform</button>
+            <button data-bias="50">Halfway</button>
+            <button data-bias="100">Fixed</button>
+          </div>
+          <label class="lab-check"><input type="checkbox" id="offsetRead"> Also read B’s actual setting</label>
+          <div class="lab-stat" aria-live="polite" aria-atomic="true">
+            <strong id="offsetAnswer"></strong><span id="offsetReason"></span>
+          </div>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>B picks favorite</dt><dd id="offsetPrior"></dd></div>
+        <div><dt>Completed</dt><dd>20%</dd></div>
+        <div><dt>Separation</dt><dd id="offsetTV"></dd></div>
+        <div><dt>When complete</dt><dd id="offsetGiven"></dd></div>
+      </dl>
+      <p id="offsetStory"></p>
+      <small>Each of the five allowed words has 20% weight. The three other words would record a result too early and carry zero weight. The bars count all trials. Separation is total variation, the largest difference in probability for any set of reports.</small>
+      <details id="offsetDetails">
+        <summary>See every report and the preparation guarantee</summary>
+        <table>
+          <thead><tr><th>Report</th><th id="offsetA"></th><th id="offsetZ"></th></tr></thead>
+          <tbody id="offsetTable"></tbody>
+        </table>
+        <p>The gap above the unique preparation ground state is 0.13380173749 in units of one test penalty for every tick count here. A wrong initial pointer attains it. With a mean penalty of 0.001 the squared overlap with the intended state exceeds 99.25%.</p>
+      </details>
+      <div class="lab-footer">
+        <a href="#internal">Interventions</a>
+        <a href="#emergence/108">Write a difference</a>
+        <a href="#emergence/111">Replacement</a>
+        <a href="#emergence/113">Gap</a>
+        <a href="#emergence/116">Separation</a>
+        <a href="#check/time/check_clock_offset">Test →</a>
       </div>
     </div>
   </section>

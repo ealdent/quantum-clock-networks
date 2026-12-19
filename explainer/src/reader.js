@@ -27,7 +27,8 @@
     [81, "How well can clocks agree?"], [85, "Perfect clocks from many rings"],
     [91, "Selecting synchronized clocks"], [96, "What a third observer can know"],
     [99, "The cost of a readable record"], [102, "When two clocks disagree"],
-    [105, "The best three clocks"]
+    [105, "The best three clocks"],
+    [108, "Writing an offset"], [113, "Cost and visibility"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

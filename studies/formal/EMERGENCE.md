@@ -2,7 +2,7 @@
 
 A new mathematical extension to [Relational Time](../relational-time/Relational_Time.pdf). The [offline reader](../../explainer/index.html#time) includes experiments, the detailed derivation and links from each result to its Lean hypotheses. The proposals here warrant independent review. “New” refers to additions to this collection. There is no claim of priority or empirical evidence.
 
-In brief, a supplied local rule can select coherent histories with a readable partial order. Some such laws fail over long distances. A frustrated ring sustains a positive density of decodable records, given a ground-state assumption and a memory convention. Even when the ground state is degenerate, all its alternatives agree on the accessible records. A different extension adds two quantum hands with a relative phase. A [Bell experiment](../../explainer/index.html#time?lab=bell) distinguishes coherent opposite orders from a classical lottery with identical snapshot probabilities. [Two internal observers](../../explainer/index.html#time?lab=memory) can store settings and answers with the same conditional predictions as a particular local intervention. Forcing the settings has a calculable energy cost. The [two-ring construction](../../explainer/index.html#emergence/65) gives exact samples of quantum evolution with no coupling between the rings. The [same stationary preparation](../../explainer/index.html#time?lab=twins) can fail or pass depending on the detector. With [more rings](../../explainer/index.html#time?lab=register) each clock can tell the other’s time exactly. A separate joint measurement reads the relative offset while respecting total energy. A [static interaction](../../explainer/index.html#emergence/91) selects the synchronized state uniquely above a sharp coupling threshold. A [third observer](../../explainer/index.html#time?lab=memory-copy) needs a quantifiable interaction to predict the shared tick from a separate stationary memory. Allowing some mismatches leads to a [sharp limit on three-way agreement](../../explainer/index.html#time?lab=triple) without interaction. None of these results establishes a preferred flow of time.
+In brief, a supplied local rule can select coherent histories with a readable partial order. Some such laws fail over long distances. A frustrated ring sustains a positive density of decodable records, given a ground-state assumption and a memory convention. Even when the ground state is degenerate, all its alternatives agree on the accessible records. A different extension adds two quantum hands with a relative phase. A [Bell experiment](../../explainer/index.html#time?lab=bell) distinguishes coherent opposite orders from a classical lottery with identical snapshot probabilities. [Two internal observers](../../explainer/index.html#time?lab=memory) can store settings and answers with the same conditional predictions as a particular local intervention. Forcing the settings has a calculable energy cost. The [two-ring construction](../../explainer/index.html#emergence/65) gives exact samples of quantum evolution with no coupling between the rings. The [same stationary preparation](../../explainer/index.html#time?lab=twins) can fail or pass depending on the detector. With [more rings](../../explainer/index.html#time?lab=register) each clock can tell the other’s time exactly. A separate joint measurement reads the relative offset while respecting total energy. A [static interaction](../../explainer/index.html#emergence/91) selects the synchronized state uniquely above a sharp coupling threshold. A [third observer](../../explainer/index.html#time?lab=memory-copy) needs a quantifiable interaction to predict the shared tick from a separate stationary memory. Allowing some mismatches leads to a [sharp limit on three-way agreement](../../explainer/index.html#time?lab=triple) without interaction. Two [internal switches](../../explainer/index.html#time?lab=offset) can write the relative displacement while preserving free energy. None of these results establishes a preferred flow of time.
 
 ## 1. What would count as the emergence of time?
 
@@ -10,7 +10,7 @@ Suppose a single state describes the whole network and never changes under its H
 
 The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two writes, a flip and an order. Here a local rule decides **which configurations are coupled**, without a list of events or a designated first site. A history means a pattern of mutually consistent records. The amplitudes refer to configurations, not to a random movie of configurations.
 
-### Eleven tests
+### Twelve tests
 
 1. **Selection.** Include inconsistent records and cycles in the basis. Does the lowest energy force a consistent order? [Yes for one local flip rule](../../explainer/index.html#emergence/4). Yet the [range of its responses](../../explainer/index.html#emergence/6) is severely limited.
 2. **Accessible order.** Can distant inputs matter and can we deduce direction after hiding the clocks? On a frustrated ring the answer depends on which records are accessible. [Keeping settings](../../explainer/index.html#proof/ClockNetwork.Records.certified_limit) gives a limiting mean of two certified arrows per three sites. [Hiding them](../../explainer/index.html#proof/ClockNetwork.Records.output_law) can erase every clue to the origin.
@@ -23,6 +23,8 @@ The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two
 9. **Static selection.** Can a Hamiltonian favor the shared clock over the unexcited rings? [Above one spacing](../../explainer/index.html#emergence/93) three local rules suffice. The [gap](../../explainer/index.html#emergence/94) bounds the failure probability in the joint test.
 10. **A witness.** Can a memory tell what time it is without looking at either clock? With perfect agreement and additive dynamics [even an ideal memory gets only chance](../../explainer/index.html#emergence/96). The [optimal prediction curve](../../explainer/index.html#emergence/100) tells exactly what changes with a budget for interaction.
 11. **Sharing time.** Can three uncoupled clocks all agree? With these detectors the [optimal three-way score](../../explainer/index.html#emergence/105) is 75% for any even number of ticks. Requiring a more reliable first pair [changes the optimum](../../explainer/index.html#emergence/107).
+
+12. **Changing a record.** Can a physically specified intervention leave a readable trace? Changing one [private source](../../explainer/index.html#emergence/111) changes the alignment of two banks. Whether that change is visible [depends on what the observer reads](../../explainer/index.html#emergence/116).
 
 ### What is given at the start?
 
@@ -3368,3 +3370,183 @@ The [matrix calculation](../../explainer/index.html#check/time/check_clock_tripl
 A reliable pair is a poor source of an already recorded common label in this additive stationary model. Relative offsets remain available. The existence of any of these correlations still leaves open which records a physical observer can write or replace.
 
 **Files** [ClockWitnessCoefficients.lean](ClockWitnessCoefficients.lean) · [ClockWitnessAttain.lean](ClockWitnessAttain.lean) · [ClockWitnessContinuity.lean](ClockWitnessContinuity.lean) · [ClockWitnessExact.lean](ClockWitnessExact.lean) · [ClockWitnessPrecision.lean](ClockWitnessPrecision.lean) · [ClockWitnessPriceResult.lean](ClockWitnessPriceResult.lean) · [check_clock_triple.py](check_clock_triple.py)
+
+## 108. What can an internal switch actually write?
+
+A stationary observer cannot already hold a perfect copy of the common tick in the [additive model](../../explainer/index.html#emergence/96). Here is a different task with an exact solution. Change the relative alignment of two banks, then leave a record that another observer can read with zero free energy. Test the change by replacing a physical source term as in [Theorem 2 of Internal Interventions](../../explainer/index.html#page/internal/3).
+
+For the [banks of section 88](../../explainer/index.html#emergence/88), let $\chi(r)=e^{2\pi i r/d}$ and
+$$
+ |\Omega_s\rangle=d^{-1/2}\sum_k\chi(sk)|a_k b_k\rangle,
+$$
+
+$$
+ |s,j\rangle=|\Omega_s\rangle|j\rangle_M .
+$$
+Here $s=t_A-t_B$ and all labels are modulo $d$. The pointer $M$ has $d$ orthogonal labels and a zero Hamiltonian. Changing the first bank by $x$ multiplies $a_k$ by $\chi(xk)$. Changing the second by $y$ multiplies $b_k$ by $\chi(-yk)$. The two actions have disjoint supports. Starting in $|0,0\rangle$, [either order](../../explainer/index.html#proof/ClockNetwork.Offset.both_orders) gives $|x-y,0\rangle$ before comparison.
+
+### A joint operation with no external phase reference
+
+On pointer Fourier mode $i$ and offset $s$, apply phase $\chi(-si)$. Act as the identity on the remaining space. Fourier inversion gives the [unitary](../../explainer/index.html#proof/ClockNetwork.Offset.write_unitary)
+$$
+ W|s,j\rangle=|s,j+s\rangle.
+$$
+The comparison [preserves free energy](../../explainer/index.html#proof/ClockNetwork.Offset.clock_record) and leaves a definite offset unchanged. A superposition of different offsets can become entangled with the pointer. A bank by itself cannot implement this comparison. The construction assumes access to both banks together, the chosen energy eigenvectors and a pointer initialized in a specified label.
+
+**Files** [ClockOffsetGate.lean](ClockOffsetGate.lean) · [ClockOffsetUnitary.lean](ClockOffsetUnitary.lean) · [ClockOffsetPointer.lean](ClockOffsetPointer.lean) · [ClockOffsetNondemolition.lean](ClockOffsetNondemolition.lean) · [ClockOffsetLocal.lean](ClockOffsetLocal.lean) · [ClockOffsetProgram.lean](ClockOffsetProgram.lean)
+
+## 109. A stationary constraint with two independent controls
+
+Use three binary flags $a,b,c$ for the two dials and the comparison. Keep all eight words in the Hilbert space. Let $p=(x,y)$ be the two settings. The following table gives the device vector $D_{p,l}$ at flag word $l$.
+
+| Word | Bank offset | Pointer | Preceding constraints |
+| --- | --- | --- | --- |
+| 000 | 0 | 0 | Initialize to $\Omega_0$ with a blank pointer |
+| 100 | $x$ | 0 | First dial from 000 |
+| 010 | $-y$ | 0 | Second dial from 000 |
+| 110 | $x-y$ | 0 | Second dial from 100 and first dial from 010 |
+| 111 | $x-y$ | $x-y$ | Compare from 110 |
+
+For each $p$, penalize the component at 000 perpendicular to the initial vector. On each of the five edges penalize $\|u_{\mathrm{target}}-Uu_{\mathrm{source}}\|^2$ with the corresponding gate. Add the squared norms at 001, 011 and 101. This defines the common part $H_c$ by [nine residuals](../../explainer/index.html#source/studies/formal/ClockOffsetRules.lean). Swapping the endpoints and using $U^\dagger$ gives the same edge cost.
+
+At zero cost, the initial amplitude determines every other vector for a fixed setting. The two ways of reaching 110 agree. The [full kernel](../../explainer/index.html#proof/ClockNetwork.Offset.full_kernel) consists of
+$$
+ Vz=\frac1{\sqrt5}\sum_{p,l\ \mathrm{valid}} z_p |p,l\rangle D_{p,l}.
+$$
+Any complex table $z$ is allowed, including correlated policies. [Inner products agree](../../explainer/index.html#proof/ClockNetwork.Offset.encode_dot) with those of the setting tables. Thus the common kernel has dimension $d^2$. Each allowed word occurs once. Counting 110 and 111 twice because there are two possible paths would give the wrong probabilities.
+
+The graph supplies a preparation boundary and a comparison rule. Solving its constraints needs no external sequence of pulses. Which operations have been enabled is already part of the design.
+
+**Files** [ClockOffsetFlags.lean](ClockOffsetFlags.lean) · [ClockOffsetRules.lean](ClockOffsetRules.lean) · [ClockOffsetKernel.lean](ClockOffsetKernel.lean) · [ClockOffsetIsometry.lean](ClockOffsetIsometry.lean)
+
+## 110. Two fifths of a source, including its coherences
+
+Each private source acts on its own setting while its own dial flag is zero. Call these readiness projections $R_A,R_B$. At 000 and 010, the first dial has not acted. Holding $y$ fixed, changing $x$ leaves the entire device vector there unchanged. For the second source the same statement holds at 000 and 100.
+
+For an arbitrary complex matrix $M$ acting on the first setting, this proves the [compression identity](../../explainer/index.html#proof/ClockNetwork.Offset.compressed)
+$$
+ V^\dagger R_A M_A V=\tfrac25(M\otimes I),
+$$
+
+$$
+ V^\dagger R_B M_B V=\tfrac25(I\otimes M).
+$$
+The factor is $2/5$ because two allowed words are ready. Taking $M=I$ gives [uniform readiness](../../explainer/index.html#proof/ClockNetwork.Offset.ready_identity) over the entire common space. Taking off-diagonal matrix units also checks coherence between different settings. Counting ready words alone would miss the second test.
+
+A source with normalized vector $\phi$ adds $R_A (I-|\phi\rangle\langle\phi|)_A$. Its expectation on $Vz$ is [two fifths of the input penalty](../../explainer/index.html#proof/ClockNetwork.Offset.source_cost). Zero requires every column of $z$ to be parallel to $\phi$. The other source with vector $\psi$ fixes every row. The only possibilities are [multiples of the product](../../explainer/index.html#proof/ClockNetwork.Offset.pin_product) $z_{xy}=\phi_x\psi_y$. This argument allows complex entries and zeros.
+
+**Files** [ClockOffsetPort.lean](ClockOffsetPort.lean) · [ClockOffsetCompression.lean](ClockOffsetCompression.lean) · [ClockOffsetPin.lean](ClockOffsetPin.lean) · [ClockOffsetPinCost.lean](ClockOffsetPinCost.lean) · [ClockOffsetProduct.lean](ClockOffsetProduct.lean)
+
+## 111. When a selected branch equals a replacement
+
+Write $P_\phi=I-|\phi\rangle\langle\phi|$ and similarly for $\psi$. Define the stationary preparation Hamiltonian
+$$
+ K_{\phi,\psi}=H_c+R_A P_{\phi,A}+R_B P_{\psi,B}.
+$$
+All the terms are positive. The [explicit operator](../../explainer/index.html#proof/ClockNetwork.Offset.implements) is built as a sum of squared test maps. The [unique ground ray](../../explainer/index.html#proof/ClockNetwork.Offset.selection) has normalized representative $u_{\phi,\psi}=V(\phi\otimes\psi)$. Neither $H_c$ nor the other source changes when one source is replaced.
+
+### Compare two different operations
+
+* Select the part of the original state with $x=i$.
+* Change the first source term to prepare $|i\rangle$ and solve the new stationary law.
+
+The first operation gives $\phi_i u_{|i\rangle,\psi}$ exactly. Both sources may also be fixed at once, giving $\phi_i\psi_j u_{|i\rangle,|j\rangle}$. Any of these projections [remains in the common kernel](../../explainer/index.html#proof/ClockNetwork.Offset.masks_close). The [squared norm](../../explainer/index.html#proof/ClockNetwork.Offset.independent) is the product of the selected probabilities. Whenever this is positive, the [normalized branch and the new ground state](../../explainer/index.html#proof/ClockNetwork.Offset.intervention) agree up to phase. At zero probability the replacement law still has a solution, while there is no branch to condition on.
+
+These identities verify the private controls directly in this example. The choice of tensor factors and the terms that may be replaced are physical inputs to the argument. They cannot in general be inferred from a single stationary state, as illustrated by the [two incompatible responses](../../explainer/index.html#page/internal/2) in the supplied manuscript.
+
+**Files** [ClockOffsetLaw.lean](ClockOffsetLaw.lean) · [ClockOffsetQuadratic.lean](ClockOffsetQuadratic.lean) · [ClockOffsetPenalties.lean](ClockOffsetPenalties.lean) · [ClockOffsetHamiltonian.lean](ClockOffsetHamiltonian.lean) · [ClockOffsetMasks.lean](ClockOffsetMasks.lean) · [ClockOffsetControl.lean](ClockOffsetControl.lean)
+
+## 112. When a real change leaves no visible trace
+
+Read the setting registers, the flags and the pointer in their label bases. Tracing out the banks gives the [joint probability](../../explainer/index.html#proof/ClockNetwork.Offset.readout)
+$$
+ P(x,y,l,m)=\frac{|\phi_x|^2|\psi_y|^2}{5}
+$$
+for a valid word with $m=0$ before comparison or $m=x-y$ at 111. All other entries vanish. A blank pointer and a written zero are distinct because the flag differs.
+
+[Try the experiment](../../explainer/index.html#time?lab=offset). At six ticks, forcing $x=4$ and $y=1$ gives a written 3 with probability $1/5$. The remaining $4/5$ is the probability of an unfinished record. The comparison is always correct when it is complete.
+
+If the observer can read the second setting, then $m+y=x$. Summing over $y$, the [unconditional probability](../../explainer/index.html#proof/ClockNetwork.Offset.decoded_law) of reporting $x$ is $|\phi_x|^2/5$. A forced first setting is [recovered exactly on completion](../../explainer/index.html#proof/ClockNetwork.Offset.visible).
+
+When only the pointer and completion bit are read, the law with $x$ forced is
+$$
+ P(111,m\mid \mathrm{force}\ x)=|\psi_{x-m}|^2/5 .
+$$
+A [fixed second source](../../explainer/index.html#proof/ClockNetwork.Offset.detects) makes the first setting visible. A [uniform hidden second source](../../explainer/index.html#proof/ClockNetwork.Offset.hides) gives $1/(5d)$ for every written value regardless of $x$. At six ticks each label has probability $1/30$. The physical change and its recoverability have different tests. This calculation concerns the stated label measurements. A coherent detector requires a separate analysis.
+
+**Files** [ClockOffsetReadout.lean](ClockOffsetReadout.lean) · [ClockOffsetResponse.lean](ClockOffsetResponse.lean)
+
+## 113. How much preparation error can go unnoticed?
+
+Use coefficient one for every test in $K_{\phi,\psi}$. For any vector $v$ on all the settings, flags, banks and pointer, Lean proves the [stability inequality](../../explainer/index.html#proof/ClockNetwork.Offset.stability)
+$$
+ t\left(\|v\|^2-|\langle u_{\phi,\psi}|v\rangle|^2\right)
+       \le \langle v|K_{\phi,\psi}|v\rangle .
+$$
+Here $t$ is the root of $t^3-8t^2+16t-2=0$ in the [rational interval](../../explainer/index.html#proof/ClockNetwork.Offset.bracket)
+$$
+ 0.133801737490\le t\le0.133801737491 .
+$$
+For example, mean penalty $0.001$ guarantees squared overlap above $0.9925$ for a normalized state. Averaging the inequality gives the same guarantee for mixtures.
+
+### From all physical coordinates to five scalars
+
+At 000 subtract the multiple of $u_{\phi,\psi}$ that cancels the projection onto $\phi\otimes\psi\otimes|0,0\rangle$. This [preserves the total penalty](../../explainer/index.html#proof/ClockNetwork.Offset.shift_energy). Its remaining squared norm is at least the distance squared to the ground ray. At this one word the two private tests and the device initialization test commute. Their sum dominates the projector perpendicular to the product. This [pays for the full remaining mass at 000](../../explainer/index.html#proof/ClockNetwork.Offset.root_bound), even with entanglement between settings and device.
+
+On each valid edge with unitary $U$ use positive endpoint weights $a,b$. Expanding $\|a v-bUu\|^2\ge0$ gives
+$$
+ \|v-Uu\|^2\ge(1-\tfrac ba)\|u\|^2+(1-\tfrac ab)\|v\|^2.
+$$
+Individual coefficients can be negative. Assign the weights $(r,a,a,c,e)$ in the order of the [table](../../explainer/index.html#emergence/109). Use $r=2$ and $a=3-t$, then set
+$$
+ c=(2-t)a-2,\qquad e=\frac{c}{1-t}.
+$$
+The balance equations $3r-2a=tr$, $2a-r-c=ta$, $3c-2a-e=tc$ and $e-c=te$ give coefficient $t$ at every valid word after including the initial mass. The three invalid words have coefficient one. This [edge sum](../../explainer/index.html#proof/ClockNetwork.Offset.walk) works with arbitrary sector amplitudes. The [final step](../../explainer/index.html#proof/ClockNetwork.Offset.stable_if) applies the private tests only after the sum over setting pairs.
+
+**Files** [ClockOffsetProductBound.lean](ClockOffsetProductBound.lean) · [ClockOffsetInitial.lean](ClockOffsetInitial.lean) · [ClockOffsetTransport.lean](ClockOffsetTransport.lean) · [ClockOffsetProfile.lean](ClockOffsetProfile.lean) · [ClockOffsetEdge.lean](ClockOffsetEdge.lean) · [ClockOffsetWalk.lean](ClockOffsetWalk.lean) · [ClockOffsetPinned.lean](ClockOffsetPinned.lean) · [ClockOffsetStability.lean](ClockOffsetStability.lean)
+
+## 114. An incorrect pointer attains the bound
+
+Suppose $d\ge2$. Use the intended product sources, start the pointer at a nonzero $j$, and transport this state along the same edges. Scale each word by its positive weight from [section 113](../../explainer/index.html#emergence/113). At the end the pointer is $j+x-y$. It is [orthogonal to the intended record](../../explainer/index.html#proof/ClockNetwork.Offset.orth_trial) at every word. Both sources [still cost zero](../../explainer/index.html#proof/ClockNetwork.Offset.trial_sources) because their ready factors are unchanged.
+
+The resulting ratio of energy to squared norm is
+$$
+ \frac{r^2+2(a-r)^2+2(c-a)^2+(e-c)^2}{r^2+2a^2+c^2+e^2}=t .
+$$
+The first term in the numerator pays for the wrong initial pointer. The other terms are the five scalar edge costs. The [exact equality](../../explainer/index.html#proof/ClockNetwork.Offset.trial_cost) and the universal lower bound identify the [least orthogonal energy](../../explainer/index.html#proof/ClockNetwork.Offset.preparation_gap) for **every** pair of pure source vectors. This also proves that the preparation gap stays fixed as the tick count grows in this normalization. It does not bound the cost of implementing a whole-bank projector with short-range couplings.
+
+**Files** [ClockOffsetTrial.lean](ClockOffsetTrial.lean) · [ClockOffsetTrialNorm.lean](ClockOffsetTrialNorm.lean) · [ClockOffsetTrialEnergy.lean](ClockOffsetTrialEnergy.lean) · [ClockOffsetGap.lean](ClockOffsetGap.lean)
+
+## 115. Does the preparation require a timing signal?
+
+Write $F$ for the sum of the free ring energies on the two banks. Settings, flags and pointer have zero free Hamiltonian. All $\Omega_s$ have the same energy $E=(d-1)(2+\delta)$, so [every encoded policy](../../explainer/index.html#proof/ClockNetwork.Offset.policy_energy) has energy $E$. There is a stronger test. On the **whole** physical Hilbert space,
+$$
+ [K_{\phi,\psi},F]=0.
+$$
+To see it, collect the nine residuals into a linear map $T$. The dials and comparison commute with device energy. The initial state is an eigenvector. Hence [applying free energy before the tests](../../explainer/index.html#proof/ClockNetwork.Offset.checks_intertwine) is the same as applying device energy $F'$ to each output, $TF=F'T$. Taking adjoints gives $[T^\dagger T,F]=0$. The two private terms commute separately. Lean [proves the relation](../../explainer/index.html#proof/ClockNetwork.Offset.commutes) and [instantiates the full experiment](../../explainer/index.html#proof/ClockNetwork.Offset.experiment) for the frustrated rings with $n\ge3$ and $q\nmid n$.
+
+The [independent calculation](../../explainer/index.html#check/time/check_clock_offset) verifies the physical two-level spacing on the six-site, four-color ring. It assembles complete preparation matrices on reduced bank spaces, with every setting pair, all eight words and all pointer values. A two-tick test adds a spare coordinate per bank to probe the action outside the chosen ladder. It has dimension 576. Three ticks on the ladder give dimension 1,944. The common kernels have dimensions four and nine. Both selected laws have a single ground ray and gap $0.133801737491$ to displayed precision. The separate label calculations run through twelve ticks.
+
+### What was supplied
+
+An internal setting can control a measurable displacement while all terms preserve free energy. The preparation Hamiltonian specifies the initial alignment, the two possible controls, the joint comparison and the blank pointer. Energy conservation alone cannot supply these choices. The gap above concerns $K$ alone. Adding the free energy to the preparation Hamiltonian can change its ground state. Neither a physical relaxation process nor a preferred future follows from this construction.
+
+**Files** [ClockOffsetTensor.lean](ClockOffsetTensor.lean) · [ClockOffsetInvariance.lean](ClockOffsetInvariance.lean) · [ClockOffsetSourceEnergy.lean](ClockOffsetSourceEnergy.lean) · [ClockOffsetRuleEnergy.lean](ClockOffsetRuleEnergy.lean) · [ClockOffsetPhysical.lean](ClockOffsetPhysical.lean) · [ClockOffsetResult.lean](ClockOffsetResult.lean) · [check_clock_offset.py](check_clock_offset.py)
+
+## 116. How visible is the intervention?
+
+Compare two different forced inputs $x$ and $z$. Let $b$ vary from zero to one. Prepare a [pure second source](../../explainer/index.html#proof/ClockNetwork.Offset.biased_unit) with label probabilities
+$$
+ p_y=(1-b)/d+b\,\mathbf{1}_{y=y_*}.
+$$
+Its amplitudes are the nonnegative square roots of those numbers. The setting $y_*$ is just the label favored by the preparation. At $b=0$ the source is uniform. At $b=1$ the label is fixed.
+
+Report one symbol for an unfinished comparison and the pointer label $m$ for a finished one. For input $x$ the probability of each finished label is
+$$
+ P_x(m)=\frac{1-b}{5d}+\frac b5\,\mathbf{1}_{m=x-y_*}.
+$$
+The two distributions differ only at the two favored outputs. Total variation, half the sum of absolute probability differences, is [exactly $b/5$](../../explainer/index.html#proof/ClockNetwork.Offset.hidden_distance). The unfinished probability $4/5$ is the same in both experiments. With access to the actual $y$, report $m+y$ on completion. Total variation becomes [exactly $1/5$](../../explainer/index.html#proof/ClockNetwork.Offset.public_distance) for **every** normalized second source.
+
+The [interactive comparison](../../explainer/index.html#time?lab=offset) uses $z=x+1$ modulo $d$. Its bars show probabilities over all trials. Dividing by $1/5$ gives the corresponding separation among the completed trials. The score is for these reports. It leaves open what a detector could do with coherent access to the flag and memory.
+
+**Files** [ClockOffsetBias.lean](ClockOffsetBias.lean) · [ClockOffsetDetectability.lean](ClockOffsetDetectability.lean)

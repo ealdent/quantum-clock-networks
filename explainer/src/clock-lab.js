@@ -1022,5 +1022,73 @@ function createClockLab(clocks) {
     threeBanks();
   });
   threeBanks();
+
+  // Report either the pointer m = x-y or the recovered input m+y.
+  function offsetExperiment() {
+    const d=+get("offsetD").value, bias=+get("offsetB").value/100;
+    const read=get("offsetRead").checked;
+    const X=get("offsetX"), Y=get("offsetY");
+    if (X.length!==d) {
+      choices(X,d,X.length ? +X.value : 4);
+      choices(Y,d,Y.length ? +Y.value : 1);
+    }
+    const x=+X.value, z=(x+1)%d, star=+Y.value;
+    const distribution=input=>{
+      const rows=Array(d).fill(0);
+      for (const y of ints(d)) {
+        const prior=(1-bias)/d+(y===star ? bias : 0);
+        const m=(input-y+d)%d;
+        rows[read ? (m+y)%d : m]+=prior/5;
+      }
+      return rows;
+    };
+    const p=distribution(x), q=distribution(z);
+    const gap=p.reduce((s,v,i)=>s+Math.abs(v-q[i]),0)/2;
+    const a=read ? x : (x-star+d)%d, b=(a+1)%d;
+    set("offsetTicks",d);
+    set("offsetBias",Math.round(100*bias)+"%");
+    set("offsetPrior",pct(bias+(1-bias)/d));
+    set("offsetTV",pct(gap));
+    set("offsetGiven",pct(5*gap));
+    set("offsetFirst","■ Force "+x);
+    set("offsetOther","▧ Force "+z);
+    set("offsetA","Force "+x);
+    set("offsetZ","Force "+z);
+    set("offsetAnswer",read ? "A is recovered on completion" :
+      bias===0 ? "The change is invisible" : bias===1 ? "The difference shifts by one" : "The distributions overlap");
+    set("offsetReason",read ? "Adding B’s actual setting to the written difference gives the forced value of A." :
+      bias===0 ? "Both settings give each written label the same "+pct(p[0])+" chance per trial." :
+      "The most likely written label moves from "+a+" to "+b+". Its chance in each experiment is "+pct(p[a])+".");
+    set("offsetStory","Compare forcing "+x+" with forcing "+z+". "+
+      (read ? "Even with B uniform, the completed reports are completely distinct." :
+       "If B’s setting is hidden, the separation among completed reports equals the bias.")+
+      " The other 80% of trials give the same unfinished signal.");
+    const nodes=[[35,55,"000","Start"],[123,22,"100","A"],[123,89,"010","B"],
+      [215,55,"110","Both"],[305,55,"111","Stored"]];
+    const width=288/d, bar=Math.min(28,width*.36);
+    const bars=ints(d).map(i=>{
+      const u=44+width*(i+.5), h=600*p[i], k=600*q[i];
+      return `<g><rect x="${u-bar-1}" y="${274-h}" width="${bar}" height="${h}" fill="var(--sea)"/>
+        <rect x="${u+1}" y="${274-k}" width="${bar}" height="${k}" fill="url(#offsetTexture)"/>
+        <text x="${u}" y="293">${i}</text></g>`;
+    }).join("");
+    get("offsetChart").innerHTML=`<title id="offsetTitle">Two dial orders, five allowed words. Force ${x} or ${z}. Separation ${pct(gap)}. See the report table for exact labels.</title>
+      <defs><pattern id="offsetTexture" width="5" height="5" patternUnits="userSpaceOnUse">
+        <rect width="5" height="5" fill="var(--rust)"/><path d="M-1 4L4 -1M1 6L6 1" stroke="#fff9" stroke-width=".9"/></pattern></defs>
+      <path d="M35 55 L123 22 L215 55 L123 89 Z M215 55H305" fill="none" stroke="var(--sea)" stroke-width="1.8"/>
+      ${nodes.map(([u,v,w,title])=>`<g><rect class="lab-node" x="${u-32}" y="${v-20}" width="64" height="40" rx="8"/>
+        <text x="${u}" y="${v-3}">${title}</text><text class="bits" x="${u}" y="${v+13}">${w}</text></g>`).join("")}
+      <text x="185" y="135">Probability per trial</text>
+      ${[0,10,20].map(t=>`<path class="lab-track" d="M44 ${274-6*t}h288"/><text x="21" y="${279-6*t}">${t}%</text>`).join("")}
+      ${bars}<text x="188" y="317">${read ? "Recovered A" : "Written difference"}</text>`;
+    get("offsetTable").innerHTML=`<tr><th scope="row">Unfinished</th><td>80%</td><td>80%</td></tr>`+
+      p.map((v,i)=>`<tr><th scope="row">${i}</th><td>${pct(v)}</td><td>${pct(q[i])}</td></tr>`).join("");
+  }
+  each("#offsetD, #offsetB, #offsetX, #offsetY, #offsetRead",el=>el.oninput=offsetExperiment);
+  each("[data-bias]",el=>el.onclick=()=>{
+    get("offsetB").value=el.dataset.bias;
+    offsetExperiment();
+  });
+  offsetExperiment();
   return show;
 }
