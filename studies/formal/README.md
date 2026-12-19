@@ -72,6 +72,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | How many rings give six perfectly readable ticks? | [Exact evolution](../../explainer/index.html#emergence/87), [offset](../../explainer/index.html#emergence/88), [minimum size](ClockRegisterSix.lean), [copy tests](../../explainer/index.html#emergence/90) |
 | Can the law select that clock? | [Full-space threshold](ClockSelectorPhysical.lean), [sharp gap](ClockSelectorGap.lean), [mixed-state bound](ClockSelectorFidelity.lean), [scaling](ClockSelectorCalibration.lean) |
 | Can a separate memory predict the shared tick? | [Independent memory](ClockWitnessNoCopy.lean), [width](ClockWitnessVariance.lean), [optimal prediction](ClockWitnessTradeoff.lean), [minimum coupling](ClockWitnessCoupling.lean), [mixtures](ClockWitnessMixed.lean) |
+| How often can three uncoupled clocks agree? | [Every detector outcome](ClockWitnessThree.lean), [general bound](ClockWitnessThreeMixed.lean), [exact optimum](ClockWitnessExact.lean), [six ticks](ClockWitnessPriceResult.lean), [overlap guarantee](ClockWitnessSharpness.lean) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.
 

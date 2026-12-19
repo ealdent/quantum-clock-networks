@@ -935,5 +935,92 @@ function createClockLab(clocks) {
   }
   each("#copyD, #copyBudget",el=>el.oninput=copyMemory);
   copyMemory();
+
+  // Use t = 1/(1+a). At t=0 the pair agrees perfectly.
+  function threePoint(d,t) {
+    const amplitudes=ints(d).map(q=>{
+      const count=Math.max(q,d-q);
+      return q===0 ? 1 : (t*count)/(d-count+t*count);
+    });
+    let mass=0, pair=0, sum=0;
+    amplitudes.forEach((v,q)=>{
+      mass+=d*v*v/Math.max(q,d-q);
+      pair+=v*v;
+      sum+=v;
+    });
+    return {pair:pair/mass, best:sum*sum/(d*mass), overlap:1/mass,
+      amplitudes:amplitudes.map(v=>v/Math.sqrt(mass))};
+  }
+  function threeBanks() {
+    const d=+get("tripleD").value, floor=+get("tripleFloor").value/1000;
+    const start=threePoint(d,1);
+    let lo=0, hi=1;
+    for (let i=0;i<54;i++) {
+      const mid=(lo+hi)/2;
+      if (threePoint(d,mid).pair>floor) lo=mid;
+      else hi=mid;
+    }
+    const flat=floor<=start.pair;
+    const point=flat ? start : threePoint(d,floor===1 ? 0 : (lo+hi)/2);
+    const bound=Math.max(0,1-d*(1-floor));
+    set("tripleTicks",d);
+    set("tripleReq",(100*floor).toFixed(1)+"%");
+    set("tripleAgree",pct(point.pair));
+    set("tripleBest",pct(point.best));
+    set("tripleOverlap",pct(point.overlap));
+    set("tripleBound",pct(bound<1e-12 ? 0 : bound));
+    set("tripleAnswer",flat ? "The maximum stays flat" : floor===1 ? "The third clock is guessing" : "Tighter pairs leave less to share");
+    set("tripleReason",flat ? "This state already reaches "+pct(start.pair)+" pair agreement. Lowering the requirement further gives the same result." :
+      floor===1 ? "Even an arbitrary finite memory cannot beat "+pct(1/d)+" here." :
+      "All three match in "+pct(point.best)+" of trials. The other trials include pairs that agree while the third clock differs.");
+    set("tripleStory",d===6 && floor===.99 ?
+      "Lean bounds this optimum between 30.946712% and 30.946713%. The curve uses numerical inversion." :
+      "Without a pair requirement the maximum is "+pct(start.best)+". Replacing the third clock with an arbitrary finite memory cannot raise that score.");
+    const x=t=>46+270*(t-.75)/.25, y=t=>249-219*t;
+    const curve=ints(241).map(i=>{
+      const s=threePoint(d,i/240);
+      return (i?"L":"M")+x(s.pair).toFixed(3)+" "+y(s.best).toFixed(3);
+    }).join("")+"L46 "+y(start.best);
+    get("tripleChart").innerHTML=`<title id="tripleTitle">With ${pct(floor)} required, the best three-way score is ${pct(point.best)}. The plateau ends at ${pct(start.pair)}.</title>
+      <text x="181" y="15">All three agree</text>
+      ${[0,.25,.5,.75,1].map(t=>`<path d="M46 ${y(t)}H316" stroke="#c6d4cc"/>
+        <text x="21" y="${y(t)+5}">${100*t}%</text>`).join("")}
+      ${[75,80,85,90,95,100].map(t=>`<text x="${x(t/100)}" y="270">${t}%</text>`).join("")}
+      <text x="181" y="300">Required pair agreement</text>
+      <path d="${curve}V249H316Z" fill="#007269" opacity=".09"/>
+      <path d="M${x(start.pair)} 30V249" stroke="#a64c24" stroke-width="2" stroke-dasharray="5 4"/>
+      <path d="M${x(floor)} 249V${y(point.best)}H46" stroke="#294844" fill="none" stroke-width="1.4"/>
+      <path d="${curve}" fill="none" stroke="#006860" stroke-width="4"/>
+      <circle cx="${x(floor)}" cy="${y(point.best)}" r="6.8" stroke="white" stroke-width="2" fill="#006860"/>`;
+    const m=d-1, total=m+Math.floor(m/2), side=24*(d+1);
+    const weights=point.amplitudes.map((v,q)=>d*(v/Math.max(q,d-q))**2);
+    const max=Math.max(...weights);
+    let occupied=0, cells="";
+    for(const a of ints(d)) {
+      cells+=`<text x="10" y="${40+24*a}">${a}</text><text x="${36+24*a}" y="16">${a}</text>`;
+      for(const b of ints(d)) {
+        const k=total-a-b, q=(m-a-b+d)%d, w=k>=0&&k<d ? weights[q] : 0;
+        if(w>0) occupied++;
+        const opacity=w>0 ? .08+.92*Math.sqrt(w/max) : 0;
+        cells+=`<g transform="translate(${24*(1+b)},${24*(1+a)})">
+          <title>${a}, ${b}${w>0 ? ", "+k+" · weight "+pct(w) : " · no weight"}</title>
+          <rect width="22" height="22" rx="3" fill="#dfe8e2"/>
+          <rect width="22" height="22" rx="3" fill="#00635d" opacity="${opacity}"/>
+          ${w>0 ? `<text x="11" y="16" style="fill:${opacity>.6?"white":"#092e2b"}">${k}</text>` : ""}
+        </g>`;
+      }
+    }
+    get("tripleMap").setAttribute("viewBox","0 0 "+side+" "+side);
+    get("tripleMap").style.maxWidth=Math.min(320,side*1.65)+"px";
+    const note=occupied+" ways to put "+total+" excitations in "+3*m+" rings";
+    get("tripleMap").innerHTML=`<title id="tripleMapTitle">${note}</title>${cells}`;
+    set("tripleCells",note+". Every occupied cell has the same energy.");
+  }
+  each("#tripleD, #tripleFloor",el=>el.oninput=threeBanks);
+  each("[data-pair]",el=>el.onclick=()=>{
+    get("tripleFloor").value=el.dataset.pair;
+    threeBanks();
+  });
+  threeBanks();
   return show;
 }

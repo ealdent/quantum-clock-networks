@@ -12,6 +12,7 @@
       <button data-lab="register" aria-pressed="false">Perfect ticks</button>
       <button data-lab="selection" aria-pressed="false">Preparation</button>
       <button data-lab="memory-copy" aria-pressed="false">Third observer</button>
+      <button data-lab="triple" aria-pressed="false">Three clocks</button>
     </div>
     <div data-pane="records">
       <h3>Can you recover the arrows?</h3>
@@ -498,6 +499,57 @@
         <a href="#emergence/100">Optimal measurement</a>
         <a href="#emergence/101">Sharp threshold</a>
         <a href="#check/time/check_clock_witness">Test →</a>
+      </div>
+    </div>
+    <div data-pane="triple" hidden>
+      <h3>How often can three clocks agree?</h3>
+      <p>Remove every interaction. Ask three stationary banks to report the same tick. How much does the third clock lose when you demand that the first two agree more reliably?</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="tripleChart" viewBox="0 0 340 310" role="img" aria-labelledby="tripleTitle"></svg>
+          <figcaption><span class="clock-solid">━ Best three-way score</span><span class="clock-warm">┄ Plateau ends</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="tripleD">Ticks <output id="tripleTicks" for="tripleD"></output></label>
+          <input id="tripleD" type="range" min="2" max="12" value="6">
+          <label for="tripleFloor">Required pair agreement <output id="tripleReq" for="tripleFloor"></output></label>
+          <input id="tripleFloor" type="range" min="750" max="1000" value="990">
+          <div class="lab-row">
+            <button data-pair="750">75%</button>
+            <button data-pair="990">99%</button>
+            <button data-pair="1000">Perfect pair</button>
+          </div>
+          <div class="lab-stat" aria-live="polite" aria-atomic="true">
+            <strong id="tripleAnswer"></strong><span id="tripleReason"></span>
+          </div>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>First two agree</dt><dd id="tripleAgree"></dd></div>
+        <div><dt>All three agree</dt><dd id="tripleBest"></dd></div>
+        <div><dt>Overlap test</dt><dd id="tripleOverlap"></dd></div>
+        <div><dt>Guaranteed</dt><dd id="tripleBound"></dd></div>
+      </dl>
+      <p id="tripleStory"></p>
+      <small>The first two scores count all trials. The overlap test asks on a fresh copy how often the first pair passes a test for the original synchronized state. The guarantee uses just the required agreement. Drag to 100% to see what happens to the third observer.</small>
+      <details id="tripleGrid">
+        <summary>See the excitation counts in the state</summary>
+        <p id="tripleCells"></p>
+        <div class="lab-body">
+          <figure>
+            <svg id="tripleMap" role="img" aria-labelledby="tripleMapTitle"></svg>
+            <figcaption>Darker cells carry more weight</figcaption>
+          </figure>
+          <p>The row and column give the first and second excitation counts. The number inside is the third count. The state combines the allowed entries coherently. A classical lottery over those entries would give three independent, uniform readings.</p>
+        </div>
+      </details>
+      <div class="lab-footer">
+        <a href="#emergence/102">What counts?</a>
+        <a href="#emergence/104">Overlap</a>
+        <a href="#emergence/105">Limit</a>
+        <a href="#emergence/106">Construction</a>
+        <a href="#emergence/107">Optimum</a>
+        <a href="#check/time/check_clock_triple">Test →</a>
       </div>
     </div>
   </section>

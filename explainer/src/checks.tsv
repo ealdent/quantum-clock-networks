@@ -75,3 +75,4 @@ internal	fields	22,23,24,25	Infer local excitation axes and check field response
 internal	autonomous	26,27	For two controlled graph sites, test all four sign pairs and five transverse strengths against the predicted effective fields.
 time	check_clock_selector	3,4,12,13,14	Build the interaction before restricting to legal strings. Check both errors, all eigenvalues in products of two or three selected levels, the energy certificate and the six-tick value.
 time	check_clock_witness	3,4,12,13,14	Check arbitrary memory vectors, energy variance and an explicit optimal memory and interaction for 2–12 ticks, including full correction spectra in small cases.
+time	check_clock_triple	3,4,12,13,14	Check three-bank measurement tables, every charge sector, degeneracies, unused detector levels and mixed stationary states.

@@ -825,6 +825,59 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.Witness.attainable")
     goto("time?lab=memory-copy")
     print("PASS: exact record threshold and best observer prediction for 2–12 ticks", flush=True)
+
+    goto("time?lab=triple")
+    expect(find("#tripleReq")).to_have_text("99.0%")
+    expect(find("#tripleBest")).to_have_text("30.95%")
+    expect(find("#tripleBound")).to_have_text("94.00%")
+    expect(find("#tripleStory")).to_contain_text("30.946712%")
+    center("#tripleChart")
+    capture("clock-triple")
+    find('[data-pair="750"]').click()
+    find("#tripleGrid summary").click()
+    expect(find("#tripleCells")).to_contain_text("27 ways to put 7 excitations in 15 rings")
+    expect(find("#tripleAgree")).to_have_text("78.40%")
+    center("#tripleMap")
+    capture("clock-triple-map")
+    for d in range(2, 13):
+        find("#tripleD").fill(str(d))
+        sizes = [sum(0 <= (d-1)//2+i-k < d for i in range(d)) for k in range(d)]
+        floor0 = sum(c*c for c in sizes)/(d*sum(sizes))
+        previous = 1
+        for need in (750, 780, 800, 900, 980, 990, 999, 1000):
+            find("#tripleFloor").fill(str(need))
+            # Minimize the affine upper bound directly, independently of
+            # inversion of the constructed agreement in the browser.
+            def bound(a):
+                mean = sum(k/(d+(d-k)*a) for k in sizes)/d
+                return mean*(1+a*(1-need/1000))
+
+            left, right = 0, 1e5
+            for _ in range(100):
+                x = (2*left+right)/3
+                y = (left+2*right)/3
+                if bound(x) < bound(y):
+                    right = y
+                else:
+                    left = x
+            best = 1/d if need == 1000 else min(bound(0), bound((left+right)/2))
+            actual = float(find("#tripleBest").text_content().strip("%"))/100
+            pair = float(find("#tripleAgree").text_content().strip("%"))/100
+            assert abs(actual-best) < .00005001 and previous >= actual
+            assert abs(pair-max(floor0, need/1000)) < .00005001
+            assert find("#tripleMap g text").count() == (d if need == 1000 else sum(sizes))
+            previous = actual
+    find("#tripleD").fill("6")
+    find('[data-pair="1000"]').click()
+    expect(find("#tripleBest")).to_have_text("16.67%")
+    expect(find("#tripleOverlap")).to_have_text("100.00%")
+    find('[data-pair="990"]').click()
+    find("#tripleGrid summary").click()
+    goto("emergence/107")
+    find('.derivation a[href="#proof/ClockNetwork.Witness.six_certificates"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Witness.six_certificates")
+    goto("time?lab=triple")
+    print("PASS: three clocks, independent bounds and excitation grids for 2–12 ticks", flush=True)
     find('#clockIndex a[href="#emergence/27"]').click()
     find('.derivation a[href="#proof/ClockNetwork.Records.universal_iff"]').click()
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.Records.universal_iff")
@@ -1014,7 +1067,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#phaseArc .tip")).to_have_count(2)
     center(".prediction")
     capture("mobile-record")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple"):
         goto(f"time?lab={name}")
         expect(find(f'[data-pane="{name}"]')).to_be_visible()
         if name == "register":
@@ -1023,6 +1076,8 @@ def run(browser, url, screenshots, all_routes):
             center("#selectionChart")
         if name == "memory-copy":
             center("#copyChart")
+        if name == "triple":
+            center("#tripleChart")
         fit()
         capture("mobile-clock-" + name)
     for mode in ("neighbors", "trial"):
@@ -1037,7 +1092,7 @@ def run(browser, url, screenshots, all_routes):
         capture("mobile-switch-" + lab)
         fit()
     goto("time")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple"):
         find(f'[data-lab="{name}"]').click()
         if name == "register":
             find('[data-pane="register"] summary').click()

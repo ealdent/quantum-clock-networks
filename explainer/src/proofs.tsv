@@ -670,3 +670,33 @@ time	ClockWitnessCancel	3,4,12,13,14	Cancel a centered error with a Hermitian te
 time	ClockWitnessPerturb	3,4,12,13,14	Prove the exact necessary and sufficient operator size for a fixed target at its mean.	The result concerns eigenstates, without a ground-state guarantee.
 time	ClockWitnessCoupling	3,4,12,13,14	Give matching upper and lower bounds including a perfectly readable interacting example.	The correction may couple every part of the system.
 time	ClockWitnessAction	3,4,12,13,14	Multiply the minimum strength by the physical interval, bound it below and take the large-tick limit.	The spacing is positive. This is not a speed limit for writing a record.
+time	ClockWitnessRefinement	3,4,12,13,14	Decompose the full POVM into sharp and randomly reported branches.	The orthogonal complement uses the specified uniform rule.
+time	ClockWitnessAllTrials	3,4,12,13,14	Retain every branch of the two complete detectors and compute its memory vector.	The two reports use separate local detectors.
+time	ClockWitnessBranches	3,4,12,13,14	Bound three-way agreement whenever either clock reports a random label.	The memory cannot consult the other outcomes.
+time	ClockWitnessThree	3,4,12,13,14	Compute the full three-way score and its two sharp-grid bounds.	Agreement is unconditional across all trials.
+time	ClockWitnessReadback	3,4,12,13,14	Express the equal-time memory amplitudes as Fourier sums across wrapped count diagonals.	No agreement assumption is needed.
+time	ClockWitnessExtract	3,4,12,13,14	Show that projecting an additive energy eigenstate leaves a memory vector with the complementary energy.	Hermitian operators on the two factors suffice.
+time	ClockWitnessMultiplicity	3,4,12,13,14	Count both ordinary energy differences inside a fixed residue.	The nonzero spacing must be the same for both ladders.
+time	ClockWitnessCoherent	3,4,12,13,14	Bound the weight of a coherent sum with orthogonal difference groups.	The larger group may saturate the estimate by itself.
+time	ClockWitnessSameSpan	3,4,12,13,14	Identify the physical population of the count and time subspaces.	The family need not span the entire physical space.
+time	ClockWitnessWeightsGrid	3,4,12,13,14	Relate the masses on the energy grid, its wrapped diagonals and the matching time labels.	The complete pair detector adds uniform reports on the remainder.
+time	ClockWitnessConstraint	3,4,12,13,14	Derive the weighted mass budget from additive stationarity and orthogonality.	The memory spectrum and its degeneracies are unrestricted.
+time	ClockWitnessOverlap	3,4,12,13,14	Identify the zero component as the probability of passing the synchronized clock test.	The memory is traced out.
+time	ClockWitnessRobust	3,4,12,13,14	A mismatch probability of ε costs at most dε in overlap for an additive eigenstate.	The estimate uses the complete clock detectors and d at least two.
+time	ClockWitnessSharpness	3,4,12,13,14	Saturate the mismatch bound with three physical banks at every error up to 1/d.	The two populated residues test fidelity, a different optimization from the three-way score.
+time	ClockWitnessTangent	3,4,12,13,14	Define the prices for each residue and cover all randomly reported trials.	Only nonnegative parameters are used.
+time	ClockWitnessLimit	3,4,12,13,14	Bound all three agreeing outcomes by a straight line in pair agreement.	The score is unconditional and the energy is additive.
+time	ClockWitnessCeiling	3,4,12,13,14	Sum the capacities and evaluate the even and odd formulas.	The horizontal line is the bound without a pair requirement.
+time	ClockWitnessThreeMixed	3,4,12,13,14	Sum the overlap and three-way inequalities over arbitrary eigenstate mixtures.	Each component may include all degeneracies at its own energy.
+time	ClockWitnessDominant	3,4,12,13,14	Choose the larger energy group by translating the third count through the center of its ladder.	Either group would work at a tie.
+time	ClockWitnessDistribution	3,4,12,13,14	Compute the norm and coherent sum on each retained diagonal.	The coefficients are constant within the chosen group.
+time	ClockWitnessArray	3,4,12,13,14	Evaluate the total weight and pair agreement of the constructed state.	All its probability lies on the original clock grid.
+time	ClockWitnessArrayEnergy	3,4,12,13,14	Prove that every populated term has exactly the same total energy.	The third bank has the ordinary rising energy ladder.
+time	ClockWitnessArrayRead	3,4,12,13,14	Compute the common reading probability for the third bank's time detector.	Translating the ladder changes only a phase.
+time	ClockWitnessSixScore	3,4,12,13,14	Evaluate 127/162 pair agreement, 3/4 three-way agreement and the seven-excitation energy.	Each of the three banks here uses five physical rings.
+time	ClockWitnessCoefficients	3,4,12,13,14	Normalize the reciprocal prices and show equality on the predicted supporting line.	The normalization counts every input rather than only the correct predictions.
+time	ClockWitnessAttain	3,4,12,13,14	Attain the bounds with three identical banks and the ordinary third clock meter.	A specially prepared pure eigenstate suffices.
+time	ClockWitnessContinuity	3,4,12,13,14	Show every intermediate requirement occurs and the supporting factors tend to chance.	An intermediate value argument gives existence without assuming unique parameters.
+time	ClockWitnessExact	3,4,12,13,14	Optimize over arbitrary finite stationary memories and show that physical banks attain the result.	The first two detectors and their Hamiltonians are fixed.
+time	ClockWitnessPrecision	3,4,12,13,14	Evaluate a rational feasible point and an upper line at 99 percent agreement.	These inequalities use no floating-point calculation.
+time	ClockWitnessPriceResult	3,4,12,13,14	Prove the sharp six-tick thresholds and an interval of width 10⁻⁸ at 99 percent.	Tests concern unconditional scores on the additive model.

@@ -2,7 +2,7 @@
 
 A new mathematical extension to [Relational Time](../relational-time/Relational_Time.pdf). The [offline reader](../../explainer/index.html#time) includes experiments, the detailed derivation and links from each result to its Lean hypotheses. The proposals here warrant independent review. “New” refers to additions to this collection. There is no claim of priority or empirical evidence.
 
-In brief, a supplied local rule can select coherent histories with a readable partial order. Some such laws fail over long distances. A frustrated ring sustains a positive density of decodable records, given a ground-state assumption and a memory convention. Even when the ground state is degenerate, all its alternatives agree on the accessible records. A different extension adds two quantum hands with a relative phase. A [Bell experiment](../../explainer/index.html#time?lab=bell) distinguishes coherent opposite orders from a classical lottery with identical snapshot probabilities. [Two internal observers](../../explainer/index.html#time?lab=memory) can store settings and answers with the same conditional predictions as a particular local intervention. Forcing the settings has a calculable energy cost. The [two-ring construction](../../explainer/index.html#emergence/65) gives exact samples of quantum evolution with no coupling between the rings. The [same stationary preparation](../../explainer/index.html#time?lab=twins) can fail or pass depending on the detector. With [more rings](../../explainer/index.html#time?lab=register) each clock can tell the other’s time exactly. A separate joint measurement reads the relative offset while respecting total energy. A [static interaction](../../explainer/index.html#emergence/91) selects the synchronized state uniquely above a sharp coupling threshold. A [third observer](../../explainer/index.html#time?lab=memory-copy) needs a quantifiable interaction to predict the shared tick from a separate stationary memory. None of these results establishes a preferred flow of time.
+In brief, a supplied local rule can select coherent histories with a readable partial order. Some such laws fail over long distances. A frustrated ring sustains a positive density of decodable records, given a ground-state assumption and a memory convention. Even when the ground state is degenerate, all its alternatives agree on the accessible records. A different extension adds two quantum hands with a relative phase. A [Bell experiment](../../explainer/index.html#time?lab=bell) distinguishes coherent opposite orders from a classical lottery with identical snapshot probabilities. [Two internal observers](../../explainer/index.html#time?lab=memory) can store settings and answers with the same conditional predictions as a particular local intervention. Forcing the settings has a calculable energy cost. The [two-ring construction](../../explainer/index.html#emergence/65) gives exact samples of quantum evolution with no coupling between the rings. The [same stationary preparation](../../explainer/index.html#time?lab=twins) can fail or pass depending on the detector. With [more rings](../../explainer/index.html#time?lab=register) each clock can tell the other’s time exactly. A separate joint measurement reads the relative offset while respecting total energy. A [static interaction](../../explainer/index.html#emergence/91) selects the synchronized state uniquely above a sharp coupling threshold. A [third observer](../../explainer/index.html#time?lab=memory-copy) needs a quantifiable interaction to predict the shared tick from a separate stationary memory. Allowing some mismatches leads to a [sharp limit on three-way agreement](../../explainer/index.html#time?lab=triple) without interaction. None of these results establishes a preferred flow of time.
 
 ## 1. What would count as the emergence of time?
 
@@ -10,7 +10,7 @@ Suppose a single state describes the whole network and never changes under its H
 
 The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two writes, a flip and an order. Here a local rule decides **which configurations are coupled**, without a list of events or a designated first site. A history means a pattern of mutually consistent records. The amplitudes refer to configurations, not to a random movie of configurations.
 
-### Ten tests
+### Eleven tests
 
 1. **Selection.** Include inconsistent records and cycles in the basis. Does the lowest energy force a consistent order? [Yes for one local flip rule](../../explainer/index.html#emergence/4). Yet the [range of its responses](../../explainer/index.html#emergence/6) is severely limited.
 2. **Accessible order.** Can distant inputs matter and can we deduce direction after hiding the clocks? On a frustrated ring the answer depends on which records are accessible. [Keeping settings](../../explainer/index.html#proof/ClockNetwork.Records.certified_limit) gives a limiting mean of two certified arrows per three sites. [Hiding them](../../explainer/index.html#proof/ClockNetwork.Records.output_law) can erase every clue to the origin.
@@ -22,6 +22,7 @@ The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two
 8. **Synchronization.** Can a uniform reading predict the other clock perfectly? On two rings the evolution test [limits the best possible guess](../../explainer/index.html#emergence/84). With identical two-level rings, [five on each side](../../explainer/index.html#emergence/89) are necessary and sufficient for six perfectly readable samples. A [separable copy](../../explainer/index.html#emergence/90) can reproduce the timing table but fails a joint coherence test.
 9. **Static selection.** Can a Hamiltonian favor the shared clock over the unexcited rings? [Above one spacing](../../explainer/index.html#emergence/93) three local rules suffice. The [gap](../../explainer/index.html#emergence/94) bounds the failure probability in the joint test.
 10. **A witness.** Can a memory tell what time it is without looking at either clock? With perfect agreement and additive dynamics [even an ideal memory gets only chance](../../explainer/index.html#emergence/96). The [optimal prediction curve](../../explainer/index.html#emergence/100) tells exactly what changes with a budget for interaction.
+11. **Sharing time.** Can three uncoupled clocks all agree? With these detectors the [optimal three-way score](../../explainer/index.html#emergence/105) is 75% for any even number of ticks. Requiring a more reliable first pair [changes the optimum](../../explainer/index.html#emergence/107).
 
 ### What is given at the start?
 
@@ -3163,3 +3164,207 @@ It is at least $\pi/\sqrt2$ and tends to $2\pi/\sqrt6$. Six ticks with $n=6,q=4$
 The [matrix experiment](../../explainer/index.html#check/time/check_clock_witness) tests all sizes from 2 to 12 ticks. It includes nonorthogonal tags, a zero prior, arbitrary memory energies, general measurement effects, extra clock states and the action of the optimal correction. Through six ticks it also diagonalizes the explicit interaction for two choices of parameter. [Try the observer](../../explainer/index.html#time?lab=memory-copy).
 
 **Files** [ClockWitnessCenter.lean](ClockWitnessCenter.lean) · [ClockWitnessCancel.lean](ClockWitnessCancel.lean) · [ClockWitnessPerturb.lean](ClockWitnessPerturb.lean) · [ClockWitnessCoupling.lean](ClockWitnessCoupling.lean) · [ClockWitnessAction.lean](ClockWitnessAction.lean) · [check_clock_witness.py](check_clock_witness.py)
+
+## 102. What happens if the clocks disagree sometimes?
+
+The [third observer](../../explainer/index.html#time?lab=memory-copy) could predict a perfectly shared tick only by paying for an interaction. Restore the free additive energy and change the question. What is the best probability that all three reports agree, if we tolerate some disagreements?
+
+Let $A,B$ be the clocks of [section 85](../../explainer/index.html#emergence/85) with $d\ge2$ possible readings. They use the complete time measurements from [section 97](../../explainer/index.html#emergence/97). The third system $C$ can have any finite dimension, any Hamiltonian and any measurement with $d$ outcomes. The joint state is stationary under the sum of the three energies. We count **every trial**, including a random report from a detector outside its intended modes.
+
+* $S$ is the probability that $A$ and $B$ agree.
+* $T$ is the probability that $A,B,C$ all report the same tick. The memory has no access to either clock's report.
+
+### Three clocks with six ticks
+
+| Minimum required $S$ | Best possible $T$ | How the value is established |
+| --- | --- | --- |
+| None | $3/4$ | An upper bound and [three identical banks](../../explainer/index.html#proof/ClockNetwork.Witness.six_realizes) meeting it |
+| $99/100$ | Between 0.30946712 and 0.30946713 | [Rational bounds](../../explainer/index.html#proof/ClockNetwork.Witness.six_certificates) differing by $10^{-8}$ |
+| $1$ | $1/6$ | [Perfect agreement](../../explainer/index.html#proof/ClockNetwork.Witness.exact_end) prevents any advantage for the third observer |
+
+In the first row the optimal example has $S=127/162$. A stricter requirement on the first two clocks can reduce the number of trials on which all three agree. [Move the requirement](../../explainer/index.html#time?lab=triple) to see the transition. A frequency among just the agreeing pairs would be $T/S$ for $S>0$. That is a different statistic.
+
+### Full detector accounting
+
+For each clock, project onto the sharp time vectors and retain a separate branch for every coordinate of the orthogonal remainder. Return the sharp label if present, otherwise choose a uniform label independently. The sum over these alternatives [recovers the detector effects](../../explainer/index.html#proof/ClockNetwork.Witness.reports_effect) even on off-diagonal operators. The [total weight](../../explainer/index.html#proof/ClockNetwork.Witness.branch_total) is one.
+
+Write $N$ for the weight in the two clock subspaces together and $M$ for the weight on equal sharp labels. The full pair score is $S=M+(1-N)/d$. Let $w_t$ be the remaining memory vector in the branch with both sharp labels equal to $t$, and $Q_t$ the memory effect. Then
+
+$$
+ T_{\mathrm{sharp}}=\sum_t\langle w_t,Q_t w_t\rangle,
+$$
+
+$$
+ T_{\mathrm{sharp}}\le T\le T_{\mathrm{sharp}}+\frac{1-N}{d}.
+$$
+
+The [second bound](../../explainer/index.html#proof/ClockNetwork.Witness.three_le) holds because a single uniform report matches the memory with probability $1/d$ at most. On the sharp grid ($N=1$) the two bounds coincide.
+
+**Files** [ClockWitnessRefinement.lean](ClockWitnessRefinement.lean) · [ClockWitnessAllTrials.lean](ClockWitnessAllTrials.lean) · [ClockWitnessBranches.lean](ClockWitnessBranches.lean) · [ClockWitnessThree.lean](ClockWitnessThree.lean)
+
+## 103. Why a wrapped diagonal cannot stay coherent
+
+Resolve a stationary preparation into pure vectors of definite total energy. Their squared norms carry the mixing probabilities, so a linear inequality for these vectors can be summed. Different energies may occur and the eigenspaces may be degenerate.
+
+For one such vector $u$ let $z_{ij}$ be the memory vector obtained by projecting the two banks onto count states $a_i,b_j$. For $q=i-j$ modulo $d$, define
+
+$$
+ N_q=\sum_i\|z_{i,i-q}\|^2,\qquad M_q=\|v_q\|^2,
+$$
+
+$$
+ v_q=\frac1{\sqrt d}\sum_i z_{i,i-q}.
+$$
+
+Here $i-q$ in a subscript is reduced to the range from $0$ through $d-1$. Each $v_q$ is exactly [one Fourier component](../../explainer/index.html#proof/ClockNetwork.Witness.readback) of the equal-time memory vectors $w_t$. Thus $\sum_q M_q=M$ and $\sum_q N_q=N$. The calculation applies to general states even when $M<N$.
+
+### One residue, two energies
+
+For a given $q$ the ordinary energy difference divided by $\delta$ can be $-q$ in $d-q$ positions or $d-q$ in $q$ positions. A projected memory vector must have exactly the [complementary energy](../../explainer/index.html#proof/ClockNetwork.Witness.complement). The two possible memory energies differ by $d\delta$. Since $\delta\ne0$, vectors in different groups are orthogonal.
+
+Within each group, Cauchy–Schwarz bounds the norm squared of the sum by the size of the group times the sum of norms squared. Add the two bounds and use the larger size. With
+
+$$
+ c_q=\max(q,d-q),\qquad \alpha_q=c_q/d
+$$
+
+this gives the [central constraint](../../explainer/index.html#proof/ClockNetwork.Witness.constrained)
+
+$$
+ M_q\le\alpha_q N_q,\qquad
+ \sum_q M_q/\alpha_q\le N .
+$$
+
+For six ticks and $q=2$, four terms can interfere at one energy and two at the other. Hence $M_2\le 2N_2/3$. For $q=0$ all six can add. This argument is why exact energy conservation matters even though the tick labels themselves are periodic.
+
+**Files** [ClockWitnessReadback.lean](ClockWitnessReadback.lean) · [ClockWitnessExtract.lean](ClockWitnessExtract.lean) · [ClockWitnessMultiplicity.lean](ClockWitnessMultiplicity.lean) · [ClockWitnessCoherent.lean](ClockWitnessCoherent.lean) · [ClockWitnessSameSpan.lean](ClockWitnessSameSpan.lean) · [ClockWitnessWeightsGrid.lean](ClockWitnessWeightsGrid.lean) · [ClockWitnessConstraint.lean](ClockWitnessConstraint.lean)
+
+## 104. How much synchronization does agreement certify?
+
+Imagine measuring the clocks on many copies and finding $S=1-\varepsilon$. How often would a fresh copy pass the [joint check](../../explainer/index.html#emergence/90) for the original synchronized state $\Omega$?
+
+The answer for these additive stationary states is [at least](../../explainer/index.html#proof/ClockNetwork.Witness.mixed_robust)
+
+$$
+ F=\operatorname{Tr}(\rho_{AB}|\Omega\rangle\langle\Omega|)
+ \ \ge\ 1-d\varepsilon.
+$$
+
+The zero Fourier component is [exactly the projection onto $\Omega$](../../explainer/index.html#proof/ClockNetwork.Witness.overlap), with the memory ignored. Thus $F=M_0$. All the other residues have capacity at most $(d-1)/d$. On each of those residues $dM_q\le(d-1)N_q$. At zero, $dM_0\le(d-1)N_0+M_0$. The weight outside the grid contributes $1/d$ per unit to agreement, also at most $(d-1)/d$. Summing proves the result.
+
+For six ticks and 99% agreement, this gives at least 94% acceptance. The separable ceiling from [section 90](../../explainer/index.html#emergence/90) is $1/6$. This inference needs stationarity. A classical lottery of matching time states can reach $S=1$ if the additive stationarity condition is dropped.
+
+### Why the factor d is sharp
+
+For $0\le\varepsilon\le1/d$, use the [three-bank construction](../../explainer/index.html#emergence/106) on two residues only. Set $M_0=1-d\varepsilon$ and $M_1=(d-1)\varepsilon$. Their required populations add to one since $\alpha_1=(d-1)/d$. The two banks agree with probability $1-\varepsilon$ and [the bound is attained](../../explainer/index.html#proof/ClockNetwork.Witness.exact_overlap). A fixed absolute error in the measured agreement becomes less informative as the number of ticks increases.
+
+**Files** [ClockWitnessOverlap.lean](ClockWitnessOverlap.lean) · [ClockWitnessRobust.lean](ClockWitnessRobust.lean) · [ClockWitnessSharpness.lean](ClockWitnessSharpness.lean)
+
+## 105. The exact ceiling for a shared tick
+
+For an adjustable $a\ge0$ choose the positive weights
+
+$$
+ b_q=\alpha_q^{-1}+a(\alpha_q^{-1}-1),
+$$
+
+$$
+ L(a)=\frac1d\sum_q b_q^{-1}.
+$$
+
+Apply the [weighted prediction inequality](../../explainer/index.html#emergence/100) to the sharp part of the score. Since $\sum_q M_q/\alpha_q\le N$, it gives
+
+$$
+ T\le L(a)\big((1+a)N-aM\big)+(1-N)/d .
+$$
+
+The zero residue alone gives $L(a)\ge 1/d$. Substitute $S=M+(1-N)/d$. As $a\ge0$, the remaining leakage term is covered by the right side of the [following bound](../../explainer/index.html#proof/ClockNetwork.Witness.mixed_three), valid for mixtures too.
+
+$$
+ \boxed{T\le L(a)\big(1+a(1-S)\big)}
+$$
+
+Each choice of $a$ gives a straight line above every achievable pair $(S,T)$. If only $S\ge b$ is known, substitute $b$ in the bound.
+
+### No requirement on the first pair
+
+Set $a=0$. The resulting horizontal ceiling is $\sum_q c_q/d^2$. To sum the larger counts, start with $\sum_{q=0}^{d-1}q$ and add $d-2q$ whenever $q<(d+1)/2$ with integer division. This yields [two exact values](../../explainer/index.html#proof/ClockNetwork.Witness.parity_ceiling)
+
+$$
+ T\le
+ \begin{cases}
+ 3/4 & d\text{ even},\\
+ 3/4 + 1/(4d^2)&d\text{ odd}.
+ \end{cases}
+$$
+
+Three ticks give $7/9$. Six give $27/36=3/4$. Even at the smallest nontrivial size $d=2$ the three clocks cannot all agree on every trial. The next section constructs states reaching both ceilings.
+
+**Files** [ClockWitnessTangent.lean](ClockWitnessTangent.lean) · [ClockWitnessLimit.lean](ClockWitnessLimit.lean) · [ClockWitnessCeiling.lean](ClockWitnessCeiling.lean) · [ClockWitnessThreeMixed.lean](ClockWitnessThreeMixed.lean)
+
+## 106. Three ordinary banks attain the bound
+
+Put $m=d-1$ identical two-level rings in each bank. In the first bank use count $m-i$ and in the other two use counts $j,k$. Let $\ell=\lfloor m/2\rfloor$. Keep just the triples with
+
+$$
+ (m-i)+j+k=m+\ell .
+$$
+
+Every term has [the same energy](../../explainer/index.html#proof/ClockNetwork.Witness.array_energy), namely $3m+(m+\ell)\delta$. The third system can therefore use the same Hamiltonian and the same Fourier detector as the second. The banks do not interact.
+
+For each residue $q=i-j\bmod d$ there are $c_q$ retained triples. To see why, note that $k=q+\ell\bmod d$ must be an integer from $0$ through $m$. If $q\le d-q$, keep the $d-q$ ordinary differences $j-i=-q$. Otherwise keep the $q$ with $j-i=d-q$. This chooses exactly the [larger group](../../explainer/index.html#proof/ClockNetwork.Witness.majority_card) and compensates it with the third bank.
+
+### Six ticks
+
+With five rings per bank and seven excitations in total, $k=2+i-j$. The table shows the third count $k$ at each allowed pair of indices. A dash means the required count is out of range.
+
+| $i$ / $j$ | 0 | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 2 | 1 | 0 | — | — | — |
+| 1 | 3 | 2 | 1 | 0 | — | — |
+| 2 | 4 | 3 | 2 | 1 | 0 | — |
+| 3 | 5 | 4 | 3 | 2 | 1 | 0 |
+| 4 | — | 5 | 4 | 3 | 2 | 1 |
+| 5 | — | — | 5 | 4 | 3 | 2 |
+
+Use the **coherent** equal-amplitude superposition of all 27 cells. Each common-time amplitude gets 27 contributions with the same phase. The sum over all six possible common labels gives $T=27/36=3/4$. To compute $S$, add coherently only within fixed $k$. The six multiplicities are $4,5,6,5,4,3$. Their squares sum to 127, so [pair agreement](../../explainer/index.html#proof/ClockNetwork.Witness.six_agreement) is $127/(6\cdot27)$. A lottery over these same cells would give independent uniform times.
+
+### Other weights
+
+Assign amplitude $\sqrt d\, r_q/c_q$ to each retained triple in group $q$, where $r_q$ are real and $\sum_q r_q^2/\alpha_q=1$. The matched memory component becomes $r_q|q+\ell\bmod d\rangle$. The shift by $\ell$ contributes a common phase in the memory measurement. The full readouts give
+
+$$
+ S=\sum_q r_q^2,\qquad T=\frac{(\sum_q r_q)^2}{d}.
+$$
+
+These are [exact equalities](../../explainer/index.html#proof/ClockNetwork.Witness.array_score) on the physical spaces with both sharp and fallback detector effects.
+
+**Files** [ClockWitnessDominant.lean](ClockWitnessDominant.lean) · [ClockWitnessDistribution.lean](ClockWitnessDistribution.lean) · [ClockWitnessArray.lean](ClockWitnessArray.lean) · [ClockWitnessArrayEnergy.lean](ClockWitnessArrayEnergy.lean) · [ClockWitnessArrayRead.lean](ClockWitnessArrayRead.lean) · [ClockWitnessSixScore.lean](ClockWitnessSixScore.lean)
+
+## 107. How much must the first pair give up?
+
+For a required pair agreement $S\ge b$, choose the [weights of section 105](../../explainer/index.html#emergence/105) and put
+
+$$
+ r_q=\frac{b_q^{-1}}{\sqrt{\sum_j b_j^{-2}/\alpha_j}} .
+$$
+
+This choice normalizes the physical state from [section 106](../../explainer/index.html#emergence/106). It makes the score equal to the [upper line](../../explainer/index.html#proof/ClockNetwork.Witness.optimal_score) at the corresponding $S$. Because that line decreases or stays flat as agreement increases, no other state or meter can give a better three-way score at the same or a stricter requirement.
+
+### How to read the optimum
+
+1. At $a=0$ every occupied cell has the same amplitude. Let $S_0=\sum_q c_q^2/(d\sum_q c_q)$. If $b\le S_0$, the [unrestricted optimum](../../explainer/index.html#proof/ClockNetwork.Witness.plateau) remains possible.
+2. As $a$ increases, $S$ is continuous and tends to one. For $S_0<b<1$, some [finite parameter](../../explainer/index.html#proof/ClockNetwork.Witness.range_of_accuracy) gives $S=b$. This attains the best possible $T=L(a)(1+a(1-b))$.
+3. At $b=1$ only the zero residue is needed. The [exact endpoint](../../explainer/index.html#proof/ClockNetwork.Witness.exact_end) is $1/d$. This agrees with the earlier [no-information theorem](../../explainer/index.html#emergence/96).
+
+[The definition of Best](../../explainer/index.html#source/studies/formal/ClockWitnessExact.lean) packages both halves of the statement. It requires an explicit attaining state with three identical banks. Its competitor can be any mixture of additive eigenstates with any finite memory, Hamiltonian and measurement. The [existence theorem](../../explainer/index.html#proof/ClockNetwork.Witness.best_exists) covers every admissible requirement. The conclusion depends on the original two Fourier detectors. For example, reading the energy count on all three banks would be a different task.
+
+### A certificate at 99 percent
+
+For six ticks, take $a=32950891/1000000$. The construction has $S>0.99$ and $T\ge0.30946712$. The same parameter in the upper line gives $T\le0.30946713$ for every competitor at $S\ge0.99$. Lean verifies [both rational inequalities](../../explainer/index.html#proof/ClockNetwork.Witness.six_value) and [the resulting interval for the physical optimum](../../explainer/index.html#proof/ClockNetwork.Witness.six_certificates).
+
+The [matrix calculation](../../explainer/index.html#check/time/check_clock_triple) computes the full detector table, then maximizes the corresponding linear objective in each fixed-energy subspace. It checks all sectors for 2 to 12 ticks. Separate tests include degenerate extra levels outside both clock spaces, randomly rotated memory energies, general memory effects and mixtures. The [interactive curve](../../explainer/index.html#time?lab=triple) uses numerical inversion. The interval above is independent of plotting precision.
+
+A reliable pair is a poor source of an already recorded common label in this additive stationary model. Relative offsets remain available. The existence of any of these correlations still leaves open which records a physical observer can write or replace.
+
+**Files** [ClockWitnessCoefficients.lean](ClockWitnessCoefficients.lean) · [ClockWitnessAttain.lean](ClockWitnessAttain.lean) · [ClockWitnessContinuity.lean](ClockWitnessContinuity.lean) · [ClockWitnessExact.lean](ClockWitnessExact.lean) · [ClockWitnessPrecision.lean](ClockWitnessPrecision.lean) · [ClockWitnessPriceResult.lean](ClockWitnessPriceResult.lean) · [check_clock_triple.py](check_clock_triple.py)
