@@ -6,7 +6,7 @@ In brief, a supplied local rule can select coherent histories with a readable pa
 
 A [Bell experiment](../../explainer/index.html#time?lab=bell) distinguishes coherent opposite orders from a classical lottery with identical snapshot probabilities. [Two internal observers](../../explainer/index.html#time?lab=memory) can store settings and answers with the same conditional predictions as a particular local intervention. Forcing the settings has a calculable energy cost. The [two-ring construction](../../explainer/index.html#emergence/65) gives exact samples of quantum evolution with no coupling between the rings. The [same stationary preparation](../../explainer/index.html#time?lab=twins) can fail or pass depending on the detector. With [more rings](../../explainer/index.html#time?lab=register) each clock can tell the other’s time exactly. A separate joint measurement reads the relative offset while respecting total energy. A [static interaction](../../explainer/index.html#emergence/91) selects the synchronized state uniquely above a sharp coupling threshold.
 
-A [third observer](../../explainer/index.html#time?lab=memory-copy) needs a quantifiable interaction to predict the shared tick from a separate stationary memory. Allowing some mismatches leads to a [sharp limit on three-way agreement](../../explainer/index.html#time?lab=triple) without interaction. Two [internal switches](../../explainer/index.html#time?lab=offset) can write the relative displacement while preserving free energy. [Coherent access](../../explainer/index.html#time?lab=flag) improves detection, unless the observer must commute with the entire interacting law or the other setting masks the first. Reproducing the best coherent local readout with a conserving apparatus requires [unbounded reference spread](../../explainer/index.html#emergence/141) in the limit. None of these results establishes a preferred flow of time.
+A [third observer](../../explainer/index.html#time?lab=memory-copy) needs a quantifiable interaction to predict the shared tick from a separate stationary memory. Allowing some mismatches leads to a [sharp limit on three-way agreement](../../explainer/index.html#time?lab=triple) without interaction. Two [internal switches](../../explainer/index.html#time?lab=offset) can write the relative displacement while preserving free energy. [Coherent access](../../explainer/index.html#time?lab=flag) improves detection, unless the observer must commute with the entire interacting law or the other setting masks the first. Reproducing the best coherent local readout with a conserving apparatus requires [unbounded reference spread](../../explainer/index.html#emergence/141) in the limit. A [single detector](../../explainer/index.html#emergence/143) conserving energy across the sharp baseline and a joint full-support test is blind to the entire legal subspace at fixed reference state. None of these results establishes a preferred flow of time.
 
 ## 1. What would count as the emergence of time?
 
@@ -14,7 +14,7 @@ Suppose a single state describes the whole network and never changes under its H
 
 The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two writes, a flip and an order. Here a local rule decides **which configurations are coupled**, without a list of events or a designated first site. A history means a pattern of mutually consistent records. The amplitudes refer to configurations, not to a random movie of configurations.
 
-### Fifteen tests
+### Sixteen tests
 
 1. **Selection.** Include inconsistent records and cycles in the basis. Does the lowest energy force a consistent order? [Yes for one local flip rule](../../explainer/index.html#emergence/4). Yet the [range of its responses](../../explainer/index.html#emergence/6) is severely limited.
 2. **Accessible order.** Can distant inputs matter and can we deduce direction after hiding the clocks? On a frustrated ring the answer depends on which records are accessible. [Keeping settings](../../explainer/index.html#proof/ClockNetwork.Records.certified_limit) gives a limiting mean of two certified arrows per three sites. [Hiding them](../../explainer/index.html#proof/ClockNetwork.Records.output_law) can erase every clue to the origin.
@@ -34,6 +34,8 @@ The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two
 14. **Reading a record.** Does asking about completion first lose a usable quantum signal? [Yes](../../explainer/index.html#time?lab=flag), when the second setting is biased and the phase survives. A [fully invariant detector confined to the flag and pointer](../../explainer/index.html#emergence/130) sees no signal.
 
 15. **The observer’s reference.** Can an ancillary clock restore the ideal signal under exact conservation? A [finite reference](../../explainer/index.html#time?lab=apparatus) falls short for a biased second dial and surviving phase. Achieving the coherent limit forces [energy variance to diverge](../../explainer/index.html#emergence/141) under calibration on every input.
+
+16. **One detector across interventions.** A common detector can read the input dials directly when only sharp settings are required. [A joint superposition](../../explainer/index.html#time?lab=universal) removes even that possibility. With partial support, [connected groups determine the exact score](../../explainer/index.html#emergence/150).
 
 ### What is given at the start?
 
@@ -4237,3 +4239,210 @@ These numbers measure reference **energy standard deviation** in the clock units
 For example, at unit spread the two six-setting ceilings at full visibility and bias are approximately $0.42387519$ for guessing and $0.33851766$ for separation. The [Lean proof](../../explainer/index.html#emergence/141) covers arbitrary finite reference dimension. The finite matrix examples check numerical interpretations of its formulas.
 
 **Files** [check_clock_apparatus.py](check_clock_apparatus.py)
+
+## 143. One detector across different interventions
+
+A source can write a relative reading into a pointer. Can the same observer read it while conserving energy after *any* allowed change of source? The [reference bounds](../../explainer/index.html#emergence/132) kept one Hamiltonian fixed. Here the tests use different Hamiltonians. Hold the entire detector fixed, including its coupling to its own reference.
+
+**Result for this clock.** One joint detector that conserves energy for a small list of settings loses all sensitivity to the legal clock history. It can act on the whole machine and carry a reference of any finite size and energy spread. [Try the settings](../../explainer/index.html#time?lab=universal) to see which inputs it can still tell apart when some tests are removed.
+
+### Which laws have to agree?
+
+Use $d\ge2$ and the [controlled clock](../../explainer/index.html#emergence/117). The two private sources are normalized vectors $\phi,\psi$ on $d$ labels. Let $F$ denote the free operator and $R$ a Hermitian reference Hamiltonian. With nonzero real coupling $a$, set
+$$
+ H_{\phi,\psi}=F+aK_{\phi,\psi},
+$$
+$$
+ J_{\phi,\psi}=H_{\phi,\psi}\otimes I+I\otimes R .
+$$
+Each outcome is a single effect $0\le T\le I$. The requirement $[J_{\phi,\psi},T]=0$ is imposed separately at each listed setting on the **whole** space. There is no switching of $T$, $R$ or the initial reference state in response to the unknown input. A different apparatus for each Hamiltonian defines a different task.
+
+* Start with $2d-1$ **sharp settings**. Use $(|x\rangle,|0\rangle)$ and $(|0\rangle,|y\rangle)$ for all $x,y$, counting the common baseline once.
+* One additional **joint setting** suffices if both vectors have every amplitude nonzero. For instance take each to be $d^{-1/2}\sum_x|x\rangle$. This is a coherent superposition. Randomly drawing a sharp setting does not impose the extra commutation equation.
+* If only one dial can change at a time, two extra settings suffice. Vary each to that same superposition with the other fixed at zero.
+
+These are sufficient lists. The [model](../../explainer/index.html#source/studies/formal/ClockUniversalModel.lean) includes the physical bank Hamiltonian, with the chosen energy sector preserved by the gates. No assumption of a unique ground state enters this proof. Ground preparation at a given coupling remains subject to the [energy threshold](../../explainer/index.html#emergence/118).
+
+**Files** [ClockUniversalModel.lean](ClockUniversalModel.lean)
+
+## 144. Five stages for each ordered input
+
+Put $p=(x,y)$. In the [five allowed flag words](../../explainer/index.html#emergence/108) let $e_{p,\ell}$ be the unit cell with dial pair $p$, word $\ell$ and its prescribed bank and pointer state. The allowed words and offsets are
+
+| Word | Enabled operation | Bank offset | Pointer |
+| --- | --- | --- | --- |
+| $000$ | start | $0$ | $0$ |
+| $100$ | A | $x$ | $0$ |
+| $010$ | B | $-y$ | $0$ |
+| $110$ | both | $x-y$ | $0$ |
+| $111$ | stored | $x-y$ | $x-y$ |
+
+The [cells are orthonormal](../../explainer/index.html#proof/ClockNetwork.Universal.pair_cell). Let $\mathcal C$ be their $5d^2$ dimensional span. It contains the prescribed preparations
+$$
+ U_{\phi,\psi}=\frac1{\sqrt5}
+ \sum_{x,y}\phi_x\psi_y\sum_{\ell\ \mathrm{valid}} e_{(x,y),\ell}.
+$$
+It also contains arbitrary superpositions, including unequal stage weights, individual stages and sign changes on the final stage. The three invalid words still exist in the physical space.
+
+### How the Hamiltonian acts here
+
+The free operator has one energy on these cells. The common penalty acts as the [graph Laplacian](../../explainer/index.html#proof/ClockNetwork.Universal.graph_action) of the square $000,100,110,010$ with a single final edge $110$ to $111$. On a propagation edge $i\to j$ the gate carries the prescribed source state to the prescribed target state. Testing the squared residual against an *arbitrary* vector gives the difference of the two cell coordinates. The initial and forbidden penalties vanish. This proves the action in the full space, including the absence of leakage from these vectors.
+
+On this span the A pin acts as $I-|\phi\rangle\langle\phi|$ on the first dial when the A bit is off. It vanishes when that bit is on. The [wire identity](../../explainer/index.html#proof/ClockNetwork.Universal.wire_cell) uses the fact that changing a dial before its operation leaves the prescribed bank state untouched. The B pin obeys the corresponding rule. Thus every listed Hamiltonian preserves $\mathcal C\otimes\mathcal H_R$.
+
+**Files** [ClockUniversalCell.lean](ClockUniversalCell.lean) · [ClockUniversalMoves.lean](ClockUniversalMoves.lean) · [ClockUniversalEdge.lean](ClockUniversalEdge.lean) · [ClockUniversalGraph.lean](ClockUniversalGraph.lean) · [ClockUniversalPort.lean](ClockUniversalPort.lean) · [ClockUniversalPrivate.lean](ClockUniversalPrivate.lean) · [ClockUniversalCode.lean](ClockUniversalCode.lean)
+
+## 145. What the sharp tests force
+
+Keep reference matrix elements, so energy degeneracies or resonances are allowed. Write $T_{p\ell,qm}$ for the operator on the reference between two clock cells. The [sharp classification](../../explainer/index.html#proof/ClockNetwork.Universal.classification) is
+$$
+ T_{p\ell,qm}=\mathbf 1_{p=q}\,\mathbf 1_{\ell=m}\,Q_p,
+$$
+$$
+ 0\le Q_p\le I,\qquad [Q_p,R]=0.
+$$
+Thus even a detector with access to all registers loses the stage label. It may still see the dial pair. The equation specifies the compression to the legal subspace. There is no claim about how $T$ acts on every state of the banks.
+
+### Step 1. Separate cells with the source switches
+
+Subtract any two A settings in the list. The free dynamics, reference, graph and B pin cancel. After dividing by $a$ the difference reads
+$$
+ \Pi_{\text{A off}}\bigl(|z\rangle\langle z|-|x\rangle\langle x|\bigr).
+$$
+The detector must commute with all these [diagonal differences](../../explainer/index.html#proof/ClockNetwork.Universal.fixed_value). The list of eigenvalues distinguishes an off bit from an on bit. For an off bit it also identifies the value on that dial. This works even at $d=2$. Matrix elements between different first or second bits therefore [vanish](../../explainer/index.html#proof/ClockNetwork.Universal.hidden). At the start, both bits are off and entries between different $p$ and $q$ [vanish](../../explainer/index.html#proof/ClockNetwork.Universal.initial_cross) too.
+
+### Step 2. Use the graph to reach the written word
+
+At a zero matrix block, diagonal clock terms and both occurrences of $R$ drop out of the commutation equation. Thus the [neighbor sums match](../../explainer/index.html#proof/ClockNetwork.Universal.match_edges) on its two sides. The pair $100,111$ gives zero for the block $110,111$ since every other term has mismatched bits. Its reverse also vanishes. This removes the one ambiguity left by the two bits.
+
+Apply the same equation across each edge. With the other off-diagonal terms gone, the two diagonal blocks agree. The graph connects all five words, so [the initial block repeats everywhere](../../explainer/index.html#proof/ClockNetwork.Universal.structure_sharp), including its zeros for distinct dial pairs. Finally the diagonal equation gives [commutation with the reference](../../explainer/index.html#proof/ClockNetwork.Universal.reference_only). These steps do not require resolving the reference energy levels.
+
+**Files** [ClockUniversalBasis.lean](ClockUniversalBasis.lean) · [ClockUniversalColumns.lean](ClockUniversalColumns.lean) · [ClockUniversalContrast.lean](ClockUniversalContrast.lean) · [ClockUniversalSeparation.lean](ClockUniversalSeparation.lean) · [ClockUniversalFree.lean](ClockUniversalFree.lean) · [ClockUniversalTensor.lean](ClockUniversalTensor.lean) · [ClockUniversalBalance.lean](ClockUniversalBalance.lean) · [ClockUniversalRows.lean](ClockUniversalRows.lean) · [ClockUniversalWrite.lean](ClockUniversalWrite.lean) · [ClockUniversalPropagation.lean](ClockUniversalPropagation.lean) · [ClockUniversalStructure.lean](ClockUniversalStructure.lean) · [ClockUniversalAncilla.lean](ClockUniversalAncilla.lean)
+
+## 146. A detector that reads the source directly
+
+Does the previous argument leave an opening that a real operator can exploit? Yes. Take **any** family $Q_p$ of effects commuting with $R$. On the full space, apply $Q_p$ to the reference conditional on the input pair $p$. The [controlled effect](../../explainer/index.html#proof/ClockNetwork.Universal.control_effect) is positive and at most identity. It [commutes with all sharp laws](../../explainer/index.html#proof/ClockNetwork.Universal.control_allowed), even when both sharp dials change at once. The common tests and free energy leave the input coordinates untouched, and every sharp pin is diagonal there.
+
+This proves the [converse](../../explainer/index.html#proof/ClockNetwork.Universal.sharp_iff). Every allowed family of blocks occurs. More concretely, guess $p$ with the projector onto that dial pair. The projectors [sum to identity](../../explainer/index.html#proof/ClockNetwork.Universal.exhaustive) and give the [right answer with certainty](../../explainer/index.html#proof/ClockNetwork.Universal.perfect) on the corresponding sharp preparations. This measurement can read the selected inputs even before a clock comparison takes place. Its success alone supplies no evidence of elapsed time.
+
+For a reference vector $\xi$, the [equivalence on the legal subspace](../../explainer/index.html#proof/ClockNetwork.Universal.equivalent) also gives a useful classical formula. On $U_{\phi,\psi}\otimes\xi$ the probability of an outcome is
+$$
+ \sum_{x,y} |\phi_x|^2|\psi_y|^2
+       \langle\xi,Q_{(x,y)}\xi\rangle.
+$$
+The full operator may be more complicated. Its statistics here depend only on the source populations and the reference.
+
+**Files** [ClockUniversalDial.lean](ClockUniversalDial.lean) · [ClockUniversalDirect.lean](ClockUniversalDirect.lean) · [ClockUniversalControlled.lean](ClockUniversalControlled.lean) · [ClockUniversalClassification.lean](ClockUniversalClassification.lean) · [ClockUniversalRead.lean](ClockUniversalRead.lean) · [ClockUniversalEquivalent.lean](ClockUniversalEquivalent.lean)
+
+## 147. A pointer observer cannot use that opening
+
+There is a simple operational way to exclude the previous shortcut. Ask for equal outcome probabilities on all the initial cells, with the reference in the same state $\xi$. That assumption alone is sufficient. The sharp classification [propagates initial blindness](../../explainer/index.html#proof/ClockNetwork.Universal.no_signal) to every normalized legal superposition.
+
+A detector calibrated to a fixed effect on the final flag and pointer meets this assumption automatically. Each initial cell reduces to the same idle vector $|0,0\rangle$ on these registers. Lean [derives its matrix element](../../explainer/index.html#proof/ClockNetwork.Universal.window_value) by summing out the hidden coordinates. Thus the [effective outcome on every legal state](../../explainer/index.html#proof/ClockNetwork.Universal.window_blind) equals the idle probability.
+
+With only these sharp tests, this observer cannot distinguish the two inputs of the [binary game](../../explainer/index.html#emergence/128) or beat chance on the [uniform guessing game](../../explainer/index.html#emergence/126), irrespective of reference spread. A classical mixture of legal states preserves the conclusion by linearity. This includes the sign-flip visibility model. The result depends on a **common** joint measurement. A device reconfigured at each intervention is outside the hypothesis.
+
+**Files** [ClockUniversalWindow.lean](ClockUniversalWindow.lean) · [ClockUniversalBlind.lean](ClockUniversalBlind.lean)
+
+## 148. A single joint superposition closes the gap
+
+Now let the observer access everything again. For $p=(x,y)$ and $q=(z,y)$ with $x\ne z$, change the two pins simultaneously. At the initial word the new law couples the two cells by
+$$
+ -a\phi_x\overline{\phi_z}.
+$$
+The second pin contributes zero since it cannot change $x$. Thus the two changes cannot cancel. Insert the [sharp block formula](../../explainer/index.html#emergence/145) in the commutation equation. The result is
+$$
+  a\phi_x\overline{\phi_z}\bigl(Q_{(x,y)}-Q_{(z,y)}\bigr)=0.
+$$
+Every pair of nonzero amplitudes on the first wire [equates two responses](../../explainer/index.html#proof/ClockNetwork.Universal.along_rows) at each fixed second value. The [same argument on the second wire](../../explainer/index.html#proof/ClockNetwork.Universal.along_columns) works for every fixed first value. Complex phases do not matter for exact conservation.
+
+Consequently [one extra joint test](../../explainer/index.html#proof/ClockNetwork.Universal.one_extra) with full support on both sources forces $Q_p=Q$ for every pair. For the uniform choice Lean proves the following [factorization](../../explainer/index.html#proof/ClockNetwork.Universal.combined) for arbitrary legal $u,v$ and reference vectors $r,s$.
+$$
+ \langle u\otimes r,T(v\otimes s)\rangle
+       =\langle u,v\rangle\langle r,Qs\rangle .
+$$
+In particular $T$ can reveal only the reference's reduced state on this subspace. A reference already correlated with the answer would change the experiment. With an independent common reference there is no signal. This remains true for a classical randomization over such fixed apparatuses chosen independently of the input.
+
+### A version with one private change at a time
+
+If simultaneous replacement is unavailable, add the uniform source on one wire and then the other, each time holding the opposite dial fixed at zero. Direct expansion gives the [same factorization](../../explainer/index.html#proof/ClockNetwork.Universal.common_test) for these $2d+1$ settings. That proof also covers a general linear observable. The [prepared-state corollary](../../explainer/index.html#proof/ClockNetwork.Universal.prepared) allows arbitrary normalized preparation vectors, even when they were never included in the list of tests.
+
+**Files** [ClockUniversalLink.lean](ClockUniversalLink.lean) · [ClockUniversalAmplitude.lean](ClockUniversalAmplitude.lean) · [ClockUniversalTogether.lean](ClockUniversalTogether.lean) · [ClockUniversalEqual.lean](ClockUniversalEqual.lean) · [ClockUniversalSupport.lean](ClockUniversalSupport.lean) · [ClockUniversalSuperposition.lean](ClockUniversalSuperposition.lean) · [ClockUniversalInitial.lean](ClockUniversalInitial.lean) · [ClockUniversalCommon.lean](ClockUniversalCommon.lean) · [ClockUniversalFactor.lean](ClockUniversalFactor.lean)
+
+## 149. The exact rule for partial support
+
+For each dial draw one vertex per input label. Join two whenever **one** extra source vector on that dial has both amplitudes nonzero. Take connected components, including isolated vertices. For example supports $\{0,1\}$ and $\{1,2\}$ connect all three labels even when no vector contains both $0$ and $2$. The two dials give separate graphs.
+
+**Classification.** A family of response blocks is possible precisely when each is a reference effect commuting with $R$ and it is constant on each pair of components. The [joint test theorem](../../explainer/index.html#proof/ClockNetwork.Universal.exact_tests) allows any indexed collection of extra settings. The [equivalence relation](../../explainer/index.html#proof/ClockNetwork.Universal.grouping) gives the transitive closure. The sharp settings of [`143](../../explainer/index.html#emergence/143) are always included.
+
+Necessity follows from the two single-coordinate equations. For sufficiency, use the direct construction from [`146](../../explainer/index.html#emergence/146). A controlled reference operation commutes with a system term if it agrees at both ends of every nonzero matrix entry. For a private pin, the [full-space entry calculation](../../explainer/index.html#proof/ClockNetwork.Universal.neighbors) shows that any entry changing a dial connects two values in the same support. The controlled effect therefore [commutes separately](../../explainer/index.html#proof/ClockNetwork.Universal.extra) with the extra changes. This proves sufficiency even outside the five-stage subspace.
+
+**Files** [ClockUniversalBySite.lean](ClockUniversalBySite.lean) · [ClockUniversalExtension.lean](ClockUniversalExtension.lean) · [ClockUniversalFamily.lean](ClockUniversalFamily.lean) · [ClockUniversalComponents.lean](ClockUniversalComponents.lean)
+
+## 150. How many input pairs can the observer identify?
+
+The conservation list and the test ensemble have different roles. Pick the actual inputs **uniformly from all $d^2$ sharp pairs**, prepare their histories, and ask for the ordered pair in one shot. Each outcome must obey all the conservation tests, which can include superpositions never used as game inputs. The guesses must form one normalized measurement. Give the observer the entire clock and an independent reference in any fixed state.
+
+If $c_A,c_B$ count the components on the two wires, the [exact success maximum](../../explainer/index.html#proof/ClockNetwork.Universal.best) is
+$$
+ P_{\mathrm{pair}}^{\max}=\frac{c_A c_B}{d^2}.
+$$
+For each pair of components, the same output distribution applies to every input in it. The sum of its correct guess probabilities cannot exceed one. Summing over classes gives the [upper bound](../../explainer/index.html#proof/ClockNetwork.Universal.ceiling). Choose one representative per class and report it with certainty after measuring the class. This [single admissible measurement](../../explainer/index.html#proof/ClockNetwork.Universal.achievable) succeeds on exactly one input per class and [reaches the bound](../../explainer/index.html#proof/ClockNetwork.Universal.reached). Class sizes need not be equal.
+
+| Six-tick example | Laws tested | Classes | Best guess |
+| --- | ---: | ---: | ---: |
+| Sharp baseline only | 11 | 36 | $1$ |
+| Add one setting with supports of sizes 5 and 4 | 12 | 6 | $1/6$ |
+| Add every consecutive pair on both wires | 16 | 1 | $1/36$ |
+| Add both uniform sources together | 12 | 1 | $1/36$ |
+
+[Change the two supports](../../explainer/index.html#time?lab=universal) to see which pairs still have distinct statistics. The score is for two inputs. The earlier [pointer game](../../explainer/index.html#emergence/126) asked for just one, and restricted the observable to the comparison window.
+
+**Files** [ClockUniversalDecision.lean](ClockUniversalDecision.lean) · [ClockUniversalCount.lean](ClockUniversalCount.lean) · [ClockUniversalOptimum.lean](ClockUniversalOptimum.lean)
+
+## 151. How exact must conservation be?
+
+A nonzero tail of arbitrarily small amplitude joins labels in the exact theorem. Real devices can have a residual commutator. Keep the baseline sharp settings exact and allow
+$$
+ \|T J_{\phi,\psi}-J_{\phi,\psi} T\|_{\mathrm{op}}\le\varepsilon
+$$
+at one extra setting. Let $m(x,y)$ be the probability of that outcome on the sharp history at $(x,y)$. For any two first inputs, the [weighted contrast bound](../../explainer/index.html#proof/ClockNetwork.Universal.weighted_contrast) gives
+$$
+ |a|\,|\phi_x\phi_z|\,|m(x,y)-m(z,y)|\le\varepsilon .
+$$
+The [exact matrix element](../../explainer/index.html#proof/ClockNetwork.Universal.residual_entry) at the initial word is the complex coupling coefficient times this probability difference. Bounding it by the operator norm gives the inequality. Thus a tiny link can give a very weak constraint. There is an analogous bound on the other dial.
+
+For both sources uniform, walk between any two pairs by changing one coordinate at a time. Lean [proves](../../explainer/index.html#proof/ClockNetwork.Universal.stable)
+$$
+ |m(p)-m(q)|\le\frac{2d\varepsilon}{|a|}.
+$$
+At $d=6$, $a=1$ and $\varepsilon=10^{-4}$, the difference is at most $0.0012$. This is a bound on one binary event. It assumes exact conservation at the eleven baseline settings.
+
+### Why the amplitude matters
+
+Take a first source with amplitude $b$ at each of the $d-1$ nonzero labels and $\sqrt{1-(d-1)b^2}$ at zero. Directly test whether the first input equals zero. This distinguishes label zero perfectly from every other sharp value. Its only noncommuting term is the first pin on the ready sector. The commutator with the projection onto zero has one pair of off-diagonal blocks, with norm
+$$
+ |a|\,|b|\sqrt{(d-1)(1-(d-1)b^2)}.
+$$
+At six ticks, $a=1$ and $b=10^{-6}$ this is about $2.24\cdot10^{-6}$. This last example is a separate elementary calculation and matrix check. The Lean bound uses the actual link amplitudes.
+
+**Files** [ClockUniversalResidual.lean](ClockUniversalResidual.lean) · [ClockUniversalError.lean](ClockUniversalError.lean) · [ClockUniversalStable.lean](ClockUniversalStable.lean)
+
+## 152. Independent checks and what is still missing
+
+The [matrix experiment](../../explainer/index.html#check/time/check_clock_universal) builds all eight flag sectors at two and three ticks. It generates each legal cell by propagating a physical input through the gates and checks the action of the full coupled Hamiltonian on those vectors. The original dimensions are 576 and 1,944. The legal subspaces have dimensions 20 and 45.
+
+To test the classification independently, diagonalize the baseline joint law on that subspace. Keep **all** entries between equal energies. Compute the nullspace of the sum of squared remaining commutators on those coordinates, imposing no block pattern from the proof. For three ticks the complex dimensions are
+
+| Settings | No reference | Resonant |
+| --- | ---: | ---: |
+| Sharp | 9 | 45 |
+| One link on A | 6 | 30 |
+| Both dense | 1 | 5 |
+| Consecutive links | 1 | 5 |
+
+The resonant column adds a three-dimensional reference with two degenerate levels and a third matching the first positive transition from the baseline ground. This reference alone has $2^2+1^2=5$ independent commuting operators. The resonant gap introduces no additional distinguishing direction. The program also checks components and representative measurements through twelve ticks, residuals on random reference effects through six ticks, and the weak-link example. Numerical ranks are cross-checks. The exact proof works without a singular-value cutoff.
+
+**Implication for internal time.** A stationary preparation can contain a perfect clock correlation and a readable relative offset. A single energy-conserving detector used unchanged across these interventions loses the very distinction the pointer records. The extra assumption about a shared detector matters. A laboratory might change its dynamics together with the controls, or the apparatus and its program might themselves be degrees of freedom of a larger autonomous system. A model of that kind must specify its preparation, its accessible record and the resources that let it distinguish operations. The result here concerns the five-stage subspace. Measuring an individual clock hand can take a state outside it. This leaves the possibility of other internal observables open.
+
+**Files** [check_clock_universal.py](check_clock_universal.py)

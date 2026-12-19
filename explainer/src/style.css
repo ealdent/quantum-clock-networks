@@ -576,6 +576,8 @@ video { display:block; width:100%; max-height:70vh; aspect-ratio:16/9; border-ra
 .clock-lab legend, .clock-lab label { font:600 14px/1.36 var(--sans); }
 .lab-bits { grid-template-columns:repeat(6,minmax(0, 1fr)); margin:9px 0; gap:5px; }
 .lab-bits button { display:flex; flex-direction:column; gap:3px; align-items:center; padding:4px 0; font-size:12px; }
+.lab-bits.source-support button { justify-content:center; font:600 16px var(--mono); }
+.lab-row.intervention-presets button { flex-basis:45%; }
 .lab-bits b { font:600 18px/1.2 var(--mono); }
 .lab-bits button.blocked { background:var(--warm); color:var(--rust); border-color:#c69576; }
 .lab-row { gap:6px; margin:10px 0; }
@@ -618,7 +620,7 @@ video { display:block; width:100%; max-height:70vh; aspect-ratio:16/9; border-ra
   .lab-stat { padding:10px; }
 }
 
-#selectionChart text, #copyChart text, #tripleChart text, #offsetChart text, #couplingChart text, #flagChart text, #apparatusChart text { font:550 14px var(--sans); }
+#selectionChart text, #copyChart text, #tripleChart text, #offsetChart text, #couplingChart text, #flagChart text, #apparatusChart text, #universalChart text { font:550 14px var(--sans); }
 #tripleGrid, #offsetDetails { margin-top:14px; }
 #couplingChart text.left { text-anchor:start; }
 #couplingChart text.right { text-anchor:end; font-variant-numeric:tabular-nums; }

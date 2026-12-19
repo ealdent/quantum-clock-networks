@@ -80,3 +80,4 @@ time	check_clock_offset	3,4,12,13,14	Assemble all flag sectors at two and three 
 time	check_clock_coupling	3,4,12,13,14	Rebuild the six-site integer rows, diagonalize every small energy sector and test the threshold, operator norm and large-ring scaling.
 time	check_clock_flag	3,4,12,13,14	Trace the final registers, solve both detection tasks, check matching semidefinite bounds and compute the local commutant on small devices.
 time	check_clock_apparatus	3,4,12,13,14	Tests invariant joint effects and mixtures, two clock matrix elements, guessing stability and six-setting variance bounds.
+time	check_clock_universal	3,4,12,13,14	Rebuilds the legal cells in the physical machine, solves the joint conservation equations, tests the optimal pair game and varies weak links.

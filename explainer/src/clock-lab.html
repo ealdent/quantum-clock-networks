@@ -17,6 +17,7 @@
       <button data-lab="coupling" aria-pressed="false">Coupling budget</button>
       <button data-lab="flag" aria-pressed="false">Coherent readout</button>
       <button data-lab="apparatus" aria-pressed="false">Timing reference</button>
+      <button data-lab="universal" aria-pressed="false">One detector</button>
     </div>
     <div data-pane="records">
       <h3>Can you recover the arrows?</h3>
@@ -755,6 +756,62 @@
         <a href="#emergence/140">Classical mixture</a>
         <a href="#emergence/141">Six-setting proof</a>
         <a href="#check/time/check_clock_apparatus">Test →</a>
+      </div>
+    </div>
+    <div data-pane="universal" hidden>
+      <h3>What can the same detector still distinguish?</h3>
+      <p>A and B each choose one of six inputs. All 36 pairs are equally likely. Give the observer both dials and a reference, but keep its detector fixed. It must conserve energy at every setting in the test list. Try adding a coherent setting to the eleven sharp tests.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="universalChart" viewBox="0 0 340 330" role="img" aria-labelledby="universalTitle"></svg>
+          <figcaption><span class="clock-solid">■ Same response</span><span class="clock-warm">□ Actual input</span></figcaption>
+          <div class="lab-select pairs">
+            <label>Actual A<select id="universalX"></select></label>
+            <label>Actual B<select id="universalY"></select></label>
+          </div>
+        </figure>
+        <div class="lab-controls">
+          <fieldset>
+            <legend>Settings for the conservation test</legend>
+            <div class="lab-row intervention-presets">
+              <button data-series="base">Sharp only</button>
+              <button data-series="subset">Partial support</button>
+              <button data-series="chain">Linked pairs</button>
+              <button data-series="dense">Both uniform</button>
+            </div>
+          </fieldset>
+          <div id="universalEdit">
+            <p>Toggle the labels with nonzero amplitude in one extra setting. Keep at least one on each dial.</p>
+            <fieldset>
+              <legend>Source A</legend>
+              <div id="universalA" class="lab-bits source-support"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Source B</legend>
+              <div id="universalB" class="lab-bits source-support"></div>
+            </fieldset>
+          </div>
+          <p id="universalChain" hidden>Five extra settings use successive pairs on both dials. The first joins 0 and 1, the next joins 1 and 2, and so on. The overlap connects all six labels.</p>
+          <label class="lab-check"><input id="universalBlind" type="checkbox"> Require identical responses at the start</label>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Distinct laws</dt><dd id="universalLaws"></dd></div>
+        <div><dt>Classes</dt><dd id="universalClasses"></dd></div>
+        <div><dt>Pairs like this</dt><dd id="universalSize"></dd></div>
+        <div><dt>Best guess</dt><dd id="universalScore"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="universalStatus"></strong><span id="universalWhy"></span>
+      </div>
+      <p>Each square shows a guess for that input. Report the lowest pair sharing its response. You get exactly one pair right per class. The score averages over all 36 inputs.</p>
+      <small>The reference starts independently. These are exact conservation tests. A tiny nonzero amplitude changes the exact rule, but may have little effect under <a href="#emergence/151">approximate conservation</a>.</small>
+      <div class="lab-footer">
+        <a href="#emergence/143">One detector</a>
+        <a href="#emergence/147">Local pointer</a>
+        <a href="#emergence/149">Support rule</a>
+        <a href="#emergence/150">Best score</a>
+        <a href="#check/time/check_clock_universal">Test →</a>
       </div>
     </div>
   </section>

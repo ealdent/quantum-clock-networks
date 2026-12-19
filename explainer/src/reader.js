@@ -31,7 +31,8 @@
     [108, "Writing an offset"], [113, "Cost and visibility"],
     [117, "The cost of a working clock"], [121, "Energy budgets and tick intervals"],
     [124, "Coherent access to a record"], [129, "Invariant observations"],
-    [132, "Paying for a timing reference"], [137, "Small energy spread"], [140, "Mixtures and precision"]
+    [132, "Paying for a timing reference"], [137, "Small energy spread"], [140, "Mixtures and precision"],
+    [143, "One detector across interventions"], [147, "The local observer"], [149, "Partial support"], [151, "Conservation errors"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

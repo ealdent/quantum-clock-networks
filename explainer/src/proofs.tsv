@@ -836,3 +836,50 @@ time	ClockApparatusCost	3,4,12,13,14	Inverts both coherent deficits into lower b
 time	ClockApparatusPrecision	3,4,12,13,14	Certifies the exact coefficients and conservative decimal lower bounds on the standard deviation.	Unit coupling, full coherence, a known second setting and absolute shortfall 0.0001.
 time	ClockApparatusSix	3,4,12,13,14	Applies the precision statements to the actual six-tick construction.	There are six possible inputs, with six sites per ring and five rings per bank.
 time	ClockApparatusLimit	3,4,12,13,14	Proves divergence of required variance for any sequence approaching either ideal score.	The reference and observable may vary along the sequence. The clock law and game stay fixed.
+time	ClockUniversalModel	3,4,12,13,14	Defines a fixed apparatus and the sharp and coherent intervention tests. Subtracts two Hamiltonians.	A single joint observable must commute with every listed law. The clock coupling is nonzero.
+time	ClockUniversalCell	3,4,12,13,14	Identifies the cell vectors and their exact inner products.	An invalid label denotes the zero vector.
+time	ClockUniversalMoves	3,4,12,13,14	Proves preservation of inner products through the two phase gates.	These are the gates used in the internal comparison.
+time	ClockUniversalEdge	3,4,12,13,14	Reduces a squared propagation constraint to a difference on its two cells.	The gate must transport the designated cell exactly.
+time	ClockUniversalGraph	3,4,12,13,14	Adds all constraints to compute the graph action on each valid cell.	The remaining physical space stays present.
+time	ClockUniversalPort	3,4,12,13,14	Expands the private penalty on arbitrary vectors.	The source vector must be normalized.
+time	ClockUniversalPrivate	3,4,12,13,14	Shows that a ready pin changes only one input coordinate of a legal cell.	The corresponding gate has yet to act.
+time	ClockUniversalCode	3,4,12,13,14	Embeds the prepared histories and expands general legal amplitudes.	The legal span allows independent coefficients at different words.
+time	ClockUniversalBasis	3,4,12,13,14	Computes the basis and uniform source actions on cells.	The source is sharp or uniformly coherent.
+time	ClockUniversalColumns	3,4,12,13,14	Keeps arbitrary reference vectors on both sides of a clock matrix element.	No reference eigenstate assumption is used.
+time	ClockUniversalContrast	3,4,12,13,14	Converts differences of settings into vanishing blocks of a common detector.	Both settings use exactly the same joint detector.
+time	ClockUniversalSeparation	3,4,12,13,14	Distinguishes the two early bits and the input of each as yet unused dial.	Requires at least two labels.
+time	ClockUniversalFree	3,4,12,13,14	Separates diagonal terms from the five-stage propagation matrix.	Uses the zero pair as the baseline.
+time	ClockUniversalTensor	3,4,12,13,14	Derives the baseline action after adjoining the reference.	The reference Hamiltonian is independent of the setting.
+time	ClockUniversalBalance	3,4,12,13,14	Extracts an equation for the graph neighbors at each zero block.	The whole block must vanish for arbitrary reference vectors.
+time	ClockUniversalRows	3,4,12,13,14	Lists the five rows of the graph and the allowed words.	Uses the square with one extra edge to storage.
+time	ClockUniversalWrite	3,4,12,13,14	Eliminates the remaining cross term between the joined and written cells.	Uses the single neighbor of the final word.
+time	ClockUniversalPropagation	3,4,12,13,14	Transports the diagonal block along a spanning tree.	The inputs on the two sides may differ.
+time	ClockUniversalStructure	3,4,12,13,14	Proves diagonal compression with an identical response at all five stages.	The response may still depend on the dial pair.
+time	ClockUniversalAncilla	3,4,12,13,14	Obtains a positive contraction on the reference commuting with its energy.	One operator is obtained for each ordered pair.
+time	ClockUniversalDial	3,4,12,13,14	Shows that projection onto a source pair respects the common and free operators.	The projector can access the input dials.
+time	ClockUniversalDirect	3,4,12,13,14	Proves commutation with every basis preparation law.	Coherent source vectors can violate this commutation.
+time	ClockUniversalControlled	3,4,12,13,14	Builds an effect controlled by the input pair for arbitrary invariant reference effects.	The reference effects commute with its Hamiltonian.
+time	ClockUniversalClassification	3,4,12,13,14	Gives necessity and sufficiency for the family of sharp response blocks.	The formula determines the legal compression.
+time	ClockUniversalRead	3,4,12,13,14	Constructs a complete measurement that identifies the two sharp inputs exactly.	It measures the dials themselves.
+time	ClockUniversalEquivalent	3,4,12,13,14	Replaces any compatible detector by its controlled version on legal states.	Includes every sharp preparation and every reference vector.
+time	ClockUniversalWindow	3,4,12,13,14	Traces every initial cell to the same flag and pointer vector.	Only the comparison window is used for calibration.
+time	ClockUniversalBlind	3,4,12,13,14	Propagates equality of initial response to arbitrary legal superpositions.	Requires exact sharp conservation and equality at the same reference state.
+time	ClockUniversalLink	3,4,12,13,14	Computes the off-diagonal amplitude from a source vector on one wire.	The untouched coordinate must agree.
+time	ClockUniversalAmplitude	3,4,12,13,14	Inserts a source term next to a sharp-compatible detector.	The matrix element uses two different initial cells.
+time	ClockUniversalTogether	3,4,12,13,14	Subtracts the baseline from a simultaneous replacement.	The two pins enter additively with the same coupling.
+time	ClockUniversalEqual	3,4,12,13,14	Forces agreement of response operators wherever the combined off-diagonal entry is nonzero.	The detector is Hermitian and common to all the tests.
+time	ClockUniversalSupport	3,4,12,13,14	Shows how nonzero source amplitudes connect rows and columns separately.	One extra joint setting with full support suffices.
+time	ClockUniversalSuperposition	3,4,12,13,14	Expands a single uniform change at the start word.	The other source remains at zero.
+time	ClockUniversalInitial	3,4,12,13,14	Equates initial entries along one input wire by a uniform replacement.	Uses both the sharp and the additional coherent tests.
+time	ClockUniversalCommon	3,4,12,13,14	Combines two independent uniform changes into one reference block on all cells.	This proof uses two more laws than the sharp list.
+time	ClockUniversalFactor	3,4,12,13,14	Proves factorization for arbitrary legal vectors and prepared histories.	The uniform tests here vary one source at a time.
+time	ClockUniversalBySite	3,4,12,13,14	Relates nonzero entries of each full-space pin to pairs in its source support.	Equality of the conditional operators is sufficient across each such entry.
+time	ClockUniversalExtension	3,4,12,13,14	Builds a common observable for any allowed support pattern.	The input-controlled construction has global access.
+time	ClockUniversalFamily	3,4,12,13,14	Characterizes all attainable reference responses for any family of extra settings.	The baseline includes every one-dial sharp change.
+time	ClockUniversalComponents	3,4,12,13,14	Chooses a representative of each connected component on the two wires.	An isolated label counts as one component.
+time	ClockUniversalDecision	3,4,12,13,14	Defines the uniform pair game and reduces each history probability to a component representative.	Measurement outcomes sum to identity, and the reference has unit norm.
+time	ClockUniversalCount	3,4,12,13,14	Bounds the score by the fraction of classes and constructs an admissible measurement.	The optimal detector can access the inputs.
+time	ClockUniversalOptimum	3,4,12,13,14	Proves the greatest possible score and the chance limit for a joint full-support test.	The sharp pairs occur with equal prior probability.
+time	ClockUniversalResidual	3,4,12,13,14	Expresses a commutator entry exactly through the difference of sharp outcome probabilities.	The additional law may fail to commute with the detector.
+time	ClockUniversalError	3,4,12,13,14	Converts an operator norm bound into a weighted probability contrast.	The original sharp laws must still commute exactly.
+time	ClockUniversalStable	3,4,12,13,14	Bounds contrast on all ordered input pairs at a uniform extra setting.	This bound uses two single-dial steps and need not be optimal.

@@ -1288,5 +1288,86 @@ function createClockLab(clocks) {
     render();
   }
   referenceReadout();
+
+  function commonDetector() {
+    const examples={base:[[0],[0]], subset:[ints(5),ints(4)], dense:[sites,sites]};
+    const support=[new Set(examples.subset[0]),new Set(examples.subset[1])];
+    let linked=false;
+    choices(get("universalX"),6,3);
+    choices(get("universalY"),6,2);
+    function render() {
+      const A=+get("universalX").value, B=+get("universalY").value;
+      const blind=get("universalBlind").checked;
+      const preset=linked ? "chain" : Object.keys(examples).find(k=>examples[k].every(
+        (xs,i)=>support[i].size===xs.length && xs.every(x=>support[i].has(x))));
+      each("[data-series]",btn=>btn.setAttribute("aria-pressed",String(preset===btn.dataset.series)));
+      get("universalEdit").hidden=linked;
+      get("universalChain").hidden=!linked;
+      support.forEach((xs,i)=>{
+        const controls=get(i ? "universalB" : "universalA");
+        sites.forEach(x=>{
+          const b=controls.children[x], on=xs.has(x);
+          b.setAttribute("aria-pressed",String(on));
+          b.disabled=xs.size===1 && on;
+        });
+      });
+      // Identify precisely the joint settings already in the sharp list.
+      const duplicate=support.every(xs=>xs.size===1) && support.some(xs=>xs.has(0));
+      const laws=linked ? 16 : duplicate ? 11 : 12;
+      const rounds=linked ? ints(5).map(i=>[[i,i+1],[i,i+1]]) : [support.map(xs=>[...xs])];
+      const groups=[0,1].map(i=>{
+        let group=sites.slice();
+        for (const pair of rounds) {
+          const joined=new Set(pair[i].map(x=>group[x]));
+          group=group.map(x=>joined.has(x) ? Math.min(...joined) : x);
+        }
+        return blind ? sites.map(()=>0) : group;
+      });
+      const [row,col]=groups, classes=new Set(row).size*new Set(col).size;
+      const pair=(x,y)=>row[x]+"·"+col[y], response=pair(A,B);
+      let count=0, cells="";
+      for (const x of sites) for (const y of sites) {
+        const current=x===A && y===B, answer=pair(x,y), match=answer===response;
+        if (match) count++;
+        const bg=match ? "var(--sea)" : (row[x]+col[y])%2 ? "#f0f0e6" : "#dceae2";
+        cells+=`<g transform="translate(${54+46*y} ${54+45*x})">
+          <rect width="43" height="42" rx="5" fill="${bg}"/>
+          <text x="21.5" y="26" style="fill:${match ? '#fff' : 'var(--deep)'}">${answer}</text>
+          ${current ? '<rect x="1.5" y="1.5" width="40" height="39" rx="4" stroke="#fff" stroke-width="5" fill="none"/><rect x="1.5" y="1.5" width="40" height="39" rx="4" stroke="var(--rust)" stroke-width="3.5" fill="none"/>' : ''}
+        </g>`;
+      }
+      const labels=sites.map(x=>`<text x="${75.5+46*x}" y="43">${x}</text><text x="37" y="${80+45*x}">${x}</text>`).join("");
+      get("universalChart").innerHTML=`<title id="universalTitle">Guesses by input pair. A ${A} and B ${B} belong to a class of ${count} pairs. Each gets guess ${response}.</title>
+        <text x="190" y="18">Input B</text><text transform="translate(15 188) rotate(-90)">Input A</text>${labels}${cells}`;
+      set("universalLaws",laws);
+      set("universalClasses",classes);
+      set("universalSize",count);
+      set("universalScore",pct(classes/36));
+      set("universalStatus","Input "+A+"·"+B+" → guess "+response+
+        (count===1 ? " · identified exactly" : " · one of "+count+" indistinguishable pairs"));
+      set("universalWhy",blind ? "A pointer observer has the same idle response for every input. The sharp tests carry that equality to all five stages." :
+        classes===1 ? "All labels connect. The detector can still measure the reference, but the input pair is hidden." :
+        classes===36 ? "Each value has its own class. Reading the input dials directly wins every time, without using the pointer." :
+        "A has "+new Set(row).size+" "+(new Set(row).size===1 ? "group" : "groups")+" and B has "+new Set(col).size+". Together they give "+classes+" distinguishable classes.");
+    }
+    support.forEach((xs,i)=>{
+      const target=get(i ? "universalB" : "universalA");
+      sites.forEach(x=>{
+        const btn=document.createElement("button");
+        btn.textContent=String(x);
+        btn.onclick=()=>{if (xs.has(x)) xs.delete(x); else xs.add(x); render();};
+        target.appendChild(btn);
+      });
+    });
+    each("[data-series]",btn=>btn.onclick=()=>{
+      const key=btn.dataset.series;
+      linked=key==="chain";
+      if (!linked) support.forEach((xs,i)=>{xs.clear(); examples[key][i].forEach(x=>xs.add(x));});
+      render();
+    });
+    for (const id of ["universalX","universalY","universalBlind"]) get(id).addEventListener("input",render);
+    render();
+  }
+  commonDetector();
   return show;
 }
