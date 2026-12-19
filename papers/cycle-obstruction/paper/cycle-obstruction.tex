@@ -356,17 +356,28 @@ where the subtracted projector is zero for unoccupied $x$. Averaging its transla
 
 Marvian and Spekkens \cite[Props.~4--5]{modes} bound the trace norms of $U(1)$ modes, including recorded outcomes. Section 1 uses the product of the site rotations. Here the rank-one blocks of the pure-state mode have orthogonal domains and ranges, so the norm is exactly the sum in Section 1. Schuch, Verstraete and Cirac \cite{schuch} distinguish particle-number fluctuations from entanglement within a sector. These tools help identify the ceiling and the resources. They leave its joint local attainability open.
 
+\sub{Clock synchronization and distributed sensing}
+Jozsa et al. \cite{jozsa} use shared entanglement to synchronize two clocks. K\'om\'ar et al. \cite{komar} combine distant clocks to stabilize a common time scale. Here each station keeps one ladder. A common rotation is invisible, and we ask which phase \emph{differences} can attain their individual ceilings in the same run.
+
+The first circular moment also measures interferometric sharpness \cite{berry}. Two equally likely errors separated by $\pi$ cancel in that moment, however narrow the two peaks. The score therefore depends on the whole error distribution under a uniform prior. Network sensing studies when entangled probes or joint readout improve precision \cite{proctor}. As emphasized in multiphase interferometry \cite{gorecki}, local quantum Fisher information alone cannot settle a global estimation problem. We fix the probes and compare local and joint readout on that same input.
+
+\clearpage
 \sub{The ring and the two circulating configurations}
 Abiuso et al. \cite[Supplement IV, Eqs.~(S56)--(S57)]{abiuso} use one balanced single-photon state on each edge of an arbitrary ring. They compare a specified optical experiment with a classical independent-source model. This is the same $D=1$ input. The experiment fixes the local readouts and asks whether the resulting distribution can be simulated.
 
 Renou and Beigi \cite{renou} develop rigidity for independent sources distributing a fixed number of tokens. On the triangle, six assignments give distinct permutations of $(0,1,2)$ and two give $(1,1,1)$ \cite[Eqs.~(14)--(17)]{sekatski}. Boreiri et al. give the interference term for the latter in \cite[App.~B, Eqs.~(B31)--(B32)]{boreiri} and a unique assignment in Eq.~(B38). Horvat et al. \cite[App.~C, Eqs.~(C10)--(C15)]{horvat} also relate equal local counts to phase differences on loops.
 
-\textbf{Where the implication stops.} Refuting an independent classical explanation is a different task from optimizing quantum measurements with globally recorded outcomes. The network experiments establish the configuration structure, while the clock proof needs a constraint on every allowed measurement.
+Network Bell tests ask whether independent classical sources can explain an observed distribution \cite{tavakoli}. Network entanglement criteria ask which states local maps can prepare from smaller sources with shared randomness \cite{navascues}. Our input already comes from bipartite sources. We optimize the scores over measurements, keep every outcome and allow the stations to pool their records.
 
 \sub{Network transformations}
 Spee and Kraft \cite[Observation 2]{spee} exhibit targets on cycles that finite-round LOCC cannot reach in a rank-preserving setting. This is a close precedent for a distinction between trees and cycles. At a station receiving two binary links, compression to one nondegenerate ladder reduces the local dimension in use from four to at most three. Moreover, the phase task optimizes over all permitted outputs. The earlier examples alone do not resolve it.
 
 Develin and Sullivant \cite[Sec.~2.1, $K_3$]{develin} give the related quartic identity for a binary graph model. The product proof in Section 4 uses additional inputs with unmatched endpoint labels. The partial-transpose proof instead uses positivity in several groupings of the same local registers.
+
+\sub{Which operations does the obstruction exclude?}
+Marvian \cite{locality} shows that local symmetric gates can fail to generate all globally symmetric unitaries. Our stations can also measure, communicate and condition corrections on outcomes. Section 8 moves the question to the effects of the resulting measurement.
+
+Yu, Duan and Ying \cite{ppt} study bipartite state discrimination with PPT measurements. Here we impose positivity after transposition on \emph{every} subset of stations. Each choice gives a triangle inequality on the same product labels. Section 10 changes the transposed subset from one segment to the next to bound two Fourier scores at once. The bound applies to the larger PPT class, even when no LOCC implementation of the measurement is known.
 
 \head{14}{References and verification status}
 \sub{Proofs and checks}
@@ -417,6 +428,8 @@ Develin and Sullivant \cite[Sec.~2.1, $K_3$]{develin} give the related quartic i
 \doi{10.1103/PhysRevA.105.022408}{Phys. Rev. A \textbf{105}, 022408 (2022)}. \preprint{2202.00905v2}.
 \bibitem{sekatski} P. Sekatski, S. Boreiri and N. Brunner, Partial self-testing and randomness certification in the triangle network.
 \doi{10.1103/PhysRevLett.131.100201}{Phys. Rev. Lett. \textbf{131}, 100201 (2023)}. \preprint{2209.09921v2}.
+\newpage
+\item[]\hspace*{-\leftmargin}{\sffamily\large\bfseries\color{sea}References continued}
 \bibitem{boreiri} S. Boreiri, T. Kriv\'achy, P. Sekatski, A. Girardin and N. Brunner, Topologically robust quantum network nonlocality.
 \doi{10.1103/PhysRevLett.134.010202}{Phys. Rev. Lett. \textbf{134}, 010202 (2025)}. \preprint{2406.09510v1}.
 \bibitem{horvat} S. Horvat, P. A. Gu\'erin, L. Apadula and F. Del Santo, Probing quantum coherence at a distance and Aharonov--Bohm nonlocality.
@@ -425,6 +438,24 @@ Develin and Sullivant \cite[Sec.~2.1, $K_3$]{develin} give the related quartic i
 \doi{10.22331/q-2024-03-14-1286}{Quantum \textbf{8}, 1286 (2024)}. \preprint{2105.01090v3}.
 \bibitem{develin} M. Develin and S. Sullivant, Markov bases of binary graph models.
 \doi{10.1007/s00026-003-0196-9}{Ann. Comb. \textbf{7}, 441--466 (2003)}. \preprint{math/0308280v1}.
+\bibitem{jozsa} R. Jozsa, D. S. Abrams, J. P. Dowling and C. P. Williams, Quantum clock synchronization based on shared prior entanglement.
+\doi{10.1103/PhysRevLett.85.2010}{Phys. Rev. Lett. \textbf{85}, 2010--2013 (2000)}. \preprint{quant-ph/0004105v3}.
+\bibitem{komar} P. K\'om\'ar, E. M. Kessler, M. Bishof, L. Jiang, A. S. S{\o}rensen, J. Ye and M. D. Lukin, A quantum network of clocks.
+\doi{10.1038/nphys3000}{Nat. Phys. \textbf{10}, 582--587 (2014)}. \preprint{1310.6045v1}.
+\bibitem{berry} D. W. Berry and H. M. Wiseman, Optimal states and almost optimal adaptive measurements for quantum interferometry.
+\doi{10.1103/PhysRevLett.85.5098}{Phys. Rev. Lett. \textbf{85}, 5098--5101 (2000)}. \preprint{quant-ph/0009117v2}.
+\bibitem{proctor} T. J. Proctor, P. A. Knott and J. A. Dunningham, Multiparameter estimation in networked quantum sensors.
+\doi{10.1103/PhysRevLett.120.080501}{Phys. Rev. Lett. \textbf{120}, 080501 (2018)}. \preprint{1707.06252v2}.
+\bibitem{gorecki} W. G\'orecki and R. Demkowicz-Dobrza\'nski, Multiple-phase quantum interferometry: real and apparent gains of measuring all the phases simultaneously.
+\doi{10.1103/PhysRevLett.128.040504}{Phys. Rev. Lett. \textbf{128}, 040504 (2022)}. \preprint{2107.10863v3}.
+\bibitem{tavakoli} A. Tavakoli, A. Pozas-Kerstjens, M.-X. Luo and M.-O. Renou, Bell nonlocality in networks.
+\doi{10.1088/1361-6633/ac41bb}{Rep. Prog. Phys. \textbf{85}, 056001 (2022)}. \preprint{2104.10700v3}.
+\bibitem{navascues} M. Navascu\'es, E. Wolfe, D. Rosset and A. Pozas-Kerstjens, Genuine network multipartite entanglement.
+\doi{10.1103/PhysRevLett.125.240505}{Phys. Rev. Lett. \textbf{125}, 240505 (2020)}. \preprint{2002.02773v3}.
+\bibitem{locality} I. Marvian, Restrictions on realizable unitary operations imposed by symmetry and locality.
+\doi{10.1038/s41567-021-01464-0}{Nat. Phys. \textbf{18}, 283--289 (2022)}. \preprint{2003.05524v3}.
+\bibitem{ppt} N. Yu, R. Duan and M. Ying, Distinguishability of quantum states by positive operator-valued measures with positive partial transpose.
+\doi{10.1109/TIT.2014.2307575}{IEEE Trans. Inf. Theory \textbf{60}, 2069--2079 (2014)}. \preprint{1209.4222v2}.
 \end{thebibliography}
 \endgroup
 \end{document}
