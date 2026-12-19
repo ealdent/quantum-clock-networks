@@ -1,0 +1,5 @@
+n=3 full position space=1125 clean=12 distance=1 arrivals=1 witness=0.083333333
+n=4 full position space=10000 clean=28 distance=2 arrivals=1 witness=0.035714286
+n=5 full position space=78125 clean=55 distance=2 arrivals=4 witness=0.072727273
+n=6 full position space=562500 clean=96 distance=3 arrivals=4 witness=0.041666667
+14 routes, 11 pure reference-spin inputs each, vacuum retained

@@ -4,5 +4,10 @@
 
 - [Paper I · Cycle obstruction](papers/cycle-obstruction/AUTHORSHIP.md) includes the review of the original draft by Anthropic's Claude and the resulting revisions.
 - [Paper II · Ring readout](papers/ring-readout/AUTHORSHIP.md) describes the subsequent resource bounds, numerical checks and partial Lean proof.
+- The [companion studies](studies/README.md) preserve the contributions and review status stated in each original private draft and package. These follow-up notes do not supersede the distributed papers.
+
+OpenAI’s Codex reconciled the supplied material, wrote the [searchable guide](explainer/index.html) and verification tools, and reran the formal and computational checks. It contributed the [additional Lean proofs](studies/formal/README.md), including the finite matrix matching inequality and the [ring cost proof](studies/formal/RING_COST.md). The latter includes the physical reduction, the uniform loss argument, the passage to score limits, a finite achieving receiver and the six-station obstruction.
+
+At Jason’s request Codex also developed the [stationary clock extensions](studies/formal/EMERGENCE.md), their Lean formalizations, the additional numerical checks under `studies/formal/` and the corresponding interactive experiments. This includes the tests of coherent order, internal settings, conditional dynamics, clock resources and static preparation. The supplied [internal interventions draft](studies/internal-interventions/README.md) credits ChatGPT with the candidate arguments, Lean files and tests. Codex integrated the package and added the corresponding interactive comparisons. These additions have not been independently reviewed.
 
 The manuscripts are working drafts for verification. Neither the AI assistance nor the finite checks establish priority or independent peer review.

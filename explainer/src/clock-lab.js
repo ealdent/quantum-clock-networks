@@ -1,0 +1,884 @@
+"use strict";
+
+// The blind decoder is given an output word with null for a missing record.
+// The generating origin never enters the test of candidate explanations.
+function createClockLab(clocks) {
+  const panel = document.getElementById("clockLab");
+  const get = id => document.getElementById(id);
+  const each = (selector, fn) => panel.querySelectorAll(selector).forEach(fn);
+  const pct = x => x === 0 ? "0%" : (100*x).toFixed(x < .001 ? 5 : 2) + "%";
+  const ints = n => Array.from({length:n}, (_, i) => i);
+  const sites = ints(6);
+  const next = i => (i+1)%6;
+  const prev = i => (i+5)%6;
+  const set = (id, s) => { get(id).textContent = s; };
+  function choices(menu, count, selected) {
+    menu.replaceChildren(...ints(count).map(i => new Option(String(i), String(i))));
+    menu.value = Math.min(selected, count-1);
+  }
+  function show(name, test) {
+    const known = Array.from(panel.querySelectorAll("[data-pane]")).some(p => p.dataset.pane === name);
+    if (!known) name = "records";
+    each("[data-lab]", b => b.setAttribute("aria-pressed", b.dataset.lab === name));
+    each("[data-pane]", p => { p.hidden = p.dataset.pane !== name; });
+    if (name === "bell") {
+      bellTest = ["order","payload","trial","neighbors"].includes(test) ? test : "order";
+      if (test) {
+        get("bellAxis").value = "fixed";
+        get("bellCopy").value = "arrows";
+        get("bellSize").value = 6;
+        get("bellKeep").value = 100;
+      }
+      bell();
+    }
+    if (name === "twins") {
+      meter = ["balanced","matched","local"].includes(test) ? test : "wall";
+      twins();
+    }
+    if (name === "register") {
+      source = ["time","energy"].includes(test) ? test : "shared";
+      if (test) get("bankB").value = 0;
+      banks();
+    }
+    return known;
+  }
+  each("[data-lab]", b => b.onclick = () => {
+    show(b.dataset.lab);
+    history.replaceState(null, "", "#time?lab=" + b.dataset.lab);
+  });
+
+  // In each diagram, edge i joins i to its clockwise neighbor.
+  const point = (i, r) => [160+r*Math.sin(i*Math.PI/3), 156-r*Math.cos(i*Math.PI/3)];
+  function arrow(x, y, angle, length, cls, width = 3) {
+    return `<g transform="translate(${x} ${y}) rotate(${angle})" class="${cls}">
+      <path d="M0 0H${length-5}" stroke="currentColor" stroke-width="${width}" stroke-linecap="round"/>
+      <path d="M${length-11} -6L${length+1} 0L${length-11} 6Z" fill="currentColor"/></g>`;
+  }
+  function draw(id, desc, nodes, edges, value, label) {
+    const word = nodes.map((b,i) => i + " " + (b === null ? "empty" : b)).join(", ");
+    const lines = sites.map(i => {
+      const [x,y] = point(i, 109), [u,v] = point(next(i), 109);
+      if (edges[i] === 0) return `<path class="lab-track" d="M${x} ${y}L${u} ${v}"/>`;
+      if (edges[i] === null) return `<path class="lab-doubt" d="M${x} ${y}L${u} ${v}"/>
+        <circle cx="${(x+u)/2}" cy="${(y+v)/2}" r="12" fill="#f5e0ce"/>
+        <text class="lab-question" x="${(x+u)/2}" y="${(y+v)/2+6}">?</text>`;
+      const d = edges[i];
+      return arrow((x+u)/2-d*(u-x)*.25, (y+v)/2-d*(v-y)*.25,
+        Math.atan2(d*(v-y),d*(u-x))*180/Math.PI, 54.5, "clock-solid");
+    }).join("");
+    const circles = nodes.map((b, i) => {
+      const [x,y] = point(i, 109), [u,v] = point(i, 141);
+      return `<circle class="lab-node${b === null ? " lab-empty" : ""}" cx="${x}" cy="${y}" r="20"/>
+        <text class="lab-index" x="${u}" y="${v+5}">${i}</text>
+        <text class="lab-symbol" x="${x}" y="${y+7}">${b ?? "–"}</text>`;
+    }).join("");
+    const route = edges.map((e,i) => e === null ? i+" to "+next(i)+" disputed" :
+      e ? (e>0 ? i+" to "+next(i) : next(i)+" to "+i) : "").filter(Boolean).join(", ");
+    get(id).innerHTML = `<title id="${desc}">${word}. ${route || "No arrows"}. ${value} ${label}</title>
+      ${lines}${circles}<text class="lab-number" x="160" y="157">${value}</text>
+      <text class="lab-index" x="160" y="179">${label}</text>`;
+  }
+
+  function writeBits(p, first, size, at) {
+    const y = Array(6).fill(null);
+    const edges = Array(6).fill(0);
+    if (size) {
+      const t = (first+at)%6;
+      y[t] = p[t];
+      for (let r = 0; r+1 < size; r++) edges[(first+r)%6] = r < at ? -1 : 1;
+      for (let k = 1; k < size; k++) {
+        const r = (t+k)%6, l = (t-k+6)%6;
+        if (at+k < size) y[r] = p[r] ^ y[prev(r)];
+        if (at-k >= 0) y[l] = p[l] ^ y[next(l)];
+      }
+    }
+    return {y, edges, root:(first+at)%6};
+  }
+
+  function decode(p, y) {
+    const size = y.filter(b => b !== null).length;
+    const first = size ? sites.find(i => y[i] !== null && y[prev(i)] === null) : 0;
+    // With unobserved settings, every candidate can be re-encoded.
+    const fits = ints(size || 6).map(k => writeBits(p || sites.map(() => 0), first, size, k))
+      .filter(a => !p || a.y.every((v,i) => v === y[i]));
+    const edges = sites.map(i => fits.every(a => a.edges[i] === fits[0].edges[i]) ? fits[0].edges[i] : null);
+    return {roots:fits.map(a => a.root), edges, certain:edges.filter(Boolean).length};
+  }
+
+  const origin = get("recordOrigin"), length = get("recordSize"), arm = get("recordArm");
+  choices(origin, 6, 0);
+  choices(length, 6, 5);
+  choices(arm, 5, 3);
+  let bits = "001101";
+  function records() {
+    const p = [...bits].map(Number), t = +origin.value, m = +length.value, a = +arm.value;
+    const hidden = get("recordHide").checked;
+    const back = Math.max(m-1-a, 0);
+    const word = writeBits(p, (t+6-back)%6, m, back);
+    const count = Math.max(0,m-1);
+    const answer = decode(hidden ? null : p, word.y);
+    draw("recordRing","recordDesc",word.y,answer.edges,answer.certain+" / "+count,"arrows known");
+    set("recordRoots", m ? (answer.roots.length === 1 ? "Only origin " : "Possible origins · ") +
+      answer.roots.join(", ") : "All six origins fit");
+    set("recordNote", !m ? "No clock has written yet." : !count ? "There is one record and no edge." :
+      hidden ? "With unknown inputs any active site can reproduce all the outputs." :
+      answer.certain === count ? "Every arrow is forced by the visible bits." :
+      "Each disputed edge can point either way without changing any visible bit.");
+    set("recordActual", m ? "The actual origin is "+t+". Counterclockwise steps · "+back :
+      "No source has activated. The free wall sits at "+t+".");
+    each("#recordBits button", (b,i) => {
+      b.querySelector("b").textContent = p[i];
+      b.setAttribute("aria-pressed", p[i] === 1);
+      b.setAttribute("aria-label", "Site " + i + ", input " + p[i] + ". Toggle input.");
+    });
+    each("[data-bits]", b => b.setAttribute("aria-pressed", b.dataset.bits === bits));
+    // The rate is the exact prior mean for this setting, without conditioning.
+    let sum = 0, perfect = 6;
+    for (const start of sites) {
+      for (let size = 1; size <= 5; size++) {
+        for (let k = 0; k < size; k++) {
+          const {y} = writeBits(p,start,size,k);
+          const c = decode(hidden ? null : p,y).certain;
+          sum += c;
+          if (c === size-1) perfect++;
+        }
+      }
+    }
+    set("recordRate", `Mean known · ${(sum/96).toFixed(3)} of 2.5 arrows. Complete in ${perfect}/96 histories.`);
+    return {known:answer.certain, roots:answer.roots, outputs:word.y};
+  }
+  for (const i of sites) {
+    const button = document.createElement("button");
+    button.innerHTML = `<span>${i}</span><b></b>`;
+    button.onclick = () => {
+      bits = bits.slice(0,i)+(1-Number(bits[i]))+bits.slice(i+1);
+      records();
+    };
+    get("recordBits").append(button);
+  }
+  each("[data-bits]", b => b.onclick = () => { bits = b.dataset.bits; records(); });
+  origin.onchange = arm.onchange = get("recordHide").onchange = records;
+  length.onchange = () => {
+    choices(arm, Math.max(1, +length.value), +arm.value);
+    arm.disabled = +length.value < 2;
+    records();
+  };
+  records();
+
+  let writing = "120000";
+  function mask(i) { return Math.max(0, Number(writing[i])-1); }
+  function occupied(i) { return writing[i] !== "0"; }
+  function locked(i) { return !!((mask(prev(i)) & 2) || (mask(next(i)) & 1)); }
+  function redraw(message = "") {
+    const m = sites.filter(occupied).length;
+    const edges = sites.map(i => mask(next(i)) & 1 ? 1 : mask(i) & 2 ? -1 : 0);
+    const x = sites.map(i => !occupied(i) ? null : locked(i) ? "×" : "✓");
+    const probability = clocks.weights[writing] || 0;
+    draw("writeRing","writeDesc",x,edges,pct(probability),"flip weight");
+    each("#writeSites button", (b,i) => {
+      b.setAttribute("aria-pressed", occupied(i));
+      b.setAttribute("aria-label", `Site ${i}. ${locked(i) ? "In use" : occupied(i) ? "Erase record" : "Write record"}.`);
+      b.querySelector("b").textContent = locked(i) ? "×" : occupied(i) ? "−" : "+";
+      b.classList.toggle("blocked", locked(i));
+    });
+    each("[data-word]", b => b.setAttribute("aria-pressed", writing === b.dataset.word));
+    set("writeStat", m+" / 6 occupied · " + edges.filter(Boolean).length + " receipts");
+    const loop = writing === "222222" || writing === "333333";
+    set("writeNote", message || (loop ? "Every site is cited. The loop is consistent locally, yet unreachable from blank." :
+      "Choose + to write, − to erase. A cross means another site relies on that record."));
+    const q = +get("wallColors").value;
+    const roots = [...writing].filter(k => k === "1").length;
+    const legal = m < 6 && roots === 1 && !writing.includes("4");
+    const weight = q === 2 ? (!m || loop ? 1/3 : 0) : !m ? 6/96 : legal ? 1/96 : 0;
+    const why = q === 2 ? "The rule closes. Only blank and the two full loops contribute in this control." :
+      (q === 4 ? "Two independent ground modes. " : "One ground ray. ") +
+      (!m ? "The origin can sit at any empty site." : legal ? "One origin, at most one parent per clock." :
+       "One origin and a single open interval are required.");
+    set("writeWall", `Color model · ${pct(weight)} for this word. ${why}`);
+  }
+  for (const i of sites) {
+    const b = document.createElement("button");
+    b.innerHTML = `<span>${i}</span><b></b>`;
+    b.onclick = () => {
+      if (locked(i)) {
+        const readers = [mask(prev(i)) & 2 ? prev(i) : null, mask(next(i)) & 1 ? next(i) : null]
+          .filter(k => k !== null);
+        redraw(`Cannot erase ${i}. Cited by ${readers.join(" and ")}. Undo the readers first.`);
+        return;
+      }
+      const digit = occupied(i) ? 0 : 1+Number(occupied(prev(i)))+2*Number(occupied(next(i)));
+      writing = writing.slice(0,i)+digit+writing.slice(i+1);
+      redraw();
+    };
+    get("writeSites").append(b);
+  }
+  each("[data-word]", b => b.onclick = () => { writing = b.dataset.word; redraw(); });
+  get("wallColors").onchange = () => redraw();
+  redraw();
+
+  const nRange = get("clockN"), dRange = get("clockD");
+  const choose3 = m => m*(m-1)*(m-2)/6;
+  const volume = n => 1+n*(n-1)/2;
+  function range() {
+    const n = +nRange.value;
+    dRange.max = n-1;
+    const d = +dRange.value, B = volume(n), total = n*B;
+    set("clockSites", n);
+    set("clockSteps", d);
+    const one = k => choose3(n+1-k), both = k => one(k) + one(n-k);
+    const x = k => 42+(k-1)/(n-2)*272, y = h => 222-540*h/total;
+    const vertical = [0,10,20,30].map(r => `<path class="lab-track" d="M42 ${222-5.4*r}H314"/>
+      <text x="18" y="${226-5.4*r}" class="lab-index">${r}%</text>`).join("");
+    const ticks = [...new Set([1,Math.floor(n/2),n-1])].map(k =>
+      `<text class="lab-index" x="${x(k)}" y="242">${k}</text>`).join("");
+    function series(f, color) {
+      const points = ints(n-1).map(k => x(k+1)+","+y(f(k+1))).join(" ");
+      return `<g class="${color}"><polyline fill="none" stroke="currentColor" stroke-width="2.5" points="${points}"/>
+        <circle cx="${x(d)}" cy="${y(f(d))}" r="5" fill="currentColor" stroke="white" stroke-width="1.5"/></g>`;
+    }
+    get("routePlot").innerHTML = `<title id="plotDesc">${n} sites, ${d} steps. Both directions ${pct(both(d)/total)}. One lane ${pct(one(d)/total)}.</title>
+      <text class="lab-index" x="174" y="22">Unconditional probability</text>${vertical}${ticks}
+      <path class="lab-track" d="M${x(d)} 42V222"/>
+      ${series(both, "clock-solid")}${series(one,"clock-warm")}
+      <text class="lab-index" x="177" y="266">Clockwise steps to target</text>`;
+    set("routeMass", `${both(d).toLocaleString("en-US")} of ${total.toLocaleString("en-US")} histories · ${pct(both(d)/total)}`);
+    const lane = one(d)/total;
+    set("routeNote", `Clockwise lane · ${pct(lane)}. Other direction · ${pct(one(n-d)/total)}. A zero input always gives zero.`);
+    const rate = 4*Math.sin(Math.PI/n)**2;
+    const fmt = a => a.toExponential(2).replace(/e-(\d+)/, (_, digits) =>
+      " × 10⁻"+[...digits].map(d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]).join(""));
+    const tilt = n%2 === 0 && 2*d === n ?
+      ` With the triangular preparation error it takes only ${fmt(6/(B*(2*d*d+1)))} excess energy to lower the response to ${pct(both(d)/total*3*(d-2)*(2*d-1)/(10*(2*d*d+1)))}.` :
+      " Choose the farthest target at an even size to see the effect of a preparation error.";
+    set("routeGap", `Gap bounds · ${fmt(rate/B/(1+n*rate))} to ${fmt(rate/B)}.${tilt}`);
+  }
+  nRange.oninput = () => {
+    if (+dRange.value === Math.floor((Number(dRange.max)+1)/2)) {
+      dRange.max = +nRange.value-1;
+      dRange.value = Math.floor(+nRange.value/2);
+    }
+    range();
+  };
+  dRange.oninput = range;
+  function far(n) {
+    nRange.value = n;
+    dRange.max = n-1;
+    dRange.value = Math.floor(n/2);
+    range();
+  }
+  get("clockFar").onclick = () => far(+nRange.value);
+  get("clockSmall").onclick = () => far(6);
+  get("clockLarge").onclick = () => far(320);
+  range();
+
+  function hands() {
+    const n = +get("handN").value;
+    get("handD").max = n-2;
+    get("handD").min = 2-n;
+    const d = +get("handD").value, amp = +get("spinState").value;
+    const corrected = get("axisReset").checked;
+    const theta = corrected ? 0 : Math.PI * ({parity:1, quarter:.5, half:1/n, turn:2/n})[get("spinStep").value];
+    const count = k => Math.floor((n-Math.abs(k))/2)+Number(!k);
+    const avg = amp*ints(n-1).reduce((s,k) => s+(k ? 2 : 1)*count(k)*Math.cos(k*theta), 0)/volume(n);
+    const angle = d*theta, deg = Math.round(Math.atan2(Math.sin(angle),Math.cos(angle))*180/Math.PI);
+    set("handSites", n);
+    set("handLag", d > 0 ? "+"+d : d);
+    set("handStat", `Lag probability · ${count(d)}/${volume(n)} or ${pct(count(d)/volume(n))}`);
+    const resolved = amp === 1 ? "Above the separable ceiling." : "At the separable ceiling.";
+    const residual = Math.abs(avg)<.0005 ? "0.000" : avg.toFixed(3);
+    set("handNote", `Known lag · ${deg}°, contrast ${amp.toFixed(1)}. ${resolved} Ignoring lag gives ${residual} on the real axis.`);
+    function phasor(value, radians, cls, width) {
+      if (Math.abs(value)<.10) {
+        return `<circle cx="${160+value*111}" cy="141" r="4" fill="currentColor" class="${cls}"/>`;
+      }
+      return arrow(160,141,value < 0 ? 180 : -radians*180/Math.PI,111*Math.abs(value),cls,width);
+    }
+    get("handPlot").innerHTML = `<title id="handDesc">${deg} degrees, fringe ${amp}, unresolved ${residual}</title>
+      <circle cx="160" cy="141" r="111" fill="#fcfcf6" stroke="#a4c3b6"/>
+      <circle cx="160" cy="141" r="55.5" fill="none" stroke="#8b9e9a" stroke-dasharray="4 4"/>
+      <path class="lab-track" d="M49 141H271M160 30V252"/>
+      <text class="lab-index" x="292" y="146">1</text><text class="lab-index" x="28" y="146">−1</text>
+      <text class="lab-index" x="160" y="18">i</text><text class="lab-index" x="160" y="274">−i</text>
+      ${phasor(amp,angle,"clock-solid",6)}${phasor(avg,0,"clock-warm",3)}
+      <circle cx="160" cy="141" r="2.5" fill="#264a4b"/>`;
+  }
+  each('[data-pane="hands"] input,[data-pane="hands"] select', el => el.oninput = hands);
+  hands();
+
+  // Traverse the actual orbits, including the second one for q=4.
+  // The prepared amplitude is constant across all 16 records at a given pair.
+  const step = get("hiddenStep");
+  const gcd = (a, b) => b ? gcd(b, a%b) : a;
+  function hidden() {
+    const q = +get("hiddenCount").value, prep = get("hiddenMode").value;
+    const g = gcd(6, q), L = 6*q/g;
+    step.max = L-1;
+    const k = +step.value;
+    const modes = ints(g).map(a => ints(L).map(j => {
+      const t = j%6, c = (j+a)%q;
+      const angle = prep === "winding" ? 2*Math.PI*j/L : 0;
+      const r = prep === "tilt" ? Math.min(t, 6-t) : 1;
+      return {t, c, angle, r, x:r*Math.cos(angle), y:r*Math.sin(angle)};
+    }));
+    const rows = modes.flat();
+    let total = 0, hits = 0, overlap = 0, kinetic = 0;
+    for (const wave of modes) {
+      let real = 0, imag = 0;
+      wave.forEach(({t,r,x,y}, j) => {
+        real += x;
+        imag += y;
+        const b = wave[(j+1)%L];
+        kinetic += (x-b.x)**2 + (y-b.y)**2;
+        total += r*r;
+        // Nonblank records have two arm lengths adding to at most four.
+        // An arm must pass through 0 and continue another three steps.
+        for (let left=0; left<=4; left++) for (let right=0; right+left<=4; right++) {
+          if (left >= t+3 || right >= (6-t)%6+3) hits += r*r;
+        }
+      });
+      overlap += (real**2 + imag**2)/L;
+    }
+    const hit = hits/(2*volume(6)*total), energy = kinetic/(volume(6)*total);
+    const a = modes[0][k], b = modes[0][(k+1)%L];
+    const move = `(${a.t}, ${a.c}) → (${b.t}, ${b.c})`;
+    const gap = 4*Math.sin(Math.PI/L)**2;
+    const info = `${g === 1 ? "One cycle" : "Two cycles"} of length ${L}.`;
+    set("slideLabel", `${k+1} / ${L}`);
+    set("slideNote", `${move}. ${info} Both indices advance by one.`);
+    set("hiddenRead", `Joint hit · 1/${Math.round(1/hit)} or ${pct(hit)}`);
+    set("hiddenState", `Ground-space probability · ${pct(overlap/total < 1e-14 ? 0 : overlap/total)}. Excess energy · ${energy.toFixed(6)}.`);
+    const explanation = {
+      winding:"The phases add to zero on every cycle. This wave is orthogonal to all ground states, yet even interference tests on the inputs and records see no change.",
+      flat:"Each pair has equal amplitude. Every ground wave gives the same input and record statistics, even with two independent cycles.",
+      tilt:"Moving weight away from site 0 removes most successful paths. This change is visible without measuring any bond color."
+    };
+    set("hiddenExplain", explanation[prep] + ` Gap bounds · ${(gap/(16*(1+6*gap))).toFixed(6)} to ${(gap/16).toFixed(6)}.`);
+    const col = i => 68+i*44, row = i => 63+i*(q === 7 ? 37 : 45);
+    const label = (x,y,s) => `<text class="lab-index" x="${x}" y="${y}">${s}</text>`;
+    const grid = rows.map(site => {
+      const {t,c,angle,r} = site, radius = 15*r/(prep === "tilt" ? 3 : 1);
+      const active = site === a || site === b;
+      return `<g transform="translate(${col(t)} ${row(c)})">
+        <rect x="-18" y="-18" width="36" height="36" rx="8" fill="${active ? '#fce9d7' : '#e5eee7'}" stroke="${active ? '#ad5225' : 'none'}" stroke-width="${site === a ? 2.5 : 1.3}"/>
+        ${r ? `<circle r="${radius}" fill="${active ? '#e6ad84' : '#a5d3c2'}"/>
+        <g transform="rotate(${-angle*180/Math.PI})"><path d="M0 0H${radius-1}" stroke="#103e39" stroke-width="2.2"/>
+        <circle cx="${radius-1}" r="2.5" fill="#103e39"/></g>` : `<circle r="2" fill="#859c93"/>`}
+      </g>`;
+    }).join("");
+    const gridPlot = get("phaseGrid");
+    gridPlot.setAttribute("viewBox", `0 0 320 ${row(q-1)+25}`);
+    gridPlot.innerHTML = `<title id="hiddenDesc">${info} Slide ${move}. ${explanation[prep]}</title>
+      ${label(178,15,"Wall position")}${sites.map(i => label(col(i),36,i)).join("")}
+      <g transform="translate(14 ${row((q-1)/2)}) rotate(-90)">${label(0,0,"Bond color")}</g>
+      ${ints(q).map(i => label(33,row(i)+5,i)).join("")}${grid}`;
+  }
+  each('[data-pane="hidden"] select', el => el.onchange = hidden);
+  step.oninput = hidden;
+  hidden();
+  // Each point is a new four-setting experiment with one fixed preparation.
+  // The curve varies the fraction of untouched trials between experiments.
+  let bellTest = "order";
+
+  // The height is zero at the blank, then increases by 1/k. At level
+  // k there are k possible records. Exactly one misses the chosen partner.
+  function lowEnergy(n, B) {
+    let h = 1, J = 0, missed = 0, tv = 1/B;
+    const squares = [];
+    for (let k=1; k<n; k++) {
+      if (k > 1) h += 1/(k-1);
+      J += k*h*h;
+      missed += h*h;
+      squares.push(h*h);
+    }
+    squares.forEach((x, j) => { tv += (j+1)*Math.abs(x/J-1/B); });
+    return {energy:(2*h-1)/J, tv:tv/2, exchange:1-missed/J};
+  }
+
+  function localBell(n, b, tuned) {
+    const K = n-2, R = (K+5)/3, B = volume(n);
+    // Compute the Bell excess separately, including very small positive
+    // values near the cutoff. d and s are the two signed sines on side A.
+    let a = 1, d = 0, c = Math.min(1, n/(2*K)), s = Math.sqrt(1-c*c);
+    if (n === 4) [a,d,c,s] = [24/25,-7/25,4/5,3/5];
+    const gain = () => (K*b-2)*s*s - 2*K*b*d*s - K*(b+R)*d*d -
+      2*(1-c)**2 - K*(a-c)**2 - K*(K-1)/3*(1-a)**2;
+    if (tuned) {
+      // The constructive threshold test and the one-angle optimum.
+      // Use the better of these and the original calibration.
+      const original = {a,d,c,s,gain:gain()};
+      const slope = b/(b+R);
+      s = Math.sqrt(Math.max(0, (K*b*(1+slope)-2)/(2*(K+5))));
+      d = -slope*s;
+      a = Math.sqrt(1-d*d);
+      c = Math.sqrt(1-s*s);
+      const trial = {a,d,c,s,gain:gain()};
+      a = 1;
+      d = 0;
+      c = Math.min(1, (1+2/K)/(1+b));
+      s = Math.sqrt(1-c*c);
+      const best = [original,trial,{a,d,c,s,gain:gain()}].sort((x,y) => y.gain-x.gain)[0];
+      ({a,d,c,s} = best);
+    }
+    return {value:2+(n-1)/(n*B)*gain(), first:Math.atan2(d,a), second:Math.atan2(s,c)};
+  }
+
+  function bell() {
+    const order = bellTest === "order", trial = bellTest === "trial";
+    const local = bellTest === "neighbors", all = get("bellCopy").value === "full";
+    const size = get("bellSize"), keep = +get("bellKeep").value/100;
+    // Only the fixed-bond item includes the three-site negative control.
+    const prior = +size.value;
+    size.min = local ? 3 : 4;
+    size.step = local ? 1 : 2;
+    size.value = local ? prior : Math.ceil(prior/2)*2;
+    const n = +size.value;
+    set("bellRing", local ? "Ring size" : "Even ring");
+    get("bellSettings").hidden = trial;
+    get("trialData").hidden = !trial;
+    const tuned = !trial && get("bellAxis").value === "tuned";
+    const B = volume(n), Z = 1-2/B, X = 1-n/B;
+    const p = (n-1)*(n-2)/(6*B), r = p*(n-3)/n;
+    const profile = trial && lowEnergy(n, B);
+    function predicted(b) {
+      if (local) return localBell(n, b, tuned).value;
+      if (trial) return Math.SQRT2*(1+b*profile.exchange);
+      if (order) return tuned ? 2*Math.hypot(Z,b*X) : Math.SQRT2*(Z+b*X);
+      const v = all ? b : 1;
+      const term = tuned ? Math.hypot(p,v*r) : (p*p+v*r*r)/Math.hypot(p,r);
+      return 2*(1-p-(1-v)*(p-r)+term);
+    }
+    let lo = 0, hi = 1;
+    if (local && tuned) {
+      const K = n-2, R = (K+5)/3, t = K*R-2;
+      hi = 4*R/(Math.sqrt(t*t+16*K*R)+t);
+    } else {
+      for (let k=0; k<50; k++) {
+        const mid = (lo+hi)/2;
+        if (predicted(mid)>2) hi = mid;
+        else lo = mid;
+      }
+    }
+    const value = predicted(keep), delta = value-2;
+    const label = Math.abs(delta)>0 && Math.abs(delta)<.000005 ?
+      `2 ${delta>0 ? "+" : "−"} ${Math.abs(delta).toExponential(2)}` : value.toFixed(5);
+    const who = {
+      order:"One lab controls even sites, the other odd sites, including their incoming colors. A joint exchange reverses one recorded arrow. Neither lab needs a data bit.",
+      neighbors:"Only clocks 0 and 1 are measured, each with its incoming color. A root and the neighbor that read it can exchange their roles. No other site is touched.",
+      trial:"Use the alternating labs on a low-energy trial state. The environment learns just one bit in the copied trials, which lab holds the wall. The energy and all snapshot probabilities stay fixed.",
+      payload:"Two adjacent labs measure an output bit and its copy. Flipping both preserves the direction of every arrow. The other clocks are untouched."
+    };
+    set("bellWho", who[bellTest]);
+    set("bellN", n+" sites");
+    set("bellPct", Math.round(100*keep)+"%");
+    set("bellRead", `Score ${label} · ${delta > 0 ? "Above" : delta === 0 ? "At" : "Below"} 2`);
+    set("bellThreshold", predicted(0)>2 ? "Above 2 even when every arrow is copied." :
+      predicted(1)<=2 ? "These settings never exceed 2 at this size." :
+      `Above 2 for more than ${(100*hi).toFixed(2)}% untouched (rounded).`);
+    let info, note = "A stationary ground state. Retuning maximizes the score within this measurement family.";
+    if (local) {
+      const {first,second} = localBell(n, keep, tuned);
+      const degrees = angle => (angle*180/Math.PI).toFixed(2)+"°";
+      info = `Clock 0 uses ${degrees(first)} and ${degrees(second)}. Clock 1 uses the opposite angles in its own basis. Copying just the arrows suffices to erase the exchange.`;
+      note = "The graph magnifies scores around 2. Retuning takes the best of three explicit choices. This reaches the exact cutoff for the two-angle family. The maximum at each visibility may be higher.";
+    } else if (trial) {
+      set("trialEnergy", profile.energy.toFixed(6));
+      set("trialTV", pct(profile.tv));
+      info = `The sign correlation is 1. The exchange correlation is ${(keep*profile.exchange).toFixed(4)}. Copying the side of the wall suppresses exactly this second term.`;
+      note = "Both preparations have zero amplitude on the empty ring. Distance is total variation from uniform ground snapshots. Energy is above the minimum, in model units. The axes are fixed.";
+    } else if (order) {
+      info = `Sign correlation ${Z.toFixed(4)}. Exchange correlation ${(keep*X).toFixed(4)}. Copying just the arrows destroys the exchange in those trials. Copying everything has the same effect.`;
+    } else {
+      info = all ? "Copying the values destroys two contributions. Even a bit with no copy at its neighbor can lose interference." :
+        "The score stays flat. This experiment can detect a quantum bit even when every arrow has been copied. Switch to Full record to let the values leak too.";
+    }
+    set("bellWhy", info + ` Score with every trial copied · ${predicted(0).toFixed(5)}. With no copies · ${predicted(1).toFixed(5)}.`);
+    set("bellNote", note);
+    each("[data-bell]", el => el.setAttribute("aria-pressed", el.dataset.bell === bellTest));
+    each("[data-keep]", el => el.setAttribute("aria-pressed", el.dataset.keep === get("bellKeep").value));
+
+    const ticks = local ? [1.85,1.9,1.95,2,2.05] : [1,1.5,2,2.5,3];
+    const x = t => 44+248*t, y = s => 230-184*(s-ticks[0])/(ticks[4]-ticks[0]);
+    const trace = ints(101).map(i => `${i?"L":"M"}${x(i/100)} ${y(predicted(i/100))}`).join("");
+    const text = (a,d,s) => `<text class="lab-index" x="${a}" y="${d}">${s}</text>`;
+    get("bellChart").innerHTML = `<title id="bellDesc">Predicted Bell score ${label} at ${Math.round(100*keep)}% untouched. ${info}</title>
+      ${text(168,20,local ? "Bell score · detail" : "Bell score")}
+      <rect class="bell-window" x="44" y="46" width="248" height="${y(2)-46}" fill="#deeee4" rx="4"/>
+      ${ticks.map(s => text(21,y(s)+5,s)+`<path class="${s===2?"bell-rule":"lab-track"}" d="M44 ${y(s)}h248"/>`).join("")}
+      ${[0,.25,.5,.75,1].map(b => text(x(b),251,100*b+"%")).join("")}
+      ${text(168,278,"Untouched trials")}
+      <path class="bell-curve" d="${trace}"/>
+      <path class="bell-hover" d="M${x(keep)} ${y(value)}V230"/>
+      <circle cx="${x(keep)}" cy="${y(value)}" r="6.5" fill="var(--sea)" stroke="white" stroke-width="2"/>`;
+  }
+  each("[data-bell]", el => el.onclick = () => {
+    bellTest = el.dataset.bell;
+    bell();
+    history.replaceState(null, "", "#time?lab=bell&test="+bellTest);
+  });
+  each("[data-keep]", el => el.onclick = () => { get("bellKeep").value = el.dataset.keep; bell(); });
+  each('[data-pane="bell"] select', el => el.onchange = bell);
+  each('[data-pane="bell"] input', el => el.oninput = bell);
+  bell();
+
+  // Keep the wall index even when no clock has written. In each of the
+  // 96 pictures a single flip leaves the legal subspace. The joint flip
+  // of the two rows RL or TR has an equally weighted partner.
+  function observerMeans(k, l) {
+    function diagonal(side, question, row) {
+      const sign = side ? -1 : 1, c = question ? .75 : 1;
+      if (row === "R") return sign*c;
+      if (row === (side ? "L" : "T")) return -sign*c;
+      return (row === "D" && !question) ? -sign : sign;
+    }
+    const inputs = sites.map(() => 0);
+    let x = 0, y = 0, z = 0, total = 0;
+    for (const first of sites) for (const count of sites) for (const at of ints(count || 1)) {
+      const {y:values, edges} = writeBits(inputs, first, count, at);
+      const row = i => values[i] === null ? "D" : edges[prev(i)] === 1 ? "L" :
+        edges[i] === -1 ? "T" : "R";
+      const a = diagonal(0, k, row(0)), b = diagonal(1, l, row(1));
+      x += a;
+      y += b;
+      z += a*b;
+      if (k && l && ["RL","TR"].includes(row(0)+row(1))) z -= 7/16;
+      total++;
+    }
+    return [x/total, y/total, z/total];
+  }
+  const pairs = ["00","01","10","11"];
+  const means = pairs.map(ij => observerMeans(+ij[0], +ij[1]));
+  let ask = "11", force = "read";
+  function memory() {
+    each("[data-ask]", b => b.setAttribute("aria-pressed", ask === b.dataset.ask));
+    each("[data-force]", b => b.setAttribute("aria-pressed", force === b.dataset.force));
+    const eta = +get("memoryEta").value/1000;
+    const [x, y, z] = means[pairs.indexOf(ask)];
+    const score = eta*eta*means.reduce((acc, v, j) => acc+(j === 3 ? -1 : 1)*v[2], 0);
+    function cell(a, b) {
+      if (!a && !b) return (1-eta)**2;
+      if (!a || !b) return (1-eta)*eta*(1+a*x+b*y)/2;
+      return eta*eta*(1+a*x+b*y+a*b*z)/4;
+    }
+    const signs = [0, 1, -1], names = ["Blank", "+", "−"];
+    get("answerCells").innerHTML = signs.map((a,i) =>
+      `<tr><th scope="row">${names[i]}</th>` + signs.map(b => {
+        const p = Math.max(0, cell(a,b));
+        const label = p === 0 ? "0%" : p < .00001 ? "&lt;0.001%" :
+          (100*p).toFixed(p < .01 ? 3 : 2) + "%";
+        return `<td data-p="${p}" style="--mass:${Math.sqrt(p)}">${label}</td>`;
+      }).join("") + "</tr>").join("");
+    const fixes = force === "read" ? 0 : force === "both" ? 2 : 1;
+    set("answerCaption", "Answers given questions " + ask);
+    set("memoryPair", 25*2**fixes + "%");
+    set("memoryEnergy", String(fixes/2));
+    set("memoryPct", (100*eta).toFixed(1)+"%");
+    set("memoryRead", "Bell score · " + score.toFixed(6));
+    set("memoryStat", (score > 2 ? "Above" : "Within") +
+      " the classical bound of 2. Both reply in " + pct(eta*eta) + " of trials.");
+    const intro = !fixes ? "Read both fair settings. One trial in four has this pair." :
+      fixes === 1 ? "Fix " + force.toUpperCase() + " locally. The other setting remains fair." :
+      "Fix both settings. Every trial now has this pair of questions.";
+    set("memoryNote", intro+" The correlation for "+ask+" is "+(eta*eta*z).toFixed(5)+
+      ". Excess energy is measured with the original fair fields held fixed.");
+  }
+  each("[data-ask]", b => b.onclick = () => { ask = b.dataset.ask; memory(); });
+  each("[data-force]", b => b.onclick = () => { force = b.dataset.force; memory(); });
+  each("[data-eta]", b => b.onclick = () => { get("memoryEta").value = b.dataset.eta; memory(); });
+  get("memoryEta").oninput = memory;
+  memory();
+
+  function budget() {
+    const shared = get("biasShared").checked;
+    const [x,y] = ["biasA","biasB"].map(id => {
+      const control = get(id);
+      control.disabled = shared;
+      if (shared) control.value = 50;
+      set(id+"Pct", control.value+"%");
+      return +control.value/100;
+    });
+    const p = shared ? [.5,0,0,.5] : [(1-x)*(1-y), (1-x)*y, x*(1-y), x*y];
+    const v = p.map(Math.sqrt);
+    const fee = [[0,1],[0,2],[1,3],[2,3]].reduce((s,[a,b]) => s+(v[a]-v[b])**2/2,0);
+    set("biasCost", "Minimum excess · "+fee.toFixed(5));
+    set("biasLaw", pairs.map((kl,j) => kl+"  "+pct(p[j])).join("  ·  "));
+  }
+  each("#memoryBudget input", el => el.oninput = budget);
+  budget();
+  // A shape is either blank or (clockwise length, counterclockwise length).
+  // Solve the shifted shape Laplacian for its unit positive eigenvector.
+  // The sum rule recovers the small spacing without subtracting eigenvalues.
+  const twinCache = new Map();
+  function twinProfile(n) {
+    if (twinCache.has(n)) return twinCache.get(n);
+    const B = 1 + n*(n-1)/2;
+    const r = 4*Math.sin(Math.PI/n)**2;
+    const id = (a,b) => 1 + a*(n-1) - a*(a-1)/2 + b;
+    const adj = ints(B).map(() => []);
+    function link(i,j) { adj[i].push(j); adj[j].push(i); }
+    link(0,1);
+    for (let a = 0; a < n-2; ++a) {
+      for (let b = 0; a+b < n-2; ++b) {
+        link(id(a,b),id(a+1,b));
+        link(id(a,b),id(a,b+1));
+      }
+    }
+    let v = adj.map(() => 1/Math.sqrt(B)), next = v.slice();
+    for (let k=0; ; ++k) {
+      let norm=0;
+      for (let i=0; i<B; ++i) {
+        let y = (9-adj[i].length-(i ? 0 : r))*v[i];
+        for (const j of adj[i]) y += v[j];
+        next[i] = y;
+        norm += y*y;
+      }
+      norm = Math.sqrt(norm);
+      let diff=0;
+      for (let i=0; i<B; ++i) {
+        next[i] /= norm;
+        diff = Math.max(diff,Math.abs(next[i]-v[i]));
+      }
+      [v,next] = [next,v];
+      if (diff < 1e-15) break;
+      if (k > 20000) throw new Error("Clock profile did not converge");
+    }
+    const sum = v.reduce((a,b) => a+b,0);
+    const delta = r*v[0]/sum, V = sum/Math.sqrt(B);
+    // In a copied row, off-diagonal links add the degree to the second moment.
+    const copy = Math.sqrt(v.reduce((s,x,i) => {
+      const d = adj[i].length + (i ? 0 : 2);
+      return s + (((d-delta)**2+d)*x*x + (d*d+d)/B)/2;
+    },0));
+    const info = {delta,V,copy,step:2*Math.PI/(n*delta),current:v[0]**2*Math.sin(2*Math.PI/n)};
+    twinCache.set(n,info);
+    return info;
+  }
+  function twinDials(n,t,forward,wall,contrast,tuned) {
+    const w = 2*Math.PI/n;
+    function dial(cx,sign,on,title,color) {
+      const turn = (sign*t+n)%n;
+      const deg = Math.round(360*(turn>n/2 ? turn-n : turn)/n);
+      const label = !on ? "No signal" : (deg>0 ? "+" : "")+deg+"°";
+      const ticks = ints(n).map(i => `<circle cx="${cx+51*Math.sin(i*w)}" cy="${83-51*Math.cos(i*w)}"
+        r="${i===0?4:2.4}" fill="${i===0 ? '#546861' : '#99afa6'}"/>`).join("");
+      const pointer = on ? `<g transform="translate(${cx} 83) rotate(${turn*360/n})">
+        <path d="M0 0V-37" stroke="${color}" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M0 -48L-6 -33H6Z" fill="${color}"/><circle r="5" fill="${color}"/></g>` : "";
+      return `<text class="twin-label" x="${cx}" y="17">${title}</text>
+        <circle cx="${cx}" cy="83" r="51" fill="#fffef9" stroke="#b7ccc2"/>
+        ${ticks}${pointer}<text class="twin-flag" x="${cx}" y="160">${label}</text>`;
+    }
+    const probs=ints(n).map(j => (1+contrast*Math.cos((t-j)*w))/n);
+    const bar = 306/n;
+    const bars=probs.map((p,j) => {
+      const height = 48*n*p;
+      return `<g data-answer="${j}" data-prob="${p}"><title>B reads ${j} · ${(p*100).toFixed(7)}%</title>
+        <rect x="${15+(j+.1)*bar}" y="${294-height}" width="${.8*bar}" height="${height}"
+          fill="${j===t?'#0c5957':'#91beb1'}" rx="3"/>
+        <text x="${15+(j+.5)*bar}" y="315">${j}</text></g>`;
+    }).join("");
+    get("twinChart").innerHTML = `<title id="twinDesc">Two transition phases and the probability of each answer on B given A reads ${t}. ${probs.map((x,i)=>i+" at "+(x*100).toFixed(6)+"%").join(", ")}</title>
+      ${dial(83,1,forward>0 && (!tuned || forward>=.5),"Forward mode","#0c5957")}
+      ${dial(253,wall?-1:1,forward<1 && (!tuned || forward<.5),"Reverse mode","#ab542e")}
+      <text class="twin-label" x="168" y="189">Ring B when A reads ${t}</text>
+      ${bars}<path d="M15 246H321" stroke="#774020" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  }
+  let meter = "wall";
+  function twins() {
+    const n = +get("twinN").value, p = +get("twinP").value/100;
+    const menu = get("twinA");
+    if (menu.length !== n) choices(menu,n,menu.length ? +menu.value : 1);
+    const t=+menu.value;
+    const {V,delta,copy,step,current}=twinProfile(n);
+    const wall=meter==="wall", local=meter==="local", tuned=meter==="matched";
+    const best=Math.max(p, 1-p);
+    const contrast=wall ? V**2 : local ? (delta*V/(n*(delta+2)))**2 : tuned ? best : .5;
+    const ok=!wall || p===0 || p===1;
+    const reverse=wall && p===0;
+    const j=(2*p-1)*current;
+    const error=p*(1-p)*V*Math.abs(Math.sin(2*Math.PI*t/n));
+    each("[data-meter]",b=>b.setAttribute("aria-pressed",b.dataset.meter===meter));
+    each("[data-forward]",b=>b.setAttribute("aria-pressed",+b.dataset.forward===Math.round(100*p)));
+    set("twinPercent",Math.round(p*100)+"%");
+    twinDials(n,t,p,wall,contrast,tuned);
+    get("twinStatus").dataset.pass=ok?"yes":"no";
+    set("twinPass",ok ? "One orbit · "+(reverse?"reverse":"forward") : "No common orbit");
+    set("twinWhy",ok ? (tuned ? "Only the "+(p>=.5?"forward":"reverse")+" mode carries a phase." :
+      p===1 || p===0 ? "Only one transition is present." :
+      "Both transitions turn together.")+" Every reading fits B’s original equation."
+      : error<1e-12 ? "The phases agree here. Try reading 1. The full set cannot fit one evolution."
+      : "The transitions turn in opposite directions. The combined error here and at label 0 is at least "+error.toPrecision(4)+".");
+    set("twinCaption",tuned ? "The selected phase relative to label 0" :
+      p===0 || p===1 ? "One populated transition" :
+      "The two phases relative to label 0");
+    set("twinVisibility",contrast<.001 ? (contrast*1e6).toPrecision(4)+" ppm" : pct(contrast));
+    set("twinAgree",((1+contrast)*100/n).toFixed(local ? 7 : 3)+"%");
+    set("twinMax",((1+best)*100/n).toFixed(3)+"%.");
+    set("twinCompare", contrast>best+1e-12 ?
+      "The wall readings agree too often to come from one orbit for this source." :
+      !ok ? "The guessing test is inconclusive here. The phases still rule out one orbit." :
+      Math.abs(contrast-best)<1e-12 ? "This readout attains the bound." :
+      "The tuned measurement can do better.");
+    set("twinCurrent",j===0 ? "0" : j.toFixed(7));
+    set("twinStep",ok ? step.toFixed(4) : "No fit");
+    set("twinNote",wall ?
+      "Read the position of a single broken color rule. Try switching from forward to an equal mix. The probabilities stay identical, even as the phase test changes."
+      : local ? "Each detector uses one wall flag and its two incident currents. Contrast is measured in parts per million. It falls as 1/n¹⁰ for this design."
+      : tuned ? "Compare the reference with the more probable winding on both rings. Ties select forward. Other trials still count. The choice uses the mixture, without knowing the direction on any trial."
+      : "Read both windings equally across each ring. The same measurement works for every mixture. Its phase convention sets the label direction.");
+    set("twinDelta",delta.toPrecision(7));
+    set("twinW",(p*V).toFixed(7));
+    set("twinFloor",(delta*p*V/2).toFixed(8));
+    set("twinCopy",copy.toFixed(6));
+    set("twinWitness","The shared preparation has zero RMS error at total energy 2 + δ. "+
+      (p>0 ? "No separable quantum source can match both measurements." :
+      "The forward test is blind to the pure reverse preparation. Use the conjugate test to detect it."));
+  }
+  get("twinN").replaceChildren(...ints(10).map(i=>new Option(String(i+3),String(i+3))));
+  get("twinN").value = 6;
+  each("#twinN, #twinA, #twinP",el=>el.oninput=twins);
+  each("[data-forward]",b=>b.onclick=()=>{ get("twinP").value=b.dataset.forward; twins(); });
+  each("[data-meter]",b=>b.onclick=()=>{
+    meter=b.dataset.meter;
+    history.replaceState(null,"","#time?lab=twins&test="+meter);
+    twins();
+  });
+  twins();
+
+  // Each label on one side has the same prior. Cell area is fixed.
+  // Color represents the conditional probability, not amplitude.
+  let source = "shared";
+  function bankTable(d, first, lag, b) {
+    const size=264/d, x=58, y=58, hit=(first-lag+d)%d;
+    const number = (val,left,top,cls="") =>
+      `<text x="${left}" y="${top}" class="${cls}">${val}</text>`;
+    const grid=ints(d).map(i => {
+      const half=(i+.5)*size;
+      const cells=ints(d).map(j => {
+        const p=((i-j+d)%d===lag?b:0)+(1-b)/d;
+        const value=pct(p);
+        return `<rect x="${x+j*size+1}" y="${y+i*size+1}" data-cell="${i}-${j}" data-prob="${p}"
+          width="${size-2}" height="${size-2}" rx="3" fill="#0c5957" opacity="${.055+.945*p}">
+          <title>Given A = ${i}, B = ${j} with probability ${value}</title></rect>`;
+      }).join("");
+      return number(i,x+half,y-10,i===hit && b>0 ? "bank-selected" : "")+
+        number(i,x-14,y+half+5,i===first ? "bank-selected" : "")+cells;
+    }).join("");
+    const target=b ? `B reads ${hit} with probability ${pct(b+(1-b)/d)}.` :
+      "All answers on B are equally likely.";
+    get("bankTable").innerHTML=`<title id="bankDesc">B given A. Selected row ${first}. ${target}</title>
+      ${number("Bank B",x+132,20,"bank-axis")}
+      <g transform="translate(17 190) rotate(-90)">${number("Bank A",0,0,"bank-axis")}</g>
+      ${grid}<rect x="${x-3}" y="${y+first*size-.5}" width="270" height="${size+1}"
+        rx="4" fill="none" stroke="#ae502b" stroke-width="2" pointer-events="none"/>`;
+    set("bankCaption","A reads "+first+". "+target);
+  }
+
+  function bankPairs(d) {
+    const width=138/(d-1), h=150/d, r=Math.min(5.8,width*.385,h*.385);
+    const pairs=ints(d).map(k => {
+      const y=26+(k+.5)*h;
+      return ints(d-1).map(i => {
+        const x=14+width*(i+.5);
+        return `<circle cx="${x}" cy="${y}" r="${r}" fill="${i<k?'#cbdad4':'#0c5957'}"/>
+          <circle cx="${x+174}" cy="${y}" r="${r}" fill="${i<k?'#ad5431':'#cbdad4'}"/>`;
+      }).join("");
+    }).join("");
+    get("bankPairs").innerHTML=`<title id="pairsDesc">${d} complementary counts, with 0 to ${d-1} excitations in bank B</title>
+      <text x="83" y="17">Bank A</text><text x="257" y="17">Bank B</text>
+      <path d="M170 24V176" stroke="#bacbc4"/>${pairs}`;
+  }
+
+  function banks() {
+    const d=+get("bankD").value, a=get("bankA"), lag=get("bankLag");
+    if (a.length!==d) {
+      choices(lag,d,lag.length ? +lag.value : 0);
+      choices(a,d,a.length ? +a.value : 1);
+    }
+    const energy=source==="energy", time=source==="time";
+    const b=energy ? +get("bankB").value/100 : 1;
+    const hit=b+(1-b)/d, accept=time ? 1/d : hit;
+    const {delta}=twinProfile(6);
+    each("[data-bank]", button=>button.setAttribute("aria-pressed",button.dataset.bank===source));
+    get("bankMix").hidden=!energy;
+    set("bankPct",Math.round(100*b)+"%");
+    bankTable(d,+a.value,+lag.value,b);
+    bankPairs(d);
+    set("bankAnswer",time ? "Same readings, different state" : b===1 ? "Exact ticks at one total energy" :
+      b>0 ? "Some coherence remains" : "Energy fixed, timing lost");
+    set("bankReason",time ? "Each trial has a matching pair of time states for the chosen offset. The joint test detects the missing coherence." :
+      b===1 ? "The readings differ by the selected offset in every trial." :
+      b>0 ? "A fraction of trials lose the phase between counts. Those answers contribute a uniform background." :
+      "Each trial still has the same total energy. Neither bank tells you the time on the other.");
+    set("bankMechanism",time ? "Discard the result of measuring A’s time. This leaves a separable lottery of correlated answers." :
+      energy ? "Record the number of excited rings and forget the result. The slider sets how often this step is skipped." :
+      "Share "+(d-1)+(d===2?" excitation":" excitations")+" between the banks. The phases of the "+d+" possibilities encode the offset.");
+    set("bankSize",d-1);
+    set("bankStep",(2*Math.PI/(d*delta)).toFixed(4));
+    set("bankHit",pct(hit));
+    set("bankTest",pct(accept));
+    set("bankComparison","Any separable source passes at most "+pct(1/d)+" of the time. "+
+      (accept>1/d+1e-12 ? "This preparation exceeds that limit." : "This preparation reaches that limit."));
+    set("bankLevels","Each column within a bank is one ring. For "+d+" ticks, each bank needs at least "+(d-1)+
+      (d===2?" ring":" rings")+" when the rings use the same two energies. The next smaller bank can correctly identify at most "+
+      pct((d-1)/d)+" of uniformly sampled labels.");
+  }
+  get("bankD").replaceChildren(...ints(11).map(i=>new Option(String(i+2),String(i+2))));
+  get("bankD").value=6;
+  each("#bankD, #bankA, #bankLag, #bankB",el=>el.oninput=banks);
+  each("[data-bank]",button=>button.onclick=()=>{
+    source=button.dataset.bank;
+    if (source==="energy") get("bankB").value=0;
+    history.replaceState(null,"","#time?lab=register&test="+source);
+    banks();
+  });
+  banks();
+
+  function selection() {
+    const d=+get("selectionD").value, a=+get("selectionA").value/100, e=+get("selectionE").value/100;
+    const r=4*Math.sin(Math.PI/(2*d))**2;
+    const hole=a-1, wave=a*r, gap=Math.min(hole,wave);
+    const pass=gap>0 ? Math.max(0,1-e/gap) : 0;
+    set("selectionTicks",d);
+    set("selectionCoupling",a.toFixed(2));
+    set("selectionExcess",e.toFixed(2));
+    set("selectionHole",hole.toFixed(4));
+    set("selectionWave",wave.toFixed(4));
+    set("selectionGap",gap<0 ? "—" : gap.toFixed(4));
+    set("selectionPass",gap<=0 ? "—" : (Math.floor(pass*10000)/100).toFixed(2)+"%");
+    const tie=Math.abs(wave-hole)<1e-10;
+    set("selectionAnswer",a<1 ? "Vacancies win" : a===1 ? "Many states tie" : tie ?
+      "Two errors tie" : hole<wave ? "The cheapest error is a vacancy" : "The cheapest error is a wave");
+    set("selectionReason",a<1 ? "Leaving a pair unexcited saves more than it costs. The synchronized clock sits above the minimum." :
+      a===1 ? "At least "+d+" orthogonal states share the lowest energy. The coupling must exceed the ring spacing to select just the clock." :
+      "The clock is the unique ground state. "+(tie ? "Losing an excitation costs as much as a drift in amplitude." :
+      hole<wave ? "One missing excitation costs less than shifting weight across the counts." :
+      "A gentle drift in amplitudes costs less than a missing excitation."));
+    set("selectionCertificate",gap<=0 ? "The minimum alone cannot certify this clock." :
+      "With six sites and four colors, the gap is "+(gap*twinProfile(6).delta).toFixed(6)+". "+
+      (pass>1/d+1e-12 ? "This energy already certifies entanglement. The minimum acceptance exceeds the separable ceiling of "+pct(1/d)+"." :
+      "This energy bound alone cannot rule out a separable preparation. The separable ceiling is "+pct(1/d)+"."));
+    const x=t=>44+91*(t-.5), y=z=>210-76*z;
+    const crossing=r<1 ? Math.min(3.5,1/(1-r)) : 3.5;
+    const waveEnd=Math.min(3.5,2.5/r);
+    const grid=[-.5,0,1,2,2.5].map(z=>`<path d="M44 ${y(z)}H317" stroke="${z===0?'#6a8279':'#c6d4cc'}"/><text x="21" y="${y(z)+5}">${z}</text>`).join("");
+    get("selectionChart").innerHTML=`<title id="selectionTitle">Energy relative to the clock. A vacancy costs ${hole.toFixed(4)} and the wave costs ${wave.toFixed(4)} spacings.</title>
+      <text x="180" y="15">Energy relative to the clock / δ</text>
+      <rect x="44" y="20" width="45.5" height="228" fill="#f9e5d8"/>
+      ${grid}
+      ${[.5,1,1.5,2,2.5,3,3.5].map(t=>`<text x="${x(t)}" y="268">${t}</text>`).join("")}
+      <text x="180" y="300">Coupling a / δ</text>
+      <g fill="none">
+        <path stroke="#9f5a3f" stroke-dasharray="4 4" d="M${x(1)} 20V248"/>
+        <path stroke="#a64c24" stroke-width="1.6" d="M44 248L317 20"/>
+        <path stroke="#006860" stroke-width="1.6" d="M44 ${y(.5*r)}L${x(waveEnd)} ${y(r*waveEnd)}"/>
+        <path stroke="#a64c24" stroke-width="4.5" d="M${x(1)} 210L${x(crossing)} ${y(crossing-1)}"/>
+        ${crossing<3.5 ? `<path stroke="#006860" stroke-width="4.5" d="M${x(crossing)} ${y(crossing*r)}L317 ${y(3.5*r)}"/>` : ""}
+        <path d="M${x(a)} 20V248" stroke="#294844" stroke-width="1.5"/>
+      </g>
+      <circle cx="${x(a)}" cy="${y(hole)}" r="6.4" fill="#a64c24" stroke="white" stroke-width="1.6"/>
+      <path transform="translate(${x(a)},${y(Math.min(2.5,wave))})" d="${wave>2.5?'M0 -7L7 5H-7Z':'M0 -7L7 0L0 7L-7 0Z'}" fill="#006860" stroke="white" stroke-width="1.5"/>`;
+  }
+  each("#selectionD, #selectionA, #selectionE",el=>el.oninput=selection);
+  selection();
+  return show;
+}

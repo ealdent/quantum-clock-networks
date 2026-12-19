@@ -1,0 +1,301 @@
+"""Generate the offline reader from the local manuscripts and the Lean audit."""
+from __future__ import annotations
+
+import argparse
+import base64
+import csv
+from collections import defaultdict
+from html import escape
+import json
+from pathlib import Path
+import re
+from runpy import run_path
+import subprocess
+
+from verify import ROOT, AUDIT, checks, integrity, proofs, reference
+
+OUT = ROOT / "explainer"
+# The two pairs of companions share packages and reference outputs.
+BOOKS = {
+    "phase": "papers/cycle-obstruction/paper/cycle-obstruction",
+    "readout": "papers/ring-readout/paper/ring-readout",
+    "cost": "studies/relational-time/Ring_Cost",
+    "time": "studies/relational-time/Relational_Time",
+    "arrow": "studies/arrow-of-time/Arrow_of_Time",
+    "choice": "studies/clock-choice/What_Survives_a_Clock_Change",
+    "order": "studies/causal-order/Causal_Order",
+    "boundary": "studies/causal-order/Bell_Boundary",
+    "loops": "studies/causal-loops/Clocks_and_Causal_Loops",
+    "observer": "studies/stationary-observers/Stationary_Observers",
+    "feedback": "studies/quantum-feedback/Quantum_Feedback",
+    "dimension": "studies/temporal-dimension/Temporal_Dimension",
+    "internal": "studies/internal-interventions/Internal_Interventions",
+}
+BY_DIR = {path.split("/")[1]: key for key, path in BOOKS.items()}
+BY_DIR["causal-order"] = "order"
+BELL_FILES = {"BellPath", "ChargeParity", "CycleWitness", "UnorientedPorts", "Orientation",
+              "RecordOrder", "OperationalCuts", "boundary_checks"}
+
+
+def book(path):
+    folder = path.relative_to(ROOT).parts[1]
+    if folder == "causal-order" and path.stem in BELL_FILES:
+        return "boundary"
+    if folder == "formal":
+        if path.stem.startswith(("Ring", "check_ring_")):
+            return "cost"
+        if path.stem != "ClockMatching" and path.stem.startswith(("Clock", "check_clock_")):
+            return "time"
+        return {"ClockMatching": "choice", "QuantumMatching": "choice"}[path.stem]
+    if folder == "relational-time" and path.stem == "ring_algebra":
+        return "cost"
+    return BY_DIR[folder]
+
+
+def expanded(path):
+    def include(match):
+        return expanded(path.with_name(match[1] + ".tex"))
+    return re.sub(r"\\input\{([\w-]+)\}", include, path.read_text())
+
+
+# The manuscripts use one bookmark per page. Preserve the authors' mathematical
+# macros but replace page-layout commands with semantic headings and quotations.
+HEAD = re.compile(r"\\(?:head|pg|page)\{([\w-]+)\}\{([^{}]+)\}")
+START = re.compile(r"\\pdfbookmark\[\d\]\{([^{}]+)\}\{(?:start|answer|front)\}")
+LAYOUT = r"""
+\newcommand{\sub}[1]{\subsection*{#1}}
+\newcommand{\hd}[1]{\subsection*{#1}}
+\newcommand{\heading}[1]{\subsection*{#1}}
+\newcommand{\capn}[1]{\par\emph{#1}\par}
+\newcommand{\point}[1]{\begin{quote}#1\end{quote}}
+\newcommand{\take}[1]{\begin{quote}#1\end{quote}}
+\newcommand{\boxtext}[1]{\begin{quote}#1\end{quote}}
+\newcommand{\smallnote}[1]{\par #1\par}
+\newcommand{\source}[3]{\par #1. \href{#2}{#3}}
+\newcommand{\result}[1]{\textbf{#1.} }
+\newcommand{\refp}[1]{[#1]}
+"""
+
+
+def pages(key):
+    stem = ROOT / BOOKS[key]
+    raw = expanded(stem.with_suffix(".tex"))
+    header, title, body = START.split(raw)
+    macros = [s for s in header.splitlines() if s.startswith(r"\newcommand")
+              and not re.match(r"\\newcommand\{\\(head|sub|heading|take|point|pg|page|hd|running|capn|refp|fig|source|result|boxtext|smallnote)\}", s)]
+    pieces = HEAD.split(body.split(r"\end{document}")[0])
+    sections = [("", title, pieces[0]), *zip(pieces[1::3], pieces[2::3], pieces[3::3])]
+    info = subprocess.check_output(["pdfinfo", stem.with_suffix(".pdf")], text=True)
+    count = int(re.search(r"^Pages:\s*(\d+)", info, re.M)[1])
+    if count != len(sections):
+        raise ValueError(f"{key}: {count} PDF pages, {len(sections)} TeX sections")
+    source = "\n".join(macros) + LAYOUT + "\n".join(
+        r"\section*{QCNpage%d}" % n + "\n" + text for n, (_, _, text) in enumerate(sections))
+    source = source.replace(r"\begingroup", "").replace(r"\endgroup", "")
+    source = re.sub(r"\\setlength\\\w+\{[^}]+\}", "", source)
+    source = re.sub(r"\\tag\{(\d+)\}", r"\\qquad(\1)", source)
+    source = re.sub(r"\\fig\{(\w+)\}", r"\\includegraphics{\1.pdf}", source)
+    source = re.sub(r"\{\\rm\s+([^{}]+)\}", r"{\\mathrm{\1}}", source)
+    result = subprocess.run(["pandoc", "--sandbox", "-f", "latex", "-t", "html5",
+                             "--math-method=mathml", "--wrap=none"], input=source, text=True,
+                            capture_output=True)
+    if result.stderr:
+        raise ValueError(f"{key}: {result.stderr}")
+    result.check_returncode()
+    html = re.split(r'<h1[^>]*>QCNpage\d+</h1>', result.stdout)
+    if len(html) != count + 1 or html[0].strip():
+        raise ValueError(f"{key}: unexpected page boundaries, {len(html)-1}/{count} {html[0][:150]}")
+    return [(no, heading, text.strip(), h.strip())
+            for (no, heading, text), h in zip(sections, html[1:])]
+
+
+def chapter(key, descriptions):
+    stem = ROOT / BOOKS[key]
+    result = []
+    for no, heading, text, html in pages(key):
+        labels = []
+
+        def figure(m):
+            source = stem.with_name(m[1])
+            alt = descriptions.pop((key, source.stem))
+            words = subprocess.check_output(["pdftotext", "-raw", str(source), "-"], text=True)
+            labels.append(dict(alt=alt, text=" · ".join(words.strip().splitlines())))
+            png = subprocess.check_output(["pdftoppm", "-png", "-singlefile", "-scale-to",
+                                           "1240", str(source)])
+            img = base64.b64encode(png).decode("ascii")
+            return (f'<a class="figure" href="../{source.relative_to(ROOT)}">'
+                    f'<img alt="{escape(alt, quote=True)}" src="data:image/png;base64,{img}"></a>')
+
+        html = re.sub(r'<embed src="([\w-]+\.pdf)"[^>]*>', figure, html)
+        html = re.sub(r' id="[^"]+"', "", html)
+        html = html.replace("2026PRIVATE DRAFT", "2026 · PRIVATE DRAFT")
+        html = html.replace("Jason Adams<span>", "Jason Adams <span>")
+        html = html.replace(' style="color: sea"', "")
+        html = html.replace(' xmlns="http://www.w3.org/1998/Math/MathML"', "")
+        if re.search(r'<(?:embed|script|object|iframe|form)\b|(?:src|href)="(?!https://|\.\./|data:image/png)', html):
+            raise ValueError(f"Unexpected markup in {key} §{no}")
+        result.append(dict(section=no, title=heading, tex=text, html=html, figures=labels))
+    return result
+
+
+def file_entry(path):
+    return dict(book=book(path), path=str(path.relative_to(ROOT)), source=path.read_text())
+
+
+def mapped_files(paths, table, column):
+    """Require an explicit link between every proof or check and its manuscript."""
+    with (OUT / "src" / table).open() as f:
+        scope = {}
+        for row in csv.DictReader(f, delimiter="\t"):
+            key = row.pop("study"), row.pop(column)
+            if key in scope:
+                raise ValueError(f"Duplicate scope for {key}")
+            row["pages"] = [int(n) for n in row["pages"].split(",")]
+            scope[key] = row
+    for path in paths:
+        entry = file_entry(path)
+        entry["scope"] = scope.pop((entry["book"], path.stem))
+        yield path, entry
+    if scope:
+        raise ValueError(f"Unused scope notes: {list(scope)}")
+
+
+def modules():
+    named = defaultdict(list)
+    with AUDIT.open() as f:
+        for row in csv.DictReader(f, delimiter="\t"):
+            named[row["source"]].append([row["declaration"], int(row["start"]),
+                                          int(row["end"]), row["axioms"],
+                                          row["signature"].replace("\\n", "\n"),
+                                          [] if row["uses"] == "-" else row["uses"].split(",")])
+    result = []
+    for path, entry in mapped_files(proofs(), "proofs.tsv", "module"):
+        declarations = named.pop(entry["path"])
+        lines = entry["source"].splitlines()
+        for name, first, last, *_ in declarations:
+            if name.split(".")[-1] not in lines[first - 1] or last > len(lines):
+                raise ValueError(f"{name}: audit is stale")
+        result.append(dict(**entry, declarations=declarations))
+    if named:
+        raise ValueError("Removed Lean files in inventory")
+    all_names = {d[0] for m in result for d in m["declarations"]}
+    for m in result:
+        for name, *_, uses in m["declarations"]:
+            if not all(dep in all_names and dep != name for dep in uses):
+                raise ValueError(f"Invalid proof reference for {name}")
+    return result
+
+
+def derivation(data, key, filename):
+    """Keep extensions separate from the original manuscripts. Require complete coverage."""
+    text = (ROOT / "studies/formal" / filename).read_text()
+    sections = re.split(r"^## (\d+)\. (.+)$", text, flags=re.M)
+    files = {Path(m["path"]).name: m for m in data["modules"] + data["checks"]
+             if m["book"] == key and m["path"].startswith("studies/formal/")}
+    parts = []
+    for num, title, body in zip(sections[1::3], sections[2::3], sections[3::3]):
+        if int(num) != len(parts) + 1:
+            raise ValueError(f"Expected consecutive sections in {filename}")
+        article, sources = body.split("\n**Files** ")
+        names = re.findall(r"\]\(([\w]+\.(?:py|lean))\)", sources)
+        if not names:
+            raise ValueError(f"Missing file links in section {num}")
+        for name in names:
+            files.pop(name)["scope"]["part"] = int(num)
+        md = article.strip().replace("../../explainer/index.html#", "#")
+        result = subprocess.run(["pandoc", "--sandbox", "-f", "markdown-raw_html",
+                                 "-t", "html5", "--math-method=mathml", "--wrap=none"],
+                                input=md, text=True, capture_output=True, check=True)
+        if result.stderr:
+            raise ValueError(f"{filename} section {num}: {result.stderr}")
+        html = re.sub(r' id="[^"]+"', "", result.stdout.strip())
+        html = html.replace(' xmlns="http://www.w3.org/1998/Math/MathML"', "")
+        if re.search(r'<(?:embed|script|object|iframe|form|img)\b|href="(?!#)', html):
+            raise ValueError(f"Unexpected markup in {filename} section {num}")
+        parts.append(dict(n=int(num), title=title, tex=md, html=html))
+    if files:
+        raise ValueError(f"Missing from {filename}: {list(files)}")
+    return parts
+
+
+def archive():
+    programs = checks()
+    with (OUT / "src/figures.tsv").open() as f:
+        descriptions = {(r["study"], r["figure"]): r["description"]
+                        for r in csv.DictReader(f, delimiter="\t")}
+    support = sorted(p for p in ROOT.glob("studies/*/*.py")
+                     if p not in programs and p.stem in {"model", "figures", "chart", "check"})
+    layouts = run_path(str(ROOT / "studies/formal/check_ring_six.py"))["reader_data"]()
+    data = dict(
+        layouts=layouts,
+        clocks=run_path(str(ROOT / "studies/formal/check_clock_graph.py"))["reader_data"](),
+        books={k: dict(path=v, pages=chapter(k, descriptions)) for k, v in BOOKS.items()},
+        modules=modules(),
+        checks=[dict(**entry, output=reference(p))
+                for p, entry in mapped_files(programs, "checks.tsv", "program")],
+        support=[file_entry(p) for p in support],
+        explorers=[file_entry(p) for p in sorted(ROOT.glob("studies/*/*_Explorer.html"))],
+        films=[dict(path=str(p.relative_to(OUT).with_suffix("")), captions=p.read_text())
+               for p in sorted(OUT.rglob("*.srt"))],
+    )
+    if descriptions:
+        raise ValueError(f"Unused figure descriptions: {list(descriptions)}")
+    for module in data["modules"] + data["checks"]:
+        count = len(data["books"][module["book"]]["pages"])
+        if not all(1 <= n <= count for n in module["scope"]["pages"]):
+            raise ValueError(f"Invalid manuscript page for {module['path']}")
+    data["ring"] = derivation(data, "cost", "RING_COST.md")
+    data["emergence"] = derivation(data, "time", "EMERGENCE.md")
+    return data
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Verify without writing")
+    args = parser.parse_args()
+    integrity()
+    data = archive()
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", r"<\/")
+    src = OUT / "src"
+    document = (src / "index.html").read_text()
+    for token, name in [("STYLE", "style.css"), ("GUIDE", "guide.html"),
+                        ("CLOCKLAB", "clock-lab.html"), ("CLOCKJS", "clock-lab.js"),
+                        ("READER", "reader.js")]:
+        document = document.replace("{{" + token + "}}", (src / name).read_text().rstrip())
+    declarations = [d for m in data["modules"] for d in m["declarations"]]
+    counts = {
+        "MANUSCRIPTS": len(data["books"]),
+        "PAGES": sum(len(b["pages"]) for b in data["books"].values()),
+        "MODULES": len(data["modules"]),
+        "NAMED": len(declarations),
+        "LINKS": sum(len(d[5]) for d in declarations),
+        "CHECKS": len(data["checks"]),
+        "RING": sum(len(m["declarations"]) for m in data["modules"] if m["book"] == "cost"),
+        "PARTS": len(data["ring"]),
+        "STEPS": len(data["emergence"]),
+        "CLOCKS": sum(len(m["declarations"]) for m in data["modules"]
+                      if m["book"] == "time" and m["path"].startswith("studies/formal/")),
+        "ADDED": sum(len(m["declarations"]) for m in data["modules"]
+                     if m["path"].startswith("studies/formal/")),
+        "PURE": sum(d[3] == "-" for d in declarations),
+        "PRIVATE": sum(len(re.findall(r"^\s*private (?:lemma|theorem)\s", m["source"], re.M))
+                       for m in data["modules"]),
+    }
+    for token, count in counts.items():
+        document = document.replace("{{" + token + "}}", f"{count:,}")
+    document = document.replace("{{ARCHIVE}}", payload)
+    path = OUT / "index.html"
+    if args.check:
+        if path.read_text() != document:
+            raise SystemExit("The offline explainer is stale. Rebuild it with tools/build_explainer.py.")
+    else:
+        path.write_text(document)
+    print(f'{len(BOOKS)} manuscripts, {sum(len(b["pages"]) for b in data["books"].values())} pages, '
+          f'{len(data["modules"])} modules, {sum(len(m["declarations"]) for m in data["modules"])} proofs, '
+          f'{len(data["checks"])} checks, {len(data["ring"])} ring proof sections, '
+          f'{len(data["emergence"])} clock derivation sections, '
+          f'{len(data["explorers"])} explorers, {len(data["films"])} films')
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,638 @@
+study	module	pages	checked	outside
+phase	Tree	2,3	Finite tree flows, the relay sum and simultaneous wiring of corrections.	The sector model, the optimal joint measurement and its physical local implementation.
+phase	Cycle	4,5	Contradiction from corner products on three nonempty arcs and calibrated scalar hypotheses.	Deriving the hypotheses from a receiver, the two-pair strengthening and the angular bound.
+readout	RingReadout	4,5,6	Square and cube parity, cover extraction and the number of group merges.	The optimality-to-calibration reduction, triangle, decoder, approximate costs and entropy bound.
+cost	RingCorners	3,4,6	Proves one-link minors, the two-link determinant identity and a scalar dark-weight balance.	The physical derivation is in RingRows and RingBell. The uniform argument uses the minors and determinant identity directly.
+cost	RingStopping	4,5	Supplies the earlier finite first-crossing lemma under given probability and error budgets, plus a binary example.	A separate proof in RingGap uses a penalized average and bypasses these assumed budgets.
+time	StationaryAxes	2	Constant and alternating recurrences with odd closure or an even period.	The Pauli variance identity, the graph reduction, time information and history gaps.
+arrow	Barrier	35	Minimum peak of the complete-graph cut under bounded spin flips and a separate support-based gap estimate.	The connection to a physical Hamiltonian, tunneling rates and thermal lifetimes.
+arrow	Chirality	11,12	Phase cancellation and reversal of the oriented polynomial, with energy matching for a three-cell exchange.	Measuring the witness and proving its limiting advantage.
+arrow	Gauge	19,20,21	Boolean basis change, joint flips, Hamiltonian action and weighted counts.	The many-body spectrum and the conversion from counts to entanglement.
+arrow	Observer	9,10	Exponential bounds for majority decisions, with integer weights, sampling and noise.	Probability normalization, continuous extension and bounds for arbitrary quantum measurements.
+arrow	ResonantParity	12	Odd signed relations, common scaling, the parity obstruction and the minimal triple.	Sufficiency for the actual state uses the analytic product limit.
+arrow	Spectra	3,4,12	Stationarity, phase rows, partial trace and entropy identities on flat spectral blocks.	The assumed multiplicities, embedding spectrum and logarithm laws.
+arrow	Transition	5,6,7,8	Variational estimates, row deficit and iteration from finite moment and trial bounds.	Constructing the trial states, proving the input bounds and passing to thermodynamic limits.
+choice	ClockMatching	4,5	Marginals and positivity under the coupling hypotheses, then an error bound for any finite family of calibrated vectors.	The quantum application is in QuantumMatching. Continuous outcomes require further analysis.
+choice	QuantumMatching	4,5	Finite complex density matrices, inverse on support, trace weights, zero-mass labels and the simultaneous variance bound.	Continuous outcomes, the clock rephasing example and any identification of an order in time.
+order	Kernel	3,4	Propagation, removal of residual loops, uniqueness and equal weights in the reduced word model.	Obtaining legal words, forbidden anchors, connected hops and isometric transport from the Hamiltonian.
+order	ParityDecoder	11,12,13	Character transport, cancellation, recognition of parity queries and counting.	The local quantum calculation, entropy and Hamiltonian construction.
+order	PathOrder	7	Conflicting traversals and an increasing order for lists of bridge and triangle blocks.	Decomposing an arbitrary graph and its paths into the required traces.
+order	RingBound	8	Sharp integer count of bad routes for a linear ranking on a uniform rooted ring.	The leakage interpretation, realization of the cut detector and the extension to arbitrary route weights.
+order	RouteOrder	6,7	Necessary precedence, prefix implications, cycles and compatibility for supplied route words.	Deriving those words and their physical probabilities.
+order	RouteSignal	6	Finite deterministic machines and the one-bit detector for a cut violation.	Quantum trace preservation and optimization over instruments.
+boundary	BellPath	7	Orders on marked and unmarked paths, and impossibility on a ring, from port constraints.	Deriving the constraints from the physical links and boundary measurement.
+boundary	ChargeParity	2,6	Binary parity obstruction starting from diagonal channel-test equalities.	The operator reduction and the general energy estimate.
+boundary	CycleWitness	3,4	Witness inequality and rigidity for integer masses, allowing rational counts by scaling.	The real operator calculation and classification of all optimizing states.
+boundary	OperationalCuts	11,12	Autonomous-set closure, deletion, forced predecessors and implications.	The physical settings and joint response laws used as inputs.
+boundary	Orientation	10	Record reversal, polarity, symmetry and discrimination of integer histograms.	Identification of the physical record basis and interpretation of a direction.
+boundary	RecordOrder	10	Sets of markings, principal downsets, covers and incomparable elements.	Physical support, closure assumptions and any causal interpretation.
+boundary	UnorientedPorts	7	Elimination and reconstruction of port assignments given the latest-site rule.	The process expansion and equivalence between channels and this rule.
+loops	Cover	4,6	Existence of an order, short blocking witnesses and neutral doubling.	The operator expansion and its interpretation as fixed-order compatibility.
+loops	GapRing	6	Integer-gap equations and the threshold for frequency-neutral covering words.	Identification of the supporting operators and allowed charged operations.
+loops	Loop	3	All deterministic binary gates and both explicit cross-wirings of the three-bit process.	Physical realization and the extension to quantum instruments.
+loops	Majority	12	Vote saturation and finite loss bounds under limits on touched registers.	The commutator estimates and trace inequalities.
+loops	Memory	8	Sharp edge-vector variance bound for a finite mixture.	The infinite representation and projection of the process onto edge vectors.
+loops	Phase	13,14	Energy shells, angle separation and containment of phase intervals.	The Fourier and probability estimates for simultaneous accuracy.
+loops	Projection	15,16,17	Accumulated projection losses and consequences of interpolation hypotheses.	The Hilbert-space construction, sampling bounds and estimates for exponential polynomials.
+loops	Record	10,11	Exact tick compression after splitting signals by reader projectors, given the stationary equation and scalar laws.	The coset reduction, general partitions and spectral optimization.
+loops	Scores	18	Averaging and comparison of individual and conditional scores over a finite set of angles.	Rotation of quantum readers, compactness, limits and attainment.
+loops	Swap	5	Diagonal swap kernel and the equivalence between positive scalar excess and lack of a compatible order.	The Choi contraction, positivity, orthogonality and covariance of the channel.
+observer	BoxCount	19,20	Counting, equality, gap and second size for boxes with regular single-coordinate fibers.	Obtaining those fibers from physical controls and interpreting the choices.
+observer	Calibration	10	Two power sums, normalization and a unique separated binary match.	The physical register construction and extension to general menu sizes.
+observer	Conflict	4,5,6	Obstructed sets, compatible lists, collisions and deletion under single-use exclusion.	Policy counting and the assumption that independent stacks are accessible.
+observer	Dressing	21	Reversible settings and triangular dependence from supplied permutations and a latest-first list.	Invariance of an actual quantum subspace and availability of the primitive settings.
+observer	Feedback	26,27,28	The nine-setting contradiction from separated equations in the binary two-lab example.	The eigenvector reduction and general feedback impossibility theorem.
+observer	Fibers	7,8	Recognition of memory blocks and reconstruction under the local support hypotheses.	Deriving the required information identities and checking complete observation.
+observer	Imbalance	16,17	Optimal reversible matching by counting slots of protected blocks.	Interpretation of the multiplicities and the operational noise model.
+observer	Locality	22,23,24	Extension to permutations, parent dependence, a counterexample and edge identities.	The physical meaning of locality and the full Hamiltonian construction.
+observer	Pointer	3,17,18	Common-record identities, commuting actions and masked reversals.	The choice of fragment algebras, their physical implementation and statistical estimates.
+observer	Records	34,35	Trial-vector implications and counting for redundant records.	The spectral theorem, norm bounds and variational estimates.
+observer	Rigid	36,37,38	Exact isolation for a sparse matrix, vote inequalities and the band budget reduction.	The localization assumptions, operator bounds and concentration estimates.
+observer	Selector	6	Collision witnesses and sharp repetition threshold for the selector family.	The identification of a physical repeated experiment with the listed mechanism.
+observer	Support	31,32,33	Algebra of localized operations, leakage and error implications.	Metric estimates and the physical realization of the operators.
+observer	Tight	7,8	Closure and order from the zero sets of a nonnegative submodular function.	Submodularity of Shannon entropy and the translation to policy data.
+feedback	Alignment	23,24,25	Triangle identities, a strict ranking from convex integer scores, swaps and scalar variance bounds.	The construction of the quantum state and the spectral proof of the rate.
+feedback	Ancillary	28,29,30,31	Controller tables, cylinders, substitutions and counting of auxiliary states.	The physical mechanism realizing the controller and its gap.
+feedback	Branches	14,15,16,17	Finite doubled moments, covariance and a telescoping estimate.	Realizability by channels, integral representation and variational gap bounds.
+feedback	Commuting	13,44	Incomparable supports and counting distinct rays given a finite mask enumeration.	Simultaneous diagonalization and applicability of the support hypotheses.
+feedback	Comparator	4,5	Linear kernel, reduction to the pinned product and scalar steps in the gap bound.	The operator construction, normalization and spectral interpretation.
+feedback	Gadgets	50,51,52,53,54	Noncommutative elimination, projection identities and scalar energy estimates.	The full spectral comparison and the physical layout of the interactions.
+feedback	Gibbs	58,59,60,61	Thermal row identities, coherence restrictions and reduced inequalities.	The analytic thermal bounds and passage from matrices to a Gibbs family.
+feedback	Histogram	55,56,57	Weighted moments, list identities and selected coherent-copy estimates.	The reduction to the histogram, quantum realization and full optimality proof.
+feedback	Masks	18,19	Independence of decision masks from vanishing centered mixed moments.	Deriving those moments from quantum channels and choosing the test operators.
+feedback	Orientation	18,19,20,21	Pair laws, exclusion of cyclic indicators, transitivity, a two-map identity and cut estimates.	Bell compression, operator stability and physical interpretation.
+feedback	Phases	32,33,34,35,36	Blocked substitutions, slice estimates and nested limit implications for visible records.	Constructing the slices, controlling full eigenvectors and the entire no-hidden-state theorem.
+feedback	Ports	45,46,47,48,49	Selected operator identities, removal of labs and repeated port tests.	Positivity, the full Hilbert-space reduction and operational meaning of the ports.
+feedback	Process	10,11,12	Operator identities and normalization algebra for selected process tests.	Channel realizations, positivity and task probabilities.
+feedback	Response	37,38,39,40,41	Energy and response estimates, component budgets and independent directions.	Quantum norm estimates, realizability and physical dimension assumptions.
+feedback	Slots	42,43	Algebraic steps of the compressed response construction.	The spectral inputs, stationary multiplicities and realization of the controls.
+feedback	ThermalSupport	61,62	Finite support arguments for limiting policy laws with varying alphabets.	The convergence and low-energy estimates used to obtain those supports.
+feedback	Triangle	6,7,8,9	Support, symmetries, amplitude ratios, boundary cases and the heralded sector.	The full projector Hamiltonian, gap estimate and experimental witness.
+dimension	Balance	17,18	Entropy algebra and equality conditions given the balance hypotheses.	The Choi correspondence and the required quantum entropy inequalities.
+dimension	Feedback	3,4	Finite rational weights, rectangular events and the signed witness for failed normalization.	Realization of independent trial choices and uncontrolled quantum dynamics.
+dimension	Forest	19,20	Legal listing exactly when every chain terminates at a loose port.	The channel interpretation, determinant formula and connection to resistance.
+dimension	Intervals	9,10	Interval gaps and quiet slices under ordered mass assumptions, including finite weighted sums.	Infinite series, real topology, closure and compactness.
+dimension	Mobility	11	Finite patch intersections, permutation pullback and the endpoint count.	Topological properties of collision-free configuration spaces.
+dimension	Order	3,4,5	Joint-response order criteria, thresholds and forced comparisons with latest site listed first.	Deriving the input response relation from available probes.
+dimension	Rank	23,24,25,26,27	Minors, error estimates, orientation and algebra given response derivatives.	Differentiability, strong-field expansions and the physical model.
+dimension	Separation	6,7,8	Quiet boundaries, a separating cut and an abstract implication assuming a dimension lower bound for separators.	Compactness of the infinite order and the actual dimension-theory theorem.
+dimension	Static	14,15	Static register identities, a matrix trace calculation and postselection cost for a classical readout.	The quantum extension and physical preparation of distinct constraint solutions.
+cost	RingResult	1,8	Identifies the physical score sets. Proves a strict gap below the threshold, finite achievability, the cost interval and exact costs for three through five stations.	The separate RingSixResult proof handles six. A numerical gap and exact costs for larger rings remain open.
+cost	RingStation	2,5,6,8	Labels each station by its two incident probe bits and indexed Bell halves. Proves exactly which input bits it can distinguish.	How a local instrument acts on these labels.
+cost	RingPhysical	3,8	Expands the normalized input in the full physical basis. Proves the Born probability after local operators by summing over every output.	Choice of operations at successive records.
+cost	RingEncoding	3,8	Factors the occupied-endpoint phases, recovers the logical intensity, and proves normalization and additivity through a local split.	The Haar average and its optimality bound.
+cost	RingHaar	3,8	Defines a cyclic successor and product circle prior. A nonconstant exponent vector has zero average by a one-station shift.	Identification of the surviving first harmonics.
+cost	RingFourier	3,8	Identifies the surviving terms for an edge, including the merger of the two constant words into one character.	The cosine integral and its edge bound.
+cost	RingCosine	3,8	Evaluates each Haar-averaged cosine against the squared wave and identifies the mean contribution of a terminal row.	Completeness of any particular receiver.
+cost	RingScore	1,3,8	Counts the weighted word pairs, derives the target score and relates squared defects to interference terms.	The bound for arbitrary effects and its attainment.
+cost	RingCap	1,3,8	Supplies an additive upper bound for each edge, tight on aligned rows. Proves the joint frame and local run bounds.	Construction of a complete aligned frame.
+cost	RingJoint	1,3,8	Extends the edge estimate from rows to arbitrary positive effects by linearity and a finite square-root refinement.	Integration over joint outcomes.
+cost	RingPOVM	1,3,8	Recovers the joint probability law, proves the exchange of phase and outcome integrals, and bounds every edge of a measurable POVM on the word space.	Local implementation and its resource cost.
+cost	RingLaboratory	1,8	Derives the product-operator evolution of a state-vector experiment, through local adaptive steps to the physical score.	The subsequent conversion to a tree of local effects.
+cost	RingDevice	4,8	Carries actual local operators down the tree and realizes the effect description from the identity, including singular prefixes.	Equivalence with general local memory updates.
+cost	RingKraus	3,8	Shows completeness of row refinements, the local Gram sum and pure row normalization.	Recursive construction of a protocol.
+cost	RingBorn	3,8	Proves additivity of intensity and cosine payoffs under one local split and evaluates rank-one payoffs.	Implementability of each split.
+cost	RingInstruments	3,4,8	Refines coarse reports into local rank-one outcomes, proves the reduction from complete local instruments to effect splits and applies the loss bound.	Construction of instruments for the converse.
+cost	RingRealize	4,8	Implements each positive child effect from a possibly singular accumulated operator, completing the instrument on its unused output space.	Gluing those realizations into an adaptive protocol.
+cost	RingImplementation	4,8	Implements complete split trees, proves finite and integrated score equivalences, and realizes measurable densities with local operators.	The existence of a density for a matrix measure.
+cost	RingMemory	4,8	Allows finite, changing memory spaces and local positive pullbacks. Proves the same score vectors as the square-operator model.	Construction from Choi measures and removal of input padding.
+cost	RingPadding	5,6,8	Embeds the actual incident halves into fixed-width site registers and proves the isometry and its positive unital compression.	The protocol-level equivalence for this change of basis.
+cost	RingPorts	5,6,8	Shows that a tree acting on the true incident registers achieves precisely the padded state-vector score set.	Indefinitely continuing protocols.
+cost	RingRadon	4,8	Derives integrable matrix densities from the trace law of positive matrix measures. Proves positivity almost everywhere by a support argument.	Choice of an everywhere positive representative and a measurable square root.
+cost	RingDensity	4,8	Chooses a positive measurable density, proves event recovery, and obtains its measurable square root on the closed positive cone.	Reshaping the square root into local instruments.
+cost	RingChoi	4,8	Reshapes the square-root rows of a Choi measure into measurable Kraus matrices and proves event recovery and completeness by the partial trace.	Propagation of a mixed output without observing the Kraus label.
+cost	RingChannel	4,8	Pulls output tests back through a Kraus sum while keeping the label private. Integrating the pullback recovers the prescribed Choi events.	Combining different measurements and continuations in a tree.
+cost	RingCone	4,8	An integrable finite-dimensional vector lying almost everywhere in a convex cone has its integral in the cone itself, even without closedness.	The cone of feasible effect and score pairs.
+cost	RingScale	4,8	Proves closure of feasible local effect and score pairs under addition and nonnegative rescaling.	Passage to general outcome measures.
+cost	RingContinuum	4,8	Proves exact finite replacement for the integrated scores of well-founded readouts using the cone argument.	Preservation of the full outcome distribution and of the original instrument.
+cost	RingIntegrable	4,8	Bounds absolute continuations by an integrable budget using sign reversal. Measurable continuation scores are therefore integrable.	Measurability of an arbitrary adaptive rule.
+cost	RingRun	3,4,8	Normalizes actual local effect splits, preserves the score vector and extends the strict mean bound to the closed convex score set.	Physical state preparation and implementation of the converse.
+cost	RingTrace	3,4,8	Builds the maximally mixed reference law, proves mass conservation and identifies zero-trace branches.	Terminal calibration and the selection argument.
+cost	RingReady	3,4,8	Normalizes live children and terminal rows. Proves that discarded zero-charge branches contribute zero score.	Averaging through the whole tree.
+cost	RingJoin	4,8	Assembles normalized finite branches into a history with the prescribed affine averaging law.	Identification of the leaf loss with physical score loss.
+cost	RingPlay	3,4,8	Proves that a normalized, rank-refined play gives a trial with the required root, dynamics and terminal data.	Normalization from unscaled effects.
+cost	RingAffine	4,8	Proves that separately affine tests average under a change of one station, for finite and integral transitions.	Which grouped tests to track.
+cost	RingIntegral	4,8	Forces a successor above a strict threshold by integration, including atomless conditional measures.	The choice of the function propagated along a path.
+cost	RingObservation	3,4,8	Computes the initial reference weights and connects the affine loss to the root mean shortfall and the terminal energy.	The graph and geometry of a particular allocation.
+cost	RingForest	3,4	Calibrates reported phases on a path of the ring and bounds every aligned word error by the full weighted energy.	The choice of sixteen words and their physical factorization.
+cost	RingGrid	3,5,6	Constructs the sixteen selected words and absorbs the gauge into grouped rows. Bounds the sum of fourteen errors by the energy.	Realization from the two incidence patterns.
+cost	RingGraph	2	Counts the links needed by connected covers. Below the threshold, proves saturation, the internal-edge count and existence of two leaves.	Turning the count into local incidence patterns.
+cost	RingCut	2,6	Classifies a saturated cover by an isolated leaf or by its unique internal sensing edge joining two leaves.	Construction of the grouped laboratories.
+cost	RingWiring	2,5,6	Builds both incidence tables from the cycle and the link allocation. Proves distinctness and routing of all exceptional edges.	The corresponding Hilbert-space compression.
+cost	RingMissing	2	When no connected component covers the ring, selects three possibly repeated edges and assigns a missed bit to each station, constant along each resource link.	The product identity on the selected words.
+cost	RingCube	2,3	Uses four copies and a permutation of auxiliary assignments to prove even and odd parity products agree for the three chosen flips.	What this forces at zero score defect.
+cost	RingParity	2,3	Preserves the parity identities under calibration and uses them to force zero central amplitude at zero energy.	The near-optimal bound.
+cost	RingUncovered	2,3,4	Applies a compact penalty to calibrated amplitudes and obtains a uniform gap whenever there is no connected cover.	The two saturated cover geometries.
+cost	RingGram	5,6,7	Controls traces and Gram decompositions under restriction and contraction with one or two Bell links.	The specific grouping of stations.
+cost	RingProduct	3,5,6	Restricts a product of sites to orthogonal columns and contracts private bits in a normalized uniform state. Computes mixed and pure cases.	Construction of the columns for a particular graph.
+cost	RingLabs	5,6	Encodes group labels and the two Bell contractions, with rank-one and identity formulas.	Routing of signal bits at each station.
+cost	RingCode	5,6	Counts the shared labels and identifies the grouped signal contraction.	The embedding into physical registers.
+cost	RingBundle	5,6	Factors the auxiliary assignment sum over the teams. Proves the exact amplitude and local affine tests, with all normalization factors.	Existence of a grouping for every saturated graph.
+cost	RingPort	5,6	Builds injective grouped columns from the visible bit labels and the private and crossing Bell registers.	Verification of the two sight patterns.
+cost	RingRouting	5,6	Shows which sensing bits each grouped laboratory sees in each geometry and proves that all four labels occur.	Partition of the auxiliary bits.
+cost	RingDivide	5,6	Splits the indexed Bell assignments bijectively into one or two crossing bits and all private bits.	Construction of the signal columns.
+cost	RingAssemble	2,5,6,7	Combines the routing, columns and Bell decomposition, deriving the grouped gap for every connected cover below threshold.	Graphs with no such cover.
+cost	RingTransfer	4,5,6,7	Proves that every grouped trial is a model for the uniform obstruction and transfers its gap to the physical score.	Construction of each grouping from the graph.
+cost	RingBell	3,5,6,7	Derives unit bounds, lower bounds at the corners and the mixed-prefix Gram representations for frozen satellites.	The determinant obstruction for these representations.
+cost	RingPure	3,5,6	Evaluates rank-one tests, bounds the row coordinates and shows that local rephasing preserves every tested weight.	Classification of flat rows.
+cost	RingRows	3,5,6	Proves the exact satellite swap, the corner alternatives in both geometries and the strict regular-row mass bound.	Extension to small nonzero error and prefix selection.
+cost	RingLimit	3,4,7	Converts exact row constraints into a uniform continuous inequality with two finite penalties, by compactness of individual rows.	Propagation from terminal rows to prefixes.
+cost	RingGap	4,5,7	Propagates the terminal inequality through conditional averages, follows a high branch and deduces a strictly positive loss independent of protocol depth.	Extraction of a useful numerical value of the compactness constant.
+cost	RingLocal	4,5,7	Proves that changing one site permits affine interpolation of all tested weights by a physical effect.	The level at which interpolation is forbidden.
+cost	RingCrossing	4,5,7	Chooses positive thresholds and excludes an admissible one-step crossing by interpolation at an exact level.	The selection of a path that must cross.
+cost	RingTensor	5,6,7	Excludes a narrow band of mixed-prefix weights by a rank-two determinant or by two-by-two block determinants with a common hub row.	Why a near-optimal history would enter this band.
+cost	RingTriangle	1,3,8	Derives the triangle parity and reshuffling identities, then forces excess weight on two off-code inputs for flat rows.	Conversion of the exact-row comparison to a uniform gap.
+cost	RingTriangleGap	1,4,8	Applies compactness and the mixed reference law to exclude approach to the target with no auxiliary pair on three stations.	The one-pair achieving receiver.
+cost	RingFrames	8	Builds one-way protocols from complete sender frames and conditional hub frames and proves perfection from alignment.	Explicit choice of the frames.
+cost	RingQuarter	8	Proves character orthogonality for quarter-turn phases except for the two merged constant words.	Normalization and the extra antisymmetric row.
+cost	RingReceiver	3,8	Constructs a complete bright and dark joint frame with every reported edge aligned.	Implementation by separated laboratories.
+cost	RingStar	8	Chooses exactly N − 2 distinct-endpoint pairs into one hub and proves that its corrected register decodes every probe word.	Choice of sender rows and the hub measurement.
+cost	RingSend	8	Constructs complete local sign and parity frames on the padded registers and derives the phase corrections.	Composition with the joint receiver at the hub.
+cost	RingConcentrate	8	Computes the induced amplitude for every sender record and proves the finite protocol optimal on all edges.	The lower bound on the resources needed.
+cost	RingCost	1,2,4,8	Takes one strict gap over every subthreshold allocation and passes it through randomization and limits of mean scores.	The vector-valued physical formulation in RingResult.
+cost	RingMass	4,8	Derives the true Haar-averaged probability, its conservation and the absolute contribution bound at a stop.	The maximally mixed reference law used for path selection.
+cost	RingMachine	4,8	Allows revisiting records. Proves that every finite cutoff, with a fair sign on unfinished branches, has a finite realization.	Convergence as the cutoff is removed.
+cost	RingTail	4,8	Bounds further score changes by additional completed mass, proves convergence and bounds the edge error by unfinished probability.	Scores assigned separately to transcripts that never stop.
+cost	RingJointInput	3,8	Compresses an arbitrary physical joint measurement to words. Preserves Born probabilities for every event and proves the ceiling on every edge.	A physical measurement achieving the ceiling.
+cost	RingJointLift	3,8	Extends the word measurement to all physical registers with a complementary outcome and proves that it preserves the edge scores.	Local implementation by the stations.
+cost	RingRecord	4,8	Derives the hidden phase law of an observation from its terminal Born tests. Realizes any report based on the visible events by a local tree.	Convergence of estimates using more observations.
+cost	RingHistory	4,8	Constructs a probability law of phases and reports for every finite experiment, with only the report visible.	Construction of an infinite joint law.
+cost	RingTranscript	4,8	Predicts the final principal angles from finite records. Proves almost sure convergence of the unit reports and convergence of expected edge scores.	Physical realization of each finite observation, required in RingResult.transcript.
+cost	RingPairs	1,3,8	Starts with the independent two-qubit amplitudes in the occupation basis. Derives the word expansion, normalization and invariance of local experiments under a bit reversal.	Joint measurements and the pair budget.
+cost	RingBenchmark	1,3,8	Defines the unrestricted receiver on the same occupation-basis state. Checks its measurable event probabilities, the edge bound and the inclusion of finite measurements.	Construction of the optimal joint receiver in RingResult.greatest.
+cost	RingSixResult	1,8	Four extra Bell pairs suffice and three leave a positive gap at six stations, even in the randomized score closure. Compares against unrestricted physical measurements.	Size of the gap and exact costs for seven or more stations.
+cost	RingSixPlace	2,3	Numbers any six-cycle in either direction. Relabels Bell links and calibrates the station inputs.	The incidence data for each layout.
+cost	RingSixSort	2	Moves a shortest link to 01, 02 or 03 and covers unordered choices with repetition for the two remaining links.	The entries in the three tables.
+cost	RingSixTable	2,8	Verifies 171 witnesses covering all placements of three indexed links with distinct endpoints per link. Parallel pairs are allowed.	Counting symmetry orbits is a separate check.
+cost	RingSixMiss	2,4	One missed edge per Bell component rules out a connected cover. A uniform mean gap rules out vanishing root loss.	Constructing the labels for each layout.
+cost	RingSixDigits	3,6	Checks who sees each of four selected digits when some sensing edges carry repeated labels.	Allocation of the Bell bits.
+cost	RingSixPrivate	3,6	Splits every Bell string into crossing and internal indices. Places each private bit at its own laboratory.	The incidence certificate used by the two groupings.
+cost	RingSixGroups	3,6	Turns a valid map to four or five laboratories into an actual grouping and applies the earlier gap theorem.	Layouts with no such grouping.
+cost	RingSixChart	3	Names six sensing digits, three auxiliary bits and the local input ports. Evaluates full and frozen words.	Instantiating the chart on each physical network.
+cost	RingSixPorts	3,8	Checks station order, incident Bell bits and local padding in the five exceptional six-cycle geometries.	The algebraic obstructions inside the charts.
+cost	RingSixScreen	3,4	Defines tests on the full register and proves exchange of all satellite labels with one fixed word.	The scalar restriction on bright rows.
+cost	RingSixCalibrate	3,4	Derives the common ordinary amplitude at zero energy. Shows that zero satellite penalty forces all frozen ordinary weights to agree.	Proving that every bright row leaves at least one corner unchanged.
+cost	RingSixHull	4,5	Bounds the number of constituents of each convex combination, proves compactness and recovers hull membership from linear averaging.	The choice of physical data.
+cost	RingSixBody	4,5	Builds compact terminal and intermediate sets. Verifies that interpolating a single local step preserves both hull membership and product form.	The exact intermediate level.
+cost	RingSixLevel	4,5	Two compact penalty arguments force a point at each positive level in the convex hull of exact zero-energy, zero-penalty rows.	The physical realization of the hypotheses.
+cost	RingSixReach	4,5	Applies the level theorem to protocols with vanishing loss and gives a bounded complete family of local ideal rows at a product effect.	Taking the ordinary weight to zero.
+cost	RingSixScale	5	Compares complex sequences along one ultrafilter extending the tails. Checks multiplication, cancellation, division and finite scale selection.	The role of these scales in the geometry.
+cost	RingSixShadow	5	Evaluates limits of bounded scalars, vectors and two-by-two matrices. Preserves finite sums, products and normalized dependences.	Finding bounded representatives.
+cost	RingSixPower	4,5	Transfers finite squared norms and conjugation into the field of sequences and detects nonzero limiting entries.	Measurement completeness.
+cost	RingSixPull	3,5	Pulls product rows through local inverses on their supports with every resulting local coefficient bounded by one.	The limiting identity for amplified columns.
+cost	RingSixFrame	4,5	Proves the product norm identity for the complete family on bounded outputs, even when their input coefficients diverge.	Selecting the columns to rescale.
+cost	RingSixGeneric	5	Avoids finitely many exceptional coefficients to preserve the order of every specified multilinear test simultaneously.	The list of tests needed on a ring.
+cost	RingSixObserve	4,5	Selects scalar evaluations preserving all Gram-column scales and contracted tests. Bounds arbitrary local substitutions.	The limiting physical family.
+cost	RingSixWindow	4,5	Combines the exact positive levels and the common test. Keeps both corners, all frozen ordinary amplitudes and the measurement along one sequence.	Excluding those data for particular Bell layouts.
+cost	RingSixTrees	3,6	Expands all eight Bell strings for the four trees and identifies the four assisted factors and two satellite tables.	The contradictions for the individual factors.
+cost	RingSixPlane	5,6	Proves plane identities and estimates on the relative size of two-vectors and their wedges.	The physical origin of the determinant bounds.
+cost	RingSixBasis	5,6	Solves two-coordinate systems with a shrinking determinant and controls the size of each solution.	The station matrices that satisfy these estimates.
+cost	RingSixPeak	5,6	Derives determinant estimates and conditioned endpoint directions from large corners and equally small ordinary entries.	Relations between different endpoint blocks.
+cost	RingSixBridge	6,7	Excludes two crossing layouts by multiplicative separation of the four determinants, before and after freezing.	The star and the remaining path.
+cost	RingSixMinor	6,7	Uses three explicit minors to force rank-one backgrounds after one changed entry. Excludes two changes on a bright path.	The moving scales at intermediate measurements.
+cost	RingSixFan	5,6	Derives one dependence valid at every hub label. Normalizes the transformed matrices and the scalar together.	Forcing incompatible endpoint scales.
+cost	RingSixFork	5,6	Uses two orders of the constant bits to rule out bounded limiting contractions on the three-link star.	The bright-row hypothesis needed to produce the contractions.
+cost	RingSixBright	3,6	Shows that a calibrated bright star row cannot change both constant entries. Proves the determinant test for separated factors.	The behavior near a dark row.
+cost	RingSixSlice	5,6	Controls a two-dimensional span of panels after rescaling and passing to limits with independent diagonal panels.	Bounds placing the path in this span.
+cost	RingSixPath	5,6	Tracks two independent paths through the middle station, their determinants and the sizes of the unobserved directions.	The incompatibility of the cross terms.
+cost	RingSixTurn	5,6	Rescales the two cross terms on 02 03 24. Rules out every possible relative size of the final link.	The supply of ordinary and corner tests.
+cost	RingSixTreeGap	3,5,6	Combines all four bright-row and limiting contradictions with the physical chart theorem to exclude the trees.	The alternating triangle has its own proof.
+cost	RingSixTriangle	3,8	Expands the alternating network as the trace of three matrices times the satellite factors. Verifies the frozen labels and the bright-row condition.	The limiting obstruction.
+cost	RingSixTrace	3,6	Computes the two-by-two trace identities, the rank-one factorization, dual coordinates and the dimension of the common annihilator.	The limiting estimates on these operators.
+cost	RingSixSpan	3,6	Three independent matrices have no common left or right kernel. An isolated rank-one slice requires a singular matrix.	How the singular directions are shared.
+cost	RingSixPin	3,6	Identifies the two possible restricted directions for a single supported slice and excludes three independent diagonal spikes.	The forces making the limiting slices disjoint.
+cost	RingSixSpikes	3,6	Rules out a separable background with two changed entries and a limiting array with just one extra fiber.	The active satellite case.
+cost	RingSixActive	3,6	An invertible satellite table forces four independent matrices at both neighboring assisted stations.	The third site rank obstruction.
+cost	RingSixLoop	3,6	Eliminates an invertible satellite table by rank, then excludes the remaining two-spike background on the alternating triangle.	The scaling of an approach to a dark outcome.
+cost	RingSixSmall	5,6	Controls products of small matrices, including estimates after removing a family of external tests.	The trace identities that combine these estimates.
+cost	RingSixNormal	5,6	Near-annihilators of an independent triple agree up to small errors and scaling. A cubic bound rules out a vanishing normalized 222 response at the prescribed rate.	Independence of the normalized triples.
+cost	RingSixRates	5,6	Proves independence after normalization and rules out two shrinking mixed blocks.	Which of the three sites to magnify.
+cost	RingSixChoice	5,6	Selects a site with one mixed block on the ordinary scale and shows that its magnified response survives.	Compatibility with the complete family of ideal rows.
+cost	RingSixBand	3,4	Absorbs each reported phase at a satellite. Checks an equal-modulus law and zero minor for both orders of the two constants.	The nonzero term forced by the local matrices.
+cost	RingSixOpposite	5,6	Two isolated slices force opposite restricted directions, including for arbitrary local substitutions.	The four entries of the amplified response.
+cost	RingSixCross	5,6	Splits four limiting contractions into a product array and one nonzero product correction at the exceptional position.	Completeness of the measurements detecting that correction.
+cost	RingSixTripod	3,5	Passes the selected physical tests to three assisted sites, rotates their roles and controls all bounded local substitutions.	The amplified block and the final norm identity.
+cost	RingSixProbes	4,5	Realizes sums and rescalings of supported columns by linear probes and proves the evaluation identities.	The choice of probes detecting the correction.
+cost	RingSixResolution	4,5	Proves boundedness of the amplified local outputs and transfers the product norm identity to the limiting linear probes.	The last four-entry contradiction.
+cost	RingSixComplete	4,5	Shows that equal norms, a zero minor and completeness exclude the nonzero product correction, including on zero rows.	Supplying these conditions from a physical chart.
+cost	RingSixTriangleGap	3,4,5,8	Selects the shrinking site, tests the two mixed labels, and rules out approaching the optimum on the alternating triangle.	Reduction of arbitrary six-cycles to the checked layouts.
+time	ClockNetwork	1,11,13	Defines the full local product basis, the snapshot rule, its inverse and commuting writes at nonneighbors.	The distinction between blank and recorded is supplied.
+time	ClockMoves	1,13,14	Shows that allowed erasures commute and that growth from an irreducible word is closed under either flip.	A path of flips does not specify a physical time evolution.
+time	ClockRoots	1,13,14	Proves termination of deletion and identifies the same irreducible root along every component edge.	A nonblank root may contain invalid records.
+time	ClockTags	1,13,14	Projects away occupied root sites and emitted values, retaining an injective encoding of new rows.	Surjectivity is needed only for the blank component.
+time	ClockEncoding	1,13,14	Proves the blank-component bijection, flip preservation and the embedding of other components.	Equivalence of labels alone does not select a ground state.
+time	ClockRayleigh	1,13,14	Constructs a nonnegative maximizer for a finite symmetric nonnegative matrix.	The construction is variational.
+time	ClockPositive	1,13,14	Derives the eigenvalue equation, strict positivity and uniqueness in a connected component.	Connectivity is used only within the chosen component.
+time	ClockComparison	1,13,14	Bounds Rayleigh quotients under embeddings and builds a trial vector on two copies.	Edge losses are estimated for clocks in ClockGain.
+time	ClockHamiltonian	1,13,14	Represents single-site terms by partial matchings and compares each component to a blank one.	The graph is finite and the local tables are fixed.
+time	ClockGain	1,13,14	Proves the optimized gain per newly mobile clock and sums it over stuck sites.	This is a bound on competing components, with no lower bound here on internal excitations.
+time	ClockSelection	1,13,14	Selects the unique real ground mode on the blank component and proves equality of weights across policies.	The probabilities refer to configurations, irrespective of the number of ways to grow them.
+time	ClockQuantum	1,13,14	Establishes the Hermitian action, energy bound, eigenvector and uniqueness up to phase for complex vectors.	An energy minimum is assumed to be physically relevant.
+time	ClockReceipts	1,13,14	Establishes local consistency and the exact erasure of an unreferenced honest row.	Consistent local snapshots alone permit directed cycles.
+time	ClockOrder	1,13,14	Equates nonzero ground support with honesty and a strict ranking of the arrows.	A ranking only constrains comparable events.
+time	ClockDecoherence	11,12,13,14	Bounds mean energy after dephasing while proving every diagonal probability unchanged. Also prices irreducible rows of arbitrary ensembles.	Implementation or measurement of the assumed interaction is outside the derivation.
+time	ClockEvents	1,8,12,13	Projects the eigenvalue equation onto an event supported on a set of rows.	The price estimate uses the pure flip Hamiltonian.
+time	ClockFlux	1,8,12,13	Bounds contributions of matchings across an event and its complement, including a single possible exit.	The change rules and their supports are part of the hypotheses.
+time	ClockRarity	1,8,12,13	Proves exponential suppression of simultaneous occupancy for bounded degree.	This concerns specified sites in the pure flip ground state.
+time	ClockChain	1,8,12,13	Iterates the single-exit inequality to get a factorial bound for a specified chain.	The sites on the chain must be distinct.
+time	ClockHorizon	1,8,12,13	Counts walks and proves that the upper bound on long directed paths into a fixed site tends to zero.	No uniform assertion is made for degree growing with path length.
+time	ClockResponse	1,8,12,13	Couples different local policies on one diagram and bounds any single-site outcome difference from distant changes.	Conditioning on rare records can change these probabilities.
+time	ClockToken	1,13,14,15	Defines the local birth, erase and hop rules and proves that links preserve validity in both directions.	One mobile particle is specified.
+time	ClockTokenOrder	1,13,14,15	Deduces acyclicity and connection to the blank states on a connected track.	The degree bound and connectivity enter the proof.
+time	ClockLaplacian	1,13,14,15	Relates the Hermitian matrix to a sum of squares and derives its zero-mode constraints.	Unit link strengths set the energy scale.
+time	ClockTokenEnergy	1,13,14,15	Proves a unique normalized ground ray and counts events by uniform weights on valid configurations.	The particle sector and nonnegative local tests are inputs.
+time	ClockTokenLaw	1,13,15	Forgets symbols and reconstructs the unique answer for any new table on the same particle and receipt pattern.	The common distribution is over diagrams, including the position when all sites are blank.
+time	ClockCircle	1,13,15	Defines cyclic coordinates and proves the graph is a connected track.	The chosen index direction is used only as a coordinate.
+time	ClockWindow	1,13,15	Builds and checks every candidate pattern from a source and one nonempty missing interval.	Completeness of the list requires ClockArms.
+time	ClockArms	1,13,15	Proves there is a vacancy and that the occupied arms have the required orientation.	This classification is specific to a ring with one source.
+time	ClockCount	1,13,15	Builds the exact finite equivalence and counts diagrams for every finite output alphabet.	Chronological interleavings have no extra weight.
+time	ClockRelay	1,8,12,13	Proves a Boolean relay reports one exactly on the appropriate directed route, with disjoint directions.	The source bit indexes a table in this comparison.
+time	ClockTally	1,8,12,13	Counts all patterns that contain a directed arc by a binomial summation.	The vacant and failed branches remain in the denominator.
+time	ClockSignal	1,8,12,13	Derives the exact response and the sharp universal lower bound of one fourteenth.	This is a comparison of two stationary preparations.
+time	ClockScaling	1,8,12,13	Proves the fixed-fraction distance limits for both directions and for a selected lane.	The result concerns a sequence of finite rings.
+time	ClockProgram	1,11,12,13	Encodes independent local qubit amplitudes, including zeros, and proves that dormant controls preserve all records.	The program selects one of two local response rules.
+time	ClockField	1,11,12,13	Determines the joint zero-energy ray under fields acting only at blank sites.	The Hamiltonian and the qubit axes are fixed.
+time	ClockChoices	1,11,12,13	Computes the exact factorization of measured programs and receipt diagrams.	The recorded symbols can depend on both variables.
+time	ClockInternal	1,11,12,13	Derives the all-trial joint probability for a fair input and a remote relay record.	Reading the joint state supplies a correlation.
+time	ClockNoSignal	1,11,12,13	Proves invariance of an event under a complete finite Kraus family preserving its two blocks, and applies it to the remote record.	No signaling claim rests on a postselected outcome.
+time	ClockCarrier	3,8,12,13	Defines a lane and its terminal data location. Proves that the local swap tracks that endpoint.	A route and one data particle are supplied.
+time	ClockTransport	3,8,12,13	Shows that the position Laplacian and blank-site penalty fix a single zero mode on the full position sector.	The spin input remains a free boundary choice.
+time	ClockDelivery	3,8,12,13	Normalizes the lifted position state and counts its delivery probability.	The event concerns arrival at the lane endpoint.
+time	ClockRoute	3,8,12,13	Counts exactly which histories deliver and proves a sharp shorter-lane bound.	The lane direction must be specified.
+time	ClockChannel	3,8,12,13	Computes every reduced matrix entry including cross terms with vacuum for an arbitrary reference and spin amplitude.	The encoding is a stationary family.
+time	ClockEntanglement	3,8,12,13	Separates the unconditioned Bell input output from every finite separable decomposition.	A trusted local tensor product and an entangled input are necessary to interpret the witness.
+time	ClockPathEnergy	13,14,15	Controls squared differences along a finite path using a sum of local edge costs.	A path is a variational tool here.
+time	ClockFourier	13,14,15	Proves the finite cyclic Fourier identities and identifies the first nonzero frequency.	Periodicity is part of this model.
+time	ClockOscillation	13,14,15	Bounds blank-position variance by the cycle energy and computes the first harmonic trial.	Only blank hops move the source on the valid support.
+time	ClockEnergySplit	13,14,15	Separates activation, motion and invalid-state costs and controls deviations from a blank amplitude.	Uses the unit-strength one-particle operator.
+time	ClockTrial	13,14,15	Lifts a function of position and bounds the squared deviations from its mean.	Lifted states can retain all diagonal probabilities.
+time	ClockPoincare	13,14,15	Proves a uniform energy comparison on the orthogonal complement of the ground state.	A finite-size bound can be loose.
+time	ClockGap	13,14,15	Bounds the variational gap on both sides using the same energy convention.	The finite gap need not equal either bound.
+time	ClockGapLimit	13,14,15	Squeezes the rescaled gap to eight pi squared for arbitrary sequences of finite alphabets and tables.	This limit is for the one-particle Laplacian.
+time	ClockExchange	13,14,15	Derives the identities for interchanging coordinates across two copies of the input vector.	The tensor axes must be specified.
+time	ClockProductGap	13,14,15	Proves the sum of one-site field costs controls deviation from the product direction.	Assumes independent one-site preparation fields.
+time	ClockBlankField	13,14,15	Restricts to blank histories and bounds the norm lost in the product projection.	Only blank branches are used in this bound.
+time	ClockMismatch	13,14,15	Combines spatial variance, field costs and write costs in the orthogonal complement.	A bound on the first cycle frequency is needed.
+time	ClockProfiles	13,14,15	Lifts spatial profiles coherently across all programs, preserving field constraints.	The spatial profile is an explicit trial family.
+time	ClockJointGap	13,14,15	Derives two-sided gap bounds and the joint leading asymptotic with internal choices.	Applies to the one-particle model with input qubits.
+time	ClockFidelity	12,14,15	Bounds binary event error by one minus the squared overlap of two unit amplitudes.	Applies to specified tests of the finite state.
+time	ClockStability	12,14,15	Controls arbitrary events and finite mixtures by excess energy after projecting out the ground ray.	The constant depends on system size.
+time	ClockTilt	12,14,15	Computes the exact norm and hop energy of a triangular amplitude on an even cycle.	The trial vector is deliberately nonuniform.
+time	ClockMoments	12,14,15	Evaluates the distance-squared weighted path counts using finite binomial identities.	The formulas concern the opposite point of an even ring.
+time	ClockReadoutError	12,14,15	Derives the finite effect of the tilt on the unconditional relay difference.	The two settings use the same tilted weights.
+time	ClockThreshold	12,14,15	Proves the scaled energy and biased response limits and the sufficient little-o condition.	The example refutes a guarantee uniform over arbitrary preparations.
+time	ClockReuse	1,12,13	Characterizes unique solutions for all deterministic controllers by well-foundedness and exhibits an OR test.	Controllers can use all incoming trial labels at their own lab.
+time	ClockReuseLaw	1,12,13	Characterizes exact normalization of a positive finite mixture by the same support condition.	The weights do not depend on the controller being tested.
+time	ClockShared	1,12,13	Implements coupled tables by one activation per lab on a product alphabet and identifies paths with relay reports.	All streams share one underlying set of arrows.
+time	ClockConflict	1,12,13	Proves positive excess for independent diagrams from a specified pair of opposite routes, including the ring bound.	The OR score counts joint solutions.
+time	ClockCorrelations	1,12,13	Excludes opposed paths in every normalizing coupling and proves the many-trial lower bound under independence.	A covariance constraint alone does not specify all allowed couplings.
+time	ClockHands	1,3,13,14	Locates both tips using receipt paths and derives their local update rules.	Each of two species has one mobile position.
+time	ClockRotations	1,3,13,14	Proves norm preservation, commutation across spin factors and the rule for updating the joint spin.	Rotations on the different factors are given independently.
+time	ClockSpinForm	1,3,13,14	Derives the zero conditions of a positive spin-valued quadratic form.	This is a finite-dimensional construction.
+time	ClockTips	1,3,13,14	Defines the microscopic swap, hop and penalty terms and preserves the correct hand positions.	Incorrect positions are still in the basis.
+time	ClockTrajectory	1,3,13,14	Classifies all zero modes by one joint spin vector propagated along the two arms.	The input ray is still arbitrary.
+time	ClockBoundary	1,3,13,14	Uses a local projector at the free particle to select one joint spin ray.	The boundary state can already contain entanglement.
+time	ClockReadings	3,4,9,13	Identifies the tip distances with the two arm lengths and handles the free branch.	The two directions and the origin register define the readings.
+time	ClockSpinLaw	3,4,9,13	Normalizes the joint history and reduces all reading averages to a finite triangular sum.	The input spin is normalized.
+time	ClockDurations	3,4,9,13	Counts joint and marginal reading probabilities and proves exchange symmetry.	The two zero-reading branches contribute separately.
+time	ClockConditional	3,4,9,13	Computes conditional joint spin entries by tracing over the word and positions.	A pure conditional state requires the stated alignment.
+time	ClockLag	3,4,9,13	Counts the probability for each signed lag and proves positivity on its range.	A lag outside the range has no conditional distribution.
+time	ClockRelative	3,4,9,13	Derives relative evolution in both directions from a matched input.	The common advance must preserve a ray.
+time	ClockMatchingRule	3,4,9,13	Proves the converse by testing the lag-zero mixture when the ring has at least four sites.	The criterion uses the entire spin state at zero lag.
+time	ClockProductSpin	3,4,9,13	Proves a matched product input is static in the fixed spin axes.	Applies to pure product inputs under the matching hypothesis.
+time	ClockFringe	3,4,9,12	Constructs the entangled two-level example and computes its complex fringe for either sign of lag.	Fixed local axes and the stated Bell input are used.
+time	ClockVisibility	3,4,9,12	Bounds separable coherence at each lag and constructs a product input with half-amplitude fringe.	Nonzero phase dependence on its own is insufficient to infer entanglement.
+time	ClockUnresolved	3,4,9,12	Computes the full fringe after ignoring all clock readings.	The extra all-blank term remains.
+time	ClockContrast	3,4,9,12	Bounds the geometric sums and proves disappearance at a fixed nontrivial step.	Size-dependent refinements require a separate limit.
+time	ClockSquare	3,4,9,10	Completes the triangular phase sum to a square and controls the omitted boundary.	The identity uses a unit complex phase.
+time	ClockRefinement	3,4,9,10	Derives the continuous phase and unresolved limits as the gate angle scales inversely with size.	A decreasing phase step is chosen externally.
+time	ClockDensity	3,4,9,10	Controls integer rounding and proves the scaled lag density and complex fringe limits.	The limit describes a frequency of outcomes in finite rings.
+time	ClockBins	3,4,9,10	Computes probabilities and complex averages for finite collections of lags, with an interval lower bound.	The stated mass estimate uses nonnegative lags.
+time	ClockBinError	3,4,9,10	Bounds the normalized phase error of a finite bin from its maximum distance to a chosen reading.	Requires positive bin mass.
+time	ClockCounter	3,4,12,13,14	Shows that counters copied and incremented on writes give both tip readings modulo the chosen alphabet size.	A counter protocol is supplied.
+time	ClockAxes	3,4,12,13,14	Defines inverse rotations and compares the description in fixed and dependent axes.	This is a change of the spin description at specified readings.
+time	ClockCalibration	3,4,12,13,14	Proves the exact coherent reset identity and the periodic small-counter variant.	The state identity does not determine excited levels or measurement axes.
+time	ClockPassage	3,4,12,13,14	Shows every valid clock word touches a link that changes the total number of occupied rows.	These links can be used in either direction.
+time	ClockIncoherent	3,4,12,13,14	Preserves every reading-weighted spin matrix under label dephasing and prices any label resolving total count.	A lag measurement alone need not resolve total count.
+time	ClockWall	1,2,13,14	Proves that incompatible ring length forces a defective bond and parametrizes all single-wall textures.	The local color rule and ring topology are given.
+time	ClockWallMotion	1,2,13,14	Implements a slide changing only the intermediate color and proves compatibility with the particle rules.	Slides conserve the total count of walls.
+time	ClockWallEnergy	1,2,13,14	Shows the unshifted energy is at least one for incompatible length and derives exact equality conditions.	This lower bound requires nondivisibility.
+time	ClockWallGround	1,2,13,14	Connects blank configurations and proves uniqueness on the entire word and color basis for coprime parameters.	Ground-state selection is assumed and the construction does not cool a prepared sample.
+time	ClockWallLaw	1,2,12,13,14	Counts lifts by a color and transfers every particle event to the flat wall state.	Other ground rays are possible without coprimality.
+time	ClockWallProgram	1,2,12,13,14	Proves uniqueness with arbitrary local qubit fields on the unrestricted product basis for coprime color and site counts.	The fields specify the input amplitudes.
+time	ClockWallStats	1,2,12,13,14	Transfers all setting and row statistics and proves the all-trial remote relay lower bound.	The receiver need not observe the colors.
+time	ClockCompatible	1,2,12,13,14	Constructs zero-energy blank and cyclic states when the color rule closes and excludes every ranked nonblank zero-cost word.	The explicit cyclic example uses the one-symbol policy.
+time	ClockRecords	1,11,12,13	Defines the uniform XOR rule, recovers a site’s input, proves stability of earlier rows and gives a two-site direction test.	The memory basis and interpretation of receipts are specified.
+time	ClockPerturb	1,11,12,13	Proves that a one-site input change preserves nondescendant records and toggles precisely the downstream outputs.	The comparison fixes the diagram and other inputs.
+time	ClockTruthTable	1,11,12,13	Identifies paired response with the exact path probability and the completed input-output map with a permutation.	Paired response is different from averaging over unknown inputs.
+time	ClockBits	1,11,12,13	Proves product statistics for any subset of saved or emitted bits on a fixed pattern under fair settings.	The bits record pre-existing alternatives.
+time	ClockInference	1,4,11,12,13	Shows that reversing a candidate edge requires identical inputs from that edge all the way back to the origin.	The full vector of missing flags and emitted bits is visible.
+time	ClockAmbiguity	1,4,11,12,13	Proves the depth-dependent ambiguity bound and sums it to less than two per pattern.	Fair independent inputs are required for the probability bound.
+time	ClockReroot	1,4,11,12,13	Constructs an indistinguishable history with an adjacent origin when both relevant inputs are zero.	This counterexample concerns the visible settings and outputs only.
+time	ClockUnknown	1,4,11,12,13	Proves a positive lower bound on the expected ambiguous count for any pattern with two or more active clocks.	Ambiguity measures support, not a minimum-error decision rate.
+time	ClockHidden	1,4,11,12,13	Proves any occupied site can be the origin and all output statistics are identical after hiding fair settings.	Observers who retain receipts have more information.
+time	ClockCensus	1,11,12,13	Counts histories by occupied length, including the all-blank case, and derives the first moment and short-history probability.	The underlying finite patterns are equiprobable.
+time	ClockPopulation	1,11,12,13	Transfers the finite averaging argument to measurements on the actual flat state with input qubits and colors.	The specified color rule must be frustrated.
+time	ClockDecoder	1,11,12,13	Defines the visible-data decoder, proves soundness and partitions all written edges into certified and disputed ones.	Support agreement is the certification criterion.
+time	ClockYield	1,11,12,13	Derives the mean certified count bounds and its limiting density of two thirds for the flat state.	This is convergence of mean counts per site, without concentration of occupied lengths.
+time	ClockProbe	1,4,12,13	Proves exact recovery for isolated pairs of ones with no adjacent zeros and constructs a valid assignment for even and odd sizes.	A designed spatial input is an additional reference.
+time	ClockObstruction	1,4,12,13	Constructs two- and three-site histories with indistinguishable outputs and opposite arrows.	The three-site obstruction requires nonadjacent endpoints.
+time	ClockCriterion	1,4,12,13	Classifies exactly the universal binary assignments for rings of size at least four.	The smaller ring has a different necessity condition.
+time	ClockRepeat	1,4,12,13	Bounds any missed arrow by two to the power one minus the number of independent input bits on a shared diagram.	The input bits are independent and the clock pattern is common.
+time	ClockFiber	12,13,14	Splits the full product sum into one-wall color fibers and the remaining configurations.	Assumes a frustrated ring. All words, including incorrect ones, are included.
+time	ClockRadial	12,13,14	Proves contraction of Euclidean length after permutations and complex scaling.	The length alone retains basis probabilities.
+time	ClockCover	12,13,14	Lifts every particle link through a bijection on the colors and bounds its cost.	Unused links have nonnegative cost.
+time	ClockRadialEnergy	12,13,14	Identifies the single-wall potential and charges for norm lost through excess walls.	Unit costs for walls and local failures.
+time	ClockRadialField	12,13,14	Bounds the reduced joint energy with the moduli of the prescribed input amplitudes.	Local input fields are independent.
+time	ClockLeakage	12,13,14	Controls probability errors for a subnormalized comparison and arbitrary assignment of missing mass.	Requires a normalized target.
+time	ClockCloseness	12,13,14	Approximates a program wave by a multiple of the normalized ground state and controls events.	The spatial estimate uses the one-particle ring.
+time	ClockWallAccuracy	12,13,14	Bounds squared errors for any visible input and record event and proves identical ground probabilities.	The event must agree across colors when there is one wall.
+time	ClockWallCoordinates	13,14	Characterizes the one-wall links exactly, including which color changes, and proves invariance.	The coordinate labels describe a sector of the full bond basis.
+time	ClockSheets	13,14	Reconstructs the single-wall part from position waves and tracks the exact norm and sums.	The complementary multiple-wall space is treated separately.
+time	ClockWallCycle	13,14	Rewrites the slide form as a gradient on the simultaneous orbit of position and color.	No assumption of just one orbit.
+time	ClockWallSplit	13,14	Separates defect cost, write energy and the gradient on blank configurations.	Motion on incorrect records can have additional positive cost.
+time	ClockWallBudget	13,14	Projects blank amplitudes onto the desired product input and controls the projected gradient.	Requires normalized local fields.
+time	ClockWallFit	13,14	Bounds distance to a complex profile using its approximation to the projected blanks.	The approximation error is measured relative to the kinetic form.
+time	ClockWallModes	13,14	Computes the exact kinetic form on a wave constant over valid records at each position and color.	Arbitrary spatial amplitudes need not be eigenvectors.
+time	ClockWallProfile	13,14	Computes exact norm, field cost and energy of a complex profile with internal input qubits.	Restricts the trial wave only.
+time	ClockDirections	12,13,14	Aligns one hidden color vector independently at every position and controls the lengths by the short cycle.	The comparison permits arbitrary phases in the unobserved color factor.
+time	ClockWallIsometry	12,13,14	Formalizes a finite linear isometry and event, with exact mass and error comparisons.	The color registers are left untouched.
+time	ClockWallEmbedding	12,13,14	Proves that embedding with any hidden unit vector at each position preserves the visible quantum statistics.	The position can be used as a classical label.
+time	ClockWallCoherence	12,13,14	Controls the error of every such quantum test with a coefficient independent of the number of colors.	The measurement cannot depend on the preceding color on single-wall inputs.
+time	ClockWallLimit	12,13,14	Extends the bound to mixtures and proves that inverse fourth power control suffices asymptotically.	Energy is measured above one and the small error condition is little-o.
+time	ClockWallOrbits	13,14	Counts the simultaneous cycles using modular reduction, injectivity and the gcd times lcm identity.	The orbit labels are defined on the one-wall configurations.
+time	ClockWallVariance	13,14	Proves a cycle variance estimate after removing the mean on each orbit.	The bound controls gradients of complex blank amplitudes.
+time	ClockWallDimension	13,14	Identifies the exact joint ground space and computes its complex dimension as gcd of size and color count.	Assumes frustration, not any additional boundary sector.
+time	ClockWallNormal	13,14	Characterizes orthogonality to the full kernel and bounds the excess-energy quotient.	The quotient excludes all zero modes, even in a degenerate space.
+time	ClockWallHarmonic	13,14	Constructs a trial orthogonal to every ground wave and evaluates its quotient.	A variational trial need not be an exact excited eigenstate.
+time	ClockWallGap	13,14	Proves upper and lower bounds and the leading gap constant for varying sizes, colors and fields.	The normalization uses unit local costs and requires a frustrated sequence.
+time	ClockWallInvisible	12,13,14	Normalizes the winding trial, proves orthogonality to the full kernel and computes its energy and visible probabilities.	The equality concerns observations that ignore color. The trial is not asserted to be an eigenstate.
+time	ClockWallUniform	12,13,14	Lifts a spatial profile at equal color amplitude and transfers its norm, energy and relay events.	Reads a joint event on the full basis, with the sender register retained.
+time	ClockWallTilt	12,13,14	Constructs the normalized triangular perturbation, computes its cost and bounds the finite opposite-site error.	Uses an even ring with independent fair input qubits for the comparison.
+time	ClockWallThreshold	12,13,14	Proves the simultaneous energy and hit-rate limits for tilted and ground preparations along the same rings.	A counterexample at order n to the power minus four, without a claim about typical preparation noise.
+time	ClockSix	1,12,13,14	Instantiates both ground preparations at six sites and four colors. Checks the two violations and their response to copying the arrow pattern.	These are two separate experiments with different laboratory access. No joint implementation or preparation cost is established.
+time	ClockCoins	12,13,14	Recovers the unique parity input at a written row and factors the auxiliary amplitudes over sites.	The parity table is invertible in its input for fixed receipts.
+time	ClockBlank	12,13,14	Proves a product isometry on every row and eliminates the auxiliary field energy.	The proof attaches temporary local vectors. The smaller register has no controllable blank bit.
+time	ClockMint	12,13,14	Shows how spectator amplitudes cancel in either branch of a write.	The input coefficients are fixed interactions.
+time	ClockOptions	12,13,14	Exhausts the slide, write and reverse-write possibilities for a pair of raw words.	A transition changes one row or one bond color.
+time	ClockBranch	12,13,14	Evaluates the auxiliary sum for each write and each slide, including complex amplitudes.	The guard on neighboring records is retained.
+time	ClockLocalForm	12,13,14	Derives the sum of local quadratic terms without any auxiliary bits. Checks the diagonal and both edge orientations.	Uses the wall penalty shifted by one and the specified choice of energy units.
+time	ClockProjected	12,13,14	Lifts every spatial profile and classifies the entire compressed kernel by the color cycles.	Requires a frustrated ring. Different sectors can have different phases and weights.
+time	ClockFreeLaw	12,13,14	Transfers the visible probability law, exact unit normalization and the energy bound on distance to an aligned wave.	Reference color directions may depend on position and need not belong to the ground space.
+time	ClockFreeGap	12,13,14	Preserves orthogonality and the trial giving the upper estimate. Derives the sharp leading variational gap.	This is a limit of finite rings with the same local energy normalization.
+time	ClockReflection	1,13,14	Constructs the complementary orthogonal branches of a self-adjoint involution and the product observable of commuting tests.	Finite-dimensional projective measurements with two outcomes.
+time	ClockBorn	1,13,14	Derives the sign of the correlation from four joint probabilities and bounds its change under state error.	The norm convention uses squared complex amplitudes.
+time	ClockBlocks	1,13,14	Builds self-adjoint binary tests from local permutations and real coefficients, including deterministic outcomes.	A separate proof is needed for each physical partition and its commutation rules.
+time	ClockCHSH	1,13,14	Bounds classical mixtures of local binary tables and proves a continuity inequality for four quantum correlations.	Settings must be independent of the source label, and local answers cannot use the distant setting.
+time	ClockLatch	12,13,14	Defines the two permutations of bit labels on raw rows and proves they commute at different sites.	The slot being absent is a separate local symbol.
+time	ClockToggle	12,13,14	Proves preservation of legal words under paired flips and inconsistency under a lone receiver flip.	Relies on the two neighbors and the single-parent constraint.
+time	ClockPayloadAxes	12,13,14	Defines both binary settings for each observer on the entire product basis and proves their independence.	Two adjacent labs can read and coherently change their own stored labels.
+time	ClockSumRule	12,13,14	Expands the four products into the diagonal and interference terms of the half-score.	The formulas retain all blanks and unfilled slots.
+time	ClockPairFringe	12,13,14	Evaluates the amplitude ratios in the three cases, including the sender without a child.	Uses equal real write amplitudes. Phases between positions need no calibration.
+time	ClockReceivers	12,13,14	Identifies the adjacent receipt and the successive pair of receipts with two exact route events. Counts both from all trials.	Uses one orientation and does not combine the two directions.
+time	ClockReadoutBell	12,13,14	Computes the full Bell expectation for all ground states and a squared-error bound at positive energy.	Requires fair write amplitudes and a frustrated ring, with fixed measurement axes.
+time	ClockPeak	12,13,14	Maximizes the adjacent score over the stated family and proves strict violation and the six-site value.	No optimization over all instruments or all alphabets.
+time	ClockBellLimit	12,13,14	Derives both receipt limits and a positive limiting violation even at vanishing fourth-power scaled error.	The measurement axes vary with size. The hypothesis is sufficient.
+time	ClockPayloadErase	12,13,14	Shows that copying colors, activity and all receipt directions to a discarded environment preserves the adjacent-bit score.	This witness can detect bit coherence even with a classical mixture over orders.
+time	ClockPayloadNoise	12,13,14	Derives the full basis dephasing law, the optimal retuning within the family, the six-site threshold and its large-ring limit.	Visibility mixes two channels globally. It does not model independent errors at every site.
+time	ClockBipartition	12,13,14	Pairs alternate ring sites, fixes the two directions and defines a mark determined within one lab.	This division requires an even ring and joint control over a sublattice.
+time	ClockLocator	12,13,14	Finds every possible mark in a valid rooted interval from the orientation of the two arms.	The mark uses two sites in one lab, separated by one site in the other lab.
+time	ClockHinge	12,13,14	Toggles a single receipt and proves that every candidate for the mark is unchanged.	This permutation acts on the full row alphabet including inconsistent records.
+time	ClockOrderLab	12,13,14	Lifts the toggle to incoming colors and a private bit, and proves that applying it twice restores every input.	The auxiliary bit belongs only to the second lab.
+time	ClockOrderParity	12,13,14	Checks the sign reversal for the second lab and computes the product of the signs on valid rows.	The private bit initially has value zero in the score calculation.
+time	ClockOrderLocal	12,13,14	Proves that either lab preserves the other lab's data and that their permutations commute on the whole basis.	Locality refers to the two groups of sites. An individual group uses joint operations.
+time	ClockOrderAxes	12,13,14	Builds two independent pairs of binary observables and reduces the CHSH operator to a sign term and a simultaneous permutation.	The two real axis coefficients lie on the unit circle.
+time	ClockEdgeTurn	12,13,14	Moves the root to its paired occupied neighbor, preserving validity, all sites and every other receipt.	Requires a valid nonempty interval with its paired edge present.
+time	ClockOrderMove	12,13,14	Identifies the incoming color correction, the slide between blank records and the exact exchange of the occupied pair.	Uses modular colors and a frustrated ring with a single wall in the initial record.
+time	ClockOrderMismatch	12,13,14	Shows when a simultaneous exchange has support in the legal sector with the private bit still zero.	The missing partner gives zero interference while retaining the trial.
+time	ClockOrderProfile	12,13,14	Computes each overlap term from blank amplitudes on the slide orbits, allowing arbitrary complex ground amplitudes.	Equality along every allowed move holds at zero excess energy.
+time	ClockOrderCount	12,13,14	Counts the missing matched neighbors and signs over all arm choices at fixed wall and color.	Counts the blank choice once and keeps it in both averages.
+time	ClockOrderAverage	12,13,14	Sums the two correlations over all raw configurations by reindexing the legal support.	The weight of an individual wall and color can vary between slide orbits.
+time	ClockOrderResult	12,13,14	Derives the exact equal-axis score for every frustrated even ring and proves strict violation from six onward.	The measurement uses a particular alternating grouping, with an initially clean private bit.
+time	ClockOrderWitness	12,13,14	Excludes nonzero exchange for every legal vector with no pair of opposite records in its support, and for their mixtures.	A sufficient witness for the specified clock basis and operators. It does not establish the causal order of external laboratories.
+time	ClockOrderErase	12,13,14	Copies only the arrows to an environment, preserves every basis probability and derives the partially dephased score.	Assumes legal support for complete erasure and a normalized ground state for the visibility formula.
+time	ClockOrderLimit	12,13,14	Optimizes the axes, gives the exact six-site visibility threshold and proves both large-size score limits.	The limits hold at fixed visibility. Sitewise decoherence may have a different size dependence.
+time	ClockPairBound	12,13,14	Establishes the finite squared score error for equal axes from the full excess energy and a fit to the blank amplitudes.	The pure-state estimate with constant 32 assumes the scaled energy is at most one quarter.
+time	ClockPairControl	12,13,14	Gives the concrete six-site robustness certificate, an unconditional bound and its extension to finite mixtures.	The numerical tolerance is sufficient. These bounds do not identify the optimal energy threshold.
+time	ClockLevels	12,13,14	Gives the involution between gaps and occupancy levels and sums by the two arm lengths.	There is one blank configuration outside the nonempty levels.
+time	ClockGrowth	12,13,14	Realizes every outward edge of the triangle by a legal write, including the first one.	Uses the clock with just one possible written value.
+time	ClockFrontier	12,13,14	Shows that these exhaust the possible outward moves, with no growth past the last vacant site.	The local rule excludes a new site with two predecessors.
+time	ClockLayerSum	12,13,14	Counts each undirected edge by its unique outward direction and separates the legal contribution.	Faulty rows remain in the physical sum.
+time	ClockArmCost	12,13,14	Identifies the exact sum of physical write costs and bounds the mean squared deviation over a branch.	Only a fixed wall and color are compared in this step.
+time	ClockStair	12,13,14	Defines the harmonic resistance and proves the weighted squared-norm estimate used at one write.	The first site costs one unit before splitting into two arms.
+time	ClockUrn	12,13,14	Transports uniform layer weights, bounds the mean at each level and sums the full triangle.	Auxiliary probabilities are a proof device. No stochastic dynamics is assumed.
+time	ClockLayerFit	12,13,14	Assembles the triangle estimates with the defect penalties and slide costs to bound the fit on the full raw basis.	Keeps the original complex blank amplitudes at every wall and color.
+time	ClockPairSeeds	12,13,14	Bounds the gradient along matched neighboring blank labels and relates it exactly to their real overlap.	Each pair is counted twice when both directions are included.
+time	ClockLayerMode	12,13,14	Evaluates the mass, sign and exchange correlations for an arbitrary wave constant within each legal branch.	No ground-state condition is required on the phases across branches.
+time	ClockPairTests	12,13,14	Realizes the two products of lab measurements as separate reflections and compares each with a reference state.	The estimate applies to the full input space including the private bit.
+time	ClockPairFit	12,13,14	Normalizes the fitted wave and charges the matched slide correction and both measurement changes to the errors already bounded.	Needs at least one quarter of the original mass in the fitted wave.
+time	ClockLogScale	12,13,14	Proves logarithmic bounds for the harmonic sum and the limit of the energy multiplier divided by n squared times log n.	The logarithm is natural.
+time	ClockPairLimit	12,13,14	Transfers the energy estimate to every growing sequence of frustrated rings and proves eventual violation.	The sufficient condition concerns the given Hamiltonian and equal-axis order test.
+time	ClockHeightMoments	12,13,14	Sums the occupancy-weighted first and second moments of the harmonic amplitude exactly.	The trial amplitude is zero on the blank level.
+time	ClockVacantEnergy	12,13,14	Shows that a legal wave with no blank amplitude pays exactly its internal write costs on the full Hamiltonian.	Slides occur at zero amplitude for this wave.
+time	ClockRadialRows	12,13,14	Counts the actual active sites at each level and evaluates the entire gradient cost there.	Both growth directions contribute above the first site.
+time	ClockHeightWave	12,13,14	Multiplies the profile by any seed amplitudes and proves exact factorization of the norm and energy.	The trial vanishes on every invalid record.
+time	ClockHeightLimit	12,13,14	Proves the limiting coefficient four for the exhibited energy on the n squared log n scale.	This example establishes the order of the threshold without minimizing the coefficient.
+time	ClockFixedSide	12,13,14	Constructs a pure single-origin wave of unit mass with that energy and a zero exchange term.	The origin is biased, so the trial can be detected from the labels.
+time	ClockSplitTrial	12,13,14	Copies just the side of the origin, preserves every snapshot and the total energy, and removes all paired exchange terms.	The copied branches are unnormalized and their probabilities are added without postselection.
+time	ClockTrialPair	12,13,14	Normalizes both preparations explicitly and evaluates their energies and the full score after copying.	The two preparations have the same distribution over hidden seed labels.
+time	ClockHeightDistance	12,13,14	Rescales the coherent trial for comparison with the uniform ground ray and bounds their squared distance.	The rescaling is used only inside an error bound.
+time	ClockSideChannel	12,13,14	Controls every snapshot event and every finite coherent test of the rows at fixed colors. It also bounds the coherent trial score.	The order exchange changes a color and is outside the color-preserving test class.
+time	ClockSharpness	12,13,14	Proves the limiting energy, the two different scores and vanishing error for arbitrary sequences of color-preserving probes.	Sharp in order of growth. Neither the smallest possible coefficient nor a typical noise law is claimed.
+time	ClockSiteFlip	12,13,14	Defines the single-clock permutations, proves involution and verifies that each touches only its own registers.	The right clock can coherently change its own incoming color.
+time	ClockSiteAxes	12,13,14	Constructs both binary observables including the fallback answers and verifies independence of the laboratories.	A circuit must preserve phase between the two states inside each local block.
+time	ClockSiteExchange	12,13,14	Rules out single changes, identifies the two root positions and proves equality of the ground amplitudes connected by a double change.	The one-color shift is a displacement by the circumference modulo the color count.
+time	ClockSiteRead	12,13,14	Evaluates each correlation directly from the two local reflections, ruling out the single-change terms on legal support.	The reduction is for aligned ground amplitudes or components without a reversed edge.
+time	ClockSiteNoise	12,13,14	Proves the absolute classical bound for mixtures of compatible legal states and evaluates the arrow-copying channel.	Bell scores from different unnormalized components are added using their actual weights.
+time	ClockSiteLetters	12,13,14	Classifies local symbols from honest records and constrains which pairs may appear.	This classification is used after constructing measurements on the full alphabet.
+time	ClockSiteTable	12,13,14	Evaluates all legal letter pairs and expresses the result in terms of three indicator counts.	A score term groups amplitudes in an expectation. The letters are not premeasured.
+time	ClockSiteMarginal	12,13,14	Proves a uniform distribution of origins after summing color weights, for every normalized ground vector.	No uniformity between ground sectors is required.
+time	ClockSiteCount	12,13,14	Tally roots and contacts at the tested endpoint, retaining blank choices in the denominator.	A contact requires an occupied neighbor.
+time	ClockSiteArrows	12,13,14	Counts both receipt directions at the chosen bond using cyclic coordinates.	Applies to adjacent sites on the ring.
+time	ClockSiteScore	12,13,14	Gives the exact all-trial score with two freely chosen angles and a specified coherent fraction.	Physical interpolation uses fractions between zero and one.
+time	ClockSiteSimple	12,13,14	Gives explicit angles for n at least five and a second choice at four, with all-trial violations.	The fixed sign choice is optimal only for that restricted slice at full coherence.
+time	ClockSiteQuadratic	12,13,14	Completes the score into a quadratic gain and a nonnegative remainder and proves the necessary sign condition.	The statement tests the positive side of the inequality for the stated responses.
+time	ClockSiteBound	12,13,14	Derives finite bounds for the trial sines and every fourth-order loss.	Uses the physical visibility range from zero to one.
+time	ClockSiteThreshold	12,13,14	Constructs two tilts and proves the exact iff for a violation in every normalized ground state.	The construction achieves the threshold without optimizing the size of the violation.
+time	ClockSiteSmall	12,13,14	Specializes the threshold to three, four and six, and proves both all-trial scores at six.	The triangle obstruction covers this measurement family only.
+time	ClockSiteEnvelope	12,13,14	Sandwiches the optimum gain between an explicit one-tilt value and a uniform bound on all paired tilts.	The additive constant is a sufficient bound from ten sites up.
+time	ClockSiteScale	12,13,14	Takes the supremum over two-angle tests and proves its sharp 1/n coefficient at each visibility.	Applies to a fixed adjacent pair in the specified family. Joint sublattice tests are outside it.
+time	ClockPointer	12,13,14	A setting controls a reversible write into blank and signed memory states.	The observable must be a binary reflection.
+time	ClockTwoPointers	12,13,14	The two local pointer gates commute and their product is a linear involutive isometry.	The chosen tests commute across the two labs.
+time	ClockPointerReady	12,13,14	Encode fair, biased or fixed settings independently of the completion amplitude.	Blank and either sign have separate basis symbols.
+time	ClockPointerField	12,13,14	A sum of squared differences gives a nonnegative local field, unchanged by the remote gate.	Locality uses the specified commuting gates.
+time	ClockProductField	12,13,14	Two zero fields force a product of the prescribed registers with the clock wave.	This is a statement in the basis before the measurement gates.
+time	ClockPointerEnergy	12,13,14	All minimizing waves are obtained by dressing a bare ground wave with the two pinned registers.	The statement assumes a ground-state energy rule.
+time	ClockPointerForm	12,13,14	Evaluate the field operator and show invariance of the real inner product under the gates.	The proof works with finite complex arrays.
+time	ClockPointerOperator	12,13,14	Compute the full expectation and characterize the eigenvalue-one space.	This uses the frustrated wall law with its unshifted minimum of one.
+time	ClockPointerAdjoint	12,13,14	The finite complex inner product is preserved and each pinning term is self-adjoint.	The action is defined also on inputs with erroneous records.
+time	ClockPointerHermitian	12,13,14	Prove Hermiticity and complex linearity of the full dressed operator.	The clock law and both new fields are part of the specification.
+time	ClockPointerRead	12,13,14	Compute the wave behind each recorded setting and reply, including the no-report branch.	The two local instruments are specified.
+time	ClockPointerLaw	12,13,14	Derive setting independence and response probabilities by summing the actual register weights.	A conditional probability requires a supported setting pair.
+time	ClockPointerBorn	12,13,14	Obtain the joint sign and blank statistics, their completion rate and their marginals.	Completion amplitudes are independently prepared.
+time	ClockPointerUnique	12,13,14	The two local means and their correlation determine the full register law at a fixed setting pair.	This reduction uses binary projectors and the specified blank branch.
+time	ClockPointerSectors	12,13,14	All normalized ground sectors agree on the one-site means, the product mean and every report cell.	The tests are the calibrated neighboring-clock observables.
+time	ClockObserve	12,13,14	Prove existence, classify all normalized eigenvalue-one states and derive the intervention identity.	The wall count forces a defect and each experiment has its own pinning fields.
+time	ClockDial	12,13,14	A local reflection maps fair settings into either deterministic choice and preserves total probability.	It acts on an accessible setting register.
+time	ClockSwitch	12,13,14	Undo one pointer, rotate the choice and restore the pointer. The two switches commute everywhere.	The transformations are specified local operations.
+time	ClockLocalControl	12,13,14	Implement both settings from any fair stationary preparation and preserve the other observer’s marginal under a single change.	The resulting state minimizes the Hamiltonian with the corresponding new fields.
+time	ClockPointerStats	12,13,14	From register frequencies derive the all-trial statistic and a finite classical local bound.	Positive setting probabilities are needed. No trials are discarded for blank replies.
+time	ClockPointerSix	12,13,14	The six-clock stationary register test violates the bound at 199/200 completion per side and has an exact threshold.	Four colors, fair choices and one specified pair of axes.
+time	ClockDependence	12,13,14	The excess over the common classical bound costs at least one eighth as much mean total variation.	Finite hidden distributions and products of two bounded local responses.
+time	ClockStatic	12,13,14	Construct a setting-dependent classical table and prove a necessary lower bound on dependence for six sites.	The construction conditions the hidden draw on both settings.
+time	ClockPointerLimit	12,13,14	Optimize over both angles before taking the limit with completion probability 1 − κ/n.	The physical interpretation uses κ ≥ 0 and independent readiness at full coherence.
+time	ClockPointerBorder	12,13,14	A finite upper bound at n ≥ 6 settles the zero-coefficient case and closes the eventual violation criterion.	The bound is for this two-site measurement family.
+time	ClockPointerParity	12,13,14	Resolve the fair field into the part odd under a setting swap and a nonnegative even remainder.	The identity uses the original symmetric field.
+time	ClockPointerBudget	12,13,14	Lower bound the excess for any joint law of choices using square roots of setting probabilities.	The bound allows arbitrary amplitudes on the full Hilbert space.
+time	ClockPointerReshape	12,13,14	Compute the full energy when the four setting amplitudes of a fair ground wave are rescaled.	General joint rescaling is a mathematical construction.
+time	ClockPointerOptimum	12,13,14	Prove a sharp minimum for every joint distribution and preserve the answer law in a minimizing example.	The Hamiltonian retains both original fair fields.
+time	ClockPointerBias	12,13,14	Marginal biases lower bound the fixed-field energy, with equality for independent nonnegative setting amplitudes.	The comparison minimizes over correlations as well.
+time	ClockSwitchCost	12,13,14	Give the exact minimum at fixed biases and the cost of the two explicit local switches.	This is final expected excitation under the unchanged Hamiltonian.
+time	ClockTranslation	3,4,12,13,14	Rotate all rows, neighbor slots and the wall together. Verify both directions of the move correspondence.	The operation relabels a ring with the fixed one-symbol policy.
+time	ClockShape	3,4,12,13,14	Count the legal patterns at a fixed origin and connect every one to the blank row by writes.	These are coordinates on the legal part of the space.
+time	ClockDispersion	3,4,12,13,14	Find the positive profile on the shape graph with its extra blank potential. Sum the equations to relate the frequency to the blank amplitude.	The chosen wave winds once around the physical ring.
+time	ClockProfileRange	3,4,12,13,14	Bound the flux across each level cut and the spread along a path from the blank.	A uniform estimate suffices without the exact finite eigenvalue.
+time	ClockProfileVisibility	3,4,12,13,14	Prove the asymptotic spacing and the approach of the shape overlap to one.	The spacing is measured from the uniform state to this particular traveling mode.
+time	ClockModeBasis	3,4,12,13,14	Place the co-moving coordinates injectively into the unrestricted product basis and characterize their physical neighbors.	The uniqueness of the wall uses frustration.
+time	ClockModeAction	3,4,12,13,14	Split the full Hamiltonian into shape and blank-slide terms and check its action outside legal words.	The diagonal includes the unshifted unit cost.
+time	ClockModesExact	3,4,12,13,14	Combine a wave on wall indices with a shape eigenvector to obtain a physical eigenstate.	The cyclic second difference fixes the blank potential.
+time	ClockTravelPhase	3,4,12,13,14	Calculate the phases, energy increment and sign of the imaginary part for either direction.	The direction is a convention on cyclic labels.
+time	ClockTravel	3,4,12,13,14	Construct normalized stationary and winding eigenmodes on all physical words.	Uses the same one-symbol ring Hamiltonian throughout.
+time	ClockModeRead	3,4,12,13,14	Trace shapes and colors at a fixed wall position. Compute both diagonal entries and the complex cross entry.	Measuring the wall discards all other records of that ring.
+time	ClockTwinEnergy	3,4,12,13,14	Show a shared excitation is stationary under the sum of two noninteracting complete Hamiltonians.	The two spectra match exactly.
+time	ClockTwinRead	3,4,12,13,14	Calculate the entire second-ring matrix conditioned on the wall position in the first.	Off-diagonal coherence is reduced by the overlap of the two shapes.
+time	ClockTwinLaw	3,4,12,13,14	Prove normalization, uniform marginals and the conditional cosine fringe.	The observable wall probabilities lose the winding sign.
+time	ClockTwinGenerator	3,4,12,13,14	Compute the full commutator of the conditional state with the original second-ring Hamiltonian.	The matrix is defined by the two selected physical modes.
+time	ClockTwinEvolution	3,4,12,13,14	Differentiate each physical matrix element and prove the von Neumann equation.	The continuous parameter tests a proposed interpolation.
+time	ClockTwinTime	3,4,12,13,14	Prove the measured states occur on that orbit and derive its period and asymptotic time per label.	Integer samples allow additional complete turns.
+time	ClockTwinProjection	3,4,12,13,14	Bound projection onto two orthogonal complex modes. Represent the signed response by probabilities and an unscored complement.	All formulas allow unnormalized inputs.
+time	ClockTwinWidth	3,4,12,13,14	Control a squared row response with a two-mode determinant and linearize the inequality.	The energy interpretation is supplied by the next calculation.
+time	ClockTwinResidual	3,4,12,13,14	Derive the determinant identity by self-adjointness on unrestricted physical words.	The residual belongs to a product wave.
+time	ClockTwinWitness	3,4,12,13,14	Bound the signed response for any normalized finite separable ensemble by its total energy width.	Requires trusted measurements and a fixed reference Hamiltonian.
+time	ClockTwinTrace	3,4,12,13,14	Project the shared wave on the reference and winding modes. Tracing out the partner gives the equal mixture.	The exchange identity uses orthonormal input modes.
+time	ClockTwinSignal	3,4,12,13,14	Prove the exact positive response and zero energy width of the shared excitation. Bound the cost to match it.	This is an energy-assisted entanglement test.
+time	ClockTwinCopy	3,4,12,13,14	Exhibit a separable imitation preserving every conditional matrix, with a mandatory nonzero energy width.	Copying the first ring destroys coherence between distinct basis words.
+time	ClockContinuity	3,4,12,13,14	Relate the physical edge currents to the Hamiltonian, prove conservation and exclude net drift of any record score.	All stationary waves have zero divergence. Ground waves have vanishing current on every edge.
+time	ClockReversal	3,4,12,13,14	Conjugate complete amplitudes and compute the current on one ring after tracing out its partner.	All complete basis snapshots remain unchanged under reversal.
+time	ClockCirculation	3,4,12,13,14	Evaluate the quadrature difference and total oriented blank-slide flux.	The choice of increasing site labels fixes the sign convention.
+time	ClockFluxLimit	3,4,12,13,14	Use the blank amplitude and the sine limit to relate mean circulation to the phase-derived time step.	The limit concerns forward flux in the shared state.
+time	ClockFiniteRate	3,4,12,13,14	Prove finite visibility below one, strict inequalities on the wall probabilities and a flux per step below one.	A nonconstant fringe is compatible with very poor localization.
+time	ClockModeElement	3,4,12,13,14	Evaluate transition elements of pure operators and of the conditional two-level density.	All contractions are taken on the full space.
+time	ClockModeOrbit	3,4,12,13,14	Derive a common phase advance for every equal-gap transition on any solution of the original equation.	The interpolation can use any real elapsed time per reading.
+time	ClockWindings	3,4,12,13,14	Separate the two orthogonal traveling modes and compute their transition elements.	At least three sites distinguish the first-step phases.
+time	ClockOrientation	3,4,12,13,14	Characterize precisely which mixtures pass the full orbit test using wall positions.	Both pure endpoints work. Every nontrivial mixture fails for this readout.
+time	ClockOrbitError	3,4,12,13,14	Bound how well any solution can approximate the two transition elements, with error at both endpoints.	The norm is the larger absolute error among two specified entries.
+time	ClockMeter	3,4,12,13,14	Define physical effects by positivity, conjugate symmetry, linearity and completeness. Control any first Fourier coefficient.	The output is a cyclic label in a fixed phase convention.
+time	ClockMeterBound	3,4,12,13,14	Prove a unit budget shared by responses to two orthogonal modes.	The criterion optimizes the smaller squared first Fourier coefficient.
+time	ClockMeterForm	3,4,12,13,14	Construct an interferometer with uniform treatment of the full orthogonal complement.	Assumes coherent access to a specified pair of modes.
+time	ClockBalancedMeter	3,4,12,13,14	Show the equal superposition of the two windings attains the minimax bound.	The design has access to a whole ring and never needs the actual winding sign.
+time	ClockMeterTrace	3,4,12,13,14	Contract a measurement with any complete physical density matrix and compute the conditional state of a shared excitation.	All outcomes participate in the trace.
+time	ClockCommonLaw	3,4,12,13,14	Prove the balanced conditional states, uniform marginals and one-half contrast for every direction mixture.	Both readers use the same phase convention.
+time	ClockCommonOrbit	3,4,12,13,14	Construct the continuous solution and verify all observations without changing the Hamiltonian.	The clock is recovered by changing the observable.
+time	ClockRealSector	3,4,12,13,14	Reconstruct matrices in the sector with equal winding populations and conjugate transition elements.	Conjugation is taken in the physical record basis.
+time	ClockMirrorMeter	3,4,12,13,14	Show real measurement effects and arbitrary real normalization factors produce states in this sector.	Uses the equal incoherent mixture of the two stationary preparations.
+time	ClockMirrorOrbit	3,4,12,13,14	Prove that at most two distinct conditional matrices in this sector can lie on one Hamiltonian orbit.	The restriction concerns the chosen two levels and this equal mixture.
+time	ClockReaderDirection	3,4,12,13,14	Show the balanced measurement is reversed by conjugation and gives all distinct readings, in contrast to every real detector passing the orbit test.	Reversal changes labels and supplies no unique orientation.
+time	ClockLocalSlides	3,4,12,13,14	Prove that changing the wall flag involves a slide at one of two incident links and each is a partial matching.	This holds with any number of walls.
+time	ClockWallProbe	3,4,12,13,14	Reduce the skew commutator with the physical Hamiltonian to the incident slide kernel.	Only the shared bond color changes. All other coordinates agree.
+time	ClockProbeBound	3,4,12,13,14	Bound the centered flag and current quadratics uniformly over all states.	The estimates do not require legal records.
+time	ClockProbeSignal	3,4,12,13,14	Combine flag and current into positive finite-outcome effects with a uniform background.	The apparatus uses the selected mode spacing and a calibrated phase convention.
+time	ClockLocalMeter	3,4,12,13,14	Construct the neighborhood POVM and calculate the wall and commutator matrix elements in the selected modes.	A site is fixed to set the origin of the apparatus.
+time	ClockLocalResponse	3,4,12,13,14	Compute the common complex response and the conditional matrix of either winding.	The positive response can be very small.
+time	ClockNearbyOrbit	3,4,12,13,14	For every winding mixture prove one orbit, distinct labels, uniform marginals and the complete local probability law.	Access to a neighborhood does not imply strong synchronization.
+time	ClockNearbyLimit	3,4,12,13,14	Prove the rates for one local response, two local readers and the squared width required by the separability test.	The local estimate describes this device. No converse about all local devices is implied.
+time	ClockSectorEntries	3,4,12,13,14	Trace a general second measurement against the three populated modes of the conditioned state.	An incoherent mixture of directions has no matrix entry between the two excited modes.
+time	ClockGuessState	3,4,12,13,14	Calculate all sector entries and the exact unnormalized score from arbitrary effects on two rings.	The first operator is scaled by n. It is a normalized density matrix at a fair clock.
+time	ClockGuessOrbit	3,4,12,13,14	Derive the uniform first marginal, constant populations and common phase factor from one orbit.	Fair labels are part of the question. A biased clock with separately normalized outcomes is outside it.
+time	ClockPhaseBudget	3,4,12,13,14	Extend the two-mode phase inequality to any assignment of unit complex phases to the outcomes.	The same phase assignment must be used for both transitions.
+time	ClockGuessTerms	3,4,12,13,14	Find the two transition contributions and diagonal baseline of single-trial agreement.	The first outcome and the actual winding are unavailable to the second reader.
+time	ClockGuessBound	3,4,12,13,14	Bound agreement for a fair Hamiltonian clock by one plus the larger mixing weight, divided by n.	The state is fixed. This is not a universal bound on time resolution.
+time	ClockMatchedRead	3,4,12,13,14	Build a physical phase measurement for one chosen direction and calculate its response to both.	The unused direction still contributes a uniform signal.
+time	ClockMatchedOrbit	3,4,12,13,14	Prove one common evolution and the attained agreement for a selected direction at any prior.	Selection uses the prior, without a label for the actual direction.
+time	ClockGuessOptimum	3,4,12,13,14	Prove the exact greatest synchronization probability even with all labels required to differ.	A single shared excitation is supplied. The two measurements are fixed and independent.
+time	ClockGuessBalanced	3,4,12,13,14	Calculate the scores of the balanced and local readers and prove balanced optimality at equal mixing.	The balanced reader continues to work away from equal weights but need not maximize agreement.
+time	ClockMixedTest	3,4,12,13,14	Evaluate the two phase witnesses on a mixture and bound the energy error of any separable imitation.	The sign used to measure the fringe matters. Either sign alone can miss one pure input.
+time	ClockVisibilitySix	3,4,12,13,14	Use the profile path and its intermediate amplitude to prove a rational contrast bound at six sites.	This lower bound is deliberately weaker than the numerical contrast.
+time	ClockWallMeter	3,4,12,13,14	Complete the wall readout to a physical POVM and derive its score and orbit criterion.	The default label outside the one-defect support does not affect these preparations.
+time	ClockGuessSix	3,4,12,13,14	Prove the quarter ceiling and strict wall excess at six sites, and eventual separation at every fixed mixed prior.	The agreement test is specific to the calibrated source and uniform labels.
+time	ClockCopies	3,4,12,13,14	Construct the sum of one-ring operators in the full product basis and prove Hermiticity.	The free evolution has no coupling between rings.
+time	ClockProducts	3,4,12,13,14	Prove product orthogonality, additive energy and the excitation count for each two-mode word.	The ring has more than two levels. Only the supplied preparation is restricted.
+time	ClockLadder	3,4,12,13,14	Pair complementary binary words to realize d equally spaced energies in each bank.	The encoding specifies a position order for the rings within each bank.
+time	ClockSeparation	3,4,12,13,14	Construct the uncoupled sum of two bank operators and its equal-energy subspace.	Degenerate energy alone does not force coherence.
+time	ClockStanding	3,4,12,13,14	Instantiate a perfect clock with the real standing waves of the original wall Hamiltonian.	The preparation selects both the levels and the correlations.
+time	ClockExpansion	3,4,12,13,14	Expand finite orthonormal families and bound the captured norm without completeness.	Later measurement effects explicitly include the rest of the physical Hilbert space.
+time	ClockRegisterPhase	3,4,12,13,14	Construct normalized discrete Fourier samples and prove orthogonality for every d.	The sampling grid is cyclic.
+time	ClockRegisterMeter	3,4,12,13,14	Complete the label projectors to a POVM and prove sharp discrimination on their span.	These are collective measurements across a bank.
+time	ClockRegisterSource	3,4,12,13,14	Transform the uniform energy sum into the matching time sum and verify the total energy.	A specific superposition is used inside a degenerate eigenspace.
+time	ClockRegisterRead	3,4,12,13,14	Compute the joint table and all entries of the physical conditional density matrix.	A perfect table alone also admits a classical shared label.
+time	ClockRegisterEvolution	3,4,12,13,14	Solve the Schrödinger and density equations for arbitrary finite wave expansions.	The generator is supplied.
+time	ClockRegisterTime	3,4,12,13,14	Evaluate the two physical paths at positive times determined by the energy spacing.	There is a global phase and one period of distinguishable samples.
+time	ClockRegisterModel	3,4,12,13,14	Derive both directions of conditional evolution and perfect readout in one stationary state.	The two readings need coherent access to their respective banks.
+time	ClockUnitary	3,4,12,13,14	Prove norm conservation and uniqueness for a given initial state and Hermitian generator.	This does not infer a unique generator from finite samples.
+time	ClockReadoutEnergy	3,4,12,13,14	Define invariance and prove that energy-distinguishing matrix elements vanish for invariant effects.	Commutation refers to the Hamiltonian of the measured system.
+time	ClockResponseSum	3,4,12,13,14	Calculate the time-independent response of an invariant effect to an arbitrary finite superposition.	Degeneracies can carry information that is constant over time.
+time	ClockInvariantGuess	3,4,12,13,14	Show that any invariant local decoder guesses a fair time label only at chance.	The clock can be read with a phase-sensitive measurement.
+time	ClockRelativeTime	3,4,12,13,14	Identify a phase offset in the shared energy amplitudes with the exact difference of two clock readings.	Offsets are defined modulo the number of ticks.
+time	ClockCompare	3,4,12,13,14	Construct a measurement of the offset compatible with total energy.	The comparison requires joint access.
+time	ClockEnergyCount	3,4,12,13,14	Bound the success of any measurement on uniformly sampled superpositions of K energy groups by K/d.	The amplitudes evolve freely with fixed relative weights.
+time	ClockMultiplicities	3,4,12,13,14	Collect every binary product amplitude with the same excitation count into one eigenvector.	All rings share the same two chosen energies.
+time	ClockRegisterMinimum	3,4,12,13,14	Prove the least number of identical two-level rings in a bank that gives d perfect labels.	The converse is for a pure clock orbit within this preparation space.
+time	ClockRegisterSix	3,4,12,13,14	Specialize the general statements to physical wall rings and to six labels with four colors.	The six-label minimum concerns clocks per bank. It does not count Bell pairs.
+time	ClockReferenceTest	3,4,12,13,14	Complete the projector onto the coherent state to a binary test and prove the separable bound.	An energy-compatible test may still require joint coherent access to both banks.
+time	ClockRegisterCopy	3,4,12,13,14	A separable lottery of matching time vectors reproduces all conditional states but reaches only the separable bound.	The conditional equality is for the specified time basis.
+time	ClockEnergyCopy	3,4,12,13,14	Copying the energy index retains sharp total energy and yields independent time labels.	The time and energy copies are different operations.
+time	ClockRegisterNoise	3,4,12,13,14	Calculate the clock correlation and invariant test under a specified partial copying channel.	Only the mixture of coherent and energy-copied preparations is interpolated.
+internal	Locality	4,5,19	Commute untouched masks past local terms, lift local closure to joint closure and sum binary mask energies.	Which registers a physical Hamiltonian touches and the trace-distance bounds.
+internal	Calibration	4,5,6,19	Factor setting masses, characterize invariant readiness ratios and bound errors under two-sided calibration.	Deriving the norm hypotheses from projections and a spectral gap.
+internal	Certification	4,5	Combine mask closure and calibration to obtain product masses and agreement with a forced ray under uniqueness.	Proof that the physical constraints have a unique solution for every changed preparation.
+internal	Coherence	3,5,6	Phase-dependent response of two amplitudes and reconstruction of product coefficients from alignment equations.	Extending the map to a unitary and constructing the compressed isometry on the common kernel.
+internal	Disjunction	7,8,11	Fixed points of finite OR relays with resets, uniqueness and the surviving cycle test.	Representing the physical noise as a probabilistic choice of resets and relays.
+internal	Expansion	7,9,10	Expand noisy OR partitions for a fixed incidence matrix. A nonempty surviving term requires an internal successor at every selected site.	Averaging over hidden wirings, classifying the minimal positive subsets and inferring a physical interaction.
+internal	Noise	7,8,9,11	Nonnegative excess, hidden scenarios, independent noisy channels, corrected setting odds and the exact ring value.	Calibrating policy weights from a Hamiltonian or from data.
+internal	Traces	12,13	Exchange independent actions, separate inequivalent schedules by reversible probes and bound the number of endpoint labels.	Realizing a probe family and its locality in a chosen Hilbert space.
+internal	Heights	12,13	Equivalence between acyclic orientations on occupied sites and the local height rule, including reachability.	Implementation by quantum terms and their operator norms.
+internal	Sections	12,13,20	Consistency of parallel transport, collisions at a shared endpoint and distance bounds at a merge.	Physical Hilbert-space encoding of the local maps and conversion to a spectral statement.
+internal	Instruments	14,15	Unnormalized instrument composition, replacement, reweighting on supported events and interchange for commuting actions.	Choosing a quantum instrument and checking the invariance of the earlier record.
+internal	Relay	16,17	Under one-use swaps, characterize exactly when the endpoint bit depends on a distant input.	Summing the clock weights, taking the limit and estimating the Hamiltonian gap.
+internal	LocalSpectrum	22,23	Lift subset tests of bounded degree to all coordinates by finite differences.	From local Hamiltonian support to the bounded-degree hypothesis and excitation measurements.
+internal	Flip	22,23,24	Algebra of commuting involutions, coordinates in an orbit and toggling operations.	Showing the spectral orbit controls the actual ground state in a field.
+internal	Field	22,23,24,25	Single-block eigenvector, bias and overlap identities.	Spectral isolation, global field response and static reciprocity.
+internal	Autonomous	26,27	Two-spin parity algebra, field calibration, gap identity and strict mismatch with a clamp.	Constructing the joint ground state, partial measurement and the limiting tradeoff.
+time	ClockSelectorPairs	3,4,12,13,14	Reorder the two banks and identify the count strings with paired ring modes.	Pairs use orthogonal states at the same total energy.
+time	ClockSelectorWiring	3,4,12,13,14	Transport the operator and prove commutation in the original coordinates.	The wiring is a permutation of tensor factors.
+time	ClockSelectorBits	3,4,12,13,14	Characterize the allowed strings by the absence of adjacent 01.	The cell array is an open line.
+time	ClockSelectorEdges	3,4,12,13,14	Prove exactly which boundary can move under the two neighboring tests.	The endpoint rule ignores a missing neighbor.
+time	ClockSelectorAlgebra	3,4,12,13,14	Build the cell projectors and difference operator over complex amplitudes.	The selected pair spans only two cell modes.
+time	ClockSelectorSupport	3,4,12,13,14	Lift actions at distinct sites and commute the mode projectors with the free Hamiltonian.	Commutation uses the assumed degeneracy.
+time	ClockSelectorBasis	3,4,12,13,14	Derive local tests on orthonormal tensor strings.	The rest of the cell space remains available.
+time	ClockSelectorTests	3,4,12,13,14	Build positive terms by squaring local tests with their adjoints.	Positivity alone does not give uniqueness.
+time	ClockSelectorRules	3,4,12,13,14	Specify the three tests, including every endpoint case.	A cell can involve two whole rings.
+time	ClockSelectorMoves	3,4,12,13,14	Determine how the move acts on strings and on amplitudes of any input.	The guards check neighboring pair projectors.
+time	ClockSelectorHamiltonian	3,4,12,13,14	Sum the tests, prove symmetry, positivity and conservation of free energy.	The free and interacting energies are different observables.
+time	ClockSelectorComplete	3,4,12,13,14	Reconstruct tensors accepted by every local two-mode projector.	Completeness is on the accepted subspace.
+time	ClockSelectorLeakage	3,4,12,13,14	Bound all weight outside the binary strings by the sum of leakage costs.	No assumption of a two-level physical truncation.
+time	ClockSelectorPath	3,4,12,13,14	Control every amplitude outside the allowed path by leakage and forbidden strings.	A wrong string can be charged several times.
+time	ClockSelectorGradient	3,4,12,13,14	Bound path gradients inside arbitrary ambient vectors.	Extra costs can remain away from the path.
+time	ClockSelectorExact	3,4,12,13,14	Evaluate the selector exactly on all path superpositions.	This identity uses path support.
+time	ClockSelectorGround	3,4,12,13,14	Characterize zero cost and the kernel over the full tensor space.	The constant amplitudes agree in both modulus and phase.
+time	ClockSelectorStatic	3,4,12,13,14	Prove the conserved interaction selects the prepared two-bank clock uniquely.	This statement concerns the interaction alone.
+time	ClockSelectorFloor	3,4,12,13,14	Lift a lower bound on a free ring to pairs and tensor sites.	The bound on the single-ring Hamiltonian is an input.
+time	ClockSelectorDiscount	3,4,12,13,14	Bound the free energy saving by the excitation spacing times leakage.	The chosen pair modes have equal free energy.
+time	ClockSelectorInteraction	3,4,12,13,14	Retain all free terms and compute the interacting energy and target eigenvalue.	The free terms remain present at every coupling.
+time	ClockSelectorAbove	3,4,12,13,14	Prove the strict supercritical uniqueness implication.	Strict inequality excludes the degenerate transition.
+time	ClockSelectorVacancy	3,4,12,13,14	Build the competing suffix of vacant pairs and evaluate its local projectors.	Each vacancy uses a chosen free ground state on both rings.
+time	ClockSelectorCompetitor	3,4,12,13,14	Calculate the free and interaction energies for every nonempty vacant suffix.	The first vacancy blocks a possible move.
+time	ClockSelectorVacantStates	3,4,12,13,14	Prove normalization and orthogonality in the original bank coordinates.	This family witnesses a lower bound on degeneracy.
+time	ClockSelectorThreshold	3,4,12,13,14	Find the exact minimum at all nonnegative couplings and characterize strict selection.	The threshold count need not exhaust the degeneracy.
+time	ClockSelectorPhysical	3,4,12,13,14	Prove the floor for wall rings and apply the criterion to the full bank Hamiltonian.	The ring has at least three sites and the winding is frustrated.
+time	ClockSelectorReflection	3,4,12,13,14	Partition the doubled cycle into two reflected copies of the path.	Both endpoint values appear twice.
+time	ClockSelectorPoincare	3,4,12,13,14	Transfer the sharp cycle inequality to a mean-zero open path.	The path has at least two vertices.
+time	ClockSelectorHarmonic	3,4,12,13,14	Sum the first circular harmonic with its reflection without changing the quotient.	The harmonics both minimize the same quadratic form.
+time	ClockSelectorMode	3,4,12,13,14	Construct a nonzero centered minimizing profile.	The normalization is left free.
+time	ClockSelectorCoercive	3,4,12,13,14	Bound all orthogonal states using both the vacancy and the path rates.	At threshold the orthogonal minimum is zero.
+time	ClockSelectorWave	3,4,12,13,14	Evaluate free energy, interaction and overlap for arbitrary path profiles.	Only this candidate is confined to the path.
+time	ClockSelectorGap	3,4,12,13,14	Prove attainment and the full variational gap by two explicit alternatives.	This is the infimum perpendicular to the target ray.
+time	ClockSelectorRemainder	3,4,12,13,14	Subtract a normalized eigenvector and calculate the exact changes in mass and energy.	Symmetry cancels the cross terms.
+time	ClockSelectorFidelity	3,4,12,13,14	Derive an invariant mixed-state certificate and a lower energy bound for all separable mixtures.	The inequality is informative only below one gap.
+time	ClockSelectorScale	3,4,12,13,14	Prove the large-tick limit at fixed coupling and evaluate the six-tick path rate.	The coupling is strictly supercritical for the limit.
+time	ClockSelectorCalibration	3,4,12,13,14	Specialize the gap and test to physical rings and prove the simultaneous large-size limit.	The weak-coupling limit holds at a fixed ratio above one.

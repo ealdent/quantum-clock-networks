@@ -1,0 +1,10 @@
+n=3 alphabet=2 raw=6859 blocks=6712 clean=16 consistent_cyclic=2
+  E0=-2.334414218 nearest_other_block=0.602363411 full_gap=0.602363411 all_on=0.045875855
+n=4 alphabet=1 raw=6561 blocks=6061 clean=65 consistent_cyclic=48
+  E0=-2.856970014 nearest_other_block=1.124919206 full_gap=0.522555796 all_on=0.011257411
+n=6 alphabet=1 raw=15625 blocks=9642 clean=320 consistent_cyclic=2
+  E0=-4.674825638 nearest_other_block=1.374925804 full_gap=0.453257319 all_on=0.001994214
+  P(output 1), source 0 with OR relays, no conditioning
+  0.360811930 0.059778617 0.004937214 0.000485990 0.004937214 0.059778617
+  63 dephasing masks, least cost per site 0.558275213
+4096 simultaneous Boolean response tables, same 16 labelled vertices and flips

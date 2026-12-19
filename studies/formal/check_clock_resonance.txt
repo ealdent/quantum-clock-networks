@@ -1,0 +1,23 @@
+Full H n=3 q=2 dim=1000 local commutator entries=40
+n=3 spacing=0.2087121525 step=10.03485 V²=0.842792202 J=0.0141307137 J*step=0.141799589
+  W=0.918037147 separable RMS >= 0.0958027545 copied RMS=2.3372235
+  Equal mixture, contrast: wall=0.842792202 (orbit fails), balanced=0.5, local=0.000836171252
+Full H n=4 q=3 dim=50625 local commutator entries=1800
+n=4 spacing=0.08503130474 step=18.473153 V²=0.913712100 J=0.0115612585 J*step=0.213572900
+  W=0.955882890 separable RMS >= 0.0406399847 copied RMS=2.7386775
+  Equal mixture, contrast: wall=0.913712100 (orbit fails), balanced=0.5, local=9.49777594e-05
+Full H n=5 q=2 dim=100000 local commutator entries=4000
+n=5 spacing=0.04280187368 step=29.359394 V²=0.949585128 J=0.00952936041 J*step=0.279776244
+  W=0.974466586 separable RMS >= 0.0208544979 copied RMS=3.0655286
+  Equal mixture, contrast: wall=0.949585128 (orbit fails), balanced=0.5, local=1.6675043e-05
+n=6 spacing=0.02436039595 step=42.987706 V²=0.968780894 J=0.00796608371 J*step=0.342443668
+  W=0.984266679 separable RMS >= 0.011988563 copied RMS=3.2991494
+  Equal mixture, contrast: wall=0.968780894 (orbit fails), balanced=0.5, local=3.89687151e-06
+Asymptotic ratios. Each column tends to one.
+ n     spacing    step       current    contrast   two-local
+ 6    0.399852   2.500923   0.136927   0.968781   0.151185
+12    0.670658   1.491072   0.416875   0.996322   0.446986
+24    0.878471   1.138342   0.742009   0.999714   0.771329
+36    0.942350   1.061177   0.864672   0.999942   0.887932
+48    0.968358   1.032675   0.918978   0.999982   0.937687
+PASS: eigenvectors, stationary pair, flux, copying, density matrices, three meters

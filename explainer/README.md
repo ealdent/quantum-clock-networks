@@ -1,4 +1,32 @@
-# The Quantum Clock Puzzle
+# Quantum clock networks · Research guide
+
+Open [index.html](index.html) from a local copy in a modern browser with JavaScript and MathML. The guide covers both papers and all eleven companion manuscripts. It includes private working drafts. The [study map](../studies/README.md) records their sources and what each result establishes.
+
+- Start with the chain and triangle, then choose one of thirteen chapters. The short guides identify proposed contributions, proof assumptions, experiments and open questions.
+- Open [Small-ring costs](index.html#cost) for the current proof. The 21 sections include the physical reduction, two approaches to unbounded protocols and the [six-site result](index.html#ring/15). Inspect any three-pair arrangement by its endpoint labels. Try [02 04 24](index.html#cost?layout=02+04+24). The original eight-page draft has its own page links.
+- In [Relational time](index.html#time), test the [blind decoder](index.html#time?lab=records), write and undo local records, compare long rings and spin hands, or try [hidden phases](index.html#time?lab=hidden). The [derivation](index.html#emergence/1) connects the experiments to the hypotheses and proofs.
+- Try [coherent orders](index.html#time?lab=bell), [internal observers](index.html#time?lab=memory) and [two physical rings](index.html#time?lab=twins). Build [six perfect ticks](index.html#time?lab=register) and find out [which energy selects the clock](index.html#time?lab=selection).
+- In [Internal interventions](index.html#internal), compare [reading a switch with forcing it](index.html#internal?lab=force), change the [weight of a hidden loop](index.html#internal?lab=loop) or [calibrate a controller](index.html#internal?lab=control).
+- Press `/` or use the search field. Try `dark outcomes`, `QuantumMatching.density_matching`, `scaled signal` or `causal order`. Filter by study or type. Choose [New formal work](index.html#library?type=lean&book=new) for just the additions. Each word must appear somewhere in one result. The URL keeps the query and filters.
+- On a manuscript page, jump by heading, inspect the original TeX and follow links to related proofs and computations. In a Lean result, expand the statement for its parameters and hypotheses. Below the proof, **Uses** and **Used by** let you follow references to other named theorems. These come from Lean’s checked terms, including generated helper proofs. A source module gives the surrounding definitions.
+- The generated HTML contains the reflowed manuscripts, figures, proof sources, check programs, recorded outputs, standalone explorers and searchable transcripts. No server is required. Keep the checkout layout for the original PDFs, files, movie posters and MP4s. External references need a connection.
+
+## Rebuild and check
+
+Edit [src/](src/), the [ring derivation](../studies/formal/RING_COST.md) or the [clock derivation](../studies/formal/EMERGENCE.md), then regenerate `index.html`. Both derivations use consecutive numbered headings. Each `**Files**` line assigns the listed Lean sources and checks to one section. Include every new ring and stationary clock file exactly once and add its row to the corresponding table in `src/`. The [Lean inventory](../studies/lean-audit.tsv) must match the sources. Recheck it with the [combined verifier](../studies/README.md#verification) after changes to Lean. The reader build used Python 3.12, Pandoc 3.15 and Poppler 26.12 (`pdfinfo`, `pdftotext` and `pdftoppm`). Other versions can produce different markup or image bytes.
+
+From the repository root, use the following commands in the project virtual environment. The last two steps are optional browser tests using an installed Google Chrome.
+
+```sh
+python3 tools/build_explainer.py
+python3 tools/build_explainer.py --check
+python3 -m pip install playwright==1.66.1
+python3 tools/test_explainer.py --channel chrome --all
+```
+
+The browser test checks navigation, search, filters, playback, captions, both embedded explorers, the 64 combinations of geometry, cell and input mode, all 21 cutoff values, nine depths of an infinite record and phone-sized layouts. It exercises the clock and intervention controls, altered states, thresholds and hit rates. The `--all` option checks all 680 three-pair placements and all 6,144 input and history combinations in the six-site decoder. It also compares every proof, program, output and manuscript page with its embedded source, verifies local files and proof links in both directions, and checks for overflow. Use `--screenshots /path/to/folder` to save previews. The [proof](src/proofs.tsv), [program](src/checks.tsv) and [figure](src/figures.tsv) tables are editorial links between the original sources and the reader.
+
+## The Quantum Clock Puzzle
 
 **Start with Dobby** · [Watch the revised film](dobby/quantum-clocks-with-dobby.mp4) · [English captions](dobby/quantum-clocks-with-dobby.srt) · [How the triangle works](dobby/README.md)
 

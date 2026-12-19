@@ -1,0 +1,2959 @@
+# Which parts of time can a stationary clock network supply?
+
+A new mathematical extension to [Relational Time](../relational-time/Relational_Time.pdf). The [offline reader](../../explainer/index.html#time) includes experiments, the detailed derivation and links from each result to its Lean hypotheses. The proposals here warrant independent review. “New” refers to additions to this collection. There is no claim of priority or empirical evidence.
+
+In brief, a supplied local rule can select coherent histories with a readable partial order. Some such laws fail over long distances. A frustrated ring sustains a positive density of decodable records, given a ground-state assumption and a memory convention. Even when the ground state is degenerate, all its alternatives agree on the accessible records. A different extension adds two quantum hands with a relative phase. A [Bell experiment](../../explainer/index.html#time?lab=bell) distinguishes coherent opposite orders from a classical lottery with identical snapshot probabilities. [Two internal observers](../../explainer/index.html#time?lab=memory) can store settings and answers with the same conditional predictions as a particular local intervention. Forcing the settings has a calculable energy cost. The [two-ring construction](../../explainer/index.html#emergence/65) gives exact samples of quantum evolution with no coupling between the rings. The [same stationary preparation](../../explainer/index.html#time?lab=twins) can fail or pass depending on the detector. With [more rings](../../explainer/index.html#time?lab=register) each clock can tell the other’s time exactly. A separate joint measurement reads the relative offset while respecting total energy. A [static interaction](../../explainer/index.html#emergence/91) selects the synchronized state uniquely above a sharp coupling threshold. None of these results establishes a preferred flow of time.
+
+## 1. What would count as the emergence of time?
+
+Suppose a single state describes the whole network and never changes under its Hamiltonian. Can its parts still tell which events preceded others? Can a clock reading predict the state of another system? And would that explain a physical future?
+
+The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two writes, a flip and an order. Here a local rule decides **which configurations are coupled**, without a list of events or a designated first site. A history means a pattern of mutually consistent records. The amplitudes refer to configurations, not to a random movie of configurations.
+
+### Nine tests
+
+1. **Selection.** Include inconsistent records and cycles in the basis. Does the lowest energy force a consistent order? [Yes for one local flip rule](../../explainer/index.html#emergence/4). Yet the [range of its responses](../../explainer/index.html#emergence/6) is severely limited.
+2. **Accessible order.** Can distant inputs matter and can we deduce direction after hiding the clocks? On a frustrated ring the answer depends on which records are accessible. [Keeping settings](../../explainer/index.html#proof/ClockNetwork.Records.certified_limit) gives a limiting mean of two certified arrows per three sites. [Hiding them](../../explainer/index.html#proof/ClockNetwork.Records.output_law) can erase every clue to the origin.
+3. **Duration.** A [two-hand extension](../../explainer/index.html#proof/ClockNetwork.Hands.matching_iff) gives a criterion for a joint spin reading to depend only on the difference between two local readings. Recalibrating the spin axes can remove this dependence.
+4. **Preparation.** A [visible error bound](../../explainer/index.html#emergence/30) survives arbitrary superpositions of hidden ground modes. A [state orthogonal to every ground state](../../explainer/index.html#emergence/32) can pass all the same visible measurements.
+5. **Coherence of order.** Can two stationary states agree on every classical snapshot and disagree on whether the same edge occurs coherently in both directions? [Two neighboring clocks](../../explainer/index.html#emergence/51) suffice even with no data bit to transmit. Joint control of [alternating clocks](../../explainer/index.html#emergence/41) keeps a strong signal as the ring grows. [A trial at small excess energy](../../explainer/index.html#emergence/50) tests how accurately the state must be prepared.
+6. **Intervention.** Can observers inside the state implement a change of setting? [Local switches](../../explainer/index.html#emergence/60) attain the [minimum energy cost](../../explainer/index.html#emergence/64) for the two choices. The conditional tables agree but by themselves cannot establish free settings.
+7. **Dynamics.** Can the full state conditioned on a reading follow the original Hamiltonian? [Yes for one winding](../../explainer/index.html#emergence/69). Mixing the directions gives a [counterexample](../../explainer/index.html#emergence/75) with the same wall statistics. A phase measurement on a [whole ring](../../explainer/index.html#emergence/77) or a [single neighborhood](../../explainer/index.html#emergence/80) recovers a clock. The two signals have very different strengths.
+8. **Synchronization.** Can a uniform reading predict the other clock perfectly? On two rings the evolution test [limits the best possible guess](../../explainer/index.html#emergence/84). With identical two-level rings, [five on each side](../../explainer/index.html#emergence/89) are necessary and sufficient for six perfectly readable samples. A [separable copy](../../explainer/index.html#emergence/90) can reproduce the timing table but fails a joint coherence test.
+9. **Static selection.** Can a Hamiltonian favor the shared clock over the unexcited rings? [Above one spacing](../../explainer/index.html#emergence/93) three local rules suffice. The [gap](../../explainer/index.html#emergence/94) bounds the failure probability in the joint test.
+
+### What is given at the start?
+
+Fix a finite simple undirected graph, a tensor factor per site and a finite alphabet. A site is blank or holds a row of the form
+
+$$
+(\text{snapshot of neighbors},\ \text{emitted symbol}).
+$$
+
+Each neighboring slot contains a symbol or the distinct flag “missing”. The site has a deterministic table $f_i$ taking its snapshot to a symbol. Every combination of rows is initially a basis state, including lies about what a neighbor said. A **receipt** $i\to j$ means that $j$ has a filled slot for $i$. In Lean this is `sees x j i`. Nonadjacent sites have no usable slots.
+
+To activate $i$, require it to be blank and unmentioned in every adjacent row. It reads the present symbols, records which are missing and computes $f_i$. This changes only the row at $i$. Include the reverse matrix element with the same amplitude. A reverse step is possible only for that exact row with no readers. These are [local matrix rules](../../explainer/index.html#proof/ClockNetwork.sees_write). The adjectives “earlier” and “later” below refer to an orientation inferred from receipts.
+
+The choice of blank state, memory basis, reading rule, energy criterion and available observables are physical assumptions. They carry an asymmetry. No clock rate, real-time preparation process, collapse, thermal arrow or absolute ordering of independent sites follows from them. These clock models are separate from the [Bell-pair readout problem](../../explainer/index.html#cost).
+
+**Files** [ClockNetwork.lean](ClockNetwork.lean)
+
+## 2. Erasing a record reveals the component it belongs to
+
+First take the Hamiltonian $H=-\sum_i A_i$. The symmetric zero-one matrix $A_i$ couples each allowed activation of $i$ to its inverse. Each $A_i$ is a partial matching. The diagonal is zero. There is no acyclicity term. Reading a row needs only the site and its neighbors.
+
+For the proof let $D$ be the set of sites whose terms are retained. Repeatedly undo legal writes in $D$. This terminates because occupancy drops. Two different possible erasures must be at nonneighbors. Otherwise each row, being an exact current snapshot, would name the other, preventing erasure. The two erasures [commute](../../explainer/index.html#proof/ClockNetwork.Move.square). Consequently every connected component has a [unique irreducible remainder](../../explainer/index.html#proof/ClockNetwork.origin_eq) $q$. It can be nonempty even for a locally consistent cycle.
+
+### Forgetting symbols
+
+Start at $q$ and follow forward writes. Every row already present in $q$ persists. Retain only the new rows at $D\setminus\operatorname{active}(q)$ and, within them, only flags of other new rows read. The result is a legal configuration grown from the blank state with a one-symbol alphabet and the smaller set of sites.
+
+This map [is injective inside the component](../../explainer/index.html#proof/ClockNetwork.Grow.tags_injective). Peel a new row with no later readers. Its value and snapshot are fixed by the smaller configuration, $q$ and its local table. Induct back to $q$. Every legal flip projects to the same flip of flags. Extra restrictions from $q$ can delete edges.
+
+When $q$ is blank, **every** legal flag pattern can be reconstructed for any choice of the tables. Follow the original activations, installing the actual symbols. Peeling ensures uniqueness even if a different order was used. Thus all choices have isomorphic blank components, including the flip labels. This is the reason comparisons of different local rules can hold the entire order distribution fixed.
+
+**Files** [ClockMoves.lean](ClockMoves.lean) · [ClockRoots.lean](ClockRoots.lean) · [ClockTags.lean](ClockTags.lean) · [ClockEncoding.lean](ClockEncoding.lean)
+
+## 3. Why a stuck clock costs energy
+
+Write $\rho(D)$ for the greatest Rayleigh quotient of the blank component of $\sum_{i\in D} A_i$. Take a nonnegative maximizing unit vector $u$. Compactness gives a maximizer. Absolute values cannot lower its quotient. Varying one coordinate gives the eigenvalue equation. On a connected component a zero would propagate to all sites, and two positive maximizers can be compared by subtracting a maximal multiple of one from the other. This proves [rigidity](../../explainer/index.html#proof/ClockNetwork.Kernel.rigid).
+
+The injection in the previous section bounds the quotient of any component with remainder $q$ by $\rho(D\setminus\operatorname{active}(q))$. Extend the absolute values by zero. The projected matrix has at least the required edges.
+
+### The two copies
+
+Add a site $i$ of degree $d$ outside $D$. Keep the original copy of every word and a second copy in which $i$ is written last. Each word has a vertical edge between copies. Inside the new copy only flips at neighbors of $i$ can be lost. Each such partial matching costs at most one unit of quadratic form. Using amplitudes $u$ and $a u$ with $a>0$ gives
+
+$$
+ \rho(D\cup\{i\})\ \ge\ \rho(D)+\frac{2a-da^2}{1+a^2}.
+$$
+
+Choose $a=g(d)$, the positive solution of $a^2+da=1$. Then
+
+$$
+ g(d)=\frac{\sqrt{d^2+4}-d}{2}\ \ge\ \frac1{d+1}.
+$$
+
+[Adding the sites back](../../explainer/index.html#proof/ClockNetwork.score_diff) gives a loss of at least $G(S)=\sum_{i\in S}g(d_i)$ for $S=D\cap\operatorname{active}(q)$. In the full model every nonblank remainder therefore costs strictly positive energy. This separates different components. The first excited vector inside the winning component may have a smaller cost.
+
+**Files** [ClockRayleigh.lean](ClockRayleigh.lean) · [ClockPositive.lean](ClockPositive.lean) · [ClockComparison.lean](ClockComparison.lean) · [ClockHamiltonian.lean](ClockHamiltonian.lean) · [ClockGain.lean](ClockGain.lean)
+
+## 4. A stationary state with a partial order
+
+For the flip Hamiltonian on **all** product words there is a [unique ground vector up to phase](../../explainer/index.html#proof/ClockNetwork.unique_ground). On the blank component it is strictly positive in a common phase convention. It vanishes elsewhere. Splitting a complex vector into real and imaginary parts extends the variational argument to arbitrary phases. Both parts must achieve equality in the winning component to minimize the energy.
+
+A word is **honest** when each emitted value agrees with its table, every filled slot names the current value of an occupied neighbor, and exactly one receipt is present on each edge between occupied sites. These checks alone admit a directed ring of perfectly consistent lies about who went first.
+
+The [exact support theorem](../../explainer/index.html#proof/ClockNetwork.order_iff) adds a global conclusion. A configuration has positive ground probability if and only if it is honest and its arrows have no directed cycle. Forward writes give a strict integer rank on every arrow. Conversely a finite acyclic set of rows has a sink. Honesty makes the sink's row exactly the snapshot it would acquire if written last. Erase it and continue. The reverse list constructs the word from blank.
+
+Thus each ground observation has **some** consistent sequence, possibly many. There need be no preferred site, order between unrelated records or equal time between events. The Hamiltonian was symmetric under reversing any individual matrix element throughout the proof.
+
+[Changing the tables](../../explainer/index.html#proof/ClockNetwork.policy_independent) changes payloads while preserving the probability of every unlabeled-by-payload diagram. This gives a common sample space for paired comparisons. It does not give a physical operation on the prepared state.
+
+**Files** [ClockSelection.lean](ClockSelection.lean) · [ClockQuantum.lean](ClockQuantum.lean) · [ClockReceipts.lean](ClockReceipts.lean) · [ClockOrder.lean](ClockOrder.lean)
+
+## 5. A table of records can hide the loss of coherence
+
+A classical sampler can draw a diagram and evaluate the tables along any valid ranking. This reproduces every diagonal observation of the ground state. How can the coherent mechanism be tested?
+
+Imagine recording the exact local basis rows on a set $S$ in a separate register and then losing that register. This dephases between different such rows. All joint record probabilities stay fixed. Each flip at a site in $S$ connects two distinguishable rows, so its expectation disappears. The other terms contribute at most the smaller optimum with $S$ removed. Thus the resulting mean energy satisfies
+
+$$
+ E_{\mathrm{split}}-E_0\ \ge\ G(S).
+$$
+
+The [dephasing theorem](../../explainer/index.html#proof/ClockNetwork.split_cost) applies to finite ensembles of complex amplitudes, with unit total weight. A different [selection bound](../../explainer/index.html#proof/ClockNetwork.average_selection) charges at least the expected price of irreducible occupied rows to the excess energy of *any* ensemble.
+
+### A small independent check
+
+Take six sites on a ring with one possible emitted symbol. Each site is blank or has one of four receipt masks. Assemble the full $5^6=15{,}625$ word matrix using the flip rule. A separate enumeration of ordered lists of distinct sites finds 320 different reachable words. The two locally consistent directed cycles both have ground weight zero.
+
+The [matrix check](../../explainer/index.html#check/time/check_clock_graph) finds $E_0\approx-4.674826$. The nearest competing component is about $1.374926$ above it. The full gap is only $0.453257$. All 63 nonempty dephasing masks leave a cost of at least $0.558275$ per tested site. The distinction matters when using a measured energy to infer a mechanism. This is a calculation for a specified laboratory Hamiltonian. A complete classical table by itself cannot certify the energy or the origin of its records.
+
+**Files** [ClockDecoherence.lean](ClockDecoherence.lean) · [check_clock_graph.py](check_clock_graph.py)
+
+## 6. Why most long histories disappear
+
+Let $P$ be an event determined by rows in $S$. Let $v$ be the positive unit ground vector, $v_P$ its restriction to $P$ and $p$ its probability. Project the adjacency eigenvalue equation onto $v_P$. Flips outside $S$ preserve $P$, so their contribution is bounded by the reduced optimum times $p$. Subtraction gives the [local inequality](../../explainer/index.html#proof/ClockNetwork.price_event)
+
+$$
+ G(S)p\le\sum_{i\in S}\langle v_P,A_i v\rangle .
+$$
+
+For the event that all sites of $S$ are active, an erasure at $i$ goes to a word in which all the other sites are active. A matching and Cauchy–Schwarz bound that term by $\sqrt{p(p_{S-i}-p)}$. If maximum degree is $D$, put $\gamma=1/(D+1)$. At least one term must reach $\gamma p$ when $S$ is nonempty. Iteration gives [exponential rarity](../../explainer/index.html#proof/ClockNetwork.simultaneous),
+
+$$
+ p_S\le (1+\gamma^2)^{-|S|}.
+$$
+
+On a specified directed chain of $m$ distinct active sites only its last vertex can be erased. Every other vertex is cited. Let $p_m$ be the probability of that chain and $p_{m-1}$ its prefix probability. Now the same one term must pay for all $m$ sites, giving
+
+$$
+ (1+m^2\gamma^2)p_m\le p_{m-1}.
+$$
+
+Iterating over the prefixes gives
+
+$$
+ p_m\le\left(\frac{(D+1)^m}{m!}\right)^2.
+$$
+
+### A limit independent of the system size
+
+Compare arbitrary local tables that agree at distances strictly less than $r$ from site $j$. If the row at $j$ differs for the same diagram, a discrepancy must propagate along at least $r$ arrows. At most $D^r$ walks can end there. For any event $P$ on that row,
+
+$$
+ |\Pr_f(P)-\Pr_g(P)|\le D^r
+ \left(\frac{(D+1)^{r+1}}{(r+1)!}\right)^2 .
+$$
+
+The [comparison](../../explainer/index.html#proof/ClockNetwork.outcome_bound) is unconditioned and [goes to zero](../../explainer/index.html#proof/ClockNetwork.tail_zero) at fixed degree bound. The formula is loose for small $r$. In the six-site example, a source fixed to one with OR relays changes the opposite output probability by only $0.000485990$. The probability that all clocks are occupied is about $0.001994$. Selecting only completed histories would change the question.
+
+**Files** [ClockEvents.lean](ClockEvents.lean) · [ClockFlux.lean](ClockFlux.lean) · [ClockRarity.lean](ClockRarity.lean) · [ClockChain.lean](ClockChain.lean) · [ClockHorizon.lean](ClockHorizon.lean) · [ClockResponse.lean](ClockResponse.lean)
+
+## 7. A second law with a mobile starting point
+
+Keep the local snapshots. Add one particle, at a site $t$, and change the Hamiltonian. This version works in a **one-particle sector**. A later construction [removes that sector restriction](../../explainer/index.html#proof/ClockNetwork.Wall.unique_joint). The sector alone would not explain why a network starts with one origin.
+
+* The particle can hop between adjacent blank sites.
+* A new row at $t$ must have no receipts. A new row anywhere else must have exactly one.
+* All activation and hop terms include their inverses. Add one diagonal penalty for each site failing any local test of honesty or receipt count.
+
+Replace the pure negative adjacency by a graph Laplacian. With $z=(t,x)$, undirected links counted once and $F(z)$ the number of failed sites, the new form is
+
+$$
+ \mathcal E(u)=\sum_{\{z,w\}}|u_z-u_w|^2+
+ \sum_z F(z)|u_z|^2.
+$$
+
+The diagonal now includes the number of available moves. The move restrictions and diagonal **both** differ from the first experiment.
+
+### Can a loop still avoid the penalties?
+
+On a finite connected track of maximum degree two, a locally valid directed cycle would give each vertex in it a parent and a different child. No neighbor could leave the cycle. Connectedness would put the particle on it, contradicting the zero-parent test at the particle. Lean [proves this for the entire word](../../explainer/index.html#proof/ClockNetwork.Token.Valid.noLoop).
+
+Peel sinks until blank. Each deletion is allowed and validity persists. The particle then reaches any blank location. Thus the valid states form a single connected component. No link leads from a valid word to an invalid one. Positivity implies that a zero mode vanishes at faults and has equal amplitude on linked states. This [determines the ground ray](../../explainer/index.html#proof/ClockNetwork.Token.unique), with a uniform probability per valid basis state. The proof starts with all words in the position sector.
+
+**Files** [ClockToken.lean](ClockToken.lean) · [ClockTokenOrder.lean](ClockTokenOrder.lean) · [ClockLaplacian.lean](ClockLaplacian.lean) · [ClockTokenEnergy.lean](ClockTokenEnergy.lean)
+
+## 8. Counting the possible histories
+
+Use a ring of $n\ge3$ sites. Choose clockwise coordinates only to count things. For each position $t$ there is the all-blank case. In every other valid state the particle site is occupied and is the only source. A vacant site must remain. For instance, the last activation of a full ring would have to read two neighbors.
+
+Walking from the source in either direction, local consistency forces the arrows away from it up to the first vacant site. Any disconnected occupied island would require a second source. Hence every nonblank diagram is an interval with two arms of lengths $a,b\ge0$ and $a+b\le n-2$. Either arm can be empty. Conversely every such diagram is valid.
+
+There is [one configuration per diagram](../../explainer/index.html#proof/ClockNetwork.Circle.state_count) for any local tables. Write
+
+$$
+ B_n=1+\binom n2,\qquad M_n=nB_n .
+$$
+
+There are $B_n$ diagrams at each position and $M_n$ in total. The extra one is the blank case, distinguishable for different particle positions. There is no factor $\binom{a+b}{a}$ for the possible interleavings of the writes.
+
+For example, at six sites there are 96 configurations. Six are blank. At each possible nonzero length $k=1,\dots,5$ there are $6k$ configurations. A single occupied row and two arms of length zero describe the same nonblank state.
+
+**Files** [ClockTokenLaw.lean](ClockTokenLaw.lean) · [ClockCircle.lean](ClockCircle.lean) · [ClockWindow.lean](ClockWindow.lean) · [ClockArms.lean](ClockArms.lean) · [ClockCount.lean](ClockCount.lean)
+
+## 9. A response that persists at arbitrary distance
+
+Fix different sites $i$ and $j=i+d$, where $1\le d<n$. At $i$ emit a specified bit whenever occupied. Elsewhere emit one if any receipt says one and zero otherwise. The event of interest is an **actual one** at $j$. Blank counts as a failure.
+
+With source bit zero the probability is zero. With bit one it is exactly the probability of a directed path from $i$ to $j$. In an arm of length $a$ there are $\max(0,a-d+1)$ positions for the start of the clockwise route. Summing over $a+b\le n-2$ gives $\binom{n+1-d}{3}$. The opposite route contributes $\binom{d+1}{3}$. They are disjoint. The [unconditional difference](../../explainer/index.html#proof/ClockNetwork.Circle.signal_formula) is
+
+$$
+ P_n(d)=\frac{\binom{n+1-d}{3}+\binom{d+1}{3}}{nB_n}.
+$$
+
+Expanding both binomial coefficients gives
+
+$$
+ P_n(d)=\frac{n^2-3d(n-d)-1}{3(n^2-n+2)}.
+$$
+
+The [finite lower bound](../../explainer/index.html#proof/ClockNetwork.Circle.persistent_signal) $P_n(d)\ge1/14$ is sharp at $(n,d)=(4,2)$. For $n=6,d=3$, eight of 96 configurations transmit, four along each route. As $n\to\infty$ with $d/n\to u$ the [limit](../../explainer/index.html#proof/ClockNetwork.Circle.macroscopic) is
+
+$$
+ \frac{(1-u)^3+u^3}{3}
+ =\frac1{12}+\left(u-\frac12\right)^2.
+$$
+
+There is also a useful control. Weight the 320 blank-connected diagrams of the unrestricted six-site model uniformly. The opposite response then equals $23/320$, between the first model’s tiny probability and the particle model's $1/12$. The [check](../../explainer/index.html#check/time/check_clock_token) counts these diagrams separately. A Laplacian with no extra local tests can leave other components degenerate. Imposing a blank component by hand would be an additional assumption.
+
+**Files** [ClockRelay.lean](ClockRelay.lean) · [ClockTally.lean](ClockTally.lean) · [ClockSignal.lean](ClockSignal.lean) · [ClockScaling.lean](ClockScaling.lean) · [check_clock_token.py](check_clock_token.py)
+
+## 10. An input and a later record in one state
+
+The preceding comparison used two sets of tables. A stronger test puts the alternatives in a single Hamiltonian. Give each lab a qubit $p_i$ controlling its local response. Let the table at $i$ depend on $p_i$ and its snapshot only. In a blank site add the positive projector orthogonal to a chosen unit qubit $h_i$. At active sites this projector is off.
+
+For fixed string $p$ the zero-mode equations already force a constant amplitude on its valid component. On the all-blank states every field acts. Together they force the constants to be proportional to $\alpha(p)=\prod_i h_i(p_i)$, even for fields with zero entries. Changing a **blank** site's setting cannot invalidate any written row. Thus the construction satisfies the field equations everywhere. [The joint ray is unique](../../explainer/index.html#proof/ClockNetwork.Program.unique).
+
+The measured law is
+
+$$
+ \Pr(p,z)=|\alpha(p)|^2/M_n
+$$
+
+for every program and admissible diagram $z$, with symbols uniquely determined on that pair. Programs and diagrams are independent before inspecting the symbols. With fair inputs and the relay experiment, [the all-trial event](../../explainer/index.html#proof/ClockNetwork.Circle.internal) of source bit one and target report one has probability $P_n(d)/2\ge 1/28$. It is zero for source bit zero. At six opposite sites the positive event has probability $1/24$.
+
+### Three distinct operations
+
+* Compare two Hamiltonians or boundary settings with the same diagram law.
+* Inspect input and output together in the one stationary state.
+* Apply a trace-preserving local operation to one part of an already prepared stationary state and discard the local outcome.
+
+Only the first two produce the differences above. For the third, let $Q$ be the remote event projector. If the Kraus operators preserve its two blocks, then $\sum_a K_a^\dagger QK_a=Q$. [The local-write obstruction](../../explainer/index.html#proof/ClockNetwork.Intervention.not_a_local_write) quantifies the separation for the relay experiment. The network has no instantaneous remote control by an observer.
+
+**Files** [ClockProgram.lean](ClockProgram.lean) · [ClockField.lean](ClockField.lean) · [ClockChoices.lean](ClockChoices.lean) · [ClockInternal.lean](ClockInternal.lean) · [ClockNoSignal.lean](ClockNoSignal.lean)
+
+## 11. Can a quantum state be carried by the same records?
+
+Add one data particle with a finite spin. Supply a lane with nonbranching arrows, a start $i$ and a stop $j$. On a ring one choice allows $k\to k+1$ except when it enters $i$ or leaves $j$. This spatial resource is fixed separately from the random pattern.
+
+On activation, if the incoming receipt follows the lane, SWAP the two neighboring data positions. The inverse uses the same swap. A particle on a blank site other than $i$ incurs a penalty. With all clocks blank it must be at $i$. Following a valid list of writes leaves the particle at the [unique end](../../explainer/index.html#proof/ClockNetwork.Carrier.EndAt.unique) of the lane segment reached from $i$. This endpoint depends only on the final receipts. Deleting writes takes every other position to a penalized blank configuration. Thus the position [zero mode](../../explainer/index.html#proof/ClockNetwork.Carrier.unique) is fixed up to normalization. The spin is transported intact. It is never copied at a fork.
+
+### The output includes failures
+
+For an arbitrary normalized joint amplitude $\psi$ of a reference and the spin, trace out all clocks and everything outside the reference and destination. At the destination retain a distinct vacuum outcome. The [matrix entries](../../explainer/index.html#proof/ClockNetwork.Carrier.erasure) give
+
+$$
+ \eta|\psi\rangle\langle\psi|
+ \ \oplus\ (1-\eta)\rho_R\otimes|\emptyset\rangle\langle\emptyset|.
+$$
+
+The clockwise arrival probability is
+
+$$
+ \eta=\frac{\binom{n+1-d}{3}}{M_n}.
+$$
+
+Here $\rho_R$ is the reference marginal. At $d\le n/2$ we have [at least $1/28$](../../explainer/index.html#proof/ClockNetwork.Circle.shorter_route), sharp at four sites. At six opposite sites $\eta=1/24$. The large-ring limit is $(1-u)^3/3$ at $d/n\to u$.
+
+Initialize the spin and a reference at the source in the equal superposition of $00$ and $11$. The statistic
+
+$$
+ 2\operatorname{Re}\rho_{00,11}-\rho_{01,01}-\rho_{10,10}
+$$
+
+is nonpositive on each product amplitude by the arithmetic–geometric mean inequality, hence on finite separable mixtures. Here it equals $\eta>0$ even with the vacuum in the normalization. [Lean proves the violation](../../explainer/index.html#proof/ClockNetwork.Carrier.distant_pair). This gives a quantum signature in a specified encoding. It assumes the entangled input, the extra particle and the lane. It says nothing about a positive asymptotic communication capacity or the speed of physical transmission.
+
+**Files** [ClockCarrier.lean](ClockCarrier.lean) · [ClockTransport.lean](ClockTransport.lean) · [ClockDelivery.lean](ClockDelivery.lean) · [ClockRoute.lean](ClockRoute.lean) · [ClockChannel.lean](ClockChannel.lean) · [ClockEntanglement.lean](ClockEntanglement.lean) · [check_clock_carrier.py](check_clock_carrier.py)
+
+## 12. How well does energy isolate the one-particle history?
+
+Take the second Hamiltonian with unit link strengths and unit penalties, one particle and fixed tables. Define $\Delta_n$ as the infimum of the energy divided by squared norm over nonzero vectors orthogonal to the ground state. Put $\lambda_n=4\sin^2(\pi/n)$. Then
+
+$$
+ \frac{\lambda_n}{B_n(1+n\lambda_n)}
+ \le\Delta_n\le\frac{\lambda_n}{B_n}.
+$$
+
+### A trial state
+
+Multiply every legal amplitude at particle position $t$ by $e^{2\pi i t/n}$. This vector is orthogonal to the uniform one and keeps the entire basis distribution. Writes cost nothing extra. A hop between two blank neighbors in a valid configuration requires all sites blank. Hence only the $n$ blank locations feel the phase gradient. The squared norm counts $B_n$ copies per position. The resulting quotient is $\lambda_n/B_n$.
+
+### No cheaper leading mode
+
+For each legal history compare its amplitude to that of the blank at its own position. Deletion gives a path of at most $n$ steps. Cauchy–Schwarz bounds the squared mismatch by $n$ times the available write energy at that position. Compare the blank to the mean of the $n$ blank amplitudes. Fourier modes of the cycle bound the sum of these second mismatches by the hop energy divided by $\lambda_n$.
+
+For differences $a,b$ on the two parts of this comparison use
+
+$$
+ |a+b|^2\le(n+\lambda_n^{-1})
+ (|a|^2/n+\lambda_n|b|^2).
+$$
+
+Sum over positions and $B_n$ legal diagrams per position. For centered vectors subtracting a constant on the valid support can only increase squared norm. Invalid coordinates already pay at least their squared norm. This gives the [reverse inequality](../../explainer/index.html#proof/ClockNetwork.Circle.two_sided) with resistance $R_n=B_n(n+\lambda_n^{-1})$.
+
+Finally $n\sin(\pi/n)\to\pi$, $B_n/n^2\to1/2$ and $n\lambda_n\to0$. [Squeezing both sides](../../explainer/index.html#proof/ClockNetwork.Circle.gap_limit) gives
+
+$$
+ \lim_{n\to\infty} n^4\Delta_n=8\pi^2.
+$$
+
+The exponent depends on the allowed moves. The origin must go through the small set of blank diagrams to move around the ring. The unit convention also matters. Multiplying the whole Hamiltonian by a size-dependent number would change the scale.
+
+**Files** [ClockPathEnergy.lean](ClockPathEnergy.lean) · [ClockFourier.lean](ClockFourier.lean) · [ClockOscillation.lean](ClockOscillation.lean) · [ClockEnergySplit.lean](ClockEnergySplit.lean) · [ClockTrial.lean](ClockTrial.lean) · [ClockPoincare.lean](ClockPoincare.lean) · [ClockGap.lean](ClockGap.lean) · [ClockGapLimit.lean](ClockGapLimit.lean)
+
+## 13. Internal input qubits do not change the leading gap
+
+Now allow coherent input fields in the same particle model. The gap is taken against the full joint ray. It includes fluctuations in the settings. Why should they not give a lower-energy competitor?
+
+Let $u_p(t,x)$ be the amplitude at program $p$. For each $t$ collect its blank amplitudes into a vector over $p$. Project this vector onto the prepared product $\alpha$. The squared perpendicular part is bounded by the sum of local field energies there. One way to prove the [product estimate](../../explainer/index.html#proof/ClockNetwork.Program.product_gap) is to compare two copies and exchange the input coordinates one at a time. The differences account for the one-site projector costs. This avoids dividing by small or zero input amplitudes.
+
+Control the deviations of the blank amplitudes from their spatial mean by the same cycle inequality, and the perpendicular part of the mean by the averaged field costs. At $n\ge6$, $\lambda_n\le1$ so the factor $\lambda_n^{-1}$ covers both contributions. Apply the same write-path estimate separately in each program. Conversely the first spatial harmonic times $\alpha$ achieves the old upper quotient with zero field cost.
+
+Thus the [same two bounds](../../explainer/index.html#proof/ClockNetwork.Circle.joint_bounds) hold for $n\ge6$ and [the leading coefficient](../../explainer/index.html#proof/ClockNetwork.Circle.joint_limit) is again $8\pi^2$. The local fields and tables may vary with size. No size-independent isolation follows from ground-state uniqueness.
+
+**Files** [ClockExchange.lean](ClockExchange.lean) · [ClockProductGap.lean](ClockProductGap.lean) · [ClockBlankField.lean](ClockBlankField.lean) · [ClockMismatch.lean](ClockMismatch.lean) · [ClockProfiles.lean](ClockProfiles.lean) · [ClockJointGap.lean](ClockJointGap.lean)
+
+## 14. How close to the ground must the experiment be?
+
+A small gap need not spoil a given measurement. The harmonic trial state has precisely the ideal output table. We need both a guarantee for a stated accuracy and a counterexample to a stronger guarantee.
+
+For a unit vector $v$ in the fixed-table particle model and any event $P$ on the basis configurations,
+
+$$
+ |\Pr_v(P)-\Pr_0(P)|^2\le R_n\,\mathcal E(v).
+$$
+
+Subtract the projection onto the ground state. The residual has unchanged energy and squared norm bounded by $R_n\mathcal E(v)$. For the two outcomes $P,P^c$, Cauchy–Schwarz bounds the absolute overlap by the sum of the two products of square roots of probabilities. Squaring gives the [event estimate](../../explainer/index.html#proof/ClockNetwork.Token.stability). It also holds with mean energy for finite mixtures. Thus [excess $o(n^{-4})$ suffices](../../explainer/index.html#proof/ClockNetwork.Circle.uniform_accuracy) even for events changing with size.
+
+### A counterexample at the same scale
+
+For $n=2m$, multiply each legal amplitude by the shorter ring distance from source $i$ to origin $t$, then normalize. There are no false records. Adjacent origins differ by one in absolute amplitude before normalization. The raw squared norm of this profile is $B_n m(2m^2+1)/3$ and the unnormalized energy is $n$. Hence
+
+$$
+ E_{\mathrm{ramp}}=\frac{6}{B_n(2m^2+1)},\qquad n^4 E_{\mathrm{ramp}}\to 24.
+$$
+
+For the opposite target, weighting successful configurations by distance squared gives twice the sum of $s^2\binom{m-s}{2}$ over $0\le s\le m$. Expand $s^2=2\binom s2+\binom s1$ and sum. Relative to the uniform response the [factor](../../explainer/index.html#proof/ClockNetwork.Circle.distortion) is
+
+$$
+ \frac{3(m-2)(2m-1)}{10(2m^2+1)}\ \longrightarrow\ \frac3{10}.
+$$
+
+At six sites the response falls from $1/12$ to $1/152$. At growing even sizes it approaches [$1/40$](../../explainer/index.html#proof/ClockNetwork.Circle.biased_limit) instead of $1/12$. Thus $O(n^{-4})$ alone cannot ensure vanishing error for every state. The ramp is a variational counterexample. It is not claimed to be stationary or typical of a heat bath.
+
+**Files** [ClockFidelity.lean](ClockFidelity.lean) · [ClockStability.lean](ClockStability.lean) · [ClockTilt.lean](ClockTilt.lean) · [ClockMoments.lean](ClockMoments.lean) · [ClockReadoutError.lean](ClockReadoutError.lean) · [ClockThreshold.lean](ClockThreshold.lean)
+
+## 15. Can different trials use each other’s records?
+
+The [feedback study](../../explainer/index.html#feedback) asks a harder question than checking each trial separately. At each lab, allow one deterministic table to read all its incoming symbols across trials, including missing-edge flags, and issue one output for each trial. Suppose each diagram is selected independently of the choice of tables. A reply is a full assignment satisfying the resulting simultaneous equations. Write an unused output even for an inactive site. It remains invisible and cannot affect any other lab.
+
+Take the union of the arrows, forgetting the trial labels. There is [exactly one reply for every choice of local tables](../../explainer/index.html#proof/ClockNetwork.Reuse.criterion) precisely when this union is well founded, equivalently acyclic on the finite labs. A common ranking lets us evaluate all the tables. For the converse use a single Boolean controller at every lab. Output the OR of every received one on every trial. The all-zero reply always works. On a loop, setting the loop and everything downstream to one gives a second solution.
+
+For a probability law on diagrams define its score as the mean number of replies. Normalization would require score one for every controller. The OR test never gives less than one, so excess cannot cancel. [The exact criterion](../../explainer/index.html#proof/ClockNetwork.Reuse.reusable) therefore holds on every positive-weight sample.
+
+### Shared diagrams have an implementation
+
+Let each site write a tuple of symbols in one activation. The common arrows are automatically ranked. Its local table can mix the tuple components arbitrarily. [The physical records satisfy the unique equations](../../explainer/index.html#proof/ClockNetwork.Reuse.on_ring) and the score is one. This constructs a deterministic classical control interface in the model. The argument does not presume that arbitrary quantum channels across different preparations can be wired this way.
+
+**Files** [ClockReuse.lean](ClockReuse.lean) · [ClockReuseLaw.lean](ClockReuseLaw.lean) · [ClockShared.lean](ClockShared.lean)
+
+## 16. A measurable cost of assuming independent orders
+
+Consider two labs with forward route probability $p$ and backward probability $r$. Independent diagrams for two trials give a forward route in the first and a backward route in the second with probability $pr$. Their union has a cycle. Consequently the all-trial OR score is at least $1+pr$. On the particle ring [the excess is at least $1/196$](../../explainer/index.html#proof/ClockNetwork.Reuse.excess_bound).
+
+With $k$ independent trials the probability of missing a given direction is $(1-p)^k$ or $(1-r)^k$. A union bound gives [the lower bound](../../explainer/index.html#proof/ClockNetwork.Reuse.many_lower)
+
+$$
+ 2-(1-p)^k-(1-r)^k
+$$
+
+on the score. It tends to two for positive $p,r$. More solutions are possible. This is a normalization score, not a probability of an event.
+
+By contrast every coupling that normalizes this controller [excludes opposing routes](../../explainer/index.html#proof/ClockNetwork.Reuse.exclusion) across trials. Their indicator covariance is then $-pr$ for the corresponding marginals. On the six-site ring, two independently drawn diagrams give 9,216 ordered pairs. The [finite enumeration](../../explainer/index.html#check/time/check_clock_reuse) finds 3,654 cyclic unions. For this Boolean ring test the OR score is $2155/1536$. For shared diagrams it is one.
+
+This is a concrete distinction between independent and shared order under the proposed interface. Two independently prepared networks remain valid states. The failure arises if one treats their record equations as a single reusable device open to all joint controls at each lab.
+
+**Files** [ClockConflict.lean](ClockConflict.lean) · [ClockCorrelations.lean](ClockCorrelations.lean) · [check_clock_reuse.py](check_clock_reuse.py)
+
+## 17. Build two hands without giving them a timetable
+
+Reachability tests precedence. A clock also needs a reading that a second system can use. Return to the one-particle law and add two distinguishable mobile hands, each carrying its own spin. Neither is the data carrier of the earlier transmission test. They measure growth in opposite directions. Both start with the free particle and travel with it on blank hops.
+
+On a write at the next site of one arm, swap the corresponding hand across the receipt edge. Apply its specified finite spin rotation only if it enters the new site. Pay a penalty for a hand on a blank site away from the particle. For each forward link with spin operation $U$ the contribution to the form is
+
+$$
+ \|v_{\mathrm{after}}-U v_{\mathrm{before}}\|^2 .
+$$
+
+Expanding this square supplies the reverse term as well. No position in the product basis is discarded. Transport is invertible. Peel back to blank. A wrongly placed hand must encounter a penalty there. With valid positions the hands lie at the tips of the arms, including the origin for an empty arm.
+
+Write $L,R$ for the spin rotations and $w$ for the joint spin vector at blank. Rotations on different factors commute. Every interleaving gives [the same trajectory](../../explainer/index.html#proof/ClockNetwork.Hands.kernel),
+
+$$
+ v(a,b)=(L^a\otimes R^b)w .
+$$
+
+The blank hops require one common $w$ across origins. A local projector at a free particle with both hands present can select its ray. With that boundary choice the [kernel is one-dimensional](../../explainer/index.html#proof/ClockNetwork.Hands.pinned). The two species, the gates, the reference axes and this boundary state are supplied. No external sequence of ticks is supplied.
+
+**Files** [ClockHands.lean](ClockHands.lean) · [ClockRotations.lean](ClockRotations.lean) · [ClockSpinForm.lean](ClockSpinForm.lean) · [ClockTips.lean](ClockTips.lean) · [ClockTrajectory.lean](ClockTrajectory.lean) · [ClockBoundary.lean](ClockBoundary.lean)
+
+## 18. Which joint readings measure relative duration?
+
+Read the two oriented distances from the particle to the hands. They equal the arm lengths $a,b$. Tracing the positions and rows at fixed readings leaves the pure spin ray $v(a,b)$. For $a,b\ge0$ with $a+b\le n-2$ the [joint mass](../../explainer/index.html#proof/ClockNetwork.Hands.joint) is $1/B_n$ except for $2/B_n$ at $(0,0)$. This includes both the free particle and a single occupied source. Exchanging the readings leaves their probabilities unchanged.
+
+Let $d=a-b$ be the signed lag. For $|d|\le n-2$ its mass is
+
+$$
+ p_d=\frac{\lfloor (n-|d|)/2\rfloor + \mathbf{1}_{d=0}}{B_n}.
+$$
+
+This counts nonnegative solutions to $a=b+d$ under the arm constraint for $d\ge0$. Exchange gives negative lags.
+
+### The matching criterion
+
+Suppose $(L\otimes R)w=cw$ for a phase $c$. For $a=b+d$ the joint spin is $c^b(L^d\otimes I)w$. After ignoring the common advance the ray depends only on $d$. For negative lag the other hand advances.
+
+Conversely let $n\ge4$. Even requiring the **average at lag zero** to equal the input pure state already forces matching. The lag-zero sum includes both $(0,0)$ and $(1,1)$ with positive weights. A positive sum with rank one forces each contributing vector to lie on the same ray. Lean proves the [equivalence](../../explainer/index.html#proof/ClockNetwork.Hands.matching_iff) directly by sums of squares.
+
+For a pure product input, matching forces both factors to stay on their own rays. The [joint density matrix is then constant](../../explainer/index.html#proof/ClockNetwork.Hands.product_static) at every reading. Nontrivial pure matched motion therefore needs entanglement in this model. A lone varying correlator is a weaker requirement.
+
+**Files** [ClockReadings.lean](ClockReadings.lean) · [ClockSpinLaw.lean](ClockSpinLaw.lean) · [ClockDurations.lean](ClockDurations.lean) · [ClockConditional.lean](ClockConditional.lean) · [ClockLag.lean](ClockLag.lean) · [ClockRelative.lean](ClockRelative.lean) · [ClockMatchingRule.lean](ClockMatchingRule.lean) · [ClockProductSpin.lean](ClockProductSpin.lean)
+
+## 19. A fringe, an entanglement test and a hidden clock
+
+Choose $L=R=\operatorname{diag}(1,z)$ with $|z|=1$. Prepare the joint input $(|10\rangle+|01\rangle)/\sqrt2$. At lag $d\ge0$ the normalized spin ray has amplitudes proportional to $z^d|10\rangle+|01\rangle$. Negative lags conjugate the relative phase.
+
+Let $\rho_d$ include the probability of the lag. Its [complex fringe](../../explainer/index.html#proof/ClockNetwork.Hands.fringe_at) is
+
+$$
+ F_d=2(\rho_d)_{10,01}=p_d z^d .
+$$
+
+The magnitude $p_d$ exceeds the [separable ceiling](../../explainer/index.html#proof/ClockNetwork.Hands.split_bound) $p_d/2$ for a positive-mass lag. The ceiling follows by bounding the product of two local coherences and summing over the mixture. The product input $|+\rangle|+\rangle$ gives [the very same phase at half the amplitude](../../explainer/index.html#proof/ClockNetwork.Hands.half_fringe). Measuring just the phase could miss this difference.
+
+### Ignore both readings
+
+Sum all lag contributions, including the extra free branch. The fringe becomes
+
+$$
+ C_n(z)=\frac{1+\sum_{a+b\le n-2} z^a\bar z^b}{B_n}.
+$$
+
+Multiplying a column of the triangle by $z-1$ cancels its interior. The remaining edge terms yield
+
+$$
+ |(z-1) C_n(z)|\le (2+2n)/B_n.
+$$
+
+At any fixed nonidentity step the [unresolved fringe vanishes](../../explainer/index.html#proof/ClockNetwork.Hands.contrast_zero) as the ring grows, while each positive-mass resolved fringe still has unit normalized magnitude. On six sites at $z=-1$, the unresolved value is $1/4$. Failure to record lag can hide a precise relation.
+
+**Files** [ClockFringe.lean](ClockFringe.lean) · [ClockVisibility.lean](ClockVisibility.lean) · [ClockUnresolved.lean](ClockUnresolved.lean) · [ClockContrast.lean](ClockContrast.lean)
+
+## 20. A continuous limit and what a finite bin measures
+
+Instead of keeping the phase step fixed, choose $z_n=\exp(i\omega/n)$. At $d/n\to u$ with $0\le u\le1$ the [scaled law](../../explainer/index.html#proof/ClockNetwork.Hands.scaled_fringe) is
+
+$$
+ np_d\longrightarrow 1-u,\qquad
+ nF_d\longrightarrow (1-u)e^{i\omega u}.
+$$
+
+By exchange the corresponding signed density is $1-|u|$ on $[-1,1]$. A single lag in the interior has probability of order $1/n$. To avoid dividing by a rarer and rarer outcome, take a bin $i\le d<j\le n$ with $i<j$. Summing positive terms gives the [lower mass bound](../../explainer/index.html#proof/ClockNetwork.Hands.bin_lower)
+
+$$
+ p_{\mathrm{bin}}\ge (j-i)(n-j)/n^2 .
+$$
+
+If every $d/n$ in a positive-mass bin is within $\epsilon$ of $u$, its normalized complex fringe differs from $e^{i\omega u}$ by [at most $|\omega|\epsilon$](../../explainer/index.html#proof/ClockNetwork.Hands.bin_accuracy). Wide bins improve counts at the expense of phase resolution.
+
+### If no lag is recorded
+
+Reflect the triangular sum through its opposite diagonal to fill an $n$ by $n$ square. The two triangular contributions are equal by conjugation symmetry. With $S_n=\sum_{r=0}^{n-1}z^r$ and $D_n=\sum_{r=0}^{n-1}z^r\bar z^{n-1-r}$, the [exact identity](../../explainer/index.html#proof/ClockNetwork.Hands.sweep_identity) is
+
+$$
+ 2B_n C_n(z)= |S_n|^2+2-D_n.
+$$
+
+Since $|D_n|\le n$ and $S_n/n\to(e^{i\omega}-1)/(i\omega)$ for the refined step at $\omega\ne0$, the [unresolved limit](../../explainer/index.html#proof/ClockNetwork.Hands.coarse_limit) is
+
+$$
+ \left|\frac{e^{i\omega}-1}{i\omega}\right|^2 .
+$$
+
+At zero frequency it is identically one. For $\omega=\pi$ the limit is $4/\pi^2$, while at $2\pi$ it vanishes. The refined coordinate is a dimensionless ratio of counts. The choice of the gate as a function of size supplies its physical scale.
+
+**Files** [ClockSquare.lean](ClockSquare.lean) · [ClockRefinement.lean](ClockRefinement.lean) · [ClockDensity.lean](ClockDensity.lean) · [ClockBins.lean](ClockBins.lean) · [ClockBinError.lean](ClockBinError.lean)
+
+## 21. Two different ways to lose the appearance of motion
+
+**Change the comparison axes.** Supply a local counter. A source displays zero and each new row increments its parent's display modulo $q$. At the two tips the symbols equal $a\bmod q$ and $b\bmod q$. Undo the indicated number of spin steps at each hand. This reversible operation preserves all reading probabilities.
+
+For $q\ge n$ it maps the **entire coherent vector** to the [idle-spin history](../../explainer/index.html#proof/ClockNetwork.Hands.reset). For the phase example $z^q=1$ [also suffices](../../explainer/index.html#proof/ClockNetwork.Hands.cyclic_reset). Even a single parity bit works at $z=-1$. If one also changes the measured observables by conjugation there is no physical disagreement. An experiment reporting a varying phase must say which axes stay fixed. The state identity does not assert equality of the entire Hamiltonian spectra.
+
+**Lose coherence between history lengths.** Resolve a label that determines how many rows are occupied, then ignore its outcome. All spin matrices weighted by any function of the two readings are [unchanged](../../explainer/index.html#proof/ClockNetwork.Hands.same_data). Yet every normalized input after this resolution has [mean propagation plus defect energy at least one](../../explainer/index.html#proof/ClockNetwork.Hands.resolved_cost) in the specified units. Each invalid clock word pays a penalty. Each valid one touches at least one write or erase link that changes the count. On a component with one sharp count the amplitude at the other end of that link must vanish. Summing the disjoint contributions proves the bound.
+
+The latter test needs a label that actually determines total occupancy. Lag alone does not. The [position and spin check](../../explainer/index.html#check/time/check_clock_hands) includes 3,375,000 raw position and record configurations at six sites, a single pinned mode and a count-dephasing cost of $2.625$ there. A further control lets two paths act by incompatible gates on a shared qubit. Going around the square in opposite orders then disagrees, and zero energy is lost. Independent hands avoided that problem by acting on separate spin factors.
+
+**Files** [ClockCounter.lean](ClockCounter.lean) · [ClockAxes.lean](ClockAxes.lean) · [ClockCalibration.lean](ClockCalibration.lean) · [ClockPassage.lean](ClockPassage.lean) · [ClockIncoherent.lean](ClockIncoherent.lean) · [check_clock_hands.py](check_clock_hands.py)
+
+## 22. Making a mobile origin from local frustration
+
+So far one particle was imposed. Can the energy itself select one starting point while the basis is a full product? Keep the same clock rows and replace the particle position by one color $\sigma_i\in\mathbb Z/q$ on the bond before each site. Use exactly the same local preference everywhere,
+
+$$
+ \sigma_{i+1}=\sigma_i+1\pmod q.
+$$
+
+A failure of this preference at $i$ is called a wall. Cyclic summation shows [at least one wall is unavoidable](../../explainer/index.html#proof/ClockNetwork.Wall.unavoidable) if $q$ does not divide $n$. For $q=2$ this is the impossibility of alternating two colors around an odd ring. A single broken step is possible. Its position $t$ and the color $c$ just before it fix the entire coloring uniquely.
+
+### The same rule for any number of walls
+
+A site at a wall can activate with zero incoming receipts. Any other site requires exactly one. If $i,i+1$ are blank, $i$ broken and $i+1$ normal, a slide repairs $i$ by changing only the intervening color to $\sigma_i+1$. It breaks $i+1$. Include the inverse. No slide tests the total number of walls.
+
+The unshifted Hamiltonian is the Laplacian on writes and slides, plus the number of walls and the number of sites failing local record tests. Its [energy is at least one](../../explainer/index.html#proof/ClockNetwork.Wall.nonnegative) when $q\nmid n$. Equality requires exactly one wall, legal records and equal amplitudes along links. In the valid blank configurations a forward slide sends $(t,c)$ to $(t+1,c+1)$.
+
+For $q>1$ coprime to $n$, this single cycle visits all $nq$ blank configurations by the Chinese remainder property. Peeling writes connects every valid state to one of them. [The full product space now has a unique ground ray](../../explainer/index.html#proof/ClockNetwork.Wall.unique). Subtracting one from the Hamiltonian in the proofs merely moves the minimum to zero. There was no chosen defect, origin, ordered subspace or externally specified total charge.
+
+The construction builds a directional color rule into the **spatial** bonds for general $q$. At $q=2$ it is symmetric under reversing the ring. No spatial color step by itself chooses a direction of time.
+
+**Files** [ClockWall.lean](ClockWall.lean) · [ClockWallMotion.lean](ClockWallMotion.lean) · [ClockWallEnergy.lean](ClockWallEnergy.lean) · [ClockWallGround.lean](ClockWallGround.lean)
+
+## 23. A six-site control that changes the answer
+
+At a single wall each earlier particle diagram has precisely $q$ lifts, indexed by the color $c$. The uniform state on these lifts has the [same marginalized law](../../explainer/index.html#proof/ClockNetwork.Wall.law) as the particle model. Add the blank-site qubit fields. The same reasoning across programs gives a [unique joint ray](../../explainer/index.html#proof/ClockNetwork.Wall.unique_joint) when $q>1$ is coprime to $n$. Its measured setting and row statistics [agree exactly](../../explainer/index.html#proof/ClockNetwork.Wall.records_eq) with the previous formula.
+
+Thus the all-trial probability for input one at $i$ and report one at $j$ is [at least $1/28$](../../explainer/index.html#proof/ClockNetwork.Wall.long_range). This is a theorem about a single local Hamiltonian with input qubits on an unrestricted basis. It concerns the relay table. [The stronger result in section 28](../../explainer/index.html#emergence/28) removes the coprimality restriction on the observable law for all frustrated rings. A different table below tests how much order is visible.
+
+### Change only the compatibility of the colors
+
+When $q\mid n$, the rule closes perfectly. The unshifted minimum is zero. At that energy every [ranked word is blank](../../explainer/index.html#proof/ClockNetwork.Wall.ranked_blank). A first occupied row would require zero predecessors yet there is no wall. With a single output symbol, the two fully directed cycles also satisfy all local rules. Nothing can be erased on a cycle. These are actual ground states.
+
+For six sites with one output symbol, count the configurations at minimum energy and the dimension of the ground space separately.
+
+| Colors | Energy | Words | Dimension |
+|:---|---:|---:|---:|
+| 2 | 0 | 6 | 6 |
+| 4 | 1 | 384 | 2 |
+| 5 | 1 | 480 | 1 |
+
+For four colors the origin and its color visit only half the pairs under repeated simultaneous increments. [Section 31](../../explainer/index.html#emergence/31) proves the dimension for every frustrated size, including the model with internal qubits. The table gives an independent [finite calculation](../../explainer/index.html#check/time/check_clock_wall). It checks all colors and slides, then uses positivity to restrict the matrix to configurations with the fewest walls. At five colors this leaves 468,750 of 244,140,625 basis words to check explicitly. The three-site binary check includes all eight input strings.
+
+**Preparation remains an assumption.** The dynamics preserve wall number. Starting in a sector with more defects cannot produce the single-wall ground by unitary evolution under this Hamiltonian alone. Energy minimization explains which sector wins, given a ground-state postulate. It cannot explain why an isolated universe occupies it.
+
+**Files** [ClockWallLaw.lean](ClockWallLaw.lean) · [ClockWallProgram.lean](ClockWallProgram.lean) · [ClockWallStats.lean](ClockWallStats.lean) · [ClockCompatible.lean](ClockCompatible.lean) · [check_clock_wall.py](check_clock_wall.py)
+
+## 24. A local memory test with no privileged source
+
+Use the wall construction with fair independent input qubits at **every** site and the same table at each site. On a valid activation at $i$ write
+
+$$
+ y_i=p_i\oplus y_{\mathrm{parent}},
+$$
+
+where $p_i$ is the site's setting bit and the missing parent supplies zero. The raw Boolean rule XORs with the OR of all filled slots. A valid row has at most one parent. An occupied row holds its snapshot and output together, so it [recovers $p_i$](../../explainer/index.html#proof/ClockNetwork.Records.recover) exactly. Any later forward write preserves that earlier record. Reversing a write can erase it.
+
+For a fixed pattern, map the full input string to the outputs at occupied sites and the unchanged settings at blank ones. Every input can be reconstructed by XOR with the parent in this diagram. This is a [permutation](../../explainer/index.html#proof/ClockNetwork.Records.one_to_one). Under independent fair inputs, any specified $m$ occupied rows therefore supply $m$ independent fair recovered bits. Their emitted bits [also have the fair product law](../../explainer/index.html#proof/ClockNetwork.Records.independent_bits).
+
+### An intervention with a specified comparison
+
+Toggle one setting while holding all others and the diagram fixed. At the changed site an occupied output toggles. The difference then propagates through each unique-parent link. [Precisely the descendants change](../../explainer/index.html#proof/ClockNetwork.Records.effect) among other emitted bits. [All earlier rows stay identical](../../explainer/index.html#proof/ClockNetwork.Records.past). Averaging over the common diagram law gives [the same $P_n(d)$](../../explainer/index.html#proof/ClockNetwork.Records.paired) as the relay experiment for any fixed background of the other settings.
+
+This comparison uses **paired inputs on the same diagram**. Marginalizing over a fair unknown target input can completely hide that change. The new information belongs to the growing accessible record. The independent alternatives were already present in the state. The proof supplies neither creation of information from nothing nor thermodynamic irreversibility.
+
+**Files** [ClockRecords.lean](ClockRecords.lean) · [ClockPerturb.lean](ClockPerturb.lean) · [ClockTruthTable.lean](ClockTruthTable.lean) · [ClockBits.lean](ClockBits.lean)
+
+## 25. How much order survives hiding the clocks?
+
+Give a reader **only** the known input string $p$ and the vector of outputs $y$, including which sites have no output. Hide every color, origin and receipt slot. Define a candidate explanation to be any valid history for these settings with the identical output vector. On each edge between occupied sites certify a direction if all candidates agree. This is a function of the visible data alone.
+
+If $p_i\ne p_j$ then [a test using just the endpoints](../../explainer/index.html#proof/ClockNetwork.Records.direction) suffices. The direction is $i\to j$ exactly when $y_i\oplus y_j=p_j$. Equal settings require more care.
+
+### Why remote arrows are easier
+
+Suppose an actual edge at depth $k\ge1$ from the origin can be reversed. The new parent choice displaces the old one. Its predecessor must reverse too, and so on back to the actual origin. Every reversed edge requires equal endpoint settings because the same two outputs obey both equations. Consequently [all $k+1$ inputs on the segment agree](../../explainer/index.html#proof/ClockNetwork.Records.same_run). With fair independent inputs this has probability $2^{-k}$. This is an upper bound, since constant inputs need not suffice.
+
+Summing the two geometric series over the finite arms gives [fewer than two disputed arrows in expectation](../../explainer/index.html#proof/ClockNetwork.Records.two_arrows) for **each** pattern. Conversely if there are at least two records, pick any child of the origin. When both settings are zero the origin can [move to that child](../../explainer/index.html#proof/ClockNetwork.Records.alternative), reversing the edge with every visible bit unchanged. Thus the expected disputed count is [at least $1/4$](../../explainer/index.html#proof/ClockNetwork.Records.irreducible) on such a pattern. Disputed counts are counts of uncertain edges. A probabilistic guess could still be right.
+
+### A stronger negative control
+
+Hide the settings as well. Move the origin to any occupied site, first using fictitious all-zero inputs to construct the new diagram. Then invert the input-output permutation for the desired outputs. This matches every old input string to an equally probable new one. [Every output statistic is identical](../../explainer/index.html#proof/ClockNetwork.Records.output_law) for any two origins on that same interval. Every occupied edge [has a possible reversal](../../explainer/index.html#proof/ClockNetwork.Records.reversed). The visible output bits alone cannot prove a single direction.
+
+**Files** [ClockInference.lean](ClockInference.lean) · [ClockAmbiguity.lean](ClockAmbiguity.lean) · [ClockReroot.lean](ClockReroot.lean) · [ClockUnknown.lean](ClockUnknown.lean) · [ClockHidden.lean](ClockHidden.lean)
+
+## 26. A density of recoverable events
+
+Let $A$ be the number of occupied sites. There are $n$ blanks distinguished by origin and $nk$ histories of length $k$ for $1\le k<n$. The ground law, including the dormant branch, gives
+
+$$
+ \Pr(A=0)=1/B_n,\qquad \Pr(A=k)=k/B_n,
+$$
+$$
+ \Pr(A\le k)=\frac{1+\binom{k+1}2}{B_n}
+ \quad(0\le k<n).
+$$
+
+The [short-history probability](../../explainer/index.html#proof/ClockNetwork.Records.short) tends to zero at every fixed cutoff. Each active row can hold a new independent record. The expected count is $(2n-1)\binom n2/(3B_n)$. This uses a memory budget growing linearly with ring size. The fraction of occupied sites fluctuates. For example, the probability of occupying at most half tends to $1/4$.
+
+A nonempty interval with $k$ occupied sites has $k-1$ arrows. Write $C$ for the number certified by visible settings and outputs and $U$ for those disputed. The [accounting identity](../../explainer/index.html#proof/ClockNetwork.Records.balance) on the full stationary ensemble gives
+
+$$
+ \mathbb E C+\mathbb E U
+ =\frac{(2n-4)\binom n2}{3 B_n}.
+$$
+
+Here the [mean ambiguity bound](../../explainer/index.html#proof/ClockNetwork.Records.population_loss) is independent of size,
+
+$$
+ 0\le\mathbb E U<2.
+$$
+
+[Dividing and taking the limit](../../explainer/index.html#proof/ClockNetwork.Records.certified_limit) proves
+
+$$
+ \lim_{n\to\infty}\frac{\mathbb E C}{n}=\frac23 .
+$$
+
+This is a limit of **means**. It does not say a typical sample has exactly two thirds of the sites active. The theorem covers the normalized flat wall state for any sequence with $q\nmid n$. For coprime parameters it is the unique joint ground state up to phase.
+
+At six sites the [complete enumeration](../../explainer/index.html#check/time/check_clock_wall) covers $96\cdot64=6144$ cases. It gives $5/2$ written arrows on average, $479/256$ certified and $161/256$ disputed. The chance of certifying all existing arrows is $329/512$, including cases with no arrows.
+
+**Files** [ClockCensus.lean](ClockCensus.lean) · [ClockPopulation.lean](ClockPopulation.lean) · [ClockDecoder.lean](ClockDecoder.lean) · [ClockYield.lean](ClockYield.lean)
+
+## 27. What an observer can do with the inputs
+
+A reader need not hope for an especially informative sample. Supply a **known spatial assignment** of setting bits. Use one bit per site. Start with one, then zero, then one, and alternate around the ring. At odd size the endpoints of the cut are both ones.
+
+For $n\ge4$ a setting reveals **every occupied edge on every admissible pattern** if and only if the circular word contains neither `00` nor `111` as a consecutive substring. Here is the [complete criterion](../../explainer/index.html#proof/ClockNetwork.Records.universal_iff).
+
+* With adjacent zeros, use a two-site interval. Either site can be first and both emit zero.
+* With three consecutive ones, use that three-site interval. Starting from either end produces `101`. For $n=3$ a full three-site interval is unavailable, which is why the converse has a size restriction.
+* Conversely, ambiguity requires equal endpoint settings. If zero pairs are forbidden, the pair must be ones. If triples are forbidden, the pair is isolated. A preceding edge that also reversed would extend the pair to a triple. Each candidate must therefore start from its own end of the pair. The two starts would require outputs `10` and `01`, contradicting identical visible data.
+
+The [alternating construction](../../explainer/index.html#proof/ClockNetwork.Records.single_probe) works at every size from three onward. At six sites exactly five of the 64 assignments pass, the two alternating strings and the three rotations of `011011`. The chosen pattern supplies a spatial reference. It need not identify the actual source or the occupied interval in advance.
+
+### With no designed assignment
+
+Give each site $K$ independent fair input bits and use the **same** underlying arrows for every bit. Take the union of the arrows certified in the separate readings. All are correct. If some arrow is missed every time, then on that arm the first child of the actual source must have matched the source on every bit. This has probability $2^{-K}$ on either side. Hence [for every fixed pattern](../../explainer/index.html#proof/ClockNetwork.Records.repeated),
+
+$$
+ \Pr(\text{any written arrow missed})\le 2^{1-K}.
+$$
+
+Eight bits give failure at most $1/128$, independently of ring size. This is a product distribution of inputs on a common pattern. Independent draws of the entire clock network would violate that premise. The earlier [reuse test](../../explainer/index.html#emergence/15) explains why the distinction is consequential.
+
+**Files** [ClockProbe.lean](ClockProbe.lean) · [ClockObstruction.lean](ClockObstruction.lean) · [ClockCriterion.lean](ClockCriterion.lean) · [ClockRepeat.lean](ClockRepeat.lean)
+
+## 28. Do extra ground states change the records?
+
+Consider the [six-site control](../../explainer/index.html#emergence/23) with four colors. The energy alone allows two independent ground waves and every superposition of them. Could they tell different stories about which clocks wrote? **Every ground state has the same record law**. This holds for all $n\ge3$ and $q\nmid n$, with arbitrary local tables and independent input fields.
+
+The result also controls imperfect preparations. Let $E$ denote mean energy above the one-wall minimum, in units of the local terms in section 22. For a basis event $A$ on the inputs and rows, write $p_*$ for the prediction of the ideal one-particle experiment. With $B=1+\binom n2$ and $\lambda_n=4\sin^2(\pi/n)$, the [bound on the full basis](../../explainer/index.html#proof/ClockNetwork.Wall.accuracy) is
+
+$$
+ |p(A)-p_*(A)|^2\le R_n E,
+$$
+
+$$
+ R_n=B\big(n+\max(1,\lambda_n^{-1})\big).
+$$
+
+The coefficient is **independent of $q$**. The reader may even know where the wall is when there is just one. Configurations with several walls may count as hits or misses. We keep every trial.
+
+### A direct proof for basis measurements
+
+For input string $p$, wall position $t$ and any row word $x$, group the amplitudes by the color $c$ before the wall. Replace this vector by its Euclidean length $v_p(t,x)$. Its square keeps the full probability after summing over colors. A configuration omitted by this transformation has at least two defects and pays [at least one excess unit](../../explainer/index.html#proof/ClockNetwork.Wall.extra).
+
+Writing a row keeps the color. Sliding a wall permutes the colors. The difference of two lengths is bounded by the distance between the original vectors with that permutation. The same calculation at a blank input register replaces the two prescribed amplitudes by their absolute values. Their probabilities stay the same. Thus the projected one-particle energy $E_{\mathrm{part}}$ satisfies the [contraction inequality](../../explainer/index.html#proof/ClockNetwork.Wall.reduce_joint)
+
+$$
+ 1-\|v\|^2+E_{\mathrm{part}}(v)\le E.
+$$
+
+The [arm and program estimates](../../explainer/index.html#proof/ClockNetwork.Circle.near_ray) put $v$ within squared distance $R_n E_{\mathrm{part}}$ of a multiple of the reference vector. The [two-outcome estimate with missing mass](../../explainer/index.html#proof/ClockNetwork.Readout.with_loss) charges $1-\|v\|^2$ once, regardless of how the omitted outcomes are counted. Since $R_n\ge1$, the displayed error bound follows. At zero energy [equality of the two laws](../../explainer/index.html#proof/ClockNetwork.Wall.visible_ground) is exact.
+
+This proof forgets phases. A reader who can interfere two different stored words needs a stronger argument.
+
+**Files** [ClockFiber.lean](ClockFiber.lean) · [ClockRadial.lean](ClockRadial.lean) · [ClockCover.lean](ClockCover.lean) · [ClockRadialEnergy.lean](ClockRadialEnergy.lean) · [ClockRadialField.lean](ClockRadialField.lean) · [ClockLeakage.lean](ClockLeakage.lean) · [ClockCloseness.lean](ClockCloseness.lean) · [ClockWallAccuracy.lean](ClockWallAccuracy.lean)
+
+## 29. Keeping phase coherence in the comparison
+
+Index a single-wall coloring by $r=(t,c)$. Write $r-1=(t-1,c-1)$ with the two entries reduced modulo $n$ and $q$ respectively. A [complete description of the links](../../explainer/index.html#proof/ClockNetwork.Wall.coordinates) has two cases.
+
+* A write or erasure preserves $r$.
+* A slide keeps the word fixed and changes both coordinates by a common unit step. The two sites have to be blank.
+
+At each $r$, project the amplitudes on the **all-blank word** onto the specified product of input qubits. Call the resulting complex number $\beta_r$. For any proposed amplitudes $w_r$, form $\Psi(w)$ by putting $w_r$ times the input amplitude on each valid word for that input and position. Put zero elsewhere. Define
+
+$$
+ D(w)=\sum_r|w_r-w_{r-1}|^2.
+$$
+
+The following two facts will give different answers to questions about the records and about the whole state.
+
+1. **An exact family.** $\|\Psi(w)\|^2=B\sum_r|w_r|^2$ and its [excess energy form equals $D(w)$](../../explainer/index.html#proof/ClockNetwork.Wall.history_energy), before normalization. No write, input projector or diagonal penalty contributes. A slide in a valid word is possible only at the all-blank word.
+2. **An approximation for every state.** Let $u$ be the actual normalized wave and take $s\ge1$. Whenever $\sum_r|\beta_r-w_r|^2\le s D(\beta)$, the [comparison theorem](../../explainer/index.html#proof/ClockNetwork.Wall.fit) gives
+
+$$
+ \|u-\Psi(w)\|^2\le B(n+s)E.
+$$
+
+To see where the constant comes from, use a path of at most $n$ erasures to compare each valid amplitude to its own blank amplitude. At the blank word the input field controls the part perpendicular to the chosen product. Slides control $D(\beta)$ by Cauchy–Schwarz. The [separate charges](../../explainer/index.html#proof/ClockNetwork.Wall.joint_lower) also include the full norm on configurations with extra walls. Incorrect words in a one-wall configuration pay for themselves through failed local tests. Combine the two amplitude differences with
+
+$$
+ |a+b|^2\le (n+s)(|a|^2/n+|b|^2/s).
+$$
+
+There are $B$ copies per position and color for each input. This is the origin of the factor $B$. Neither comparison assumes that the actual wave was prepared in a chosen wall sector.
+
+**Files** [ClockWallCoordinates.lean](ClockWallCoordinates.lean) · [ClockSheets.lean](ClockSheets.lean) · [ClockWallCycle.lean](ClockWallCycle.lean) · [ClockWallSplit.lean](ClockWallSplit.lean) · [ClockWallBudget.lean](ClockWallBudget.lean) · [ClockWallFit.lean](ClockWallFit.lean) · [ClockWallModes.lean](ClockWallModes.lean) · [ClockWallProfile.lean](ClockWallProfile.lean)
+
+## 30. Can interference reveal the hidden state?
+
+Allow a joint quantum measurement on all the program bits and all the rows. At a fixed coloring this means a complex linear isometry, possibly into a larger output space, followed by a yes or no test on its output coordinates. It can superpose different inputs and records. On a single-wall coloring the measurement may use the position $t$ as a **classical** label but must ignore $c$. On other colorings it is unrestricted within each fixed coloring.
+
+**Even this reader gets the same probability in every ground state.** The [same bound $R_n E$](../../explainer/index.html#proof/ClockNetwork.Wall.coherent) applies to squared error for every such measurement. It extends to [finite mixtures](../../explainer/index.html#proof/ClockNetwork.Wall.mixture) with mean excess energy. A probe that can interfere different bond colorings falls outside this statement.
+
+### Retain only the hidden direction
+
+At fixed $t$ let $b_t$ be the length of the vector of amplitudes $\beta_{t,c}$ over $c$. Choose a unit vector $d_t$ in that direction, with arbitrary direction if the length is zero. Relative to the mean length $\bar b$, choose
+
+$$
+ w_{t,c}=\bar b\,d_t(c).
+$$
+
+A slide permutes the colors, so the gradient of the lengths around the $n$ sites costs at most $D(\beta)$. The cycle inequality in [section 12](../../explainer/index.html#emergence/12) now gives
+
+$$
+ \sum_r|\beta_r-w_r|^2
+   =\sum_t|b_t-\bar b|^2\le D(\beta)/\lambda_n.
+$$
+
+Apply section 29 with $s=\max(1,1/\lambda_n)$. At each $t$ the comparison state [factors into a unit color vector and the complete reference wave](../../explainer/index.html#proof/ClockNetwork.Wall.embed_observable), up to one common scale. Tracing out that vector leaves every visible interference term intact. The isometry preserves distances and the two-outcome comparison gives the bound.
+
+The argument needs a short cycle of **lengths**. It places no cost on changing a unit direction simply because it differs from a preferred color wave. This is why a small full energy gap need not spoil the visible readout.
+
+**Files** [ClockDirections.lean](ClockDirections.lean) · [ClockWallIsometry.lean](ClockWallIsometry.lean) · [ClockWallEmbedding.lean](ClockWallEmbedding.lean) · [ClockWallCoherence.lean](ClockWallCoherence.lean) · [ClockWallLimit.lean](ClockWallLimit.lean)
+
+## 31. How many stationary alternatives are there?
+
+Return to the **whole** product space, including all bond colors. Let
+
+$$
+ g=\gcd(n,q),\qquad L=\operatorname{lcm}(n,q).
+$$
+
+The simultaneous step preserves $c-t\bmod g$. It returns to the same pair after exactly $L$ slides. A [bijection](../../explainer/index.html#proof/ClockNetwork.Wall.one_to_one) puts the pairs on $g$ disjoint cycles. Label the cycles by $a=0,\ldots,g-1$. The $k$th pair on cycle $a$ is $(k\bmod n,(k+a)\bmod q)$ for $0\le k<L$.
+
+At zero excess energy, the only allowed spatial amplitudes are constant along each cycle. Conversely every such choice gives a zero of the joint energy, including arbitrary superpositions. More precisely, [every ground wave](../../explainer/index.html#proof/ClockNetwork.Wall.all_ground) is $\Psi(w)$ for a unique vector of $g$ complex amplitudes with $w_{t,c}=w_{c-t\bmod g}$. Thus the [complex dimension is exactly $g$](../../explainer/index.html#proof/ClockNetwork.Wall.dimension). This includes the two modes at six sites and four colors.
+
+### Separate the ground space from the rest
+
+Let $\Delta$ be the infimum of the energy quotient on nonzero waves orthogonal to **every** ground wave. Write $\lambda_L=4\sin^2(\pi/L)$. For $q\nmid n$, $L\ge2n$. The [two-sided estimate](../../explainer/index.html#proof/ClockNetwork.Wall.estimates) is
+
+$$
+ \frac{\lambda_L}{B(1+n\lambda_L)}
+ \le \Delta\le\frac{\lambda_L}{B}.
+$$
+
+For the lower bound use the mean of $\beta$ separately on each cycle. The cycle inequality gives the premise in section 29 with $s=1/\lambda_L\ge1$. A wave orthogonal to the entire kernel is at least as close to zero as to any such comparison. The first harmonic on every cycle gives the upper bound.
+
+Since $L\ge n$, $n\lambda_L$ tends to zero as $n$ grows. Also $B/n^2\to1/2$ and $L^2\lambda_L\to4\pi^2$. The resulting [limit](../../explainer/index.html#proof/ClockNetwork.Wall.gap_limit) allows $q$ and all the tables and input fields to vary with size,
+
+$$
+ n^2 L^2\Delta\longrightarrow8\pi^2.
+$$
+
+For coprime sizes and colors the leading scale is $8\pi^2/(q^2 n^4)$. For example $q=n+1$ makes the full gap of order $n^{-6}$. Growing $q$ also enlarges the bond Hilbert space. For bounded local dimension one can hold $q=2$ on odd rings.
+
+**Files** [ClockWallOrbits.lean](ClockWallOrbits.lean) · [ClockWallVariance.lean](ClockWallVariance.lean) · [ClockWallDimension.lean](ClockWallDimension.lean) · [ClockWallNormal.lean](ClockWallNormal.lean) · [ClockWallHarmonic.lean](ClockWallHarmonic.lean) · [ClockWallGap.lean](ClockWallGap.lean)
+
+## 32. A perfect readout can miss an orthogonal state
+
+The [hidden phase experiment](../../explainer/index.html#time?lab=hidden) compares three normalized states on the same ring. The distinction between a probability distribution and an energy eigenstate matters even when all visible quantum measurements are available.
+
+* **Uniform ground wave.** All $nq$ pairs of position and color have equal amplitude. In the fair relay test, the joint probability of input one and a one at the opposite site is $1/24$ on six sites.
+* **Phase winding.** On each cycle of section 31 multiply the amplitudes by $\exp(2\pi i k/L)$. The phase completes one turn along each cycle. The sum of these phases is zero. This normalized wave is [orthogonal to every ground state](../../explainer/index.html#proof/ClockNetwork.Wall.invisible_normal). Its [energy above the minimum](../../explainer/index.html#proof/ClockNetwork.Wall.invisible_cost) is $\lambda_L/B$. Its [visible probabilities](../../explainer/index.html#proof/ClockNetwork.Wall.invisible_readout) agree with the reference for every measurement of section 30. It is a trial vector. The proof does not assert stationarity for it.
+* **Triangular tilt.** Change the magnitudes instead, making amplitudes proportional to the shorter distance from the input site to the wall. This changes the remote record. The next section computes the effect.
+
+### An independent matrix check
+
+Build the single-wall block from all local rows, using a unit graph Laplacian, diagonal failures and input-flip weights $1/2$ for fair qubits. Check that the valid-word subspace is invariant before diagonalizing it. Every omitted word already pays at least one unit. The first positive eigenvalue in the block is smaller than one.
+
+| Six sites, one output symbol | Four colors | Five colors |
+|:---|---:|---:|
+| Cycle length | 12 | 30 |
+| Ground dimension | 2 | 1 |
+| Lower bound | 0.006422 | 0.002164 |
+| Measured matrix gap | 0.011890 | 0.002564 |
+| Winding energy | 0.016747 | 0.002732 |
+
+The [numerical check](../../explainer/index.html#check/time/check_clock_wall) traces colors at each position. The reduced matrix for each ground mode equals that for the winding trial. The partial traces of cross terms between different ground modes vanish. A complex superposition gives the same answer. The separate three-site check includes binary records and all program qubits.
+
+These facts demonstrate a limit on certification. Passing every test on the accessible records can coexist with zero projection onto the ground space.
+
+**Files** [ClockWallInvisible.lean](ClockWallInvisible.lean)
+
+## 33. Two energy scales for one clock experiment
+
+Return to an even frustrated ring $n=2m$. The sender and the opposite receiver use the relay table of section 10 with fair internal input qubits. Keep only the ordinary joint event
+
+$$
+ A=\{\text{input at }i=1,\ \text{output at }j=1\}.
+$$
+
+A blank output is a miss. No trial is selected by wall position, program or arm length.
+
+The [lifting identity](../../explainer/index.html#proof/ClockNetwork.Wall.uniform_energy) transfers any spatial deformation independent of color to the full product model at the one-particle energy cost. For the triangular profile of [section 14](../../explainer/index.html#emergence/14), normalize by the square root of its total mass. Its [excess energy](../../explainer/index.html#proof/ClockNetwork.Wall.ramp_price) is
+
+$$
+ E_{\mathrm{tilt}}=\frac{6}{B(2m^2+1)}.
+$$
+
+The input-one branch contributes half of the earlier relay calculation. Thus [the loss in joint probability](../../explainer/index.html#proof/ClockNetwork.Wall.ramp_loss) is at least $1/40$ already at finite size. Six sites give $E_{\mathrm{tilt}}=3/152$ and a joint hit rate of $1/304$. The [ground](../../explainer/index.html#proof/ClockNetwork.Wall.opposite_ground) and [tilted](../../explainer/index.html#proof/ClockNetwork.Wall.opposite_tilt) limits on the same sequence are
+
+$$
+ p_*(A)\to\frac1{24},\qquad p_{\mathrm{tilt}}(A)\to\frac1{80}.
+$$
+
+The [scaled cost](../../explainer/index.html#proof/ClockNetwork.Wall.scaled_price) satisfies $n^4E_{\mathrm{tilt}}\to24$. On the other hand, $R_n/n^4\to 1/(8\pi^2)$. Thus $E=o(n^{-4})$ [forces vanishing error](../../explainer/index.html#proof/ClockNetwork.Wall.accuracy_limit) for every visible test of section 30. The tilt proves that an $O(n^{-4})$ guarantee alone cannot suffice in general.
+
+**What this settles.** Visible clock records have a sharp worst-case preparation scale, independent of how many colors are hidden. The energy needed to ensure overlap with the entire ground subspace can be parametrically smaller. This quantifies the preparation assumption. A stationary equation by itself gives no reason to satisfy it.
+
+**Files** [ClockWallUniform.lean](ClockWallUniform.lean) · [ClockWallTilt.lean](ClockWallTilt.lean) · [ClockWallThreshold.lean](ClockWallThreshold.lean)
+
+## 34. Can a measurement tell whether the order itself is coherent?
+
+A written arrow can tell us which of two events came first. A classical table can store that answer. Finding quantum correlations in the bits carried along the arrow would still leave the order in doubt. Can we distinguish a classical lottery over directions from a coherent superposition of the directions?
+
+**Two six-site experiments give different answers.** In both, use four colors on a ring of six sites. The local color rule is frustrated, since four does not divide six. Start in a normalized ground state, supply measurement settings independently and score every trial. The [Bell test](../../explainer/index.html#emergence/37) compares two binary readouts at each of two labs. A common classical table of local answers can score at most 2.
+
+| What the labs can measure | Original score | After copying all arrows to an unread environment |
+|---|---:|---:|
+| A bit and its copy at two adjacent sites | 2.04918 | 2.04918 |
+| Clock rows and colors on alternating sites, with no bit to transmit | 2.12132 | 1.23744 |
+
+The settings here are the best axes within the specified [bit test](../../explainer/index.html#emergence/39), and equal axes for the [order test](../../explainer/index.html#emergence/43). The two experiments use different local alphabets and lab access. [Lean instantiates both preparations](../../explainer/index.html#proof/ClockNetwork.Six.both_violate). The [interactive comparison](../../explainer/index.html#time?lab=bell) lets you change the amount of dephasing.
+
+### What does this establish?
+
+In the second experiment the only nonzero interference terms connect two records with **exactly one arrow reversed**. The state can therefore carry coherence between incompatible answers to “which endpoint was first?” even though every individual basis diagram is acyclic. The interpretation uses the specified clock basis, the measurement operators and the local Hamiltonian. A Bell score alone does not identify what an unknown apparatus encoded.
+
+This is a statement about correlations in a stationary state. The measurement requires joint control of all even sites by one observer and all odd sites by another. The theorem does not place two laboratories in spacelike separated regions of a ring, demonstrate the indefinite causal order of laboratory operations, or derive a preferred future. The [four-pair readout cost](../../explainer/index.html#ring/21) concerns a different state, task and resource accounting.
+
+**Files** [ClockSix.lean](ClockSix.lean)
+
+## 35. A clock with only one blank symbol
+
+First remove a possible source of circular reasoning. In the programmed model each blank site already has an input register. Could the apparent arrival of a new bit simply reveal that register? Remove the register from the physical alphabet and keep the bond colors. At each site use one blank and 18 occupied possibilities. Each occupied clock holds two incoming slots, each missing, zero or one, and one outgoing bit. This includes faulty symbols with two parents.
+
+For an occupied row $x_i$, let $d_i$ indicate that some slot contains one. With the parity rule its compatible input is [uniquely determined](../../explainer/index.html#proof/ClockNetwork.Fresh.valid_iff) by
+
+$$
+ b_i(x)=\mathrm{out}_i(x)\oplus d_i(x).
+$$
+
+Fix local coefficients $h_i(0),h_i(1)$ with squared moduli summing to one. They specify the interaction. At a blank clock the write couples to two alternative rows, both with the actual incoming snapshot. The row for alternative $b$ emits $b\oplus d_i$. The guard requires no references to the blank and the same number of parents as in [section 22](../../explainer/index.html#emergence/22). The contribution for an allowed write from $x$ to its two possible results $y_b$ is
+
+$$
+ \sum_{b=0,1}|u(y_b)-h_i(b)u(x)|^2 .
+$$
+
+Here and below $x,y$ can include unchanged colors. This is a Hermitian coupling. The reverse transition erases that row. A wall slide still costs the squared amplitude difference. The diagonal penalties count walls above one and failed local tests, with the output test evaluated at the inferred bit.
+
+### Why the smaller operator is exact
+
+For the proof, temporarily attach an auxiliary bit at each site. At a blank use the unit vector $h_i$. At an occupied site use the basis vector for $b_i(x)$. All color and row symbols are untouched. In coordinates the auxiliary amplitude $K_x(p)$ is a product of local factors
+
+$$
+ K_i(p_i;x)=
+ \begin{cases}
+ h_i(p_i)&\text{blank},\\
+ [p_i=b_i(x)]&\text{occupied}.
+ \end{cases}
+$$
+
+The map $u(x)\mapsto K_x(p)u(x)$ [preserves squared norm](../../explainer/index.html#proof/ClockNetwork.Fresh.isometry), including on inconsistent words. Blank field terms vanish. For a write, both endpoints share all spectator factors. Their total squared weight is one. Only $p_i=b_i(y)$ can contribute at the occupied endpoint, giving [one summand above](../../explainer/index.html#proof/ClockNetwork.Fresh.branch). For a slide the entire factor agrees. For a diagonal test, an incompatible input gets zero amplitude. Summing over all transitions proves the [full quadratic-form identity](../../explainer/index.html#proof/ClockNetwork.Fresh.physical).
+
+There is no addressable prior bit in the blank symbol. The two amplitudes are supplied by the Hamiltonian. Nothing in this construction requires irreversible information creation or a clock ticking in an external time.
+
+**Files** [ClockCoins.lean](ClockCoins.lean) · [ClockBlank.lean](ClockBlank.lean) · [ClockMint.lean](ClockMint.lean) · [ClockOptions.lean](ClockOptions.lean) · [ClockBranch.lean](ClockBranch.lean) · [ClockLocalForm.lean](ClockLocalForm.lean)
+
+## 36. Which amplitudes survive the removal of the input layer?
+
+Write $\sigma$ for a coloring, $x$ for the rows and $(t,c)$ for the unique wall and its incoming color. A configuration is allowed when there is exactly one wall and the rows pass all tests using their inferred inputs. For any spatial amplitude $w$ define
+
+$$
+ u_w(\sigma,x)=w(t,c)
+ \prod_{i\ \mathrm{occupied}}h_i(b_i(x))
+$$
+
+on allowed configurations, with zero elsewhere. Each missing site contributes one. A blank ring carries $w(t,c)$.
+
+Attaching the auxiliary vectors gives [exactly the earlier profile](../../explainer/index.html#proof/ClockNetwork.Fresh.image) with the same $w$. The ground states of the larger model are all profiles of this kind. Thus the isometry misses no ground direction. On a frustrated ring, $q\nmid n$, the [whole kernel](../../explainer/index.html#proof/ClockNetwork.Fresh.ground_iff) consists of the $u_w$ with $w$ constant on each simultaneous position and color cycle. Its [complex dimension](../../explainer/index.html#proof/ClockNetwork.Fresh.dimension) is $\gcd(n,q)$.
+
+### What a measurement sees
+
+For each fixed position, any unit color vector gives the same statistical weight to that position after the common normalization. Every [row event](../../explainer/index.html#proof/ClockNetwork.Fresh.ideal_law) then has the law obtained by averaging the one-particle experiment over independent inputs with probabilities $|h_i(b)|^2$. All settings at blank sites have been summed out.
+
+Let $E$ be excess energy and $B=1+\binom n2$. With $R_n$ from [section 28](../../explainer/index.html#emergence/28), every normalized preparation lies within [squared distance](../../explainer/index.html#proof/ClockNetwork.Fresh.approximation) $R_n E$ of some scalar multiple of one of these reference profiles. The color vector can vary with position. This is enough for the local Bell estimate below.
+
+For the spectral gap $\Delta$, the isometry preserves orthogonality to the full ground space. It also retains the [phase winding trial](../../explainer/index.html#emergence/32). The same lower and upper estimates therefore squeeze the [leading gap](../../explainer/index.html#proof/ClockNetwork.Fresh.leading) to
+
+$$
+ n^2\mathrm{lcm}(n,q)^2\Delta\ \longrightarrow\ 8\pi^2 .
+$$
+
+The asymptotic is along frustrated rings, even if the color count grows.
+
+**Files** [ClockProjected.lean](ClockProjected.lean) · [ClockFreeLaw.lean](ClockFreeLaw.lean) · [ClockFreeGap.lean](ClockFreeGap.lean)
+
+## 37. How the Bell score is computed
+
+Each of two observers chooses setting 0 or 1. Each returns $+1$ or $-1$. Write $E_{ij}$ for the average product at a pair of settings. The Clauser, Horne, Shimony and Holt (CHSH) expression is
+
+$$
+ S=E_{00}+E_{01}+E_{10}-E_{11}.
+$$
+
+A classical source can distribute an arbitrary shared label. For each fixed label the two answer tables give numbers $a_0,a_1,b_0,b_1$ in $\{-1,1\}$. Exactly one of $b_0+b_1$ and $b_0-b_1$ vanishes. Thus $a_0(b_0+b_1)+a_1(b_0-b_1)$ is always $+2$ or $-2$. [Averaging](../../explainer/index.html#proof/ClockNetwork.Bell.classical) keeps $|S|\le2$. Independent local randomness can be included in the label. This bound uses the same source distribution for all settings and excludes communication about the settings between labs.
+
+### Quantum measurements
+
+For a self-adjoint operator $A$ with $A^2=I$, the two outcome vectors are $(u+Au)/2$ and $(u-Au)/2$. They are orthogonal and their squared norms add to the squared norm of $u$. The operators at different labs commute. Lean [checks the joint probabilities](../../explainer/index.html#proof/ClockNetwork.Bell.correlation) from the four pairs of projectors. Agreement probability minus disagreement probability equals the real part of $\langle u,ABu\rangle$.
+
+Both experiments use [local blocks](../../explainer/index.html#proof/ClockNetwork.Bell.Block.square) of the form
+
+$$
+ (Au)_x=a_x u_x+b_x u_{\pi(x)},\qquad \pi^2=I.
+$$
+
+The real coefficients obey $a_x^2+b_x^2=1$, $b_{\pi(x)}=b_x$ and $b_x(a_x+a_{\pi(x)})=0$. These rules cover two-by-two reflections and fixed outputs. The [independence check](../../explainer/index.html#proof/ClockNetwork.Bell.together) requires the two permutations to commute and each to preserve the other lab’s coefficients.
+
+For normalized vectors $u,v$ and any complex $\alpha$, the [score stability estimate](../../explainer/index.html#proof/ClockNetwork.Bell.continuity) reads
+
+$$
+ |S(u)-S(v)|^2\le64\|u-\alpha v\|^2 .
+$$
+
+One common preparation supplies the four settings on separate runs. A coherent test generally disturbs the record. It does not reveal the answer to an incompatible reading on that same run.
+
+**Files** [ClockReflection.lean](ClockReflection.lean) · [ClockBorn.lean](ClockBorn.lean) · [ClockBlocks.lean](ClockBlocks.lean) · [ClockCHSH.lean](ClockCHSH.lean)
+
+## 38. A bit and the neighbor who kept a copy
+
+Set the two write amplitudes to $1/\sqrt2$. Pick consecutive sites $C,A,B$ clockwise. The observers control **only** $A$ and $B$. Site $C$ performs no measurement. At a filled bit, $Z$ gives $+1$ for zero and $-1$ for one. The $X$ measurement exchanges the two labels in the amplitude vector.
+
+* At $A$, setting 0 applies $X$ to its output if it holds a receipt from $C$. Otherwise return $+1$. Setting 1 reads $Z$ on its output, with $+1$ on a blank.
+* At $B$, if there is a copy of $A$, the measurements on that slot are $cX+sZ$ and $cX-sZ$ with $c^2+s^2=1$. With no copy, return $+1$ on either setting.
+
+The receipt test uses only the **presence** of a slot. Both [measurements are local](../../explainer/index.html#proof/ClockNetwork.Fresh.separate) even on faulty rows. Expand $S/2$ into its contributions at each configuration. The diagonal $ZZ$ term equals one whenever $B$ has the copy. The interference terms require comparing the amplitudes before and after a change of labels.
+
+| Observed rows | In $S/2$ | Why |
+|---|---:|---|
+| $B$ has no copy | $1$ | Either $A$ returns a constant or its bit can be flipped freely. |
+| $B$ has a copy, $A$ has no parent at $C$ | $s$ | A flip of the copy alone is inconsistent. |
+| $C\to A\to B$ | $c+s$ | A paired flip preserves all other records. |
+
+For the last line, $C$ is already earlier than $A$, so $B$ is [the only possible reader](../../explainer/index.html#proof/ClockNetwork.Fresh.only_child) of $A$. Flipping $A$ and the slot at $B$ together keeps their values equal. The inferred choices change, but the active set, every orientation and all colors stay fixed. The two amplitudes are [exactly equal](../../explainer/index.html#proof/ClockNetwork.Fresh.coupled). In the first line, if $A$ read $C$ and $B$ holds no copy, the same argument leaves $A$ with no readers at all.
+
+The table summarizes an operator calculation on the original state. Its [four correlations](../../explainer/index.html#proof/ClockNetwork.Fresh.half_operator) include every trial. The labs do not exchange flags to pick a subset.
+
+**Files** [ClockLatch.lean](ClockLatch.lean) · [ClockToggle.lean](ClockToggle.lean) · [ClockPayloadAxes.lean](ClockPayloadAxes.lean) · [ClockSumRule.lean](ClockSumRule.lean) · [ClockPairFringe.lean](ClockPairFringe.lean)
+
+## 39. An adjacent pair violates the bound at every size from four
+
+In this section write $B_n=1+\binom n2$ for the number of arm pairs and the all-blank option at a fixed position. A clockwise transfer to the next site occupies [one step of the chosen route](../../explainer/index.html#proof/ClockNetwork.Fresh.one_receipt). The two consecutive arrows occupy [two steps](../../explainer/index.html#proof/ClockNetwork.Fresh.two_receipts). The counts from [section 9](../../explainer/index.html#emergence/9) give
+
+$$
+ p=\Pr(A\to B)=\frac{\binom n3}{nB_n},
+$$
+
+$$
+ r=\Pr(C\to A\to B)=\frac{\binom{n-1}3}{nB_n}.
+$$
+
+Weight the three lines of the previous table by $1-p,p-r,r$. Every normalized ground state has the [same score](../../explainer/index.html#proof/ClockNetwork.Fresh.score_ground),
+
+$$
+ S=2(1-p+cr+sp).
+$$
+
+Choose $(c,s)$ parallel to $(r,p)$. The [maximum within these settings](../../explainer/index.html#proof/ClockNetwork.Fresh.best_in_family) and its large-size limit are
+
+$$
+ S_* = 2(1-p+\sqrt{p^2+r^2}),
+$$
+
+$$
+ S_*\longrightarrow 2+\frac{2(\sqrt2-1)}3 .
+$$
+
+At three sites $r=0$. From four sites onward $r>0$ gives [strict violation](../../explainer/index.html#proof/ClockNetwork.Fresh.violation). Six sites give $p=5/24$ and $r=5/48$, so the excess is [exactly](../../explainer/index.html#proof/ClockNetwork.Fresh.six) $5(\sqrt5-2)/24$.
+
+For a normalized state of excess energy $E$ the [squared score error](../../explainer/index.html#proof/ClockNetwork.Fresh.robust) is at most $64R_n E$. Along any sequence of frustrated rings, $n^4 E\to0$ therefore suffices for the [same limit](../../explainer/index.html#proof/ClockNetwork.Fresh.robust_limit), about **2.27614**. No global ground-state fidelity or fixed number of colors enters the conclusion.
+
+**Files** [ClockReceivers.lean](ClockReceivers.lean) · [ClockReadoutBell.lean](ClockReadoutBell.lean) · [ClockPeak.lean](ClockPeak.lean) · [ClockBellLimit.lean](ClockBellLimit.lean)
+
+## 40. Which information can leak without changing the score?
+
+An environment can keep a copy of a label $D(z)$ of every basis configuration $z$. Ignoring it leaves blocks $u_d(z)=u(z)$ when $D(z)=d$ and zero otherwise. Sum the scores of these unnormalized vectors. A matrix element connecting $z$ to $y$ survives precisely when $D(z)=D(y)$.
+
+**Copy the structure.** Let $D$ contain the colors, the blank sites and every arrow. The two bit flips in [section 38](../../explainer/index.html#emergence/38) preserve all these entries. The [entire score survives](../../explainer/index.html#proof/ClockNetwork.Fresh.preserved), even for states with faulty records. In particular, this violation can coexist with a classical distribution over all the arrow diagrams.
+
+**Copy the values as well.** Let $D(z)=z$. The interference from the three-site chain is lost. There is a second loss of probability $p-r$ in the half-score. When $C$ wrote to $A$ and $B$ has no copy, the isolated $X$ term at $A$ also disappears. The [diagonal calculation](../../explainer/index.html#proof/ClockNetwork.Fresh.dephased) includes this term.
+
+For an untouched fraction $b\in[0,1]$ and a fully dephased fraction $1-b$, the [result](../../explainer/index.html#proof/ClockNetwork.Fresh.mixed) is
+
+$$
+ \frac{S_b}2=1-p-(1-b)(p-r)+cbr+sp.
+$$
+
+Keeping the original axes at six sites gives $S_0\simeq1.74768$ and requires $b>0.83688\ldots$ for violation. If the labs can [retune](../../explainer/index.html#proof/ClockNetwork.Fresh.best_noise), they align $(c,s)$ with $(br,p)$. At six sites the exact condition becomes [$b>5/6$](../../explainer/index.html#proof/ClockNetwork.Fresh.six_noise). The [limiting score](../../explainer/index.html#proof/ClockNetwork.Fresh.adjusted_limit) with retuning is $2(2+\sqrt{1+b^2})/3$, greater than two for every fixed positive $b$.
+
+The [numerical check](../../explainer/index.html#check/time/check_clock_bell) keeps all 19 local symbols, groups amplitudes by the untouched environment and contracts the two-site matrices. Its visibility column uses the original axes.
+
+**Files** [ClockPayloadErase.lean](ClockPayloadErase.lean) · [ClockPayloadNoise.lean](ClockPayloadNoise.lean) · [check_clock_bell.py](check_clock_bell.py)
+
+## 41. An order experiment with no data bit
+
+Take the [frustrated color model](../../explainer/index.html#emergence/22) with an even number $n\ge4$ of sites and $q\nmid n$. Give a written value just **one** possible label. Each site can be blank, a root with no receipt, a reader of its previous neighbor, a reader of its next neighbor, or a reader of both. The last option is faulty and remains in the local basis. Neither a program nor a payload bit is available.
+
+Lab $A$ owns all even sites and lab $B$ all odd sites. Each lab owns the incoming color at each of its sites. The [alternating assignment](../../explainer/index.html#proof/ClockNetwork.OrderBell.other) pairs site 0 with 1, site 2 with 3, and so on. The two labs have independent settings. Within each lab, coherent operations on all the owned sites are allowed. Lab $B$ also has a private two-level system initialized to zero.
+
+### One sign measurement and one exchange per lab
+
+For a basis configuration, let $r_A,r_B$ count the roots in each lab, and let $h$ be the private bit. Use the diagonal signs
+
+$$
+ Z_A=-(-1)^{r_A},\qquad Z_B=(-1)^{r_B+h}.
+$$
+
+The other measurement $X$ permutes basis configurations. Each lab can find the site to change from its own records alone.
+
+| Rule | Lab $A$ | Lab $B$ |
+|---|---|---|
+| Which sites qualify? | A root or a reader of the next site | A root or a reader of the previous site |
+| Mark a qualified site if… | Two steps ahead fails to qualify | Two steps behind fails to qualify |
+| Exactly one mark | Toggle the receipt from the next site | Toggle the receipt from the previous site and adjust the color |
+| No mark or several | Leave the configuration alone | Toggle the private bit |
+
+At $B$, removing the receipt adds $n$ modulo $q$ to the incoming color. Installing it subtracts $n$. The [marks stay fixed](../../explainer/index.html#proof/ClockNetwork.OrderBell.same_mark) under each lab's toggle. The color changes undo one another. Each [permutation squares to the identity](../../explainer/index.html#proof/ClockNetwork.OrderBell.flip_twice) on the entire basis.
+
+At $B$ the sign [always changes](../../explainer/index.html#proof/ClockNetwork.OrderBell.anti) under the permutation. A unique toggle changes the root count by one. The private bit handles all other inputs, including the all-blank state. Hence $Z_B X_B=-X_B Z_B$, so both $cZ_B\pm sX_B$ square to the identity when $c^2+s^2=1$. The two lab actions [commute](../../explainer/index.html#proof/ClockNetwork.OrderBell.commute) since neither needs or changes the other lab's registers.
+
+**Files** [ClockBipartition.lean](ClockBipartition.lean) · [ClockLocator.lean](ClockLocator.lean) · [ClockHinge.lean](ClockHinge.lean) · [ClockOrderLab.lean](ClockOrderLab.lean) · [ClockOrderParity.lean](ClockOrderParity.lean) · [ClockOrderLocal.lean](ClockOrderLocal.lean)
+
+## 42. An exchange reverses a single arrow
+
+Measure $Z_A$ or $X_A$ at the first lab, and $cZ_B+sX_B$ or $cZ_B-sX_B$ at the second. Write $Z=\langle Z_A Z_B\rangle$ and $X=\langle X_A X_B\rangle$. The [four correlations reduce](../../explainer/index.html#proof/ClockNetwork.OrderBell.score) to $S=2(cZ+sX)$. In $X$, multiply each conjugate amplitude by the amplitude after both exchanges and sum the real parts.
+
+Consider a valid nonempty record. Its only root $t$ is the site at the wall. The two occupied arms grow away from it. A root is always marked. The only possible other mark is at the site paired to it. To see why, follow an arm of readers of the next site. If a reader is two or more steps away from the root, looking two steps toward it finds either another such reader or the root. That site still qualifies, so this reader fails the mark test. The same argument in reverse handles the other arm. [Lean checks the endpoints](../../explainer/index.html#proof/ClockNetwork.OrderBell.partner_marks), including a gap of just one blank.
+
+### When both ends are occupied
+
+Consider the pair $(0,1)$ with root 0. Here is what the operator does to a configuration with incoming color $a$ at site 1.
+
+| Register | Before | After |
+|---|---|---|
+| Site 0 | Root | Reads 1 |
+| Site 1 | Reads 0 | Root |
+| Color at 1 | $a$ | $a+n\bmod q$ |
+| Every other register | Unchanged | Unchanged |
+
+The new configuration has the same active sites, a [valid order rooted at 1](../../explainer/index.html#proof/ClockNetwork.OrderBell.reroot), and the wall one step farther along the ring. The simultaneous [exchange](../../explainer/index.html#proof/ClockNetwork.OrderBell.exchange) acts in reverse for the opposite orientation. For example, the path $5\leftarrow0\to1\to2$ becomes $5\leftarrow0\leftarrow1\to2$. Only the comparison of 0 and 1 changes.
+
+Why are their amplitudes equal? Follow allowed removals from each diagram to its own blank record. The blank records are a [single wall slide apart](../../explainer/index.html#proof/ClockNetwork.OrderBell.link). A ground state has equal amplitudes along every such move. Thus [each matched term](../../explainer/index.html#proof/ClockNetwork.OrderBell.at_partner) contributes its original basis probability, even when different slide orbits have different complex phases.
+
+### When a partner is missing
+
+If the necessary receipt cannot be exchanged, the private bit changes or the new record is invalid. Either gives [zero overlap](../../explainer/index.html#proof/ClockNetwork.OrderBell.missed) with the initial legal state. The all-blank record also contributes zero to $X$. These rows remain in the normalization and their signs still enter $Z$.
+
+**Files** [ClockOrderAxes.lean](ClockOrderAxes.lean) · [ClockEdgeTurn.lean](ClockEdgeTurn.lean) · [ClockOrderMove.lean](ClockOrderMove.lean) · [ClockOrderMismatch.lean](ClockOrderMismatch.lean) · [ClockOrderProfile.lean](ClockOrderProfile.lean)
+
+## 43. Counting the score for every ground state
+
+Hold the wall and its color fixed. There are $B_n=1+\binom n2$ legal choices. On all but the single blank choice exactly one root exists, so $Z_A Z_B=+1$. With no root its value is $-1$. For the exchange, count the nonempty choices with zero arm length toward the partner. The other arm can have any length from zero through $n-2$. Adding the blank case gives exactly $n$ missing partners.
+
+The [two counts](../../explainer/index.html#proof/ClockNetwork.OrderBell.sum_available) hold for either side of the bipartition. They are identical at every wall and color. The [sum over those labels](../../explainer/index.html#proof/ClockNetwork.OrderBell.average) therefore cancels against normalization. For **every** normalized ground vector,
+
+$$
+ Z=1-\frac{2}{B_n},\qquad X=1-\frac n{B_n}.
+$$
+
+Taking $c=s=1/\sqrt2$ gives the [exact score](../../explainer/index.html#proof/ClockNetwork.OrderBell.exact_score)
+
+$$
+ S=\sqrt2\left(2-\frac{n+2}{B_n}\right).
+$$
+
+| Sites | Sign $Z$ | Exchange $X$ | Score |
+|---:|---:|---:|---:|
+| 4 | $5/7$ | $3/7$ | 1.61624 |
+| 6 | $7/8$ | $5/8$ | 2.12132 |
+| 8 | $27/29$ | $21/29$ | 2.34077 |
+| Large even rings | 1 | 1 | 2.82843 |
+
+At six sites $B_6=16$ and $S=3\sqrt2/2$. The [strict violation](../../explainer/index.html#proof/ClockNetwork.OrderBell.violation) holds on all even rings from six onward, with [limit](../../explainer/index.html#proof/ClockNetwork.OrderBell.score_limit) $2\sqrt2$. The [four-color example](../../explainer/index.html#proof/ClockNetwork.Six.order_test) exhibits a normalized eigenvector of the full unshifted Hamiltonian with eigenvalue one.
+
+An [independent check](../../explainer/index.html#check/time/check_clock_order) follows the two actual permutations on labels, including their actions on the private bit and colors. It uses complex amplitudes on the slide orbits for even sizes through 16.
+
+**Files** [ClockOrderCount.lean](ClockOrderCount.lean) · [ClockOrderAverage.lean](ClockOrderAverage.lean) · [ClockOrderResult.lean](ClockOrderResult.lean) · [check_clock_order.py](check_clock_order.py)
+
+## 44. What a classical lottery over orders loses
+
+Fix these operators and assume support on legal records, with the private bit initially zero. Call a vector **compatible** if no directed edge in its support ever appears in the reverse direction elsewhere in that support. In particular, the vector may superpose any number of records consistent with the same ranking. It can have quantum coherence among the colors, active sets, roots and unrelated arrows.
+
+Whenever two contributing configurations are connected by the exchange, [one edge occurs both ways](../../explainer/index.html#proof/ClockNetwork.OrderBell.opposite). Compatibility rules this out. Thus $X=0$ for [each such vector](../../explainer/index.html#proof/ClockNetwork.OrderBell.classical_order) and for [any finite mixture](../../explainer/index.html#proof/ClockNetwork.OrderBell.mixture) of them. This explains why the calibrated $X$ measurement alone is informative, even for sizes where $S\le2$. The converse can fail because complex phases can cancel. A vanishing $X$ cannot certify a classical order.
+
+### A control that preserves every ordinary reading
+
+Copy **just the directed edges** to a discarded environment. Neither the color nor a list of active sites is needed. Each block is now compatible. This operation [preserves every basis probability](../../explainer/index.html#proof/ClockNetwork.OrderBell.same_table) and [removes all exchange terms](../../explainer/index.html#proof/ClockNetwork.OrderBell.erased). In the six-site example the equal-axis score falls to $7\sqrt2/8$. Measuring any function of a classical snapshot leaves this loss entirely invisible.
+
+For a fraction $b$ of untouched runs and the rest dephased in this way, [the score becomes](../../explainer/index.html#proof/ClockNetwork.OrderBell.diluted)
+
+$$
+ S_b=2(cZ+sbX).
+$$
+
+Aligning $(c,s)$ with $(Z,bX)$ [attains the maximum](../../explainer/index.html#proof/ClockNetwork.OrderBell.attained) within this family,
+
+$$
+ S_{b,*}=2\sqrt{Z^2+b^2 X^2}.
+$$
+
+At six sites this exceeds two exactly for [$b>\sqrt{3/5}$](../../explainer/index.html#proof/ClockNetwork.OrderBell.six_threshold). For every fixed $b>0$ the [large-ring limit](../../explainer/index.html#proof/ClockNetwork.OrderBell.peak_limit) is $2\sqrt{1+b^2}>2$. These are thresholds for a specified channel applied to an ideal state. Other disturbances can change the snapshot probabilities, the signs or the relative phases.
+
+The supplied stationarity, record semantics and measurement access all matter. This separates two physical descriptions of a static state that agree on every classical record. Establishing a temporal process would additionally require an account of interventions, repeated use and the direction in which memories become available.
+
+**Files** [ClockOrderWitness.lean](ClockOrderWitness.lean) · [ClockOrderErase.lean](ClockOrderErase.lean) · [ClockOrderLimit.lean](ClockOrderLimit.lean)
+
+## 45. How accurately must the clock be prepared?
+
+The calibrated Bell experiment has a second robustness question. Suppose the Hamiltonian is known, but the prepared state may differ from **every** ground state. Can an energy measurement alone guarantee a violation?
+
+Use the [alternating labs](../../explainer/index.html#emergence/41) with equal axes, no data bit, and $q\nmid n$. The auxiliary bit again starts in zero. Let $E$ denote the mean energy above one in the units of the local Hamiltonian. Even an invalid record is included. For $n$ sites let $B_n=1+\binom n2$ and define
+
+$$
+ H=1+\sum_{j=1}^{n-2}\frac1j,\qquad L_n=B_n H.
+$$
+
+The [finite guarantee](../../explainer/index.html#proof/ClockNetwork.Layer.robust) for a normalized pure state is
+
+$$
+ (S-S_{\mathrm{ideal}})^2\le32 L_n E
+ \qquad (L_n E\le1/4).
+$$
+
+Here $S_{\mathrm{ideal}}$ is the [equal-axis ground score](../../explainer/index.html#emergence/43). At six sites $L_6=148/3$. An excess of [at most $1/110000$](../../explainer/index.html#proof/ClockNetwork.Layer.sixth) suffices for $S>2$. This conservative guarantee is in model units. Its numerical value is not an optimized tolerance.
+
+| Task | Sufficient condition as $n$ grows |
+|---|---|
+| Approach the ground space in the color model | Resolve the [gap](../../explainer/index.html#emergence/31), which depends on the number of colors. |
+| Recover every visible prediction in the programmable relay | $n^4 E\to0$ by [section 30](../../explainer/index.html#emergence/30). |
+| Recover this specific order score | $n^2\log(n)\,E\to0$ by [section 48](../../explainer/index.html#emergence/48). |
+
+The last scale is sharp in the worst case. At cost asymptotic to $4/(n^2\log n)$, two preparations have the **same energy and every snapshot probability in common**. One approaches $2\sqrt2$. The other has score $\sqrt2$ at every size. [Section 50](../../explainer/index.html#emergence/50) gives the construction. The coefficient four is achieved by this example. It need not be the smallest possible coefficient.
+
+**Files** [ClockPairBound.lean](ClockPairBound.lean) · [ClockPairControl.lean](ClockPairControl.lean)
+
+## 46. Why a logarithm appears in the cost
+
+Freeze the wall and its color. Legal records over that origin form a triangle. The blank record at level zero can write one site. With $k$ sites occupied there are $k$ records, one for each clockwise arm length $a=0,\ldots,k-1$. The opposite arm has length $k-1-a$. For $k<n-1$ there are exactly [two outward moves](../../explainer/index.html#proof/ClockNetwork.Layer.options),
+
+$$
+ (k,a)\to (k+1,a+j),\quad j\in\{0,1\}.
+$$
+
+Both are actual local writes. At $k=n-1$ the last blank has two active neighbors, so writing it would require two receipts. The proof includes the boundary that forbids that move. The [sum of squared differences](../../explainer/index.html#proof/ClockNetwork.Layer.write_sum) along these edges, including the first write, is exactly the kinetic cost on this legal triangle.
+
+### Spread the comparison over the two arms
+
+Let $F(k,a)$ be the complex amplitude minus the amplitude at the blank. Define $h_0=0$, $h_1=1$ and $h_{k+1}=h_k+1/k$ for $k\ge1$. Thus $h_{n-1}=H$. Pick a parent uniformly among the $k$ records. At parent $a$, give its two children probabilities
+
+$$
+ \frac{k-a}{k+1},\qquad \frac{a+1}{k+1}.
+$$
+
+Every child receives [the same total probability](../../explainer/index.html#proof/ClockNetwork.Layer.split_weight), including the two endpoints. These auxiliary weights are only for the proof. They are not transition probabilities in physical time.
+
+Write the child's difference as $x+y$ with $x$ the parent's difference and $y$ the change on that edge. Weighted [Cauchy–Schwarz](../../explainer/index.html#proof/ClockNetwork.Layer.stair_cauchy) gives
+
+$$
+ \frac{|x+y|^2}{h_k+1/k}
+ \le \frac{|x|^2}{h_k}+k|y|^2.
+$$
+
+Average over the parents and children. The factor $k$ cancels the probability $1/k$ of a parent. Each squared edge change gets coefficient at most one. By [induction](../../explainer/index.html#proof/ClockNetwork.Layer.uniform), the mean of $|F|^2$ at level $k$ is bounded by $h_k$ times the write cost up through that level. Summing the levels gives [at most $B_nH$](../../explainer/index.html#proof/ClockNetwork.Layer.mean_bound) times the cost on the whole branch. Following just one path to each configuration would have had to pay for up to $n-1$ steps.
+
+**Files** [ClockLevels.lean](ClockLevels.lean) · [ClockGrowth.lean](ClockGrowth.lean) · [ClockFrontier.lean](ClockFrontier.lean) · [ClockLayerSum.lean](ClockLayerSum.lean) · [ClockArmCost.lean](ClockArmCost.lean) · [ClockStair.lean](ClockStair.lean) · [ClockUrn.lean](ClockUrn.lean)
+
+## 47. Keep the phase of each blank record
+
+Take any normalized wave $u$ on the full clock basis. Write $r=(t,c)$ for an origin and color. Store the complex blank amplitude $w_r$ and fill all $B_n$ legal records at $r$ with it. Put zero at all other configurations. Call the resulting wave $f$.
+
+Its squared distance $D=\|u-f\|^2$ includes the entire probability of invalid records and extra walls. The potential pays for those errors. The previous estimate pays for variation among valid records. Blank slides supply the remaining term
+
+$$
+ K=\sum_r |w_r-w_{r-(1,1)}|^2 .
+$$
+
+Together these give the [full fit inequality](../../explainer/index.html#proof/ClockNetwork.Layer.fit)
+
+$$
+ D+L_n K\le L_n E.
+$$
+
+The comparison preserves phases at individual origins. The argument never requires these phases to line up after many slides.
+
+### What the two laboratories actually compare
+
+Let $m(r)$ increment the origin and color by one for an even origin and decrement both for an odd one. This pairs the blank labels along selected slides. The [sum of squared differences](../../explainer/index.html#proof/ClockNetwork.Layer.match_le) for these pairs is at most $2K$, since traversing both directions counts each selected slide twice.
+
+Write $F=\|f\|^2=B_n\sum_r |w_r|^2$. For the [two correlations](../../explainer/index.html#proof/ClockNetwork.Layer.mode_stats) of the unnormalized wave, let $Z_0,X_0$ be the ground values of [section 43](../../explainer/index.html#emergence/43). Direct summation gives
+
+$$
+ Z(f)=Z_0 F,
+$$
+
+$$
+ X_0 F-X(f)=\frac{B_n-n}{2}
+ \sum_r |w_r-w_{m(r)}|^2 .
+$$
+
+All phase sensitivity is confined to this last difference. The order test can tolerate a slow change in phase around a long orbit because a contributing exchange compares **one matched step**.
+
+**Files** [ClockLayerFit.lean](ClockLayerFit.lean) · [ClockPairSeeds.lean](ClockPairSeeds.lean) · [ClockLayerMode.lean](ClockLayerMode.lean)
+
+## 48. From the fitted wave to a measured violation
+
+Set $T=L_n E$. When $T\le1/4$, the fit obeys $1\le 2(D+F)$, so $F\ge1/4$. Normalize $f$ by dividing by $\sqrt F$. Its sign correlation is exact. The exchange correlation loses an amount $z$ between zero and $4 B_n K$. Since $B_n\le L_n$, we have $z\le4(T-D)$.
+
+The two observables are [binary reflections](../../explainer/index.html#proof/ClockNetwork.Layer.change). For each, the difference of expectations between $u$ and the normalized comparison is at most $2\sqrt D$. The distance to the unnormalized wave suffices because the [probability estimate](../../explainer/index.html#proof/ClockNetwork.Bell.stable) allows rescaling the reference vector.
+
+Let $y$ be the sum of the two changes. Then $y^2\le16D$. The remaining algebra [keeps both errors in one bound](../../explainer/index.html#proof/ClockNetwork.Layer.loss_sum). Indeed, $(y+2)^2\ge0$ gives $-2y\le2+8D$, so $z-2y\le4$. Hence
+
+$$
+ (y-z)^2\le16D+4z\le16T.
+$$
+
+The score difference has the additional factor $\sqrt2$, giving the constant 32 in [section 45](../../explainer/index.html#emergence/45). Dropping the restriction on $T$, each correlation is at most one in magnitude. Using this bound for $T>1/4$ gives constant 128, also valid for [finite ensembles](../../explainer/index.html#proof/ClockNetwork.Layer.ensemble) using their mean excess.
+
+### Taking the limit
+
+For $n\ge3$ the [harmonic estimate](../../explainer/index.html#proof/ClockNetwork.Layer.log_bounds) gives $\log n\le H\le2+\log n$. Consequently
+
+$$
+ \frac{L_n}{n^2\log n}\longrightarrow\frac12 .
+$$
+
+Along **any** family of frustrated even rings with $n\to\infty$, if $n^2\log(n) E\to0$, the [order score tends to $2\sqrt2$](../../explainer/index.html#proof/ClockNetwork.Layer.stable). In particular the [violation eventually persists](../../explainer/index.html#proof/ClockNetwork.Layer.exceeds). The number of colors may grow with the size. The argument makes no independent assumptions about how errors on different sites correlate.
+
+**Files** [ClockPairTests.lean](ClockPairTests.lean) · [ClockPairFit.lean](ClockPairFit.lean) · [ClockLogScale.lean](ClockLogScale.lean) · [ClockPairLimit.lean](ClockPairLimit.lean)
+
+## 49. A low-cost way to lose the order signal
+
+Consider a trial state that assigns amplitude proportional to $h_k$ to each legal record with $k$ active sites. In particular **every blank amplitude is zero**. The state vanishes on faulty records. Put an arbitrary complex factor $w_r$ at the origin and color $r$.
+
+The only slides between legal clock records change the origin at a blank record. These now [cost nothing](../../explainer/index.html#proof/ClockNetwork.Layer.write_only). Within a single branch each of the $2k$ outward moves from level $k\ge1$ changes the profile by $1/k$. There is also the first write of amplitude one. The cost per unit seed mass is
+
+$$
+ 1+\sum_{k=1}^{n-2}2k(1/k)^2=2H-1 .
+$$
+
+Write $m=n-1$ and $C=\binom n2$. There are $k$ records at level $k$. The squared norm per unit seed mass $J=\sum_{k=1}^m k h_k^2$ satisfies
+
+$$
+ J = C H^2-(C-1/2)H+\frac{C+m-1}{2}.
+$$
+
+[Induction on the last level](../../explainer/index.html#proof/ClockNetwork.Layer.square_formula) proves this identity. Lean separately checks the [physical energy](../../explainer/index.html#proof/ClockNetwork.Layer.paid) and [squared norm](../../explainer/index.html#proof/ClockNetwork.Layer.measured), including the projection onto legal words. They are the two expressions multiplied by the same $\sum_r |w_r|^2$.
+
+After normalization, the [limiting cost](../../explainer/index.html#proof/ClockNetwork.Layer.upper_limit) is
+
+$$
+ E=\frac{2H-1}{J},\qquad n^2\log(n) E\longrightarrow4 .
+$$
+
+Choosing just **one** nonzero seed gives a [pure counterexample](../../explainer/index.html#proof/ClockNetwork.Layer.fixed_origin) at every size. There is always one root, so $Z=1$. Every possible paired exchange moves the origin outside the support, so $X=0$ and $S=\sqrt2$. Concentrating the origin this way is easy to notice. We can make a much harder comparison.
+
+**Files** [ClockHeightMoments.lean](ClockHeightMoments.lean) · [ClockVacantEnergy.lean](ClockVacantEnergy.lean) · [ClockRadialRows.lean](ClockRadialRows.lean) · [ClockHeightWave.lean](ClockHeightWave.lean) · [ClockHeightLimit.lean](ClockHeightLimit.lean) · [ClockFixedSide.lean](ClockFixedSide.lean)
+
+## 50. One unread bit separates two limiting answers
+
+Give every origin and color the same seed amplitude in the trial of [section 49](../../explainer/index.html#emergence/49). Compare that coherent state with the result of copying just one bit to an inaccessible environment. The bit tells whether the wall belongs to the even lab or the odd lab.
+
+* **Every snapshot probability agrees exactly.** Copying the bit puts each basis amplitude into exactly one branch. The [two probabilities sum to the original](../../explainer/index.html#proof/ClockNetwork.Layer.diagonal).
+* **The energy agrees exactly.** Only blank slides could have coupled the two branches in the energy, and they already have zero amplitude.
+* **The order test changes.** Each paired exchange changes the copied bit, so [its overlap vanishes](../../explainer/index.html#proof/ClockNetwork.Layer.x_value) in either branch. The sign is always positive. After copying, [the full score is $\sqrt2$](../../explainer/index.html#proof/ClockNetwork.Layer.experiment).
+
+### Could an ordinary observation reject both trials?
+
+[Try the two preparations](../../explainer/index.html#time?lab=bell&test=trial), then compare them to the uniform ground state. To bound the probability difference, start with the coherent trial and rescale its vector so that the amplitude at the last level matches the ground amplitude. At level $k$ their relative difference is $1-h_k/H$. Squaring and summing with multiplicity $k$, plus the missing blank, gives the [distance bound](../../explainer/index.html#proof/ClockNetwork.Layer.close)
+
+$$
+ D\le \frac1{B_n}+\frac1{H^2}.
+$$
+
+Every event in a [classical snapshot](../../explainer/index.html#proof/ClockNetwork.Layer.snapshot) differs from its ground probability by at most $\sqrt D$. The same statement applies to **any finite coherent measurement of the rows at fixed colors**. It may depend on the entire classical color string. Such a measurement never joins two amplitudes with different colors, so the [copy has no effect on it](../../explainer/index.html#proof/ClockNetwork.Layer.colored). Even a sequence of such tests chosen separately at each size has [vanishing error](../../explainer/index.html#proof/ClockNetwork.Layer.side_limit).
+
+The coherent trial is close enough to the ground state to pass the Bell test too. In the [joint limit](../../explainer/index.html#proof/ClockNetwork.Layer.sharp) the scores separate by $\sqrt2$. Access to a measurement that **changes** a bond color makes the difference.
+
+| $n$ | $E$ | Intact | TV |
+|---:|---:|---:|---:|
+| 4 | 0.14414 | 2.25510 | 0.24968 |
+| 6 | 0.04811 | 2.44938 | 0.17911 |
+| 14 | 0.00594 | 2.66360 | 0.10631 |
+| Limit | 0 | 2.82843 | 0 |
+
+The intact score varies. The copied score is always $\sqrt2\simeq1.41421$. TV is the total variation distance from the ground snapshot distribution. The [independent calculation](../../explainer/index.html#check/time/check_clock_stability) uses the two actual lab operations for the small rings. The larger checks sum the level populations directly. At finite size the coherent trial can score **higher** than the ground state because its profile favors occupied pairs. Neither the score nor a good set of records suffices to identify a ground state.
+
+**Files** [ClockSplitTrial.lean](ClockSplitTrial.lean) · [ClockTrialPair.lean](ClockTrialPair.lean) · [ClockHeightDistance.lean](ClockHeightDistance.lean) · [ClockSideChannel.lean](ClockSideChannel.lean) · [ClockSharpness.lean](ClockSharpness.lean) · [check_clock_stability.py](check_clock_stability.py)
+
+## 51. Can just two neighboring clocks witness order?
+
+Yes, in this model. Keep the frustrated ring and remove the data bit as in [section 41](../../explainer/index.html#emergence/41). Give one laboratory clock $i$ and its incoming color. Give the other clock $i+1$ and its incoming color. Leave every other site alone. There is **no private bit, postselection or choice of a favorable bond**.
+
+At six sites take any normalized ground state with $q\nmid6$. A [fixed pair of settings](../../explainer/index.html#proof/ClockNetwork.EdgeBell.six_local) gives
+
+$$
+ S=2+\frac5{192}\simeq2.02604 .
+$$
+
+If an unread environment copies the directions of the arrows, the same settings give $2-25/384\simeq1.93490$. The probability of every complete snapshot is unchanged. Every term responsible for this difference connects opposite orders on **the tested bond itself**.
+
+This experiment works even on odd rings. Every size from four up has [a violation](../../explainer/index.html#proof/ClockNetwork.EdgeBell.violation). There is a price for staying local. The best advantage in these settings decreases as $1/n$. [Section 56](../../explainer/index.html#emergence/56) compares that result with joint access to alternating sites.
+
+### The two laboratories
+
+Write D for a vacant row, R for a root, L for a row reading its left neighbor, and T for one reading its right neighbor. The fifth symbol I reads both. The first lab can exchange R with T. The second exchanges L with R and adds $n$ to its local color on L to R, subtracting $n$ on the reverse move. All color changes are modulo $q$.
+
+In the first lab use the ordered basis (R,T) for each fixed color. In the second use (L at $p$, R at $p+n$). In either basis each of two settings uses a [reflection](../../explainer/index.html#proof/ClockNetwork.EdgeBell.axes) of the form
+
+$$
+ M(u,w)=\begin{pmatrix}u&w\\w&-u\end{pmatrix},
+ \qquad u^2+w^2=1.
+$$
+
+Use $M(a,d)$ and $M(c,s)$ on the first side. The second side uses $M(a,-d)$ and $M(c,-s)$. Here $d$ may be negative. The remaining symbols give definite answers for the two settings.
+
+| Lab | D | Outward reading | I |
+|---|---|---|---|
+| First | −, + | L gives +, + | +, + |
+| Second | +, − | T gives −, − | −, − |
+
+The local operators are [defined on the entire basis](../../explainer/index.html#proof/ClockNetwork.EdgeBell.repeat_act) and [commute across the labs](../../explainer/index.html#proof/ClockNetwork.EdgeBell.independent). Each setting pair uses the original ensemble. All four correlations enter the [same Bell inequality](../../explainer/index.html#emergence/37).
+
+**Files** [ClockSiteFlip.lean](ClockSiteFlip.lean) · [ClockSiteAxes.lean](ClockSiteAxes.lean)
+
+## 52. Why the interference reverses that bond
+
+Start with a legal record. Suppose only one lab exchanges its symbols. If the other clock is blank, the new receipt refers to a missing clock. If both clocks are active, there are now zero or two receipts on the edge. Either way a [single exchange](../../explainer/index.html#proof/ClockNetwork.EdgeBell.alone) cannot connect two legal configurations.
+
+If both can exchange, one endpoint must be the root and the other must have read it. The two alternatives are
+
+$$
+ (\mathrm R,\mathrm L)\quad\longleftrightarrow\quad
+ (\mathrm T,\mathrm R).
+$$
+
+The occupied interval and all other arrows stay fixed. The [joint exchange](../../explainer/index.html#proof/ClockNetwork.EdgeBell.exchange_at) also moves the color defect to the new root. The color shift is essential. The old color string still designates the old root.
+
+### Why the two amplitudes agree
+
+Erase the active interval by reversing legal writes, slide the wall one step on the blank ring, and restore the interval from the other end of that edge. These steps give a path of equal ground amplitudes. The Bell measurement itself acts only on the two endpoints. Lean [proves the equality](../../explainer/index.html#proof/ClockNetwork.EdgeBell.matched) even with complex phases across different ground sectors.
+
+For any pair of settings expand the product into four terms. One keeps both symbols, two change a single symbol and one changes both. The single changes have just been excluded. In every contributing joint term the [recorded order reverses](../../explainer/index.html#proof/ClockNetwork.EdgeBell.opposite). This directly identifies the off-diagonal matrix elements probed by the [correlation](../../explainer/index.html#proof/ClockNetwork.EdgeBell.correlation).
+
+### Which alternatives can this rule out?
+
+Take a mixture of legal states. Within each state suppose no arrow ever occurs in both directions among its nonzero amplitudes. Coherence between different intervals, colors and consistent orderings is allowed. All joint changes then have zero amplitude on the far side. The remaining measurement is described by bounded real local responses, so the [absolute score is at most two](../../explainer/index.html#proof/ClockNetwork.EdgeBell.mixture). This includes the result of [copying the arrows](../../explainer/index.html#proof/ClockNetwork.EdgeBell.dephased).
+
+A Bell violation by itself tests a local classical account with independent settings. The more specific inference about *order* uses the calibrated operations and legal support. The experiment compares two possible records in a stationary state. It does not put the measurement events themselves into a superposition of causal orders.
+
+**Files** [ClockSiteExchange.lean](ClockSiteExchange.lean) · [ClockSiteRead.lean](ClockSiteRead.lean) · [ClockSiteNoise.lean](ClockSiteNoise.lean)
+
+## 53. Count all nine possible readings
+
+Let $b$ be the fraction of trials left untouched. In the other trials an unread environment copies the arrows. Choose the settings independently of that choice. The diagonal contributions are present in both populations. Only the joint exchange gets the factor $b$.
+
+The honest receipt rule leaves [nine pairs](../../explainer/index.html#proof/ClockNetwork.EdgeBell.allowed_pair) at the two clocks. Grouping them by their contributions gives this [full table](../../explainer/index.html#proof/ClockNetwork.EdgeBell.table). It computes the sum of amplitudes in the expectation. It does **not** describe measuring the rows before doing the Bell test.
+
+| Pair | Score term | Count per pair |
+|---|---:|---:|
+| DD, DT, LD | $2$ | See below |
+| RD, DR | $2c$ | $n-1$ |
+| LL, TT | $2a$ | $\binom{n-1}3$ |
+| RL, TR | $P$ | $\binom{n-1}2$ |
+
+For the last row write
+
+$$
+ P_0=a^2+2ac-c^2,
+$$
+
+$$
+ P=P_0+b(s^2-d^2-2ds).
+$$
+
+### Why counts give probabilities
+
+Fix the bond in advance. At a given wall position and color all $B=1+\binom n2$ arm choices have equal amplitude. A blank slide changes the position and color together by one. Summing squared amplitudes over the color makes the total independent of position, even when sectors have unequal weights. Thus [every position and arm choice](../../explainer/index.html#proof/ClockNetwork.EdgeBell.marginal_law) has mass $1/(nB)$. There are $n$ separate all-blank choices.
+
+* A particular site is the root in $B-1$ pictures. Its neighbor is occupied in [exactly $B-n$](../../explainer/index.html#proof/ClockNetwork.EdgeBell.contacts) of those. This gives $\binom{n-1}2$ contacts and $n-1$ solitary contributions.
+* Each [directed receipt](../../explainer/index.html#proof/ClockNetwork.EdgeBell.right_arrows) occurs in $\binom n3$ pictures by counting possible origin and arm tips. Subtract the contacts to get $\binom{n-1}3$.
+* The first group receives every remaining picture. Their total is fixed by subtracting the other six counts from $nB$. They contribute exactly the classical reference value.
+
+### The formula
+
+Put $K=n-2$ and $p=(n-1)/(nB)$. Relative to the reference score, [the result](../../explainer/index.html#proof/ClockNetwork.EdgeBell.exact_noise) is $S=2+pG$, where
+
+$$
+ G=4(c-1)+K(P-2)+U,
+$$
+
+$$
+ U=\tfrac23 K(K-1)(a-1).
+$$
+
+The gain $G$ includes the cost of unfavorable rows. Keeping only the double changes would incorrectly predict a stronger effect.
+
+**Files** [ClockSiteLetters.lean](ClockSiteLetters.lean) · [ClockSiteTable.lean](ClockSiteTable.lean) · [ClockSiteMarginal.lean](ClockSiteMarginal.lean) · [ClockSiteCount.lean](ClockSiteCount.lean) · [ClockSiteArrows.lean](ClockSiteArrows.lean) · [ClockSiteScore.lean](ClockSiteScore.lean)
+
+## 54. Fixed settings and the six-site calculation
+
+Use the sign itself for setting zero, $a=1,\ d=0$. Let $s=\sqrt{1-c^2}$. The [gain simplifies](../../explainer/index.html#proof/ClockNetwork.EdgeBell.straight_gain) to
+
+$$
+ G=(1-c)\{K[b(1+c)-(1-c)]-4\}.
+$$
+
+For $b=1$ this becomes $2(1-c)(Kc-2)$. The maximizing cosine in this slice for $n\ge4$ is $n/(2K)$. With that choice
+
+$$
+ S=2+\frac{(n-1)(n-4)^2}{2nB(n-2)}.
+$$
+
+It beats 2 for [every $n\ge5$](../../explainer/index.html#proof/ClockNetwork.EdgeBell.five_up). At four sites tilt **both** settings. Taking $(a,d)=(24/25,-7/25)$ and $(c,s)=(4/5,3/5)$ gives [a strict violation](../../explainer/index.html#proof/ClockNetwork.EdgeBell.four) of about 0.00183 above two.
+
+### Six clocks, one bond
+
+There are 96 equally weighted pictures after summing the hidden color. The two orientations each have $\binom52=10$, giving **20** pictures in the exchange. Another ten have a root next to an empty clock. The others give 2 with these settings. Using $c=3/4$, $s=\sqrt7/4$ gives the [exact interpolation](../../explainer/index.html#proof/ClockNetwork.EdgeBell.six)
+
+$$
+ S(b)=2+\frac5{384}(7b-5).
+$$
+
+The cutoff is **strictly more than $5/7$ untouched trials**. The [reader experiment](../../explainer/index.html#time?lab=bell&test=neighbors) lets you compare keeping these settings with changing both of them.
+
+| Sites | Original | All arrows copied |
+|---:|---:|---:|
+| 3 | 2.00000 | 2.00000 |
+| 4 | 2.00183 | 1.86949 |
+| 5 | 2.01212 | 1.94545 |
+| 6 | 2.02604 | 1.93490 |
+| 7 | 2.03506 | 1.93571 |
+| 12 | 2.04378 | 1.95622 |
+
+The triangle row uses the sign setting $c=1$. The [numerical experiment](../../explainer/index.html#check/time/check_clock_adjacent) traces out the other clocks, then applies matrices on all five row symbols and all local colors. It repeats this after copying the arrows, including when different color sectors have different complex weights. It checks 1,482 settings across 213 bonds in rings of size 3 through 12.
+
+**Files** [ClockSiteSimple.lean](ClockSiteSimple.lean) · [check_clock_adjacent.py](check_clock_adjacent.py)
+
+## 55. The sharp cutoff when both angles can change
+
+At six sites a better visibility threshold is possible. The [exact condition](../../explainer/index.html#proof/ClockNetwork.EdgeBell.six_cutoff) for some choice of these two angles to exceed 2 is
+
+$$
+ b>\frac{\sqrt{73}-5}{8}\simeq0.44300 .
+$$
+
+At four sites the [cutoff](../../explainer/index.html#proof/ClockNetwork.EdgeBell.four_cutoff) is $(\sqrt{46}-2)/6\simeq0.79706$. On the triangle [no angles in this family](../../explainer/index.html#proof/ClockNetwork.EdgeBell.three) exceed 2. This leaves other measurements open.
+
+### Necessity from a completed square
+
+Write $R=(K+5)/3$, $y=1-a$, $z=1-c$ and $W=b+R$. Because $a^2+d^2=c^2+s^2=1$, the [gain is exactly](../../explainer/index.html#proof/ClockNetwork.EdgeBell.decomposition)
+
+$$
+ G=(Kb-2)s^2-2Kbds-KW d^2-L,
+$$
+
+$$
+ L=2z^2+K(y-z)^2+\frac{K(K-1)}3y^2 .
+$$
+
+The loss $L$ is nonnegative. Put
+
+$$
+ D=(Kb-2)(b+R)+Kb^2.
+$$
+
+Complete the square in $d$ to obtain
+
+$$
+ (b+R)(G+L)=Ds^2-K[(b+R)d+bs]^2 .
+$$
+
+With $0\le b\le1$, positive gain [requires $D>0$](../../explainer/index.html#proof/ClockNetwork.EdgeBell.necessary). In particular equality never suffices.
+
+### An explicit choice proving sufficiency
+
+With $D>0$ take
+
+$$
+ s^2=\frac{D}{2(K+5)(b+R)},\qquad
+ d=-\frac b{b+R}s.
+$$
+
+Take $s,a,c$ nonnegative. The [angle bounds](../../explainer/index.html#proof/ClockNetwork.EdgeBell.trial_angles) give $0<s^2\le1$, $0\le y\le z\le s^2$ and $Ry\le s^2$. Hence [the whole loss](../../explainer/index.html#proof/ClockNetwork.EdgeBell.loss) is at most $(K+5)s^4$. The completed square vanishes, giving
+
+$$
+ G\ge(K+5)s^4>0 .
+$$
+
+This proves [both directions for the physical experiment](../../explainer/index.html#proof/ClockNetwork.EdgeBell.physical_cutoff). It gives usable angles even just above threshold. They are designed to certify a violation. The original settings can give a larger score at high visibility. Estimating the visibility for retuning would require separate calibration.
+
+**Files** [ClockSiteQuadratic.lean](ClockSiteQuadratic.lean) · [ClockSiteBound.lean](ClockSiteBound.lean) · [ClockSiteThreshold.lean](ClockSiteThreshold.lean) · [ClockSiteSmall.lean](ClockSiteSmall.lean)
+
+## 56. How large a signal can two sites retain?
+
+Let $S_*(n,b)$ be the supremum of the two-clock score over both angles in [section 51](../../explainer/index.html#emergence/51). For each fixed $0\le b\le1$ the [sharp large-ring prediction](../../explainer/index.html#proof/ClockNetwork.EdgeBell.best_limit) is
+
+$$
+ n[S_*(n,b)-2]\ \longrightarrow\
+ \frac{2b^2}{1+b}.
+$$
+
+At full coherence the coefficient is exactly one. The best settings still give a violation for every finite $n\ge4$, yet the score [approaches 2](../../explainer/index.html#proof/ClockNetwork.EdgeBell.local_limit). At any fixed positive visibility the same conclusion holds for all sufficiently large sizes.
+
+### Why further tuning cannot save a constant advantage
+
+Set $g=b^2/(1+b)$. With the first setting straight, choose $c=1/(1+b)$. This gives [the lower endpoint](../../explainer/index.html#proof/ClockNetwork.EdgeBell.attained) of the following bounds for the supremum gain, valid when $n\ge10$.
+
+$$
+ Kg-\frac{4b}{1+b}\le G_*\le Kg+6.
+$$
+
+In that straight slice completing a square in $1-c$ gives $G\le Kg$. Freeing the other setting can improve the pair term but also imposes the same-direction cost on many more pictures. With $K\ge8$ and $d^2\le2(1-a)$ the extra gain is bounded by
+
+$$
+ 2K|d|-\frac{K^2d^2}{6}\le6 .
+$$
+
+Lean checks this [uniform bound](../../explainer/index.html#proof/ClockNetwork.EdgeBell.uniform) before taking the supremum. Multiplying both endpoints by $np=(n-1)/B$ proves the limit. This allows different angles at every size.
+
+### Which part of the network must be controlled?
+
+Two neighboring observers exchange the root only when it touches their chosen bond. That event has probability $(n-1)(n-2)/(nB)$, asymptotic to $2/n$. The [alternating laboratories](../../explainer/index.html#emergence/43) can locate a contributing pair almost anywhere in an even ring. Their score tends to $2\sqrt2$ at full coherence, using the same kind of stationary ground state with much broader control.
+
+This comparison places a cost on **access to order coherence**. It does not bound every possible two-clock protocol, and it does not infer a physical time direction from a Bell violation.
+
+**Files** [ClockSiteEnvelope.lean](ClockSiteEnvelope.lean) · [ClockSiteScale.lean](ClockSiteScale.lean)
+
+## 57. Can the observers be part of the stationary system?
+
+At six sites they can. Equip two [neighboring clocks](../../explainer/index.html#emergence/51) with a six-state register each. One part stores which question the observer asks. The other stores a positive answer, a negative answer or a blank. Both registers belong to the same Hamiltonian as the ring.
+
+At 99.5% completion per side, [every normalized ground state](../../explainer/index.html#proof/ClockNetwork.Notebook.six_score) of the four-color example gives a Bell score of about **2.00583** from its memory probabilities. A local switch can put either question in a register with certainty. The [answer table](../../explainer/index.html#time?lab=memory) in that comparison agrees with the conditional table of the original state.
+
+Three claims need separate tests.
+
+1. Can a stationary wave encode settings and reports? [Yes, with local preparation fields](../../explainer/index.html#emergence/58).
+2. Does selecting cases with given settings give the right prediction for a specific intervention? [Yes, for the two switches constructed here](../../explainer/index.html#emergence/60).
+3. Do the recorded frequencies alone establish that either setting was freely chosen? [No](../../explainer/index.html#emergence/61). And [forcing a setting at fixed Hamiltonian](../../explainer/index.html#emergence/64) costs energy.
+
+### A reversible way to store the answer
+
+Write $A_k$ for the first lab's reflection at setting $k=0,1$. Its positive and negative eigenspaces have projectors
+
+$$
+ P_{k,\pm}=(I\pm A_k)/2.
+$$
+
+At fixed $k$, if the answer is blank, leave it alone. Otherwise keep the sign in the positive eigenspace and swap the two signs in the negative one. If $F$ flips the sign and fixes blank, this is
+
+$$
+ U_A=P_{k,+}\otimes I+P_{k,-}\otimes F .
+$$
+
+Use the same rule with $B_l$ at the other site. The settings themselves stay put. The [two gates commute](../../explainer/index.html#proof/ClockNetwork.Notebook.commute). Their product $U$ [preserves norm](../../explainer/index.html#proof/ClockNetwork.Notebook.unitary) and [undoes itself](../../explainer/index.html#proof/ClockNetwork.Notebook.recover) on the whole Hilbert space. The proof allows arbitrary initial signs and entanglement. The gates only use the local record, color and register.
+
+An observer here is a physical register with a calibrated response rule. This definition leaves out decision-making and experience.
+
+**Files** [ClockPointer.lean](ClockPointer.lean) · [ClockTwoPointers.lean](ClockTwoPointers.lean)
+
+## 58. Which Hamiltonian produces the reports?
+
+Start with a normalized setting vector $p$ and a readiness vector $r=(\alpha,\beta)$ of unit norm. Prepare the first register in
+
+$$
+ |L\rangle=|p\rangle\otimes
+  (\alpha|\mathrm{blank}\rangle+\beta|+\rangle).
+$$
+
+Define $R$ with settings $t$ and its own readiness $s$. The two readiness probabilities can differ. Blanks are distinct records with their own amplitudes. The initial positive sign means the pointer is ready to take a reading.
+
+### Two local fields
+
+Use the [wall Hamiltonian](../../explainer/index.html#emergence/22) $H$ with a one-symbol output alphabet, $n\ge3$ and $q\nmid n$. Its least energy is 1. Give each register the unit-strength field $Q_L=I-|L\rangle\langle L|$ or $Q_R$. Tensor identities on other factors are implicit. The measured model is
+
+$$
+ H_{\mathrm{obs}}=U(H+Q_L+Q_R)U^\dagger .
+$$
+
+This change of basis is a way to specify a fixed operator. Its use in the proof requires no scheduled gate sequence. Each clock term can gain a register on a site it already touches. The [field of either observer](../../explainer/index.html#proof/ClockNetwork.Notebook.separate) changes only that laboratory's term. The combined operator is [complex linear](../../explainer/index.html#proof/ClockNetwork.Notebook.complex_linear) and [Hermitian](../../explainer/index.html#proof/ClockNetwork.Notebook.hermitian), including on invalid words.
+
+### Why this gives all the solutions
+
+Undo $U$ on a general wave, writing the result as clock vectors $w_{ij}$ indexed by the two registers. The first field has quadratic form
+
+$$
+ \frac12\sum_{i,k,j}\|L_i w_{kj}-L_k w_{ij}\|^2.
+$$
+
+The second uses the same formula with the registers exchanged. The remaining excess is the sum of the original clock excesses on all the vectors. Lean [computes the expectation](../../explainer/index.html#proof/ClockNetwork.Notebook.expectation) and [checks the eigenvalue equation](../../explainer/index.html#proof/ClockNetwork.Notebook.stationary).
+
+Every term is nonnegative. If the fields both vanish, choose a single nonzero component of each pinning vector. The zero differences [force factorization](../../explainer/index.html#proof/ClockNetwork.Notebook.factor) even for questions of zero probability. Thus the [complete set of normalized minimizers](../../explainer/index.html#proof/ClockNetwork.Notebook.classification) consists of
+
+$$
+ U(|L\rangle|R\rangle|u\rangle),
+ \qquad Hu=u,\quad\|u\|=1.
+$$
+
+A ground state [exists for every calibration](../../explainer/index.html#proof/ClockNetwork.Notebook.exists_state). No preferred choice among the old ground sectors is needed.
+
+**Files** [ClockPointerReady.lean](ClockPointerReady.lean) · [ClockPointerField.lean](ClockPointerField.lean) · [ClockProductField.lean](ClockProductField.lean) · [ClockPointerEnergy.lean](ClockPointerEnergy.lean) · [ClockPointerForm.lean](ClockPointerForm.lean) · [ClockPointerOperator.lean](ClockPointerOperator.lean) · [ClockPointerAdjoint.lean](ClockPointerAdjoint.lean) · [ClockPointerHermitian.lean](ClockPointerHermitian.lean)
+
+## 59. From a joint wave to nine reports
+
+Consider a pair of questions $k,l$. Each answer $a,b$ is blank, positive or negative. Write $D^A_{k,a}$ for one of three operations. It is $\alpha I$ for blank and $\beta P_{k,\pm}$ for the two signs, using the readiness amplitudes from [section 58](../../explainer/index.html#emergence/58). Define $D^B$ likewise. The [actual clock vector](../../explainer/index.html#proof/ClockNetwork.Notebook.reading) behind the four register labels is
+
+$$
+ p_k t_l D^A_{k,a}D^B_{l,b}u.
+$$
+
+The two operations commute and [summing over replies](../../explainer/index.html#proof/ClockNetwork.Notebook.all_reports) preserves mass. The setting probabilities are therefore $|p_k|^2|t_l|^2$. All nine conditional cells are well-defined whenever that product is positive.
+
+### Why the answer survives degeneracy
+
+Let $X,Y$ be the means of $A_k,B_l$ and let $C$ be the mean of their product. With readiness probabilities $\eta_A,\eta_B$, put $f=\eta_A\eta_B$. The four cells with two signs $a,b=\pm1$ have probabilities
+
+$$
+ \frac f4 (1+aX+bY+abC).
+$$
+
+A first sign and a second blank have probability $\eta_A(1-\eta_B)(1+aX)/2$. Exchange sides for the other two cells. Two blanks occur with probability $(1-\eta_A)(1-\eta_B)$. In particular the [probability of two completed answers](../../explainer/index.html#proof/ClockNetwork.Notebook.both) is $f$.
+
+The two [single-site means](../../explainer/index.html#proof/ClockNetwork.Notebook.mean) have no off-diagonal contribution because no single exchange preserves legality. The [product mean](../../explainer/index.html#proof/ClockNetwork.Notebook.pair_mean) is the count from [section 53](../../explainer/index.html#emergence/53). These three numbers [determine all nine cells](../../explainer/index.html#proof/ClockNetwork.Notebook.same_law) and are identical in [all ground sectors and their superpositions](../../explainer/index.html#proof/ClockNetwork.Notebook.sectors). Thus a change in how the ground state is selected cannot account for a changed response.
+
+A mixture of ground waves gives the same table by averaging. The Lean statement quantifies over normalized waves.
+
+**Files** [ClockPointerRead.lean](ClockPointerRead.lean) · [ClockPointerLaw.lean](ClockPointerLaw.lean) · [ClockPointerBorn.lean](ClockPointerBorn.lean) · [ClockPointerUnique.lean](ClockPointerUnique.lean) · [ClockPointerSectors.lean](ClockPointerSectors.lean) · [ClockObserve.lean](ClockObserve.lean)
+
+## 60. What counts as changing a setting?
+
+There are two distinct ways to get the answer table for questions 0 and 1. Read the fraction of such cases in the fair ensemble. Or set the first question to 0 and the second to 1, and take all the answers in that new ensemble. In this model the predictions agree. This needs a proof because the Hamiltonian has changed.
+
+### The local operation
+
+At one lab, undo just its pointer gate. Reflect the setting vector $(1,1)/\sqrt2$ into the desired basis vector. Reapply that gate. For setting 0 use
+
+$$
+ V_0=\frac1{\sqrt2}
+ \begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+$$
+
+For setting 1 exchange the rows **and** the columns. Both operations [preserve norm](../../explainer/index.html#proof/ClockNetwork.Notebook.turn_mass) and undo themselves. The transformation for setting $k$ is $U_A V_k U_A^\dagger$. The two observers' operations [commute on every input](../../explainer/index.html#proof/ClockNetwork.Notebook.local_commute).
+
+From any normalized fair ground wave, either switch alone produces a ground wave for its changed field. [Using both switches](../../explainer/index.html#proof/ClockNetwork.Notebook.implements) yields the prescribed pair $k,l$ with certainty. The [remote marginal](../../explainer/index.html#proof/ClockNetwork.Notebook.unchanged) stays fixed when only the first switch is used, and [conversely](../../explainer/index.html#proof/ClockNetwork.Notebook.unchanged_first).
+
+### Why the two predictions agree
+
+The controlled operation preserves the original bare clock wave. Even if a fresh preparation with the changed fields picks a different ground wave, [sector independence](../../explainer/index.html#emergence/59) gives the same law. In full, let $W$ be any original ground preparation and $Z$ any ground preparation with these two settings fixed. For a supported pair,
+
+$$
+ \Pr_W(a,b\mid k,l)=\Pr_Z(a,b).
+$$
+
+[This identity](../../explainer/index.html#proof/ClockNetwork.Notebook.intervention) holds for biased settings too. For fair settings the right side equals four times the original joint probability of those four labels. There is no division by the fraction of successful replies.
+
+The operation is supplied. So far the model says which state a chosen switch would give. It leaves open when and why a switch is applied. Keeping the old fields after acting has an [energy consequence](../../explainer/index.html#emergence/64).
+
+**Files** [ClockDial.lean](ClockDial.lean) · [ClockSwitch.lean](ClockSwitch.lean) · [ClockLocalControl.lean](ClockLocalControl.lean)
+
+## 61. The Bell score and a classical reconstruction
+
+Read each blank as a zero. Average the product of the two answers at each setting pair, then combine the four means with signs $+,+,+,-$. Each mean includes trials with one or two blanks. Using the [nine-cell distribution](../../explainer/index.html#emergence/59), the [observed score](../../explainer/index.html#proof/ClockNetwork.Notebook.score) is
+
+$$
+ S_{\mathrm{obs}}=\eta_A\eta_B S.
+$$
+
+Here $S$ is the fully coherent two-site score before including memory, with no copied arrows. Use six clocks, four colors and the [fixed angles](../../explainer/index.html#emergence/54). Then $S=389/192$. For fair settings the [precise criterion](../../explainer/index.html#proof/ClockNetwork.Notebook.six_threshold) is
+
+$$
+ S_{\mathrm{obs}}>2\iff\eta_A\eta_B>384/389 .
+$$
+
+With equal completion both must exceed about 99.355%. At $\eta_A=\eta_B=199/200$, the [exact answer](../../explainer/index.html#proof/ClockNetwork.Notebook.six_score) is
+
+$$
+ S_{\mathrm{obs}}=\frac{15404789}{7680000}
+ \simeq2.005832.
+$$
+
+The [interactive table](../../explainer/index.html#time?lab=memory) shows the discarded mass a success-only calculation would miss. With the specified test, even **one** percent blanks per side loses the violation.
+
+### What the static table proves
+
+There is [no finite shared classical label](../../explainer/index.html#proof/ClockNetwork.Notebook.six_excludes) with one common distribution for all four settings whose bounded local responses reproduce these correlations. The argument is the usual four-term inequality applied to each label and averaged.
+
+Yet the **stored settings being independent of one another** does not imply their independence from a hidden source. For each setting pair draw a shared label $(a,b)$ from that pair's conditional table. Give the first lab $a$ and the second $b$. This [reconstructs all 36 probabilities](../../explainer/index.html#proof/ClockNetwork.Notebook.exact_table). The price is that the distribution used for the hidden draw can depend on both questions.
+
+One can [bound that dependence](../../explainer/index.html#proof/ClockNetwork.Notebook.dependence). Write $\mu_{kl}$ for the distribution conditional on settings and $\nu$ for any one proposed common distribution. Let $D$ be the average of the four total variation distances from $\nu$. Replacing one distribution can change a bounded correlation by at most twice that distance. Thus
+
+$$
+ |S_{\mathrm{obs}}|\le 2+8D.
+$$
+
+For this [six-clock table](../../explainer/index.html#proof/ClockNetwork.Notebook.six_cost) every such classical account needs $D\ge44789/61440000$, about 0.000729. This is a lower bound. The reconstruction need not attain it. Understanding which interventions a physical observer can perform matters even when every ordinary frequency is known.
+
+**Files** [ClockPointerStats.lean](ClockPointerStats.lean) · [ClockPointerSix.lean](ClockPointerSix.lean) · [ClockDependence.lean](ClockDependence.lean) · [ClockStatic.lean](ClockStatic.lean)
+
+## 62. How rarely may the observers miss a reading?
+
+The Bell advantage at a single bond is small in a large ring. Even if both angles are optimized, a [fixed positive fraction of missed reports](../../explainer/index.html#proof/ClockNetwork.Notebook.fixed_loss) eventually removes the violation. This assumes independent readiness, with each blank still counted as zero.
+
+Let both labs miss the fraction $\kappa/n$ for fixed $\kappa\ge0$, taking $n$ large enough for this to be a probability. With maximum order coherence the [optimized large-size limit](../../explainer/index.html#proof/ClockNetwork.Notebook.scaled_limit) is
+
+$$
+ n\left[(1-\kappa/n)^2 S_*(n,1)-2\right]
+ \longrightarrow 1-4\kappa.
+$$
+
+The factor 4 comes from two different losses, each multiplying a baseline score near 2. [Section 56](../../explainer/index.html#emergence/56) gives the coefficient 1. A positive limiting advantage at this scale guarantees actual angles with a violation. A negative coefficient rules out every choice for sufficiently large $n$.
+
+### The borderline is decided at finite size
+
+When $\kappa=1/4$ the limit alone is silent. Put $K=n-2\ge4$. With setting zero straight, maximizing over the second cosine gives a gain at most $K/2-2+2/K$. Allowing a first sine $d$ adds at most
+
+$$
+ 2K|d|-\frac{K(K+2)}3d^2
+ \ \le\ \frac{3K}{K+2}.
+$$
+
+The [additional term](../../explainer/index.html#proof/ClockNetwork.Notebook.finite_credit) includes the penalty on the many equal-direction pairs. Adding these bounds gives $G\le n/2$. The prefactor $(n-1)/(nB)$ from [section 53](../../explainer/index.html#emergence/53) now gives the [strict finite bound](../../explainer/index.html#proof/ClockNetwork.Notebook.finite_upper) $S<2+1/n$ for each choice of angles. Consequently, for every $n\ge6$,
+
+$$
+ (1-1/(4n))^2 S < 2 .
+$$
+
+So there is an [eventual violation exactly when](../../explainer/index.html#proof/ClockNetwork.Notebook.completion_iff) $\boldsymbol{\kappa<1/4}$. This threshold concerns the neighboring-clock measurements defined here. It makes no claim about the best possible readout of the whole ring.
+
+**Files** [ClockPointerLimit.lean](ClockPointerLimit.lean) · [ClockPointerBorder.lean](ClockPointerBorder.lean)
+
+## 63. The minimum energy for a chosen distribution
+
+Keep the original fair Hamiltonian, including its two unit-strength fields. Measure energy **above 1**. Among all normalized states with a prescribed setting distribution $P_{kl}$, what is the least possible excess? Allow the two choices to be correlated, the rings to be excited and the reports to be wrong.
+
+Take the square roots of the four probabilities, $v_{kl}=\sqrt{P_{kl}}$. Place them on a square, joining pairs that differ in just one bit. The [exact minimum](../../explainer/index.html#proof/ClockNetwork.Notebook.minimum) is half the sum of the four squared edge differences,
+
+$$
+ E_A=\tfrac12\sum_l(v_{0l}-v_{1l})^2,
+$$
+
+$$
+ E_B=\tfrac12\sum_k(v_{k0}-v_{k1})^2.
+$$
+
+The two contributions add, $E_{\min}=E_A+E_B$.
+
+For example, a fair common bit shared by both labs costs 1. Its marginals look unchanged. A test that looked only at individual biases would miss that entire cost.
+
+### Lower bound
+
+Undoing the pointers [preserves every setting probability](../../explainer/index.html#proof/ClockNetwork.Notebook.unaltered). In that basis let $J$ swap just the first setting, keeping the answer and everything else fixed. Call the first field's quadratic form $F$. Its pinned vector is even under $J$, so the odd component pays its whole squared norm. By the parallelogram identity,
+
+$$
+ 4F(w)=\|w-Jw\|^2+F(w+Jw).
+$$
+
+[This equality](../../explainer/index.html#proof/ClockNetwork.Notebook.parity) holds on arbitrary complex waves. For each $l$ the two setting slices have norms $v_{0l},v_{1l}$. Their distance is at least the difference in those norms in absolute value. Each edge appears twice in the squared norm. Dropping the last nonnegative term gives $F(w)\ge E_A$. Exchange the two sides and use the nonnegative clock excess for the [full lower bound](../../explainer/index.html#proof/ClockNetwork.Notebook.lower).
+
+### Attaining the bound
+
+Start with any fair ground state. Multiply each setting sector by $2v_{kl}$. The original four masses are $1/4$, so this is normalized even if some sectors disappear. [The rescaling commutes with the pointer gates](../../explainer/index.html#proof/ClockNetwork.Notebook.commute_scale). In the bare basis the slices are parallel, the even sum is pinned and the clock terms stay at zero excess.
+
+Lean [proves attainment and the entire answer law](../../explainer/index.html#proof/ClockNetwork.Notebook.optimal). Each supported setting pair keeps its original conditional probabilities. This is a variational construction. Realizing an arbitrary correlated table may require joint preparation. The independent cases include physically local switches.
+
+**Files** [ClockPointerParity.lean](ClockPointerParity.lean) · [ClockPointerBudget.lean](ClockPointerBudget.lean) · [ClockPointerReshape.lean](ClockPointerReshape.lean) · [ClockPointerOptimum.lean](ClockPointerOptimum.lean)
+
+## 64. A free choice has a cost in this model
+
+If only the two marginal probabilities $x,y$ of setting 1 are prescribed, [independence minimizes the cost](../../explainer/index.html#proof/ClockNetwork.Notebook.biases). The minimum is
+
+$$
+ E_{\min}=b(x)+b(y),
+$$
+
+where the cost for one setting bit is
+
+$$
+ b(x)=\tfrac12-\sqrt{x(1-x)}.
+$$
+
+For the first field take the [two rows of square roots](../../explainer/index.html#emergence/63). Their norms are $\sqrt{1-x}$ and $\sqrt x$. Applying the reverse triangle inequality again gives a cost of at least $b(x)$. Do the same for the two columns. Independent probabilities, with nonnegative square-root amplitudes, [saturate both bounds](../../explainer/index.html#proof/ClockNetwork.Notebook.paired).
+
+| Choice law | Excess | Total |
+|---|---:|---:|
+| Independent, fair | 0 | 1 |
+| One fixed, one fair | ½ | 1½ |
+| Both fixed | 1 | 2 |
+| Shared fair bit | 1 | 2 |
+
+The [actual two local switches](../../explainer/index.html#proof/ClockNetwork.Notebook.switches) attain the second and third lines. The result is independent of the completion rates and ring size. It measures final expected excitation in units of the pinning strength. It does not estimate work dissipated by a controller.
+
+### Why the choice of comparison matters
+
+**Condition on a question.** The conditional answer can be calculated inside the original state. This changes no energy.
+
+**Switch and keep the Hamiltonian.** The same predicted answers now occur with that setting fixed, but the new state has positive excess. No operation preserving the initial minimum energy can force even one setting in this model.
+
+**Switch and change the local field.** The new state is again stationary at the bottom of the corresponding new Hamiltonian. This describes an external intervention or a comparison of two preparation laws. It leaves the physical origin of the intervention unresolved.
+
+### Matrix check
+
+The [independent calculation](../../explainer/index.html#check/time/check_clock_memory) builds the two local unitaries, traces out all other clocks and checks the memory probabilities on every bond of seven rings, from three to eight sites. The readiness amplitudes have a relative complex phase. At six sites and four colors the measured score is 2.005831901.
+
+For three clocks and two colors it also constructs the original 1,000-state wall operator including invalid records and extra walls. It applies the Hamiltonian with both registers on all 36,000 amplitudes. The tests compare the two switch orders, full complex inner products, exact ground waves and variational costs for biased, correlated and phase-shifted states.
+
+**Files** [ClockPointerBias.lean](ClockPointerBias.lean) · [ClockSwitchCost.lean](ClockSwitchCost.lean) · [check_clock_memory.py](check_clock_memory.py)
+
+## 65. Can one stationary ring tell time for another?
+
+Take two identical quantum clocks. Do not start them, couple them or run a list of gates. Pick one stationary state of the pair. Read a number on the first. Can it predict the **entire quantum state** of the second by the ordinary equation of motion of the second clock?
+
+[Try the three readouts](../../explainer/index.html#time?lab=twins). At six sites, even complete snapshots of both rings are identical in distribution for these three preparations.
+
+| Preparation | Read the wall | Read the phase |
+|---|---|---|
+| Forward winding | Forward | Forward |
+| Reverse winding | Reverse | Forward |
+| Equal mixture | Fails | Forward |
+
+A pass means that **one** solution of the original second-ring equation visits all six conditional density matrices. A failure means that even allowing arbitrary elapsed times for each label cannot fit the matrices. Forward and reverse refer to site labels increasing or decreasing relative to one chosen convention. A physical arrow would be a stronger conclusion.
+
+### What changes from the earlier models?
+
+Use the [frustrated wall ring](../../explainer/index.html#emergence/22) with one output symbol. The only local data are blank or occupied rows, receipts and bond colors. There are no controlled spin rotations or extra pointer registers. Fix $n\ge 3$ and $q\ge 1$ with $q\nmid n$. Keep the unshifted Hamiltonian $H$. A ground state costs 1.
+
+When a legal basis word has its sole wall at $t$, the active sites grow from $t$ in two arms. A blank word is also allowed. [Translate the records](../../explainer/index.html#proof/ClockNetwork.Resonance.translated) by $t$ to place the wall at zero. The [change of coordinates](../../explainer/index.html#proof/ClockNetwork.Resonance.fixed_graph) is reversible and carries every legal write or erasure to the same move in this frame. Call the remaining row pattern a **shape**.
+
+There are [exactly](../../explainer/index.html#proof/ClockNetwork.Resonance.size)
+
+$$
+ B=1+\binom{n}{2}
+$$
+
+shapes. Besides the blank, the root can have arm lengths $a,b\ge0$ with $a+b\le n-2$. The bond color just before the wall can be any of $q$ values. Thus the legal subspace has dimension $nqB$, or 384 at $n=6,q=4$. Illegal words remain in the Hamiltonian.
+
+### What the construction supplies
+
+One ring can provide periodic samples of another ring's evolution. We supply a special shared excitation, a reference measurement, a convention for orientation and units with $\hbar=1$. The [sharp energy test](../../explainer/index.html#emergence/70) and the [counterexample with the same clock table](../../explainer/index.html#emergence/71) separate two explanations for these samples. Nothing here prepares the excitation automatically or makes a succession of readings happen.
+
+**Files** [ClockTranslation.lean](ClockTranslation.lean) · [ClockShape.lean](ClockShape.lean)
+
+## 66. What sets the frequency?
+
+Imagine following a wave that winds once around a ring. A slide of the wall advances its phase by $2\pi/n$. The wall can slide **only at the blank shape**. Write $T$ for the ordinary graph Laplacian of the legal shapes, and $o$ for the blank. The slide from each side adds
+
+$$
+ r=4\sin^2(\pi/n)
+$$
+
+to the blank diagonal. In the moving frame the frequency calculation becomes a real eigenvalue problem,
+
+$$
+ (T+r|o\rangle\langle o|)v=\delta v.
+$$
+
+Choose a [positive unit eigenvector](../../explainer/index.html#proof/ClockNetwork.Resonance.profile_eq). To construct it, subtract this matrix from a large multiple of the identity. The result is entrywise nonnegative with a connected graph. Its top vector gives the lowest eigenvalue of the original matrix. This argument concerns the shapes in the selected winding sector. The full ring can have a smaller gap.
+
+### Bounding every entry
+
+Sum the equations over all shapes. All write terms cancel in pairs, leaving [the exact identity](../../explainer/index.html#proof/ClockNetwork.Resonance.sum_rule)
+
+$$
+ \delta\sum_a v_a=r v_o .
+$$
+
+This makes $\delta>0$. Away from the blank a minimum would give $(Tv)_a\le0$, so the minimum is [at the blank](../../explainer/index.html#proof/ClockNetwork.Resonance.at_least). To bound a difference along an edge, sum over the shapes above the smaller endpoint's level. Every term crossing the cut is nonnegative. The contribution of that edge is at most the whole outward sum, bounded by $r v_o$. Every shape is accessible by at most $n$ writes, hence
+
+$$
+ v_o\le v_a\le(1+nr)v_o .
+$$
+
+Insert this [uniform bound](../../explainer/index.html#proof/ClockNetwork.Resonance.profile_bound) into the exact identity. The frequency is squeezed between
+
+$$
+ \frac{r}{B(1+nr)}\le\delta\le\frac rB.
+$$
+
+Because $B/n^2\to 1/2$ and $n^2r\to4\pi^2$, the [limiting frequency](../../explainer/index.html#proof/ClockNetwork.Resonance.spacing_limit) satisfies $n^4\delta\to8\pi^2$.
+
+### How much information survives hiding the shape?
+
+The stationary reference has uniform shape amplitude $1/\sqrt B$. Call its overlap with $v$
+
+$$
+ V=\frac{\sum_a v_a}{\sqrt B}.
+$$
+
+This is `amplitude` in Lean. `visibility` means $V^2$. The variance about the mean is $1-V^2$. Replacing the mean by the blank value increases the squared error, giving [a finite bound](../../explainer/index.html#proof/ClockNetwork.Resonance.contrast_error)
+
+$$
+ 0\le1-V^2\le(nr)^2.
+$$
+
+Consequently [the visibility tends to one](../../explainer/index.html#proof/ClockNetwork.Resonance.visibility_limit). At six sites $V^2\simeq0.968781$. This measures contrast. We will see why even high contrast does very little to localize a single reading.
+
+**Files** [ClockDispersion.lean](ClockDispersion.lean) · [ClockProfileRange.lean](ClockProfileRange.lean) · [ClockProfileVisibility.lean](ClockProfileVisibility.lean)
+
+## 67. Putting the wave back on physical words
+
+Use $t\in\mathbb Z/n$ for the wall site, $c\in\mathbb Z/q$ for its preceding bond color and $a$ for the shape. Let $s=+1$ or $-1$. Assign amplitudes on legal words by
+
+$$
+ \chi_s(t)=e^{s\,2\pi i t/n},
+$$
+
+$$
+ g(t,c,a)=\frac1{\sqrt{nqB}},
+$$
+
+$$
+ h_s(t,c,a)=\frac{\chi_s(t)v_a}{\sqrt{nq}} .
+$$
+
+Extend all three vectors by zero on **every** other word. In Lean `rest` is $g$. `travel false` and `travel true` are $h_+$ and $h_-$.
+
+### Check the actual matrix
+
+Each coordinate triple [selects a distinct physical word](../../explainer/index.html#proof/ClockNetwork.Resonance.injective). On these words there are [just two types of links](../../explainer/index.html#proof/ClockNetwork.Resonance.moves). A write connects shapes without changing $t,c$. A slide joins blanks, changing $t,c$ together by one unit, with separate moduli. There are no couplings across the boundary of this legal set. The full matrix sends the zero extension to [zero outside](../../explainer/index.html#proof/ClockNetwork.Resonance.vanishing).
+
+On the inside the penalty contributes exactly 1. The two slides give a [cyclic second difference](../../explainer/index.html#proof/ClockNetwork.Resonance.oscillation). It is zero on $g$ and contributes $r$ times the amplitude of $h_s$ at a blank. Thus [separation of variables](../../explainer/index.html#proof/ClockNetwork.Resonance.eigen) gives
+
+$$
+ Hg=g,\qquad Hh_s=(1+\delta)h_s .
+$$
+
+Lean proves both [the reference equation](../../explainer/index.html#proof/ClockNetwork.Resonance.stationary) and [the traveling equation](../../explainer/index.html#proof/ClockNetwork.Resonance.traveling), including unit norm. Summing the phases around the ring gives [orthogonality to the reference](../../explainer/index.html#proof/ClockNetwork.Resonance.orthogonal). The two senses of travel are also [orthogonal to each other](../../explainer/index.html#proof/ClockNetwork.Resonance.opposite) since $n>2$. All these statements hold even when the wall colors split the ground space into several components.
+
+The color phase in the [hidden-mode trial](../../explainer/index.html#emergence/32) and this wave play different roles. Here the phase depends on the **observable wall site**, and the small nonuniform shape correction is required for the exact eigenvalue equation.
+
+**Files** [ClockModeBasis.lean](ClockModeBasis.lean) · [ClockModeAction.lean](ClockModeAction.lean) · [ClockModesExact.lean](ClockModesExact.lean) · [ClockTravelPhase.lean](ClockTravelPhase.lean) · [ClockTravel.lean](ClockTravel.lean)
+
+## 68. One excitation shared between two clocks
+
+Give each ring the same Hamiltonian $H$. The total Hamiltonian has no coupling term,
+
+$$
+ H_{AB}=H\otimes I+I\otimes H.
+$$
+
+Prepare
+
+$$
+ |\Psi_s\rangle=
+ \frac{|g,h_s\rangle+|h_s,g\rangle}{\sqrt 2}.
+$$
+
+Each term has energy $2+\delta$. Their sum is an [exact stationary vector](../../explainer/index.html#proof/ClockNetwork.Resonance.twin_stationary) and [has norm one](../../explainer/index.html#proof/ClockNetwork.Resonance.twin_unit). Each ring alone has a fixed equal mixture of the two energy levels. The shared phase between the two ways of placing the excitation is part of the preparation.
+
+### Read only the wall on A
+
+Let $P_t$ select a single wall at site $t$. Each mode has probability $1/n$ there. When we sum over **all** hidden shapes and colors the [interference term](../../explainer/index.html#proof/ClockNetwork.Resonance.overlap_at) is
+
+$$
+ \langle g|P_t|h_s\rangle=
+ \frac{V\chi_s(t)}{n}.
+$$
+
+The same readings occur with probability $1/n$ in the shared state. Keep only this answer and trace out A. In the basis $(g,h_s)$ the [conditional state](../../explainer/index.html#proof/ClockNetwork.Resonance.coherence) on B is
+
+$$
+ \rho_{s,t}=\frac12
+ \begin{pmatrix}
+ 1&u\\ \overline u&1
+ \end{pmatrix},
+ \qquad u=V\chi_s(t).
+$$
+
+The proof computes each matrix entry in the original product basis, including the zero action off this two-dimensional span.
+
+### Now read the wall on B
+
+The second partial trace adds another factor of $V$. Its [conditional distribution](../../explainer/index.html#proof/ClockNetwork.Resonance.conditional) is
+
+$$
+ P(j\mid t)=
+ \frac{1+V^2\cos(2\pi(t-j)/n)}{n}.
+$$
+
+Both marginal readings are uniform. At six sites a specified pair agrees with probability $(1+V^2)/6\simeq0.32813$ given the first reading, compared with $1/6$ for independent walls. The cosine removes the sign $s$. The conditional matrix retains that sign.
+
+This calculation uses one joint measurement per trial. Reading A, waiting and then measuring B would introduce an external duration and a rule for the back action of a measurement.
+
+**Files** [ClockModeRead.lean](ClockModeRead.lean) · [ClockTwinEnergy.lean](ClockTwinEnergy.lean) · [ClockTwinRead.lean](ClockTwinRead.lean) · [ClockTwinLaw.lean](ClockTwinLaw.lean)
+
+## 69. A conditional state that obeys its own equation of motion
+
+Move off the discrete clock face for a moment. Replace $u$ in [the conditional matrix](../../explainer/index.html#emergence/68) by $V e^{i\delta\tau}$ at real $\tau$. Let $D_s(\tau)$ denote that operator on the full second-ring space.
+
+The diagonal populations are constant. The coefficient of $|g\rangle\langle h_s|$ has derivative $i\delta u/2$ and its adjoint has the conjugate derivative. Multiplying the matrix on the left and right by the **original** $H$ gives the same two terms with the [appropriate opposite signs](../../explainer/index.html#proof/ClockNetwork.Resonance.generator). This proves, entry by entry,
+
+$$
+ \frac{dD_s}{d\tau}=-i[H,D_s].
+$$
+
+The [complete theorem](../../explainer/index.html#proof/ClockNetwork.Resonance.autonomous) also proves that every actual conditional state lies on that solution. One spacing between readings is
+
+$$
+ \Delta=\frac{2\pi}{n\delta},
+ \qquad \tau_t=s\,t\Delta .
+$$
+
+The integer representative of a label does not matter because [the orbit is periodic](../../explainer/index.html#proof/ClockNetwork.Resonance.periodic) with period $n\Delta$. Using [the asymptotic frequency](../../explainer/index.html#emergence/66) gives
+
+$$
+ \frac{\Delta}{n^3}\longrightarrow\frac1{4\pi}.
+$$
+
+At six sites $\Delta\simeq42.9877$ in inverse energy units. This conversion between an integer and a real duration comes from a level spacing. A finer set of angular labels on larger rings has a **longer** physical interval per label in the fixed units of this model.
+
+### Which time has been explained?
+
+The state of the whole pair is stationary. The label on A selects a point on an orbit generated by B's independently specified Hamiltonian. This tests the dynamics of every observable on B, including the phase between the two energy levels. It is stronger than fitting a cosine to a list of positions.
+
+It remains an existence result for an interpolation. The labels cannot detect extra complete turns between samples. The derivative is a consistency check against the Hamiltonian law, which was supplied. There is no theorem about an observer experiencing successive readings, the preparation of the shared state, or the origin of the Hamiltonian law itself.
+
+**Files** [ClockTwinGenerator.lean](ClockTwinGenerator.lean) · [ClockTwinEvolution.lean](ClockTwinEvolution.lean) · [ClockTwinTime.lean](ClockTwinTime.lean)
+
+## 70. Can a separable source pass the same test?
+
+Fix a winding $s$ for the test. Read A's wall at $t$ and on B compare its two overlaps with
+
+$$
+ \frac{g\ \pm\ \overline{\chi_s(t)}h_s}{\sqrt 2}.
+$$
+
+Assign scores $+1,-1$ and score the orthogonal remainder zero. Use a fixed default label on A when it has no unique wall. [Every trial counts](../../explainer/index.html#proof/ClockNetwork.Resonance.keeps). Call the resulting mean $W$. The test is a trusted, phase-sensitive measurement using the known modes on B.
+
+Independently measure the mean squared deviation of total energy from a real reference $E$. For an ensemble of unnormalized waves $w_i$ whose squared norms sum to one, this is
+
+$$
+ \sigma_E^2=\sum_i\|(H_{AB}-E)w_i\|^2.
+$$
+
+Choose the mean energy for the variance. The bound below holds for **every** choice of $E$. Any finite mixture of product waves obeys
+
+$$
+ \boxed{\delta^2 W^2\le4\sigma_E^2}.
+$$
+
+There is no legality or mode-support promise on this separable alternative. It can include any number of walls or incorrect records.
+
+### Why the width matters
+
+Consider one product $f\otimes v$ and a physical basis word $x$ of A. Write $a,b$ for the projections of $v$ onto $g,h_s$. Write $c,d$ for the projections of the corresponding row of $(H_{AB}-E)(f\otimes v)$. That row is
+
+$$
+ R_x=((H-E)f)_x v+f_xHv .
+$$
+
+Take the determinant. The first term cancels, even if A has a very uncertain energy. Self-adjointness and the level spacing give [exactly](../../explainer/index.html#proof/ClockNetwork.Resonance.spacing_identity)
+
+$$
+ ad-bc=\delta f_x ab .
+$$
+
+The squared modulus of this determinant is at most $\|v\|^2\|R_x\|^2$ by [two-mode projection](../../explainer/index.html#proof/ClockNetwork.Resonance.determinant). The row contribution $W_x$ has magnitude at most $2|f_x|^2 |a||b|$. Thus
+
+$$
+ (\delta W_x)^2\le4\|f_xv\|^2\|R_x\|^2 .
+$$
+
+Apply the scalar inequality $t\delta W_x\le\|R_x\|^2+t^2\|f_xv\|^2$. Sum over words and ensemble members. Choosing $t=\delta W/2$ gives the [separable bound](../../explainer/index.html#proof/ClockNetwork.Resonance.separable_width). The use of energy and trusted spectral modes makes this a different test from the [Bell experiment](../../explainer/index.html#emergence/51).
+
+**Files** [ClockTwinProjection.lean](ClockTwinProjection.lean) · [ClockTwinWidth.lean](ClockTwinWidth.lean) · [ClockTwinResidual.lean](ClockTwinResidual.lean) · [ClockTwinWitness.lean](ClockTwinWitness.lean)
+
+## 71. A static copy reproduces all the conditional states
+
+For the shared excitation the [exact score](../../explainer/index.html#proof/ClockNetwork.Resonance.coherent_test) is $W=V>0$. Its total energy equals $2+\delta$ with zero width. It violates the separable bound at every size.
+
+Here is an imitation that explains why both parts of the test matter. Let $w(x,y)$ be the amplitude of the original pair. Prepare the classical mixture of unnormalized vectors
+
+$$
+ |x\rangle_A\otimes\sum_y w(x,y)|y\rangle_B .
+$$
+
+Choose each term with its squared norm and normalize it, or equivalently retain the unnormalized terms as written. This copies the entire basis record of A to a private label and discards that label.
+
+Every quantity with the same A index on its bra and ket is [preserved](../../explainer/index.html#proof/ClockNetwork.Resonance.record_matrix). That includes **the entire conditional density matrix on B at every wall reading**. No improvement in the reconstruction of B or its agreement with the von Neumann equation can separate these sources using only those data.
+
+### The difference appears in energy
+
+The [imitation theorem](../../explainer/index.html#proof/ClockNetwork.Resonance.imitation) simultaneously proves separability, unit mass, preservation of the orbit and score, and an energy cost. Here are the six-site values.
+
+| Source | Score $W$ | RMS error |
+|---|---:|---:|
+| Shared wave | 0.98427 | 0 |
+| Record copy | 0.98427 | 3.29915 |
+| Any matching product mixture | 0.98427 | ≥ 0.01199 |
+
+The first two errors use $E=2+\delta$. The copy's value comes from the [finite matrix calculation](../../explainer/index.html#check/time/check_clock_resonance). The [lower bound](../../explainer/index.html#proof/ClockNetwork.Resonance.matching_cost) holds for any reference energy. It does not assert that 0.01199 is achievable.
+
+Since $V\to1$, the required resolution for this sufficient test tightens as $\delta V/2\sim4\pi^2/n^4$. The [squared version](../../explainer/index.html#proof/ClockNetwork.Resonance.global_limit) is proved in Lean. An imprecise measurement that cannot separate these energy widths gives no such certificate.
+
+This witness excludes separable quantum preparations under its assumptions. A table of readings and an unconstrained classical simulation of the apparatus are different questions.
+
+**Files** [ClockTwinTrace.lean](ClockTwinTrace.lean) · [ClockTwinSignal.lean](ClockTwinSignal.lean) · [ClockTwinCopy.lean](ClockTwinCopy.lean)
+
+## 72. Which way does the wave travel?
+
+Complex conjugation exchanges the two winding states and preserves every basis probability. [Even if both observers reveal their entire records](../../explainer/index.html#proof/ClockNetwork.Resonance.same_picture), no diagonal measurement can identify the sign.
+
+For an allowed link $x\leftrightarrow y$ the Hamiltonian coupling is $-1$. Define the oriented probability current for a wave $u$ by
+
+$$
+ J_{xy}=2\,\operatorname{Im}(\overline{u_x}u_y).
+$$
+
+The difference between the probabilities of the two quadratures $(u_x\mp i u_y)/\sqrt2$ [measures this current](../../explainer/index.html#proof/ClockNetwork.Resonance.quadrature). Reverse the edge and it changes sign. Complex conjugation [also changes its sign](../../explainer/index.html#proof/ClockNetwork.Resonance.reversed). Reading a probability current requires interference.
+
+### Circulation without accumulation
+
+For an eigenstate, use the imaginary part of the eigenvalue equation at each word. [The currents out of each word sum to zero](../../explainer/index.html#proof/ClockNetwork.Resonance.balanced). Pairing opposite links shows zero net drift for any real score assigned to words. This includes the total number of occupied records. In a ground state the stronger [zero current on every link](../../explainer/index.html#proof/ClockNetwork.Resonance.ground_still) follows because linked amplitudes coincide.
+
+In the reduced state of one ring the current on each link is [half the traveling wave's current](../../explainer/index.html#proof/ClockNetwork.Resonance.marginal_entry). At the blank the forward link passes from $(t,c)$ to $(t+1,c+1)$. There are $nq$ such links. Summing each once in this orientation gives
+
+$$
+ J_s=s\,v_o^2\sin(2\pi/n).
+$$
+
+The result is [strictly positive in one preparation and negative in the other](../../explainer/index.html#proof/ClockNetwork.Resonance.direction). It refers to probability flux across oriented links. A coherent superposition of records need not have an underlying trajectory of writes. The ring is periodic and there is no increasing count of completed turns in this state.
+
+**Files** [ClockContinuity.lean](ClockContinuity.lean) · [ClockReversal.lean](ClockReversal.lean) · [ClockCirculation.lean](ClockCirculation.lean)
+
+## 73. Two calibrations agree only in the limit
+
+One scale comes from the spacing between two energy levels. Another comes from the probability current of one ring. Should the integrated forward flux in a single phase step equal one?
+
+**At every finite size it is strictly smaller.** The reason is visible in the blank amplitude and the discrete phase difference. Write $x=\pi/n$. The sum rule from [the frequency calculation](../../explainer/index.html#emergence/66) gives
+
+$$
+ J_+\Delta=
+ \frac{x}{\tan x}\,v_o\sum_a v_a .
+$$
+
+Because $0<x<\pi/2$, the first factor lies strictly between zero and one. The second factor is positive and at most $\sum_a v_a^2=1$ since $v_o$ is the minimum. This proves the [strict finite inequality](../../explainer/index.html#proof/ClockNetwork.Resonance.slower).
+
+### Large rings
+
+Normalizing the profile between its [pointwise bounds](../../explainer/index.html#proof/ClockNetwork.Resonance.dock_bounds) gives
+
+$$
+ \frac1{(1+nr)^2}\le Bv_o^2\le1.
+$$
+
+It follows that $n^2v_o^2\to2$ and $n^3J_+\to4\pi$. Combine this with $\Delta/n^3\to1/(4\pi)$ for the [calibration result](../../explainer/index.html#proof/ClockNetwork.Resonance.calibration)
+
+$$
+ J_+\Delta\longrightarrow1 .
+$$
+
+The approach is slow. At six sites the product is about 0.3424. Even at 48 sites the [numerical check](../../explainer/index.html#check/time/check_clock_resonance) gives about 0.9490.
+
+### Angular resolution
+
+The improved calibration does not make the walls coincide. At a finite size [the visibility is strictly below one](../../explainer/index.html#proof/ClockNetwork.Resonance.partial_contrast). Equality would require a constant shape profile, incompatible with the extra blank potential. Conditional on a wall at $t$, every label on the second ring has [positive probability below](../../explainer/index.html#proof/ClockNetwork.Resonance.broad) $2/n$. Cover any fixed number of labels around the predicted answer. The probability of landing there goes to zero. The angular fringe stays broad.
+
+**Files** [ClockFluxLimit.lean](ClockFluxLimit.lean) · [ClockFiniteRate.lean](ClockFiniteRate.lean)
+
+## 74. A test that no change of time coordinates can evade
+
+The wall readings [fit an orbit](../../explainer/index.html#emergence/69) for either known winding. Perhaps another interpolation could fit any hidden mixture of the two. Permit an experimenter to choose **any real elapsed time** for every reading, even out of order. Require only one solution of the same physical equation on B. Set the time at label 0 to zero by translation.
+
+This is the predicate `Follows` in Lean. There is no assumption that the unknown solution stays in a chosen two-dimensional space.
+
+### An invariant of every solution
+
+Take any two normalized eigenvectors $a,b$ of B with energies $r,s$. For any solution $D(\tau)$ of the von Neumann equation let
+
+$$
+ c(\tau)=\langle a|D(\tau)|b\rangle .
+$$
+
+Differentiate the finite double sum over physical basis words. The two matrix multiplications give $r c$ and $s c$, respectively. Consequently $c'=i(s-r)c$. Multiply by $e^{-i(s-r)\tau}$. The derivative vanishes everywhere, and [the exact relation](../../explainer/index.html#proof/ClockNetwork.Resonance.same_rate) is
+
+$$
+ c(\tau)=e^{i(s-r)\tau}c(0).
+$$
+
+Apply this to the two different transitions $g\to h_+$ and $g\to h_-$. They have the same positive gap $\delta$. **Both transition elements must acquire the same phase.** Diagonal energy populations must stay fixed.
+
+### Why there are two tests
+
+The two traveling vectors are orthogonal. Translating both by one site multiplies their overlap by a nontrivial phase, while a change of summation variable leaves it unchanged. The two first-step phases are [different](../../explainer/index.html#proof/ClockNetwork.Resonance.phase_diff) for every $n\ge3$. Thus the transition into one traveling mode [receives nothing](../../explainer/index.html#proof/ClockNetwork.Resonance.separate) from a conditional state supported on the other one and the reference. This makes both elements independently measurable.
+
+**Files** [ClockModeElement.lean](ClockModeElement.lean) · [ClockModeOrbit.lean](ClockModeOrbit.lean) · [ClockWindings.lean](ClockWindings.lean)
+
+## 75. A stationary mixture with a clock table and no orbit
+
+Prepare the forward shared excitation with probability $p$ and its complex conjugate with probability $1-p$. Discard the preparation label. Every pair still has exactly the same total energy. Every complete basis picture [has the same probability](../../explainer/index.html#proof/ClockNetwork.Resonance.mixed_picture) for all $p$. The wall labels therefore show the same strong cosine. This experiment differs from [copying a ring](../../explainer/index.html#emergence/71), which broadens the energy.
+
+At a wall reading $t$, let $c_+,c_-$ be the two transition elements of the conditional state. Writing $\theta_t=2\pi t/n$, the [reduced matrices](../../explainer/index.html#proof/ClockNetwork.Resonance.mixed_density) give
+
+$$
+ c_+(t)=\tfrac12 p V e^{i\theta_t},
+$$
+
+$$
+ c_-(t)=\tfrac12(1-p)V e^{-i\theta_t}.
+$$
+
+At label 0 both are real. At label 1 the ratios to their initial values are different whenever both inputs are present. This contradicts [the common phase requirement](../../explainer/index.html#emergence/74).
+
+**Exact result for the wall readout.** All conditional states lie on a single orbit [if and only if](../../explainer/index.html#proof/ClockNetwork.Resonance.oriented_iff) $p=0$ or $p=1$. This statement fixes the readout and the physical Hamiltonian. A different readout [changes the answer](../../explainer/index.html#emergence/77).
+
+### How large is the obstruction?
+
+Allow error even at the starting point. At each reading define $e_t$ as the larger of the absolute errors of the two complex transition elements, comparing the actual conditional state with a proposed orbit. Whatever time the orbit assigns to $t$, Lean proves
+
+$$
+ e_0+e_t\ \ge\ p(1-p)V|\sin\theta_t|.
+$$
+
+The [proof](../../explainer/index.html#proof/ClockNetwork.Resonance.orbit_error) tracks the magnitude of $(1-p)c_+-pc_-$. It stays fixed along every orbit but goes from zero to the right-hand side in the data. The triangle inequality converts this discrepancy into a bound on the two errors. At six sites, with equal mixing and $t=1$, those errors must sum to at least 0.213. The density matrices matter even though the two experiments agree on all wall statistics.
+
+**Files** [ClockOrientation.lean](ClockOrientation.lean) · [ClockOrbitError.lean](ClockOrbitError.lean)
+
+## 76. The best common phase measurement
+
+Can the same measurement work for both directions without knowing the preparation? Fix the phase convention $\chi(t)=e^{2\pi i t/n}$ for the output labels. Allow an arbitrary measurement on **one entire ring**, with positive effects $E_t$ summing to the identity. In quantum terminology this is a POVM. Define the two first Fourier coefficients
+
+$$
+ C_s=\sum_t\overline{\chi(t)}
+ \langle g|E_t|h_s\rangle .
+$$
+
+These quantify phase response to a fixed convention on the labels. The criterion here is the **smaller squared response**. It does not optimize every possible measure of clock accuracy.
+
+### A budget shared by both signs
+
+For any vector $u$, sum the nonnegative quadratic forms of $E_t$ on $u-\chi(t)g$. The squared pieces give $\|u\|^2+1$ by completeness. Choose
+
+$$
+ u=\overline{C_+}h_++\overline{C_-}h_-.
+$$
+
+Because the modes are orthogonal, the cross terms subtract twice the squared norm of $u$. What remains is the [universal bound](../../explainer/index.html#proof/ClockNetwork.Resonance.Meter.budget)
+
+$$
+ |C_+|^2+|C_-|^2\le1 .
+$$
+
+### A measurement reaching equality
+
+Use the symmetric mode $m=(h_++h_-)/\sqrt2$ and the operator $A=|g\rangle\langle m|$. Set
+
+$$
+ E_t=\frac{I+\chi(t)A+
+ \overline{\chi(t)}A^\dagger}{n}.
+$$
+
+To check positivity, resolve a vector along $g,m$ with coefficients $a,b$ and an orthogonal remainder. Multiplying its outcome weight by $n$ gives $|a+\chi(t)b|^2$ plus the squared remainder. Summing the effects cancels the phase terms. The [construction](../../explainer/index.html#proof/ClockNetwork.Resonance.pair_positive) therefore works on every physical input, including invalid words.
+
+The two responses [both equal](../../explainer/index.html#proof/ClockNetwork.Resonance.reaches_half) $1/\sqrt2$. Their smaller square is exactly $1/2$, the [best possible value](../../explainer/index.html#proof/ClockNetwork.Resonance.optimum) over all such measurements. This uses coherent control of two known extended modes. A strictly local alternative appears [below](../../explainer/index.html#emergence/79).
+
+**Files** [ClockMeter.lean](ClockMeter.lean) · [ClockMeterBound.lean](ClockMeterBound.lean) · [ClockMeterForm.lean](ClockMeterForm.lean) · [ClockBalancedMeter.lean](ClockBalancedMeter.lean)
+
+## 77. The same state becomes a clock with a new readout
+
+Keep the mixture from [the failed wall experiment](../../explainer/index.html#emergence/75), including its total energy and its unknown winding. Change only the readout. In either preparation the [balanced effects](../../explainer/index.html#proof/ClockNetwork.Resonance.paired_read) have entries
+
+$$
+ \langle g|E_t|g\rangle=
+ \langle h_s|E_t|h_s\rangle=1/n ,
+$$
+
+$$
+ \langle g|E_t|h_s\rangle=
+ \frac{\chi(t)}{n\sqrt2} .
+$$
+
+The second ring's conditional density for either sign has [the same two-level form](../../explainer/index.html#emergence/68) in its own pair of modes, this time with $u=\chi(t)/\sqrt2$. The two coherences now rotate **together**. Mix the corresponding continuous solutions with weights $p,1-p$. Linearity gives one solution of the unchanged equation on B. It visits every [conditional state](../../explainer/index.html#proof/ClockNetwork.Resonance.decoded_states) at the original positive spacing $\tau_t=t\Delta$.
+
+### Two calibrated readers
+
+Use the same balanced effects to read B. Both clocks have uniform marginal probabilities. Their [conditional law](../../explainer/index.html#proof/ClockNetwork.Resonance.common_clock) is
+
+$$
+ P(j\mid t)=
+ \frac{1+\tfrac12\cos(\theta_t-\theta_j)}{n}.
+$$
+
+It is independent of the proportions of the mixture and of the shape overlap $V$. Every label gives a [different conditional state](../../explainer/index.html#proof/ClockNetwork.Resonance.all_readings), since its distribution has a unique maximum at that label. In particular, even an equal mixture with zero mean circulation passes the full orbit test.
+
+### Is this just relabeling the wall?
+
+No. A wall reading is diagonal in the physical record basis. The balanced measurement compares the reference amplitude to a coherent superposition of two traveling waves. It changes the information accessed. The shared state, the Hamiltonian and the division into two rings stay fixed.
+
+The choice of apparatus is now a substantive input to the emergence question. It can expose a reliable phase relation without assigning the system a unique intrinsic clock observable.
+
+**Files** [ClockMeterTrace.lean](ClockMeterTrace.lean) · [ClockCommonLaw.lean](ClockCommonLaw.lean) · [ClockCommonOrbit.lean](ClockCommonOrbit.lean)
+
+## 78. Why a real detector runs out of readings
+
+The equal mixture is unchanged by complex conjugation in the physical record basis. Consider **any** detector on A whose individual effects are also unchanged. This includes every measurement that merely reads classical words and every classical grouping or randomization of such readings.
+
+If the resulting states of B lie on one Hamiltonian orbit, there can be [at most two distinct conditional states](../../explainer/index.html#proof/ClockNetwork.Resonance.at_most_two). This restriction holds even if every outcome is multiplied by its own real normalization factor. Use nonzero-probability readings when interpreting the normalized states.
+
+### Two phases remain
+
+Conjugation fixes $g$ and exchanges $h_+$ with $h_-$. The shared excitation and the incoherent mixture imply that the conditional matrix has equal populations for the two excited modes, no direct transition between them, and coherence entries $z,\overline z$ from the reference. The [matrix reconstruction](../../explainer/index.html#proof/ClockNetwork.Resonance.mirror_image) holds for the full input space.
+
+On every candidate orbit the three populations are constant. Both coherence entries must rotate by the same unit complex number $r$. At another reading they must still be conjugates, so
+
+$$
+ r\overline z=\overline r\,\overline z .
+$$
+
+If $z=0$ they never change. Otherwise [the only possibilities](../../explainer/index.html#proof/ClockNetwork.Resonance.two_phases) are $r=1$ and $r=-1$. This proves the restriction on entire matrices, even if an observer invents an arbitrary sequence of durations for the labels. A real detector cannot produce $n\ge3$ distinct states that follow the equation.
+
+### Where did a direction enter?
+
+For the [balanced measurement](../../explainer/index.html#emergence/76), conjugation [maps the effect at $t$ to the effect at $-t$](../../explainer/index.html#proof/ClockNetwork.Resonance.reflected). It preserves the set of outcomes and interchanges some labels. The phase reference in the detector and the decision of which labels increase matter. It would be incorrect to infer from this construction that a reversal-invariant source has selected a future by itself.
+
+**Files** [ClockRealSector.lean](ClockRealSector.lean) · [ClockMirrorMeter.lean](ClockMirrorMeter.lean) · [ClockMirrorOrbit.lean](ClockMirrorOrbit.lean) · [ClockReaderDirection.lean](ClockReaderDirection.lean)
+
+## 79. A detector built from one neighborhood
+
+The optimal measurement uses an entire ring. Can one neighborhood produce a clock even for the equal mixture? Fix a site, called 0. Let $P$ be the projector onto a broken color step there, whether or not any other wall is present. Center the detector and compute its skew commutator,
+
+$$
+ S=P-I/n,\qquad K=PH-HP .
+$$
+
+Both $S$ and $iK$ are Hermitian. The second measures a signed sum of the currents at site 0. The following detector combines them using a fixed phase convention and the known spacing $\delta$. For outcome $t$ define
+
+$$
+ D_t=\delta\cos\theta_t\, S+i\sin\theta_t\, K,
+$$
+
+$$
+ F_t=\frac1n\left(I+\frac{D_t}{\delta+2}\right).
+$$
+
+The output labels are phases of the detector. They are no longer sites at which a wall was found.
+
+### Which sites does it touch?
+
+The diagonal of the Hamiltonian drops out of $K$. For a coupled pair $x,y$ the matrix entry is $P(y)-P(x)$. Writes leave all colors unchanged, so they also drop out. [Only slides at the two incident links](../../explainer/index.html#proof/ClockNetwork.Resonance.incident_iff) can change the flag.
+
+At a link $i,i+1$ the rows must be blank there. The color step is checked at both sites before and after changing just their shared bond color. All other coordinates pass through unchanged. Together the links use rows $-1,0,1$ and incoming bond colors $-1,0,1,2$, with indices taken modulo $n$. The [operator identity](../../explainer/index.html#proof/ClockNetwork.Resonance.local_exchange) holds on the unrestricted basis. Small rings may wrap around the entire system.
+
+### Why these are legitimate probabilities
+
+Each incident slide has [at most one partner](../../explainer/index.html#proof/ClockNetwork.Resonance.one_partner) in each row. The magnitude of the commutator quadratic form is bounded by summing $|u_x u_y|$ over the directed pairs. Replace each product by the average of the two squared magnitudes. The [result](../../explainer/index.html#proof/ClockNetwork.Resonance.exchange_bound) is at most $2\|u\|^2$. Centering a projection gives a bound of $\|u\|^2$ for $S$.
+
+Thus $D_t$ has expectation between $-(\delta+2)$ and $\delta+2$ on every unit vector. This gives [positivity](../../explainer/index.html#proof/ClockNetwork.Resonance.local_positive). Summing over labels cancels sine and cosine, leaving the identity. The background probability is part of the detector. No weak or ambiguous answer is discarded.
+
+**Files** [ClockLocalSlides.lean](ClockLocalSlides.lean) · [ClockWallProbe.lean](ClockWallProbe.lean) · [ClockProbeBound.lean](ClockProbeBound.lean) · [ClockProbeSignal.lean](ClockProbeSignal.lean)
+
+## 80. Local access recovers the orbit at a steep price
+
+On either traveling mode and on the reference the probability of a broken step at zero is $1/n$. Its cross entry is $V/n$. Taking the commutator multiplies that cross entry by the energy difference $\delta$. The [two quadratures](../../explainer/index.html#proof/ClockNetwork.Resonance.cross_probe) therefore have matching gains for either winding, real and imaginary.
+
+Put
+
+$$
+ \beta=\frac{\delta V}{n(\delta+2)}.
+$$
+
+The local effects have diagonal entries $1/n$ on both modes and [the transition entry](../../explainer/index.html#proof/ClockNetwork.Resonance.local_pair)
+
+$$
+ \langle g|F_t|h_s\rangle=
+ \frac{\beta e^{i\theta_t}}{n}.
+$$
+
+This gives the same argument as for the balanced measurement with $\beta$ replacing $1/\sqrt2$. For every mixture there is one solution passing through [all $n$ distinct states](../../explainer/index.html#proof/ClockNetwork.Resonance.nearby_clock) at $\tau_t=t\Delta$. The first reading is [uniform](../../explainer/index.html#proof/ClockNetwork.Resonance.local_total). With the local device also on B the [conditional law](../../explainer/index.html#proof/ClockNetwork.Resonance.local_law) is
+
+$$
+ P(j\mid t)=
+ \frac{1+\beta^2\cos(\theta_t-\theta_j)}{n}.
+$$
+
+### How much signal remains?
+
+The [one-detector amplitude](../../explainer/index.html#proof/ClockNetwork.Resonance.nearby_limit) satisfies $n^5\beta\to4\pi^2$. With two such detectors the [contrast](../../explainer/index.html#proof/ClockNetwork.Resonance.two_local_limit) falls as $16\pi^4/n^{10}$. These are rates for this construction. The best possible local rate remains open here.
+
+| Sites | Time per step | Local contrast |
+|---:|---:|---:|
+| 3 | 10.035 | 0.0008362 |
+| 4 | 18.473 | 0.0000950 |
+| 5 | 29.359 | 0.0000167 |
+| 6 | 42.988 | 0.0000039 |
+
+At six sites the agreement probability exceeds chance by just 0.00000065, even though every conditional matrix is distinct. [Compare the same preparation](../../explainer/index.html#time?lab=twins) with coherent access to both whole rings. The resulting contrast is 0.5.
+
+### Checks independent of the proof
+
+The [matrix experiment](../../explainer/index.html#check/time/check_clock_resonance) builds the one-ring operator directly from local writes, slides and defects. It checks all 1,000, 50,625 and 100,000 basis words at sizes three, four and five respectively. At six sites and four colors it uses the 384 legal words, with the allowed links constructed from the same physical rules. It applies both copies to the joint amplitudes, checks the residual, and contracts the readouts. The size sweep through 48 sites uses only the smaller shape problem. Lean supplies the general result.
+
+### What remains to be explained?
+
+A cyclic relation between quantum states can be predicted from a stationary network with a supplied state, local couplings and a measurement rule. A physical direction of passage, a mechanism for preparing that state and an account of what selects an observer's measurement have yet to be derived. Every readout here presumes an available phase convention or a wall basis. No energy eigenstate changes globally in this argument.
+
+**Files** [ClockLocalMeter.lean](ClockLocalMeter.lean) · [ClockLocalResponse.lean](ClockLocalResponse.lean) · [ClockNearbyOrbit.lean](ClockNearbyOrbit.lean) · [ClockNearbyLimit.lean](ClockNearbyLimit.lean) · [check_clock_resonance.py](check_clock_resonance.py)
+
+## 81. How well can one ring guess another’s reading?
+
+A clock can have $n$ distinct states that are hard to tell apart. To test its resolution, ask ring B to guess the label on A in one trial. Allow any fixed $n$-answer measurement on each ring, including access to the entire physical ring. B receives neither the first answer nor the direction of this particular preparation. There is no additional common source. Keep every trial.
+
+The source is the [two-ring mixture](../../explainer/index.html#emergence/75) with probabilities $p_+=p$ and $p_-=1-p$. Both readers know $p$. Require A's labels to be uniform, and require the full conditional states on B to lie on **one orbit of B's Hamiltonian**. Even the elapsed times assigned to the labels may be chosen freely.
+
+With $r=\max(p,1-p)$ the sharp success probability will be
+
+$$
+ G_{\max}=\frac{1+r}{n}.
+$$
+
+Requiring all $n$ conditional states to be distinct leaves this answer unchanged. The result concerns this one-excitation preparation. A more complicated energy spectrum or a different state can change what a clock can resolve.
+
+### What a single orbit forces
+
+Write $P_t$ for A's effect, $Q_j$ for B's effect. Apply $P_t$ to A's part of the density matrix and trace out A. Let $D_t$ be $n$ times this unnormalized operator on B. With fair labels $D_t$ is already the conditional density matrix. Lean directly requires one orbit for the scaled operators. This version [implies fairness](../../explainer/index.html#proof/ClockNetwork.Resonance.fair_first), since the trace must agree at every reading.
+
+In the basis $g,h_+,h_-$ the only [nonzero entries](../../explainer/index.html#proof/ClockNetwork.Resonance.populations) allowed, besides adjoints, are
+
+$$
+\begin{aligned}
+(D_t)_{gg}&=\tfrac n2\sum_s p_s (P_t)_{ss},\\
+(D_t)_{ss}&=\tfrac n2 p_s (P_t)_{gg},\\
+(D_t)_{gs}&=\tfrac n2 p_s (P_t)_{gs}.
+\end{aligned}
+$$
+
+Each energy population is constant along an orbit. Summing over $t$ uses completeness of $P$. Thus the [three diagonal entries](../../explainer/index.html#proof/ClockNetwork.Resonance.fixed_populations) are $1/2,p/2,(1-p)/2$ for every label. The [two coherences](../../explainer/index.html#proof/ClockNetwork.Resonance.proportional) obey
+
+$$
+ (D_t)_{gs}=z_t (D_0)_{gs},
+ \qquad |z_t|=1.
+$$
+
+Crucially both gaps are $\delta$, so the same $z_t$ occurs in both entries. It need not move by equal increments. This is the constraint that limits synchronization.
+
+**Files** [ClockSectorEntries.lean](ClockSectorEntries.lean) · [ClockGuessState.lean](ClockGuessState.lean) · [ClockGuessOrbit.lean](ClockGuessOrbit.lean)
+
+## 82. A common phase limits agreement
+
+Assign any unit complex number $z_t$ to each measurement label. For a reader $P$ put
+
+$$
+ C_s(P)=\sum_t\overline{z_t}\,
+   \langle g|P_t|h_s\rangle.
+$$
+
+The two coefficients obey [a single bound](../../explainer/index.html#proof/ClockNetwork.Resonance.Meter.arbitrary_budget),
+
+$$
+ |C_+(P)|^2+|C_-(P)|^2\le 1.
+$$
+
+To see it, take $u=\sum_s\overline{C_s(P)}h_s$. Sum the nonnegative expectations of $P_t$ on the unnormalized vectors $u-z_tg$. Completeness gives the diagonal terms $\|u\|^2+1$. The cross terms subtract $2\sum_s|C_s(P)|^2$. Orthogonality gives $\|u\|^2=\sum_s|C_s(P)|^2$. This argument also works for the decoder $Q$, even when its answers have unequal probabilities.
+
+### Convert that bound into a score
+
+Use the phases forced by [the orbit](../../explainer/index.html#emergence/81). Then $p_s C_s(P)=2(D_0)_{gs}$. This identity works when a weight is zero. Sum $\mathrm{Tr}(Q_t D_t)$ over the possible matching labels. Completeness on B makes the sum of diagonal contributions exactly one. The [full expression](../../explainer/index.html#proof/ClockNetwork.Resonance.score_identity) for $G=\Pr(A=B)$ is
+
+$$
+ nG=1+\sum_s p_s\,\mathrm{Re}
+   \big(C_s(P)\overline{C_s(Q)}\big).
+$$
+
+Each real part is at most half the sum of the two squared magnitudes. Bound each $p_s$ multiplying those squares by the larger prior $r$. Use the coefficient bound twice to get
+
+$$
+ G\le (1+r)/n \le 2/n.
+$$
+
+The [first bound](../../explainer/index.html#proof/ClockNetwork.Resonance.guess_bound) survives uneven timings, arbitrary decoding and repeated states. It constrains guesses from one pair. Agreement alone cannot establish that a clock is following the required orbit. Sufficiently high agreement can rule one out.
+
+**Files** [ClockPhaseBudget.lean](ClockPhaseBudget.lean) · [ClockGuessTerms.lean](ClockGuessTerms.lean) · [ClockGuessBound.lean](ClockGuessBound.lean)
+
+## 83. How to attain the best synchronized score
+
+Choose the more probable winding $s$ before either ring is read, breaking ties in favor of the forward mode. Let $z_t=e^{2\pi i t/n}$. Use the same device on both rings, with effects
+
+$$
+ E_t=\frac{I+z_t |g\rangle\langle h_s|
+  +\overline{z_t}|h_s\rangle\langle g|}{n}.
+$$
+
+On the selected two-dimensional space the eigenvalues are zero and $2/n$. The orthogonal complement receives equal effects $I/n$. The off-diagonal terms cancel on summing over labels. B needs no message from A.
+
+For the chosen winding the conditional coherence has full gain. For the opposite winding the conditional matrix is [independent of the label](../../explainer/index.html#proof/ClockNetwork.Resonance.tuned_post). It contributes an unchanged diagonal population. Thus the mixture follows [one orbit](../../explainer/index.html#proof/ClockNetwork.Resonance.matched_orbit) at the usual positive sampling interval $\Delta$. The new labels count phase steps in the detector. They need not count displacements of the wall.
+
+The [conditional law](../../explainer/index.html#proof/ClockNetwork.Resonance.selected_law) on B becomes
+
+$$
+ \Pr(j\mid t)=\frac{1+r\cos(\theta_t-\theta_j)}{n}.
+$$
+
+Its unique maximum is at $j=t$. That distinguishes every pair of conditional states in principle. It also proves that the [upper bound is attained](../../explainer/index.html#proof/ClockNetwork.Resonance.best_guess).
+
+### Three ways to read a clock
+
+| Source at six sites | Balanced | Tuned |
+|:--|--:|--:|
+| Equal weights | 25% | 25% |
+| 90% forward | 25% | 31.67% |
+| Pure reverse | 25% | 33.33% |
+
+The [balanced measurement](../../explainer/index.html#proof/ClockNetwork.Resonance.paired_optimal) achieves equality at equal weights while keeping both coherences. At any mixture it still gives $3/(2n)$. The [local detector](../../explainer/index.html#proof/ClockNetwork.Resonance.nearby_score) gives $(1+\beta^2)/n$. [Change the mixture and reader](../../explainer/index.html#time?lab=twins) to see the difference.
+
+### An independent energy check
+
+The forward test of [section 70](../../explainer/index.html#emergence/70) gives $W_+=pV$. The reverse test gives $W_-=(1-p)V$. Orthogonality makes each [blind to the other winding](../../explainer/index.html#proof/ClockNetwork.Resonance.wrong_fringe). The original mixture has [zero energy width](../../explainer/index.html#proof/ClockNetwork.Resonance.mixed_width). A separable imitation matching the stronger signal needs [root mean square error](../../explainer/index.html#proof/ClockNetwork.Resonance.mixed_cost) at least $\delta rV/2$ about any chosen total energy. This is a second experiment using the wall and a phase reading. It is separate from the guessing score.
+
+**Files** [ClockMatchedRead.lean](ClockMatchedRead.lean) · [ClockMatchedOrbit.lean](ClockMatchedOrbit.lean) · [ClockGuessOptimum.lean](ClockGuessOptimum.lean) · [ClockGuessBalanced.lean](ClockGuessBalanced.lean) · [ClockMixedTest.lean](ClockMixedTest.lean)
+
+## 84. Six clocks can agree too often
+
+At equal weights with six sites per ring, [no fair clock on one orbit](../../explainer/index.html#proof/ClockNetwork.Resonance.equal_six) can beat a one-in-four guess. Yet reading the two walls gives **32.813%** agreement. More accurate matching can flag a failure of the proposed dynamics.
+
+The [wall measurement](../../explainer/index.html#proof/ClockNetwork.Resonance.wall_effect) registers the unique broken rule. Give any configuration with multiple defects or no defect label zero to complete the measurement. Neither input has support on those configurations. Thus the [physical agreement](../../explainer/index.html#proof/ClockNetwork.Resonance.wall_score) is
+
+$$
+ G_\mathrm{wall}=(1+V^2)/n .
+$$
+
+When $V^2>r$, [the data alone exclude a common orbit](../../explainer/index.html#proof/ClockNetwork.Resonance.excess_excludes) within the assumed source and measurement model. As $n$ grows, $V^2$ tends to one. [Eventually this test works](../../explainer/index.html#proof/ClockNetwork.Resonance.eventually_excess) for every fixed nontrivial mixture. When it is inconclusive, [the phase obstruction](../../explainer/index.html#emergence/75) still applies.
+
+### A six-site proof without numerical diagonalization
+
+Write $m$ for the blank amplitude of the positive profile and $S$ for the sum of all 16 amplitudes. Their squares sum to one. Since $4\sin^2(\pi/6)=1$, crossing one edge changes the amplitude by at most $m$. Every legal row [leaves at least one vacancy](../../explainer/index.html#proof/ClockNetwork.Resonance.short_rank). Reversing at most five writes reaches the blank. Consequently every amplitude $x$ lies between $m$ and $6m$.
+
+Sum the following nonnegative slack over all 16 entries,
+
+$$
+ (x-m)(6m-x).
+$$
+
+If any entry reaches $2m$, a path from the blank must [pass through an entry](../../explainer/index.html#proof/ClockNetwork.Resonance.intermediate_value) between $2m$ and $3m$. Its slack is at least $4m^2$. Hence
+
+$$
+ 1\le 7mS-100m^2\le 49S^2/400 .
+$$
+
+If every entry is smaller than $2m$, use $(x-m)(2m-x)$ instead. This gives $1\le 3mS-32m^2\le9S^2/128$. Both cases give the [rational lower bound](../../explainer/index.html#proof/ClockNetwork.Resonance.six_visibility)
+
+$$
+ V^2=S^2/16\ge 25/49>1/2.
+$$
+
+The [certified excess](../../explainer/index.html#proof/ClockNetwork.Resonance.six_separation) over one quarter is therefore at least $1/588$. This is a conservative guarantee. The [numerical experiment](../../explainer/index.html#check/time/check_clock_guess) computes the much larger value above from the two physical waves. It also tests the exact score formula against 1,200 random decoders and includes six labels sampled at uneven intervals.
+
+### What the ceiling tells us
+
+Even at a known direction the [best six-label probability](../../explainer/index.html#proof/ClockNetwork.Resonance.forward_six) is only one third. Increasing the ring size in this preparation sends the best exact-label probability to zero. Perfectly predicting a long sequence of distinct ticks would require a different resource.
+
+**Files** [ClockVisibilitySix.lean](ClockVisibilitySix.lean) · [ClockWallMeter.lean](ClockWallMeter.lean) · [ClockGuessSix.lean](ClockGuessSix.lean) · [check_clock_guess.py](check_clock_guess.py)
+
+## 85. Can a stationary system give six perfect ticks?
+
+Yes, if it has enough distinct energies to share. [One pair of rings](../../explainer/index.html#emergence/84) in the earlier preparation allowed six distinct states, yet even the best single-shot guess failed most of the time. Here we give up the restriction to one pair. The construction works for every finite number $d$ of ticks.
+
+**Six ticks use two banks of five rings each.** Each ring can itself have six sites and four colors. There are 60 sites in this example. The [number of rings needed](../../explainer/index.html#emergence/89) counts copies of a two-level system. It is unrelated to the cost of measuring a six-station phase loop with extra Bell pairs.
+
+### The ingredients
+
+Keep the same microscopic wall Hamiltonian $H$ from [section 65](../../explainer/index.html#emergence/65). Fix its size $n$ and number of colors $q$ with $n\ge3$ and $q\nmid n$. Retain all physical states, including multiple defects. Use just two orthonormal waves when preparing one ring,
+
+$$
+ g,\qquad h=\frac{h_++h_-}{\sqrt2}.
+$$
+
+Here $g$ is the constant legal wave. The two traveling waves have conjugate coefficients and equal energy. Therefore both $g$ and $h$ can be taken real. The [energies](../../explainer/index.html#proof/ClockNetwork.Register.bright_energy) are $1$ and $1+\delta$, where $\delta>0$ depends on $n$. The standing wave $h$ selects neither direction of travel.
+
+Supply $m=d-1$ identical rings per bank. The free Hamiltonian of each bank [acts on one ring at a time](../../explainer/index.html#proof/ClockNetwork.Register.copies_apply) and sums the results. For a product, [overlaps multiply](../../explainer/index.html#proof/ClockNetwork.Register.tensor_dot) and [energies add](../../explainer/index.html#proof/ClockNetwork.Register.tensor_eigen). These statements hold on the unrestricted tensor product.
+
+### Share the excitation count
+
+For $k=0,\ldots,m$, let $b_k$ have $h$ on the first $k$ rings of B and $g$ elsewhere. Put $h$ on the complementary $m-k$ rings of A, giving $a_k$. The two energies are
+
+$$
+ E_B(k)=m+k\delta,
+$$
+
+$$
+ E_A(k)=m+(m-k)\delta.
+$$
+
+Both banks have $d$ orthonormal vectors. Every pair has total energy $m(2+\delta)$. Use the normalized state
+
+$$
+ |\Omega\rangle=\frac1{\sqrt d}\sum_{k=0}^m
+ |a_k\rangle|b_k\rangle.
+$$
+
+Its [amplitudes are real](../../explainer/index.html#proof/ClockNetwork.Register.real_preparation). It is an [exact energy eigenstate](../../explainer/index.html#proof/ClockNetwork.Register.sharp) of the two uncoupled banks. A global evolution only multiplies the wave by a common phase. This step specifies the state. The free Hamiltonian does not energetically prefer this superposition over the individual pairs.
+
+**Files** [ClockCopies.lean](ClockCopies.lean) · [ClockProducts.lean](ClockProducts.lean) · [ClockLadder.lean](ClockLadder.lean) · [ClockSeparation.lean](ClockSeparation.lean) · [ClockStanding.lean](ClockStanding.lean)
+
+## 86. Read the same state as a set of matching times
+
+Use $\chi(t)=e^{2\pi i t/d}$. Take two Fourier bases with opposite signs,
+
+$$
+ |A_t\rangle=\frac1{\sqrt d}\sum_k
+     \chi(tk)|a_k\rangle,
+$$
+
+$$
+ |B_t\rangle=\frac1{\sqrt d}\sum_k
+     \overline{\chi(tk)}|b_k\rangle .
+$$
+
+The [finite character sum](../../explainer/index.html#proof/ClockNetwork.Register.four_orth) makes different labels orthogonal. On summing $|A_t\rangle|B_t\rangle$ over $t$, every term with two different counts cancels. Thus [the very same wave](../../explainer/index.html#proof/ClockNetwork.Register.time_decomposition) also equals
+
+$$
+ |\Omega\rangle=\frac1{\sqrt d}\sum_t
+     |A_t\rangle|B_t\rangle .
+$$
+
+### The actual measurement
+
+A's effect for $t$ is the projector onto $A_t$ plus $1/d$ of the identity on the unused subspace. Use the same rule for B. The [effects are positive](../../explainer/index.html#proof/ClockNetwork.Register.Family.element_positive) and [sum to the identity](../../explainer/index.html#proof/ClockNetwork.Register.Family.element_total) on the entire space. They can require coherent control across many rings in the same bank.
+
+A's label is uniform. Contracting with that effect, tracing out A and dividing by $1/d$ gives exactly [the projector onto $B_t$](../../explainer/index.html#proof/ClockNetwork.Register.sample_exact). B can identify it in one shot. The [joint probabilities](../../explainer/index.html#proof/ClockNetwork.Register.joint_table) are
+
+$$
+ \Pr(t,j)=\begin{cases}
+   1/d & t=j,\\
+   0 & t\ne j.
+ \end{cases}
+$$
+
+Every trial counts. A classical agreement device could reproduce those numbers. The [dynamical test](../../explainer/index.html#emergence/87) and the [coherence test](../../explainer/index.html#emergence/90) ask different questions about the same state.
+
+**Files** [ClockExpansion.lean](ClockExpansion.lean) · [ClockRegisterPhase.lean](ClockRegisterPhase.lean) · [ClockRegisterMeter.lean](ClockRegisterMeter.lean) · [ClockRegisterSource.lean](ClockRegisterSource.lean) · [ClockRegisterRead.lean](ClockRegisterRead.lean)
+
+## 87. The conditional clock follows its own equation
+
+Label zero of B is the equal superposition of the $b_k$. Evolve it using the sum of the actual one-ring Hamiltonians, in units with $\hbar=1$,
+
+$$
+ u_B(\tau)=\frac1{\sqrt d}\sum_k
+     e^{-i(m+k\delta)\tau}|b_k\rangle .
+$$
+
+Differentiate each summand. This gives [the Schrödinger equation](../../explainer/index.html#proof/ClockNetwork.Register.second_runs) at every real time. Its projector satisfies the [von Neumann equation](../../explainer/index.html#proof/ClockNetwork.Register.projector_run). At
+
+$$
+ \tau_t=t\,\frac{2\pi}{d\delta}
+$$
+
+the coefficient of $b_k$ is a common phase $e^{-im\tau_t}$ times the coefficient in $B_t$. The common phase cancels from the projector. The resulting density is [exactly B conditioned on A](../../explainer/index.html#proof/ClockNetwork.Register.second_tick). The complementary slope of A's energy gives the opposite Fourier sign at the **same positive times**. This proves the [converse conditioning](../../explainer/index.html#proof/ClockNetwork.Register.first_tick) as well.
+
+### What is observed?
+
+There are $d$ distinct, exactly readable samples of one period. The [combined theorem](../../explainer/index.html#proof/ClockNetwork.Register.synchronized) proves that one global energy and these two conditional laws coexist. For a fixed Hamiltonian and initial vector, [uniqueness](../../explainer/index.html#proof/ClockNetwork.Register.unique_run) holds for the continuous solution on the entire space. The discrete correlations by themselves cannot identify the Hamiltonian.
+
+For six-site rings $\delta\approx0.0243604$. A period takes about 257.93 inverse energy units. Each extra ring per bank lets the construction subdivide this same period more finely. It does not count how many periods have elapsed.
+
+Under complex conjugation the prepared state is unchanged and [both labels reverse](../../explainer/index.html#proof/ClockNetwork.Register.reading_reversal). Consequently the agreement and evolution tests can hold with **no preferred direction supplied by the state**. Label direction is a convention of the readout. Comparing conditionals does not establish what a single observer would remember after repeated invasive measurements.
+
+**Files** [ClockRegisterEvolution.lean](ClockRegisterEvolution.lean) · [ClockRegisterTime.lean](ClockRegisterTime.lean) · [ClockRegisterModel.lean](ClockRegisterModel.lean) · [ClockUnitary.lean](ClockUnitary.lean)
+
+## 88. An offset can be measured without reading either clock
+
+Can the measuring apparatus secretly supply the time standard? One way to sharpen the question is to permit only effects $Q_j$ that commute with the free energy $G$ of the measured system. Such an effect is unchanged by a common shift of its time origin.
+
+### One bank alone
+
+If $u,v$ have different energies, then $(E_u-E_v)\langle u|Q_j|v\rangle=0$. A commuting effect [cannot see their relative phase](../../explainer/index.html#proof/ClockNetwork.Register.superselection). This also holds in the presence of degeneracy. For any superposition the expectation [stays fixed](../../explainer/index.html#proof/ClockNetwork.Register.fixed_expectation). With a fair label, success [falls to chance](../../explainer/index.html#proof/ClockNetwork.Register.local_bound), $1/d$.
+
+In particular the perfect local readings of [section 86](../../explainer/index.html#emergence/86) require a phase-sensitive operation on each bank. An apparatus that can only measure locally invariant effects cannot perform them.
+
+### Both banks together
+
+Insert a relative offset $s$ in the state,
+
+$$
+ |\Omega_s\rangle=\frac1{\sqrt d}\sum_k
+  \chi(sk)|a_k\rangle|b_k\rangle .
+$$
+
+The state still has one total energy. In the two time bases its nonzero amplitudes pair $A_t$ with $B_{t-s}$. So $s$ is precisely [the difference of the readings](../../explainer/index.html#proof/ClockNetwork.Register.offset_law), modulo $d$.
+
+The $\Omega_s$ form an orthonormal family, all at the same energy. Project on these vectors and divide the remaining space uniformly among the answers. This [joint measurement](../../explainer/index.html#proof/ClockNetwork.Register.relative_clock) commutes with the total Hamiltonian on the entire two-bank space and returns $s$ with probability one. For example, a relative reading of two with six labels is equally consistent with $(2,0)$ and $(0,4)$.
+
+This gives a measurable relative quantity compatible with total energy. The measurement acts on both banks. It neither yields an absolute time nor demonstrates that two separated observers can implement it with their local resources.
+
+**Files** [ClockReadoutEnergy.lean](ClockReadoutEnergy.lean) · [ClockResponseSum.lean](ClockResponseSum.lean) · [ClockInvariantGuess.lean](ClockInvariantGuess.lean) · [ClockRelativeTime.lean](ClockRelativeTime.lean) · [ClockCompare.lean](ClockCompare.lean)
+
+## 89. How many rings are necessary?
+
+Restrict each ring's initial state space to the same two selected energies. Within the tensor product allow any pure superposition, including arbitrary entanglement among a bank's $m$ rings. Allow a collective measurement of the whole bank and arbitrary times for the $d$ fair labels. Then
+
+$$
+ \Pr(\text{correct})\le\frac{m+1}{d}.
+$$
+
+For six ticks, four such rings cannot do better than $5/6$. Five suffice for certainty. This is the [exact minimum](../../explainer/index.html#proof/ClockNetwork.Register.five_needed) within this class. The bound does not address a single ring exploiting many other energy levels, different spacings on different rings, or a different generator.
+
+### Count distinct energies
+
+Each of the $2^m$ product vectors has energy $m+k\delta$ for a count $k$ from zero to $m$. [Group terms with the same count](../../explainer/index.html#proof/ClockNetwork.Register.eigen_block) into one vector $v_k$. Its internal superposition never changes except for a common phase. The squared norms of the groups [sum to one](../../explainer/index.html#proof/ClockNetwork.Register.block_mass).
+
+Write $Q_t$ for a positive guessing effect. For vectors $w_k$ carrying any phases, positivity on each difference $w_k-w_l$ gives
+
+$$
+ \left\|\sum_k w_k\right\|_{Q_t}^2
+ \le (m+1)\sum_k\|w_k\|_{Q_t}^2 ,
+$$
+
+where $\|w\|_{Q_t}^2=\langle w|Q_t|w\rangle$. This [finite inequality](../../explainer/index.html#proof/ClockNetwork.Register.coherent_bound) also covers singular effects. Put $w_k=e^{-iE_k\tau_t}v_k$ for the time of the correct answer $t$. Each squared term on the right loses its phase. Sum over labels and use $\sum_t Q_t=I$. Dividing by $d$ proves the [claimed probability bound](../../explainer/index.html#proof/ClockNetwork.Register.ring_bound). More generally, [any $K$ such energy groups](../../explainer/index.html#proof/ClockNetwork.Register.resolution) give $K/d$.
+
+At $m=d-1$ [the clock of section 85](../../explainer/index.html#emergence/85) reaches one. The [minimum theorem](../../explainer/index.html#proof/ClockNetwork.Register.minimum) includes both inequalities. The [numerical check](../../explainer/index.html#check/time/check_clock_register) also tries uneven timings and random decoders.
+
+**Files** [ClockEnergyCount.lean](ClockEnergyCount.lean) · [ClockMultiplicities.lean](ClockMultiplicities.lean) · [ClockRegisterMinimum.lean](ClockRegisterMinimum.lean) · [ClockRegisterSix.lean](ClockRegisterSix.lean)
+
+## 90. Copy the time or copy the energy?
+
+The same clock can be subjected to two different projective measurements with the answer discarded. Compare both with the coherent source. Use a separate yes-or-no measurement that projects onto $\Omega$ and accepts that vector. This is a [complete physical test](../../explainer/index.html#proof/ClockNetwork.Register.accepts) compatible with [total energy](../../explainer/index.html#proof/ClockNetwork.Register.commutes).
+
+| Six ticks | Agree | Accept |
+|:--|--:|--:|
+| Coherent | 100% | 100% |
+| Copy time | 100% | 16.67% |
+| Copy energy | 16.67% | 16.67% |
+
+### Copy the time
+
+Make a uniform lottery of the product vectors $A_t\otimes B_t$. This [preserves the entire state of B conditioned on A](../../explainer/index.html#proof/ClockNetwork.Register.imitation_test) for the specified time readout. The ideal clock table survives intact.
+
+The amplitude of each product against $\Omega$ has magnitude $1/\sqrt d$, giving acceptance $1/d$. This is the [best possible for any separable mixture](../../explainer/index.html#proof/ClockNetwork.Register.separable_test). Indeed, for a product $u\otimes v$, Cauchy–Schwarz bounds its squared overlap by $\|u\|^2\|v\|^2/d$. The same estimate sums over the mixture. The lottery has a spread in total energy because within each product the two counts are independent and uniform.
+
+### Copy the energy count
+
+Discard interference between the different $a_k\otimes b_k$ terms. Every component [retains the exact total energy](../../explainer/index.html#proof/ClockNetwork.Register.counted_energy) and the time readings become [independent and uniform](../../explainer/index.html#proof/ClockNetwork.Register.flat_table). With probability $b$ of keeping the original state and $1-b$ of making this copy, the [probability of agreement](../../explainer/index.html#proof/ClockNetwork.Register.match_probability) and the [acceptance rate](../../explainer/index.html#proof/ClockNetwork.Register.match_probability_test) are both
+
+$$
+ b+(1-b)/d.
+$$
+
+Any positive $b$ beats the separable acceptance bound for $d>1$. Even perfect agreement does not certify the shared excitation, and sharp total energy alone does not make two clocks agree.
+
+### Independent calculations
+
+The [register experiment](../../explainer/index.html#check/time/check_clock_register) checks the standing waves against physical ring matrices for three through six sites. It checks the time samples, offsets, both copies and success probabilities for two through twelve labels. For up to eight rings per bank it also constructs all $2^m$ two-level basis states of one bank. The large product calculations use selected energy coordinates. Lean handles the full ambient measurement and tensor-space statements.
+
+[Explore the three sources](../../explainer/index.html#time?lab=register) and compare agreement against the invariant test.
+
+**Files** [ClockReferenceTest.lean](ClockReferenceTest.lean) · [ClockRegisterCopy.lean](ClockRegisterCopy.lean) · [ClockEnergyCopy.lean](ClockEnergyCopy.lean) · [ClockRegisterNoise.lean](ClockRegisterNoise.lean) · [check_clock_register.py](check_clock_register.py)
+
+## 91. Can the law select the clock?
+
+[The two banks](../../explainer/index.html#emergence/85) keep a perfect common time if prepared in one vector $\Omega$. The free energy of that vector is high. Why would the two banks be found there? We can now give one sufficient interaction, find **exactly how strong it must be**, and quantify sensitivity to preparation error. The proposal supplies the layout and couplings. It does not explain how those arise.
+
+### Use only three consecutive pairs
+
+Set $m=d-1\ge1$. Pair each ring in A with its partner in B. In every pair designate two orthogonal states
+
+$$
+ |0\rangle=|h,g\rangle,\quad |1\rangle=|g,h\rangle.
+$$
+
+The modes $g,h$ have energies $1,1+\delta$ with $\delta>0$. Both pair states have energy $2+\delta$. The [wire permutation](../../explainer/index.html#proof/ClockNetwork.Selection.same_clock) takes the balanced energy terms of $\Omega$ to the strings
+
+$$
+ |k\rangle=|1^k 0^{m-k}\rangle,\qquad 0\le k\le m.
+$$
+
+For four cells these read `0000`, `1000`, `1100`, `1110`, `1111`. String labels count excitations on B. The clock labels are the Fourier superpositions of these counts. The construction uses a unary clock as a preparation device. Stepping across the string is not the evolution predicted by conditioning on a reading.
+
+### Three positive terms
+
+Write $P_b=|b\rangle\langle b|$, $P=P_0+P_1$, and $D=|0\rangle-|1\rangle$. Sum the following operators over their available positions to make $K$.
+
+* Charge every cell outside the chosen two modes with $I-P$.
+* Charge adjacent `01` with $P_0\otimes P_1$.
+* Couple the two center choices with
+
+$$
+ P_1\otimes DD^\dagger\otimes P_0.
+$$
+
+Drop a missing guard at an endpoint. In the one-cell case both guards drop. This [last operator](../../explainer/index.html#proof/ClockNetwork.Selection.move_act) subtracts amplitudes only when the immediate left neighbor is 1 and the right neighbor is 0. On the allowed strings it joins precisely consecutive $k$. Lean uses half the squared test because $(DD^\dagger)^2=2DD^\dagger$.
+
+Each term [commutes with the free energy](../../explainer/index.html#proof/ClockNetwork.Selection.each_conserves). All three refer to at most three **pairs of rings**. A projector onto $g$ or $h$ can require a whole ring. The construction makes no claim of locality at a single physical site.
+
+**Files** [ClockSelectorPairs.lean](ClockSelectorPairs.lean) · [ClockSelectorWiring.lean](ClockSelectorWiring.lean) · [ClockSelectorBits.lean](ClockSelectorBits.lean) · [ClockSelectorEdges.lean](ClockSelectorEdges.lean) · [ClockSelectorAlgebra.lean](ClockSelectorAlgebra.lean) · [ClockSelectorSupport.lean](ClockSelectorSupport.lean) · [ClockSelectorBasis.lean](ClockSelectorBasis.lean) · [ClockSelectorTests.lean](ClockSelectorTests.lean) · [ClockSelectorRules.lean](ClockSelectorRules.lean) · [ClockSelectorMoves.lean](ClockSelectorMoves.lean) · [ClockSelectorHamiltonian.lean](ClockSelectorHamiltonian.lean)
+
+## 92. Why no other vector can have zero cost
+
+Project an arbitrary, possibly unnormalized vector $u$ onto the string path of [the previous section](../../explainer/index.html#emergence/91). Write $x_k=\langle k|u\rangle$ and $R=\|u\|^2-\sum_k |x_k|^2$. Let $L$ be the sum of the leakage penalties and $F$ the sum of the `01` penalties, each evaluated in $u$.
+
+There are two separate estimates.
+
+$$
+ R\le L+F,
+$$
+$$
+ \langle K\rangle_u\ge L+F+S(x),
+$$
+$$
+ S(x)=\sum_{i=0}^{m-1}|x_{i+1}-x_i|^2.
+$$
+
+For the [first estimate](../../explainer/index.html#proof/ClockNetwork.Selection.away), project the cells one at a time onto the two allowed modes. The norm squared lost in each step is bounded by the leakage originally present there because the other projectors commute and contract. Expand the final projection in all binary strings. Every string off the path contains at least one `01`. Summing the penalties counts each such string at least once.
+
+For the [second estimate](../../explainer/index.html#proof/ClockNetwork.Selection.ground_bound), look at the guarded move at position $i$ with cells numbered from zero. The amplitudes of its output along strings $i,i+1$ are $x_i-x_{i+1}$ and its negative. No other input amplitude can cancel either of them. Half the squared output norm thus pays for this entire difference. On a superposition supported on the path the [bound is exact](../../explainer/index.html#proof/ClockNetwork.Selection.exact_energy).
+
+### The implication
+
+At zero cost the first inequality puts all the weight on the path. The second forces every amplitude there to be the same complex number. Conversely this constant superposition kills every test. Thus the [kernel](../../explainer/index.html#proof/ClockNetwork.Selection.selection) in the original tensor space is exactly the span of $\Omega$. This argument includes arbitrary wrong local states, entangled errors, and leakage into other states at exactly the same energy.
+
+**Files** [ClockSelectorComplete.lean](ClockSelectorComplete.lean) · [ClockSelectorLeakage.lean](ClockSelectorLeakage.lean) · [ClockSelectorPath.lean](ClockSelectorPath.lean) · [ClockSelectorGradient.lean](ClockSelectorGradient.lean) · [ClockSelectorExact.lean](ClockSelectorExact.lean) · [ClockSelectorGround.lean](ClockSelectorGround.lean) · [ClockSelectorStatic.lean](ClockSelectorStatic.lean)
+
+## 93. The exact coupling threshold
+
+Keep the full free Hamiltonian $H_0$ and add the interaction with strength $a\ge0$.
+
+$$
+ H_a=H_0+aK,\quad E_*=m(2+\delta).
+$$
+
+The desired state has energy $E_*$ for every $a$. For **every** vector of norm one,
+
+$$
+ \langle H_0\rangle\ge E_*-\delta L.
+$$
+
+To see this, each pair has free energy at least two, and exactly $2+\delta$ in the selected two-mode subspace. The subspace is invariant, so there is no cross term. The [pairwise estimate](../../explainer/index.html#proof/ClockNetwork.Selection.all_pairs) sums even for an entangled input. Using [the selector bound](../../explainer/index.html#emergence/92) and $0\le L\le m$ gives
+
+$$
+ \langle H_a\rangle\ge E_*+(a-\delta)L.
+$$
+
+### Compare a vacancy
+
+Put the first $j$ pairs in `1`, then leave the other $m-j$ pairs in $|g,g\rangle$. For $j<m$ the first vacancy blocks any move of the last occupied pair. Vacant centers give zero under $DD^\dagger$. Every vacancy saves exactly $\delta$ and costs exactly $a$. These [orthogonal competitors](../../explainer/index.html#proof/ClockNetwork.Selection.vacancy_energy) have energy $E_*+(m-j)(a-\delta)$.
+
+| Coupling | Minimum | Example |
+|---|---|---|
+| $a<\delta$ | $m(2+a)$ | all vacant |
+| $a=\delta$ | $E_*$ | at least $d$ rays |
+| $a>\delta$ | $E_*$ | only $\Omega$ |
+
+For the last row, equality forces zero leakage and zero remaining penalty, giving [uniqueness](../../explainer/index.html#emergence/92). Even the degeneracy of free ring ground states cannot change this conclusion. The [threshold theorem](../../explainer/index.html#proof/ClockNetwork.Selection.threshold) uses the full wall Hamiltonian when $n\ge3$ and $q$ does not divide $n$.
+
+### What this explains
+
+The extra interaction selects a specific synchronized state without a timing schedule. The state is stationary under **both** energies. The [conditional evolution](../../explainer/index.html#emergence/87) follows each bank's **free** Hamiltonian. It does not say that coupling a probe to one bank leaves that evolution undisturbed. A physical preparation mechanism or a reason for the postulated interaction still needs a separate argument.
+
+**Files** [ClockSelectorFloor.lean](ClockSelectorFloor.lean) · [ClockSelectorDiscount.lean](ClockSelectorDiscount.lean) · [ClockSelectorInteraction.lean](ClockSelectorInteraction.lean) · [ClockSelectorAbove.lean](ClockSelectorAbove.lean) · [ClockSelectorVacancy.lean](ClockSelectorVacancy.lean) · [ClockSelectorCompetitor.lean](ClockSelectorCompetitor.lean) · [ClockSelectorVacantStates.lean](ClockSelectorVacantStates.lean) · [ClockSelectorThreshold.lean](ClockSelectorThreshold.lean) · [ClockSelectorPhysical.lean](ClockSelectorPhysical.lean)
+
+## 94. Two mistakes set the preparation gap
+
+How much energy separates $\Omega$ from all orthogonal vectors of norm one? With $a\ge\delta$ the [exact answer](../../explainer/index.html#proof/ClockNetwork.Selection.gap) is
+
+$$
+ \Gamma=\min\{a-\delta,\ a r_d\},
+$$
+$$
+ r_d=4\sin^2(\pi/(2d)).
+$$
+
+### A missing excitation
+
+Above [threshold](../../explainer/index.html#emergence/93), one vacancy at the end costs $a-\delta$. This competitor is orthogonal to the clock. It sets the gap immediately above threshold.
+
+### A slow drift across the counts
+
+On the path use amplitudes proportional to
+
+$$
+ x_k=\cos(\pi(k+1/2)/d).
+$$
+
+These add to zero. Their [Rayleigh quotient](../../explainer/index.html#proof/ClockNetwork.Selection.wave_rate) above $E_*$ is $a r_d$. Reflecting a path and repeating both endpoint values gives a cycle of length $2d$. The norm squared doubles, the sum doubles and the strain doubles. The sharp cyclic Poincaré inequality gives
+
+$$
+ S(x)\ge r_d\sum_k|x_k|^2
+$$
+
+for every centered path. The [first harmonic and its reflection](../../explainer/index.html#proof/ClockNetwork.Selection.first_mode) give equality. Lean works with a complex multiple of the displayed cosine.
+
+### Why a mixture of errors cannot do better
+
+Any vector orthogonal to $\Omega$ has centered path amplitudes. Using [the two estimates](../../explainer/index.html#emergence/92), its energy excess is at least
+
+$$
+ (a-\delta)(L+F)+aS(x)
+$$
+
+and hence at least $\Gamma(R+\sum_k|x_k|^2)$. This [lower bound](../../explainer/index.html#proof/ClockNetwork.Selection.lower_gap) includes all physical modes. At $a=\delta$ the quotient zero records degeneracy. The first positive excitation above the whole ground space is a separate question.
+
+### A six-tick example
+
+With $n=6,q=4$ and five rings in each bank, $r_6=2-\sqrt3$. At $a=2\delta$ the [exact gap](../../explainer/index.html#proof/ClockNetwork.Selection.twice_spacing) is $(4-2\sqrt3)\delta\approx0.0130547$. The first wave costs less than a vacancy. At $1.05\delta$ a vacancy wins.
+
+**Files** [ClockSelectorReflection.lean](ClockSelectorReflection.lean) · [ClockSelectorPoincare.lean](ClockSelectorPoincare.lean) · [ClockSelectorHarmonic.lean](ClockSelectorHarmonic.lean) · [ClockSelectorMode.lean](ClockSelectorMode.lean) · [ClockSelectorCoercive.lean](ClockSelectorCoercive.lean) · [ClockSelectorWave.lean](ClockSelectorWave.lean) · [ClockSelectorGap.lean](ClockSelectorGap.lean)
+
+## 95. From measured energy to a clock test
+
+In a repeatable preparation with $a>\delta$, measure the mean energy on one sample and the [binary coherence test](../../explainer/index.html#emergence/90) on another. The test accepts the ray $\Omega$. It [commutes with the interacting energy](../../explainer/index.html#proof/ClockNetwork.Selection.invariant) as well as the free energy.
+
+Let $\epsilon=\langle H_a\rangle-E_*$. Removing the component along $\Omega$ changes neither the absolute excess nor the orthogonality of the remainder to $\Omega$. Apply [the sharp gap](../../explainer/index.html#emergence/94) to the remainder and average over any finite mixed preparation. Lean gives
+
+$$
+ \Pr(\mathrm{accept})\ge 1-\epsilon/\Gamma .
+$$
+
+The [bound](../../explainer/index.html#proof/ClockNetwork.Selection.stable) is tight between zero excess and one gap by mixing the clock with a minimizing competitor. No small error assumption enters the inequality. If $\epsilon>\Gamma$, its right side gives no information.
+
+### A test of entanglement
+
+Every separable mixture has acceptance at most $1/d$. Consequently its [energy excess](../../explainer/index.html#proof/ClockNetwork.Selection.separable_cost) is at least $\Gamma(1-1/d)$. For the six-tick example, excess below $0.01087$ is evidence of entanglement **given this Hamiltonian and calibration**. That sufficient test need not be an optimal separability threshold.
+
+### Scaling
+
+At fixed $a>\delta$, $d^2\Gamma\to a\pi^2$. If the rings also grow and the coupling tracks the excitation spacing, $a=c\delta_n$ with fixed $c>1$, the sharp joint limit is
+
+$$
+ n^4d^2\Gamma\longrightarrow8c\pi^4.
+$$
+
+There is [no restriction on the relative growth](../../explainer/index.html#proof/ClockNetwork.Selection.double_limit) of $d$ and $n$. Increasing the number of perfectly distinguishable readings costs energy resolution.
+
+### Independent checks
+
+The [spectrum experiment](../../explainer/index.html#check/time/check_clock_selector) uses the spacing computed from the ring matrix for six sites. It constructs all products of two levels per ring through twelve rings, plus a three-level example and complex basis rotations. It diagonalizes the whole resulting matrix, using exact connected blocks for the larger cases. At threshold the ten-ring two-level model has 105 minimizing directions. The theorem guarantees at least six and permits further degeneracy in the full ring model. The numerical count applies only to the stated finite example.
+
+**Files** [ClockSelectorRemainder.lean](ClockSelectorRemainder.lean) · [ClockSelectorFidelity.lean](ClockSelectorFidelity.lean) · [ClockSelectorScale.lean](ClockSelectorScale.lean) · [ClockSelectorCalibration.lean](ClockSelectorCalibration.lean) · [check_clock_selector.py](check_clock_selector.py)

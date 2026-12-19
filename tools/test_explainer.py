@@ -1,0 +1,1065 @@
+"""Exercise the generated reader in a real browser, including local-file mode."""
+import argparse
+import csv
+import math
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+DOC = ROOT / "explainer/index.html"
+
+
+def scan_routes(page):
+    """Render every text view and compare it to the embedded source."""
+    for width in (1440, 390, 320):
+        page.set_viewport_size({"width": width, "height": 910})
+        report = page.evaluate(r"""width => {
+          const data = JSON.parse(document.getElementById("archive").textContent);
+          const paths = new Map(["overview", "evidence", ...Object.keys(data.books)].map(k => [k, {}]));
+          const code = ".file-bar + pre";
+          for (const section of ["ring", "emergence"]) {
+            for (const p of data[section]) {
+              paths.set(section + "/" + p.n, {title:p.title, parts:{".tex pre":p.tex}});
+            }
+          }
+          for (const [key, book] of Object.entries(data.books)) {
+            book.pages.forEach((p, i) => paths.set(`page/${key}/${i+1}`,
+              {title:p.title, parts:{".tex pre":p.tex}}));
+          }
+          const callers = new Map();
+          for (const m of [...data.modules, ...data.support]) {
+            const title = m.path.split("/").pop();
+            paths.set("source/" + m.path, {title, parts:{[code]:m.source}});
+            const lines = m.source.split("\n");
+            for (const [name, start, end, , signature, uses] of m.declarations || []) {
+              for (const dep of uses) {
+                if (!callers.has(dep)) callers.set(dep, []);
+                callers.get(dep).push(name);
+              }
+              paths.set("proof/" + name, {title:name, uses, parts:{
+                [code]:lines.slice(start-1, end).join("\n"), ".signature pre":signature}});
+            }
+          }
+          for (const c of data.checks) {
+            const title = c.path.split("/").pop();
+            paths.set(`check/${c.book}/${title.split(".")[0]}`, {title,
+              parts:{"h2 + pre":c.output, "details pre":c.source}});
+          }
+          const main = document.querySelector("#content");
+          const links = new Set();
+          const collect = root => root.querySelectorAll("a").forEach(a => links.add(a.getAttribute("href")));
+          collect(document);
+          let math = 0, figures = 0, rendered = 0;
+          for (const [path, check] of paths) {
+            if (width === 320 && /^(source|check|proof)\//.test(path)) continue;
+            history.replaceState(null, "", "#" + path);
+            dispatchEvent(new HashChangeEvent("hashchange"));
+            const view = main.querySelector(":scope > :not([hidden])");
+            const heading = view.querySelector("h1");
+            if (!heading || !view.offsetWidth || view.id !== (check.title ? "detail" : path) ||
+                (check.title && heading.textContent !== check.title)) throw Error("Missing view " + path);
+            for (const [selector, expected] of Object.entries(check.parts || {})) {
+              if (view.querySelector(selector)?.textContent !== expected) throw Error(path + " " + selector);
+            }
+            if (check.uses) {
+              const checkLinks = (selector, names) => {
+                const a = [...view.querySelectorAll(".proof-links " + selector + " a")];
+                if (a.length !== names.length || a.some((el,i) => el.textContent !== names[i] ||
+                    el.getAttribute("href") !== "#proof/" + names[i])) throw Error(path + " " + selector);
+              };
+              checkLinks(".uses", check.uses);
+              checkLinks(".used-by", callers.get(check.title) || []);
+            }
+            if (document.documentElement.scrollWidth > innerWidth + 1) throw Error("Overflow " + path);
+            if (/^(ring|emergence)\//.test(path)) {
+              for (const box of view.querySelectorAll(".formula, .table-wrap")) {
+                if (box.scrollWidth > box.clientWidth + 1) throw Error("Wide equation " + path);
+              }
+            }
+            collect(view);
+            math += view.querySelectorAll("math").length;
+            figures += view.querySelectorAll(".manuscript img").length;
+            rendered++;
+          }
+          const targets = new Set([...paths.keys(), "library", "content", "demo/arrow", "demo/order",
+                                   "film/original", "film/scout", "film/dobby"]);
+          for (const l of links) {
+            if (l.startsWith("#") && !targets.has(l.slice(1).split("?")[0])) throw Error("Unknown " + l);
+          }
+          return {math, figures, rendered, files:[...links].filter(l => l.startsWith("../"))};
+        }""", width)
+        for link in report.pop("files"):
+            assert (DOC.parent / unquote(urlsplit(link).path)).is_file(), f"Missing file {link}"
+        print(f"PASS: {width}px, {report['rendered']} views, {report['math']} equations, "
+              f"{report['figures']} figures, local links and source comparisons", flush=True)
+
+
+def run(browser, url, screenshots, all_routes):
+    page = browser.new_page(viewport={"width": 1440, "height": 1000})
+    errors = []
+    canceled_media = []
+    external = set()
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+    def failed(request):
+        # Chrome cancels speculative media reads on seeking or leaving a film.
+        # Verify decoded frames, advancement and captions for each player below.
+        if request.resource_type == "media" and request.failure == "net::ERR_ABORTED":
+            canceled_media.append((Path(urlsplit(request.url).path).name,
+                                   request.headers.get("range", "no range")))
+        else:
+            errors.append((request.url[:120], request.failure))
+
+    page.on("requestfailed", failed)
+    page.on("response", lambda r: errors.append((r.url[:120], r.status)) if r.status >= 400 else None)
+
+    def local_requests(route):
+        target = urlsplit(route.request.url)
+        if target.scheme in ("http", "https") and target.netloc != urlsplit(url).netloc:
+            external.add(target.netloc)
+            route.abort()
+        else:
+            route.continue_()
+
+    page.route("**/*", local_requests)
+    find = page.locator
+
+    def capture(name):
+        if screenshots:
+            screenshots.mkdir(exist_ok=True, parents=True)
+            page.screenshot(path=screenshots / f"{name}.png")
+
+    def fit():
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), page.url
+
+    def goto(anchor):
+        page.goto(url + "#" + anchor)
+        root = anchor.split("?")[0]
+        expect(find("#" + ("detail" if "/" in root else root))).to_be_visible()
+        expect(find("h1:visible")).to_have_count(1)
+        fit()
+
+    print(browser.version, url, flush=True)
+    page.goto(url)
+    expect(find(".summary-link")).to_have_count(13)
+    expect(find("#networkScore")).to_have_text("0.603553")
+    capture("overview")
+    find(".new-work a").last.click()
+    expect(find("#bookFilter")).to_have_value("new")
+    with (ROOT / "studies/lean-audit.tsv").open() as f:
+        added = [r["declaration"] for r in csv.DictReader(f, delimiter="\t")
+                 if r["source"].startswith("studies/formal/")]
+    expect(find("#resultCount")).to_have_text(f"{len(added):,} results")
+    find("#more").click()
+    expect(find(".hit")).to_have_count(60)
+    late = find(f'a.hit[href="#proof/{added[53]}"]')
+    late.click()
+    expect(find("#detail .symbol")).to_have_text(added[53])
+    page.go_back()
+    expect(late).to_be_focused()
+    expect(late).to_be_in_viewport()
+    expect(find(".hit")).to_have_count(60)
+    goto("overview")
+    find('[data-shape="chain"]').click()
+    expect(find("#networkScore")).to_have_text("0.250000")
+    expect(find("#routeLabel")).to_contain_text("One route")
+    find('[data-shape="triangle"]').click()
+    page.get_by_text("Start with the proof").click()
+    expect(find("#phase")).to_be_visible()
+    find("#chapters a[href='#readout']").click()
+    expect(find("#stations")).to_be_visible()
+    find("#stations").fill("3")
+    expect(find("#newRange")).to_have_text("1")
+    find("#stations").press("ArrowRight")
+    expect(find("#oldRange")).to_have_text("1–2")
+    expect(find("#newRange")).to_have_text("2")
+    find("#stations").fill("6")
+    expect(find("#newRange")).to_have_text("4")
+    find("#stations").press("ArrowRight")
+    expect(find("#newRange")).to_have_text("4–5")
+    for _ in range(3):
+        find("#stations").press("ArrowRight")
+    expect(find("#tolerance")).to_contain_text("within 0.001")
+    goto("cost")
+    expect(find("#proofIndex li")).to_have_count(21)
+    capture("ring-cost")
+
+    def center(selector):
+        find(selector).evaluate("el => el.scrollIntoView({block:'center'})")
+
+    expect(find("#sixShape")).to_have_text("Alternating triangle")
+    center("#sixLab")
+    capture("six-layout")
+    find('[data-links="02 03 04"]').click()
+    expect(find("#sixShape")).to_have_text("Three-link star")
+    find("#sixC").select_option("24")
+    expect(find("#sixShape")).to_have_text("Bent path")
+    assert page.url.endswith("#cost?layout=02+03+24")
+    page.reload()
+    expect(find("#sixShape")).to_have_text("Bent path")
+    find("#sixArgument").click()
+    expect(find("#detail h1")).to_contain_text("02 03 24")
+    goto("library?q=52+30+20")
+    expect(find("#results a").first).to_have_attribute("href", "#cost?layout=02+03+25")
+    find("#results a").first.click()
+    expect(find("#sixShape")).to_have_text("Crossed path")
+    find("#sixProof").click()
+    expect(find("#detail .symbol")).to_have_text("RingSix.row_2_03")
+    goto("cost")
+    totals = page.evaluate("""() => {
+      const data = JSON.parse(document.getElementById("archive").textContent);
+      const names = new Set(data.modules.flatMap(m => m.declarations.map(d => d[0])));
+      const menus = [...document.querySelectorAll(".six-selects select")];
+      const totals = {};
+      for (const [key, layout] of Object.entries(data.layouts)) {
+        history.replaceState(null, "", "#cost?layout=" + key.replaceAll(" ", "+"));
+        dispatchEvent(new HashChangeEvent("hashchange"));
+        const ref = document.querySelector("#sixProof").hash.slice(7);
+        if (menus.map(m => m.value).join(" ") !== key ||
+            document.querySelectorAll("#sixRing path").length !== 3 ||
+            !document.querySelector("#sixDesc").textContent.includes(key) ||
+            !document.querySelector("#sixWitness").textContent.includes(layout.normal) ||
+            !document.querySelector("#sixReason").textContent ||
+            !names.has(ref) || ref !== "RingSix." + layout.row) throw Error("Bad layout " + key);
+        totals[layout.kind] = (totals[layout.kind] || 0) + 1;
+      }
+      return totals;
+    }""")
+    assert totals.pop("single") + totals.pop("double") == 144
+    assert totals == dict(miss=504, star=6, straight=6, crossed=6, chain=12, alternating=2)
+    print("PASS: all 680 placements, permuted search, controls, reload and Lean table links", flush=True)
+    goto("cost")
+    for mode in ("one", "two"):
+        find(f'button[data-mode="{mode}"]').click()
+        expect(find("#swapRing .aux")).to_have_count(1 if mode == "one" else 2)
+        for freeze in ("no", "yes"):
+            find(f'button[data-freeze="{freeze}"]').click()
+            for z in range(16):
+                find(f'[data-cell="{z}"]').click()
+                mismatch = ((z ^ 5).bit_count() if mode == "one"
+                            else (z >> 2).bit_count() + 2*(z & 1))
+                if freeze == "no":
+                    mismatch = 0
+                expect(find("#swapRing .split")).to_have_count(mismatch)
+                expect(find("#swapRing .wrong")).to_have_count(2*mismatch)
+                if mode == "two" and z == 0 and freeze == "yes":
+                    expect(find("#swapWhy")).to_contain_text("Only the internal bit")
+                if z == 15 and freeze == "yes":
+                    center("#cellGrid")
+                    capture("square" if mode == "one" else "pentagon")
+    find('[data-cell="15"]').press("ArrowUp")
+    expect(find('[data-cell="11"]')).to_be_focused()
+    expect(find('[data-cell="11"]')).to_have_attribute("aria-pressed", "true")
+    center("#retryLab")
+    capture("tail-bound")
+    optimum = .5 + (math.sqrt(2)-1)/8
+    for n in range(21):
+        find("#attempts").fill(str(n))
+        left = (2/3)**n
+        expect(find("#cutScore")).to_have_text(f"{(1-left)*optimum:.6f}")
+        expect(find("#cutDelta")).to_have_text(f"{left*optimum:.6f}")
+        expect(find("#cutBound")).to_have_text(f"{left:.6f}")
+    for n in range(9):
+        find("#offsetBits").fill(str(n))
+        a = math.pi / 4
+        k = 2**n
+        midpoints = [a * ((2*i + 1) / k - 1) for i in range(k)]
+        scale = sum(map(math.cos, midpoints)) / k if n else 0.5
+        expect(find("#guessedScore")).to_have_text(f"{optimum*scale:.6f}")
+        expect(find("#fullScore")).to_have_text(f"{optimum*math.sin(a)/a:.6f}")
+        expect(find("#phaseArc .tip")).to_have_count(k)
+        if n in (0, 2):
+            center("#recordLab")
+            capture(f"record-{n}")
+    find('#proofIndex a[href="#ring/3"]').click()
+    expect(find("#detail h1")).to_contain_text("physical protocol")
+    expect(find(".derivation math")).not_to_have_count(0)
+    capture("physical-reduction")
+    find(".page-picker select").select_option("9")
+    expect(find("#detail h1")).to_contain_text("uniform loss")
+    find('.derivation a[href="#proof/RingGap.uniform_gap"]').click()
+    expect(find("#detail .symbol")).to_have_text("RingGap.uniform_gap")
+    find('.module-scope a[href="#ring/9"]').click()
+    expect(find(".derivation")).to_contain_text("The order matters")
+    find(".step-nav a").last.click()
+    expect(find("#detail h1")).to_contain_text("large jump")
+    goto("page/cost/8")
+    find("#detail .revision a").click()
+    expect(find("#detail h1")).to_contain_text("unfinished runs")
+    find('.derivation a[href="#proof/RingResult.fixed_allocation"]').click()
+    expect(find("#detail .symbol")).to_have_text("RingResult.fixed_allocation")
+    goto("ring/2")
+    find('.derivation a[href="#proof/RingJointInput.bound"]').click()
+    expect(find("#detail .symbol")).to_have_text("RingJointInput.bound")
+    goto("library?type=guide&book=cost&q=principal+angle")
+    expect(find("#results a").first).to_have_attribute("href", "#ring/14")
+    find("#results a").first.click()
+    expect(find(".derivation mark").first).to_be_visible()
+    find(".derivation .formula").last.evaluate("el => el.scrollIntoView({block:'center'})")
+    capture("transcript")
+    find('.derivation a[href="#proof/RingResult.transcript"]').click()
+    expect(find("#detail .symbol")).to_have_text("RingResult.transcript")
+    goto("library?type=guide&book=cost&q=convex+cone")
+    expect(find("#results a").first).to_have_attribute("href", "#ring/4")
+    find("#results a").first.click()
+    expect(find(".derivation mark").first).to_be_visible()
+    goto("proof/RingResult.interval")
+    find(".signature summary").click()
+    expect(find(".signature pre")).to_contain_text("finiteCost")
+    capture("cost-interval")
+    find('.uses a[href="#proof/RingResult.bounds"]').click()
+    expect(find("#detail .symbol")).to_have_text("RingResult.bounds")
+    find('.used-by a[href="#proof/RingResult.interval"]').click()
+    expect(find("#detail .symbol")).to_have_text("RingResult.interval")
+    goto("proof/RingResult.physical_gap")
+    center(".proof-links")
+    capture("proof-links")
+    find('.uses a[href="#proof/RingResult.occupation"]').click()
+    find('.uses a[href="#proof/RingPairs.equivalent"]').click()
+    expect(find("#detail .symbol")).to_have_text("RingPairs.equivalent")
+    goto("proof/RingResult.greatest")
+    find('.uses a[href="#proof/RingBenchmark.from_family"]').click()
+    expect(find("#detail .symbol")).to_have_text("RingBenchmark.from_family")
+    print("PASS: ring derivation, 64 input cases, 21 cutoffs, 9 record depths, search and Lean links", flush=True)
+    goto("time?lab=records")
+    expect(find("#recordRoots")).to_contain_text("0, 1")
+    expect(find("#recordRing .lab-number")).to_have_text("3 / 4")
+    center("#clockLab")
+    capture("clocks")
+    find("#recordHide").check()
+    expect(find("#recordRing .lab-number")).to_have_text("0 / 4")
+    expect(find("#recordRoots")).to_contain_text("5, 0, 1, 2, 3")
+    find("#recordHide").uncheck()
+    find('[data-bits="101010"]').click()
+    expect(find("#recordRate")).to_contain_text("96/96")
+    find("#recordSetup summary").click()
+    find("#recordSize").select_option("0")
+    expect(find("#recordArm")).to_be_disabled()
+    expect(find("#recordRoots")).to_have_text("All six origins fit")
+    # Exercise the actual controls. Compare to the exact fractions from the independent
+    # program that groups words with identical visible data in check_clock_wall.py.
+    if all_routes:
+        census = page.evaluate(r"""() => {
+          const el = id => document.getElementById(id);
+          const change = (id,v) => { el(id).value = v; el(id).dispatchEvent(new Event('change')); };
+          const bits = [...el('recordBits').children];
+          let count = 0, total = 0, complete = 0, probes = 0;
+          for (let p = 0; p < 64; p++) {
+            bits.forEach((b,i) => { if (+b.querySelector('b').textContent !== ((p >> i) & 1)) b.click(); });
+            let sum = 0, ok = 0;
+            for (let t = 0; t < 6; t++) {
+              change("recordOrigin",t);
+              for (let k = 0; k <= 5; k++) {
+                change("recordSize",k);
+                for (let a = 0; a < Math.max(k,1); a++) {
+                  change("recordArm",a);
+                  const [c,w] = document.querySelector('#recordRing .lab-number').textContent.split(" / ").map(Number);
+                  if (w !== Math.max(0,k-1) || c > w || (k && !el("recordRoots").textContent.includes(String(t))))
+                    throw Error([p,t,k,a,c,w]);
+                  count++;
+                  sum += c;
+                  ok += Number(c === w);
+                }
+              }
+            }
+            if (!el("recordRate").textContent.includes("Complete in " + ok + "/96")) throw Error("Mean " + p);
+            total += sum;
+            complete += ok;
+            probes += Number(ok === 96);
+          }
+          return [count,total,complete,probes];
+        }""")
+        assert census == [6144, 479*24, 329*12, 5], census
+        print("PASS: all 6,144 six-clock records, 5 universal binary assignments", flush=True)
+    find("#recordSetup summary").click()
+    find('[data-lab="flips"]').click()
+    expect(find("#writeStat")).to_contain_text("2 / 6 occupied")
+    find("#writeSites button").first.click()
+    expect(find("#writeNote")).to_contain_text("Cannot erase 0")
+    find("#writeSites button").nth(1).click()
+    find("#writeSites button").first.click()
+    expect(find("#writeStat")).to_contain_text("0 / 6 occupied")
+    expect(find("#writeWall")).to_contain_text("6.25%")
+    find('[data-word="122220"]').click()
+    expect(find("#writeWall")).to_contain_text("1.04%")
+    find('[data-word="222222"]').click()
+    expect(find("#writeRing .lab-number")).to_have_text("0%")
+    expect(find("#writeWall")).to_contain_text("0%")
+    find("#wallColors").select_option("2")
+    expect(find("#writeWall")).to_contain_text("33.33%")
+    center("#clockLab")
+    capture("clock-control")
+    find('[data-lab="range"]').click()
+    expect(find("#routeMass")).to_have_text("8 of 96 histories · 8.33%")
+    expect(find("#routeNote")).to_contain_text("4.17%")
+    expect(find("#routeGap")).to_contain_text("0.66%")
+    find("#clockLarge").click()
+    expect(find("#clockSteps")).to_have_text("160")
+    expect(find("#routeGap")).to_contain_text("2.47%")
+    find("#clockD").fill("319")
+    expect(find("#routeNote")).to_contain_text("Clockwise lane · 0%")
+    find("#clockFar").click()
+    center("#clockLab")
+    capture("clock-range")
+    find('[data-lab="hands"]').click()
+    expect(find("#handStat")).to_contain_text("2/16")
+    expect(find("#handNote")).to_contain_text("0.250")
+    find("#spinState").select_option("0.5")
+    expect(find("#handNote")).to_contain_text("0.125")
+    find("#axisReset").check()
+    expect(find("#handNote")).to_contain_text("0.500")
+    find("#axisReset").uncheck()
+    find("#spinState").select_option("1")
+    find("#spinStep").select_option("quarter")
+    find("#handD").fill("-1")
+    expect(find("#handNote")).to_contain_text("-90°")
+    center("#clockLab")
+    capture("clock-lag")
+    page.reload()
+    expect(find('[data-pane="hands"]')).to_be_visible()
+    find('[data-lab="hidden"]').click()
+    expect(find("#hiddenRead")).to_contain_text("1/24")
+    expect(find("#hiddenState")).to_contain_text("0%. Excess energy · 0.016747")
+    expect(find("#slideNote")).to_contain_text("Two cycles of length 12")
+    find("#hiddenStep").fill("11")
+    expect(find("#slideNote")).to_contain_text("(5, 3) → (0, 0)")
+    for q in (4, 5, 7):
+        find("#hiddenCount").select_option(str(q))
+        period = math.lcm(6, q)
+        expect(find("#phaseGrid rect")).to_have_count(6*q)
+        expect(find("#hiddenStep")).to_have_attribute("max", str(period-1))
+        for prep, hits, overlap, cost in (
+                ("flat", 24, "100.00", 0),
+                ("tilt", 304, "71.05", 3/152),
+                ("winding", 24, "0", 4*math.sin(math.pi/period)**2/16)):
+            find("#hiddenMode").select_option(prep)
+            expect(find("#hiddenRead")).to_contain_text(f"1/{hits}")
+            expect(find("#hiddenState")).to_contain_text(f"{overlap}%. Excess energy · {cost:.6f}")
+    center("#clockLab")
+    capture("clock-hidden")
+    find('#clockLab a[href="#emergence/30"]').click()
+    find('.derivation a[href="#proof/ClockNetwork.Wall.coherent"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Wall.coherent")
+    goto("time?lab=hidden")
+    expect(find('[data-pane="hidden"]')).to_be_visible()
+    print("PASS: hidden phases, wraparound, three preparations at each of 4, 5 and 7 colors", flush=True)
+    find('[data-lab="bell"]').click()
+    expect(find("#bellRead")).to_have_text("Score 2.12132 · Above 2")
+    center("#clockLab")
+    capture("clock-bell")
+    page.reload()
+    expect(find('[data-pane="bell"]')).to_be_visible()
+    find('[data-keep="0"]').click()
+    expect(find("#bellRead")).to_contain_text("1.23744")
+    find('[data-keep="80"]').click()
+    expect(find("#bellRead")).to_contain_text("Below 2")
+    find("#bellAxis").select_option("tuned")
+    expect(find("#bellRead")).to_contain_text("Above 2")
+    expect(find("#bellThreshold")).to_contain_text(f"{100*math.sqrt(3/5):.2f}%")
+    find('[data-bell="payload"]').click()
+    find('[data-keep="0"]').click()
+    expect(find("#bellRead")).to_contain_text("2.04918")
+    expect(find("#bellThreshold")).to_contain_text("every arrow")
+    find("#bellCopy").select_option("full")
+    expect(find("#bellThreshold")).to_contain_text("83.33%")
+    find("#bellAxis").select_option("fixed")
+    expect(find("#bellRead")).to_contain_text("1.74768")
+    expect(find("#bellThreshold")).to_contain_text("83.69%")
+    for n in (4, 6, 12, 100):
+        B = 1+math.comb(n, 2)
+        z, x = (B-2)/B, math.comb(n-1, 2)/B
+        p, r = math.comb(n, 3)/(n*B), math.comb(n-1, 3)/(n*B)
+        find("#bellSize").fill(str(n))
+        for channel in ("full", "arrows"):
+            find("#bellCopy").select_option(channel)
+            for axes in ("tuned", "fixed"):
+                find("#bellAxis").select_option(axes)
+                for frac in (0, 17, 94, 100):
+                    find("#bellKeep").fill(str(frac))
+                    keep = frac/100
+                    find('[data-bell="order"]').click()
+                    tilt = math.atan2(keep*x, z) if axes == "tuned" else math.pi/4
+                    score = 2*(z*math.cos(tilt)+keep*x*math.sin(tilt))
+                    expect(find("#bellRead")).to_contain_text(f"{score:.5f}")
+                    find('[data-bell="payload"]').click()
+                    b = keep if channel == "full" else 1
+                    tilt = math.atan2(p, b*r if axes == "tuned" else r)
+                    score = 2*(1-p-(1-b)*(p-r)+math.cos(tilt)*b*r+math.sin(tilt)*p)
+                    expect(find("#bellRead")).to_contain_text(f"{score:.5f}")
+    find('#clockLab a[href="#emergence/44"]').click()
+    find('.derivation a[href="#proof/ClockNetwork.OrderBell.six_threshold"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.OrderBell.six_threshold")
+    goto("time?lab=bell")
+    print("PASS: order and payload Bell scores at four sizes, both channels and both axes", flush=True)
+    goto("time?lab=bell&test=neighbors")
+    expect(find('[data-bell="neighbors"]')).to_have_attribute("aria-pressed", "true")
+    expect(find("#bellRead")).to_have_text("Score 2.02604 · Above 2")
+    expect(find("#bellThreshold")).to_contain_text("71.43%")
+    center('[data-pane="bell"]')
+    capture("clock-neighbors")
+    find('[data-keep="0"]').click()
+    expect(find("#bellRead")).to_contain_text("1.93490")
+    find("#bellAxis").select_option("tuned")
+    expect(find("#bellThreshold")).to_contain_text("44.30%")
+    find("#bellKeep").fill("44")
+    expect(find("#bellRead")).to_contain_text("At 2")
+    find("#bellKeep").fill("45")
+    expect(find("#bellRead")).to_contain_text("Above 2")
+    page.reload()
+    expect(find('[data-bell="neighbors"]')).to_have_attribute("aria-pressed", "true")
+    for n in (3, 4, 5, 6, 7, 12, 51, 100):
+        find("#bellSize").fill(str(n))
+        B = 1+math.comb(n, 2)
+        k = n-2
+        if n == 4:
+            a, d, c, s = 24/25, -7/25, 4/5, 3/5
+        else:
+            a, d, c = 1, 0, min(1, n/(2*k))
+            s = math.sqrt(1-c*c)
+        for pct in (0, 44, 72, 100):
+            b = pct/100
+            find("#bellKeep").fill(str(pct))
+            pair = a*a+2*a*c-c*c+b*(s*s-d*d-2*d*s)
+            value = 2+((n-1)*(4*(c-1)+k*(pair-2))+4*math.comb(n-1, 3)*(a-1))/(n*B)
+            expect(find("#bellRead")).to_contain_text(f"{value:.5f}")
+        find("#bellAxis").select_option("tuned")
+        r = (k+5)/3
+        for pct in (0, 1, 25, 50, 80, 100):
+            b = pct/100
+            find("#bellKeep").fill(str(pct))
+            disc = (k*b-2)*(b+r)+k*b*b
+            expect(find("#bellRead")).to_contain_text("Above 2" if disc > 1e-13 else "At 2")
+        find("#bellAxis").select_option("fixed")
+    find("#bellSize").fill("5")
+    find('[data-bell="trial"]').click()
+    expect(find("#bellN")).to_have_text("6 sites")
+    expect(find("#bellRead")).to_contain_text("2.44938")
+    expect(find("#bellSettings")).to_be_hidden()
+    center('[data-pane="bell"]')
+    capture("clock-trial")
+    for n in (4, 6, 14, 50, 100):
+        H = [0., 1.]
+        for j in range(1, n-1):
+            H.append(H[-1]+1/j)
+        B = 1+math.comb(n, 2)
+        J = sum(j*v*v for j, v in enumerate(H))
+        energy = (2*H[-1]-1)/J
+        tv = sum(max(1, j)*abs(v*v/J-1/B) for j, v in enumerate(H))/2
+        find("#bellSize").fill(str(n))
+        for pct in (0, 17, 80, 100):
+            find("#bellKeep").fill(str(pct))
+            expect(find("#trialEnergy")).to_have_text(f"{energy:.6f}")
+            expect(find("#trialTV")).to_have_text(f"{100*tv:.2f}%")
+            score = math.sqrt(2)*(1+pct/100*sum((j-1)*v*v for j, v in enumerate(H))/J)
+            expect(find("#bellRead")).to_contain_text(f"{score:.5f}")
+    find('#clockLab a[href="#emergence/55"]').click()
+    find('.derivation a[href="#proof/ClockNetwork.EdgeBell.physical_cutoff"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.EdgeBell.physical_cutoff")
+    goto("time?lab=bell&test=trial")
+    expect(find("#trialEnergy")).to_have_text("0.048109")
+    print("PASS: two neighbors, constructive cutoffs, odd sizes and equal-energy trials", flush=True)
+    goto("time?lab=memory")
+    expect(find('[data-lab="memory"]')).to_have_attribute("aria-pressed", "true")
+    expect(find("#memoryRead")).to_contain_text("2.005832")
+    center("#clockLab")
+    capture("clock-memory")
+    # Matrix elements from the independent partial trace at n=6, q=4.
+    cells = find("#answerCells td")
+    means = {"00": (-13/48, 13/48, 11/24), "01": (-13/48, -229/384, 229/384),
+             "10": (229/384, 13/48, 229/384), "11": (229/384, -229/384, -3/8)}
+    for questions, (x, y, c) in means.items():
+        find(f'[data-ask="{questions}"]').click()
+        for completion in (0, 374, 990, 994, 995, 1000):
+            find("#memoryEta").fill(str(completion))
+            eta = completion/1000
+            expect(find("#memoryRead")).to_contain_text(f"{eta*eta*389/192:.6f}")
+            expect(find("#memoryStat")).to_contain_text("Above" if eta >= .994 else "Within")
+            values = cells.evaluate_all("els => els.map(t => Number(t.dataset.p))")
+            assert len(values) == 9 and abs(sum(values)-1) < 1e-12
+            for i, a in enumerate((0, 1, -1)):
+                for j, b in enumerate((0, 1, -1)):
+                    mass = (eta/2 if a else 1-eta)*(eta/2 if b else 1-eta)
+                    assert abs(values[3*i+j]-mass*(1+a*x+b*y+a*b*c)) < 1e-12
+        for switch, energy, pair in [("a", "0.5", "50%"), ("b", "0.5", "50%"),
+                                     ("both", "1", "100%"), ("read", "0", "25%")]:
+            find(f'[data-force="{switch}"]').click()
+            expect(find("#memoryEnergy")).to_have_text(energy)
+            expect(find("#memoryPair")).to_have_text(pair)
+            assert cells.evaluate_all("els => els.map(t => Number(t.dataset.p))") == values
+    find('[data-eta="995"]').click()
+    find("#memoryBudget summary").click()
+    expect(find("#biasCost")).to_contain_text("0.00000")
+    find("#biasA").fill("36")
+    find("#biasB").fill("0")
+    expect(find("#biasCost")).to_contain_text("0.52000")
+    find("#biasShared").check()
+    expect(find("#biasA")).to_be_disabled()
+    expect(find("#biasCost")).to_contain_text("1.00000")
+    center("#memoryBudget")
+    capture("clock-bias")
+    find("#memoryBudget summary").click()
+    find('#clockLab a[href="#emergence/64"]').click()
+    find('.derivation a[href="#proof/ClockNetwork.Notebook.switches"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Notebook.switches")
+    goto("time?lab=memory")
+    print("PASS: memory tables, supported settings, all-trial statistics and switch costs", flush=True)
+
+    goto("time?lab=twins")
+    expect(find('[data-lab="twins"]')).to_have_attribute("aria-pressed", "true")
+    expect(find("#twinN")).to_have_value("6")
+    expect(find("#twinA")).to_have_value("1")
+    expect(find("#twinWhy")).to_contain_text("0.213")
+    expect(find("#twinPass")).to_have_text("No common orbit")
+    expect(find("#twinVisibility")).to_have_text("96.88%")
+    expect(find("#twinCurrent")).to_have_text("0")
+    expect(find("#twinAgree")).to_have_text("32.813%")
+    expect(find("#twinMax")).to_have_text("25.000%.")
+    expect(find("#twinCompare")).to_contain_text("too often")
+    find("#twinP").fill("99")
+    expect(find("#twinCompare")).to_contain_text("inconclusive")
+    expect(find("#twinPass")).to_have_text("No common orbit")
+    find("#twinP").fill("50")
+    center("#twinChart")
+    capture("clock-twins")
+
+    def answers():
+        return page.eval_on_selector_all("#twinChart [data-answer]",
+                                         "items => items.map(x => +x.dataset.prob)")
+
+    origin = answers()
+    for percent in (0, 41, 100):
+        find("#twinP").fill(str(percent))
+        assert origin == answers()
+        expect(find("#twinPass")).to_contain_text(
+            {0: "reverse", 41: "No common", 100: "forward"}[percent])
+    expect(find("#twinCurrent")).to_have_text("0.0079661")
+    expect(find("#twinStep")).to_have_text("42.9877")
+    find("#twinEnergy summary").click()
+    expect(find("#twinW")).to_have_text("0.9842667")
+    expect(find("#twinFloor")).to_have_text("0.01198856")
+    expect(find("#twinCopy")).to_have_text("3.299149")
+    find('[data-forward="0"]').click()
+    expect(find("#twinWitness")).to_contain_text("blind")
+    find("#twinEnergy summary").click()
+    find('[data-forward="50"]').click()
+    find('[data-meter="balanced"]').click()
+    expect(find("#twinPass")).to_contain_text("One orbit")
+    expect(find("#twinAgree")).to_have_text("25.000%")
+    assert abs(sum(answers())-1) < 1e-12
+    center("#twinChart")
+    capture("clock-twins-balanced")
+    goto("time?lab=twins&test=matched")
+    expect(find('[data-meter="matched"]')).to_have_attribute("aria-pressed", "true")
+    for percent in (0, 10, 49, 50, 72, 90, 100):
+        find("#twinP").fill(str(percent))
+        expect(find("#twinWhy")).to_contain_text("reverse" if percent < 50 else "forward")
+        expect(find("#twinCompare")).to_contain_text("attains")
+        gain = max(percent, 100-percent)/100
+        assert abs(answers()[1] - (1+gain)/6) < 1e-12
+        expect(find("#twinMax")).to_have_text(f"{100*(1+gain)/6:.3f}%.")
+    find("#twinP").fill("50")
+    # Values from the independent physical matrix calculation.
+    points = [(3, .2087121525, .842792202, .000836171252),
+              (4, .08503130474, .913712100, 9.49777594e-05),
+              (5, .04280187368, .949585128, 1.6675043e-05),
+              (6, .02436039595, .968780894, 3.89687151e-06)]
+    for n, delta, visibility, weak in points:
+        find("#twinN").select_option(str(n))
+        for name, fringe in (("wall", visibility), ("local", weak), ("balanced", .5), ("matched", .5)):
+            find(f'[data-meter="{name}"]').click()
+            for t in range(n):
+                find("#twinA").select_option(str(t))
+                probs = answers()
+                assert len(probs) == n and abs(sum(probs)-1) < 1e-12
+                for j, value in enumerate(probs):
+                    expected = (1+fringe*math.cos(2*math.pi*(t-j)/n))/n
+                    assert abs(value-expected) < 2e-10
+                assert probs.index(max(probs)) == t
+            assert abs(float(find("#twinDelta").text_content())-delta) < 1e-7
+    goto("time?lab=twins&test=local")
+    expect(find("#twinVisibility")).to_have_text("3.897 ppm")
+    find("#twinN").select_option("12")
+    find("#twinA").select_option("11")
+    assert len(answers()) == 12 and abs(sum(answers())-1) < 1e-12
+    find("#twinN").select_option("6")
+    expect(find("#twinA")).to_have_value("5")
+    find("#twinA").select_option("1")
+    goto("emergence/84")
+    find('.derivation a[href="#proof/ClockNetwork.Resonance.six_separation"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Resonance.six_separation")
+    goto("proof/ClockNetwork.Resonance.nearby_clock")
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Resonance.nearby_clock")
+    goto("time?lab=twins")
+    print("PASS: two stationary rings, orbit test, guessing ceiling and all four readouts", flush=True)
+    goto("time?lab=register")
+    expect(find("#bankD")).to_have_value("6")
+    expect(find("#bankA")).to_have_value("1")
+    expect(find("#bankLag")).to_have_value("0")
+    expect(find("#bankSize")).to_have_text("5")
+    expect(find("#bankStep")).to_have_text("42.9877")
+    expect(find("#bankHit")).to_have_text("100.00%")
+    expect(find("#bankTest")).to_have_text("100.00%")
+    center("#bankTable")
+    capture("clock-register")
+
+    def register_table(d, lag, intact):
+        cells = page.eval_on_selector_all("#bankTable [data-cell]", "xs => xs.map(x => +x.dataset.prob)")
+        assert len(cells) == d*d
+        for t in range(d):
+            assert abs(sum(cells[d*t:d*(t+1)])-1) < 1e-12
+            for j in range(d):
+                mass = intact if (t-j) % d == lag else 0
+                assert abs(cells[d*t+j] - (mass+(1-intact)/d)) < 1e-12
+        return cells
+
+    perfect = register_table(6, 0, 1)
+    find('[data-bank="time"]').click()
+    assert perfect == register_table(6, 0, 1)
+    expect(find("#bankHit")).to_have_text("100.00%")
+    expect(find("#bankTest")).to_have_text("16.67%")
+    goto("time?lab=register&test=energy")
+    expect(find("#bankHit")).to_have_text("16.67%")
+    expect(find("#bankTest")).to_have_text("16.67%")
+    register_table(6, 0, 0)
+    find("#bankB").fill("70")
+    expect(find("#bankHit")).to_have_text("75.00%")
+    expect(find("#bankTest")).to_have_text("75.00%")
+    for d in range(2, 13):
+        find("#bankD").select_option(str(d))
+        find("#bankA").select_option(str(d-1))
+        expect(find("#bankSize")).to_have_text(str(d-1))
+        expect(find("#bankPairs circle")).to_have_count(2*d*(d-1))
+        for lag in range(d):
+            find("#bankLag").select_option(str(lag))
+            register_table(d, lag, .7)
+            expect(find("#bankCaption")).to_contain_text(f"B reads {d-1-lag} with")
+    goto("time?lab=register&test=time")
+    expect(find("#bankTest")).to_have_text("8.33%")
+    register_table(12, 11, 1)
+    find("#bankD").select_option("6")
+    expect(find("#bankA")).to_have_value("5")
+    expect(find("#bankLag")).to_have_value("5")
+    find("#bankLag").select_option("0")
+    find("#bankA").select_option("1")
+    find('[data-bank="shared"]').click()
+    find('[data-pane="register"] summary').click()
+    center("#bankPairs")
+    capture("clock-levels")
+    find('[data-pane="register"] summary').click()
+    goto("emergence/89")
+    find('.derivation a[href="#proof/ClockNetwork.Register.five_needed"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Register.five_needed")
+    goto("time?lab=register")
+    print("PASS: clock banks with two to twelve labels, every offset and both kinds of copy", flush=True)
+    goto("time?lab=selection")
+    expect(find("#selectionTicks")).to_have_text("6")
+    expect(find("#selectionGap")).to_have_text("0.5359")
+    expect(find("#selectionPass")).to_have_text("81.33%")
+    expect(find("#selectionCertificate")).to_contain_text("certifies entanglement")
+    center("#selectionChart")
+    capture("clock-selection")
+    for ticks in range(2, 13):
+        find("#selectionD").fill(str(ticks))
+        rate = 4*math.sin(math.pi/(2*ticks))**2
+        for ratio in (50, 100, 105, 200, 350):
+            find("#selectionA").fill(str(ratio))
+            gap = min(ratio/100-1, ratio/100*rate)
+            expect(find("#selectionGap")).to_have_text("—" if ratio < 100 else f"{gap:.4f}")
+            expect(find("#selectionWave")).to_have_text(f"{ratio/100*rate:.4f}")
+            if ratio <= 100:
+                expect(find("#selectionPass")).to_have_text("—")
+            else:
+                for error in (0, 10, 100):
+                    find("#selectionE").fill(str(error))
+                    lower = max(0, 1-error/100/gap)
+                    got = float(find("#selectionPass").text_content().strip("%"))/100
+                    assert -1e-10 <= lower-got <= .0001001
+    find("#selectionD").fill("6")
+    find("#selectionA").fill("200")
+    find("#selectionE").fill("10")
+    goto("emergence/94")
+    find('.derivation a[href="#proof/ClockNetwork.Selection.twice_spacing"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Selection.twice_spacing")
+    goto("time?lab=selection")
+    print("PASS: selection threshold, competing errors and mixed-state bound for 2–12 ticks", flush=True)
+    find('#clockIndex a[href="#emergence/27"]').click()
+    find('.derivation a[href="#proof/ClockNetwork.Records.universal_iff"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Records.universal_iff")
+    find('.module-scope a[href="#emergence/27"]').click()
+    find(".page-picker select").select_option("25")
+    expect(find("#detail h1")).to_contain_text("hiding the clocks")
+    goto("library?q=two+hands+without&book=time&type=guide")
+    expect(find(".hit").first).to_have_attribute("href", "#emergence/17")
+    goto("emergence/23")
+    find('#detail .related a[href="#check/time/check_clock_wall"]').click()
+    expect(find("#detail h1")).to_contain_text("check_clock_wall")
+    print("PASS: local clock labs, setup controls, intervention limits and derivation links", flush=True)
+    goto("arrow")
+    expect(find("#overall")).to_have_text("56.4%")
+    find("#field").fill("1")
+    expect(find("#overall")).to_have_text("50%")
+    expect(find("#conditional")).to_have_text("No signs")
+    goto("order")
+    expect(find("#routeBad")).to_have_text("1")
+    expect(find("#routeCount")).to_have_text("7")
+    find("#routeSize").fill("3")
+    expect(find("#routeLoss")).to_have_text("0%")
+    print("PASS: network toggle and three analytic controls", flush=True)
+
+    goto("internal")
+    expect(find("#internal .resource-links").first).to_contain_text("29 pages")
+    expect(find("#internal .resource-links").first).to_contain_text("7 checks")
+    goto("internal?lab=force")
+    expect(find("#force0")).to_have_text("50%")
+    expect(find("#force1")).to_have_text("50%")
+    center(".switch-bars")
+    capture("switch-force")
+    for angle, p, q in ((0,0,100), (60,25,75), (90,50,50), (180,100,0)):
+        find("#forceAngle").fill(str(angle))
+        expect(find("#force0")).to_have_text(f"{p}%")
+        expect(find("#force1")).to_have_text(f"{q}%")
+        assert find(".switch-bars strong").all_text_contents()[:2] == ["0%", "100%"]
+    find("#forceAngle").fill("90")
+    find('[data-switch="force"] a').click()
+    expect(find("#detail .symbol")).to_have_text("Coherence.same_natural_opposite_predictions")
+    goto("internal?lab=loop")
+    for size, prior in ((6,100), (20,100), (2,50), (17,0), (30,1)):
+        find("#loopSites").fill(str(size))
+        find("#loopShare").fill(str(prior))
+        d = prior * 2**(-size) / 100
+        assert math.isclose(float(find("#loopMillion").text_content()), d*1e6, rel_tol=5e-5)
+        assert math.isclose(float(find("#loopExcess").text_content()), d, rel_tol=5e-4)
+    find("#loopSites").fill("20")
+    find("#loopShare").fill("100")
+    expect(find("#loopStory")).to_contain_text("could miss it")
+    center("#loopShare")
+    capture("switch-loop")
+    goto("internal?lab=control")
+    for eta in (0, .001, .02, .2, 1, 5):
+        find("#controlEta").fill(str(eta))
+        expect(find("#controlField")).to_have_text(f"{.73*.83/(.73+eta):.4f}")
+        for sel, e in (("Read",eta), ("Clamp",0)):
+            actual = float(find("#control"+sel).text_content().rstrip("%"))
+            assert abs(actual - 50*(1+.83/math.hypot(.73+e,.83))) <= .0051
+        if eta == 0:
+            expect(find("#controlStory")).to_contain_text("no longer unique")
+    find("#controlEta").fill("0.2")
+    goto("library?book=internal&type=page&q=transverse+term")
+    find('a.hit[href="#page/internal/27"]').click()
+    expect(find("#detail h1")).to_contain_text("price of an internal choice")
+    goto("page/internal/21")
+    expect(find(".manuscript img")).to_have_count(1)
+    goto("check/internal/autonomous")
+    expect(find("#detail h2 + pre")).to_contain_text("max_projector_error")
+    goto("proof/Certification.certified")
+    expect(find("#detail .symbol")).to_have_text("Certification.certified")
+    print("PASS: reading vs forcing, loop odds, controller calibration, intervention proofs and figures", flush=True)
+
+    page.keyboard.press("/")
+    query = find("#query")
+    expect(query).to_be_focused()
+    query.fill("transverse")
+    expect(find("#library")).to_be_visible()
+    expect(find("#bookFilter")).to_have_value("internal")
+    find("#reset").click()
+    expect(find("#bookFilter")).to_have_value("")
+    query.fill("QuantumMatching.density_matching")
+    hit = find("#results a").first
+    expect(hit).to_have_attribute("href", "#proof/QuantumMatching.density_matching")
+    find('#types button[data-type="lean"]').click()
+    expect(find("#resultCount")).to_contain_text("1 result ")
+    hit.click()
+    expect(find("#detail .symbol")).to_have_text("QuantumMatching.density_matching")
+    find(".signature summary").click()
+    expect(find(".signature pre")).to_contain_text("PosSemidef")
+    expect(find(".deps")).to_contain_text("Quot.sound")
+    page.evaluate("scrollTo(0, 0)")
+    capture("proof")
+    find("#wrap").click()
+    expect(find(".file-bar + pre")).to_have_class("wrap")
+    page.go_back()
+    expect(query).to_have_value("QuantumMatching.density_matching")
+    expect(find("#library")).to_be_visible()
+    find("#reset").click()
+    find("#bookFilter").select_option("choice")
+    find('#types button[data-type="page"]').click()
+    expect(find("#results a")).to_have_count(10)
+    query.fill("matching inequality")
+    expect(find('a.hit[href="#page/choice/4"]')).to_be_visible()
+    find('a.hit[href="#page/choice/4"]').click()
+    expect(find(".manuscript")).to_contain_text("Matching inequality")
+    assert find(".manuscript math").count() > 10
+    capture("manuscript")
+    find("#detail details summary").first.click()
+    expect(find("#detail details pre")).to_contain_text(r"\pi_{ij}")
+    find(".page-picker select").select_option("5")
+    expect(find("#detail h1")).to_contain_text("sharp descriptions")
+    goto("library?type=page&book=arrow&q=Scaled+signal")
+    find('a.hit[href="#page/arrow/11"]').click()
+    expect(find(".figure-text[open] p").last).to_contain_text("Scaled signal")
+    assert find(".manuscript img").evaluate("img => img.complete && img.naturalWidth > 1000")
+    goto("library?type=check&book=loops&q=complex+density")
+    expect(hit).to_have_attribute("href", "#check/loops/check_swap")
+    hit.click()
+    expect(find("#detail pre").first).to_contain_text("4.16e-16")
+    goto("library?type=lean")
+    expect(find(".hit")).to_have_count(30)
+    find("#more").click()
+    expect(find(".hit")).to_have_count(60)
+    query.fill("no-such-name-xyz012340987")
+    expect(find(".empty")).to_be_visible()
+    find("#reset").click()
+    expect(find(".hit").first).to_have_attribute("href", "#phase")
+    print("PASS: search, filters, proof assumptions, back, source, MathML and reference output", flush=True)
+
+    goto("demo/arrow")
+    frame = page.frame_locator("iframe")
+    expect(frame.locator("#prob")).to_contain_text("56.4")
+    frame.locator("#single").click()
+    expect(frame.locator("#prob")).to_contain_text("50")
+    goto("demo/order")
+    expect(frame.locator("#best")).to_have_text("1 / 7")
+    frame.locator("#shape").select_option("line")
+    expect(frame.locator("#best")).to_have_text("0")
+    print("PASS: both original sandboxed explorers responded", flush=True)
+    goto("library?type=media&q=compare+their+clocks")
+    find('a.hit[href="#film/dobby"]').click()
+    for film in ("dobby", "scout", "original"):
+        if film != "dobby":
+            goto("film/" + film)
+        video = find("video")
+        expect(video).to_be_visible()
+        video.evaluate("v => { v.muted = true; v.textTracks[0].mode = 'showing'; }")
+        find("[data-cue='2']").click()
+        page.wait_for_function("""() => {
+            const v = document.querySelector('video');
+            const track = v.textTracks[0];
+            return !v.paused && !v.error && v.readyState >= 3 && v.videoWidth > 0 &&
+                track.cues?.length > 10 && v.currentTime > track.cues[2].startTime + .2 &&
+                track.activeCues?.length > 0;
+        }""", timeout=10000)
+        video.evaluate("v => v.pause()")
+        print("PASS:", film, "seek and captioned playback", flush=True)
+
+    page.set_viewport_size({"width": 390, "height": 844})
+    goto("overview")
+    capture("mobile")
+    find(".menu").click()
+    expect(find("#content")).to_have_attribute("inert", "")
+    page.keyboard.press("Escape")
+    expect(find(".menu")).to_be_focused()
+    find(".menu").click()
+    find("#chapters a[href='#choice']").click()
+    expect(find("#choice")).to_be_visible()
+    assert not find("#content").evaluate("main => main.inert")
+    expect(find("#chapters")).to_be_hidden()
+    fit()
+    goto("cost")
+    find('[data-links="01 01 01"]').click()
+    expect(find("#sixShape")).to_have_text("No connected cover")
+    expect(find("#sixRing path")).to_have_count(3)
+    center("#sixPresets")
+    capture("mobile-six")
+    fit()
+    find('button[data-mode="two"]').click()
+    find('button[data-freeze="yes"]').click()
+    find('[data-cell="15"]').click()
+    expect(find("#swapRing .split")).to_have_count(4)
+    center(".swap-figures")
+    capture("mobile-grid")
+    find("#offsetBits").fill("1")
+    expect(find("#phaseArc .tip")).to_have_count(2)
+    center(".prediction")
+    capture("mobile-record")
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection"):
+        goto(f"time?lab={name}")
+        expect(find(f'[data-pane="{name}"]')).to_be_visible()
+        if name == "register":
+            center("#bankTable")
+        if name == "selection":
+            center("#selectionChart")
+        fit()
+        capture("mobile-clock-" + name)
+    for mode in ("neighbors", "trial"):
+        goto(f"time?lab=bell&test={mode}")
+        center("#bellChart")
+        capture(f"mobile-clock-{mode}")
+        fit()
+    page.set_viewport_size({"width": 320, "height": 910})
+    for lab in ("force", "loop", "control"):
+        goto(f"internal?lab={lab}")
+        expect(find(f'[data-switch="{lab}"]')).to_be_in_viewport()
+        capture("mobile-switch-" + lab)
+        fit()
+    goto("time")
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection"):
+        find(f'[data-lab="{name}"]').click()
+        if name == "register":
+            find('[data-pane="register"] summary').click()
+            for source in ("shared", "time", "energy"):
+                find(f'[data-bank="{source}"]').click()
+                fit()
+            find('[data-pane="register"] summary').click()
+        if name == "twins":
+            for meter in ("wall", "balanced", "matched", "local"):
+                find(f'[data-meter="{meter}"]').click()
+                find("#twinEnergy summary").click()
+                fit()
+                find("#twinEnergy summary").click()
+        if name == "memory":
+            find("#memoryBudget summary").click()
+            fit()
+            find("#memoryBudget summary").click()
+        if name == "records":
+            find("#recordSetup summary").click()
+            fit()
+            find("#recordSetup summary").click()
+        fit()
+    find('[data-lab="bell"]').click()
+    for mode in ("neighbors", "trial"):
+        find(f'[data-bell="{mode}"]').click()
+        fit()
+    page.set_viewport_size({"width": 390, "height": 844})
+    goto("proof/RingResult.operational_iff")
+    center(".proof-links")
+    expect(find('.uses a[href="#proof/RingResult.greatest"]')).to_be_visible()
+    capture("mobile-relations")
+    goto("ring/10")
+    capture("mobile-barrier")
+    for route in ["page/choice/5", "page/feedback/38", "page/feedback/60",
+                  "proof/RingCorners.two_leaf", "source/studies/formal/QuantumMatching.lean"]:
+        goto(route)
+        expect(find("#detail")).to_be_visible()
+        fit()
+    goto("library?type=lean&q=ring")
+    expect(hit).to_contain_text("Ring")
+    capture("mobile-search")
+    fit()
+    if all_routes:
+        goto("overview")
+        scan_routes(page)
+    if canceled_media:
+        print("Aborted media reads during seeking or page changes:", canceled_media)
+    assert not errors, errors
+    assert not external, external
+    print("PASS: mobile navigation, long equations, no console errors, unexpected failures or external requests")
+    page.close()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--url", default=DOC.as_uri())
+    parser.add_argument("--channel", help="Use an installed Chromium channel, e.g. chrome")
+    parser.add_argument("--screenshots", type=Path)
+    parser.add_argument("--all", action="store_true", help="Check every text view and local link")
+    args = parser.parse_args()
+    if not __debug__:
+        raise SystemExit("Run with assertions enabled")
+    with sync_playwright() as playwright:
+        instance = playwright.chromium.launch(channel=args.channel)
+        try:
+            run(instance, args.url, args.screenshots, args.all)
+        finally:
+            instance.close()

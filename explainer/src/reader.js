@@ -1,0 +1,1038 @@
+(() => {
+  "use strict";
+
+  const $ = (selector, el = document) => el.querySelector(selector);
+  const $$ = (selector, el = document) => [...el.querySelectorAll(selector)];
+  const esc = text => String(text).replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+  const filename = path => path.split("/").pop();
+  const stem = path => filename(path).replace(/\.\w+$/, "");
+  const data = JSON.parse($("#archive").textContent);
+  const {books, modules, checks, explorers, films, support, ring} = data;
+  const derivations = {
+    cost: {parts:ring, name:"Ring cost proof", start:"ring/", index:"#proofIndex", file:"RING_COST.md"},
+    time: {parts:data.emergence, name:"Stationary clocks", start:"emergence/", index:"#clockIndex", file:"EMERGENCE.md"}
+  };
+  const clockTopics = [
+    [1, "Choosing an order"], [7, "Signals across the ring"],
+    [12, "Stability and reuse"], [17, "Measuring a duration"],
+    [22, "Finding a direction"], [28, "Hidden ground states"],
+    [34, "A bit and its copy"], [41, "Interference of orders"],
+    [45, "Preparing the clock"], [51, "Two neighbors"],
+    [57, "Internal observers"], [63, "Cost of a choice"],
+    [65, "Two stationary rings"], [70, "Energy and static copies"],
+    [72, "Current and calibration"], [74, "The direction test"],
+    [76, "A clock for both signs"], [79, "Reading one neighborhood"],
+    [81, "How well can clocks agree?"], [85, "Perfect clocks from many rings"]
+  ];
+  function groups(parts, key) {
+    if (key !== "time") return [[null,parts]];
+    return clockTopics.map(([n,title], j) => [title,parts.slice(n-1,(clockTopics[j+1]?.[0] || parts.length+1)-1)]);
+  }
+  const rows = [];
+  const byRoute = new Map();
+  const keys = Object.keys(books);
+  const kinds = {all: "All", guide: "Guides", page: "Pages", lean: "Lean", check: "Checks",
+                 media: "Media", source: "Source"};
+  const sections = ["Which phase targets can be reached together?",
+                    "What information survives a change of clock?",
+                    "When do responses require an order?",
+                    "What can observers change?"];
+  const filmTitles = {dobby: "Quantum clocks with Dobby", scout: "Quantum clocks with Scout",
+                      original: "The quantum clock puzzle"};
+  const filmId = film => film.path.includes("/") ? film.path.split("/")[0] : "original";
+  const detail = $("#detail");
+  const query = $("#query");
+  const library = $("#library");
+  const filter = $("#bookFilter");
+  let searchType = "all";
+  let results = [];
+  let shown = 0;
+  let lastLibrary = "";
+  let priorHit;
+  let pending;
+  let activeTerms = [];
+  let indexed = false;
+
+  function add(route, book, type, title, text, note, target) {
+    if (byRoute.has(route)) throw Error("Duplicate entry " + route);
+    const fresh = (type === "lean" || type === "source") &&
+      (target?.m || target)?.path?.startsWith("studies/formal/");
+    if (fresh) note += " · New formal work";
+    const row = {route, book, type, title, text, note, target, fresh};
+    rows.push(row);
+    byRoute.set(route, row);
+    return row;
+  }
+  function link(route, label, className = "") {
+    return `<a class="${className}" href="#${esc(route)}">${esc(label)}</a>`;
+  }
+  function browse(k, type, label) {
+    return link(`library?book=${k}&type=${type}`, label);
+  }
+  function label(k) {
+    return k ? books[k].short : "Collection";
+  }
+  function pdf(k, n = 1) {
+    return `<a href="../${books[k].path}.pdf#page=${n}">PDF ↗</a>`;
+  }
+  function original(path, text) {
+    return `<a href="../${esc(path)}">${esc(text)} ↗</a>`;
+  }
+
+  function prepare() {
+    const map = $("#map");
+    const inventory = [];
+    keys.forEach((k, i) => {
+      const b = books[k];
+      const item = $("#" + k);
+      b.number = String(i + 1).padStart(2, "0");
+      b.short = $(`#chapters a[href="#${k}"]`).textContent.slice(2).trim();
+      b.title = $("h1", item).textContent;
+      b.summary = $(".summary", item).textContent;
+      b.moduleList = modules.filter(m => m.book === k);
+      b.proofs = b.moduleList.reduce((n, m) => n + m.declarations.length, 0);
+      b.checks = checks.filter(c => c.book === k).length;
+      add(k, k, "guide", b.title, item.textContent, item.dataset.kind);
+      filter.add(new Option(b.number + "  " + b.short, k));
+
+      if (i % 3 === 0 && sections[i / 3]) {
+        map.insertAdjacentHTML("beforeend", `<h3>${sections[i / 3]}</h3>`);
+      }
+      map.insertAdjacentHTML("beforeend", `<a href="#${k}" class="summary-link">
+        <span>${b.number}</span><strong>${esc(b.short)}</strong>
+        <p>${esc(b.summary)}</p><b aria-hidden="true">→</b></a>`);
+      const resources = [
+        browse(k, "page", b.pages.length + " pages"),
+        browse(k, "lean", b.proofs + " Lean results"),
+        browse(k, "check", b.checks + (b.checks === 1 ? " check" : " checks")),
+      ];
+      const extension = derivations[k];
+      const nav = `<div class="resource-links">${extension ? link(extension.start + 1,
+        k === "cost" ? "Read the proof →" : "New derivation →") : ""}
+        ${resources.join("")}${pdf(k)}</div>`;
+      inventory.push(`<tr><td>${link(k, b.short)}</td>${resources.map(l => "<td>" + l + "</td>").join("")}</tr>`);
+      item.insertAdjacentHTML("afterbegin", `<div class="kicker">${b.number} <i></i> ${esc(item.dataset.kind)}</div>`);
+      $(".summary", item).insertAdjacentHTML("afterend", nav);
+      item.insertAdjacentHTML("beforeend", `<div class="related">
+          <h2>Explore the evidence</h2>
+          <p>${link("page/" + k + "/1", k === "cost" ? "Original proof attempt →" : "Read the full manuscript →")} ${pdf(k)}</p>
+          <details><summary>${b.pages.length} pages in this manuscript</summary>
+          <ol class="directory">${b.pages.map((p, j) => `<li>${link(`page/${k}/${j+1}`, p.title)}</li>`).join("")}</ol></details>
+          <details><summary>${b.proofs} named Lean results · ${b.moduleList.length} source file${b.moduleList.length === 1 ? "" : "s"}</summary>
+          <ul class="directory">${b.moduleList.map(m => `<li>${link("source/" + m.path, filename(m.path))} (${m.declarations.length})</li>`).join("")}</ul></details>
+          <details><summary>Programs and reference outputs</summary>
+          <ul class="directory">${checks.filter(c => c.book === k).map(c => `<li>${link(`check/${k}/${stem(c.path)}`, filename(c.path))}</li>`).join("")}</ul></details>
+        </div>
+        <nav class="prev-next" aria-label="Adjacent studies">
+          ${i ? link(keys[i-1], "← " + label(keys[i-1])) : link("overview", "← Overview")}
+          ${i+1 < keys.length ? link(keys[i+1], $("#chapters a[href='#" + keys[i+1] + "']").textContent.slice(2).trim() + " →") : link("evidence", "Evidence and limits →")}
+        </nav>`);
+    });
+    $("#inventory").innerHTML = `<table><thead><tr><th>Study</th><th>Manuscript</th><th>Formal results</th><th>Programs</th></tr></thead><tbody>${inventory.join("")}</tbody></table>`;
+    add("evidence", "", "guide", "Evidence and limits", $("#evidence").textContent, "Verification");
+    for (const pane of $$("#clockLab [data-pane]")) {
+      add("time?lab=" + pane.dataset.pane, "time", "guide", $("h3", pane).textContent,
+        pane.textContent, "Interactive clock experiment");
+    }
+    for (const panel of $$("#internal [data-switch]")) {
+      add("internal?lab=" + panel.dataset.switch, "internal", "guide", $("h3",panel).textContent,
+        panel.textContent, "Interactive switch experiment");
+    }
+    for (const [key, {parts, name, start, index}] of Object.entries(derivations)) {
+      for (const part of parts) {
+        const article = document.createElement("article");
+        article.innerHTML = part.html;
+        // The TeX annotation in MathML repeats the same formula as the visible layout.
+        for (const node of $$("math", article)) node.replaceWith(" " + $("annotation",node).textContent + " ");
+        add(start + part.n, key, "guide", part.title, article.textContent,
+          name + " · " + part.n + " / " + parts.length, part);
+      }
+      $(index).innerHTML = groups(parts, key).map(([title, chapters]) => {
+        const items = chapters.map(p => `<li>${link(start + p.n, p.title)}</li>`).join("");
+        return title ? `<section><h3>${esc(title)}</h3><ol start="${chapters[0].n}">${items}</ol></section>` : items;
+      }).join("");
+    }
+    for (const k of keys) {
+      books[k].pages.forEach((p, j) => {
+        const body = [p.tex, ...p.figures.flatMap(f => [f.alt, f.text])].join("\n");
+        add(`page/${k}/${j+1}`, k, "page", p.title, body, "Page " + (j + 1), {page:p, n:j+1});
+      });
+    }
+    for (const m of modules) {
+      add("source/" + m.path, m.book, "source", filename(m.path), m.source, "Lean file", m);
+      const lines = m.source.split("\n");
+      for (const [name, first, last, deps, signature, uses] of m.declarations) {
+        const code = lines.slice(first-1, last).join("\n");
+        add("proof/" + name, m.book, "lean", name, code,
+            filename(m.path) + " · " + first + "–" + last, {m, first, last, deps, signature, uses, usedBy:[]});
+      }
+    }
+    for (const row of rows) {
+      if (row.type !== "lean") continue;
+      for (const dep of row.target.uses) byRoute.get("proof/" + dep).target.usedBy.push(row.title);
+    }
+    for (const c of checks) {
+      add(`check/${c.book}/${stem(c.path)}`, c.book, "check", filename(c.path),
+          c.scope.purpose + "\n" + c.output + "\n" + c.source, "Program & output", c);
+    }
+    for (const m of support) {
+      add("source/" + m.path, m.book, "source", filename(m.path), m.source, "Supporting code", m);
+    }
+    for (const e of explorers) {
+      const title = e.book === "arrow" ? "Arrow of time explorer" : "Causal order explorer";
+      add("demo/" + e.book, e.book, "media", title, e.source, "Interactive", e);
+    }
+    for (const f of films) {
+      const id = filmId(f);
+      const cues = f.captions.trim().split(/\n\s*\n/).map(block => {
+        const [, timing, ...words] = block.split("\n");
+        const [time] = timing.split(" --> ");
+        const [h,m,s] = time.replace(",", ".").split(":").map(Number);
+        const seconds = 3600*h + 60*m + s;
+        const at = Math.floor(seconds/60) + ":" + String(Math.floor(seconds%60)).padStart(2, "0");
+        return {at, seconds, text:words.join(" ")};
+      });
+      add("film/" + id, "phase", "media", filmTitles[id], cues.map(c => c.text).join(" "),
+          "Film & captions", {f, cues});
+    }
+  }
+
+  function experiments() {
+    for (const button of $$("[data-shape]")) {
+      button.onclick = () => {
+        const chain = button.dataset.shape === "chain";
+        for (const option of $$("[data-shape]")) option.setAttribute("aria-pressed", option === button);
+        $("#network").classList.toggle("chain", chain);
+        $("#networkDesc").textContent = chain ? "A and C connect only through B." :
+          "A and C are linked directly and through B. Each link carries one shared excitation.";
+        $("#networkScore").textContent = chain ? "0.250000" : "0.603553";
+        $("#routeLabel").textContent = chain ? "One route from A to C" : "Two routes from A to C";
+        $("#networkNote").textContent = chain ?
+          "A–C ceiling. Local readout can reach all three pair targets together." :
+          "A–C ceiling. No two pairs can both reach their ceilings in the draft model.";
+      };
+    }
+    function slider(id, update) {
+      const input = $("#" + id);
+      input.oninput = () => update(Number(input.value));
+      input.oninput();
+    }
+    const range = (a, b) => a === b ? a : a + "–" + b;
+    slider("stations", n => {
+      const excess = (Math.SQRT2 - 1) * 2 ** (1-n);
+      $("#stationCount").value = n;
+      $("#ceiling").textContent = (0.5 + excess).toFixed(n > 18 ? 8 : 6);
+      $("#oldRange").textContent = range(Math.ceil(n/2)-1, n-2);
+      $("#newRange").textContent = n <= 6 ? String(n - 2) : range(Math.ceil(n/2), n-2);
+      $("#tolerance").textContent = `Local parity scores 0.5, leaving ${excess.toFixed(n > 18 ? 8 : 6)} on the table. ${
+        excess <= 0.001 ? "This is within 0.001 without any extra pairs." :
+        "This strategy falls short of a 0.001 tolerance."}`;
+    });
+    const pct = x => (100*x).toFixed(2).replace(/\.?0+$/, "") + "%";
+    slider("forceAngle", theta => {
+      const contrast = theta === 90 ? 0 : Math.cos(theta * Math.PI / 180);
+      $("#forceDegrees").value = theta + "°";
+      for (const x of [0,1]) {
+        const p = (1 + (2*x-1)*contrast)/2;
+        const label = $("#force"+x);
+        label.textContent = pct(p);
+        $("b",label.parentNode).style.width = 100*p + "%";
+      }
+      $("#forceVerdict").textContent = theta === 90 ?
+        "The observed bits agree perfectly. Forcing the input has no effect on the target." :
+        (theta === 0 ? "Changing the source reproduces both observed branches." :
+        "Changing the source "+(contrast > 0 ? "raises" : "lowers")+
+        " the probability of one by "+(100*Math.abs(contrast)).toFixed(2)+" percentage points.")+
+        " Counting every trial gives a signed difference of "+pct(contrast/2)+".";
+    });
+    function loopOdds() {
+      const n = +$("#loopSites").value, prior = +$("#loopShare").value / 100;
+      const excess = prior * 2**(-n);
+      $("#loopSiteCount").value = n;
+      $("#loopSharePct").value = pct(prior);
+      $("#loopExcess").textContent = !excess ? "0" :
+        excess < .0001 ? excess.toExponential(3) : String(+excess.toPrecision(5));
+      $("#loopMillion").textContent = String(+(1e6*excess).toPrecision(5));
+      $("#loopStory").textContent = !prior ? "Without the cyclic wiring the source odds survive intact." :
+        "The extra weight is positive. "+(excess < 1e-6 ?
+        "A measurement accurate only to one part per million could miss it." :
+        "Adding one more site halves the excess.");
+    }
+    slider("loopSites",loopOdds);
+    slider("loopShare",loopOdds);
+    slider("controlEta", eta => {
+      const d=.73, h=.83, t=Math.hypot(d+eta,h);
+      const gap=4*d*eta/(t+Math.hypot(d-eta,h));
+      $("#controlEtaValue").value = eta.toFixed(3);
+      $("#controlField").textContent = (d*h/(d+eta)).toFixed(4);
+      $("#controlRead").textContent = pct((1+h/t)/2);
+      $("#controlClamp").textContent = pct((1+h/Math.hypot(d,h))/2);
+      $("#controlStory").textContent = eta === 0 ?
+        "The gap closes. The values show the limit of the symmetric ground state. At zero the ground state is no longer unique." :
+        "The pair gap is "+gap.toFixed(5)+". As η decreases, the response approaches the clamped response and the gap narrows.";
+    });
+    slider("field", g => {
+      const m = Math.sqrt(1-g*g);
+      $("#fieldValue").value = g.toFixed(2);
+      $("#nonzero").textContent = pct(m*m/4);
+      $("#conditional").textContent = m ? pct((1+m)/2) : "No signs";
+      $("#overall").textContent = pct(0.5 + m**3/8);
+    });
+    slider("routeSize", n => {
+      $("#routeSizeValue").value = n;
+      $("#routeCount").textContent = 2*n-1;
+      $("#routeBad").textContent = n-3;
+      $("#routeLoss").textContent = pct((n-3)/(2*n-1));
+    });
+    slider("attempts", n => {
+      const left = (2/3) ** n;
+      const optimum = 0.5 + (Math.SQRT2 - 1) / 8;
+      $("#attemptValue").value = n;
+      $("#cutScore").textContent = ((1-left)*optimum).toFixed(6);
+      $("#cutDelta").textContent = (left*optimum).toFixed(6);
+      $("#cutBound").textContent = left.toFixed(6);
+      $("#progressBar span").style.width = (100*(1-left)) + "%";
+      $(".progress-key span").textContent = "Completed · " + pct(1-left);
+      $(".progress-key span:last-child").textContent = "Unfinished · " + pct(left);
+      $("#progressBar").setAttribute("aria-label", `${pct(1-left)} completed, ${pct(left)} unfinished`);
+    });
+    slider("offsetBits", n => {
+      const a = Math.PI / 4, bins = 2 ** n, m = 0.5 + (Math.SQRT2 - 1) / 8;
+      const ratio = n ? Math.sin(a) / (bins * Math.sin(a / bins)) : 0.5;
+      $("#offsetValue").value = n;
+      $("#guessedScore").textContent = (m * ratio).toFixed(6);
+      $("#fullScore").textContent = (m * Math.sin(a) / a).toFixed(6);
+      const story = !n ? "Angles just above −180° and just below +180° average to 0°. Without a bit, the prediction points in the opposite direction."
+        : n === 1 ? "The first bit separates the two sides of the angle cut. The two midpoint predictions are −157.5° and +157.5°."
+        : `Each additional bit halves the uncertainty. There are ${bins} possible midpoints. Every prediction is within ${45 / bins}° of the final angle.`;
+      $("#offsetStory").textContent = story;
+      const x = t => 150 + 86 * Math.cos(t), y = t => 104 - 86 * Math.sin(t);
+      const points = Array.from({length:bins}, (_,j) => {
+        const t = n ? Math.PI - a + (2*j+1)*a/bins : 0;
+        const ray = bins <= 8 ? `<line x1="150" y1="104" x2="${x(t)}" y2="${y(t)}" />` : "";
+        const r = bins <= 8 ? 5 : bins <= 16 ? 3 : 1.7;
+        return `${ray}<circle class="tip" cx="${x(t)}" cy="${y(t)}" r="${r}" />`;
+      });
+      $("#phaseArc").innerHTML = `<title id="phaseDesc">Predictions for an initial angle of 180°. ${story}</title>
+        <circle cx="150" cy="104" r="86" fill="#fffef9" stroke="#a1bdb5" stroke-width="1.5"/>
+        <path d="M54 104H246M150 18V190" stroke="#b8ccc4" stroke-dasharray="4 4"/>
+        <path d="M${x(Math.PI-a)} ${y(Math.PI-a)} A86 86 0 0 0 ${x(Math.PI+a)} ${y(Math.PI+a)}"
+          stroke="var(--sea)" stroke-width="11" stroke-linecap="round" fill="none"/>
+        ${points.join("")}
+        <circle cx="150" cy="104" r="3.5" fill="var(--deep)" />
+        <text x="46" y="109" text-anchor="end">±180°</text><text x="254" y="109">0°</text>
+        <text x="80" y="32" text-anchor="end">135°</text><text x="80" y="185" text-anchor="end">−135°</text>`;
+    });
+    sixStations();
+    satelliteTest();
+  }
+
+  // The index is 4x + y. The two most significant bits encode x in both layouts.
+  const sixCases = {
+    miss: ["No connected cover", 15],
+    single: ["One crossing link", 15],
+    double: ["Two crossing links", 15],
+    star: ["Three-link star", 18,
+      "One hub sees all three Bell links. A dependence between three two-component vectors forces two incompatible scales."],
+    chain: ["Bent path", 19,
+      "Two cross terms must stay visible inside a two-dimensional span. Neither possible endpoint scale can sustain them."],
+    crossed: ["Crossed path", 18,
+      "The middle Bell link forces rank at most two. The two satellite tables then separate, and the determinant test rules out this path."],
+    straight: ["Straight path", 18,
+      "Four determinants would have to balance. Two shrink much faster than the other two, which makes that equality impossible."],
+    alternating: ["Alternating triangle", 20,
+      "The three assisted stations alternate with three isolated ones. One block must shrink. Four entries of the full measurement then force a contradiction."]
+  };
+
+  function sixKey(text) {
+    const codes = text.split(" ").map(s => [...s].sort().join("")).sort().join(" ");
+    return Object.hasOwn(data.layouts, codes) ? codes : null;
+  }
+
+  function sixStations() {
+    const menus = $$(".six-selects select");
+    const points = Array.from({length:6}, (_, i) =>
+      [146 + 114*Math.sin(i*Math.PI/3), 146 - 114*Math.cos(i*Math.PI/3)]);
+    for (const menu of menus) {
+      for (let a = 0; a < 6; a++) for (let b = a+1; b < 6; b++) {
+        menu.add(new Option(a + " – " + b, String(a) + b));
+      }
+      menu.onchange = () => paint(true);
+    }
+    function set(key, save = false) {
+      const codes = key.split(" ");
+      menus.forEach((m, i) => { m.value = codes[i]; });
+      paint(save);
+    }
+    function paint(save) {
+      const chosen = menus.map(m => m.value).sort();
+      const key = chosen.join(" ");
+      const {kind, detail, row, normal, term} = data.layouts[key];
+      const [name, section, why] = sixCases[kind];
+      let message = why;
+      if (kind === "miss") {
+        const i = Number(detail[0]);
+        message = `Each group connected by Bell links misses a sensing edge. For instance, the group containing station 0 misses ${i}–${(i+1)%6}.`;
+      } else if (!why) {
+        const [labs, bits] = detail.split(" ");
+        message = `Group stations 0 to 5 as ${labs}. Assign the sensing edges ${bits}, starting at 0–1. This gives the ${kind === "single" ? "four" : "five"}-laboratory experiment.`;
+      }
+      const ring = `<polygon points="${points.map(p => p.join(",")).join(" ")}"/>`;
+      let paths = "";
+      for (const edge of new Set(chosen)) {
+        const [a,b] = [...edge].map(Number);
+        const [x,y] = points[a], [u,v] = points[b];
+        const n = chosen.filter(e => e === edge).length;
+        const dx = u-x, dy = v-y, distance = Math.hypot(dx,dy);
+        const adjacent = b-a === 1 || b-a === 5;
+        for (let i = 0; i < n; i++) {
+          const offset = adjacent ? (b-a === 1 ? 1 : -1) * (34+32*i) : (i-(n-1)/2)*39;
+          const cx = (x+u)/2 - dy/distance*offset, cy = (y+v)/2 + dx/distance*offset;
+          paths += `<path d="M${x} ${y} Q${cx} ${cy} ${u} ${v}"/>`;
+        }
+      }
+      const nodes = points.map(([x,y],i) => `<g transform="translate(${x} ${y})" class="${key.includes(String(i)) ? "assisted" : "isolated"}">
+        <circle r="18"/><text y="5">${i}</text></g>`).join("");
+      $("#sixRing").innerHTML = `<title id="sixDesc">Six sensing edges. Bell pairs ${key}. ${name}.</title>${ring}${paths}${nodes}`;
+      $("#sixShape").textContent = name;
+      $("#sixReason").textContent = message;
+      $("#sixArgument").href = "#ring/" + section;
+      $("#sixArgument").textContent = "Read the argument · " + section + " →";
+      $("#sixWitness").textContent = "After reordering and symmetry · " + normal;
+      $("#sixProof").href = "#proof/RingSix." + row;
+      $("#sixProof").textContent = `Lean row ${row.slice(4).replace("_", "·")} · term ${term} →`;
+      for (const b of $$("[data-links]")) b.setAttribute("aria-pressed", b.dataset.links === key);
+      if (save) history.replaceState(null, "", "#cost?layout=" + key.replaceAll(" ", "+"));
+    }
+    for (const b of $$("[data-links]")) b.onclick = () => set(b.dataset.links, true);
+    set("02 04 24");
+    showLayout = set;
+  }
+  let showLayout;
+
+  function satelliteTest() {
+    const layouts = {
+      one: {ref:5, order:"PAQC", digits:"abdc", links:["AC"], axis:"cd",
+        sites:{P:[32,143], A:[160,33], Q:[288,143], C:[160,253]}},
+      two: {ref:2, order:"PACQB", digits:"atbdd", links:["AB","CB"], axis:"td",
+        sites:{P:[30,158], A:[84,36], C:[236,36], Q:[290,158], B:[160,253]}}
+    };
+    const bits = i => i.toString(2).padStart(2,"0");
+    const pair = i => `(${bits(i >> 2)}, ${bits(i & 3)})`;
+    const outer = a => a === "P" || a === "Q";
+    let mode = "one", cell = 15, frozen = false;
+    const grid = $("#cellGrid");
+    const labels = [0,1,2,3].map(i => `<span>${bits(i)}</span>`).join("");
+    grid.innerHTML = `<span>x / y</span>${labels}`;
+    for (let i=0; i<4; i++) {
+      grid.insertAdjacentHTML("beforeend", `<span>${bits(i)}</span>`);
+      for (let j=0; j<4; j++) {
+        const button = document.createElement("button");
+        const z = 4*i+j;
+        button.dataset.cell = z;
+        button.onclick = () => { cell = z; paint(); };
+        grid.append(button);
+      }
+    }
+    const buttons = $$("button",grid);
+    grid.onkeydown = e => {
+      const step = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-4,ArrowDown:4}[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const next = cell+step;
+      if (buttons[next] && (Math.abs(step) === 4 || (next >> 2) === (cell >> 2))) {
+        buttons[next].click();
+        buttons[next].focus();
+      }
+    };
+    for (const b of $$("[data-mode]")) b.onclick = () => { mode = b.dataset.mode; paint(); };
+    for (const b of $$("[data-freeze]")) b.onclick = () => { frozen = b.dataset.freeze === "yes"; paint(); };
+
+    function paint() {
+      const {ref,order,digits,links,axis,sites} = layouts[mode];
+      for (const b of $$("[data-mode]")) b.setAttribute("aria-pressed", b.dataset.mode === mode);
+      for (const b of $$("[data-freeze]")) b.setAttribute("aria-pressed", (b.dataset.freeze === "yes") === frozen);
+      $("#wordAxes").textContent = `x = ab   ·   y = ${axis}`;
+      buttons.forEach((button,z) => {
+        const corner = z === 0 || z === 15;
+        const name = z === ref ? "reference" : corner ? "constant" : "ordinary";
+        button.setAttribute("aria-pressed", z === cell);
+        button.setAttribute("aria-label", `Cell ${pair(z)}, ${name}`);
+        button.tabIndex = z === cell ? 0 : -1;
+        button.textContent = z === ref ? "✧" : corner ? "○" : "·";
+        button.className = name;
+      });
+      const bit = (site,d) => ((outer(site) && frozen ? ref : cell) >> (3-("ab"+axis).indexOf(d))) & 1;
+      const line = (a,b,cls) => `<path class="${cls}" d="M${sites[a]}L${sites[b]}"/>`;
+      const badge = ([x,y],r,txt,cls) => `<g transform="translate(${x} ${y})" class="${cls}">
+        <circle r="${r}"/><text dy=".35em">${txt}</text></g>`;
+      const bad = [], description = [];
+      let svg = links.map(([a,b]) => line(a,b,"aux")).join("");
+      for (let i=0; i<order.length; i++) {
+        const a = order[i], b = order[(i+1)%order.length], d = digits[i];
+        const u = bit(a,d), v = bit(b,d);
+        const mismatched = u !== v;
+        const along = t => sites[a].map((x,j) => x*(1-t) + sites[b][j]*t);
+        description.push(`${a} to ${b}, bit ${d}, ${u} and ${v}`);
+        if (mismatched) bad.push(a + "–" + b);
+        svg += line(a,b,mismatched ? "split" : "sense");
+        svg += badge(along(.29),11,u,mismatched ? "wrong" : "digit");
+        svg += badge(along(.71),11,v,mismatched ? "wrong" : "digit");
+        svg += badge(along(.5),12,d,"letter");
+      }
+      svg += [...order].map(a => badge(sites[a],21,a,outer(a) ? "outer" : "lab")).join("");
+      $("#swapRing").innerHTML = `<title id="swapDesc">${description.join(". ")}. Bell links ${links.join(", ")}.</title>` + svg;
+      $("#swapResult").textContent = bad.length ? `${bad.length} mismatched edge${bad.length === 1 ? "" : "s"}` : "All endpoints agree";
+      $("#swapTest").textContent = `T(${pair(cell)}, ${pair(frozen ? ref : cell)})`;
+      $("#swapWhy").textContent = bad.length ?
+        `${bad.join(", ")} ${bad.length === 1 ? "has" : "have"} conflicting bits. The input lies outside the signal code. The local effects still have to sum to the identity here.` :
+        frozen ? (cell === ref ? "This is the reference word. Choose (11, 11) to see what changes at the satellites." :
+          "Only the internal bit t differs from the reference. Neither P nor Q sees it. Choose (11, 11) to see a mismatch.") :
+        `Both ends use the same word. Freeze P and Q at ${pair(ref)} to see which endpoint labels change.`;
+    }
+    paint();
+  }
+
+  function codeBlock(text, first = 0) {
+    // Keep the source selectable without copying line numbers.
+    const body = first ? text.split("\n").map((line, i) =>
+      `<span data-line="${first+i}">${esc(line)}</span>`).join("\n") : esc(text);
+    return `<pre tabindex="0"><code>${body}</code></pre>`;
+  }
+  function toolbar(text, links) {
+    return `<div class="file-bar"><span>${esc(text)}</span><div>${links}</div></div>`;
+  }
+  function scope(m) {
+    const links = m.scope.pages.map(n => link(`page/${m.book}/${n}`, "p. " + n));
+    if (m.scope.part) {
+      const {parts, start} = derivations[m.book];
+      const p = parts[m.scope.part - 1];
+      links.unshift(link(start + p.n, "Derivation " + p.n + " · " + p.title));
+    }
+    if (m.scope.purpose) return `<aside class="module-scope">
+      <p>${esc(m.scope.purpose)}</p><div>Related text · ${links.join(" · ")}</div></aside>`;
+    return `<aside class="module-scope">
+      <p><strong>In ${esc(filename(m.path))}</strong> · ${esc(m.scope.checked)}</p>
+      <p><strong>Outside the module</strong> · ${esc(m.scope.outside)}</p>
+      <div>Related text · ${links.join(" · ")}</div>
+    </aside>`;
+  }
+  function derivation(row) {
+    const {n, title, html, tex} = row.target;
+    const {parts, start, name, file} = derivations[row.book];
+    const prev = n === 1 ? link(row.book,"← Overview") : link(start + (n-1), "← Previous");
+    const next = n === parts.length ? link(row.book,"Overview →") : link(start + (n+1), "Next →");
+    const related = books[row.book].moduleList.filter(m => m.scope.part === n);
+    const examples = checks.filter(m => m.book === row.book && m.scope.part === n);
+    const declarations = related.reduce((total,m) => total + m.declarations.length, 0);
+    const options = groups(parts, row.book).map(([topic, chapters]) => {
+      const choices = chapters.map(p => `<option value="${p.n}"${n === p.n ? " selected" : ""}>${p.n} · ${esc(p.title)}</option>`).join("");
+      return topic ? `<optgroup label="${esc(topic)}">${choices}</optgroup>` : choices;
+    }).join("");
+    detail.innerHTML += `<div class="page-picker">
+        ${prev}<select aria-label="Jump to ${row.book === 'cost' ? 'ring proof' : 'clock derivation'} section">${options}
+        </select>${next}
+      </div>
+      <div class="kicker">${name} <i></i> ${n} / ${parts.length}</div>
+      <h1>${esc(title)}</h1>
+      <article class="manuscript derivation">${html}</article>
+      <nav class="prev-next step-nav" aria-label="Proof navigation">${prev}
+        ${n < parts.length ? link(start+(n+1), parts[n].title + " →") : next}</nav>
+      <div class="related">
+        <h2>Check this step</h2>
+        ${examples.map(c => `<p>${link("check/" + row.book + "/" + stem(c.path),filename(c.path))} ${esc(c.scope.purpose)}</p>`).join("")}
+        <details><summary>${related.length} Lean file${related.length === 1 ? "" : "s"} · ${declarations} named results</summary>
+        ${related.map(m => `<p>${link("source/"+m.path,filename(m.path))} ${esc(m.scope.checked)}</p>`).join("")}</details>
+        <details class="tex"><summary>Markdown and equations</summary>${codeBlock(tex)}</details>
+        <p class="caption">${original("studies/formal/" + file,"Complete derivation")} ${link(row.book,"Return to the study guide")}</p>
+      </div>`;
+    $(".page-picker select", detail).onchange = e => location.hash = start + e.target.value;
+    wrapMath();
+  }
+  function revision(k,n) {
+    if (k === "time") {
+      const part = data.emergence[([1,22,17,21,11,9,9,9,18,20,24,25,10,12,14,1][n-1] || 1)-1];
+      return `<p class="revision">New local clock model · ${link("emergence/" + part.n, part.title)}</p>`;
+    }
+    if (k !== "cost" && k !== "readout") return "";
+    if (k === "readout") return `<p class="revision">Later result · ${link("cost","The formal extension sharpens the lower bound for N ≥ 4 and settles N = 6.")}</p>`;
+    const part = ring[[1,6,8,9,10,7,10,13][n-1]-1];
+    return `<p class="revision">Original proof attempt · This page predates the Lean proof. Read
+      ${link("ring/" + part.n, part.title)} in the new derivation.</p>`;
+  }
+  function manuscript(row) {
+    const {page, n} = row.target;
+    const k = row.book;
+    const {path, pages} = books[k];
+    const prev = n === 1 ? link(k, "← Guide") : link(`page/${k}/${n-1}`, "← Previous");
+    const next = n === pages.length ? link(k, "Guide →") : link(`page/${k}/${n+1}`, "Next →");
+    const related = books[k].moduleList.filter(m => m.scope.pages.includes(n));
+    const examples = checks.filter(c => c.book === k && c.scope.pages.includes(n));
+    detail.innerHTML += `<div class="page-picker">
+        ${prev}<select aria-label="Jump to manuscript page">${
+          pages.map((p,i) => `<option value="${i+1}"${n === i+1 ? " selected" : ""}>${i+1} · ${esc(p.title)}</option>`).join("")
+        }</select>${next}
+      </div>
+      <div class="kicker">Manuscript · ${n} / ${pages.length}${page.section ? " · Section " + esc(page.section) : ""}</div>
+      <h1>${esc(page.title)}</h1>
+      <div class="resource-links">${browse(k, "page", "All pages")}${browse(k, "lean", "Lean proofs")}${browse(k, "check", "Checks")}${pdf(k, n)}</div>
+      ${revision(k,n)}<article class="manuscript">${page.html}</article>
+      ${page.figures.map(f => `<details class="figure-text"><summary>Figure description and labels</summary>
+        <p>${esc(f.alt)}</p><p class="caption">${esc(f.text)}</p></details>`).join("")}
+      ${derivations[k] ? `<details><summary>Related formal work · ${related.length} modules</summary>
+        <ul class="directory">${related.map(m => `<li>${link("source/"+m.path, filename(m.path))}</li>`).join("")}</ul></details>` :
+        related.length ? `<div class="related"><h2>Related formal work</h2>${
+        related.map(m => link("source/" + m.path, filename(m.path) + " →") + scope(m)).join("")
+      }</div>` : ""}
+      ${examples.length ? `<div class="related"><h2>Related computations</h2>${
+        examples.map(c => `<p>${link(`check/${k}/${stem(c.path)}`, filename(c.path))} ${esc(c.scope.purpose)}</p>`).join("")
+      }</div>` : ""}
+      <details class="tex"><summary>LaTeX for this page</summary>${codeBlock(page.tex)}</details>
+      <p class="caption">Reflowed from ${original(path + ".tex", filename(path) + ".tex")}. For the original layout, see the ${pdf(k,n)}.</p>
+      <nav class="prev-next" aria-label="Page navigation">${prev}${next}</nav>`;
+    $(".page-picker select", detail).onchange = e => location.hash = `page/${k}/${e.target.value}`;
+    wrapMath();
+  }
+  function wrapMath() {
+    for (const node of $$('math[display="block"], table', detail)) {
+      const wrap = document.createElement(node.localName === "math" ? "span" : "div");
+      wrap.className = node.localName === "math" ? "formula" : "table-wrap";
+      node.before(wrap);
+      wrap.append(node);
+    }
+  }
+  function fitMath() {
+    // Inline MathML is indivisible. Give only oversized expressions a
+    // scrollable line and keep ordinary formulas on the text baseline.
+    const paper = $(".manuscript", detail);
+    if (!paper) return;
+    const changes = [];
+    for (const math of $$('math[display="inline"]', paper)) {
+      if (math.closest("table")) continue;
+      const parent = math.closest("p,li,h2,article");
+      const wrapped = math.parentElement.classList.contains("long-math");
+      const wide = math.getBoundingClientRect().width > parent.clientWidth - 1;
+      if (wrapped !== wide) changes.push([math, wide]);
+    }
+    for (const [math, wide] of changes) {
+      if (wide) {
+        const wrap = document.createElement("span");
+        wrap.className = "formula long-math";
+        math.before(wrap);
+        wrap.append(math);
+      } else math.parentElement.replaceWith(math);
+    }
+  }
+  function proofLinks(uses, usedBy) {
+    if (!uses.length && !usedBy.length) return "";
+    const group = (heading, refs, style) => !refs.length ? "" :
+      `<div class="${style}"><h3>${heading} <span>${refs.length}</span></h3>
+        <ul>${refs.map(name => `<li>${link("proof/" + name, name)}</li>`).join("")}</ul></div>`;
+    return `<nav class="proof-links" aria-label="Related Lean theorems">
+      ${group("Uses", uses, "uses")}${group("Used by", usedBy, "used-by")}
+      <p class="caption">Named results referenced in the checked statements and proof terms, including through auxiliary proofs. Definitions and external libraries are omitted.</p>
+    </nav>`;
+  }
+  function proof(row) {
+    const {m, first, last, deps, signature} = row.target;
+    const assumptions = deps === "-" ? "No axioms" : deps.split(",").join(" · ");
+    const index = m.declarations.findIndex(d => d[0] === row.title);
+    const near = pos => m.declarations[pos] && "proof/" + m.declarations[pos][0];
+    detail.innerHTML += `<div class="kicker">Lean · ${esc(row.note)}</div>
+      <h1 class="symbol">${esc(row.title)}</h1>
+      <div class="resource-links">${link("source/" + m.path, "Full module")}${browse(m.book,"lean","Proofs in this study")}${original(m.path, "Original file")}</div>
+      <p class="deps"><strong>Axiom dependencies</strong> ${esc(assumptions)}</p>
+      <details class="signature"><summary>Lean statement with section parameters and hypotheses</summary>${codeBlock(signature)}</details>
+      ${toolbar("Lean 4.24.0 · lines " + first + "–" + last, '<button id="wrap">Wrap lines</button>')}
+      ${codeBlock(row.text, first)}
+      ${proofLinks(row.target.uses, row.target.usedBy)}
+      <p class="caption">This is the declaration as written. Section variables, definitions and earlier hypotheses appear in ${link("source/" + m.path, filename(m.path))}. The <a href="#${m.book}">study guide</a> explains the scope of the proof.</p>
+      ${scope(m)}
+      <nav class="prev-next" aria-label="Nearby declarations">
+        ${near(index-1) ? link(near(index-1), "← Previous proof") : link("source/" + m.path, "← Module")}
+        ${near(index+1) ? link(near(index+1), "Next proof →") : link("source/" + m.path, "Module →")}
+      </nav>`;
+    wrapButton();
+  }
+  function wrapButton() {
+    $("#wrap").onclick = e => {
+      const wrapping = $(".file-bar + pre", detail).classList.toggle("wrap");
+      e.currentTarget.textContent = wrapping ? "Scroll lines" : "Wrap lines";
+    };
+  }
+  function source(row) {
+    const m = row.target;
+    const imports = m.scope?.part ? [...m.source.matchAll(/^import (?:Formal\.)?(\w+)$/gm)]
+      .map(([,name]) => link("source/studies/formal/" + name + ".lean", name)) : [];
+    const list = m.declarations ?
+      `<details><summary>${m.declarations.length} declarations in this module</summary><ul class="directory">
+        ${m.declarations.map(d => `<li>${link("proof/" + d[0],d[0])}</li>`).join("")}</ul></details>` : "";
+    detail.innerHTML += `<div class="kicker">${row.note}</div><h1>${esc(row.title)}</h1>
+      <div class="resource-links">${browse(row.book, "source", "Study sources")}${original(m.path, "Original file")}</div>
+      ${m.scope ? scope(m) : ""}
+      ${imports.length ? `<p class="caption">Local imports · ${imports.join(" · ")}</p>` : ""}${list}
+      ${toolbar(m.path, '<button id="wrap">Wrap lines</button>')}
+      ${codeBlock(m.source, 1)}`;
+    wrapButton();
+  }
+  function check(row) {
+    const c = row.target;
+    const interpreter = c.path.endsWith(".py") ? "python3 -Werror" : "node";
+    const drift = c.path.endsWith("check_swap.py") ?
+      " The new run printed a maximum error of 4.72e−16. The archived run below printed 4.16e−16. Both pass the 2e−12 tolerance." :
+      c.book === "internal" ? " Reference values come from the supplied checks.json. Diagonalization and logarithms can differ in the final digits across platforms." : "";
+    const supporting = support.filter(p => p.book === c.book && c.source.includes("from " + stem(p.path) + " import"));
+    const files = supporting.map(p => link("source/" + p.path, filename(p.path)));
+    const demo = c.path.endsWith("explorer_test.js") ? link("demo/" + c.book, "Explore in browser") : "";
+    detail.innerHTML += `<div class="kicker">Computational check</div><h1>${esc(row.title)}</h1>
+      <div class="resource-links">${browse(row.book, "check", "Checks in this study")}${files.join("")}${demo}${original(c.path, "Original program")}</div>
+      ${scope(c)}
+      <p class="caption">Run <code>${esc(interpreter + " " + row.title)}</code> in <code>${esc(c.path.slice(0, -row.title.length))}</code>.${drift}</p>
+      <h2>Reference output</h2>${codeBlock(c.output)}
+      <details open><summary>Program source</summary>${codeBlock(c.source,1)}</details>`;
+  }
+
+  function media(row) {
+    const e = row.target;
+    if (!e.f) {
+      detail.innerHTML += `<div class="file-bar"><h1>${esc(row.title)}</h1>${original(e.path, "Open standalone")}</div>
+        <iframe title="${esc(row.title)}" sandbox="allow-scripts"></iframe>
+        <p class="caption">Original interactive supplied with the ${link(e.book, label(e.book))} study.
+        ${link("check/" + e.book + "/explorer_test", "Read the logic checks")}.</p>`;
+      $("iframe", detail).srcdoc = e.source;
+      return;
+    }
+    const {f,cues} = e;
+    const vtt = "WEBVTT\n\n" + f.captions.replace(/(\d\d:\d\d:\d\d),(\d{3})/g, "$1.$2");
+    detail.innerHTML += `<div class="kicker">Film · Illustration</div><h1>${esc(row.title)}</h1>
+      <video controls playsinline preload="none" src="${f.path}.mp4" poster="${f.path}.jpg">
+        <track kind="captions" label="English" srclang="en" src="data:text/vtt;charset=utf-8,${encodeURIComponent(vtt)}">
+      </video>
+      <div class="resource-links"><a href="${f.path}.mp4">Video ↗</a><a href="${f.path}.srt">Captions ↗</a>
+        ${link("phase","Read the argument")}${link("library?type=media","Other films and explorers")}</div>
+      <h2>Transcript</h2><p class="caption">Select a line to play from that time. The film needs the accompanying MP4 file.</p>
+      <div class="transcript">${cues.map((cue,i) => `<button data-cue="${i}"><time>${cue.at}</time><span>${esc(cue.text)}</span></button>`).join("")}</div>`;
+    const video = $("video", detail);
+    $(".transcript",detail).onclick = event => {
+      const btn = event.target.closest("[data-cue]");
+      if (!btn) return;
+      video.currentTime = cues[btn.dataset.cue].seconds;
+      video.play().catch(() => {
+        $(".caption",detail).textContent = "Playback unavailable. Check that the video is beside the guide and supported in this browser.";
+      });
+      video.scrollIntoView({block:"center"});
+    };
+    video.ontimeupdate = () => {
+      const active = cues.findLastIndex(c => c.seconds <= video.currentTime);
+      $(".transcript .playing",detail)?.classList.remove("playing");
+      $(`[data-cue="${active}"]`,detail)?.classList.add("playing");
+    };
+  }
+
+  function openDetail(row) {
+    const back = lastLibrary ? link(lastLibrary, "← Search results") : "";
+    detail.innerHTML = `<div class="crumb">${back}${link(row.book, label(row.book))}${
+      browse(row.book, row.type, kinds[row.type])}</div>`;
+    ({page:manuscript, guide:derivation, lean:proof, source, check, media})[row.type](row);
+    if (activeTerms.length) {
+      if (row.type === "page" || row.type === "guide") {
+        const found = highlight($(".manuscript",detail));
+        for (const figure of $$(".figure-text", detail)) {
+          const match = activeTerms.every(t => normalize(figure.textContent).includes(t));
+          if (match && highlight(figure)) figure.open = true;
+        }
+        if (!found && !$(".figure-text[open]",detail) && highlight($(".tex pre", detail))) {
+          $(".tex",detail).open = true;
+        }
+      }
+      if (row.type === "check" || row.type === "lean" || row.type === "source") {
+        $$("pre",detail).forEach(highlight);
+      }
+      if ($(".transcript",detail)) highlight($(".transcript",detail));
+    }
+  }
+
+  const mathWords = {
+    "π":"pi", "ρ":"rho", "θ":"theta", "ω":"omega", "σ":"sigma", "δ":"delta",
+    "ε":"epsilon", "λ":"lambda", "γ":"gamma", "α":"alpha", "β":"beta",
+    "√":"sqrt", "∑":"sum", "≤":"le", "≥":"ge", "→":"to", "∈":"in"
+  };
+  function normalize(text) {
+    return text.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "")
+      .replace(/[πρθωσδελγαβ√∑≤≥→∈]/g, s => " " + mathWords[s] + " ")
+      .replace(/[^\p{Letter}\p{Number}]+/gu, " ").trim();
+  }
+  function indexRows() {
+    if (indexed) return;
+    for (const r of rows) {
+      r.heading = normalize(r.title);
+      r.search = normalize([r.title, r.note, label(r.book), r.text,
+                            r.target?.signature, r.target?.scope?.checked, r.target?.scope?.outside,
+                            r.target?.deps?.replace("-", "no axioms")].join(" "));
+    }
+    indexed = true;
+  }
+  function highlightRE() {
+    if (!activeTerms.length) return null;
+    const tokens = activeTerms.slice(0,16).sort((a,b) => b.length-a.length);
+    // All tokens contain only Unicode letters and numbers after normalization.
+    for (const [sym, word] of Object.entries(mathWords)) if (tokens.includes(word)) tokens.push(sym);
+    return new RegExp(tokens.join("|"), "giu");
+  }
+  function highlight(node) {
+    const re = highlightRE();
+    if (!node || !re) return false;
+    const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    const changed = [];
+    while (walker.nextNode()) {
+      const text = walker.currentNode;
+      if (!text.parentElement.closest("math,mark") && text.data.search(re) >= 0) changed.push(text);
+    }
+    for (const text of changed) {
+      const parts = [];
+      let i = 0;
+      for (const match of text.data.matchAll(re)) {
+        const mark = document.createElement("mark");
+        mark.textContent = match[0];
+        parts.push(text.data.slice(i, match.index), mark);
+        i = match.index + match[0].length;
+      }
+      text.replaceWith(...parts, text.data.slice(i));
+    }
+    return !!changed.length;
+  }
+  function excerpt(r) {
+    let body = r.text;
+    if (r.type === "guide" && r.book && !r.target && !activeTerms.length) body = books[r.book].summary;
+    if (r.type === "check" && !activeTerms.length) body = r.target.scope.purpose;
+    if (r.type === "source" && r.target.scope) body = r.target.scope.checked + "\n" + body;
+    if (r.type === "page") {
+      body = body.replace(/\\(?:sub|textbf|heading|hd|result|emph|small|begin|end)\b/g, " ")
+        .replace(/[$\{\}]/g, " ");
+    }
+    if (r.type === "media" && r.route.startsWith("demo/")) {
+      body = body.replace(/<style>[\s\S]*?<\/style>|<[^>]+>/g, " ");
+    }
+    body = body.replace(/\s+/g, " ").trim();
+    const re = highlightRE();
+    const start = Math.max(0, (re ? body.search(re) : 0) - 55);
+    const end = start + 185;
+    return (start ? "…" : "") + body.slice(start, end) + (end < body.length ? "…" : "");
+  }
+  function moreResults() {
+    const batch = results.slice(shown, shown+30);
+    const fragment = document.createDocumentFragment();
+    for (const row of batch) {
+      const a = document.createElement("a");
+      a.href = "#" + row.route;
+      a.className = "hit" + (row.type === "lean" ? " lean" : "");
+      a.innerHTML = `<div><span>${esc(kinds[row.type])}</span>${esc(label(row.book))} · ${esc(row.note)}</div>
+        <strong>${esc(row.title)}</strong><p>${esc(excerpt(row))}</p>`;
+      if (activeTerms.length) highlight(a);
+      fragment.appendChild(a);
+    }
+    $("#results").appendChild(fragment);
+    shown += batch.length;
+    $("#more").hidden = shown >= results.length;
+  }
+  function search() {
+    indexRows();
+    const phrase = normalize(query.value);
+    activeTerms = [...new Set(phrase.split(" ").filter(Boolean))];
+    const matches = [];
+    const counts = Object.fromEntries(Object.keys(kinds).map(k => [k,0]));
+    for (const row of rows) {
+      if (filter.value === "new" ? !row.fresh : filter.value && row.book !== filter.value) continue;
+      if (activeTerms.some(t => !row.search.includes(t))) continue;
+      counts[row.type]++;
+      counts.all++;
+      if (searchType !== "all" && row.type !== searchType) continue;
+      row.score = !phrase ? 0 :
+        (row.heading === phrase ? 100 : row.heading.startsWith(phrase) ? 45 :
+         row.heading.includes(" " + phrase) ? 35 : row.heading.includes(phrase) ? 15 : 0) +
+        (row.search.includes(phrase) ? 5 : 0) +
+        activeTerms.filter(t => row.heading.includes(t)).length * 3 +
+        (row.type === "guide" ? 2 : row.type === "page" ? 1 : 0);
+      matches.push(row);
+    }
+    const layout = sixKey(phrase);
+    if (layout && (!filter.value || filter.value === "cost")) {
+      const {kind, normal} = data.layouts[layout];
+      counts.guide++;
+      counts.all++;
+      if (searchType === "all" || searchType === "guide") matches.push({
+        type:"guide", route:"cost?layout=" + layout.replaceAll(" ", "+"), book:"cost",
+        note:"Six stations · three Bell pairs", title:layout + " · " + sixCases[kind][0],
+        text:"Inspect this placement, its reduction to " + normal + " and the exact Lean case.",
+        score:200
+      });
+    }
+    results = matches.sort((a,b) => b.score-a.score);
+    for (const btn of $$("#types button")) {
+      btn.setAttribute("aria-pressed", btn.dataset.type === searchType);
+      $("span",btn).textContent = counts[btn.dataset.type].toLocaleString("en-US");
+    }
+    const n = results.length;
+    $("#resultCount").textContent = `${n.toLocaleString("en-US")} result${n === 1 ? "" : "s"}` +
+      (query.value ? " for “" + query.value + "”" : "");
+    $("#results").replaceChildren();
+    if (!n) {
+      $("#results").innerHTML = '<p class="empty">Try a shorter phrase, a theorem name or a different study. Each word must occur somewhere in one result.</p>';
+    }
+    shown = 0;
+    moreResults();
+  }
+
+  function menu(open) {
+    document.body.classList.toggle("menu-open", open);
+    $("#content").inert = open;
+    $(".menu").setAttribute("aria-expanded", open);
+    $(".menu").setAttribute("aria-label", open ? "Close chapters" : "Show chapters");
+    if (open) ($("#chapters a[aria-current]") || $("#chapters a")).focus();
+  }
+
+  function render(typing = false) {
+    clearTimeout(pending);
+    const [path, options] = (location.hash.slice(1) || "overview").split("?");
+    const params = new URLSearchParams(options);
+    const row = byRoute.get(path);
+    const k = row?.book || "";
+    const isLibrary = path === "library";
+    let title = row?.title || "Overview";
+    let screen;
+    menu(false);
+    detail.replaceChildren();
+    if (isLibrary) {
+      if (!typing) {
+        query.value = params.get("q") || "";
+        searchType = Object.hasOwn(kinds,params.get("type")) ? params.get("type") : "all";
+        filter.value = [...keys, "new"].includes(params.get("book")) ? params.get("book") : "";
+      }
+      title = "Search the collection";
+      lastLibrary = location.hash.slice(1);
+      screen = library;
+      search();
+    } else if (row && (row.type !== "guide" || row.target)) {
+      screen = detail;
+      openDetail(row);
+    } else {
+      query.value = "";
+      activeTerms = [];
+      lastLibrary = "";
+      searchType = "all";
+      filter.value = "";
+      screen = row ? $("#" + path) : $("#overview");
+    }
+    for (const child of $("#content").children) {
+      if (child.tagName !== "FOOTER") child.hidden = child !== screen;
+    }
+    for (const a of $$("#chapters a")) {
+      a.removeAttribute("aria-current");
+      const active = isLibrary ? (searchType === "media" ? "library?type=media" : "library") :
+        k || screen.id;
+      if (a.getAttribute("href") === "#" + active) {
+        a.setAttribute("aria-current", "page");
+        const rect = a.getBoundingClientRect();
+        if (rect.bottom > innerHeight || rect.top < 75) a.scrollIntoView({block:"nearest"});
+      }
+    }
+    document.title = title + " · Quantum clock networks";
+    fitMath();
+    if (!typing && isLibrary && priorHit?.hash === location.hash) {
+      while (shown <= priorHit.index && shown < results.length) moreResults();
+      const match = $("#results").children[priorHit.index];
+      if (match) {
+        match.focus({preventScroll:true});
+        match.scrollIntoView({block:"center"});
+        return;
+      }
+    }
+    if (!typing) $("#content").focus({preventScroll:true});
+    const layout = path === "cost" && sixKey(params.get("layout") || "");
+    if (layout) {
+      showLayout(layout);
+      $("#sixLab").scrollIntoView({block:"start"});
+    } else if (path === "time" && showClockLab(params.get("lab"), params.get("test"))) {
+      $("#clockLab").scrollIntoView({block:"start"});
+    } else if (path === "internal" && ["force","loop","control"].includes(params.get("lab"))) {
+      $(`[data-switch="${params.get("lab")}"]`).scrollIntoView({block:"start"});
+    } else scrollTo(0,0);
+  }
+
+  function updateSearch() {
+    priorHit = undefined;
+    const params = new URLSearchParams();
+    if (searchType !== "all") params.set("type", searchType);
+    if (filter.value) params.set("book", filter.value);
+    if (query.value) params.set("q", query.value);
+    const hash = "#library" + (params.size ? "?" + params : "");
+    if (!location.hash.startsWith("#library")) history.pushState(null, "", hash);
+    else history.replaceState(null, "", hash);
+    render(true);
+  }
+
+  function listeners() {
+    for (const [type,name] of Object.entries(kinds)) {
+      const btn = document.createElement("button");
+      btn.dataset.type = type;
+      btn.innerHTML = name + " <span></span>";
+      btn.onclick = () => { searchType = type; updateSearch(); };
+      $("#types").appendChild(btn);
+    }
+    filter.onchange = updateSearch;
+    query.oninput = () => {
+      clearTimeout(pending);
+      pending = setTimeout(updateSearch, 100);
+    };
+    $("#searchForm").onsubmit = e => { e.preventDefault(); updateSearch(); };
+    $("#reset").onclick = () => {
+      filter.value = "";
+      query.value = "";
+      searchType = "all";
+      updateSearch();
+      query.focus();
+    };
+    $("#more").onclick = () => {
+      const i = shown;
+      moreResults();
+      $("#results").children[i]?.focus({preventScroll:true});
+    };
+    $("#results").onclick = event => {
+      const hit = event.target.closest(".hit");
+      if (hit) priorHit = {hash:location.hash, index:[...$("#results").children].indexOf(hit)};
+    };
+    $(".menu").onclick = () => menu(!document.body.classList.contains("menu-open"));
+    $(".veil").onclick = () => { menu(false); $(".menu").focus(); };
+    $(".skip").onclick = e => { e.preventDefault(); $("#content").focus(); };
+    $("#chapters").onclick = e => {
+      if (e.target.closest("a")) menu(false);
+    };
+    document.addEventListener("keydown", e => {
+      const writing = e.target === query || e.target.tagName === "SELECT";
+      if ((!writing && e.key === "/") || ((e.metaKey || e.ctrlKey) && e.key === "k")) {
+        e.preventDefault();
+        menu(false);
+        query.focus();
+        query.select();
+      }
+      if (e.key === "Escape") {
+        if (document.body.classList.contains("menu-open")) {
+          menu(false);
+          $(".menu").focus();
+        } else if (e.target === query && !query.value) query.blur();
+      }
+    });
+    addEventListener("hashchange", () => render());
+    addEventListener("resize", () => {
+      if (innerWidth > 950 && document.body.classList.contains("menu-open")) menu(false);
+      fitMath();
+    });
+  }
+  prepare();
+  const showClockLab = createClockLab(data.clocks);
+  experiments();
+  listeners();
+  render();
+})();

@@ -1,0 +1,19 @@
+Full H n=3 q=2 dim=1000 local commutator entries=40
+Standing waves n=3 q=2 spacing=0.2087121525
+Full H n=4 q=3 dim=50625 local commutator entries=1800
+Standing waves n=4 q=3 spacing=0.08503130474
+Full H n=5 q=2 dim=100000 local commutator entries=4000
+Standing waves n=5 q=2 spacing=0.04280187368
+Standing waves n=6 q=4 spacing=0.02436039595
+d= 2 slots per bank= 1 step=128.96312 labels=1 copy test=0.5000000 copied time RMS=0.0172254
+d= 3 slots per bank= 2 step= 85.97541 labels=1 copy test=0.3333333 copied time RMS=0.0281290
+d= 4 slots per bank= 3 step= 64.48156 labels=1 copy test=0.2500000 copied time RMS=0.0385172
+d= 5 slots per bank= 4 step= 51.58525 labels=1 copy test=0.2000000 copied time RMS=0.0487208
+d= 6 slots per bank= 5 step= 42.98771 labels=1 copy test=0.1666667 copied time RMS=0.0588359
+d= 7 slots per bank= 6 step= 36.84661 labels=1 copy test=0.1428571 copied time RMS=0.0689016
+d= 8 slots per bank= 7 step= 32.24078 labels=1 copy test=0.1250000 copied time RMS=0.0789367
+d= 9 slots per bank= 8 step= 28.65847 labels=1 copy test=0.1111111 copied time RMS=0.0889516
+d=10 slots per bank= 9 step= 25.79262 labels=1 copy test=0.1000000 copied time RMS=0.0989524
+d=11 slots per bank=10 step= 23.44784 labels=1 copy test=0.0909091 copied time RMS=0.1089430
+d=12 slots per bank=11 step= 21.49385 labels=1 copy test=0.0833333 copied time RMS=0.1189260
+PASS: stationary registers, both time laws, offsets, two copies and resolution

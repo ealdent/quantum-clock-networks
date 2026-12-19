@@ -1,0 +1,20 @@
+n=3 q=2 constant product=1000 min_wall_block=750 min_energy=1 basis_at_min=24 ground_dimension=1
+  period=6 gap=0.139194147 bounds=[0.062500000,0.250000000]
+n=4 q=3 constant product=50625 min_wall_block=7500 min_energy=1 basis_at_min=84 ground_dimension=1
+  period=12 gap=0.029654494 bounds=[0.018475971,0.038278456]
+n=5 q=2 constant product=100000 min_wall_block=31250 min_energy=1 basis_at_min=110 ground_dimension=1
+  period=10 gap=0.022910647 bounds=[0.011933406,0.034724183]
+n=6 q=2 constant product=1000000 min_wall_block=31250 min_energy=0 basis_at_min=6 ground_dimension=6
+n=6 q=4 constant product=64000000 min_wall_block=375000 min_energy=1 basis_at_min=384 ground_dimension=2
+  period=12 gap=0.011889839 bounds=[0.006422079,0.016746825] tilt_distance=0.394736842
+n=6 q=5 constant product=244140625 min_wall_block=468750 min_energy=1 basis_at_min=480 ground_dimension=1
+  period=30 gap=0.002563987 bounds=[0.002164069,0.002731550] tilt_distance=0.394736842
+n=3 q=2 qubits product=438976 min_wall_block=329232 min_energy=1 basis_at_min=192 ground_dimension=1
+  period=6 gap=0.139194147 bounds=[0.062500000,0.250000000]
+Independent fair inputs. First three columns after samples are mean edge counts.
+n=3 samples=96 arrows=1/2 certified=3/8 ambiguous=1/8 all=7/8 universal_inputs=4
+n=4 samples=448 arrows=8/7 certified=23/28 ambiguous=9/28 all=43/56 universal_inputs=2
+n=5 samples=1760 arrows=20/11 certified=117/88 ambiguous=43/88 all=61/88 universal_inputs=5
+n=6 samples=6144 arrows=5/2 certified=479/256 ambiguous=161/256 all=329/512 universal_inputs=5
+n=7 samples=19712 arrows=35/11 certified=1717/704 ambiguous=523/704 all=427/704 universal_inputs=7
+n=8 samples=59392 arrows=112/29 certified=5615/1856 ambiguous=1553/1856 all=269/464 universal_inputs=10

@@ -1,0 +1,467 @@
+<section class="experiment clock-lab" id="clockLab" aria-labelledby="clockLabTitle">
+    <div class="kicker" id="clockLabTitle">Clock experiments</div>
+    <div class="lab-choices" role="group" aria-label="Clock experiment">
+      <button data-lab="records" aria-pressed="true">Read the records</button>
+      <button data-lab="flips" aria-pressed="false">Write and erase</button>
+      <button data-lab="range" aria-pressed="false">Long rings</button>
+      <button data-lab="hands" aria-pressed="false">Two hands</button>
+      <button data-lab="hidden" aria-pressed="false">Hidden phases</button>
+      <button data-lab="bell" aria-pressed="false">Coherent order</button>
+      <button data-lab="memory" aria-pressed="false">Internal observers</button>
+      <button data-lab="twins" aria-pressed="false">Two rings</button>
+      <button data-lab="register" aria-pressed="false">Perfect ticks</button>
+      <button data-lab="selection" aria-pressed="false">Preparation</button>
+    </div>
+    <div data-pane="records">
+      <h3>Can you recover the arrows?</h3>
+      <p>The first clock emits its own input. Each later clock copies its parent’s output for input 0 and flips it for input 1. This is XOR. Hide the origin, bond colors and receipts. Each circle shows an output or a dash for an empty clock.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="recordRing" viewBox="0 0 320 312" role="img" aria-labelledby="recordDesc"></svg>
+          <figcaption><span class="clock-solid">→ Certain</span><span class="clock-warm">? Disputed</span><span>○ Empty</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <fieldset>
+            <legend>Input bits · Tap one to change it</legend>
+            <div class="lab-bits" id="recordBits"></div>
+          </fieldset>
+          <div class="lab-row" role="group" aria-label="Input presets">
+            <button data-bits="001101">Ambiguous</button>
+            <button data-bits="101010">Alternate</button>
+            <button data-bits="000000">All zero</button>
+          </div>
+          <label class="lab-check"><input type="checkbox" id="recordHide"> Hide inputs from the decoder</label>
+          <details id="recordSetup">
+            <summary>Choose the underlying history</summary>
+            <div class="lab-select">
+              <label>Origin<select id="recordOrigin"></select></label>
+              <label>Occupied<select id="recordSize"></select></label>
+              <label>Clockwise steps<select id="recordArm"></select></label>
+            </div>
+            <p id="recordActual"></p>
+          </details>
+          <div class="lab-stat" aria-live="polite" aria-atomic="true">
+            <strong id="recordRoots"></strong>
+            <span id="recordNote"></span>
+          </div>
+        </div>
+      </div>
+      <div class="lab-footer">
+        <span id="recordRate"></span>
+        <a href="#emergence/25">Why arrows can disappear →</a>
+      </div>
+      <small>The decoder tries every admissible origin, comparing the visible word each would produce. The mean counts all 96 positions and arm patterns equally, including the six blanks. <a href="#check/time/check_clock_wall">All 6,144 input and pattern combinations</a></small>
+    </div>
+    <div data-pane="flips" hidden>
+      <h3>Which histories have any weight?</h3>
+      <p>In the first model a clock can activate when blank and unread. It writes a snapshot of all occupied neighbors. Reverse that move only if nobody has used it. Try writing 0, then 1, then erasing 0.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="writeRing" viewBox="0 0 320 312" role="img" aria-labelledby="writeDesc"></svg>
+          <figcaption><span>→ Receipt</span><span class="clock-warm">× In use</span><span>○ Empty</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <fieldset>
+            <legend>Tap a site to write or erase</legend>
+            <div id="writeSites" class="lab-bits"></div>
+          </fieldset>
+          <div class="lab-row" role="group" aria-label="Record examples">
+            <button data-word="000000">Blank</button>
+            <button data-word="122220">Long path</button>
+            <button data-word="122224">Full</button>
+            <button data-word="222222">Loop</button>
+          </div>
+          <div class="lab-stat" aria-live="polite" aria-atomic="true">
+            <strong id="writeStat"></strong><span id="writeNote"></span>
+          </div>
+          <label class="lab-control">Compare this word with
+            <select id="wallColors">
+              <option value="5">Five bond colors</option>
+              <option value="4">Four bond colors</option>
+              <option value="2">Two bond colors</option>
+            </select>
+          </label>
+          <p id="writeWall" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="lab-footer">
+        <a href="#emergence/4">Why the flip rule works</a>
+        <a href="#emergence/23">The color control →</a>
+      </div>
+      <small>The numbers are probabilities of the displayed receipt pattern, summed over hidden colors. The flip weights come from the <a href="#check/time/check_clock_graph">320-state calculation</a>. For two colors we use equal amplitudes over the six minimum configurations. With four or five colors <a href="#emergence/28">every ground state</a> predicts the same pattern probabilities.</small>
+    </div>
+    <div data-pane="range" hidden>
+      <h3>Does a distant input still matter?</h3>
+      <p>Change the bit at one site. Count a one at the target over all histories of the one-particle ring. A blank target counts as a miss. Move the target to compare the two directions around the ring.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="routePlot" viewBox="0 0 336 272" role="img" aria-labelledby="plotDesc"></svg>
+          <figcaption><span class="clock-solid">Both directions</span><span class="clock-warm">One lane</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="clockN">Sites <output id="clockSites" for="clockN"></output></label>
+          <input type="range" min="3" max="320" value="6" id="clockN">
+          <label for="clockD">Clockwise steps <output id="clockSteps" for="clockD"></output></label>
+          <input type="range" min="1" max="5" value="3" id="clockD">
+          <div class="lab-row">
+            <button id="clockFar">Farthest</button>
+            <button id="clockSmall">Six sites</button>
+            <button id="clockLarge">320 sites</button>
+          </div>
+          <div class="lab-stat" aria-live="polite" aria-atomic="true"><strong id="routeMass"></strong><span id="routeNote"></span></div>
+        </div>
+      </div>
+      <p id="routeGap"></p>
+      <div class="lab-footer">
+        <a href="#emergence/9">Count the paths</a>
+        <a href="#emergence/11">The quantum carrier</a>
+        <a href="#emergence/14">Test robustness →</a>
+      </div>
+      <small>Both directions contribute to a Boolean relay. One clockwise lane gives the exact success probability for a separate quantum carrier. The gap bounds use the fixed-table particle model with unit strengths.</small>
+    </div>
+    <div data-pane="hands" hidden>
+      <h3>What does the lag reveal?</h3>
+      <p>Two hands carry spins along opposite arms. Compare their phase at a known lag with the average when the lag is lost. The radius of each arrow gives the contrast.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="handPlot" viewBox="0 0 320 285" role="img" aria-labelledby="handDesc"></svg>
+          <figcaption><span class="clock-solid">Known lag</span><span class="clock-warm">Lag ignored</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <div class="lab-select pairs">
+            <label>Spin input<select id="spinState"><option value="1">Entangled</option><option value="0.5">Product ++</option></select></label>
+            <label>Angle per step<select id="spinStep"><option value="parity">π</option><option value="quarter">π / 2</option><option value="half">π / n</option><option value="turn">2π / n</option></select></label>
+          </div>
+          <label for="handN">Sites <output id="handSites" for="handN"></output></label>
+          <input type="range" min="3" max="128" value="6" id="handN">
+          <label for="handD">Signed lag <output id="handLag" for="handD"></output></label>
+          <input type="range" min="-4" max="4" value="1" id="handD">
+          <label class="lab-check"><input type="checkbox" id="axisReset"> Undo each spin’s local rotation</label>
+          <div class="lab-stat" aria-live="polite" aria-atomic="true"><strong id="handStat"></strong><span id="handNote"></span></div>
+        </div>
+      </div>
+      <div class="lab-footer">
+        <a href="#emergence/19">The separable ceiling</a>
+        <a href="#emergence/20">What survives at large sizes?</a>
+        <a href="#emergence/21">Calibration →</a>
+      </div>
+      <small>The dashed circle is the largest normalized fringe of a separable input at that reading. The reset uses local counters at the hands. It preserves the reading probabilities and changes the spin comparison axes.</small>
+    </div>
+    <div data-pane="hidden" hidden>
+      <h3>Can the records certify the state?</h3>
+      <p>Six clocks relay the input at site 0. Count the trials with input one and a one at the opposite site, including every blank in the denominator. The grid shows the hidden amplitude for each wall position and bond color.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="phaseGrid" viewBox="0 0 320 310" role="img" aria-labelledby="hiddenDesc"></svg>
+          <figcaption><span>Needle angle · phase</span><span>Disk area · probability</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <div class="lab-select lab-hidden">
+            <label>Preparation<select id="hiddenMode">
+              <option value="flat">Uniform ground</option>
+              <option value="winding" selected>Phase winding</option>
+              <option value="tilt">Triangular tilt</option>
+            </select></label>
+            <label>Colors<select id="hiddenCount"><option>4</option><option>5</option><option>7</option></select></label>
+          </div>
+          <label for="hiddenStep">Inspect a slide <output id="slideLabel" for="hiddenStep"></output></label>
+          <input type="range" min="0" max="11" value="0" id="hiddenStep">
+          <p id="slideNote"></p>
+          <div class="lab-stat" aria-live="polite" aria-atomic="true">
+            <strong id="hiddenRead"></strong><span id="hiddenState"></span>
+          </div>
+        </div>
+      </div>
+      <p id="hiddenExplain"></p>
+      <div class="lab-footer">
+        <a href="#emergence/30">Interference tests</a>
+        <a href="#emergence/31">Compute the gap</a>
+        <a href="#emergence/33">When records change →</a>
+      </div>
+      <small>The slider follows allowed moves between blank configurations. It does not simulate elapsed time. The inputs are fair. Energy is measured above the minimum. The two altered waves are trial preparations.</small>
+    </div>
+    <div data-pane="bell" hidden>
+      <h3>Can two orders interfere?</h3>
+      <p>Let an unread environment copy information in some trials. Every ordinary snapshot keeps the same probability. Can two labs still beat the classical limit of 2 in a Bell test?</p>
+      <div class="lab-row bell-tests" role="group" aria-label="Bell experiment">
+        <button data-bell="order" aria-pressed="true">Alternating sites</button>
+        <button data-bell="neighbors" aria-pressed="false">Two neighbors</button>
+        <button data-bell="trial" aria-pressed="false">Low-energy trial</button>
+        <button data-bell="payload" aria-pressed="false">A bit and its copy</button>
+      </div>
+      <p id="bellWho"></p>
+      <div class="lab-body">
+        <figure>
+          <svg id="bellChart" viewBox="0 0 320 289" role="img" aria-labelledby="bellDesc"></svg>
+          <figcaption><span class="clock-solid">● Predicted score</span><span class="clock-warm">╌ Classical limit</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <div class="lab-select pairs" id="bellSettings">
+            <label>Copy<select id="bellCopy">
+              <option value="arrows">Arrows only</option>
+              <option value="full">Full record</option>
+            </select></label>
+            <label>Axes<select id="bellAxis">
+              <option value="fixed">Original</option>
+              <option value="tuned">Retune</option>
+            </select></label>
+          </div>
+          <dl class="trial-metrics" hidden id="trialData">
+            <div><dt>Excess energy</dt><dd id="trialEnergy"></dd></div>
+            <div><dt>Snapshot distance</dt><dd id="trialTV"></dd></div>
+          </dl>
+          <label for="bellSize"><span id="bellRing">Even ring</span> <output id="bellN" for="bellSize"></output></label>
+          <input type="range" min="4" max="100" step="2" value="6" id="bellSize">
+          <label for="bellKeep">Untouched trials <output id="bellPct" for="bellKeep"></output></label>
+          <input type="range" min="0" max="100" step="1" value="100" id="bellKeep">
+          <div class="lab-row" role="group" aria-label="Dephasing presets">
+            <button data-keep="0">Copy all</button>
+            <button data-keep="80">Leave 80%</button>
+            <button data-keep="100">No copies</button>
+          </div>
+          <div class="lab-stat" aria-live="polite" aria-atomic="true">
+            <strong id="bellRead"></strong>
+            <span id="bellThreshold"></span>
+          </div>
+        </div>
+      </div>
+      <p id="bellWhy"></p>
+      <small id="bellNote"></small>
+      <div class="lab-footer">
+        <a href="#emergence/37">The Bell bound</a>
+        <a href="#emergence/40">Bit test</a>
+        <a href="#emergence/44">Alternating sites</a>
+        <a href="#emergence/50">Low energy</a>
+        <a href="#emergence/51">Two sites</a>
+        <a href="#emergence/55">Two-angle cutoff →</a>
+      </div>
+      <small>The color count must not divide the ring size. Each experiment uses the same preparation for its four setting pairs. Every trial counts, including blank ones.</small>
+    </div>
+    <div data-pane="memory" hidden>
+      <h3>Read a setting or force it?</h3>
+      <p>Two observers at neighboring sites each store a question and an answer. Pick a pair of questions, then change which settings are forced. The answers given those questions stay the same. Watch the probability of the pair and the energy change.</p>
+      <div class="lab-body">
+        <figure>
+          <table class="answer-grid">
+            <caption id="answerCaption"></caption>
+            <thead><tr><th scope="col">A ∖ B</th><th scope="col">Blank</th><th scope="col">+</th><th scope="col">−</th></tr></thead>
+            <tbody id="answerCells"></tbody>
+          </table>
+          <figcaption>Row · A’s answer &nbsp; Column · B’s answer</figcaption>
+          <dl class="trial-metrics memory-metrics" aria-live="polite">
+            <div><dt>Pair probability</dt><dd id="memoryPair"></dd></div>
+            <div><dt>Excess energy</dt><dd id="memoryEnergy"></dd></div>
+          </dl>
+        </figure>
+        <div class="lab-controls">
+          <fieldset>
+            <legend>Questions · A first, B second</legend>
+            <div class="lab-row">
+              <button data-ask="00">00</button>
+              <button data-ask="01">01</button>
+              <button data-ask="10">10</button>
+              <button data-ask="11">11</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Local switches</legend>
+            <div class="lab-row">
+              <button data-force="read">Just read</button>
+              <button data-force="a">Fix A</button>
+              <button data-force="b">Fix B</button>
+              <button data-force="both">Fix both</button>
+            </div>
+          </fieldset>
+          <label for="memoryEta">Each completes <output id="memoryPct" for="memoryEta"></output></label>
+          <input type="range" min="0" max="1000" step="1" value="995" id="memoryEta">
+          <div class="lab-row" role="group" aria-label="Completion presets">
+            <button data-eta="990">99%</button>
+            <button data-eta="995">99.5%</button>
+            <button data-eta="1000">100%</button>
+          </div>
+          <div class="lab-stat" aria-live="polite" aria-atomic="true">
+            <strong id="memoryRead"></strong>
+            <span id="memoryStat"></span>
+          </div>
+        </div>
+      </div>
+      <p id="memoryNote"></p>
+      <small>Six clocks, four colors, no copied arrows. The Bell score combines all four question pairs in the fair ensemble. Blanks count as zero. A fixed pair alone gives just one correlation.</small>
+      <details id="memoryBudget">
+        <summary>How much does a biased setting cost?</summary>
+        <p>Change each observer’s chance of asking question 1. The two sliders set independent choices. The minimum energy above the fair ground state is the sum of the two local costs.</p>
+        <div class="lab-body">
+          <div class="lab-controls">
+            <label for="biasA">A asks 1 <output id="biasAPct" for="biasA"></output></label>
+            <input type="range" min="0" max="100" value="50" id="biasA">
+            <label for="biasB">B asks 1 <output id="biasBPct" for="biasB"></output></label>
+            <input type="range" min="0" max="100" value="50" id="biasB">
+            <label class="lab-check"><input type="checkbox" id="biasShared"> Instead, share one fair bit</label>
+          </div>
+          <div>
+            <div class="lab-stat" aria-live="polite">
+              <strong id="biasCost"></strong>
+              <span id="biasLaw"></span>
+            </div>
+            <small>Try one shared bit. Both local frequencies are still 50%, but the joint distribution changes.</small>
+          </div>
+        </div>
+      </details>
+      <div class="lab-footer">
+        <a href="#emergence/57">The memory model</a>
+        <a href="#emergence/61">A classical reconstruction</a>
+        <a href="#emergence/64">Cost of a switch →</a>
+      </div>
+    </div>
+    <div data-pane="twins" hidden>
+      <h3>Does one ring tell time for another?</h3>
+      <p>Two rings share a single excitation. The pair is stationary. Read ring A, then ask what that answer predicts for ring B. Two transitions in B have the same energy gap. On a single orbit their phases must turn together.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="twinChart" viewBox="0 0 336 325" role="img" aria-labelledby="twinDesc"></svg>
+          <figcaption id="twinCaption"></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <fieldset>
+            <legend>How both rings are read</legend>
+            <div class="lab-row">
+              <button data-meter="wall" aria-pressed="true">Wall</button>
+              <button data-meter="balanced" aria-pressed="false">Balanced</button>
+              <button data-meter="matched" aria-pressed="false">Tuned</button>
+              <button data-meter="local" aria-pressed="false">Local</button>
+            </div>
+          </fieldset>
+          <div class="lab-select pairs">
+            <label>Sites per ring<select id="twinN"></select></label>
+            <label>Reading on A<select id="twinA"></select></label>
+          </div>
+          <label for="twinP">Forward preparation <output id="twinPercent" for="twinP"></output></label>
+          <input id="twinP" type="range" min="0" max="100" value="50">
+          <div class="lab-row">
+            <button data-forward="0">Reverse</button>
+            <button data-forward="50">Equal mix</button>
+            <button data-forward="100">Forward</button>
+          </div>
+          <div class="lab-stat" aria-live="polite" aria-atomic="true" id="twinStatus">
+            <strong id="twinPass"></strong><span id="twinWhy"></span>
+          </div>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Contrast</dt><dd id="twinVisibility"></dd></div>
+        <div><dt>Chance of matching A</dt><dd id="twinAgree"></dd></div>
+        <div><dt>Time per label</dt><dd id="twinStep"></dd></div>
+        <div><dt>Mean current</dt><dd id="twinCurrent"></dd></div>
+      </dl>
+      <p id="twinLimit"><a href="#emergence/82">Best fair guess on one orbit</a> <strong id="twinMax"></strong> <span id="twinCompare"></span></p>
+      <p id="twinNote"></p>
+      <small>Each dial shows a relative phase from label 0. The bars show the probabilities of B’s answers. Dashes mark the independent baseline. Changing the selected label compares conditional states, with no sequence of measurements on one pair.</small>
+      <details id="twinEnergy">
+        <summary>Could a static copy do the same?</summary>
+        <p>In a separate test, measure A’s wall and compare B’s phase with the forward winding. A copy of A’s entire basis record keeps the same conditional states for that readout, but it changes the total energy distribution.</p>
+        <dl class="trial-metrics">
+          <div><dt>Energy spacing δ</dt><dd id="twinDelta"></dd></div>
+          <div><dt>Common score W</dt><dd id="twinW"></dd></div>
+          <div><dt>Separable RMS floor</dt><dd id="twinFloor"></dd></div>
+          <div><dt>Copied RMS error</dt><dd id="twinCopy"></dd></div>
+        </dl>
+        <small id="twinWitness"></small>
+        <p><a href="#emergence/70">Why energy width matters</a> · <a href="#emergence/71">Build the static copy</a></p>
+      </details>
+      <div class="lab-footer">
+        <a href="#emergence/65">The two-ring argument</a>
+        <a href="#emergence/75">The mixture test</a>
+        <a href="#emergence/84">Six sites</a>
+        <a href="#check/time/check_clock_resonance">Matrix checks →</a>
+      </div>
+    </div>
+    <div data-pane="register" hidden>
+      <h3>Two banks of rings, one shared time</h3>
+      <p>Build a clock with as many distinct ticks as there are shared energy levels. Each ring has six sites and four colors. Try copying time, then energy. Can you tell the preparations apart from the readings alone?</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="bankTable" viewBox="0 0 342 345" role="img" aria-labelledby="bankDesc"></svg>
+          <figcaption id="bankCaption"></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <fieldset>
+            <legend>Preparation</legend>
+            <div class="lab-row bank-source">
+              <button data-bank="shared" aria-pressed="true">Coherent</button>
+              <button data-bank="time" aria-pressed="false">Copy time</button>
+              <button data-bank="energy" aria-pressed="false">Copy energy</button>
+            </div>
+          </fieldset>
+          <div class="lab-select">
+            <label>Ticks<select id="bankD"></select></label>
+            <label>Offset A − B<select id="bankLag"></select></label>
+            <label>Reading on A<select id="bankA"></select></label>
+          </div>
+          <div id="bankMix" hidden>
+            <label for="bankB">Keep coherence <output id="bankPct" for="bankB"></output></label>
+            <input id="bankB" type="range" min="0" max="100" value="0">
+          </div>
+          <div class="lab-stat" id="bankVerdict" aria-live="polite" aria-atomic="true">
+            <strong id="bankAnswer"></strong><span id="bankReason"></span>
+          </div>
+          <p id="bankMechanism"></p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Predict B</dt><dd id="bankHit"></dd></div>
+        <div><dt>Pass joint test</dt><dd id="bankTest"></dd></div>
+        <div><dt>Rings per bank</dt><dd id="bankSize"></dd></div>
+        <div><dt>Time per tick</dt><dd id="bankStep"></dd></div>
+      </dl>
+      <p id="bankComparison"></p>
+      <small>The readings use separate phase measurements. The joint test checks the specified coherent offset on another preparation. It commutes with total energy and needs both banks. A local reader restricted to energy-compatible measurements can only guess the time at chance.</small>
+      <details>
+        <summary>Where do the levels come from?</summary>
+        <p id="bankLevels"></p>
+        <svg id="bankPairs" viewBox="0 0 340 182" role="img" aria-labelledby="pairsDesc"></svg>
+        <small>These are the complementary counts in the coherent state. Each row contributes equally. The gray circles are in the lower mode. Copying time changes the energy distribution.</small>
+      </details>
+      <div class="lab-footer">
+        <a href="#emergence/85">Construct the clock</a>
+        <a href="#emergence/88">Read an offset</a>
+        <a href="#emergence/90">Two kinds of copy</a>
+        <a href="#check/time/check_clock_register">Matrix checks →</a>
+      </div>
+    </div>
+    <div data-pane="selection" hidden>
+      <h3>What holds a synchronized clock together?</h3>
+      <p>Pair the rings across the two banks. Add a coupling that rewards one shared excitation per pair and equal amplitudes across the counts. Try turning it down or adding ticks. All energies in the plot use the ring spacing δ as one unit.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="selectionChart" viewBox="0 0 340 310" role="img" aria-labelledby="selectionTitle"></svg>
+          <figcaption><span class="clock-warm">● One vacancy</span><span class="clock-solid">◆ First wave</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="selectionD">Ticks <output id="selectionTicks" for="selectionD"></output></label>
+          <input id="selectionD" type="range" min="2" max="12" value="6">
+          <label for="selectionA">Coupling a / δ <output id="selectionCoupling" for="selectionA"></output></label>
+          <input id="selectionA" type="range" min="50" max="350" value="200">
+          <label for="selectionE">Excess energy / δ <output id="selectionExcess" for="selectionE"></output></label>
+          <input id="selectionE" type="range" min="0" max="100" value="10">
+          <div class="lab-stat" aria-live="polite" aria-atomic="true">
+            <strong id="selectionAnswer"></strong><span id="selectionReason"></span>
+          </div>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>One vacancy / δ</dt><dd id="selectionHole"></dd></div>
+        <div><dt>First wave / δ</dt><dd id="selectionWave"></dd></div>
+        <div><dt>Clock gap / δ</dt><dd id="selectionGap"></dd></div>
+        <div><dt>Pass at least</dt><dd id="selectionPass"></dd></div>
+      </dl>
+      <p id="selectionCertificate"></p>
+      <small>The target has zero offset. The thick line gives the gap from threshold onward. An upward triangle marks a value above the chart. The slider gives energy above the actual minimum. The certificate uses an invariant test of the synchronized state on a fresh preparation. Its error bound applies to mixtures.</small>
+      <div class="lab-footer">
+        <a href="#emergence/91">Three local rules</a>
+        <a href="#emergence/93">Threshold</a>
+        <a href="#emergence/94">Exact gap</a>
+        <a href="#emergence/95">Energy certificate</a>
+        <a href="#check/time/check_clock_selector">Spectrum →</a>
+      </div>
+    </div>
+  </section>

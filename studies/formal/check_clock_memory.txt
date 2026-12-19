@@ -1,0 +1,13 @@
+n=3 q=2 bonds=3 completion=(0,1) all-trial S=0.000000000
+n=4 q=3 bonds=4 completion=(0.6,0.83) all-trial S=0.996910629
+n=5 q=2 bonds=5 completion=(1,0.9) all-trial S=1.810909091
+n=6 q=4 bonds=6 completion=(0.995,0.995) all-trial S=2.005831901
+  Settings 11 with both axes fixed, outcomes blank / + / -
+  0.000025000 0.001004069 0.003970931
+  0.003970931 0.154691406 0.635523861
+  0.001004069 0.045118327 0.154691406
+n=6 q=5 bonds=6 completion=(1,1) all-trial S=2.026041667
+n=7 q=3 bonds=7 completion=(1,1) all-trial S=2.035064935
+n=8 q=6 bonds=8 completion=(1,1) all-trial S=2.040229885
+full n=3 q=2 amplitudes=36000 H fair=1 one switch=1.5 both=2
+Fixed-field minimum verified for product, correlated and deterministic choices.
