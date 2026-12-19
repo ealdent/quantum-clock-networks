@@ -6,7 +6,7 @@ In brief, a supplied local rule can select coherent histories with a readable pa
 
 A [Bell experiment](../../explainer/index.html#time?lab=bell) distinguishes coherent opposite orders from a classical lottery with identical snapshot probabilities. [Two internal observers](../../explainer/index.html#time?lab=memory) can store settings and answers with the same conditional predictions as a particular local intervention. Forcing the settings has a calculable energy cost. The [two-ring construction](../../explainer/index.html#emergence/65) gives exact samples of quantum evolution with no coupling between the rings. The [same stationary preparation](../../explainer/index.html#time?lab=twins) can fail or pass depending on the detector. With [more rings](../../explainer/index.html#time?lab=register) each clock can tell the other’s time exactly. A separate joint measurement reads the relative offset while respecting total energy. A [static interaction](../../explainer/index.html#emergence/91) selects the synchronized state uniquely above a sharp coupling threshold.
 
-A [third observer](../../explainer/index.html#time?lab=memory-copy) needs a quantifiable interaction to predict the shared tick from a separate stationary memory. Allowing some mismatches leads to a [sharp limit on three-way agreement](../../explainer/index.html#time?lab=triple) without interaction. Two [internal switches](../../explainer/index.html#time?lab=offset) can write the relative displacement while preserving free energy. None of these results establishes a preferred flow of time.
+A [third observer](../../explainer/index.html#time?lab=memory-copy) needs a quantifiable interaction to predict the shared tick from a separate stationary memory. Allowing some mismatches leads to a [sharp limit on three-way agreement](../../explainer/index.html#time?lab=triple) without interaction. Two [internal switches](../../explainer/index.html#time?lab=offset) can write the relative displacement while preserving free energy. [Coherent access](../../explainer/index.html#time?lab=flag) improves detection, unless the observer must commute with the entire interacting law or the other setting masks the first. None of these results establishes a preferred flow of time.
 
 ## 1. What would count as the emergence of time?
 
@@ -14,7 +14,7 @@ Suppose a single state describes the whole network and never changes under its H
 
 The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two writes, a flip and an order. Here a local rule decides **which configurations are coupled**, without a list of events or a designated first site. A history means a pattern of mutually consistent records. The amplitudes refer to configurations, not to a random movie of configurations.
 
-### Thirteen tests
+### Fourteen tests
 
 1. **Selection.** Include inconsistent records and cycles in the basis. Does the lowest energy force a consistent order? [Yes for one local flip rule](../../explainer/index.html#emergence/4). Yet the [range of its responses](../../explainer/index.html#emergence/6) is severely limited.
 2. **Accessible order.** Can distant inputs matter and can we deduce direction after hiding the clocks? On a frustrated ring the answer depends on which records are accessible. [Keeping settings](../../explainer/index.html#proof/ClockNetwork.Records.certified_limit) gives a limiting mean of two certified arrows per three sites. [Hiding them](../../explainer/index.html#proof/ClockNetwork.Records.output_law) can erase every clue to the origin.
@@ -30,6 +30,8 @@ The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two
 12. **Changing a record.** Can a physically specified intervention leave a readable trace? Changing one [private source](../../explainer/index.html#emergence/111) changes the alignment of two banks. Whether that change is visible [depends on what the observer reads](../../explainer/index.html#emergence/116).
 
 13. **Energy budget.** Can the prepared comparison remain the lowest state when the rings pay for their excitations? [Six ticks fit at unit coupling](../../explainer/index.html#time?lab=coupling) for six-site, four-color rings. A seventh makes the resting alternative cheaper. [The tick interval has a sharp limiting bound](../../explainer/index.html#emergence/123).
+
+14. **Reading a record.** Does asking about completion first lose a usable quantum signal? [Yes](../../explainer/index.html#time?lab=flag), when the second setting is biased and the phase survives. A [fully invariant detector confined to the flag and pointer](../../explainer/index.html#emergence/130) sees no signal.
 
 ### What is given at the start?
 
@@ -3552,7 +3554,7 @@ $$
 $$
 The two distributions differ only at the two favored outputs. Total variation, half the sum of absolute probability differences, is [exactly $b/5$](../../explainer/index.html#proof/ClockNetwork.Offset.hidden_distance). The unfinished probability $4/5$ is the same in both experiments. With access to the actual $y$, report $m+y$ on completion. Total variation becomes [exactly $1/5$](../../explainer/index.html#proof/ClockNetwork.Offset.public_distance) for **every** normalized second source.
 
-The [interactive comparison](../../explainer/index.html#time?lab=offset) uses $z=x+1$ modulo $d$. Its bars show probabilities over all trials. Dividing by $1/5$ gives the corresponding separation among the completed trials. The score is for these reports. It leaves open what a detector could do with coherent access to the flag and memory.
+The [interactive comparison](../../explainer/index.html#time?lab=offset) uses $z=x+1$ modulo $d$. Its bars show probabilities over all trials. Dividing by $1/5$ gives the corresponding separation among the completed trials. The score is for these reports. [A joint measurement](../../explainer/index.html#emergence/128) can do better if coherence survives.
 
 **Files** [ClockOffsetBias.lean](ClockOffsetBias.lean) · [ClockOffsetDetectability.lean](ClockOffsetDetectability.lean)
 
@@ -3755,3 +3757,175 @@ At unit coupling, taking as many labels as possible drives the surplus toward ze
 More distinguishable readings fit because the period $2\pi/\delta$ grows. At fixed interaction budget the limiting interval stays positive. This tradeoff concerns the specified rings, wave, private preparation terms and comparison gate. It places no universal lower bound on time.
 
 **Files** [ClockOffsetReserve.lean](ClockOffsetReserve.lean) · [ClockOffsetScaling.lean](ClockOffsetScaling.lean) · [ClockOffsetResolution.lean](ClockOffsetResolution.lean) · [check_clock_coupling.py](check_clock_coupling.py)
+
+## 124. What if the observer waits to read the flag?
+
+The [label experiment](../../explainer/index.html#emergence/116) asks whether a comparison finished and then reads the pointer. Suppose the observer has the **same two registers** but can measure them together. No bank, input dial or earlier flag is available. Does asking about completion first throw away information?
+
+With $x,y$ forced, write $j=x-y$. Denote a blank report by $r=|0,0\rangle$ and a completed one by $z_j=|1,j\rangle$. Their first coordinate is the last flag. Even $z_0$ is orthogonal to $r$. The observer's space has dimension $2d$ because all pointer values exist with either flag.
+
+### Take the partial trace before measuring
+
+Group the [five legal words](../../explainer/index.html#emergence/109) by their first two flags. The first three groups, 00, 10 and 01, each contain only one word. Those three terms therefore contribute separate copies of $|r\rangle\langle r|$. The last group, 11, contains 110 and 111. The joint state of the banks is identical in those two words, since writing a known offset leaves it unchanged. Their amplitudes **add before squaring**. The [reduced state](../../explainer/index.html#proof/ClockNetwork.Flag.local_trace) is
+$$
+ \rho_j=\frac{3P_r+P_{r+z_j}}{5},
+ \qquad P_v=|v\rangle\langle v|.
+$$
+Here $P_v$ includes the length of $v$. Thus the last term has trace $2/5$ after division by five. The formula follows from the amplitudes of the physical registers. Lean proves it for the response of an arbitrary detector by [partitioning the full vector](../../explainer/index.html#proof/ClockNetwork.Flag.slices), keeping both last-flag amplitudes in each part.
+
+### Six possibilities
+
+A reader that checks completion first succeeds on one fifth of the trials and guesses on the other four fifths, when the second setting is known. For six equally likely inputs that gives $1/3$. A joint measurement can reach about $0.424764$. Both values include every trial. [Explore the difference](../../explainer/index.html#time?lab=flag).
+
+**Files** [ClockFlagWindow.lean](ClockFlagWindow.lean) · [ClockFlagSlice.lean](ClockFlagSlice.lean) · [ClockFlagTrace.lean](ClockFlagTrace.lean)
+
+## 125. What dephasing and a hidden dial remove
+
+Let visibility $\eta$ run from zero to one. With probability $(1-\eta)/2$, reverse the sign of every amplitude in the idle flag block. All label probabilities are unchanged. The interference terms between the two flag values are multiplied by $\eta$. The [observed state](../../explainer/index.html#proof/ClockNetwork.Flag.forced) becomes
+$$
+ \rho_j(\eta)=\frac{(4-\eta^2)P_r+P_{w_j}}{5},
+$$
+
+$$
+ w_j=\eta r+z_j .
+$$
+The definition models phase loss on this register. No classical record of the random sign is supplied. For any later detector, [reading the flag first](../../explainer/index.html#proof/ClockNetwork.Flag.collapsed) and keeping both outcomes is equivalent to $\eta=0$. The subsequent detector can use the flag value, since its two diagonal blocks can be chosen independently.
+
+Now let the second dial have the [biased preparation](../../explainer/index.html#emergence/116). The preferred label $y_*$ is public, the actual $y$ is hidden. With probability $b$ the label is $y_*$, otherwise it is uniform. Tracing out this source gives
+$$
+ (1-b)\bar\rho+b\,\rho_{x-y_*}(\eta),
+$$
+where $\bar\rho$ averages over offsets. This [identity for every detector outcome](../../explainer/index.html#proof/ClockNetwork.Flag.biased_report) also covers the original pure coherent source. The orthogonal $y$ records eliminate the cross terms.
+
+When $b=0$, [no measurement here](../../explainer/index.html#proof/ClockNetwork.Flag.blind) can distinguish two forced first settings. When $b>0$, a measurement designed to guess $x-y_*$ also guesses $x$ by adding the known $y_*$. Its success for a uniform $x$ is the [weighted mean](../../explainer/index.html#proof/ClockNetwork.Flag.interpolates) of chance $1/d$ and its performance on the fixed-second-dial problem.
+
+**Files** [ClockFlagVisibility.lean](ClockFlagVisibility.lean) · [ClockFlagRead.lean](ClockFlagRead.lean) · [ClockFlagCollapse.lean](ClockFlagCollapse.lean) · [ClockFlagHidden.lean](ClockFlagHidden.lean) · [ClockFlagGame.lean](ClockFlagGame.lean)
+
+## 126. The best guess of an unknown input
+
+Take $b=1$ first. Let $M_j$ be the measurement effect for answering $j$. A detector can report any of the $d$ offsets, and $\sum_j M_j=I$. Since every state contains the same idle term, that term contributes exactly $(4-\eta^2)/(5d)$ whatever the detector. The problem is to maximize the remaining contribution from $w_j$.
+
+### Upper bound for every detector
+
+Take the unitary Fourier transform of the list $w_j$. Its constant mode has length
+$$
+ R=\sqrt{1+d\eta^2}
+$$
+and the other $d-1$ modes have [length one](../../explainer/index.html#proof/ClockNetwork.Flag.mode_weight). This happens because the shared idle amplitude adds coherently only in the constant mode. The written labels are orthogonal. Denote the mode lengths by $\ell_q$. For each effect, apply weighted Cauchy to the inverse Fourier sum with weights $1/\ell_q$. Summing over the answers uses completeness and gives
+$$
+ \sum_j\langle w_j,M_j w_j\rangle
+ \le \frac{(\sum_q\ell_q)^2}{d}.
+$$
+This is an application of the [same inequality](../../explainer/index.html#proof/ClockNetwork.Witness.score_bound) that bounds a third observer's knowledge of a synchronized time. The mean length is $D=(d-1+R)/d$. Restoring the common term and accounting for the prior and the five words gives the [success ceiling](../../explainer/index.html#proof/ClockNetwork.Flag.bound)
+$$
+ G_d(\eta)=\frac{(4-\eta^2)/d+D^2}{5}.
+$$
+
+**Files** [ClockFlagModes.lean](ClockFlagModes.lean) · [ClockFlagBound.lean](ClockFlagBound.lean)
+
+## 127. A measurement that reaches the ceiling
+
+Write $Z=\sum_k z_k$ and use $R$ from the [mode calculation](../../explainer/index.html#emergence/126). Rotate the written labels to
+$$
+ h_j=z_j+\frac{\eta}{R}r-\frac{1-1/R}{d}Z.
+$$
+Taking inner products gives [orthonormal vectors](../../explainer/index.html#proof/ClockNetwork.Flag.orthogonal), with $\langle h_j,w_j\rangle=D$. Project onto the $h_j$ and distribute the unused subspace uniformly among the answers. This defines a complete positive measurement. The projectors alone supply at least the claimed success. Since the [upper bound](../../explainer/index.html#proof/ClockNetwork.Flag.bound) is for all detectors, they [attain it](../../explainer/index.html#proof/ClockNetwork.Flag.exact_reading).
+
+With a hidden biased dial the [exact optimum](../../explainer/index.html#proof/ClockNetwork.Flag.optimal) is
+$$
+ S_d(\eta,b)=(1-b)/d+bG_d(\eta).
+$$
+The same detector works at every bias. At zero visibility it reads the written label and guesses uniformly on the blank. The [advantage over that strategy](../../explainer/index.html#proof/ClockNetwork.Flag.gain_formula) simplifies to
+$$
+ S_d(\eta,b)-S_d(0,b)
+$$
+
+$$
+ {}=\frac{2b(d-1)(R-1)}{5d^2}.
+$$
+For $d\ge2$ this is [positive exactly when](../../explainer/index.html#proof/ClockNetwork.Flag.improvement) $b>0$ and $\eta>0$. For a known second setting and six ticks, [the exact interval](../../explainer/index.html#proof/ClockNetwork.Flag.six_rates) for the coherent optimum is
+$$
+ 0.4247639617<S_6(1,1)
+$$
+
+$$
+ S_6(1,1)<0.4247639618.
+$$
+
+The vectors implement a square-root measurement on the signal columns. Its role here is specific to the reduced clock states. In particular, the same calculation would give the wrong result for a detector with access to the actual second setting if one still averaged over that hidden label.
+
+**Files** [ClockFlagCoefficients.lean](ClockFlagCoefficients.lean) · [ClockFlagReader.lean](ClockFlagReader.lean) · [ClockFlagOptimum.lean](ClockFlagOptimum.lean) · [ClockFlagGain.lean](ClockFlagGain.lean)
+
+## 128. Detect a particular change
+
+A second question promises only two possible inputs, $x$ and $z$. Choose one binary test. How far apart can its probabilities of “yes” be? Any grouping of detector outputs into yes or no is covered. This is a distance between distributions, with values from zero to one. Equal-prior success for deciding which experiment ran is one half plus half this distance.
+
+Let $i=x-y_*$ and $j=z-y_*$ be distinct. The common background drops out. By [linearity in the bias](../../explainer/index.html#proof/ClockNetwork.Flag.affine) the difference operator is
+$$
+ \rho_x-\rho_z=\frac b5(P_{w_i}-P_{w_j}).
+$$
+Use $F=\sqrt{1+2\eta^2}$ here. It is independent of how many other labels exist. Define
+$$
+ p=(1/F+1)/2,\qquad q=(1/F-1)/2 .
+$$
+The two vectors $p w_i+q w_j$ and $q w_i+p w_j$ are [orthogonal](../../explainer/index.html#proof/ClockNetwork.Flag.separate) and have length one. The difference of their projectors multiplied by $F$ equals $P_{w_i}-P_{w_j}$. Thus any event probability difference is bounded by $bF/5$. A detector that [separates these two vectors](../../explainer/index.html#proof/ClockNetwork.Flag.reads_binary) achieves equality. The [optimal separation](../../explainer/index.html#proof/ClockNetwork.Flag.separation) is
+$$
+ T(\eta,b)=\frac{b\sqrt{1+2\eta^2}}5 .
+$$
+Checking completion first recovers the [earlier result](../../explainer/index.html#emergence/116) of $b/5$. With full coherence and the second setting known, the separation is $\sqrt3/5$, about 34.64%. This means a correct binary decision about 67.32% of the time. Applying that percentage to six unknown inputs would change the game.
+
+**Files** [ClockFlagPair.lean](ClockFlagPair.lean) · [ClockFlagBinary.lean](ClockFlagBinary.lean) · [ClockFlagBinaryMeter.lean](ClockFlagBinaryMeter.lean) · [ClockFlagSeparation.lean](ClockFlagSeparation.lean)
+
+## 129. What does an energy-preserving observation mean?
+
+So far the local detector is an arbitrary measurement on the comparison flag and pointer. Both registers have zero bare Hamiltonian. The [free bank Hamiltonian](../../explainer/index.html#proof/ClockNetwork.Flag.free) acts on different coordinates, so **all** these effects commute with the free energy. In particular, one can measure the two local registers together without mixing the energy levels of the bare banks.
+
+What if an allowed observable must commute with the [full preparation Hamiltonian](../../explainer/index.html#emergence/117)? Call the lift of a local Hermitian operator $M$ to the entire device $Q$. Lean [identifies the expectation](../../explainer/index.html#proof/ClockNetwork.Flag.probability) for a lifted measurement effect with the full-visibility response in the game. Write
+$$
+ H_a=F+a(K_c+K_A+K_B)
+$$
+for the free, common and two private terms. Each private term acts on its own source and its own flag. A [reordering of the test outputs](../../explainer/index.html#proof/ClockNetwork.Flag.transmit) proves $Q$ commutes with both private terms, including on forbidden words.
+
+It follows that when $a\ne0$, the condition $[H_a,Q]=0$ implies [commutation with $K_c$](../../explainer/index.html#proof/ClockNetwork.Flag.shared). This is an operator identity, tested over the whole space. It immediately holds for every [replacement](../../explainer/index.html#proof/ClockNetwork.Flag.change_sources) of the two sources in the sense that $Q$ commutes with the new preparation law as well. No second operating assumption about the replacement states is needed.
+
+**Files** [ClockFlagLift.lean](ClockFlagLift.lean) · [ClockFlagOperator.lean](ClockFlagOperator.lean) · [ClockFlagWiring.lean](ClockFlagWiring.lean) · [ClockFlagCommutation.lean](ClockFlagCommutation.lean)
+
+## 130. An invariant pointer cannot report the intervention
+
+For any nonzero coupling the [exact equivalence](../../explainer/index.html#proof/ClockNetwork.Flag.scalar_iff) is
+$$
+ [H_a,Q]=0 \quad\Longleftrightarrow\quad M=cI
+$$
+for a Hermitian operator confined to the comparison flag and pointer. The scalar is real by Hermiticity. Here is why the conclusion extends even to unused states.
+
+1. Choose two uniform sources. By the [previous step](../../explainer/index.html#emergence/129), $Q$ commutes with that preparation law $K$. Its kernel is one-dimensional. Acting on the corresponding history with $Q$ must therefore [multiply it by a scalar](../../explainer/index.html#proof/ClockNetwork.Flag.scalar_on_history). This uses the unique zero of $K$ alone. The ground-state crossing of $H_a$ is immaterial.
+2. Inspect the unobserved coordinates of the history. Every offset occurs with nonzero amplitude. The [same scalar](../../explainer/index.html#proof/ClockNetwork.Flag.on_labels) acts on $r$ and on each $r+z_j$, hence on all the $z_j$. By Hermitian symmetry the entire output block with flag one is multiplied by $c$, for **any** input.
+3. The [stored row](../../explainer/index.html#proof/ClockNetwork.Flag.stored_row) of $K_c$ on a vector $v$ is $v_{111}-Wv_{110}$, where $W$ is the joint write gate. Commute $Q$ across this row and cancel the stored terms. This gives
+$$
+ W(Qv)_{110}=cWv_{110}.
+$$
+The gate $W$ is an isometry. Cancelling it [forces the same scalar](../../explainer/index.html#proof/ClockNetwork.Flag.previous) on the flag-zero output, including every unused pointer value. Both blocks together [exhaust the local space](../../explainer/index.html#proof/ClockNetwork.Flag.exhaustive).
+
+For an invariant measurement each outcome now has a [constant probability](../../explainer/index.html#proof/ClockNetwork.Flag.invariant_effect) on all normalized inputs. Given one fixed detector, a uniform first input can only be guessed with probability $1/d$. Even the simpler preliminary flag measurement fails the invariance requirement.
+
+**Scope.** This conclusion addresses exactly local effects commuting with the full Hamiltonian. Merely preparing a stationary state does not impose that measurement rule. Access to a larger part of the apparatus, changing the interaction, or supplying a physical timing reference poses a different question.
+
+**Files** [ClockFlagSupport.lean](ClockFlagSupport.lean) · [ClockFlagLastRow.lean](ClockFlagLastRow.lean) · [ClockFlagAllRows.lean](ClockFlagAllRows.lean) · [ClockFlagScalar.lean](ClockFlagScalar.lean)
+
+## 131. Independent checks of the detector bounds
+
+The [matrix experiment](../../explainer/index.html#check/time/check_clock_flag) uses every pair of settings through twelve ticks. It traces the first two flags and the clocks from explicit five-word vectors. It also checks the small full gate products, including unused bank coordinates at two ticks.
+
+For each of five visibilities and four hidden-setting biases the calculation builds the measurement using a singular-value decomposition of the columns $w_j$. It then constructs a second matrix $Y$ that satisfies
+$$
+ Y\ge \rho_j/d \quad\text{for every }j.
+$$
+This is an independent upper bound. Multiply by each positive measurement effect, take traces, then sum. The average probability of success cannot exceed $\operatorname{tr}Y$. In the fixed-setting problem the choice is
+$$
+ 5dY=(4-\eta^2)P_r+D\sqrt{VV^\dagger},
+$$
+where $V$ has columns $w_j$ and $D$ is the mean length in the [mode calculation](../../explainer/index.html#emergence/126). The mixed problem adds the weighted common background and scales the second contribution by the bias. The test checks the eigenvalues of every slack matrix and agreement between the achieved score and this trace. For two named inputs it diagonalizes the state difference directly.
+
+Finally collect the matrix blocks of $K_c$ between all pairs of hidden coordinates. Commutation on the last two registers requires commutation with every such block. The two- and three-tick examples have local operator spaces of dimensions 16 and 36. The numerical nullity is one in each case. The [general proof](../../explainer/index.html#emergence/130) gives the reason and removes any dependence on numerical rank tolerances.
+
+**Files** [check_clock_flag.py](check_clock_flag.py)

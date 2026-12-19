@@ -29,7 +29,8 @@
     [99, "The cost of a readable record"], [102, "When two clocks disagree"],
     [105, "The best three clocks"],
     [108, "Writing an offset"], [113, "Cost and visibility"],
-    [117, "The cost of a working clock"], [121, "Energy budgets and tick intervals"]
+    [117, "The cost of a working clock"], [121, "Energy budgets and tick intervals"],
+    [124, "Coherent access to a record"], [129, "Invariant observations"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

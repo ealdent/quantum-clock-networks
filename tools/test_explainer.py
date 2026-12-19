@@ -982,6 +982,47 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.Offset.six_cutoff")
     goto("time?lab=coupling")
     print("PASS: free energy, strict ties, norm budgets and computed ceilings from 3 to 24 sites", flush=True)
+
+    goto("time?lab=flag")
+    expect(find("#flagBest")).to_have_text("42.48%")
+    expect(find("#flagFirst")).to_have_text("33.33%")
+    expect(find("#flagWinner")).to_contain_text("9.14 percentage points")
+    center("#flagChart")
+    capture("clock-flag")
+    find("#flagFull").check()
+    expect(find("#flagBest")).to_have_text("16.67%")
+    expect(find("#flagWinner")).to_contain_text("No local signal")
+    find('[data-goal="change"]').click()
+    expect(find("#flagBest")).to_have_text("0%")
+    expect(find("#flagJoint")).to_have_text("34.64%")
+    find("#flagFull").uncheck()
+    expect(find("#flagStory")).to_contain_text("67.32%")
+    center("#flagChart")
+    capture("clock-flag-change")
+    for d in range(2, 13):
+        find("#flagD").fill(str(d))
+        for value, bias in [(100, 0), (0, 100), (73, 59), (100, 100)]:
+            find("#flagVisibility").fill(str(value))
+            find("#flagBias").fill(str(bias))
+            eta, b = value/100, bias/100
+            for game in ("guess", "change"):
+                find(f'[data-goal="{game}"]').click()
+                best = float(find("#flagBest").text_content().strip("%"))
+                if game == "guess":
+                    first = 1/d+b*(d-1)/(5*d)
+                    gain = 2*b*(d-1)*(math.sqrt(1+d*eta**2)-1)/(5*d*d)
+                else:
+                    first = b/5
+                    gain = b*(math.sqrt(1+2*eta**2)-1)/5
+                assert abs(best-100*(first+gain)) <= .005001
+                assert abs(float(find("#flagFirst").text_content().strip("%"))-100*first) <= .005001
+    find('[data-goal="guess"]').click()
+    find("#flagD").fill("6")
+    goto("emergence/130")
+    find('.derivation a[href="#proof/ClockNetwork.Flag.scalar_iff"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Flag.scalar_iff")
+    goto("time?lab=flag")
+    print("PASS: joint detection, flag collapse, binary separation and full invariance", flush=True)
     find('#clockIndex a[href="#emergence/27"]').click()
     find('.derivation a[href="#proof/ClockNetwork.Records.universal_iff"]').click()
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.Records.universal_iff")
@@ -1171,7 +1212,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#phaseArc .tip")).to_have_count(2)
     center(".prediction")
     capture("mobile-record")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag"):
         goto(f"time?lab={name}")
         expect(find(f'[data-pane="{name}"]')).to_be_visible()
         if name == "register":
@@ -1186,6 +1227,8 @@ def run(browser, url, screenshots, all_routes):
             center("#offsetChart")
         if name == "coupling":
             center("#couplingChart")
+        if name == "flag":
+            center("#flagChart")
         fit()
         capture("mobile-clock-" + name)
     for mode in ("neighbors", "trial"):
@@ -1200,7 +1243,7 @@ def run(browser, url, screenshots, all_routes):
         capture("mobile-switch-" + lab)
         fit()
     goto("time")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag"):
         find(f'[data-lab="{name}"]').click()
         if name == "register":
             find('[data-pane="register"] summary').click()

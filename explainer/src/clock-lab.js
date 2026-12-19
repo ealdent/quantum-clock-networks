@@ -1165,5 +1165,61 @@ function createClockLab(clocks) {
     render();
   }
   couplingBudget();
+
+  function flagObserver() {
+    let goal="guess";
+    function render() {
+      const d=+get("flagD").value, b=+get("flagBias").value/100;
+      const eta=+get("flagVisibility").value/100, strict=get("flagFull").checked;
+      const binary=goal==="change";
+      const chance=binary ? 0 : 1/d;
+      function score(e) {
+        if (binary) return b*Math.sqrt(1+2*e*e)/5;
+        const mean=(d-1+Math.sqrt(1+d*e*e))/d;
+        return (1-b)/d+b*((4-e*e)/d+mean*mean)/5;
+      }
+      const joint=score(eta), first=score(0), best=strict ? chance : joint;
+      each("[data-goal]",btn=>btn.setAttribute("aria-pressed",String(goal===btn.dataset.goal)));
+      set("flagCount",d);
+      set("flagB",Math.round(100*b)+"%");
+      set("flagV",Math.round(100*eta)+"%");
+      set("flagResult",binary ? "Best separation" : "Best success");
+      set("flagBest",pct(best));
+      set("flagJoint",pct(joint));
+      set("flagFirst",pct(first));
+      set("flagNull",pct(chance));
+      set("flagWinner",strict ? "No local signal survives" : b===0 ? "The hidden setting masks every input" :
+        eta===0 ? "Measuring the flag first costs nothing" :
+        "Joint measurement adds "+(100*(joint-first)).toFixed(2)+" percentage points");
+      set("flagWhy",strict ?
+        "Only the no-signal line is available. The two other curves show what is possible under free energy conservation alone." :
+        b===0 ? "Uniform averaging gives the same local state for every forced input, even with perfect coherence." :
+        eta===0 ? "The two flag values have already lost their relative phase." :
+        "The two final branches have the same hidden bank state. A joint measurement uses the phase that a flag reading removes.");
+      set("flagStory",binary ? "Only two named inputs are possible. Separation is the largest change in the probability of a yes answer. With equal priors this gives "+pct((1+best)/2)+" correct decisions. The number of other labels is irrelevant." :
+        "All "+d+" inputs are equally likely. The detector must name the input on every trial. Reading the flag first gives an unfinished report 80% of the time.");
+      const title=binary ? "Binary separation" : "Probability of a correct guess";
+      const peak=binary ? .4 : .75;
+      const X=e=>52+269*e, Y=p=>235-183*p/peak;
+      const points=ints(101).map(i=>X(i/100)+","+Y(score(i/100))).join(" ");
+      const grid=(binary ? [0,.1,.2,.3,.4] : [0,.25,.5,.75]).map(p=>
+        `<path d="M52 ${Y(p)}H321" class="lab-track"/><text x="23" y="${Y(p)+4}">${Math.round(100*p)}%</text>`).join("");
+      get("flagChart").innerHTML=`<title id="flagTitle">${title}. Joint ${pct(joint)}, flag first ${pct(first)}. Best allowed ${pct(best)}.</title>
+        <text x="170" y="23">${title}</text>${grid}
+        <g opacity="${strict ? .32 : 1}">
+          <polyline points="${points}" stroke="var(--sea)" stroke-width="3" fill="none"/>
+          <path d="M52 ${Y(first)}H321" class="lab-doubt"/>
+        </g>
+        <path d="M52 ${Y(chance)}H321" stroke="#394b48" stroke-width="${strict ? 3 : 1.8}" stroke-dasharray="2 4"/>
+        <path d="M${X(eta)} 235V${Y(best)}" stroke="#4b6058" stroke-dasharray="2 3"/>
+        <circle cx="${X(eta)}" cy="${Y(best)}" r="5.5" fill="${strict ? '#394b48' : 'var(--sea)'}" stroke="white" stroke-width="2"/>
+        <text x="52" y="255">0%</text><text x="186" y="255">50%</text><text x="317" y="255">100%</text>
+        <text x="185" y="284">Coherence left</text>`;
+    }
+    each("[data-goal]",button=>button.onclick=()=>{ goal=button.dataset.goal; render(); });
+    for (const name of ["flagD","flagBias","flagVisibility","flagFull"]) get(name).addEventListener("input",render);
+    render();
+  }
+  flagObserver();
   return show;
 }

@@ -774,3 +774,29 @@ time	ClockOffsetUnitBudget	3,4,12,13,14	Resolve the six-site example at operator
 time	ClockOffsetReserve	3,4,12,13,14	Round the desired frequency bandwidth to a tick count and bound the exact surplus.	A clock needs the rounded count to reach two.
 time	ClockOffsetScaling	3,4,12,13,14	Take the joint limit of count, bandwidth, interval and surplus along any growing sequence of ring sizes.	The chosen one-winding splitting tends to zero.
 time	ClockOffsetResolution	3,4,12,13,14	Attain the fastest asymptotic sampling interval compatible with the prescribed energy margin.	Time means the free bank's conditional orbit, with the coupling and margin fixed.
+time	ClockFlagWindow	3,4,12,13,14	Keep the final flag and the entire pointer, including unused states, as the observer's system.	Earlier flags, both sources and the banks are inaccessible.
+time	ClockFlagSlice	3,4,12,13,14	Group amplitudes by the exact unobserved physical coordinates.	The two final words have coincident hidden bank states.
+time	ClockFlagTrace	3,4,12,13,14	Derive the local response from the complete stationary histories by a partial trace.	The comparison is coherent before the first observation.
+time	ClockFlagVisibility	3,4,12,13,14	Express random phase reversal as a change to one unnormalized signal and the common background.	The physical phase-loss mixture uses 0 ≤ η ≤ 1.
+time	ClockFlagRead	3,4,12,13,14	Identify the conditional output probabilities of every finite local meter and check normalization.	The measurement has access to both last registers.
+time	ClockFlagCollapse	3,4,12,13,14	Equate a preliminary flag measurement with zero visibility and evaluate blind guessing on the blank.	No trial is discarded.
+time	ClockFlagHidden	3,4,12,13,14	Show that a hidden uniform setting masks all local tests, then derive the response to a bias.	The hidden setting remains a distinct source register.
+time	ClockFlagGame	3,4,12,13,14	Average success over a uniform unknown input relative to the public favorite.	Performance is unconditional and the favorite is supplied.
+time	ClockFlagModes	3,4,12,13,14	Compute the Fourier mass of each coherent signal mode.	Only the constant mode receives the common idle amplitude.
+time	ClockFlagBound	3,4,12,13,14	Bound success for every finite detector by the squared mean Fourier length plus the idle contribution.	The prior over forced first inputs is uniform.
+time	ClockFlagCoefficients	3,4,12,13,14	Compute the two real amplitudes needed to rotate the signal vectors.	They depend on the remaining visibility.
+time	ClockFlagReader	3,4,12,13,14	Construct an orthonormal detection family and bound the correct-outcome contribution from below.	Outcomes for the orthogonal complement are distributed uniformly.
+time	ClockFlagOptimum	3,4,12,13,14	Prove the best success and exhibit a measurement attaining it for every dial bias.	The optimum allows coherent operations on the flag and pointer.
+time	ClockFlagGain	3,4,12,13,14	Derive the exact gain over checking completion first and certify the six-input interval.	Both visibility and bias must be positive for strict gain.
+time	ClockFlagPair	3,4,12,13,14	Expand the difference between two mixed packet expectations and cancel the cross terms.	The measurement outcome is fixed across the interventions.
+time	ClockFlagBinary	3,4,12,13,14	Diagonalize the two-label problem in its two-dimensional signal span.	The two candidate offsets must differ.
+time	ClockFlagBinaryMeter	3,4,12,13,14	Construct a binary detector attaining the event-probability bound.	Unused coordinates are retained.
+time	ClockFlagSeparation	3,4,12,13,14	Maximize the change caused by switching a specified input under a biased hidden second setting.	Binary discrimination is a different task from guessing any of d inputs.
+time	ClockFlagLift	3,4,12,13,14	Lift an arbitrary final-register operation and prove commutation with the free bank energy.	The last flag and pointer have degenerate bare energy.
+time	ClockFlagOperator	3,4,12,13,14	Represent each detector effect as a Hermitian linear operator on the entire apparatus.	Equality to the observed response here uses full visibility.
+time	ClockFlagWiring	3,4,12,13,14	Commute local operations with both private preparation penalties by regrouping test coordinates.	This depends on which flags control the private terms.
+time	ClockFlagCommutation	3,4,12,13,14	Reduce full commutation to the common terms at every nonzero coupling.	Commuting with a single preparation law then suffices for all source choices.
+time	ClockFlagSupport	3,4,12,13,14	Uniform control amplitudes force the same eigenvalue on the idle state and every written label.	The conclusion so far concerns the occupied local subspace.
+time	ClockFlagLastRow	3,4,12,13,14	Recover the stored row of the common Hamiltonian directly from the residuals.	Only the final comparison couples to this row.
+time	ClockFlagAllRows	3,4,12,13,14	Use the write isometry to extend scalar action to all unused pointer states.	Requires the full operator commutation relation.
+time	ClockFlagScalar	3,4,12,13,14	Prove the complete local commutant is scalar at nonzero coupling and deduce input-independent outcome probabilities.	This restricts the final flag and pointer alone.

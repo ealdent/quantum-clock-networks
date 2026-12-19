@@ -15,6 +15,7 @@
       <button data-lab="triple" aria-pressed="false">Three clocks</button>
       <button data-lab="offset" aria-pressed="false">Writing an offset</button>
       <button data-lab="coupling" aria-pressed="false">Coupling budget</button>
+      <button data-lab="flag" aria-pressed="false">Coherent readout</button>
     </div>
     <div data-pane="records">
       <h3>Can you recover the arrows?</h3>
@@ -652,6 +653,51 @@
         <a href="#emergence/122">Energy zero</a>
         <a href="#emergence/123">Large rings</a>
         <a href="#check/time/check_clock_coupling">Test →</a>
+      </div>
+    </div>
+    <div data-pane="flag" hidden>
+      <h3>What does reading the flag first cost?</h3>
+      <p>The observer sees only the completion flag and the pointer. Compare measuring them together with reading the flag first. Every trial counts, including all four unfinished branches.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="flagChart" viewBox="0 0 340 294" role="img" aria-labelledby="flagTitle"></svg>
+          <figcaption><span class="clock-solid">● Joint</span><span class="clock-warm">– – Flag first</span><span>··· No signal</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <fieldset>
+            <legend>Question</legend>
+            <div class="lab-row">
+              <button data-goal="guess" aria-pressed="true">Guess the input</button>
+              <button data-goal="change" aria-pressed="false">Detect a change</button>
+            </div>
+          </fieldset>
+          <label for="flagD">Input labels <output id="flagCount" for="flagD"></output></label>
+          <input id="flagD" type="range" min="2" max="12" value="6">
+          <label for="flagBias">Second dial bias <output id="flagB" for="flagBias"></output></label>
+          <input id="flagBias" type="range" min="0" max="100" value="100">
+          <label for="flagVisibility">Coherence left <output id="flagV" for="flagVisibility"></output></label>
+          <input id="flagVisibility" type="range" min="0" max="100" value="100">
+          <label class="lab-check"><input type="checkbox" id="flagFull"> Require full energy conservation by each local effect</label>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt id="flagResult">Best success</dt><dd id="flagBest"></dd></div>
+        <div><dt>Joint</dt><dd id="flagJoint"></dd></div>
+        <div><dt>Flag first</dt><dd id="flagFirst"></dd></div>
+        <div><dt>No signal</dt><dd id="flagNull"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="flagWinner"></strong><span id="flagWhy"></span>
+      </div>
+      <p id="flagStory"></p>
+      <small>The second dial’s favorite label is known. Its actual setting stays hidden. Joint and flag-first scores assume access to detectors conserving the free bank energy. Requiring each local effect to commute with the entire Hamiltonian rules out both informative detectors at any nonzero coupling.</small>
+      <div class="lab-footer">
+        <a href="#time?lab=offset">Label reports</a>
+        <a href="#emergence/124">Local state</a>
+        <a href="#emergence/127">Optimal detector</a>
+        <a href="#emergence/128">Two inputs</a>
+        <a href="#emergence/130">Invariant effects</a>
+        <a href="#check/time/check_clock_flag">Test →</a>
       </div>
     </div>
   </section>
