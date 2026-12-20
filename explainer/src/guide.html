@@ -61,9 +61,10 @@
   </div>
   <div class="intro">
     <div class="kicker">Proposed new findings</div>
-    <h2>One network, four different questions</h2>
-    <p>Explore two working papers, eleven companion notes and the new derivations. Each chapter separates the written argument, the part Lean verifies and what the programs test. Independent review and publication priority remain open.</p>
+    <h2>What can clocks and their records tell us?</h2>
+    <p>Explore three working papers, eleven companion notes and the new derivations. Each chapter separates the written argument, the part Lean verifies and what the programs test. Independent review and publication priority remain open.</p>
     <p class="new-work"><strong>New Lean proofs</strong>
+      <a href="#direction">How long can a clock hide direction?</a>
       <a href="#cost">Six stations need four pairs</a>
       <a href="#time?lab=rank">How the visible gaps set the reference cost</a>
       <a href="#time?lab=states">Two mixed states force the same cost</a>
@@ -481,6 +482,7 @@
   <p><strong>What was known?</strong> The <a href="#literature/39">Jaques–Rahaman chain bound</a> gives the length by a short deduction. A phase on <a href="#literature/40">Pullagurla’s real example</a> attains it. Compare <a href="#literature/41">Toeplitz calibration</a>, <a href="#literature/42">earlier cycle tests</a> and <a href="#literature/43">continuous sampling</a>.</p>
   <p><strong><a href="#emergence/710">Exactly which clocks wait that long?</a></strong> Put <i>t</i> = <i>d</i> − 1. All overlaps with the start at steps 1 through <i>t</i> − 1 must vanish. The triangle at 0, <i>t</i>, 2<i>t</i> must have nonzero imaginary part. These conditions also suffice. <a href="#emergence/711">One remaining dimension</a> forces <a href="#emergence/712">every later overlap</a>. With the early zeros, a real triangle means <a href="#emergence/713">permanent ambiguity</a>. Even <a href="#emergence/714">arbitrary repeats</a> cannot shorten the span.</p>
   <p><strong><a href="#emergence/715">How large can that first signal be?</a></strong> Among triples, only the two endpoints and midpoint can win. The <a href="#emergence/716">circle of possible values</a> gives a <a href="#emergence/717">sharp bound for all clocks at the cutoff</a>. At six dimensions the <a href="#emergence/718">stationary optimum</a> is about 56.09% on three ports. Its <a href="#emergence/719">advantage decays like 1/<i>d</i></a>.</p>
+  <p><a href="#direction"><strong>Read the direction paper.</strong></a> The <a href="#direction?lab=delay">interactive clock</a> connects the sharp cutoff to the first informative measurement. <a href="#page/direction/2">Main theorems</a> · <a href="#page/direction/19">Lean and AI contributions</a></p>
   <p><strong><a href="#emergence/720">Is the extremal clock unique?</a></strong> The first return magnitude and the complex triangle <a href="#emergence/721">identify the entire clock</a> up to a basis and step phase. Requiring the maximum signal leaves <a href="#emergence/722">exactly two classes</a>, exchanged by reversal.</p>
   <p><strong><a href="#emergence/723">Five dates beat three.</a></strong> At every maximal delay with <i>d</i> ≥ 3, a <a href="#emergence/724">second cycle on the neutral outcome</a> improves the guarantee without extending the window. <a href="#emergence/725">One five-cycle</a> supplies the gain. At six dimensions the <a href="#emergence/726">five-port example</a> reaches 56.26%. The optimum with the whole window remains open.</p>
   <p><strong><a href="#emergence/727">How much follows from prior work?</a></strong> Pullagurla’s real gate attains a sharp channel index. Its direction stays hidden. <a href="#emergence/728">One extra input phase</a> gives the clock cutoff, so the case for originality rests on the full classification and quantitative results.</p>
@@ -924,11 +926,98 @@
   </div>
 </article>
 
+<article id="direction" class="study" data-kind="Paper draft · Human review pending" hidden>
+  <h1>How Long Can a Quantum Clock Hide the Direction of Time?</h1>
+  <p class="summary">In six dimensions, any finite number of copies from the first ten dates can leave you guessing. On the eleventh, a measurement of just three readings can tell forward from backward with 56.09% success.</p>
+  <div class="actions">
+    <a class="primary" href="#page/direction/1">Read the paper <span>→</span></a>
+    <a class="text-link" href="#direction?lab=delay">Try the clock</a>
+    <a class="text-link" href="../studies/direction-window/direction-lean.zip" download>Lean package ↓</a>
+    <a class="text-link" href="../studies/direction-window/direction-source.zip" download>LaTeX source ↓</a>
+  </div>
+  <h2>What does the observer get?</h2>
+  <p>A fair coin chooses a known step <i>U</i> or its inverse. The source prepares a fresh copy for each labelled date, starting from the same pure state. One unknown change of basis affects the whole list. You may measure the inputs together, but your rule must beat a coin toss for every common basis.</p>
+  <p>For a clock with <i>d</i> levels that ever reveals its direction, <strong>2<i>d</i> − 1 consecutive dates suffice</strong>. The longest wait has a telltale shape. The first <i>d</i> − 1 states are mutually orthogonal. A triangle of overlaps between the first, middle and last dates then has a nonzero imaginary part.</p>
+
+  <section id="delayLab" class="experiment" aria-labelledby="delayTitle">
+    <div class="kicker">Experiment <i></i> Discrete steps</div>
+    <h3 id="delayTitle">When does the first signal appear?</h3>
+    <p>Move the last date back one step. Even a perfect joint detector loses the entire advantage. Restore that date and try reversing the clock.</p>
+    <div class="delay-pair">
+      <div><label for="delayDimension"><span>Levels <i>d</i></span> <output id="delayD" for="delayDimension"></output></label>
+        <input id="delayDimension" type="range" min="2" max="16" value="6"></div>
+      <div><label for="delayCut">Last available date <output id="delayEnd" for="delayCut"></output></label>
+        <input id="delayCut" type="range" min="0" max="10" value="10"></div>
+    </div>
+    <div class="delay-track" id="delayTrack" role="img"></div>
+    <p id="delayStatus" aria-live="polite"></p>
+    <div class="delay-tuning">
+      <div>
+        <label for="delayChance">Return probability a² <output id="delayA" for="delayChance"></output></label>
+        <input type="range" id="delayChance" min="0" max="1000" value="750">
+        <label for="delayAngle"><span>Phase of z<sup>t</sup></span> <output id="delayZ" for="delayAngle"></output></label>
+        <input type="range" id="delayAngle" min="-180" max="180" value="-90">
+        <div class="delay-buttons" role="group" aria-label="Choose a clock">
+          <button data-delay="max">Maximum</button><button data-delay="flip">Reverse</button>
+          <button data-delay="real">Real gate</button><button data-delay="twist">Add a quarter turn</button>
+        </div>
+      </div>
+      <figure>
+        <svg viewBox="0 0 184 164" id="delayCircle" role="img" aria-label="Triangle relative to the center of its circle">
+          <g fill="none" stroke="#9bafab">
+            <path d="M9 82H175M92 12V152"/>
+            <circle cx="92" cy="82" r="58" stroke-dasharray="3 4"/>
+            <circle id="delayRing" cx="92" cy="82" stroke="#267a77" stroke-width="1.7"/>
+            <path id="delayVector" stroke="#97441c" stroke-width="2"/>
+          </g>
+          <circle cx="92" cy="82" r="2.8" fill="#13494a"/>
+          <circle id="delayPoint" r="5.4" stroke="#f1f6f1" stroke-width="1.6" fill="#a84416"/>
+          <text x="92" y="12">+M</text><text x="92" y="162">−M</text>
+        </svg>
+        <figcaption>Im T <output id="delaySignal"></output></figcaption>
+      </figure>
+    </div>
+    <div class="delay-scores" aria-label="Worst-case success">
+      <div><span>Best three inputs</span><output id="delayThree"></output></div>
+      <div><span>Best four distinct dates</span><output id="delayFour"></output></div>
+      <div><span>Best four with repeats</span><output id="delayCopies"></output></div>
+      <div><span>Five-date test</span><output id="delayFive"></output></div>
+    </div>
+    <p class="caption" id="delayExplain"></p>
+    <details><summary>How to read the circle and the scores</summary>
+      <p>Set <i>t</i> = <i>d</i> − 1. The source walks along orthogonal directions, then returns with probability a². The phase controls what happens on the next pass. The dot shows T − a⁴ for the complete triple, even if you cut the list short. Its height is the signed imaginary part. The dashed circle marks the largest possible radius M for this dimension.</p>
+      <p>The magnitude S = |Im T| equals (1 − a²) a<sup>d</sup> |sin(phase)|. For a complete triple the advantage is S/√3. Duplicating any one input changes it to S/√2. With one copy per date, the five-date construction multiplies the three-input advantage by 1 + (1 − a²)/9. That row is an achieved score. The first three rows are exact optima for their schedules, displayed with rounding.</p>
+      <p>Maximum uses a² = <i>d</i>/(<i>d</i> + 2). Reverse exchanges the two hypotheses and the winning detector’s answers. Real gate selects the balanced real predecessor. Add a quarter turn starts there and changes the phase on its return column. The zero overlaps in this model are exact.</p>
+      <p><a href="#page/direction/3">Printed example</a> · <a href="#check/time/check_clock_delay">Independent matrix calculation</a> · <a href="#page/direction/14">What about noise?</a></p>
+    </details>
+  </section>
+
+  <h2>Follow the argument</h2>
+  <ol class="delay-route">
+    <li><a href="#page/direction/6">Can any measurement win?</a> The two lists agree up to basis and individual phases exactly when the products of overlaps around every closed path agree. Only the imaginary parts can change under reversal. <a href="#proof/ClockNetwork.RayFrame.criterion">Frame criterion</a></li>
+    <li><a href="#page/direction/7">Why does waiting end?</a> A nonzero overlap at lag <i>k</i> fixes a phase ratio throughout the list. For 1 ≤ <i>k</i> ≤ <i>d</i>, a decision must arrive by <i>d</i> + <i>k</i> dates or stay impossible. <a href="#proof/ClockNetwork.SignWindow.active">Propagation lemma</a></li>
+    <li><a href="#page/direction/9">Which clocks wait longest?</a> Vanishing short returns leave just two columns of the unitary to determine. <a href="#page/direction/11">Two invariants</a> classify every maximally delayed clock. <a href="#proof/ClockNetwork.LastWindow.threshold">Window equivalence</a> · <a href="#proof/ClockNetwork.LastForm.identify">Complete invariants</a></li>
+    <li><a href="#page/direction/13">How large can the first signal be?</a> The endpoints and midpoint are essential. Only two classes maximize the three-input advantage. At large dimension the maximum advantage is asymptotic to 2/(e√3 <i>d</i>). <a href="#proof/ClockNetwork.LastSignal.universal">Sharp bound</a> · <a href="#proof/ClockNetwork.LastForm.extremizers">Equality cases</a></li>
+    <li><a href="#page/direction/15">Can the source be stationary?</a> Each input is a pair with fixed total energy and fixed individual states. Measuring whole pairs conserves energy and works with an unknown start. <a href="#page/direction/16">Real-valued delays</a> can reveal asymmetry arbitrarily early. <a href="#proof/ClockNetwork.LastSignal.shell_bound">Stationary score</a></li>
+    <li><a href="#page/direction/17">Are three readings enough?</a> They reveal the first sign. To improve the score, use a <a href="#page/direction/20">duplicate</a> or, from dimension three, <a href="#page/direction/22">five distinct dates</a>. The full-window optimum remains open. <a href="#proof/ClockNetwork.DateLimit.minimum">Minimum with distinct dates</a></li>
+  </ol>
+
+  <h2>What appears new?</h2>
+  <p>The <a href="#literature/39">algebra chain of Jaques and Rahaman</a> gives a short route to the cutoff. A phase added to <a href="#literature/40">Pullagurla’s real example</a> gives sharpness. <a href="#literature/42">Wang and Guo</a> already bound product length, which counts factors. Here three factors can span eleven dates. The stronger candidates for originality are the classification of every clock at the cutoff, the sharp signal and equality cases, and their transfer to stationary sources. Priority remains open.</p>
+  <aside class="scope">
+    <h3>What this says about time</h3>
+    <p>A stationary pair can carry information about orientation in correlations while each marginal stays fixed. The experiment still supplies ordered labels and a sign convention. <a href="#page/direction/18">Recovering temporal order itself</a> remains a different question.</p>
+  </aside>
+  <h2>Review the draft</h2>
+  <p>Read <a href="#page/direction/19">what Lean verifies and how AI contributed</a>. The <a href="../studies/direction-window/lean/README.md">standalone checker</a> includes the necessary project sources. Its <a href="../studies/direction-window/lean/theorems.tsv">theorem map</a> connects the paper to selected results from the larger clock study. Those results count once in the collection.</p>
+  <p>The <a href="../studies/direction-window/AI-USE.md">full AI disclosure</a> and <a href="../studies/direction-window/READINESS.md">review checklist</a> explain what still needs human verification.</p>
+</article>
+
 <section id="evidence" hidden>
   <div class="kicker">Reading the evidence</div>
   <h1>What has actually been verified?</h1>
-  <p class="lead">The collection contains two working papers and eleven companion manuscripts. Treat the proposed contributions as candidates for review. A Lean check establishes the stated implication with its hypotheses. A numerical match tests a particular instance.</p>
-  <p><a href="#literature">Compare the three main results with prior work.</a> The review distinguishes the local Lean proofs from separate deductions using the cited papers.</p>
+  <p class="lead">The collection contains three working papers and eleven companion manuscripts. Treat the proposed contributions as candidates for review. A Lean check establishes the stated implication with its hypotheses. A numerical match tests a particular instance.</p>
+  <p><a href="#literature">Compare the four research questions with prior work.</a> The review distinguishes the local Lean proofs from separate deductions using the cited papers.</p>
   <h2>Four different kinds of evidence</h2>
   <dl class="terms">
     <dt>Manuscript</dt><dd>All {{PAGES}} pages are represented by sections reflowed from the local LaTeX. Read the source or linked PDF for exact typography, numbering, figures and author notes. The short guides are editorial summaries. The <a href="#ring/1">ring proof</a> adds {{PARTS}} sections and the <a href="#emergence/1">stationary clock study</a> adds {{STEPS}}, separate from the archived pages.</dd>
@@ -937,6 +1026,7 @@
     <dt>Illustration</dt><dd>The diagrams, sliders, two original explorers and three captioned films explain the models. They supply no experimental validation. The films focus on the phase puzzle and simplify the proof.</dd>
   </dl>
   <h2>Browse by study</h2>
+  <p>The <a href="#direction">direction paper</a> links 64 results and one check from Relational time. These are already included in the collection totals.</p>
   <p>Counts include helper facts such as finite sums and algebraic rearrangements. They do not measure originality or the fraction of a physical proof covered.</p>
   <div class="table-wrap" id="inventory"></div>
   <h2>How the notes fit together</h2>

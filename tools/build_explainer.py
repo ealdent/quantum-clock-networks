@@ -30,6 +30,7 @@ BOOKS = {
     "feedback": "studies/quantum-feedback/Quantum_Feedback",
     "dimension": "studies/temporal-dimension/Temporal_Dimension",
     "internal": "studies/internal-interventions/Internal_Interventions",
+    "direction": "studies/direction-window/direction-window",
 }
 BY_DIR = {path.split("/")[1]: key for key, path in BOOKS.items()}
 BY_DIR["causal-order"] = "order"
@@ -77,12 +78,64 @@ LAYOUT = r"""
 """
 
 
+def paper_citations(source):
+    """Keep the original page TeX intact and link citations to the local bibliography."""
+    refs = {}
+    for page in re.split(r"\\section\*\{QCNpage", source)[1:]:
+        n = 1 + int(page.split("}", 1)[0])  # QCNpage markers start at zero.
+        for key in re.findall(r"\\bibitem\{(\w+)\}", page):
+            if key in refs:
+                raise ValueError(f"Repeated reference {key}")
+            refs[key] = (n, len(refs) + 1)
+    cited = set()
+
+    def cite(m):
+        links = []
+        for key in m[1].split(","):
+            cited.add(key)
+            n, i = refs[key]
+            links.append(rf"\href{{#page/direction/{n}?cite={i}}}{{{i}}}")
+        return "[" + ", ".join(links) + "]"
+
+    source = re.sub(r"\\cite\{([\w,]+)\}", cite, source)
+    if set(refs) != cited:
+        raise ValueError("Check direction-window bibliography and citations")
+    source = re.sub(r"\\(?:begin|end)\{thebibliography\}(?:\{99\})?", "", source)
+    return re.sub(r"\\bibitem\{(\w+)\}", lambda m: rf"\textbf{{[{refs[m[1]][1]}]}}", source)
+
+
+def paper_display(match):
+    """Reflow the long displays at mathematical breaks. Keep the TeX tab unmodified."""
+    body = re.sub(r"\\tag\{\d+\}", "", match[1]).strip()
+    if r"\begin{aligned}" in body:
+        # Keep the Bernoulli estimate and the definition by cases on separate rows.
+        body = body.replace(r" R_d(a)+", r" &R_d(a)+").replace(r"&=(1-m^2)", r"\\&=(1-m^2)")
+        if r"\begin{cases}" in body and r"\qquad" in body:
+            body = body.replace(r"\qquad", r"\\")
+            body = body.replace("{aligned}", "{gathered}").replace("&=", "=")
+    elif r"\qquad" in body and len(body) > 40:
+        rows = body.split(r"\qquad")
+        if len(rows) == 4:
+            rows = [r"\quad".join(rows[:2]), r"\quad".join(rows[2:])]
+        body = r"\begin{gathered}" + r"\\".join(rows) + r"\end{gathered}"
+    elif body.startswith("D(k)="):
+        body = r"\begin{aligned}&" + body.replace("-6[I", r"\\&\quad-6[I") + r"\end{aligned}"
+    return r"\[" + body + r"\]"
+
+
+def mathml(html):
+    # The macron Pandoc emits can render as a minus over just one factor.
+    # A stretchy overline covers the full conjugated expression in Chromium.
+    html = html.replace('<mo accent="true">¯</mo>', '<mo accent="true" stretchy="true">‾</mo>')
+    return html.replace(' xmlns="http://www.w3.org/1998/Math/MathML"', "")
+
+
 def pages(key):
     stem = ROOT / BOOKS[key]
     raw = expanded(stem.with_suffix(".tex"))
     header, title, body = START.split(raw)
     macros = [s for s in header.splitlines() if s.startswith(r"\newcommand")
-              and not re.match(r"\\newcommand\{\\(head|sub|heading|take|point|pg|page|hd|running|capn|refp|fig|source|result|boxtext|smallnote)\}", s)]
+              and not re.match(r"\\newcommand\{\\(head|sub|heading|take|point|pg|page|hd|running|capn|refp|fig|source|result|boxtext|smallnote|fronttitle|closeproof)\}", s)]
     pieces = HEAD.split(body.split(r"\end{document}")[0])
     sections = [("", title, pieces[0]), *zip(pieces[1::3], pieces[2::3], pieces[3::3])]
     info = subprocess.check_output(["pdfinfo", stem.with_suffix(".pdf")], text=True)
@@ -93,8 +146,12 @@ def pages(key):
         r"\section*{QCNpage%d}" % n + "\n" + text for n, (_, _, text) in enumerate(sections))
     source = source.replace(r"\begingroup", "").replace(r"\endgroup", "")
     source = re.sub(r"\\setlength\\\w+\{[^}]+\}", "", source)
-    source = re.sub(r"\\tag\{(\d+)\}", r"\\qquad(\1)", source)
-    source = re.sub(r"\\fig\{(\w+)\}", r"\\includegraphics{\1.pdf}", source)
+    source = re.sub(r"\\fig\{([\w-]+)\}", r"\\includegraphics{\1.pdf}", source)
+    if key == "direction":
+        source = paper_citations(source.replace(r"\fronttitle", "").replace(r"\closeproof", ""))
+        source = re.sub(r"\\\[(.*?)\\\]", paper_display, source, flags=re.S)
+    else:
+        source = re.sub(r"\\tag\{(\d+)\}", r"\\qquad(\1)", source)
     source = re.sub(r"\{\\rm\s+([^{}]+)\}", r"{\\mathrm{\1}}", source)
     result = subprocess.run(["pandoc", "--sandbox", "-f", "latex", "-t", "html5",
                              "--math-method=mathml", "--wrap=none"], input=source, text=True,
@@ -131,8 +188,17 @@ def chapter(key, descriptions):
         html = html.replace("2026PRIVATE DRAFT", "2026 · PRIVATE DRAFT")
         html = html.replace("Jason Adams<span>", "Jason Adams <span>")
         html = html.replace(' style="color: sea"', "")
-        html = html.replace(' xmlns="http://www.w3.org/1998/Math/MathML"', "")
-        if re.search(r'<(?:embed|script|object|iframe|form)\b|(?:src|href)="(?!https://|\.\./|data:image/png)', html):
+        html = mathml(html)
+        if key == "direction":
+            html = re.sub(r'<p><strong>\[(\d+)\]</strong>', r'<p data-cite="\1"><strong>[\1]</strong>', html)
+            displays = re.findall(r"\\\[(.*?)\\\]", text, re.S)
+            if html.count('display="block"') != len(displays):
+                raise ValueError(f"Missing display math on direction page {no}")
+            def number(_):
+                tag = re.search(r"\\tag\{(\d+)\}", displays.pop(0))
+                return 'display="block"' + (f' data-tag="{tag[1]}"' if tag else "")
+            html = re.sub(r'display="block"', number, html)
+        if re.search(r'<(?:embed|script|object|iframe|form)\b|(?:src|href)="(?!https://|\.\./|data:image/png|#page/direction/\d+\?cite=\d+")', html):
             raise ValueError(f"Unexpected markup in {key} §{no}")
         result.append(dict(section=no, title=heading, tex=text, html=html, figures=labels))
     return result
@@ -186,6 +252,37 @@ def modules():
     return result
 
 
+def direction_index(data):
+    """Cross-reference the paper to existing declarations, without duplicating them."""
+    manuscript = data["books"]["direction"]
+    pages = manuscript["pages"]
+    source = ROOT / "studies/direction-window/lean"
+    with (source / "inventory.tsv").open() as f:
+        available = {r["declaration"] for r in csv.DictReader(f, delimiter="\t")}
+    original = {d[0] for m in data["modules"] if m["book"] == "time" for d in m["declarations"]}
+    if not available <= original:
+        raise ValueError("Direction proofs absent from the audited clock sources")
+    entries = {}
+    with (source / "theorems.tsv").open() as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            name = r.pop("declaration")
+            r["pages"] = [int(n) for n in r["pages"].split(",")]
+            if name not in available or name in entries or not all(1 <= p <= len(pages) for p in r["pages"]):
+                raise ValueError(f"Invalid direction proof link for {name}")
+            entries[name] = r
+    for i, page in enumerate(pages, 1):
+        for label in re.findall(r"\\result\{(\w+ \d+) ", page["tex"]):
+            if not any(r["item"] == label and i in r["pages"] for r in entries.values()):
+                raise ValueError(f"No Lean links for {label} on paper page {i}")
+    manuscript["proofsByName"] = entries
+    for c in data["checks"]:
+        if c["path"] == "studies/formal/check_clock_delay.py":
+            c["directionPages"] = [3, 8, 13, 16, 17, 20, 21, 22]
+            break
+    else:
+        raise ValueError("Missing clock delay experiment")
+
+
 def numbered_notes(filename):
     source = (ROOT / "studies/formal" / filename).read_text()
     chunks = re.split(r"^## (\d+)\. (.+)$", source, flags=re.M)
@@ -203,7 +300,7 @@ def note(path, n, title, body, *, citations=False):
     if result.stderr:
         raise ValueError(f"{path} section {n}: {result.stderr}")
     html = re.sub(r' id="[^"]+"', "", result.stdout.strip())
-    html = html.replace(' xmlns="http://www.w3.org/1998/Math/MathML"', "")
+    html = mathml(html)
     if re.search(r'<(?:embed|script|object|iframe|form|img)\b', html):
         raise ValueError(f"Unexpected markup in {path} section {n}")
     for target in re.findall(r'href="([^"]*)"', html):
@@ -352,6 +449,7 @@ def archive():
     )
     if descriptions:
         raise ValueError(f"Unused figure descriptions: {list(descriptions)}")
+    direction_index(data)
     for module in data["modules"] + data["checks"]:
         count = len(data["books"][module["book"]]["pages"])
         if not all(1 <= n <= count for n in module["scope"]["pages"]):

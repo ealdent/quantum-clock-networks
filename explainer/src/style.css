@@ -669,3 +669,58 @@ video { display:block; width:100%; max-height:70vh; aspect-ratio:16/9; border-ra
 #bandCustom { width:8em; max-width:60%; padding:5px 8px; background:var(--paper); border:1px solid #a9bfba; border-radius:5px; }
 #bandTolerance .trial-metrics dd { letter-spacing:-.03em; }
 #bandGuarantee { font-weight:620; margin-bottom:6px; }
+
+/* Direction paper, central dates and signed return. */
+#delayLab { scroll-margin-top:12px; font-variant-numeric:tabular-nums; }
+#delayLab h3 { margin:5px 0 0; font-size:clamp(1.48rem,3vw,1.86rem); }
+#delayLab p { margin:10px 0 18px; }
+#delayLab .caption { font-size:.9rem; }
+#delayLab label { flex-wrap:wrap; gap:5px 10px; font-size:.93rem; }
+#delayLab output { font:600 1rem/1.3 var(--mono); white-space:nowrap; }
+#delayLab input { display:block; margin:6px 0 16px; }
+.delay-pair,.delay-tuning,.delay-scores { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 32px; }
+.delay-track { position:relative; margin:14px 12px 0; height:35px; }
+.delay-track::before { content:""; display:block; height:2px; background:linear-gradient(to right,var(--sea) var(--through),#b4c9c2 var(--through)); }
+.delay-track i { position:absolute; z-index:1; top:1px; width:6px; height:6px; border-radius:100%; background:var(--paper); border:1px solid #86a6a0; transform:translate(-50%,-50%); }
+.delay-track .central { width:14px; height:14px; }
+.delay-track .ready { border-color:var(--sea); background:var(--sea); }
+.delay-track .stop { box-shadow:0 0 0 2px #f1f6f1,0 0 0 3.5px var(--rust); }
+.delay-track b { white-space:nowrap; position:absolute; top:17px; left:50%; transform:translateX(-50%); font:600 14px/1.2 var(--mono); color:var(--deep); }
+#delayLab #delayStatus { margin:10px 0 0; color:var(--deep); font-weight:580; }
+.delay-tuning { grid-template-columns:minmax(0,1.6fr) minmax(156px,1fr); align-items:center; border-top:1px solid #c5d8cf; margin:17px 0; padding-top:16px; }
+.delay-tuning figure { margin:0; text-align:center; }
+.delay-tuning svg { display:block; max-width:202px; width:100%; height:164px; margin:auto; }
+.delay-tuning text { font:12px var(--mono); fill:var(--sea); text-anchor:middle; }
+.delay-tuning figcaption { font:italic 1rem var(--serif); margin-top:7px; }
+#delayLab #delaySignal { color:var(--rust); margin-left:4px; font-size:.88rem; }
+.delay-buttons { display:flex; flex-wrap:wrap; gap:6px; }
+.delay-buttons button { border:1px solid #b5d0c6; border-radius:6px; padding:8px 11px; font-size:13px; font-weight:600; color:var(--deep); background:var(--paper); }
+.delay-buttons button:hover { border-color:var(--sea); background:var(--pale); }
+.delay-scores { gap:1px; background:#d0dfd6; border:1px solid #d0dfd6; border-radius:9px; overflow:hidden; }
+.delay-scores div { background:#fffef9; padding:11px 15px; display:flex; align-items:baseline; flex-wrap:wrap; justify-content:space-between; gap:2px 10px; font-size:.91rem; }
+#delayLab .delay-scores output { font-size:.94rem; }
+#delayLab details { margin-bottom:0; }
+#delayLab details p:last-child { margin-bottom:0; }
+.delay-route { padding-left:1.35em; }
+.delay-route li { margin:0 0 17px; padding-left:.3em; }
+.delay-route li a:first-child { font-weight:630; }
+.delay-route li::marker { color:var(--rust); font-variant-numeric:tabular-nums; }
+.direction-text .formula:has(.eq-no) { display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; }
+.direction-text .eq-no { margin-left:auto; color:var(--sub); font:.82rem var(--mono); }
+.direction-text .formula math { font-size:clamp(15px,4.75vw,1.2rem); }
+.direction-index { list-style:none; margin:12px 0 0; padding:0; }
+.direction-index li { padding:10px 0; border-top:1px solid var(--line); overflow-wrap:anywhere; }
+.direction-index span { display:inline-block; min-width:116px; font:600 13px var(--sans); color:var(--rust); }
+.direction-index a { font:500 .89rem var(--mono); }
+.direction-index p { font:400 .94rem/1.5 var(--sans); margin:5px 0 0; color:var(--sub); }
+.manuscript [data-cite].cited { background:var(--warm); outline:8px solid var(--warm); }
+@media (max-width:660px) {
+  .delay-pair { grid-template-columns:1fr; gap:0; }
+  .delay-tuning { grid-template-columns:1fr; gap:16px; }
+  .delay-tuning svg { height:135px; }
+  .delay-scores { grid-template-columns:1fr; }
+  .delay-scores div { padding:9px 12px; }
+  .delay-track .central { height:10px; width:10px; }
+  .delay-track i:not(.central) { width:4px; height:4px; }
+  .direction-index span { display:block; margin-bottom:4px; }
+}

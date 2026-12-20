@@ -18,3 +18,4 @@ dimension	held	Two orientations of six sites yield identical values for all five
 dimension	bias	Net orientation bias compares the fractions of consistent assignments pointing in opposite directions along a path with loose ports.
 internal	contacts	Three sites have the same possible contacts. In one directed wiring the all-relay rule gives only 000. A directed cycle also allows 111.
 internal	signals	On a noisy ring the excess odds fall exponentially with size. On a separate weighted path the limiting transmission starts rising above scaled activity one.
+direction	clock-window	In six dimensions the first informative triple uses dates 0, 5 and 10. The envelope peaks at a² = 3/4 with signal 27/256. The top and bottom of the return circle give the two maximizing orientations.

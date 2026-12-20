@@ -8,6 +8,8 @@ A [Bell experiment](../../explainer/index.html#time?lab=bell) distinguishes cohe
 
 A [third observer](../../explainer/index.html#time?lab=memory-copy) needs a quantifiable interaction to predict the shared tick from a separate stationary memory. Allowing some mismatches leads to a [sharp limit on three-way agreement](../../explainer/index.html#time?lab=triple) without interaction. Two [internal switches](../../explainer/index.html#time?lab=offset) can write the relative displacement while preserving free energy. [Coherent access](../../explainer/index.html#time?lab=flag) improves detection, unless the observer must commute with the entire interacting law or the other setting masks the first. Reproducing the best coherent local readout with a conserving apparatus requires [unbounded reference spread](../../explainer/index.html#emergence/141) in the limit. A [single detector](../../explainer/index.html#emergence/143) conserving energy across the sharp baseline and a joint full-support test is blind to the entire legal subspace at fixed reference state. The [price of perfect guesses](../../explainer/index.html#emergence/153) under one extra uniform test decreases with the number of labels if conservation error is assessed separately for each pair. Protecting [every grouping](../../explainer/index.html#emergence/161) keeps that cost near the coupling magnitude. A different experiment restricts access to the [pointer and a completion light](../../explainer/index.html#time?lab=monitor) and permits the same error at all settings. None of these results establishes a preferred flow of time.
 
+The [direction paper](../../explainer/index.html#direction) isolates a smaller question. Given labelled preparations at ordered dates, how long can an unknown common frame hide the sign of a known clock step? See the [extremal classification](../../explainer/index.html#emergence/710), [score comparison](../../explainer/index.html#emergence/742) and [prior art](../../explainer/index.html#literature/39).
+
 ## 1. What would count as the emergence of time?
 
 Suppose a single state describes the whole network and never changes under its Hamiltonian. Can its parts still tell which events preceded others? Can a clock reading predict the state of another system? And would that explain a physical future?
@@ -15477,7 +15479,7 @@ For the converse suppose exactly one nonempty sequence survives. Its reverse is 
 
 ## 710. Which clocks hide direction for the longest possible time?
 
-**Equality in the discrete observation bound.** For the earlier channel-index results and a separate derivation of the cutoff see [the chain bound](../../explainer/index.html#literature/39) and [the real predecessor](../../explainer/index.html#literature/40).
+**Equality in the discrete observation bound.** Start with the [paper's main results](../../explainer/index.html#page/direction/2) or [try the clock](../../explainer/index.html#direction?lab=delay). For the earlier channel-index results and a separate derivation of the cutoff see [the chain bound](../../explainer/index.html#literature/39) and [the real predecessor](../../explainer/index.html#literature/40).
 
 Use a pure unit vector $x$ on $d\ge2$ dimensions and a fixed unitary $U$. At labelled port $j$ the two equal-prior alternatives supply independent copies of the rays of $U^jx$ or $(U^\dagger)^jx$. One arbitrary unknown unitary acts on all ports. A win means an effect guarantees success strictly above one half in every common frame.
 
@@ -16079,7 +16081,7 @@ These are fixed schedules. The exact optimal score for the entire block with one
 
 ## 742. Reproduce the clock and the score table
 
-**Run the independent check.** From the repository root use `python3 studies/formal/check_clock_delay.py` with NumPy and assertions enabled. The code starts from matrix columns, runs the forward and inverse steps separately, changes the basis densely and adds a common scalar phase. It compares permutation Gram matrices, the explicit projector tests and the closed formulas. See the [recorded output](../../explainer/index.html#check/time/check_clock_delay).
+**Reproduce the [paper's example](../../explainer/index.html#page/direction/3).** From the repository root use `python3 studies/formal/check_clock_delay.py` with NumPy and assertions enabled. The code starts from matrix columns, runs the forward and inverse steps separately, changes the basis densely and adds a common scalar phase. It compares permutation Gram matrices, the explicit projector tests and the closed formulas. See the [recorded output](../../explainer/index.html#check/time/check_clock_delay).
 
 For the six-dimensional signal maximizer the numbers separate three questions.
 

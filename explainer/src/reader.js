@@ -10,6 +10,7 @@
   const stem = path => filename(path).replace(/\.\w+$/, "");
   const data = JSON.parse($("#archive").textContent);
   const {books, modules, checks, explorers, films, support, ring} = data;
+  const directionProofs = Object.entries(books.direction.proofsByName);
   const derivations = {
     cost: {parts:ring, name:"Ring cost proof", start:"ring/", index:"#proofIndex", file:"RING_COST.md"},
     time: {parts:data.emergence, name:"Stationary clocks", start:"emergence/", index:"#clockIndex", file:"EMERGENCE.md"}
@@ -243,6 +244,15 @@
   function original(path, text) {
     return `<a href="../${esc(path)}">${esc(text)} ↗</a>`;
   }
+  function directionIndex(entries) {
+    return `<ul class="direction-index">${entries.map(([name, ref]) => `<li>
+      <span>${esc(ref.item)}</span> ${link("proof/" + name, name.replace(/^ClockNetwork\./,""))}
+      <p>${esc(ref.scope)}</p></li>`).join("")}</ul>`;
+  }
+  function inDirection(pages, note) {
+    return `<aside class="module-scope direction-back"><strong>${link("direction", "Clock direction paper")}</strong>
+      · ${esc(note)}<div>${pages.map(n => link("page/direction/" + n, "p. " + n)).join(" · ")}</div></aside>`;
+  }
 
   function prepare() {
     const map = $("#map");
@@ -255,20 +265,23 @@
       b.title = $("h1", item).textContent;
       b.summary = $(".summary", item).textContent;
       b.moduleList = modules.filter(m => m.book === k);
-      b.proofs = b.moduleList.reduce((n, m) => n + m.declarations.length, 0);
-      b.checks = checks.filter(c => c.book === k).length;
+      const paper = k === "direction";
+      b.proofs = paper ? directionProofs.length : b.moduleList.reduce((n, m) => n + m.declarations.length, 0);
+      const programs = checks.filter(c => paper ? c.directionPages : c.book === k);
+      b.checks = programs.length;
       add(k, k, "guide", b.title, item.textContent, item.dataset.kind);
       filter.add(new Option(b.number + "  " + b.short, k));
 
       if (i % 3 === 0 && sections[i / 3]) {
         map.insertAdjacentHTML("beforeend", `<h3>${sections[i / 3]}</h3>`);
       }
+      if (paper) map.insertAdjacentHTML("beforeend", "<h3>How long can direction stay hidden?</h3>");
       map.insertAdjacentHTML("beforeend", `<a href="#${k}" class="summary-link">
         <span>${b.number}</span><strong>${esc(b.short)}</strong>
         <p>${esc(b.summary)}</p><b aria-hidden="true">→</b></a>`);
       const resources = [
         browse(k, "page", b.pages.length + " pages"),
-        browse(k, "lean", b.proofs + " Lean results"),
+        browse(k, "lean", b.proofs + (paper ? " linked proofs" : " Lean results")),
         browse(k, "check", b.checks + (b.checks === 1 ? " check" : " checks")),
       ];
       const extension = derivations[k];
@@ -283,10 +296,12 @@
           <p>${link("page/" + k + "/1", k === "cost" ? "Original proof attempt →" : "Read the full manuscript →")} ${pdf(k)}</p>
           <details><summary>${b.pages.length} pages in this manuscript</summary>
           <ol class="directory">${b.pages.map((p, j) => `<li>${link(`page/${k}/${j+1}`, p.title)}</li>`).join("")}</ol></details>
-          <details><summary>${b.proofs} named Lean results · ${b.moduleList.length} source file${b.moduleList.length === 1 ? "" : "s"}</summary>
-          <ul class="directory">${b.moduleList.map(m => `<li>${link("source/" + m.path, filename(m.path))} (${m.declarations.length})</li>`).join("")}</ul></details>
+          ${paper ? `<details><summary>${b.proofs} proof links by result</summary>
+          ${directionIndex(directionProofs)}</details>` :
+          `<details><summary>${b.proofs} named Lean results · ${b.moduleList.length} source file${b.moduleList.length === 1 ? "" : "s"}</summary>
+          <ul class="directory">${b.moduleList.map(m => `<li>${link("source/" + m.path, filename(m.path))} (${m.declarations.length})</li>`).join("")}</ul></details>`}
           <details><summary>Programs and reference outputs</summary>
-          <ul class="directory">${checks.filter(c => c.book === k).map(c => `<li>${link(`check/${k}/${stem(c.path)}`, filename(c.path))}</li>`).join("")}</ul></details>
+          <ul class="directory">${programs.map(c => `<li>${link(`check/${c.book}/${stem(c.path)}`, filename(c.path))}</li>`).join("")}</ul></details>
         </div>
         <nav class="prev-next" aria-label="Adjacent studies">
           ${i ? link(keys[i-1], "← " + label(keys[i-1])) : link("overview", "← Overview")}
@@ -299,8 +314,9 @@
       const paper = document.createElement("article");
       paper.innerHTML = note.html;
       const titles = $$("a[title]",paper).map(a=>a.title);
-      add(note.route, note.book, "guide", note.title,
+      const row = add(note.route, note.book, "guide", note.title,
         [paper.textContent, ...titles].join(" "), "Literature and novelty", note);
+      if (note.n >= 39 && note.n <= 43) row.direction = true;
     }
     for (const pane of $$("#clockLab [data-pane]")) {
       add("time?lab=" + pane.dataset.pane, "time", "guide", $("h3", pane).textContent,
@@ -335,8 +351,10 @@
       const lines = m.source.split("\n");
       for (const [name, first, last, deps, signature, uses] of m.declarations) {
         const code = lines.slice(first-1, last).join("\n");
-        add("proof/" + name, m.book, "lean", name, code,
+        const entry = add("proof/" + name, m.book, "lean", name, code,
             filename(m.path) + " · " + first + "–" + last, {m, first, last, deps, signature, uses, usedBy:[]});
+        entry.direction = books.direction.proofsByName[name];
+        if (entry.direction) byRoute.get("source/" + m.path).direction = true;
       }
     }
     for (const row of rows) {
@@ -345,7 +363,7 @@
     }
     for (const c of checks) {
       add(`check/${c.book}/${stem(c.path)}`, c.book, "check", filename(c.path),
-          c.scope.purpose + "\n" + c.output + "\n" + c.source, "Program & output", c);
+          c.scope.purpose + "\n" + c.output + "\n" + c.source, "Program & output", c).direction = !!c.directionPages;
     }
     for (const m of support) {
       add("source/" + m.path, m.book, "source", filename(m.path), m.source, "Supporting code", m);
@@ -367,6 +385,104 @@
       add("film/" + id, "phase", "media", filmTitles[id], cues.map(c => c.text).join(" "),
           "Film & captions", {f, cues});
     }
+  }
+
+  // Only the family with the exact early zeros. See equations (9), (12), (16), (17).
+  function directionExperiment() {
+    const levels = $("#delayDimension"), cut = $("#delayCut");
+    const chance = $("#delayChance"), angle = $("#delayAngle");
+    const peak = d => Math.round(1000*d/(d+2));
+    const set = (id, text) => { $("#delay"+id).textContent = text; };
+    const score = x => x > 0 && x < 1e-8 ? "½ + " + x.toExponential(2) : (0.5+x).toFixed(10);
+    const signed = x => !x ? "0" : (x < 0 ? "−" : "+") +
+      (Math.abs(x) < 1e-6 ? Math.abs(x).toExponential(3) : Math.abs(x).toFixed(7));
+
+    function paint(save = false) {
+      const d = +levels.value, t = d-1, last = 2*t, end = +cut.value;
+      const tuned = +chance.value === peak(d);
+      const a2 = tuned ? d/(d+2) : +chance.value/1000;
+      const degrees = +angle.value, theta = degrees*Math.PI/180;
+      const radius = (1-a2)*a2**(d/2), max = 2/(d+2)*(d/(d+2))**(d/2);
+      // Treat both real-axis positions exactly, including ±180 degrees.
+      const parity = d%2 ? -1 : 1;
+      const y = degrees%180 ? -parity*radius*Math.sin(theta) : 0;
+      const x = parity*radius*Math.cos(theta);
+      const signal = Math.abs(y), active = end === last ? signal : 0;
+      const triple = `0, ${t}, ${last}`;
+      set("D", d);
+      set("End", end);
+      set("A", (100*a2).toLocaleString("en-US", {maximumFractionDigits:3})+"%");
+      set("Z", (degrees < 0 ? "−" : "")+Math.abs(degrees)+"°");
+      set("Signal", signed(y));
+      chance.setAttribute("aria-valuetext", $("#delayA").textContent+(tuned?" (optimal)":""));
+      angle.setAttribute("aria-valuetext", degrees+" degrees");
+      cut.setAttribute("aria-valuetext", `date ${end} of ${last}, starting at zero`);
+
+      const track = $("#delayTrack");
+      track.innerHTML = Array.from({length:last+1}, (_, j) => {
+        const marked = j%t === 0;
+        return `<i class="${marked ? "central" : ""} ${j <= end ? "ready" : ""} ${j===end ? "stop" : ""}"
+          style="left:${100*j/last}%">${marked ? "<b>"+j+"</b>" : ""}</i>`;
+      }).join("");
+      track.style.setProperty("--through", (100*end/last)+"%");
+      track.setAttribute("aria-label", `Dates zero to ${last}, available through ${end}. Central triple ${triple}.`);
+      set("Status", !signal ? "Hidden forever. All closed products are real after removing the step phase." :
+        !active ? `Still hidden. No selection through date ${end} beats chance, even with repeated inputs.` :
+        `First win at date ${last}. Only the triple ${triple} works among ${last+1} consecutive dates.`);
+
+      const cx = 92 + 58*x/max, cy = 82 - 58*y/max;
+      $("#delayRing").setAttribute("r", 58*radius/max);
+      $("#delayVector").setAttribute("d", `M92 82L${cx} ${cy}`);
+      $("#delayPoint").setAttribute("cx",cx);
+      $("#delayPoint").setAttribute("cy",cy);
+      $("#delayCircle").setAttribute("aria-label", `Triangle relative to its center. Real displacement ${signed(x)}, imaginary part ${signed(y)}. Maximum radius ${max.toFixed(7)}.`);
+      set("Three", score(active/Math.sqrt(3)));
+      set("Four", end<3 ? "Needs 4 dates" : score(active/Math.sqrt(3)));
+      set("Copies", score(active/Math.SQRT2));
+      set("Five", d<3 ? "Doesn’t fit" : end<last ? "Needs date "+last : score((1+(1-a2)/9)*active/Math.sqrt(3)));
+      set("Explain", !signal ? (radius ? "The triangle lies on the real axis. Try a quarter turn to reveal the sign." :
+          "The orbit cycles through orthogonal rays. Move the return probability away from the endpoint.") :
+        !active ? `The dot shows the complete triangle. Move the last date to ${last} to use it.` :
+        (tuned && Math.abs(degrees)===90 ? "At the sharp maximum. " : "")+
+        (y>0 ? "Positive orientation. " : "Negative orientation. ")+
+        (d<3 ? "Only three dates fit. You can still repeat one." :
+          `Double any central date to improve. The five-date test adds dates 1 and ${t+1}.`));
+      if (save) {
+        const state = new URLSearchParams({lab:"delay",d,last:end,p:chance.value,phase:degrees});
+        history.replaceState(null, "", "#direction?" + state);
+      }
+    }
+    levels.oninput = () => {
+      const old = +cut.max/2+1;
+      const complete = cut.value === cut.max;
+      if (+chance.value === peak(old)) chance.value = peak(+levels.value);
+      cut.max = 2*(+levels.value-1);
+      if (complete) cut.value = cut.max;
+      paint(true);
+    };
+    for (const s of [cut, chance, angle]) s.oninput = () => paint(true);
+    for (const b of $$("#delayLab [data-delay]")) b.onclick = () => {
+      const d = +levels.value, positive = d%2 ? 90 : -90;
+      const mode = b.dataset.delay;
+      if (mode === "flip") angle.value = -angle.value;
+      else {
+        cut.value = cut.max;
+        chance.value = mode === "max" ? peak(d) : 500;
+        angle.value = mode === "max" ? positive : mode === "real" ? (d%2 ? 0 : 180) : -positive;
+      }
+      paint(true);
+    };
+    paint();
+    return params => {
+      const number = (id, fallback) => /^-?\d{1,4}$/.test(params.get(id)) ? +params.get(id) : fallback;
+      levels.value = number("d",6);
+      const d = +levels.value;
+      cut.max = 2*(d-1);
+      cut.value = number("last",cut.max);
+      chance.value = number("p",peak(d));
+      angle.value = number("phase",d%2 ? 90 : -90);
+      paint();
+    };
   }
 
   function experiments() {
@@ -768,25 +884,29 @@
     const prev = n === 1 ? link(k, "← Guide") : link(`page/${k}/${n-1}`, "← Previous");
     const next = n === pages.length ? link(k, "Guide →") : link(`page/${k}/${n+1}`, "Next →");
     const related = books[k].moduleList.filter(m => m.scope.pages.includes(n));
-    const examples = checks.filter(c => c.book === k && c.scope.pages.includes(n));
+    const examples = checks.filter(c => k === "direction" ? c.directionPages?.includes(n) :
+      c.book === k && c.scope.pages.includes(n));
+    const indexedProofs = k === "direction" ? directionProofs.filter(([, ref]) => ref.pages.includes(n)) : [];
     detail.innerHTML += `<div class="page-picker">
         ${prev}<select aria-label="Jump to manuscript page">${
           pages.map((p,i) => `<option value="${i+1}"${n === i+1 ? " selected" : ""}>${i+1} · ${esc(p.title)}</option>`).join("")
         }</select>${next}
       </div>
-      <div class="kicker">Manuscript · ${n} / ${pages.length}${page.section ? " · Section " + esc(page.section) : ""}</div>
+      <div class="kicker">${k === "direction" ? "Private paper draft" : "Manuscript"} · ${n} / ${pages.length}${k !== "direction" && page.section ? " · Section " + esc(page.section) : ""}</div>
       <h1>${esc(page.title)}</h1>
       <div class="resource-links">${browse(k, "page", "All pages")}${browse(k, "lean", "Lean proofs")}${browse(k, "check", "Checks")}${pdf(k, n)}</div>
-      ${revision(k,n)}<article class="manuscript">${page.html}</article>
+      ${revision(k,n)}<article class="manuscript${k === "direction" ? " direction-text" : ""}">${page.html}</article>
       ${page.figures.map(f => `<details class="figure-text"><summary>Figure description and labels</summary>
         <p>${esc(f.alt)}</p><p class="caption">${esc(f.text)}</p></details>`).join("")}
+      ${indexedProofs.length ? `<details class="paper-proofs" open><summary>Lean proofs for this page · ${indexedProofs.length}</summary>
+        ${directionIndex(indexedProofs)}</details>` : ""}
       ${derivations[k] ? `<details><summary>Related formal work · ${related.length} modules</summary>
         <ul class="directory">${related.map(m => `<li>${link("source/"+m.path, filename(m.path))}</li>`).join("")}</ul></details>` :
         related.length ? `<div class="related"><h2>Related formal work</h2>${
         related.map(m => link("source/" + m.path, filename(m.path) + " →") + scope(m)).join("")
       }</div>` : ""}
       ${examples.length ? `<div class="related"><h2>Related computations</h2>${
-        examples.map(c => `<p>${link(`check/${k}/${stem(c.path)}`, filename(c.path))} ${esc(c.scope.purpose)}</p>`).join("")
+        examples.map(c => `<p>${link(`check/${c.book}/${stem(c.path)}`, filename(c.path))} ${esc(c.scope.purpose)}</p>`).join("")
       }</div>` : ""}
       <details class="tex"><summary>LaTeX for this page</summary>${codeBlock(page.tex)}</details>
       <p class="caption">Reflowed from ${original(path + ".tex", filename(path) + ".tex")}. For the original layout, see the ${pdf(k,n)}.</p>
@@ -800,6 +920,12 @@
       wrap.className = node.localName === "math" ? "formula" : "table-wrap";
       node.before(wrap);
       wrap.append(node);
+      if (node.dataset.tag) {
+        const tag = document.createElement("span");
+        tag.className = "eq-no";
+        tag.textContent = "(" + node.dataset.tag + ")";
+        wrap.append(tag);
+      }
     }
   }
   function fitMath() {
@@ -843,6 +969,7 @@
       <h1 class="symbol">${esc(row.title)}</h1>
       <div class="resource-links">${link("source/" + m.path, "Full module")}${browse(m.book,"lean","Proofs in this study")}${original(m.path, "Original file")}</div>
       <p class="deps"><strong>Axiom dependencies</strong> ${esc(assumptions)}</p>
+      ${row.direction ? inDirection(row.direction.pages, row.direction.item + " · " + row.direction.scope) : ""}
       <details class="signature"><summary>Lean statement with section parameters and hypotheses</summary>${codeBlock(signature)}</details>
       ${toolbar("Lean 4.24.0 · lines " + first + "–" + last, '<button id="wrap">Wrap lines</button>')}
       ${codeBlock(row.text, first)}
@@ -888,6 +1015,7 @@
     detail.innerHTML += `<div class="kicker">Computational check</div><h1>${esc(row.title)}</h1>
       <div class="resource-links">${browse(row.book, "check", "Checks in this study")}${files.join("")}${demo}${original(c.path, "Original program")}</div>
       ${scope(c)}
+      ${c.directionPages ? inDirection(c.directionPages, "Reproduce examples and scores") : ""}
       <p class="caption">Run <code>${esc(interpreter + " " + row.title)}</code> in <code>${esc(c.path.slice(0, -row.title.length))}</code>.${drift}</p>
       <h2>Reference output</h2>${codeBlock(c.output)}
       <details open><summary>Program source</summary>${codeBlock(c.source,1)}</details>`;
@@ -969,6 +1097,7 @@
     for (const r of rows) {
       r.heading = normalize(r.title);
       r.search = normalize([r.title, r.note, label(r.book), r.text,
+                            r.direction?.item, r.direction?.scope,
                             r.target?.signature, r.target?.scope?.checked, r.target?.scope?.outside,
                             r.target?.deps?.replace("-", "no axioms")].join(" "));
     }
@@ -1015,6 +1144,7 @@
     let body = r.text;
     if (r.type === "guide" && r.book && !r.target && !activeTerms.length) body = books[r.book].summary;
     if (r.type === "check" && !activeTerms.length) body = r.target.scope.purpose;
+    if (r.direction?.item) body = r.direction.item + " · " + r.direction.scope + " " + body;
     if (r.type === "source" && r.target.scope) body = r.target.scope.checked + "\n" + body;
     if (r.type === "page") {
       body = body.replace(/\\(?:sub|textbf|heading|hd|result|emph|small|begin|end)\b/g, " ")
@@ -1052,7 +1182,8 @@
     const matches = [];
     const counts = Object.fromEntries(Object.keys(kinds).map(k => [k,0]));
     for (const row of rows) {
-      if (filter.value === "new" ? !row.fresh : filter.value && row.book !== filter.value) continue;
+      if (filter.value === "new" ? !row.fresh : filter.value && row.book !== filter.value &&
+          !(filter.value === "direction" && row.direction)) continue;
       if (activeTerms.some(t => !row.search.includes(t))) continue;
       counts[row.type]++;
       counts.all++;
@@ -1159,7 +1290,15 @@
     }
     if (!typing) $("#content").focus({preventScroll:true});
     const layout = path === "cost" && sixKey(params.get("layout") || "");
-    if (layout) {
+    const cite = k === "direction" && row.type === "page" &&
+      $$("[data-cite]", detail).find(p => p.dataset.cite === params.get("cite"));
+    if (cite) {
+      cite.classList.add("cited");
+      cite.scrollIntoView({block:"center"});
+    } else if (path === "direction" && params.get("lab") === "delay") {
+      setDirection(params);
+      $("#delayLab").scrollIntoView({block:"start"});
+    } else if (layout) {
       showLayout(layout);
       $("#sixLab").scrollIntoView({block:"start"});
     } else if (path === "time" && showClockLab(params.get("lab"), params.get("test"))) {
@@ -1240,6 +1379,7 @@
   }
   prepare();
   const showClockLab = createClockLab(data.clocks);
+  const setDirection = directionExperiment();
   experiments();
   listeners();
   render();

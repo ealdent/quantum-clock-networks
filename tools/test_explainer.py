@@ -77,7 +77,7 @@ def scan_routes(page):
               checkLinks(".used-by", callers.get(check.title) || []);
             }
             if (document.documentElement.scrollWidth > innerWidth + 1) throw Error("Overflow " + path);
-            if (/^(ring|emergence)\//.test(path) || path.startsWith("literature")) {
+            if (/^(ring|emergence|page\/direction)\//.test(path) || path.startsWith("literature")) {
               for (const box of view.querySelectorAll(".formula, .table-wrap")) {
                 if (box.scrollWidth > box.clientWidth + 1) throw Error("Wide equation " + path);
               }
@@ -98,6 +98,90 @@ def scan_routes(page):
             assert (DOC.parent / unquote(urlsplit(link).path)).is_file(), f"Missing file {link}"
         print(f"PASS: {width}px, {report['rendered']} views, {report['math']} equations, "
               f"{report['figures']} figures, local links and source comparisons", flush=True)
+
+
+def direction_paper(page, goto, capture):
+    """Exercise the paper, exact-vs-achievable labels and cross-links without network access."""
+    find = page.locator
+    goto("direction")
+    expect(find("#direction .resource-links").first).to_contain_text("64 linked proofs")
+    expect(find("#direction .resource-links").first).to_contain_text("1 check")
+    expect(find("#direction .direction-index a")).to_have_count(64)
+    expect(find("#direction [download]")).to_have_count(2)
+    find('#direction a[href="#direction?lab=delay"]').click()
+    expect(find("#delayLab")).to_be_in_viewport()
+    for field, expected in (("Three", "0.5608924112"), ("Four", "0.5608924112"),
+                            ("Copies", "0.5745776683"), ("Five", "0.5625838671")):
+        expect(find("#delay" + field)).to_have_text(expected)
+    expect(find("#delayStatus")).to_contain_text("0, 5, 10")
+    capture("direction-six")
+    find("#delayCut").press("ArrowLeft")
+    expect(find("#delayStatus")).to_contain_text("through date 9")
+    expect(find("#delayCopies")).to_have_text("0.5000000000")
+    expect(find("#delayFive")).to_have_text("Needs date 10")
+    page.reload()
+    expect(find("#delayCut")).to_have_value("9")
+    find("#delayCut").press("End")
+    find('[data-delay="flip"]').click()
+    expect(find("#delaySignal")).to_have_text("−0.1054688")
+    expect(find("#delayThree")).to_have_text("0.5608924112")
+    find('[data-delay="real"]').click()
+    expect(find("#delaySignal")).to_have_text("0")
+    expect(find("#delayStatus")).to_contain_text("Hidden forever")
+    find('[data-delay="twist"]').click()
+    expect(find("#delaySignal")).to_have_text("−0.0625000")
+    find("#delayChance").press("Home")
+    expect(find("#delayStatus")).to_contain_text("Hidden forever")
+    find("#delayChance").press("End")
+    expect(find("#delaySignal")).to_have_text("0")
+
+    for d in range(2, 17):
+        find("#delayDimension").fill(str(d))
+        find('[data-delay="max"]').click()
+        s = 2/(d+2)*(d/(d+2))**(d/2)
+        expect(find("#delayEnd")).to_have_text(str(2*d-2))
+        for field, value in (("Three", s/math.sqrt(3)), ("Copies", s/math.sqrt(2))):
+            assert abs(float(find("#delay" + field).inner_text()) - (0.5+value)) < 6e-11
+        if d == 2:
+            expect(find("#delayFour")).to_have_text("Needs 4 dates")
+            expect(find("#delayFive")).to_have_text("Doesn’t fit")
+        else:
+            assert abs(float(find("#delayFive").inner_text()) - (0.5+(1+2/(d+2)/9)*s/math.sqrt(3))) < 6e-11
+
+    goto("library?book=direction&type=lean")
+    expect(find("#resultCount")).to_have_text("64 results")
+    goto("library?book=direction&type=lean&q=lastsignal+universal")
+    find('a.hit[href="#proof/ClockNetwork.LastSignal.universal"]').click()
+    expect(find(".direction-back")).to_contain_text("Theorem 3")
+    find('.direction-back a[href="#page/direction/13"]').click()
+    expect(find(".manuscript")).to_contain_text("Proof of Theorem 3")
+    find('.paper-proofs a[href="#proof/ClockNetwork.LastForm.extremizers"]').click()
+    expect(find(".direction-back")).to_contain_text("two optimal classes")
+    goto("page/direction/3")
+    expect(find(".manuscript img")).to_have_count(1)
+    find('#detail a[href="#check/time/check_clock_delay"]').click()
+    expect(find("#detail h2 + pre")).to_contain_text("0.5745776683")
+    find('.direction-back a[href="#page/direction/3"]').click()
+    expect(find(".manuscript table")).to_contain_text("0.5625838671")
+    goto("page/direction/4")
+    find('.manuscript a[href="#page/direction/24?cite=12"]').click()
+    expect(find(".cited")).to_contain_text("Pullagurla")
+    expect(find(".cited")).to_be_in_viewport()
+    expect(find(".cited a")).to_have_attribute("href", "https://doi.org/10.5281/zenodo.24914421")
+    goto("page/direction/19")
+    expect(find(".manuscript")).to_contain_text("AI tools are not authors")
+    for width in (390, 320):
+        page.set_viewport_size({"width": width, "height": 910})
+        goto("direction?lab=delay&d=16&last=29")
+        expect(find("#delayStatus")).to_contain_text("through date 29")
+        assert find("#delayTrack b").last.bounding_box()["height"] < 20
+        goto("page/direction/21")
+        expect(find('.manuscript mover mo[stretchy="true"]').first).to_have_text("‾")
+        assert page.evaluate("""() => [...document.querySelectorAll(".manuscript .formula")].every(
+          el => el.scrollWidth <= el.clientWidth+1)""")
+        capture(f"paper-proof-{width}")
+    page.set_viewport_size({"width": 1440, "height": 1000})
+    print("PASS: clock direction scores, date limits, linked proofs, citations and mobile paper", flush=True)
 
 
 def run(browser, url, screenshots, all_routes):
@@ -147,9 +231,11 @@ def run(browser, url, screenshots, all_routes):
 
     print(browser.version, url, flush=True)
     page.goto(url)
-    expect(find(".summary-link")).to_have_count(13)
+    expect(find(".summary-link")).to_have_count(14)
     expect(find("#networkScore")).to_have_text("0.603553")
     capture("overview")
+    direction_paper(page, goto, capture)
+    goto("overview")
     find(".new-work a").last.click()
     expect(find("#bookFilter")).to_have_value("new")
     with (ROOT / "studies/lean-audit.tsv").open() as f:
