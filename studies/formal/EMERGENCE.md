@@ -9174,3 +9174,74 @@ for each line. Thus $v=t+u$ hits the target phases of the [previous argument](..
 The first [criterion](../../explainer/index.html#proof/ClockNetwork.SpectralDirection.exact_test) is about exact solutions of equations in real numbers. A single binary reading does not supply an exact probability. The original [14-setting experiment](../../explainer/index.html#time?lab=direction) has a certified error margin and can therefore be run with finitely many shots.
 
 **Files** [ClockSpectralDirectionExact.lean](ClockSpectralDirectionExact.lean)
+
+## 392. Can waiting for more trials reveal the sign?
+
+Each call now gives just **yes or no** on a fresh independent trial. The observer chooses one of finitely many channels and any real offset. All the calls share the same unknown origin $t$ and direction $f$. The observer knows the response functions. Each is a real finite Fourier sum that lies in $[0,1]$.
+
+Suppose an observer wants to report the exact value of a function $P(t,f)$. The weakest performance test we impose is that for **each** input, at some finite stage, the probability of having reported the correct answer is strictly above $1/2$. There is no common deadline, common excess above half or required performance for a particular prior. Unfinished trials count against success.
+
+The [complete answer](../../explainer/index.html#proof/ClockNetwork.ClockTrials.classify) is as follows.
+
+| Spectrum of the curves | Which exact answers pass? |
+|---|---|
+| Some [balanced product](../../explainer/index.html#emergence/388) is nonreal | Every function of direction alone |
+| All balanced products are real | Only constants |
+
+The same list is achievable with **any prescribed confidence** below one on a fixed nonadaptive grid. Its offsets fit into any given positive window. Counts may grow with the requested accuracy and with how poorly the grid separates the signals.
+
+As a date varies with direction fixed, even reporting which side of a specified date the origin lies on cannot pass everywhere. The requirement includes the boundary point, with one answer assigned to it. Promised gaps, approximate dates and success averaged over a prior are different tasks.
+
+**Files** [ClockTrialsDecision.lean](ClockTrialsDecision.lean) · [ClockTrialsResult.lean](ClockTrialsResult.lean)
+
+## 393. A strict majority survives small changes
+
+A finite strategy is a binary tree. A question chooses a channel $j$ and offset $s$ and combines its two continuation probabilities with weights $x_j(s)$ and $1-x_j(s)$. A private coin uses fixed weights. Leaves can announce an answer or remain silent. A process supplies such a tree at each stage and keeps every answer's reported probability nondecreasing on valid input tables. This includes irreversible reporting and even allows some sequences of trees with no common implementation.
+
+For a given answer, each finite probability is [continuous](../../explainer/index.html#proof/ClockNetwork.ClockTrials.Tree.continuous) in the readings, since it is a polynomial of finitely many of them. The set of tables at which that answer **ever** wins a strict majority is [open](../../explainer/index.html#proof/ClockNetwork.ClockTrials.open_majority), a union over stages. Two different answers cannot both win at the same table. Their masses would still exceed half at the later of the two stages.
+
+1. Move along a [continuous path](../../explainer/index.html#proof/ClockNetwork.ClockTrials.Better.path) of allowed inputs. The correct answer must be locally constant if it always wins. Since the real line is connected, it is constant along the entire path. Apply this with direction fixed and vary the date.
+2. If all balanced products are real, a [reversed curve](../../explainer/index.html#emergence/390) can approach a forward one arbitrarily well. Any winning answer at the forward curve wins on sufficiently close reversed curves too. The [limit argument](../../explainer/index.html#proof/ClockNetwork.ClockTrials.Better.limit) forces the two constant answers to agree.
+
+This last step needs only a neighborhood around **one** forward input. Thus a failure of uniform separation rules out even a pointwise advantage here. That conclusion uses the special relationship between the two families of curves.
+
+**Files** [ClockTrialsProtocol.lean](ClockTrialsProtocol.lean) · [ClockTrialsOpen.lean](ClockTrialsOpen.lean) · [ClockTrialsLimit.lean](ClockTrialsLimit.lean) · [ClockTrialsUnknown.lean](ClockTrialsUnknown.lean)
+
+## 394. How many fresh samples are sufficient?
+
+Choose a [stable decoder](../../explainer/index.html#emergence/389) with tolerance $\delta>0$. If there are $J$ channels and $N$ offsets, take $n$ fresh trials at each of the $R=JN$ entries and feed the $R$ observed fractions to the decoder. Only $Rn$ calls are required by this [explicit schedule](../../explainer/index.html#proof/ClockNetwork.ClockTrials.budget). They can all be chosen before seeing any results.
+
+The [confidence guarantee](../../explainer/index.html#proof/ClockNetwork.ClockTrials.guarantee) is
+$$
+ \Pr(\text{wrong})\le 2R\,e^{-2n\delta^2}.
+$$
+For $R>0$ and desired error $0<r<1$, one sufficient positive integer is any $n$ satisfying
+$$
+ n\ge\frac{\log(2R/r)}{2\delta^2}.
+$$
+
+The [tail proof](../../explainer/index.html#proof/ClockNetwork.ClockTrials.concentration) uses the [same Bernoulli moment bound](../../explainer/index.html#emergence/382) as the lamp experiment. Each fraction now estimates one probability directly. For a count $z$ with mean $np$, the two exponential bounds use slopes $\pm4\delta$ and offset $-4n\delta^2$ relative to the mean. Beyond the tolerance one exponential exceeds one. Its expectation is bounded by $e^{-2n\delta^2}$. The [induction over settings](../../explainer/index.html#proof/ClockNetwork.ClockTrials.success) adds the two tails for each entry, even when some entries have zero or unit probability.
+
+The [14-contrast implementation](../../explainer/index.html#time?lab=direction) instead estimates a **difference** with two independent samples at each offset. Its distinct error formula and actual numerical margin remain applicable. The general criterion supplies existence of a margin and can give very conservative sample bounds.
+
+**Files** [ClockTrialsTail.lean](ClockTrialsTail.lean) · [ClockTrialsCounts.lean](ClockTrialsCounts.lean) · [ClockTrialsConfidence.lean](ClockTrialsConfidence.lean)
+
+## 395. Compute the sign directly from a stationary clock
+
+Take a finite generator $K=\sum_i E_i\Pi_i$ and a free Hamiltonian $F$ commuting with it. For each channel $j$ prepare a normalized free-energy eigenvector $u_j$ and choose a binary effect $M_j$ commuting with $F$. The input energy may vary by channel. Write $a$ for the coupling.
+
+The [joint construction](../../explainer/index.html#proof/ClockNetwork.ClockTrials.physical) attaches orthogonal markers to the spectral components, with marker energy $-aE_i$. The marked state is an eigenstate of the joint Hamiltonian, with the original free energy. A family of **conserved** binary effects gives the same probabilities as measuring $M_j$ on a conditional evolution with generator $aK$ up to a common phase. No time outcome is selected or discarded.
+
+Compute the [coefficient](../../explainer/index.html#proof/ClockNetwork.ClockTrials.series) for channel $j$ at signed frequency $x$ by
+$$
+ c_j(x)=
+ \sum_{i,k:\ a(E_i-E_k)=x}
+ \langle\Pi_i u_j,M_j\Pi_k u_j\rangle .
+$$
+A degenerate band contributes its whole component. Different transitions with the same frequency can cancel. [Remove zero sums](../../explainer/index.html#proof/ClockNetwork.ClockTrials.expansion), then apply the [balanced product test](../../explainer/index.html#emergence/388) to the surviving channel and frequency pairs. With zero coupling every curve is constant and there is no direction to recover.
+
+In the [28-band specialization](../../explainer/index.html#proof/ClockNetwork.ClockTrials.clock) a common bound is **745 distinct offsets**, including the offset zero. This counts the frequency support before removing zeros. A particular menu may need far fewer settings. The [calibrated contrast](../../explainer/index.html#emergence/383) already has a certified 14-setting solution.
+
+**Physical scope.** This is a test of which way the settings of a specified detector family are indexed. The experiment assumes known relative offsets and channel labels, repeatable independent preparations and the chosen measurement family. An observer with other measurements can have a different answer. Nothing in the proof makes the apparatus turn the dial, preserve memories or acquire an intrinsic future.
+
+**Files** [ClockTrialsLines.lean](ClockTrialsLines.lean) · [ClockTrialsTransitions.lean](ClockTrialsTransitions.lean) · [ClockTrialsStationary.lean](ClockTrialsStationary.lean) · [ClockTrialsClock.lean](ClockTrialsClock.lean)

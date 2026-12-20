@@ -120,6 +120,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | Can feedback or waiting for enough trials reveal more? | [Majority obstruction](ClockLampTrialsMajority.lean), [statistical equivalence](ClockLampTrialsResult.lean), [trial count](ClockLampTrialsClock.lean) |
 | Is the actual numerical filter verified in Lean? | [Three stored rows](ClockLampFilterTable.lean), [0.045 margin](ClockLampFilterParity.lean), [99% on physical settings](ClockLampFilterClock.lean) |
 | Which finite spectra reveal a direction? | [Complete test](ClockSpectralDirectionResult.lean), [common near reflections](ClockSpectralDirectionMirrors.lean), [finite grid](ClockSpectralDirectionSamples.lean) |
+| What can feedback and unlimited stopping time buy? | [Exact question criterion](ClockTrialsDecision.lean), [confidence](ClockTrialsConfidence.lean), [stationary experiment](ClockTrialsStationary.lean), [745 settings](ClockTrialsClock.lean) |
 | How much success does a single operator lose? | [Sharp bound](ClockCloningSingleResult.lean), [six levels](ClockCloningSingleSix.lean), [coherent combinations](check_clock_single.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.
