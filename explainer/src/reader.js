@@ -170,7 +170,8 @@
     [665, "Scaled spacing sets"], [666, "Attenuating the bias"], [667, "Degree classification"], [668, "Extra ports"], [669, "One-ninth window"],
     [670, "Two certificate types"], [671, "Six-step gain"], [672, "Exact search"],
     [673, "Comparing directions"], [674, "Collective upper bound"],
-    [675, "A common shuffle"], [676, "Clock comparison"], [677, "Lost correspondence"], [678, "Noisy wiring"]
+    [675, "A common shuffle"], [676, "Clock comparison"], [677, "Lost correspondence"], [678, "Noisy wiring"],
+    [679, "Unknown convention"], [680, "A sharp ceiling"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

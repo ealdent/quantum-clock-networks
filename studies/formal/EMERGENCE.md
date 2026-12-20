@@ -14989,3 +14989,45 @@ Below one half, use the agreement measurement. At and above one half, [a fair co
 This threshold concerns a bound on the unknown error rate. If a parity reversal is known with certainty the observer can simply swap the names of the answers.
 
 **Files** [ClockRelativeClockLottery.lean](ClockRelativeClockLottery.lean) · [ClockRelativeClockNoise.lean](ClockRelativeClockNoise.lean) · [ClockRelativeClockRobust.lean](ClockRelativeClockRobust.lean)
+
+## 679. Two identical clocks need no sign calibration
+
+There is still an apparent circularity in the [comparison](../../explainer/index.html#emergence/676). Each observer calibrated which local output meant positive. Suppose both clocks use the same logical state, generator and ordered delay list. Their origins and hidden bases can be unrelated. Give both observers the **same uncalibrated cycle meter**. Compare the answers directly.
+
+The reason is exact at the operator level. [Complementing both local effects](../../explainer/index.html#proof/ClockNetwork.TwinCompass.invert) leaves the agreement effect unchanged. If both imaginary cyclic traces have the same sign, the [uncalibrated effect](../../explainer/index.html#proof/ClockNetwork.TwinCompass.calibrated) is already the optimal comparison. The observer needs no knowledge of that common sign.
+
+For two copies of a clock with cyclic mark $m$, at arbitrary origins and with equal permutation parity, the [fixed detector](../../explainer/index.html#proof/ClockNetwork.TwinCompass.twins) thus succeeds with probability
+$$
+ \tfrac12+\tfrac23 m^2.
+$$
+The same detector works across the entire family. A reflected logical energy distribution can make an individual sign [unidentifiable](../../explainer/index.html#emergence/616) even with arbitrarily many readings. Reflecting both clocks leaves their comparison intact.
+
+### An unknown qubit population
+
+With a unit gap and labels $0,t,2t$, write $p$ for the population at energy one. The [mark](../../explainer/index.html#proof/ClockNetwork.TwinCompass.signal) is
+$$
+ 2\sin t\,(1-\cos t)
+$$
+times $p(1-p)(1-2p)$. For every shared $0<p<1$ except $1/2$ and every $0<t<\pi$ the [same six-port effect beats chance](../../explainer/index.html#proof/ClockNetwork.TwinCompass.wins). Neither the step nor the population has to be supplied to the detector. This is strict at each setting. Its infimum is chance if the population approaches balance or a pure energy, or if the angle approaches either endpoint.
+
+**Files** [ClockTwinCompassUniversal.lean](ClockTwinCompassUniversal.lean) · [ClockTwinCompassQubit.lean](ClockTwinCompassQubit.lean)
+
+## 680. The best comparison of two three-reading clocks
+
+Allow arbitrary finite dimensions, pure logical preparations and real schedules in the [two-bank experiment](../../explainer/index.html#emergence/675). The exact optimum at fixed settings is $1/2+2|m_1m_2|/3$. The [quarter bound](../../explainer/index.html#proof/ClockNetwork.TwinCompass.quarter) on each mark gives a [universal ceiling](../../explainer/index.html#proof/ClockNetwork.TwinCompass.worst) of
+$$
+ \boxed{13/24\ \approx\ 54.17\%}.
+$$
+This is an equal-prior upper bound at some pair of energy-conserving frames for every joint detector. It applies even with the true correspondence given.
+
+### Attaining the ceiling
+
+Prepare both qubits with unit energy gap and choose
+$$
+ p=(1-1/\sqrt3)/2,\quad t=2\pi/3.
+$$
+The [mark is exactly $1/4$](../../explainer/index.html#proof/ClockNetwork.TwinCompass.maximum_mark). The [uncalibrated comparison](../../explainer/index.html#proof/ClockNetwork.TwinCompass.sharp) reaches the ceiling separately for each sign pair and each allowed frame when the two shuffles have matching parity. This uses the same third-cycle geometry as the [one-clock optimum](../../explainer/index.html#emergence/573).
+
+The ceiling concerns two products of three independent sampled pairs, with arbitrary independent hidden bases across the two banks. More readings, a shared frame, correlated preparations or an additional reference change the problem.
+
+**Files** [ClockTwinCompassBound.lean](ClockTwinCompassBound.lean)

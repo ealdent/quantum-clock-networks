@@ -2599,3 +2599,6 @@ time	ClockRelativeClockReverse	3,4,12,13,14	Can an absolute direction be inferre
 time	ClockRelativeClockLottery	3,4,12,13,14	What happens when the wiring is random?	The exact comparator bias is multiplied by one minus twice the parity error rate.
 time	ClockRelativeClockNoise	3,4,12,13,14	Can a collective strategy correct a random endpoint swap?	A two-ticket mixture gives an exact affine identity for every joint effect on the two triples.
 time	ClockRelativeClockRobust	3,4,12,13,14	What is the optimum with only an upper bound on mismatches?	The minimax comparison reaches chance at a half-error allowance when the second triple is centered.
+time	ClockTwinCompassUniversal	3,4,12,13,14	Does comparison require knowing what the two outputs mean?	Flipping both conventions preserves the effect, so identical clocks attain the calibrated optimum without the convention.
+time	ClockTwinCompassQubit	3,4,12,13,14	Does one detector work without knowing either population or angle?	Every unbalanced interior qubit population and open half-cycle step works, with an explicit equality example.
+time	ClockTwinCompassBound	3,4,12,13,14	How strong can a single six-port comparison be?	Each cycle trace is bounded by one quarter, giving a comparison ceiling of thirteen twenty-fourths in arbitrary finite dimension.
