@@ -2055,3 +2055,14 @@ time	ClockQuadraticLadderValue	3,4,12,13,14	Which measurement attains the exact 
 time	ClockQuadraticLadderPurity	3,4,12,13,14	How does the mixture limit the exchange signal?	Subtract the squared populations from the purity.
 time	ClockQuadraticLadderCeiling	3,4,12,13,14	Does a short interval help an invariant measurement?	Its signed contrast is bounded at every date.
 time	ClockQuadraticLadderLottery	3,4,12,13,14	Can randomizing over delays raise the purity ceiling?	The same ceiling holds at one underlying date for every finite independent mixture.
+time	ClockHorizonCenter	3,4,12,13,14	What part of an energy error can be removed for free?	Center the range because scalar shifts do not affect the state.
+time	ClockHorizonBend	3,4,12,13,14	What does this save in the detuned clock experiment?	Halve the angular budget for this one-sided shift.
+time	ClockHorizonAdvantage	3,4,12,13,14	How much can the forward flag vary with the date?	A contrast gap requires a probability change for at least one sign.
+time	ClockHorizonEnergy	3,4,12,13,14	Which energies can the filter conserve while using calibration?	Both total energies, with an explicit test for failure of common relative-shift invariance.
+time	ClockHorizonScale	3,4,12,13,14	How long is the explicit controlled interval?	Its half-width is the reciprocal of twice the rank times the detuning.
+time	ClockHorizonTradeoff	3,4,12,13,14	Can that interval sustain a large sign advantage?	Both signs work at once and wrong reports cost at most the inverse squared rank.
+time	ClockHorizonWindow	3,4,12,13,14	How is the optimal window defined?	A supremum over a fixed measurement and delay subject to both total energies.
+time	ClockHorizonMaximum	3,4,12,13,14	Is the detuning parameter the actual peak displacement?	A central mark attains the stated shift at odd and even sizes.
+time	ClockHorizonResult	3,4,12,13,14	Does the window really scale as inverse detuning?	Upper and lower bounds at fixed rank with different explicit constants.
+time	ClockHorizonComparison	3,4,12,13,14	Does one clock support both statements?	Use the same state and Hamiltonians in the calibrated and unknown-date tasks.
+time	ClockHorizonLimit	3,4,12,13,14	How do the quantifiers change the conclusion?	At all sufficiently large ranks any preassigned finite window can be reliable while the all-date guarantee approaches chance.

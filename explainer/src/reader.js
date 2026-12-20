@@ -109,7 +109,8 @@
     [504, "Positive gaps"],
     [505, "Fourths"], [506, "Exact grid"],
     [507, "One period"], [508, "Random waits"],
-    [509, "Quadratic shifts"], [510, "Purity ceiling"]
+    [509, "Quadratic shifts"], [510, "Purity ceiling"],
+    [511, "Centered phase"], [512, "Window length"], [513, "Order of limits"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

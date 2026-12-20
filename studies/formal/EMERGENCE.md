@@ -11202,3 +11202,60 @@ The resulting [ceiling](../../explainer/index.html#proof/ClockNetwork.QuadraticL
 A binary effect invariant under the actual common phase shift faces the [same ceiling at each date](../../explainer/index.html#proof/ClockNetwork.QuadraticLadder.constrained) because both input probabilities are constant under that shift. The distinction between this invariance and conservation of the total energies matters when the start time is well calibrated.
 
 **Files** [ClockQuadraticLadderValue.lean](ClockQuadraticLadderValue.lean) · [ClockQuadraticLadderPurity.lean](ClockQuadraticLadderPurity.lean) · [ClockQuadraticLadderCeiling.lean](ClockQuadraticLadderCeiling.lean) · [ClockQuadraticLadderLottery.lean](ClockQuadraticLadderLottery.lean)
+
+## 511. A global phase buys a tighter finite-time guarantee
+
+The correction to the left energy on the [quadratic ladder](../../explainer/index.html#emergence/509) ranges from zero to $ε=R/D$. Subtracting $ε/2$ from **every** frequency changes only a [global phase](../../explainer/index.html#proof/ClockNetwork.Horizon.scalar) of each pure component. All measurement probabilities stay fixed. The centered perturbation now has size at most $ε/2$. This is a proof technique. The physical endpoints stay put.
+
+For an uncertain start $|t|\le T$ and the old [two-input filter](../../explainer/index.html#emergence/459) at delay $\pi/2$, the new angular budget is
+$$
+ \Delta= ε(T+\pi/4).
+$$
+When $\Delta\le\pi/2$, [the correct probability](../../explainer/index.html#proof/ClockNetwork.Horizon.early) is at least the original report rate $P_0$ minus $\Delta$. The unconditional wrong probability is at most $\sin^2\Delta\le\Delta^2$. The [angular version](../../explainer/index.html#emergence/472) gives a stronger lower bound when needed. At $ε=0.001$ and $T=10$ the wrong probability is below $0.000117$.
+
+### Two distinct symmetries
+
+Use the forward flag as a binary reader and assign everything else to reverse. Its forward probability on the forward input minus that on the reverse input is at least
+$$
+ m=P_0-\Delta-\Delta^2 .
+$$
+If $m>1/r-1/d$, this same effect [conserves both total energies but breaks common relative-shift invariance](../../explainer/index.html#proof/ClockNetwork.Horizon.separation). It must use some information about the starting phase. By [comparing dates](../../explainer/index.html#proof/ClockNetwork.Horizon.change), in every later period the probability of this flag must differ from its calibrated value for at least one sign by at least $(m-1/r+1/d)/2$.
+
+**Files** [ClockHorizonCenter.lean](ClockHorizonCenter.lean) · [ClockHorizonBend.lean](ClockHorizonBend.lean) · [ClockHorizonAdvantage.lean](ClockHorizonAdvantage.lean) · [ClockHorizonEnergy.lean](ClockHorizonEnergy.lean)
+
+## 512. The useful calibration window scales as the inverse detuning
+
+For a precise operational question, let $T_*$ be the supremum of half-widths $T\ge0$ for which a single binary measurement and delay beat the [purity ceiling](../../explainer/index.html#emergence/510) at **every** start time in $[-T,T]$. The measurement must conserve total energy in each copy. The score is the mean over equally likely signs. The reader can depend on the stated window.
+
+For the family
+$$
+\begin{aligned}
+ d &= 10r^2,\quad r\ge4,\\
+ D&>2Rr,\quad ε=R/D ,
+\end{aligned}
+$$
+the [window theorem](../../explainer/index.html#proof/ClockNetwork.Horizon.family) gives
+$$
+ \frac1{2r}\le ε T_*\le\pi R .
+$$
+The [maximum shift](../../explainer/index.html#proof/ClockNetwork.Horizon.peak) is exactly $ε$. Thus at fixed rank the optimal half-width for this target is of order $1/ε$ as the detuning goes to zero along these grids.
+
+**Lower bound.** At $T=D/(2Rr)$ the [centered budget](../../explainer/index.html#proof/ClockNetwork.Horizon.controlled) is at most $1/r$. The ideal rate exceeds $1-1/r$. The same reader now [gets the right sign](../../explainer/index.html#proof/ClockNetwork.Horizon.signals) with probability above $1-2/r$ and the wrong sign with probability at most $1/r^2$ before assigning its abstentions. Its contrast [beats the ceiling](../../explainer/index.html#proof/ClockNetwork.Horizon.above).
+
+**Upper bound.** At $T=\pi D$ the start-time window contains an entire period. Even an unrestricted effect [cannot exceed the ceiling throughout](../../explainer/index.html#proof/ClockNetwork.Horizon.below). The gap between constants remains open. This is a duration of uncertainty about the preparation date. It does not measure runtime, the precision of the delay control or the lifetime of a clock.
+
+**Files** [ClockHorizonScale.lean](ClockHorizonScale.lean) · [ClockHorizonTradeoff.lean](ClockHorizonTradeoff.lean) · [ClockHorizonWindow.lean](ClockHorizonWindow.lean) · [ClockHorizonMaximum.lean](ClockHorizonMaximum.lean) · [ClockHorizonResult.lean](ClockHorizonResult.lean)
+
+## 513. Near certainty on any fixed window can coexist with near chance over all dates
+
+Choose any finite half-width $T\ge0$, any allowed energy displacement $η>0$ and any error tolerance $α>0$. For **every sufficiently large rank** the [same-clock comparison](../../explainer/index.html#proof/ClockNetwork.Horizon.large_rank) supplies a grid, a stationary mixed state and a binary reader with the following properties.
+
+- The two complementary ladders differ from the regular ones by less than $η$. The measurement conserves both total energies.
+- For either direction the reader is correct with probability above $1-α$ at **every** starting date in $[-T,T]$.
+- For any fixed delay and binary measurement, even an unrestricted one, each period of possible start times contains a date and sign at which success is below $1/2+α$. Random guessing still guarantees one half.
+
+A specific [finite-rank comparison](../../explainer/index.html#proof/ClockNetwork.Horizon.comparison) uses $2/r$ for the first error tolerance and $1/(2r)$ for the second excess over chance. At fixed rank, the [perturbation vanishes](../../explainer/index.html#proof/ClockNetwork.Horizon.vanishes) and the [useful window diverges](../../explainer/index.html#proof/ClockNetwork.Horizon.grows) as the denominator increases.
+
+**Why the order matters.** Accuracy arbitrarily close to one on any preassigned finite window does not imply an almost perfect reader valid for all dates. The clock and reader are chosen after the requested window is specified. Exact, error-free two-input reports remain [impossible even locally](../../explainer/index.html#emergence/509). A stationary state can therefore support a very reliable *calibrated* sign test. This argument assumes the task, the two preparations and the physical ability to select the delay. It leaves open where an intrinsic direction or an intervention order would come from.
+
+**Files** [ClockHorizonComparison.lean](ClockHorizonComparison.lean) · [ClockHorizonLimit.lean](ClockHorizonLimit.lean)
