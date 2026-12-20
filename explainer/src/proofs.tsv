@@ -1842,3 +1842,22 @@ time	ClockFrozenPairs	3,4,12,13,14	Which pairs necessarily forget the direction?
 time	ClockFrozenExtremes	3,4,12,13,14	Which occupied sectors always force an error?	Two independent copies occupy an extremal energy together with probability equal to the square of its total population.
 time	ClockFrozenResult	3,4,12,13,14	Can any finite source give perfect guaranteed two-copy direction?	Every delay and unrestricted binary measurement has a positive worst-origin error for the fixed finite source, even after any time cutoff.
 time	ClockFrozenLottery	3,4,12,13,14	Does an unknown time have to be chosen separately for each ticket?	One real origin bounds the whole lottery by its weighted optimum. Random delays and baseline shifts preserve the same positive error floor.
+time	ClockAbstainDevice	3,4,12,13,14	How is an inconclusive answer included in the score?	The two report effects must sum to a contraction. Its complement is the third outcome of an ordinary measurement.
+time	ClockAbstainEntries	3,4,12,13,14	What limits an effect entry inside a pair?	Testing equal superpositions at arbitrary phases bounds the off-diagonal modulus by the average diagonal.
+time	ClockAbstainScalar	3,4,12,13,14	What does a forbidden wrong report force?	In a full-rank block the effect vanishes. In a populated rank-one block its phase is fixed.
+time	ClockAbstainLimit	3,4,12,13,14	How does the third effect limit both reports?	Its positivity allows exactly the standard pure-state discrimination rate for each populated rank-one pair.
+time	ClockAbstainTwirl	3,4,12,13,14	What happens to the trace for a single conclusive label?	A finite common phase average keeps one diagonal and one exchange contribution per ordered pair without double counting equal indices.
+time	ClockAbstainBlock	3,4,12,13,14	Why must wrong rates vanish separately?	Each symmetrized contribution is nonnegative, so a total of zero leaves no cancellation between different pairs.
+time	ClockAbstainUpper	3,4,12,13,14	Can an unrestricted global detector outperform these block limits?	One common rephasing limits the average correct reports and at least one of the two signs.
+time	ClockAbstainZero	3,4,12,13,14	Could any error-free detector still report at a special phase?	A zero optimal rate implies zero correct-report probability for every shared rephasing and each sign.
+time	ClockAbstainDirect	3,4,12,13,14	How can all the small report effects be combined?	A direct sum of weighted exchanges is a positive contraction under the stated diagonal bounds.
+time	ClockAbstainLaw	3,4,12,13,14	How is the joint trace evaluated without conditioning?	Each ordered pair contributes its diagonal and exchange entry. Equal indices are handled by the same formula.
+time	ClockAbstainCoefficients	3,4,12,13,14	What coefficients achieve the reciprocal-state test?	On each saturated equal-energy pair, use the phase of the delay with a common absolute-cosine normalization.
+time	ClockAbstainFeasible	3,4,12,13,14	Are all three outcomes legitimate and conserving?	The two conclusive effects sum to a contraction. All three effects preserve both copy energies and the common phases.
+time	ClockAbstainOutcomes	3,4,12,13,14	Is the upper bound achieved in every direction?	The matching measurement reaches the same conclusive rate for every common phase and every origin with zero wrong reports.
+time	ClockAbstainCriterion	3,4,12,13,14	When is that rate strictly positive?	One population-saturating nonzero coherence must acquire a phase with nonzero sine.
+time	ClockAbstainPure	3,4,12,13,14	How does the criterion simplify for pure states?	Every active pair then saturates positivity.
+time	ClockAbstainMoment	3,4,12,13,14	How much of the source can give a certain answer?	The squared second phase moment of the populations gives an upper bound of one half, independent of dimension.
+time	ClockAbstainSharp	3,4,12,13,14	Is the one-half bound exact?	An equal superposition on two levels at a quarter turn achieves the bound and wins three quarters of forced guesses.
+time	ClockAbstainRetry	3,4,12,13,14	What does the third outcome cost under independent repetition?	The failure probability is one minus the report rate. Its powers describe unresolved trials and their tail sum gives the mean number of pairs.
+time	ClockAbstainDephase	3,4,12,13,14	How does weak basis dephasing affect each task?	Independent attenuation preserves a quadratic fraction of forced-choice advantage while any strict dephasing removes all guaranteed error-free two-copy reports.

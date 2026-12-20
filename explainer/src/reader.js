@@ -85,7 +85,8 @@
     [420, "Any changing state"], [421, "Phase probes"], [422, "Five readings"], [423, "Noisy area"], [424, "Entanglement test"], [425, "Silent Bell pair"],
     [426, "Shared phase"], [427, "Signed exchange"], [428, "Universal delay"], [429, "Hidden phases"], [430, "One or two copies"],
     [431, "Finite time average"], [432, "Unique pair sums"], [433, "Binary optimum"], [434, "Equal-sum blocks"], [435, "Worst direction"],
-    [436, "Blind sectors"], [437, "Error floor"], [438, "Random baseline"]
+    [436, "Blind sectors"], [437, "Error floor"], [438, "Random baseline"],
+    [439, "Certain reports"], [440, "One block"], [441, "Lucky phases"], [442, "Three outcomes"], [443, "Half the attempts"], [444, "Dephasing cost"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

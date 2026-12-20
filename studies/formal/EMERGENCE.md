@@ -10044,3 +10044,103 @@ with each term given by [the equal-sum calculation](../../explainer/index.html#e
 Thus randomization [cannot remove the floor](../../explainer/index.html#proof/ClockNetwork.Frozen.finite_loss). This is a statement about a fixed pair and a required answer. Allowing the observer to report **inconclusive** and obtain fresh copies raises two separate questions. Can a conclusive answer be certain? How often does one occur?
 
 **Files** [ClockFrozenLottery.lean](ClockFrozenLottery.lean)
+
+## 439. What if the clock can say “inconclusive”?
+
+Use the [ordered pair experiment](../../explainer/index.html#emergence/426). Keep the same starting time and the same arbitrary unknown diagonal rephasing on the two inputs. Permit three answers. Forward or reverse must be correct **whenever reported**, for every allowed phase and sign. A third outcome says the evidence was inconclusive. Maximize the guaranteed probability of a report, counting every attempt.
+
+The [three-outcome measurement](../../explainer/index.html#proof/ClockNetwork.Abstain.proper) has conclusive effects $T_+,T_-$ and inconclusive effect $I-T_+-T_-$. All three must be positive. There is no exchange of data between trials in this optimization.
+
+Here is the [answer](../../explainer/index.html#proof/ClockNetwork.Abstain.minimax). Put $p_i=\rho_{ii}$ and $a_{ij}=(F_i-F_j)s$. Sum over ordered pairs satisfying
+$$
+ |\rho_{ij}|^2=p_i p_j.
+$$
+The optimal report probability is
+$$
+ R(s)=\sum_{\text{such }i,j}p_i p_j
+       \big(1-|\cos a_{ij}|\big).
+$$
+The same value applies to the harder sign and to fair signs. The formula assumes the detector knows which equalities hold exactly. The [two-sign decision](../../explainer/index.html#emergence/430) that always answers uses **all** moving coherences. Here only those saturating the population inequality can help.
+
+**Files** [ClockAbstainDevice.lean](ClockAbstainDevice.lean)
+
+## 440. The sharp condition inside one pair
+
+For a distinct pair write $A=p_i p_j$, $r=|\rho_{ij}|^2$ and $u=e^{ia_{ij}}$. Positivity gives $0\le r\le A$. The [fourth-root average](../../explainer/index.html#emergence/429) leaves the two possibilities
+$$
+ \begin{pmatrix} A&r\bar u\\ ru&A\end{pmatrix},
+ \qquad
+ \begin{pmatrix} A&ru\\ r\bar u&A\end{pmatrix}.
+$$
+Let $d$ be the average of the two diagonal entries of a report effect and $z$ its upper-right entry. Testing equal superpositions of the two basis vectors [gives](../../explainer/index.html#proof/ClockNetwork.Abstain.bound) $|z|\le d$. The forward contribution **per ordering** is $Ad+r\,\operatorname{Re}(zu)$. For reverse, conjugate $u$. Either contribution is at least $(A-r)d$.
+
+If $r<A$, a zero wrong rate [forces the effect to vanish](../../explainer/index.html#proof/ClockNetwork.Abstain.full_rank) in that block. If $r=A>0$, zero wrong rate [forces](../../explainer/index.html#proof/ClockNetwork.Abstain.align) $z=-du$ for a forward report. The reverse effect similarly has entry $-e\bar u$ with average diagonal $e$.
+
+The inconclusive effect must be positive as well. Its off-diagonal real part then implies
+$$
+ (d+e)(1+|\operatorname{Re}u|)\le1 .
+$$
+The two correct terms per ordering are $2Ad\sin^2 a_{ij}$ and $2Ae\sin^2 a_{ij}$. Their average is [at most](../../explainer/index.html#proof/ClockNetwork.Abstain.limit) $A(1-|\cos a_{ij}|)$. Repeated indices give no report. This is the usual unambiguous two-pure-state bound inside the saturated block.
+
+**Files** [ClockAbstainEntries.lean](ClockAbstainEntries.lean) · [ClockAbstainScalar.lean](ClockAbstainScalar.lean) · [ClockAbstainLimit.lean](ClockAbstainLimit.lean)
+
+## 441. Why a lucky phase cannot rescue the test
+
+A competitor might measure superpositions involving many energy pairs at once. Average the probabilities over independent fourth roots on the joint basis, applied identically to both copies. This [removes all cross-pair terms](../../explainer/index.html#proof/ClockNetwork.Abstain.average). Each remaining block probability is nonnegative. Since every wrong answer had probability zero, [every wrong term](../../explainer/index.html#proof/ClockNetwork.Abstain.excludes) must separately be zero.
+
+Now apply the pair bound and sum. For any competing detector some shared phase choice has fair-sign report probability at most $R(s)$ and at least one sign does no better. This [upper bound](../../explainer/index.html#proof/ClockNetwork.Abstain.upper) allows every joint detector satisfying the zero-error rule.
+
+When $R(s)=0$ the conclusion is stronger. In the finite average, **all** correct probabilities must also vanish because they are nonnegative. Apply the same reasoning after first rephasing by any desired diagonal unitary. The new finite average contains that particular rephasing as one of its tickets. Thus a detector obeying the zero-error rule [never reports](../../explainer/index.html#proof/ClockNetwork.Abstain.impossible), even on one favorable phase. The conclusion needs the rule to hold for all common phases. A known source with only the time origin hidden can have additional information.
+
+**Files** [ClockAbstainTwirl.lean](ClockAbstainTwirl.lean) · [ClockAbstainBlock.lean](ClockAbstainBlock.lean) · [ClockAbstainUpper.lean](ClockAbstainUpper.lean) · [ClockAbstainZero.lean](ClockAbstainZero.lean)
+
+## 442. An exact detector with three outcomes
+
+Use only saturated pairs with equal total energies. For each such distinct pair set $u=e^{ia_{ij}}$ and $d=1/(2(1+|\cos a_{ij}|))$. The two conclusive blocks are
+$$
+ \begin{aligned}
+ T_+ &= d\begin{pmatrix}1&-u\\-\bar u&1\end{pmatrix},\\
+ T_- &= d\begin{pmatrix}1&-\bar u\\-u&1\end{pmatrix}.
+ \end{aligned}
+$$
+Each kills the state for the wrong sign. Their sum has largest eigenvalue $2d(1+|\cos a_{ij}|)=1$. Elsewhere abstain. Take the direct sum and complete the measurement with the remaining effect.
+
+[All three outcomes](../../explainer/index.html#proof/ClockNetwork.Abstain.all_laws) preserve each copy's energy separately and respect common diagonal phases. The [actual probabilities](../../explainer/index.html#proof/ClockNetwork.Abstain.outcomes) are $R(s)$ for a correct report, zero for a wrong one and $1-R(s)$ for abstention. They are the same at every origin and for either sign. No assumption that the state is pure enters.
+
+A [positive rate](../../explainer/index.html#proof/ClockNetwork.Abstain.positive) requires and suffices for a nonzero saturated coherence with $\sin a_{ij}\ne0$. At a [short delay](../../explainer/index.html#proof/ClockNetwork.Abstain.short) the last condition is just $F_i\ne F_j$. For a pure state $\rho=|v\rangle\langle v|$ every pair satisfies the equality since $|\rho_{ij}|=|v_i|\,|v_j|$. Thus every pure state that [admits a directional advantage](../../explainer/index.html#proof/ClockNetwork.Abstain.pure) at this delay also admits an occasional error-free answer.
+
+**Files** [ClockAbstainDirect.lean](ClockAbstainDirect.lean) · [ClockAbstainLaw.lean](ClockAbstainLaw.lean) · [ClockAbstainCoefficients.lean](ClockAbstainCoefficients.lean) · [ClockAbstainFeasible.lean](ClockAbstainFeasible.lean) · [ClockAbstainOutcomes.lean](ClockAbstainOutcomes.lean) · [ClockAbstainCriterion.lean](ClockAbstainCriterion.lean) · [ClockAbstainPure.lean](ClockAbstainPure.lean)
+
+## 443. Half is the highest guaranteed report rate
+
+For $0\le x\le1$, $1-x\le1-x^2$. Replace $x$ by $|\cos a_{ij}|$, include every ordered pair and use the double-angle identity. With the second trigonometric moment
+$$
+ m=\left|\sum_i p_i e^{2i F_i s}\right|^2,
+$$
+the [universal bound](../../explainer/index.html#proof/ClockNetwork.Abstain.budget) is
+$$
+ R(s)\le\frac{1-m}{2}\le\frac12.
+$$
+Indeed the weighted sum of $\cos(2a_{ij})$ is exactly $m$. The proof works at any dimension and permits arbitrary degeneracy.
+
+[Two levels attain half](../../explainer/index.html#proof/ClockNetwork.Abstain.example_state). Take a pure equal superposition in one total-energy sector with $F=0,1$ and $s=\pi/2$. Half the mass goes to pairs with different energies, where the signs are orthogonal. The other half goes to equal energies and the observer abstains. Guessing on those attempts gives $3/4$ forced-choice success. This qubit example is equivalent to a [known phase-covariant multimeter](../../explainer/index.html#literature/15).
+
+For the particular optimal detector with $R=R(s)>0$ and independent fresh pairs, the unresolved probability after $n$ trials is $(1-R)^n$. The [geometric law](../../explainer/index.html#proof/ClockNetwork.Abstain.retry) sums to one. The expected number of pairs is $1/R\ge2$. The extremal example therefore costs four preparations on average. There is no fixed deterministic stopping budget in this retry strategy.
+
+**Files** [ClockAbstainMoment.lean](ClockAbstainMoment.lean) · [ClockAbstainSharp.lean](ClockAbstainSharp.lean) · [ClockAbstainRetry.lean](ClockAbstainRetry.lean)
+
+## 444. Certainty is fragile under dephasing
+
+Consider a precise noise model. Independently on each preparation, keep the source with probability $a$. Otherwise erase all off-diagonal entries in the specified joint basis. The effective density matrix is
+$$
+ \rho_a=a\rho+(1-a)\operatorname{diag}(\rho).
+$$
+For $0\le a\le1$ this is a [valid density matrix](../../explainer/index.html#proof/ClockNetwork.Abstain.source) and preserves stationarity. Its diagonal populations stay fixed. Every off-diagonal entry acquires a factor $a$.
+
+**Forced decision.** For the [signed exchange](../../explainer/index.html#emergence/428), the [contrast becomes](../../explainer/index.html#proof/ClockNetwork.Abstain.attenuated) $a^2 C(s)$. Every original strict advantage survives whenever $a>0$.
+
+**Error-free report.** If $a<1$, every nonzero off-diagonal entry is strictly smaller than the geometric mean of the populations. Hence the [rate is zero](../../explainer/index.html#proof/ClockNetwork.Abstain.fragile). An arbitrarily small independent loss of coherence destroys the guarantee of exact reports. At $a=1$ the rate may jump back up to half.
+
+This compares the same two-copy experiment under arbitrary **shared** diagonal rephasing. The noise acts independently before that shared uncertainty. A common unitary applied to both copies alone would leave their coherence magnitudes intact. Small but nonzero error tolerances are a separate decision problem.
+
+**Files** [ClockAbstainDephase.lean](ClockAbstainDephase.lean)

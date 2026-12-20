@@ -28,7 +28,7 @@ The [event-timing comparison](../../explainer/index.html#literature/8) asks whet
 
 The [phase readout comparison](../../explainer/index.html#literature/9) asks how much information a clock label can unlock. It separates standard discrimination and matrix results from a restricted measurement construction.
 
-The [orientation comparison](../../explainer/index.html#literature/10) asks what an observer can learn about direction without a calendar, and which part of the answer is supplied by calibration. The [general test](../../explainer/index.html#literature/11) connects this question to simultaneous approximation and torus invariants. A [two-frequency example](../../explainer/index.html#literature/12) gives quantitative bounds on measurement errors and trial counts. The [separable-source comparison](../../explainer/index.html#literature/13) distinguishes clock correlations from evidence for entanglement. The [two-copy test](../../explainer/index.html#literature/14) uses a baseline preparation in place of a calibrated source phase.
+The [orientation comparison](../../explainer/index.html#literature/10) asks what an observer can learn about direction without a calendar, and which part of the answer is supplied by calibration. The [general test](../../explainer/index.html#literature/11) connects this question to simultaneous approximation and torus invariants. A [two-frequency example](../../explainer/index.html#literature/12) gives quantitative bounds on measurement errors and trial counts. The [separable-source comparison](../../explainer/index.html#literature/13) distinguishes clock correlations from evidence for entanglement. The [two-copy test](../../explainer/index.html#literature/14) uses a baseline preparation in place of a calibrated source phase. [Allowing an inconclusive answer](../../explainer/index.html#literature/15) connects that test to programmable quantum measurements.
 
 ### How to read this assessment
 
@@ -411,3 +411,21 @@ The [joint event leakage curve](../../explainer/index.html#emergence/415) addres
 The [specific detector](../../explainer/index.html#emergence/427) works for every stationary mixed or pure input at fixed spectra. It respects each copy's energy separately. Under arbitrary common diagonal rephasing, [the exact minimax law](../../explainer/index.html#emergence/430) simultaneously covers unknown coherences, all origins, either sign and finite lotteries of settings. One short delay detects every moving source. Both copies must share the same phase convention, and the two ports have distinct roles.
 
 This particular combination of a sign decision, the absolute sine sum, a state-independent test and a matching worst-phase converse is the candidate contribution. The overlap identity, symmetry reduction and binary discrimination principle are established tools. The phase uncertainty used for the converse deserves particular care. A single unknown time can impose fewer independent phases.
+
+## 15. Which conclusive reports have a precedent?
+
+### A familiar decision within each pair
+
+[Barnett and Croke · 0810.1970](https://arxiv.org/abs/0810.1970 "Quantum state discrimination") give the Ivanovic–Dieks–Peres limit and its measurement at Eq. (40). For two pure states with equal priors, the smallest inconclusive probability compatible with no error is their absolute overlap. In a [saturated pair block](../../explainer/index.html#emergence/440) of nonzero mass, normalizing gives exactly two pure states of overlap magnitude $|\cos a_{ij}|$. In a full-rank block both hypotheses have the same full support, so a conclusive effect must vanish.
+
+### The two-level example is a quantum multimeter
+
+[Fiurášek and Dušek · quant-ph/0308111](https://arxiv.org/abs/quant-ph/0308111 "Probabilistic quantum multimeters") analyze programmable qubit measurements, including the phase-covariant case with one or more copies of the program. They optimize the tradeoff between mistakes and inconclusive results. [Soubusta et al. · quant-ph/0401166](https://arxiv.org/abs/quant-ph/0401166 "Experimental realization of a programmable quantum-state discriminator and a phase-covariant quantum multimeter") give the one-qubit program measurement in Eqs. (11)–(12) and both theoretical endpoints on page 6. They also report an optical realization of the unambiguous version.
+
+To see the equivalence, let the baseline qubit have equatorial phase $t$. For the [quarter-turn example](../../explainer/index.html#emergence/443) the other qubit has phase $t\pm\pi/2$. Apply a known phase of $-\pi/2$ to that second port. The two alternatives are the baseline and its orthogonal equatorial partner. The baseline serves as the program. The forced-choice success of $3/4$ and the error-free report rate of $1/2$ are both precedented. A common diagonal phase on a qubit just changes the unknown equatorial angle up to a global phase.
+
+### What goes beyond this example
+
+The [general formula](../../explainer/index.html#emergence/439) works with an arbitrary finite stationary density matrix of known populations and coherence magnitudes, a fixed delay and unrestricted unknown joint basis phases common to two copies. The [matching measurement](../../explainer/index.html#emergence/442) conserves each copy's total energy. The [absolute one-half bound](../../explainer/index.html#proof/ClockNetwork.Abstain.half) holds in every dimension for that uncertainty model. The [noise comparison](../../explainer/index.html#emergence/444) separates small forced-choice error changes from loss of the exact guarantee.
+
+These are the specific results for comparison. The scalar discrimination principles and the qubit special case are established. The one-half ceiling concerns a single pair under common arbitrary phases. More inputs, a calibrated source with only the time unknown, or approximate correctness can change the optimum.
