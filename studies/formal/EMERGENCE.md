@@ -13993,3 +13993,23 @@ In the other direction, $K$ is [compact](../../explainer/index.html#proof/ClockN
 This existence proof allows sparse prescribed steps, including a sequence converging to zero. It assumes control over those relative steps and the labels on the three ports. It does not assume an external origin or calibrated basis.
 
 **Files** [ClockOddTrialContinuity.lean](ClockOddTrialContinuity.lean) · [ClockOddTrialCover.lean](ClockOddTrialCover.lean) · [ClockOddTrialLimits.lean](ClockOddTrialLimits.lean) · [ClockOddTrialUniform.lean](ClockOddTrialUniform.lean)
+
+## 627. Can a joint measurement beat the reflection obstruction?
+
+Allow a reader to use **any number of labelled ports** at arbitrary relative delays, including irregular spacing and repeats. On each port it receives a fresh stationary pair. Across the experiment the same unknown preparation, origin and conserving change of frame apply. For each hidden choice ask for a common success bound above one half, averaged over the two equally likely signs.
+
+[Every finite joint test](../../explainer/index.html#proof/ClockNetwork.OddPath.arbitrary) requires the [closure condition](../../explainer/index.html#emergence/626), even if the test itself has no conservation constraint. If the closure has a reflected pair, then for every target $u>1/2$, delay list and effect, [some actual preparation and frame](../../explainer/index.html#proof/ClockNetwork.OddPath.obstruct) give success below $u$. The infimum need not occur in the family.
+
+### Compare the entire trajectory
+
+Write $v(s)$ for the matrix received at delay $s$ and $Rv(s)=v(-s)$. Any fixed joint effect has a continuous [yes probability](../../explainer/index.html#proof/ClockNetwork.OddPath.physical) $D(v)$ in the topology of pointwise convergence. With yes interpreted as forward, equal-prior success is
+$$
+ \frac{1+D(v)-D(Rv)}2.
+$$
+Even an arbitrary continuous real function $D$ on the space of trajectories cannot maintain a uniform positive difference if the closure contains a mirror pair. A margin [persists on limiting preparations](../../explainer/index.html#proof/ClockNetwork.OddPath.pass). But for those two limits, one allowed change of frame [interchanges the entire trajectories](../../explainer/index.html#proof/ClockNetwork.OddPath.align). The difference then changes sign.
+
+### A converse with physical detectors
+
+If **any** continuous function achieves a common positive gap, the [two conserved tests suffice](../../explainer/index.html#proof/ClockNetwork.OddPath.replace) with a finite menu and repetitions. Conversely each finite tree on those tests defines a continuous function of the trajectory. Lean checks [forward](../../explainer/index.html#proof/ClockNetwork.OddPath.direct) and [reverse](../../explainer/index.html#proof/ClockNetwork.OddPath.backward) rates separately and proves [equivalence](../../explainer/index.html#proof/ClockNetwork.OddPath.criterion). This result classifies the possibility of a uniform advantage. It gives no equality of the optimal scores at fixed cost.
+
+**Files** [ClockOddPathRecord.lean](ClockOddPathRecord.lean) · [ClockOddPathGap.lean](ClockOddPathGap.lean) · [ClockOddPathTable.lean](ClockOddPathTable.lean) · [ClockOddPathClassification.lean](ClockOddPathClassification.lean)

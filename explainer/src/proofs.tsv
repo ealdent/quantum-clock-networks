@@ -2453,3 +2453,7 @@ time	ClockOddTrialContinuity	3,4,12,13,14	Are sign probabilities continuous in t
 time	ClockOddTrialCover	3,4,12,13,14	Can arbitrarily sparse short delays yield a finite schedule?	Continuous compact catalogue and any permitted step set accumulating at zero.
 time	ClockOddTrialLimits	3,4,12,13,14	Does the margin of a finite adaptive rule extend to limiting sources?	Closure of a normalized family in a fixed finite system.
 time	ClockOddTrialUniform	3,4,12,13,14	Which families allow a fixed, uniform advantage or arbitrary confidence?	Opposite signs on an unknown fixed preparation with fresh calls to the two conserved tests.
+time	ClockOddPathRecord	3,4,12,13,14	What is the domain of the readout rule?	Continuous functions on delay-indexed matrices include every joint Born test on finitely many fresh ports.
+time	ClockOddPathGap	3,4,12,13,14	Could an unrestricted joint effect avoid a limiting mirror pair?	Uniform lower bound on success averaged over equally likely signs for each source, origin and frame.
+time	ClockOddPathTable	3,4,12,13,14	Do the two probes actually read the same trajectories?	Exact conditional rates for both signs at every origin and conserving frame.
+time	ClockOddPathClassification	3,4,12,13,14	What can a continuous orientation rule achieve?	A common positive gap exists exactly when the two physical tests permit arbitrary confidence with repetitions.
