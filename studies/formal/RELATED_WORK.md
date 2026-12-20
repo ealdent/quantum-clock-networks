@@ -30,6 +30,12 @@ The [phase readout comparison](../../explainer/index.html#literature/9) asks how
 
 The [orientation comparison](../../explainer/index.html#literature/10) asks what an observer can learn about direction without a calendar, and which part of the answer is supplied by calibration. The [general test](../../explainer/index.html#literature/11) connects this question to simultaneous approximation and torus invariants. A [two-frequency example](../../explainer/index.html#literature/12) gives quantitative bounds on measurement errors and trial counts. The [separable-source comparison](../../explainer/index.html#literature/13) distinguishes clock correlations from evidence for entanglement. The [two-copy test](../../explainer/index.html#literature/14) uses a baseline preparation in place of a calibrated source phase. [Allowing an inconclusive answer](../../explainer/index.html#literature/15) connects that test to programmable quantum measurements. The [number of preparations](../../explainer/index.html#literature/16) brings in rank witnesses and antisymmetric measurements.
 
+The [symmetry comparison](../../explainer/index.html#literature/17) explains why a single unknown origin can preserve more information than unknown level phases. The [clock design comparison](../../explainer/index.html#literature/18) credits the counting arguments from additive combinatorics. The [calibration window](../../explainer/index.html#literature/19) separates finite-time accuracy from the guarantee over every start date.
+
+### Does any of this establish the emergence of time?
+
+[Relational dynamics, measurement and intervention](../../explainer/index.html#literature/20) separates three questions that one stationary-state experiment can easily conflate. What changes conditional on the clock? What can an observer record? What determines which action can influence which later record?
+
 ### How to read this assessment
 
 This is a targeted comparison of papers checked in December 2026. The links open the cited papers online. The explanations, equations and local proof links work offline. The comparisons include preprints, whose claims and numbering can change. A search can miss independent results or different terminology. There is no claim of priority or independent peer review.
@@ -447,3 +453,71 @@ These are the specific results for comparison. The scalar discrimination princip
 **Candidate contribution.** The [exact minimum](../../explainer/index.html#emergence/451) is the size of the smallest minimally dependent row set that crosses local energies. The [lower bound](../../explainer/index.html#emergence/447) applies to any list of delays and even to one unrestricted conclusive effect. A [single delayed slot](../../explainer/index.html#emergence/453) suffices at that minimum for two uniform, separately conserving reports. This combines an exact finite test on the original density matrix with a matching physical construction. It does not assert priority for the antisymmetric projection, the zero-probability support test or rank certification.
 
 **Scope.** A common arbitrary diagonal rephasing is stronger uncertainty than a single unknown time. Equal sums of generator eigenvalues may allow other measurements in the latter model. The minimum here concerns positive probability with no mistakes. It need not optimize how often an answer is given.
+
+## 17. Which phases actually go missing?
+
+### One time and many phases
+
+[Bartlett, Rudolph and Spekkens · quant-ph/0610030](https://arxiv.org/abs/quant-ph/0610030 "Reference frames, superselection rules, and quantum information") show in Eqs. (2.6)–(2.8) how averaging over an unknown optical phase keeps the blocks of fixed total photon number. [Marvian and Spekkens · 1312.0680](https://arxiv.org/abs/1312.0680 "Modes of asymmetry: the application of harmonic analysis to symmetric quantum dynamics and quantum reference frames") decompose operators into modes indexed by charge differences in Eqs. (2.1)–(2.5), keeping multiplicity labels. In this language the phase average, often called a twirl, retains the zero mode.
+
+On a batch, let $i_j$ be the level occupying input $j$. Two words can carry the same phase for all start times precisely when their **sums** of generator eigenvalues agree. With arbitrary common diagonal phases the corresponding test is equality of all **occupation counts**. For example, the words $(0,2)$ and $(1,1)$ acquire the same phase on a regular ladder. They have different occupations. Two copies subjected to unrelated phase changes constitute a third experiment.
+
+### What can still be read
+
+For two hypotheses start with the [standard discrimination rule](../../explainer/index.html#literature/14). The [all-time sign optimum](../../explainer/index.html#emergence/435) uses the positive spectral subspace of the difference after removing entries of unequal sum. A half-weight on the kernel makes the two signs equally successful. For a finite grid of spacing $1/D$, a [finite average in one period](../../explainer/index.html#emergence/507) enforces this optimum. The upper bound survives a [lottery of waits and delays](../../explainer/index.html#emergence/508). These are worst-case statements about a common origin. No probability law on the entire real line is needed.
+
+For an error-free flag, the [sum-sector rank test](../../explainer/index.html#emergence/482) asks whether the possible inputs span different subspaces. Even a single delayed slot suffices whenever any schedule within budget can work. On the regular rank-$r$ Fourier mixture, [two input slots suffice exactly when](../../explainer/index.html#emergence/498) $d\ge 2r$. Under arbitrary common diagonal phases the [same state costs](../../explainer/index.html#emergence/457) $r+1$. These exact preparation counts and the matching conserving tests are the results to compare. The symmetry reduction and the rank principle have established precedents.
+
+## 18. When is clock design an additive-combinatorics problem?
+
+### Repetitions make a difference
+
+[O’Bryant · 2308.12406](https://arxiv.org/abs/2308.12406 "Constructing Thick B_h-sets") describes $B_h$ sets, in which a sum of $h$ members determines its multiset of terms, and studies small-diameter constructions. [Nathanson · 2104.12711](https://arxiv.org/abs/2104.12711 "The Bose-Chowla argument for Sidon sets") reviews the Bose–Chowla construction and representation functions. At order two, allowing a repeated term gives the usual Sidon condition. [Ma and Tang · 2602.23282](https://arxiv.org/abs/2602.23282 "Largest Sidon subsets in weak Sidon sets") distinguish this from **weak Sidon** sets, where only pairs of different members have to be unique.
+
+The three marks $0,1,2$ illustrate the distinction. The three sums using different marks are $1,2,3$. But $0+2=1+1$. Such a collision need not create the row dependence required by a direction measurement. At rank two, with more than two labels, [weak Sidon is exactly the condition](../../explainer/index.html#emergence/501) for the minimum to be three inputs.
+
+### Counting gaps has precedent
+
+[Balogh, Füredi and Roy · 2103.15850](https://arxiv.org/abs/2103.15850 "An upper bound on the size of Sidon sets") use the repeated-distance argument in Section 5.1. A distance can repeat only along a three-term progression. Each interior mark centers at most one such progression. That is the combinatorial step in the [grid lower bound](../../explainer/index.html#emergence/504).
+
+### The extra constraints in the clock
+
+Here the levels are ordered, the endpoints are fixed, every original label has a strict tolerance, and the complementary ladder must use the same grid. The [general precision bounds](../../explainer/index.html#emergence/489) concern the smallest denominator forcing the full preparation cost on this mixed state. The [small-tolerance formula](../../explainer/index.html#emergence/492) uses a discrete optimization with matrix ranks. A $B_r$ construction suffices. Necessity of distinct sums for [subsets without repetitions](../../explainer/index.html#emergence/495) is weaker. The two conditions should not be identified at higher rank.
+
+The [eight-level calculation](../../explainer/index.html#emergence/506) handles every tolerance, including the exceptional grid of fourths. It is an exact result about this anchored clock design. Unconstrained minimum ruler length, unique sums and the classical difference count are separate questions.
+
+## 19. Precision, equilibration and the calibration window
+
+### The geometry of an imperfect shift
+
+[Acín · quant-ph/0102064](https://arxiv.org/abs/quant-ph/0102064 "Statistical distinguishability between unitary operations") uses the shortest arc containing the eigenvalues of the relative unitary to quantify distinguishability in Section III, Eqs. (28)–(29). For arc length $2\Delta\le\pi$, the least overlap magnitude is $\cos\Delta$. [Fuchs and Caves · quant-ph/9604001](https://arxiv.org/abs/quant-ph/9604001 "Mathematical Techniques for Quantum Communication Theory") optimize the statistical angle of the outcome distributions in Eqs. (5)–(6). These explain the geometry behind the [probability bounds](../../explainer/index.html#emergence/472). For a binary event that originally had zero probability, the shifted probability is at most $\sin^2\Delta$. The [two-level example](../../explainer/index.html#emergence/473) reaches the boundary.
+
+### A bound on an average and a decision at the worst date
+
+[Short and Farrelly · 1110.5759](https://arxiv.org/abs/1110.5759 "Quantum equilibration in finite time") bound the time-averaged squared deviation of an expectation value from its infinite-time average. Their Theorem 1, Eq. (4), contains the number of energy gaps in a small interval and a correction inversely proportional to the product of interval width and time. This is important precedent for the joint role of spectral resolution and observation time.
+
+The [clock window](../../explainer/index.html#emergence/512) measures uncertainty about when two inputs were prepared. It asks how wide that uncertainty can be while a *single* delay and measurement retain a specified sign advantage at **every** date. There is no assertion of thermalization or of a fraction of bad times. For the specified quadratic shifts at fixed eligible rank, the window grows inversely with the largest level displacement. A short-window detector conserves each input’s total energy and still [responds to the relative origin](../../explainer/index.html#emergence/511).
+
+**Candidate contribution.** The [two guarantees on the same clock](../../explainer/index.html#emergence/513) separate near-perfect short-window accuracy from near-chance all-date accuracy as the rank grows. The same family also loses the possibility of an [exact conclusive report](../../explainer/index.html#emergence/509) with two inputs on any nontrivial interval. The inverse-time scale by itself is familiar. The operational comparison, its two converse statements and the conserving construction are the specific results here.
+
+## 20. Does relational motion establish an arrow of time?
+
+**The current answer is partial.** A stationary quantum system can contain a working clock and records of change relative to it. Some models even admit reliable tests of the sign of a relative shift. To infer an intrinsic order of interventions from those observations we would need to identify which controls, records and orientations the model itself supplies.
+
+### 1 · Motion relative to a reading
+
+[Page and Wootters · 1983](https://doi.org/10.1103/PhysRevD.27.2885 "Evolution without evolution: Dynamics described by stationary observables") describe dynamics as dependence on an internal clock reading in a stationary description. [Höhn, Smith and Lock · 1912.00033](https://arxiv.org/abs/1912.00033 "The Trinity of Relational Quantum Dynamics") establish, in their constrained setting, an equivalence involving relational observables, the conditional Schrödinger picture and a reduced Heisenberg picture. Conditional evolution has substantial precedent.
+
+In the finite [six-tick construction](../../explainer/index.html#emergence/87), conditioning recovers an equation of motion. In a separate example, [a dephased imitation](../../explainer/index.html#emergence/71) reproduces every conditional state at the chosen wall readings. An additional energy test distinguishes the sources. The lesson is to specify what data certify the mechanism.
+
+### 2 · A record an observer can use
+
+[Kuypers and Rijavec · 2406.14642](https://arxiv.org/abs/2406.14642 "Measuring time in a timeless universe") model a timer with qubits and, in Section 4.2, synchronize two ideal clocks using an interaction. [Giovannetti, Lloyd and Maccone · 1504.04215](https://arxiv.org/abs/1504.04215 "Quantum Time") derive sequential measurement statistics using ancillary memories. [Hausmann, Schmidhuber and Castro-Ruiz · 2308.10967](https://arxiv.org/abs/2308.10967 "Measurement events relative to temporal quantum reference frames") explain why changing the constraint to model a measurement and using an invariant observable can have different operational meanings for finite clocks.
+
+The [three-clock tradeoff](../../explainer/index.html#emergence/105) concerns simultaneous agreement in a stationary state for an additive law. A protocol that couples in a timer has different physical assumptions. A reader that can report [a relative offset](../../explainer/index.html#emergence/88) may have no good record of a shared tick. In the [calibration experiment](../../explainer/index.html#emergence/513), the ability to apply one relative delay and the identities of the two input ports are given.
+
+### 3 · What could identify an order?
+
+The [internal intervention example](../../explainer/index.html#emergence/111) specifies exactly which preparation term may be replaced while holding everything else fixed. For a nonzero branch the new ground state agrees with the normalized selected branch. A zero-weight branch still permits a replacement even though conditioning is undefined. This illustrates how a family of laws contains information unavailable in one table of observations.
+
+A useful next test is to compare two independently controllable operations using the same preparations and records, hide the proposed order, and ask whether any reversed implementation can reproduce **all** the interventional probabilities. The allowed control operations, detector symmetries and memory resources must stay fixed in this comparison. A result in such a model would establish an operational distinction under its stated assumptions. The location of the controls and the source of any asymmetric boundary conditions would still need a physical explanation.
