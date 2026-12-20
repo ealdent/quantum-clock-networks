@@ -129,7 +129,8 @@
     [563, "Unknown basis"], [564, "Two ports"],
     [565, "Six permutations"], [566, "Two levels"],
     [567, "Cycle optimum"], [568, "Sector bounds"],
-    [569, "Trace difference"], [570, "Delay sign"]
+    [569, "Trace difference"], [570, "Delay sign"],
+    [571, "Mixed ceiling"], [572, "Why cubes?"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

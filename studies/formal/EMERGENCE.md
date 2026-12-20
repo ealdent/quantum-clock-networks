@@ -12735,3 +12735,54 @@ For three samples, pairwise overlaps depend only on the absolute lag. A translat
 If the clock is stationary for a second, total energy and the local shift commutes with that energy, the product [remains stationary](../../explainer/index.html#proof/ClockNetwork.FrameOrder.stationary) before changing the frame. For a physical unknown basis that preserves stationarity one can place all templates in a single degenerate energy shell. A calibrated ordering of the ports and a convention for which delay counts as positive remain inputs to this experiment.
 
 **Files** [ClockFrameOrderMotion.lean](ClockFrameOrderMotion.lean) · [ClockFrameOrderRun.lean](ClockFrameOrderRun.lean) · [ClockFrameOrderCriterion.lean](ClockFrameOrderCriterion.lean) · [ClockFrameOrderTwo.lean](ClockFrameOrderTwo.lean)
+
+## 571. How much direction survives a mixed spectrum?
+
+The [three-sample criterion](../../explainer/index.html#emergence/570) depends on a complex trace. Its possible size is constrained by the **spectrum of the state**, separate from the energies of the clock. Sort the $d$ eigenvalues in decreasing order and pair opposite ends. In this section use indices starting at zero. Write
+$$
+ g_i=\lambda_i-\lambda_{d-1-i}
+$$
+for $0\le i<\lfloor d/2\rfloor$. Then for **any** shift generator, step and starting point the unknown-basis order score satisfies
+$$
+ p_*\le \tfrac12+
+ \frac{\sum_i g_i^3}{4\sqrt3}.
+$$
+This [spectral ceiling](../../explainer/index.html#proof/ClockNetwork.CycleSpread.ceiling) already incorporates optimization over the detector. It bounds a single use of three independently prepared samples. A maximally mixed clock gives exactly one half. A pure clock in dimension at least two has one nonzero gap of size one, giving the ceiling $0.644337568\ldots$.
+
+### Different spectra are allowed
+
+For arbitrary positive matrices $A,B,C$ of the same dimension let $a_i,b_i,c_i$ denote the three lists of opposite-end gaps. The [more general inequality](../../explainer/index.html#proof/ClockNetwork.CycleSpread.universal) is
+$$
+ 4|\Im\mathrm{Tr}(ABC)|\le
+ \sum_i a_i b_i c_i .
+$$
+Clock readings have the [same eigenvalues](../../explainer/index.html#proof/ClockNetwork.CycleSpread.shifted), so the product becomes a cube. Degeneracy and zeros are allowed. The following derivation explains why the gaps are paired this way.
+
+**Files** [ClockCycleSpreadDiagonalize.lean](ClockCycleSpreadDiagonalize.lean) · [ClockCycleSpreadResult.lean](ClockCycleSpreadResult.lean)
+
+## 572. Why the opposite-end eigenvalues pair up
+
+### Reflections give a quarter
+
+For projections $P,Q$ put $X=I-2P$ and $Y=I-2Q$. Both are Hermitian and square to the identity. With $W=X+\mathrm{i}Y$, [multiplying out](../../explainer/index.html#proof/ClockNetwork.CycleSpread.norm_form) gives
+$$
+ W^\dagger W=2I+4\mathrm{i}[P,Q].
+$$
+Take the trace against a positive $R$. Nonnegativity and then exchanging $P,Q$ give
+$$
+ 4|\Im\mathrm{Tr}(PQR)|\le\mathrm{Tr}R.
+$$
+When $R$ is a projection, replacing it by $I-R$ flips the sign of the imaginary part. Cyclicity lets each projection play this role. Thus the [smallest of six ranks](../../explainer/index.html#proof/ClockNetwork.CycleSpread.rank_bound), including all three complements, bounds the left side.
+
+### Resolve the three spectra
+
+Set $\lambda_d=0$. In an eigenbasis the first matrix is a sum over $j=0,\ldots,d-1$ of the [first $j+1$ levels](../../explainer/index.html#proof/ClockNetwork.CycleSpread.prefix_sum) projected together, with weight $\lambda_j-\lambda_{j+1}$. Expand the other two the same way. All weights are nonnegative.
+
+For a projection of rank $j+1$ define its depth as the smaller of $j+1$ and $d-1-j$. The minimum of the three depths counts how many integers $i\ge0$ are below all three. For each fixed $i$ the sum of surviving weights of the first matrix [telescopes](../../explainer/index.html#proof/ClockNetwork.CycleSpread.spread) to
+$$
+ \sum_{j=i}^{d-2-i}
+ (\lambda_j-\lambda_{j+1})=a_i.
+$$
+The other two sums give $b_i,c_i$. Apply the triangle inequality and [reorder the finite sums](../../explainer/index.html#proof/ClockNetwork.CycleSpread.regroup) to get the product bound. This argument does not assume aligned eigenvectors.
+
+**Files** [ClockCycleSpreadReflection.lean](ClockCycleSpreadReflection.lean) · [ClockCycleSpreadProjectors.lean](ClockCycleSpreadProjectors.lean) · [ClockCycleSpreadPrefix.lean](ClockCycleSpreadPrefix.lean) · [ClockCycleSpreadLayers.lean](ClockCycleSpreadLayers.lean) · [ClockCycleSpreadDepth.lean](ClockCycleSpreadDepth.lean) · [ClockCycleSpreadSum.lean](ClockCycleSpreadSum.lean)

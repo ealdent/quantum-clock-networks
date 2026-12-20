@@ -2269,3 +2269,11 @@ time	ClockFrameOrderMotion	3,4,12,13,14	How does the sign change the overlaps an
 time	ClockFrameOrderRun	3,4,12,13,14	How do we model the two preparations of a triple?	Normalized stationary products, zero-origin score and transport by a shared unitary.
 time	ClockFrameOrderCriterion	3,4,12,13,14	What is the exact clock order criterion in a completely unknown basis?	One sharp conserved detector for every origin and a converse at each origin.
 time	ClockFrameOrderTwo	3,4,12,13,14	Does a shared first sample help with only two ports?	The sign difference still has zero invariant average at every origin.
+time	ClockCycleSpreadDiagonalize	3,4,12,13,14	Does every positive matrix admit a sorted spectrum in the proof?	Eigenvalues in decreasing order and their preservation under unitary changes.
+time	ClockCycleSpreadResult	3,4,12,13,14	What limits direction information at a fixed spectrum?	Three arbitrary positive matrices, the isospectral case and the signed clock score.
+time	ClockCycleSpreadReflection	3,4,12,13,14	Where does the factor four come from?	The squared norm of two reflections with a relative imaginary phase.
+time	ClockCycleSpreadProjectors	3,4,12,13,14	Why do complementary ranks also matter?	A trace inequality and its version for the orthogonal complement.
+time	ClockCycleSpreadPrefix	3,4,12,13,14	How is a diagonal positive matrix expanded?	Weighted prefix projections and exact ranks.
+time	ClockCycleSpreadLayers	3,4,12,13,14	Why do the weights sum to opposite-end gaps?	Cutoffs, depth and a finite telescoping identity.
+time	ClockCycleSpreadDepth	3,4,12,13,14	How many layers can contribute to a triple of projections?	The minimum of all six ranks is the count of common layers.
+time	ClockCycleSpreadSum	3,4,12,13,14	How are the three spectral sums combined?	Reorder the positive bound and factor the sums of independent drops.
