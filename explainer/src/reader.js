@@ -185,7 +185,8 @@
     [727, "The real predecessor"], [728, "One input phase"],
     [729, "Joint effects"], [730, "Permutation sums"], [731, "A norm bound"],
     [732, "An isolated cycle"], [733, "Exact cycle scores"],
-    [734, "Four distinct dates"], [735, "Two overlap patterns"], [736, "Cycle attenuation"]
+    [734, "Four distinct dates"], [735, "Two overlap patterns"], [736, "Cycle attenuation"],
+    [737, "Stationary four-date law"], [738, "The minimum is five"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

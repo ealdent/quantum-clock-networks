@@ -188,6 +188,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | Can all joint effects be bounded from overlap products? | [Adverse basis](ClockPortAverageBound.lean), [finite polarization](ClockPortAveragePolarize.lean), [contraction](ClockPortAverageTransform.lean) |
 | When do two permutation products determine the optimum? | [Support](ClockSparseCycleSupport.lean), [upper bounds](ClockSparseCycleAdverse.lean), [exact scores](ClockSparseCycleResult.lean) |
 | Does one more distinct date help? | [All four-date scores](ClockFourDatesResult.lean), [two graphs](ClockFourDatesGraph.lean), [phase identity](ClockFourDatesPhase.lean) |
+| How many stationary pairs beat the best triple? | [Compression](ClockDateLimitCompression.lean), [stationary upper bound](ClockDateLimitStationary.lean), [minimum](ClockDateLimitMinimum.lean), [small dimensions](ClockDateLimitBoundary.lean) |
 | What changes if neighboring states overlap? | [Sharp d+1 window](ClockNearSignResult.lean), [path test](ClockNearSignChain.lean), [triangles](ClockNearSignTriangles.lean) |
 | Can a direction test need all d+1 positions? | [Periodic clock](ClockFullPeriodClock.lean), [cycle detector](ClockFullPeriodBias.lean), [schedule theorem](ClockFullPeriodResult.lean) |
 | How many ports must a sign test keep? | [Sharp joint guarantee](ClockRayBasisWindow.lean), [common comparison labels](ClockRayBasisSelect.lean), [any pure alternative](ClockRayBasisResult.lean), [lower bound](ClockRayBasisSharp.lean) |

@@ -15971,3 +15971,34 @@ $$
 Taking the imaginary part gives [the attenuation factor](../../explainer/index.html#proof/ClockNetwork.FourDates.crossing) $L=b^2|H_k|$. The sign reverses between $k=0$ and $k>0$. It is known to the detector through the calibrated model.
 
 **Files** [ClockFourDatesReturns.lean](ClockFourDatesReturns.lean) · [ClockFourDatesPhase.lean](ClockFourDatesPhase.lean) · [ClockFourDatesBridge.lean](ClockFourDatesBridge.lean)
+
+## 737. The same four-date law for stationary pairs
+
+Place the logical clock in a fixed total-energy shell by an isometry $E$. Each independent input is a pair carrying a relative phase. The known integer offset has one of two signs. Its unknown real origin is the same for every input and both hypotheses.
+
+The [four-date formula](../../explainer/index.html#emergence/734) still gives the [exact probability](../../explainer/index.html#proof/ClockNetwork.DateLimit.shell). The achieving detector works for **any** common unitary. For the converse, it already suffices to allow hidden frames that commute with the total energy.
+
+### Why the larger space cannot help
+
+Take any joint binary effect $M$ on the physical pairs. The tensor isometry $J=E^{\otimes m}$ gives a logical effect $J^\dagger M J$. The [matrix identity](../../explainer/index.html#proof/ClockNetwork.DateLimit.compressed) proves exact agreement of the probabilities under an extension of the logical unitary to the occupied shell. The extension acts as the identity on its complement. The unknown start is a common diagonal unitary, so at each fixed start the adversary can undo it while staying inside the allowed group. This [transfers the ceiling](../../explainer/index.html#proof/ClockNetwork.DateLimit.transfer) to arbitrary physical effects.
+
+The opposite inequality uses the [isometric invariance](../../explainer/index.html#emergence/735) of the cycle products. The physical detector can measure the same permutation sector on whole pairs. Neither inequality needs an external time-varying readout.
+
+**Files** [ClockDateLimitCompression.lean](ClockDateLimitCompression.lean) · [ClockDateLimitStationary.lean](ClockDateLimitStationary.lean)
+
+## 738. Five distinct dates are necessary and sufficient
+
+**Fix one maximally delayed clock.** Compare deterministic schedules with one independent stationary pair per distinct date, in a block of $2d-1$ consecutive dates. Compare their worst-case binary scores to the best three-date score for this same clock. Every reader knows its schedule.
+
+- With [at most two inputs](../../explainer/index.html#proof/ClockNetwork.DateLimit.few), every permutation is its own inverse. The closed products are real and chance is optimal.
+- The [central three](../../explainer/index.html#proof/ClockNetwork.DateLimit.central) give $p_3=1/2+S/\sqrt3$. The [fourth distinct date](../../explainer/index.html#emergence/734) can at best tie that score.
+- For $d\ge3$ the [five-date construction](../../explainer/index.html#emergence/723) uses $0,t,2t,j,t+j$, with $0<j<t$. It guarantees
+$$
+ p_5=\tfrac12+(1+b^2/9)S/\sqrt3>p_3 .
+$$
+
+This proves a [minimum of five](../../explainer/index.html#proof/ClockNetwork.DateLimit.minimum) to improve strictly. Every four-input upper bound allows unrestricted effects. The five-input witness conserves additive energy. For $d=2$ [no improvement](../../explainer/index.html#proof/ClockNetwork.DateLimit.possible) with distinct dates fits in the first window. At $d=3$ improvement requires every date. At $d\ge4$ a [proper subset](../../explainer/index.html#proof/ClockNetwork.DateLimit.subset) suffices.
+
+The minimum concerns the number of distinct dates in a fixed schedule. The formula for $p_5$ is a guaranteed value. Optimizing the five-date measurement or the whole window, allowing repeated dates, and choosing a schedule by lottery are separate questions.
+
+**Files** [ClockDateLimitShort.lean](ClockDateLimitShort.lean) · [ClockDateLimitMinimum.lean](ClockDateLimitMinimum.lean) · [ClockDateLimitBoundary.lean](ClockDateLimitBoundary.lean)

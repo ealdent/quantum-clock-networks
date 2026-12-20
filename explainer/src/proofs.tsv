@@ -2756,3 +2756,8 @@ time	ClockFourDatesEndpoints	3,4,12,13,14	How do the cases combine when both end
 time	ClockFourDatesReturns	3,4,12,13,14	Why does the internal separation matter?	Exact geometric propagation of the adjusted return and a real multiplier of absolute value at most one.
 time	ClockFourDatesPhase	3,4,12,13,14	What is the full complex product for the four-cycle?	Balanced lags cancel the gauge and give a real multiple of a translated triangle.
 time	ClockFourDatesBridge	3,4,12,13,14	When does the cycle carry any direction information?	An explicit attenuation law and the zero-product case for a short internal gap.
+time	ClockDateLimitCompression	3,4,12,13,14	How can a logical upper bound constrain a physical detector?	Tensor isometry for any number of ports and exact compression of Born probabilities inside a total-energy shell.
+time	ClockDateLimitStationary	3,4,12,13,14	What is the exact stationary four-date optimum?	A fixed conserving measurement attains the prediction while an allowed frame suffices for the converse at each real start.
+time	ClockDateLimitShort	3,4,12,13,14	Can one or two readings compete?	A two-element permutation is an involution. The optimum for three dates is attained at the central triangle.
+time	ClockDateLimitMinimum	3,4,12,13,14	How many distinct dates are necessary to beat the best triple?	The least number is five for every maximally delayed clock in dimension at least three.
+time	ClockDateLimitBoundary	3,4,12,13,14	In which dimensions can a strict improvement fit?	Distinguish an exhausted three-date window, a full five-date window and a strict subset of a longer one.
