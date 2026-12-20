@@ -1375,3 +1375,20 @@ time	ClockCloningDeterminism	3,4,12,13,14	Certify strict loss of acceptance for 
 time	ClockCloningInterval	3,4,12,13,14	Bound a ratio of nonnegative sums at opposite endpoints of a parameter bracket.	No monotonicity of the ratio is invoked.
 time	ClockCloningSix	3,4,12,13,14	Use rational endpoint calculations and continuity at six levels to enclose the optimal acceptance.	The decimal endpoints are exact rationals in Lean.
 time	ClockCloningReduced	3,4,12,13,14	Combine construction and converse for every finite parameter and certify six ticks at 99 percent.	The theorem is stated for decomposed arrays with input load constraints.
+time	ClockCloningKraus	3,4,12,13,14	What does a finite successful operation permit?	Trace nonincrease for every vector and necessary column bounds.
+time	ClockCloningSplit	3,4,12,13,14	How do ordinary energy shifts index the amplitude rows?	Retain only the allowed side of each modular row.
+time	ClockCloningColumns	3,4,12,13,14	Do the split columns preserve the probability budget?	Sum the loads across all shifts before imposing any fidelity constraint.
+time	ClockCloningHarmonic	3,4,12,13,14	Why do distinct integer frequencies separate?	Invariance of the continuous uniform phase measure.
+time	ClockCloningIntegral	3,4,12,13,14	How does averaging a squared amplitude work?	Parseval for finite complex sums with injective integer exponents.
+time	ClockCloningWave	3,4,12,13,14	How is the phase input normalized?	The input norm and average contribution of each output coordinate.
+time	ClockCloningFirst	3,4,12,13,14	Which terms interfere in the first test?	Collect the coefficients at fixed second output.
+time	ClockCloningJoint	3,4,12,13,14	Which terms interfere in the joint test?	Collect all rows in each integer shift.
+time	ClockCloningIntegrals	3,4,12,13,14	Are the measured probabilities integrable?	Prove continuity and sum the exact phase averages.
+time	ClockCloningPhysical	3,4,12,13,14	Can selective acceptance evade the upper bound?	Divide the two joint event probabilities by average success for any finite operation.
+time	ClockCloningEmbedding	3,4,12,13,14	Where do the two optimal arrays go?	Embed the tied rows in the correct integer shifts.
+time	ClockCloningRecover	3,4,12,13,14	Does the split lose any of the constructed operation?	Recover the columns, mass and both score numerators.
+time	ClockCloningContract	3,4,12,13,14	Is the construction physical on superpositions?	Bound the whole output norm and prove constant success at every phase.
+time	ClockCloningOptimum	3,4,12,13,14	Can a successful operation attain all three optima?	Give the two operators and a converse for every finite family.
+time	ClockCloningTangent	3,4,12,13,14	How do the endpoint bounds follow?	Take the zero-slope and infinite-slope limits of the fidelity support inequality.
+time	ClockCloningAppend	3,4,12,13,14	Can the first output pass perfectly?	Preserve the input and append an energy eigenstate.
+time	ClockCloningComparison	3,4,12,13,14	Which optimization do stationary clocks and phase cloners share?	Match all thresholds and certify joint score and maximum acceptance at six levels.

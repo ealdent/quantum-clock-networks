@@ -7322,7 +7322,7 @@ Use one copy of $|\theta\rangle=d^{-1/2}\sum_j e^{ij\theta}|j\rangle$, with unif
 
 For six levels at $S\ge0.99$, the joint optimum lies between $0.30946712$ and $0.30946713$. Achieving it requires discarding at least about **1.18% of the attempts**. The optimal success rate is in $[0.9881923858,0.9881923859]$. Without a constraint on $S$ the best joint fidelity is $3/4$ and attaining it allows success on only $9/11$ of the attempts at most.
 
-The argument below reduces the problem to finite sums. [Lean checks the exact optimization in that model](../../explainer/index.html#proof/ClockNetwork.Cloning.Ensemble.best). The [numerical comparison](../../explainer/index.html#emergence/295) also starts from the full successful operation. The earlier [stationary theorem](../../explainer/index.html#proof/ClockNetwork.Witness.best_exists) stands independently. None of the cloning failure probabilities is a loss rate for the stationary clocks.
+Lean checks the [finite optimization](../../explainer/index.html#proof/ClockNetwork.Cloning.Ensemble.best), the [reduction from arbitrary successful operations](../../explainer/index.html#emergence/296) and the [shared optimum for every threshold](../../explainer/index.html#emergence/299). A [numerical comparison](../../explainer/index.html#emergence/295) provides an independent check. The earlier [stationary theorem](../../explainer/index.html#proof/ClockNetwork.Witness.best_exists) stands independently. None of the cloning failure probabilities is a loss rate for the stationary clocks.
 
 **Files** [ClockCloningRows.lean](ClockCloningRows.lean)
 
@@ -7399,3 +7399,59 @@ Diagonalize the weighted sum of the two operators in every total-energy block. T
 For dimensions two through eight, seven parameter choices each give **49 comparisons**. All agree with the formula for $p_{\max}$. Applying the two proposed successful operations to the original phase states at 17 extra phases per case reproduces all three quantities in **833 direct checks**. This is numerical evidence for the reduction and an independent check on normalization. It does not establish priority over [prior cloning theory](../../explainer/index.html#literature/6).
 
 **Files** [check_clock_cloning.py](check_clock_cloning.py)
+
+## 296. Start from an arbitrary successful operation
+
+A six-level phase cloner that reaches the [joint optimum at 99%](../../explainer/index.html#proof/ClockNetwork.Cloning.Operational.at_six) must sometimes fail. Does a device that selectively accepts favorable phases evade that conclusion? The proof allows that strategy.
+
+Let $K_r$ be any finite family of linear maps from one input to two outputs. Label input energy by $i$, output energies by $j,k$ and the successful branch by $r$. [Trace nonincrease](../../explainer/index.html#proof/ClockNetwork.Cloning.columns) means
+$$
+ \sum_r\|K_r u\|^2\le \|u\|^2 \qquad\text{for every }u.
+$$
+For each input column the sum of squared entries is at most one. That necessary test alone would be too weak to certify a construction, since different columns could interfere on a superposition. [Section 298](../../explainer/index.html#emergence/298) will check the whole condition.
+
+Split the entries according to the **ordinary integer** $\ell=j+k-i$. For now this is bookkeeping. The operation may coherently combine shifts. At fixed $\ell$ put $q=i-j\bmod d$. Then $j=i-q$ and $k=q+\ell$ modulo $d$. The integer equality allows only one side of the wrap in $i-q$. This gives exactly the [row support](../../explainer/index.html#emergence/292) used in the finite proof, with zeros allowed. [Summing the load](../../explainer/index.html#proof/ClockNetwork.Cloning.partition) across shifts recovers each original column norm squared and gives a [feasible ensemble](../../explainer/index.html#proof/ClockNetwork.Cloning.fit).
+
+**Files** [ClockCloningKraus.lean](ClockCloningKraus.lean) · [ClockCloningSplit.lean](ClockCloningSplit.lean) · [ClockCloningColumns.lean](ClockCloningColumns.lean)
+
+## 297. Why a continuous phase average keeps the right interference
+
+Use $z=e^{-i\theta}$ uniform on the circle, with $u_i=z^{-i}/\sqrt d$. Define $v_r=K_r u$ and let $Y_r=(\langle u|\otimes I)v_r$. The three measured probabilities before conditioning are
+$$
+\begin{aligned}
+ p &=\mathbb E\sum_r\|v_r\|^2,\\
+ pS &=\mathbb E\sum_r\|Y_r\|^2,\\
+ pT &=\mathbb E\sum_r|\langle u|Y_r\rangle|^2.
+\end{aligned}
+$$
+The expectation is over phase. Divide the last two quantities by the **same** $p>0$. An average of per-phase conditional scores would weight successful trials differently.
+
+For each integer $n\ne0$, [rotation invariance](../../explainer/index.html#proof/ClockNetwork.Cloning.integral_mode) forces the average of $z^n$ to vanish. The squared norm of a polynomial with distinct integer frequencies thus [averages to](../../explainer/index.html#proof/ClockNetwork.Cloning.parseval) the sum of squared coefficient norms. A grid of only $d$ points would identify frequencies separated by $d$.
+
+For fixed $j,k$ the raw frequencies are $-i$. Projecting the first output gives frequencies $j-i=\ell-k$, one per shift at fixed $k$. The coefficient is the [row sum](../../explainer/index.html#proof/ClockNetwork.Cloning.first_poly). Projecting the other output restores $k$ in the exponent, leaving $\ell$. Now the coefficient is the [sum of all row sums](../../explainer/index.html#proof/ClockNetwork.Cloning.both_poly) within the shift. The cross terms inside each coefficient survive.
+
+Using the [row totals](../../explainer/index.html#emergence/292) summed over branches and shifts, the three averages are $N_*/d$, $A_*/d^2$ and $B_*/d^3$. This proves the [acceptance](../../explainer/index.html#proof/ClockNetwork.Cloning.Operational.acceptance_eq), [first fidelity](../../explainer/index.html#proof/ClockNetwork.Cloning.Operational.local_eq) and [joint fidelity](../../explainer/index.html#proof/ClockNetwork.Cloning.Operational.joint_eq) formulas, and hence the [physical upper bound](../../explainer/index.html#proof/ClockNetwork.Cloning.Operational.bound). No covariance assumption on the device is required.
+
+**Files** [ClockCloningHarmonic.lean](ClockCloningHarmonic.lean) · [ClockCloningIntegral.lean](ClockCloningIntegral.lean) · [ClockCloningWave.lean](ClockCloningWave.lean) · [ClockCloningFirst.lean](ClockCloningFirst.lean) · [ClockCloningJoint.lean](ClockCloningJoint.lean) · [ClockCloningIntegrals.lean](ClockCloningIntegrals.lean) · [ClockCloningPhysical.lean](ClockCloningPhysical.lean)
+
+## 298. Two physical filters attain the bound
+
+For each of the [two arrays](../../explainer/index.html#emergence/293), set $h=\lfloor(d-1)/2\rfloor$ for the first or $h=\lfloor d/2\rfloor$ for the second. Send its entry $z_{qi}$ to output $j=i-q,\ k=q+h$, reducing both indices modulo $d$. The tie rule is essential at even $d$. Every nonzero entry then has [integer shift exactly $h$](../../explainer/index.html#proof/ClockNetwork.Cloning.placed_shift). At odd $d$ the two arrays coincide.
+
+Within either operator, each output pair determines at most one input $i=j+k-h\bmod d$. Thus the [output norm squared](../../explainer/index.html#proof/ClockNetwork.Cloning.output_load) on an arbitrary vector is a sum of squared input amplitudes weighted by the column loads. The two operators together are [trace-nonincreasing](../../explainer/index.html#proof/ClockNetwork.Cloning.contract). Splitting them by shifts [returns the original arrays](../../explainer/index.html#proof/ClockNetwork.Cloning.recover) and zeros elsewhere.
+
+Every phase state has uniform input probabilities. Consequently the [acceptance is constant](../../explainer/index.html#proof/ClockNetwork.Cloning.constant_success), at $2V/(dW)$. These successful branches attain both target fidelities. Together with the converse this [solves the three optimizations in order](../../explainer/index.html#proof/ClockNetwork.Cloning.Operational.best) at every finite $a\ge0$. A lower bound on success for every phase cannot exceed the average. The same construction therefore attains the best guaranteed success with the two averaged fidelity conditions.
+
+**Files** [ClockCloningEmbedding.lean](ClockCloningEmbedding.lean) · [ClockCloningRecover.lean](ClockCloningRecover.lean) · [ClockCloningContract.lean](ClockCloningContract.lean) · [ClockCloningOptimum.lean](ClockCloningOptimum.lean)
+
+## 299. The same optimal score in two different experiments
+
+The [common frontier theorem](../../explainer/index.html#proof/ClockNetwork.Cloning.Operational.common) holds at every first-score threshold $b\le1$ and every positive dimension $d$. It compares the specified banks with nonzero spacing, a stationary joint state and arbitrary finite observer memory against a cloner with one phase-state input and two outputs. In the stationary model $S,T$ are unconditional agreement probabilities. In cloning they are fidelities conditional on success.
+
+* Below the first score at $a=0$, the [horizontal bound](../../explainer/index.html#proof/ClockNetwork.Cloning.Operational.plateau) requires no first-output promise. At six levels this gives [$T=3/4$ with maximum $p=9/11$](../../explainer/index.html#proof/ClockNetwork.Cloning.Operational.no_threshold_six).
+* Between that point and one, use the same parameter $a$ as in [the clock solution](../../explainer/index.html#emergence/105). At six levels and $b=0.99$, [a single theorem](../../explainer/index.html#proof/ClockNetwork.Cloning.Operational.at_six) certifies both problems' optimal $T\in[0.30946712,0.30946713]$ and the cloner's optimal $p\in[0.9881923858,0.9881923859]$. Each interval encloses a specific optimum.
+* At $b=1$ the [support lines in the limit](../../explainer/index.html#proof/ClockNetwork.Cloning.Ensemble.identity_bound) give $T\le1/d$. Keep the input and append a fixed energy eigenstate. This [attains $1/d$ with certainty](../../explainer/index.html#proof/ClockNetwork.Cloning.Operational.endpoint).
+
+The [literature comparison](../../explainer/index.html#literature/6) explains how the shared score arises in the Choi representation. The proof above compares optima directly. It provides no protocol for turning stationary clock readings into a cloning device.
+
+**Files** [ClockCloningTangent.lean](ClockCloningTangent.lean) · [ClockCloningAppend.lean](ClockCloningAppend.lean) · [ClockCloningComparison.lean](ClockCloningComparison.lean)
