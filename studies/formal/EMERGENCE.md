@@ -11012,3 +11012,45 @@ These intervals supply [276 choices](../../explainer/index.html#proof/ClockNetwo
 This certificate requires no numerical eigenvalue cutoff. It leaves open whether any pattern can satisfy all the groups at this radius.
 
 **Files** [ClockAlternatingSumOffsets.lean](ClockAlternatingSumOffsets.lean) · [ClockAlternatingSumTriples.lean](ClockAlternatingSumTriples.lean) · [ClockAlternatingSumExample.lean](ClockAlternatingSumExample.lean)
+
+## 498. Exactly when do two preparations suffice on a regular ladder?
+
+For a Fourier band occupying $r$ consecutive modes on $d$ matched labels, with $1\le r\le d$ and only the common time unknown, the [sharp answer](../../explainer/index.html#proof/ClockNetwork.TwoRead.regular) is
+$$
+ \text{cost}=2 \iff d≥2r .
+$$
+When it holds, one unshifted and one [slightly delayed](../../explainer/index.html#proof/ClockNetwork.TwoRead.calibrated) preparation suffice for a conserved, error-free sign measurement with abstention. The older [high-rate detector](../../explainer/index.html#emergence/458) assumed $d≥4r$. The new criterion concerns a positive reporting probability, which can be small.
+
+Any retuning that keeps the left energies distinct also needs [at least $2r$ labels](../../explainer/index.html#proof/ClockNetwork.TwoRead.lower) for two copies to work. Thus the regular ladder is as good as any such retuning for the **possibility** of a two-preparation report. Retuning can still make the cost significantly higher.
+
+**Files** [ClockTwoReadResult.lean](ClockTwoReadResult.lean) · [ClockTwoReadLower.lean](ClockTwoReadLower.lean)
+
+## 499. Cancel up to twice the rank minus two other words
+
+In a group of ordered pairs with the same energy sum, either coordinate [determines the pair](../../explainer/index.html#proof/ClockNetwork.TwoRead.same) because each populated energy is distinct. Suppose a group has at most $2r-1$ words. Target one of them and divide the others into two lists of at most $r-1$ words each.
+
+On the first coordinate, [interpolate](../../explainer/index.html#proof/ClockNetwork.TwoRead.point) an amplitude of one at the target and zero on the first list. The band can do this at any $r$ distinct labels. On the second coordinate use the other list. The product is a [unit spike](../../explainer/index.html#proof/ClockNetwork.TwoRead.axis) at the target. Taking linear combinations reaches every vector on that group, which proves row independence.
+
+A report needs a dependence somewhere. This proves the $2r$ lower bound, because one sum group can have at most $d$ populated words.
+
+**Files** [ClockTwoReadGroup.lean](ClockTwoReadGroup.lean) · [ClockTwoReadPoint.lean](ClockTwoReadPoint.lean) · [ClockTwoReadFull.lean](ClockTwoReadFull.lean)
+
+## 500. The central group is missing a Fourier component
+
+On the regular ladder put $L=d-1$. The middle group contains all $d$ words $(i,L-i)$, writing each matched label just once. Use $ζ=e^{2\pi i/d}$. The mode pair $k,l<r$ restricts to
+$$
+ ζ^{ki+l(L-i)} = ζ^{lL} ζ^{(k-l)i}.
+$$
+Multiply by $ζ^{ri}$ and sum over $i$. For $d≥2r$, the exponent $r+k-l$ is between 1 and $d-1$. The result is [zero](../../explainer/index.html#proof/ClockNetwork.TwoRead.absent). The same functional therefore vanishes on [the full restricted range](../../explainer/index.html#proof/ClockNetwork.TwoRead.missing), yet takes value one on a spike at zero. This [missing direction](../../explainer/index.html#proof/ClockNetwork.TwoRead.deficient) guarantees a report by the sum-group criterion.
+
+**Files** [ClockTwoReadOpposite.lean](ClockTwoReadOpposite.lean) · [ClockTwoReadMissing.lean](ClockTwoReadMissing.lean)
+
+## 501. Rank two is precisely the weak Sidon test
+
+At rank two and $d>2$, the [exact threshold is three](../../explainer/index.html#proof/ClockNetwork.TwoRead.three) if all sums of two **different** labels are unique up to order. This is the weak Sidon condition. If it fails, [two suffice](../../explainer/index.html#proof/ClockNetwork.TwoRead.two). These are calibrated distinct energies, and the three-copy statement uses the complementary ladders defined in [`468](../../explainer/index.html#emergence/468).
+
+The [determinant argument](../../explainer/index.html#emergence/495) gives necessity. For sufficiency, each group has [at most three words](../../explainer/index.html#proof/ClockNetwork.TwoRead.at_most_three), one distinct pair in its two orders and at most one repeated label. The [interpolation argument](../../explainer/index.html#emergence/499) makes these independent. The same reasoning rules out a two-copy report at every higher rank on a weak Sidon ladder.
+
+For example the three equally spaced levels $0,1,2$ have a repeated sum $0+2=1+1$. This still passes the weak test and needs three copies at rank two. Adding the fourth regular level gives $0+3=1+2$, so two copies suffice. The distinction is essential when optimizing a finite grid.
+
+**Files** [ClockTwoReadPairs.lean](ClockTwoReadPairs.lean) · [ClockTwoReadWeak.lean](ClockTwoReadWeak.lean)

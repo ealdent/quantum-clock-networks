@@ -2018,3 +2018,12 @@ time	ClockAlternatingSumOrder	3,4,12,13,14	Why can one group contain at most one
 time	ClockAlternatingSumOffsets	3,4,12,13,14	How many subsets can share one original sum?	Their distinct offset sums must fit a short integer interval.
 time	ClockAlternatingSumTriples	3,4,12,13,14	How many triples are in the displayed family?	Integer interval count and ordered-label proof.
 time	ClockAlternatingSumExample	3,4,12,13,14	What does this prove for 48 levels at rank three?	A radius of at least 46 and a strict grid bound.
+time	ClockTwoReadResult	3,4,12,13,14	When are two preparations enough?	Exact regular-ladder boundary with a uniform reader and impossibility of improving the threshold by retuning.
+time	ClockTwoReadLower	3,4,12,13,14	What does a successful two-copy protocol require?	At least twice the rank many populated words in one sum group.
+time	ClockTwoReadGroup	3,4,12,13,14	How many pairs in a group can share the first label?	There is at most one for either choice of coordinate.
+time	ClockTwoReadPoint	3,4,12,13,14	How many competitors can each slot eliminate?	Interpolation at the target and a list of up to r minus one others.
+time	ClockTwoReadFull	3,4,12,13,14	Why does a small group have independent rows?	Product spikes and linear superposition.
+time	ClockTwoReadOpposite	3,4,12,13,14	Which component vanishes on central product modes?	A discrete Fourier character orthogonal to all their differences.
+time	ClockTwoReadMissing	3,4,12,13,14	How does this give a conclusive measurement?	A spike is outside the restricted range, so the rank test succeeds.
+time	ClockTwoReadPairs	3,4,12,13,14	May a diagonal word collide with another pair?	A weak Sidon ladder still has groups of size at most three.
+time	ClockTwoReadWeak	3,4,12,13,14	Is the subset test sufficient at rank two?	Yes, with exact thresholds two or three.
