@@ -9099,3 +9099,78 @@ Here $z>0$. The physical brackets give [lower bounds](../../explainer/index.html
 Each total fits inside its allowed fraction of the lower bound. The [three-sector test](../../explainer/index.html#emergence/370) now applies. Since the resulting product lies strictly on one side of the real axis, [negating the data](../../explainer/index.html#proof/ClockNetwork.LampFilter.opposite) always exchanges the decisions. This proves the [full 0.045 margin](../../explainer/index.html#proof/ClockNetwork.LampFilter.margin) for the parity of phase, direction and column assignment, which supplies the input to the [sampling theorem](../../explainer/index.html#emergence/381).
 
 **Files** [ClockLampFilterChords.lean](ClockLampFilterChords.lean) · [ClockLampFilterLengths.lean](ClockLampFilterLengths.lean) · [ClockLampFilterFloor.lean](ClockLampFilterFloor.lean) · [ClockLampFilterKnown.lean](ClockLampFilterKnown.lean) · [ClockLampFilterOpposite.lean](ClockLampFilterOpposite.lean) · [ClockLampFilterParity.lean](ClockLampFilterParity.lean)
+
+## 388. Which clocks reveal a direction?
+
+A clock supplies several real curves, one for each named detector or preparation. You know the curves but lose the origin and direction of the dial. You can ask for a reading at offset $s$. It gives $p_j(t+s)$ or $p_j(t-s)$ with the same unknown $t\in\mathbb R$ and sign for every channel $j$. Can one infer the sign, with a fixed positive tolerance for errors, at **every** origin?
+
+**Yes exactly when some product of coefficients has zero net frequency and a nonzero imaginary part.** Here is the [Lean classification](../../explainer/index.html#proof/ClockNetwork.SpectralDirection.classification) for any finite Fourier expansion. It includes repeated gaps, rational resonances, constant signals and the [calibrated lamp](../../explainer/index.html#time?lab=direction).
+
+1. Write each curve as $p_j(s)=\sum_{i\in I_j}c_i e^{i\omega_i s}$. First sum coefficients at identical frequencies **within each channel** and discard zeros. The groups $I_j$ are disjoint, even for channels sharing a frequency.
+2. Form two lists of lines, allowing repeats and the empty list. The sum of the frequencies must be the same on both lists.
+3. Multiply the coefficients on the first list and the **conjugated** coefficients on the second. One nonreal answer suffices.
+
+For example, the two lists can be single lines at the same frequency from different channels. The [three-line lamp product](../../explainer/index.html#emergence/367) uses a loop of frequencies summing to zero and an empty second list. Higher orders are allowed.
+
+The [sampling guarantee](../../explainer/index.html#proof/ClockNetwork.SpectralDirection.short) needs only $N$ equally spaced offsets in any window $[0,W)$ with $W>0$, where $N$ bounds the number of surviving lines in **each** channel. Read all channels at each offset. The tolerance can depend on the spacing and the curves. A shorter window can severely amplify noise. No claim of an efficient search over products, an optimal number of samples or a common tolerance over different clocks is needed.
+
+**Files** [ClockSpectralDirectionResult.lean](ClockSpectralDirectionResult.lean) · [ClockSpectralDirectionChannels.lean](ClockSpectralDirectionChannels.lean) · [ClockSpectralDirectionMoments.lean](ClockSpectralDirectionMoments.lean)
+
+## 389. How the direction signal survives errors
+
+Let $m_i,n_i$ count occurrences of each line on the two [lists](../../explainer/index.html#emergence/388). Suppose
+$$
+ \sum_i m_i\omega_i=\sum_i n_i\omega_i,\quad
+ M=\prod_i c_i^{m_i}\,\overline{c_i}^{\,n_i}.
+$$
+A shift through $t$ multiplies line $i$ by $e^{i\omega_i t}$. Since the output is real, reversing the argument after a shift conjugates those translated coefficients when expressed at the original signed frequencies. The product is [always](../../explainer/index.html#proof/ClockNetwork.SpectralDirection.invariant) $M$ forward and [always](../../explainer/index.html#proof/ClockNetwork.SpectralDirection.reverse_invariant) $\overline M$ backward.
+
+When $M$ is nonreal this is a separation of $2|\operatorname{Im} M|$. The coefficients live in a compact product of disks. The polynomial defining $M$ is uniformly continuous there, so [at least one coefficient](../../explainer/index.html#proof/ClockNetwork.SpectralDirection.apart) differs by a fixed positive amount between **every pair** of oppositely oriented curves.
+
+Choose $h>0$ so distinct frequencies in each channel still give distinct advances $e^{i\omega_i h}$, and use $s=0,h,\ldots,(N-1)h$. A sufficiently small $h$ does both this and fits the window. [Eliminating all other lines](../../explainer/index.html#proof/ClockNetwork.SpectralDirection.coefficient_bound) with successive differences bounds the change in each coefficient by a finite multiple of the change in the samples. Thus a **single** positive noise radius makes the two sets of possible data disjoint. A [decision rule](../../explainer/index.html#proof/ClockNetwork.SpectralDirection.sufficient) accepts forward precisely if the data fit some forward shift within that radius. This is an existence proof. The [stored filter](../../explainer/index.html#emergence/383) gives a computable instance for the five-band lamp.
+
+**Files** [ClockSpectralDirectionInvariant.lean](ClockSpectralDirectionInvariant.lean) · [ClockSpectralDirectionSamples.lean](ClockSpectralDirectionSamples.lean) · [ClockSpectralDirectionDecision.lean](ClockSpectralDirectionDecision.lean)
+
+## 390. Why no other test can rescue a missing sign
+
+To reverse the signal by a change of origin alone, seek a real $v$ with
+$$
+ e^{i\omega_i v}=z_i,\qquad
+ z_i=\overline{c_i}/c_i.
+$$
+The target has unit modulus. When **all** equal-rate products are real, [cross multiplication](../../explainer/index.html#proof/ClockNetwork.SpectralDirection.criterion) shows that the corresponding products of the $z_i$ agree. These are exactly the phase constraints from integer relations among the frequencies. An integer relation splits into two lists by taking positive and negative parts.
+
+The [finite Kronecker argument](../../explainer/index.html#proof/ClockNetwork.SpectralDirection.approximate) produces simultaneous approximations to $z$ in every sufficiently long interval. To see why rational resonances do no harm, expand
+$$
+ A(v)=\prod_i \left(\frac{e^{i\omega_i v}+z_i}{2}\right)^{2n}.
+$$
+Combine terms with equal total frequency. At the target phases, all monomials from a single group have the same phase multiplier. The [grouped expansion](../../explainer/index.html#proof/ClockNetwork.SpectralDirection.collect) there has modulus one. Among at most $(2n+1)^d$ groups, where $d$ counts lines, [one coefficient](../../explainer/index.html#proof/ClockNetwork.SpectralDirection.substantial) has modulus at least $(2n+1)^{-d}$. A [finite weighted average](../../explainer/index.html#proof/ClockNetwork.Density.peak) isolates it on every sufficiently long interval, so $|A|$ must reach at least that value somewhere in the interval.
+
+If even one phase misses by $\delta\in(0,1]$ or more, the modulus is at most $(1-\delta^2/4)^n$. For large $n$ this is too small. Thus all phases come close together. The required interval length can depend strongly on the frequencies and accuracy.
+
+Each error is multiplied only by $|c_i|$, regardless of the offset. Consequently one choice of $v$ gives [simultaneous near reflections](../../explainer/index.html#proof/ClockNetwork.SpectralDirection.mirrors) for all channels and **all real arguments**. For any $\varepsilon>0$,
+$$
+ |p_j(v-s)-p_j(s)|\le\varepsilon\quad\text{for all }j,s.
+$$
+Such a pair defeats any proposed positive uniform tolerance, even with the entire traces. See [Kronecker approximation and torus invariants](../../explainer/index.html#literature/11) for the mathematical precedents.
+
+**Files** [ClockSpectralDirectionRatios.lean](ClockSpectralDirectionRatios.lean) · [ClockSpectralDirectionBuckets.lean](ClockSpectralDirectionBuckets.lean) · [ClockSpectralDirectionApproximation.lean](ClockSpectralDirectionApproximation.lean) · [ClockSpectralDirectionMirrors.lean](ClockSpectralDirectionMirrors.lean)
+
+## 391. Exact orientation asks a different question
+
+A perfectly symmetric collection has a common center $v/2$, meaning $p_j(v-s)=p_j(s)$ for every $j,s$. Shifting the origin can then make the two directions **identical**.
+
+Could two orientations coincide just at the [sampled settings](../../explainer/index.html#emergence/389)? If steps separate the advances and the grid contains enough points, [a collision](../../explainer/index.html#proof/ClockNetwork.SpectralDirection.collision) forces
+$$
+ c_i e^{i\omega_i t}=\overline{c_i e^{i\omega_i u}}
+$$
+for each line. Thus $v=t+u$ hits the target phases of the [previous argument](../../explainer/index.html#emergence/390) exactly. This gives a center for the whole family. Conversely, an exact hit gives the symmetry of every curve.
+
+| Desired guarantee | Obstruction |
+|---|---|
+| Correct from exact samples at every origin | The target is reached at a real shift. |
+| Correct despite some uniform positive noise | The target can be approached arbitrarily closely. |
+
+The first [criterion](../../explainer/index.html#proof/ClockNetwork.SpectralDirection.exact_test) is about exact solutions of equations in real numbers. A single binary reading does not supply an exact probability. The original [14-setting experiment](../../explainer/index.html#time?lab=direction) has a certified error margin and can therefore be run with finitely many shots.
+
+**Files** [ClockSpectralDirectionExact.lean](ClockSpectralDirectionExact.lean)

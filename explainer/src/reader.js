@@ -75,7 +75,8 @@
     [365, "Reading direction"], [366, "Fourteen lines"], [367, "A signed product"], [368, "Sampling step"], [369, "Exact recovery"], [370, "Noise tolerance"],
     [371, "One stable bit"], [372, "Two phases"], [373, "Exact labels"], [374, "Nearly swapped"], [375, "No other answer"], [376, "Decoding parity"],
     [377, "Sampling the bit"], [378, "Adaptive trees"], [379, "Stopping limits"], [380, "Fixed trials"], [381, "99% confidence"], [382, "Two tails"],
-    [383, "Physical guarantee"], [384, "Integer phases"], [385, "Filter leakage"], [386, "Noise gain"], [387, "Signal size"]
+    [383, "Physical guarantee"], [384, "Integer phases"], [385, "Filter leakage"], [386, "Noise gain"], [387, "Signal size"],
+    [388, "General direction test"], [389, "Balanced frequencies"], [390, "Near reflections"], [391, "Exact reflection"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

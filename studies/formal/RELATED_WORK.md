@@ -28,7 +28,7 @@ The [event-timing comparison](../../explainer/index.html#literature/8) asks whet
 
 The [phase readout comparison](../../explainer/index.html#literature/9) asks how much information a clock label can unlock. It separates standard discrimination and matrix results from a restricted measurement construction.
 
-The [orientation comparison](../../explainer/index.html#literature/10) asks what an observer can learn about direction without a calendar, and which part of the answer is supplied by calibration.
+The [orientation comparison](../../explainer/index.html#literature/10) asks what an observer can learn about direction without a calendar, and which part of the answer is supplied by calibration. The [general test](../../explainer/index.html#literature/11) connects this question to simultaneous approximation and torus invariants.
 
 ### How to read this assessment
 
@@ -325,3 +325,21 @@ The [experiment](../../explainer/index.html#time?lab=direction) presents two sta
 [Hoeffding · 1963](https://doi.org/10.1080/01621459.1963.10500830 "Probability Inequalities for Sums of Bounded Random Variables") gives the tail bound for two independent sample means in the corollary to Theorem 2, Eq. (2.7). For equal sample counts $n$ and outcomes in $[0,1]$, one tail at error $\delta$ costs at most $e^{-n\delta^2}$. The [Bernoulli proof](../../explainer/index.html#emergence/382) verifies this special case directly in Lean. Applying it twice at each of 14 settings gives the [trial guarantee](../../explainer/index.html#emergence/381). It does not establish the minimum cost.
 
 The more specific contribution is the [classification of answerable questions](../../explainer/index.html#emergence/377) when neither column is named and the phase convention is unknown. The two curves nearly exchange under a common shift and reversal. Even an adaptive procedure that aims only to exceed chance separately on every allowed input can recover just functions of [one invariant bit](../../explainer/index.html#emergence/371). A fixed list of settings attains arbitrary confidence for that bit. The hypotheses exclude interventions that change the response law between trials.
+
+## 11. How general is the test for direction?
+
+The [finite-spectrum result](../../explainer/index.html#emergence/388) covers any collection of real finite Fourier curves with known labels, common unknown origin and common unknown direction. It gives exact and stable criteria in a single experiment. Two older results explain the algebra.
+
+### Simultaneous phase approximation
+
+[Banchi, Coutinho, Godsil and Severini · 1608.04722](https://arxiv.org/abs/1608.04722 "Pretty Good State Transfer in Qubit Chains - The Heisenberg Hamiltonian") use the real-parameter version of Kronecker's theorem in Theorem 4. A target phase vector can be approached along a one-parameter flow exactly when its angles respect all integer relations among the frequencies modulo $2\pi$. They apply this to approximate state transfer. Our [finite-average proof](../../explainer/index.html#emergence/390) applies it to reflecting the readings. It gives a finite interval length that works from **any** starting point at fixed tolerance.
+
+### Why a product test is complete
+
+[Bürgisser, Doğan, Makam, Walter and Wigderson · 2102.07727](https://arxiv.org/abs/2102.07727 "Polynomial time algorithms in invariant theory for torus actions") treat orbit equality on fixed support via invariant Laurent monomials in Proposition 4.1 and Corollary 5.2. Proposition 8.1 relates the compact case to the complex one plus equal magnitudes.
+
+**Deduction for clocks.** Express the finite frequency list using rationally independent generators and clear denominators, as in the [visible gap construction](../../explainer/index.html#emergence/265). The integer coordinates are the torus weights. The closure of the real shifts acts by that compact torus. Compare $c$ with $\bar c$, which have identical magnitudes and support. Their orbits differ exactly when some invariant Laurent monomial $c^{m-n}$ differs from its conjugate. Multiplying this monomial by the positive factor $\prod_i |c_i|^{2n_i}$ gives the product in the [sampling proof](../../explainer/index.html#emergence/389). In particular, given exact integer weights, checking a lattice basis of relations suffices. Inferring those relations from approximate experimental frequencies is a separate problem.
+
+### Scope of the clock result
+
+The theorem in this collection is an application of these principles. The [direct Lean proof](../../explainer/index.html#proof/ClockNetwork.SpectralDirection.classification) needs neither an oracle for the integer weights nor an orbit algorithm. It compares a finite grid in any short window with unrestricted access to the curves, even when the frequencies have exact resonances. It distinguishes a genuine reflection center from a sequence of approximate centers. The [five-band detector](../../explainer/index.html#emergence/383) adds quantitative, physically calibrated margins. Direction throughout refers to an ordered offset coordinate fixed by the observation model. The existence of a readable sign does not explain the origin of that coordinate.
