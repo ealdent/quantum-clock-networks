@@ -13655,3 +13655,45 @@ It is nonzero. Since $m\ge3$, multiplying $u$ and $v$ by their own $(m-1)$st pow
 The observer controls the delays and knows the source model. The guarantee is strict, with no universal lower margin. A supplied schedule can test an orientation. The construction still needs an account of how the dates are produced.
 
 **Files** [ClockOddPowerTriangle.lean](ClockOddPowerTriangle.lean) · [ClockOddPowerCriterion.lean](ClockOddPowerCriterion.lean) · [ClockOddPowerTwo.lean](ClockOddPowerTwo.lean) · [ClockOddPowerList.lean](ClockOddPowerList.lean)
+
+## 611. The best three-reading direction test
+
+How much can a stationary clock reveal to an observer who knows neither the origin nor the measurement basis? Take three independent copies at chosen offsets. Compare the list with its reversal (negate all offsets), with equal prior probabilities. Form the product $B$ of the three overlaps around the triangle, as in the [short-delay calculation](../../explainer/index.html#emergence/610).
+
+For **all offsets**, the [exact best guaranteed success](../../explainer/index.html#proof/ClockNetwork.OddScore.optimum) is
+$$
+ p_*=\frac12+\frac{|\Im B|}{\sqrt3}.
+$$
+The simpler [permutation detector](../../explainer/index.html#emergence/604) gives $|\Im B|/2$ above chance. The optimum improves the coefficient by a factor of $2/\sqrt3$. Both tests work for arbitrary changes of the common basis.
+
+### Why the bound is physical
+
+1. [The pair traces agree](../../explainer/index.html#proof/ClockNetwork.OddScore.pair) in the two directions. The cyclic trace [equals the overlap product](../../explainer/index.html#proof/ClockNetwork.OddScore.phase) and conjugates under reversal. The [three-port optimum](../../explainer/index.html#emergence/569) therefore [applies](../../explainer/index.html#proof/ClockNetwork.OddScore.logical) even at zero overlaps.
+2. Embedding each input in the [fixed-energy space](../../explainer/index.html#emergence/602) leaves these products unchanged. A [sharp measurement](../../explainer/index.html#proof/ClockNetwork.OddScore.sharp) attains the value in the laboratory. It commutes with the sum of any common single-port energy. Its guarantee holds at every common origin.
+3. Conversely [pull back any effect](../../explainer/index.html#proof/ClockNetwork.OddScore.compare) to the three logical inputs. Extend its adverse basis by identity off the occupied shell, then absorb the common origin. At **each** fixed origin some conserving basis [enforces the upper bound](../../explainer/index.html#proof/ClockNetwork.OddScore.adverse), even if the measurement has no conservation restriction.
+
+The [combined theorem](../../explainer/index.html#proof/ClockNetwork.OddScore.physical) uses the same tensor of three labelled preparations and the same score as the sign criterion. At a repeated date it reduces to chance. For a qubit reaching the [largest possible triangle](../../explainer/index.html#emergence/575), the success is about 64.43%.
+
+**Files** [ClockOddScorePorts.lean](ClockOddScorePorts.lean) · [ClockOddScoreMirror.lean](ClockOddScoreMirror.lean) · [ClockOddScoreSharp.lean](ClockOddScoreSharp.lean) · [ClockOddScoreAdverse.lean](ClockOddScoreAdverse.lean) · [ClockOddScoreOptimum.lean](ClockOddScoreOptimum.lean)
+
+## 612. How quickly does success rise above chance?
+
+Fix positive $u,v$. Take gaps $ut,vt$ and let $m$ be the first nonzero odd central moment order. Write $p_*(t)$ for the [best guaranteed success](../../explainer/index.html#emergence/611) and define
+$$
+ \begin{aligned}
+ G&=\frac{|M_m|}{m!\sqrt3},\\
+ Q_m&=(u+v)^m-u^m-v^m .
+ \end{aligned}
+$$
+The [precise limit](../../explainer/index.html#proof/ClockNetwork.OddScore.limit) is
+$$
+ \lim_{t\downarrow0}\frac{p_*(t)-1/2}{t^m}
+ =G Q_m .
+$$
+Both factors are positive. In particular for equal gaps $t$ with $M_3\ne0$, the [advantage starts at](../../explainer/index.html#proof/ClockNetwork.OddScore.cubic) $|M_3|t^3/\sqrt3$. With a vanishing third moment the gain can be much smaller. A nonzero exact prediction can still be difficult to resolve.
+
+### Where to put the middle reading
+
+At fixed total $u+v$, strict convexity of the power forces $u^m+v^m$ to its unique minimum at $u=v$. So an equal split [maximizes the leading coefficient](../../explainer/index.html#proof/ClockNetwork.OddScore.strict). Against any one fixed unequal split, equal spacing [wins strictly](../../explainer/index.html#proof/ClockNetwork.OddScore.unequal) for all sufficiently small positive scales. Comparing two limits this way allows the required scale to depend on the competing split.
+
+**Files** [ClockOddScoreLimit.lean](ClockOddScoreLimit.lean) · [ClockOddScoreMidpoint.lean](ClockOddScoreMidpoint.lean)

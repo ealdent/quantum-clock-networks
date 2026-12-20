@@ -2394,3 +2394,10 @@ time	ClockOddPowerTriangle	3,4,12,13,14	Can the response cancel between two shor
 time	ClockOddPowerCriterion	3,4,12,13,14	When is some real schedule sufficient to orient a stationary pure pair?	Reflection asymmetry is necessary and sufficient. Every fixed positive ratio of two gaps works close to zero.
 time	ClockOddPowerTwo	3,4,12,13,14	Could many copies at only two dates be enough?	A common unitary can reverse the list after one relative phase adjustment.
 time	ClockOddPowerList	3,4,12,13,14	Which fixed lists work when scaled down?	At least three distinct offsets and an asymmetric occupied law are jointly necessary and sufficient.
+time	ClockOddScorePorts	3,4,12,13,14	Does changing the tensor indexing alter the energy constraint?	An explicit permutation identifies lists with three tensor ports and preserves the conservation law.
+time	ClockOddScoreMirror	3,4,12,13,14	How does the optimal score specialize to two conjugate Gram matrices?	All swaps agree, leaving only the imaginary cyclic trace after embedding.
+time	ClockOddScoreSharp	3,4,12,13,14	What measurement attains the three-date value?	A sharp conserved cycle test works in every common basis.
+time	ClockOddScoreAdverse	3,4,12,13,14	Could a more general effect in the larger laboratory do better?	Compressing it gives a logical effect and an adverse basis that extends within the energy shell.
+time	ClockOddScoreOptimum	3,4,12,13,14	What is the guaranteed success on three stationary pairs?	The exact value holds for every common origin, with a conserving adverse frame and an unrestricted measurement upper bound.
+time	ClockOddScoreLimit	3,4,12,13,14	Which power of a short delay controls the optimal advantage?	The exact limit separates the first odd moment from an explicit function of the two gaps.
+time	ClockOddScoreMidpoint	3,4,12,13,14	Which split gives the largest leading signal?	Equal spacing uniquely maximizes the coefficient at fixed total duration.

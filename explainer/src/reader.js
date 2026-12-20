@@ -142,7 +142,8 @@
     [601, "Continuous step"], [602, "Stationary encoding"],
     [603, "Conserving frames"], [604, "Physical calendars"], [605, "Sharp physical bounds"],
     [606, "Real delays"], [607, "Odd moments"], [608, "Symmetric energies"],
-    [609, "Short delays"], [610, "Three dates"]
+    [609, "Short delays"], [610, "Three dates"],
+    [611, "Three-port optimum"], [612, "Short-delay advantage"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

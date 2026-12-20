@@ -187,6 +187,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | Do the clock bounds survive on stationary pairs? | [Allowed frame](ClockShellSignObstruction.lean), [physical joint inputs](ClockShellSignStates.lean), [equivalence](ClockShellSignCriterion.lean), [sharp examples](ClockShellSignWindow.lean) |
 | Can the sign be invisible at every real delay? | [Energy distribution](ClockOddLagSpectrum.lean), [finite symmetry test](ClockOddLagOrder.lean), [all schedules](ClockOddLagSilent.lean) |
 | Which pure clocks reveal direction at short delays? | [Leading term](ClockOddPowerCalendar.lean), [real-delay classification](ClockOddPowerCriterion.lean), [minimum of three distinct dates](ClockOddPowerList.lean) |
+| How well can three dates reveal the sign? | [Physical optimum](ClockOddScoreOptimum.lean), [leading coefficient](ClockOddScoreLimit.lean), [equal spacing](ClockOddScoreMidpoint.lean) |
 | How much success does a single operator lose? | [Sharp bound](ClockCloningSingleResult.lean), [six levels](ClockCloningSingleSix.lean), [coherent combinations](check_clock_single.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.
