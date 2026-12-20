@@ -9926,3 +9926,77 @@ The opponent does not get to change the phases after learning the ticket. For a 
 The result compares one use of a single preparation with one use of a pair. It makes no claim about many-copy collective measurements, a varying phase convention between copies or whether time itself emerges. See the [comparison with overlap and relative measurements](../../explainer/index.html#literature/14).
 
 **Files** [ClockExchangeReadMinimax.lean](ClockExchangeReadMinimax.lean) · [ClockExchangeReadSingle.lean](ClockExchangeReadSingle.lean) · [ClockExchangeReadLottery.lean](ClockExchangeReadLottery.lean)
+
+## 431. A finite average over one unknown time
+
+Now assume the source $\rho$ is known. Only the real starting time $t$ and sign $f$ are hidden. This gives the observer information about phases that are unchanged by shifting the origin. An upper bound based on [arbitrary rephasing](../../explainer/index.html#emergence/429) need no longer apply.
+
+There is no need to put a uniform prior on the whole real line. Given any finite list of real frequencies, flip a separate fair coin for each nonzero frequency $\omega$. On heads add $\pi/\omega$ to the common time, on tails add zero. Flipping that coin multiplies $e^{i\omega t}$ by $-1$. Thus each listed nonzero frequency [averages to zero exactly](../../explainer/index.html#proof/ClockNetwork.Epoch.cancel_time), even for incommensurate frequencies. A zero frequency always contributes one. Translate this finite set by a large enough constant to put [every time beyond any chosen cutoff](../../explainer/index.html#proof/ClockNetwork.Epoch.late).
+
+For a generator with eigenvalues $G_i$, list all differences $G_i-G_j$. The [finite average](../../explainer/index.html#proof/ClockNetwork.Epoch.dephase) now deletes precisely the entries between unequal eigenvalues. This operation is called pinching. On two copies the generator of a common shift has eigenvalue $F_i+F_j$ on $(i,j)$. Different pairs with the same sum can therefore interfere.
+
+The coins serve as an upper-bound argument. They need no implementation in the reader, though the number of possible times and the largest delay in this construction may be very large.
+
+**Files** [ClockEpochToggle.lean](ClockEpochToggle.lean) · [ClockEpochSum.lean](ClockEpochSum.lean) · [ClockEpochLate.lean](ClockEpochLate.lean)
+
+## 432. When one hidden time is enough to hide all phases
+
+On a **single** preparation the average leaves entries with $F_i=F_j$. These acquire no relative phase under either sign. The same average works against every ticket of a finite lottery. Some [actual common origin](../../explainer/index.html#proof/ClockNetwork.Epoch.single) beyond any chosen cutoff gives success at most half for fair signs, and at most half on at least one sign.
+
+For two preparations, first consider a spectrum in which different unordered pairs have different sums on the support, including pairs with repeated indices. This is the Sidon condition. The [precise hypothesis](../../explainer/index.html#proof/ClockNetwork.Epoch.sidon) only needs to exclude collisions when the two relevant entries of $\rho$ are nonzero. For example, three distinct energies $0,1,3$ have six different unordered sums. For $0,1,2$ the middle sum $2$ occurs as both $0+2$ and $1+1$.
+
+In the absence of such occupied collisions, only the diagonal and exchange positions can survive. The [signed exchange](../../explainer/index.html#emergence/427) is already optimal for an unknown starting time. It wins with $(1+C(s))/2$ for both signs at every time. Every other binary effect has some time at least as late as any given cutoff where even its mean success over signs is no larger.
+
+This recovers the stronger uncertainty model's answer without assuming that one time parameter can generate arbitrary basis phases. Matching the surviving entries suffices.
+
+**Files** [ClockEpochSingle.lean](ClockEpochSingle.lean) · [ClockEpochSidon.lean](ClockEpochSidon.lean)
+
+## 433. Turning a signed matrix into a measurement
+
+For a Hermitian matrix $D$ write $\lambda_j$ for its real eigenvalues with multiplicity and $v_j$ for an orthonormal eigenbasis. The signed matrix can be a difference of states. It need not itself be a state. For any effect $T$,
+$$
+ \begin{aligned}
+ \operatorname{Tr}(TD)
+ &=\sum_j \lambda_j \langle v_j|T|v_j\rangle\\
+ &\le \sum_j\max(\lambda_j,0).
+ \end{aligned}
+$$
+The expectation on a unit vector lies between zero and one. The [optimal effect](../../explainer/index.html#proof/ClockNetwork.BinarySign.optimal) accepts positive eigenvalues, rejects negative ones and gives a fair coin at zero. This is the familiar binary discrimination rule applied to the signed matrix. See the [literature comparison](../../explainer/index.html#literature/14).
+
+The choice at zero matters for symmetry. An operator commuting with $D$ [commutes with the test](../../explainer/index.html#proof/ClockNetwork.BinarySign.commutes). An operator that changes the sign of $D$ [exchanges the two outcomes](../../explainer/index.html#proof/ClockNetwork.BinarySign.complementary). The kernel is carried to itself, where a fair coin is its own complement. These statements apply to full eigenspaces, including repeated eigenvalues.
+
+**Files** [ClockBinarySignMatrix.lean](ClockBinarySignMatrix.lean) · [ClockBinarySignTest.lean](ClockBinarySignTest.lean) · [ClockBinarySignMaximum.lean](ClockBinarySignMaximum.lean) · [ClockBinarySignEquivariance.lean](ClockBinarySignEquivariance.lean)
+
+## 434. Compute the value from equal-sum blocks
+
+At origin zero build the two inputs $R_+$ and $R_-$ of [the baseline experiment](../../explainer/index.html#emergence/426). Subtract them. Keep an entry in row $(i,j)$ and column $(k,l)$ exactly when
+$$
+ F_i+F_j=F_k+F_l .
+$$
+Set all other entries to zero. Call this Hermitian matrix $D$. Let $L$ be the sum of its positive eigenvalues. For fair signs, any fixed effect at time $t$ wins with probability
+$$
+ \tfrac12(1+\operatorname{Tr}(T\Delta_t)),
+$$
+where $\Delta_t$ is the difference of the two inputs at that time. The [finite average](../../explainer/index.html#proof/ClockNetwork.Epoch.finite_average) replaces $\Delta_t$ by $D$. By [the spectral bound](../../explainer/index.html#emergence/433), the mean success is at most $(1+L)/2$. At least one real time in the finite set satisfies the same bound.
+
+Conversely, use the spectral test of $D$. It commutes with the common generator, so its trace at **every** origin equals its trace on the pinched input. The [general optimization](../../explainer/index.html#proof/ClockNetwork.Epoch.optimal) therefore attains the bound even for an adversarial origin. It also preserves any diagonal conservation law shared by the original input difference. In the clock application each copy has its own such law.
+
+The calculation can be done independently in each equal-sum block. Keep its unnormalized eigenvalues. Renormalizing each block and adding the answers would lose the probability of reaching the block.
+
+**Files** [ClockEpochPinch.lean](ClockEpochPinch.lean) · [ClockEpochBound.lean](ClockEpochBound.lean)
+
+## 435. The best time-blind test also balances the signs
+
+The fair-sign upper bound would be less useful if the optimal strategy could fail badly on one direction. Here it gives the **same** success probability for either direction.
+
+Swapping the ports sends a forward pair at $t$ to a reverse pair at $t+s$. The unknown common shift disappears under pinching. For the swap operator $W$ this gives
+$$
+ W D W=-D,\qquad W T W=I-T.
+$$
+The second identity uses the half weight on the kernel. Therefore swapping ports [exchanges the labels](../../explainer/index.html#proof/ClockNetwork.Epoch.fair_signs), and the success probability in either direction equals the fair-sign optimum.
+
+The [full minimax theorem](../../explainer/index.html#proof/ClockNetwork.Epoch.minimax) gives $(1+L)/2$ for any known finite stationary density matrix, including mixed and degenerate cases. The detector conserves the energy of each copy separately and needs the source model, the spectrum and the delay. The upper bound holds even for a competitor free of the conservation constraint. The experiment supplies two ordered inputs sharing the same unknown origin.
+
+**Detection and performance.** The [exchange rule always gives a lower bound](../../explainer/index.html#proof/ClockNetwork.Epoch.exchange_le). For every delay both methods beat half [exactly when](../../explainer/index.html#proof/ClockNetwork.Epoch.criterion) some nonzero coherence has $\sin((F_i-F_j)s)\ne 0$. If no such entry exists, the two signed states themselves coincide. When [occupied sums are unique](../../explainer/index.html#emergence/432), the optimal probabilities [coincide](../../explainer/index.html#proof/ClockNetwork.Epoch.collapse) as well. A collision can leave more information. Deciding whether that information helps requires the actual matrix entries.
+
+**Files** [ClockEpochSwap.lean](ClockEpochSwap.lean) · [ClockEpochOpposite.lean](ClockEpochOpposite.lean) · [ClockEpochReader.lean](ClockEpochReader.lean) · [ClockEpochMinimax.lean](ClockEpochMinimax.lean) · [ClockEpochActive.lean](ClockEpochActive.lean)
