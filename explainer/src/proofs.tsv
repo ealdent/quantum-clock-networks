@@ -2090,3 +2090,11 @@ time	ClockPhaseCircleRigidity	3,4,12,13,14	Are the mass and spacing conditions a
 time	ClockPhaseCircleSine	3,4,12,13,14	How tightly can the sine remainder be bounded without a series expansion?	Check the signs of the two derivatives on the closed first quadrant.
 time	ClockPhaseCirclePrecision	3,4,12,13,14	What gap separates every finite polygon from two over π?	Trap the scaled gap between π/6 and the corresponding cosine-adjusted value.
 time	ClockPhaseCircleLimit	3,4,12,13,14	How quickly does the optimal chord score approach its limit?	Squeeze the scaled deficit to π/6 and deduce the unscaled limit.
+time	ClockExchangeLimitMoments	3,4,12,13,14	Why are the cosine moments of the exchange weights nonnegative?	Identify each with a trace overlap between the state and a phase-shifted copy.
+time	ClockExchangeLimitCoincidence	3,4,12,13,14	What else contributes to the zero-chord mass besides the diagonal?	It increases precisely when distinct coherent labels have identical doubled phases.
+time	ClockExchangeLimitDimension	3,4,12,13,14	Which finite polygon size handles a given density matrix?	Compare purity, diagonal mass and the number of populated basis labels.
+time	ClockExchangeLimitBound	3,4,12,13,14	How does one get a finite and a universal contrast bound for arbitrary mixed states?	Multiply the circle constant by purity and characterize equality through the support of the density matrix.
+time	ClockExchangeLimitLottery	3,4,12,13,14	Can a lottery over detectors or known delays beat the bound?	A common phase choice limits the entire lottery on the mean and on at least one sign.
+time	ClockExchangeLimitReturn	3,4,12,13,14	Why does extremal contrast force a return of the whole density matrix?	Characterize the phase grid by a doubled-delay return and the optimum by vanishing intermediate overlaps.
+time	ClockExchangeLimitOrthogonal	3,4,12,13,14	Why can the trace test be used to infer orthogonality of supports?	Expand the positive matrices in rays and transport a zero product through a common rotation.
+time	ClockExchangeLimitTicks	3,4,12,13,14	What does equality say about the clock's own readings?	It is equivalent to pairwise orthogonality of all m calibrated states spaced by twice the delay.

@@ -11459,3 +11459,73 @@ $$
 Both inequalities start with equality at zero. Since $r'(x)=x\sin x$, the left difference has derivative $xr(x)/3\ge0$. The right difference has derivative $x(x-\sin x)\ge0$. Substitution into the cotangent formula and $x\cos x\le\sin x$ give the claimed bounds. This is a geometric size correction. The actual contrast also scales with the weight $P$.
 
 **Files** [ClockPhaseCircleSine.lean](ClockPhaseCircleSine.lean) · [ClockPhaseCirclePrecision.lean](ClockPhaseCirclePrecision.lean) · [ClockPhaseCircleLimit.lean](ClockPhaseCircleLimit.lean)
+
+## 521. Why the circle bound applies to quantum clocks
+
+The [two-input experiment](../../explainer/index.html#emergence/426) asks whether a known delay $s$ was applied with a plus or minus sign. Its worst-case success under **arbitrary common basis phases** is exactly $(1+C)/2$ for a stationary source. Here
+$$
+\begin{aligned}
+ a_{ij}&=(F_i-F_j)s,\\
+ C&=\sum_{ij}|\rho_{ij}|^2|\sin a_{ij}| .
+\end{aligned}
+$$
+Both ordered pairs are included. The phases of the clock energy basis are unknown but shared between the preparations. The answer must be given on every trial.
+
+### Two numbers from one density matrix
+
+The total weight is the [purity](../../explainer/index.html#proof/ClockNetwork.ExchangeLimit.total) $P=\operatorname{Tr}(\rho^2)$. The sum of squared populations in the chosen basis is $D=\sum_i \rho_{ii}^2$. It is positive and at most $P$. Zero chords include the diagonal, so their mass $D_0\ge D$. [Equality](../../explainer/index.html#proof/ClockNetwork.ExchangeLimit.no_extra) holds precisely when no distinct pair with nonzero coherence shares the same doubled phase.
+
+Why should the cosine moments be nonnegative? Define $\rho(t)$ by the [local phase evolution](../../explainer/index.html#emergence/426). Then
+$$
+\begin{aligned}
+ &\sum_{ij}|\rho_{ij}|^2\cos(2k a_{ij})\\
+ &=\operatorname{Re}\operatorname{Tr}[\rho(2ks)\rho]\ge0 .
+\end{aligned}
+$$
+[Hermiticity](../../explainer/index.html#proof/ClockNetwork.ExchangeLimit.overlap) gives the identity. The two positive matrices have [nonnegative trace overlap](../../explainer/index.html#proof/ClockNetwork.ExchangeLimit.moments) even when they do not commute. This is the quantum input to the circle argument.
+
+For any integer $m\ge1$ with $P\le mD$, the [finite hypotheses](../../explainer/index.html#proof/ClockNetwork.ExchangeLimit.admissible) now hold. One can use $m=\lceil P/D\rceil$. Even the number of populated basis labels always [suffices](../../explainer/index.html#proof/ClockNetwork.ExchangeLimit.count), by Cauchy–Schwarz and $P\le1$. This count can include multiple labels at the same energy.
+
+**Files** [ClockExchangeLimitMoments.lean](ClockExchangeLimitMoments.lean) · [ClockExchangeLimitCoincidence.lean](ClockExchangeLimitCoincidence.lean) · [ClockExchangeLimitDimension.lean](ClockExchangeLimitDimension.lean)
+
+## 522. A universal limit for guessing the sign with two preparations
+
+Use the [purity and population test](../../explainer/index.html#emergence/521) to choose $m$. For any delay the [contrast](../../explainer/index.html#proof/ClockNetwork.ExchangeLimit.finite) and resulting optimal guarantee obey
+$$
+\begin{aligned}
+ C&\le P\,c_m,\\
+ c_m&=\frac{\cot(\pi/(2m))}{m},\\
+ \frac{1+C}{2}&<\frac12+\frac P\pi\\
+ &\le\frac12+\frac1\pi .
+\end{aligned}
+$$
+The last number is approximately **81.831%**. Every finite source stays strictly below it. The [strict step](../../explainer/index.html#proof/ClockNetwork.ExchangeLimit.universal) uses the finite circle correction. A pure source on just two populated labels has $m=2$ and at most 75% success. A diagonal state has $m=1$ and at most chance.
+
+### Which guarantee is limited?
+
+Even for a [finite lottery](../../explainer/index.html#proof/ClockNetwork.ExchangeLimit.lottery) over unrestricted binary effects, delays and offsets independent of the hidden sign and phases, there is a **single** choice of the shared phases where mean success over the signs is at most $(1+P c_m)/2$. At least one sign obeys that same bound. Stationarity supplies the [matching reader for a specified contrast](../../explainer/index.html#emergence/429). The upper bound works for any input state.
+
+The uncertainty matters. [Hiding just one starting time](../../explainer/index.html#emergence/431) permits commensurate systems to retain more information. Also, these percentages are for a compulsory binary answer. A reader allowed [to stay silent](../../explainer/index.html#emergence/439) faces a different optimization.
+
+**Files** [ClockExchangeLimitBound.lean](ClockExchangeLimitBound.lean) · [ClockExchangeLimitLottery.lean](ClockExchangeLimitLottery.lean)
+
+## 523. Attaining the bound means the calibrated clock has orthogonal ticks
+
+Keep $P\le mD$ and a specified delay $s$. Compare the shared-phase experiment to a **calibrated** family of single-input states
+$$
+ \rho_j=\rho(2js),\qquad 0\le j<m.
+$$
+The factor two comes from the difference between the two candidate delays. A sharp equivalence now connects the tasks.
+
+- The [contrast reaches](../../explainer/index.html#proof/ClockNetwork.ExchangeLimit.ideal) $P c_m$ **if and only if** the supports of these $m$ states are mutually orthogonal, meaning $\rho_i\rho_j=0$ for distinct indices.
+- [Equivalently](../../explainer/index.html#proof/ClockNetwork.ExchangeLimit.return_iff), all three conditions hold. The ratio $P/D$ equals $m$ exactly. The state returns at $2ms$. No off-diagonal coherence has $(F_i-F_j)s$ a multiple of $\pi$.
+
+### Why both directions work
+
+At equality the phase distribution has the zero mass and spacing from [the circle test](../../explainer/index.html#emergence/519). Thus [every intermediate overlap](../../explainer/index.html#proof/ClockNetwork.ExchangeLimit.chord) with the initial state vanishes. A [zero trace overlap](../../explainer/index.html#proof/ClockNetwork.ExchangeLimit.orthogonal) of positive matrices forces a zero product. Translating both states by the same time preserves this zero, giving orthogonality between **every** pair of ticks.
+
+Conversely, orthogonal ticks make all the required moments vanish. They can take the place of the regular polygon in the proof of the reverse inequality. The return at $2ms$ then [follows entry by entry](../../explainer/index.html#proof/ClockNetwork.ExchangeLimit.periodic). It was never assumed. In particular, a noninteger $P/D$ rules out equality with the rounded-up bound.
+
+These ticks are readings separated by a controlled local phase rotation. A calibrated observer can know where the first one lies. The two-input observer faces the extra uncertainty of a common phase convention. Perfect separation in the calibrated problem is compatible with a strict limit on success in the other.
+
+**Files** [ClockExchangeLimitReturn.lean](ClockExchangeLimitReturn.lean) · [ClockExchangeLimitOrthogonal.lean](ClockExchangeLimitOrthogonal.lean) · [ClockExchangeLimitTicks.lean](ClockExchangeLimitTicks.lean)
