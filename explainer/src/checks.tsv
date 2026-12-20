@@ -105,3 +105,4 @@ time	check_clock_choi	3,4,12,13,14	Compare successful ranks and try 768 perturba
 time	check_clock_single	3,4,12,13,14	Test 1,376 single-operator choices against the full input effect and phase averages.
 time	check_clock_onset	3,4,12,13,14	Reconstruct a stationary hidden bit from earlier readings and test a rare-event qubit.
 time	check_clock_past	3,4,12,13,14	Test two ordered time groups and an earlier binary event against 36 full target matrices.
+time	check_clock_phase_code	3,4,12,13,14	Certify two 746-label schedules attaining 90% and 99.9999% of the target probability ceiling.

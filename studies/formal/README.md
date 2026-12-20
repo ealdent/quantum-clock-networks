@@ -104,6 +104,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | Is the successful phase cloner unique? | [Central shifts](ClockCloningCenterShift.lean), [successful map](ClockCloningUnique.lean), [Kraus count](ClockCloningParity.lean), [coherence tests](check_clock_choi.py) |
 | Can a finite clock show a sharp onset? | [Earlier grid](ClockOnsetSchedule.lean), [conserved detector](ClockOnsetWitness.lean), [stationary bit](ClockOnsetClock.lean), [limits](ClockOnsetLimits.lean), [selection](ClockOnsetRare.lean), [examples](check_clock_onset.py) |
 | Can an earlier event carry a fixed share of a later contrast? | [Earlier criterion](ClockOnsetRemote.lean), [calibration](ClockOnsetNoise.lean), [hidden bit](ClockOnsetTwins.lean), [matrix test](check_clock_past.py) |
+| How likely can one time be? | [Integer code](ClockPhaseCodeMatch.lean), [ordered rules](ClockPhaseCodeHeavy.lean), [sharp supremum](ClockPhaseCodeSupremum.lean), [hidden bit](ClockPhaseCodeBit.lean), [entropy](ClockPhaseCodeShannon.lean), [two certificates](check_clock_phase_code.py) |
 | How much success does a single operator lose? | [Sharp bound](ClockCloningSingleResult.lean), [six levels](ClockCloningSingleSix.lean), [coherent combinations](check_clock_single.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.

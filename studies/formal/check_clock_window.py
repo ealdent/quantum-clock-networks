@@ -103,7 +103,7 @@ def phases(freq, step, count):
 
 
 
-def sampled(freq, step, count, indices):
+def sampled(freq, step, count, indices, *, both=False):
     """Bound phase errors on the sparse upper grid by binary powering.
 
     The initial multiplier error is at most 8/S. A rounded complex
@@ -113,6 +113,7 @@ def sampled(freq, step, count, indices):
     induction. Only powers strictly below count are evaluated.
     """
     assert type(step) is Fraction and 0 < step <= 2 and 4*(10*count)**2 < S
+    assert all(type(n) is int and 0 <= n < count for n in indices)
 
     def multiply(left, right):
         r, i = left
@@ -126,13 +127,13 @@ def sampled(freq, step, count, indices):
     columns = []
     for n in indices:
         if n == 0:
-            columns.append([S]*len(freq))
+            columns.append([S]*len(freq) + ([0]*len(freq) if both else []))
             continue
         parts = [z for k,z in enumerate(powers) if (n >> k) & 1]
         z = parts[0]
         for factor in parts[1:]:
             z = multiply(z, factor)
-        columns.append(z[0])
+        columns.append(np.concatenate(z) if both else z[0])
     return np.array(columns, dtype=object).T.copy()
 
 

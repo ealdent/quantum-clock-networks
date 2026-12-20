@@ -1453,3 +1453,26 @@ time	ClockOnsetContrast	3,4,12,13,14	Can a difference of earlier probabilities r
 time	ClockOnsetDecision	3,4,12,13,14	What binary decision retains the contrast?	Reverse the answer in the first group and ignore the target.
 time	ClockOnsetAccept	3,4,12,13,14	Is this a genuine event on the outcomes?	It is an explicit subset of the joint time and record labels.
 time	ClockOnsetTwins	3,4,12,13,14	How large is the earlier hidden-bit contrast?	The first group alone has an exact 1/745 difference in its lit probability.
+time	ClockPhaseCodeSupremum	3,4,12,13,14	How much probability can a final reading carry?	The least upper bound stays 1/28 with any earlier cutoff and at most 746 labels.
+time	ClockPhaseCodeBit	3,4,12,13,14	What does that mean for the hidden bit?	The target-versus-earlier decoder can approach 15/28 success with blind marginals.
+time	ClockPhaseCodeBuckets	3,4,12,13,14	Can terms with equal physical frequency be combined?	One set of grouped coefficients evaluates both lists whenever ties persist.
+time	ClockPhaseCodeTies	3,4,12,13,14	What prevents destructive cancellation after grouping?	Evaluation on the surrogate list has modulus one.
+time	ClockPhaseCodeAlign	3,4,12,13,14	Can actual times approach the surrogate phases?	The finite averaging argument works on arbitrary translates of one sufficiently long interval.
+time	ClockPhaseCodeColour	3,4,12,13,14	Which integer assignments work?	The consecutive integers from −11 to 16 preserve all six traces.
+time	ClockPhaseCodeMatch	3,4,12,13,14	Does the assignment respect every physical integer relation?	Yes, by the arithmetic classification of the six families.
+time	ClockPhaseCodeFourier	3,4,12,13,14	What happens on the ideal rows?	Every nontrivial difference is a nonzero residue, so a geometric sum cancels it.
+time	ClockPhaseCodeVisits	3,4,12,13,14	Can the visits be placed in order?	The zero row is fixed and the 27 other rows occupy disjoint earlier windows.
+time	ClockPhaseCodeDefect	3,4,12,13,14	How large can a leftover gap sum be?	At most 56 times the phase tolerance on a single energy.
+time	ClockPhaseCodeEnvelope	3,4,12,13,14	Why is there room to correct the error?	Every fixed p below 1/28 admits strictly positive slack.
+time	ClockPhaseCodeRemainder	3,4,12,13,14	What corrects the residual moments?	A positive reweighting of an earlier exact orthogonality rule.
+time	ClockPhaseCodeResidual	3,4,12,13,14	How many auxiliary labels are needed?	Compression of the normalized residual keeps at most 745.
+time	ClockPhaseCodePatch	3,4,12,13,14	Can residual times collide with the chosen times?	All residual times lie before all 28 protected ones.
+time	ClockPhaseCodeCombine	3,4,12,13,14	Does the repaired list give a complete measurement?	Verify every signed gap exactly after combining the two lists.
+time	ClockPhaseCodeHeavy	3,4,12,13,14	How much probability can 28 labels carry?	Their combined mass approaches one using at most 773 labels in total.
+time	ClockPhaseCodeOne	3,4,12,13,14	What if we only protect the target?	At most 746 distinct labels keep the target probability exactly.
+time	ClockPhaseCodeEntropy	3,4,12,13,14	How much uncertainty must the time label have?	At least log 28 nats, with equality requiring exactly 28 labels.
+time	ClockPhaseCodeEntropyBound	3,4,12,13,14	Can many small probabilities force a permanent entropy penalty?	Bound their contribution by a tangent at positive mass.
+time	ClockPhaseCodeShannon	3,4,12,13,14	What is the infimum before a specified cutoff with one designated last reading?	It is log 28 nats, even with no more than 773 labels.
+time	ClockPhaseCodeSystem	3,4,12,13,14	What real system ensures cancellation at the earlier times?	Use the constant, cosine and sine rows with a real target mass.
+time	ClockPhaseCodeCertified	3,4,12,13,14	How does the real solution give an ordered clock rule?	Conjugate every phase and add the point mass at zero.
+time	ClockPhaseCodeContraction	3,4,12,13,14	When does an approximate inverse prove strictly positive exact weights?	A norm defect and an entrywise residual bound suffice.

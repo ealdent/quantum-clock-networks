@@ -59,7 +59,9 @@
     [300, "Middle shifts"], [301, "Interference"], [302, "Unique cloner"], [303, "Single operator"], [304, "Coherent penalty"],
     [305, "Event timing"], [306, "Earlier interval"], [307, "One grid"], [308, "Complete schedule"], [309, "Earlier evidence"],
     [310, "Sharp limits"], [311, "Conditioning"], [312, "Rare events"], [313, "Reconstruction"],
-    [314, "Earlier records"], [315, "Kernel"], [316, "Last label"], [317, "Binary event"], [318, "Earlier bit"]
+    [314, "Earlier records"], [315, "Kernel"], [316, "Last label"], [317, "Binary event"], [318, "Earlier bit"],
+    [319, "Label ceiling"], [320, "Repeated phases"], [321, "Integer code"], [322, "Exact correction"],
+    [323, "Label counts"], [324, "Label entropy"], [325, "Two schedules"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

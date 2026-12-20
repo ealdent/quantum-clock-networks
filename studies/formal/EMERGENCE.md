@@ -7760,3 +7760,143 @@ Since their overall lamp probabilities agree, their earlier lit probabilities mu
 **Matrix check.** Restrict to the occupied five-energy block. Select 21 earlier and 21 middle times, and one target. Solve the ten complex moment equations and normalization independently in each earlier group. Check all 86 effects for positivity, completeness and energy conservation on the 25-dimensional product. With the cutoff at $-1{,}000$, use targets $0,3,123$ and $9{,}123$. The 36 tests of the [two-group calculation](../../explainer/index.html#emergence/317) compare the entire induced matrix to $(744I+M_t)/1490$, where $M_t$ is the target effect. The smaller hidden-bit schedule doubles the first group and the target and drops the middle group. This numerical illustration uses only the occupied block. The existence proofs cover the full marker.
 
 **Files** [ClockOnsetTwins.lean](ClockOnsetTwins.lean) · [check_clock_past.py](check_clock_past.py)
+
+## 319. How much probability can one time have?
+
+A complete phase rule on the 28-level marker has [at most $1/28$ probability at any one time](../../explainer/index.html#emergence/243). This follows because the positive measurement element at the label has one nonzero eigenvalue, $28p$, and must be bounded by the identity. Now fix a target time $t$ and an arbitrary cutoff $z\le t$. Require **all** other labels to lie strictly below $z$. Even then the bound is [sharp as a supremum](../../explainer/index.html#proof/ClockNetwork.PhaseCode.sharp_cutoff).
+
+| Requirement | Result for the actual 28 energies |
+| --- | --- |
+| Probability $p$ at the final reading | Every $0<p<1/28$ works, with at most 746 distinct labels |
+| Probability $p$ at each of 28 chosen readings in the construction | At most 773 labels, total additional mass $1-28p$ |
+| Shannon entropy of the time label | Infimum $\log_2 28$, about 4.807 bits |
+| Exactly $1/28$ on one label | Attainment remains open here |
+
+These statements assume a nonzero coupling. The 28 readings in the second row are *constructed* times. Only the final one is fixed in advance. The proofs do not bound how far apart the other labels must be. The [shortest-span question](../../explainer/index.html#emergence/248) optimizes a different quantity.
+
+The [stationary hidden bit](../../explainer/index.html#proof/ClockNetwork.PhaseCode.bit) gives this probability an operational meaning. Set the final reading to zero. The simple rule “read the lamp at zero, reverse it elsewhere” succeeds with probability $1/2+p$ on a fair bit. Its supremum is therefore $15/28$ or about $53.57\%$. The earlier lit event alone has probability difference $p$. This improves the ordered guarantee in [section 318](../../explainer/index.html#emergence/318). A decoder that treats different earlier labels differently is outside this bound.
+
+**Files** [ClockPhaseCodeSupremum.lean](ClockPhaseCodeSupremum.lean) · [ClockPhaseCodeBit.lean](ClockPhaseCodeBit.lean)
+
+## 320. Approximating a spectrum that has repeated frequencies
+
+The 28 physical energies obey exact integer relations. Assigning them arbitrary phases would generally fail. We use the following version of simultaneous approximation. For finite real lists $\omega,\nu$ of equal length assume that for every integer list $(n_j)$
+$$
+ \sum_j n_j\omega_j=0
+ \quad\Longrightarrow\quad
+ \sum_j n_j\nu_j=0.
+$$
+For any $s$ and $\varepsilon>0$, [some finite length](../../explainer/index.html#proof/ClockNetwork.PhaseCode.approach) suffices in every translated interval to find a single $u$ with
+$$
+ |e^{i\omega_j u}-e^{i\nu_j s}|<\varepsilon
+ \quad\text{for all }j.
+$$
+
+**Why repeated frequencies are safe.** Raise the product of phase midpoints in the [finite density proof](../../explainer/index.html#emergence/259) to a high even power. In its expansion, group all terms with the same physical frequency. A tie between two integer combinations of $\omega$ is [also a tie](../../explainer/index.html#proof/ClockNetwork.PhaseCode.collisions) for $\nu$. Thus the *same grouped coefficients* evaluate both polynomials, with different frequency arguments.
+
+At the desired phases the surrogate polynomial has modulus one. By the triangle inequality [at least one grouped coefficient](../../explainer/index.html#proof/ClockNetwork.PhaseCode.substantial) has magnitude at least the reciprocal of the original number of terms. That number grows polynomially with the power. If even one physical phase missed by a fixed tolerance, the product would instead become exponentially small. Apply the finite coefficient-extraction rule to the distinct physical frequencies to rule out such a miss everywhere on a long enough interval. This is a proof of a case of classical Kronecker approximation with integer relations.
+
+**Files** [ClockPhaseCodeBuckets.lean](ClockPhaseCodeBuckets.lean) · [ClockPhaseCodeTies.lean](ClockPhaseCodeTies.lean) · [ClockPhaseCodeAlign.lean](ClockPhaseCodeAlign.lean)
+
+## 321. An integer code for the 28 clock energies
+
+For each level in increasing energy order, assign an integer $c_i$. The five ordinary levels keep the integers $0,1,2,3,4$. Use the following table for the other 23 levels. The indices start at zero.
+
+| Level indices | Integers assigned in order | Sum |
+| --- | --- | --- |
+| 6, 15, 22 | −11, 5, 14 | 8 |
+| 1, 17, 23 | −10, 6, 12 | 8 |
+| 2, 8, 13, 18, 24 | −6, −5, −2, 9, 16 | 12 |
+| 3, 9, 14, 19, 25 | −4, −3, −1, 8, 13 | 13 |
+| 4, 10, 20, 26 | −8, −7, 11, 15 | 11 |
+| 5, 11, 27 | −9, 7, 10 | 8 |
+
+These sums match the exact traces of the six algebraic families. The [arithmetic result](../../explainer/index.html#emergence/209) says that the traces and ordinary integers generate every integer relation. This [verifies compatibility](../../explainer/index.html#proof/ClockNetwork.PhaseCode.match_levels), which persists when the physical energies are multiplied by a nonzero coupling $a$.
+
+The integers run from $-11$ through $16$ without repetition. They therefore use every residue modulo 28 once. The target phases at $s_k=2\pi k/28$ form the rows of a Fourier matrix with reordered columns. For $i\ne j$ a [geometric sum](../../explainer/index.html#proof/ClockNetwork.PhaseCode.fourier) gives
+$$
+ \sum_{k=0}^{27}e^{i(c_i-c_j)s_k}=0.
+$$
+The integers are a mathematical aid. The actual energy levels in the experiment stay fixed.
+
+**Files** [ClockPhaseCodeColour.lean](ClockPhaseCodeColour.lean) · [ClockPhaseCodeMatch.lean](ClockPhaseCodeMatch.lean) · [ClockPhaseCodeFourier.lean](ClockPhaseCodeFourier.lean)
+
+## 322. Making approximate clock visits exact as a measurement
+
+Translate the target to zero. Set $r_0=0$. Put each of the other 27 times in its own interval below the cutoff. By [simultaneous approximation](../../explainer/index.html#emergence/320), we can make the error in every energy phase less than $\varepsilon$. For any nonzero signed physical gap $x$ this leaves the [residual](../../explainer/index.html#proof/ClockNetwork.PhaseCode.error)
+$$
+ \left|\sum_k e^{ixr_k}\right|\le56\varepsilon .
+$$
+There are two phase errors per gap and 28 rows. This is not yet a complete measurement.
+
+Give every selected row probability $p<1/28$. Put the auxiliary orthogonality rule from [section 315](../../explainer/index.html#emergence/315) earlier still. With auxiliary times $s_i$, weights $q_i$ and real kernels $k_{r_j}$, assign it new probabilities
+$$
+ w_i=q_i\left(1-p\sum_{j=0}^{27}k_{r_j}(s_i)\right).
+$$
+The zero frequency contributes 28 to the kernel sum. Every other frequency contributes at most $56\varepsilon$ in absolute value. Choose $\varepsilon$ so small that
+$$
+ p(28+745\cdot56\varepsilon)<1.
+$$
+Then every $w_i$ is **strictly positive**. The kernel identity gives [total mass](../../explainer/index.html#proof/ClockNetwork.PhaseCode.total) $1-28p$ and [exact cancellation](../../explainer/index.html#proof/ClockNetwork.PhaseCode.balance) of the remaining complex moments. The order of the argument matters. Choose the slack, visit the approximate phases, and solve the residual moment equations *before* claiming completeness. The frequency scale and conservation law are exact throughout.
+
+**Files** [ClockPhaseCodeVisits.lean](ClockPhaseCodeVisits.lean) · [ClockPhaseCodeDefect.lean](ClockPhaseCodeDefect.lean) · [ClockPhaseCodeEnvelope.lean](ClockPhaseCodeEnvelope.lean) · [ClockPhaseCodeRemainder.lean](ClockPhaseCodeRemainder.lean)
+
+## 323. How few outcomes can carry almost all the mass?
+
+Normalize the extra weights by $1-28p$, preserve 372 complex moments by convex compression, then restore the scale. At most 745 auxiliary probabilities remain. Their times all precede the 28 selected ones. The resulting [773-label bound](../../explainer/index.html#proof/ClockNetwork.PhaseCode.heavy) is independent of $p$. As $p$ approaches $1/28$, the 28 selected times carry arbitrarily close to all of the probability.
+
+If only the last reading matters, [compress the whole list](../../explainer/index.html#proof/ClockNetwork.PhaseCode.one) with one extra coordinate indicating the target. Now at most 746 labels remain. Distinct time stamps on both lists make the total probability at the target equal to its unique label probability. This keeps $p$ exact.
+
+An exact endpoint would impose a separate condition. Write $v_t$ for the marker vector of phases at $t$, of squared norm 28. Completeness gives
+$$
+ \sum_i q_i|\langle v_t,v_i\rangle|^2=28.
+$$
+A single label with mass $1/28$ would exhaust this sum. **Every other phase vector would have to be exactly orthogonal to it.** The approximation proof does not supply those exact zeros. Nor does it rule them out.
+
+**Files** [ClockPhaseCodeResidual.lean](ClockPhaseCodeResidual.lean) · [ClockPhaseCodePatch.lean](ClockPhaseCodePatch.lean) · [ClockPhaseCodeCombine.lean](ClockPhaseCodeCombine.lean) · [ClockPhaseCodeHeavy.lean](ClockPhaseCodeHeavy.lean) · [ClockPhaseCodeOne.lean](ClockPhaseCodeOne.lean)
+
+## 324. An entropy infimum without a fixed outcome count
+
+Use natural logarithms for the proof. From $q_i\le1/28$ we obtain
+$$
+ H=\sum_i -q_i\log q_i \ge \log 28.
+$$
+[Equality](../../explainer/index.html#proof/ClockNetwork.PhaseCode.equality) would require 28 probabilities all equal to $1/28$. A complete 28-label rule would in turn force equality by the probability cap.
+
+What do the many small correction weights cost? Use a tangent bound at any $y>0$,
+$$
+ -x\log x\le -x\log y+y-x .
+$$
+Apply it at $1/28$ on the selected group and at $y$ on the residual group. Using the total weights $28p$ and $1-28p$ gives the [upper estimate](../../explainer/index.html#proof/ClockNetwork.PhaseCode.overhead)
+$$
+ H\le\log 28+773y-(1-28p)\log y .
+$$
+First take $y$ small. With that $y$ fixed, take $p$ close enough to $1/28$. Thus the [infimum](../../explainer/index.html#proof/ClockNetwork.PhaseCode.shannon) is $\log 28$ nats. Divide by $\log 2$ for bits. This is Shannon entropy of the time label alone, with the time values and measurement design known. It excludes how many digits one needs to specify a long time coordinate, and it says nothing about the physical duration of a test.
+
+**Files** [ClockPhaseCodeEntropy.lean](ClockPhaseCodeEntropy.lean) · [ClockPhaseCodeEntropyBound.lean](ClockPhaseCodeEntropyBound.lean) · [ClockPhaseCodeShannon.lean](ClockPhaseCodeShannon.lean)
+
+## 325. Two schedules with certified positive weights
+
+At unit coupling put the target at zero and every earlier label below $-1{,}000$. Both examples use 745 earlier labels, each specified in millionths of a clock unit.
+
+**Shorter schedule.** The distances range from 1,006.324069 to 6,726.236798 units. The target mass is $9/280$, or 90% of the ceiling.
+
+**Longer schedule.** The distances range from 8,804.975468 to 1,823,113.800240 units. The target mass is $142857/4000000$, or 99.9999% of the ceiling.
+
+These are feasible examples. The large separation in their spans gives no lower bound on the time range needed for a particular mass. Clock labels also need not represent the runtime of an apparatus.
+
+**How to find candidates.** A label at the probability cap would force exact orthogonality. We searched for small local minima of the squared phase overlap $|\sum_j e^{i E_j u}|^2$, jittered nearby times to sample both sides, and used a linear program to propose a positive support. The stored supports are all the verifier needs from that search.
+
+**What is certified.** At the positive distances $r_i$ the unknown weights obey
+$$
+ \begin{aligned}
+ \sum_i w_i&=1-p,\\
+ \sum_i w_i\cos(xr_i)&=-p,\\
+ \sum_i w_i\sin(xr_i)&=0 .
+ \end{aligned}
+$$
+There is one row for normalization and two per gap. Conjugation gives the same constraints at the desired negative times. The [real system](../../explainer/index.html#proof/ClockNetwork.PhaseCode.Certificate.solve) thus [suffices for an exact rule](../../explainer/index.html#proof/ClockNetwork.PhaseCode.Certificate.realization).
+
+The [integer checker](../../explainer/index.html#check/time/check_clock_phase_code) isolates the roots and uses the [binary phase bounds](../../explainer/index.html#emergence/252) for both trigonometric rows. As in the [short-span certificate](../../explainer/index.html#emergence/255), a floating inverse is only a proposal. The computer bounds its defect using exact products of small integer pieces. On both lists, the contraction factor is below $0.1$, the solution error per entry is below $10^{-11}$ and each exact earlier weight exceeds $10^{-8}$. Lean verifies the [implication from the bounds](../../explainer/index.html#proof/ClockNetwork.PhaseCode.Certificate.contraction). The specific integer calculations for these two matrices run in Python. The separate [sharp supremum theorem](../../explainer/index.html#emergence/319) is entirely in Lean.
+
+**Files** [ClockPhaseCodeSystem.lean](ClockPhaseCodeSystem.lean) · [ClockPhaseCodeCertified.lean](ClockPhaseCodeCertified.lean) · [ClockPhaseCodeContraction.lean](ClockPhaseCodeContraction.lean) · [check_clock_phase_code.py](check_clock_phase_code.py)
