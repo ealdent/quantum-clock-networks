@@ -1550,3 +1550,13 @@ time	ClockLampDeficitSpeed	3,4,12,13,14	How much high frequency weight is presen
 time	ClockLampDeficitWindow	3,4,12,13,14	How quickly can the two amplitudes move?	On a scaled interval of radius 0.01 each changes by at most 0.012.
 time	ClockLampDeficitNeighborhood	3,4,12,13,14	Can labels close to zero recover the optimum?	Each label in that whole interval has a penalty above one part in 600.
 time	ClockLampDeficitResult	3,4,12,13,14	What does the penalty imply for actual decoders?	Every reported score bounds the nearby mass. Exact attainment requires every residual to vanish.
+time	ClockLampOrderRevisit	3,4,12,13,14	Can every desired phase row have its own earlier window?	A finite common window length permits any order with any prescribed minimum spacing between ranks.
+time	ClockLampOrderPattern	3,4,12,13,14	Are real clock rules eligible for the construction?	The Fourier equalities give a complete pattern. Multiplication by a time preserves all integer relations.
+time	ClockLampOrderReduce	3,4,12,13,14	Which weights can be compressed safely?	Compress just the corrective part of an exact moment rule while retaining every original time and weight.
+time	ClockLampOrderSchedule	3,4,12,13,14	What does an exact rule cost after reordering?	The retained labels have a common weight factor. All corrections can precede every retained time.
+time	ClockLampOrderReplay	3,4,12,13,14	Does one replacement implement an arbitrary ranking?	All times are distinct. The matched labels obey the prescribed order and separation, with at most 745 extra readings.
+time	ClockLampOrderEffect	3,4,12,13,14	What can a single effect detect between nearby states?	Shifting by half the identity bounds the change of probability by the Euclidean distance between normalized vectors.
+time	ClockLampOrderFlow	3,4,12,13,14	Can a large degeneracy amplify the phase error?	Remove the common phase and sum squared differences using the orthogonal band weights.
+time	ClockLampOrderFraction	3,4,12,13,14	Does the error estimate include corrective trials?	Their entire probability is included even if their outcomes always count against the comparison.
+time	ClockLampOrderUniform	3,4,12,13,14	Can one label assignment work for every test and input?	The same rule controls all label-dependent effects and every event of any reported finite payload measurement.
+time	ClockLampOrderPhysical	3,4,12,13,14	Does this comparison allow energy-conserving readout?	Both enlarged and original event probabilities are realized by conserved joint POVMs on the encoded stationary sectors.

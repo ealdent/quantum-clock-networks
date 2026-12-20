@@ -8266,3 +8266,74 @@ Every individual penalty in the longer schedule is below $10^{-12}$. The large d
 Lean proves the score identity and the analytic existence theorem. Python supplies the interval enclosures for these particular lists. This is a statement about mathematical clock readings with exact weights, without a timing precision or implementation budget.
 
 **Files** [check_clock_deficit.py](check_clock_deficit.py)
+
+## 344. Can the joint statistics fix the order?
+
+A clock with 28 energy levels gives a named outcome, say red, blue or green, along with a result from the system. Can an observer infer the order of those names from a precise estimate of the joint distribution? Leave the calibration of names to numerical readings unspecified.
+
+**Result for this model.** Fix a complete finite time rule with nonzero coupling. For any positive error tolerance, choose any order of its labels, minimum spacing between those labels and latest allowed time. A second complete rule can meet all three requirements. Its joint probabilities on the named outcomes and system can be made uniformly close to the original ones, even allowing arbitrary tests on the system and counting the new outcomes. The replacement can require up to 745 extra readings, all earlier than the retained ones.
+
+For instance one could keep the name red attached to almost the same system state while moving red from first to last. One replacement works for every input. In particular, choosing the order does not require knowing which hidden state was prepared.
+
+**Where the freedom comes from.** Each row specifies a list of phases
+$$
+ z_i(t)=\exp(-\mathrm i a E_i t).
+$$
+For an existing time $t$, the phases respect every integer relation on the frequencies. The [recurrence argument](../../explainer/index.html#emergence/338) gives a finite length such that **every** interval of this length contains a visit within $\varepsilon$ of that row, in each complex coordinate. Take a common length for the finitely many rows. Lay out disjoint intervals in the desired order, leaving the requested gaps, and pick a visit in each.
+
+This [ordered visit theorem](../../explainer/index.html#proof/ClockNetwork.LampOrder.revisit) works for every compatible phase pattern, even an ideal one specified without times. Visits alone give only approximate moment equations. The next step restores all equations exactly.
+
+**Files** [ClockLampOrderRevisit.lean](ClockLampOrderRevisit.lean) · [ClockLampOrderPattern.lean](ClockLampOrderPattern.lean)
+
+## 345. An exact rule with the labels rearranged
+
+Let the old label weights be $q_k$. Keep each name on its new visit and assign it the weight $s q_k$, where
+$$
+ s=\frac{1}{1+1491\varepsilon}.
+$$
+The value $\varepsilon>0$ here measures the maximum phase discrepancy. The [positive correction](../../explainer/index.html#emergence/338) has total probability $1-s$ and can use times earlier than every visit by any requested margin.
+
+**Keep the names.** A reduction of the whole schedule could drop a label that we wish to compare. Instead [reduce just the correction](../../explainer/index.html#proof/ClockNetwork.LampOrder.reduce). Normalize those probabilities, preserve all 372 complex moments by finite convex compression, then restore the mass. This costs at most $2\cdot372+1=745$ distinct extra times. Their presence is visible. They need no counterpart in the original schedule.
+
+The [replay theorem](../../explainer/index.html#proof/ClockNetwork.LampOrder.replay) uses an injective numerical ranking of the names, with larger ranks assigned earlier times. For $m$ original names there are at most $m+745$ distinct readings in the new rule, including one for each name. There is no lower bound on spacings **among** the corrective readings. The theorem puts no upper bound on how far back the clock must reach.
+
+**Files** [ClockLampOrderReduce.lean](ClockLampOrderReduce.lean) · [ClockLampOrderSchedule.lean](ClockLampOrderSchedule.lean) · [ClockLampOrderReplay.lean](ClockLampOrderReplay.lean)
+
+## 346. One error bound for every system test
+
+Pick a normalized input and a retained name. Let $u,v$ be the system states associated with that name under the two rules. Remove the unobservable phase from the common energy offset. The squared norm of their difference is a weighted average of the squared phase changes. The weights are the probabilities of the 28 orthogonal energy bands. Hence
+$$
+ \|u-v\|\le\varepsilon.
+$$
+The bound includes degenerate bands.
+
+For any effect $0\le M\le I$ use $C=M-I/2$. The scalar shift cancels in the difference of probabilities. Since $M^2\le M$, both $Cu$ and $Cv$ have norm at most one half. The triangle and Cauchy inequalities give
+$$
+ |\langle M\rangle_u-\langle M\rangle_v|
+ \le\|u-v\|.
+$$
+This [conditional bound](../../explainer/index.html#proof/ClockNetwork.LampOrder.conditional) allows a different test for every label.
+
+**Keep every trial.** Let $P$ denote the old event probability and $Q$ the new one. The retained contribution is between $s(P-\varepsilon)$ and $s(P+\varepsilon)$. The correction contributes anywhere from zero to $1-s$. Thus
+$$
+ |Q-P|\le s\varepsilon+1-s
+$$
+and the right side is at most $1492\varepsilon$. Setting $\varepsilon=\delta/1493$ makes the error strictly below any specified $\delta>0$. The constants are sufficient bounds.
+
+**Files** [ClockLampOrderEffect.lean](ClockLampOrderEffect.lean) · [ClockLampOrderFlow.lean](ClockLampOrderFlow.lean) · [ClockLampOrderFraction.lean](ClockLampOrderFraction.lean)
+
+## 347. What an observer can and cannot infer
+
+The [physical comparison](../../explainer/index.html#proof/ClockNetwork.LampOrder.physical) uses two actual joint measurements. In both, the effects commute with the joint energy. Both report the same chosen finite system measurement along with the time label. The system may have any finite degeneracies compatible with the 28 bands. The observer may mark any subset of system results at each label and count any subset of the extra outcomes too.
+
+Extend the old distribution by zero on the new names. The bound in the [previous section](../../explainer/index.html#emergence/346) holds for every event, which bounds total variation distance. It holds simultaneously for all normalized inputs in the encoded stationary sectors. The order and the replacement rule are chosen before choosing the input or the system measurement.
+
+**Consequence for relational time.** Without knowing the calibration, arbitrarily precise finite accuracy on these one-reading probabilities need not determine even whether red precedes blue. Calibration or restrictions on the duration of the clock can supply information that this comparison omits.
+
+Three distinctions matter.
+
+- The rules are different measurements. If numerical timestamps are reported, their values can distinguish the schedules directly.
+- The theorem gives any positive tolerance. It does not assert equality at zero tolerance.
+- These are statistics of one reading and its system output. They do not equate experiments that intervene at one event and check a later record.
+
+**Files** [ClockLampOrderUniform.lean](ClockLampOrderUniform.lean) · [ClockLampOrderPhysical.lean](ClockLampOrderPhysical.lean)
