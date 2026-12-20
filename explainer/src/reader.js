@@ -124,7 +124,8 @@
     [546, "Phase variance"], [547, "Quadratic variance"], [548, "Sixteen dates"],
     [549, "Near-perfect dates"], [550, "Dimension loss"], [551, "Square-root reader"], [552, "Lower estimate"], [553, "Quarter law"],
     [554, "Fixed overlap"], [555, "One special level"], [556, "Optimal projector"], [557, "Opposite edges"],
-    [558, "Same pairs"], [559, "Triangle trace"], [560, "Error ratio"]
+    [558, "Same pairs"], [559, "Triangle trace"], [560, "Error ratio"],
+    [561, "Cycle test"], [562, "Bias or order?"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

@@ -12479,3 +12479,67 @@ Indeed, the upper cost is at most $\eta^2$ and the lower cost at least $\eta^2/(
 Even when **all the pair scores agree**, no smaller uniform factor works. Take the two clocks at $x=1$ and $x=-1$. As their common date count grows, the [ratio tends to](../../explainer/index.html#proof/ClockNetwork.DateTriple.ratio_limit) $3+2\sqrt2\approx5.8284$. Since the two ranks and date counts agree, this is also the ratio of their uniform-prior error probabilities. Each such probability goes to zero.
 
 **Files** [ClockDateTripleContrast.lean](ClockDateTripleContrast.lean) · [ClockDateTripleTest.lean](ClockDateTripleTest.lean) · [ClockDateTripleBinary.lean](ClockDateTripleBinary.lean) · [ClockDateTripleRatio.lean](ClockDateTripleRatio.lean)
+
+## 561. A conserving test for the third date
+
+Take three independently prepared samples labelled by port. Let their density matrices be $A,B,C$. Write $\tau=\mathrm{Tr}(ABC)$, a third-order Bargmann invariant. The phase of this number can matter even when all pairwise overlaps are known. How can an observer read it without adding a phase reference?
+
+### Cycle the systems
+
+Let $V$ permute the three identical systems so that
+$$
+ V|x,y,z\rangle=|y,z,x\rangle .
+$$
+For any common spectrum $F$ it [preserves](../../explainer/index.html#proof/ClockNetwork.CycleProbe.conserved) the sum of the three energies. Independent inputs give a [normalized product](../../explainer/index.html#proof/ClockNetwork.CycleProbe.state) and the product is [stationary](../../explainer/index.html#proof/ClockNetwork.CycleProbe.steady) if all three factors are stationary. Direct contraction gives
+$$
+ \langle V\rangle=\tau,\qquad
+ \langle V^2\rangle=\bar\tau.
+$$
+Here the expectation uses the product state. See the [forward](../../explainer/index.html#proof/ClockNetwork.CycleProbe.forward) and [inverse](../../explainer/index.html#proof/ClockNetwork.CycleProbe.backward) contractions. A [shared change of basis](../../explainer/index.html#proof/ClockNetwork.CycleProbe.invariant) leaves $\tau$ invariant. Reversing the order of the ports [conjugates](../../explainer/index.html#proof/ClockNetwork.CycleProbe.reverse) it.
+
+### Measure one sector
+
+For each cube root of unity $a$ take the projector
+$$
+ Q_a=\tfrac13(I+aV+\bar a V^2).
+$$
+Since $V^3=I$ and $V^\dagger=V^2$, this is a [sharp](../../explainer/index.html#proof/ClockNetwork.CycleProbe.sharp), [conserving](../../explainer/index.html#proof/ClockNetwork.CycleProbe.legal) yes or no test. Its [yes probability](../../explainer/index.html#proof/ClockNetwork.CycleProbe.chance) is
+$$
+ p_a=\tfrac13(1+2\Re(a\tau)).
+$$
+With $\omega=(-1+i\sqrt3)/2$ the real and imaginary parts follow from separate runs,
+$$
+ \Re\tau=(3p_1-1)/2,
+$$
+$$
+ \Im\tau=\sqrt3(p_{\bar\omega}-p_\omega)/2.
+$$
+The [second identity](../../explainer/index.html#proof/ClockNetwork.CycleProbe.imaginary) fixes the sign convention. Only one test is needed to decide a known binary alternative. Estimating both components to high precision would require statistics over many triples.
+
+**Files** [ClockCycleProbeAction.lean](ClockCycleProbeAction.lean) · [ClockCycleProbeTrace.lean](ClockCycleProbeTrace.lean) · [ClockCycleProbeSector.lean](ClockCycleProbeSector.lean) · [ClockCycleProbeChance.lean](ClockCycleProbeChance.lean) · [ClockCycleProbeRoot.lean](ClockCycleProbeRoot.lean)
+
+## 562. A sign of the calendar or a sign of order?
+
+Two decisions use different components of the same trace.
+
+### Which population bias?
+
+Use any three distinct date labels from the [matched pair of calendars](../../explainer/index.html#emergence/558). Either all three belong to the clock with bias $+x$ or all three to the clock with bias $-x$. The alternatives have equal priors. Both use the same unknown choice of basis within each triple. The [real cyclic traces](../../explainer/index.html#emergence/559) are $+g^3$ and $-g^3$, where
+$$
+ g=\frac{x}{\sqrt{n(n+1)}}.
+$$
+Say positive bias on a yes to $Q_1$. The two yes frequencies are $(1\pm2g^3)/3$. The [probability of a correct answer](../../explainer/index.html#proof/ClockNetwork.CycleProbe.sign_score) is
+$$
+ \tfrac12+\tfrac23g^3.
+$$
+This beats guessing for every $0<x\le1$ and $n\ge2$, although the advantage shrinks as the calendar grows. It is an achievable score. Each of these two traces is real. All three cycle tests give [exactly the same statistics](../../explainer/index.html#proof/ClockNetwork.CycleProbe.calendar) if the three dates are read in reverse.
+
+### Which order?
+
+Now the equally likely alternatives are $A,B,C$ and $C,B,A$, with the matrices known up to a common unitary. When $\Im\tau\ge0$, say forward on a yes to $Q_{\bar\omega}$. When $\Im\tau<0$ use $Q_\omega$. Reversal [exchanges the two probabilities](../../explainer/index.html#proof/ClockNetwork.CycleProbe.opposite), so the [average success](../../explainer/index.html#proof/ClockNetwork.CycleProbe.oriented) is
+$$
+ \tfrac12+|\Im\tau|/\sqrt3 .
+$$
+It holds for [every common basis](../../explainer/index.html#proof/ClockNetwork.CycleProbe.same). This score averages the two orders with equal priors. It can differ from the success conditioned on one order alone. The observer is supplied three labelled ports and a model for how to interpret a sign. A statistical distinction between port assignments does not select a fundamental direction of time.
+
+**Files** [ClockCycleProbeScore.lean](ClockCycleProbeScore.lean) · [ClockCycleProbeDates.lean](ClockCycleProbeDates.lean)

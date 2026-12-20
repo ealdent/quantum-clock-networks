@@ -2225,3 +2225,10 @@ time	ClockDateTripleContrast	3,4,12,13,14	What spectrum can the signed differenc
 time	ClockDateTripleTest	3,4,12,13,14	Can the binary decision be made sharply while conserving energy?	A polynomial of the difference gives the positive spectral projector and an upper certificate for every effect.
 time	ClockDateTripleBinary	3,4,12,13,14	What binary success is attained for a pair of dates?	The equal-prior Helstrom probability is evaluated in terms of the squared transition amplitude.
 time	ClockDateTripleRatio	3,4,12,13,14	How far apart can the optimal full errors be?	The ratio has a sharp uniform bound of three plus twice the square root of two at common positive projector overlap through one.
+time	ClockCycleProbeAction	3,4,12,13,14	Can the observer cycle the samples without changing the energy?	Permutation matrix, conserved total, normalized product and stationarity.
+time	ClockCycleProbeTrace	3,4,12,13,14	What joint quantity does the cycle probe?	Trace contraction in both directions and invariance under a common unitary.
+time	ClockCycleProbeSector	3,4,12,13,14	Why is this a sharp energy-conserving measurement?	One spectral projector for each cube root of unity.
+time	ClockCycleProbeChance	3,4,12,13,14	What does the binary outcome measure?	Exact Born probability and independence of a common change of basis.
+time	ClockCycleProbeRoot	3,4,12,13,14	Which frequencies recover the imaginary part?	Explicit complex cube roots and both quadratures of the three-state trace.
+time	ClockCycleProbeScore	3,4,12,13,14	How does a three-sample test recognize reversal in an unknown basis?	A sharp binary rule and its equal-prior score for each simultaneous unitary.
+time	ClockCycleProbeDates	3,4,12,13,14	Can a real cyclic trace identify the calendar while missing reversal?	Exact sign score for distinct dates and identical cycle probabilities after reversing the ports.
