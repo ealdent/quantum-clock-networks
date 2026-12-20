@@ -150,7 +150,8 @@
     [619, "Faintest exponent"],
     [620, "Moment ceiling"], [621, "Polygon optimum"],
     [622, "Unique optimal law"],
-    [623, "First difference"], [624, "Unknown source"]
+    [623, "First difference"], [624, "Unknown source"],
+    [625, "Sampling noise"], [626, "Closure test"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

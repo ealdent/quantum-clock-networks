@@ -13959,3 +13959,37 @@ There is [one short step interval for the whole catalogue](../../explainer/index
 Thus reflection is the only exact ambiguity in a finite catalogue at a sufficiently short common step. Include comparisons of a candidate with itself, since an individually symmetric source also blocks the direction. These claims compare probability tables. Estimating them requires repetitions.
 
 **Files** [ClockOddProbeDetector.lean](ClockOddProbeDetector.lean) · [ClockOddProbeCatalogue.lean](ClockOddProbeCatalogue.lean)
+
+## 625. When does a finite number of trials reveal the sign?
+
+Draw one source from the allowed family and hold it fixed, with the same hidden sign for the entire experiment. Each call uses a fresh, independent triple with that preparation. A setting selects one of the [two detectors](../../explainer/index.html#emergence/624) and one step. A common unknown frame and origin can change between triples because the [conditional rate](../../explainer/index.html#proof/ClockNetwork.OddProbe.rates) is independent of those choices.
+
+For a **finite catalogue** there is a sharp [criterion](../../explainer/index.html#proof/ClockNetwork.OddTrial.trial). At any sufficiently short positive step we can infer the sign with arbitrarily high confidence, uniformly over sources and both signs, exactly when **no two centered laws are reflections**, including a law paired with itself. A [mirror pair](../../explainer/index.html#proof/ClockNetwork.OddTrial.mirror) gives the same response at every setting for two opposite answers. Even an [adaptive rule](../../explainer/index.html#proof/ClockNetwork.OddTrial.necessary) with private coins and unbounded stopping time cannot have strict majority success on both. That last statement concerns this pair of detectors. The [frame alignment](../../explainer/index.html#emergence/616) also applies to more general measurements.
+
+### How many copies?
+
+Choose a tolerance $\delta>0$ such that for each forward and reverse candidate some rate differs by more than $2\delta$. Declare forward if all the measured frequencies are within $\delta$ of a single forward prediction. The [separation](../../explainer/index.html#proof/ClockNetwork.OddTrial.stable) ensures correctness if all the frequencies are within tolerance of their true rates. With $n$ independent calls at each of $m$ settings, the [finite-sample bound](../../explainer/index.html#proof/ClockNetwork.ClockTrials.guarantee) is
+$$
+ \Pr(\mathrm{wrong})\le 2m e^{-2n\delta^2}.
+$$
+Here $m=2$, so there are $2n$ fresh triples, or $6n$ clock pairs. This is a sufficient budget. The tolerance can shrink rapidly as the step tends to zero. The [first differing moment](../../explainer/index.html#emergence/623) explains why a shorter observation window can be expensive.
+
+**Files** [ClockOddTrialSource.lean](ClockOddTrialSource.lean) · [ClockOddTrialMargin.lean](ClockOddTrialMargin.lean) · [ClockOddTrialFinite.lean](ClockOddTrialFinite.lean)
+
+## 626. The closure test for a whole family of possible clocks
+
+Suppose the preparation can vary continuously or take values from an incomplete list. Fix a finite-dimensional clock and let $K$ be the closure of the allowed unit vectors. [Lean proves](../../explainer/index.html#proof/ClockNetwork.OddTrial.classification) an equivalence.
+
+1. Some finite adaptive budget for the two probes has one common success bound strictly above half, for every allowed source and sign.
+2. No two members of $K$ have reflected centered laws.
+3. For **any** prescribed set of positive steps accumulating at zero, there is a finite [menu](../../explainer/index.html#proof/ClockNetwork.OddTrial.schedule_iff) drawn from that set that achieves arbitrary confidence by increasing the number of repetitions alone.
+
+### Why test preparations that might never occur?
+
+Every fixed finite tree has continuous outcome probabilities. A common lower bound [passes to limits](../../explainer/index.html#proof/ClockNetwork.OddTrial.extends_bound), so a mirror pair of limiting states rules out a uniform margin. This argument leaves room for strict advantage that varies from state to state and becomes arbitrarily small.
+
+In the other direction, $K$ is [compact](../../explainer/index.html#proof/ClockNetwork.OddTrial.bounded). Each pair of opposite answers can be separated at some admissible step by the [first difference](../../explainer/index.html#emergence/623). Each separation persists on a neighborhood by [continuity](../../explainer/index.html#proof/ClockNetwork.OddTrial.meter). Finitely many of these neighborhoods [cover](../../explainer/index.html#proof/ClockNetwork.OddTrial.cover) all pairs in $K\times K$. The finite menu has a common positive [margin](../../explainer/index.html#proof/ClockNetwork.OddTrial.margin), to which the [sampling bound](../../explainer/index.html#emergence/625) applies.
+
+This existence proof allows sparse prescribed steps, including a sequence converging to zero. It assumes control over those relative steps and the labels on the three ports. It does not assume an external origin or calibrated basis.
+
+**Files** [ClockOddTrialContinuity.lean](ClockOddTrialContinuity.lean) · [ClockOddTrialCover.lean](ClockOddTrialCover.lean) · [ClockOddTrialLimits.lean](ClockOddTrialLimits.lean) · [ClockOddTrialUniform.lean](ClockOddTrialUniform.lean)
