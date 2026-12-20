@@ -207,6 +207,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | How can the origins be centered inside a lower bound? | [Invariant contrast](ClockBlindFrameCenter.lean), [phase balance](ClockBlindFrameBalance.lean), [physical reduction](ClockBlindFrameSigned.lean) |
 | What is the exact cost of hiding the clock spacing? | [Full matrix reduction](ClockBlindCostPhysical.lean), [spacing exam](ClockBlindCostFinite.lean), [exact minimum](ClockBlindCostExact.lean), [finite witness](ClockBlindCostWorst.lean) |
 | Can a short explicit list force the full fifteen ports? | [Weights](ClockSevenStepsWeights.lean), [exact cancellation](ClockSevenStepsAverage.lean), [seven-step example](ClockSevenStepsExam.lean) |
+| Can a lottery over sampling layouts evade the lower bound? | [Common average](ClockLotFrameFixed.lean), [full reduction](ClockLotFrameForm.lean), [finite exam](ClockLotFrameLower.lean), [interval](ClockLotFrameInterval.lean) |
 | How much success does a single operator lose? | [Sharp bound](ClockCloningSingleResult.lean), [six levels](ClockCloningSingleSix.lean), [coherent combinations](check_clock_single.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.

@@ -39,18 +39,14 @@ theorem range (u : δ ∈ Set.Ioc (0:ℝ) (1/64)) (j : Fin 7) :
 theorem listed (i : Fin 4) : population i ∈ family ∧ population i ∈ Set.Icc (0:ℝ) 1 := by
   fin_cases i <;> norm_num [population,family,PortCut.candidates]
 
-theorem lower (g : Reads family (steps δ) n) (u : δ ∈ Set.Ioc (0:ℝ) (1/64)) : 15 ≤ n := by
-  by_contra! h
-  obtain ⟨l,k,M,_,a⟩ := g
-  obtain ⟨f,w,m⟩ := BlindCost.physical M l.label
+theorem excluded (w : Terms n f) (k : n ≤ 11) (u : δ ∈ Set.Ioc (0:ℝ) (1/64))
+    (m : ∀ p ∈ family, ∀ t ∈ steps δ, 0 < skew p * f p (PortRead.gain t)) : False := by
   have q (i : Fin 4) : 0 < skew (population i) * row δ f i := by
     apply preserve
     intro j
-    obtain ⟨e,b⟩ := range u j
-    rw [← b]
-    exact m _ (listed i).2 _ e (a _ (listed i).1 _ ⟨j,rfl⟩)
-  unfold BlindStep.width at k
-  have r := balance δ w (by omega)
+    rw [← (range u j).2]
+    exact m _ (listed i).1 _ ⟨j,rfl⟩
+  have r := balance δ w k
   have o := q 0
   have b := q 1
   have c := q 2
@@ -59,6 +55,23 @@ theorem lower (g : Reads family (steps δ) n) (u : δ ∈ Set.Ioc (0:ℝ) (1/64)
   rw [show population 3 = 3/5 from rfl] at d
   norm_num [population,PortPoly.skew,PortPoly.overlap] at o b c d
   linarith
+
+theorem valid : family ⊆ Set.Icc (0:ℝ) 1 := by
+  intro p h
+  simp only [family,PortCut.candidates,Set.mem_setOf_eq,List.mem_cons,List.not_mem_nil,
+    or_false] at h
+  rcases h with rfl|rfl|rfl|rfl <;> norm_num
+
+theorem short (u : δ ∈ Set.Ioc (0:ℝ) (1/64)) : steps δ ⊆ Set.Ioo (0:ℝ) π := by
+  rintro _ ⟨j,rfl⟩
+  exact (range u j).1
+
+theorem lower (g : Reads family (steps δ) n) (u : δ ∈ Set.Ioc (0:ℝ) (1/64)) : 15 ≤ n := by
+  by_contra! h
+  obtain ⟨l,k,M,_,a⟩ := g
+  obtain ⟨f,w,m⟩ := BlindCost.physical M l.label
+  unfold BlindStep.width at k
+  exact excluded w (by omega) u (fun p y t r => m p (valid y) t (short u r) (a p y t r))
 
 theorem exact_cost (u : δ ∈ Set.Ioc (0:ℝ) (1/64)) (n : ℕ) :
     (Reads family (steps δ) n ↔ 15 ≤ n) ∧ (Physical family (steps δ) n ↔ 15 ≤ n) := by

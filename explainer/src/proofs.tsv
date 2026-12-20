@@ -2538,3 +2538,12 @@ time	ClockBlindCostWorst	3,4,12,13,14	Does a finite set of possible spacings for
 time	ClockSevenStepsWeights	3,4,12,13,14	Can the unknown-spacing bound be certified with integers?	Twenty-eight positive weights annihilate all twenty-one monomials with alternating signs.
 time	ClockSevenStepsAverage	3,4,12,13,14	Why is the certificate valid for arbitrary small steps?	The common scale factors out separately in each exact identity.
 time	ClockSevenStepsExam	3,4,12,13,14	Which finite list gives the fifteen-port minimum?	The seven cosine deficits from one to sixty-four times a fixed positive scale.
+time	ClockLotFrameGame	3,4,12,13,14	What can a lottery randomize?	Each independent ticket specifies a sampling pattern and a joint effect. The port cap holds on every ticket.
+time	ClockLotFrameOrbit	3,4,12,13,14	Which rotations may the adversary use?	One physical frame acts jointly on all possible tickets.
+time	ClockLotFrameMixture	3,4,12,13,14	Why is a common mixture legitimate?	Every strict linear inequality on the compact orbit survives the averaging.
+time	ClockLotFrameFixed	3,4,12,13,14	Why are the averaged ticket matrices invariant?	No ticket norm can increase at a midpoint with the rotated tuple.
+time	ClockLotFrameContrast	3,4,12,13,14	Which measured quantity is linear in the bank?	The signed difference between the two averaged yes probabilities.
+time	ClockLotFrameCenter	3,4,12,13,14	Can losing tickets be retained?	The invariant double difference holds ticket by ticket even when its sign is negative.
+time	ClockLotFrameForm	3,4,12,13,14	Why is the maximum width enough for the polynomial argument?	The spaces are closed under linear combinations at the largest budget.
+time	ClockLotFrameLower	3,4,12,13,14	Can an independently drawn pattern beat the seven-step exam?	The lower bound of fifteen still applies against the whole lottery.
+time	ClockLotFrameInterval	3,4,12,13,14	Does randomizing the pattern help on a full interval near zero?	The fixed-pattern and randomized thresholds coincide.

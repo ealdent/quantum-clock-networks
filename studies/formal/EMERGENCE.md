@@ -14507,3 +14507,32 @@ $$
 The powers of $100$ and $\delta$ factor out. [Linearity](../../explainer/index.html#proof/ClockNetwork.SevenSteps.balance) extends the identities to the entire unsigned polynomial. Strict success would make every weighted row [strictly positive after applying its sign](../../explainer/index.html#proof/ClockNetwork.SevenSteps.preserve), contradicting a sum of zero. This [lower bound](../../explainer/index.html#proof/ClockNetwork.SevenSteps.lower) relies on no floating-point decision.
 
 **Files** [ClockSevenStepsWeights.lean](ClockSevenStepsWeights.lean) · [ClockSevenStepsAverage.lean](ClockSevenStepsAverage.lean) · [ClockSevenStepsExam.lean](ClockSevenStepsExam.lean)
+
+## 652. A lottery over the sampling layouts
+
+Suppose the reader can choose a ticket at random before the trial. Each ticket specifies how many fresh inputs to request at each of the three labels and which joint effect to use. The distribution is independent of the population, step, frame, origin and sign. Charge the **maximum** number of ports on a ticket. Compare the [expected success](../../explainer/index.html#proof/ClockNetwork.LotFrame.mean) at each fixed hidden setting with one half.
+
+A weak ticket is allowed. A lottery with an advantage need not contain a single ticket that works everywhere. Picking a different adverse frame for each ticket would give the adversary too much information.
+
+### Rotate every ticket at once
+
+Put the matrices for all tickets into a tuple. A single frame change [acts simultaneously](../../explainer/index.html#proof/ClockNetwork.LotFrame.product) on every component. Minimize the sum of their Frobenius norms over the [compact closed convex hull](../../explainer/index.html#proof/ClockNetwork.LotFrame.compact) of that orbit. At a minimum the midpoint with any rotated tuple cannot decrease the sum. No individual norm can increase at this midpoint. Strictness for two equal-length matrices forces [every component to be fixed](../../explainer/index.html#proof/ClockNetwork.LotFrame.fixed).
+
+A linear inequality strict on the whole orbit [survives this average](../../explainer/index.html#proof/ClockNetwork.LotFrame.keeps). This yields one common average for all populations and steps, with no requirement that individual tickets have positive contrast.
+
+**Files** [ClockLotFrameGame.lean](ClockLotFrameGame.lean) · [ClockLotFrameOrbit.lean](ClockLotFrameOrbit.lean) · [ClockLotFrameMixture.lean](ClockLotFrameMixture.lean) · [ClockLotFrameFixed.lean](ClockLotFrameFixed.lean)
+
+## 653. Does randomizing the layout reduce the worst cost?
+
+For each hidden setting, the difference of the two yes probabilities is a [linear functional](../../explainer/index.html#proof/ClockNetwork.LotFrame.formula) of the ticket matrices. A [common rotation](../../explainer/index.html#proof/ClockNetwork.LotFrame.orbitScore) of those matrices is equivalent to rotating all the input states by the inverse frame. We can therefore apply the [joint averaging argument](../../explainer/index.html#emergence/652).
+
+For each invariant ticket, the [double difference](../../explainer/index.html#emergence/647) is [twice its contrast](../../explainer/index.html#proof/ClockNetwork.LotFrame.twice), regardless of its sign. The [sum](../../explainer/index.html#proof/ClockNetwork.LotFrame.common) has a strict advantage. The [polynomial reduction](../../explainer/index.html#proof/ClockNetwork.LotFrame.reduction) now uses the largest ticket width. Below three ports [every term vanishes](../../explainer/index.html#proof/ClockNetwork.LotFrame.small).
+
+### Two sharp consequences
+
+- If the allowable unknown steps include all sufficiently short positive steps and lie below half a period, the [exact threshold](../../explainer/index.html#proof/ClockNetwork.LotFrame.interval) remains three plus four ports per population change.
+- The [seven explicit spacings](../../explainer/index.html#emergence/651) and four alternating populations [still require fifteen ports](../../explainer/index.html#proof/ClockNetwork.LotFrame.seven), even under a finite independent lottery over layouts.
+
+The [polynomial test](../../explainer/index.html#proof/ClockNetwork.LotFrame.necessary) is necessary for any nonempty step and population sets in this model. The cost is a hard cap. Nothing in these two conclusions rules out a saving in **expected** width or covers sampling decisions conditioned on earlier outcomes.
+
+**Files** [ClockLotFrameContrast.lean](ClockLotFrameContrast.lean) · [ClockLotFrameCenter.lean](ClockLotFrameCenter.lean) · [ClockLotFrameForm.lean](ClockLotFrameForm.lean) · [ClockLotFrameLower.lean](ClockLotFrameLower.lean) · [ClockLotFrameInterval.lean](ClockLotFrameInterval.lean)
