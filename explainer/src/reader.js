@@ -1044,7 +1044,7 @@
       showLayout(layout);
       $("#sixLab").scrollIntoView({block:"start"});
     } else if (path === "time" && showClockLab(params.get("lab"), params.get("test"))) {
-      $("#clockLab").scrollIntoView({block:"start"});
+      $("#clockLab [data-pane]:not([hidden])").scrollIntoView({block:"start"});
     } else if (path === "internal" && ["force","loop","control"].includes(params.get("lab"))) {
       $(`[data-switch="${params.get("lab")}"]`).scrollIntoView({block:"start"});
     } else scrollTo(0,0);

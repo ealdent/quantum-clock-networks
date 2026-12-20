@@ -33,6 +33,7 @@
       <button data-lab="recurrence" aria-pressed="false">Opposite trends</button>
       <button data-lab="onset" aria-pressed="false">Rare events</button>
       <button data-lab="resolution" aria-pressed="false">Time resolution</button>
+      <button data-lab="order" aria-pressed="false">One time bit</button>
       <button data-lab="rank" aria-pressed="false">Visible rank</button>
       <button data-lab="states" aria-pressed="false">Two states</button>
     </div>
@@ -1505,6 +1506,53 @@
         <a href="#emergence/327">Grouping</a>
         <a href="#emergence/328">Reversal</a>
         <a href="#check/time/check_clock_resolution">Check the data →</a>
+      </div>
+    </div>
+    <div data-pane="order" hidden>
+      <h3>Can one time bit recover the signal?</h3>
+      <p>A hidden bit is equally likely to be 0 or 1. You see a lamp and whether the reading came before the cutoff. On one side of the cutoff a lit lamp means guess 1. On the other side, reverse the guess. Which side should use the lamp directly?</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="cutChart" viewBox="0 0 340 252" role="img" aria-labelledby="cutTitle"></svg>
+          <figcaption><span class="clock-solid">● Earlier direct</span><span class="clock-warm">◆ Later direct</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="cutSchedule" class="lab-control">Clock schedule
+            <select id="cutSchedule">
+              <option value="direct">A · Earlier direct</option>
+              <option value="reverse">B · Later direct</option>
+              <option value="short">C · Shorter, interleaved</option>
+              <option value="long">D · Longer, interleaved</option>
+            </select>
+          </label>
+          <div class="lab-row" role="group" aria-label="Use a lit lamp to guess 1">
+            <button data-cut-policy="direct">Earlier direct</button>
+            <button data-cut-policy="reverse">Later direct</button>
+          </div>
+          <label for="cutIndex">Earlier readings <output id="cutCount" for="cutIndex"></output></label>
+          <input id="cutIndex" type="range" min="0" max="745" step="1" value="372">
+          <div class="lab-row">
+            <button id="cutBest">Best cut and rule</button>
+            <button id="cutFixed">Cut at −550 million</button>
+          </div>
+          <p id="cutBoundary"></p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Your success</dt><dd id="cutSelected"></dd></div>
+        <div><dt>Rule flipped</dt><dd id="cutOpposite"></dd></div>
+        <div><dt>With full time</dt><dd id="cutFull"></dd></div>
+        <div><dt>Earlier share</dt><dd id="cutMass"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="cutStatus"></strong><span id="cutNote"></span>
+      </div>
+      <small>The x-axis counts labels in time order. Their probabilities differ. Switching schedules moves the split to each schedule’s best position and keeps your rule. The vertical scale expands for C and D. Scores count every trial. The four schedules use 745 times each and omit zero.</small>
+      <div class="lab-footer">
+        <a href="#emergence/348">One time bit</a>
+        <a href="#emergence/349">How scoring works</a>
+        <a href="#emergence/351">Four schedules</a>
+        <a href="#check/time/check_clock_cut">Check all cuts →</a>
       </div>
     </div>
     <div data-pane="rank" hidden>

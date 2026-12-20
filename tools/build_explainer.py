@@ -262,6 +262,23 @@ def decoding():
     return {name: [rows[name, k] for k in range(11)] for name in ("short", "long")}
 
 
+def cut_curves():
+    """Each row adds one time to the earlier group. Keep the integer clock grid exact."""
+    curves = {name: [] for name in ("direct", "reverse", "short", "long")}
+    with (ROOT / "studies/formal/clock_cuts.tsv").open() as src:
+        for row in csv.DictReader(src, delimiter="\t"):
+            t, p, b = (int(row[k]) for k in ("time_1e-8", "mass_1e-9", "bias_1e-9"))
+            rows = curves[row["schedule"]]
+            if (not 0 < p <= 10**9 or t >= 0 or abs(b) > min(p, 10**9-p)+10
+                    or rows and (t <= int(rows[-1][0]) or p <= rows[-1][1])):
+                raise ValueError("Invalid cumulative clock cut")
+            rows.append([str(t), p, b])
+    for rows in curves.values():
+        if len(rows) != 745 or rows[-1][1:] != [10**9, 0]:
+            raise ValueError("Incomplete chronological schedule")
+    return curves
+
+
 def discrimination():
     """Read the checked false-positive and false-negative rates at each coherence."""
     text = reference(ROOT / "studies/formal/check_clock_mixed_reference.py")
@@ -308,6 +325,7 @@ def archive():
             raise ValueError(f"Invalid manuscript page for {module['path']}")
     data["clocks"]["discrimination"] = discrimination()
     data["clocks"]["decoding"] = decoding()
+    data["clocks"]["cuts"] = cut_curves()
     data["literature"] = literature()
     data["ring"] = derivation(data, "cost", "RING_COST.md")
     data["emergence"] = derivation(data, "time", "EMERGENCE.md")

@@ -1684,6 +1684,59 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.LampDecision.lamp")
     print("PASS: 22 bounded decoding rates, all earlier group refinements and the reversal", flush=True)
 
+    goto("time?lab=order")
+    expect(find('[data-pane="order"] h3')).to_be_in_viewport()
+    expect(find("#cutSelected")).to_have_text("90.022%")
+    expect(find("#cutBoundary")).to_contain_text("−550 million")
+    center("#cutChart")
+    capture("clock-order")
+    with (ROOT / "studies/formal/clock_cuts.tsv").open() as f:
+        data = list(csv.DictReader(f, delimiter="\t"))
+    for name in ("direct", "reverse", "short", "long"):
+        find("#cutSchedule").select_option(name)
+        rows = [r for r in data if r["schedule"] == name]
+        bias = [0] + [int(r["bias_1e-9"])/1e9 for r in rows]
+        mass = [0] + [int(r["mass_1e-9"])/1e9 for r in rows]
+        peak = max(range(746), key=lambda k: abs(bias[k]))
+        expect(find("#cutIndex")).to_have_value(str(peak))
+        if name == "reverse":
+            # Changing the schedule retains the original direct convention.
+            expect(find("#cutSelected")).to_have_text("9.978%")
+            capture("clock-order-reversed")
+        if name == "long":
+            capture("clock-order-interleaved")
+        find('[data-cut-policy="direct"]').click()
+        values = page.evaluate("""() => {
+            const input = document.getElementById("cutIndex");
+            const metric = key => parseFloat(document.getElementById("cut" + key).textContent)/100;
+            return Array.from({length:746}, (_, i) => {
+                input.value = i;
+                input.dispatchEvent(new Event("input"));
+                return ["Selected","Opposite","Mass"].map(metric);
+            });
+        }""")
+        for k, (correct, flipped, prob) in enumerate(values):
+            assert abs(correct - (.5+bias[k])) < 5.01e-6
+            assert abs(flipped - (.5-bias[k])) < 5.01e-6
+            assert abs(prob-mass[k]) < 5.01e-6
+        find("#cutFixed").click()
+        fixed = sum(int(r["time_1e-8"]) < -55000000000000000 for r in rows)
+        expect(find("#cutIndex")).to_have_value(str(fixed))
+        find("#cutBest").click()
+        expect(find("#cutIndex")).to_have_value(str(peak))
+        policy = "direct" if bias[peak] > 0 else "reverse"
+        expect(find(f'[data-cut-policy="{policy}"]')).to_have_attribute("aria-pressed", "true")
+        shown = float(find("#cutSelected").text_content().strip("%"))
+        assert abs(shown-100*(.5+abs(bias[peak]))) < .000501
+        full = .5+sum(abs(x-y) for x, y in zip(bias, bias[1:]))/2
+        assert abs(float(find("#cutFull").text_content().strip("%"))-100*full) < .000501
+    find("#cutSchedule").select_option("direct")
+    find("#cutBest").click()
+    find('[data-pane="order"] a[href="#emergence/348"]').click()
+    find('.derivation a[href="#proof/ClockNetwork.LampCut.stationary"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.LampCut.stationary")
+    print("PASS: all 2984 chronological cuts, both parities, fixed cutoff and optimal decisions", flush=True)
+
     goto("time?lab=onset")
     expect(find("#onsetConditional")).to_have_text("100.00%")
     expect(find("#onsetFraction")).to_have_text("1 in 64")
@@ -2017,9 +2070,10 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#phaseArc .tip")).to_have_count(2)
     center(".prediction")
     capture("mobile-record")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "rank", "states"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "order", "rank", "states"):
         goto(f"time?lab={name}")
         expect(find(f'[data-pane="{name}"]')).to_be_visible()
+        expect(find(f'[data-pane="{name}"] h3')).to_be_in_viewport()
         if name == "register":
             center("#bankTable")
         if name == "selection":
@@ -2068,6 +2122,8 @@ def run(browser, url, screenshots, all_routes):
             center("#onsetChart")
         if name == "resolution":
             center("#resolutionChart")
+        if name == "order":
+            center("#cutChart")
         if name == "rank":
             center("#rankChart")
         if name == "states":
@@ -2086,7 +2142,7 @@ def run(browser, url, screenshots, all_routes):
         capture("mobile-switch-" + lab)
         fit()
     goto("time")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "rank", "states"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "order", "rank", "states"):
         find(f'[data-lab="{name}"]').click()
         if name == "register":
             find('[data-pane="register"] summary').click()

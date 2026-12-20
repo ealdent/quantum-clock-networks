@@ -2475,6 +2475,86 @@ function createClockLab(clocks) {
   }
   resolution();
 
+  function cutLab() {
+    const input = get("cutIndex"), schedule = get("cutSchedule"), chart = get("cutChart");
+    const fixed = -55000000000000000n;
+    let direct = true, rows, peak, designed, fixedIndex, full, y;
+    const X = k => 41 + 284*k/745;
+    const bias = k => k ? rows[k-1][2]/1e9 : 0;
+    const percentage = p => (100*p).toFixed(3) + "%";
+    const status = (p, isEarly) => (isEarly ? "Earlier direct" : "Later direct") + " gives " + percentage(p) + ".";
+    function select() {
+      rows = clocks.cuts[schedule.value];
+      designed = ["direct","reverse"].includes(schedule.value);
+      // Recover the full-label score from successive differences of cumulative bias.
+      peak = 0;
+      full = .5;
+      for (let k = 1; k <= 745; k++) {
+        if (Math.abs(bias(k)) > Math.abs(bias(peak))) peak = k;
+        full += Math.abs(bias(k)-bias(k-1))/2;
+      }
+      fixedIndex = rows.filter(row => BigInt(row[0]) < fixed).length;
+      input.value = peak;
+      const far = designed ? .45 : .045;
+      y = p => 123-90*(p-.5)/far;
+      const path = sign => ints(746).map(k =>
+        (k?"L":"M")+X(k).toFixed(2)+" "+y(.5+sign*bias(k)).toFixed(2)).join("");
+      const grid = [-2,-1,0,1,2].map(n => {
+        const p = .5+n*(designed ? .2 : .02);
+        return `<path d="M38 ${y(p)}H325" class="lab-track"/>
+          <text x="19" font-size="14" y="${y(p)+4}">${Math.round(100*p)}%</text>`;
+      }).join("");
+      chart.innerHTML = `<title id="cutTitle"></title>
+        <text x="176" y="17">Correct guesses by cutoff</text>
+        ${grid}<path d="M38 123H325" stroke="var(--deep)" opacity=".5"/>
+        <path d="${path(1)}" stroke="var(--sea)" fill="none" stroke-width="2.3"/>
+        <path d="${path(-1)}" stroke="var(--rust)" fill="none" stroke-width="2.1" stroke-dasharray="5 3"/>
+        <g id="cutMarker"></g>
+        <text x="41" y="233">0</text><text x="319" y="233">745</text>
+        <text x="181" y="233">Earlier readings</text>`;
+      render();
+    }
+    function render() {
+      const k = +input.value, v = bias(k), m = k ? rows[k-1][1]/1e9 : 0;
+      const chosen = .5+(direct?v:-v), best = .5+Math.abs(bias(peak));
+      const message = status(chosen,direct);
+      const x = X(k), lit = y(.5+v), dark = y(.5-v);
+      const solid = `<circle cx="${x}" cy="${lit}" r="5.3" fill="var(--sea)"/>`;
+      const diamond = `<path d="M${x} ${dark-6.5}l6.5 6.5-6.5 6.5-6.5-6.5Z" fill="var(--rust)"/>`;
+      get("cutMarker").innerHTML = `<path d="M${x} 28V213" stroke="var(--deep)" opacity=".6"/>
+        <g stroke="white" stroke-width="1.2">${direct?diamond+solid:solid+diamond}</g>
+        <circle cx="${x}" cy="${direct?lit:dark}" r="8.2" fill="none" stroke="var(--deep)" stroke-width="1.4"/>`;
+      set("cutTitle",`After ${k} readings. ${message} Flipping the rule gives ${percentage(1-chosen)}.`);
+      input.setAttribute("aria-valuetext",k+" out of 745 readings earlier");
+      set("cutCount",k+" / 745");
+      set("cutSelected",percentage(chosen));
+      set("cutOpposite",percentage(1-chosen));
+      set("cutMass",percentage(m));
+      set("cutFull",percentage(full));
+      const atFixed = k === fixedIndex;
+      const time = row => (Number(BigInt(row[0]))/1e8).toLocaleString("en-US",{maximumFractionDigits:2}).replace("-","−");
+      const boundary = atFixed ? "A cutoff at −550 million puts "+k+" readings in the earlier group."
+        : !k || k===745 ? "Every trial lands on the same side of the cutoff."
+        : `Split between about ${time(rows[k-1])} and ${time(rows[k])}.`;
+      set("cutBoundary",boundary);
+      set("cutStatus",message);
+      const advice = !k || k===745 ? "An empty group leaves only the lamp. It carries no information alone." :
+        chosen<.5 ? "The lamp points the other way. Flip the rule to improve your score." :
+        k===peak && designed ? "All the signs line up. Knowing the exact time adds no advantage." :
+        k===peak ? "The signs are interleaved. Even the best cut loses much of the information in the full label." :
+        `The best cut and rule give ${percentage(best)} after ${peak} readings.`;
+      set("cutNote",advice);
+      each("[data-cut-policy]", b => b.setAttribute("aria-pressed",String((b.dataset.cutPolicy==="direct")===direct)));
+    }
+    each("[data-cut-policy]", b => b.onclick = () => { direct = b.dataset.cutPolicy==="direct"; render(); });
+    get("cutBest").onclick = () => { input.value = peak; direct = bias(peak)>0; render(); };
+    get("cutFixed").onclick = () => { input.value = fixedIndex; render(); };
+    schedule.onchange = select;
+    input.oninput = render;
+    select();
+  }
+  cutLab();
+
   function rank() {
     const input = get("rankLength");
     let r = 3;

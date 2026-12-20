@@ -8387,6 +8387,8 @@ The [least upper bound](../../explainer/index.html#proof/ClockNetwork.LampCut.li
 
 ## 351. Four schedules, one lamp and 2,984 cuts
 
+[Move the cutoff](../../explainer/index.html#time?lab=order) across four schedules or switch which side uses the lamp directly.
+
 **Same numerical cutoff, opposite interpretations.** At unit coupling take $\theta=-550{,}000{,}000$. Two schedules put no reading within 50,000,000 units of the cutoff. The input pair and lamp are identical. Only the schedules differ.
 
 - In the **direct** schedule the earliest 372 readings all favor the first state when the lamp is on. The other 373 favor the second. The loss from the sharp ceiling lies between $2.73181$ and $2.73183$ times $10^{-12}$.
