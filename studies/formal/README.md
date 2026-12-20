@@ -185,6 +185,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | How many ports must a sign test keep? | [Sharp joint guarantee](ClockRayBasisWindow.lean), [common comparison labels](ClockRayBasisSelect.lean), [any pure alternative](ClockRayBasisResult.lean), [lower bound](ClockRayBasisSharp.lean) |
 | Can an arbitrary unitary step be embedded in stationary correlations? | [Spectral construction](ClockUnitaryClockNormal.lean), [continuous samples](ClockUnitaryClockModel.lean), [stationary pair](ClockUnitaryClockLaboratory.lean) |
 | Do the clock bounds survive on stationary pairs? | [Allowed frame](ClockShellSignObstruction.lean), [physical joint inputs](ClockShellSignStates.lean), [equivalence](ClockShellSignCriterion.lean), [sharp examples](ClockShellSignWindow.lean) |
+| Can the sign be invisible at every real delay? | [Energy distribution](ClockOddLagSpectrum.lean), [finite symmetry test](ClockOddLagOrder.lean), [all schedules](ClockOddLagSilent.lean) |
 | How much success does a single operator lose? | [Sharp bound](ClockCloningSingleResult.lean), [six levels](ClockCloningSingleSix.lean), [coherent combinations](check_clock_single.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.

@@ -13537,3 +13537,70 @@ For a $d$-dimensional **logical** clock, each physical port is a pair of $d$-lev
 The logical and physical tasks agree on whether any strictly positive advantage is possible. No optimal-score equality for arbitrary measurements is needed. There is still structure supplied to the experiment. The integer grid fixes possible offsets, labels distinguish the ports, and the source provides a family of translated preparations. A shorter delay outside this grid is a different experiment. A proof that a stationary state itself selects a calendar or a preferred future would require more than these bounds.
 
 **Files** [ClockShellSignInteger.lean](ClockShellSignInteger.lean) · [ClockShellSignWindow.lean](ClockShellSignWindow.lean)
+
+## 606. What if the observer can choose a real delay?
+
+A discrete step and its inverse can be difficult to distinguish because the experiment only uses a grid. What matters if the observer can choose any offsets in an interval?
+
+Fix a [continuous realization](../../explainer/index.html#emergence/601) and a unit input vector $x$. Write $F_i$ for the generator's levels. The probability of occupying eigenvector $i$ is
+$$
+ p_i=|(V^\dagger x)_i|^2 .
+$$
+These [nonnegative weights](../../explainer/index.html#proof/ClockNetwork.OddLag.nonnegative) [sum to one](../../explainer/index.html#proof/ClockNetwork.OddLag.normalized). They define a distribution on energies. Add the weights at a degenerate energy. Unoccupied levels contribute nothing. The relevant law can differ from the list of all eigenvalues with equal weights.
+
+### Mean and phase
+
+With $\mu=\sum_i p_i F_i$ put $y_i=F_i-\mu$. The centered distribution has [mean zero](../../explainer/index.html#proof/ClockNetwork.OddLag.centered). Write
+$$
+ \begin{aligned}
+ A(t)&=\sum_i p_i e^{\mathrm i y_i t},\\
+ F(t)&=e^{\mathrm i\mu t}A(t).
+ \end{aligned}
+$$
+The [overlap](../../explainer/index.html#proof/ClockNetwork.OddLag.overlap) from date $u$ to date $v$ is $F(v-u)$. The [mean phase](../../explainer/index.html#proof/ClockNetwork.OddLag.centered_wave) cancels in products around a closed path. Adding a constant to every occupied energy therefore has no effect on those products.
+
+The real levels here are part of the clock model. Choosing a different branch of the logarithm of a discrete unitary can alter the real-delay answer while leaving every integer observation unchanged.
+
+**Files** [ClockOddLagSpectrum.lean](ClockOddLagSpectrum.lean) · [ClockOddLagWave.lean](ClockOddLagWave.lean)
+
+## 607. Test reflection symmetry with finitely many moments
+
+Call the occupied law **symmetric** if for every real $a$ the total centered weight at $a$ equals that at $-a$. Let $K$ be the number of *distinct nonzero absolute distances* $|y_i|$ with $p_i>0$. Define the centered moments
+$$
+ M_n=\sum_i p_i y_i^n .
+$$
+The [exact test](../../explainer/index.html#proof/ClockNetwork.OddLag.test) is
+$$
+ M_{2j+1}=0\qquad(0\le j<K).
+$$
+If $K=0$ there is no condition to check. $M_1=0$ holds automatically. An asymmetric law has a [unique first nonzero odd moment](../../explainer/index.html#proof/ClockNetwork.OddLag.determinate) with [order](../../explainer/index.html#proof/ClockNetwork.OddLag.range) $3\le n\le 2K-1$, hence at most $2d-1$ in dimension $d$.
+
+### Why these moments suffice
+
+At each squared distance $u_i=y_i^2$ use the signed coefficient $c_i=p_i y_i$. The tests say
+$$
+ \sum_i c_i u_i^j=0,\quad j<K.
+$$
+For a particular occupied squared distance $q$ multiply out the polynomial
+$$
+ P_q(u)=\prod_{r\ne q}(u-r)
+$$
+over the other occupied nonzero squared distances. Its degree is $K-1$. The weighted sum of its values [vanishes](../../explainer/index.html#proof/ClockNetwork.OddLag.eliminate). All terms except the $q$ group have a zero coefficient or a zero factor. Since $P_q(q)\ne0$, the [group's signed sum](../../explainer/index.html#proof/ClockNetwork.OddLag.isolate) must be zero. This forces [matching mass at opposite energies](../../explainer/index.html#proof/ClockNetwork.OddLag.pair). Conversely, pairing opposite contributions cancels [every odd moment](../../explainer/index.html#proof/ClockNetwork.OddLag.odd_zero). This is finite polynomial interpolation and requires exact values.
+
+**Files** [ClockOddLagFilter.lean](ClockOddLagFilter.lean) · [ClockOddLagPairs.lean](ClockOddLagPairs.lean) · [ClockOddLagReflection.lean](ClockOddLagReflection.lean) · [ClockOddLagOrder.lean](ClockOddLagOrder.lean)
+
+## 608. When no calendar reveals the sign
+
+Suppose the [centered distribution](../../explainer/index.html#emergence/607) is symmetric. Then $A(t)$ is real for all real $t$, because contributions at $y$ and $-y$ are conjugates with equal weight. It follows that
+$$
+ F(v-u)=\bar c(u)c(v)F(u-v),
+$$
+where $c(t)=\exp(2\mathrm i\mu t)$. This is [one correction for all dates](../../explainer/index.html#proof/ClockNetwork.OddLag.adjusted), including zeros of the overlap function.
+
+### What the observer can conclude
+
+For every finite labelled calendar allowing arbitrary real offsets, the forward and reverse Gram matrices [match after rephasing](../../explainer/index.html#proof/ClockNetwork.OddLag.compatible). Thus their projectors are related by one unitary for that list. No joint detector can guarantee better than chance. [The obstruction](../../explainer/index.html#proof/ClockNetwork.OddLag.no_detector) holds on the actual stationary pairs, for every fixed origin and some energy-preserving frame. The measurement itself may be unrestricted.
+
+Equal weights on two different energies give a simple example. The correlations can change with delay, and the observer may still be able to tell two dates apart. What fails is orientation against an unknown common unitary. A functioning clock need not supply an arrow.
+
+**Files** [ClockOddLagSilent.lean](ClockOddLagSilent.lean)

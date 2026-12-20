@@ -2377,3 +2377,10 @@ time	ClockShellSignStates	3,4,12,13,14	Are the actual inputs still stationary af
 time	ClockShellSignCriterion	3,4,12,13,14	Which calendars are distinguishable under both conservation restrictions?	A mismatch of permutation products is necessary and sufficient, with a uniform achievable score.
 time	ClockShellSignInteger	3,4,12,13,14	Can a discrete schedule be implemented without drift at negative dates?	The two real-delay lists coincide exactly with the encoded unitary powers and their adjoints.
 time	ClockShellSignWindow	3,4,12,13,14	Are the span and port bounds still sharp on stationary pairs?	All uniform bounds and both families of hard examples transfer with unknown origin and a conserving reader.
+time	ClockOddLagSpectrum	3,4,12,13,14	Which energies actually matter for direction?	The weighted spectrum of the input in the chosen clock basis gives every delayed overlap.
+time	ClockOddLagWave	3,4,12,13,14	How does centering affect the overlap?	The mean contributes a linear phase and the centered characteristic function carries the remaining information.
+time	ClockOddLagFilter	3,4,12,13,14	How many powers are needed to isolate a frequency?	Products of linear factors isolate each occupied value in a finite moment problem.
+time	ClockOddLagPairs	3,4,12,13,14	How is a signed moment turned into a symmetry test?	Group by squared distance to the mean and compare the two weights at that distance.
+time	ClockOddLagReflection	3,4,12,13,14	Does symmetry imply all the moment identities?	Reflection leaves the weighted sum of any test function unchanged.
+time	ClockOddLagOrder	3,4,12,13,14	Where can the first nonzero odd moment occur?	Its order is at least three and strictly less than twice the number of distinct active radii.
+time	ClockOddLagSilent	3,4,12,13,14	Can an irregular choice of offsets rescue a reflection-symmetric spectrum?	A single phase rule works for arbitrary real dates, giving an adverse conserving frame for every joint measurement.

@@ -140,7 +140,8 @@
     [595, "Every position"], [596, "Full turn"], [597, "Missing position"],
     [598, "Readings and span"], [599, "Choose labels"], [600, "One more label"],
     [601, "Continuous step"], [602, "Stationary encoding"],
-    [603, "Conserving frames"], [604, "Physical calendars"], [605, "Sharp physical bounds"]
+    [603, "Conserving frames"], [604, "Physical calendars"], [605, "Sharp physical bounds"],
+    [606, "Real delays"], [607, "Odd moments"], [608, "Symmetric energies"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];
