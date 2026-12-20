@@ -125,6 +125,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | Can a stationary pair supply both rhythms? | [Direct sign](ClockToneReadDecision.lean), [local privacy](ClockToneReadPrivate.lean), [conserved joint detector](ClockToneReadDetector.lean), [calibration symmetry](ClockToneReadPhysical.lean) |
 | Is entanglement necessary to read direction? | [Separable region](ClockSeparableClockRegion.lean), [quantum region](ClockSeparableClockRange.lean), [quarter scale](ClockSeparableClockScaled.lean), [finite trial guarantee](ClockSeparableClockTrials.lean) |
 | What if the total energy is nearly sharp? | [Leakage bound](ClockEnergyShellLeakage.lean), [exact sector](ClockEnergyShellExact.lean), [mass ceiling](ClockEnergyShellCeiling.lean), [sharp example](ClockEnergyShellSharp.lean) |
+| Does every relative shift carry an observable direction? | [Five-setting test](ClockQuadratureConfidence.lean), [equivalence](ClockQuadratureResult.lean), [silent entanglement](ClockQuadratureSilent.lean), [spectral criterion](ClockQuadratureCriterion.lean) |
 | How much success does a single operator lose? | [Sharp bound](ClockCloningSingleResult.lean), [six levels](ClockCloningSingleSix.lean), [coherent combinations](check_clock_single.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.

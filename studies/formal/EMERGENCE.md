@@ -9707,3 +9707,129 @@ with real nonnegative first amplitude. It is feasible since $a\le m$, $a\le1/2$ 
 Thus the coefficient one for joint events cannot be reduced. The argument leaves the best universal constant for **unfiltered** measurements with support on other energy sectors open.
 
 **Files** [ClockEnergyShellCeiling.lean](ClockEnergyShellCeiling.lean) · [ClockEnergyShellExample.lean](ClockEnergyShellExample.lean) · [ClockEnergyShellReadout.lean](ClockEnergyShellReadout.lean) · [ClockEnergyShellSharp.lean](ClockEnergyShellSharp.lean)
+
+## 420. Can every changing state reveal the sign?
+
+For a finite stationary density matrix, **yes**, given calibrated joint measurements. Let $i=(x,y)$ denote a pair of local energy eigenvectors, with energies $A_x,B_y$. The total Hamiltonian is additive. These statements are [equivalent](../../explainer/index.html#proof/ClockNetwork.Quadrature.direction).
+
+1. For some $s$, shifting just the first half by $U_s=e^{isH_A}\otimes I$ changes $\rho$.
+2. A pair $i,j$ with the same total energy has $\rho_{ij}\ne0$ and different first energies.
+3. Two fixed sharp, energy-conserving tests at five settings can identify the sign of the offset with arbitrarily high confidence, uniformly over the unknown origin.
+4. Some family of binary tests can beat guessing at every origin and sign using [adaptive fresh trials](../../explainer/index.html#emergence/392), even allowing a different stopping horizon on different inputs.
+
+Here the observer chooses the tests with access to the relevant transition. The queried state is $U_{t+fs}\rho U_{t+fs}^\dagger$ at requested offset $s$. The origin $t$ and sign $f=\pm1$ are fixed across repetitions. This is an operational test of relative shifts. The physical meaning of the chosen offsets is still an input.
+
+Stationarity forces any nonzero matrix element to join equal total energies. Relative motion multiplies the $ij$ entry by $e^{igs}$ with $g=A_x-A_{x'}$. It can change exactly when both $g$ and the entry are nonzero. If all such entries vanish, the entire input matrix is unchanged. No choice of joint measurements, coins or feedback can distinguish even the two signs at origin zero.
+
+**Files** [ClockQuadratureTransition.lean](ClockQuadratureTransition.lean) · [ClockQuadratureResult.lean](ClockQuadratureResult.lean)
+
+## 421. Two phase-sensitive projections
+
+Select a transition from [the criterion](../../explainer/index.html#emergence/420). Use the two normalized vectors
+$$
+ \begin{aligned}
+ |R\rangle&=(|i\rangle+|j\rangle)/\sqrt2,\\
+ |I\rangle&=(|i\rangle-i|j\rangle)/\sqrt2.
+ \end{aligned}
+$$
+In the second line, the scalar $i$ is the imaginary unit. Each binary yes test projects onto one vector and answers no on every orthogonal input. Since both vectors lie in one total-energy sector, [both tests are sharp and conserved](../../explainer/index.html#proof/ClockNetwork.Quadrature.legal). Their relative phase is calibrated.
+
+Write $B=(\rho_{ii}+\rho_{jj})/2$ and $z=\rho_{ij}$. For a true offset $u$ their [unconditional probabilities](../../explainer/index.html#proof/ClockNetwork.Quadrature.harmonic) are
+$$
+ \begin{aligned}
+ R(u)&=B+\operatorname{Re}(e^{igu}z),\\
+ I(u)&=B+\operatorname{Im}(e^{igu}z).
+ \end{aligned}
+$$
+As $u$ varies, the two probabilities trace a circle about $(B,B)$. The unknown phase of $z$ and the origin select a point on this circle. The sign of the shift decides how the point travels. Just one of these two curves in isolation would have an exact reflection ambiguity.
+
+**Files** [ClockQuadratureProbe.lean](ClockQuadratureProbe.lean) · [ClockQuadratureConservation.lean](ClockQuadratureConservation.lean) · [ClockQuadratureMatrix.lean](ClockQuadratureMatrix.lean) · [ClockQuadratureSignal.lean](ClockQuadratureSignal.lean)
+
+## 422. Five readings remove the unknown baseline
+
+Choose a signed quarter-cycle setting $q=\pi/(2g)$, using the known nonzero local energy difference $g$. Index the observed yes fractions by their test and requested setting. If $e^{igt}z=x+iy$, the [exact table](../../explainer/index.html#proof/ClockNetwork.Quadrature.values) is
+
+| Test | Setting | Probability |
+|---|---:|---:|
+| R | 0 | $B+x$ |
+| I | 0 | $B+y$ |
+| R | $2q$ | $B-x$ |
+| R | $q$ | $B-fy$ |
+| I | $q$ | $B+fx$ |
+
+Call the five observed fractions $w_0,\ldots,w_4$ in this order. Compute
+$$
+ \begin{aligned}
+ X&=w_0-w_2,\\
+ Y&=2w_1-w_0-w_2,\\
+ U&=2w_3-w_0-w_2,\\
+ V&=2w_4-w_0-w_2.
+ \end{aligned}
+$$
+For exact probabilities these are $2x,2y,-2fy,2fx$. The oriented area $XV-YU$ [equals](../../explainer/index.html#proof/ClockNetwork.Quadrature.exact_score) $4f|z|^2$. Report forward when the area is positive.
+
+The fifth setting gives the baseline through $w_0+w_2$. The formula does not use the starting phase, baseline or contrast. Five is a sufficient number of settings for this particular implementation. There is no minimality claim.
+
+**Files** [ClockQuadratureCompass.lean](ClockQuadratureCompass.lean) · [ClockQuadratureFive.lean](ClockQuadratureFive.lean) · [ClockQuadratureError.lean](ClockQuadratureError.lean)
+
+## 423. A calibrated sign from noisy copies
+
+If each probability error is at most $\eta$, the errors in [the four centered quantities](../../explainer/index.html#emergence/422) are bounded by $2\eta,4\eta,4\eta,4\eta$. To see why the determinant keeps its sign, use the identity
+$$
+ \begin{aligned}
+ 2ab={}&z^2-(a-z)^2-(b-z)^2\\
+       &+(a+b-z)^2 .
+ \end{aligned}
+$$
+Here $a,b$ are two real estimates of one real value $z$. Apply the identity to $X,fV$ targeting $2x$, and $Y,-fU$ targeting $2y$. With $z$ now denoting the original complex coherence again, this yields
+$$
+ 2f(XV-YU)\ge4|z|^2-52\eta^2 .
+$$
+Thus $\eta=|z|/4$ leaves a strict margin for every nonzero coherence. The [trial bound](../../explainer/index.html#proof/ClockNetwork.Quadrature.trials) with $n$ independent repetitions of each of the five settings is
+$$
+ \Pr(\text{wrong})\le
+ 10\exp(-n|z|^2/8).
+$$
+A lower bound on $|z|$ is needed to choose this sufficient budget for a prescribed confidence. The sign calculation itself uses none.
+
+If one reverses the calibration of the imaginary projection while conjugating the source and reversing the offset and origin, the recorded probabilities are unchanged. The separation comes from two named, relatively calibrated probes of the same transition. This differs from reading a sign using [a calibrated source and two frequencies](../../explainer/index.html#emergence/406).
+
+**Files** [ClockQuadratureSign.lean](ClockQuadratureSign.lean) · [ClockQuadratureConfidence.lean](ClockQuadratureConfidence.lean)
+
+## 424. When entanglement and direction coincide
+
+Restrict to density matrices supported at one total energy $E$. For every matching pair of local energies $a+b=E$, inspect the dimensions of their eigenspaces. Assume that **at least one dimension is one in each pair**. The side that is one-dimensional can differ from pair to pair. In particular, a simple spectrum on either side suffices.
+
+Then [three properties are equivalent](../../explainer/index.html#proof/ClockNetwork.Quadrature.equivalence).
+
+* The state is entangled across the two halves.
+* A relative delay changes it.
+* Its direction of response can be read with the calibrated tests.
+
+One implication is [the sharp-energy obstruction](../../explainer/index.html#emergence/418). For the converse, suppose the state is insensitive to the delay. Then it has no matrix elements between different left energies. Write its positive matrix as a sum of rays and slice each ray by left energy. Summing the resulting rays recovers the same matrix because all discarded blocks were zero.
+
+Each nonzero slice now lies in a single matched pair of eigenspaces. One factor is one-dimensional, so [every such vector is a product](../../explainer/index.html#proof/ClockNetwork.Quadrature.product). Normalize the two factors and put the squared norm in the lottery weight. Those weights sum to the trace, one. This is an explicit separable decomposition.
+
+**Files** [ClockQuadratureFactor.lean](ClockQuadratureFactor.lean) · [ClockQuadratureNormalize.lean](ClockQuadratureNormalize.lean) · [ClockQuadratureSlices.lean](ClockQuadratureSlices.lean) · [ClockQuadratureThin.lean](ClockQuadratureThin.lean) · [ClockQuadratureEntanglement.lean](ClockQuadratureEntanglement.lean)
+
+## 425. An entangled state that cannot tell time
+
+Suppose a pair of complementary local levels is degenerate on **both** sides. Choose distinct basis vectors $x,x'$ in the first level and $y,y'$ in the second. The state
+$$
+ \frac{|x,y\rangle+|x',y'\rangle}{\sqrt2}
+$$
+has total energy $E$ and one fixed local energy on each side. Relative shifts multiply the vector by a common phase. All response curves are constant.
+
+For a separable state the [crossed entries](../../explainer/index.html#proof/ClockNetwork.Quadrature.cross) would have to satisfy
+$$
+ \begin{aligned}
+ 2|\rho_{xy,x'y'}| \le{}&
+    \rho_{xy',xy'}\\
+    &+\rho_{x'y,x'y}.
+ \end{aligned}
+$$
+This follows on a product vector by twice the geometric mean being at most the sum, then by the triangle inequality on mixing. Here the left side is one and both crossed populations vanish. Thus the state is entangled.
+
+The [exact spectral criterion](../../explainer/index.html#proof/ClockNetwork.Quadrature.complete) follows. On one total-energy sector every entangled state supports calibrated direction **if and only if** no matching pair of levels is degenerate on both sides. This is a statement about all states on that sector. An individual entangled state in a larger sector can still use coherences between distinct energies. Compare [the fixed-charge literature](../../explainer/index.html#literature/13).
+
+**Files** [ClockQuadratureCross.lean](ClockQuadratureCross.lean) · [ClockQuadratureSilent.lean](ClockQuadratureSilent.lean) · [ClockQuadratureCriterion.lean](ClockQuadratureCriterion.lean)

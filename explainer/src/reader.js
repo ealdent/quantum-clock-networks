@@ -81,7 +81,8 @@
     [396, "Two rhythms"], [397, "Closest approach"], [398, "Sharp tolerance"], [399, "Irrational ratios"], [400, "Four settings"], [401, "Feedback bound"], [402, "Trial cost"],
     [403, "Direct score"], [404, "Phase tolerance"], [405, "Energy partners"], [406, "Conserved readout"],
     [407, "Separable clocks"], [408, "Edge bounds"], [409, "Fixed energy"], [410, "Hidden phases"], [411, "Five sources"], [412, "Separable region"], [413, "Quantum region"], [414, "Quarter signal"],
-    [415, "Energy leakage"], [416, "Matched labels"], [417, "Full record"], [418, "Sharp energy"], [419, "Attaining example"]
+    [415, "Energy leakage"], [416, "Matched labels"], [417, "Full record"], [418, "Sharp energy"], [419, "Attaining example"],
+    [420, "Any changing state"], [421, "Phase probes"], [422, "Five readings"], [423, "Noisy area"], [424, "Entanglement test"], [425, "Silent Bell pair"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];
