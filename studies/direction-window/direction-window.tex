@@ -71,7 +71,7 @@ The key constraint is that each nonzero return fixes a phase ratio between all p
 Throughout, direction means the sign of a specified step relative to the supplied date labels. A preparation may be stationary under common time translation and still depend on a relative offset. We study which aspects of that dependence a reader can detect.
 
 \head{02}{1.1 Main results}
-Fix a unit vector \(x\in\mathbb C^d\) and a unitary \(U\), both known. On a fair sign \(\sigma=\pm1\), a port dated \(j\) supplies \(W U^{\sigma j}x\) up to phase. The ports are independent conditional on the sign and the same arbitrary \(W\in\U(d)\). The reader chooses a binary joint measurement without knowing \(W\). A schedule wins if one such measurement has average success over the sign exceeding \(1/2\) for every \(W\). The window of length \(N\) starts at zero and ends at \(N-1\). Put
+Fix a unit vector \(x\in\mathbb C^d\) and a unitary \(U\), both known. On a fair sign \(\sigma=\pm1\), a port dated \(j\) supplies \(W U^{\sigma j}x\) up to phase. The ports are independent conditional on the sign and the same arbitrary \(W\in\U(d)\). The reader may design a joint binary measurement using \(x,U\) and the dates, but \(W\) is unknown. A schedule wins if one such measurement has average success over the sign exceeding \(1/2\) for every \(W\). The window of length \(N\) starts at zero and ends at \(N-1\). Put
 \[
  t=d-1,\qquad F_k=\langle x,U^k x\rangle,\qquad
  a=|F_t|,\qquad T=F_t^2\overline{F_{2t}} .
@@ -82,7 +82,7 @@ Inner products are linear in the second argument.
 \[
  F_k=0\quad(1\le k<t)\quad\text{and}\quad \im T\ne0. \tag{1}
 \]
-The zero condition is empty for \(t=1\). Such clocks exist in every \(d\ge2\). For each, no finite selection with repetitions from any \(2t\) consecutive dates wins, even with unrestricted effects. A fixed conserving measurement on \(0,t,2t\) wins.
+The zero condition is empty for \(t=1\). Such clocks exist in every \(d\ge2\). For each, no finite selection with repetitions from any \(2t\) consecutive dates wins, even with unrestricted effects. One test on \(0,t,2t\) wins and conserves any sum of identical local energies.
 
 \result{Theorem 2 (classification)} For clocks satisfying (1), \(0<a<1\). Up to an orthonormal basis and a scalar step phase, the orbit starts at \(e_0\), shifts along \(e_0,\ldots,e_{t-1}\), and acts on the last two basis vectors by
 \[
@@ -134,6 +134,8 @@ Jaques and Rahaman~\cite{jw} bound the length of a chain of matrix algebras. The
 
 \sub{Which arrow?}
 A two-time process experiment may ask whether observations are consistent with a proposed reverse channel~\cite{lcd}. Here each port can come from a new preparation. There is no sequence of measurements disturbing one clock. The issue is whether the recorded offsets are compatible with both orientations under a change of coordinates. The answer depends on which offsets the experiment makes available.
+
+\capn{For references with an arXiv link, numbers of theorems and equations refer to the linked preprint.}
 
 \head{05}{2. The experiment under an unknown basis}
 A schedule is a finite list \(J=(j_1,\ldots,j_n)\) of nonnegative integers. A repeated date requests another copy. Write
@@ -202,11 +204,11 @@ Related diagonally ambiguous Toeplitz data occur in spectral estimation. Eldar, 
 
 \head{08}{3.1 Algebra chains and a real predecessor}
 \sub{Another proof of the upper bound}
-Let \(P_j=U^j|x\rangle\langle x|U^{-j}\) and let \(C_n\) be the commutant of \(P_0,\ldots,P_{n-1}\). Then
+Let \(P_j=U^j|x\rangle\langle x|U^{-j}\) and let \(C_n\) be the commutant of \(P_0,\ldots,P_{n-1}\). These unital star subalgebras decrease toward \(C_\infty=\bigcap_{n\ge0} C_n\), with
 \[
  C_0=M_d(\mathbb C),\qquad C_{n+1}=C_1\cap U C_n U^\dagger .
 \]
-One equality stabilizes the chain. By Lemma 3.5 of Jaques and Rahaman~\cite{jw}, a strictly descending chain has at most \(2d-1\) algebras including the scalars. If necessary append the scalars before applying the lemma. There are at most \(2d-2\) strict inclusions from \(C_0\), so \(C_{2d-2}=C_\infty\). If the first \(N\) projectors of two orbits have been aligned, write \(U,V\) for their steps in those coordinates. Then \(V^\dagger U\in C_{N-1}\). At \(N=2d-1\) the steps act identically on every \(P_j\). The alignment persists. This is a deduction from the algebra lemma. Their Theorem 3.6 bounds the multiplicative index of a channel, a stabilization index distinct from the primitivity index.
+If \(C_n=C_{n+1}\), the recursion forces equality at every later step. By Lemma 3.5 of Jaques and Rahaman~\cite{jw}, a strictly descending chain has at most \(2d-1\) algebras including the scalars. If necessary append the scalars before applying the lemma. There are at most \(2d-2\) strict inclusions from \(C_0\), so \(C_{2d-2}=C_\infty\). If the first \(N\) projectors of two orbits have been aligned, write \(U,V\) for their steps in those coordinates. For \(0\le j<N-1\), we have \(U P_j U^\dagger=V P_j V^\dagger=P_{j+1}\). Hence \(V^\dagger U\in C_{N-1}\). At \(N=2d-1\) this is \(C_\infty\), so the two conjugations agree on every \(P_j\). The alignment persists by induction. This is a deduction from the algebra lemma. Their Theorem 3.6 bounds the multiplicative index of a channel, a stabilization index distinct from the primitivity index.
 
 \sub{A phase added to the last separated direction}
 Pullagurla~\cite{pull}, Theorem 3 and Section 3.3, attains multiplicative index \(2d-2\) for a channel that removes the coherences between \(\ket{d-1}\) and its orthogonal complement, then applies \(S H\). Here \(S\) is the forward cyclic shift, and \(H\) is Hadamard on \(0,1\) and identity elsewhere. The projector orbit starts at \(\ket{d-1}\) and uses \(H S^\dagger\). Conjugate by \(H\) for \(d\ge3\), or by \(\operatorname{diag}(-1,1)\) for \(d=2\), preserving the start. The step becomes \(W=S^\dagger H\). In the basis \(e_j=\ket{d-1-j}\), \(w=-\ket0\), this is the form of Theorem 2 with \(a=b=1/\sqrt2,\ z=-1\). All overlaps are real.
@@ -291,7 +293,7 @@ We give one trace calculation for the three- and four-input converses. For \(n\)
  p^*(J)=\tfrac12+\frac{\|K\|_1}{4L}. \tag{11}
 \]
 
-\textit{Proof of (11).} On the regular space put \(R_g e_h=e_{hg^{-1}}\). The Hermitian matrix \(A=K^{\top}=\sum_g\Delta(g^{-1})R_g\) has trace zero, and \(\tr(A R_g)/L=\Delta(g)\). The assignment \(R_g\mapsto P_g\) extends to a unital star homomorphism on the span, by linear independence and the multiplication rule. Its image is the invariant algebra by Schur--Weyl duality~\cite{gnw}. Each invariant effect lifts to an effect in the regular span. Take a Hermitian lift and clip its eigenvalues to \([0,1]\) by polynomial interpolation on the union of the two finite spectra. A Hermitian lift exists by symmetrizing any lift. Clipping fixes the spectrum in the image, so the lifted effect still has the prescribed image.
+\textit{Proof of (11).} On the regular space put \(R_g e_h=e_{hg^{-1}}\). The Hermitian matrix \(A=K^{\top}=\sum_g\Delta(g^{-1})R_g\) has trace zero, and \(\tr(A R_g)/L=\Delta(g)\). Because \(R_g e_1=e_{g^{-1}}\) for the group identity \(1\), the regular matrices are linearly independent. Both families obey the group multiplication and adjoint rules, so \(R_g\mapsto P_g\) extends to a unital star homomorphism on the span. Its image is the invariant algebra by Schur--Weyl duality~\cite{gnw}. Each invariant effect lifts to an effect in the regular span. Take a Hermitian lift and clip its eigenvalues to \([0,1]\) by polynomial interpolation on the union of the two finite spectra. A Hermitian lift exists by symmetrizing any lift. Clipping fixes the spectrum in the image, so the lifted effect still has the prescribed image.
 
 By (4) we may optimize over invariant effects. The difference of expectations on the image of \(E\) is \(\tr(AE)/L\). It is maximized by the positive spectral projection of \(A\), itself a polynomial in \(A\). The maximum is \(\|A\|_1/(2L)\), giving (11) even when the physical permutation matrices are linearly dependent.\closeproof
 
@@ -382,12 +384,12 @@ The same two arguments apply to the permutation tests below. No claim is made th
 \head{16}{6.1 Real delays and discrete sampling}
 A choice of real generator carries more information than its integer step. For (14), let \(p_k=|(V^\dagger x)_k|^2\), \(\mu=\sum p_k E_k\), \(y_k=E_k-\mu\) and \(\mu_r=\sum p_k y_k^r\). Combine equal levels and discard zero weights. Only the occupied distribution matters.
 
-\result{Proposition 9 (real delays)} A finite real schedule wins exactly when the centered distribution is asymmetric under reflection. In this case the first nonzero odd moment has order \(3\le r\le 2d-1\). For fixed \(u,v>0\) and \(h\downarrow0\), the triple at \(0,uh,(u+v)h\) has optimal advantage
+\result{Proposition 9 (real delays)} There exists a winning schedule of finitely many real dates if and only if the centered distribution is asymmetric under reflection. In this case the first nonzero odd moment has order \(3\le r\le 2d-1\). For fixed \(u,v>0\) and \(h\downarrow0\), the triple at \(0,uh,(u+v)h\) has optimal advantage
 \[
  \frac{|\mu_r|}{\sqrt3\,r!}
    \big((u+v)^r-u^r-v^r\big)h^r+o(h^r). \tag{15}
 \]
-In particular, it wins at all sufficiently small positive scales.
+This particular triple therefore wins at all sufficiently small positive scales. Asymmetry alone does not guarantee a win on a prescribed set of dates.
 
 \textit{Proof.} The phase of the mean cancels in each closed product. The centered characteristic function \(A(s)=\sum p_k e^{\ii s y_k}\) is real for a symmetric law. Then Proposition 5 rules out every finite schedule. Conversely, let \(q\) range over the \(K\) distinct occupied positive distances \(|y_k|\). The odd moments at orders \(2j+1\) for \(0\le j<K\) are
 \[
@@ -464,7 +466,7 @@ Use the convolution \(D(k)=(h*h)(k)=\sum_g h(g)h(g^{-1}k)\). Write \(i=g(2),j=g(
 \[
  D(k)=4-2[J=2]-2[I=3]-6[I=2]-6[J=3].
 \]
-Viewed as an array \(D(i,j)\) off the diagonal, the row sum is \(4-16[i=2]\), the column sum \(4-16[j=3]\). Thus \(D*h=-32h\) by the same count. Also \(\sum_g h(g)^2=8\).
+Viewed as an array \(D(i,j)\) off the diagonal, the row sum is \(4-16[i=2]\), the column sum \(4-16[j=3]\). The value \((D*h)(k)\) is twice the row sum at \(J\) minus twice the column sum at \(I\), hence \(-32h(k)\). Also \(\sum_g h(g)^2=8\).
 
 Put \(H=\sum_g h(g)R_g\). Inversion negates \(h\), so \(H^\dagger=-H\). The cubic identity gives \(H^3=-32H\). Hence every nonzero eigenvalue has magnitude \(\sqrt{32}\). The regular matrices satisfy \(\tr(R_g^\dagger R_k)=24[g=k]\), so
 \[
@@ -475,7 +477,7 @@ By normality this counts exactly \(192/32=6\) nonzero eigenvalues with multiplic
  p^*=\tfrac12+\frac{12\sqrt{32}|y|}{4\cdot24}
      =\tfrac12+|y|/\sqrt2 .
 \]
-For \(y>0\) take \(Z=-\ii\sum_g h(g)P_g/\sqrt{32}\). The forward effect \((Z^2+Z)/2\) is a conserving projection. Exchange answers if \(y<0\). Relabelling covers any choice of doubled port. For a delayed clock, (12) shows that the three original dates must be the two endpoints and the midpoint to beat chance. This proves the repeated-date case of Proposition~10.
+For \(y>0\) take \(Z=-\ii\sum_g h(g)P_g/\sqrt{32}\). This is the image of \(-\ii H/\sqrt{32}\), whose spectrum lies in \(\{-1,0,1\}\). The forward effect \((Z^2+Z)/2\) is its positive spectral projection and conserves the energy. Exchange answers if \(y<0\). Relabelling covers any choice of doubled port. For a delayed clock, (12) shows that the three original dates must be the two endpoints and the midpoint to beat chance. This proves the repeated-date case of Proposition~10.
 
 \head{21}{B. The value of four distinct dates}
 If an endpoint is missing, the list fits in a shorter block. Otherwise write it in order \(0,i,j,2t\), \(0<i<j<2t\). Any permutation that is its own inverse has real product. The remaining possibilities are a triangle and fixed point, or a four-cycle.
@@ -530,6 +532,8 @@ In \(9L=\sum_{r,s=0}^2\langle C^r v,D C^s v\rangle\), the ket at port two on the
 For the last identity, conjugate \(aG_{2t-j}G_{t+j}=b^2(a^2-G_{2t})\) from (8) and multiply by \(a^2\). Hence \(\im(T-L)=(1+b^2/9)\im T\). For \(\im T<0\), exchange the guesses. This proves the unconditional guarantee in (17).
 
 At the six-dimensional optimum the test yields \(1/2+37\sqrt3/1024\). Evaluating (11) numerically on \(0,5,10,1,6\) gives about \(0.5667659649\), above this witness. That numerical value concerns this particular list.
+
+As a check we also computed (4) in the physical tensor product. For the difference \(X\) of the two product density matrices, its Haar average is the Hilbert--Schmidt projection onto the permutation span. We solved the normal equations for this projection using \(\tr(P_g^\dagger P_h)\) and \(\tr(P_g^\dagger X)\). A permutation preserves the multiset of letters in each basis string. This splits the \(6^5\) dimensions into 252 blocks. Summing their trace norms gives the same success probability to ten decimal places.
 
 \head{23}{References}
 \begin{thebibliography}{99}

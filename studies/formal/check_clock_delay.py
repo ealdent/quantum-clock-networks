@@ -2,9 +2,10 @@
 
 Use actual kets and their inverse-step partners, including a dense change of
 basis and a scalar step phase. The small permutation Gram matrices give an
-independent numerical minimax check. No sampling over candidate detectors.
+independent numerical minimax check. Compare them with the twirled density
+difference on the physical tensor product. No sampling over candidate detectors.
 """
-from functools import lru_cache
+from functools import lru_cache, reduce
 from itertools import combinations, combinations_with_replacement, permutations
 from math import factorial, pi, sqrt
 
@@ -98,6 +99,61 @@ def regular(g, h, dates):
     same(np.trace(k), 0)
     ev = np.linalg.eigvalsh(k)
     return .5 + np.abs(ev).sum() / (4 * factorial(len(dates)))
+
+
+def physical_average(forward, backward):
+    """Use Eq. (4) directly, projecting the physical density difference onto the commutant."""
+    n, d = forward.shape
+    shape = (d,) * n
+    basis = np.arange(d**n).reshape(shape)
+    # Each row lists, for every output word, the input word moved there.
+    actions = np.array([basis.transpose(p).ravel() for p in labels(n)])
+    u, v = (reduce(np.kron, states) for states in (forward, backward))
+    # Hilbert-Schmidt normal equations. Tr(P* Q) counts identical entries.
+    metric = np.array([np.count_nonzero(actions == row, axis=1) for row in actions])
+    rhs = np.array([np.vdot(u[row], u) - np.vdot(v[row], v) for row in actions])
+    # If n > d these matrices are dependent. Only their weighted sum matters.
+    c, _, rank, _ = np.linalg.lstsq(metric, rhs, rcond=1e-11)
+    assert (rank == len(actions)) == (d >= n)
+    same(metric @ c, rhs)
+
+    # The physical operator sum_g c_g P_g preserves the multiset of letters.
+    # Diagonalize all its blocks, including all multiplicities, without a d^(2n) array.
+    sectors = {}
+    for i, word in enumerate(np.ndindex(shape)):
+        sectors.setdefault(tuple(sorted(word)), []).append(i)
+    norm = trace = 0.
+    for indices in sectors.values():
+        idx = np.array(indices)
+        cols = np.searchsorted(idx, actions[:, idx])
+        assert np.array_equal(idx[cols], actions[:, idx])
+        block = np.zeros((len(idx), len(idx)), complex)
+        np.add.at(block, (np.arange(len(idx)), cols), c[:, None])
+        same(block, block.conj().T)
+        eig = np.linalg.eigvalsh(block)
+        norm += np.abs(eig).sum()
+        trace += eig.sum()
+    same(trace, 0)
+    assert norm <= 2 + 1e-11
+    return .5 + norm/4
+
+
+def check_average():
+    """Compare the two trace calculations, including linearly dependent permutations."""
+    scores = {}
+    for d in (2, 3, 6):
+        t = d-1
+        step = splitter(d, sqrt(d/(d+2)), np.exp(-1j*pi/(2*t)))
+        f, b = (orbit(w, np.eye(d)[0], 2*t+1) for w in (step, step.conj().T))
+        triple = [0, t, 2*t]
+        schedules = [triple, triple + [t]]
+        if d > 2:
+            schedules.extend([triple + [1], triple + [1, t+1]])
+        for dates in schedules:
+            score = physical_average(f[dates], b[dates])
+            same(score, regular(gram(f), gram(b), dates))
+            scores[d, tuple(dates)] = score
+    return scores
 
 
 def five_response(states):
@@ -239,6 +295,9 @@ def main():
             print(f"     fixed five ports 0,5,10,1,6  numerical minimax {test:.10f}")
     print(f"Checked {totals[0]} triples including repetitions, {totals[1]} distinct-date "
           f"quartets, {totals[2]} quartets with repeats and {totals[3]} five-date tests.")
+    scores = check_average()
+    print(f"Physical trace norms agree on {len(scores)} schedules in d = 2, 3 and 6."
+          f"  Five ports at d = 6 give {scores[6, (0, 5, 10, 1, 6)]:.10f}.")
     print(f"Same integer step with two generators, imaginary product at spacing 1/8"
           f" is zero or {alias():.10f}.")
 

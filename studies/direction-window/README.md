@@ -58,7 +58,7 @@ Alternatively, `tectonic --untrusted direction-window.tex` runs the required pas
 
 ## Checks in the full checkout
 
-From the repository root, run the numerical example with Python and NumPy, without optimization. The [reference output](../formal/check_clock_delay.txt) includes the fixed five-date numerical optimum separately from the proven lower bound.
+From the repository root, run the numerical example with Python and NumPy, without optimization. The [reference output](../formal/check_clock_delay.txt) includes the fixed five-date numerical optimum separately from the proven lower bound. The [two calculations](../../explainer/index.html#emergence/742) use the orbit Gram matrix and the averaged density operator on the input space, respectively.
 
 ```sh
 python3 studies/formal/check_clock_delay.py

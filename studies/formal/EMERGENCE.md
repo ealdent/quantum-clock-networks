@@ -16107,4 +16107,18 @@ Indeed, write $R_g e_h=e_{hg^{-1}}$ for the right regular action. The functional
 
 By averaging, an invariant effect suffices for minimax success. The matrix $K^{\mathsf T}$ commutes with left translations, so its positive spectral projector lies in the right span. A commuting matrix is determined by its column at the identity. That projector maximizes the functional. Since $K$ has trace zero, the difference of expectations is $\|K\|_1/(2m!)$, giving the stated result with equal priors. The factorial size limits this method to small lists.
 
+### A second calculation on the input space
+
+One can also check [equation (4)](../../explainer/index.html#page/direction/5) without using the regular representation. Let $X$ be the difference of the original product density operators. Haar averaging is the orthogonal projection in the Hilbert–Schmidt inner product onto the span of the permutation operators. Solve the normal equations
+$$
+\begin{aligned}
+ \sum_h A_{gh} c_h &= b_g,\\
+ A_{gh} &= \operatorname{Tr}(P_g^\dagger P_h),\\
+ b_g &= \operatorname{Tr}(P_g^\dagger X).
+\end{aligned}
+$$
+Each $A_{gh}$ counts the basis strings on which the two permutations agree. The right side uses the full tensor product kets. Even if the operators are linearly dependent, all solutions give the same projection $Y=\sum_h c_hP_h$. Each permutation preserves the multiset of letters of a string. The code diagonalizes each such block of $Y$ separately, including every multiplicity, then computes $1/2+\|Y\|_1/4$.
+
+For the five indicated dates in dimension six, this divides a space of dimension $6^5=7776$ into 252 blocks. It gives $0.5667659649$, matching the much smaller $120$ by $120$ calculation. The two routes agree on ten schedules across dimensions two, three and six, including cases with singular $A$. Both use Schur–Weyl duality. This is a numerical test, with no exact five-port optimum asserted.
+
 **Files** [check_clock_delay.py](check_clock_delay.py)
