@@ -14,7 +14,7 @@ Suppose a single state describes the whole network and never changes under its H
 
 The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two writes, a flip and an order. Here a local rule decides **which configurations are coupled**, without a list of events or a designated first site. A history means a pattern of mutually consistent records. The amplitudes refer to configurations, not to a random movie of configurations.
 
-### Thirty-three tests
+### Thirty-eight tests
 
 1. **Selection.** Include inconsistent records and cycles in the basis. Does the lowest energy force a consistent order? [Yes for one local flip rule](../../explainer/index.html#emergence/4). Yet the [range of its responses](../../explainer/index.html#emergence/6) is severely limited.
 2. **Accessible order.** Can distant inputs matter and can we deduce direction after hiding the clocks? On a frustrated ring the answer depends on which records are accessible. [Keeping settings](../../explainer/index.html#proof/ClockNetwork.Records.certified_limit) gives a limiting mean of two certified arrows per three sites. [Hiding them](../../explainer/index.html#proof/ClockNetwork.Records.output_law) can erase every clue to the origin.
@@ -70,6 +70,16 @@ The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two
 32. **What does a sharp measurement cost?** Its [visible energy gaps](../../explainer/index.html#time?lab=rank) determine the [optimal exponent](../../explainer/index.html#emergence/265) for every finite system. This includes degenerate levels and odd rank.
 
 33. **Are two states enough?** A [fixed orthogonal pair](../../explainer/index.html#emergence/273) costs the same exponent even with equal priors and independent lotteries. See the [two-state clock experiment](../../explainer/index.html#time?lab=states).
+
+34. **Copying a phase.** Does the [three-clock limit](../../explainer/index.html#emergence/105) also describe copying a continuously variable phase? The [same tradeoff](../../explainer/index.html#emergence/299) applies to probabilistic cloning, with an additional bound on success.
+
+35. **Earliest signal.** An exact [quiet interval](../../explainer/index.html#emergence/305) would forbid a later signal. An earlier group can carry almost [one part in 28](../../explainer/index.html#emergence/319) of a perfect difference.
+
+36. **Reading a hidden bit.** A [single cutoff](../../explainer/index.html#time?lab=order) and a light can approach 90.02226% success. Requiring a common schedule for both conventions [changes the limit](../../explainer/index.html#emergence/359).
+
+37. **Calendar.** There is a [unique perfect reading](../../explainer/index.html#emergence/361). Yet a bounded number of fresh tests [cannot identify arbitrary dates reliably](../../explainer/index.html#emergence/364).
+
+38. **Orientation.** With two calibrated inputs, [14 differences](../../explainer/index.html#time?lab=direction) recover direction with a uniform error allowance. [Which part of this sign was supplied?](../../explainer/index.html#literature/10)
 
 ### What is given at the start?
 
@@ -8651,6 +8661,8 @@ $$
 The choice of sign and the origin are the same throughout the experiment. Set the signed step by $ah=6.912$, where $a$ is the known nonzero coupling. Each setting is a conserved binary test on the same stationary pair. Use fresh copies to estimate each probability.
 
 **Lean result.** The [14 exact contrasts](../../explainer/index.html#proof/ClockNetwork.LampDirection.stationary) determine both $t$ and the sign. A single decoder recovers the sign with **a positive error margin uniform over all origins**. The [numerical certificate](../../explainer/index.html#emergence/370) gives a concrete tolerance of **0.045 per contrast**. The [date limitation](../../explainer/index.html#emergence/364) still applies to finite trials.
+
+[Change the origin or mirror the inputs in the experiment](../../explainer/index.html#time?lab=direction). The [literature comparison](../../explainer/index.html#literature/10) explains why this question differs from reversing the measurement history of a single system.
 
 **Where the direction comes from.** The phase of the second input, the identity of each preparation and a common scale are calibrated. Conjugating the preparation phases and reversing the parameter together leave the probability data invariant. The experiment tests which way a proposed sequence runs relative to that calibration. It does not establish an absolute future, causal influence between the trials or a thermodynamic arrow.
 

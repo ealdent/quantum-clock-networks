@@ -34,6 +34,7 @@
       <button data-lab="onset" aria-pressed="false">Rare events</button>
       <button data-lab="resolution" aria-pressed="false">Time resolution</button>
       <button data-lab="order" aria-pressed="false">One time bit</button>
+      <button data-lab="direction" aria-pressed="false">Which way?</button>
       <button data-lab="rank" aria-pressed="false">Visible rank</button>
       <button data-lab="states" aria-pressed="false">Two states</button>
     </div>
@@ -1559,6 +1560,53 @@
         <a href="#check/time/check_clock_balanced">Check E →</a>
       </div>
     </div>
+    <div data-pane="direction" hidden>
+      <h3>Which way do the readings run?</h3>
+      <p>At each setting, compare the lamp probabilities on two known inputs. The decoder gets the 14 differences in order. It knows the spacing and the prepared phase. It never sees the starting date.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="dirChart" viewBox="0 0 340 292" role="img" aria-labelledby="dirTitle"></svg>
+          <figcaption><span class="clock-solid">▰ True contrast</span><span class="clock-warm">● Supplied value</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <div class="lab-row" role="group" aria-label="Direction of offsets">
+            <button data-direction="1">Forward</button>
+            <button data-direction="-1">Reversed</button>
+          </div>
+          <label for="dirOrigin">Starting date <output id="dirTime" for="dirOrigin"></output></label>
+          <input id="dirOrigin" type="range" min="-50" max="50" value="3" step="0.1">
+          <label for="dirError">Error per contrast <output id="dirErrorLabel" for="dirError"></output></label>
+          <input id="dirError" type="range" min="0" max="90" step="1" value="0">
+          <div class="lab-row">
+            <button data-direction-error="0">Exact</button>
+            <button data-direction-error="45">At bound</button>
+            <button id="dirFail">Force a miss</button>
+          </div>
+          <label class="lab-check" for="dirMirror"><input type="checkbox" id="dirMirror"> Conjugate the prepared phase</label>
+          <div class="lab-row">
+            <button id="dirReflect">Mirror all three</button>
+            <button id="dirReset">Reset</button>
+          </div>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Actual order</dt><dd id="dirActual"></dd></div>
+        <div><dt>Decoded order</dt><dd id="dirGuess"></dd></div>
+        <div><dt>1,000 × Im J</dt><dd id="dirScore"></dd></div>
+        <div><dt>Within guarantee</dt><dd id="dirSafe"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="dirStatus"></strong><span id="dirNote"></span>
+      </div>
+      <small>At unit coupling, successive settings differ by 6.912. The supplied values add errors in the repeating pattern + + − − and may exceed the physical range. The 0.045 guarantee covers every sign pattern with the calibrated inputs. “Mirror all three” negates the origin, reverses the order and conjugates the dark input. This leaves every probability unchanged.</small>
+      <div class="lab-footer">
+        <a href="#emergence/365">Direction theorem</a>
+        <a href="#emergence/367">Source of the sign</a>
+        <a href="#emergence/370">Error bound</a>
+        <a href="#check/time/check_clock_direction">Check the filters →</a>
+      </div>
+    </div>
+
     <div data-pane="rank" hidden>
       <h3>Which energy gaps cost reference space?</h3>
       <p>One dot is one distinct energy in a working reference. Choose how many independent steps the question connects. A further shift of √5 separates two sectors that the question never mixes.</p>

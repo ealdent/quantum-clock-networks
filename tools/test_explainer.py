@@ -1684,6 +1684,44 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.LampDecision.lamp")
     print("PASS: 22 bounded decoding rates, all earlier group refinements and the reversal", flush=True)
 
+    goto("time?lab=direction")
+    expect(find('[data-pane="direction"] h3')).to_be_in_viewport()
+    expect(find("#dirScore")).to_have_text("+1.295")
+    expect(find("#dirSafe")).to_have_text("Yes")
+    center("#dirChart")
+    capture("clock-direction")
+    for direction, answer, score in ((-1, "Reversed", "−1.295"), (1, "Forward", "+1.295")):
+        find(f'[data-direction="{direction}"]').click()
+        for origin in (-50, -12.3, 0, 1.9, 50, 3):
+            find("#dirOrigin").fill(str(origin))
+            find('[data-direction-error="0"]').click()
+            expect(find("#dirScore")).to_have_text(score)
+            find('[data-direction-error="45"]').click()
+            expect(find("#dirGuess")).to_have_text(answer)
+            expect(find("#dirSafe")).to_have_text("Yes")
+    expect(find("#dirScore")).to_have_text("+0.369")
+    plotted = find("#dirChart g title")
+    observations = plotted.all_text_contents()
+    assert len(observations) == 14
+    find("#dirReflect").click()
+    expect(find("#dirMirror")).to_be_checked()
+    expect(find("#dirSafe")).to_have_text("No")
+    expect(find("#dirActual")).to_have_text("Reversed")
+    expect(find("#dirGuess")).to_have_text("Forward")
+    expect(find("#dirOrigin")).to_have_value("-3")
+    assert plotted.all_text_contents() == observations
+    find("#dirFail").click()
+    expect(find("#dirGuess")).to_have_text("Reversed")
+    expect(find("#dirActual")).to_have_text("Forward")
+    expect(find("#dirSafe")).to_have_text("No")
+    expect(find("#dirScore")).to_have_text("−0.251")
+    find("#dirReset").click()
+    expect(find("#dirScore")).to_have_text("+1.295")
+    find('[data-pane="direction"] a[href="#emergence/365"]').click()
+    find('#detail a[href="#proof/ClockNetwork.LampDirection.stationary"]').first.click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.LampDirection.stationary")
+    print("PASS: phase orientation, 14 mirrored contrasts, bound and noisy miss", flush=True)
+
     goto("time?lab=order")
     expect(find('[data-pane="order"] h3')).to_be_in_viewport()
     expect(find("#cutSelected")).to_have_text("90.022%")
@@ -1799,10 +1837,10 @@ def run(browser, url, screenshots, all_routes):
 
     goto("literature")
     expect(find("#chapters a[aria-current]")).to_have_attribute("href", "#literature")
-    expect(find(".paper-tabs a")).to_have_count(8)
+    expect(find(".paper-tabs a")).to_have_count(9)
     capture("literature")
     refs = set()
-    for n in range(2, 10):
+    for n in range(2, 11):
         find(f'.paper-tabs a[href="#literature/{n}"]').click()
         expect(find(f".paper-tabs [aria-current]:nth-child({n})")).to_be_visible()
         expect(find('.paper-note a[href^="https://"]').first).to_be_visible()
@@ -1810,11 +1848,11 @@ def run(browser, url, screenshots, all_routes):
         assert papers and set(papers) == set(find(".paper-note p a[title], .paper-note li a[title]")
                                              .evaluate_all("nodes => nodes.map(a=>a.href)"))
         refs.update(x.replace("arxiv.org/pdf/", "arxiv.org/abs/") for x in papers)
-    assert len(refs) == 32
+    assert len(refs) == 36
     for term, n in (("Navascues", 2), ("Barycentric programming", 3),
                     ("2302.14066", 4), ("Svozil", 5), ("Fiurasek", 6), ("0407103", 6),
                     ("0412201", 6), ("Hegerfeldt", 8), ("Girard", 9), ("0810.1970", 9),
-                    ("2611.14695", 7)):
+                    ("Hinich", 10), ("2611.14695", 7)):
         goto("library?type=guide&q=" + term.replace(" ", "+"))
         find(f'#results a[href="#literature/{n}"]').click()
         expect(find(f".paper-tabs [aria-current]:nth-child({n})")).to_be_visible()
@@ -1823,7 +1861,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#detail .symbol")).to_have_text("RingResult.six_gap")
     goto("literature/4")
     expect(find(".paper-note h3").first).to_be_visible()
-    print("PASS: nine literature guides, 32 sources, title and author search, ring proof", flush=True)
+    print("PASS: ten literature guides, 36 sources, title and author search, ring proof", flush=True)
 
     goto("time?lab=reservoir")
     find('[data-reservoir-kind="grouped"]').click()
@@ -2095,7 +2133,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#phaseArc .tip")).to_have_count(2)
     center(".prediction")
     capture("mobile-record")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "order", "rank", "states"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "order", "direction", "rank", "states"):
         goto(f"time?lab={name}")
         expect(find(f'[data-pane="{name}"]')).to_be_visible()
         expect(find(f'[data-pane="{name}"] h3')).to_be_in_viewport()
@@ -2149,6 +2187,8 @@ def run(browser, url, screenshots, all_routes):
             center("#resolutionChart")
         if name == "order":
             center("#cutChart")
+        if name == "direction":
+            center("#dirChart")
         if name == "rank":
             center("#rankChart")
         if name == "states":
@@ -2167,7 +2207,7 @@ def run(browser, url, screenshots, all_routes):
         capture("mobile-switch-" + lab)
         fit()
     goto("time")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "order", "rank", "states"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "order", "direction", "rank", "states"):
         find(f'[data-lab="{name}"]').click()
         if name == "register":
             find('[data-pane="register"] summary').click()

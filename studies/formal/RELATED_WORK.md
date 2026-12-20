@@ -28,6 +28,8 @@ The [event-timing comparison](../../explainer/index.html#literature/8) asks whet
 
 The [phase readout comparison](../../explainer/index.html#literature/9) asks how much information a clock label can unlock. It separates standard discrimination and matrix results from a restricted measurement construction.
 
+The [orientation comparison](../../explainer/index.html#literature/10) asks what an observer can learn about direction without a calendar, and which part of the answer is supplied by calibration.
+
 ### How to read this assessment
 
 This is a targeted comparison of papers checked in December 2026. The links open the cited papers online. The explanations, equations and local proof links work offline. The comparisons include preprints, whose claims and numbering can change. A search can miss independent results or different terminology. There is no claim of priority or independent peer review.
@@ -297,3 +299,23 @@ For three coordinates with equal input magnitudes, put $M=uu^\ast-vv^\ast$. Its 
 ### Contribution and limits
 
 The [phase grouping construction](../../explainer/index.html#emergence/335) allows arbitrarily many coefficients when the change between preparations has at most three distinct phases. It preserves both amplitudes on each row and restores all orthogonality conditions. The [16-row example](../../explainer/index.html#emergence/336) applies this to the physical five-band coefficients. These extensions and the [loss for a perfect target](../../explainer/index.html#emergence/332) are the more specific results to compare with future work. The Helstrom bound and the three-coordinate existence theorem are established background. A free phase decomposition by itself supplies no real time labels. The [physical transfer theorem](../../explainer/index.html#emergence/340) uses the particular 28-band relations, approximate recurrence, an exact finite repair and a reduction to at most 745 distinct times. The result is a supremum at every earlier cutoff.
+
+## 10. Can direction survive an unknown date?
+
+The [experiment](../../explainer/index.html#time?lab=direction) presents two stationary preparations at 14 settings of a conserved detector. The observer knows how much the setting changes at each step and the relative phases of the inputs. Which way do the readings run?
+
+### Why a date can be hard to recover
+
+[Hall · 0803.3721](https://arxiv.org/abs/0803.3721 "Almost-periodic time observables for bound quantum systems") develops canonical time observables for discrete spectra using almost-periodic probability measures. In our finite setting, the probabilities are sums of finitely many oscillations. Their approximate returns are familiar. Our [unbounded date test](../../explainer/index.html#emergence/364) gives a consequence for decision making. With a bounded number of fresh binary tests, feedback and freedom to change the detector, the worst-case guarantee remains blind guessing among equally likely candidates whose locations can be chosen arbitrarily far apart. This concerns a uniform guarantee over candidate lists.
+
+### Why a sign can survive
+
+[Bendory, Boumal, Ma, Zhao and Singer · 1705.00641](https://arxiv.org/abs/1705.00641 "Bispectrum Inversion with Application to Multireference Alignment") recover signals from noisy circular translations using shift-invariant features including the bispectrum. Multiplying three Fourier coefficients at frequencies that add to zero cancels a common shift. Conjugation reverses the sign of their imaginary product component.
+
+[Hinich and Rothman · 1998](https://doi.org/10.1017/S136510059800604X "Frequency-Domain Test of Time Reversibility") use the imaginary part of the bispectrum to test time reversibility. Their proposition on p. 74 gives a necessary condition for a reversible stationary stochastic process under their regularity assumptions. Our stationary **quantum state** supplies a deterministic curve of probabilities indexed by the detector setting. The [three coefficients](../../explainer/index.html#emergence/367) refer to this curve. Neither bispectral shift cancellation nor the use of the imaginary part to test reversal originates here.
+
+### Which arrow is being tested?
+
+[Dressel, Chantasri, Jordan and Korotkov · 1610.03818](https://arxiv.org/abs/1610.03818 "Arrow of Time for Continuous Quantum Measurement") compare likelihoods of forward and backward hypotheses for monitoring a quantum system. The record of interventions on one evolving system matters there. In our experiment every trial can use a fresh copy. The 14 settings can be visited in any laboratory order provided their indices are retained.
+
+**Contribution in this collection.** For the five occupied bands of a specified stationary pair, the [exact data](../../explainer/index.html#emergence/365) identify both origin and direction. The [certified tolerance](../../explainer/index.html#emergence/370) for direction is independent of the origin. The phase of the calibrated preparation fixes the sign. Mirroring the phase together with the date and direction leaves all the measured probabilities unchanged. This test gives no preferred future in the absence of such a convention.

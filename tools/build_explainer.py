@@ -220,7 +220,8 @@ def literature():
     filename = "RELATED_WORK.md"
     labels = [("", "Overview"), ("time", "Measurement cost"), ("time", "Reflections"),
               ("time", "Packing"), ("time", "Agreement"), ("time", "Phase cloning"),
-              ("cost", "Ring readout"), ("time", "Event timing"), ("time", "Phase readout")]
+              ("cost", "Ring readout"), ("time", "Event timing"), ("time", "Phase readout"),
+              ("time", "Orientation")]
     result = []
     for (book_key, label), (n, title, body) in zip(labels, numbered_notes(filename), strict=True):
         entry = note(filename, n, title, body, citations=True)
@@ -260,6 +261,17 @@ def decoding():
     if len(rows) != 22:
         raise ValueError("Expected two schedules with eleven resolutions each")
     return {name: [rows[name, k] for k in range(11)] for name in ("short", "long")}
+
+
+def direction_filters():
+    """The three certified real-linear filters, in ordered-pair notation."""
+    pairs = ("01", "13", "30")
+    with (ROOT / "studies/formal/clock_direction.tsv").open() as src:
+        rows = list(csv.DictReader(src, delimiter="\t"))
+    if [int(row["k"]) for row in rows] != list(range(14)):
+        raise ValueError("Missing direction samples")
+    return [[[int(row[f"{pair}_{component}"])/10**12 for component in ("re", "im")]
+             for row in rows] for pair in pairs]
 
 
 def cut_curves():
@@ -327,6 +339,7 @@ def archive():
     data["clocks"]["discrimination"] = discrimination()
     data["clocks"]["decoding"] = decoding()
     data["clocks"]["cuts"] = cut_curves()
+    data["clocks"]["direction"] = direction_filters()
     data["literature"] = literature()
     data["ring"] = derivation(data, "cost", "RING_COST.md")
     data["emergence"] = derivation(data, "time", "EMERGENCE.md")

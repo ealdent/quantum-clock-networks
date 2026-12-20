@@ -1895,10 +1895,13 @@ function createClockLab(clocks) {
   }
   stationaryReadings();
 
+  function darkPhases([x,y]) {
+    const z=1-x-y, l=(y*y-x*x-z*z)/(2*z), h=Math.sqrt(x*x-l*l);
+    return [Math.atan2(h,l), Math.atan2(-h,-z-l), 0, 0, 0];
+  }
   function concealedBit() {
     const w=readingBlocks["010"][1], [x,y]=w, z=1-x-y;
-    const l=(y*y-x*x-z*z)/(2*z), h=Math.sqrt(x*x-l*l);
-    const alpha=Math.atan2(h,l), beta=Math.atan2(-h,-z-l);
+    const [alpha,beta]=darkPhases(w);
     const turn=get("concealTurn"), lost=w.reduce((s,t)=>s+t*t,0);
     function render() {
       const f=+turn.value/100, a=f*alpha, b=f*beta;
@@ -2570,6 +2573,92 @@ function createClockLab(clocks) {
     select();
   }
   cutLab();
+
+  function directionLab() {
+    const [energies,weights]=readingBlocks["010"], phases=darkPhases(weights);
+    const origin=get("dirOrigin"), error=get("dirError"), mirror=get("dirMirror");
+    const label=sign=>sign===1?"Forward":sign===-1?"Reversed":"Tie";
+    const signed=(v,n)=>(v<0?"−":v>0?"+":"")+Math.abs(v).toFixed(n);
+    let direction=1;
+    function intensity(t,source) {
+      let re=0, im=0;
+      weights.forEach((w,i)=>{
+        const angle=source*phases[i]-energies[i]*t;
+        re+=w*Math.cos(angle);
+        im+=w*Math.sin(angle);
+      });
+      return re*re+im*im;
+    }
+    // Only the supplied contrasts and the three fixed filters enter this decision.
+    function decode(values) {
+      const lines=clocks.direction.map(row=>row.reduce(([re,im],[a,b],k)=>
+        [re+a*values[k],im+b*values[k]],[0,0]));
+      const product=lines.reduce(([x,y],[u,v])=>[x*u-y*v,x*v+y*u],[1,0]);
+      return 1000*product[1];
+    }
+    function render() {
+      const delta=+error.value/1000;
+      const ideal=ints(14).map(k=>{
+        const t=+origin.value+direction*6.912*k;
+        return intensity(t,0)-intensity(t,mirror.checked?-1:1);
+      });
+      const observed=ideal.map((c,k)=>c+(k%4<2?delta:-delta));
+      const score=decode(observed), guess=Math.sign(score), safe=!mirror.checked && delta<=.045;
+      const yes=direction===guess;
+      const y=c=>97-80*c;
+      const points=ideal.map((c,k)=>{
+        const x=38+22*k, z=observed[k];
+        return `<g><title>Setting ${k}, true ${signed(c,4)}, supplied ${signed(z,4)}</title>
+          <rect x="${x-6}" width="12" y="${y(Math.max(0,c))}" height="${80*Math.abs(c)}" rx="2" fill="var(--sea)"/>
+          <circle cx="${x}" cy="${y(z)}" r="4.2" fill="var(--rust)" stroke="#fff" stroke-width="1"/>
+          <text x="${x}" y="200" font-size="13">${k}</text></g>`;
+      }).join("");
+      const dx=133*score/Math.max(2,Math.abs(score));
+      get("dirChart").innerHTML=`<title id="dirTitle">Fourteen contrasts. Decoded order is ${label(guess).toLowerCase()}.</title>
+        <path d="M26 17 H334 M26 177 H334" class="lab-track"/>
+        <path d="M26 97 H334" stroke="#829b90"/>
+        <g font-size="13"><text x="12" y="21">1</text><text x="12" y="101">0</text><text x="12" y="181">−1</text></g>
+        ${points}
+        <text x="180" y="219" class="lab-index">Setting</text>
+        <path d="M37 251 H303" stroke="#d6e5dc" stroke-width="9" stroke-linecap="round"/>
+        <path d="M170 251 h${dx}" stroke="var(--sea)" stroke-width="9"/>
+        <path d="M170 239 V263" stroke="var(--deep)" stroke-width="1.5"/>
+        <circle cx="${170+dx}" cy="251" r="7" fill="var(--deep)" stroke="#fff" stroke-width="1.5"/>
+        <g class="lab-index"><text x="70" y="281">Reversed</text><text x="170" y="281">0</text><text x="270" y="281">Forward</text></g>`;
+      each("[data-direction]",b=>b.setAttribute("aria-pressed",String(+b.dataset.direction===direction)));
+      each("[data-direction-error]",b=>b.setAttribute("aria-pressed",String(b.dataset.directionError===error.value)));
+      set("dirTime",signed(+origin.value,1));
+      set("dirErrorLabel",delta.toFixed(3));
+      set("dirScore",score && Math.abs(score)<.0005?signed(score*1e6,2)+" × 10⁻⁶":signed(score,3));
+      set("dirActual",label(direction));
+      set("dirGuess",label(guess));
+      set("dirSafe",safe?"Yes":"No");
+      set("dirStatus",mirror.checked?"The calibration changed.":safe?"The sign is protected.":!guess?"The decoder is tied.":yes?"Still correct, outside the bound.":"The decoder picked the wrong direction.");
+      set("dirNote",mirror.checked?"The decoder still assumes the original phase. Mirror all three settings together to keep the same observations while changing the correct answer.":
+        safe?"Slide the starting date. It changes the individual readings, but their filtered product keeps the same sign.":
+        "The error exceeds 0.045. This particular pattern can flip the sign at some starting dates. Return to the bound to restore the guarantee.");
+    }
+    function preset(amount) {
+      direction=1;
+      mirror.checked=false;
+      origin.value=3;
+      error.value=amount;
+      render();
+    }
+    each("[data-direction]",b=>b.onclick=()=>{direction=+b.dataset.direction;render();});
+    each("[data-direction-error]",b=>b.onclick=()=>{error.value=b.dataset.directionError;render();});
+    get("dirFail").onclick=()=>preset(75);
+    get("dirReflect").onclick=()=>{
+      direction*=-1;
+      origin.value=-origin.value;
+      mirror.checked=!mirror.checked;
+      render();
+    };
+    get("dirReset").onclick=()=>preset(0);
+    origin.oninput=error.oninput=mirror.onchange=render;
+    render();
+  }
+  directionLab();
 
   function rank() {
     const input = get("rankLength");
