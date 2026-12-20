@@ -64,7 +64,8 @@
     [323, "Label counts"], [324, "Label entropy"], [325, "Two schedules"], [326, "Best decoder"],
     [327, "Time grouping"], [328, "Ranking reversal"],
     [329, "Overlap bound"], [330, "Five lamp weights"], [331, "Probability ceiling"], [332, "Price of a perfect reading"],
-    [333, "Free phase choices"], [334, "Four-row solution"], [335, "Three phase groups"], [336, "Sixteen ideal rows"]
+    [333, "Free phase choices"], [334, "Four-row solution"], [335, "Three phase groups"], [336, "Sixteen ideal rows"],
+    [337, "Restoring all 28 bands"], [338, "Exact correction"], [339, "745 labels"], [340, "Sharp time and lamp limit"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

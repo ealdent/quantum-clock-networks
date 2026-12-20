@@ -1522,3 +1522,22 @@ time	ClockLampFrameExpand	3,4,12,13,14	Where does cross-group orthogonality come
 time	ClockLampFramePreserve	3,4,12,13,14	Does grouping change the objective?	Both amplitudes, their overlap and the gain agree under the expansion.
 time	ClockLampFrameResult	3,4,12,13,14	What is the exact optimum for three phase classes?	The maximum over complete patterns equals the overlap bound in every finite dimension.
 time	ClockLampFrameFive	3,4,12,13,14	Does the stationary bit fit the phase grouping theorem?	Two separate rotations and one unchanged tail give a complete ideal pattern.
+time	ClockLampOrbitPatch	3,4,12,13,14	Which phase changes obey the energy relations?	Arbitrary changes on the five active bands with their common mean removed.
+time	ClockLampOrbitTag	3,4,12,13,14	Why replace five integers by 12/5?	It preserves their sum and creates no coincidences with the other 23 integers.
+time	ClockLampOrbitAngles	3,4,12,13,14	Why can each new row be approached?	Every integer energy relation still vanishes on its angles.
+time	ClockLampOrbitFill	3,4,12,13,14	Do the unused levels see a complete measurement?	The independent code rotation kills all correlations outside the active group.
+time	ClockLampOrbitExposure	3,4,12,13,14	Do the additional rotations alter the signal?	Both lamp amplitudes acquire the same unit factor.
+time	ClockLampOrbitVisit	3,4,12,13,14	Can all visits precede an arbitrary cutoff?	Each compatible phase target can be approached in an interval ending before that cutoff.
+time	ClockLampOrbitDefect	3,4,12,13,14	How large is the moment error?	At most twice the phase tolerance for every nonzero gap.
+time	ClockLampOrbitBudget	3,4,12,13,14	Why is positivity preserved?	The constant frequency contributes one, and the other moments have a uniform upper bound.
+time	ClockLampOrbitRepair	3,4,12,13,14	What cancels the errors?	An earlier auxiliary rule reproduces the visited moments and subtracts their retained fraction.
+time	ClockLampOrbitCombine	3,4,12,13,14	Does the finite rule satisfy the full moment equations?	The two contributions cancel on every required gap at each finite tolerance.
+time	ClockLampOrbitStability	3,4,12,13,14	How sensitive is the signal to phase error?	The change in each squared amplitude is at most twice the phase tolerance times the squared sum of coefficient magnitudes.
+time	ClockLampOrbitScore	3,4,12,13,14	Can the correction ruin the score?	Its direct contribution is nonnegative, leaving a lower bound from the visited rows.
+time	ClockLampOrbitDescent	3,4,12,13,14	How can one weight be removed without harming the objective?	Choose a signed dependence that preserves moments and moves the reward in the desired direction.
+time	ClockLampOrbitSparse	3,4,12,13,14	Why does the elimination terminate?	Every step strictly decreases the number of positive weights.
+time	ClockLampOrbitSelect	3,4,12,13,14	How many distinct readings are needed?	The linearly independent columns fit into 745 real dimensions.
+time	ClockLampOrbitRate	3,4,12,13,14	What is lost at finite phase tolerance?	A linear bound covers the visit, reweighting and compression together.
+time	ClockLampOrbitTransfer	3,4,12,13,14	Does the real time restriction reduce the supremum?	The upper bounds are identical for every equal-weight pair on the five-band block.
+time	ClockLampOrbitPhysical	3,4,12,13,14	How does the supremum transfer to reported data?	Each scheduled table is realized by a conserved joint measurement with an optimal decoder.
+time	ClockLampOrbitClock	3,4,12,13,14	What can an observer learn from earlier labels?	One fixed locally indistinguishable stationary pair has the same sharp success supremum at every cutoff.

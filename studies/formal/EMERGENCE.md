@@ -8134,3 +8134,75 @@ $$
 **Physical limitation.** These are phases on five coordinates. The physical measurement requires a real time for each row and exact completeness on all 28 energy levels, including the 23 unoccupied levels. Neither requirement follows just from attaining the five-coordinate bound.
 
 **Files** [ClockLampFrameFive.lean](ClockLampFrameFive.lean) · [check_clock_frame.py](check_clock_frame.py)
+
+## 337. Putting the other 23 bands back
+
+We want to realize a complete five-band phase pattern on the [actual spectrum](../../explainer/index.html#emergence/330). There are two obstacles. The extra coordinates must be uncorrelated with everything else, and each row must respect all integer relations of the 28 energies to be approachable by a real clock reading.
+
+**First keep the five relative phases.** For a row $z$, take its five arguments, subtract their mean and pad the other coordinates with zeros. In every integer relation on the spectrum, [the five coefficients agree](../../explainer/index.html#proof/ClockNetwork.LampOrbit.uniform). The centered angles therefore contribute zero to every relation. Subtracting the mean multiplies the row by a common phase, invisible to the lamp.
+
+**Then decorrelate the remaining bands.** Start with the [integer assignment](../../explainer/index.html#emergence/321) and replace the five occupied entries by their mean $12/5$. Their sum stays fixed. The remaining 23 entries are distinct integers, all different from $12/5$. Call this [modified assignment](../../explainer/index.html#proof/ClockNetwork.LampOrbit.fits) $c$. Add $t c_i$ to each angle, drawing $t$ independently from a complete finite phase schedule for the distinct values of $c$.
+
+All cross terms between different assigned values now average to zero. Within the group at $12/5$, the original pattern already supplied zero cross terms. This gives [exact completeness](../../explainer/index.html#proof/ClockNetwork.LampOrbit.all) on all 28 bands. Each original row keeps [exactly its lamp score](../../explainer/index.html#proof/ClockNetwork.LampOrbit.unchanged).
+
+This construction still uses an auxiliary angle. Its role is to specify a finite collection of compatible rows that can be approached by real clock readings.
+
+**Files** [ClockLampOrbitPatch.lean](ClockLampOrbitPatch.lean) · [ClockLampOrbitTag.lean](ClockLampOrbitTag.lean) · [ClockLampOrbitAngles.lean](ClockLampOrbitAngles.lean) · [ClockLampOrbitFill.lean](ClockLampOrbitFill.lean) · [ClockLampOrbitExposure.lean](ClockLampOrbitExposure.lean)
+
+## 338. Replacing ideal phases by real readings without losing completeness
+
+Fix a nonzero coupling $a$, a phase tolerance $\varepsilon>0$ and any real cutoff $z$. For each compatible ideal row, [choose a time](../../explainer/index.html#proof/ClockNetwork.LampOrbit.visits) $r_k<z$ whose 28 phases are within $\varepsilon$ of their targets. There is no condition on the order or separation of the times. The estimate does not bound how far into the past the search may have to go.
+
+Each pair product changes by at most $2\varepsilon$. With row probabilities $q_k$ summing to one, the same bound holds for every [unwanted frequency moment](../../explainer/index.html#proof/ClockNetwork.LampOrbit.defect).
+
+**An exact correction.** Write $\Lambda$ for the at most 745 signed clock frequencies including zero. Take a second complete finite rule for $\Lambda$, also before the cutoff, with probabilities $b_j$ at times $s_j$. Define
+$$
+ \begin{aligned}
+ K(t,s)&=\sum_{\omega\in\Lambda}e^{i\omega(t-s)},\\
+ H(s)&=\sum_k q_k\,\mathrm{Re}\,K(r_k,s),\\
+ \lambda&=\frac{1}{1+1491\varepsilon}.
+ \end{aligned}
+$$
+
+Give the visited rows weights $\lambda q_k$. Add the auxiliary rows with weights $b_j(1-\lambda H(s_j))$. The [envelope](../../explainer/index.html#proof/ClockNetwork.LampOrbit.envelope) $H\le 1+1490\varepsilon$ makes each weight strictly positive. The [reproducing identity](../../explainer/index.html#proof/ClockNetwork.LampOrbit.reproduces) says the $b_jH(s_j)$ have exactly the same moments on $\Lambda$ as the unscaled visits. Thus the adjusted rule has [unit total weight](../../explainer/index.html#proof/ClockNetwork.LampOrbit.remainder) and [exact cancellation](../../explainer/index.html#proof/ClockNetwork.LampOrbit.exact_gap) of every nonzero clock gap.
+
+Only the desired score is approximated. Each finite measurement satisfies all its normalization and conservation conditions exactly.
+
+**Files** [ClockLampOrbitVisit.lean](ClockLampOrbitVisit.lean) · [ClockLampOrbitDefect.lean](ClockLampOrbitDefect.lean) · [ClockLampOrbitBudget.lean](ClockLampOrbitBudget.lean) · [ClockLampOrbitRepair.lean](ClockLampOrbitRepair.lean) · [ClockLampOrbitCombine.lean](ClockLampOrbitCombine.lean)
+
+## 339. Why 745 distinct readings suffice
+
+The many auxiliary rows in the [exact correction](../../explainer/index.html#emergence/338) can be discarded or reweighted without reducing the score. This step applies to **any real reward assigned to each time**.
+
+Place each time's 372 complex gap phases in a column and append a real 1. The real dimension is $2\cdot372+1=745$. A dependence among columns gives a signed change of weights that preserves every moment, including normalization. Choose its sign so the expected reward cannot fall. [Move along that direction](../../explainer/index.html#proof/ClockNetwork.LampOrbit.descend) until the first weight reaches zero, then remove all zero weights.
+
+The [remaining columns](../../explainer/index.html#proof/ClockNetwork.LampOrbit.sparse) are eventually linearly independent. Hence the reduced rule has [at most 745 distinct times](../../explainer/index.html#proof/ClockNetwork.LampOrbit.sparse_rule), chosen from the original times. This is a sufficient count, with no claim of minimality.
+
+For this problem the reward at a time is half the absolute difference of the two lamp probabilities. Denote the ideal gain by $G$, the final gain by $G'$ and $C_u=\sum_j|u_j|$, with the analogous $C_v$. Each amplitude changes by at most $\varepsilon$ times its respective $C$. The [score estimate](../../explainer/index.html#proof/ClockNetwork.LampOrbit.quantitative) is
+$$
+ G-G'\le\varepsilon\left(C_u^2+C_v^2+1491\mu\right).
+$$
+The first two terms account for the visits. The last term bounds the loss from their reduced weight. The correction contributes nonnegative reward. The number of readings stays bounded even as the tolerated error tends to zero.
+
+**Files** [ClockLampOrbitStability.lean](ClockLampOrbitStability.lean) · [ClockLampOrbitScore.lean](ClockLampOrbitScore.lean) · [ClockLampOrbitDescent.lean](ClockLampOrbitDescent.lean) · [ClockLampOrbitSparse.lean](ClockLampOrbitSparse.lean) · [ClockLampOrbitSelect.lean](ClockLampOrbitSelect.lean) · [ClockLampOrbitRate.lean](ClockLampOrbitRate.lean)
+
+## 340. A sharp success limit for a stationary hidden bit
+
+**The result.** There is a fixed pair of equally likely stationary preparations for which each subsystem separately reveals nothing about the bit. With the specified joint time and lamp record, the supremum of the probability of guessing correctly is
+$$
+ S_*=\frac12+\mu\simeq 0.900222613186.
+$$
+The [formula for $\mu$](../../explainer/index.html#emergence/331) uses just the five lamp weights. Lean [proves the physical statement](../../explainer/index.html#proof/ClockNetwork.LampOrbit.stationary) for normalized sources, at least two ticks, the given source energy pair and every nonzero coupling of either sign. The pair is chosen once, before the coupling, schedule and decoder.
+
+The same supremum holds in both cases.
+
+- Allow every finite complete phase schedule and any randomized decoder using its time and lamp record.
+- Require at most 745 distinct real times and put **all of them strictly before any chosen cutoff**.
+
+The free-phase solution gives the upper bound. The [transfer theorem](../../explainer/index.html#proof/ClockNetwork.LampOrbit.equivalent) identifies the upper bounds for both problems on these five bands. The visited and corrected rules have [the required conserved realizations](../../explainer/index.html#proof/ClockNetwork.LampOrbit.sharp), and their scores can approach the free-phase value arbitrarily closely.
+
+**Endpoint question.** The theorem establishes a supremum. A schedule assigning positive probability to the perfectly informative time zero falls strictly short by the [target penalty](../../explainer/index.html#emergence/332). Exact attainment without that time is a separate question.
+
+**Meaning for time.** A time label can reveal a stationary correlation even when the whole schedule lies on one side of a putative event. This is a comparison of measurements on alternative preparations. It supplies neither a sequence of interventions on one system nor a signal from the future. See the [literature comparison](../../explainer/index.html#literature/9).
+
+**Files** [ClockLampOrbitTransfer.lean](ClockLampOrbitTransfer.lean) · [ClockLampOrbitPhysical.lean](ClockLampOrbitPhysical.lean) · [ClockLampOrbitClock.lean](ClockLampOrbitClock.lean)
