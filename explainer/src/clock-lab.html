@@ -39,6 +39,7 @@
       <button data-lab="horizon" aria-pressed="false">Dates &amp; direction</button>
       <button data-lab="frame" aria-pressed="false">Three stationary pairs</button>
       <button data-lab="lag" aria-pressed="false">Cost of calibration</button>
+      <button data-lab="relative" aria-pressed="false">Compare directions</button>
       <button data-lab="rank" aria-pressed="false">Visible rank</button>
       <button data-lab="states" aria-pressed="false">Two states</button>
     </div>
@@ -1926,6 +1927,63 @@
         <a href="#emergence/671">Signal powers →</a>
         <a href="#emergence/672">Reproduce the table →</a>
         <a href="#check/time/check_clock_calibration">Exact and matrix checks →</a>
+      </div>
+    </div>
+    <div data-pane="relative" hidden>
+      <h3>Can two clocks agree on direction?</h3>
+      <p>Each clock supplies three stationary pairs at offsets −<i>s</i>, 0 and +<i>s</i>, or the reverse. The two signs are fair and independent. Both clocks have the same hidden probability <i>p</i> of occupying the higher energy level. A separate unknown basis hides each clock’s axes.</p>
+      <h4>1 · Compare two sets of readings</h4>
+      <div class="lab-body">
+        <figure>
+          <svg id="relDials" viewBox="0 0 340 254" role="img" aria-labelledby="relDialsTitle"></svg>
+          <figcaption>Source phases before shuffling. The signed numbers are the imaginary triple traces.</figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="relP"><span>Population <i>p</i></span><output id="relPop" for="relP"></output></label>
+          <input id="relP" type="range" min="0" max="1" step="any" value="0.21132486540518713">
+          <label for="relStep"><span>Step <i>s</i></span><output id="relAngle" for="relStep"></output></label>
+          <input id="relStep" type="range" min="0" max="180" step="1" value="120">
+          <div class="lab-row" role="group" aria-label="Direction settings">
+            <button id="relPeak">Best angles</button>
+            <button id="relMirror">Mirror both</button>
+            <button id="relBalance">Balance</button>
+          </div>
+          <label class="lab-check"><input id="relReverse" type="checkbox">Reverse clock B</label>
+          <small>Mirror both exchanges the two energy populations on each clock. Reverse B changes one true sign. Neither setting is shown to the detector.</small>
+        </div>
+      </div>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="relTruth"></strong><span id="relProduct"></span>
+      </div>
+      <h4>2 · Hide the wiring</h4>
+      <p>Each meter gives one bit. Call the directions equal if the two bits match. A common shuffle can hide both individual signs. A mismatch in permutation parity reverses the comparison signal.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="relPlot" viewBox="0 0 340 223" role="img" aria-labelledby="relPlotTitle"></svg>
+          <figcaption>Best guaranteed success as the allowed mismatch rate grows. A fair guess scores 50%.</figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="relCap">Mismatch cap <output id="relLimit" for="relCap"></output></label>
+          <input type="range" id="relCap" min="0" max="100" step="1" value="0">
+          <div class="lab-row" role="group" aria-label="Wiring examples">
+            <button data-rel-cap="0">Matched</button>
+            <button data-rel-cap="10">One in ten</button>
+            <button data-rel-cap="50">Fair swap</button>
+          </div>
+          <div class="lab-stat" aria-live="polite" aria-atomic="true">
+            <strong id="relScore"></strong><span id="relMatched"></span>
+            <span id="relPolicy"></span>
+          </div>
+          <small>The slider sets an upper bound. If an exchange were certain and known, the observer could reverse the answer.</small>
+        </div>
+      </div>
+      <p>Try the mirror. Both nonzero marks change sign together and the comparison survives. If the source secretly chooses between the two mirror populations with equal odds, any guess of one sign alone has a worst-case ceiling of 50%. The best comparison reaches 13/24.</p>
+      <div class="lab-footer">
+        <a href="#emergence/678">Wiring threshold →</a>
+        <a href="#emergence/681">Why six inputs →</a>
+        <a href="#emergence/688">More energy levels →</a>
+        <a href="#emergence/690">Mirror ambiguity →</a>
+        <a href="#check/time/check_clock_comparison">Matrix check →</a>
       </div>
     </div>
     <div data-pane="rank" hidden>

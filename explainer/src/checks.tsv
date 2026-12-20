@@ -117,3 +117,4 @@ time	check_clock_detune	3,4,12,13,14	Check sixteen calibrated dates by matrix pr
 time	check_clock_axes	3,4,12,13,14	Compute stationary pair matrices, verify the two fixed source marginals and compare cycle outcomes with the basis-invariant optimum.
 time	check_clock_calibration	3,4,12,13,14	Check all three integer tables, synthesize finite lotteries with rational coefficients and compare cycle and swap measurements on stationary pairs.
 time	check_clock_degrees	3,4,12,13,14	Recover all seven signal profiles by rational simplex and compare all ten decisive integer tables with the Lean sources.
+time	check_clock_comparison	3,4,12,13,14	Check 3,168 sign and permutation cases, optimize 22 twirled six-input tests, and reconstruct five spectra from the short grid.

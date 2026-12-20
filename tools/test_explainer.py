@@ -1803,6 +1803,52 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#detail h1")).to_contain_text("full cost curve")
     print("PASS: calibrated and hidden steps, 49 budgets and powers, 21 scaled lists, mirrors and near-zero gains", flush=True)
 
+    goto("time?lab=relative")
+    expect(find('[data-pane="relative"] h3')).to_be_in_viewport()
+    expect(find("#relScore")).to_have_text("Guaranteed · 54.17%")
+    expect(find("#relMarkA")).to_have_text("+0.2500")
+    center("#relDials")
+    capture("clock-relative")
+    find("#relMirror").click()
+    expect(find("#relMarkA")).to_have_text("−0.2500")
+    expect(find("#relMarkB")).to_have_text("−0.2500")
+    expect(find("#relScore")).to_have_text("Guaranteed · 54.17%")
+    find("#relReverse").check()
+    expect(find("#relMarkB")).to_have_text("+0.2500")
+    expect(find("#relTruth")).to_contain_text("45.83%")
+    find('[data-rel-cap="10"]').click()
+    expect(find("#relScore")).to_have_text("Guaranteed · 53.33%")
+    expect(find("#relPolicy")).to_contain_text("80%")
+    center("#relPlot")
+    capture("clock-wiring")
+    find('[data-rel-cap="50"]').click()
+    expect(find("#relPolicy")).to_contain_text("fair swap")
+    expect(find("#relScore")).to_have_text("Guaranteed · 50.00%")
+    find("#relPeak").click()
+    expect(find("#relReverse")).not_to_be_checked()
+    find("#relBalance").click()
+    expect(find("#relProduct")).to_contain_text("Equal populations")
+    rows = (ROOT / "studies/formal/check_clock_comparison.txt").read_text().splitlines()
+    assert len(rows[1:12]) == 11
+    for row in rows[1:12]:
+        setting, result = row.split("|")
+        pop, angle, bound = setting.split()
+        mark, matched, score = map(float, result.split())
+        find("#relP").fill(pop)
+        find("#relStep").fill(angle)
+        find("#relCap").fill(str(round(100*float(bound))))
+        expect(find("#relScore")).to_have_text(f"Guaranteed · {score:.2%}")
+        expect(find("#relMatched")).to_have_text(f"Matched wiring · {matched:.2%}")
+        expected = f"{mark:+.4f}".replace("-", "−") if mark else "0"
+        expect(find("#relMarkA")).to_have_text(expected)
+    find("#relPeak").click()
+    find("#relStep").fill("1")
+    expect(find("#relScore")).to_contain_text("50% +")
+    find("#relPeak").click()
+    find('[data-pane="relative"] a[href="#emergence/690"]').click()
+    expect(find("#detail h1")).to_contain_text("Agreement without")
+    print("PASS: mirror ambiguity, reversing one clock, wiring threshold and 11 six-input optima", flush=True)
+
     goto("time?lab=rank")
     expect(find("#rankD")).to_have_text("63")
     expect(find("#rankRaw")).to_have_text("243")
@@ -2411,7 +2457,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#phaseArc .tip")).to_have_count(2)
     center(".prediction")
     capture("mobile-record")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "order", "direction", "band", "horizon", "frame", "lag", "rank", "states"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "order", "direction", "band", "horizon", "frame", "lag", "relative", "rank", "states"):
         goto(f"time?lab={name}")
         expect(find(f'[data-pane="{name}"]')).to_be_visible()
         expect(find(f'[data-pane="{name}"] h3')).to_be_in_viewport()
@@ -2481,6 +2527,8 @@ def run(browser, url, screenshots, all_routes):
             center("#axesBall")
         if name == "lag":
             center("#lagGrid")
+        if name == "relative":
+            center("#relDials")
         if name == "rank":
             center("#rankChart")
         if name == "states":
@@ -2499,7 +2547,7 @@ def run(browser, url, screenshots, all_routes):
         capture("mobile-switch-" + lab)
         fit()
     goto("time")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "order", "direction", "band", "horizon", "frame", "lag", "rank", "states"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "order", "direction", "band", "horizon", "frame", "lag", "relative", "rank", "states"):
         find(f'[data-lab="{name}"]').click()
         if name == "register":
             find('[data-pane="register"] summary').click()

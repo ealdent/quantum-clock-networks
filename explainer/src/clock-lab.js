@@ -3241,5 +3241,79 @@ function createClockLab(clocks) {
     curve();
   }
   calibrationExperiment();
+  function directionComparison() {
+    const pop=get("relP"), step=get("relStep"), cap=get("relCap"), reverse=get("relReverse");
+    const peak=(1-1/Math.sqrt(3))/2, sea="var(--sea)", rust="var(--rust)";
+    const number=v=>!v ? "0" : Math.abs(v)<.00005 ? v.toExponential(2) : v.toFixed(4);
+    const signed=v=>(v>0 ? "+" : v<0 ? "−" : "")+number(Math.abs(v));
+    const score=g=>g && Math.abs(g)<.00005 ? (g>0?"50% + ":"50% − ")+(100*Math.abs(g)).toExponential(2)+" pp" : pct(.5+g);
+
+    function circles(p, angle, m, flipped) {
+      const side=flipped ? -1 : 1, radius=104*Math.sqrt(p*(1-p));
+      const hand=(x, sign, label, ink)=>{
+        const dots=[-1,0,1].map(i=>[x+radius*Math.sin(i*angle*sign),101-radius*Math.cos(i*angle)]);
+        const positions=dots.map(p=>p.join(",")).join(" ");
+        const crowded=dots.some(([cx,cy],i)=>{
+          const [dx,dy]=dots[(i+1)%3];
+          return Math.hypot(cx-dx,cy-dy)<23;
+        });
+        return `<text x="${x}" y="18" font-weight="650" font-size="15">Clock ${label} · ${sign===1?"positive":"negative"}</text>
+          <circle cx="${x}" cy="101" r="52" fill="#f7f8f1" stroke="#a8bfb6" stroke-dasharray="3 3"/>
+          <circle cx="${x}" cy="101" r="${radius}" fill="none" stroke="#8ca9a3"/>
+          <polygon points="${positions}" fill="${ink}" fill-opacity=".10" stroke="${ink}" stroke-width="1.5"/>
+          ${dots.map(([cx,cy],i)=>{
+            const px=crowded ? x+(i-1)*sign*48 : cx;
+            const py=crowded ? i===1 ? 35 : (cy>101 ? 153 : 56) : cy;
+            return `${crowded ? `<path d="M${cx} ${cy}L${px} ${py}" stroke="${ink}" stroke-width="1.3"/>
+              <circle cx="${cx}" cy="${cy}" r="3" fill="${ink}"/>` : ""}
+              <circle cx="${px}" cy="${py}" r="10" fill="#fffef9" stroke="${ink}" stroke-width="2"/>
+              <text x="${px}" y="${py+4.5}" font-size="13" font-weight="700">${i+1}</text>`;
+          }).join("")}
+          <text id="relMark${label}" x="${x}" y="190" font-size="19" font-weight="650">${signed(sign*m)}</text>`;
+      };
+      get("relDials").innerHTML=`<title id="relDialsTitle">A ${signed(m)}. B ${signed(side*m)}. ${flipped?"Opposite signs":"Equal signs"}.</title>
+        ${hand(85,1,"A",sea)}${hand(255,side,"B",rust)}
+        <path d="M85 201v9h170v-9 M170 210v11" fill="none" stroke="#78968c" stroke-width="1.5"/>
+        <text x="170" y="242" font-size="16" font-weight="650">Product ${signed(side*m*m)}</text>`;
+    }
+    function plot(base, bound, value) {
+      const x=r=>48+264*r, y=g=>176-2800*g;
+      get("relPlot").innerHTML=`<title id="relPlotTitle">From ${score(base)} at matched parity to 50% at a 50% cap. Selected cap ${pct(bound)}.</title>
+        ${[0,.01,.02,.03,.04,.05].map((v,j)=>`<path d="M48 ${y(v)}H312" stroke="#c7d8cf"/>
+        <text x="24" y="${y(v)+5}" font-size="14">${50+j}%</text>`).join("")}
+        <polygon points="48,176 48,${y(base)} 180,176" fill="#cde7de"/>
+        <path d="M48 ${y(base)}L180 176H312" fill="none" stroke="${sea}" stroke-width="3.5"/>
+        <path d="M${x(bound)} 27V181" stroke="${rust}" stroke-width="1.7" stroke-dasharray="4 4"/>
+        <circle cx="${x(bound)}" cy="${y(value)}" r="6" fill="${rust}" stroke="#fffef9" stroke-width="1.5"/>
+        ${[0,.25,.5,.75,1].map(r=>`<text x="${x(r)}" y="198" font-size="14">${100*r}%</text>`).join("")}
+        <text x="180" y="218" font-size="13">Maximum parity mismatch</text>`;
+    }
+    function draw() {
+      const p=+pop.value, angle=+step.value*Math.PI/180, bound=+cap.value/100;
+      const m=+step.value===180 ? 0 : 2*p*(1-p)*(1-2*p)*Math.sin(angle)*(1-Math.cos(angle));
+      const base=2*m*m/3, value=base*Math.max(0,1-2*bound);
+      const flipped=reverse.checked;
+      set("relPop",+(100*p).toFixed(3)+"%");
+      set("relAngle",step.value+"°");
+      set("relLimit",cap.value+"%");
+      circles(p,angle,m,flipped);
+      set("relTruth","True signs "+(flipped?"differ":"agree")+" · Before shuffling the bits match with probability "+score(flipped?-base:base));
+      set("relProduct",!m ? (p===.5?"Equal populations erase the signal.":!p || p===1?"Only one level is occupied.":"The two orientations give identical inputs.") :
+        "The shared mirror flips both marks and preserves the product. A single reversal flips its sign.");
+      plot(base,bound,value);
+      set("relScore","Guaranteed · "+score(value));
+      set("relMatched","Matched wiring · "+score(base));
+      set("relPolicy",!base?"Both meters give fair bits.":bound>=.5?"Guess fairly. A hidden fair swap can erase the signal.":!bound?
+        "Compare the two bits. Matching parity preserves the full advantage.":
+        "Compare the two bits. At least "+(100-2*cap.value)+"% of the advantage survives.");
+    }
+    [pop,step,cap,reverse].forEach(item=>item.oninput=draw);
+    each("[data-rel-cap]",b=>b.onclick=()=>{cap.value=b.dataset.relCap;draw();});
+    get("relPeak").onclick=()=>{pop.value=peak;step.value=120;cap.value=0;reverse.checked=false;draw();};
+    get("relMirror").onclick=()=>{pop.value=1-pop.value;draw();};
+    get("relBalance").onclick=()=>{pop.value=.5;draw();};
+    draw();
+  }
+  directionComparison();
   return show;
 }

@@ -85,7 +85,7 @@ def laboratory(inputs, total):
     v = permute(d, (1, 2, 0))
     # V sends |x,y,z> to |y,z,x>. Transposing this convention would
     # preserve the success score while swapping the two named outcomes.
-    assert v[1*d*d + 2*d, 1*d + 2] == 1
+    assert v[d*d, d] == 1  # |0,1,0> maps to |1,0,0>, even for d=2
     e = (total[:, None, None] + total[None, :, None] + total).ravel()
     densities = [reduce(np.kron, port) for port in inputs]
     probs = []

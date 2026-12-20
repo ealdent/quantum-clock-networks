@@ -15200,3 +15200,21 @@ Hide whether the population at the higher energy is $p$ or $1-p$, where $0<p<1$ 
 This provides an operational distinction between an absolute arrow and a relative orientation. The comparison uses common source information and matched wiring. It still assumes that the relative delays were supplied. Deriving that wiring and those delays inside a closed stationary model is a separate question.
 
 **Files** [ClockTwinFamilyExample.lean](ClockTwinFamilyExample.lean)
+
+## 691. Try the mirror and check the six-input optimum
+
+[Compare the two clocks](../../explainer/index.html#time?lab=relative). The controls represent the hidden preparation and wiring. At the optimal qubit setting the cycle traces have imaginary part $1/4$. Mirroring both populations takes them to $-1/4$ and keeps the comparison at $13/24$. A single reversal changes which answer is correct.
+
+The matrix check uses independent random changes of basis on the two stationary subspaces. It evaluates both local cycle projections for all four pairs of signs, all 36 pairs of permutations, both mirror populations and eleven settings. These 3,168 comparisons include the degenerate cases. For the upper bound it projects each triple onto the permutation algebra, forms the full two-bank discrimination problem, and checks 22 trace norms. This recovers the [wiring guarantee](../../explainer/index.html#emergence/678) separately from the detector calculation.
+
+### Why the grid needs more than one setting in general
+
+There is a three-level example on the [short grid](../../explainer/index.html#emergence/684) with step $1/12$. The first triple at $0,h,2h$ has zero imaginary trace. Moving the last date to $3h$ produces a mark of magnitude about $0.00002383$. To construct it, take offsets $x=(0.4,1.6,3)$ and let $c_i=\cos(h x_i)$. Form
+$$
+ v=(c_2-c_3,c_3-c_1,c_1-c_2).
+$$
+Use energies $2+\mathrm{sign}(v_i)x_i$ and weights proportional to $|v_i|/\sin(hx_i)$. Both $\sum v_i$ and $\sum v_ic_i$ vanish. By the double-angle identity the first two harmonics relative to 2 are real. The third can reveal what they missed.
+
+As a separate numerical check, reconstruct the harmonics from the two measured probabilities at each setting. Pass the known number of distinct occupied nodes to a Toeplitz eigenspace method and fit their weights. The script recovers five example centered spectra, including coincident and empty levels, within $10^{-5}$. These calculations use exact model probabilities up to floating-point rounding. They do not estimate spectra from noisy observations.
+
+**Files** [check_clock_comparison.py](check_clock_comparison.py)
