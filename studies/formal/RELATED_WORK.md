@@ -38,6 +38,8 @@ For nearly orthogonal dates, the [sharp error comparison](../../explainer/index.
 
 For pure clocks with one unknown common basis, [choosing labels](../../explainer/index.html#literature/28) relates unitary identification to discrimination. [Word length and waiting time](../../explainer/index.html#literature/29) distinguish two sharp bounds. The [collective phase](../../explainer/index.html#literature/30) comparison explains why repeated samples at the wrong dates cannot repair a missing observation.
 
+Three close readings connect [geometric phases and energy cumulants](../../explainer/index.html#literature/31). A [classical moment problem](../../explainer/index.html#literature/32) fixes the strongest leading signal. With an [unknown preparation](../../explainer/index.html#literature/33), learning the sign is a question of distinguishing two families of records.
+
 ### Does any of this establish the emergence of time?
 
 [Relational dynamics, measurement and intervention](../../explainer/index.html#literature/20) separates three questions that one stationary-state experiment can easily conflate. What changes conditional on the clock? What can an observer record? What determines which action can influence which later record?
@@ -743,3 +745,59 @@ A word may use a few widely separated dates. The [joint theorem](../../explainer
 The [periodic example](../../explainer/index.html#emergence/595) has $m=d+1$ labels in dimension $d$. Dependence of the states is essential for the rank count. Each input is prepared by a power of one diagonal unitary or its inverse. The [exact criterion](../../explainer/index.html#emergence/597) applies to arbitrary finite selections and all two-outcome joint effects with a common unknown frame. Even unlimited repetitions of the other residues cannot make up for one omitted residue. This is a statement about discrimination under a symmetry, with no required optical implementation.
 
 The [network ring](../../explainer/index.html#ring/15) is a different experiment. Its stations are separated, its probes are distributed, and its cost counts additional Bell pairs. The cycle here occurs in the overlap graph of internal states, and the observer may operate jointly on all ports.
+
+## 31. What do three close readings measure?
+
+A nonzero imaginary part of a cyclic product can reveal the sign of a clock displacement. There are two related precedents, one geometric and one statistical.
+
+### Geometric phases and energy moments
+
+[Hetényi and Yahyavi · 1309.2962](https://arxiv.org/abs/1309.2962 "Cumulants associated with geometric phases") study a discretized closed path of states and its continuum limit. Their expansion of an overlap product includes a skew term. Their spin example relates the higher cumulants to those of a generator. [Laba and Tkachuk · 1006.4447](https://arxiv.org/abs/1006.4447 "Geometric characteristics of quantum evolution: curvature and torsion") use three nearby states. Their torsion coefficient in Eq. (4.6) contains the **square** of the third centered energy moment, so changing its sign leaves that coefficient unchanged.
+
+In the [three-reading experiment](../../explainer/index.html#emergence/611), the trajectory need never close. We close the triangle by taking the overlap of its last state with its first. The sign of the imaginary part matters operationally. If the first surviving odd moment has order $m$, the [leading signal](../../explainer/index.html#emergence/609) is proportional to that signed moment and scales as the $m$th power of the spacing. The [midpoint result](../../explainer/index.html#emergence/614) optimizes the actual probability over all placements in a sufficiently short interval, including placements approaching either endpoint.
+
+### Why the full complex value is informative
+
+The test measures one diagonal slice of a [bispectrum](../../explainer/index.html#literature/10). With $A$ the characteristic function of the energy distribution, $A(t)^2 A(-2t)$ is the characteristic function of $Y=X_1+X_2-2X_3$ for three independent draws from that distribution. By the classical rules for [scaling and summing cumulants · p. 3](https://galton.uchicago.edu/~pmcc/courses/stat306/2017/cumulants.pdf "Cumulants, University of Chicago statistics notes"),
+$$
+ \kappa_n(Y)=(2+(-2)^n)\kappa_n(X_1).
+$$
+Only the mean is lost. For finite support the remaining cumulants determine the centered law, since they determine its moments and polynomial interpolation isolates every mass. Thus exact identifiability by the whole curve has an elementary precedent in probability theory.
+
+**What the clock argument adds.** The [first-difference calculation](../../explainer/index.html#emergence/623) works directly with moments. It certifies separation at **each** sufficiently small positive step for a fixed pair. The [physical detectors](../../explainer/index.html#emergence/624) implement both components by conserved binary effects on fresh stationary pairs. The [unknown-source criterion](../../explainer/index.html#literature/33) addresses calibration across a family of preparations.
+
+## 32. Chebyshev approximation and the largest delayed signal
+
+For a centered law supported in $[-1,1]$ let the odd moments below odd $m\ge3$ vanish. Compare the law with its reflection. Their even moments agree automatically, hence all moments through degree $m-1$ agree. Their order-$m$ moment gap is twice the original odd moment, up to sign.
+
+### Established extremal problem
+
+[Wu and Yang · 1407.0381](https://arxiv.org/abs/1407.0381 "Minimax rates of entropy estimation on large alphabets via best polynomial approximation") give in Appendix E the duality between matching moments and best uniform approximation. Take their target function to be $x^m$. Among pairs matching through degree $m-1$, the largest gap is twice the least uniform norm of a monic polynomial of degree $m$. The [NIST Digital Library of Mathematical Functions · 18.38(i)](https://dlmf.nist.gov/18.38 "Classical orthogonal polynomials in numerical analysis, approximation theory") records the monic Chebyshev minimizer $2^{1-m}T_m(x)$. Thus the [clock ceiling](../../explainer/index.html#emergence/620) follows immediately, including its scale factor $R^m$ for a radius $R$.
+
+### Why the optimizer looks like a polygon
+
+The two signs of the approximation error alternate at $\cos(j\pi/m)$ for $0\le j\le m$. For odd $m$ reflection interchanges the even and odd index sets. The alternating interpolation weights in Appendix E are proportional in magnitude to the reciprocals of the absolute derivatives of the node polynomial. Up to a constant the polynomial is
+$$
+ (x^2-1)T'_m(x).
+$$
+At an interior extremum the derivative has magnitude $m^2$ by the cosine formula. Its endpoint magnitude is $2m^2$. Normalizing the even set gives mass $1/m$ at one endpoint and $2/m$ at each interior node. These are precisely the [projected polygon weights](../../explainer/index.html#emergence/621). The odd set gives the reflected distribution.
+
+**Scope.** The bound and optimizing weights are consequences of classical approximation theory. The [formal proof of uniqueness](../../explainer/index.html#emergence/622) works through harmonics and the occupied energies. The clock interpretation identifies which physical spectra realize the largest possible leading response at a prescribed odd order. The radius is measured from the occupied mean. A fixed total bandwidth or a fixed nonzero delay is a different optimization.
+
+## 33. A time direction with an unknown preparation
+
+A source is selected once from a known family. Each fresh copy has that same preparation. There are two possible signs of every relative delay. This is a **composite** discrimination problem because each answer permits many physical states.
+
+### Established statistical ideas
+
+[Mosonyi, Szilágyi and Weiner · 2011.04645](https://arxiv.org/abs/2011.04645 "On the error exponents of binary state discrimination with composite hypotheses") distinguish worst-case error constraints over sets of states from requirements that hold individually. [Berta, Brandão and Hirche · 1709.07268](https://arxiv.org/abs/1709.07268 "On Composite Quantum Hypothesis Testing") treat an asymmetric error exponent for convex combinations of tensor powers. A whole fixed block of dates can serve as a single repeated system in this language. Holding the preparation fixed through a run differs from redrawing it independently at each port.
+
+For finite sets of separated binary probabilities, classical [concentration and a union bound](../../explainer/index.html#literature/10) already give a route to high confidence. On compact sets, continuous separating measurements admit a finite subcollection with a uniform margin. Neither observation supplies a physical separating measurement by itself.
+
+### What determines separation here?
+
+For the stationary pure-source model, [a reflected pair](../../explainer/index.html#emergence/616) of centered occupied distributions can exchange the two signs under one common change of basis conserving total energy. It aligns the full trajectories. Even a pair occurring only in the preparation closure [precludes a uniform advantage](../../explainer/index.html#emergence/627) on any finite list.
+
+Conversely the absence of such a pair suffices. Two types of conserved tests on triples permit a finite schedule using any allowed set of positive steps accumulating at zero. At a fixed repetition count the [compiled joint measurement](../../explainer/index.html#emergence/629) uses exactly three clock pairs per call. The criterion covers the existence of a uniform gap and of arbitrarily high confidence. It leaves the optimal error exponent open.
+
+**Interpretation.** The observer is given labelled delays, a repeatable source and a specified family of possible preparations. An external origin and shared energy basis can be absent. The experiment tests the orientation of that pattern. It leaves open the physical origin of the delay labels and the direction of causal influence.

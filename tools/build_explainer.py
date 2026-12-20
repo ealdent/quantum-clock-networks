@@ -210,7 +210,9 @@ def note(path, n, title, body, *, citations=False):
         if target.startswith("#"):
             continue
         if not citations or not re.fullmatch(
-            r"https://(?:arxiv\.org/(?:abs|pdf)/(?:(?:quant-ph|math)/)?[\d.]+|doi\.org/10\.\d+/[\w.-]+)", target
+            r"https://(?:arxiv\.org/(?:abs|pdf)/(?:(?:quant-ph|math)/)?[\d.]+"
+            r"|doi\.org/10\.\d+/[\w.-]+|dlmf\.nist\.gov/18\.38"
+            r"|galton\.uchicago\.edu/~pmcc/courses/stat306/2017/cumulants\.pdf)", target
         ):
             raise ValueError(f"Unexpected link in {path} section {n}: {target}")
     return dict(n=n, title=title, tex=md, html=html)
@@ -229,7 +231,8 @@ def literature():
               ("time", "Circle bound"), ("time", "Date counts"), ("time", "Date errors"),
               ("time", "Sharp errors"), ("time", "Pyramids"),
               ("time", "Three ports"), ("time", "Spectral spread"),
-              ("time", "Pure records"), ("time", "Words and dates"), ("time", "Collective phase")]
+              ("time", "Pure records"), ("time", "Words and dates"), ("time", "Collective phase"),
+              ("time", "Geometric moments"), ("time", "Chebyshev bound"), ("time", "Unknown source")]
     result = []
     for (book_key, label), (n, title, body) in zip(labels, numbered_notes(filename), strict=True):
         entry = note(filename, n, title, body, citations=True)

@@ -13624,7 +13624,7 @@ $$
  &=c\sum_i g_i^m .
  \end{aligned}
 $$
-Each factor tends to one. Its imaginary coefficient [rescales](../../explainer/index.html#proof/ClockNetwork.OddPower.rescale) by $g_i^m$ even at negative or repeated gaps. The product rule for imaginary parts then [adds the coefficients](../../explainer/index.html#proof/ClockNetwork.OddPower.product). A zero sum allows a later onset or exact silence. This calculation concerns each fixed permutation. An optimal detector involves an extra question about all allowed effects.
+Each factor tends to one. Its imaginary coefficient [rescales](../../explainer/index.html#proof/ClockNetwork.OddPower.rescale) by $g_i^m$ even at negative or repeated gaps. The product rule for imaginary parts then [adds the coefficients](../../explainer/index.html#proof/ClockNetwork.OddPower.product). A zero sum allows a later onset or exact silence. This calculation concerns each fixed permutation. An optimal detector involves an extra question about all allowed effects. The [geometric phase comparison](../../explainer/index.html#literature/31) connects this expansion to established cumulant formulas.
 
 **Files** [ClockOddPowerTaylor.lean](ClockOddPowerTaylor.lean) · [ClockOddPowerTerms.lean](ClockOddPowerTerms.lean) · [ClockOddPowerLeading.lean](ClockOddPowerLeading.lean) · [ClockOddPowerRescale.lean](ClockOddPowerRescale.lean) · [ClockOddPowerProduct.lean](ClockOddPowerProduct.lean) · [ClockOddPowerCalendar.lean](ClockOddPowerCalendar.lean)
 
@@ -13866,7 +13866,7 @@ $$
  \sum_i p_i\cos(m\theta_i)
  = 2^{m-1} M_m.
 $$
-The left side has magnitude at most one. [Rescale](../../explainer/index.html#proof/ClockNetwork.OddPeak.rescale) the occupied energies by $R$ to get the general result. This argument uses a classical polynomial identity. The next step ties it to a realizable detector score.
+The left side has magnitude at most one. [Rescale](../../explainer/index.html#proof/ClockNetwork.OddPeak.rescale) the occupied energies by $R$ to get the general result. The [classical approximation argument](../../explainer/index.html#literature/32) also yields the optimizing weights. The next step ties the bound to a realizable detector score.
 
 **Files** [ClockOddPeakCosine.lean](ClockOddPeakCosine.lean) · [ClockOddPeakBound.lean](ClockOddPeakBound.lean)
 
@@ -13922,7 +13922,7 @@ Take two finite occupied energy distributions. Center each one separately and wr
 $$
  B_A(t)=A(t)^2 A(-2t).
 $$
-This is the [actual three-reading product](../../explainer/index.html#proof/ClockNetwork.OddProbe.triangle) at offsets $0,t,2t$. For any fixed pair of distinct centered laws, [every sufficiently small positive step](../../explainer/index.html#proof/ClockNetwork.OddProbe.separate) separates them. Equality for all steps [characterizes equal centered laws](../../explainer/index.html#proof/ClockNetwork.OddProbe.all_iff). The complex value contains more information than its imaginary part alone.
+This is the [actual three-reading product](../../explainer/index.html#proof/ClockNetwork.OddProbe.triangle) at offsets $0,t,2t$. For any fixed pair of distinct centered laws, [every sufficiently small positive step](../../explainer/index.html#proof/ClockNetwork.OddProbe.separate) separates them. Equality for all steps [characterizes equal centered laws](../../explainer/index.html#proof/ClockNetwork.OddProbe.all_iff). The complex value contains more information than its imaginary part alone. A [cumulant calculation](../../explainer/index.html#literature/31) explains identifiability from the entire curve.
 
 ### What sets the first difference?
 
@@ -13978,7 +13978,7 @@ Here $m=2$, so there are $2n$ fresh triples, or $6n$ clock pairs. This is a suff
 
 ## 626. The closure test for a whole family of possible clocks
 
-Suppose the preparation can vary continuously or take values from an incomplete list. Fix a finite-dimensional clock and let $K$ be the closure of the allowed unit vectors. [Lean proves](../../explainer/index.html#proof/ClockNetwork.OddTrial.classification) an equivalence.
+Suppose the preparation can vary continuously or take values from an incomplete list. This is a [composite hypothesis test](../../explainer/index.html#literature/33). Fix a finite-dimensional clock and let $K$ be the closure of the allowed unit vectors. [Lean proves](../../explainer/index.html#proof/ClockNetwork.OddTrial.classification) an equivalence.
 
 1. Some finite adaptive budget for the two probes has one common success bound strictly above half, for every allowed source and sign.
 2. No two members of $K$ have reflected centered laws.
