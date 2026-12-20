@@ -10493,3 +10493,50 @@ At $d=48$ and $r=3$, the two-input detector returns the right answer on about **
 **Larger instances.** Evaluating the proved formula directly, with $r=100$ and $d=100\,000$, gives a correct report probability near **99.57%** using two preparations. Under arbitrary shared phases the minimum is 101. These larger examples use the formula without constructing the large density matrices.
 
 **Files** [check_clock_band.py](check_clock_band.py)
+
+## 465. An arbitrarily small calibration uncertainty can cost just as much
+
+**Exact zero is a strong requirement.** On the [Fourier clock](../../explainer/index.html#emergence/461), knowing the common phase up to a time shift permits a two-input reader. Now allow the phase on each label to vary within any open tolerance of a fixed calibration. The error is common to all copies. For rank $r$ the minimum becomes **$r+1$ preparations**, no matter how small the tolerance. This follows from a [general theorem](../../explainer/index.html#proof/ClockNetwork.PhaseDrift.tiny) and the [Fourier threshold](../../explainer/index.html#emergence/457). Even a detector that only reports one sign, only sometimes, and only at a favorable calibration needs that budget.
+
+**General statement.** Fix a finite stationary density matrix $\rho$, total energies $H_i$, and delay generator $F_i$ in the same basis. The unknown diagonal phase $d_i$ has modulus one. Choose any nonempty patch open within the product of phase circles. Use arbitrary fixed offsets $a_k$, with phase $d_i e^{\pm\mathrm i F_i a_k}$ on preparation $k$. The following [budgets coincide](../../explainer/index.html#proof/ClockNetwork.PhaseDrift.patch).
+
+- Some effect has zero probability for one sign everywhere on the patch and positive probability for the other somewhere on it.
+- There is a separately energy-conserving reader for both signs with zero wrong reports and a uniform positive report probability over **all** common diagonal phases.
+
+The [smallest dependent row set spanning different local energies](../../explainer/index.html#emergence/451) gives the common cost. If there is no such set, no finite batch suffices.
+
+**What changes discontinuously?** It is the minimum preparation count subject to exact exclusion. For a fixed finite apparatus the probabilities vary continuously with the phases. The theorem supplies no positive constant error floor independent of the tolerance.
+
+**Files** [ClockPhaseDriftOpen.lean](ClockPhaseDriftOpen.lean)
+
+## 466. One unknown real parameter can impose the full constraint
+
+Start at an arbitrary calibrated phase $d$. Suppose that the error is only a drift $d_i\mapsto d_i e^{\mathrm iG_i t}$ with known rates and unknown $0\le t<\delta$. The interval can be arbitrarily short. The drift generator $G$ may differ from the generator $F$ of the requested signed delays.
+
+For a tuple of labels $x$, write
+$$
+ \omega_x=\sum_k G_{x_k},\qquad
+ D_x(e)=\prod_k e_{x_k}.
+$$
+Call a tuple populated if every label in it has a nonzero row of $\rho$. Suppose that whenever two populated tuples of equal length have the same $\omega$, they have the same product $D(e)$ for every phase vector $e$. Then the [segment has the full cost](../../explainer/index.html#proof/ClockNetwork.PhaseDrift.segment). When $G=F$, even uncertainty in [the time origin alone](../../explainer/index.html#proof/ClockNetwork.PhaseDrift.origin) suffices. The condition is sufficient. A failure of this condition alone does not establish a cheaper reader.
+
+**Why these rates exist.** For [rationally independent levels](../../explainer/index.html#proof/ClockNetwork.PhaseDrift.recover), equality of sums forces equality of every label's occupation count. Adding a constant to all rates preserves the property. Only populated labels matter, so [a drift on one half of a matched pair](../../explainer/index.html#proof/ClockNetwork.PhaseDrift.lift) can suffice. To choose independent levels in [any prescribed open intervals](../../explainer/index.html#proof/ClockNetwork.PhaseDrift.generic), select them one at a time. The rational span of the earlier choices is countable and cannot exhaust the next interval. Every open calibration patch therefore [contains](../../explainer/index.html#proof/ClockNetwork.PhaseDrift.includes) a short segment of a suitable drift.
+
+**Two ways to lose information.** On the equally spaced ladder, $0+2=1+1$. These different pairs keep a relative phase under changes of time origin. Independent small calibration changes can scramble that relative phase. This distinction survives even when each model has just one unknown real parameter.
+
+**Files** [ClockPhaseDriftGeneric.lean](ClockPhaseDriftGeneric.lean) · [ClockPhaseDriftCounts.lean](ClockPhaseDriftCounts.lean) · [ClockPhaseDriftSupport.lean](ClockPhaseDriftSupport.lean) · [ClockPhaseDriftCost.lean](ClockPhaseDriftCost.lean)
+
+## 467. Why a finite test inside a short interval suffices
+
+**From probabilities to vectors.** A positive effect $M$ has zero probability on a state precisely when it kills the state's range. For a batch, take products of arbitrary columns from the input ranges, with the delays and starting phases already applied. If $v$ is one such vector, the [drifted vector](../../explainer/index.html#proof/ClockNetwork.PhaseDrift.rotate) has entries $e^{\mathrm i\omega_x t}v_x$.
+
+**Finite interpolation.** Let $m$ count the distinct tuple frequencies, including unpopulated tuples if convenient. Take $m$ [samples](../../explainer/index.html#proof/ClockNetwork.PhaseDrift.small) at $t_k=2sk$ for $0\le k<m$. Choose $s>0$ small enough that all the samples lie in the prescribed interval and every distinct frequency pair satisfies $s|\omega-\omega'|<\pi$. Then $e^{2\mathrm i s\omega}$ are distinct nodes. Their square Vandermonde matrix is invertible. For every desired multiplier $g$ on the frequency set there are [coefficients](../../explainer/index.html#proof/ClockNetwork.PhaseDrift.interpolate) with
+$$
+ g(\omega)=\sum_{k=0}^{m-1}
+  c_k e^{\mathrm i\omega t_k}.
+$$
+If $M$ kills all sample vectors, linearity makes it kill $(g(\omega_x)v_x)_x$. On nonzero coordinates choose $g(\omega_x)=D_x(e/d)$. The [condition on populated tuples](../../explainer/index.html#emergence/466) makes this single valued. The new vector is exactly the one prepared at the target phase $e$.
+
+**Consequences.** The [same list](../../explainer/index.html#proof/ClockNetwork.PhaseDrift.grid) works for every detector and every choice of signed offsets at this batch size. A [zero on the whole interval](../../explainer/index.html#proof/ClockNetwork.PhaseDrift.extend) therefore extends to all shared phases, even for an unconstrained detector. The [earlier lower bound](../../explainer/index.html#emergence/445) applies. Exact tests at this finite list mean exact probabilities in the model. A finite sample of experimental outcomes with no observed mistakes cannot certify such zeroes. Closely spaced interpolation nodes can be poorly conditioned.
+
+**Files** [ClockPhaseDriftSample.lean](ClockPhaseDriftSample.lean) · [ClockPhaseDriftInterpolate.lean](ClockPhaseDriftInterpolate.lean) · [ClockPhaseDriftModulate.lean](ClockPhaseDriftModulate.lean) · [ClockPhaseDriftLocal.lean](ClockPhaseDriftLocal.lean)

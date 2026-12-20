@@ -137,6 +137,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | How much do arbitrary phases cost for a band of Fourier modes? | [Mixture](ClockBandClockSource.lean), [interpolation](ClockBandClockInterpolate.lean), [exact threshold](ClockBandClockThreshold.lean) |
 | How can a joint reader cancel all the wrong phases at once? | [Positive filter](ClockBandFilterConvolution.lean), [gain](ClockBandFilterAccuracy.lean), [overlap bound](ClockBandFilterOverlap.lean), [conservation](ClockBandFilterPhysical.lean) |
 | How large is the separation between unknown time and arbitrary phases? | [Rate](ClockBandReadRate.lean), [limits](ClockBandReadLimit.lean), [two versus rank plus one](ClockBandReadResult.lean), [independent check](check_clock_band.py) |
+| Does a tiny unknown calibration already impose the full preparation cost? | [Open phase patch](ClockPhaseDriftOpen.lean), [drift](ClockPhaseDriftCost.lean), [finite test](ClockPhaseDriftLocal.lean) |
 | How much success does a single operator lose? | [Sharp bound](ClockCloningSingleResult.lean), [six levels](ClockCloningSingleSix.lean), [coherent combinations](check_clock_single.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.

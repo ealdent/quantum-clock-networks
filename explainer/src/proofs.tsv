@@ -1925,3 +1925,12 @@ time	ClockBandReadRate	3,4,12,13,14	What is the total rate?	Sum all window inten
 time	ClockBandReadPositive	3,4,12,13,14	Can the rate vanish at four times the rank?	The equal-mode terms alone ensure strict positivity.
 time	ClockBandReadBound	3,4,12,13,14	Where does the loss come from?	Bound missing edge windows and attenuation of the desired Fourier modes separately.
 time	ClockBandReadLimit	3,4,12,13,14	Does the high rate survive when the source gets more mixed?	Both fixed-rank and simultaneous growing-rank limits have correct report probability tending to one.
+time	ClockPhaseDriftOpen	3,4,12,13,14	Can arbitrarily tight calibration tolerances change an exact copy count?	Any nonempty relatively open phase patch has the full shared-phase preparation threshold. The tolerance concerns phases and the required wrong-report probability is zero.
+time	ClockPhaseDriftGeneric	3,4,12,13,14	Can a small change to each level make them rationally independent?	Each prescribed nonempty open interval contains an admissible next level outside the old countable rational span.
+time	ClockPhaseDriftCounts	3,4,12,13,14	Which phases are fixed by a tuple energy sum?	Rational independence recovers all label counts, hence every shared phase product.
+time	ClockPhaseDriftSupport	3,4,12,13,14	Do degeneracies on empty rows matter?	Only populated labels enter the sufficient condition. A projection to a smaller index set can be injective there.
+time	ClockPhaseDriftCost	3,4,12,13,14	How many copies does one scalar drift require?	For resolving drifts and any positive interval length, the weakest single-event threshold equals the uniform conserving threshold for arbitrary shared phases.
+time	ClockPhaseDriftSample	3,4,12,13,14	How short can the interval be?	Choose a sufficiently small equal spacing for as many samples as distinct frequencies.
+time	ClockPhaseDriftInterpolate	3,4,12,13,14	How do exact zeroes extend beyond the sample grid?	A finite Vandermonde solve realizes any multiplier that is constant on the occupied frequency classes.
+time	ClockPhaseDriftModulate	3,4,12,13,14	How does a common diagonal drift act on a mixed input batch?	Express tensor column amplitudes as phases rotating at tuple frequencies. Annihilation at sample points then transfers to every shared phase.
+time	ClockPhaseDriftLocal	3,4,12,13,14	Does the finite test depend on the detector or on the signed delays?	The grid can be fixed before either is chosen. Its size depends on the tuple frequencies, with no minimality claim.
