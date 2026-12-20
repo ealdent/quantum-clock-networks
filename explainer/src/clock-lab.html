@@ -1485,6 +1485,8 @@
             <button data-ref-size="1">2 levels</button>
             <button data-ref-size="2">19 levels</button>
           </div>
+          <label for="statesCoherence">Coherence retained <output id="statesFraction" for="statesCoherence"></output></label>
+          <input type="range" min="0" max="100" step="25" value="100" id="statesCoherence">
           <label for="statesChance">Use this reference <output id="statesShare" for="statesChance"></output></label>
           <input type="range" min="0" max="100" step="1" value="100" id="statesChance">
           <p>On other trials the reader works without a reference, counted as dimension one. Each draw is independent of the input.</p>
@@ -1499,14 +1501,17 @@
       <div class="lab-stat" aria-live="polite" aria-atomic="true">
         <strong id="statesStatus"></strong><span id="statesNote"></span>
       </div>
-      <small>The six-block simulation optimizes the decision for each supplied reference and prior. With 19 levels the amplitude spreads over more gaps. A larger device could always reuse the two-level design. The proof covers arbitrary finite independent lotteries.</small>
+      <small>The six-block simulation keeps the energy populations fixed and scales the off-diagonal entries by the retained fraction. It optimizes the measurement anew at each setting. The 19-level design spreads amplitude over more gaps. A larger device could always adopt the two-level design.</small>
       <div class="lab-footer">
         <a href="#emergence/273">The two inputs</a>
         <a href="#emergence/275">Exact equality</a>
         <a href="#emergence/277">Change the priors</a>
         <a href="#emergence/278">The ninth power</a>
         <a href="#emergence/279">Six blocks</a>
-        <a href="#check/time/check_clock_states">Reproduce it →</a>
+        <a href="#emergence/289">Mixed readers</a>
+        <a href="#emergence/290">Why coherence matters</a>
+        <a href="#check/time/check_clock_states">Pure test</a>
+        <a href="#check/time/check_clock_mixed_reference">Mixed test →</a>
       </div>
     </div>
   </section>

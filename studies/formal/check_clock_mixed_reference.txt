@@ -1,0 +1,28 @@
+25 complex conserved tests and 25 rotated purifications
+7 levels with multiplicity, 4 distinct energies, 3 occupied, 3 pure amplitudes
+All reduced effects agree, including noncommuting system effects
+Reference coherence c = 0.0 at fixed populations, best success = 0.500
+Reference coherence c = 0.5 at fixed populations, best success = 0.625
+Reference coherence c = 1.0 at fixed populations, best success = 0.750
+Class 0   prior 0.835950049   rank 20   purity 0.074094714
+Class 1   prior 0.164049951   rank  6   purity 0.179940902
+p1 0.164049951  D  2  c 0.00  false yes 0.059800418  false no 0.542588339  risk 0.139001752
+p1 0.164049951  D  2  c 0.25  false yes 0.059191736  false no 0.540569471  risk 0.138161729
+p1 0.164049951  D  2  c 0.50  false yes 0.057515466  false no 0.535187986  risk 0.135877619
+p1 0.164049951  D  2  c 0.75  false yes 0.055082500  false no 0.527688733  risk 0.132613529
+p1 0.164049951  D  2  c 1.00  false yes 0.052168069  false no 0.518995794  risk 0.128751134
+p1 0.164049951  D 19  c 0.00  false yes 0.059800418  false no 0.542588339  risk 0.139001752
+p1 0.164049951  D 19  c 0.25  false yes 0.060267737  false no 0.535522245  risk 0.138233216
+p1 0.164049951  D 19  c 0.50  false yes 0.059261675  false no 0.530630666  risk 0.136589735
+p1 0.164049951  D 19  c 0.75  false yes 0.058023094  false no 0.524833407  risk 0.134603303
+p1 0.164049951  D 19  c 1.00  false yes 0.056659871  false no 0.518618942  risk 0.132444234
+p1 0.500000000  D  2  c 0.00  false yes 0.193561886  false no 0.140445080  risk 0.167003483
+p1 0.500000000  D  2  c 0.25  false yes 0.192964485  false no 0.138400724  risk 0.165682604
+p1 0.500000000  D  2  c 0.50  false yes 0.191305927  false no 0.132978753  risk 0.162142340
+p1 0.500000000  D  2  c 0.75  false yes 0.188882304  false no 0.125457696  risk 0.157170000
+p1 0.500000000  D  2  c 1.00  false yes 0.185969915  false no 0.116759679  risk 0.151364797
+p1 0.500000000  D 19  c 0.00  false yes 0.193561886  false no 0.140445080  risk 0.167003483
+p1 0.500000000  D 19  c 0.25  false yes 0.193394012  false no 0.139746618  risk 0.166570315
+p1 0.500000000  D 19  c 0.50  false yes 0.192937553  false no 0.137999485  risk 0.165468519
+p1 0.500000000  D 19  c 0.75  false yes 0.186008247  false no 0.139434316  risk 0.162721282
+p1 0.500000000  D 19  c 1.00  false yes 0.184529184  false no 0.133058296  risk 0.158793740

@@ -247,6 +247,24 @@ def derivation(data, key, filename):
     return parts
 
 
+def discrimination():
+    """Read the checked false-positive and false-negative rates at each coherence."""
+    text = reference(ROOT / "studies/formal/check_clock_mixed_reference.py")
+    rows = {}
+    pattern = (r"^p1 ([\d.]+) +D +(\d+) +c ([\d.]+) +"
+               r"false yes ([\d.]+) +false no ([\d.]+) +risk ([\d.]+)$")
+    for row in re.findall(pattern, text, re.M):
+        p, d, c, fp, fn, risk = map(float, row)
+        key = (p, d, c)
+        if key in rows or abs((1-p)*fp+p*fn-risk) > 1e-8:
+            raise ValueError(f"Inconsistent clock discrimination output for {key}")
+        rows[key] = [fp, fn]
+    if len(rows) != 20:
+        raise ValueError("Expected 20 discrimination tests")
+    return [dict(prior=p, rates={d: [rows[p, d, i/4] for i in range(5)] for d in (2, 19)})
+            for p in sorted({p for p, _, _ in rows})]
+
+
 def archive():
     programs = checks()
     with (OUT / "src/figures.tsv").open() as f:
@@ -273,6 +291,7 @@ def archive():
         count = len(data["books"][module["book"]]["pages"])
         if not all(1 <= n <= count for n in module["scope"]["pages"]):
             raise ValueError(f"Invalid manuscript page for {module['path']}")
+    data["clocks"]["discrimination"] = discrimination()
     data["literature"] = literature()
     data["ring"] = derivation(data, "cost", "RING_COST.md")
     data["emergence"] = derivation(data, "time", "EMERGENCE.md")

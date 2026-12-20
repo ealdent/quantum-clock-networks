@@ -7229,3 +7229,87 @@ The upper inequality makes the error in an event at most $1/4$. The lower one pr
 The [conserving-reader proof](../../explainer/index.html#emergence/269) uses direct energy displacements and no programming result. Its [fixed two-state version](../../explainer/index.html#emergence/278) requires a reader to perform well only on that pair, which does not by itself give a good approximation to a full reflection.
 
 **Files** [ClockProgramSize.lean](ClockProgramSize.lean) · [ClockProgramSharp.lean](ClockProgramSharp.lean)
+
+## 286. Can mixing the reference save space?
+
+**No.** Keep the system and the reference independent. A reader may use a density matrix $\sigma$ of any finite rank with an arbitrary Hermitian energy operator $K$. On input $\rho$ its yes probability is
+$$
+\operatorname{tr}\!\left[T(\rho\otimes\sigma)\right],
+\quad 0\le T\le I ,
+$$
+where $T$ commutes with $H\otimes I+I\otimes K$. The readout keeps only the classical outcome. No condition is imposed on the final state of the apparatus.
+
+The [canonical reader](../../explainer/index.html#proof/ClockNetwork.MixedReference.canonical) uses **one pure amplitude for each distinct occupied energy**. With $\Pi_e$ the full energy projector, put
+$$
+p_e=\operatorname{tr}(\Pi_e\sigma),\qquad
+|q\rangle=\sum_{e:p_e>0}\sqrt{p_e}\,|e\rangle .
+$$
+Its new Hamiltonian is diagonal in this basis with energies $e$. For every allowed joint effect there is an adjusted conserving effect on the smaller space. All input probabilities agree, including on mixed inputs. This is a **one-way simulation**. A mixed reference with the same probabilities can have less coherence than $q$. See the [two-level example](../../explainer/index.html#emergence/290).
+
+This reduction has a close precedent in the [battery calculation around Eq. (54)](../../explainer/index.html#literature/2). Here it is formalized for arbitrary finite system spectra and any degeneracies. It makes the cost convention in the [rank theorem](../../explainer/index.html#emergence/265) explicit.
+
+**Files** [ClockMixedReferenceProduct.lean](ClockMixedReferenceProduct.lean) · [ClockMixedReferenceDevice.lean](ClockMixedReferenceDevice.lean)
+
+## 287. Why purification charges no extra dimension
+
+[Factor](../../explainer/index.html#proof/ClockNetwork.ProgramPacking.rays) $\sigma=\sum_j |v_j\rangle\langle v_j|$, allowing nonorthogonal and unnormalized columns. Use the auxiliary vector $|r\rangle=\sum_j |j\rangle|v_j\rangle$. Give the first register zero Hamiltonian and let the effect ignore it. The [lifted test](../../explainer/index.html#proof/ClockNetwork.MixedReference.enlarged_yes) gives the original probabilities because cross terms between distinct labels vanish. This intermediate register may be large.
+
+For each energy define $r_e=(I\otimes\Pi_e)r$. Its [squared norm](../../explainer/index.html#proof/ClockNetwork.MixedReference.mass) is exactly $p_e$. The nonzero $r_e$ are orthogonal, even if several system energies coincide and even if the reference has internal degeneracies. Let $V$ send $|e\rangle$ to $r_e/\sqrt{p_e}$. Then
+$$
+V^\dagger V=I,\quad Vq=r,\quad
+VK_q=(I\otimes K)V .
+$$
+The [first identity](../../explainer/index.html#proof/ClockNetwork.MixedReference.norm) preserves positivity and the upper effect bound when the enlarged test is pulled back by $I\otimes V$. The [second](../../explainer/index.html#proof/ClockNetwork.MixedReference.recover) preserves the measured probabilities. The third, bundled with the other two in the isometry used by [the proof](../../explainer/index.html#proof/ClockNetwork.MixedReference.canonical), preserves commutation with total energy on the whole smaller space.
+
+Only the resulting joint effect and $q$ are needed. We never charge the larger space as a physical implementation. This step uses the permission to choose an arbitrary conserving effect. It would need a new argument under gate restrictions or a repeatability condition.
+
+**Files** [ClockMixedReferenceOccupied.lean](ClockMixedReferenceOccupied.lean) · [ClockMixedReferenceIsometry.lean](ClockMixedReferenceIsometry.lean) · [ClockMixedReferenceIdle.lean](ClockMixedReferenceIdle.lean) · [ClockMixedReferencePurify.lean](ClockMixedReferencePurify.lean) · [ClockMixedReferenceCanonical.lean](ClockMixedReferenceCanonical.lean)
+
+## 288. Three equal minima at every feasible tolerance
+
+Fix $H,P$. Write $D_{\mathrm p}$ for the least pure reference dimension at a given all-input tolerance. Write $D_{\mathrm m}$ for the least dimension allowing any mixed reference, and $L_{\mathrm m}$ for the least number of occupied energies allowing any mixed reference. Occupation refers to the total probability in a complete eigenspace. Every positive probability counts.
+
+A pure reference is a density matrix. Each occupied energy uses at least one dimension. The [compression](../../explainer/index.html#emergence/287) constructs a pure reference of dimension exactly the occupied count from every admissible device. Hence
+$$
+D_{\mathrm p}\le L_{\mathrm m}\le D_{\mathrm m}\le D_{\mathrm p}.
+$$
+The proof of [equality](../../explainer/index.html#proof/ClockNetwork.MixedReference.minimum) needs only feasibility and Hermiticity of the system Hamiltonian. In particular this argument works at finite accuracy without optimizing over a closure. The pure formulation bounds the absolute probability error by $\varepsilon\|x\|^2$ for all vectors $x$. The mixed formulation bounds it by $\varepsilon$ on all trace-one positive matrices. [Normalizing vectors](../../explainer/index.html#proof/ClockNetwork.MixedReference.to_vectors) and [summing rays](../../explainer/index.html#proof/ClockNetwork.MixedReference.from_vectors) connect the two.
+
+For a sharp binary effect the same [two bounds](../../explainer/index.html#proof/ClockNetwork.MixedReference.half) on $D_{\mathrm p}(\sqrt\varepsilon)^r$ now apply to all three costs. A [finite exact reader](../../explainer/index.html#proof/ClockNetwork.MixedReference.exact_iff) exists precisely in rank zero. In that case [all three minima are one](../../explainer/index.html#proof/ClockNetwork.MixedReference.one). The dimension here counts the reference only. A highly complex joint measurement is allowed.
+
+**Files** [ClockMixedReferenceCount.lean](ClockMixedReferenceCount.lean) · [ClockMixedReferenceCalibration.lean](ClockMixedReferenceCalibration.lean) · [ClockMixedReferenceMinimum.lean](ClockMixedReferenceMinimum.lean)
+
+## 289. Charge a lottery only for the energies it occupies
+
+Allow a fixed finite lottery of mixed reference states, Hamiltonians and conserving tests. The draw is independent of the input and its hidden label. The device can know its own draw. Let $D$ be the dimension on that branch and $L$ the occupied energy count. Compress each branch, preserving its output probability on **every** density matrix. The resulting [pure lottery](../../explainer/index.html#proof/ClockNetwork.MixedReference.Lottery.reduce) has average dimension $\mathbb E[L]\le\mathbb E[D]$.
+
+For the fixed states of [the binary exam](../../explainer/index.html#emergence/273), write $p$ for the unconditional probability of a wrong bit. Under the original priors the [Bayes error equals the ticket loss](../../explainer/index.html#proof/ClockNetwork.MixedReference.tickets) exactly. For **every fixed positive prior** and every positive visible rank $r$ the [stronger lower bound](../../explainer/index.html#proof/ClockNetwork.MixedReference.every_rank) reads
+$$
+0<c\le \mathbb E[L](\sqrt p)^r
+\le \mathbb E[D](\sqrt p)^r .
+$$
+This is the product of two averages. There is no requirement that the branches have comparable error. A single calibrated reader per tolerance gives the matching upper bound even when paying for its whole dimension. The same exponent for [uniform calibration by lottery](../../explainer/index.html#proof/ClockNetwork.MixedReference.half_lottery) includes rank zero.
+
+The [clock result](../../explainer/index.html#proof/ClockNetwork.MixedReference.clock) fixes both input matrices, each of purity less than one. Its 18 independent transitions force $\mathbb E[L]p^9\ge c$. The underlying assumptions remain at least two ticks, normalized sources, the prescribed pair of energy eigenvectors and nonzero coupling. The states carry coherence supplied by the preparation. Restrictions on preparing them would define another problem.
+
+**Files** [ClockMixedReferenceLottery.lean](ClockMixedReferenceLottery.lean) · [ClockMixedReferenceStatistics.lean](ClockMixedReferenceStatistics.lean) · [ClockMixedReferenceRate.lean](ClockMixedReferenceRate.lean) · [ClockMixedReferenceAccuracy.lean](ClockMixedReferenceAccuracy.lean) · [ClockMixedReferenceClock.lean](ClockMixedReferenceClock.lean)
+
+## 290. Change coherence without changing the cost
+
+In [the two-state experiment](../../explainer/index.html#time?lab=states), choose a reference and slide **Coherence retained**. Its system Hamiltonian, input states, priors, reference spectrum and energy probabilities stay fixed. For the supplied equal-weight vector $a$ on $D$ distinct levels, the actual reference is
+$$
+\sigma_c=c|a\rangle\langle a|+(1-c)I/D .
+$$
+Here $c$ ranges from zero to one. The reader knows $c$. At each of five values the [numerical check](../../explainer/index.html#check/time/check_clock_mixed_reference) diagonalizes the weighted input difference tensored with $\sigma_c$ inside each conserved total-energy sector. It chooses the positive eigenspace for the yes decision. With the original priors and two levels, the optimal error falls from 13.90% through 13.59% at half coherence to 12.88% at full coherence. The other slider changes how often this reader is chosen. That changes the mean dimension.
+
+### Why the simulation has a direction
+
+Consider a smaller example. A qubit in either $|+\rangle$ or $|-\rangle$ arrives with equal probabilities. The reference and qubit have the same two energies, zero and one. Use $a=|+\rangle$. After keeping only equal total energies the state difference vanishes at energies zero and two. On the basis $|01\rangle,|10\rangle$ of the middle sector the surviving block is
+$$
+\begin{pmatrix}0&c/2\\ c/2&0\end{pmatrix}.
+$$
+The sum of its positive eigenvalues is $c/2$. The equal-prior success probability is $1/2+c/4$. At $c=0$ a stationary reference gives no advantage. At $c=1$ the pure reference succeeds on three trials out of four. Both occupy the same energies with equal probabilities. This calculation is a direct two-level instance of the [battery discrimination problem](../../explainer/index.html#literature/2).
+
+The program also tests [compression](../../explainer/index.html#emergence/287) on a seven-dimensional mixed reference with four distinct energies and three occupied. It compares the entire induced effect for 25 complex conserving measurements and repeats after rotating the auxiliary basis. These finite tests check the implementation. The general equality of costs comes from [the proof](../../explainer/index.html#emergence/288).
+
+**Files** [check_clock_mixed_reference.py](check_clock_mixed_reference.py)

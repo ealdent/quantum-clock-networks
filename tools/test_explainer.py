@@ -1622,6 +1622,35 @@ def run(browser, url, screenshots, all_routes):
     goto("time?lab=states")
     print("PASS: strict mixedness for the clock pair", flush=True)
 
+    goto("time?lab=states")
+    find('[data-ref-size="0"]').click()
+    expect(find("#statesCoherence")).to_be_disabled()
+    for law, scores in enumerate((
+            ((13.90, 13.82, 13.59, 13.26, 12.88), (13.90, 13.82, 13.66, 13.46, 13.24)),
+            ((16.70, 16.57, 16.21, 15.72, 15.14), (16.70, 16.66, 16.55, 16.27, 15.88)))):
+        find(f'[data-prior-law="{law}"]').click()
+        for k, size in enumerate((2, 19)):
+            find(f'[data-ref-size="{k+1}"]').click()
+            find("#statesChance").fill("100")
+            for j, risk in enumerate(scores[k]):
+                find("#statesCoherence").fill(str(25*j))
+                expect(find("#statesFraction")).to_have_text(f"{25*j}%")
+                expect(find("#statesRisk")).to_have_text(f"{risk:.2f}%")
+                expect(find("#statesCost")).to_have_text(f"{size:.2f}")
+    find('[data-prior-law="0"]').click()
+    find('[data-ref-size="1"]').click()
+    find("#statesCoherence").fill("50")
+    find("#statesChance").fill("50")
+    expect(find("#statesRisk")).to_have_text("13.74%")
+    expect(find("#statesCost")).to_have_text("1.50")
+    center("#statesChart")
+    capture("clock-mixed")
+    find('[data-pane="states"] a[href="#emergence/289"]').click()
+    find('.derivation a[href="#proof/ClockNetwork.MixedReference.clock"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.MixedReference.clock")
+    goto("time?lab=states")
+    print("PASS: both priors at all 20 dephasing settings and mixed-reference lottery", flush=True)
+
     goto("literature")
     expect(find("#chapters a[aria-current]")).to_have_attribute("href", "#literature")
     expect(find(".paper-tabs a")).to_have_count(6)
