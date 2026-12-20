@@ -12081,3 +12081,62 @@ This follows from [the universal lower bound for this family](../../explainer/in
 Thus optimizing the entire calibrated experiment leaves a minimum achievable error of order $D^{-2}$, or the square of the frequency displacement at fixed dimension. **Positive error at every finite denominator is compatible with arbitrarily accurate readings.** The clock is still stationary under total energy and each label refers to a prescribed relative shift.
 
 **Files** [ClockDateReaderBand.lean](ClockDateReaderBand.lean) · [ClockDateReaderConversion.lean](ClockDateReaderConversion.lean) · [ClockDateReaderSchedule.lean](ClockDateReaderSchedule.lean)
+
+## 546. Keeping a calibrated reader when the energies shift
+
+Take **any** state $\rho$ and a measurement event that is certain at date $t$ for the generator $F$. Keep that event fixed and change the generator to $G$, diagonal in the same basis. Write $p_i=\rho_{ii}$. For any common offset $c$ the [failure probability](../../explainer/index.html#proof/ClockNetwork.DatePrecision.sensitivity) satisfies
+$$
+ \Pr(\mathrm{miss})\le
+ t^2\sum_i p_i(G_i-F_i-c)^2 .
+$$
+Set $c$ to the population-weighted mean shift to get a variance. The result does not require an upper bound on the time or a restriction to pure states.
+
+### Derivation
+
+A global phase cancels. The new state differs from the original shifted state by [relative phases](../../explainer/index.html#proof/ClockNetwork.DatePrecision.law) $b_i=(G_i-F_i-c)t$. The two-outcome measurement has classical affinity $\sqrt{p}$ between its old and new distributions, since the old event was certain and $p$ is its new probability.
+
+Use the same ray decomposition before and after changing phases. The [affinity calculation](../../explainer/index.html#proof/ClockNetwork.DatePrecision.affinity) bounds $\sqrt{p}$ from below by the weighted mean of $\cos b_i$. Each cosine is at least $1-b_i^2/2$. Finally $1-p\le2(1-\sqrt{p})$ gives [the claim](../../explainer/index.html#proof/ClockNetwork.DatePrecision.certain). This proof charges each level according to its actual population.
+
+**Files** [ClockDatePrecisionAffinity.lean](ClockDatePrecisionAffinity.lean) · [ClockDatePrecisionSensitivity.lean](ClockDatePrecisionSensitivity.lean)
+
+## 547. The variance of the quadratic ladder
+
+On the [quadratic grid](../../explainer/index.html#emergence/509) set $v_i=i(d-1-i)$. The shift is $v_i/D$. The population of each matched label is $1/d$, independent of rank. Its integer numerator has [mean](../../explainer/index.html#proof/ClockNetwork.DatePrecision.mean) and [variance](../../explainer/index.html#proof/ClockNetwork.DatePrecision.spread)
+$$
+\begin{aligned}
+ \mu&=(d-1)(d-2)/6,\\
+ V&=(d^2-1)(d^2-4)/180 .
+\end{aligned}
+$$
+For the mean, sum $(d-1)i-i^2$. For the variance expand $(v_i-\mu)^2$ into powers up to degree four. Lean checks the [finite differences](../../explainer/index.html#proof/ClockNetwork.DatePrecision.increment) of two explicit polynomials and telescopes them over $i=0,\ldots,d-1$.
+
+Choose $c=\mu/D$ in [the sensitivity bound](../../explainer/index.html#emergence/546). The old reader then misses a given date with probability [at most](../../explainer/index.html#proof/ClockNetwork.DatePrecision.guarantee) $t^2 V/D^2$. This works for **any** reader that reads that date perfectly on the ideal clock. It is independent of how the other outcomes divide up the errors.
+
+**Files** [ClockDatePrecisionMoment.lean](ClockDatePrecisionMoment.lean) · [ClockDatePrecisionLadder.lean](ClockDatePrecisionLadder.lean)
+
+## 548. Sixteen ticks with fewer than one error per million
+
+At $d=rm$ choose $m$ equally spaced dates centered on zero,
+$$
+ t_j=(2j+1-m)\pi/m,\quad 0\le j<m.
+$$
+This is a common translation of the [perfect regular list](../../explainer/index.html#emergence/527), so orthogonality is unchanged. The regular shifted states occupy the same matched shell of the **detuned** total energy. Thus the ideal list has a [sharp calibrated reader](../../explainer/index.html#proof/ClockNetwork.DatePrecision.perfect) conserving that energy. Keep it fixed on the perturbed list.
+
+The largest magnitude of a date is $(m-1)\pi/m$. Their [mean square](../../explainer/index.html#proof/ClockNetwork.DatePrecision.calendar) is $(m^2-1)\pi^2/(3m^2)$. Multiply either squared-time bound by $V/D^2$ to [control the error](../../explainer/index.html#proof/ClockNetwork.DatePrecision.risk).
+
+### The 48-level example
+
+At $r=3$, $m=16$ and $D=552000$, Lean [certifies](../../explainer/index.html#proof/ClockNetwork.DatePrecision.example48) the following upper bounds for a **single sharp conserving measurement**.
+
+| Choice of date | Probability of a wrong report |
+| --- | --- |
+| Any one of the sixteen | Below 0.837749 parts per million |
+| Uniform random date | Below 0.316483 parts per million |
+
+These are theoretical probability bounds. They do not come from sampling a million trials. [No list of sixteen dates is perfect](../../explainer/index.html#emergence/539) on this spectrum.
+
+### Why this does not contradict the 60.58% sign limit
+
+This reader gets **one input drawn from a known list of possible dates** and knows the calibration. The [two-input sign reader](../../explainer/index.html#emergence/534) faces an unknown date anywhere in a whole period. Both can conserve the same total energy. The ability to name one of several calibrated dates is different from the ability to infer which way an unknown clock has moved.
+
+**Files** [ClockDatePrecisionCentered.lean](ClockDatePrecisionCentered.lean) · [ClockDatePrecisionAverage.lean](ClockDatePrecisionAverage.lean) · [ClockDatePrecisionExample.lean](ClockDatePrecisionExample.lean)

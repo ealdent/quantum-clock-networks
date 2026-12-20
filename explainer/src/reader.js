@@ -120,7 +120,8 @@
     [533, "Quadratic conflict"], [534, "Best delay"], [535, "Delay stability"],
     [536, "Tick overlaps"], [537, "Lower comparison"], [538, "Sharp quarter"],
     [539, "Any schedule"], [540, "Frequency constraint"], [541, "Physical overlap"], [542, "Two rates"],
-    [543, "Inverse reader"], [544, "Error limits"], [545, "Date error"]
+    [543, "Inverse reader"], [544, "Error limits"], [545, "Date error"],
+    [546, "Phase variance"], [547, "Quadratic variance"], [548, "Sixteen dates"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

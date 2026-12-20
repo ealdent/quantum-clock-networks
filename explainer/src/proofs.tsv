@@ -2178,3 +2178,10 @@ time	ClockDateReaderTwoSided	3,4,12,13,14	What accuracy is guaranteed for equal-
 time	ClockDateReaderBand	3,4,12,13,14	Are the shifted bands still uniform on their support?	Prove the projector identity and its invariance under diagonal phases.
 time	ClockDateReaderConversion	3,4,12,13,14	How much does a small contrast deficit say about readable dates?	Construct a conserving reader and bound every alternative.
 time	ClockDateReaderSchedule	3,4,12,13,14	Can a different schedule remove the error?	Give a positive inverse-square lower bound and match the order.
+time	ClockDatePrecisionAffinity	3,4,12,13,14	How does the true population distribution affect accuracy?	Bound the miss probability by a weighted second moment.
+time	ClockDatePrecisionSensitivity	3,4,12,13,14	Can the square estimate survive arbitrary common energy offsets?	Cancel a scalar phase and compare identical effects.
+time	ClockDatePrecisionMoment	3,4,12,13,14	What are the exact moments of the quadratic offsets?	Check the polynomial sums at every dimension.
+time	ClockDatePrecisionLadder	3,4,12,13,14	How does the shift variance enter a single report?	Average over the populated shell.
+time	ClockDatePrecisionCentered	3,4,12,13,14	Why is the regular measurement still legal?	Translate the calibrated list and verify the perturbed energy constraint.
+time	ClockDatePrecisionAverage	3,4,12,13,14	How does the date schedule affect errors?	Distinguish average error and the worst individual date.
+time	ClockDatePrecisionExample	3,4,12,13,14	What does the 48-level clock guarantee?	Give a sharp reader with certified rational error bounds.
