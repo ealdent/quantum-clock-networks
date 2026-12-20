@@ -79,7 +79,8 @@
     [388, "General direction test"], [389, "Balanced frequencies"], [390, "Near reflections"], [391, "Exact reflection"],
     [392, "Binary outcomes"], [393, "Strict majorities"], [394, "Fresh samples"], [395, "Stationary menu"],
     [396, "Two rhythms"], [397, "Closest approach"], [398, "Sharp tolerance"], [399, "Irrational ratios"], [400, "Four settings"], [401, "Feedback bound"], [402, "Trial cost"],
-    [403, "Direct score"], [404, "Phase tolerance"], [405, "Energy partners"], [406, "Conserved readout"]
+    [403, "Direct score"], [404, "Phase tolerance"], [405, "Energy partners"], [406, "Conserved readout"],
+    [407, "Separable clocks"], [408, "Edge bounds"], [409, "Fixed energy"], [410, "Hidden phases"], [411, "Five sources"], [412, "Separable region"], [413, "Quantum region"], [414, "Quarter signal"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

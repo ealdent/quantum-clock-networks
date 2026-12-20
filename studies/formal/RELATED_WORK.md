@@ -28,7 +28,7 @@ The [event-timing comparison](../../explainer/index.html#literature/8) asks whet
 
 The [phase readout comparison](../../explainer/index.html#literature/9) asks how much information a clock label can unlock. It separates standard discrimination and matrix results from a restricted measurement construction.
 
-The [orientation comparison](../../explainer/index.html#literature/10) asks what an observer can learn about direction without a calendar, and which part of the answer is supplied by calibration. The [general test](../../explainer/index.html#literature/11) connects this question to simultaneous approximation and torus invariants. A [two-frequency example](../../explainer/index.html#literature/12) gives quantitative bounds on measurement errors and trial counts.
+The [orientation comparison](../../explainer/index.html#literature/10) asks what an observer can learn about direction without a calendar, and which part of the answer is supplied by calibration. The [general test](../../explainer/index.html#literature/11) connects this question to simultaneous approximation and torus invariants. A [two-frequency example](../../explainer/index.html#literature/12) gives quantitative bounds on measurement errors and trial counts. The [separable-source comparison](../../explainer/index.html#literature/13) distinguishes clock correlations from evidence for entanglement.
 
 ### How to read this assessment
 
@@ -365,3 +365,23 @@ For a quarter cycle $\beta=\pi/2$, take their $\boldsymbol n=(p,q)$, phase indic
 The observer compares two indexed probability functions at a common but unknown origin. The adversary can use different origins under the two signs. We measure the largest absolute probability difference across all channels and offsets after finding the closest opposite pair. This differs from comparing two unparameterized sets of points in the plane. Merely reversing the parameter preserves the set of points of every curve.
 
 The results to compare with future work are the exact [noise threshold](../../explainer/index.html#emergence/398) at arbitrary phase, the [gap between four exact readings and any adaptive advantage](../../explainer/index.html#emergence/399) at irrational ratio, and the [uniform two-sided trial law](../../explainer/index.html#emergence/402) for a fixed binary instrument. The geometric classification, phase recurrence and statistical inequalities each have precedents. We make no priority claim for their combination.
+
+## 13. Which timing signals certify entanglement?
+
+### Correlations in a stationary mixture
+
+A separable clock can carry relative timing information. [Janzing and Beth · quant-ph/0306023](https://arxiv.org/abs/quant-ph/0306023 "Synchronizing quantum clocks with classical one-way communication: Bounds on the generated entropy") give a two-level example in Section 2. Average two equal phase states over their common time. The result is separable, has no absolute phase at either site and still has correlations. They study synchronization and the entropy cost of certain preparation protocols.
+
+[Mendes and Soares-Pinto · 1806.09669](https://arxiv.org/abs/1806.09669 "Time as a Consequence of Internal Coherence") study Bell-diagonal two-qubit states after averaging over time. The discussion of the $c_3=0$ family on page 4 shows how useful clock correlations survive without entanglement. Their conditional probabilities and internal coherence have a different operational role from the absolute counts of a joint detector.
+
+[Rijavec · 2204.11740](https://arxiv.org/abs/2204.11740 "Robustness of the Page-Wootters construction across different pictures, states of the universe and system-clock interactions") explicitly gives separable stationary mixed states in the noninteracting Page–Wootters setting. In Eqs. (30)–(31), removing coherence in the ideal time basis can preserve the conditional information available to the system. The paper also studies how interactions change the conclusion. A test that accesses both systems can see coherences that the conditional system description ignores.
+
+### Fixing one total energy changes the question
+
+[Macieszczak et al. · 1805.00079](https://arxiv.org/abs/1805.00079 "Coherence, entanglement and quantumness in closed and open systems with conserved charge, with an application to many-body localisation") distinguish fixed charge from conservation. Their Eq. (28) implies that a separable state confined to one total-charge eigenspace commutes with both local charges. This includes degenerate eigenspaces. With energy as charge, shifting one half by its own Hamiltonian then leaves the input unchanged. One can have a stationary mixture involving several total energies without satisfying this stronger assumption.
+
+### What the two-frequency calculation adds
+
+The [common-scale theorem](../../explainer/index.html#emergence/414) compares the same two **joint**, energy-conserving tests on different sources, counting all attempts. The [exact separable region](../../explainer/index.html#emergence/412) and [quantum region](../../explainer/index.html#emergence/413) keep both phases, two contrasts and the common baseline. Both regions remain attainable with stationary states and maximally mixed halves. A positive direction signal is possible with a separable source. Its absolute size can nevertheless rule out every separable explanation.
+
+The candidates for further comparison are this full region for the specified detector, its finite preparation and the quantitative transfer of the sign decoder. The existence of separable clock correlations has clear precedents. An entanglement claim here requires trusted settings, absolute probability calibration and assumptions about which measurements were performed.

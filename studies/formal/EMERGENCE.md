@@ -9464,3 +9464,159 @@ Ask for $s$. The device might use $s$ or $-s$ consistently. The [four-number dec
 There is a [symmetry](../../explainer/index.html#proof/ClockNetwork.ToneRead.mirror) even with infinite data. Negate the preparation phase $\beta$, negate the origin $t$ and reverse the sign of the dial together. Every probability stays unchanged. Calibrating the source fixes a convention against which an intervention can be read. These measurements alone cannot select a preferred future.
 
 **Files** [ClockToneReadShift.lean](ClockToneReadShift.lean) · [ClockToneReadDetector.lean](ClockToneReadDetector.lean) · [ClockToneReadPhysical.lean](ClockToneReadPhysical.lean)
+
+## 407. Does the direction signal require an entangled source?
+
+No. Keep the [joint detector](../../explainer/index.html#emergence/406) fixed and keep **every** outcome. There is a separable, stationary state with the same two locally maximally mixed halves. It produces exactly a quarter of the original yes probability at every setting. That lets us infer the direction with high confidence after calibration. The [quarter factor](../../explainer/index.html#proof/ClockNetwork.SeparableClock.quarter) is the largest common scale possible for **any** separable input to this detector.
+
+Here separable means a finite classical lottery of normalized product vectors on the two four-level halves. The reader sees just the density matrix $\rho$. The preparations can use local superpositions and shared randomness. The readout acts jointly. There is no requirement that the preparation itself can be performed for free under energy conservation.
+
+For positive $r$ put $\omega_0=1,\ \omega_1=r$. For every input state we will obtain the form
+$$
+ P_j(s)=\tfrac12\left(m+
+   \operatorname{Re}(e^{i\omega_j s} z_j)\right).
+$$
+The two channels share mean $m/2$. Their absolute peak-to-trough contrasts are $a=|z_0|$ and $b=|z_1|$. The normalized visibility divides those contrasts by $m$ when $m>0$. Visibility alone loses the scale distinction.
+
+[Three settings per channel](../../explainer/index.html#proof/ClockNetwork.SeparableClock.samples) suffice to recover these parameters. At phases $0,\pi,-\pi/2$ record probabilities $A,B,C$. Then $m=A+B$, $\operatorname{Re}z_j=A-B$, $\operatorname{Im}z_j=2C-m$. The duplicate mean provides a check of the model.
+
+**Files** [ClockSeparableClockEnsemble.lean](ClockSeparableClockEnsemble.lean) · [ClockSeparableClockSignal.lean](ClockSeparableClockSignal.lean) · [ClockSeparableClockCurve.lean](ClockSeparableClockCurve.lean)
+
+## 408. The square of four matching amplitudes
+
+For any pure joint vector $v$ let $w_i=v_{i,i}$. Only these four components [survive the compression](../../explainer/index.html#proof/ClockNetwork.SeparableClock.signal). Place them at the corners of a square indexed by two bits. The two tests use the two directions of the edges. [Expanding the projection](../../explainer/index.html#proof/ClockNetwork.SeparableClock.formula) gives
+$$
+ \begin{aligned}
+ m &= \sum_i |w_i|^2,\\
+ z_0 &=2(\bar w_{00}w_{10}+\bar w_{01}w_{11}),\\
+ z_1 &=2(\bar w_{00}w_{01}+\bar w_{10}w_{11}).
+ \end{aligned}
+$$
+For a normalized state, $0\le m\le1$. The inequality $2xy\le x^2+y^2$ gives $a,b\le m$ with [the previous notation](../../explainer/index.html#emergence/407). Each coefficient is linear in the density matrix, so these bounds also hold after mixing.
+
+For a product of normalized halves, $w_i=A_i B_i$. Then $\sum_i |w_i|\le1$. Set $X=|w_{00}|+|w_{11}|$ and $Y=|w_{01}|+|w_{10}|$. Every edge connects the two groups. Consequently
+$$
+ \begin{aligned}
+ a+b&\le2XY\le\tfrac12,\\
+ m+a+b&\le(X+Y)^2\le1.
+ \end{aligned}
+$$
+For a mixture take the complex averages first and then absolute values. The triangle inequality can only decrease the contrasts relative to their averages. This proves [both additional bounds](../../explainer/index.html#proof/ClockNetwork.SeparableClock.necessary) on all separable inputs, even with nonstationary preparation and arbitrary local records.
+
+**Files** [ClockSeparableClockEdges.lean](ClockSeparableClockEdges.lean) · [ClockSeparableClockBounds.lean](ClockSeparableClockBounds.lean) · [ClockSeparableClockMix.lean](ClockSeparableClockMix.lean) · [ClockSeparableClockNecessary.lean](ClockSeparableClockNecessary.lean)
+
+## 409. The difference between stationary and fixed energy
+
+A stationary density matrix commutes with the total Hamiltonian. It may be a mixture of several energies. A vector in a single total-energy sector has the stronger property of a definite total energy. The [entangled source](../../explainer/index.html#emergence/405) has both properties. We will require only commutation for a competing mixed state.
+
+A convenient sufficient condition is that a matrix element $\rho_{ij,kl}$ can be nonzero only when
+
+* $i=k,\ j=l$, so the entry is on the diagonal, or
+* $i=j,\ k=l$, so both pairs match.
+
+In the first case the two energies are identical. In the second both vanish. [This proves commutation](../../explainer/index.html#proof/ClockNetwork.SeparableClock.stationary) with the full Hamiltonian for every ratio, regardless of extra degeneracies.
+
+Every surviving off-diagonal entry changes **both** halves. An observable on just one half sees only the diagonal table $\rho_{ij,ij}$. If each row and column totals $1/4$, [every local test](../../explainer/index.html#proof/ClockNetwork.SeparableClock.quiet) has the same expectation as in [the original experiment](../../explainer/index.html#emergence/405). This statement includes observables that mix different local energies.
+
+**Files** [ClockSeparableClockSupport.lean](ClockSeparableClockSupport.lean) · [ClockSeparableClockPrivacy.lean](ClockSeparableClockPrivacy.lean)
+
+## 410. A finite preparation with only product tickets
+
+Begin with any product $A\otimes B$. For each of the four basis indices choose $\xi_i$ independently and uniformly from $1,i,-1,-i$. Prepare the product with amplitudes
+$$
+ A'_i=\xi_i A_i,\qquad B'_i=\bar\xi_i B_i .
+$$
+Forget the four choices. There are 256 tickets before removing repetitions. This is an exact finite average, with no assumption about irrational frequencies.
+
+The [matching amplitudes](../../explainer/index.html#proof/ClockNetwork.SeparableClock.unchanged) are $A_iB_i$ on every ticket. The population at $(i,j)$ is always $|A_i|^2|B_j|^2$. In the entry between $(i,j)$ and $(k,l)$ the multiplier is
+$$
+ \xi_i\bar\xi_j\bar\xi_k\xi_l .
+$$
+Advancing just one random phase by a quarter turn permutes the tickets. The exponent of that phase is between $-2$ and $2$, so any nonzero mean needs exponent zero. Thus $i,l$ must be $j,k$ in some order, exactly the [allowed entries](../../explainer/index.html#emergence/409). Lean proves this by [four permutation symmetries](../../explainer/index.html#proof/ClockNetwork.SeparableClock.masked).
+
+For the quarter-strength example take $A=v$ from [the two logical qubits](../../explainer/index.html#emergence/405) and $B_i=1/2$. All local populations are uniform and $A_iB_i=v_i/2$. The detector sees half the amplitude and hence one quarter of the probability at **every** offset.
+
+**Files** [ClockSeparableClockPhases.lean](ClockSeparableClockPhases.lean) · [ClockSeparableClockTwirl.lean](ClockSeparableClockTwirl.lean) · [ClockSeparableClockTickets.lean](ClockSeparableClockTickets.lean)
+
+## 411. Five ways of choosing which bits carry phase
+
+To make other stationary separable signals, prepare each logical bit on the two halves in one of two ways. An **active** bit uses $b(x)$ on the first half and $b(0)$ on the second, with $b$ as [defined earlier](../../explainer/index.html#emergence/405). A **fixed** bit uses the same fair random basis value on both halves. Apply the [phase average](../../explainer/index.html#emergence/410) to the entire four-level pair. For an extra, dark preparation use two fixed bits and invert the first bit on one half. No matching component then survives.
+
+| Active bits | $m$ | $a$ | $b$ |
+|---|---:|---:|---:|
+| Both | 1/4 | 1/4 | 1/4 |
+| First only | 1/2 | 1/2 | 0 |
+| Second only | 1/2 | 0 | 1/2 |
+| Neither | 1 | 0 | 0 |
+| Dark | 0 | 0 | 0 |
+
+Each active bit has matching amplitudes $(1,e^{ix})/2$ and contributes a factor $1/2$ to the mass. Each fixed bit contributes a single matching component of modulus one. An active bit's contrast equals the whole matching mass. The phase on any active bit can be chosen independently.
+
+The [population check](../../explainer/index.html#proof/ClockNetwork.SeparableClock.prepare) proves both local marginals uniform after averaging the basis choices. The [dark case](../../explainer/index.html#proof/ClockNetwork.SeparableClock.dark) is also stationary and locally uniform. It will let us reduce the total click rate without exposing any local information.
+
+**Files** [ClockSeparableClockPopulation.lean](ClockSeparableClockPopulation.lean) · [ClockSeparableClockBits.lean](ClockSeparableClockBits.lean) · [ClockSeparableClockVertices.lean](ClockSeparableClockVertices.lean) · [ClockSeparableClockDark.lean](ClockSeparableClockDark.lean)
+
+## 412. Exact separable response region
+
+The three real numbers $m,a,b$ describe the common mean and both absolute contrasts as in [`407](../../explainer/index.html#emergence/407). For any positive ratio, a separable source fits the entire pair of curves **if and only if**
+$$
+ \begin{aligned}
+ 0\le a,b&\le m,\\
+ a+b&\le\tfrac12,\\
+ m+a+b&\le1 .
+ \end{aligned}
+$$
+Both phases are arbitrary. The same [classification](../../explainer/index.html#proof/ClockNetwork.SeparableClock.classification) holds if the source must also be stationary and both local states must be maximally mixed.
+
+[The edge bounds](../../explainer/index.html#emergence/408) give necessity. For sufficiency put $h=\max(0,a+b-m)$. Use the [five preparations](../../explainer/index.html#emergence/411) with the following probabilities.
+
+| Preparation | Probability |
+|---|---:|
+| Both active | $4h$ |
+| First only | $2(a-h)$ |
+| Second only | $2(b-h)$ |
+| Neither | $m-a-b+h$ |
+| Dark | $1-m-a-b-h$ |
+
+The [weights](../../explainer/index.html#proof/ClockNetwork.SeparableClock.laws) are nonnegative and sum to one. Align the active phases with the target $z_0,z_1$, choosing any phase for a zero coefficient. Then the mass averages to $m$ and the two [complex averages](../../explainer/index.html#proof/ClockNetwork.SeparableClock.amplitudes) are exactly the target values. Hidden mixing preserves the support condition and both local states. This also handles every boundary case.
+
+For example, if $m=0.9$ then the contrasts can total at most $0.1$, even though the general ceiling is $0.5$. Seeing a large baseline restricts the separable explanations more tightly.
+
+**Files** [ClockSeparableClockBlend.lean](ClockSeparableClockBlend.lean) · [ClockSeparableClockInterpolate.lean](ClockSeparableClockInterpolate.lean) · [ClockSeparableClockWeights.lean](ClockSeparableClockWeights.lean) · [ClockSeparableClockRegion.lean](ClockSeparableClockRegion.lean)
+
+## 413. Which extra signals can entanglement supply?
+
+Allow an arbitrary quantum state for the **same** detector. The [full quantum region](../../explainer/index.html#proof/ClockNetwork.SeparableClock.quantum) is simply
+$$
+ 0\le a,b\le m\le1 .
+$$
+Both extra inequalities in the [separable test](../../explainer/index.html#emergence/412) disappear. Once again imposing joint stationarity and the two maximally mixed marginals costs nothing within this family of curves.
+
+To see sufficiency at positive $m$, choose two unit phases for each $j$ with average $z_j/m$. They can be taken at
+$$
+ \arg z_j \ \pm\arccos(|z_j|/m).
+$$
+Use one fair coin for **both** signs. Each of the two phase pairs can be prepared by [encoding two equatorial qubits](../../explainer/index.html#emergence/405). Take their equal mixture with total weight $m$, and spend the remaining weight on the [dark state](../../explainer/index.html#emergence/411). At $m=0$ the dark state suffices. The [chord proof](../../explainer/index.html#proof/ClockNetwork.SeparableClock.chord) covers both endpoints.
+
+Thus either $a+b>1/2$ or $m+a+b>1$ certifies entanglement, assuming a physical response and this trusted detector. Inside the separable region these measurements cannot certify it. Another joint test could still distinguish two states with the same response curves.
+
+**Files** [ClockSeparableClockQuantum.lean](ClockSeparableClockQuantum.lean) · [ClockSeparableClockRange.lean](ClockSeparableClockRange.lean)
+
+## 414. Read direction from a separable stationary state
+
+Suppose both calibrated yes curves are multiplied by a known factor $c$. Then $a=b=m=c$. Substitution in the [separable region](../../explainer/index.html#emergence/412) gives the [sharp interval](../../explainer/index.html#proof/ClockNetwork.SeparableClock.quarter)
+$$
+ 0\le c\le 1/4 .
+$$
+The [full-strength device](../../explainer/index.html#emergence/406) has $c=1$. The [quarter-strength device](../../explainer/index.html#emergence/410) gives the same normalized oscillations. For the latter, keep every trial and multiply the four observed yes fractions by four before applying the [sign test](../../explainer/index.html#emergence/403). This arithmetic can yield values above one. The decoder accepts real numbers and requires no clipping.
+
+At positive rational mismatch $\delta$, a raw probability error of at most $\sin\delta/12$ per entry suffices. Using $16n$ independent repetitions per setting gives [at least the same guarantee](../../explainer/index.html#proof/ClockNetwork.SeparableClock.operational) as the full-strength proof with $n$. Indeed
+$$
+ 16n(\sin\delta/12)^2
+   =n(\sin\delta/3)^2 .
+$$
+For [ratio 2/3, quarter-cycle calibration](../../explainer/index.html#emergence/402) that gives 20,224 calls at 99% confidence, counting all four settings. These sufficient counts do not establish an optimal overhead.
+
+**What follows for time?** Entanglement is unnecessary for this calibrated direction task with a mixed stationary source, phase-coherent local preparations and a joint reader. A sufficiently strong response certifies entanglement in this apparatus. The experiment still presumes known relative settings, independent preparations and a calibrated source phase. The [joint reversal ambiguity](../../explainer/index.html#emergence/406) survives scaling.
+
+**Files** [ClockSeparableClockScaled.lean](ClockSeparableClockScaled.lean) · [ClockSeparableClockTrials.lean](ClockSeparableClockTrials.lean)

@@ -123,6 +123,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | What can feedback and unlimited stopping time buy? | [Exact question criterion](ClockTrialsDecision.lean), [confidence](ClockTrialsConfidence.lean), [stationary experiment](ClockTrialsStationary.lean), [745 settings](ClockTrialsClock.lean) |
 | What is the cost for two calibrated rhythms? | [Noise threshold](ClockDualToneRadius.lean), [irrational gap](ClockDualToneFinite.lean), [adaptive lower bound](ClockDualToneLower.lean), [quadratic cost](ClockDualToneResult.lean) |
 | Can a stationary pair supply both rhythms? | [Direct sign](ClockToneReadDecision.lean), [local privacy](ClockToneReadPrivate.lean), [conserved joint detector](ClockToneReadDetector.lean), [calibration symmetry](ClockToneReadPhysical.lean) |
+| Is entanglement necessary to read direction? | [Separable region](ClockSeparableClockRegion.lean), [quantum region](ClockSeparableClockRange.lean), [quarter scale](ClockSeparableClockScaled.lean), [finite trial guarantee](ClockSeparableClockTrials.lean) |
 | How much success does a single operator lose? | [Sharp bound](ClockCloningSingleResult.lean), [six levels](ClockCloningSingleSix.lean), [coherent combinations](check_clock_single.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.
