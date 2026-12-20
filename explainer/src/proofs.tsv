@@ -1607,3 +1607,16 @@ time	ClockLampPathReduce	3,4,12,13,14	Can one linear condition be kept while imp
 time	ClockLampPathPair	3,4,12,13,14	Do the two scores survive elimination together?	Preserve their difference and improve one, with a lower bound on the surviving full score.
 time	ClockLampPathBalanced	3,4,12,13,14	What can one schedule guarantee for either interpretation?	With a cut for each it is one half plus half the limiting advantage as a supremum.
 time	ClockLampPathEqual	3,4,12,13,14	When are both cuts exactly equally informative?	A positive, negative, positive pattern with equal end sums gives each cut half the full advantage.
+time	ClockLampReturnDifference	3,4,12,13,14	Where does the lamp give a perfect binary distinction?	Only the calibrated origin gives contrast of magnitude one, and it is positive.
+time	ClockLampReturnClock	3,4,12,13,14	Can an invariant detector implement the whole family?	For each real setting there is a conserved effect on the same pair of joint eigenstates.
+time	ClockLampReturnPeriod	3,4,12,13,14	Can the three untouched phases line up again?	Two integer-independent angular frequencies cannot both complete whole cycles at a nonzero time.
+time	ClockLampReturnVariance	3,4,12,13,14	Why do even tiny spectral weights matter?	The loss of probability is the weighted variance of the component phases.
+time	ClockLampReturnMass	3,4,12,13,14	Do the five coefficients form a probability vector?	Strict positivity and the calibrated peak give normalization, with unit phase multipliers.
+time	ClockLampReturnPeak	3,4,12,13,14	What does a probability of one force?	The time must vanish and the first two phase factors must both equal one.
+time	ClockLampReturnWindow	3,4,12,13,14	Can the height separate a bounded set of other dates?	Every compact set away from zero has a strict loss and translated curves are distinct.
+time	ClockLampReturnRecur	3,4,12,13,14	How widely does a phase recurrence apply?	One shift controls all delays, normalized preparations and binary system effects simultaneously.
+time	ClockLampReturnProtocol	3,4,12,13,14	Can the actual stationary pair repeat its entire curve approximately?	All translated lamp tests are admissible questions and have common near periods.
+time	ClockLampReturnQuery	3,4,12,13,14	Which tests are allowed at each node?	Any bounded binary response obeying the phase error bound, including arbitrary new states, delays and effects.
+time	ClockLampReturnAdaptive	3,4,12,13,14	Does feedback remove the ambiguity?	For every report, the total probability change is at most depth times the single-test bound.
+time	ClockLampReturnGuess	3,4,12,13,14	How does this control mean accuracy?	Compare all correct guesses to a single date, include misses and recover the random baseline.
+time	ClockLampReturnHorizon	3,4,12,13,14	What is the best guaranteed accuracy over arbitrary large spacings?	Exactly one over the number of candidate dates for every finite depth, even with the list revealed.

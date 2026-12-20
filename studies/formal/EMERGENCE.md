@@ -8565,3 +8565,77 @@ The direct rule at the first cut and the reverse rule at the second have [exactl
 The Python certificate bounds the score using the shortfall formula, checks both cumulative sums independently and verifies the rounded display data to within five parts per billion. Lean proves the general sign calculation and the limiting optimization.
 
 **Files** [ClockLampPathEqual.lean](ClockLampPathEqual.lean) · [check_clock_balanced.py](check_clock_balanced.py)
+
+## 361. A unique clock reading that keeps almost returning
+
+Can a finite stationary clock identify a date without ever quite repeating? In this example the answer depends on whether one knows an exact probability or has to estimate it from trials.
+
+Take the [bright and dark words](../../explainer/index.html#emergence/237) with their common marker. Hold the inputs fixed. At setting $t$ let $p(t)$ and $q(t)$ be the probabilities of a lit lamp for the bright and dark inputs respectively. Each setting is a [binary effect commuting with total energy](../../explainer/index.html#proof/ClockNetwork.LampReturn.stationary). It returns the probability on the whole sample, without needing a rare marker click.
+
+Write $C(t)=p(t)-q(t)$. For normalized sources, at least two ticks and any nonzero coupling, the checked result is
+$$
+ \begin{aligned}
+ p(t)=1&\iff t=0,\\
+ q(t)&<1,\\
+ |C(t)|=1&\iff t=0.
+ \end{aligned}
+$$
+Thus the [whole translated curve](../../explainer/index.html#proof/ClockNetwork.LampReturn.Calibrated.distinguish) identifies its offset uniquely. If $C(x+r)=C(y+r)$ for every probe offset $r$, put $r=-y$. Only the origin gives contrast one, so $x=y$. A single intermediate lamp probability need not identify its date.
+
+**What zero means.** Zero is the calibrated alignment of the prepared word and the test. A change of convention moves the peak. There is no claim of an absolute beginning. Even on the same state and with the same readout family, a finite observer faces a [different problem](../../explainer/index.html#emergence/364).
+
+**Files** [ClockLampReturnDifference.lean](ClockLampReturnDifference.lean) · [ClockLampReturnClock.lean](ClockLampReturnClock.lean)
+
+## 362. Why the peak cannot repeat
+
+On the five occupied levels let $w_i$ be the lamp residues and $z_i$ the unit phases, including any phase applied at preparation. The detected probability is $|c|^2$, where $c=\sum_i w_i z_i$. The [residues](../../explainer/index.html#emergence/236) are positive and sum to one. Expanding a square gives
+$$
+ 1-|c|^2=\sum_i w_i|z_i-c|^2.
+$$
+At a peak of height one [all five phases coincide](../../explainer/index.html#proof/ClockNetwork.LampReturn.aligned), however small some of the weights are.
+
+The dark preparation changes only the first two phases. For either input, alignment of the untouched three requires both gaps from levels 13 and 18 to level 24 to complete integer turns. Call their angular frequencies $u,v$. If $ut=2\pi k$ and $vt=2\pi l$, then
+$$
+ (lu-kv)t=0.
+$$
+At nonzero $t$, [independence of the two gaps](../../explainer/index.html#emergence/260) would force both integers to vanish, contradicting the nonzero frequencies. Hence $t=0$. The [stronger peak criterion](../../explainer/index.html#proof/ClockNetwork.LampReturn.peak) also forces both phase changes to be trivial. The dark input has zero probability there.
+
+On any compact set excluding zero, [continuity gives a positive gap](../../explainer/index.html#proof/ClockNetwork.LampReturn.Calibrated.gap) below one for $|C|$. A finite date range and a minimum tolerated error in date therefore change the problem substantially.
+
+**Files** [ClockLampReturnPeriod.lean](ClockLampReturnPeriod.lean) · [ClockLampReturnVariance.lean](ClockLampReturnVariance.lean) · [ClockLampReturnMass.lean](ClockLampReturnMass.lean) · [ClockLampReturnPeak.lean](ClockLampReturnPeak.lean) · [ClockLampReturnWindow.lean](ClockLampReturnWindow.lean)
+
+## 363. The same remote shift fools every setting
+
+Fix the 28 energies and the coupling $a$. Approach the all-ones phase vector using [simultaneous recurrence](../../explainer/index.html#emergence/320). For any $\eta>0$ the [common near periods](../../explainer/index.html#proof/ClockNetwork.LampReturn.common) occur in every sufficiently long interval of either sign. For one such shift $\tau$ and each energy $E_i$,
+$$
+ |e^{-ia E_i\tau}-1|<\eta.
+$$
+Multiplying by the phase at any $t$ preserves this distance. The shift therefore works **at every starting time simultaneously**.
+
+On a normalized input the squared distance of the two evolved vectors, ignoring a global phase, is the sum of the squared phase errors weighted by band probabilities. It is at most $\eta^2$. By the [effect bound](../../explainer/index.html#proof/ClockNetwork.LampOrder.conditional) **every** binary measurement on the conditional system changes its probability by at most $\eta$. The choice of preparation, the detector and any extra delay can depend on the candidate dates. No dimension factor appears.
+
+For the [stationary lamp pair](../../explainer/index.html#proof/ClockNetwork.LampReturn.physical) the difference between the two contrasts is at most $2\eta$. Thus the whole translated curve can approach itself uniformly for unbounded shifts even though no nonzero shift preserves it exactly. This compares conditional responses at settings of the same family. [Replaying a sequence by changing the measurement](../../explainer/index.html#emergence/347) is a separate result.
+
+**Files** [ClockLampReturnRecur.lean](ClockLampReturnRecur.lean) · [ClockLampReturnProtocol.lean](ClockLampReturnProtocol.lean)
+
+## 364. Can adaptive tests identify a date?
+
+Here is an operational limitation with exact quantifiers. Pick $m\ge1$ and a budget of $N$ trials. The unknown date is uniform on
+$$
+ t,\ t+\tau,\ \ldots,\ t+(m-1)\tau .
+$$
+The observer knows the whole list. Each trial allows a fresh normalized preparation, any additive delay and a binary system effect, using the fixed clock spectrum and coupling. Earlier answers can determine all three choices. A final guess can be randomized. Abstaining counts as a miss.
+
+**The [best uniform guarantee](../../explainer/index.html#proof/ClockNetwork.LampReturn.chance) is precisely $1/m$.** This holds with any prescribed positive lower bound on the spacing, however large, even when the best strategy is chosen separately for each list. It does not mean that any particular list is hard.
+
+**Proof.** Choose a [common near period](../../explainer/index.html#emergence/363) as the spacing. Moving $j$ steps from the first date changes any one yes probability by at most $j\eta$. At a branch of the decision tree the change in the probability of one final report is bounded by the largest change in the two subtrees plus this one-step cost. This uses that a continuation has probability between zero and one. [Induction on the tree](../../explainer/index.html#proof/ClockNetwork.LampReturn.Plan.adaptive) thus gives at most $Nj\eta$.
+
+At the first date all $m$ report probabilities sum to at most one. Compare every correct report to its probability there and average. The success rate is bounded by
+$$
+ \frac{1}{m}+Nm\eta .
+$$
+We may take $\eta$ as small as needed before choosing the spacing. The resulting [hard spacings](../../explainer/index.html#proof/ClockNetwork.LampReturn.ambiguous) occur in every sufficiently long interval and work for every starting date. Uniform guessing proves the matching lower bound.
+
+**Scope.** The theorem applies to fresh trials with classical feedback and a fixed trial bound. It allows any other binary question with the same response bound. It does not model coherent memory across queries, changes in the spectrum or a second source of date information. It concerns inference of the unknown offset. The question of direction is separate.
+
+**Files** [ClockLampReturnQuery.lean](ClockLampReturnQuery.lean) · [ClockLampReturnAdaptive.lean](ClockLampReturnAdaptive.lean) · [ClockLampReturnGuess.lean](ClockLampReturnGuess.lean) · [ClockLampReturnHorizon.lean](ClockLampReturnHorizon.lean)

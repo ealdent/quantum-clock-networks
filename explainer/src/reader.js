@@ -70,7 +70,8 @@
     [344, "Arbitrary order"], [345, "Keeping the labels"], [346, "All system tests"], [347, "Inferring order"],
     [348, "Just two bits"], [349, "Cutoff signal"], [350, "Placing the cut"], [351, "Four schedules"],
     [352, "Profile theorem"], [353, "Rise and fall"], [354, "Placing visits"], [355, "Exact balance"], [356, "Keeping the signal"],
-    [357, "Cutoff curves"], [358, "Actual cutoffs"], [359, "One clock, two rules"], [360, "Balanced example"]
+    [357, "Cutoff curves"], [358, "Actual cutoffs"], [359, "One clock, two rules"], [360, "Balanced example"],
+    [361, "A unique origin"], [362, "No exact return"], [363, "Almost repeating"], [364, "Guessing the date"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];
