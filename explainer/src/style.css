@@ -643,6 +643,19 @@ video { display:block; width:100%; max-height:70vh; aspect-ratio:16/9; border-ra
 #tripleGrid .lab-body p { font-size:.92rem; }
 
 .clock-lab h4 { font:570 1.26rem/1.25 var(--serif); color:var(--deep); margin:22px 0 8px; }
+.clock-lab [data-pane=lag] output { font-size:1.14rem; font-variant-numeric:tabular-nums; }
+.lag-input { display:grid; align-items:center; grid-template-columns:72px minmax(0,1fr) auto; gap:10px; margin:6px 0; }
+.clock-lab .lag-input label { display:flex; justify-content:space-between; gap:4px; align-items:center; }
+.clock-lab .lag-input input { margin:0; min-width:0; width:100%; }
+.clock-lab .lag-input button { min-width:44px; }
+@media (max-width:560px) {
+  .clock-lab [data-pane=lag] .lab-row { display:grid; grid-template-columns:1fr 1fr; }
+}
+.lag-cost { display:grid; gap:10px; grid-template-columns:repeat(auto-fit, minmax(min(175px,100%), 1fr)); margin:6px 0 10px; }
+.lag-cost div { background:#e3efe7; border-left:3px solid var(--sea); padding:10px 14px; border-radius:0 6px 6px 0; display:grid; gap:3px; font:530 14px/1.45 var(--sans); font-variant-numeric:tabular-nums; }
+.lag-cost div:last-child { background:var(--warm); border-color:var(--rust); }
+.lag-cost strong { font:560 1.35rem/1.25 var(--serif); }
+.lag-cost span:last-child { font-size:16px; }
 .clock-lab [data-pane=frame] output { font-size:1.24rem; font-variant-numeric:tabular-nums; }
 #axesBars, #axesResult { font-variant-numeric:tabular-nums; }
 #axesResult { margin-top:18px; }

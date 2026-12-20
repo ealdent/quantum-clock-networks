@@ -3109,5 +3109,126 @@ function createClockLab(clocks) {
     best();
   }
   frameExperiment();
+  function calibrationExperiment() {
+    const letters=["A","B","C","D"], controls=letters.map(x=>get("lag"+x));
+    const angle=get("lagAngle"), count=get("lagCount"), grid=get("lagGrid");
+    const sea="var(--sea)", rust="var(--rust)";
+    const ordered=x=>Math.min(x,100-x);
+    const radius=x=>x*(100-x)/10000;
+    function draw(rows,blocked) {
+      const side=x=>x===50?275:x<50?241:309;
+      const title=rows.map(({key,x})=>key+" "+x+"%, smaller population "+ordered(x)+"%, "+
+        (blocked(x)?"no common sign":"level "+Number(x>50)+" stronger")).join(". ");
+      grid.innerHTML=`<title id="lagTitle">${title}</title>
+        <g font-size="14" font-weight="550"><text x="42" y="18">Input</text>
+          <text x="146" y="18">Smaller</text><text x="275" y="18">Stronger</text>
+          <text x="241" y="39">0</text><text x="309" y="39">1</text></g>
+        <path d="M241 50v187 M309 50v187" stroke="#b2c5bf" stroke-dasharray="3 4"/>
+        ${rows.map(({key,x},i)=>{
+          const y=68+49*i, color=x<50?sea:rust, fail=blocked(x);
+          const prev=i?rows[i-1].x:x, cx=side(x);
+          return `<rect x="0" y="${y-20}" width="213" height="40" rx="6" fill="${fail?"#f4e4d7":"#e9efea"}"/>
+            <text x="17" y="${y+5}" font-size="15" font-weight="650">${key}</text>
+            <text x="56" y="${y+5}" font-size="15">${x}%</text>
+            <rect x="88" y="${y-5}" width="72" height="10" rx="4" fill="#cbdad3"/>
+            <rect x="88" y="${y-5}" width="${ordered(x)*1.44}" height="10" rx="4" fill="${color}"/>
+            <text x="186" y="${y+5}" font-size="15">${ordered(x)}%</text>
+            ${i && !fail && !blocked(prev)?`<path d="M${side(prev)} ${y-49}L${cx} ${y}" stroke="#68817b" stroke-width="2.5"/>`:""}`;
+        }).join("")}
+        ${rows.map(({x},i)=>{
+          const y=68+49*i, cx=side(x);
+          return blocked(x)?`<path d="M${cx-8} ${y-8}l16 16m0 -16l-16 16" stroke="${rust}" stroke-width="4"/>`:
+            x<50?`<circle cx="${cx}" cy="${y}" r="9" fill="${sea}"/>`:
+            `<path d="M${cx} ${y-11}l11 11 -11 11 -11 -11z" fill="${rust}"/>`;
+        }).join("")}`;
+    }
+    function render() {
+      const inputs=controls.map(c=>+c.value);
+      inputs.forEach((x,i)=>set("lagValue"+letters[i],x+"%"));
+      each("[data-lag]",b=>b.setAttribute("aria-pressed",b.dataset.lag===inputs.join(",")));
+      const rows=inputs.map((x,i)=>({key:letters[i],x})).sort((a,b)=>ordered(a.x)-ordered(b.x));
+      const xs=[...new Set(rows.map(r=>r.x))];
+      const blocked=x=>x===0 || x===100 || xs.includes(100-x);
+      draw(rows,blocked);
+      const degrees=+angle.value, edge=degrees===0 || degrees===180;
+      const x=xs.find(blocked), valid=x===undefined;
+      set("lagDeg",degrees+"°");
+      const cuts=[];
+      for (let i=1;i<xs.length;i++)
+        if ((xs[i-1]<50)!==(xs[i]<50)) cuts.push((radius(xs[i-1])+radius(xs[i]))/2);
+      const k=cuts.length, cost=get("lagCost");
+      set("lagVerdict", valid ? k+" change"+(k===1?"":"s")+" in the stronger level" :
+        "No reader can beat chance throughout this list");
+      set("lagDetail", !valid ? x===0 || x===100 ? "A single occupied level carries no phase difference." :
+        x===50 ? "Equal populations make the two directions interchangeable under a common change of basis." :
+        x+"% and "+(100-x)+"% are mirrors. Swapping the two levels can hide which direction was used." :
+        "Start with three ports. Each change adds two with calibration or four without it.");
+      if (!valid || edge) {
+        set("lagKnown","No advantage");
+        set("lagHidden","No advantage");
+        set("lagOn","Best guarantee ½");
+        set("lagOff","Best guarantee ½");
+        delete cost.dataset.bias;
+        set("lagNote",edge?"At "+degrees+"° the positive and negative steps give identical inputs.":
+          "Try a list with unequal populations, both levels occupied and no mirror pair.");
+        return;
+      }
+      // Compute the excess directly. Adding it to 1/2 could erase a positive signal.
+      const t=degrees*Math.PI/180, u=2*Math.sin(t/2)**2;
+      const bias=blind=>Math.min(...xs.map(x=>{
+        const r=radius(x), sign=xs[xs.length-1]<50?1:-1;
+        let v=sign*2*Math.sin(t)*u*r*(1-2*x/100)/Math.sqrt(3);
+        for (const z of cuts) v*=blind ? r*u*u*(r-z)/(1+2.5*z) : u*(r-z);
+        return v;
+      }));
+      const scores=[bias(false),bias(true)];
+      cost.dataset.bias=JSON.stringify(scores);
+      const format=v=>v>=.0001 ? v.toPrecision(4) : v.toExponential(3)
+        .replace(/e-(\d+)/,(_,s)=>" × 10⁻"+[...s].map(n=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[n]).join(""));
+      set("lagKnown",(3+2*k)+" ports");
+      set("lagHidden",(3+4*k)+" ports");
+      set("lagOn","½ + "+format(scores[0]));
+      set("lagOff","½ + "+format(scores[1]));
+      set("lagNote","Minimum ports for a strict advantage. The probabilities show the worst preparation for each example reader at "+degrees+"°. "+
+        (scores[1]<1e-6 ? "The hidden-step gain is below one extra correct answer per million trials in expectation." :
+        "These gains can shrink as the angle approaches zero."));
+    }
+    const caps=[9,9,11,11,13,13,15];
+    function curve() {
+      const n=+count.value;
+      const list=ints(n).map(j=>+(Math.acos(1-2**(j-6))*180/Math.PI).toFixed(2)+"°");
+      set("lagN",n);
+      set("lagCap",caps[n-1]+" ports required");
+      set("lagSteps",list.join(", "));
+      get("lagCurve").innerHTML=`<title id="lagCurveTitle">Minimum ports ${caps.join(", ")}. Selected ${n} possible steps.</title>
+        ${[9,11,13,15].map(a=>`<path d="M32 ${178-(a-8)*22}h302" stroke="#d6dfd7"/>
+          <text x="14" y="${183-(a-8)*22}" font-size="14">${a}</text>`).join("")}
+        <path d="M32 178h302" stroke="#68817b"/>
+        <path d="M${53+43*(n-1)} 178V${178-(caps[n-1]-8)*22}" stroke="${rust}" stroke-dasharray="3 3" stroke-width="2"/>
+        <polyline points="${caps.map((v,i)=>`${53+43*i},${178-(v-8)*22}`).join(" ")}" fill="none" stroke="#96afa7" stroke-width="3"/>
+        ${caps.map((v,i)=>{
+          const x=53+43*i, h=(v-8)*22;
+          return `<circle cx="${x}" cy="${178-h}" r="${i===n-1?8:6}" fill="${i===n-1?rust:i<n?sea:"#6f8f8a"}"/>
+            <text x="${x}" y="200" font-size="15" font-weight="${i===n-1?750:460}">${i+1}</text>
+            ${i===n-1?`<text x="${x}" y="${166-h}" font-weight="700" font-size="15">${v}</text>`:""}`;
+        }).join("")}
+        <text x="183" y="224" font-size="14">Possible steps</text>`;
+    }
+    for (const c of controls) c.oninput=render;
+    each("[data-flip-lag]",b=>b.onclick=()=>{
+      const input=get("lag"+b.dataset.flipLag);
+      input.value=100-input.value;
+      render();
+    });
+    each("[data-lag]",b=>b.onclick=()=>{
+      b.dataset.lag.split(",").forEach((v,i)=>controls[i].value=v);
+      render();
+    });
+    angle.oninput=render;
+    count.oninput=curve;
+    render();
+    curve();
+  }
+  calibrationExperiment();
   return show;
 }

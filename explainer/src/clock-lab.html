@@ -38,6 +38,7 @@
       <button data-lab="band" aria-pressed="false">Two or many?</button>
       <button data-lab="horizon" aria-pressed="false">Dates &amp; direction</button>
       <button data-lab="frame" aria-pressed="false">Three stationary pairs</button>
+      <button data-lab="lag" aria-pressed="false">Cost of calibration</button>
       <button data-lab="rank" aria-pressed="false">Visible rank</button>
       <button data-lab="states" aria-pressed="false">Two states</button>
     </div>
@@ -1831,6 +1832,90 @@
         <a href="#emergence/578">Stationary pairs →</a>
         <a href="#check/time/check_clock_axes">Matrix check →</a>
         <a href="#literature/27">Earlier results →</a>
+      </div>
+    </div>
+    <div data-pane="lag" hidden>
+      <h3>What does knowing the step buy?</h3>
+      <p>Each port gives you a fresh stationary pair. You choose a label, 0, 1 or 2, for each port. The source uses equal steps between labels and hides the start, the sign and the common basis. Can you beat a coin flip on the sign for every allowed preparation?</p>
+      <h4>1 · Choose the possible populations</h4>
+      <p>The source picks one value of <i>p</i>, the probability of energy one on the first member. It uses that value throughout the trial. Sort by the smaller of <i>p</i> and 1 − <i>p</i>, then count how often the more populated level changes.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="lagGrid" viewBox="0 0 340 248" role="img" aria-labelledby="lagTitle"></svg>
+          <figcaption><span class="clock-solid">● Level 0</span><span class="clock-warm">◆ Level 1</span><span>× No sign</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <fieldset id="lagLevels">
+            <legend>Possible values of <i>p</i></legend>
+            <div class="lag-input">
+              <label for="lagA">A <output id="lagValueA" for="lagA"></output></label>
+              <input id="lagA" type="range" min="0" max="100" step="1" value="10">
+              <button data-flip-lag="A" aria-label="Exchange levels for A">Flip</button>
+            </div>
+            <div class="lag-input">
+              <label for="lagB">B <output id="lagValueB" for="lagB"></output></label>
+              <input id="lagB" type="range" min="0" max="100" step="1" value="80">
+              <button data-flip-lag="B" aria-label="Exchange levels for B">Flip</button>
+            </div>
+            <div class="lag-input">
+              <label for="lagC">C <output id="lagValueC" for="lagC"></output></label>
+              <input id="lagC" type="range" min="0" max="100" step="1" value="30">
+              <button data-flip-lag="C" aria-label="Exchange levels for C">Flip</button>
+            </div>
+            <div class="lag-input">
+              <label for="lagD">D <output id="lagValueD" for="lagD"></output></label>
+              <input id="lagD" type="range" min="0" max="100" step="1" value="60">
+              <button data-flip-lag="D" aria-label="Exchange levels for D">Flip</button>
+            </div>
+          </fieldset>
+          <div class="lab-row" role="group" aria-label="Population examples">
+            <button data-lag="10,20,30,40">Same side</button>
+            <button data-lag="10,20,70,60">One change</button>
+            <button data-lag="10,80,30,60">Alternate</button>
+            <button data-lag="10,80,20,60">Mirrors</button>
+          </div>
+          <small>Flip a row to exchange its levels while keeping its smaller population fixed. Repeated entries count once.</small>
+        </div>
+      </div>
+      <div class="lab-stat" id="lagResult" aria-live="polite" aria-atomic="true">
+        <strong id="lagVerdict"></strong>
+        <span id="lagDetail"></span>
+      </div>
+      <h4>2 · See the cost and the signal</h4>
+      <label for="lagAngle">Actual step <output id="lagDeg" for="lagAngle"></output></label>
+      <input id="lagAngle" type="range" min="0" max="180" value="90">
+      <div class="lag-cost" id="lagCost" aria-live="polite" aria-atomic="true">
+        <div><span>Step known</span><strong id="lagKnown"></strong><span id="lagOn"></span></div>
+        <div><span>Step hidden</span><strong id="lagHidden"></strong><span id="lagOff"></span></div>
+      </div>
+      <small id="lagNote"></small>
+      <details>
+        <summary>What do the two readers measure?</summary>
+        <p>Both use a cycle measurement on three ports. Each change needs a correction. The calibrated reader uses one fresh pair of ports and a swap test. The hidden-step reader can use a fixed group of four ports, choosing a test with a short or long lag or using two disjoint tests. It works from just above 0° to just below 180° without receiving the slider setting.</p>
+        <p>Port counts are exact minima for any strict edge over chance. The numbers above ½ show the smallest success gain across your list for two explicit readers at the chosen angle. Other readers may do better. A gain of 10⁻⁶ means one extra correct answer per million trials in expectation. The sign refers to the supplied labels.</p>
+      </details>
+      <h4>3 · Give the reader a short list of possible steps</h4>
+      <p>This example always uses 10%, 80%, 30% and 60%. The list starts at 10.14° and doubles 1 − cos(step) with each entry. Give the detector more possibilities while keeping the actual choice secret.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="lagCurve" viewBox="0 0 340 226" role="img" aria-labelledby="lagCurveTitle"></svg>
+          <figcaption>Minimum port cap by number of possible steps</figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="lagCount">Possible steps <output id="lagN" for="lagCount"></output></label>
+          <input id="lagCount" type="range" min="1" max="7" step="1" value="7">
+          <div class="lab-stat" aria-live="polite" aria-atomic="true">
+            <strong id="lagCap"></strong><span id="lagSteps"></span>
+          </div>
+          <small>Taking the first steps in this sequence gives the highest cost for each list size. The reader may draw a sampling layout before each trial. Charge the largest ticket. A smaller cap fails at some hidden setting.</small>
+        </div>
+      </div>
+      <div class="lab-footer">
+        <a href="#emergence/635">Count changes →</a>
+        <a href="#emergence/650">Unknown spacing →</a>
+        <a href="#emergence/658">Sharp curve →</a>
+        <a href="#emergence/659">Reader formulas →</a>
+        <a href="#check/time/check_clock_calibration">Exact and matrix checks →</a>
       </div>
     </div>
     <div data-pane="rank" hidden>

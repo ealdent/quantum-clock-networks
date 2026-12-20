@@ -14621,3 +14621,31 @@ Take the steps in [geometric order](../../explainer/index.html#emergence/651), s
 This is a bound on how many stationary pairs a single trial can request to obtain **any** strict advantage. A list size alone gives a worst case. Nearby spacings may permit a much cheaper detector. The result does not give the trial count required for a specified confidence.
 
 **Files** [ClockLotListProfile.lean](ClockLotListProfile.lean)
+
+## 659. How small is a strict advantage?
+
+[Vary the population list and angle](../../explainer/index.html#time?lab=lag). One port is a fresh stationary pair. A swap test uses two ports. The values printed after $1/2$ are the smallest **excess success probabilities** of two explicit readers over the whole population list at the displayed angle. They can be much smaller than the rounding error in a decimal representation of total success.
+
+### Reconstruct the two scores
+
+Write $r=p(1-p)$ and $u=1-\cos t$. Use a cut $z$ halfway between the adjacent **overlaps** $r$ at each change of majority level. Set $s=+1$ if the last population in sorted order is below half, and $s=-1$ otherwise. For either sign, start with the [cycle result](../../explainer/index.html#emergence/578), scoring its two nonreal outcomes oppositely and tossing a fair coin on the third. Before the corrections the oriented bias is
+$$
+ s\,2\sin t\,u\,r(1-2p)/\sqrt{3}.
+$$
+For each cut multiply by an independent factor in $[-1,1]$. A negative factor reverses the current report. Its absolute value is the probability of retaining that report instead of tossing a fair coin.
+
+- **Known step.** Record the indicator $Q$ of an antisymmetric swap result on a near pair. Its mean is $a=r u$. Use $Q-zu$, of mean $u(r-z)$.
+- **Hidden step.** Request labels 0, 1, 2, 1. Choose among two disjoint near tests, one near test, and one far test with weights proportional to $1,2z,z/2$. Return the product of the two indicators, the negative near indicator, or the far indicator respectively. The far mean is $b=2ru(2-u)$. The overall mean is
+
+$$
+ \frac{a^2-2za+zb/2}{1+5z/2}
+ =\frac{r u^2(r-z)}{1+5z/2}.
+$$
+
+Both products are positive after correcting the triple. On the alternating quartet at one degree the worst known-step excess is about $2.90\times10^{-23}$, and the hidden-step excess about $2.86\times10^{-37}$. These are attained gains for the specified procedures. Optimal gains may be larger.
+
+### Three independent checks
+
+The [program](../../explainer/index.html#check/time/check_clock_calibration) reads the integer tables and recomputes 46 moment identities. It also builds [finite lotteries](../../explainer/index.html#emergence/655) by expanding the interpolated powers directly into near and far tests. It checks the sign and normalization with rational arithmetic for all 112 population and step combinations across the seven prefixes. Finally it evaluates the two readers above in 39 matrix examples, in both directions, using the source and projections from the [three-pair check](../../explainer/index.html#emergence/579). The last comparison uses floating point, including a separate relative tolerance of two parts per million at one degree where subtraction of close swap rates costs precision.
+
+**Files** [check_clock_calibration.py](check_clock_calibration.py)

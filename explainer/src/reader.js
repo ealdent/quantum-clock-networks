@@ -165,7 +165,7 @@
     [651, "Seven steps"],
     [652, "Layout lotteries"], [653, "Shared frames"],
     [654, "Exact lottery test"], [655, "Finite calibration"], [656, "Minimum hard list"],
-    [657, "Short certificates"], [658, "Calibration curve"]
+    [657, "Short certificates"], [658, "Calibration curve"], [659, "Measure the gain"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

@@ -1,0 +1,18 @@
+Population percentages | step (deg) | changes | worst excess over 1/2 (known hidden)
+10 80 30 60 | 90 | 3 | 3.0917106915e-06 8.6100712656e-09
+10 80 30 60 | 10 | 3 | 2.8599413510e-14 2.7927435818e-22
+10 20 30 40 | 120 | 0 | 7.2000000000e-02 7.2000000000e-02
+10 20 70 60 | 57 | 1 | 4.2168840817e-04 2.4008416488e-05
+90 20 30 60 | 38 | 2 | 5.6076794046e-07 4.0895967964e-10
+80 80 80 80 | 174 | 0 | 2.3110746573e-02 2.3110746573e-02
+60 30 80 10 | 1 | 3 | 2.9034143990e-23 2.8566568164e-37
+Prefix length | physical cap | normalization
+1 | 9 | 2.6434130920e+05
+2 | 9 | 3.6468234929e+07
+3 | 11 | 2.2129794426e+07
+4 | 11 | 4.5025072791e+08
+5 | 13 | 3.3507724800e+07
+6 | 13 | 1.3403089480e+08
+7 | 15 | 2.9992675781e+00
+All 46 moment cancellations and 112 population-step settings checked exactly.
+Tested both directions in 39 matrix examples, including 32 random lists.

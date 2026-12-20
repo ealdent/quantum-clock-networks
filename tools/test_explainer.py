@@ -1730,6 +1730,58 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#detail h1")).to_contain_text("stationary laboratory")
     print("PASS: stationary pairs, 12 spectra and angles, both signs and three cycle outcomes", flush=True)
 
+    goto("time?lab=lag")
+    expect(find('[data-pane="lag"] h3')).to_be_in_viewport()
+    expect(find("#lagKnown")).to_have_text("9 ports")
+    expect(find("#lagHidden")).to_have_text("15 ports")
+    center("#lagGrid")
+    capture("clock-populations")
+    find('[data-flip-lag="B"]').click()
+    expect(find("#lagKnown")).to_have_text("5 ports")
+    expect(find("#lagHidden")).to_have_text("7 ports")
+    find('[data-lag="10,80,20,60"]').click()
+    expect(find("#lagDetail")).to_contain_text("mirrors")
+    expect(find("#lagKnown")).to_have_text("No advantage")
+    find("#lagB").fill("50")
+    expect(find("#lagDetail")).to_contain_text("Equal populations")
+    find("#lagA").fill("0")
+    expect(find("#lagDetail")).to_contain_text("single occupied level")
+    find('[data-lag="10,20,30,40"]').click()
+    expect(find("#lagKnown")).to_have_text("3 ports")
+    expect(find("#lagHidden")).to_have_text("3 ports")
+    for endpoint in ("0","180"):
+        find("#lagAngle").fill(endpoint)
+        expect(find("#lagHidden")).to_have_text("No advantage")
+        expect(find("#lagNote")).to_contain_text("identical inputs")
+    rows = (ROOT / "studies/formal/check_clock_calibration.txt").read_text().splitlines()
+    assert len(rows[1:8]) == 7
+    for row in rows[1:8]:
+        values, angle, changes, gains = map(str.strip, row.split("|"))
+        for key, x in zip("ABCD", values.split(), strict=True):
+            find("#lag"+key).fill(x)
+        find("#lagAngle").fill(angle)
+        expect(find("#lagKnown")).to_have_text(f"{3+2*int(changes)} ports")
+        expect(find("#lagHidden")).to_have_text(f"{3+4*int(changes)} ports")
+        observed = find("#lagCost").evaluate("e=>JSON.parse(e.dataset.bias)")
+        assert all(math.isclose(x,float(y),rel_tol=1e-9,abs_tol=0)
+                   for x,y in zip(observed, gains.split(), strict=True))
+    expect(find("#lagOff")).to_contain_text("10⁻³⁷")
+    find('[data-pane="lag"] summary').click()
+    expect(find('[data-pane="lag"] details p').first).to_be_visible()
+    find('[data-pane="lag"] summary').click()
+    for row in rows[9:16]:
+        size, cap, _ = map(str.strip, row.split("|"))
+        find("#lagCount").fill(size)
+        expect(find("#lagCap")).to_have_text(cap+" ports required")
+        assert find("#lagSteps").text_content().count("°") == int(size)
+    find('[data-lag="10,80,30,60"]').click()
+    find("#lagAngle").fill("90")
+    center("#lagCurve")
+    capture("clock-calibration")
+    find('[data-pane="lag"] a[href="#emergence/658"]').click()
+    expect(find("#detail h1")).to_contain_text("full cost curve")
+    print("PASS: calibrated and hidden steps, seven prefix budgets, mirrors and near-zero gains", flush=True)
+
     goto("time?lab=rank")
     expect(find("#rankD")).to_have_text("63")
     expect(find("#rankRaw")).to_have_text("243")
@@ -2337,7 +2389,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#phaseArc .tip")).to_have_count(2)
     center(".prediction")
     capture("mobile-record")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "order", "direction", "band", "horizon", "frame", "rank", "states"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "order", "direction", "band", "horizon", "frame", "lag", "rank", "states"):
         goto(f"time?lab={name}")
         expect(find(f'[data-pane="{name}"]')).to_be_visible()
         expect(find(f'[data-pane="{name}"] h3')).to_be_in_viewport()
@@ -2405,6 +2457,8 @@ def run(browser, url, screenshots, all_routes):
             center("#hzSigns")
         if name == "frame":
             center("#axesBall")
+        if name == "lag":
+            center("#lagGrid")
         if name == "rank":
             center("#rankChart")
         if name == "states":
@@ -2423,7 +2477,7 @@ def run(browser, url, screenshots, all_routes):
         capture("mobile-switch-" + lab)
         fit()
     goto("time")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "order", "direction", "band", "horizon", "frame", "rank", "states"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "order", "direction", "band", "horizon", "frame", "lag", "rank", "states"):
         find(f'[data-lab="{name}"]').click()
         if name == "register":
             find('[data-pane="register"] summary').click()
