@@ -12906,3 +12906,34 @@ The [paired spectra](../../explainer/index.html#emergence/574) [attain their ful
 A joint observation can detect orientation in a static collection of correlations. It takes a calibrated family of relative translations and uses the given port labels. It does not explain the origin of these preparations, establish a preferred temporal direction in nature, or infer dynamics from a stationary state alone.
 
 **Files** [ClockFrameShellSamples.lean](ClockFrameShellSamples.lean) · [ClockFrameShellResult.lean](ClockFrameShellResult.lean) · [ClockFrameShellPair.lean](ClockFrameShellPair.lean)
+
+## 579. Measure a direction with no shared axes
+
+[Try the three stationary pairs](../../explainer/index.html#time?lab=frame). The observer knows the port labels, the size of the step and how the clock was prepared. The starting point, the common basis and the sign are hidden. The picture uses the source convention. Each of the three arrows belongs to a different preparation.
+
+### Why the volume matters
+
+In one two-dimensional block write the populations as $h\ge l$, their sum as $a$ and their difference as $g$. Use a unit vector with height $z$ and azimuth $u$. Its dot product with a copy rotated by $v$ is
+$$
+ D(v)=z^2+(1-z^2)\cos v .
+$$
+The block density matrix is $(a I+g\,\mathbf{n}\cdot\boldsymbol{\sigma})/2$, with $\boldsymbol{\sigma}$ the three Pauli matrices. Multiply three of them with azimuths $0,s,2s$. A single Pauli vector has zero trace, two give twice the dot product and three give twice the imaginary unit times the signed determinant. This gives the block contribution $w$ to the cyclic trace,
+$$
+\begin{aligned}
+ 4\operatorname{Re}w
+ &=a^3+ag^2 B,\\
+ B&=2D(s)+D(2s),\\
+ 2\operatorname{Im}w
+ &=g^3 z(1-z^2)\\
+ &\quad\cdot\sin s(1-\cos s).
+\end{aligned}
+$$
+The determinant is six times the signed volume bounded by the three tips and the origin. Reversing the step reverses its sign. If $z=0$ or two tips coincide the volume vanishes. At $z=1/\sqrt3$ and $s=2\pi/3$ the three directions are mutually orthogonal, as in the [extremizing block](../../explainer/index.html#emergence/573).
+
+### Noise, rank and a direct calculation
+
+Start with $r$ equally occupied levels in dimension $d$. Replace a fraction $f$ of the state by $I/d$. There are $\min(r,d-r)$ cross pairs with gap $(1-f)/r$ and all leftover populations contribute only their cubes, which are real. Hence a 20% replacement keeps $0.8^3=51.2\%$ of the advantage over chance. With the best angles a pure qubit goes from 64.43% to 57.39% after this mixing.
+
+The [numerical check](../../explainer/index.html#check/time/check_clock_axes) builds the full state with its partner bit, changes the starting point and chooses a random conserving basis. It compares all three [cycle probabilities](../../explainer/index.html#emergence/561) in each direction. For small dimensions it also projects the input difference onto the span of the permutations by least squares and computes the optimal success from the eigenvalues. This check tests the whole readout rule, including which result favors each sign. The [exact guarantee](../../explainer/index.html#emergence/578) is separate from these finite comparisons.
+
+**Files** [check_clock_axes.py](check_clock_axes.py)

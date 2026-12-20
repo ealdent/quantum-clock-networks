@@ -1679,6 +1679,57 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#detail h1")).to_contain_text("Sixteen ticks")
     print("PASS: 64 calibrated dates and two signs at 21 origins against direct matrices", flush=True)
 
+    goto("time?lab=frame")
+    expect(find('[data-pane="frame"] h3')).to_be_in_viewport()
+    expect(find("#axesScore")).to_contain_text("64.4338%")
+    expect(find("#axesHeight")).to_have_text("1/√3")
+    center("#axesBall")
+    capture("clock-axes")
+    find("#axesMirror").click()
+    expect(find("#axesHeight")).to_have_text("−1/√3")
+    expect(find("#axesRead")).to_contain_text("A positive step favors Q(ω).")
+    find("#axesEquator").click()
+    expect(find("#axesScore")).to_contain_text("50.0000%")
+    expect(find("#axesRead")).to_contain_text("identical")
+    find('[data-axes="half"]').click()
+    expect(find("#axesScore")).to_contain_text("53.6084%")
+    find('[data-axes="full"]').click()
+    expect(find("#axesPairs")).to_contain_text("No unequal pairs")
+    find("#axesD").select_option("2")
+    expect(find("#axesR")).to_have_value("2")
+    find('[data-axes="pure"]').click()
+    find("#axesStep").fill("0")
+    expect(find("#axesScore")).to_contain_text("50.0000%")
+    find("#axesPeak").click()
+    find("#axesNoise").fill("100")
+    expect(find("#axesScore")).to_contain_text("50.0000%")
+    # Independent output from the physical two-member matrices, including
+    # the two signs and the order of the conjugate sectors.
+    rows = (ROOT / "studies/formal/check_clock_axes.txt").read_text().splitlines()[1:13]
+    assert len(rows) == 12
+    for row in rows:
+        setting, sectors, targets = row.split(" | ")
+        d, r, fraction, height, step_size = setting.split()
+        find("#axesD").select_option(d)
+        find("#axesR").select_option(r)
+        find("#axesNoise").fill(str(round(100*float(fraction))))
+        find("#axesZ").fill(height)
+        find("#axesStep").fill(step_size)
+        first, second, val, limit = find("#axesBars").evaluate(
+            "e=>[...JSON.parse(e.dataset.rows),Number(e.dataset.score),Number(e.dataset.ceiling)]")
+        p0, p1, p2 = map(float, sectors.split())
+        measured = first + second + [val, limit]
+        expected = [p0, p1, p2, p0, p2, p1] + list(map(float, targets.split()))
+        assert len(measured) == len(expected)
+        for x, y in zip(measured, expected):
+            assert abs(x-y) < 3e-11, (setting, measured, expected)
+    find('[data-axes="pure"]').click()
+    center("#axesBars")
+    capture("clock-sectors")
+    find('[data-pane="frame"] a[href="#emergence/578"]').click()
+    expect(find("#detail h1")).to_contain_text("stationary laboratory")
+    print("PASS: stationary pairs, 12 spectra and angles, both signs and three cycle outcomes", flush=True)
+
     goto("time?lab=rank")
     expect(find("#rankD")).to_have_text("63")
     expect(find("#rankRaw")).to_have_text("243")
@@ -2282,7 +2333,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#phaseArc .tip")).to_have_count(2)
     center(".prediction")
     capture("mobile-record")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "order", "direction", "band", "horizon", "rank", "states"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "order", "direction", "band", "horizon", "frame", "rank", "states"):
         goto(f"time?lab={name}")
         expect(find(f'[data-pane="{name}"]')).to_be_visible()
         expect(find(f'[data-pane="{name}"] h3')).to_be_in_viewport()
@@ -2348,6 +2399,8 @@ def run(browser, url, screenshots, all_routes):
             center("#bandChart")
         if name == "horizon":
             center("#hzSigns")
+        if name == "frame":
+            center("#axesBall")
         if name == "rank":
             center("#rankChart")
         if name == "states":
@@ -2366,7 +2419,7 @@ def run(browser, url, screenshots, all_routes):
         capture("mobile-switch-" + lab)
         fit()
     goto("time")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "order", "direction", "band", "horizon", "rank", "states"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "order", "direction", "band", "horizon", "frame", "rank", "states"):
         find(f'[data-lab="{name}"]').click()
         if name == "register":
             find('[data-pane="register"] summary').click()

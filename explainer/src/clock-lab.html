@@ -37,6 +37,7 @@
       <button data-lab="direction" aria-pressed="false">Which way?</button>
       <button data-lab="band" aria-pressed="false">Two or many?</button>
       <button data-lab="horizon" aria-pressed="false">Dates &amp; direction</button>
+      <button data-lab="frame" aria-pressed="false">Three stationary pairs</button>
       <button data-lab="rank" aria-pressed="false">Visible rank</button>
       <button data-lab="states" aria-pressed="false">Two states</button>
     </div>
@@ -1768,6 +1769,68 @@
         <a href="#emergence/515">Near calibration →</a>
         <a href="#emergence/535">Whole period →</a>
         <a href="#check/time/check_clock_detune">Independent check →</a>
+      </div>
+    </div>
+    <div data-pane="frame" hidden>
+      <h3>Can you tell which way three stationary pairs point?</h3>
+      <p>A source prepares one pair at each of three relative delays, t, t ± s and t ± 2s. It hides the start t and chooses one sign by a fair coin. At the source neither member alone shows the delay. A common change of basis hides the axes before you receive the three labelled pairs.</p>
+      <h4>1 · Set the motion inside each pair</h4>
+      <div class="lab-body">
+        <figure>
+          <svg id="axesBall" viewBox="0 0 340 265" role="img" aria-labelledby="axesBallTitle"></svg>
+          <figcaption><span class="clock-solid">● Three source directions</span><span class="clock-warm">◆ Origin</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="axesStep">Step size <output id="axesSize" for="axesStep"></output></label>
+          <input id="axesStep" type="range" min="0" max="180" value="120">
+          <label for="axesZ">Height <output id="axesHeight" for="axesZ"></output></label>
+          <input id="axesZ" type="range" min="-1" max="1" step="any" value="0.5773502691896258">
+          <div class="lab-row">
+            <button id="axesPeak">Best angles</button>
+            <button id="axesEquator">Equator</button>
+            <button id="axesMirror">Flip height</button>
+          </div>
+          <small>These three arrows show the positive step in one two-level block. Each arrow represents a separate preparation. The tips and the origin enclose a volume. Flatten it and the sign disappears.</small>
+        </div>
+      </div>
+      <h4>2 · Hide some of the signal</h4>
+      <p>Mix r orthogonal states equally in d levels. Add a fraction of completely uniform noise. Pair the largest population with the smallest, then work inward. Each unequal pair gives one copy of the geometry above, weighted by its population gap cubed.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="axesBars" viewBox="0 0 340 232" role="img" aria-labelledby="axesBarsTitle"></svg>
+          <figcaption><span class="clock-solid">■ Positive step</span><span class="clock-warm">▧ Negative step</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <div class="lab-select pairs">
+            <label>Levels d<select id="axesD"></select></label>
+            <label>Initial rank r<select id="axesR"></select></label>
+          </div>
+          <label for="axesNoise">Uniform noise <output id="axesMix" for="axesNoise"></output></label>
+          <input id="axesNoise" type="range" min="0" max="100" step="1" value="0">
+          <div class="lab-row">
+            <button data-axes="pure">Pure</button>
+            <button data-axes="half">Half full</button>
+            <button data-axes="full">Uniform</button>
+          </div>
+          <small id="axesPairs"></small>
+        </div>
+      </div>
+      <div class="lab-stat" id="axesResult" aria-live="polite" aria-atomic="true">
+        <strong id="axesScore"></strong><span id="axesBound"></span><span id="axesRead"></span>
+      </div>
+      <p>Read the cycle outcome on all three pairs and choose the more likely sign. A tie carries no information. Every permitted shared change of basis gives the same success. Two labelled pairs guarantee only 50%.</p>
+      <details>
+        <summary>What do the picture and bars measure?</summary>
+        <p>Each source direction is a unit Bloch vector for the higher population of an opposite-end pair, before noise and before the shared change of basis. Height is the difference in its two energy probabilities. The left energy is zero or one. The partner carries the remainder to one. This is a diagram in the joint energy subspace. Neither local state is a rotating arrow.</p>
+        <p>The three bars per sign are the probabilities of the cycle projections Q(1), Q(ω) and Q(ω̄). They use the trace of the product of the three states, in port order. Reading the first row cannot tell the signs apart. The other two rows trade places when the sign changes. The detector conserves total energy.</p>
+        <p>The best angles use a third of a turn and height 1/√3. The ceiling allows any generator and angles for the chosen populations. The plot uses a fixed probability scale and the percentages are rounded. The source supplies a sequence of ordered inputs. Recognizing its orientation leaves the origin of the sequence open.</p>
+      </details>
+      <div class="lab-footer">
+        <a href="#emergence/570">Optimal sign test →</a>
+        <a href="#emergence/574">Any spectrum →</a>
+        <a href="#emergence/578">Stationary pairs →</a>
+        <a href="#check/time/check_clock_axes">Matrix check →</a>
+        <a href="#literature/27">Earlier results →</a>
       </div>
     </div>
     <div data-pane="rank" hidden>

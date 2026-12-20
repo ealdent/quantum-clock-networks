@@ -3015,5 +3015,99 @@ function createClockLab(clocks) {
     configure();
   }
   horizonExperiment();
+
+  function frameExperiment() {
+    const step = get("axesStep"), zInput = get("axesZ"), noise = get("axesNoise");
+    const levels = get("axesD"), rank = get("axesR"), bars = get("axesBars");
+    const peak = 1/Math.sqrt(3), radians = Math.PI/180;
+    const pc = x => (100*x).toFixed(4)+"%";
+    const fmt = x => (100*x).toFixed(2)+"%";
+    const num = (m,k) => ints(m).map(i=>new Option(String(i+k), String(i+k)));
+    levels.replaceChildren(...num(11,2));
+    function sphere(z, s) {
+      // Orthographic projection. The vertical circle coordinate is foreshortened.
+      const u=170, v=132, R=114, sz=.48, cz=Math.sqrt(1-sz*sz);
+      const rho = Math.sqrt(1-z*z), y = v-R*cz*z;
+      const points=ints(3).map(i=>{
+        const theta=i*s+9*radians;
+        return [u+R*rho*Math.cos(theta),y+R*rho*sz*Math.sin(theta)];
+      });
+      get("axesBall").innerHTML=`<title id="axesBallTitle">Unit Bloch directions at height ${z.toFixed(4)}, separated by ${step.value} degrees around the vertical axis.</title>
+        <circle cx="170" cy="132" r="114" fill="#f4f8f3" stroke="#b7cdc2"/>
+        <ellipse cx="170" cy="132" rx="114" ry="${R*sz}" class="lab-track"/>
+        <path d="M170 ${v-R*cz}V${v+R*cz}" class="lab-track"/>
+        <ellipse cx="170" cy="${y}" rx="${R*rho}" ry="${R*rho*sz}" fill="#d4ebe1" fill-opacity=".45" stroke="var(--sea)" stroke-opacity=".42"/>
+        <path d="M170 132V${y}" stroke="var(--rust)" stroke-width="2" stroke-dasharray="4 3"/>
+        <polygon points="${points.join(" ")}" fill="#8fc8b5" fill-opacity=".45" stroke="#63998c" stroke-width="1.5"/>`+
+        points.map(([x,b])=>`<path d="M170 132L${x} ${b}" stroke="var(--deep)" stroke-width="2.2" stroke-linecap="round"/>`).join("")+
+        points.map(([x,b])=>`<circle cx="${x}" cy="${b}" r="6" fill="var(--sea)" stroke="white" stroke-width="2"/>`).join("")+
+        '<path d="M170 124l8 8 -8 8 -8 -8Z" stroke="white" stroke-width="2" fill="var(--rust)"/>';
+    }
+    function probabilities(q) {
+      const rows=[q, [q[0], q[2], q[1]]], names=["Q(1)", "Q(ω)", "Q(ω̄)"];
+      bars.dataset.rows = JSON.stringify(rows);
+      bars.innerHTML=`<title id="axesBarsTitle">Cycle outcomes. Positive ${q.map(pc).join(", ")}. Negative ${rows[1].map(pc).join(", ")}.</title>
+        <defs><pattern id="axesInk" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="6" height="6" fill="#f1d5bf"/><path d="M0 0V6" stroke="var(--rust)" stroke-width="4"/></pattern></defs>
+        <text x="170" y="17" class="lab-index">Probability of each outcome</text>`+
+        [0,.5,1].map(x=>`<path d="M${55+196*x} 32V202" class="lab-track"/><text x="${55+196*x}" y="221" class="lab-index">${x*100}%</text>`).join("")+
+        names.map((name,i)=>{
+          const y=39+58*i;
+          return `<text x="25" y="${y+22}" font-size="15">${name}</text>`+
+            rows.map((a,j)=>`<rect x="55" y="${y+20*j}" width="${196*a[i]}" height="14" rx="2" fill="${j?"url(#axesInk)":"var(--sea)"}"/>
+              <text x="298" y="${y+12+20*j}" font-size="14">${fmt(a[i])}</text>`).join("");
+        }).join("");
+    }
+    function render() {
+      const d=+levels.value, r=+rank.value, z=+zInput.value, s=+step.value*radians;
+      const alpha=+noise.value/100, g=(1-alpha)/r, lo=alpha/d, hi=lo+g;
+      const k=Math.min(r,d-r), a=hi+lo, weight=k*g**3;
+      const dot=t=>z*z+(1-z*z)*Math.cos(t);
+      // Tr(ABC) for each unequal pair plus the unpaired scalar populations.
+      const re=k*(a**3+a*g*g*(2*dot(s)+dot(2*s)))/4+(r-k)*hi**3+(d-r-k)*lo**3;
+      const im=+step.value===180 ? 0 : weight*z*(1-z*z)*Math.sin(s)*(1-Math.cos(s))/2;
+      const cue=im*peak, score=.5+Math.abs(cue), ceiling=.5+weight*peak/4;
+      const q=[(1+2*re)/3,(1-re)/3-cue,(1-re)/3+cue].map(x=>Math.max(0,Math.min(1,x)));
+      set("axesSize",step.value+"°");
+      set("axesHeight",Math.abs(Math.abs(z)-peak)<1e-12 ? (z<0 ? "−" : "")+"1/√3" : (+z.toFixed(4)).toString());
+      set("axesMix",noise.value+"%");
+      sphere(z,s);
+      probabilities(q);
+      bars.dataset.score=score;
+      bars.dataset.ceiling=ceiling;
+      const gap=weight ? k+(k===1?" unequal pair":" unequal pairs")+" · gap "+g.toFixed(4) : "No unequal pairs";
+      set("axesPairs",gap+" · sum of cubes "+weight.toFixed(6));
+      const lift=100*Math.abs(cue);
+      const above=x=>x>.5 && x<.5000005 ? "50% + "+((x-.5)*100).toExponential(2)+"%" : pc(x);
+      set("axesScore","Best sign decision · "+above(score));
+      set("axesBound","Two pairs · 50%   /   Best angles with this spectrum · "+above(ceiling));
+      set("axesRead",!weight ? "All populations match, so both signs give the same state." :
+        !im ? "These angles give identical outcome probabilities for both signs." :
+        "A positive step favors "+(im>0?"Q(ω̄)":"Q(ω)")+". A negative step favors "+(im>0?"Q(ω)":"Q(ω̄)")+
+          ". "+(lift<.01 ? "The difference can be smaller than the rounding in the chart." :
+          "Guess either sign for Q(1)."));
+    }
+    function setLevels(d,r) {
+      levels.value=d;
+      rank.replaceChildren(...num(d,1));
+      rank.value=Math.min(d,r);
+    }
+    function best() {step.value=120;zInput.value=peak;render();}
+    get("axesPeak").onclick=best;
+    get("axesEquator").onclick=()=>{zInput.value=0;render();};
+    get("axesMirror").onclick=()=>{zInput.value=-zInput.value;render();};
+    levels.onchange=()=>{setLevels(+levels.value,+rank.value);render();};
+    rank.onchange=step.oninput=zInput.oninput=noise.oninput=render;
+    each("[data-axes]",b=>b.onclick=()=>{
+      const p=b.dataset.axes;
+      if (p==="pure") setLevels(2,1);
+      if (p==="half") setLevels(4,2);
+      if (p==="full") setLevels(4,4);
+      noise.value=0;
+      best();
+    });
+    setLevels(2,1);
+    best();
+  }
+  frameExperiment();
   return show;
 }
