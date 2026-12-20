@@ -1835,3 +1835,10 @@ time	ClockEpochOpposite	3,4,12,13,14	Why is the pinched state difference antisym
 time	ClockEpochReader	3,4,12,13,14	Does one conserving measurement balance both directions?	It conserves each energy separately and its success equals the same spectral value at every time for either sign.
 time	ClockEpochMinimax	3,4,12,13,14	What is the exact optimum with a known source and unknown origin?	At every delay one test achieves the positive-eigenvalue formula and every competitor has a no-better origin after any lower time cutoff.
 time	ClockEpochActive	3,4,12,13,14	Do the two forms of phase uncertainty agree on detectability?	Strict advantage in either model requires and suffices for a coherence with nonzero sine at this delay.
+time	ClockFrozenRestriction	3,4,12,13,14	How is the contribution of a sector kept unconditional?	A positive matrix restricted to a set of basis vectors contributes at most its diagonal mass.
+time	ClockFrozenHidden	3,4,12,13,14	What if both inputs agree on several sectors?	A detector preserving the sector labels can gain at most the total probability outside them.
+time	ClockFrozenPopulation	3,4,12,13,14	How does a zero diagonal entry constrain coherences?	A Gram representation bounds each squared modulus by the product of the two diagonal entries.
+time	ClockFrozenPairs	3,4,12,13,14	Which pairs necessarily forget the direction?	Every sum made only of equal-energy occupied pairs gives identical inputs inside its block for the two signs.
+time	ClockFrozenExtremes	3,4,12,13,14	Which occupied sectors always force an error?	Two independent copies occupy an extremal energy together with probability equal to the square of its total population.
+time	ClockFrozenResult	3,4,12,13,14	Can any finite source give perfect guaranteed two-copy direction?	Every delay and unrestricted binary measurement has a positive worst-origin error for the fixed finite source, even after any time cutoff.
+time	ClockFrozenLottery	3,4,12,13,14	Does an unknown time have to be chosen separately for each ticket?	One real origin bounds the whole lottery by its weighted optimum. Random delays and baseline shifts preserve the same positive error floor.

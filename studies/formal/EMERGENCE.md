@@ -10000,3 +10000,47 @@ The [full minimax theorem](../../explainer/index.html#proof/ClockNetwork.Epoch.m
 **Detection and performance.** The [exchange rule always gives a lower bound](../../explainer/index.html#proof/ClockNetwork.Epoch.exchange_le). For every delay both methods beat half [exactly when](../../explainer/index.html#proof/ClockNetwork.Epoch.criterion) some nonzero coherence has $\sin((F_i-F_j)s)\ne 0$. If no such entry exists, the two signed states themselves coincide. When [occupied sums are unique](../../explainer/index.html#emergence/432), the optimal probabilities [coincide](../../explainer/index.html#proof/ClockNetwork.Epoch.collapse) as well. A collision can leave more information. Deciding whether that information helps requires the actual matrix entries.
 
 **Files** [ClockEpochSwap.lean](ClockEpochSwap.lean) · [ClockEpochOpposite.lean](ClockEpochOpposite.lean) · [ClockEpochReader.lean](ClockEpochReader.lean) · [ClockEpochMinimax.lean](ClockEpochMinimax.lean) · [ClockEpochActive.lean](ClockEpochActive.lean)
+
+## 436. Where the two directions coincide
+
+Some sectors of the two-copy state are guaranteed to carry no direction information. Write $p_i=\rho_{ii}$. Fix any set $B$ of pair sums with this property. Whenever $p_i p_j>0$ and $F_i+F_j\in B$, the two energies coincide. Count the total mass of these sectors by
+$$
+ b=\sum_{i,j:\ F_i+F_j\in B}p_i p_j.
+$$
+Keep all degeneracies. The terms are probabilities for **ordered** independent draws.
+
+On any one such sum, every occupied pair has both energies equal to half that sum. Positivity gives $|\rho_{ij}|^2\le p_i p_j$, so a zero population cannot supply an extra coherence. The phases of the signed delay now cancel everywhere inside the block. This makes the two density matrices [identical there](../../explainer/index.html#proof/ClockNetwork.Frozen.blind).
+
+After averaging over the unknown origin the detector can do no better than guessing fairly on that mass. Even perfect success on the remainder would give only
+$$
+ P_{\text{best}}\le 1-b/2.
+$$
+The [bound](../../explainer/index.html#proof/ClockNetwork.Frozen.ceiling) counts every attempt. It permits any joint binary effect, by using the optimal conserving effect from [the minimax theorem](../../explainer/index.html#emergence/435).
+
+**Files** [ClockFrozenRestriction.lean](ClockFrozenRestriction.lean) · [ClockFrozenHidden.lean](ClockFrozenHidden.lean) · [ClockFrozenPopulation.lean](ClockFrozenPopulation.lean) · [ClockFrozenPairs.lean](ClockFrozenPairs.lean)
+
+## 437. Why finite clocks leave a chance of error
+
+A finite state has a lowest occupied value of $F$. Call the total probability at this level $p_-$. The lowest occupied pair sum can arise only when both copies have that energy. This alone forces error at least $p_-^2/2$. If the highest occupied value is distinct, let its total probability be $p_+$. [Together the endpoints give](../../explainer/index.html#proof/ClockNetwork.Frozen.bound)
+$$
+ P_{\text{error}}\ge \frac{p_-^2+p_+^2}{2}.
+$$
+If there is only one occupied level, count it once. The state is then insensitive to direction. With two equally occupied levels, the bound gives success at most $3/4$, matching the pure quarter-turn example in [the universal test](../../explainer/index.html#emergence/428). With three or more levels this endpoint bound need not be tight.
+
+More precisely, for each fixed finite state and spectrum there is a [strict positive error floor](../../explainer/index.html#proof/ClockNetwork.Frozen.no_perfect) independent of the chosen delay. Given any binary effect and any lower cutoff, some single real origin beyond the cutoff enforces this error for fair signs and for at least one direction. A reader can perform better at a particular known origin. The argument uses no lower bound on the separation of the energy levels.
+
+**Files** [ClockFrozenExtremes.lean](ClockFrozenExtremes.lean) · [ClockFrozenResult.lean](ClockFrozenResult.lean)
+
+## 438. Randomizing the baseline and delay
+
+Let ticket $k$ of a finite independent lottery have probability $w_k$. It chooses a known baseline adjustment $v_k$, delay $s_k$ and joint measurement. The two readings are at $t+v_k$ and $t+v_k+fs_k$. The unknown $t$ is common to the whole experiment.
+
+The exact guaranteed success is
+$$
+ \sum_k w_k\,P_{\text{best}}(s_k),
+$$
+with each term given by [the equal-sum calculation](../../explainer/index.html#emergence/434). The optimal detector on each ticket [attains the sum](../../explainer/index.html#proof/ClockNetwork.Frozen.attains). For the converse, the frequencies of the common shift are independent of the ticket. One [finite average](../../explainer/index.html#emergence/431) erases the same entries for all tickets at once. At least one common time limits the entire lottery to [this value](../../explainer/index.html#proof/ClockNetwork.Frozen.lottery). The opponent can choose that time without seeing the draw.
+
+Thus randomization [cannot remove the floor](../../explainer/index.html#proof/ClockNetwork.Frozen.finite_loss). This is a statement about a fixed pair and a required answer. Allowing the observer to report **inconclusive** and obtain fresh copies raises two separate questions. Can a conclusive answer be certain? How often does one occur?
+
+**Files** [ClockFrozenLottery.lean](ClockFrozenLottery.lean)
