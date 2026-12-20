@@ -15474,3 +15474,89 @@ If there is a zero mode, every nonempty reduced return has odd length. Two such 
 For the converse suppose exactly one nonempty sequence survives. Its reverse is also in the table, as we included both orientations. Their products agree, so this unitary equals its own inverse. It moves the blank to a different ray. Adding that output to the blank gives a [nonzero fixed vector](../../explainer/index.html#proof/ClockNetwork.WalkReturns.fixed_point). This input [passes the whole table](../../explainer/index.html#proof/ClockNetwork.WalkReturns.nontrivial). With no surviving word every input passes. These implications yield the [count](../../explainer/index.html#emergence/706).
 
 **Files** [ClockWalkReturnsGenerators.lean](ClockWalkReturnsGenerators.lean) · [ClockWalkReturnsUnique.lean](ClockWalkReturnsUnique.lean) · [ClockWalkReturnsTable.lean](ClockWalkReturnsTable.lean)
+
+## 710. Which clocks hide direction for the longest possible time?
+
+**Equality in the discrete observation bound.** Use a pure unit vector $x$ on $d\ge2$ dimensions and a fixed unitary $U$. At labelled port $j$ the two equal-prior alternatives supply independent copies of the rays of $U^jx$ or $(U^\dagger)^jx$. One arbitrary unknown unitary acts on all ports. A win means an effect guarantees success strictly above one half in every common frame.
+
+Write $t=d-1$ and $F_k=\langle x,U^kx\rangle$. The [full classification](../../explainer/index.html#proof/ClockNetwork.LastWindow.clock) says that the first win needs exactly $2d-1$ consecutive readings starting from zero **if and only if**
+$$
+\begin{aligned}
+ F_k&=0\quad (1\le k<t),\\
+ \operatorname{Im}(F_t^2\overline{F_{2t}})&\ne0.
+\end{aligned}
+$$
+Equivalently, [a length $N$ window wins](../../explainer/index.html#proof/ClockNetwork.LastWindow.threshold) exactly for $N\ge2d-1$. There are $2d-1$ dates in this window, ending at index $2d-2$. For $d=2$ the zero conditions are empty. The sole test is the triangle on $0,1,2$.
+
+### Why vanishing is necessary
+
+Any active lag $k$ from 1 through $d$ lets the [phase comparison](../../explainer/index.html#emergence/586) settle the question in $d+k$ readings. If $k<t$ that would yield a decision by $2d-2$. Thus [all these early lags must vanish](../../explainer/index.html#proof/ClockNetwork.LastWindow.required) for a direction that becomes visible only at the cutoff.
+
+The other implication needs more. Even with those zeros many apparently different cycles could in principle reveal direction. The [dimension argument](../../explainer/index.html#emergence/711) reduces the whole overlap sequence to a single family.
+
+**Files** [ClockLastWindowDelay.lean](ClockLastWindowDelay.lean) · [ClockLastWindowResult.lean](ClockLastWindowResult.lean)
+
+## 711. The dimension leaves only one residual direction
+
+Replace $U$ by $\lambda U$, with $|\lambda|=1$, making the first possible return $F_t$ real and nonnegative. This multiplies each vector at date $j$ by $\lambda^j$, leaving its ray and [every triangle](../../explainer/index.html#proof/ClockNetwork.LastWindow.unchanged) unchanged. When $F_t=0$, [make the next return real](../../explainer/index.html#proof/ClockNetwork.LastWindow.choose_phase) instead. Use $f_j$ for the adjusted vectors, and $a=|F_t|$.
+
+The vectors $f_1,\ldots,f_t$ are orthonormal. Remove their projections from the vectors immediately outside that block to obtain
+$$
+ L=f_0-af_t,\qquad R=f_{t+1}-af_1.
+$$
+Both residuals are [orthogonal](../../explainer/index.html#proof/ClockNetwork.LastWindow.left_zero) to the [whole block](../../explainer/index.html#proof/ClockNetwork.LastWindow.right_zero) and have [squared norm](../../explainer/index.html#proof/ClockNetwork.LastWindow.right_size) $1-a^2$. The orthogonal complement has just one dimension. Therefore
+$$
+ R=zL,\qquad |z|=1.
+$$
+The [Lean proof](../../explainer/index.html#proof/ClockNetwork.LastWindow.collinear) takes $z=\langle f_0,R\rangle/(1-a^2)$ when this denominator is positive. The difference $R-zL$ is orthogonal to every vector through date $t$. The [span lemma](../../explainer/index.html#emergence/585) forces orthogonality at $t+1$ too. Being a combination of those vectors, the difference must vanish.
+
+If $a=1$, both residuals vanish and we can choose $z=1$. If $a=0$, the chosen gauge makes $z$ real because $f_{t+1}=zf_0$. These [boundary cases](../../explainer/index.html#proof/ClockNetwork.LastWindow.parameters) include clocks which leave dimensions unused.
+
+**Files** [ClockLastWindowGauge.lean](ClockLastWindowGauge.lean) · [ClockLastWindowResiduals.lean](ClockLastWindowResiduals.lean) · [ClockLastWindowLine.lean](ClockLastWindowLine.lean) · [ClockLastWindowSplitter.lean](ClockLastWindowSplitter.lean)
+
+## 712. A recurrence for the entire clock
+
+Call the adjusted overlaps $G_j=\lambda^jF_j$. Translate the [residual equation](../../explainer/index.html#emergence/711) by $j$ dates and take its overlap with $f_0$. The [recurrence](../../explainer/index.html#proof/ClockNetwork.LastWindow.Split.recurrence) is
+$$
+\begin{aligned}
+G_{t+j+1}&=aG_{j+1}\\
+ &\quad +z(G_j-aG_{t+j}).
+\end{aligned}
+$$
+The initial data are $G_0=1$, zeros through lag $t-1$ and $G_t=a$. The [explicit splitter](../../explainer/index.html#emergence/588) has these data and obeys this same recurrence with $b=\sqrt{1-a^2}$. Induction proves [equality of all return amplitudes](../../explainer/index.html#proof/ClockNetwork.LastWindow.Coordinates.lags). Consequently it also gives every transition overlap, by shifting the earlier date to zero and conjugating if needed.
+
+This proves existence of [coordinates](../../explainer/index.html#proof/ClockNetwork.LastWindow.model) for **every** clock with the early zeros. The absolute imaginary part of the triangle at the endpoint therefore satisfies the [identity](../../explainer/index.html#proof/ClockNetwork.LastWindow.Coordinates.signal)
+$$
+ S=b^2a^d|\operatorname{Im}(z^t)|.
+$$
+The apparent freedom to change the dynamics elsewhere cannot increase the signal. The phase $z$ itself can depend on which root was used to remove the step phase.
+
+**Files** [ClockLastWindowRecurrence.lean](ClockLastWindowRecurrence.lean) · [ClockLastWindowModel.lean](ClockLastWindowModel.lean)
+
+## 713. A zero endpoint signal hides direction forever
+
+For dates strictly before $2t$ the [phase correction](../../explainer/index.html#emergence/589) makes the two Gram matrices equal. The [transfer calculation](../../explainer/index.html#proof/ClockNetwork.LastWindow.Coordinates.align) removes the step gauge by multiplying that correction at position $j$ by $\bar\lambda^{2j}$. This proves [failure of the early window](../../explainer/index.html#proof/ClockNetwork.LastWindow.early) for every clock with the stated zeros.
+
+If $S=0$, our choice of coordinates makes [$z^t$ real](../../explainer/index.html#proof/ClockNetwork.LastWindow.Coordinates.real_phase). This also holds at $a=0$ and $a=1$ by construction. Now $(z^2)^t=1$. The recurrence proves at **every** lag
+$$
+ G_k=(z^2)^k\bar G_k.
+$$
+Indeed the two sides have [identical initial data and the same update](../../explainer/index.html#proof/ClockNetwork.LastWindow.real_lags). Thus the phase rule $(z^2)^j$ works for arbitrarily many dates. [One common unitary](../../explainer/index.html#proof/ClockNetwork.LastWindow.forever) matches all corresponding projectors, even arbitrarily far in the future.
+
+If $S>0$, the triangle is nonreal at the endpoint. It cannot survive a match with its conjugate. A [sharp conserving reader](../../explainer/index.html#proof/ClockNetwork.LastWindow.endpoint) wins then. Together these implications give the [classification](../../explainer/index.html#emergence/710).
+
+**Files** [ClockLastWindowReal.lean](ClockLastWindowReal.lean) · [ClockLastWindowAlign.lean](ClockLastWindowAlign.lean) · [ClockLastWindowSilent.lean](ClockLastWindowSilent.lean)
+
+## 714. The lower bound survives arbitrary early sampling
+
+When the [cutoff is attained](../../explainer/index.html#emergence/710), all rays in a block of $2t$ consecutive readings align with their reflected alternatives at once. Translation leaves their Gram matrices unchanged. [Select any finite list](../../explainer/index.html#proof/ClockNetwork.LastWindow.selected) inside this block. Skip dates, reorder them or request arbitrarily many independent copies of any selected date. For each joint effect there is a **single** adverse frame, the same under both hypotheses, holding its equal-prior success at or below one half.
+
+The [continuous-response version](../../explainer/index.html#proof/ClockNetwork.LastWindow.response) even allows any continuous decision probability computed from the ordered list of density matrices. To see why it works, minimize that probability over forward frames. At a minimizing frame, the reverse probability is a forward probability at another allowed frame. It cannot be smaller. A finite lottery over early sampling tests has such a continuous response.
+
+### In a stationary realization
+
+Attach a partner with complementary energies as in the [stationary construction](../../explainer/index.html#emergence/602). With a common hidden energy-conserving frame and arbitrary real starting offset the [same classification](../../explainer/index.html#proof/ClockNetwork.LastWindow.shell) holds. At **each** fixed start, even an unrestricted joint effect on [earlier selected pairs](../../explainer/index.html#proof/ClockNetwork.LastWindow.shell_early) has some adverse allowed frame.
+
+The bound concerns a span of integer dates. It does not require reading every date in that span. It assumes access to labelled preparations, a common frame and a known unitary model. Inferring an order for unlabelled events is another problem.
+
+**Files** [ClockLastWindowSelection.lean](ClockLastWindowSelection.lean) · [ClockLastWindowOperational.lean](ClockLastWindowOperational.lean)

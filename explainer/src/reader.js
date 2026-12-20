@@ -177,7 +177,8 @@
     [688, "One draw for two clocks"], [689, "A uniform margin"], [690, "Agreement alone"], [691, "Test two directions"],
     [692, "A shared memory"], [693, "Cancel retracings"], [694, "Four reflections"], [695, "A test of two routes"], [696, "Any event alphabet"], [697, "One qubit for all tests"], [698, "Local energy penalties"], [699, "The stationary record"],
     [700, "Remove the starting mark"], [701, "Path products"], [702, "A mixed preparation"], [703, "Local blindness"], [704, "Count zero modes"], [705, "Order without a start"],
-    [706, "Count the returns"], [707, "Even and odd loops"], [708, "Which inputs survive?"], [709, "A finite test"]
+    [706, "Count the returns"], [707, "Even and odd loops"], [708, "Which inputs survive?"], [709, "A finite test"],
+    [710, "Which clocks wait longest?"], [711, "One residual direction"], [712, "All return amplitudes"], [713, "Permanent ambiguity"], [714, "Arbitrary early tests"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

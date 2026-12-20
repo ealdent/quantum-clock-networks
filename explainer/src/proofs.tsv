@@ -2668,3 +2668,16 @@ time	ClockWalkReturnsDimension	3,4,12,13,14	How many modes survive the constrain
 time	ClockWalkReturnsGenerators	3,4,12,13,14	Which finite family generates all return constraints?	Relates one round trip per oriented link to a simultaneous assignment.
 time	ClockWalkReturnsUnique	3,4,12,13,14	Why can only one distinct residual word survive with a zero mode?	Compares two odd returns and proves existence of a fixed vector when a nonempty return equals its inverse.
 time	ClockWalkReturnsTable	3,4,12,13,14	Why does the table require both edge orientations?	Uses the reverse edge to construct a common invariant vector from any singleton set of defects.
+time	ClockLastWindowDelay	3,4,12,13,14	What forces the early positive lags to vanish?	Uses the active-lag bound to exclude every shorter return and proves monotonicity of the decision.
+time	ClockLastWindowResult	3,4,12,13,14	Which clocks attain the latest possible first detection?	Proves both directions for mirror orbits and gives the exact threshold and overlap test for unitary clocks.
+time	ClockLastWindowGauge	3,4,12,13,14	Can the return be made real without changing the decision?	Changes the step phase, handles a zero return and checks all triangle products.
+time	ClockLastWindowResiduals	3,4,12,13,14	Which two vectors can be compared despite the early zeros?	Subtracts the projections of the two end vectors onto the orthonormal block.
+time	ClockLastWindowLine	3,4,12,13,14	Why must the residuals be proportional?	Uses the dimension inequality and equal norms to obtain a unit proportionality factor.
+time	ClockLastWindowSplitter	3,4,12,13,14	What happens when a residual or a return vanishes?	Proves the relation including both boundary cases without a division by zero.
+time	ClockLastWindowRecurrence	3,4,12,13,14	How do two residuals control arbitrarily late returns?	Shifts their relation and proves uniqueness of the resulting return sequence by induction.
+time	ClockLastWindowModel	3,4,12,13,14	Does the splitter formula extend beyond the examples?	Constructs phase-adjusted coordinates and transfers all lags, triangles and the signal.
+time	ClockLastWindowReal	3,4,12,13,14	What if the extra phase accumulates to a real number?	Extends the phase rule to every lag via the recurrence.
+time	ClockLastWindowAlign	3,4,12,13,14	How does the phase correction transform back to the physical clock?	Transfers a compatible Gram rule through the step rephasing.
+time	ClockLastWindowSilent	3,4,12,13,14	Can some other test win after the endpoint triangle vanishes?	Proves both the early mask and the all-time common alignment when the endpoint is real.
+time	ClockLastWindowSelection	3,4,12,13,14	Can a lottery, repeats or shifted early dates beat the delay?	Aligns any list from a shorter translated window and bounds arbitrary joint effects and continuous responses.
+time	ClockLastWindowOperational	3,4,12,13,14	Does the classification hold in a stationary laboratory?	Supplies a sharp endpoint test and proves the stationary integer-window theorem with an unknown common start.
