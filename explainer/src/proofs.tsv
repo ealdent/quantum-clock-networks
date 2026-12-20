@@ -2524,3 +2524,14 @@ time	ClockBlindFrameBalance	3,4,12,13,14	Which entries can carry a nonzero avera
 time	ClockBlindFrameBasis	3,4,12,13,14	Can the argument choose the desired basis physically?	A two-dimensional logical rotation extends to a conserving physical frame.
 time	ClockBlindFrameTurn	3,4,12,13,14	Where does the sine of the step appear?	Only the diagonal is odd in time in this basis.
 time	ClockBlindFrameSigned	3,4,12,13,14	What must an arbitrary successful joint reader supply?	One matrix with balanced terms and strict contrast odd in both variables.
+time	ClockBlindCostForm	3,4,12,13,14	How is the port count tracked through the algebra?	One port for the time-odd factor and two for the population-odd factor.
+time	ClockBlindCostSquares	3,4,12,13,14	Which functions remain after squaring?	Only powers of the two unsigned rate variables.
+time	ClockBlindCostParity	3,4,12,13,14	Why must each odd factor occur?	The two differences annihilate every other parity.
+time	ClockBlindCostReduce	3,4,12,13,14	What is left after removing the two odd factors?	An unsigned sum of monomials with three fewer ports.
+time	ClockBlindCostPlane	3,4,12,13,14	What is the product of two coherence entries?	The real part uses unsigned rates. The imaginary part is odd in the population.
+time	ClockBlindCostEntry	3,4,12,13,14	Are these terms actual matrix entries?	Single diagonal and paired off-diagonal contributions have the stated costs, including zeros outside the shell.
+time	ClockBlindCostMatch	3,4,12,13,14	Can every balanced product be decomposed this way?	Remove oppositely charged entries together by induction on the remaining slots.
+time	ClockBlindCostPhysical	3,4,12,13,14	Does the reduction assume a swap-based reader?	The full joint trace is reduced for an arbitrary candidate effect.
+time	ClockBlindCostFinite	3,4,12,13,14	How can finite spacings rule out a cheaper physical reader?	Apply the weighted exam after the joint response reduction.
+time	ClockBlindCostExact	3,4,12,13,14	What is the exact hidden-step threshold?	Three ports plus four per change, for strict success throughout a short interval reaching zero.
+time	ClockBlindCostWorst	3,4,12,13,14	Does a finite set of possible spacings force the same cost?	There is one such set for all budgets, arbitrarily close to zero.
