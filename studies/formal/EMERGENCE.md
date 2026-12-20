@@ -7169,3 +7169,63 @@ The [strengthened Lean theorem](../../explainer/index.html#proof/ClockNetwork.Bi
 This proves strict mixedness for the full clock family. The ranks 20 and 6 in [the numerical example](../../explainer/index.html#emergence/279) describe that particular direct sum. The proof needs no claim that those exact ranks persist for every choice of witnesses.
 
 **Files** [ClockBinaryPurityClock.lean](ClockBinaryPurityClock.lean)
+
+## 283. How many messages fit in one program?
+
+Suppose a sender chooses one of $N$ equally likely messages and supplies a single quantum register of dimension $D$. The decoder knows the codebook. It can use an arbitrary fixed apparatus. How much does it have to learn to force $D$ to grow linearly in $N$?
+
+**Half the guesses suffice.** Let $\sigma_i$ be density matrices for the messages and let $F_j$ be the positive effects of one decoder, with $\sum_j F_j\le I$. For each message $i$ specify a set $B_i$ of successful outcomes. The sets must be disjoint. Failure to guess is allowed and counts as a miss.
+
+[Write](../../explainer/index.html#proof/ClockNetwork.ProgramPacking.rays) both positive matrices as sums of unnormalized rays. The trace of a product of two rays is the squared modulus of an overlap. Applying Cauchy–Schwarz and summing gives
+$$
+0\le\operatorname{tr}(F_j\sigma_i)
+\le\operatorname{tr}(F_j)\operatorname{tr}(\sigma_i)
+=\operatorname{tr}(F_j).
+$$
+This [step](../../explainer/index.html#proof/ClockNetwork.ProgramPacking.distinguish) works even if the program states are mixed and the effects fail to commute with them. Sum over the success regions. Each $F_j$ is used at most once, so the [sum of the success probabilities](../../explainer/index.html#proof/ClockNetwork.ProgramPacking.Test.bound) is at most $\operatorname{tr} I = D$. A uniform success probability of at least $a$ therefore [forces](../../explainer/index.html#proof/ClockNetwork.ProgramPacking.Test.count) $Na\le D$.
+
+The receiver may absorb a fixed ancillary system and any processing into the decoder. A second register correlated with the message, or pre-shared entanglement, would require a different model. We will apply this test to [an approximation problem](../../explainer/index.html#literature/4) for a continuous set of gates.
+
+**Files** [ClockProgramTrace.lean](ClockProgramTrace.lean) · [ClockProgramSuccess.lean](ClockProgramSuccess.lean)
+
+## 284. Turn mean squared error into a finite decoding test
+
+Rescale a fixed coordinate box of a $\nu$-parameter family to the unit cube. This changes the constants. Suppose an ideal estimator using $m$ queries has mean squared Euclidean error at most $C/m^2$ at every point. Take $K>0$ with $K^2\ge16C$. Put
+$$
+\delta=K/m,\qquad n=\lfloor m/K\rfloor .
+$$
+Use all grid points $x_i=\delta i$ with each index between zero and $n$ inclusive. They [fit](../../explainer/index.html#proof/ClockNetwork.ProgramPacking.inside) in the cube and there are $(n+1)^\nu$ messages. Declare success when every coordinate of the estimate differs from the true coordinate by strictly less than $\delta/2$. The [open boxes](../../explainer/index.html#proof/ClockNetwork.ProgramPacking.separate) are disjoint. Ties on a boundary can be discarded.
+
+A [miss](../../explainer/index.html#proof/ClockNetwork.ProgramPacking.missed) costs at least $(\delta/2)^2$ in squared Euclidean distance. The [finite Markov bound](../../explainer/index.html#proof/ClockNetwork.ProgramPacking.markov) gives
+$$
+\Pr(\mathrm{miss})\le \frac{4C}{K^2}\le\frac14.
+$$
+Now suppose one common decoder on the program has success probability for each box bounded below by the ideal success probability minus $4\sqrt{2}\,m\sqrt\eta$. Choose the query count to make that loss at most $1/4$. The [actual probability](../../explainer/index.html#proof/ClockNetwork.ProgramPacking.Estimates.success) of decoding each message is at least one half. The [message count](../../explainer/index.html#emergence/283) gives
+$$
+D\ge \tfrac12(n+1)^\nu \ge \tfrac12(m/K)^\nu.
+$$
+Only the ideal estimator needed the small mean squared error. The simulated one can make large errors on a constant fraction of trials. This is why a fixed simulation error at the chosen query count is enough.
+
+**Files** [ClockProgramGrid.lean](ClockProgramGrid.lean) · [ClockProgramMarkov.lean](ClockProgramMarkov.lean) · [ClockProgramEstimates.lean](ClockProgramEstimates.lean)
+
+## 285. A sharp dimension bound conditional on two estimates
+
+Fix a parameter count $\nu$, a first valid query count $t$ and a mean squared error constant $C$. The Lean hypothesis `Available` requires a finite estimator and one common decoder as in the [grid test](../../explainer/index.html#emergence/284) for every positive integer $m\ge t$. Their outcomes, probabilities and effects can depend on $m$. The constants must work uniformly across the processors being compared.
+
+**Finite theorem.** [There exist](../../explainer/index.html#proof/ClockNetwork.ProgramPacking.sharp) positive $c,\eta_0$ such that for every such program in dimension $D$ with $0<\eta\le\eta_0$,
+$$
+D(\sqrt\eta)^\nu\ge c .
+$$
+For positive $\nu$ a [finite perfect program](../../explainer/index.html#proof/ClockNetwork.ProgramPacking.no_exact) is impossible under the same hypotheses. Setting $\eta=0$ would let arbitrarily many queries pass the same success test.
+
+Here is one choice of constants. Use $K=4\sqrt C+1$ for nonnegative $C$, take $\sqrt\eta\le 1/(32(t+2))$ and [round down](../../explainer/index.html#proof/ClockNetwork.ProgramPacking.queries) to $m=\lfloor 1/(32\sqrt\eta)\rfloor$. Then
+$$
+1/64\le m\sqrt\eta\le1/32 .
+$$
+The upper inequality makes the error in an event at most $1/4$. The lower one preserves enough grid points to give [the constant](../../explainer/index.html#proof/ClockNetwork.ProgramPacking.Estimates.dimension) $c=(64K)^{-\nu}/2$. This works for odd as well as even dimensions of the parameter space.
+
+**What is external.** [Lemmas S16 and S17](../../explainer/index.html#literature/4) supply a finite estimate on a fixed patch and a parameter-independent simulator for the stated smooth families. The simulator, query input, measurement and fixed work space compose to a measurement on the program. A full diamond bound controls each of its event probabilities. These channel facts and the published lemmas are steps in the mathematical application. The formal proof begins with `Estimates` and checks the entire counting and limiting argument. In particular, the logarithmic correction in the published lower bound is unnecessary **given these two estimates**. Independent review of the comparison is pending.
+
+The [conserving-reader proof](../../explainer/index.html#emergence/269) uses direct energy displacements and no programming result. Its [fixed two-state version](../../explainer/index.html#emergence/278) requires a reader to perform well only on that pair, which does not by itself give a good approximation to a full reflection.
+
+**Files** [ClockProgramSize.lean](ClockProgramSize.lean) · [ClockProgramSharp.lean](ClockProgramSharp.lean)

@@ -102,7 +102,7 @@ $$
  p_{\mathrm{hit}}=\frac1N\sum_i\operatorname{tr}(F_i\sigma_i)
  \le\frac{D}{N}.
 $$
-Fixed work space independent of the sender can be absorbed into the decoder. The bound concerns a single transmitted register with no pre-shared side information.
+Fixed work space independent of the sender can be absorbed into the decoder. The bound concerns a single transmitted register with no pre-shared side information. The [trace argument](../../explainer/index.html#emergence/283) includes arbitrary mixed programs.
 
 ### Use the two estimates already in the supplement
 
@@ -111,7 +111,9 @@ Fixed work space independent of the sender can be absorbed into the decoder. The
 1. **Lemma S16.** In a fixed $\nu$-dimensional coordinate box a parallel $m$-query estimator has uniform mean squared Euclidean error at most $C/m^2$ for large $m$. Take a grid of spacing $K/m$ in a smaller box. It contains $N=\Omega(m^\nu)$ points. Nearest-grid decoding is correct within half that spacing. Markov's inequality bounds the failure probability by $4C/K^2$. Fix $K$ large enough that this is at most $1/4$.
 2. **Lemma S17.** One program of half-diamond error $\eta$ can simulate the parallel channel with full diamond error at most $4\sqrt2\,m\sqrt\eta$. This recycling lemma is based on [Yang, Renner and Chiribella](https://arxiv.org/abs/2007.10363 "Optimal universal programming of unitary gates"). Take $m=\lfloor a/\sqrt\eta\rfloor$ with $a>0$ fixed small enough for that bound to be at most $1/4$. The probability of a correct guess falls by at most $1/4$, conservatively.
 
-The resulting single decoder identifies a grid point with probability at least $1/2$. Thus $D\ge N/2=\Omega(\eta^{-\nu/2})$. With the cited upper bound this would give program cost $(\nu/2)\log_2(1/\eta)+O(1)$ throughout the stated smooth-family setting. The constant success test avoids demanding an error tending to zero **in the decoded message**. The simulated channel still starts from a processor whose error tends to zero.
+The resulting single decoder identifies a grid point with probability at least $1/2$. Thus $D\ge N/2=\Omega(\eta^{-\nu/2})$. Combining this deduction with the cited upper bound gives program cost $(\nu/2)\log_2(1/\eta)+O(1)$ throughout the stated smooth-family setting. The constant success test avoids demanding an error tending to zero **in the decoded message**. The simulated channel still starts from a processor whose error tends to zero.
+
+**Proof status.** Lean verifies [the grid and success estimates](../../explainer/index.html#emergence/284) and the [sharp conditional bound](../../explainer/index.html#proof/ClockNetwork.ProgramPacking.sharp), including [integer rounding and exact impossibility](../../explainer/index.html#emergence/285). The formal hypotheses are uniform mean squared error for a finite estimator and the simulation bound on the probability of every event for one common decoder. The published lemmas and their translation from channel distance to these event probabilities remain external. The removal of the logarithmic correction is our deduction from the estimates, separate from the authors’ Theorem 1.
 
 ### A check specific to the clock reflection
 

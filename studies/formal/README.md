@@ -98,6 +98,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | Can one stationary clock show opposite trends? | [Phase approximation](ClockDensityDense.lean), [physical clock](ClockDensityClock.lean), [arbitrary finite patterns](ClockDensityResult.lean), [example](check_clock_recurrence.py) |
 | Which gaps determine the dimension of a conserving reader? | [Visible blocks](ClockRankCostBlocks.lean), [half-rank law](ClockRankCostOrder.lean), [rank zero](ClockRankCostTrivial.lean), [clock](ClockRankCostClock.lean), [examples](check_clock_rank.py) |
 | Can a fixed pair of states cost as much as universal calibration? | [Density matrices](ClockBinaryStatesPool.lean), [risk identity](ClockBinaryStatesEquality.lean), [all positive ranks](ClockBinaryStatesPair.lean), [clock](ClockBinaryStatesClock.lean), [strict mixedness](ClockBinaryPurityClock.lean), [experiment](check_clock_states.py) |
+| How much program memory do two uniform estimation and simulation bounds imply? | [Single-use decoding](ClockProgramSuccess.lean), [hypotheses](ClockProgramEstimates.lean), [sharp dimension bound](ClockProgramSharp.lean), [literature](../../explainer/index.html#literature/4) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.
 
