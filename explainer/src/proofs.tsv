@@ -1412,3 +1412,30 @@ time	ClockCloningColumnPair	3,4,12,13,14	How do both shifts load the two middle 
 time	ClockCloningSingleBound	3,4,12,13,14	Can interference improve the one-operator rate?	A positive cross term makes every nontrivial superposition suboptimal.
 time	ClockCloningRescale	3,4,12,13,14	Can one shift reach its own bound?	Rescale a single filter and verify contraction for all inputs.
 time	ClockCloningOneFidelity	3,4,12,13,14	Does rescaling change the scores?	Recover both fidelities after dividing by the new success rate.
+time	ClockOnsetModes	3,4,12,13,14	Which signals have finite frequency support?	Close the representation under addition, subtraction and extension of support.
+time	ClockOnsetQuadratic	3,4,12,13,14	Do degenerate energies add new frequencies?	Expand the real measurement form on arbitrary vectors within energy bands.
+time	ClockOnsetFrequencies	3,4,12,13,14	How many modes suffice for the clock preparation?	Cover all signed gaps at the same nonzero coupling.
+time	ClockOnsetDifference	3,4,12,13,14	How is a sampled frequency eliminated?	Subtract a phase times the previous reading.
+time	ClockOnsetGain	3,4,12,13,14	What is the next-step error factor?	Solve the diagonal of the finite recurrence.
+time	ClockOnsetSamples	3,4,12,13,14	How far can a small signal be extrapolated on a grid?	Induct over the number of rotations and sample index.
+time	ClockOnsetInterval	3,4,12,13,14	Can any target be put on a suitable grid?	Choose a step that keeps the determining samples in the earlier interval.
+time	ClockOnsetPrediction	3,4,12,13,14	Does interval agreement imply equal readings everywhere?	Convert real record differences to finite exponential sums.
+time	ClockOnsetIsolate	3,4,12,13,14	What controls the error on a single frequency?	A product of sampled phase separations.
+time	ClockOnsetControl	3,4,12,13,14	How accurately do earlier readings determine the whole curve?	Bound every coefficient and sum their errors.
+time	ClockOnsetSpacing	3,4,12,13,14	Can the grid be chosen before seeing the input?	Avoid phase aliasing inside any time interval of positive length.
+time	ClockOnsetAugment	3,4,12,13,14	How can a desired label survive moment compression?	Append its probability as another real coordinate.
+time	ClockOnsetPreserve	3,4,12,13,14	Do all requested masses survive?	Preserve moments and aggregate copies of a label.
+time	ClockOnsetRule	3,4,12,13,14	Are the new positive weights a complete clock rule?	Restore signed gaps and bound the number of labels.
+time	ClockOnsetArbitrary	3,4,12,13,14	How many labels suffice for arbitrary prescribed times?	Mix translated rules and compress in the enlarged real space.
+time	ClockOnsetSchedule	3,4,12,13,14	Can one schedule include a target and its earlier tests?	Certify the number and minimum mass of the designated labels.
+time	ClockOnsetReadings	3,4,12,13,14	What if we can estimate only joint event probabilities?	Account for label mass in the uniform estimate.
+time	ClockOnsetWitness	3,4,12,13,14	Does the test obey energy conservation?	One conserved measurement works for all stationary inputs for the chosen record test.
+time	ClockOnsetClock	3,4,12,13,14	What happens for the hidden bit at time zero?	Show that the same readout distinguishes the inputs statistically somewhere in the earlier interval.
+time	ClockOnsetStability	3,4,12,13,14	Can the same sample points work as frequencies drift?	For a fixed target choose a finite grid independently of the spectra.
+time	ClockOnsetLimits	3,4,12,13,14	What must diverge for a persistent later difference?	A bounded mode count propagates pointwise convergence from any interval.
+time	ClockOnsetProducts	3,4,12,13,14	What frequencies enter products of record probabilities?	Use the pairwise sum of the frequency lists.
+time	ClockOnsetRatio	3,4,12,13,14	Can zeros outside the comparison spoil exact continuation?	Cross multiply and compare only where denominators are positive.
+time	ClockOnsetWeight	3,4,12,13,14	How does conditioning affect extrapolation error?	Track the product of target selection probabilities.
+time	ClockOnsetPostselection	3,4,12,13,14	Does the mode count have to diverge after conditioning?	Require both target selection events to retain positive probability.
+time	ClockOnsetRare	3,4,12,13,14	Can a bounded clock keep a conditional difference?	The smaller target selection probability must tend to zero.
+time	ClockOnsetSelection	3,4,12,13,14	What does the vanishing-selection case look like?	Three frequencies, a constant joint difference and a perfect conditional contrast at zero.

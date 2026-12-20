@@ -2389,6 +2389,47 @@ function createClockLab(clocks) {
   }
   recurrence();
 
+  function onset() {
+    const rarity = get("onsetRarity"), time = get("onsetTime");
+    const x = i => 48 + 270*i/400, y = p => 196 - 163*p;
+    const phase = i => Math.PI*(i/400 - 1);
+    const grid = [0,.25,.5,.75,1].map(p =>
+      `<path class="lab-track" d="M46 ${y(p)} H321"/><text x="21" y="${y(p)+4}">${100*p}%</text>`).join("");
+    function render() {
+      const n = 2 ** +rarity.value, yes = 1/n, k = +time.value;
+      const kept = i => yes + (1 - Math.cos(phase(i)))/4;
+      const conditional = i => yes/kept(i);
+      const line = f => ints(401).map(i => x(i).toFixed(2)+","+y(f(i)).toFixed(3)).join(" ");
+      const label = k === 400 ? "0" : k === 0 ? "−π" : k === 200 ? "−π/2" : "−"+(1-k/400).toFixed(4)+"π";
+      get("onsetChart").innerHTML = `<title id="onsetTitle">At ${label}, ${pct(kept(k))} of trials are kept. Of those, ${pct(conditional(k))} report yes.</title>
+        <rect x="48" y="33" width="135" height="163" fill="var(--sea)" opacity=".09"/>
+        <text x="115" y="18">Earlier interval</text>
+        ${grid}
+        <text x="48" y="217">−π</text><text x="183" y="217">−π/2</text>
+        <text x="318" y="217">0</text><text x="183" y="240">Time label</text>
+        <polyline id="onsetKeptCurve" points="${line(kept)}" stroke="var(--sea)" stroke-width="2.4" stroke-dasharray="5 3" fill="none"/>
+        <polyline id="onsetYesCurve" points="${line(conditional)}" stroke="var(--rust)" stroke-width="2.6" fill="none"/>
+        <path d="M${x(k)} 25 V200" stroke="var(--deep)" opacity=".55"/>
+        <rect x="${x(k)-4}" y="${y(kept(k))-4}" width="8" height="8" fill="var(--sea)"/>
+        <circle cx="${x(k)}" cy="${y(conditional(k))}" r="5" stroke="var(--rust)" stroke-width="2.6" fill="white"/>`;
+      set("onsetPhase",label);
+      set("onsetFraction","1 in "+n);
+      rarity.setAttribute("aria-valuetext","1 in "+n);
+      time.setAttribute("aria-valuetext",label);
+      set("onsetKeep",pct(kept(k)));
+      set("onsetConditional",pct(conditional(k)));
+      set("onsetJoint",pct(yes));
+      set("onsetEarlier",pct(conditional(200)));
+      set("onsetStatus","At zero, every kept trial says yes.");
+      set("onsetNote",`On average it takes ${n} trials at zero to keep one. Across all trials the yes probability stays at ${pct(yes)} for every time.`);
+      each("[data-onset]", b => b.setAttribute("aria-pressed", String(+b.dataset.onset === k)));
+    }
+    each("[data-onset]", b => b.onclick = () => {time.value = b.dataset.onset; render();});
+    time.oninput = rarity.oninput = render;
+    render();
+  }
+  onset();
+
   function rank() {
     const input = get("rankLength");
     let r = 3;

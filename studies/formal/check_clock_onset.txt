@@ -1,0 +1,4 @@
+step 10.46   log10 condition 0.662
+step 0.5   log10 condition 6.546
+462 labels   924 outcomes   earlier contrast 0.88377059   4559 reconstruction checks
+13 selection rates, 401 phases, two qubit measurements at each rate

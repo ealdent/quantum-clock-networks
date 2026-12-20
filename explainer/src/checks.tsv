@@ -103,3 +103,4 @@ time	check_clock_mixed_reference	3,4,12,13,14	Verify compression, rotate the pur
 time	check_clock_cloning	3,4,12,13,14	Integrate the two Choi score operators by exact Fourier quadrature, optimize acceptance and compare with the two explicit Kraus filters.
 time	check_clock_choi	3,4,12,13,14	Compare successful ranks and try 768 perturbations preserving mean acceptance.
 time	check_clock_single	3,4,12,13,14	Test 1,376 single-operator choices against the full input effect and phase averages.
+time	check_clock_onset	3,4,12,13,14	Reconstruct a stationary hidden bit from earlier readings and test a rare-event qubit.

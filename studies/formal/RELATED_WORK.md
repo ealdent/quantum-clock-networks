@@ -22,6 +22,10 @@ With one split sensing probe per edge, the [ring proof](../../explainer/index.ht
 
 [Distributed readout and its precedents](../../explainer/index.html#literature/7)
 
+### A further test for a time direction
+
+The [event-timing comparison](../../explainer/index.html#literature/8) asks whether two settings can agree over a whole earlier interval before a later record changes. [Rare selection](../../explainer/index.html#time?lab=onset) can create a sharp conditional difference in a limit.
+
 ### How to read this assessment
 
 This is a targeted comparison of primary sources checked in December 2026. The links open the cited papers online. The explanations, equations and local proof links work offline. The comparisons include preprints, whose claims and numbering can change. A search can miss independent results or different terminology. There is no claim of priority or independent peer review.
@@ -249,3 +253,23 @@ $$
 [Lean gives both thresholds](../../explainer/index.html#proof/RingResult.through_six) for each ring of three through six stations. The costs are respectively one, two, three and four pairs. For six stations, [every allocation of at most three pairs](../../explainer/index.html#proof/RingResult.six_physical_gap) has a uniform positive mean deficit. The [randomized closure](../../explainer/index.html#proof/RingResult.six_gap) still has a positive deficit. The [finite construction](../../explainer/index.html#ring/12) reaches the joint value with four. [Explore all 680 three-pair multisets](../../explainer/index.html#ring/15).
 
 **Candidate contribution.** The precise extra Bell cost for this simultaneous task, including the six-site obstruction under limits. The proof gives existence of a positive deficit, without estimating its size. [The general bounds](../../explainer/index.html#proof/RingResult.interval) still leave four or five pairs at seven stations. There is no conclusion that every ring needs $N-2$. Postselection, different priors, different probes and a budget imposed only in expectation require separate analysis.
+
+## 8. Can a finite clock resolve the beginning of an event?
+
+**What is being tested?** Choose two preparations or settings, fix a record effect and ask whether its probability is identical on a whole interval and different at a later clock value. The [finite-orbit calculation](../../explainer/index.html#emergence/305) is about distinguishability of records. A claim of causal influence requires a physical way of changing the setting, the same earlier preparation conditions, and a specified record that survives the comparison.
+
+### Conditional time and measurements
+
+[Giovannetti, Lloyd and Maccone · 1504.04215](https://arxiv.org/abs/1504.04215 "Quantum Time") give a Page–Wootters description of several measurements with ancillary records and recover sequential probabilities. The model here reads one label and one outcome per trial. Its conditional curve alone supplies no sequence of measurements within a trial.
+
+[Hausmann, Schmidhuber and Castro-Ruiz · 2308.10967](https://arxiv.org/abs/2308.10967 "Measurement events relative to temporal quantum reference frames") compare two models of measurement, derive a time-nonlocal equation for a nonideal clock in Eq. (16), and separately address discrete times. Their analysis already identifies a tension between finite clock resources and localized measurement events. A sharp test applied to the family of finite spectral orbits here need not describe every interacting-clock model in that paper.
+
+### Continuation and quantitative error
+
+[Hegerfeldt · quant-ph/9809030](https://arxiv.org/abs/quant-ph/9809030 "Instantaneous Spreading and Einstein Causality in Quantum Theory"), Theorem 2, gives a stronger spectral setting for a related positivity result. For a semibounded generator, a bounded positive expectation either vanishes identically or is nonzero almost everywhere. A signed difference of probabilities does not meet its positivity hypothesis. With finite spectral support, elementary Fourier arguments suffice for signed differences and for cross products of conditional probabilities.
+
+The basic extrapolation principle has a substantial history in Turán-type inequalities. For example, [Zhang · 2607.10501](https://arxiv.org/abs/2607.10501 "Optimal Extrapolation Bounds for Sparse Fourier Sums"), Theorem 1.1, controls the value outside an interval from the mean square inside it, without a separation bound. The [elementary grid estimate](../../explainer/index.html#emergence/306) here uses finitely many readings and can be very loose.
+
+### What the clock calculation adds
+
+We specify [one complete finite schedule](../../explainer/index.html#emergence/308) including a prescribed target, and prove the [conserved measurement statement](../../explainer/index.html#proof/ClockNetwork.Onset.probe) for all allowed preparations. The hidden bit provides [an explicit instance](../../explainer/index.html#emergence/309). The [limiting tests](../../explainer/index.html#emergence/310) separate growth of frequency support from [loss of selection probability](../../explainer/index.html#emergence/311). The candidate contributions are the operational combination and explicit resource bounds. Analytic continuation, finite-frequency reconstruction and the general concern about the timing of finite-clock events are established background.

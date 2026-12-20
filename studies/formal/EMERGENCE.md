@@ -7549,3 +7549,131 @@ Keep either shift, assigning the amplitude $w_q/\sqrt B$ to each allowed entry o
 The [numerical test](../../explainer/index.html#check/time/check_clock_single) normalizes by the largest eigenvalue of the **full** input effect for each of 1,376 choices. It checks the success-weighted fidelities by exact phase quadrature evaluated in floating point. Even a combination that changes success from phase to phase keeps the two conditional scores. Its success budget is smaller whenever the two different shifts are both present.
 
 **Files** [ClockCloningPositiveOverlap.lean](ClockCloningPositiveOverlap.lean) · [ClockCloningDoubleProbe.lean](ClockCloningDoubleProbe.lean) · [ClockCloningColumnPair.lean](ClockCloningColumnPair.lean) · [ClockCloningSingleBound.lean](ClockCloningSingleBound.lean) · [ClockCloningRescale.lean](ClockCloningRescale.lean) · [ClockCloningOneFidelity.lean](ClockCloningOneFidelity.lean) · [check_clock_single.py](check_clock_single.py)
+
+## 305. Can a finite clock show a sharp beginning?
+
+One stationary input can yield [almost any selected trend](../../explainer/index.html#emergence/257). Here is a stricter question. Compare two settings using a fixed record test. Can the record statistics agree on **every time in an earlier interval**, then differ later?
+
+For a finite clock whose conditioned system follows one of the [finite spectral orbits](../../explainer/index.html#emergence/232), the answer is **no**. Equality on any interval of positive length forces equality everywhere. A finite list of silent ticks alone does not give this conclusion. We can, however, design [a single complete readout](../../explainer/index.html#emergence/308) that includes enough such ticks.
+
+### What counts as a response?
+
+Let $u(t)=\sum_i e^{i\nu_i t}u_i$ and let $M$ be a fixed Hermitian effect. The [record probability](../../explainer/index.html#proof/ClockNetwork.Onset.expansion) is
+$$
+ \sum_{i,j}\langle u_i,M u_j\rangle e^{i(\nu_j-\nu_i)t}.
+$$
+All degeneracy can stay in the vectors $u_i$. Finite mixtures, sums of outcomes and differences of two such probabilities are still finite sums of rotations. The two settings need not share the same frequencies. For the [28-level preparation](../../explainer/index.html#emergence/189) at fixed coupling, [745 signed frequencies suffice](../../explainer/index.html#proof/ClockNetwork.Onset.clock_count), counting zero. This is an upper bound.
+
+The comparison fixes the preparation under each setting and an observable before scanning the time labels. A separate effect chosen freely for each label falls outside this theorem. So can a clock with a genuine time-dependent interaction specified independently of these finite orbits. A difference between conditional preparations alone does not establish that one intervention caused a later event.
+
+**Files** [ClockOnsetModes.lean](ClockOnsetModes.lean) · [ClockOnsetQuadratic.lean](ClockOnsetQuadratic.lean) · [ClockOnsetFrequencies.lean](ClockOnsetFrequencies.lean)
+
+## 306. Eliminate one rotation at a time
+
+Take $f(t)=\sum_{\omega\in\Lambda}c_\omega e^{i\omega t}$ with $K=|\Lambda|$. Sample on a grid $t_m=T+mh$. For a chosen $\nu\in\Lambda$, the [shifted difference](../../explainer/index.html#proof/ClockNetwork.Onset.difference)
+$$
+ g_m=f(t_{m+1})-e^{i\nu h} f(t_m)
+$$
+eliminates that term. If the first $K$ samples are bounded in magnitude by $\epsilon$, then the first $K-1$ differences are bounded by $2\epsilon$. Iterating gives [a bound for every subsequent grid point](../../explainer/index.html#proof/ClockNetwork.Onset.samples). For the very next reading it gives
+$$
+ |f(t_K)|\le (2^K-1)\epsilon .
+$$
+This follows from [the recurrence](../../explainer/index.html#proof/ClockNetwork.Onset.next) $G_K(K)=1+2G_{K-1}(K-1)$ with $G_0(0)=0$. There is no spacing hypothesis. Two distinct frequencies can even agree at the sampling step. The price is that this particular bound only controls the same grid.
+
+To reach an arbitrary target, choose the step so that the first $K$ points lie in the observed interval and the target is a later grid index, reversing the step if necessary. At $\epsilon=0$ the [prediction is exact](../../explainer/index.html#proof/ClockNetwork.Onset.vanish). This proves [equality of entire curves](../../explainer/index.html#proof/ClockNetwork.Onset.Limited.equal). At positive error the factor can be enormous. [Sharper classical inequalities](../../explainer/index.html#literature/8) exist.
+
+**Files** [ClockOnsetDifference.lean](ClockOnsetDifference.lean) · [ClockOnsetGain.lean](ClockOnsetGain.lean) · [ClockOnsetSamples.lean](ClockOnsetSamples.lean) · [ClockOnsetInterval.lean](ClockOnsetInterval.lean) · [ClockOnsetPrediction.lean](ClockOnsetPrediction.lean)
+
+## 307. One earlier grid for every later question
+
+A different test uses the known frequency list. Choose $h>0$ with $|\omega|h<\pi$ for every frequency and short enough to fit $K$ samples inside the desired interval. Distinct frequencies then have [distinct phases](../../explainer/index.html#proof/ClockNetwork.Onset.no_alias) $z_\omega=e^{i\omega h}$. More generally any step with distinct phases works.
+
+To recover a particular coefficient, [eliminate all the others](../../explainer/index.html#proof/ClockNetwork.Onset.isolate). On the last remaining term, each elimination multiplies its amplitude by $z_\omega-z_\nu$. This gives
+$$
+ |c_\omega|\prod_{\nu\ne\omega}|z_\omega-z_\nu|
+ \le 2^{K-1}\epsilon .
+$$
+Since the product is positive, summing the coefficient bounds gives a [uniform error bound](../../explainer/index.html#proof/ClockNetwork.Onset.stable) over every real time, even between samples. In particular **one fixed earlier grid** [determines every later answer](../../explainer/index.html#proof/ClockNetwork.Onset.determining) in exact arithmetic.
+
+A close pair of sampled phases makes this estimate weak. No useful laboratory precision follows from the sample count alone. [The numerical check](../../explainer/index.html#emergence/313) compares two choices of spacing.
+
+**Files** [ClockOnsetIsolate.lean](ClockOnsetIsolate.lean) · [ClockOnsetControl.lean](ClockOnsetControl.lean) · [ClockOnsetSpacing.lean](ClockOnsetSpacing.lean)
+
+## 308. Fit the earlier grid into a complete clock measurement
+
+To make the test operational we need actual time labels in one measurement. Let $n>0$ times be prescribed in advance, with no spacing requirement. For each one translate the [28-level clock rule](../../explainer/index.html#emergence/242) to put its heavy label there. Mix the $n$ rules with equal weight. Each desired label now has probability at least $1/(745n)$.
+
+The original [moment compression](../../explainer/index.html#emergence/241) could discard a desired label. Instead append $n$ indicator coordinates to the 372 complex gap coordinates. For each prescribed time its indicator records how much mass is assigned there. [Compress this longer vector](../../explainer/index.html#proof/ClockNetwork.Onset.compress) by the finite-dimensional convex hull theorem. The point needs at most $744+n+1$ distinct times. Keeping these same averages [retains each promised mass](../../explainer/index.html#proof/ClockNetwork.Onset.protect) and preserves the zero moments that make the readout complete.
+
+Hence [any $n$ times](../../explainer/index.html#proof/ClockNetwork.Onset.arbitrary) fit in $745+n$ labels. Put at most 745 determining readings in the earlier interval and add one chosen target time. The [resulting schedule](../../explainer/index.html#proof/ClockNetwork.Onset.schedule) has at most **1,491 distinct labels** and each designated label has probability at least **1/555,770**. Auxiliary labels need not be in the earlier interval. This is a sufficient construction, with no assertion of minimum size or minimum span.
+
+**Files** [ClockOnsetAugment.lean](ClockOnsetAugment.lean) · [ClockOnsetPreserve.lean](ClockOnsetPreserve.lean) · [ClockOnsetRule.lean](ClockOnsetRule.lean) · [ClockOnsetArbitrary.lean](ClockOnsetArbitrary.lean) · [ClockOnsetSchedule.lean](ClockOnsetSchedule.lean)
+
+## 309. What can a conserved detector see before zero?
+
+Fix the nonzero coupling, the time interval and a target time. Build [the clock schedule](../../explainer/index.html#emergence/308). For any fixed system measurement, a [joint measurement commuting with the total energy](../../explainer/index.html#proof/ClockNetwork.Onset.probe) returns the time label and one record outcome. Its joint probabilities on the marked preparations have the form
+$$
+ \Pr(k,j\mid u)=p_k\langle u(t_k),M_j u(t_k)\rangle .
+$$
+The clock mass $p_k$ depends on the schedule. For unit inputs it has the same value in both preparations. If a given outcome has different probabilities at the target, at least one of the designated earlier labels gives **different joint probabilities** for that outcome. A bound on joint errors transfers to conditional errors at a cost [at most 555,770](../../explainer/index.html#proof/ClockNetwork.Onset.Reports.control) before extrapolating. The earlier outcomes test the model over repeated trials.
+
+For a concrete instance use the [hidden bit](../../explainer/index.html#emergence/234). The two stationary inputs have identical marginals and opposite completion answers at time zero. In any specified interval strictly before zero, [one complete readout](../../explainer/index.html#proof/ClockNetwork.Onset.hidden) includes both the zero label and an earlier label that distinguishes them statistically. Neither marginal of the whole output table distinguishes the inputs.
+
+The labels refer to different possible outcomes of one measurement. An earlier label does not mean that a physical instrument has already been operated in a prior trial. This rules out an exact start of the **difference of these curves**. It does not prove a signal from the future.
+
+**Files** [ClockOnsetReadings.lean](ClockOnsetReadings.lean) · [ClockOnsetWitness.lean](ClockOnsetWitness.lean) · [ClockOnsetClock.lean](ClockOnsetClock.lean)
+
+## 310. Can a sharp start emerge in a limit?
+
+Consider a sequence of experiments. Keep an earlier interval $[x,y]$ with $x<y$ and a query $t$ fixed. Suppose the difference $f_n(s)$ tends to zero for every $s$ in that interval. Frequencies, coefficients and Hilbert spaces can change with $n$.
+
+If the number of frequencies stays below a common bound $K$, [the difference tends to zero at $t$](../../explainer/index.html#proof/ClockNetwork.Onset.Quiet.bounded). Choose the grid of [section 306](../../explainer/index.html#emergence/306) using only the interval, $K$ and the query. The same finite set of samples works for every experiment, including a sequence with diverging frequencies. At each fixed sample, the errors go to zero. There are only finitely many samples, so their maximum also goes to zero. The extrapolation factor is fixed.
+
+Consequently a later difference bounded below by a fixed $\delta>0$ forces the [number of frequencies to tend to infinity](../../explainer/index.html#proof/ClockNetwork.Onset.Quiet.growth). This is stronger than merely requiring arbitrarily large examples somewhere in the sequence. A fixed finite clock with larger energy gaps alone cannot achieve this limiting transition. The argument does not require a uniform rate of convergence across the earlier interval.
+
+**Files** [ClockOnsetStability.lean](ClockOnsetStability.lean) · [ClockOnsetLimits.lean](ClockOnsetLimits.lean)
+
+## 311. What if the record is visible only after selection?
+
+Suppose two settings have joint yes probabilities $p,q$ and selection probabilities $r,s$. Compare $p/r$ and $q/s$ only where both denominators are positive. If each pair of probabilities has a common finite frequency list, the [cross product](../../explainer/index.html#proof/ClockNetwork.Onset.cross) $p s-r q$ has frequencies from the sums of one frequency in each list. Its mode count is at most the product of their sizes.
+
+If the conditional probabilities agree throughout a nonempty interval, they [agree everywhere both are defined](../../explainer/index.html#proof/ClockNetwork.Onset.ratio). A zero of either denominator outside the comparison need not be excluded. At positive error a [prediction bound](../../explainer/index.html#proof/ClockNetwork.Onset.conditional_prediction) must allow for division by the two selection probabilities at the target.
+
+For a sequence with conditional differences tending to zero pointwise over the earlier interval, the cross products tend to zero there too. This uses only that selection probabilities are eventually in $(0,1]$ at each earlier time. If the conditional difference stays bounded away from zero at the target, then
+
+* When both target selection rates stay bounded away from zero, [the mode budget diverges](../../explainer/index.html#proof/ClockNetwork.Onset.conditional_growth).
+* For a bounded mode budget, [the smaller target selection rate tends to zero](../../explainer/index.html#proof/ClockNetwork.Onset.vanishing_selection). Which setting is rarer may change from one experiment to the next.
+
+This is why tests for a delayed signal must count the discarded trials. [Try withholding them](../../explainer/index.html#time?lab=onset).
+
+**Files** [ClockOnsetProducts.lean](ClockOnsetProducts.lean) · [ClockOnsetRatio.lean](ClockOnsetRatio.lean) · [ClockOnsetWeight.lean](ClockOnsetWeight.lean) · [ClockOnsetPostselection.lean](ClockOnsetPostselection.lean) · [ClockOnsetRare.lean](ClockOnsetRare.lean)
+
+## 312. A three-frequency counterexample with one qubit
+
+[Move the retention slider](../../explainer/index.html#time?lab=onset). Prepare $(|0\rangle+e^{it}|1\rangle)/\sqrt2$ and put $\alpha=1/[2(n+1)]$. In both settings, the effect for keeping the trial is
+$$
+ \begin{aligned}
+ E&=\alpha I+\tfrac12|-\rangle\langle-|,\\
+ |-\rangle&=(|0\rangle-|1\rangle)/\sqrt2 .
+ \end{aligned}
+$$
+Its largest eigenvalue is $\alpha+1/2\le1$. Give the yes outcome effect zero in the first setting and $\alpha I$ in the second. A kept no uses the remainder of $E$. Reject with $I-E$.
+
+The [selection probability](../../explainer/index.html#proof/ClockNetwork.Onset.Example.small_spectrum) is $r_n(t)=\alpha+(1-\cos t)/4$. Only frequencies $0,\pm1$ occur. The difference in yes probabilities over **all trials** is the constant $\alpha$. Among kept trials the difference is $\alpha/r_n(t)$.
+
+* On $[-\pi,-\pi/2]$ the denominator is at least $1/4$. The [conditional difference vanishes in the limit](../../explainer/index.html#proof/ClockNetwork.Onset.Example.earlier).
+* At zero the [conditional difference is always one](../../explainer/index.html#proof/ClockNetwork.Onset.Example.now). But only a fraction $\alpha$ of the trials [survive](../../explainer/index.html#proof/ClockNetwork.Onset.Example.rare).
+
+Thus a vanishing denominator really can produce the apparent onset. Lean checks the scalar laws, their range, spectral support and limits. The [matrix experiment](../../explainer/index.html#check/time/check_clock_onset) checks the three effects for both settings at the slider values.
+
+**Files** [ClockOnsetSelection.lean](ClockOnsetSelection.lean)
+
+## 313. Reconstruct a hidden-bit response from 21 earlier readings
+
+The [numerical experiment](../../explainer/index.html#check/time/check_clock_onset) restricts to the five occupied levels of the hidden-bit construction. There are ten positive gaps, ten negative ones and zero. Use 21 sample times starting at $-300$ with step $10.46$, all before $-90$. Include zero as the target. Mixing 22 translates of the existing 21-label rule gives 462 distinct labels without compression.
+
+The program constructs all 924 time-and-answer effects on the 25-dimensional product. It checks positivity, completeness, commutation, identical reduced states and identical marginal output laws. Conditional on zero, the answers disagree perfectly. The largest earlier grid contrast is about **88.38%**.
+
+Solving for the 21 Fourier coefficients from just the earlier grid recovers the contrast at all 462 labels and 4,097 further query points within the numerical tolerance. These are computed probabilities, without shot noise. The grid matrix has condition number about 4.6. With the same number of samples at step $0.5$ the condition number is about **3.5 million**. Irregular energy gaps can make reconstruction difficult even when exact identification is guaranteed.
+
+**Files** [check_clock_onset.py](check_clock_onset.py)

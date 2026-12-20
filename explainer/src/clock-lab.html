@@ -31,6 +31,7 @@
       <button data-lab="sampling" aria-pressed="false">Time and light</button>
       <button data-lab="window" aria-pressed="false">Shortest span</button>
       <button data-lab="recurrence" aria-pressed="false">Opposite trends</button>
+      <button data-lab="onset" aria-pressed="false">Rare events</button>
       <button data-lab="rank" aria-pressed="false">Visible rank</button>
       <button data-lab="states" aria-pressed="false">Two states</button>
     </div>
@@ -1426,6 +1427,45 @@
         <a href="#emergence/263">One measurement</a>
         <a href="#emergence/264">The simulation</a>
         <a href="#check/time/check_clock_recurrence">Reproduce it →</a>
+      </div>
+    </div>
+    <div data-pane="onset" hidden>
+      <h3>Can rare events fake a sudden change?</h3>
+      <p>Two settings keep the same fraction of trials. The first always reports no. The second sometimes reports yes. Thin out those yes events and watch what happens near time zero.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="onsetChart" viewBox="0 0 340 248" role="img" aria-labelledby="onsetTitle"></svg>
+          <figcaption><span class="clock-warm">━ Yes among kept trials</span><span class="clock-solid">┄ Fraction kept</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="onsetRarity">Kept at zero <output id="onsetFraction" for="onsetRarity"></output></label>
+          <input id="onsetRarity" type="range" min="1" max="13" step="1" value="6">
+          <label for="onsetTime">Inspect time <output id="onsetPhase" for="onsetTime"></output></label>
+          <input id="onsetTime" type="range" min="0" max="400" step="1" value="400">
+          <div class="lab-row" role="group" aria-label="Inspect a time">
+            <button data-onset="0">−π</button>
+            <button data-onset="200">−π/2</button>
+            <button data-onset="400">Zero</button>
+          </div>
+          <p>Shading marks the earlier interval. The sharp peak at zero comes from dividing by an increasingly small probability.</p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Fraction kept</dt><dd id="onsetKeep"></dd></div>
+        <div><dt>Yes among kept</dt><dd id="onsetConditional"></dd></div>
+        <div><dt>Yes among all</dt><dd id="onsetJoint"></dd></div>
+        <div><dt>Earlier peak</dt><dd id="onsetEarlier"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="onsetStatus"></strong><span id="onsetNote"></span>
+      </div>
+      <small>One qubit, one test per trial. The graph shows the second setting. With the first setting the yes probabilities are always zero. The two settings use the same clock and selection rule.</small>
+      <div class="lab-footer">
+        <a href="#emergence/305">Finite clocks</a>
+        <a href="#emergence/310">Taking a limit</a>
+        <a href="#emergence/311">Conditional answers</a>
+        <a href="#emergence/312">Qubit example</a>
+        <a href="#check/time/check_clock_onset">Reproduce it →</a>
       </div>
     </div>
     <div data-pane="rank" hidden>

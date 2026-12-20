@@ -1651,12 +1651,47 @@ def run(browser, url, screenshots, all_routes):
     goto("time?lab=states")
     print("PASS: both priors at all 20 dephasing settings and mixed-reference lottery", flush=True)
 
+    goto("time?lab=onset")
+    expect(find("#onsetConditional")).to_have_text("100.00%")
+    expect(find("#onsetFraction")).to_have_text("1 in 64")
+    center("#onsetChart")
+    capture("clock-onset")
+    for bit in range(1, 14):
+        find("#onsetRarity").fill(str(bit))
+        probability = 2**-bit
+        expect(find("#onsetFraction")).to_have_text(f"1 in {2**bit}")
+        expect(find("#onsetNote")).to_contain_text(f"takes {2**bit} trials")
+        for tick in (0, 200, 400, 307):
+            if tick == 307:
+                find("#onsetTime").fill(str(tick))
+            else:
+                find(f'[data-onset="{tick}"]').click()
+                expect(find(f'[data-onset="{tick}"]')).to_have_attribute("aria-pressed", "true")
+            keep = probability + (1-math.cos((tick/400-1)*math.pi))/4
+            for field, expected in (("Keep", keep), ("Conditional", probability/keep),
+                                    ("Joint", probability), ("Earlier", probability/(probability+.25))):
+                value = find("#onset"+field).text_content()
+                assert abs(float(value.rstrip("%")) - expected*100) <= .0050001
+        # Check every chart sample against the probability law.
+        for field in ("Kept", "Yes"):
+            points = find("#onset"+field+"Curve").evaluate(
+                "line => Array.from(line.points, p => [p.x, p.y])")
+            assert len(points) == 401
+            for tick, (x, y) in enumerate(points):
+                keep = probability + (1-math.cos((tick/400-1)*math.pi))/4
+                target = keep if field == "Kept" else probability/keep
+                assert abs(x-(48+270*tick/400)) < .0051
+                assert abs(y-(196-163*target)) < .0006
+    find("#onsetRarity").fill("6")
+    find('[data-onset="400"]').click()
+    print("PASS: 13 retention rates, 52 readings and both 401-point curves", flush=True)
+
     goto("literature")
     expect(find("#chapters a[aria-current]")).to_have_attribute("href", "#literature")
-    expect(find(".paper-tabs a")).to_have_count(6)
+    expect(find(".paper-tabs a")).to_have_count(7)
     capture("literature")
     refs = set()
-    for n in range(2, 8):
+    for n in range(2, 9):
         find(f'.paper-tabs a[href="#literature/{n}"]').click()
         expect(find(f".paper-tabs [aria-current]:nth-child({n})")).to_be_visible()
         expect(find('.paper-note a[href^="https://"]').first).to_be_visible()
@@ -1664,9 +1699,10 @@ def run(browser, url, screenshots, all_routes):
         assert papers and set(papers) == set(find(".paper-note p a[title], .paper-note li a[title]")
                                              .evaluate_all("nodes => nodes.map(a=>a.href)"))
         refs.update(x.replace("arxiv.org/pdf/", "arxiv.org/abs/") for x in papers)
-    assert len(refs) == 24
+    assert len(refs) == 30
     for term, n in (("Navascues", 2), ("Barycentric programming", 3),
-                    ("2302.14066", 4), ("Svozil", 5), ("Fiurasek", 6), ("2611.14695", 7)):
+                    ("2302.14066", 4), ("Svozil", 5), ("Fiurasek", 6), ("0407103", 6),
+                    ("0412201", 6), ("Hegerfeldt", 8), ("2611.14695", 7)):
         goto("library?type=guide&q=" + term.replace(" ", "+"))
         find(f'#results a[href="#literature/{n}"]').click()
         expect(find(f".paper-tabs [aria-current]:nth-child({n})")).to_be_visible()
@@ -1675,7 +1711,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#detail .symbol")).to_have_text("RingResult.six_gap")
     goto("literature/4")
     expect(find(".paper-note h3").first).to_be_visible()
-    print("PASS: seven literature guides, 24 sources, title and author search, ring proof", flush=True)
+    print("PASS: eight literature guides, 30 sources, title and author search, ring proof", flush=True)
 
     goto("time?lab=reservoir")
     find('[data-reservoir-kind="grouped"]').click()
@@ -1947,7 +1983,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#phaseArc .tip")).to_have_count(2)
     center(".prediction")
     capture("mobile-record")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "rank", "states"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "rank", "states"):
         goto(f"time?lab={name}")
         expect(find(f'[data-pane="{name}"]')).to_be_visible()
         if name == "register":
@@ -1994,6 +2030,8 @@ def run(browser, url, screenshots, all_routes):
             center("#windowChart")
         if name == "recurrence":
             center("#recurrenceChart")
+        if name == "onset":
+            center("#onsetChart")
         if name == "rank":
             center("#rankChart")
         if name == "states":
@@ -2012,7 +2050,7 @@ def run(browser, url, screenshots, all_routes):
         capture("mobile-switch-" + lab)
         fit()
     goto("time")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "rank", "states"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "rank", "states"):
         find(f'[data-lab="{name}"]').click()
         if name == "register":
             find('[data-pane="register"] summary').click()
