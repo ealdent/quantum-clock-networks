@@ -164,7 +164,8 @@
     [648, "Odd factors"], [649, "Joint effects"], [650, "Exact hidden cost"],
     [651, "Seven steps"],
     [652, "Layout lotteries"], [653, "Shared frames"],
-    [654, "Exact lottery test"], [655, "Finite calibration"], [656, "Minimum hard list"]
+    [654, "Exact lottery test"], [655, "Finite calibration"], [656, "Minimum hard list"],
+    [657, "Short certificates"], [658, "Calibration curve"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

@@ -14588,3 +14588,36 @@ For $0.1,0.8,0.3,0.6$ the stronger level changes three times. The [guaranteed ca
 The [seven geometric spacings](../../explainer/index.html#emergence/651) force fifteen ports even against that lottery. By contrast, **every** list of at most six permits [a thirteen-port reader](../../explainer/index.html#proof/ClockNetwork.LotSign.six). Thus [seven is minimal](../../explainer/index.html#proof/ClockNetwork.LotSign.threshold) for forcing fifteen ports under an independent draw of the layout. This is a worst-case statement over calibration lists. It does not say every seven-element list is hard, or that the same savings hold when all trials must use a single layout.
 
 **Files** [ClockLotSignThreshold.lean](ClockLotSignThreshold.lean)
+
+## 657. Two shorter certificates for eleven and thirteen ports
+
+Keep the [geometric steps](../../explainer/index.html#emergence/651) $1-\cos t_j=\delta 2^j$ and the same four populations. Now keep just the first three or the first five step values. An exact [three-column certificate](../../explainer/index.html#proof/ClockNetwork.LotList.triple) rules out ten ports. A [five-column certificate](../../explainer/index.html#proof/ClockNetwork.LotList.quintet) rules out twelve.
+
+In the first case at most seven ports remain after the mandatory triple. The allowed powers $r^a u^e$ have $a\le 3$ and $a\le e\le 2a$. There are ten power pairs. For the five-column check we have $a\le 4$ and fifteen pairs. In each case the table $W$ has four rows and every entry is a positive integer. As before write $R=(9,16,21,24)$ for the overlaps in hundredths. Every allowed pair satisfies
+$$
+ \sum_{i,j}(-1)^i W_{ij} R_i^a 2^{je}=0 .
+$$
+
+The [same cancellation](../../explainer/index.html#proof/ClockNetwork.LotList.balance) holds for every linear combination, for all tested scales. A successful lottery would give strictly alternating row signs. The [contradiction](../../explainer/index.html#proof/ClockNetwork.LotList.bound) applies to the full class of joint readers on the allowed labels, including randomized choices between layouts. Linear programming helped find the integers. Lean verifies the final identities by exact arithmetic.
+
+**Files** [ClockLotListWeights.lean](ClockLotListWeights.lean) · [ClockLotListLower.lean](ClockLotListLower.lean)
+
+## 658. The full cost curve for the four populations
+
+Before the trial, the designer receives a list of at most $m$ possible steps in $(0,\pi)$. The designer can tailor a lottery to this list. On each run the actual step and population are hidden. For $m\ge 1$ the [least cap sufficient for every list](../../explainer/index.html#proof/ClockNetwork.LotList.worst) is exactly
+$$
+ \min\{15,\;9+2\lfloor(m-1)/2\rfloor\}.
+$$
+
+| Number of allowed steps | Worst cap | A list forcing it |
+| ---: | ---: | --- |
+| 1 or 2 | 9 | First step |
+| 3 or 4 | 11 | First three |
+| 5 or 6 | 13 | First five |
+| 7 or more | 15 | All seven |
+
+Take the steps in [geometric order](../../explainer/index.html#emergence/651), starting at $j=0$. The [first $m$ steps](../../explainer/index.html#proof/ClockNetwork.LotList.exam) attain the displayed worst cost for every $1\le m\le7$, including the even lengths. Lean [checks distinctness](../../explainer/index.html#proof/ClockNetwork.LotList.test). The scale may be made arbitrarily small. At a single step the [known-step obstruction](../../explainer/index.html#proof/ClockNetwork.LotList.necessary) already gives nine. [Interpolation](../../explainer/index.html#proof/ClockNetwork.LotList.upper) supplies the upper bounds, and the [shorter certificates](../../explainer/index.html#emergence/657) supply the intermediate obstructions.
+
+This is a bound on how many stationary pairs a single trial can request to obtain **any** strict advantage. A list size alone gives a worst case. Nearby spacings may permit a much cheaper detector. The result does not give the trial count required for a specified confidence.
+
+**Files** [ClockLotListProfile.lean](ClockLotListProfile.lean)

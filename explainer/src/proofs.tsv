@@ -2554,3 +2554,6 @@ time	ClockLotSignExact	3,4,12,13,14	Is a positive polynomial sufficient for a ph
 time	ClockLotSignInterpolate	3,4,12,13,14	Can the reader implement inverse powers without estimating the step?	Interpolate on the finite list of cosine deficits.
 time	ClockLotSignPad	3,4,12,13,14	Which population powers need interpolation?	Only those above twice the additional pair budget.
 time	ClockLotSignThreshold	3,4,12,13,14	How small can a hard calibration list be for the four populations?	Seven steps can force fifteen ports and every list of at most six allows thirteen under a layout lottery.
+time	ClockLotListWeights	3,4,12,13,14	Do shorter lists also exhaust their guaranteed budgets?	Positive integer tables cancel every allowed power below eleven and thirteen ports.
+time	ClockLotListLower	3,4,12,13,14	Does exact cancellation exclude the full class of layouts?	The weighted sum vanishes for the common polynomial of any lottery below the stated cap.
+time	ClockLotListProfile	3,4,12,13,14	What is the exact worst cost as a function of calibration-list size?	The alternating quartet costs nine, eleven, thirteen and fifteen ports at successive odd list lengths, then saturates.
