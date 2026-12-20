@@ -166,6 +166,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | Can unequal tick spacing repair the quadratic clock? | [Frequencies](ClockScheduleGapQuadratic.lean), [arbitrary dates](ClockScheduleGapImpossible.lean), [two inverse-square laws](ClockScheduleGapOrder.lean) |
 | What is the smallest wrong-date probability when every answer counts? | [Simultaneous reader](ClockDateReaderLocal.lean), [two-sided comparison](ClockDateReaderTwoSided.lean), [direction](ClockDateReaderConversion.lean), [date error](ClockDateReaderSchedule.lean) |
 | Can a sharp reader be extremely accurate even though perfection is impossible? | [Variance control](ClockDatePrecisionSensitivity.lean), [quadratic moments](ClockDatePrecisionMoment.lean), [sixteen dates](ClockDatePrecisionExample.lean) |
+| How much total error does a small overlap force? | [Rank defect](ClockDateRiskDefect.lean), [all measurements](ClockDateRiskAny.lean), [square-root reader](ClockDateRiskSuccess.lean), [two-sided bound](ClockDateRiskInterval.lean), [relative limit](ClockDateRiskLimit.lean) |
 | How much success does a single operator lose? | [Sharp bound](ClockCloningSingleResult.lean), [six levels](ClockCloningSingleSix.lean), [coherent combinations](check_clock_single.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.

@@ -2185,3 +2185,19 @@ time	ClockDatePrecisionLadder	3,4,12,13,14	How does the shift variance enter a s
 time	ClockDatePrecisionCentered	3,4,12,13,14	Why is the regular measurement still legal?	Translate the calibrated list and verify the perturbed energy constraint.
 time	ClockDatePrecisionAverage	3,4,12,13,14	How does the date schedule affect errors?	Distinguish average error and the worst individual date.
 time	ClockDatePrecisionExample	3,4,12,13,14	What does the 48-level clock guarantee?	Give a sharp reader with certified rational error bounds.
+time	ClockDateRiskFlat	3,4,12,13,14	How do errors in projector units become date errors?	Dividing rank-r projections by r gives density matrices. The overlap sum counts both orders.
+time	ClockDateRiskUpper	3,4,12,13,14	When does the upper bound continue beyond small overlaps?	A scalar inequality supplies the global upper estimate when the lower spectral edge reaches zero.
+time	ClockDateRiskSupports	3,4,12,13,14	Why does the support of A contain every occupied subspace?	Positivity prevents cancellation among the projected terms.
+time	ClockDateRiskSize	3,4,12,13,14	How large can the occupied subspace be?	The trace of its projection is at most the sum of the input ranks.
+time	ClockDateRiskDefect	3,4,12,13,14	What exactly does the total overlap count?	The squared spectral deviation and a nonnegative integer add to the ordered projector overlap.
+time	ClockDateRiskSpectrum	3,4,12,13,14	What happens to each occupied eigenvalue?	Each differs from one by at most the square root of the total overlap.
+time	ClockDateRiskFunctions	3,4,12,13,14	How are singular spectral functions evaluated?	The finite spectrum permits arbitrary functions and the trace includes multiplicity.
+time	ClockDateRiskInvariant	3,4,12,13,14	Why does a spectral function preserve every commuting symmetry?	An operator commuting with A mixes vectors only inside equal-eigenvalue blocks.
+time	ClockDateRiskRoot	3,4,12,13,14	How does a singular sum get normalized?	The inverse square root acts as zero on the kernel, and RAR is the support projection.
+time	ClockDateRiskReader	3,4,12,13,14	How is a physical measurement completed?	Assign the null-space projection to one outcome, preserving all common linear symmetries.
+time	ClockDateRiskDistance	3,4,12,13,14	What controls the spread of the square roots?	When the rank is preserved, a trace difference equals the sum of squared root deviations.
+time	ClockDateRiskSuccess	3,4,12,13,14	How does the root measurement control the error?	A completed square bounds the sum of misses without discarding trials.
+time	ClockDateRiskDual	3,4,12,13,14	Why is a second square useful for the lower bound?	It cancels both cross terms in a matrix difference. No commutativity is assumed.
+time	ClockDateRiskAny	3,4,12,13,14	Can an unrestricted measurement beat the estimate?	Every positive complete measurement satisfies the lower bound, even across unused levels.
+time	ClockDateRiskInterval	3,4,12,13,14	Which sets of measurements obey the finite comparison?	Every class containing the completed reader has an infimum between the same two bounds.
+time	ClockDateRiskLimit	3,4,12,13,14	Does the quarter law require a fixed number of dates or a fixed rank?	The finite bounds yield the relative limit for varying finite families whenever total projector overlap tends to zero through positive values.

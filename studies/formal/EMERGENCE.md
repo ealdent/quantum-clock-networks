@@ -12144,3 +12144,146 @@ These are theoretical probability bounds. They do not come from sampling a milli
 This reader gets **one input drawn from a known list of possible dates** and knows the calibration. The [two-input sign reader](../../explainer/index.html#emergence/534) faces an unknown date anywhere in a whole period. Both can conserve the same total energy. The ability to name one of several calibrated dates is different from the ability to infer which way an unknown clock has moved.
 
 **Files** [ClockDatePrecisionCentered.lean](ClockDatePrecisionCentered.lean) · [ClockDatePrecisionAverage.lean](ClockDatePrecisionAverage.lean) · [ClockDatePrecisionExample.lean](ClockDatePrecisionExample.lean)
+
+## 549. The error of reading nearly orthogonal dates
+
+Here is a quantitative version of what a calendar can tell an observer. A source chooses uniformly from $m$ possible dates. At each date it supplies a state $\rho_i=P_i/r$, uniform on a rank-$r$ subspace. The observer makes one measurement and must name a date.
+
+Count overlaps over **ordered distinct** pairs. Write
+$$
+\begin{aligned}
+ S&=\sum_{i\ne j}\mathrm{Tr}(\rho_i\rho_j),\\
+ \eta^2&=r^2 S,\qquad \eta\ge0,\\
+ b(x)&=(1+\sqrt{\max(0,1+x)})^2 .
+\end{aligned}
+$$
+As [before](../../explainer/index.html#emergence/544), $E$ is the sum of conditional error probabilities. The actual equal-prior error is $E/m$. Then [every measurement](../../explainer/index.html#proof/ClockNetwork.DateRisk.converse) and [one explicit measurement](../../explainer/index.html#proof/ClockNetwork.DateRisk.achieve) give
+$$
+\begin{aligned}
+ E(M)&\ge rS/b(\eta),\\
+ E(M_{\mathrm{pg}})&\le rS/b(-\eta).
+\end{aligned}
+$$
+The measurement in the second line is the pretty good measurement, completed on unused directions. It respects every common Hamiltonian of the inputs. The lower bound applies even if the observer is freed of energy conservation. The statements still hold with **any upper estimate** of $\eta$.
+
+### What this adds
+
+For positive overlap tending to zero, [both coefficients approach one quarter](../../explainer/index.html#emergence/553). This determines a leading constant left open by the [simpler error conversion](../../explainer/index.html#emergence/544). The derivation is a statement about state discrimination. It applies as soon as the dates supply flat states. A Hamiltonian, a time origin or even a clock need not be given to prove the inequalities.
+
+The [literature comparison](../../explainer/index.html#literature/23) covers the standard square-root measurement and total bound. The [interactive example](../../explainer/index.html#time?lab=horizon) uses a different, fixed measurement, which is convenient when recalibrating is expensive.
+
+**Files** [ClockDateRiskFlat.lean](ClockDateRiskFlat.lean) · [ClockDateRiskUpper.lean](ClockDateRiskUpper.lean)
+
+## 550. Count lost dimensions before expanding near the identity
+
+Let $A=\sum_i P_i$ and let $K$ project onto its range. The null space can include most of a large physical Hilbert space. One must compare $A$ with the identity **on its support**.
+
+### An exact account of overlap
+
+Since $P_i^2=P_i$ the [ordered overlap sum](../../explainer/index.html#proof/ClockNetwork.DateRisk.pair_sum) for the projections is
+$$
+ \eta^2=\mathrm{Tr}(A^2)-\mathrm{Tr}(A).
+$$
+Write $N=\mathrm{Tr}(A)=mr$ and $k=\mathrm{Tr}(K)$. Each projection is [supported in the range of the sum](../../explainer/index.html#proof/ClockNetwork.DateRisk.contains). Indeed, after compression to its orthogonal complement, positive terms sum to zero. Thus each term vanishes there. Also $k\le N$, as the [support size calculation](../../explainer/index.html#proof/ClockNetwork.DateRisk.size) verifies. Since $KA=A$, we have
+$$
+ \eta^2=\mathrm{Tr}(A-K)^2+(N-k).
+$$
+Here the trace is of the square. Both terms are nonnegative and the [rank difference](../../explainer/index.html#proof/ClockNetwork.DateRisk.ranks) is an integer. For $\eta<1$ [no dimensions are lost](../../explainer/index.html#proof/ClockNetwork.DateRisk.independent).
+
+### Control every occupied mode
+
+The trace of the square sums $(\lambda-1)^2$ over **positive** eigenvalues $\lambda$ of $A$ with multiplicity. Thus [each occupied eigenvalue](../../explainer/index.html#proof/ClockNetwork.DateRisk.eigen) is in $[1-\eta,1+\eta]$. For $\eta<1$ the supports span all $N$ dimensions counted with multiplicity, even if the subspaces fail to be pairwise orthogonal. The [upper spectral estimate](../../explainer/index.html#proof/ClockNetwork.DateRisk.upper) is valid for all $\eta$.
+
+**Files** [ClockDateRiskSupports.lean](ClockDateRiskSupports.lean) · [ClockDateRiskSize.lean](ClockDateRiskSize.lean) · [ClockDateRiskDefect.lean](ClockDateRiskDefect.lean) · [ClockDateRiskSpectrum.lean](ClockDateRiskSpectrum.lean)
+
+## 551. Construct the square-root reader on the full clock
+
+Use $R=A^{-1/2}$ on the range and zero on the kernel. [Spectral evaluation](../../explainer/index.html#proof/ClockNetwork.DateRisk.sum_trace) is elementary here because the spectrum is finite. The effects $R P_i R$ sum to [the support projection](../../explainer/index.html#proof/ClockNetwork.DateRisk.normalize) $K$. Add $I-K$ to any one outcome for [a full measurement](../../explainer/index.html#proof/ClockNetwork.DateRisk.povm).
+
+For a Hamiltonian $H$ that commutes with every input, $H$ commutes with $A$. It [preserves every eigenspace](../../explainer/index.html#proof/ClockNetwork.DateRisk.preserve), including the kernel. Thus the [completed reader conserves energy](../../explainer/index.html#proof/ClockNetwork.DateRisk.conserves). This also works across degeneracies.
+
+### Bound its error
+
+Expand the positive matrix $(R-I)P_i(R-I)$ and trace against $P_i$. This [completed square](../../explainer/index.html#proof/ClockNetwork.DateRisk.center) gives the success estimate
+$$
+\begin{aligned}
+ \mathrm{Tr}(R P_i R P_i)
+ &\ge 2\mathrm{Tr}(R P_i)-r.
+\end{aligned}
+$$
+Summing gives [a bound in projector units](../../explainer/index.html#proof/ClockNetwork.DateRisk.total),
+$$
+ rE\le 2\big(N-\mathrm{Tr}\sqrt A\big).
+$$
+For $\eta<1$ there are exactly $N$ positive eigenvalues by the [rank argument](../../explainer/index.html#emergence/550). The right side is then precisely
+$$
+\begin{aligned}
+ \sum_{\lambda>0}(\sqrt\lambda-1)^2
+ &=\sum_{\lambda>0}
+   \frac{(\lambda-1)^2}{(1+\sqrt\lambda)^2}\\
+ &\le \frac{\eta^2}{b(-\eta)} .
+\end{aligned}
+$$
+Lean verifies both the [identity](../../explainer/index.html#proof/ClockNetwork.DateRisk.exact_sum) and [estimate](../../explainer/index.html#proof/ClockNetwork.DateRisk.distance). If $\eta\ge1$, sum the [scalar inequality](../../explainer/index.html#proof/ClockNetwork.DateRisk.scalar) $2(x-\sqrt{x})\le x^2-x$ for $x\ge0$ instead. With $t=\sqrt x$ the difference is $t(t-1)^2(t+2)$.
+
+**Files** [ClockDateRiskFunctions.lean](ClockDateRiskFunctions.lean) · [ClockDateRiskInvariant.lean](ClockDateRiskInvariant.lean) · [ClockDateRiskRoot.lean](ClockDateRiskRoot.lean) · [ClockDateRiskReader.lean](ClockDateRiskReader.lean) · [ClockDateRiskDistance.lean](ClockDateRiskDistance.lean) · [ClockDateRiskSuccess.lean](ClockDateRiskSuccess.lean)
+
+## 552. An operator inequality for every competing reader
+
+Let $M_i$ be the effect for reporting date $i$, with $\sum_i M_i=I$. In the notation of the [rank identity](../../explainer/index.html#emergence/550) put
+$$
+\begin{aligned}
+ B_i&=A-P_i,\quad Q_i=K-P_i,\\
+ X&=A-K=B_i-Q_i,\\
+ x&=\sqrt{1+\eta}.
+\end{aligned}
+$$
+The first difference $B_i$ is positive as a sum of the other projectors. The second $Q_i$ is a projector since $K P_i=P_i$. The spectral bound gives $B_i\le A\le x^2 I$, so $B_i^2\le x^2 B_i$.
+
+### Cancel the cross terms
+
+Add the positive square $(B_i+xQ_i)^2$ to $x X^2$. Both orders of the cross terms cancel. The sum is
+$$
+ (1+x)B_i^2+x(1+x)Q_i .
+$$
+Use the previous bound for $B_i^2$, discard the positive square, then divide by $x$. This proves [the operator inequality](../../explainer/index.html#proof/ClockNetwork.DateRisk.weighted)
+$$
+ X^2\le (1+x)(xB_i+Q_i).
+$$
+
+### Read it as an error bound
+
+Write $L=N-k\ge0$ for the number of lost dimensions. Test the inequality against each $M_i$, take traces and sum. The [two terms](../../explainer/index.html#proof/ClockNetwork.DateRisk.expense) have a direct meaning,
+$$
+\begin{aligned}
+ \sum_i \mathrm{Tr}(M_i B_i)&=rE,\\
+ \sum_i \mathrm{Tr}(M_i Q_i)&=rE-L .
+\end{aligned}
+$$
+The left side of the summed inequality is $\mathrm{Tr}(X^2)=\eta^2-L$. Therefore
+$$
+ \eta^2+xL\le (1+x)^2 rE .
+$$
+Dropping $xL$ gives [the lower bound](../../explainer/index.html#proof/ClockNetwork.DateRisk.necessary) without requiring small overlaps. The argument uses only completeness and positivity of the measurement.
+
+**Files** [ClockDateRiskDual.lean](ClockDateRiskDual.lean) · [ClockDateRiskAny.lean](ClockDateRiskAny.lean)
+
+## 553. A quarter of the ordered overlap in the small-error limit
+
+Suppose that along a sequence of experiments $r^2 S$ tends to zero and is eventually positive. Let $E_*$ denote the infimum of the sum of conditional errors over any set of measurements containing the [completed square-root reader](../../explainer/index.html#emergence/551). With $\eta=r\sqrt S$, the [finite comparison](../../explainer/index.html#proof/ClockNetwork.DateRisk.interval) gives
+$$
+ \frac{1}{b(\eta)}
+ \le \frac{E_*}{rS}
+ \le \frac{1}{b(-\eta)}.
+$$
+Both outer terms tend to $1/4$. The [Lean limit](../../explainer/index.html#proof/ClockNetwork.DateRisk.limit) allows the rank, number of dates, Hilbert space and admissible set to vary. It covers the square-root measurement alone, [all readers conserving the input symmetries](../../explainer/index.html#proof/ClockNetwork.DateRisk.conserving), or all measurements. No optimizer has to be chosen as the experiments change.
+
+### How to use the limit
+
+* Divide by $m$ to convert $E_*$ to the equal-prior probability of a wrong date. Each unordered pair contributes twice to $S$.
+* For exact orthogonality both errors vanish. The normalized ratio is then undefined. Small **average** pair overlap alone need not imply small $r^2 S$ when many dates are involved.
+* The theorem is for a specified family of calibrated inputs. To optimize a clock schedule, the overlaps of possible schedules still have to be compared. For the [quadratic grid](../../explainer/index.html#emergence/542), detuning forces a residual overlap even if every date can be moved.
+
+The general square-root method and the global upper estimate have [prior art](../../explainer/index.html#literature/23). This derivation isolates the factors that converge together when the *total* overlap of the projectors vanishes.
+
+**Files** [ClockDateRiskInterval.lean](ClockDateRiskInterval.lean) · [ClockDateRiskLimit.lean](ClockDateRiskLimit.lean)
