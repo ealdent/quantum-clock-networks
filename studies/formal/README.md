@@ -143,6 +143,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | Can a small detuning matter at late origins? | [Windowed amplitudes and phase sums](check_clock_detune.py) |
 | Does the exact jump survive on a rational energy grid? | [Finite-length test](ClockFiniteLadderFinite.lean), [integer labels](ClockFiniteLadderCount.lean), [rational comparison](ClockFiniteLadderResult.lean) |
 | Which energy coincidences allow an error-free report? | [Augmented ranks](ClockSliceReadRank.lean), [circuit criterion and measurement](ClockSliceReadMeasure.lean) |
+| What can any time-only schedule do on at most n copies? | [One slot](ClockTimeReadBudget.lean), [row tests](ClockTimeReadRank.lean), [legal reports](ClockTimeReadUniform.lean) |
 | How much success does a single operator lose? | [Sharp bound](ClockCloningSingleResult.lean), [six levels](ClockCloningSingleSix.lean), [coherent combinations](check_clock_single.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.

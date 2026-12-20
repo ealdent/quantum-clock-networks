@@ -1973,3 +1973,14 @@ time	ClockSliceReadNeed	3,4,12,13,14	When must a silent detector miss both profi
 time	ClockSliceReadSeparate	3,4,12,13,14	How can an escaping column produce an effect?	Separate on the circuit and remove the first profile.
 time	ClockSliceReadSymmetry	3,4,12,13,14	Why is its success independent of the starting time?	The effect commutes with the drift and every stationary diagonal law.
 time	ClockSliceReadMeasure	3,4,12,13,14	Can a single one-sided opportunity serve both signs?	Construct the three effects with a shared positive guarantee.
+time	ClockTimeReadBudget	3,4,12,13,14	Can any schedule within a budget beat a single delayed slot?	One freely chosen slot suffices, including an interval promise on the origin.
+time	ClockTimeReadRank	3,4,12,13,14	How do we decide the budget with no search over real delays?	Append a copy of the row block multiplied by one slot's energy.
+time	ClockTimeReadProfile	3,4,12,13,14	What phases appear on the product words?	Lift the signed delays to two profiles with a common sum frequency.
+time	ClockTimeReadChance	3,4,12,13,14	Does a specified signed-delay sequence work?	Apply the fixed-schedule criterion, also on a nonempty time interval.
+time	ClockTimeReadSlot	3,4,12,13,14	How many different offsets must be used?	Baseline and one short delay suffice for existence.
+time	ClockTimeReadUniform	3,4,12,13,14	What conservation laws can the reader obey?	The drift generator and stationary energy of each preparation.
+time	ClockTimeReadLive	3,4,12,13,14	Which product rows can participate?	A varying circuit uses only populated letters.
+time	ClockTimeReadRows	3,4,12,13,14	What does injectivity buy us?	Ordinary dependence on one live sum sector suffices.
+time	ClockTimeReadPad	3,4,12,13,14	How does an injection of slots alter energies and rows?	A common sum offset and a column factor.
+time	ClockTimeReadRange	3,4,12,13,14	What is the column space on padded rows?	It is exactly the original range.
+time	ClockTimeReadEmbed	3,4,12,13,14	Can a witness be moved to more copies and any slot?	The lost interpolation persists under any injection.

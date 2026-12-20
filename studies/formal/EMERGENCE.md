@@ -10790,3 +10790,55 @@ Every diagonal energy function that makes $ρ$ stationary is [constant on the ci
 Consequently even a single unrestricted effect that fires for just one sign at one lucky origin and never for the other gives a [single legal measurement](../../explainer/index.html#proof/ClockNetwork.SliceRead.uniform) with both signs and abstention. The same positive lower bound on the chance to report holds for both signs and **all** origins. The argument gives existence. It leaves the largest reporting probability open for general inputs.
 
 **Files** [ClockSliceReadSeparate.lean](ClockSliceReadSeparate.lean) · [ClockSliceReadSymmetry.lean](ClockSliceReadSymmetry.lean) · [ClockSliceReadMeasure.lean](ClockSliceReadMeasure.lean)
+
+## 482. Can any schedule work within a preparation budget?
+
+**One rank test answers the question.** Use $n≥1$ independent preparations of the same finite state $ρ$. On each slot the local rotation has generator $F$, diagonal in the chosen basis. The origin $t$ is unknown. At known delays $a_k$ the two hypotheses give readings $t+a_k$ or $t-a_k$ together. All inputs are available to one joint measurement. We seek a positive probability of a correct sign, with no wrong answers. Declining is allowed.
+
+Index the rows of $ρ^{\otimes n}$ by words $x$ and group them by
+$$
+ W(x)=\sum_k F(x_k).
+$$
+Fix **any one slot** $j$. For each group take its rows $R$, retaining all columns. Append another copy of each row multiplied by $F(x_j)$. Do the two blocks together have greater rank than $R$? A yes in any group is [necessary and sufficient](../../explainer/index.html#proof/ClockNetwork.TimeRead.ranks) for some schedule on **at most** $n$ preparations. Every occupied degeneracy index is kept. Nothing requires commensurate energies.
+
+Even if the only opportunity allows an unrestricted detector at one lucky origin in a nonzero interval, one can use exactly $n$ slots. Keep all but slot $j$ at baseline, and give $j$ [any sufficiently short positive delay](../../explainer/index.html#proof/ClockNetwork.TimeRead.interval_budget). A three-output measurement works uniformly for both signs at every real origin. It conserves the total local generator and, for a stationary source, energy on each preparation separately. The guarantee concerns the existence of a report. A very short delay can make reports rare.
+
+**Files** [ClockTimeReadBudget.lean](ClockTimeReadBudget.lean) · [ClockTimeReadRank.lean](ClockTimeReadRank.lean)
+
+## 483. Known delays and the phase ratio
+
+For a **given** schedule the multiplier in the [sector test](../../explainer/index.html#emergence/479) is
+$$
+ g(x)=\exp\Bigl(2i\sum_k a_k F(x_k)\Bigr).
+$$
+The unknown phase $\exp(itW(x))$ is common to both inputs. The formula follows by [multiplying the amplitudes](../../explainer/index.html#proof/ClockNetwork.TimeRead.combine) and [dividing the profiles](../../explainer/index.html#proof/ClockNetwork.TimeRead.doubled). Apply the [fixed-schedule criterion](../../explainer/index.html#proof/ClockNetwork.TimeRead.rank_test) with this complex multiplier. A known schedule can fail through phase wrapping even when some other one works.
+
+Why does the budget test use just the energy? A varying ratio on a circuit implies that some slot energy varies there. Delay only that slot by $s>0$ with
+$$
+ s|F(i)-F(j)|<\pi
+$$
+for every pair of labels. The doubled phases separate every distinct pair of energies. Thus a [single short delay](../../explainer/index.html#proof/ClockNetwork.TimeRead.single) works and [replacing those phases by the energies](../../explainer/index.html#proof/ClockNetwork.TimeRead.generator) leaves the circuit criterion unchanged.
+
+If $H$ is a diagonal conserved energy of the source, the product state is stationary for each slot's $H$. The resulting [measurement](../../explainer/index.html#proof/ClockNetwork.TimeRead.attain), including abstention, respects all these laws. The basis and the sign convention for the imposed delays are supplied. This argument does not choose an absolute direction of time for the universe.
+
+**Files** [ClockTimeReadProfile.lean](ClockTimeReadProfile.lean) · [ClockTimeReadChance.lean](ClockTimeReadChance.lean) · [ClockTimeReadSlot.lean](ClockTimeReadSlot.lean) · [ClockTimeReadUniform.lean](ClockTimeReadUniform.lean)
+
+## 484. When plain row dependence is enough
+
+A word is populated if each of its labels has a nonzero row in the single-copy state. This is equivalent to [a nonzero product row](../../explainer/index.html#proof/ClockNetwork.TimeRead.live). Discard other rows.
+
+Suppose $F$ is injective on the populated labels. Now there is a report for some schedule exactly when one group of equal sums has [fewer independent rows than words](../../explainer/index.html#proof/ClockNetwork.TimeRead.rows_test). Indeed a minimal dependence among nonzero rows involves at least two words. They differ in some slot and that slot sees two different energies. This is the needed [circuit](../../explainer/index.html#proof/ClockNetwork.TimeRead.injective). Conversely any varying circuit lies among populated words and makes the rows there dependent.
+
+Degeneracy matters. If two different labels have the same $F$, a pure superposition confined to those labels already has dependent rows. The evolution gives them identical phases. The [weighted test](../../explainer/index.html#emergence/482) still handles that case.
+
+**Files** [ClockTimeReadLive.lean](ClockTimeReadLive.lean) · [ClockTimeReadRows.lean](ClockTimeReadRows.lean)
+
+## 485. Why a ceiling on the number of copies gives an exact-size test
+
+A witness found on fewer copies must survive the move to a specified larger set of slots, even for a mixed state. Embed the original slots, sending the chosen delayed one to the requested position. In a row of the larger matrix, [fix each extra letter](../../explainer/index.html#proof/ClockNetwork.TimeRead.energy) to some $i$ with $ρ_{ii}≠0$. Such a letter exists by normalization. The sum of energies increases by the same constant on every padded row.
+
+Each new column, restricted to these rows, equals an old column times a [scalar factor](../../explainer/index.html#proof/ClockNetwork.TimeRead.entry) coming from the added slots. Conversely, padding the column with the same letter gives factor $ρ_{ii}^{\,m}≠0$ for $m$ added slots. The restricted ranges therefore [agree](../../explainer/index.html#proof/ClockNetwork.TimeRead.up) in [both directions](../../explainer/index.html#proof/ClockNetwork.TimeRead.down). The outlying weighted vector still escapes. The [rank witness transfers](../../explainer/index.html#proof/ClockNetwork.TimeRead.carry), and relabeling slots permits any specified position.
+
+This fixation is a way to compare rows in a proof. The physical preparations are still whole independent copies of the original mixed state. No input is postselected.
+
+**Files** [ClockTimeReadPad.lean](ClockTimeReadPad.lean) · [ClockTimeReadRange.lean](ClockTimeReadRange.lean) · [ClockTimeReadEmbed.lean](ClockTimeReadEmbed.lean)
