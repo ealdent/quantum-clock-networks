@@ -15560,3 +15560,116 @@ Attach a partner with complementary energies as in the [stationary construction]
 The bound concerns a span of integer dates. It does not require reading every date in that span. It assumes access to labelled preparations, a common frame and a known unitary model. Inferring an order for unlabelled events is another problem.
 
 **Files** [ClockLastWindowSelection.lean](ClockLastWindowSelection.lean) · [ClockLastWindowOperational.lean](ClockLastWindowOperational.lean)
+
+## 715. Only one choice of three dates can win
+
+Take a [maximally delayed clock](../../explainer/index.html#emergence/710) and any translated block of dates $s,\ldots,s+2t$ with $t=d-1$. Which three independent inputs should the reader keep?
+
+For the rays represented by $f_i,f_j,f_k$ define the cyclic product
+$$
+ B_{ijk}=\langle f_i,f_j\rangle
+ \langle f_j,f_k\rangle\langle f_k,f_i\rangle.
+$$
+The [three-port minimax theorem](../../explainer/index.html#proof/ClockNetwork.LastSignal.optimum) gives the exact guaranteed equal-prior success
+$$
+ p_{ijk}=\tfrac12+
+ \frac{|\operatorname{Im}B_{ijk}|}{\sqrt3}.
+$$
+It uses a projection onto a phase sector of cyclic permutation. The two orientations have opposite imaginary parts. Choose the sector using the known model. The converse allows unrestricted joint effects.
+
+### Where to sample
+
+[Reordering](../../explainer/index.html#proof/ClockNetwork.LastSignal.swap) only conjugates the product or leaves it unchanged. Sort the dates. A repetition gives a real product. Distinct dates have a vanishing factor whenever one adjacent gap is less than $t$. Both gaps can reach $t$ only when the three positions are **the beginning, midpoint and end**. Translating them together leaves the product unchanged.
+
+Thus [placement](../../explainer/index.html#proof/ClockNetwork.LastSignal.placement) gives a zero signal everywhere else, and [strict advantage](../../explainer/index.html#proof/ClockNetwork.LastSignal.useful) is equivalent to covering $s,s+t,s+2t$ in any order. At $d=6$ these are $0,5,10$ up to translation. Three ports can require a span of eleven dates.
+
+**Files** [ClockLastSignalDates.lean](ClockLastSignalDates.lean) · [ClockLastSignalPlacement.lean](ClockLastSignalPlacement.lean)
+
+## 716. The exact circle of possible triangle values
+
+Fix the early zeros of [the classification](../../explainer/index.html#emergence/710) and allow any $a=|F_t|$ in $[0,1]$. Let $T=F_t^2\overline{F_{2t}}$. For each $a$, the [set of possible products](../../explainer/index.html#proof/ClockNetwork.LastSignal.circle) is **a circle**, with its center on the real axis.
+$$
+ \begin{aligned}
+ R_d(a)&=(1-a^2)a^d,\\
+ |T-a^4|&=R_d(a).
+ \end{aligned}
+$$
+For the [coordinates forced by dimension](../../explainer/index.html#emergence/712), the [exact complex value](../../explainer/index.html#proof/ClockNetwork.LastSignal.splitter) is
+$$
+ T=a^4+R_d(a)(-1)^{d-2}\overline{z^t}.
+$$
+Every point occurs. Choose the direction of the radius and take a suitable $t$th root for the phase $z$. The [construction](../../explainer/index.html#proof/ClockNetwork.LastSignal.attain_circle) returns a unitary and unit input with precisely those overlaps.
+
+For $0<a<1$, the real intersections describe clocks whose direction stays hidden forever. Every other point attains the latest possible first win. The circle collapses at either endpoint $a=0,1$. The [largest absolute imaginary part](../../explainer/index.html#proof/ClockNetwork.LastSignal.vertical_iff) at fixed $a$ occurs vertically above or below the center.
+
+**Files** [ClockLastSignalCircle.lean](ClockLastSignalCircle.lean) · [ClockLastSignalLocus.lean](ClockLastSignalLocus.lean)
+
+## 717. The sharp signal for every maximally delayed clock
+
+The [universal bound](../../explainer/index.html#proof/ClockNetwork.LastSignal.universal) applies to **all** pure $d$-dimensional clocks first distinguishable at $2d-1$ readings, for any three ports within the first complete window or a translate. Define
+$$
+ \begin{aligned}
+ u_d&=\sqrt{d/(d+2)},\\
+ M_d&=\frac{2}{d+2}\,u_d^d.
+ \end{aligned}
+$$
+The imaginary signal is at most $M_d$ and the optimal guarantee is at most
+$$
+ p^*_{d,3}=\tfrac12+M_d/\sqrt3.
+$$
+[Equality](../../explainer/index.html#proof/ClockNetwork.LastSignal.scores) requires exactly the three [specified dates](../../explainer/index.html#emergence/715) and two observable conditions
+$$
+ |F_t|=u_d,\qquad \operatorname{Re}T=u_d^4.
+$$
+Equivalently the [splitter parameters](../../explainer/index.html#proof/ClockNetwork.LastSignal.tight) satisfy $a=u_d$, $b^2=2/(d+2)$ and $z^t=\pm i$. The [circle](../../explainer/index.html#emergence/716) proves the phase condition. Its radius has derivative $a^{d-1}(d-(d+2)a^2)$, so its only interior maximum is at $u_d$. Lean instead proves [strictness](../../explainer/index.html#proof/ClockNetwork.LastSignal.strict) by a polynomial factorization and Bernoulli's inequality.
+
+### Exactly what is optimized
+
+There is one independently prepared input at each of the three chosen ports. The effect may act jointly on them. This theorem leaves open the optimal value using **all** the ports in the window. It gives no upper bound on scores with more copies at the last date, longer spans or continuous sampling.
+
+**Files** [ClockLastSignalDeficit.lean](ClockLastSignalDeficit.lean) · [ClockLastSignalPhase.lean](ClockLastSignalPhase.lean) · [ClockLastSignalUniversal.lean](ClockLastSignalUniversal.lean)
+
+## 718. A stationary clock attaining the ceiling
+
+The optimum is [attained in every dimension](../../explainer/index.html#proof/ClockNetwork.LastSignal.attain). Choose the splitter with $a=u_d$, $b=\sqrt{2/(d+2)}$ and $z=\exp(i\pi/(2t))$. It hides the direction on all earlier dates. On the three chosen ports the two hypotheses give products with imaginary parts $\pm M_d$.
+
+Use three independent copies of the [stationary pair](../../explainer/index.html#emergence/602) with the same unknown real starting time. One fixed sharp effect conserves the energy of each port and attains the [exact score](../../explainer/index.html#proof/ClockNetwork.LastSignal.physical) in every common frame. Conversely, at **each** start, for every joint effect some permitted energy-preserving frame holds its score to that value or lower. This gives the [same ceiling and equality conditions](../../explainer/index.html#proof/ClockNetwork.LastSignal.shell_bound) for that realization.
+
+### Six dimensions
+
+Take $t=5$, $a^2=3/4$, $b^2=1/4$. At dates $0,5,10$, the circle has center $9/16$ and radius $27/256$. At its vertical extremes the [exact score and decimal bracket](../../explainer/index.html#proof/ClockNetwork.LastSignal.six) give
+$$
+ \begin{aligned}
+ p^*_{6,3}&=\tfrac12+\tfrac{9\sqrt3}{256}\\
+           &\approx0.5608924112 .
+ \end{aligned}
+$$
+The eleven-reading cutoff concerns the first strict advantage. A single three-port test still makes errors almost 44% of the time.
+
+**Files** [ClockLastSignalPhysical.lean](ClockLastSignalPhysical.lean) · [ClockLastSignalAttain.lean](ClockLastSignalAttain.lean)
+
+## 719. How the advantage shrinks and what near equality forces
+
+At the maximizing return $u_d=\sqrt{d/(d+2)}$, the [logarithmic bounds](../../explainer/index.html#proof/ClockNetwork.LastSignal.logarithm)
+$$
+ -1\le d\log u_d\le-1+\frac{2}{d+2}
+$$
+show $u_d^d\to e^{-1}$. The optimal three-port [advantage over chance](../../explainer/index.html#proof/ClockNetwork.LastSignal.asymptotic) therefore obeys
+$$
+ d(p^*_{d,3}-\tfrac12)\to\frac{2}{e\sqrt3}.
+$$
+Even the strongest signal in this class fades as the required observation span grows.
+
+### A quantitative converse
+
+Assume the early zeros **exactly**. Suppose the endpoint signal $S=|\operatorname{Im}T|$ reaches at least $(1-\delta)M_d$ with $0\le\delta<1$. Then [three inequalities](../../explainer/index.html#proof/ClockNetwork.LastSignal.stability) follow
+$$
+ \begin{aligned}
+ (1-\delta)(a-u_d)^2&\le\delta,\\
+ |\operatorname{Im}(z^t)|&\ge1-\delta,\\
+ (\operatorname{Re}T-a^4)^2&\le(2\delta-\delta^2)M_d^2.
+ \end{aligned}
+$$
+For the first inequality the [radius deficit](../../explainer/index.html#proof/ClockNetwork.LastSignal.remainder) gives $S(1+(a-u_d)^2)\le M_d$. The second uses $S=R_d(a)|\operatorname{Im}(z^t)|$. The third uses Pythagoras on the [circle](../../explainer/index.html#emergence/716). This controls imperfect tuning within the class. Noise in the early zeros could change the first detectable date.
+
+**Files** [ClockLastSignalLimit.lean](ClockLastSignalLimit.lean) · [ClockLastSignalStability.lean](ClockLastSignalStability.lean)

@@ -2681,3 +2681,14 @@ time	ClockLastWindowAlign	3,4,12,13,14	How does the phase correction transform b
 time	ClockLastWindowSilent	3,4,12,13,14	Can some other test win after the endpoint triangle vanishes?	Proves both the early mask and the all-time common alignment when the endpoint is real.
 time	ClockLastWindowSelection	3,4,12,13,14	Can a lottery, repeats or shifted early dates beat the delay?	Aligns any list from a shorter translated window and bounds arbitrary joint effects and continuous responses.
 time	ClockLastWindowOperational	3,4,12,13,14	Does the classification hold in a stationary laboratory?	Supplies a sharp endpoint test and proves the stationary integer-window theorem with an unknown common start.
+time	ClockLastSignalDates	3,4,12,13,14	What can one labelled triple guarantee?	Exact success, arbitrary ordering and translation for pure mirror orbits.
+time	ClockLastSignalPlacement	3,4,12,13,14	Which triple can be informative in the block?	With the short lags zero, only two successive gaps of d−1 can carry a signal.
+time	ClockLastSignalCircle	3,4,12,13,14	Why is the endpoint product confined to a circle?	Complex return identity, exact radius and equality in the vertical projection.
+time	ClockLastSignalLocus	3,4,12,13,14	Can every point on the circle occur?	Explicit unitary realization including both collapsed circles and a test using observed overlaps.
+time	ClockLastSignalDeficit	3,4,12,13,14	Is the maximizing return unique?	Factorization of the radius deficit with strict inequality away from the optimum.
+time	ClockLastSignalPhase	3,4,12,13,14	Which phases and splitter settings maximize the signal?	Necessary and sufficient conditions for every orbit with the early zeros.
+time	ClockLastSignalUniversal	3,4,12,13,14	What is the best three-port guarantee at maximal delay?	Dimension-dependent ceiling and exact equality test for any triple in any translated first window.
+time	ClockLastSignalPhysical	3,4,12,13,14	Does the exact value persist at an unknown start?	One conserved measurement and a converse for every joint effect at each real origin.
+time	ClockLastSignalAttain	3,4,12,13,14	Which stationary examples attain the optimum?	Explicit clock and stationary realization at every dimension, with a rigorous six-dimensional decimal interval.
+time	ClockLastSignalLimit	3,4,12,13,14	How fast does the strongest advantage decay?	Limit after multiplying by dimension, with finite logarithmic bounds.
+time	ClockLastSignalStability	3,4,12,13,14	What does near equality imply for a clock with the early zeros?	Relative signal deficit bounds the return, accumulated phase and horizontal displacement of the product.
