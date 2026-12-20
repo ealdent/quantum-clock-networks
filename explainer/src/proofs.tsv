@@ -2611,3 +2611,13 @@ time	ClockTwinMinimumSchedules	3,4,12,13,14	Can a lottery help without any compl
 time	ClockTwinMinimumCost	3,4,12,13,14	What does each successful scheme require?	Extracts one jointly informative ticket, counts its dates and rules out symmetric spectra.
 time	ClockTwinMinimumEffect	3,4,12,13,14	Does the obstruction include joint quantum effects?	Proves continuity on product inputs and checks the four-sign normalization.
 time	ClockTwinMinimumShort	3,4,12,13,14	Does one calibrated detector work for differently spaced triples?	Combines stable signs on two short windows and proves strict pointwise optimality.
+time	ClockGridLawSchedule	3,4,12,13,14	Can one calendar cover every pure source?	Chooses the spacing, proves the order of every triple and detects exactly the asymmetric laws.
+time	ClockGridLawReflection	3,4,12,13,14	Why can a real response be dropped?	Identifies conjugation with reflection and discards the automatically real first cycle.
+time	ClockGridLawMeasurement	3,4,12,13,14	What do the two actual yes rates determine?	Compares physical probabilities in unrelated bases, with either equal or opposite orientations.
+time	ClockGridLawRecovery	3,4,12,13,14	How many cycle values suffice for two different dimensions?	Proves both directions of the centered-law criterion and an asymmetric nonvanishing version.
+time	ClockGridLawPropagation	3,4,12,13,14	Can independent phase choices survive?	Derives one linear phase from the repeated endpoint and all adjacent cycles.
+time	ClockGridLawHarmonics	3,4,12,13,14	Can a harmonic vanish on the chosen grid?	Relates cycles to moments of rotated phases and supplies strict positivity.
+time	ClockGridLawInterpolation	3,4,12,13,14	How are repeated nodes treated?	Interpolates arbitrary complex test functions over the union of the two finite supports.
+time	ClockGridLawMoments	3,4,12,13,14	Why do d positive harmonics suffice?	Obtains negative powers for free and shifts to polynomial moments.
+time	ClockGridLawNodes	3,4,12,13,14	How is aliasing avoided?	Unwraps each phase difference and averages it to recover the centered label.
+time	ClockGridLawLabels	3,4,12,13,14	Why do both reconstructions yield the same energy law?	Uses equality on all test functions twice to recover the entire centered distribution.

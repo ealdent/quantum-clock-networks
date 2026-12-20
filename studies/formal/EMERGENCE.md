@@ -15083,3 +15083,74 @@ where $m_i$ is the imaginary part of the ordered triple trace. The detector need
 Thus the existence of **any** finite winning scheme is [equivalent](../../explainer/index.html#proof/ClockNetwork.TwinMinimum.iff_six) to this six-reading construction. The result certifies agreement of two supplied orientations. A simultaneous reversal still preserves that relation.
 
 **Files** [ClockTwinMinimumShort.lean](ClockTwinMinimumShort.lean)
+
+## 684. A fixed calendar for every source of bounded dimension
+
+Suppose the logical clock has at most $d$ modes with $d\ge 2$. Use the [energy convention](../../explainer/index.html#emergence/601) $0\le E_i<2\pi$ and choose a grid step $h>0$ with $dh\le1/4$. For each $k=1,\ldots,d-1$ use the triple
+$$
+ 0,\quad h,\quad (k+1)h.
+$$
+**[Finite symmetry test](../../explainer/index.html#proof/ClockNetwork.GridLaw.criterion).** At least one of the $d-1$ imaginary triple traces is nonzero exactly when the occupied energy law is asymmetric around its mean. These same dates work for every normalized pure source with that dimension bound. Neither the populations nor the energy levels need to be known in advance.
+
+The proof gives a sufficient step bound. The entire menu can be [compressed](../../explainer/index.html#proof/ClockNetwork.GridLaw.window) into any positive interval. All triples remain [strictly ordered](../../explainer/index.html#proof/ClockNetwork.GridLaw.placement). Shortening the interval can greatly reduce the signal, especially for [late odd moments](../../explainer/index.html#emergence/619).
+
+### What is counted
+
+The menu uses $d+1$ distinct dates across its settings. Each measured triple requires three fresh stationary pairs. The test concerns exact probabilities under the hidden common basis model. Finite samples cannot in general certify an exact zero. A claim of direction on a particular clock still needs a sign convention or a second clock.
+
+**Files** [ClockGridLawSchedule.lean](ClockGridLawSchedule.lean) · [ClockGridLawReflection.lean](ClockGridLawReflection.lean)
+
+## 685. Recovering the centered energies from clock readings
+
+Add one setting $k=0$ to the [grid](../../explainer/index.html#emergence/684), with labels $0,h,h$. Each occurrence gets a separate preparation. For every setting use the [two conserved meters](../../explainer/index.html#emergence/624) on separate repetitions. If $B_k$ is the complex triple trace, their [yes probabilities](../../explainer/index.html#proof/ClockNetwork.GridLaw.physical) are
+$$
+ \frac{1+2\operatorname{Re}B_k}{3},
+ \qquad \frac12+\frac{\operatorname{Im}B_k}{\sqrt3}.
+$$
+
+**[Identification theorem](../../explainer/index.html#proof/ClockNetwork.GridLaw.same).** Two sources give identical probabilities across the grid exactly when their centered occupied energy distributions agree. Reversing the dates for the second source gives equality exactly for [reflected laws](../../explainer/index.html#proof/ClockNetwork.GridLaw.opposite). Origins and common bases can be different. The two clocks can even have different dimensions if their sum is at most $2d+1$. Here $d$ is the number of settings including $k=0$, with the same spacing condition.
+
+This specifies what the readings recover. The energy origin, unused levels, populations within a degeneracy and phases of preparation coefficients are invisible to this comparison. The result strengthens the [pairwise short-delay test](../../explainer/index.html#emergence/623) by fixing the dates for all candidate sources at once.
+
+**Files** [ClockGridLawMeasurement.lean](ClockGridLawMeasurement.lean) · [ClockGridLawRecovery.lean](ClockGridLawRecovery.lean)
+
+## 686. How adjacent triples recover the missing phases
+
+Write $p_i$ for populations and define the harmonics
+$$
+ A_j=\sum_i p_i e^{ijh E_i}.
+$$
+The [measured cycle](../../explainer/index.html#proof/ClockNetwork.GridLaw.point) is
+$$
+ B_k=A_1 A_k\overline{A_{k+1}}.
+$$
+The repeated-label setting gives $B_0=|A_1|^2$. All phases $jhE_i$ for $0\le j\le d$ lie in the right half of the circle, so [positive real part](../../explainer/index.html#proof/ClockNetwork.GridLaw.positive) prevents division by zero.
+
+Choose a phase of $A_1$. The equation for $B_1$ now determines $A_2$, the equation for $B_2$ gives $A_3$, and so on. [Induction](../../explainer/index.html#proof/ClockNetwork.GridLaw.propagate) shows that any two reconstructions with the same data differ only by
+$$
+ A'_j=u^j A_j,\qquad |u|=1.
+$$
+This is a single common rotation of the nodes $e^{ihE_i}$. There is no need to decide which phase choice is correct.
+
+This recursion is an instance of frequency marching in bispectrum inversion. Errors can grow along the recursion. The exact argument supplies no noise tolerance or uniform sample complexity for reconstructing arbitrary nearby laws.
+
+**Files** [ClockGridLawPropagation.lean](ClockGridLawPropagation.lean) · [ClockGridLawHarmonics.lean](ClockGridLawHarmonics.lean)
+
+## 687. Removing the last rotation without choosing an origin
+
+After [phase propagation](../../explainer/index.html#emergence/686), rotate one of two candidate node sets so the harmonics agree. Real weights and unit modulus give matching moments for negative powers too. Hence the powers $-d,\ldots,d$ match on a union of at most $2d+1$ nodes.
+
+Multiplying each weight by its node's inverse $d$th power turns these into ordinary polynomial moments. [Vandermonde interpolation](../../explainer/index.html#proof/ClockNetwork.GridLaw.polynomial) on the **distinct** nodes gives [agreement for every test function](../../explainer/index.html#proof/ClockNetwork.GridLaw.unique) once the weight adjustment is undone. This textbook moment argument also handles coincident levels and zero populations.
+
+### A rotation-independent decoder
+
+For a node $z_i=u e^{ihE_i}$, compute
+$$
+ D(z_i)=\frac1h\sum_j p_j
+ \arg(z_i\overline{z_j}).
+$$
+Each difference lies in the principal branch. Its argument is [exactly](../../explainer/index.html#proof/ClockNetwork.GridLaw.unwrap) $h(E_i-E_j)$. Consequently $D(z_i)$ is the [centered energy](../../explainer/index.html#proof/ClockNetwork.GridLaw.label). Both reconstructions give the same decoder **as a function**, since it integrates against identical weighted node sets. Applying indicator tests to its values gives the [same centered law](../../explainer/index.html#proof/ClockNetwork.GridLaw.centered_law).
+
+Reflecting the energies conjugates every cycle. The original and reflected data therefore coincide exactly when every imaginary part vanishes. This closes the implication needed by the [symmetry test](../../explainer/index.html#emergence/684).
+
+**Files** [ClockGridLawInterpolation.lean](ClockGridLawInterpolation.lean) · [ClockGridLawMoments.lean](ClockGridLawMoments.lean) · [ClockGridLawNodes.lean](ClockGridLawNodes.lean) · [ClockGridLawLabels.lean](ClockGridLawLabels.lean)
