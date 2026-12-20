@@ -173,7 +173,8 @@
     [675, "A common shuffle"], [676, "Clock comparison"], [677, "Lost correspondence"], [678, "Noisy wiring"],
     [679, "Unknown convention"], [680, "A sharp ceiling"],
     [681, "The six-reading threshold"], [682, "One bad pair of frames"], [683, "Unequal short triples"],
-    [684, "A universal grid"], [685, "Reading the centered law"], [686, "Recover the phases"], [687, "Remove the rotation"]
+    [684, "A universal grid"], [685, "Reading the centered law"], [686, "Recover the phases"], [687, "Remove the rotation"],
+    [688, "One draw for two clocks"], [689, "A uniform margin"], [690, "Agreement alone"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

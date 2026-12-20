@@ -2621,3 +2621,10 @@ time	ClockGridLawInterpolation	3,4,12,13,14	How are repeated nodes treated?	Inte
 time	ClockGridLawMoments	3,4,12,13,14	Why do d positive harmonics suffice?	Obtains negative powers for free and shifts to polynomial moments.
 time	ClockGridLawNodes	3,4,12,13,14	How is aliasing avoided?	Unwraps each phase difference and averages it to recover the centered label.
 time	ClockGridLawLabels	3,4,12,13,14	Why do both reconstructions yield the same energy law?	Uses equality on all test functions twice to recover the entire centered distribution.
+time	ClockTwinFamilyMargin	3,4,12,13,14	Which unknown preparations produce a positive mean gain?	Computes the exact zero set and proves continuity as the source varies.
+time	ClockTwinFamilyDevice	3,4,12,13,14	What is measured on one draw?	Proves the success formula for each sign pair under arbitrary draw-specific matched shuffles.
+time	ClockTwinFamilyLottery	3,4,12,13,14	Is the six-input construction a legal ticket lottery?	Checks the cap, the normalization and the equal-prior score.
+time	ClockTwinFamilyClosure	3,4,12,13,14	Is there a single margin for an entire family?	Takes the minimum on the preparation closure and proves that it is positive exactly when there is no symmetric limit.
+time	ClockTwinFamilyLimit	3,4,12,13,14	Could a larger finite measurement remove this limit?	Extends any continuous lottery bound to the same frames at every limit preparation.
+time	ClockTwinFamilyResult	3,4,12,13,14	When is comparison possible without deciding an individual sign?	Classifies the cost, gives uniform performance and separates the two tasks.
+time	ClockTwinFamilyExample	3,4,12,13,14	Can comparison really be easier than deciding either sign?	Gives a family of two mirror qubit preparations and proves both outcomes at once.

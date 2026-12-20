@@ -15154,3 +15154,49 @@ Each difference lies in the principal branch. Its argument is [exactly](../../ex
 Reflecting the energies conjugates every cycle. The original and reflected data therefore coincide exactly when every imaginary part vanishes. This closes the implication needed by the [symmetry test](../../explainer/index.html#emergence/684).
 
 **Files** [ClockGridLawInterpolation.lean](ClockGridLawInterpolation.lean) · [ClockGridLawMoments.lean](ClockGridLawMoments.lean) · [ClockGridLawNodes.lean](ClockGridLawNodes.lean) · [ClockGridLawLabels.lean](ClockGridLawLabels.lean)
+
+## 688. A direction comparison for an unknown source
+
+A source is chosen from a known family on one finite clock. The same choice supplies fresh, independent preparations to both banks. The signs of the two lists are independent fair bits. The bases may differ and the detector has no calibration of either sign.
+
+### Draw one triple and use six pairs
+
+Choose $d\ge2$ at least as large as the dimension. Fix the [grid](../../explainer/index.html#emergence/684), draw $k$ uniformly from 1 to $d-1$ and use the same triple on both sides. Read the six inputs with the [fixed comparison effect](../../explainer/index.html#emergence/679). Write $m_k$ for the chosen source's forward imaginary triple trace. For **each sign pair**, the [success probability](../../explainer/index.html#proof/ClockNetwork.TwinFamily.physical) is
+$$
+ \frac12+\frac{2}{3(d-1)}
+ \sum_{k=1}^{d-1} m_k^2 .
+$$
+The origins, bases and even the two hidden permutations may vary with the draw. The permutations must have equal parity. Every term is nonnegative, so testing a date with the opposite sign from another source cannot spoil its comparison. The gain is [strictly positive](../../explainer/index.html#proof/ClockNetwork.TwinFamily.positive) for every asymmetric member of the family.
+
+The draw changes the supplied dates. Only one triple per side is prepared in a trial. The detector is the same on every draw. This distinction matters when the menu is large.
+
+**Files** [ClockTwinFamilyMargin.lean](ClockTwinFamilyMargin.lean) · [ClockTwinFamilyDevice.lean](ClockTwinFamilyDevice.lean) · [ClockTwinFamilyLottery.lean](ClockTwinFamilyLottery.lean)
+
+## 689. Exactly when the comparison has a uniform advantage
+
+Ask for one success margin above chance that holds for **every possible source**. Include limits of admissible pure preparations. For a nonempty family the [classification](../../explainer/index.html#proof/ClockNetwork.TwinFamily.classification) is exact.
+
+* Every member of that closure must have an asymmetric centered energy law.
+* The cap on the number of readings per draw must be at least six, counting both clocks.
+
+### Why limits matter
+
+On the compact closure, the [continuous gain](../../explainer/index.html#proof/ClockNetwork.TwinFamily.margin) of the fixed lottery attains a minimum. If every law is asymmetric the minimum is strictly positive. The [physical guarantee](../../explainer/index.html#proof/ClockNetwork.TwinFamily.uniform) holds separately for each sign pair, even if the frames vary with the ticket. The step size can be fixed in advance at any value allowed by the dimension bound.
+
+Conversely, if a symmetric preparation occurs as a limit, every uniform bound [passes to that preparation](../../explainer/index.html#proof/ClockNetwork.TwinFamily.passes). At the limit the [two-bank obstruction](../../explainer/index.html#emergence/682) rules it out. This converse already holds for fair signs, no shuffling and frames fixed across the draw. It covers arbitrary continuous responses on every finite ticket, including unrestricted joint quantum detectors. More finite inputs cannot buy a positive uniform margin in this case.
+
+For example, allowing qubit populations arbitrarily close to one half preserves pointwise success if all actual populations are unbalanced and interior. The infimum of that success is still one half.
+
+**Files** [ClockTwinFamilyClosure.lean](ClockTwinFamilyClosure.lean) · [ClockTwinFamilyLimit.lean](ClockTwinFamilyLimit.lean) · [ClockTwinFamilyResult.lean](ClockTwinFamilyResult.lean)
+
+## 690. Agreement without an absolute arrow
+
+The [individual task](../../explainer/index.html#emergence/627) excludes **every reflected pair** in the closure. The [comparison task](../../explainer/index.html#emergence/689) only excludes a law that is its **own** reflection. Thus the exact [separation](../../explainer/index.html#proof/ClockNetwork.TwinFamily.separation) requires a reflected pair in the closure and no self-reflected member there.
+
+### A binary example
+
+Hide whether the population at the higher energy is $p$ or $1-p$, where $0<p<1$ and $p\ne1/2$. Both clocks receive independent copies with that same hidden population. Each law is asymmetric, yet reversing the sign and swapping the two laws defeats any uniform individual direction test. Lean [checks both statements](../../explainer/index.html#proof/ClockNetwork.TwinFamily.example_qubits) together with the six-reading minimum for comparison.
+
+This provides an operational distinction between an absolute arrow and a relative orientation. The comparison uses common source information and matched wiring. It still assumes that the relative delays were supplied. Deriving that wiring and those delays inside a closed stationary model is a separate question.
+
+**Files** [ClockTwinFamilyExample.lean](ClockTwinFamilyExample.lean)
