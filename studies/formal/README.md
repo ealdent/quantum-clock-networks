@@ -147,6 +147,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | How many sum values and grid points are necessary? | [General bound](ClockSumCapacitySums.lean), [grid precision](ClockSumCapacityBits.lean), [nearby ladders](ClockSumCapacityNear.lean) |
 | How many precision bits do the best grids require? | [Order theorem](ClockCompactGridResult.lean), [affine avoidance](ClockCompactGridAvoid.lean), [paired grid](ClockCompactGridMesh.lean) |
 | Can one integer search cover a whole range of tolerances? | [Exact threshold](ClockGridRadiusResult.lean), [pattern test](ClockGridRadiusPattern.lean), [finite bounds](ClockGridRadiusFinite.lean) |
+| Does a collision between two distinct subsets force a report? | [Determinant obstruction](ClockAlternatingSumUnique.lean), [48-level certificate](ClockAlternatingSumExample.lean) |
 | How much success does a single operator lose? | [Sharp bound](ClockCloningSingleResult.lean), [six levels](ClockCloningSingleSix.lean), [coherent combinations](check_clock_single.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.

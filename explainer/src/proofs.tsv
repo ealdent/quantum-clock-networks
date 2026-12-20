@@ -2010,3 +2010,11 @@ time	ClockGridRadiusSums	3,4,12,13,14	When do the two integer sums determine the
 time	ClockGridRadiusPattern	3,4,12,13,14	Which integer offsets preserve the exact threshold?	Test the same state circuits inside groups labeled by two sums.
 time	ClockGridRadiusExtract	3,4,12,13,14	Does any solution yield an admissible pattern?	Extract bounded signed offsets and apply the refinement implication.
 time	ClockGridRadiusLadder	3,4,12,13,14	Can the pattern be turned back into physical ladders?	Restore strict ordering, endpoints and the common grid.
+time	ClockAlternatingSumUnique	3,4,12,13,14	What kind of collision guarantees a sign report?	A collision between different rank-sized subsets suffices.
+time	ClockAlternatingSumBlock	3,4,12,13,14	Can the test use just some populated labels?	A failed budget forces interpolation on each selected sum group.
+time	ClockAlternatingSumChoose	3,4,12,13,14	What follows on bounded grids?	Binomial counting bounds for both mesh and offsets.
+time	ClockAlternatingSumDet	3,4,12,13,14	How does the signed sum over permutations factor?	A determinant of a product through the state rank.
+time	ClockAlternatingSumOrder	3,4,12,13,14	Why can one group contain at most one distinct subset?	Two disjoint permutation orbits would require two independent alternating coordinates.
+time	ClockAlternatingSumOffsets	3,4,12,13,14	How many subsets can share one original sum?	Their distinct offset sums must fit a short integer interval.
+time	ClockAlternatingSumTriples	3,4,12,13,14	How many triples are in the displayed family?	Integer interval count and ordered-label proof.
+time	ClockAlternatingSumExample	3,4,12,13,14	What does this prove for 48 levels at rank three?	A radius of at least 46 and a strict grid bound.

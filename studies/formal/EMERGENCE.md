@@ -10968,3 +10968,47 @@ Conversely take an optimal pattern. When $D>2rR_*$ the rescaled levels stay [str
 The distinction between strict and weak inequalities matters. In the [48-level example](../../explainer/index.html#emergence/488) the integer counting test gives $R_*≥5$. So at tolerance $1/1000$ the denominator is [at least 5001](../../explainer/index.html#proof/ClockNetwork.GridRadius.fine48). This is still a lower bound.
 
 **Files** [ClockGridRadiusExtract.lean](ClockGridRadiusExtract.lean) · [ClockGridRadiusLadder.lean](ClockGridRadiusLadder.lean)
+
+## 495. Why different subsets must give different energy sums
+
+**A sharper obstruction.** Take any rank-$r$ finite state and select $d$ nonzero rows with distinct local energies. If no error-free sign report is possible with $r$ preparations, then [two different $r$-element subsets](../../explainer/index.html#proof/ClockNetwork.AlternatingSum.subsets) of these labels must have different energy sums. Equivalently, an equal sum from two different subsets already guarantees an opportunity. Each subset uses **distinct** labels. This test does not decide what happens for repeated labels in general.
+
+For energies in $[0,L]$ on a common mesh $1/D$, a [necessary condition](../../explainer/index.html#proof/ClockNetwork.AlternatingSum.mesh) follows by counting those sums,
+$$
+ \binom{d}{r}\le rDL+1.
+$$
+This improves the [ordered-word count](../../explainer/index.html#emergence/486) at the rank-sized budget because the rows of different orderings share a special linear dependence.
+
+**Files** [ClockAlternatingSumUnique.lean](ClockAlternatingSumUnique.lean) · [ClockAlternatingSumBlock.lean](ClockAlternatingSumBlock.lean) · [ClockAlternatingSumChoose.lean](ClockAlternatingSumChoose.lean)
+
+## 496. Only one alternating coordinate fits
+
+Factor $ρ=UV$ through $r$ dimensions. Let $x$ be a list of $r$ distinct selected labels, and $y$ an arbitrary list of column indices. Sum the rows corresponding to the permutations of $x$, weighting each by the sign of the permutation. On the product column indexed by $y$ the [result](../../explainer/index.html#proof/ClockNetwork.AlternatingSum.separate) is
+$$
+ \begin{aligned}
+ &\det[ρ_{x_i y_j}]\\
+ &=\det U[x,:]\det V[:,y].
+ \end{aligned}
+$$
+The coefficient depending on $x$ is a scalar. Thus, on any [linear combination](../../explainer/index.html#proof/ClockNetwork.AlternatingSum.factor) of the columns, all such alternating coordinates are multiples of the same functional.
+
+Suppose two lists with different underlying sets have equal energy sums. A failed budget requires independent rows within that sum group, so arbitrary prescribed values on these rows can be interpolated. In particular one can put one on a single ordering of the first list and zero everywhere else. The two alternating coordinates would be $(1,0)$. Reversing the roles gives $(0,1)$. That [contradicts the factorization](../../explainer/index.html#proof/ClockNetwork.AlternatingSum.only_one).
+
+**Files** [ClockAlternatingSumDet.lean](ClockAlternatingSumDet.lean) · [ClockAlternatingSumOrder.lean](ClockAlternatingSumOrder.lean)
+
+## 497. A 46,001 lower bound from 276 triples
+
+Apply the [subset obstruction](../../explainer/index.html#emergence/495) to integer patterns of radius $R$. Among all $r$-element subsets with **one fixed original sum**, every offset sum [must differ](../../explainer/index.html#proof/ClockNetwork.AlternatingSum.offset_unique). The integers from $-rR$ through $rR$ give only [$2rR+1$ places](../../explainer/index.html#proof/ClockNetwork.AlternatingSum.count).
+
+For the 48-level rank-three source, take $i<j<k$ with $i+j+k=69$. Write $k=69-i-j$. Use $0\le i\le22$ and
+$$
+ \begin{aligned}
+ j&≥\max(i+1,22-i),\\
+ j&\le\lfloor(68-i)/2\rfloor .
+ \end{aligned}
+$$
+These intervals supply [276 choices](../../explainer/index.html#proof/ClockNetwork.AlternatingSum.number). Lean proves they are [different triples](../../explainer/index.html#proof/ClockNetwork.AlternatingSum.certificate) of valid labels. Hence $6R+1≥276$, or [$R≥46$](../../explainer/index.html#proof/ClockNetwork.AlternatingSum.radius48). At tolerance $0.001$ the strict bound is therefore [$D≥46001$](../../explainer/index.html#proof/ClockNetwork.AlternatingSum.fine48), strengthening the earlier [ordered count](../../explainer/index.html#emergence/494).
+
+This certificate requires no numerical eigenvalue cutoff. It leaves open whether any pattern can satisfy all the groups at this radius.
+
+**Files** [ClockAlternatingSumOffsets.lean](ClockAlternatingSumOffsets.lean) · [ClockAlternatingSumTriples.lean](ClockAlternatingSumTriples.lean) · [ClockAlternatingSumExample.lean](ClockAlternatingSumExample.lean)

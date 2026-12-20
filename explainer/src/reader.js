@@ -102,7 +102,8 @@
     [482, "Copy budget"], [483, "Specified delays"], [484, "Live groups"], [485, "Unused slots"],
     [486, "Sum count"], [487, "Grid bits"], [488, "Narrow grids"],
     [489, "Least grid"], [490, "Forbidden values"], [491, "Shorter words"],
-    [492, "Exact tolerance"], [493, "Offset pattern"], [494, "Strict rounding"]
+    [492, "Exact tolerance"], [493, "Offset pattern"], [494, "Strict rounding"],
+    [495, "Subset sums"], [496, "Alternating rows"], [497, "276 triples"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];
