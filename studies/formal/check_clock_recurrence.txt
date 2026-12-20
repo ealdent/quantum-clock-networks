@@ -1,0 +1,9 @@
+One input, one conserved measurement, 315 times, 630 answers
+Rising  times 24.815324 101.035231 168.493292 236.200432 317.139454
+       light 0.1 0.3 0.5 0.7 0.9
+Falling times 59.069943 124.342303 190.401555 256.806881 337.222760
+       light 0.9 0.7 0.5 0.3 0.1
+Mixed   times 79.624641 147.660976 211.186386 280.493157 360.123943
+       light 0.5 0.9 0.1 0.7 0.3
+Each chosen time 0.007144212   each group 0.035721058
+All 15 chosen 0.107163173   all 315 light 0.402649949

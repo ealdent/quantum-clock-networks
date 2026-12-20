@@ -30,6 +30,7 @@
       <button data-lab="conceal" aria-pressed="false">Hidden bit</button>
       <button data-lab="sampling" aria-pressed="false">Time and light</button>
       <button data-lab="window" aria-pressed="false">Shortest span</button>
+      <button data-lab="recurrence" aria-pressed="false">Opposite trends</button>
     </div>
     <div data-pane="records">
       <h3>Can you recover the arrows?</h3>
@@ -1385,6 +1386,44 @@
         <a href="#emergence/255">Weights</a>
         <a href="#emergence/256">Proof scope</a>
         <a href="#check/time/check_clock_window">Check the data →</a>
+      </div>
+    </div>
+    <div data-pane="recurrence" hidden>
+      <h3>Can the same clock tell opposite stories?</h3>
+      <p>One stationary input and one measurement produce 315 possible time readings. Switch the highlighted group. Every dot stays put. Only the five readings used to describe the trend change.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="recurrenceChart" viewBox="0 0 340 248" role="img" aria-labelledby="recurrenceTitle"></svg>
+          <figcaption><span class="clock-solid">● All readings</span><span class="clock-warm">● Selected five</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <div class="lab-row" role="group" aria-label="Highlight a group of readings">
+            <button data-trend="0">Rising</button>
+            <button data-trend="1">Falling</button>
+            <button data-trend="2">Mixed</button>
+          </div>
+          <label for="recurrencePick">Reading in group <output id="recurrenceIndex" for="recurrencePick"></output></label>
+          <input type="range" min="1" max="5" step="1" value="1" id="recurrencePick">
+          <p>Height gives the chance of seeing the light at that time. The line joins selected dots to show the trend. Each trial reports one dot and a light or dark result.</p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Time label</dt><dd id="recurrenceTime"></dd></div>
+        <div><dt>Light at this label</dt><dd id="recurrenceLit"></dd></div>
+        <div><dt>Chance of this label</dt><dd id="recurrenceWeight"></dd></div>
+        <div><dt>Light over all trials</dt><dd id="recurrenceAll"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="recurrenceStatus"></strong><span id="recurrenceNote"></span>
+      </div>
+      <small>This simulation uses the five occupied energies. The Lean proof covers arbitrary finite lists of probabilities strictly between zero and one, using the full 28-level marker. Label selection alone cannot establish a causal direction.</small>
+      <div class="lab-footer">
+        <a href="#emergence/257">One input</a>
+        <a href="#emergence/259">Phase alignment</a>
+        <a href="#emergence/261">Exact hits</a>
+        <a href="#emergence/263">One measurement</a>
+        <a href="#emergence/264">The simulation</a>
+        <a href="#check/time/check_clock_recurrence">Reproduce it →</a>
       </div>
     </div>
   </section>

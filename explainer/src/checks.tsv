@@ -96,3 +96,4 @@ time	check_clock_stationary	3,4,12,13,14	Reproduce all six stored-word curves an
 time	check_clock_conceal	3,4,12,13,14	Reproduce the phase triangle, marginals and exchange test in the block and two full banks.
 time	check_clock_sampling	3,4,12,13,14	Reproduce 21 readings and two decoding scores in the populated block and test the full gap construction.
 time	check_clock_window	3,4,12,13,14	Isolate the 28 roots and verify both continuous separation and a positive 745-reading rule.
+time	check_clock_recurrence	3,4,12,13,14	Verify three interleaved trends in one 315-label distribution and check all 630 effects.

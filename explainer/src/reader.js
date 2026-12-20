@@ -47,7 +47,8 @@
     [227, "Stationary inputs"], [228, "Marginals"], [229, "Energy marker"], [230, "Lost labels"], [231, "Why 28?"], [232, "Relative evolution"], [233, "Conditional curve"],
     [234, "Hidden bit"], [235, "Five words"], [236, "Full bands"], [237, "Phase triangle"], [238, "Half error"], [239, "Exchange"],
     [240, "Time outcomes"], [241, "Half-periods"], [242, "745 labels"], [243, "Label mass"], [244, "One measurement"], [245, "Two gaps"], [246, "Time window"], [247, "Decoding"],
-    [248, "Minimum span"], [249, "Reflection"], [250, "Attainment"], [251, "Subdivision"], [252, "Phase precision"], [253, "Taylor bound"], [254, "Separation"], [255, "Positive weights"], [256, "Reproduction"]
+    [248, "Minimum span"], [249, "Reflection"], [250, "Attainment"], [251, "Subdivision"], [252, "Phase precision"], [253, "Taylor bound"], [254, "Separation"], [255, "Positive weights"], [256, "Reproduction"],
+    [257, "Opposite trends"], [258, "Coefficient"], [259, "Phase targets"], [260, "Four gaps"], [261, "Intermediate values"], [262, "Sequences"], [263, "Translated rules"], [264, "Interleaved trends"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

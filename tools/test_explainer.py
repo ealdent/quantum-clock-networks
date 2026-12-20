@@ -1530,6 +1530,35 @@ def run(browser, url, screenshots, all_routes):
     goto("time?lab=window")
     print("PASS: certified clock span, 24 bands, scaling and proof boundary", flush=True)
 
+    goto("time?lab=recurrence")
+    expect(find("#recurrenceTime")).to_have_text("24.815")
+    expect(find("#recurrenceLit")).to_have_text("10.00%")
+    expect(find("#recurrenceWeight")).to_have_text("0.714%")
+    expect(find("#recurrenceAll")).to_have_text("40.26%")
+    expect(find("#recurrenceChart circle")).to_have_count(321)
+    spots = find("#recurrenceChart g").first.inner_html()
+    center("#recurrenceChart")
+    capture("clock-recurrence")
+    for group, values in enumerate(((10, 30, 50, 70, 90), (90, 70, 50, 30, 10),
+                                    (50, 90, 10, 70, 30))):
+        find(f'[data-trend="{group}"]').click()
+        expect(find("#recurrenceStatus")).to_have_text(" → ".join(f"{x}%" for x in values))
+        t = 0
+        for pos, value in enumerate(values, 1):
+            find("#recurrencePick").fill(str(pos))
+            expect(find("#recurrenceLit")).to_have_text(f"{value}.00%")
+            expect(find("#recurrenceNote")).to_contain_text("3.57%")
+            expect(find("#recurrenceAll")).to_have_text("40.26%")
+            assert find("#recurrenceChart g").first.inner_html() == spots
+            now = float(find("#recurrenceTime").text_content())
+            assert now > t
+            t = now
+    goto("emergence/257")
+    find('.derivation a[href="#proof/ClockNetwork.Density.pattern"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Density.pattern")
+    goto("time?lab=recurrence")
+    print("PASS: 15 readings, three selections of the same 315 times and one proof", flush=True)
+
     goto("time?lab=reservoir")
     find('[data-reservoir-kind="grouped"]').click()
     find('[data-reference-game="guess"]').click()
@@ -1800,7 +1829,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#phaseArc .tip")).to_have_count(2)
     center(".prediction")
     capture("mobile-record")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence"):
         goto(f"time?lab={name}")
         expect(find(f'[data-pane="{name}"]')).to_be_visible()
         if name == "register":
@@ -1845,6 +1874,8 @@ def run(browser, url, screenshots, all_routes):
             center("#samplingChart")
         if name == "window":
             center("#windowChart")
+        if name == "recurrence":
+            center("#recurrenceChart")
         fit()
         capture("mobile-clock-" + name)
     for mode in ("neighbors", "trial"):
@@ -1859,7 +1890,7 @@ def run(browser, url, screenshots, all_routes):
         capture("mobile-switch-" + lab)
         fit()
     goto("time")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence"):
         find(f'[data-lab="{name}"]').click()
         if name == "register":
             find('[data-pane="register"] summary').click()

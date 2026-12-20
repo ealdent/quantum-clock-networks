@@ -14,7 +14,7 @@ Suppose a single state describes the whole network and never changes under its H
 
 The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two writes, a flip and an order. Here a local rule decides **which configurations are coupled**, without a list of events or a designated first site. A history means a pattern of mutually consistent records. The amplitudes refer to configurations, not to a random movie of configurations.
 
-### Thirty tests
+### Thirty-one tests
 
 1. **Selection.** Include inconsistent records and cycles in the basis. Does the lowest energy force a consistent order? [Yes for one local flip rule](../../explainer/index.html#emergence/4). Yet the [range of its responses](../../explainer/index.html#emergence/6) is severely limited.
 2. **Accessible order.** Can distant inputs matter and can we deduce direction after hiding the clocks? On a frustrated ring the answer depends on which records are accessible. [Keeping settings](../../explainer/index.html#proof/ClockNetwork.Records.certified_limit) gives a limiting mean of two certified arrows per three sites. [Hiding them](../../explainer/index.html#proof/ClockNetwork.Records.output_law) can erase every clue to the origin.
@@ -64,6 +64,8 @@ The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two
 29. **Time and light.** Can a single measurement produce a time label and an answer with useful correlations? [Sample the outcomes](../../explainer/index.html#time?lab=sampling). A rule with [at most 745 times](../../explainer/index.html#emergence/242) works across all 28 marker levels.
 
 30. **Shortest span.** How wide a time interval must the full clock cover? [An attained minimum](../../explainer/index.html#emergence/250) and [two numerical certificates](../../explainer/index.html#emergence/256) locate the scaled span between 1,078.66688 and 1,078.66689. [Inspect the 745 readings](../../explainer/index.html#time?lab=window).
+
+31. **Opposite trends.** Can one stationary input display any list of probabilities strictly between zero and one? [Yes at selected times](../../explainer/index.html#emergence/257). Even [three conflicting trends](../../explainer/index.html#time?lab=recurrence) can share a single measurement.
 
 ### What is given at the start?
 
@@ -6692,3 +6694,151 @@ For discovery, sample the cosine curve on a trial half-window. Let $\mu$ be the 
 The [interval](../../explainer/index.html#time?lab=window) measures how wide a calibrated set of **labels** must be for the 28-level phase effects. It does not measure how long a laboratory needs to wait, how much time an observer experiences, or the cost of accessing the marker. A sparse rule can give some labels exceptionally small probability. It still has the exact conditional evolution at those labels. Requiring a minimum probability or fewer labels poses a different optimization problem.
 
 **Files** [ClockWindowCertResult.lean](ClockWindowCertResult.lean) · [check_clock_window.py](check_clock_window.py)
+
+## 257. One stationary state can display either trend
+
+A lamp that grows steadily brighter might look like a record building up over time. How much would that observation alone establish? Try [three selections from the same 315 readings](../../explainer/index.html#time?lab=recurrence). The upward and downward trends are both real conditional probabilities. The underlying state and the detector are identical.
+
+**Exact result.** Fix normalized sources, a physical pair of modes of a symmetric generator, $d\ge2$ ticks and coupling $a\ne0$. There is **one** normalized input $u$ whose [marked state](../../explainer/index.html#emergence/229) is stationary. Its light probability $p(t)$ conditioned on the phase label $t$ is one at zero. For any $0<\eta<1/2$ a length $L$ exists such that every interval of that length contains **every** probability in $[\eta,1-\eta]$. This is a statement about a single curve, including intervals arbitrarily far from zero.
+
+* Choose any finite list of $n\ge1$ interior probabilities, including repeats and reversals. Choose an earliest allowed time and a minimum spacing. A [single conserved measurement](../../explainer/index.html#proof/ClockNetwork.Density.pattern) with at most $745n$ distinct labels contains the list in order. Each designated label occurs with probability at least $1/(745n)$.
+* The input is fixed **before** the list is chosen. The labels and the measurement may depend on that list. Multiple lists can be interleaved in a single longer list. The full rule includes all the unselected outcomes.
+* Each trial gives one time and one answer. The result concerns conditional frequencies over repeated preparations. It supplies neither an intervention nor a memory of consecutive outcomes in an individual trial.
+
+### How to test for more
+
+A test for an arrow should fix the observation schedule independently of the trend under study. Ask which interventions preserve earlier records, which later records change, and what the device has to contain to achieve that asymmetry. The [internal controls](../../explainer/index.html#emergence/60) give a starting point.
+
+**Files** [ClockDensityResult.lean](ClockDensityResult.lean)
+
+## 258. An exact finite average isolates a frequency
+
+Write a finite sum with distinct real frequencies $\nu_j$ as
+$$
+ F(t)=\sum_j c_j e^{\mathrm i\nu_j t}.
+$$
+For a chosen index $i$ we can guarantee $|F(t)|\ge |c_i|$ somewhere in **every** closed interval of length
+$$
+ L_i=\sum_{j\ne i}\frac{\pi}{|\nu_j-\nu_i|}.
+$$
+To see this, start at the left endpoint $T$. Independently include each summand of $L_i$ with probability one half as an additional delay. The mean of $e^{\mathrm i(\nu_j-\nu_i)t}$ vanishes for each $j\ne i$. Its own half period supplies the factor $(1-1)/2$. The constant term survives.
+
+Thus [averaging the shifted wave](../../explainer/index.html#proof/ClockNetwork.Density.extract) $e^{-\mathrm i\nu_i t}F(t)$ gives $c_i$ exactly. If all the sampled magnitudes were below $|c_i|$, their weighted mean could never reach it. The [peak bound](../../explainer/index.html#proof/ClockNetwork.Density.peak) uses the equivalent compressed finite distribution of [section 241](../../explainer/index.html#emergence/241). Close frequencies can make this length very large.
+
+**Files** [ClockDensityCharacters.lean](ClockDensityCharacters.lean) · [ClockDensityExtract.lean](ClockDensityExtract.lean) · [ClockDensityPeak.lean](ClockDensityPeak.lean)
+
+## 259. Why every group of target phases is approached
+
+Suppose $q$ frequencies $\omega_j$ have no nonzero integer relation. Given unit complex numbers $z_j$ and accuracy $0<\delta\le1$, we want a single parameter $t$ that brings every $e^{\mathrm i\omega_j t}$ within $\delta$ of its target. An interval length independent of both the targets and the starting point is enough.
+
+### Make a narrow peak
+
+Use the polynomial
+$$
+ F(t)=\prod_j\left(\frac{e^{\mathrm i\omega_j t}+z_j}{2}\right)^{2n}.
+$$
+[Expand the factors](../../explainer/index.html#proof/ClockNetwork.Density.expansion). Each frequency is $\sum_j k_j\omega_j$ with $0\le k_j\le2n$. Independence makes the frequencies distinct. Changing the targets leaves [every coefficient magnitude](../../explainer/index.html#proof/ClockNetwork.Density.magnitude) unchanged. When all targets are one, $F(0)=1$. The sum of the coefficient magnitudes is at least one, so some fixed coefficient has magnitude at least $(2n+1)^{-q}$ for **every** choice of the targets.
+
+### How close must a high point be?
+
+Two unit complex numbers satisfy
+$$
+ \left|\frac{w+z}{2}\right|^2=1-\frac{|w-z|^2}{4}.
+$$
+If even one phase misses by $\delta$ or more then $|F(t)|\le(1-\delta^2/4)^n$. [Choose a finite order](../../explainer/index.html#proof/ClockNetwork.Density.order) with
+$$
+ (2n+1)^q(1-\delta^2/4)^n<1.
+$$
+The [peak guarantee](../../explainer/index.html#emergence/258) for that fixed coefficient now forces all coordinates close at once. This proves a [uniform form of continuous Kronecker approximation](../../explainer/index.html#proof/ClockNetwork.Density.uniform). The application uses four frequencies. The general density principle is classical. This proof makes no claim to a competitive bound on how quickly the target is reached.
+
+**Files** [ClockDensityKernel.lean](ClockDensityKernel.lean) · [ClockDensityWeight.lean](ClockDensityWeight.lean) · [ClockDensityDistance.lean](ClockDensityDistance.lean) · [ClockDensityRate.lean](ClockDensityRate.lean) · [ClockDensityDense.lean](ClockDensityDense.lean)
+
+## 260. Four independent phases on a real preparation block
+
+Use the five legal words of the [010 block](../../explainer/index.html#emergence/235). Start with the normalized completed word $u$. Denote the full preparation energy projections by $B_i$ and their eigenvalues by $E_i$, indexed from zero. Applying $B_i$ to the polynomial column identity of [section 236](../../explainer/index.html#emergence/236) gives
+$$
+ p_2(E_i)B_i u=0.
+$$
+The quintic has roots at indices $2,8,13,18,24$. This [excludes every other level](../../explainer/index.html#proof/ClockNetwork.Density.support), including all other degenerate eigenspaces. At the two lowest of these roots, [the components are exactly the projections](../../explainer/index.html#proof/ClockNetwork.Density.component) used to make a [dark state](../../explainer/index.html#emergence/237) by rotating two phases.
+
+Divide out the common phase of level 24. The other four phases now have frequencies
+$$
+ \omega_i=-a(E_i-E_{24}),\quad i\in\{2,8,13,18\}.
+$$
+These four differences occur in positions 5 through 8 of the eighteen independent gaps in [the arithmetic proof](../../explainer/index.html#emergence/208). Selecting those coordinates and scaling by $-a\ne0$ [preserves independence](../../explainer/index.html#proof/ClockNetwork.Density.four_independent). This is where the physical spectrum enters. Five equally spaced energies would fail this test.
+
+For any two unit phases $\alpha,\beta$ the desired word has multipliers $(\alpha,\beta,1,1,1)$ on the five projections. The [band identity](../../explainer/index.html#proof/ClockNetwork.Density.other) holds before choosing a basis inside a degenerate eigenspace. Consequently four simultaneous phase approximations suffice even in a large bank.
+
+**Files** [ClockDensityFour.lean](ClockDensityFour.lean) · [ClockDensitySupport.lean](ClockDensitySupport.lean) · [ClockDensityPair.lean](ClockDensityPair.lean) · [ClockDensityGap.lean](ClockDensityGap.lean)
+
+## 261. From near extinction to exact intermediate probabilities
+
+Let $P$ be the sharp completion light and $u(t)$ the normalized [conditional evolution](../../explainer/index.html#emergence/232) of the bright word. In the encoded experiment the total energy stays fixed. Only the phase label changes. Write $p(t)=\|P u(t)\|^2$.
+
+For an accuracy $\epsilon>0$, choose a length for the four phases as in [section 259](../../explainer/index.html#emergence/259). Every interval of this length contains a time that [approaches the desired word](../../explainer/index.html#proof/ClockNetwork.Density.approach) up to the phase of level 24. The squared distance is at most $\epsilon^2$. In fact it is the sum of squared phase errors weighted by $\|B_i u\|^2$. There is no factor growing with the bank size.
+
+Take the dark phases once and the original phases once. As projections can only decrease norm, the [two times in the interval](../../explainer/index.html#proof/ClockNetwork.Density.contrast) satisfy
+$$
+ p(t_{\text{dim}})\le\epsilon^2,\qquad
+ p(t_{\text{lit}})\ge1-\epsilon^2.
+$$
+Set $\epsilon=\sqrt{\eta}$. The [continuity of the light](../../explainer/index.html#proof/ClockNetwork.Density.continuous_light) and the intermediate value theorem give [every value in between](../../explainer/index.html#proof/ClockNetwork.Density.recurrent), in either order of the two times. The [physical theorem](../../explainer/index.html#proof/ClockNetwork.Density.clock) also supplies the normalized word, its free energy and the stationarity of the encoding.
+
+**Endpoint caution.** Exact brightness at $t=0$ is built in. The proof gives arbitrarily good extinction. It leaves open whether an exactly dark time occurs on this orbit.
+
+**Files** [ClockDensityNormalize.lean](ClockDensityNormalize.lean) · [ClockDensityApproach.lean](ClockDensityApproach.lean) · [ClockDensityLamp.lean](ClockDensityLamp.lean) · [ClockDensityContinuous.lean](ClockDensityContinuous.lean) · [ClockDensityRange.lean](ClockDensityRange.lean) · [ClockDensityClock.lean](ClockDensityClock.lean)
+
+## 262. The order of selected probabilities is unrestricted
+
+Take any prescribed list $r_0,r_1,\ldots$ with $0<r_i<1$. Given $T$ and a desired minimum gap $m\ge0$, [hit the first value](../../explainer/index.html#proof/ClockNetwork.Density.Repeats.hit) strictly after $T$. Each time a value is hit, start looking for the next one after the required delay. This gives
+$$
+ \begin{aligned}
+ T&<\tau_0,\\
+ \tau_i+m&<\tau_{i+1},\\
+ p(\tau_i)&=r_i.
+ \end{aligned}
+$$
+[The sequence theorem](../../explainer/index.html#proof/ClockNetwork.Density.Repeats.sequence) even allows an infinite list approaching the endpoints irregularly. Each new hit is at a finite parameter. No common waiting bound over such lists is asserted. The theorem concerns evaluation of a continuous function at chosen points. Turning a finite selection into one physical joint measurement requires additional work.
+
+**Files** [ClockDensityOrder.lean](ClockDensityOrder.lean)
+
+## 263. Include all selected labels in one conserved measurement
+
+For the full 28-level marker take an anchored rule $R$ with at most 745 distinct labels from [section 247](../../explainer/index.html#emergence/247). It contains time zero with mass at least $1/745$. All its labels lie within a known bounded interval containing zero. Choose the $n$ target times with an extra gap of
+$$
+ W=\frac{2498.09845588}{|a|}
+$$
+beyond the requested spacing. The bound from [section 246](../../explainer/index.html#emergence/246) is sufficient. The tighter minimum in [section 248](../../explainer/index.html#emergence/248) is unnecessary.
+
+For each designated time $\tau_i$ translate every label of the rule by $\tau_i$ and divide every mass by $n$. For a gap $\omega\ne0$, translation multiplies its zero moment by a unit phase. Consequently the [mixture](../../explainer/index.html#proof/ClockNetwork.Density.zero_mix) is still a valid rule. The [extra spacing](../../explainer/index.html#proof/ClockNetwork.Density.distinct) keeps the translated copies disjoint. The old zero in copy $i$ now samples exactly $\tau_i$. Its mass is at least $1/(745n)$.
+
+Use the [product measurement projected onto equal total energies](../../explainer/index.html#emergence/244). For **every** normalized input $v$ in the specified free energy sector, every label $k$ has the [same calibration](../../explainer/index.html#proof/ClockNetwork.Density.law)
+$$
+ \begin{aligned}
+ \Pr_v(k)&=q_k,\\
+ \Pr_v(k,\text{lit})&=q_k\,p_v(t_k).
+ \end{aligned}
+$$
+Here $q_k$ is its assigned mass and $p_v$ is the original lamp curve for $v$. There is no freedom to relabel a dark result as bright after seeing the output. Summing over the designated labels gives at least $1/745$ probability of seeing one of them.
+
+**Files** [ClockDensityMixture.lean](ClockDensityMixture.lean) · [ClockDensitySeparated.lean](ClockDensitySeparated.lean) · [ClockDensityInclude.lean](ClockDensityInclude.lean) · [ClockDensityLaw.lean](ClockDensityLaw.lean)
+
+## 264. Fifteen choices embedded in 315 readings
+
+The [numerical experiment](../../explainer/index.html#check/time/check_clock_recurrence) uses the five occupied energies at unit coupling. For the weights $w_j$ of [section 237](../../explainer/index.html#emergence/237), the conditional light probability is
+$$
+ p(t)=\left|\sum_{j=1}^5 w_j e^{-\mathrm i E_j t}\right|^2 .
+$$
+Choose three lists, visiting their first entries in turn, then their second entries, and so on. A root search specifies all fifteen times before the measurement is formed.
+
+| Which five labels? | Light probabilities in increasing time order |
+| --- | --- |
+| Rising | 10%, 30%, 50%, 70%, 90% |
+| Falling | 90%, 70%, 50%, 30%, 10% |
+| Mixed | 50%, 90%, 10%, 70%, 30% |
+
+Each translate of the 21-label rule spans less than 20 units. The chosen times are over 20 units apart. The resulting 315 readings have 630 joint effects. The program checks positivity, completeness and conservation on the full 25-dimensional product, as well as the compressed operator at each outcome. The times are numerical witnesses. The Lean proof in [section 257](../../explainer/index.html#emergence/257) establishes exact existence independently.
+
+[Switch the highlighted group](../../explainer/index.html#time?lab=recurrence). Each designated time occurs on about 0.7144% of trials, so the five highlighted times account for about 3.57%. The light probability averaged over **every complete copy** is $\sum_j w_j^2\approx40.265\%$. Selecting five labels changes the apparent direction even though every complete copy gives the same average. These five points are conditional probabilities, with no joint claim that one trial visited them in order.
+
+**Files** [check_clock_recurrence.py](check_clock_recurrence.py)

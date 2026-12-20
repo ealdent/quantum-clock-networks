@@ -1279,3 +1279,27 @@ time	ClockWindowCertRobust	3,4,12,13,14	Use a candidate inverse and approximate 
 time	ClockWindowCertSystem	3,4,12,13,14	Interpret the first matrix row as normalization and the rest as cosine moments.	One nonnegative location is assigned per column.
 time	ClockWindowCertMass	3,4,12,13,14	Certify the upper span using rational inequality checks on rounded data.	Positive weights restore the exact phase rule after reflection.
 time	ClockWindowCertResult	3,4,12,13,14	Prove attainment with both endpoints, broad unconditional bounds and the implication for the two narrow certificates.	The numerical interval uses the separate integer checker.
+time	ClockDensityResult	3,4,12,13,14	Realize any finite list of interior light probabilities at sufficiently separated times.	One input serves every list. The joint measurement may depend on the list.
+time	ClockDensityCharacters	3,4,12,13,14	Collect the character laws used by finite frequency sums.	Frequencies are real. Offsets exclude the chosen index.
+time	ClockDensityExtract	3,4,12,13,14	Recover one coefficient exactly by averaging a shifted exponential sum.	The offset rule cancels all the other frequencies.
+time	ClockDensityPeak	3,4,12,13,14	Give an explicit length guaranteeing a peak above a coefficient threshold.	The interval can start at any real parameter.
+time	ClockDensityKernel	3,4,12,13,14	Expand a product that is large near prescribed unit phases.	The exponents are integer box coordinates.
+time	ClockDensityWeight	3,4,12,13,14	Choose a coefficient that remains large for every target.	Target phases have modulus one.
+time	ClockDensityDistance	3,4,12,13,14	Bound loss of the product from one misaligned coordinate.	Uses the complex parallelogram identity.
+time	ClockDensityRate	3,4,12,13,14	Choose an order where the loss beats the number of terms.	The dimension and accuracy are fixed.
+time	ClockDensityDense	3,4,12,13,14	Approach any unit phases within one uniform interval length.	The finite frequency family has no nonzero integer relation.
+time	ClockDensityFour	3,4,12,13,14	Identify the four independent frequencies of the 010 block.	The coupling is nonzero and the gaps come from the certified spectrum.
+time	ClockDensitySupport	3,4,12,13,14	Exclude the other energy projections by the column equation.	Works with complete eigenspaces.
+time	ClockDensityPair	3,4,12,13,14	Show that two prescribed phase changes act on whole spectral bands.	The other populated bands keep their phases.
+time	ClockDensityGap	3,4,12,13,14	Convert phase errors to a distance between rays.	The orthogonal band weights sum to one.
+time	ClockDensityNormalize	3,4,12,13,14	Normalize the completed word and the two-phase alternative.	The word has a definite free energy and a sharp completion flag.
+time	ClockDensityApproach	3,4,12,13,14	Approach every two-phase target up to a common phase.	The interval length is uniform in target and starting point.
+time	ClockDensityLamp	3,4,12,13,14	Force both near extinction and near certainty in every long interval.	The lamp is an orthogonal projection.
+time	ClockDensityContinuous	3,4,12,13,14	Prove continuity of the finite evolution and the lamp probability.	Intermediate values can occur in either order.
+time	ClockDensityRange	3,4,12,13,14	Show every fixed compact interior range recurs with bounded gaps.	The interval length may grow as the endpoints approach zero and one.
+time	ClockDensityClock	3,4,12,13,14	Produce one stationary physical input realizing the entire recurrent curve.	Normalized sources, two or more ticks and nonzero coupling.
+time	ClockDensityOrder	3,4,12,13,14	Hit any sequence in order with a prescribed minimum gap.	Every target is strictly between zero and one.
+time	ClockDensityMixture	3,4,12,13,14	Mix translated copies of an anchored phase rule.	The original masses are divided equally between the translates.
+time	ClockDensitySeparated	3,4,12,13,14	Prevent collisions between translated measurement times.	The explicit half-period span gives a sufficient extra separation.
+time	ClockDensityInclude	3,4,12,13,14	Include a finite pattern with a mass guarantee on every chosen label.	The number of targets is positive.
+time	ClockDensityLaw	3,4,12,13,14	Give the calibrated joint measurement for an arbitrary rule.	All effects commute with total energy on the physical product.
