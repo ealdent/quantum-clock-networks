@@ -2547,3 +2547,10 @@ time	ClockLotFrameCenter	3,4,12,13,14	Can losing tickets be retained?	The invari
 time	ClockLotFrameForm	3,4,12,13,14	Why is the maximum width enough for the polynomial argument?	The spaces are closed under linear combinations at the largest budget.
 time	ClockLotFrameLower	3,4,12,13,14	Can an independently drawn pattern beat the seven-step exam?	The lower bound of fifteen still applies against the whole lottery.
 time	ClockLotFrameInterval	3,4,12,13,14	Does randomizing the pattern help on a full interval near zero?	The fixed-pattern and randomized thresholds coincide.
+time	ClockLotSignDraw	3,4,12,13,14	How do two lotteries combine?	A fair independent choice preserves the larger port cap and averages yes probabilities.
+time	ClockLotSignBlend	3,4,12,13,14	Can a signed sum be physical?	Realize a sufficiently small multiple about probability one half.
+time	ClockLotSignFactors	3,4,12,13,14	How does one fresh pair supply either factor?	Randomize the two possible lags and absorb the coefficient in the scale and sign.
+time	ClockLotSignExact	3,4,12,13,14	Is a positive polynomial sufficient for a physical lottery?	Every allowed power and every finite linear combination has a conserved realization at small scale.
+time	ClockLotSignInterpolate	3,4,12,13,14	Can the reader implement inverse powers without estimating the step?	Interpolate on the finite list of cosine deficits.
+time	ClockLotSignPad	3,4,12,13,14	Which population powers need interpolation?	Only those above twice the additional pair budget.
+time	ClockLotSignThreshold	3,4,12,13,14	How small can a hard calibration list be for the four populations?	Seven steps can force fifteen ports and every list of at most six allows thirteen under a layout lottery.

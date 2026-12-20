@@ -14536,3 +14536,55 @@ For each invariant ticket, the [double difference](../../explainer/index.html#em
 The [polynomial test](../../explainer/index.html#proof/ClockNetwork.LotFrame.necessary) is necessary for any nonempty step and population sets in this model. The cost is a hard cap. Nothing in these two conclusions rules out a saving in **expected** width or covers sampling decisions conditioned on earlier outcomes.
 
 **Files** [ClockLotFrameContrast.lean](ClockLotFrameContrast.lean) · [ClockLotFrameCenter.lean](ClockLotFrameCenter.lean) · [ClockLotFrameForm.lean](ClockLotFrameForm.lean) · [ClockLotFrameLower.lean](ClockLotFrameLower.lean) · [ClockLotFrameInterval.lean](ClockLotFrameInterval.lean)
+
+## 654. An exact test for any set of hidden steps
+
+Let $r=p(1-p)$, $h=r(1-2p)$ and $u=1-\cos t$. The allowed populations form a nonempty set in $[0,1]$, and the possible steps a nonempty set in $(0,\pi)$. An independent finite lottery over layouts with cap $n$ can read the direction **if and only if** $n\ge 3$ and there is a real linear combination $f$ of the powers
+$$
+ r^a u^e,\quad a\le e\le 2a,\quad 2a\le n-3
+$$
+with $h f>0$ throughout the product of the two sets. For finite lists this is a linear feasibility problem. Scale all strict inequalities to have right side one using the smallest positive value. This scaling argument uses finiteness.
+
+### How the reader implements the test
+
+The [necessary condition](../../explainer/index.html#emergence/653) comes from averaging all tickets in the same frame. For the converse start with the [three-port sign](../../explainer/index.html#emergence/642). A fresh pair gives a factor $r u$. Twice the near-pair result minus half the far-pair result gives $r u^2$. A ticket needs only one of those comparisons. [Choosing between them](../../explainer/index.html#proof/ClockNetwork.LotSign.Blend.second) and changing the amplitude and sign of the bias realizes that linear combination.
+
+Every [allowed power](../../explainer/index.html#proof/ClockNetwork.LotSign.Blend.monomial) takes $a$ pairs, of which $e-a$ use the second rule. A [finite sum](../../explainer/index.html#proof/ClockNetwork.LotSign.realize) is then available at [sufficiently small scale](../../explainer/index.html#proof/ClockNetwork.LotSign.build) by fair random choices and attenuation. The scale is fixed before any inputs arrive. The [criterion](../../explainer/index.html#proof/ClockNetwork.LotSign.criterion) matches a lower bound for arbitrary joint effects and equal sign priors to an implementation whose tickets conserve energy and whose average succeeds separately on both signs. It compares strict success with chance. It gives no minimum size for the advantage.
+
+**Files** [ClockLotSignDraw.lean](ClockLotSignDraw.lean) · [ClockLotSignBlend.lean](ClockLotSignBlend.lean) · [ClockLotSignFactors.lean](ClockLotSignFactors.lean) · [ClockLotSignExact.lean](ClockLotSignExact.lean)
+
+## 655. Buying back ports with a finite calibration list
+
+Suppose the [known-step test](../../explainer/index.html#emergence/635) uses a population polynomial $h q(r)$ with $\deg q\le k$. Here $h=r(1-2p)$ and $r=p(1-p)$. Let $d$ be any nonnegative integer. If at most $2d+2$ steps are possible, an independent lottery can use just
+$$
+ 3+2(k+d)
+$$
+ports. In particular, uncertainty between **two** steps costs no extra ports in this model. The lottery is designed with the list in hand. It never learns which member was chosen.
+
+### One common positive multiplier
+
+Multiply by $r^d u^{2d}$ with $u=1-\cos t$. This preserves all required signs. After taking out $h$ the resulting terms have the form $r^i u^{2d}$ for $d\le i\le k+d$.
+
+- For $i\le 2d$ this is already an [allowed power](../../explainer/index.html#emergence/654).
+- For $i>2d$ take a polynomial $Q_i$ agreeing with $u^{-(i-2d)}$ on the possible values of $u$. [Finite interpolation](../../explainer/index.html#proof/ClockNetwork.LotSign.inverse) gives degree at most $2d+1\le i$. The replacement $r^i u^i Q_i(u)$ agrees at every allowed step and uses only powers of $u$ between $i$ and $2i$.
+
+The [alignment](../../explainer/index.html#proof/ClockNetwork.LotSign.align) applies term by term. Lean [assembles the whole polynomial](../../explainer/index.html#proof/ClockNetwork.LotSign.bounded) by peeling off its lowest remaining power of $r$ at each step. The detector needs no estimate of $u$ from the observations. Close spacings can produce large interpolation coefficients and a very small physical bias.
+
+**Files** [ClockLotSignInterpolate.lean](ClockLotSignInterpolate.lean) · [ClockLotSignPad.lean](ClockLotSignPad.lean)
+
+## 656. Why seven is the smallest hard list for the quartet
+
+For a sorted finite population list with $k$ changes and no [obstructions](../../explainer/index.html#emergence/635), the [finite calibration construction](../../explainer/index.html#proof/ClockNetwork.LotSign.finite) gives a cap of $3+2(k+d)$ for at most $2d+2$ steps. One can also use the [full interval reader](../../explainer/index.html#emergence/650) with $3+4k$ ports.
+
+For $0.1,0.8,0.3,0.6$ the stronger level changes three times. The [guaranteed caps](../../explainer/index.html#proof/ClockNetwork.LotSign.quartet) when the reader may randomize its layout are
+
+| Number of possible steps | Ports sufficient for every such list |
+| ---: | ---: |
+| 1 or 2 | 9 |
+| 3 or 4 | 11 |
+| 5 or 6 | 13 |
+| 7 or more | 15 |
+
+The [seven geometric spacings](../../explainer/index.html#emergence/651) force fifteen ports even against that lottery. By contrast, **every** list of at most six permits [a thirteen-port reader](../../explainer/index.html#proof/ClockNetwork.LotSign.six). Thus [seven is minimal](../../explainer/index.html#proof/ClockNetwork.LotSign.threshold) for forcing fifteen ports under an independent draw of the layout. This is a worst-case statement over calibration lists. It does not say every seven-element list is hard, or that the same savings hold when all trials must use a single layout.
+
+**Files** [ClockLotSignThreshold.lean](ClockLotSignThreshold.lean)
