@@ -1587,6 +1587,32 @@ def run(browser, url, screenshots, all_routes):
     goto("time?lab=rank")
     print("PASS: 13 visible rank configurations and the half-rank theorem", flush=True)
 
+    goto("time?lab=states")
+    expect(find("#statesCost")).to_have_text("2.00")
+    expect(find("#statesRisk")).to_have_text("12.88%")
+    center("#statesChart")
+    capture("clock-states")
+    for law, scores in enumerate(((.139001752, .128751134, .132444234),
+                                   (.167003483, .151364797, .158793740))):
+        find(f'[data-prior-law="{law}"]').click()
+        for k, size in enumerate((1, 2, 19)):
+            find(f'[data-ref-size="{k}"]').click()
+            for prob in ((0, 25, 50, 100) if k else (0,)):
+                if k:
+                    find("#statesChance").fill(str(prob))
+                else:
+                    expect(find("#statesChance")).to_be_disabled()
+                risk = prob*scores[k]+(100-prob)*scores[0]
+                expect(find("#statesRisk")).to_have_text(f"{risk:.2f}%")
+                expect(find("#statesCost")).to_have_text(f"{1+(size-1)*prob/100:.2f}")
+                assert abs(float(find("#statesChart rect").last.get_attribute("width"))
+                           - 306*(1-risk/100)) < .00001
+    goto("emergence/278")
+    find('.derivation a[href="#proof/ClockNetwork.BinaryStates.clock"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.BinaryStates.clock")
+    goto("time?lab=states")
+    print("PASS: two priors, three reference choices, lotteries and the two-state theorem", flush=True)
+
     goto("time?lab=reservoir")
     find('[data-reservoir-kind="grouped"]').click()
     find('[data-reference-game="guess"]').click()
@@ -1857,7 +1883,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#phaseArc .tip")).to_have_count(2)
     center(".prediction")
     capture("mobile-record")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "rank"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "rank", "states"):
         goto(f"time?lab={name}")
         expect(find(f'[data-pane="{name}"]')).to_be_visible()
         if name == "register":
@@ -1906,6 +1932,8 @@ def run(browser, url, screenshots, all_routes):
             center("#recurrenceChart")
         if name == "rank":
             center("#rankChart")
+        if name == "states":
+            center("#statesChart")
         fit()
         capture("mobile-clock-" + name)
     for mode in ("neighbors", "trial"):
@@ -1920,7 +1948,7 @@ def run(browser, url, screenshots, all_routes):
         capture("mobile-switch-" + lab)
         fit()
     goto("time")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "rank"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "rank", "states"):
         find(f'[data-lab="{name}"]').click()
         if name == "register":
             find('[data-pane="register"] summary').click()

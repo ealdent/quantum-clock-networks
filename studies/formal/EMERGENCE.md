@@ -14,7 +14,7 @@ Suppose a single state describes the whole network and never changes under its H
 
 The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two writes, a flip and an order. Here a local rule decides **which configurations are coupled**, without a list of events or a designated first site. A history means a pattern of mutually consistent records. The amplitudes refer to configurations, not to a random movie of configurations.
 
-### Thirty-two tests
+### Thirty-three tests
 
 1. **Selection.** Include inconsistent records and cycles in the basis. Does the lowest energy force a consistent order? [Yes for one local flip rule](../../explainer/index.html#emergence/4). Yet the [range of its responses](../../explainer/index.html#emergence/6) is severely limited.
 2. **Accessible order.** Can distant inputs matter and can we deduce direction after hiding the clocks? On a frustrated ring the answer depends on which records are accessible. [Keeping settings](../../explainer/index.html#proof/ClockNetwork.Records.certified_limit) gives a limiting mean of two certified arrows per three sites. [Hiding them](../../explainer/index.html#proof/ClockNetwork.Records.output_law) can erase every clue to the origin.
@@ -68,6 +68,8 @@ The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two
 31. **Opposite trends.** Can one stationary input display any list of probabilities strictly between zero and one? [Yes at selected times](../../explainer/index.html#emergence/257). Even [three conflicting trends](../../explainer/index.html#time?lab=recurrence) can share a single measurement.
 
 32. **What does a sharp measurement cost?** Its [visible energy gaps](../../explainer/index.html#time?lab=rank) determine the [optimal exponent](../../explainer/index.html#emergence/265) for every finite system. This includes degenerate levels and odd rank.
+
+33. **Are two states enough?** A [fixed orthogonal pair](../../explainer/index.html#emergence/273) costs the same exponent even with equal priors and independent lotteries. See the [two-state clock experiment](../../explainer/index.html#time?lab=states).
 
 ### What is given at the start?
 
@@ -7002,3 +7004,125 @@ dimensions after compression, starting from $n^{r+2}$ product tuples. For $r=n=3
 The script constructs the joint matrix for $n=2,3$ and $r=1,2,3$. It tests exact equality of energy coordinates on each nonzero entry. It numerically checks the isometry, positivity of both outcomes, the induced effect and its worst error. It also checks a degenerate commuting example. These are finite examples of the upper construction. Optimality of their finite dimensions is open.
 
 **Files** [check_clock_rank.py](check_clock_rank.py)
+
+## 273. Can just two inputs demand the full reference?
+
+Yes. Take a Hermitian $H$ and a sharp binary question $P$ with [positive visible rank](../../explainer/index.html#emergence/265) $r$. There are **two fixed orthogonal density matrices** $\rho_0,\rho_1$ for which the following discrimination game has the same exponent as measuring $P$ on every input.
+
+1. Draw a bit $b$ from known, fixed positive probabilities $q_0,q_1$. Supply only $\rho_b$ to the reader.
+2. A reader may use any finite independent reference, any energy spectrum and a joint binary effect conserving total energy. It may choose the whole apparatus by a finite independent lottery. Each branch may have a different reference size.
+3. Record every guess. Charge the expected reference dimension $\mathbb E[D]$. Write $e$ for the unconditional chance of guessing wrong.
+
+For every such strategy,
+$$
+ e>0,\qquad \mathbb E[D](\sqrt e)^r\ge c_q>0.
+$$
+Conversely, for $0<\varepsilon\le1/2$ one finite reader achieves $e\le\varepsilon$ and $D(\sqrt\varepsilon)^r\le C$ simultaneously for all priors. The two matrices are chosen **before** the accuracy, lottery and priors. Both claims are in [the general theorem](../../explainer/index.html#proof/ClockNetwork.BinaryStates.every_rank). The unrestricted question $P$ [itself distinguishes them perfectly](../../explainer/index.html#proof/ClockNetwork.BinaryStates.ideal).
+
+This turns a many-input calibration requirement into a particular binary discrimination task. It is an existence result. Other orthogonal pairs can be easy to read. A density matrix may be pure in a small system. The [clock example](../../explainer/index.html#time?lab=states) uses two mixtures.
+
+**Files** [ClockBinaryStatesPair.lean](ClockBinaryStatesPair.lean)
+
+## 274. Hide the preparation ticket
+
+Choose $r$ independent visible transitions, then draw a transition and one of its two endpoint eigenvectors $u$ uniformly. With $P_1=P$ and $P_0=I-P$ form one [ticket](../../explainer/index.html#emergence/221) for each label $b$. Its weight and input are
+$$
+ w_t=\frac{\|P_bu\|^2}{2r\|u\|^2},\qquad
+ \psi_t=\frac{P_bu}{\|P_bu\|}.
+$$
+Skip a zero-weight ticket. There are at most $4r$ possible preparations. The list need not be minimal.
+
+Let $p_b=\sum_{t:b_t=b}w_t$. These [priors sum to one](../../explainer/index.html#proof/ClockNetwork.BinaryStates.priors). Both are [strictly positive](../../explainer/index.html#proof/ClockNetwork.BinaryStates.prior_pos). For a nonzero gap, the endpoints $u,v$ are orthogonal while $\langle u|P|v\rangle\ne0$. If either $Pv=0$ or $Pv=v$, that matrix element would vanish. Both projected pieces of $v$ therefore occur.
+
+Forget the transition and endpoint. Conditional on $b$, send
+$$
+ \rho_b=\sum_{t:b_t=b}\frac{w_t}{p_b}|\psi_t\rangle\langle\psi_t| .
+$$
+Lean checks [positive semidefiniteness and trace one](../../explainer/index.html#proof/ClockNetwork.BinaryStates.density) for the complex matrices, including the zero-weight convention. Only the system goes to the reader. No extra register reveals how it was prepared.
+
+**Files** [ClockBinaryStatesMatrix.lean](ClockBinaryStatesMatrix.lean) · [ClockBinaryStatesPriors.lean](ClockBinaryStatesPriors.lean) · [ClockBinaryStatesPool.lean](ClockBinaryStatesPool.lean)
+
+## 275. Orthogonal states and exactly the same score
+
+Every active ticket for bit $b$ is in the corresponding eigenspace of $P$. Consequently
+$$
+ P\rho_0=0,\quad P\rho_1=\rho_1,\quad \rho_0\rho_1=0.
+$$
+The [support equations](../../explainer/index.html#proof/ClockNetwork.BinaryStates.supported) and [zero product](../../explainer/index.html#proof/ClockNetwork.BinaryStates.disjoint) concern the entire matrices.
+
+Given reference vector $a$ and joint yes effect $T$, the system effect is $E=V_a^\dagger T V_a$, with $V_a u=u\otimes a$. Lean checks this is a [valid effect](../../explainer/index.html#proof/ClockNetwork.BinaryStates.valid) and [recovers the reader's probability](../../explainer/index.html#proof/ClockNetwork.BinaryStates.recover). Let $f(\rho)=\operatorname{tr}(E\rho)$, or its average over an independent lottery. The Bayes error with the ticket priors is
+$$
+ e_p=p_0 f(\rho_0)+p_1(1-f(\rho_1)).
+$$
+Insert the two mixtures and distribute the trace. Each ticket reappears with weight $p_b(w_t/p_b)=w_t$. Thus $e_p$ is exactly the sum of the weighted wrong answers. This is an equality for [each reader](../../explainer/index.html#proof/ClockNetwork.BinaryStates.single) and [each lottery](../../explainer/index.html#proof/ClockNetwork.BinaryStates.identical), before optimizing anything.
+
+It matters that the lottery and the supplied reference are independent of the hidden preparation. A side channel carrying the label could answer for free.
+
+**Files** [ClockBinaryStatesSupport.lean](ClockBinaryStatesSupport.lean) · [ClockBinaryStatesBorn.lean](ClockBinaryStatesBorn.lean) · [ClockBinaryStatesLottery.lean](ClockBinaryStatesLottery.lean) · [ClockBinaryStatesEquality.lean](ClockBinaryStatesEquality.lean)
+
+## 276. Why an occasional large reference cannot change the exponent
+
+For one reader let $e_j$ be the mean loss conditional on transition $j$. From [the energy displacement](../../explainer/index.html#emergence/222) and the [product bound](../../explainer/index.html#emergence/223), with $b_j$ from [the rank proof](../../explainer/index.html#emergence/266), we have
+$$
+ c=\prod_j b_j^{-1}\le D\prod_j\sqrt{e_j}.
+$$
+The squared product is at most the $r$th power of the arithmetic mean of the $e_j$. Taking the [nonnegative root](../../explainer/index.html#proof/ClockNetwork.BinaryStates.flat) yields $c\le D(\sqrt{e_p})^r$, with no parity restriction.
+
+For a lottery write $D_i,e_i$ for branch dimension and branch error. Apply [the product averaging argument](../../explainer/index.html#emergence/226) to $D_i$ and $r$ copies of $\sqrt{e_i}$. Then use [Cauchy–Schwarz](../../explainer/index.html#proof/ClockNetwork.BinaryStates.root_average).
+$$
+ \begin{aligned}
+ c&\le \mathbb E[D]\big(\mathbb E[\sqrt{e_i}]\big)^r\\
+  &\le \mathbb E[D](\sqrt{e_p})^r .
+ \end{aligned}
+$$
+This [expected cost theorem](../../explainer/index.html#proof/ClockNetwork.BinaryStates.expected) charges only the probability-weighted mean dimension. It also [rules out zero error](../../explainer/index.html#proof/ClockNetwork.BinaryStates.no_perfect) for a finite lottery. The proof does not assume that all branches have the same error or that their dimensions and errors are uncorrelated.
+
+**Files** [ClockBinaryStatesRoots.lean](ClockBinaryStatesRoots.lean) · [ClockBinaryStatesExpected.lean](ClockBinaryStatesExpected.lean)
+
+## 277. Equal priors and every other fixed positive choice
+
+Keep the matrices fixed. Write $m_0=f(\rho_0)$ for the false positive probability and $m_1=1-f(\rho_1)$ for the false negative probability. Both are [nonnegative](../../explainer/index.html#proof/ClockNetwork.BinaryStates.miss_nn). Changing the priors to $q_0,q_1>0$ gives $e_q=q_0m_0+q_1m_1$.
+
+With $s=\min(q_0,q_1)$ the [comparison](../../explainer/index.html#proof/ClockNetwork.BinaryStates.compare) is
+$$
+ e_q\ge s(m_0+m_1)\ge s e_p .
+$$
+Thus the same lower bound holds with [constant](../../explainer/index.html#proof/ClockNetwork.BinaryStates.necessary) $c_q=c(\sqrt s)^r$. An [unbiased coin](../../explainer/index.html#proof/ClockNetwork.BinaryStates.fair) costs at most a factor $2^{r/2}$ in this bound. If a prior can tend to zero with the tolerance there need be no uniform positive constant. With a sufficiently rare class, always guessing the other one suffices.
+
+For the upper bound take the [calibrated reader](../../explainer/index.html#emergence/269). Every positive-weight ticket has a definite label under $P$. Its error is at most $\varepsilon$. Taking the [conditional average](../../explainer/index.html#proof/ClockNetwork.BinaryStates.miss_le) shows that each $m_b\le\varepsilon$ and hence $e_q\le\varepsilon$ for **every** prior. This proves [matching upper and lower orders](../../explainer/index.html#proof/ClockNetwork.BinaryStates.rate) for one pair of inputs.
+
+**Files** [ClockBinaryStatesConditional.lean](ClockBinaryStatesConditional.lean) · [ClockBinaryStatesPriorsChange.lean](ClockBinaryStatesPriorsChange.lean) · [ClockBinaryStatesRate.lean](ClockBinaryStatesRate.lean)
+
+## 278. The clock gives a two-state ninth-power test
+
+Under the [same physical hypotheses](../../explainer/index.html#emergence/271), use the [18 explicit gaps](../../explainer/index.html#emergence/206) multiplied by the coupling. The choices of transition, endpoint and label give $18\times2\times2=72$ ticket slots. Pool by label once. There are only two possible system density matrices, held fixed as the reader changes.
+
+For every fixed positive prior, including equal probabilities, the [clock theorem](../../explainer/index.html#proof/ClockNetwork.BinaryStates.clock) gives
+$$
+ \mathbb E[D]\Pr(\mathrm{wrong})^9\ge c_q>0 .
+$$
+The [even-power step](../../explainer/index.html#proof/ClockNetwork.BinaryStates.even_power) uses $(\sqrt x)^{18}=x^9$ for nonnegative errors. The matching upper construction uses a single apparatus for each tolerance. In particular, the leading nine in the logarithmic dimension cost already appears when the reader only has to tell this pair apart.
+
+### Which resources are given?
+
+The experiment supplies the two inputs, including their energy coherence. The proof charges the independent reference at readout. It makes no claim about what it costs to prepare these states or that 72 is a smallest decomposition. If **both** orthogonal states commuted with $H$, their support projectors would commute with it too and distinguish them perfectly. The lower bound therefore requires access to inputs beyond the [stationary promise](../../explainer/index.html#emergence/227).
+
+A stringent readout requirement can reveal a cost hidden by stationary data. Whether a clock within a closed system supplies all resources for such interventions is a separate physical question.
+
+**Files** [ClockBinaryStatesClock.lean](ClockBinaryStatesClock.lean)
+
+## 279. See the difference between dimension and a good reference
+
+The [interactive comparison](../../explainer/index.html#time?lab=states) builds on [the six-block calculation](../../explainer/index.html#emergence/225). In a direct sum of the six five-word blocks the two density matrices have numerical ranks 20 and 6, and priors about 0.83595 and 0.16405. Their product vanishes. Neither input commutes with the system energy. This is a numerical realization of the reduced blocks. The Lean theorem above addresses the full physical system.
+
+Fix the reference spectrum and vector. Write $\sigma_b$ for the joint input including that reference. A conserving effect can only use the blocks at equal total energy. In each such block project onto the positive eigenvectors of
+$$
+ q_1\sigma_1-q_0\sigma_0 .
+$$
+Diagonalizing this difference makes the optimization immediate. Each diagonal entry of a yes effect lies between zero and one, so take one on positive eigenvalues and zero on negative ones. The script checks the resulting error against the eigenvalue formula. It retains coherences inside repeated energies.
+
+Three devices use a single energy, a coherent pair separated by the first selected gap, or a uniform-amplitude superposition on zero and all 18 reversed gaps. The latter two use phases $\exp(i j^2)$ at index $j$. With ticket priors their errors are about 13.90%, 12.88% and 13.24%. Spreading weight over more energies need not improve a **chosen** reference. A larger space can always embed a smaller reader.
+
+The script also uses equal priors. It checks the two conditional losses against the 72 individual preparations in 202 finite lotteries, including those mixing all three sizes. Diagonalization and grouping of numerical energies use tolerances. Only the analytic proofs establish the asymptotic rates.
+
+**Files** [check_clock_states.py](check_clock_states.py)

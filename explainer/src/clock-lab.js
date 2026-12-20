@@ -2426,5 +2426,45 @@ function createClockLab(clocks) {
     render();
   }
   rank();
+
+  function states() {
+    // Each pair is P(yes | dark), P(no | lit) from check_clock_states.
+    const trials = [
+      [[.059800418,.542588339],[.052168069,.518995794],[.056659871,.518618942]],
+      [[.193561886,.140445080],[.185969915,.116759679],[.184529184,.133058296]]
+    ];
+    const slider = get("statesChance");
+    let law = 0, device = 1;
+    function render() {
+      const p = law ? .5 : .164049951;
+      const t = device ? +slider.value/100 : 0;
+      slider.disabled = !device;
+      const [fp,fn] = trials[law][device].map((x,i)=>t*x+(1-t)*trials[law][0][i]);
+      const risk = (1-p)*fp + p*fn;
+      const bar = (y, name, err)=>{
+        const w = 306*(1-err);
+        return `<text x="170" y="${y-11}">${name}</text>
+          <rect x="17" y="${y}" width="306" height="24" fill="var(--rust)"/>
+          <rect x="17" y="${y}" width="${w}" height="24" fill="var(--sea)"/>
+          <text x="170" y="${y+43}">${pct(err)} wrong</text>`;
+      };
+      get("statesChart").innerHTML=`<title id="statesTitle">Conditional errors, then their average over all inputs. Overall error ${pct(risk)}.</title>
+        ${bar(30,"Dark · "+pct(1-p)+" of inputs",fp)}
+        ${bar(109,"Lit · "+pct(p)+" of inputs",fn)}
+        ${bar(188,"All inputs",risk)}`;
+      set("statesCost",(1+t*[0,1,18][device]).toFixed(2));
+      set("statesShare",Math.round(100*t)+"%");
+      set("statesYes",pct(fp));set("statesNo",pct(fn));set("statesRisk",pct(risk));
+      set("statesStatus",law?"The same two matrices, equally likely":"The same score as 72 tickets");
+      set("statesNote",`False positives cost ${pct((1-p)*fp)} of all trials and missed lights cost ${pct(p*fn)}. Their sum is the overall error before rounding.`);
+      each("[data-prior-law]",b=>b.setAttribute("aria-pressed",String(+b.dataset.priorLaw===law)));
+      each("[data-ref-size]",b=>b.setAttribute("aria-pressed",String(+b.dataset.refSize===device)));
+    }
+    each("[data-prior-law]",b=>b.onclick=()=>{ law=+b.dataset.priorLaw;render(); });
+    each("[data-ref-size]",b=>b.onclick=()=>{ device=+b.dataset.refSize;render(); });
+    slider.oninput=render;
+    render();
+  }
+  states();
   return show;
 }

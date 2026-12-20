@@ -1319,3 +1319,17 @@ time	ClockRankCostZero	3,4,12,13,14	Prove that zero rational rank is equivalent 
 time	ClockRankCostTrivial	3,4,12,13,14	Give the exact one-dimensional reader when the question commutes with the generator.	This also identifies when any finite zero-error reader exists.
 time	ClockRankCostUnique	3,4,12,13,14	Prove that two matching power bounds for the same least dimension must have equal exponents.	The comparison includes zero and odd ranks.
 time	ClockRankCostClock	3,4,12,13,14	Deduce exact rank eighteen by comparing the general law with the independently proved ninth power.	The clock assumptions include normalized sources, at least two ticks and nonzero coupling.
+time	ClockBinaryStatesPair	3,4,12,13,14	Exhibit two orthogonal input density matrices for each positive visible rank.	The same pair works for all accuracies, all fixed positive priors and all independent finite lotteries.
+time	ClockBinaryStatesMatrix	3,4,12,13,14	Represent pure inputs by complex outer products and mixed inputs by positive semidefinite trace-one matrices.	The trace identity converts quadratic forms into Born probabilities.
+time	ClockBinaryStatesPriors	3,4,12,13,14	Prove both labels have positive probability from a single nonzero visible transition.	The proof uses orthogonality of distinct energies without a spacing bound.
+time	ClockBinaryStatesPool	3,4,12,13,14	Normalize the conditional weights and form two density matrices.	Inactive tickets carry no probability and cause no normalization assumption.
+time	ClockBinaryStatesSupport	3,4,12,13,14	Prove the two inputs occupy complementary eigenspaces and have zero matrix product.	The desired projector distinguishes them without error if conservation is dropped.
+time	ClockBinaryStatesBorn	3,4,12,13,14	Pull the joint effect back to the system and evaluate it on a mixture.	The same reference is supplied on every input.
+time	ClockBinaryStatesLottery	3,4,12,13,14	Express answers under a finite independent lottery as averages of trace probabilities.	Reference dimension and spectrum may differ across branches.
+time	ClockBinaryStatesEquality	3,4,12,13,14	Identify Bayes error with weighted ticket error for each admissible reader and lottery.	The identity holds before taking an infimum and uses the original ticket priors.
+time	ClockBinaryStatesRoots	3,4,12,13,14	Bound the product of root errors by the root of the mean raised to the rank.	Cauchy–Schwarz also controls the root errors averaged over a lottery.
+time	ClockBinaryStatesExpected	3,4,12,13,14	Charge expected dimension for an arbitrary finite independent lottery.	The product lower bound includes odd rank and excludes zero Bayes error.
+time	ClockBinaryStatesConditional	3,4,12,13,14	Express each class error as a convex average and bound it using uniform calibration.	Both false positives and false negatives meet the requested tolerance.
+time	ClockBinaryStatesPriorsChange	3,4,12,13,14	Compare Bayes risks after changing only the two prior probabilities.	The lower constant can depend on the smaller prior.
+time	ClockBinaryStatesRate	3,4,12,13,14	Prove a matching discrimination rate and construct one calibrated reader per accuracy.	One upper construction handles all priors while the lower bound allows finite lotteries.
+time	ClockBinaryStatesClock	3,4,12,13,14	Obtain the ninth-power law for two fixed states of the completion-light system.	The derivation uses eighteen physical transitions and at most seventy-two pure preparations with their labels hidden.

@@ -32,6 +32,7 @@
       <button data-lab="window" aria-pressed="false">Shortest span</button>
       <button data-lab="recurrence" aria-pressed="false">Opposite trends</button>
       <button data-lab="rank" aria-pressed="false">Visible rank</button>
+      <button data-lab="states" aria-pressed="false">Two states</button>
     </div>
     <div data-pane="records">
       <h3>Can you recover the arrows?</h3>
@@ -1464,6 +1465,48 @@
         <a href="#emergence/271">The 18 directions</a>
         <a href="#emergence/272">Count the dots</a>
         <a href="#check/time/check_clock_rank">Reproduce it →</a>
+      </div>
+    </div>
+    <div data-pane="states" hidden>
+      <h3>Can a reader tell two orthogonal states apart?</h3>
+      <p>Hide the preparation ticket. One of two mixtures arrives, carrying the correct answer in the dark or lit subspace. A perfectly calibrated lamp could tell them apart. Energy conservation limits this reader.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="statesChart" viewBox="0 0 340 242" role="img" aria-labelledby="statesTitle"></svg>
+          <figcaption><span class="clock-solid">● Correct</span><span class="clock-warm">● Wrong</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <div class="lab-row" role="group" aria-label="Choice of prior probabilities">
+            <button data-prior-law="0">Ticket priors</button>
+            <button data-prior-law="1">Equal priors</button>
+          </div>
+          <div class="lab-row" role="group" aria-label="Supplied reference">
+            <button data-ref-size="0">None</button>
+            <button data-ref-size="1">2 levels</button>
+            <button data-ref-size="2">19 levels</button>
+          </div>
+          <label for="statesChance">Use this reference <output id="statesShare" for="statesChance"></output></label>
+          <input type="range" min="0" max="100" step="1" value="100" id="statesChance">
+          <p>On other trials the reader works without a reference, counted as dimension one. Each draw is independent of the input.</p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Mean dimension</dt><dd id="statesCost"></dd></div>
+        <div><dt>False yes if dark</dt><dd id="statesYes"></dd></div>
+        <div><dt>False no if lit</dt><dd id="statesNo"></dd></div>
+        <div><dt>Wrong overall</dt><dd id="statesRisk"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="statesStatus"></strong><span id="statesNote"></span>
+      </div>
+      <small>The six-block simulation optimizes the decision for each supplied reference and prior. With 19 levels the amplitude spreads over more gaps. A larger device could always reuse the two-level design. The proof covers arbitrary finite independent lotteries.</small>
+      <div class="lab-footer">
+        <a href="#emergence/273">The two inputs</a>
+        <a href="#emergence/275">Exact equality</a>
+        <a href="#emergence/277">Change the priors</a>
+        <a href="#emergence/278">The ninth power</a>
+        <a href="#emergence/279">Six blocks</a>
+        <a href="#check/time/check_clock_states">Reproduce it →</a>
       </div>
     </div>
   </section>
