@@ -108,7 +108,8 @@
     [502, "Integer pairs"], [503, "Eight levels"],
     [504, "Positive gaps"],
     [505, "Fourths"], [506, "Exact grid"],
-    [507, "One period"], [508, "Random waits"]
+    [507, "One period"], [508, "Random waits"],
+    [509, "Quadratic shifts"], [510, "Purity ceiling"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

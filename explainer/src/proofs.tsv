@@ -2048,3 +2048,10 @@ time	ClockEpochPeriodScore	3,4,12,13,14	What does the average imply for the two 
 time	ClockEpochPeriodLadder	3,4,12,13,14	How many dates are sufficient on a ladder?	One more than twice its span in grid steps.
 time	ClockEpochPeriodResult	3,4,12,13,14	When does a finite time window impose the all-time optimum?	One period of uncertainty suffices and a conserving effect attains the value throughout.
 time	ClockEpochPeriodLottery	3,4,12,13,14	Can an independent random wait or delay evade this bound?	The bound holds at one date for the mixture and is attained separately on each ticket.
+time	ClockQuadraticLadderLevels	3,4,12,13,14	Can we perturb the levels on the same grid with a fixed formula?	An integer parabola keeps both endpoints fixed and bounds every displacement.
+time	ClockQuadraticLadderPairs	3,4,12,13,14	Can a repeated pair sum survive?	Equal sums fix the sum of the squares and hence both roots.
+time	ClockQuadraticLadderSidon	3,4,12,13,14	Does limiting the start time to a short interval restore exact reports?	No for two inputs when the rank is at least two.
+time	ClockQuadraticLadderValue	3,4,12,13,14	Which measurement attains the exact worst-case value?	The spectral detector gives the exchange value in any period.
+time	ClockQuadraticLadderPurity	3,4,12,13,14	How does the mixture limit the exchange signal?	Subtract the squared populations from the purity.
+time	ClockQuadraticLadderCeiling	3,4,12,13,14	Does a short interval help an invariant measurement?	Its signed contrast is bounded at every date.
+time	ClockQuadraticLadderLottery	3,4,12,13,14	Can randomizing over delays raise the purity ceiling?	The same ceiling holds at one underlying date for every finite independent mixture.

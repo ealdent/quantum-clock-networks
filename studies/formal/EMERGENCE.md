@@ -11163,3 +11163,42 @@ For each ticket, translating the whole list by $u_j$ preserves the phase cancell
 The matching choice [uses the optimal reader](../../explainer/index.html#proof/ClockNetwork.EpochPeriod.attain) for each selected delay. If the distribution is itself free, the weighted value cannot exceed the supremum over single delays. This comparison permits arbitrary classical coordination of the waits and the effects. It assumes two fresh inputs and no prior observation that reveals the start time.
 
 **Files** [ClockEpochPeriodLottery.lean](ClockEpochPeriodLottery.lean)
+
+## 509. The quadratic perturbation removes even repeated pair sums
+
+The [detuning experiment](../../explainer/index.html#emergence/475) bends an equally spaced ladder while keeping its endpoints fixed. Choose an integer $D>2R$ and write
+$$
+\begin{aligned}
+ L&=d-1,\quad R=\lfloor L^2/4\rfloor,\\
+ v_i&=i(L-i),\\
+ A_i&=i+v_i/D,\quad B_i=L-A_i.
+\end{aligned}
+$$
+The shift lies [between zero and](../../explainer/index.html#proof/ClockNetwork.QuadraticLadder.between) $R/D$. Both ladders are [on the grid](../../explainer/index.html#proof/ClockNetwork.QuadraticLadder.package). The same [band state](../../explainer/index.html#emergence/456) is stationary for their sum Hamiltonian.
+
+Suppose $A_i+A_j=A_k+A_l$. The two perturbation sums differ by strictly less than one. The integer sums coincide, so the quadratic sums coincide too. Thus the two pairs have equal sums and equal sums of squares. They have equal products, so the two indices are [the same up to exchange](../../explainer/index.html#proof/ClockNetwork.QuadraticLadder.pairs). This allows $i=j$ and is stronger than the distinct-pair condition in the [rank-two criterion](../../explainer/index.html#emergence/501).
+
+For **every rank from two through $d$** this perturbed clock [rules out](../../explainer/index.html#proof/ClockNetwork.QuadraticLadder.short) error-free direction reports with two preparations even if the unknown origin ranges only over an interval of positive length. This is a statement about *exact* zero wrong probability. Only rank two with $d>2$ is guaranteed by this argument to have the next cost exactly three.
+
+**Files** [ClockQuadraticLadderLevels.lean](ClockQuadraticLadderLevels.lean) · [ClockQuadraticLadderPairs.lean](ClockQuadraticLadderPairs.lean) · [ClockQuadraticLadderSidon.lean](ClockQuadraticLadderSidon.lean)
+
+## 510. A common time can hide almost all direction information
+
+For the [quadratic ladder](../../explainer/index.html#emergence/509), use the [two-copy exchange score](../../explainer/index.html#emergence/426)
+$$
+\begin{aligned}
+ a_{ij}&=(F_i-F_j)s,\\
+ C&=\sum_{i,j}|\sin a_{ij}|\,|\rho_{ij}|^2.
+\end{aligned}
+$$
+Because the only equal pair sums on the occupied levels are exchanges, the [forced-choice optimum](../../explainer/index.html#proof/ClockNetwork.QuadraticLadder.value) for an unknown time is exactly $(1+C)/2$. This is the same value as for arbitrary common diagonal phases. It is [attained](../../explainer/index.html#proof/ClockNetwork.QuadraticLadder.window) at both signs at every date by a joint effect that respects total energy in each input and the common phase evolution. The matching upper bound holds for **any** effect when the uncertain start date spans [one period](../../explainer/index.html#emergence/507).
+
+Diagonal terms never contribute. Replacing the other sine factors by one gives a [purity bound](../../explainer/index.html#proof/ClockNetwork.QuadraticLadder.purity_bound). Here $\mathrm{tr}(\rho^2)=1/r$ and the $d$ occupied labels have population $1/d$ each. Hence
+$$
+ C\le 1/r-1/d.
+$$
+The resulting [ceiling](../../explainer/index.html#proof/ClockNetwork.QuadraticLadder.lottery) for any independent finite lottery of waits, delays and effects is $(1+1/r-1/d)/2$ at some underlying date in every such window. It also bounds one of the signs there. For $d=48,r=3$ the bound is $21/32=65.625\%$. For growing rank it approaches chance. This bound need not be attained.
+
+A binary effect invariant under the actual common phase shift faces the [same ceiling at each date](../../explainer/index.html#proof/ClockNetwork.QuadraticLadder.constrained) because both input probabilities are constant under that shift. The distinction between this invariance and conservation of the total energies matters when the start time is well calibrated.
+
+**Files** [ClockQuadraticLadderValue.lean](ClockQuadraticLadderValue.lean) · [ClockQuadraticLadderPurity.lean](ClockQuadraticLadderPurity.lean) · [ClockQuadraticLadderCeiling.lean](ClockQuadraticLadderCeiling.lean) · [ClockQuadraticLadderLottery.lean](ClockQuadraticLadderLottery.lean)
