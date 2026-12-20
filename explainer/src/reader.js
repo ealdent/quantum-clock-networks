@@ -127,7 +127,8 @@
     [558, "Same pairs"], [559, "Triangle trace"], [560, "Error ratio"],
     [561, "Cycle test"], [562, "Bias or order?"],
     [563, "Unknown basis"], [564, "Two ports"],
-    [565, "Six permutations"], [566, "Two levels"]
+    [565, "Six permutations"], [566, "Two levels"],
+    [567, "Cycle optimum"], [568, "Sector bounds"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

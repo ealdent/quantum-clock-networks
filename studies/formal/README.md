@@ -172,6 +172,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | Which part of a three-date trace records order? | [Projectors](ClockCycleProbeSector.lean), [score](ClockCycleProbeScore.lean), [two biases](ClockCycleProbeDates.lean) |
 | Do two samples still reveal order if all axes are unknown? | [Invariant average](ClockUnitaryAverageFixed.lean), [exchange symmetry](ClockUnitaryAverageReversal.lean), [sharp obstruction](ClockUnitaryAveragePair.lean) |
 | What survives a simultaneous change of basis on three samples? | [Support](ClockThreeSymmetrySupport.lean), [substitution](ClockThreeSymmetryCollapse.lean), [permutation span](ClockThreeSymmetrySix.lean) |
+| When is a single cycle outcome optimal? | [Worst basis](ClockCycleMaximumReduce.lean), [bound](ClockCycleMaximumPayoff.lean), [sharp decision](ClockCycleMaximumOptimum.lean) |
 | How much success does a single operator lose? | [Sharp bound](ClockCloningSingleResult.lean), [six levels](ClockCloningSingleSix.lean), [coherent combinations](check_clock_single.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.

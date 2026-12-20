@@ -12632,3 +12632,51 @@ $$
 where $a$ is the sum of the four entries minus $k$. They [reproduce all five data](../../explainer/index.html#proof/ClockNetwork.ThreeSymmetry.small). The expansion exists even though the six coefficients are no longer unique. In one dimension the identity suffices.
 
 **Files** [ClockThreeSymmetryReach.lean](ClockThreeSymmetryReach.lean) · [ClockThreeSymmetryExpansion.lean](ClockThreeSymmetryExpansion.lean) · [ClockThreeSymmetryBlock.lean](ClockThreeSymmetryBlock.lean) · [ClockThreeSymmetryDouble.lean](ClockThreeSymmetryDouble.lean) · [ClockThreeSymmetrySix.lean](ClockThreeSymmetrySix.lean)
+
+## 567. When one cycle question is optimal
+
+**Result.** Two equally likely hypotheses specify density matrices $A,B$ on three equal ports. They may include correlations across ports. Suppose they have the same expectation of each of the three transpositions $S_{12},S_{23},S_{13}$. For independent samples this means matching all three pairwise overlaps. On either hypothesis the same unknown unitary acts on all three ports. The observer chooses one binary measurement before learning which shared basis is used.
+
+Write $D=A-B$, and use the [cycle projectors](../../explainer/index.html#emergence/561) to compute three differences,
+$$
+ d_z=\mathrm{Tr}(Q_z D),
+ \qquad z\in\{1,\omega,\bar\omega\}.
+$$
+The [exact worst-basis success](../../explainer/index.html#proof/ClockNetwork.CycleMaximum.optimum) is
+$$
+ \boxed{p_*=\tfrac12(1+\max_z |d_z|)}.
+$$
+Choose the sector with the largest absolute difference and measure its projection. Call yes the first hypothesis if the difference is positive. Otherwise swap the output labels. This rule is sharp, commutes with **every additive total** of a common diagonal energy and [attains the same score](../../explainer/index.html#proof/ClockNetwork.CycleMaximum.attains) in every common basis. A general joint effect has [some basis](../../explainer/index.html#proof/ClockNetwork.CycleMaximum.adverse) where it can do no better.
+
+The formula is for an equal prior and for the average of the two success probabilities at a fixed frame. It does not require the two conditional successes to be identical. If the swap data differ, the detector can use those data as well and the formula need no longer hold.
+
+### From an arbitrary detector to a worst case
+
+Apply [invariant averaging](../../explainer/index.html#emergence/563) to the detector. Mixtures preserve [valid probabilities](../../explainer/index.html#proof/ClockNetwork.CycleMaximum.allowed) and the trace allows the change of basis to move from detector to input. Thus for some shared basis the original score is [at most the score of the averaged detector](../../explainer/index.html#proof/ClockNetwork.CycleMaximum.reduce). It remains to bound that score.
+
+**Files** [ClockCycleMaximumAverage.lean](ClockCycleMaximumAverage.lean) · [ClockCycleMaximumReduce.lean](ClockCycleMaximumReduce.lean) · [ClockCycleMaximumOptimum.lean](ClockCycleMaximumOptimum.lean)
+
+## 568. How the three outcomes bound every detector
+
+By the [permutation expansion](../../explainer/index.html#emergence/565) the averaged detector is a polynomial in $V$ plus a linear combination $L$ of swaps. The polynomial has the [sector decomposition](../../explainer/index.html#proof/ClockNetwork.CycleMaximum.polynomial)
+$$
+ a I+bV+cV^2=\sum_z f_z Q_z,
+$$
+where $f_z=a+b\bar z+c z$. The swap part paired against $D$ vanishes by assumption. Hence the [signed payoff](../../explainer/index.html#proof/ClockNetwork.CycleMaximum.payoff) is
+$$
+ \sum_z (\Re f_z)d_z.
+$$
+One must still check whether a swap term might let the coefficients on the right escape the unit interval.
+
+### Test the coefficients
+
+* For $z\ne1$, a swap takes a cycle eigenvector to one of the conjugate eigenvalue. Thus $Q_z L Q_z=0$. [Compressing the detector](../../explainer/index.html#proof/ClockNetwork.CycleMaximum.nonreal) to this sector forces $0\le\Re f_z\le1$ whenever two distinct letters exist. With only one letter the difference vanishes.
+* For $z=1$, compress using a word with three different letters. Its three cyclic permutations are disjoint from their three transpositions. The swap terms again make [zero contribution](../../explainer/index.html#proof/ClockNetwork.CycleMaximum.real) on this vector. If there are only two letters, the operator identity
+$$
+ I+V+V^2=S_{12}+S_{23}+S_{13}
+$$
+holds on every repeated-letter word. This forces [zero difference](../../explainer/index.html#proof/ClockNetwork.CycleMaximum.need_three) in the real sector, so its coefficient is immaterial.
+
+Each term is therefore [at most](../../explainer/index.html#proof/ClockNetwork.CycleMaximum.limited) $\max(d_z,0)$. The three differences sum to zero. For three numbers with zero sum, the sum of the positive parts equals the [largest absolute value](../../explainer/index.html#proof/ClockNetwork.CycleMaximum.size). A single sector or its complement achieves it. This last step is specific to having only three outcomes.
+
+**Files** [ClockCycleMaximumFourier.lean](ClockCycleMaximumFourier.lean) · [ClockCycleMaximumFlip.lean](ClockCycleMaximumFlip.lean) · [ClockCycleMaximumBounds.lean](ClockCycleMaximumBounds.lean) · [ClockCycleMaximumMatched.lean](ClockCycleMaximumMatched.lean) · [ClockCycleMaximumPayoff.lean](ClockCycleMaximumPayoff.lean) · [ClockCycleMaximumChoice.lean](ClockCycleMaximumChoice.lean)

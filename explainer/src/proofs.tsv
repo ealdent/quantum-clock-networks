@@ -2252,3 +2252,12 @@ time	ClockThreeSymmetryExpansion	3,4,12,13,14	How are coefficients recovered in 
 time	ClockThreeSymmetryBlock	3,4,12,13,14	What changes when only two labels are available?	Determine a missing entry by merging the two letters.
 time	ClockThreeSymmetryDouble	3,4,12,13,14	Which five entries suffice in dimension two?	Corner reconstruction by row and column sums followed by exchanging labels.
 time	ClockThreeSymmetrySix	3,4,12,13,14	Does the permutation span work in every finite dimension?	The three-factor Schur–Weyl theorem including dimensions zero through two.
+time	ClockCycleMaximumAverage	3,4,12,13,14	Does averaging preserve the constraints on a measurement?	All probabilities on positive matrix inputs stay in their allowed interval.
+time	ClockCycleMaximumReduce	3,4,12,13,14	Why does an invariant detector upper bound the guarantee?	Exchange rotating the detector for rotating the input and select an actual adverse basis.
+time	ClockCycleMaximumOptimum	3,4,12,13,14	Which sharp test is minimax on matched three-port preparations?	Exact upper and lower results for an arbitrary signed difference with vanishing swap traces.
+time	ClockCycleMaximumFourier	3,4,12,13,14	What are the three scalar responses?	Fourier expansion of a polynomial in the cycle.
+time	ClockCycleMaximumFlip	3,4,12,13,14	Can a transposition act inside a nonreal sector?	The cycle reverses across a swap, which interchanges the two complex sectors.
+time	ClockCycleMaximumBounds	3,4,12,13,14	How does positivity constrain the responses?	Compression on a basis word yields a unit-interval bound.
+time	ClockCycleMaximumMatched	3,4,12,13,14	What if there is no triple of distinct letters?	In two dimensions matching the transpositions forces zero real difference.
+time	ClockCycleMaximumPayoff	3,4,12,13,14	How does the signed payoff reduce to three numbers?	Only the cycle differences survive and each term is at most its positive part.
+time	ClockCycleMaximumChoice	3,4,12,13,14	How is the optimal decision implemented with one question?	Select the largest absolute difference and assign yes or no to the first hypothesis.
