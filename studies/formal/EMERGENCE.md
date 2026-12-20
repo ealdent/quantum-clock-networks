@@ -15328,3 +15328,92 @@ At a given position the conditional qubit is the product along any route from th
 This calculation obtains an event record from simultaneous spatial constraints. It still uses a marked starting position and a known qubit there. The next question is what survives if both are removed.
 
 **Files** [ClockWalkClockWeights.lean](ClockWalkClockWeights.lean) · [ClockWalkClockPhysical.lean](ClockWalkClockPhysical.lean)
+
+## 700. Remove the starting mark and the blank
+
+Use the same control in both directions on every link. Remove the penalty on the starting qubit from the [previous Hamiltonian](../../explainer/index.html#emergence/698). On a connected undirected network there is now no designated start, no initial input and no external schedule.
+
+Two different questions remain.
+
+* Do the links admit arbitrary independent reversible replacements? The [dimension of the zero space](../../explainer/index.html#proof/ClockNetwork.FreeClock.detects) answers this with one fixed qubit probe. The answer is yes exactly at dimension two.
+* Where can the order be read? Prepare the normalized projector onto that space. [Every local state](../../explainer/index.html#proof/ClockNetwork.FreeClock.marginal) is identical. [One coherence](../../explainer/index.html#proof/ClockNetwork.FreeClock.physical) between a pair of distinct positions contains the event sequence linking them, with retracings canceled.
+
+We choose the normalized projector as a specific preparation. Stationarity alone does not select a unique density matrix. A common basis for the memory at different positions is essential to interpreting the coherence.
+
+### A root used only in the proof
+
+For a walk connecting two positions, each self-inverse operation is onto. To realize a desired value at the second position, choose a preimage at the first and extend it using replacement freedom. This [changes the evaluation point](../../explainer/index.html#proof/ClockNetwork.FreeClock.reroot). On an undirected network all positions are [mutually reachable](../../explainer/index.html#proof/ClockNetwork.FreeClock.reach), and [consistency holds at all of them](../../explainer/index.html#proof/ClockNetwork.FreeClock.at_every) if it holds at one.
+
+**Files** [ClockFreeClockRoot.lean](ClockFreeClockRoot.lean)
+
+## 701. Solve every edge constraint at once
+
+For the next calculation a memory of any finite dimension $d$ will do. Take unitary gates squaring to the identity. For a walk $w$ let $U(w)$ be their product in matrix order. [Deleting retracings](../../explainer/index.html#proof/ClockNetwork.FreeClock.collapse) leaves this product unchanged and [reversing the walk](../../explainer/index.html#proof/ClockNetwork.FreeClock.reversal) takes its adjoint.
+
+On a consistent graph choose any temporary root. Carry the identity from it along walks to each vertex to obtain [unitary matrices](../../explainer/index.html#proof/ClockNetwork.FreeClock.frames) $T_x$. On an edge labeled $a$ from $x$ to $y$,
+$$
+ T_y=M_aT_x.
+$$
+For every walk from $x$ to $y$, the [ratio](../../explainer/index.html#proof/ClockNetwork.FreeClock.Frame.ratio) $T_y T_x^\dagger$ is $U(w)$. The ratio [agrees for any choice](../../explainer/index.html#proof/ClockNetwork.FreeClock.Frame.compare) of the matrices satisfying the links.
+
+Let $H$ be the sum of the edge penalties alone. Its [zero-energy equations](../../explainer/index.html#proof/ClockNetwork.FreeClock.kernel) ask for the same transport relations on amplitudes. Stack the matrices $T_x$ vertically into $B$. The [full zero space](../../explainer/index.html#proof/ClockNetwork.FreeClock.span) consists of $Bz$ for arbitrary memory vector $z$. The $N$ positions give $B^\dagger B=N I$ by [unitarity](../../explainer/index.html#proof/ClockNetwork.FreeClock.gram).
+
+**Files** [ClockFreeClockSteps.lean](ClockFreeClockSteps.lean) · [ClockFreeClockFrame.lean](ClockFreeClockFrame.lean) · [ClockFreeClockEdges.lean](ClockFreeClockEdges.lean) · [ClockFreeClockLift.lean](ClockFreeClockLift.lean)
+
+## 702. Select a stationary mixed state without selecting an input
+
+Write
+$$
+ P_0=\frac{BB^\dagger}{N},
+ \qquad \rho=\frac{P_0}{d}.
+$$
+The [Gram identity](../../explainer/index.html#proof/ClockNetwork.FreeClock.gram) gives $P_0^2=P_0$. This positive operator [fixes exactly](../../explainer/index.html#proof/ClockNetwork.FreeClock.range) the zero-energy vectors. Its trace is $d$ by [cyclicity](../../explainer/index.html#proof/ClockNetwork.FreeClock.dimension). For $d>0$, $\rho$ is a [density matrix](../../explainer/index.html#proof/ClockNetwork.FreeClock.prepared) and
+$$
+ H\rho=\rho H=0.
+$$
+Both [equations](../../explainer/index.html#proof/ClockNetwork.FreeClock.stationary) hold on the whole Hilbert space.
+
+Any two orthogonal projections fixing precisely the same vectors agree. Each acts as the identity on the other's range. Take the adjoint to get [equality](../../explainer/index.html#proof/ClockNetwork.FreeClock.Spectral.unique). Consequently the density just constructed can be specified entirely by $H$ and the normalized zero-space prescription. For the successful qubit test [there is exactly one such preparation](../../explainer/index.html#proof/ClockNetwork.FreeClock.identified). It averages uniformly over the two memory degrees of freedom.
+
+**Files** [ClockFreeClockProjection.lean](ClockFreeClockProjection.lean) · [ClockFreeClockIntrinsic.lean](ClockFreeClockIntrinsic.lean)
+
+## 703. Local observations erase every route
+
+Partition $\rho$ into $d\times d$ blocks. Let $\rho_{yx}$ be its block at row position $y$ and column position $x$. A position measurement sees
+$$
+ \rho_{xx}=\frac{I_d}{Nd},
+ \qquad \Pr(x)=\frac1N.
+$$
+Thus the [conditional memory](../../explainer/index.html#proof/ClockNetwork.FreeClock.marginal) is always maximally mixed. Dephasing in position leaves the maximally mixed state on the joint system. No measurement on that state recovers a route by changing the controls within this family.
+
+For a walk $w$ from $x$ to $y$ the [off-diagonal formula](../../explainer/index.html#proof/ClockNetwork.FreeClock.coherence) is
+$$
+ Nd\,\rho_{yx}=U(w).
+$$
+Exchanging the comparison positions [takes the adjoint](../../explainer/index.html#proof/ClockNetwork.FreeClock.exchange). The scale depends on the number of positions and the memory dimension. It is independent of route length. No start appears in either formula.
+
+There is a basis qualification here. Rotating each local memory by $T_x^\dagger$ would make every block identical. The sequence is relative to a **shared physical calibration** of the controls and measurements. Unknown independent changes of basis at each position could erase this distinction.
+
+**Files** [ClockFreeClockBlocks.lean](ClockFreeClockBlocks.lean)
+
+## 704. Use the dimension to test all replacements
+
+In an arbitrary connected network, evaluate a zero-energy vector at one position. This linear map is [injective](../../explainer/index.html#proof/ClockNetwork.FreeClock.inject). The edge constraints would carry equal values to every other position. For $d$ memory dimensions the [kernel dimension](../../explainer/index.html#proof/ClockNetwork.FreeClock.bound) therefore cannot exceed $d$.
+
+Equality holds [exactly when every memory input extends](../../explainer/index.html#proof/ClockNetwork.FreeClock.maximum) to the whole graph. With the [fixed qubit controls](../../explainer/index.html#emergence/696), this includes the blank input. Hence [dimension two](../../explainer/index.html#proof/ClockNetwork.FreeClock.complete) forces agreement of all reduced walks to the same position. Conversely consistency allows every initial vector to extend.
+
+The requirement of **two** zero modes is important. A single self-loop labeled A would require just an eigenvector of $M_A$ with eigenvalue $+1$. This is possible even though taking the loop and staying put are different reduced routes.
+
+**Files** [ClockFreeClockDimension.lean](ClockFreeClockDimension.lean)
+
+## 705. Recover an ordered word without supplying a time direction
+
+Use the [reflection controls](../../explainer/index.html#emergence/696) in a network that passes the [dimension test](../../explainer/index.html#emergence/704). At the two named positions $x,y$, recover the complex block $\rho_{yx}$. Read its first column after multiplying by $2N$. This is [exactly the vector](../../explainer/index.html#proof/ClockNetwork.FreeClock.recorded) obtained by applying the reduced product to the blank, although **the state was prepared without a blank**.
+
+The [two columns as rays](../../explainer/index.html#proof/ClockNetwork.FreeClock.labels) agree if and only if the two reduced sequences agree. This comparison can even use two different networks on the same vertex and name sets, with the same calibrated probe. A record here is calculated from a measured coherence. It is not an extra qubit present at the destination.
+
+### What this establishes
+
+A connected, time-independent system can encode relative sequences in a specified stationary mixed state while all local position and memory observations are uninformative. One must still access the joint coherences. The theorem assumes exact matrix data and specifies neither a one-shot reader nor an efficient decoding algorithm for long words. Naming a pair in the opposite order reverses the inferred sequence. Neither end is intrinsically earlier.
+
+**Files** [ClockFreeClockTest.lean](ClockFreeClockTest.lean) · [ClockFreeClockResult.lean](ClockFreeClockResult.lean)

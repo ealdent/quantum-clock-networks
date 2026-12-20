@@ -2647,3 +2647,14 @@ time	ClockWalkClockKernel	3,4,12,13,14	What equations does a zero-energy vector 
 time	ClockWalkClockReach	3,4,12,13,14	Could a history hide an inconsistent edge at a zero-weight position?	Propagates the boundary through the network and proves equivalence to the consistency test.
 time	ClockWalkClockWeights	3,4,12,13,14	How do many paths to one position affect the Born weights?	Proves proportionality of histories, uniform position probabilities and the conditional qubit formula.
 time	ClockWalkClockPhysical	3,4,12,13,14	What can one fixed Hamiltonian construction certify?	Gives existence, normalization, uniqueness and exact equality tests for the recorded sequences.
+time	ClockFreeClockRoot	3,4,12,13,14	Is the origin still an input to the network?	Proves reachability and freedom to prescribe a value at any position, then transports consistency.
+time	ClockFreeClockSteps	3,4,12,13,14	How do paths compose and reverse on a general finite memory?	Proves identities for unitary involutions, allowing identity and repeated gates.
+time	ClockFreeClockFrame	3,4,12,13,14	How can the order be independent of the temporary root?	Constructs frames and shows their pairwise ratios equal every route product.
+time	ClockFreeClockEdges	3,4,12,13,14	What is the new Hamiltonian?	Keeps only the edge residuals and derives the zero-energy equations.
+time	ClockFreeClockLift	3,4,12,13,14	Which amplitudes solve all the equations?	Constructs the full space and computes its Gram matrix.
+time	ClockFreeClockProjection	3,4,12,13,14	Which projection describes all allowed histories?	Checks positivity, idempotence, the fixed subspace and its dimension via trace.
+time	ClockFreeClockIntrinsic	3,4,12,13,14	Is this projector independent of every auxiliary choice?	Proves uniqueness and checks a normalized density matrix annihilated by the Hamiltonian on both sides.
+time	ClockFreeClockBlocks	3,4,12,13,14	Which part of the unpinned state carries a route?	Finds a flat position law and identical local memories, then extracts the relative product and its adjoint from coherences.
+time	ClockFreeClockDimension	3,4,12,13,14	Can the dimension of the kernel replace a chosen boundary test?	Bounds the dimension by the memory size and characterizes equality by surjectivity of evaluation.
+time	ClockFreeClockTest	3,4,12,13,14	Does the unpinned state discriminate different reduced routes?	Uses the dimension test and the first column of a relative block to compare two routes exactly up to phase.
+time	ClockFreeClockResult	3,4,12,13,14	What follows with no designated initial position or memory value?	Combines the replacement criterion, unique normalized projection, stationary law and pairwise records in one theorem.
