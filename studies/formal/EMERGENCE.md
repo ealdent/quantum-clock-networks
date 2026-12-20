@@ -9620,3 +9620,90 @@ For [ratio 2/3, quarter-cycle calibration](../../explainer/index.html#emergence/
 **What follows for time?** Entanglement is unnecessary for this calibrated direction task with a mixed stationary source, phase-coherent local preparations and a joint reader. A sufficiently strong response certifies entanglement in this apparatus. The experiment still presumes known relative settings, independent preparations and a calibrated source phase. The [joint reversal ambiguity](../../explainer/index.html#emergence/406) survives scaling.
 
 **Files** [ClockSeparableClockScaled.lean](ClockSeparableClockScaled.lean) · [ClockSeparableClockTrials.lean](ClockSeparableClockTrials.lean)
+
+## 415. Imperfectly fixed total energy
+
+How much relative motion could a separable source imitate if its total energy is almost sharp? Take arbitrary finite systems with local energies $A_x,B_y$ in energy eigenbases. Repeated energies are allowed. Choose one target sum $E$, write $\Pi$ for its projection and measure the leakage
+$$
+ \ell=\sum_{A_x+B_y\ne E}
+      \rho_{xy,xy}.
+$$
+Shift the first system only, using $U_s=e^{isH_A}\otimes I$, and put $\rho_s=U_s\rho U_s^\dagger$. For the same binary effect $0\le M\le I$ compare two settings $s,t$. Keep two distinct experimental probabilities in view.
+$$
+ \begin{aligned}
+ J_s&=\operatorname{tr}(M\Pi\rho_s\Pi),\\
+ P_s&=\operatorname{tr}(M\rho_s).
+ \end{aligned}
+$$
+$J_s$ counts the joint event “inside the chosen energy sector, then yes.” Failed sector checks are included in the denominator. $P_s$ is the yes rate with the sector check omitted.
+
+* For **every separable source**, [the sharp bound](../../explainer/index.html#proof/ClockNetwork.EnergyShell.minimum) is $|J_s-J_t|\le\min(\ell,1-\ell)$.
+* If in addition either the source is stationary or the effect conserves total energy, [the full probability](../../explainer/index.html#proof/ClockNetwork.EnergyShell.robust) satisfies $|P_s-P_t|\le2\ell$.
+
+The first inequality is attained in [one fixed setup](../../explainer/index.html#emergence/419) for every $\ell$. The second is an upper estimate. They require no bound on the dimension, no smallest energy gap and no small-delay approximation. Compare [the exact-charge precedent](../../explainer/index.html#literature/13).
+
+**Files** [ClockEnergyShellRead.lean](ClockEnergyShellRead.lean) · [ClockEnergyShellLabels.lean](ClockEnergyShellLabels.lean) · [ClockEnergyShellLeakage.lean](ClockEnergyShellLeakage.lean)
+
+## 416. A bound from the unmatched populations
+
+First take a normalized product $u\otimes v$. Group the first amplitudes by the energy label $i=A_x$, and the second by $i=E-B_y$. Write the corresponding vectors as $u_i,v_i$ and their squared norms as $p_i,q_i$. The filtered vector is a sum of orthogonal vectors $w_i=u_i\otimes v_i$ of weights $p_iq_i$. The unused population is
+$$
+ \ell=\sum_{i\ne j}p_iq_j.
+$$
+A delay multiplies each $w_i$ by a unit phase. Diagonal terms in the Born rule stay fixed. For $i\ne j$ the [half bound](../../explainer/index.html#proof/ClockNetwork.EnergyShell.off_diagonal) is
+$$
+ 2|\langle w_i,M w_j\rangle|
+ \le \|w_i\|\|w_j\|.
+$$
+To see it, subtract $I/2$ from the effect. The off-diagonal term is unchanged by orthogonality and the shifted operator has norm at most $1/2$.
+
+The change in a unit phase has modulus at most two. Its contribution to the change of each ordered term is therefore bounded by
+$$
+ \sqrt{p_iq_i p_jq_j}
+   \le\tfrac12(p_i q_j+p_j q_i).
+$$
+[Sum over ordered pairs](../../explainer/index.html#proof/ClockNetwork.EnergyShell.cap). Both halves on the right add to exactly $\ell$. This argument even permits arbitrary phases constant on each left energy eigenspace.
+
+**Files** [ClockEnergyShellMatch.lean](ClockEnergyShellMatch.lean) · [ClockEnergyShellCross.lean](ClockEnergyShellCross.lean) · [ClockEnergyShellSum.lean](ClockEnergyShellSum.lean) · [ClockEnergyShellPure.lean](ClockEnergyShellPure.lean)
+
+## 417. Reading without an energy filter
+
+Average the [product bound](../../explainer/index.html#emergence/416) over any finite ensemble of pure products. The measured joint probability is linear in the density matrix. So is $\ell$. The triangle inequality gives [the same bound](../../explainer/index.html#proof/ClockNetwork.EnergyShell.inside) without access to the hidden ensemble index.
+
+For the full measurement there might also be interference between the target sector and the rest. Either one of two physical conditions removes that cross term.
+
+* If $[\rho,H_A+H_B]=0$, shifting the first system preserves this commutation relation. The input has no matrix element across the split.
+* If $[M,H_A+H_B]=0$, the effect has no such matrix element, regardless of the input.
+
+Under either condition the [probability splits](../../explainer/index.html#proof/ClockNetwork.EnergyShell.separate) as $P_s=J_s+R_s$, where $R_s$ counts yes on the complement. Since $0\le R_s,R_t\le\ell$, their difference costs at most another $\ell$. This gives the [full witness](../../explainer/index.html#proof/ClockNetwork.EnergyShell.witness).
+
+**Example.** Suppose a total-energy measurement bounds the leakage by 1%. With a stationary source, an absolute yes-rate change above two percentage points rules out separability. If one counts only yes events in the target sector with all attempts in the denominator, more than one percentage point suffices. These are population inequalities. Confidence intervals for finite data must also cover errors in the leakage estimate.
+
+**Files** [ClockEnergyShellMixture.lean](ClockEnergyShellMixture.lean) · [ClockEnergyShellSplit.lean](ClockEnergyShellSplit.lean)
+
+## 418. No relative motion in a sharp separable sector
+
+At zero leakage a positive density matrix has no support at all outside the chosen sector. Indeed a nonzero entry $\rho_{ij}$ forces both corresponding diagonal entries strictly positive. The [formal argument](../../explainer/index.html#proof/ClockNetwork.EnergyShell.populated) writes the input as a sum of positive rank-one matrices. Any outside population would contradict zero leakage.
+
+Conversely, a density matrix supported in the chosen sector has zero leakage and automatically commutes with total energy. The [exact corollary](../../explainer/index.html#proof/ClockNetwork.EnergyShell.insensitive) now applies to **every** binary effect, including ones that could mix energies. If the state is also separable then no effect sees a change under the relative delay. This recovers the physical consequence of the [fixed-charge argument](../../explainer/index.html#literature/13).
+
+The [quarter-strength clock](../../explainer/index.html#emergence/414) is separable and commutes with the total Hamiltonian. It uses a population spread over more than one total energy. The distinction matters when interpreting a stationary clock model with a constraint that fixes the total energy of every preparation.
+
+**Files** [ClockEnergyShellSupport.lean](ClockEnergyShellSupport.lean) · [ClockEnergyShellExact.lean](ClockEnergyShellExact.lean)
+
+## 419. One instrument attains the entire sector bound
+
+Even for an entangled state, $J_s$ and $J_t$ both lie between zero and $1-\ell$. Combining that [mass ceiling](../../explainer/index.html#proof/ClockNetwork.EnergyShell.range) with the separable leakage bound gives $\min(\ell,1-\ell)$.
+
+Use the [two-frequency source geometry](../../explainer/index.html#emergence/405) at ratio two. The local energies are $0,1,2,3$ and their negatives. The target sum is zero, so its sector consists exactly of matching basis pairs. Test the first logical bit against $b(0)$. This fixed sharp conserved detector has no support outside that sector. The full and selected yes probabilities coincide.
+
+For any $0\le\ell\le1$, ask the [separable construction](../../explainer/index.html#emergence/412) for
+$$
+ m=1-\ell,\quad a=\min(\ell,1-\ell),
+ \quad b=0
+$$
+with real nonnegative first amplitude. It is feasible since $a\le m$, $a\le1/2$ and $m+a\le1$. The first curve is $(m+a\cos s)/2$. The difference between $s=0$ and $s=\pi$ is exactly $a$. [Lean verifies](../../explainer/index.html#proof/ClockNetwork.EnergyShell.attain) stationarity, separability, local privacy, actual energy leakage and equality with the bound.
+
+Thus the coefficient one for joint events cannot be reduced. The argument leaves the best universal constant for **unfiltered** measurements with support on other energy sectors open.
+
+**Files** [ClockEnergyShellCeiling.lean](ClockEnergyShellCeiling.lean) · [ClockEnergyShellExample.lean](ClockEnergyShellExample.lean) · [ClockEnergyShellReadout.lean](ClockEnergyShellReadout.lean) · [ClockEnergyShellSharp.lean](ClockEnergyShellSharp.lean)
