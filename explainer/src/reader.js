@@ -157,7 +157,8 @@
     [630, "Counting degrees"], [631, "Required sign"],
     [632, "Pair and triple"], [633, "Building a sign"], [634, "Budget test"],
     [635, "Counting changes"], [636, "Exact list cost"],
-    [637, "Mirror limits"], [638, "Cuts at a limit"], [639, "Uniform cost"]
+    [637, "Mirror limits"], [638, "Cuts at a limit"], [639, "Uniform cost"],
+    [640, "Unknown spacing"], [641, "Four-port block"], [642, "One reader"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

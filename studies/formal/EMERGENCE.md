@@ -14256,3 +14256,60 @@ $$
 Thus the count is [automatically bounded](../../explainer/index.html#proof/ClockNetwork.PortSet.bounded). Also any finite strictly ordered list in the closure with active populations can be [approximated by actual candidates](../../explainer/index.html#proof/ClockNetwork.PortSet.approximate), preserving order and all signs. Hence [the change bound is identical](../../explainer/index.html#proof/ClockNetwork.PortSet.bound_closure). Apply the [uniform polynomial criterion](../../explainer/index.html#emergence/634) on the closure. If instead the closure contains an obstruction, no finite number of extra ports gives a uniform advantage.
 
 **Files** [ClockPortSetClosure.lean](ClockPortSetClosure.lean) · [ClockPortSetCompact.lean](ClockPortSetCompact.lean)
+
+## 640. Reading the sign without knowing the spacing
+
+In the [previous construction](../../explainer/index.html#emergence/633) the detector could depend on the numerical clock step. Remove that information. The reader still knows the port labels $0,1,2$ and knows the dates are equally spaced. The same fixed effect now has to work for all $0<t<\pi$, with both signs, every allowed common frame and any real origin. Repeated labels mean fresh preparations at the same date. The unknown population $p$ and spacing $t$ are shared across all inputs of a trial.
+
+Let $r=p(1-p)$ and $c=1-\cos t$. The [swap rates](../../explainer/index.html#proof/ClockNetwork.BlindStep.number) at one and two steps are
+$$
+ \begin{aligned}
+ a&=rc,\\
+ b&=r(1-\cos 2t).
+ \end{aligned}
+$$
+These are unchanged under reversal. The [signed triple](../../explainer/index.html#proof/ClockNetwork.BlindStep.triple) at $0,t,2t$ gives the bias
+$$
+ \frac{2\sin(t)c}{\sqrt{3}}\,r(1-2p).
+$$
+
+### How a rate enters the detector
+
+If the swap reports yes, use a sign reader on the remaining ports. If it reports no, use a fair coin. This [multiplies the bias](../../explainer/index.html#proof/ClockNetwork.BlindStep.Signal.use) by the yes rate. The [general branch](../../explainer/index.html#proof/ClockNetwork.BlindStep.Signal.branch) permits two different continuations. Mixing effects and reversing outputs realizes [sums](../../explainer/index.html#proof/ClockNetwork.BlindStep.Signal.add) and [scalar multiples](../../explainer/index.html#proof/ClockNetwork.BlindStep.Signal.smul) at sufficiently small scale. The overall scale is chosen in advance and works across the whole interval.
+
+**Files** [ClockBlindStepSignal.lean](ClockBlindStepSignal.lean) · [ClockBlindStepPair.lean](ClockBlindStepPair.lean) · [ClockBlindStepUse.lean](ClockBlindStepUse.lean) · [ClockBlindStepMix.lean](ClockBlindStepMix.lean)
+
+## 641. Four ports cancel an unknown calibration factor
+
+Take one block of four ports with labels $0,1,2,1$. With the [rates from the previous step](../../explainer/index.html#emergence/640), the following two identities are [verified in Lean](../../explainer/index.html#proof/ClockNetwork.BlindStep.identity).
+$$
+ \begin{aligned}
+ 2a-b/2&=rc^2,\\
+ a^2&=(rc^2)r .
+ \end{aligned}
+$$
+Both quantities have the **same positive prefactor** when $0<p<1$. One carries an extra power of the unknown overlap $r$. This gives the two choices needed in a polynomial recursion.
+
+### Use the same four inputs
+
+- Pair $0,1$ and $2,1$ separately to [multiply by $a^2$](../../explainer/index.html#proof/ClockNetwork.BlindStep.both).
+- Use the first pair alone to [multiply by $a$](../../explainer/index.html#proof/ClockNetwork.BlindStep.near), or [pair $0,2$ instead](../../explainer/index.html#proof/ClockNetwork.BlindStep.far) to multiply by $b$. Mixing and flipping outputs gives the first identity up to scale.
+
+The alternative [pairings](../../explainer/index.html#proof/ClockNetwork.BlindStep.labels) use one input layout. A permutation [preserves conservation](../../explainer/index.html#proof/ClockNetwork.BlindStep.moved) and [transports the probabilities](../../explainer/index.html#proof/ClockNetwork.BlindStep.action). We never divide by a noisy estimate or assume simultaneous access to all outcomes. The two block operations [supply the common factor](../../explainer/index.html#proof/ClockNetwork.BlindStep.step) and [supply the extra power](../../explainer/index.html#proof/ClockNetwork.BlindStep.times) as biases of single joint effects.
+
+**Files** [ClockBlindStepReorder.lean](ClockBlindStepReorder.lean) · [ClockBlindStepBlock.lean](ClockBlindStepBlock.lean) · [ClockBlindStepCalibrate.lean](ClockBlindStepCalibrate.lean)
+
+## 642. The cost of a reader that works at every step
+
+Let $k$ bound the number of changes on every ordered selection from the [population family](../../explainer/index.html#emergence/637). Assume no pure levels or actual population whose mirror is a limit. One fixed conserving detector on [$4k+3$ ports](../../explainer/index.html#proof/ClockNetwork.BlindStep.cost) then [succeeds](../../explainer/index.html#proof/ClockNetwork.BlindStep.upper) for every allowed population and step.
+
+For any admissible polynomial $P$ of degree at most $2k+4$, [induction on the number of blocks](../../explainer/index.html#proof/ClockNetwork.BlindStep.universal) gives the bias
+$$
+ \lambda\frac{2\sin(t)c}{\sqrt{3}}
+ (rc^2)^k P(p)
+$$
+for some constant $\lambda>0$. Use the [polynomial recursion](../../explainer/index.html#emergence/631), the [two block operations](../../explainer/index.html#emergence/641), and the signed triple. The [success proof](../../explainer/index.html#proof/ClockNetwork.BlindStep.implement) is pointwise, separately for both signs. The factor can become arbitrarily small as the step shrinks.
+
+The [known-step lower bound](../../explainer/index.html#proof/ClockNetwork.BlindStep.fixed) still applies by specializing a reader to any one possible step. Consequently the same families admit some finite reader whether the step is supplied or hidden. The [construction](../../explainer/index.html#proof/ClockNetwork.BlindStep.possible) even imposes exact conservation. The two port counts $3+2k$ and $3+4k$ arise from different calibration assumptions. An upper bound by itself does not prove the cost of removing that information.
+
+**Files** [ClockBlindStepPattern.lean](ClockBlindStepPattern.lean) · [ClockBlindStepReader.lean](ClockBlindStepReader.lean)

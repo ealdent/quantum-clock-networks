@@ -2499,3 +2499,12 @@ time	ClockPortSetCut	3,4,12,13,14	How do you choose a cut if the two ranges touc
 time	ClockPortSetBuild	3,4,12,13,14	How do you handle infinitely many possible states?	Induct on the finite number of runs and insert one factor per cut.
 time	ClockPortSetClosure	3,4,12,13,14	Can new changes appear only at a limit?	Every finite word on active limit populations is already realized in the original set.
 time	ClockPortSetCompact	3,4,12,13,14	Does uniform success demand more ports?	It uses the pointwise minimum whenever a finite uniform reader is possible.
+time	ClockBlindStepSignal	3,4,12,13,14	What if even the spacing is unknown?	One fixed signed response must work on the whole open interval.
+time	ClockBlindStepPair	3,4,12,13,14	What can a two-port test learn?	One- and two-step swap rates are independent of sign, frame and origin.
+time	ClockBlindStepUse	3,4,12,13,14	How does a rate multiply a bias?	Use independent remaining ports and condition on a binary pair test.
+time	ClockBlindStepMix	3,4,12,13,14	Can different detector responses be combined?	Finite real linear combinations are available up to a common small scale.
+time	ClockBlindStepReorder	3,4,12,13,14	Can the measurement pair existing ports differently?	Relabelling preserves the total energy and the resulting probabilities.
+time	ClockBlindStepBlock	3,4,12,13,14	Which four inputs are needed?	Use labels zero, one, two, one. Reuse the layout with different pairings.
+time	ClockBlindStepCalibrate	3,4,12,13,14	How does the unknown step drop out of the sign?	The two available multipliers have a common positive factor.
+time	ClockBlindStepPattern	3,4,12,13,14	How many ports does an unknown-step construction use?	One triple and one four-port block per change, with the labels fixed before choosing a step.
+time	ClockBlindStepReader	3,4,12,13,14	What is proved for all positive steps below half a period?	A single conserving detector beats chance for each sign separately at that budget.
