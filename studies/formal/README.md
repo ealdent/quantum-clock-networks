@@ -198,6 +198,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | Which unknown sources permit uniformly reliable sign estimation? | [Finite alternatives](ClockOddTrialFinite.lean), [continuous response](ClockOddTrialContinuity.lean), [closure criterion](ClockOddTrialUniform.lean) |
 | Can a more general joint reader bypass a limiting reflection? | [Entire trajectory](ClockOddPathRecord.lean), [obstruction](ClockOddPathGap.lean), [criterion](ClockOddPathClassification.lean) |
 | Can the repeated sign experiment be one conserving test? | [Operator construction](ClockBatchReadBranch.lean), [exact schedule](ClockBatchReadSchedule.lean), [confidence and port counts](ClockBatchReadResult.lean) |
+| What limits a joint detector on unknown qubit populations? | [Two origins](ClockPortPolyProduct.lean), [polynomial sign](ClockPortPolyWitness.lean), [degree recursion](ClockPortPolyReduce.lean) |
 | How much success does a single operator lose? | [Sharp bound](ClockCloningSingleResult.lean), [six levels](ClockCloningSingleSix.lean), [coherent combinations](check_clock_single.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.

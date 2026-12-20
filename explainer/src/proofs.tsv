@@ -2467,3 +2467,12 @@ time	ClockBatchReadStep	3,4,12,13,14	What does one fresh call cost in a fixed sc
 time	ClockBatchReadSchedule	3,4,12,13,14	What is the exact cost of compiling an empirical decision?	For m settings and n repetitions use exactly 3mn ports at the specified delays.
 time	ClockBatchReadRates	3,4,12,13,14	Are the sign probabilities preserved on the physical states?	Every allowed frame and origin, separate hidden preparations and both signs.
 time	ClockBatchReadResult	3,4,12,13,14	When can a single conserved joint effect achieve arbitrary confidence?	Equivalence with the closure criterion, with finite-menu and finite-catalogue budgets.
+time	ClockPortPolyDegree	3,4,12,13,14	What is meant by degree on the population interval?	A real polynomial need only agree with the physical response on the unit interval.
+time	ClockPortPolyParity	3,4,12,13,14	How do the two signs propagate through a tensor product?	Separate the even sum from the amplitude-weighted odd difference.
+time	ClockPortPolyProduct	3,4,12,13,14	How many degrees can a joint detector see?	The sum over two common origins has degree at most the number of ports.
+time	ClockPortPolyCell	3,4,12,13,14	What does a half turn do to a qubit?	Only the two coherence entries reverse sign.
+time	ClockPortPolyInput	3,4,12,13,14	Is this the actual stationary encoding?	Matching basis labels carry the logical state. All other entries vanish.
+time	ClockPortPolyBias	3,4,12,13,14	Why must the response have opposite signs at reflected populations?	Compare two origins in the identity frame with the sign-reversed experiment in an allowed frame.
+time	ClockPortPolyWitness	3,4,12,13,14	What does any successful measurement imply?	A real antisymmetric polynomial positive on the winning set, with degree at most the port count.
+time	ClockPortPolyPeel	3,4,12,13,14	Does division by the two endpoint factors preserve antisymmetry?	Cancel the polynomial factor before evaluating at the endpoints.
+time	ClockPortPolyReduce	3,4,12,13,14	How can a witness be built from the cubic and quadratic responses?	The witness that remains after subtracting the leading cubic and dividing by the quadratic has two fewer degrees.

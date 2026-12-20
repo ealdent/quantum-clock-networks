@@ -153,7 +153,8 @@
     [623, "First difference"], [624, "Unknown source"],
     [625, "Sampling noise"], [626, "Closure test"],
     [627, "Joint limits"],
-    [628, "Conditional tests"], [629, "One joint effect"]
+    [628, "Conditional tests"], [629, "One joint effect"],
+    [630, "Counting degrees"], [631, "Required sign"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

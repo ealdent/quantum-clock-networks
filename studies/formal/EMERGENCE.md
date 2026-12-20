@@ -14053,3 +14053,51 @@ $$
 For a [general finite menu](../../explainer/index.html#proof/ClockNetwork.BatchRead.confidence) replace the factor four by $2m$. This is an achievable count. The construction assumes the availability of the labelled dates. It does not explain how a device could supply them autonomously.
 
 **Files** [ClockBatchReadPlan.lean](ClockBatchReadPlan.lean) · [ClockBatchReadStep.lean](ClockBatchReadStep.lean) · [ClockBatchReadSchedule.lean](ClockBatchReadSchedule.lean) · [ClockBatchReadRates.lean](ClockBatchReadRates.lean) · [ClockBatchReadResult.lean](ClockBatchReadResult.lean)
+
+## 630. How can unknown populations raise the cost of reading a sign?
+
+The [confidence construction](../../explainer/index.html#emergence/629) uses many copies. Now ask for the smallest number of ports to obtain **any strict advantage**, however small. On the two-level hardware of the [reflected example](../../explainer/index.html#emergence/618), write the preparation as
+$$
+ |\psi_p\rangle=\sqrt{1-p}|0\rangle
+       +\sqrt p\,|1\rangle .
+$$
+The lab receives its stationary encoding and uses the two logical energies 0 and 1. The same unknown $p$ applies on every port. The observer may specify any $m$ offsets, including repeats, and act jointly on the entire list. Test the list against the negated list with equal prior odds for each fixed source, origin and conserving frame.
+
+### Two origins suffice for a degree bound
+
+Take the identity frame and just two possible origins, 0 and $\pi$. Their half-turn negates the [off-diagonal terms](../../explainer/index.html#proof/ClockNetwork.PortPoly.explicit) without changing populations. Every [physical matrix entry](../../explainer/index.html#proof/ClockNetwork.PortPoly.affine) has the form
+$$
+ A+pB\pm w C,\qquad w=\sqrt{p(1-p)}.
+$$
+The three complex coefficients depend on the entry and the offset. The sign is **common to all copies**.
+
+For a product of $j$ entries, let $U$ be the sum over those two signs and $V$ the difference times $w$. On appending another entry the [even](../../explainer/index.html#proof/ClockNetwork.PortPoly.even_step) and [odd](../../explainer/index.html#proof/ClockNetwork.PortPoly.odd_step) expressions update by
+$$
+ \begin{aligned}
+ U'&=(A+pB)U+CV,\\
+ V'&=(A+pB)V+w^2CU.
+ \end{aligned}
+$$
+Since $w^2$ has degree two, $U,V$ have degrees at most $j,j+1$ by induction. The joint density matrix uses products of $m$ entries. Apply the detector and sum the diagonal. The [sum of its two yes rates](../../explainer/index.html#proof/ClockNetwork.PortPoly.readout) is a real polynomial of degree at most $m$ on the population interval. This argument allows any joint effect, with no symmetry imposed on the detector.
+
+**Files** [ClockPortPolyDegree.lean](ClockPortPolyDegree.lean) · [ClockPortPolyParity.lean](ClockPortPolyParity.lean) · [ClockPortPolyProduct.lean](ClockPortPolyProduct.lean) · [ClockPortPolyCell.lean](ClockPortPolyCell.lean) · [ClockPortPolyInput.lean](ClockPortPolyInput.lean)
+
+## 631. A polynomial that every successful detector must supply
+
+Let $B(p)$ be the [two-origin sum](../../explainer/index.html#emergence/630) of forward yes rates minus the same sum for reversed delays. If a detector wins for population $p$ at every origin and frame, then $B(p)>0$. The [reflection identity](../../explainer/index.html#proof/ClockNetwork.PortPoly.swapped) also forces $B(1-p)<0$. Indeed each of the two trials at population $1-p$ agrees with a sign-reversed trial at population $p$ in a different allowed frame. This comparison uses the worst-frame guarantee.
+
+Take the antisymmetric part, without a factor of two,
+$$
+ P(p)=B(p)-B(1-p).
+$$
+For **one fixed detector** the [same polynomial](../../explainer/index.html#proof/ClockNetwork.PortPoly.witness) must be positive at every population for which it wins. Its degree is at most the number of ports. Its [mandatory roots](../../explainer/index.html#proof/ClockNetwork.PortPoly.Witness.endpoints) are 0, $1/2$ and 1. A single occupied level shows no motion, and equal populations are their own reflection. This recovers the [three-port lower bound](../../explainer/index.html#proof/ClockNetwork.PortPoly.Witness.small) for even one winnable source.
+
+### What can two more ports accomplish?
+
+Write $r=p(1-p)$ and $h=r(1-2p)$. [Factor out](../../explainer/index.html#proof/ClockNetwork.PortPoly.Witness.factor) the two endpoint roots. The quotient $Q$ still changes sign under reflection. Subtract $Q(0)(1-2p)$ to remove its endpoint values. The result $R$ again satisfies the same three root and reflection constraints. The [recursion](../../explainer/index.html#proof/ClockNetwork.PortPoly.Witness.reduce) is
+$$
+ P(p)=a h+rR(p),\qquad a=Q(0).
+$$
+Starting with a degree budget of at least three, the next budget is two smaller. This suggests measuring the signed cubic $h$ with three ports and the unsigned quadratic $r$ with two more at each step.
+
+**Files** [ClockPortPolyBias.lean](ClockPortPolyBias.lean) · [ClockPortPolyWitness.lean](ClockPortPolyWitness.lean) · [ClockPortPolyPeel.lean](ClockPortPolyPeel.lean) · [ClockPortPolyReduce.lean](ClockPortPolyReduce.lean)
