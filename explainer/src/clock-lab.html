@@ -23,6 +23,8 @@
       <button data-lab="monitor" aria-pressed="false">Pointer and light</button>
       <button data-lab="reservoir" aria-pressed="false">Finite reference</button>
       <button data-lab="spectrum" aria-pressed="false">28 energies</button>
+      <button data-lab="storage" aria-pressed="false">Shifted energies</button>
+      <button data-lab="arithmetic" aria-pressed="false">Independent gaps</button>
     </div>
     <div data-pane="records">
       <h3>Can you recover the arrows?</h3>
@@ -996,6 +998,11 @@
         <strong id="reservoirPrice"></strong>
         <span id="reservoirRule"></span>
       </div>
+      <details id="capacityDetails">
+        <summary>Exact count for the reduced state</summary>
+        <p>One vector for each of <strong id="capacityExact"></strong> occupied energies. This input needs <strong id="capacityBits"></strong> qubits of capacity if encoded exactly. A different input could still achieve the same score.</p>
+        <p>The dimension divided by <i>n</i><sup>18</sup> is <strong id="capacityRatio"></strong>. The <a href="#emergence/218">limiting ratio</a> is 40,230.</p>
+      </details>
       <small>Unit coupling, known second setting, full visibility. Each step down the chart is a tenfold improvement. The cost is for <a href="#emergence/176">one fixed Hamiltonian</a>. Changing the source can require new joint effects. The <a href="#time?lab=apparatus">necessary spread</a> applies only at the stated accuracy.</small>
       <div class="lab-footer">
         <a href="#emergence/177">Energy transfer</a>
@@ -1010,7 +1017,10 @@
         <a href="#emergence/196">Storage</a>
         <a href="#emergence/199">Count</a>
         <a href="#emergence/200">Guarantee</a>
-        <a href="#check/time/check_clock_compressed">Reduction test →</a>
+        <a href="#check/time/check_clock_compressed">Reduction test</a>
+        <a href="#emergence/216">Coincidences</a>
+        <a href="#emergence/219">Minimum</a>
+        <a href="#check/time/check_clock_capacity">Reconstruction test →</a>
       </div>
     </div>
     <div data-pane="spectrum" hidden>
@@ -1057,6 +1067,104 @@
         <a href="#emergence/189">Roots</a>
         <a href="#emergence/190">Moments</a>
         <a href="#check/time/check_clock_spectrum">Test →</a>
+      </div>
+    </div>
+    <div data-pane="storage" hidden>
+      <h3>Why does an accurate reading need so many energies?</h3>
+      <p>Try a two-state question first. The system can give one energy unit to its reference. A good detector must keep that exchange hard to spot. Compare the reference with a copy shifted one step to the right.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="storageChart" viewBox="0 0 340 246" role="img" aria-labelledby="storageTitle"></svg>
+          <figcaption><span class="clock-solid">▮ Original</span><span class="clock-warm">○ Shifted by one</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="storageN">Energy levels <output id="storageCount" for="storageN"></output></label>
+          <input type="range" id="storageN" min="1" max="32" value="8">
+          <div class="lab-row">
+            <button data-gap-length="1">1</button>
+            <button data-gap-length="4">4</button>
+            <button data-gap-length="8">8</button>
+            <button data-gap-length="32">32</button>
+          </div>
+          <fieldset>
+            <legend>Reference amplitudes</legend>
+            <div class="lab-row">
+              <button data-gap-profile="flat">Flat</button>
+              <button data-gap-profile="curved">Tapered</button>
+            </div>
+          </fieldset>
+          <p id="storageShape"></p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Probability overlap</dt><dd id="storageCommon"></dd></div>
+        <div><dt>Moved mass</dt><dd id="storageMoved"></dd></div>
+        <div><dt>Amplitude overlap</dt><dd id="storageAmplitude"></dd></div>
+        <div><dt>Worst error</dt><dd id="storageError"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="storageStatus"></strong><span id="storageWhy"></span>
+      </div>
+      <p>Here the detector asks whether the two energies occur in their equal, in-phase superposition. Its largest error on any input is half the missing <em>amplitude</em> overlap. The moved <em>probability</em> is the best change an energy event can detect.</p>
+      <small>This example has one energy gap. The completion light on the coupled clock connects many gaps at once. One auxiliary state has to work for all of them.</small>
+      <div class="lab-footer">
+        <a href="#emergence/201">Reading a bit</a>
+        <a href="#emergence/202">Two errors</a>
+        <a href="#emergence/203">Energy shift</a>
+        <a href="#emergence/204">Count states</a>
+        <a href="#emergence/206">Clock gaps</a>
+        <a href="#check/time/check_clock_storage">Matrix test →</a>
+      </div>
+    </div>
+    <div data-pane="arithmetic" hidden>
+      <h3>Do all 18 gaps count independently?</h3>
+      <p>The six polynomials give six families of roots. A successful step moves the chosen family enough to solve for its coefficients, while keeping every later family fixed. Pick a family in proof order, then vary the number of applications of the prime-power map.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="arithmeticChart" viewBox="0 0 340 278" role="img" aria-labelledby="arithmeticTitle"></svg>
+          <figcaption>Polynomial coefficients modulo the selected prime. The columns run from 1 to the highest retained power of X.</figcaption>
+        </figure>
+        <div class="lab-controls">
+          <fieldset>
+            <legend>Root family in proof order</legend>
+            <div class="lab-row">
+              <button data-gap-family="0">f₀</button>
+              <button data-gap-family="3">f₃</button>
+              <button data-gap-family="5">f₅</button>
+              <button data-gap-family="1">f₁</button>
+              <button data-gap-family="2">f₂</button>
+              <button data-gap-family="4">f₄</button>
+            </div>
+          </fieldset>
+          <label for="arithmeticK">Applications <output id="arithmeticPower" for="arithmeticK"></output></label>
+          <input type="range" id="arithmeticK" min="1" max="30" value="4">
+          <div class="lab-row">
+            <button data-gap-step="chosen">Proof value</button>
+            <button data-gap-step="short">One fewer</button>
+            <button data-gap-step="zero">Fix all</button>
+          </div>
+          <p id="arithmeticRest"></p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Prime</dt><dd id="arithmeticPrime"></dd></div>
+        <div><dt>Target period</dt><dd id="arithmeticPeriod"></dd></div>
+        <div><dt>Determinant</dt><dd id="arithmeticDet"></dd></div>
+        <div><dt>Later families fixed</dt><dd id="arithmeticFixed"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="arithmeticStatus"></strong><span id="arithmeticWhy"></span>
+      </div>
+      <p>The first row uses the zero sum of the coefficients after removing the trace. Each other row compares an iterated power of X with its image after the chosen number of extra applications. A nonzero determinant makes the equations independent. In each step we set aside the families already solved.</p>
+      <small>All six proof settings pass. Together with the integer trace equations, this leaves 18 independent directions. Each costs a factor of 1/√ε in dimension. The resulting power of nine applies to a conserved reading of the completion light on every input.</small>
+      <div class="lab-footer">
+        <a href="#emergence/208">The result</a>
+        <a href="#emergence/209">Trace test</a>
+        <a href="#emergence/210">Prime maps</a>
+        <a href="#emergence/211">Matrix proof</a>
+        <a href="#emergence/213">All six steps</a>
+        <a href="#emergence/215">Scope</a>
+        <a href="#check/time/check_clock_arithmetic">Integer test →</a>
       </div>
     </div>
   </section>

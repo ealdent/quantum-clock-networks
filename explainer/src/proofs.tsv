@@ -1074,3 +1074,81 @@ time	ClockCompressedRange	3,4,12,13,14	Control the remaining rational coordinate
 time	ClockCompressedSharpSize	3,4,12,13,14	Prove the conditional labels determine the exact input energy.	The count bounds the dimension from above.
 time	ClockCompressedRate	3,4,12,13,14	Bound the storage by a ninth power of inverse tolerance.	The constant includes the number of answers.
 time	ClockCompressedPhysical	3,4,12,13,14	Meet the error, variance and dimension bounds with a single compressed reference.	The commuting measurement may depend on the fixed law.
+time	ClockStorageQuestion	3,4,12,13,14	Specify a sharp projector and its worst probability error on all inputs.	Uncorrelated finite reference and a joint binary effect.
+time	ClockStorageLight	3,4,12,13,14	Use the actual completion projector and set up a matching upper and lower bound.	The upper bound uses the fixed clock law.
+time	ClockStoragePhysical	3,4,12,13,14	Lift 18 visible differences and exclude an exact finite reading.	The conditional power law asks for independence of the listed gaps.
+time	ClockStorageError	3,4,12,13,14	Bound the squared discrepancy by the two probabilities of a wrong answer.	Uses sharpness of the target and positivity of both outcomes.
+time	ClockStorageLaw	3,4,12,13,14	Shift a finite energy distribution and group coincident labels.	The finite set used for counting can include unoccupied levels.
+time	ClockStorageProbability	3,4,12,13,14	Build the reference vector restricted to an energy event.	Retains phases within each energy.
+time	ClockStoragePieces	3,4,12,13,14	Resolve the product input by total energy.	The system factor is a single energy vector.
+time	ClockStorageCrossing	3,4,12,13,14	Move a total energy filter across the joint effect.	Requires exact conservation.
+time	ClockStorageEstimate	3,4,12,13,14	Bound the two matrix elements of the vector error.	Uses Cauchy and the norm of the filtered input.
+time	ClockStorageDisplacement	3,4,12,13,14	Relate the filter probabilities to the two vector errors.	Only a nonzero off-diagonal target element can constrain a shift.
+time	ClockStorageVisible	3,4,12,13,14	Turn a visible transition into a total variation bound.	The matrix element fixes the constant.
+time	ClockStorageMovement	3,4,12,13,14	Add total variation bounds for successive displacements.	One reference law must serve all transitions.
+time	ClockStoragePacking	3,4,12,13,14	Count hits of the original energy set by different translates.	Requires distinct shifts, with no minimum distance.
+time	ClockStorageGrid	3,4,12,13,14	Make a finite box of translations from independent gaps.	Independence is over the integers.
+time	ClockStorageSupport	3,4,12,13,14	Combine the count with the per-transition displacement inequalities.	One nonzero transition excludes perfect finite calibration.
+time	ClockStoragePower	3,4,12,13,14	Choose the side length and derive the lower bound for positive error.	The prefactor depends on the selected matrix elements.
+time	ClockStorageBright	3,4,12,13,14	Rule out zero stored amplitude except at the dark value of the block.	The modes used have legal flag support.
+time	ClockStorageStored	3,4,12,13,14	Evaluate the completion projection on a pair of legal modes.	The two modes have the same block data.
+time	ClockStorageFactors	3,4,12,13,14	Show all six polynomial factors avoid the dark value.	Use zero as the first anchor and a root for each later anchor.
+time	ClockStorageList	3,4,12,13,14	List 18 differences in increasing spectrum index notation.	This establishes visibility separately from independence.
+time	ClockStorageLift	3,4,12,13,14	Construct the physical modes for every normalized choice of sources.	At least two ticks are needed for perpendicular directions.
+time	ClockStorageFree	3,4,12,13,14	Keep a nonzero matrix element inside a single free-energy sector.	Both operators commute with the free energy.
+time	ClockStorageBinary	3,4,12,13,14	Realize the projector and its complement as a two-answer measurement.	Uniform fallback can change a yes probability by at most one half.
+time	ClockStorageUpper	3,4,12,13,14	Use the compressed reference to calibrate both answers on every input.	The ideal question must commute with the free energy.
+time	ClockStorageMinimum	3,4,12,13,14	Minimize the dimension over all finite reference spaces and Hamiltonians.	Only use the minimum when a feasible reference exists.
+time	ClockArithmeticClock	3,4,12,13,14	Combine the exact 18-gap calculation with the physical reference bounds.	The power is sharp for a calibrated binary projector at a fixed law.
+time	ClockArithmeticCenter	3,4,12,13,14	Subtract each row mean with a common integer denominator.	Only the known trace enters the remainder.
+time	ClockArithmeticTraces	3,4,12,13,14	Recover the six exact traces in the order used for compression.	The root order is inherited from the common spectrum.
+time	ClockArithmeticRelations	3,4,12,13,14	Prove that the trace identities generate all integer relations.	The coefficients attach to the 23 nonlinear roots and one unit.
+time	ClockArithmeticIntegral	3,4,12,13,14	Check monicity and integrality from each defining polynomial.	Uses the polynomial identities over the integers.
+time	ClockArithmeticPlace	3,4,12,13,14	Adjoin the finite list and take its Galois closure.	The embedding keeps the specified complex values.
+time	ClockArithmeticLevels	3,4,12,13,14	Put all 28 real energies into the same ring of integers.	Both the levels and their images remain distinct.
+time	ClockArithmeticFrobenius	3,4,12,13,14	Obtain a common arithmetic Frobenius map above a rational prime.	Uses a finite Galois extension and a prime ideal above the chosen prime.
+time	ClockArithmeticOrbit	3,4,12,13,14	Compute iterated reductions and transport integer combinations.	The same map acts on every root.
+time	ClockArithmeticFamilies	3,4,12,13,14	Check integer difference quotients and six Bézout identities.	The displayed constants need only be prime to the chosen primes.
+time	ClockArithmeticSeparate	3,4,12,13,14	Prove separation and lift fixed residues to fixed roots.	Separation is only required within each factor.
+time	ClockArithmeticMatrix	3,4,12,13,14	Form homogeneous equations by iterating the same map on a fixed row.	One equation comes from the zero coefficient sum.
+time	ClockArithmeticRank	3,4,12,13,14	Recover a Vandermonde matrix after reduction and certify full rank before reduction.	Uses an explicit left matrix over the residue ring.
+time	ClockArithmeticPower	3,4,12,13,14	Compute repeated Frobenius powers at bounded polynomial degree.	Returns of a root imply returns at every multiple of that period.
+time	ClockArithmeticTest	3,4,12,13,14	Combine the fixed rows and rank tests for one elimination.	Every later root must be fixed by the selected power.
+time	ClockArithmeticSevenA	3,4,12,13,14	Reduce the orbit of f0 in characteristic 7 and verify return at step 3.	The calculation concerns roots in this characteristic.
+time	ClockArithmeticSevenB	3,4,12,13,14	Reduce the orbit of f1 in characteristic 7 and verify return at step 2.	The calculation concerns roots in this characteristic.
+time	ClockArithmeticSevenC	3,4,12,13,14	Reduce the orbit of f2 in characteristic 7 and verify return at step 4.	The calculation concerns roots in this characteristic.
+time	ClockArithmeticSevenD	3,4,12,13,14	Reduce the orbit of f3 in characteristic 7 and verify return at step 4.	The calculation concerns roots in this characteristic.
+time	ClockArithmeticSevenE	3,4,12,13,14	Reduce the orbit of f4 in characteristic 7 and verify return at step 4.	The calculation concerns roots in this characteristic.
+time	ClockArithmeticSevenF	3,4,12,13,14	Reduce the orbit of f5 in characteristic 7 and verify return at step 2.	The calculation concerns roots in this characteristic.
+time	ClockArithmeticInverseSevenA	3,4,12,13,14	Recover all 3 monomials for f0 at step 4 modulo 7.	Applies to each root of the target factor.
+time	ClockArithmeticInverseSevenE	3,4,12,13,14	Recover all 4 monomials for f4 at step 1 modulo 7.	Applies to each root of the target factor.
+time	ClockArithmeticElevenB	3,4,12,13,14	Reduce the orbit of f1 in characteristic 11 and verify return at step 2.	The calculation concerns roots in this characteristic.
+time	ClockArithmeticElevenC	3,4,12,13,14	Reduce the orbit of f2 in characteristic 11 and verify return at step 2.	The calculation concerns roots in this characteristic.
+time	ClockArithmeticElevenD	3,4,12,13,14	Reduce the orbit of f3 in characteristic 11 and verify return at step 5.	The calculation concerns roots in this characteristic.
+time	ClockArithmeticElevenE	3,4,12,13,14	Reduce the orbit of f4 in characteristic 11 and verify return at step 2.	The calculation concerns roots in this characteristic.
+time	ClockArithmeticElevenF	3,4,12,13,14	Reduce the orbit of f5 in characteristic 11 and verify return at step 3.	The calculation concerns roots in this characteristic.
+time	ClockArithmeticNineteenB	3,4,12,13,14	Reduce the orbit of f1 in characteristic 19 and verify return at step 3.	The calculation concerns roots in this characteristic.
+time	ClockArithmeticNineteenC	3,4,12,13,14	Reduce the orbit of f2 in characteristic 19 and verify return at step 5.	The calculation concerns roots in this characteristic.
+time	ClockArithmeticNineteenE	3,4,12,13,14	Reduce the orbit of f4 in characteristic 19 and verify return at step 2.	The calculation concerns roots in this characteristic.
+time	ClockArithmeticInverseElevenD	3,4,12,13,14	Recover all 5 monomials for f3 at step 6 modulo 11.	Applies to each root of the target factor.
+time	ClockArithmeticInverseElevenF	3,4,12,13,14	Recover all 3 monomials for f5 at step 2 modulo 11.	Applies to each root of the target factor.
+time	ClockArithmeticInverseNineteenB	3,4,12,13,14	Recover all 3 monomials for f1 at step 10 modulo 19.	Applies to each root of the target factor.
+time	ClockArithmeticInverseNineteenC	3,4,12,13,14	Recover all 5 monomials for f2 at step 2 modulo 19.	Applies to each root of the target factor.
+time	ClockArithmeticSchedule	3,4,12,13,14	Certify the six powers which isolate one family at a time.	A different prime can be used on the next relation.
+time	ClockArithmeticEliminate	3,4,12,13,14	Use the six tests successively to force the zero-sum blocks and remainder to vanish.	Requires Frobenius lifts at 7, 11 and 19.
+time	ClockArithmeticBlocks	3,4,12,13,14	Verify distinctness and polynomial identities for the six ordered lists.	Uses the same index rows as the reference code.
+time	ClockArithmeticTransfer	3,4,12,13,14	Lift a real equation to the ring of integers containing all the roots.	The embedding into the complex numbers is injective.
+time	ClockArithmeticCoefficients	3,4,12,13,14	Expand the 18 gaps into their six coefficient vectors.	Only the first family uses zero as its anchor.
+time	ClockArithmeticIndependent	3,4,12,13,14	Show all 18 coefficients vanish in every integer relation.	The sum of the first three roots is nonzero.
+time	ClockArithmeticQubits	3,4,12,13,14	Translate a dimension power law into matching qubit bounds at dyadic precision.	Bounds input capacity up to a fixed additive constant.
+time	ClockCapacityDifference	3,4,12,13,14	Split a collision into integer and nonlinear parts.	The nonzero coupling can be canceled.
+time	ClockCapacityEquality	3,4,12,13,14	Prove that equality of the records is necessary and sufficient for an energy collision.	The normalization removes exactly the common shifts.
+time	ClockCapacityCoins	3,4,12,13,14	Fill a contiguous interval with the five integer levels.	Handles the one-slot case as well.
+time	ClockCapacityArray	3,4,12,13,14	Reconstruct all 28 positions from the six translated tuples and five individual entries.	Uses the common sorted order.
+time	ClockCapacityAmount	3,4,12,13,14	Compute the final rational coordinate after reversing negative weights.	The first quintic shifts the lower endpoint.
+time	ClockCapacityFill	3,4,12,13,14	Prove surjectivity of the array-to-label map.	The step of two cannot leave a missing integer.
+time	ClockCapacityExact	3,4,12,13,14	Count the real energy values exactly and isolate zero coupling.	This is the dimension of the specific compressed reference.
+time	ClockCapacityBounds	3,4,12,13,14	Squeeze the exact energy count between neighboring eighteenth powers.	Uses a nonzero coupling and positive length.
+time	ClockCapacityLimit	3,4,12,13,14	Compute the exact leading coefficient of the count.	The independent variable is ladder length.
+time	ClockCapacityWitness	3,4,12,13,14	Show every occupied output energy must occur in the input spectrum.	Requires an exact state-preserving intertwiner.
+time	ClockCapacityOptimal	3,4,12,13,14	Prove minimality of one direction per energy and the exact qubit capacities.	An alternative detector need not represent this state.

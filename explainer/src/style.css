@@ -584,6 +584,7 @@ video { display:block; width:100%; max-height:70vh; aspect-ratio:16/9; border-ra
 .lab-row button { font-size:12.5px; flex:1 1 auto; padding:5px 8px; min-height:36px; }
 .clock-lab .lab-check { justify-content:flex-start; gap:7px; margin:8px 0; min-height:32px; cursor:pointer; }
 .clock-lab input[type=checkbox] { width:17px; height:17px; margin:0; accent-color:var(--sea); }
+#capacityExact { overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
 .clock-lab details { margin:10px 0; border-color:#c9dad1; }
 .clock-lab summary { padding:10px 0; font-size:14px; }
 .lab-select { display:grid; gap:7px; grid-template-columns: .7fr .95fr 1.4fr; margin:6px 0 16px; }
@@ -620,7 +621,7 @@ video { display:block; width:100%; max-height:70vh; aspect-ratio:16/9; border-ra
   .lab-stat { padding:10px; }
 }
 
-#selectionChart text, #copyChart text, #tripleChart text, #offsetChart text, #couplingChart text, #flagChart text, #apparatusChart text, #universalChart text, #toleranceChart text, #eventChart text, #monitorChart text, #reservoirChart text, #spectrumChart text { font:550 14px var(--sans); }
+#selectionChart text, #copyChart text, #tripleChart text, #offsetChart text, #couplingChart text, #flagChart text, #apparatusChart text, #universalChart text, #toleranceChart text, #eventChart text, #monitorChart text, #reservoirChart text, #spectrumChart text, #storageChart text, #arithmeticChart text { font:550 14px var(--sans); }
 #tripleGrid, #offsetDetails { margin-top:14px; }
 #couplingChart text.left { text-anchor:start; }
 #couplingChart text.right { text-anchor:end; font-variant-numeric:tabular-nums; }

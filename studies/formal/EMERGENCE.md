@@ -14,7 +14,7 @@ Suppose a single state describes the whole network and never changes under its H
 
 The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two writes, a flip and an order. Here a local rule decides **which configurations are coupled**, without a list of events or a designated first site. A history means a pattern of mutually consistent records. The amplitudes refer to configurations, not to a random movie of configurations.
 
-### Twenty-three tests
+### Twenty-five tests
 
 1. **Selection.** Include inconsistent records and cycles in the basis. Does the lowest energy force a consistent order? [Yes for one local flip rule](../../explainer/index.html#emergence/4). Yet the [range of its responses](../../explainer/index.html#emergence/6) is severely limited.
 2. **Accessible order.** Can distant inputs matter and can we deduce direction after hiding the clocks? On a frustrated ring the answer depends on which records are accessible. [Keeping settings](../../explainer/index.html#proof/ClockNetwork.Records.certified_limit) gives a limiting mean of two certified arrows per three sites. [Hiding them](../../explainer/index.html#proof/ClockNetwork.Records.output_law) can erase every clue to the origin.
@@ -50,6 +50,10 @@ The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two
 22. **Using fewer ladders.** Can one auxiliary state work across different interventions? Yes. [One ladder per distinct preparation energy](../../explainer/index.html#time?lab=reservoir) preserves the scores and fixes the energy spread. The measuring operators still depend on which source is present.
 
 23. **Counting storage.** Can the auxiliary state use less space without changing the answers? [Grouping its equal energies](../../explainer/index.html#emergence/196) preserves calibration and gives an explicit bound on the dimension.
+
+24. **Calibrating one bit.** Can a finite auxiliary state reproduce the ideal light on every input? [One visible gap](../../explainer/index.html#time?lab=storage) rules out zero error. [Independent gaps](../../explainer/index.html#emergence/204) force the dimension to grow as accuracy increases.
+
+25. **The price of a calibrated reading.** How many independent gaps really count? [Six exact tests](../../explainer/index.html#time?lab=arithmetic) certify 18. The smallest reference dimension [scales as the inverse ninth power of the error](../../explainer/index.html#emergence/208).
 
 ### What is given at the start?
 
@@ -5455,7 +5459,7 @@ The [six-tick comparison](../../explainer/index.html#time?lab=reservoir) uses $n
 | Array | $4.396\times10^{72}$ | $5.739\times10^{67}$ |
 | Reduced | $1.964\times10^{51}$ | $1.406\times10^{48}$ |
 
-The reduced entries are upper bounds. The [exact integers](../../explainer/index.html#proof/ClockNetwork.Compressed.guess_dimension) for guessing and [binary contrast](../../explainer/index.html#proof/ClockNetwork.Compressed.event_dimension) fit in spaces of 171 and 160 qubits respectively. This is a dimension comparison. A qubit count alone says nothing about the difficulty of preparing the state, implementing its Hamiltonian or accessing the whole clock for the final measurement.
+The reduced counts are [proved exact](../../explainer/index.html#emergence/217) before rounding. The [exact integers](../../explainer/index.html#proof/ClockNetwork.Compressed.guess_dimension) for guessing and [binary contrast](../../explainer/index.html#proof/ClockNetwork.Compressed.event_dimension) fit in spaces of 171 and 160 qubits respectively. This is a dimension comparison. These capacities are [minimal for an exact copy](../../explainer/index.html#emergence/219). A qubit count alone says nothing about the difficulty of preparing the state, implementing its Hamiltonian or accessing the whole clock for the final measurement.
 
 ### The relevant size
 
@@ -5545,7 +5549,7 @@ $$
  &+2t^5 B_3^3 B_4 B_5 .
  \end{aligned}
 $$
-The [dimension is at most this count](../../explainer/index.html#proof/ClockNetwork.Compressed.smaller). At $n=2$ the bound is 72,318,071. The original array has 268,435,456 basis states. At $n=1$ both counts give one.
+The [dimension is at most this count](../../explainer/index.html#proof/ClockNetwork.Compressed.smaller). A [later argument](../../explainer/index.html#emergence/216) proves equality at nonzero coupling. At $n=2$ the count is 72,318,071. The original array has 268,435,456 basis states. At $n=1$ both counts give one.
 
 **Files** [ClockCompressedShapes.lean](ClockCompressedShapes.lean) · [ClockCompressedWidths.lean](ClockCompressedWidths.lean) · [ClockCompressedLabels.lean](ClockCompressedLabels.lean) · [ClockCompressedRows.lean](ClockCompressedRows.lean) · [ClockCompressedRange.lean](ClockCompressedRange.lean) · [ClockCompressedSharpSize.lean](ClockCompressedSharpSize.lean)
 
@@ -5561,10 +5565,458 @@ $$
  D\varepsilon^9 &\le 40230(10m)^9.
  \end{aligned}
 $$
-Here $D$ is the dimension of the reference input. The first inequality bounds every event probability error on every input. The [power of nine](../../explainer/index.html#proof/ClockNetwork.Compressed.ninth) comes from eighteen integer coordinates and a quadratic overlap estimate. This construction on its own supplies no lower bound on the storage required by another detector.
+Here $D$ is the dimension of the reference input. The first inequality bounds every event probability error on every input. The [power of nine](../../explainer/index.html#proof/ClockNetwork.Compressed.ninth) comes from eighteen integer coordinates and a quadratic overlap estimate. For a sharp binary question there is a [complementary lower bound](../../explainer/index.html#emergence/201) on the storage required by any detector.
 
 ### Checks on the construction
 
 The [independent calculation](../../explainer/index.html#check/time/check_clock_compressed) pulls back four joint effects from dimension 21 to 12 on a small system and preserves their full complex response matrices. Retaining just the first basis state at each energy fails this check. The program also enumerates tuples in each family at lengths one through six, combines histograms by remaining room and verifies the exact counts at lengths 263 and 393. It checks energy reconstruction for randomly sampled positions against the numerical roots.
 
 **Files** [ClockCompressedRate.lean](ClockCompressedRate.lean) · [ClockCompressedPhysical.lean](ClockCompressedPhysical.lean) · [check_clock_compressed.py](check_clock_compressed.py)
+
+## 201. Can a finite reference read the completion light?
+
+The light is a single bit. Its ideal yes probability is the total weight in all words with completion bit 1. A reader that always says yes will pass if we only hand it completed runs. To test it as a measuring device, ask for the right probability **on every input**, including superpositions of finished and unfinished states.
+
+Fix the clock Hamiltonian $H=F+aK$ and its two source states. The detector has a finite, separately prepared reference with Hamiltonian $R$ and unit vector $r$. Its joint yes effect $T$ is a positive contraction obeying
+$$
+ [T,H\otimes I+I\otimes R]=0.
+$$
+Let $Vu=u\otimes r$. Write $P$ for the ideal projector of the light. The [error condition](../../explainer/index.html#source/studies/formal/ClockStorageQuestion.lean) is
+$$
+ |\langle Vu,T Vu\rangle-\langle u,Pu\rangle|
+ \le \varepsilon\|u\|^2.
+$$
+The same $T$ and $r$ must work for all $u$. The reference can be used up. $D$ counts its Hilbert space dimension before use. The model allows arbitrary energy spacings and degeneracies. It does not charge for implementing the conserved effect.
+
+### What changes when we ask for a bit?
+
+A binary projector can be much harder to implement than a score on a particular family of inputs. With two or more ticks and nonzero coupling, [no finite reference reads this bit perfectly](../../explainer/index.html#proof/ClockNetwork.Storage.no_perfect). One transition already proves that. Many independent transitions give a [power law for the dimension](../../explainer/index.html#emergence/204).
+
+This question belongs to the conservation constraints on quantum measurements studied by Navascués and Popescu (arXiv 1211.2101). We count all the independent energy differences seen by a particular projector of the internal clock. The [earlier score](../../explainer/index.html#emergence/195) concerned guessing and discrimination on selected states.
+
+**Files** [ClockStorageQuestion.lean](ClockStorageQuestion.lean) · [ClockStorageLight.lean](ClockStorageLight.lean) · [ClockStoragePhysical.lean](ClockStoragePhysical.lean)
+
+## 202. From probability error to action on a superposition
+
+A small probability error is a statement about an expectation. We need a bound on the vector $D_u=TVu-VPu$. This step uses the fact that $P$ is sharp.
+
+Split $u$ into $p=Pu$ and $q=(I-P)u$. These two vectors are orthogonal. The first must give yes and the second must give no. Since $T^2\le T$, expanding the square gives
+$$
+ \begin{aligned}
+ \|D_u\|^2
+ &\le \langle Vu,T Vu\rangle+\|p\|^2\\
+ &\quad -2\operatorname{Re}\langle Vp,T Vu\rangle\\
+ &=\|p\|^2-\langle Vp,T Vp\rangle\\
+ &\quad +\langle Vq,T Vq\rangle .
+ \end{aligned}
+$$
+The cross terms [cancel](../../explainer/index.html#proof/ClockNetwork.Storage.leftover). These two mistakes are nonnegative and together cost at most $\varepsilon(\|p\|^2+\|q\|^2)$. We get the [vector bound](../../explainer/index.html#proof/ClockNetwork.Storage.squared)
+$$
+ \|TVu-VPu\|\le\sqrt{\varepsilon}\,\|u\|.
+$$
+No repeatability condition is imposed on the joint instrument. This estimate uses only the statistics of the yes effect. Replacing the ideal projector by a general nonprojective effect would lose the split into two certain answers.
+
+**Files** [ClockStorageError.lean](ClockStorageError.lean)
+
+## 203. A visible transition forces the reference distribution to move very little
+
+Let $Hu=xu$ and $Hv=yv$ with $\langle u,Pv\rangle\ne0$. Call $g=x-y$ a visible gap. Write $\mu$ for the energy distribution of the reference. A repeated eigenvalue collects all its probabilities. For an event $A$ and shift $s$, let $\mu_s(A)=\Pr(R+s\in A)$ in state $r$.
+
+Filter the joint system to the total energies in $A$. On $Vu$ this is just $u$ times the reference vector restricted to energies in $A-x$. Call the result $S_u$. Then
+$$
+ \|S_u\|^2=\|u\|^2\mu_x(A).
+$$
+An [exactly conserved effect](../../explainer/index.html#proof/ClockNetwork.Storage.restriction) has zero matrix elements between unequal total energies. We can [move the filter](../../explainer/index.html#proof/ClockNetwork.Storage.crossing) from one side of a matrix element to the other,
+$$
+ \langle S_u,T Vv\rangle=\langle Vu,T S_v\rangle .
+$$
+Substitute the two action errors. The resulting [identity](../../explainer/index.html#proof/ClockNetwork.Storage.identity) is
+$$
+ \begin{aligned}
+ &\langle u,Pv\rangle(\mu_x(A)-\mu_y(A))\\
+ &\qquad =\langle D_u,S_v\rangle-\langle S_u,D_v\rangle .
+ \end{aligned}
+$$
+Each term on the right is at most $\sqrt\varepsilon\,\|u\|\|v\|$ in absolute value. Translating $A$ gives the same bound at every origin $s$. Thus the [total variation distance](../../explainer/index.html#proof/ClockNetwork.Storage.Link.displacement) satisfies
+$$
+ \begin{aligned}
+ \sup_A|\mu_{s+g}(A)-\mu_s(A)|
+ &\le b_g\sqrt\varepsilon,\\
+ b_g&=\frac{2\|u\|\|v\|}{|\langle u,Pv\rangle|}.
+ \end{aligned}
+$$
+Rescaling the eigenvectors leaves $b_g$ unchanged. A very small matrix element makes the bound weak at a given error, even though it still rules out a perfect reading.
+
+**Files** [ClockStorageLaw.lean](ClockStorageLaw.lean) · [ClockStorageProbability.lean](ClockStorageProbability.lean) · [ClockStoragePieces.lean](ClockStoragePieces.lean) · [ClockStorageCrossing.lean](ClockStorageCrossing.lean) · [ClockStorageEstimate.lean](ClockStorageEstimate.lean) · [ClockStorageDisplacement.lean](ClockStorageDisplacement.lean) · [ClockStorageVisible.lean](ClockStorageVisible.lean)
+
+## 204. How independent gaps turn into a dimension bound
+
+Suppose the same question sees gaps $g_1,\ldots,g_r$ with **no nonzero integer relation**. This is equivalent to rational independence by clearing denominators. With $n\ge0$, use all shifts
+$$
+ s_j=\sum_{i=1}^r j_i g_i,\qquad 0\le j_i\le n.
+$$
+There are [exactly](../../explainer/index.html#proof/ClockNetwork.Storage.no_ties) $(n+1)^r$ different shifts. They may be arbitrarily close.
+
+Let $A$ be the finite set of reference energies, including any that have zero weight. Put $B=\sum_i b_{g_i}$. Repeated application of the previous inequality [keeps mass in this set](../../explainer/index.html#proof/ClockNetwork.Storage.box_error),
+$$
+ \mu_{s_j}(A)\ge 1-nB\sqrt\varepsilon .
+$$
+Conversely, start with a particular reference energy $e$. Each destination in $A$ can be hit by $e+s_j$ for at most one $j$. Average this count over $e$. The [sum of the masses](../../explainer/index.html#proof/ClockNetwork.Storage.Law.add_hits) is at most $|A|$. Hence
+$$
+ (n+1)^r(1-nB\sqrt\varepsilon)\le |A|\le D .
+$$
+
+### Two consequences of the same count
+
+* At zero error even one nonzero gap would [require arbitrarily many reference energies](../../explainer/index.html#proof/ClockNetwork.Storage.exact_obstruction).
+* For positive error take $n$ to be the floor of $1/(2(1+B)\sqrt\varepsilon)$. Every translate retains at least half its mass. The [lower bound](../../explainer/index.html#proof/ClockNetwork.Storage.support) is
+$$
+ D\,(\sqrt\varepsilon)^r\ \ge\
+ \frac{1}{2[2(1+B)]^r}.
+$$
+
+The argument counts exactly distinct energy values. Spacing constraints have not been imposed. A detector that only approximately conserves energy has a different problem, since near coincidences could then matter. The [earlier tolerance test](../../explainer/index.html#emergence/153) concerns a different criterion again, a common detector across settings.
+
+**Files** [ClockStorageMovement.lean](ClockStorageMovement.lean) · [ClockStoragePacking.lean](ClockStoragePacking.lean) · [ClockStorageGrid.lean](ClockStorageGrid.lean) · [ClockStorageSupport.lean](ClockStorageSupport.lean) · [ClockStoragePower.lean](ClockStoragePower.lean)
+
+## 205. Try a one-gap detector
+
+[Change the number of levels and the shape of the reference](../../explainer/index.html#time?lab=storage). A system with energies 0 and 1 faces the question
+$$
+ P=|+\rangle\langle+|,\quad
+ |+\rangle=(|0\rangle+|1\rangle)/\sqrt2.
+$$
+Give the reference $n$ consecutive energies starting at zero and real nonnegative amplitudes $r_i$ of unit squared norm. Within each total energy, put $1/2$ in every entry of the joint effect. The two-dimensional sectors give projectors onto a plus state. Each end sector simply gives a fair coin.
+
+The induced detector has the right diagonal. Its off-diagonal entry is attenuated by the adjacent amplitude overlap
+$$
+ \lambda=\sum_{i=0}^{n-2}r_i r_{i+1}.
+$$
+Its worst error is $(1-\lambda)/2$, attained on a plus or minus state. For flat amplitudes the error is $1/(2n)$. For amplitudes proportional to $(i+1)(n-i)$, the [overlap calculation](../../explainer/index.html#emergence/179) gives $5/(2((n+1)^2+1))$ for the error. The second shape attains the inverse-square order implied by one gap.
+
+For each level count $n$, compare the two errors and the moved probability for the tapered reference.
+
+| $n$ | Flat error | Tapered error | Moved |
+|---:|---:|---:|---:|
+| 1 | 50% | 50% | 100% |
+| 4 | 12.5% | 9.615% | 34.615% |
+| 8 | 6.25% | 3.049% | 20.325% |
+| 32 | 1.5625% | 0.2294% | 5.671% |
+
+Moved probability is the total variation distance between $r_i^2$ and its one-step translate. For either shape this is the peak probability, since the heights rise then fall. Here $b_g=4$. The bound $4\sqrt\varepsilon$ can exceed one.
+
+The [matrix experiment](../../explainer/index.html#check/time/check_clock_storage) checks both shapes through 64 levels. It also tests a complex projector of rank two with degeneracies in both Hamiltonians. All 128 subsets of its seven total energies satisfy the filter identity.
+
+**Files** [check_clock_storage.py](check_clock_storage.py)
+
+## 206. Which gaps does the completion light see?
+
+The full preparation operator $K$ has [28 distinct energies](../../explainer/index.html#emergence/184). Taking 27 differences from the first one could overcount. Some transitions never reach the light and some differences might obey exact relations. We have to check both issues.
+
+### A common direction on the stored word
+
+Use the five legal words in a block with source costs $p,q$ and initial device cost $r$. Let a mode have amplitudes $(x,y,z,u,v)$ in the order initial, first A, first B, both and stored. If $v=0$, the last two equations give $u=0$ and $y+z=0$. The two middle equations then give
+$$
+ (2t-4-p-q)y=0
+$$
+at preparation energy $t$. Away from $2t=4+p+q$ this forces the entire vector to vanish. Thus a [nonzero mode has nonzero stored amplitude](../../explainer/index.html#proof/ClockNetwork.Storage.bright) away from this special point.
+
+In a given block the light projects these modes onto the same stored vector times their respective amplitudes. There is no contribution from illegal words on the chosen modes. The [matrix element](../../explainer/index.html#proof/ClockNetwork.Storage.visible) is the product of the two amplitudes, with one conjugated, times the positive squared norm of that vector.
+
+### Eighteen transitions
+
+For the [six nonlinear factors](../../explainer/index.html#emergence/188), substitution into each polynomial excludes the special point. Write $\lambda_i$ for the increasing list of 28 energies **indexed from zero**. Subtract the anchor on each line from each listed energy. The block codes are $pqr$.
+
+| Block | Factor | Energy indices | Anchor |
+|---|---|---|---|
+| 000 | $f_0$ | 6, 15, 22 | 0 |
+| 001 | $f_1$ | 1, 17 | 23 |
+| 010 | $f_2$ | 2, 8, 13, 18 | 24 |
+| 011 | $f_3$ | 3, 9, 14, 19 | 25 |
+| 110 | $f_4$ | 4, 10, 20 | 26 |
+| 111 | $f_5$ | 5, 11 | 27 |
+
+The first block uses the zero mode as anchor. All other anchors are the largest root in their own factor. The [matrix check](../../explainer/index.html#check/time/check_clock_storage) evaluates the 18 magnitudes in normalized legal blocks. They range from about 0.00923 to 0.36290. Lean proves [visibility for every listed pair](../../explainer/index.html#proof/ClockNetwork.Storage.seen) without a numerical threshold.
+
+### Restore the free Hamiltonian
+
+Both the light and $K$ commute with $F$. Decompose each pair into common free-energy sectors. Its nonzero matrix element is a sum over equal sectors, so [at least one term survives](../../explainer/index.html#proof/ClockNetwork.Storage.active). Projecting the pair onto that sector preserves its two $K$ eigenvalues. The free contributions cancel in their difference. Thus the [physical gaps](../../explainer/index.html#proof/ClockNetwork.Storage.links) of $F+aK$ are all 18 listed differences multiplied by $a$. These witnesses exist for every normalized source pair and at least two ticks. A ground-state selection threshold is unnecessary for this statement.
+
+**Files** [ClockStorageBright.lean](ClockStorageBright.lean) · [ClockStorageStored.lean](ClockStorageStored.lean) · [ClockStorageFactors.lean](ClockStorageFactors.lean) · [ClockStorageList.lean](ClockStorageList.lean) · [ClockStorageLift.lean](ClockStorageLift.lean) · [ClockStorageFree.lean](ClockStorageFree.lean)
+
+## 207. The remaining test is arithmetic
+
+Write $D_*(\varepsilon)$ for the smallest reference dimension allowed by the [all-input test](../../explainer/index.html#emergence/201) at one fixed clock setting. For $0<\varepsilon\le1/2$ a [finite choice exists](../../explainer/index.html#proof/ClockNetwork.Storage.can_read) and the [minimum is attained](../../explainer/index.html#proof/ClockNetwork.Storage.best). To see the scale of the upper bound, use the compressed reference with the two ideal effects $P,I-P$. A uniform guess disturbs a binary probability by at most one half. We can therefore [allow a fallback rate of $2\varepsilon$](../../explainer/index.html#proof/ClockNetwork.Storage.diluted). Taking
+$$
+ n=\lfloor \sqrt{10/\varepsilon}\rfloor
+$$
+in the [length estimate](../../explainer/index.html#emergence/200) gives the [upper bound](../../explainer/index.html#proof/ClockNetwork.Storage.upper)
+$$
+ D_*(\varepsilon)\varepsilon^9\le40230\cdot10^9 .
+$$
+This is a sufficient size. The large constant comes from a particular construction.
+
+The light sees eighteen candidate gaps. If these have no integer relation, the [counting argument](../../explainer/index.html#emergence/204) with $r=18$ matches the power of nine. Common multiplication by a nonzero real number $a$ preserves independence. Lean has [reduced the question](../../explainer/index.html#proof/ClockNetwork.Storage.if_independent) to a statement about the [fixed list](../../explainer/index.html#source/studies/formal/ClockStorageList.lean) of real numbers alone.
+
+A search over small integer coefficients could miss arbitrarily large coefficients. The [next step](../../explainer/index.html#emergence/208) settles this using exact polynomials and maps that preserve **every** integer relation.
+
+**Files** [ClockStorageBinary.lean](ClockStorageBinary.lean) · [ClockStorageUpper.lean](ClockStorageUpper.lean) · [ClockStorageMinimum.lean](ClockStorageMinimum.lean)
+
+## 208. Eighteen independent gaps give the ninth power
+
+**Result for the completion light.** Take any fixed pair of normalized sources, at least two clock ticks and any nonzero coupling $a$. Minimize the input dimension of a finite reference over all Hamiltonians, pure reference states and binary measurements that conserve joint energy exactly. Test the same reader on every input to the clock. Write $D_*(\varepsilon)$ for the minimum at allowed probability error $\varepsilon$.
+
+Lean proves that there are constants $0<c\le C$ such that
+$$
+ c\,\varepsilon^{-9}\le D_*(\varepsilon)
+ \le C\,\varepsilon^{-9}
+ \qquad(0<\varepsilon\le\tfrac12).
+$$
+The [minimum is attained](../../explainer/index.html#proof/ClockNetwork.Arithmetic.ninth) throughout that interval. At zero error there is [no finite solution](../../explainer/index.html#proof/ClockNetwork.Storage.no_perfect).
+
+### Where nine comes from
+
+1. A conserved detector calibrated on all inputs makes its reference nearly invariant under [every visible energy shift](../../explainer/index.html#emergence/203). The error in each invariance estimate is proportional to $\sqrt\varepsilon$.
+2. The completion light sees [18 specific differences](../../explainer/index.html#emergence/206) of preparation energies. We prove [their independence](../../explainer/index.html#proof/ClockNetwork.Arithmetic.independent) below. Each difference contributes one coordinate to the count of distinct translates.
+3. The [lower bound](../../explainer/index.html#emergence/204) now has power $18/2=9$. The [compressed construction](../../explainer/index.html#emergence/207) has the same power.
+
+The statement holds even when the interacting law does not select the clock state as a ground state. It concerns calibration of the completion bit in the whole device. A reader tested only on prepared signals has fewer obligations.
+
+[Try the modular calculations](../../explainer/index.html#time?lab=arithmetic) or [skip to the physical interpretation](../../explainer/index.html#emergence/215).
+
+**Files** [ClockArithmeticClock.lean](ClockArithmeticClock.lean)
+
+## 209. All the linear relations between the roots
+
+Let $x_{ij}$ range over the roots of the six [nonlinear factors](../../explainer/index.html#emergence/188), with $i$ the factor and $j$ the position in its increasing list. Their degrees and traces (sums of roots) are
+$$
+ \begin{aligned}
+ d&=(3,3,5,5,4,3),\\
+ t&=(8,8,12,13,11,8).
+ \end{aligned}
+$$
+With integer coefficients, consider
+$$
+ q+\sum_i\sum_j c_{ij}x_{ij}=0.
+$$
+The [complete answer](../../explainer/index.html#proof/ClockNetwork.Arithmetic.all_relations) is that every row of coefficients must be constant, $c_{ij}=m_i$, and then $q+\sum_i t_i m_i=0$. Conversely these conditions suffice. Integer relations cover rational ones by multiplication by a common denominator.
+
+### First remove the traces
+
+Multiply the relation by 60, which is divisible by every $d_i$. In each row replace $c_{ij}$ by
+$$
+ b_{ij}=60c_{ij}-
+ \frac{60}{d_i}\sum_l c_{il}.
+$$
+These coefficients [sum to zero](../../explainer/index.html#proof/ClockNetwork.Arithmetic.balanced). The removed multiple of the trace contributes [an integer](../../explainer/index.html#proof/ClockNetwork.Arithmetic.shift), so our task is to show that all six zero-sum rows vanish even when an arbitrary integer remains. This gives [constancy](../../explainer/index.html#proof/ClockNetwork.Arithmetic.uniform) of the original rows. The last test on $q$ then uses just the six traces.
+
+### Why prove more than the clock needs?
+
+The same criterion decides whether two integer combinations of preparation energies coincide. A very small numerical difference can occur between unrelated combinations. These six trace rules give an exact equality test without a rounding convention.
+
+**Files** [ClockArithmeticCenter.lean](ClockArithmeticCenter.lean) · [ClockArithmeticTraces.lean](ClockArithmeticTraces.lean) · [ClockArithmeticRelations.lean](ClockArithmeticRelations.lean)
+
+## 210. Move all the roots with one map
+
+An integer relation remains true after any field automorphism. The useful maps here move one family while leaving the families we still need to analyze fixed. To find them, do finite arithmetic at primes 7, 11 and 19.
+
+### Set up the field
+
+The real roots are [algebraic integers](../../explainer/index.html#proof/ClockNetwork.Arithmetic.integral) because each defining polynomial is monic with integer coefficients. Embed the [whole list](../../explainer/index.html#proof/ClockNetwork.Arithmetic.all_levels) into the ring of integers $S$ of one finite Galois extension of the rationals inside the complex numbers. The embedding back into the complex numbers is injective and agrees with the specified real roots. In particular the different factorizations do not get independent choices of labels.
+
+For a prime $p$ choose a prime ideal above $p$ and write $\rho$ for reduction modulo it. The resulting ring has characteristic $p$ and no zero divisors. There is an [automorphism of the integers of this field](../../explainer/index.html#proof/ClockNetwork.Arithmetic.exists_frobenius) whose action satisfies
+$$
+ \rho(\sigma x)=\rho(x)^p
+ \quad\text{for every }x\in S.
+$$
+This is the arithmetic Frobenius property. The proof uses [Mathlib's theorem on Frobenius lifts in the Lean implementation](../../explainer/index.html#source/studies/formal/ClockArithmeticFrobenius.lean). For background on the connection with permutations of roots, see Keith Conrad’s notes on Galois groups and factorization modulo primes. We need no identification of the full Galois group.
+
+### When does a residue identify its root?
+
+Within **one** family, distinct roots stay distinct after reduction. Indeed, if $x\ne y$ are roots of $f$, the polynomial difference quotient
+$$
+ Q(x,y)=(f(x)-f(y))/(x-y)
+$$
+vanishes. A collision modulo $p$ would give $f'(\rho x)=Q(\rho x,\rho x)=0$. The [integer identities](../../explainer/index.html#proof/ClockNetwork.Arithmetic.bezout) $Uf+Vf'=b$ have the following nonzero right sides, in family order.
+$$
+ (74,\ 202,\ 684617,\ 484581,\ 17428,\ 446).
+$$
+None is divisible by any of the three primes. This [excludes a collision](../../explainer/index.html#proof/ClockNetwork.Arithmetic.separated). Two different families may collide without affecting the proof.
+
+After $k$ iterations, [reduction gives the power](../../explainer/index.html#proof/ClockNetwork.Arithmetic.reduce) $p^k$. Whenever $z^{p^k}=z$ for all roots of a factor in the residue field, [the original roots are fixed](../../explainer/index.html#proof/ClockNetwork.Arithmetic.stationary) by $\sigma^k$. The map sends roots of each integer polynomial to roots of that same polynomial.
+
+**Files** [ClockArithmeticIntegral.lean](ClockArithmeticIntegral.lean) · [ClockArithmeticPlace.lean](ClockArithmeticPlace.lean) · [ClockArithmeticLevels.lean](ClockArithmeticLevels.lean) · [ClockArithmeticFrobenius.lean](ClockArithmeticFrobenius.lean) · [ClockArithmeticOrbit.lean](ClockArithmeticOrbit.lean) · [ClockArithmeticFamilies.lean](ClockArithmeticFamilies.lean) · [ClockArithmeticSeparate.lean](ClockArithmeticSeparate.lean)
+
+## 211. The finite rank test proves a characteristic-zero statement
+
+Take a row of $d$ distinct roots $x_j$ with coefficients $b_j$ summing to zero. Suppose $\sigma^k$ fixes the combination $\sum_j b_j x_j$. Subtracting its image from the original, and iterating $\sigma$, gives [homogeneous equations](../../explainer/index.html#proof/ClockNetwork.Arithmetic.equations). They have matrix
+$$
+ \begin{aligned}
+ M_{0j}&=1,\\
+ M_{i+1,j}&=\sigma^i(\sigma^k x_j-x_j),\\
+ &\hspace{1em}0\le i\le d-2 .
+ \end{aligned}
+$$
+We want $\det M\ne0$ **in the original number field**. That would force $b=0$ there and hence over the integers.
+
+### How small computations certify the determinant
+
+Reduce the rows modulo $p$. Writing $X$ for a reduced root, the row functions become 1 and
+$$
+ X^{p^{k+i}}-X^{p^i}\quad(0\le i\le d-2).
+$$
+Take remainders modulo the target polynomial. If the resulting coefficient matrix $A$ is invertible modulo $p$, the rows can reproduce $1,X,\ldots,X^{d-1}$. The Lean certificates give an explicit inverse on the left. Multiplying the reduced $M$ by this inverse gives a transposed Vandermonde matrix on the reduced roots. Its determinant is nonzero by [separation](../../explainer/index.html#emergence/210).
+
+Consequently the reduced determinant is nonzero. A zero determinant could never have such a reduction, so [the original matrix is invertible over the field](../../explainer/index.html#proof/ClockNetwork.Arithmetic.determinant). The [only coefficient vector](../../explainer/index.html#proof/ClockNetwork.Arithmetic.unique) in its kernel is zero. This last step matters. Solving just the reduced equations would say only that all coefficients are multiples of $p$.
+
+To avoid giant exponents, start with $g_0=X$ and reduce $X^p$ to $g_1$. The next polynomial is $g_i(g_1(X))$ reduced modulo $f$ and $p$. Applying the prime-power ring homomorphism [justifies the recursion](../../explainer/index.html#proof/ClockNetwork.Arithmetic.advance). Each reduction below carries an identity of the form $h-g=Af+Bp$ with integer polynomials.
+
+**Files** [ClockArithmeticMatrix.lean](ClockArithmeticMatrix.lean) · [ClockArithmeticRank.lean](ClockArithmeticRank.lean) · [ClockArithmeticPower.lean](ClockArithmeticPower.lean) · [ClockArithmeticTest.lean](ClockArithmeticTest.lean)
+
+## 212. First move at seven
+
+Start with $f_0=X^3-8X^2+18X-10$. In characteristic seven the reduced powers for this factor are
+$$
+ \begin{aligned}
+ g_0&=X,\\
+ g_1&=-3X^2-2,\\
+ g_2&=3X^2-X+3,\\
+ g_3&=X.
+ \end{aligned}
+$$
+The [first identity](../../explainer/index.html#proof/ClockNetwork.Arithmetic.power7_0_1) comes from polynomial division. The [second](../../explainer/index.html#proof/ClockNetwork.Arithmetic.power7_0_2) substitutes $g_1$ into itself. The [return](../../explainer/index.html#proof/ClockNetwork.Arithmetic.power7_0_3) occurs after three steps.
+
+The other five rows return after 2, 4, 4, 4 and 2 steps, respectively. Thus four steps fix all five. On the target row four steps behave like one. In the order $1,X,X^2$ the rows $1,g_1-X,g_2-g_1$ give the matrix and its [inverse](../../explainer/index.html#proof/ClockNetwork.Arithmetic.inverseSevenA) modulo seven,
+$$
+ \begin{aligned}
+ A&=\begin{pmatrix}1&0&0\\5&6&4\\5&6&6\end{pmatrix},\\
+ W&=\begin{pmatrix}1&0&0\\-2&-3&2\\0&3&-3\end{pmatrix}.
+ \end{aligned}
+$$
+The determinant of $A$ is 5 modulo seven. The rational remainder is fixed too. Thus the [first test](../../explainer/index.html#proof/ClockNetwork.Arithmetic.test0) kills the whole zero-sum row of $f_0$.
+
+The last surviving row will also use seven. Then $f_4$ has no later rows to protect and one step suffices. Its [inverse certificate](../../explainer/index.html#proof/ClockNetwork.Arithmetic.inverseSevenE) recovers all four powers.
+
+In the [interactive calculation](../../explainer/index.html#time?lab=arithmetic), try two steps for the first row. The target has full rank but some other rows move. At twelve steps every row is fixed, including the target, and its differences disappear.
+
+**Files** [ClockArithmeticSevenA.lean](ClockArithmeticSevenA.lean) · [ClockArithmeticSevenB.lean](ClockArithmeticSevenB.lean) · [ClockArithmeticSevenC.lean](ClockArithmeticSevenC.lean) · [ClockArithmeticSevenD.lean](ClockArithmeticSevenD.lean) · [ClockArithmeticSevenE.lean](ClockArithmeticSevenE.lean) · [ClockArithmeticSevenF.lean](ClockArithmeticSevenF.lean) · [ClockArithmeticInverseSevenA.lean](ClockArithmeticInverseSevenA.lean) · [ClockArithmeticInverseSevenE.lean](ClockArithmeticInverseSevenE.lean)
+
+## 213. Six tests isolate the six families
+
+After removing a row, it no longer matters what happens to its roots. This lets the [schedule](../../explainer/index.html#proof/ClockNetwork.Arithmetic.test3) change primes along the way. The return times below concern the rows **still to come**, listed in increasing family index. The last column is the determinant of the coefficient matrix modulo $p$.
+
+| Target | $p$ | $k$ | Later returns | Det |
+|---|---:|---:|---|---:|
+| $f_0$ | 7 | 4 | 2, 4, 4, 4, 2 | 5 |
+| $f_3$ | 11 | 6 | 2, 2, 2, 3 | 7 |
+| $f_5$ | 11 | 2 | 2, 2, 2 | 9 |
+| $f_1$ | 19 | 10 | 5, 2 | 18 |
+| $f_2$ | 19 | 2 | 2 | 13 |
+| $f_4$ | 7 | 1 | none | 1 |
+
+For example, at 11 the other cubic $f_5$ needs three steps to return and the remaining families need two. Six fixes all four while leaving a [full rank test on the quintic](../../explainer/index.html#proof/ClockNetwork.Arithmetic.inverseElevenD). Once this quintic has gone, [two steps](../../explainer/index.html#proof/ClockNetwork.Arithmetic.inverseElevenF) suffice to isolate $f_5$. At 19 the same pattern uses [ten steps](../../explainer/index.html#proof/ClockNetwork.Arithmetic.inverseNineteenB) and then [two](../../explainer/index.html#proof/ClockNetwork.Arithmetic.inverseNineteenC).
+
+For every line the return times divide $k$. Lean [isolates the row](../../explainer/index.html#proof/ClockNetwork.Arithmetic.Test.isolate) by applying that map to the remaining relation. Repeating the argument gives [zero in every centered row](../../explainer/index.html#proof/ClockNetwork.Arithmetic.eliminate). Each test uses a common map on all roots for that line. The maps for different primes need not commute.
+
+The [independent integer program](../../explainer/index.html#check/time/check_clock_arithmetic) multiplies polynomials in the finite quotient, tests invertibility of multiplication by the derivative, recovers the return times and computes each determinant by summing signed permutations. It checks that using one fewer step when $k>1$ fails, as does using a multiple that fixes the target as well. [Change the step count](../../explainer/index.html#time?lab=arithmetic) to see which test breaks.
+
+**Files** [ClockArithmeticElevenB.lean](ClockArithmeticElevenB.lean) · [ClockArithmeticElevenC.lean](ClockArithmeticElevenC.lean) · [ClockArithmeticElevenD.lean](ClockArithmeticElevenD.lean) · [ClockArithmeticElevenE.lean](ClockArithmeticElevenE.lean) · [ClockArithmeticElevenF.lean](ClockArithmeticElevenF.lean) · [ClockArithmeticNineteenB.lean](ClockArithmeticNineteenB.lean) · [ClockArithmeticNineteenC.lean](ClockArithmeticNineteenC.lean) · [ClockArithmeticNineteenE.lean](ClockArithmeticNineteenE.lean) · [ClockArithmeticInverseElevenD.lean](ClockArithmeticInverseElevenD.lean) · [ClockArithmeticInverseElevenF.lean](ClockArithmeticInverseElevenF.lean) · [ClockArithmeticInverseNineteenB.lean](ClockArithmeticInverseNineteenB.lean) · [ClockArithmeticInverseNineteenC.lean](ClockArithmeticInverseNineteenC.lean) · [ClockArithmeticSchedule.lean](ClockArithmeticSchedule.lean) · [ClockArithmeticEliminate.lean](ClockArithmeticEliminate.lean) · [check_clock_arithmetic.py](check_clock_arithmetic.py)
+
+## 214. Apply the trace test to the light
+
+Return to the [physical list of differences](../../explainer/index.html#emergence/206). Suppose an integer combination of those 18 numbers is zero. Expand all differences, keeping the roots grouped by their polynomial.
+
+* In families 1 to 5 each contribution is a difference from the last root. Its two coefficients cancel, so the row sum is zero. The trace test forces every coefficient in a row to be equal. Each of these five rows is therefore zero.
+* In family 0 all three roots were measured against zero. The three remaining coefficients must equal a common integer $m$. Their contribution is $8m$ since the sum of the three roots is 8. There is no free integer remainder in this particular relation. Hence $m=0$.
+
+This gives the [independence theorem](../../explainer/index.html#proof/ClockNetwork.Arithmetic.independent). The [expansion](../../explainer/index.html#proof/ClockNetwork.Arithmetic.expand) uses exactly the indices whose matrix elements were proved visible. Multiplication by $a\ne0$ in the [physical lift](../../explainer/index.html#proof/ClockNetwork.Storage.if_independent) preserves the conclusion, regardless of the energy degeneracies of the free clock.
+
+### Check the dimension another way
+
+The 23 roots and the rational unit give 24 candidates. Subtract the six independent trace relations to obtain 18. This dimension agrees with the number of coordinates in the [energy code](../../explainer/index.html#emergence/198). Merely counting the six known relations would give only an upper bound. The [transfer from the number field](../../explainer/index.html#proof/ClockNetwork.Arithmetic.over_real) is what rules out any others.
+
+**Files** [ClockArithmeticBlocks.lean](ClockArithmeticBlocks.lean) · [ClockArithmeticTransfer.lean](ClockArithmeticTransfer.lean) · [ClockArithmeticCoefficients.lean](ClockArithmeticCoefficients.lean) · [ClockArithmeticIndependent.lean](ClockArithmeticIndependent.lean)
+
+## 215. A cost for reading time and the scope of the result
+
+The [two-sided dimension theorem](../../explainer/index.html#proof/ClockNetwork.Arithmetic.all_accuracies) fixes the exponent for a specific task. One bit of output can require a very large coherent reference because the detector must give the correct probability across many different energy transitions. The number of output values alone does not determine that cost.
+
+* **Changing the precision.** On a logarithmic scale the leading term in the number of qubits is $9\log_2(1/\varepsilon)$, up to an additive constant. Halving the error multiplies the comparison function $\varepsilon^{-9}$ by 512. At precision $\varepsilon=2^{-m}$, Lean proves that [a fixed number $b$ exists](../../explainer/index.html#proof/ClockNetwork.Arithmetic.qubits) such that $9m+b$ qubits suffice and every sufficient capacity $q$ obeys $q+b\ge9m$. The finite optimal dimensions can have ratios different from 512.
+* **Changing the clock.** Eighteen independent gaps survive at every size from two ticks onward. The proof allows the constants in the bounds to depend on the selected clock. It uses exact conservation and makes no demand on the smallest spacing between different reference energies.
+* **Changing the question.** The [offset game](../../explainer/index.html#emergence/128) tests selected states and a decoding score. The [uniform detector](../../explainer/index.html#emergence/143) has to survive changes in the intervention. Here the law is fixed and the light is tested on the whole input space. The lower bound for that task does not transfer automatically to either game.
+
+The [stationary comparison](../../explainer/index.html#emergence/85) already supports exact relative ticks internally. An observer who wants to read the completion of a specific write operation, using a separately prepared finite reference under exact energy conservation, faces a different requirement. The separation tells us which observation imports a timing resource. It supplies no preferred direction for the clock and no derivation of a universal external time.
+
+**Files** [ClockArithmeticQubits.lean](ClockArithmeticQubits.lean)
+
+## 216. An exact test for coincident reference energies
+
+The [smaller reference](../../explainer/index.html#emergence/196) uses one vector per distinct energy in the array of 28 ladders. Its upper bound counted labels. Two possible sources of overcounting remain. Distinct labels might encode the same energy, or some labels might never occur.
+
+Here is the first half of the equality proof. Let $y,z$ be two arrays of positions in $\{0,\ldots,n-1\}$. The difference $u=y-z$ gives
+$$
+ 2(E_y-E_z)=a\sum_i (2\lambda_i-5)u_i.
+$$
+For nonzero $a$, a [collision](../../explainer/index.html#proof/ClockNetwork.Capacity.collision) is an integer relation of the type settled by the [trace test](../../explainer/index.html#emergence/209). Its constant term contains all five integer energies. Its other coefficients are $2u_i$. Thus $u_i$ is constant within each root family. Subtracting the minimum from each family [leaves the same tuple](../../explainer/index.html#proof/ClockNetwork.Capacity.agreement) for $y$ and $z$.
+
+These normalized tuples fix the 17 differences in the [energy code](../../explainer/index.html#emergence/198). With identical energies the rational coordinate must also agree. Conversely, identical tuples and identical rational coordinates recover the same energy. We therefore have the [exact criterion](../../explainer/index.html#proof/ClockNetwork.Capacity.classification)
+$$
+ E_y=E_z\quad\Longleftrightarrow\quad
+ \operatorname{record}(y)=\operatorname{record}(z).
+$$
+The record stores the six normalized tuples and the position of the rational coordinate in its allowed interval.
+
+**Files** [ClockCapacityDifference.lean](ClockCapacityDifference.lean) · [ClockCapacityEquality.lean](ClockCapacityEquality.lean)
+
+## 217. Every label in the count is attained
+
+Fix the six normalized tuples. Set $t=n-1$. Start the rational coordinate at its least value. Raising it uses two kinds of freedom, the five positions at integer energies and the common shifts of the six tuples. For a negative weight, count down from the maximum.
+
+A simple [interval rule](../../explainer/index.html#proof/ClockNetwork.Capacity.spend) fills the possible values without gaps. Suppose integers 0 through $c$ are available. Add a multiple of $k>0$, from zero to $kt$ in steps of $k$. The resulting intervals of length $c+1$ meet or touch when $k\le c+1$. Equivalently, to make a desired value $m$ use $\min(t,\lfloor m/k\rfloor)$ copies of $k$ and make up the rest from the original interval.
+
+1. The five integer positions have absolute weights $1,1,3,3,5$. The two unit weights cover $0$ through $2t$. For $t\ge1$ this lets the two steps of three extend the interval through $8t$, then five extends it through $13t$. The case $t=0$ gives zero alone.
+2. Each root family has remaining height $w_g$. The absolute weights $1,1,1,1,2,1$ extend the interval by precisely $\sum_g |c_g|w_g$. The step of two presents no gap because it either has zero room or $t\ge1$.
+3. [Reinsert the shifts](../../explainer/index.html#proof/ClockNetwork.Capacity.Choice.form) into their tuples. Every label now has [an explicit preimage](../../explainer/index.html#proof/ClockNetwork.Capacity.all_labels) in the original array.
+
+Combining this with the collision criterion proves [exact equality](../../explainer/index.html#proof/ClockNetwork.Capacity.cardinal) between the number of energies and $L_n$ from the [earlier count](../../explainer/index.html#emergence/199). Zero coupling is exceptional. It puts [every position at one energy](../../explainer/index.html#proof/ClockNetwork.Capacity.zero_price) when $n\ge1$.
+
+The [integer experiment](../../explainer/index.html#check/time/check_clock_capacity) reconstructs both endpoints and interior labels from sampled tuples. It tests every intermediate integer for each sampled shape through length six and continues with sampled values up to length 1,000.
+
+**Files** [ClockCapacityCoins.lean](ClockCapacityCoins.lean) · [ClockCapacityArray.lean](ClockCapacityArray.lean) · [ClockCapacityAmount.lean](ClockCapacityAmount.lean) · [ClockCapacityFill.lean](ClockCapacityFill.lean) · [ClockCapacityExact.lean](ClockCapacityExact.lean) · [check_clock_capacity.py](check_clock_capacity.py)
+
+## 218. How tight is the leading coefficient?
+
+For a family of degree $k$ the number $B_k=n^k-(n-1)^k$ lies between $k(n-1)^{k-1}$ and $k n^{k-1}$. This follows by factoring the difference of powers. Every one of its $k$ summands lies between the two endpoint powers.
+
+Substitution into the [formula for $L_n$](../../explainer/index.html#emergence/199) gives the [two-sided estimate](../../explainer/index.html#proof/ClockNetwork.Capacity.sandwich)
+$$
+ 40230(n-1)^{18}\le L_n\le40230n^{18}.
+$$
+For example the leading term of the first summand has coefficient $13\cdot3^3\cdot4\cdot5^2=35100$. The remaining three summands add $2700+1350+1080$. Dividing by $n^{18}$ and squeezing gives the [limit](../../explainer/index.html#proof/ClockNetwork.Capacity.leading)
+$$
+ \lim_{n\to\infty}L_n/n^{18}=40230 .
+$$
+At length 393 this ratio is about 39,259. At 1,000 it reaches 39,845. This constant is specific to these 28 ladders with the common energy origin $5a/2$. The [lower bound for arbitrary readers](../../explainer/index.html#emergence/208) establishes a power, leaving its optimal constant unresolved.
+
+**Files** [ClockCapacityBounds.lean](ClockCapacityBounds.lean) · [ClockCapacityLimit.lean](ClockCapacityLimit.lean)
+
+## 219. The smallest exact representation of this reference
+
+Suppose a smaller reference has Hamiltonian $R'$ and unit vector $r'$. Ask for a linear isometry $V$ into the original reference preserving both the state and the law of time translation,
+$$
+ Vr'=r,\qquad VR'=RV.
+$$
+These are the conditions that let us [pull back arbitrary joint measurements](../../explainer/index.html#emergence/197).
+
+For every original position $y$ the amplitude $r_y$ is nonzero. Expand $r'$ in an energy basis. Since the images sum with coefficients to $r$, [some input eigenvector](../../explainer/index.html#proof/ClockNetwork.Capacity.uses_energy) has an image with a nonzero component at $y$. The intertwining equation forces that input eigenvalue to [equal the energy at $y$](../../explainer/index.html#proof/ClockNetwork.Capacity.occupied). Every distinct energy therefore needs at least one input direction.
+
+One coherent direction per energy [attains this minimum](../../explainer/index.html#proof/ClockNetwork.Capacity.optimal). At the [six-tick settings](../../explainer/index.html#time?lab=reservoir) this gives exact storage requirements for the two reference states.
+
+| Task | Ladder length | Exact qubit capacity |
+|---|---:|---:|
+| Guess | 393 | [171](../../explainer/index.html#proof/ClockNetwork.Capacity.guess_capacity) |
+| Contrast | 263 | [160](../../explainer/index.html#proof/ClockNetwork.Capacity.event_capacity) |
+
+These statements rule out smaller exact representations of the stated inputs. Other reference states, approximate encodings, or detectors built for fewer questions might achieve the original scores at a smaller cost. No claim about the best such score protocol follows from this calculation.
+
+**Files** [ClockCapacityWitness.lean](ClockCapacityWitness.lean) · [ClockCapacityOptimal.lean](ClockCapacityOptimal.lean)

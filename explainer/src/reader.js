@@ -39,7 +39,10 @@
     [176, "Finite references"], [177, "Energy transfer"], [178, "Uniform noise"], [179, "Ladder profile"], [181, "Reference cost"], [182, "Variance scaling"], [183, "First pass"],
     [184, "Preparation spectrum"], [185, "Undo the gates"], [186, "Eight blocks"], [187, "Determinant"], [188, "Factors"], [189, "28 roots"], [190, "Endpoints and moments"],
     [191, "Group the bands"], [192, "Transfer the cost"], [193, "Correction"], [194, "Reuse the state"], [195, "Spread intervals"],
-    [196, "Storage"], [197, "Occupied component"], [198, "18 integers"], [199, "Count shifts"], [200, "Joint guarantee"]
+    [196, "Storage"], [197, "Occupied component"], [198, "18 integers"], [199, "Count shifts"], [200, "Joint guarantee"],
+    [201, "Completion light"], [202, "Action error"], [203, "Energy shifts"], [204, "Dimension bound"], [205, "One gap"], [206, "18 transitions"], [207, "Arithmetic test"],
+    [208, "Ninth power"], [209, "Trace rules"], [210, "Prime maps"], [211, "Rank test"], [212, "First cubic"], [213, "Six tests"], [214, "Independence"], [215, "Qubit cost"],
+    [216, "Equal energies"], [217, "Reach every label"], [218, "Leading term"], [219, "Exact storage"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

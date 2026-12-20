@@ -1340,6 +1340,72 @@ def run(browser, url, screenshots, all_routes):
     goto("time?lab=spectrum")
     print("PASS: 28 distinct energies, moments and all multiplicities summed", flush=True)
 
+    goto("time?lab=storage")
+    expect(find("#storageCount")).to_have_text("8")
+    expect(find("#storageMoved")).to_have_text("20.33%")
+    expect(find("#storageError")).to_have_text("3.05%")
+    expect(find("#storageAmplitude")).to_have_text("93.90%")
+    center("#storageChart")
+    capture("clock-storage")
+    find('[data-gap-length="1"]').click()
+    expect(find("#storageCommon")).to_have_text("0%")
+    expect(find("#storageError")).to_have_text("50.00%")
+    expect(find("#storageWhy")).to_contain_text("fair coin")
+    find('[data-gap-profile="flat"]').click()
+    for n in (4, 8, 13, 32):
+        find("#storageN").fill(str(n))
+        expect(find("#storageChart rect")).to_have_count(n+1)
+        expect(find("#storageChart circle")).to_have_count(n+1)
+        assert abs(float(find("#storageMoved").inner_text().strip("%"))-100/n) <= .00501
+        assert abs(float(find("#storageError").inner_text().strip("%"))-50/n) <= .00501
+    find('[data-gap-profile="curved"]').click()
+    expect(find("#storageError")).to_have_text("0.23%")
+    goto("emergence/201")
+    find('.derivation a[href="#proof/ClockNetwork.Storage.no_perfect"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Storage.no_perfect")
+    goto("time?lab=storage")
+    print("PASS: shifted distributions, one level and two reference profiles", flush=True)
+
+    goto("time?lab=arithmetic")
+    expect(find("#arithmeticPrime")).to_have_text("7")
+    expect(find("#arithmeticPower")).to_have_text("4")
+    expect(find("#arithmeticFixed")).to_have_text("5 / 5")
+    expect(find("#arithmeticDet")).to_have_text("5")
+    find("#arithmeticK").fill("2")
+    expect(find("#arithmeticDet")).not_to_have_text("0")
+    expect(find("#arithmeticFixed")).to_have_text("2 / 5")
+    expect(find("#arithmeticWhy")).to_contain_text("Still moving")
+    for idx, (target, prime, power, det, degree) in enumerate((
+        (0, 7, 4, 5, 3), (3, 11, 6, 7, 5), (5, 11, 2, 9, 3),
+        (1, 19, 10, 18, 3), (2, 19, 2, 13, 5), (4, 7, 1, 1, 4),
+    )):
+        find(f'[data-gap-family="{target}"]').click()
+        expect(find("#arithmeticPrime")).to_have_text(str(prime))
+        expect(find("#arithmeticPower")).to_have_text(str(power))
+        expect(find("#arithmeticDet")).to_have_text(str(det))
+        expect(find("#arithmeticChart rect")).to_have_count(degree**2)
+        expect(find("#arithmeticStatus")).to_contain_text("passes")
+        if idx==1:
+            center("#arithmeticChart")
+            capture("clock-arithmetic")
+        find('[data-gap-step="zero"]').click()
+        expect(find("#arithmeticDet")).to_have_text("0")
+        expect(find("#arithmeticStatus")).to_contain_text("cannot")
+        if power>1:
+            find('[data-gap-step="short"]').click()
+            expect(find("#arithmeticStatus")).to_contain_text("cannot")
+        else:
+            expect(find('[data-gap-step="short"]')).to_be_disabled()
+            find("#arithmeticK").fill("2")
+            expect(find("#arithmeticWhy")).to_contain_text("target moves")
+        find('[data-gap-step="chosen"]').click()
+        expect(find("#arithmeticDet")).to_have_text(str(det))
+    goto("emergence/208")
+    find('.derivation a[href="#proof/ClockNetwork.Arithmetic.independent"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Arithmetic.independent")
+    goto("time?lab=arithmetic")
+    print("PASS: six prime calculations, wrong powers and a singular moving target", flush=True)
+
     goto("time?lab=reservoir")
     find('[data-reservoir-kind="grouped"]').click()
     find('[data-reference-game="guess"]').click()
@@ -1392,6 +1458,35 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.Compressed.simultaneous")
     goto("time?lab=reservoir")
     print("PASS: compressed state count, one slot, two slots and both six-tick thresholds", flush=True)
+
+    goto("time?lab=reservoir")
+    find('[data-reservoir-kind="reduced"]').click()
+    find('[data-reference-game="guess"]').click()
+    find('[data-levels="pass"]').click()
+    find("#capacityDetails summary").click()
+    for n, d, bits in (
+        (393, 1963358906549983334527748040334350296047138671397153, 171),
+        (263, 1405683107673021919362381188951716355836913055833, 160),
+        (2, 72318071, 27),
+        (1, 1, 0),
+    ):
+        find("#reservoirSteps").fill(str(n))
+        expect(find("#capacityExact")).to_have_text(f"{d:,}")
+        expect(find("#capacityBits")).to_have_text(f"{bits}")
+        expect(find("#capacityRatio")).to_have_text(f"{d/n**18:,.2f}")
+        if n==393:
+            center("#capacityDetails")
+            capture("clock-capacity")
+    find('[data-reservoir-kind="grouped"]').click()
+    expect(find("#capacityDetails")).to_be_hidden()
+    find('[data-reservoir-kind="reduced"]').click()
+    find('[data-levels="pass"]').click()
+    find("#capacityDetails summary").click()
+    goto("emergence/219")
+    find('.derivation a[href="#proof/ClockNetwork.Capacity.optimal"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Capacity.optimal")
+    goto("time?lab=reservoir")
+    print("PASS: exact energy counts and minimum storage for faithful copies", flush=True)
     find('#clockIndex a[href="#emergence/27"]').click()
     find('.derivation a[href="#proof/ClockNetwork.Records.universal_iff"]').click()
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.Records.universal_iff")
@@ -1581,7 +1676,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#phaseArc .tip")).to_have_count(2)
     center(".prediction")
     capture("mobile-record")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic"):
         goto(f"time?lab={name}")
         expect(find(f'[data-pane="{name}"]')).to_be_visible()
         if name == "register":
@@ -1612,6 +1707,10 @@ def run(browser, url, screenshots, all_routes):
             center("#reservoirChart")
         if name == "spectrum":
             center("#spectrumChart")
+        if name == "storage":
+            center("#storageChart")
+        if name == "arithmetic":
+            center("#arithmeticChart")
         fit()
         capture("mobile-clock-" + name)
     for mode in ("neighbors", "trial"):
@@ -1626,7 +1725,7 @@ def run(browser, url, screenshots, all_routes):
         capture("mobile-switch-" + lab)
         fit()
     goto("time")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic"):
         find(f'[data-lab="{name}"]').click()
         if name == "register":
             find('[data-pane="register"] summary').click()

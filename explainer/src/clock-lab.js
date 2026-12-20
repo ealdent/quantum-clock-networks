@@ -1592,10 +1592,14 @@ function createClockLab(clocks) {
       const A=ways(3n), B=ways(4n), C=ways(5n);
       const total=(13n*t+1n)*A**3n*B*C**2n+3n*t**3n*A**2n*B*C**2n+
         2n*t**4n*A**3n*C**2n+2n*t**5n*A**3n*B*C;
-      const bits=(total-1n).toString(2).length;
-      const small=`Dimension bound ≈ ${scientific(Number(total))} · energy spread ${spread.toFixed(5)}`;
+      const bits=n===1 ? 0 : (total-1n).toString(2).length;
+      get("capacityDetails").hidden=!reduced;
+      set("capacityExact",total.toLocaleString("en-US"));
+      set("capacityBits",bits);
+      set("capacityRatio",(Number(total)/n**18).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}));
+      const small=`Dimension ≈ ${scientific(Number(total))} · energy spread ${spread.toFixed(5)}`;
       const note=n===1 ? "Only one state remains. Every trial is a uniform guess." :
-        `${total<100000000n ? total.toLocaleString("en-US")+" labels. " : ""}A space of ${bits} qubits can hold these labels. A single occupied direction per energy preserves the spread and every answer probability. This counts input storage only.`;
+        `${total<100000000n ? total.toLocaleString("en-US")+" labels. " : ""}Exact storage of this state needs ${bits} qubits. A single occupied direction per energy preserves the spread and every answer probability. This counts input storage only.`;
       set("reservoirPrice",reduced ? small : grouped ? price : `One ladder per basis vector · dimension ${n}ᴰ`);
       set("reservoirRule",reduced ? note : grouped ? law : "D counts all system states, including repeated energies. Multiply the variance factor by the sum of squared deviations of those energies from their average.");
       const X=i=>66+254*(i-1)/799, Y=e=>30-40*Math.log10(e);
@@ -1677,5 +1681,128 @@ function createClockLab(clocks) {
     render();
   }
   preparationSpectrum();
+
+  function storageShift() {
+    const slider=get("storageN");
+    let flat=false;
+    function render() {
+      const n=+slider.value;
+      const heights=ints(n).map(i=>flat?1:(n-i)*(i+1));
+      const total=heights.reduce((s,h)=>s+h*h,0);
+      const p=heights.map(h=>h*h/total);
+      const r=[...p,0], s=[0,...p];
+      const moved=r.reduce((sum,v,i)=>sum+Math.max(v-s[i],0),0);
+      const overlap=heights.slice(1).reduce((sum,h,i)=>sum+h*heights[i],0)/total;
+      const error=(1-overlap)/2;
+      const top=Math.max(...p), step=302/(n+1);
+      const x=i=>19+(i+.5)*step, y=v=>194-142*v/top;
+      const width=Math.min(step*.64,32);
+      const marks=r.map((v,i)=>`<rect x="${x(i)-width/2}" y="${y(v)}" width="${width}" height="${194-y(v)}" fill="var(--sea)" rx="1.5"/>`).join("");
+      const labels=ints(n+1).filter(i=>i===0||i===n||(i%Math.ceil(n/8)===0&&n-i>=Math.ceil(n/8)));
+      get("storageChart").innerHTML=`<title id="storageTitle">${n} levels, ${pct(moved)} of probability displaced by a one-unit shift.</title>
+        <text x="170" y="21">Peak probability ${pct(top)}</text>
+        <path d="M19 52 H321" class="lab-track"/><path d="M19 194 H321" stroke="#829a92"/>
+        ${marks}
+        <polyline fill="none" stroke="var(--rust)" stroke-width="1.7" points="${s.map((v,i)=>x(i)+","+y(v)).join(" ")}"/>
+        ${s.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3" stroke="var(--rust)" stroke-width="1.8" fill="white"/>`).join("")}
+        ${labels.map(i=>`<text x="${x(i)}" y="216">${i}</text>`).join("")}
+        <text x="170" y="241">Energy in gap units</text>`;
+      set("storageCount",n);
+      set("storageShape",flat ? "Every level has equal weight. The two ends reveal the shift." :
+        "The amplitudes follow a parabola. Less weight sits at the ends as the ladder grows.");
+      set("storageCommon",pct(1-moved));
+      set("storageMoved",pct(moved));
+      set("storageAmplitude",pct(overlap));
+      set("storageError",pct(error));
+      set("storageStatus",n===1 ? "The shifted energy is perfectly distinguishable." :
+        `The largest probability change is ${pct(moved)}.`);
+      set("storageWhy",n===1 ? "There is no common energy between the two distributions. This detector returns a fair coin." :
+        `This shift has to fit within four times the square root of the error. That bound is ${(4*Math.sqrt(error)).toFixed(3)}${16*error>=1?" and gives no restriction yet":""}. The distributions still differ at the edges.`);
+      each("[data-gap-length]",b=>b.setAttribute("aria-pressed",String(+b.dataset.gapLength===n)));
+      each("[data-gap-profile]",b=>b.setAttribute("aria-pressed",String((b.dataset.gapProfile==="flat")===flat)));
+    }
+    each("[data-gap-length]",b=>b.onclick=()=>{slider.value=b.dataset.gapLength;render();});
+    each("[data-gap-profile]",b=>b.onclick=()=>{flat=b.dataset.gapProfile==="flat";render();});
+    slider.oninput=render;
+    render();
+  }
+  storageShift();
+
+  function gapCertificate() {
+    // Descending powers of X. All arithmetic is integral, degree at most five.
+    const factors=[[1,-8,18,-10],[1,-8,16,-2],[1,-12,51,-92,64,-11],
+      [1,-13,60,-118,91,-18],[1,-11,38,-44,12],[1,-8,13,-4]];
+    const schedule=[[0,7,4],[3,11,6],[5,11,2],[1,19,10],[2,19,2],[4,7,1]];
+    const label=i=>"f"+"₀₁₂₃₄₅"[i];
+    const mod=(a,p)=>(a%p+p)%p;
+    function orbit(i,p) {
+      const f=factors[i].slice().reverse(), d=f.length-1;
+      function multiply(a,b) {
+        const c=Array(2*d-1).fill(0);
+        for(let j=0;j<d;j++) for(let l=0;l<d;l++) c[j+l]+=a[j]*b[l];
+        for(let j=d-2;j>=0;j--) for(let l=0;l<d;l++) c[j+l]-=c[j+d]*f[l];
+        return c.slice(0,d).map(z=>mod(z,p));
+      }
+      const X=ints(d).map(j=>Number(j===1)), a=[X];
+      for(let j=0;j<60;j++) {
+        let t=X.map((_,l)=>Number(l===0));
+        for(let h=0;h<p;h++) t=multiply(t,a[j]);
+        if(t.every((z,l)=>z===X[l])) return a;
+        a.push(t);
+      }
+      throw Error("The polynomial orbit failed to return.");
+    }
+    function det(A) {
+      if(A.length===1) return A[0][0];
+      return A[0].reduce((s,v,i)=>s+(i%2?-v:v)*det(A.slice(1).map(row=>row.filter((_,l)=>l!==i))),0);
+    }
+    const chart=get("arithmeticChart"), slider=get("arithmeticK");
+    let index=0;
+    function render() {
+      const [i,p,proof]=schedule[index], k=+slider.value;
+      const a=orbit(i,p), r=a.length, d=a[0].length;
+      const A=[ints(d).map(j=>Number(j===0)),...ints(d-1).map(j=>
+        a[(j+k)%r].map((v,l)=>mod(v-a[j%r][l],p)))];
+      const value=mod(det(A),p);
+      const later=schedule.slice(index+1).map(([l])=>[l,orbit(l,p).length]);
+      const moving=later.filter(([,period])=>k%period);
+      const fixed=later.length-moving.length;
+      const pass=value!==0&&!moving.length;
+      const x=j=>188+48*(j-(d-1)/2), y=j=>155+43*(j-(d-1)/2);
+      const cols=["1","X","X²","X³","X⁴"];
+      const head=ints(d).map(j=>`<text x="${x(j)}" y="${y(0)-30}">${cols[j]}</text>`).join("");
+      const rows=A.map((row,j)=>`<text x="${x(0)-45}" y="${y(j)+5}">${j===0?"1":"Δ"+(j-1)}</text>`+
+        row.map((v,l)=>`<rect x="${x(l)-22}" y="${y(j)-19}" width="44" height="38" rx="4" fill="${v?"#d7ede3":"#f4f4ef"}"/>
+          <text x="${x(l)}" y="${y(j)+5}">${v}</text>`).join("")).join("");
+      chart.innerHTML=`<title id="arithmeticTitle">${label(i)} after ${k} applications. Determinant ${value} modulo ${p}.</title>
+        <text x="170" y="18">${label(i)} · coefficients modulo ${p}</text>${head}${rows}`;
+      set("arithmeticRest",later.length ? "The later families return at these intervals. "+later.map(([l,t])=>label(l)+" every "+t).join(", ")+"." : "Last family. Only the rank test remains.");
+      set("arithmeticPrime",p);
+      set("arithmeticPower",k);
+      set("arithmeticDet",value);
+      set("arithmeticPeriod",r);
+      set("arithmeticFixed",later.length?fixed+" / "+later.length:"None left");
+      set("arithmeticStatus",pass?label(i)+" passes both tests.":label(i)+" cannot be isolated here.");
+      set("arithmeticWhy",pass ? `The determinant is nonzero modulo ${p}. ${later.length?"All later roots return. ":""}${k===proof?"This is the power used by Lean.":"This power works too."}` :
+        (value?"The target passes the rank test. ":k%r ? "The target moves, but its difference rows are dependent. " : "The determinant vanishes because the target also returns. ")+
+        (moving.length?"Still moving at this step are the roots of "+moving.map(([l])=>label(l)).join(", ")+".":k%r ? "A nonzero coefficient vector can escape this rank test." : "No difference row remains."));
+      each("[data-gap-family]",b=>b.setAttribute("aria-pressed",String(+b.dataset.gapFamily===i)));
+      each("[data-gap-step]",b=>{
+        const mode=b.dataset.gapStep;
+        b.disabled=mode==="short"&&proof===1;
+        const target=mode==="chosen"?proof:mode==="short"?proof-1:proof*r;
+        b.setAttribute("aria-pressed",String(target===k));
+        b.onclick=()=>{slider.value=target;render();};
+      });
+    }
+    each("[data-gap-family]",b=>b.onclick=()=>{
+      index=schedule.findIndex(([i])=>i===+b.dataset.gapFamily);
+      slider.value=schedule[index][2];
+      render();
+    });
+    slider.oninput=render;
+    render();
+  }
+  gapCertificate();
   return show;
 }

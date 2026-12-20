@@ -88,3 +88,6 @@ time	check_clock_reservoir	3,4,12,13,14	Construct dense joint effects with incom
 time	check_clock_spectrum	3,4,12,13,14	Check exact integer factors and full eigenvalue multiplicities for small complex preparation matrices.
 time	check_clock_grouped	3,4,12,13,14	Test degeneracy, joint effects, all physical bands and six-tick cutoffs.
 time	check_clock_compressed	3,4,12,13,14	Compare all induced matrix entries and independently count the labels.
+time	check_clock_storage	3,4,12,13,14	Verify complex filter identities, one-gap profiles and 18 visible transitions in the five-word blocks.
+time	check_clock_arithmetic	3,4,12,13,14	Recompute orbit orders, coefficient matrices, determinants and failing powers with integer arithmetic.
+time	check_clock_capacity	3,4,12,13,14	Reconstruct positions and verify their integer energy coordinates at boundaries and interior labels.
