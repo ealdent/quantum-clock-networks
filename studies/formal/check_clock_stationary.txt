@@ -1,0 +1,14 @@
+Degenerate energies retained, all five total energies and 20 partner outcomes checked
+Three marker values, negative coupling, repeated bands and a lost free-energy coherence
+Block 000   discard 0.4854054   lamp at t = 0, 1, 2, 3, 5, 8, 13
+1.0000000 0.6419586 0.4643109 0.3435957 0.3158757 0.4807490 0.5318536
+Block 001   discard 0.4366539   lamp at t = 0, 1, 2, 3, 5, 8, 13
+1.0000000 0.6420858 0.4744418 0.3377301 0.0702601 0.6837268 0.1600466
+Block 010   discard 0.4026499   lamp at t = 0, 1, 2, 3, 5, 8, 13
+1.0000000 0.6398414 0.4404946 0.3183384 0.0156617 0.6347747 0.1718331
+Block 011   discard 0.4184006   lamp at t = 0, 1, 2, 3, 5, 8, 13
+1.0000000 0.6399853 0.4445696 0.2506078 0.0631666 0.7445717 0.0304041
+Block 110   discard 0.4895570   lamp at t = 0, 1, 2, 3, 5, 8, 13
+1.0000000 0.6377566 0.4084616 0.2122562 0.4697371 0.8543968 0.7088295
+Block 111   discard 0.5117363   lamp at t = 0, 1, 2, 3, 5, 8, 13
+1.0000000 0.6379052 0.4063497 0.1586674 0.5620567 0.5125276 0.7708136

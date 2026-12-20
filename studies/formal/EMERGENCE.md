@@ -14,7 +14,7 @@ Suppose a single state describes the whole network and never changes under its H
 
 The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two writes, a flip and an order. Here a local rule decides **which configurations are coupled**, without a list of events or a designated first site. A history means a pattern of mutually consistent records. The amplitudes refer to configurations, not to a random movie of configurations.
 
-### Twenty-five tests
+### Twenty-seven tests
 
 1. **Selection.** Include inconsistent records and cycles in the basis. Does the lowest energy force a consistent order? [Yes for one local flip rule](../../explainer/index.html#emergence/4). Yet the [range of its responses](../../explainer/index.html#emergence/6) is severely limited.
 2. **Accessible order.** Can distant inputs matter and can we deduce direction after hiding the clocks? On a frustrated ring the answer depends on which records are accessible. [Keeping settings](../../explainer/index.html#proof/ClockNetwork.Records.certified_limit) gives a limiting mean of two certified arrows per three sites. [Hiding them](../../explainer/index.html#proof/ClockNetwork.Records.output_law) can erase every clue to the origin.
@@ -54,6 +54,10 @@ The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two
 24. **Calibrating one bit.** Can a finite auxiliary state reproduce the ideal light on every input? [One visible gap](../../explainer/index.html#time?lab=storage) rules out zero error. [Independent gaps](../../explainer/index.html#emergence/204) force the dimension to grow as accuracy increases.
 
 25. **The price of a calibrated reading.** How many independent gaps really count? [Six exact tests](../../explainer/index.html#time?lab=arithmetic) certify 18. The smallest reference dimension [scales as the inverse ninth power of the error](../../explainer/index.html#emergence/208).
+
+26. **One fixed exam.** Can we witness the cost without trying every possible input? [At most 72 tickets](../../explainer/index.html#time?lab=challenge) already force the ninth power, even for [randomized readers](../../explainer/index.html#emergence/226).
+
+27. **Stationary readings.** Which timing information is present if the entire state has a definite energy? [A correlated marker](../../explainer/index.html#time?lab=stationary) gives the conditional Schrödinger curve. [28 levels suffice and are necessary](../../explainer/index.html#emergence/231) for a faithful encoding.
 
 ### What is given at the start?
 
@@ -6020,3 +6024,251 @@ One coherent direction per energy [attains this minimum](../../explainer/index.h
 These statements rule out smaller exact representations of the stated inputs. Other reference states, approximate encodings, or detectors built for fewer questions might achieve the original scores at a smaller cost. No claim about the best such score protocol follows from this calculation.
 
 **Files** [ClockCapacityWitness.lean](ClockCapacityWitness.lean) · [ClockCapacityOptimal.lean](ClockCapacityOptimal.lean)
+
+## 220. Can a short exam force the full reference cost?
+
+[The calibration problem](../../explainer/index.html#emergence/201) asks a reader to work on every input. Here the examiner chooses a fixed list **before** seeing the reader, its energy levels or its tolerance. The reader gets one state and must say whether the completion light is on. No information about which state was prepared accompanies it.
+
+For **any** fixed clock with at least two ticks, normalized sources and nonzero coupling, [at most 72 preparations suffice](../../explainer/index.html#proof/ClockNetwork.Challenge.finite_test). One such exam forces the same inverse ninth power of the mean error as calibration on all inputs. A reader may use a finite lottery over different reference sizes, spectra and detectors. Its average dimension must obey
+$$
+ \mathbb E[D]\,(\Pr(\text{wrong}))^9\ge c>0.
+$$
+A single reader from [the construction](../../explainer/index.html#emergence/201) achieves error at most $\varepsilon$ at cost at most $C/\varepsilon^9$ for $0<\varepsilon\le 1/2$. The constants may depend on the chosen device and transitions. The next sections prove the statement and give the probabilities that define the exam.
+
+### Which resources enter this statement?
+
+The reader's reference is prepared independently of the state it has to test. Its yes effect commutes with the joint energy. We charge only that reference. The examiner supplies the states for free and can supply coherence between energies. This is a diagnostic for access to a specified bit. It does not give an autonomous procedure for creating the challenges, a cost for guessing the displayed tick, or a proof of a direction of time.
+
+**Files** [ClockChallengeGame.lean](ClockChallengeGame.lean) · [ClockChallengeSingle.lean](ClockChallengeSingle.lean) · [ClockChallengeClock.lean](ClockChallengeClock.lean)
+
+## 221. Exactly what goes into a trial?
+
+Choose one of the [18 transitions](../../explainer/index.html#emergence/206) uniformly. Each has two eigenvectors $u,v$ of the full system Hamiltonian. Pick either with probability $1/2$. Write $z$ for the selected endpoint. The final hidden choice is the answer itself. Write $y=Pz$ and $w=z-y$.
+
+| Answer | Chance | Input |
+| --- | --- | --- |
+| Yes | $\|y\|^2/\|z\|^2$ | $y/\|y\|$ |
+| No | $\|w\|^2/\|z\|^2$ | $w/\|w\|$ |
+
+Omit a zero part. The [weights sum to one](../../explainer/index.html#proof/ClockNetwork.Challenge.total), the inputs with positive probability [have unit norm](../../explainer/index.html#proof/ClockNetwork.Challenge.legal), and each is [certain to give the stated answer](../../explainer/index.html#proof/ClockNetwork.Challenge.label) under an ideal measurement. The 72 tickets can include repeated states. Minimality of this count is open here.
+
+Let $V z=z\otimes r$ append the reader's reference. With yes effect $T$, write $Y(w)=\langle Vw,T Vw\rangle$ on unnormalized vectors. The [conditional error](../../explainer/index.html#proof/ClockNetwork.Challenge.Reader.parts) is
+$$
+ \ell(z)=\frac{\|Pz\|^2-Y(Pz)+Y(z-Pz)}{\|z\|^2}.
+$$
+For gap $j$ put $e_j=(\ell(u_j)+\ell(v_j))/2$. Summing the actual [probabilities of wrong answers](../../explainer/index.html#proof/ClockNetwork.Challenge.Reader.scored) gives $e=\sum_j e_j/18$. This is an average on the displayed distribution. The reader does not learn the selected transition or endpoint.
+
+**Files** [ClockChallengeRound.lean](ClockChallengeRound.lean) · [ClockChallengePair.lean](ClockChallengePair.lean) · [ClockChallengeNormalize.lean](ClockChallengeNormalize.lean) · [ClockChallengeTickets.lean](ClockChallengeTickets.lean) · [ClockChallengeDraw.lean](ClockChallengeDraw.lean)
+
+## 222. What each wrong answer costs in energy information
+
+The [two mistakes](../../explainer/index.html#emergence/202) bound the squared action error on **that endpoint**,
+$$
+  \|TVz-VPz\|^2\le\|z\|^2\ell(z).
+$$
+In the [crossing identity](../../explainer/index.html#emergence/203) each filtered vector has norm at most its original norm. For $g_j=x_j-y_j$ and $b_j=2\|u_j\|\|v_j\|/|\langle u_j,Pv_j\rangle|$, this gives the [event bound](../../explainer/index.html#proof/ClockNetwork.Challenge.Reader.movement)
+$$
+ \operatorname{TV}(\mu,\mu_{g_j})\le b_j\sqrt{e_j}.
+$$
+The only averaging needed for this step is $\sqrt{\ell(u_j)}+\sqrt{\ell(v_j)}\le 2\sqrt{e_j}$. One reference must satisfy all these inequalities simultaneously.
+
+If the examiner prefers to sample transitions with probabilities proportional to $b_j$, the corresponding weighted mean error $\bar e$ [controls the sum](../../explainer/index.html#proof/ClockNetwork.Challenge.Reader.weighted) of the variation bounds by $(\sum_j b_j)\sqrt{\bar e}$. We use the uniform distribution for the main result because it gives a simple product formula.
+
+**Files** [ClockChallengeAction.lean](ClockChallengeAction.lean) · [ClockChallengeShift.lean](ClockChallengeShift.lean) · [ClockChallengeScore.lean](ClockChallengeScore.lean) · [ClockChallengeAverage.lean](ClockChallengeAverage.lean)
+
+## 223. Count the occupied energies without losing the edges
+
+Let $X$ have any finite distribution $\mu$ on real energies. Combine repeated levels. Put $p(x)=\Pr(X=x)$ and $D_+$ equal to the number of positive atoms. If $g_1,\ldots,g_n$ have no nontrivial integer relation and $\delta_j$ bounds the total variation under translation by $g_j$, then
+$$
+ \frac{1}{D_+}\ \le\
+ \prod_{x:p(x)>0}p(x)^{p(x)}
+ \ \le\ \prod_{j=1}^{n}\delta_j .
+$$
+The middle term is $\exp(-H(X))$ with natural logarithms. The [left inequality](../../explainer/index.html#proof/ClockNetwork.Challenge.size) follows from weighted arithmetic–geometric mean applied to $1/p(X)$, whose expectation is [exactly the number of occupied levels](../../explainer/index.html#proof/ClockNetwork.Challenge.count). Here is a proof of the [right inequality](../../explainer/index.html#proof/ClockNetwork.Challenge.entropy).
+
+### Expose one coordinate at a time
+
+Partition the real line into translates of the integer span of the shifts. Within each translate, integer independence gives [unique coordinates](../../explainer/index.html#proof/ClockNetwork.Challenge.unique) relative to any chosen origin. For an energy $x$, let $C_j(x)$ be the mass of its class after fixing the first $j$ coordinates to those of $x$. Then $C_0(x)\le1$ and $C_n(x)=p(x)$. For positive atoms the [ratios telescope](../../explainer/index.html#proof/ClockNetwork.Challenge.chain),
+$$
+ \begin{aligned}
+ q_j(x)&=C_j(x)/C_{j-1}(x),\\
+ \prod_j q_j(x)&\ge p(x).
+ \end{aligned}
+$$
+Let $F_j(x)$ be the conditional probability in the parent class that coordinate $j$ is at least the coordinate of $x$. Take zero for an empty parent. Moving forward one step leaves the parent fixed and [removes exactly the child class](../../explainer/index.html#proof/ClockNetwork.Challenge.split_tail). Thus
+$$
+ F_j(x)-F_j(x+g_j)=q_j(x)
+$$
+on the support. Every $[0,1]$-valued function gives a [difference of expectations](../../explainer/index.html#proof/ClockNetwork.Challenge.test_bound) at most the total variation. This proves $\mathbb E[q_j(X)]\le\delta_j$. Apply [weighted arithmetic–geometric mean](../../explainer/index.html#proof/ClockNetwork.Challenge.geometric) separately to each $q_j$ and multiply.
+
+The classical comparison is the discrete Loomis–Whitney projection inequality in Duchi’s Stats 311 lecture notes, exercise 6.1. The proof here works directly with nonuniform masses, including several disjoint translates and arbitrary real shifts.
+
+**Files** [ClockChallengePoint.lean](ClockChallengePoint.lean) · [ClockChallengeTest.lean](ClockChallengeTest.lean) · [ClockChallengeTranslate.lean](ClockChallengeTranslate.lean) · [ClockChallengePartition.lean](ClockChallengePartition.lean) · [ClockChallengeMass.lean](ClockChallengeMass.lean) · [ClockChallengeConditional.lean](ClockChallengeConditional.lean) · [ClockChallengeChain.lean](ClockChallengeChain.lean) · [ClockChallengeWeights.lean](ClockChallengeWeights.lean) · [ClockChallengeSupport.lean](ClockChallengeSupport.lean) · [ClockChallengeProduct.lean](ClockChallengeProduct.lean)
+
+## 224. Where equality holds and why independence matters
+
+Put uniform weight on the box of energies $\sum_j k_jg_j$ with $0\le k_j<m_j$. Independence makes the $\prod_j m_j$ energies distinct. A shift by $g_j$ loses one face. Along a line parallel to that shift all the [interior terms cancel](../../explainer/index.html#proof/ClockNetwork.Challenge.Grid.endpoints). Every event therefore changes by at most $1/m_j$.
+
+The [product bound is attained](../../explainer/index.html#proof/ClockNetwork.Challenge.Grid.attained). Holding the other bounds fixed, each [exact total variation](../../explainer/index.html#proof/ClockNetwork.Challenge.Grid.optimal) must be $1/m_j$. For sides 2, 3 and 5 we have 30 energies and the product is $1/30$. A repeated direction breaks the argument. Label the very same step twice on a seven-point line and the proposed lower bound would give 49 instead of seven.
+
+This equality is about probability distributions. It does not make every factor in the earlier measurement inequality sharp. Explore the [finite test and the box](../../explainer/index.html#time?lab=challenge) or run the [independent checks](../../explainer/index.html#check/time/check_clock_challenge).
+
+**Files** [ClockChallengeGrid.lean](ClockChallengeGrid.lean) · [ClockChallengeFace.lean](ClockChallengeFace.lean) · [ClockChallengeEquality.lean](ClockChallengeEquality.lean) · [check_clock_challenge.py](check_clock_challenge.py)
+
+## 225. From products to the ninth power
+
+Apply the [support inequality](../../explainer/index.html#proof/ClockNetwork.Challenge.sharp_product) with $\delta_j=b_j\sqrt{e_j}$. Even before averaging, each visible transition contributes,
+$$
+ 1\le D_+\prod_j b_j\sqrt{e_j}.
+$$
+There can be at most $D$ occupied energies in dimension $D$. Ordinary arithmetic–geometric mean on the $e_j$ gives the [uniform exam price](../../explainer/index.html#proof/ClockNetwork.Challenge.Reader.uniform_price) for $n=2k$ independent gaps,
+$$
+ \underbrace{\prod_j b_j^{-1}}_{c}
+ \le D\prod_j\sqrt{e_j}\le D e^k .
+$$
+For $n=18$, $k=9$. The [other prior](../../explainer/index.html#proof/ClockNetwork.Challenge.Reader.prior_price) also gives the ninth power, with $c=(18/\sum_j b_j)^{18}$. The link-dependent product in the uniform exam is at least as large by arithmetic–geometric mean.
+
+### A concrete scale check
+
+Building the six legal five-word blocks and using normalized eigenvectors in those blocks gives [a numerical example](../../explainer/index.html#check/time/check_clock_challenge) with $c\approx4.9044\times10^{-29}$. At dimension one this inequality alone forces only $e\ge c^{1/9}\approx0.0007153$. Directly measuring the block and energy and guessing the more likely label gives error about $0.139002$ in that example. The two numbers answer different questions. The small lower bound controls how error scales for large references. It is loose at small dimension.
+
+In the direct calculation, the signed decision in each energy sector is determined by the two ticket weights landing there. Sum the smaller weights to obtain the error. This calculation uses the reduced block inputs. The abstract theorem chooses visible pairs without assuming a numerical value of $c$.
+
+**Files** [ClockChallengeMean.lean](ClockChallengeMean.lean) · [ClockChallengeUniform.lean](ClockChallengeUniform.lean) · [ClockChallengeReader.lean](ClockChallengeReader.lean)
+
+## 226. What if the reader sometimes uses an enormous reference?
+
+Allow a finite classical label $i$ with probability $w_i$. Draw it independently of the ticket. Each branch can use a different reference space, state, energy law and conserved reader. The reader may keep the label. A finite ensemble of pure states on a fixed reference with the same effect on every branch is one special case.
+
+Write $D_i,e_i$ for the dimension and exam error in branch $i$. Since $c\le D_i e_i^9$, [weighted arithmetic–geometric mean](../../explainer/index.html#proof/ClockNetwork.Challenge.mix) gives
+$$
+ c\le
+ \left(\sum_i w_i D_i\right)
+ \left(\sum_i w_i e_i\right)^9.
+$$
+The second mean is exactly the [probability of a wrong answer](../../explainer/index.html#proof/ClockNetwork.Challenge.Plan.scored) computed from the pooled yes probabilities. The first is the expected dimension. It is a different cost from the expected logarithm of the dimension.
+
+The same bound holds when the user checks only [overall calibration](../../explainer/index.html#proof/ClockNetwork.Challenge.Plan.calibrated) and allows each branch to be inaccurate. On the two projected parts the desired probabilities are zero and one. Errors in different branches have the same sign there. The pooled calibration error therefore bounds the mean ticket loss. A [perfect score is impossible](../../explainer/index.html#proof/ClockNetwork.Challenge.impossible) in any such finite strategy.
+
+The assumption about independence of the ticket is essential. Allowing correlations between the supplied state and the reference changes the measurement problem.
+
+**Files** [ClockChallengeEnsemble.lean](ClockChallengeEnsemble.lean) · [ClockChallengeRandom.lean](ClockChallengeRandom.lean) · [ClockChallengePooling.lean](ClockChallengePooling.lean) · [ClockChallengeCalibration.lean](ClockChallengeCalibration.lean)
+
+## 227. What if the inputs themselves are stationary?
+
+A measurement cost depends on the states the reader can receive. The [72 preparations](../../explainer/index.html#emergence/220) can carry coherence between energies. Suppose instead that the Hamiltonian $H$ is fixed and each input is stationary. In finite dimensions every binary question has a [unique conserved replacement](../../explainer/index.html#proof/ClockNetwork.Stationary.reference_free) with the same probabilities on this entire class of inputs. No independent timing reference is needed for that task.
+
+Let $Q_j$ project onto the **whole** eigenspace of energy $e_j$. Replace the original effect $0\le M\le I$ by
+$$
+ \mathcal D_H(M)=\sum_j Q_j M Q_j .
+$$
+Every term has nonnegative expectation. Bounding each by $Q_j$ proves the upper bound $I$. The replacement commutes with $H$. On an energy eigenvector only one summand contributes, even if the vector is a coherent superposition within a degenerate level. Arbitrary [finite mixtures](../../explainer/index.html#proof/ClockNetwork.Stationary.mixture) give the same identity by linearity. A stationary density matrix has such a decomposition by diagonalizing it inside each energy eigenspace.
+
+For uniqueness, a commuting replacement has no entries between unequal energies. Within each energy the expectations on $u,v,u+v,u+iv$ determine every matrix element by [polarization](../../explainer/index.html#proof/ClockNetwork.Stationary.by_mean). Testing only the vectors of a chosen basis would miss the last two constraints. The formal statement quantifies over eigenvectors of every norm and extends to sums. The density-matrix description here explains that input class.
+
+The operation is energy pinching, the finite spectral form of averaging away an unavailable time origin. For the broader reference-frame setting see Bartlett, Rudolph and Spekkens (quant-ph/0610030). The applications below distinguish the promised input from the correlated information available to the reader.
+
+**Files** [ClockStationaryPinch.lean](ClockStationaryPinch.lean) · [ClockStationaryUnique.lean](ClockStationaryUnique.lean) · [ClockStationaryObservable.lean](ClockStationaryObservable.lean)
+
+## 228. Can a stationary entangled partner expose the missing entries?
+
+Let $U$ be a joint eigenvector of $H\otimes I+I\otimes R$ at energy $z$. The partner may be arbitrarily entangled with the system. Projecting it onto an eigenvector $v$ of $R$ at energy $x$ leaves the unnormalized vector
+$$
+ u_v=(I\otimes\langle v|)U,\qquad H u_v=(z-x)u_v .
+$$
+To [derive the equation](../../explainer/index.html#proof/ClockNetwork.Stationary.balance), contract the joint eigenvalue equation with $\langle v|$. The first term passes through the contraction. The second moves $R$ onto $v$ by Hermiticity. Keeping zero vectors avoids dividing by a probability that can vanish.
+
+For this outcome the original effect and its pinching agree, including the outcome weight. Summing over an orthonormal partner energy basis by Parseval gives the [same marginal](../../explainer/index.html#proof/ClockNetwork.Stationary.marginal) even if the partner is ignored. Thus the local statistics of a stationary pair cannot by themselves reveal the discarded entries. The hypothesis on $v$ matters. A coherent superposition of different partner energies can select a superposition of different system energies. [Section 232](../../explainer/index.html#emergence/232) gives a concrete example.
+
+**Files** [ClockStationaryCondition.lean](ClockStationaryCondition.lean) · [ClockStationaryEnergy.lean](ClockStationaryEnergy.lean) · [ClockStationaryMarginal.lean](ClockStationaryMarginal.lean)
+
+## 229. How can a correlated marker carry the missing information?
+
+Return to the clock law $H=F+aK$. The free energy $F$ commutes with the preparation penalty $K=\sum_i E_i B_i$. Here $B_i$ is the projector onto a whole energy band of **$K$**. Give a marker an orthonormal basis $|i\rangle$ and energies $R_i=-aE_i$. Encode the input together with this marker by
+$$
+ Vu=\sum_i B_i u\otimes |i\rangle,\qquad J=H\otimes I+I\otimes R.
+$$
+The new assumption is access to an **encoded** input. The independent reference in [the calibration problem](../../explainer/index.html#emergence/201) was in a fixed product state. Here the source must supply a correlation with the system.
+
+Orthogonality gives [preservation of norm](../../explainer/index.html#proof/ClockNetwork.Stationary.isometry). On summand $i$ the $aE_i$ in $H$ cancels $-aE_i$ in $R$. Since $F$ preserves every band,
+$$
+ JV=VF .
+$$
+In particular, if $Fu=bu$, the entire entangled state $Vu$ is [stationary at energy $b$](../../explainer/index.html#proof/ClockNetwork.Stationary.stationary).
+
+### Which questions can one read exactly?
+
+For an effect $M$ on the original system, a joint effect $T$ commuting with $J$ reproduces $\langle u|M|u\rangle$ on every $Vu$ [if and only if](../../explainer/index.html#proof/ClockNetwork.Stationary.test_iff) $[F,M]=0$. In one direction take $T=VMV^\dagger$, extended by zero outside the image. In the other direction pull the effect back as $V^\dagger T V$. The intertwining equation makes this commute with $F$. Agreement on all vectors identifies it with $M$. The proof keeps the upper bound $T\le I$ on the **entire** physical space using the [adjoint contraction](../../explainer/index.html#proof/ClockNetwork.Stationary.contraction).
+
+**Files** [ClockStationaryIsometry.lean](ClockStationaryIsometry.lean) · [ClockStationaryIntertwine.lean](ClockStationaryIntertwine.lean) · [ClockStationaryMark.lean](ClockStationaryMark.lean) · [ClockStationaryBalance.lean](ClockStationaryBalance.lean)
+
+## 230. What is lost by discarding a register or a preparation label?
+
+There are three different restrictions on the observer. Here $C_j$ denotes a full energy projection of $F$.
+
+| What the reader receives | What the reader can recover on every input |
+| --- | --- |
+| The system alone, after losing the marker | Exactly the effects commuting with $K$, even allowing arbitrary local tests |
+| The marker alone | Only statistics of the weights $\|B_i u\|^2$ |
+| A joint stationary mixture of the vectors $VC_j u$, with $j$ forgotten | Exactly the effects commuting with $F$ using a conserved joint test |
+
+The [first row](../../explainer/index.html#proof/ClockNetwork.Stationary.alone) follows from $\langle Vu|N\otimes I|Vu\rangle=\langle u|\mathcal D_K(N)|u\rangle$. The [second](../../explainer/index.html#proof/ClockNetwork.Stationary.diagonal) follows from orthogonality of $B_i u$ and $B_k u$ for $i\ne k$. For the [third](../../explainer/index.html#proof/ClockNetwork.Stationary.recover), summing over $j$ pinches the pulled-back effect in $F$. This fixes precisely the effects in the table. Each mixture component is a joint energy eigenvector and their squared norms sum to $\|u\|^2$.
+
+For the physical clock the completion light $P$ asks whether the stored flag is set. It commutes with $F$. Therefore the [joint experiment](../../explainer/index.html#proof/ClockNetwork.Stationary.light) and its [stationary mixture](../../explainer/index.html#proof/ClockNetwork.Stationary.steady_light) reproduce its probability exactly, even on inputs that were initially coherent between free energies. This is a statement about the specified preparation and observable. The trace over the marker generally loses the very interference used in this readout.
+
+**Files** [ClockStationaryLocal.lean](ClockStationaryLocal.lean) · [ClockStationaryPreparation.lean](ClockStationaryPreparation.lean) · [ClockStationaryClock.lean](ClockStationaryClock.lean)
+
+## 231. Why exactly 28 marker levels?
+
+With normalized sources, at least two ticks and $a\ne0$, the clock admits a [faithful marker of minimum dimension 28](../../explainer/index.html#proof/ClockNetwork.Stationary.twenty_eight). This is the number of distinct [preparation energies](../../explainer/index.html#emergence/184). A marker shared across all source and device sectors needs one level per distinct energy, regardless of its multiplicity.
+
+### What must an encoding preserve?
+
+Allow **any** finite Hermitian $R$ and any isometry $V$. Require $JV=VF$, and preserve the first two moments of system energy for every input. Write $L=H\otimes I$. The two moment identities give $V^\dagger L V=H$ and $V^\dagger L^2 V=H^2$ by polarization. Then
+$$
+ \|LVu-VHu\|^2
+ =\langle u|H^2|u\rangle-\|Hu\|^2=0 .
+$$
+Thus [the two moments force](../../explainer/index.html#proof/ClockNetwork.Stationary.preserve) $LV=VH$. Subtracting this from the joint equation gives $(I\otimes R)V=-aVK$. Each occupied eigenvalue $t$ of $K$ therefore [forces a level](../../explainer/index.html#proof/ClockNetwork.Stationary.forced) $-at$ of $R$. They are distinct for nonzero $a$. The construction in [section 229](../../explainer/index.html#emergence/229) attains the count. At zero coupling [one marker value suffices](../../explainer/index.html#proof/ClockNetwork.Stationary.trivial_marker).
+
+The result measures the size of an encoding preserving energy moments on all inputs. It gives no lower bound of 28 for a single binary experiment without those conditions. The [inverse ninth power](../../explainer/index.html#emergence/220) prices an independent reference, a different physical resource.
+
+**Files** [ClockStationaryFaithful.lean](ClockStationaryFaithful.lean) · [ClockStationaryBudget.lean](ClockStationaryBudget.lean) · [ClockStationaryNecessary.lean](ClockStationaryNecessary.lean) · [ClockStationaryMinimum.lean](ClockStationaryMinimum.lean) · [ClockStationaryPhysical.lean](ClockStationaryPhysical.lean)
+
+## 232. Where is the time parameter in a stationary vector?
+
+Take $Fu=bu$ and $\|u\|=1$. For a marker with $N$ distinct values consider the normalized vector
+$$
+ |d_\tau\rangle=N^{-1/2}\sum_i e^{i(b+aE_i)\tau}|i\rangle .
+$$
+A yes answer to its rank-one test has [probability $1/N$](../../explainer/index.html#proof/ClockNetwork.Stationary.click) at **every** setting $\tau$. The [conditional vector](../../explainer/index.html#proof/ClockNetwork.Stationary.relative) before normalization is
+$$
+ \begin{aligned}
+ (I\otimes\langle d_\tau|)Vu&=N^{-1/2}u_\tau,\\
+ u_\tau&=\sum_i e^{-i(b+aE_i)\tau}B_i u.
+ \end{aligned}
+$$
+The phase operators [compose by addition](../../explainer/index.html#proof/ClockNetwork.Stationary.combine) and preserve norm. Each $B_i u$ has system energy $b+aE_i$. Differentiating the finite sum gives the [Schrödinger equation](../../explainer/index.html#proof/ClockNetwork.Stationary.wave) and differentiating its rank-one density gives the [von Neumann equation](../../explainer/index.html#proof/ClockNetwork.Stationary.density) in units with $\hbar=1$.
+$$
+ i\,\partial_\tau u_\tau=H u_\tau,\qquad
+ i\,\partial_\tau\rho_\tau=H\rho_\tau-\rho_\tau H .
+$$
+
+The joint state never leaves its energy eigenspace. This derivation compares distinct conditional preparations. It supplies the family of directions and its parameterization, and does not derive their order or a preferred future. In particular, arbitrary directions $d_\tau$ need not be orthogonal. So far each is a separate binary setting. Its projector generally requires coherence between marker energies. See *Measurement events relative to temporal quantum reference frames* (arXiv 2308.10967) for the broader distinction between conditioning and interventions.
+
+**Files** [ClockStationaryFlow.lean](ClockStationaryFlow.lean) · [ClockStationaryDial.lean](ClockStationaryDial.lean) · [ClockStationaryEquation.lean](ClockStationaryEquation.lean)
+
+## 233. Can an energy-conserving test see the conditional curve?
+
+Yes, as a family of joint tests. Let $U_\tau$ denote the [phase operator](../../explainer/index.html#emergence/232). For each $\tau$ and every effect $M$ commuting with $F$, the effect $U_\tau^\dagger M U_\tau$ still commutes with $F$. Lifting it through $V$ gives a [conserved joint effect](../../explainer/index.html#proof/ClockNetwork.Stationary.setting) whose probability on $Vu$ is exactly the conditional prediction $\langle u_\tau|M|u_\tau\rangle$. The same statement holds [after forgetting the free-energy label](../../explainer/index.html#proof/ClockNetwork.Stationary.stationary_setting). This test returns the prediction directly. It avoids postselection on a rare marker click.
+
+[Try the stationary clock](../../explainer/index.html#time?lab=stationary). Start on the stored word of one five-word block. If $w_i$ is the squared last coordinate of a normalized eigenvector of that block, the joint probability and the probability after losing the marker are
+$$
+ p(\tau)=\left|\sum_i w_i e^{-iaE_i\tau}\right|^2,\qquad
+ p_{\mathrm{lost}}=\sum_i w_i^2 .
+$$
+The second formula groups equal energies first. The common phase $e^{-ib\tau}$ cancels. For the block with penalties $(0,1,0)$ and coupling $a=0.75$ the numerical check gives $p(0)=1$, $p(5)\simeq0.015662$, $p(8)\simeq0.634775$ and $p_{\mathrm{lost}}\simeq0.402650$. The marker alone clicks with probability $1/28$ at each setting. The program also checks all six inequivalent legal blocks, repeated energy labels, negative coupling, entangled partners and the loss of a coherence between distinct free energies.
+
+These are predictions for calibrated settings. An internal observer still needs an account of how the setting is physically selected and how outcomes are recorded. The [intervention experiments](../../explainer/index.html#internal) ask a complementary question about changing a local rule and comparing the resulting physical records.
+
+**Files** [ClockStationarySettings.lean](ClockStationarySettings.lean) · [check_clock_stationary.py](check_clock_stationary.py)

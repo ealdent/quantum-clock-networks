@@ -1152,3 +1152,57 @@ time	ClockCapacityBounds	3,4,12,13,14	Squeeze the exact energy count between nei
 time	ClockCapacityLimit	3,4,12,13,14	Compute the exact leading coefficient of the count.	The independent variable is ladder length.
 time	ClockCapacityWitness	3,4,12,13,14	Show every occupied output energy must occur in the input spectrum.	Requires an exact state-preserving intertwiner.
 time	ClockCapacityOptimal	3,4,12,13,14	Prove minimality of one direction per energy and the exact qubit capacities.	An alternative detector need not represent this state.
+time	ClockChallengeGame	3,4,12,13,14	Quantify the matching upper and lower orders for one fixed list of transitions.	The list is independent of the error tolerance and strategy.
+time	ClockChallengeSingle	3,4,12,13,14	Embed a single calibrated reader as a lottery with one branch.	Supplies the upper bound.
+time	ClockChallengeClock	3,4,12,13,14	Use the 18 independent physical gaps to produce a finite binary test.	The coupling is nonzero and the device has at least two ticks.
+time	ClockChallengeRound	3,4,12,13,14	Define a conserved reader and its two mistakes on a split vector.	Zero parts have zero probability.
+time	ClockChallengePair	3,4,12,13,14	Choose the two nonzero endpoints of each transition with equal weight.	Visibility forces both norms to be positive.
+time	ClockChallengeNormalize	3,4,12,13,14	Normalize the two possible preparations and verify their ideal responses.	The state at zero probability does not enter the cost.
+time	ClockChallengeTickets	3,4,12,13,14	Count the tickets and normalize the full prior.	Four tickets per visible gap, with possible repetitions.
+time	ClockChallengeDraw	3,4,12,13,14	Recover the operational error by summing all wrong-answer probabilities.	Includes classical lotteries.
+time	ClockChallengeAction	3,4,12,13,14	Charge the two action errors to their own projected inputs.	The estimate uses no additional calibration states.
+time	ClockChallengeShift	3,4,12,13,14	Bound translation of the reference distribution by the pair error.	All transitions share the same law.
+time	ClockChallengeScore	3,4,12,13,14	Define a second possible prior proportional to the link factors.	The primary exam uses uniform transitions.
+time	ClockChallengeAverage	3,4,12,13,14	Bound the sum of variation errors under the second prior.	The square root enters through a weighted mean.
+time	ClockChallengePoint	3,4,12,13,14	Convert reference expectations into sums over distinct energies.	Energy labels may repeat.
+time	ClockChallengeTest	3,4,12,13,14	Extend total variation from events to bounded tests.	Select precisely the positive part of the signed difference.
+time	ClockChallengeTranslate	3,4,12,13,14	Define classes and tails and prove uniqueness of integer displacement.	No common lattice spacing is assumed.
+time	ClockChallengePartition	3,4,12,13,14	Split the parent tail into the child class and the next tail.	Independence makes this a disjoint union.
+time	ClockChallengeMass	3,4,12,13,14	Control the event masses of nested classes.	Empty classes may occur outside the support.
+time	ClockChallengeConditional	3,4,12,13,14	Use a bounded conditional tail to bound the expected child fraction.	The difference identity also works for empty parents.
+time	ClockChallengeChain	3,4,12,13,14	Telescope the child fractions at every positive atom.	The original class may have mass strictly below one.
+time	ClockChallengeWeights	3,4,12,13,14	Apply weighted arithmetic–geometric mean coordinate by coordinate.	Zero weights contribute a factor of one.
+time	ClockChallengeSupport	3,4,12,13,14	Compute the reciprocal atom expectation and bound the entropy.	Only positive atoms count.
+time	ClockChallengeProduct	3,4,12,13,14	Prove the product bound for a finite distribution on real energies.	The shifts must be independent over the integers.
+time	ClockChallengeGrid	3,4,12,13,14	Construct a uniform rectangular array and cancel shared interior entries.	Each direction has a separate positive length.
+time	ClockChallengeFace	3,4,12,13,14	Count the possible changes on the boundary of each line.	This upper bound also holds without independence.
+time	ClockChallengeEquality	3,4,12,13,14	Show equality and necessity of each variation bound on an independent box.	The sharp constant concerns distributions.
+time	ClockChallengeMean	3,4,12,13,14	Convert geometric means into natural powers and isolate the charge of the links.	No floating-point root enters the proof.
+time	ClockChallengeUniform	3,4,12,13,14	Bound the geometric product of pair errors by the uniform mean.	Uses an even number of gaps.
+time	ClockChallengeReader	3,4,12,13,14	Price the uniform exam and the prior weighted by the factors.	Both statements concern a single reader.
+time	ClockChallengeEnsemble	3,4,12,13,14	Mix product bounds over finitely many reference dimensions.	Uses weighted arithmetic–geometric mean including zero weights.
+time	ClockChallengeRandom	3,4,12,13,14	Let the reader keep the classical label and choose its hardware per branch.	The lottery is independent of the hidden input.
+time	ClockChallengePooling	3,4,12,13,14	Recover the split error from pooled answer probabilities.	Calibration need only hold for the pooled apparatus.
+time	ClockChallengeCalibration	3,4,12,13,14	Pass from pooled all-input calibration to the operational test and expected cost.	The same projector specifies every ticket.
+time	ClockStationaryPinch	3,4,12,13,14	Pinch an effect into full energy eigenspaces and prove positivity, the upper bound and conservation.	Finite-dimensional spectral resolution.
+time	ClockStationaryUnique	3,4,12,13,14	Identify a commuting effect from agreement on all energy eigenvectors.	Includes superpositions inside degenerate energies.
+time	ClockStationaryObservable	3,4,12,13,14	Give the unique reference-free replacement and extend equality to finite mixtures.	The allowed inputs are stationary for one fixed Hamiltonian.
+time	ClockStationaryCondition	3,4,12,13,14	Contract a joint vector against a partner vector and commute the two local actions through it.	Vectors remain unnormalized.
+time	ClockStationaryEnergy	3,4,12,13,14	Derive the complementary energy on conditioning and equality of individual outcome probabilities.	The chosen partner outcome has definite energy.
+time	ClockStationaryMarginal	3,4,12,13,14	Sum partner outcomes to obtain equality for every local test on a joint eigenstate.	Holds for additive joint energy.
+time	ClockStationaryIsometry	3,4,12,13,14	Lift an effect through an isometry and show that the adjoint contracts norms.	Define the lifted effect on the full output space.
+time	ClockStationaryIntertwine	3,4,12,13,14	Relate commutation before and after an energy-intertwining isometry.	Agreement is required for every encoded input.
+time	ClockStationaryMark	3,4,12,13,14	Record the complete band in an orthogonal marker and calculate the discarded state.	Coherent recording is supplied.
+time	ClockStationaryBalance	3,4,12,13,14	Cancel the preparation energy and classify exactly recoverable effects.	The two original operators commute.
+time	ClockStationaryLocal	3,4,12,13,14	Characterize questions readable on the system alone and compute the marker marginal.	Local measurements may be arbitrary.
+time	ClockStationaryPreparation	3,4,12,13,14	Forget the free-energy label and recover all and only free-invariant questions.	The result is an ensemble of unnormalized stationary vectors.
+time	ClockStationaryClock	3,4,12,13,14	Specialize the isometry and exact joint readout to the physical clock and its completion light.	Requires normalized sources and the supplied encoding.
+time	ClockStationaryFaithful	3,4,12,13,14	Show that two preserved energy moments force an operator intertwining identity.	Quantifies over every input.
+time	ClockStationaryBudget	3,4,12,13,14	Specify the marker optimization and show that the explicit encoding qualifies.	Preservation concerns the original system energy.
+time	ClockStationaryNecessary	3,4,12,13,14	Force each occupied preparation level into the spectrum of the compensating marker.	The encoding is isometric.
+time	ClockStationaryMinimum	3,4,12,13,14	Prove the general minimum by counting distinct forced eigenvalues.	Also constructs a one-dimensional zero-coupling marker.
+time	ClockStationaryPhysical	3,4,12,13,14	Obtain 28 for the actual clock and exhibit the stationary mixture with exact readout.	At least two ticks and nonzero coupling for the dimension theorem.
+time	ClockStationaryFlow	3,4,12,13,14	Construct a norm-preserving one-parameter group from the energy bands.	The scalar free energy is a parameter.
+time	ClockStationaryDial	3,4,12,13,14	Compute the marker outcome probability and conditioned vector.	Each label here specifies one binary setting.
+time	ClockStationaryEquation	3,4,12,13,14	Derive Schrödinger and von Neumann evolution for the conditional family.	The input has a definite free energy.
+time	ClockStationarySettings	3,4,12,13,14	Implement each relative prediction by a conserved joint effect, including on the stationary mixture.	A separate effect is allowed for each parameter value.

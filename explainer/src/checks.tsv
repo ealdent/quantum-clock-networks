@@ -91,3 +91,5 @@ time	check_clock_compressed	3,4,12,13,14	Compare all induced matrix entries and 
 time	check_clock_storage	3,4,12,13,14	Verify complex filter identities, one-gap profiles and 18 visible transitions in the five-word blocks.
 time	check_clock_arithmetic	3,4,12,13,14	Recompute orbit orders, coefficient matrices, determinants and failing powers with integer arithmetic.
 time	check_clock_capacity	3,4,12,13,14	Reconstruct positions and verify their integer energy coordinates at boundaries and interior labels.
+time	check_clock_challenge	3,4,12,13,14	Check exact masses, repeated shifts, 72 normalized tickets and six energy-based voting rules.
+time	check_clock_stationary	3,4,12,13,14	Reproduce all six stored-word curves and test degenerate spectra, conditioned partners and lost coherences.

@@ -1406,6 +1406,65 @@ def run(browser, url, screenshots, all_routes):
     goto("time?lab=arithmetic")
     print("PASS: six prime calculations, wrong powers and a singular moving target", flush=True)
 
+    goto("time?lab=challenge")
+    expect(find("#challengeSize")).to_have_text("15")
+    expect(find("#challengeBound")).to_have_text("15")
+    expect(find("#challengeChart circle")).to_have_count(30)
+    expect(find("#challengePrice")).to_contain_text("50 qubits")
+    center("#challengeChart")
+    capture("clock-challenge")
+    find('[data-shifts="one"]').click()
+    expect(find("#challengeHeight")).to_be_disabled()
+    find("#challengeWidth").fill("7")
+    expect(find("#challengeSize")).to_have_text("7")
+    expect(find("#challengeBound")).to_have_text("49")
+    expect(find("#challengeWhy")).to_contain_text("Independence fails")
+    find('[data-shifts="two"]').click()
+    expect(find("#challengeHeight")).to_be_enabled()
+    for x,y in ((1,1),(3,7),(12,8),(5,3)):
+        find("#challengeWidth").fill(str(x))
+        find("#challengeHeight").fill(str(y))
+        expect(find("#challengeSize")).to_have_text(str(x*y))
+        expect(find("#challengeBound")).to_have_text(str(x*y))
+        expect(find('#challengeChart circle[fill="white"]')).to_have_count(x+y)
+    for m,label in ((10,"below one"), (11,"5 qubits"), (32,"194 qubits"), (16,"50 qubits")):
+        find("#challengePower").fill(str(m))
+        expect(find("#challengePrice")).to_contain_text(label)
+    goto("emergence/220")
+    find('.derivation a[href="#proof/ClockNetwork.Challenge.finite_test"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Challenge.finite_test")
+    goto("time?lab=challenge")
+    print("PASS: independent and repeated shifts, finite test and fixed qubit bound", flush=True)
+
+    goto("time?lab=stationary")
+    expect(find("#stationaryJoint")).to_have_text("1.57%")
+    expect(find("#stationaryLost")).to_have_text("40.26%")
+    expect(find("#stationaryChart polyline")).to_have_count(1)
+    center("#stationaryChart")
+    capture("clock-stationary")
+    for block, lost, five, eight in (
+            ("000", "48.54%", "31.59%", "48.07%"),
+            ("001", "43.67%", "7.03%", "68.37%"),
+            ("010", "40.26%", "1.57%", "63.48%"),
+            ("011", "41.84%", "6.32%", "74.46%"),
+            ("110", "48.96%", "46.97%", "85.44%"),
+            ("111", "51.17%", "56.21%", "51.25%")):
+        find("#stationaryBlock").select_option(block)
+        find('[data-at-time="0"]').click()
+        expect(find("#stationaryJoint")).to_have_text("100.00%")
+        find("#stationaryTime").fill("5")
+        expect(find("#stationaryJoint")).to_have_text(five)
+        find('[data-at-time="8"]').click()
+        expect(find("#stationaryJoint")).to_have_text(eight)
+        expect(find("#stationaryLost")).to_have_text(lost)
+    find("#stationaryBlock").select_option("010")
+    find('[data-at-time="5"]').click()
+    goto("emergence/231")
+    find('.derivation a[href="#proof/ClockNetwork.Stationary.twenty_eight"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Stationary.twenty_eight")
+    goto("time?lab=stationary")
+    print("PASS: stationary readings, six conditional curves and the exact marker minimum", flush=True)
+
     goto("time?lab=reservoir")
     find('[data-reservoir-kind="grouped"]').click()
     find('[data-reference-game="guess"]').click()
@@ -1676,7 +1735,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#phaseArc .tip")).to_have_count(2)
     center(".prediction")
     capture("mobile-record")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary"):
         goto(f"time?lab={name}")
         expect(find(f'[data-pane="{name}"]')).to_be_visible()
         if name == "register":
@@ -1711,6 +1770,10 @@ def run(browser, url, screenshots, all_routes):
             center("#storageChart")
         if name == "arithmetic":
             center("#arithmeticChart")
+        if name == "challenge":
+            center("#challengeChart")
+        if name == "stationary":
+            center("#stationaryChart")
         fit()
         capture("mobile-clock-" + name)
     for mode in ("neighbors", "trial"):
@@ -1725,7 +1788,7 @@ def run(browser, url, screenshots, all_routes):
         capture("mobile-switch-" + lab)
         fit()
     goto("time")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary"):
         find(f'[data-lab="{name}"]').click()
         if name == "register":
             find('[data-pane="register"] summary').click()

@@ -42,7 +42,9 @@
     [196, "Storage"], [197, "Occupied component"], [198, "18 integers"], [199, "Count shifts"], [200, "Joint guarantee"],
     [201, "Completion light"], [202, "Action error"], [203, "Energy shifts"], [204, "Dimension bound"], [205, "One gap"], [206, "18 transitions"], [207, "Arithmetic test"],
     [208, "Ninth power"], [209, "Trace rules"], [210, "Prime maps"], [211, "Rank test"], [212, "First cubic"], [213, "Six tests"], [214, "Independence"], [215, "Qubit cost"],
-    [216, "Equal energies"], [217, "Reach every label"], [218, "Leading term"], [219, "Exact storage"]
+    [216, "Equal energies"], [217, "Reach every label"], [218, "Leading term"], [219, "Exact storage"],
+    [220, "Finite exam"], [221, "72 tickets"], [222, "Wrong answers"], [223, "Product bound"], [224, "Equality"], [225, "Average loss"], [226, "Random readers"],
+    [227, "Stationary inputs"], [228, "Marginals"], [229, "Energy marker"], [230, "Lost labels"], [231, "Why 28?"], [232, "Relative evolution"], [233, "Conditional curve"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

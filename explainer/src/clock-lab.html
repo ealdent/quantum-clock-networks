@@ -25,6 +25,8 @@
       <button data-lab="spectrum" aria-pressed="false">28 energies</button>
       <button data-lab="storage" aria-pressed="false">Shifted energies</button>
       <button data-lab="arithmetic" aria-pressed="false">Independent gaps</button>
+      <button data-lab="challenge" aria-pressed="false">72 tickets</button>
+      <button data-lab="stationary" aria-pressed="false">Stationary readings</button>
     </div>
     <div data-pane="records">
       <h3>Can you recover the arrows?</h3>
@@ -1165,6 +1167,103 @@
         <a href="#emergence/213">All six steps</a>
         <a href="#emergence/215">Scope</a>
         <a href="#check/time/check_clock_arithmetic">Integer test →</a>
+      </div>
+    </div>
+    <div data-pane="challenge" hidden>
+      <h3>How can a test of one bit require so much memory?</h3>
+      <p>The examiner chooses a gap from 18 possibilities and one of its two endpoints. Splitting the endpoint into yes and no gives at most 72 <a href="#emergence/221">hidden tickets</a>. A reader that rarely misses must keep its energy distribution almost unchanged under each shift.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="challengeChart" viewBox="0 0 340 248" role="img" aria-labelledby="challengeTitle"></svg>
+          <figcaption><span class="clock-solid">● Retained</span><span class="clock-warm">○ Displaced</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <fieldset>
+            <legend>Compare two shifts</legend>
+            <div class="lab-row">
+              <button data-shifts="two">Independent</button>
+              <button data-shifts="one">Duplicate</button>
+            </div>
+          </fieldset>
+          <label for="challengeWidth">First length <output id="challengeX" for="challengeWidth"></output></label>
+          <input type="range" min="1" max="12" value="5" id="challengeWidth">
+          <label for="challengeHeight">Second length <output id="challengeY" for="challengeHeight"></output></label>
+          <input type="range" min="1" max="8" value="3" id="challengeHeight">
+          <p id="challengeNote"></p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>First moved mass</dt><dd id="challengeFirst"></dd></div>
+        <div><dt>Second moved mass</dt><dd id="challengeSecond"></dd></div>
+        <div><dt>Occupied energies</dt><dd id="challengeSize"></dd></div>
+        <div><dt>Reciprocal product</dt><dd id="challengeBound"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="challengeStatus"></strong><span id="challengeWhy"></span>
+      </div>
+      <h4>The full test has 18 independent shifts</h4>
+      <p>Each shift costs a factor proportional to one over the square root of the error. For all 18 together, halving the error multiplies the dimension bound by 512. Explore the numerical coefficient from the six reduced blocks.</p>
+      <label class="lab-control" for="challengePower">Mean error at most <output id="challengeError" for="challengePower"></output></label>
+      <input type="range" min="6" max="32" value="16" id="challengePower">
+      <p id="challengePrice" aria-live="polite"></p>
+      <small>The example uses a numerical coefficient of 4.9044 × 10⁻²⁹. This is a lower bound for one choice of inputs. The exponent is proved exactly. The examiner supplies the coherent states and the reader provides an independent reference.</small>
+      <div class="lab-footer">
+        <a href="#emergence/220">Finite exam</a>
+        <a href="#emergence/223">Product proof</a>
+        <a href="#emergence/224">When it is exact</a>
+        <a href="#emergence/225">Ninth power</a>
+        <a href="#emergence/226">Lotteries</a>
+        <a href="#check/time/check_clock_challenge">72 preparations →</a>
+      </div>
+    </div>
+    <div data-pane="stationary" hidden>
+      <h3>Can the reading change in a stationary state?</h3>
+      <p>Begin with the completion light on. A marker carries the opposite of the preparation energy. The joint state has one fixed energy. Compare what the light predicts at different readings of the marker with what survives if you discard it.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="stationaryChart" viewBox="0 0 340 246" role="img" aria-labelledby="stationaryTitle"></svg>
+          <figcaption><span class="clock-solid">● Joint prediction</span><span class="clock-warm">┄ Marker lost</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label class="lab-control" for="stationaryBlock">Source and device penalties
+            <select id="stationaryBlock">
+              <option value="000">000 · all aligned</option>
+              <option value="001">001 · device</option>
+              <option value="010" selected>010 · second source</option>
+              <option value="011">011 · second and device</option>
+              <option value="110">110 · both sources</option>
+              <option value="111">111 · all perpendicular</option>
+            </select>
+          </label>
+          <label for="stationaryTime">Reading τ <output id="stationaryTau" for="stationaryTime"></output></label>
+          <input type="range" min="0" max="13" step="0.01" value="5" id="stationaryTime">
+          <div class="lab-row" role="group" aria-label="Example readings">
+            <button data-at-time="0">0</button>
+            <button data-at-time="1">1</button>
+            <button data-at-time="5">5</button>
+            <button data-at-time="8">8</button>
+            <button data-at-time="13">13</button>
+          </div>
+          <p>Each 1 marks a direction perpendicular to a pin. The coupling is 0.75. Five preparation energies contribute in each block.</p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Light on at τ</dt><dd id="stationaryJoint"></dd></div>
+        <div><dt>After losing the marker</dt><dd id="stationaryLost"></dd></div>
+        <div><dt>Marker click alone</dt><dd>1 / 28</dd></div>
+        <div><dt>Joint energy</dt><dd>1.625</dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="stationaryStatus"></strong><span id="stationaryNote"></span>
+      </div>
+      <small>Each τ selects one binary test. The conserved joint test returns the conditional probability directly. Testing the marker alone would require a coherent projection. These settings have no built-in order of execution.</small>
+      <div class="lab-footer">
+        <a href="#emergence/227">Stationary inputs</a>
+        <a href="#emergence/229">Energy balance</a>
+        <a href="#emergence/231">Why 28?</a>
+        <a href="#emergence/232">Relative evolution</a>
+        <a href="#emergence/233">Conserved test</a>
+        <a href="#check/time/check_clock_stationary">Six blocks →</a>
       </div>
     </div>
   </section>

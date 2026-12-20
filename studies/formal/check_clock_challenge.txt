@@ -1,0 +1,13 @@
+box     (1,)            1 energies   D product(TV) 1.000000
+mixed   (1,)            2 energies   D product(TV) 2.000000
+box     (2, 5)         10 energies   D product(TV) 1.000000
+mixed   (2, 5)         17 energies   D product(TV) 5.928750
+box     (3, 4, 5)      60 energies   D product(TV) 1.000000
+mixed   (3, 4, 5)      96 energies   D product(TV) 16.810000
+box     (2, 3, 3, 2)   36 energies   D product(TV) 1.000000
+mixed   (2, 3, 3, 2)   57 energies   D product(TV) 14.843397
+Duplicate shift, excluded case   D product(TV) = 1/7
+Ticket count 72   total 1.00000000   smallest weight 0.000085238
+Product cost c 4.904400287e-29   c^(1/9) 0.000715335
+Pinched lamp error 0.189407920   best block and energy rule 0.139001752
+101 mixtures of four lower bounds checked
