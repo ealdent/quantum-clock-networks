@@ -270,8 +270,14 @@ def direction_filters():
         rows = list(csv.DictReader(src, delimiter="\t"))
     if [int(row["k"]) for row in rows] != list(range(14)):
         raise ValueError("Missing direction samples")
-    return [[[int(row[f"{pair}_{component}"])/10**12 for component in ("re", "im")]
-             for row in rows] for pair in pairs]
+    integers = [[(int(row[f"{pair}_re"]), int(row[f"{pair}_im"])) for row in rows]
+                for pair in pairs]
+    proof = (ROOT / "studies/formal/ClockLampFilterTable.lean").read_text()
+    matrix = proof.split("def weights :", 1)[1].split("def entry", 1)[0]
+    checked = [tuple(map(int, xy)) for xy in re.findall(r"\((-?\d+),\s*(-?\d+)\)", matrix)]
+    if checked != [z for row in integers for z in row]:
+        raise ValueError("Clock direction coefficients differ from the Lean filter")
+    return [[[x/10**12, y/10**12] for x, y in row] for row in integers]
 
 
 def cut_curves():

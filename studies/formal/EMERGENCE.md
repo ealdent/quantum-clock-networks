@@ -8660,7 +8660,7 @@ $$
 $$
 The choice of sign and the origin are the same throughout the experiment. Set the signed step by $ah=6.912$, where $a$ is the known nonzero coupling. Each setting is a conserved binary test on the same stationary pair. Use fresh copies to estimate each probability.
 
-**Lean result.** The [14 exact contrasts](../../explainer/index.html#proof/ClockNetwork.LampDirection.stationary) determine both $t$ and the sign. A single decoder recovers the sign with **a positive error margin uniform over all origins**. The [numerical certificate](../../explainer/index.html#emergence/370) gives a concrete tolerance of **0.045 per contrast**. The [date limitation](../../explainer/index.html#emergence/364) still applies to finite trials.
+**Lean result.** The [14 exact contrasts](../../explainer/index.html#proof/ClockNetwork.LampDirection.stationary) determine both $t$ and the sign. A single decoder recovers the sign with **a positive error margin uniform over all origins**. The [proof for the stored filters](../../explainer/index.html#emergence/383) gives a concrete tolerance of **0.045 per contrast** in Lean. There is also an [independent numerical check](../../explainer/index.html#emergence/370). The [date limitation](../../explainer/index.html#emergence/364) still applies to finite trials.
 
 [Change the origin or mirror the inputs in the experiment](../../explainer/index.html#time?lab=direction). The [literature comparison](../../explainer/index.html#literature/10) explains why this question differs from reversing the measurement history of a single system.
 
@@ -8762,7 +8762,7 @@ $$
 $$
 of the product of the real parts. The real part stays positive. Multiplying by the true, purely imaginary product therefore [preserves its sign](../../explainer/index.html#proof/ClockNetwork.LampDirection.robust). The fixed line magnitudes give a [uniform tolerance](../../explainer/index.html#proof/ClockNetwork.LampDirection.one_line) across all offsets.
 
-**Integer certificate for these filters.** With the choice in [section 368](../../explainer/index.html#emergence/368) the [checker](../../explainer/index.html#check/time/check_clock_direction) bounds the gain from absolute contrast error to relative line error.
+**Independent integer certificate for these filters.** A [second derivation in Lean](../../explainer/index.html#emergence/383) checks the stored rows directly. With the choice in [section 368](../../explainer/index.html#emergence/368) the [checker](../../explainer/index.html#check/time/check_clock_direction) bounds the gain from absolute contrast error to relative line error.
 
 | Line | Gain below | Allowed error |
 |---|---:|---:|
@@ -8882,7 +8882,7 @@ Fix the reference triangle and use the same decoder as in [the calibrated experi
 
 For a decoder with guaranteed tolerance $\eta>0$ on the reference family, allow $\eta/2$ of measurement error. Use the remaining $\eta/2$ for the approximation in the second step. The [transferred decoder](../../explainer/index.html#proof/ClockNetwork.LampMirror.project) must output the sign in [the table](../../explainer/index.html#emergence/371). The proof never asks the observer to find the imitating origin.
 
-For the [specific numerical filter](../../explainer/index.html#emergence/370) there is a simpler deduction. All three filters are linear, so negating the 14 supplied differences negates their cubic product. The same **0.045** allowance therefore holds for the product sign, including an unknown column assignment. This last numerical statement uses the integer certificate. The general Lean transfer requires only the existence of a positive tolerance.
+For the [specific numerical filter](../../explainer/index.html#emergence/370) there is a simpler deduction. All three filters are linear, so negating the 14 supplied differences negates their cubic product. The same **0.045** allowance therefore holds for the product sign, including an unknown column assignment. The [specific proof in Lean](../../explainer/index.html#proof/ClockNetwork.LampFilter.margin) retains the entire radius. The general transfer needs only the existence of a positive tolerance.
 
 This completes the [classification](../../explainer/index.html#proof/ClockNetwork.LampMirror.complete). Uniform worst-case error is essential here. It is a different question from estimating a date to a stated precision, or inferring which event caused another.
 
@@ -8969,7 +8969,7 @@ At the [certified tolerance](../../explainer/index.html#emergence/370) $\delta=0
 
 These lower bounds are rounded down to three decimal places in percent. The Lean threshold proof bounds the exponential on either side of the cutoff using a polynomial of degree seven on one eighth of the argument, then raises the result to the eighth power.
 
-**Proof boundary.** The [trial count theorem](../../explainer/index.html#proof/ClockNetwork.LampTrials.stated_count) takes a decoder with the stated margin as a hypothesis. The 0.045 value uses the [separate integer interval check](../../explainer/index.html#check/time/check_clock_direction) and the [sign symmetry](../../explainer/index.html#emergence/376). The count is sufficient. No optimality of the decoder, the number of settings or the number of trials is implied.
+**Proof boundary.** The [trial count theorem](../../explainer/index.html#proof/ClockNetwork.LampTrials.stated_count) takes a decoder with the stated margin as a hypothesis. The [physical theorem](../../explainer/index.html#proof/ClockNetwork.LampFilter.stationary) now discharges this hypothesis in Lean for the three stored filter rows. The [separate integer interval check](../../explainer/index.html#check/time/check_clock_direction) offers a second way to verify the numerical margin. The count is sufficient. No optimality of the decoder, the number of settings or the number of trials is implied.
 
 These counts assume ideal preparation and setting control. For additive systematic error at most $b<0.045$ per contrast, the triangle inequality leaves $0.045-b$ for sampling, provided the shots remain independent with fixed probabilities. With unknown phase and column conventions, success means recovery of the combined sign.
 
@@ -8990,3 +8990,112 @@ $$
 exceeds one whenever $|Z/n-c|>\delta$. Each has [expectation at most $e^{-n\delta^2}$](../../explainer/index.html#proof/ClockNetwork.LampTrials.envelope_bound). Their sum therefore bounds the two-sided failure probability. The [continuation form](../../explainer/index.html#proof/ClockNetwork.LampTrials.concentration) lets the next batch use the estimate without conditioning away any failures.
 
 **Files** [ClockLampTrialsTilt.lean](ClockLampTrialsTilt.lean) · [ClockLampTrialsHoeffding.lean](ClockLampTrialsHoeffding.lean) · [ClockLampTrialsPairs.lean](ClockLampTrialsPairs.lean) · [ClockLampTrialsEnvelope.lean](ClockLampTrialsEnvelope.lean) · [ClockLampTrialsConcentration.lean](ClockLampTrialsConcentration.lean)
+
+## 383. From the three filter rows to a physical trial guarantee
+
+The [clock experiment](../../explainer/index.html#time?lab=direction) uses 42 complex coefficients. Each real and imaginary part is an integer divided by $10^{12}$. The [physical theorem](../../explainer/index.html#proof/ClockNetwork.LampFilter.stationary) puts the full 99% guarantee on the probabilities of the conserved effects, with **no supplied numerical accuracy assumption** on these coefficients. The step obeys $ah=864/125$. Use 3,920 fresh independent copies per input and setting. The [guarantee at other sample counts](../../explainer/index.html#proof/ClockNetwork.LampFilter.every_count) uses the same filter.
+
+The input to the decoder is a list of 14 empirical differences. Apply the three filters and multiply the three complex outputs. Report the positive class if the imaginary part is positive. With unknown conventions this class is [the product sign](../../explainer/index.html#emergence/371), taking the reference triangle to have $\operatorname{Im}\alpha>0$. For that triangle with the bright preparation first, the report is [the direction itself](../../explainer/index.html#proof/ClockNetwork.LampFilter.direction).
+
+The proof accounts for two effects.
+
+1. **Imperfect selection.** Each filter sees a small contribution from the wrong frequencies and a small error on its own line. With exact inputs the complex error is [at most 0.000028](../../explainer/index.html#emergence/385).
+2. **Measurement error.** For arbitrary contrast errors of at most 0.045, a [weighted sum of squares](../../explainer/index.html#emergence/386) bounds the additional error. Comparing the sum of both bounds with the [physical line magnitudes](../../explainer/index.html#emergence/387) proves the sign cannot flip.
+
+This verifies the discrete trial model and the arithmetic decoder with real operations. The browser illustrates the probability curves using floating point. The builder checks that the integers loaded into the browser agree with the Lean rows. The proof makes no claim about a particular physical implementation or floating-point runtime.
+
+**Files** [ClockLampFilterClock.lean](ClockLampFilterClock.lean) · [ClockLampFilterResult.lean](ClockLampFilterResult.lean)
+
+## 384. Checking the phase advances with integers
+
+For each of the 14 ordered pairs let $\theta$ be the [angle after removing whole turns](../../explainer/index.html#emergence/368). With $M=125\cdot10^{15}$ and the integer residue $R$ from the same proof,
+$$
+ |\theta-R/M|<2000/M,\qquad 0\le R/M\le6 .
+$$
+
+Use the first 32 terms of the exponential series at $iR/M$. The complex tail is at most
+$$
+ 2\cdot 6^{32}/32!<7\cdot10^{-11}.
+$$
+For the polynomial use coefficients $32!/k!$, then divide by $32!$. [Horner evaluation](../../explainer/index.html#proof/ClockNetwork.LampFilter.evaluate) keeps integer real and imaginary parts with the known common denominator $32!\,M^{32}$. The [integer comparison](../../explainer/index.html#proof/ClockNetwork.LampFilter.table) checks that every candidate node lies inside the unit disk and within $10^{-10}$ of this polynomial. Squared distances are checked by cross multiplication.
+
+A real angle error moves the unit complex phase by at most that error. Combining the three estimates gives the [node guarantee](../../explainer/index.html#proof/ClockNetwork.LampFilter.accurate)
+$$
+ |e^{i\theta}-\hat z|\le10^{-9}.
+$$
+The rounded node $\hat z$ is used only in proving a bound. The device still uses the actual physical frequencies.
+
+**Files** [ClockLampFilterInteger.lean](ClockLampFilterInteger.lean) · [ClockLampFilterRadius.lean](ClockLampFilterRadius.lean) · [ClockLampFilterHorner.lean](ClockLampFilterHorner.lean) · [ClockLampFilterTaylor.lean](ClockLampFilterTaylor.lean) · [ClockLampFilterNodes.lean](ClockLampFilterNodes.lean) · [ClockLampFilterAccuracy.lean](ClockLampFilterAccuracy.lean)
+
+## 385. How much of a wrong frequency leaks through?
+
+For a stored row $w$ define $F(z)=\sum_{k=0}^{13} w_k z^k$. Ideally this polynomial would be one at its own advance and zero at every other advance. Let $b$ denote the desired value.
+
+The [integer check](../../explainer/index.html#proof/ClockNetwork.LampFilter.residual) covers all three rows at all 14 candidate nodes. In each case
+$$
+ |F(\hat z)-b|\le10^{-8}.
+$$
+Both the true advance $z$ and the [candidate](../../explainer/index.html#emergence/384) are in the unit disk. The difference of their $k$th powers is at most $k|z-\hat z|$, by telescoping. Each stored coefficient has modulus at most one. Using $k\le14$ in every term gives
+$$
+ |F(z)-b|\le 10^{-8}+14^2\cdot10^{-9}<10^{-6}.
+$$
+
+The [noiseless output](../../explainer/index.html#proof/ClockNetwork.LampFilter.read_trace) is the sum of the 14 true complex coefficients of the signal, each multiplied by its own $F(z)$. Every signal coefficient has modulus at most two, even after an arbitrary change of origin or direction. Thus [the entire error](../../explainer/index.html#proof/ClockNetwork.LampFilter.leakage) from using the stored filter with perfect observations is at most $28\cdot10^{-6}$ per selected line.
+
+**Files** [ClockLampFilterTable.lean](ClockLampFilterTable.lean) · [ClockLampFilterPolynomial.lean](ClockLampFilterPolynomial.lean) · [ClockLampFilterTransfer.lean](ClockLampFilterTransfer.lean) · [ClockLampFilterSignal.lean](ClockLampFilterSignal.lean)
+
+## 386. A sum of squares controls every error pattern
+
+For one filter write $w_k=u_k+i v_k$. If the real errors are $e_k$, the output error has components $X=\sum u_ke_k$ and $Y=\sum v_ke_k$. Each filter has its own 14 positive auxiliary weights $d_k$. Form
+$$
+ \begin{aligned}
+ A&=\sum_k u_k^2/d_k,\\
+ B&=\sum_k u_k v_k/d_k,\\
+ C&=\sum_k v_k^2/d_k .
+ \end{aligned}
+$$
+The [rational checks](../../explainer/index.html#proof/ClockNetwork.LampFilter.certificates) verify $A+|B|\le1$ and $C+|B|\le1$. Using $2|XY|\le X^2+Y^2$ gives
+$$
+ \sum_k (Xu_k+Yv_k)^2/d_k\le X^2+Y^2.
+$$
+Also, with $r_k=Xu_k+Yv_k$,
+$$
+ 2r_ke_k\le r_k^2/d_k+d_k e_k^2.
+$$
+Sum this inequality over the 14 entries. Its left side is $2(X^2+Y^2)$. Subtracting the first bound yields
+$$
+ X^2+Y^2\le\sum_k d_k e_k^2.
+$$
+The [gain bound](../../explainer/index.html#proof/ClockNetwork.LampFilter.noise) is therefore $\sqrt{\sum_k d_k}$ times the largest input error. It avoids enumerating all error signs. The weights are auxiliary rational witnesses, with no physical interpretation required.
+
+| Row | Upper bound on gain | Maximum added error at 0.045 |
+|---|---:|---:|
+| 01 | 1.270 | 0.057150 |
+| 13 | 0.760 | 0.034200 |
+| 30 | 0.803 | 0.036135 |
+
+These gains are absolute. The [corner calculation](../../explainer/index.html#emergence/370) divides by line magnitude and thus quotes relative gains.
+
+**Files** [ClockLampFilterDual.lean](ClockLampFilterDual.lean) · [ClockLampFilterGain.lean](ClockLampFilterGain.lean) · [ClockLampFilterDiagonal.lean](ClockLampFilterDiagonal.lean) · [ClockLampFilterNoise.lean](ClockLampFilterNoise.lean)
+
+## 387. Enough signal remains on all three lines
+
+Write $x=w_0$, $y=w_1$, $z=1-x-y$ and $v=w_3$ for the **physical weights**, separate from the filter coefficients. The [phase triangle](../../explainer/index.html#emergence/372) removes the unknown phase angles from the squared magnitudes. For instance, $|x\alpha+y\beta|^2=z^2$ fixes $\operatorname{Re}(\alpha\bar\beta)$. Expanding the other two sides gives
+$$
+ \begin{aligned}
+ |c_{01}|^2&=xy(1-2z),\\
+ z|c_{13}|^2&=yv^2(1-2x),\\
+ z|c_{30}|^2&=xv^2(1-2y).
+ \end{aligned}
+$$
+Here $z>0$. The physical brackets give [lower bounds](../../explainer/index.html#proof/ClockNetwork.LampFilter.magnitude_lower) on the line moduli. The total error adds the [leakage allowance](../../explainer/index.html#emergence/385) of 0.000028 to the [measurement contribution](../../explainer/index.html#emergence/386).
+
+| Row | Magnitude at least | Total error at most | Allowed fraction |
+|---|---:|---:|---:|
+| 01 | 0.3900 | 0.057178 | 16% |
+| 13 | 0.0630 | 0.034228 | 55% |
+| 30 | 0.0518 | 0.036163 | 70% |
+
+Each total fits inside its allowed fraction of the lower bound. The [three-sector test](../../explainer/index.html#emergence/370) now applies. Since the resulting product lies strictly on one side of the real axis, [negating the data](../../explainer/index.html#proof/ClockNetwork.LampFilter.opposite) always exchanges the decisions. This proves the [full 0.045 margin](../../explainer/index.html#proof/ClockNetwork.LampFilter.margin) for the parity of phase, direction and column assignment, which supplies the input to the [sampling theorem](../../explainer/index.html#emergence/381).
+
+**Files** [ClockLampFilterChords.lean](ClockLampFilterChords.lean) · [ClockLampFilterLengths.lean](ClockLampFilterLengths.lean) · [ClockLampFilterFloor.lean](ClockLampFilterFloor.lean) · [ClockLampFilterKnown.lean](ClockLampFilterKnown.lean) · [ClockLampFilterOpposite.lean](ClockLampFilterOpposite.lean) · [ClockLampFilterParity.lean](ClockLampFilterParity.lean)

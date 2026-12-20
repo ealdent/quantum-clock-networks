@@ -1668,3 +1668,25 @@ time	ClockLampTrialsHoeffding	3,4,12,13,14	How large is the centered Bernoulli e
 time	ClockLampTrialsPairs	3,4,12,13,14	What does independence give for repeated pairs?	The recursion for signed observations factors the exponential moment exactly.
 time	ClockLampTrialsEnvelope	3,4,12,13,14	What bounds each probability of a large deviation?	Each exponential envelope has expectation at most exp of minus the count times the squared tolerance.
 time	ClockLampTrialsConcentration	3,4,12,13,14	How can the bound be used within a longer inference procedure?	Each pair of empirical means subtracts at most two one-sided tail bounds from a continuation guarantee.
+time	ClockLampFilterClock	3,4,12,13,14	Does the numerical guarantee apply to the physical lamp means?	A fixed experiment on the conserved settings of either stationary pair gives at least 99 percent success on the product sign.
+time	ClockLampFilterResult	3,4,12,13,14	What is the confidence at a different number of trials?	The tabulated decoder achieves the exponential lower bound at every positive sample count. The calibrated sign gives direction.
+time	ClockLampFilterInteger	3,4,12,13,14	How is complex arithmetic checked?	Integer pairs map to complex values and squared length is the sum of two integer squares.
+time	ClockLampFilterRadius	3,4,12,13,14	What does the integer distance test certify?	Cross multiplication at positive denominators gives a genuine complex distance estimate.
+time	ClockLampFilterHorner	3,4,12,13,14	How are the rational polynomials evaluated?	Horner recursion over integer pairs is proved equal to complex polynomial evaluation.
+time	ClockLampFilterTaylor	3,4,12,13,14	Why are integer coefficients enough for the phase calculation?	Every factorial through degree 31 divides the common denominator 32 factorial.
+time	ClockLampFilterNodes	3,4,12,13,14	What is checked at all fourteen nodes?	The rational candidates lie within the unit disk and within one ten-billionth of the integer Taylor calculation.
+time	ClockLampFilterAccuracy	3,4,12,13,14	How far is each checked node from the physical advance?	The error is at most one billionth including the spectral brackets and Taylor tail.
+time	ClockLampFilterTable	3,4,12,13,14	Do the three decimal filters select the desired nodes?	All 42 polynomial evaluations pass integer checks for a residual of at most one hundred-millionth.
+time	ClockLampFilterPolynomial	3,4,12,13,14	What happens to the polynomial when a node moves?	Power differences in the unit disk are bounded by the exponent times the node distance.
+time	ClockLampFilterTransfer	3,4,12,13,14	Does the residual control physical frequencies?	For each true advance the selector is within one millionth of the ideal value.
+time	ClockLampFilterSignal	3,4,12,13,14	How much deterministic error remains with perfect data?	The 14 lines and the bound of two on each complex amplitude give at most 28 millionths in total.
+time	ClockLampFilterDual	3,4,12,13,14	How do two rational row inequalities control the output plane?	Expanding a quadratic form and using the absolute mixed coefficient bounds every projection.
+time	ClockLampFilterGain	3,4,12,13,14	Why does the certificate allow correlated errors?	A weighted square inequality proves a deterministic bound for any real error vector.
+time	ClockLampFilterDiagonal	3,4,12,13,14	Which weights witness the bound?	Three lists of positive integer multiples of ten to the minus seven give explicit upper bounds on total weight.
+time	ClockLampFilterNoise	3,4,12,13,14	What gains hold for the stored coefficients?	Exact rational calculations give absolute gains of at most 1.270, 0.760 and 0.803.
+time	ClockLampFilterChords	3,4,12,13,14	How does the dark condition fix the chords?	Closing the phase triangle fixes the squared lengths of all three complex chords.
+time	ClockLampFilterLengths	3,4,12,13,14	How are line moduli expressed in physical weights?	Three exact squared-magnitude identities remove the preparation phases.
+time	ClockLampFilterFloor	3,4,12,13,14	What signal is guaranteed uniformly?	Each selected magnitude has a positive rational lower bound independent of date or orientation.
+time	ClockLampFilterKnown	3,4,12,13,14	Does the allowance suffice for named inputs?	Absolute measurement error plus leakage fits inside all three relative tolerances.
+time	ClockLampFilterOpposite	3,4,12,13,14	Does the decision always reverse when the measurements are negated?	The sign is strict and the product is odd in the supplied real data.
+time	ClockLampFilterParity	3,4,12,13,14	Can the simple sign decoder work with the two conventions hidden?	The same 0.045 margin holds for either allowed phase solution and either fixed labeling of the inputs.
