@@ -10842,3 +10842,48 @@ Each new column, restricted to these rows, equals an old column times a [scalar 
 This fixation is a way to compare rows in a proof. The physical preparations are still whole independent copies of the original mixed state. No input is postselected.
 
 **Files** [ClockTimeReadPad.lean](ClockTimeReadPad.lean) · [ClockTimeReadRange.lean](ClockTimeReadRange.lean) · [ClockTimeReadEmbed.lean](ClockTimeReadEmbed.lean)
+
+## 486. How many energy sums can hide the sign?
+
+Suppose a mixed clock has rank $r$. Select $d$ populated labels with distinct local energies. Other labels are allowed, including degeneracies. Form all $d^n$ ordered words of length $n$ and let $N_n$ be the number of distinct sums of their energies. If even the best schedule within this budget cannot report a sign without mistakes, then
+$$
+ d^n\le r^n N_n .
+$$
+In particular, [fewer than $(d/r)^n$ sums](../../explainer/index.html#proof/ClockNetwork.SumCapacity.pigeonhole) guarantee an opportunity with only the starting time unknown.
+
+**Proof.** Factor the single-copy matrix through its $r$-dimensional column space and take products. The whole product matrix has [rank at most $r^n$](../../explainer/index.html#proof/ClockNetwork.SumCapacity.power). Within any one sum, the chosen words must have [independent rows](../../explainer/index.html#proof/ClockNetwork.SumCapacity.group), since a dependence between populated words with distinct labels gives a [varying circuit](../../explainer/index.html#emergence/484). So each group has at most $r^n$ words. Now [count the groups](../../explainer/index.html#proof/ClockNetwork.SumCapacity.count).
+
+This sufficient test for a report can miss a smaller dependent group. It needs neither rational energies nor a special shape of the state. It bounds the possibility of **zero wrong answers** with abstention, without giving a success rate.
+
+**Files** [ClockSumCapacityRank.lean](ClockSumCapacityRank.lean) · [ClockSumCapacityGroup.lean](ClockSumCapacityGroup.lean) · [ClockSumCapacitySums.lean](ClockSumCapacitySums.lean)
+
+## 487. Grid precision is a resource in the separated family
+
+On a grid of spacing $1/D$ in $[0,L]$ with integer $D>0$ and $L$, there are [at most](../../explainer/index.html#proof/ClockNetwork.SumCapacity.mesh) $nDL+1$ possible sums. In the [Fourier-band family](../../explainer/index.html#emergence/456) the $d$ populated labels all remain available, the state has rank $r$ and $L=d-1$. To keep the exact threshold at $r+1$, use the [necessary condition](../../explainer/index.html#proof/ClockNetwork.SumCapacity.cost) at $n=r$.
+$$
+ d^r\le r^r\bigl(rD(d-1)+1\bigr).
+$$
+If this fails at a given budget, a [smaller reader](../../explainer/index.html#proof/ClockNetwork.SumCapacity.early) exists. For $d=48$ and $r=3$ the bound requires [at least 30](../../explainer/index.html#proof/ClockNetwork.SumCapacity.example48) for $D$.
+
+For $r≥3$ and $d≥r^2$ this gives the [useful simplification](../../explainer/index.html#proof/ClockNetwork.SumCapacity.bits)
+$$
+ d^{r-3}\le D^2 .
+$$
+Indeed $d^r\le r^{r+1}dD$. Square and substitute $r^2\le d$. The number of bits for the denominator grows at least as $\frac{r-3}{2}\log_2 d$. This applies to the [high-rate sequence](../../explainer/index.html#emergence/464) $d=10r^2$. It measures energy-grid precision, distinct from reference dimension and the number of copies.
+
+**Files** [ClockSumCapacityMesh.lean](ClockSumCapacityMesh.lean) · [ClockSumCapacityClock.lean](ClockSumCapacityClock.lean) · [ClockSumCapacityBits.lean](ClockSumCapacityBits.lean)
+
+## 488. Narrow calibration gives a second precision bound
+
+Fix a maximum displacement $η$ from the original integer ladder, with strict inequality at every level. If $Dη\le1$ then no grid point can [move at all](../../explainer/index.html#proof/ClockNetwork.SumCapacity.same). The regular ladder needs only two preparations when $d≥4r$, so $Dη>1$ is [necessary](../../explainer/index.html#proof/ClockNetwork.SumCapacity.tolerance) there for a jump when $r>1$.
+
+More generally put $m=\lfloor Dη\rfloor$. Express $D A_i$ as $D i-m+w_i$ with an [integer offset](../../explainer/index.html#proof/ClockNetwork.SumCapacity.digit) $0\le w_i\le 2m$. Each sum is determined by an ordinary ladder sum and a sum of offsets. There are at most $n(d-1)+1$ choices for the former and $2nm+1$ for the latter. Keeping the threshold at $r+1$ therefore [requires](../../explainer/index.html#proof/ClockNetwork.SumCapacity.precision)
+$$
+ \begin{aligned}
+ d^r&\le r^r (r(d-1)+1)\\
+ &\quad{}\cdot(2r\lfloor Dη\rfloor+1).
+ \end{aligned}
+$$
+At 48 levels and rank three this forces [$Dη≥5$](../../explainer/index.html#proof/ClockNetwork.SumCapacity.calibrated48). A tolerance of $0.001$ requires $D≥5000$ by this test alone. The bounds are necessary and can be loose. Try the [finite exposure comparison](../../explainer/index.html#time?lab=band) to see why small calibration errors can still permit a useful approximate reader.
+
+**Files** [ClockSumCapacityTolerance.lean](ClockSumCapacityTolerance.lean) · [ClockSumCapacityDigits.lean](ClockSumCapacityDigits.lean) · [ClockSumCapacityNear.lean](ClockSumCapacityNear.lean)

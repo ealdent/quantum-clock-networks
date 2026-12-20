@@ -1984,3 +1984,12 @@ time	ClockTimeReadRows	3,4,12,13,14	What does injectivity buy us?	Ordinary depen
 time	ClockTimeReadPad	3,4,12,13,14	How does an injection of slots alter energies and rows?	A common sum offset and a column factor.
 time	ClockTimeReadRange	3,4,12,13,14	What is the column space on padded rows?	It is exactly the original range.
 time	ClockTimeReadEmbed	3,4,12,13,14	Can a witness be moved to more copies and any slot?	The lost interpolation persists under any injection.
+time	ClockSumCapacityRank	3,4,12,13,14	What is the rank ceiling on the product state?	Matrix factorization gives the rank power bound.
+time	ClockSumCapacityGroup	3,4,12,13,14	How many words can hide in one sum class?	More than the rank bound suffices for a report.
+time	ClockSumCapacitySums	3,4,12,13,14	What does a failed budget imply for the number of sums?	A counting inequality for any selected alphabet of populated energies.
+time	ClockSumCapacityMesh	3,4,12,13,14	How many sums fit on a bounded rational mesh?	An interval of grid points gives an exact cardinal bound.
+time	ClockSumCapacityClock	3,4,12,13,14	What precision does the exact threshold need?	Fourier-band lower bound and its contrapositive for smaller budgets.
+time	ClockSumCapacityBits	3,4,12,13,14	How does minimum precision scale?	An elementary power bound for quadratically growing ladders and beyond.
+time	ClockSumCapacityTolerance	3,4,12,13,14	When is no displacement possible?	The original ladder is forced if the nearest new grid point lies outside the tolerance.
+time	ClockSumCapacityDigits	3,4,12,13,14	How many grid offsets are available?	Shift the allowed deviation to a bounded nonnegative integer.
+time	ClockSumCapacityNear	3,4,12,13,14	What is the combined cost of narrow calibration and a high threshold?	Count both parts of each sum and specialize to the 48-level clock.
