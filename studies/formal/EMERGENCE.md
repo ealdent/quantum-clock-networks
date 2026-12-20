@@ -7953,3 +7953,93 @@ The longer schedule puts more weight at the target. The shorter one yields bette
 The [integer interval calculation](../../explainer/index.html#check/time/check_clock_resolution) bounds each weight using the polynomial minor and derivative, encloses the square root in the triangle and bounds the phase rotations by binary powering. It carries those bounds and the [schedule weight errors](../../explainer/index.html#emergence/325) through the signed sums and absolute values. All 22 probabilities in the output have absolute errors below $10^{-7}$ before rounding for display. Lean proves the decision and grouping formulas. The numerical enclosures use Python.
 
 **Files** [check_clock_resolution.py](check_clock_resolution.py)
+
+## 329. An overlap bound for reading the time and lamp together
+
+The [two observed scores](../../explainer/index.html#emergence/328) optimize guessing after a particular schedule has been chosen. How well could **any** complete phase schedule do with the same lamp and the same equally likely preparations?
+
+Write $u,v$ for the lamp amplitude vectors in the two cases. At label $k$ let $U_k=\sum_j u_j e^{-iaE_j t_k}$ and define $V_k$ the same way. The chance of that label is $q_k$ under either preparation. With the lamp included, [the best fair score](../../explainer/index.html#proof/ClockNetwork.LampLimit.decoder) is
+$$
+ S=\frac12+\frac12\sum_k q_k
+ \left|\,|U_k|^2-|V_k|^2\,\right|.
+$$
+
+Completeness kills all cross frequencies. Thus [the overlap](../../explainer/index.html#proof/ClockNetwork.LampLimit.gram) is preserved,
+$$
+ \sum_k q_k U_k\overline{V_k}=
+ \sum_j u_j\overline{v_j}=L.
+$$
+Both weighted squared norms equal $W=\sum_j|u_j|^2=\sum_j|v_j|^2$. Adjust one global phase to make $L$ real and nonnegative. Each absolute difference is at most $|U_k+V_k|\,|U_k-V_k|$. Weighted Cauchy–Schwarz gives the [universal bound](../../explainer/index.html#proof/ClockNetwork.LampLimit.limit)
+$$
+ S\le\frac12+\mu,\qquad
+ \mu=\sqrt{W^2-|L|^2}.
+$$
+
+The proof works with arbitrary finite amplitude vectors of equal squared norm. Requiring all the phases to arise from one real time per row is a further constraint on sharpness.
+
+**Files** [ClockLampLimitModulus.lean](ClockLampLimitModulus.lean) · [ClockLampLimitComparison.lean](ClockLampLimitComparison.lean) · [ClockLampLimitBound.lean](ClockLampLimitBound.lean) · [ClockLampLimitWave.lean](ClockLampLimitWave.lean) · [ClockLampLimitReadout.lean](ClockLampLimitReadout.lean)
+
+## 330. Five bands determine a physical lamp signal
+
+The clock has 28 distinct interaction energies. For the [two preparations](../../explainer/index.html#emergence/237) in the five-word block, only indices 2, 8, 13, 18 and 24 contribute. At each occupied energy, applying the completion projector after the band projector returns a scalar times the starting word. [Every other band](../../explainer/index.html#proof/ClockNetwork.LampLimit.vanish) annihilates the starting word.
+
+Let $w_j$ be the ratio of the lamp cofactor to the derivative of the block characteristic polynomial at the corresponding root. These are the **amplitude coefficients**, already squared spectral overlaps. For a nonzero coupling $a$ and a clock reading $t$ the [exact yes probability](../../explainer/index.html#proof/ClockNetwork.LampLimit.probability) is
+$$
+ \left|\sum_j \gamma_j w_j e^{-ia E_j t}\right|^2.
+$$
+The free energy contributes one common phase, which disappears. The bright input has all $\gamma_j=1$. The other input has $\gamma=(\alpha,\beta,1,1,1)$ with the [two cancelling phases](../../explainer/index.html#emergence/237). This derivation keeps all the degeneracies of the physical clock.
+
+Multiply each listed weight by $10^{-11}$.
+
+| Index | Lower | Upper |
+| --- | --- | --- |
+| 2 | 43396528776 | 43396528777 |
+| 8 | 45420392519 | 45420392520 |
+| 13 | 412241247 | 412241248 |
+| 18 | 8706059398 | 8706059399 |
+| 24 | 2064778057 | 2064778058 |
+
+Lean [encloses the polynomials](../../explainer/index.html#proof/ClockNetwork.LampLimit.bounds) using monotonicity of powers at the certified positive root intervals. Each division uses the sign of the derivative at that root.
+
+**Files** [ClockLampLimitWeights.lean](ClockLampLimitWeights.lean) · [ClockLampLimitResidues.lean](ClockLampLimitResidues.lean) · [ClockLampLimitFive.lean](ClockLampLimitFive.lean) · [ClockLampLimitSignal.lean](ClockLampLimitSignal.lean)
+
+## 331. The cancellation triangle fixes the probability ceiling
+
+Write $x,y$ for the first two weights, $z=1-x-y$ for the remaining weight and $T$ for the sum of the last three **squared** weights. Let $u=(x,y,w_3,w_4,w_5)$ and $v=(x\alpha,y\beta,w_3,w_4,w_5)$. The dark lamp at zero requires $x\alpha+y\beta+z=0$. The three sides fix the real cross terms by the cosine rule. In particular
+$$
+ 2xy\,\mathrm{Re}(\alpha\bar\beta)=z^2-x^2-y^2.
+$$
+Substituting all three cross terms into the [overlap bound](../../explainer/index.html#emergence/329) removes the choice of orientation. Lean [derives](../../explainer/index.html#proof/ClockNetwork.LampLimit.formula)
+$$
+ \begin{aligned}
+ W&=x^2+y^2+T,\\
+ \mu^2&=xy(1-2z)+\frac{T(x+y-4xy)}{z}.
+ \end{aligned}
+$$
+The [rational enclosure](../../explainer/index.html#proof/ClockNetwork.LampLimit.bracket) gives
+$$
+ 0.900222613 < \tfrac12+\mu < 0.900222614.
+$$
+
+This is an upper bound on the best score from a complete time record and lamp. It applies even when there is no designated target label. A score that high would require a suitable schedule as well as a suitable decoder.
+
+**Files** [ClockLampLimitTriangle.lean](ClockLampLimitTriangle.lean) · [ClockLampLimitFormula.lean](ClockLampLimitFormula.lean) · [ClockLampLimitValue.lean](ClockLampLimitValue.lean) · [ClockLampLimitInterval.lean](ClockLampLimitInterval.lean) · [ClockLampLimitBracket.lean](ClockLampLimitBracket.lean)
+
+## 332. Perfect conditional information has a price
+
+Suppose the instrument assigns total probability $p$ to time zero. On these rows the lamp perfectly identifies the preparation. Their contribution to the overlap is zero. Remove the rows without renormalizing. The remaining squared lengths are $W-p$ and $W$. Their overlap is still $L$, so the [residual bound](../../explainer/index.html#proof/ClockNetwork.LampLimit.residual) gives
+$$
+ (2S-1-p)^2\le (2W-p)^2-4|L|^2.
+$$
+Combining this with $2S-1\le 2\mu$ yields the simpler [linear penalty](../../explainer/index.html#proof/ClockNetwork.LampLimit.payment)
+$$
+ S+p\,\frac{W-\mu}{2\mu}\le \frac12+\mu .
+$$
+
+The [coefficient](../../explainer/index.html#proof/ClockNetwork.LampLimit.price_bounds) lies strictly between 0.00303 and 0.00304. The loss relative to the ceiling is therefore positive even if the decoder keeps the entire record. In any sequence tending to the ceiling, the total probability of the perfect reading must tend to zero. The bound allows additional loss.
+
+[The physical theorem](../../explainer/index.html#proof/ClockNetwork.LampLimit.clock) fixes one pair of marked states before the schedule is selected. They are stationary eigenstates at the same energy, with identical states on either subsystem alone. Every complete finite phase schedule admits a conserved joint measurement. Every implementation with the specified reporting law gives [the same set of scores](../../explainer/index.html#proof/ClockNetwork.LampLimit.exact_scores) after arbitrary randomized decoding.
+
+The model requires normalized sources, at least two ticks and the stated source energy pair. A nonzero coupling permits complete schedules. This result constrains one family of time and lamp records for a fixed hidden bit. A different joint measurement on the entire marked system has more freedom.
+
+**Files** [ClockLampLimitPair.lean](ClockLampLimitPair.lean) · [ClockLampLimitDecoder.lean](ClockLampLimitDecoder.lean) · [ClockLampLimitRecords.lean](ClockLampLimitRecords.lean) · [ClockLampLimitResidual.lean](ClockLampLimitResidual.lean) · [ClockLampLimitPeak.lean](ClockLampLimitPeak.lean) · [ClockLampLimitClock.lean](ClockLampLimitClock.lean)

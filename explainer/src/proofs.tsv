@@ -1481,3 +1481,23 @@ time	ClockLampDecisionLamp	3,4,12,13,14	What if the time marginal carries no inf
 time	ClockLampDecisionTarget	3,4,12,13,14	How well can one decode with the target flag and lamp?	Reversal is optimal among all random rules with just those records.
 time	ClockLampDecisionPool	3,4,12,13,14	What should be done with an imprecise time stamp?	Add the signed differences inside each time group before deciding.
 time	ClockLampDecisionLevels	3,4,12,13,14	Can recovering earlier detail lower the best accuracy?	No. Any refinement can retain the old decision, and forgetting time leaves only chance.
+time	ClockLampLimitModulus	3,4,12,13,14	How does a global phase help?	It makes the overlap real while preserving both lamp intensities.
+time	ClockLampLimitComparison	3,4,12,13,14	What controls the absolute differences?	Weighted Cauchy–Schwarz bounds them by the product of two lengths.
+time	ClockLampLimitBound	3,4,12,13,14	What if the two lengths differ?	The variation squared is at most the square of their summed energies less four times the squared overlap.
+time	ClockLampLimitWave	3,4,12,13,14	Why is the overlap independent of the schedule?	Completeness removes every term at a nonzero frequency.
+time	ClockLampLimitReadout	3,4,12,13,14	What limits the best decoder?	One half plus the square root of the two-vector Gram determinant.
+time	ClockLampLimitWeights	3,4,12,13,14	How are the polynomial values enclosed?	Use lower or upper endpoints term by term according to the sign.
+time	ClockLampLimitResidues	3,4,12,13,14	How accurately are the weights known?	Each cofactor ratio lies strictly inside a rational interval of width 10⁻¹¹.
+time	ClockLampLimitFive	3,4,12,13,14	Why can we ignore 23 energies?	The initial word has zero component there and each remaining band has a scalar lamp response.
+time	ClockLampLimitSignal	3,4,12,13,14	Does this give the actual lamp probability?	The physical projection is a five-term amplitude times the same unit word.
+time	ClockLampLimitTriangle	3,4,12,13,14	Can the two unknown phases be eliminated?	The three fixed side lengths give the real parts needed in the squared modulus.
+time	ClockLampLimitFormula	3,4,12,13,14	Which numbers determine the answer?	Two leading weights and the sum of the last three squared weights suffice.
+time	ClockLampLimitValue	3,4,12,13,14	Does reflecting the phase triangle matter?	Every unit phase pair with the required cancellation gives the same upper bound.
+time	ClockLampLimitInterval	3,4,12,13,14	How is rounding controlled?	Rational lower and upper bounds propagate through the products and sums of squares.
+time	ClockLampLimitBracket	3,4,12,13,14	How large is the ceiling?	Lean locates one half plus the advantage between 0.900222613 and 0.900222614.
+time	ClockLampLimitPair	3,4,12,13,14	Which inputs are held fixed?	Normalize the bright word and its phase-rotated partner once for all schedules.
+time	ClockLampLimitDecoder	3,4,12,13,14	Which part carries information?	Time alone and lamp alone are blind. Their joint distribution can separate the preparations.
+time	ClockLampLimitRecords	3,4,12,13,14	Can the choice of conserved implementation help?	All implementations reporting the specified table admit exactly the same decision scores.
+time	ClockLampLimitResidual	3,4,12,13,14	What remains after removing a perfect label?	The two energies change by different amounts while their overlap stays fixed.
+time	ClockLampLimitPeak	3,4,12,13,14	Does the perfect sample improve global accuracy?	Any positive mass there gives a strict deficit relative to the ceiling.
+time	ClockLampLimitClock	3,4,12,13,14	Does this describe one physical stationary pair?	The states are fixed before optimizing the complete phase schedule and decoder.
