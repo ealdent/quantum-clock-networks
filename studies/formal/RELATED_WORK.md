@@ -2,7 +2,9 @@
 
 ## 1. What appears new about these clock results?
 
-Three questions share a physical theme. A clock can encode information that a particular observer cannot read. The obstacle may be a conservation law, a restriction on correlations in a stationary state, or the separation of the laboratories. The three costs cannot be substituted for one another.
+**How long can a quantum clock hide the direction of time?** The [extremal classification](../../explainer/index.html#emergence/710), [signal law](../../explainer/index.html#emergence/717) and [minimum of five distinct dates for improvement](../../explainer/index.html#emergence/738) are the main candidates for a clock paper. An [algebra bound](../../explainer/index.html#literature/39) already yields the cutoff, and a [recent real gate plus one phase](../../explainer/index.html#literature/40) supplies a sharp example. Compare [phase calibration](../../explainer/index.html#literature/41), [cyclic measurements](../../explainer/index.html#literature/42) and [continuous delays](../../explainer/index.html#literature/43).
+
+Three other questions share a physical theme. A clock can encode information that a particular observer cannot read. The obstacle may be a conservation law, a restriction on correlations in a stationary state, or the separation of the laboratories. The three costs cannot be substituted for one another.
 
 ### 1 · How much reference space?
 
@@ -738,7 +740,7 @@ This is also the [Fourier clock](../../explainer/index.html#emergence/595). Its 
 
 ### What a word length does not specify
 
-A word may use a few widely separated dates. The [joint theorem](../../explainer/index.html#emergence/598) bounds both the number of labels and their **span in consecutive integer steps**. With two arbitrary pure orbits one common comparison set of size at most $d$ can be chosen among the first $2d-1$ dates before choosing the alternative. For genuine unitary reversals the [latest possible first detection](../../explainer/index.html#emergence/588) occurs at step $2d-2$. With neighboring overlap the latest step [is $d$](../../explainer/index.html#emergence/592). Neither wait follows just by counting factors. These are candidates for clock-specific contributions, with no exhaustive claim about priority.
+A word may use a few widely separated dates. The [joint theorem](../../explainer/index.html#emergence/598) bounds both the number of labels and their **span in consecutive integer steps**. With two arbitrary pure orbits one common comparison set of size at most $d$ can be chosen among the first $2d-1$ dates before choosing the alternative. For genuine unitary reversals the [latest possible first detection](../../explainer/index.html#emergence/588) occurs at step $2d-2$. With neighboring overlap the latest step [is $d$](../../explainer/index.html#emergence/592). Neither wait follows just by counting factors. The [algebra-chain argument](../../explainer/index.html#literature/39) and an [additional phase on an existing example](../../explainer/index.html#literature/40) explain why the cutoff and the basic example have strong precedents. See also [Toeplitz calibration and periodicity](../../explainer/index.html#literature/41).
 
 ## 30. A collective phase can disappear when one date is missing
 
@@ -885,3 +887,82 @@ The [uniform separation](../../explainer/index.html#emergence/690) sharpens this
 [Iglói and Terdik · 1307.4625](https://arxiv.org/abs/1307.4625 "When the bispectrum is real-valued") prove reversibility in Theorem 1 for a linear time series with finite third absolute moment, almost everywhere positive spectrum and real bispectrum that is nonzero on a set of positive measure. The clock distribution is a discrete measure of energy. The argument here uses neither linear stochastic dynamics nor that spectral assumption.
 
 The [clock result](../../explainer/index.html#emergence/685) combines these ideas with two conserved tests and a bound on energy differences that makes phase unwrapping exact. With at most $d$ modes, only $d-1$ imaginary coordinates are needed to detect asymmetry on the same calendar for every preparation. The [six-input lottery](../../explainer/index.html#emergence/688) uses this fact without having to reconstruct the spectrum statistically.
+
+## 39. A short route from algebra chains to the clock cutoff
+
+**Established.** [Sam Jaques and Mizanur Rahaman · 1710.00427](https://arxiv.org/abs/1710.00427 "Spectral Properties of Tensor Products of Channels"), Lemma 3.5, bound the length of a strict descending chain of unital star-subalgebras of $M_d$ by $2d-1$ algebras. One may append the scalars if necessary. Their Theorem 3.6 gives a multiplicative index at most $2d-2$ for a unital quantum channel. [Rahaman · 1807.06872](https://arxiv.org/abs/1807.06872 "A new bound on quantum Wielandt inequality"), Remark 3.15, records that sharpness was open at that time. The multiplicative index tracks stabilization of multiplicative domains. The primitivity index asks when all nonzero positive inputs become positive definite.
+
+### Deduction for two orbit lists
+
+Let $P_j=U^jP_0U^{-j}$. Write $C_n$ for the matrices commuting with the first $n$ projectors, counting from date zero. Then
+$$
+ C_0=M_d,\qquad
+ C_{n+1}=C_1\cap U C_n U^\dagger .
+$$
+One equality forces all later equalities. Because the chain begins at $C_0$, there can be at most $2d-2$ strict inclusions. Thus $C_{2d-2}$ already commutes with every future projector.
+
+Suppose a unitary matches the first $N$ rays of two orbits. Change coordinates on the second orbit to make them literally agree. If its new step is $V$, the two steps send each of the first $N-1$ projectors to the same next projector. Hence $V^\dagger U\in C_{N-1}$. For $N=2d-1$ this forces agreement forever, by induction. The [decision criterion](../../explainer/index.html#emergence/580) converts the conclusion to a bound on the wait.
+
+This clock argument is a deduction from the chain lemma. The [local Lean proof](../../explainer/index.html#emergence/584) instead propagates Gram phases and also gives a [shorter wait from any active lag](../../explainer/index.html#proof/ClockNetwork.SignWindow.active). The numerical cutoff by itself is weak evidence for priority.
+
+## 40. The sharp channel example and a phase that reveals direction
+
+### What comes from the preprint
+
+[Aditya Reddy Pullagurla · Zenodo 24914421](https://doi.org/10.5281/zenodo.24914421 "Quantum Wielandt Bounds, Multiplicative-Index Sharpness, and Exact Primitivity Indices in Low Dimensions"), Theorem 3 and Section 3.3, presents a pinching channel followed by $S_d H_{01}$ with multiplicative index $2d-2$. The cited version is a preprint dated 7 December 2026. Its external Lean verification claims have not been independently audited here.
+
+Its real orbit gives [our balanced splitter](../../explainer/index.html#emergence/727) at $a=b=1/\sqrt2,\ z=-1$ after a change of coordinates. The step acting on projectors is the adjoint of the post-pinching unitary. The [start-preserving map](../../explainer/index.html#proof/ClockNetwork.ReturnTwist.comparison) for $d=2$ needs a different sign matrix. This real clock is permanently blind to reversal.
+
+### Extra deduction from the last strict inclusion
+
+Use the real coordinates $W=S_d^\dagger H_{01}$ and $x=|d-1\rangle$. For $Q=|1\rangle\langle1|$, the displayed orbit in Section 3.3 gives $Q\in C_{2d-3}$ and $C_{2d-2}=\mathbb C I$, in the [preceding notation](../../explainer/index.html#literature/39). For $d=2$ check the two projectors directly.
+
+Set $D=I+(\mathrm i-1)Q$. The steps $WD$ and $W\bar D$ give the same projectors as $W$ through date $2d-3$, since every source projector through $2d-4$ commutes with $D$. On the next step their outputs differ. Equality would imply that $D^2=I-2Q$ commutes with $P_{2d-3}$. The only common alignments of all previous projectors are scalars. So the new discrepancy cannot be repaired.
+
+The second list is the complex conjugate of the first. By the unitary orbit law its Gram matrix also equals that of the inverse-step list. Equality of Grams extends to unitary equivalence. This proves sign-specific sharpness by adding a phase to the earlier construction. The [separate Lean computation](../../explainer/index.html#emergence/728) derives the resulting triangle for **every** phase.
+
+The real example and its extremal chain belong to the preprint. Stronger candidates for a clock paper are the [full equality cases](../../explainer/index.html#emergence/710), [two complete invariants](../../explainer/index.html#emergence/721) and [optimal signal](../../explainer/index.html#emergence/717).
+
+## 41. Calibration, periods and the forced unitary form
+
+### Where an adjacent overlap matters
+
+[Eldar, Liao and Tang · 1707.03378](https://arxiv.org/abs/1707.03378 "Sensor Calibration for Off-the-Grid Spectral Estimation") study diagonal calibration of a low-rank Toeplitz covariance. Section 2, Theorem 1 requires $|f_1|>0$, $N\ge s+1$ and A1–A5. Page 9 describes the more general condition $\operatorname{rank}(\Phi_\Lambda)=N-2$. Comparing two orbit Grams also introduces a diagonal phase ambiguity. An active first lag fixes the successive phase ratios. The [adjacent-overlap bound](../../explainer/index.html#emergence/592) uses this mechanism for a binary decision. The covariance assumptions and observation model differ.
+
+[Verdeil and Deville · 2306.07867](https://arxiv.org/abs/2306.07867 "Unitary quantum process tomography with unreliable pure input states"), Fig. 4 and Eq. (17), give a single-input, $d+1$-step tomography design under an identification condition. Compare the connected spanning criterion in [Mayer and Knill](../../explainer/index.html#literature/28). Inferring a calibrated unitary and deciding a sign up to an unknown common basis require different data.
+
+### Why the same length arises in words
+
+For aligning phases $c_j$, the adjacent ratios $c_{j+1}/c_j$ inherit period $p$ whenever the lag $p$ is active. The classical Fine–Wilf theorem, reviewed by [Rankin · 0906.1780](https://arxiv.org/abs/0906.1780 "Fine-Wilf graphs and the generalized Fine-Wilf theorem"), makes the gcd a period after $p+q-\gcd(p,q)$ symbols. At $p=d-1,q=d$ this is $2d-2$ ratios, hence $2d-1$ readings. This explains the length in that two-period case. A word alone supplies neither a physical unitary nor an example attaining a late sign change.
+
+### Where the gate form comes from
+
+Successive orthogonalization of a cyclic orbit gives a unitary Hessenberg matrix. See [Killip and Nenciu · math/0410034](https://arxiv.org/abs/math/0410034 "Matrix models for circular ensembles"), Section 3, including Lemma 3.2 on the spectral measure. With the early returns zero, only a two-column block remains to determine. The [clock classification](../../explainer/index.html#emergence/720) derives that block and identifies the exact quotient by common basis and scalar step phase.
+
+## 42. Three, four and five dates under one hidden basis
+
+### Established ingredients
+
+[Fernandes, Wagner, Novo and Galvão · 2403.15066](https://arxiv.org/abs/2403.15066 "Unitary-invariant witnesses of quantum imaginarity") develop basis-independent witnesses for sets of states. [Guo, Pan, Wang and Du · 2608.28985](https://arxiv.org/abs/2608.28985 "Measure of set imaginarity") use three-state subsets in a resource theory of qubit sets. A nonreal cyclic product can witness the lack of a simultaneous real form. In the present sign experiment the reverse list has the conjugate Gram matrix, so this fact admits a direct operational test.
+
+[Wang and Guo · 2612.22054](https://arxiv.org/abs/2612.22054 "Sufficiency and Limits of Bargmann-Invariant Tests for Set Imaginarity"), Theorem 2 and Supplement Eq. (22), already give the optimal $d+1$ word order and the phase-weighted cycle example. [Word order](../../explainer/index.html#literature/29) counts factors. A three-factor product may first become informative only at dates $0,5,10$. In that case the consecutive window length is eleven.
+
+The [pure-frame criterion](../../explainer/index.html#literature/28) follows from Chien and Waldron, with cycle tests as in Oszmaniec, Brod and Galvão. The [three-port score](../../explainer/index.html#literature/26) is a deduction using established averaging and the Eggeling–Werner algebra. The permutation description of the unitary commutant is classical Schur–Weyl duality, recalled for example by [Gross, Nezami and Walter · 1712.08628](https://arxiv.org/abs/1712.08628 "Schur-Weyl duality for the Clifford group with applications: Property testing, a robust Hudson theorem, and de Finetti representations") at the start of Section 4.1. Only that ordinary unitary statement is used here. The [direct Lean argument](../../explainer/index.html#emergence/730) proves the needed commutations by polarization. Sparse optical phase examples are covered in the [collective phase comparison](../../explainer/index.html#literature/30).
+
+### What the clock conditions add
+
+An arbitrary maximally delayed unitary orbit has enough forced zero overlaps to determine the [exact value for every four-date subset](../../explainer/index.html#emergence/734). A fifth input permits [a second cycle after a neutral outcome](../../explainer/index.html#emergence/724). In dimension at least three, [five is the minimum](../../explainer/index.html#proof/ClockNetwork.DateLimit.minimum) to improve on the best triple using one copy per distinct date. This result combines a specific sampling constraint, a worst-case common basis, an unrestricted converse and a conserving witness. The five-port construction supplies a lower bound on optimal success. No priority guarantee follows from the search.
+
+## 43. Discrete waiting and continuous asymmetry
+
+The integer grid measures powers of one step. A continuous clock also specifies a real generator. Different logarithms of the step can change the intermediate readings. A long discrete wait is compatible with a sign detectable at arbitrarily small positive delays.
+
+### Earlier analytic mechanisms
+
+[Jaming and Kolountzakis · math/0207051](https://arxiv.org/abs/math/0207051 "Reconstruction of functions from their triple correlations"), Theorem 2.2, recover a compactly supported real integrable function up to translation from its triple correlation. The corresponding Fourier product has the form $F(u)F(v)\overline{F(u+v)}$. A finite spectral measure is atomic, outside that stated function hypothesis. One can smooth it by a Gaussian, apply their exponential-tail case to the two smoothed densities, then divide the Fourier transforms by the nonvanishing Gaussian factor. That yields uniqueness up to translation from the **whole** product function. For reflection, the mean fixes the translation.
+
+[Lachaume · astro-ph/0304259](https://arxiv.org/abs/astro-ph/0304259 "On marginally resolved objects in optical interferometry"), Eq. (15), relates small-baseline closure phase to third-order asymmetry. In the [finite clock calculation](../../explainer/index.html#emergence/609), the skewness can vanish. The first nonzero odd centered moment determines the order of the signal. The [moment test](../../explainer/index.html#emergence/607) gives a dimension-dependent stopping rule, and a [short triple](../../explainer/index.html#emergence/610) suffices for an asymmetric occupied law.
+
+### What is being inferred
+
+[Liu, Chen and Dahlsten · 2311.07086](https://arxiv.org/abs/2311.07086 "Inferring the arrow of time in quantum spatiotemporal correlations") consider order in two-time process correlations. Our reader is given independently prepared, labelled offsets. Its decision concerns the sign of a specified step under a common unknown basis. The [stationary implementation](../../explainer/index.html#emergence/602) makes the relative phase accessible without a preferred external origin. It still assumes sampling labels, a generator or step, a sign convention and an input law. Whether a physical process supplies these conditions internally is a further question.

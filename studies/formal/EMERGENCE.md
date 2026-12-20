@@ -15477,7 +15477,9 @@ For the converse suppose exactly one nonempty sequence survives. Its reverse is 
 
 ## 710. Which clocks hide direction for the longest possible time?
 
-**Equality in the discrete observation bound.** Use a pure unit vector $x$ on $d\ge2$ dimensions and a fixed unitary $U$. At labelled port $j$ the two equal-prior alternatives supply independent copies of the rays of $U^jx$ or $(U^\dagger)^jx$. One arbitrary unknown unitary acts on all ports. A win means an effect guarantees success strictly above one half in every common frame.
+**Equality in the discrete observation bound.** For the earlier channel-index results and a separate derivation of the cutoff see [the chain bound](../../explainer/index.html#literature/39) and [the real predecessor](../../explainer/index.html#literature/40).
+
+Use a pure unit vector $x$ on $d\ge2$ dimensions and a fixed unitary $U$. At labelled port $j$ the two equal-prior alternatives supply independent copies of the rays of $U^jx$ or $(U^\dagger)^jx$. One arbitrary unknown unitary acts on all ports. A win means an effect guarantees success strictly above one half in every common frame.
 
 Write $t=d-1$ and $F_k=\langle x,U^kx\rangle$. The [full classification](../../explainer/index.html#proof/ClockNetwork.LastWindow.clock) says that the first win needs exactly $2d-1$ consecutive readings starting from zero **if and only if**
 $$
@@ -15809,7 +15811,7 @@ This takes the success probability from approximately 0.5608924112 to 0.56258386
 
 ## 727. A real predecessor for the delayed clock
 
-**Prior construction.** Aditya Reddy Pullagurla's 2026 preprint (Zenodo 24914421, Theorem 3 and Section 3.3) attains the sharp multiplicative index for a pinching channel. The orbit in that proof is closely related to [the splitter](../../explainer/index.html#emergence/720). Here is the precise comparison in our convention.
+**Prior construction.** [Aditya Reddy Pullagurla's 2026 preprint](../../explainer/index.html#literature/40) (Zenodo 24914421, Theorem 3 and Section 3.3) attains the sharp multiplicative index for a pinching channel. The orbit in that proof is closely related to [the splitter](../../explainer/index.html#emergence/720). Here is the precise comparison in our convention.
 
 Let $S$ be the forward cyclic coordinate shift and $H$ the Hadamard on 0 and 1, acting as the identity elsewhere. The step used for the projectors in the channel calculation is $H S^\dagger$, with initial ket $|d-1\rangle$. The [equivalent step](../../explainer/index.html#proof/ClockNetwork.ReturnTwist.comparison)
 $$
@@ -15834,7 +15836,7 @@ These are [exactly the real splitter](../../explainer/index.html#proof/ClockNetw
 $$
  W_\eta=W(I+(\eta-1)Q).
 $$
-This is a deduction using the prior real orbit. It changes only the input to the return column. We can make the same change to a real splitter with any $a,b>0$ satisfying $a^2+b^2=1$.
+This is a deduction using the prior real orbit. The [commutant argument](../../explainer/index.html#literature/40) shows why the last strict inclusion suffices. It changes only the input to the return column. We can make the same change to a real splitter with any $a,b>0$ satisfying $a^2+b^2=1$.
 
 Choose $q^t\eta=1$. Applying the [diagonal basis change](../../explainer/index.html#proof/ClockNetwork.ReturnTwist.gauge) $e_j\mapsto q^j e_j$ and leaving the extra mode fixed identifies this step up to a scalar with the splitter of phase $z=-q$. Inserting $z$ into [the circle](../../explainer/index.html#emergence/716) gives a [root-free formula](../../explainer/index.html#proof/ClockNetwork.ReturnTwist.circle)
 $$
@@ -15863,7 +15865,7 @@ This [reduction](../../explainer/index.html#proof/ClockNetwork.PortAverage.adver
 
 ## 730. Why permutation sums commute
 
-The needed part of Schur–Weyl duality has a short direct proof. Write $P_\pi$ for a relabelling of the ports and form the sum
+The needed part of [Schur–Weyl duality](../../explainer/index.html#literature/42) has a short direct proof. Write $P_\pi$ for a relabelling of the ports and form the sum
 $$
  K(r,s)=\sum_\pi |P_\pi r\rangle\langle P_\pi s|.
 $$
