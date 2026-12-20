@@ -71,7 +71,8 @@
     [348, "Just two bits"], [349, "Cutoff signal"], [350, "Placing the cut"], [351, "Four schedules"],
     [352, "Profile theorem"], [353, "Rise and fall"], [354, "Placing visits"], [355, "Exact balance"], [356, "Keeping the signal"],
     [357, "Cutoff curves"], [358, "Actual cutoffs"], [359, "One clock, two rules"], [360, "Balanced example"],
-    [361, "A unique origin"], [362, "No exact return"], [363, "Almost repeating"], [364, "Guessing the date"]
+    [361, "A unique origin"], [362, "No exact return"], [363, "Almost repeating"], [364, "Guessing the date"],
+    [365, "Reading direction"], [366, "Fourteen lines"], [367, "A signed product"], [368, "Sampling step"], [369, "Exact recovery"], [370, "Noise tolerance"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

@@ -1620,3 +1620,20 @@ time	ClockLampReturnQuery	3,4,12,13,14	Which tests are allowed at each node?	Any
 time	ClockLampReturnAdaptive	3,4,12,13,14	Does feedback remove the ambiguity?	For every report, the total probability change is at most depth times the single-test bound.
 time	ClockLampReturnGuess	3,4,12,13,14	How does this control mean accuracy?	Compare all correct guesses to a single date, include misses and recover the random baseline.
 time	ClockLampReturnHorizon	3,4,12,13,14	What is the best guaranteed accuracy over arbitrary large spacings?	Exactly one over the number of candidate dates for every finite depth, even with the list revealed.
+time	ClockLampDirectionClock	3,4,12,13,14	Can a stationary measurement identify the order of a list of offsets?	Fourteen settings on a calibrated pair determine the sign with uniform tolerance and the origin with exact data.
+time	ClockLampDirectionDecision	3,4,12,13,14	Is there one decoder at all dates?	A decision from three complex coefficients has a positive tolerance independent of the date.
+time	ClockLampDirectionDistinct	3,4,12,13,14	Why are there three distinct input phases?	No two of the three directions can coincide in the strict closing triangle.
+time	ClockLampDirectionLine	3,4,12,13,14	Which transitions survive subtraction?	An off-diagonal coefficient factors into the two weights and the phase difference.
+time	ClockLampDirectionSupport	3,4,12,13,14	Which terms survive in the actual lamp signal?	The probability expansion reduces to fourteen signed transitions.
+time	ClockLampDirectionLoop	3,4,12,13,14	Why does a nonzero imaginary product exist?	Three surviving coefficients multiply to a nonzero number equal to minus its conjugate.
+time	ClockLampDirectionSign	3,4,12,13,14	Which choice fixes the sign?	The imaginary part is an explicit positive factor times the first prepared phase’s imaginary part.
+time	ClockLampDirectionOffsets	3,4,12,13,14	What happens when the origin moves or the direction changes?	The product cancels every origin shift and changes sign on reversal.
+time	ClockLampDirectionBins	3,4,12,13,14	Can the rational energy enclosures separate all lines?	Integer turn counts and distinct bins have spare rounding margins.
+time	ClockLampDirectionRadians	3,4,12,13,14	Do the true angles occupy those bins?	An error bound including all subtracted turns validates the real angles.
+time	ClockLampDirectionSampling	3,4,12,13,14	Can two sampled phases agree?	No two retained frequencies coincide modulo a turn at the certified spacing.
+time	ClockLampDirectionFilter	3,4,12,13,14	How is a single frequency removed?	One shifted difference eliminates it and doubles a uniform error bound at most.
+time	ClockLampDirectionRecover	3,4,12,13,14	How much of the input does the decoder use?	A filter from fourteen samples recovers each line with finite sensitivity.
+time	ClockLampDirectionIdentify	3,4,12,13,14	Which parameters do exact probabilities identify?	Both orientation and offset, by line recovery followed by the unique perfect contrast.
+time	ClockLampDirectionSector	3,4,12,13,14	Why can fairly large phase errors be harmless?	Relative error disks put the three coefficient ratios inside sectors whose product has positive real part.
+time	ClockLampDirectionRobust	3,4,12,13,14	Which coefficient errors preserve the sign?	The cubic classifier tolerates the three specified relative errors even with adversarial phases.
+time	ClockLampDirectionTolerance	3,4,12,13,14	Is the sensitivity independent of the origin?	The exact magnitudes are fixed and the finite filters can be padded using only fourteen samples.

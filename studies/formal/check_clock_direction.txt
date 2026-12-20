@@ -1,0 +1,6 @@
+Line 01: relative gain < 3.23, relative error < 16%
+Line 13: relative gain < 11.85, relative error < 55%
+Line 30: relative gain < 15.40, relative error < 70%
+14 signed frequencies, 3 filters, 8192 corners per filter up to global sign
+0.0012946237074 < forward imaginary part < 0.0012946237075
+PASS: scaled step 6.912, contrast error <= 0.045, table components within 1e-12

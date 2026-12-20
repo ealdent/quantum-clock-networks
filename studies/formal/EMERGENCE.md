@@ -8639,3 +8639,129 @@ We may take $\eta$ as small as needed before choosing the spacing. The resulting
 **Scope.** The theorem applies to fresh trials with classical feedback and a fixed trial bound. It allows any other binary question with the same response bound. It does not model coherent memory across queries, changes in the spectrum or a second source of date information. It concerns inference of the unknown offset. The question of direction is separate.
 
 **Files** [ClockLampReturnQuery.lean](ClockLampReturnQuery.lean) · [ClockLampReturnAdaptive.lean](ClockLampReturnAdaptive.lean) · [ClockLampReturnGuess.lean](ClockLampReturnGuess.lean) · [ClockLampReturnHorizon.lean](ClockLampReturnHorizon.lean)
+
+## 365. Can this stationary clock distinguish the two directions?
+
+**Yes, relative to two calibrated inputs.** Use the [stationary bright and dark pair](../../explainer/index.html#emergence/361). At each setting, measure the same completion light on both preparations. Write $C=p-q$ for the difference of the two probabilities.
+
+An instrument presents 14 settings numbered $k=0,\ldots,13$. It has an unknown origin $t$ and one of two orientations. At setting $k$ the contrast is
+$$
+ C(t+kh)\quad\text{or}\quad C(t-kh).
+$$
+The choice of sign and the origin are the same throughout the experiment. Set the signed step by $ah=6.912$, where $a$ is the known nonzero coupling. Each setting is a conserved binary test on the same stationary pair. Use fresh copies to estimate each probability.
+
+**Lean result.** The [14 exact contrasts](../../explainer/index.html#proof/ClockNetwork.LampDirection.stationary) determine both $t$ and the sign. A single decoder recovers the sign with **a positive error margin uniform over all origins**. The [numerical certificate](../../explainer/index.html#emergence/370) gives a concrete tolerance of **0.045 per contrast**. The [date limitation](../../explainer/index.html#emergence/364) still applies to finite trials.
+
+**Where the direction comes from.** The phase of the second input, the identity of each preparation and a common scale are calibrated. Conjugating the preparation phases and reversing the parameter together leave the probability data invariant. The experiment tests which way a proposed sequence runs relative to that calibration. It does not establish an absolute future, causal influence between the trials or a thermodynamic arrow.
+
+**Files** [ClockLampDirectionClock.lean](ClockLampDirectionClock.lean) · [ClockLampDirectionDecision.lean](ClockLampDirectionDecision.lean)
+
+## 366. The 14 frequencies in a lamp difference
+
+Number the five occupied bands from 0 to 4 within the [010 block](../../explainer/index.html#emergence/260). Write $w_i$ for their positive weights and $d=(\alpha,\beta,1,1,1)$ for the multipliers of the dark word. Expanding the two squared amplitudes yields
+$$
+ C(t)=\sum_{i,j} c_{ij}e^{i\omega_{ij}t},
+$$
+with
+$$
+ \begin{aligned}
+ \omega_{ij}&=a(E_j-E_i),\\
+ c_{ij}&=w_iw_j(1-d_i\bar d_j).
+ \end{aligned}
+$$
+There is no constant term. All contributions involving only the three untouched bands also vanish. Since $\alpha,\beta,1$ close a [strict triangle](../../explainer/index.html#emergence/237) with the three positive weights, they are pairwise different. The [remaining ordered pairs](../../explainer/index.html#proof/ClockNetwork.LampDirection.spectrum) consist of 01, the six pairs joining one changed and one unchanged band, and their reverses.
+
+At unknown origin $t$, define the forward coefficients by
+$$
+ b_{ij}=c_{ij}e^{i\omega_{ij}t}.
+$$
+Reversing the sign of the offsets replaces all these coefficients by their conjugates because the observed contrast is real. The origin can be different in the two hypotheses.
+
+**Files** [ClockLampDirectionDistinct.lean](ClockLampDirectionDistinct.lean) · [ClockLampDirectionLine.lean](ClockLampDirectionLine.lean) · [ClockLampDirectionSupport.lean](ClockLampDirectionSupport.lean)
+
+## 367. A sign that survives an unknown origin
+
+Take the path $0\to1\to3\to0$ through three occupied bands. The three angular frequencies sum to zero. Their phases from any shift of origin multiply to one. So for the forward readings
+$$
+ J=b_{01} b_{13} b_{30}
+$$
+is independent of the origin. This is a bispectrum calculation, a standard way to cancel translation phases.
+
+**Why this triangle works.** For every surviving coefficient,
+$$
+ \bar c_{ij}=-c_{ij}\bar d_i d_j .
+$$
+In the triple product the $d$ factors cancel, leaving three minus signs. Hence $\bar J=-J$. Every factor is nonzero. [Reversal](../../explainer/index.html#proof/ClockNetwork.LampDirection.oriented) negates this purely imaginary number.
+
+We can also say [exactly what fixes its sign](../../explainer/index.html#proof/ClockNetwork.LampDirection.sign). Write $x=w_0$, $y=w_1$, $z=1-x-y$. Use $x\alpha+y\beta+z=0$ and unit modulus to obtain
+$$
+ \begin{aligned}
+ J&=x^2 y w_3^2(\alpha-\bar\alpha),\\
+ \operatorname{Im}J&=2x^2 y w_3^2\operatorname{Im}\alpha .
+ \end{aligned}
+$$
+For the [positive square root](../../explainer/index.html#emergence/237) the forward imaginary part is about **0.001294624**. To classify an observation compare the sign of the recovered imaginary part with the calibrated sign. Swapping the identities of the two inputs negates the contrast and also negates its cubic statistic.
+
+**Files** [ClockLampDirectionLoop.lean](ClockLampDirectionLoop.lean) · [ClockLampDirectionSign.lean](ClockLampDirectionSign.lean) · [ClockLampDirectionOffsets.lean](ClockLampDirectionOffsets.lean)
+
+## 368. Why the step of 6.912 works
+
+Sampling an oscillation in equal steps can hide differences between frequencies. Two advance factors coincide if their angles differ by a whole number of turns. We chose the scaled step $864/125$ by checking the sensitivity of the three desired coefficients.
+
+**Separation in Lean.** Start from the [rational brackets](../../explainer/index.html#emergence/236) for the five energies, each of width $10^{-15}$. Multiply the angles by $125\cdot10^{15}$ and approximate a full turn in these units by
+$$
+ 125\cdot 6283185307179586.
+$$
+The error is less than 126. The [integer calculation](../../explainer/index.html#proof/ClockNetwork.LampDirection.margins) assigns a whole-turn count and a tenth-of-a-radian bin to each of the 14 angles. No count has magnitude above six. The scaled error, including the energy brackets, is less than 2,000. Each residual lies farther than that from both bin edges.
+
+The resulting bins all lie between zero and six radians and no two are equal. The [actual advances](../../explainer/index.html#proof/ClockNetwork.LampDirection.resolved) are therefore distinct. The proof only needs this one workable step. No optimality of the spacing or the number of settings is claimed.
+
+**Files** [ClockLampDirectionBins.lean](ClockLampDirectionBins.lean) · [ClockLampDirectionRadians.lean](ClockLampDirectionRadians.lean) · [ClockLampDirectionSampling.lean](ClockLampDirectionSampling.lean)
+
+## 369. Recovering the sign and the offset
+
+Label each surviving frequency by $j$ and put $z_j=e^{i\omega_j h}$. The sampled contrast $s_k$ is a sum of 14 terms $b_j z_j^k$. To keep line $i$ and eliminate any other line $j$ use
+$$
+ s'_k=s_{k+1}-z_j s_k.
+$$
+This transformation kills the unwanted term. It multiplies the wanted coefficient by the nonzero number $z_i-z_j$. It doubles the maximum error at worst. Apply it 13 times and divide by the product of the 13 factors. The [proof](../../explainer/index.html#proof/ClockNetwork.LampDirection.recover) gives a finite error multiplier and uses only the first 14 entries, even on noisy data.
+
+This is also polynomial interpolation. The filter for line $i$ consists of the coefficients, starting with the constant term, of
+$$
+ L_i(z)=\prod_{j\ne i}\frac{z-z_j}{z_i-z_j}.
+$$
+Its value is one at $z_i$ and zero at every other node. The same filter works for either direction.
+
+**With exact data**, matching the 14 contrasts gives identical coefficients, hence equal products and equal orientation. Equal coefficients also reconstruct identical curves at every real offset. The [unique perfect contrast](../../explainer/index.html#emergence/361) then forces the origins to agree. This [identification theorem](../../explainer/index.html#proof/ClockNetwork.LampDirection.identify) supplies no stable algorithm for locating a date over an unbounded range.
+
+**Files** [ClockLampDirectionFilter.lean](ClockLampDirectionFilter.lean) · [ClockLampDirectionRecover.lean](ClockLampDirectionRecover.lean) · [ClockLampDirectionIdentify.lean](ClockLampDirectionIdentify.lean)
+
+## 370. A direction decision with a 0.045 error allowance
+
+**Lean criterion.** Divide each recovered coefficient by its true value. If the three relative errors are at most 16%, 55% and 70%, the ratios all have positive real parts. Their absolute imaginary parts are bounded by their real parts times $1/6,2/3,1$ respectively.
+
+For the geometry, a disk about one of radius $r$ lies in the sector $|\operatorname{Im}z|\le k\operatorname{Re}z$ if
+$$
+ (1+k^2)r^2\le k^2.
+$$
+Expanding the real part of the product, the three possible negative terms cost at most
+$$
+ \tfrac19+\tfrac16+\tfrac23=\tfrac{17}{18}
+$$
+of the product of the real parts. The real part stays positive. Multiplying by the true, purely imaginary product therefore [preserves its sign](../../explainer/index.html#proof/ClockNetwork.LampDirection.robust). The fixed line magnitudes give a [uniform tolerance](../../explainer/index.html#proof/ClockNetwork.LampDirection.one_line) across all offsets.
+
+**Integer certificate for these filters.** With the choice in [section 368](../../explainer/index.html#emergence/368) the [checker](../../explainer/index.html#check/time/check_clock_direction) bounds the gain from absolute contrast error to relative line error.
+
+| Line | Gain below | Allowed error |
+|---|---:|---:|
+| 01 | 3.23 | 16% |
+| 13 | 11.85 | 55% |
+| 30 | 15.40 | 70% |
+
+It constructs the three interpolation polynomials with outward-rounded complex intervals. For real errors of size at most one, the largest possible modulus of a linear combination occurs at a corner of the cube by convexity. Negating every error preserves the modulus, leaving 8,192 corners per filter. Multiplying the gains by 0.045 stays inside the three tolerances.
+
+**Using the table.** In `studies/formal/clock_direction.tsv` each pair of columns stores the real and imaginary filter coefficients in trillionths. Multiply each row by the contrast at that index and sum down each column. Multiply the three complex results and use the [sign rule](../../explainer/index.html#emergence/367). Each stored component differs from its exact value by less than $10^{-12}$. The check allows $56\cdot10^{-12}$ additional absolute error per line for this rounding. The smallest line magnitude exceeds 0.05.
+
+The 0.045 allowance is **per difference**, for example 0.0225 on each of the two probabilities. It covers errors in those numbers from any source. The theorem assumes the intended energies, preparations and delays for the ideal curve. Parameter errors must be translated into contrast errors before applying it.
+
+**Files** [ClockLampDirectionSector.lean](ClockLampDirectionSector.lean) · [ClockLampDirectionRobust.lean](ClockLampDirectionRobust.lean) · [ClockLampDirectionTolerance.lean](ClockLampDirectionTolerance.lean) · [check_clock_direction.py](check_clock_direction.py)
