@@ -36,6 +36,8 @@ The [polygon comparison](../../explainer/index.html#literature/21) connects a cl
 
 For nearly orthogonal dates, the [sharp error comparison](../../explainer/index.html#literature/24) separates the two sides of the bound. The [pyramid examples](../../explainer/index.html#literature/25) explain how equal binary scores can hide different global errors. A [three-port measurement](../../explainer/index.html#literature/26) also tests orientation. The [spectral comparison](../../explainer/index.html#literature/27) identifies the extra constraint that all three points must come from one clock.
 
+For pure clocks with one unknown common basis, [choosing labels](../../explainer/index.html#literature/28) relates unitary identification to discrimination. [Word length and waiting time](../../explainer/index.html#literature/29) distinguish two sharp bounds. The [collective phase](../../explainer/index.html#literature/30) comparison explains why repeated samples at the wrong dates cannot repair a missing observation.
+
 ### Does any of this establish the emergence of time?
 
 [Relational dynamics, measurement and intervention](../../explainer/index.html#literature/20) separates three questions that one stationary-state experiment can easily conflate. What changes conditional on the clock? What can an observer record? What determines which action can influence which later record?
@@ -699,3 +701,45 @@ This makes the [general inequality](../../explainer/index.html#emergence/571) a 
 ### What the clock construction contributes
 
 Three independent matrices with arbitrary eigenvectors have more freedom than three points on the same orbit. The [opposite-end pairing](../../explainer/index.html#emergence/574) nevertheless attains the cubic bound for **every prescribed state spectrum**, using the same binary generator and step for all pairs. The [stationary realization](../../explainer/index.html#emergence/578) keeps both local states fixed at the source and allows a completely unknown shared unitary on the energy sector. These are the clock-specific conclusions. The observer still receives labelled samples and a specified translation experiment. Neither the derivation nor the literature check establishes historical priority or the emergence of time.
+
+## 28. Reading pure records in a common unknown frame
+
+The same unknown unitary acts on every labelled preparation. A successful binary measurement must have equal-prior success above one half in **every** frame. Two lists related by one change of basis cannot meet this target, even when a different unitary is needed to align them than to rotate the detector. The [worst-frame proof](../../explainer/index.html#emergence/581) uses a minimum of the detector response on a compact orbit.
+
+### Established invariants
+
+[Chien and Waldron · 1312.5393](https://arxiv.org/abs/1312.5393 "A characterisation of projective unitary equivalence of finite frames") give a characterization by cyclic products of inner products. In their Theorems 3.2 and 4.3, equality of the squared overlaps and of products around a cycle basis decides projective unitary equivalence. Neither vanishing overlaps nor disconnected pieces require dividing by a zero entry. The phase-correction problem on each connected piece is related to the exact case of [Singer · 0905.3174](https://arxiv.org/abs/0905.3174 "Angular Synchronization by Eigenvectors and Semidefinite Programming"). The noisy recovery problem there is separate.
+
+[Oszmaniec, Brod and Galvão · 2109.10006](https://arxiv.org/abs/2109.10006 "Measuring relational information between quantum states, and applications") explain how spanning trees fix phases and how controlled cycles measure products, including their real and imaginary parts. A permutation of identical ports preserves the sum of their identical energy laws. The [Lean equivalence](../../explainer/index.html#emergence/580) combines the known invariants with [an explicit conserving test](../../explainer/index.html#emergence/583) using one specimen at each chosen port. A [Laplacian proof](../../explainer/index.html#emergence/582) recovers compatible phases in the zero-pattern cases.
+
+### Selecting the same labels against many alternatives
+
+[Mayer and Knill · 1805.04491](https://arxiv.org/abs/1805.04491 "Quantum Process Fidelity Bounds from Sets of Input States") characterize pure inputs that identify a unitary by connectedness of the nonorthogonality graph and spanning the space (Theorem 1). Applied on each component this directly suggests the [selection proof](../../explainer/index.html#emergence/599). Add an independent overlapping ray until a component is spanned. Different components have orthogonal spans, so at most the rank $r$ of the first list is used.
+
+The [one-extra-label result](../../explainer/index.html#emergence/600) follows by comparing the possible aligning unitaries on that set. Against any other pure list, a discrepancy on the entire family is equivalent to a discrepancy on the selected labels plus one. The labels used as references depend only on the first list. No tomography of either list is promised from a single successful test.
+
+## 29. How many factors and how long a wait?
+
+[Wang and Guo · 2612.22054](https://arxiv.org/abs/2612.22054 "Sufficiency and Limits of Bargmann-Invariant Tests for Set Imaginarity") prove in Theorem 2 that products of length through $d+1$ suffice to decide simultaneous reality for pure states in dimension $d\ge2$, and that this order is optimal. The comparison with the reverse orbit uses [conjugate Gram matrices](../../explainer/index.html#emergence/587). For pure states, the relevant distinction is exactly the presence of a nonreal cyclic product. A closed walk with repetitions can be split into shorter cycles. If all factors are real then so is the product. Their results for mixed states also warn against treating the same word criterion as a universal real-basis test.
+
+### The very same extremizing example
+
+In Supplement Eq. (22), $m=d+1$ projectors have Gram matrix $I+R A_m$. The weighted cycle $A_m$ has unit edges and a single oriented phase $\mathrm i$. A diagonal rephasing spreads this angle evenly. The spectrum of the rephased cycle gives
+$$
+ R=\frac{1}{2\cos(\pi/(2m))}.
+$$
+This is also the [Fourier clock](../../explainer/index.html#emergence/595). Its weights are the translated eigenvalues, in reversed frequency order if necessary. Normalization gives $R=-1/\min h_j$. The closed form here uses the paper's eigenvalue evaluation. The local proof directly establishes [positivity, normalization and a score bound](../../explainer/index.html#emergence/596) without needing that evaluation. Credit for the matrix and the pure-state word bound belongs to Wang and Guo.
+
+### What a word length does not specify
+
+A word may use a few widely separated dates. The [joint theorem](../../explainer/index.html#emergence/598) bounds both the number of labels and their **span in consecutive integer steps**. With two arbitrary pure orbits one common comparison set of size at most $d$ can be chosen among the first $2d-1$ dates before choosing the alternative. For genuine unitary reversals the [latest possible first detection](../../explainer/index.html#emergence/588) occurs at step $2d-2$. With neighboring overlap the latest step [is $d$](../../explainer/index.html#emergence/592). Neither wait follows just by counting factors. These are candidates for clock-specific contributions, with no exhaustive claim about priority.
+
+## 30. A collective phase can disappear when one date is missing
+
+[Shchesnovich and Bezerra · 1707.03893](https://arxiv.org/abs/1707.03893 "Collective phases of identical particles interfering on linear multiports") call a closely related effect circle-dance interference. In Theorem 2 and Eq. (11) each particle's internal vector overlaps only its two neighbors in a ring. The long oriented permutation and its inverse carry information absent from shorter cycles of length at least three. Their result uses linearly independent internal states and a linear multiport. [Wu and Sanders · 2205.09780](https://arxiv.org/abs/2205.09780 "Sparse interferometry for measuring multiphoton collective phase") develop a sparse optical scheme for measuring multiphoton collective phases.
+
+### What the clock question changes
+
+The [periodic example](../../explainer/index.html#emergence/595) has $m=d+1$ labels in dimension $d$. Dependence of the states is essential for the rank count. Each input is prepared by a power of one diagonal unitary or its inverse. The [exact criterion](../../explainer/index.html#emergence/597) applies to arbitrary finite selections and all two-outcome joint effects with a common unknown frame. Even unlimited repetitions of the other residues cannot make up for one omitted residue. This is a statement about discrimination under a symmetry, with no required optical implementation.
+
+The [network ring](../../explainer/index.html#ring/15) is a different experiment. Its stations are separated, its probes are distributed, and its cost counts additional Bell pairs. The cycle here occurs in the overlap graph of internal states, and the observer may operate jointly on all ports.

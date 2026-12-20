@@ -12952,7 +12952,7 @@ A transposition measures the squared magnitude of one overlap. Longer cycles can
 
 ### What this establishes
 
-This is an operational version of the projective equivalence criterion of Chien and Waldron (1312.5393, Theorems 3.2 and 4.3), combined with the [cycle measurement](../../explainer/index.html#literature/26). It is useful because it puts both directions of the decision problem under exactly the same unknown basis. It does not compute the best probability for every list. For three clock samples the [optimal value](../../explainer/index.html#emergence/570) is stronger.
+This is an operational version of the projective equivalence criterion of [Chien and Waldron](../../explainer/index.html#literature/28) (1312.5393, Theorems 3.2 and 4.3), combined with the [cycle measurement](../../explainer/index.html#literature/26). It is useful because it puts both directions of the decision problem under exactly the same unknown basis. It does not compute the best probability for every list. For three clock samples the [optimal value](../../explainer/index.html#emergence/570) is stronger.
 
 **Files** [ClockRayFrameResult.lean](ClockRayFrameResult.lean)
 
@@ -13299,7 +13299,7 @@ For $d=6$ even a hundred samples confined to six positions can be held to chance
 
 ### Prior work and the operational question
 
-Wang and Guo (arXiv 2612.22054, Theorem 2 and Supplement Eq. 22) already give the sharp $d+1$ pure-state word bound **and this cycle Gram matrix**. Their construction can be realized by a unitary clock. We build its source in the energy basis, then use the [common-frame criterion](../../explainer/index.html#emergence/580) to decide the performance of every finite schedule, including readouts outside the cycle-test family. The proof here uses the particular example. It does not assume their upper bound as an axiom.
+[Wang and Guo](../../explainer/index.html#literature/29) (arXiv 2612.22054, Theorem 2 and Supplement Eq. 22) already give the sharp $d+1$ pure-state word bound **and this cycle Gram matrix**. Their construction can be realized by a unitary clock. We build its source in the energy basis, then use the [common-frame criterion](../../explainer/index.html#emergence/580) to decide the performance of every finite schedule, including readouts outside the cycle-test family. The proof here uses the particular example. It does not assume their upper bound as an axiom.
 
 ### Build the source
 
@@ -13342,7 +13342,7 @@ The [last inequality](../../explainer/index.html#proof/ClockNetwork.FullPeriod.r
 
 ### Why the first d dates fail
 
-The closing edge is absent. The ratio $z^2$ between adjacent forward and reverse overlaps defines a [consistent phase correction](../../explainer/index.html#proof/ClockNetwork.FullPeriod.silent) along the open path. The two lists are then identical up to a basis change. This also explains the zero in the [triangle recurrence](../../explainer/index.html#emergence/594) when $m>3$. The phase carried by the long cycle can escape the triangle tests entirely.
+The closing edge is absent. The ratio $z^2$ between adjacent forward and reverse overlaps defines a [consistent phase correction](../../explainer/index.html#proof/ClockNetwork.FullPeriod.silent) along the open path. The two lists are then identical up to a basis change. This also explains the zero in the [triangle recurrence](../../explainer/index.html#emergence/594) when $m>3$. The [collective phase](../../explainer/index.html#literature/30) carried by the long cycle can escape the triangle tests entirely.
 
 **Files** [ClockFullPeriodEcho.lean](ClockFullPeriodEcho.lean) · [ClockFullPeriodClosing.lean](ClockFullPeriodClosing.lean) · [ClockFullPeriodBias.lean](ClockFullPeriodBias.lean) · [ClockFullPeriodRate.lean](ClockFullPeriodRate.lean)
 
@@ -13406,7 +13406,7 @@ Start with one label. As long as possible, add a vector outside the current span
 
 Set aside all labels inside this span, including dependent copies, and repeat on the rest. The next span is orthogonal to the first. Their [dimensions add](../../explainer/index.html#proof/ClockNetwork.RayBasis.budget) within the rank of the original family. By [finite induction](../../explainer/index.html#proof/ClockNetwork.RayBasis.select) the union $S$ of all selections has size at most that rank. Two unitaries agreeing on these projectors agree on the entire list.
 
-This uses the connected spanning-set principle of Mayer and Knill (1805.04491, Theorem 1). Here a separate phase is allowed on each orthogonal group. No listed vector mixes groups, so that freedom is harmless for this comparison.
+This uses the connected spanning-set principle of [Mayer and Knill](../../explainer/index.html#literature/28) (1805.04491, Theorem 1). Here a separate phase is allowed on each orthogonal group. No listed vector mixes groups, so that freedom is harmless for this comparison.
 
 **Files** [ClockRayBasisPhase.lean](ClockRayBasisPhase.lean) · [ClockRayBasisSpan.lean](ClockRayBasisSpan.lean) · [ClockRayBasisGrow.lean](ClockRayBasisGrow.lean) · [ClockRayBasisSplit.lean](ClockRayBasisSplit.lean) · [ClockRayBasisSelect.lean](ClockRayBasisSelect.lean)
 
