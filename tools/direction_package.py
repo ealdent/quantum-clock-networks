@@ -10,6 +10,7 @@ import hashlib
 import io
 from pathlib import Path
 import re
+import unicodedata
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -122,7 +123,55 @@ def check_package(update=False):
     archive(DRAFT / "direction-source.zip", paper, "", update)
 
 
+def check_pdf(path):
+    """Check page-dependent proof links and bibliography targets after a TeX build."""
+    import pymupdf
+
+    source = (DRAFT / "direction-window.tex").read_text(encoding="utf-8")
+    parts = re.split(r"^\\head\{(\d+)\}\{([^}]+)\}", source, flags=re.M)
+    title = re.search(r"\\pdfbookmark\[0\]\{([^}]+)\}", source)[1]
+    pages = [(1, title, parts[0])]
+    pages += [(int(n), t, s) for n, t, s in zip(parts[1::3], parts[2::3], parts[3::3], strict=True)]
+    with (BASE / "theorems.tsv").open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f, delimiter="\t"))
+    mapped = {(row["item"], int(n)) for row in rows for n in row["pages"].split(",")}
+    bib = {key: n for n, _, tex in pages for key in re.findall(r"\\bibitem\{(\w+)\}", tex)}
+    cited = set()
+    count = 0
+    with pymupdf.open(path) as doc:
+        if (len(doc) != len(pages) or [n for n, _, _ in pages] != list(range(1, len(doc)+1))
+                or [(t, n) for _, t, n in doc.get_toc()] != [(t, n) for n, t, _ in pages]):
+            raise ValueError("PDF page count or bookmarks disagree with manuscript sections")
+        if not all(1 <= n <= len(doc) for _, n in mapped):
+            raise ValueError("Theorem map refers to a missing page")
+        for n, heading, tex in pages:
+            page = doc[n-1]
+            text = " ".join(unicodedata.normalize("NFKC", page.get_text()).split())
+            if heading not in text or "??" in text:
+                raise ValueError(f"Missing title or unresolved cross-reference on page {n}")
+            for item in re.findall(r"\\result\{(\w+ \d+) ", tex):
+                if (item, n) not in mapped or item + " (" not in text:
+                    raise ValueError(f"Missing PDF statement or Lean link for {item} on page {n}")
+                count += 1
+            cites = [key for group in re.findall(r"\\cite\{([\w,]+)\}", tex) for key in group.split(",")]
+            cited.update(cites)
+            links = page.get_links()
+            expected = [(f"cite.{key}", bib[key]-1) for key in cites]
+            actual = [(l.get("nameddest"), l.get("page")) for l in links if "uri" not in l]
+            if actual != expected:
+                raise ValueError(f"Citation targets disagree on page {n}")
+            if {l["uri"] for l in links if "uri" in l} != set(re.findall(r"\\href\{(.*?)\}", tex)):
+                raise ValueError(f"External links disagree on page {n}")
+    if cited != bib.keys():
+        raise ValueError("Unused bibliography entries")
+    print(f"Verified {len(pages)} PDF pages, {count} mapped statements and {len(bib)} cited references.")
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--write", action="store_true", help="Refresh inventory, checksums and archives")
-    check_package(cli.parse_args().write)
+    cli.add_argument("--pdf", type=Path, help="Also check the given PDF with PyMuPDF")
+    args = cli.parse_args()
+    check_package(args.write)
+    if args.pdf:
+        check_pdf(args.pdf)

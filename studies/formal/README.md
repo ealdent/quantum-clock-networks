@@ -2,7 +2,9 @@
 
 These additions to the [original packages](../README.md) use Lean 4.24.0 and [Paper I’s pinned Mathlib](../../papers/cycle-obstruction/formal/lake-manifest.json). Run `python3 tools/verify.py --only lean` from the repository root after the [setup steps](../README.md#verification). The [inventory](../lean-audit.tsv) and [proof index](../../explainer/index.html#library?type=lean) give each statement, its source and its axiom dependencies.
 
-The [literature review](RELATED_WORK.md) gives the precedents, deductions and remaining questions for three results. Its [searchable version](../../explainer/index.html#literature) links each comparison to the relevant proofs.
+The [direction paper](../direction-window/README.md) uses the clock results below. Its [reader](../../explainer/index.html#direction) and [statement map](../direction-window/lean/theorems.tsv) connect the paper to 64 declarations. The [portable checker](../direction-window/lean/README.md) compiles a focused selection of the same proofs. These do not add to the full inventory count.
+
+The [literature review](RELATED_WORK.md) gives precedents, deductions and remaining questions for the observation window, measurement cost, three-clock agreement and ring readout. Its [searchable version](../../explainer/index.html#literature) links each comparison to the relevant proofs.
 
 ## Ring cost
 

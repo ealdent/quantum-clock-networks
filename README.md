@@ -2,9 +2,9 @@
 
 Working drafts by [Jason Adams](https://github.com/ealdent) on relative phase, time, records and causal order in quantum systems. Independent human verification is pending. See the [contribution statement](AUTHORSHIP.md).
 
-**[Open the searchable research guide](explainer/index.html)** in a browser from a local copy of this checkout. It connects 13 manuscripts with their derivations, figures, Lean statements and proofs, check programs, reference outputs, two interactive explorers and three captioned films. Press `/` to search. The [reader instructions](explainer/README.md) include offline use and rebuild steps.
+**[Open the searchable research guide](explainer/index.html)** in a browser from a local copy of this checkout. It connects 14 manuscripts with their derivations, figures, Lean statements and proofs, check programs, reference outputs, two interactive explorers and three captioned films. Press `/` to search. The [reader instructions](explainer/README.md) include offline use and rebuild steps.
 
-[Literature and novelty](explainer/index.html#literature) compares the reference cost, three-clock agreement and distributed ring results with earlier work. It separates the Lean proofs from mathematical deductions that use published theorems.
+[Literature and novelty](explainer/index.html#literature) compares the direction window, reference cost, three-clock agreement and distributed ring results with earlier work. It separates the Lean proofs from mathematical deductions that use published theorems.
 
 ## Papers
 
@@ -12,12 +12,15 @@ Working drafts by [Jason Adams](https://github.com/ealdent) on relative phase, t
 | --- | --- | --- |
 | I. [A two-pair obstruction to optimal phase estimation in quantum networks](papers/cycle-obstruction/) | When can local operations attain several joint phase bounds at once? | [PDF](papers/cycle-obstruction/paper/cycle-obstruction.pdf) · [LaTeX](papers/cycle-obstruction/paper/cycle-obstruction.tex) · [Lean scope](papers/cycle-obstruction/formal/) |
 | II. [The entanglement cost of phase readout on a ring](papers/ring-readout/) | How much extra entanglement is needed to attain the joint score on every edge? | [PDF](papers/ring-readout/paper/ring-readout.pdf) · [LaTeX](papers/ring-readout/paper/ring-readout.tex) · [Lean scope](papers/ring-readout/formal/) |
+| [How Long Can a Quantum Clock Hide the Direction of Time?](studies/direction-window/) | How many dates reveal the sign of a known step under a common unknown unitary? | [PDF](studies/direction-window/direction-window.pdf) · [LaTeX](studies/direction-window/direction-source.zip) · [Lean package](studies/direction-window/direction-lean.zip) |
+
+**[Try the direction experiment](explainer/index.html#direction?lab=delay).** In six dimensions the sign can stay hidden for ten consecutive dates even with repeated copies. At the eleventh date the best three-input test can reach 56.09% success. The [new draft](explainer/index.html#direction) classifies the longest waits in every dimension and gives the optimal signal. See its [AI disclosure](studies/direction-window/AI-USE.md) and [review status](studies/direction-window/READINESS.md).
 
 Paper I studies networks with fixed-number probes and local readout. Paper II considers one balanced pair per edge on a ring and prices the additional entanglement needed at readout. Its linear resource bound concerns exactness or a sufficiently large fraction of an exponentially small improvement.
 
 ## Companion studies
 
-The [study map and source register](studies/README.md) reconcile eleven private research notes with the papers. They are working material for review. Neither paper has been revised to adopt the proposed extensions.
+The [study map and source register](studies/README.md) reconcile eleven private research notes with the papers. They are working material for review. The two original papers retain their earlier statements. The direction paper develops one question from the relational time study.
 
 - **Four extra Bell pairs are necessary and sufficient at six stations.** The [ring proof](explainer/index.html#cost) gives exact cost N − 2 for 3 ≤ N ≤ 6 and the interval ⌈N/2⌉ through N − 2 for larger rings. [Three pairs at six sites](studies/formal/RingSixResult.lean) leave a positive mean loss even in limits of randomized scores. The [derivation](studies/formal/RING_COST.md) gives the physical assumptions and explicit finite receiver. [Inspect all 680 layouts](explainer/index.html#cost?layout=02+04+24).
 - **Can stationary clocks establish an order?** [Try the clock experiments](explainer/index.html#time) or read the [mathematical extension](studies/formal/EMERGENCE.md). A local rule can select coherent, ordered records on a ring. Which settings are accessible determines how much of that order can be recovered. A [two-clock test](explainer/index.html#time?lab=bell&test=neighbors) distinguishes coherent opposite orders from identical classical snapshots. A [local switch](explainer/index.html#time?lab=memory) changes a choice at a calculable energy cost.
@@ -46,7 +49,7 @@ Can one state show a lamp getting brighter and getting dimmer? [Choose different
 
 ## Reproduce the results
 
-Each paper directory has its own README with the commands to run the checks and rebuild the manuscript. Before rebuilding, verify the distributed files from the repository root with `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS. Each paper also includes a local checksum manifest for use from its own directory. A rebuilt PDF can have a different hash because of build metadata and TeX versions.
+Each paper directory has its own README with the commands to run the checks and rebuild the manuscript. Before rebuilding, verify the distributed files from the repository root with `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS. Papers I and II and the standalone direction proof package also include local checksum manifests. A rebuilt PDF can have a different hash because of build metadata and TeX versions.
 
 After [installing the verification dependencies](studies/README.md#verification), run `python3 tools/verify.py` to replay all computational checks, compile the Lean modules together and compare axiom dependencies, proof links and named results with the [inventory](studies/lean-audit.tsv). The inventory includes intermediate lemmas. Each chapter explains which claims still rely on the manuscript.
 

@@ -2,7 +2,7 @@
 
 [Open the local research guide](../explainer/index.html) · [Source register](sources.tsv) · [Lean inventory](lean-audit.tsv) · [New formal work](formal/README.md) · [Prior work and open questions](formal/RELATED_WORK.md)
 
-These are private research drafts. They extend the two papers in this checkout without changing either manuscript. Each imported folder preserves the supplied sources, checks, logs and original checksum manifest. The chapter numbers below refer to the guide. The manuscript links go to the original PDFs.
+These are private research drafts. They include eleven companion manuscripts and a new paper on direction. The two original network papers are unchanged. Each imported folder preserves the supplied sources, checks, logs and original checksum manifest. The chapter numbers below refer to the guide. The manuscript links go to the local PDFs.
 
 ## Which findings belong together?
 
@@ -21,6 +21,7 @@ These are private research drafts. They extend the two papers in this checkout w
 | 11 | [Quantum feedback](quantum-feedback/Quantum_Feedback.pdf) | Strengthens the control obstruction to arbitrary local Hermitian fields with one microscopic vector per symbol. Additional program registers permit a different construction. The known three-bit process also appears in Chapter 09. |
 | 12 | [Temporal dimension](temporal-dimension/Temporal_Dimension.pdf) | A conditional extension of the reuse test to a topological placement space. A quiet separator requires stable effects. Concluding one dimension needs stronger activity assumptions. Static constraint models can still match the response data. |
 | 13 | [Internal interventions](internal-interventions/Internal_Interventions.pdf) | Connects the observer and feedback studies to physical settings. Identical states can have different responses to replacement. The conditions for independent interventions, a noisy loop test, path transmission and a calibrated pair of spins use distinct hypotheses. |
+| 14 | [How Long Can a Quantum Clock Hide the Direction of Time?](direction-window/direction-window.pdf) | A [new paper](direction-window/README.md) on the sharp discrete observation window, all its equality cases and the three-input law. The [experiment](../explainer/index.html#direction?lab=delay) and [paper proof index](../explainer/index.html#library?book=direction&type=lean) use Chapter 04's existing sources. |
 
 ### What is new in this integration?
 
