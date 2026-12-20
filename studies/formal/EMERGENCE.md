@@ -15806,3 +15806,42 @@ For either of the [two three-port optimizers](../../explainer/index.html#emergen
 This takes the success probability from approximately 0.5608924112 to 0.5625838671 without moving the last date. The gain is small but strict. The result does not optimize the five-port reader or its input parameters.
 
 **Files** [ClockFiveDatesPayoff.lean](ClockFiveDatesPayoff.lean) · [ClockFiveDatesShell.lean](ClockFiveDatesShell.lean) · [ClockFiveDatesBenchmark.lean](ClockFiveDatesBenchmark.lean)
+
+## 727. A real predecessor for the delayed clock
+
+**Prior construction.** Aditya Reddy Pullagurla's 2026 preprint (Zenodo 24914421, Theorem 3 and Section 3.3) attains the sharp multiplicative index for a pinching channel. The orbit in that proof is closely related to [the splitter](../../explainer/index.html#emergence/720). Here is the precise comparison in our convention.
+
+Let $S$ be the forward cyclic coordinate shift and $H$ the Hadamard on 0 and 1, acting as the identity elsewhere. The step used for the projectors in the channel calculation is $H S^\dagger$, with initial ket $|d-1\rangle$. The [equivalent step](../../explainer/index.html#proof/ClockNetwork.ReturnTwist.comparison)
+$$
+ W=S^\dagger H
+$$
+uses the same initial ket. For $d\ge3$ conjugate by $H$, which fixes it. At $d=2$ that conjugation moves the start. Use [the sign matrix](../../explainer/index.html#proof/ClockNetwork.ReturnTwist.binary_map) $\operatorname{diag}(-1,1)$ instead.
+
+Number the first $t=d-1$ modes in descending order, $e_j=|d-1-j\rangle$. Put $w=-|0\rangle$ and $c=1/\sqrt2$. Now $W$ shifts to the next mode until it reaches $e_{t-1}$. At the two remaining inputs it obeys
+$$
+ \begin{aligned}
+ W e_{t-1}&=c(e_0+w),\\
+ Ww&=-c(e_0-w).
+ \end{aligned}
+$$
+These are [exactly the real splitter](../../explainer/index.html#proof/ClockNetwork.ReturnTwist.predecessor) with $a=b=c$ and $z=-1$. Its [direction stays hidden forever](../../explainer/index.html#proof/ClockNetwork.ReturnTwist.blind). A long chain of shrinking commutants alone need not produce an observable time direction. The Lean statements here verify the pointed-unitary comparison and its clock implications. They do not recheck the external channel-index proof.
+
+**Files** [ClockReturnTwistCoordinates.lean](ClockReturnTwistCoordinates.lean) · [ClockReturnTwistHadamard.lean](ClockReturnTwistHadamard.lean) · [ClockReturnTwistIdentification.lean](ClockReturnTwistIdentification.lean) · [ClockReturnTwistOriginal.lean](ClockReturnTwistOriginal.lean) · [ClockReturnTwistStart.lean](ClockReturnTwistStart.lean)
+
+## 728. Turning the real gate into an extremal clock
+
+**An extra phase gives the sign-specific example.** Start with the real step $W$ from [the preceding calculation](../../explainer/index.html#emergence/727). Let $Q$ project onto $|1\rangle=e_{t-1}$ in those coordinates. For $|\eta|=1$ set
+$$
+ W_\eta=W(I+(\eta-1)Q).
+$$
+This is a deduction using the prior real orbit. It changes only the input to the return column. We can make the same change to a real splitter with any $a,b>0$ satisfying $a^2+b^2=1$.
+
+Choose $q^t\eta=1$. Applying the [diagonal basis change](../../explainer/index.html#proof/ClockNetwork.ReturnTwist.gauge) $e_j\mapsto q^j e_j$ and leaving the extra mode fixed identifies this step up to a scalar with the splitter of phase $z=-q$. Inserting $z$ into [the circle](../../explainer/index.html#emergence/716) gives a [root-free formula](../../explainer/index.html#proof/ClockNetwork.ReturnTwist.circle)
+$$
+ T=a^4-(1-a^2)a^d\eta .
+$$
+Consequently the [delay is maximal](../../explainer/index.html#proof/ClockNetwork.ReturnTwist.delayed) exactly when $\eta$ is nonreal. A phase $\eta=i$ gives the strongest triangle at that return magnitude.
+
+For the [balanced predecessor with the added phase](../../explainer/index.html#proof/ClockNetwork.ReturnTwist.example_clock), the signed signal is $-2^{-(d+2)/2}$. This establishes sharpness of the span by a small change to an existing gate. The [universal optimum](../../explainer/index.html#emergence/717) uses different splitting weights for $d>2$, and the [classification](../../explainer/index.html#emergence/721) covers arbitrary pure clocks.
+
+**Files** [ClockReturnTwistPhase.lean](ClockReturnTwistPhase.lean) · [ClockReturnTwistGauge.lean](ClockReturnTwistGauge.lean) · [ClockReturnTwistCircle.lean](ClockReturnTwistCircle.lean) · [ClockReturnTwistWindow.lean](ClockReturnTwistWindow.lean) · [ClockReturnTwistResult.lean](ClockReturnTwistResult.lean)

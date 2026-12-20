@@ -2716,3 +2716,13 @@ time	ClockFiveDatesSignal	3,4,12,13,14	Why does the extra term help?	The survivi
 time	ClockFiveDatesPayoff	3,4,12,13,14	How does a fixed binary decision work for either orientation?	The score is uniform over the common unitary and both signs are handled by relabelling.
 time	ClockFiveDatesShell	3,4,12,13,14	Can the improvement be used with a stationary source and unknown start?	Every triple admits a worse frame at each start, while one five-port effect guarantees the higher score.
 time	ClockFiveDatesBenchmark	3,4,12,13,14	How large is the certified six-dimensional gain?	A benchmark beating the global triple optimum, attained in every dimension with room for five dates.
+time	ClockReturnTwistCoordinates	3,4,12,13,14	How are the original basis labels related to the splitter?	Descending coordinate order and one minus sign give a full orthonormal change of basis.
+time	ClockReturnTwistHadamard	3,4,12,13,14	What is the actual action of the predecessor gate?	A backwards shift after a Hadamard, with the two exceptional columns evaluated explicitly.
+time	ClockReturnTwistIdentification	3,4,12,13,14	Does the comparison work also with an input phase?	A signed permutation intertwines both gates and the phase on original coordinate 1.
+time	ClockReturnTwistOriginal	3,4,12,13,14	Which step and start occur in the channel calculation?	Check the balanced block, the original orbit and the fixed initial ket above dimension two.
+time	ClockReturnTwistStart	3,4,12,13,14	What changes at dimension two?	A diagonal sign fixes the starting ray for the comparison, avoiding an invalid conjugation.
+time	ClockReturnTwistPhase	3,4,12,13,14	What does the added input phase change?	A unitary diagonal factor acts only on the last numbered basis mode.
+time	ClockReturnTwistGauge	3,4,12,13,14	Can the added phase be moved to the extra mode?	An explicit unitary gauge transports the input phase with the initial ket fixed.
+time	ClockReturnTwistCircle	3,4,12,13,14	Which point on the triangle circle does a given input phase reach?	Exact complex endpoint value without a root ambiguity.
+time	ClockReturnTwistWindow	3,4,12,13,14	When does a real cycle become direction-sensitive?	Nonreal input phase is necessary and sufficient for positive splitter settings.
+time	ClockReturnTwistResult	3,4,12,13,14	What follows for the earlier gate in its original coordinates?	Permanent ambiguity for the real orbit, maximal delay and signed signal after the phase modification.
