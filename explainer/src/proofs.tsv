@@ -2411,3 +2411,8 @@ time	ClockOddBendConcavity	3,4,12,13,14	Why can a single radius work for every p
 time	ClockOddBendSplit	3,4,12,13,14	How does curvature settle the comparison?	Symmetry, strict concavity and zero endpoints imply positivity and a unique midpoint maximum.
 time	ClockOddBendTiming	3,4,12,13,14	Can a moving unequal split ever beat the midpoint at arbitrarily short spans?	One radius per asymmetric source guarantees strict midpoint optimality against every interior alternative.
 time	ClockOddBendCalendar	3,4,12,13,14	Must the interval shrink as more dates or repeats are allowed?	The same radius covers all finite calendars in it. Any short increasing triple suffices.
+time	ClockOddMeterAverage	3,4,12,13,14	How can one randomize the detector without breaking the energy law?	A fair mixture with the complementary second effect preserves positivity, normalization and conservation.
+time	ClockOddMeterSigned	3,4,12,13,14	What removes the even contribution to the measured rates?	The difference of the two complex cycle sectors isolates the imaginary product.
+time	ClockOddMeterPhysical	3,4,12,13,14	Does one signed reading work on the full stationary pairs?	The yes rate is independent of common origin and common frame. Reversal complements it.
+time	ClockOddMeterTiming	3,4,12,13,14	How does the odd moment set the outcome labels?	The sign of the reduced coefficient determines whether the raw binary answer should be flipped.
+time	ClockOddMeterCommon	3,4,12,13,14	How much information about the calendar must reach the meter?	One choice between two label assignments works throughout one short interval and attains each conditional optimum simultaneously.

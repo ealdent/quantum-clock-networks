@@ -13742,3 +13742,29 @@ Select an increasing triple and subtract its first date. Its exact [success](../
 The interval depends on the source. The proof gives existence, with no numerical prescription for the largest interval. It also gives no fixed margin above chance. Bringing two dates together makes the advantage vanish. This explains how tightly clustered readings can in principle orient a clock even when a [coarse grid](../../explainer/index.html#emergence/591) hides the direction for many ticks.
 
 **Files** [ClockOddBendTiming.lean](ClockOddBendTiming.lean) · [ClockOddBendCalendar.lean](ClockOddBendCalendar.lean)
+
+## 615. One detector without the delay values
+
+Knowing the best score separately for every schedule could conceal a need to reset the detector for each test. Here a single physical effect works across the whole [short interval](../../explainer/index.html#emergence/613).
+
+### How to build it
+
+Let $P_+$ and $P_-$ be the two nonreal sectors of the three-cycle, labelled so that the positive sector has the larger probability when $\Im B>0$. Toss a fair coin. In one branch answer yes on $P_+$. In the other branch answer yes on the complement of $P_-$. The [conserved binary effect](../../explainer/index.html#proof/ClockNetwork.OddMeter.legal) is
+$$
+ M=\tfrac12(P_++I-P_-).
+$$
+The probability of a yes is [exactly](../../explainer/index.html#proof/ClockNetwork.OddMeter.formula)
+$$
+ \tfrac12+\Im B/\sqrt3 .
+$$
+A [fair average](../../explainer/index.html#proof/ClockNetwork.OddMeter.affine) cancels the real part of the triangle. Reversing the offsets [complements this rate](../../explainer/index.html#proof/ClockNetwork.OddMeter.complementary). No trial is discarded.
+
+### What the observer needs
+
+If $m=2k+3$, set the output labels using the sign of $(-1)^k M_m$. Swap the labels for a negative sign. The [curvature proof](../../explainer/index.html#emergence/613) keeps $\Im B$ on the same side of zero over the whole short interval. The [one-bit theorem](../../explainer/index.html#proof/ClockNetwork.OddMeter.one_bit) gives a single choice for all spans within that interval and every strictly interior middle reading.
+
+For each direction separately the success equals $1/2+|\Im B|/\sqrt3$. The origins and bases may even differ between directions. No effect can guarantee a higher rate on [both signs](../../explainer/index.html#proof/ClockNetwork.OddMeter.worst). This is stronger than an equal-prior average. A detector with unequal conditional rates can have a good average while failing badly on one sign.
+
+The detector needs three labelled inputs in succession or in reverse, a promise on the span and the output convention. It needs neither gap value, a time origin, nor a basis calibration. The promise concerns the specific source. As the span shrinks the guaranteed advantage can be arbitrarily small.
+
+**Files** [ClockOddMeterAverage.lean](ClockOddMeterAverage.lean) · [ClockOddMeterSigned.lean](ClockOddMeterSigned.lean) · [ClockOddMeterPhysical.lean](ClockOddMeterPhysical.lean) · [ClockOddMeterTiming.lean](ClockOddMeterTiming.lean) · [ClockOddMeterCommon.lean](ClockOddMeterCommon.lean)

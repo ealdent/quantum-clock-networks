@@ -144,7 +144,8 @@
     [606, "Real delays"], [607, "Odd moments"], [608, "Symmetric energies"],
     [609, "Short delays"], [610, "Three dates"],
     [611, "Three-port optimum"], [612, "Short-delay advantage"],
-    [613, "Uniform midpoint"], [614, "All short lists"]
+    [613, "Uniform midpoint"], [614, "All short lists"],
+    [615, "One fixed detector"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];
