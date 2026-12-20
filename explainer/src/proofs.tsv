@@ -2321,3 +2321,15 @@ time	ClockSignWindowContinue	3,4,12,13,14	How do the fitted phases extend beyond
 time	ClockSignWindowStrip	3,4,12,13,14	Why are all relevant local constraints still satisfied?	One instance for the pivot lag, periodic ratios for all the others and separate treatment of zeros.
 time	ClockSignWindowUnitary	3,4,12,13,14	Does the comparison really cover a clock and its reversed step?	Powers of a unitary and its adjoint, conjugate Gram law and finite decision.
 time	ClockSignWindowStart	3,4,12,13,14	What if the starting point is hidden too?	Every commuting change of origin is absorbed in the common basis. Dimension one gives identical rays.
+time	ClockLateSignGate	3,4,12,13,14	Does the two-mode gate preserve every inner product?	Orthonormal columns including all spectators.
+time	ClockLateSignClock	3,4,12,13,14	How is the d-dimensional step built?	A cyclic relabelling and a unitary scattering gate with one extra mode.
+time	ClockLateSignReturn	3,4,12,13,14	When can the source first overlap its past?	Vanishing through lag d minus two and an explicit first return.
+time	ClockLateSignEcho	3,4,12,13,14	How does the delay enter the amplitude?	A recurrence gives all lags through the second trip, including the interference term.
+time	ClockLateSignMask	3,4,12,13,14	Why can complex returns still hide the sign?	Explicit phases repeat every d minus one labels and correct every earlier overlap.
+time	ClockLateSignSilent	3,4,12,13,14	Could a more elaborate readout detect the sign earlier?	The same unitary equivalence excludes an advantage on every finite selection of the first 2d minus two dates.
+time	ClockLateSignTriangle	3,4,12,13,14	Does a nonreal triangle settle direction?	The triple product cancels local phases and prevents a common basis match.
+time	ClockLateSignOdds	3,4,12,13,14	What if the two time gaps differ?	The exact three-port success formula applies to conjugate stationary pure Gram matrices.
+time	ClockLateSignSignal	3,4,12,13,14	Which phase brings out the return?	A root of the imaginary unit attains maximal imaginary part at the second trip.
+time	ClockLateSignThreshold	3,4,12,13,14	Can the general window be shortened?	An explicit unitary family needs exactly 2d minus one dates in every dimension at least two.
+time	ClockLateSignTune	3,4,12,13,14	Which scattering amplitudes are best for the endpoint triangle?	Bernoulli's inequality and an explicit factorization optimize the amplitude for all d.
+time	ClockLateSignMaximum	3,4,12,13,14	How large an advantage survives at the sharp cutoff?	Exact optimum over this gate family for the three retained dates, including a six-dimensional evaluation.

@@ -134,7 +134,8 @@
     [573, "One pair"], [574, "Sharp spectrum"], [575, "Flat states"],
     [576, "Fixed total"], [577, "Any frame"], [578, "Physical score"], [579, "Test the angles"],
     [580, "Pure inputs"], [581, "Adverse basis"], [582, "Zero overlaps"], [583, "One per port"],
-    [584, "How many dates?"], [585, "Local matches"], [586, "Repeat phases"], [587, "Hidden start"]
+    [584, "How many dates?"], [585, "Local matches"], [586, "Repeat phases"], [587, "Hidden start"],
+    [588, "Sharp window"], [589, "Earlier dates"], [590, "Three dates"], [591, "Endpoint signal"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

@@ -13103,3 +13103,116 @@ Replace $x$ by $Vx$ with any unitary $V$ commuting with $U$. This includes start
 The result is a finite identification theorem for a discretely sampled orbit. The input signs, durations, the ordering of the labels and the use of the same frame on each sample are specified by the experiment. A fixed unitary step alone does not derive those experimental choices.
 
 **Files** [ClockSignWindowUnitary.lean](ClockSignWindowUnitary.lean) · [ClockSignWindowStart.lean](ClockSignWindowStart.lean)
+
+## 588. A clock that needs the very last date
+
+**The bound is sharp.** In each dimension $d\ge2$ there is a normalized source and a unitary step whose first $N$ dates give an advantage [exactly when](../../explainer/index.html#proof/ClockNetwork.LateSign.sharp)
+$$
+ N\ge 2d-1 .
+$$
+This answers the [finite-window question](../../explainer/index.html#emergence/584) even for the forward and reverse evolution of **one** clock. Set $t=d-1$ and number the ports from zero.
+
+### Build the step
+
+Take orthonormal modes $e_0,\ldots,e_{t-1}$ and one extra mode $w$. Start in $e_0$. Shift to the next numbered mode until the end. At the end use
+$$
+ \begin{aligned}
+ Ue_{t-1}&=a e_0 + b w,\\
+ Uw&=z(b e_0-a w).
+ \end{aligned}
+$$
+Here $a,b$ are positive reals, $a^2+b^2=1$ and $|z|=1$. These last two columns are orthonormal and perpendicular to the earlier columns, so the [whole step is unitary](../../explainer/index.html#proof/ClockNetwork.LateSign.valid). This includes $d=2$, when there are no earlier columns. Lean indexes the family by $n=d-2$.
+
+### What comes back
+
+Write $F_j=\langle e_0,U^j e_0\rangle$. The [first return](../../explainer/index.html#proof/ClockNetwork.LateSign.returns) is $F_t=a$. All [earlier positive lags vanish](../../explainer/index.html#proof/ClockNetwork.LateSign.quiet). For $0<j<t$ an [extra visit](../../explainer/index.html#proof/ClockNetwork.LateSign.second) gives
+$$
+ F_{t+j}=b^2(-a)^{j-1}z^j.
+$$
+Two contributions [meet at the last date](../../explainer/index.html#proof/ClockNetwork.LateSign.final_echo),
+$$
+ F_{2t}=a^2+b^2(-a)^{t-1}z^t .
+$$
+The two alternatives are two full trips around the numbered modes, or a trip followed by a delay in $w$. Their relative phase first affects the triangle through dates $0,t,2t$ [at the endpoint](../../explainer/index.html#emergence/590).
+
+**Files** [ClockLateSignGate.lean](ClockLateSignGate.lean) · [ClockLateSignClock.lean](ClockLateSignClock.lean) · [ClockLateSignReturn.lean](ClockLateSignReturn.lean) · [ClockLateSignEcho.lean](ClockLateSignEcho.lean)
+
+## 589. Why no experiment on the earlier dates wins
+
+The two Gram matrices are [conjugate](../../explainer/index.html#emergence/587). For a collection of pure states, an arbitrary phase on each vector leaves its density matrix unchanged. A choice of these phases makes both Gram matrices identical.
+
+For $0\le j<2t$ give the inverse-step vector at date $j$ the phase
+$$
+ c_j=(z^2)^{j\bmod t}.
+$$
+For an earlier and a later date $i,i+l$ in this range, the required equality is
+$$
+ F_l=\bar c_i c_{i+l}\bar F_l .
+$$
+For $0<l<t$ both sides vanish. For $l=t+j$ with $0\le j<t$, the constraint $i+l<2t$ implies $i+j<t$. The phase ratio is then [exactly $z^{2j}$](../../explainer/index.html#proof/ClockNetwork.LateSign.reuse), which [corrects the return](../../explainer/index.html#proof/ClockNetwork.LateSign.correct_lag). The diagonal entries coincide too.
+
+The [simultaneous match](../../explainer/index.html#proof/ClockNetwork.LateSign.phases) produces one change of basis matching every ray in the two lists. It defeats **every finite selection**, [including repetitions](../../explainer/index.html#proof/ClockNetwork.LateSign.selected), from those dates. An adversarial common frame can hold the equal-prior success of any joint effect to at most one half. This is a worst-case guarantee. A separately calibrated frame would be a different experiment.
+
+**Files** [ClockLateSignMask.lean](ClockLateSignMask.lean) · [ClockLateSignSilent.lean](ClockLateSignSilent.lean)
+
+## 590. What three dates can certify
+
+For any pure unitary clock, keep only dates $0,i,i+j$. Form the triangle
+$$
+ B_{ij}=F_i F_j \overline{F_{i+j}}.
+$$
+Every vector phase cancels [around this loop](../../explainer/index.html#proof/ClockNetwork.LateSign.invariant). Reversing the step conjugates the triangle. A nonzero imaginary part [certifies direction](../../explainer/index.html#proof/ClockNetwork.LateSign.reveal) in every window containing those dates.
+
+### Exact score for the retained ports
+
+The swap traces are [unchanged](../../explainer/index.html#proof/ClockNetwork.LateSign.same_pairs), and the trace of the three density matrices in order is [the triangle](../../explainer/index.html#proof/ClockNetwork.LateSign.phase_eq). The [three-port calculation](../../explainer/index.html#emergence/569) therefore gives the [exact minimax probability](../../explainer/index.html#proof/ClockNetwork.LateSign.odds)
+$$
+ p=\tfrac12+\frac{|\Im B_{ij}|}{\sqrt3}.
+$$
+This holds even for unequal gaps. A fixed sharp effect, commuting with every identical additive one-port energy law, attains this value for all common frames. For any rival effect some frame limits its score to this value.
+
+### Apply it to the last date
+
+For the [delayed return](../../explainer/index.html#emergence/588) put $i=j=t$. The [absolute imaginary part](../../explainer/index.html#proof/ClockNetwork.LateSign.signal) is
+$$
+ b^2 |a|^d |\Im(z^t)|.
+$$
+Choose $z=\exp(i\pi/(2t))$, so [$z^t=i$](../../explainer/index.html#proof/ClockNetwork.LateSign.quadrature). Now the triangle has strictly positive signal. This proves [both sides of the cutoff](../../explainer/index.html#proof/ClockNetwork.LateSign.threshold). The optimal score on these [three dates](../../explainer/index.html#proof/ClockNetwork.LateSign.three) is a lower bound for the full window. No equality for a longer list is assumed.
+
+**Files** [ClockLateSignTriangle.lean](ClockLateSignTriangle.lean) · [ClockLateSignOdds.lean](ClockLateSignOdds.lean) · [ClockLateSignSignal.lean](ClockLateSignSignal.lean) · [ClockLateSignThreshold.lean](ClockLateSignThreshold.lean)
+
+## 591. How strong is the first visible triangle?
+
+The three selected dates in [this family](../../explainer/index.html#emergence/588) carry their largest signal at
+$$
+ a^2=\frac{d}{d+2},\qquad b^2=\frac{2}{d+2}.
+$$
+With the phase set as above the exact [attainable signal](../../explainer/index.html#proof/ClockNetwork.LateSign.attain) is
+$$
+ M_d=\frac{2}{d+2}
+ \left(\sqrt{\frac d{d+2}}\right)^d .
+$$
+This [maximum](../../explainer/index.html#proof/ClockNetwork.LateSign.maximum) optimizes the gate parameters for the specified triple.
+
+### A proof without differentiating
+
+Write $r=\sqrt{d/(d+2)}$ and $s^2=1-r^2$. For $x=|a|>0$, Bernoulli's inequality gives
+$$
+ (r/x)^d\ge1+d(r/x-1).
+$$
+Multiply by $s^2$. The right side exceeds or equals $1-x^2$, since their difference times $x$ factors as
+$$
+ (x-r)^2(x+2r).
+$$
+Multiplying by $x^d$ proves the [bound](../../explainer/index.html#proof/ClockNetwork.LateSign.bound), which also holds at zero.
+
+### Six dimensions
+
+The first ten dates $0,\ldots,9$ guarantee only chance. Keeping $0,5,10$ gives [$M_6=27/256$](../../explainer/index.html#proof/ClockNetwork.LateSign.six), hence
+$$
+ p=\tfrac12+\frac{27}{256\sqrt3}
+ \approx 0.5608924 .
+$$
+This is a six-dimensional pure clock with a shared unknown basis. The [three-clock agreement problem](../../explainer/index.html#emergence/105) and the [six-site network](../../explainer/index.html#ring/15) use different resources and scores.
+
+**Files** [ClockLateSignTune.lean](ClockLateSignTune.lean) · [ClockLateSignMaximum.lean](ClockLateSignMaximum.lean)
