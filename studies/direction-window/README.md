@@ -1,6 +1,6 @@
 # How Long Can a Quantum Clock Hide the Direction of Time?
 
-[Read the paper](direction-window.pdf) · [Try the six-level clock](../../explainer/index.html#direction?lab=delay) · [Inspect the statements](lean/theorems.tsv) · [Review the AI contributions](AI-USE.md) · [Check readiness](READINESS.md)
+[Read the paper](direction-window.pdf) · [Try the six-level clock](../../explainer/index.html#direction?lab=delay) · [Inspect the statements](lean/theorems.tsv) · [Verification record](VERIFICATION.md) · [Review the AI contributions](AI-USE.md) · [Check readiness](READINESS.md)
 
 **Private working draft for scientific review.** The manuscript is being prepared for possible consideration by *Quantum*. It has not been submitted. The opening two pages contain the assumptions and main theorems. The proofs can be read without Lean.
 
@@ -65,6 +65,6 @@ python3 studies/formal/check_clock_delay.py
 python3 tools/direction_package.py
 ```
 
-The second command uses the Python standard library to compare the archives, source theorem bodies and inventory with the full project. With PyMuPDF installed, `python3 tools/direction_package.py --pdf studies/direction-window/direction-window.pdf` also verifies section bookmarks, pages for the numbered results and links to the bibliography and external references. Supply the path to a fresh PDF to check a rebuild. This check is local and does not contact citation targets.
+The second command uses the Python standard library to compare the archives, source theorem bodies and inventory with the full project. It follows every named dependency in the parent proof inventory and checks that the package includes it. With PyMuPDF installed, `python3 tools/direction_package.py --pdf studies/direction-window/direction-window.pdf` also verifies section bookmarks, pages for the numbered results and links to the bibliography and external references. Supply the path to a fresh PDF to check a rebuild. This check is local and does not contact citation targets.
 
 For a source revision, update the formal inventory and statement map where necessary, regenerate the affected deliverables, then use `python3 tools/direction_package.py --write` to refresh both archives. Rebuild the [searchable guide](../../explainer/README.md#rebuild-and-check) and recheck the resulting files. Preserve the review status until a human has approved the new version.

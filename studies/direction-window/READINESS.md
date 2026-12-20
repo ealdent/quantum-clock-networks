@@ -1,6 +1,6 @@
 # Readiness for Quantum
 
-**Local review draft only.** No arXiv posting, journal submission, outreach, code release or licence grant has been made for this work. The [manuscript](direction-window.pdf), [source](direction-source.zip) and [Lean project](direction-lean.zip) are available for inspection. The principal outstanding work is human scientific review and a genuine decision on authorship and responsibility.
+**Local review draft only.** No arXiv posting, journal submission, outreach, code release or licence grant has been made for this work. The [manuscript](direction-window.pdf), [source](direction-source.zip) and [Lean project](direction-lean.zip) are available for inspection. See the [verification record](VERIFICATION.md) for the tested files and limitations. The principal outstanding work is human scientific review and a genuine decision on authorship and responsibility.
 
 ## Editorial case
 

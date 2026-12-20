@@ -33,6 +33,26 @@ def original():
     return by_file
 
 
+def check_dependencies(included, sources):
+    """Follow the parent audit's proof links, independently of the merged imports."""
+    with (BASE / "theorems.tsv").open(encoding="utf-8") as f:
+        roots = [r["declaration"] for r in csv.DictReader(f, delimiter="\t")]
+    if not roots or len(set(roots)) != len(roots) or not set(roots) <= included:
+        raise ValueError("Expected distinct paper declarations present in the package")
+    uses = {r["declaration"]: set(r["uses"].split(",")) - {"-", ""}
+            for rows in sources.values() for r in rows if r["declaration"] in included}
+    for name, deps in uses.items():
+        if deps - included:
+            raise ValueError(f"Missing named dependencies of {name}: {sorted(deps - included)}")
+    reached, pending = set(), set(roots)
+    while pending:
+        name = pending.pop()
+        reached.add(name)
+        pending.update(uses[name] - reached)
+    print(f"All named dependencies included. {len(roots)} paper links reach "
+          f"{len(reached)} of the {len(included)} packaged results.")
+
+
 def inventory():
     """Require an exact source match for each theorem, including the proof body."""
     sources = original()
@@ -67,6 +87,7 @@ def inventory():
             sig = sha(row["signature"].encode("utf-8"))
             lines.append("\t".join((module, str(first), str(end), row["declaration"],
                                     row["axioms"], sig, here, row["start"])))
+    check_dependencies(seen, sources)
     return ("\n".join(lines) + "\n").encode("utf-8")
 
 
