@@ -11259,3 +11259,80 @@ A specific [finite-rank comparison](../../explainer/index.html#proof/ClockNetwor
 **Why the order matters.** Accuracy arbitrarily close to one on any preassigned finite window does not imply an almost perfect reader valid for all dates. The clock and reader are chosen after the requested window is specified. Exact, error-free two-input reports remain [impossible even locally](../../explainer/index.html#emergence/509). A stationary state can therefore support a very reliable *calibrated* sign test. This argument assumes the task, the two preparations and the physical ability to select the delay. It leaves open where an intrinsic direction or an intervention order would come from.
 
 **Files** [ClockHorizonComparison.lean](ClockHorizonComparison.lean) · [ClockHorizonLimit.lean](ClockHorizonLimit.lean)
+
+## 514. A certified probability for the 48-level filter
+
+Take the [Fourier band](../../explainer/index.html#emergence/457) of rank three, with 48 levels on each side, and two independent preparations at $t$ and $t\pm\pi/2$. First take equally spaced levels. The [filter](../../explainer/index.html#emergence/459) either names the true direction or stays silent. Its chance of speaking is the same for either direction.
+
+### Counting nine input pairs
+
+Each preparation is an equal mixture of three modes. Among the nine ordered mode pairs, three differences are zero, four have magnitude one and two have magnitude two. Put $a=\cos(\pi/24)$ and $b=\cos(\pi/12)$. Define
+$$
+ \begin{aligned}
+ L_c(x)&=\frac{c+x}{1+c},\\
+ G(x)&=[L_1(x)L_a(x)L_b(x)]^2 .
+ \end{aligned}
+$$
+For each mode difference, [the squared response](../../explainer/index.html#proof/ClockNetwork.Band48.difference) is $G$ evaluated at the cosine of that difference times $\pi/24$. The filter fits 42 starting positions along each 48-level ladder. This gives [the rate](../../explainer/index.html#proof/ClockNetwork.Band48.formula)
+$$
+ P_0=\left(\frac78\right)^2
+ \frac{3+4G(a)+2G(b)}9 .
+$$
+Two double-angle identities give $2a^2=1+b$ and $2b^2=1+\sqrt3/2$. Both cosines are positive. Squaring rational endpoints [encloses both](../../explainer/index.html#proof/ClockNetwork.Band48.angles) and each factor is increasing in both arguments here. The resulting [Lean interval](../../explainer/index.html#proof/ClockNetwork.Band48.interval) is
+$$
+\begin{aligned}
+ 0.74013996706 &\le P_0\\
+               &\le 0.74013996707 .
+\end{aligned}
+$$
+The [numerical experiment](../../explainer/index.html#time?lab=band) evaluates the same rate independently. The interval above covers every origin on the regular ladder and needs no floating-point assumption.
+
+**Files** [ClockBand48Cosines.lean](ClockBand48Cosines.lean) · [ClockBand48Factors.lean](ClockBand48Factors.lean) · [ClockBand48Gain.lean](ClockBand48Gain.lean) · [ClockBand48Rate.lean](ClockBand48Rate.lean)
+
+## 515. From three outcomes to a reliable answer for either direction
+
+Keep the [48-level state and filter](../../explainer/index.html#emergence/514). Change the left levels to
+$$
+ A_j=j+\frac{j(47-j)}{552000},
+$$
+and the right levels to $47-A_j$. The input is still stationary under total energy. The largest shift is $0.001$. Take any starting time $|t|\le10$. The [centered angular error](../../explainer/index.html#proof/ClockNetwork.Band48.short) is bounded by $0.0107854$. Combine [the previous interval](../../explainer/index.html#emergence/514) with $\cos x\ge1-x^2/2$ and $\sin x\le x$ for nonnegative $x$.
+
+The [bounds for either sign](../../explainer/index.html#proof/ClockNetwork.Band48.measured) hold **before** discarding or reassigning any outcome.
+
+| Outcome | Probability per trial |
+| --- | ---: |
+| Correct report | at least 0.7306246 |
+| Wrong report | at most 0.000116325 |
+| Silence | remaining mass |
+
+A reader must sometimes give a binary answer. Toss an independent fair coin on silent trials. If $p$ is the correct report probability and $q$ the wrong one, the [success probability](../../explainer/index.html#proof/ClockNetwork.Band48.assigned) is
+$$
+ p+\frac{1-p-q}{2}=\frac{1+p-q}{2}.
+$$
+It is therefore [at least 0.8652541375](../../explainer/index.html#proof/ClockNetwork.Band48.forced) **for each true sign** at every allowed date. To implement this policy, flip a fair bit before the experiment to decide which sign will receive all silent outcomes. Both resulting effects [conserve total energy on each input](../../explainer/index.html#proof/ClockNetwork.Band48.physical). This is a lower bound for one implementable reader. Its optimality on this window is open.
+
+**Files** [ClockBand48Short.lean](ClockBand48Short.lean) · [ClockBand48Coin.lean](ClockBand48Coin.lean) · [ClockBand48Detection.lean](ClockBand48Detection.lean)
+
+## 516. How long does this particular advantage last?
+
+For the [same apparatus](../../explainer/index.html#emergence/515) let the denominator $D$ vary. Take any integer $D\ge1342$ and put
+$$
+ T_0=0.323188\,D/552-\pi/4 .
+$$
+The [centered budget](../../explainer/index.html#proof/ClockNetwork.Band48.budget) at this half-width is exactly 0.323188. The lower endpoint for $P_0$ in [the ideal experiment](../../explainer/index.html#emergence/514) gives
+$$
+ P_0-\Delta-\Delta^2>5/16 .
+$$
+The binary effect that only calls forward when the forward detector fires therefore beats $21/32$ on the **mean over signs** at every date up to this half-width. It conserves both total energies and [fails to commute](../../explainer/index.html#proof/ClockNetwork.Band48.duration) with simultaneous shifts of both local clock readings.
+
+For the [optimal half-width](../../explainer/index.html#emergence/512) at that same target,
+$$
+ T_0 \le T_* \le \pi D.
+$$
+At $D=552000$ this gives [at least 322.4 time units](../../explainer/index.html#proof/ClockNetwork.Band48.window) on each side of zero. The stronger [per-sign guarantee](../../explainer/index.html#proof/ClockNetwork.Band48.example48) for the coin rule uses only the central ten units on each side.
+
+### Any strategy across a period
+
+Fix any finite lottery of two-input effects, delays and common offsets independent of the hidden date and sign. **Every interval** $[c,c+1104000\pi)$ contains a date where [the mean success](../../explainer/index.html#proof/ClockNetwork.Band48.lottery) is at most $21/32=0.65625$. At least one sign obeys the same bound there. This is a ceiling on a uniform guarantee. The proof does not predict the first failure date, insist on the same bad date for all readers or claim that success decays monotonically. The detuned spectrum lies on a rational grid, so the probabilities recur.
+
+**Files** [ClockBand48Duration.lean](ClockBand48Duration.lean) · [ClockBand48Result.lean](ClockBand48Result.lean)

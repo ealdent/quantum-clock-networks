@@ -2066,3 +2066,12 @@ time	ClockHorizonMaximum	3,4,12,13,14	Is the detuning parameter the actual peak 
 time	ClockHorizonResult	3,4,12,13,14	Does the window really scale as inverse detuning?	Upper and lower bounds at fixed rank with different explicit constants.
 time	ClockHorizonComparison	3,4,12,13,14	Does one clock support both statements?	Use the same state and Hamiltonians in the calibrated and unknown-date tasks.
 time	ClockHorizonLimit	3,4,12,13,14	How do the quantifiers change the conclusion?	At all sufficiently large ranks any preassigned finite window can be reliable while the all-date guarantee approaches chance.
+time	ClockBand48Cosines	3,4,12,13,14	How can we enclose both trigonometric constants without numerical evaluation?	Double angles, signs and rational square comparisons bound the two cosines.
+time	ClockBand48Factors	3,4,12,13,14	Why can the two cosine bounds be substituted together?	Each factor is nonnegative and monotone on the required range.
+time	ClockBand48Gain	3,4,12,13,14	Which of the nine mode pairs give the same response?	The unit-circle response reduces to three real factors at the cosine of the mode difference angle.
+time	ClockBand48Rate	3,4,12,13,14	What is the ideal success rate for 48 levels and three modes?	Group the nine terms by absolute difference and certify an interval of width 10⁻¹¹.
+time	ClockBand48Short	3,4,12,13,14	How accurately must the phase budget and square roots be estimated?	Rational enclosures and trigonometric inequalities certify the short-window bounds.
+time	ClockBand48Coin	3,4,12,13,14	How do silent outcomes turn into a fair binary answer?	Two legal effects form a lottery equivalent to breaking a tie with a fair coin.
+time	ClockBand48Detection	3,4,12,13,14	What success probability is guaranteed separately on each sign?	Bound both unconditional label probabilities, preserve conservation and transfer the bounds through the lottery.
+time	ClockBand48Duration	3,4,12,13,14	Does the 48-level example also have an inverse-detuning window law?	Scale the window to a fixed angular error and show the margin strictly beats 5/16.
+time	ClockBand48Result	3,4,12,13,14	How do the calibrated and all-date claims compare for the very same spectrum?	Prove the sign-wise guarantee, enclose the useful duration and bound arbitrary lotteries on a period.
