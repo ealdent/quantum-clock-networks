@@ -212,6 +212,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | What is the worst cost at each calibration-list size? | [Integer tables](ClockLotListWeights.lean), [lower bound](ClockLotListLower.lean), [full curve](ClockLotListProfile.lean), [integer and matrix check](check_clock_calibration.py), [interactive example](../../explainer/index.html#time?lab=lag) |
 | How fast does the optimal gain vanish as the step shrinks? | [Uniform bound](ClockLagPowerRemainder.lean), [low powers](ClockLagPowerLow.lean), [achievability](ClockLagPowerAttain.lean), [sharp exponents](ClockLagPowerResult.lean) |
 | Which signal powers are possible with partial calibration? | [Readers](ClockLagShapeAchieve.lean), [classification](ClockLagShapeClassify.lean), [budget](ClockLagShapeStability.lean), [angular window](ClockLagShapeWindow.lean) |
+| When can two extra ports change the power? | [Integer tests](ClockLagProfilePositive.lean), [integer obstructions](ClockLagProfileNegative.lean), [exact profile](ClockLagProfileResult.lean) |
 | How much success does a single operator lose? | [Sharp bound](ClockCloningSingleResult.lean), [six levels](ClockCloningSingleSix.lean), [coherent combinations](check_clock_single.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.

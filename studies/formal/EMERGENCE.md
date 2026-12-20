@@ -14823,3 +14823,49 @@ Suppose the observer only knows that the spacing is between $\beta t$ and $t$ wi
 [Compare the calibrated and hidden readers](../../explainer/index.html#time?lab=lag). The experiment is about recovering direction from given delay labels. It leaves open how such labels could arise inside a closed system.
 
 **Files** [ClockLagShapeSeven.lean](ClockLagShapeSeven.lean) · [ClockLagShapeWindow.lean](ClockLagShapeWindow.lean)
+
+## 670. Two kinds of integer certificate
+
+Return to the four populations $0.1,0.8,0.3,0.6$. Allow the first $s$ of the seven ratios $u_j=2^j/64$, beginning at $j=0$. Let $t$ be the scale of the **whole** list, even if the observer can rule out its last entries. At $t=\pi/2$ these are exactly the spacings in the [experiment](../../explainer/index.html#time?lab=lag). The [same prefixes](../../explainer/index.html#proof/ClockNetwork.LagProfile.schedule) make sense as $t$ approaches zero.
+
+At cap $n$ and deficit degree $m$, take one column for each allowed $(a,e)$ from the [classification](../../explainer/index.html#emergence/665). Write $R_i=100p_i(1-p_i)$, so the integer radii are $9,16,21,24$. The row of the sign test for population $i$ and step $j$ is
+$$
+ A_{ij,ae}=(-1)^i R_i^a 2^{je}.
+$$
+We absorbed positive column factors in the coefficients. The alternating signs record which level has greater population.
+
+### A working reader
+
+Find integer coefficients $c$ with every entry of $Ac$ positive. Lean [evaluates](../../explainer/index.html#proof/ClockNetwork.LagProfile.evaluate) the list as an integer sum. Multiplying each coefficient by $100^a 64^e$ gives a [valid test](../../explainer/index.html#proof/ClockNetwork.LagProfile.certify) in the original variables. For example, [six steps](../../explainer/index.html#proof/ClockNetwork.LagProfile.success6) have a solution at cap thirteen and degree nine. The physical reader follows by [attenuating the branches](../../explainer/index.html#emergence/666).
+
+### A proof of impossibility
+
+Find nonnegative integer weights $w$, some positive, with $w^T A=0$. If every row were strictly positive after applying the coefficients, its weighted sum would be positive too. In Lean the [weighted identity](../../explainer/index.html#proof/ClockNetwork.LagProfile.balance) holds for every allowed real sum and [excludes a separating test](../../explainer/index.html#proof/ClockNetwork.LagProfile.exclude). Each of these tables has positive mass in all four population rows. Zero entries are harmless.
+
+For six steps at cap fourteen the [degree-eight obstruction](../../explainer/index.html#proof/ClockNetwork.LagProfile.obstruction6) cancels every affordable term through degree eight. The tables for [two steps](../../explainer/index.html#proof/ClockNetwork.LagProfile.obstruction2), [three steps](../../explainer/index.html#proof/ClockNetwork.LagProfile.obstruction3) and [four steps](../../explainer/index.html#proof/ClockNetwork.LagProfile.obstruction4) exclude degrees three, four and five respectively even if the cap grows arbitrarily large. A finite-dimensional linear program found the certificates. The Lean proofs check the integers directly.
+
+**Files** [ClockLagProfileScale.lean](ClockLagProfileScale.lean) · [ClockLagProfileCancel.lean](ClockLagProfileCancel.lean) · [ClockLagProfileEvaluate.lean](ClockLagProfileEvaluate.lean) · [ClockLagProfileNegative.lean](ClockLagProfileNegative.lean) · [ClockLagProfilePositive.lean](ClockLagProfilePositive.lean)
+
+## 671. Six possible spacings make two more ports count
+
+Suppose the reader knows a prefix of the [geometric list](../../explainer/index.html#emergence/670), but receives no information about which entry was used. For a fixed cap $n$, allow an independent lottery over layouts, with each layout costing at most $n$ ports. The columns below give the exponent $q$ in the optimal worst-case excess success $\Theta(t^q)$. **A smaller power preserves more of the signal near zero.**
+
+| Allowed steps | Minimum cap | Power at that cap | Power at 15 ports |
+| ---: | ---: | ---: | ---: |
+| 1 | 9 | 9 | 9 |
+| 2 | 9 | 11 | 11 |
+| 3 | 11 | 13 | 13 |
+| 4 | 11 | 15 | 15 |
+| 5 | 13 | 15 | 15 |
+| 6 | 13 | **21** | **15** |
+| 7 | 15 | 15 | 15 |
+
+### Why the sixth step stands out
+
+The [full classification](../../explainer/index.html#proof/ClockNetwork.LagProfile.profile) covers all caps. Below the minimum, a strict advantage is impossible. For six steps the power is [twenty-one at thirteen or fourteen ports](../../explainer/index.html#proof/ClockNetwork.LagProfile.six) and [fifteen from fifteen ports onward](../../explainer/index.html#proof/ClockNetwork.LagProfile.improve). Every other row keeps its first feasible power at every larger fixed cap.
+
+At thirteen ports, the exponent of $r$ cannot exceed five. A degree-nine dependence on the deficit is then [necessary](../../explainer/index.html#proof/ClockNetwork.LagProfile.lower) to keep the sign correct for all six steps. At fifteen ports the $r^6$ term becomes available. Now [degree six suffices](../../explainer/index.html#proof/ClockNetwork.LagProfile.upper), even with the seventh step included. The improvement at a fixed six-step list is a factor of order $t^{-6}$ as the schedule shrinks. It does not predict a finite-angle ratio.
+
+A seventh possible step raises the required cap to fifteen. Holding the cap fixed, enlarging the hidden set cannot improve the guaranteed gain. The powers describe these particular prefixes. Only the [minimum-cap curve](../../explainer/index.html#emergence/658) has also been proved worst over all lists of the same size.
+
+**Files** [ClockLagProfileResult.lean](ClockLagProfileResult.lean)
