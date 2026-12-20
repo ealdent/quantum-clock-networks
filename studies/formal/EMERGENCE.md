@@ -12937,3 +12937,87 @@ Start with $r$ equally occupied levels in dimension $d$. Replace a fraction $f$ 
 The [numerical check](../../explainer/index.html#check/time/check_clock_axes) builds the full state with its partner bit, changes the starting point and chooses a random conserving basis. It compares all three [cycle probabilities](../../explainer/index.html#emergence/561) in each direction. For small dimensions it also projects the input difference onto the span of the permutations by least squares and computes the optimal success from the eigenvalues. This check tests the whole readout rule, including which result favors each sign. The [exact guarantee](../../explainer/index.html#emergence/578) is separate from these finite comparisons.
 
 **Files** [check_clock_axes.py](check_clock_axes.py)
+
+## 580. Which pure records survive an unknown basis?
+
+Two alternatives supply a finite list of labelled pure states, one copy per port. Write their unit vectors as $f_i$ or $g_i$. A single unknown unitary acts on **every** port, the same for both alternatives. An observer must choose one alternative with equal prior probabilities. We ask whether any fixed measurement guarantees better than half for every basis.
+
+**Exact criterion.** For a permutation $p$ of the labels compute
+$$
+ L_p(f)=\prod_i\langle f_{p(i)},f_i\rangle .
+$$
+The [answer is yes](../../explainer/index.html#proof/ClockNetwork.RayFrame.exact_test) exactly when at least one product differs. Equivalently, [no common unitary](../../explainer/index.html#proof/ClockNetwork.RayFrame.criterion) matches the two lists of projectors. The positive result uses a two-outcome measurement commuting with **every** common additive energy. The negative result covers even unrestricted joint effects and [guessing](../../explainer/index.html#proof/ClockNetwork.RayFrame.blind) achieves half.
+
+A transposition measures the squared magnitude of one overlap. Longer cycles can detect its phase in combination with others. When the second Gram matrix is the complex conjugate of the first, the test amounts to [finding a nonreal product](../../explainer/index.html#proof/ClockNetwork.RayFrame.sign).
+
+### What this establishes
+
+This is an operational version of the projective equivalence criterion of Chien and Waldron (1312.5393, Theorems 3.2 and 4.3), combined with the [cycle measurement](../../explainer/index.html#literature/26). It is useful because it puts both directions of the decision problem under exactly the same unknown basis. It does not compute the best probability for every list. For three clock samples the [optimal value](../../explainer/index.html#emergence/570) is stronger.
+
+**Files** [ClockRayFrameResult.lean](ClockRayFrameResult.lean)
+
+## 581. Why a basis match defeats any joint detector
+
+Phases of individual kets are irrelevant. Look for unit-modulus numbers $c_i$ with
+$$
+ \langle f_i,f_j\rangle
+ =\bar c_i c_j\langle g_i,g_j\rangle .
+$$
+These equal Gram matrices imply a [single unitary](../../explainer/index.html#proof/ClockNetwork.RayFrame.gram) taking each $f_i$ to $c_i g_i$. The proof matches one new vector at a time while leaving all earlier images alone. If the current and target vectors $v,w$ differ, put $x=v-w$ and $a=\langle x,v\rangle$. The [update](../../explainer/index.html#proof/ClockNetwork.RayFrame.one_step) is
+$$
+ I-xx^\dagger/a .
+$$
+Equal lengths give $a+\bar a=\langle x,x\rangle$. This proves both $a\ne0$ and unitarity. Earlier images have zero overlap with $x$ by the Gram condition. The argument allows zeros, repeated vectors and arbitrary linear dependencies.
+
+### One adverse basis for both alternatives
+
+Let $V$ implement the [match of rays](../../explainer/index.html#proof/ClockNetwork.RayFrame.align). Take the frame $U$ that minimizes the probability of answering “first” on the first list. It exists by compactness and continuity. The probability of that answer on the second list in frame $U$ equals its probability on the first in frame $UV$. This is at least the minimum. Hence the equal-prior success in that **same** frame $U$ is at most half.
+
+This [argument](../../explainer/index.html#proof/ClockNetwork.RayFrame.obstruction) applies to any continuous decision probability. In particular, the [joint input](../../explainer/index.html#proof/ClockNetwork.RayFrame.prepared) is a product of density matrices and the [Born probability](../../explainer/index.html#proof/ClockNetwork.RayFrame.read_continuous) of any fixed effect is continuous.
+
+**Files** [ClockRayFrameStep.lean](ClockRayFrameStep.lean) · [ClockRayFrameMatch.lean](ClockRayFrameMatch.lean) · [ClockRayFrameObstruction.lean](ClockRayFrameObstruction.lean) · [ClockRayFrameRead.lean](ClockRayFrameRead.lean)
+
+## 582. Matching phases without assuming all overlaps are nonzero
+
+Suppose [every permutation product](../../explainer/index.html#emergence/580) agrees. Set $A_{ij}=\langle f_i,f_j\rangle$ and define $B$ from $g$. [Transpositions](../../explainer/index.html#proof/ClockNetwork.RayFrame.transposition) give equal magnitudes. The following determinant argument works separately on any nonempty subset $S$ of labels.
+
+### Transfer a singularity
+
+Put $d_i=\sum_{j\in S}|A_{ij}|^2$ for $i\in S$. On that subset form the matrices
+$$
+\begin{aligned}
+ L_{ij}&=d_i\delta_{ij}-|A_{ij}|^2,\\
+ K_{ij}&=d_i\delta_{ij}-\bar A_{ij} B_{ij}.
+\end{aligned}
+$$
+Outside the subset use an identity block. Since the diagonal of each Gram matrix is one, $L$ and $K$ are entrywise products of the **same mask** with $A$ and $B$ respectively. Each permutation term in the determinant therefore has [the same value](../../explainer/index.html#proof/ClockNetwork.RayFrame.same_det). The indicator of $S$ lies in the kernel of $L$, so $K$ has a [nonzero kernel vector](../../explainer/index.html#proof/ClockNetwork.RayFrame.kernel) supported in $S$.
+
+### Every edge must agree
+
+For that vector $x$, expand the sum
+$$
+ \sum_{i,j\in S}|x_i A_{ij}-x_j B_{ij}|^2 .
+$$
+The two positive totals are equal by symmetry. The cross term cancels them by the equation $Kx=0$. Thus [every summand vanishes](../../explainer/index.html#proof/ClockNetwork.RayFrame.consistency). Along any edge of nonzero overlap both endpoints have the same magnitude of $x$. Normalize every nonzero coordinate to a phase. There are no nonzero edges from the resulting support to its complement.
+
+[Repeat](../../explainer/index.html#proof/ClockNetwork.RayFrame.parts) on the strictly smaller set where $x$ vanishes. This gives [compatible phases](../../explainer/index.html#proof/ClockNetwork.RayFrame.phases) on every label. Conversely phases cancel in each product, proving the [equivalence](../../explainer/index.html#proof/ClockNetwork.RayFrame.characterization). No division by an untested overlap is needed.
+
+**Files** [ClockRayFrameLaplacian.lean](ClockRayFrameLaplacian.lean) · [ClockRayFrameKernel.lean](ClockRayFrameKernel.lean) · [ClockRayFrameSquare.lean](ClockRayFrameSquare.lean) · [ClockRayFrameSeparate.lean](ClockRayFrameSeparate.lean) · [ClockRayFrameInvariants.lean](ClockRayFrameInvariants.lean)
+
+## 583. Read the phase with one copy per label
+
+Let $V$ permute the tensor factors so that its [expectation](../../explainer/index.html#proof/ClockNetwork.RayFrame.overlap) on the first product state is $L_p(f)$. Simultaneous changes of basis leave this expectation [invariant](../../explainer/index.html#proof/ClockNetwork.RayFrame.invariant). For a phase $a$ use the binary yes effect
+$$
+ E=\tfrac12 I+\tfrac14(aV+\bar a V^\dagger).
+$$
+This is a [positive contraction](../../explainer/index.html#proof/ClockNetwork.RayFrame.legal) because $V$ is unitary. Any common additive energy assigns the same total before and after the permutation. Thus the effect [obeys the conservation law](../../explainer/index.html#proof/ClockNetwork.RayFrame.conserving).
+
+Put $z=L_p(f)-L_p(g)$. The [success probability](../../explainer/index.html#proof/ClockNetwork.RayFrame.offset) is
+$$
+ \tfrac12+\operatorname{Re}(az)/4 .
+$$
+If $z\ne0$ choose $a=\bar z/|z|$. This [guarantees](../../explainer/index.html#proof/ClockNetwork.RayFrame.advantage) advantage $|z|/4$ in every frame. For conjugate products the advantage is half the absolute imaginary part. A dedicated [three-cycle detector](../../explainer/index.html#emergence/567) can improve on this sufficient test.
+
+Together with [the impossibility argument](../../explainer/index.html#emergence/581), this proves the exact yes-or-no criterion without finding the best detector on a large tensor space.
+
+**Files** [ClockRayFrameContrast.lean](ClockRayFrameContrast.lean) · [ClockRayFramePermutation.lean](ClockRayFramePermutation.lean) · [ClockRayFrameTest.lean](ClockRayFrameTest.lean)

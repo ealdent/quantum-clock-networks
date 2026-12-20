@@ -2298,3 +2298,16 @@ time	ClockFrameShellLift	3,4,12,13,14	Can a logical detector be implemented by a
 time	ClockFrameShellSamples	3,4,12,13,14	Which three laboratory states are presented?	Stationarity and exact scores after a shared conserving transformation.
 time	ClockFrameShellResult	3,4,12,13,14	Can a conserving detector achieve the unrestricted optimum?	Exact value, converse and attainment at any prescribed spectrum.
 time	ClockFrameShellPair	3,4,12,13,14	Can two such pairs already reveal orientation?	A matching chance guarantee for the two-port game.
+time	ClockRayFrameResult	3,4,12,13,14	What information about a pure list survives a common hidden basis?	An exact decision criterion with a matching chance strategy, also for conjugate Gram matrices.
+time	ClockRayFrameStep	3,4,12,13,14	How can one align a new vector while preserving earlier alignments?	An explicit rank-one unitary update for complex inner products.
+time	ClockRayFrameMatch	3,4,12,13,14	Does a common Gram matrix suffice even with zero overlaps?	A finite induction implements a single unitary.
+time	ClockRayFrameObstruction	3,4,12,13,14	Can an unknown frame defeat any continuous decoder?	Minimize on one orbit and use the same frame for the two hypotheses.
+time	ClockRayFrameRead	3,4,12,13,14	Does this apply to an actual measurement?	Joint product density matrix, trace rule and continuity.
+time	ClockRayFrameLaplacian	3,4,12,13,14	What makes the two determinants identical?	Write each matrix as a fixed mask times its Gram matrix.
+time	ClockRayFrameKernel	3,4,12,13,14	Why does every nonempty subset supply a kernel vector?	Transfer a singularity and prove support.
+time	ClockRayFrameSquare	3,4,12,13,14	Can inconsistent edges cancel?	The quadratic energy is a sum of nonnegative squares.
+time	ClockRayFrameSeparate	3,4,12,13,14	What if the kernel vector has zeros?	Normalize only its support and recurse on the rest.
+time	ClockRayFrameInvariants	3,4,12,13,14	Are all permutation products equivalent to a phase match?	Recover pair magnitudes, construct phases and cancel them in products.
+time	ClockRayFrameContrast	3,4,12,13,14	Can a complex unitary expectation be read as a binary event?	Positive contraction and exact response of the phase test.
+time	ClockRayFramePermutation	3,4,12,13,14	What does a permutation of the labelled ports measure?	Product identity and additive energy conservation.
+time	ClockRayFrameTest	3,4,12,13,14	How much advantage is guaranteed from a nonzero difference?	Choose the phase of the detector using the known alternatives.
