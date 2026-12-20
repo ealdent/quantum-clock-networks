@@ -77,7 +77,8 @@
     [377, "Sampling the bit"], [378, "Adaptive trees"], [379, "Stopping limits"], [380, "Fixed trials"], [381, "99% confidence"], [382, "Two tails"],
     [383, "Physical guarantee"], [384, "Integer phases"], [385, "Filter leakage"], [386, "Noise gain"], [387, "Signal size"],
     [388, "General direction test"], [389, "Balanced frequencies"], [390, "Near reflections"], [391, "Exact reflection"],
-    [392, "Binary outcomes"], [393, "Strict majorities"], [394, "Fresh samples"], [395, "Stationary menu"]
+    [392, "Binary outcomes"], [393, "Strict majorities"], [394, "Fresh samples"], [395, "Stationary menu"],
+    [396, "Two rhythms"], [397, "Closest approach"], [398, "Sharp tolerance"], [399, "Irrational ratios"], [400, "Four settings"], [401, "Feedback bound"], [402, "Trial cost"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

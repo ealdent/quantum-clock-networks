@@ -28,7 +28,7 @@ The [event-timing comparison](../../explainer/index.html#literature/8) asks whet
 
 The [phase readout comparison](../../explainer/index.html#literature/9) asks how much information a clock label can unlock. It separates standard discrimination and matrix results from a restricted measurement construction.
 
-The [orientation comparison](../../explainer/index.html#literature/10) asks what an observer can learn about direction without a calendar, and which part of the answer is supplied by calibration. The [general test](../../explainer/index.html#literature/11) connects this question to simultaneous approximation and torus invariants.
+The [orientation comparison](../../explainer/index.html#literature/10) asks what an observer can learn about direction without a calendar, and which part of the answer is supplied by calibration. The [general test](../../explainer/index.html#literature/11) connects this question to simultaneous approximation and torus invariants. A [two-frequency example](../../explainer/index.html#literature/12) gives quantitative bounds on measurement errors and trial counts.
 
 ### How to read this assessment
 
@@ -343,3 +343,25 @@ The [finite-spectrum result](../../explainer/index.html#emergence/388) covers an
 ### Scope of the clock result
 
 The theorem in this collection is an application of these principles. The [direct Lean proof](../../explainer/index.html#proof/ClockNetwork.SpectralDirection.classification) needs neither an oracle for the integer weights nor an orbit algorithm. It compares a finite grid in any short window with unrestricted access to the curves, even when the frequencies have exact resonances. It distinguishes a genuine reflection center from a sequence of approximate centers. The [five-band detector](../../explainer/index.html#emergence/383) adds quantitative, physically calibrated margins. Direction throughout refers to an ordered offset coordinate fixed by the observation model. The existence of a readable sign does not explain the origin of that coordinate.
+
+## 12. When does a two-frequency clock retrace its path?
+
+### The classical geometry
+
+For the [two-channel experiment](../../explainer/index.html#emergence/396), subtract the baseline and rescale each coordinate to $[-1,1]$. When $r=p/q$, use $s=qv$. The plotted point is
+$$
+ (\cos(qv),\cos(pv+\beta)).
+$$
+This is a Lissajous curve. [Dencker and Erb · 1511.04564](https://arxiv.org/abs/1511.04564 "Multivariate polynomial interpolation on Lissajous-Chebyshev nodes") define degeneracy by shifting the parameter to make all the coordinates cosines up to signs, Eqs. (1.6)–(1.7). Their Theorem 1.1 distinguishes how often the curve is traversed.
+
+For a quarter cycle $\beta=\pi/2$, take their $\boldsymbol n=(p,q)$, phase indices $\boldsymbol\kappa=(0,-q)$ and factor two in the definition preceding Proposition 1.2. The two frequencies are $q,p$. By Corollary 1.3(a), degeneracy means the two phase indices have the same parity, exactly **even** $q$. The qualitative retracing test is established geometry. For arbitrary phase, their definition also directly yields the common-center equations in our [mismatch argument](../../explainer/index.html#emergence/397).
+
+### Distinguishing nearby probability laws
+
+[Fuchs and van de Graaf · quant-ph/9712042](https://arxiv.org/abs/quant-ph/9712042 "Cryptographic Distinguishability Measures for Quantum Mechanical States"), Proposition 5, Eq. (43), give the classical inequalities between total variation distance and the Bhattacharyya coefficient. Our [two-outcome proof](../../explainer/index.html#proof/ClockNetwork.DualTone.tradeoff) uses the upper inequality for the final report. The [upper trial count](../../explainer/index.html#emergence/400) uses the familiar [Hoeffding method](../../explainer/index.html#literature/10).
+
+### The quantitative question here
+
+The observer compares two indexed probability functions at a common but unknown origin. The adversary can use different origins under the two signs. We measure the largest absolute probability difference across all channels and offsets after finding the closest opposite pair. This differs from comparing two unparameterized sets of points in the plane. Merely reversing the parameter preserves the set of points of every curve.
+
+The results to compare with future work are the exact [noise threshold](../../explainer/index.html#emergence/398) at arbitrary phase, the [gap between four exact readings and any adaptive advantage](../../explainer/index.html#emergence/399) at irrational ratio, and the [uniform two-sided trial law](../../explainer/index.html#emergence/402) for a fixed binary instrument. The geometric classification, phase recurrence and statistical inequalities each have precedents. We make no priority claim for their combination.

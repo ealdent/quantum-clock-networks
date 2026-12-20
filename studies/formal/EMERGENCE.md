@@ -9245,3 +9245,160 @@ In the [28-band specialization](../../explainer/index.html#proof/ClockNetwork.Cl
 **Physical scope.** This is a test of which way the settings of a specified detector family are indexed. The experiment assumes known relative offsets and channel labels, repeatable independent preparations and the chosen measurement family. An observer with other measurements can have a different answer. Nothing in the proof makes the apparatus turn the dial, preserve memories or acquire an intrinsic future.
 
 **Files** [ClockTrialsLines.lean](ClockTrialsLines.lean) · [ClockTrialsTransitions.lean](ClockTrialsTransitions.lean) · [ClockTrialsStationary.lean](ClockTrialsStationary.lean) · [ClockTrialsClock.lean](ClockTrialsClock.lean)
+
+## 396. Two rhythms, one test for direction
+
+Consider two named binary detectors on a common dial. Their probabilities of lighting are
+$$
+ \begin{aligned}
+ P_0(s)&=\frac{1+\cos s}{2},\\
+ P_1(s)&=\frac{1+\cos(rs+\beta)}{2}.
+ \end{aligned}
+$$
+The frequency ratio $r>0$ and phase $\beta$ are known. At offset $s$, the device actually uses $t+s$ or $t-s$ for an unknown real $t$. All trials have the same hidden origin and direction. How small a change can reverse the interpretation of the readings?
+
+For $r=p/q$ in **lowest terms**, put
+$$
+ \delta=\frac{\operatorname{dist}(q\beta,\pi\mathbb Z)}{p+q}.
+$$
+Here distance is to the nearest integer multiple of $\pi$. Three [sharp distinctions](../../explainer/index.html#proof/ClockNetwork.DualTone.fraction) follow.
+
+* The closest forward and backward probability curves have maximum pointwise difference $\sin\delta$. Even with both entire curves, the [allowable absolute error](../../explainer/index.html#emergence/398) per probability must be **strictly below** $\sin(\delta)/2$.
+* If $\delta=0$, some opposite readings are identical. If $\delta>0$, four fixed settings achieve [arbitrarily high confidence](../../explainer/index.html#emergence/400) on fresh trials.
+* At failure probability $0<\varepsilon\le1/8$, the least worst-case number of calls is of order $\delta^{-2}\log(1/\varepsilon)$ for $\delta>0$. The [lower bound](../../explainer/index.html#emergence/401) allows feedback. The [upper bound](../../explainer/index.html#emergence/402) uses independent repetitions.
+
+Set $\beta=\pi/2$, a quarter cycle. **Even denominators erase direction. Odd denominators preserve it.** An [irrational ratio](../../explainer/index.html#emergence/399) gives a third outcome. Exact samples suffice but no positive noise budget or pointwise advantage from fresh trials survives over the full line of origins.
+
+This is a two-channel example with exact calibration. The [qualitative retracing rule](../../explainer/index.html#literature/12) has a classical precedent in the geometry of Lissajous curves.
+
+**Files** [ClockDualToneResult.lean](ClockDualToneResult.lean) · [ClockDualTonePair.lean](ClockDualTonePair.lean)
+
+## 397. How close can a reflected dial come?
+
+Let $A(x)=\operatorname{dist}(x,\pi\mathbb Z)$. Then $0\le A(x)\le\pi/2$ and $|\sin x|=\sin A(x)$. Compare a forward origin $t$ with a reverse origin $u$. Put $x=(t+u)/2$ and $y=(t-u)/2+s$. The absolute differences at the two detectors are
+$$
+ \begin{aligned}
+ |\sin x|\,|\sin y|,\\
+ |\sin(rx+\beta)|\,|\sin(ry)|.
+ \end{aligned}
+$$
+For each detector some offset makes its second factor one. Thus the [largest discrepancy](../../explainer/index.html#proof/ClockNetwork.DualTone.peak) over both channels and all offsets is $\sin D(x)$ where
+$$
+ D(x)=\max\{A(x),A(rx+\beta)\}.
+$$
+
+**Why the denominator matters.** Suppose $r=p/q$. Subtract nearest multiples $k\pi,\ell\pi$ from $x,rx+\beta$ respectively, leaving signed errors $e_0,e_1$. Then
+$$
+ q e_1-p e_0 = q\beta-(q\ell-pk)\pi.
+$$
+The right side has magnitude at least $A(q\beta)$. The left has magnitude at most $(p+q)D(x)$. This proves the [lower bound](../../explainer/index.html#proof/ClockNetwork.DualTone.lower) of $\delta$ for every $x$.
+
+**Why the bound is exact.** Pick $m\pi$ nearest $q\beta$. Since $p,q$ are coprime, Bézout's identity gives integers $k,\ell$ with $q\ell-pk=m$. Set
+$$
+ z=\frac{q\beta-m\pi}{p+q},\qquad x=k\pi-z .
+$$
+The residuals are $-z$ and $z$. This [attains the minimum](../../explainer/index.html#proof/ClockNetwork.DualTone.attain), for example with $t=u=x$. At $\beta=\pi/2$ the numerator in $\delta$ is zero for even $q$ and $\pi/2$ for odd $q$. Reducing the fraction before the parity test is essential.
+
+**Files** [ClockDualToneAngles.lean](ClockDualToneAngles.lean) · [ClockDualToneRational.lean](ClockDualToneRational.lean) · [ClockDualToneParity.lean](ClockDualToneParity.lean)
+
+## 398. The exact threshold for noisy probability tables
+
+Give an observer two complete tables indexed by all real offsets, with absolute errors bounded by $\eta\ge0$ at each entry. The observer must handle *every* allowed pattern of errors and every origin. Tables stay in $[0,1]$. This is a deterministic accuracy question, separate from the error probability of a statistical test.
+
+The [closest opposite pair](../../explainer/index.html#proof/ClockNetwork.DualTone.Minimum.separation) for a reduced rational ratio has distance $\sin\delta$ in maximum absolute probability difference. Thus
+$$
+ \text{uniform recovery}\iff 2\eta<\sin\delta .
+$$
+If two orientations fit the same reported table, the difference between predictions is at most $2\eta$ everywhere. Conversely, for $2\eta\ge\sin\delta$, the entrywise [midpoint](../../explainer/index.html#proof/ClockNetwork.DualTone.halfway) of the closest opposite pair is an allowed table fitting both. This explains the strict inequality, including at zero.
+
+For $\beta=\pi/2$ and $p/q=2/3$ one has $\delta=\pi/10$. The [sharp threshold](../../explainer/index.html#proof/ClockNetwork.DualTone.optimum) is approximately 0.1545085 in probability, or 15.45 percentage points. An observer using just four specified readings has a separate [sufficient margin](../../explainer/index.html#emergence/400).
+
+**Files** [ClockDualToneSeparation.lean](ClockDualToneSeparation.lean) · [ClockDualToneRadius.lean](ClockDualToneRadius.lean)
+
+## 399. Irrational ratios can hide an exact answer
+
+Suppose $r$ is irrational. By simultaneous [phase approximation](../../explainer/index.html#proof/ClockNetwork.DualTone.near), the two angles $x$ and $rx+\beta$ can both come arbitrarily close to multiples of $2\pi$. The first target phase is one and the second is $e^{-i\beta}$. The only integer relation between frequencies $1,r$ is the trivial one. Thus the infimum of $D(x)$ is zero for **every** fixed $\beta$.
+
+At $\beta=\pi/2$ this infimum [cannot be reached](../../explainer/index.html#proof/ClockNetwork.DualTone.misses). A zero would require integers $k,\ell$ with
+$$
+ x=k\pi,\qquad rk=\ell-\tfrac12 .
+$$
+Zero $k$ is impossible and nonzero $k$ makes $r$ rational. Every forward curve differs from every reversed one, although there is no uniform margin. Four exact probabilities [already determine the sign](../../explainer/index.html#proof/ClockNetwork.DualTone.elusive).
+
+The statistical obstruction is even stronger. Keep the forward origin fixed at zero. A sequence of reversed origins $u=2x$ makes the complete probability tables converge to those forward readings. Any strict majority for forward at zero persists nearby, preventing an opposite majority there. So [even a variable stopping time](../../explainer/index.html#proof/ClockNetwork.DualTone.irrational) cannot give an advantage on every input.
+
+This is why a robust sign at an exact rational ratio does not automatically survive a frequency calibration interval. The argument uses unrestricted dates. A bounded origin range could exclude the very distant reflections.
+
+**Files** [ClockDualToneNear.lean](ClockDualToneNear.lean) · [ClockDualToneIrrational.lean](ClockDualToneIrrational.lean)
+
+## 400. Four settings for the entire experiment
+
+Ask detector 0 at offsets $0,\pi/2$ and detector 1 at $0,\pi/(2r)$. The second question in each channel is a quarter cycle after the first in the detector coordinate. The laboratory can visit the settings in any order on fresh preparations.
+
+In each channel the two [squared probability differences](../../explainer/index.html#proof/ClockNetwork.DualTone.energy) add to the square of that channel's maximum discrepancy. This follows from $\sin^2 y+\cos^2 y=1$. If both orientations fit all four reported probabilities to error $\eta$, every individual difference is at most $2\eta$, hence
+$$
+ \sin^2 D(x)\le 8\eta^2.
+$$
+At zero error this gives the [same decision](../../explainer/index.html#proof/ClockNetwork.DualTone.exact_four) as both complete curves. At positive $\delta$, choosing $\eta=\sin(\delta)/3$ makes the inequality impossible.
+
+Repeat each setting $n$ times and accept forward if some forward origin fits all four observed fractions within that tolerance. Under the model, the [failure probability](../../explainer/index.html#proof/ClockNetwork.DualTone.upper) is at most
+$$
+ 8\exp\left(-2n\left(\frac{\sin\delta}{3}\right)^2\right).
+$$
+This applies to any origin and either sign. It counts $4n$ independent binary trials. For an exact rational ratio the forward search can be restricted to one common period. No cost of classical computation is charged.
+
+**Files** [ClockDualToneFour.lean](ClockDualToneFour.lean) · [ClockDualToneFinite.lean](ClockDualToneFinite.lean) · [ClockDualToneUpper.lean](ClockDualToneUpper.lean)
+
+## 401. Why feedback cannot change the order of the cost
+
+Pick the same [hardest origin](../../explainer/index.html#emergence/397) $x$ under both signs. For any binary question let $a,b$ be the probabilities of a yes under those signs. The Bhattacharyya coefficient, also called affinity, is
+$$
+ B(a,b)=\sqrt{ab}+\sqrt{(1-a)(1-b)} .
+$$
+One means identical distributions. Zero means disjoint support.
+
+**One question.** Write $a=\cos^2(A/2)$ and $b=\cos^2(B/2)$ for the two predicted angles. Taking absolute values and applying cosine addition shows that the affinity is at least $|\cos((A+B)/2)|$. The mean angle is the phase for that channel at $x$, independent of the offset. Thus the [one-call lower bound](../../explainer/index.html#proof/ClockNetwork.DualTone.blind) is $\cos\delta$ for **every** question.
+
+**A tree of questions.** If the two continuations each have affinity at least $z$ for a given final event, Cauchy–Schwarz gives [affinity at least](../../explainer/index.html#proof/ClockNetwork.DualTone.branch) $B(a,b)z$ after the branch is forgotten. A private coin has affinity one. Induction through an [adaptive decision tree](../../explainer/index.html#proof/ClockNetwork.DualTone.accumulated) of worst-case depth $K$ gives at least $(\cos\delta)^K$ for the event of reporting forward. Waiting without an answer is allowed.
+
+**The final decision.** Let $u,v$ be the probabilities of reporting forward. Failure at most $\varepsilon\le1/2$ on each input forces $u-v\ge1-2\varepsilon$. The standard [affinity inequality](../../explainer/index.html#proof/ClockNetwork.DualTone.tradeoff) gives $B(u,v)^2+(u-v)^2\le1$. Combining the bounds yields the [necessary condition](../../explainer/index.html#proof/ClockNetwork.DualTone.adaptive)
+$$
+ (\cos\delta)^{2K}\le 4\varepsilon(1-\varepsilon).
+$$
+This is a bound on fresh binary calls with classical control. The device supplies neither a coherent oracle nor unmeasured copies of a phase state.
+
+**Files** [ClockDualToneAffinity.lean](ClockDualToneAffinity.lean) · [ClockDualToneBranch.lean](ClockDualToneBranch.lean) · [ClockDualToneFeedback.lean](ClockDualToneFeedback.lean) · [ClockDualToneLower.lean](ClockDualToneLower.lean)
+
+## 402. A uniform law for the number of observations
+
+Let $K_*$ be the smallest worst-case depth of a finite binary trial tree with failure probability at most $\varepsilon$ at every origin and sign. For a reduced positive rational ratio with $\delta>0$ and $0<\varepsilon\le1/8$ the [Lean theorem](../../explainer/index.html#proof/ClockNetwork.DualTone.law) gives
+$$
+ \frac{\log(1/\varepsilon)}6
+ \le K_*\delta^2
+ \le 150\log(1/\varepsilon).
+$$
+All logarithms here are natural. For $0\le\delta\le\pi/4<1$ we have $\cos\delta\ge e^{-\delta^2}$ and $\sin\delta\ge\delta/2$. Applying those inequalities to the [necessary](../../explainer/index.html#emergence/401) and [sufficient](../../explainer/index.html#emergence/400) conditions gives the order above after rounding to whole trials. The constants are deliberately loose.
+
+At $\beta=\pi/2$ and odd $q$, $\delta=\pi/(2(p+q))$. The [specialized bound](../../explainer/index.html#proof/ClockNetwork.DualTone.cost) places $K_*$ between $1/24$ and $150$ times
+$$
+ (p+q)^2\log(1/\varepsilon).
+$$
+For actual counts the following [four-setting choice](../../explainer/index.html#proof/ClockNetwork.DualTone.count) is often much smaller than the general upper estimate. Use this many repetitions **per setting**.
+$$
+ n=\left\lceil\frac{9\log(8/\varepsilon)}
+                       {2\sin^2\delta}\right\rceil .
+$$
+
+**Examples at 99% confidence** with $\beta=\pi/2$, evaluated numerically using the stronger trigonometric formulas. Each row counts total calls.
+
+| Ratio | At least, even with feedback | Sufficient, four settings |
+|---|---:|---:|
+| 1 | 5 | 244 |
+| 2/3 | 33 | 1,264 |
+| 5/3 | 84 | 3,164 |
+| 7/5 | 188 | 7,064 |
+| 41/29 | 6,412 | 238,992 |
+
+The exact minimum is open here. The charge is maximum query depth. A guarantee on expected stopping time would require a further argument. The result assumes a fixed calibration with an exactly known frequency ratio.
+
+**Files** [ClockDualToneScales.lean](ClockDualToneScales.lean) · [ClockDualToneCounts.lean](ClockDualToneCounts.lean) · [ClockDualToneLaw.lean](ClockDualToneLaw.lean)

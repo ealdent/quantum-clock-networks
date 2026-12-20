@@ -221,7 +221,7 @@ def literature():
     labels = [("", "Overview"), ("time", "Measurement cost"), ("time", "Reflections"),
               ("time", "Packing"), ("time", "Agreement"), ("time", "Phase cloning"),
               ("cost", "Ring readout"), ("time", "Event timing"), ("time", "Phase readout"),
-              ("time", "Orientation"), ("time", "Phase products")]
+              ("time", "Orientation"), ("time", "Phase products"), ("time", "Two frequencies")]
     result = []
     for (book_key, label), (n, title, body) in zip(labels, numbered_notes(filename), strict=True):
         entry = note(filename, n, title, body, citations=True)
