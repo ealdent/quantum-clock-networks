@@ -1392,3 +1392,14 @@ time	ClockCloningOptimum	3,4,12,13,14	Can a successful operation attain all thre
 time	ClockCloningTangent	3,4,12,13,14	How do the endpoint bounds follow?	Take the zero-slope and infinite-slope limits of the fidelity support inequality.
 time	ClockCloningAppend	3,4,12,13,14	Can the first output pass perfectly?	Preserve the input and append an energy eigenstate.
 time	ClockCloningComparison	3,4,12,13,14	Which optimization do stationary clocks and phase cloners share?	Match all thresholds and certify joint score and maximum acceptance at six levels.
+time	ClockCloningCenterShift	3,4,12,13,14	Can an outer energy shift reach the support line?	Use the zero row and two residues near the middle.
+time	ClockCloningExposed	3,4,12,13,14	What does equality imply for a physical amplitude?	Take equality separately for every Kraus label and shift.
+time	ClockCloningFullColumns	3,4,12,13,14	Why do both central inputs succeed with certainty?	Equality in the combined load budget forces both individual loads.
+time	ClockCloningTie	3,4,12,13,14	Which row distinguishes the two input columns?	Compute the load difference on the even-dimensional tie.
+time	ClockCloningPowers	3,4,12,13,14	Are the optimal weights fixed?	Show that both central shifts have equal squared coefficient norms.
+time	ClockCloningOrthogonal	3,4,12,13,14	Can the saturated columns overlap?	Test a coherent superposition of the inputs.
+time	ClockCloningChoi	3,4,12,13,14	How do the Kraus coefficients determine the successful map?	Factor its Choi matrix through the shifts.
+time	ClockCloningInterference	3,4,12,13,14	Can the central shifts interfere at maximal acceptance?	A positive overlap multiplies the only off-diagonal coefficient.
+time	ClockCloningUnique	3,4,12,13,14	Are optimal successful maps unique?	Identify the Choi table and every output matrix entry.
+time	ClockCloningEntries	3,4,12,13,14	Can the same map be represented by one operator?	Test matrix units and two particular output populations.
+time	ClockCloningParity	3,4,12,13,14	How many successful Kraus operators are necessary?	Collapse odd shifts and exclude one operator at even dimension.

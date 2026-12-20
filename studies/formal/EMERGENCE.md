@@ -7455,3 +7455,54 @@ The [common frontier theorem](../../explainer/index.html#proof/ClockNetwork.Clon
 The [literature comparison](../../explainer/index.html#literature/6) explains how the shared score arises in the Choi representation. The proof above compares optima directly. It provides no protocol for turning stationary clock readings into a cloning device.
 
 **Files** [ClockCloningTangent.lean](ClockCloningTangent.lean) · [ClockCloningAppend.lean](ClockCloningAppend.lean) · [ClockCloningComparison.lean](ClockCloningComparison.lean)
+
+## 300. Why only the middle shifts can reach the optimum
+
+Fix $a\ge0$ finite on the [cloning frontier](../../explainer/index.html#emergence/299). Among successful operations with $S\ge S(a)$ and $T\ge T(a)$, take one with the largest possible acceptance. At $a=0$ drop the first condition entirely. **All such devices have the same successful map.** This says more than fixing the three numbers. It fixes the unnormalized output density matrix even on inputs outside the clock family.
+
+First take equality in the [supporting inequality](../../explainer/index.html#emergence/292). The nonnegative remainders vanish separately for every successful Kraus label $r$ and integer shift $\ell$. The entries have the [forced shape](../../explainer/index.html#proof/ClockNetwork.Cloning.Unique.specified)
+$$
+ (K_r)_{jk,i}=c_{r,\ell}\,w_{i-j},\qquad
+ \ell=j+k-i .
+$$
+The subscript of $w$ is taken modulo $d$. Unless $c_{r,\ell}=0$ each residue needs its entire larger side, either side on a tie.
+
+The row $q=0$ forces $0\le\ell<d$. The last row preferring to stay is $q=\lfloor(d-1)/2\rfloor$. It requires $q+\ell<d$. If this $q$ is positive the opposite residue $d-q$ must wrap and requires $\ell\ge q$. Hence the [only shifts](../../explainer/index.html#proof/ClockNetwork.Cloning.centered) are
+$$
+ L=\lfloor(d-1)/2\rfloor,\qquad U=\lfloor d/2\rfloor .
+$$
+These coincide when $d$ is odd. At even $d$ both shifts survive this argument and may still interfere.
+
+**Files** [ClockCloningCenterShift.lean](ClockCloningCenterShift.lean) · [ClockCloningExposed.lean](ClockCloningExposed.lean)
+
+## 301. Two columns pin down the weights and phases
+
+Let $C_{\ell m}=\sum_r c_{r,\ell}\overline{c_{r,m}}$. The [Choi entries](../../explainer/index.html#proof/ClockNetwork.Cloning.Unique.factorization) are $C_{\ell m}$ times known real row weights. Fixing $C$ therefore fixes the operation.
+
+**Weights.** At maximum acceptance the sum of the loads on inputs $L,U$ must be two. Neither can exceed one, so [both equal one](../../explainer/index.html#proof/ClockNetwork.Cloning.Unique.saturated). When $L\ne U$, all rows give equal loads on these inputs except $q=d/2$. That tied row favors $U$ in the lower shift and $L$ in the upper shift. Subtract the two load equations. Since $w_{d/2}>0$, [the weights agree](../../explainer/index.html#proof/ClockNetwork.Cloning.Unique.balanced). Each is $1/W$ with $W$ as in [the acceptance formula](../../explainer/index.html#emergence/293). At odd $d$ the single weight is $2/W$.
+
+**Coherence.** For distinct middle inputs, the two saturated columns in the stacked Kraus matrix must be [orthogonal](../../explainer/index.html#proof/ClockNetwork.Cloning.Unique.orthogonal). If their inner product were nonzero, a suitable superposition would give probability greater than one. In that inner product both amplitudes must lead to the same output $j,k$. This requires $j+k=L+U$, and leaves only
+$$
+ 0=C_{LU}\!\!\sum_{j+k=L+U} w_{U-j}w_{L-j}.
+$$
+The factor is [strictly positive](../../explainer/index.html#proof/ClockNetwork.Cloning.Unique.overlap_pos). Every term is positive and the pair $j=L,k=U$ is present. Thus [$C_{LU}=0$](../../explainer/index.html#proof/ClockNetwork.Cloning.Unique.independent), including its imaginary part. Twirling alone would have obscured this constraint on the original map.
+
+**Files** [ClockCloningFullColumns.lean](ClockCloningFullColumns.lean) · [ClockCloningTie.lean](ClockCloningTie.lean) · [ClockCloningPowers.lean](ClockCloningPowers.lean) · [ClockCloningOrthogonal.lean](ClockCloningOrthogonal.lean) · [ClockCloningChoi.lean](ClockCloningChoi.lean) · [ClockCloningInterference.lean](ClockCloningInterference.lean)
+
+## 302. One successful operator in odd dimension, two in even
+
+The [coefficient table](../../explainer/index.html#proof/ClockNetwork.Cloning.Unique.table) is now fixed. Inserting it in the [output formula](../../explainer/index.html#proof/ClockNetwork.Cloning.Unique.unique_map) gives the same map
+$$
+ \rho\longmapsto\sum_r K_r \rho K_r^\dagger
+$$
+for every optimum. This includes the success probability as the trace of the output. Different Kraus lists can implement the same map.
+
+At odd $d$ the two [attaining operators](../../explainer/index.html#emergence/298) coincide. Multiply one of them by $\sqrt2$ to replace the pair. At even $d$ consider the two output entries $(0,L)$ and $(0,U)$ for input $|0\rangle$. Both populations are positive and their mutual coherence vanishes. A single successful operator on a pure input cannot do this. Thus the [minimum Kraus count](../../explainer/index.html#proof/ClockNetwork.Cloning.Unique.complexity) is one for odd $d$ and two for even $d$.
+
+This counts only the successful map. A physical failure output and any record of success are separate. The uniqueness proof assumes a finite parameter $a$ and maximum success among the fidelity optimizers. At the endpoint $S=1$, a device can append different fixed eigenstates while attaining the same scores when $d>1$.
+
+### Try to break uniqueness
+
+A [numerical check](../../explainer/index.html#check/time/check_clock_choi) examines 96 maps at dimensions 1 to 16. It finds 48 of each rank. In even dimensions it perturbs the coefficient matrix in three independent Hermitian directions and a combination of them. All 768 perturbed matrices stay positive semidefinite and preserve *mean* acceptance. Every one exceeds unit success on some superposition of the two middle inputs. Testing mean acceptance alone would have missed the violation.
+
+**Files** [ClockCloningUnique.lean](ClockCloningUnique.lean) · [ClockCloningEntries.lean](ClockCloningEntries.lean) · [ClockCloningParity.lean](ClockCloningParity.lean) · [check_clock_choi.py](check_clock_choi.py)

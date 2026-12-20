@@ -12,7 +12,7 @@ For a sharp binary measurement the [visible gap theorem](../../explainer/index.h
 
 ### 2 · Can a third observer know a shared tick?
 
-At six ticks, requiring the first two readings to agree at least 99% of the time caps three-way agreement at about 30.95%. The [entire boundary](../../explainer/index.html#emergence/105) holds for any finite memory with the stipulated additive stationarity. Three physical banks attain it. Earlier results explain the perfect endpoint and the unrestricted ceiling. A cloning calculation also recovers the shape of the curve.
+At six ticks, requiring the first two readings to agree at least 99% of the time caps three-way agreement at about 30.95%. The [entire boundary](../../explainer/index.html#emergence/105) holds for any finite memory with the stipulated additive stationarity. Three physical banks attain it. Earlier results explain the perfect endpoint and the unrestricted ceiling. A [phase-cloning theorem](../../explainer/index.html#emergence/299) gives the same boundary and fixes [how often the cloner can succeed](../../explainer/index.html#emergence/293).
 
 [Copying, privacy and stationarity](../../explainer/index.html#literature/5) · [The phase-cloning comparison](../../explainer/index.html#literature/6)
 
@@ -213,6 +213,12 @@ The multiset of central group sizes equals the list $\max(q,d-q)$ from [the stat
 ### What is the cost of heralding?
 
 Fiurášek’s Eqs. (15)–(17) also specify how to optimize the success probability on the leading eigenspace. Our [two-score calculation](../../explainer/index.html#emergence/291) evaluates that remaining optimization in closed form. The sum of the loads on the two central input levels fixes an upper bound. [Two filters](../../explainer/index.html#emergence/293) attain it, including the tie at even dimension. Among joint-optimal operations at $d=6$, success can reach $9/11$ without a first-output constraint and [between 98.81923858% and 98.81923859%](../../explainer/index.html#emergence/294) with the first fidelity at least 99%. This distinction has no postselection counterpart in the three-clock question. Lean checks the [uniform phase integral for arbitrary finite Kraus families](../../explainer/index.html#emergence/297), the [physical attaining operators](../../explainer/index.html#emergence/298) and [equality of the optimal scores for every threshold](../../explainer/index.html#proof/ClockNetwork.Cloning.Operational.common). Even success that varies with phase obeys the bound. A [direct Choi calculation](../../explainer/index.html#emergence/295) provides an independent numerical check. Evaluating the success probability along the curve is a candidate contribution. The general optimization principle is established prior work.
+
+### Is the successful map unique?
+
+At each finite point, maximizing success after the fidelity optimization [fixes the entire successful map](../../explainer/index.html#emergence/300). Its [minimum Kraus count](../../explainer/index.html#emergence/302) alternates between one at odd dimension and two at even dimension. This is a further candidate contribution, specific to a single phase, the ordered fidelity objectives and maximum acceptance.
+
+The earlier term *economical cloning* concerns implementation without an ancillary system. [Buscemi, D’Ariano and Macchiavello · quant-ph/0407103](https://arxiv.org/abs/quant-ph/0407103 "Economical Phase-Covariant Cloning of Qudits") study $d-1$ independent phases and output counts $M=N+kd$. [Durt, Fiurášek and Cerf · quant-ph/0412201](https://arxiv.org/abs/quant-ph/0412201 "Economical quantum cloning in any dimension") discuss optimal one-to-two cloning of all uniform superpositions under a stated ansatz. Our clock family locks every phase to one angle. A single Kraus operator on the success event can still require a failure outcome. These results answer different questions.
 
 **Scope.** The Choi comparison concerns three sharp $d$-level ladders. The stationary Lean bound additionally handles arbitrary finite memory spectra and measurements, mixtures, and the specified fallback of the physical bank detectors. Identifying a normalized Choi state with a stationary state proves an equality of scores. It does not turn the clock experiment into a cloning machine or make the heralded operation deterministic.
 

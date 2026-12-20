@@ -101,6 +101,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | How much program memory do two uniform estimation and simulation bounds imply? | [Single-use decoding](ClockProgramSuccess.lean), [hypotheses](ClockProgramEstimates.lean), [sharp dimension bound](ClockProgramSharp.lean), [literature](../../explainer/index.html#literature/4) |
 | Can mixed references reduce the cost? | [Pure simulation](ClockMixedReferenceCanonical.lean), [finite minima](ClockMixedReferenceMinimum.lean), [lotteries](ClockMixedReferenceAccuracy.lean), [clock pair](ClockMixedReferenceClock.lean), [dephasing test](check_clock_mixed_reference.py) |
 | What must a phase cloner discard at the same score? | [Rigidity](ClockCloningRigidity.lean), [filters](ClockCloningFilters.lean), [phase averages](ClockCloningPhysical.lean), [attainment](ClockCloningOptimum.lean), [common frontier](ClockCloningComparison.lean), [independent Choi test](check_clock_cloning.py) |
+| Is the successful phase cloner unique? | [Central shifts](ClockCloningCenterShift.lean), [successful map](ClockCloningUnique.lean), [Kraus count](ClockCloningParity.lean), [coherence tests](check_clock_choi.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.
 
