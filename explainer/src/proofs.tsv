@@ -1652,3 +1652,19 @@ time	ClockLampMirrorTask	3,4,12,13,14	Which types of data and errors are allowed
 time	ClockLampMirrorNecessary	3,4,12,13,14	Can a stable exact answer depend on the date?	Local constancy on the real line and the two symmetry arguments remove all but one binary distinction.
 time	ClockLampMirrorParity	3,4,12,13,14	What is the remaining distinction?	Every uniformly separated task factors through the product of the three signs.
 time	ClockLampMirrorDecode	3,4,12,13,14	How does the calibrated decoder handle either convention?	After using half the margin to approximate a label exchange, the calibrated decoder reads the remaining sign.
+time	ClockLampTrialsResult	3,4,12,13,14	Which queries allow even a pointwise advantage?	An adaptive advantage on every input is equivalent to arbitrarily reliable nonadaptive recovery of functions of the parity bit.
+time	ClockLampTrialsMajority	3,4,12,13,14	Can feedback and a variable stopping time recover direction with the labels lost?	For any one fixed triangle, some parameters give probability at most half of a correct report at every horizon.
+time	ClockLampTrialsProtocol	3,4,12,13,14	What queries and random choices are allowed?	Finite binary query and coin trees permit arbitrary real offsets, reports and unfinished branches.
+time	ClockLampTrialsVariation	3,4,12,13,14	How far apart can the chances of an answer be?	For a fixed finite tree the change is bounded by maximum query depth times uniform probability error.
+time	ClockLampTrialsStopping	3,4,12,13,14	Does a variable stopping time invalidate the test?	Nondecreasing reported masses make each finite strict majority unique across stages and persistent in a neighborhood.
+time	ClockLampTrialsLocal	3,4,12,13,14	Does a majority require a margin specified in advance?	Each successful input has its own local radius. That suffices for the connectedness and near-exchange arguments.
+time	ClockLampTrialsSampling	3,4,12,13,14	How do the two binary draws contribute to each difference?	The exact continuation probability agrees with the four-outcome recursion for a signed count.
+time	ClockLampTrialsSchedule	3,4,12,13,14	How can one bound the error of the whole list of settings?	A fixed schedule uses both columns at each offset and propagates each local accuracy allowance into the final success estimate.
+time	ClockLampTrialsReadout	3,4,12,13,14	What confidence does this give on the stationary pair?	For n copies of each input at each of 14 settings the failure probability is at most 28 times exp of minus n times the squared tolerance.
+time	ClockLampTrialsClock	3,4,12,13,14	What does a 0.045 margin imply for actual lamps?	Conditional on that margin, 109,760 trials suffice for at least 99 percent correct. Under known calibration the recovered bit is direction.
+time	ClockLampTrialsThreshold	3,4,12,13,14	Which integer first clears one percent error in this inequality?	Exact real exponential bounds show the transition at 3,920 shots per column and setting for this certificate.
+time	ClockLampTrialsTilt	3,4,12,13,14	Where does the one-quarter curvature bound come from?	The derivative of the exponentially tilted probability is that probability times its complement.
+time	ClockLampTrialsHoeffding	3,4,12,13,14	How large is the centered Bernoulli exponential moment?	It is bounded by exp of the squared tilt divided by eight, including the degenerate endpoints.
+time	ClockLampTrialsPairs	3,4,12,13,14	What does independence give for repeated pairs?	The recursion for signed observations factors the exponential moment exactly.
+time	ClockLampTrialsEnvelope	3,4,12,13,14	What bounds each probability of a large deviation?	Each exponential envelope has expectation at most exp of minus the count times the squared tolerance.
+time	ClockLampTrialsConcentration	3,4,12,13,14	How can the bound be used within a longer inference procedure?	Each pair of empirical means subtracts at most two one-sided tail bounds from a continuation guarantee.

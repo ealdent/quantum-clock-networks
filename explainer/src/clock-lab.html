@@ -1599,6 +1599,24 @@
         <strong id="dirStatus"></strong><span id="dirNote"></span>
       </div>
       <small>At unit coupling, successive settings differ by 6.912. The supplied values add errors in the repeating pattern + + − − and may exceed the physical range. The 0.045 guarantee covers every sign pattern with the calibrated inputs. “Mirror all three” negates the origin, reverses the order and conjugates the dark input. This leaves every probability unchanged.</small>
+      <details id="dirBudget">
+        <summary>How many independent lamp readings give 99% confidence?</summary>
+        <p>Start a separate experiment with the calibrated inputs and no systematic error. Replace each probability with a light count divided by the number of trials. The count below applies to both columns at all 14 settings.</p>
+        <label for="dirShots">Trials per column per setting <output id="dirCount" for="dirShots"></output></label>
+        <input type="range" id="dirShots" min="1" max="7000" value="3920" step="1">
+        <div class="lab-row">
+          <button data-shots="2000">2,000</button>
+          <button data-shots="3919">3,919</button>
+          <button data-shots="3920">3,920</button>
+          <button data-shots="6000">6,000</button>
+        </div>
+        <dl class="trial-metrics" aria-live="polite" aria-atomic="true">
+          <div><dt>Total readings</dt><dd id="dirTotal"></dd></div>
+          <div><dt>Success at least</dt><dd id="dirBound"></dd></div>
+        </dl>
+        <small id="dirExplanation"></small>
+        <small> The bound covers every starting date. It uses fresh independent copies and the 0.045 allowance for sampling error alone. It can be conservative. <a href="#emergence/381">See the calculation.</a></small>
+      </details>
       <div class="lab-footer">
         <a href="#emergence/365">Direction theorem</a>
         <a href="#emergence/367">Source of the sign</a>

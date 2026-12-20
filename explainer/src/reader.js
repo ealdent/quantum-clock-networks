@@ -73,7 +73,8 @@
     [357, "Cutoff curves"], [358, "Actual cutoffs"], [359, "One clock, two rules"], [360, "Balanced example"],
     [361, "A unique origin"], [362, "No exact return"], [363, "Almost repeating"], [364, "Guessing the date"],
     [365, "Reading direction"], [366, "Fourteen lines"], [367, "A signed product"], [368, "Sampling step"], [369, "Exact recovery"], [370, "Noise tolerance"],
-    [371, "One stable bit"], [372, "Two phases"], [373, "Exact labels"], [374, "Nearly swapped"], [375, "No other answer"], [376, "Decoding parity"]
+    [371, "One stable bit"], [372, "Two phases"], [373, "Exact labels"], [374, "Nearly swapped"], [375, "No other answer"], [376, "Decoding parity"],
+    [377, "Sampling the bit"], [378, "Adaptive trees"], [379, "Stopping limits"], [380, "Fixed trials"], [381, "99% confidence"], [382, "Two tails"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

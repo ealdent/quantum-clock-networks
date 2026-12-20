@@ -1717,6 +1717,25 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#dirScore")).to_have_text("−0.251")
     find("#dirReset").click()
     expect(find("#dirScore")).to_have_text("+1.295")
+    find("#dirBudget summary").click()
+    expect(find("#dirTotal")).to_have_text("109,760")
+    expect(find("#dirBound")).to_have_text("99.000%")
+    center("#dirShots")
+    capture("clock-trials")
+    for n, rate in ((1, "0.000"), (2000, "51.217"), (3919, "98.998"), (6000, "99.985")):
+        if n == 1:
+            find("#dirShots").fill("1")
+        else:
+            find(f'[data-shots="{n}"]').click()
+        expect(find("#dirBound")).to_have_text(rate + "%")
+        expect(find("#dirTotal")).to_have_text(f"{n*28:,}")
+    find("#dirReset").click()
+    expect(find("#dirShots")).to_have_value("3920")
+    find('#dirBudget a[href="#emergence/381"]').click()
+    find('#detail a[href="#proof/ClockNetwork.LampTrials.stated_count"]').first.click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.LampTrials.stated_count")
+    goto("time?lab=direction")
+    find("#dirBudget").evaluate("x => x.open = false")
     find('[data-pane="direction"] a[href="#emergence/365"]').click()
     find('#detail a[href="#proof/ClockNetwork.LampDirection.stationary"]').first.click()
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.LampDirection.stationary")
@@ -1848,11 +1867,11 @@ def run(browser, url, screenshots, all_routes):
         assert papers and set(papers) == set(find(".paper-note p a[title], .paper-note li a[title]")
                                              .evaluate_all("nodes => nodes.map(a=>a.href)"))
         refs.update(x.replace("arxiv.org/pdf/", "arxiv.org/abs/") for x in papers)
-    assert len(refs) == 36
+    assert len(refs) == 37
     for term, n in (("Navascues", 2), ("Barycentric programming", 3),
                     ("2302.14066", 4), ("Svozil", 5), ("Fiurasek", 6), ("0407103", 6),
                     ("0412201", 6), ("Hegerfeldt", 8), ("Girard", 9), ("0810.1970", 9),
-                    ("Hinich", 10), ("2611.14695", 7)):
+                    ("Hoeffding", 10), ("Hinich", 10), ("2611.14695", 7)):
         goto("library?type=guide&q=" + term.replace(" ", "+"))
         find(f'#results a[href="#literature/{n}"]').click()
         expect(find(f".paper-tabs [aria-current]:nth-child({n})")).to_be_visible()
@@ -1861,7 +1880,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#detail .symbol")).to_have_text("RingResult.six_gap")
     goto("literature/4")
     expect(find(".paper-note h3").first).to_be_visible()
-    print("PASS: ten literature guides, 36 sources, title and author search, ring proof", flush=True)
+    print("PASS: ten literature guides, 37 sources, title and author search, ring proof", flush=True)
 
     goto("time?lab=reservoir")
     find('[data-reservoir-kind="grouped"]').click()
@@ -2188,6 +2207,11 @@ def run(browser, url, screenshots, all_routes):
         if name == "order":
             center("#cutChart")
         if name == "direction":
+            find("#dirBudget summary").click()
+            center("#dirShots")
+            fit()
+            capture("mobile-clock-trials")
+            find("#dirBudget summary").click()
             center("#dirChart")
         if name == "rank":
             center("#rankChart")

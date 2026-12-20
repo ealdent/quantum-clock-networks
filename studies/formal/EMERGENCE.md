@@ -8887,3 +8887,106 @@ For the [specific numerical filter](../../explainer/index.html#emergence/370) th
 This completes the [classification](../../explainer/index.html#proof/ClockNetwork.LampMirror.complete). Uniform worst-case error is essential here. It is a different question from estimating a date to a stated precision, or inferring which event caused another.
 
 **Files** [ClockLampMirrorDecode.lean](ClockLampMirrorDecode.lean)
+
+## 377. Which questions can actual trials answer?
+
+Each trial returns a single bit, lamp on or off. The observer can choose a column and any real delay, use a fresh copy, then choose the next question based on the answer. The [stationary realization](../../explainer/index.html#emergence/371) and the [two unnamed columns](../../explainer/index.html#emergence/374) stay the same throughout.
+
+Suppose a task asks for one exact answer for each possible origin, direction, phase convention and assignment of the two columns. Call a performance **better than half** if, for each allowed input separately, the probability of having reported its correct answer exceeds $1/2$ by some finite stage. There is no common deadline and no promised advantage bounded away from zero. An unfinished trial sequence contributes no success.
+
+**Lean theorem.** The following requirements on a task are [equivalent](../../explainer/index.html#proof/ClockNetwork.LampTrials.complete).
+
+1. Some adaptive strategy does better than half.
+2. The answer depends only on [the product of the three signs](../../explainer/index.html#emergence/371).
+3. Using independent samples on the fixed 14-setting grid, a single rule for converting empirical contrasts to answers achieves any requested success probability below one, **uniformly** over all the inputs, with sufficiently many copies.
+
+This compares exact answers. It does not say that feedback never saves trials or that all approximate estimation problems reduce to a bit.
+
+**Even with the triangle known**, losing the column labels is enough. For every strategy trying to identify direction, [some input](../../explainer/index.html#proof/ClockNetwork.LampTrials.hidden_label) keeps the probability of a correct report at or below half at **every** stage. Guessing by a fair coin achieves half.
+
+**Files** [ClockLampTrialsResult.lean](ClockLampTrialsResult.lean) · [ClockLampTrialsMajority.lean](ClockLampTrialsMajority.lean)
+
+## 378. What feedback and stopping mean here
+
+Fix a table of lamp probabilities $x(j,s)$, where $j$ is the visible column and $s$ the requested delay. A [finite decision tree](../../explainer/index.html#proof/ClockNetwork.LampTrials.Trial.bounds) can report an answer, leave the branch unfinished, use an internal coin with a specified bias, or ask for a fresh lamp result. An internal coin costs no lamp readings. A query with probability $p=x(j,s)$ combines the chances $u,v$ of a specified report in its two subtrees as $pu+(1-p)v$.
+
+**One tree.** If two tables differ everywhere by at most $\delta$, the probability of a given report differs by at most [$N\delta$](../../explainer/index.html#proof/ClockNetwork.LampTrials.Trial.variation), where $N$ is the maximum number of queries on a branch. A change to the first query contributes at most $\delta$ because the two continuation probabilities differ by at most one. The remaining error is a weighted average of the subtree errors.
+
+**Many horizons.** At each finite stage take a finite tree. Require that, for each table and answer, the probability of already having reported it cannot decrease as the stage increases. Truncating an ordinary binary decision tree at successive depths satisfies this condition. The proof allows even sequences of trees with just this monotonicity property. It requires no uniform bound on eventual depth, expected number of samples or probability of stopping.
+
+If two different answers were each reported with probability greater than half at some stage, both would exceed half at the later of those stages. This [is impossible](../../explainer/index.html#proof/ClockNetwork.LampTrials.Process.unique). A strict majority is therefore conclusive for a strategy that is correct with such a majority on each input.
+
+**Files** [ClockLampTrialsProtocol.lean](ClockLampTrialsProtocol.lean) · [ClockLampTrialsVariation.lean](ClockLampTrialsVariation.lean) · [ClockLampTrialsStopping.lean](ClockLampTrialsStopping.lean)
+
+## 379. Why sampling until convinced cannot recover a lost sign
+
+Take one allowed explanation. Suppose the strategy has reported its correct answer with probability $p>1/2$ by a particular finite stage. The tree at that stage has some finite depth $N$. On any other table within
+$$
+ \delta=\frac{p-1/2}{N+1}
+$$
+at every column and delay, the same answer still has probability greater than half. It must be correct there too, or the strategy could never give the other answer a majority. This [local radius](../../explainer/index.html#proof/ClockNetwork.LampTrials.Better.local_answer) can vary with the original explanation.
+
+**The origin.** A small shift of the date gives uniformly close curves by [continuity](../../explainer/index.html#emergence/375). The exact answer must be locally constant in the date, hence constant on the whole real line at fixed signs.
+
+**The labels.** For the chosen explanation and its own $\delta$, use a [near exchange](../../explainer/index.html#emergence/374) to find another explanation with both direction and labels reversed, but in the same neighborhood. Waiting longer on that second case cannot undo the majority that the first finite tree has already delivered. The change of date is irrelevant by the preceding step.
+
+**The phase.** The other pair of sign flips is the [exact mirror](../../explainer/index.html#emergence/372). No sampling rule can distinguish identical tables. Combining the two changes proves the [necessity of parity](../../explainer/index.html#proof/ClockNetwork.LampTrials.Better.factors).
+
+This argument assumes an irrevocable report. An observer who indefinitely revises a guess without ever issuing a final answer is solving a different problem.
+
+**Files** [ClockLampTrialsLocal.lean](ClockLampTrialsLocal.lean)
+
+## 380. A fixed schedule for the statistical test
+
+Use $n$ independent copies of each preparation at each setting $k$. Within each pair, record $+1$ for a light in the first column and $-1$ for a light in the second. Both on or both off give zero. If $Z_k$ is the sum of the $n$ signed results, give the decoder $Z_k/n$.
+
+The [sampling implementation](../../explainer/index.html#proof/ClockNetwork.LampTrials.expected) expands each independent pair into two binary branches. The [whole schedule](../../explainer/index.html#proof/ClockNetwork.LampTrials.cost) asks both questions even when the first light is off. It makes $28n$ lamp queries. No run is discarded.
+
+Let $\delta>0$ be a guaranteed tolerance of the decoder for every contrast. For one setting the [two-sided bound](../../explainer/index.html#emergence/382) on exceeding it is $2e^{-n\delta^2}$. Adding the allowances over the 14 settings gives
+$$
+ \Pr(\text{wrong})\le 28e^{-n\delta^2}.
+$$
+The [proof](../../explainer/index.html#proof/ClockNetwork.LampTrials.confidence) applies the one-setting result successively to the probability of a correct final answer, allowing any earlier outcomes whose estimates are within tolerance. A failure of the bound to drop below one gives no positive guarantee from this estimate.
+
+Every function of the stable sign has a decoder with some positive margin, by [the uniform classification](../../explainer/index.html#emergence/371). For any requested failure probability $r$ strictly between zero and one, choose
+$$
+ n\ge \frac{\log(28/r)}{\delta^2}.
+$$
+Such a [finite count exists](../../explainer/index.html#proof/ClockNetwork.LampTrials.many). This proves the converse even when the original strategy had no common stopping deadline.
+
+**Files** [ClockLampTrialsSampling.lean](ClockLampTrialsSampling.lean) · [ClockLampTrialsSchedule.lean](ClockLampTrialsSchedule.lean) · [ClockLampTrialsReadout.lean](ClockLampTrialsReadout.lean)
+
+## 381. How many trials give a 99% guarantee?
+
+At the [certified tolerance](../../explainer/index.html#emergence/370) $\delta=0.045$, the [first integer](../../explainer/index.html#proof/ClockNetwork.LampTrials.threshold) making the displayed bound at most 1% is **3,920**. That means **109,760 independent lamp readings**, since there are two columns at 14 settings. The [trial calculator](../../explainer/index.html#time?lab=direction) includes the boundary at 3,919.
+
+| Per column and setting | Total | Success guaranteed by this bound |
+|---:|---:|---:|
+| 2,000 | 56,000 | 51.217% |
+| 3,919 | 109,732 | 98.998% |
+| 3,920 | 109,760 | 99.000% |
+| 6,000 | 168,000 | 99.985% |
+
+These lower bounds are rounded down to three decimal places in percent. The Lean threshold proof bounds the exponential on either side of the cutoff using a polynomial of degree seven on one eighth of the argument, then raises the result to the eighth power.
+
+**Proof boundary.** The [trial count theorem](../../explainer/index.html#proof/ClockNetwork.LampTrials.stated_count) takes a decoder with the stated margin as a hypothesis. The 0.045 value uses the [separate integer interval check](../../explainer/index.html#check/time/check_clock_direction) and the [sign symmetry](../../explainer/index.html#emergence/376). The count is sufficient. No optimality of the decoder, the number of settings or the number of trials is implied.
+
+These counts assume ideal preparation and setting control. For additive systematic error at most $b<0.045$ per contrast, the triangle inequality leaves $0.045-b$ for sampling, provided the shots remain independent with fixed probabilities. With unknown phase and column conventions, success means recovery of the combined sign.
+
+**Files** [ClockLampTrialsClock.lean](ClockLampTrialsClock.lean) · [ClockLampTrialsThreshold.lean](ClockLampTrialsThreshold.lean)
+
+## 382. Why the two-column tail has this exponent
+
+This is the independent Bernoulli case of [Hoeffding's inequality](../../explainer/index.html#literature/10) for two sample means. For a draw $X$ with success probability $p$, put $m_p(r)=1-p+pe^r$. The [second derivative](../../explainer/index.html#proof/ClockNetwork.LampTrials.dt) of $\log m_p(r)$ is $q(1-q)$, with $q=pe^r/m_p(r)$. It is at most $1/4$. Subtract the linear term $pr$, so that both value and slope are zero at the origin. The [centered moment](../../explainer/index.html#proof/ClockNetwork.LampTrials.hoeffding) obeys
+$$
+ \mathbb E e^{r(X-p)}\le e^{r^2/8}.
+$$
+For an independent draw $Y$ from the other column, with probability $q_0$, use the same bound with $-r$. The centered difference has moment at most $e^{r^2/4}$. Repeating this pair $n$ times [multiplies the moments](../../explainer/index.html#proof/ClockNetwork.LampTrials.exponential).
+
+Let $Z$ count the total difference and $c=p-q_0$. At least one of the two nonnegative quantities
+$$
+ \exp\!\left(\pm 2\delta(Z-nc)-2n\delta^2\right)
+$$
+exceeds one whenever $|Z/n-c|>\delta$. Each has [expectation at most $e^{-n\delta^2}$](../../explainer/index.html#proof/ClockNetwork.LampTrials.envelope_bound). Their sum therefore bounds the two-sided failure probability. The [continuation form](../../explainer/index.html#proof/ClockNetwork.LampTrials.concentration) lets the next batch use the estimate without conditioning away any failures.
+
+**Files** [ClockLampTrialsTilt.lean](ClockLampTrialsTilt.lean) · [ClockLampTrialsHoeffding.lean](ClockLampTrialsHoeffding.lean) · [ClockLampTrialsPairs.lean](ClockLampTrialsPairs.lean) · [ClockLampTrialsEnvelope.lean](ClockLampTrialsEnvelope.lean) · [ClockLampTrialsConcentration.lean](ClockLampTrialsConcentration.lean)

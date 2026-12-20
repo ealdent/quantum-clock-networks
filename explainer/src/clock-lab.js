@@ -2654,7 +2654,21 @@ function createClockLab(clocks) {
       mirror.checked=!mirror.checked;
       render();
     };
-    get("dirReset").onclick=()=>preset(0);
+    get("dirReset").onclick=()=>{preset(0);shots.value=3920;confidence();};
+    const shots=get("dirShots");
+    function confidence() {
+      const n=+shots.value;
+      const lower=Math.max(0,1-28*Math.exp(-n*.045**2));
+      set("dirCount",n.toLocaleString("en-US"));
+      set("dirTotal",(28*n).toLocaleString("en-US"));
+      set("dirBound",(Math.floor(100000*lower)/1000).toFixed(3)+"%");
+      set("dirExplanation",n>=3920?"This count certifies at least 99% success.":lower?
+        "This bound falls short of 99%.":"The estimate is too loose to give a positive guarantee here.");
+      each("[data-shots]",b=>b.setAttribute("aria-pressed",String(b.dataset.shots===shots.value)));
+    }
+    each("[data-shots]",b=>b.onclick=()=>{shots.value=b.dataset.shots;confidence();});
+    shots.oninput=confidence;
+    confidence();
     origin.oninput=error.oninput=mirror.onchange=render;
     render();
   }
