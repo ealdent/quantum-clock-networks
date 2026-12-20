@@ -2,6 +2,7 @@
 import argparse
 import csv
 import math
+import re
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -1562,6 +1563,63 @@ def run(browser, url, screenshots, all_routes):
     goto("time?lab=recurrence")
     print("PASS: 15 readings, three selections of the same 315 times and one proof", flush=True)
 
+    goto("time?lab=band")
+    expect(find('[data-pane="band"] h3')).to_be_in_viewport()
+    expect(find("#bandTimeCount")).to_have_text("2")
+    expect(find("#bandFullCount")).to_have_text("4")
+    expect(find("#bandRight")).to_have_text("74.01%")
+    expect(find("#bandWrong")).to_have_text("0%")
+    center("#bandChart")
+    capture("clock-band")
+    find('[data-bend="173"]').click()
+    expect(find("#bandWrong")).to_have_text("16.92%")
+    center("#bandChart")
+    capture("clock-band-bent")
+    # Check all six independently evaluated pairs of effects before display rounding.
+    sample = (ROOT / "studies/formal/check_clock_detune.txt").read_text()
+    examples = re.findall(r"d=\s*(\d+), r=\s*(\d+), right=([.\d]+), silent=([.\d]+), wrong=([.\d]+)", sample)
+    assert len(examples) == 6
+    find("#bandSize").select_option("number")
+    for d, r, right, silent, wrong in examples:
+        find("#bandRank").fill(r)
+        find("#bandCustom").fill(d)
+        find("#bandCustom").press("Tab")
+        expect(find("#bandLevels")).to_have_text(d)
+        expect(find("#bandFullCount")).to_have_text(str(int(r)+1))
+        bars = find("#bandChart rect").evaluate_all("rs=>rs.slice(-2).map(r=>+r.getAttribute('width')/316)")
+        for actual, expected in zip((bars[0], 1-sum(bars), bars[1]), (right, silent, wrong)):
+            assert math.isclose(actual, float(expected), abs_tol=6e-10), (d, r, actual, expected)
+    find('[data-bend="0"]').click()
+    find('[data-band="100"]').click()
+    expect(find("#bandFullCount")).to_have_text("101")
+    expect(find("#bandLevels")).to_have_text("100,000")
+    expect(find("#bandRight")).to_have_text("99.57%")
+    find('[data-band="1"]').click()
+    expect(find("#bandFullCount")).to_have_text("2")
+    expect(find("#bandRight")).to_have_text("25.00%")
+    find("#bandReset").click()
+    find("#bandTolerance summary").click()
+    expect(find("#bandDelta")).to_have_text("0.02157")
+    expect(find("#bandFloor")).to_have_text("72.100%")
+    expect(find("#bandCeiling")).to_have_text("0.047%")
+    find('[data-bend="173"]').click()
+    expect(find("#bandFloor")).to_have_text("72.100%")
+    find("#bandEnergy").fill("0")
+    expect(find("#bandReach")).to_have_text("2")
+    expect(find("#bandCeiling")).to_have_text("0.000%")
+    find("#bandEnergy").fill("50")
+    find("#bandHorizon").fill("100")
+    expect(find("#bandReach")).to_have_text("4")
+    expect(find("#bandCeiling")).to_have_text("100.000%")
+    expect(find("#bandGuarantee")).to_contain_text("exceeds")
+    find("#bandReset").click()
+    center("#bandEnergy")
+    capture("clock-band-window")
+    find("#bandTolerance summary").click()
+    find('[data-pane="band"] a[href="#emergence/475"]').click()
+    expect(find("#detail h1")).to_contain_text("quadratic phase")
+    print("PASS: quadratic phases, six direct amplitude checks and bounded detuning", flush=True)
+
     goto("time?lab=rank")
     expect(find("#rankD")).to_have_text("63")
     expect(find("#rankRaw")).to_have_text("243")
@@ -2157,7 +2215,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#phaseArc .tip")).to_have_count(2)
     center(".prediction")
     capture("mobile-record")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "order", "direction", "rank", "states"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "order", "direction", "band", "rank", "states"):
         goto(f"time?lab={name}")
         expect(find(f'[data-pane="{name}"]')).to_be_visible()
         expect(find(f'[data-pane="{name}"] h3')).to_be_in_viewport()
@@ -2218,6 +2276,9 @@ def run(browser, url, screenshots, all_routes):
             capture("mobile-clock-trials")
             find("#dirBudget summary").click()
             center("#dirChart")
+        if name == "band":
+            find('[data-bend="173"]').click()
+            center("#bandChart")
         if name == "rank":
             center("#rankChart")
         if name == "states":
@@ -2236,7 +2297,7 @@ def run(browser, url, screenshots, all_routes):
         capture("mobile-switch-" + lab)
         fit()
     goto("time")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "order", "direction", "rank", "states"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "order", "direction", "band", "rank", "states"):
         find(f'[data-lab="{name}"]').click()
         if name == "register":
             find('[data-pane="register"] summary').click()

@@ -35,6 +35,7 @@
       <button data-lab="resolution" aria-pressed="false">Time resolution</button>
       <button data-lab="order" aria-pressed="false">One time bit</button>
       <button data-lab="direction" aria-pressed="false">Which way?</button>
+      <button data-lab="band" aria-pressed="false">Two or many?</button>
       <button data-lab="rank" aria-pressed="false">Visible rank</button>
       <button data-lab="states" aria-pressed="false">Two states</button>
     </div>
@@ -1626,6 +1627,76 @@
       </div>
     </div>
 
+    <div data-pane="band" hidden>
+      <h3>When are two preparations enough?</h3>
+      <p>Two copies of a stationary pair arrive with a shared unknown start. The second has a relative delay of +π/2 or −π/2. Can the observer read the sign? The pair mixes <em>r</em> hidden Fourier modes on two complementary energy ladders.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="bandChart" viewBox="0 0 340 285" role="img" aria-labelledby="bandTitle"></svg>
+          <figcaption><span class="clock-solid">■ Right</span><span>□ No report</span><span class="clock-warm">▧ Wrong</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="bandRank">Hidden modes · r <output id="bandCount" for="bandRank"></output></label>
+          <input id="bandRank" type="range" min="1" max="100" step="1" value="3">
+          <label for="bandSize">Levels per clock · d <output id="bandLevels" for="bandRank bandSize"></output></label>
+          <select id="bandSize">
+            <option value="4">Short ladder · 4r</option>
+            <option value="8">8r</option>
+            <option value="10">10r</option>
+            <option value="16" selected>16r</option>
+            <option value="32">32r</option>
+            <option value="square">Growing ladder · 10r²</option>
+            <option value="number">Set a level count</option>
+          </select>
+          <label id="bandChoose" hidden>Choose d <input type="number" id="bandCustom" min="12" max="100000" value="48" step="1"></label>
+          <div class="lab-row" role="group" aria-label="Clock sizes">
+            <button data-band="1">One mode</button>
+            <button data-band="3">48 levels</button>
+            <button data-band="100">100,000 levels</button>
+          </div>
+          <label for="bandBend">Extra phase · βj² <output id="bandPhase" for="bandBend"></output></label>
+          <input id="bandBend" type="range" min="0" max="200" step="1" value="0" aria-describedby="bandHelp">
+          <div class="lab-row" role="group" aria-label="Phase calibration">
+            <button data-bend="0">Calibrated</button>
+            <button data-bend="173">Add 0.173 j²</button>
+            <button id="bandReset">Reset</button>
+          </div>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics" aria-label="Quarter-turn detector outcomes">
+        <div><dt>Inputs used</dt><dd>2</dd></div>
+        <div><dt>Right</dt><dd id="bandRight"></dd></div>
+        <div><dt>No report</dt><dd id="bandSilent"></dd></div>
+        <div><dt>Wrong</dt><dd id="bandWrong"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="bandStatus"></strong><span id="bandNote"></span>
+      </div>
+      <small id="bandHelp">The counts above compare minimum batch sizes for <b>any positive chance</b> of a report with zero mistakes. The bars show one specific two-input detector. At label j, the phase slider adds βj² radians on both copies, leaving the detector unchanged. A fixed known distortion can be undone. The phase minimum concerns an unknown open range of shared phases.</small>
+      <details id="bandTolerance">
+        <summary>What if the level spacings are slightly wrong?</summary>
+        <p>In this separate test, turn off the extra phase. Keep the same input, detector and total energy. Move each local energy by at most ε with complementary shifts on the other half. Bound the starting time by |t| ≤ T.</p>
+        <label for="bandEnergy">Level error · ε <output id="bandEpsilon" for="bandEnergy"></output></label>
+        <input type="range" id="bandEnergy" min="0" max="50" step="1" value="1">
+        <label for="bandHorizon">Time limit · T <output id="bandTime" for="bandHorizon"></output></label>
+        <input type="range" id="bandHorizon" min="0" max="100" step="1" value="10">
+        <dl class="trial-metrics twin-metrics" aria-live="polite" aria-atomic="true">
+          <div><dt>Δ in radians</dt><dd id="bandDelta"></dd></div>
+          <div><dt>Right at least</dt><dd id="bandFloor"></dd></div>
+          <div><dt>Wrong at most</dt><dd id="bandCeiling"></dd></div>
+          <div><dt>Exact cost can reach</dt><dd id="bandReach"></dd></div>
+        </dl>
+        <small id="bandGuarantee"></small>
+        <small>Δ = ε(2T + π/2). The guarantee is uniform over the window and both signs. These are bounds for separate outcomes. <a href="#emergence/471">Follow the calculation</a> or <a href="#emergence/468">see the exact detuning comparison</a>.</small>
+      </details>
+      <div class="lab-footer">
+        <a href="#emergence/461">Two versus r + 1 →</a>
+        <a href="#emergence/462">Report formula →</a>
+        <a href="#emergence/465">Tiny tolerances →</a>
+        <a href="#emergence/475">Phase calculation →</a>
+        <a href="#check/time/check_clock_band">Matrix check →</a>
+      </div>
+    </div>
     <div data-pane="rank" hidden>
       <h3>Which energy gaps cost reference space?</h3>
       <p>One dot is one distinct energy in a working reference. Choose how many independent steps the question connects. A further shift of √5 separates two sectors that the question never mixes.</p>

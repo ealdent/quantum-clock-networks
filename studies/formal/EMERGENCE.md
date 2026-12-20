@@ -10675,3 +10675,34 @@ The [same state comparison](../../explainer/index.html#proof/ClockNetwork.PhaseA
 The bound is deliberately uniform. Common global phases cancel on density matrices. Phase profiles equivalent to a change of origin can leave the detector entirely unaffected.
 
 **Files** [ClockPhaseAccuracyPorts.lean](ClockPhaseAccuracyPorts.lean) · [ClockPhaseAccuracyWindow.lean](ClockPhaseAccuracyWindow.lean) · [ClockPhaseAccuracyRead.lean](ClockPhaseAccuracyRead.lean)
+
+## 475. Try a quadratic phase without constructing a giant matrix
+
+The [two-input experiment](../../explainer/index.html#time?lab=band) first uses the [calibrated filter](../../explainer/index.html#emergence/459). For the distortion test it adds a phase $\beta j^2$ on level $j$ in both preparations. No signal is supplied to the detector about the distortion. The absolute starting time still cancels within each fixed sum of level labels.
+
+**Derivation of the displayed rates.** Let $p_j$ be the real coefficient of $z^j$ in the filter polynomial and let $N=d-2r$. For window offsets $h,g=0,\ldots,N-1$, the two labels at filter index $j$ are $h+2r-j$ and $g+j$. Compare that term with the one at $j-k$. The difference of their quadratic phases is
+$$
+ 2\beta k(g-h+2j-k-2r).
+$$
+Averaging its exponential over $g,h$ gives a squared geometric sum times the residual phase. Averaging the independent hidden modes gives another squared geometric sum. Write
+$$
+ \begin{aligned}
+ W_n(x)&=\left|\frac1n
+ \sum_{a=0}^{n-1} e^{2\mathrm i a x}\right|^2,\\
+ C_k&=\sum_{j=k}^{2r}p_j p_{j-k}\\
+ &\quad\cdot\cos(2\beta k(2j-k-2r)),\\
+ D_k&=C_k W_r(\pi k/d)W_N(\beta k).
+ \end{aligned}
+$$
+Combine the two orientations of each nonzero separation by conjugation. For either input sign, the correct rate uses $b=1$ and the wrong rate uses $b=-1$ in
+$$
+ \left(\frac{N}{d}\right)^2
+ \left(D_0+2\sum_{k=1}^{2r} b^k D_k\right).
+$$
+The additional sign comes from the quarter-turn correction on the wrong branch. The remaining probability is the inconclusive outcome. The geometric sum is $(\sin(nx)/(n\sin x))^2$ away from integer multiples of $\pi$ and one at those points.
+
+**Evidence.** The distorted rates are a numerical evaluation of this derivation. The [independent check](../../explainer/index.html#check/time/check_clock_band) uses density matrices and the two effects directly at six sizes. Perfect exclusion at zero distortion follows from the [formal filter proof](../../explainer/index.html#proof/ClockNetwork.BandRead.certain). The expandable [energy-error calculation](../../explainer/index.html#emergence/471) is a different test. It resets the extra phase to zero and bounds performance for all admissible level shifts.
+
+**Why the horizon matters.** A [second calculation](../../explainer/index.html#check/time/check_clock_detune) checks the scalar formula against direct complex amplitudes. It then perturbs the 48-level ladder by $\epsilon j(47-j)/552$, subtracting that amount from the partner. At $\epsilon=0.001$ the wrong-report bound for $|t|\le10$ is below 0.047%. At $t=95\,496$ the very same two-input detector is wrong about **16.92%** of the time for each sign. The phase from the perturbed energy has accumulated to $0.173 j(47-j)$. Its linear part shifts the common origin. Its quadratic part reproduces the distortion test up to the tiny energy difference during the second port's delay. This example tests one specific apparatus and does not optimize over readers.
+
+**Files** [check_clock_detune.py](check_clock_detune.py)

@@ -2753,5 +2753,130 @@ function createClockLab(clocks) {
     render();
   }
   states();
+
+  // On a fixed sum sector the unknown time cancels. At separation k between
+  // two filter coefficients the mode and window sums are geometric series.
+  // Squared modulus of the average of exp(2 i j x) for 0 ≤ j < n.
+  function meanWave(n, x) {
+    const a = x - Math.PI*Math.round(x/Math.PI);
+    return a === 0 ? 1 : (Math.sin(n*a)/(n*Math.sin(a)))**2;
+  }
+  function bandLaw(d, r, beta) {
+    let p = [1];
+    for (let k=0; k<r; k++) {
+      const c = Math.cos(2*Math.PI*k/d), q = Array(p.length+2).fill(0);
+      p.forEach((x,j) => {
+        const v = x/(2*(1+c));
+        q[j] += v;
+        q[j+1] += 2*c*v;
+        q[j+2] += v;
+      });
+      p = q;
+    }
+    const n = d-2*r;
+    let right = 0, wrong = 0;
+    for (let k=0; k<=2*r; k++) {
+      let band = 0;
+      for (let j=k; j<=2*r; j++) {
+        band += p[j]*p[j-k]*Math.cos(2*beta*k*(2*j-k-2*r));
+      }
+      const mass = (k ? 2 : 1)*band*meanWave(r,Math.PI*k/d)*meanWave(n,beta*k);
+      right += mass;
+      wrong += k%2 ? -mass : mass;
+    }
+    const edge = (n/d)**2;
+    // The polynomial has exact roots at every rejected mode when beta is zero.
+    return [edge*right, beta === 0 ? 0 : Math.max(0,edge*wrong)];
+  }
+  function bandExperiment() {
+    const rank = get("bandRank"), levels = get("bandSize"), bend = get("bandBend");
+    const input = get("bandCustom");
+    const energy = get("bandEnergy"), horizon = get("bandHorizon");
+    // Keep a small nonzero probability visibly distinct from an exact zero.
+    const percent = x => x > 0 && x < 1e-7 ? "<0.00001%" : pct(x);
+    function width() {
+      const r = +rank.value;
+      if (levels.value==="number") return Math.max(4*r,Math.min(100000,Math.round(+input.value)));
+      return levels.value === "square" ? 10*r*r : r*Number(levels.value);
+    }
+    function dial(x, n, name, id) {
+      const marks = ints(n).map(j => `<path transform="rotate(${360*j/n})" d="M0 -33v-7" stroke="var(--sea)" stroke-width="${n<30 ? 3 : 1.2}"/>`).join("");
+      return `<g transform="translate(${x} 76)">
+        <circle r="42" fill="var(--paper)" stroke="#aacbc1"/>
+        ${marks}<text id="${id}" y="10" class="lab-number">${n}</text>
+        <text y="65" class="lab-index">${name}</text>
+      </g>`;
+    }
+    function bar(y, label, right, wrong) {
+      return `<text class="lab-index" x="170" y="${y-10}">${label}</text>
+        <rect x="12" y="${y}" width="316" height="22" fill="#fbfaf6" stroke="#a7bdb5"/>
+        <rect x="12" y="${y}" width="${316*right}" height="22" fill="var(--sea)"/>
+        <rect x="${328-316*wrong}" y="${y}" width="${316*wrong}" height="22" fill="url(#bandHatch)"/>`;
+    }
+    function precision() {
+      const r = +rank.value, d = width(), eps = +energy.value/1000, t = +horizon.value;
+      const [clean] = bandLaw(d,r,0);
+      const delta = eps*(2*t+Math.PI/2), useful = delta <= Math.PI/2;
+      const lower = useful ? Math.max(0, Math.sqrt(clean)*Math.cos(delta)
+        - Math.sqrt(1-clean)*Math.sin(delta))**2 : 0;
+      const upper = useful ? Math.sin(delta)**2 : 1;
+      set("bandEpsilon",eps.toFixed(3));set("bandTime",t);
+      energy.setAttribute("aria-valuetext",eps.toFixed(3)+" energy units");
+      set("bandDelta",delta.toFixed(5));
+      // Round guaranteed intervals outward. A rounded ceiling must stay an upper bound.
+      set("bandFloor",(Math.floor(lower*1e5)/1000).toFixed(3)+"%");
+      set("bandCeiling",(Math.ceil(upper*1e5)/1000).toFixed(3)+"%");
+      set("bandReach",eps===0 ? 2 : r+1);
+      set("bandGuarantee",!useful ? "The phase budget exceeds π/2. The bound gives no useful probability guarantee here." :
+        eps===0 ? "The levels are exact. Every starting time gives the calibrated result." :
+        r===1 ? "Two preparations suffice even for the perturbed ladders." :
+        `This detector still uses two inputs. Some ladders within this tolerance require ${r+1} inputs for a perfectly reliable report.`);
+    }
+    function render() {
+      const r = +rank.value, d = width(), beta = +bend.value/1000;
+      const [clean] = bandLaw(d,r,0), [right,wrong] = bandLaw(d,r,beta);
+      const silent = 1-right-wrong;
+      get("bandChoose").hidden = levels.value!=="number";
+      input.min = 4*r;
+      input.value = d;
+      set("bandCount",r);set("bandLevels",d.toLocaleString("en-US"));
+      set("bandPhase",beta.toFixed(3));
+      bend.setAttribute("aria-valuetext",beta.toFixed(3)+" radians times the squared level");
+      set("bandRight",percent(right));set("bandSilent",percent(silent));set("bandWrong",percent(wrong));
+      get("bandChart").innerHTML=`<title id="bandTitle">Minimum for error-free reports with unknown time, 2. With arbitrary shared phases, ${r+1}. Using two preparations gives ${percent(right)} right, ${percent(silent)} inconclusive, ${percent(wrong)} wrong.</title>
+        <defs><pattern id="bandHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+          <rect width="6" height="6" fill="var(--rust)"/><path d="M0 0V6" stroke="#f7d2ba" stroke-width="2"/>
+        </pattern></defs>
+        <text x="170" y="16" font-weight="640">Minimum for zero mistakes</text>
+        ${dial(84,2,"Unknown time","bandTimeCount")}
+        ${dial(256,r+1,"Unknown phases","bandFullCount")}
+        <path d="M16 158H324" stroke="#c3d6ca"/>
+        ${bar(198,"Calibrated · "+percent(clean)+" right",clean,0)}
+        ${bar(251,"Selected phase · "+percent(right)+" right",right,wrong)}`;
+      set("bandStatus",beta ? "The quadratic phase spoils the cancellation" :
+        r===1 ? "Two preparations in both models" : `Two preparations versus ${r+1}`);
+      set("bandNote",beta ?
+        `With the same two inputs the detector makes a wrong report on ${percent(wrong)} of all trials. The calibrated rate was ${percent(clean)} right with no mistakes.` :
+        "On the regular ladder, equal energy sums protect interference. The filter cancels the wrong sign for every hidden mode pair. Remaining trials have no report.");
+      each("[data-band]",b=>b.setAttribute("aria-pressed",+b.dataset.band===r &&
+        levels.value===(r===100 ? "square" : r===1 ? "4" : "16")));
+      each("[data-bend]",b=>b.setAttribute("aria-pressed",b.dataset.bend===bend.value));
+      precision();
+    }
+    each("[data-band]",b=>b.onclick=()=>{
+      rank.value=b.dataset.band;
+      levels.value=+rank.value===100 ? "square" : +rank.value===1 ? "4" : "16";
+      render();
+    });
+    each("[data-bend]",b=>b.onclick=()=>{bend.value=b.dataset.bend;render();});
+    get("bandReset").onclick=()=>{
+      rank.value=3; levels.value="16"; bend.value=0; energy.value=1; horizon.value=10;
+      render();
+    };
+    rank.oninput=levels.onchange=bend.oninput=input.onchange=render;
+    energy.oninput=horizon.oninput=precision;
+    render();
+  }
+  bandExperiment();
   return show;
 }

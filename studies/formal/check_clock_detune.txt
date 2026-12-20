@@ -1,0 +1,11 @@
+Shared quadratic phase, beta = 0.173, two preparations
+d=  4, r= 1, right=0.235513458, silent=0.757188394, wrong=0.007298148
+d=  8, r= 2, right=0.142669613, silent=0.850719950, wrong=0.006610437
+d= 12, r= 3, right=0.097287763, silent=0.890422415, wrong=0.012289823
+d= 48, r= 3, right=0.175589444, silent=0.655198525, wrong=0.169212031
+d= 64, r= 7, right=0.090454932, silent=0.820452358, wrong=0.089092711
+d=100, r=10, right=0.079439288, silent=0.841867564, wrong=0.078693148
+Quadratic energy shift with both endpoints fixed, d=48, r=3
+eps=0.0100, |t|<=10: right >= 0.53475091, wrong <= 0.04581271; t=9549.6: wrong = 0.16920969, 0.16921438
+eps=0.0010, |t|<=10: right >= 0.72100232, wrong <= 0.00046523; t=95496.0: wrong = 0.16921180, 0.16921227
+eps=0.0001, |t|<=10: right >= 0.73824573, wrong <= 0.00000466; t=954960.0: wrong = 0.16921201, 0.16921205

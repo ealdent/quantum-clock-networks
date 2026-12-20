@@ -140,6 +140,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | Does a tiny unknown calibration already impose the full preparation cost? | [Open phase patch](ClockPhaseDriftOpen.lean), [drift](ClockPhaseDriftCost.lean), [finite test](ClockPhaseDriftLocal.lean) |
 | Can the exact time-only minimum jump under arbitrarily small detuning? | [Comparison](ClockBandDetuneResult.lean), [fixed endpoints](ClockBandDetuneLadder.lean), [origin intervals](ClockBandDetuneOrigins.lean) |
 | What happens if small error is allowed over a finite horizon? | [Guaranteed rates](ClockPhaseAccuracyResult.lean), [qubit equality](ClockPhaseAccuracyQubit.lean), [two-port phase bound](ClockPhaseAccuracyWindow.lean) |
+| Can a small detuning matter at late origins? | [Windowed amplitudes and phase sums](check_clock_detune.py) |
 | How much success does a single operator lose? | [Sharp bound](ClockCloningSingleResult.lean), [six levels](ClockCloningSingleSix.lean), [coherent combinations](check_clock_single.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.

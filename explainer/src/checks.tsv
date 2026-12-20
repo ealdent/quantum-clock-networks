@@ -113,3 +113,4 @@ time	check_clock_cut	3,4,12,13,14	Four schedules, opposite parity conventions at
 time	check_clock_balanced	3,4,12,13,14	Check the exact 746-equation solution, the two equal scores and all cumulative entries.
 time	check_clock_direction	3,4,12,13,14	Check the 6.912 step, the imaginary product, worst-case noise gains and rounded decoder table.
 time	check_clock_band	3,4,12,13,14	Compare the exact rate with independent Born probabilities, test a quadratic phase distortion and evaluate growing-rank examples.
+time	check_clock_detune	3,4,12,13,14	Compare quadratic phases with the direct two-port amplitudes, then vary the time horizon on fixed detuned ladders.
