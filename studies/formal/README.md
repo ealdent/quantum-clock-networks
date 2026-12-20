@@ -116,6 +116,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | What can opposite rules read on one schedule? | [Path region](ClockLampPathClock.lean), [tradeoff](ClockLampPathTradeoff.lean), [common score](ClockLampPathBalanced.lean), [746-reading certificate](check_clock_balanced.py) |
 | Can a finite clock identify an unbounded date? | [Unique peak](ClockLampReturnClock.lean), [common near periods](ClockLampReturnRecur.lean), [adaptive questions](ClockLampReturnAdaptive.lean), [optimal guarantee](ClockLampReturnHorizon.lean) |
 | Can direction be stable when the date is ambiguous? | [Stationary experiment](ClockLampDirectionClock.lean), [source of the sign](ClockLampDirectionSign.lean), [exact identification](ClockLampDirectionIdentify.lean), [noise certificate](check_clock_direction.py) |
+| What if the preparation phase and the two input labels are unknown? | [Common physical device](ClockLampMirrorClock.lean), [exact mirror ambiguity](ClockLampMirrorClassify.lean), [uniform classification](ClockLampMirrorResult.lean) |
 | How much success does a single operator lose? | [Sharp bound](ClockCloningSingleResult.lean), [six levels](ClockCloningSingleSix.lean), [coherent combinations](check_clock_single.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.

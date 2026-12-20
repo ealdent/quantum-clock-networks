@@ -1637,3 +1637,18 @@ time	ClockLampDirectionIdentify	3,4,12,13,14	Which parameters do exact probabili
 time	ClockLampDirectionSector	3,4,12,13,14	Why can fairly large phase errors be harmless?	Relative error disks put the three coefficient ratios inside sectors whose product has positive real part.
 time	ClockLampDirectionRobust	3,4,12,13,14	Which coefficient errors preserve the sign?	The cubic classifier tolerates the three specified relative errors even with adversarial phases.
 time	ClockLampDirectionTolerance	3,4,12,13,14	Is the sensitivity independent of the origin?	The exact magnitudes are fixed and the finite filters can be padded using only fourteen samples.
+time	ClockLampMirrorResult	3,4,12,13,14	Which exact questions tolerate a uniform error?	The entire pair of curves and 14 differences admit precisely functions of one sign.
+time	ClockLampMirrorClock	3,4,12,13,14	Can both phase conventions occur on one physical device?	The same family of conserved effects and one bright input work for both stationary dark alternatives.
+time	ClockLampMirrorPhases	3,4,12,13,14	Which choices close the triangle?	Unit length and the linear constraint allow exactly a conjugate pair with nonreal first multiplier.
+time	ClockLampMirrorReflection	3,4,12,13,14	What does the exact mirror preserve?	Conjugation of the preparation and reversal about the negated origin give identical individual probabilities for every delay.
+time	ClockLampMirrorLabels	3,4,12,13,14	Can an exact exchange of columns match all 14 differences?	After interpolation one input would need the impossible contrast of minus one.
+time	ClockLampMirrorClassify	3,4,12,13,14	What are all the exact ambiguities?	The input labels agree and the two explanations are identical or related by the simultaneous reflection.
+time	ClockLampMirrorTarget	3,4,12,13,14	Can four relative phases mimic the required transformation?	Uniform simultaneous recurrence puts a suitable shift in each sufficiently long interval.
+time	ClockLampMirrorIntensities	3,4,12,13,14	How much probability error can a phase error produce?	The probability bound is twice the per-band phase error after ignoring conjugation and a common phase.
+time	ClockLampMirrorExchange	3,4,12,13,14	Can one shift nearly exchange both inputs?	The same five phase approximations reverse the roles of both amplitudes for all real times.
+time	ClockLampMirrorUniform	3,4,12,13,14	Can more offsets resolve the label ambiguity in noise?	One shift gives uniformly close probabilities for both entire columns with the direction and labels reversed.
+time	ClockLampMirrorContinuity	3,4,12,13,14	Is continuity still available for an unbounded observation window?	The phase distance for a change of origin is uniform over all delays.
+time	ClockLampMirrorTask	3,4,12,13,14	Which types of data and errors are allowed?	Exact answers must agree whenever both tables are sufficiently close in uniform distance.
+time	ClockLampMirrorNecessary	3,4,12,13,14	Can a stable exact answer depend on the date?	Local constancy on the real line and the two symmetry arguments remove all but one binary distinction.
+time	ClockLampMirrorParity	3,4,12,13,14	What is the remaining distinction?	Every uniformly separated task factors through the product of the three signs.
+time	ClockLampMirrorDecode	3,4,12,13,14	How does the calibrated decoder handle either convention?	After using half the margin to approximate a label exchange, the calibrated decoder reads the remaining sign.

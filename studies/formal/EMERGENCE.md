@@ -79,7 +79,7 @@ The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two
 
 37. **Calendar.** There is a [unique perfect reading](../../explainer/index.html#emergence/361). Yet a bounded number of fresh tests [cannot identify arbitrary dates reliably](../../explainer/index.html#emergence/364).
 
-38. **Orientation.** With two calibrated inputs, [14 differences](../../explainer/index.html#time?lab=direction) recover direction with a uniform error allowance. [Which part of this sign was supplied?](../../explainer/index.html#literature/10)
+38. **Orientation.** With two calibrated inputs, [14 differences](../../explainer/index.html#time?lab=direction) recover direction with a uniform error allowance. With the phase convention and labels hidden, [exactly one bit](../../explainer/index.html#emergence/371) remains uniformly recoverable. [Which part of this sign was supplied?](../../explainer/index.html#literature/10)
 
 ### What is given at the start?
 
@@ -8777,3 +8777,113 @@ It constructs the three interpolation polynomials with outward-rounded complex i
 The 0.045 allowance is **per difference**, for example 0.0225 on each of the two probabilities. It covers errors in those numbers from any source. The theorem assumes the intended energies, preparations and delays for the ideal curve. Parameter errors must be translated into contrast errors before applying it.
 
 **Files** [ClockLampDirectionSector.lean](ClockLampDirectionSector.lean) · [ClockLampDirectionRobust.lean](ClockLampDirectionRobust.lean) · [ClockLampDirectionTolerance.lean](ClockLampDirectionTolerance.lean) · [check_clock_direction.py](check_clock_direction.py)
+
+## 371. How much orientation is present without a convention?
+
+**One bit with a uniform error allowance.** Imagine two columns of lamp probabilities. The columns are numbered consistently, but their identities have been lost. A second uncertainty is which of the two allowed phase triangles was prepared. The origin can be any real number. The step size and energies are known as in [the direction test](../../explainer/index.html#emergence/365).
+
+Choose a reference triangle. Give each of these three choices a sign.
+
+| Choice | + | − |
+|---|---|---|
+| Direction | Forward | Reversed |
+| First column | Bright input | Dark input |
+| Preparation | Reference triangle | Its conjugate |
+
+The sign of the **product of all three** is readable with a positive error allowance independent of origin. Changing any two signs preserves the product. Fixing two conventions makes the third sign readable. Try [mirroring the date, direction and phase](../../explainer/index.html#time?lab=direction).
+
+**Lean result.** Consider any question that requires an exact answer about these choices and the origin. It can have any set of possible answers. Under a positive uniform bound on additive error, the following are [equivalent](../../explainer/index.html#proof/ClockNetwork.LampMirror.complete).
+
+1. Both probability columns over the **entire real line** suffice.
+2. The first 14 differences at the [specified spacing](../../explainer/index.html#emergence/368) suffice.
+3. The correct answer is a function of the product sign alone.
+
+The two data formats may have different tolerances. Both values of the product occur. A question asking for the sign itself has a [decoder](../../explainer/index.html#proof/ClockNetwork.LampMirror.invariant_bit), so the classification is sharp.
+
+**Realization.** A [common conserved detector family](../../explainer/index.html#proof/ClockNetwork.LampMirror.stationary) works for both triangles, with the same bright preparation. The dark alternatives are stationary under the same law. Each has the same separate local states as the bright input. The result concerns this lamp family. Other measurements of a phase reference, or measurements that resolve other observables, are outside this classification.
+
+**Files** [ClockLampMirrorResult.lean](ClockLampMirrorResult.lean) · [ClockLampMirrorClock.lean](ClockLampMirrorClock.lean)
+
+## 372. Exactly two dark preparations
+
+Fix the five weights in [the hidden bit](../../explainer/index.html#emergence/366). The three untouched bands have the same phase, fixed to one by convention. For the two modified bands, let $x=w_0$, $y=w_1$ and $z=1-x-y$. The allowed multipliers satisfy
+$$
+ x\alpha+y\beta+z=0,\qquad |\alpha|=|\beta|=1.
+$$
+Taking the squared modulus of $x\alpha+z=-y\beta$ gives
+$$
+ xz(\alpha+\bar\alpha)=y^2-x^2-z^2.
+$$
+This fixes the real part of $\alpha$. Its modulus fixes the magnitude of its imaginary part. The [surviving triangle product](../../explainer/index.html#emergence/367) rules out zero imaginary part, and the equation determines $\beta$ once $\alpha$ is known. The [only other choice](../../explainer/index.html#proof/ClockNetwork.LampMirror.options) is $(\bar\alpha,\bar\beta)$. The statement concerns the specified two modified bands with the other three held fixed.
+
+**Exact mirror.** Conjugating the two multipliers and negating the time conjugates the entire complex amplitude. The squared modulus is unchanged. For every real delay $s$, each of the [two separate probabilities](../../explainer/index.html#proof/ClockNetwork.LampMirror.both) is unchanged by
+$$
+ (\alpha,\beta,t,f)\longmapsto
+ (\bar\alpha,\bar\beta,-t,-f).
+$$
+Here $f=\pm1$ gives the sign in $t+fs$. No number of these lamp readings can select between the two descriptions without extra information.
+
+**Files** [ClockLampMirrorPhases.lean](ClockLampMirrorPhases.lean) · [ClockLampMirrorReflection.lean](ClockLampMirrorReflection.lean)
+
+## 373. Exact data identify which input is bright
+
+The dark and bright names refer to the [calibrated origin](../../explainer/index.html#emergence/361). Either column can have a larger lamp probability at some other setting.
+
+Suppose two explanations assign opposite labels to the columns. Then the bright-minus-dark differences in the first explanation equal the negatives of those in the second, at each of the 14 settings. Both curves use the same 14 frequencies. By [interpolation](../../explainer/index.html#emergence/369), the two lists determine all their coefficients. The sign relation [extends to every delay](../../explainer/index.html#proof/ClockNetwork.LampMirror.extend_neg).
+
+Now go to the delay at which the first explanation gives contrast $+1$. The other explanation would have to give $-1$. Its dark input can never light perfectly, by [the peak theorem](../../explainer/index.html#proof/ClockNetwork.LampReturn.Calibrated.unlit). This rules out the exchange of labels.
+
+With the labels fixed, either the two triangles agree, or a [mirror](../../explainer/index.html#emergence/372) makes them agree. The earlier exact identification theorem then applies. Thus two explanations give identical 14 contrasts [if and only if](../../explainer/index.html#proof/ClockNetwork.LampMirror.classification) the labels agree and either all the parameters agree or the explanations are mirror images. In particular $|t|$ is identifiable with exact data, even when the phase convention is unknown.
+
+The next argument explains why the label and the absolute distance to the origin cannot be recovered this way with a uniform error allowance.
+
+**Files** [ClockLampMirrorLabels.lean](ClockLampMirrorLabels.lean) · [ClockLampMirrorClassify.lean](ClockLampMirrorClassify.lean)
+
+## 374. How to nearly exchange both columns
+
+Keep the preparation fixed. Write $d=(\alpha,\beta,1,1,1)$ and $z_i(t)=e^{-iaE_it}$. The bright amplitude is the weighted sum of $z_i(t)$, and the dark one uses $d_i z_i(t)$. Seek a translate $v$ with
+$$
+ \left|z_i(v)-z_4(v)\bar d_i\right|<\delta
+ \quad (0\le i<5).
+$$
+At band 4 the error is zero. For the other four it suffices to approximate $\bar d_i$ with the phases of the four differences from band 4. Their [integer independence](../../explainer/index.html#proof/ClockNetwork.Density.four_independent) ensures [suitable translates](../../explainer/index.html#proof/ClockNetwork.LampMirror.translations) in every sufficiently long interval, even arbitrarily far to either side of zero.
+
+For any real $r$ multiply by $\bar z_i(r)$. For the second line also multiply by $d_i$. With $c=z_4(v)$ the results, each accurate to within $\delta$, are
+$$
+ \begin{aligned}
+ z_i(v-r)&\simeq c\,\overline{d_i z_i(r)},\\
+ d_i z_i(v-r)&\simeq c\,\overline{z_i(r)}.
+ \end{aligned}
+$$
+The same $v$ works **simultaneously for all $r$**. Positive weights summing to one preserve the amplitude error. Squared moduli differ by [at most $2\delta$](../../explainer/index.html#proof/ClockNetwork.LampMirror.perturb), since the two amplitudes each have modulus at most one. The common factor and conjugation disappear.
+
+Taking $r=t+fs$ changes the origin to $v-t$ and the direction to $-f$. Exchange the input labels, and now [both curves match](../../explainer/index.html#proof/ClockNetwork.LampMirror.uniform) within $2\delta$ at every real delay $s$. This can be done for any positive tolerance. The [exact obstruction](../../explainer/index.html#emergence/373) shows why the limiting distinction matters.
+
+**Files** [ClockLampMirrorTarget.lean](ClockLampMirrorTarget.lean) · [ClockLampMirrorIntensities.lean](ClockLampMirrorIntensities.lean) · [ClockLampMirrorExchange.lean](ClockLampMirrorExchange.lean) · [ClockLampMirrorUniform.lean](ClockLampMirrorUniform.lean)
+
+## 375. Why no other exact answer is stable
+
+A task assigns a correct answer to every allowed combination of origin, direction, label assignment and preparation. A decoder receives a table of approximate probabilities. It has a **uniform margin** if there is some fixed positive radius for which every table accurate to within that radius returns the exact answer. There are no assumptions on how the decoder works.
+
+**Close curves must give the same answer.** If two ideal tables differ by at most this radius everywhere, the first table is a possible observation for either explanation. A [necessary separation condition](../../explainer/index.html#proof/ClockNetwork.LampMirror.Whole.apart) follows.
+
+**The answer cannot depend on the date.** Moving the origin from $t$ to $u$ changes the phase at each band by an amount independent of the subsequent delay. This gives [continuity uniform over all delays](../../explainer/index.html#proof/ClockNetwork.LampMirror.close_columns), since there are finitely many bands. An exact answer with a margin would be locally constant in $t$. The real line is connected, so [the answer is constant in $t$](../../explainer/index.html#proof/ClockNetwork.LampMirror.Apart.no_date) at fixed choices of the signs. This argument concerns exact recovery. It does not preclude approximate dating on a specified bounded interval.
+
+**Which choices remain?** The exact mirror changes the preparation and direction signs. The near exchange changes the label and direction signs. The accompanying change of origin in either case no longer matters. Together these two operations generate every even number of sign flips. There are only two classes, distinguished by the [product of the three signs](../../explainer/index.html#proof/ClockNetwork.LampMirror.factor).
+
+**Files** [ClockLampMirrorContinuity.lean](ClockLampMirrorContinuity.lean) · [ClockLampMirrorTask.lean](ClockLampMirrorTask.lean) · [ClockLampMirrorNecessary.lean](ClockLampMirrorNecessary.lean) · [ClockLampMirrorParity.lean](ClockLampMirrorParity.lean)
+
+## 376. How fourteen contrasts retain the last bit
+
+Fix the reference triangle and use the same decoder as in [the calibrated experiment](../../explainer/index.html#emergence/365). Its input is always **column one minus column two**.
+
+* Conjugating the preparation has exactly the same effect as reversing the direction and negating the origin.
+* Exchanging the columns negates each contrast. By the [near exchange](../../explainer/index.html#emergence/374) these values are arbitrarily close to a curve with the original labels, a different origin and the opposite direction.
+
+For a decoder with guaranteed tolerance $\eta>0$ on the reference family, allow $\eta/2$ of measurement error. Use the remaining $\eta/2$ for the approximation in the second step. The [transferred decoder](../../explainer/index.html#proof/ClockNetwork.LampMirror.project) must output the sign in [the table](../../explainer/index.html#emergence/371). The proof never asks the observer to find the imitating origin.
+
+For the [specific numerical filter](../../explainer/index.html#emergence/370) there is a simpler deduction. All three filters are linear, so negating the 14 supplied differences negates their cubic product. The same **0.045** allowance therefore holds for the product sign, including an unknown column assignment. This last numerical statement uses the integer certificate. The general Lean transfer requires only the existence of a positive tolerance.
+
+This completes the [classification](../../explainer/index.html#proof/ClockNetwork.LampMirror.complete). Uniform worst-case error is essential here. It is a different question from estimating a date to a stated precision, or inferring which event caused another.
+
+**Files** [ClockLampMirrorDecode.lean](ClockLampMirrorDecode.lean)
