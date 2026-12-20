@@ -2737,3 +2737,11 @@ time	ClockPortAveragePolarize	3,4,12,13,14	How are symmetric tensor sums isolate
 time	ClockPortAveragePermutations	3,4,12,13,14	Why start with product kets?	Permuting kets and bras in parallel yields a symmetric tensor sum.
 time	ClockPortAverageKernel	3,4,12,13,14	Does the identity extend to entangled vectors?	Expansion in the product basis gives commutation for arbitrary pairs of vectors.
 time	ClockPortAverageTransform	3,4,12,13,14	Can symmetry constrain all permutation products at once?	A squared-norm identity contracts the signed coefficient vector for any pair of test kets.
+time	ClockSparseCycleTransfer	3,4,12,13,14	Which linear identities survive contraction?	Translate the test kets and use the vanishing of a squared norm.
+time	ClockSparseCycleWeight	3,4,12,13,14	How large can the identity component be?	Exact constants from a cancelling pair and a zero-sum triple.
+time	ClockSparseCycleTranslate	3,4,12,13,14	Why do the input sums vanish?	Check the translates of an opposite pair for orders three and four.
+time	ClockSparseCycleAdverse	3,4,12,13,14	What score is guaranteed against a common hidden basis?	Upper bounds for arbitrary joint effects from a sparse permutation vector.
+time	ClockSparseCycleSupport	3,4,12,13,14	How do conjugate Gram matrices determine the two entries?	Inverting the permutation conjugates the product and fixes the coefficient norm.
+time	ClockSparseCycleDetectors	3,4,12,13,14	Which detectors attain the two scores?	Conserving phase-sector and interference tests with a binary relabelling.
+time	ClockSparseCycleRelabel	3,4,12,13,14	Do port labels affect the sparse condition?	Conjugation transports products, orders and support across arbitrary permutations.
+time	ClockSparseCycleResult	3,4,12,13,14	What is the exact guaranteed probability for an isolated cycle?	Matching bounds for orders three and four with a fixed conserving test and arbitrary competing effects.

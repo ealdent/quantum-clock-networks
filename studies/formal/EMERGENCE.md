@@ -15892,3 +15892,27 @@ In particular [the norm can only decrease](../../explainer/index.html#proof/Cloc
 Choose $r=u,s=v$. The input vector now consists of [closed overlap products](../../explainer/index.html#proof/ClockNetwork.PortAverage.loops) for the two port lists, subtracted entry by entry. The identity component of the output gives the [score bound](../../explainer/index.html#emergence/729). Taking sums of translated test kets also transfers any vanishing sum of translates to the output. This will make the bound sharp when just a cycle and its inverse carry information.
 
 **Files** [ClockPortAverageTransform.lean](ClockPortAverageTransform.lean)
+
+## 732. When only one cycle carries a signal
+
+Suppose two normalized port lists have conjugate Gram matrices. Suppose every permutation product is real except possibly the products for $p$ and $p^{-1}$, which are distinct permutations. Other ports may still overlap these states. Write $B$ for the absolute imaginary part for $p$.
+
+The [input vector](../../explainer/index.html#emergence/731) has opposite entries at that pair, [zero elsewhere](../../explainer/index.html#proof/ClockNetwork.SparseCycle.support), and squared norm $8B^2$. Its contracted output $y$ has squared norm at most $8B^2$. These two possible orders of $p$ force different bounds.
+
+- **Order three.** The input sums to zero on every translate of the three-element subgroup. [Transfer](../../explainer/index.html#proof/ClockNetwork.SparseCycle.transferThree) gives $y_1+y_p+y_{p^2}=0$. The three entries [cost at least](../../explainer/index.html#proof/ClockNetwork.SparseCycle.triple) $\tfrac32(\operatorname{Re} y_1)^2$ in squared norm. Thus the score is [at most](../../explainer/index.html#proof/ClockNetwork.SparseCycle.triangle) $1/2+B/\sqrt3$ in some basis.
+- **Order four.** Left multiplication by $p^2$ swaps the nonzero entries. [Transfer](../../explainer/index.html#proof/ClockNetwork.SparseCycle.transferTwo) gives $y_1+y_{p^2}=0$. The squared norm is [at least](../../explainer/index.html#proof/ClockNetwork.SparseCycle.pair) $2(\operatorname{Re} y_1)^2$, giving [at most](../../explainer/index.html#proof/ClockNetwork.SparseCycle.square) $1/2+B/2$ in some basis.
+
+Both arguments use an actual adverse basis for each detector. They apply even when $B=0$.
+
+**Files** [ClockSparseCycleTransfer.lean](ClockSparseCycleTransfer.lean) · [ClockSparseCycleWeight.lean](ClockSparseCycleWeight.lean) · [ClockSparseCycleTranslate.lean](ClockSparseCycleTranslate.lean) · [ClockSparseCycleAdverse.lean](ClockSparseCycleAdverse.lean) · [ClockSparseCycleSupport.lean](ClockSparseCycleSupport.lean)
+
+## 733. Exact scores from isolated cycles
+
+The [bounds](../../explainer/index.html#emergence/732) are attainable by a single test that works in every basis. Let $C$ permute the tensor factors according to $p$ in the convention $\langle u,Cu\rangle=L_p$, where $L_p$ is the product of overlaps.
+
+- For [order three](../../explainer/index.html#proof/ClockNetwork.SparseCycle.third), take the [Fourier sector](../../explainer/index.html#proof/ClockNetwork.SparseCycle.rotation) selecting one of the two nonreal eigenvalues of $C$. Relabel the two outcomes according to the known sign of $\operatorname{Im}L_p$. This gives $1/2+B/\sqrt3$.
+- For [order four](../../explainer/index.html#proof/ClockNetwork.SparseCycle.fourth), measure the [imaginary part](../../explainer/index.html#proof/ClockNetwork.SparseCycle.interference) of $C$ as a binary observable. Its eigenvalues are $-1,0,1$. With the same sign convention the score is $1/2+B/2$.
+
+Both measurements commute with the sum of any common one-port energy. [Relabelling](../../explainer/index.html#proof/ClockNetwork.SparseCycle.Isolated.relabel) lets us put the informative cycle in any convenient order. The hypotheses concern the full table of permutation products, even for states with extra spectator ports. A second independent nonreal product can invalidate the reduction, as the [five-date experiment](../../explainer/index.html#emergence/725) shows.
+
+**Files** [ClockSparseCycleDetectors.lean](ClockSparseCycleDetectors.lean) · [ClockSparseCycleRelabel.lean](ClockSparseCycleRelabel.lean) · [ClockSparseCycleResult.lean](ClockSparseCycleResult.lean)
