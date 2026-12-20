@@ -184,7 +184,8 @@
     [723, "Five dates beat three"], [724, "Use the neutral outcome"], [725, "The surviving five-cycle"], [726, "A stationary gap"],
     [727, "The real predecessor"], [728, "One input phase"],
     [729, "Joint effects"], [730, "Permutation sums"], [731, "A norm bound"],
-    [732, "An isolated cycle"], [733, "Exact cycle scores"]
+    [732, "An isolated cycle"], [733, "Exact cycle scores"],
+    [734, "Four distinct dates"], [735, "Two overlap patterns"], [736, "Cycle attenuation"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

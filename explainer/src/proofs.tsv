@@ -2745,3 +2745,14 @@ time	ClockSparseCycleSupport	3,4,12,13,14	How do conjugate Gram matrices determi
 time	ClockSparseCycleDetectors	3,4,12,13,14	Which detectors attain the two scores?	Conserving phase-sector and interference tests with a binary relabelling.
 time	ClockSparseCycleRelabel	3,4,12,13,14	Do port labels affect the sparse condition?	Conjugation transports products, orders and support across arbitrary permutations.
 time	ClockSparseCycleResult	3,4,12,13,14	What is the exact guaranteed probability for an isolated cycle?	Matching bounds for orders three and four with a fixed conserving test and arbitrary competing effects.
+time	ClockFourDatesScore	3,4,12,13,14	What determines the four-date score?	The primary return probability and a piecewise factor determined by the separation of the internal dates.
+time	ClockFourDatesCalendar	3,4,12,13,14	Can a relabelling or later start change the conclusion?	Sort any injective four-date list, detect the three central dates and handle either missing endpoint.
+time	ClockFourDatesResult	3,4,12,13,14	Can any fourth distinct date improve on the best three?	Sharp probability and equality criterion in every translated first window, against unrestricted joint effects.
+time	ClockFourDatesCycles	3,4,12,13,14	Which nontrivial cycles fit the two graphs?	Kernel-checked enumeration on four labels with no dimension assumption.
+time	ClockFourDatesGraph	3,4,12,13,14	Why does each forbidden edge suppress a whole permutation?	Zero overlap factors and self-inverse permutations leave at most one inverse pair.
+time	ClockFourDatesValue	3,4,12,13,14	Does the optimum survive encoding in a larger Hilbert space?	The same product certificate works for every isometric embedding.
+time	ClockFourDatesLayouts	3,4,12,13,14	Can the same analysis handle arbitrary port labelling?	Order the ports to expose the triangle or alternating cycle.
+time	ClockFourDatesEndpoints	3,4,12,13,14	How do the cases combine when both endpoints are present?	Sorted endpoints and two internal dates split into the two possible overlap patterns.
+time	ClockFourDatesReturns	3,4,12,13,14	Why does the internal separation matter?	Exact geometric propagation of the adjusted return and a real multiplier of absolute value at most one.
+time	ClockFourDatesPhase	3,4,12,13,14	What is the full complex product for the four-cycle?	Balanced lags cancel the gauge and give a real multiple of a translated triangle.
+time	ClockFourDatesBridge	3,4,12,13,14	When does the cycle carry any direction information?	An explicit attenuation law and the zero-product case for a short internal gap.

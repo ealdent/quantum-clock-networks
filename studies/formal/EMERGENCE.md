@@ -15916,3 +15916,58 @@ The [bounds](../../explainer/index.html#emergence/732) are attainable by a singl
 Both measurements commute with the sum of any common one-port energy. [Relabelling](../../explainer/index.html#proof/ClockNetwork.SparseCycle.Isolated.relabel) lets us put the informative cycle in any convenient order. The hypotheses concern the full table of permutation products, even for states with extra spectator ports. A second independent nonreal product can invalidate the reduction, as the [five-date experiment](../../explainer/index.html#emergence/725) shows.
 
 **Files** [ClockSparseCycleDetectors.lean](ClockSparseCycleDetectors.lean) · [ClockSparseCycleRelabel.lean](ClockSparseCycleRelabel.lean) · [ClockSparseCycleResult.lean](ClockSparseCycleResult.lean)
+
+## 734. Four distinct dates have an exact score
+
+Fix a [maximally delayed clock](../../explainer/index.html#emergence/710) with $t=d-1$. Take **one independent copy at each of four distinct labelled dates** in a window of length $2t+1$. The common hidden unitary and equal priors are the same as in the [three-port game](../../explainer/index.html#emergence/715). Subtract the window start from every date. Put
+$$
+ R=|F_t|^2,\qquad S=|\operatorname{Im}(F_t^2\overline{F_{2t}})|.
+$$
+The [exact minimax probability](../../explainer/index.html#proof/ClockNetwork.FourDates.clock) has a short rule.
+
+1. **Missing an endpoint.** Without both $0,2t$ the score is $1/2$.
+2. **Midpoint present with both endpoints.** The score is $1/2+S/\sqrt3$. The fourth date gives no improvement even for an unrestricted joint effect.
+3. **Both endpoints but no midpoint.** Write the other dates $i<j$. The score is $1/2+LS/2$, with
+$$
+ L=\begin{cases}
+ 0&j-i<t,\\
+ 1-R&j-i=t,\\
+ (1-R)^2R^{j-i-t-1}&j-i>t .
+ \end{cases}
+$$
+
+Since $0\le L\le1$ and $S>0$, only case 2 matches the best three. The [five-date test](../../explainer/index.html#emergence/726) improves strictly for every such clock when $d\ge3$. In dimension two the first window only has three distinct dates. This comparison leaves repeated copies of one date outside the four-date theorem.
+
+**Files** [ClockFourDatesScore.lean](ClockFourDatesScore.lean) · [ClockFourDatesCalendar.lean](ClockFourDatesCalendar.lean) · [ClockFourDatesResult.lean](ClockFourDatesResult.lean)
+
+## 735. Two possible overlap patterns
+
+With both endpoints present, sort the interior dates $i<j$. Every pair at positive separation below $t$ has zero overlap. This leaves two patterns.
+
+- If $j\le t$ or $i\ge t$, one internal date is orthogonal to two of the other three states. Any cycle of length at least three through this state must use a zero overlap. Only a triangle on the remaining states can carry a sign. By [placement](../../explainer/index.html#emergence/715) it requires the midpoint.
+- If $i<t<j$, the pairs $(0,i)$ and $(2t,j)$ are orthogonal. Only the alternating cycle $0,j,i,2t$ and its reverse can carry a sign.
+
+A [finite check](../../explainer/index.html#proof/ClockNetwork.FourDates.possibilities) of four images covers every permutation. Products for involutions are real. The [triangle](../../explainer/index.html#proof/ClockNetwork.FourDates.dangling) and [alternating](../../explainer/index.html#proof/ClockNetwork.FourDates.alternating) cases then use the [isolated-cycle theorem](../../explainer/index.html#emergence/733), which also supplies the achieving measurement. In particular the reduction allows the detector to couple the fourth input coherently to all three others.
+
+**Files** [ClockFourDatesCycles.lean](ClockFourDatesCycles.lean) · [ClockFourDatesGraph.lean](ClockFourDatesGraph.lean) · [ClockFourDatesValue.lean](ClockFourDatesValue.lean) · [ClockFourDatesLayouts.lean](ClockFourDatesLayouts.lean) · [ClockFourDatesEndpoints.lean](ClockFourDatesEndpoints.lean)
+
+## 736. The attenuation of a four-cycle
+
+Consider $0<i<t<j<2t$. If $j-i<t$ the cycle product vanishes. Otherwise write $j=t+i+k$ with $k\ge0$. The product for the oriented cycle is
+$$
+ Q=F_{2t-i}F_j\overline{F_{2t}F_{t+k}} .
+$$
+The sums of the two lags agree on both sides of the conjugation, so the [gauge phase cancels](../../explainer/index.html#proof/ClockNetwork.FourDates.balanced). Use the [return law](../../explainer/index.html#emergence/716) with $a^2=R,\ b^2=1-R$ and adjusted overlaps $G$.
+
+Moving the return from $t+i$ to $j$ multiplies it by $(-az)^k$. Pair that multiplier with $\overline{G_{t+k}}$. The result is [exactly](../../explainer/index.html#proof/ClockNetwork.FourDates.returnPair) $aH_k$, where $H_0=1$ and $H_k=-b^2 R^{k-1}$ for $k>0$. The [other pair](../../explainer/index.html#proof/ClockNetwork.FourDates.adjacent) satisfies
+$$
+ aG_{2t-i}G_{t+i}=b^2(a^2-G_{2t}).
+$$
+Consequently the [full complex identity](../../explainer/index.html#proof/ClockNetwork.FourDates.splitProduct) is
+$$
+ Q=b^2H_k(T-|F_{2t}|^2),
+ \quad T=F_t^2\overline{F_{2t}} .
+$$
+Taking the imaginary part gives [the attenuation factor](../../explainer/index.html#proof/ClockNetwork.FourDates.crossing) $L=b^2|H_k|$. The sign reverses between $k=0$ and $k>0$. It is known to the detector through the calibrated model.
+
+**Files** [ClockFourDatesReturns.lean](ClockFourDatesReturns.lean) · [ClockFourDatesPhase.lean](ClockFourDatesPhase.lean) · [ClockFourDatesBridge.lean](ClockFourDatesBridge.lean)
