@@ -12543,3 +12543,46 @@ $$
 It holds for [every common basis](../../explainer/index.html#proof/ClockNetwork.CycleProbe.same). This score averages the two orders with equal priors. It can differ from the success conditioned on one order alone. The observer is supplied three labelled ports and a model for how to interpret a sign. A statistical distinction between port assignments does not select a fundamental direction of time.
 
 **Files** [ClockCycleProbeScore.lean](ClockCycleProbeScore.lean) · [ClockCycleProbeDates.lean](ClockCycleProbeDates.lean)
+
+## 563. What can an observer guarantee without a basis?
+
+A different uncertainty model asks how much of the clock information survives without even a shared choice of **axes**. Before the observation a common unitary acts on every sample. The observer knows the templates up to that transformation. The ports are labelled. For a fixed transformation take the average success on the two equally likely orders. Optimize its worst value over transformations. This order of optimization uses one measurement for all frames.
+
+### A proof method for worst-case calibration
+
+Let $X$ be the forward state minus the reverse state and let $G$ contain the possible joint changes of basis. Assume each is unitary and this set contains the identity and is closed under composition. The success of a binary effect $T$ at $W\in G$ is
+$$
+ \tfrac12+\tfrac12\mathrm{Tr}(T W X W^\dagger).
+$$
+A lower guarantee for every allowed basis [also holds](../../explainer/index.html#proof/ClockNetwork.UnitaryAverage.guarantee) on every matrix in the closed convex hull of the transformed differences. This set is [compact](../../explainer/index.html#proof/ClockNetwork.UnitaryAverage.compact) in finite dimensions.
+
+Take the element $Y$ of smallest Frobenius norm, defined by $\Vert Y\Vert_F^2=\mathrm{Tr}(Y^\dagger Y)$. Each allowed conjugation leaves this norm unchanged and stays inside the hull. If it moved the minimizer, the [midpoint would have smaller norm](../../explainer/index.html#proof/ClockNetwork.UnitaryAverage.strict). Thus the [minimizer commutes](../../explainer/index.html#proof/ClockNetwork.UnitaryAverage.exists_fixed) with every transformation.
+
+For every matrix $R$ commuting with them all,
+$$
+ \mathrm{Tr}(RY)=\mathrm{Tr}(RX).
+$$
+This [identity](../../explainer/index.html#proof/ClockNetwork.UnitaryAverage.pairing) follows by cyclicity and linearity. It [determines](../../explainer/index.html#proof/ClockNetwork.UnitaryAverage.identify) the commuting element uniquely, since one can pair the difference with its own adjoint. When the set of transformations is compact, the minimum of the score occurs at an [actual allowed basis](../../explainer/index.html#proof/ClockNetwork.UnitaryAverage.actual). It is at most the score on $Y$. This gives an upper bound without assuming a prior on the unknown basis.
+
+**Files** [ClockUnitaryAverageNorm.lean](ClockUnitaryAverageNorm.lean) · [ClockUnitaryAverageOrbit.lean](ClockUnitaryAverageOrbit.lean) · [ClockUnitaryAverageFixed.lean](ClockUnitaryAverageFixed.lean) · [ClockUnitaryAverageRisk.lean](ClockUnitaryAverageRisk.lean) · [ClockUnitaryAverageAttainment.lean](ClockUnitaryAverageAttainment.lean)
+
+## 564. Two samples lose order under an unknown unitary
+
+An observer receives $A\otimes B$ or $B\otimes A$ with equal probability, after an unknown common unitary changes the basis of each factor. Take any two known finite density matrices of the same size, pure or mixed. The best success guaranteed over all common bases is **exactly one half**, even allowing unrestricted joint measurements.
+
+### Why every invariant average forgets the order
+
+Let $R$ commute with every $U\otimes U$. A diagonal phase of $i$ on one level counts how many times that level occurs in a basis pair. Therefore a [nonzero entry](../../explainer/index.html#proof/ClockNetwork.UnitaryAverage.support) of $R$ can only join a pair to itself or to its reversal. On either such entry, exchanging the two basis labels simultaneously [swaps both ports](../../explainer/index.html#proof/ClockNetwork.UnitaryAverage.symmetric). This gives
+$$
+ \mathrm{Tr}(R(A\otimes B))
+  =\mathrm{Tr}(R(B\otimes A)).
+$$
+By the [averaging argument](../../explainer/index.html#emergence/563) the difference between the two inputs has [zero invariant average](../../explainer/index.html#proof/ClockNetwork.UnitaryAverage.erased). For every measurement there is [a common basis](../../explainer/index.html#proof/ClockNetwork.UnitaryAverage.obstruction) in which it scores at most one half. A constant answer [attains one half](../../explainer/index.html#proof/ClockNetwork.UnitaryAverage.half) in all bases. That simple measurement also respects any energy constraint.
+
+### Why the earlier exchange detector still works
+
+With [unknown diagonal phases](../../explainer/index.html#emergence/429) the energy labels remain known. A reader can orient the comparison using that information. Losing all basis labels enlarges the set of possible transformations. The theorem here also fixes the two alternatives to be exact swaps. For two clock samples separated by $\pm s$, shifts of the unknown common origin can turn one assignment into the swap of the other. The distinction matters throughout the comparison with [three samples](../../explainer/index.html#emergence/562).
+
+Allowing arbitrary basis changes is a model of missing information. If the total energy law is fixed and nondegenerate, a general unitary need not preserve stationarity. The full uncertainty model applies directly inside a degenerate energy eigenspace.
+
+**Files** [ClockUnitaryAverageActions.lean](ClockUnitaryAverageActions.lean) · [ClockUnitaryAveragePermutation.lean](ClockUnitaryAveragePermutation.lean) · [ClockUnitaryAverageReversal.lean](ClockUnitaryAverageReversal.lean) · [ClockUnitaryAveragePair.lean](ClockUnitaryAveragePair.lean)

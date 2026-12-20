@@ -125,7 +125,8 @@
     [549, "Near-perfect dates"], [550, "Dimension loss"], [551, "Square-root reader"], [552, "Lower estimate"], [553, "Quarter law"],
     [554, "Fixed overlap"], [555, "One special level"], [556, "Optimal projector"], [557, "Opposite edges"],
     [558, "Same pairs"], [559, "Triangle trace"], [560, "Error ratio"],
-    [561, "Cycle test"], [562, "Bias or order?"]
+    [561, "Cycle test"], [562, "Bias or order?"],
+    [563, "Unknown basis"], [564, "Two ports"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];
