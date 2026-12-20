@@ -28,7 +28,7 @@ The [event-timing comparison](../../explainer/index.html#literature/8) asks whet
 
 The [phase readout comparison](../../explainer/index.html#literature/9) asks how much information a clock label can unlock. It separates standard discrimination and matrix results from a restricted measurement construction.
 
-The [orientation comparison](../../explainer/index.html#literature/10) asks what an observer can learn about direction without a calendar, and which part of the answer is supplied by calibration. The [general test](../../explainer/index.html#literature/11) connects this question to simultaneous approximation and torus invariants. A [two-frequency example](../../explainer/index.html#literature/12) gives quantitative bounds on measurement errors and trial counts. The [separable-source comparison](../../explainer/index.html#literature/13) distinguishes clock correlations from evidence for entanglement.
+The [orientation comparison](../../explainer/index.html#literature/10) asks what an observer can learn about direction without a calendar, and which part of the answer is supplied by calibration. The [general test](../../explainer/index.html#literature/11) connects this question to simultaneous approximation and torus invariants. A [two-frequency example](../../explainer/index.html#literature/12) gives quantitative bounds on measurement errors and trial counts. The [separable-source comparison](../../explainer/index.html#literature/13) distinguishes clock correlations from evidence for entanglement. The [two-copy test](../../explainer/index.html#literature/14) uses a baseline preparation in place of a calibrated source phase.
 
 ### How to read this assessment
 
@@ -391,3 +391,23 @@ The candidates for further comparison are this full region for the specified det
 The fixed-charge block argument in [Macieszczak et al. · Eq. (28)](https://arxiv.org/abs/1805.00079 "Coherence, entanglement and quantumness in closed and open systems with conserved charge, with an application to many-body localisation") gives the sharp-energy obstruction. Their Eq. (29) also displays a coherent separable mixture after averaging. Decomposing a block diagonal state when each matching block has a one-dimensional factor, and constructing a Bell pair inside any doubly degenerate block, are elementary consequences of this picture. [The formal criterion](../../explainer/index.html#emergence/425) makes the quantifier over all states on one shell explicit.
 
 The [joint event leakage curve](../../explainer/index.html#emergence/415) addresses imperfect energy confinement quantitatively. The [five-setting test](../../explainer/index.html#emergence/422) connects any moving coherence of a stationary state to a noise-tolerant direction decision. The two rank-one projections are familiar ways of reading matrix entries. The relative phase convention of the apparatus and the ability to request offsets both matter. The detector may depend on which transition is present.
+
+## 14. Can a pair of preparations reveal the sign of a delay?
+
+### What a swap already measures
+
+[Ekert et al. · quant-ph/0203016](https://arxiv.org/abs/quant-ph/0203016 "Direct estimations of linear and non-linear functionals of a quantum state") give the controlled-SWAP overlap measurement in Eq. (2). For inputs $\rho$ and a phase-shifted copy, the overlap is a sum of squared coherence magnitudes multiplied by cosines. Reversing the delay leaves that sum unchanged.
+
+[Gärttner, Hauke and Rey · 1706.01616](https://arxiv.org/abs/1706.01616 "Relating out-of-time-order correlations to entanglement via multiple-quantum coherences") group these weights by eigenvalue difference. Equation (1) expresses a rotated overlap as a Fourier series in the angle, with the multiple-quantum intensities as coefficients. Their protocol uses reverse evolution to access an overlap. One should distinguish a reversal of the preparation dynamics from deciding which sign an unknown offset had.
+
+### How to remove a shared phase
+
+[Bartlett, Rudolph and Spekkens · quant-ph/0310009](https://arxiv.org/abs/quant-ph/0310009 "Optimal measurements for relative quantum information") study relative parameters under collective rotations. On page 2 they explain how averaging over a common orientation lets one restrict attention to invariant measurements. Their examples concern angular momenta and a rotational average. Here independent diagonal phases act identically on the two copies.
+
+[Barnett and Croke · 0810.1970](https://arxiv.org/abs/0810.1970 "Quantum state discrimination") describe the binary minimum-error rule for mixed states on page 7. Use the positive and negative spectral subspaces of the prior-weighted density difference. After the [finite phase average](../../explainer/index.html#emergence/429) each active two-dimensional block has just an imaginary off-diagonal difference. Applying that standard rule gives the signed exchange. The formal proof bounds the entries of every competing effect directly.
+
+### What the calculation establishes
+
+The [specific detector](../../explainer/index.html#emergence/427) works for every stationary mixed or pure input at fixed spectra. It respects each copy's energy separately. Under arbitrary common diagonal rephasing, [the exact minimax law](../../explainer/index.html#emergence/430) simultaneously covers unknown coherences, all origins, either sign and finite lotteries of settings. One short delay detects every moving source. Both copies must share the same phase convention, and the two ports have distinct roles.
+
+This particular combination of a sign decision, the absolute sine sum, a state-independent test and a matching worst-phase converse is the candidate contribution. The overlap identity, symmetry reduction and binary discrimination principle are established tools. The phase uncertainty used for the converse deserves particular care. A single unknown time can impose fewer independent phases.

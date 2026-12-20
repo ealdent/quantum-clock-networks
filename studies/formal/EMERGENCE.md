@@ -9833,3 +9833,96 @@ This follows on a product vector by twice the geometric mean being at most the s
 The [exact spectral criterion](../../explainer/index.html#proof/ClockNetwork.Quadrature.complete) follows. On one total-energy sector every entangled state supports calibrated direction **if and only if** no matching pair of levels is degenerate on both sides. This is a statement about all states on that sector. An individual entangled state in a larger sector can still use coherences between distinct energies. Compare [the fixed-charge literature](../../explainer/index.html#literature/13).
 
 **Files** [ClockQuadratureCross.lean](ClockQuadratureCross.lean) · [ClockQuadratureSilent.lean](ClockQuadratureSilent.lean) · [ClockQuadratureCriterion.lean](ClockQuadratureCriterion.lean)
+
+## 426. Can two preparations replace phase calibration?
+
+[The five-setting method](../../explainer/index.html#emergence/422) asks which transition moves and measures it in two phase conventions. Here is a different experiment. The detector knows the energies. It receives **two independent preparations from the same source**, one at the unknown origin $t$ and one at $t+fs$. The sign $f=\pm1$ is hidden. The offset $s$ and the roles of the two copies are known. The detector returns a single bit.
+
+Write $H_i$ for the total energy of a joint basis vector and $F_i$ for the energy of its first clock. A stationary density matrix has $\rho_{ij}=0$ unless $H_i=H_j$. Define
+$$
+ \begin{aligned}
+ a_{ij}&=(F_i-F_j)s,\\
+ \rho(u)_{ij}&=e^{i(F_i-F_j)u}\rho_{ij},\\
+ R_f&=\rho(t)\otimes\rho(t+fs).
+ \end{aligned}
+$$
+The [tensor product is a state](../../explainer/index.html#proof/ClockNetwork.ExchangeRead.prepared). In the product basis the [exchange element](../../explainer/index.html#proof/ClockNetwork.ExchangeRead.exchange) is
+$$
+ (R_f)_{ji,ij}=e^{if a_{ij}}|\rho_{ij}|^2.
+$$
+Hermiticity supplies the complex conjugate. Both the starting time and the source phase cancel. The imaginary part changes sign when the delay is reversed.
+
+This protocol needs coherent access to both joint systems. Independently scrambling their phases, or keeping only a classical readout of the first, changes the problem. Nothing here manufactures a second copy from an unknown single state.
+
+**Files** [ClockExchangeReadCopies.lean](ClockExchangeReadCopies.lean) · [ClockExchangeReadMotion.lean](ClockExchangeReadMotion.lean)
+
+## 427. A binary detector that keeps both energies
+
+For $H_i=H_j$ put $m_{ij}=\operatorname{sgn}(\sin a_{ij})$. Otherwise put $m_{ij}=0$. The sign of zero is zero. Act on the two-copy amplitudes by
+$$
+ (Kv)_{ij}=-i\,m_{ij}v_{ji}.
+$$
+Return forward with effect $T=(I+K)/2$ and reverse with $I-T$. Since $m_{ji}=-m_{ij}$, the swapped entries are complex conjugates. Each active unordered pair is a two-dimensional block with eigenvalues $\pm1$ for $K$. On all other positions $T$ outputs a fair coin. This gives a [positive contraction](../../explainer/index.html#proof/ClockNetwork.ExchangeRead.valid).
+
+The detector only exchanges positions of equal total energy. It [conserves each copy's total energy separately](../../explainer/index.html#proof/ClockNetwork.ExchangeRead.laws). It also commutes with $D\otimes D$ for every diagonal unitary $D$ since both orderings pick up $d_i d_j$. An ordinary swap expectation takes a real overlap and loses the sign. The factor $-i$ and the antisymmetric choice of orientation read the odd part.
+
+Conservation still permits a joint measurement, control of relative phases *inside* equal-energy sectors and an ordered pair of input ports. Interchanging the ports reverses the convention. A cost for such apparatus is outside this test.
+
+**Files** [ClockExchangeReadSigns.lean](ClockExchangeReadSigns.lean) · [ClockExchangeReadEffect.lean](ClockExchangeReadEffect.lean) · [ClockExchangeReadConserve.lean](ClockExchangeReadConserve.lean)
+
+## 428. One delay for every moving source
+
+Take the trace against $R_f$. The identity gives the baseline, and the real part of each oriented exchange term gives $f|\sin a_{ij}|\,|\rho_{ij}|^2$. Thus with **ordered** pairs,
+$$
+ \begin{aligned}
+ C(s)&=\sum_{i,j}|\sin a_{ij}|\,|\rho_{ij}|^2,\\
+ P(\text{correct}\mid f,t)&=\frac{1+C(s)}2 .
+ \end{aligned}
+$$
+The [success law](../../explainer/index.html#proof/ClockNetwork.ExchangeRead.success) includes every attempt, for either direction and every origin. For example, two equal amplitudes in one energy sector have two off-diagonal entries of modulus $1/2$. At a quarter turn $C=1/2$ and the success probability is $3/4$. Replacing that pure state with the diagonal mixture of the same populations gives $1/2$.
+
+Any positive delay with $|a_{ij}|<\pi$ for all pairs works. In fixed numerical units a [conservative choice](../../explainer/index.html#proof/ClockNetwork.ExchangeRead.short) is
+$$
+ s=\frac{\pi}{1+\sum_{i,j}|F_i-F_j|}.
+$$
+For such a delay the success probability is strictly above half **exactly when** a relative shift changes the state. This [single detector](../../explainer/index.html#proof/ClockNetwork.ExchangeRead.uniform_reader) works for every stationary pure or mixed source with the given spectrum. The advantage can approach zero as the active coherences shrink. Independent repetitions can amplify a fixed positive advantage, with no source-independent positive margin in this statement.
+
+**Files** [ClockExchangeReadTrace.lean](ClockExchangeReadTrace.lean) · [ClockExchangeReadProbability.lean](ClockExchangeReadProbability.lean) · [ClockExchangeReadDelay.lean](ClockExchangeReadDelay.lean) · [ClockExchangeReadStationary.lean](ClockExchangeReadStationary.lean)
+
+## 429. What an unknown phase convention hides
+
+Give an opponent the choice of **one** arbitrary diagonal unitary $D$ in the specified joint energy basis. Both copies come from $D\rho D^\dagger$. This operation can depend on the joint index. It preserves stationarity and [leaves the success law unchanged](../../explainer/index.html#proof/ClockNetwork.ExchangeRead.same_win). It can be a much larger uncertainty than one unknown time translation.
+
+For an upper bound, let each diagonal entry be independently uniform among the fourth roots of unity, using the same draw on both copies. A matrix entry between $(i,j)$ and $(k,l)$ gets multiplied by
+$$
+ d_i d_j\overline{d_kd_l}.
+$$
+It [survives averaging](../../explainer/index.html#proof/ClockNetwork.ExchangeRead.cleared) only if the two pairs contain the same indices with the same multiplicities. To see this, rotate one coordinate by a quarter turn. The average cannot change. But any count mismatch multiplies the term by $i,-i$ or $-1$. Hence its average vanishes.
+
+After averaging, the diagonal probabilities agree for the two signs. On each surviving exchange position their difference is
+$$
+ 2i\sin(a_{ij})\,|\rho_{ij}|^2.
+$$
+Any binary effect has [off-diagonal modulus at most one half](../../explainer/index.html#proof/ClockNetwork.ExchangeRead.bound) between orthogonal basis vectors. The trace difference is therefore [at most](../../explainer/index.html#proof/ClockNetwork.ExchangeRead.averaged_bound) $C(s)$. This bound allows arbitrary joint measurements without imposing a conservation law on the competitor.
+
+**Files** [ClockExchangeReadRephase.lean](ClockExchangeReadRephase.lean) · [ClockExchangeReadAverage.lean](ClockExchangeReadAverage.lean) · [ClockExchangeReadBlock.lean](ClockExchangeReadBlock.lean) · [ClockExchangeReadKeys.lean](ClockExchangeReadKeys.lean)
+
+## 430. One preparation versus two under phase uncertainty
+
+For equal prior signs a binary effect with forward probabilities $p_+,p_-$ wins with probability $(1+p_+-p_-)/2$. Some common phase choice does at most as well as its average. Combined with the explicit detector, this proves the [exact minimax value](../../explainer/index.html#proof/ClockNetwork.ExchangeRead.minimax)
+$$
+ \frac{1+C(s)}{2}.
+$$
+The answer is identical for a worst-case sign. It holds at every fixed delay, even when a competitor knows the origin and the unrotated density matrix. The opponent hides the diagonal phases.
+
+**One preparation.** Give only the state at the signed offset. The same phase average now leaves just the diagonal populations. They carry no sign information. [One copy](../../explainer/index.html#proof/ClockNetwork.ExchangeRead.one_copy) guarantees at most half, even with a finite independent lottery over delays and measurements. Guessing fairly achieves half.
+
+**Two preparations.** Permit a finite lottery with weights $w_k$, a separate baseline and delay $s_k$ on each ticket and a ticket-dependent measurement. [One common rephasing](../../explainer/index.html#proof/ClockNetwork.ExchangeRead.lottery) bounds the whole lottery. The exchange rule on every ticket [attains](../../explainer/index.html#proof/ClockNetwork.ExchangeRead.attains)
+$$
+ \frac{1+\sum_k w_k C(s_k)}2 .
+$$
+The opponent does not get to change the phases after learning the ticket. For a given source this average cannot exceed the best supported delay. If the supplied state is uncertain in other ways, choosing a delay robust to that uncertainty is a different optimization.
+
+The result compares one use of a single preparation with one use of a pair. It makes no claim about many-copy collective measurements, a varying phase convention between copies or whether time itself emerges. See the [comparison with overlap and relative measurements](../../explainer/index.html#literature/14).
+
+**Files** [ClockExchangeReadMinimax.lean](ClockExchangeReadMinimax.lean) · [ClockExchangeReadSingle.lean](ClockExchangeReadSingle.lean) · [ClockExchangeReadLottery.lean](ClockExchangeReadLottery.lean)
