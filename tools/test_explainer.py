@@ -2076,10 +2076,10 @@ def run(browser, url, screenshots, all_routes):
 
     goto("literature")
     expect(find("#chapters a[aria-current]")).to_have_attribute("href", "#literature")
-    expect(find(".paper-tabs a")).to_have_count(32)
+    expect(find(".paper-tabs a")).to_have_count(34)
     capture("literature")
     refs = set()
-    for n in range(2, 34):
+    for n in range(2, 36):
         find(f'.paper-tabs a[href="#literature/{n}"]').click()
         expect(find(f".paper-tabs [aria-current]:nth-child({n})")).to_be_visible()
         expect(find('.paper-note a[href^="https://"]').first).to_be_visible()
@@ -2087,7 +2087,7 @@ def run(browser, url, screenshots, all_routes):
         assert papers and set(papers) == set(find(".paper-note p a[title], .paper-note li a[title]")
                                              .evaluate_all("nodes => nodes.map(a=>a.href)"))
         refs.update(x.replace("arxiv.org/pdf/", "arxiv.org/abs/") for x in papers)
-    assert len(refs) == 99, len(refs)
+    assert len(refs) == 105, len(refs)
     for term, n in (("Navascues", 2), ("Barycentric programming", 3),
                     ("2302.14066", 4), ("Svozil", 5), ("Fiurasek", 6), ("0407103", 6),
                     ("0412201", 6), ("Hegerfeldt", 8), ("Girard", 9), ("0810.1970", 9),
@@ -2108,7 +2108,8 @@ def run(browser, url, screenshots, all_routes):
                     ("2612.22054", 29), ("Bezerra", 30), ("2205.09780", 30),
                     ("Yahyavi", 31), ("1006.4447", 31), ("1407.0381", 32),
                     ("Chebyshev", 32), ("2011.04645", 33), ("Hirche", 33),
-                    ("2611.14695", 7)):
+                    ("0401067", 34), ("Montanaro", 34), ("0309222", 35), ("1509.06183", 35),
+                    ("2602.06193", 35), ("2512.10810", 35), ("2611.14695", 7)):
         goto("library?type=guide&q=" + term.replace(" ", "+"))
         find(f'#results a[href="#literature/{n}"]').click()
         expect(find(f".paper-tabs [aria-current]:nth-child({n})")).to_be_visible()
@@ -2117,7 +2118,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#detail .symbol")).to_have_text("RingResult.six_gap")
     goto("literature/4")
     expect(find(".paper-note h3").first).to_be_visible()
-    print("PASS: 33 literature guides, 99 sources, title and author search, ring proof", flush=True)
+    print("PASS: 35 literature guides, 105 sources, title and author search, ring proof", flush=True)
 
     goto("time?lab=reservoir")
     find('[data-reservoir-kind="grouped"]').click()

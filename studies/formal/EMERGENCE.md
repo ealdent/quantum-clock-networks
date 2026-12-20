@@ -14543,7 +14543,7 @@ Let $r=p(1-p)$, $h=r(1-2p)$ and $u=1-\cos t$. The allowed populations form a non
 $$
  r^a u^e,\quad a\le e\le 2a,\quad 2a\le n-3
 $$
-with $h f>0$ throughout the product of the two sets. For finite lists this is a linear feasibility problem. Scale all strict inequalities to have right side one using the smallest positive value. This scaling argument uses finiteness.
+with $h f>0$ throughout the product of the two sets. For finite lists this is a linear feasibility problem. This is a [sign-degree question](../../explainer/index.html#literature/34). Scale all strict inequalities to have right side one using the smallest positive value. This scaling argument uses finiteness.
 
 ### How the reader implements the test
 
@@ -14618,7 +14618,7 @@ $$
 
 Take the steps in [geometric order](../../explainer/index.html#emergence/651), starting at $j=0$. The [first $m$ steps](../../explainer/index.html#proof/ClockNetwork.LotList.exam) attain the displayed worst cost for every $1\le m\le7$, including the even lengths. Lean [checks distinctness](../../explainer/index.html#proof/ClockNetwork.LotList.test). The scale may be made arbitrarily small. At a single step the [known-step obstruction](../../explainer/index.html#proof/ClockNetwork.LotList.necessary) already gives nine. [Interpolation](../../explainer/index.html#proof/ClockNetwork.LotList.upper) supplies the upper bounds, and the [shorter certificates](../../explainer/index.html#emergence/657) supply the intermediate obstructions.
 
-This is a bound on how many stationary pairs a single trial can request to obtain **any** strict advantage. A list size alone gives a worst case. Nearby spacings may permit a much cheaper detector. The result does not give the trial count required for a specified confidence.
+This is a bound on how many stationary pairs a single trial can request to obtain **any** strict advantage. A list size alone gives a worst case. The [comparison with coin factories](../../explainer/index.html#literature/35) explains why a hard cap matters. Nearby spacings may permit a much cheaper detector. The result does not give the trial count required for a specified confidence.
 
 **Files** [ClockLotListProfile.lean](ClockLotListProfile.lean)
 

@@ -40,6 +40,8 @@ For pure clocks with one unknown common basis, [choosing labels](../../explainer
 
 Three close readings connect [geometric phases and energy cumulants](../../explainer/index.html#literature/31). A [classical moment problem](../../explainer/index.html#literature/32) fixes the strongest leading signal. With an [unknown preparation](../../explainer/index.html#literature/33), learning the sign is a question of distinguishing two families of records.
 
+How many freshly prepared clock pairs are needed to recognize a sign? [Polynomial observables and query bounds](../../explainer/index.html#literature/34) explain the role of degree. [Coin constructions](../../explainer/index.html#literature/35) clarify why the cost depends on the kind of success required and how inputs are counted.
+
 ### Does any of this establish the emergence of time?
 
 [Relational dynamics, measurement and intervention](../../explainer/index.html#literature/20) separates three questions that one stationary-state experiment can easily conflate. What changes conditional on the clock? What can an observer record? What determines which action can influence which later record?
@@ -801,3 +803,43 @@ For the stationary pure-source model, [a reflected pair](../../explainer/index.h
 Conversely the absence of such a pair suffices. Two types of conserved tests on triples permit a finite schedule using any allowed set of positive steps accumulating at zero. At a fixed repetition count the [compiled joint measurement](../../explainer/index.html#emergence/629) uses exactly three clock pairs per call. The criterion covers the existence of a uniform gap and of arbitrarily high confidence. It leaves the optimal error exponent open.
 
 **Interpretation.** The observer is given labelled delays, a repeatable source and a specified family of possible preparations. An external origin and shared energy basis can be absent. The experiment tests the orientation of that pattern. It leaves open the physical origin of the delay labels and the direction of causal influence.
+
+## 34. When does polynomial degree count physical inputs?
+
+### Measuring polynomials
+
+[Brun · quant-ph/0401067](https://arxiv.org/abs/quant-ph/0401067 "Measuring polynomial functions of states") constructs observables for the real and imaginary parts of a polynomial of degree $m$ in the entries of a density matrix using $m$ copies. In finite dimension a bounded Hermitian observable $B$ can always be turned into a binary effect by using $I/2+cB$ with $c>0$ small enough. The sign of its expectation then determines which answer beats chance. [Measurements of relative information](../../explainer/index.html#literature/26) by permutations give important examples that also respect a joint change of basis.
+
+### Why the threshold of one half matters
+
+[Montanaro, Nishimura and Raymond · 0712.1446](https://arxiv.org/abs/0712.1446 "Unbounded Error Quantum Query Complexity") address Boolean functions on a promise set. In Theorem 3.5 the minimum number of quantum oracle queries with success strictly above half is the ceiling of half the unbounded-error polynomial degree. Their upper bound uses a random choice of a term with a sign-dependent decision. The factor two there comes from how an oracle call acts on amplitudes. Our inputs are separately prepared states. Query access to a preparation unitary or its inverse would change the problem.
+
+### Where the clock cost comes from
+
+For the [two-level clock](../../explainer/index.html#emergence/630) the observer needs one decision for both signs, every possible population and every hidden origin and shared frame. The [known-step count](../../explainer/index.html#emergence/635) reduces to a real sign polynomial after a forced cubic factor. A list with $k$ changes of majority level in order of smaller population needs exactly $3+2k$ ports, provided no balanced population, single occupied level or reflected pair obstructs the decision.
+
+If the spacing is hidden, counting the total degree alone loses information. The [physical reduction](../../explainer/index.html#emergence/649) forces a relation between the exponent of the overlap $r$ and the exponent of the cosine deficit $u$. With an independent draw of the layout the [exact space](../../explainer/index.html#emergence/654) after removing the signed triple is the span of
+$$
+ r^a u^e,\quad a\le e\le2a,\quad 2a+3\le n
+$$
+for a cap of $n$ ports, up to scaling for sign decisions. Averaging all layouts in the same frame is essential to the lower bound.
+
+**Scope of the contribution.** Measuring polynomials and optimizing the degree needed for a sign are established ideas. The clock-specific results are the restricted powers, their conserved realization, and the [exact change in cost](../../explainer/index.html#emergence/650) when calibration is withheld. They quantify the resources for one strict decision. They do not set a fixed confidence target.
+
+## 35. Is the calibration test a quantum Bernoulli factory?
+
+The tests share a useful operation. From independent binary outcomes with unknown probabilities one can synthesize a decision with a polynomial bias. The input promises, output requirement and cost must be specified before comparing the degrees.
+
+### Earlier coin constructions
+
+[Nacu and Peres · math/0309222](https://arxiv.org/abs/math/0309222 "Fast simulation of new coins from old") describe simulation of a prescribed probability from repeated tosses of a coin of unknown bias. Proposition 3 uses sequences of polynomial bounds. At a fixed horizon the probability of an event is a polynomial because a string with $j$ successes in $n$ tosses has probability $p^j(1-p)^{n-j}$.
+
+[Dale, Jennings and Rudolph · 1509.06183](https://arxiv.org/abs/1509.06183 "Provable Quantum Advantage in Randomness Processing") supply coherent qubits with computational-basis probabilities $p$ and $1-p$ and a specified phase in Eq. (2). Their first theorem characterizes classical output functions obtainable with a finite set of single-qubit operations. [Roy · 2602.06193](https://arxiv.org/abs/2602.06193 "Experimental Quantum Bernoulli Factories via Bell-Basis Measurements") implements a related construction. Eq. (9) obtains $4p(1-p)$ as a conditional probability of a Bell measurement, with four qubits consumed on average per output. This is four times the overlap parameter of the clock model.
+
+For **quantum output**, [Hoch and coauthors · 2512.10810](https://arxiv.org/abs/2512.10810 "Complexity and multi-functional variants of the Quantum-to-Quantum Bernoulli Factories") derive a qubit-count lower bound from the degree of a rational function of the input amplitude ratio, Eq. (8). Their target specifies the transformed qubit. An arbitrarily small positive bias would not specify that target.
+
+### Two different questions about costs
+
+The clock supplies fresh stationary pairs at three prescribed labels with a shared unknown basis. A near swap and a far swap have antisymmetric probabilities $a=ru$ and $b=2ru(2-u)$. Their signed combination $2a-b/2=ru^2$ cancels one calibration term. The reader can include all outcomes by [attenuating its bias](../../explainer/index.html#emergence/659). The [finite-list construction](../../explainer/index.html#emergence/655) uses interpolation on possible spacings. It needs the correct sign after scaling, with no demand to produce a particular bias.
+
+The [exact cost curve](../../explainer/index.html#emergence/658) charges the largest request made by any ticket. An expected budget would be degenerate for a strict advantage if zero-input guessing is free. With probability $q>0$ run the successful procedure and otherwise guess. Expected cost and excess success both shrink by the factor $q$, leaving a strict advantage. This last observation is a direct deduction. A quantitative constraint on success would prevent this dilution.
