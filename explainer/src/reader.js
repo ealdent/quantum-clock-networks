@@ -131,7 +131,8 @@
     [567, "Cycle optimum"], [568, "Sector bounds"],
     [569, "Trace difference"], [570, "Delay sign"],
     [571, "Mixed ceiling"], [572, "Why cubes?"],
-    [573, "One pair"], [574, "Sharp spectrum"], [575, "Flat states"]
+    [573, "One pair"], [574, "Sharp spectrum"], [575, "Flat states"],
+    [576, "Fixed total"], [577, "Any frame"], [578, "Physical score"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

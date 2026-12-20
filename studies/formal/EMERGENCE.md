@@ -12850,3 +12850,59 @@ $$
 For arbitrary mixed states the entire spectrum matters. For example, a full-rank qubit with populations $0.9,0.1$ has a gap of $0.8$ and retains $0.8^3=0.512$ of the pure-state advantage. Another full-rank qubit with equal populations has none. For any three density matrices the [absolute imaginary trace](../../explainer/index.html#proof/ClockNetwork.SpreadPair.quarter) is at most one quarter, since the gaps are nonnegative, at most one and have sum at most one.
 
 **Files** [ClockSpreadPairFlat.lean](ClockSpreadPairFlat.lean) · [ClockSpreadPairQuarter.lean](ClockSpreadPairQuarter.lean)
+
+## 576. Can the sign live entirely in a stationary pair?
+
+**Yes, in a preparation model with a specified local shift.** Take a clock with energies $F(i)\in\{0,1\}$ and attach a two-level partner. The map
+$$
+ V|i\rangle=|i,1-F(i)\rangle
+$$
+is an [isometry](../../explainer/index.html#proof/ClockNetwork.FrameShell.encoded) onto [the entire subspace of total energy one](../../explainer/index.html#proof/ClockNetwork.FrameShell.energy_one). For a logical density matrix $A$ prepare $VAV^\dagger$ and delay the left member by $t$. This [acts exactly](../../explainer/index.html#proof/ClockNetwork.FrameShell.translate) as the logical shift of $A$. Every member of the family is [stationary](../../explainer/index.html#proof/ClockNetwork.FrameShell.physical) under joint translation.
+
+### What a local observer sees
+
+Both reduced density matrices are constant in $t$. This [fact](../../explainer/index.html#proof/ClockNetwork.FrameShell.marginals) holds for **every** state stationary under an additive Hamiltonian. In the left partial readout, tracing over the right forces identical right indices. Stationarity then forces the two left energies to agree wherever the entry is nonzero. The left translation phases cancel. In the other partial readout the left indices already coincide.
+
+The claim applies at the source, before any further joint operation. An observer restricted to either member, even across independent preparations, receives no delay signal. Correlations can still change. The preparation supplies a controllable relative displacement. Waiting under the total Hamiltonian would leave the whole state unchanged.
+
+**Files** [ClockFrameShellEncode.lean](ClockFrameShellEncode.lean) · [ClockFrameShellMatch.lean](ClockFrameShellMatch.lean) · [ClockFrameShellLocal.lean](ClockFrameShellLocal.lean)
+
+## 577. Which changes of basis can the laboratory hide?
+
+The source outputs [one of the encoded states](../../explainer/index.html#emergence/576). An unknown unitary $L$ conserving the **sum** of the two local energies then acts on the pair. The same $L$ is used on all ports and under both hypotheses. It may mix the members. The observer knows neither $L$ nor the starting delay.
+
+* [Restriction](../../explainer/index.html#proof/ClockNetwork.FrameShell.all) gives a logical unitary $U$ with $LV=VU$. The encoding spans the energy-one subspace, even if a particular state has low rank. There is nowhere else at that energy to send it.
+* Conversely, [every logical unitary](../../explainer/index.html#proof/ClockNetwork.FrameShell.any) has a conserving extension. Act as $U$ inside this subspace and as the identity outside. In matrix form this is
+$$
+ L=I-VV^\dagger+VUV^\dagger.
+$$
+
+### The same probabilities in both descriptions
+
+For three labelled ports use $W=V^{\otimes3}$. A laboratory effect $M$ gives the logical effect $W^\dagger M W$. The latter is a [positive contraction](../../explainer/index.html#proof/ClockNetwork.FrameShell.valid) with [identical probabilities](../../explainer/index.html#proof/ClockNetwork.FrameShell.upper). Conversely a logical projection $Q$ gives the [sharp](../../explainer/index.html#proof/ClockNetwork.FrameShell.sharp) effect $WQW^\dagger$, extended by zero outside the image. Its [statistics agree](../../explainer/index.html#proof/ClockNetwork.FrameShell.lower). It [conserves total energy](../../explainer/index.html#proof/ClockNetwork.FrameShell.conserved) because the image lies in a single energy sector.
+
+These two transfers let us use the logical optimum even against a detector that could access the whole laboratory. Restricting the unknown operation to separate local unitaries would be a different experiment.
+
+**Files** [ClockFrameShellFrame.lean](ClockFrameShellFrame.lean) · [ClockFrameShellAll.lean](ClockFrameShellAll.lean) · [ClockFrameShellTensor.lean](ClockFrameShellTensor.lean) · [ClockFrameShellLift.lean](ClockFrameShellLift.lean)
+
+## 578. The sign test in a stationary laboratory
+
+Flip a fair coin for the sign of a known step $s$. Supply three independently prepared pairs in labelled ports at relative displacements
+$$
+ (t,\ t\pm s,\ t\pm2s).
+$$
+The unknown [common change of basis](../../explainer/index.html#emergence/577) acts after preparation. Each run [remains stationary](../../explainer/index.html#proof/ClockNetwork.FrameShell.stable) at total energy three. Write $A_u$ for the logical clock at displacement $u$ and $z=\operatorname{Tr}(A_0 A_s A_{2s})$.
+
+**Exact best guarantee.** With two ports the score is [at most one half in the worst case](../../explainer/index.html#proof/ClockNetwork.FrameShell.two), reached by [always guessing the same sign](../../explainer/index.html#proof/ClockNetwork.FrameShell.guess). With three, it is
+$$
+ \frac12+\frac{|\operatorname{Im}z|}{\sqrt3}.
+$$
+The [laboratory theorem](../../explainer/index.html#proof/ClockNetwork.FrameShell.order) constructs one sharp conserving detector with this score for every start and every allowed change of basis. For any competing effect and each start some allowed change of basis caps it there. The extension uses [the logical three-port optimum](../../explainer/index.html#emergence/570).
+
+The [paired spectra](../../explainer/index.html#emergence/574) [attain their full optimum](../../explainer/index.html#proof/ClockNetwork.FrameShell.attain) in this experiment with a single partner bit per port. For the pure two-level example the sign can therefore be read with about **64.43%** success from a stationary six-qubit state. Its three prepared pairs separately have fixed marginals at the source.
+
+### Interpretation
+
+A joint observation can detect orientation in a static collection of correlations. It takes a calibrated family of relative translations and uses the given port labels. It does not explain the origin of these preparations, establish a preferred temporal direction in nature, or infer dynamics from a stationary state alone.
+
+**Files** [ClockFrameShellSamples.lean](ClockFrameShellSamples.lean) · [ClockFrameShellResult.lean](ClockFrameShellResult.lean) · [ClockFrameShellPair.lean](ClockFrameShellPair.lean)

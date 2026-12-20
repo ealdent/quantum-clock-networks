@@ -2288,3 +2288,13 @@ time	ClockSpreadPairAdvance	3,4,12,13,14	Can all the pairs reach their maxima si
 time	ClockSpreadPairOptimum	3,4,12,13,14	What is the highest guarantee at that spectrum?	Optimization over the clock, lag and measurement and the corresponding three-spectrum equality.
 time	ClockSpreadPairFlat	3,4,12,13,14	What if the nonzero eigenvalues are all equal?	The minimum of rank and complementary rank counts the contributing pairs.
 time	ClockSpreadPairQuarter	3,4,12,13,14	Can any dimension or mixing beat the pure score?	The absolute imaginary trace never exceeds a quarter and the pure clock reaches it.
+time	ClockFrameShellEncode	3,4,12,13,14	Can the inclusion preserve a full density matrix and all outcome probabilities?	Isometric encoding, compression and trace identity.
+time	ClockFrameShellMatch	3,4,12,13,14	How large is the image at total energy one?	The partner supplies the unique complementary bit.
+time	ClockFrameShellLocal	3,4,12,13,14	What changes when just one member is shifted?	Logical translation, total stationarity and invariance of both marginals.
+time	ClockFrameShellFrame	3,4,12,13,14	How can a logical unitary preserve physical energy?	Extend by the identity on the orthogonal complement.
+time	ClockFrameShellAll	3,4,12,13,14	Does every physical change of basis induce a logical one?	Both directions for the complete energy-one subspace.
+time	ClockFrameShellTensor	3,4,12,13,14	Does encoding commute with preparing the three inputs?	Tensor identities, inclusion and total energy.
+time	ClockFrameShellLift	3,4,12,13,14	Can a logical detector be implemented by a sharp conserving effect?	Transport a projection into the total-energy subspace.
+time	ClockFrameShellSamples	3,4,12,13,14	Which three laboratory states are presented?	Stationarity and exact scores after a shared conserving transformation.
+time	ClockFrameShellResult	3,4,12,13,14	Can a conserving detector achieve the unrestricted optimum?	Exact value, converse and attainment at any prescribed spectrum.
+time	ClockFrameShellPair	3,4,12,13,14	Can two such pairs already reveal orientation?	A matching chance guarantee for the two-port game.
