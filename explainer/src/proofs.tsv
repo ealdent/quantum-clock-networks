@@ -2658,3 +2658,13 @@ time	ClockFreeClockBlocks	3,4,12,13,14	Which part of the unpinned state carries 
 time	ClockFreeClockDimension	3,4,12,13,14	Can the dimension of the kernel replace a chosen boundary test?	Bounds the dimension by the memory size and characterizes equality by surjectivity of evaluation.
 time	ClockFreeClockTest	3,4,12,13,14	Does the unpinned state discriminate different reduced routes?	Uses the dimension test and the first column of a relative block to compare two routes exactly up to phase.
 time	ClockFreeClockResult	3,4,12,13,14	What follows with no designated initial position or memory value?	Combines the replacement criterion, unique normalized projection, stationary law and pairwise records in one theorem.
+time	ClockWalkReturnsCount	3,4,12,13,14	Can a finite test replace a condition on every closed walk?	Counts distinct nonempty fundamental words and subtracts their number from two with truncation at zero.
+time	ClockWalkReturnsSpin	3,4,12,13,14	Why does the orthogonal partner pick up a minus sign?	Derives Hermiticity and zero trace from detection and checks the partner operation.
+time	ClockWalkReturnsEven	3,4,12,13,14	Can an even product fix a single vector without being the identity?	Combines the vector with its partner to show the blank is fixed too.
+time	ClockWalkReturnsOdd	3,4,12,13,14	When does a product of odd length have an invariant input?	Constructs a fixed vector once the doubled word cancels.
+time	ClockWalkReturnsLifting	3,4,12,13,14	Does checking only closed walks lose information?	Shows how one common fixed value extends along all links.
+time	ClockWalkReturnsCriterion	3,4,12,13,14	Which closed walks rule out all zero-energy solutions?	Proves equivalence between existence of a nonzero solution and cancellation of every even return.
+time	ClockWalkReturnsDimension	3,4,12,13,14	How many modes survive the constraints?	Proves separate criteria for zero, one and two modes.
+time	ClockWalkReturnsGenerators	3,4,12,13,14	Which finite family generates all return constraints?	Relates one round trip per oriented link to a simultaneous assignment.
+time	ClockWalkReturnsUnique	3,4,12,13,14	Why can only one distinct residual word survive with a zero mode?	Compares two odd returns and proves existence of a fixed vector when a nonempty return equals its inverse.
+time	ClockWalkReturnsTable	3,4,12,13,14	Why does the table require both edge orientations?	Uses the reverse edge to construct a common invariant vector from any singleton set of defects.

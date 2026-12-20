@@ -176,7 +176,8 @@
     [684, "A universal grid"], [685, "Reading the centered law"], [686, "Recover the phases"], [687, "Remove the rotation"],
     [688, "One draw for two clocks"], [689, "A uniform margin"], [690, "Agreement alone"], [691, "Test two directions"],
     [692, "A shared memory"], [693, "Cancel retracings"], [694, "Four reflections"], [695, "A test of two routes"], [696, "Any event alphabet"], [697, "One qubit for all tests"], [698, "Local energy penalties"], [699, "The stationary record"],
-    [700, "Remove the starting mark"], [701, "Path products"], [702, "A mixed preparation"], [703, "Local blindness"], [704, "Count zero modes"], [705, "Order without a start"]
+    [700, "Remove the starting mark"], [701, "Path products"], [702, "A mixed preparation"], [703, "Local blindness"], [704, "Count zero modes"], [705, "Order without a start"],
+    [706, "Count the returns"], [707, "Even and odd loops"], [708, "Which inputs survive?"], [709, "A finite test"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

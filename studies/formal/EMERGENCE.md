@@ -15417,3 +15417,60 @@ The [two columns as rays](../../explainer/index.html#proof/ClockNetwork.FreeCloc
 A connected, time-independent system can encode relative sequences in a specified stationary mixed state while all local position and memory observations are uninformative. One must still access the joint coherences. The theorem assumes exact matrix data and specifies neither a one-shot reader nor an efficient decoding algorithm for long words. Naming a pair in the opposite order reverses the inferred sequence. Neither end is intrinsically earlier.
 
 **Files** [ClockFreeClockTest.lean](ClockFreeClockTest.lean) · [ClockFreeClockResult.lean](ClockFreeClockResult.lean)
+
+## 706. Count the stationary modes from a finite table
+
+There is a short test for the [unpinned Hamiltonian](../../explainer/index.html#emergence/700). Use the fixed detecting qubit reflections on a finite, connected, undirected network. Include **both** orientations of every link.
+
+1. Choose a temporary root and a route from it to each position. Choose the empty route for the root.
+2. For each oriented edge, follow the chosen route to its source. Cross the edge. Return by reversing the chosen route to its destination.
+3. Cancel consecutive identical names. Discard empty results and count **distinct** remaining sequences. Call that count $q$.
+
+The [exact zero-space dimension](../../explainer/index.html#proof/ClockNetwork.WalkReturns.count) is
+$$
+ \max(0,2-q).
+$$
+
+| Distinct nonempty sequences | Zero modes | Consequence |
+| --- | --- | --- |
+| None | 2 | Every memory value extends |
+| One | 1 | Only a single ray survives |
+| Two or more | 0 | The minimum energy is positive |
+
+This [finite test](../../explainer/index.html#proof/ClockNetwork.WalkReturns.finite_test) works for any allowed choice of routes. The count itself can vary above the cutoff. Its classification cannot. It tests exact zeros. It makes no assumption about the smallest positive eigenvalue.
+
+**Files** [ClockWalkReturnsCount.lean](ClockWalkReturnsCount.lean)
+
+## 707. Why a qubit distinguishes even and odd returns
+
+Each detecting reflection $M$ moves the blank. Its lower left entry is nonzero. The lower left entry of $M^2=I$ then forces [zero trace](../../explainer/index.html#proof/ClockNetwork.WalkReturns.traceless). For a qubit let
+$$
+ J(a,b)=(-\bar b,\bar a).
+$$
+A traceless Hermitian qubit matrix [anticommutes](../../explainer/index.html#proof/ClockNetwork.WalkReturns.exchange) with $J$. The [sign after a sequence](../../explainer/index.html#proof/ClockNetwork.WalkReturns.sign) is therefore $(-1)^L$, where $L$ counts all traversals.
+
+If an even return fixes $z\ne0$, it fixes $Jz$ too. The two vectors span the memory. In particular their [explicit combination](../../explainer/index.html#proof/ClockNetwork.WalkReturns.combine) produces a nonzero multiple of the blank. The [fixed blank](../../explainer/index.html#proof/ClockNetwork.WalkReturns.restores) forces total cancellation by the [qubit test](../../explainer/index.html#emergence/694).
+
+An odd return can have a single invariant ray of eigenvalue $+1$. If its square reduces to the empty sequence, write $U$ for its product. The vector $(I+U)|0\rangle$ is fixed. If that vector vanished, $J|0\rangle$ would be fixed instead, by the minus sign. Thus a [nonzero invariant input](../../explainer/index.html#proof/ClockNetwork.WalkReturns.odd_fixed) exists in this case.
+
+**Files** [ClockWalkReturnsSpin.lean](ClockWalkReturnsSpin.lean) · [ClockWalkReturnsEven.lean](ClockWalkReturnsEven.lean) · [ClockWalkReturnsOdd.lean](ClockWalkReturnsOdd.lean)
+
+## 708. A closed-walk criterion before the finite reduction
+
+Pick a root for the calculation. A vector there extends to the whole graph exactly when every return product fixes it. To see sufficiency, go out on one route and back on another. Since the return fixes the vector and each step is invertible, the two outgoing values agree. This gives the [simultaneous solution](../../explainer/index.html#proof/ClockNetwork.WalkReturns.exists_iff).
+
+Suppose every even return cancels. If there is no odd return, every input extends. Otherwise choose one odd return. Its double is even and it has a nonzero fixed input. Combining it with **any** other odd return gives an even return again. Hence [the same input works](../../explainer/index.html#proof/ClockNetwork.WalkReturns.common) for all returns. Conversely a nonzero input forces every even return to cancel by the [partner argument](../../explainer/index.html#emergence/707).
+
+This proves the [existence criterion](../../explainer/index.html#proof/ClockNetwork.WalkReturns.criterion). An odd return prevents full freedom, since the operation that flips a sign at every step would change that sign around the loop. With every even return canceled, an odd return therefore leaves [exactly one zero mode](../../explainer/index.html#proof/ClockNetwork.WalkReturns.single). A surviving even return leaves [none](../../explainer/index.html#proof/ClockNetwork.WalkReturns.zero_modes).
+
+**Files** [ClockWalkReturnsLifting.lean](ClockWalkReturnsLifting.lean) · [ClockWalkReturnsCriterion.lean](ClockWalkReturnsCriterion.lean) · [ClockWalkReturnsDimension.lean](ClockWalkReturnsDimension.lean)
+
+## 709. Why one round trip per edge suffices
+
+Assign to each vertex the value carried there along its chosen route from the root. For a given edge the [edge equation](../../explainer/index.html#proof/ClockNetwork.WalkReturns.gluing) is equivalent to fixing the root value around the corresponding round trip. If all these tests pass, induction along any walk gives its endpoint value. This proves the [reduction to finite tests](../../explainer/index.html#proof/ClockNetwork.WalkReturns.fundamental). It also explains why every edge is checked even if several edges share a name.
+
+If there is a zero mode, every nonempty reduced return has odd length. Two such returns must [reduce to the same word](../../explainer/index.html#proof/ClockNetwork.WalkReturns.odd_same). Their concatenation and the double of the second are even. Both products equal the identity, so the individual products agree. The detecting probe [identifies the words](../../explainer/index.html#proof/ClockNetwork.WalkReturns.product_equal).
+
+For the converse suppose exactly one nonempty sequence survives. Its reverse is also in the table, as we included both orientations. Their products agree, so this unitary equals its own inverse. It moves the blank to a different ray. Adding that output to the blank gives a [nonzero fixed vector](../../explainer/index.html#proof/ClockNetwork.WalkReturns.fixed_point). This input [passes the whole table](../../explainer/index.html#proof/ClockNetwork.WalkReturns.nontrivial). With no surviving word every input passes. These implications yield the [count](../../explainer/index.html#emergence/706).
+
+**Files** [ClockWalkReturnsGenerators.lean](ClockWalkReturnsGenerators.lean) · [ClockWalkReturnsUnique.lean](ClockWalkReturnsUnique.lean) · [ClockWalkReturnsTable.lean](ClockWalkReturnsTable.lean)
