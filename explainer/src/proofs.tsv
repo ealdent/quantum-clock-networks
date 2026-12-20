@@ -2692,3 +2692,14 @@ time	ClockLastSignalPhysical	3,4,12,13,14	Does the exact value persist at an unk
 time	ClockLastSignalAttain	3,4,12,13,14	Which stationary examples attain the optimum?	Explicit clock and stationary realization at every dimension, with a rigorous six-dimensional decimal interval.
 time	ClockLastSignalLimit	3,4,12,13,14	How fast does the strongest advantage decay?	Limit after multiplying by dimension, with finite logarithmic bounds.
 time	ClockLastSignalStability	3,4,12,13,14	What does near equality imply for a clock with the early zeros?	Relative signal deficit bounds the return, accumulated phase and horizontal displacement of the product.
+time	ClockLastFormRelation	3,4,12,13,14	What counts as the same pointed clock?	A single unitary identifies the initial kets and intertwines the steps up to a scalar phase.
+time	ClockLastFormResidual	3,4,12,13,14	How does the returning amplitude supply the extra mode?	The normalized residual is orthogonal to the initial run and has unit length.
+time	ClockLastFormBasis	3,4,12,13,14	Can hidden dynamics remain on unused dimensions?	The resulting d columns form a full unitary basis, including when d is two.
+time	ClockLastFormSpanning	3,4,12,13,14	Why do finitely many mapped vectors identify the step?	The first d model vectors span and one more date fixes its action.
+time	ClockLastFormCanonical	3,4,12,13,14	How is the actual unitary reduced to the splitter?	Explicit intertwiner and necessary nondegenerate parameters.
+time	ClockLastFormConverse	3,4,12,13,14	Which splitter steps give the longest delay?	Two-way criterion under a common basis and global phase.
+time	ClockLastFormInvariants	3,4,12,13,14	Which oriented observations survive the equivalence?	The first return modulus and complex triangle are invariant.
+time	ClockLastFormRoot	3,4,12,13,14	What freedom remains in a t-th root?	Changing the step gauge absorbs the root ambiguity in the residual phase.
+time	ClockLastFormIdentify	3,4,12,13,14	Is equality of the two measured invariants sufficient?	Equivalence of the entire pointed unitary follows at maximal delay.
+time	ClockLastFormOrientation	3,4,12,13,14	What does reversal do to an optimal clock?	Inverting the step preserves optimality but reverses the complex orientation.
+time	ClockLastFormTwo	3,4,12,13,14	How many clocks maximize both delay and first three-port score?	Two equivalence classes exchanged by inversion, with representatives and an operational iff.

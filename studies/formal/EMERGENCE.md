@@ -15673,3 +15673,58 @@ $$
 For the first inequality the [radius deficit](../../explainer/index.html#proof/ClockNetwork.LastSignal.remainder) gives $S(1+(a-u_d)^2)\le M_d$. The second uses $S=R_d(a)|\operatorname{Im}(z^t)|$. The third uses Pythagoras on the [circle](../../explainer/index.html#emergence/716). This controls imperfect tuning within the class. Noise in the early zeros could change the first detectable date.
 
 **Files** [ClockLastSignalLimit.lean](ClockLastSignalLimit.lean) · [ClockLastSignalStability.lean](ClockLastSignalStability.lean)
+
+## 720. The entire unitary is fixed up to a basis and phase
+
+Two pointed clocks $(U,x)$ and $(V,y)$ are called equivalent here if one unitary $B$ takes $x$ to $y$ and
+$$
+ BU=\omega VB,\qquad |\omega|=1.
+$$
+The starting vector's own phase can be absorbed in $B$. The identification then [works at every date](../../explainer/index.html#proof/ClockNetwork.LastForm.Carries.all). It respects the orientation of the experiment. The [classification of clocks attaining the cutoff](../../explainer/index.html#proof/ClockNetwork.LastForm.classification) has a concrete normal form under this equivalence.
+
+### Basis from the orbit
+
+Choose the gauge and adjusted vectors $f_j$ of the [dimension argument](../../explainer/index.html#emergence/711). Since the endpoint triangle is nonreal, [both amplitudes are positive](../../explainer/index.html#proof/ClockNetwork.LastForm.interior). The vectors
+$$
+ e_j=f_j\ (0\le j<t),\quad
+ w=\frac{f_t-a f_0}{b}
+$$
+are [orthonormal](../../explainer/index.html#proof/ClockNetwork.LastForm.orthonormal) and form a [complete basis](../../explainer/index.html#proof/ClockNetwork.LastForm.complete). In that basis the adjusted step sends
+$$
+ \begin{aligned}
+ e_j&\mapsto e_{j+1}\quad(j<t-1),\\
+ e_{t-1}&\mapsto a e_0+bw,\\
+ w&\mapsto z(b e_0-aw).
+ \end{aligned}
+$$
+The last line follows by applying the step to $w$ and using $f_{t+1}-af_1=z(f_0-af_t)$. Lean [checks the step on a spanning set](../../explainer/index.html#proof/ClockNetwork.LastForm.canonical). This excludes any free unitary on unused modes at maximal delay.
+
+Conversely every such splitter with positive $a,b$, $a^2+b^2=1$, $|z|=1$ and nonreal $z^t$ attains the cutoff. The shift line is empty at $d=2$.
+
+**Files** [ClockLastFormRelation.lean](ClockLastFormRelation.lean) · [ClockLastFormResidual.lean](ClockLastFormResidual.lean) · [ClockLastFormBasis.lean](ClockLastFormBasis.lean) · [ClockLastFormSpanning.lean](ClockLastFormSpanning.lean) · [ClockLastFormCanonical.lean](ClockLastFormCanonical.lean) · [ClockLastFormConverse.lean](ClockLastFormConverse.lean)
+
+## 721. Two observed quantities classify the clock
+
+Given two clocks of the same dimension that attain the [maximal delay](../../explainer/index.html#emergence/710), compute for each the real number $a=|F_t|$ and the **oriented** complex number $T=F_t^2\overline{F_{2t}}$. They are [complete invariants](../../explainer/index.html#proof/ClockNetwork.LastForm.identify). Two pointed clocks are equivalent in the sense of the [normal form](../../explainer/index.html#emergence/720) if and only if both quantities coincide.
+
+### Why the root choice disappears
+
+The [forward implication](../../explainer/index.html#proof/ClockNetwork.LastForm.Equivalent.invariant) follows from cancellation of step phases. For the converse, $a$ fixes the positive $b$. The [circle](../../explainer/index.html#emergence/716) has positive radius, so the complex value $T$ [fixes](../../explainer/index.html#proof/ClockNetwork.LastForm.injective_phase) the entire accumulated phase $z^t$. Two remaining candidate phases thus differ by a root $q$ with $q^t=1$. Changing the step gauge by $q$ leaves $f_t$ fixed and multiplies $f_{t+1}-af_1$ by $q$. This [adjusts the phase](../../explainer/index.html#proof/ClockNetwork.LastForm.select) exactly.
+
+The resulting clocks now have the same splitter representative. Compose the two basis identifications to obtain the desired unitary. A success probability alone loses the real part and the sign of the imaginary part.
+
+**Files** [ClockLastFormInvariants.lean](ClockLastFormInvariants.lean) · [ClockLastFormRoot.lean](ClockLastFormRoot.lean) · [ClockLastFormIdentify.lean](ClockLastFormIdentify.lean)
+
+## 722. Exactly two optimal orientations in every dimension
+
+Require both the [longest delay](../../explainer/index.html#emergence/710) and the [sharp first three-port score](../../explainer/index.html#emergence/717). Up to unitary change of basis and scalar step phase there are [exactly two classes](../../explainer/index.html#proof/ClockNetwork.LastForm.two_classes). They are exchanged by reversal.
+
+At the optimum $a=u_d$ and the triangle must be one of
+$$
+ T=u_d^4\pm i M_d .
+$$
+The [complete invariants](../../explainer/index.html#emergence/721) show that each value describes one equivalence class. One explicit [pair of representatives](../../explainer/index.html#proof/ClockNetwork.LastForm.representatives) is the step with $z=\exp(i\pi/(2t))$ and its adjoint, both acting on the same start. Inverting the step conjugates the triangle. Since its imaginary part is nonzero the representatives are [inequivalent](../../explainer/index.html#proof/ClockNetwork.LastForm.distinct). Identifying a clock with its own reverse would give just one class.
+
+The [operational statement](../../explainer/index.html#proof/ClockNetwork.LastForm.extremizers) uses the exact threshold and the optimal success on the three designated ports of any translated first window. It classifies the clock and its initial vector. Different optimal measurement effects can still give the same score.
+
+**Files** [ClockLastFormOrientation.lean](ClockLastFormOrientation.lean) · [ClockLastFormTwo.lean](ClockLastFormTwo.lean)
