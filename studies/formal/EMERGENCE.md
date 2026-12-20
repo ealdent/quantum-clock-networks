@@ -14101,3 +14101,77 @@ $$
 Starting with a degree budget of at least three, the next budget is two smaller. This suggests measuring the signed cubic $h$ with three ports and the unsigned quadratic $r$ with two more at each step.
 
 **Files** [ClockPortPolyBias.lean](ClockPortPolyBias.lean) · [ClockPortPolyWitness.lean](ClockPortPolyWitness.lean) · [ClockPortPolyPeel.lean](ClockPortPolyPeel.lean) · [ClockPortPolyReduce.lean](ClockPortPolyReduce.lean)
+
+## 632. Two kinds of evidence from one uncalibrated clock
+
+For the [two-level family](../../explainer/index.html#emergence/630) fix **any** step $0<t<\pi$. Put $r=p(1-p)$ and $h=r(1-2p)$. Every block uses independent copies with the same hidden population. We can learn about $r$ without knowing the direction and about the direction without a shared frame.
+
+### A pair gives a calibration clue
+
+For delays 0 and $t$ measure the antisymmetric sector. This [conserving swap test](../../explainer/index.html#proof/ClockNetwork.PortRead.allowed) has yes probability
+$$
+ s=(1-\cos t)r .
+$$
+The squared overlap is [exactly](../../explainer/index.html#proof/ClockNetwork.PortRead.length) $1-2s$, and the antisymmetric probability is half of one minus that overlap. The [forward](../../explainer/index.html#proof/ClockNetwork.PortRead.yes) and [reverse](../../explainer/index.html#proof/ClockNetwork.PortRead.reverse) rates agree. The probability grows with the smaller of the two populations.
+
+### A triple is sensitive to direction
+
+For delays $0,t,2t$ use the [balanced cycle test](../../explainer/index.html#emergence/615). Its [two yes probabilities](../../explainer/index.html#proof/ClockNetwork.PortRead.initial) are
+$$
+ \frac12\pm \frac{2\sin t(1-\cos t)}{\sqrt3}\,h .
+$$
+To check the sign, set $A(t)=1-p+pe^{\mathrm i t}$. The [imaginary part](../../explainer/index.html#proof/ClockNetwork.PortRead.angle) of $A(t)^2 A(-2t)$ equals the numerator factor times $h$. Reversal conjugates the product. The prefactor is positive throughout this interval. An unknown population on either side of one half can therefore flip the sign of the response.
+
+Both measurements commute with any common additive diagonal energy. A [random flip](../../explainer/index.html#proof/ClockNetwork.PortRead.calibrated) of the reported bit rescales its bias by any factor between minus one and one. Thus a single triple can supply any prescribed multiple of $h$ after reducing the overall scale enough.
+
+**Files** [ClockPortReadSignal.lean](ClockPortReadSignal.lean) · [ClockPortReadScale.lean](ClockPortReadScale.lean) · [ClockPortReadSwap.lean](ClockPortReadSwap.lean) · [ClockPortReadThree.lean](ClockPortReadThree.lean)
+
+## 633. Reading every allowed polynomial on three dates
+
+The [necessary polynomial](../../explainer/index.html#emergence/631) has degree at most the number of ports, vanishes at 0 and 1, and changes sign under $p\mapsto1-p$. These conditions on shape suffice for physical realization **up to a common scale**.
+
+### Use the pairs to choose a sign rule
+
+A fresh pair's swap test has probability $s=cr$ with $c=1-\cos t>0$ and $r=p(1-p)$. If two possible continuations on the remaining block have forward biases $f,g$ and opposite biases under reversal, the [combined detector](../../explainer/index.html#proof/ClockNetwork.PortRead.weighted) has bias
+$$
+ g+cr(f-g).
+$$
+This is one [joint effect](../../explainer/index.html#emergence/628). We can multiply both continuations by the same sufficiently small positive constant to keep the probabilities physical.
+
+Use the recursion $P=h b+rQ$ from the [degree reduction](../../explainer/index.html#emergence/631), where $h=r(1-2p)$. To realize $h a+r vP$, choose
+$$
+ \begin{aligned}
+ g&=h a,\\
+ f&=h(a+vb/c)+r(v/c)Q .
+ \end{aligned}
+$$
+Substitution gives the required bias. The [induction](../../explainer/index.html#proof/ClockNetwork.PortRead.recursive) costs one pair for each reduction, ending with the calibrated triple. Both branches use exactly the same remaining ports.
+
+### What the degree count means
+
+With $k$ pairs and one triple, [all such polynomials](../../explainer/index.html#proof/ClockNetwork.PortRead.universal) of degree at most $2k+4$ are realizable on $2k+3$ ports. There is no paradox in the extra degree. A nonzero polynomial odd about $1/2$ already has odd degree. The [date list](../../explainer/index.html#proof/ClockNetwork.PortRead.locations) uses only $0,t,2t$, with $k+1$ copies at each of the first two dates and one at the last. This construction certifies existence. At a short step the permitted bias may be very small.
+
+**Files** [ClockPortReadBranch.lean](ClockPortReadBranch.lean) · [ClockPortReadLayout.lean](ClockPortReadLayout.lean) · [ClockPortReadRealize.lean](ClockPortReadRealize.lean)
+
+## 634. The exact test for a given number of qubit ports
+
+Let $S\subseteq[0,1]$ be any nonempty population family on the [two-level hardware](../../explainer/index.html#emergence/630). Fix a budget of $m$ ports. A repeated date still costs another fresh pair. The following three statements are [equivalent in Lean](../../explainer/index.html#proof/ClockNetwork.PortRead.criterion).
+
+1. Some finite joint effect on at most $m$ ports with some choice of dates beats chance for every $p\in S$, origin and permitted frame. Here success averages the two signs with equal prior probabilities.
+2. There is a real polynomial $P$ of degree at most $m$ with
+   $$
+   \begin{aligned}
+   P(0)&=0,\\
+   P(1-p)&=-P(p),\\
+   P(p)&>0\quad (p\in S).
+   \end{aligned}
+   $$
+3. With the same budget, a single **conserving** joint effect beats chance separately for both signs and all those choices. It can use the three dates $0,t,2t$ for any preselected $0<t<\pi$.
+
+The [two-origin argument](../../explainer/index.html#proof/ClockNetwork.PortRead.lower) proves necessity, including against arbitrary joint effects. The [construction](../../explainer/index.html#proof/ClockNetwork.PortRead.upper) takes $k=\lfloor(m-3)/2\rfloor$ and realizes a positive multiple of $P$. Adding an even-numbered port after an odd budget cannot turn a losing family into a winning one. Whether it raises the optimum success probability is a separate question.
+
+### Strict versus uniform advantage
+
+To require one common success bound strictly above half, [replace the population set by its closure](../../explainer/index.html#proof/ClockNetwork.PortRead.uniform) in the polynomial test. Continuity [extends the bound](../../explainer/index.html#proof/ClockNetwork.PortRead.extend_margin) to that closure. Conversely a continuous polynomial positive on a compact set has a [positive minimum](../../explainer/index.html#proof/ClockNetwork.PortRead.guarantee). For example three ports work pointwise for $0<p<1/2$ by taking $P=h$. The endpoints approach zero bias, so no finite budget gives a uniform margin on that interval.
+
+**Files** [ClockPortReadCriterion.lean](ClockPortReadCriterion.lean) · [ClockPortReadUniform.lean](ClockPortReadUniform.lean)

@@ -2476,3 +2476,12 @@ time	ClockPortPolyBias	3,4,12,13,14	Why must the response have opposite signs at
 time	ClockPortPolyWitness	3,4,12,13,14	What does any successful measurement imply?	A real antisymmetric polynomial positive on the winning set, with degree at most the port count.
 time	ClockPortPolyPeel	3,4,12,13,14	Does division by the two endpoint factors preserve antisymmetry?	Cancel the polynomial factor before evaluating at the endpoints.
 time	ClockPortPolyReduce	3,4,12,13,14	How can a witness be built from the cubic and quadratic responses?	The witness that remains after subtracting the leading cubic and dividing by the quadratic has two fewer degrees.
+time	ClockPortReadSignal	3,4,12,13,14	What are the two measured polynomials?	The overlap and signed cycle are an exact quadratic and cubic at every lag.
+time	ClockPortReadScale	3,4,12,13,14	Can the detector bias be reduced or negated legally?	Convex mixing with its complement preserves positivity and conservation.
+time	ClockPortReadSwap	3,4,12,13,14	What can a pair reveal without knowing the sign?	The antisymmetric yes probability is the same in both directions.
+time	ClockPortReadThree	3,4,12,13,14	What is the cubic signal for each direction?	One conserved three-port detector with a tunable signed bias.
+time	ClockPortReadBranch	3,4,12,13,14	How can a swap select between two sign estimates?	Reuse the same continuation layout and multiply the bias difference by the swap probability.
+time	ClockPortReadLayout	3,4,12,13,14	How many ports and distinct delays are needed?	Each new pair uses the first two dates. The complete list has 2k plus 3 ports.
+time	ClockPortReadRealize	3,4,12,13,14	Does every legal polynomial sign admit a physical detector?	Any sufficiently small common scale works for the entire population interval.
+time	ClockPortReadCriterion	3,4,12,13,14	Is the degree criterion sufficient at every port budget?	A conserved test on three dates wins separately for both signs if any measurement wins on average.
+time	ClockPortReadUniform	3,4,12,13,14	When is there a uniform margin at that budget?	Test the same polynomial condition on the closure of the population family.
