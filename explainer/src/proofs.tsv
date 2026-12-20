@@ -2109,3 +2109,10 @@ time	ClockTickLimitMeter	3,4,12,13,14	Is the proposed readout an actual measurem
 time	ClockTickLimitOperational	3,4,12,13,14	When does the two-input benchmark certify a perfectly readable calibrated clock?	At the threshold, the exchange optimum is equivalent both to unrestricted identification and to a conserving sharp measurement.
 time	ClockTickLimitRow	3,4,12,13,14	Can one overloaded level rule out a schedule even when purity allows it?	Use the diagonal entries of the squared sum and simplify the result for a pure state.
 time	ClockTickLimitUneven	3,4,12,13,14	Does an integer purity ratio suffice for perfect ticks?	A pure three-level input has ratio two and no readable pair of phase settings.
+time	ClockBandMaximumRoots	3,4,12,13,14	Which phases repeat after a residue-class shift?	Relate powers of the band root to the smaller m-th root and detect repeated doubled phases.
+time	ClockBandMaximumZeros	3,4,12,13,14	Which off-diagonal entries vanish in the Fourier mixture?	Sum the geometric progression and characterize the zeros by equality modulo m.
+time	ClockBandMaximumCriterion	3,4,12,13,14	How can one test if a delay realizes the circle optimum?	Check only pairs of matched labels from different residue classes.
+time	ClockBandMaximumRegular	3,4,12,13,14	What delay works on the regular ladder and how many calibrated ticks fit?	The delay π/m attains the contrast bound and twice this delay yields the maximum number of perfectly readable settings.
+time	ClockBandMaximumDecision	3,4,12,13,14	What is the exact robust guessing rate at every rank and integer ratio?	The fixed reader attains the value on each input and a common phase obstructs any better lottery.
+time	ClockBandMaximumSixteen	3,4,12,13,14	What is the regular optimum at 48 levels and rank three?	Enclose the cotangent and the success rate using rational double-angle bounds.
+time	ClockBandMaximumPeriod	3,4,12,13,14	How does the regular optimum constrain an unknown origin on the perturbed ladder?	Combine the quadratic pair-sum reduction with the finite circle theorem for arbitrary independent lotteries.

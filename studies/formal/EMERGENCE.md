@@ -11197,7 +11197,7 @@ Diagonal terms never contribute. Replacing the other sine factors by one gives a
 $$
  C\le 1/r-1/d.
 $$
-The resulting [ceiling](../../explainer/index.html#proof/ClockNetwork.QuadraticLadder.lottery) for any independent finite lottery of waits, delays and effects is $(1+1/r-1/d)/2$ at some underlying date in every such window. It also bounds one of the signs there. For $d=48,r=3$ the bound is $21/32=65.625\%$. For growing rank it approaches chance. This bound need not be attained.
+The resulting [ceiling](../../explainer/index.html#proof/ClockNetwork.QuadraticLadder.lottery) for any independent finite lottery of waits, delays and effects is $(1+1/r-1/d)/2$ at some underlying date in every such window. It also bounds one of the signs there. For $d=48,r=3$ the bound is $21/32=65.625\%$. For growing rank it approaches chance. A [circle comparison](../../explainer/index.html#emergence/528) tightens the 48-level ceiling to 60.57622%.
 
 A binary effect invariant under the actual common phase shift faces the [same ceiling at each date](../../explainer/index.html#proof/ClockNetwork.QuadraticLadder.constrained) because both input probabilities are constant under that shift. The distinction between this invariance and conservation of the total energies matters when the start time is well calibrated.
 
@@ -11333,7 +11333,7 @@ At $D=552000$ this gives [at least 322.4 time units](../../explainer/index.html#
 
 ### Any strategy across a period
 
-Fix any finite lottery of two-input effects, delays and common offsets independent of the hidden date and sign. **Every interval** $[c,c+1104000\pi)$ contains a date where [the mean success](../../explainer/index.html#proof/ClockNetwork.Band48.lottery) is at most $21/32=0.65625$. At least one sign obeys the same bound there. This is a ceiling on a uniform guarantee. The proof does not predict the first failure date, insist on the same bad date for all readers or claim that success decays monotonically. The detuned spectrum lies on a rational grid, so the probabilities recur.
+Fix any finite lottery of two-input effects, delays and common offsets independent of the hidden date and sign. **Every interval** $[c,c+1104000\pi)$ contains a date where [the mean success](../../explainer/index.html#proof/ClockNetwork.Band48.lottery) is at most $21/32=0.65625$. At least one sign obeys the same bound there. A [sharper proof](../../explainer/index.html#emergence/528) gives 0.605762191539 under the same assumptions. Both are ceilings on a uniform guarantee. The proof does not predict the first failure date, insist on the same bad date for all readers or claim that success decays monotonically. The detuned spectrum lies on a rational grid, so the probabilities recur.
 
 **Files** [ClockBand48Duration.lean](ClockBand48Duration.lean) · [ClockBand48Result.lean](ClockBand48Result.lean)
 
@@ -11588,3 +11588,53 @@ $$
 Its [purity is one and its diagonal mass is one half](../../explainer/index.html#proof/ClockNetwork.TickLimit.ratio). The first label is too populated for **any** two diagonal phase choices to [be perfectly distinguishable](../../explainer/index.html#proof/ClockNetwork.TickLimit.impossible). Correspondingly its [two-input guarantee](../../explainer/index.html#proof/ClockNetwork.TickLimit.strict) is strictly below 75% at every spectrum and delay. An integer purity ratio alone does not certify an ideal clock.
 
 **Files** [ClockTickLimitRow.lean](ClockTickLimitRow.lean) · [ClockTickLimitUneven.lean](ClockTickLimitUneven.lean)
+
+## 527. The optimal sign test on a regular Fourier band
+
+Use the [rank $r$ Fourier mixture](../../explainer/index.html#emergence/457) on $d=rm$ levels per side. Its purity is $1/r$ and its squared diagonal mass is $1/d$. The [phase bound](../../explainer/index.html#emergence/522) therefore uses $m$. Both positive integers are arbitrary, including $m=1$.
+
+### Which pairs remain coherent?
+
+Put $\zeta=\exp(2\pi i/d)$. Between matched labels $(i,i)$ and $(j,j)$ the [density entry](../../explainer/index.html#proof/ClockNetwork.BandMaximum.entry) is
+$$
+ \frac1{rd}\sum_{k=0}^{r-1}\zeta^{k(i-j)} .
+$$
+For $i\ne j$ the geometric sum vanishes [exactly when](../../explainer/index.html#proof/ClockNetwork.BandMaximum.zero) $i\equiv j\pmod m$. Every pair from two different residue classes is coherent.
+
+For a proposed delay $s$ and any proposed local frequency list $F$ on those labels, [test every such pair](../../explainer/index.html#proof/ClockNetwork.BandMaximum.optimum). The optimal contrast $c_m/r$ is attained exactly when
+$$
+ (F_i-F_j)s\in(\pi/m)\mathbb Z
+$$
+but the difference is outside $\pi\mathbb Z$. The first condition gives a return after $m$ doubled delays. The second keeps different coherent labels separated.
+
+### A reader that attains the bound
+
+On the regular spectrum $F_i=i$, take $s=\pi/m$. [Both requirements hold](../../explainer/index.html#proof/ClockNetwork.BandMaximum.regular). The [energy-conserving exchange reader](../../explainer/index.html#proof/ClockNetwork.BandMaximum.robust) has probability
+$$
+ p_{r,m}=\frac12+\frac{c_m}{2r}
+$$
+for **each sign, phase choice and start time**. No independent [lottery](../../explainer/index.html#proof/ClockNetwork.BandMaximum.randomized) over delays, origins and binary effects guarantees more under arbitrary shared phases. The [calibrated clock](../../explainer/index.html#proof/ClockNetwork.BandMaximum.calibrated) reads all $m$ ticks at spacing $2\pi/m$ exactly. Even [arbitrary phase settings](../../explainer/index.html#proof/ClockNetwork.BandMaximum.count) cannot give more perfect single-input labels for this same state.
+
+**Files** [ClockBandMaximumRoots.lean](ClockBandMaximumRoots.lean) · [ClockBandMaximumZeros.lean](ClockBandMaximumZeros.lean) · [ClockBandMaximumCriterion.lean](ClockBandMaximumCriterion.lean) · [ClockBandMaximumRegular.lean](ClockBandMaximumRegular.lean) · [ClockBandMaximumDecision.lean](ClockBandMaximumDecision.lean)
+
+## 528. Sixteen ticks and the tighter 48-level ceiling
+
+With $d=48$ and $r=3$, the regular clock carries **sixteen perfectly readable calibrated ticks**. In the two-preparation experiment with arbitrary common phases the best uniform sign guarantee is
+$$
+ p_{3,16}=\frac12+\frac{\cot(\pi/32)}{96}.
+$$
+Starting at $\cos(\pi/4)=\sqrt2/2$, use the double-angle identity twice to [bound $\cos(\pi/16)$](../../explainer/index.html#proof/ClockNetwork.BandMaximum.half_angle). The squared sine and cosine at half that angle give the squared cotangent. Rational endpoint checks [certify](../../explainer/index.html#proof/ClockNetwork.BandMaximum.interval)
+$$
+\begin{aligned}
+ 0.605762191537 &\le p_{3,16}\\
+                &\le 0.605762191539 .
+\end{aligned}
+$$
+
+### Same state with a quadratic energy shift
+
+On the [perturbed ladder](../../explainer/index.html#emergence/509), the pair-sum constraint makes one unknown starting time over a period sufficient to impose [the same upper bound](../../explainer/index.html#proof/ClockNetwork.BandMaximum.period). In particular, for the maximum shift 0.001 at $D=552000$, [the finite lottery theorem](../../explainer/index.html#proof/ClockNetwork.BandMaximum.example48) tightens the previous 65.625% ceiling to **at most 60.57622%**. Its quantifiers are unchanged. The unfavorable date can depend on the chosen lottery. The lower endpoint above belongs to the **regular** optimum and is not a guarantee for this perturbed clock.
+
+Compare with [the short-window reader](../../explainer/index.html#emergence/515), which gets either sign right at least 86.5254% of the time. Losing the approximate origin costs more than 25.94 percentage points of guaranteed accuracy, even when the long-window reader may change its strategy. Time-only uncertainty on the regular spectrum is a separate problem because the regular pair sums collide.
+
+**Files** [ClockBandMaximumSixteen.lean](ClockBandMaximumSixteen.lean) · [ClockBandMaximumPeriod.lean](ClockBandMaximumPeriod.lean)
