@@ -12287,3 +12287,128 @@ Both outer terms tend to $1/4$. The [Lean limit](../../explainer/index.html#proo
 The general square-root method and the global upper estimate have [prior art](../../explainer/index.html#literature/23). This derivation isolates the factors that converge together when the *total* overlap of the projectors vanishes.
 
 **Files** [ClockDateRiskInterval.lean](ClockDateRiskInterval.lean) · [ClockDateRiskLimit.lean](ClockDateRiskLimit.lean)
+
+## 554. How much can the best date error vary at fixed overlap?
+
+The [finite error comparison](../../explainer/index.html#emergence/549) holds for arbitrary flat states. Can a genuine stationary clock approach both ends? **Yes, even on regular complementary ladders with equally spaced dates.**
+
+### What varies
+
+Allow any finite stationary input, a list of $m\ge1$ calibrated local shifts and one measurement conserving the total energy. The shifted states must be flat of the same rank $r$. Keep the **total overlap of the projectors** fixed at
+$$
+ t=r^2 S=\eta^2.
+$$
+Let $E_*$ be the infimum of the sum of conditional errors on that clock. Compare $rE_*$ across clocks, varying the number of labels, the dimension and the rank. This normalization is deliberate. A uniform-prior probability is $E_*/m$.
+
+### Exact extremes across clocks
+
+The set of [possible optimal costs](../../explainer/index.html#proof/ClockNetwork.DateEdges.limits) has the following bounds,
+$$
+\begin{aligned}
+ \inf rE_*&=(\sqrt{1+\eta}-1)^2,\\
+ \sup rE_*&=(1-\sqrt{1-\eta})^2.
+\end{aligned}
+$$
+The [infimum](../../explainer/index.html#proof/ClockNetwork.DateEdges.lower_edge) holds for **every** $\eta\ge0$. The [supremum](../../explainer/index.html#proof/ClockNetwork.DateEdges.upper_edge) here covers $0\le\eta\le1$. In Lean the fractions have numerator $\eta^2$ and denominators $(1+\sqrt{1\pm\eta})^2$. Rationalizing gives the displayed form.
+
+The theorem concerns tight bounds over all finite clocks. The [examples approaching the bounds](../../explainer/index.html#emergence/557) grow in size. There is no assertion that some clock of a specified finite size attains an endpoint.
+
+**Files** [ClockDateEdgesRange.lean](ClockDateEdgesRange.lean) · [ClockDateEdgesExtrema.lean](ClockDateEdgesExtrema.lean)
+
+## 555. Move one population and leave all dates in place
+
+Start with the [regular pair](../../explainer/index.html#emergence/527) at $r=1$ and $d=m=n+1$. Use the centered dates $(2i+1-d)\pi/d$. Their pure projectors $P_i$ are [mutually orthogonal](../../explainer/index.html#proof/ClockNetwork.DateEdges.separate) and sum to the identity $K$ on the matched states $|j,j\rangle$. Write $J$ for the projector on $|0,0\rangle$.
+
+Every ideal date has amplitude magnitude $1/\sqrt d$ at every matched level. In particular [compressing the special level](../../explainer/index.html#proof/ClockNetwork.DateEdges.dials) gives $P_i J P_i=P_i/d$. This one relation is enough to solve the decision problem.
+
+### Change the source
+
+Choose real nonnegative amplitudes $u,v$ satisfying $nu^2+v^2=d$. Let
+$$
+\begin{aligned}
+ Y&=u(K-J)+vJ,\\
+ \rho_i&=Y P_i Y,\\
+ a&=(nu+v)/d.
+\end{aligned}
+$$
+The [special population](../../explainer/index.html#proof/ClockNetwork.DateEdges.square) becomes $v^2/d$ and each ordinary population becomes $u^2/d$. The relation above gives [two identities](../../explainer/index.html#proof/ClockNetwork.DateEdges.compress),
+$$
+ P_iYP_i=a P_i,\quad P_iY^2P_i=P_i .
+$$
+Thus the inputs remain [pure, normalized states](../../explainer/index.html#proof/ClockNetwork.DateEdges.state). Everything stays inside the total-energy sector $d-1$. Because $Y$ is diagonal it commutes with the local shift. [One fixed source suffices](../../explainer/index.html#proof/ClockNetwork.DateEdges.orbit_eq). There is no new preparation rule for each label and no postselection.
+
+The sum of the new projectors is $Y^2$. Squaring and tracing gives the [ordered overlap](../../explainer/index.html#proof/ClockNetwork.DateEdges.overlap)
+$$
+ t=nu^4+v^4-d .
+$$
+
+**Files** [ClockDateEdgesPeak.lean](ClockDateEdgesPeak.lean) · [ClockDateEdgesScale.lean](ClockDateEdgesScale.lean) · [ClockDateEdgesStates.lean](ClockDateEdgesStates.lean) · [ClockDateEdgesLevel.lean](ClockDateEdgesLevel.lean) · [ClockDateEdgesFourier.lean](ClockDateEdgesFourier.lean) · [ClockDateEdgesOrbit.lean](ClockDateEdgesOrbit.lean)
+
+## 556. One optimal sharp reader for the entire population family
+
+Keep the [original ideal projectors](../../explainer/index.html#emergence/555) as the measurement. Give the unused space $I-K$ to one outcome. This is a [sharp conserving measurement](../../explainer/index.html#proof/ClockNetwork.DateEdges.legal), independent of $u,v$. Each date is [correct with probability](../../explainer/index.html#proof/ClockNetwork.DateEdges.single)
+$$
+ \mathrm{Tr}(P_i Y P_i Y)=a^2 .
+$$
+No measurement can improve its uniform average.
+
+### A short optimality certificate
+
+Write $B=P_i$, so $BYB=aB$. For $a>0$ expand the [positive product](../../explainer/index.html#proof/ClockNetwork.DateEdges.dual)
+$$
+\begin{aligned}
+ &(aI-YB)Y(aI-BY)\\
+ &\qquad=a(aY-YBY)\ge 0 .
+\end{aligned}
+$$
+This proves the same upper bound $\rho_i\le aY$ on every input. For any POVM, summation therefore gives
+$$
+ \sum_i\mathrm{Tr}(M_i\rho_i)
+ \le a\,\mathrm{Tr}(Y)=d a^2.
+$$
+The ideal reader attains this sum and has [equal conditional errors](../../explainer/index.html#proof/ClockNetwork.DateEdges.equal). It therefore also [minimizes the largest error](../../explainer/index.html#proof/ClockNetwork.DateEdges.worst). Its optimum sum of errors satisfies
+$$
+\begin{aligned}
+ E_*&=d(1-a^2)\\
+ &=\frac{n}{d}(u-v)^2 .
+\end{aligned}
+$$
+This is an instance of minimum-error readout for symmetric states. The optimality of square-root measurements on such pure families has precedent in Eldar and Forney, Theorem 4 (quant-ph/0005132). The [overlap comparison](../../explainer/index.html#emergence/554) uses this exact family to test a bound valid beyond symmetric ensembles.
+
+**Files** [ClockDateEdgesOptimal.lean](ClockDateEdgesOptimal.lean) · [ClockDateEdgesMeter.lean](ClockDateEdgesMeter.lean) · [ClockDateEdgesMatch.lean](ClockDateEdgesMatch.lean)
+
+## 557. Two clocks approaching the opposite bounds
+
+Use a signed parameter $x\ge-1$, choose $n\ge1$ with $n>x$, and put $d=n+1$. Choose the [amplitudes](../../explainer/index.html#emergence/555) by
+$$
+\begin{aligned}
+ z&=x\sqrt{n/(n+1)},\\
+ u&=\sqrt{1-z/n},\\
+ v&=\sqrt{1+z}.
+\end{aligned}
+$$
+Both are [positive](../../explainer/index.html#proof/ClockNetwork.DateEdges.weights) and the mean square is one. Positive $x$ makes the distinguished level heavier. Negative $x$ makes it lighter. The squared deviations of the eigenvalues from one sum to
+$$
+ t=z^2+n(z/n)^2=x^2.
+$$
+The overlap is [exact for every size](../../explainer/index.html#proof/ClockNetwork.DateEdges.fixed_sum) in the family. Use $(u-v)(u+v)=-(1+1/n)z$ in the [optimal error formula](../../explainer/index.html#emergence/556) to obtain
+$$
+ E_*=\frac{x^2}{(u+v)^2}.
+$$
+
+### Take the limit with overlap fixed
+
+As $n$ grows, $z\to x$, $u\to1$ and $v\to\sqrt{1+x}$. The denominator stays away from zero. The [resulting limit](../../explainer/index.html#proof/ClockNetwork.DateEdges.tends) reaches the lower endpoint at $x=\eta$ and the upper one at $x=-\eta$ when $\eta\le1$.
+
+For example, fix $t=0.64$ and choose $x=\pm0.8$. The entries are **sums of conditional errors**, rounded from the closed form. Divide each finite row by the number of dates to get the error probability for one random date.
+
+| Dates | Heavier level | Lighter level |
+| ---: | ---: | ---: |
+| 2 | 0.175379 | 0.175379 |
+| 8 | 0.124500 | 0.265101 |
+| 64 | 0.117587 | 0.300057 |
+| Limit | 0.116718 | 0.305573 |
+
+The limiting uniform-prior probability is zero in both columns. The different coefficients reveal how much structure is missed by summarizing the calibration by one overlap sum.
+
+**Files** [ClockDateEdgesParameters.lean](ClockDateEdgesParameters.lean) · [ClockDateEdgesError.lean](ClockDateEdgesError.lean) · [ClockDateEdgesClock.lean](ClockDateEdgesClock.lean) · [ClockDateEdgesLimit.lean](ClockDateEdgesLimit.lean)

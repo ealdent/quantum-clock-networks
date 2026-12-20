@@ -122,7 +122,8 @@
     [539, "Any schedule"], [540, "Frequency constraint"], [541, "Physical overlap"], [542, "Two rates"],
     [543, "Inverse reader"], [544, "Error limits"], [545, "Date error"],
     [546, "Phase variance"], [547, "Quadratic variance"], [548, "Sixteen dates"],
-    [549, "Near-perfect dates"], [550, "Dimension loss"], [551, "Square-root reader"], [552, "Lower estimate"], [553, "Quarter law"]
+    [549, "Near-perfect dates"], [550, "Dimension loss"], [551, "Square-root reader"], [552, "Lower estimate"], [553, "Quarter law"],
+    [554, "Fixed overlap"], [555, "One special level"], [556, "Optimal projector"], [557, "Opposite edges"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

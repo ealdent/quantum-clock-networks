@@ -2201,3 +2201,18 @@ time	ClockDateRiskDual	3,4,12,13,14	Why is a second square useful for the lower 
 time	ClockDateRiskAny	3,4,12,13,14	Can an unrestricted measurement beat the estimate?	Every positive complete measurement satisfies the lower bound, even across unused levels.
 time	ClockDateRiskInterval	3,4,12,13,14	Which sets of measurements obey the finite comparison?	Every class containing the completed reader has an infimum between the same two bounds.
 time	ClockDateRiskLimit	3,4,12,13,14	Does the quarter law require a fixed number of dates or a fixed rank?	The finite bounds yield the relative limit for varying finite families whenever total projector overlap tends to zero through positive values.
+time	ClockDateEdgesRange	3,4,12,13,14	Which clocks are included in the comparison?	The cost is rank times optimal total error at a fixed ordered projector overlap. Inputs lie on one stationary orbit.
+time	ClockDateEdgesExtrema	3,4,12,13,14	Which endpoints are exact?	The lower endpoint is sharp at every nonnegative overlap and the upper one is sharp through unit overlap.
+time	ClockDateEdgesPeak	3,4,12,13,14	Which ideal readings can be used?	The ideal projectors are orthogonal and one fixed level has equal weight at every date.
+time	ClockDateEdgesScale	3,4,12,13,14	What does changing one level do?	A positive amplitude operator has a common compression to every ideal date.
+time	ClockDateEdgesStates	3,4,12,13,14	Are the changed states still normalized?	The squared amplitude condition gives normalized rank-one states and a trace formula for the total overlap.
+time	ClockDateEdgesLevel	3,4,12,13,14	What is the projection onto the special level?	Its compression is calculated in the matched energy basis.
+time	ClockDateEdgesFourier	3,4,12,13,14	Do regular clocks realize the algebraic assumptions?	Centered Fourier dates give the orthogonal projectors with the specified compressions.
+time	ClockDateEdgesOrbit	3,4,12,13,14	Can all dates arise from the same stationary preparation?	The diagonal amplitude operator commutes with the local generator and preserves the total energy shell.
+time	ClockDateEdgesOptimal	3,4,12,13,14	What certifies optimality against all POVMs?	A common positive upper bound on every hypothesis limits total success.
+time	ClockDateEdgesMeter	3,4,12,13,14	Does the unchanged reader conserve energy?	Completing the original projectors outside their occupied space preserves sharpness and energy.
+time	ClockDateEdgesMatch	3,4,12,13,14	Is the same strategy best if the label is adversarial?	Equal success for every input attains the uniform bound and the worst-label optimum.
+time	ClockDateEdgesParameters	3,4,12,13,14	How can one keep total overlap fixed as the number of dates grows?	Tilt one level and compensate all ordinary levels equally.
+time	ClockDateEdgesError	3,4,12,13,14	How does optimal error depend on the two amplitudes?	The variance identity divides the fixed overlap by their squared sum.
+time	ClockDateEdgesClock	3,4,12,13,14	Is this an actual stationary time orbit?	One regular clock supplies the shifted flat inputs and one sharp conserving measurement attains the stated score.
+time	ClockDateEdgesLimit	3,4,12,13,14	Which costs do these clocks approach?	The heavy and light choices approach the opposite edges at fixed total overlap.
