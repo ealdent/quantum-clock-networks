@@ -1964,3 +1964,12 @@ time	ClockFiniteLadderFinite	3,4,12,13,14	Where does the finite length restricti
 time	ClockFiniteLadderCost	3,4,12,13,14	Why does encoding just the first r sizes suffice?	The lower bound excludes every smaller batch. The independent determinant construction gives a uniform reader at r + 1.
 time	ClockFiniteLadderGrid	3,4,12,13,14	How do both spectra fit the same grid?	The denominator is the difference between the two endpoint labels before normalization.
 time	ClockFiniteLadderSpectrum	3,4,12,13,14	Does the finite grid still satisfy all the clock constraints?	Both complementary nonnegative ordered spectra meet the endpoint, width, total energy and displacement conditions.
+time	ClockSliceReadRank	3,4,12,13,14	Which energy blocks allow a report?	Strict increase of an augmented row rank is necessary and sufficient.
+time	ClockSliceReadAugment	3,4,12,13,14	How do two restricted spaces become a single matrix?	Join columns and compare their ranges by inclusion.
+time	ClockSliceReadColumns	3,4,12,13,14	When is the probability zero on a mixed input?	Annihilation of the entire rotated range.
+time	ClockSliceReadBins	3,4,12,13,14	How can we enforce silence for all starting times?	Resolve the finite drift frequencies by interpolation.
+time	ClockSliceReadDep	3,4,12,13,14	Which local dependence can detect a phase ratio?	An escaping column is equivalent to a circuit with two different ratios.
+time	ClockSliceReadNeed	3,4,12,13,14	When must a silent detector miss both profiles?	No such circuit in any common-energy sector forces silence to transfer.
+time	ClockSliceReadSeparate	3,4,12,13,14	How can an escaping column produce an effect?	Separate on the circuit and remove the first profile.
+time	ClockSliceReadSymmetry	3,4,12,13,14	Why is its success independent of the starting time?	The effect commutes with the drift and every stationary diagonal law.
+time	ClockSliceReadMeasure	3,4,12,13,14	Can a single one-sided opportunity serve both signs?	Construct the three effects with a shared positive guarantee.

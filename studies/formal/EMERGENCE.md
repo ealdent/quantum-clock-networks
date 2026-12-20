@@ -10752,3 +10752,41 @@ Every $D A_i$ and $D B_i$ is a [nonnegative integer](../../explainer/index.html#
 As a small example, $r=2$, $d=8$, $b=3$ and $K=100$ give $D=4\,594\,886$. Two preparations on the regular ladder become three for these levels. Their departures from the original levels are below 0.02. The displayed denominator specifies one sufficient mesh and need not be reduced.
 
 **Files** [ClockFiniteLadderGrid.lean](ClockFiniteLadderGrid.lean) · [ClockFiniteLadderSpectrum.lean](ClockFiniteLadderSpectrum.lean)
+
+## 479. Which equal energies let a detector read the sign?
+
+An exact energy collision can help a clock reader only if the source keeps useful coherence between the alternatives. Here is a [finite test](../../explainer/index.html#proof/ClockNetwork.SliceRead.rank_test) for **two given phase profiles** on any finite mixed state. The unknown starting time is common. A reader can decline to answer. A conclusive answer must always be correct.
+
+In the chosen basis let $ρ$ be a density matrix. The inputs multiply its amplitudes by $D_i e^{itW_i}$ or $E_i e^{itW_i}$, respectively, where $|D_i|=|E_i|=1$ and $t$ is arbitrary. Equivalently rotate the matrix on both indices with conjugation on the right. Set $g_i=E_i/D_i$. Within each sector $S_z=\{i:W_i=z\}$ retain **all columns** of the original matrix and only these rows. Write $R_z=ρ[S_z,:]$ and form
+$$
+ B_z=[R_z\ \ \operatorname{diag}(g|_{S_z})R_z].
+$$
+An error-free report with positive chance is possible exactly when some sector passes
+$$
+ \operatorname{rank} B_z>\operatorname{rank} R_z.
+$$
+This takes two ordinary complex matrix ranks per distinct energy, given exact equality tests. Numerical thresholds can hide tiny eigenvalues that change the answer.
+
+**A two-row example.** Give the rows the same energy and change the sign of one amplitude. For the equal pure superposition the ranks are 1 and 2. For its equal incoherent mixture both are 2. Even an arbitrarily small admixture of that mixture to the pure source raises the first rank to 2. With two distinct energies each sector has only one row and no rank can increase.
+
+**Files** [ClockSliceReadRank.lean](ClockSliceReadRank.lean) · [ClockSliceReadAugment.lean](ClockSliceReadAugment.lean)
+
+## 480. Why a continuum of origins reduces to row spaces
+
+Let $T$ be any effect announcing the second profile. It has zero probability on the first profile if and only if it kills [every rotated column](../../explainer/index.html#proof/ClockNetwork.SliceRead.kills). Requiring this at every $t$ lets us isolate the part in each sector. The coefficient of each distinct exponential can be [selected by interpolation](../../explainer/index.html#emergence/465). Conversely the sum over sectors restores the time dependence. Thus the [silence condition](../../explainer/index.html#proof/ClockNetwork.SliceRead.bins) is exactly that $T$ kill each sector's column space after multiplication by $D$.
+
+If the augmented rank never rises, every $g$-weighted column already belongs to the old restricted space. Multiplying by $D$ shows the detector must also be [silent on the second input](../../explainer/index.html#proof/ClockNetwork.SliceRead.transfer).
+
+There is a useful local version. A [circuit](../../explainer/index.html#emergence/449) is a minimally dependent set of rows. When a weighted column escapes, take a smallest subset of rows on which its coordinates cannot be reproduced. Deleting any member restores interpolation, and [each deletion has independent rows](../../explainer/index.html#emergence/450). The phase ratio must vary on that set. Conversely two distinct ratios on a circuit [break the dependence](../../explainer/index.html#proof/ClockNetwork.SliceRead.obstruction). Full rank in a sector rules out a report there. A rank deficiency helps only if some circuit sees two different ratios.
+
+**Files** [ClockSliceReadColumns.lean](ClockSliceReadColumns.lean) · [ClockSliceReadBins.lean](ClockSliceReadBins.lean) · [ClockSliceReadDep.lean](ClockSliceReadDep.lean) · [ClockSliceReadNeed.lean](ClockSliceReadNeed.lean)
+
+## 481. A single lucky click gives a uniform three-outcome measurement
+
+Take a circuit within a sector where the ratio varies. A linear functional separates an escaping vector from the original column space. Divide the input coordinates by the first profile, restrict to those rows, and apply this [functional](../../explainer/index.html#proof/ClockNetwork.SliceRead.build). A scaled squared modulus gives a positive effect that can click only for the second profile.
+
+Every diagonal energy function that makes $ρ$ stationary is [constant on the circuit](../../explainer/index.html#proof/ClockNetwork.SliceRead.stationary). The effect therefore conserves that energy as well as $W$. Its [probability is independent of the origin](../../explainer/index.html#proof/ClockNetwork.SliceRead.constant). Swapping the profiles inverts the phase ratio, preserving variation. Build the other effect in the same way. Each is bounded by half the identity, so the residual effect is positive.
+
+Consequently even a single unrestricted effect that fires for just one sign at one lucky origin and never for the other gives a [single legal measurement](../../explainer/index.html#proof/ClockNetwork.SliceRead.uniform) with both signs and abstention. The same positive lower bound on the chance to report holds for both signs and **all** origins. The argument gives existence. It leaves the largest reporting probability open for general inputs.
+
+**Files** [ClockSliceReadSeparate.lean](ClockSliceReadSeparate.lean) · [ClockSliceReadSymmetry.lean](ClockSliceReadSymmetry.lean) · [ClockSliceReadMeasure.lean](ClockSliceReadMeasure.lean)
