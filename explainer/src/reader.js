@@ -104,7 +104,8 @@
     [489, "Least grid"], [490, "Forbidden values"], [491, "Shorter words"],
     [492, "Exact tolerance"], [493, "Offset pattern"], [494, "Strict rounding"],
     [495, "Subset sums"], [496, "Alternating rows"], [497, "276 triples"],
-    [498, "Two copies"], [499, "Cancel rows"], [500, "Missing mode"], [501, "Weak Sidon"]
+    [498, "Two copies"], [499, "Cancel rows"], [500, "Missing mode"], [501, "Weak Sidon"],
+    [502, "Integer pairs"], [503, "Eight levels"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

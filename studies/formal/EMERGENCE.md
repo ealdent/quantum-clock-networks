@@ -11054,3 +11054,34 @@ The [determinant argument](../../explainer/index.html#emergence/495) gives neces
 For example the three equally spaced levels $0,1,2$ have a repeated sum $0+2=1+1$. This still passes the weak test and needs three copies at rank two. Adding the fourth regular level gives $0+3=1+2$, so two copies suffice. The distinction is essential when optimizing a finite grid.
 
 **Files** [ClockTwoReadPairs.lean](ClockTwoReadPairs.lean) · [ClockTwoReadWeak.lean](ClockTwoReadWeak.lean)
+
+## 502. A finite radius test using only integer additions
+
+At rank two the [weak Sidon criterion](../../explainer/index.html#emergence/501) replaces the matrix step in the [radius search](../../explainer/index.html#emergence/493). Try signed integer offsets $v_i$ with the two endpoints fixed. Compare each pair of indices $i<j$ with each pair $k<l$. If
+$$
+ \begin{aligned}
+ i+j &= k+l,\\
+ v_i+v_j&=v_k+v_l,
+ \end{aligned}
+$$
+then require $i=k$, which also forces $j=l$. A radius is [feasible exactly when](../../explainer/index.html#proof/ClockNetwork.PairGrid.test) some pattern within it passes these comparisons.
+
+The [subset obstruction](../../explainer/index.html#proof/ClockNetwork.PairGrid.distinct) gives necessity. For sufficiency, rescale the offsets by $1/D$ for any $D>4R$. Equal energy sums would force precisely these two equalities. Hence the ladder has [unique distinct pairs](../../explainer/index.html#proof/ClockNetwork.PairGrid.weak). This gives the required three-copy threshold and a passing pattern.
+
+**Files** [ClockPairGridTest.lean](ClockPairGridTest.lean) · [ClockPairGridCriterion.lean](ClockPairGridCriterion.lean)
+
+## 503. Eight levels need exactly two grid steps of freedom
+
+For $d=8$ and $r=2$ the [minimum integer radius is two](../../explainer/index.html#proof/ClockNetwork.PairGrid.best). One working pattern is
+$$
+ (0,-2,-1,-1,-1,2,1,0).
+$$
+Lean checks the [complete comparison](../../explainer/index.html#proof/ClockNetwork.PairGrid.unique) on these offsets. A radius of one leaves only three choices at each of six interior labels. Thirteen of the necessary comparisons already [exclude all 729 possibilities](../../explainer/index.html#proof/ClockNetwork.PairGrid.obstruction). This finite computation runs in the Lean kernel.
+
+Consequently the [exact optimal denominator](../../explainer/index.html#proof/ClockNetwork.PairGrid.exact) is $\lfloor2/η\rfloor+1$ throughout $0<η\le1/4$. For the tolerance $0.02$ in [`478](../../explainer/index.html#emergence/478), the former sufficient denominator of 4,594,886 drops to an optimum of [101](../../explainer/index.html#proof/ClockNetwork.PairGrid.hundred_one). Multiply the original levels by 101 and add the displayed offsets. The resulting numerators are
+$$
+ 0,99,201,302,403,507,607,707 .
+$$
+Divide by 101 for the left levels and subtract each from seven for the right levels. The largest shift is $2/101<0.02$. A denominator of 100 would hit the forbidden equality at the boundary.
+
+**Files** [ClockPairGridEight.lean](ClockPairGridEight.lean) · [ClockPairGridObstruction.lean](ClockPairGridObstruction.lean) · [ClockPairGridOptimal.lean](ClockPairGridOptimal.lean)

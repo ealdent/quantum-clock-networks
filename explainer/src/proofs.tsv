@@ -2027,3 +2027,8 @@ time	ClockTwoReadOpposite	3,4,12,13,14	Which component vanishes on central produ
 time	ClockTwoReadMissing	3,4,12,13,14	How does this give a conclusive measurement?	A spike is outside the restricted range, so the rank test succeeds.
 time	ClockTwoReadPairs	3,4,12,13,14	May a diagonal word collide with another pair?	A weak Sidon ladder still has groups of size at most three.
 time	ClockTwoReadWeak	3,4,12,13,14	Is the subset test sufficient at rank two?	Yes, with exact thresholds two or three.
+time	ClockPairGridTest	3,4,12,13,14	Can a rank-two radius be tested with integers alone?	Reduce to ordered indices and two equalities of sums.
+time	ClockPairGridCriterion	3,4,12,13,14	Does passing this test guarantee the right threshold?	The optimal radius is characterized by the pair comparisons.
+time	ClockPairGridEight	3,4,12,13,14	Which eight offsets suffice?	A radius-two pattern with the endpoints held fixed.
+time	ClockPairGridObstruction	3,4,12,13,14	Can a one-step shift ever be enough?	Thirteen comparisons exhaust all six interior choices.
+time	ClockPairGridOptimal	3,4,12,13,14	What is the exact denominator at two percent of a step?	The minimum is 101 for eight levels and rank two.
