@@ -14175,3 +14175,38 @@ The [two-origin argument](../../explainer/index.html#proof/ClockNetwork.PortRead
 To require one common success bound strictly above half, [replace the population set by its closure](../../explainer/index.html#proof/ClockNetwork.PortRead.uniform) in the polynomial test. Continuity [extends the bound](../../explainer/index.html#proof/ClockNetwork.PortRead.extend_margin) to that closure. Conversely a continuous polynomial positive on a compact set has a [positive minimum](../../explainer/index.html#proof/ClockNetwork.PortRead.guarantee). For example three ports work pointwise for $0<p<1/2$ by taking $P=h$. The endpoints approach zero bias, so no finite budget gives a uniform margin on that interval.
 
 **Files** [ClockPortReadCriterion.lean](ClockPortReadCriterion.lean) · [ClockPortReadUniform.lean](ClockPortReadUniform.lean)
+
+## 635. Count changes of the more populated energy level
+
+Take a nonempty finite list of possible populations $p$ for the [two-level experiment](../../explainer/index.html#emergence/630). The source picks one and uses it on all ports. The reader knows the list and must do better than guessing the sign for **each** choice.
+
+First discard duplicates. A pure level ($p=0$ or $1$), equal populations, or two candidates $p,1-p$ rule out success by the [polynomial test](../../explainer/index.html#emergence/634). Otherwise sort the list by the smaller population
+$$
+ a(p)=\min(p,1-p).
+$$
+Read off which level is more populated. Count the changes $k$ in that sequence. Even with arbitrary dates and joint effects the [necessary budget](../../explainer/index.html#proof/ClockNetwork.PortCut.required) is
+$$
+ m\ge 3+2k.
+$$
+
+### Why a change costs two
+
+[Fold the polynomial](../../explainer/index.html#proof/ClockNetwork.PortCut.fold) onto the interval below one half. If $p<1/2$ we need $P(a(p))>0$. Above one half we need $P(a(p))<0$. Each change forces [a zero between the two smaller populations](../../explainer/index.html#proof/ClockNetwork.PortCut.crossing). The open intervals for different changes are disjoint. Each such zero has [a different partner above half](../../explainer/index.html#proof/ClockNetwork.PortCut.root_count), in addition to the three zeros at $0,1/2,1$. A polynomial strictly positive at even one candidate cannot vanish identically. Its degree must cover all these roots.
+
+**Files** [ClockPortCutOrder.lean](ClockPortCutOrder.lean) · [ClockPortCutRoots.lean](ClockPortCutRoots.lean) · [ClockPortCutDegree.lean](ClockPortCutDegree.lean)
+
+## 636. A sharp budget for a finite population list
+
+[Exactly $3+2k$ ports suffice](../../explainer/index.html#proof/ClockNetwork.PortCut.count). The same minimum applies if we require a common positive margin separately for both signs, exact conservation, and just the three dates $0,t,2t$ for any chosen $0<t<\pi$. The reader can depend on the known step and list. The margin can be small.
+
+Start with the [cubic](../../explainer/index.html#proof/ClockNetwork.PortCut.initial) $\pm p(1-p)(1-2p)$. For each change choose a cut $z$ strictly between the adjacent smaller populations. Multiply by the [quadratic factor](../../explainer/index.html#proof/ClockNetwork.PortCut.value)
+$$
+ p(1-p)-z(1-z).
+$$
+On the folded interval this changes sign exactly once, since $p(1-p)$ is [strictly increasing](../../explainer/index.html#proof/ClockNetwork.PortCut.mono) there. Set the overall sign so the polynomial is positive at the first actual population. The [inductive construction](../../explainer/index.html#proof/ClockNetwork.PortCut.build) makes it positive at every candidate. The [joint detector](../../explainer/index.html#emergence/633) uses one pair per factor and one triple for the cubic.
+
+### Four possible sources
+
+For $p=0.1,0.8,0.3,0.6$ the smaller populations in order are $0.1,0.2,0.3,0.4$. The stronger level changes at every step. [Nine ports are necessary and sufficient](../../explainer/index.html#proof/ClockNetwork.PortCut.quartet). For $0.1,0.2,0.7,0.6$ the very same smaller populations now give one change and five ports. If every candidate lies strictly between zero and one half, three ports suffice regardless of list length.
+
+**Files** [ClockPortCutFactors.lean](ClockPortCutFactors.lean) · [ClockPortCutBuild.lean](ClockPortCutBuild.lean) · [ClockPortCutResult.lean](ClockPortCutResult.lean)

@@ -2485,3 +2485,9 @@ time	ClockPortReadLayout	3,4,12,13,14	How many ports and distinct delays are nee
 time	ClockPortReadRealize	3,4,12,13,14	Does every legal polynomial sign admit a physical detector?	Any sufficiently small common scale works for the entire population interval.
 time	ClockPortReadCriterion	3,4,12,13,14	Is the degree criterion sufficient at every port budget?	A conserved test on three dates wins separately for both signs if any measurement wins on average.
 time	ClockPortReadUniform	3,4,12,13,14	When is there a uniform margin at that budget?	Test the same polynomial condition on the closure of the population family.
+time	ClockPortCutOrder	3,4,12,13,14	How do you sort the possible populations?	The comparison uses the smaller population and the side of one half.
+time	ClockPortCutRoots	3,4,12,13,14	Where do extra roots come from?	Each change forces a distinct zero strictly below one half.
+time	ClockPortCutDegree	3,4,12,13,14	How many degrees does reflection consume?	Two per interior zero on the lower half, plus the three forced roots.
+time	ClockPortCutFactors	3,4,12,13,14	What implements one additional change?	A quadratic depending only on the product of the two populations.
+time	ClockPortCutBuild	3,4,12,13,14	Which sign choices work together?	Work from the last candidate back to the first, inserting factors at changes.
+time	ClockPortCutResult	3,4,12,13,14	What is the least number of ports for a finite catalogue?	Three plus twice the number of changes. A four-candidate example needs nine.
