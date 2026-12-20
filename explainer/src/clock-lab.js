@@ -2388,5 +2388,43 @@ function createClockLab(clocks) {
     render();
   }
   recurrence();
+
+  function rank() {
+    const input = get("rankLength");
+    let r = 3;
+    function render() {
+      const n = +input.value;
+      const cols = r ? 3*n-2 : 1, rows = r>=2 ? n : 1, groups = r>=3 ? n : 1;
+      const D = cols*rows*groups;
+      const R = (1-5/((n+1)**2+1))**2;
+      const dx = Math.min(41,290/cols), gap = 8;
+      const dy = Math.min(39,(172-gap*(groups-1))/(rows*groups));
+      const y0 = 122-((rows*groups-1)*dy+(groups-1)*gap)/2;
+      const dots = ints(groups).map(k=>ints(rows).map(j=>ints(cols).map(i=>{
+        const x = 170+(i-(cols-1)/2)*dx;
+        const y = y0 + (k*rows+j)*dy + k*gap;
+        return `<circle cx="${x}" cy="${y}" r="${Math.min(6,dx*.32,dy*.35)}" fill="var(--${k%2?"rust":"sea"})"/>`;
+      }).join("")).join("")).join("");
+      const top = r ? `${cols} sums on the first axis` : "One reference state";
+      const bottom = ["No visible change", "A single row", `${n} rows`, `${n} groups of ${n} rows`][r];
+      get("rankChart").innerHTML = `<title id="rankTitle">Rank ${r} with ${D} distinct energies. ${bottom}.</title>
+        <text x="170" y="20">${top}</text>${dots}<text x="170" y="237">${bottom}</text>`;
+      input.disabled = !r;
+      set("rankN",r?n:"unused");
+      set("rankCaption",["The question commutes with energy.","Columns vary by 1.","Rows add multiples of √2.","Each group adds a multiple of √3. Rows vary by √2."][r]);
+      set("rankExample",r?"The steps 1 and 2 are both visible. They share one axis. Each additional independent step adds a new axis.":"A question can mix states of equal energy freely. A one-dimensional reference gives the exact answer.");
+      set("rankFull",r+1);
+      set("rankRaw",r ? n**(r+2) : 1);
+      set("rankD",D);
+      set("rankError",r?pct((1-R)/(2-R)):"0%");
+      set("rankStatus",["Exact at size one","Inverse square root","Inverse first power","Inverse three-halves power"][r]);
+      set("rankNote",r ? `A fourfold tightening of the error multiplies the comparison power by ${2**r}. Optimal finite dimensions can have different ratios.` : "The extra energy gap stays invisible to this measurement.");
+      each("[data-rank]", b=>b.setAttribute("aria-pressed",String(+b.dataset.rank===r)));
+    }
+    each("[data-rank]", b=>b.onclick=()=>{ r=+b.dataset.rank; render(); });
+    input.oninput=render;
+    render();
+  }
+  rank();
   return show;
 }

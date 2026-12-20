@@ -1303,3 +1303,19 @@ time	ClockDensityMixture	3,4,12,13,14	Mix translated copies of an anchored phase
 time	ClockDensitySeparated	3,4,12,13,14	Prevent collisions between translated measurement times.	The explicit half-period span gives a sufficient extra separation.
 time	ClockDensityInclude	3,4,12,13,14	Include a finite pattern with a mass guarantee on every chosen label.	The number of targets is positive.
 time	ClockDensityLaw	3,4,12,13,14	Give the calibrated joint measurement for an arbitrary rule.	All effects commute with total energy on the physical product.
+time	ClockRankCostVisible	3,4,12,13,14	Define the visible gaps by transition matrix elements and take the dimension of their rational span.	The visible set is finite for a finite Hermitian Hamiltonian.
+time	ClockRankCostBlocks	3,4,12,13,14	Characterize visibility by nonzero blocks between full energy eigenspaces.	This equivalence includes degeneracy and does not select a preferred eigenbasis.
+time	ClockRankCostOrder	3,4,12,13,14	Prove the least reference dimension scales as the inverse square root of the tolerance raised to the visible rank.	The constants depend on the fixed system and projector, with no restriction on finite reference energies.
+time	ClockRankCostBasis	3,4,12,13,14	Find a rational basis of actual visible transitions and a linear projection fixing their gaps.	Only finitely many values of the projection enter the apparatus.
+time	ClockRankCostDiagonal	3,4,12,13,14	Assign real values to the spectral bands of an arbitrary finite Hamiltonian.	The resulting operator is Hermitian and has no extra eigenvalues.
+time	ClockRankCostCommutant	3,4,12,13,14	Show that subtracting the projected energy leaves a remainder commuting with the target.	The argument examines whole blocks and applies inside degenerate bands.
+time	ClockRankCostSplit	3,4,12,13,14	Split the Hamiltonian into commuting terms with only visible directions in the active term.	The remainder commutes with the binary question and remains part of the conserved energy.
+time	ClockRankCostIntegral	3,4,12,13,14	Clear the rational denominators in the active energies one coordinate at a time.	The coefficient matrix and steps are fixed before the error tolerance is chosen.
+time	ClockRankCostBox	3,4,12,13,14	Bound all integer coordinates of the total ladder energy.	The enclosing box has one axis for each independent visible direction.
+time	ClockRankCostCount	3,4,12,13,14	Express each reference energy using those bounded coordinates plus one fixed offset.	An injection bounds the number of distinct energies even when the box has unused points.
+time	ClockRankCostApparatus	3,4,12,13,14	Construct a parabolic product reference and pull the jointly conserving effect back to distinct energies.	The compressed experiment has the same input probabilities and preserves the full additive conservation law.
+time	ClockRankCostUpper	3,4,12,13,14	Choose a ladder length meeting the given tolerance and bound the resulting dimension.	No assumption about a minimum spacing or an optimal prefactor is used.
+time	ClockRankCostZero	3,4,12,13,14	Prove that zero rational rank is equivalent to commutation and that positive rank excludes exact finite readers.	The obstruction uses only one visible nonzero shift.
+time	ClockRankCostTrivial	3,4,12,13,14	Give the exact one-dimensional reader when the question commutes with the generator.	This also identifies when any finite zero-error reader exists.
+time	ClockRankCostUnique	3,4,12,13,14	Prove that two matching power bounds for the same least dimension must have equal exponents.	The comparison includes zero and odd ranks.
+time	ClockRankCostClock	3,4,12,13,14	Deduce exact rank eighteen by comparing the general law with the independently proved ninth power.	The clock assumptions include normalized sources, at least two ticks and nonzero coupling.

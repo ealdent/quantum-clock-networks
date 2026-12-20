@@ -1559,6 +1559,34 @@ def run(browser, url, screenshots, all_routes):
     goto("time?lab=recurrence")
     print("PASS: 15 readings, three selections of the same 315 times and one proof", flush=True)
 
+    goto("time?lab=rank")
+    expect(find("#rankD")).to_have_text("63")
+    expect(find("#rankRaw")).to_have_text("243")
+    expect(find("#rankError")).to_have_text("33.41%")
+    center("#rankChart")
+    capture("clock-rank")
+    find('[data-rank="0"]').click()
+    expect(find("#rankLength")).to_be_disabled()
+    expect(find("#rankError")).to_have_text("0%")
+    expect(find("#rankChart circle")).to_have_count(1)
+    for r in (1, 2, 3):
+        find(f'[data-rank="{r}"]').click()
+        expect(find("#rankLength")).to_be_enabled()
+        for n in range(2, 6):
+            find("#rankLength").fill(str(n))
+            count = (3*n-2)*n**(r-1)
+            expect(find("#rankD")).to_have_text(str(count))
+            expect(find("#rankChart circle")).to_have_count(count)
+            expect(find("#rankFull")).to_have_text(str(r+1))
+            expect(find("#rankRaw")).to_have_text(str(n**(r+2)))
+            val = (1-5/((n+1)**2+1))**2
+            expect(find("#rankError")).to_have_text(f"{100*(1-val)/(2-val):.2f}%")
+    goto("emergence/265")
+    find('.derivation a[href="#proof/ClockNetwork.RankCost.half"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.RankCost.half")
+    goto("time?lab=rank")
+    print("PASS: 13 visible rank configurations and the half-rank theorem", flush=True)
+
     goto("time?lab=reservoir")
     find('[data-reservoir-kind="grouped"]').click()
     find('[data-reference-game="guess"]').click()
@@ -1829,7 +1857,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#phaseArc .tip")).to_have_count(2)
     center(".prediction")
     capture("mobile-record")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "rank"):
         goto(f"time?lab={name}")
         expect(find(f'[data-pane="{name}"]')).to_be_visible()
         if name == "register":
@@ -1876,6 +1904,8 @@ def run(browser, url, screenshots, all_routes):
             center("#windowChart")
         if name == "recurrence":
             center("#recurrenceChart")
+        if name == "rank":
+            center("#rankChart")
         fit()
         capture("mobile-clock-" + name)
     for mode in ("neighbors", "trial"):
@@ -1890,7 +1920,7 @@ def run(browser, url, screenshots, all_routes):
         capture("mobile-switch-" + lab)
         fit()
     goto("time")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "rank"):
         find(f'[data-lab="{name}"]').click()
         if name == "register":
             find('[data-pane="register"] summary').click()

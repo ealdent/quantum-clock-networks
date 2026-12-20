@@ -94,6 +94,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | Can one measurement give both time and lamp? | [Finite rule](ClockFiniteDialRule.lean), [joint test](ClockFiniteDialClock.lean), [span](ClockFiniteDialWindow.lean), [decoding](ClockFiniteDialResult.lean), [checks](check_clock_sampling.py) |
 | What is the shortest full time window? | [Equivalence](ClockWindowCertPhysical.lean), [attainment](ClockWindowCertMinimum.lean), [lower](ClockWindowCertGrid.lean), [upper](ClockWindowCertMass.lean), [scope](ClockWindowCertResult.lean), [data](check_clock_window.py) |
 | Can one stationary clock show opposite trends? | [Phase approximation](ClockDensityDense.lean), [physical clock](ClockDensityClock.lean), [arbitrary finite patterns](ClockDensityResult.lean), [example](check_clock_recurrence.py) |
+| Which gaps determine the dimension of a conserving reader? | [Visible blocks](ClockRankCostBlocks.lean), [half-rank law](ClockRankCostOrder.lean), [rank zero](ClockRankCostTrivial.lean), [clock](ClockRankCostClock.lean), [examples](check_clock_rank.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.
 

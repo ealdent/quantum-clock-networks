@@ -14,7 +14,7 @@ Suppose a single state describes the whole network and never changes under its H
 
 The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two writes, a flip and an order. Here a local rule decides **which configurations are coupled**, without a list of events or a designated first site. A history means a pattern of mutually consistent records. The amplitudes refer to configurations, not to a random movie of configurations.
 
-### Thirty-one tests
+### Thirty-two tests
 
 1. **Selection.** Include inconsistent records and cycles in the basis. Does the lowest energy force a consistent order? [Yes for one local flip rule](../../explainer/index.html#emergence/4). Yet the [range of its responses](../../explainer/index.html#emergence/6) is severely limited.
 2. **Accessible order.** Can distant inputs matter and can we deduce direction after hiding the clocks? On a frustrated ring the answer depends on which records are accessible. [Keeping settings](../../explainer/index.html#proof/ClockNetwork.Records.certified_limit) gives a limiting mean of two certified arrows per three sites. [Hiding them](../../explainer/index.html#proof/ClockNetwork.Records.output_law) can erase every clue to the origin.
@@ -66,6 +66,8 @@ The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two
 30. **Shortest span.** How wide a time interval must the full clock cover? [An attained minimum](../../explainer/index.html#emergence/250) and [two numerical certificates](../../explainer/index.html#emergence/256) locate the scaled span between 1,078.66688 and 1,078.66689. [Inspect the 745 readings](../../explainer/index.html#time?lab=window).
 
 31. **Opposite trends.** Can one stationary input display any list of probabilities strictly between zero and one? [Yes at selected times](../../explainer/index.html#emergence/257). Even [three conflicting trends](../../explainer/index.html#time?lab=recurrence) can share a single measurement.
+
+32. **What does a sharp measurement cost?** Its [visible energy gaps](../../explainer/index.html#time?lab=rank) determine the [optimal exponent](../../explainer/index.html#emergence/265) for every finite system. This includes degenerate levels and odd rank.
 
 ### What is given at the start?
 
@@ -6842,3 +6844,161 @@ Each translate of the 21-label rule spans less than 20 units. The chosen times a
 [Switch the highlighted group](../../explainer/index.html#time?lab=recurrence). Each designated time occurs on about 0.7144% of trials, so the five highlighted times account for about 3.57%. The light probability averaged over **every complete copy** is $\sum_j w_j^2\approx40.265\%$. Selecting five labels changes the apparent direction even though every complete copy gives the same average. These five points are conditional probabilities, with no joint claim that one trial visited them in order.
 
 **Files** [check_clock_recurrence.py](check_clock_recurrence.py)
+
+## 265. What determines the reference cost of a sharp measurement?
+
+A clock can have many energies while the question being asked couples only a few of them. The dimension cost of an accurate answer depends on which energy differences are visible **to that question**. This holds for every finite system.
+
+Let $H=\sum_x x\Pi_x$ be Hermitian and let $P=P^2=P^\dagger$ specify the yes outcome. Let $r=\dim_{\mathbb Q}V$ be the rational dimension of
+$$
+ V=\operatorname{span}_{\mathbb Q}\{x-y:\Pi_xP\Pi_y\ne0\}.
+$$
+A visible difference can be witnessed by one nonzero matrix element between two energy eigenvectors. The [block criterion](../../explainer/index.html#proof/ClockNetwork.RankCost.criterion) proves the converse too. A basis change within a repeated energy leaves the answer unchanged. For example, steps $g$ and $2g$ count once, while $1$ and $\sqrt2$ count twice.
+
+### The experiment
+
+Supply an independent normalized reference on a finite space of dimension $D$ with arbitrary Hermitian energy $G$. Choose a joint yes effect $0\le T\le I$ commuting **exactly** with $H\otimes I+I\otimes G$. On every normalized input $u$ require
+$$
+ \left|\langle u,a|T|u,a\rangle-\langle u|P|u\rangle\right|\le\varepsilon .
+$$
+Here $a$ is the same reference vector on every input. The bound extends to density matrices by linearity. There is no restriction on spacings or energy range. Charge the size of the supplied reference, including degeneracies.
+
+### The result
+
+Write $D_*(\varepsilon)$ for the least allowed dimension. There are constants $c,C>0$ depending only on $H,P$ such that for $0<\varepsilon\le1/2$ the minimum is attained and
+$$
+ c\le D_*(\varepsilon)(\sqrt{\varepsilon})^r\le C .
+$$
+This is the [Lean theorem](../../explainer/index.html#proof/ClockNetwork.RankCost.half), also in [power-law form](../../explainer/index.html#proof/ClockNetwork.RankCost.as_power). It includes odd rank, so three independent directions cost order $\varepsilon^{-3/2}$. The formula determines the exponent. It leaves the best leading constant and finite ratios open. [Try different ranks](../../explainer/index.html#time?lab=rank) or jump to the [clock](../../explainer/index.html#emergence/271).
+
+**Files** [ClockRankCostVisible.lean](ClockRankCostVisible.lean) · [ClockRankCostBlocks.lean](ClockRankCostBlocks.lean) · [ClockRankCostOrder.lean](ClockRankCostOrder.lean)
+
+## 266. Why every independent direction costs a factor
+
+[Choose a basis](../../explainer/index.html#proof/ClockNetwork.RankCost.links) of $V$ from actual transitions. For the $j$th one, choose energy eigenvectors $u_j,v_j$, with gap $g_j$ and define
+$$
+ b_j=\frac{2\|u_j\|\|v_j\|}{|\langle u_j|P|v_j\rangle|},\quad B=\sum_j b_j .
+$$
+An accurate sharp test almost preserves its certain outcomes. Applying that fact to the components of each eigenvector in the yes and no spaces and using conservation gives the [displacement bound](../../explainer/index.html#emergence/203). For every set $A$ the reference energy distribution $\mu$ satisfies
+$$
+ |\mu(A+g_j)-\mu(A)|\le b_j\sqrt\varepsilon .
+$$
+Use the reference spectrum itself for $A$. If each basis shift is repeated between zero and $m$ times, every translated set has at least $1-mB\sqrt\varepsilon$ mass. All $(m+1)^r$ shifts are distinct. Even if two are very close, a given starting energy can hit each destination at most once. Summing their masses [costs at most $D$](../../explainer/index.html#emergence/204).
+
+With $m=\lfloor1/(2(1+B)\sqrt\varepsilon)\rfloor$, at least half the mass remains on each translate. Thus every reader obeys the [lower bound](../../explainer/index.html#proof/ClockNetwork.RankCost.lower)
+$$
+ D(\sqrt\varepsilon)^r\ge \frac{1}{2[2(1+B)]^r} .
+$$
+No lattice structure of the reader has been assumed.
+
+**Files** [ClockRankCostBasis.lean](ClockRankCostBasis.lean)
+
+## 267. Remove the energy changes that the question cannot see
+
+Using all the energies of $H$ to design a reference could introduce arbitrary extra directions. The following reduction avoids that expense.
+
+Pick a [rational-linear projection](../../explainer/index.html#proof/ClockNetwork.RankCost.projection) $\pi:\mathbb R\to V$ fixing $V$. Define
+$$
+ K=\sum_x\pi(x)\Pi_x,\qquad F=H-K .
+$$
+This only assigns new numbers to a finite list of levels. One can do the same finite calculation by extending a basis of $V$ to a rational basis of the span of the energies. There is no continuity requirement on $\pi$.
+
+The operators $F,K$ are Hermitian and commute. On each nonzero block of $P$ the projection fixes $x-y$. By linearity,
+$$
+ x-\pi(x)=y-\pi(y).
+$$
+Thus $[F,P]=0$. On the zero blocks there is nothing to check. The [splitting theorem](../../explainer/index.html#proof/ClockNetwork.RankCost.split) produces full spectral bands for $K$, including any levels merged by the projection. All their energies now lie in $V$.
+
+We still require conservation of **the original $H$**. The reader below respects $F$ separately and compensates changes in $K$ with the reference.
+
+**Files** [ClockRankCostDiagonal.lean](ClockRankCostDiagonal.lean) · [ClockRankCostCommutant.lean](ClockRankCostCommutant.lean) · [ClockRankCostSplit.lean](ClockRankCostSplit.lean)
+
+## 268. Count energies after the split
+
+Write the distinct energies of $K$ as $E_i$. Choose a rational basis of $V$. On each axis divide the basis vector by a common denominator of that column. There are [integers](../../explainer/index.html#proof/ClockNetwork.RankCost.integral) $a_{ij}$ and real steps $u_j$ with
+$$
+ E_i=\sum_{j=1}^r a_{ij}u_j,\qquad w=\sum_{i,j}|a_{ij}| .
+$$
+
+Start with a length $n$ ladder for each distinct level of $K$. Label the resulting product basis by tuples $k$ with $0\le k_i<n$. Its energy, up to a [common centering constant](../../explainer/index.html#proof/ClockNetwork.RankCost.decode), is
+$$
+ \sum_i E_i k_i=\sum_j u_j z_j,\qquad z_j=\sum_i a_{ij}k_i .
+$$
+Each integer $z_j$ lies between $-wn$ and $wn$. So there are [at most](../../explainer/index.html#proof/ClockNetwork.RankCost.number) $(2wn+1)^r$ distinct energies, even if many more tuples. We only use that equal coordinate vectors give equal energy. The count needs no assumption that every point of the box occurs.
+
+### What compression keeps
+
+At each occupied energy take the component of the product reference vector there. Associate **one** basis vector of the smaller reference to its normalized direction. Assign it the same energy and the norm of that component as amplitude. The resulting [isometry](../../explainer/index.html#proof/ClockNetwork.RankCost.embed) maps the smaller state to the original state and intertwines both Hamiltonians. Pulling back the joint effect through this isometry preserves positivity, the upper bound by identity, conservation and every input probability. See the [compression argument](../../explainer/index.html#emergence/197). The large product is used to define the smaller device.
+
+**Files** [ClockRankCostIntegral.lean](ClockRankCostIntegral.lean) · [ClockRankCostBox.lean](ClockRankCostBox.lean) · [ClockRankCostCount.lean](ClockRankCostCount.lean)
+
+## 269. Build a conserving test at the claimed dimension
+
+On each ladder use normalized amplitudes proportional to $(k+1)(n-k)$ for $0\le k<n$ and zero beyond the ends. A [one-step shift](../../explainer/index.html#emergence/179) has overlap $1-5/((n+1)^2+1)$. Conditional on band $i$, advance that coordinate by one in the auxiliary space used to define the test. Distinct bands shift two different factors in their overlap, giving
+$$
+ R=\left(1-\frac{5}{(n+1)^2+1}\right)^2 .
+$$
+Equal bands retain overlap one, including coherences within degenerate bands.
+
+Write $\Delta_K(P)=\sum_i B_i P B_i$ for pinching in the $K$ bands. Use the [corrected effect](../../explainer/index.html#emergence/193)
+$$
+ M=\frac{P+(1-R)(I-\Delta_K(P))}{2-R}.
+$$
+This convex combination respects $F$. The shifted overlap selects pairs of equal combined energy, so the pulled-back joint effect commutes with total energy. The diagonal blocks of $M$ stay fixed and its off-diagonal blocks shrink by $R$. The [effective system effect](../../explainer/index.html#proof/ClockNetwork.RankCost.implementation) is therefore
+$$
+ E=\frac{R P+(1-R) I}{2-R} .
+$$
+Its error is at most $(1-R)/(2-R)\le 10/(n+1)^2$. The same guarantee holds [after compression](../../explainer/index.html#proof/ClockNetwork.RankCost.build).
+
+Choose $n=\lfloor\sqrt{10/\varepsilon}\rfloor$. The endpoint $n+1$ ensures the tolerance is met. Using $n\sqrt{\varepsilon}\le\sqrt{10}$ gives the [upper bound](../../explainer/index.html#proof/ClockNetwork.RankCost.upper)
+$$
+ D(\sqrt{\varepsilon})^r\le [(2w+1)\sqrt{10}]^r .
+$$
+The product ladder avoids estimating the overlap for a long multistep translation. The price is a potentially loose constant.
+
+**Files** [ClockRankCostApparatus.lean](ClockRankCostApparatus.lean) · [ClockRankCostUpper.lean](ClockRankCostUpper.lean)
+
+## 270. When one dimension suffices
+
+The [zero-rank test](../../explainer/index.html#proof/ClockNetwork.RankCost.commuting) is
+$$
+ r=0\quad\Longleftrightarrow\quad [H,P]=0 .
+$$
+Indeed the $x,y$ block of the commutator is $(x-y)\Pi_xP\Pi_y$. Within one energy level every projection is allowed. A complicated measurement inside a degenerate eigenspace can therefore have zero visible rank.
+
+With commuting $H,P$, measure $P$ directly with a [one-dimensional reference](../../explainer/index.html#proof/ClockNetwork.RankCost.unit_cost), even at zero error. Normalization rules out dimension zero. Conversely, a single nonzero visible gap would force exact invariance of a finite energy distribution under a nonzero translation. This proves [the exact criterion](../../explainer/index.html#proof/ClockNetwork.RankCost.perfect_iff) for a finite perfect reader.
+
+### Why the inputs matter
+
+If the system input $\rho$ is promised to commute with $H$, then $\operatorname{tr}(\rho P)=\operatorname{tr}(\rho\Delta_H(P))$. This follows by expanding $\rho$ into its full spectral blocks. The pinched effect commutes with $H$. It can reproduce those probabilities with no extra timing resource. Universal calibration allows coherent inputs too. The distinction is essential for clocks prepared in stationary states.
+
+**Files** [ClockRankCostZero.lean](ClockRankCostZero.lean) · [ClockRankCostTrivial.lean](ClockRankCostTrivial.lean)
+
+## 271. The completion light has exactly eighteen visible directions
+
+The earlier [arithmetic proof](../../explainer/index.html#emergence/208) supplied 18 independent transitions and a matching upper construction for the completion light. The [general result](../../explainer/index.html#emergence/265) now identifies the rational dimension of **all** its visible gaps, even those never used as witnesses.
+
+For the finite clock model assume two normalized sources, at least two ticks, the stipulated pair of energy eigenvectors of the Hermitian generator, and a nonzero coupling $a$. For smaller and smaller $\varepsilon$ the same least dimension obeys both
+$$
+ D_*(\varepsilon)=\Theta(\varepsilon^{-9}),\qquad
+ D_*(\varepsilon)=\Theta(\varepsilon^{-r/2}) .
+$$
+The exponent is [unique](../../explainer/index.html#proof/ClockNetwork.RankCost.unique). Otherwise the quotient of the two powers tends to zero or infinity, contradicting their positive two-sided bounds. Lean proves [$r=18$](../../explainer/index.html#proof/ClockNetwork.RankCost.eighteen) and [retains the explicit transitions](../../explainer/index.html#proof/ClockNetwork.RankCost.complete). No assumption that these are the only visible transitions enters the comparison.
+
+In units of qubits, rounding up $\log_2 D_*$ changes it by less than one. The leading cost is $9\log_2(1/\varepsilon)+O(1)$. This counts storage when one may choose the reference spectrum. It does not determine energy, duration, preparation cost or hardware geometry. It also does not show that a clock produces time.
+
+**Files** [ClockRankCostUnique.lean](ClockRankCostUnique.lean) · [ClockRankCostClock.lean](ClockRankCostClock.lean)
+
+## 272. An explicit reader with invisible and repeated energies
+
+The [working example](../../explainer/index.html#time?lab=rank) uses the first $r$ steps from $1,\sqrt2,\sqrt3$ and another, $\sqrt5$, that the measurement never couples across. In one sector take zero twice, the $r$ single steps and twice the first step. In the second sector repeat zero and the first step with $\sqrt5$ added. Project onto one complex vector with all coordinates nonzero in each sector. Thus the full gap rank is $r+1$ and the visible rank is $r$. Integer coordinates use the rational independence of these square roots.
+
+The first coordinate of the reference is $k_1+2k_{r+1}$. Its possible values fill $0,\ldots,3(n-1)$ when $n\ge2$. The other $r-1$ coordinates range independently over $n$ values. The zero ladder changes amplitudes but adds no energy. Hence this construction uses
+$$
+ D=(3n-2)n^{r-1}
+$$
+dimensions after compression, starting from $n^{r+2}$ product tuples. For $r=n=3$ that is 63 instead of 243.
+
+The script constructs the joint matrix for $n=2,3$ and $r=1,2,3$. It tests exact equality of energy coordinates on each nonzero entry. It numerically checks the isometry, positivity of both outcomes, the induced effect and its worst error. It also checks a degenerate commuting example. These are finite examples of the upper construction. Optimality of their finite dimensions is open.
+
+**Files** [check_clock_rank.py](check_clock_rank.py)

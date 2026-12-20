@@ -31,6 +31,7 @@
       <button data-lab="sampling" aria-pressed="false">Time and light</button>
       <button data-lab="window" aria-pressed="false">Shortest span</button>
       <button data-lab="recurrence" aria-pressed="false">Opposite trends</button>
+      <button data-lab="rank" aria-pressed="false">Visible rank</button>
     </div>
     <div data-pane="records">
       <h3>Can you recover the arrows?</h3>
@@ -1424,6 +1425,45 @@
         <a href="#emergence/263">One measurement</a>
         <a href="#emergence/264">The simulation</a>
         <a href="#check/time/check_clock_recurrence">Reproduce it →</a>
+      </div>
+    </div>
+    <div data-pane="rank" hidden>
+      <h3>Which energy gaps cost reference space?</h3>
+      <p>One dot is one distinct energy in a working reference. Choose how many independent steps the question connects. A further shift of √5 separates two sectors that the question never mixes.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="rankChart" viewBox="0 0 340 248" role="img" aria-labelledby="rankTitle"></svg>
+          <figcaption id="rankCaption"></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <div class="lab-row" role="group" aria-label="Number of independent visible gaps">
+            <button data-rank="0">0</button>
+            <button data-rank="1">1</button>
+            <button data-rank="2">2</button>
+            <button data-rank="3">3</button>
+          </div>
+          <label for="rankLength">Ladder length <output id="rankN" for="rankLength"></output></label>
+          <input type="range" min="2" max="5" step="1" value="3" id="rankLength">
+          <p id="rankExample"></p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Full gap rank</dt><dd id="rankFull"></dd></div>
+        <div><dt>Product size</dt><dd id="rankRaw"></dd></div>
+        <div><dt>After compression</dt><dd id="rankD"></dd></div>
+        <div><dt>Worst error</dt><dd id="rankError"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="rankStatus"></strong><span id="rankNote"></span>
+      </div>
+      <small>These finite sizes come from one construction. The theorem fixes the growth exponent of the least dimension. It allows arbitrary finite reference spectra and requires exact conservation and accuracy on every system input.</small>
+      <div class="lab-footer">
+        <a href="#emergence/265">The general theorem</a>
+        <a href="#emergence/267">Invisible gaps</a>
+        <a href="#emergence/269">Reader design</a>
+        <a href="#emergence/271">The 18 directions</a>
+        <a href="#emergence/272">Count the dots</a>
+        <a href="#check/time/check_clock_rank">Reproduce it →</a>
       </div>
     </div>
   </section>
