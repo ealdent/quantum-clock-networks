@@ -148,7 +148,8 @@
     [615, "One fixed detector"],
     [616, "Reflected sources"], [617, "Calibration value"], [618, "Two-level cancellation"],
     [619, "Faintest exponent"],
-    [620, "Moment ceiling"], [621, "Polygon optimum"]
+    [620, "Moment ceiling"], [621, "Polygon optimum"],
+    [622, "Unique optimal law"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

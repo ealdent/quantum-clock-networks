@@ -2435,3 +2435,8 @@ time	ClockOddPeakPolygon	3,4,12,13,14	Which power sums vanish for the regular po
 time	ClockOddPeakScale	3,4,12,13,14	Does rescaling preserve the extremum?	The levels stay distinct, reach the prescribed radius and have the required first moment order.
 time	ClockOddPeakSource	3,4,12,13,14	Can the optimal distribution be prepared in the unitary model?	A translate fits inside its energy window for radii below pi.
 time	ClockOddPeakStrength	3,4,12,13,14	Which leading success coefficient can any detector attain?	The sharp ceiling is reached by the folded polygon using the minimum dimension.
+time	ClockOddMatchMoment	3,4,12,13,14	How many moments determine a finite occupied law?	For two lists it suffices to check through the combined support size minus one.
+time	ClockOddMatchHarmonic	3,4,12,13,14	What forces a regular polygon at equality?	At each occupied angle the top cosine reaches one, fixing a period and reflection of the harmonics.
+time	ClockOddMatchRecover	3,4,12,13,14	Can other weights share the extremal harmonic?	Odd cancellations and reflection fix all cosine coefficients and hence every moment.
+time	ClockOddMatchNormalize	3,4,12,13,14	Does passing to scaled angles lose any information on occupations?	Original masses are recovered even with arbitrary unused energies and degeneracies.
+time	ClockOddMatchOnly	3,4,12,13,14	Which clocks attain the largest possible leading advantage?	Only the specified centered law and its reflection can attain the bound on success.

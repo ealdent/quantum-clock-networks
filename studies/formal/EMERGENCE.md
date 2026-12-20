@@ -13893,3 +13893,25 @@ For $0<R<\pi$, translating the polygon levels by $\pi$ puts them in the clock mo
 The optimization concerns the leading response at short delays. At a finite delay a different law may be best.
 
 **Files** [ClockOddPeakFold.lean](ClockOddPeakFold.lean) · [ClockOddPeakPolygon.lean](ClockOddPeakPolygon.lean) · [ClockOddPeakScale.lean](ClockOddPeakScale.lean) · [ClockOddPeakSource.lean](ClockOddPeakSource.lean) · [ClockOddPeakStrength.lean](ClockOddPeakStrength.lean)
+
+## 622. Why only the polygon reaches the ceiling
+
+At fixed order $m=2k+1\ge3$ and positive occupied radius bound $R$, [equality in the leading success coefficient](../../explainer/index.html#proof/ClockNetwork.OddMatch.physical) holds **exactly** for the [folded polygon](../../explainer/index.html#emergence/621) or its reflection. Center the levels first and add the probabilities at equal levels. The conclusion concerns that distribution. Phases of amplitudes, the choice of eigenbasis and unused levels need not be unique.
+
+### Rigidity of the cosine averages
+
+For a positive maximizing moment, normalize the occupied values to $\cos\theta_i=y_i/R$ and write
+$$
+ C_n=\sum_i p_i\cos(n\theta_i).
+$$
+The [bound](../../explainer/index.html#emergence/620) forces $C_m=1$. Since no cosine exceeds one, [every occupied angle](../../explainer/index.html#proof/ClockNetwork.OddMatch.supported) satisfies $\cos(m\theta_i)=1$. Thus
+$$
+ C_{n+m}=C_n,\quad C_{m-n}=C_n
+$$
+with the latter relation for $0\le n\le m$. The assumed odd cancellations give $C_n=0$ at odd orders below $m$. Every positive even order below $m$ pairs with an odd one. This [determines all harmonics](../../explainer/index.html#proof/ClockNetwork.OddMatch.sequence), since $C_0=1$.
+
+### Recovering the actual law
+
+Run the [cosine recursion backwards](../../explainer/index.html#proof/ClockNetwork.OddMatch.powers). Knowing the averages of every harmonic gives the averages after multiplying by $\cos\theta$, then by every power of it. Equal moments [determine finite laws](../../explainer/index.html#proof/ClockNetwork.OddMatch.determine) by isolating one level at a time on the combined support. This permits different numbers of states and different degeneracies. In particular the [positive extremizer](../../explainer/index.html#proof/ClockNetwork.OddMatch.winner) has exactly the polygon masses. A negative extremizer reflects to a positive one, giving the [two possibilities](../../explainer/index.html#proof/ClockNetwork.OddMatch.only).
+
+**Files** [ClockOddMatchMoment.lean](ClockOddMatchMoment.lean) · [ClockOddMatchHarmonic.lean](ClockOddMatchHarmonic.lean) · [ClockOddMatchRecover.lean](ClockOddMatchRecover.lean) · [ClockOddMatchNormalize.lean](ClockOddMatchNormalize.lean) · [ClockOddMatchOnly.lean](ClockOddMatchOnly.lean)
