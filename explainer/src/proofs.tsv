@@ -2216,3 +2216,12 @@ time	ClockDateEdgesParameters	3,4,12,13,14	How can one keep total overlap fixed 
 time	ClockDateEdgesError	3,4,12,13,14	How does optimal error depend on the two amplitudes?	The variance identity divides the fixed overlap by their squared sum.
 time	ClockDateEdgesClock	3,4,12,13,14	Is this an actual stationary time orbit?	One regular clock supplies the shifted flat inputs and one sharp conserving measurement attains the stated score.
 time	ClockDateEdgesLimit	3,4,12,13,14	Which costs do these clocks approach?	The heavy and light choices approach the opposite edges at fixed total overlap.
+time	ClockDateTripleOpposite	3,4,12,13,14	What survives a reversal of the population bias?	Every pair has the same trace overlap and optimal binary score, while each three-date cyclic trace changes sign.
+time	ClockDateTripleStrict	3,4,12,13,14	Is the full calendar error different at a finite size?	There is strict separation for every size from three onward and every positive bias parameter through one.
+time	ClockDateTripleReturn	3,4,12,13,14	Why can the intervening projector be removed in a product of links?	The special energy level sees uniform weight 1/d in each ideal input.
+time	ClockDateTriplePath	3,4,12,13,14	What signed number multiplies the amplitude between two different dates?	The difference of squared amplitudes divided by the number of dates is the transition factor.
+time	ClockDateTripleCycles	3,4,12,13,14	What happens on closing the path?	Two distinct dates give the square of the factor and three pairwise distinct dates give its cube.
+time	ClockDateTripleContrast	3,4,12,13,14	What spectrum can the signed difference have?	The difference of the two rank-one hypotheses satisfies a cubic and has the needed first and second traces.
+time	ClockDateTripleTest	3,4,12,13,14	Can the binary decision be made sharply while conserving energy?	A polynomial of the difference gives the positive spectral projector and an upper certificate for every effect.
+time	ClockDateTripleBinary	3,4,12,13,14	What binary success is attained for a pair of dates?	The equal-prior Helstrom probability is evaluated in terms of the squared transition amplitude.
+time	ClockDateTripleRatio	3,4,12,13,14	How far apart can the optimal full errors be?	The ratio has a sharp uniform bound of three plus twice the square root of two at common positive projector overlap through one.

@@ -12412,3 +12412,70 @@ For example, fix $t=0.64$ and choose $x=\pm0.8$. The entries are **sums of condi
 The limiting uniform-prior probability is zero in both columns. The different coefficients reveal how much structure is missed by summarizing the calibration by one overlap sum.
 
 **Files** [ClockDateEdgesParameters.lean](ClockDateEdgesParameters.lean) · [ClockDateEdgesError.lean](ClockDateEdgesError.lean) · [ClockDateEdgesClock.lean](ClockDateEdgesClock.lean) · [ClockDateEdgesLimit.lean](ClockDateEdgesLimit.lean)
+
+## 558. Identical binary tests can hide different calendar errors
+
+Return to the [two population choices](../../explainer/index.html#emergence/557). Fix $0<x\le1$ and $d=n+1\ge3$. Compare the heavy clock at $x$ with the light clock at $-x$. Both have ordered overlap $x^2$. In fact they agree separately on **every pair** of the $d$ dates.
+
+Define the signed amplitude
+$$
+ g=\frac{x}{\sqrt{n(n+1)}}=\frac{z}{n}.
+$$
+For different dates $i,j$ the [optimal binary success](../../explainer/index.html#proof/ClockNetwork.DateTriple.identical) for an equally likely choice between those dates is
+$$
+ \frac{1+\sqrt{1-g^2}}{2}
+$$
+on either clock. The optimum is attainable by a sharp conserving test even against competitors without the energy restriction.
+
+### What if the observer must choose among all dates?
+
+The [minimum sum of errors](../../explainer/index.html#proof/ClockNetwork.DateTriple.separation) on the heavy clock is **strictly smaller** at every such finite size. Write $u_\pm,v_\pm$ for the amplitudes at $\pm x$. For $n>1$ and positive $z$ we have $z>z/n$, so $v_+>u_-$ and $u_+>v_-$. The [denominator in the full error formula](../../explainer/index.html#proof/ClockNetwork.DateTriple.compare) is therefore larger on the heavy clock. With just two dates the two amplitudes are exchanged and the errors coincide.
+
+This compares optimal **scores** for separate binary tests. The test itself can depend on which two candidates are offered and on the source. The clocks have different populations. They can be told apart if a reader is allowed to measure those populations and is asked to identify the source.
+
+**Files** [ClockDateTripleOpposite.lean](ClockDateTripleOpposite.lean) · [ClockDateTripleStrict.lean](ClockDateTripleStrict.lean)
+
+## 559. The sign missing from the pair comes back on a triangle
+
+Use the [ideal date projections](../../explainer/index.html#emergence/555). For their rank-one links put $R_{ij}=d P_i J P_j$. Because $J P_j J=J/d$ and $P_i J P_i=P_i/d$, they [multiply like matrix units](../../explainer/index.html#proof/ClockNetwork.DateTriple.chain),
+$$
+ R_{ij}R_{jk}=R_{ik},\qquad R_{ii}=P_i.
+$$
+For the changed inputs $\rho_i=YP_iY$, every move from one date to a different date supplies [one signed factor](../../explainer/index.html#proof/ClockNetwork.DateTriple.hop),
+$$
+ P_iY^2P_j=g R_{ij}.
+$$
+Each closed path gives a product of these factors. For three distinct dates,
+$$
+\begin{aligned}
+ \mathrm{Tr}(\rho_i\rho_j)&=g^2,\\
+ \mathrm{Tr}(\rho_i\rho_j\rho_k)&=g^3 .
+\end{aligned}
+$$
+These are the [pair overlap](../../explainer/index.html#proof/ClockNetwork.DateTriple.pair) and a [third-order Bargmann invariant](../../explainer/index.html#proof/ClockNetwork.DateTriple.triangle). The latter is real in this example. Its sign distinguishes the two populations. It does **not** determine an arrow of time. Traversing the triangle in reverse conjugates its trace and leaves these real values unchanged.
+
+**Files** [ClockDateTripleReturn.lean](ClockDateTripleReturn.lean) · [ClockDateTriplePath.lean](ClockDateTriplePath.lean) · [ClockDateTripleCycles.lean](ClockDateTripleCycles.lean)
+
+## 560. The largest error ratio hidden by pairwise scores
+
+### Check the binary measurement
+
+Let $A,B$ be the two pure date projectors. Put $D=A-B$ and $t=\sqrt{1-g^2}>0$. The [two-step return](../../explainer/index.html#proof/ClockNetwork.DateTriple.back) gives $ABA=g^2 A$ and similarly $BAB=g^2 B$. Hence [the difference obeys](../../explainer/index.html#proof/ClockNetwork.DateTriple.cubic) $D^3=t^2D$ with zero trace and $\mathrm{Tr}(D^2)=2t^2$.
+
+The polynomial
+$$
+ P_+=\frac{D^2+tD}{2t^2}
+$$
+projects onto the positive eigenspace. It has trace one, $P_+D=tP_+$ and $tP_+\ge D$. Any effect $T$ therefore satisfies $\mathrm{Tr}(TD)\le t$. The [sharp effect](../../explainer/index.html#proof/ClockNetwork.DateTriple.criterion) $P_+$ meets that bound and commutes with every common energy. This is the [Helstrom test](../../explainer/index.html#proof/ClockNetwork.DateTriple.clock) in the form used for the two clocks.
+
+### Bound the price of losing higher-order information
+
+At positive total projector overlap $\eta^2\le1$, the [general bounds](../../explainer/index.html#emergence/554) give for any two eligible costs $C_1,C_2$ at that overlap
+$$
+ \frac{C_2}{C_1}\le 3+2\sqrt2.
+$$
+Indeed, the upper cost is at most $\eta^2$ and the lower cost at least $\eta^2/(1+\sqrt2)^2$. No equality of the individual pair scores is needed for this [upper estimate](../../explainer/index.html#proof/ClockNetwork.DateTriple.universal).
+
+Even when **all the pair scores agree**, no smaller uniform factor works. Take the two clocks at $x=1$ and $x=-1$. As their common date count grows, the [ratio tends to](../../explainer/index.html#proof/ClockNetwork.DateTriple.ratio_limit) $3+2\sqrt2\approx5.8284$. Since the two ranks and date counts agree, this is also the ratio of their uniform-prior error probabilities. Each such probability goes to zero.
+
+**Files** [ClockDateTripleContrast.lean](ClockDateTripleContrast.lean) · [ClockDateTripleTest.lean](ClockDateTripleTest.lean) · [ClockDateTripleBinary.lean](ClockDateTripleBinary.lean) · [ClockDateTripleRatio.lean](ClockDateTripleRatio.lean)
