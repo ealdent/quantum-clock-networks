@@ -1476,3 +1476,8 @@ time	ClockPhaseCodeShannon	3,4,12,13,14	What is the infimum before a specified c
 time	ClockPhaseCodeSystem	3,4,12,13,14	What real system ensures cancellation at the earlier times?	Use the constant, cosine and sine rows with a real target mass.
 time	ClockPhaseCodeCertified	3,4,12,13,14	How does the real solution give an ordered clock rule?	Conjugate every phase and add the point mass at zero.
 time	ClockPhaseCodeContraction	3,4,12,13,14	When does an approximate inverse prove strictly positive exact weights?	A norm defect and an entrywise residual bound suffice.
+time	ClockLampDecisionBayes	3,4,12,13,14	Can randomizing the decision improve the accuracy?	A deterministic maximum-likelihood decision attains the greatest score at equal priors.
+time	ClockLampDecisionLamp	3,4,12,13,14	What if the time marginal carries no information?	Each row has opposite lit and unlit differences, so only one column is needed.
+time	ClockLampDecisionTarget	3,4,12,13,14	How well can one decode with the target flag and lamp?	Reversal is optimal among all random rules with just those records.
+time	ClockLampDecisionPool	3,4,12,13,14	What should be done with an imprecise time stamp?	Add the signed differences inside each time group before deciding.
+time	ClockLampDecisionLevels	3,4,12,13,14	Can recovering earlier detail lower the best accuracy?	No. Any refinement can retain the old decision, and forgetting time leaves only chance.

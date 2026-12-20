@@ -247,6 +247,21 @@ def derivation(data, key, filename):
     return parts
 
 
+def decoding():
+    """Load only the certified group scores, without importing a search solver."""
+    text = reference(ROOT / "studies/formal/check_clock_resolution.py")
+    rows = {}
+    for name, bits, groups, probability in re.findall(
+            r"^(Short|Long) +(\d+) +(\d+) +(0\.\d{7})$", text, re.M):
+        key = (name.lower(), int(bits))
+        if key in rows or int(groups) != min(745, 2**key[1]) or not .5 <= float(probability) <= 1:
+            raise ValueError("Invalid grouping in the time-resolution check")
+        rows[key] = float(probability)
+    if len(rows) != 22:
+        raise ValueError("Expected two schedules with eleven resolutions each")
+    return {name: [rows[name, k] for k in range(11)] for name in ("short", "long")}
+
+
 def discrimination():
     """Read the checked false-positive and false-negative rates at each coherence."""
     text = reference(ROOT / "studies/formal/check_clock_mixed_reference.py")
@@ -292,6 +307,7 @@ def archive():
         if not all(1 <= n <= count for n in module["scope"]["pages"]):
             raise ValueError(f"Invalid manuscript page for {module['path']}")
     data["clocks"]["discrimination"] = discrimination()
+    data["clocks"]["decoding"] = decoding()
     data["literature"] = literature()
     data["ring"] = derivation(data, "cost", "RING_COST.md")
     data["emergence"] = derivation(data, "time", "EMERGENCE.md")

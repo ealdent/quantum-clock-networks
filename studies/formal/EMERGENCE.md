@@ -7900,3 +7900,56 @@ There is one row for normalization and two per gap. Conjugation gives the same c
 The [integer checker](../../explainer/index.html#check/time/check_clock_phase_code) isolates the roots and uses the [binary phase bounds](../../explainer/index.html#emergence/252) for both trigonometric rows. As in the [short-span certificate](../../explainer/index.html#emergence/255), a floating inverse is only a proposal. The computer bounds its defect using exact products of small integer pieces. On both lists, the contraction factor is below $0.1$, the solution error per entry is below $10^{-11}$ and each exact earlier weight exceeds $10^{-8}$. Lean verifies the [implication from the bounds](../../explainer/index.html#proof/ClockNetwork.PhaseCode.Certificate.contraction). The specific integer calculations for these two matrices run in Python. The separate [sharp supremum theorem](../../explainer/index.html#emergence/319) is entirely in Lean.
 
 **Files** [ClockPhaseCodeSystem.lean](ClockPhaseCodeSystem.lean) · [ClockPhaseCodeCertified.lean](ClockPhaseCodeCertified.lean) · [ClockPhaseCodeContraction.lean](ClockPhaseCodeContraction.lean) · [check_clock_phase_code.py](check_clock_phase_code.py)
+
+## 326. What is the best way to read a time stamp and a lamp?
+
+The two stationary preparations are equally likely. Let $p_i$ and $n_i$ be the joint probabilities of time label $i$ and a lit lamp, one under each preparation. Write $q_i$ for the time probability shared by both. Set $\delta_i=p_i-n_i$.
+
+For a lit lamp, choose the first preparation if $p_i\ge n_i$, otherwise the second. For an unlit lamp, the difference is $(q_i-p_i)-(q_i-n_i)=-\delta_i$. Reverse the choice. A [randomized decision](../../explainer/index.html#proof/ClockNetwork.LampDecision.bayes) only averages the two choices at each outcome. Thus [the best accuracy](../../explainer/index.html#proof/ClockNetwork.LampDecision.lamp) for these fixed records is
+$$
+ S_{\mathrm{full}}=\frac12+\frac12\sum_i|\delta_i|.
+$$
+The lamp by itself carries no information because the hidden-bit construction makes $\sum_i\delta_i=0$. The time by itself has the same law under either choice. The absolute values show how the two can work together.
+
+If you remember only “zero or earlier”, $\delta_0=p$ for target mass $p$ and the sum over earlier labels is $-p$. The [optimal two-group score](../../explainer/index.html#proof/ClockNetwork.LampDecision.reversal) is exactly $1/2+p$. That explains the scope of the [53.57% ceiling](../../explainer/index.html#emergence/319).
+
+**Files** [ClockLampDecisionBayes.lean](ClockLampDecisionBayes.lean) · [ClockLampDecisionLamp.lean](ClockLampDecisionLamp.lean) · [ClockLampDecisionTarget.lean](ClockLampDecisionTarget.lean)
+
+## 327. How much does grouping the earlier times cost?
+
+[Change the time resolution](../../explainer/index.html#time?lab=resolution). Leave the target flag separate. Order the 745 earlier labels from closest to farthest. Use $b$ bits of that order to group them. For labels $j=0,\ldots,744$ the earlier group number is
+$$
+ g_b(j)=\left\lfloor 2^b j/745\right\rfloor .
+$$
+At $b=0$ every earlier time joins one group. At $b=10$ each has its own. The grouping uses order in the list, so the resulting time intervals can have different widths.
+
+For any grouping $g$ including the separate target group the [exact score](../../explainer/index.html#proof/ClockNetwork.LampDecision.grouped) is
+$$
+ S_g=\frac12+\frac12
+ \sum_b\left|\sum_{g(i)=b}\delta_i\right|.
+$$
+Each additional bit subdivides the previous groups. Splitting a group can uncover differences of opposite signs which were cancelling. The triangle inequality proves [monotonicity](../../explainer/index.html#proof/ClockNetwork.LampDecision.refine_time), for any nested grouping. If even the target flag is lost, the two opposite total differences cancel and the [score is one half](../../explainer/index.html#proof/ClockNetwork.LampDecision.blind).
+
+The bit count describes this specific display. An instrument designed solely to guess the preparation could save a decision directly, and would not need to transmit the whole time label.
+
+**Files** [ClockLampDecisionPool.lean](ClockLampDecisionPool.lean) · [ClockLampDecisionLevels.lean](ClockLampDecisionLevels.lean)
+
+## 328. The ranking reverses when the decoder can read the times
+
+Keep the same stationary bit and the [same two schedules](../../explainer/index.html#emergence/325). Only change how much of the earlier record reaches the decoder.
+
+| Earlier groups | Shorter schedule | Longer schedule |
+| --- | --- | --- |
+| 1 | 53.214% | 53.571% |
+| 2 | 53.553% | 53.571% |
+| 4 | 56.856% | 54.167% |
+| 64 | 61.074% | 59.464% |
+| 745 | 75.872% | 75.322% |
+
+The longer schedule puts more weight at the target. The shorter one yields better full-record discrimination by **more than half a percentage point**. The ranking changes even though neither measurement nor preparation is adjusted as the records are coarsened. These scores optimize the decoder for each of two fixed measurements.
+
+**Checking the numbers.** For the five occupied energies let $w_j$ be the lamp spectral weights. Under the bright preparation the lamp amplitude at $-r$ is $\sum_j w_j e^{i E_jr}$. The dark preparation multiplies the first two terms by the [triangle phases](../../explainer/index.html#emergence/237). Subtract the two squared moduli, then multiply by the probability of this time label.
+
+The [integer interval calculation](../../explainer/index.html#check/time/check_clock_resolution) bounds each weight using the polynomial minor and derivative, encloses the square root in the triangle and bounds the phase rotations by binary powering. It carries those bounds and the [schedule weight errors](../../explainer/index.html#emergence/325) through the signed sums and absolute values. All 22 probabilities in the output have absolute errors below $10^{-7}$ before rounding for display. Lean proves the decision and grouping formulas. The numerical enclosures use Python.
+
+**Files** [check_clock_resolution.py](check_clock_resolution.py)

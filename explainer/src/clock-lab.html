@@ -32,6 +32,7 @@
       <button data-lab="window" aria-pressed="false">Shortest span</button>
       <button data-lab="recurrence" aria-pressed="false">Opposite trends</button>
       <button data-lab="onset" aria-pressed="false">Rare events</button>
+      <button data-lab="resolution" aria-pressed="false">Time resolution</button>
       <button data-lab="rank" aria-pressed="false">Visible rank</button>
       <button data-lab="states" aria-pressed="false">Two states</button>
     </div>
@@ -1466,6 +1467,44 @@
         <a href="#emergence/311">Conditional answers</a>
         <a href="#emergence/312">Qubit example</a>
         <a href="#check/time/check_clock_onset">Reproduce it →</a>
+      </div>
+    </div>
+    <div data-pane="resolution" hidden>
+      <h3>How much does the time stamp tell you?</h3>
+      <p>Try to read a hidden bit from the time stamp and the lamp together. Keep time zero separate. Group the 745 earlier readings, then give the decoder finer time information. The two schedules differ in how far their labels extend.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="resolutionChart" viewBox="0 0 340 248" role="img" aria-labelledby="resolutionTitle"></svg>
+          <figcaption><span class="clock-solid">▲ Shorter wins</span><span class="clock-warm">▼ Longer wins</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="resolutionBits">Earlier groups <output id="resolutionGroups" for="resolutionBits"></output></label>
+          <input id="resolutionBits" type="range" min="0" max="10" step="1" value="2">
+          <div class="lab-row" role="group" aria-label="Choose time resolution">
+            <button data-resolution="0">One</button>
+            <button data-resolution="2">Four</button>
+            <button data-resolution="10">All 745</button>
+          </div>
+          <p>Both schedules have 746 times. The shorter spans 6,726 units and the longer about 1.82 million. The lamp or time alone gives 50% correct.</p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Shorter correct</dt><dd id="resolutionShort"></dd></div>
+        <div><dt>Longer correct</dt><dd id="resolutionLong"></dd></div>
+        <div><dt>Lead in points</dt><dd id="resolutionLead"></dd></div>
+        <div><dt>Earlier bits</dt><dd id="resolutionCost"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="resolutionStatus"></strong><span id="resolutionNote"></span>
+      </div>
+      <small>Scores use equal priors and the best decision for each time group and lamp result. Each added bit splits earlier groups by label order, up to one label per group. The zero flag is separate. Both schedules stay fixed.</small>
+      <div class="lab-footer">
+        <a href="#emergence/319">Time ceiling</a>
+        <a href="#emergence/325">Schedules</a>
+        <a href="#emergence/326">Best decoder</a>
+        <a href="#emergence/327">Grouping</a>
+        <a href="#emergence/328">Reversal</a>
+        <a href="#check/time/check_clock_resolution">Check the data →</a>
       </div>
     </div>
     <div data-pane="rank" hidden>

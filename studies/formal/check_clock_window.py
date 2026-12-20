@@ -37,7 +37,7 @@ def polynomial(f, x):
     return y
 
 
-def isolate():
+def isolated_roots():
     """The disjoint sign brackets use up the entire degree of each factor."""
     roots, count = [], [0]*len(F)
     assert all(type(x) is int for f in F for x in f)
@@ -60,6 +60,11 @@ def isolate():
         assert polynomial(f, a)*polynomial(f, a+1) <= 0
         roots.append(a)
     assert count == [len(f)-1 for f in F] and sum(count) == 28
+    return roots
+
+
+def isolate():
+    roots = isolated_roots()
     # Integer levels give 10 differences of which only 4 are distinct.
     assert [roots[j] for j in (0, 7, 12, 16, 21)] == [k*S for k in range(5)]
     freq = sorted({x-y for x in roots for y in roots if x > y})

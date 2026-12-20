@@ -77,7 +77,7 @@ def certificate(indices, h):
         x, scale = x*(D*S)+residual, scale*(D*S)
     assert error < Fraction(1, 10**11)
     assert Fraction(min(x), scale)-error > Fraction(1, 10**8)
-    return Fraction(h-1, den)
+    return Fraction(h-1, den), [Fraction(entry, scale) for entry in x], error
 
 
 # Times in millionths of one clock unit before the anchor.
@@ -339,7 +339,7 @@ LONG = [
 
 def main():
     for ticks, h in [(SHORT, 10), (LONG, 10**6)]:
-        p = certificate(ticks, h)
+        p, _, _ = certificate(ticks, h)
         assert 28*p == Fraction(h-1, h)
         print(f"Earlier labels: {ticks[0]} to {ticks[-1]} millionths before zero")
         print(f"Target mass {p}   fraction of upper bound {28*p}")

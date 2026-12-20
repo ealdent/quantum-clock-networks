@@ -1651,6 +1651,39 @@ def run(browser, url, screenshots, all_routes):
     goto("time?lab=states")
     print("PASS: both priors at all 20 dephasing settings and mixed-reference lottery", flush=True)
 
+    goto("time?lab=resolution")
+    expect(find("#resolutionGroups")).to_have_text("4")
+    center("#resolutionChart")
+    capture("clock-resolution")
+    measured = (ROOT / "studies/formal/check_clock_resolution.txt").read_text().splitlines()
+    rows = {(name, int(k)): (int(count), float(p)) for name, k, count, p
+            in (line.split() for line in measured[1:-1])}
+    assert len(rows) == 22
+    for k in range(11):
+        if k in (0, 2, 10):
+            find(f'[data-resolution="{k}"]').click()
+            expect(find(f'[data-resolution="{k}"]')).to_have_attribute("aria-pressed", "true")
+        else:
+            find("#resolutionBits").fill(str(k))
+        n, short = rows["Short", k]
+        m, long = rows["Long", k]
+        assert m == n == min(745, 2**k)
+        expect(find("#resolutionGroups")).to_have_text(str(n))
+        expect(find("#resolutionCost")).to_have_text(str(k))
+        for name, actual in (("Short", short), ("Long", long)):
+            shown = float(find("#resolution"+name).text_content().strip("%"))
+            assert abs(shown-actual*100) < .0051
+        winner = "Shorter" if k >= 2 else "Longer"
+        expect(find("#resolutionStatus")).to_contain_text(winner+" wins")
+        bar = find(f'#resolutionChart [data-bin="{k}"]')
+        assert abs(float(bar.get_attribute("height"))-abs(short-long)*3400) < 1e-6
+        assert abs(float(bar.get_attribute("y"))-min(169., 169.-(short-long)*3400)) < 1e-6
+    find('[data-resolution="2"]').click()
+    find('[data-pane="resolution"] a[href="#emergence/326"]').click()
+    find('.derivation a[href="#proof/ClockNetwork.LampDecision.lamp"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.LampDecision.lamp")
+    print("PASS: 22 bounded decoding rates, all earlier group refinements and the reversal", flush=True)
+
     goto("time?lab=onset")
     expect(find("#onsetConditional")).to_have_text("100.00%")
     expect(find("#onsetFraction")).to_have_text("1 in 64")
@@ -1983,7 +2016,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#phaseArc .tip")).to_have_count(2)
     center(".prediction")
     capture("mobile-record")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "rank", "states"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "rank", "states"):
         goto(f"time?lab={name}")
         expect(find(f'[data-pane="{name}"]')).to_be_visible()
         if name == "register":
@@ -2032,6 +2065,8 @@ def run(browser, url, screenshots, all_routes):
             center("#recurrenceChart")
         if name == "onset":
             center("#onsetChart")
+        if name == "resolution":
+            center("#resolutionChart")
         if name == "rank":
             center("#rankChart")
         if name == "states":
@@ -2050,7 +2085,7 @@ def run(browser, url, screenshots, all_routes):
         capture("mobile-switch-" + lab)
         fit()
     goto("time")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "rank", "states"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "rank", "states"):
         find(f'[data-lab="{name}"]').click()
         if name == "register":
             find('[data-pane="register"] summary').click()

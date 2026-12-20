@@ -2430,6 +2430,51 @@ function createClockLab(clocks) {
   }
   onset();
 
+  function resolution() {
+    const input = get("resolutionBits"), {short, long} = clocks.decoding;
+    const groups = k => Math.min(745, 2**k);
+    const delta = k => 100 * (short[k] - long[k]);
+    const x = k => 45 + 26.8*k, y = d => 169 - 34*d;
+    const grid = [-1, 0, 1, 2, 3, 4].map(d =>
+      `<path class="lab-track" d="M32 ${y(d)} H329"/><text x="15" y="${y(d)+4}">${d<0?"−1":d}</text>`).join("");
+    function render() {
+      const k = +input.value, lead = Math.abs(delta(k)).toFixed(3);
+      const winner = delta(k) > 0 ? "Shorter" : "Longer";
+      const message = `${winner} wins by ${lead} percentage points.`;
+      const bars = ints(11).map(i => {
+        const d = delta(i), top = Math.min(y(d),y(0)), color = d > 0 ? "var(--sea)" : "var(--rust)";
+        const tip = d > 0 ? -1 : 1;
+        const line = `M${x(i)} ${y(d)+tip*6} l-4 ${-tip*6} h8 Z`;
+        return `<rect data-bin="${i}" x="${x(i)-8}" y="${top}" width="16" height="${Math.abs(d)*34}"
+          fill="${color}" opacity="${i===k?1:.66}" />
+          <path d="${line}" fill="${color}" stroke="${i===k?"var(--deep)":color}" stroke-width="1"/>
+          ${i%2 === 0?`<text x="${x(i)}" y="221">${groups(i)}</text>`:""}`;
+      }).join("");
+      get("resolutionChart").innerHTML = `<title id="resolutionTitle">${groups(k)} earlier groups. ${message}</title>
+        <text x="174" y="16">Shorter minus longer, in points</text>
+        <rect x="${x(k)-12}" y="25" width="24" height="182" rx="4" fill="var(--sea)" opacity=".11"/>
+        ${grid}${bars}
+        <path d="M32 169 H329" stroke="var(--deep)" stroke-width="1.3"/>
+        <text x="178" y="242">Earlier time groups</text>`;
+      input.setAttribute("aria-valuetext", k===0?"One earlier group":groups(k)+" earlier groups");
+      set("resolutionGroups",String(groups(k)));
+      set("resolutionShort",pct(short[k]));
+      set("resolutionLong",pct(long[k]));
+      set("resolutionLead",lead);
+      set("resolutionCost",String(k));
+      set("resolutionStatus",message);
+      set("resolutionNote",k===0?"With only earlier versus zero, the more probable target gives the longer schedule an advantage.":
+        k===1?"Two groups narrow the lead. Try four to see the ranking change.":
+        k===10?"The shorter schedule gives the better full record, even though its target is less frequent.":
+        "The shorter schedule pulls ahead when the decoder can distinguish different earlier answers.");
+      each("[data-resolution]", b => b.setAttribute("aria-pressed", String(+b.dataset.resolution===k)));
+    }
+    each("[data-resolution]", b => b.onclick = () => {input.value = b.dataset.resolution; render();});
+    input.oninput = render;
+    render();
+  }
+  resolution();
+
   function rank() {
     const input = get("rankLength");
     let r = 3;
