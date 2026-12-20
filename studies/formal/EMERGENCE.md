@@ -15031,3 +15031,55 @@ The [mark is exactly $1/4$](../../explainer/index.html#proof/ClockNetwork.TwinCo
 The ceiling concerns two products of three independent sampled pairs, with arbitrary independent hidden bases across the two banks. More readings, a shared frame, correlated preparations or an additional reference change the problem.
 
 **Files** [ClockTwinCompassBound.lean](ClockTwinCompassBound.lean)
+
+## 681. The six-reading threshold for comparing directions
+
+Consider two clocks, each with its own pure logical preparation and its own hidden basis. The sources can differ. Each reading supplies a fresh stationary pair at a signed offset from that clock's origin. Within one bank the basis and sign are fixed. The two signs are independent fair bits. Can we tell whether they agree?
+
+**[Exact criterion](../../explainer/index.html#proof/ClockNetwork.TwinMinimum.classification).** Allow a finite lottery of schedules and at most $n$ readings on each draw, counting **both** banks together. A strict advantage for every pair of allowed frames is possible exactly when
+
+* $n\ge6$,
+* the first clock's occupied energy law is asymmetric around its mean, and
+* the second clock's law is also asymmetric around its own mean.
+
+Add the probabilities of all modes of the same energy before checking symmetry. A symmetric law on either side rules out every finite cap. The [one-clock condition](../../explainer/index.html#emergence/609) therefore applies twice, with a simultaneous cost. Guessing a single direction perfectly would still leave the comparison at chance if all evidence about the other sign vanished.
+
+This counts supplied stationary pairs. It assumes classical lists of offsets and independent frame freedoms. It makes no claim about coherent control of different lists, a common calibrated basis across banks or the origin of the lists themselves.
+
+**Files** [ClockTwinMinimumResult.lean](ClockTwinMinimumResult.lean)
+
+## 682. Why a lottery cannot combine two incomplete clocks
+
+Consider a coin that chooses four readings on one side and one on the other, swapping the sides on tails. A bad choice of frames for heads might help on tails. A lower bound needs **one pair of frames for the entire lottery**.
+
+For a ticket write $f$ for its probability of reporting agreement, multiplied by its draw weight. The four signs give the contrast
+$$
+ f_{++}-f_{+-}-f_{-+}+f_{--}.
+$$
+The success rate is one half plus one quarter of the sum of these contrasts. [Born probabilities](../../explainer/index.html#proof/ClockNetwork.TwinMinimum.measured_continuous) are continuous functions of the supplied matrices. The lower bound permits arbitrary continuous real responses. This includes joint measurements across all readings in the chosen ticket.
+
+### A common pair of frames
+
+If one side's forward and backward rays are equivalent under a unitary, its reversal is a [translation](../../explainer/index.html#proof/ClockNetwork.TwinMinimum.erase) of that bank's unknown frame. Each contrast can then be written as a difference between a continuous function and a translate of it, whether the failure is on the [left](../../explainer/index.html#proof/ClockNetwork.TwinMinimum.first) or the [right](../../explainer/index.html#proof/ClockNetwork.TwinMinimum.second). The translation can depend on the draw.
+
+Haar averaging over both unitary groups makes each such difference integrate to zero. Their sum has a [nonpositive minimum](../../explainer/index.html#proof/ClockNetwork.TwinMinimum.minimum). The minimizing frames can be [implemented](../../explainer/index.html#proof/ClockNetwork.TwinMinimum.visible) on the stationary energy sectors at any prescribed origins. Hence a winning lottery needs [one draw that supplies evidence on both sides](../../explainer/index.html#proof/ClockNetwork.TwinMinimum.necessary). Two distinct dates or fewer cannot do this for a bank. Some ticket needs three distinct dates on **each** side, which [rules out five total](../../explainer/index.html#proof/ClockNetwork.TwinMinimum.five) even with randomized allocations.
+
+**Files** [ClockTwinMinimumMean.lean](ClockTwinMinimumMean.lean) · [ClockTwinMinimumGroup.lean](ClockTwinMinimumGroup.lean) · [ClockTwinMinimumLaboratory.lean](ClockTwinMinimumLaboratory.lean) · [ClockTwinMinimumContrast.lean](ClockTwinMinimumContrast.lean) · [ClockTwinMinimumSchedules.lean](ClockTwinMinimumSchedules.lean) · [ClockTwinMinimumCost.lean](ClockTwinMinimumCost.lean) · [ClockTwinMinimumEffect.lean](ClockTwinMinimumEffect.lean)
+
+## 683. A detector that tolerates two unknown spacings
+
+For two known asymmetric sources there is a common $\delta>0$. Give each clock three labels
+$$
+ 0,\ u,\ s,\qquad 0<u<s\le\delta,
+$$
+with **different choices allowed on the two sides**. Both origins may be unknown. The first nonzero centered odd moment on each side sets the sign of its [cycle signal](../../explainer/index.html#emergence/615) throughout this window. The [stability proof](../../explainer/index.html#proof/ClockNetwork.TwinMinimum.stable) uses strict curvature to include positions arbitrarily close to either endpoint.
+
+One [fixed conserved effect](../../explainer/index.html#proof/ClockNetwork.TwinMinimum.six) compares the signs and reaches the [pointwise optimum](../../explainer/index.html#emergence/676) for every such placement, each sign pair and all matching permutation parities. Its success is
+$$
+ \tfrac12+\tfrac23|m_1m_2|,
+$$
+where $m_i$ is the imaginary part of the ordered triple trace. The detector needs the relative calibration of the two sources. It can dispense with this for [identical settings](../../explainer/index.html#emergence/679). The strict improvement can approach zero when dates coalesce.
+
+Thus the existence of **any** finite winning scheme is [equivalent](../../explainer/index.html#proof/ClockNetwork.TwinMinimum.iff_six) to this six-reading construction. The result certifies agreement of two supplied orientations. A simultaneous reversal still preserves that relation.
+
+**Files** [ClockTwinMinimumShort.lean](ClockTwinMinimumShort.lean)

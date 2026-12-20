@@ -2602,3 +2602,12 @@ time	ClockRelativeClockRobust	3,4,12,13,14	What is the optimum with only an uppe
 time	ClockTwinCompassUniversal	3,4,12,13,14	Does comparison require knowing what the two outputs mean?	Flipping both conventions preserves the effect, so identical clocks attain the calibrated optimum without the convention.
 time	ClockTwinCompassQubit	3,4,12,13,14	Does one detector work without knowing either population or angle?	Every unbalanced interior qubit population and open half-cycle step works, with an explicit equality example.
 time	ClockTwinCompassBound	3,4,12,13,14	How strong can a single six-port comparison be?	Each cycle trace is bounded by one quarter, giving a comparison ceiling of thirteen twenty-fourths in arbitrary finite dimension.
+time	ClockTwinMinimumResult	3,4,12,13,14	When is direction comparison possible?	Proves necessity and sufficiency, including equivalence to one six-input detector on a short window.
+time	ClockTwinMinimumMean	3,4,12,13,14	How can different translations share an obstruction?	Integrates each difference and selects one common minimum.
+time	ClockTwinMinimumGroup	3,4,12,13,14	Which frames are averaged?	Uses inverse unitary actions so a basis change gives a left translation.
+time	ClockTwinMinimumLaboratory	3,4,12,13,14	Can those bases occur physically?	Lifts the frames at the chosen origins and transports indistinguishable lists.
+time	ClockTwinMinimumContrast	3,4,12,13,14	How does a missing sign affect comparison?	Treats either side as the translated variable in a four-term difference.
+time	ClockTwinMinimumSchedules	3,4,12,13,14	Can a lottery help without any complete ticket?	Finds a single allowed pair of frames defeating the entire sum.
+time	ClockTwinMinimumCost	3,4,12,13,14	What does each successful scheme require?	Extracts one jointly informative ticket, counts its dates and rules out symmetric spectra.
+time	ClockTwinMinimumEffect	3,4,12,13,14	Does the obstruction include joint quantum effects?	Proves continuity on product inputs and checks the four-sign normalization.
+time	ClockTwinMinimumShort	3,4,12,13,14	Does one calibrated detector work for differently spaced triples?	Combines stable signs on two short windows and proves strict pointwise optimality.

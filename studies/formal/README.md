@@ -216,6 +216,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | How well can an observer compare two signs with independently hidden bases? | [Signed product](ClockParityReadBound.lean), [conserving comparison](ClockParityReadScore.lean), [minimax theorem](ClockParityReadResult.lean) |
 | Can clocks agree on direction without a distinguished first port? | [Shuffles](ClockRelativeClockShuffle.lean), [optimum](ClockRelativeClockOptimal.lean), [independent reversal](ClockRelativeClockReverse.lean), [noise threshold](ClockRelativeClockRobust.lean) |
 | Can the comparison avoid an individual sign convention? | [Fixed effect](ClockTwinCompassUniversal.lean), [ceiling](ClockTwinCompassBound.lean), [attaining qubits](ClockTwinCompassQubit.lean) |
+| How many readings are necessary to compare two signs? | [Joint ticket](ClockTwinMinimumSchedules.lean), [five fail](ClockTwinMinimumCost.lean), [short triples](ClockTwinMinimumShort.lean), [classification](ClockTwinMinimumResult.lean) |
 | How much success does a single operator lose? | [Sharp bound](ClockCloningSingleResult.lean), [six levels](ClockCloningSingleSix.lean), [coherent combinations](check_clock_single.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.

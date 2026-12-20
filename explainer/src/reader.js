@@ -171,7 +171,8 @@
     [670, "Two certificate types"], [671, "Six-step gain"], [672, "Exact search"],
     [673, "Comparing directions"], [674, "Collective upper bound"],
     [675, "A common shuffle"], [676, "Clock comparison"], [677, "Lost correspondence"], [678, "Noisy wiring"],
-    [679, "Unknown convention"], [680, "A sharp ceiling"]
+    [679, "Unknown convention"], [680, "A sharp ceiling"],
+    [681, "The six-reading threshold"], [682, "One bad pair of frames"], [683, "Unequal short triples"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];
