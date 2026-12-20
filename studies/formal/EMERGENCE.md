@@ -14743,3 +14743,83 @@ The broad window is $[\beta t,t]$ for **any sufficiently small fixed positive** 
 For [the alternating quartet](../../explainer/index.html#proof/ClockNetwork.LagPower.quartet) the powers are nine and fifteen. So the rapid loss seen in the [calibration experiment](../../explainer/index.html#time?lab=lag) has an unavoidable order for a broad enough range of hidden steps. The constants in that display belong to the example readers. The theorem does not establish optimal constants, cover every narrow range, or bound schemes whose port count increases as the angles shrink. The supplied order of the three delay labels remains an input.
 
 **Files** [ClockLagPowerResult.lean](ClockLagPowerResult.lean)
+
+## 665. A scale and a set of possible spacings
+
+When the schedule is only partly calibrated, there are two questions. Can the observer beat chance? If so, **how rapidly does that advantage disappear** as all the spacings shrink? The [two extreme cases](../../explainer/index.html#emergence/664) leave room for intermediate powers.
+
+Let $S$ be a nonempty compact set of possible populations in $[0,1]$. Choose a nonempty compact set $U$ of ratios in $(0,1]$. The experiment specifies $0<t\le\pi/2$. An adversary chooses $p\in S$ and $u\in U$. Each port supplies its labelled reading from the same schedule with unknown spacing $z$ defined by
+$$
+ b=1-\cos t,\qquad 1-\cos z=bu.
+$$
+This fixes ratios of **cosine deficits**. The angular ratios can vary with $t$. For instance $u=1/4$ means $\sin(z/2)=\sin(t/2)/2$. [Every step](../../explainer/index.html#proof/ClockNetwork.LagShape.point) lies between zero and $t$, excluding zero. The reader knows $S,U,t$ and the delay labels. The common frame, origin, population, ratio and direction are hidden.
+
+### Which powers can help?
+
+Write $r=p(1-p)$. A finite real sum $f$ may use the following terms at port cap $n$ and degree limit $m$.
+$$
+ c\,r^a u^e,\quad a\le e\le 2a,
+$$
+$$
+ 2a+3\le n,\quad e\le m.
+$$
+The exponents are nonnegative integers. A successful test has $r(1-2p) f(p,u)>0$ throughout $S\times U$. Truncating a physical response [preserves these restrictions](../../explainer/index.html#proof/ClockNetwork.LagShape.cut). The two degree bounds measure different resources. The exponent of $r$ counts how many extra pairs one branch needs. The exponent of $u$ counts powers of the shrinking deficit.
+
+**Files** [ClockLagShapeRatio.lean](ClockLagShapeRatio.lean) · [ClockLagShapeDegree.lean](ClockLagShapeDegree.lean)
+
+## 666. Building the reader without amplifying a small bias
+
+Each term in the [test](../../explainer/index.html#emergence/665) has a conserving implementation from the [layout lottery](../../explainer/index.html#emergence/654). At the actual spacing it picks up $(bu)^e$ in place of $u^e$. To add different terms at the same scale, [reduce each branch bias](../../explainer/index.html#proof/ClockNetwork.LagShape.ticket) by $b^{m-e}$. This factor lies in $[0,1]$. The missing bias is replaced with a fair coin. Choosing branches independently of the input [implements the sum](../../explainer/index.html#proof/ClockNetwork.LagShape.realize), up to one overall positive constant independent of $t$.
+
+The two directional probabilities now lie symmetrically on opposite sides of $1/2$. The size of the bias is proportional to
+$$
+ \frac{2\sin z\,(1-\cos z)}{\sqrt3}
+ \ b^m\,r(1-2p) f(p,u).
+$$
+Since $\sin z\ge u\sin t$, the first factor is [at least $u^2$ times](../../explainer/index.html#proof/ClockNetwork.LagShape.factor) its value at $t$. The signed test times $u^2$ has a [positive minimum](../../explainer/index.html#proof/ClockNetwork.LagShape.floor) by compactness. Combined with the quadratic lower bound on $1-\cos t$, this gives [one guarantee per sign](../../explainer/index.html#proof/ClockNetwork.LagShape.achieve) of at least $1/2+c t^{2m+3}$ at every allowed setting. The constant $c>0$ can be small.
+
+**Files** [ClockLagShapeRealize.lean](ClockLagShapeRealize.lean) · [ClockLagShapeAchieve.lean](ClockLagShapeAchieve.lean)
+
+## 667. The least separating degree gives the exact signal power
+
+For fixed $S,U,n$ as [above](../../explainer/index.html#emergence/665), let $m$ be the least degree at which a successful test exists. Then the optimal worst-case excess success at equal sign priors is
+$$
+ \boxed{\Theta(t^{2m+3})}.
+$$
+This is an [if and only if](../../explainer/index.html#proof/ClockNetwork.LagShape.classify). The exponent is [unique](../../explainer/index.html#proof/ClockNetwork.LagShape.unique). A strict advantage at [any one positive scale](../../explainer/index.html#proof/ClockNetwork.LagShape.scale_free) already implies that some exponent works throughout the range. If the unrestricted test at degree $n-3$ fails, [no such reader exists](../../explainer/index.html#proof/ClockNetwork.LagShape.feasible) even at one scale.
+
+### Why tuning the measurement cannot evade the bound
+
+Take any finite lottery of port layouts with each branch capped at $n$. Allow unrestricted joint effects for this direction of the proof. The [uniform coefficient bound](../../explainer/index.html#emergence/661) applies afresh at each $t$. Keep only powers below $m$, replacing the actual deficit by $bu$. If that part had the correct strict sign everywhere, it would itself pass the test at a smaller degree. Thus [some setting](../../explainer/index.html#proof/ClockNetwork.LagShape.low) has nonpositive contribution from those powers. At that setting the remaining terms contribute [at most a constant times](../../explainer/index.html#proof/ClockNetwork.LagShape.limit) $t^{2m+3}$ for a suitable allowed frame, even at origin zero. The [matching reader](../../explainer/index.html#proof/ClockNetwork.LagShape.sharp) uses conserving effects.
+
+This classification allows arbitrary compact families satisfying the stated conditions, including finite lists. It holds for a fixed port cap. There is no uniform bound on the constants across increasing caps.
+
+**Files** [ClockLagShapePower.lean](ClockLagShapePower.lean) · [ClockLagShapeClassify.lean](ClockLagShapeClassify.lean)
+
+## 668. When extra ports stop changing the exponent
+
+An exponent and a port count can both be odd integers for different reasons. If $m$ is the best feasible deficit degree across all finite budgets, then every allowed term already has $a\le e\le m$. Hence [a cap of $2m+3$ suffices](../../explainer/index.html#proof/ClockNetwork.LagShape.saturate) to reach the best power. A smaller cap may also reach it. Increasing a cap [cannot worsen](../../explainer/index.html#proof/ClockNetwork.LagShape.monotone) the optimal exponent.
+
+For an ordered finite list of distinct smaller populations, let $k$ count changes of the more populated level. Assume all populations are interior and unbalanced. Fixing any single ratio gives the [lower bound](../../explainer/index.html#proof/ClockNetwork.LagShape.lower) $k\le m$. A construction independent of the ratio gives the [upper bound](../../explainer/index.html#proof/ClockNetwork.LagShape.upper) $m\le2k$. These [bounds on the best degree](../../explainer/index.html#proof/ClockNetwork.LagShape.band) apply to every compact set of positive ratios in the allowed range.
+
+If even a strict readout requires all $4k+3$ ports at one scale, then the [best possible power](../../explainer/index.html#proof/ClockNetwork.LagShape.maximum) is exactly $4k+3$. Any smaller degree would itself give a cheaper reader. Adding a fixed number of ports can still improve constants.
+
+**Files** [ClockLagShapeStability.lean](ClockLagShapeStability.lean) · [ClockLagShapeBounds.lean](ClockLagShapeBounds.lean)
+
+## 669. An explicit angular window for the quartet
+
+Take the four populations $0.1,0.8,0.3,0.6$ and the [seven-step exam](../../explainer/index.html#emergence/651). Let the allowed deficits be $2^j/64$ times the largest deficit, for $j=0,\ldots,6$. Even these seven choices [force power fifteen](../../explainer/index.html#proof/ClockNetwork.LagShape.seven) at any fixed cap of at least fifteen.
+
+For $0<t\le\pi/2$, concavity gives [the chord bound](../../explainer/index.html#proof/ClockNetwork.LagShape.half_sine) $\sin(t/2)\ge4t/9$. Since the smallest ratio is $1/64$, every angle in the exam satisfies
+$$
+ z/2\ge\sin(z/2)\ge\sin(t/2)/8.
+$$
+Thus [the whole exam fits](../../explainer/index.html#proof/ClockNetwork.LagShape.inside) in $[t/9,t]$.
+
+### A continuum of possible steps
+
+Suppose the observer only knows that the spacing is between $\beta t$ and $t$ with **any fixed** $0<\beta\le1/9$. The [minimum port cap](../../explainer/index.html#proof/ClockNetwork.LagShape.window_cost) is fifteen. For every fixed cap at least this large, [the optimal excess success](../../explainer/index.html#proof/ClockNetwork.LagShape.window) has order $t^{15}$. A single conserving layout attains the lower bound, while the upper bound covers lotteries over arbitrary layouts and joint effects. The value $1/9$ is sufficient. This argument leaves the largest possible window ratio open.
+
+[Compare the calibrated and hidden readers](../../explainer/index.html#time?lab=lag). The experiment is about recovering direction from given delay labels. It leaves open how such labels could arise inside a closed system.
+
+**Files** [ClockLagShapeSeven.lean](ClockLagShapeSeven.lean) · [ClockLagShapeWindow.lean](ClockLagShapeWindow.lean)

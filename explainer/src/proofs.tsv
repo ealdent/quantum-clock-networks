@@ -2568,3 +2568,13 @@ time	ClockLagPowerControl	3,4,12,13,14	How does a known calibration enter the ef
 time	ClockLagPowerKnown	3,4,12,13,14	Does the calibrated scale remain positive at small steps?	A fixed layout admits a common scale for the entire first quarter cycle.
 time	ClockLagPowerAttain	3,4,12,13,14	Are these worst-case lower rates physically attained?	One conserving ticket at the minimum width suffices in each case.
 time	ClockLagPowerResult	3,4,12,13,14	Can a larger fixed port cap improve the power of the worst-case signal?	The powers are sharp for any fixed cap at least the respective minimum on known or sufficiently broad hidden steps.
+time	ClockLagShapeRatio	3,4,12,13,14	How are the steps scaled?	Cosine deficits scale exactly and control the three-port signal throughout the first quarter cycle.
+time	ClockLagShapeDegree	3,4,12,13,14	Which terms survive a degree limit?	The port cap and the deficit degree separately restrict the signed test.
+time	ClockLagShapeRealize	3,4,12,13,14	Can the different powers share a scale?	Bias attenuation and input-independent mixing realize a signed sum with one common positive scale.
+time	ClockLagShapeAchieve	3,4,12,13,14	What is guaranteed at the worst setting?	Compactness turns strict feasibility into a uniform lower bound for each direction.
+time	ClockLagShapePower	3,4,12,13,14	Why can no joint effect improve the power?	Every lower-degree truncation fails somewhere and the physical remainder has a uniform bound.
+time	ClockLagShapeClassify	3,4,12,13,14	Is there a unique optimal exponent?	Strict readout at one scale is equivalent to an odd power law with a unique exponent.
+time	ClockLagShapeStability	3,4,12,13,14	How many ports realize the best degree?	A signed test of deficit degree m fits at most 2m+3 ports regardless of its original cap.
+time	ClockLagShapeBounds	3,4,12,13,14	How much can calibration change the power?	For k population changes the globally least degree is between k and twice k.
+time	ClockLagShapeSeven	3,4,12,13,14	What signal does the geometric exam permit?	Seven scaled deficits force power fifteen even at larger fixed port caps.
+time	ClockLagShapeWindow	3,4,12,13,14	How broad is broad enough in angle units?	Every fixed lower ratio through one ninth forces fifteen ports and power fifteen for the quartet.

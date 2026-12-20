@@ -166,7 +166,8 @@
     [652, "Layout lotteries"], [653, "Shared frames"],
     [654, "Exact lottery test"], [655, "Finite calibration"], [656, "Minimum hard list"],
     [657, "Short certificates"], [658, "Calibration curve"], [659, "Measure the gain"],
-    [660, "Physical envelope"], [661, "Uniform coefficients"], [662, "Low powers"], [663, "Attaining both rates"], [664, "Sharp signal powers"]
+    [660, "Physical envelope"], [661, "Uniform coefficients"], [662, "Low powers"], [663, "Attaining both rates"], [664, "Sharp signal powers"],
+    [665, "Scaled spacing sets"], [666, "Attenuating the bias"], [667, "Degree classification"], [668, "Extra ports"], [669, "One-ninth window"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];
