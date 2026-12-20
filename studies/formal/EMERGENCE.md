@@ -10334,3 +10334,37 @@ Every occupied pair has total energy $d-1$. The [joint state](../../explainer/in
 Thus the gap in the two preparation counts can grow without bound. The direction in this experiment is the sign of a controlled relative shift between assigned ports. Stationarity of the total state is compatible with this operational test. It supplies neither the port roles nor a physical account of how the shifts are initiated.
 
 **Files** [ClockFlatClockMatched.lean](ClockFlatClockMatched.lean) · [ClockFlatClockMargins.lean](ClockFlatClockMargins.lean) · [ClockFlatClockActive.lean](ClockFlatClockActive.lean) · [ClockFlatClockFamily.lean](ClockFlatClockFamily.lean)
+
+## 456. A stationary clock with a band of hidden Fourier modes
+
+Keep the complementary $d$-level ladders of [`455](../../explainer/index.html#emergence/455). For an integer $1\le r<d$ set $\zeta=\exp(2\pi\mathrm i/d)$. The source picks one of $r$ [orthogonal modes](../../explainer/index.html#proof/ClockNetwork.BandClock.orthogonal) with equal probability, independently for each preparation. In normalized notation,
+$$
+\begin{aligned}
+ |v_m\rangle&=\frac{1}{\sqrt d}\sum_{j=0}^{d-1}
+ \zeta^{jm}|j,j\rangle,\\
+ \rho&=\frac1r\sum_{m=0}^{r-1}|v_m\rangle\langle v_m|.
+\end{aligned}
+$$
+The mode label is never revealed. In Lean the sum defining the mode omits $1/\sqrt d$ and the [density matrix](../../explainer/index.html#proof/ClockNetwork.BandClock.source) includes its square. All occupied labels have [total energy](../../explainer/index.html#proof/ClockNetwork.BandClock.confined) $d-1$. The [two](../../explainer/index.html#proof/ClockNetwork.BandClock.left) [marginals](../../explainer/index.html#proof/ClockNetwork.BandClock.right) each equal $I_d/d$ even after diagonal rotation.
+
+**What is mixed?** There are $r$ nonzero eigenvalues and [each equals $1/r$](../../explainer/index.html#proof/ClockNetwork.BandClock.eigen). The state is as mixed as possible on its range. This $r$ denotes density-matrix rank. It is independent of the rational rank used in the [reference-cost theorem](../../explainer/index.html#emergence/265).
+
+**What is unknown?** There is a difference between an arbitrary common diagonal phase and a single unknown starting time. In the second model the factor at level $j$ is $e^{\mathrm i j t}$. Products involving the same sum of level indices then have the same common phase, even if the indices come from different pairs.
+
+**Files** [ClockBandClockRoot.lean](ClockBandClockRoot.lean) · [ClockBandClockModes.lean](ClockBandClockModes.lean) · [ClockBandClockSource.lean](ClockBandClockSource.lean) · [ClockBandClockRange.lean](ClockBandClockRange.lean) · [ClockBandClockPrivate.lean](ClockBandClockPrivate.lean)
+
+## 457. Arbitrary common phases cost rank plus one on the band
+
+For the [Fourier mixture](../../explainer/index.html#emergence/456), the exact threshold with arbitrary shared diagonal phases is
+$$
+ n_{\min}=r+1.
+$$
+The observer knows which modes are possible and their weights. It has no access to the mode selected in either preparation.
+
+**The lower bound is polynomial interpolation.** On the matched labels all vectors in the support are evaluations of polynomials of degree at most $r-1$. Any $r$ selected labels give a Vandermonde matrix at distinct nodes $\zeta^j$. Its [determinant is nonzero](../../explainer/index.html#proof/ClockNetwork.BandClock.solve), so any prescribed values on those labels are possible. Entries off the matched diagonal are always zero. Multiplying by arbitrary local phases therefore [preserves the restricted range](../../explainer/index.html#proof/ClockNetwork.BandClock.stable) on every set of at most $r$ labels.
+
+**Why a larger batch works.** The constant mode has no zeros on the matched labels. If the full range were stable under arbitrary functions of local energy, multiplying that mode alone would produce every set of values on all $d$ levels. This [contradicts](../../explainer/index.html#proof/ClockNetwork.BandClock.fails) the rank bound $r<d$. The [rank-plus-one theorem](../../explainer/index.html#emergence/451) now supplies a conserving measurement. This proves the [exact cost](../../explainer/index.html#proof/ClockNetwork.BandClock.cost) for this uncertainty model.
+
+The interpolation test relies on exact nonvanishing. It says nothing about the probability of a report when the selected Vandermonde matrix is near singular.
+
+**Files** [ClockBandClockInterpolate.lean](ClockBandClockInterpolate.lean) · [ClockBandClockThreshold.lean](ClockBandClockThreshold.lean)

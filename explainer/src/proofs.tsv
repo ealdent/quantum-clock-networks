@@ -1898,3 +1898,10 @@ time	ClockFlatClockMatched	3,4,12,13,14	Can this be realized by two stationary c
 time	ClockFlatClockMargins	3,4,12,13,14	Does either clock change by itself?	Both partial traces stay maximally mixed under every diagonal rephasing.
 time	ClockFlatClockActive	3,4,12,13,14	How can the clocks be useful before the exact threshold?	They are entangled, change under the relative shift and allow a two-input statistical decision above chance.
 time	ClockFlatClockFamily	3,4,12,13,14	Are there arbitrarily large physical thresholds?	For every integer at least two, two nonnegative complementary ladders realize that exact minimum.
+time	ClockBandClockRoot	3,4,12,13,14	How are the interpolation points chosen?	Distinct powers of a primitive root of unity give all ladder nodes.
+time	ClockBandClockModes	3,4,12,13,14	Are the hidden packets orthogonal?	Summing powers of a nontrivial root gives zero overlap.
+time	ClockBandClockSource	3,4,12,13,14	Is this a physical mixed clock state?	Check positivity, normalization and sharp total energy for a uniform Fourier mixture.
+time	ClockBandClockRange	3,4,12,13,14	Which amplitudes are in its range?	Every synthesis of the occupied modes is realized, and each mode has eigenvalue one over the rank.
+time	ClockBandClockPrivate	3,4,12,13,14	Can a single clock read out the phase?	Both partial traces are maximally mixed after any diagonal rotation.
+time	ClockBandClockInterpolate	3,4,12,13,14	How can every small set of rows be independent?	Interpolate on up to r distinct nodes and keep all unmatched coordinates zero.
+time	ClockBandClockThreshold	3,4,12,13,14	What is the copy cost for a uniform Fourier band?	The state has rank r and arbitrary common phase uncertainty gives exact minimum r plus one.
