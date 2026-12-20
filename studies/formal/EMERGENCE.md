@@ -11372,7 +11372,7 @@ $$
 $$
 [telescopes](../../explainer/index.html#proof/ClockNetwork.PhaseCircle.chords). The weighted sum is [exactly](../../explainer/index.html#proof/ClockNetwork.PhaseCircle.polygon) $P c_m$. This proves attainability among lists. Whether a particular clock realizes that distribution is an additional question.
 
-This argument belongs to the same family as linear programming bounds for spherical codes. Cohn and Kumar (arXiv math/0607446) treat optimal configurations, and Borodachov and colleagues (arXiv 2403.07457) analyze weighted point sets. Here the proof starts from the phase-difference distribution itself, including its mass at a zero chord.
+This argument belongs to the same family as [linear programming bounds for spherical codes](../../explainer/index.html#literature/21). Cohn and Kumar (arXiv math/0607446) treat optimal configurations, and Borodachov and colleagues (arXiv 2403.07457) analyze weighted point sets. Here the proof starts from the phase-difference distribution itself, including its mass at a zero chord.
 
 **Files** [ClockPhaseCircleRegular.lean](ClockPhaseCircleRegular.lean) · [ClockPhaseCirclePolygon.lean](ClockPhaseCirclePolygon.lean)
 
@@ -11577,7 +11577,7 @@ $$
 $$
 Indeed the $x$th diagonal entry of $S^2$ is the squared norm of row $x$ of the sum. It is at least $n^2 p_x^2$. Pairwise orthogonality also gives $S^2=\sum_i\rho_i^2$ and the settings preserve every entry magnitude. Divide by $n$. Summing the inequalities gives the [purity test](../../explainer/index.html#emergence/524), but a single row can fail while the sum passes.
 
-For a pure input the right side is $p_x$. This recovers the [population obstruction](../../explainer/index.html#proof/ClockNetwork.TickLimit.population) $n\max_x p_x\le1$. Korzekwa, Czachórski, Puchała and Życzkowski prove this population obstruction for any perfectly distinguishable list with a common diagonal (arXiv 1812.09083, Proposition 4) and apply it to time readings. The row test above keeps the original state's off-diagonal magnitudes fixed. For instance a diagonal mixed state cannot encode two labels by changing phases, even with a very small maximum population.
+For a pure input the right side is $p_x$. This recovers the [population obstruction](../../explainer/index.html#proof/ClockNetwork.TickLimit.population) $n\max_x p_x\le1$. Korzekwa, Czachórski, Puchała and Życzkowski prove [this population obstruction](../../explainer/index.html#literature/22) for any perfectly distinguishable list with a common diagonal (arXiv 1812.09083, Proposition 4) and apply it to time readings. The row test above keeps the original state's off-diagonal magnitudes fixed. For instance a diagonal mixed state cannot encode two labels by changing phases, even with a very small maximum population.
 
 ### A ratio of exactly two
 
@@ -12055,7 +12055,7 @@ $$
  p_k&=\mathrm{Tr}(T\rho_k).
 \end{aligned}
 $$
-Use [this binary bound](../../explainer/index.html#proof/ClockNetwork.DateReader.binary) with $T=M_i$ and sum over distinct ordered pairs. The misses contribute $(m-1)E(M)$ inside the factor of two. The false positives add exactly $E(M)$ because each column sums to one. This [proves necessity](../../explainer/index.html#proof/ClockNetwork.DateReader.needed). For the upper bound use $P_i=r\rho_i$ in [the inverse reader](../../explainer/index.html#emergence/543).
+Use [this binary bound](../../explainer/index.html#proof/ClockNetwork.DateReader.binary) with $T=M_i$ and sum over distinct ordered pairs. The misses contribute $(m-1)E(M)$ inside the factor of two. The false positives add exactly $E(M)$ because each column sums to one. This [proves necessity](../../explainer/index.html#proof/ClockNetwork.DateReader.needed). For the upper bound use $P_i=r\rho_i$ in [the inverse reader](../../explainer/index.html#emergence/543). The [comparison with Li and Lee–Lami](../../explainer/index.html#literature/23) derives the same upper coefficient for the pretty good measurement from an existing theorem.
 
 **Files** [ClockDateReaderUniform.lean](ClockDateReaderUniform.lean) · [ClockDateReaderSplit.lean](ClockDateReaderSplit.lean) · [ClockDateReaderBinary.lean](ClockDateReaderBinary.lean) · [ClockDateReaderNecessary.lean](ClockDateReaderNecessary.lean) · [ClockDateReaderTwoSided.lean](ClockDateReaderTwoSided.lean)
 

@@ -210,7 +210,7 @@ def note(path, n, title, body, *, citations=False):
         if target.startswith("#"):
             continue
         if not citations or not re.fullmatch(
-            r"https://(?:arxiv\.org/(?:abs|pdf)/(?:quant-ph/)?[\d.]+|doi\.org/10\.\d+/[\w.-]+)", target
+            r"https://(?:arxiv\.org/(?:abs|pdf)/(?:(?:quant-ph|math)/)?[\d.]+|doi\.org/10\.\d+/[\w.-]+)", target
         ):
             raise ValueError(f"Unexpected link in {path} section {n}: {target}")
     return dict(n=n, title=title, tex=md, html=html)
@@ -225,7 +225,8 @@ def literature():
               ("time", "Entanglement"), ("time", "Two copies"),
               ("time", "Certain reports"), ("time", "How many copies?"),
               ("time", "Missing phases"), ("time", "Grid design"),
-              ("time", "Calibration"), ("time", "Relational time")]
+              ("time", "Calibration"), ("time", "Relational time"),
+              ("time", "Circle bound"), ("time", "Date counts"), ("time", "Date errors")]
     result = []
     for (book_key, label), (n, title, body) in zip(labels, numbered_notes(filename), strict=True):
         entry = note(filename, n, title, body, citations=True)

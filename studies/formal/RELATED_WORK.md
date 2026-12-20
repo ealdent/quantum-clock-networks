@@ -32,6 +32,8 @@ The [orientation comparison](../../explainer/index.html#literature/10) asks what
 
 The [symmetry comparison](../../explainer/index.html#literature/17) explains why a single unknown origin can preserve more information than unknown level phases. The [clock design comparison](../../explainer/index.html#literature/18) credits the counting arguments from additive combinatorics. The [calibration window](../../explainer/index.html#literature/19) separates finite-time accuracy from the guarantee over every start date.
 
+The [polygon comparison](../../explainer/index.html#literature/21) connects a classical distance problem to direction detection. The [population constraint](../../explainer/index.html#literature/22) limits how many dates can be separated. The [discrimination comparison](../../explainer/index.html#literature/23) explains which error bounds follow from earlier work.
+
 ### Does any of this establish the emergence of time?
 
 [Relational dynamics, measurement and intervention](../../explainer/index.html#literature/20) separates three questions that one stationary-state experiment can easily conflate. What changes conditional on the clock? What can an observer record? What determines which action can influence which later record?
@@ -521,3 +523,83 @@ The [three-clock tradeoff](../../explainer/index.html#emergence/105) concerns si
 The [internal intervention example](../../explainer/index.html#emergence/111) specifies exactly which preparation term may be replaced while holding everything else fixed. For a nonzero branch the new ground state agrees with the normalized selected branch. A zero-weight branch still permits a replacement even though conditioning is undefined. This illustrates how a family of laws contains information unavailable in one table of observations.
 
 A useful next test is to compare two independently controllable operations using the same preparations and records, hide the proposed order, and ask whether any reversed implementation can reproduce **all** the interventional probabilities. The allowed control operations, detector symmetries and memory resources must stay fixed in this comparison. A result in such a model would establish an operational distinction under its stated assumptions. The location of the controls and the source of any asymmetric boundary conditions would still need a physical explanation.
+
+## 21. Why a regular polygon enters the direction problem
+
+For an angle $a$, the chord between 1 and $e^{2ia}$ has length $2|\sin a|$. Under arbitrary common phase uncertainty the [two-input clock](../../explainer/index.html#emergence/427) pays for exactly this chord, with weight $|\rho_{ij}|^2$ on the ordered pair $(i,j)$. The half-angle matters. It is why *twice* the direction test's delay reappears in the calibrated dates.
+
+### The classical polygon comparison
+
+[Cohn and Kumar · math/0607446](https://arxiv.org/abs/math/0607446 "Universally optimal distribution of points on spheres") prove universal optimality for sharp configurations in Theorem 1.2. On a circle a regular $m$-gon for $m\ge 2$ has $\lfloor m/2\rfloor$ distinct inner products between different points and averages every nonconstant Fourier mode below $m$ to zero. This makes it sharp. Apply their result to the completely monotone potential $2-\sqrt{x}$ on squared chord lengths $0<x\le4$. Minimizing this energy maximizes the total chord length for equally weighted points. Summing the regular chords and dividing by $2m^2$ gives
+$$
+ c_m=\cot(\pi/(2m))/m.
+$$
+
+[Borodachov, Boyvalenkov, Dragnev, Hardin, Saff and Stoyanova · 2403.07457](https://arxiv.org/abs/2403.07457 "Energy bounds for weighted spherical codes and designs via linear programming") formulate the linear programming bound for weighted point sets in Theorem 2.1. Their pair weights are products $w_i w_j$. The proof uses the sign of the polynomial coefficients, nonnegative moments and a term for the diagonal weight. Those ingredients already explain why a bound can survive beyond equal point weights.
+
+### What the clock requires
+
+A mixed state's squared entries need not factor. The [formal circle lemma](../../explainer/index.html#emergence/517) works directly with a list of angles and nonnegative masses. It needs only the first $m-1$ nonconstant cosine moments of the doubled angles to be nonnegative, and at least $1/m$ of the mass on zero chords. The latter includes all coincidences. If $P$ is total mass, the result is
+$$
+ \sum_i w_i|\sin a_i|\le P c_m.
+$$
+The [polynomial proof](../../explainer/index.html#emergence/518) and [equality analysis](../../explainer/index.html#emergence/519) are a specific implementation of that method. For the clock, the moments are [overlaps of positive states](../../explainer/index.html#emergence/521) and the mass is the purity.
+
+**Candidate contribution.** At the stated diagonal threshold, extremal two-input direction accuracy is [equivalent to perfect separation of the doubled-delay dates](../../explainer/index.html#emergence/523). The [stability bounds](../../explainer/index.html#emergence/536) compare the loss in direction contrast with the sum of their overlaps. It is the operational identification and quantitative comparison that bear on time readout. The optimality of a regular polygon has classical precedent.
+
+## 22. Can a fixed spectrum carry that many distinguishable times?
+
+### A constraint already known for mixed states
+
+[Korzekwa, Czachórski, Puchała and Życzkowski · 1812.09083](https://arxiv.org/abs/1812.09083 "Distinguishing classically indistinguishable states and channels") study states with the same diagonal $p$. Proposition 4 gives the necessary condition
+$$
+ n\max_x p_x\le1
+$$
+for perfect discrimination, and the text immediately applies it to distinguishing times by an energy distribution. It holds for mixed states as well. Proposition 7 gives sufficiency for two labels or as many labels as basis elements when the states can be chosen freely with that diagonal.
+
+### Three different freedoms
+
+1. Choose any distinguishable states with the specified diagonal.
+2. Keep one density matrix and vary calibrated diagonal phases. Eigenvalues and entry magnitudes are then fixed too.
+3. Use time translations generated by one specified Hamiltonian. Every phase must now come from the same time.
+
+The [row bound](../../explainer/index.html#emergence/526) for the second problem is
+$$
+ n p_x^2\le(\rho^2)_{xx}.
+$$
+For a pure state this recovers the population constraint. For a mixed state, $\rho^2\le\rho$ gives the population constraint back after division by $p_x>0$. A diagonal uniform mixture can have tiny populations, yet its phases do nothing. Summing the row bounds gives $nD\le P$, with $D=\sum_x p_x^2$ and $P=\mathrm{Tr}(\rho^2)$. This scalar test also follows directly for a common diagonal by dropping the off-diagonal squares of the sum of orthogonal states.
+
+For a pure state the reciprocal $1/D$ is the effective dimension familiar from [Short and Farrelly · 1110.5759](https://arxiv.org/abs/1110.5759 "Quantum equilibration in finite time") when these are populations of distinct energies. Degenerate levels must be grouped for that interpretation. An effective dimension alone cannot specify an exactly readable calendar.
+
+### What a missing phase can cost
+
+The [regular band](../../explainer/index.html#emergence/527) realizes the full count on one time orbit. The [quadratic obstruction](../../explainer/index.html#emergence/539) keeps the populations, purity and available independent phases the same while changing their one-parameter relation. No choice of irregular dates then restores the full count on that grid. The [sixteen-date example](../../explainer/index.html#emergence/548) shows how close an imperfect list can still get.
+
+## 23. From pair overlap to a probability of reading the wrong date
+
+Let $P_i$ be rank-$r$ projections, $\rho_i=P_i/r$, and let $S$ sum $\mathrm{Tr}(\rho_i\rho_j)$ over **ordered distinct** pairs. The sum of conditional errors is $E$. For equal priors the error probability is $E/m$ for $m$ dates.
+
+### How much already follows from discrimination theory?
+
+[Li · 1508.06624](https://arxiv.org/abs/1508.06624 "Discriminating quantum states: the multiple Chernoff distance") uses a spectral overlap in Theorem 2 and Eqs. (4)–(5). Take the unnormalized hypotheses $A_i=\rho_i$. Only their positive eigenvalue $1/r$ contributes. The sum over unordered pairs becomes $rS/2$. For $m\ge2$ Eq. (5) gives $E\ge rS/[4(m-1)]$. The [direct lower bound](../../explainer/index.html#emergence/544) gives $E\ge rS/(2m)$.
+
+[Lee and Lami · 2609.28440](https://arxiv.org/abs/2609.28440 "Sharp pairwise reduction for quantum hypothesis testing") prove a sharp reduction to binary errors in Theorem 1. **Their Theorem 4 already implies the total upper bound used here.** Set the Chernoff powers to $1/2$ in Eq. (22). The coefficient on unordered pairs is then two, and
+$$
+ \mathrm{Tr}\sqrt{\rho_i}\sqrt{\rho_j}
+ =r\,\mathrm{Tr}(\rho_i\rho_j).
+$$
+This gives $E_{\mathrm{PGM}}\le rS$ for the pretty good measurement. Multiplying all hypotheses by $1/m$ divides the error and the right side by $m$.
+
+### Why keep the inverse reader?
+
+The [simple construction in Lean](../../explainer/index.html#emergence/543) needs one ordinary inverse. Put $A=\sum_i P_i$ and $F=2(I+A)^{-1}$. The effects $F P_i F$ leave a positive remainder which can go to any one label. This works without choosing a basis for the kernel. It preserves every Hamiltonian commuting with the inputs' support projections. Each conditional error is at most
+$$
+ L_i=\sum_{j\ne i}\mathrm{Tr}(P_j\rho_i).
+$$
+For comparison [Hayashi and Nagaoka · quant-ph/0206186](https://arxiv.org/abs/quant-ph/0206186 "General formulas for capacity of classical-quantum channels") give a general operator inequality in Lemma 2, Eq. (15). Substituting $S=P_i$, $T=A-P_i$ there and taking expectation in $\rho_i$ gives $4L_i$ at parameter one. That application leaves slack when the correct projector fixes the input.
+
+### The factor one has another short derivation
+
+For the square-root reader write $B=A^{-1/2}$ on the range, zero on the kernel. Every input is supported in the range. Positivity of $(B-I)P_i(B-I)$ gives success at least $2\,\mathrm{Tr}(B\rho_i)-1$. Apply the scalar tangent $x^{-1/2}\ge(3-x)/2$ to positive eigenvalues. This gives success at least $1-L_i$. Thus the coefficient alone is a deduction by familiar methods. The explicit resolvent and conservation proof give another route.
+
+[Montanaro · 1908.08312](https://arxiv.org/abs/1908.08312 "Pretty simple bounds on quantum state discrimination") treats worst-case mixed-state error using fidelities in Lemma 3. [Escobar and Pechan · 2508.19085](https://arxiv.org/abs/2508.19085 "Pretty Good Bounds on the worst-case Pretty Good Measurement") obtain quadratic loss at small maximum amplitude overlap for pure states in Theorem 3.1. Those fidelities differ from the mixed-state trace overlaps here. The clock application also optimizes the date list. It has to show that [every such list on the specified quadratic grid](../../explainer/index.html#emergence/545) pays a positive cost.
