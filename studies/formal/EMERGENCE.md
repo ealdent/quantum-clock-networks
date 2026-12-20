@@ -14886,3 +14886,40 @@ In either case the program clears denominators and checks the answer by direct i
 The scale slider changes all angles while keeping the ratios of $1-\cos z$ fixed. The optimal power is a property of that entire family as the scale shrinks. It stays unchanged when the slider moves. The list length and the port budget can change the power. At six steps, the [improvement from 21 to 15](../../explainer/index.html#emergence/671) means that the ratio of the two optimal gains eventually exceeds every fixed constant. The certificate calculation gives no crossover angle.
 
 **Files** [check_clock_degrees.py](check_clock_degrees.py)
+
+## 673. Two signs can agree without an absolute direction
+
+An observer might need only a **relation**. Two experiments each encode a fair sign in a quantum state. The signs are independent. The observer receives both systems and guesses whether their signs agree. A hidden basis acts on each experiment. Its choice is independent of the sign and may be adversarial. The two bases may be chosen separately.
+
+Suppose the best worst-basis success probabilities for reading the signs separately are $p$ and $q$. Define their biases $a=2p-1$ and $b=2q-1$. Then the exact optimal worst-basis probability of a correct comparison is
+$$
+ \boxed{(1+ab)/2}.
+$$
+The [comparison theorem](../../explainer/index.html#proof/ClockNetwork.ParityRead.comparison) allows two different binary experiments, mixed states, unequal dimensions and independent compact families of unitary frames closed under composition and containing identity. The two inputs are in a product state conditional on the signs and frames. The theorem imposes no restriction on the final joint measurement.
+
+### Why separate decisions suffice
+
+Compare the two optimal guesses. This is [one valid binary effect](../../explainer/index.html#proof/ClockNetwork.ParityRead.valid) on the joint system. It [respects the sum of the laws](../../explainer/index.html#proof/ClockNetwork.ParityRead.conserve) when the component tests conserve their own energies. Multiplying out the four sign cases gives [the product of the two biases](../../explainer/index.html#proof/ClockNetwork.ParityRead.agreement), even if a local test treats its two signs unequally.
+
+For known states, the comparison principle has a direct precedent in Hayashi, Hashimoto and Horibe, *Quantum-state comparison and discrimination*, equation (8). Here the frame may vary over a compact group and the two alphabets can differ. To see why there is no collective improvement, consider the signed differences of the two pairs of states.
+
+**Files** [ClockParityReadScore.lean](ClockParityReadScore.lean) · [ClockParityReadResult.lean](ClockParityReadResult.lean)
+
+## 674. Why no collective detector can beat the comparison
+
+Let $D$ be the first positive-label state minus its negative-label state. Write $N$ for the corresponding difference at the second experiment. The [comparison score](../../explainer/index.html#proof/ClockNetwork.ParityRead.factor) for a joint yes effect $T$, before changing bases, is
+$$
+ \tfrac12+\tfrac14\operatorname{Tr}
+  \big[T(D\otimes N)\big].
+$$
+Each difference is Hermitian and traceless. Take an invariant mean of the orbit of $D$ under the first frame group. Its optimal spectral sign rule commutes with the group and has [the same bias on every frame](../../explainer/index.html#proof/ClockNetwork.ParityRead.choose). Thus the [positive spectral mass](../../explainer/index.html#proof/ClockNetwork.ParityRead.bounded) of the mean cannot exceed the best single-experiment bias $a$.
+
+Write that mean as $P-Q$, where $P,Q$ are [positive with equal trace](../../explainer/index.html#proof/ClockNetwork.ParityRead.parts), at most $a$. Similarly write the second mean as $R-S$ with masses at most $b$. In their tensor product only the following positive terms can help the yes score.
+$$
+ P\otimes R+Q\otimes S.
+$$
+Their combined trace is at most $2ab$, even when one mean is zero. The [signed contribution](../../explainer/index.html#proof/ClockNetwork.ParityRead.signed) is no larger. Finally, compactness ensures there are [actual choices of the two bases](../../explainer/index.html#proof/ClockNetwork.ParityRead.both) at which the score is no higher than at the product of means. This gives the [upper bound](../../explainer/index.html#proof/ClockNetwork.ParityRead.adverse) for every detector.
+
+The arithmetic relies on independent frame choices. A shared unknown basis across the two experiments can carry correlations that cannot be removed one side at a time.
+
+**Files** [ClockParityReadMean.lean](ClockParityReadMean.lean) · [ClockParityReadSplit.lean](ClockParityReadSplit.lean) · [ClockParityReadLift.lean](ClockParityReadLift.lean) · [ClockParityReadBound.lean](ClockParityReadBound.lean)

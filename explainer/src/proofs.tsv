@@ -2584,3 +2584,9 @@ time	ClockLagProfileEvaluate	3,4,12,13,14	How are integer coefficients transferr
 time	ClockLagProfileNegative	3,4,12,13,14	Which degrees are impossible?	Four integer tables rule out the lower powers including degree eight at fourteen ports for six choices.
 time	ClockLagProfilePositive	3,4,12,13,14	Can the matching tests be checked without roundoff?	Six lists of integer coefficient triples have the required signs at every population and ratio.
 time	ClockLagProfileResult	3,4,12,13,14	Can additional ports improve the optimal exponent?	Exact every-cap classification for all seven prefixes, including power twenty-one versus fifteen at six possible spacings.
+time	ClockParityReadScore	3,4,12,13,14	How does a binary comparison reduce to a product?	The four input probabilities combine into a tensor product of signed differences, and the local agreement test respects additive conservation.
+time	ClockParityReadResult	3,4,12,13,14	Which comparison is optimal with two independent frames?	Optimal individual binary tests followed by an equality decision attain the exact minimax comparison probability.
+time	ClockParityReadMean	3,4,12,13,14	What limits the information in an invariant mean?	The sign test of a frame-averaged state difference has the same payoff at each frame.
+time	ClockParityReadSplit	3,4,12,13,14	Why can the signed matrix be split into two positive terms?	The spectral expansion gives equal trace and bounds both masses by the single-experiment bias.
+time	ClockParityReadLift	3,4,12,13,14	Does the bound use a physically unavailable averaged input?	A linear score with a fixed auxiliary system has an actual frame no better than the mixture.
+time	ClockParityReadBound	3,4,12,13,14	Can joint effects exploit the negative terms?	Positivity and the trace bounds control both surviving products even at zero bias.
