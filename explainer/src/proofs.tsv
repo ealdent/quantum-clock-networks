@@ -2042,3 +2042,9 @@ time	ClockEightGridChecks	3,4,12,13,14	How many conditions exclude the smaller s
 time	ClockEightGridSearch	3,4,12,13,14	Could some signed pattern of radius two work on fourths?	All five choices at each of six interior marks are ruled out in Lean.
 time	ClockEightGridExclude	3,4,12,13,14	Does the search cover every physical candidate?	Every grid at or below the proposed tolerance maps to one of the rejected patterns.
 time	ClockEightGridResult	3,4,12,13,14	What is the least denominator for any positive tolerance at eight levels?	The exact cutoff has separate regimes for fourths and fifths, with strict displacement bounds.
+time	ClockEpochPeriodRoots	3,4,12,13,14	How can a finite set of dates remove unequal frequencies exactly?	Use equally spaced phases and frequency labels shorter than the date count.
+time	ClockEpochPeriodAverage	3,4,12,13,14	What does averaging those dates do to a Born score?	Keep the entries of equal frequency and bound the score by its positive spectral weight.
+time	ClockEpochPeriodScore	3,4,12,13,14	What does the average imply for the two possible directions?	Every effect has an unfavorable date on the same list.
+time	ClockEpochPeriodLadder	3,4,12,13,14	How many dates are sufficient on a ladder?	One more than twice its span in grid steps.
+time	ClockEpochPeriodResult	3,4,12,13,14	When does a finite time window impose the all-time optimum?	One period of uncertainty suffices and a conserving effect attains the value throughout.
+time	ClockEpochPeriodLottery	3,4,12,13,14	Can an independent random wait or delay evade this bound?	The bound holds at one date for the mixture and is attained separately on each ticket.

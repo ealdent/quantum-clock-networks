@@ -107,7 +107,8 @@
     [498, "Two copies"], [499, "Cancel rows"], [500, "Missing mode"], [501, "Weak Sidon"],
     [502, "Integer pairs"], [503, "Eight levels"],
     [504, "Positive gaps"],
-    [505, "Fourths"], [506, "Exact grid"]
+    [505, "Fourths"], [506, "Exact grid"],
+    [507, "One period"], [508, "Random waits"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

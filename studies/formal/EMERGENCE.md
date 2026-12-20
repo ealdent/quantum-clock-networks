@@ -11133,3 +11133,33 @@ The [cutoff theorem](../../explainer/index.html#proof/ClockNetwork.EightGrid.cut
 The optimization asks whether retuning can eliminate all exact two-preparation reports. It allows a nonzero chance of abstaining. It does not bound the error of an approximate reader on a limited time window. For that distinction, see the [detuning experiment](../../explainer/index.html#time?lab=band).
 
 **Files** [ClockEightGridResult.lean](ClockEightGridResult.lean)
+
+## 507. How long can uncertainty in the start time matter?
+
+For two clock preparations the best guaranteed forced-choice success over *all* start times has an exact [spectral formula](../../explainer/index.html#emergence/431). Suppose the local levels lie on a grid of spacing $1/D$ between zero and $d-1$. A single window of possible start times already enforces this optimum. Take any origin $c$ and put
+$$
+\begin{aligned}
+ P&=2\pi D,\\
+ m&=2D(d-1)+1,\\
+ t_k&=c+ kP/m,\quad 0\le k<m.
+\end{aligned}
+$$
+All these [dates](../../explainer/index.html#proof/ClockNetwork.EpochPeriod.inside) lie in $[c,c+P)$. The [same finite list](../../explainer/index.html#proof/ClockNetwork.EpochPeriod.minimax) works for every delay and every competing binary reader. At least one date brings its fair success down to the all-time value or below. One of the two signs fares at least as poorly there. A separately conserving detector for the prescribed delay reaches the optimum at **every** date and sign on a stationary input.
+
+**Why one period suffices.** The sum frequency at the two inputs has integer label between zero and $m-1$ after multiplication by $D$. Different labels are distinct modulo $m$. Averaging the phases over these dates [cancels every cross term](../../explainer/index.html#proof/ClockNetwork.EpochPeriod.remove) except those with equal sum frequencies. This gives the [same pinching](../../explainer/index.html#proof/ClockNetwork.EpochPeriod.average) as averaging over a whole period. The positive spectral subspace of the pinched difference bounds the score.
+
+The window is an uncertainty set for the initial time. There is no requirement to wait an entire period in an individual run. $P$ is a sufficient length. A spectrum with further arithmetic structure may have a smaller period.
+
+**Files** [ClockEpochPeriodRoots.lean](ClockEpochPeriodRoots.lean) · [ClockEpochPeriodAverage.lean](ClockEpochPeriodAverage.lean) · [ClockEpochPeriodScore.lean](ClockEpochPeriodScore.lean) · [ClockEpochPeriodLadder.lean](ClockEpochPeriodLadder.lean) · [ClockEpochPeriodResult.lean](ClockEpochPeriodResult.lean)
+
+## 508. Random waits still face one common unfavorable date
+
+Let a finite ticket $j$ select a known initial wait $u_j$, a signed-delay magnitude $s_j$ and a binary effect. The ticket has probability $w_j$ independent of the true origin and direction. Write $p(s)$ for the [all-time optimum](../../explainer/index.html#emergence/431) at delay $s$. The [exact value](../../explainer/index.html#proof/ClockNetwork.EpochPeriod.lottery) of the randomized experiment on any one-period window is
+$$
+ \sum_j w_j p(s_j).
+$$
+For each ticket, translating the whole list by $u_j$ preserves the phase cancellation. Sum the fair-score inequalities over tickets **before** choosing a bad date. This yields one underlying date, and one sign at that date, for the whole lottery. The date is allowed to depend on the strategy. It is independent of the realized ticket.
+
+The matching choice [uses the optimal reader](../../explainer/index.html#proof/ClockNetwork.EpochPeriod.attain) for each selected delay. If the distribution is itself free, the weighted value cannot exceed the supremum over single delays. This comparison permits arbitrary classical coordination of the waits and the effects. It assumes two fresh inputs and no prior observation that reveals the start time.
+
+**Files** [ClockEpochPeriodLottery.lean](ClockEpochPeriodLottery.lean)

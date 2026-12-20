@@ -152,6 +152,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | What is the exact eight-level grid radius? | [Pair comparisons](ClockPairGridCriterion.lean), [kernel check](ClockPairGridObstruction.lean), [minimum](ClockPairGridOptimal.lean) |
 | How coarse can a three-preparation grid be at rank two? | [Repeated gaps](ClockPairSpanGaps.lean), [denominator bound](ClockPairSpanBound.lean) |
 | What if the eight-level ladder may move by a whole step or more? | [Kernel search](ClockEightGridSearch.lean), [exact answer at all tolerances](ClockEightGridResult.lean) |
+| How long a start-time window already enforces the all-time sign bound? | [Finite period](ClockEpochPeriodResult.lean), [random waits and delays](ClockEpochPeriodLottery.lean) |
 | How much success does a single operator lose? | [Sharp bound](ClockCloningSingleResult.lean), [six levels](ClockCloningSingleSix.lean), [coherent combinations](check_clock_single.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.
