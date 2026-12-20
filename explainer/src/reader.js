@@ -143,7 +143,8 @@
     [603, "Conserving frames"], [604, "Physical calendars"], [605, "Sharp physical bounds"],
     [606, "Real delays"], [607, "Odd moments"], [608, "Symmetric energies"],
     [609, "Short delays"], [610, "Three dates"],
-    [611, "Three-port optimum"], [612, "Short-delay advantage"]
+    [611, "Three-port optimum"], [612, "Short-delay advantage"],
+    [613, "Uniform midpoint"], [614, "All short lists"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

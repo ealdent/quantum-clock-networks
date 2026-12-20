@@ -2401,3 +2401,13 @@ time	ClockOddScoreAdverse	3,4,12,13,14	Could a more general effect in the larger
 time	ClockOddScoreOptimum	3,4,12,13,14	What is the guaranteed success on three stationary pairs?	The exact value holds for every common origin, with a conserving adverse frame and an unrestricted measurement upper bound.
 time	ClockOddScoreLimit	3,4,12,13,14	Which power of a short delay controls the optimal advantage?	The exact limit separates the first odd moment from an explicit function of the two gaps.
 time	ClockOddScoreMidpoint	3,4,12,13,14	Which split gives the largest leading signal?	Equal spacing uniquely maximizes the coefficient at fixed total duration.
+time	ClockOddBendDerivative	3,4,12,13,14	How do energy moments enter derivatives of the overlap?	Two real derivatives multiply the weights by minus the energy squared.
+time	ClockOddBendCurve	3,4,12,13,14	What changes when the middle date shifts?	The two gaps vary in opposite directions with total span fixed.
+time	ClockOddBendFactor	3,4,12,13,14	Can the Taylor argument handle a moving split?	Factor the span power exactly with a continuous coefficient at each zero-span point.
+time	ClockOddBendTaylor	3,4,12,13,14	How is division at a vanishing gap justified?	The remainder extends at zero before composition with the scaled gap.
+time	ClockOddBendOrders	3,4,12,13,14	Which terms control the curvature?	The first derivative stays real in the expansion through order m minus two. The second derivative supplies the first imaginary term.
+time	ClockOddBendUniform	3,4,12,13,14	What is the surviving contribution as a function of the split?	Only the two second derivatives contribute at the reduced order.
+time	ClockOddBendConcavity	3,4,12,13,14	Why can a single radius work for every placement?	Compactness keeps the signed curvature negative across the full range of fractions.
+time	ClockOddBendSplit	3,4,12,13,14	How does curvature settle the comparison?	Symmetry, strict concavity and zero endpoints imply positivity and a unique midpoint maximum.
+time	ClockOddBendTiming	3,4,12,13,14	Can a moving unequal split ever beat the midpoint at arbitrarily short spans?	One radius per asymmetric source guarantees strict midpoint optimality against every interior alternative.
+time	ClockOddBendCalendar	3,4,12,13,14	Must the interval shrink as more dates or repeats are allowed?	The same radius covers all finite calendars in it. Any short increasing triple suffices.

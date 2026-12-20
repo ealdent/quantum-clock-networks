@@ -13697,3 +13697,48 @@ Both factors are positive. In particular for equal gaps $t$ with $M_3\ne0$, the 
 At fixed total $u+v$, strict convexity of the power forces $u^m+v^m$ to its unique minimum at $u=v$. So an equal split [maximizes the leading coefficient](../../explainer/index.html#proof/ClockNetwork.OddScore.strict). Against any one fixed unequal split, equal spacing [wins strictly](../../explainer/index.html#proof/ClockNetwork.OddScore.unequal) for all sufficiently small positive scales. Comparing two limits this way allows the required scale to depend on the competing split.
 
 **Files** [ClockOddScoreLimit.lean](ClockOddScoreLimit.lean) · [ClockOddScoreMidpoint.lean](ClockOddScoreMidpoint.lean)
+
+## 613. One short interval for all placements
+
+The [fixed-ratio result](../../explainer/index.html#emergence/612) left a loophole. A competing split could move toward the midpoint or an endpoint as the total span $s$ shrinks, beyond what the leading-coefficient comparison alone decides.
+
+**There is a single positive radius for each asymmetric source.** For [every span](../../explainer/index.html#proof/ClockNetwork.OddBend.radius) $0<s\le\delta$, every interior placement $0<u<s$ in the list $(0,u,s)$ gives success strictly above chance. The midpoint uniquely maximizes the [exact success](../../explainer/index.html#proof/ClockNetwork.OddBend.actual) there.
+
+### Hold the total span fixed
+
+Use the centered amplitude $A$ from [the spectral law](../../explainer/index.html#emergence/606). Set
+$$
+ B_s(u)=A(u)A(s-u)\overline{A(s)} .
+$$
+Write $m=2k+3$ for the first nonzero odd order, $n=m-2$ and $K=(-1)^k M_m/n!$. We study $K\Im B_s(u)$. Its [second derivative](../../explainer/index.html#proof/ClockNetwork.OddBend.twice) has three contributions inside the factor $\overline{A(s)}$,
+$$
+ \begin{aligned}
+ &A''(u) A(s-u)\\
+ &+A(u) A''(s-u)\\
+ &-2A'(u) A'(s-u).
+ \end{aligned}
+$$
+Multiplying spectral weights by the energy differentiates $A$ up to a factor $\mathrm i$. Multiplying twice [lowers the odd order](../../explainer/index.html#proof/ClockNetwork.OddBend.shifted) by two. Through degree $n$, the imaginary parts of $A$ and $A'$ vanish in the Taylor expansion. The surviving part of $\Im A''(u)$ is $-Ku^n$.
+
+### Why the endpoints are safe
+
+Put $u=rs$ with $0\le r\le1$. [Factor out](../../explainer/index.html#proof/ClockNetwork.OddBend.curvature) $s^n$ from $\Im B_s''(rs)$. The quotient extends continuously at $s=0$ with value
+$$
+ -K\big(r^n+(1-r)^n\big).
+$$
+The sum in parentheses is positive even at $r=0,1$. After multiplying by $K$ the result is strictly negative. Compactness of the fractions [keeps this sign](../../explainer/index.html#proof/ClockNetwork.OddBend.negative) for one common short interval. Thus the signed graph is [strictly concave](../../explainer/index.html#proof/ClockNetwork.OddBend.concave), zero at the endpoints and symmetric under $u\leftrightarrow s-u$. It is positive inside with a [unique midpoint maximum](../../explainer/index.html#proof/ClockNetwork.OddBend.best). Dividing by $|K|\sqrt3$ gives the physical advantage.
+
+**Files** [ClockOddBendDerivative.lean](ClockOddBendDerivative.lean) · [ClockOddBendCurve.lean](ClockOddBendCurve.lean) · [ClockOddBendFactor.lean](ClockOddBendFactor.lean) · [ClockOddBendTaylor.lean](ClockOddBendTaylor.lean) · [ClockOddBendOrders.lean](ClockOddBendOrders.lean) · [ClockOddBendUniform.lean](ClockOddBendUniform.lean) · [ClockOddBendConcavity.lean](ClockOddBendConcavity.lean) · [ClockOddBendSplit.lean](ClockOddBendSplit.lean)
+
+## 614. A local law independent of list size
+
+For each fixed finite pure source there is a $\delta>0$ such that **every finite calendar** inside an interval of length $\delta$ obeys the same [if and only if](../../explainer/index.html#proof/ClockNetwork.OddBend.all_lists). A strict direction advantage is possible exactly when
+
+- the occupied energies are asymmetric about their mean, and
+- there are at least three distinct dates.
+
+Select an increasing triple and subtract its first date. Its exact [success](../../explainer/index.html#proof/ClockNetwork.OddBend.score) exceeds half by the [uniform curvature result](../../explainer/index.html#emergence/613). The other readings can be ignored. A [short triple suffices](../../explainer/index.html#proof/ClockNetwork.OddBend.detect) even if other dates lie far away. The proof places no bound on the number of labels or repeats.
+
+The interval depends on the source. The proof gives existence, with no numerical prescription for the largest interval. It also gives no fixed margin above chance. Bringing two dates together makes the advantage vanish. This explains how tightly clustered readings can in principle orient a clock even when a [coarse grid](../../explainer/index.html#emergence/591) hides the direction for many ticks.
+
+**Files** [ClockOddBendTiming.lean](ClockOddBendTiming.lean) · [ClockOddBendCalendar.lean](ClockOddBendCalendar.lean)
