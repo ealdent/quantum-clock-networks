@@ -2761,3 +2761,19 @@ time	ClockDateLimitStationary	3,4,12,13,14	What is the exact stationary four-dat
 time	ClockDateLimitShort	3,4,12,13,14	Can one or two readings compete?	A two-element permutation is an involution. The optimum for three dates is attained at the central triangle.
 time	ClockDateLimitMinimum	3,4,12,13,14	How many distinct dates are necessary to beat the best triple?	The least number is five for every maximally delayed clock in dimension at least three.
 time	ClockDateLimitBoundary	3,4,12,13,14	In which dimensions can a strict improvement fit?	Distinguish an exhausted three-date window, a full five-date window and a strict subset of a longer one.
+time	ClockRepeatDateIdentity	3,4,12,13,14	What finite identities will certify the optimum?	Convolution, real coefficients, squared norms, and their transformation under relabelling.
+time	ClockRepeatDateCounting	3,4,12,13,14	How many permutations have a given pair of images?	Sum over two distinct images with multiplicity two.
+time	ClockRepeatDateTable	3,4,12,13,14	How small a table suffices?	Evaluate two products and two squared norms by ordinary integer reduction.
+time	ClockRepeatDateCertificate	3,4,12,13,14	Why do the signed edges satisfy the cubic identity?	Transport the table to convolution on the permutation group.
+time	ClockRepeatDateImage	3,4,12,13,14	How can the two copies be identified?	List image patterns after merging the duplicate labels.
+time	ClockRepeatDateOverlap	3,4,12,13,14	Which products carry an imaginary component?	Extract the signed triangle for a doubled input.
+time	ClockRepeatDateTranslate	3,4,12,13,14	How does the cubic identity pass to the output?	Apply the permutation contraction to a signed sum of translated test kets.
+time	ClockRepeatDateAdverse	3,4,12,13,14	What can any joint measurement guarantee?	Combine the output relation, contraction and Cauchy–Schwarz.
+time	ClockRepeatDateAlgebra	3,4,12,13,14	How does convolution become a matrix identity?	The signed permutation operator is skew-adjoint and conserves total energy.
+time	ClockRepeatDateProjection	3,4,12,13,14	Which binary test should the reader use?	Take the positive spectral projector of a normalized signed sum.
+time	ClockRepeatDatePayoff	3,4,12,13,14	Does the detector attain the upper bound?	Evaluate the difference of its two responses and orient the binary labels.
+time	ClockRepeatDateCopies	3,4,12,13,14	Does the optimum depend on the port names?	Transport the score through relabelling and isometries.
+time	ClockRepeatDateCalendar	3,4,12,13,14	Which four-input schedules strictly improve the triple?	Every repeated schedule is decided by coverage of the central triangle.
+time	ClockRepeatDatePhysical	3,4,12,13,14	Does the exact score survive an unknown real start?	Transfer both inequalities to independent stationary pairs.
+time	ClockRepeatDateMinimum	3,4,12,13,14	How many inputs are needed when repetitions are allowed?	Exclude all shorter lists and double one central date.
+time	ClockRepeatDatePeak	3,4,12,13,14	Which clocks attain the sharp four-input maximum?	Combine the schedule criterion with the same two optimal oriented classes.

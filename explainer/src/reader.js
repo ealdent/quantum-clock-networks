@@ -186,7 +186,8 @@
     [729, "Joint effects"], [730, "Permutation sums"], [731, "A norm bound"],
     [732, "An isolated cycle"], [733, "Exact cycle scores"],
     [734, "Four distinct dates"], [735, "Two overlap patterns"], [736, "Cycle attenuation"],
-    [737, "Stationary four-date law"], [738, "The minimum is five"]
+    [737, "Stationary four-date law"], [738, "Five distinct dates"],
+    [739, "One duplicated ray"], [740, "Four-input detector"], [741, "Four copies or five dates?"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

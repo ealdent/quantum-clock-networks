@@ -16001,6 +16001,78 @@ $$
 
 This proves a [minimum of five](../../explainer/index.html#proof/ClockNetwork.DateLimit.minimum) to improve strictly. Every four-input upper bound allows unrestricted effects. The five-input witness conserves additive energy. For $d=2$ [no improvement](../../explainer/index.html#proof/ClockNetwork.DateLimit.possible) with distinct dates fits in the first window. At $d=3$ improvement requires every date. At $d\ge4$ a [proper subset](../../explainer/index.html#proof/ClockNetwork.DateLimit.subset) suffices.
 
-The minimum concerns the number of distinct dates in a fixed schedule. The formula for $p_5$ is a guaranteed value. Optimizing the five-date measurement or the whole window, allowing repeated dates, and choosing a schedule by lottery are separate questions.
+The minimum concerns the number of distinct dates in a fixed schedule. The formula for $p_5$ is a guaranteed value. [Repeating a date](../../explainer/index.html#emergence/741) changes this minimum. Optimizing the five-date measurement, using the whole window and choosing a schedule by lottery are separate questions.
 
 **Files** [ClockDateLimitShort.lean](ClockDateLimitShort.lean) · [ClockDateLimitMinimum.lean](ClockDateLimitMinimum.lean) · [ClockDateLimitBoundary.lean](ClockDateLimitBoundary.lean)
+
+## 739. Why a second copy changes the answer
+
+**Give the reader a fourth independently prepared input.** Using a new date can at best tie the best triple. Repeating one of the central dates instead gives a larger score. This distinction holds even in two dimensions, where only three dates fit.
+
+The calculation works for any three unit kets $A,B,C$ and a second hypothesis with conjugate Gram matrix. Let $u$ be the product in order $A,A,B,C$, and $v$ its counterpart. Write
+$$
+ c=\operatorname{Im}\big(
+ \langle A,B\rangle\langle B,C\rangle\langle C,A\rangle\big).
+$$
+Number ports from zero. In the difference of [closed products](../../explainer/index.html#emergence/731) only a directed edge between the two singletons can matter. More precisely the [overlap calculation](../../explainer/index.html#proof/ClockNetwork.RepeatDate.overlap) gives $x(p)=2ic\,h(p)$, where
+$$
+ h(p)=[p(3)=2]-[p(2)=3].
+$$
+The two equal kets leave [twelve image lists](../../explainer/index.html#proof/ClockNetwork.RepeatDate.lists). For example, if $p(3)=2$ and $p(2)\ne3$, the product goes through the three different kets in cyclic order. The reverse direction conjugates it. Using both edges or neither gives a real product.
+
+### A short certificate for 24 permutations
+
+Let $(h*h)(k)=\sum_p h(p)h(p^{-1}k)$. The images $i=p(2)$ and $j=p(3)$ can be any distinct pair, [each twice](../../explainer/index.html#proof/ClockNetwork.RepeatDate.count). Grouping by this pair gives $D=h*h$ with
+$$
+\begin{aligned}
+ D(p)&=4-2[j=2]-2[i=3]\\
+ &\quad-6[i=2]-6[j=3].
+\end{aligned}
+$$
+The same [finite table](../../explainer/index.html#proof/ClockNetwork.RepeatDate.table) gives $D*h=-32h$, $\|h\|_2^2=8$ and $\|D\|_2^2=256$. Lean checks the [certificate](../../explainer/index.html#proof/ClockNetwork.RepeatDate.certificate) with integer arithmetic. It also checks how the identities transform under [port relabelling](../../explainer/index.html#proof/ClockNetwork.RepeatDate.Rule.relabel).
+
+**Files** [ClockRepeatDateIdentity.lean](ClockRepeatDateIdentity.lean) · [ClockRepeatDateCounting.lean](ClockRepeatDateCounting.lean) · [ClockRepeatDateTable.lean](ClockRepeatDateTable.lean) · [ClockRepeatDateCertificate.lean](ClockRepeatDateCertificate.lean) · [ClockRepeatDateImage.lean](ClockRepeatDateImage.lean) · [ClockRepeatDateOverlap.lean](ClockRepeatDateOverlap.lean)
+
+## 740. A sharp detector for four inputs
+
+**Upper bound.** For any joint binary effect use the [averaged sign observable](../../explainer/index.html#emergence/729). Write $y$ for its output vector in the [permutation contraction](../../explainer/index.html#emergence/731), and $x=2ic\,h$ for the input from the [preceding calculation](../../explainer/index.html#emergence/739). The convolution identity $D*x=-32x$ [transfers](../../explainer/index.html#proof/ClockNetwork.RepeatDate.relation) to $(D*y)(1)=-32y(1)$. Indeed, put the linear combination $D+32\delta_1$ of inverse translates in the test kets. Its input vanishes at every permutation, so its output vanishes as well. Thus
+$$
+\begin{aligned}
+ 32|y(1)| &\le \|D\|_2\|y\|_2\\
+ &\le 16\sqrt{32}\,|c|.
+\end{aligned}
+$$
+Some actual common frame gives [success at most](../../explainer/index.html#proof/ClockNetwork.RepeatDate.upper) $1/2+|c|/\sqrt2$. This includes every unrestricted joint effect.
+
+**A matching projector.** Use the permutation matrices $P_p$ with convention $\langle u,P_pu\rangle=\prod_i\langle F_{p(i)},F_i\rangle$. Set
+$$
+\begin{aligned}
+ A&=\sum_p h(p)P_p,\\
+ R&=-i A/\sqrt{32},\\
+ M&=(R^2+R)/2.
+\end{aligned}
+$$
+Since $A$ is [skew-adjoint](../../explainer/index.html#proof/ClockNetwork.RepeatDate.skew) and [satisfies](../../explainer/index.html#proof/ClockNetwork.RepeatDate.cubic) $A^3=-32A$, $R$ has eigenvalues in $\{-1,0,1\}$. Its positive projector $M$ [conserves](../../explainer/index.html#proof/ClockNetwork.RepeatDate.allowed) the sum of any identical local energies. The $R^2$ term cancels between the hypotheses and the linear term gives the [same score](../../explainer/index.html#proof/ClockNetwork.RepeatDate.constant) in every common frame. Swap answers if $c<0$. This attains the bound even after an [isometric embedding](../../explainer/index.html#proof/ClockNetwork.RepeatDate.value_copies).
+
+**Files** [ClockRepeatDateTranslate.lean](ClockRepeatDateTranslate.lean) · [ClockRepeatDateAdverse.lean](ClockRepeatDateAdverse.lean) · [ClockRepeatDateAlgebra.lean](ClockRepeatDateAlgebra.lean) · [ClockRepeatDateProjection.lean](ClockRepeatDateProjection.lean) · [ClockRepeatDatePayoff.lean](ClockRepeatDatePayoff.lean) · [ClockRepeatDateCopies.lean](ClockRepeatDateCopies.lean)
+
+## 741. Four copies or five distinct dates?
+
+**Every delayed clock, every dimension $d\ge2$.** Set $t=d-1$ and let $S=|\operatorname{Im}T|$. Within a translated first informative block, choose four independent inputs, at fixed dates with repetitions allowed. The [logical result](../../explainer/index.html#proof/ClockNetwork.RepeatDate.logical) and [stationary result](../../explainer/index.html#proof/ClockNetwork.RepeatDate.shell) give the same minimax scores, including at an unknown common real start.
+
+- Four different dates follow the [distinct-date law](../../explainer/index.html#emergence/736). They can tie $p_3=1/2+S/\sqrt3$.
+- A repeated date leaves at most three different dates. Missing a member of $s,s+t,s+2t$ gives chance.
+- Using all three and doubling any one of them gives the [four-input optimum](../../explainer/index.html#proof/ClockNetwork.RepeatDate.best_schedule)
+$$
+ p_4^*=\tfrac12+S/\sqrt2 .
+$$
+Only those schedules strictly improve on $p_3$. Thus the minimum number of inputs for improvement is [four](../../explainer/index.html#proof/ClockNetwork.RepeatDate.minimum) with independent repetitions and [five](../../explainer/index.html#emergence/738) with distinct dates when $d\ge3$. Repeating a preparation requires a new input. A single unknown ket cannot be counted twice.
+
+Across clocks the [sharp maximum](../../explainer/index.html#proof/ClockNetwork.RepeatDate.universal) is $1/2+M_d/\sqrt2$, [attained](../../explainer/index.html#proof/ClockNetwork.RepeatDate.attain) at the same [two oriented classes](../../explainer/index.html#emergence/722) that maximize the three-port signal. At [six dimensions](../../explainer/index.html#proof/ClockNetwork.RepeatDate.six) this is
+$$
+ \tfrac12+\tfrac{27\sqrt2}{512}
+ \simeq 0.5745776683 .
+$$
+These are fixed schedules. The exact optimal score for the entire block with one copy at each date remains open in general.
+
+**Files** [ClockRepeatDateCalendar.lean](ClockRepeatDateCalendar.lean) · [ClockRepeatDatePhysical.lean](ClockRepeatDatePhysical.lean) · [ClockRepeatDateMinimum.lean](ClockRepeatDateMinimum.lean) · [ClockRepeatDatePeak.lean](ClockRepeatDatePeak.lean)
