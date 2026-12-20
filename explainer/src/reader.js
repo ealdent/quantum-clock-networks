@@ -91,7 +91,8 @@
     [449, "Row circuits"], [450, "One shifted column"],
     [451, "Exact copy count"], [452, "Determinant test"], [453, "Canceling phases"],
     [454, "Sharp examples"], [455, "Two quiet halves"],
-    [456, "Hidden modes"], [457, "Band cost"]
+    [456, "Hidden modes"], [457, "Band cost"],
+    [458, "Equal sums"], [459, "Canceling modes"], [460, "Overlapping intervals"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

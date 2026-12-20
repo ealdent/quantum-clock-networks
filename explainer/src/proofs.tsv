@@ -1905,3 +1905,15 @@ time	ClockBandClockRange	3,4,12,13,14	Which amplitudes are in its range?	Every s
 time	ClockBandClockPrivate	3,4,12,13,14	Can a single clock read out the phase?	Both partial traces are maximally mixed after any diagonal rotation.
 time	ClockBandClockInterpolate	3,4,12,13,14	How can every small set of rows be independent?	Interpolate on up to r distinct nodes and keep all unmatched coordinates zero.
 time	ClockBandClockThreshold	3,4,12,13,14	What is the copy cost for a uniform Fourier band?	The state has rank r and arbitrary common phase uncertainty gives exact minimum r plus one.
+time	ClockBandFilterQuarter	3,4,12,13,14	What distinguishes the two signs?	Correcting the trial sign at a quarter-turn leaves either one or the alternating sign.
+time	ClockBandFilterLayout	3,4,12,13,14	How is a common starting phase isolated?	Slide a length 2r plus one interval along each equal-sum line. Every fixed position within the intervals is counted injectively.
+time	ClockBandFilterStep	3,4,12,13,14	Can three samples cancel an unwanted phase?	A normalized positive quadratic kills the pair of reflected phases with the chosen real part.
+time	ClockBandFilterArc	3,4,12,13,14	How many such factors are needed?	Each allowed real part appears among the r nonnegative cosines.
+time	ClockBandFilterConvolution	3,4,12,13,14	How are the weights combined?	Take products of the ternary coefficients, grouped by their total offset.
+time	ClockBandFilterAccuracy	3,4,12,13,14	How much of the desired amplitude remains?	The gain is at least the cosine of the arc radius raised to the rank.
+time	ClockBandFilterWeights	3,4,12,13,14	Why are the two phase corrections orthogonal?	The alternating weighted sum vanishes, and the weights sum to one.
+time	ClockBandFilterBessel	3,4,12,13,14	Do the two signs fit in one interval?	Bessel's inequality gives the two-outcome bound before summing intervals.
+time	ClockBandFilterCollect	3,4,12,13,14	What probabilities does a collection of amplitudes produce?	The mean is the sum of squared moduli, with an explicit matrix formula.
+time	ClockBandFilterOverlap	3,4,12,13,14	Why are overlapping windows safe?	At fixed offset their coordinates are distinct, so the full sum is contractive.
+time	ClockBandFilterDevice	3,4,12,13,14	Does the remainder define a physical outcome?	The two effects and their complement form a POVM and preserve diagonal quantities constant in each interval.
+time	ClockBandFilterPhysical	3,4,12,13,14	Can the detector be used without a time reference?	It commutes with the energy on each input and with the generator of the common phase.

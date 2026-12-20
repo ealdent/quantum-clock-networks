@@ -10368,3 +10368,67 @@ The observer knows which modes are possible and their weights. It has no access 
 The interpolation test relies on exact nonvanishing. It says nothing about the probability of a report when the selected Vandermonde matrix is near singular.
 
 **Files** [ClockBandClockInterpolate.lean](ClockBandClockInterpolate.lean) · [ClockBandClockThreshold.lean](ClockBandClockThreshold.lean)
+
+## 458. Which phases survive an unknown starting time?
+
+Keep the [same source](../../explainer/index.html#emergence/456) with $d\ge 4r$ and $r\ge1$. Change just the uncertainty model. The two preparations now start at the same unknown time $t$. There is no additional arbitrary diagonal phase. In port order they represent $t$ and $t\pm\pi/2$. Each level $j$ advances by the phase $e^{\mathrm i j t}$. Each source draws its hidden mode independently.
+
+**Group equal sums.** Write $|a,b\rangle$ here for a pair of matched labels $|a,a\rangle\otimes|b,b\rangle$ on the two preparations. Within each group use positions
+$$
+ (a,b)=(h+2r-j,\ g+j)
+$$
+for $0\le j\le2r$. The [starting indices](../../explainer/index.html#proof/ClockNetwork.BandFilter.count) $h,g$ each range from zero through $d-2r-1$. The sum $a+b=h+g+2r$ stays [fixed](../../explainer/index.html#proof/ClockNetwork.BandFilter.fixed_sum), so all these positions acquire the same unknown phase.
+
+**Two possible signs.** Within a group, modes $m,l$ contribute a factor $z^j$ where $z=\zeta^{l-m}$. To test a label $f=\pm1$ multiply each amplitude by $e^{-\mathrm i f j\pi/2}$. This leaves the phase of the delayed port at $g$ as a common factor. The factors that vary with $j$ are then
+$$
+\begin{cases}
+ z^j & \text{if the label is right},\\
+ (-z)^j & \text{if it is wrong}.
+\end{cases}
+$$
+
+A weighted sum can cancel the second case without learning either hidden mode. Under arbitrary rephasing, the additional factor $D_a D_b$ can depend on $j$ and invalidate this interference.
+
+**Files** [ClockBandFilterQuarter.lean](ClockBandFilterQuarter.lean) · [ClockBandFilterLayout.lean](ClockBandFilterLayout.lean)
+
+## 459. Cancel every unwanted mode with positive weights
+
+All the [ratios](../../explainer/index.html#emergence/458) $z$ have modulus one. The [list of real parts](../../explainer/index.html#proof/ClockNetwork.BandFilter.index) is $c_k=\cos(2\pi k/d)$ for $0\le k<r$. They are nonnegative when $d\ge4r$. For each value build a quadratic
+$$
+ B_c(w)=\frac{1+2cw+w^2}{2(1+c)}.
+$$
+Its coefficients are nonnegative and sum to one. For unit $z$ the [identity](../../explainer/index.html#proof/ClockNetwork.BandFilter.value)
+$$
+ B_c(z)=z\,\frac{c+\operatorname{Re}z}{1+c}
+$$
+has two consequences. Setting $c=\operatorname{Re}z$ gives $B_c(-z)=0$. For every $c\ge0$ we have $|B_c(z)|\ge\operatorname{Re}z$.
+
+**Use the whole product.** Set
+$$
+ P(w)=\prod_{k=0}^{r-1} B_{c_k}(w)=\sum_{j=0}^{2r}p_j w^j.
+$$
+Every allowed ratio has a [killing factor](../../explainer/index.html#proof/ClockNetwork.BandFilter.rejects) at $-z$. At the desired phase the product has [gain](../../explainer/index.html#proof/ClockNetwork.BandFilter.transmitted)
+$$
+ |P(z)|\ge\cos(2\pi r/d)^r .
+$$
+
+Lean indexes each product coefficient before collecting equal powers. A path chooses a degree zero, one or two in each factor. Its weight is the product of the chosen coefficients, and its offset $j$ is their total degree. All paths with that offset contribute to the **same amplitude**. Randomly choosing a single path would erase the cancellation.
+
+**Files** [ClockBandFilterStep.lean](ClockBandFilterStep.lean) · [ClockBandFilterArc.lean](ClockBandFilterArc.lean) · [ClockBandFilterConvolution.lean](ClockBandFilterConvolution.lean) · [ClockBandFilterAccuracy.lean](ClockBandFilterAccuracy.lean)
+
+## 460. Why overlapping intervals give a valid measurement
+
+For each [starting pair](../../explainer/index.html#emergence/458) $h,g$ and direction $f$, the detector measures a linear amplitude. For a vector $u$ its value is
+$$
+ \sum_{j=0}^{2r} p_j e^{-\mathrm i f j\pi/2}
+ \,u_{h+2r-j,\,g+j}.
+$$
+**Sum the amplitudes inside each interval, square, then sum the probabilities across intervals.** This order matters. The [positive operator](../../explainer/index.html#proof/ClockNetwork.BandFilter.mean_sum) for each sign realizes exactly that quadratic form. Inputs outside the matched labels have no support in either effect.
+
+**One interval.** In the weighted inner product with weights $p_j$, the two phase corrections have unit norm. Their inner product is zero because $P(-1)=0$. Bessel's inequality [bounds the sum](../../explainer/index.html#proof/ClockNetwork.BandFilter.bound) of the two squared amplitudes by the weighted sum of the input intensities on the interval.
+
+**All intervals.** For each fixed $j$, different starting pairs use different coordinates. Thus the [sum across all intervals](../../explainer/index.html#proof/ClockNetwork.BandFilter.all_windows) is at most the total squared norm times $\sum_j p_j=1$. This proof allows the intervals to overlap. The positive remainder is the inconclusive outcome.
+
+**Physical checks.** Each interval contains only matched labels with the same total energy in each preparation and the same summed local energy. The [whole measurement](../../explainer/index.html#proof/ClockNetwork.BandFilter.measurement) preserves [all three observables](../../explainer/index.html#proof/ClockNetwork.BandFilter.legal_reader). Thus [every probability](../../explainer/index.html#proof/ClockNetwork.BandFilter.blind) stays fixed as the common starting time varies. This construction permits joint access to the two preparations.
+
+**Files** [ClockBandFilterWeights.lean](ClockBandFilterWeights.lean) · [ClockBandFilterBessel.lean](ClockBandFilterBessel.lean) · [ClockBandFilterCollect.lean](ClockBandFilterCollect.lean) · [ClockBandFilterOverlap.lean](ClockBandFilterOverlap.lean) · [ClockBandFilterDevice.lean](ClockBandFilterDevice.lean) · [ClockBandFilterPhysical.lean](ClockBandFilterPhysical.lean)
