@@ -2359,3 +2359,13 @@ time	ClockRayBasisSelect	3,4,12,13,14	Can a single subset determine the projecti
 time	ClockRayBasisTest	3,4,12,13,14	What if different subsets use different aligning unitaries?	Any one alignment of the comparison set agrees on all listed projectors with each of the local alignments.
 time	ClockRayBasisResult	3,4,12,13,14	Does the same choice work for any alternative pure list?	At most the rank of the first list plus one label gives a successful test whenever any test works.
 time	ClockRayBasisSharp	3,4,12,13,14	Can either of these cardinality bounds be reduced?	The cyclic family saturates the rank bound for the comparison set and the rank plus one bound for the full witness.
+time	ClockUnitaryClockPhase	3,4,12,13,14	Does a pole of the transform obstruct some unitary steps?	The finite spectrum always misses a point of the unit circle.
+time	ClockUnitaryClockCayley	3,4,12,13,14	How does unitarity give a Hermitian matrix?	The Cayley transform at the selected regular point has equal adjoint cross products.
+time	ClockUnitaryClockBasis	3,4,12,13,14	How can the eigenbasis be used without assuming a simple spectrum?	The Hermitian spectral theorem transports the entire operator equation.
+time	ClockUnitaryClockNormal	3,4,12,13,14	Why are all off-diagonal entries of the step zero there?	A real eigenvalue plus the imaginary unit is never zero.
+time	ClockUnitaryClockEnergy	3,4,12,13,14	Can one choose nonnegative finite frequencies?	Each eigenphase has a representative in one half-open turn.
+time	ClockUnitaryClockEvolution	3,4,12,13,14	Is the interpolation a continuous group?	The diagonal phases obey the exact addition and conjugation laws for all real delays.
+time	ClockUnitaryClockModel	3,4,12,13,14	What happens to the inverse step and the time origin?	Both signs are exact integer samples of the same continuous evolution.
+time	ClockUnitaryClockShell	3,4,12,13,14	How does a local phase advance a logical step on a definite total energy?	A matched pair of energy labels gives an isometry intertwining the continuous groups.
+time	ClockUnitaryClockPhysical	3,4,12,13,14	Can a single local marginal carry the date?	Both partial traces are exactly constant for all initial states and all real delays.
+time	ClockUnitaryClockLaboratory	3,4,12,13,14	Which resources and freedoms are needed?	A single encoding realizes the whole group in one stationary sector, with arbitrary origin and exact integer samples of both signs.

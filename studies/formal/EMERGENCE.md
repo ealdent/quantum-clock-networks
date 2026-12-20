@@ -13427,3 +13427,51 @@ One may use [a product on at most $r+1$ labels](../../explainer/index.html#proof
 Apply the [periodic example](../../explainer/index.html#emergence/595) to the first complete period. The [lower bound](../../explainer/index.html#proof/ClockNetwork.RayBasis.sharp) proves that its span really has dimension $d$, that no subset of $d$ labels can detect the difference, and that a comparison set of fewer than $d$ cannot work by adding one label at a time.
 
 **Files** [ClockRayBasisTest.lean](ClockRayBasisTest.lean) · [ClockRayBasisResult.lean](ClockRayBasisResult.lean) · [ClockRayBasisSharp.lean](ClockRayBasisSharp.lean)
+
+## 601. Can every unitary step be a continuous clock?
+
+Yes, as a model of sampled evolution. For **every finite unitary** $U$, one fixed change of basis $V$ and one list of real numbers $F_j$ in $[0,2\pi)$ give
+$$
+ \begin{aligned}
+ D(t)_{jj}&=\exp(\mathrm i F_j t),\\
+ W(t)&=V D(t) V^\dagger,\\
+ W(1)&=U.
+ \end{aligned}
+$$
+Here $D(t)$ is diagonal. The [continuous group](../../explainer/index.html#proof/ClockNetwork.UnitaryClock.continuous) has $W(0)=I$ and [adds delays](../../explainer/index.html#proof/ClockNetwork.UnitaryClock.group) by multiplication. Its [integer samples](../../explainer/index.html#proof/ClockNetwork.UnitaryClock.samples) are exactly the forward and reverse powers of $U$. No restriction on eigenvalue multiplicities is needed.
+
+This is a finite spectral construction. The plus sign specifies the convention for a positive relative delay. Fix the duration of one sample to one in units with $\hbar=1$. An eigenphase alone determines a frequency only modulo $2\pi$ in these units. Many other continuous interpolations have the same discrete observations.
+
+### How Lean gets a diagonal basis
+
+Pick a phase $z$ outside the [finite spectrum](../../explainer/index.html#proof/ClockNetwork.UnitaryClock.regular), using more distinct roots of unity than eigenvalues. Form a Hermitian Cayley transform by solving
+$$
+ H(zI-U)=\mathrm i(zI+U).
+$$
+The matrix $zI-U$ is invertible. Unitarity makes the two cross products agree [after taking adjoints](../../explainer/index.html#proof/ClockNetwork.UnitaryClock.cross), giving [Hermiticity](../../explainer/index.html#proof/ClockNetwork.UnitaryClock.transform). Use the ordinary Hermitian spectral theorem to [diagonalize $H$](../../explainer/index.html#proof/ClockNetwork.UnitaryClock.diagonalize).
+
+In this basis write its real eigenvalues as $h_i$ and the transformed step as $U'$. For $i\ne j$ the same equation says $(h_i+\mathrm i)U'_{ij}=0$. The coefficient cannot vanish. Thus [$U'$ is diagonal](../../explainer/index.html#proof/ClockNetwork.UnitaryClock.diagonal) with unimodular entries. Taking their [arguments in one turn](../../explainer/index.html#proof/ClockNetwork.UnitaryClock.energy) gives the frequencies. These are standard mathematical ingredients, explicitly checked here to remove a hypothesis about access to a suitable generator.
+
+**Files** [ClockUnitaryClockPhase.lean](ClockUnitaryClockPhase.lean) · [ClockUnitaryClockCayley.lean](ClockUnitaryClockCayley.lean) · [ClockUnitaryClockBasis.lean](ClockUnitaryClockBasis.lean) · [ClockUnitaryClockNormal.lean](ClockUnitaryClockNormal.lean) · [ClockUnitaryClockEnergy.lean](ClockUnitaryClockEnergy.lean) · [ClockUnitaryClockEvolution.lean](ClockUnitaryClockEvolution.lean) · [ClockUnitaryClockModel.lean](ClockUnitaryClockModel.lean)
+
+## 602. Put the entire clock inside a stationary pair
+
+Use [the same basis](../../explainer/index.html#emergence/601) for all inputs and all times. Give the first system energies $F_i$ and its partner [complementary energies](../../explainer/index.html#proof/ClockNetwork.UnitaryClock.bounds) $2\pi-F_i$. On the energy basis, encode the $i$th amplitude into the joint vector $|i,i\rangle$. In the original coordinates the map is
+$$
+ E x=\sum_i (V^\dagger x)_i |i,i\rangle.
+$$
+This is an [isometry](../../explainer/index.html#proof/ClockNetwork.UnitaryClock.encoded). Its image lies entirely in [one energy eigenspace](../../explainer/index.html#proof/ClockNetwork.UnitaryClock.shell). Degeneracies can enlarge that eigenspace beyond the encoded image. The construction uses two $d$-level systems for a $d$-dimensional step. This is an upper bound on the space required.
+
+### What changes and what remains fixed
+
+Take any density matrix $A$. Apply a relative delay $t$ on the first system only, with the partner untouched. The resulting pair is [exactly](../../explainer/index.html#proof/ClockNetwork.UnitaryClock.translate)
+$$
+ \rho(t)= E W(t) A W(t)^\dagger E^\dagger .
+$$
+The [full source theorem](../../explainer/index.html#proof/ClockNetwork.UnitaryClock.laboratory) shows that for **all real delays** the pair stays at total energy $2\pi$, commutes with the total law, has trace one and is positive. Both reduced density matrices [stay fixed](../../explainer/index.html#proof/ClockNetwork.UnitaryClock.physical). A local measurement on either side alone cannot distinguish dates. The coherences between matched pairs can still carry the sign.
+
+At any common real start $s$ the samples [factor as](../../explainer/index.html#proof/ClockNetwork.UnitaryClock.advance) $W(s)U^n$ and $W(s)(U^\dagger)^n$ inside the same encoding. The origin is therefore a common unitary on the list. This statement about reduced states applies at the source, before any unknown joint transformation by the reader.
+
+A stationary source and access to relative delays are separate physical assumptions. The proof supplies a family of correlations with no changing local state. It still takes the step duration, labelled preparations and the choice of a signed relative translation as part of the experiment.
+
+**Files** [ClockUnitaryClockShell.lean](ClockUnitaryClockShell.lean) · [ClockUnitaryClockPhysical.lean](ClockUnitaryClockPhysical.lean) · [ClockUnitaryClockLaboratory.lean](ClockUnitaryClockLaboratory.lean)
