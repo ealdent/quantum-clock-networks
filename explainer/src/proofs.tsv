@@ -2116,3 +2116,18 @@ time	ClockBandMaximumRegular	3,4,12,13,14	What delay works on the regular ladder
 time	ClockBandMaximumDecision	3,4,12,13,14	What is the exact robust guessing rate at every rank and integer ratio?	The fixed reader attains the value on each input and a common phase obstructs any better lottery.
 time	ClockBandMaximumSixteen	3,4,12,13,14	What is the regular optimum at 48 levels and rank three?	Enclose the cotangent and the success rate using rational double-angle bounds.
 time	ClockBandMaximumPeriod	3,4,12,13,14	How does the regular optimum constrain an unknown origin on the perturbed ladder?	Combine the quadratic pair-sum reduction with the finite circle theorem for arbitrary independent lotteries.
+time	ClockCyclicReadMass	3,4,12,13,14	How can a period supply the zero-chord mass when the diagonal is too small?	The order-m kernel extracts the entire zero-chord mass of a cyclic spectrum.
+time	ClockCyclicReadReturn	3,4,12,13,14	What is the finite comparison for a state that returns after m doubled delays?	A common return suffices for the bound and orthogonality characterizes equality.
+time	ClockCyclicReadSource	3,4,12,13,14	What does a nonuniform mixture do to the state?	The source is normalized and stationary, and its purity is the sum of squared probabilities.
+time	ClockCyclicReadPrivate	3,4,12,13,14	Do either of the two local states expose the mixture or the time?	Both reduced states are maximally mixed even under arbitrary common basis phases.
+time	ClockCyclicReadShift	3,4,12,13,14	Why are doubled delays suited to the mode mixture?	An exact phase shift advances the occupied Fourier labels by r at each tick.
+time	ClockCyclicReadReadings	3,4,12,13,14	How do the shifted blocks determine the exchange score?	The disjoint blocks ensure orthogonal readings and the common return supplies the cyclic criterion.
+time	ClockCyclicReadWeights	3,4,12,13,14	How do we tune the purity using one mode?	Interpolate between that mode and the uniform distribution and compute the squared mass.
+time	ClockCyclicReadChoose	3,4,12,13,14	Are all physical purities attainable with positive weights?	Choose a finite rank and solve the single quadratic equation, covering purity one separately.
+time	ClockCyclicReadTransfer	3,4,12,13,14	Why can every perfect detector be transferred between positive distributions?	Every occupied component must share each certain event or its complement.
+time	ClockCyclicReadCount	3,4,12,13,14	How many calibrated labels remain perfectly readable after reweighting?	Transfer the uniform reader forward and any purported larger reader back to the uniform band.
+time	ClockCyclicReadRange	3,4,12,13,14	Can arbitrarily small positive weights change the rank or column space?	The positive eigenvalues allow every packet of occupied modes to be generated.
+time	ClockCyclicReadCost	3,4,12,13,14	Why is rank plus one still the exact conclusive cost?	Equality of column spaces preserves the row stability test and the arbitrary-phase threshold.
+time	ClockCyclicReadGuarantee	3,4,12,13,14	Which per-sign probabilities approach the purity-dependent limit?	The fixed exchange detector achieves the same success at every phase convention and date.
+time	ClockCyclicReadSupremum	3,4,12,13,14	Can any finite quantum state attain the absolute optimum at fixed purity?	Define the set of guaranteed accuracies, prove its least upper bound and exclude the endpoint.
+time	ClockCyclicReadFamily	3,4,12,13,14	Can exact cost diverge at fixed purity and fixed calibrated tick count?	For each large tick count all sufficiently high ranks realize the three operational statements simultaneously.

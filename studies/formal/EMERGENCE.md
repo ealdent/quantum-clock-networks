@@ -11638,3 +11638,90 @@ On the [perturbed ladder](../../explainer/index.html#emergence/509), the pair-su
 Compare with [the short-window reader](../../explainer/index.html#emergence/515), which gets either sign right at least 86.5254% of the time. Losing the approximate origin costs more than 25.94 percentage points of guaranteed accuracy, even when the long-window reader may change its strategy. Time-only uncertainty on the regular spectrum is a separate problem because the regular pair sums collide.
 
 **Files** [ClockBandMaximumSixteen.lean](ClockBandMaximumSixteen.lean) · [ClockBandMaximumPeriod.lean](ClockBandMaximumPeriod.lean)
+
+## 529. A return period can replace the purity-ratio assumption
+
+The [earlier test](../../explainer/index.html#emergence/523) used $P\le mD$ to guarantee enough zero chords. There is another route. Suppose that the state **returns** after $m$ doubled delays,
+$$
+ \rho(2ms)=\rho(0).
+$$
+The integer $m\ge1$ need not be the least period. Every nonzero entry then has $\sin(m a_{ij})=0$. Its [Fejér kernel](../../explainer/index.html#emergence/518) of order $m$ is either $m^2$ at a zero chord or zero elsewhere. Thus the weighted sum [equals](../../explainer/index.html#proof/ClockNetwork.CyclicRead.collapsed) $m^2D_0$. The nonnegative moments give a lower bound of $mP$ on the same sum. This proves $mD_0\ge P$ without requiring $mD\ge P$.
+
+We recover [the finite contrast bound](../../explainer/index.html#proof/ClockNetwork.CyclicRead.bound)
+$$
+ C\le P c_m
+$$
+and [equality](../../explainer/index.html#proof/ClockNetwork.CyclicRead.sharp) is again equivalent to mutually orthogonal calibrated ticks. This time $P/D$ can be much larger than $m$. Off-diagonal entries between labels with the same doubled phase make up the missing mass. A common return is an input to this version. In the [earlier theorem](../../explainer/index.html#emergence/523) it was a consequence of saturation.
+
+**Files** [ClockCyclicReadMass.lean](ClockCyclicReadMass.lean) · [ClockCyclicReadReturn.lean](ClockCyclicReadReturn.lean)
+
+## 530. Varying the joint purity without revealing the time locally
+
+Let $d=rm$ and use the same [matched Fourier modes](../../explainer/index.html#emergence/456) with arbitrary nonnegative weights $w_k$ summing to one. If $\zeta=e^{2\pi i/d}$, their normalized vectors and mixture are
+$$
+\begin{aligned}
+ |v_k\rangle&=\frac1{\sqrt d}\sum_{j=0}^{d-1}
+    \zeta^{kj}|j,j\rangle,\\
+ \rho&=\sum_{k=0}^{r-1} w_k|v_k\rangle\langle v_k|.
+\end{aligned}
+$$
+All occupied components have total energy $d-1$ on the complementary ladders. The state is [stationary](../../explainer/index.html#proof/ClockNetwork.CyclicRead.stationary), its [purity](../../explainer/index.html#proof/ClockNetwork.CyclicRead.purity_source) is $P=\sum_k w_k^2$ and both [local states](../../explainer/index.html#proof/ClockNetwork.CyclicRead.private_clocks) remain $I/d$ under every diagonal phase change.
+
+At delay $s=\pi/m$, the $j$th calibrated tick multiplies the amplitude at label $i$ by $\zeta^{jri}$. It [moves mode $k$](../../explainer/index.html#proof/ClockNetwork.CyclicRead.move) to $jr+k$. Successive sets of $r$ modes are pairwise disjoint, so all $m$ readings are [orthogonal](../../explainer/index.html#proof/ClockNetwork.CyclicRead.ticks). The state returns after the last shift. The [two-input contrast](../../explainer/index.html#proof/ClockNetwork.CyclicRead.attains) is exactly $P c_m$.
+
+### Choosing the purity first
+
+For $0<P<1$, choose **any** integer $r\ge2$ with $rP\ge1$. Put
+$$
+\begin{aligned}
+ x&=\sqrt{\frac{rP-1}{r-1}},\\
+ w_k&=\frac{1-x}{r}+x\,\mathbf{1}_{k=0}.
+\end{aligned}
+$$
+All weights are positive. Their [squared sum](../../explainer/index.html#proof/ClockNetwork.CyclicRead.mass) is $(1-x^2)/r+x^2=P$. For $P=1$ use one mode. This [construction](../../explainer/index.html#proof/ClockNetwork.CyclicRead.choose) covers the entire physical interval of nonzero finite-state purities.
+
+**Files** [ClockCyclicReadSource.lean](ClockCyclicReadSource.lean) · [ClockCyclicReadPrivate.lean](ClockCyclicReadPrivate.lean) · [ClockCyclicReadShift.lean](ClockCyclicReadShift.lean) · [ClockCyclicReadReadings.lean](ClockCyclicReadReadings.lean) · [ClockCyclicReadWeights.lean](ClockCyclicReadWeights.lean) · [ClockCyclicReadChoose.lean](ClockCyclicReadChoose.lean)
+
+## 531. Why changing positive weights keeps both exact costs fixed
+
+Keep all $r$ mode weights positive. For a positive measurement effect, a [zero probability](../../explainer/index.html#proof/ClockNetwork.CyclicRead.transfer_zero) on the mixture forces the probability on each occupied mode to vanish. The complement of that effect handles probability one. Thus any perfect calibrated reader for one set of positive weights [transfers unchanged](../../explainer/index.html#proof/ClockNetwork.CyclicRead.transfer) to every other set. In particular, the [sharp conserving reader](../../explainer/index.html#proof/ClockNetwork.CyclicRead.calibrated) for equal weights still reads the $m$ calibrated ticks.
+
+Conversely, if reweighting let a reader distinguish more than $m$ settings, that reader would also work for the equal mixture, violating [its count bound](../../explainer/index.html#emergence/527). The [exact maximum](../../explainer/index.html#proof/ClockNetwork.CyclicRead.count) is $m$ even allowing independent choices of all the known phases for each label.
+
+### Error-free direction reports
+
+Now hide arbitrary phases common to all preparations. The task permits silence but requires a positive chance of a report on either sign, with no wrong reports. For $m\ge2$ the minimum number of preparations is [exactly $r+1$](../../explainer/index.html#proof/ClockNetwork.CyclicRead.cost), just as for the uniform band.
+
+To see why, each Fourier mode is [an eigenvector](../../explainer/index.html#proof/ClockNetwork.CyclicRead.eigen) with eigenvalue $w_k$. Since every weight is positive, the full [column space](../../explainer/index.html#proof/ClockNetwork.CyclicRead.span) is unchanged. The [row test](../../explainer/index.html#emergence/449) asks which patterns this space can produce on selected labels. That test and the resulting preparation threshold are unchanged by the new eigenvalues. Dropping a weight to zero can change the space.
+
+**Files** [ClockCyclicReadTransfer.lean](ClockCyclicReadTransfer.lean) · [ClockCyclicReadCount.lean](ClockCyclicReadCount.lean) · [ClockCyclicReadRange.lean](ClockCyclicReadRange.lean) · [ClockCyclicReadCost.lean](ClockCyclicReadCost.lean)
+
+## 532. The exact two-input supremum at any prescribed purity
+
+Fix a purity $0<P\le1$. The source dimension, spectrum and reader may vary. The reader gets two independent preparations from the same source, at known relative roles, with an unknown sign and arbitrary common diagonal phases. A compulsory answer is scored by equal-prior success. Optimize the worst-case guarantee.
+
+**The [supremum](../../explainer/index.html#proof/ClockNetwork.CyclicRead.supremum) is**
+$$
+ \boxed{\frac12+\frac{P}{\pi}} .
+$$
+Every finite system lies strictly below it. The [upper bound](../../explainer/index.html#proof/ClockNetwork.CyclicRead.strict) allows unrestricted binary effects and independent finite lotteries of known delays and offsets. It does not require stationarity. The construction below achieves the same supremum with stationary inputs and effects conserving both total energies, even if the score uses the worse sign.
+
+For [the reweighted family](../../explainer/index.html#emergence/530) the [same success](../../explainer/index.html#proof/ClockNetwork.CyclicRead.robust) holds for every sign, origin and common phase choice,
+$$
+ p_m(P)=\frac{1+P c_m}{2}.
+$$
+The [limit](../../explainer/index.html#proof/ClockNetwork.CyclicRead.limit) as $m\to\infty$ gives the claimed supremum. The [finite correction](../../explainer/index.html#emergence/520) for this construction has leading term $\pi P/(12m^2)$. The finite value is optimal subject to the [return condition](../../explainer/index.html#emergence/529) at the chosen delay. Optimizing over every possible delay at fixed dimension and arbitrary weights is a separate question.
+
+### Three different questions about one state
+
+Take any fixed mixed purity $0<P<1$. For any accuracy target below the supremum, first choose a sufficiently large $m$. Keep it fixed. Then **for every sufficiently large rank** $r$ the [same-state theorem](../../explainer/index.html#proof/ClockNetwork.CyclicRead.separation) gives a stationary clock on $d=rm$ levels per side with locally maximally mixed states and all three properties.
+
+| Task | Result |
+| --- | --- |
+| Read a calibrated label perfectly | Exactly $m$ ticks |
+| Guess direction under common phase uncertainty | Two preparations beat the target |
+| Report direction without ever being wrong, allowing silence | Exactly $r+1$ preparations |
+
+The first task uses a calibrated apparatus. The other two hide the same phase convention. Even with purity and the number of perfect calibrated ticks held fixed, the error-free resource cost can diverge while two inputs already approach the best possible compulsory-answer guarantee. This construction increases dimension and energy range. It gives an operational separation within a prescribed dynamics and delay model. It leaves the origin of that dynamics open.
+
+**Files** [ClockCyclicReadGuarantee.lean](ClockCyclicReadGuarantee.lean) · [ClockCyclicReadSupremum.lean](ClockCyclicReadSupremum.lean) · [ClockCyclicReadFamily.lean](ClockCyclicReadFamily.lean)

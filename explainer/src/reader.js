@@ -115,7 +115,8 @@
     [517, "Phase geometry"], [518, "Fejér comparison"], [519, "Equality cases"], [520, "Size correction"],
     [521, "Quantum weights"], [522, "Sign ceiling"], [523, "Orthogonal ticks"],
     [524, "Tick count"], [525, "Calibrated measurement"], [526, "An overloaded level"],
-    [527, "Best Fourier delay"], [528, "Sixteen ticks"]
+    [527, "Best Fourier delay"], [528, "Sixteen ticks"],
+    [529, "Cyclic return"], [530, "Any purity"], [531, "Two exact costs"], [532, "Sharp supremum"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];
