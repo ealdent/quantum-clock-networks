@@ -219,6 +219,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | How many readings are necessary to compare two signs? | [Joint ticket](ClockTwinMinimumSchedules.lean), [five fail](ClockTwinMinimumCost.lean), [short triples](ClockTwinMinimumShort.lean), [classification](ClockTwinMinimumResult.lean) |
 | Can the dates be fixed for all possible sources? | [Grid](ClockGridLawSchedule.lean), [meters](ClockGridLawMeasurement.lean), [reconstruction](ClockGridLawRecovery.lean), [centered energies](ClockGridLawLabels.lean) |
 | Can a shared unknown source reveal relative direction? | [Comparator](ClockTwinFamilyDevice.lean), [limit](ClockTwinFamilyLimit.lean), [universal test](ClockTwinFamilyResult.lean), [mirror example](ClockTwinFamilyExample.lean), [matrix verification](check_clock_comparison.py) |
+| When can a network accept arbitrary reversible event replacements? | [Criterion](ClockWalkClockGraph.lean), [qubit probe](ClockWalkProbeUniversal.lean), [equivalence](ClockWalkClockTest.lean), [stationary history](ClockWalkClockPhysical.lean) |
 | How much success does a single operator lose? | [Sharp bound](ClockCloningSingleResult.lean), [six levels](ClockCloningSingleSix.lean), [coherent combinations](check_clock_single.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.

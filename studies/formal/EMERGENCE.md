@@ -15218,3 +15218,113 @@ Use energies $2+\mathrm{sign}(v_i)x_i$ and weights proportional to $|v_i|/\sin(h
 As a separate numerical check, reconstruct the harmonics from the two measured probabilities at each setting. Pass the known number of distinct occupied nodes to a Toeplitz eigenspace method and fit their weights. The script recovers five example centered spectra, including coincident and empty levels, within $10^{-5}$. These calculations use exact model probabilities up to floating-point rounding. They do not estimate spectra from noisy observations.
 
 **Files** [check_clock_comparison.py](check_clock_comparison.py)
+
+## 692. Can a stationary constraint accommodate arbitrary event orders?
+
+Take a connected network of positions. An edge carries the name of an event. A crossing applies the same operation in either direction. Crossing back restores the input. A replacement can change the operation associated with any name, everywhere that name occurs. Operations on a common memory need not commute.
+
+A chain carrying events A then B accepts every such assignment. A diamond with one route AB and one BA can fail. Both routes must give the same output at the far corner. The [two dials](../../explainer/index.html#emergence/109) work because their particular operations agree around the diamond. They were never required to accept every pair of operations on a shared memory.
+
+### The criterion
+
+Cancel adjacent equal names until there are none left. For example, ABCCB becomes A. The [consistency condition](../../explainer/index.html#source/studies/formal/ClockWalkClockGraph.lean) asks for the same reduced sequence along every walk from a fixed position to any given destination. Include returns, repeated visits and the empty walk. The [main result](../../explainer/index.html#proof/ClockNetwork.WalkClock.physical) equates three tests.
+
+1. The network is consistent.
+2. Every assignment of self-inverse maps, on any state space and with any specified initial value, admits simultaneous values at all vertices satisfying the links.
+3. One particular assignment of qubit reflections has a nonzero history of zero energy, with a blank qubit at the specified position.
+
+An ordinary clock reading is absent from these hypotheses. A graph, a rule for reusing each control and a blank at a chosen position are supplied. The conclusion concerns compatibility of event sequences. It does not choose which way to call the future.
+
+**Files** [ClockWalkClockGraph.lean](ClockWalkClockGraph.lean)
+
+## 693. Reduce a route without losing its action
+
+Keep a stack of names. Add the new name on top unless it is already there, in which case remove the top. The stack always has [unequal neighbors](../../explainer/index.html#proof/ClockNetwork.WalkClock.clean). Applying the same update twice [restores the stack](../../explainer/index.html#proof/ClockNetwork.WalkClock.back) and an already reduced input [stays unchanged](../../explainer/index.html#proof/ClockNetwork.WalkClock.unchanged).
+
+Lean stores the most recent step **first**. Traversing A, B, C produces the list C, B, A and the matrix product $U_C U_B U_A$. In the prose, routes such as ABC appear in traversal order.
+
+For every family of self-inverse maps the [action of the reduced stack](../../explainer/index.html#proof/ClockNetwork.WalkClock.action) is the original action. This proves that any deletion of adjacent repeats leaves the final reduced stack unchanged too, by taking the stack updates themselves on reduced stacks. When the consistency test passes, choose the reduced stack for each position and apply it to the specified input. The [result satisfies every edge](../../explainer/index.html#proof/ClockNetwork.WalkClock.sufficient), including those outside a chosen spanning tree.
+
+**Files** [ClockWalkClockWord.lean](ClockWalkClockWord.lean)
+
+## 694. Four reflections whose nonempty products always move the blank
+
+Use the four numbers $c=1,i,-1,-i$. The [event matrices](../../explainer/index.html#source/studies/formal/ClockWalkProbeGates.lean) are
+$$
+ U_c=\frac1{\sqrt5}
+ \begin{pmatrix}2&c\\\bar c&-2\end{pmatrix}.
+$$
+Each is Hermitian and squares to the identity. Start at $(1,0)$. To see why a nonempty reduced sequence cannot return to that ray, temporarily omit every factor $1/\sqrt5$. The entries are Gaussian integers.
+
+### A five-value check
+
+Reduce an integer pair $m+in$ to $m+2n$ modulo five. This respects multiplication since $2^2=-1$ in that field. The colors give the four distinct nonzero residues. After a step of color $c$, the top and bottom residues $a,b$ satisfy
+$$
+ 2a+cb=0,\qquad b\ne 0.
+$$
+For the first step this follows from $(2,\bar c)$. At the next color $d\ne c$, the new top is $(d-c)b$, which is nonzero. Squaring the unscaled matrix gives five times the identity, so the new residues satisfy the same linear relation with $d$. The new bottom must also be nonzero.
+
+The [induction](../../explainer/index.html#proof/ClockNetwork.WalkProbe.tracked) forces the unscaled bottom amplitude to have squared magnitude [at least one](../../explainer/index.html#proof/ClockNetwork.WalkProbe.lower). Restoring the normalizations gives a [click probability](../../explainer/index.html#proof/ClockNetwork.WalkProbe.click) of at least $5^{-L}$ on the second outcome after $L$ steps.
+
+**Files** [ClockWalkProbeResidue.lean](ClockWalkProbeResidue.lean) · [ClockWalkProbeLetters.lean](ClockWalkProbeLetters.lean) · [ClockWalkProbeTrace.lean](ClockWalkProbeTrace.lean) · [ClockWalkProbeGates.lean](ClockWalkProbeGates.lean) · [ClockWalkProbeSignal.lean](ClockWalkProbeSignal.lean)
+
+## 695. Distinguish two routes up to a global phase
+
+Compare two reduced sequences $u,v$. Apply the inverse of the first product to both outputs. The first becomes the blank. For the second, adjacent equal names at the join cancel until the two lists diverge or one ends. If the lists were different, a [nonempty reduced sequence](../../explainer/index.html#proof/ClockNetwork.WalkProbe.difference) remains, of length at most $|u|+|v|$.
+
+For the four reflections, [the resulting inequality](../../explainer/index.html#proof/ClockNetwork.WalkProbe.separation) reads
+$$
+ 1-|\langle\psi_u,\psi_v\rangle|^2
+ \ \ge\ 5^{-(|u|+|v|)}.
+$$
+In particular two final [density matrices coincide](../../explainer/index.html#proof/ClockNetwork.WalkProbe.rays) exactly when the reduced sequences agree. An endpoint cannot repair a discrepancy by attaching a phase.
+
+This is an exact distinction of states. Two nearly parallel rays can demand many repetitions to distinguish. A qubit does not transmit a long classical route in one shot.
+
+**Files** [ClockWalkProbeCancel.lean](ClockWalkProbeCancel.lean) · [ClockWalkProbeDistinguish.lean](ClockWalkProbeDistinguish.lean)
+
+## 696. Any finite set of event names fits on the same qubit
+
+Suppose there are at most $2^k$ names. Give each a distinct $k$-bit string. Use three colors for data. At each step there are at least two choices different from the previous color. Use those choices for the bit. This [encoding](../../explainer/index.html#source/studies/formal/ClockWalkProbeNames.lean) is injective and has no adjacent repetitions.
+
+Conjugate the unused fourth reflection $S$ by the data product $W_a$ for name $a$. The new [gate](../../explainer/index.html#source/studies/formal/ClockWalkProbeReflection.lean)
+$$
+ M_a=W_a S W_a^\dagger
+$$
+is still a self-inverse unitary. In the product of two different gates, the data between the two copies of $S$ cannot cancel completely. What survives contains no $S$. Consequently none of the separators can disappear in a nonempty reduced sequence.
+
+The [expansion](../../explainer/index.html#proof/ClockNetwork.WalkProbe.expand) of $L$ events uses at most $(2k+1)L$ color steps. Replace the exponent in the [overlap bound](../../explainer/index.html#proof/ClockNetwork.WalkProbe.quantitative) by $-(2k+1)(|u|+|v|)$. The same fixed controls work for **every** network size and all walk lengths over these names.
+
+**Files** [ClockWalkProbeNames.lean](ClockWalkProbeNames.lean) · [ClockWalkProbeReflection.lean](ClockWalkProbeReflection.lean) · [ClockWalkProbeEncoding.lean](ClockWalkProbeEncoding.lean) · [ClockWalkProbeUniversal.lean](ClockWalkProbeUniversal.lean)
+
+## 697. One calibrated probe tests all replacements
+
+Consider local density matrices at every position. Pin the specified position to the blank ray. On each edge require the next density matrix to be the conjugate of the previous one by that edge's assigned reflection.
+
+Two routes to one position must then produce exactly the same density matrix. The [ray test](../../explainer/index.html#proof/ClockNetwork.WalkProbe.rays) forces the reduced routes to agree. Conversely, consistency gives a simultaneous solution for arbitrary self-inverse replacements, so in particular for this probe.
+
+This proves [necessity at the density level](../../explainer/index.html#proof/ClockNetwork.WalkClock.projective) and [equivalence to full replacement freedom](../../explainer/index.html#proof/ClockNetwork.WalkClock.universal). The adjective “full” refers to the stated class of maps. A replacement is tied to its name across all occurrences and acts reversibly on one common space. Independently changing each occurrence, erasing the memory and evaluating an arbitrary quantum channel are different tasks.
+
+**Files** [ClockWalkClockTest.lean](ClockWalkClockTest.lean)
+
+## 698. Build the Hamiltonian from edge differences
+
+For vertex $x$ let $\psi_x$ be its two-component memory amplitude. Stack one row for the second component of $\psi_r$ at the designated vertex $r$ and two rows for each edge $x\xrightarrow{a}y$. The two rows return
+$$
+ \psi_y-M_a\psi_x.
+$$
+Call this matrix $A$. The [Hamiltonian](../../explainer/index.html#source/studies/formal/ClockWalkClockPenalty.lean) is $A^\dagger A$. Its expectation is the sum of the squares of all these residuals. For an undirected edge the two orientations can both be included. They give equal costs and the same equations at zero.
+
+The [kernel calculation](../../explainer/index.html#proof/ClockNetwork.WalkClock.kernel) gives all the edge equations and the blank boundary. If a vector vanishes at the boundary, every reachable slice vanishes too. A conflict cannot be avoided by giving one branch zero amplitude. Therefore a [nonzero zero-energy vector](../../explainer/index.html#proof/ClockNetwork.WalkClock.criterion) exists exactly for consistent networks. If the test fails, a finite Hamiltonian still has a lowest eigenvalue. In that case it is positive.
+
+**Files** [ClockWalkClockPenalty.lean](ClockWalkClockPenalty.lean) · [ClockWalkClockKernel.lean](ClockWalkClockKernel.lean) · [ClockWalkClockReach.lean](ClockWalkClockReach.lean)
+
+## 699. What a stationary observer would see
+
+On a consistent network the boundary amplitude fixes every slice. The [zero-energy space](../../explainer/index.html#proof/ClockNetwork.WalkClock.physical) is one-dimensional. Since every link is unitary, a normalized history gives every position the [same probability](../../explainer/index.html#proof/ClockNetwork.WalkClock.uniform), $1/N$ for $N$ positions. The law counts vertices, even if many walks end there.
+
+At a given position the conditional qubit is the product along any route from the designated vertex, applied to the blank. The [conditional states at two positions](../../explainer/index.html#proof/ClockNetwork.WalkClock.labels) agree precisely when their reduced event sequences agree. Distinct positions can share a record. For instance two branches both labeled A give the same output.
+
+This calculation obtains an event record from simultaneous spatial constraints. It still uses a marked starting position and a known qubit there. The next question is what survives if both are removed.
+
+**Files** [ClockWalkClockWeights.lean](ClockWalkClockWeights.lean) · [ClockWalkClockPhysical.lean](ClockWalkClockPhysical.lean)

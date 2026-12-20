@@ -2628,3 +2628,22 @@ time	ClockTwinFamilyClosure	3,4,12,13,14	Is there a single margin for an entire 
 time	ClockTwinFamilyLimit	3,4,12,13,14	Could a larger finite measurement remove this limit?	Extends any continuous lottery bound to the same frames at every limit preparation.
 time	ClockTwinFamilyResult	3,4,12,13,14	When is comparison possible without deciding an individual sign?	Classifies the cost, gives uniform performance and separates the two tasks.
 time	ClockTwinFamilyExample	3,4,12,13,14	Can comparison really be easier than deciding either sign?	Gives a family of two mirror qubit preparations and proves both outcomes at once.
+time	ClockWalkClockGraph	3,4,12,13,14	What does it mean to replace every event independently?	Defines walks with an empty return, sections satisfying all links, consistency and universal freedom. Constructs a solution from the reduced words.
+time	ClockWalkClockWord	3,4,12,13,14	Which part of a walk survives retracing an event?	Defines the stack reduction and proves the action of every self-inverse family factors through it.
+time	ClockWalkProbeResidue	3,4,12,13,14	How does reduction modulo five certify a physical amplitude?	Maps Gaussian integers to the five-element field and bounds a nonzero representative.
+time	ClockWalkProbeLetters	3,4,12,13,14	Why choose these four complex colors?	Checks the distinct residues, conjugate products and the unscaled matrix square.
+time	ClockWalkProbeTrace	3,4,12,13,14	Could a long product cancel its second amplitude exactly?	Carries the two residue conditions through every change of color.
+time	ClockWalkProbeGates	3,4,12,13,14	Are these operations unitary in the physical norm?	Restores the square-root factor and relates complex matrix products to the integer recurrence.
+time	ClockWalkProbeSignal	3,4,12,13,14	What is the worst guaranteed click probability?	Bounds the second outcome below and checks normalization of the two outcomes.
+time	ClockWalkProbeCancel	3,4,12,13,14	What survives when one path is undone after another?	Cancels the common part of two strings and bounds the residual length.
+time	ClockWalkProbeDistinguish	3,4,12,13,14	Do different reduced strings give different rays?	Converts a nonzero transition probability into an overlap bound for any two distinct reduced strings.
+time	ClockWalkProbeNames	3,4,12,13,14	How can three data colors carry arbitrarily many names?	Encodes a bit list into a reduced word of the same length with one reserved color.
+time	ClockWalkProbeReflection	3,4,12,13,14	Why is each encoded event its own inverse?	Conjugates the separator by a reversible data sequence and proves the action formula.
+time	ClockWalkProbeEncoding	3,4,12,13,14	Can two successive separators disappear?	Expands a reduced list over the event alphabet into a nonempty reduced color list of bounded length.
+time	ClockWalkProbeUniversal	3,4,12,13,14	Is a separate qubit needed per name?	Constructs one fixed family on one qubit and gives a length-dependent separation guarantee.
+time	ClockWalkClockTest	3,4,12,13,14	Can the consistency test tolerate local phase changes?	One qubit density assignment detects disagreement and its vector version is equivalent to freedom for all involutions.
+time	ClockWalkClockPenalty	3,4,12,13,14	How do the event constraints enter the energy?	Builds a rectangular residual matrix and a positive semidefinite Hamiltonian with one blank boundary.
+time	ClockWalkClockKernel	3,4,12,13,14	What equations does a zero-energy vector satisfy?	Reduces the matrix kernel to all edge relations and the boundary condition.
+time	ClockWalkClockReach	3,4,12,13,14	Could a history hide an inconsistent edge at a zero-weight position?	Propagates the boundary through the network and proves equivalence to the consistency test.
+time	ClockWalkClockWeights	3,4,12,13,14	How do many paths to one position affect the Born weights?	Proves proportionality of histories, uniform position probabilities and the conditional qubit formula.
+time	ClockWalkClockPhysical	3,4,12,13,14	What can one fixed Hamiltonian construction certify?	Gives existence, normalization, uniqueness and exact equality tests for the recorded sequences.
