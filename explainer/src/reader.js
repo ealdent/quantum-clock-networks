@@ -182,7 +182,8 @@
     [715, "Three dates that can win"], [716, "The circle of signals"], [717, "Universal sharp score"], [718, "Stationary attainment"], [719, "Limit and near equality"],
     [720, "Unitary normal form"], [721, "Complete invariants"], [722, "Two optimal orientations"],
     [723, "Five dates beat three"], [724, "Use the neutral outcome"], [725, "The surviving five-cycle"], [726, "A stationary gap"],
-    [727, "The real predecessor"], [728, "One input phase"]
+    [727, "The real predecessor"], [728, "One input phase"],
+    [729, "Joint effects"], [730, "Permutation sums"], [731, "A norm bound"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

@@ -15845,3 +15845,50 @@ Consequently the [delay is maximal](../../explainer/index.html#proof/ClockNetwor
 For the [balanced predecessor with the added phase](../../explainer/index.html#proof/ClockNetwork.ReturnTwist.example_clock), the signed signal is $-2^{-(d+2)/2}$. This establishes sharpness of the span by a small change to an existing gate. The [universal optimum](../../explainer/index.html#emergence/717) uses different splitting weights for $d>2$, and the [classification](../../explainer/index.html#emergence/721) covers arbitrary pure clocks.
 
 **Files** [ClockReturnTwistPhase.lean](ClockReturnTwistPhase.lean) · [ClockReturnTwistGauge.lean](ClockReturnTwistGauge.lean) · [ClockReturnTwistCircle.lean](ClockReturnTwistCircle.lean) · [ClockReturnTwistWindow.lean](ClockReturnTwistWindow.lean) · [ClockReturnTwistResult.lean](ClockReturnTwistResult.lean)
+
+## 729. What can a fourth joint input buy?
+
+[Five distinct dates](../../explainer/index.html#emergence/723) can outperform the best three. To check four, we need an upper bound that covers a detector acting jointly on every port. The following argument works with **any finite number** $m$ of ports and any Hilbert dimension, even $d<m$.
+
+Let $u,v$ be the two product kets. A hidden basis change applies $U^{\otimes m}$ to both. Take the [compact convex average](../../explainer/index.html#proof/ClockNetwork.PortAverage.bound) of their signed density matrix that is fixed under all such actions. The score guaranteed by any effect is bounded by its average, hence by the best binary test on this averaged difference. A fixed detector scores the same in every basis.
+
+Use the [sign observable](../../explainer/index.html#proof/ClockNetwork.PortAverage.observable) $R$ of the average, taking value zero on its kernel. Then $R=R^\dagger$ and $R^3=R$. Some actual basis makes the original detector score at most
+$$
+ \frac12+\frac14\operatorname{Re}
+ \big(\langle u,Ru\rangle-\langle v,Rv\rangle\big).
+$$
+This [reduction](../../explainer/index.html#proof/ClockNetwork.PortAverage.adverse) allows arbitrary binary effects, including detectors that break the energy symmetry. The unknown basis is common across the readings.
+
+**Files** [ClockPortAveragePowers.lean](ClockPortAveragePowers.lean) · [ClockPortAverageFrame.lean](ClockPortAverageFrame.lean) · [ClockPortAverageObservable.lean](ClockPortAverageObservable.lean) · [ClockPortAverageBound.lean](ClockPortAverageBound.lean)
+
+## 730. Why permutation sums commute
+
+The needed part of Schur–Weyl duality has a short direct proof. Write $P_\pi$ for a relabelling of the ports and form the sum
+$$
+ K(r,s)=\sum_\pi |P_\pi r\rangle\langle P_\pi s|.
+$$
+An operator $R$ invariant under all collective unitaries [commutes with every such sum](../../explainer/index.html#proof/ClockNetwork.PortAverage.commutes). Here is the proof used in Lean.
+
+1. Probe one basis label at a time with diagonal phases. A nonzero entry of $R$ joins strings with [equal multiplicities](../../explainer/index.html#proof/ClockNetwork.PortAverage.counts) for every label. This gives commutation with all diagonal powers. Diagonalization and [polar decomposition](../../explainer/index.html#proof/ClockNetwork.PortAverage.linear) extend it to $A^{\otimes m}$ for every complex matrix $A$, even singular ones.
+2. Substitute $A=\sum_i s_i A_i$ with $s_i=\pm1$. Multiply by the product of signs and average. Any term omitting a label [cancels](../../explainer/index.html#proof/ClockNetwork.PortAverage.absent). The [surviving terms](../../explainer/index.html#proof/ClockNetwork.PortAverage.polarization_matrix) use each label exactly once. They give all port permutations of the tensor product, with coefficient one each.
+3. Use rank-one matrices for the $A_i$ to get [product kets](../../explainer/index.html#proof/ClockNetwork.PortAverage.pure), then expand arbitrary kets in the product basis.
+
+This route avoids assuming that different permutations act independently at small dimension.
+
+**Files** [ClockPortAverageCounts.lean](ClockPortAverageCounts.lean) · [ClockPortAverageLinear.lean](ClockPortAverageLinear.lean) · [ClockPortAverageSigns.lean](ClockPortAverageSigns.lean) · [ClockPortAveragePolarize.lean](ClockPortAveragePolarize.lean) · [ClockPortAveragePermutations.lean](ClockPortAveragePermutations.lean) · [ClockPortAverageKernel.lean](ClockPortAverageKernel.lean)
+
+## 731. A contraction on permutation products
+
+For any fixed test kets $r,s$ form a vector indexed by permutations,
+$$
+ H(u,v)_\pi=\langle P_\pi r,u\rangle-\langle P_\pi s,v\rangle.
+$$
+By [expanding its inner products](../../explainer/index.html#proof/ClockNetwork.PortAverage.paired) and using [commutation](../../explainer/index.html#emergence/730), one can [move](../../explainer/index.html#proof/ClockNetwork.PortAverage.exchange) the observable $R$ from one argument of that inner product to the other. Since $R^3=R$, the squared norm of $H(u,v)-H(R^2u,R^2v)$ is exactly the difference
+$$
+ \|H(u,v)\|^2-\|H(Ru,Rv)\|^2.
+$$
+In particular [the norm can only decrease](../../explainer/index.html#proof/ClockNetwork.PortAverage.contraction).
+
+Choose $r=u,s=v$. The input vector now consists of [closed overlap products](../../explainer/index.html#proof/ClockNetwork.PortAverage.loops) for the two port lists, subtracted entry by entry. The identity component of the output gives the [score bound](../../explainer/index.html#emergence/729). Taking sums of translated test kets also transfers any vanishing sum of translates to the output. This will make the bound sharp when just a cycle and its inverse carry information.
+
+**Files** [ClockPortAverageTransform.lean](ClockPortAverageTransform.lean)

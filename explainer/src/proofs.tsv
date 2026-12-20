@@ -2726,3 +2726,14 @@ time	ClockReturnTwistGauge	3,4,12,13,14	Can the added phase be moved to the extr
 time	ClockReturnTwistCircle	3,4,12,13,14	Which point on the triangle circle does a given input phase reach?	Exact complex endpoint value without a root ambiguity.
 time	ClockReturnTwistWindow	3,4,12,13,14	When does a real cycle become direction-sensitive?	Nonreal input phase is necessary and sufficient for positive splitter settings.
 time	ClockReturnTwistResult	3,4,12,13,14	What follows for the earlier gate in its original coordinates?	Permanent ambiguity for the real orbit, maximal delay and signed signal after the phase modification.
+time	ClockPortAveragePowers	3,4,12,13,14	How does one basis change act on many ports?	Matrix entries, products, adjoints and diagonal actions of a collective tensor power.
+time	ClockPortAverageFrame	3,4,12,13,14	What determines the best score guaranteed over every basis?	A compact convex average bounds arbitrary joint binary tests by a fixed Helstrom score.
+time	ClockPortAverageObservable	3,4,12,13,14	Which observable gives this comparison?	Center the Helstrom effect, assigning zero on its kernel, and check Hermiticity, symmetry and the cubic relation.
+time	ClockPortAverageBound	3,4,12,13,14	Does a single actual frame attain the adverse bound?	An existential frame and a scalar bound in terms of a contracted permutation vector.
+time	ClockPortAverageCounts	3,4,12,13,14	How can a phase probe identify repeated labels?	One-parameter diagonal tests separate different multiplicities in a matrix entry.
+time	ClockPortAverageLinear	3,4,12,13,14	How do collective symmetries extend to singular matrices?	Diagonalize Hermitian factors and extend a polar isometry by the Gram criterion.
+time	ClockPortAverageSigns	3,4,12,13,14	Which terms survive averaging over signs?	An omitted index cancels by flipping one sign. Each permutation survives.
+time	ClockPortAveragePolarize	3,4,12,13,14	How are symmetric tensor sums isolated?	A finite polarization identity over the complex numbers.
+time	ClockPortAveragePermutations	3,4,12,13,14	Why start with product kets?	Permuting kets and bras in parallel yields a symmetric tensor sum.
+time	ClockPortAverageKernel	3,4,12,13,14	Does the identity extend to entangled vectors?	Expansion in the product basis gives commutation for arbitrary pairs of vectors.
+time	ClockPortAverageTransform	3,4,12,13,14	Can symmetry constrain all permutation products at once?	A squared-norm identity contracts the signed coefficient vector for any pair of test kets.
