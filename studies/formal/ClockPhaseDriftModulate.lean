@@ -49,8 +49,13 @@ theorem adjust (g : UnitPhases d) (e : Z → ℂ) : d * (e / d) = e := by
 abbrev width (G : Z → ℝ) (I : Type) [Fintype I] :=
   (bins (frequency (I:=I) G)).card
 
-theorem force (h : State ρ) (b : Effect M) (p : UnitPhases d)
-    (c : Resolves G ρ) (q : ExchangeRead.Short (frequency (I:=I) G) s)
+-- A bounded batch requires separation only on tuples of that length.
+def ResolvesOn (G : Z → ℝ) (ρ : Mat Z) (I : Type) [Fintype I] :=
+  ∀ {x y : I → Z}, Live ρ x → Live ρ y →
+    frequency G x = frequency G y → ∀ e, tag e x = tag e y
+
+theorem force_at (h : State ρ) (b : Effect M) (p : UnitPhases d)
+    (c : ResolvesOn G ρ I) (q : ExchangeRead.Short (frequency (I:=I) G) s)
     (z : ∀ k : Fin (width G I), Batch.chance M F ρ a (start G (sample s k) d) f = 0) :
     ∀ e, UnitPhases e → Batch.chance M F ρ a e f = 0 := by
   intro e r
@@ -64,5 +69,11 @@ theorem force (h : State ρ) (b : Effect M) (p : UnitPhases d)
     exact y
   intro x y m n l
   exact c (populated m) (populated n) l _
+
+theorem force (h : State ρ) (b : Effect M) (p : UnitPhases d)
+    (c : Resolves G ρ) (q : ExchangeRead.Short (frequency (I:=I) G) s)
+    (z : ∀ k : Fin (width G I), Batch.chance M F ρ a (start G (sample s k) d) f = 0) :
+    ∀ e, UnitPhases e → Batch.chance M F ρ a e f = 0 :=
+  force_at h b p (fun u v => c u v) q z
 
 end ClockNetwork.PhaseDrift

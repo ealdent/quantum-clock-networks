@@ -96,7 +96,8 @@
     [461, "Two versus r + 1"], [462, "Report rate"], [463, "High reliability"], [464, "Phase distortion"],
     [465, "Small calibration errors"], [466, "One unknown drift"], [467, "Finite exclusion test"],
     [468, "Interior spacings"], [469, "Fixed endpoints"], [470, "Any time interval"],
-    [471, "Almost no errors"], [472, "Phase error bounds"], [473, "A tight qubit test"], [474, "Two phase errors"], [475, "Quadratic phase"]
+    [471, "Almost no errors"], [472, "Phase error bounds"], [473, "A tight qubit test"], [474, "Two phase errors"], [475, "Quadratic phase"],
+    [476, "Rational ladders"], [477, "Count digits"], [478, "Common grid"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

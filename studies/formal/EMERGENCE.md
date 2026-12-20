@@ -10706,3 +10706,49 @@ The additional sign comes from the quarter-turn correction on the wrong branch. 
 **Why the horizon matters.** A [second calculation](../../explainer/index.html#check/time/check_clock_detune) checks the scalar formula against direct complex amplitudes. It then perturbs the 48-level ladder by $\epsilon j(47-j)/552$, subtracting that amount from the partner. At $\epsilon=0.001$ the wrong-report bound for $|t|\le10$ is below 0.047%. At $t=95\,496$ the very same two-input detector is wrong about **16.92%** of the time for each sign. The phase from the perturbed energy has accumulated to $0.173 j(47-j)$. Its linear part shifts the common origin. Its quadratic part reproduces the distortion test up to the tiny energy difference during the second port's delay. This example tests one specific apparatus and does not optimize over readers.
 
 **Files** [check_clock_detune.py](check_clock_detune.py)
+
+## 476. The jump survives on a rational energy grid
+
+**Finite precision suffices for the construction.** Fix the [Fourier mixture](../../explainer/index.html#emergence/456) with $r\ge1$ and $d\ge4r$. On the regular ladder two preparations suffice to read a delay sign without mistakes. Now restrict every level of **both** clocks to integer multiples of the same $1/D$. There still exist [arbitrarily small changes](../../explainer/index.html#proof/ClockNetwork.FiniteLadder.jump) to the interior levels that raise the exact minimum to $r+1$. Only the starting time is unknown. This holds on the full time axis or on any interval of positive length.
+
+The state, total energy and endpoint conditions are [the same as before](../../explainer/index.html#emergence/468). The perturbed frequencies can all be rational multiples of one frequency. Rational independence of the full spectrum was a sufficient route to the result. It is unnecessary when we only need to rule out a finite list of batch sizes.
+
+**Compatible with high accuracy.** Choose any finite time window and any positive phase budget at most $\pi/2$. A [single rational ladder pair](../../explainer/index.html#proof/ClockNetwork.FiniteLadder.finite_time) realizes the higher exact threshold while retaining the [two-input accuracy bounds](../../explainer/index.html#emergence/471) for the original detector. The [experiment](../../explainer/index.html#time?lab=band) lets you vary the phase budget through its two physical parameters.
+
+**Precision has a price.** The denominator can grow quickly. The [explicit bound](../../explainer/index.html#emergence/478) is a construction. A fixed coarse resolution cannot be assumed to support it. The arithmetic guarantee concerns exact levels on the chosen grid. Uncertainty in the actual Hamiltonian is an additional constraint.
+
+**Files** [ClockFiniteLadderResult.lean](ClockFiniteLadderResult.lean)
+
+## 477. Count only the occupations a smaller batch could test
+
+To prove a minimum of $r+1$, the lower bound only has to exclude batches of at most $r$ preparations. For each such size, suppose that equal sums of populated local levels imply equal occupation counts. The [finite interpolation test](../../explainer/index.html#emergence/467) uses only that one size at a time. In Lean, [the fixed-size implication](../../explainer/index.html#proof/ClockNetwork.PhaseDrift.force_at) yields the [same obstruction](../../explainer/index.html#proof/ClockNetwork.FiniteLadder.necessary) as full phase uncertainty. The [Fourier input's row ranks](../../explainer/index.html#emergence/457) then exclude every smaller batch. The determinant reader at $r+1$ works independently of collisions between sums. This proves the [finite criterion for the higher threshold](../../explainer/index.html#proof/ClockNetwork.FiniteLadder.cost).
+
+**Encode the counts.** Choose an integer base $b>r$, for example $b=r+1$. Let $K$ be a positive integer. Use the integer labels
+$$
+ M=K b^d,\qquad u_i=M i+b^i
+$$
+for $0\le i<d$. For a tuple with occupation counts $c_i$ and length $n\le r$, its label sum has remainder
+$$
+ \sum_{i=0}^{d-1} c_i b^i
+$$
+modulo $M$. Indeed this remainder is [at most](../../explainer/index.html#proof/ClockNetwork.FiniteLadder.fits) $n b^{d-1}<b^d\le M$. Every count is below the base. Reading successive digits [recovers every count](../../explainer/index.html#proof/ClockNetwork.FiniteLadder.occupation) without any carry. Scaling the labels by $1/M$ gives a ladder with each entry strictly between $i$ and $i+1/K$.
+
+This is an elementary sufficient test for the exact lower bound. A collision by itself need not make an accurate smaller detector possible.
+
+**Files** [ClockFiniteLadderDecode.lean](ClockFiniteLadderDecode.lean) · [ClockFiniteLadderCount.lean](ClockFiniteLadderCount.lean) · [ClockFiniteLadderStair.lean](ClockFiniteLadderStair.lean) · [ClockFiniteLadderFinite.lean](ClockFiniteLadderFinite.lean) · [ClockFiniteLadderCost.lean](ClockFiniteLadderCost.lean)
+
+## 478. An explicit grid with exactly the old endpoints
+
+Take the [integer labels](../../explainer/index.html#emergence/477), $L=d-1$ and write
+$$
+ \begin{aligned}
+ D&=u_L-u_0=LM+b^L-1,\\
+ A_i&=L(u_i-u_0)/D,\\
+ B_i&=L-A_i.
+ \end{aligned}
+$$
+Every $D A_i$ and $D B_i$ is a [nonnegative integer](../../explainer/index.html#proof/ClockNetwork.FiniteLadder.mesh). Both spectra keep their original ordering and endpoints. On matched labels the total is $L$. The [affine normalization](../../explainer/index.html#emergence/469) preserves the sum test at every required batch size and puts each displacement strictly below $2/K$. To meet a prescribed tolerance $\eta$, choose $K>2/\eta$.
+
+As a small example, $r=2$, $d=8$, $b=3$ and $K=100$ give $D=4\,594\,886$. Two preparations on the regular ladder become three for these levels. Their departures from the original levels are below 0.02. The displayed denominator specifies one sufficient mesh and need not be reduced.
+
+**Files** [ClockFiniteLadderGrid.lean](ClockFiniteLadderGrid.lean) · [ClockFiniteLadderSpectrum.lean](ClockFiniteLadderSpectrum.lean)
