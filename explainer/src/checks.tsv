@@ -100,3 +100,4 @@ time	check_clock_recurrence	3,4,12,13,14	Verify three interleaved trends in one 
 time	check_clock_rank	3,4,12,13,14	Construct small compressed joint effects, test exact energy coordinates and compare worst errors with the formula.
 time	check_clock_states	3,4,12,13,14	Construct the two mixtures, solve the fixed-reference discrimination problem in energy sectors and test 202 lotteries.
 time	check_clock_mixed_reference	3,4,12,13,14	Verify compression, rotate the purification, and reoptimize the clock pair for two priors, two reference sizes and five coherence fractions.
+time	check_clock_cloning	3,4,12,13,14	Integrate the two Choi score operators by exact Fourier quadrature, optimize acceptance and compare with the two explicit Kraus filters.

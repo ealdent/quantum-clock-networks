@@ -1362,3 +1362,16 @@ time	ClockMixedReferenceStatistics	3,4,12,13,14	Prove equality to the unpooled t
 time	ClockMixedReferenceRate	3,4,12,13,14	Transfer every positive visible rank to an expected occupied-energy lower bound for two fixed inputs.	Both priors are positive and fixed as the target error changes.
 time	ClockMixedReferenceAccuracy	3,4,12,13,14	Bound expected occupied levels for uniform calibration by the same lottery model, including rank zero.	The upper construction pays the entire dimension.
 time	ClockMixedReferenceClock	3,4,12,13,14	Certify the mixed-reference and mixed-input ninth-power statement for both the fixed pair and full calibration.	The reader is charged for its independent reference. Hardware and preparation costs are outside the result.
+time	ClockCloningRows	3,4,12,13,14	Represent one energy component by rows of complex amplitudes and define its input loads and fidelity numerators.	Each row lies on one side of its modular wrap. Some such arrays need not come from a cloner.
+time	ClockCloningSquares	3,4,12,13,14	Resolve a row into its mean and nonnegative errors, counting missing entries.	Zero-padding is applied only inside the row bound.
+time	ClockCloningSupport	3,4,12,13,14	Complete a second square to derive the supporting line for an arbitrary complex array.	Nonnegative supporting parameter and positive tick count.
+time	ClockCloningRigidity	3,4,12,13,14	At equality the amplitudes have a common scale and every nonzero array fills all maximal groups.	This is an equality classification. It does not bound deviations for nearly optimal scores.
+time	ClockCloningCenters	3,4,12,13,14	Count the central inputs in each maximal group, including an even half-period tie.	Odd dimension counts the same middle input twice.
+time	ClockCloningLoads	3,4,12,13,14	All saturated nonzero arrays have the same ratio of total to central load.	The two loads add over successful Kraus labels.
+time	ClockCloningEnsemble	3,4,12,13,14	Derive the joint-score upper bound and the acceptance cap for arrays with bounded input loads.	A relaxation of the operational problem. Positive total success is required.
+time	ClockCloningFilters	3,4,12,13,14	Fill maximal groups using opposite tie choices to meet all load bounds with equality at the center.	These are unnormalized successful amplitudes.
+time	ClockCloningScores	3,4,12,13,14	Recover the exact stationary-clock scores at the original parameter.	The interpretation of the two means differs between clocks and cloning.
+time	ClockCloningDeterminism	3,4,12,13,14	Certify strict loss of acceptance for three or more levels and success one for two.	Finite supporting parameter. The perfect-first-output endpoint is separate.
+time	ClockCloningInterval	3,4,12,13,14	Bound a ratio of nonnegative sums at opposite endpoints of a parameter bracket.	No monotonicity of the ratio is invoked.
+time	ClockCloningSix	3,4,12,13,14	Use rational endpoint calculations and continuity at six levels to enclose the optimal acceptance.	The decimal endpoints are exact rationals in Lean.
+time	ClockCloningReduced	3,4,12,13,14	Combine construction and converse for every finite parameter and certify six ticks at 99 percent.	The theorem is stated for decomposed arrays with input load constraints.

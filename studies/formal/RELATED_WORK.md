@@ -210,6 +210,10 @@ $$
 $$
 The multiset of central group sizes equals the list $\max(q,d-q)$ from [the stationary proof](../../explainer/index.html#emergence/103). The same [supporting lines](../../explainer/index.html#emergence/105) and [attaining amplitudes](../../explainer/index.html#emergence/106) therefore give the full boundary. The two-score calculation here goes beyond the single fidelity optimized in Eq. (14).
 
+### What is the cost of heralding?
+
+Fiurášek’s Eqs. (15)–(17) also specify how to optimize the success probability on the leading eigenspace. Our [two-score calculation](../../explainer/index.html#emergence/291) evaluates that remaining optimization in closed form. The sum of the loads on the two central input levels fixes an upper bound. [Two filters](../../explainer/index.html#emergence/293) attain it, including the tie at even dimension. Among joint-optimal operations at $d=6$, success can reach $9/11$ without a first-output constraint and [between 98.81923858% and 98.81923859%](../../explainer/index.html#emergence/294) with the first fidelity at least 99%. This distinction has no postselection counterpart in the three-clock question. The [finite optimization](../../explainer/index.html#proof/ClockNetwork.Cloning.Ensemble.best) is checked in Lean. A [direct Choi calculation](../../explainer/index.html#emergence/295) provides an independent numerical check. Evaluating the success probability along the curve is a candidate contribution. The general optimization principle is established prior work.
+
 **Scope.** The Choi comparison concerns three sharp $d$-level ladders. The Lean bound additionally handles arbitrary finite memory spectra and measurements, mixtures, and the specified fallback of the physical bank detectors. Identifying a normalized Choi state with a stationary state proves an equality of scores. It does not turn the clock experiment into a cloning machine or make the heralded operation deterministic.
 
 ## 7. What does a distributed ring receiver cost?

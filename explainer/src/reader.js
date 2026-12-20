@@ -53,7 +53,8 @@
     [273, "Two states"], [274, "Pooled inputs"], [275, "Bayes error"], [276, "Mean dimension"], [277, "Equal priors"], [278, "Two-state clock"], [279, "Fixed references"],
     [280, "Strict mixedness"], [281, "Orthogonal pointers"], [282, "Mixed clock pair"],
     [283, "Program capacity"], [284, "Grid decoding"], [285, "Sharp bound"],
-    [286, "Mixed references"], [287, "Purification"], [288, "Three minima"], [289, "Occupied levels"], [290, "Dephasing"]
+    [286, "Mixed references"], [287, "Purification"], [288, "Three minima"], [289, "Occupied levels"], [290, "Dephasing"],
+    [291, "Phase cloning"], [292, "Amplitude rows"], [293, "Heralding cost"], [294, "Six levels"], [295, "Direct optimizer"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

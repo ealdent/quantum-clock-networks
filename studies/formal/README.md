@@ -100,6 +100,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | Can a fixed pair of states cost as much as universal calibration? | [Density matrices](ClockBinaryStatesPool.lean), [risk identity](ClockBinaryStatesEquality.lean), [all positive ranks](ClockBinaryStatesPair.lean), [clock](ClockBinaryStatesClock.lean), [strict mixedness](ClockBinaryPurityClock.lean), [experiment](check_clock_states.py) |
 | How much program memory do two uniform estimation and simulation bounds imply? | [Single-use decoding](ClockProgramSuccess.lean), [hypotheses](ClockProgramEstimates.lean), [sharp dimension bound](ClockProgramSharp.lean), [literature](../../explainer/index.html#literature/4) |
 | Can mixed references reduce the cost? | [Pure simulation](ClockMixedReferenceCanonical.lean), [finite minima](ClockMixedReferenceMinimum.lean), [lotteries](ClockMixedReferenceAccuracy.lean), [clock pair](ClockMixedReferenceClock.lean), [dephasing test](check_clock_mixed_reference.py) |
+| What must a phase cloner discard at the same score? | [Rigidity](ClockCloningRigidity.lean), [filters](ClockCloningFilters.lean), [optimal acceptance](ClockCloningReduced.lean), [independent Choi test](check_clock_cloning.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.
 

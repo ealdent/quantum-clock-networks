@@ -7313,3 +7313,89 @@ The sum of its positive eigenvalues is $c/2$. The equal-prior success probabilit
 The program also tests [compression](../../explainer/index.html#emergence/287) on a seven-dimensional mixed reference with four distinct energies and three occupied. It compares the entire induced effect for 25 complex conserving measurements and repeats after rotating the auxiliary basis. These finite tests check the implementation. The general equality of costs comes from [the proof](../../explainer/index.html#emergence/288).
 
 **Files** [check_clock_mixed_reference.py](check_clock_mixed_reference.py)
+
+## 291. What must a probabilistic phase cloner discard?
+
+There are two ways to get the [same fidelity curve](../../explainer/index.html#literature/6). In the [stationary clock experiment](../../explainer/index.html#emergence/105) **all** trials count. A probabilistic cloner instead flags some attempts as successful. Its fidelities are ratios of phase averages on that branch. Matching the two scores leaves a third question open. **At the best joint fidelity, how often can cloning succeed?**
+
+Use one copy of $|\theta\rangle=d^{-1/2}\sum_j e^{ij\theta}|j\rangle$, with uniform phase, and two requested output copies. Denote first-output fidelity by $S$, joint fidelity by $T$ and average probability of success by $p$. Fix the minimum $S$, maximize $T$, then maximize $p$ among the optimizers. Equivalently one may ask for a guaranteed success probability over phases here, since the achieving operation has phase-independent success.
+
+For six levels at $S\ge0.99$, the joint optimum lies between $0.30946712$ and $0.30946713$. Achieving it requires discarding at least about **1.18% of the attempts**. The optimal success rate is in $[0.9881923858,0.9881923859]$. Without a constraint on $S$ the best joint fidelity is $3/4$ and attaining it allows success on only $9/11$ of the attempts at most.
+
+The argument below reduces the problem to finite sums. [Lean checks the exact optimization in that model](../../explainer/index.html#proof/ClockNetwork.Cloning.Ensemble.best). The [numerical comparison](../../explainer/index.html#emergence/295) also starts from the full successful operation. The earlier [stationary theorem](../../explainer/index.html#proof/ClockNetwork.Witness.best_exists) stands independently. None of the cloning failure probabilities is a loss rate for the stationary clocks.
+
+**Files** [ClockCloningRows.lean](ClockCloningRows.lean)
+
+## 292. Rows of amplitudes and the sharp supporting line
+
+Let $i$ be the input energy index and $j,k$ the two output indices, from zero to $d-1$. Successful Kraus amplitudes with different shifts $\ell=j+k-i$ contribute incoherently to the uniform phase averages. Separate each shift and each Kraus label. Use a residue $q=i-j\bmod d$ for a row. Then $k=q+\ell\bmod d$. For a fixed row, only one ordinary difference is possible. The allowed inputs either wrap around $i<q$ or stay in $i\ge q$, so there are at most $m_q=\max(q,d-q)$ of them.
+
+For one such array $z_{qi}$ put $R_q=\sum_i z_{qi}$. Its squared norm is $N=\sum_{qi}|z_{qi}|^2$. Its two score numerators are
+$$
+ A=\sum_q |R_q|^2,\qquad B=\left|\sum_q R_q\right|^2.
+$$
+Sum these three quantities across all arrays to get $N_*,A_*,B_*$. The probability of success is $p=N_*/d$. The two conditional fidelities are
+$$
+S=\frac{A_*}{dN_*},\qquad T=\frac{B_*}{d^2N_*}.
+$$
+We require $N_*>0$. Each input level $i$ has a load $\sum_q|z_{qi}|^2$ per array. Its total load cannot exceed one because the successful operation is trace-nonincreasing.
+
+Use the same parameter $a\ge0$ as the [clock frontier](../../explainer/index.html#emergence/105). Write $b_q=(1+a)d/m_q-a>0$ and $P=\sum_q1/b_q$. Padding a shorter row with zeros gives
+$$
+\sum_i|z_{qi}|^2\ge |R_q|^2/m_q .
+$$
+The [exact remainder](../../explainer/index.html#proof/ClockNetwork.Cloning.Piece.squares) is the sum of squared deviations from $R_q/m_q$, including the padding. Consequently $\sum_q b_q|R_q|^2\le d(1+a)N-aA$. Completing another [sum of squares](../../explainer/index.html#proof/ClockNetwork.Cloning.Piece.gap) about $R_q=(\sum_j R_j)/(P b_q)$ gives
+$$
+ B\le P\,[d(1+a)N-aA] .
+$$
+Sum and normalize. This is [the same supporting line](../../explainer/index.html#proof/ClockNetwork.Cloning.Ensemble.frontier) $T\le(P/d)[1+a(1-S)]$. To attain the joint optimum at $S\ge S(a)$, each nonzero array must attain equality. Every row has [maximal length](../../explainer/index.html#proof/ClockNetwork.Cloning.Piece.maximal) and its nonzero entries have the [same prescribed shape](../../explainer/index.html#proof/ClockNetwork.Cloning.Piece.rigid) $z_{qi}=c\,w_q$ with one complex scalar per array and
+$$
+w_q=1/(m_q b_q)=1/[d+a(d-m_q)] .
+$$
+
+**Files** [ClockCloningSquares.lean](ClockCloningSquares.lean) · [ClockCloningSupport.lean](ClockCloningSupport.lean) · [ClockCloningRigidity.lean](ClockCloningRigidity.lean)
+
+## 293. The two central inputs set the acceptance budget
+
+To reach the bound each nonzero array has a [fixed shape](../../explainer/index.html#emergence/292). Its total squared amplitude is $|c|^2 V$. Compare this with the sum of its loads on the two middle inputs $h=\lfloor(d-1)/2\rfloor$ and $g=\lfloor d/2\rfloor$. When they coincide, count that input twice.
+
+Every maximal group contains both middle indices except when $2q=d$, where it contains exactly one. Thus the two loads [sum to](../../explainer/index.html#proof/ClockNetwork.Cloning.Piece.central_load) $|c|^2 W$, with
+$$
+ V=\sum_q m_q w_q^2,\qquad W=\sum_q n_q w_q^2 ,
+$$
+where $n_q=1$ on a tie and $n_q=2$ otherwise. The two central levels can carry at most two units of load across all arrays. Their [fixed ratio](../../explainer/index.html#proof/ClockNetwork.Cloning.Piece.ratio) therefore gives the exact upper bound
+$$
+ p_{\max}(a)=\frac{2V}{d W}.
+$$
+
+### Attaining the bound
+
+Use two successful Kraus operators. In the first, fill the larger side of every row, choosing the nonwrapping side on a tie. In the second, take the wrapping side on a tie. In both cases use the amplitude $w_q/\sqrt W$. The ordinary shift is $h$ for the first and $g$ for the second. At odd $d$ these are identical operators, so their contributions can be combined.
+
+Each input belongs to at most $n_q$ of the two sets in row $q$, giving [load at most one](../../explainer/index.html#proof/ClockNetwork.Cloning.valid). Within each shift, different inputs have distinct output energies. Their output vectors are orthogonal, so the diagonal load condition suffices for a valid successful operation. The filters reach both [the first-output score](../../explainer/index.html#proof/ClockNetwork.Cloning.pair_score) and [the joint score](../../explainer/index.html#proof/ClockNetwork.Cloning.both_score) with exactly the stated acceptance.
+
+For $d\ge3$, the row $q=1$ has $2m_q<dn_q$ and positive weight at every finite $a$. Hence [success is strictly less than one](../../explainer/index.html#proof/ClockNetwork.Cloning.probabilistic). For one or two levels it [equals one](../../explainer/index.html#proof/ClockNetwork.Cloning.certain). The perfect-first-output endpoint $S=1$ outside the finite parameter range is easy to realize deterministically. Pass the input through and append an energy eigenstate for joint fidelity $1/d$.
+
+**Files** [ClockCloningCenters.lean](ClockCloningCenters.lean) · [ClockCloningLoads.lean](ClockCloningLoads.lean) · [ClockCloningEnsemble.lean](ClockCloningEnsemble.lean) · [ClockCloningFilters.lean](ClockCloningFilters.lean) · [ClockCloningScores.lean](ClockCloningScores.lean) · [ClockCloningDeterminism.lean](ClockCloningDeterminism.lean)
+
+## 294. Certify the 99 percent point without rounding a root
+
+At $d=6$ take $a_-=32.95089070$ and $a_+=32.95089071$ as exact rationals. Substitution into the formula for first-output fidelity gives [opposite bounds](../../explainer/index.html#proof/ClockNetwork.Cloning.bracket) on $0.99$. Continuity [supplies](../../explainer/index.html#proof/ClockNetwork.Cloning.crosses) a parameter in this interval with exactly that score. At that parameter the stationary and cloning models use the same optimum, so the [joint score enclosure](../../explainer/index.html#proof/ClockNetwork.Witness.ninety_nine) applies.
+
+Each summand of $V,W$ is nonincreasing. The [success ratio](../../explainer/index.html#proof/ClockNetwork.Cloning.interval) is trapped between $2V(a_+)/(6W(a_-))$ and $2V(a_-)/(6W(a_+))$. This argument needs neither monotonicity of the ratio nor uniqueness of the parameter. [Exact arithmetic](../../explainer/index.html#proof/ClockNetwork.Cloning.rational) now gives
+$$
+0.9881923858\le p_{\max}\le0.9881923859 .
+$$
+The [reduced theorem](../../explainer/index.html#proof/ClockNetwork.Cloning.Ensemble.at_six) includes a pair of attaining arrays and an upper bound against every finite ensemble. At the other extreme, setting $a=0$ gives the [unrestricted acceptance](../../explainer/index.html#proof/ClockNetwork.Cloning.six_unrestricted) $9/11$ among joint-optimal devices.
+
+**Files** [ClockCloningInterval.lean](ClockCloningInterval.lean) · [ClockCloningSix.lean](ClockCloningSix.lean) · [ClockCloningReduced.lean](ClockCloningReduced.lean)
+
+## 295. Compare with a direct phase-cloning optimization
+
+The [independent check](../../explainer/index.html#check/time/check_clock_cloning) builds both Choi score operators directly from $3d-2$ equally spaced phases. The largest possible absolute Fourier frequency is $3(d-1)$. The chosen grid therefore integrates every entry exactly before floating-point roundoff. Using only $d$ samples on an arbitrary input could retain unwanted frequencies.
+
+Diagonalize the weighted sum of the two operators in every total-energy block. The calculation finds one leading vector in each winning block. Phase averaging removes coherences between blocks while preserving success and both scores. The input partial trace of each remaining projector is diagonal. A linear program now maximizes the sum of the nonnegative weights subject to every input load being at most one. It can choose unequal weights in the two winning blocks.
+
+For dimensions two through eight, seven parameter choices each give **49 comparisons**. All agree with the formula for $p_{\max}$. Applying the two proposed successful operations to the original phase states at 17 extra phases per case reproduces all three quantities in **833 direct checks**. This is numerical evidence for the reduction and an independent check on normalization. It does not establish priority over [prior cloning theory](../../explainer/index.html#literature/6).
+
+**Files** [check_clock_cloning.py](check_clock_cloning.py)
