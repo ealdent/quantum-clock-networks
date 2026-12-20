@@ -1573,3 +1573,21 @@ time	ClockLampCutAssign	3,4,12,13,14	Can either action be attached to earlier re
 time	ClockLampCutApproximation	3,4,12,13,14	How does the uniform test bound transfer to decoding?	The two probabilities of guessing the first input change by arbitrarily little.
 time	ClockLampCutCompress	3,4,12,13,14	Can elimination preserve a chosen cutoff?	Keep the per-time reward fixed and reduce to at most 745 distinct readings without decreasing success.
 time	ClockLampCutSupremum	3,4,12,13,14	Do the two classes of physical readouts have the same upper bounds?	Every bound on chronological parity also bounds full-label decoding and conversely.
+time	ClockLampProfileClock	3,4,12,13,14	What is the complete profile region for a fixed stationary pair?	Every interior profile is realized and the closure has one variation bound. The number of readings grows by at most one for each additional boundary.
+time	ClockLampProfileClosure	3,4,12,13,14	Which profiles are limits of finite experiments?	Continuity excludes profiles outside the region. Scaling toward zero approaches every boundary vector from the interior.
+time	ClockLampProfileInterior	3,4,12,13,14	Can a profile be fixed without sacrificing full-label success?	Every strict profile can coexist with full advantage above any fixed level below the supremum.
+time	ClockLampProfileVariation	3,4,12,13,14	How does grouping affect the positive and negative mass?	For a zero total both masses equal half the absolute sum. Combining rows can only decrease that quantity.
+time	ClockLampProfileAllowed	3,4,12,13,14	Why is the variation bound necessary?	Every group profile has zero total and no more advantage than the full record.
+time	ClockLampProfileReadout	3,4,12,13,14	Which probabilities and decisions does the theorem describe?	One conserved measurement realizes both the raw and pooled advantage formulas for the stated inputs.
+time	ClockLampProfileDuplicate	3,4,12,13,14	Can label copies have different probabilities in different groups?	Each label may be split by a separate positive distribution. The nominal moments and full advantage are unchanged.
+time	ClockLampProfilePlace	3,4,12,13,14	Can one choose the visits before fixing the splits?	Place one copy per label per group with common phase accuracy and arbitrary separation. The time table works with all later allocations.
+time	ClockLampProfileSignal	3,4,12,13,14	How much lamp difference can one visit lose?	The two conditional probabilities each change by at most the phase tolerance.
+time	ClockLampProfileCapacity	3,4,12,13,14	What signal is available in every group?	The old positive and negative lists separately retain a common lower bound after correction.
+time	ClockLampProfileReserve	3,4,12,13,14	Why is slack in the variation bound useful?	It leaves enough probability to keep every fraction strictly positive while reserving an adjustable first group.
+time	ClockLampProfileAllocate	3,4,12,13,14	How are exact signed requests met?	Add the same small numerator to both signs, divide by the actual capacities and add the unused fractions to the reserved group.
+time	ClockLampProfileDivide	3,4,12,13,14	Why can large signals coexist with almost no pooled information?	Take the difference for grouped decoding and bound the absolute contributions separately for full decoding.
+time	ClockLampProfileBin	3,4,12,13,14	Why does the last equation hold automatically?	The first bin absorbs the entire correction. The zero-sum identity then fixes its signed difference.
+time	ClockLampProfileCalendar	3,4,12,13,14	Does the real time order survive the correction?	All added times precede every visit and belong to the earliest bin, so the required separations still hold.
+time	ClockLampProfileRealize	3,4,12,13,14	Can the resulting differences be exact at finite times?	Every strict target is reached exactly while preserving the chosen lower bound on the full advantage.
+time	ClockLampProfileMoments	3,4,12,13,14	Why does the first group need no new constraint?	Add one real lamp moment for each later group. The shared zero total recovers the omitted moment.
+time	ClockLampProfileThin	3,4,12,13,14	What survives positive support reduction?	All profile entries and their order are preserved, with at most 745 plus the number of boundaries in distinct readings.

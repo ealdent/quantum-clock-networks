@@ -8401,3 +8401,93 @@ In both cases the [integer check](../../explainer/index.html#check/time/check_cl
 **Reproduction.** We searched for small [residuals](../../explainer/index.html#emergence/341) separately for each sign in two disjoint time ranges and reduced the positive supports. The tab-separated data in `studies/formal/clock_cuts.tsv` store times as signed integers in units of $10^{-8}$, oldest first. The remaining two columns give cumulative clock probability and accumulated lamp difference after that row, in billionths. The checker reconstructs positive weights and all contrasts with integer intervals. It bounds every cumulative entry to within $5\cdot10^{-9}$ and checks all 746 possible split positions per schedule, including empty groups. Lean verifies the general formulas. The schedule-specific enclosures are Python certificates.
 
 **Files** [check_clock_cut.py](check_clock_cut.py)
+
+## 352. Which signals can appear in time order?
+
+The [cutoff lab](../../explainer/index.html#time?lab=order) shows four different curves. How much freedom is there to shape the whole curve? Read the same stationary hidden pair, with the same lamp. Partition a finite set of clock readings into successive groups. In each group $j$ take the difference
+$$
+ x_j=\Pr_1(j,\text{lit})-\Pr_2(j,\text{lit}).
+$$
+These are **joint** probabilities. The subscripts name the two candidate inputs. No trial is discarded. Call the vector of differences a profile. The graph for a moving cutoff is its running sum, shifted up by one half for direct decoding.
+
+**Theorem for the 28-band clock.** Write $\mu$ for the full optimal advantage, about 0.40022261318626. For each finite number of groups the [closure of the achievable profiles](../../explainer/index.html#proof/ClockNetwork.LampProfile.stationary) consists exactly of
+$$
+ \sum_j x_j=0,
+ \qquad V(x)\le\mu,
+$$
+where $V(x)=\frac12\sum_j|x_j|$. Every zero-sum profile with **strict** inequality is realized exactly. This includes zero components and the identically zero profile.
+
+For $n+1$ groups these conclusions still hold with at most $745+n$ distinct times. The groups can be separated by any prescribed finite gap and placed before any deadline. The coupling must be nonzero. The times and group boundaries are chosen as part of the measurement. A group with no surviving times is allowed.
+
+**A stronger feature of the construction.** While fixing the profile exactly in the interior, the full record can still give success arbitrarily close to $1/2+\mu$. Even a completely flat curve at the chosen boundaries is consistent with a very informative clock and lamp record at higher resolution.
+
+This freedom concerns the chosen one-reading measurement. It makes no assertion about repeatedly acting on the same system.
+
+**Files** [ClockLampProfileClock.lean](ClockLampProfileClock.lean) · [ClockLampProfileClosure.lean](ClockLampProfileClosure.lean) · [ClockLampProfileInterior.lean](ClockLampProfileInterior.lean)
+
+## 353. The budget for a rise or a fall
+
+Let $\Delta_i$ be the lit-lamp difference at an individual time. The lamp alone gives no information, hence the sum of all differences is zero. Their positive total equals the absolute value of their negative total. Both equal $V(\Delta)$.
+
+The [full decoder](../../explainer/index.html#emergence/349) succeeds with probability $1/2+V(\Delta)$. Pooling by group adds the corresponding differences. The triangle inequality gives
+$$
+ V(x)\le V(\Delta)\le\mu.
+$$
+The first inequality holds even if the groups are scattered in time. Chronological order enters the converse.
+
+**Operational check.** The [measurement theorem](../../explainer/index.html#proof/ClockNetwork.LampProfile.readout) constructs a joint POVM commuting with the energy. Starting from its probabilities, optimal decoding after grouping the labels gives exactly $1/2+V(x)$, including all randomized decoders. Keeping all labels gives the larger or equal score above.
+
+For example, take three successive differences $(0.14,-0.27,0.13)$. The running sum goes from zero to 0.14, down to −0.13, then back to zero. The three-group score is 77%. A cut after group one gives 64% with the earlier-direct interpretation. Moving it past group two gives 63% with the opposite interpretation. The full record can come arbitrarily close to 90.02226%.
+
+**Files** [ClockLampProfileVariation.lean](ClockLampProfileVariation.lean) · [ClockLampProfileAllowed.lean](ClockLampProfileAllowed.lean) · [ClockLampProfileReadout.lean](ClockLampProfileReadout.lean)
+
+## 354. Visit first, choose probabilities afterwards
+
+Here is why approximate recurrence can lead to **exact** signed differences. Start with a complete rule whose advantage $P$ exceeds both the required $V(x)$ and the desired lower bound on full performance. This is possible by the [sharp supremum](../../explainer/index.html#emergence/340). Keep the positive and negative rows in separate lists. Put ties on the positive list.
+
+**Prepare a table of actual times.** Make a copy of every old label in every desired group. Before changing times, any split into positive fractions summing to one for each original label leaves its contribution to the moment equations unchanged. Use the [ordered visits](../../explainer/index.html#emergence/344) to find one time near each requested phase vector. The choice of visits is independent of the fractions.
+
+Moving the phase vector by less than $\varepsilon$ in each coordinate changes each input's lamp probability by at most $\varepsilon$. Their difference changes by at most $2\varepsilon$. Weight this by the original label probability and sum within each list.
+
+After reserving the [correction mass](../../explainer/index.html#emergence/345), write $u_j$ for what the positive list would contribute if entirely sent to group $j$. Write $-w_j$ for the analogous negative contribution. Both $u_j$ and $w_j$ are at least
+$$
+ p=\frac{P-2\varepsilon}{1+1491\varepsilon}.
+$$
+Choose $\varepsilon$ small enough to keep $p$ above both required bounds. The next step uses these **actual** contributions. Individual rows need not keep their old signs.
+
+**Files** [ClockLampProfileDuplicate.lean](ClockLampProfileDuplicate.lean) · [ClockLampProfilePlace.lean](ClockLampProfilePlace.lean) · [ClockLampProfileSignal.lean](ClockLampProfileSignal.lean) · [ClockLampProfileCapacity.lean](ClockLampProfileCapacity.lean)
+
+## 355. Balancing the groups exactly
+
+Let $x_j^+=\max(x_j,0)$ and $x_j^-=\max(-x_j,0)$. Each list sums to $V(x)$. Choose $\eta>0$ so that
+$$
+ V(x)+(n+1)\eta<p.
+$$
+For each group the initial fractions of the positive and negative lists are respectively
+$$
+ l_j=\frac{x_j^++\eta}{u_j},
+ \quad m_j=\frac{x_j^-+\eta}{w_j}.
+$$
+They are strictly positive even when the requested signal is zero. The fractions in each list sum to less than one. Put each leftover fraction into the **first** group.
+
+For every later group the net signal is exactly
+$$
+ l_j u_j-m_j w_j=x_j.
+$$
+All remaining correction times go earlier than the visits, into the first group. They restore the clock's Fourier equations. Since the resulting differences sum to zero, the first group must also have the requested value.
+
+**Why the full information survives.** Taking absolute values before grouping contributes at least $l_j u_j+m_j w_j$ for the visits in group $j$, with the adjusted fractions in the first group. Across all groups that is at least $2p$. Corrective rows cannot decrease the absolute sum. The [exact construction](../../explainer/index.html#proof/ClockNetwork.LampProfile.deliver) therefore retains at least $p$ full advantage.
+
+**Files** [ClockLampProfileReserve.lean](ClockLampProfileReserve.lean) · [ClockLampProfileAllocate.lean](ClockLampProfileAllocate.lean) · [ClockLampProfileDivide.lean](ClockLampProfileDivide.lean) · [ClockLampProfileBin.lean](ClockLampProfileBin.lean) · [ClockLampProfileCalendar.lean](ClockLampProfileCalendar.lean) · [ClockLampProfileRealize.lean](ClockLampProfileRealize.lean)
+
+## 356. Only one extra constraint per boundary
+
+The visit table may be huge. There is a smaller measurement with the **same** profile.
+
+Preserve the 745 original real moment coordinates, including the total probability. For each group after the first add one coordinate, the lamp probability difference at that time if the time belongs to the group and zero otherwise. The resulting weighted sums pin down those $n$ group differences. The earliest group follows from the zero total.
+
+Apply [positive elimination](../../explainer/index.html#emergence/339) to this augmented vector. Choose the direction that does not decrease the weighted absolute lamp response. Surviving columns are independent, so there are at most $745+n$. Equal times have equal group labels by the strict separation, and hence equal columns. The surviving times are distinct. The argument gives a sufficient count without a minimality claim.
+
+For a boundary sequence, multiply the whole vector by a factor just below one. The scaled profile is in the strict region and admits the same count. Taking the factor to one proves the [closure statement](../../explainer/index.html#proof/ClockNetwork.LampProfile.region). Neither the times nor the measurement weights have to converge. If a boundary profile itself is attained, its full-label score must attain the [limiting ceiling](../../explainer/index.html#emergence/341) too.
+
+**Files** [ClockLampProfileMoments.lean](ClockLampProfileMoments.lean) · [ClockLampProfileThin.lean](ClockLampProfileThin.lean)

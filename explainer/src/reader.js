@@ -68,7 +68,8 @@
     [337, "Restoring all 28 bands"], [338, "Exact correction"], [339, "745 labels"], [340, "Sharp time and lamp limit"],
     [341, "Row losses"], [342, "Near the target"], [343, "Two 90% schedules"],
     [344, "Arbitrary order"], [345, "Keeping the labels"], [346, "All system tests"], [347, "Inferring order"],
-    [348, "Just two bits"], [349, "Cutoff signal"], [350, "Placing the cut"], [351, "Four schedules"]
+    [348, "Just two bits"], [349, "Cutoff signal"], [350, "Placing the cut"], [351, "Four schedules"],
+    [352, "Profile theorem"], [353, "Rise and fall"], [354, "Placing visits"], [355, "Exact balance"], [356, "Keeping the signal"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];
