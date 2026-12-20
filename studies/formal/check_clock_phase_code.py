@@ -20,7 +20,7 @@ def exact_product(B, A):
     base = 10**7
     # Limb dot products stay within int64. Convert to Python integers
     # before shifting or adding those products.
-    assert B.shape == A.shape == (745, 745)
+    assert B.shape == A.shape == (len(B), len(B)) and len(B) in (745, 746)
     assert len(B)*(base-1)**2 < 2**63
     def limbs(X):
         assert X.dtype == object and all(type(x) is int for x in X.flat)
@@ -59,7 +59,7 @@ def enclose(A, radius, rhs, den):
     assert type(radius) is int and radius >= 0 and type(den) is int and den > 0
     assert all(type(x) is int for x in rhs)
     d = len(rhs)
-    assert A.shape == (d, d) and d == 745
+    assert A.shape == (d, d) and d in (745, 746)
     # Only the inverse proposal uses floats. The residuals use integers.
     D, T = 10**7, 10**12
     Y = np.linalg.inv(A.astype(float)/S)

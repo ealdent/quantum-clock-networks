@@ -8491,3 +8491,77 @@ Apply [positive elimination](../../explainer/index.html#emergence/339) to this a
 For a boundary sequence, multiply the whole vector by a factor just below one. The scaled profile is in the strict region and admits the same count. Taking the factor to one proves the [closure statement](../../explainer/index.html#proof/ClockNetwork.LampProfile.region). Neither the times nor the measurement weights have to converge. If a boundary profile itself is attained, its full-label score must attain the [limiting ceiling](../../explainer/index.html#emergence/341) too.
 
 **Files** [ClockLampProfileMoments.lean](ClockLampProfileMoments.lean) · [ClockLampProfileThin.lean](ClockLampProfileThin.lean)
+
+## 357. Which cutoff curves are possible?
+
+Imagine sliding a divider along **one** ordered clock record. Before the divider, a lit lamp predicts the first input. At and after it, a dark lamp predicts the first input. The two stationary inputs are equally likely. At the two ends of the record this rule is just a lamp test and succeeds half the time.
+
+Choose any finite number of increasing cuts. Write $y_j$ for the success rate at the $j$th cut minus one half. Append a zero at each end. Call the successive differences of this extended list $\Delta y$. The [exact region in closure](../../explainer/index.html#proof/ClockNetwork.LampPath.stationary) is
+$$
+ \frac12\sum_i |(\Delta y)_i|\le\mu,
+$$
+where $\mu$ is the [full-label advantage](../../explainer/index.html#emergence/340), about 0.40022261318626. Every list satisfying the strict inequality is exactly achievable. One can keep the full-label success as close to $1/2+\mu$ as desired at the same time.
+
+**Example.** A rise to 80% and a fall to 35% would require $0.30+0.15=0.45$ of advantage. It is impossible on one schedule. A rise to 80% and a fall to 40% requires 0.40 and is possible. Both calculations include the final return to 50%.
+
+The theorem allows the schedule and the locations of the cuts to be designed together, for normalized sources, at least two ticks and nonzero coupling. It characterizes samples of the curve. It does not prescribe the behavior between sampled cuts or assume a fixed grid of dates.
+
+**Files** [ClockLampPathSum.lean](ClockLampPathSum.lean) · [ClockLampPathInverse.lean](ClockLampPathInverse.lean) · [ClockLampPathTrace.lean](ClockLampPathTrace.lean) · [ClockLampPathClock.lean](ClockLampPathClock.lean)
+
+## 358. Putting actual cutoffs between the readings
+
+**From times to differences.** Assign each reading to the first cutoff strictly after it, or to the last group if none remains. For each cutoff the accumulated lamp difference is exactly the [direct rule's advantage](../../explainer/index.html#emergence/349). Subtracting successive sums recovers the [group profile](../../explainer/index.html#emergence/352). This proves necessity, even for tied cutoffs.
+
+**From differences to times.** First realize the wanted profile with large gaps between its groups. We need increasing cutoffs even when several successive groups are empty. For each cut use the earliest reading still to come as an upper bound, or the deadline when there is none. These bounds are nondecreasing. Subtract progressively smaller offsets from them. The [construction](../../explainer/index.html#proof/ClockNetwork.LampPath.place) leaves a margin of more than $d$ on each side of every cut. For $n$ cuts it suffices to reserve gaps of
+$$
+ 2d+n(2d+1)
+$$
+and to finish by that much before the requested deadline. Here $d\ge 0$ is arbitrary. The cutoffs differ by more than $2d$.
+
+The [interior proof](../../explainer/index.html#proof/ClockNetwork.LampPath.interior) uses at most $745+n$ distinct times. The [closure proof](../../explainer/index.html#proof/ClockNetwork.LampPath.region) shrinks a boundary list towards zero and uses continuity of the difference and partial-sum maps. It makes no assertion that a rule attains the boundary.
+
+**Files** [ClockLampPathThresholds.lean](ClockLampPathThresholds.lean) · [ClockLampPathBoundary.lean](ClockLampPathBoundary.lean) · [ClockLampPathPlace.lean](ClockLampPathPlace.lean) · [ClockLampPathInterior.lean](ClockLampPathInterior.lean) · [ClockLampPathClosure.lean](ClockLampPathClosure.lean)
+
+## 359. How well can both interpretations work on the same clock?
+
+Keep the joint measurement fixed. Use the [direct convention](../../explainer/index.html#emergence/349) at one cutoff and its reverse at another. What can be guaranteed whichever convention is required? If the cutoff had to stay fixed too, the two scores would sum to one. If each convention had its own clock, [each could approach 90.02226%](../../explainer/index.html#emergence/348).
+
+**With one clock and two cutoffs**, write $D$ and $R$ for the two scores. Their sum is bounded by
+$$
+ D+R\le 1+\mu.
+$$
+Indeed, its excess over one is the difference between two values of the cutoff curve. The path starts and ends at zero. Half its total variation must cover any one such jump. The inequality holds for either order of the cuts.
+
+Conversely choose any two nonnegative advantages $l,r$ with $l+r<\mu$. Request the two values $l,-r$. They use exactly $l+r$ of variation after division by two. By [exact realization](../../explainer/index.html#proof/ClockNetwork.LampPath.split), 747 distinct times suffice to hit both scores exactly while retaining nearly optimal full-label performance.
+
+**The best guaranteed score** is therefore
+$$
+ \sup\min(D,R)=\frac12+\frac{\mu}{2},
+$$
+about **70.01113%**. The [proof with physical readout](../../explainer/index.html#proof/ClockNetwork.LampPath.common) uses one energy-conserving joint measurement. Either four-outcome readout can be obtained by grouping its outcomes. To choose which cutoff to use after the measurement one must keep enough information to distinguish the three time ranges.
+
+**Why 746 times suffice for the supremum.** Ask for equal advantages just below $\mu/2$. Preserve only the difference of the two scores as a 746th linear constraint along with the clock moments. [Remove dependent columns](../../explainer/index.html#proof/ClockNetwork.LampPath.improve) without decreasing the direct score. The reverse score then cannot decrease either. For the constructed order of cutoffs the two scores also satisfy
+$$
+ D+R\le \tfrac12+S_{\mathrm{full}}.
+$$
+Hence the full record still approaches its own ceiling. The proof gives an upper bound on support size. Minimality is open.
+
+**Files** [ClockLampPathTwo.lean](ClockLampPathTwo.lean) · [ClockLampPathTradeoff.lean](ClockLampPathTradeoff.lean) · [ClockLampPathPhysical.lean](ClockLampPathPhysical.lean) · [ClockLampPathReduce.lean](ClockLampPathReduce.lean) · [ClockLampPathPair.lean](ClockLampPathPair.lean) · [ClockLampPathBalanced.lean](ClockLampPathBalanced.lean)
+
+## 360. A balanced 746-reading example
+
+At unit coupling, take cutoffs **−830 million** and **−225 million**. Every reading is more than 20 million units from both cutoffs. For the first input minus the second, the joint lamp-on differences have three consecutive blocks.
+
+| Block | Count | Sign | Sum |
+|---|---:|---|---:|
+| Early | 182 | + | $b$ |
+| Middle | 374 | − | $-2b$ |
+| Late | 190 | + | $b$ |
+
+The direct rule at the first cut and the reverse rule at the second have [exactly equal advantages](../../explainer/index.html#proof/ClockNetwork.LampPath.balanced) of $b$. Full labels give $2b$. Both cutoff scores lie strictly between **0.70011130659155246282** and **0.70011130659155246283**. Each falls short of its common guarantee limit by less than $1.58\cdot 10^{-12}$.
+
+**How to check the example.** We searched for low [single-row loss](../../explainer/index.html#emergence/341) with the desired signs. The [certificate](../../explainer/index.html#check/time/check_clock_balanced) takes only the proposed time coordinates from `studies/formal/clock_balanced.tsv`. It encloses all 745 clock coefficients per time and adds one row for the difference of the two end sums. The [inverse test](../../explainer/index.html#proof/ClockNetwork.PhaseCode.Certificate.contraction) shows that the exact linear system has a positive solution. Each weight exceeds 0.00005. Exact balance comes from solving this augmented system. Two numerically overlapping intervals alone would be insufficient.
+
+The Python certificate bounds the score using the shortfall formula, checks both cumulative sums independently and verifies the rounded display data to within five parts per billion. Lean proves the general sign calculation and the limiting optimization.
+
+**Files** [ClockLampPathEqual.lean](ClockLampPathEqual.lean) · [check_clock_balanced.py](check_clock_balanced.py)

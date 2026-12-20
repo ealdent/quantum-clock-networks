@@ -1591,3 +1591,19 @@ time	ClockLampProfileCalendar	3,4,12,13,14	Does the real time order survive the 
 time	ClockLampProfileRealize	3,4,12,13,14	Can the resulting differences be exact at finite times?	Every strict target is reached exactly while preserving the chosen lower bound on the full advantage.
 time	ClockLampProfileMoments	3,4,12,13,14	Why does the first group need no new constraint?	Add one real lamp moment for each later group. The shared zero total recovers the omitted moment.
 time	ClockLampProfileThin	3,4,12,13,14	What survives positive support reduction?	All profile entries and their order are preserved, with at most 745 plus the number of boundaries in distinct readings.
+time	ClockLampPathSum	3,4,12,13,14	How much signal moves as a cutoff passes a group?	Success bias accumulates group differences, with zero bias at both ends.
+time	ClockLampPathInverse	3,4,12,13,14	Can the increments be recovered?	Differencing the samples recovers each zero-total profile, including the last group.
+time	ClockLampPathTrace	3,4,12,13,14	Why is the variation bounded?	Collecting the lamp signal between increasing cutoffs costs at most the full advantage.
+time	ClockLampPathClock	3,4,12,13,14	Which curves does the stationary clock admit?	Every strict sample list is achieved, with a sharp limit for two opposite interpretations.
+time	ClockLampPathThresholds	3,4,12,13,14	How are readings on a cutoff handled?	Each reading belongs to the first strictly later cutoff or to the final group.
+time	ClockLampPathBoundary	3,4,12,13,14	How can one place cutoffs around empty groups?	The earliest future reading or the deadline gives nondecreasing bounds.
+time	ClockLampPathPlace	3,4,12,13,14	Can the cutoff locations tolerate errors?	Explicit offsets leave the specified open margins while maintaining strict order.
+time	ClockLampPathInterior	3,4,12,13,14	Does exact realization survive actual time comparisons?	Real cutoffs implement any strict list of biases on one sparse clock.
+time	ClockLampPathClosure	3,4,12,13,14	Which boundary lists are approachable?	Continuity and scaling give the whole closed variation ball.
+time	ClockLampPathTwo	3,4,12,13,14	How much advantage does a sign reversal use?	Half the three absolute changes adds the two opposite magnitudes.
+time	ClockLampPathTradeoff	3,4,12,13,14	Can both conventions approach the full advantage?	Their advantages sum to at most the ceiling and any strict nonnegative split can be imposed.
+time	ClockLampPathPhysical	3,4,12,13,14	Do both tests use the same physical measurement?	Coarsening the common time and lamp measurement gives the two decoders.
+time	ClockLampPathReduce	3,4,12,13,14	Can one linear condition be kept while improving a score?	Preserving the clock moments and one mean needs at most 746 distinct times.
+time	ClockLampPathPair	3,4,12,13,14	Do the two scores survive elimination together?	Preserve their difference and improve one, with a lower bound on the surviving full score.
+time	ClockLampPathBalanced	3,4,12,13,14	What can one schedule guarantee for either interpretation?	With a cut for each it is one half plus half the limiting advantage as a supremum.
+time	ClockLampPathEqual	3,4,12,13,14	When are both cuts exactly equally informative?	A positive, negative, positive pattern with equal end sums gives each cut half the full advantage.

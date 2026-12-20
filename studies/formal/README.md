@@ -113,6 +113,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | Can uncalibrated joint statistics fix the order? | [Any order and spacing](ClockLampOrderReplay.lean), [uniform error](ClockLampOrderUniform.lean), [conserved measurements](ClockLampOrderPhysical.lean) |
 | Is a chronological bit and the lamp enough? | [Physical score](ClockLampCutParity.lean), [equal suprema](ClockLampCutClock.lean), [2,984 cuts](check_clock_cut.py), [data](clock_cuts.tsv) |
 | Which signed profiles can the clock realize? | [Exact interior](ClockLampProfileInterior.lean), [closure](ClockLampProfileClosure.lean), [stationary pair](ClockLampProfileClock.lean), [reported scores](ClockLampProfileReadout.lean) |
+| What can opposite rules read on one schedule? | [Path region](ClockLampPathClock.lean), [tradeoff](ClockLampPathTradeoff.lean), [common score](ClockLampPathBalanced.lean), [746-reading certificate](check_clock_balanced.py) |
 | How much success does a single operator lose? | [Sharp bound](ClockCloningSingleResult.lean), [six levels](ClockCloningSingleSix.lean), [coherent combinations](check_clock_single.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.

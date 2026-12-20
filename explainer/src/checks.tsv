@@ -110,3 +110,4 @@ time	check_clock_resolution	3,4,12,13,14	Enclose 22 decoding probabilities for t
 time	check_clock_frame	3,4,12,13,14	The explicit sixteen-row construction encloses every phase and correlation using integer intervals.
 time	check_clock_deficit	3,4,12,13,14	Two real schedules with 745 outcomes each. Exact weight enclosures and row penalties certify both scores above 90 percent.
 time	check_clock_cut	3,4,12,13,14	Four schedules, opposite parity conventions at the same cutoff and interval checks of every split position.
+time	check_clock_balanced	3,4,12,13,14	Check the exact 746-equation solution, the two equal scores and all cumulative entries.
