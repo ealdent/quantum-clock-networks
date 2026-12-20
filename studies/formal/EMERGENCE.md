@@ -10581,3 +10581,97 @@ Apply this separately to both signs. If a right report has positive probability 
 **Why two is really the minimum on the regular ladder.** With all requested delays equal, changing the time origin absorbs a sign change. That covers [every schedule of size zero or one](../../explainer/index.html#proof/ClockNetwork.BandDetune.minimum). At size two, identify a tuple $x$ indexed by two slots with $(x_0,x_1)$. Transport the two-port effect along this bijection. The [Born tables coincide](../../explainer/index.html#proof/ClockNetwork.BandDetune.observed) entry by entry for the delays $(0,s)$, and the transported effect remains positive and bounded by identity. The [two-port reader](../../explainer/index.html#emergence/461) thus [attains the minimum](../../explainer/index.html#proof/ClockNetwork.BandDetune.pair_cost) in precisely the same batch model used for the detuned lower bound.
 
 **Files** [ClockBandDetuneOrigins.lean](ClockBandDetuneOrigins.lean) · [ClockBandDetuneSingle.lean](ClockBandDetuneSingle.lean) · [ClockBandDetuneReindex.lean](ClockBandDetuneReindex.lean) · [ClockBandDetunePair.lean](ClockBandDetunePair.lean)
+
+## 471. Almost no errors and exactly no errors can cost different amounts
+
+**Keep the same detector.** On the [perturbed ladders](../../explainer/index.html#emergence/468), ask how well the original [two-input detector](../../explainer/index.html#emergence/460) works over $|t|\le T$. Choose a maximum level displacement $\epsilon$, a delay $s=\pi/2$ and the phase budget
+$$
+ \Delta=\epsilon(2T+\pi/2).
+$$
+For $0\le\Delta\le\pi/2$, let $R$ be the [correct rate on the regular ladder](../../explainer/index.html#emergence/462). The detector remains a physical measurement. For every start in that window and either sign, [Lean gives](../../explainer/index.html#proof/ClockNetwork.PhaseAccuracy.finite_time)
+$$
+ \begin{aligned}
+ P_{\mathrm{wrong}}&\le\sin^2\Delta,\\
+ P_{\mathrm{right}}&\ge\max(0,L)^2,\\
+ L&=\sqrt R\cos\Delta\\
+ &\quad-\sqrt{1-R}\sin\Delta.
+ \end{aligned}
+$$
+These probabilities count every trial, including those without a report.
+
+**Example.** With 48 levels, three modes, $T=10$ and level errors at most 0.001 in the ladder's energy units, $\Delta\approx0.02157$. Substituting [the numerical rate](../../explainer/index.html#emergence/464) gives at most about **0.047% wrong** and at least about **72.1% right**. The simple guarantee allows considerably worse performance than the actual detector may have. There are perturbations this small for which even one perfectly reliable report needs four preparations.
+
+**An unbounded separation.** For each $r\ge1$ on $10r^2$ levels and any finite $T$, we can [choose the perturbation](../../explainer/index.html#proof/ClockNetwork.PhaseAccuracy.simultaneous) within any requested positive tolerance. Its exact minimum is $r+1$ while the two-input detector gives
+$$
+ \begin{aligned}
+ P_{\mathrm{right}}&>1-2/r,\\
+ P_{\mathrm{wrong}}&\le 1/r^2.
+ \end{aligned}
+$$
+Choose a displacement small enough for $\Delta\le1/r$. The [regular rate](../../explainer/index.html#emergence/463) exceeds $1-1/r$. Its change is at most $\sin\Delta\le\Delta$. The perturbation can depend on both the rank and the observation horizon. Sending the horizon to infinity at one fixed nonzero displacement is a separate problem.
+
+**Files** [ClockPhaseAccuracyResult.lean](ClockPhaseAccuracyResult.lean) · [ClockPhaseAccuracyBand.lean](ClockPhaseAccuracyBand.lean)
+
+## 472. How a phase budget becomes a probability guarantee
+
+In a finite basis let $\rho$ be any density matrix. Apply a diagonal unitary $D$ whose phases lie between $-\Delta$ and $\Delta$, with $0\le\Delta\le\pi/2$. Test the same positive contraction before and after, obtaining probabilities $x,y$. Their binary [classical affinity](../../explainer/index.html#proof/ClockNetwork.PhaseAccuracy.controls) satisfies
+$$
+ \begin{aligned}
+ B(x,y)&=\sqrt{x}\sqrt{y}\\
+ &\quad+\sqrt{1-x}\sqrt{1-y},\\
+ B(x,y)&\ge\cos\Delta.
+ \end{aligned}
+$$
+
+**Derivation.** Write $\rho=\sum_j |u_j\rangle\langle u_j|$ using unnormalized vectors. The rotated vectors are $v_j=Du_j$. For the effect $E$, positivity of its quadratic form gives [Cauchy–Schwarz](../../explainer/index.html#proof/ClockNetwork.PhaseAccuracy.cross) for the real cross term. Sum over $j$ and apply scalar Cauchy–Schwarz. This gives
+$$
+ \sum_j\operatorname{Re}\langle u_j,E v_j\rangle
+ \le\sqrt{x}\sqrt{y}.
+$$
+Apply the same argument to $I-E$ and add. The left side [becomes the overlap](../../explainer/index.html#proof/ClockNetwork.PhaseAccuracy.fidelity). The real part of every diagonal phase is at least $\cos\Delta$. The vectors have total squared norm one, giving [the bound](../../explainer/index.html#proof/ClockNetwork.PhaseAccuracy.bound).
+
+**Geometry.** The two square-root probability vectors have unit length. Their angle is at most $\Delta$. Their signed area has magnitude at most $\sin\Delta$. Resolving one along and across the other gives the [two-sided interval](../../explainer/index.html#proof/ClockNetwork.PhaseAccuracy.both), including the [lower bound](../../explainer/index.html#emergence/471). In particular,
+$$
+ |y-x|\le\sin\Delta,\qquad
+ x=0\ \Rightarrow\ y\le\sin^2\Delta.
+$$
+The quadratic estimate for a formerly impossible outcome is the reason a detector that loses its perfect exclusion can still be useful.
+
+**Files** [ClockPhaseAccuracyCauchy.lean](ClockPhaseAccuracyCauchy.lean) · [ClockPhaseAccuracyFidelity.lean](ClockPhaseAccuracyFidelity.lean) · [ClockPhaseAccuracyOverlap.lean](ClockPhaseAccuracyOverlap.lean) · [ClockPhaseAccuracyBounds.lean](ClockPhaseAccuracyBounds.lean)
+
+## 473. Two levels realize the entire probability region
+
+The [affinity condition](../../explainer/index.html#emergence/472) describes **every possible pair** of before-and-after probabilities across finite systems under the stated phase budget. The converse [needs only a qubit](../../explainer/index.html#proof/ClockNetwork.PhaseAccuracy.exact_range). This establishes sharpness at the level of the general inequality. A particular clock, state or detector can have stricter limits.
+
+For a probability $x$ write $a=\arccos\sqrt{x}$. Define $b$ the same way for $y$. The [affinity inequality](../../explainer/index.html#proof/ClockNetwork.PhaseAccuracy.angular) is equivalent to $|a-b|\le\Delta$. Prepare
+$$
+ \frac{|0\rangle+e^{2\mathrm i a}|1\rangle}{\sqrt 2}
+$$
+and project on the equal positive superposition. Its probability is $\cos^2 a=x$. Rotate the two coordinates by $a-b$ and $b-a$ respectively. The new state is the same expression at $b$ [up to a global phase](../../explainer/index.html#proof/ClockNetwork.PhaseAccuracy.turn). The projection probability is now $y$.
+
+- At $a=\pi/2$ and $b=a-\Delta$ the previously impossible outcome [reaches](../../explainer/index.html#proof/ClockNetwork.PhaseAccuracy.sharp_zero) $\sin^2\Delta$.
+- At $a=\pi/4+\Delta/2$ and $b=a-\Delta$ the absolute probability change [reaches](../../explainer/index.html#proof/ClockNetwork.PhaseAccuracy.sharp_change) $\sin\Delta$.
+
+The project uses these standard two-level and overlap arguments to quantify the operational cost of the exact-zero requirement.
+
+**Files** [ClockPhaseAccuracyAngle.lean](ClockPhaseAccuracyAngle.lean) · [ClockPhaseAccuracyQubit.lean](ClockPhaseAccuracyQubit.lean) · [ClockPhaseAccuracyTight.lean](ClockPhaseAccuracyTight.lean)
+
+## 474. Charge phase errors on both preparations
+
+Use the nominal frequencies $F_i$, the true frequencies $G_i$ and an initial common calibration phase $L_i$. Assume $|G_i-F_i|\le\epsilon$ and $|L_i|\le\eta$. At a start $t$ with signed delay $\pm s$, the extra phase at coordinate pair $(i,j)$ is [exactly](../../explainer/index.html#proof/ClockNetwork.PhaseAccuracy.two)
+$$
+ \begin{aligned}
+  &L_i+(G_i-F_i)t\\
+  &\quad+L_j+(G_j-F_j)(t\pm s).
+ \end{aligned}
+$$
+For $|t|\le T$ its magnitude is bounded by
+$$
+ \Delta=2\eta+\epsilon(2T+|s|).
+$$
+
+The [same state comparison](../../explainer/index.html#proof/ClockNetwork.PhaseAccuracy.window) holds for every pair effect and every finite mixed input. Apply it separately to the effects for the right and wrong signs. For a reader whose nominal correct rate is $c$ at all origins and whose false reports are impossible, this gives [both guarantees](../../explainer/index.html#proof/ClockNetwork.PhaseAccuracy.intervals) for $\Delta\le\pi/2$. For instance, a common static phase offset bounded by $\eta$ on each label, with no frequency error, gives wrong probability at most $\sin^2(2\eta)$ if $\eta\le\pi/4$.
+
+The bound is deliberately uniform. Common global phases cancel on density matrices. Phase profiles equivalent to a change of origin can leave the detector entirely unaffected.
+
+**Files** [ClockPhaseAccuracyPorts.lean](ClockPhaseAccuracyPorts.lean) · [ClockPhaseAccuracyWindow.lean](ClockPhaseAccuracyWindow.lean) · [ClockPhaseAccuracyRead.lean](ClockPhaseAccuracyRead.lean)
