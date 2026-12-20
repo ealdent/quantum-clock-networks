@@ -2075,3 +2075,18 @@ time	ClockBand48Coin	3,4,12,13,14	How do silent outcomes turn into a fair binary
 time	ClockBand48Detection	3,4,12,13,14	What success probability is guaranteed separately on each sign?	Bound both unconditional label probabilities, preserve conservation and transfer the bounds through the lottery.
 time	ClockBand48Duration	3,4,12,13,14	Does the 48-level example also have an inverse-detuning window law?	Scale the window to a fixed angular error and show the margin strictly beats 5/16.
 time	ClockBand48Result	3,4,12,13,14	How do the calibrated and all-date claims compare for the very same spectrum?	Prove the sign-wise guarantee, enclose the useful duration and bound arbitrary lotteries on a period.
+time	ClockPhaseCircleRegular	3,4,12,13,14	What distribution cancels the first m−1 cosine moments?	Orthogonality of finite Fourier characters gives exactly the required real moments for the regular polygon.
+time	ClockPhaseCirclePolygon	3,4,12,13,14	What is the best possible weighted half-chord sum?	Prove the comparison and evaluate the attaining regular distribution by telescoping cosines.
+time	ClockPhaseCircleKernel	3,4,12,13,14	How does the Fejér kernel behave on and beyond the cosine interval?	Prove the recurrence, peak, chord identity, increments and positive value at an exterior point.
+time	ClockPhaseCircleMoment	3,4,12,13,14	What do nonnegative cosine moments say about the weighted kernel sum?	The mean without normalization is at least n times total mass, with equality under cancellation.
+time	ClockPhaseCircleComparison	3,4,12,13,14	Why compare the divided differences at u greater than one?	Their aggregate excess obeys a monotone second-order recurrence with nonnegative driving term.
+time	ClockPhaseCircleResidual	3,4,12,13,14	Where does the required mass at zero enter the proof?	It pays for the entire residual of the regular distribution.
+time	ClockPhaseCircleResolvent	3,4,12,13,14	Which rational test functions are controlled by those finite comparisons?	Separate the comparison polynomial from the nonnegative remainder and specialize to each nonzero scale.
+time	ClockPhaseCircleAngle	3,4,12,13,14	How do we recover absolute sine without dividing by a zero chord?	Use a scaled arctangent with zero function for a zero chord and take a finite sum of limits.
+time	ClockPhaseCircleMaximum	3,4,12,13,14	Why can pointwise rational inequalities be combined into the desired bound?	The cumulative difference is nondecreasing from zero to the finite limiting deficit.
+time	ClockPhaseCircleContact	3,4,12,13,14	What does equality at the limiting score force at a finite scale?	Equality forces contact at scale one and saturates the diagonal estimate.
+time	ClockPhaseCircleSupport	3,4,12,13,14	Which chords can carry positive weight at equality?	Only multiples of π/m survive the zero residual condition.
+time	ClockPhaseCircleRigidity	3,4,12,13,14	Are the mass and spacing conditions also sufficient?	The last kernel increment recovers every moment needed to run the comparison in reverse.
+time	ClockPhaseCircleSine	3,4,12,13,14	How tightly can the sine remainder be bounded without a series expansion?	Check the signs of the two derivatives on the closed first quadrant.
+time	ClockPhaseCirclePrecision	3,4,12,13,14	What gap separates every finite polygon from two over π?	Trap the scaled gap between π/6 and the corresponding cosine-adjusted value.
+time	ClockPhaseCircleLimit	3,4,12,13,14	How quickly does the optimal chord score approach its limit?	Squeeze the scaled deficit to π/6 and deduce the unscaled limit.

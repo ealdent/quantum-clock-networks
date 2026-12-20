@@ -11336,3 +11336,126 @@ At $D=552000$ this gives [at least 322.4 time units](../../explainer/index.html#
 Fix any finite lottery of two-input effects, delays and common offsets independent of the hidden date and sign. **Every interval** $[c,c+1104000\pi)$ contains a date where [the mean success](../../explainer/index.html#proof/ClockNetwork.Band48.lottery) is at most $21/32=0.65625$. At least one sign obeys the same bound there. This is a ceiling on a uniform guarantee. The proof does not predict the first failure date, insist on the same bad date for all readers or claim that success decays monotonically. The detuned spectrum lies on a rational grid, so the probabilities recur.
 
 **Files** [ClockBand48Duration.lean](ClockBand48Duration.lean) · [ClockBand48Result.lean](ClockBand48Result.lean)
+
+## 517. A sharp circle bound for weighted phase differences
+
+The [two-input exchange score](../../explainer/index.html#emergence/427) counts terms of the form $w_i|\sin a_i|$. The index $i$ here can stand for an **ordered pair** of levels. Each sine is half the chord between the corresponding doubled phases. Bounding each sine by one misses a constraint. Three directions on a circle cannot all be diametrically opposite to each other.
+
+### A test on the distribution of gaps
+
+Consider a finite list of real angles $a_i$ and nonnegative weights $w_i$. Write $P=\sum_i w_i$ for their total and $D_0$ for the total weight with $\sin a_i=0$. For an integer $m\ge1$ require
+$$
+\begin{aligned}
+ mD_0&\ge P,\\
+ \sum_i w_i\cos(2k a_i)&\ge0
+ \quad (1\le k<m).
+\end{aligned}
+$$
+Then the [sharp upper bound](../../explainer/index.html#proof/ClockNetwork.PhaseCircle.maximum) is
+$$
+\begin{aligned}
+ \sum_i w_i|\sin a_i|&\le P c_m ,\\
+ c_m&=\frac{\cot(\pi/(2m))}{m}.
+\end{aligned}
+$$
+The weights can be correlated. There is no assumption that a pair weight factors into the product of two individual populations. Only the stated finitely many cosine moments matter for this comparison.
+
+### The attainable reference distribution
+
+Use $a_j=j\pi/m$ and $w_j=P/m$ for $0\le j<m$. Its doubled phases are a regular polygon. [Fourier cancellation](../../explainer/index.html#proof/ClockNetwork.PhaseCircle.regular) makes all the required moments zero. For $h=\pi/(2m)$ the identity
+$$
+\begin{aligned}
+ 2\sin h\,\sin(2jh)
+ &=\cos((2j-1)h)\\
+ &\quad-\cos((2j+1)h)
+\end{aligned}
+$$
+[telescopes](../../explainer/index.html#proof/ClockNetwork.PhaseCircle.chords). The weighted sum is [exactly](../../explainer/index.html#proof/ClockNetwork.PhaseCircle.polygon) $P c_m$. This proves attainability among lists. Whether a particular clock realizes that distribution is an additional question.
+
+This argument belongs to the same family as linear programming bounds for spherical codes. Cohn and Kumar (arXiv math/0607446) treat optimal configurations, and Borodachov and colleagues (arXiv 2403.07457) analyze weighted point sets. Here the proof starts from the phase-difference distribution itself, including its mass at a zero chord.
+
+**Files** [ClockPhaseCircleRegular.lean](ClockPhaseCircleRegular.lean) · [ClockPhaseCirclePolygon.lean](ClockPhaseCirclePolygon.lean)
+
+## 518. How a finite list of moments controls all chords
+
+Here is the polynomial step behind the [sharp bound](../../explainer/index.html#emergence/517). Write $x=\cos(2a)$. Use the unnormalized Fejér kernel in the cosine variable, starting at $K_0=0$ and $K_1=1$, with recurrence
+$$
+ K_{n+2}=2+2xK_{n+1}-K_n .
+$$
+On the circle [it satisfies](../../explainer/index.html#proof/ClockNetwork.PhaseCircle.identity)
+$$
+ \sin^2 a\, K_n(x)=\sin^2(na).
+$$
+At $x=1$ its value is $n^2$. It is nonnegative everywhere on the circle. The [increment](../../explainer/index.html#proof/ClockNetwork.PhaseCircle.increments) from $n$ to $n+1$ is
+$$
+ 1+2\sum_{j=1}^{n}\cos(2ja).
+$$
+For $n\le m$ the [weighted mean](../../explainer/index.html#proof/ClockNetwork.PhaseCircle.lower) of $K_n$, without dividing by $P$, is at least $nP$. On the regular polygon it [equals](../../explainer/index.html#proof/ClockNetwork.PhaseCircle.exact_mean) $nP$.
+
+### A comparison for every scale
+
+Fix $u>1$. Form the divided difference
+$$
+ B_n(x)=\frac{K_n(u)-K_n(x)}{u-x}.
+$$
+Its first two values vanish. The [recurrence](../../explainer/index.html#proof/ClockNetwork.PhaseCircle.recurrence)
+$$
+\begin{aligned}
+ B_{n+2}&=2u B_{n+1}-B_n\\
+ &\quad+2K_{n+1}(x)
+\end{aligned}
+$$
+shows that the difference of the weighted sums of $B_n$, actual minus regular, stays nonnegative and nondecreasing through $n=m$. This follows by induction since $2u>2$ and the last term has nonnegative excess.
+
+It remains to compare the discarded terms $K_m(x)/(u-x)$. For the regular list their total is at most $mP/(u-1)$. For the actual list [the zero chords alone](../../explainer/index.html#proof/ClockNetwork.PhaseCircle.diagonal) contribute $m^2D_0/(u-1)$, at least as much. Adding back these terms gives $K_m(u)/(u-x)$. Cancel the positive constant $K_m(u)$. The weighted sum of $1/(u-x)$ is [at least its regular value](../../explainer/index.html#proof/ClockNetwork.PhaseCircle.compare_pole).
+
+Set $u=1+2t^2$ with $t>0$, multiply by $u-1$ and subtract from the equal masses. Thus at every such scale
+$$
+ F(t)=\sum_i w_i\frac{\sin^2 a_i}{t^2+\sin^2 a_i}
+$$
+[is at most the regular value](../../explainer/index.html#proof/ClockNetwork.PhaseCircle.at_scale). This proof needs no infinite Fourier expansion.
+
+**Files** [ClockPhaseCircleKernel.lean](ClockPhaseCircleKernel.lean) · [ClockPhaseCircleMoment.lean](ClockPhaseCircleMoment.lean) · [ClockPhaseCircleComparison.lean](ClockPhaseCircleComparison.lean) · [ClockPhaseCircleResidual.lean](ClockPhaseCircleResidual.lean) · [ClockPhaseCircleResolvent.lean](ClockPhaseCircleResolvent.lean)
+
+## 519. The limit and both directions of equality
+
+For a half-chord $y=|\sin a|$, use $A_y(t)=y\arctan(t/y)$ when $y>0$ and the zero function when $y=0$. Its [derivative](../../explainer/index.html#proof/ClockNetwork.PhaseCircle.derivative) is the rational function from [the comparison](../../explainer/index.html#emergence/518), with zero derivative for a zero chord. The weighted sum starts at zero and [tends to](../../explainer/index.html#proof/ClockNetwork.PhaseCircle.endpoint)
+$$
+ \frac{\pi}{2}\sum_i w_i|\sin a_i|.
+$$
+Regular minus actual is [nondecreasing](../../explainer/index.html#proof/ClockNetwork.PhaseCircle.growing) for nonnegative $t$. Passing to the limit proves the bound. The sum is finite, so no exchange of two infinite limits is needed.
+
+### Exactly when does equality hold?
+
+Equality in the limit forces the entire cumulative difference to be zero. The derivatives agree even at the single scale $t=1$. The inequalities used to compare [the discarded terms](../../explainer/index.html#proof/ClockNetwork.PhaseCircle.tight) must all be tight. In particular,
+$$
+\begin{aligned}
+ mD_0 &= P,\\
+ w_i>0&\implies \sin(m a_i)=0 .
+\end{aligned}
+$$
+Every positive-weight chord comes from a difference equal to a multiple of $\pi/m$. Otherwise its residual is positive even after counting all zero chords.
+
+Conversely, these two conditions make the weighted sum of $K_m$ exactly $mP$. The last increment forces [all first $m-1$ cosine moments to vanish](../../explainer/index.html#proof/ClockNetwork.PhaseCircle.recover), since each is nonnegative. Now we can interchange the two lists in the comparison. This [proves sufficiency](../../explainer/index.html#proof/ClockNetwork.PhaseCircle.equality) and gives a test that allows repeated angles and zero weights.
+
+**Files** [ClockPhaseCircleAngle.lean](ClockPhaseCircleAngle.lean) · [ClockPhaseCircleMaximum.lean](ClockPhaseCircleMaximum.lean) · [ClockPhaseCircleContact.lean](ClockPhaseCircleContact.lean) · [ClockPhaseCircleSupport.lean](ClockPhaseCircleSupport.lean) · [ClockPhaseCircleRigidity.lean](ClockPhaseCircleRigidity.lean)
+
+## 520. The first correction for finitely many phases
+
+With $h=\pi/(2m)$ the regular value is $c_m=\cot(h)/m$. It stays [strictly below](../../explainer/index.html#proof/ClockNetwork.PhaseCircle.below) $2/\pi$ at every finite $m$. Put
+$$
+ Q_m=m^2(2/\pi-c_m).
+$$
+The [finite bounds](../../explainer/index.html#proof/ClockNetwork.PhaseCircle.scales)
+$$
+ Q_m\cos h \le \pi/6\le Q_m
+$$
+also give [the exact limit](../../explainer/index.html#proof/ClockNetwork.PhaseCircle.correction) $Q_m\to\pi/6$. Hence $c_m\to2/\pi$ and the leading deficit is $\pi/(6m^2)$.
+
+To see the coefficient, write $r(x)=\sin x-x\cos x$. For $0\le x\le\pi/2$,
+$$
+ \frac{x^2\sin x}{3}\le r(x)\le\frac{x^3}{3}.
+$$
+Both inequalities start with equality at zero. Since $r'(x)=x\sin x$, the left difference has derivative $xr(x)/3\ge0$. The right difference has derivative $x(x-\sin x)\ge0$. Substitution into the cotangent formula and $x\cos x\le\sin x$ give the claimed bounds. This is a geometric size correction. The actual contrast also scales with the weight $P$.
+
+**Files** [ClockPhaseCircleSine.lean](ClockPhaseCircleSine.lean) · [ClockPhaseCirclePrecision.lean](ClockPhaseCirclePrecision.lean) · [ClockPhaseCircleLimit.lean](ClockPhaseCircleLimit.lean)

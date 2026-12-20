@@ -111,7 +111,8 @@
     [507, "One period"], [508, "Random waits"],
     [509, "Quadratic shifts"], [510, "Purity ceiling"],
     [511, "Centered phase"], [512, "Window length"], [513, "Order of limits"],
-    [514, "48-level rate"], [515, "A fair tie"], [516, "48-level window"]
+    [514, "48-level rate"], [515, "A fair tie"], [516, "48-level window"],
+    [517, "Phase geometry"], [518, "Fejér comparison"], [519, "Equality cases"], [520, "Size correction"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];
