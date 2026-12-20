@@ -11725,3 +11725,85 @@ Take any fixed mixed purity $0<P<1$. For any accuracy target below the supremum,
 The first task uses a calibrated apparatus. The other two hide the same phase convention. Even with purity and the number of perfect calibrated ticks held fixed, the error-free resource cost can diverge while two inputs already approach the best possible compulsory-answer guarantee. This construction increases dimension and energy range. It gives an operational separation within a prescribed dynamics and delay model. It leaves the origin of that dynamics open.
 
 **Files** [ClockCyclicReadGuarantee.lean](ClockCyclicReadGuarantee.lean) · [ClockCyclicReadSupremum.lean](ClockCyclicReadSupremum.lean) · [ClockCyclicReadFamily.lean](ClockCyclicReadFamily.lean)
+
+## 533. How a quadratic shift spoils perfect ticks
+
+Keep the [same uniform mixture](../../explainer/index.html#emergence/527) and write $d=rm$, with $r\ge2$ and $m\ge3$. Give the first clock the local levels
+$$
+\begin{aligned}
+ F_i&=i+i(d-1-i)/D\\
+    &=i(L-i)/D,\\
+ L&=D+d-1 .
+\end{aligned}
+$$
+Give the partner level $d-1-F_i$. The state remains stationary. Here $D$ is a positive integer. For the physical ordered ladder and the time-only sign test below take $D>2R$, where $R=\lfloor(d-1)^2/4\rfloor$.
+
+### An arithmetic conflict
+
+At any delay $s$ put $u=s/D$. A coherent pair has [angle](../../explainer/index.html#proof/ClockNetwork.BentMaximum.parabola)
+$$
+ a_{ij}=(i-j)(L-i-j)u .
+$$
+Suppose the [two optimality conditions](../../explainer/index.html#emergence/527) held. The pairs $(1,0)$ and $(2,1)$ are coherent. Subtracting their angles gives $2u$, so [the return condition forces](../../explainer/index.html#proof/ClockNetwork.BentMaximum.second) $2mu\in\pi\mathbb Z$.
+
+Now [reflect](../../explainer/index.html#proof/ClockNetwork.BentMaximum.pair) $i=0$ or $1$ to $j=(L-i)\bmod 2m$. Both labels exist since $d\ge2m$. If $L$ vanishes modulo $m$ use $i=1$. Otherwise use $i=0$. Either way the pair is coherent. But $L-i-j$ is a multiple of $2m$. Its angle lies in $\pi\mathbb Z$, [contradicting separation](../../explainer/index.html#proof/ClockNetwork.BentMaximum.obstruction).
+
+One consequence concerns **a single calibrated input**. For every spacing $2s$, [no measurement](../../explainer/index.html#proof/ClockNetwork.BentMaximum.no_ticks) can distinguish all $m$ dates $0,2s,\ldots,2(m-1)s$ perfectly. The proof uses [the threshold equivalence](../../explainer/index.html#emergence/525), so even dropping the conservation constraint on the measurement cannot restore those perfect ticks.
+
+**Files** [ClockBentMaximumReflection.lean](ClockBentMaximumReflection.lean) · [ClockBentMaximumCurve.lean](ClockBentMaximumCurve.lean)
+
+## 534. One best delay against a whole period
+
+The sign task gives a reader two inputs at $t$ and $t\pm s$. It knows which input is which and must answer. For the [quadratic grid](../../explainer/index.html#emergence/533) with $D>2R$, [pair sums identify unordered pairs](../../explainer/index.html#emergence/509), including repetitions. Write $C_D(s)$ for the [exchange contrast](../../explainer/index.html#emergence/426). Define
+$$
+\begin{aligned}
+ G_D(s)&=(1+C_D(s))/2,\\
+ B_D&=\sup_{s\in\mathbb R}G_D(s).
+\end{aligned}
+$$
+The score is a finite sum of continuous functions. Scaling every frequency by $D$ gives integers, so $2\pi D$ is a period. The [image is compact](../../explainer/index.html#proof/ClockNetwork.BentMaximum.compact), and [a maximizing delay exists](../../explainer/index.html#proof/ClockNetwork.BentMaximum.best). The pointwise obstruction therefore implies a [strict loss](../../explainer/index.html#proof/ClockNetwork.BentMaximum.strict) $B_D<p_{r,m}$. The margin here is for a fixed ladder.
+
+### Which strategies does this cover?
+
+* One delay and one [conserving binary effect](../../explainer/index.html#proof/ClockNetwork.BentMaximum.attain) achieve $B_D$ for **every** date and either sign.
+* A competing reader can draw a ticket independently from any finite lottery. Each ticket sets its own known offset, delay and binary effect, even one unconstrained by energy. In **every** interval $[c,c+2\pi D)$ there is a [common date](../../explainer/index.html#proof/ClockNetwork.BentMaximum.lottery) where its lottery average over equally likely signs is at most $B_D$, and one sign fares at most that well.
+
+This proves the same optimum for the fair mean and for the worse sign. It concerns two independent inputs with a common unknown time. A reader that can prepare another input after inspecting an outcome has a different experiment.
+
+**Files** [ClockBentMaximumCompact.lean](ClockBentMaximumCompact.lean) · [ClockBentMaximumOptimal.lean](ClockBentMaximumOptimal.lean) · [ClockBentMaximumLottery.lean](ClockBentMaximumLottery.lean)
+
+## 535. A delay within 2.041 billionths of optimal
+
+Allow any shifts $e_i$ with $e_{d-1-i}=e_i$ and $|e_i-e_j|\le\eta$. For a pair $(i,j)$ let $a=(i-j)s$ and $b=(e_i-e_j)s$. Reflect both labels. The [weight stays the same](../../explainer/index.html#proof/ClockNetwork.BentMaximum.reverse) because the density entry is conjugated. The original angle changes sign and the error stays fixed. By [the sine addition formula](../../explainer/index.html#proof/ClockNetwork.BentMaximum.chord),
+$$
+\begin{aligned}
+ &|\sin(a+b)|+|\sin(-a+b)|\\
+ &\quad\ge 2|\sin a|\,|\cos b|\\
+ &\quad\ge (2-b^2)|\sin a|.
+\end{aligned}
+$$
+After [summing all pairs](../../explainer/index.html#proof/ClockNetwork.BentMaximum.stable), the shifted contrast is at least the original contrast times $1-(\eta s)^2/2$. This removes the first-order loss without assuming smoothness of the absolute value at zero.
+
+### The old delay still works
+
+For [the quadratic case](../../explainer/index.html#emergence/533) use $\eta=R/D$, the full range of the shift. At $s_0=\pi/m$ write $p=p_{r,m}$. The [bound at that delay](../../explainer/index.html#proof/ClockNetwork.BentMaximum.lower) gives
+$$
+\begin{aligned}
+ p-(p-\tfrac12)(\eta s_0)^2/2
+ &\le G_D(s_0)\\
+ &\le B_D < p .
+\end{aligned}
+$$
+Hence [the best score tends to the regular phase bound](../../explainer/index.html#proof/ClockNetwork.BentMaximum.limit) as $D\to\infty$, with fixed $r,m$. The length of the unknown-time interval in this assertion grows with $D$.
+
+For the [48-level experiment](../../explainer/index.html#emergence/515), $r=3$, $m=16$ and $D=552000$. Lean [certifies both endpoints](../../explainer/index.html#proof/ClockNetwork.BentMaximum.interval),
+$$
+\begin{aligned}
+ 0.605762189498&\le G_D(\pi/16)\\
+ &\le B_D < p_{3,16}\\
+ &\le 0.605762191539 .
+\end{aligned}
+$$
+Optimizing the delay can improve on $\pi/16$ by **less than 0.000000002041** in probability. The small loss here compares the perturbed full-period optimum to the regular *phase* optimum. The much larger [short-window advantage](../../explainer/index.html#emergence/528) compares two different amounts of information about the date on the *same* perturbed clock.
+
+**Files** [ClockBentMaximumFlip.lean](ClockBentMaximumFlip.lean) · [ClockBentMaximumEven.lean](ClockBentMaximumEven.lean) · [ClockBentMaximumStable.lean](ClockBentMaximumStable.lean) · [ClockBentMaximumLimit.lean](ClockBentMaximumLimit.lean)

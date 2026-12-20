@@ -2131,3 +2131,12 @@ time	ClockCyclicReadCost	3,4,12,13,14	Why is rank plus one still the exact concl
 time	ClockCyclicReadGuarantee	3,4,12,13,14	Which per-sign probabilities approach the purity-dependent limit?	The fixed exchange detector achieves the same success at every phase convention and date.
 time	ClockCyclicReadSupremum	3,4,12,13,14	Can any finite quantum state attain the absolute optimum at fixed purity?	Define the set of guaranteed accuracies, prove its least upper bound and exclude the endpoint.
 time	ClockCyclicReadFamily	3,4,12,13,14	Can exact cost diverge at fixed purity and fixed calibrated tick count?	For each large tick count all sufficiently high ranks realize the three operational statements simultaneously.
+time	ClockBentMaximumReflection	3,4,12,13,14	Which reflected labels have different residues?	Construct a coherent pair for every integer axis.
+time	ClockBentMaximumCurve	3,4,12,13,14	Why do the first three labels prevent saturation?	Combine the second difference with the reflected pair.
+time	ClockBentMaximumCompact	3,4,12,13,14	Can longer delays evade the obstruction?	Continuous periodic scores have compact range.
+time	ClockBentMaximumOptimal	3,4,12,13,14	Is the optimum attained below the regular ceiling?	One fixed delay and conserving effect suffice.
+time	ClockBentMaximumLottery	3,4,12,13,14	Can mixing delays or changing offsets improve the guarantee?	Bound the lottery at one common date and exclude perfect equally spaced ticks.
+time	ClockBentMaximumFlip	3,4,12,13,14	What happens to the Fourier weights under reflection?	Conjugate the entries and reduce the sum to matched labels.
+time	ClockBentMaximumEven	3,4,12,13,14	How does reflection remove first-order errors?	Pair the shifted sine terms without differentiating at a zero.
+time	ClockBentMaximumStable	3,4,12,13,14	How stable is the original delay?	Bound every even shift with a known range.
+time	ClockBentMaximumLimit	3,4,12,13,14	How small is the loss in the 48-level experiment?	Certify the fixed-size interval and convergence as the grid is refined.
