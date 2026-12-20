@@ -13846,3 +13846,50 @@ These are [positive probabilities](../../explainer/index.html#proof/ClockNetwork
 For radii $1/3,2/3,1$ use $c=(5,-8,3)$. The levels are $4/3,1/3,2$ with probabilities $1/2,2/5,1/10$. Direct substitution gives $M_1=M_3=0$ and $M_5=4/81$. At equal gaps $t$ the advantage starts at $t^5/(81\sqrt3)$. Skewness alone would miss this clock.
 
 **Files** [ClockOddLateKernel.lean](ClockOddLateKernel.lean) · [ClockOddLateDistribution.lean](ClockOddLateDistribution.lean) · [ClockOddLateLevels.lean](ClockOddLateLevels.lean) · [ClockOddLateSharp.lean](ClockOddLateSharp.lean)
+
+## 620. A ceiling on the first surviving moment
+
+Fix the odd order $m=2k+1\ge3$. Suppose all lower odd moments vanish and every occupied energy differs from the mean by at most $R>0$. Then
+$$
+ |M_m|\le\frac{R^m}{2^{m-1}}.
+$$
+This [bound](../../explainer/index.html#proof/ClockNetwork.OddPeak.occupied) is independent of the number of levels, degeneracies and empty levels. The constraint fixes a radius **about the occupied mean**. Knowing only the width of the full energy range gives a different problem.
+
+### A multiple-angle identity
+
+First take $R=1$. Write each centered level as $y_i=\cos\theta_i$. With $c_n=\cos(n\theta)$ the identity
+$$
+ c_{n+2}=2c_1 c_{n+1}-c_n
+$$
+is the Chebyshev recursion. [Applying it repeatedly](../../explainer/index.html#proof/ClockNetwork.OddPeak.leading) expresses $\cos(m\theta)$ as $2^{m-1}y^m$ plus lower odd powers of $y$. Their averages vanish. Hence
+$$
+ \sum_i p_i\cos(m\theta_i)
+ = 2^{m-1} M_m.
+$$
+The left side has magnitude at most one. [Rescale](../../explainer/index.html#proof/ClockNetwork.OddPeak.rescale) the occupied energies by $R$ to get the general result. This argument uses a classical polynomial identity. The next step ties it to a realizable detector score.
+
+**Files** [ClockOddPeakCosine.lean](ClockOddPeakCosine.lean) · [ClockOddPeakBound.lean](ClockOddPeakBound.lean)
+
+## 621. The clock that reaches the ceiling
+
+Place $m=2k+1$ equally weighted points on a regular polygon, one at angle zero. Project them onto the horizontal axis and multiply by $R$. Reflected vertices project to equal levels. After [combining their weights](../../explainer/index.html#proof/ClockNetwork.OddPeak.folded) the clock has exactly $k+1$ distinct occupied levels about its mean,
+$$
+ \begin{aligned}
+ y_j&=R\cos(2\pi j/m),\\
+ p_0&=1/m,\quad p_{j>0}=2/m
+ \end{aligned}
+$$
+for $0\le j\le k$. By [Fourier orthogonality](../../explainer/index.html#proof/ClockNetwork.OddPeak.circle) every lower positive harmonic vanishes. The $m$th harmonic equals one at each vertex. The multiple-angle identity [gives zero](../../explainer/index.html#proof/ClockNetwork.OddPeak.low) for all lower odd moments and [attains](../../explainer/index.html#proof/ClockNetwork.OddPeak.exact) the positive ceiling. Reflection gives the opposite sign.
+
+### How strong is the best three-date signal?
+
+At equal gaps $t$, divide the optimal advantage by $t^m$ and let $t$ decrease to zero. At this fixed onset order the [largest limiting coefficient](../../explainer/index.html#proof/ClockNetwork.OddPeak.ceiling) is
+$$
+ \frac{(2^m-2)R^m}
+ {2^{m-1}m!\sqrt3}.
+$$
+For $0<R<\pi$, translating the polygon levels by $\pi$ puts them in the clock model's energy range. A [normalized stationary realization](../../explainer/index.html#proof/ClockNetwork.OddPeak.sharp) attains that value with the smallest dimension allowed by the [moment test](../../explainer/index.html#emergence/607). For $m=3$ the two weights are $1/3,2/3$ at deviations $R,-R/2$ respectively. For $m=5$ the weights are $1/5,2/5,2/5$.
+
+The optimization concerns the leading response at short delays. At a finite delay a different law may be best.
+
+**Files** [ClockOddPeakFold.lean](ClockOddPeakFold.lean) · [ClockOddPeakPolygon.lean](ClockOddPeakPolygon.lean) · [ClockOddPeakScale.lean](ClockOddPeakScale.lean) · [ClockOddPeakSource.lean](ClockOddPeakSource.lean) · [ClockOddPeakStrength.lean](ClockOddPeakStrength.lean)

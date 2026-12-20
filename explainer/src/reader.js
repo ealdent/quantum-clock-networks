@@ -147,7 +147,8 @@
     [613, "Uniform midpoint"], [614, "All short lists"],
     [615, "One fixed detector"],
     [616, "Reflected sources"], [617, "Calibration value"], [618, "Two-level cancellation"],
-    [619, "Faintest exponent"]
+    [619, "Faintest exponent"],
+    [620, "Moment ceiling"], [621, "Polygon optimum"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

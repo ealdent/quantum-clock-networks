@@ -2428,3 +2428,10 @@ time	ClockOddLateKernel	3,4,12,13,14	Can every lower odd signal be cancelled wit
 time	ClockOddLateDistribution	3,4,12,13,14	How can signed weights describe a physical state?	Their signs select the sides of the mean. Rescaled magnitudes are strictly positive normalized probabilities.
 time	ClockOddLateLevels	3,4,12,13,14	Do the signs change the intended center of the energy law?	The first moment vanishes exactly and translating the energies preserves distinctness.
 time	ClockOddLateSharp	3,4,12,13,14	How late can the first response occur in dimension d?	Explicit radii and a diagonal unitary give order twice the dimension minus one for optimal three-date success.
+time	ClockOddPeakCosine	3,4,12,13,14	Which harmonic isolates the first odd moment?	The Chebyshev recursion removes all lower odd powers after averaging.
+time	ClockOddPeakBound	3,4,12,13,14	How large can this moment be at fixed occupied radius?	The cosine bound scales with the indicated power of radius even if unoccupied levels lie farther away.
+time	ClockOddPeakFold	3,4,12,13,14	Why is the angle-zero point different?	It is unpaired. Projecting the other vertices doubles each surviving mass.
+time	ClockOddPeakPolygon	3,4,12,13,14	Which power sums vanish for the regular polygon?	The finite Fourier characters give exact cancellation below the polygon size.
+time	ClockOddPeakScale	3,4,12,13,14	Does rescaling preserve the extremum?	The levels stay distinct, reach the prescribed radius and have the required first moment order.
+time	ClockOddPeakSource	3,4,12,13,14	Can the optimal distribution be prepared in the unitary model?	A translate fits inside its energy window for radii below pi.
+time	ClockOddPeakStrength	3,4,12,13,14	Which leading success coefficient can any detector attain?	The sharp ceiling is reached by the folded polygon using the minimum dimension.
