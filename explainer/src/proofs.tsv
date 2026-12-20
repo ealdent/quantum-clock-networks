@@ -1403,3 +1403,12 @@ time	ClockCloningInterference	3,4,12,13,14	Can the central shifts interfere at m
 time	ClockCloningUnique	3,4,12,13,14	Are optimal successful maps unique?	Identify the Choi table and every output matrix entry.
 time	ClockCloningEntries	3,4,12,13,14	Can the same map be represented by one operator?	Test matrix units and two particular output populations.
 time	ClockCloningParity	3,4,12,13,14	How many successful Kraus operators are necessary?	Collapse odd shifts and exclude one operator at even dimension.
+time	ClockCloningLoss	3,4,12,13,14	How much does a second successful operator buy?	Compare the load budgets with and without the tie.
+time	ClockCloningSingleResult	3,4,12,13,14	What is the best acceptance with a single operator?	Sharp bound over arbitrary coherent superpositions, with an attaining operator.
+time	ClockCloningSingleSix	3,4,12,13,14	Does the six-level penalty survive exact arithmetic?	Rational enclosures for the one-operator rate and the loss.
+time	ClockCloningPositiveOverlap	3,4,12,13,14	What sets the cost of interference?	The middle-column overlap strictly exceeds the tie weight.
+time	ClockCloningDoubleProbe	3,4,12,13,14	Which input detects an arbitrary relative phase?	Choose amplitudes conjugate to the two shift coefficients.
+time	ClockCloningColumnPair	3,4,12,13,14	How do both shifts load the two middle inputs?	Resolve their combined load and load difference.
+time	ClockCloningSingleBound	3,4,12,13,14	Can interference improve the one-operator rate?	A positive cross term makes every nontrivial superposition suboptimal.
+time	ClockCloningRescale	3,4,12,13,14	Can one shift reach its own bound?	Rescale a single filter and verify contraction for all inputs.
+time	ClockCloningOneFidelity	3,4,12,13,14	Does rescaling change the scores?	Recover both fidelities after dividing by the new success rate.

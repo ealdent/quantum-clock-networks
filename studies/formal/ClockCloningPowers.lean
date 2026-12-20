@@ -27,21 +27,14 @@ theorem two_term {X : Type} [Fintype X] {x y : X} (n : x ≠ y)
 
 variable {F : J → Matrix3 d}
 
-theorem balanced (h : 0 ≤ a) (g : Optimal F a) :
-    power F a (shiftAt d false) = power F a (shiftAt d true) := by
-  by_cases v : shiftAt d false = shiftAt d true
-  · rw [v]
-  have e := on_line h g
-  have n := distinct_iff.mp v
-  have m := (saturated h g).1.trans (saturated h g).2.symm
-  have t := sub_eq_zero.mpr m
-  simp only [load,← partition,← sum_sub_distrib] at t
-  rw [sum_comm,two_term v,branch_difference h e n,branch_difference h e n] at t
-  · have p := (pow_pos (entry_pos h (upper d)) 2).ne'
-    rw [← add_mul] at t
-    have l := (mul_eq_zero.mp t).resolve_right p
-    simp only [sign,Bool.false_eq_true,if_false,if_true,one_mul,neg_mul] at l
-    linarith
+theorem imbalance (h : 0 ≤ a) (e : Line F a) (v : center d ≠ upper d) :
+    load F (center d) - load F (upper d) =
+      (power F a (shiftAt d true) - power F a (shiftAt d false)) * perEntry a (upper d)^2 := by
+  simp only [load,← partition,← sum_sub_distrib]
+  rw [sum_comm,two_term (distinct_iff.mpr v),branch_difference h e v,
+    branch_difference h e v]
+  · simp only [sign,Bool.false_eq_true,if_false,if_true]
+    ring
   intro s l u
   refine sum_eq_zero fun r _ => ?_
   have z : (packet (F r) s).drift a = 0 := by
@@ -49,6 +42,15 @@ theorem balanced (h : 0 ≤ a) (g : Optimal F a) :
     exact u ((necessary h e r q).resolve_left l)
   simp only [Piece.load,Piece.cell _ h (e r s),Piece.scale,z,map_zero,mul_zero,zero_mul,
     sum_const_zero,sub_self]
+
+theorem balanced (h : 0 ≤ a) (g : Optimal F a) :
+    power F a (shiftAt d false) = power F a (shiftAt d true) := by
+  by_cases v : center d = upper d
+  · rw [not_ne_iff.mp (fun t => distinct_iff.mp t v)]
+  have t := imbalance h (on_line h g) v
+  rw [(saturated h g).1,(saturated h g).2,sub_self] at t
+  exact (sub_eq_zero.mp ((mul_eq_zero.mp t.symm).resolve_right
+    (pow_pos (entry_pos h (upper d)) 2).ne')).symm
 
 def multiplicity (s : Shift d) : ℝ :=
   (if s = shiftAt d false then 1 else 0) + (if s = shiftAt d true then 1 else 0)

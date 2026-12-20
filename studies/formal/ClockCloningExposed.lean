@@ -32,12 +32,12 @@ theorem example_map (h : 0 ≤ a) : Optimal (place d a) a :=
 
 variable {F : J → Matrix3 d}
 
-theorem on_line (h : 0 ≤ a) (e : Optimal F a) : Line F a := by
-  have v := e.local_score
-  have w := e.joint_score
+theorem from_scores (h : 0 ≤ a) (t : 0 < acceptance F)
+    (v : a * accuracy d a ≤ a * localFidelity F) (w : optimum d a ≤ jointFidelity F) :
+    Line F a := by
   rw [local_eq] at v
   rw [joint_eq] at w
-  have m := pos F ((success_pos h).trans_le e.probability)
+  have m := pos F t
   have z := Ensemble.tangent _ h m v
   rw [← optimal_score h] at z
   have t := Ensemble.dp d
@@ -46,6 +46,9 @@ theorem on_line (h : 0 ≤ a) (e : Optimal F a) : Line F a := by
     le_antisymm (sum_le_sum fun _ _ => Piece.support _ h) (z.trans w)
   exact fun r s =>
     (sum_eq_sum_iff_of_le (fun i _ => (pieces F i).support h)).mp k (r,s) (mem_univ _)
+
+theorem on_line (h : 0 ≤ a) (e : Optimal F a) : Line F a :=
+  from_scores h ((success_pos h).trans_le e.probability) e.local_score e.joint_score
 
 omit [Fintype J] in
 theorem necessary {s : Shift d} (h : 0 ≤ a) (e : Line F a) (r : J)

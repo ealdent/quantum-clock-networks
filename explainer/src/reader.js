@@ -56,7 +56,7 @@
     [286, "Mixed references"], [287, "Purification"], [288, "Three minima"], [289, "Occupied levels"], [290, "Dephasing"],
     [291, "Phase cloning"], [292, "Amplitude rows"], [293, "Heralding cost"], [294, "Six levels"], [295, "Direct optimizer"],
     [296, "Physical operation"], [297, "Phase average"], [298, "Two filters"], [299, "Common frontier"],
-    [300, "Middle shifts"], [301, "Interference"], [302, "Unique cloner"]
+    [300, "Middle shifts"], [301, "Interference"], [302, "Unique cloner"], [303, "Single operator"], [304, "Coherent penalty"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

@@ -7506,3 +7506,46 @@ This counts only the successful map. A physical failure output and any record of
 A [numerical check](../../explainer/index.html#check/time/check_clock_choi) examines 96 maps at dimensions 1 to 16. It finds 48 of each rank. In even dimensions it perturbs the coefficient matrix in three independent Hermitian directions and a combination of them. All 768 perturbed matrices stay positive semidefinite and preserve *mean* acceptance. Every one exceeds unit success on some superposition of the two middle inputs. Testing mean acceptance alone would have missed the violation.
 
 **Files** [ClockCloningUnique.lean](ClockCloningUnique.lean) · [ClockCloningEntries.lean](ClockCloningEntries.lean) · [ClockCloningParity.lean](ClockCloningParity.lean) · [check_clock_choi.py](check_clock_choi.py)
+
+## 303. The price of using one successful operator
+
+Keep the two optimal fidelities fixed but restrict the success event to one Kraus operator. How many more trials must be discarded? Put $B=\sum_q w_q^2$ in the [row notation](../../explainer/index.html#emergence/292). The [one-operator theorem](../../explainer/index.html#proof/ClockNetwork.Cloning.Single.best) gives the exact maximum
+$$
+ p_1(a)=\frac{V}{d B}.
+$$
+At odd dimension the [two rates agree](../../explainer/index.html#proof/ClockNetwork.Cloning.Single.same). At even dimension write $\tau=w_{d/2}^2$. The [tied row](../../explainer/index.html#proof/ClockNetwork.Cloning.Single.even_width) contributes only once to $W=2B-\tau$, so
+$$
+ \frac{p_1}{p_{\max}}=1-\frac{\tau}{2B}<1 .
+$$
+
+### Six levels
+
+| First fidelity | Any | ≥99% |
+| --- | --- | --- |
+| Best joint score | 75% | ≈30.95% |
+| Success with one | 75% | ≈98.67% |
+| Success with two | 9/11 | ≈98.82% |
+
+The last two rows compare devices with one and two successful operators, each attaining the best joint score. At the 99% threshold Lean [certifies](../../explainer/index.html#proof/ClockNetwork.Cloning.Single.six) $p_1\in[0.9866727313,0.9866727315]$ and a gap of **0.15196543 to 0.15196546 percentage points**. At perfect first fidelity a single operator can [accept every input](../../explainer/index.html#emergence/299).
+
+**Files** [ClockCloningLoss.lean](ClockCloningLoss.lean) · [ClockCloningSingleResult.lean](ClockCloningSingleResult.lean) · [ClockCloningSingleSix.lean](ClockCloningSingleSix.lean)
+
+## 304. Why adding the amplitudes cannot replace two filters
+
+At even $d$ an operation achieving the fidelity optimum has only the two [central shifts](../../explainer/index.html#emergence/300). For one successful operator call their complex amplitudes $\alpha,\beta$ and put $x=|\alpha|^2,\ y=|\beta|^2,\ R=x+y$. Its average acceptance is $RV/d$. On inputs $U,L$ the [column loads](../../explainer/index.html#proof/ClockNetwork.Cloning.Single.middle) are $RB-y\tau$ and $RB-x\tau$. Their overlap contains the positive sum
+$$
+ H=\sum_{j+k=L+U} w_{U-j}w_{L-j}>\tau .
+$$
+Indeed the tied weight is [smallest](../../explainer/index.html#proof/ClockNetwork.Cloning.Single.smallest) and at least two pairs occur. Test the operator on $\overline{\alpha}|U\rangle+\overline{\beta}|L\rangle$. The phase factors cancel. [Trace nonincrease](../../explainer/index.html#proof/ClockNetwork.Cloning.Single.inequality) requires
+$$
+ R^2B+2xy(H-\tau)\le R .
+$$
+It follows that $RB\le1$. At equality [one of the amplitudes vanishes](../../explainer/index.html#proof/ClockNetwork.Cloning.Single.pure). A coherent superposition cannot substitute for mixing the two optimal shifts.
+
+### Construction and check
+
+Keep either shift, assigning the amplitude $w_q/\sqrt B$ to each allowed entry of row $q$. The load on any input is at most $\sum_q w_q^2/B=1$. Distinct inputs lead to disjoint outputs, so this bound [holds on superpositions](../../explainer/index.html#proof/ClockNetwork.Cloning.Single.contract). The rate is [constant across phases](../../explainer/index.html#proof/ClockNetwork.Cloning.Single.flat). The [first](../../explainer/index.html#proof/ClockNetwork.Cloning.Single.first) and [joint](../../explainer/index.html#proof/ClockNetwork.Cloning.Single.joint) scores are unchanged.
+
+The [numerical test](../../explainer/index.html#check/time/check_clock_single) normalizes by the largest eigenvalue of the **full** input effect for each of 1,376 choices. It checks the success-weighted fidelities by exact phase quadrature evaluated in floating point. Even a combination that changes success from phase to phase keeps the two conditional scores. Its success budget is smaller whenever the two different shifts are both present.
+
+**Files** [ClockCloningPositiveOverlap.lean](ClockCloningPositiveOverlap.lean) · [ClockCloningDoubleProbe.lean](ClockCloningDoubleProbe.lean) · [ClockCloningColumnPair.lean](ClockCloningColumnPair.lean) · [ClockCloningSingleBound.lean](ClockCloningSingleBound.lean) · [ClockCloningRescale.lean](ClockCloningRescale.lean) · [ClockCloningOneFidelity.lean](ClockCloningOneFidelity.lean) · [check_clock_single.py](check_clock_single.py)
