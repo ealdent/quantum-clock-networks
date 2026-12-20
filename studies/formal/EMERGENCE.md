@@ -8043,3 +8043,94 @@ The [coefficient](../../explainer/index.html#proof/ClockNetwork.LampLimit.price_
 The model requires normalized sources, at least two ticks and the stated source energy pair. A nonzero coupling permits complete schedules. This result constrains one family of time and lamp records for a fixed hidden bit. A different joint measurement on the entire marked system has more freedom.
 
 **Files** [ClockLampLimitPair.lean](ClockLampLimitPair.lean) · [ClockLampLimitDecoder.lean](ClockLampLimitDecoder.lean) · [ClockLampLimitRecords.lean](ClockLampLimitRecords.lean) · [ClockLampLimitResidual.lean](ClockLampLimitResidual.lean) · [ClockLampLimitPeak.lean](ClockLampLimitPeak.lean) · [ClockLampLimitClock.lean](ClockLampLimitClock.lean)
+
+## 333. What if the phases could be chosen freely?
+
+Can the [overlap bound](../../explainer/index.html#emergence/329) be attained? First separate the restriction of a real clock orbit from the restriction of a phase measurement. Suppose each outcome $k$ carries an arbitrary row $z(k)$ of unit complex numbers. Its weight $q_k$ is positive, the weights sum to one and the rows must satisfy
+$$
+ \mathbb E[z_i\overline{z_j}]=\delta_{ij}.
+$$
+Here $\mathbb E$ is the weighted average over rows. For amplitude vectors $u,v$ of matching magnitudes in every coordinate, let
+$$
+ \begin{aligned}
+ M_{ij}&=u_i\overline{u_j}-v_i\overline{v_j},\\
+ D(z)&=|u^T z|^2-|v^T z|^2.
+ \end{aligned}
+$$
+We seek the largest $\mathbb E|D|/2$. For a physical lamp this is the gain over chance. For unrestricted amplitudes it is a homogeneous mathematical objective.
+
+**A certificate for equality.** The diagonal of $M$ vanishes and [the squared entries sum](../../explainer/index.html#proof/ClockNetwork.LampFrame.trace) to $2\mu^2$. For positive $\mu$, try building two phase distributions with second moments
+$$
+ C_{\pm}=I\pm\overline M/\mu.
+$$
+Their equal mixture is complete. The [mean signed contrasts](../../explainer/index.html#proof/ClockNetwork.LampFrame.exact_mean) are $\pm 2\mu$, so averaging their absolute values gives at least $2\mu$. The [upper bound](../../explainer/index.html#proof/ClockNetwork.LampFrame.Pattern.limit) forces equality. This argument only needs the means. It avoids assuming signs for the individual rows.
+
+**Files** [ClockLampFrameDraw.lean](ClockLampFrameDraw.lean) · [ClockLampFramePhase.lean](ClockLampFramePhase.lean) · [ClockLampFrameGain.lean](ClockLampFrameGain.lean) · [ClockLampFrameDifference.lean](ClockLampFrameDifference.lean) · [ClockLampFrameTarget.lean](ClockLampFrameTarget.lean)
+
+## 334. Four outcomes solve the three-coordinate problem
+
+For three coordinates, the determinant of $M$ vanishes because it is a difference of two rank-one matrices. The diagonal vanishes too. In either target matrix $C_\pm$ write $a=C_{23}, b=C_{31}, c=C_{12}$. Then [the three entries satisfy](../../explainer/index.html#proof/ClockNetwork.LampFrame.cyclic)
+$$
+ |a|^2+|b|^2+|c|^2=1,\qquad
+ \mathrm{Re}(abc)=0 .
+$$
+The [known toroidal rank theorem](../../explainer/index.html#literature/9) already implies that two rows suffice for either sign. Here is a constructive derivation.
+
+Fix the first phase at one. The others should have means $x=\bar c$ and $y=b$. [Factor the residual covariance](../../explainer/index.html#proof/ClockNetwork.LampFrame.deviation) using complex $l,k$ with
+$$
+ \begin{aligned}
+ |l|^2&=1-|x|^2,\\
+ |k|^2&=1-|y|^2,\\
+ l\bar k&=a-x\bar y .
+ \end{aligned}
+$$
+Seek two rows of the form $(1,x+s\lambda l,y+s\lambda k)$. Choose a unit direction $\lambda$ so the real projections of $x/l$ and $y/k$ on it coincide, say at $b_0$. A fixed coordinate imposes no constraint. The other [unit-modulus equations](../../explainer/index.html#proof/ClockNetwork.LampFrame.on_circle) now reduce to a single quadratic
+$$
+ s^2+2b_0s=1.
+$$
+Its roots have opposite signs. Assign the unique positive probabilities giving mean zero. The quadratic then forces the second moment of $s$ to equal one. The resulting phases [have exactly the required moments](../../explainer/index.html#proof/ClockNetwork.LampFrame.realize).
+
+Using both signs [gives four rows](../../explainer/index.html#proof/ClockNetwork.LampFrame.core). When $\mu=0$ any complete pattern attains zero gain. Four is a sufficient outcome count.
+
+**Files** [ClockLampFrameRoots.lean](ClockLampFrameRoots.lean) · [ClockLampFrameDirection.lean](ClockLampFrameDirection.lean) · [ClockLampFrameMoments.lean](ClockLampFrameMoments.lean) · [ClockLampFrameFactor.lean](ClockLampFrameFactor.lean) · [ClockLampFrameThree.lean](ClockLampFrameThree.lean) · [ClockLampFrameSigns.lean](ClockLampFrameSigns.lean) · [ClockLampFrameBlend.lean](ClockLampFrameBlend.lean) · [ClockLampFrameCore.lean](ClockLampFrameCore.lean)
+
+## 335. Three phase changes suffice in any finite dimension
+
+Suppose $v_i=u_i\gamma_{g(i)}$, where $g$ assigns each coordinate to one of three groups and the three $\gamma_j$ have modulus one. The groups can be empty. The [finite theorem](../../explainer/index.html#proof/ClockNetwork.LampFrame.maximum) says that the maximum gain among complete phase patterns is exactly $\mu$. There is no bound on the number of coordinates.
+
+**Compress one group.** For any two coefficients $x,y$ choose a unit $d$ with $\mathrm{Re}(x\overline{yd})=0$. Then $x+yd$ and $x-yd$ have equal modulus. Toss a fair sign. Rotate both terms by the same phase so the sum is real and nonnegative. This produces [two random phases](../../explainer/index.html#proof/ClockNetwork.LampFrame.split) $a,b$ such that
+$$
+ \begin{aligned}
+ xa+yb&=\sqrt{|x|^2+|y|^2},\\
+ \mathbb E[a\bar b]&=0.
+ \end{aligned}
+$$
+The first equality holds separately on every outcome. The second follows because the common rotation cancels, leaving opposite cross terms.
+
+Repeat with a new coordinate and the accumulated sum of its group. All old phases in that group receive the same factor. Their zero cross terms survive. The result is [one coefficient per group](../../explainer/index.html#proof/ClockNetwork.LampFrame.groups), with exactly the same sum for both preparations after restoring the three relative phases.
+
+**Restore the full pattern.** Draw the four-outcome solution on the three groups independently. Multiply each original phase by its group's phase. Pairs in the same group have zero correlation from the internal choices. Pairs from different groups have zero correlation from the last draw. Both the [overlap and the gain](../../explainer/index.html#proof/ClockNetwork.LampFrame.equality) are preserved.
+
+The constructive bound of $4\cdot 2^n$ rows for $n$ coordinates counts even redundant binary choices. Whether more than three phase classes can obstruct equality remains a separate question.
+
+**Files** [ClockLampFrameSplit.lean](ClockLampFrameSplit.lean) · [ClockLampFrameInsert.lean](ClockLampFrameInsert.lean) · [ClockLampFrameCollect.lean](ClockLampFrameCollect.lean) · [ClockLampFrameGroups.lean](ClockLampFrameGroups.lean) · [ClockLampFrameExpand.lean](ClockLampFrameExpand.lean) · [ClockLampFramePreserve.lean](ClockLampFramePreserve.lean) · [ClockLampFrameResult.lean](ClockLampFrameResult.lean)
+
+## 336. Sixteen rows for the ideal lamp experiment
+
+The two leading lamp components change phase separately. The last three keep phase one. This gives [exactly the required grouping](../../explainer/index.html#proof/ClockNetwork.LampFrame.ideal). Lean proves existence of an ideal complete pattern with at most 128 rows. We can use fewer.
+
+The [independent interval experiment](../../explainer/index.html#check/time/check_clock_frame) groups the last three weights. It takes the four rows of the reduced problem and splits the tail twice with fair signs. This makes 16 rows. For positive coefficients $x,y$ the two phases multiplying the parent phase are
+$$
+ \frac{x\pm i y}{\sqrt{x^2+y^2}},\qquad
+ \frac{y\mp i x}{\sqrt{x^2+y^2}}.
+$$
+The signs are paired. These factors preserve the parent amplitude and have mean cross product zero.
+
+The calculation encloses all 80 phases, checks all 25 moments of the complete pattern and resolves the sign of the lamp difference on each row. Integer interval arithmetic gives a fair success in
+$$
+ (0.900222613186,\ 0.900222613187).
+$$
+
+**Physical limitation.** These are phases on five coordinates. The physical measurement requires a real time for each row and exact completeness on all 28 energy levels, including the 23 unoccupied levels. Neither requirement follows just from attaining the five-coordinate bound.
+
+**Files** [ClockLampFrameFive.lean](ClockLampFrameFive.lean) · [check_clock_frame.py](check_clock_frame.py)

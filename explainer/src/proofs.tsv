@@ -1501,3 +1501,24 @@ time	ClockLampLimitRecords	3,4,12,13,14	Can the choice of conserved implementati
 time	ClockLampLimitResidual	3,4,12,13,14	What remains after removing a perfect label?	The two energies change by different amounts while their overlap stays fixed.
 time	ClockLampLimitPeak	3,4,12,13,14	Does the perfect sample improve global accuracy?	Any positive mass there gives a strict deficit relative to the ceiling.
 time	ClockLampLimitClock	3,4,12,13,14	Does this describe one physical stationary pair?	The states are fixed before optimizing the complete phase schedule and decoder.
+time	ClockLampFrameDraw	3,4,12,13,14	How are phase rows sampled?	Finite positive weights give complex and real averages with exact product identities.
+time	ClockLampFramePhase	3,4,12,13,14	What makes a phase pattern complete?	Every coordinate has modulus one and each distinct pair has zero mean product with conjugation.
+time	ClockLampFrameGain	3,4,12,13,14	Does the bound survive dropping the time constraint?	The overlap argument uses only the identity second moment.
+time	ClockLampFrameDifference	3,4,12,13,14	What is the size of the matrix difference?	Its squared Frobenius norm is twice the Gram determinant.
+time	ClockLampFrameTarget	3,4,12,13,14	How do signed second moments determine a score?	A scaled conjugate of the difference fixes the expected signed contrast.
+time	ClockLampFrameRoots	3,4,12,13,14	How are the probabilities chosen?	The two roots straddle zero. Weights giving zero mean also give unit second moment.
+time	ClockLampFrameDirection	3,4,12,13,14	Why does one quadratic suffice?	An orthogonal direction makes the two real linear coefficients agree after scaling.
+time	ClockLampFrameMoments	3,4,12,13,14	Are the means and covariance exact?	Both unit phases are affine functions of the same two-point variable.
+time	ClockLampFrameFactor	3,4,12,13,14	What if one phase is already deterministic?	A vanishing residual variance is treated before dividing.
+time	ClockLampFrameThree	3,4,12,13,14	Why is the cyclic product imaginary?	The zero diagonal and the vanishing three-by-three determinant force its real part to vanish.
+time	ClockLampFrameSigns	3,4,12,13,14	Can each target sign be realized?	Two unit phase rows realize its entire off-diagonal matrix.
+time	ClockLampFrameBlend	3,4,12,13,14	How are the two distributions combined?	A fair mixture cancels every cross term while retaining the absolute contrast.
+time	ClockLampFrameCore	3,4,12,13,14	How many phase outcomes suffice in three coordinates?	Four suffice for any matched magnitudes, including zero gain.
+time	ClockLampFrameSplit	3,4,12,13,14	How is a single group expanded?	A fair sign gives zero cross moment and a constant sum after a common rotation.
+time	ClockLampFrameInsert	3,4,12,13,14	Why do previous cancellations survive?	Both members of an old pair receive phases independent of their earlier values.
+time	ClockLampFrameCollect	3,4,12,13,14	Why are the amplitudes unchanged?	Every linear combination of group sums is preserved at each insertion.
+time	ClockLampFrameGroups	3,4,12,13,14	Does the argument work for arbitrarily many components?	Induction on a finite set gives simultaneous within-group orthogonality.
+time	ClockLampFrameExpand	3,4,12,13,14	Where does cross-group orthogonality come from?	An independent complete pattern on the group labels kills all remaining terms.
+time	ClockLampFramePreserve	3,4,12,13,14	Does grouping change the objective?	Both amplitudes, their overlap and the gain agree under the expansion.
+time	ClockLampFrameResult	3,4,12,13,14	What is the exact optimum for three phase classes?	The maximum over complete patterns equals the overlap bound in every finite dimension.
+time	ClockLampFrameFive	3,4,12,13,14	Does the stationary bit fit the phase grouping theorem?	Two separate rotations and one unchanged tail give a complete ideal pattern.

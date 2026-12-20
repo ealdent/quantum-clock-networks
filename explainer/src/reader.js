@@ -63,7 +63,8 @@
     [319, "Label ceiling"], [320, "Repeated phases"], [321, "Integer code"], [322, "Exact correction"],
     [323, "Label counts"], [324, "Label entropy"], [325, "Two schedules"], [326, "Best decoder"],
     [327, "Time grouping"], [328, "Ranking reversal"],
-    [329, "Overlap bound"], [330, "Five lamp weights"], [331, "Probability ceiling"], [332, "Price of a perfect reading"]
+    [329, "Overlap bound"], [330, "Five lamp weights"], [331, "Probability ceiling"], [332, "Price of a perfect reading"],
+    [333, "Free phase choices"], [334, "Four-row solution"], [335, "Three phase groups"], [336, "Sixteen ideal rows"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

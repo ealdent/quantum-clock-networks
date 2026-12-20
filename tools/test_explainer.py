@@ -1721,10 +1721,10 @@ def run(browser, url, screenshots, all_routes):
 
     goto("literature")
     expect(find("#chapters a[aria-current]")).to_have_attribute("href", "#literature")
-    expect(find(".paper-tabs a")).to_have_count(7)
+    expect(find(".paper-tabs a")).to_have_count(8)
     capture("literature")
     refs = set()
-    for n in range(2, 9):
+    for n in range(2, 10):
         find(f'.paper-tabs a[href="#literature/{n}"]').click()
         expect(find(f".paper-tabs [aria-current]:nth-child({n})")).to_be_visible()
         expect(find('.paper-note a[href^="https://"]').first).to_be_visible()
@@ -1732,10 +1732,11 @@ def run(browser, url, screenshots, all_routes):
         assert papers and set(papers) == set(find(".paper-note p a[title], .paper-note li a[title]")
                                              .evaluate_all("nodes => nodes.map(a=>a.href)"))
         refs.update(x.replace("arxiv.org/pdf/", "arxiv.org/abs/") for x in papers)
-    assert len(refs) == 30
+    assert len(refs) == 32
     for term, n in (("Navascues", 2), ("Barycentric programming", 3),
                     ("2302.14066", 4), ("Svozil", 5), ("Fiurasek", 6), ("0407103", 6),
-                    ("0412201", 6), ("Hegerfeldt", 8), ("2611.14695", 7)):
+                    ("0412201", 6), ("Hegerfeldt", 8), ("Girard", 9), ("0810.1970", 9),
+                    ("2611.14695", 7)):
         goto("library?type=guide&q=" + term.replace(" ", "+"))
         find(f'#results a[href="#literature/{n}"]').click()
         expect(find(f".paper-tabs [aria-current]:nth-child({n})")).to_be_visible()
@@ -1744,7 +1745,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#detail .symbol")).to_have_text("RingResult.six_gap")
     goto("literature/4")
     expect(find(".paper-note h3").first).to_be_visible()
-    print("PASS: eight literature guides, 30 sources, title and author search, ring proof", flush=True)
+    print("PASS: nine literature guides, 32 sources, title and author search, ring proof", flush=True)
 
     goto("time?lab=reservoir")
     find('[data-reservoir-kind="grouped"]').click()

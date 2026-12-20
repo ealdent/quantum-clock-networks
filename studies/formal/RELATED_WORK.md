@@ -26,9 +26,11 @@ With one split sensing probe per edge, the [ring proof](../../explainer/index.ht
 
 The [event-timing comparison](../../explainer/index.html#literature/8) asks whether two settings can agree over a whole earlier interval before a later record changes. [Rare selection](../../explainer/index.html#time?lab=onset) can create a sharp conditional difference in a limit.
 
+The [phase readout comparison](../../explainer/index.html#literature/9) asks how much information a clock label can unlock. It separates standard discrimination and matrix results from a restricted measurement construction.
+
 ### How to read this assessment
 
-This is a targeted comparison of primary sources checked in December 2026. The links open the cited papers online. The explanations, equations and local proof links work offline. The comparisons include preprints, whose claims and numbering can change. A search can miss independent results or different terminology. There is no claim of priority or independent peer review.
+This is a targeted comparison of papers checked in December 2026. The links open the cited papers online. The explanations, equations and local proof links work offline. The comparisons include preprints, whose claims and numbering can change. A search can miss independent results or different terminology. There is no claim of priority or independent peer review.
 
 **Lean results** are identified by links to theorems or derivations. **Deductions** apply the cited results or give separate arguments. Their scope is stated where they are used. **Open questions** include how suitable clocks, inputs, readout resources and a direction of intervention might arise together. None of these bounds proves that time itself emerges.
 
@@ -273,3 +275,25 @@ The basic extrapolation principle has a substantial history in Turán-type inequ
 ### What the clock calculation adds
 
 We specify [one complete finite schedule](../../explainer/index.html#emergence/308) including a prescribed target, and prove the [conserved measurement statement](../../explainer/index.html#proof/ClockNetwork.Onset.probe) for all allowed preparations. The hidden bit provides [an explicit instance](../../explainer/index.html#emergence/309). The [limiting tests](../../explainer/index.html#emergence/310) separate growth of frequency support from [loss of selection probability](../../explainer/index.html#emergence/311). The candidate contributions are the operational combination and explicit resource bounds. Analytic continuation, finite-frequency reconstruction and the general concern about the timing of finite-clock events are established background.
+
+## 9. Can phase measurements attain the discrimination bound?
+
+The two marked states of the [hidden bit](../../explainer/index.html#emergence/332) have identical local states. Compare just the time label and the binary completion light. A **phase row** assigns a complex number of modulus one to every occupied frequency. A complete pattern averages their pair products to the identity. A clock schedule further requires all phases in one row to come from the same real time.
+
+### The familiar part of the bound
+
+[Barnett and Croke · 0810.1970](https://arxiv.org/abs/0810.1970 "Quantum state discrimination") review the Helstrom minimum-error formula for two pure states in Eq. (12). For two lamp amplitude vectors $u,v$ of squared length $W>0$ and overlap $L$, normalize each by $\sqrt W$. The unrestricted optimum for these normalized vectors with fair priors is
+$$
+ \tfrac12 + \frac{\sqrt{W^2-|L|^2}}{2W}.
+$$
+The [weighted intensity bound](../../explainer/index.html#emergence/329) applies the same geometry directly. The factor in the physical score comes from keeping both lamp results. The bright column has mass $W$, and the other column gives the opposite signed difference at each time. The full fair score is bounded by $1/2+\sqrt{W^2-|L|^2}$. This expression is specific to the reporting law. The two normalized amplitude vectors are auxiliary vectors, distinct from the full stationary preparations.
+
+### Decomposing three phase coordinates
+
+[Girard, Leung, Levick, Li, Paulsen, Poon and Watrous · 2003.14405](https://arxiv.org/abs/2003.14405 "On the mixed-unitary rank of quantum channels") call a correlation matrix **toroidal** when it is a convex combination of outer products of vectors with unit-modulus entries. Proposition 13 says that in dimension two or three, every correlation matrix is toroidal, with the minimum number of terms equal to its rank.
+
+For three coordinates with equal input magnitudes, put $M=uu^\ast-vv^\ast$. Its nonzero eigenvalues, when present, are $\pm\mu$ with $\mu=\sqrt{W^2-|L|^2}$. Thus $I\pm\overline M/\mu$ are correlation matrices of rank two. **Deduction from prior work** — Proposition 13 supplies two rows per sign. A fair mixture gives a complete measurement and the conditional signed means attain the absolute-value bound. The [explicit chord proof](../../explainer/index.html#emergence/334) implements this special decomposition in Lean without invoking the general matrix theorem.
+
+### Contribution and limits
+
+The [phase grouping construction](../../explainer/index.html#emergence/335) allows arbitrarily many coefficients when the change between preparations has at most three distinct phases. It preserves both amplitudes on each row and restores all orthogonality conditions. The [16-row example](../../explainer/index.html#emergence/336) applies this to the physical five-band coefficients. These extensions and the [loss for a perfect target](../../explainer/index.html#emergence/332) are the more specific results to compare with future work. The Helstrom bound and the three-coordinate existence theorem are established background. A free phase decomposition by itself supplies no real time labels.
