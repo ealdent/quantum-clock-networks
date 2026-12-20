@@ -10300,3 +10300,37 @@ For distinct local energies these factors [differ](../../explainer/index.html#pr
 The [smaller of the two probabilities](../../explainer/index.html#proof/ClockNetwork.OrbitRead.uniform) is a uniform lower bound at any origin. It can be small. The statement assumes independent preparations and a known generator and port assignment. It neither supplies a direction when all delays coincide nor establishes an intrinsic arrow of time.
 
 **Files** [ClockOrbitReadLaw.lean](ClockOrbitReadLaw.lean) · [ClockOrbitReadProbability.lean](ClockOrbitReadProbability.lean) · [ClockOrbitReadDelay.lean](ClockOrbitReadDelay.lean) · [ClockOrbitReadSignals.lean](ClockOrbitReadSignals.lean) · [ClockOrbitReadReports.lean](ClockOrbitReadReports.lean)
+
+## 454. The rank-plus-one bound is sharp at every size
+
+For any $d\ge2$ choose $d$ labels in one total-energy sector, with at least two distinct local energies. On those labels prepare the normalized projector onto vectors whose coordinates sum to zero. Put zero everywhere else. With $u_i=1/\sqrt d$ on the chosen sector of labels, its block is
+$$
+ \rho_d=\frac{I_d-|u\rangle\langle u|}{d-1}.
+$$
+This is a [positive trace-one state](../../explainer/index.html#proof/ClockNetwork.FlatClock.source). Every population on the block equals $1/d$. Each off-diagonal entry there is $-1/[d(d-1)]$.
+
+**Why all $d$ inputs are needed.** Outputs in the block sum to zero. Conversely, to prescribe any $d-1$ outputs, fill in the missing one with minus the sum of the rest. The projector fixes that zero-sum vector, and the normalization can be undone by rescaling. The selected rows form [one circuit](../../explainer/index.html#proof/ClockNetwork.FlatClock.only_relation), of [rank](../../explainer/index.html#proof/ClockNetwork.FlatClock.rank) exactly $d-1$. Zero rows elsewhere cannot help form a smaller witness. Thus [the threshold is exactly $d$](../../explainer/index.html#proof/ClockNetwork.FlatClock.sharp).
+
+For three labels the diagonal is $1/3$ and every off-diagonal entry is $-1/6$. Each pair of rows is independent while their total is zero. Two copies can give a statistical advantage. A positive chance of an answer guaranteed correct needs three under the [common phase assumption](../../explainer/index.html#emergence/451).
+
+**Files** [ClockFlatClockPlane.lean](ClockFlatClockPlane.lean) · [ClockFlatClockState.lean](ClockFlatClockState.lean) · [ClockFlatClockCircuit.lean](ClockFlatClockCircuit.lean) · [ClockFlatClockSharp.lean](ClockFlatClockSharp.lean)
+
+## 455. Two quiet halves can need an arbitrarily large batch
+
+Realize [the sharp example](../../explainer/index.html#emergence/454) on two clocks with matched labels $|i,i\rangle$. Use ordinary ladders
+$$
+ A_i=i,\qquad B_i=d-1-i,\qquad 0\le i<d.
+$$
+Every occupied pair has total energy $d-1$. The [joint state](../../explainer/index.html#proof/ClockNetwork.FlatClock.every) is stationary, entangled, and has rank $d-1$. It changes under a shift of the first side. More generally the construction works with [complementary spectra](../../explainer/index.html#proof/ClockNetwork.FlatClock.law) having two different values, including degeneracies.
+
+**What an observer sees.** Trace out either side, after any diagonal phase rotation. The [left](../../explainer/index.html#proof/ClockNetwork.FlatClock.left) and [right](../../explainer/index.html#proof/ClockNetwork.FlatClock.right) density matrices both equal $I_d/d$. Tracing forces the partner indices to coincide, leaving just the populations. This also holds after a local time shift.
+
+**Three different readout questions.**
+
+- A calibrated joint observer can [detect the change](../../explainer/index.html#proof/ClockNetwork.FlatClock.joint) using the [five settings](../../explainer/index.html#emergence/422).
+- With unknown common phases, two preparations and a short delay already [beat a random guess](../../explainer/index.html#proof/ClockNetwork.FlatClock.pair_advantage) about direction. Some answers can be wrong.
+- With those same unknown phases, a detector that never gives a wrong answer and can abstain needs exactly $d$ preparations to speak with positive probability.
+
+Thus the gap in the two preparation counts can grow without bound. The direction in this experiment is the sign of a controlled relative shift between assigned ports. Stationarity of the total state is compatible with this operational test. It supplies neither the port roles nor a physical account of how the shifts are initiated.
+
+**Files** [ClockFlatClockMatched.lean](ClockFlatClockMatched.lean) · [ClockFlatClockMargins.lean](ClockFlatClockMargins.lean) · [ClockFlatClockActive.lean](ClockFlatClockActive.lean) · [ClockFlatClockFamily.lean](ClockFlatClockFamily.lean)

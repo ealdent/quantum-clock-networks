@@ -1890,3 +1890,11 @@ time	ClockOrbitReadProbability	3,4,12,13,14	Can an unknown origin spoil a positi
 time	ClockOrbitReadDelay	3,4,12,13,14	Why does the delay not alias the directions?	A short delay separates distinct local energies even after doubling the angle.
 time	ClockOrbitReadSignals	3,4,12,13,14	Which sign can give a nonzero response?	The wrong sign cancels everywhere. A product witness yields nonzero amplitude for the right sign.
 time	ClockOrbitReadReports	3,4,12,13,14	Does the whole measurement work at every start?	The POVM is valid and conserving with zero false reports and a common positive lower bound for correct ones.
+time	ClockFlatClockPlane	3,4,12,13,14	Which amplitudes are missing?	Subtract the mean within a chosen set of labels and remove amplitudes outside it. The matrix is a positive projector.
+time	ClockFlatClockState	3,4,12,13,14	How is the input normalized?	Divide the zero-sum projector by its rank and check the trace, populations and energy constraint.
+time	ClockFlatClockCircuit	3,4,12,13,14	Why is every one-label deletion independent?	Filling the omitted coordinate implements all prescribed values. The original block has rank one below its size.
+time	ClockFlatClockSharp	3,4,12,13,14	Can empty levels reduce the cost?	An unstable set must contain the whole selected block, giving the exact threshold.
+time	ClockFlatClockMatched	3,4,12,13,14	Can this be realized by two stationary clocks?	Match complementary energy labels in a single joint sector.
+time	ClockFlatClockMargins	3,4,12,13,14	Does either clock change by itself?	Both partial traces stay maximally mixed under every diagonal rephasing.
+time	ClockFlatClockActive	3,4,12,13,14	How can the clocks be useful before the exact threshold?	They are entangled, change under the relative shift and allow a two-input statistical decision above chance.
+time	ClockFlatClockFamily	3,4,12,13,14	Are there arbitrarily large physical thresholds?	For every integer at least two, two nonnegative complementary ladders realize that exact minimum.
