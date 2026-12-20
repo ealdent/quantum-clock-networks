@@ -130,7 +130,8 @@
     [565, "Six permutations"], [566, "Two levels"],
     [567, "Cycle optimum"], [568, "Sector bounds"],
     [569, "Trace difference"], [570, "Delay sign"],
-    [571, "Mixed ceiling"], [572, "Why cubes?"]
+    [571, "Mixed ceiling"], [572, "Why cubes?"],
+    [573, "One pair"], [574, "Sharp spectrum"], [575, "Flat states"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

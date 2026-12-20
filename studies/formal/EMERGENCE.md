@@ -12786,3 +12786,67 @@ $$
 The other two sums give $b_i,c_i$. Apply the triangle inequality and [reorder the finite sums](../../explainer/index.html#proof/ClockNetwork.CycleSpread.regroup) to get the product bound. This argument does not assume aligned eigenvectors.
 
 **Files** [ClockCycleSpreadReflection.lean](ClockCycleSpreadReflection.lean) · [ClockCycleSpreadProjectors.lean](ClockCycleSpreadProjectors.lean) · [ClockCycleSpreadPrefix.lean](ClockCycleSpreadPrefix.lean) · [ClockCycleSpreadLayers.lean](ClockCycleSpreadLayers.lean) · [ClockCycleSpreadDepth.lean](ClockCycleSpreadDepth.lean) · [ClockCycleSpreadSum.lean](ClockCycleSpreadSum.lean)
+
+## 573. A two-level motion that reaches the bound
+
+The [spectral ceiling](../../explainer/index.html#emergence/571) can be reached for every prescribed spectrum. The construction needs just one common angle, repeated across a collection of two-level systems in direct sum.
+
+### Start with a pure ray
+
+On levels zero and one, let the two probabilities be
+$$
+ p=\frac{1+1/\sqrt3}{2},\qquad q=1-p.
+$$
+Use positive real amplitudes $\sqrt p,\sqrt q$ at the origin and a local energy gap of one. With step $s=2\pi/3$, reading number $j$ gives the vector
+$$
+ (\sqrt p,\ \omega^j\sqrt q).
+$$
+At the three readings $j=0,1,2$, each cyclic inner product is $p+q\omega$. The three probabilities for one ray to pass another ray's test are all one half. The cyclic trace, including its sign, is
+$$
+ (p+q\omega)^3=(1+\mathrm{i})/4.
+$$
+See the [exact complex arithmetic](../../explainer/index.html#proof/ClockNetwork.SpreadPair.extremal) and [projection calculation](../../explainer/index.html#proof/ClockNetwork.SpreadPair.pure). This is the mutually unbiased triple of qubit rays, expressed in a basis where one time step rotates one ray into the next.
+
+### Set the desired eigenvalues
+
+Call the three ray projections $P_j$. For a pair of eigenvalues $h\ge l$ replace each by
+$$
+ lI+(h-l)P_j .
+$$
+This is a subnormalized block if its trace is below one. A [real unitary](../../explainer/index.html#proof/ClockNetwork.SpreadPair.realize) gives the block exactly the requested two eigenvalues. In the imaginary trace, every term with an identity factor vanishes because the trace of a product of two Hermitian matrices is real. The [surviving contribution](../../explainer/index.html#proof/ClockNetwork.SpreadPair.block) is $(h-l)^3/4$. If the three inputs have different spectra, multiply their respective differences instead.
+
+**Files** [ClockSpreadPairAngle.lean](ClockSpreadPairAngle.lean) · [ClockSpreadPairRays.lean](ClockSpreadPairRays.lean) · [ClockSpreadPairAffine.lean](ClockSpreadPairAffine.lean) · [ClockSpreadPairSpectrum.lean](ClockSpreadPairSpectrum.lean)
+
+## 574. The best clock for a prescribed list of populations
+
+**Exact optimum within the model.** For a decreasing nonnegative list of $d$ eigenvalues with sum one, pair the outermost entries, then the next outermost, and so on. Write the differences as $g_i$. The best equal-prior order score guaranteed over the starting point and common basis is
+$$
+ p_*=\frac12+
+ \frac{1}{4\sqrt3}\sum_i g_i^3 .
+$$
+The [maximum theorem](../../explainer/index.html#proof/ClockNetwork.SpreadPair.maximum) optimizes over source eigenvectors, generator, step and joint detector. The list of state eigenvalues is fixed. The [upper bound](../../explainer/index.html#emergence/571) applies to any measurement. A sharp conserving measurement meets it. This statement concerns three independent inputs, with no cost assigned to state preparation.
+
+### One clock and one step
+
+Use the [two-level construction](../../explainer/index.html#emergence/573) once for each pair. Take the **direct sum**, so the traces of the blocks add. Leave the middle eigenvalue alone in odd dimension. The [index pairing](../../explainer/index.html#proof/ClockNetwork.SpreadPair.bijective) uses every eigenvalue once. The [combined state](../../explainer/index.html#proof/ClockNetwork.SpreadPair.normalized) has trace one. Every block uses the same two generator levels and the same step. The middle coordinate contributes no imaginary part.
+
+Thus all blocks reach their maxima at the same time and with the same sign. This gives [equality for clocks](../../explainer/index.html#proof/ClockNetwork.SpreadPair.exact_cube) and proves [sharpness of the product inequality](../../explainer/index.html#proof/ClockNetwork.SpreadPair.sharp_product) for arbitrary triples of nonnegative lists. The latter can use three different preparations.
+
+**Files** [ClockSpreadPairLabels.lean](ClockSpreadPairLabels.lean) · [ClockSpreadPairStack.lean](ClockSpreadPairStack.lean) · [ClockSpreadPairClock.lean](ClockSpreadPairClock.lean) · [ClockSpreadPairAdvance.lean](ClockSpreadPairAdvance.lean) · [ClockSpreadPairOptimum.lean](ClockSpreadPairOptimum.lean)
+
+## 575. What rank alone tells us for flat states
+
+A uniformly mixed state on a rank $r$ subspace in dimension $d$ has $r$ eigenvalues equal to $1/r$ and the rest zero. In the [paired formula](../../explainer/index.html#emergence/574) precisely $\min(r,d-r)$ differences are nonzero. Consequently the [exact score](../../explainer/index.html#proof/ClockNetwork.SpreadPair.flat) is
+$$
+ p_*=\frac12+
+ \frac{\min(r,d-r)}{4\sqrt3\,r^3}.
+$$
+
+* For $d\ge2r$ the advantage is $1/(4\sqrt3\,r^2)$.
+* For $r>d/2$ there are fewer vacant levels than occupied ones. The available pairs run out at $d-r$.
+* For $r=d$ there is no information in the sign.
+* For a [pure state](../../explainer/index.html#proof/ClockNetwork.SpreadPair.pure_clock) in at least two dimensions the optimum is roughly **64.43%**.
+
+For arbitrary mixed states the entire spectrum matters. For example, a full-rank qubit with populations $0.9,0.1$ has a gap of $0.8$ and retains $0.8^3=0.512$ of the pure-state advantage. Another full-rank qubit with equal populations has none. For any three density matrices the [absolute imaginary trace](../../explainer/index.html#proof/ClockNetwork.SpreadPair.quarter) is at most one quarter, since the gaps are nonnegative, at most one and have sum at most one.
+
+**Files** [ClockSpreadPairFlat.lean](ClockSpreadPairFlat.lean) · [ClockSpreadPairQuarter.lean](ClockSpreadPairQuarter.lean)

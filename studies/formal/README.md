@@ -175,6 +175,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | When is a single cycle outcome optimal? | [Worst basis](ClockCycleMaximumReduce.lean), [bound](ClockCycleMaximumPayoff.lean), [sharp decision](ClockCycleMaximumOptimum.lean) |
 | How many uncalibrated samples reveal a signed delay? | [Calendar examples](ClockFrameOrderCalendar.lean), [two samples](ClockFrameOrderTwo.lean), [three-sample criterion](ClockFrameOrderCriterion.lean) |
 | How does mixedness limit an uncalibrated clock? | [Projector bound](ClockCycleSpreadProjectors.lean), [spectral sums](ClockCycleSpreadSum.lean), [ceiling](ClockCycleSpreadResult.lean) |
+| Can one clock attain every prescribed spectral optimum? | [Qubit pair](ClockSpreadPairRays.lean), [direct sum](ClockSpreadPairAdvance.lean), [maximum](ClockSpreadPairOptimum.lean), [flat rank](ClockSpreadPairFlat.lean) |
 | How much success does a single operator lose? | [Sharp bound](ClockCloningSingleResult.lean), [six levels](ClockCloningSingleSix.lean), [coherent combinations](check_clock_single.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.

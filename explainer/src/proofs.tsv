@@ -2277,3 +2277,14 @@ time	ClockCycleSpreadPrefix	3,4,12,13,14	How is a diagonal positive matrix expan
 time	ClockCycleSpreadLayers	3,4,12,13,14	Why do the weights sum to opposite-end gaps?	Cutoffs, depth and a finite telescoping identity.
 time	ClockCycleSpreadDepth	3,4,12,13,14	How many layers can contribute to a triple of projections?	The minimum of all six ranks is the count of common layers.
 time	ClockCycleSpreadSum	3,4,12,13,14	How are the three spectral sums combined?	Reorder the positive bound and factor the sums of independent drops.
+time	ClockSpreadPairAngle	3,4,12,13,14	Which angle and populations yield the extremal cyclic trace?	One third of a period and exact arithmetic in the two amplitudes.
+time	ClockSpreadPairRays	3,4,12,13,14	Does the phase product come from three actual clock readings?	Three evolved vectors, their overlaps and the trace of the three projections.
+time	ClockSpreadPairAffine	3,4,12,13,14	How does a mixed pair change the signature?	Affine rescaling multiplies the three-state imaginary trace by the three gaps.
+time	ClockSpreadPairSpectrum	3,4,12,13,14	Do the mixed blocks have the required eigenvalues?	A real orthogonal basis change and the exact block contribution.
+time	ClockSpreadPairLabels	3,4,12,13,14	How do the labels cover the entire list?	Explicit bijection for even and odd dimensions.
+time	ClockSpreadPairStack	3,4,12,13,14	How do independent blocks combine?	Direct-sum products, adjoints, traces and unitarity.
+time	ClockSpreadPairClock	3,4,12,13,14	Is there a normalized clock with exactly those eigenvalues?	Unitary construction from the ordered diagonal state.
+time	ClockSpreadPairAdvance	3,4,12,13,14	Can all the pairs reach their maxima simultaneously?	One common generator and exact addition of the signed cyclic traces.
+time	ClockSpreadPairOptimum	3,4,12,13,14	What is the highest guarantee at that spectrum?	Optimization over the clock, lag and measurement and the corresponding three-spectrum equality.
+time	ClockSpreadPairFlat	3,4,12,13,14	What if the nonzero eigenvalues are all equal?	The minimum of rank and complementary rank counts the contributing pairs.
+time	ClockSpreadPairQuarter	3,4,12,13,14	Can any dimension or mixing beat the pure score?	The absolute imaginary trace never exceeds a quarter and the pure clock reaches it.
