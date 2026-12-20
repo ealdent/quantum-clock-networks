@@ -10144,3 +10144,62 @@ For $0\le a\le1$ this is a [valid density matrix](../../explainer/index.html#pro
 This compares the same two-copy experiment under arbitrary **shared** diagonal rephasing. The noise acts independently before that shared uncertainty. A common unitary applied to both copies alone would leave their coherence magnitudes intact. Small but nonzero error tolerances are a separate decision problem.
 
 **Files** [ClockAbstainDephase.lean](ClockAbstainDephase.lean)
+
+## 445. Does waiting for more copies help?
+
+Give the observer $n$ fresh independent preparations from the same finite source $\rho$. Each slot $k$ has a requested offset $s_k$. The hidden sign $f=\pm1$ and arbitrary common diagonal unitary $D$ are shared. Slot $k$ supplies the state
+$$
+ D\rho(fs_k)D^\dagger .
+$$
+Here $\rho(u)$ uses the [same phase convention](../../explainer/index.html#emergence/426). A common time origin is already included in $D$. The observer may make a joint measurement on the full product. A particular reported sign must have probability zero whenever the other sign was true, for **every** allowed common phase. Any strictly positive probability of a correct report is of interest, however small.
+
+[The product matrix](../../explainer/index.html#proof/ClockNetwork.Batch.prepared) has trace one and is positive. To analyze impossible reports, start with one effect $T$ and any positive matrix $A$. Then
+$$
+ \operatorname{Tr}(TA)=0
+ \quad\Longleftrightarrow\quad TA=0.
+$$
+Decompose $A$ as a sum of outer products. Each term of the trace is nonnegative. If it vanishes, the squared norm after applying $T$ vanishes as well. This [column test](../../explainer/index.html#proof/ClockNetwork.Batch.kills) needs no chosen ensemble in the final statement.
+
+For the product input, [the condition](../../explainer/index.html#proof/ClockNetwork.Batch.zero) is equivalent to annihilating all products made by choosing an arbitrary vector in the range of $\rho$ in each slot and applying that slot's phases. These range vectors are a proof tool. There is no power to choose pure components of the actual source.
+
+**Files** [ClockBatchSupport.lean](ClockBatchSupport.lean) · [ClockBatchProduct.lean](ClockBatchProduct.lean) · [ClockBatchColumns.lean](ClockBatchColumns.lean) · [ClockBatchSchedule.lean](ClockBatchSchedule.lean)
+
+## 446. A support test on a subset of labels
+
+Let $S$ be a subset of the specified joint energy basis. A label includes a degeneracy index where necessary. The **restricted range** $V_S$ is the set of vectors $\rho u$ observed on just those coordinates. Components outside $S$ can be anything. Equivalently, keep the rows indexed by $S$ and take the span of the resulting columns.
+
+Call this range stable if multiplying coordinate $i$ by $g(F_i)$ leaves the result in $V_S$ for **every** complex function $g$ on the energies. This includes projectors onto individual energy levels. For finite spectra stability is equivalent to the range containing each energy component of each of its vectors. Add the components back with the desired coefficients.
+
+A failure on $S$ means that some such energy weighting takes an allowed restricted amplitude outside its range. The [test](../../explainer/index.html#proof/ClockNetwork.Batch.spans) requires at least two distinct energies in $S$. On the full basis it depends only on the support subspace of the density matrix. For a Hermitian matrix the range is the orthogonal complement of the kernel. The [equivalent kernel criterion](../../explainer/index.html#proof/ClockNetwork.Batch.kernel) asks whether all energy weightings leave the null vectors in the kernel.
+
+This distinction matters. A density matrix can vary under a phase shift even if its range fills the whole space. Such variation affects probabilities, while error-free decisions depend on which outcomes are impossible.
+
+**Files** [ClockBatchRestriction.lean](ClockBatchRestriction.lean) · [ClockBatchRange.lean](ClockBatchRange.lean)
+
+## 447. Why a report on n copies needs a failure on n labels or fewer
+
+Suppose one effect can report a direction on $n$ inputs. It never reports on the wrong sign, for any allowed common phase. Then [some subset](../../explainer/index.html#proof/ClockNetwork.Batch.lower) of at most $n$ basis labels must fail the preceding stability test. The lower bound permits any finite list of offsets and imposes no conservation restriction on the effect.
+
+**Isolate a subset.** Give every basis label outside $S$ the same additional phase $e^{i\theta}$. On a product coordinate $x=(i_1,\ldots,i_n)$ this contributes $e^{im\theta}$, where $m$ counts positions outside $S$. Use [a finite average](../../explainer/index.html#emergence/431) deleting every nonzero value of $m$. Since the detector annihilates each wrong-sign vector, it [annihilates the restriction](../../explainer/index.html#proof/ClockNetwork.Batch.projected) to tuples entirely in $S$. This average acts on vectors in the proof of a zero-probability condition.
+
+**Change the sign on the subset.** If $V_S$ is stable, multiply by the ratio of the two sign phases, a function of $F_i$ for each slot. Every right-sign vector on $S$ then agrees with [some wrong-sign vector](../../explainer/index.html#proof/ClockNetwork.Batch.replace) on $S$. The detector annihilates that restriction as well.
+
+**Reassemble.** Each tuple uses at most $n$ distinct labels. Subtract the parts using proper subsets of $S$ from the part entirely inside $S$. This [finite induction](../../explainer/index.html#proof/ClockNetwork.Batch.assembly) isolates the part using exactly $S$. If all subsets of size at most $n$ were stable, every part would vanish after the effect, leaving zero chance to report either sign.
+
+**Files** [ClockBatchCut.lean](ClockBatchCut.lean) · [ClockBatchProject.lean](ClockBatchProject.lean) · [ClockBatchReassemble.lean](ClockBatchReassemble.lean) · [ClockBatchLower.lean](ClockBatchLower.lean)
+
+## 448. When no finite stopping path can certify direction
+
+If the full range is stable, the [two sign inputs](../../explainer/index.html#proof/ClockNetwork.Batch.even_known) have identical zero-probability events even when the origin and all shared phases are known. The sign change can be absorbed into the range vectors directly, without averaging. This includes every full-rank density matrix. It also includes all states with no coherence between unequal local energies.
+
+**Noise.** Apply the independent [dephasing model](../../explainer/index.html#emergence/444) with $0\le a<1$. A vector $v$ belongs to the kernel of $\rho_a$ exactly when it vanishes on every populated coordinate. Indeed its quadratic form includes the nonnegative term
+$$
+ (1-a)\sum_i p_i |v_i|^2 .
+$$
+Conversely a zero population means that the corresponding column vanishes. This [kernel](../../explainer/index.html#proof/ClockNetwork.Batch.null) is invariant under every diagonal operation. Thus even weak independent basis dephasing rules out error-free reports for [every finite batch](../../explainer/index.html#proof/ClockNetwork.Batch.finite_noise). It need not erase the measurable direction.
+
+**Stopping.** A terminal report may collect countably many finite paths, each with its own length, offsets and positive effect on the corresponding independent inputs. Assume the path probabilities add to the report probability. If the wrong report has zero probability, every path contributing to it has zero probability. Any positive correct report has [a finite contributing path](../../explainer/index.html#proof/ClockNetwork.Batch.path) meeting the copy lower bound. With stable full range [no path can help](../../explainer/index.html#proof/ClockNetwork.Batch.impossible), even if the number of trials has no fixed upper bound.
+
+This last argument assumes the stated representation of the path probabilities. It does not model arbitrary continuous transcripts, correlated supplies or a device acting on the source between preparations.
+
+**Files** [ClockBatchFull.lean](ClockBatchFull.lean) · [ClockBatchAttenuation.lean](ClockBatchAttenuation.lean) · [ClockBatchBranches.lean](ClockBatchBranches.lean)

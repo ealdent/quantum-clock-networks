@@ -130,6 +130,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | What if only the real starting time is unknown? | [Finite average](ClockEpochLate.lean), [binary optimum](ClockBinarySignMaximum.lean), [mixed states](ClockEpochMinimax.lean), [criterion](ClockEpochActive.lean) |
 | Can two finite preparations guarantee perfect direction? | [Blind sectors](ClockFrozenPairs.lean), [finite error floor](ClockFrozenResult.lean), [random delays](ClockFrozenLottery.lean) |
 | What if an inconclusive report is allowed? | [Exact rate](ClockAbstainOutcomes.lean), [criterion](ClockAbstainCriterion.lean), [dephasing](ClockAbstainDephase.lean), [one-half ceiling](ClockAbstainMoment.lean), [retries](ClockAbstainRetry.lean) |
+| When can more inputs produce a certain answer? | [Product source](ClockBatchProduct.lean), [support test](ClockBatchRestriction.lean), [copy lower bound](ClockBatchLower.lean), [noise](ClockBatchAttenuation.lean), [stopping](ClockBatchBranches.lean) |
 | How much success does a single operator lose? | [Sharp bound](ClockCloningSingleResult.lean), [six levels](ClockCloningSingleSix.lean), [coherent combinations](check_clock_single.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.
