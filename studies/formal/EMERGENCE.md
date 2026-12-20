@@ -13915,3 +13915,47 @@ with the latter relation for $0\le n\le m$. The assumed odd cancellations give $
 Run the [cosine recursion backwards](../../explainer/index.html#proof/ClockNetwork.OddMatch.powers). Knowing the averages of every harmonic gives the averages after multiplying by $\cos\theta$, then by every power of it. Equal moments [determine finite laws](../../explainer/index.html#proof/ClockNetwork.OddMatch.determine) by isolating one level at a time on the combined support. This permits different numbers of states and different degeneracies. In particular the [positive extremizer](../../explainer/index.html#proof/ClockNetwork.OddMatch.winner) has exactly the polygon masses. A negative extremizer reflects to a positive one, giving the [two possibilities](../../explainer/index.html#proof/ClockNetwork.OddMatch.only).
 
 **Files** [ClockOddMatchMoment.lean](ClockOddMatchMoment.lean) · [ClockOddMatchHarmonic.lean](ClockOddMatchHarmonic.lean) · [ClockOddMatchRecover.lean](ClockOddMatchRecover.lean) · [ClockOddMatchNormalize.lean](ClockOddMatchNormalize.lean) · [ClockOddMatchOnly.lean](ClockOddMatchOnly.lean)
+
+## 623. What else does an equally spaced triple identify?
+
+Take two finite occupied energy distributions. Center each one separately and write $A,D$ for their overlap functions. A common energy shift is invisible in a closed cycle. Could a **different shape** also be invisible? Consider the complex value
+$$
+ B_A(t)=A(t)^2 A(-2t).
+$$
+This is the [actual three-reading product](../../explainer/index.html#proof/ClockNetwork.OddProbe.triangle) at offsets $0,t,2t$. For any fixed pair of distinct centered laws, [every sufficiently small positive step](../../explainer/index.html#proof/ClockNetwork.OddProbe.separate) separates them. Equality for all steps [characterizes equal centered laws](../../explainer/index.html#proof/ClockNetwork.OddProbe.all_iff). The complex value contains more information than its imaginary part alone.
+
+### What sets the first difference?
+
+Let $n$ be the first order at which the centered moments differ, with difference $\Delta_n$. It is [at least two](../../explainer/index.html#proof/ClockNetwork.OddProbe.lower) by normalization and centering, and [less than the combined support size](../../explainer/index.html#proof/ClockNetwork.OddProbe.size) by polynomial interpolation. Put
+$$
+ z=\frac{\mathrm i^n\Delta_n}{n!}.
+$$
+[Subtracting Taylor expansions](../../explainer/index.html#proof/ClockNetwork.OddProbe.leading) gives $A(t)-D(t)=zt^n+o(t^n)$. Expand the difference of the two products one factor at a time. The unchanged factors tend to one. Lean proves
+$$
+ \lim_{t\downarrow0}
+ \frac{B_A(t)-B_D(t)}{t^n}
+ =\big(2+(-2)^n\big)z .
+$$
+The [multiplier](../../explainer/index.html#proof/ClockNetwork.OddProbe.factor) is nonzero for every $n\ge2$. Even differences first appear in the real part and odd ones in the imaginary part. The calculation is also the characteristic-function identity for the combination $X_1+X_2-2X_3$ of three independent draws from the same energy law.
+
+**Files** [ClockOddProbeFirst.lean](ClockOddProbeFirst.lean) · [ClockOddProbeShift.lean](ClockOddProbeShift.lean) · [ClockOddProbeTriple.lean](ClockOddProbeTriple.lean) · [ClockOddProbeLaw.lean](ClockOddProbeLaw.lean)
+
+## 624. Two tests for a finite catalogue of unknown sources
+
+Fix the hardware and a finite collection of possible unit vectors. The observer does not know which vector was selected. Use **fresh triples** at the same step for two different conserved binary tests. The [yes rates](../../explainer/index.html#proof/ClockNetwork.OddProbe.rates) are
+$$
+ \begin{aligned}
+ p_0&=(1+2\Re B)/3,\\
+ p_1&=1/2+\Im B/\sqrt3 .
+ \end{aligned}
+$$
+The first test reads the real cycle sector. The second uses the [balanced detector](../../explainer/index.html#emergence/615). Both work for every common frame and date origin within a triple. Their probabilities [determine the complex number](../../explainer/index.html#proof/ClockNetwork.OddProbe.identify).
+
+There is [one short step interval for the whole catalogue](../../explainer/index.html#proof/ClockNetwork.OddProbe.catalogue). Take the intersection of the finitely many intervals obtained by [comparing two laws](../../explainer/index.html#emergence/623), including reversed possibilities. Throughout that interval
+
+- two forward candidates have identical rates exactly when their centered laws agree, and
+- a forward candidate matches a reversed candidate exactly when their centered laws are reflections.
+
+Thus reflection is the only exact ambiguity in a finite catalogue at a sufficiently short common step. Include comparisons of a candidate with itself, since an individually symmetric source also blocks the direction. These claims compare probability tables. Estimating them requires repetitions.
+
+**Files** [ClockOddProbeDetector.lean](ClockOddProbeDetector.lean) · [ClockOddProbeCatalogue.lean](ClockOddProbeCatalogue.lean)

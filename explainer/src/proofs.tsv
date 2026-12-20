@@ -2440,3 +2440,9 @@ time	ClockOddMatchHarmonic	3,4,12,13,14	What forces a regular polygon at equalit
 time	ClockOddMatchRecover	3,4,12,13,14	Can other weights share the extremal harmonic?	Odd cancellations and reflection fix all cosine coefficients and hence every moment.
 time	ClockOddMatchNormalize	3,4,12,13,14	Does passing to scaled angles lose any information on occupations?	Original masses are recovered even with arbitrary unused energies and degeneracies.
 time	ClockOddMatchOnly	3,4,12,13,14	Which clocks attain the largest possible leading advantage?	Only the specified centered law and its reflection can attain the bound on success.
+time	ClockOddProbeFirst	3,4,12,13,14	How early must two different centered energy laws disagree?	A first different moment exists from order two through the combined support size minus one.
+time	ClockOddProbeShift	3,4,12,13,14	How does that difference scale with the signed gap?	Subtract the matching lower terms and retain the complex leading coefficient.
+time	ClockOddProbeTriple	3,4,12,13,14	Can the three factors cancel the first mismatch?	Their multiplier is nonzero above order one.
+time	ClockOddProbeLaw	3,4,12,13,14	Which information is invisible to equally spaced complex triangles?	Among finite laws they forget exactly the common energy translation, when a range of short steps is available.
+time	ClockOddProbeDetector	3,4,12,13,14	Can a physical test measure both coordinates of the overlap product?	Two fixed binary effects on fresh triples suffice and conserve energy.
+time	ClockOddProbeCatalogue	3,4,12,13,14	Can the same step compare every source and direction in a finite catalogue?	All sufficiently small common steps distinguish precisely the unequal centered laws.
