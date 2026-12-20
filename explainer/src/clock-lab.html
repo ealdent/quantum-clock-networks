@@ -27,6 +27,8 @@
       <button data-lab="arithmetic" aria-pressed="false">Independent gaps</button>
       <button data-lab="challenge" aria-pressed="false">72 tickets</button>
       <button data-lab="stationary" aria-pressed="false">Stationary readings</button>
+      <button data-lab="conceal" aria-pressed="false">Hidden bit</button>
+      <button data-lab="sampling" aria-pressed="false">Time and light</button>
     </div>
     <div data-pane="records">
       <h3>Can you recover the arrows?</h3>
@@ -1264,6 +1266,82 @@
         <a href="#emergence/232">Relative evolution</a>
         <a href="#emergence/233">Conserved test</a>
         <a href="#check/time/check_clock_stationary">Six blocks →</a>
+      </div>
+    </div>
+    <div data-pane="conceal" hidden>
+      <h3>Where can a stationary pair hide a bit?</h3>
+      <p>Rotate two energy components of the bright word. The five probabilities of the preparation energies stay fixed. Watch the three arrows in the lamp amplitude close into a triangle while each side of the pair keeps exactly the same state.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="concealChart" viewBox="0 0 340 244" role="img" aria-labelledby="concealTitle"></svg>
+          <figcaption><span class="clock-solid">● Amplitudes</span><span class="clock-warm">┄ Sum</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="concealTurn">Fraction of the two turns <output id="concealPct" for="concealTurn"></output></label>
+          <input type="range" id="concealTurn" min="0" max="100" step="1" value="100">
+          <div class="lab-row" role="group" aria-label="Phase choices">
+            <button data-turn-bit="0">Bright</button>
+            <button data-turn-bit="50">Halfway</button>
+            <button data-turn-bit="100">Dark</button>
+          </div>
+          <p>The two angles move in opposite directions. The other three amplitudes add to a fixed horizontal arrow. The joint lamp probability is the squared length of the sum.</p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Joint lamp</dt><dd id="concealJoint"></dd></div>
+        <div><dt>Marker lost</dt><dd id="concealLost"></dd></div>
+        <div><dt>First phase</dt><dd id="concealFirst"></dd></div>
+        <div><dt>Second phase</dt><dd id="concealSecond"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="concealStatus"></strong><span id="concealNote"></span>
+      </div>
+      <small>The slider chooses the encoded input in block 010. It changes preparation phases independently of elapsed time. A reader conserving either local energy is blind to these choices. Conserving the sum allows a perfect test of the two endpoints.</small>
+      <div class="lab-footer">
+        <a href="#emergence/234">Two inputs</a>
+        <a href="#emergence/236">Full energy bands</a>
+        <a href="#emergence/237">Phase triangle</a>
+        <a href="#emergence/238">Half error</a>
+        <a href="#emergence/239">Energy exchange</a>
+        <a href="#check/time/check_clock_conceal">Physical checks →</a>
+      </div>
+    </div>
+    <div data-pane="sampling" hidden>
+      <h3>Can one pair of readings tell you which word was prepared?</h3>
+      <p>One fixed measurement returns a time label and a lamp answer. The two possible inputs are equally likely. Inspect a row of the 21-label experiment to see how the chance of light depends on the input. The slider reads the probability table, so moving it does not set the clock.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="samplingChart" viewBox="0 0 340 244" role="img" aria-labelledby="samplingTitle"></svg>
+          <figcaption><span class="clock-solid">● Bright input</span><span class="clock-warm">● Dark input</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="samplingRow">Label <output id="samplingIndex" for="samplingRow"></output></label>
+          <input type="range" min="1" max="21" step="1" value="1" id="samplingRow">
+          <div class="lab-row" role="group" aria-label="Inspect a time label">
+            <button data-sample-row="1">First</button>
+            <button data-sample-row="11">Middle</button>
+            <button data-sample-row="21">Last</button>
+          </div>
+          <p>Each column shows the conditional chance of light for both inputs. All 21 labels have the same probabilities for the two inputs, though the labels have different weights.</p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Time label τ</dt><dd id="samplingTime"></dd></div>
+        <div><dt>Label probability</dt><dd id="samplingMass"></dd></div>
+        <div><dt>Light given bright</dt><dd id="samplingBright"></dd></div>
+        <div><dt>Light given dark</dt><dd id="samplingDark"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="samplingStatus"></strong><span id="samplingNote"></span>
+      </div>
+      <small>These 42 outcomes use only the five occupied energies. For all 28 levels, Lean proves that at most 745 labels suffice and that comparing the answers can always beat chance on this pair. A single pair of outcomes establishes no sequence of events.</small>
+      <div class="lab-footer">
+        <a href="#emergence/240">One measurement</a>
+        <a href="#emergence/241">Cancellation</a>
+        <a href="#emergence/243">Label weights</a>
+        <a href="#emergence/245">Span</a>
+        <a href="#emergence/247">Decoding</a>
+        <a href="#check/time/check_clock_sampling">Experiment →</a>
       </div>
     </div>
   </section>

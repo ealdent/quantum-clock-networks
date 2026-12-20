@@ -14,7 +14,7 @@ Suppose a single state describes the whole network and never changes under its H
 
 The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two writes, a flip and an order. Here a local rule decides **which configurations are coupled**, without a list of events or a designated first site. A history means a pattern of mutually consistent records. The amplitudes refer to configurations, not to a random movie of configurations.
 
-### Twenty-seven tests
+### Twenty-nine tests
 
 1. **Selection.** Include inconsistent records and cycles in the basis. Does the lowest energy force a consistent order? [Yes for one local flip rule](../../explainer/index.html#emergence/4). Yet the [range of its responses](../../explainer/index.html#emergence/6) is severely limited.
 2. **Accessible order.** Can distant inputs matter and can we deduce direction after hiding the clocks? On a frustrated ring the answer depends on which records are accessible. [Keeping settings](../../explainer/index.html#proof/ClockNetwork.Records.certified_limit) gives a limiting mean of two certified arrows per three sites. [Hiding them](../../explainer/index.html#proof/ClockNetwork.Records.output_law) can erase every clue to the origin.
@@ -58,6 +58,10 @@ The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two
 26. **One fixed exam.** Can we witness the cost without trying every possible input? [At most 72 tickets](../../explainer/index.html#time?lab=challenge) already force the ninth power, even for [randomized readers](../../explainer/index.html#emergence/226).
 
 27. **Stationary readings.** Which timing information is present if the entire state has a definite energy? [A correlated marker](../../explainer/index.html#time?lab=stationary) gives the conditional Schrödinger curve. [28 levels suffice and are necessary](../../explainer/index.html#emergence/231) for a faithful encoding.
+
+28. **Hidden bit.** Can a stationary pair hold a perfect binary answer if even the full state of either side gives no clue? [Turn the phases](../../explainer/index.html#time?lab=conceal). A perfect reader must allow [local energy exchange](../../explainer/index.html#emergence/239).
+
+29. **Time and light.** Can a single measurement produce a time label and an answer with useful correlations? [Sample the outcomes](../../explainer/index.html#time?lab=sampling). A rule with [at most 745 times](../../explainer/index.html#emergence/242) works across all 28 marker levels.
 
 ### What is given at the start?
 
@@ -6272,3 +6276,252 @@ The second formula groups equal energies first. The common phase $e^{-ib\tau}$ c
 These are predictions for calibrated settings. An internal observer still needs an account of how the setting is physically selected and how outcomes are recorded. The [intervention experiments](../../explainer/index.html#internal) ask a complementary question about changing a local rule and comparing the resulting physical records.
 
 **Files** [ClockStationarySettings.lean](ClockStationarySettings.lean) · [check_clock_stationary.py](check_clock_stationary.py)
+
+## 234. Can a bit be stored only in the correlations?
+
+Take the completion light $P$ from [the reference problem](../../explainer/index.html#emergence/201). With normalized sources and at least two ticks, the physical clock has [two orthogonal inputs](../../explainer/index.html#proof/ClockNetwork.HiddenBit.clock) $u,v$ of the **same free energy**, with $Pu=u$ and $Pv=0$. They answer the ideal question oppositely. For every nonzero coupling $a$, any test commuting with the full system Hamiltonian $H=F+aK$ gives identical statistics on the two inputs.
+
+Now use the [correlated encoding](../../explainer/index.html#emergence/229). The vectors $U=Vu$ and $W=Vv$ are stationary at the same joint energy. The following tasks concern this one pair with equal prior probabilities.
+
+| Available information | Best success |
+| --- | ---: |
+| Either subsystem by itself, with arbitrary measurements | 50% |
+| A joint test preserving either individual energy, $a\ne0$ | 50% |
+| A joint test preserving total energy | 100% |
+
+The [joint result](../../explainer/index.html#proof/ClockNetwork.HiddenBit.joint_bit) uses one fixed effect which also reproduces the ideal probability on every encoded input. A [stronger obstruction](../../explainer/index.html#proof/ClockNetwork.HiddenBit.exchange) explains exactly which extra conservation laws defeat it. Nothing in the statement rules out local protocols supplied with additional phase references.
+
+[Move the phases](../../explainer/index.html#time?lab=conceal) to see how the same local energy distribution can carry both answers. The point specific to this clock is the exact construction for the physical completion projector, independent of the source directions. Data hiding under local superselection rules has an earlier precedent in Verstraete and Cirac (quant-ph/0302039).
+
+**Files** [ClockHiddenBitResult.lean](ClockHiddenBitResult.lean) · [ClockHiddenBitExchange.lean](ClockHiddenBitExchange.lean)
+
+## 235. Where do the two states live?
+
+Choose the [penalty block](../../explainer/index.html#emergence/186) with first source aligned, second perpendicular to its prescribed state, and the device initialized correctly. A perpendicular direction exists as soon as the source has two coordinates. In order of the five legal stages, start, A only, B only, both and stored, the matrix of $K$ is
+$$
+ \begin{pmatrix}
+ 3&-1&-1&0&0\\
+ -1&3&0&-1&0\\
+ -1&0&2&-1&0\\
+ 0&-1&-1&3&-1\\
+ 0&0&0&-1&1
+ \end{pmatrix}.
+$$
+Within this sector the lamp keeps just the last word $w$. Its characteristic polynomial $p$ and last diagonal cofactor $m$ for $tI-K$ are
+$$
+ \begin{aligned}
+ p(t)&=t^5-12t^4+51t^3\\
+     &\quad-92t^2+64t-11,\\
+ m(t)&=t^4-11t^3+41t^2-59t+24.
+ \end{aligned}
+$$
+
+The [physical embedding](../../explainer/index.html#proof/ClockNetwork.HiddenBit.physical_block) attaches the appropriate transported bank state to each flag and superposes the source choices. The last word remains nonzero and [the lamp picks out exactly that coordinate](../../explainer/index.html#proof/ClockNetwork.HiddenBit.at_lamp). All these vectors have [one common free energy](../../explainer/index.html#proof/ClockNetwork.HiddenBit.embed_free) $e=(d-1)\delta$. The embedding intertwines the small matrix with the actual preparation law. Extra directions, unused levels and invalid flag words remain in the full Hilbert space. Tests below are allowed to act on them.
+
+**Files** [ClockHiddenBitEmbed.lean](ClockHiddenBitEmbed.lean) · [ClockHiddenBitFree.lean](ClockHiddenBitFree.lean) · [ClockHiddenBitClock.lean](ClockHiddenBitClock.lean)
+
+## 236. How do we recognize a whole energy component?
+
+A phase on a single eigenvector can be detected by interference with another vector of the **same** energy. To exclude this loophole, certify that $v$ is the entire part of $w$ at energy $t$ by exhibiting $z$ such that
+$$
+ Kv=tv,\qquad w-v=(K-tI)z .
+$$
+The remainder is orthogonal to the whole eigenspace. For any $M$ commuting with $K$, both cross terms between $v$ and $w-v$ vanish, even if $M$ is allowed to mix all the degenerate vectors. Consequently the change $w\mapsto w+(\alpha-1)v$, $|\alpha|=1$, [preserves every such expectation](../../explainer/index.html#proof/ClockNetwork.HiddenBit.unchanged). A [second phase](../../explainer/index.html#proof/ClockNetwork.HiddenBit.together) at another energy is allowed as well.
+
+### An explicit certificate from a polynomial derivative
+
+Take the last column $c(t)$ of the adjugate of $tI-K$ on the small block. Verify [the two identities](../../explainer/index.html#proof/ClockNetwork.HiddenBit.tangent_equation) there by polynomial arithmetic, then apply the embedding.
+$$
+ \begin{aligned}
+ Kc(t)&=tc(t)-p(t)w,\\
+ Kc'(t)&=tc'(t)+c(t)-p'(t)w.
+ \end{aligned}
+$$
+At a simple root take $v=c(t)/p'(t)$ and $z=-c'(t)/p'(t)$. The lamp on this component returns [the multiple](../../explainer/index.html#proof/ClockNetwork.HiddenBit.Block.response_at) $m(t)/p'(t)$ of $w$.
+
+All vectors in these identities have free energy $e$. For $H=F+aK$ the **same** $v$ has energy $e+at$ and the new witness is $z/a$. This [second certificate](../../explainer/index.html#proof/ClockNetwork.HiddenBit.Block.full) works for any $a\ne0$, including accidental equalities with levels from other free-energy sectors.
+
+**Files** [ClockHiddenBitPart.lean](ClockHiddenBitPart.lean) · [ClockHiddenBitInvisible.lean](ClockHiddenBitInvisible.lean) · [ClockHiddenBitCofactor.lean](ClockHiddenBitCofactor.lean) · [ClockHiddenBitBlock.lean](ClockHiddenBitBlock.lean) · [ClockHiddenBitPhysicalPart.lean](ClockHiddenBitPhysicalPart.lean)
+
+## 237. How can two phase changes switch the light off?
+
+For the first two roots $t_1,t_2$ of the five-word block, let $x=m(t_1)/p'(t_1)$ and $y=m(t_2)/p'(t_2)$. The checked intervals give
+$$
+ \begin{aligned}
+ 0.43&<x<0.44,\\
+ 0.45&<y<0.46,\\
+ 0.10&<z=1-x-y<0.12 .
+ \end{aligned}
+$$
+In particular no side exceeds half the perimeter. The three lengths can close a triangle. [An exact choice](../../explainer/index.html#proof/ClockNetwork.HiddenBit.closing) uses
+$$
+ \begin{aligned}
+ l&=\frac{y^2-x^2-z^2}{2z},& h&=\sqrt{x^2-l^2},\\
+ \alpha&=\frac{l+ih}{x},& \beta&=\frac{-z-l-ih}{y}.
+ \end{aligned}
+$$
+The triangle inequalities make $h$ real. Both phases have unit modulus and $x\alpha+y\beta+z=0$. Apply them to the two [certified components](../../explainer/index.html#emergence/236) of the bright word. The remaining three components keep phase one. [The lamp projection vanishes](../../explainer/index.html#proof/ClockNetwork.HiddenBit.Block.off) exactly. The calculation only needs bounds on the first two residues, including the sign reversal in the [second denominator](../../explainer/index.html#proof/ClockNetwork.HiddenBit.second).
+
+Both words have the same positive norm by invariance under the identity test. [Normalize them together](../../explainer/index.html#proof/ClockNetwork.HiddenBit.Block.pair). The resulting pair is orthogonal because $P$ is Hermitian and has eigenvalues one and zero on the respective states. This construction uses two independent phases. There is no assertion that an exact dark state occurs at a finite time under the one-parameter flow.
+
+**Files** [ClockHiddenBitTriangle.lean](ClockHiddenBitTriangle.lean) · [ClockHiddenBitWeights.lean](ClockHiddenBitWeights.lean) · [ClockHiddenBitPhases.lean](ClockHiddenBitPhases.lean) · [ClockHiddenBitCancel.lean](ClockHiddenBitCancel.lean) · [ClockHiddenBitTwins.lean](ClockHiddenBitTwins.lean)
+
+## 238. Can a sharp independent reference read the hidden bit?
+
+Supply an independent apparatus in a normalized state of **zero energy variance**. Its energy eigenspace may have any finite degeneracy. A joint yes effect conserving system plus apparatus energy induces, on the system, an effect commuting with $H$. By [the two phase changes](../../explainer/index.html#emergence/236) it [reports the same probability](../../explainer/index.html#proof/ClockNetwork.HiddenBit.Same.sharp) $p$ on both inputs. Even a [finite lottery](../../explainer/index.html#proof/ClockNetwork.HiddenBit.Same.lottery) of such readers is blind.
+
+The correct probabilities are one and zero. Thus
+$$
+ 1=|(1-p)+p|\le |1-p|+|p|\le 2\varepsilon .
+$$
+[This lower bound](../../explainer/index.html#proof/ClockNetwork.HiddenBit.Twins.barrier) requires just two inputs. Conversely, the [fair effect](../../explainer/index.html#proof/ClockNetwork.HiddenBit.fair_reads) $I/2$ commutes with every Hamiltonian and makes error at most $1/2$ on **all** normalized inputs for any target effect. Consequently [the exact worst-case threshold](../../explainer/index.html#proof/ClockNetwork.HiddenBit.independent) for the physical lamp is $1/2$ for any nonzero coupling.
+
+The zero in the premise is the energy variance of an independent reference. A stationary *correlated* state can already contain the needed phase differences.
+
+**Files** [ClockHiddenBitReader.lean](ClockHiddenBitReader.lean) · [ClockHiddenBitHalf.lean](ClockHiddenBitHalf.lean)
+
+## 239. Where is the bit if both marginals are identical?
+
+Use the [stationary encoding](../../explainer/index.html#emergence/227) $V$ to attach the opposite energy label. On $U=Vu$ and $W=Vv$, [every single-side observable has the same expectation](../../explainer/index.html#proof/ClockNetwork.HiddenBit.Same.local_eq). On the marker, the energy populations agree. On the system, forgetting the marker removes cross terms, and each band vector differs by a phase alone. The encoded words still have total energy $e$ and are orthogonal.
+
+There is a stronger restriction. Any **joint** effect commuting with the system energy alone pulls back through $V$ to a test commuting with $H$. Conserving the marker energy alone gives a test commuting with $-aK$, hence with $K$ when $a\ne0$. [Either condition makes the test blind](../../explainer/index.html#proof/ClockNetwork.HiddenBit.exchange), even with arbitrary joint access. Yet [a total-energy conserving effect](../../explainer/index.html#proof/ClockNetwork.HiddenBit.joint_bit) reads one and zero exactly. A perfect reader must allow energy exchange while preserving the sum. This is a restriction on the effect. A dynamical implementation has additional apparatus requirements.
+
+[Move the phases in the lab](../../explainer/index.html#time?lab=conceal) and compare the two readings. Ignoring the label gives a lamp probability $\sum_j w_j^2\simeq0.402650$ for either word. The joint test can give one or zero. The independent simulation also checks full system dimensions 256 and 576 with complex amplitudes and a deliberate energy collision across two free sectors. The proofs use the range witnesses and work at every nonzero coupling.
+
+**Files** [ClockHiddenBitMarginals.lean](ClockHiddenBitMarginals.lean) · [ClockHiddenBitSeparate.lean](ClockHiddenBitSeparate.lean) · [check_clock_conceal.py](check_clock_conceal.py)
+
+## 240. Can one measurement return both a time and a reading?
+
+The [conditional curve](../../explainer/index.html#emergence/233) uses a phase vector for each chosen time. Different choices can be different experimental settings. To put a **time label among the outcomes of one measurement**, we have to make the corresponding effects add to the identity.
+
+Write $E_i$ for the 28 preparation energies, $b$ for the free energy and $a\ne0$ for the coupling. A finite rule is a list of real labels $\tau_k$ and positive weights $p_k$ with
+$$
+ \begin{aligned}
+ \sum_k p_k&=1,\\
+ \sum_k p_k e^{\mathrm i a(E_i-E_j)\tau_k}&=0\quad(i\ne j).
+ \end{aligned}
+$$
+Use the unnormalized marker vectors $v_k(i)=e^{\mathrm i(b+aE_i)\tau_k}$. The off-diagonal equations say exactly that the effects $p_k|v_k\rangle\langle v_k|$ sum to the identity. The common $b$ cancels.
+
+[One clock for the actual spectrum](../../explainer/index.html#proof/ClockNetwork.FiniteDial.clock) exists at any nonzero coupling. For **each fixed system measurement** $M$, there is a single measurement conserving total energy and returning a pair $(k,j)$. On the stationary encoding of a normalized free-energy eigenstate $u$ of energy $b$, its law is
+$$
+ \begin{aligned}
+ \Pr(k,j\mid u)&=p_k\,\langle u(\tau_k),M_j u(\tau_k)\rangle,\\
+ u(\tau)&=e^{-\mathrm i(F+aK)\tau}u .
+ \end{aligned}
+$$
+The time label has probability $p_k$ whatever the input. The conditional answers carry the dynamics. This finite sampling construction is related to time observables for discrete spectra, including Hall's almost-periodic treatment. The result here concerns exact finite sets of labels for the specified spectrum. It assumes neither a uniform prior on the real line nor the ability to select which outcome will occur.
+
+**Files** [ClockFiniteDialRule.lean](ClockFiniteDialRule.lean) · [ClockFiniteDialClock.lean](ClockFiniteDialClock.lean)
+
+## 241. How can finitely many labels cancel incommensurate frequencies?
+
+For a finite list of nonzero frequencies $\omega_g$, let
+$$
+ \begin{aligned}
+ z(t)_g&=e^{\mathrm i\omega_g t},\\
+ D(T)&=\operatorname{conv}\{z(t):0\le t\le T\}.
+ \end{aligned}
+$$
+Treat each complex coordinate as two real ones. Start with $z(0)$. For a frequency $\omega_g$ still to cancel, take the current distribution and give its points equal chances to stay or to move by $\pi/|\omega_g|$. The translated points lie in [the enlarged interval](../../explainer/index.html#proof/ClockNetwork.FiniteDial.shift). The mean of each coordinate $h$ is multiplied by
+$$
+ \frac{1+e^{\mathrm i\omega_h\pi/|\omega_g|}}{2}.
+$$
+This [kills coordinate $g$](../../explainer/index.html#proof/ClockNetwork.FiniteDial.reversed) while preserving every previous zero. By [induction on the frequency set](../../explainer/index.html#proof/ClockNetwork.FiniteDial.cancel) we get
+$$
+ 0\in D(T),\qquad T=\sum_g\frac{\pi}{|\omega_g|}.
+$$
+No simultaneous return time is needed. A literal list of all choices takes up to $2^{|G|}$ rows. The next step avoids storing that list.
+
+**Files** [ClockFiniteDialArc.lean](ClockFiniteDialArc.lean) · [ClockFiniteDialCancel.lean](ClockFiniteDialCancel.lean)
+
+## 242. Why are 745 time labels enough for 28 levels?
+
+Carathéodory's theorem represents a point of a convex hull in $2|G|$ real dimensions by at most $2|G|+1$ points. Applied to [the origin](../../explainer/index.html#emergence/241), [the compressed rule](../../explainer/index.html#proof/ClockNetwork.FiniteDial.compress) has positive weights, distinct labels and stays in $[0,T]$. Affine independence excludes duplicate vectors and hence duplicate times.
+
+There are $\binom{28}{2}=378$ unordered pairs. The integer levels $0,1,2,3,4$ contribute ten pairs with only four positive differences. [Remove six redundant pairs](../../explainer/index.html#proof/ClockNetwork.FiniteDial.count) and retain 372 coordinates. The proof [covers all ordered pairs](../../explainer/index.html#proof/ClockNetwork.FiniteDial.all_gaps), using complex conjugation for the opposite orientation. This yields $2\cdot372+1=745$. The argument for sufficiency would still work if further gaps coincided.
+
+The same set of phase vectors can be used for every input in the stated sector, even if that input occupies very few levels. Using only the occupied levels can make the measurement much smaller, at the price of that additional promise.
+
+**Files** [ClockFiniteDialCompress.lean](ClockFiniteDialCompress.lean) · [ClockFiniteDialLabels.lean](ClockFiniteDialLabels.lean)
+
+## 243. Why can no single time label have probability above 1/28?
+
+The matrix entries of $R_k=p_k|v_k\rangle\langle v_k|$ are the weighted phases in [the rule](../../explainer/index.html#emergence/240). Hence each $R_k$ is positive and [their sum is the identity](../../explainer/index.html#proof/ClockNetwork.FiniteDial.Rule.complete). In $N$ dimensions the vector $v_k$ has squared norm $N$. Along that vector the effect has eigenvalue $Np_k$, at most one. Thus
+$$
+ p_k\le 1/N,\qquad \#\{\text{labels}\}\ge N.
+$$
+[The atom bound](../../explainer/index.html#proof/ClockNetwork.FiniteDial.Rule.atom) and [the lower count](../../explainer/index.html#proof/ClockNetwork.FiniteDial.Rule.at_least) apply to these rank-one time effects. For the full rule $28\le\#\{\text{labels}\}\le745$ is an existence interval. Optimal cardinality is a different question.
+
+For any joint vector $U$ let $s_k(U)$ denote contraction against the marker vector $v_k$. [The weighted Parseval identity](../../explainer/index.html#proof/ClockNetwork.FiniteDial.Rule.parseval) gives
+$$
+ \sum_k p_k\,\langle s_k(U),s_k(W)\rangle=\langle U,W\rangle .
+$$
+The weights in that formula matter. A single unnormalized phase vector taken as a unit-probability effect would fail the eigenvalue test.
+
+**Files** [ClockFiniteDialFrame.lean](ClockFiniteDialFrame.lean) · [ClockFiniteDialMeasurement.lean](ClockFiniteDialMeasurement.lean) · [ClockFiniteDialParseval.lean](ClockFiniteDialParseval.lean)
+
+## 244. Can every outcome be measured while conserving total energy?
+
+First form [the product measurement](../../explainer/index.html#proof/ClockNetwork.FiniteDial.Rule.povm) with effects $M_j\otimes R_k$. The probability is $p_k\langle s_k(U),M_j s_k(U)\rangle$. These product effects can connect different total energies. To obtain a permitted reader, keep only the blocks within equal **total** energies, using all degeneracies in each block.
+
+Deleting the other blocks preserves positivity and the identity sum. Every total-energy eigenvector gives precisely the original probabilities. In fact [the entire family is unique](../../explainer/index.html#proof/ClockNetwork.FiniteDial.conserved_measurement) among commuting effects agreeing on every energy eigenspace. Agreement on just two chosen states would be a weaker condition.
+
+On the stationary encoding $U=Vu$, [the contraction equals the evolving state](../../explainer/index.html#proof/ClockNetwork.FiniteDial.Rule.at_time). Thus [the one conserved measurement](../../explainer/index.html#proof/ClockNetwork.FiniteDial.Rule.sample_joint) has the joint law of [section 240](../../explainer/index.html#emergence/240), and [summing over the answers](../../explainer/index.html#proof/ClockNetwork.FiniteDial.Rule.label_law) yields the time probabilities. The measurement may exchange the two local energies. The time label and system answer are recorded together, so observing them proves no order between two interventions.
+
+**Files** [ClockFiniteDialProduct.lean](ClockFiniteDialProduct.lean) · [ClockFiniteDialJoint.lean](ClockFiniteDialJoint.lean) · [ClockFiniteDialReading.lean](ClockFiniteDialReading.lean)
+
+## 245. How short could the full measurement window be?
+
+Let $[L,H]$ contain every label. Centering at $m=(L+H)/2$ multiplies each zero moment by a phase. Its [real part](../../explainer/index.html#proof/ClockNetwork.FiniteDial.Rule.centered) gives
+$$
+ \sum_k p_k\cos(\omega\,|\tau_k-m|)=0
+$$
+for each absolute frequency. Two close spacings of the preparation spectrum give
+$x=|a|(E_{20}-E_{19})$ and $y=|a|(E_{18}-E_{17})$, with $0<x<y$ and zero-based indices. For $0<u<2\pi/(x+y)$,
+$$
+ \begin{aligned}
+ &\cos(xu)-\cos(yu)\\
+ &\quad=2\sin\frac{(x+y)u}{2}\sin\frac{(y-x)u}{2}>0 .
+ \end{aligned}
+$$
+If the span were less than $4\pi/(x+y)$, the difference would be positive at every off-center label and zero at the center. Both averages must vanish. Concentrating all mass at the center would give cosine average one. This [two-gap argument](../../explainer/index.html#proof/ClockNetwork.FiniteDial.Rule.span) therefore implies
+$$
+ \begin{aligned}
+ |a|(H-L)&\ge\frac{4\pi}{E_{20}-E_{19}+E_{18}-E_{17}}\\
+ &>788.6606865 .
+ \end{aligned}
+$$
+[The numerical inequality](../../explainer/index.html#proof/ClockNetwork.FiniteDial.span_clock) uses rational root enclosures and a proved lower bound on $\pi$. The span is a distance between labels in the orbit parameter. It need not equal physical time spent making the measurement.
+
+**Files** [ClockFiniteDialBeats.lean](ClockFiniteDialBeats.lean) · [ClockFiniteDialSpan.lean](ClockFiniteDialSpan.lean) · [ClockFiniteDialRange.lean](ClockFiniteDialRange.lean)
+
+## 246. What span does the half-period construction guarantee?
+
+The construction of [section 241](../../explainer/index.html#emergence/241) has a cost of one half-period per retained gap. To certify the sum, enclose each $E_i$ between $l_i/10^{15}$ and $(l_i+1)/10^{15}$, allowing equality at an endpoint. Use the lower width $w_{ij}=l_i-l_j-1$ for $i>j$. [All 372 retained widths are positive](../../explainer/index.html#proof/ClockNetwork.FiniteDial.widths).
+
+For each pair round the cost **up** to billionths. An upper bound $\pi<3.141592653589794$ makes the integer
+$$
+ c_{ij}=\left\lfloor\frac{3141592653589794000000000}{w_{ij}}\right\rfloor+1
+$$
+sufficient. [The integer sum](../../explainer/index.html#proof/ClockNetwork.FiniteDial.bill) is 2,498,098,455,880. Thus [one full rule](../../explainer/index.html#proof/ClockNetwork.FiniteDial.window) has
+$$
+ 0\le |a|\tau_k\le 2498.09845588
+$$
+for every label. The construction and the two-gap lower bound are both checked directly in Lean. Neither optimizes over all possible positive distributions.
+
+**Files** [ClockFiniteDialTable.lean](ClockFiniteDialTable.lean) · [ClockFiniteDialEstimate.lean](ClockFiniteDialEstimate.lean) · [ClockFiniteDialWindow.lean](ClockFiniteDialWindow.lean)
+
+## 247. How much does comparing the two answers reveal?
+
+Take [the bright and dark words](../../explainer/index.html#emergence/237) with equal prior probabilities. The time marginal is independent of the word. [Discarding time](../../explainer/index.html#proof/ClockNetwork.FiniteDial.Rule.forget) gives the system-only lamp probability, also identical on the two words. Either record alone permits success exactly $1/2$.
+
+Keep both records. [Translate a heaviest time label to zero](../../explainer/index.html#proof/ClockNetwork.FiniteDial.anchor). This costs no span and gives that label mass $p_0\ge1/745$. Other times can now be negative. At this label the lamp perfectly identifies the word. Guess by the lamp at zero and **reverse** the guess everywhere else. Always reversing would score $1/2$ because the lamp marginal is blind. Switching the rule at zero replaces zero correct answers there with all correct. [The success probability](../../explainer/index.html#proof/ClockNetwork.FiniteDial.decode) is therefore
+$$
+ \frac12+p_0\ge\frac12+\frac1{745}.
+$$
+[The physical theorem](../../explainer/index.html#proof/ClockNetwork.FiniteDial.one_test) gives a single total-energy conserving measurement realizing this law for any $d\ge2$ and any nonzero coupling. The earlier [perfect joint test](../../explainer/index.html#emergence/239) has no requirement to report a time sample. This guarantee concerns the specified comparison strategy, with no optimality claim.
+
+[Explore a smaller example](../../explainer/index.html#time?lab=sampling) using only the five occupied energies of the legal block. Ten gaps give 1,024 binary choices, compressed to 21 time labels and 42 joint outcomes. In this example the simple comparison scores about 60.72% and choosing the more likely word separately at each outcome scores 74.10%. Its span 18.304274 uses the smaller spectrum. The lower bound in [section 245](../../explainer/index.html#emergence/245) applies to the full 28-level rule.
+
+**Files** [ClockFiniteDialForget.lean](ClockFiniteDialForget.lean) · [ClockFiniteDialOrigin.lean](ClockFiniteDialOrigin.lean) · [ClockFiniteDialDecode.lean](ClockFiniteDialDecode.lean) · [ClockFiniteDialStatistics.lean](ClockFiniteDialStatistics.lean) · [ClockFiniteDialRecord.lean](ClockFiniteDialRecord.lean) · [ClockFiniteDialResult.lean](ClockFiniteDialResult.lean) · [check_clock_sampling.py](check_clock_sampling.py)

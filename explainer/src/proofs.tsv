@@ -1206,3 +1206,46 @@ time	ClockStationaryFlow	3,4,12,13,14	Construct a norm-preserving one-parameter 
 time	ClockStationaryDial	3,4,12,13,14	Compute the marker outcome probability and conditioned vector.	Each label here specifies one binary setting.
 time	ClockStationaryEquation	3,4,12,13,14	Derive Schrödinger and von Neumann evolution for the conditional family.	The input has a definite free energy.
 time	ClockStationarySettings	3,4,12,13,14	Implement each relative prediction by a conserved joint effect, including on the stationary mixture.	A separate effect is allowed for each parameter value.
+time	ClockHiddenBitResult	3,4,12,13,14	Prove exact minimax error and produce orthogonal stationary states with equal marginals and a perfect joint test.	An independent reference and an encoded marker give different tasks.
+time	ClockHiddenBitExchange	3,4,12,13,14	Combine both local energy obstructions with a globally conserved test on the same physical pair.	Nonzero coupling for the local-energy statements.
+time	ClockHiddenBitEmbed	3,4,12,13,14	Embed the flag coordinates and calculate the completion projection.	Lamp reduction uses support on legal words.
+time	ClockHiddenBitFree	3,4,12,13,14	Check the free energy of each transported sheet and its superpositions.	Uses the physical bank pair.
+time	ClockHiddenBitClock	3,4,12,13,14	Construct the five-word sector and the two normalized inputs at every clock size from two onward.	The second source direction can be chosen perpendicular for any normalized pin.
+time	ClockHiddenBitPart	3,4,12,13,14	Use the range of a shifted Hamiltonian to certify the entire orthogonal remainder.	Handles arbitrary degeneracy.
+time	ClockHiddenBitInvisible	3,4,12,13,14	Preserve expectations under one phase change and then two.	The phases have unit modulus.
+time	ClockHiddenBitCofactor	3,4,12,13,14	Check the adjugate column and its derivative by exact polynomial identities.	Uses the legal block with penalties 010.
+time	ClockHiddenBitBlock	3,4,12,13,14	Relate a simple root to its lamp coefficient and explicit range witness.	The last embedded word must be nonzero.
+time	ClockHiddenBitPhysicalPart	3,4,12,13,14	Lift the two-part certificate to the full Hamiltonian.	Rescaling the range witness requires nonzero coupling.
+time	ClockHiddenBitTriangle	3,4,12,13,14	Construct two unit phases by closing a triangle.	The third side is positive and all triangle inequalities hold.
+time	ClockHiddenBitWeights	3,4,12,13,14	Certify the first two lamp residues and signs of both denominators.	Uses disjoint rational intervals, without floating roots.
+time	ClockHiddenBitPhases	3,4,12,13,14	Prove exact cancellation of the three grouped contributions.	The remaining three components keep their common phase.
+time	ClockHiddenBitCancel	3,4,12,13,14	Prove the dark answer and identical expectations across every nonzero coupling.	No time of exact cancellation is assumed.
+time	ClockHiddenBitTwins	3,4,12,13,14	Normalize both vectors and bundle the physical properties of the pair.	The same input pair works for either sign of the coupling.
+time	ClockHiddenBitReader	3,4,12,13,14	Pull back an independent reader and bound its error on the two words.	Allows finite mixtures and degenerate apparatus energies.
+time	ClockHiddenBitHalf	3,4,12,13,14	Attain the lower bound on every input with the fair effect.	The exact minimax statement assumes zero reference variance.
+time	ClockHiddenBitMarginals	3,4,12,13,14	Identify both reduced states and prove orthogonality of the inputs.	Single-side observables need no conservation constraint.
+time	ClockHiddenBitSeparate	3,4,12,13,14	Pull each individual energy back through the encoding.	Cancelling the marker scale uses nonzero coupling.
+time	ClockFiniteDialRule	3,4,12,13,14	Define the cancellation equations and cover either sign of each energy gap.	Every label has positive probability.
+time	ClockFiniteDialClock	3,4,12,13,14	Pair one measurement of the actual marker with any fixed system POVM.	A joint test is chosen for that system measurement. The encoded input has the specified free energy.
+time	ClockFiniteDialArc	3,4,12,13,14	Translate convex averages into a longer interval and reverse a selected phase.	Each nonzero frequency supplies its own delay.
+time	ClockFiniteDialCancel	3,4,12,13,14	Use successive two-point averages to make all complex moments vanish.	The support bound here is on its interval.
+time	ClockFiniteDialCompress	3,4,12,13,14	Apply finite-dimensional convex compression to the cancelling distribution.	The real dimension bound counts both quadratures.
+time	ClockFiniteDialLabels	3,4,12,13,14	Remove six repeated differences and cover every ordered pair of the 28 energies.	The count is a sufficient construction size.
+time	ClockFiniteDialFrame	3,4,12,13,14	Sum the weighted phase effects to the marker identity.	Normalization handles the diagonal.
+time	ClockFiniteDialMeasurement	3,4,12,13,14	Prove positivity, the 1/N atom bound and the N-outcome lower bound.	The effects have a common unnormalized phase-vector form.
+time	ClockFiniteDialParseval	3,4,12,13,14	Resolve every joint inner product by weighted marker contractions.	No assumption on the input energy is needed here.
+time	ClockFiniteDialProduct	3,4,12,13,14	Pair marker and system effects and evaluate their joint probabilities.	The product effects can mix total energies.
+time	ClockFiniteDialJoint	3,4,12,13,14	Produce the unique conserving measurement agreeing on every total energy eigenspace.	Uniqueness uses all vectors in each eigenspace.
+time	ClockFiniteDialReading	3,4,12,13,14	Prove the exact conditional orbit and input-independent time probabilities.	Requires the stationary encoding for the joint operational statement.
+time	ClockFiniteDialBeats	3,4,12,13,14	Center the cosine moments and compare two frequencies before the first beat zero.	Every positive time rule has these real moments.
+time	ClockFiniteDialSpan	3,4,12,13,14	Bound the span by a pair of distinct positive frequencies.	The center alone cannot satisfy even one cosine constraint.
+time	ClockFiniteDialRange	3,4,12,13,14	Insert the two actual spacings and certified enclosures for π and the roots.	The bound concerns the full spectrum.
+time	ClockFiniteDialTable	3,4,12,13,14	Provide integer enclosures and sum the outward-rounded cost table.	The integer levels can lie on their interval endpoints.
+time	ClockFiniteDialEstimate	3,4,12,13,14	Prove the denominator and rounding inequalities for each delay.	The bound uses a strict rational upper estimate for π.
+time	ClockFiniteDialWindow	3,4,12,13,14	Combine positivity, distinct labels, the count and an explicit span.	The coupling must be nonzero.
+time	ClockFiniteDialForget	3,4,12,13,14	Show translation preserves the rule and ignoring time leaves the system marginal.	The marginal identity follows from completeness.
+time	ClockFiniteDialOrigin	3,4,12,13,14	Move a heavy label to time zero and bound all pairwise distances.	The other times need not be positive.
+time	ClockFiniteDialDecode	3,4,12,13,14	Compute the success of one comparison using only the two identical marginals and a perfect row.	Assumes equal priors.
+time	ClockFiniteDialStatistics	3,4,12,13,14	Verify the needed row and column identities for the physical lamp table.	Both words are normalized.
+time	ClockFiniteDialRecord	3,4,12,13,14	Realize the comparison as one conserved measurement of time and lamp.	Each outcome is a pair of answers.
+time	ClockFiniteDialResult	3,4,12,13,14	Guarantee success of at least one half plus 1/745 on actual banks.	This is a constructive lower bound on success.

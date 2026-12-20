@@ -1465,6 +1465,47 @@ def run(browser, url, screenshots, all_routes):
     goto("time?lab=stationary")
     print("PASS: stationary readings, six conditional curves and the exact marker minimum", flush=True)
 
+    goto("time?lab=conceal")
+    expect(find("#concealJoint")).to_have_text("0%")
+    expect(find("#concealLost")).to_have_text("40.26%")
+    expect(find("#concealChart circle")).to_have_count(2)
+    center("#concealChart")
+    capture("clock-conceal")
+    find('[data-turn-bit="0"]').click()
+    expect(find("#concealJoint")).to_have_text("100.00%")
+    find("#concealTurn").fill("50")
+    expect(find("#concealJoint")).to_have_text("48.89%")
+    expect(find("#concealLost")).to_have_text("40.26%")
+    find('[data-turn-bit="100"]').click()
+    goto("emergence/239")
+    find('.derivation a[href="#proof/ClockNetwork.HiddenBit.exchange"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.HiddenBit.exchange")
+    goto("time?lab=conceal")
+    print("PASS: phase triangle and hidden bit with equal marginals", flush=True)
+
+    goto("time?lab=sampling")
+    expect(find("#samplingBright")).to_have_text("100.00%")
+    expect(find("#samplingDark")).to_have_text("0%")
+    expect(find("#samplingMass")).to_have_text("10.72%")
+    expect(find("#samplingChart circle")).to_have_count(42)
+    expect(find("#samplingNote")).to_contain_text("60.72%")
+    expect(find("#samplingNote")).to_contain_text("74.10%")
+    center("#samplingChart")
+    capture("clock-sampling")
+    find('[data-sample-row="11"]').click()
+    expect(find("#samplingTime")).to_have_text("7.0840")
+    expect(find("#samplingBright")).to_have_text("67.50%")
+    find("#samplingRow").fill("21")
+    expect(find("#samplingBright")).to_have_text("0.78%")
+    expect(find("#samplingDark")).to_have_text("91.99%")
+    expect(find("#samplingStatus")).to_contain_text("dark word")
+    find('[data-sample-row="1"]').click()
+    goto("emergence/247")
+    find('.derivation a[href="#proof/ClockNetwork.FiniteDial.one_test"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.FiniteDial.one_test")
+    goto("time?lab=sampling")
+    print("PASS: one clock measurement, 42 joint outcomes and both decoding scores", flush=True)
+
     goto("time?lab=reservoir")
     find('[data-reservoir-kind="grouped"]').click()
     find('[data-reference-game="guess"]').click()
@@ -1735,7 +1776,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#phaseArc .tip")).to_have_count(2)
     center(".prediction")
     capture("mobile-record")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling"):
         goto(f"time?lab={name}")
         expect(find(f'[data-pane="{name}"]')).to_be_visible()
         if name == "register":
@@ -1774,6 +1815,10 @@ def run(browser, url, screenshots, all_routes):
             center("#challengeChart")
         if name == "stationary":
             center("#stationaryChart")
+        if name == "conceal":
+            center("#concealChart")
+        if name == "sampling":
+            center("#samplingChart")
         fit()
         capture("mobile-clock-" + name)
     for mode in ("neighbors", "trial"):
@@ -1788,7 +1833,7 @@ def run(browser, url, screenshots, all_routes):
         capture("mobile-switch-" + lab)
         fit()
     goto("time")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling"):
         find(f'[data-lab="{name}"]').click()
         if name == "register":
             find('[data-pane="register"] summary').click()

@@ -1,0 +1,7 @@
+Stored weights  0.433965288 0.454203925 0.004122412 0.087060594 0.020647781
+Phase angles    1.514418504 -1.875541300
+Discard marker  0.402649949 for either input   joint 1 and 0
+Two identical marginals, total conserved and neither local energy conserved by the test
+Bank 2   physical dimension 256   3 couplings including a coincident energy
+Bank 3   physical dimension 576   3 couplings including a coincident energy
+PASS: opposing answers, equal energy blocks and joint recovery

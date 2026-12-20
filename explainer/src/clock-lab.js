@@ -1894,5 +1894,92 @@ function createClockLab(clocks) {
     render();
   }
   stationaryReadings();
+
+  function concealedBit() {
+    const w=readingBlocks["010"][1], [x,y]=w, z=1-x-y;
+    const l=(y*y-x*x-z*z)/(2*z), h=Math.sqrt(x*x-l*l);
+    const alpha=Math.atan2(h,l), beta=Math.atan2(-h,-z-l);
+    const turn=get("concealTurn"), lost=w.reduce((s,t)=>s+t*t,0);
+    function render() {
+      const f=+turn.value/100, a=f*alpha, b=f*beta;
+      const u=x*Math.cos(a), v=x*Math.sin(a);
+      const r=u+y*Math.cos(b), s=v+y*Math.sin(b), p=f===1?0:(r+z)**2+s*s;
+      const point=(u,v)=>`${(45+254*u).toFixed(2)} ${(164-254*v).toFixed(2)}`;
+      const origin=point(0,0), end=point(r+z,s);
+      const degrees=q=>(180*q/Math.PI).toFixed(2)+"°";
+      get("concealChart").innerHTML=`<title id="concealTitle">Three arrows give joint light probability ${pct(p)}. The two individual states stay fixed.</title>
+        <defs><marker id="turnHead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--sea)"/></marker></defs>
+        <path d="M10 164 H322 M45 18 V196" class="lab-track"/>
+        <path d="M${origin} L${point(u,v)} L${point(r,s)} L${end}" stroke="var(--sea)" stroke-width="3.6" fill="none" marker-mid="url(#turnHead)" marker-end="url(#turnHead)"/>
+        <path d="M${origin} L${end}" stroke="var(--rust)" stroke-width="2.4" stroke-dasharray="4 4"/>
+        <circle cx="45" cy="164" r="5" fill="var(--deep)"/>
+        <circle cx="${45+254*(r+z)}" cy="${164-254*s}" r="7" stroke="var(--rust)" stroke-width="2.5" fill="none"/>
+        <text x="45" y="207">0</text><text x="299" y="207">1</text>
+        <text x="170" y="233">Joint probability ${pct(p)}</text>`;
+      set("concealPct",turn.value+"%");set("concealFirst",degrees(a));set("concealSecond",degrees(b));
+      set("concealJoint",pct(p));set("concealLost",pct(lost));
+      set("concealStatus",f===1?"The triangle closes.":f===0?"All three arrows align.":"The two long arrows are separating.");
+      set("concealNote",`The joint light is on with probability ${pct(p)}. Discard the marker and the probability stays at ${pct(lost)}.`);
+      each("[data-turn-bit]",b=>b.setAttribute("aria-pressed",String(+b.dataset.turnBit===+turn.value)));
+    }
+    each("[data-turn-bit]",b=>b.onclick=()=>{turn.value=b.dataset.turnBit;render();});
+    turn.oninput=render;
+    render();
+  }
+  concealedBit();
+
+  function sampleClock() {
+    // Rows from check_clock_sampling.records(), rounded for display.
+    // The columns are time, weight and the two conditional lamp probabilities.
+    const rows=[
+      [0,0.1071631728895,1,0],
+      [1.3716407979171,0.0585060977181,0.4553053328165,0.4224845705742],
+      [1.7348108822279,0.0162036649437,0.4104064263014,0.49865858121],
+      [1.8828259172543,0.0589737548351,0.3871908554085,0.5211434115941],
+      [3.9016160000967,0.0667372317017,0.0290152649748,0.9337779279241],
+      [3.9109779987849,0.0149177801287,0.0298461275553,0.9304751336458],
+      [4.4924021512969,0.0211683595734,0.0605185342958,0.5755689014275],
+      [4.5239988696866,0.0102136870359,0.0626573625413,0.556902930194],
+      [5.8537548180342,0.0286029461294,0.5625531362595,0.232373929462],
+      [5.8616175157777,0.1086489695858,0.5665009519569,0.2308204079684],
+      [7.0840328376837,0.0709205645448,0.6749830477382,0.0143016822021],
+      [7.1314225621303,0.00248999958,0.659255685283,0.0164184558753],
+      [10.2984568261673,0.0305399784273,0.0548193480365,0.8893851971982],
+      [11.4206137959867,0.0172693971153,0.0120257380431,0.5942958886167],
+      [11.4416812643771,0.103147855415,0.0143291088737,0.5978465205086],
+      [13.2378208430253,0.082218638716,0.4452118220921,0.1830334682296],
+      [15.768900223992,0.0264803049054,0.527141793909,0.2948047579991],
+      [15.875030409449,0.065228456013,0.4921456514379,0.3414108128721],
+      [17.3986496284011,0.0993084514664,0.2191109013821,0.5828618205989],
+      [18.0758576791438,0.0017737583497,0.0285692942829,0.8127073845917],
+      [18.3042740388512,0.0094869309258,0.0078028567702,0.9198533385627]
+    ];
+    const input=get("samplingRow"), x=i=>48+13.3*i, y=p=>186-157*p;
+    const best=.5+rows.reduce((s,[,p,u,v])=>s+p*Math.abs(u-v),0)/2;
+    const compare=.5+rows[0][1];
+    function render() {
+      const k=+input.value-1, [t,p,u,v]=rows[k];
+      const grid=[0,.5,1].map(a=>`<path d="M39 ${y(a)} H326" class="lab-track"/><text x="18" y="${y(a)+4}">${100*a}%</text>`).join("");
+      const dots=rows.map(([,,a,b],i)=>`<g opacity="${k===i?1:.72}">
+        <path d="M${x(i)-2} ${y(a)} L${x(i)+2} ${y(b)}" stroke="var(--deep)" stroke-width="1.2"/>
+        <circle cx="${x(i)-2}" cy="${y(a)}" r="${k===i?5:3.6}" fill="var(--sea)"/>
+        <circle cx="${x(i)+2}" cy="${y(b)}" r="${k===i?5:3.6}" fill="var(--rust)"/>
+        </g>`).join("");
+      get("samplingChart").innerHTML=`<title id="samplingTitle">Conditional lamp probabilities at label ${k+1} are ${pct(u)} for bright and ${pct(v)} for dark.</title>
+        <rect x="${x(k)-7}" y="18" width="14" height="181" rx="4" fill="var(--sea)" opacity=".17"/>
+        ${grid}${dots}
+        ${[0,5,10,15,20].map(i=>`<text x="${x(i)}" y="215">${i+1}</text>`).join("")}
+        <text x="178" y="238">Label in time order</text>`;
+      set("samplingIndex",`${k+1} of 21`);set("samplingTime",t.toFixed(4));
+      set("samplingMass",pct(p));set("samplingBright",pct(u));set("samplingDark",pct(v));
+      set("samplingStatus",`For label ${k+1}, light favors the ${u>v?"bright":"dark"} word.`);
+      set("samplingNote",`Across all trials, either answer alone scores 50%. Reversing the guess except at zero scores ${pct(compare)}. Choosing the more likely word for each pair scores ${pct(best)}.`);
+      each("[data-sample-row]",b=>b.setAttribute("aria-pressed",String(+b.dataset.sampleRow===k+1)));
+    }
+    each("[data-sample-row]",b=>b.onclick=()=>{input.value=b.dataset.sampleRow;render();});
+    input.oninput=render;
+    render();
+  }
+  sampleClock();
   return show;
 }

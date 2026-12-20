@@ -44,7 +44,9 @@
     [208, "Ninth power"], [209, "Trace rules"], [210, "Prime maps"], [211, "Rank test"], [212, "First cubic"], [213, "Six tests"], [214, "Independence"], [215, "Qubit cost"],
     [216, "Equal energies"], [217, "Reach every label"], [218, "Leading term"], [219, "Exact storage"],
     [220, "Finite exam"], [221, "72 tickets"], [222, "Wrong answers"], [223, "Product bound"], [224, "Equality"], [225, "Average loss"], [226, "Random readers"],
-    [227, "Stationary inputs"], [228, "Marginals"], [229, "Energy marker"], [230, "Lost labels"], [231, "Why 28?"], [232, "Relative evolution"], [233, "Conditional curve"]
+    [227, "Stationary inputs"], [228, "Marginals"], [229, "Energy marker"], [230, "Lost labels"], [231, "Why 28?"], [232, "Relative evolution"], [233, "Conditional curve"],
+    [234, "Hidden bit"], [235, "Five words"], [236, "Full bands"], [237, "Phase triangle"], [238, "Half error"], [239, "Exchange"],
+    [240, "Time outcomes"], [241, "Half-periods"], [242, "745 labels"], [243, "Label mass"], [244, "One measurement"], [245, "Two gaps"], [246, "Time window"], [247, "Decoding"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];
