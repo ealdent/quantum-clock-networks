@@ -113,7 +113,8 @@
     [511, "Centered phase"], [512, "Window length"], [513, "Order of limits"],
     [514, "48-level rate"], [515, "A fair tie"], [516, "48-level window"],
     [517, "Phase geometry"], [518, "Fejér comparison"], [519, "Equality cases"], [520, "Size correction"],
-    [521, "Quantum weights"], [522, "Sign ceiling"], [523, "Orthogonal ticks"]
+    [521, "Quantum weights"], [522, "Sign ceiling"], [523, "Orthogonal ticks"],
+    [524, "Tick count"], [525, "Calibrated measurement"], [526, "An overloaded level"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

@@ -11529,3 +11529,62 @@ Conversely, orthogonal ticks make all the required moments vanish. They can take
 These ticks are readings separated by a controlled local phase rotation. A calibrated observer can know where the first one lies. The two-input observer faces the extra uncertainty of a common phase convention. Perfect separation in the calibrated problem is compatible with a strict limit on success in the other.
 
 **Files** [ClockExchangeLimitReturn.lean](ClockExchangeLimitReturn.lean) · [ClockExchangeLimitOrthogonal.lean](ClockExchangeLimitOrthogonal.lean) · [ClockExchangeLimitTicks.lean](ClockExchangeLimitTicks.lean)
+
+## 524. How many calibrated settings can be perfectly distinct?
+
+A label $i$ is drawn from a finite set of size $n>0$. One system arrives in state $\rho_i$. The task is to read that label with certainty from a **single preparation**. All labels have the same diagonal populations $p_x$, so $D=\sum_x p_x^2$ is common, and assume a common purity $P$. This includes [any choice of diagonal phases](../../explainer/index.html#proof/ClockNetwork.TickLimit.shift_list) applied to one state. Dates can be unevenly spaced and need not even come from a common evolution.
+
+A perfect reader satisfies
+$$
+ \boxed{nD\le P}.
+$$
+This [necessary condition](../../explainer/index.html#proof/ClockNetwork.TickLimit.necessary) applies to every POVM. For any two labels, the effect that accepts one and rejects the other [forces their supports to be orthogonal](../../explainer/index.html#proof/ClockNetwork.TickLimit.separates). It fixes the columns of the first matrix and kills those of the second.
+
+### What if the list is too long?
+
+Set $S=\sum_i\rho_i$. Its squared Hilbert–Schmidt norm $\operatorname{Tr} S^2$ is the sum of squared entry magnitudes, at least $n^2D$ from the diagonal alone. Expanding the product gives a [lower bound on the overlaps](../../explainer/index.html#proof/ClockNetwork.TickLimit.overlap),
+$$
+ \sum_{i\ne j}\operatorname{Tr}(\rho_i\rho_j)
+ \ge n(nD-P).
+$$
+Each term is real and nonnegative. For perfect readings they all vanish. If $nD=P$ as well, every off-diagonal entry of $S$ vanishes. This [diagonal sum](../../explainer/index.html#proof/ClockNetwork.TickLimit.tight) explains why exact saturation permits a simple decoder. The overlap bound by itself is not a probability of error.
+
+**Files** [ClockTickLimitDiagonal.lean](ClockTickLimitDiagonal.lean) · [ClockTickLimitList.lean](ClockTickLimitList.lean) · [ClockTickLimitPacking.lean](ClockTickLimitPacking.lean) · [ClockTickLimitNecessary.lean](ClockTickLimitNecessary.lean)
+
+## 525. An explicit clock measurement at equality
+
+At the [packing threshold](../../explainer/index.html#emergence/524), suppose the readings have orthogonal supports. Since $S=\sum_i \rho_i$ is diagonal, construct a matrix $W$ by replacing each positive diagonal entry with its reciprocal and keeping each zero at zero. Use
+$$
+ Q_i=W\rho_i .
+$$
+The normalization divides row $x$ by $np_x$ whenever that population is positive.
+
+- Orthogonality gives $S\rho_i=\rho_i S=\rho_i^2$. Consequently [coherence is confined](../../explainer/index.html#proof/ClockNetwork.TickLimit.same_population) to labels with equal populations. The matrices $Q_i$ are Hermitian.
+- Each [projector](../../explainer/index.html#proof/ClockNetwork.TickLimit.projects) fixes its own state and annihilates the others. Their sum is the identity on the occupied labels. The [unused subspace](../../explainer/index.html#proof/ClockNetwork.TickLimit.silent) has probability zero on every reading and may be assigned to any one outcome.
+- The completed [measurement](../../explainer/index.html#proof/ClockNetwork.TickLimit.reads) has the identity matrix of conditional output probabilities. It [commutes](../../explainer/index.html#proof/ClockNetwork.TickLimit.conserves) with any diagonal total Hamiltonian under which all the readings are stationary.
+
+### Back to the sign problem
+
+For the [doubled-delay readings](../../explainer/index.html#emergence/523) with $P\le mD$ this gives the [operational equivalence](../../explainer/index.html#proof/ClockNetwork.TickLimit.clock). Attaining the finite exchange bound, perfect single-input identification by some calibrated POVM, and perfect identification by a calibrated sharp energy-conserving measurement are equivalent. Equality forces $P=mD$. This says when a family of readings can function as a discrete clock relative to a calibrated apparatus. The construction uses the specified labels and their phase convention.
+
+**Files** [ClockTickLimitBlocks.lean](ClockTickLimitBlocks.lean) · [ClockTickLimitProjectors.lean](ClockTickLimitProjectors.lean) · [ClockTickLimitIdle.lean](ClockTickLimitIdle.lean) · [ClockTickLimitMeter.lean](ClockTickLimitMeter.lean) · [ClockTickLimitOperational.lean](ClockTickLimitOperational.lean)
+
+## 526. When the purity ratio overcounts readable ticks
+
+Suppose the settings come from one state by arbitrary calibrated diagonal phase changes. For each label $x$ a stronger [row test](../../explainer/index.html#proof/ClockNetwork.TickLimit.level) is necessary,
+$$
+ n p_x^2\le\sum_y |\rho_{xy}|^2 .
+$$
+Indeed the $x$th diagonal entry of $S^2$ is the squared norm of row $x$ of the sum. It is at least $n^2 p_x^2$. Pairwise orthogonality also gives $S^2=\sum_i\rho_i^2$ and the settings preserve every entry magnitude. Divide by $n$. Summing the inequalities gives the [purity test](../../explainer/index.html#emergence/524), but a single row can fail while the sum passes.
+
+For a pure input the right side is $p_x$. This recovers the [population obstruction](../../explainer/index.html#proof/ClockNetwork.TickLimit.population) $n\max_x p_x\le1$. Korzekwa, Czachórski, Puchała and Życzkowski prove this population obstruction for any perfectly distinguishable list with a common diagonal (arXiv 1812.09083, Proposition 4) and apply it to time readings. The row test above keeps the original state's off-diagonal magnitudes fixed. For instance a diagonal mixed state cannot encode two labels by changing phases, even with a very small maximum population.
+
+### A ratio of exactly two
+
+Take the pure state with positive real amplitudes and populations
+$$
+ (2/3,1/6,1/6).
+$$
+Its [purity is one and its diagonal mass is one half](../../explainer/index.html#proof/ClockNetwork.TickLimit.ratio). The first label is too populated for **any** two diagonal phase choices to [be perfectly distinguishable](../../explainer/index.html#proof/ClockNetwork.TickLimit.impossible). Correspondingly its [two-input guarantee](../../explainer/index.html#proof/ClockNetwork.TickLimit.strict) is strictly below 75% at every spectrum and delay. An integer purity ratio alone does not certify an ideal clock.
+
+**Files** [ClockTickLimitRow.lean](ClockTickLimitRow.lean) · [ClockTickLimitUneven.lean](ClockTickLimitUneven.lean)

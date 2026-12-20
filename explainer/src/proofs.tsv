@@ -2098,3 +2098,14 @@ time	ClockExchangeLimitLottery	3,4,12,13,14	Can a lottery over detectors or know
 time	ClockExchangeLimitReturn	3,4,12,13,14	Why does extremal contrast force a return of the whole density matrix?	Characterize the phase grid by a doubled-delay return and the optimum by vanishing intermediate overlaps.
 time	ClockExchangeLimitOrthogonal	3,4,12,13,14	Why can the trace test be used to infer orthogonality of supports?	Expand the positive matrices in rays and transport a zero product through a common rotation.
 time	ClockExchangeLimitTicks	3,4,12,13,14	What does equality say about the clock's own readings?	It is equivalent to pairwise orthogonality of all m calibrated states spaced by twice the delay.
+time	ClockTickLimitDiagonal	3,4,12,13,14	What does equality between diagonal and total squared matrix mass mean?	For a Hermitian matrix all off-diagonal entries then vanish.
+time	ClockTickLimitList	3,4,12,13,14	Which statistics are shared by a list of clock readings?	Record the common populations and purity and expand the squared norm of the sum.
+time	ClockTickLimitPacking	3,4,12,13,14	What obstruction applies to any schedule of phase changes?	Prove the overlap bound and the diagonal form of the sum at equality.
+time	ClockTickLimitNecessary	3,4,12,13,14	Does perfect identification by arbitrary effects require orthogonal supports?	Use the zero-probability column test for an effect and its complement.
+time	ClockTickLimitBlocks	3,4,12,13,14	Why does dividing rows by the common population preserve Hermiticity?	The sum of orthogonal readings commutes with every reading, equating populations across nonzero entries.
+time	ClockTickLimitProjectors	3,4,12,13,14	What makes the normalized matrices projectors?	Zero populations give zero rows, and the active rows implement the inverse on the supported space.
+time	ClockTickLimitIdle	3,4,12,13,14	What happens on labels absent from every reading?	Assign the idle subspace to any one answer and verify Hermiticity, idempotence and normalization.
+time	ClockTickLimitMeter	3,4,12,13,14	Is the proposed readout an actual measurement that preserves the energy?	Check every projector, every Born probability and the commuting relation.
+time	ClockTickLimitOperational	3,4,12,13,14	When does the two-input benchmark certify a perfectly readable calibrated clock?	At the threshold, the exchange optimum is equivalent both to unrestricted identification and to a conserving sharp measurement.
+time	ClockTickLimitRow	3,4,12,13,14	Can one overloaded level rule out a schedule even when purity allows it?	Use the diagonal entries of the squared sum and simplify the result for a pure state.
+time	ClockTickLimitUneven	3,4,12,13,14	Does an integer purity ratio suffice for perfect ticks?	A pure three-level input has ratio two and no readable pair of phase settings.

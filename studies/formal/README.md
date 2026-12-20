@@ -158,6 +158,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | What does the calibration advantage guarantee on a concrete 48-level ladder? | [Ideal rate](ClockBand48Rate.lean), [fair tie](ClockBand48Coin.lean), [duration](ClockBand48Duration.lean), [numerical theorem](ClockBand48Result.lean) |
 | How can phase differences be optimized with correlated weights? | [Circle bound](ClockPhaseCirclePolygon.lean), [equality](ClockPhaseCircleRigidity.lean), [finite-size correction](ClockPhaseCircleLimit.lean) |
 | Under completely unknown shared phases, how good can two preparations be? | [Purity bound](ClockExchangeLimitBound.lean), [lotteries](ClockExchangeLimitLottery.lean), [orthogonal ticks](ClockExchangeLimitTicks.lean) |
+| Can single-input readings be perfectly identified on arbitrary schedules? | [Packing](ClockTickLimitPacking.lean), [projective measurement](ClockTickLimitMeter.lean), [operational equivalence](ClockTickLimitOperational.lean), [row test](ClockTickLimitRow.lean) |
 | How much success does a single operator lose? | [Sharp bound](ClockCloningSingleResult.lean), [six levels](ClockCloningSingleSix.lean), [coherent combinations](check_clock_single.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.
