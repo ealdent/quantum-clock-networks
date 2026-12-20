@@ -2032,3 +2032,6 @@ time	ClockPairGridCriterion	3,4,12,13,14	Does passing this test guarantee the ri
 time	ClockPairGridEight	3,4,12,13,14	Which eight offsets suffice?	A radius-two pattern with the endpoints held fixed.
 time	ClockPairGridObstruction	3,4,12,13,14	Can a one-step shift ever be enough?	Thirteen comparisons exhaust all six interior choices.
 time	ClockPairGridOptimal	3,4,12,13,14	What is the exact denominator at two percent of a step?	The minimum is 101 for eight levels and rank two.
+time	ClockPairSpanGaps	3,4,12,13,14	How can a positive gap repeat?	Equal intervals must touch and each interior center permits at most one repetition.
+time	ClockPairSpanCount	3,4,12,13,14	How many differences are available?	Count unmarked gaps and exceptional intervals separately.
+time	ClockPairSpanBound	3,4,12,13,14	Can a large tolerance make an arbitrarily coarse grid work?	The denominator is at least the floor of half the number of levels for rank two.

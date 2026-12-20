@@ -150,6 +150,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | Does a collision between two distinct subsets force a report? | [Determinant obstruction](ClockAlternatingSumUnique.lean), [48-level certificate](ClockAlternatingSumExample.lean) |
 | When do two preparations suffice for a Fourier band? | [Sharp dimension threshold](ClockTwoReadResult.lean), [rank-two classification](ClockTwoReadWeak.lean) |
 | What is the exact eight-level grid radius? | [Pair comparisons](ClockPairGridCriterion.lean), [kernel check](ClockPairGridObstruction.lean), [minimum](ClockPairGridOptimal.lean) |
+| How coarse can a three-preparation grid be at rank two? | [Repeated gaps](ClockPairSpanGaps.lean), [denominator bound](ClockPairSpanBound.lean) |
 | How much success does a single operator lose? | [Sharp bound](ClockCloningSingleResult.lean), [six levels](ClockCloningSingleSix.lean), [coherent combinations](check_clock_single.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.

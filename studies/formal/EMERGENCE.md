@@ -9558,7 +9558,7 @@ The [population check](../../explainer/index.html#proof/ClockNetwork.SeparableCl
 
 ## 412. Exact separable response region
 
-The three real numbers $m,a,b$ describe the common mean and both absolute contrasts as in [`407](../../explainer/index.html#emergence/407). For any positive ratio, a separable source fits the entire pair of curves **if and only if**
+The three real numbers $m,a,b$ describe the common mean and both absolute contrasts as in [Section 407](../../explainer/index.html#emergence/407). For any positive ratio, a separable source fits the entire pair of curves **if and only if**
 $$
  \begin{aligned}
  0\le a,b&\le m,\\
@@ -10206,7 +10206,7 @@ This last argument assumes the stated representation of the path probabilities. 
 
 ## 449. A finite test using rows of the density matrix
 
-Take the mixed clock of [`445](../../explainer/index.html#emergence/445). Look at the rows of $\rho$, with each row still indexed by all the input columns. A **circuit** is a minimally dependent set of rows. The whole set is dependent and deleting any one row leaves an independent set. Keep only circuits containing two different local energies $F_i\ne F_j$.
+Take the mixed clock of [Section 445](../../explainer/index.html#emergence/445). Look at the rows of $\rho$, with each row still indexed by all the input columns. A **circuit** is a minimally dependent set of rows. The whole set is dependent and deleting any one row leaves an independent set. Keep only circuits containing two different local energies $F_i\ne F_j$.
 
 **Compute the obstruction.** The [lower bound](../../explainer/index.html#emergence/447) on the number of preparations is exactly the size of the smallest retained circuit. If none exists, no finite number can give a positive, error-free report. For a proposed set $S$ of size $k$, compute the [row ranks](../../explainer/index.html#proof/ClockNetwork.CircuitRead.test)
 $$
@@ -10337,7 +10337,7 @@ Thus the gap in the two preparation counts can grow without bound. The direction
 
 ## 456. A stationary clock with a band of hidden Fourier modes
 
-Keep the complementary $d$-level ladders of [`455](../../explainer/index.html#emergence/455). For an integer $1\le r<d$ set $\zeta=\exp(2\pi\mathrm i/d)$. The source picks one of $r$ [orthogonal modes](../../explainer/index.html#proof/ClockNetwork.BandClock.orthogonal) with equal probability, independently for each preparation. In normalized notation,
+Keep the complementary $d$-level ladders of [Section 455](../../explainer/index.html#emergence/455). For an integer $1\le r<d$ set $\zeta=\exp(2\pi\mathrm i/d)$. The source picks one of $r$ [orthogonal modes](../../explainer/index.html#proof/ClockNetwork.BandClock.orthogonal) with equal probability, independently for each preparation. In normalized notation,
 $$
 \begin{aligned}
  |v_m\rangle&=\frac{1}{\sqrt d}\sum_{j=0}^{d-1}
@@ -11047,7 +11047,7 @@ Multiply by $ζ^{ri}$ and sum over $i$. For $d≥2r$, the exponent $r+k-l$ is be
 
 ## 501. Rank two is precisely the weak Sidon test
 
-At rank two and $d>2$, the [exact threshold is three](../../explainer/index.html#proof/ClockNetwork.TwoRead.three) if all sums of two **different** labels are unique up to order. This is the weak Sidon condition. If it fails, [two suffice](../../explainer/index.html#proof/ClockNetwork.TwoRead.two). These are calibrated distinct energies, and the three-copy statement uses the complementary ladders defined in [`468](../../explainer/index.html#emergence/468).
+At rank two and $d>2$, the [exact threshold is three](../../explainer/index.html#proof/ClockNetwork.TwoRead.three) if all sums of two **different** labels are unique up to order. This is the weak Sidon condition. If it fails, [two suffice](../../explainer/index.html#proof/ClockNetwork.TwoRead.two). These are calibrated distinct energies, and the three-copy statement uses the complementary ladders defined in [Section 468](../../explainer/index.html#emergence/468).
 
 The [determinant argument](../../explainer/index.html#emergence/495) gives necessity. For sufficiency, each group has [at most three words](../../explainer/index.html#proof/ClockNetwork.TwoRead.at_most_three), one distinct pair in its two orders and at most one repeated label. The [interpolation argument](../../explainer/index.html#emergence/499) makes these independent. The same reasoning rules out a two-copy report at every higher rank on a weak Sidon ladder.
 
@@ -11078,10 +11078,27 @@ $$
 $$
 Lean checks the [complete comparison](../../explainer/index.html#proof/ClockNetwork.PairGrid.unique) on these offsets. A radius of one leaves only three choices at each of six interior labels. Thirteen of the necessary comparisons already [exclude all 729 possibilities](../../explainer/index.html#proof/ClockNetwork.PairGrid.obstruction). This finite computation runs in the Lean kernel.
 
-Consequently the [exact optimal denominator](../../explainer/index.html#proof/ClockNetwork.PairGrid.exact) is $\lfloor2/η\rfloor+1$ throughout $0<η\le1/4$. For the tolerance $0.02$ in [`478](../../explainer/index.html#emergence/478), the former sufficient denominator of 4,594,886 drops to an optimum of [101](../../explainer/index.html#proof/ClockNetwork.PairGrid.hundred_one). Multiply the original levels by 101 and add the displayed offsets. The resulting numerators are
+Consequently the [exact optimal denominator](../../explainer/index.html#proof/ClockNetwork.PairGrid.exact) is $\lfloor2/η\rfloor+1$ throughout $0<η\le1/4$. For the tolerance $0.02$ in [Section 478](../../explainer/index.html#emergence/478), the former sufficient denominator of 4,594,886 drops to an optimum of [101](../../explainer/index.html#proof/ClockNetwork.PairGrid.hundred_one). Multiply the original levels by 101 and add the displayed offsets. The resulting numerators are
 $$
  0,99,201,302,403,507,607,707 .
 $$
 Divide by 101 for the left levels and subtract each from seven for the right levels. The largest shift is $2/101<0.02$. A denominator of 100 would hit the forbidden equality at the boundary.
 
 **Files** [ClockPairGridEight.lean](ClockPairGridEight.lean) · [ClockPairGridObstruction.lean](ClockPairGridObstruction.lean) · [ClockPairGridOptimal.lean](ClockPairGridOptimal.lean)
+
+## 504. A lower bound on the denominator even for large detunings
+
+Take the [rank-two clock](../../explainer/index.html#emergence/501) with $d>2$ labels. To require three preparations on a grid of denominator $D$, it is necessary that
+$$
+\begin{aligned}
+\binom d2&\le D(d-1)+d-2,\\
+D&\ge\lfloor d/2\rfloor.
+\end{aligned}
+$$
+This [count](../../explainer/index.html#proof/ClockNetwork.PairSpan.count) uses only the endpoints, the grid and the uniqueness of the distinct-pair sums. It applies even if the permitted displacement exceeds a whole clock step.
+
+Sort the levels by increasing energy. There are at most $D(d-1)$ positive differences on this grid. Two equal differences whose intervals start at different levels [must touch](../../explainer/index.html#proof/ClockNetwork.PairSpan.earlier) at a shared middle level. Otherwise cross addition gives two distinct pairs with equal sums. Mark the later interval of each such repetition. Only [one mark per center](../../explainer/index.html#proof/ClockNetwork.PairSpan.centers) is possible because the two outer levels sum to twice the center. There are at most $d-2$ interior levels. Thus the unmarked intervals and the marks together give the bound.
+
+For eight levels even unlimited tolerance [excludes denominators one through three](../../explainer/index.html#proof/ClockNetwork.PairSpan.four). The count leaves the question of whether the first possible grid can attain the [two-step radius](../../explainer/index.html#emergence/503).
+
+**Files** [ClockPairSpanGaps.lean](ClockPairSpanGaps.lean) · [ClockPairSpanCount.lean](ClockPairSpanCount.lean) · [ClockPairSpanBound.lean](ClockPairSpanBound.lean)
