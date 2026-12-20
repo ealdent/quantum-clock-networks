@@ -2340,3 +2340,13 @@ time	ClockNearSignResult	3,4,12,13,14	Is the d plus one adjacent bound necessary
 time	ClockNearSignLinear	3,4,12,13,14	How many free phases remain when adjacent vectors overlap?	A single phase ratio determines every correction and one scalar equality per lag suffices.
 time	ClockNearSignChain	3,4,12,13,14	Is there an exact alternative to enumerating permutation products?	Check the imaginary parts of consecutive paths closed by one chord through lag d.
 time	ClockNearSignTriangles	3,4,12,13,14	When is there always a revealing triple?	With nonzero intermediate lags the path identity propagates reality and reduces the entire decision to triangles.
+time	ClockFullPeriodWeights	3,4,12,13,14	How can d levels support a cycle with d plus one positions?	The minimum of a first-harmonic weight function can be set to zero.
+time	ClockFullPeriodHarmonic	3,4,12,13,14	What does deleting this mode do to the clock?	The zero contribution drops out of every Fourier coefficient and the total mass stays positive.
+time	ClockFullPeriodClock	3,4,12,13,14	Is this a single periodic quantum evolution?	A diagonal step on d energy modes and the square roots of the normalized weights.
+time	ClockFullPeriodEcho	3,4,12,13,14	Which returns are nonzero?	Only the origin and its two neighbors on the period have nonvanishing return amplitudes.
+time	ClockFullPeriodClosing	3,4,12,13,14	How does the obstruction arise?	The open path has a phase match and the last edge closes a nonreal cycle.
+time	ClockFullPeriodBias	3,4,12,13,14	What score does the cycle measurement attain?	An explicit frame-independent success probability from the full product of overlaps.
+time	ClockFullPeriodRate	3,4,12,13,14	Is the guaranteed advantage positive in every finite dimension?	A dimension-dependent bound follows from the normalization of the Fourier weights.
+time	ClockFullPeriodMissing	3,4,12,13,14	Does a gap elsewhere on the cycle help an observer?	A common translation puts any omitted residue last without changing either Gram matrix.
+time	ClockFullPeriodSchedule	3,4,12,13,14	Which schedules work for a pair of periodic records first separated by one full period?	Surjectivity onto the residues is necessary and sufficient.
+time	ClockFullPeriodResult	3,4,12,13,14	Can a d-dimensional unitary clock demand d plus one distinct positions?	An explicit normalized source and unitary require every residue, even with arbitrary repetition and joint readout.

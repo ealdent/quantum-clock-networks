@@ -13288,3 +13288,80 @@ The path at zero is real. If all triangles are real, [each next path is real](..
 When an intermediate lag is zero the displayed identity may reduce to $0=0$. The argument no longer propagates through that date. In particular the [general proof](../../explainer/index.html#emergence/584) allows such gaps and makes no assumption that a triangle must suffice. Even when a triple detects a sign, a larger measurement may improve the score.
 
 **Files** [ClockNearSignTriangles.lean](ClockNearSignTriangles.lean)
+
+## 595. A clock that needs every position in its period
+
+A long wait and a large number of samples are different costs. The [first sharp example](../../explainer/index.html#emergence/588) needs a long wait but uses only three samples. Here is the other extreme.
+
+**Exact schedule theorem.** For every $d\ge2$ a pure $d$-level clock has period $m=d+1$ in integer steps. A finite labelled schedule beats chance for direction [if and only if](../../explainer/index.html#proof/ClockNetwork.FullPeriod.every_position) it includes **all residues modulo $m$**. This includes schedules that skip periods, revisit dates, or have ports in arbitrary order. As before the frame is one unknown common unitary, the signs are equally likely and the inputs are independent preparations.
+
+For $d=6$ even a hundred samples confined to six positions can be held to chance. One sample at each of seven positions is enough.
+
+### Prior work and the operational question
+
+Wang and Guo (arXiv 2612.22054, Theorem 2 and Supplement Eq. 22) already give the sharp $d+1$ pure-state word bound **and this cycle Gram matrix**. Their construction can be realized by a unitary clock. We build its source in the energy basis, then use the [common-frame criterion](../../explainer/index.html#emergence/580) to decide the performance of every finite schedule, including readouts outside the cycle-test family. The proof here uses the particular example. It does not assume their upper bound as an axiom.
+
+### Build the source
+
+Write $u_j=\exp(2\pi\mathrm i j/m)$ for $0\le j<m$ and choose $z=\exp(\mathrm i\pi/(2m))$. Let
+$$
+ \begin{aligned}
+ h_j&=2\Re(z\bar u_j),\\
+ h_*&=\min_j h_j,\\
+ w_j&=h_j-h_* .
+ \end{aligned}
+$$
+These weights are [nonnegative](../../explainer/index.html#proof/ClockNetwork.FullPeriod.choose). Delete one minimizing mode, whose [weight vanishes](../../explainer/index.html#proof/ClockNetwork.FullPeriod.omit_zero). The remaining $d$ amplitudes are $\sqrt{w_j/W}$ with $W=\sum_j w_j$. The [first harmonic](../../explainer/index.html#proof/ClockNetwork.FullPeriod.first) is $mz\ne0$, so $W>0$. Multiply each kept amplitude by $u_j$ on every step. This [unitary](../../explainer/index.html#proof/ClockNetwork.FullPeriod.valid) repeats after exactly one circuit on the whole input list, and the norm is one.
+
+**Files** [ClockFullPeriodWeights.lean](ClockFullPeriodWeights.lean) · [ClockFullPeriodHarmonic.lean](ClockFullPeriodHarmonic.lean) · [ClockFullPeriodClock.lean](ClockFullPeriodClock.lean)
+
+## 596. A phase that only closes after a full turn
+
+For the [periodic source](../../explainer/index.html#emergence/595), let $R=m/W$. The discrete Fourier sum [gives](../../explainer/index.html#proof/ClockNetwork.FullPeriod.ratio) the normalized return sequence on one period,
+$$
+ \begin{aligned}
+ F_0&=1,\\
+ F_1&=Rz,\\
+ F_{m-1}&=R\bar z.
+ \end{aligned}
+$$
+All [other entries](../../explainer/index.html#proof/ClockNetwork.FullPeriod.interior) vanish. Each position overlaps only itself and its two neighbors on the cycle. The normalized edge has magnitude [at least one half](../../explainer/index.html#proof/ClockNetwork.FullPeriod.half) since the first harmonic has mean zero and $-h_*\le2$.
+
+### Read the sign
+
+Multiplying all the directed overlaps gives [one imaginary number](../../explainer/index.html#proof/ClockNetwork.FullPeriod.loop). In the orientation used by the permutation detector it is
+$$
+ (R\bar z)^m=-\mathrm i R^m.
+$$
+It changes sign under reversal. The [conserved cycle test](../../explainer/index.html#proof/ClockNetwork.FullPeriod.readout) therefore has the same success in every frame,
+$$
+ p=\tfrac12+\tfrac12 R^m
+ \ \ge\ \tfrac12+2^{-(d+2)} .
+$$
+The [last inequality](../../explainer/index.html#proof/ClockNetwork.FullPeriod.rate) is a uniform guarantee for this specified detector. It says nothing about a finite experimental tolerance. The lower bound can be small.
+
+### Why the first d dates fail
+
+The closing edge is absent. The ratio $z^2$ between adjacent forward and reverse overlaps defines a [consistent phase correction](../../explainer/index.html#proof/ClockNetwork.FullPeriod.silent) along the open path. The two lists are then identical up to a basis change. This also explains the zero in the [triangle recurrence](../../explainer/index.html#emergence/594) when $m>3$. The phase carried by the long cycle can escape the triangle tests entirely.
+
+**Files** [ClockFullPeriodEcho.lean](ClockFullPeriodEcho.lean) · [ClockFullPeriodClosing.lean](ClockFullPeriodClosing.lean) · [ClockFullPeriodBias.lean](ClockFullPeriodBias.lean) · [ClockFullPeriodRate.lean](ClockFullPeriodRate.lean)
+
+## 597. Can repeats replace a missing clock position?
+
+Consider a schedule that prepares one copy at each specified nonnegative integer date $a_i$. Only the residues
+$$
+ r_i=a_i\bmod(d+1)
+$$
+matter for the [periodic clock](../../explainer/index.html#emergence/595). The schedule is fixed before the readout.
+
+### A missing position
+
+If the list misses residue $k$, [shift every date](../../explainer/index.html#proof/ClockNetwork.FullPeriod.move_gap) by $d-k$ steps. This puts the gap at position $d$. The translated list fits inside the first $d$ residues. Common translation leaves both Gram matrices unchanged. The [match on the shorter list](../../explainer/index.html#proof/ClockNetwork.FullPeriod.missing) therefore applies to the original schedule, including repeated copies and dates separated by many periods. Some common frame holds any two-outcome measurement to chance or worse, even if the apparatus need not conserve energy.
+
+### Complete coverage
+
+If every residue occurs, a basis matching the schedule would restrict to one matching the complete period, contradicting the [imaginary product](../../explainer/index.html#emergence/596). The [exact schedule test](../../explainer/index.html#proof/ClockNetwork.FullPeriod.schedule) follows. The argument applies to **any** two homogeneous periodic pure lists first distinguishable at the complete period.
+
+The [clock theorem](../../explainer/index.html#proof/ClockNetwork.FullPeriod.full) supplies both physical directions of the comparison under the specified unitary model. A successful test exists that respects every identical additive single-port energy law. With a missing date even an unrestricted effect cannot guarantee an advantage. Neither the order of the labels nor the time step has been inferred from an unlabelled collection of systems.
+
+**Files** [ClockFullPeriodMissing.lean](ClockFullPeriodMissing.lean) · [ClockFullPeriodSchedule.lean](ClockFullPeriodSchedule.lean) · [ClockFullPeriodResult.lean](ClockFullPeriodResult.lean)
