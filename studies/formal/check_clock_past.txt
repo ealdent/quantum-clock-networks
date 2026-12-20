@@ -1,0 +1,3 @@
+Five energies   43 time labels   86 joint outcomes
+Cutoff -1000   targets 0, 3, 123, 9123   earlier contrasts 1/745 and 1/1490
+PASS: 36 matrix identities for the earlier binary event

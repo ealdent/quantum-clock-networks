@@ -1439,3 +1439,17 @@ time	ClockOnsetWeight	3,4,12,13,14	How does conditioning affect extrapolation er
 time	ClockOnsetPostselection	3,4,12,13,14	Does the mode count have to diverge after conditioning?	Require both target selection events to retain positive probability.
 time	ClockOnsetRare	3,4,12,13,14	Can a bounded clock keep a conditional difference?	The smaller target selection probability must tend to zero.
 time	ClockOnsetSelection	3,4,12,13,14	What does the vanishing-selection case look like?	Three frequencies, a constant joint difference and a perfect conditional contrast at zero.
+time	ClockOnsetRemote	3,4,12,13,14	How much of a target contrast is visible before an arbitrary cutoff?	One conserved joint measurement preserves exactly one part in 1,490 in a binary event on earlier outcomes.
+time	ClockOnsetNoise	3,4,12,13,14	What does that event read on one input?	An input-independent offset plus the target probability divided by 1,490.
+time	ClockOnsetAncient	3,4,12,13,14	Where can an exact Fourier average be located?	All its times can precede a prescribed horizon.
+time	ClockOnsetKernel	3,4,12,13,14	Can real weights reproduce the complex phases at a target?	Orthogonality and both signs of every frequency give an exact reproducing kernel.
+time	ClockOnsetTilt	3,4,12,13,14	How do signed coefficients yield positive weights?	Subtract the kernel from its upper bound and normalize.
+time	ClockOnsetEcho	3,4,12,13,14	How many earlier times are needed to cancel a target?	At most 745 after preserving 372 complex moments.
+time	ClockOnsetAnchor	3,4,12,13,14	Can the target come last after an arbitrary gap?	Add a single label of mass 1/745 to a positive earlier distribution.
+time	ClockOnsetUniform	3,4,12,13,14	What information is lost on averaging over a complete schedule?	Only the constant Fourier coefficient remains.
+time	ClockOnsetOrdering	3,4,12,13,14	How are the groups kept distinct?	Put a second complete schedule before the cutoff, then move the first group even earlier.
+time	ClockOnsetMiddle	3,4,12,13,14	Does mixing the two schedules preserve completeness?	The two halves have distinct times and exactly one target label.
+time	ClockOnsetContrast	3,4,12,13,14	Can a difference of earlier probabilities recover a target?	The middle group minus the first equals the target contribution.
+time	ClockOnsetDecision	3,4,12,13,14	What binary decision retains the contrast?	Reverse the answer in the first group and ignore the target.
+time	ClockOnsetAccept	3,4,12,13,14	Is this a genuine event on the outcomes?	It is an explicit subset of the joint time and record labels.
+time	ClockOnsetTwins	3,4,12,13,14	How large is the earlier hidden-bit contrast?	The first group alone has an exact 1/745 difference in its lit probability.

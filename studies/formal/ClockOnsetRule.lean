@@ -36,7 +36,7 @@ theorem thin (R : Rule levels a A) (τ : J → ℝ) :
       Fintype.card Y ≤ 745 + Fintype.card J ∧ Function.Injective D.time ∧
       (∀ i, D.time i ∈ Set.range R.time) ∧
       ∀ j i, R.time i = τ j → ∃ k, D.time k = τ j ∧ R.prob i ≤ D.prob k := by
-  obtain ⟨Y,y,r,u,b,z,p,w,n,m⟩ := Onset.compress (gap a) τ R.time R.prob R.positive R.total
+  obtain ⟨Y,y,r,u,b,z,p,w,n,m⟩ := Onset.compress (gap a) τ R.time R.prob (fun i => (R.positive i).le) R.total
   refine ⟨Y,y,⟨r,u,p,w,restore R m⟩,?_,b,z,protect m b R.positive⟩
   rw [FiniteDial.count] at n
   omega

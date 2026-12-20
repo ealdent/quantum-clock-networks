@@ -7677,3 +7677,86 @@ The program constructs all 924 time-and-answer effects on the 25-dimensional pro
 Solving for the 21 Fourier coefficients from just the earlier grid recovers the contrast at all 462 labels and 4,097 further query points within the numerical tolerance. These are computed probabilities, without shot noise. The grid matrix has condition number about 4.6. With the same number of samples at step $0.5$ the condition number is about **3.5 million**. Irregular energy gaps can make reconstruction difficult even when exact identification is guaranteed.
 
 **Files** [check_clock_onset.py](check_clock_onset.py)
+
+## 314. How much can a remote set of readings reveal?
+
+Imagine marking time zero on the dial, then drawing a line at $-1{,}000$. Could every usable clue to a setting be confined to the right of that line? A single clock measurement can put a known share of the clue on its left. The position of the line is arbitrary.
+
+Fix a nonzero coupling, a target $t$ and any cutoff $z\le t$. Use the same finite 28-level clock and a chosen record measurement. One [conserved joint measurement](../../explainer/index.html#proof/ClockNetwork.Onset.Past.remote) returns a time and a record. At most 1,491 distinct time labels suffice. Exactly one label is at $t$. Every other one lies strictly below $z$.
+
+Pick a record outcome. Write $p(t)$ for its probability on the target orbit. The following test accepts only earlier outcomes. Its [unconditional probability](../../explainer/index.html#proof/ClockNetwork.Onset.Past.Arrangement.calibrated) on **each** normalized encoded input is
+$$
+ \Pr(\mathrm{accept})=\frac{744+p(t)}{1490}.
+$$
+Compare two preparations with this same test. The known constant cancels. A target difference of one means an earlier difference of about $0.0671$ percentage points. No trial is excluded. The target label itself has mass $1/1490$.
+
+The cost of this uniform bound is freedom to spread the earlier readings. The [short-window theorem](../../explainer/index.html#emergence/309) lets you name *both* endpoints of an earlier interval, but its error amplification can be large. Here you choose just the upper cutoff. The earlier times depend on the schedule. The construction compares stationary preparations and their record distributions. A setting chosen by an outside observer at the target, or a physical signal sent backwards, would be a different experiment.
+
+**Files** [ClockOnsetRemote.lean](ClockOnsetRemote.lean) · [ClockOnsetNoise.lean](ClockOnsetNoise.lean)
+
+## 315. Reproducing phases from earlier times
+
+Let $\Lambda$ list the distinct signed gaps of the 28 clock energies after multiplying by the coupling. Include zero. There are [at most 745](../../explainer/index.html#proof/ClockNetwork.Onset.clock_count). To put the evidence far in the past we can take a long but finite window. First apply the [finite cancellation construction](../../explainer/index.html#emergence/241) to the differences between elements of $\Lambda$ itself. Shift the whole schedule far enough to the left. The shift preserves all zero moments.
+
+If $s_i$ and $q_i$ are these [early times and weights](../../explainer/index.html#proof/ClockNetwork.Onset.Past.ancient), write $\chi_x(s)=e^{ixs}$. Then
+$$
+ \sum_i q_i\chi_x(s_i)\overline{\chi_y(s_i)}
+ =\mathbf 1_{x=y}
+ \quad (x,y\in\Lambda).
+$$
+Use the real part of the finite Fourier kernel
+$$
+ k_t(s)=\operatorname{Re}
+ \sum_{x\in\Lambda}\chi_x(t)\overline{\chi_x(s)}.
+$$
+Each term has modulus one, giving $k_t(s)\le745$. [Orthogonality](../../explainer/index.html#proof/ClockNetwork.Onset.Past.integral) gives
+$$
+ \sum_i q_i k_t(s_i)\chi_x(s_i)=\chi_x(t).
+$$
+Indeed the complex sum before taking its real part selects the term at $x$. Its conjugate gives the same contribution by selecting $-x$. [Averaging the two](../../explainer/index.html#proof/ClockNetwork.Onset.Past.real_reproduce) proves the real formula. At frequency zero, the weighted mean of the kernel is one. This is an interpolation identity. A separate step turns it into probabilities.
+
+**Files** [ClockOnsetAncient.lean](ClockOnsetAncient.lean) · [ClockOnsetKernel.lean](ClockOnsetKernel.lean)
+
+## 316. Adding a target label with nonnegative weights
+
+The kernel can be negative. For a physical measurement form [new weights](../../explainer/index.html#proof/ClockNetwork.Onset.Past.nonnegative)
+$$
+ u_i=q_i\,\frac{745-k_t(s_i)}{744}.
+$$
+They sum to one. At every nonzero gap $x$, their [phase average](../../explainer/index.html#proof/ClockNetwork.Onset.Past.opposite) is $-\chi_x(t)/744$. The negative sign describes a complex phase moment. Each individual probability is nonnegative.
+
+Preserve these 372 complex moments by [convex compression](../../explainer/index.html#proof/ClockNetwork.Onset.Past.echo). Dropping zero weights leaves at most 745 **distinct** earlier times, all still below the cutoff. Multiply the early probabilities by $744/745$ and add a target label with mass $1/745$. The contributions now [cancel exactly](../../explainer/index.html#proof/ClockNetwork.Onset.Past.Echo.cancel) at all nonzero gaps. A positive finite time measurement is complete precisely because of this cancellation.
+
+This part needs at most 746 labels. The construction makes the target the latest one, with an arbitrarily long gap between it and the preceding reading. It gives a guaranteed mass. The [upper bound](../../explainer/index.html#emergence/243) on any one label remains $1/28$.
+
+**Files** [ClockOnsetTilt.lean](ClockOnsetTilt.lean) · [ClockOnsetEcho.lean](ClockOnsetEcho.lean) · [ClockOnsetAnchor.lean](ClockOnsetAnchor.lean)
+
+## 317. A decision from two earlier groups
+
+Mix the last construction with a second complete time measurement in equal proportions. Place all 745 or fewer labels of the second measurement between the first group and the cutoff. The [combined measurement](../../explainer/index.html#proof/ClockNetwork.Onset.Past.Arrangement.unique) has distinct times. Its labels reveal the group without a separate flag. Choose a dividing time $s$.
+
+| Returned time $r$ | Accept when | Total mass |
+| --- | --- | --- |
+| $r<s$ | The chosen record is absent | $744/1490$ |
+| $s\le r<z$ | The chosen record is present | $745/1490$ |
+| $r=t$ | Never | $1/1490$ |
+
+Both complete measurements [average the same function to the same value](../../explainer/index.html#proof/ClockNetwork.Onset.Past.common), since all nonconstant frequencies vanish in a complete average. In particular the probability of the chosen record in the middle group equals its probability in the first group **plus** its probability at the target. Each group here uses the actual joint probabilities, including the factor of one half.
+
+Let $E$ and $M$ be the joint probabilities of the record in the first and middle groups. Thus $M-E=p(t)/1490$. [Accepting the complement](../../explainer/index.html#proof/ClockNetwork.Onset.Past.row) in the first group gives
+$$
+ (744/1490-E)+M=(744+p(t))/1490.
+$$
+The measurement and the two thresholds work for every normalized input of any one free-energy sector. Choose the record to count after the measurement. The same proof handles any finite number of possible record outcomes.
+
+**Files** [ClockOnsetUniform.lean](ClockOnsetUniform.lean) · [ClockOnsetOrdering.lean](ClockOnsetOrdering.lean) · [ClockOnsetMiddle.lean](ClockOnsetMiddle.lean) · [ClockOnsetContrast.lean](ClockOnsetContrast.lean) · [ClockOnsetDecision.lean](ClockOnsetDecision.lean) · [ClockOnsetAccept.lean](ClockOnsetAccept.lean)
+
+## 318. A larger signal when both marginals agree
+
+For the [stationary hidden bit](../../explainer/index.html#emergence/239), keep the schedule of [section 316](../../explainer/index.html#emergence/316) alone and put $t=0$. This uses normalized sources, the energy-matched pair, at least two ticks and nonzero coupling. Both states have identical clock and system marginals. At the target, one always lights the lamp and the other never does.
+
+Since their overall lamp probabilities agree, their earlier lit probabilities must differ by [exactly $1/745$ in the opposite direction](../../explainer/index.html#proof/ClockNetwork.Onset.Past.witnesses). This is the total probability of the event “time below $z$ and lit” among all trials. Comparing lamp and time by reversing the answer off the target gives success $1/2+1/745$ with equal priors. The extra ordering property is that all the other times can precede **any** chosen cutoff $z\le0$.
+
+**Matrix check.** Restrict to the occupied five-energy block. Select 21 earlier and 21 middle times, and one target. Solve the ten complex moment equations and normalization independently in each earlier group. Check all 86 effects for positivity, completeness and energy conservation on the 25-dimensional product. With the cutoff at $-1{,}000$, use targets $0,3,123$ and $9{,}123$. The 36 tests of the [two-group calculation](../../explainer/index.html#emergence/317) compare the entire induced matrix to $(744I+M_t)/1490$, where $M_t$ is the target effect. The smaller hidden-bit schedule doubles the first group and the target and drops the middle group. This numerical illustration uses only the occupied block. The existence proofs cover the full marker.
+
+**Files** [ClockOnsetTwins.lean](ClockOnsetTwins.lean) · [check_clock_past.py](check_clock_past.py)

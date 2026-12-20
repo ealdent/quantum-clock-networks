@@ -58,7 +58,8 @@
     [296, "Physical operation"], [297, "Phase average"], [298, "Two filters"], [299, "Common frontier"],
     [300, "Middle shifts"], [301, "Interference"], [302, "Unique cloner"], [303, "Single operator"], [304, "Coherent penalty"],
     [305, "Event timing"], [306, "Earlier interval"], [307, "One grid"], [308, "Complete schedule"], [309, "Earlier evidence"],
-    [310, "Sharp limits"], [311, "Conditioning"], [312, "Rare events"], [313, "Reconstruction"]
+    [310, "Sharp limits"], [311, "Conditioning"], [312, "Rare events"], [313, "Reconstruction"],
+    [314, "Earlier records"], [315, "Kernel"], [316, "Last label"], [317, "Binary event"], [318, "Earlier bit"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];
