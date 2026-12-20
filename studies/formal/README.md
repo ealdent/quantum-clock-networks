@@ -2,6 +2,8 @@
 
 These additions to the [original packages](../README.md) use Lean 4.24.0 and [Paper I’s pinned Mathlib](../../papers/cycle-obstruction/formal/lake-manifest.json). Run `python3 tools/verify.py --only lean` from the repository root after the [setup steps](../README.md#verification). The [inventory](../lean-audit.tsv) and [proof index](../../explainer/index.html#library?type=lean) give each statement, its source and its axiom dependencies.
 
+The [literature review](RELATED_WORK.md) gives the precedents, deductions and remaining questions for three results. Its [searchable version](../../explainer/index.html#literature) links each comparison to the relevant proofs.
+
 ## Ring cost
 
 [Open the proof in the reader](../../explainer/index.html#cost) · [Read the derivation](RING_COST.md) · [General Lean statements](RingResult.lean) · [Six stations](RingSixResult.lean)

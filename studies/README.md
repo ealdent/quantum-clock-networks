@@ -1,6 +1,6 @@
 # Companion studies and proof record
 
-[Open the local research guide](../explainer/index.html) · [Source register](sources.tsv) · [Lean inventory](lean-audit.tsv) · [New formal work](formal/README.md)
+[Open the local research guide](../explainer/index.html) · [Source register](sources.tsv) · [Lean inventory](lean-audit.tsv) · [New formal work](formal/README.md) · [Prior work and open questions](formal/RELATED_WORK.md)
 
 These are private research drafts. They extend the two papers in this checkout without changing either manuscript. Each imported folder preserves the supplied sources, checks, logs and original checksum manifest. The chapter numbers below refer to the guide. The manuscript links go to the original PDFs.
 

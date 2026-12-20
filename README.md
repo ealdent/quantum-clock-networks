@@ -4,6 +4,8 @@ Working drafts by [Jason Adams](https://github.com/ealdent) on relative phase, t
 
 **[Open the searchable research guide](explainer/index.html)** in a browser from a local copy of this checkout. It connects 13 manuscripts with their derivations, figures, Lean statements and proofs, check programs, reference outputs, two interactive explorers and three captioned films. Press `/` to search. The [reader instructions](explainer/README.md) include offline use and rebuild steps.
 
+[Literature and novelty](explainer/index.html#literature) compares the reference cost, three-clock agreement and distributed ring results with earlier work. It separates the Lean proofs from mathematical deductions that use published theorems.
+
 ## Papers
 
 | Paper | Question | Files |

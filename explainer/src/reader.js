@@ -159,6 +159,13 @@
     });
     $("#inventory").innerHTML = `<table><thead><tr><th>Study</th><th>Manuscript</th><th>Formal results</th><th>Programs</th></tr></thead><tbody>${inventory.join("")}</tbody></table>`;
     add("evidence", "", "guide", "Evidence and limits", $("#evidence").textContent, "Verification");
+    for (const note of data.literature) {
+      const paper = document.createElement("article");
+      paper.innerHTML = note.html;
+      const titles = $$("a[title]",paper).map(a=>a.title);
+      add(note.route, note.book, "guide", note.title,
+        [paper.textContent, ...titles].join(" "), "Literature and novelty", note);
+    }
     for (const pane of $$("#clockLab [data-pane]")) {
       add("time?lab=" + pane.dataset.pane, "time", "guide", $("h3", pane).textContent,
         pane.textContent, "Interactive clock experiment");
@@ -546,6 +553,35 @@
       <div>Related text · ${links.join(" · ")}</div>
     </aside>`;
   }
+  function relatedWork(row) {
+    const {n, title, html, tex} = row.target;
+    const notes = data.literature;
+    const menu = notes.map(item=>item.n === n ?
+      `<span aria-current="page">${esc(item.label)}</span>` : link(item.route,item.label));
+    const next = notes[n] || notes[0];
+    const prev = notes[n-2];
+    detail.innerHTML += `<nav class="paper-tabs" aria-label="Literature and novelty">${menu.join("")}</nav>
+      <div class="kicker">Related work <i></i> ${n} / ${notes.length}</div>
+      <h1>${esc(title)}</h1>
+      <article class="manuscript derivation paper-note">${html}</article>
+      <nav class="prev-next step-nav" aria-label="Literature navigation">
+        ${prev ? link(prev.route,"← "+prev.label) : link("overview","← Research guide")}
+        ${link(next.route, next.label+" →")}
+      </nav>
+      <div class="related">
+        <details class="tex"><summary>Markdown and equations</summary>${codeBlock(tex)}</details>
+        <p class="caption">${original("studies/formal/RELATED_WORK.md","Complete literature review")}</p>
+      </div>`;
+    const paper = $(".paper-note",detail);
+    const sources = $$('a[href^="https://"][title]',paper);
+    if (sources.length) {
+      const list = sources.map(a=>`<li><a href="${esc(a.href)}">${esc(a.title)} ↗</a>
+        <span>${esc(a.textContent)} · ${esc(a.hostname)}</span></li>`);
+      paper.insertAdjacentHTML("beforeend", `<section class="papers-cited">
+        <h2>Papers cited here</h2><ol>${list.join("")}</ol></section>`);
+    }
+    wrapMath();
+  }
   function derivation(row) {
     const {n, title, html, tex} = row.target;
     const {parts, start, name, file} = derivations[row.book];
@@ -760,9 +796,10 @@
 
   function openDetail(row) {
     const back = lastLibrary ? link(lastLibrary, "← Search results") : "";
-    detail.innerHTML = `<div class="crumb">${back}${link(row.book, label(row.book))}${
+    detail.innerHTML = `<div class="crumb">${back}${link(row.book || "overview", label(row.book))}${
       browse(row.book, row.type, kinds[row.type])}</div>`;
-    ({page:manuscript, guide:derivation, lean:proof, source, check, media})[row.type](row);
+    const guide = row.route.startsWith("literature") ? relatedWork : derivation;
+    ({page:manuscript, guide, lean:proof, source, check, media})[row.type](row);
     if (activeTerms.length) {
       if (row.type === "page" || row.type === "guide") {
         const found = highlight($(".manuscript",detail));
@@ -801,12 +838,20 @@
     }
     indexed = true;
   }
+  // Match the same accented Latin names that the search index folds to ASCII.
+  const variants = {};
+  for (let cp = 0xc0; cp <= 0x17f; cp++) {
+    const glyph = String.fromCodePoint(cp);
+    const key = normalize(glyph);
+    if (/^[a-z]$/.test(key)) variants[key] = (variants[key] || key) + glyph;
+  }
   function highlightRE() {
     if (!activeTerms.length) return null;
     const tokens = activeTerms.slice(0,16).sort((a,b) => b.length-a.length);
     // All tokens contain only Unicode letters and numbers after normalization.
     for (const [sym, word] of Object.entries(mathWords)) if (tokens.includes(word)) tokens.push(sym);
-    return new RegExp(tokens.join("|"), "giu");
+    const patterns = tokens.map(t => t.replace(/[a-z]/g, c => variants[c] ? `[${variants[c]}]` : c));
+    return new RegExp(patterns.join("|"), "giu");
   }
   function highlight(node) {
     const re = highlightRE();
@@ -958,7 +1003,7 @@
     for (const a of $$("#chapters a")) {
       a.removeAttribute("aria-current");
       const active = isLibrary ? (searchType === "media" ? "library?type=media" : "library") :
-        k || screen.id;
+        path.startsWith("literature") ? "literature" : k || screen.id;
       if (a.getAttribute("href") === "#" + active) {
         a.setAttribute("aria-current", "page");
         const rect = a.getBoundingClientRect();

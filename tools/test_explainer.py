@@ -18,6 +18,9 @@ def scan_routes(page):
         report = page.evaluate(r"""width => {
           const data = JSON.parse(document.getElementById("archive").textContent);
           const paths = new Map(["overview", "evidence", ...Object.keys(data.books)].map(k => [k, {}]));
+          for (const p of data.literature) {
+            paths.set(p.route, {title:p.title, parts:{".tex pre":p.tex}});
+          }
           const code = ".file-bar + pre";
           for (const section of ["ring", "emergence"]) {
             for (const p of data[section]) {
@@ -73,7 +76,7 @@ def scan_routes(page):
               checkLinks(".used-by", callers.get(check.title) || []);
             }
             if (document.documentElement.scrollWidth > innerWidth + 1) throw Error("Overflow " + path);
-            if (/^(ring|emergence)\//.test(path)) {
+            if (/^(ring|emergence)\//.test(path) || path.startsWith("literature")) {
               for (const box of view.querySelectorAll(".formula, .table-wrap")) {
                 if (box.scrollWidth > box.clientWidth + 1) throw Error("Wide equation " + path);
               }
@@ -137,7 +140,7 @@ def run(browser, url, screenshots, all_routes):
     def goto(anchor):
         page.goto(url + "#" + anchor)
         root = anchor.split("?")[0]
-        expect(find("#" + ("detail" if "/" in root else root))).to_be_visible()
+        expect(find("#" + ("detail" if "/" in root or root == "literature" else root))).to_be_visible()
         expect(find("h1:visible")).to_have_count(1)
         fit()
 
@@ -1618,6 +1621,32 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.BinaryPurity.clock")
     goto("time?lab=states")
     print("PASS: strict mixedness for the clock pair", flush=True)
+
+    goto("literature")
+    expect(find("#chapters a[aria-current]")).to_have_attribute("href", "#literature")
+    expect(find(".paper-tabs a")).to_have_count(6)
+    capture("literature")
+    refs = set()
+    for n in range(2, 8):
+        find(f'.paper-tabs a[href="#literature/{n}"]').click()
+        expect(find(f".paper-tabs [aria-current]:nth-child({n})")).to_be_visible()
+        expect(find('.paper-note a[href^="https://"]').first).to_be_visible()
+        papers = find(".papers-cited a").evaluate_all("nodes => nodes.map(a=>a.href)")
+        assert papers and set(papers) == set(find(".paper-note p a[title], .paper-note li a[title]")
+                                             .evaluate_all("nodes => nodes.map(a=>a.href)"))
+        refs.update(x.replace("arxiv.org/pdf/", "arxiv.org/abs/") for x in papers)
+    assert len(refs) == 24
+    for term, n in (("Navascues", 2), ("Barycentric programming", 3),
+                    ("2302.14066", 4), ("Svozil", 5), ("Fiurasek", 6), ("2611.14695", 7)):
+        goto("library?type=guide&q=" + term.replace(" ", "+"))
+        find(f'#results a[href="#literature/{n}"]').click()
+        expect(find(f".paper-tabs [aria-current]:nth-child({n})")).to_be_visible()
+        expect(find(".paper-note mark").first).to_be_visible()
+    find('.paper-note a[href="#proof/RingResult.six_gap"]').click()
+    expect(find("#detail .symbol")).to_have_text("RingResult.six_gap")
+    goto("literature/4")
+    expect(find(".paper-note h3").first).to_be_visible()
+    print("PASS: seven literature guides, 24 sources, title and author search, ring proof", flush=True)
 
     goto("time?lab=reservoir")
     find('[data-reservoir-kind="grouped"]').click()

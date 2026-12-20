@@ -1,0 +1,237 @@
+# Prior work and the scope of the clock results
+
+## 1. What appears new about these clock results?
+
+Three questions share a physical theme. A clock can encode information that a particular observer cannot read. The obstacle may be a conservation law, a restriction on correlations in a stationary state, or the separation of the laboratories. The three costs cannot be substituted for one another.
+
+### 1 · How much reference space?
+
+For a sharp binary measurement the [visible gap theorem](../../explainer/index.html#emergence/265) gives the exact **exponent** of the minimum independent dimension. The [lamp has rank 18](../../explainer/index.html#emergence/271). Even [two genuinely mixed inputs](../../explainer/index.html#emergence/282) cost the inverse ninth power of the error. The most promising contributions are the direct classification by visible gaps, a matching conserving construction, and the fixed-pair test under lotteries. The half-parameter rule has substantial precedent.
+
+[Measurement results and prior work](../../explainer/index.html#literature/2) · [The reduction to programming](../../explainer/index.html#literature/3) · [A sharper packing argument](../../explainer/index.html#literature/4)
+
+### 2 · Can a third observer know a shared tick?
+
+At six ticks, requiring the first two readings to agree at least 99% of the time caps three-way agreement at about 30.95%. The [entire boundary](../../explainer/index.html#emergence/105) holds for any finite memory with the stipulated additive stationarity. Three physical banks attain it. Earlier results explain the perfect endpoint and the unrestricted ceiling. A cloning calculation also recovers the shape of the curve.
+
+[Copying, privacy and stationarity](../../explainer/index.html#literature/5) · [The phase-cloning comparison](../../explainer/index.html#literature/6)
+
+### 3 · Can separated observers reach a joint measurement?
+
+With one split sensing probe per edge, the [ring proof](../../explainer/index.html#ring/1) determines the additional Bell budget for three through six stations. At six, a [positive gap](../../explainer/index.html#proof/RingResult.six_gap) excludes every three-pair layout even in the randomized closure. Related nonlocality tests, optical estimation and binary record tasks use different scores and resource accounting.
+
+[Distributed readout and its precedents](../../explainer/index.html#literature/7)
+
+### How to read this assessment
+
+This is a targeted comparison of primary sources checked in December 2026. The links open the cited papers online. The explanations, equations and local proof links work offline. The comparisons include preprints, whose claims and numbering can change. A search can miss independent results or different terminology. There is no claim of priority or independent peer review.
+
+**Lean results** are identified by links to theorems or derivations. **Deductions** apply the cited results or give separate arguments. Their scope is stated where they are used. **Open questions** include how suitable clocks, inputs, readout resources and a direction of intervention might arise together. None of these bounds proves that time itself emerges.
+
+## 2. Reference dimension under exact energy conservation
+
+The [general theorem](../../explainer/index.html#proof/ClockNetwork.RankCost.half) asks for a **single prescribed** yes projector $P$ on a finite system with Hamiltonian $H$. Let $r$ be the rational rank of the differences $x-y$ with $\Pi_xP\Pi_y\ne0$. Charge the independent reference dimension, allow arbitrary finite spectra, require a conserved joint effect, and bound the additive probability error on every input. The least dimension scales as $\Theta(\varepsilon^{-r/2})$ for this fixed problem.
+
+### What conservation and reference frames already imply
+
+* [Marvian and Spekkens · 1212.3378](https://arxiv.org/pdf/1212.3378 "An information-theoretic account of the Wigner-Araki-Yanase theorem") connect the Wigner–Araki–Yanase obstruction to programming symmetric copies of a measurement. Their exact no-programming perspective is the starting point for the [approximate reduction](../../explainer/index.html#literature/3).
+* [Navascués and Popescu · 1211.2101](https://arxiv.org/abs/1211.2101 "How energy conservation limits our measurements") characterize energy-constrained measurements and explicitly discuss state discrimination. For a qubit, Eq. (33) gives the worst measurement-set distance with $D$ available battery levels as $[1-\cos(\pi/(D+1))]/2$. This already exhibits the inverse-square error and hence the inverse-square-root dimension law in the one-gap setting.
+* [Miyadera, Loveridge and Busch · 1510.02063](https://arxiv.org/abs/1510.02063 "Approximating relational observables by absolute quantities: A quantum accuracy-size trade-off"), Theorem 2, relate the error of an invariant joint approximation to the commutator, unsharpness and number spread. Spread and dimension are different resources. A two-level reference can have arbitrarily large spread while missing a required energy difference.
+* [Gendra and colleagues · 1406.2218](https://arxiv.org/abs/1406.2218 "Probabilistic Metrology Attains Macroscopic Cloning of Quantum Clocks") use integer coordinates in rationally independent energy units for clock estimation and cloning. Their copy number plays a different role from the dimension of a conserved reader. The lattice technique has clear precedent.
+* [Castellano and colleagues · 2509.01515](https://arxiv.org/abs/2509.01515 "The entropic coherence is a necessary resource for non-energy preserving gates"), Eqs. (7)–(8), bound entropic coherence in a battery implementing a gate under energy conservation. Their $r_2$ uses energies reachable by a gate and its adjoint on an enlarged system (Definition 13). They use worst-case infidelity and strengthen their bound for proportionate batteries. The visible-block rank here is defined directly on a measurement.
+
+### Programming results narrow the claim
+
+[D’Ariano and Perinotti · quant-ph/0410169](https://arxiv.org/abs/quant-ph/0410169 "Efficient universal programmable quantum measurements") construct efficient universal programmable measurements. [Pérez-García · quant-ph/0602084](https://arxiv.org/abs/quant-ph/0602084 "Optimality of programmable quantum measurements") gives packing lower bounds for universal measurements, including linear growth in inverse error for a qubit. [Yoshida, Soeda and Murao · 2401.10137](https://arxiv.org/abs/2401.10137 "Universal adjointation of isometry operations using conversion of quantum supermaps"), Corollary 15, give a universal rank-$k$ binary projective programming upper bound with log-cost coefficient $k(d-k)$ in dimension $d$. The full family of rank-$k$ projectors has $2k(d-k)$ real parameters. A fixed projector translated by time can explore a much smaller family.
+
+[Yang, Renner and Chiribella · 2007.10363](https://arxiv.org/abs/2007.10363 "Optimal universal programming of unitary gates") prove the leading universal unitary programming law and conjecture the general half-parameter coefficient in Eq. (11). [Hashimoto, Yoshida and Murao · 2611.02441](https://arxiv.org/abs/2611.02441 "Barycentric programming: Classical realization of programs for universal quantum processors"), Theorem 1, establish that leading coefficient for smooth compact families of unitary channels. The connection here is close enough to [derive a lower bound directly](../../explainer/index.html#literature/3).
+
+### What the local proof adds
+
+The [spectral block criterion](../../explainer/index.html#proof/ClockNetwork.RankCost.criterion) handles degeneracies. A [direct displacement proof](../../explainer/index.html#emergence/266) gives a constant-factor bound. A [commuting split](../../explainer/index.html#emergence/267) and [compression by exact energy](../../explainer/index.html#emergence/268) achieve it with a conserving device. A generic processor need not respect this conservation law. The [zero-rank case](../../explainer/index.html#proof/ClockNetwork.RankCost.perfect_iff) characterizes exact finite readout.
+
+The [clock calculation](../../explainer/index.html#proof/ClockNetwork.RankCost.complete) connects that statement to 18 explicitly certified independent transitions. [Two fixed states](../../explainer/index.html#proof/ClockNetwork.BinaryPurity.clock) retain the exponent even with a random reference dimension and equal priors. Approximating the statistics on just two inputs need not approximate the full translated measurement, so the programming comparison alone does not give this last result.
+
+**Open.** What is the optimal leading constant? What changes when the allowed spectra, the work of preparing the inputs, or the physical implementation of the joint effect are restricted?
+
+## 3. From a conserved reader to a programmable reflection
+
+**Deduction.** The leading dimension lower bound has a second explanation. A conserved reader contains a processor for a whole family of reflections. The argument below uses the hypotheses of [the rank theorem](../../explainer/index.html#emergence/265). Its channel and manifold steps are separate from the Lean proof by energy shifts.
+
+### How many parameters are really programmed?
+
+Let $U_t=e^{-itH}$ and $V_t=e^{-itG}$ rotate the system and its reference. Exact conservation means that the joint effect $T$ commutes with $U_t\otimes V_t$. If reference $a$ gives an effect $E$ within $\varepsilon$ of $P$ in operator norm, reference $V_ta$ gives $U_tEU_t^\dagger$ within the same error of $P_t=U_tPU_t^\dagger$. The norm bound follows by testing every unit vector against the Hermitian difference.
+
+In energy blocks each visible entry acquires the phase $e^{-it(x-y)}$. Choose a rational basis of the visible differences and clear denominators. Every gap has an integer vector $k$ in $r$ independent units. The time trajectory is dense in the resulting phase torus by simultaneous approximation. See the [local phase-density lemma](../../explainer/index.html#proof/ClockNetwork.Density.uniform). The visible vectors span $r$ directions, so the common kernel of their characters is finite. Indeed, $r$ independent rows already give a nonsingular integer matrix.
+
+The orbit closure of the projector is a smooth compact homogeneous space of dimension $r$. Passing from a projector to the **channel** of its reflection $R=I-2P$ identifies at most a projector and its complement. Two Hermitian unitaries differing by a phase can only differ by sign. Equivalently, take the torus orbit in the projective unitary group. Its stabilizer is still finite. For each limit point choose a convergent subsequence of reference states in finite dimension. Continuity gives a program there too. No continuous choice of program is required.
+
+### Why the channel error stays linear
+
+For the joint effect put $B=\sqrt{T(I-T)}$ and use the fixed auxiliary qubit to form
+$$
+ Q=\begin{pmatrix}T&B\\B&I-T\end{pmatrix},
+ \qquad W=I-2Q.
+$$
+Because $B$ commutes with $T$ we have $Q^2=Q=Q^\dagger$. The processor applies the fixed unitary $W$. Its initialized qubit is part of the processor. Only the $D$-dimensional reference varies.
+
+Write $J$ for adjoining that program and the zero qubit. For one target let $A=J^\dagger WJ=I-2E$. Then $\|A-R\|\le 2\varepsilon$ and $\|A\|\le1$. Split $WJ=JA+L$ with $J^\dagger L=0$. The leakage satisfies
+$$
+ \|L\|^2=\|I-A^\dagger A\|\le4\varepsilon .
+$$
+Tracing out the program and qubit kills both cross terms. Even with an untouched ancillary system, replacing the branch $A$ by $R$ changes the output by at most $2\|A-R\|$ in trace norm. The discarded branch contributes at most $\|L\|^2$. Thus the channel error in **half** diamond norm is at most $4\varepsilon$. A square-root loss at this step would give the wrong exponent. For a mixed program the same reasoning adjoins an untouched purification only for the analysis, leaving the processor input dimension unchanged.
+
+### Exactly what the cited theorem gives
+
+[Hashimoto, Yoshida and Murao · 2611.02441](https://arxiv.org/abs/2611.02441 "Barycentric programming: Classical realization of programs for universal quantum processors"), Theorem 1, Eq. (2), assume a compact boundaryless $C^3$ family in $PU(d)$ with $\nu\ge1$ parameters. For small half-diamond error $\eta$, put $h=\log_2(1/\eta)$. Their lower and upper bounds on optimal program bits are
+$$
+ \tfrac{\nu}{2}h-\tfrac{3\nu}{2}\log_2 h-O(1)
+$$
+and $(\nu/2)h+O(1)$, respectively. Apply the lower bound with $\nu=r>0$ and $\eta=4\varepsilon$. This already forces the leading coefficient $r/2$. Its logarithmic correction still permits a smaller dimension by a power of the logarithm. Their unrestricted upper bound does not construct a conserving reader.
+
+[The next argument](../../explainer/index.html#literature/4) addresses that correction. The formal [lower](../../explainer/index.html#proof/ClockNetwork.RankCost.lower) and [upper](../../explainer/index.html#proof/ClockNetwork.RankCost.upper) bounds in this repository use neither programming theorem.
+
+## 4. Can a finite packing remove the logarithmic gap?
+
+**Separate deduction from prior methods.** A constant probability of identifying one of many equally likely programs suffices for a dimension bound. The argument uses a different final decoding estimate from the communication bound in the cited proof. No improvement in the physical recycling error is assumed.
+
+### A one-use dimension test
+
+Suppose $N$ equiprobable messages arrive as density matrices $\sigma_i$ in dimension $D$. Every fixed decoder followed by a guess induces effects $F_i$ on that register with $\sum_i F_i\le I$. Since $0\le\sigma_i\le I$,
+$$
+ p_{\mathrm{hit}}=\frac1N\sum_i\operatorname{tr}(F_i\sigma_i)
+ \le\frac{D}{N}.
+$$
+Fixed work space independent of the sender can be absorbed into the decoder. The bound concerns a single transmitted register with no pre-shared side information.
+
+### Use the two estimates already in the supplement
+
+[Hashimoto, Yoshida and Murao · supplement S7](https://arxiv.org/pdf/2611.02441 "Barycentric programming: Classical realization of programs for universal quantum processors") use the following two lemmas for a fixed positive-dimensional patch of their family. Their subsequent step uses [Yang, Chiribella and Hayashi · 2002.06840](https://arxiv.org/abs/2002.06840 "Communication Cost of Quantum Processes"), Theorem 1. We can instead test a finite grid.
+
+1. **Lemma S16.** In a fixed $\nu$-dimensional coordinate box a parallel $m$-query estimator has uniform mean squared Euclidean error at most $C/m^2$ for large $m$. Take a grid of spacing $K/m$ in a smaller box. It contains $N=\Omega(m^\nu)$ points. Nearest-grid decoding is correct within half that spacing. Markov's inequality bounds the failure probability by $4C/K^2$. Fix $K$ large enough that this is at most $1/4$.
+2. **Lemma S17.** One program of half-diamond error $\eta$ can simulate the parallel channel with full diamond error at most $4\sqrt2\,m\sqrt\eta$. This recycling lemma is based on [Yang, Renner and Chiribella](https://arxiv.org/abs/2007.10363 "Optimal universal programming of unitary gates"). Take $m=\lfloor a/\sqrt\eta\rfloor$ with $a>0$ fixed small enough for that bound to be at most $1/4$. The probability of a correct guess falls by at most $1/4$, conservatively.
+
+The resulting single decoder identifies a grid point with probability at least $1/2$. Thus $D\ge N/2=\Omega(\eta^{-\nu/2})$. With the cited upper bound this would give program cost $(\nu/2)\log_2(1/\eta)+O(1)$ throughout the stated smooth-family setting. The constant success test avoids demanding an error tending to zero **in the decoded message**. The simulated channel still starts from a processor whose error tends to zero.
+
+### A check specific to the clock reflection
+
+There is also a direct reuse calculation for the [dilated measurement](../../explainer/index.html#literature/3). On any input, including a spectator, the squared operator distance between the real and ideal initialized isometries is
+$$
+ \|WJ-JR\|^2
+ =\|2I-R^\dagger A-A^\dagger R\|
+ \le4\varepsilon .
+$$
+Reuse the same reference and auxiliary qubit. In a telescoping comparison let the earlier calls be ideal, so the program entering the differing call is still initialized. Each replacement costs at most $2\sqrt\varepsilon$ in vector norm. Later unitaries preserve the bound. Purifying the controls and stored outcomes covers adaptive queries. After $m$ uses any event probability changes by at most $2m\sqrt\varepsilon$.
+
+[Haah, Kothari, O’Donnell and Tang · 2302.14066](https://arxiv.org/abs/2302.14066 "Query-optimal estimation of unitary channels in diamond distance"), Theorem 1.1, estimate a fixed-dimension unitary channel to full diamond distance $3s$ with probability at least $2/3$ using $O(1/s)$ forward queries. In a small smooth chart of the reflection orbit, coordinate and channel distances are locally comparable. The derivative is injective there, and all norms on the finite-dimensional channel space are equivalent. A packing at separation greater than $6s$ has order $s^{-r}$ points. Set $s=K\sqrt\varepsilon$ with $K$ sufficiently large. The total replacement cost is at most $1/6$, so the same dimension test again yields order $\varepsilon^{-r/2}$.
+
+The deductions here concern readers that approximate a full sharp measurement or processors satisfying the cited hypotheses. They do not assume that the reference survives indefinitely. These arguments are reasoned comparisons awaiting independent review, separate from the [Lean proof of the two-state bound](../../explainer/index.html#proof/ClockNetwork.BinaryStates.every_rank).
+
+## 5. Who can know a shared clock reading?
+
+Two stationary clocks can match exactly and still leave a third observer unable to predict their common label. The [local result](../../explainer/index.html#emergence/102) goes further. It determines the largest **unconditional** three-way agreement at every allowed error in matching the first two clocks.
+
+Let $S=\Pr(A=B)$ and $T=\Pr(A=B=C)$. Each bank has $d\ge2$ Fourier labels and nonzero energy spacing. Its detector produces an independent uniform fallback outside the designated subspace. The Hamiltonians of the two banks and an arbitrary finite memory add. The joint state is stationary, and the memory measurement is arbitrary but cannot see either reported label.
+
+### Earlier timing and privacy questions
+
+[Janzing and Beth · quant-ph/0112138](https://arxiv.org/abs/quant-ph/0112138 "Quasi-order of clocks and synchronism and quantum bounds for copying timing information") order clocks by their timing resources and bound copying through Fisher timing information. [Marvian and Spekkens · 1812.08766](https://arxiv.org/abs/1812.08766 "A no-broadcasting theorem for quantum asymmetry and coherence and a trade-off relation for approximate broadcasting") prove a no-broadcasting theorem for asymmetry in finite systems, including an approximate tradeoff for symmetric dynamics. Those are restrictions on transformations. Here the optimization runs over stationary joint states and final measurements.
+
+[Svozil · Entropy 28, 307](https://doi.org/10.3390/e28030307 "Certified Private Relational Time from Entanglement") studies a coincidence clock made from entangled pairs and proposes a Bell-based privacy test using multiple settings. Its synchronization statistic and adversary assumptions differ from the additive Hamiltonian and fixed detectors here. The broad idea of private relational time has precedent.
+
+### A second route to the perfect endpoint
+
+**Deduction using [Zhu · 2003.02103](https://arxiv.org/abs/2003.02103 "Zero Uncertainty States in the Presence of Quantum Memory"), Theorem 1.** Perfect agreement eliminates the uniform fallback. Each bank is then supported on its $d$ clock levels. The reduced state of the two banks is stationary, since tracing out the memory removes its simultaneous unitary rotation. They agree perfectly in the chosen basis and also in a common time translate of the two bases.
+
+Take a rotation by half the interval between two neighboring Fourier ticks. In the overlap of the original and rotated bases the geometric sum has a nonzero numerator and no vanishing denominator. Every entry is nonzero. The transition graph on the first bank is therefore connected. The second bank predicts either basis perfectly when told which one to use. Zhu's irreducibility criterion yields maximal entanglement. With equal support dimensions the two-bank state must be pure, hence factors from any observer. Its labels are uniform. This gives $T=1/d$. The [direct clock proof](../../explainer/index.html#emergence/98) additionally identifies the synchronized state using the two possible ordinary energy differences of each residue.
+
+### What is tight away from perfection?
+
+[Lean proves attainment and optimality](../../explainer/index.html#proof/ClockNetwork.Witness.best_exists) for the whole constraint $S\ge b$. With six labels the [certificates](../../explainer/index.html#proof/ClockNetwork.Witness.six_certificates) give
+
+| Minimum pair agreement | Optimal three-way probability |
+|---|---|
+| None | $3/4$ |
+| $99/100$ | $[0.30946712,0.30946713]$ |
+| $1$ | $1/6$ |
+
+A fixed minimum $S$ does not mean that disputed trials are discarded. The conditional score among agreeing trials would be $T/S$. Guessing a single clock without requiring the other to agree is a third objective. A [relative offset](../../explainer/index.html#emergence/88) can still be recorded.
+
+The strongest candidate contribution is the tight frontier for **arbitrary finite observer memory**, including leakage outside the clock subspaces and [attainment by three ordinary banks](../../explainer/index.html#emergence/106). The [cloning comparison](../../explainer/index.html#literature/6) narrows the novelty of the formula alone. A stationary record also does not specify a physical process that wrote it.
+
+[Move the agreement threshold](../../explainer/index.html#time?lab=triple) · [Energy cost of a readable record](../../explainer/index.html#emergence/99)
+
+## 6. A phase-cloning problem with the same frontier
+
+**Deduction, with a different operational interpretation.** For the usual one-parameter phase states, probabilistic cloning from one copy to two gives the same boundary between one designated output fidelity and joint fidelity. The clock experiment itself does not herald or discard trials.
+
+### Which cloning problem?
+
+Use $|\theta\rangle=d^{-1/2}\sum_{j=0}^{d-1}e^{ij\theta}|j\rangle$, with the phase uniform on the circle. Allow a successful branch of a quantum operation, with positive average success and no lower requirement on that probability. Average the unnormalized fidelities and divide by the average success. Score the first clone alone, or both together against the product of two target states. The task has one continuous phase. It differs from copying an arbitrary qudit or a family with independently variable phases.
+
+[Fiurášek · quant-ph/0403165](https://arxiv.org/abs/quant-ph/0403165 "Optimal probabilistic cloning and purification of quantum states"), Eq. (14), optimizes a probabilistic fidelity by the largest generalized eigenvalue of the target and success matrices. [Chiribella, Yang and Yao · 1304.2910](https://arxiv.org/abs/1304.2910 "Quantum replication at the Heisenberg limit") describe energy filtering and shifting for replicating quantum clocks. Here is the specialization and the extension to two scores.
+
+### The normalized Choi state
+
+Take the unnormalized Choi matrix $J$ of the successful branch, with input leg first. The average success is $\operatorname{tr}J/d$. Use $\rho=J/\operatorname{tr}J$. Conversely any density matrix on these three $d$-dimensional spaces can be scaled to a trace-nonincreasing operation, since a sufficiently small multiple has output partial trace bounded by identity. There is no trace-preserving constraint on the successful branch.
+
+Let $P_\theta=|\theta\rangle\langle\theta|$. In this convention the two fidelities are the expectations in $\rho$ of
+$$
+ \begin{aligned}
+ S_{\mathrm{op}}&=d\int P_\theta^{\mathsf T}\otimes P_\theta\otimes I\,d\mu,\\
+ T_{\mathrm{op}}&=d\int P_\theta^{\mathsf T}\otimes P_\theta\otimes P_\theta\,d\mu ,
+ \end{aligned}
+$$
+where $\mu$ is normalized uniform phase measure. The transpose is important. It supplies the negative sign on the input energy. Phase averaging keeps exactly the blocks with constant $\ell=j+k-i$ for input index $i$ and outputs $j,k$. Twirling $\rho$ into those blocks preserves both scores and gives phase-independent success. On a stationary state in these ladders, the $d$ equally spaced Fourier samples give the same averages as the integral, since all simultaneous rotations give the same probability. Thus the scores coincide with $S,T$ on the three sharp clock subspaces.
+
+### The unrestricted ceiling
+
+In each block $T_{\mathrm{op}}$ is an all-ones matrix divided by $d^2$. Its top eigenvalue is the number of triples divided by $d^2$. The multiplicities of the two output energies $j+k$ form the triangle $1,2,\ldots,d,\ldots,2,1$. Each block selects a window of $d$ consecutive weights, padded with zeros. A central window maximizes the sum. This gives $3/4$ at even $d$ and $3/4+1/(4d^2)$ at odd $d$. This endpoint already follows from the cited optimization. It should carry little weight in a priority argument.
+
+### Why the whole curve also appears
+
+At fixed $\ell,k$ the group size is $m_k=\max(0,d-|\ell-k|)$. On that group $S_{\mathrm{op}}$ is the all-ones matrix divided by $d$. Both score operators annihilate components perpendicular to the group sums. In the normalized uniform group basis put $\alpha_k=m_k/d$ and $v_k=\sqrt{\alpha_k}$. The two matrices reduce to
+$$
+ S_{\mathrm{op}}=\operatorname{diag}(\alpha_k),\qquad
+ T_{\mathrm{op}}=vv^\dagger/d .
+$$
+For every nonnegative weight multiplying $S_{\mathrm{op}}$, a largest eigenvector of the weighted sum can be taken nonnegative by replacing amplitudes by their magnitudes. The central block has the $d$ largest multiplicities, hence dominates any other block after sorting. Zero-size groups can be omitted.
+
+For normalized amplitudes $x_k$ there set $r_k=\sqrt{\alpha_k}x_k$. Then
+$$
+ \sum_k r_k^2/\alpha_k=1,\qquad S=\sum_k r_k^2 ,
+$$
+$$
+ T=\frac1d\left(\sum_k r_k\right)^2 .
+$$
+The multiset of central group sizes equals the list $\max(q,d-q)$ from [the stationary proof](../../explainer/index.html#emergence/103). The same [supporting lines](../../explainer/index.html#emergence/105) and [attaining amplitudes](../../explainer/index.html#emergence/106) therefore give the full boundary. The two-score calculation here goes beyond the single fidelity optimized in Eq. (14).
+
+**Scope.** The Choi comparison concerns three sharp $d$-level ladders. The Lean bound additionally handles arbitrary finite memory spectra and measurements, mixtures, and the specified fallback of the physical bank detectors. Identifying a normalized Choi state with a stationary state proves an equality of scores. It does not turn the clock experiment into a cloning machine or make the heralded operation deterministic.
+
+## 7. What does a distributed ring receiver cost?
+
+The [ring study](../../explainer/index.html#cost) counts **additional** ideal Bell pairs needed to match the performance of a joint receiver on every edge. The single-excitation probes already distributed for sensing are part of the input. Counting them again would change the question.
+
+### The experiment being compared
+
+Each edge has one balanced probe split between its endpoints. Each station encodes one independent uniform phase. The Bell resources are assigned before readout and carry no unknown phase. The stations then use local operations and classical communication (LOCC). They report one angle per edge. Score the cosine of the angular error, averaged over the prior and **all** trials. Simultaneously reaching the joint optimum requires every edge to reach
+$$
+ M_N=\tfrac12+(\sqrt2-1)2^{1-N}.
+$$
+[One joint measurement](../../explainer/index.html#proof/RingResult.greatest) does this. A local protocol is free to use a different measurement with the same scores.
+
+### What earlier experiments and theorems cover
+
+* [Bandyopadhyay, Brassard, Kimmel and Wootters · 0809.2264](https://arxiv.org/abs/0809.2264 "Entanglement Cost of Nonlocal Measurements") price exact nonlocal measurements on separated particles. Implementing a prescribed measurement on arbitrary inputs can be more restrictive than optimizing a simultaneous score on this ensemble.
+* [Abiuso and colleagues · 2108.01726](https://arxiv.org/abs/2108.01726 "Single-photon nonlocality in quantum networks") show network nonlocality with single-photon entanglement in a triangle. That experiment tests correlations. Here the parties may exchange classical messages and are scored on inferred continuous phases.
+* [Cohen · 1912.02330](https://arxiv.org/abs/1912.02330 "Local approximation of multipartite quantum measurements") gives a geometric necessary condition for local approximation of a multipartite measurement. The [ring argument](../../explainer/index.html#ring/13) takes a closure in the finite vector of scores, allowing the measurements, outcome sets and protocols to vary. Excluding a single candidate POVM would be insufficient.
+* [Zhang and Jennewein · 2501.16670](https://arxiv.org/abs/2501.16670 "Criteria for optimal entanglement-assisted long baseline telescopy") analyze entanglement-assisted telescopy under superselection rules using quantum Fisher information. That local estimation metric differs from an unconditional mean cosine under a global prior.
+* [Miao · 2611.14695](https://arxiv.org/abs/2611.14695 "Faithful filtering of constrained quantum records: Local limits and collective advantage from loops") finds a loop advantage for heralded filtering of binary parity records with zero false positives. [Miao · 2611.14295](https://arxiv.org/abs/2611.14295 "Reading long-range information from a separable quantum record requires entangled measurements") studies binary inference from separable bond records on a square lattice. Both address collective readout advantages. The present task uses split coherent probes and prices the entanglement needed to attain a vector of continuous estimation scores.
+
+### What is established here
+
+[The physical reduction](../../explainer/index.html#ring/3) starts with the local apparatus. [The continuous-outcome replacement](../../explainer/index.html#ring/4) preserves scores. The budget applies on each run, including in a random mixture of layouts. [The cutoff](../../explainer/index.html#ring/13) assigns zero to unfinished runs. [The record theorem](../../explainer/index.html#ring/14) also treats measurable reports on a full record with the specified finite-prefix realizations.
+
+[Lean gives both thresholds](../../explainer/index.html#proof/RingResult.through_six) for each ring of three through six stations. The costs are respectively one, two, three and four pairs. For six stations, [every allocation of at most three pairs](../../explainer/index.html#proof/RingResult.six_physical_gap) has a uniform positive mean deficit. The [randomized closure](../../explainer/index.html#proof/RingResult.six_gap) still has a positive deficit. The [finite construction](../../explainer/index.html#ring/12) reaches the joint value with four. [Explore all 680 three-pair multisets](../../explainer/index.html#ring/15).
+
+**Candidate contribution.** The precise extra Bell cost for this simultaneous task, including the six-site obstruction under limits. The proof gives existence of a positive deficit, without estimating its size. [The general bounds](../../explainer/index.html#proof/RingResult.interval) still leave four or five pairs at seven stations. There is no conclusion that every ring needs $N-2$. Postselection, different priors, different probes and a budget imposed only in expectation require separate analysis.

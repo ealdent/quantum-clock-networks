@@ -6930,7 +6930,7 @@ Each integer $z_j$ lies between $-wn$ and $wn$. So there are [at most](../../exp
 
 ### What compression keeps
 
-At each occupied energy take the component of the product reference vector there. Associate **one** basis vector of the smaller reference to its normalized direction. Assign it the same energy and the norm of that component as amplitude. The resulting [isometry](../../explainer/index.html#proof/ClockNetwork.RankCost.embed) maps the smaller state to the original state and intertwines both Hamiltonians. Pulling back the joint effect through this isometry preserves positivity, the upper bound by identity, conservation and every input probability. See the [compression argument](../../explainer/index.html#emergence/197). The large product is used to define the smaller device.
+At each occupied energy take the component of the product reference vector there. Associate **one** basis vector of the smaller reference to its normalized direction. Assign it the same energy and the norm of that component as amplitude. The resulting [isometry](../../explainer/index.html#proof/ClockNetwork.Compressed.isometry) maps the smaller state to the original state and [intertwines the two reference Hamiltonians](../../explainer/index.html#proof/ClockNetwork.Compressed.transfer). Pulling back the joint effect through this isometry preserves positivity, the upper bound by identity, conservation and every input probability. See the [compression argument](../../explainer/index.html#emergence/197). The large product is used to define the smaller device.
 
 **Files** [ClockRankCostIntegral.lean](ClockRankCostIntegral.lean) · [ClockRankCostBox.lean](ClockRankCostBox.lean) · [ClockRankCostCount.lean](ClockRankCostCount.lean)
 

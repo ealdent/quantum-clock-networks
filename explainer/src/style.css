@@ -224,6 +224,15 @@ sup,sub { line-height:0; }
 .derivation > p:first-child { color:#355754; font:400 1.13rem/1.6 var(--sans); }
 .derivation h3 { margin:1.35em 0 .5em; font-size:1.68rem; color:var(--deep); }
 .derivation a { overflow-wrap:anywhere; }
+.paper-tabs { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 28px; font:600 13px/1.25 var(--sans); }
+.paper-tabs > * { border:1px solid var(--line); border-radius:6px; padding:7px 10px; text-decoration:none; }
+.paper-tabs a:hover { background:var(--pale); }
+.paper-tabs span { background:var(--sea); color:white; border-color:var(--sea); }
+.paper-note li+li { margin-top:.75em; }
+.papers-cited { margin-top:34px; padding-top:2px; border-top:1px solid var(--line); }
+.papers-cited ol { padding-left:22px; color:var(--sub); font:500 .94rem/1.5 var(--sans); }
+.papers-cited li { padding-left:5px; }
+.papers-cited span { display:block; margin-top:2px; font-size:.85rem; }
 .step-nav + .related p { display:block; }
 .step-nav + .related p a { margin-right:6px; }
 .step-nav + .related .caption { margin-top:16px; }

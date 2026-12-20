@@ -79,7 +79,7 @@
   <aside class="callout">
     <h3>What would settle the remaining questions?</h3>
     <p>A receiver attaining the analytic triangle bound, or a tighter obstruction, would narrow the gap between the protocol and the ceiling. <a href="#ring/15">The six-station proof</a> establishes the fourth exact cost. Seven stations now pose the next question. Can four Bell pairs attain the joint score, or do we need five? For time, <a href="#emergence/80">a local detector</a> recovers a clock from two stationary rings. How strong can the signal be if each observer has access to only a few sites? What selects the preparation and the readout?</p>
-    <a href="#evidence">See the verification record →</a>
+    <div class="resource-links"><a href="#literature">What appears new?</a><a href="#evidence">See the verification record →</a></div>
   </aside>
 </section>
 
@@ -157,6 +157,7 @@
   <p>Use one balanced probe per edge and one independent uniform phase per station. After encoding, stations can process their local qubits and exchange classical messages. Count extra, preassigned ideal Bell pairs. Every trial counts toward the mean cosine of the angle error on each edge.</p>
   <p><i>R</i><sub>N</sub> allows limits of randomized score vectors. <i>R</i><sub>N</sub><sup>fin</sup> requires one finite protocol. For N = 3, 4, 5 and 6 the two costs are <a href="#proof/RingResult.through_six">1, 2, 3 and 4</a>. Seven stations still allow four or five pairs. <a href="#readout">Compare with Paper II</a>.</p>
 
+  <p class="prior"><a href="#literature/7">Compare prior work</a> on measurement costs, single photons, asymptotic LOCC and loop readout.</p>
   <h2>Why the sixth station changes the proof</h2>
   <p>For six stations the general bound leaves a choice between three pairs and four. The <a href="#proof/RingResult.six_threshold">six-station theorem</a> rules out three. Of 680 ways to place the pairs, 504 leave every Bell-connected group blind to some edge. Another 144 reduce to earlier arguments. Just <strong>32 placements in five shapes</strong> need new proofs.</p>
   <section id="sixLab" class="experiment" aria-labelledby="sixTitle">
@@ -302,6 +303,7 @@
   <h1>What can a stationary state tell us about time?</h1>
   <p class="summary">A state with one exact energy can contain two clocks whose readings agree perfectly. Each reading tells you where the other clock is in its own quantum evolution. <a href="#time?lab=register">Try the six-tick clock.</a> It has no preferred direction of time.</p>
   <p>Imagine finding six silent clocks and a few bits of memory. Could you tell which clock wrote first? The earlier <a href="#page/time/13">circuit example</a> supplied the sequence. The new experiment supplies the same local writing rule everywhere and asks which orders survive in a stationary ground state.</p>
+  <div class="resource-links"><a href="#literature/2">Energy conservation and reference cost</a><a href="#literature/5">Stationary clocks and privacy</a><a href="#literature/6">Phase cloning</a></div>
   {{CLOCKLAB}}
   <h2>How much clock makes six ticks?</h2>
   <p>Put five rings on each side. Give each ring the same two energy levels. Share five excitations between the sides in a coherent sum, with zero through five on the right. All six possibilities have <a href="#emergence/85">the same total energy</a>. The rings can be uncoupled while they keep time.</p>
@@ -766,10 +768,11 @@
   <div class="kicker">Reading the evidence</div>
   <h1>What has actually been verified?</h1>
   <p class="lead">The collection contains two working papers and eleven companion manuscripts. Treat the proposed contributions as candidates for review. A Lean check establishes the stated implication with its hypotheses. A numerical match tests a particular instance.</p>
+  <p><a href="#literature">Compare the three main results with prior work.</a> The review distinguishes the local Lean proofs from separate deductions using the cited papers.</p>
   <h2>Four different kinds of evidence</h2>
   <dl class="terms">
     <dt>Manuscript</dt><dd>All {{PAGES}} pages are represented by sections reflowed from the local LaTeX. Read the source or linked PDF for exact typography, numbering, figures and author notes. The short guides are editorial summaries. The <a href="#ring/1">ring proof</a> adds {{PARTS}} sections and the <a href="#emergence/1">stationary clock study</a> adds {{STEPS}}, separate from the archived pages.</dd>
-    <dt>Formal proof</dt><dd>Lean 4.24.0 compiled all {{MODULES}} source modules with warnings as errors and loaded them together under <code>--trust=0</code>. The index counts {{NAMED}} named theorems and lemmas, including {{PRIVATE}} private helpers. Of these, {{PURE}} have no axiom dependencies. The rest use subsets of propositional extensionality, classical choice and quotient soundness. No extra axiom or admitted proof was found. The {{LINKS}} links under <strong>Uses</strong> and <strong>Used by</strong> trace connections between named results in the checked declarations.</dd>
+    <dt>Formal proof</dt><dd>The collection has {{MODULES}} source modules. Verification uses Lean 4.24.0 with warnings as errors. Checkpoints recompile changed modules and affected dependents. Milestone audits compile every module from source and load them together under <code>--trust=0</code>. The index counts {{NAMED}} named theorems and lemmas, including {{PRIVATE}} private helpers. Of these, {{PURE}} have no axiom dependencies. The rest use subsets of propositional extensionality, classical choice and quotient soundness. No extra axiom or admitted proof was found. The {{LINKS}} links under <strong>Uses</strong> and <strong>Used by</strong> trace connections between named results in the checked declarations.</dd>
     <dt>Computation</dt><dd>All {{CHECKS}} programs passed. Six reference comparisons differed in final digits. Five are <a href="#library?book=internal&amp;type=check">internal-intervention calculations</a> involving numerical diagonalization or logarithms. The largest absolute change across those five was below 4 × 10⁻¹². The maximum discrepancy printed by <a href="#check/loops/check_swap">check_swap</a> was 4.72 × 10⁻¹⁶ here and 4.16 × 10⁻¹⁶ in the archive, both below 2 × 10⁻¹². Output panels preserve the supplied references. The programs use synthetic data or explicit mathematical inputs.</dd>
     <dt>Illustration</dt><dd>The diagrams, sliders, two original explorers and three captioned films explain the models. They supply no experimental validation. The films focus on the phase puzzle and simplify the proof.</dd>
   </dl>

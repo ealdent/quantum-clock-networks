@@ -186,33 +186,62 @@ def modules():
     return result
 
 
+def numbered_notes(filename):
+    source = (ROOT / "studies/formal" / filename).read_text()
+    chunks = re.split(r"^## (\d+)\. (.+)$", source, flags=re.M)
+    for n, (num, title, body) in enumerate(zip(chunks[1::3], chunks[2::3], chunks[3::3]), 1):
+        if int(num) != n:
+            raise ValueError(f"Expected consecutive sections in {filename}")
+        yield n, title, body
+
+
+def note(path, n, title, body, *, citations=False):
+    md = body.strip().replace("../../explainer/index.html#", "#")
+    result = subprocess.run(["pandoc", "--sandbox", "-f", "markdown-raw_html",
+                             "-t", "html5", "--math-method=mathml", "--wrap=none"],
+                            input=md, text=True, capture_output=True, check=True)
+    if result.stderr:
+        raise ValueError(f"{path} section {n}: {result.stderr}")
+    html = re.sub(r' id="[^"]+"', "", result.stdout.strip())
+    html = html.replace(' xmlns="http://www.w3.org/1998/Math/MathML"', "")
+    if re.search(r'<(?:embed|script|object|iframe|form|img)\b', html):
+        raise ValueError(f"Unexpected markup in {path} section {n}")
+    for target in re.findall(r'href="([^"]*)"', html):
+        if target.startswith("#"):
+            continue
+        if not citations or not re.fullmatch(
+            r"https://(?:arxiv\.org/(?:abs|pdf)/(?:quant-ph/)?[\d.]+|doi\.org/10\.\d+/[\w.-]+)", target
+        ):
+            raise ValueError(f"Unexpected link in {path} section {n}: {target}")
+    return dict(n=n, title=title, tex=md, html=html)
+
+
+def literature():
+    filename = "RELATED_WORK.md"
+    labels = [("", "Overview"), ("time", "Measurement cost"), ("time", "Reflections"),
+              ("time", "Packing"), ("time", "Agreement"), ("time", "Phase cloning"),
+              ("cost", "Ring readout")]
+    result = []
+    for (book_key, label), (n, title, body) in zip(labels, numbered_notes(filename), strict=True):
+        entry = note(filename, n, title, body, citations=True)
+        result.append(dict(entry, book=book_key, label=label,
+                           route="literature" if n == 1 else f"literature/{n}"))
+    return result
+
+
 def derivation(data, key, filename):
     """Keep extensions separate from the original manuscripts. Require complete coverage."""
-    text = (ROOT / "studies/formal" / filename).read_text()
-    sections = re.split(r"^## (\d+)\. (.+)$", text, flags=re.M)
     files = {Path(m["path"]).name: m for m in data["modules"] + data["checks"]
              if m["book"] == key and m["path"].startswith("studies/formal/")}
     parts = []
-    for num, title, body in zip(sections[1::3], sections[2::3], sections[3::3]):
-        if int(num) != len(parts) + 1:
-            raise ValueError(f"Expected consecutive sections in {filename}")
+    for n, title, body in numbered_notes(filename):
         article, sources = body.split("\n**Files** ")
         names = re.findall(r"\]\(([\w]+\.(?:py|lean))\)", sources)
         if not names:
-            raise ValueError(f"Missing file links in section {num}")
+            raise ValueError(f"Missing file links in section {n}")
         for name in names:
-            files.pop(name)["scope"]["part"] = int(num)
-        md = article.strip().replace("../../explainer/index.html#", "#")
-        result = subprocess.run(["pandoc", "--sandbox", "-f", "markdown-raw_html",
-                                 "-t", "html5", "--math-method=mathml", "--wrap=none"],
-                                input=md, text=True, capture_output=True, check=True)
-        if result.stderr:
-            raise ValueError(f"{filename} section {num}: {result.stderr}")
-        html = re.sub(r' id="[^"]+"', "", result.stdout.strip())
-        html = html.replace(' xmlns="http://www.w3.org/1998/Math/MathML"', "")
-        if re.search(r'<(?:embed|script|object|iframe|form|img)\b|href="(?!#)', html):
-            raise ValueError(f"Unexpected markup in {filename} section {num}")
-        parts.append(dict(n=int(num), title=title, tex=md, html=html))
+            files.pop(name)["scope"]["part"] = n
+        parts.append(note(filename, n, title, article))
     if files:
         raise ValueError(f"Missing from {filename}: {list(files)}")
     return parts
@@ -244,6 +273,7 @@ def archive():
         count = len(data["books"][module["book"]]["pages"])
         if not all(1 <= n <= count for n in module["scope"]["pages"]):
             raise ValueError(f"Invalid manuscript page for {module['path']}")
+    data["literature"] = literature()
     data["ring"] = derivation(data, "cost", "RING_COST.md")
     data["emergence"] = derivation(data, "time", "EMERGENCE.md")
     return data
@@ -293,7 +323,7 @@ def main():
     print(f'{len(BOOKS)} manuscripts, {sum(len(b["pages"]) for b in data["books"].values())} pages, '
           f'{len(data["modules"])} modules, {sum(len(m["declarations"]) for m in data["modules"])} proofs, '
           f'{len(data["checks"])} checks, {len(data["ring"])} ring proof sections, '
-          f'{len(data["emergence"])} clock derivation sections, '
+          f'{len(data["emergence"])} clock derivation sections, {len(data["literature"])} literature notes, '
           f'{len(data["explorers"])} explorers, {len(data["films"])} films')
 
 
