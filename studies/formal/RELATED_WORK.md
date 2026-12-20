@@ -528,6 +528,8 @@ The [three-clock tradeoff](../../explainer/index.html#emergence/105) concerns si
 
 ### 3 · What could identify an order?
 
+A [relative orientation test](../../explainer/index.html#literature/37) can compare two signs that cannot be read individually. That evidence still relies on a correspondence between the two sets of supplied readings.
+
 The [internal intervention example](../../explainer/index.html#emergence/111) specifies exactly which preparation term may be replaced while holding everything else fixed. For a nonzero branch the new ground state agrees with the normalized selected branch. A zero-weight branch still permits a replacement even though conditioning is undefined. This illustrates how a family of laws contains information unavailable in one table of observations.
 
 A useful next test is to compare two independently controllable operations using the same preparations and records, hide the proposed order, and ask whether any reversed implementation can reproduce **all** the interventional probabilities. The allowed control operations, detector symmetries and memory resources must stay fixed in this comparison. A result in such a model would establish an operational distinction under its stated assumptions. The location of the controls and the source of any asymmetric boundary conditions would still need a physical explanation.
@@ -843,3 +845,43 @@ For **quantum output**, [Hoch and coauthors · 2512.10810](https://arxiv.org/abs
 The clock supplies fresh stationary pairs at three prescribed labels with a shared unknown basis. A near swap and a far swap have antisymmetric probabilities $a=ru$ and $b=2ru(2-u)$. Their signed combination $2a-b/2=ru^2$ cancels one calibration term. The reader can include all outcomes by [attenuating its bias](../../explainer/index.html#emergence/659). The [finite-list construction](../../explainer/index.html#emergence/655) uses interpolation on possible spacings. It needs the correct sign after scaling, with no demand to produce a particular bias.
 
 The [exact cost curve](../../explainer/index.html#emergence/658) charges the largest request made by any ticket. An expected budget would be degenerate for a strict advantage if zero-input guessing is free. With probability $q>0$ run the successful procedure and otherwise guess. Expected cost and excess success both shrink by the factor $q$, leaving a strict advantage. This last observation is a direct deduction. A quantitative constraint on success would prevent this dilution.
+
+## 36. When is separate discrimination optimal for comparison?
+
+### Known states
+
+[Hayashi, Hashimoto and Horibe · 1803.09030](https://arxiv.org/abs/1803.09030 "Quantum-state comparison and discrimination") analyze two independent draws from the same binary ensemble. Equation (8) factors the decision operator into a tensor square of the prior-weighted difference. This includes mixed states and unequal prior probabilities. In their minimum-error problem, deciding separately and comparing the decisions is optimal. This conclusion has limits with larger alphabets or other error criteria.
+
+### Independently hidden bases
+
+The [two-experiment theorem](../../explainer/index.html#emergence/673) allows two different binary ensembles under independent compact groups of basis changes and uses independent fair labels. Average the two state differences separately. Tensor factorization then gives a ceiling against arbitrary collective effects. The individual invariant rules attain it for every frame. If the individual minimax biases are $a,b$, the exact comparison probability is $(1+ab)/2$. This is a consequence of the established discrimination argument and symmetry averaging. A common nuisance shared across the banks need not average independently.
+
+**Clock contribution.** For stationary pairs the local scores depend on imaginary cyclic traces. The comparison [attains its optimum for each sign pair](../../explainer/index.html#emergence/676) even if the two permutations are hidden but have the same parity. The [13/24 ceiling](../../explainer/index.html#emergence/680), the [mismatch threshold](../../explainer/index.html#emergence/678) and the [six-input minimum under finite lotteries](../../explainer/index.html#emergence/681) concern this specified clock experiment.
+
+## 37. Can clocks compare their arrows without naming a future?
+
+### Earlier notions of a relative orientation
+
+[Diósi · quant-ph/0007046](https://arxiv.org/abs/quant-ph/0007046 "Calibration of Local Chiralities and Time-Arrows Based on Quantum Nonlocality") explicitly considers relative calibration of local time arrows. The proposed diagnostic uses a shared entangled state and the impossibility of a positive density matrix under a mistaken local convention. [Collins and coauthors · quant-ph/0409221](https://arxiv.org/abs/quant-ph/0409221 "Quantum Gloves") study spatial chirality using rotation-invariant quantum encodings. Their distinction between handedness and a full frame is helpful here. Spatial parity and a permutation of clock inputs are different physical operations.
+
+[Liu, Chen and Dahlsten · 2311.07086](https://arxiv.org/abs/2311.07086 "Inferring the arrow of time in quantum spatiotemporal correlations") use two-time measurement data to test the consistency of a forward channel and a proposed reverse map. They ask about the order of an experiment. Here each offset can use an independent preparation. There need be no sequence of measurements on one system.
+
+### What information remains?
+
+In the [two-bank experiment](../../explainer/index.html#time?lab=relative) the banks can be independent conditioned on the chosen source and signs. Both detectors use the same comparison convention. Simultaneously exchanging the endpoints and reversing both orientations leaves exactly the same state at centered triples. Reversing the wiring of just one bank can erase the comparison itself.
+
+The [uniform separation](../../explainer/index.html#emergence/690) sharpens this distinction. With a shared unknown source, comparison can survive a pair of opposite centered energy laws. A single self-reflected law in the closure rules it out. This is a result about relative orientation of supplied records under specified hidden bases. Explaining the physical origin of the records and their correspondence requires additional work.
+
+## 38. Why a short grid identifies a finite energy distribution
+
+### Recovering phases and then frequencies
+
+[Bendory and coauthors · 1705.00641](https://arxiv.org/abs/1705.00641 "Bispectrum Inversion with Application to Multireference Alignment") describe frequency marching in Section IV.A. A known first phase and previously recovered phases determine the next through the bispectrum. They also discuss error propagation. The [adjacent clock triples](../../explainer/index.html#emergence/686) use one such recurrence. The unknown first phase leaves a continuous common rotation because our frequencies can be off the discrete Fourier grid.
+
+[Yang and Xie · 1605.02431](https://arxiv.org/abs/1605.02431 "Frequency-Selective Vandermonde Decomposition of Toeplitz Matrices with Applications") recall in Theorem 1 the classical uniqueness of the Vandermonde decomposition for a rank-deficient positive semidefinite Toeplitz matrix. With at most $d$ occupied nodes the moment matrix of size $d+1$ has this property. The [formal argument](../../explainer/index.html#emergence/687) instead interpolates on the union of two supports and allows unequal sizes. The [numerical check](../../explainer/index.html#emergence/691) estimates the nodes by a shift of a signal subspace. For a related ESPRIT construction with Hankel matrices see [Fannjiang · 1607.01827](https://arxiv.org/abs/1607.01827 "Compressive Spectral Estimation with Single-Snapshot ESPRIT: Stability and Resolution"), Theorems 1 and 2.
+
+### A finite test of symmetry
+
+[Iglói and Terdik · 1307.4625](https://arxiv.org/abs/1307.4625 "When the bispectrum is real-valued") prove reversibility in Theorem 1 for a linear time series with finite third absolute moment, almost everywhere positive spectrum and real bispectrum that is nonzero on a set of positive measure. The clock distribution is a discrete measure of energy. The argument here uses neither linear stochastic dynamics nor that spectral assumption.
+
+The [clock result](../../explainer/index.html#emergence/685) combines these ideas with two conserved tests and a bound on energy differences that makes phase unwrapping exact. With at most $d$ modes, only $d-1$ imaginary coordinates are needed to detect asymmetry on the same calendar for every preparation. The [six-input lottery](../../explainer/index.html#emergence/688) uses this fact without having to reconstruct the spectrum statistically.

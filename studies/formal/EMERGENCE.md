@@ -14901,7 +14901,7 @@ The [comparison theorem](../../explainer/index.html#proof/ClockNetwork.ParityRea
 
 Compare the two optimal guesses. This is [one valid binary effect](../../explainer/index.html#proof/ClockNetwork.ParityRead.valid) on the joint system. It [respects the sum of the laws](../../explainer/index.html#proof/ClockNetwork.ParityRead.conserve) when the component tests conserve their own energies. Multiplying out the four sign cases gives [the product of the two biases](../../explainer/index.html#proof/ClockNetwork.ParityRead.agreement), even if a local test treats its two signs unequally.
 
-For known states, the comparison principle has a direct precedent in Hayashi, Hashimoto and Horibe, *Quantum-state comparison and discrimination*, equation (8). Here the frame may vary over a compact group and the two alphabets can differ. To see why there is no collective improvement, consider the signed differences of the two pairs of states.
+For known states, the comparison principle has a [direct precedent](../../explainer/index.html#literature/36) in Hayashi, Hashimoto and Horibe, *Quantum-state comparison and discrimination*, equation (8). Here the frame may vary over a compact group and the two alphabets can differ. To see why there is no collective improvement, consider the signed differences of the two pairs of states.
 
 **Files** [ClockParityReadScore.lean](ClockParityReadScore.lean) · [ClockParityReadResult.lean](ClockParityReadResult.lean)
 
@@ -15132,7 +15132,7 @@ $$
 $$
 This is a single common rotation of the nodes $e^{ihE_i}$. There is no need to decide which phase choice is correct.
 
-This recursion is an instance of frequency marching in bispectrum inversion. Errors can grow along the recursion. The exact argument supplies no noise tolerance or uniform sample complexity for reconstructing arbitrary nearby laws.
+This recursion is an instance of [frequency marching](../../explainer/index.html#literature/38) in bispectrum inversion. Errors can grow along the recursion. The exact argument supplies no noise tolerance or uniform sample complexity for reconstructing arbitrary nearby laws.
 
 **Files** [ClockGridLawPropagation.lean](ClockGridLawPropagation.lean) · [ClockGridLawHarmonics.lean](ClockGridLawHarmonics.lean)
 
@@ -15197,7 +15197,7 @@ The [individual task](../../explainer/index.html#emergence/627) excludes **every
 
 Hide whether the population at the higher energy is $p$ or $1-p$, where $0<p<1$ and $p\ne1/2$. Both clocks receive independent copies with that same hidden population. Each law is asymmetric, yet reversing the sign and swapping the two laws defeats any uniform individual direction test. Lean [checks both statements](../../explainer/index.html#proof/ClockNetwork.TwinFamily.example_qubits) together with the six-reading minimum for comparison.
 
-This provides an operational distinction between an absolute arrow and a relative orientation. The comparison uses common source information and matched wiring. It still assumes that the relative delays were supplied. Deriving that wiring and those delays inside a closed stationary model is a separate question.
+This provides an operational distinction between an absolute arrow and a [relative orientation](../../explainer/index.html#literature/37). The comparison uses common source information and matched wiring. It still assumes that the relative delays were supplied. Deriving that wiring and those delays inside a closed stationary model is a separate question.
 
 **Files** [ClockTwinFamilyExample.lean](ClockTwinFamilyExample.lean)
 
