@@ -15728,3 +15728,81 @@ The [complete invariants](../../explainer/index.html#emergence/721) show that ea
 The [operational statement](../../explainer/index.html#proof/ClockNetwork.LastForm.extremizers) uses the exact threshold and the optimal success on the three designated ports of any translated first window. It classifies the clock and its initial vector. Different optimal measurement effects can still give the same score.
 
 **Files** [ClockLastFormOrientation.lean](ClockLastFormOrientation.lean) · [ClockLastFormTwo.lean](ClockLastFormTwo.lean)
+
+## 723. Five dates beat every triple in the same window
+
+**Strict separation.** Take any pure clock of dimension $d\ge3$ that [attains the cutoff](../../explainer/index.html#emergence/710). As before $t=d-1$, $a=|F_t|$ and $S=|\operatorname{Im}T|$. [Choose any integer](../../explainer/index.html#proof/ClockNetwork.FiveDates.inside) $0<j<t$. Use one preparation at each of the following five dates, in the indicated port order
+$$
+ 0,\ t,\ 2t,\ j,\ t+j .
+$$
+All five are distinct and fit inside the original observation window. A [fixed conserving effect](../../explainer/index.html#proof/ClockNetwork.FiveDates.clock) guarantees
+$$
+ p_5=\tfrac12+
+ \left(1+\frac{1-a^2}{9}\right)
+ \frac{S}{\sqrt3}.
+$$
+The [best triple](../../explainer/index.html#emergence/715) for this clock gives $1/2+S/\sqrt3$. Both $S$ and $1-a^2$ are positive. Thus the extra two ports yield a **strict improvement** in every dimension where they fit. At $d=2$ the first window contains only three dates.
+
+This gives a lower bound on the value of using the entire window. The precise optimum for five or more inputs remains open. In particular, a theorem about the minimum observation **span** can coexist with a gain from reading more dates inside that span.
+
+**Files** [ClockFiveDatesPlan.lean](ClockFiveDatesPlan.lean) · [ClockFiveDatesSeparation.lean](ClockFiveDatesSeparation.lean)
+
+## 724. A second cycle after the neutral outcome
+
+Use the [five ports](../../explainer/index.html#emergence/723) in the listed order, numbered 0 through 4. Let $C$ rotate the contents of ports 0, 1, 2 one place left. Let $D$ do the same on ports 2, 3, 4. Each is a [permutation of order three](../../explainer/index.html#proof/ClockNetwork.FiveDates.left_cycle) and commutes with any sum of identical single-port energies. Put $\omega=e^{2\pi i/3}$. For a cube root $z$ of unity define the [Fourier projection](../../explainer/index.html#proof/ClockNetwork.FiveDates.projects)
+$$
+ P_z(C)=\frac{I+zC+\bar z C^2}{3}.
+$$
+Set $P=P_1(C)$. When $\operatorname{Im}T>0$, guess forward on the $P_{\bar\omega}(C)$ outcome and reverse on $P_\omega(C)$. On the neutral outcome $P$, measure $D$ and guess forward on $P_\omega(D)$ only. Reverse the guesses when $\operatorname{Im}T<0$.
+
+The full forward effect in the first case is
+$$
+ E=P_{\bar\omega}(C)+P P_\omega(D)P .
+$$
+It is a [positive contraction](../../explainer/index.html#proof/ClockNetwork.FiveDates.valid) and [conserves energy](../../explainer/index.html#proof/ClockNetwork.FiveDates.allowed). No commutation between $C$ and $D$ is assumed. The neutral state is kept unnormalized. All outcomes count.
+
+For the product input vector $v$, write $T=\langle v,Cv\rangle$ and $L=\langle Pv,DPv\rangle$. Under reversal both products conjugate. The [unconditional score](../../explainer/index.html#proof/ClockNetwork.FiveDates.gain) depends on the signed difference of their imaginary parts, with the sector choices above contributing
+$$
+ \tfrac12+\frac{\operatorname{Im}(T-L)}{\sqrt3}
+$$
+before the optional exchange of labels.
+
+**Files** [ClockFiveDatesSector.lean](ClockFiveDatesSector.lean) · [ClockFiveDatesSequel.lean](ClockFiveDatesSequel.lean) · [ClockFiveDatesResponse.lean](ClockFiveDatesResponse.lean) · [ClockFiveDatesRotations.lean](ClockFiveDatesRotations.lean)
+
+## 725. One surviving term explains the gain
+
+Expand [the neutral branch](../../explainer/index.html#emergence/724). There are [nine terms](../../explainer/index.html#proof/ClockNetwork.FiveDates.expand) of the form
+$$
+ 9^{-1}\langle C^r v,D C^s v\rangle,
+ \quad r,s\in\{0,1,2\}.
+$$
+For $v$ ordered as in [the plan](../../explainer/index.html#emergence/723), the state at date $j$ is orthogonal to the first two dates 0 and $t$. The state at $t+j$ is orthogonal to $t$ and $2t$. These four zero overlaps leave [only the term](../../explainer/index.html#proof/ClockNetwork.FiveDates.distinct) $(r,s)=(0,1)$. Hence $L=B_5/9$, where the [five-cycle](../../explainer/index.html#proof/ClockNetwork.FiveDates.long) is
+$$
+ B_5=F_t^3\overline{F_{2t-j}F_{t+j}}.
+$$
+The lags upstairs and downstairs sum to $3t$, so the step gauge cancels. In the gauge of [the recurrence](../../explainer/index.html#emergence/712), $G_t=a$ and the internal returns satisfy
+$$
+ G_{t+k}=b^2(-a)^{k-1}z^k,\quad 0<k<t.
+$$
+Take $k=j$ and $k=t-j$. Their [product](../../explainer/index.html#proof/ClockNetwork.FiveDates.pair) is independent of $j$. Substituting the [circle formula](../../explainer/index.html#emergence/716) proves the exact [displacement identity](../../explainer/index.html#proof/ClockNetwork.FiveDates.displacement)
+$$
+ B_5=-b^2(T-a^4).
+$$
+The minus sign makes the second branch reinforce the first. The resulting [gain factor](../../explainer/index.html#proof/ClockNetwork.FiveDates.correction) over chance is $1+b^2/9$, even after accounting for how rarely a useful second outcome occurs.
+
+**Files** [ClockFiveDatesExpansion.lean](ClockFiveDatesExpansion.lean) · [ClockFiveDatesChain.lean](ClockFiveDatesChain.lean) · [ClockFiveDatesReturns.lean](ClockFiveDatesReturns.lean) · [ClockFiveDatesSignal.lean](ClockFiveDatesSignal.lean)
+
+## 726. A quantitative gap on stationary pairs
+
+The [same two-stage reader](../../explainer/index.html#proof/ClockNetwork.FiveDates.reader) works after encoding each of the five inputs as a stationary pair. The embedding and common frame preserve all overlaps. At every real starting time one fixed test attains [the five-port guarantee](../../explainer/index.html#emergence/723) for every allowed frame. At each such start **every** unrestricted three-port effect on the same clock has an allowed frame in which it does strictly worse. This [comparison](../../explainer/index.html#proof/ClockNetwork.FiveDates.separation) concerns guaranteed equal-prior success. A particular favorable frame could do better.
+
+For either of the [two three-port optimizers](../../explainer/index.html#emergence/722), $b^2=2/(d+2)$. The [attainable value](../../explainer/index.html#proof/ClockNetwork.FiveDates.attained) for $d\ge3$ therefore exceeds the universal ceiling over all triples and all maximally delayed clocks of that dimension. Six dimensions give a convenient [exact check](../../explainer/index.html#proof/ClockNetwork.FiveDates.six).
+
+| Dates | Guaranteed success |
+| --- | --- |
+| $0,5,10$ | $1/2+36\sqrt3/1024$ |
+| Also $1,6$ | $1/2+37\sqrt3/1024$ |
+
+This takes the success probability from approximately 0.5608924112 to 0.5625838671 without moving the last date. The gain is small but strict. The result does not optimize the five-port reader or its input parameters.
+
+**Files** [ClockFiveDatesPayoff.lean](ClockFiveDatesPayoff.lean) · [ClockFiveDatesShell.lean](ClockFiveDatesShell.lean) · [ClockFiveDatesBenchmark.lean](ClockFiveDatesBenchmark.lean)

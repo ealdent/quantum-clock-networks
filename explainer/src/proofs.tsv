@@ -2703,3 +2703,16 @@ time	ClockLastFormRoot	3,4,12,13,14	What freedom remains in a t-th root?	Changin
 time	ClockLastFormIdentify	3,4,12,13,14	Is equality of the two measured invariants sufficient?	Equivalence of the entire pointed unitary follows at maximal delay.
 time	ClockLastFormOrientation	3,4,12,13,14	What does reversal do to an optimal clock?	Inverting the step preserves optimality but reverses the complex orientation.
 time	ClockLastFormTwo	3,4,12,13,14	How many clocks maximize both delay and first three-port score?	Two equivalence classes exchanged by inversion, with representatives and an operational iff.
+time	ClockFiveDatesPlan	3,4,12,13,14	Where should two additional readings go?	Choose an arbitrary internal pair separated by d−1. Both fit without duplicating any date.
+time	ClockFiveDatesSeparation	3,4,12,13,14	Can more ports really help within the same span?	Five distinct ports strictly beat every three-port guarantee for each maximally delayed clock in dimension at least three.
+time	ClockFiveDatesSector	3,4,12,13,14	How do we resolve a rotation into three outcomes?	Fourier projectors for any third-order unitary.
+time	ClockFiveDatesSequel	3,4,12,13,14	Is the second test compatible with the first?	The neutral branch carries the second test by compression, giving a positive contraction.
+time	ClockFiveDatesResponse	3,4,12,13,14	What contributes to the unconditional improvement?	The two imaginary rotation expectations enter with opposite signs.
+time	ClockFiveDatesRotations	3,4,12,13,14	Which actual permutations does the reader implement?	Two overlapping rotations of five ports and conservation for a common additive energy.
+time	ClockFiveDatesExpansion	3,4,12,13,14	What is the expectation in the retained neutral vector?	Expansion into nine products of five inner products each.
+time	ClockFiveDatesChain	3,4,12,13,14	How many of these terms survive?	Four zero overlaps eliminate eight terms, leaving just one oriented cycle.
+time	ClockFiveDatesReturns	3,4,12,13,14	Does the gain depend on the chosen internal date?	Two internal returns have a fixed product after the step phase is removed.
+time	ClockFiveDatesSignal	3,4,12,13,14	Why does the extra term help?	The surviving product is a negative multiple of the endpoint displacement from its circle center.
+time	ClockFiveDatesPayoff	3,4,12,13,14	How does a fixed binary decision work for either orientation?	The score is uniform over the common unitary and both signs are handled by relabelling.
+time	ClockFiveDatesShell	3,4,12,13,14	Can the improvement be used with a stationary source and unknown start?	Every triple admits a worse frame at each start, while one five-port effect guarantees the higher score.
+time	ClockFiveDatesBenchmark	3,4,12,13,14	How large is the certified six-dimensional gain?	A benchmark beating the global triple optimum, attained in every dimension with room for five dates.

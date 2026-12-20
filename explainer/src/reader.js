@@ -180,7 +180,8 @@
     [706, "Count the returns"], [707, "Even and odd loops"], [708, "Which inputs survive?"], [709, "A finite test"],
     [710, "Which clocks wait longest?"], [711, "One residual direction"], [712, "All return amplitudes"], [713, "Permanent ambiguity"], [714, "Arbitrary early tests"],
     [715, "Three dates that can win"], [716, "The circle of signals"], [717, "Universal sharp score"], [718, "Stationary attainment"], [719, "Limit and near equality"],
-    [720, "Unitary normal form"], [721, "Complete invariants"], [722, "Two optimal orientations"]
+    [720, "Unitary normal form"], [721, "Complete invariants"], [722, "Two optimal orientations"],
+    [723, "Five dates beat three"], [724, "Use the neutral outcome"], [725, "The surviving five-cycle"], [726, "A stationary gap"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];
