@@ -14013,3 +14013,43 @@ Even an arbitrary continuous real function $D$ on the space of trajectories cann
 If **any** continuous function achieves a common positive gap, the [two conserved tests suffice](../../explainer/index.html#proof/ClockNetwork.OddPath.replace) with a finite menu and repetitions. Conversely each finite tree on those tests defines a continuous function of the trajectory. Lean checks [forward](../../explainer/index.html#proof/ClockNetwork.OddPath.direct) and [reverse](../../explainer/index.html#proof/ClockNetwork.OddPath.backward) rates separately and proves [equivalence](../../explainer/index.html#proof/ClockNetwork.OddPath.criterion). This result classifies the possibility of a uniform advantage. It gives no equality of the optimal scores at fixed cost.
 
 **Files** [ClockOddPathRecord.lean](ClockOddPathRecord.lean) · [ClockOddPathGap.lean](ClockOddPathGap.lean) · [ClockOddPathTable.lean](ClockOddPathTable.lean) · [ClockOddPathClassification.lean](ClockOddPathClassification.lean)
+
+## 628. Turning a decision tree into one conserving effect
+
+The [two-detector protocol](../../explainer/index.html#emergence/625) measures fresh triples and then processes binary outcomes. The [impossibility result](../../explainer/index.html#emergence/627) allows a single joint measurement on a fixed list. We can put both results in exactly that measurement model, without adding ports.
+
+### One conditional choice
+
+Let $T$ be the first yes effect. Let $M,N$ be the desired continuation effects on the **same remaining block**, for yes and no respectively. Use the joint yes effect
+$$
+ T\otimes M+(I-T)\otimes N .
+$$
+Both summands are [positive](../../explainer/index.html#proof/ClockNetwork.BatchRead.tensor). The complementary effect uses $I-M$ and $I-N$ in the same formula. Their sum is the identity, proving [validity](../../explainer/index.html#proof/ClockNetwork.BatchRead.valid). If the three effects commute with their block energies, the combined effect [commutes with the sum](../../explainer/index.html#proof/ClockNetwork.BatchRead.conserved).
+
+Suppose the first yes probability is $p$, and the continuations on the remaining block have probabilities $q,r$. On independent blocks the [Born rule](../../explainer/index.html#proof/ClockNetwork.BatchRead.evaluate) gives $pq+(1-p)r$. This follows by factoring each trace. Hermiticity makes the traces real, even if a detector and its input fail to commute.
+
+Lean [joins the labelled port lists](../../explainer/index.html#proof/ClockNetwork.BatchRead.assemble) by reindexing the tensor product. This includes the [probability calculation](../../explainer/index.html#proof/ClockNetwork.BatchRead.born), so the operator and the input use the same order of coordinates. The remaining block has one copy of each scheduled port regardless of how the first detector answers.
+
+**Files** [ClockBatchReadEffect.lean](ClockBatchReadEffect.lean) · [ClockBatchReadBranch.lean](ClockBatchReadBranch.lean) · [ClockBatchReadBorn.lean](ClockBatchReadBorn.lean) · [ClockBatchReadRelabel.lean](ClockBatchReadRelabel.lean) · [ClockBatchReadGather.lean](ClockBatchReadGather.lean)
+
+## 629. An exact port budget for a single joint sign test
+
+Make a nonadaptive list with $n$ fresh triples at each of $m$ settings. The final decision can be **any deterministic function of the empirical frequencies**. It need not be linear. Start with [constant decisions](../../explainer/index.html#proof/ClockNetwork.BatchRead.terminal) on zero ports and work backwards, using the [conditional construction](../../explainer/index.html#emergence/628). Both continuations have the same remaining list because the settings were fixed in advance.
+
+The result is [one binary effect](../../explainer/index.html#proof/ClockNetwork.BatchRead.implementation) on exactly $3mn$ labelled clock pairs. All dates come from the specified triples. The effect commutes with the total of **every** common diagonal one-port energy. For each source, sign, origin and permitted frame, its [conditional success](../../explainer/index.html#proof/ClockNetwork.BatchRead.same) equals that of the repeated experiment.
+
+### What is now equivalent?
+
+For any family on fixed finite hardware, the following are equivalent.
+
+- Some finite joint test gives a common positive advantage over one half for equal sign priors, even allowing unrestricted effects.
+- The preparation closure contains no mirror pair, including a symmetric member paired with itself.
+- For every positive error target, [one conserved effect](../../explainer/index.html#proof/ClockNetwork.BatchRead.classification) achieves it separately on both signs. Each triple's step can be drawn from any preset positive set accumulating at zero.
+
+The first implication uses the [continuous obstruction](../../explainer/index.html#emergence/627). The last construction works with a fixed hidden preparation and independent input copies. For a [finite catalogue](../../explainer/index.html#proof/ClockNetwork.BatchRead.finite), use one sufficiently short step, $6n$ ports and a common margin parameter $\delta>0$. The per-sign failure bound is
+$$
+ 4e^{-2n\delta^2}.
+$$
+For a [general finite menu](../../explainer/index.html#proof/ClockNetwork.BatchRead.confidence) replace the factor four by $2m$. This is an achievable count. The construction assumes the availability of the labelled dates. It does not explain how a device could supply them autonomously.
+
+**Files** [ClockBatchReadPlan.lean](ClockBatchReadPlan.lean) · [ClockBatchReadStep.lean](ClockBatchReadStep.lean) · [ClockBatchReadSchedule.lean](ClockBatchReadSchedule.lean) · [ClockBatchReadRates.lean](ClockBatchReadRates.lean) · [ClockBatchReadResult.lean](ClockBatchReadResult.lean)

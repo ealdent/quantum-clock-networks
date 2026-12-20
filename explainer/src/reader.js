@@ -152,7 +152,8 @@
     [622, "Unique optimal law"],
     [623, "First difference"], [624, "Unknown source"],
     [625, "Sampling noise"], [626, "Closure test"],
-    [627, "Joint limits"]
+    [627, "Joint limits"],
+    [628, "Conditional tests"], [629, "One joint effect"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

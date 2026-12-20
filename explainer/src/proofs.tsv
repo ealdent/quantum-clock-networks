@@ -2457,3 +2457,13 @@ time	ClockOddPathRecord	3,4,12,13,14	What is the domain of the readout rule?	Con
 time	ClockOddPathGap	3,4,12,13,14	Could an unrestricted joint effect avoid a limiting mirror pair?	Uniform lower bound on success averaged over equally likely signs for each source, origin and frame.
 time	ClockOddPathTable	3,4,12,13,14	Do the two probes actually read the same trajectories?	Exact conditional rates for both signs at every origin and conserving frame.
 time	ClockOddPathClassification	3,4,12,13,14	What can a continuous orientation rule achieve?	A common positive gap exists exactly when the two physical tests permit arbitrary confidence with repetitions.
+time	ClockBatchReadEffect	3,4,12,13,14	How do operator effects become positive matrix factors?	Both complementary matrices are positive. Tensor products preserve positivity.
+time	ClockBatchReadBranch	3,4,12,13,14	Can a conditional choice of two continuations be conserved?	The two continuation effects act on the same disjoint block.
+time	ClockBatchReadBorn	3,4,12,13,14	Does the joint detector reproduce the classical probability?	A normalized first state and a product input between blocks.
+time	ClockBatchReadRelabel	3,4,12,13,14	Does the change of coordinates preserve the measurement?	A bijection of finite bases transports probabilities and energy blocks.
+time	ClockBatchReadGather	3,4,12,13,14	How do the two sets of ports fit into one list?	Disjoint union of the labels and a direct reindexing of the tensor product.
+time	ClockBatchReadPlan	3,4,12,13,14	What is a physical realization of a decision law?	One fixed layout, all admissible trajectories and both possible outputs.
+time	ClockBatchReadStep	3,4,12,13,14	What does one fresh call cost in a fixed schedule?	Three extra ports, with the remaining ports shared by both continuations.
+time	ClockBatchReadSchedule	3,4,12,13,14	What is the exact cost of compiling an empirical decision?	For m settings and n repetitions use exactly 3mn ports at the specified delays.
+time	ClockBatchReadRates	3,4,12,13,14	Are the sign probabilities preserved on the physical states?	Every allowed frame and origin, separate hidden preparations and both signs.
+time	ClockBatchReadResult	3,4,12,13,14	When can a single conserved joint effect achieve arbitrary confidence?	Equivalence with the closure criterion, with finite-menu and finite-catalogue budgets.
