@@ -1917,3 +1917,11 @@ time	ClockBandFilterCollect	3,4,12,13,14	What probabilities does a collection of
 time	ClockBandFilterOverlap	3,4,12,13,14	Why are overlapping windows safe?	At fixed offset their coordinates are distinct, so the full sum is contractive.
 time	ClockBandFilterDevice	3,4,12,13,14	Does the remainder define a physical outcome?	The two effects and their complement form a POVM and preserve diagonal quantities constant in each interval.
 time	ClockBandFilterPhysical	3,4,12,13,14	Can the detector be used without a time reference?	It commutes with the energy on each input and with the generator of the common phase.
+time	ClockBandReadResult	3,4,12,13,14	How much can knowing the phase law change the exact copy cost?	The same stationary source needs two copies with an unknown time and rank plus one under arbitrary diagonal phases. The gap can grow even as the two-input report rate tends to one.
+time	ClockBandReadPair	3,4,12,13,14	Are the two modes correlated by assumption?	Expand the tensor product of the mixed inputs into independent draws from the band.
+time	ClockBandReadInterval	3,4,12,13,14	What is the amplitude on an equal-sum interval?	The packet product factors into a constant phase, a mode ratio and the trial tone.
+time	ClockBandReadWindow	3,4,12,13,14	Can the wrong sign ever click on a hidden pair?	Each pair has zero wrong intensity and the right intensity is independent of the interval.
+time	ClockBandReadRate	3,4,12,13,14	What is the total rate?	Sum all window intensities and average over the ordered mode pairs, retaining abstentions.
+time	ClockBandReadPositive	3,4,12,13,14	Can the rate vanish at four times the rank?	The equal-mode terms alone ensure strict positivity.
+time	ClockBandReadBound	3,4,12,13,14	Where does the loss come from?	Bound missing edge windows and attenuation of the desired Fourier modes separately.
+time	ClockBandReadLimit	3,4,12,13,14	Does the high rate survive when the source gets more mixed?	Both fixed-rank and simultaneous growing-rank limits have correct report probability tending to one.

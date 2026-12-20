@@ -10432,3 +10432,64 @@ $$
 **Physical checks.** Each interval contains only matched labels with the same total energy in each preparation and the same summed local energy. The [whole measurement](../../explainer/index.html#proof/ClockNetwork.BandFilter.measurement) preserves [all three observables](../../explainer/index.html#proof/ClockNetwork.BandFilter.legal_reader). Thus [every probability](../../explainer/index.html#proof/ClockNetwork.BandFilter.blind) stays fixed as the common starting time varies. This construction permits joint access to the two preparations.
 
 **Files** [ClockBandFilterWeights.lean](ClockBandFilterWeights.lean) · [ClockBandFilterBessel.lean](ClockBandFilterBessel.lean) · [ClockBandFilterCollect.lean](ClockBandFilterCollect.lean) · [ClockBandFilterOverlap.lean](ClockBandFilterOverlap.lean) · [ClockBandFilterDevice.lean](ClockBandFilterDevice.lean) · [ClockBandFilterPhysical.lean](ClockBandFilterPhysical.lean)
+
+## 461. A growing gap on the very same clock
+
+**Two preparations versus $r+1$.** Take the [uniform mixture of $r$ Fourier modes](../../explainer/index.html#emergence/456) on complementary $d$-level ladders. Let $1\le r$ and $4r\le d$. Ask for the sign of a relative delay with zero false reports, allowing an inconclusive outcome. Both signs must have a nonzero chance to be reported, counting every trial.
+
+- **Unknown starting time only.** [Two inputs suffice](../../explainer/index.html#proof/ClockNetwork.BandRead.time_only) at a quarter-turn. No single input can do this at any fixed delay. Changing the origin by twice that delay absorbs the sign change [exactly](../../explainer/index.html#proof/ClockNetwork.BandRead.one_copy).
+- **Arbitrary unknown shared diagonal phases.** The same source has [exact minimum $r+1$](../../explainer/index.html#emergence/457). This lower bound allows any list of requested delays. A short single delayed slot at that budget suffices.
+
+Both readers conserve energy on each preparation. The clocks, populations and density-matrix rank in the two questions are identical. The [separation](../../explainer/index.html#proof/ClockNetwork.BandRead.separation) comes from restricting how phases can be unknown. An observer without a calendar may still know a great deal about how different levels are phased relative to one another.
+
+**The advantage need not be rare.** On ladders of length $d=10r^2$, the [two-input report probability](../../explainer/index.html#proof/ClockNetwork.BandRead.diverge) exceeds $1-1/r$ for both signs at every starting time. It tends to one as the minimum budget under arbitrary shared phases diverges. This is a comparison of preparation counts. Larger ladders and the joint apparatus are real resources outside that count.
+
+**Files** [ClockBandReadResult.lean](ClockBandReadResult.lean)
+
+## 462. Report probability, including abstentions
+
+Use the [two-port measurement](../../explainer/index.html#emergence/460) with the [Fourier mixture](../../explainer/index.html#emergence/456) and $4r\le d$. At any starting time the probability of the correct report equals
+$$
+ \begin{aligned}
+ G_{ml}&=|P(\zeta^{l-m})|^2,\\
+ R_{d,r}&=\left(1-\frac{2r}{d}\right)^2
+ \frac{1}{r^2}\sum_{m,l=0}^{r-1}G_{ml}.
+ \end{aligned}
+$$
+There are no wrong reports. The chance of abstaining is $1-R_{d,r}$. This [formula](../../explainer/index.html#proof/ClockNetwork.BandRead.formula) evaluates a specific detector and gives an achievable rate.
+
+**Derivation.** At zero origin, the [two independent inputs](../../explainer/index.html#proof/ClockNetwork.BandRead.mix) give equal weights to all ordered mode pairs, including unequal modes. For one ordered pair, the [amplitude in a window](../../explainer/index.html#proof/ClockNetwork.BandRead.amplitude) is a common factor of modulus one times the [polynomial](../../explainer/index.html#emergence/459) evaluated at $\zeta^{l-m}$ or $-\zeta^{l-m}$, before the normalization of the two packets. For the wrong direction that polynomial is exactly zero. The right intensity is the same in all $(d-2r)^2$ windows. Dividing by $d^2$ for the two normalized vectors gives the prefactor. [Origin invariance](../../explainer/index.html#proof/ClockNetwork.BandRead.origin) removes the zero-origin restriction.
+
+Even when the cosine lower bound vanishes, the $r$ equal-mode terms have $G_{mm}=1$. Thus the rate is [strictly positive](../../explainer/index.html#proof/ClockNetwork.BandRead.positive), including at $d=4r$.
+
+**Files** [ClockBandReadPair.lean](ClockBandReadPair.lean) · [ClockBandReadInterval.lean](ClockBandReadInterval.lean) · [ClockBandReadWindow.lean](ClockBandReadWindow.lean) · [ClockBandReadRate.lean](ClockBandReadRate.lean) · [ClockBandReadPositive.lean](ClockBandReadPositive.lean)
+
+## 463. A finite bound and two limits
+
+Set $b=1-2r/d$ and $\theta=2\pi r/d$. The [report formula](../../explainer/index.html#emergence/462) and [filter bound](../../explainer/index.html#emergence/459) give
+$$
+ R_{d,r}\ \ge\ b^2\cos^{2r}\theta .
+$$
+Both factors are in $[0,1]$. The first loses at most $4r/d$. For the second, apply Bernoulli's inequality to $(1-\sin^2\theta)^r$ and use $|\sin\theta|\le\theta$. Adding these losses gives a [finite guarantee](../../explainer/index.html#proof/ClockNetwork.BandRead.guaranteed)
+$$
+ 1-R_{d,r}\le\frac{4r}{d}+\frac{4\pi^2r^3}{d^2}.
+$$
+
+- **Fixed rank.** For each positive $r$, the [rate tends to one](../../explainer/index.html#proof/ClockNetwork.BandRead.tends) as $d$ increases.
+- **Growing rank.** At $d=10r^2$ the right side is $(0.4+0.04\pi^2)/r<1/r$. Thus this [explicit sequence](../../explainer/index.html#proof/ClockNetwork.BandRead.simultaneous) also approaches certainty. Meanwhile the exact copy cost under arbitrary common diagonal phases tends to infinity.
+
+Each experiment is finite. The limit varies the number of levels, the range of the local spectra and the detector. It does not create a perfect detector at a fixed finite size or solve the [finite edge obstruction](../../explainer/index.html#emergence/438).
+
+**Files** [ClockBandReadBound.lean](ClockBandReadBound.lean) · [ClockBandReadLimit.lean](ClockBandReadLimit.lean)
+
+## 464. Check the detector and deliberately break its calibration
+
+The [numerical check](../../explainer/index.html#check/time/check_clock_band) builds the density matrices and all three measurement effects inside every pair-sum sector. It tests positivity, normalization and the Born probabilities directly. Six ladder sizes and three starting times match the [analytic formula](../../explainer/index.html#emergence/462) to absolute tolerance $3\times10^{-11}$. The exact no-error statement comes from [Lean](../../explainer/index.html#proof/ClockNetwork.BandRead.certain).
+
+At $d=48$ and $r=3$, the two-input detector returns the right answer on about **74.014%** of trials and abstains on the rest. Under arbitrary common diagonal phases an error-free detector would instead need at least four preparations.
+
+**Negative control.** Keep the same reader but multiply each preparation by a common factor $e^{0.173\mathrm i j^2}$ on label $j$. All populations and total energies are unchanged. The extra phase varies within a pair-sum sector. The wrong-report probability averaged equally over the two signs is about **16.92%**. This is a deliberate violation of the time-only assumption. It shows how an unmodeled spectral phase can invalidate a guarantee of accuracy.
+
+**Larger instances.** Evaluating the proved formula directly, with $r=100$ and $d=100\,000$, gives a correct report probability near **99.57%** using two preparations. Under arbitrary shared phases the minimum is 101. These larger examples use the formula without constructing the large density matrices.
+
+**Files** [check_clock_band.py](check_clock_band.py)

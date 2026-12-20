@@ -92,7 +92,8 @@
     [451, "Exact copy count"], [452, "Determinant test"], [453, "Canceling phases"],
     [454, "Sharp examples"], [455, "Two quiet halves"],
     [456, "Hidden modes"], [457, "Band cost"],
-    [458, "Equal sums"], [459, "Canceling modes"], [460, "Overlapping intervals"]
+    [458, "Equal sums"], [459, "Canceling modes"], [460, "Overlapping intervals"],
+    [461, "Two versus r + 1"], [462, "Report rate"], [463, "High reliability"], [464, "Phase distortion"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];
