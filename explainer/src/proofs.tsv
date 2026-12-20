@@ -2508,3 +2508,11 @@ time	ClockBlindStepBlock	3,4,12,13,14	Which four inputs are needed?	Use labels z
 time	ClockBlindStepCalibrate	3,4,12,13,14	How does the unknown step drop out of the sign?	The two available multipliers have a common positive factor.
 time	ClockBlindStepPattern	3,4,12,13,14	How many ports does an unknown-step construction use?	One triple and one four-port block per change, with the labels fixed before choosing a step.
 time	ClockBlindStepReader	3,4,12,13,14	What is proved for all positive steps below half a period?	A single conserving detector beats chance for each sign separately at that budget.
+time	ClockLagMomentTerms	3,4,12,13,14	Which algebraic responses are under test?	Two powers of step dependence are possible for each factor of population overlap.
+time	ClockLagMomentTest	3,4,12,13,14	Can finitely many unknown steps force a cost?	Under the indicated response form, at most n plus one step values already force four extra ports per change.
+time	ClockLagMomentKernel	3,4,12,13,14	How are strictly positive weights guaranteed?	At zero the adjugate acts as the identity. Continuity preserves strict positivity locally.
+time	ClockLagMomentNodes	3,4,12,13,14	Why use geometric steps in the cosine variable?	Rescaling a geometric moment matrix gives a kernel approaching the identity.
+time	ClockLagMomentPick	3,4,12,13,14	Can every candidate use the same step values?	A single ratio works for all targets on a finite list, at every common dilation.
+time	ClockLagMomentScheme	3,4,12,13,14	Which moments should be removed?	Remove the ceiling of half the step exponent from each overlap power.
+time	ClockLagMomentAverage	3,4,12,13,14	Why is the averaged expression still polynomial?	The step exponent is at most twice the overlap exponent, so no negative power survives.
+time	ClockLagMomentWitness	3,4,12,13,14	What does the degree reduction prove?	The averaged sign response gives an ordinary population witness of degree at most three plus twice the reduced budget.

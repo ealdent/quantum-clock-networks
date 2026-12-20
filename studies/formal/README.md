@@ -203,6 +203,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | How many ports do finitely many possible populations need? | [Root count](ClockPortCutRoots.lean), [construction](ClockPortCutBuild.lean), [exact minimum](ClockPortCutResult.lean) |
 | Can arbitrarily many possible populations share a finite port budget? | [Pointwise criterion](ClockPortSetResult.lean), [cuts](ClockPortSetCut.lean), [uniform criterion](ClockPortSetCompact.lean) |
 | Can the sign be read without knowing the step size? | [Calibration identity](ClockBlindStepCalibrate.lean), [fixed pattern](ClockBlindStepPattern.lean), [reader](ClockBlindStepReader.lean) |
+| Can finitely many spacings force a lower bound? | [Positive weights](ClockLagMomentPick.lean), [compression](ClockLagMomentWitness.lean), [polynomial test](ClockLagMomentTest.lean) |
 | How much success does a single operator lose? | [Sharp bound](ClockCloningSingleResult.lean), [six levels](ClockCloningSingleSix.lean), [coherent combinations](check_clock_single.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.
