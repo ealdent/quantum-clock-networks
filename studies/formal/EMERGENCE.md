@@ -10203,3 +10203,42 @@ Conversely a zero population means that the corresponding column vanishes. This 
 This last argument assumes the stated representation of the path probabilities. It does not model arbitrary continuous transcripts, correlated supplies or a device acting on the source between preparations.
 
 **Files** [ClockBatchFull.lean](ClockBatchFull.lean) · [ClockBatchAttenuation.lean](ClockBatchAttenuation.lean) · [ClockBatchBranches.lean](ClockBatchBranches.lean)
+
+## 449. A finite test using rows of the density matrix
+
+Take the mixed clock of [`445](../../explainer/index.html#emergence/445). Look at the rows of $\rho$, with each row still indexed by all the input columns. A **circuit** is a minimally dependent set of rows. The whole set is dependent and deleting any one row leaves an independent set. Keep only circuits containing two different local energies $F_i\ne F_j$.
+
+**Compute the obstruction.** The [lower bound](../../explainer/index.html#emergence/447) on the number of preparations is exactly the size of the smallest retained circuit. If none exists, no finite number can give a positive, error-free report. For a proposed set $S$ of size $k$, compute the [row ranks](../../explainer/index.html#proof/ClockNetwork.CircuitRead.test)
+$$
+\begin{aligned}
+ \operatorname{rank}\rho_{S,:}&=k-1,\\
+ \operatorname{rank}\rho_{S\setminus\{i\},:}&=k-1\quad(i\in S).
+\end{aligned}
+$$
+One need only search through [rank plus one](../../explainer/index.html#proof/ClockNetwork.CircuitRead.capped). These are exact ranks. Rounding a small eigenvalue down to zero can change the answer.
+
+**Why dependence enters.** Let $V_S$ be the column space restricted to the rows in $S$. Pick an inclusion-minimal set where multiplying by a function of $F$ can leave $V_S$. There is a [missing vector](../../explainer/index.html#proof/ClockNetwork.CircuitRead.missing) $b$ obtained by such multiplication. It agrees with a range vector after deleting any single coordinate. No nonzero vector concentrated on just one coordinate can belong to $V_S$, since adding a multiple of that vector would repair the missing coordinate.
+
+Subtract the lifts that omit $i$ and $j$. The difference is nonzero on both and zero everywhere else on $S$. Once $j$ is deleted, these [two-coordinate vectors](../../explainer/index.html#proof/ClockNetwork.CircuitRead.pair) give every remaining axis. Hence [each deletion has full row rank](../../explainer/index.html#proof/ClockNetwork.CircuitRead.erased).
+
+Conversely on any circuit, take missing $b$ and form the same differences. If a multiplier takes distinct values at $i,j$, its action on the corresponding difference [leaves the range](../../explainer/index.html#proof/ClockNetwork.CircuitRead.changed). Otherwise subtracting the second value times the difference would produce a forbidden axis. This proves the [equivalence](../../explainer/index.html#proof/ClockNetwork.CircuitRead.subset).
+
+**Total energy.** A stationary state is stable under every function of total energy $H$. Consequently [all labels in a retained circuit have equal total energy](../../explainer/index.html#proof/ClockNetwork.CircuitRead.level), even though at least two of their local energies differ. This will let the measurement conserve $H$ in every slot.
+
+**Files** [ClockCircuitReadMinimal.lean](ClockCircuitReadMinimal.lean) · [ClockCircuitReadPair.lean](ClockCircuitReadPair.lean) · [ClockCircuitReadRows.lean](ClockCircuitReadRows.lean) · [ClockCircuitReadRank.lean](ClockCircuitReadRank.lean)
+
+## 450. How one shifted preparation breaks a zero determinant
+
+Let $S$ be a [retained circuit](../../explainer/index.html#emergence/449) with $k$ labels. Prepare $k$ inputs. For the support calculation choose an arbitrary range vector $\rho u_j$ in each slot. Form the square table
+$$
+ A_{ij}=(\rho u_j)_i,\qquad i,j\in S.
+$$
+Its [determinant is always zero](../../explainer/index.html#proof/ClockNetwork.CircuitRead.singular). All columns lie in the same proper subspace $V_S$. This explains the idea of first undoing the phase change predicted by the unwanted sign, then testing an alternating sum of amplitudes.
+
+**A nonzero witness.** Index the shifted slot by a particular label $a$. Suppose a residual multiplier $g(F_i)$ on that column has $g(F_a)\ne0$ and separates $a$ from some other energy in the circuit. By the [two-coordinate argument](../../explainer/index.html#proof/ClockNetwork.CircuitRead.twist) we can make the shifted column a missing vector $b$ with $b_a\ne 0$. For each other column $j$ choose an unshifted lift of $b$ with row $j$ omitted. In that row the value must differ from $b_j$.
+
+In any linear dependence with coefficients $c_j$, the constant row $a$ forces $\sum_j c_j=0$. Every other row then forces $c_j=0$ separately. Only $c_a$ remains, so it too vanishes. The [changed determinant](../../explainer/index.html#proof/ClockNetwork.CircuitRead.nonsingular) can therefore be nonzero.
+
+The range vectors here are mathematical witnesses in the support of the mixed input. The experiment does not select individual components of a mixture or learn which ones were prepared.
+
+**Files** [ClockCircuitReadDeterminant.lean](ClockCircuitReadDeterminant.lean) · [ClockCircuitReadColumn.lean](ClockCircuitReadColumn.lean)

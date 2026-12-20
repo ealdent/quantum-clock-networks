@@ -1874,3 +1874,9 @@ time	ClockBatchLower	3,4,12,13,14	What obstruction applies at any finite number 
 time	ClockBatchFull	3,4,12,13,14	What if even the entire support is invariant?	At every known phase and origin the two signs have the same impossible events for all finite batches.
 time	ClockBatchAttenuation	3,4,12,13,14	Can multiple fresh copies undo the loss of certainty from dephasing?	The kernel after independent basis dephasing consists precisely of vectors vanishing on all occupied labels. Its invariance rules out any finite exact report.
 time	ClockBatchBranches	3,4,12,13,14	Can a countable collection of finite stopping paths evade the obstruction?	When each path has an effect on its fresh inputs and the probabilities sum, a positive error-free report requires some contributing path meeting the same bound.
+time	ClockCircuitReadMinimal	3,4,12,13,14	What does minimal failure of stability imply?	A vector can be matched after any one deletion, yet is missing on the entire subset.
+time	ClockCircuitReadPair	3,4,12,13,14	What happens to a two-coordinate difference under a phase shift?	Separating its two entries takes it outside the range. A stationary circuit stays within one total energy.
+time	ClockCircuitReadRows	3,4,12,13,14	Which rows witness failure?	Exactly the circuits containing distinct local energies can be minimal witnesses.
+time	ClockCircuitReadRank	3,4,12,13,14	How can one check the circuit condition?	Test exact row ranks. A circuit uses at most rank plus one labels.
+time	ClockCircuitReadDeterminant	3,4,12,13,14	Why does the diagonal discrepancy make the table invertible?	One unchanged nonzero row fixes the coefficient sum. Every other row singles out a coefficient.
+time	ClockCircuitReadColumn	3,4,12,13,14	Can changing one preparation suffice?	All ordinary determinants vanish, and a separating one-column twist admits a nonzero determinant.
