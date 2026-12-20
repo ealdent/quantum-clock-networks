@@ -16076,3 +16076,33 @@ $$
 These are fixed schedules. The exact optimal score for the entire block with one copy at each date remains open in general.
 
 **Files** [ClockRepeatDateCalendar.lean](ClockRepeatDateCalendar.lean) · [ClockRepeatDatePhysical.lean](ClockRepeatDatePhysical.lean) · [ClockRepeatDateMinimum.lean](ClockRepeatDateMinimum.lean) · [ClockRepeatDatePeak.lean](ClockRepeatDatePeak.lean)
+
+## 742. Reproduce the clock and the score table
+
+**Run the independent check.** From the repository root use `python3 studies/formal/check_clock_delay.py` with NumPy and assertions enabled. The code starts from matrix columns, runs the forward and inverse steps separately, changes the basis densely and adds a common scalar phase. It compares permutation Gram matrices, the explicit projector tests and the closed formulas. See the [recorded output](../../explainer/index.html#check/time/check_clock_delay).
+
+For the six-dimensional signal maximizer the numbers separate three questions.
+
+| Supplied dates | Success | Status |
+| --- | ---: | --- |
+| 0, 5, 10 | 0.5608924112 | [Optimal triple](../../explainer/index.html#emergence/718) |
+| 0, 1, 5, 10 | 0.5608924112 | [Optimal four distinct](../../explainer/index.html#emergence/736) |
+| 0, 0, 5, 10 | 0.5745776683 | [Optimal four with repeats](../../explainer/index.html#emergence/741) |
+| 0, 5, 10, 1, 6 | 0.5625838671 | [Explicit detector](../../explainer/index.html#emergence/726) |
+| Same five | 0.5667659649 | Numerical optimum for this list |
+
+The last line uses the calculation below. Only the first four rows have the indicated exact Lean proofs. The script also checks the [real gate and its phase modification](../../explainer/index.html#emergence/728) in dimensions 2 through 48 and two generators with the same integer step but different [real-delay signals](../../explainer/index.html#emergence/610).
+
+### Why the numerical method works
+
+For $m$ ports let $G=S_m$, and let $P_g$ act by permuting factors using $g^{-1}$. Form the difference $K$ of the Gram matrices of the lists $(P_g u)$ and $(P_g v)$. Inverse indexing of both axes leaves the spectrum unchanged. The entries are products of single-port inner products. The optimal success is
+$$
+  \tfrac12+\frac{\|K\|_1}{4m!},
+$$
+where the norm sums the absolute eigenvalues. This is an analytic cross-check using Schur–Weyl duality. The Lean proofs of the small-port scores use a [separate contraction argument](../../explainer/index.html#emergence/731).
+
+Indeed, write $R_g e_h=e_{hg^{-1}}$ for the right regular action. The functional on its span given by $B\mapsto \operatorname{Tr}(K^{\mathsf T}B)/m!$ sends $R_g$ to the difference of expectations of $P_g$. The assignment $R_g\mapsto P_g$ extends to a unital star homomorphism because the regular matrices are linearly independent. Its image contains all invariant effects by Schur–Weyl duality. Each such effect lifts to a positive contraction by symmetrizing a lift and clipping its spectrum to $[0,1]$ using a polynomial on the finite spectra.
+
+By averaging, an invariant effect suffices for minimax success. The matrix $K^{\mathsf T}$ commutes with left translations, so its positive spectral projector lies in the right span. A commuting matrix is determined by its column at the identity. That projector maximizes the functional. Since $K$ has trace zero, the difference of expectations is $\|K\|_1/(2m!)$, giving the stated result with equal priors. The factorial size limits this method to small lists.
+
+**Files** [check_clock_delay.py](check_clock_delay.py)
