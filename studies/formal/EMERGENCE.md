@@ -13475,3 +13475,65 @@ At any common real start $s$ the samples [factor as](../../explainer/index.html#
 A stationary source and access to relative delays are separate physical assumptions. The proof supplies a family of correlations with no changing local state. It still takes the step duration, labelled preparations and the choice of a signed relative translation as part of the experiment.
 
 **Files** [ClockUnitaryClockShell.lean](ClockUnitaryClockShell.lean) · [ClockUnitaryClockPhysical.lean](ClockUnitaryClockPhysical.lean) · [ClockUnitaryClockLaboratory.lean](ClockUnitaryClockLaboratory.lean)
+
+## 603. Can an energy restriction reveal a hidden direction?
+
+The [stationary encoding](../../explainer/index.html#emergence/602) gives a reader access to both systems of each pair. Impose two restrictions. First, the unknown transformation $W$ applied to every pair must commute with its total energy law. Second, require a successful detector to commute with the sum of those laws across all ports.
+
+The first restriction reduces the adversary's power. The second reduces the reader's power. **The binary decision about a strict advantage is unchanged** for pure lists [in this encoding](../../explainer/index.html#proof/ClockNetwork.ShellSign.exact_test).
+
+### Carry over the successful test
+
+Write $E$ for the isometry. Then
+$$
+ \langle E x,E y\rangle=\langle x,y\rangle .
+$$
+Consequently [every permutation product](../../explainer/index.html#proof/ClockNetwork.ShellSign.loop) is unchanged. If the logical lists admit a successful test, the [cycle measurement](../../explainer/index.html#emergence/583) on the enlarged systems works for every common lab unitary. It conserves any identical additive single-port energy law. This remains true if a lab transformation takes a state outside the encoded subspace.
+
+### Carry over impossibility
+
+Suppose one unitary matches the logical projectors. Precompose any lab measurement's continuous decision function with the encoding. The [adverse logical frame](../../explainer/index.html#emergence/581) found for this function can be extended to the lab. Explicitly, set
+$$
+ W=(I-EE^\dagger)+E V E^\dagger .
+$$
+It acts by $V$ inside the image and by the identity on its orthogonal complement. Since the image has one fixed total energy, $W$ preserves energy exactly. Thus a [permitted frame](../../explainer/index.html#proof/ClockNetwork.ShellSign.adverse) holds the original lab measurement to chance or worse.
+
+Even a prescribed common origin can be canceled by [another allowed transformation](../../explainer/index.html#proof/ClockNetwork.ShellSign.remove). This argument needs no dimension equality between the encoded image and the whole energy eigenspace.
+
+**Files** [ClockShellSignIsometry.lean](ClockShellSignIsometry.lean) · [ClockShellSignObstruction.lean](ClockShellSignObstruction.lean) · [ClockShellSignOrigin.lean](ClockShellSignOrigin.lean)
+
+## 604. Two calendars inside one energy sector
+
+Specify two possible real lists $a_i,b_i$ of delays. In the first case, port $i$ receives the [stationary source](../../explainer/index.html#emergence/602) at delay $s+a_i$, in the second at $s+b_i$. The initial logical state is a known pure state $x$. The common origin $s$ and the energy-preserving unitary frame $W$ are unknown. The ports are labelled and independent conditional on the hypothesis. Score every trial with equal priors.
+
+The [actual probability](../../explainer/index.html#proof/ClockNetwork.ShellSign.actual) uses the tensor product of these density matrices. Both joint states [are normalized and stationary](../../explainer/index.html#proof/ClockNetwork.ShellSign.state) after applying the common frame. At the source each pair has the same two local marginals for both calendars. A general joint frame could change the marginals at the reader.
+
+### Necessary and sufficient test
+
+Compute the ordinary logical vectors $f_i=W_0(a_i)x$ and $g_i=W_0(b_i)x$, where $W_0$ denotes the [continuous group](../../explainer/index.html#emergence/601). For a permutation $p$ write
+$$
+ B_p(f)=\prod_i\langle f_{p(i)},f_i\rangle .
+$$
+A conserving detector wins uniformly [if and only if](../../explainer/index.html#proof/ClockNetwork.ShellSign.products) some product differs. Its [achievable score](../../explainer/index.html#proof/ClockNetwork.ShellSign.advantage) is
+$$
+ \tfrac12+\tfrac14 |B_p(f)-B_p(g)|.
+$$
+The formula refers to a specific measurement. The best score on all the ports could be higher. If every product agrees, then for **each** fixed origin and any joint effect, even an unrestricted one, [some permitted frame](../../explainer/index.html#proof/ClockNetwork.ShellSign.obstruction) holds the success rate to at most one half.
+
+**Files** [ClockShellSignCalendar.lean](ClockShellSignCalendar.lean) · [ClockShellSignStates.lean](ClockShellSignStates.lean) · [ClockShellSignCriterion.lean](ClockShellSignCriterion.lean)
+
+## 605. What the clock bounds mean for stationary sources
+
+Choose the two calendars to be integer dates $n_i$ and $-n_i$. The [positive and negative powers](../../explainer/index.html#emergence/601) of the given unitary now describe the two logical lists exactly. [The same decision](../../explainer/index.html#proof/ClockNetwork.ShellSign.discrete) holds for the two physical lists with a common unknown real start and any energy-preserving common frame.
+
+For a $d$-dimensional **logical** clock, each physical port is a pair of $d$-level systems. Assume $d\ge2$.
+
+* [If any integer schedule succeeds](../../explainer/index.html#proof/ClockNetwork.ShellSign.short), one can select at most $d+1$ labels among the first $2d-1$ dates.
+* [Some stationary examples](../../explainer/index.html#proof/ClockNetwork.ShellSign.latest) cannot guarantee an advantage before step $2d-2$. With overlapping neighbors the [sharp latest step](../../explainer/index.html#proof/ClockNetwork.ShellSign.adjacent) is $d$.
+* [Other stationary examples](../../explainer/index.html#proof/ClockNetwork.ShellSign.all_positions) require all $d+1$ positions in a period. Samples at other positions cannot replace a missing one.
+
+### How far does this go?
+
+The logical and physical tasks agree on whether any strictly positive advantage is possible. No optimal-score equality for arbitrary measurements is needed. There is still structure supplied to the experiment. The integer grid fixes possible offsets, labels distinguish the ports, and the source provides a family of translated preparations. A shorter delay outside this grid is a different experiment. A proof that a stationary state itself selects a calendar or a preferred future would require more than these bounds.
+
+**Files** [ClockShellSignInteger.lean](ClockShellSignInteger.lean) · [ClockShellSignWindow.lean](ClockShellSignWindow.lean)

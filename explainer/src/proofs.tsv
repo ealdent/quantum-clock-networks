@@ -2369,3 +2369,11 @@ time	ClockUnitaryClockModel	3,4,12,13,14	What happens to the inverse step and th
 time	ClockUnitaryClockShell	3,4,12,13,14	How does a local phase advance a logical step on a definite total energy?	A matched pair of energy labels gives an isometry intertwining the continuous groups.
 time	ClockUnitaryClockPhysical	3,4,12,13,14	Can a single local marginal carry the date?	Both partial traces are exactly constant for all initial states and all real delays.
 time	ClockUnitaryClockLaboratory	3,4,12,13,14	Which resources and freedoms are needed?	A single encoding realizes the whole group in one stationary sector, with arbitrary origin and exact integer samples of both signs.
+time	ClockShellSignIsometry	3,4,12,13,14	Does the physical encoding alter any of the observable cycle products?	An isometry preserves the Gram matrix, normalization and every cyclic product.
+time	ClockShellSignObstruction	3,4,12,13,14	Is the adversarial change of basis physically available?	Extend it inside a single energy eigenspace and leave the orthogonal complement fixed.
+time	ClockShellSignOrigin	3,4,12,13,14	Does knowing the common origin help?	Every fixed origin can be absorbed or undone inside the permitted group.
+time	ClockShellSignCalendar	3,4,12,13,14	How are the two lists of physical density matrices scored?	Equal-prior unconditional probabilities for joint effects on independent ports at one real origin.
+time	ClockShellSignStates	3,4,12,13,14	Are the actual inputs still stationary after the unknown frame?	The two joint states remain normalized and commute with the total additive law.
+time	ClockShellSignCriterion	3,4,12,13,14	Which calendars are distinguishable under both conservation restrictions?	A mismatch of permutation products is necessary and sufficient, with a uniform achievable score.
+time	ClockShellSignInteger	3,4,12,13,14	Can a discrete schedule be implemented without drift at negative dates?	The two real-delay lists coincide exactly with the encoded unitary powers and their adjoints.
+time	ClockShellSignWindow	3,4,12,13,14	Are the span and port bounds still sharp on stationary pairs?	All uniform bounds and both families of hard examples transfer with unknown origin and a conserving reader.
