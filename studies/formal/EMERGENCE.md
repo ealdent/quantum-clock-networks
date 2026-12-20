@@ -13216,3 +13216,75 @@ $$
 This is a six-dimensional pure clock with a shared unknown basis. The [three-clock agreement problem](../../explainer/index.html#emergence/105) and the [six-site network](../../explainer/index.html#ring/15) use different resources and scores.
 
 **Files** [ClockLateSignTune.lean](ClockLateSignTune.lean) · [ClockLateSignMaximum.lean](ClockLateSignMaximum.lean)
+
+## 592. Overlapping neighbors still need d plus one dates
+
+Knowing that neighboring states overlap shortens the [complete window](../../explainer/index.html#emergence/584) to $d+1$ consecutive dates. [This is sharp](../../explainer/index.html#proof/ClockNetwork.NearSign.sharp) for every $d\ge2$. Even if **all pairs** of the first $d$ states overlap, the entire list can be indistinguishable from its reverse evolution.
+
+### Change the starting mode
+
+Use $d-1$ numbered modes and one extra mode $w$ as in the [delayed example](../../explainer/index.html#emergence/588). This time start in $w$. Keep the shifts between numbered modes. Interchange the roles at the gate so that
+$$
+ \begin{aligned}
+ Uw&=a w+b e_0,\\
+ Ue_{d-2}&=\mathrm i(b w-a e_0).
+ \end{aligned}
+$$
+Here $a,b>0$ and $a^2+b^2=1$. The [unitary step](../../explainer/index.html#proof/ClockNetwork.NearSign.valid) can return immediately or send amplitude along the long arm. The latter contribution [first reaches the source](../../explainer/index.html#proof/ClockNetwork.NearSign.long) after $d$ steps.
+
+### A real prefix
+
+Write $F_j=\langle w,U^j w\rangle$. The [early returns](../../explainer/index.html#proof/ClockNetwork.NearSign.short) and the next return are
+$$
+ \begin{aligned}
+ F_j &= a^j\quad(0\le j<d),\\
+ F_d &= a^d+\mathrm i b^2.
+ \end{aligned}
+$$
+All entries of the first Gram matrix are [nonzero](../../explainer/index.html#proof/ClockNetwork.NearSign.overlaps) and real. Conjugating this matrix changes nothing. The signs therefore [cannot be separated](../../explainer/index.html#proof/ClockNetwork.NearSign.silent) in any common-frame test on those dates.
+
+Keep dates $0,d-1,d$. The [triangle](../../explainer/index.html#emergence/590) now has absolute imaginary part $b^2a^d$. The [same exact score](../../explainer/index.html#proof/ClockNetwork.NearSign.three) as in the delayed example is available earlier. In dimension six the two examples at [the same tuning](../../explainer/index.html#emergence/591) both reach about 56.089%, one on dates $0,5,6$ and the other on $0,5,10$.
+
+**Files** [ClockNearSignPath.lean](ClockNearSignPath.lean) · [ClockNearSignEcho.lean](ClockNearSignEcho.lean) · [ClockNearSignSilent.lean](ClockNearSignSilent.lean) · [ClockNearSignResult.lean](ClockNearSignResult.lean)
+
+## 593. A sign test with one scalar per lag
+
+For **any** pure clock with $F_1\ne0$, the [permutation criterion](../../explainer/index.html#emergence/587) collapses to a much shorter list. Define
+$$
+ C_j=F_1^j\overline{F_j}.
+$$
+This is the product along the path of consecutive dates from 0 to $j$ and the edge back to 0. There is an advantage on a window of $N$ dates [if and only if](../../explainer/index.html#proof/ClockNetwork.NearSign.check) some $C_j$ with $j<N$ has a nonzero imaginary part. It follows that an [entire infinite record](../../explainer/index.html#proof/ClockNetwork.NearSign.complete) can be tested for direction with $j=2,\ldots,d$. This count assumes the exact overlaps are known. Estimating small imaginary parts with sampled measurements has a separate cost.
+
+### Why the test is complete
+
+If the vectors can be matched, every adjacent edge forces the same relative phase
+$$
+ q=F_1/\overline{F_1}.
+$$
+The unknown corrections must then have [the form](../../explainer/index.html#proof/ClockNetwork.NearSign.forced) $c_j=q^j c_0$. A match exists [precisely when](../../explainer/index.html#proof/ClockNetwork.NearSign.linear) every lag obeys
+$$
+ F_j=q^j\overline{F_j}.
+$$
+By [clearing the denominator](../../explainer/index.html#proof/ClockNetwork.NearSign.chain_eq) this says exactly that each $C_j$ is real. The argument still works when some longer overlaps vanish. It checks whether direction is possible without optimizing the success probability on a many-port measurement.
+
+**Files** [ClockNearSignLinear.lean](ClockNearSignLinear.lean) · [ClockNearSignChain.lean](ClockNearSignChain.lean)
+
+## 594. When three ports always suffice to detect a sign
+
+Assume $F_1\ne0$, and suppose $F_i\ne0$ whenever $i+1<N$. Under these assumptions, if any measurement using the first $N$ dates can guarantee an advantage, some triple
+$$
+ (0,i,i+1)
+$$
+[already guarantees one](../../explainer/index.html#proof/ClockNetwork.NearSign.triangles). The last lag $F_{N-1}$ may vanish.
+
+### How the triangles fit
+
+With $C_i$ the [closed path](../../explainer/index.html#emergence/593) and $B_{i,1}$ the [triangle](../../explainer/index.html#emergence/590), multiplication gives
+$$
+ C_i B_{i,1}=C_{i+1}|F_i|^2.
+$$
+The path at zero is real. If all triangles are real, [each next path is real](../../explainer/index.html#proof/ClockNetwork.NearSign.propagate) because its coefficient $|F_i|^2$ is positive. The path criterion then rules out every test. Conversely a single nonreal triangle gives an explicit sharp test and its exact three-port odds.
+
+When an intermediate lag is zero the displayed identity may reduce to $0=0$. The argument no longer propagates through that date. In particular the [general proof](../../explainer/index.html#emergence/584) allows such gaps and makes no assumption that a triangle must suffice. Even when a triple detects a sign, a larger measurement may improve the score.
+
+**Files** [ClockNearSignTriangles.lean](ClockNearSignTriangles.lean)

@@ -2333,3 +2333,10 @@ time	ClockLateSignSignal	3,4,12,13,14	Which phase brings out the return?	A root 
 time	ClockLateSignThreshold	3,4,12,13,14	Can the general window be shortened?	An explicit unitary family needs exactly 2d minus one dates in every dimension at least two.
 time	ClockLateSignTune	3,4,12,13,14	Which scattering amplitudes are best for the endpoint triangle?	Bernoulli's inequality and an explicit factorization optimize the amplitude for all d.
 time	ClockLateSignMaximum	3,4,12,13,14	How large an advantage survives at the sharp cutoff?	Exact optimum over this gate family for the three retained dates, including a six-dimensional evaluation.
+time	ClockNearSignPath	3,4,12,13,14	Can the clock return immediately while retaining a delayed path?	Interchange the modes of the unitary gate and give the long arm an imaginary phase.
+time	ClockNearSignEcho	3,4,12,13,14	When can that phase first matter?	All shorter overlaps are real powers of a single positive amplitude.
+time	ClockNearSignSilent	3,4,12,13,14	Are nonzero pairwise overlaps enough for a positive direction score?	Every early pair overlaps, but the conjugated Gram matrix agrees exactly.
+time	ClockNearSignResult	3,4,12,13,14	Is the d plus one adjacent bound necessary?	The final triangle detects the sign and the first d dates cannot, with all pairwise overlaps nonzero.
+time	ClockNearSignLinear	3,4,12,13,14	How many free phases remain when adjacent vectors overlap?	A single phase ratio determines every correction and one scalar equality per lag suffices.
+time	ClockNearSignChain	3,4,12,13,14	Is there an exact alternative to enumerating permutation products?	Check the imaginary parts of consecutive paths closed by one chord through lag d.
+time	ClockNearSignTriangles	3,4,12,13,14	When is there always a revealing triple?	With nonzero intermediate lags the path identity propagates reality and reduces the entire decision to triangles.

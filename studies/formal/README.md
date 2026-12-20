@@ -180,6 +180,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | Can one copy per pure-state label reveal a different order? | [Criterion](ClockRayFrameResult.lean), [phase recovery](ClockRayFrameSeparate.lean), [conserving reader](ClockRayFrameTest.lean) |
 | Is there a finite complete window for distinguishing two pure evolutions? | [General bound](ClockSignWindowBound.lean), [unitary reversal](ClockSignWindowUnitary.lean), [unknown start](ClockSignWindowStart.lean) |
 | Can a clock hide its sign until date 2d−2? | [Delayed return](ClockLateSignEcho.lean), [impossibility](ClockLateSignSilent.lean), [cutoff](ClockLateSignThreshold.lean), [optimal triangle](ClockLateSignMaximum.lean) |
+| What changes if neighboring states overlap? | [Sharp d+1 window](ClockNearSignResult.lean), [path test](ClockNearSignChain.lean), [triangles](ClockNearSignTriangles.lean) |
 | How much success does a single operator lose? | [Sharp bound](ClockCloningSingleResult.lean), [six levels](ClockCloningSingleSix.lean), [coherent combinations](check_clock_single.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.
