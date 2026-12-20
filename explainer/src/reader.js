@@ -94,7 +94,8 @@
     [456, "Hidden modes"], [457, "Band cost"],
     [458, "Equal sums"], [459, "Canceling modes"], [460, "Overlapping intervals"],
     [461, "Two versus r + 1"], [462, "Report rate"], [463, "High reliability"], [464, "Phase distortion"],
-    [465, "Small calibration errors"], [466, "One unknown drift"], [467, "Finite exclusion test"]
+    [465, "Small calibration errors"], [466, "One unknown drift"], [467, "Finite exclusion test"],
+    [468, "Interior spacings"], [469, "Fixed endpoints"], [470, "Any time interval"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

@@ -10540,3 +10540,44 @@ If $M$ kills all sample vectors, linearity makes it kill $(g(\omega_x)v_x)_x$. O
 **Consequences.** The [same list](../../explainer/index.html#proof/ClockNetwork.PhaseDrift.grid) works for every detector and every choice of signed offsets at this batch size. A [zero on the whole interval](../../explainer/index.html#proof/ClockNetwork.PhaseDrift.extend) therefore extends to all shared phases, even for an unconstrained detector. The [earlier lower bound](../../explainer/index.html#emergence/445) applies. Exact tests at this finite list mean exact probabilities in the model. A finite sample of experimental outcomes with no observed mistakes cannot certify such zeroes. Closely spaced interpolation nodes can be poorly conditioned.
 
 **Files** [ClockPhaseDriftSample.lean](ClockPhaseDriftSample.lean) · [ClockPhaseDriftInterpolate.lean](ClockPhaseDriftInterpolate.lean) · [ClockPhaseDriftModulate.lean](ClockPhaseDriftModulate.lean) · [ClockPhaseDriftLocal.lean](ClockPhaseDriftLocal.lean)
+
+## 468. Change only the interior level spacings
+
+**The same state can jump from two preparations to $r+1$ when only time is unknown.** Fix $4r\le d$ and $r\ge1$. Use the [same rank-$r$ density matrix](../../explainer/index.html#emergence/456), the same signed-delay problem and the same rule allowing a detector to abstain. The true local Hamiltonians are fully known in both problems.
+
+- On the equally spaced ladders the [minimum](../../explainer/index.html#proof/ClockNetwork.BandDetune.regular) is two.
+- For every $\delta>0$, there are [complementary ladders](../../explainer/index.html#proof/ClockNetwork.BandDetune.comparison) that move each energy by less than $\delta$, on which the minimum is $r+1$. One choice works for every eligible rank at that size. Both ladders keep their order, extrema and width. The populated total energy stays exactly $d-1$.
+
+Both minima allow a detector unrestricted by conservation in the lower bound. It only needs to rule out false reports and report one sign with positive probability somewhere. The construction meeting each bound is stronger. It reports both signs with uniform positive probability and conserves total energy separately on each preparation. Even knowing that the starting time belongs to **any given interval of positive length** leaves both minimum counts unchanged.
+
+**Scale of the jump.** At $d=10r^2$, the regular ladder [can report correctly](../../explainer/index.html#proof/ClockNetwork.BandDetune.jump) with probability above $1-1/r$ from two preparations. Yet arbitrarily close ladders require $r+1$ for any positive chance of a perfectly reliable report. This discontinuity of the exact minimum concerns sequences of finite experiments. It does not predict a sudden large error for a fixed reader used over a bounded time span.
+
+**Files** [ClockBandDetuneResult.lean](ClockBandDetuneResult.lean) · [ClockBandDetuneCost.lean](ClockBandDetuneCost.lean)
+
+## 469. Keep the endpoints, state and total energy fixed
+
+Let $L=d-1$ and choose $0<\beta\le\min(1,\delta/2)$. Pick rationally independent $G_i$ in $(i,i+\beta)$ for $i=0,\ldots,L$ [one at a time](../../explainer/index.html#emergence/466). Restore the endpoints by setting
+$$
+ \begin{aligned}
+ A_i&=(G_i-G_0)\frac{L}{G_L-G_0},\\
+ B_i&=L-A_i.
+ \end{aligned}
+$$
+
+**Why the displacement stays small.** Put $y=G_i-G_0$ and $w=G_L-G_0$. Both $|y-i|$ and $|w-L|$ are below $\beta$. Because $0\le y/w\le1$, the extra change from rescaling is at most $|w-L|$. Hence [both shifts](../../explainer/index.html#proof/ClockNetwork.BandDetune.restored) have magnitude below $2\beta$.
+
+**Why the sum information survives.** The $A_i$ include zero. They are no longer rationally independent. On tuples of the same length, however, the affine shift cancels and the rescaling is invertible. Equality of sums still [forces identical occupations](../../explainer/index.html#proof/ClockNetwork.BandDetune.resolves). Every populated pair has the form $(i,i)$, so the first clock's occupation counts already give all populated pair counts.
+
+**What is conserved.** The state has the same [total energy](../../explainer/index.html#proof/ClockNetwork.BandDetune.confined) on every occupied label. The original two-port filter [still commutes](../../explainer/index.html#proof/ClockNetwork.BandDetune.allowed) with each preparation's total energy. Its interference within a fixed sum of equally spaced local levels can now acquire a relative phase as the origin varies. Energy conservation and insensitivity to the time origin are separate conditions here.
+
+**Files** [ClockBandDetuneAffine.lean](ClockBandDetuneAffine.lean) · [ClockBandDetuneBounds.lean](ClockBandDetuneBounds.lean) · [ClockBandDetuneLadder.lean](ClockBandDetuneLadder.lean) · [ClockBandDetuneStationary.lean](ClockBandDetuneStationary.lean)
+
+## 470. An interval and an unknown origin have the same exact threshold
+
+For **any finite system**, fix a schedule and a detector. A zero report probability for one sign at every starting time in $[s,t)$ with $s<t$ implies [the same zero at every real starting time](../../explainer/index.html#proof/ClockNetwork.BandDetune.whole). Use [finite interpolation](../../explainer/index.html#emergence/467), now with frequencies given by the actual sums of local energies. To reach a time $v$ from $s$ the multiplier is simply $e^{\mathrm i\omega(v-s)}$. It is constant at equal frequencies regardless of degeneracies or resonances.
+
+Apply this separately to both signs. If a right report has positive probability anywhere on the real line, [some point in every interval](../../explainer/index.html#proof/ClockNetwork.BandDetune.somewhere) must also have positive probability. This proves [equivalence of the exact existence tests](../../explainer/index.html#proof/ClockNetwork.BandDetune.any_interval). Their guaranteed rates can differ.
+
+**Why two is really the minimum on the regular ladder.** With all requested delays equal, changing the time origin absorbs a sign change. That covers [every schedule of size zero or one](../../explainer/index.html#proof/ClockNetwork.BandDetune.minimum). At size two, identify a tuple $x$ indexed by two slots with $(x_0,x_1)$. Transport the two-port effect along this bijection. The [Born tables coincide](../../explainer/index.html#proof/ClockNetwork.BandDetune.observed) entry by entry for the delays $(0,s)$, and the transported effect remains positive and bounded by identity. The [two-port reader](../../explainer/index.html#emergence/461) thus [attains the minimum](../../explainer/index.html#proof/ClockNetwork.BandDetune.pair_cost) in precisely the same batch model used for the detuned lower bound.
+
+**Files** [ClockBandDetuneOrigins.lean](ClockBandDetuneOrigins.lean) · [ClockBandDetuneSingle.lean](ClockBandDetuneSingle.lean) · [ClockBandDetuneReindex.lean](ClockBandDetuneReindex.lean) · [ClockBandDetunePair.lean](ClockBandDetunePair.lean)
