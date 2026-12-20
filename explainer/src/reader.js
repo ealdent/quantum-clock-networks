@@ -118,7 +118,8 @@
     [527, "Best Fourier delay"], [528, "Sixteen ticks"],
     [529, "Cyclic return"], [530, "Any purity"], [531, "Two exact costs"], [532, "Sharp supremum"],
     [533, "Quadratic conflict"], [534, "Best delay"], [535, "Delay stability"],
-    [536, "Tick overlaps"], [537, "Lower comparison"], [538, "Sharp quarter"]
+    [536, "Tick overlaps"], [537, "Lower comparison"], [538, "Sharp quarter"],
+    [539, "Any schedule"], [540, "Frequency constraint"], [541, "Physical overlap"], [542, "Two rates"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

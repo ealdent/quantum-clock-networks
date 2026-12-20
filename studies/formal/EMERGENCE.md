@@ -11889,3 +11889,102 @@ Integrate the [arctangent derivative](../../explainer/index.html#proof/ClockNetw
 For $m=2$ and $s=0$, the two proposed dates coincide. Then $C=0$, $c_2=1/2$ and $S=2P$. This [equality example](../../explainer/index.html#proof/ClockNetwork.CircleStability.sharp) proves optimality of the universal coefficient. It says nothing about its best value for a particular $m>2$.
 
 **Files** [ClockCircleStabilityForcing.lean](ClockCircleStabilityForcing.lean) · [ClockCircleStabilityEnvelope.lean](ClockCircleStabilityEnvelope.lean) · [ClockCircleStabilityReverse.lean](ClockCircleStabilityReverse.lean) · [ClockCircleStabilityQuarter.lean](ClockCircleStabilityQuarter.lean)
+
+## 539. Can irregular dates recover the missing ticks?
+
+**No, on the [quadratic ladder](../../explainer/index.html#emergence/533).** Fix $r\ge2$, $m\ge3$ and $d=rm$. Choose **any** $m$ dates $t_x$, even very large ones. For a single input from the rank-$r$ Fourier band, [no measurement](../../explainer/index.html#proof/ClockNetwork.ScheduleGap.impossible) identifies all those dates perfectly. In particular, [even a freely chosen schedule of sixteen dates](../../explainer/index.html#proof/ClockNetwork.ScheduleGap.forty_eight) fails on the perturbed 48-level clock. The [regular clock](../../explainer/index.html#emergence/527) reads sixteen perfectly.
+
+### A test for any proposed schedule
+
+Write $z_{xi}=\exp(\mathrm{i} F_i t_x)$. The columns describe how different energy labels move across dates. Define their inner products and the total across distinct residues by
+$$
+\begin{aligned}
+ g_{ij}&=\sum_x z_{xi}\overline{z_{xj}},\\
+ E&=\sum_{i\not\equiv j\bmod m}|g_{ij}|^2 .
+\end{aligned}
+$$
+[Summing squared inner products](../../explainer/index.html#proof/ClockNetwork.ScheduleGap.swap) over all columns gives the same result as doing so over all rows. Each row has squared length $d$. Its self-term alone gives [the lower bound](../../explainer/index.html#proof/ClockNetwork.ScheduleGap.minimum) $md^2$ after summing all rows.
+
+There are $dr$ ordered pairs in the same residue class, including repeated labels. Each $|g_{ij}|^2$ is at most $m^2$, so their largest possible total is also $md^2$. It follows that
+$$
+ \sum_{i\equiv j\bmod m}(m^2-|g_{ij}|^2)\le E .
+$$
+This [inequality](../../explainer/index.html#proof/ClockNetwork.ScheduleGap.compensation) forces alignment within each residue whenever the columns from different groups are almost orthogonal. For $v_x=z_{xi}\overline{z_{xj}}$, [the identity](../../explainer/index.html#proof/ClockNetwork.ScheduleGap.variance)
+$$
+ \sum_{x,y}|v_x-v_y|^2=2(m^2-|g_{ij}|^2)
+$$
+gives a [pointwise bound](../../explainer/index.html#proof/ClockNetwork.ScheduleGap.drift) of $2E$ on each squared change within a residue.
+
+**Files** [ClockScheduleGapGram.lean](ClockScheduleGapGram.lean) · [ClockScheduleGapSpread.lean](ClockScheduleGapSpread.lean) · [ClockScheduleGapResidues.lean](ClockScheduleGapResidues.lean) · [ClockScheduleGapBound.lean](ClockScheduleGapBound.lean)
+
+## 540. A frequency relation that no choice of dates can escape
+
+Suppose a frequency difference between two **different** residue classes equals $n$ times the difference of two **within-class** frequency gaps, for some integer $0\le n\le N$. For example, take the gaps $F_u-F_v$ and $F_w-F_y$ with $u\equiv v$ and $w\equiv y$ modulo $m$.
+
+The corresponding cross-class phase is [the quotient](../../explainer/index.html#proof/ClockNetwork.ScheduleGap.lock) of the two within-class phases raised to the power $n$. Each phase changes by at most $\sqrt{2E}$ between any two dates. The quotient changes by at most twice that much. The [power](../../explainer/index.html#proof/ClockNetwork.ScheduleGap.power) costs at most another factor $n$. Hence the squared change for this cross-class pair is at most $8N^2 E$.
+
+Its squared column inner product is at most $E$. Applying the [variance formula](../../explainer/index.html#emergence/539) to the same pair gives the following [obstruction](../../explainer/index.html#proof/ClockNetwork.ScheduleGap.locked),
+$$
+ m^2\le(1+4m^2N^2)E .
+$$
+
+### Why a quadratic ladder always has this relation
+
+Take $L=D+d-1$. The difference
+$$
+ (F_m-F_0)-(F_{m+1}-F_1)=2m/D
+$$
+uses two within-class gaps. Reflecting as in [the regular-spacing argument](../../explainer/index.html#emergence/533) gives $0\le j<i<2m$ in different classes with $L=i+j+2mk$. Therefore
+$$
+ F_i-F_j=(i-j)k\,(2m/D).
+$$
+Here $(i-j)k\le L$. So [the same obstruction](../../explainer/index.html#proof/ClockNetwork.ScheduleGap.quadratic) applies with $N=L$, without any restriction on date spacings.
+
+**Files** [ClockScheduleGapProduct.lean](ClockScheduleGapProduct.lean) · [ClockScheduleGapLock.lean](ClockScheduleGapLock.lean) · [ClockScheduleGapQuadratic.lean](ClockScheduleGapQuadratic.lean)
+
+## 541. From phases to unavoidable overlap of physical states
+
+For any $m$ dates let $S$ be the [total overlap](../../explainer/index.html#emergence/536) between the distinct labels. Write $U=\sum_x\rho_x$ for the sum of their density matrices. Each date has the same purity $P=1/r$ and uniform population on the $d$ matched levels. Since $mP=m^2/d$, subtracting the self-overlaps from $\mathrm{Tr}(U^2)$ leaves [exactly](../../explainer/index.html#proof/ClockNetwork.ScheduleGap.cross)
+$$
+ S=\sum_{i\ne j}|U_{ij}|^2 .
+$$
+Here we have suppressed the unused levels. Each matched entry [has the form](../../explainer/index.html#proof/ClockNetwork.ScheduleGap.shifted) $U_{ij}=g_{ij}\rho_{ij}$.
+
+### Every cross-class pair counts
+
+Take $i\not\equiv j\bmod m$. In [the Fourier formula](../../explainer/index.html#emergence/527) set $z=\exp(2\pi\mathrm{i}(i-j)/d)$. Then $a=z^r$ is a nontrivial $m$-th root of unity. Summing $1-a^k$ from $k=0$ to $m-1$ gives $m$. Bounding each magnitude by $k|1-a|$ gives $|1-a|\ge2/m$. Since $|1-z|\le2$, the [geometric sum](../../explainer/index.html#proof/ClockNetwork.ScheduleGap.geom) has magnitude at least $1/m$. Thus [each cross-class density entry](../../explainer/index.html#proof/ClockNetwork.ScheduleGap.strength) has magnitude at least $1/d^2$.
+
+Consequently $E\le d^4 S$. The frequency obstruction gives [a positive lower bound](../../explainer/index.html#proof/ClockNetwork.ScheduleGap.necessary) for every schedule,
+$$
+ S\ge\frac{m^2}{d^4(1+4m^2N^2)} .
+$$
+For the quadratic ladder use $N=D+d-1$. The bound is conservative, but it is uniform over all real dates. A perfect reader would require $S=0$.
+
+**Files** [ClockScheduleGapRoots.lean](ClockScheduleGapRoots.lean) · [ClockScheduleGapWeight.lean](ClockScheduleGapWeight.lean) · [ClockScheduleGapCoherence.lean](ClockScheduleGapCoherence.lean) · [ClockScheduleGapDates.lean](ClockScheduleGapDates.lean) · [ClockScheduleGapImpossible.lean](ClockScheduleGapImpossible.lean)
+
+## 542. Two inverse-square laws on the same ladder
+
+Fix $r\ge2$, $m\ge3$ and $d=rm$. Let $D$ increase through the integers. On the physical ladders $D>2R$ with $R=\lfloor(d-1)^2/4\rfloor$, the largest displacement is $R/D$.
+
+### Date separation
+
+For **all** choices of $m$ dates the [overlap obstruction](../../explainer/index.html#emergence/541) gives
+$$
+ D^2 S\ge A,\qquad
+ A=\frac{m^2}{d^4(1+4m^2d^2)}>0 ,
+$$
+using $D+d-1\le Dd$. Conversely, [equally spaced dates](../../explainer/index.html#proof/ClockNetwork.ScheduleGap.clock) $2\pi j/m$ have $D^2 S$ bounded above independently of $D$. This follows by applying the [overlap comparison](../../explainer/index.html#emergence/536) to the [stable delay](../../explainer/index.html#emergence/535). The infimum over arbitrary schedules therefore has order $D^{-2}$.
+
+### Direction under unknown time
+
+Write $p=p_{r,m}$ and let $B_D$ be the [best two-input probability](../../explainer/index.html#emergence/534) over a whole period. For a maximizing delay the contrast deficit is $2(p-B_D)$. Apply the same [comparison in reverse](../../explainer/index.html#proof/ClockNetwork.ScheduleGap.penalty), now using the overlap obstruction for the dates at twice that delay. Lean proves the [two-sided bound](../../explainer/index.html#proof/ClockNetwork.ScheduleGap.order)
+$$
+\begin{aligned}
+ \frac{A}{60\pi m^5}&\le D^2(p-B_D)\\
+ &\le\frac{p-1/2}{2}
+ \left(\frac{\pi R}{m}\right)^2 .
+\end{aligned}
+$$
+The unavoidable loss is **quadratic in the displacement**, even after optimizing the delay and allowing the [finite lotteries](../../explainer/index.html#emergence/534). The constants are bounds, with no assertion that they are the limiting coefficient. These laws compare fixed dimensions. They leave the underlying shift dynamics and the preparation roles specified.
+
+**Files** [ClockScheduleGapPenalty.lean](ClockScheduleGapPenalty.lean) · [ClockScheduleGapOrder.lean](ClockScheduleGapOrder.lean)

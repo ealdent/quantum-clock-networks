@@ -2151,3 +2151,17 @@ time	ClockCircleStabilityForcing	3,4,12,13,14	How does the overlap enter the rev
 time	ClockCircleStabilityEnvelope	3,4,12,13,14	Why is the polynomial two orders shorter?	Use both zero initial values to bound the driven recurrence.
 time	ClockCircleStabilityReverse	3,4,12,13,14	What if the diagonal weight is small?	Compare to the regular residual without a threshold on the observed list.
 time	ClockCircleStabilityQuarter	3,4,12,13,14	How small can a universal overlap coefficient be?	Integrate the upper comparison to get one quarter.
+time	ClockScheduleGapGram	3,4,12,13,14	What is the least total squared inner product?	Swap the date and label sums.
+time	ClockScheduleGapSpread	3,4,12,13,14	How does an inner product control relative phases?	Bound the diameter by the sum of squared differences.
+time	ClockScheduleGapResidues	3,4,12,13,14	What forces alignment within a residue?	Count every matched pair including repeated labels.
+time	ClockScheduleGapBound	3,4,12,13,14	How much can any one pair drift?	Apply the sum bounds to a specified pair.
+time	ClockScheduleGapProduct	3,4,12,13,14	How much can taking a power magnify phase drift?	Use unit modulus and the triangle inequality.
+time	ClockScheduleGapLock	3,4,12,13,14	Which frequency relations prevent separation?	Derive a bound for all schedules at once.
+time	ClockScheduleGapQuadratic	3,4,12,13,14	Where is the relation on a quadratic spectrum?	Choose a reflected pair and bound the multiplier.
+time	ClockScheduleGapRoots	3,4,12,13,14	Can a nontrivial root be arbitrarily close to one at fixed m?	Use the vanishing sum of its powers.
+time	ClockScheduleGapWeight	3,4,12,13,14	How weak can a cross-class coherence be?	Bound every live entry of the band.
+time	ClockScheduleGapCoherence	3,4,12,13,14	What survives after the diagonal cancels?	Identify total overlap with off-diagonal squared mass.
+time	ClockScheduleGapDates	3,4,12,13,14	How do the phase sums enter the date states?	Transfer the phase obstruction to the density matrices.
+time	ClockScheduleGapImpossible	3,4,12,13,14	Can unequal spacings recover all perfect ticks?	Exclude even unrestricted measurements for arbitrary schedules.
+time	ClockScheduleGapPenalty	3,4,12,13,14	How does the date obstruction constrain the best direction reader?	Apply the overlap inequality at its optimal delay.
+time	ClockScheduleGapOrder	3,4,12,13,14	Can a smarter schedule beat the quadratic order?	Bound the smallest overlap and the best contrast loss on both sides.
