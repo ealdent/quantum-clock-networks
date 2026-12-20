@@ -2165,3 +2165,16 @@ time	ClockScheduleGapDates	3,4,12,13,14	How do the phase sums enter the date sta
 time	ClockScheduleGapImpossible	3,4,12,13,14	Can unequal spacings recover all perfect ticks?	Exclude even unrestricted measurements for arbitrary schedules.
 time	ClockScheduleGapPenalty	3,4,12,13,14	How does the date obstruction constrain the best direction reader?	Apply the overlap inequality at its optimal delay.
 time	ClockScheduleGapOrder	3,4,12,13,14	Can a smarter schedule beat the quadratic order?	Bound the smallest overlap and the best contrast loss on both sides.
+time	ClockDateReaderInverse	3,4,12,13,14	Why shift the support sum by identity?	Use a positive definite inverse and preserve commutation.
+time	ClockDateReaderSquares	3,4,12,13,14	What ensures positivity and controls the loss?	Prove two matrix identities with positive remainders.
+time	ClockDateReaderPOVM	3,4,12,13,14	How is probability normalized on the whole space?	Assign the remainder to a specified outcome.
+time	ClockDateReaderEstimate	3,4,12,13,14	How often can this reader miss the true state?	Estimate the expectation on that state alone.
+time	ClockDateReaderLocal	3,4,12,13,14	Does one reader work for all labels at once?	Bound each error by the sum of the other support tests.
+time	ClockDateReaderUniform	3,4,12,13,14	Where does the rank factor come from?	Turn a normalized projector into a bound on all ray expectations.
+time	ClockDateReaderSplit	3,4,12,13,14	How does one effect constrain two candidate inputs?	Split their amplitude and sum the squared terms.
+time	ClockDateReaderBinary	3,4,12,13,14	What is the price in two binary mistakes?	Bound the overlap using the action of an effect and its complement.
+time	ClockDateReaderNecessary	3,4,12,13,14	Can a different measurement evade the bound?	Sum over the confusion matrix of any POVM.
+time	ClockDateReaderTwoSided	3,4,12,13,14	What accuracy is guaranteed for equal-rank states?	Compare unrestricted error to an explicit reader with the same symmetries.
+time	ClockDateReaderBand	3,4,12,13,14	Are the shifted bands still uniform on their support?	Prove the projector identity and its invariance under diagonal phases.
+time	ClockDateReaderConversion	3,4,12,13,14	How much does a small contrast deficit say about readable dates?	Construct a conserving reader and bound every alternative.
+time	ClockDateReaderSchedule	3,4,12,13,14	Can a different schedule remove the error?	Give a positive inverse-square lower bound and match the order.

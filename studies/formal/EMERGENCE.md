@@ -11988,3 +11988,96 @@ $$
 The unavoidable loss is **quadratic in the displacement**, even after optimizing the delay and allowing the [finite lotteries](../../explainer/index.html#emergence/534). The constants are bounds, with no assertion that they are the limiting coefficient. These laws compare fixed dimensions. They leave the underlying shift dynamics and the preparation roles specified.
 
 **Files** [ClockScheduleGapPenalty.lean](ClockScheduleGapPenalty.lean) · [ClockScheduleGapOrder.lean](ClockScheduleGapOrder.lean)
+
+## 543. A reader that converts support overlap into errors
+
+Suppose the possible calibrated states are $\rho_i$. Choose positive matrices $P_i$ with $P_i\rho_i=\rho_i$. One natural choice is the projector onto the support of each state. The states can be mixed and the support dimensions can differ. Define
+$$
+ A=\sum_i P_i,\qquad F=2(I+A)^{-1}.
+$$
+Use measurement elements $F P_i F$. Assign the unused remainder to any one label. For **each input separately**, the [resulting reader](../../explainer/index.html#proof/ClockNetwork.DateReader.simultaneously) obeys
+$$
+ \Pr(\mathrm{wrong}\mid i)
+ \le\sum_{j\ne i}\mathrm{Tr}(P_j\rho_i).
+$$
+The test set and reader are fixed before receiving the input. The same measurement works for all priors. Any energy operator commuting with all $P_i$ also [commutes with the reader](../../explainer/index.html#proof/ClockNetwork.DateReader.conserves).
+
+### Why the inverse works
+
+Adding identity avoids any inverse on a singular support. Summing the raw elements leaves [a positive remainder](../../explainer/index.html#proof/ClockNetwork.DateReader.complement),
+$$
+ I-FAF=(I-F)^2 .
+$$
+This gives [positive effects summing to identity](../../explainer/index.html#proof/ClockNetwork.DateReader.povm). Another [positive square](../../explainer/index.html#proof/ClockNetwork.DateReader.tangent) gives
+$$
+\begin{aligned}
+ 2F+A-3I
+ &=(I-A)(I+A)^{-1}(I-A)\\
+ &\ge0 .
+\end{aligned}
+$$
+Write $\langle B\rangle_i=\mathrm{Tr}(B\rho_i)$. Since $(F-I)P_i(F-I)$ is positive and $P_i$ fixes the state on both sides,
+$$
+ \langle FP_iF\rangle_i\ge2\langle F\rangle_i-1
+ \ge 2-\langle A\rangle_i .
+$$
+Subtract from one and use $\langle P_i\rangle_i=1$ to obtain [the bound](../../explainer/index.html#proof/ClockNetwork.DateReader.local_error). Giving a label the unused remainder can only improve its success.
+
+**Files** [ClockDateReaderInverse.lean](ClockDateReaderInverse.lean) · [ClockDateReaderSquares.lean](ClockDateReaderSquares.lean) · [ClockDateReaderPOVM.lean](ClockDateReaderPOVM.lean) · [ClockDateReaderEstimate.lean](ClockDateReaderEstimate.lean) · [ClockDateReaderLocal.lean](ClockDateReaderLocal.lean)
+
+## 544. What every measurement must pay for overlapping dates
+
+For an $m$-outcome measurement $M$ define
+$$
+ E(M)=\sum_i \Pr(\mathrm{wrong}\mid i).
+$$
+The equal-prior error is $E(M)/m$. Let $S$ be the [sum of ordered overlaps](../../explainer/index.html#emergence/536). Suppose each density matrix is a rank-$r$ projector divided by $r$. Then **every** measurement obeys the [lower bound](../../explainer/index.html#proof/ClockNetwork.DateReader.converse), while the [reader just constructed](../../explainer/index.html#proof/ClockNetwork.DateReader.achieves) obeys the upper bound,
+$$
+ \frac{rS}{2m}\le E(M),\qquad
+ E(M_*)\le rS .
+$$
+The largest error on any single input is at most $E(M_*)$ for this reader. It also has the sharper individual bound from [the preceding section](../../explainer/index.html#emergence/543). For arbitrary densities the [weaker universal lower bound](../../explainer/index.html#proof/ClockNetwork.DateReader.general) $S/(2m)$ still holds.
+
+### Deriving the lower bound
+
+Choose a binary effect $T$. Write the two states as sums of unnormalized rays. For one vector $u$ from the first and $v$ from the second, split the amplitude,
+$$
+\begin{aligned}
+ \langle u,v\rangle
+ &=\langle (I-T)u,v\rangle\\
+ &\quad+\langle u,Tv\rangle .
+\end{aligned}
+$$
+Its squared magnitude is at most twice the sum of the [two squared magnitudes](../../explainer/index.html#proof/ClockNetwork.DateReader.split). Summing over the other state's vectors costs at most $1/r$ times the squared length of the remaining vector since [the largest eigenvalue](../../explainer/index.html#proof/ClockNetwork.DateReader.ceiling) is $1/r$. An effect and its complement are positive contractions. Thus for any pair
+$$
+\begin{aligned}
+ r\,\mathrm{Tr}(\rho_i\rho_j)&\le 2(1-p_i+p_j),\\
+ p_k&=\mathrm{Tr}(T\rho_k).
+\end{aligned}
+$$
+Use [this binary bound](../../explainer/index.html#proof/ClockNetwork.DateReader.binary) with $T=M_i$ and sum over distinct ordered pairs. The misses contribute $(m-1)E(M)$ inside the factor of two. The false positives add exactly $E(M)$ because each column sums to one. This [proves necessity](../../explainer/index.html#proof/ClockNetwork.DateReader.needed). For the upper bound use $P_i=r\rho_i$ in [the inverse reader](../../explainer/index.html#emergence/543).
+
+**Files** [ClockDateReaderUniform.lean](ClockDateReaderUniform.lean) · [ClockDateReaderSplit.lean](ClockDateReaderSplit.lean) · [ClockDateReaderBinary.lean](ClockDateReaderBinary.lean) · [ClockDateReaderNecessary.lean](ClockDateReaderNecessary.lean) · [ClockDateReaderTwoSided.lean](ClockDateReaderTwoSided.lean)
+
+## 545. A third quadratic law, now for wrong date reports
+
+Suppose the state is a normalized rank-$r$ projector, stationary for the specified energy. Take $m\ge2$ dates separated by twice the sign-test delay. Assume $P\le mD_{\mathrm{diag}}$ as in [the contrast comparison](../../explainer/index.html#emergence/536). With $\delta=P c_m-C$, [the conversion theorem](../../explainer/index.html#proof/ClockNetwork.DateReader.conversion) gives
+$$
+\begin{aligned}
+ E(M)&\ge 2r\delta/m,\\
+ E(M_*)&\le 30\pi r m^5\delta .
+\end{aligned}
+$$
+The lower bound is unrestricted. The upper bound comes with an energy-conserving measurement. At fixed $m,r$, a vanishing contrast shortfall and a vanishing optimal date error imply each other in this model.
+
+### Optimizing the dates too
+
+Each shifted [Fourier band](../../explainer/index.html#emergence/527) is [uniform on its rank-$r$ support](../../explainer/index.html#proof/ClockNetwork.DateReader.dates). For the quadratic ladder take $r\ge2$, $m\ge3$ and $d=rm$. Use the positive constant $A$ from [the two previous laws](../../explainer/index.html#emergence/542). For every proposed list of $m$ dates, equally spaced or otherwise, and every measurement,
+$$
+ D^2 E(M)\ge\frac{rA}{2m}.
+$$
+This follows from [the universal lower bound for this family](../../explainer/index.html#proof/ClockNetwork.DateReader.every). Conversely, [there are dates and a conserving reader](../../explainer/index.html#proof/ClockNetwork.DateReader.exists_reader) for which $D^2 E(M)$ stays bounded above. The same order holds for the equal-prior and worst-label errors, since the worst lies between $E(M)/m$ and $E(M)$.
+
+Thus optimizing the entire calibrated experiment leaves a minimum achievable error of order $D^{-2}$, or the square of the frequency displacement at fixed dimension. **Positive error at every finite denominator is compatible with arbitrarily accurate readings.** The clock is still stationary under total energy and each label refers to a prescribed relative shift.
+
+**Files** [ClockDateReaderBand.lean](ClockDateReaderBand.lean) · [ClockDateReaderConversion.lean](ClockDateReaderConversion.lean) · [ClockDateReaderSchedule.lean](ClockDateReaderSchedule.lean)
