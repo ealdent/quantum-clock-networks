@@ -1560,3 +1560,16 @@ time	ClockLampOrderFlow	3,4,12,13,14	Can a large degeneracy amplify the phase er
 time	ClockLampOrderFraction	3,4,12,13,14	Does the error estimate include corrective trials?	Their entire probability is included even if their outcomes always count against the comparison.
 time	ClockLampOrderUniform	3,4,12,13,14	Can one label assignment work for every test and input?	The same rule controls all label-dependent effects and every event of any reported finite payload measurement.
 time	ClockLampOrderPhysical	3,4,12,13,14	Does this comparison allow energy-conserving readout?	Both enlarged and original event probabilities are realized by conserved joint POVMs on the encoded stationary sectors.
+time	ClockLampCutClock	3,4,12,13,14	Can one chronological bit and the lamp attain the full supremum?	The same stationary pair works for both parities, any nonzero coupling, any deadline and any margin. The clock rules can differ.
+time	ClockLampCutPool	3,4,12,13,14	What happens to conservation when labels are pooled?	The four effects are positive and normalized and commute with the same conserved energy.
+time	ClockLampCutReader	3,4,12,13,14	How is the cutoff realized on the physical inputs?	A single conserved measurement reports the pooled statistics on every encoded eigenstate.
+time	ClockLampCutParity	3,4,12,13,14	How do the two bits give a decision?	The fixed parity rule is an admissible decoder and its fair-prior score is exactly the stated accuracy.
+time	ClockLampCutDecision	3,4,12,13,14	Why can the full decoder use just direct or reversed lamp decisions?	Equal label weights for the two inputs allow a sign choice independently at each label.
+time	ClockLampCutAccuracy	3,4,12,13,14	How do the two chronological conventions compare?	For any one cut their scores sum to one and both are bounded by the full-label optimum.
+time	ClockLampCutBias	3,4,12,13,14	How much signal does the earlier block contain?	The cumulative difference of joint lit-lamp probabilities is the deviation from one half.
+time	ClockLampCutValue	3,4,12,13,14	Could a more elaborate decoder of the four records do better?	The larger of the two parity scores already maximizes fair-prior success.
+time	ClockLampCutThreshold	3,4,12,13,14	Can the two groups avoid an entire neighborhood of the cutoff?	An explicit separating cut works also when one group is empty.
+time	ClockLampCutAssign	3,4,12,13,14	Can either action be attached to earlier readings?	Two ranks place retained names on the desired sides, including room for all corrective outcomes.
+time	ClockLampCutApproximation	3,4,12,13,14	How does the uniform test bound transfer to decoding?	The two probabilities of guessing the first input change by arbitrarily little.
+time	ClockLampCutCompress	3,4,12,13,14	Can elimination preserve a chosen cutoff?	Keep the per-time reward fixed and reduce to at most 745 distinct readings without decreasing success.
+time	ClockLampCutSupremum	3,4,12,13,14	Do the two classes of physical readouts have the same upper bounds?	Every bound on chronological parity also bounds full-label decoding and conversely.

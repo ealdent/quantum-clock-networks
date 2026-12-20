@@ -8337,3 +8337,65 @@ Three distinctions matter.
 - These are statistics of one reading and its system output. They do not equate experiments that intervene at one event and check a later record.
 
 **Files** [ClockLampOrderUniform.lean](ClockLampOrderUniform.lean) · [ClockLampOrderPhysical.lean](ClockLampOrderPhysical.lean)
+
+## 348. Reading the lamp with one time bit
+
+Can an observer recover the full advantage of the [stationary pair](../../explainer/index.html#emergence/340) while forgetting almost all the information on the dial? Keep one binary answer. Did the time fall before a cutoff $\theta$? Also keep the lamp. Every trial has one of four outcomes.
+
+**Theorem.** For the same pair and every nonzero coupling, the [sharp success limit](../../explainer/index.html#proof/ClockNetwork.LampCut.stationary) is again about **90.02226%**. Choose in advance which side of the cutoff uses the lamp directly. On the other side reverse the decision. Either choice has the same supremum, with at most 745 distinct underlying clock readings.
+
+The cutoff can be chosen with the schedule. All readings can precede any specified date. An arbitrarily large margin on both sides of the cut can be left empty. This protects the classification against a change of threshold within that gap. It does not control the effect of moving the actual clock times or changing the Hamiltonian.
+
+**What the observer needs.** The four effects sum to the identity. Each commutes with the joint energy. They are sums of effects of the complete time and lamp readout and can be specified directly. A full timestamp need never appear in the observer's output. The theorem is about the information delivered. It does not turn the underlying clock into a two-level system.
+
+The [construction](../../explainer/index.html#emergence/350) can depend on the two candidate states. It never depends on which is actually supplied.
+
+**Files** [ClockLampCutClock.lean](ClockLampCutClock.lean) · [ClockLampCutPool.lean](ClockLampCutPool.lean) · [ClockLampCutReader.lean](ClockLampCutReader.lean) · [ClockLampCutParity.lean](ClockLampCutParity.lean)
+
+## 349. The signal on either side of a cut
+
+Write $\Delta_i$ for the difference between the two **joint** probabilities for label $i$ and lamp on, taking the first input minus the second. Each already includes the label weight. Both inputs have the same distribution of labels. They also have the same lamp statistics after forgetting the label, so $\sum_i\Delta_i=0$.
+
+Define the accumulated difference
+$$
+ B(\theta)=\sum_{t_i<\theta}\Delta_i.
+$$
+For a fair input bit, direct decoding guesses the first input on an early lit lamp or a late dark one. Its success is $1/2+B(\theta)$. Reversing both decisions gives $1/2-B(\theta)$. The two scores add to one. At that fixed cut the [best possible score](../../explainer/index.html#proof/ClockNetwork.LampCut.best_cut), including randomized decisions on all four outcomes, is
+$$
+ S_{\mathrm{cut}}=\tfrac12+|B(\theta)|.
+$$
+This is the balanced binary decision calculation from the [full decoder](../../explainer/index.html#emergence/326) with two pooled rows. The full score is
+$$
+ S_{\mathrm{full}}=\tfrac12+\tfrac12\sum_i|\Delta_i|.
+$$
+If all positive differences are on one side and all negative differences on the other, then the cut loses nothing. Having the same lamp marginal on the two inputs makes the signal a correlation. Either bit alone still gives exactly chance.
+
+**Files** [ClockLampCutDecision.lean](ClockLampCutDecision.lean) · [ClockLampCutAccuracy.lean](ClockLampCutAccuracy.lean) · [ClockLampCutBias.lean](ClockLampCutBias.lean) · [ClockLampCutValue.lean](ClockLampCutValue.lean)
+
+## 350. Designing the clock for the cutoff
+
+The proof works for any pair satisfying the hidden-bit hypotheses on this 28-band spectrum. Its [upper bounds coincide](../../explainer/index.html#proof/ClockNetwork.LampCut.same) with those for full time and lamp observations.
+
+1. Start with any full rule. Mark each name with the lamp action that is optimal for that label. This uses the difference of the two *candidate* distributions.
+2. Use the [reordering construction](../../explainer/index.html#emergence/344) with just two ranks. Leave a gap wider than twice the requested margin between the two groups. Place all corrective readings before them. Put the cutoff inside the gap. The proof covers an empty group too.
+3. The [uniform estimate](../../explainer/index.html#emergence/346) controls the probability of guessing the first input on either preparation. The new parity score can therefore be made arbitrarily close to the old full optimum. This includes the corrective trials.
+4. Freeze the cut and the meaning of both bits. Now every time has a fixed contribution per unit weight. Use the [linear elimination argument](../../explainer/index.html#emergence/339) on all the weights together. The reduced rule stays complete and the chosen score cannot decrease. At most 745 distinct times survive. Deleting times preserves the margin.
+
+The [least upper bound](../../explainer/index.html#proof/ClockNetwork.LampCut.limit) follows by applying the argument to rules arbitrarily close to the full supremum. Conversely any one-cut rule can be decoded with the full label. This proves equality of suprema. Whether the actual orbit attains the endpoint at finite times is a separate [residual question](../../explainer/index.html#emergence/341).
+
+**Files** [ClockLampCutThreshold.lean](ClockLampCutThreshold.lean) · [ClockLampCutAssign.lean](ClockLampCutAssign.lean) · [ClockLampCutApproximation.lean](ClockLampCutApproximation.lean) · [ClockLampCutCompress.lean](ClockLampCutCompress.lean) · [ClockLampCutSupremum.lean](ClockLampCutSupremum.lean)
+
+## 351. Four schedules, one lamp and 2,984 cuts
+
+**Same numerical cutoff, opposite interpretations.** At unit coupling take $\theta=-550{,}000{,}000$. Two schedules put no reading within 50,000,000 units of the cutoff. The input pair and lamp are identical. Only the schedules differ.
+
+- In the **direct** schedule the earliest 372 readings all favor the first state when the lamp is on. The other 373 favor the second. The loss from the sharp ceiling lies between $2.73181$ and $2.73183$ times $10^{-12}$.
+- In the **reverse** schedule the earliest 373 readings all favor the second state on a lit lamp. The other 372 favor the first. The loss lies between $2.99027$ and $2.99029$ times $10^{-12}$.
+
+In both cases the [integer check](../../explainer/index.html#check/time/check_clock_cut) proves strict row signs. This means **no loss at all from replacing the full label by the cut** on these two particular rules. The small loss quoted above is from the clock rule itself. Both scores lie between 0.900222613183 and 0.900222613184.
+
+**Why the arrangement matters.** The two [previous schedules](../../explainer/index.html#emergence/343) give over 90% with the full label. Yet the best chronological cut gives only **53.54358%** after the oldest 290 readings on the shorter schedule and **52.68523%** after 188 on the longer one. The signs are interleaved.
+
+**Reproduction.** We searched for small [residuals](../../explainer/index.html#emergence/341) separately for each sign in two disjoint time ranges and reduced the positive supports. The tab-separated data in `studies/formal/clock_cuts.tsv` store times as signed integers in units of $10^{-8}$, oldest first. The remaining two columns give cumulative clock probability and accumulated lamp difference after that row, in billionths. The checker reconstructs positive weights and all contrasts with integer intervals. It bounds every cumulative entry to within $5\cdot10^{-9}$ and checks all 746 possible split positions per schedule, including empty groups. Lean verifies the general formulas. The schedule-specific enclosures are Python certificates.
+
+**Files** [check_clock_cut.py](check_clock_cut.py)
