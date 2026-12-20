@@ -10887,3 +10887,47 @@ $$
 At 48 levels and rank three this forces [$Dη≥5$](../../explainer/index.html#proof/ClockNetwork.SumCapacity.calibrated48). A tolerance of $0.001$ requires $D≥5000$ by this test alone. The bounds are necessary and can be loose. Try the [finite exposure comparison](../../explainer/index.html#time?lab=band) to see why small calibration errors can still permit a useful approximate reader.
 
 **Files** [ClockSumCapacityTolerance.lean](ClockSumCapacityTolerance.lean) · [ClockSumCapacityDigits.lean](ClockSumCapacityDigits.lean) · [ClockSumCapacityNear.lean](ClockSumCapacityNear.lean)
+
+## 489. How many bits does the smallest feasible grid need?
+
+Let $D_*$ be the **least positive integer** for which both complementary ladders can lie on the common grid $1/D_*$ and stay strictly within $η$ of their original levels, keep the endpoints, and give the rank-$r$ family exact time-only cost $r+1$. The minimum ranges over all such ladders. It [exists](../../explainer/index.html#proof/ClockNetwork.CompactGrid.minimum) for $1\le r<d$ and $η>0$.
+
+**Two-sided precision law.** For $6\le r$, $r^2\le d$ and $0<η\le1$ put
+$$
+ X=r\log_2 d+\log_2(1/η).
+$$
+Then [Lean proves](../../explainer/index.html#proof/ClockNetwork.CompactGrid.bits)
+$$
+ X/5 < \log_2 D_* \le 2+2X.
+$$
+The bit cost therefore has order $r\log d+\log(1/η)$ with absolute comparison constants. Integer bit lengths change this by at most a bit. The grid is specified by its denominator. Listing every level, setting up a physical device, and holding calibration over a long run are separate costs.
+
+For the lower side, the [count bound](../../explainer/index.html#emergence/487) gives $d^r\le D_*^4$ when $r≥6$ and the [calibration condition](../../explainer/index.html#emergence/488) gives $1/η<D_*$. Multiply and take logarithms. The [upper side](../../explainer/index.html#proof/ClockNetwork.CompactGrid.above) follows from a grid of denominator
+$$
+ D=\lceil1/η\rceil(d^{2r}+1).
+$$
+In particular the price applies to [$d=10r^2$](../../explainer/index.html#proof/ClockNetwork.CompactGrid.growing), where the original ladder's two-preparation rate tends to one. These bounds establish an order of growth. The finite constants need not be optimal.
+
+**Files** [ClockCompactGridResult.lean](ClockCompactGridResult.lean) · [ClockCompactGridLog.lean](ClockCompactGridLog.lean) · [ClockCompactGridCost.lean](ClockCompactGridCost.lean)
+
+## 490. Choosing offsets by avoiding forbidden values
+
+The [digit construction](../../explainer/index.html#emergence/477) spent a separate digit on every level. Here is a smaller sufficient mesh when the number of levels is large compared with the rank. Keep the endpoints at $0$ and $d-1$. Allow an independent integer offset $0\le w_i\le d^{2r}$ at every interior label and take $A_i=i+w_i/D$, with zero offset at the endpoints.
+
+There are $d^{2r}$ ordered pairs of words of length $r$. Equality of their sums is an [affine equation](../../explainer/index.html#proof/ClockNetwork.CompactGrid.expansion) in the interior offsets. If any interior counts differ, at least one coefficient is nonzero.
+
+**Assign one coordinate at a time.** For each equation whose current coefficient is nonzero, at most one choice would make the current partial sum, including its constant, zero. There is [one more available choice](../../explainer/index.html#proof/ClockNetwork.CompactGrid.escape) than there are equations. A coefficient of zero leaves the partial sum unchanged. By [induction](../../explainer/index.html#proof/ClockNetwork.CompactGrid.avoid) all equations that involve any assigned coordinate have nonzero partial sums after every step.
+
+If no interior count differs, equal energy forces equal counts at the upper endpoint, which has positive energy. The fixed length then fixes the bottom count too. The construction [separates all count patterns](../../explainer/index.html#proof/ClockNetwork.CompactGrid.pack). This uses a sufficient condition from additive combinatorics, often called a $B_r$ set when repetitions are allowed. A clock reader may fail even without that condition.
+
+**Files** [ClockCompactGridAvoid.lean](ClockCompactGridAvoid.lean) · [ClockCompactGridCounts.lean](ClockCompactGridCounts.lean) · [ClockCompactGridPack.lean](ClockCompactGridPack.lean)
+
+## 491. One mesh works for all smaller ranks
+
+Choose any positive integer $K$ and put $D=K(d^{2r}+1)$. Each offset divided by $D$ is strictly below $1/K$. Consecutive levels remain [strictly ordered](../../explainer/index.html#proof/ClockNetwork.CompactGrid.ladder). The partner energy $B_i=d-1-A_i$ is nonnegative and on the [same mesh](../../explainer/index.html#proof/ClockNetwork.CompactGrid.partner).
+
+Pad both shorter words with the same letter. Both their sums acquire the same offset and the added counts agree. The [separation proof](../../explainer/index.html#proof/ClockNetwork.CompactGrid.shorter) thus works for any number of slots up to $r$. On this [single pair of ladders](../../explainer/index.html#proof/ClockNetwork.CompactGrid.construct), the threshold for **every** positive rank $s\le r<d$ is $s+1$ by the [finite criterion](../../explainer/index.html#proof/ClockNetwork.FiniteLadder.cost).
+
+The argument counts many redundant equations. Its purpose is to control the bit cost without assuming any minimum spacing besides the grid. The [sector test](../../explainer/index.html#emergence/482) can certify a specific smaller grid without enforcing the stronger count condition.
+
+**Files** [ClockCompactGridShort.lean](ClockCompactGridShort.lean) · [ClockCompactGridSpacing.lean](ClockCompactGridSpacing.lean) · [ClockCompactGridMesh.lean](ClockCompactGridMesh.lean)

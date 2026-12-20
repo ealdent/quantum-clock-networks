@@ -1993,3 +1993,12 @@ time	ClockSumCapacityBits	3,4,12,13,14	How does minimum precision scale?	An elem
 time	ClockSumCapacityTolerance	3,4,12,13,14	When is no displacement possible?	The original ladder is forced if the nearest new grid point lies outside the tolerance.
 time	ClockSumCapacityDigits	3,4,12,13,14	How many grid offsets are available?	Shift the allowed deviation to a bounded nonnegative integer.
 time	ClockSumCapacityNear	3,4,12,13,14	What is the combined cost of narrow calibration and a high threshold?	Count both parts of each sum and specialize to the 48-level clock.
+time	ClockCompactGridResult	3,4,12,13,14	How large is the least denominator in bits?	Two-sided uniform bound with explicit constants.
+time	ClockCompactGridLog	3,4,12,13,14	How do the power inequalities yield the bit law?	Lower and upper logarithmic estimates.
+time	ClockCompactGridCost	3,4,12,13,14	Is the minimum over every admissible design?	Nonempty feasible set and least integer denominator.
+time	ClockCompactGridAvoid	3,4,12,13,14	Why does a valid next integer always exist?	At most one root per active affine equation.
+time	ClockCompactGridCounts	3,4,12,13,14	Do fixed endpoints spoil separation?	Equal interior counts, length and energy fix the endpoint counts.
+time	ClockCompactGridPack	3,4,12,13,14	How many collisions must we exclude?	An affine constraint per ordered pair of length-r words.
+time	ClockCompactGridShort	3,4,12,13,14	Must we avoid separate lists of shorter words?	Common padding transfers the count test.
+time	ClockCompactGridSpacing	3,4,12,13,14	Are both spectra still ordered?	Integer shifts inside one ladder step keep the exact endpoints.
+time	ClockCompactGridMesh	3,4,12,13,14	Do both clocks really fit this mesh?	Shared denominator with count separation up to the design length.
