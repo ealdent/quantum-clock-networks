@@ -13820,3 +13820,29 @@ This [formula](../../explainer/index.html#proof/ClockNetwork.OddFlip.third) hold
 **Each known source admits a three-date detector.** Hide a fair choice between them and [every finite real schedule fails](../../explainer/index.html#proof/ClockNetwork.OddFlip.separation) to beat chance uniformly. Within a given source both one-party marginals are fixed in time. They may differ across sources. The result assumes an unknown common basis within the conserved shell. Giving the observer a calibrated basis or revealing the source changes that assumption.
 
 **Files** [ClockOddFlipSource.lean](ClockOddFlipSource.lean) · [ClockOddFlipQubit.lean](ClockOddFlipQubit.lean)
+
+## 619. How faint can an asymmetric clock be?
+
+In dimension $d\ge2$, the best guaranteed advantage for three equally spaced readings can begin as late as order $2d-1$ in the delay. [Lean constructs such a clock](../../explainer/index.html#proof/ClockNetwork.OddLate.sharp) in every dimension, with all levels occupied and distinct. This matches the [moment bound](../../explainer/index.html#emergence/607) exactly. The exponent describes loss of signal at short times. The same number in the [discrete sampling bound](../../explainer/index.html#emergence/591) counts labels and has a different derivation.
+
+### Constructing the source
+
+Choose any $d$ distinct positive radii $r_i\le1$ and put $z_i=r_i^2$. The $d$ columns of powers through degree $d-2$ in dimension $d-1$ are dependent. Take nonzero coefficients, collectively, with
+$$
+ \sum_i c_i z_i^j=0,\quad j<d-1 .
+$$
+By finite polynomial interpolation the [next sum cannot vanish](../../explainer/index.html#proof/ClockNetwork.OddLate.kernel). In fact [every coefficient is nonzero](../../explainer/index.html#proof/ClockNetwork.OddLate.full). Put the level on the side of the mean selected by its sign,
+$$
+ \begin{aligned}
+ y_i&=\operatorname{sgn}(c_i)r_i,\\
+ N&=\sum_i |c_i|/r_i,\\
+ p_i&=|c_i|/(N r_i).
+ \end{aligned}
+$$
+These are [positive probabilities](../../explainer/index.html#proof/ClockNetwork.OddLate.positive). Their [odd moments](../../explainer/index.html#proof/ClockNetwork.OddLate.odd) are exactly the power sums above divided by $N$. In particular the mean is zero. Taking $F_i=1+y_i$ fits within $[0,2]$. The resulting [clock](../../explainer/index.html#proof/ClockNetwork.OddLate.design) has the desired radii about mean one. The first surviving odd moment is $M_{2d-1}$, so [the exact success law](../../explainer/index.html#emergence/612) supplies a finite strictly positive leading coefficient.
+
+### Example with three levels
+
+For radii $1/3,2/3,1$ use $c=(5,-8,3)$. The levels are $4/3,1/3,2$ with probabilities $1/2,2/5,1/10$. Direct substitution gives $M_1=M_3=0$ and $M_5=4/81$. At equal gaps $t$ the advantage starts at $t^5/(81\sqrt3)$. Skewness alone would miss this clock.
+
+**Files** [ClockOddLateKernel.lean](ClockOddLateKernel.lean) · [ClockOddLateDistribution.lean](ClockOddLateDistribution.lean) · [ClockOddLateLevels.lean](ClockOddLateLevels.lean) · [ClockOddLateSharp.lean](ClockOddLateSharp.lean)

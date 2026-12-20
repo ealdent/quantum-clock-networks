@@ -2424,3 +2424,7 @@ time	ClockOddFlipPool	3,4,12,13,14	What happens at equal source priors?	An adver
 time	ClockOddFlipExact	3,4,12,13,14	How does a biased hidden choice affect three-date discrimination?	The exact advantage is the known-source advantage times the absolute source-prior imbalance.
 time	ClockOddFlipSource	3,4,12,13,14	Can a finite probability law be realized physically?	A diagonal unitary model with square-root amplitudes gives the desired occupied energies.
 time	ClockOddFlipQubit	3,4,12,13,14	Can the loss of calibration already matter with two levels?	Swapping any unequal nonzero binary occupations reverses the third moment. Either source is readable separately, while hiding a fair source choice defeats all finite schedules.
+time	ClockOddLateKernel	3,4,12,13,14	Can every lower odd signal be cancelled without losing the last one?	A dependence of the first powers is nonzero on every node and cannot kill the next moment.
+time	ClockOddLateDistribution	3,4,12,13,14	How can signed weights describe a physical state?	Their signs select the sides of the mean. Rescaled magnitudes are strictly positive normalized probabilities.
+time	ClockOddLateLevels	3,4,12,13,14	Do the signs change the intended center of the energy law?	The first moment vanishes exactly and translating the energies preserves distinctness.
+time	ClockOddLateSharp	3,4,12,13,14	How late can the first response occur in dimension d?	Explicit radii and a diagonal unitary give order twice the dimension minus one for optimal three-date success.
