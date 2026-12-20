@@ -1880,3 +1880,13 @@ time	ClockCircuitReadRows	3,4,12,13,14	Which rows witness failure?	Exactly the c
 time	ClockCircuitReadRank	3,4,12,13,14	How can one check the circuit condition?	Test exact row ranks. A circuit uses at most rank plus one labels.
 time	ClockCircuitReadDeterminant	3,4,12,13,14	Why does the diagonal discrepancy make the table invertible?	One unchanged nonzero row fixes the coefficient sum. Every other row singles out a coefficient.
 time	ClockCircuitReadColumn	3,4,12,13,14	Can changing one preparation suffice?	All ordinary determinants vanish, and a separating one-column twist admits a nonzero determinant.
+time	ClockOrbitReadThreshold	3,4,12,13,14	Can a phase-dependent lucky event require fewer inputs than a uniform certificate?	A one-sided event and two uniform conserving reports have the same minimum budget.
+time	ClockOrbitReadResult	3,4,12,13,14	How many independent preparations must be available?	The smallest row circuit with two different local energies gives the exact count. Without one, no finite batch works.
+time	ClockOrbitReadClick	3,4,12,13,14	How does a linear amplitude become a positive operator?	Represent the form by a vector and scale its outer product, allowing the zero form.
+time	ClockOrbitReadDevice	3,4,12,13,14	Why can both signs and abstention be measured together?	Each conclusive effect is bounded above by half the identity and its support determines positivity on mixed products.
+time	ClockOrbitReadAlternating	3,4,12,13,14	Which amplitudes are combined?	Sum over permutations with signs and known phase corrections, giving a determinant on product vectors.
+time	ClockOrbitReadLaw	3,4,12,13,14	Which conservation laws hold even for abstention?	Each slot's total energy and every common diagonal rephasing commute with all three effects.
+time	ClockOrbitReadProbability	3,4,12,13,14	Can an unknown origin spoil a positive probability?	Every legal effect has exactly the same probability as at unit phase.
+time	ClockOrbitReadDelay	3,4,12,13,14	Why does the delay not alias the directions?	A short delay separates distinct local energies even after doubling the angle.
+time	ClockOrbitReadSignals	3,4,12,13,14	Which sign can give a nonzero response?	The wrong sign cancels everywhere. A product witness yields nonzero amplitude for the right sign.
+time	ClockOrbitReadReports	3,4,12,13,14	Does the whole measurement work at every start?	The POVM is valid and conserving with zero false reports and a common positive lower bound for correct ones.
