@@ -3193,10 +3193,21 @@ function createClockLab(clocks) {
         (scores[1]<1e-6 ? "The hidden-step gain is below one extra correct answer per million trials in expectation." :
         "These gains can shrink as the angle approaches zero."));
     }
-    const caps=[9,9,11,11,13,13,15];
+    const caps=[9,9,11,11,13,13,15], scale=get("lagScale"), budget=get("lagBudget");
     function curve() {
-      const n=+count.value;
-      const list=ints(n).map(j=>+(Math.acos(1-2**(j-6))*180/Math.PI).toFixed(2)+"°");
+      const n=+count.value, available=+budget.value, seventh=+scale.value;
+      const half=Math.sin(seventh*Math.PI/360);
+      const list=ints(n).map(j=>+(Math.asin(half*2**((j-6)/2))*360/Math.PI).toFixed(2)+"°");
+      set("lagScaleDeg",seventh+"°");
+      set("lagAvailable",available);
+      const affordable=available>=caps[n-1], best=Math.min(2*n+7,15);
+      const power=n===6 && available<15 ? 21 : best;
+      set("lagPower",affordable?"Optimal power "+power:"No strict advantage");
+      set("lagExplain",!affordable?
+        "Even a lottery over layouts can fail to beat chance at this budget. The minimum is "+caps[n-1]+" ports." :
+        power>best?"This budget beats chance. With 15 ports the power falls to 15. The advantage then shrinks much more slowly as every step approaches zero." :
+        n===6?"Two extra ports reduce the power from 21 to 15. Extra ports may still improve the constant." :
+        "The minimum budget already gives the best power for this list. Extra ports may still improve the constant.");
       set("lagN",n);
       set("lagCap",caps[n-1]+" ports required");
       set("lagSteps",list.join(", "));
@@ -3225,7 +3236,7 @@ function createClockLab(clocks) {
       render();
     });
     angle.oninput=render;
-    count.oninput=curve;
+    for (const c of [count,scale,budget]) c.oninput=curve;
     render();
     curve();
   }

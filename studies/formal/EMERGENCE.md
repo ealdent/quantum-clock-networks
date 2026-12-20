@@ -14869,3 +14869,20 @@ At thirteen ports, the exponent of $r$ cannot exceed five. A degree-nine depende
 A seventh possible step raises the required cap to fifteen. Holding the cap fixed, enlarging the hidden set cannot improve the guaranteed gain. The powers describe these particular prefixes. Only the [minimum-cap curve](../../explainer/index.html#emergence/658) has also been proved worst over all lists of the same size.
 
 **Files** [ClockLagProfileResult.lean](ClockLagProfileResult.lean)
+
+## 672. Reproduce the signal profile with rational arithmetic
+
+[Choose the hidden list and budget](../../explainer/index.html#time?lab=lag) or [open the exact solver](../../explainer/index.html#check/time/check_clock_degrees). Run `python studies/formal/check_clock_degrees.py` from the repository root. It only needs the Python standard library.
+
+For each prefix the program builds the [signed integer matrix](../../explainer/index.html#emergence/670). It seeks nonnegative row weights with total one and all moments zero. It starts with one artificial variable per equation and uses rational simplex pivots to minimize their sum.
+
+- At zero minimum the original row weights supply an obstruction.
+- At positive minimum the dual variables give coefficients for a strict separator.
+
+In either case the program clears denominators and checks the answer by direct integer multiplication. It searches the odd caps from nine to fifteen and locates the first successful degree at each feasible cap. Between successive odd caps the allowed powers are identical. It also compares the decisive six polynomials and four cancellation tables with the exact integers in the Lean sources.
+
+### What the controls show
+
+The scale slider changes all angles while keeping the ratios of $1-\cos z$ fixed. The optimal power is a property of that entire family as the scale shrinks. It stays unchanged when the slider moves. The list length and the port budget can change the power. At six steps, the [improvement from 21 to 15](../../explainer/index.html#emergence/671) means that the ratio of the two optimal gains eventually exceeds every fixed constant. The certificate calculation gives no crossover angle.
+
+**Files** [check_clock_degrees.py](check_clock_degrees.py)

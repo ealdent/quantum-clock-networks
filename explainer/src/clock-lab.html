@@ -1895,19 +1895,27 @@
         <p>Port counts are exact minima for any strict edge over chance. The numbers above ½ show the smallest success gain across your list for two explicit readers at the chosen angle. Other readers may do better. A gain of 10⁻⁶ means one extra correct answer per million trials in expectation. The sign refers to the supplied labels.</p>
       </details>
       <h4>3 · Give the reader a short list of possible steps</h4>
-      <p>This example always uses 10%, 80%, 30% and 60%. The list starts at 10.14° and doubles 1 − cos(step) with each entry. Give the detector more possibilities while keeping the actual choice secret.</p>
+      <p>Use 10%, 80%, 30% and 60% throughout. The reader knows the first few entries are possible. You choose how many, the scale of the full list and the port budget. The true spacing stays hidden. The reader may draw a layout independently before each trial. Every draw must fit the budget. Try six possibilities with 13 and then 15 ports.</p>
       <div class="lab-body">
         <figure>
           <svg id="lagCurve" viewBox="0 0 340 226" role="img" aria-labelledby="lagCurveTitle"></svg>
           <figcaption>Minimum port cap by number of possible steps</figcaption>
-        </figure>
-        <div class="lab-controls">
-          <label for="lagCount">Possible steps <output id="lagN" for="lagCount"></output></label>
-          <input id="lagCount" type="range" min="1" max="7" step="1" value="7">
           <div class="lab-stat" aria-live="polite" aria-atomic="true">
             <strong id="lagCap"></strong><span id="lagSteps"></span>
           </div>
-          <small>Taking the first steps in this sequence gives the highest cost for each list size. The reader may draw a sampling layout before each trial. Charge the largest ticket. A smaller cap fails at some hidden setting.</small>
+          <small>Each entry doubles 1 − cos(step). The seventh angle sets the scale even when it lies outside the selected list. The displayed angles are rounded.</small>
+        </figure>
+        <div class="lab-controls">
+          <label for="lagCount">Possible steps <output id="lagN" for="lagCount"></output></label>
+          <input id="lagCount" type="range" min="1" max="7" step="1" value="6">
+          <label for="lagScale">Seventh angle <output id="lagScaleDeg" for="lagScale"></output></label>
+          <input id="lagScale" type="range" min="1" max="90" step="1" value="90">
+          <label for="lagBudget">Available ports <output id="lagAvailable" for="lagBudget"></output></label>
+          <input id="lagBudget" type="range" min="9" max="15" step="1" value="13">
+          <div class="lab-stat" aria-live="polite" aria-atomic="true">
+            <strong id="lagPower"></strong><span id="lagExplain"></span>
+          </div>
+          <small>The power describes how quickly the best guaranteed advantage vanishes as the whole list shrinks. Smaller powers are better near zero. The angle scale affects the gain itself. The power alone gives no exact probability.</small>
         </div>
       </div>
       <div class="lab-footer">
@@ -1915,6 +1923,8 @@
         <a href="#emergence/650">Unknown spacing →</a>
         <a href="#emergence/658">Sharp curve →</a>
         <a href="#emergence/659">Reader formulas →</a>
+        <a href="#emergence/671">Signal powers →</a>
+        <a href="#emergence/672">Reproduce the table →</a>
         <a href="#check/time/check_clock_calibration">Exact and matrix checks →</a>
       </div>
     </div>

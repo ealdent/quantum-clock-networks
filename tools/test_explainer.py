@@ -1769,18 +1769,39 @@ def run(browser, url, screenshots, all_routes):
     find('[data-pane="lag"] summary').click()
     expect(find('[data-pane="lag"] details p').first).to_be_visible()
     find('[data-pane="lag"] summary').click()
-    for row in rows[9:16]:
+    degrees = (ROOT / "studies/formal/check_clock_degrees.txt").read_text().splitlines()
+    assert len(degrees) == 9
+    for row, profile in zip(rows[9:16], degrees[1:8], strict=True):
         size, cap, _ = map(str.strip, row.split("|"))
         find("#lagCount").fill(size)
         expect(find("#lagCap")).to_have_text(cap+" ports required")
-        assert find("#lagSteps").text_content().count("°") == int(size)
+        m, minimum, low, high, threshold = map(int, profile.split("|"))
+        assert (m, minimum) == (int(size), int(cap))
+        for seventh in (1, 35, 90):
+            find("#lagScale").fill(str(seventh))
+            expect(find("#lagScaleDeg")).to_have_text(f"{seventh}°")
+            angles = find("#lagSteps").text_content().split(", ")
+            assert len(angles) == m
+            for j, angle in enumerate(angles):
+                deficit = (1-math.cos(math.radians(seventh))) * 2**(j-6)
+                actual = math.degrees(math.acos(1-deficit))
+                assert abs(float(angle.removesuffix("°"))-actual) <= 0.0051
+        for budget in range(9, 16):
+            find("#lagBudget").fill(str(budget))
+            expect(find("#lagAvailable")).to_have_text(str(budget))
+            power = high if budget >= threshold else low
+            result = "No strict advantage" if budget < minimum else f"Optimal power {power}"
+            expect(find("#lagPower")).to_have_text(result)
+    find("#lagCount").fill("6")
+    find("#lagBudget").fill("13")
+    expect(find("#lagExplain")).to_contain_text("power falls to 15")
     find('[data-lag="10,80,30,60"]').click()
     find("#lagAngle").fill("90")
     center("#lagCurve")
     capture("clock-calibration")
     find('[data-pane="lag"] a[href="#emergence/658"]').click()
     expect(find("#detail h1")).to_contain_text("full cost curve")
-    print("PASS: calibrated and hidden steps, seven prefix budgets, mirrors and near-zero gains", flush=True)
+    print("PASS: calibrated and hidden steps, 49 budgets and powers, 21 scaled lists, mirrors and near-zero gains", flush=True)
 
     goto("time?lab=rank")
     expect(find("#rankD")).to_have_text("63")
