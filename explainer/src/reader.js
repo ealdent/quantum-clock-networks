@@ -126,7 +126,8 @@
     [554, "Fixed overlap"], [555, "One special level"], [556, "Optimal projector"], [557, "Opposite edges"],
     [558, "Same pairs"], [559, "Triangle trace"], [560, "Error ratio"],
     [561, "Cycle test"], [562, "Bias or order?"],
-    [563, "Unknown basis"], [564, "Two ports"]
+    [563, "Unknown basis"], [564, "Two ports"],
+    [565, "Six permutations"], [566, "Two levels"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

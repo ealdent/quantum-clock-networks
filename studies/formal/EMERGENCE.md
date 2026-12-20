@@ -12586,3 +12586,49 @@ With [unknown diagonal phases](../../explainer/index.html#emergence/429) the ene
 Allowing arbitrary basis changes is a model of missing information. If the total energy law is fixed and nondegenerate, a general unitary need not preserve stationarity. The full uncertainty model applies directly inside a degenerate energy eigenspace.
 
 **Files** [ClockUnitaryAverageActions.lean](ClockUnitaryAverageActions.lean) · [ClockUnitaryAveragePermutation.lean](ClockUnitaryAveragePermutation.lean) · [ClockUnitaryAverageReversal.lean](ClockUnitaryAverageReversal.lean) · [ClockUnitaryAveragePair.lean](ClockUnitaryAveragePair.lean)
+
+## 565. Why only six three-port operators remain
+
+To turn [a cycle test](../../explainer/index.html#emergence/561) into an optimality result one must rule out every other detector, including measurements entangling all three systems. The [invariant average](../../explainer/index.html#emergence/563) makes this tractable. On any finite complex space, a matrix commutes with every $U^{\otimes3}$ exactly when it is a linear combination of the six port permutations,
+$$
+ I,\ V,\ V^2,\ S_{12},\ S_{23},\ S_{13}.
+$$
+This is the three-factor case of Schur–Weyl duality. Here is the [finite proof](../../explainer/index.html#proof/ClockNetwork.ThreeSymmetry.iff_six) used in the calculation.
+
+### Start with entries in the product basis
+
+Each port permutation [commutes](../../explainer/index.html#proof/ClockNetwork.ThreeSymmetry.permutes) with every simultaneous change of basis. For the converse, work in the basis of triples of letters. A phase of $i$ on one letter counts its multiplicity from zero to three. In a nonzero matrix entry these counts agree for each letter on both sides. Hence a row can have nonzero entries only at [reorderings of that row](../../explainer/index.html#proof/ClockNetwork.ThreeSymmetry.support). The same observation gives commutation with [arbitrary diagonal maps](../../explainer/index.html#proof/ClockNetwork.ThreeSymmetry.diagonal), including maps with zeros.
+
+### Move one letter onto another
+
+The concern is to determine rows where letters coincide. Commutation with simultaneous relabeling by permutations is immediate. It also holds for a substitution that replaces one letter $i$ by $j$ everywhere and leaves all other letters alone. To see why, let $S$ exchange the two letters and use the [unitary mixer](../../explainer/index.html#proof/ClockNetwork.ThreeSymmetry.mixing)
+$$
+ \tfrac35 I+\tfrac45\mathrm{i} S .
+$$
+Delete column $i$ and rescale the rows. The surviving entry in each row can be made one, giving the desired [substitution matrix](../../explainer/index.html#proof/ClockNetwork.ThreeSymmetry.collapse). The nonunitary factors are algebraic tools for describing an invariant matrix. The physical uncertainty set consists entirely of unitaries.
+
+**Files** [ClockThreeSymmetryGroup.lean](ClockThreeSymmetryGroup.lean) · [ClockThreeSymmetryPorts.lean](ClockThreeSymmetryPorts.lean) · [ClockThreeSymmetrySupport.lean](ClockThreeSymmetrySupport.lean) · [ClockThreeSymmetryLetters.lean](ClockThreeSymmetryLetters.lean) · [ClockThreeSymmetryMixer.lean](ClockThreeSymmetryMixer.lean) · [ClockThreeSymmetryCollapse.lean](ClockThreeSymmetryCollapse.lean)
+
+## 566. Do repeated letters leave extra freedom?
+
+### At least three dimensions
+
+Take one row indexed by three distinct letters. Read off its six allowed entries and subtract the corresponding linear combination of the six port permutations. That entire row is now zero. A simultaneous permutation of letters carries it to another zero row. The [letter substitution](../../explainer/index.html#emergence/565) does the same, because an empty row stays empty under right multiplication.
+
+Place the first letter by a swap. Place the second by a swap fixing the first, or merge it with the first if the target requires repetition. The third letter is still fresh and can go to any target by substitution. Thus [every row is zero](../../explainer/index.html#proof/ClockNetwork.ThreeSymmetry.reach) after subtraction, proving the [six-term expansion](../../explainer/index.html#proof/ClockNetwork.ThreeSymmetry.large).
+
+### Two dimensions
+
+There are only two letters $i,j$. Use the entry $k$ at word $iii$ against itself. In the three words
+$$
+ jii,\quad iji,\quad iij
+$$
+the matrix has common row sum $k$ by merging $j$ into $i$. Apply this to the adjoint for the column sums. Thus the [top left two by two corner](../../explainer/index.html#proof/ClockNetwork.ThreeSymmetry.corner) of this block determines the rest, given $k$. Exchanging letters recovers every [remaining block](../../explainer/index.html#proof/ClockNetwork.ThreeSymmetry.double).
+
+For corner entries $r_{ab}$ choose the six coefficients in the [listed order](../../explainer/index.html#emergence/565) as
+$$
+ a,\ r_{12},\ r_{21},\ 0,\ r_{11}-a,\ r_{22}-a,
+$$
+where $a$ is the sum of the four entries minus $k$. They [reproduce all five data](../../explainer/index.html#proof/ClockNetwork.ThreeSymmetry.small). The expansion exists even though the six coefficients are no longer unique. In one dimension the identity suffices.
+
+**Files** [ClockThreeSymmetryReach.lean](ClockThreeSymmetryReach.lean) · [ClockThreeSymmetryExpansion.lean](ClockThreeSymmetryExpansion.lean) · [ClockThreeSymmetryBlock.lean](ClockThreeSymmetryBlock.lean) · [ClockThreeSymmetryDouble.lean](ClockThreeSymmetryDouble.lean) · [ClockThreeSymmetrySix.lean](ClockThreeSymmetrySix.lean)

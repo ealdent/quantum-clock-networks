@@ -2241,3 +2241,14 @@ time	ClockUnitaryAverageActions	3,4,12,13,14	Which transformations act on the tw
 time	ClockUnitaryAveragePermutation	3,4,12,13,14	How do global relabelings constrain matrix entries?	Permutation matrices, phase selection and simultaneous relabeling.
 time	ClockUnitaryAverageReversal	3,4,12,13,14	Why is there no surviving two-port contrast?	All fixed matrices give equal trace pairings for the two assignments.
 time	ClockUnitaryAveragePair	3,4,12,13,14	What is the exact two-sample order guarantee?	A single adverse basis exists for each detector and a constant answer is sharp.
+time	ClockThreeSymmetryGroup	3,4,12,13,14	What counts as a simultaneous change of basis?	Compact group of tensor cubes and its action on three preparations.
+time	ClockThreeSymmetryPorts	3,4,12,13,14	Why are the six permutations invariant?	Commutation with every simultaneous unitary on the three ports.
+time	ClockThreeSymmetrySupport	3,4,12,13,14	Which entries can survive all independent letter phases?	Fourth roots count each multiplicity from zero through three.
+time	ClockThreeSymmetryLetters	3,4,12,13,14	What does the support rule imply?	Diagonal commutation and covariance of entries under relabeling.
+time	ClockThreeSymmetryMixer	3,4,12,13,14	How can a unitary mix just two distinct labels?	An exact complex combination of a swap and the identity.
+time	ClockThreeSymmetryCollapse	3,4,12,13,14	What identifies equal-label rows with distinct-label data?	Factor a substitution through a unitary and diagonal maps.
+time	ClockThreeSymmetryReach	3,4,12,13,14	Can a single zero row force every other row to vanish?	Explicit swaps and substitutions from a row with three different letters.
+time	ClockThreeSymmetryExpansion	3,4,12,13,14	How are coefficients recovered in larger dimensions?	Read the six allowed positions in one row and subtract their permutations.
+time	ClockThreeSymmetryBlock	3,4,12,13,14	What changes when only two labels are available?	Determine a missing entry by merging the two letters.
+time	ClockThreeSymmetryDouble	3,4,12,13,14	Which five entries suffice in dimension two?	Corner reconstruction by row and column sums followed by exchanging labels.
+time	ClockThreeSymmetrySix	3,4,12,13,14	Does the permutation span work in every finite dimension?	The three-factor Schur–Weyl theorem including dimensions zero through two.
