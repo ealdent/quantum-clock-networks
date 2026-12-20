@@ -2035,3 +2035,10 @@ time	ClockPairGridOptimal	3,4,12,13,14	What is the exact denominator at two perc
 time	ClockPairSpanGaps	3,4,12,13,14	How can a positive gap repeat?	Equal intervals must touch and each interior center permits at most one repetition.
 time	ClockPairSpanCount	3,4,12,13,14	How many differences are available?	Count unmarked gaps and exceptional intervals separately.
 time	ClockPairSpanBound	3,4,12,13,14	Can a large tolerance make an arbitrarily coarse grid work?	The denominator is at least the floor of half the number of levels for rank two.
+time	ClockEightGridLabels	3,4,12,13,14	How are the integer constraints related to the energy levels?	Scale the levels by the grid denominator.
+time	ClockEightGridBuild	3,4,12,13,14	Do the labels give a physical complementary ladder?	Order and uniqueness suffice without a smallness assumption on the spacing.
+time	ClockEightGridWitness	3,4,12,13,14	Which two placements suffice?	Check denominators four through eight in the kernel, then separate the index sums.
+time	ClockEightGridChecks	3,4,12,13,14	How many conditions exclude the smaller shifts?	Four ordering comparisons and 38 pair comparisons are necessary.
+time	ClockEightGridSearch	3,4,12,13,14	Could some signed pattern of radius two work on fourths?	All five choices at each of six interior marks are ruled out in Lean.
+time	ClockEightGridExclude	3,4,12,13,14	Does the search cover every physical candidate?	Every grid at or below the proposed tolerance maps to one of the rejected patterns.
+time	ClockEightGridResult	3,4,12,13,14	What is the least denominator for any positive tolerance at eight levels?	The exact cutoff has separate regimes for fourths and fifths, with strict displacement bounds.

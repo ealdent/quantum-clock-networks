@@ -106,7 +106,8 @@
     [495, "Subset sums"], [496, "Alternating rows"], [497, "276 triples"],
     [498, "Two copies"], [499, "Cancel rows"], [500, "Missing mode"], [501, "Weak Sidon"],
     [502, "Integer pairs"], [503, "Eight levels"],
-    [504, "Positive gaps"]
+    [504, "Positive gaps"],
+    [505, "Fourths"], [506, "Exact grid"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

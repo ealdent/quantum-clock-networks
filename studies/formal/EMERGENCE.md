@@ -11102,3 +11102,34 @@ Sort the levels by increasing energy. There are at most $D(d-1)$ positive differ
 For eight levels even unlimited tolerance [excludes denominators one through three](../../explainer/index.html#proof/ClockNetwork.PairSpan.four). The count leaves the question of whether the first possible grid can attain the [two-step radius](../../explainer/index.html#emergence/503).
 
 **Files** [ClockPairSpanGaps.lean](ClockPairSpanGaps.lean) · [ClockPairSpanCount.lean](ClockPairSpanCount.lean) · [ClockPairSpanBound.lean](ClockPairSpanBound.lean)
+
+## 505. Why denominator four is exceptional
+
+Fix eight levels and rank two. At $D=4$ the numerators of the two endpoints must be zero and 28. The [first working grid](../../explainer/index.html#proof/ClockNetwork.EightGrid.four) has numerators
+$$
+0,1,6,12,14,21,24,28.
+$$
+The offset of the second mark from its original location is minus three. No offset exceeds three in magnitude. Lean [checks the order and every pair](../../explainer/index.html#proof/ClockNetwork.EightGrid.first) and [constructs the two complementary ladders](../../explainer/index.html#proof/ClockNetwork.EightGrid.build). These eight marks work exactly when $3<4η$.
+
+Could a different placement reduce the largest offset to two? For each of the six interior levels that would leave five possible integer labels. Lean [eliminates all 15,625 patterns](../../explainer/index.html#proof/ClockNetwork.EightGrid.obstruction) with 42 necessary checks. Four test order and 38 compare sums of distinct pairs. The [conversion back to real energies](../../explainer/index.html#proof/ClockNetwork.EightGrid.coarse_needed) gives a lower bound for every admissible ladder, including off-center patterns. This search requires no trust in an external solver.
+
+For $D\ge5$ the [two-step pattern](../../explainer/index.html#emergence/503) suffices as soon as $2<Dη$. At 5 through 8 the proof uses [direct comparisons](../../explainer/index.html#proof/ClockNetwork.EightGrid.rest) and above 8 it uses separation between different integer sums. The requirement $2<Dη$ is necessary even for coarse grids.
+
+**Files** [ClockEightGridLabels.lean](ClockEightGridLabels.lean) · [ClockEightGridBuild.lean](ClockEightGridBuild.lean) · [ClockEightGridWitness.lean](ClockEightGridWitness.lean) · [ClockEightGridChecks.lean](ClockEightGridChecks.lean) · [ClockEightGridSearch.lean](ClockEightGridSearch.lean) · [ClockEightGridExclude.lean](ClockEightGridExclude.lean)
+
+## 506. The least denominator at every positive tolerance
+
+For the eight-level rank-two mixture, let $D_*$ be the coarsest denominator on which **some** complementary ladder with each displacement strictly below $η>0$ makes an error-free sign report require three preparations. The [exact answer](../../explainer/index.html#proof/ClockNetwork.EightGrid.optimum) is
+$$
+ D_* =
+ \begin{cases}
+ 4 & η>3/4,\\
+ 5 & 2/5<η\le3/4,\\
+ 1+\lfloor2/η\rfloor & 0<η\le2/5 .
+ \end{cases}
+$$
+The [cutoff theorem](../../explainer/index.html#proof/ClockNetwork.EightGrid.cutoff) covers all larger integers too, even when the grids are not nested. In particular [the two boundaries](../../explainer/index.html#proof/ClockNetwork.EightGrid.boundary) give five at $η=3/4$ and six at $η=2/5$. Together the [gap count](../../explainer/index.html#emergence/504) and the [exception on fourths](../../explainer/index.html#emergence/505) explain why simply extrapolating the fine-grid formula to large tolerances would fail.
+
+The optimization asks whether retuning can eliminate all exact two-preparation reports. It allows a nonzero chance of abstaining. It does not bound the error of an approximate reader on a limited time window. For that distinction, see the [detuning experiment](../../explainer/index.html#time?lab=band).
+
+**Files** [ClockEightGridResult.lean](ClockEightGridResult.lean)
