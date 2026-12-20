@@ -1545,7 +1545,7 @@ function createClockLab(clocks) {
 
   function finiteReference() {
     const steps=get("reservoirSteps");
-    let game="guess", preset="pass";
+    let game="guess", preset="pass", kind="reduced";
     function render() {
       const guess=game==="guess", m=guess ? 6 : 2;
       const ideal=guess ? (.5+((5+Math.sqrt(7))/6)**2)/5 : Math.sqrt(3)/5;
@@ -1573,7 +1573,31 @@ function createClockLab(clocks) {
         "The ideal change in the probability of yes is "+(ideal*100).toFixed(4)+"%. A uniform guess has zero contrast.");
       set("reservoirStatus",loss<=goal ? "Within 0.0001 of the ideal" : "Outside the target");
       set("reservoirWhy",`The first passing ladder here has ${first} levels. At ${first-1} levels the shortfall is ${trial(first-1).loss.toFixed(8)}. At ${first} it is ${trial(first).loss.toFixed(8)}.`);
-      set("reservoirRule",`Multiply the variance factor by the sum of squared deviations of all system energies from their average. For a system of dimension D this recipe uses ${n}ᴰ reference states.`);
+      const grouped=kind==="grouped";
+      each("[data-reservoir-kind]",btn=>btn.setAttribute("aria-pressed",String(btn.dataset.reservoirKind===kind)));
+      const power=k=>String(k).split("").map(x=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[x]).join("");
+      function scientific(d) {
+        if (d<1e6) return d.toLocaleString("en-US");
+        const [mantissa,e]=d.toExponential(3).split("e+");
+        return mantissa+" × 10"+power(e);
+      }
+      const bound=guess ? "8.82796" : "27.58707";
+      const spread=Math.sqrt(89*variance);
+      const price=`Reference dimension ${scientific(n**28)} · energy spread ${spread.toFixed(5)}`;
+      const law=`The same 28 ladders work at any bank size. The variance factor multiplies 89. At the first pass, the least possible spread lies between ${bound} and ${guess ? "702.44482" : "470.67369"}.`;
+      // Count exact integer labels. Round dimensions only for display.
+      const reduced=kind==="reduced";
+      const t=BigInt(n-1), N=BigInt(n);
+      const ways=k=>N**k-t**k;
+      const A=ways(3n), B=ways(4n), C=ways(5n);
+      const total=(13n*t+1n)*A**3n*B*C**2n+3n*t**3n*A**2n*B*C**2n+
+        2n*t**4n*A**3n*C**2n+2n*t**5n*A**3n*B*C;
+      const bits=(total-1n).toString(2).length;
+      const small=`Dimension bound ≈ ${scientific(Number(total))} · energy spread ${spread.toFixed(5)}`;
+      const note=n===1 ? "Only one state remains. Every trial is a uniform guess." :
+        `${total<100000000n ? total.toLocaleString("en-US")+" labels. " : ""}A space of ${bits} qubits can hold these labels. A single occupied direction per energy preserves the spread and every answer probability. This counts input storage only.`;
+      set("reservoirPrice",reduced ? small : grouped ? price : `One ladder per basis vector · dimension ${n}ᴰ`);
+      set("reservoirRule",reduced ? note : grouped ? law : "D counts all system states, including repeated energies. Multiply the variance factor by the sum of squared deviations of those energies from their average.");
       const X=i=>66+254*(i-1)/799, Y=e=>30-40*Math.log10(e);
       const grid=ints(6).map(j=>`<path d="M66 ${30+40*j}H320" stroke="${j===4 ? "var(--rust)" : "#bdcec7"}" stroke-dasharray="${j===4 ? "6 4" : "2 4"}" stroke-width="${j===4 ? 2.4 : 1}"/>
         <text x="31" y="${35+40*j}">${(10**-j).toFixed(j)}</text>`).join("");
@@ -1588,6 +1612,7 @@ function createClockLab(clocks) {
         <text x="66" y="252">1</text><text x="193" y="252">400</text><text x="320" y="252">800</text>
         <text x="193" y="279">Levels per ladder</text>`;
     }
+    each("[data-reservoir-kind]",btn=>btn.onclick=()=>{kind=btn.dataset.reservoirKind;render();});
     each("[data-reference-game]",btn=>btn.onclick=()=>{game=btn.dataset.referenceGame;render();});
     each("[data-levels]",btn=>btn.onclick=()=>{preset=btn.dataset.levels;render();});
     steps.oninput=()=>{preset="";render();};

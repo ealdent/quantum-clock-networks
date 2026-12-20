@@ -37,7 +37,9 @@
     [163, "A single change"], [164, "Hardest question"], [165, "Optimal offset"], [168, "Six-tick comparison"],
     [169, "A sealed pointer"], [170, "The write edge"], [172, "Local tables"], [173, "Offset score"], [174, "Yes or no"], [175, "The completion light"],
     [176, "Finite references"], [177, "Energy transfer"], [178, "Uniform noise"], [179, "Ladder profile"], [181, "Reference cost"], [182, "Variance scaling"], [183, "First pass"],
-    [184, "Preparation spectrum"], [185, "Undo the gates"], [186, "Eight blocks"], [187, "Determinant"], [188, "Factors"], [189, "28 roots"], [190, "Endpoints and moments"]
+    [184, "Preparation spectrum"], [185, "Undo the gates"], [186, "Eight blocks"], [187, "Determinant"], [188, "Factors"], [189, "28 roots"], [190, "Endpoints and moments"],
+    [191, "Group the bands"], [192, "Transfer the cost"], [193, "Correction"], [194, "Reuse the state"], [195, "Spread intervals"],
+    [196, "Storage"], [197, "Occupied component"], [198, "18 integers"], [199, "Count shifts"], [200, "Joint guarantee"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

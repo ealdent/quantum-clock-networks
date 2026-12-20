@@ -1,0 +1,10 @@
+joint effects 4   joint dimension 21 -> 12   all matrix entries match
+length 1   integer labels 1   array 1
+length 2   integer labels 72318071   array 268435456
+length 3   integer labels 576788368393   array 22876792454961
+length 4   integer labels 236480912502571   array 72057594037927936
+length 5   integer labels 21632013816241169   array 37252902984619140625
+length 6   integer labels 802059622807765231   array 6140942214464815497216
+length 393   dimension at most 1963358906549983334527748040334350296047138671397153   log2 bound 170.391657
+length 263   dimension at most 1405683107673021919362381188951716355836913055833   log2 bound 159.943820
+PASS: state, joint effects, Vieta encoding and integer counts

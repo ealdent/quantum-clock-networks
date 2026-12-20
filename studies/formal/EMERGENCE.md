@@ -14,7 +14,7 @@ Suppose a single state describes the whole network and never changes under its H
 
 The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two writes, a flip and an order. Here a local rule decides **which configurations are coupled**, without a list of events or a designated first site. A history means a pattern of mutually consistent records. The amplitudes refer to configurations, not to a random movie of configurations.
 
-### Twenty-one tests
+### Twenty-three tests
 
 1. **Selection.** Include inconsistent records and cycles in the basis. Does the lowest energy force a consistent order? [Yes for one local flip rule](../../explainer/index.html#emergence/4). Yet the [range of its responses](../../explainer/index.html#emergence/6) is severely limited.
 2. **Accessible order.** Can distant inputs matter and can we deduce direction after hiding the clocks? On a frustrated ring the answer depends on which records are accessible. [Keeping settings](../../explainer/index.html#proof/ClockNetwork.Records.certified_limit) gives a limiting mean of two certified arrows per three sites. [Hiding them](../../explainer/index.html#proof/ClockNetwork.Records.output_law) can erase every clue to the origin.
@@ -46,6 +46,10 @@ The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two
 20. **Constructing the reference.** Can exact conservation and a finite clock ever approach the ideal? For a fixed law a [bank of ladders](../../explainer/index.html#time?lab=reservoir) gives a matching [inverse dependence of energy variance on shortfall](../../explainer/index.html#emergence/182).
 
 21. **The whole spectrum.** Does a bigger bank require more energy values to prepare the comparison? The preparation rule [keeps the same 28](../../explainer/index.html#time?lab=spectrum) once there are two or more ticks. This includes the forbidden words.
+
+22. **Using fewer ladders.** Can one auxiliary state work across different interventions? Yes. [One ladder per distinct preparation energy](../../explainer/index.html#time?lab=reservoir) preserves the scores and fixes the energy spread. The measuring operators still depend on which source is present.
+
+23. **Counting storage.** Can the auxiliary state use less space without changing the answers? [Grouping its equal energies](../../explainer/index.html#emergence/196) preserves calibration and gives an explicit bound on the dimension.
 
 ### What is given at the start?
 
@@ -5327,7 +5331,7 @@ $$
  &\quad=89a^2+28(5a/2-c)^2.
  \end{aligned}
 $$
-The [minimum](../../explainer/index.html#proof/ClockNetwork.Spectrum.centered) is $89a^2$. This computation counts **distinct labels**. It cannot simply replace the sum over basis vectors in the [previous implementation](../../explainer/index.html#emergence/181). A physical reference using this smaller list would have to treat repeated eigenspaces together and account for the free energy as well.
+The [minimum](../../explainer/index.html#proof/ClockNetwork.Spectrum.centered) is $89a^2$. This computation counts **distinct labels**. It cannot simply replace the sum over basis vectors in the [previous implementation](../../explainer/index.html#emergence/181). The [next construction](../../explainer/index.html#emergence/191) treats repeated eigenspaces together and accounts for the free energy as well.
 
 ### Independent matrix check
 
@@ -5336,3 +5340,231 @@ The [program](../../explainer/index.html#check/time/check_clock_spectrum) forms 
 At dimensions 256, 576 and 1,944 every eigenvalue agrees. These examples include two and three ticks. At one tick and bank dimension one, the numerical count is six. With a spare bank state it rises to nine. The one-tick examples illustrate why a proof of equality for arbitrary banks needs a size hypothesis.
 
 **Files** [ClockSpectrumMoments.lean](ClockSpectrumMoments.lean) · [ClockSpectrumExtrema.lean](ClockSpectrumExtrema.lean) · [check_clock_spectrum.py](check_clock_spectrum.py)
+
+## 191. Charge the reference once per distinct energy
+
+The [first finite detector](../../explainer/index.html#emergence/181) uses a ladder per basis vector. The same accuracy survives with **28 ladders at any bank size**. The [energy list](../../explainer/index.html#emergence/190) fixes their spacings. The proof has two requirements.
+
+1. Move the interaction energy to the reference without disturbing the free bank law.
+2. Preserve coherences between vectors with the same interaction energy.
+
+Write $H=F+aK$ for the free energy plus the scaled preparation law. The two summands commute. In each eigenspace of $K$, the free operator $F$ can mix the basis vectors. Erasing the off-diagonal entries in that basis can destroy commutation with $F$.
+
+### Keep a whole eigenspace together
+
+For each listed value $\kappa_i$ take the [orthogonal projector](../../explainer/index.html#proof/ClockNetwork.Grouped.part_eigen) $P_i$ onto its eigenspace, including zero projectors for any missing levels. They [sum to the identity](../../explainer/index.html#proof/ClockNetwork.Grouped.resolve). A symmetric $F$ commuting with $K$ preserves the eigenspace and its orthogonal complement, so it [commutes with every projector](../../explainer/index.html#proof/ClockNetwork.Grouped.Bands.commute). The same construction works for any finite list of distinct energies containing the spectrum.
+
+**Files** [ClockGroupedBands.lean](ClockGroupedBands.lean) · [ClockGroupedProject.lean](ClockGroupedProject.lean) · [ClockGroupedPartition.lean](ClockGroupedPartition.lean)
+
+## 192. Transfer only the interaction energy
+
+Let $U_i$ raise ladder $i$ by one slot in the [larger array](../../explainer/index.html#emergence/180). Its output law satisfies $R'U_i=U_i R + a\kappa_i U_i$. Keep the system and use
+$$
+ V=\sum_i P_i\otimes U_i .
+$$
+Each term acts on one orthogonal part of the system. Products of different parts vanish. Thus $V^*V=\sum_i P_i\otimes I=I$, even when two shifted reference vectors overlap.
+
+The [conservation identity](../../explainer/index.html#proof/ClockNetwork.Grouped.conserves) can be read as
+$$
+ \begin{aligned}
+ &(F\otimes I+I\otimes R')V\\
+ &\qquad=V(H\otimes I+I\otimes R).
+ \end{aligned}
+$$
+Each term follows from $P_iF=FP_i$, $P_iK=\kappa_iP_i$ and the shift law. The [Lean proof](../../explainer/index.html#proof/ClockNetwork.Grouped.isometry) first checks inner products on product inputs and [extends](../../explainer/index.html#proof/ClockNetwork.Grouped.extend_dot) the result by expanding arbitrary vectors into columns.
+
+If $W$ commutes with $F$, the effect $V^*(W\otimes I)V$ [commutes](../../explainer/index.html#proof/ClockNetwork.Grouped.respects) with the original total energy. The larger space only defines this effect. No extra prepared state on that space is counted.
+
+**Files** [ClockGroupedTensor.lean](ClockGroupedTensor.lean) · [ClockGroupedInner.lean](ClockGroupedInner.lean) · [ClockGroupedTransfer.lean](ClockGroupedTransfer.lean) · [ClockGroupedConserve.lean](ClockGroupedConserve.lean)
+
+## 193. Restore the same uniform guessing probability
+
+Let $t$ be the overlap between any two different shifted arrays and write
+$$
+ D(Q)=\sum_i P_i Q P_i .
+$$
+For one answer $Q$ of an $m$-outcome measurement, use
+$$
+ W=\frac{Q+(1-t)(I-D(Q))}{t+m(1-t)} .
+$$
+The [block sum](../../explainer/index.html#proof/ClockNetwork.Grouped.kept) takes a normalized measurement to another normalized measurement. Consequently each numerator is positive. The numerators add to the denominator times $I$. All corrected effects still [commute](../../explainer/index.html#proof/ClockNetwork.Grouped.aligned) with $F$.
+
+### Check the induced measurement
+
+The shifted array has overlap 1 with itself. Every off-diagonal block gets the same factor $t$. Summing the [two contributions](../../explainer/index.html#proof/ClockNetwork.Grouped.attenuation) gives
+$$
+ \begin{aligned}
+ &t W+(1-t)D(W)\\
+ &\qquad =\frac{t Q+(1-t)I}{t+m(1-t)} .
+ \end{aligned}
+$$
+Here $D(D(Q))=D(Q)$ by orthogonality. The [identity](../../explainer/index.html#proof/ClockNetwork.Grouped.calibrated) holds on every input, even a superposition of different bands. The [single joint measurement](../../explainer/index.html#proof/ClockNetwork.Grouped.measurement) gives the same uniform fallback as [the larger construction](../../explainer/index.html#emergence/181). At $t=0$ it guesses on every trial.
+
+**Files** [ClockGroupedPinch.lean](ClockGroupedPinch.lean) · [ClockGroupedCorrection.lean](ClockGroupedCorrection.lean) · [ClockGroupedDiagonal.lean](ClockGroupedDiagonal.lean) · [ClockGroupedOverlap.lean](ClockGroupedOverlap.lean) · [ClockGroupedCalibrate.lean](ClockGroupedCalibrate.lean) · [ClockGroupedRealize.lean](ClockGroupedRealize.lean)
+
+## 194. Use the same auxiliary state across source choices
+
+Take $n$ slots per ladder with spacings $a(\kappa_i-5/2)$. This choice fixes **both the state and the reference Hamiltonian** once $a$ and $n$ are fixed. The [input dimension](../../explainer/index.html#proof/ClockNetwork.Grouped.dimension) is $n^{28}$. Its [variance](../../explainer/index.html#proof/ClockNetwork.Grouped.variance) is
+$$
+ \sigma^2=89 a^2 v_n,\qquad
+ v_n=\frac{h_n((n+1)^2+5)}{28},
+$$
+where $h_n=1-5/((n+1)^2+1)$ is the one-step overlap. The two-shift overlap is $t=h_n^2$.
+
+For any normalized sources and every measurement on the completion light and pointer, [the physical construction](../../explainer/index.html#proof/ClockNetwork.Grouped.local_rule) works on the full space, including forbidden states. It uses the fact that those targets commute with the free banks. The joint effects can act on the entire device. Changing a source may change the projectors $P_i$ even though the list of energies stays fixed. The result therefore respects the [impossibility of a common detector](../../explainer/index.html#emergence/147).
+
+### How the bound changes
+
+For a shortfall $0<\varepsilon\le 1$, take $n=\lfloor\sqrt{10m/\varepsilon}\rfloor$. The previous overlap estimate now gives
+$$
+ V_*(\varepsilon)\le
+ \frac{445ma^2}{7\varepsilon}.
+$$
+For [guessing](../../explainer/index.html#proof/ClockNetwork.Grouped.guess_price), $m=d$. For [binary contrast](../../explainer/index.html#proof/ClockNetwork.Grouped.event_price), $m=2$, so even the constant is independent of the number of ticks. This bounds the variance of the input reference. It says nothing about constructing the joint effects with only short-range interactions.
+
+**Files** [ClockGroupedReference.lean](ClockGroupedReference.lean) · [ClockGroupedClock.lean](ClockGroupedClock.lean) · [ClockGroupedScores.lean](ClockGroupedScores.lean)
+
+## 195. Put upper and lower costs in the same units
+
+Use unit coupling, six ticks, a known second setting, full visibility and $0.0001$ absolute shortfall. The [guess](../../explainer/index.html#proof/ClockNetwork.Grouped.six_guess) and [contrast](../../explainer/index.html#proof/ClockNetwork.Grouped.six_event) cutoffs survive. The [28-ladder calculation](../../explainer/index.html#time?lab=reservoir) now puts a number on the apparatus energy.
+
+| Quantity | Guess | Contrast |
+| --- | ---: | ---: |
+| First passing length | 393 | 263 |
+| Necessary spread | 8.82796 | 27.58707 |
+| Sufficient spread | 702.44482 | 470.67369 |
+
+The last two rows bracket the square root of the least possible variance, interpreted as an infimum. Lean checks the intervals for [guessing](../../explainer/index.html#proof/ClockNetwork.Grouped.guess_interval) and [contrast](../../explainer/index.html#proof/ClockNetwork.Grouped.event_interval), with the lower endpoints rounded down and the upper ones up. These are different tasks. The intervals overlap. Neither the optimal constants nor a ranking of the optimal costs follows.
+
+### Check degeneracy directly
+
+The [matrix test](../../explainer/index.html#check/time/check_clock_grouped) uses a six-dimensional system with three bands of rank two. It rotates the free law inside each band. Correcting separately for each basis vector breaks free conservation in this example. Correcting by band preserves it. The program checks every entry of the joint effects and the induced measurement.
+
+On a full two-tick model of dimension 256 the program recovers all 28 bands, uses complex source choices and contracts the reference by the exact overlap rule. The six-tick figures use that same rule. The first passing guess array alone has about $4.4\times10^{72}$ input states. Neither test allocates it. The [next step](../../explainer/index.html#emergence/196) reduces its dimension.
+
+**Files** [ClockGroupedCutoffs.lean](ClockGroupedCutoffs.lean) · [ClockGroupedBrackets.lean](ClockGroupedBrackets.lean) · [check_clock_grouped.py](check_clock_grouped.py)
+
+## 196. How much space does the timing reference occupy?
+
+The [28-ladder design](../../explainer/index.html#emergence/191) uses $n^{28}$ basis states. Some of them have exactly the same energy. We can prepare a much smaller reference with **the same law of observed energies, the same variance and the same answer probabilities for every system input**.
+
+The [six-tick comparison](../../explainer/index.html#time?lab=reservoir) uses $n=393$ for guessing and $n=263$ for binary contrast. Here are the input dimensions, rounded up.
+
+| Design | Guess | Contrast |
+| --- | ---: | ---: |
+| Array | $4.396\times10^{72}$ | $5.739\times10^{67}$ |
+| Reduced | $1.964\times10^{51}$ | $1.406\times10^{48}$ |
+
+The reduced entries are upper bounds. The [exact integers](../../explainer/index.html#proof/ClockNetwork.Compressed.guess_dimension) for guessing and [binary contrast](../../explainer/index.html#proof/ClockNetwork.Compressed.event_dimension) fit in spaces of 171 and 160 qubits respectively. This is a dimension comparison. A qubit count alone says nothing about the difficulty of preparing the state, implementing its Hamiltonian or accessing the whole clock for the final measurement.
+
+### The relevant size
+
+The bound concerns the independent reference supplied as input to the detector. We keep the same physical clock, the same source settings, and the same target measurement on its two final registers. One can choose a different joint effect for another setting. A single reference state still works across settings.
+
+**Files** [ClockCompressedSix.lean](ClockCompressedSix.lean)
+
+## 197. Keep the occupied direction at each energy
+
+Write the original reference state as $r$ and its Hamiltonian as $R$. For a label $b$ let $P_b$ project onto all positions carrying that label. Choose labels that cover the array and have constant energy $E_b$ within each group. The ladder amplitudes are all [nonzero](../../explainer/index.html#proof/ClockNetwork.Compressed.full). For each occupied label set
+$$
+ q_b=\|P_b r\|,\qquad
+ U|b\rangle=P_b r/q_b .
+$$
+The columns of $U$ have disjoint support and unit length. Thus $U$ is an [isometry](../../explainer/index.html#proof/ClockNetwork.Compressed.isometry), $Uq=r$ [exactly](../../explainer/index.html#proof/ClockNetwork.Compressed.recover) and $U R'=R U$, where $R'$ is diagonal with entries $E_b$. This [preserves the variance](../../explainer/index.html#proof/ClockNetwork.Compressed.Copy.same_variance). Choosing one arbitrary basis ket per energy would generally lose the relative amplitudes inside the group.
+
+### Why the detector survives
+
+Pull back each original joint effect $T$ to
+$$
+ T'=(I\otimes U)^*T(I\otimes U).
+$$
+The new effects stay positive and add to the identity. The [intertwining law](../../explainer/index.html#proof/ClockNetwork.Compressed.Copy.preserve) means that exact conservation passes through this formula. Substituting $Uq=r$ gives the original answer probabilities for every input. The [measurement theorem](../../explainer/index.html#proof/ClockNetwork.Compressed.Copy.reproduce) preserves an entire measurement at once.
+
+For the array we can take the actual energy as label. To bound the resulting dimension it suffices to give a finite code that determines the energy. If two codes agree in energy, one occupied direction suffices for both.
+
+**Files** [ClockCompressedPacket.lean](ClockCompressedPacket.lean) · [ClockCompressedIsometry.lean](ClockCompressedIsometry.lean) · [ClockCompressedCopy.lean](ClockCompressedCopy.lean) · [ClockCompressedBin.lean](ClockCompressedBin.lean)
+
+## 198. Encode the array energy with 18 integers
+
+Let $k_i$ be the position of ladder $i$, from $0$ to $n-1$. By the [sum of the 28 levels](../../explainer/index.html#emergence/190),
+$$
+ \rho(k)=a\sum_i(\kappa_i-5/2)k_i .
+$$
+The common displacement by $(n-1)/2$ cancels. Five levels are the integers $0$ to $4$. Each of the other six families is the set of roots of [one factor](../../explainer/index.html#emergence/188). The sums below are exact.
+
+| Family | Size | Sum | Coefficient |
+| --- | ---: | ---: | ---: |
+| $f_0$ | 3 | 8 | 1 |
+| $f_1$ | 3 | 8 | 1 |
+| $f_2$ | 5 | 12 | −1 |
+| $f_3$ | 5 | 13 | 1 |
+| $f_4$ | 4 | 11 | 2 |
+| $f_5$ | 3 | 8 | 1 |
+
+In each family of $d_g$ roots with sum $s_g$, choose the largest root as anchor $r$. Retain $k_i-k_r$ for each other root. The omitted part of the **doubled** energy sum is $(2s_g-5d_g)k_r$. Its integer coefficient is in the last column. The five integer levels add coefficients $-5,-3,-1,1,3$.
+
+### Count the coordinates
+
+Together those integer terms give one number $b$ between $-10(n-1)$ and $10(n-1)$. The [17 remaining coordinates](../../explainer/index.html#proof/ClockNetwork.Compressed.account) are the differences. They [recover the energy](../../explainer/index.html#proof/ClockNetwork.Compressed.exact_energy) by
+$$
+ \begin{aligned}
+ 2\rho(k)&=ab+{}\\
+ &a
+ \sum_{i\ \mathrm{retained}}(2\kappa_i-5)(k_i-k_r).
+ \end{aligned}
+$$
+Using the anchor of each summand's family, [counting this box](../../explainer/index.html#proof/ClockNetwork.Compressed.dimension) gives
+$$
+ [20(n-1)+1](2n-1)^{17}.
+$$
+This already reduces the power of $n$ from 28 to 18. The bound uses equality of root sums. It needs no assumption that distinct codes have different energies.
+
+**Files** [ClockCompressedCoordinates.lean](ClockCompressedCoordinates.lean) · [ClockCompressedDecode.lean](ClockCompressedDecode.lean) · [ClockCompressedSize.lean](ClockCompressedSize.lean)
+
+## 199. Count the shifts left after fixing the differences
+
+Suppose three positions are $(3,1,4)$ in a five-slot array. Subtracting their minimum gives $(2,0,3)$. Both tuples have the same differences. The second tuple can shift up by zero or one, so its remaining room is one.
+
+In a family of size $k$, subtract the minimum to obtain a tuple $x$ with at least one zero. It records all the differences. Write $w(x)=n-1-\max_i x_i$ for its remaining room. Two counts follow.
+
+* The [number of tuples touching zero](../../explainer/index.html#proof/ClockNetwork.Compressed.count) is $B_k=n^k-(n-1)^k$, by removing those with all entries positive.
+* The [sum of their remaining room](../../explainer/index.html#proof/ClockNetwork.Compressed.total_width) is $(n-1)^k$. Indeed a tuple $x$ and an upward displacement from 0 to $w(x)$ specify one original tuple uniquely. Thus $\sum_x(w(x)+1)=n^k$.
+
+### What remains of the integer contribution?
+
+Fix the six tuples $x_g$. The five individual integer levels have weights $-5,-3,-1,1,3$. Their total ranges from $-9(n-1)$ to $4(n-1)$. Shifting each family up may add to either end of the interval according to its coefficient $c_g$. The [number of available labels](../../explainer/index.html#proof/ClockNetwork.Compressed.span) is at most
+$$
+ 13(n-1)+1+\sum_g |c_g|w(x_g).
+$$
+Adding over all six tuples and writing $t=n-1$ gives the [count](../../explainer/index.html#proof/ClockNetwork.Compressed.ledger_size)
+$$
+ \begin{aligned}
+ L_n={}&(13t+1)B_3^3 B_4 B_5^2\\
+ &+3t^3 B_3^2 B_4 B_5^2\\
+ &+2t^4 B_3^3 B_5^2\\
+ &+2t^5 B_3^3 B_4 B_5 .
+ \end{aligned}
+$$
+The [dimension is at most this count](../../explainer/index.html#proof/ClockNetwork.Compressed.smaller). At $n=2$ the bound is 72,318,071. The original array has 268,435,456 basis states. At $n=1$ both counts give one.
+
+**Files** [ClockCompressedShapes.lean](ClockCompressedShapes.lean) · [ClockCompressedWidths.lean](ClockCompressedWidths.lean) · [ClockCompressedLabels.lean](ClockCompressedLabels.lean) · [ClockCompressedRows.lean](ClockCompressedRows.lean) · [ClockCompressedRange.lean](ClockCompressedRange.lean) · [ClockCompressedSharpSize.lean](ClockCompressedSharpSize.lean)
+
+## 200. Guarantee accuracy, variance and storage together
+
+For $n\ge1$, [each count](../../explainer/index.html#proof/ClockNetwork.Compressed.family_bound) obeys $B_k\le k n^{k-1}$. Substitution gives $L_n\le 40230 n^{18}$. Choose $n=\lfloor\sqrt{10m/\varepsilon}\rfloor$ for $m$ answers and $0<\varepsilon\le1$.
+
+The [same reference](../../explainer/index.html#proof/ClockNetwork.Compressed.simultaneous) then satisfies
+$$
+ \begin{aligned}
+ \Pr(\text{uniform guess}) &\le \varepsilon,\\
+ \sigma^2\varepsilon &\le 445ma^2/7,\\
+ D\varepsilon^9 &\le 40230(10m)^9.
+ \end{aligned}
+$$
+Here $D$ is the dimension of the reference input. The first inequality bounds every event probability error on every input. The [power of nine](../../explainer/index.html#proof/ClockNetwork.Compressed.ninth) comes from eighteen integer coordinates and a quadratic overlap estimate. This construction on its own supplies no lower bound on the storage required by another detector.
+
+### Checks on the construction
+
+The [independent calculation](../../explainer/index.html#check/time/check_clock_compressed) pulls back four joint effects from dimension 21 to 12 on a small system and preserves their full complex response matrices. Retaining just the first basis state at each energy fails this check. The program also enumerates tuples in each family at lengths one through six, combines histograms by remaining room and verifies the exact counts at lengths 263 and 393. It checks energy reconstruction for randomly sampled positions against the numerical roots.
+
+**Files** [ClockCompressedRate.lean](ClockCompressedRate.lean) · [ClockCompressedPhysical.lean](ClockCompressedPhysical.lean) · [check_clock_compressed.py](check_clock_compressed.py)

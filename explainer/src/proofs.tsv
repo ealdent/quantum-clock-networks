@@ -1040,3 +1040,37 @@ time	ClockSpectrumRootF	3,4,12,13,14	Isolate the three roots of the cubic with a
 time	ClockSpectrumList	3,4,12,13,14	Order all 28 energies strictly using rational intervals.	The result counts distinct values with no multiplicities.
 time	ClockSpectrumMoments	3,4,12,13,14	Compute the unweighted list moments and the optimum common origin.	This is a sum over distinct labels, independent of degeneracy.
 time	ClockSpectrumExtrema	3,4,12,13,14	Match the smallest positive and largest entries to the earlier gap and norm.	The free bank Hamiltonian is excluded.
+time	ClockGroupedBands	3,4,12,13,14	Describe the orthogonal energy bands and how they interact with a commuting law.	Assumes an orthogonal resolution.
+time	ClockGroupedProject	3,4,12,13,14	Construct a projector by collecting every basis vector at one energy.	The basis can mix within a degenerate eigenspace.
+time	ClockGroupedPartition	3,4,12,13,14	Derive the resolution from an exhaustive list of distinct levels.	Unused levels get zero projectors.
+time	ClockGroupedTensor	3,4,12,13,14	Apply an operator to the second factor and expand a vector into columns.	All index types are finite.
+time	ClockGroupedInner	3,4,12,13,14	Extend identities on product inner products by linearity.	The input may be entangled.
+time	ClockGroupedTransfer	3,4,12,13,14	Prove that shifting one ladder per band preserves all inner products.	The output uses one extra slot per ladder.
+time	ClockGroupedConserve	3,4,12,13,14	Carry the free energy through and transfer the interaction energy.	The free law must commute with the preparation term.
+time	ClockGroupedPinch	3,4,12,13,14	Retain each entire diagonal block and preserve normalization.	Compression here means removal of cross-band terms.
+time	ClockGroupedCorrection	3,4,12,13,14	Build a positive normalized correction that still respects the free law.	All outcomes use the same visibility.
+time	ClockGroupedDiagonal	3,4,12,13,14	Compute a second application of the band map.	Requires orthogonality of the energy bands.
+time	ClockGroupedOverlap	3,4,12,13,14	Contract the shifted state on every pair of energy bands.	All distinct shifts have equal inner product.
+time	ClockGroupedCalibrate	3,4,12,13,14	Recover uniform fallback on every input and joint normalization.	Applies to all vectors.
+time	ClockGroupedRealize	3,4,12,13,14	Build one joint measurement commuting with the full law.	Each target effect must commute with the free law.
+time	ClockGroupedReference	3,4,12,13,14	Supply 28 ladders with exact energy variance for a fixed law.	The state and reference law depend only on coupling and length.
+time	ClockGroupedClock	3,4,12,13,14	Realize every diluted local measurement on the physical clocks.	The joint effects can depend on both sources.
+time	ClockGroupedScores	3,4,12,13,14	Bound the variance needed for a specified score shortfall.	The size of the answer set enters the bound.
+time	ClockGroupedCutoffs	3,4,12,13,14	Find the first working lengths in the grouped design and bound their actual spreads.	Uses the six-tick clock at unit coupling.
+time	ClockGroupedBrackets	3,4,12,13,14	Combine the necessary and sufficient bounds on standard deviation.	The infima need not be attained.
+time	ClockCompressedSix	3,4,12,13,14	Bound the number of input states needed for each six-tick target.	These integers count an explicit set of labels.
+time	ClockCompressedPacket	3,4,12,13,14	Normalize the component of the initial state in each group.	Every used group has positive mass.
+time	ClockCompressedIsometry	3,4,12,13,14	Expand the reduced state isometrically into a diagonal reference.	Each group has a single energy.
+time	ClockCompressedCopy	3,4,12,13,14	Preserve energy variance and transport any exact joint measurement.	The joint measurement may act on all system registers.
+time	ClockCompressedBin	3,4,12,13,14	Apply the construction to the occupied input energies of the array.	The induced measurement is calibrated on every system input.
+time	ClockCompressedCoordinates	3,4,12,13,14	Collect the six root sum identities into one linear formula.	Coordinates are integer differences.
+time	ClockCompressedDecode	3,4,12,13,14	Remove the common center and decode the exact energy.	Real roots are used without numerical substitution.
+time	ClockCompressedSize	3,4,12,13,14	Bound the number of energies by a rectangular set of codes.	Many of these integer labels may be unused.
+time	ClockCompressedShapes	3,4,12,13,14	Count normalized tuples by removing those with every component positive.	Uses a separate tuple for each factor.
+time	ClockCompressedWidths	3,4,12,13,14	Recover every tuple uniquely from its normalized form and shift.	Each family has positive size.
+time	ClockCompressedLabels	3,4,12,13,14	Sum the lengths of the possible rational-coordinate intervals.	Every combination of shapes gets its own interval.
+time	ClockCompressedRows	3,4,12,13,14	Arrange the nonlinear levels in six tuples with their own common shifts.	The three cubic families remain distinct.
+time	ClockCompressedRange	3,4,12,13,14	Control the remaining rational coordinate after each minimum is removed.	Includes all five integer levels.
+time	ClockCompressedSharpSize	3,4,12,13,14	Prove the conditional labels determine the exact input energy.	The count bounds the dimension from above.
+time	ClockCompressedRate	3,4,12,13,14	Bound the storage by a ninth power of inverse tolerance.	The constant includes the number of answers.
+time	ClockCompressedPhysical	3,4,12,13,14	Meet the error, variance and dimension bounds with a single compressed reference.	The commuting measurement may depend on the fixed law.

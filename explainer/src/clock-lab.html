@@ -955,7 +955,7 @@
     </div>
     <div data-pane="reservoir" hidden>
       <h3>How close can a finite reference get?</h3>
-      <p>Use one energy ladder for each basis label of a fixed six-tick system. The apparatus conserves total energy exactly. Its only error is a uniform guess on a calculable fraction of trials. Find the first ladder that gets within 0.0001 of the ideal score.</p>
+      <p>Choose a timing reference for a fixed six-tick system. The apparatus conserves total energy exactly. Its only error is a uniform guess on a calculable fraction of trials. Find the first ladder that gets within 0.0001 of the ideal score.</p>
       <div class="lab-body">
         <figure>
           <svg id="reservoirChart" viewBox="0 0 340 292" role="img" aria-labelledby="reservoirTitle"></svg>
@@ -986,15 +986,31 @@
       <div class="lab-stat" aria-live="polite" aria-atomic="true">
         <strong id="reservoirStatus"></strong><span id="reservoirWhy"></span>
       </div>
-      <p id="reservoirRule"></p>
-      <small>Unit coupling, known second setting, full visibility. The vertical scale is logarithmic. Each step down is a tenfold improvement. The cost is for <a href="#emergence/176">one fixed Hamiltonian</a>. The <a href="#time?lab=apparatus">necessary spread</a> refers to a different quantity.</small>
+      <h4>What does the same accuracy cost?</h4>
+      <div class="lab-row">
+        <button data-reservoir-kind="reduced">Reduced</button>
+        <button data-reservoir-kind="grouped">28 energies</button>
+        <button data-reservoir-kind="basis">Every basis vector</button>
+      </div>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="reservoirPrice"></strong>
+        <span id="reservoirRule"></span>
+      </div>
+      <small>Unit coupling, known second setting, full visibility. Each step down the chart is a tenfold improvement. The cost is for <a href="#emergence/176">one fixed Hamiltonian</a>. Changing the source can require new joint effects. The <a href="#time?lab=apparatus">necessary spread</a> applies only at the stated accuracy.</small>
       <div class="lab-footer">
         <a href="#emergence/177">Energy transfer</a>
         <a href="#emergence/179">Ladder</a>
         <a href="#emergence/181">Variance</a>
         <a href="#emergence/182">Sharp order</a>
         <a href="#emergence/183">First pass</a>
-        <a href="#check/time/check_clock_reservoir">Test →</a>
+        <a href="#check/time/check_clock_reservoir">Array test</a>
+        <a href="#emergence/191">28 ladders</a>
+        <a href="#emergence/195">Spreads</a>
+        <a href="#check/time/check_clock_grouped">Band test</a>
+        <a href="#emergence/196">Storage</a>
+        <a href="#emergence/199">Count</a>
+        <a href="#emergence/200">Guarantee</a>
+        <a href="#check/time/check_clock_compressed">Reduction test →</a>
       </div>
     </div>
     <div data-pane="spectrum" hidden>

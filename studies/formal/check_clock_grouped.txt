@@ -1,0 +1,8 @@
+dense  a=-0.8  levels=1  answers=2  joint size=6  fallback=1.000000000
+dense  a=0.65  levels=3  answers=4  joint size=162  fallback=0.801104972
+clock  dimension=256  bands=28  answers=3  levels=1,3,99,393
+m=6 n=392  shortfall=0.0001002303  spread=700.66195712  dimension=4.092700e+72
+m=6 n=393  shortfall=0.0000997224  spread=702.44481198  dimension=4.395329e+72
+m=2 n=262  shortfall=0.0001001439  spread=468.89082548  dimension=5.157463e+67
+m=2 n=263  shortfall=0.0000993868  spread=470.67368035  dimension=5.738005e+67
+PASS: conserved joint measurements, full clock bands and six-tick thresholds
