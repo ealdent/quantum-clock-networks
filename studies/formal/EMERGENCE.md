@@ -14482,8 +14482,28 @@ Both minima ask for a strict improvement over chance. For the hidden step, [fini
 
 ### Eleven possible steps already suffice to force fifteen ports
 
-The four populations $0.1,0.8,0.3,0.6$ require [nine ports at known step](../../explainer/index.html#emergence/636) and [fifteen at hidden step](../../explainer/index.html#proof/ClockNetwork.BlindCost.quartet). There is even a list of [at most eleven step values](../../explainer/index.html#proof/ClockNetwork.BlindCost.eleven), all below any chosen short cap, for which the fifteen-port minimum holds. The list is made before the detector is chosen. The general [finite exam](../../explainer/index.html#proof/ClockNetwork.BlindCost.finite) needs at most $4k-1$ spacings for $k\ge 1$. This is an existence bound on the number of hard spacings.
+The four populations $0.1,0.8,0.3,0.6$ require [nine ports at known step](../../explainer/index.html#emergence/636) and [fifteen at hidden step](../../explainer/index.html#proof/ClockNetwork.BlindCost.quartet). There is even a list of [at most eleven step values](../../explainer/index.html#proof/ClockNetwork.BlindCost.eleven), all below any chosen short cap, for which the fifteen-port minimum holds. The list is made before the detector is chosen. The general [finite exam](../../explainer/index.html#proof/ClockNetwork.BlindCost.finite) needs at most $4k-1$ spacings for $k\ge 1$. This is an existence bound on the number of hard spacings. A separate [integer certificate](../../explainer/index.html#emergence/651) reduces eleven to seven in this example.
 
 The distinction concerns information about the calibration of the sampling schedule. It assumes supplied states, known date labels and a common frame. It does not derive the schedule from stationarity or certify a uniform margin down to zero spacing.
 
 **Files** [ClockBlindCostFinite.lean](ClockBlindCostFinite.lean) · [ClockBlindCostExact.lean](ClockBlindCostExact.lean) · [ClockBlindCostWorst.lean](ClockBlindCostWorst.lean)
+
+## 651. Seven explicit hidden steps that require fifteen ports
+
+The [four alternating populations](../../explainer/index.html#emergence/650) already incur the full cost on **seven explicit step values**. Set $p$ to one of $0.1,0.8,0.3,0.6$. The reader knows the population and spacing lists but knows neither choice. For any fixed $0<\delta\le 1/64$ the [seven steps](../../explainer/index.html#proof/ClockNetwork.SevenSteps.range) satisfy
+$$
+ 1-\cos t_j=\delta\,2^j,\quad 0\le j\le 6.
+$$
+At $\delta=1/64$ they are about 10.14°, 14.36°, 20.36°, 28.96°, 41.41°, 60° and 90°. Even the largest is only a quarter of a cycle. With the chosen labels all fourteen-port detectors fail on at least one trial. [Fifteen suffice](../../explainer/index.html#proof/ClockNetwork.SevenSteps.exact_cost) for both signs. The same statement holds as the entire list shrinks toward zero.
+
+### A checkable certificate
+
+Fourteen ports leave at most eleven extra ports after [extracting the sign](../../explainer/index.html#emergence/648). The [allowed monomials](../../explainer/index.html#emergence/643) therefore have $0\le a\le 5$ and $a\le e\le 2a$. There are 21 of them. Multiply the four population overlaps by 100 to obtain $R=(9,16,21,24)$.
+
+A linear program suggested positive weights for the 28 population and spacing pairs. Solving the moment equations in rational arithmetic and clearing denominators produced the integer table in `ClockSevenStepsWeights.lean`. The kernel verifies [positivity](../../explainer/index.html#proof/ClockNetwork.SevenSteps.positive) and the following [21 exact integer identities](../../explainer/index.html#proof/ClockNetwork.SevenSteps.exact_moments) with rows numbered from zero.
+$$
+ \sum_{i,j}(-1)^i w_{ij}R_i^a 2^{je}=0 .
+$$
+The powers of $100$ and $\delta$ factor out. [Linearity](../../explainer/index.html#proof/ClockNetwork.SevenSteps.balance) extends the identities to the entire unsigned polynomial. Strict success would make every weighted row [strictly positive after applying its sign](../../explainer/index.html#proof/ClockNetwork.SevenSteps.preserve), contradicting a sum of zero. This [lower bound](../../explainer/index.html#proof/ClockNetwork.SevenSteps.lower) relies on no floating-point decision.
+
+**Files** [ClockSevenStepsWeights.lean](ClockSevenStepsWeights.lean) · [ClockSevenStepsAverage.lean](ClockSevenStepsAverage.lean) · [ClockSevenStepsExam.lean](ClockSevenStepsExam.lean)

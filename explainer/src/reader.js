@@ -161,7 +161,8 @@
     [640, "Unknown spacing"], [641, "Four-port block"], [642, "One reader"],
     [643, "Finite step exam"], [644, "Positive weights"], [645, "Degree halving"],
     [646, "Centering dates"], [647, "Phase balance"],
-    [648, "Odd factors"], [649, "Joint effects"], [650, "Exact hidden cost"]
+    [648, "Odd factors"], [649, "Joint effects"], [650, "Exact hidden cost"],
+    [651, "Seven steps"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

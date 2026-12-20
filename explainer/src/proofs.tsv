@@ -2535,3 +2535,6 @@ time	ClockBlindCostPhysical	3,4,12,13,14	Does the reduction assume a swap-based 
 time	ClockBlindCostFinite	3,4,12,13,14	How can finite spacings rule out a cheaper physical reader?	Apply the weighted exam after the joint response reduction.
 time	ClockBlindCostExact	3,4,12,13,14	What is the exact hidden-step threshold?	Three ports plus four per change, for strict success throughout a short interval reaching zero.
 time	ClockBlindCostWorst	3,4,12,13,14	Does a finite set of possible spacings force the same cost?	There is one such set for all budgets, arbitrarily close to zero.
+time	ClockSevenStepsWeights	3,4,12,13,14	Can the unknown-spacing bound be certified with integers?	Twenty-eight positive weights annihilate all twenty-one monomials with alternating signs.
+time	ClockSevenStepsAverage	3,4,12,13,14	Why is the certificate valid for arbitrary small steps?	The common scale factors out separately in each exact identity.
+time	ClockSevenStepsExam	3,4,12,13,14	Which finite list gives the fifteen-port minimum?	The seven cosine deficits from one to sixty-four times a fixed positive scale.
