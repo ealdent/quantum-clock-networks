@@ -2311,3 +2311,13 @@ time	ClockRayFrameInvariants	3,4,12,13,14	Are all permutation products equivalen
 time	ClockRayFrameContrast	3,4,12,13,14	Can a complex unitary expectation be read as a binary event?	Positive contraction and exact response of the phase test.
 time	ClockRayFramePermutation	3,4,12,13,14	What does a permutation of the labelled ports measure?	Product identity and additive energy conservation.
 time	ClockRayFrameTest	3,4,12,13,14	How much advantage is guaranteed from a nonzero difference?	Choose the phase of the detector using the known alternatives.
+time	ClockSignWindowOrbit	3,4,12,13,14	How little dynamics is needed?	Normalized sequences with translation-invariant Gram matrices, including fixed unitary orbits.
+time	ClockSignWindowBound	3,4,12,13,14	Is there a finite complete window for two entire pure records?	A bound of 2d minus one and a shorter window using a nonzero lag. No later finite selection escapes a basis match.
+time	ClockSignWindowSpan	3,4,12,13,14	What if a trajectory first spans its subspace before d steps?	Shift a dependence until its final coefficient reaches the desired date.
+time	ClockSignWindowPropagate	3,4,12,13,14	Why is matching at nearby lags enough?	The difference vector at the next time is orthogonal to both candidates.
+time	ClockSignWindowForever	3,4,12,13,14	Can any later finite selection overcome the match?	One common basis for every date, and existence of a nonzero return by lag d.
+time	ClockSignWindowPhase	3,4,12,13,14	What phase information survives inside a failed window?	Compatibility from the discrimination theorem and the lag multiplier.
+time	ClockSignWindowContinue	3,4,12,13,14	How do the fitted phases extend beyond the known dates?	A geometric progression in each residue class.
+time	ClockSignWindowStrip	3,4,12,13,14	Why are all relevant local constraints still satisfied?	One instance for the pivot lag, periodic ratios for all the others and separate treatment of zeros.
+time	ClockSignWindowUnitary	3,4,12,13,14	Does the comparison really cover a clock and its reversed step?	Powers of a unitary and its adjoint, conjugate Gram law and finite decision.
+time	ClockSignWindowStart	3,4,12,13,14	What if the starting point is hidden too?	Every commuting change of origin is absorbed in the common basis. Dimension one gives identical rays.

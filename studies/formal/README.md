@@ -178,6 +178,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | Can one clock attain every prescribed spectral optimum? | [Qubit pair](ClockSpreadPairRays.lean), [direct sum](ClockSpreadPairAdvance.lean), [maximum](ClockSpreadPairOptimum.lean), [flat rank](ClockSpreadPairFlat.lean) |
 | Can stationary pairs reveal the sign through correlations alone? | [Fixed marginals](ClockFrameShellLocal.lean), [allowed operations](ClockFrameShellAll.lean), [two ports](ClockFrameShellPair.lean), [three ports](ClockFrameShellResult.lean), [matrix check](check_clock_axes.py) |
 | Can one copy per pure-state label reveal a different order? | [Criterion](ClockRayFrameResult.lean), [phase recovery](ClockRayFrameSeparate.lean), [conserving reader](ClockRayFrameTest.lean) |
+| Is there a finite complete window for distinguishing two pure evolutions? | [General bound](ClockSignWindowBound.lean), [unitary reversal](ClockSignWindowUnitary.lean), [unknown start](ClockSignWindowStart.lean) |
 | How much success does a single operator lose? | [Sharp bound](ClockCloningSingleResult.lean), [six levels](ClockCloningSingleSix.lean), [coherent combinations](check_clock_single.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.

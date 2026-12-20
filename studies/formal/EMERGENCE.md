@@ -13021,3 +13021,85 @@ If $z\ne0$ choose $a=\bar z/|z|$. This [guarantees](../../explainer/index.html#p
 Together with [the impossibility argument](../../explainer/index.html#emergence/581), this proves the exact yes-or-no criterion without finding the best detector on a large tensor space.
 
 **Files** [ClockRayFrameContrast.lean](ClockRayFrameContrast.lean) · [ClockRayFramePermutation.lean](ClockRayFramePermutation.lean) · [ClockRayFrameTest.lean](ClockRayFrameTest.lean)
+
+## 584. How many consecutive readings can hide direction?
+
+Consider a pure state on $d\ge2$ dimensions. A fixed unitary $U$ generates a step. In labelled port $j$ the source supplies an independent preparation at step $j$, either always using $U$ or always its inverse. The observer receives the first $N$ ports, starting at zero. The two signs have equal prior probabilities. A single unknown unitary acts identically on all the ports.
+
+**Finite decision theorem.** If any finite record can guarantee better than guessing, the window
+$$
+ N=2d-1
+$$
+[already can](../../explainer/index.html#proof/ClockNetwork.SignWindow.identify). If consecutive states have nonzero inner product, [$d+1$ suffice](../../explainer/index.html#proof/ClockNetwork.SignWindow.adjacent). With only one dimension [all pure records coincide](../../explainer/index.html#proof/ClockNetwork.SignWindow.trivial).
+
+This counts the **span of consecutive labels including both ends**. It does not assert that the optimal detector must use every port. It decides whether some positive advantage exists, without specifying a minimum detectable size under noise.
+
+### The stronger comparison
+
+The same [bound](../../explainer/index.html#proof/ClockNetwork.SignWindow.universal) compares two different normalized pure orbits $f_j,g_j$, even with different fixed step operators. It suffices that all inner products are invariant under shifting both indices by the same nonnegative integer. The observer can beat chance precisely when there is no single unitary matching all the corresponding projectors for every $j\ge0$.
+
+If the complete window gives no advantage, [no finite selection](../../explainer/index.html#proof/ClockNetwork.SignWindow.arbitrary) of dates can do better in the worst basis, even with gaps, repeats or dates arbitrarily far ahead. This assumes one shared frame and a specified list of preparations. A policy that changes the underlying dynamics during observation would require another analysis.
+
+**Files** [ClockSignWindowOrbit.lean](ClockSignWindowOrbit.lean) · [ClockSignWindowBound.lean](ClockSignWindowBound.lean)
+
+## 585. Why d previous readings control every later one
+
+Take any $d+1$ consecutive vectors of an orbit. They are linearly dependent. Choose a [nonzero dependence](../../explainer/index.html#proof/ClockNetwork.SignWindow.dependence) on labels $0,\dots,d$ and let $j$ be the last nonzero coefficient. For any $n\ge d$ shift this relation by $n-j$. Translation preserves all inner products, so the finite lists before and after the shift are related by [one unitary](../../explainer/index.html#proof/ClockNetwork.SignWindow.move). The shifted relation still holds.
+
+Its final coefficient now lands on $f_n$. Every earlier contributing index lies from $n-d$ to $n-1$. Hence [any vector orthogonal to those previous readings](../../explainer/index.html#proof/ClockNetwork.SignWindow.past) is orthogonal to $f_n$ too. This argument includes orbits using fewer than $d$ independent vectors.
+
+### Glue the short comparisons
+
+Suppose some phases $c_i$ of modulus one make the two Gram matrices of $f_i$ and $c_i g_i$ identical for every pair with separation at most $d$. [Match the first $d$ vectors](../../explainer/index.html#proof/ClockNetwork.SignWindow.begin_frame) by a unitary $V$. If it already matches every vector before $n$, put
+$$
+ y=Vf_n-c_n g_n .
+$$
+Its inner product with each of the preceding $d$ matched vectors vanishes. Apply the preceding paragraph once to $Vf$ and once to $g$. Then $y$ is orthogonal to both terms defining it and must be zero. The [induction step](../../explainer/index.html#proof/ClockNetwork.SignWindow.advance) gives [one unitary for the infinite record](../../explainer/index.html#proof/ClockNetwork.SignWindow.forever).
+
+The remaining issue is to find a single consistent set of phases at **all** dates from what was learned in a finite window.
+
+**Files** [ClockSignWindowSpan.lean](ClockSignWindowSpan.lean) · [ClockSignWindowPropagate.lean](ClockSignWindowPropagate.lean) · [ClockSignWindowForever.lean](ClockSignWindowForever.lean)
+
+## 586. A nonzero overlap lets the phases repeat
+
+Let $F_l=\langle f_0,f_l\rangle$ and define $G_l$ similarly. By the [preceding dimension argument](../../explainer/index.html#emergence/585) some $1\le t\le d$ has [$F_t\ne0$](../../explainer/index.html#proof/ClockNetwork.SignWindow.first). Otherwise $f_d$ would be orthogonal to all $d$ earlier vectors and hence to itself.
+
+Assume no advantage on $N$ consecutive dates. The [pure-state criterion](../../explainer/index.html#emergence/580) supplies [phases](../../explainer/index.html#proof/ClockNetwork.SignWindow.phase_match) $c_i$ on that window with
+$$
+ F_l=\bar c_i c_{i+l}G_l,
+ \quad i+l<N .
+$$
+If $N>d$ then $G_t\ne0$ too. The ratio $a=F_t/G_t$ is a unit phase, and all available [lag-$t$ comparisons](../../explainer/index.html#proof/ClockNetwork.SignWindow.multiplier) give $c_{i+t}=a c_i$. Continue the phases by
+$$
+ c_{qt+j}=a^q c_j,\qquad 0\le j<t .
+$$
+This agrees with the [entire original window](../../explainer/index.html#proof/ClockNetwork.SignWindow.on_prefix).
+
+### Count the required dates
+
+For every lag $l$, the ratio $\bar c_i c_{i+l}$ [repeats with period $t$](../../explainer/index.html#proof/ClockNetwork.SignWindow.reduce). Check only starting positions $0,\ldots,t-1$. They all fit when $t+l\le N$.
+
+* At $l=t$ the extension already enforces the comparison.
+* At a zero overlap, $F_l=0$ forces $G_l=0$ by the comparison at zero.
+* For the other lags up to $d$, the distinct integers $l,t\le d$ sum to at most $2d-1$.
+
+Thus [all nearby comparisons](../../explainer/index.html#proof/ClockNetwork.SignWindow.complete) hold forever. The [dimension argument](../../explainer/index.html#emergence/585) finishes the proof. Any known nonzero lag $t\le d$ also gives the [bound $d+t$](../../explainer/index.html#proof/ClockNetwork.SignWindow.active). A large gap to the first nonzero overlap can therefore matter even when only a few dates participate in the final test.
+
+**Files** [ClockSignWindowPhase.lean](ClockSignWindowPhase.lean) · [ClockSignWindowContinue.lean](ClockSignWindowContinue.lean) · [ClockSignWindowStrip.lean](ClockSignWindowStrip.lean)
+
+## 587. From two pure orbits to the sign of a step
+
+Set $f_j=U^j x$ and $g_j=(U^\dagger)^j x$ for the same unit vector $x$. These are [homogeneous orbits](../../explainer/index.html#proof/ClockNetwork.SignWindow.clock). Their [Gram matrices are complex conjugates](../../explainer/index.html#proof/ClockNetwork.SignWindow.mirror). No real basis for $x$ is assumed. For example,
+$$
+ \langle x,(U^\dagger)^l x\rangle
+ =\overline{\langle x,U^l x\rangle}.
+$$
+Consequently one [nonreal permutation product](../../explainer/index.html#proof/ClockNetwork.SignWindow.test) is both necessary and sufficient to read the sign with an advantage. The [finite window](../../explainer/index.html#emergence/584) limits how far one needs to look. A different question is the number of factors in a nonreal cycle among the selected dates.
+
+### The starting point can be unknown
+
+Replace $x$ by $Vx$ with any unitary $V$ commuting with $U$. This includes starting at any integer step. Since $V$ also commutes with the inverse step, the hidden basis $W$ and the starting change have the same effect as the single basis $WV$. The [same detector works](../../explainer/index.html#proof/ClockNetwork.SignWindow.hidden) for all starts and both signs. The converse includes $V=I$.
+
+The result is a finite identification theorem for a discretely sampled orbit. The input signs, durations, the ordering of the labels and the use of the same frame on each sample are specified by the experiment. A fixed unitary step alone does not derive those experimental choices.
+
+**Files** [ClockSignWindowUnitary.lean](ClockSignWindowUnitary.lean) · [ClockSignWindowStart.lean](ClockSignWindowStart.lean)
