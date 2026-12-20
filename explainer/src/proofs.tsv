@@ -2491,3 +2491,11 @@ time	ClockPortCutDegree	3,4,12,13,14	How many degrees does reflection consume?	T
 time	ClockPortCutFactors	3,4,12,13,14	What implements one additional change?	A quadratic depending only on the product of the two populations.
 time	ClockPortCutBuild	3,4,12,13,14	Which sign choices work together?	Work from the last candidate back to the first, inserting factors at changes.
 time	ClockPortCutResult	3,4,12,13,14	What is the least number of ports for a finite catalogue?	Three plus twice the number of changes. A four-candidate example needs nine.
+time	ClockPortSetSeparation	3,4,12,13,14	Can a missing mirror still obstruct strict success?	Each actual mirror needs a neighborhood disjoint from the whole family.
+time	ClockPortSetResult	3,4,12,13,14	How do you test a possibly infinite population family?	Check endpoints, reflected limits and the changes on all finite ordered selections.
+time	ClockPortSetInitial	3,4,12,13,14	How can a first run exist without a least population?	An unending search for earlier opposite candidates contradicts a finite change bound.
+time	ClockPortSetRuns	3,4,12,13,14	How much does removing a run save?	At least one change in every remaining ordered selection.
+time	ClockPortSetCut	3,4,12,13,14	How do you choose a cut if the two ranges touch?	Use the midpoint of the supremum and infimum. A common boundary must be absent.
+time	ClockPortSetBuild	3,4,12,13,14	How do you handle infinitely many possible states?	Induct on the finite number of runs and insert one factor per cut.
+time	ClockPortSetClosure	3,4,12,13,14	Can new changes appear only at a limit?	Every finite word on active limit populations is already realized in the original set.
+time	ClockPortSetCompact	3,4,12,13,14	Does uniform success demand more ports?	It uses the pointwise minimum whenever a finite uniform reader is possible.

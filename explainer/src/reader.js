@@ -156,7 +156,8 @@
     [628, "Conditional tests"], [629, "One joint effect"],
     [630, "Counting degrees"], [631, "Required sign"],
     [632, "Pair and triple"], [633, "Building a sign"], [634, "Budget test"],
-    [635, "Counting changes"], [636, "Exact list cost"]
+    [635, "Counting changes"], [636, "Exact list cost"],
+    [637, "Mirror limits"], [638, "Cuts at a limit"], [639, "Uniform cost"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

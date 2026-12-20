@@ -14210,3 +14210,49 @@ On the folded interval this changes sign exactly once, since $p(1-p)$ is [strict
 For $p=0.1,0.8,0.3,0.6$ the smaller populations in order are $0.1,0.2,0.3,0.4$. The stronger level changes at every step. [Nine ports are necessary and sufficient](../../explainer/index.html#proof/ClockNetwork.PortCut.quartet). For $0.1,0.2,0.7,0.6$ the very same smaller populations now give one change and five ports. If every candidate lies strictly between zero and one half, three ports suffice regardless of list length.
 
 **Files** [ClockPortCutFactors.lean](ClockPortCutFactors.lean) · [ClockPortCutBuild.lean](ClockPortCutBuild.lean) · [ClockPortCutResult.lean](ClockPortCutResult.lean)
+
+## 637. What happens when a mirror is only a limit?
+
+A finite list cannot exhibit every failure of [sign reading](../../explainer/index.html#emergence/634). For a nonempty population set $S\subseteq[0,1]$ define a change count for **each finite selection**, sorted by the smaller population as [before](../../explainer/index.html#emergence/635). Here is the [exact pointwise test](../../explainer/index.html#proof/ClockNetwork.PortSet.strict) for a budget $m$.
+
+- Every actual population lies strictly between zero and one.
+- For each $p\in S$ its mirror $1-p$ lies outside the **closure** of $S$.
+- We have $m\ge 3$. Every ordered selection with $k$ changes satisfies $3+2k\le m$.
+
+The [mirror condition](../../explainer/index.html#proof/ClockNetwork.PortSet.necessary) follows because a successful polynomial is nonnegative on the closure and strictly negative at each reflected actual population. For example take $0<p\le 1/4$ together with $1/2<p<3/4$. There is no exact mirror pair, but $3/4$ is a limit and $1/4$ is supplied. No finite reader succeeds. Omitting $1/4$ too allows five ports. The cut at $1/4$ separates the two runs.
+
+### A different obstruction
+
+Take $p_j=1/(j+3)$ for even $j\ge 0$ and $p_j=1-1/(j+3)$ for odd $j$. No actual mirror occurs even as a limit. Nevertheless each longer consecutive segment forces another change when read in reverse index order. The [finite-budget test](../../explainer/index.html#proof/ClockNetwork.PortSet.finite_budget) rules out every fixed number of ports. Each finite subfamily by itself is readable.
+
+**Files** [ClockPortSetSeparation.lean](ClockPortSetSeparation.lean) · [ClockPortSetResult.lean](ClockPortSetResult.lean)
+
+## 638. Finding a first run without a first point
+
+Suppose every finite selection satisfies the [same bound](../../explainer/index.html#emergence/637) on changes. A **run** consists of successive candidates on the same side of one half in increasing order of smaller population. The first run collects candidates for which all earlier candidates are on that same side.
+
+It [must be nonempty](../../explainer/index.html#proof/ClockNetwork.PortSet.initial). Otherwise we could start anywhere, keep finding an earlier opposite candidate, and make an arbitrarily long alternating list. If any candidates remain after removing that run, their [change bound drops](../../explainer/index.html#proof/ClockNetwork.PortSet.decrease) by at least one. The first run in the remainder has the [opposite sign](../../explainer/index.html#proof/ClockNetwork.PortSet.heads).
+
+### A cut with no slack
+
+Let $u$ be the supremum of smaller populations in the first run and $v$ the infimum in the remainder. The [cut](../../explainer/index.html#proof/ClockNetwork.PortSet.cut) at $(u+v)/2$ works even if $u=v$. The mirror condition supplies a [local separation](../../explainer/index.html#proof/ClockNetwork.PortSet.Separated.near) at each actual candidate. It puts every point of the first run [strictly below](../../explainer/index.html#proof/ClockNetwork.PortSet.away_left) $v$ and every remaining point [strictly above](../../explainer/index.html#proof/ClockNetwork.PortSet.away_right) $u$. Thus the cut does not hit a candidate.
+
+[Induct on the change bound](../../explainer/index.html#proof/ClockNetwork.PortSet.build), solve the remainder, and [prepend the first run](../../explainer/index.html#proof/ClockNetwork.PortSet.prepend) with the same quadratic as for [finite lists](../../explainer/index.html#emergence/636). This proves sufficiency without assuming a positive gap at every cut.
+
+**Files** [ClockPortSetInitial.lean](ClockPortSetInitial.lean) · [ClockPortSetRuns.lean](ClockPortSetRuns.lean) · [ClockPortSetCut.lean](ClockPortSetCut.lean) · [ClockPortSetBuild.lean](ClockPortSetBuild.lean)
+
+## 639. When a common advantage costs no extra ports
+
+For [the same two-level model](../../explainer/index.html#emergence/637), a finite uniform advantage is [possible exactly when](../../explainer/index.html#proof/ClockNetwork.PortSet.some_margin) the closure stays away from pure levels and contains no reflected pair. Equal populations count as their own mirror.
+
+If so, **the minimum is the same for pointwise and uniform success**. A [single conserved detector](../../explainer/index.html#proof/ClockNetwork.PortSet.equal_budget) meets the uniform requirement separately for both signs at the same budget as the best pointwise test with arbitrary dates and joint effects. The numerical advantage is not specified.
+
+### Why taking limits costs nothing here
+
+For a closed family free of these obstructions, compactness supplies a [common lower bound](../../explainer/index.html#proof/ClockNetwork.PortSet.distance) $\delta>0$ on the difference of smaller populations of opposite sides. A list with $k$ changes and first smaller population $a$ satisfies the [span bound](../../explainer/index.html#proof/ClockNetwork.PortSet.span)
+$$
+ k\delta+a<1/2.
+$$
+Thus the count is [automatically bounded](../../explainer/index.html#proof/ClockNetwork.PortSet.bounded). Also any finite strictly ordered list in the closure with active populations can be [approximated by actual candidates](../../explainer/index.html#proof/ClockNetwork.PortSet.approximate), preserving order and all signs. Hence [the change bound is identical](../../explainer/index.html#proof/ClockNetwork.PortSet.bound_closure). Apply the [uniform polynomial criterion](../../explainer/index.html#emergence/634) on the closure. If instead the closure contains an obstruction, no finite number of extra ports gives a uniform advantage.
+
+**Files** [ClockPortSetClosure.lean](ClockPortSetClosure.lean) · [ClockPortSetCompact.lean](ClockPortSetCompact.lean)
