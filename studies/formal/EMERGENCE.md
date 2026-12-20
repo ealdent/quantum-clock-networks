@@ -14649,3 +14649,97 @@ Both products are positive after correcting the triple. On the alternating quart
 The [program](../../explainer/index.html#check/time/check_clock_calibration) reads the integer tables and recomputes 46 moment identities. It also builds [finite lotteries](../../explainer/index.html#emergence/655) by expanding the interpolated powers directly into near and far tests. It checks the sign and normalization with rational arithmetic for all 112 population and step combinations across the seven prefixes. Finally it evaluates the two readers above in 39 matrix examples, in both directions, using the source and projections from the [three-pair check](../../explainer/index.html#emergence/579). The last comparison uses floating point, including a separate relative tolerance of two parts per million at one degree where subtraction of close swap rates costs precision.
 
 **Files** [check_clock_calibration.py](check_clock_calibration.py)
+
+## 660. A bound on gain for every physical reader
+
+The [one-degree experiment](../../explainer/index.html#emergence/659) leaves a question open. Could the tiny excess over chance be entirely due to a poor choice of measurement? To answer it we need the size of the response, beyond the sign.
+
+Fix a maximum number of ports $n$. Allow any independent finite lottery over layouts and any joint binary effect on each ticket. The same hidden basis and origin apply to every ticket. Each [ticket probability](../../explainer/index.html#proof/ClockNetwork.LagPower.ticket) lies in $[0,1]$, so the [equal-prior success probability](../../explainer/index.html#proof/ClockNetwork.LagPower.bounds) also lies there. Write $P$ for this success, averaged over the random ticket.
+
+### A common polynomial with a physical bound
+
+[Average the ticket bank](../../explainer/index.html#emergence/652) over common rotations. For each population and step the average contrast lies between the [minimum](../../explainer/index.html#proof/ClockNetwork.LagPower.minimum) and maximum over physical frames. The averaged response has [one polynomial representation](../../explainer/index.html#proof/ClockNetwork.LagPower.envelope)
+$$
+ F(p,t)=\sin t\,u\,h f(p,u),
+$$
+where $u=1-\cos t$, $r=p(1-p)$, $h=r(1-2p)$ and $f$ uses the [allowed powers](../../explainer/index.html#emergence/654).
+
+For all physical populations and real steps, $|F|\le2$. At each such point some allowed shared frame, already at origin zero, satisfies
+$$
+ 4(P-1/2)\le F(p,t).
+$$
+The factor four comes from taking the difference of the two yes probabilities and then the difference under reflection. The unfavorable frame may depend on the point. It is shared by all tickets there.
+
+**Files** [ClockLagPowerChance.lean](ClockLagPowerChance.lean) · [ClockLagPowerEnvelope.lean](ClockLagPowerEnvelope.lean)
+
+## 661. Why a reader cannot amplify high powers without limit
+
+A reader may be redesigned for each allowed step range. Bounds on the coefficients of a single, fixed measurement would miss that freedom.
+
+Write $N=n-3$ and $f(p,u)=\sum_{j=0}^N b_j(p)u^j$. To isolate $b_k$, take a polynomial of degree at most $N$ that equals one at $2^{-k}$ and zero at the other nodes $2^{-j}$, for $0\le j\le N$. Such [filters](../../explainer/index.html#proof/ClockNetwork.LagPower.filters) exist by interpolation. If the polynomial has coefficients $c_i$ then
+$$
+ b_k(p)=\sum_{i=0}^N c_i f(p,2^{-i}).
+$$
+Indeed, [on a power of degree $j$](../../explainer/index.html#proof/ClockNetwork.LagPower.atom) the multiplier is the filter evaluated at $2^{-j}$. These evaluations are a proof device. They do not consume experimental samples.
+
+Each node corresponds to [an actual positive angle](../../explainer/index.html#proof/ClockNetwork.LagPower.site) at most a quarter cycle. Divide the [physical bound](../../explainer/index.html#emergence/660) by its nonzero factor $\sin t\,u$. This gives a [uniform bound on $|h b_k|$](../../explainer/index.html#proof/ClockNetwork.LagPower.bounded_coeff) independent of the detector and population. Summing gives a finite constant $B_N$ controlling the [tail](../../explainer/index.html#proof/ClockNetwork.LagPower.tail) for $0\le u\le1$,
+$$
+ \left|h\sum_{j\ge m} b_j(p)u^j\right|\le B_N u^m.
+$$
+The constant can be large. The argument fixes the port cap as the window shrinks.
+
+**Files** [ClockLagPowerExtract.lean](ClockLagPowerExtract.lean) · [ClockLagPowerRemainder.lean](ClockLagPowerRemainder.lean)
+
+## 662. Why the lower powers cannot carry the entire sign
+
+Let $k$ count [changes of majority level](../../explainer/index.html#emergence/635). In each case we locate one allowed population and step where the lower powers contribute a nonpositive signed value. Only the tail can then give positive gain.
+
+- At a **known** step keep powers $u^e$ for $e<k$. Their overlap powers satisfy $a\le e$, so their degree in $r$ is below $k$. After multiplication by $h$ this is an [insufficient population witness](../../explainer/index.html#proof/ClockNetwork.LagPower.calibrated). It must fail [somewhere on the list](../../explainer/index.html#proof/ClockNetwork.LagPower.fixed_point).
+- With a **hidden** step keep powers $u^e$ for $e<2k$. Use [positive averages over finitely many steps](../../explainer/index.html#emergence/643). The effective overlap power becomes $a-\lceil e/2\rceil<k$. Success throughout would again give an [impossible witness](../../explainer/index.html#proof/ClockNetwork.LagPower.hidden). At [some population and step](../../explainer/index.html#proof/ClockNetwork.LagPower.some_node) the low part is nonpositive. For $k=0$ the low part is empty.
+
+### How wide must the hidden range be?
+
+Take $t$ up to a quarter cycle. The step values come from multiplying $1-\cos t$ by fixed positive factors at most one. The [angle bounds](../../explainer/index.html#proof/ClockNetwork.LagPower.cosine) place all these steps in [a window](../../explainer/index.html#proof/ClockNetwork.LagPower.window) from $\alpha t$ to $t$, for one $0<\alpha<1$ determined by the population list. In particular $\alpha$ is independent of the reader and port cap.
+
+Since $\sin t\,(1-\cos t)$ contributes three powers of the step and each remaining factor of $u$ contributes two, the [remainder](../../explainer/index.html#emergence/661) bounds the worst gain from above by a constant times $t^{2k+3}$ at [known step](../../explainer/index.html#proof/ClockNetwork.LagPower.known), and $t^{4k+3}$ on [this hidden window](../../explainer/index.html#proof/ClockNetwork.LagPower.unknown).
+
+**Files** [ClockLagPowerLow.lean](ClockLagPowerLow.lean) · [ClockLagPowerAngles.lean](ClockLagPowerAngles.lean) · [ClockLagPowerRate.lean](ClockLagPowerRate.lean)
+
+## 663. Attaining the powers with one fixed layout
+
+Choose the [population witness](../../explainer/index.html#emergence/635) $P(p)=h q(r)$ positive on the whole list, where $q$ has degree at most $k$. Finiteness gives a positive minimum. Use the signed triple with prefactor $2\sin t\,u/\sqrt{3}$.
+
+### Known step
+
+At one change, an independent near comparison supplies $ru$. If a branch needs only $u$, the detector can [attenuate its bias](../../explainer/index.html#proof/ClockNetwork.LagPower.Ready.attenuate) by that amount using the known angle. Throughout the first quarter cycle $0<u\le1$. Thus [one layout](../../explainer/index.html#proof/ClockNetwork.LagPower.tune) using $k$ extra pairs produces, up to a positive scale independent of the step,
+$$
+ (2\sin t\,u/\sqrt3)\,u^k P(p).
+$$
+The choice of effect may depend on the angle. The [guarantee](../../explainer/index.html#proof/ClockNetwork.LagPower.calibrated_ticket) holds for each sign separately.
+
+### Hidden step
+
+The [four-port correction](../../explainer/index.html#emergence/641) supplies $ru^2$ or $r^2u^2$ as needed. The [same effect for all steps](../../explainer/index.html#proof/ClockNetwork.LagPower.hidden_ticket) realizes a uniform positive multiple of
+$$
+ (2\sin t\,u/\sqrt3)\,(ru^2)^k P(p).
+$$
+Every allowed $r$ is positive. On the finite list the minimum of $r^k P(p)$ is positive. All measurements respect the joint conservation law. Both lower guarantees hold for every allowed origin and common frame.
+
+**Files** [ClockLagPowerControl.lean](ClockLagPowerControl.lean) · [ClockLagPowerKnown.lean](ClockLagPowerKnown.lean) · [ClockLagPowerAttain.lean](ClockLagPowerAttain.lean)
+
+## 664. The optimal small-step exponents
+
+Take a nonempty finite list of populations in $(0,1)$ without a balanced population or a reflected pair. Sort by smaller population and count the changes $k$ in the more populated level. For a given port cap, maximize the guaranteed success above chance over all readers. Use equal sign priors and the worst allowed population, step, origin and common energy-conserving frame.
+
+| Spacing information | Fixed port cap at least | Optimal gain as $t$ shrinks |
+| --- | ---: | ---: |
+| [Known step $t$](../../explainer/index.html#proof/ClockNetwork.LagPower.singleton) | $2k+3$ | $\Theta(t^{2k+3})$ |
+| [Hidden in a broad window](../../explainer/index.html#proof/ClockNetwork.LagPower.broad) | $4k+3$ | $\Theta(t^{4k+3})$ |
+
+The broad window is $[\beta t,t]$ for **any sufficiently small fixed positive** $\beta$. The upper bound holds even with a fresh design for each window and a finite lottery over layouts. One layout attains the lower bound with a separate guarantee for each sign. In the hidden case a single effect even works across all windows. The constants can depend on the population list, port budget and window ratio. The inequalities hold through $t=\pi/2$ in radians.
+
+### Four populations
+
+For [the alternating quartet](../../explainer/index.html#proof/ClockNetwork.LagPower.quartet) the powers are nine and fifteen. So the rapid loss seen in the [calibration experiment](../../explainer/index.html#time?lab=lag) has an unavoidable order for a broad enough range of hidden steps. The constants in that display belong to the example readers. The theorem does not establish optimal constants, cover every narrow range, or bound schemes whose port count increases as the angles shrink. The supplied order of the three delay labels remains an input.
+
+**Files** [ClockLagPowerResult.lean](ClockLagPowerResult.lean)

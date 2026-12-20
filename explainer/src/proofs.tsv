@@ -2557,3 +2557,14 @@ time	ClockLotSignThreshold	3,4,12,13,14	How small can a hard calibration list be
 time	ClockLotListWeights	3,4,12,13,14	Do shorter lists also exhaust their guaranteed budgets?	Positive integer tables cancel every allowed power below eleven and thirteen ports.
 time	ClockLotListLower	3,4,12,13,14	Does exact cancellation exclude the full class of layouts?	The weighted sum vanishes for the common polynomial of any lottery below the stated cap.
 time	ClockLotListProfile	3,4,12,13,14	What is the exact worst cost as a function of calibration-list size?	The alternating quartet costs nine, eleven, thirteen and fifteen ports at successive odd list lengths, then saturates.
+time	ClockLagPowerChance	3,4,12,13,14	Are all inputs to the rate bound normalized?	Yes, including every ticket and the lottery average for both signs.
+time	ClockLagPowerEnvelope	3,4,12,13,14	How does the polynomial bound a real detection probability?	The common average brackets the least favorable physical result and has absolute value at most two.
+time	ClockLagPowerExtract	3,4,12,13,14	How do fixed trial values isolate one exponent?	Use a polynomial filter on powers of one half.
+time	ClockLagPowerRemainder	3,4,12,13,14	Can a reader redesigned for every step range evade the bound?	All allowed readers at the same width share one finite tail constant.
+time	ClockLagPowerLow	3,4,12,13,14	Which low powers must fail somewhere?	Those below k at known spacing and below twice k with sufficiently broad uncertainty.
+time	ClockLagPowerAngles	3,4,12,13,14	How do lag powers translate to actual angles?	The sine is comparable to the angle and the cosine deficit to its square.
+time	ClockLagPowerRate	3,4,12,13,14	Can a fixed extra supply of ports change the upper exponent?	Only the constant in the uniform bound depends on the port cap.
+time	ClockLagPowerControl	3,4,12,13,14	How does a known calibration enter the effect?	It attenuates the sign report on a branch that needs a lag power without a population factor.
+time	ClockLagPowerKnown	3,4,12,13,14	Does the calibrated scale remain positive at small steps?	A fixed layout admits a common scale for the entire first quarter cycle.
+time	ClockLagPowerAttain	3,4,12,13,14	Are these worst-case lower rates physically attained?	One conserving ticket at the minimum width suffices in each case.
+time	ClockLagPowerResult	3,4,12,13,14	Can a larger fixed port cap improve the power of the worst-case signal?	The powers are sharp for any fixed cap at least the respective minimum on known or sufficiently broad hidden steps.
