@@ -11807,3 +11807,85 @@ $$
 Optimizing the delay can improve on $\pi/16$ by **less than 0.000000002041** in probability. The small loss here compares the perturbed full-period optimum to the regular *phase* optimum. The much larger [short-window advantage](../../explainer/index.html#emergence/528) compares two different amounts of information about the date on the *same* perturbed clock.
 
 **Files** [ClockBentMaximumFlip.lean](ClockBentMaximumFlip.lean) · [ClockBentMaximumEven.lean](ClockBentMaximumEven.lean) · [ClockBentMaximumStable.lean](ClockBentMaximumStable.lean) · [ClockBentMaximumLimit.lean](ClockBentMaximumLimit.lean)
+
+## 536. How near-optimal direction scores constrain clock readings
+
+Take a state $\rho$ of purity $P$. Fix a delay $s$ and a local generator $F$. There are two experiments.
+
+1. **Calibrated dates.** Look at the single-input states $\rho_j$ after shifts $2js$ for $j=0,\ldots,m-1$.
+2. **Hidden phases.** Use two preparations with delay $\pm s$ and unknown common phases. Write $C$ for the [exchange contrast](../../explainer/index.html#emergence/427). The [best guaranteed probability](../../explainer/index.html#emergence/430) is $(1+C)/2$.
+
+Write $S$ for the sum of Hilbert–Schmidt overlaps over **ordered** distinct dates. Let $\delta$ be the contrast shortfall from the regular polygon score,
+$$
+\begin{aligned}
+ S&=\sum_{i\ne j}\mathrm{Tr}(\rho_i\rho_j),\\
+ \delta&=P c_m-C .
+\end{aligned}
+$$
+For $m\ge2$ let $D_{\mathrm{diag}}=\sum_i \rho_{ii}^2$ in the specified phase basis. Under $P\le mD_{\mathrm{diag}}$, Lean proves [both inequalities](../../explainer/index.html#proof/ClockNetwork.CircleStability.both),
+$$
+ \boxed{4\delta\le S\le30\pi m^5\delta}.
+$$
+At fixed $m$, approaching the best contrast forces the total overlap towards zero and conversely. Every term in $S$ is nonnegative. The factor on the right grows rapidly with $m$, so this estimate can be loose. Overlap describes the states. Converting it to a probability of reading the wrong date requires a measurement argument.
+
+### Why these two quantities are linked
+
+For a pair of basis labels let $a_{ij}=(F_i-F_j)s$. The squared modulus of the corresponding entry in $\sum_k\rho_k$ [is](../../explainer/index.html#proof/ClockNetwork.CircleStability.squared)
+$$
+ |\rho_{ij}|^2 K_m(\cos(2a_{ij})).
+$$
+Indeed, summing the phases gives a [geometric sum](../../explainer/index.html#proof/ClockNetwork.CircleStability.sum) whose squared magnitude is the [Fejér kernel](../../explainer/index.html#emergence/518). Summing the entries and subtracting the $m$ self-overlaps gives [exactly](../../explainer/index.html#proof/ClockNetwork.CircleStability.overlaps)
+$$
+ S=\sum_{ij}|\rho_{ij}|^2 K_m(\cos(2a_{ij}))-mP .
+$$
+Thus the difference from replacing the kernel average by its constant term measures the overlap of the calibrated readings.
+
+**Files** [ClockCircleStabilitySum.lean](ClockCircleStabilitySum.lean) · [ClockCircleStabilityCalendar.lean](ClockCircleStabilityCalendar.lean) · [ClockCircleStabilityResult.lean](ClockCircleStabilityResult.lean)
+
+## 537. Keeping the discarded terms in the circle proof
+
+Use the [weighted phase notation](../../explainer/index.html#emergence/517), so $P$ is total weight and $C=\sum_i w_i|\sin a_i|$. Denote by $S_n$ the weighted mean of $K_n$ minus $nP$ and put $S=S_m$. The first $m-1$ cosine moments are nonnegative. This section also assumes that zero chords have weight at least $P/m$, as follows from the diagonal threshold for density matrices.
+
+Let $u=1+2t^2$ for $t>0$. Let $G(t)$ be the regular polygon sum minus the actual sum of the [arctangent functions](../../explainer/index.html#emergence/519). The rational comparison gives $G'(t)\ge0$ and $G(\infty)=\pi\delta/2$.
+
+### A lower bound on the loss
+
+In the [residual sum](../../explainer/index.html#emergence/518), keep the exact denominator $u-1$ at a zero chord. The remaining terms have denominator at most $u+1$. Subtracting the regular residual leaves [at least](../../explainer/index.html#proof/ClockNetwork.CircleStability.retain) $S/(u+1)$. The divided-difference term helps in the same direction. Consequently
+$$
+ 2t^2 S\le(u+1)K_m(u)G'(t).
+$$
+Up to $t=1/(2m)$, the [kernel recurrence](../../explainer/index.html#proof/ClockNetwork.CircleStability.budget) gives $K_m(u)\le2m^2$ and $u+1\le5/2$. Hence [on this interval](../../explainer/index.html#proof/ClockNetwork.CircleStability.small)
+$$
+ 2t^2 S\le5m^2 G'(t).
+$$
+[Integration](../../explainer/index.html#proof/ClockNetwork.CircleStability.integral) and monotonicity up to infinity give [the claimed bound](../../explainer/index.html#proof/ClockNetwork.CircleStability.stability) $S\le30\pi m^5\delta$. The proof keeps the number of terms arbitrary.
+
+**Files** [ClockCircleStabilityGrowth.lean](ClockCircleStabilityGrowth.lean) · [ClockCircleStabilityResidual.lean](ClockCircleStabilityResidual.lean) · [ClockCircleStabilityScale.lean](ClockCircleStabilityScale.lean) · [ClockCircleStabilityIntegral.lean](ClockCircleStabilityIntegral.lean)
+
+## 538. Why one quarter is sharp in the other direction
+
+Drop the threshold on diagonal weight. Keep $m\ge2$ and the nonnegative cosine moments. With [the same notation](../../explainer/index.html#emergence/537), $\delta$ may now be negative. The [reverse estimate](../../explainer/index.html#proof/ClockNetwork.CircleStability.quarter) still holds,
+$$
+ \delta\le S/4 .
+$$
+Thus the [two-preparation sign score](../../explainer/index.html#emergence/536) is always at least $(1+P c_m)/2-S/8$. This bound uses a specified delay. It requires no optimization over spectra or dates.
+
+### Reversing the rational comparison
+
+Let $T_n$ be the difference between the actual and regular weighted means of [the divided difference](../../explainer/index.html#emergence/518). The [recurrence](../../explainer/index.html#proof/ClockNetwork.CircleStability.forcing) reads
+$$
+ T_{n+2}=2uT_{n+1}-T_n+2S_{n+1}.
+$$
+The initial values $T_1,T_2$ vanish. Each $S_n$ up to order $m$ is [at most](../../explainer/index.html#proof/ClockNetwork.CircleStability.partial_le) $S$. When $m\ge3$ the [first nonzero term](../../explainer/index.html#proof/ClockNetwork.CircleStability.twice) satisfies $2S_2\le S$. Induction gives [the upper estimate](../../explainer/index.html#proof/ClockNetwork.CircleStability.shorter)
+$$
+ T_m\le K_{m-2}(u)S .
+$$
+For the remaining rational terms, every denominator is at least $u-1$. The actual residual minus the regular one is [at most](../../explainer/index.html#proof/ClockNetwork.CircleStability.rest) $S/(u-1)$. Using [the polynomial ratio](../../explainer/index.html#proof/ClockNetwork.CircleStability.ratio) in the comparison gives
+$$
+ 4(1+t^2)G'(t)\le S .
+$$
+Integrate the [arctangent derivative](../../explainer/index.html#proof/ClockNetwork.CircleStability.partial_reverse) and pass to the limit. This proves the result even if $G$ is not monotone.
+
+For $m=2$ and $s=0$, the two proposed dates coincide. Then $C=0$, $c_2=1/2$ and $S=2P$. This [equality example](../../explainer/index.html#proof/ClockNetwork.CircleStability.sharp) proves optimality of the universal coefficient. It says nothing about its best value for a particular $m>2$.
+
+**Files** [ClockCircleStabilityForcing.lean](ClockCircleStabilityForcing.lean) · [ClockCircleStabilityEnvelope.lean](ClockCircleStabilityEnvelope.lean) · [ClockCircleStabilityReverse.lean](ClockCircleStabilityReverse.lean) · [ClockCircleStabilityQuarter.lean](ClockCircleStabilityQuarter.lean)

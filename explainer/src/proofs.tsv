@@ -2140,3 +2140,14 @@ time	ClockBentMaximumFlip	3,4,12,13,14	What happens to the Fourier weights under
 time	ClockBentMaximumEven	3,4,12,13,14	How does reflection remove first-order errors?	Pair the shifted sine terms without differentiating at a zero.
 time	ClockBentMaximumStable	3,4,12,13,14	How stable is the original delay?	Bound every even shift with a known range.
 time	ClockBentMaximumLimit	3,4,12,13,14	How small is the loss in the 48-level experiment?	Certify the fixed-size interval and convergence as the grid is refined.
+time	ClockCircleStabilitySum	3,4,12,13,14	Why does the kernel occur in the date experiment?	Square a finite geometric sum, including the coincident phase.
+time	ClockCircleStabilityCalendar	3,4,12,13,14	What is the actual excess in the moment calculation?	Compute the total overlap of distinct calibrated states.
+time	ClockCircleStabilityResult	3,4,12,13,14	Which direction needs the purity threshold?	Compare both bounds and prove sharpness of the universal quarter.
+time	ClockCircleStabilityGrowth	3,4,12,13,14	How large can the polynomial become just above one?	Use a joint induction on the value and its first difference.
+time	ClockCircleStabilityResidual	3,4,12,13,14	How much does the residual cost?	Retain a positive share of the excess at every scale.
+time	ClockCircleStabilityScale	3,4,12,13,14	Where does the polynomial dependence on tick count enter?	Control the derivative on a short interval.
+time	ClockCircleStabilityIntegral	3,4,12,13,14	Why does a large overlap require a contrast shortfall?	Integrate a cubic comparison and pass to the endpoint.
+time	ClockCircleStabilityForcing	3,4,12,13,14	How does the overlap enter the reverse recurrence?	Control all partial excesses by their final value.
+time	ClockCircleStabilityEnvelope	3,4,12,13,14	Why is the polynomial two orders shorter?	Use both zero initial values to bound the driven recurrence.
+time	ClockCircleStabilityReverse	3,4,12,13,14	What if the diagonal weight is small?	Compare to the regular residual without a threshold on the observed list.
+time	ClockCircleStabilityQuarter	3,4,12,13,14	How small can a universal overlap coefficient be?	Integrate the upper comparison to get one quarter.

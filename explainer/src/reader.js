@@ -117,7 +117,8 @@
     [524, "Tick count"], [525, "Calibrated measurement"], [526, "An overloaded level"],
     [527, "Best Fourier delay"], [528, "Sixteen ticks"],
     [529, "Cyclic return"], [530, "Any purity"], [531, "Two exact costs"], [532, "Sharp supremum"],
-    [533, "Quadratic conflict"], [534, "Best delay"], [535, "Delay stability"]
+    [533, "Quadratic conflict"], [534, "Best delay"], [535, "Delay stability"],
+    [536, "Tick overlaps"], [537, "Lower comparison"], [538, "Sharp quarter"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];
