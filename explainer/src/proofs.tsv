@@ -1333,3 +1333,10 @@ time	ClockBinaryStatesConditional	3,4,12,13,14	Express each class error as a con
 time	ClockBinaryStatesPriorsChange	3,4,12,13,14	Compare Bayes risks after changing only the two prior probabilities.	The lower constant can depend on the smaller prior.
 time	ClockBinaryStatesRate	3,4,12,13,14	Prove a matching discrimination rate and construct one calibrated reader per accuracy.	One upper construction handles all priors while the lower bound allows finite lotteries.
 time	ClockBinaryStatesClock	3,4,12,13,14	Obtain the ninth-power law for two fixed states of the completion-light system.	The derivation uses eighteen physical transitions and at most seventy-two pure preparations with their labels hidden.
+time	ClockBinaryPurityTrace	3,4,12,13,14	Expand the purity of the pooled state as a weighted mean of squared overlaps.	Every unit pure state has purity one.
+time	ClockBinaryPurityStrict	3,4,12,13,14	Show one orthogonal pair with strictly positive probability forces purity below one.	A low purity certificate rules out every single-vector representation.
+time	ClockBinaryPurityTickets	3,4,12,13,14	Reduce strict mixedness in both classes to two endpoint inner products.	Nonzero visible transitions contribute to both classes.
+time	ClockBinaryPurityModes	3,4,12,13,14	Prove that orthogonal pointer states give orthogonal modes even after the light projection.	Row isometries are shared and scalar flag amplitudes may differ.
+time	ClockBinaryPurityEnergy	3,4,12,13,14	Show each selected mode retains its free energy and has the required joint energy.	The proof includes the transport on every flag sector.
+time	ClockBinaryPurityChosen	3,4,12,13,14	Keep the second endpoint of two specified physical transitions in explicit form.	The zero and unit initialization penalties support those two gaps.
+time	ClockBinaryPurityClock	3,4,12,13,14	Give a fixed pair of genuinely mixed orthogonal states of the physical clock with matching ninth-power bounds.	The same two witnesses certify strict mixedness without extra tickets or a new input register.

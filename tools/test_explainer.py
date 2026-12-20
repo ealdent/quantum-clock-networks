@@ -1613,6 +1613,12 @@ def run(browser, url, screenshots, all_routes):
     goto("time?lab=states")
     print("PASS: two priors, three reference choices, lotteries and the two-state theorem", flush=True)
 
+    goto("emergence/282")
+    find('.derivation a[href="#proof/ClockNetwork.BinaryPurity.clock"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.BinaryPurity.clock")
+    goto("time?lab=states")
+    print("PASS: strict mixedness for the clock pair", flush=True)
+
     goto("time?lab=reservoir")
     find('[data-reservoir-kind="grouped"]').click()
     find('[data-reference-game="guess"]').click()

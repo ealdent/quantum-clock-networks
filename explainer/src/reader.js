@@ -50,7 +50,8 @@
     [248, "Minimum span"], [249, "Reflection"], [250, "Attainment"], [251, "Subdivision"], [252, "Phase precision"], [253, "Taylor bound"], [254, "Separation"], [255, "Positive weights"], [256, "Reproduction"],
     [257, "Opposite trends"], [258, "Coefficient"], [259, "Phase targets"], [260, "Four gaps"], [261, "Intermediate values"], [262, "Sequences"], [263, "Translated rules"], [264, "Interleaved trends"],
     [265, "Visible rank"], [266, "Independent shifts"], [267, "Energy split"], [268, "Count energies"], [269, "Build the reader"], [270, "Exact cost one"], [271, "Rank eighteen"], [272, "Finite readers"],
-    [273, "Two states"], [274, "Pooled inputs"], [275, "Bayes error"], [276, "Mean dimension"], [277, "Equal priors"], [278, "Two-state clock"], [279, "Fixed references"]
+    [273, "Two states"], [274, "Pooled inputs"], [275, "Bayes error"], [276, "Mean dimension"], [277, "Equal priors"], [278, "Two-state clock"], [279, "Fixed references"],
+    [280, "Strict mixedness"], [281, "Orthogonal pointers"], [282, "Mixed clock pair"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

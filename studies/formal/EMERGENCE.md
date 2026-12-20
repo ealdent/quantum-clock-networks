@@ -7019,7 +7019,7 @@ $$
 $$
 Conversely, for $0<\varepsilon\le1/2$ one finite reader achieves $e\le\varepsilon$ and $D(\sqrt\varepsilon)^r\le C$ simultaneously for all priors. The two matrices are chosen **before** the accuracy, lottery and priors. Both claims are in [the general theorem](../../explainer/index.html#proof/ClockNetwork.BinaryStates.every_rank). The unrestricted question $P$ [itself distinguishes them perfectly](../../explainer/index.html#proof/ClockNetwork.BinaryStates.ideal).
 
-This turns a many-input calibration requirement into a particular binary discrimination task. It is an existence result. Other orthogonal pairs can be easy to read. A density matrix may be pure in a small system. The [clock example](../../explainer/index.html#time?lab=states) uses two mixtures.
+This turns a many-input calibration requirement into a particular binary discrimination task. It is an existence result. Other orthogonal pairs can be easy to read. A density matrix may be pure in a small system. The [clock example](../../explainer/index.html#time?lab=states) uses two mixtures. The [physical construction](../../explainer/index.html#emergence/282) proves strict mixedness for both.
 
 **Files** [ClockBinaryStatesPair.lean](ClockBinaryStatesPair.lean)
 
@@ -7126,3 +7126,46 @@ Three devices use a single energy, a coherent pair separated by the first select
 The script also uses equal priors. It checks the two conditional losses against the 72 individual preparations in 202 finite lotteries, including those mixing all three sizes. Diagonalization and grouping of numerical energies use tolerances. Only the analytic proofs establish the asymptotic rates.
 
 **Files** [check_clock_states.py](check_clock_states.py)
+
+## 280. Are both clock states genuinely mixed?
+
+Yes. Being given a random preparation does not itself imply that a state is mixed. Every ticket in a class could represent the same ray. We can strengthen the [two-state clock theorem](../../explainer/index.html#emergence/278) to exclude this possibility in both classes at once.
+
+For a fixed label write $s_i$ for the normalized conditional weights. Expanding the trace gives [the purity formula](../../explainer/index.html#proof/ClockNetwork.BinaryPurity.expansion)
+$$
+ \operatorname{tr}(\rho^2)
+ =\sum_{i,j}s_i s_j|\langle\psi_i|\psi_j\rangle|^2 .
+$$
+Each active overlap has square at most one. If any two positive-weight tickets have orthogonal inputs, at least one inequality is strict and the [purity is below one](../../explainer/index.html#proof/ClockNetwork.BinaryPurity.strict). In particular, $\rho$ [cannot be a pure state](../../explainer/index.html#proof/ClockNetwork.BinaryPurity.not_ray).
+
+It suffices to find two visible transitions whose second endpoints $v,w$ obey
+$$
+ \langle v|w\rangle=0,\qquad \langle Pv|Pw\rangle=0.
+$$
+Then their complementary pieces are also orthogonal. Visibility at nonzero gaps gives positive conditional weight for **each** label at both endpoints. The [same two indices](../../explainer/index.html#proof/ClockNetwork.BinaryPurity.both) therefore certify strict mixedness twice.
+
+**Files** [ClockBinaryPurityTrace.lean](ClockBinaryPurityTrace.lean) · [ClockBinaryPurityStrict.lean](ClockBinaryPurityStrict.lean) · [ClockBinaryPurityTickets.lean](ClockBinaryPurityTickets.lean)
+
+## 281. Choose orthogonal pointers without changing the gaps
+
+The clock already contains a pointer. Use the initialized reading zero and the shifted reading one. These vectors exist for $d\ge2$, are orthogonal, and have the same free energy. The initialization test has value zero on the first and one on the second.
+
+In each row of the lifted clock, the two pointers undergo the same controlled isometry. The scalar factor multiplying that row may differ. The [inner product stays zero](../../explainer/index.html#proof/ClockNetwork.BinaryPurity.mode_dot) even for different flag profiles. Selecting just the completed rows [preserves that zero](../../explainer/index.html#proof/ClockNetwork.BinaryPurity.lit_dot). Since the row transports commute with the free generator, each mode [keeps the same free energy](../../explainer/index.html#proof/ClockNetwork.BinaryPurity.definite).
+
+The first transition uses the zero initialization penalty and the fourth uses the unit penalty in the [ordered list](../../explainer/index.html#emergence/206). [Build their endpoint vectors](../../explainer/index.html#proof/ClockNetwork.BinaryPurity.two) with these pointers. Both modes use the same two normalized sources. The free term cancels in each energy difference, leaving the prescribed scaled gap.
+
+**Files** [ClockBinaryPurityModes.lean](ClockBinaryPurityModes.lean) · [ClockBinaryPurityEnergy.lean](ClockBinaryPurityEnergy.lean) · [ClockBinaryPurityChosen.lean](ClockBinaryPurityChosen.lean)
+
+## 282. Two genuinely mixed states with the ninth-power cost
+
+Replace the first and fourth witnesses in the [clock construction](../../explainer/index.html#emergence/278) by the two just selected. Their [gaps are unchanged](../../explainer/index.html#proof/ClockNetwork.BinaryPurity.chosen_links), so the full list remains rationally independent. The ticket law uses the same 72 slots and no extra system.
+
+The [strengthened Lean theorem](../../explainer/index.html#proof/ClockNetwork.BinaryPurity.clock) gives the following conclusions for one and the same choice of witnesses.
+
+* Both states are positive semidefinite, have trace one and satisfy $\operatorname{tr}(\rho_b^2)<1$.
+* Their supports are orthogonal. The original ticket score equals the Bayes error at the ticket priors for every allowed reader and independent lottery.
+* For every fixed positive prior the expected reference dimension costs order $\varepsilon^{-9}$. One reader at each tolerance gives the matching upper bound for every prior.
+
+This proves strict mixedness for the full clock family. The ranks 20 and 6 in [the numerical example](../../explainer/index.html#emergence/279) describe that particular direct sum. The proof needs no claim that those exact ranks persist for every choice of witnesses.
+
+**Files** [ClockBinaryPurityClock.lean](ClockBinaryPurityClock.lean)
