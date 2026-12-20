@@ -13604,3 +13604,54 @@ For every finite labelled calendar allowing arbitrary real offsets, the forward 
 Equal weights on two different energies give a simple example. The correlations can change with delay, and the observer may still be able to tell two dates apart. What fails is orientation against an unknown common unitary. A functioning clock need not supply an arrow.
 
 **Files** [ClockOddLagSilent.lean](ClockOddLagSilent.lean)
+
+## 609. Which odd moment does a short delay reveal?
+
+Take the [occupied energies](../../explainer/index.html#emergence/606) and assume their law is asymmetric about its mean. Let $m=2k+1$ be the [first odd order](../../explainer/index.html#emergence/607) with $M_m\ne0$. For the centered amplitude $A$,
+$$
+ \lim_{t\downarrow0}\frac{\Im A(t)}{t^m}
+ =c,\quad c=\frac{(-1)^k M_m}{m!}.
+$$
+This [limit](../../explainer/index.html#proof/ClockNetwork.OddPower.leading) includes cases where skewness vanishes. Each exponential has a [Taylor remainder](../../explainer/index.html#proof/ClockNetwork.OddPower.remainder) of order $o(t^m)$ through degree $m$, even for a zero energy. A finite weighted sum [keeps that bound](../../explainer/index.html#proof/ClockNetwork.OddPower.error). [Even powers](../../explainer/index.html#proof/ClockNetwork.OddPower.even) are real and the [lower odd powers](../../explainer/index.html#proof/ClockNetwork.OddPower.vanished) vanish by the choice of $m$. The [surviving term](../../explainer/index.html#proof/ClockNetwork.OddPower.odd) fixes the sign.
+
+### The same order on every finite calendar
+
+Dilate a fixed list of real offsets $d_i$ to $t d_i$. For a permutation $\sigma$ write $g_i=d_i-d_{\sigma(i)}$. The product $B_\sigma$ of overlaps [loses its mean phase](../../explainer/index.html#proof/ClockNetwork.OddPower.centered) because the gaps sum to zero. Lean gives the [general response](../../explainer/index.html#proof/ClockNetwork.OddPower.response)
+$$
+ \begin{aligned}
+ B_\sigma(t)&=\prod_i A(g_i t),\\
+ \lim_{t\downarrow0}\frac{\Im B_\sigma(t)}{t^m}
+ &=c\sum_i g_i^m .
+ \end{aligned}
+$$
+Each factor tends to one. Its imaginary coefficient [rescales](../../explainer/index.html#proof/ClockNetwork.OddPower.rescale) by $g_i^m$ even at negative or repeated gaps. The product rule for imaginary parts then [adds the coefficients](../../explainer/index.html#proof/ClockNetwork.OddPower.product). A zero sum allows a later onset or exact silence. This calculation concerns each fixed permutation. An optimal detector involves an extra question about all allowed effects.
+
+**Files** [ClockOddPowerTaylor.lean](ClockOddPowerTaylor.lean) · [ClockOddPowerTerms.lean](ClockOddPowerTerms.lean) · [ClockOddPowerLeading.lean](ClockOddPowerLeading.lean) · [ClockOddPowerRescale.lean](ClockOddPowerRescale.lean) · [ClockOddPowerProduct.lean](ClockOddPowerProduct.lean) · [ClockOddPowerCalendar.lean](ClockOddPowerCalendar.lean)
+
+## 610. Three distinct dates settle the real-delay question
+
+Fix a [stationary pure pair](../../explainer/index.html#emergence/603), independent preparations, a common unknown origin and one unknown energy-preserving change of basis. Score the two directions with equal prior probabilities.
+
+**A guaranteed advantage is possible on some real calendar exactly when the occupied energy distribution is asymmetric about its mean.** [Lean proves both directions](../../explainer/index.html#proof/ClockNetwork.OddPower.classification). Whenever this is possible, three distinct dates suffice and are necessary.
+
+### Why a triangle works
+
+Take positive gaps $ut,vt$. The three offsets are $0,ut,(u+v)t$. Their [cycle value](../../explainer/index.html#proof/ClockNetwork.OddPower.triple) is
+$$
+ B(t)=A(ut)A(vt)\overline{A((u+v)t)} .
+$$
+Reversal [conjugates](../../explainer/index.html#proof/ClockNetwork.OddPower.reverse) it. Divide its imaginary part by $t^m$. The [limit](../../explainer/index.html#proof/ClockNetwork.OddPower.triangle_limit) is
+$$
+ c\big(u^m+v^m-(u+v)^m\big).
+$$
+It is nonzero. Since $m\ge3$, multiplying $u$ and $v$ by their own $(m-1)$st powers gives a [strictly smaller sum](../../explainer/index.html#proof/ClockNetwork.OddPower.strict) than using $(u+v)^{m-1}$ for both. Thus [all sufficiently small positive scales](../../explainer/index.html#proof/ClockNetwork.OddPower.sufficiently_small) reveal the sign for that fixed pair of gaps. The [conserved measurement](../../explainer/index.html#emergence/604) uses the imaginary cycle. Its advantage tends to zero.
+
+### How far does this extend?
+
+- [One or two dates](../../explainer/index.html#proof/ClockNetwork.OddPower.two) fail with arbitrarily many repeats. A single phase reconciles the Gram matrices, even if the overlap is zero.
+- [Any fixed finite list](../../explainer/index.html#proof/ClockNetwork.OddPower.fixed) with three distinct offsets works after sufficiently strong contraction in the asymmetric case. Select an increasing triple, subtract its first date and apply the argument above.
+- [Symmetry](../../explainer/index.html#emergence/608) blocks every finite calendar, including long and irregular ones.
+
+The observer controls the delays and knows the source model. The guarantee is strict, with no universal lower margin. A supplied schedule can test an orientation. The construction still needs an account of how the dates are produced.
+
+**Files** [ClockOddPowerTriangle.lean](ClockOddPowerTriangle.lean) · [ClockOddPowerCriterion.lean](ClockOddPowerCriterion.lean) · [ClockOddPowerTwo.lean](ClockOddPowerTwo.lean) · [ClockOddPowerList.lean](ClockOddPowerList.lean)

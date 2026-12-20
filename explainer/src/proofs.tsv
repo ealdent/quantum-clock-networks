@@ -2384,3 +2384,13 @@ time	ClockOddLagPairs	3,4,12,13,14	How is a signed moment turned into a symmetry
 time	ClockOddLagReflection	3,4,12,13,14	Does symmetry imply all the moment identities?	Reflection leaves the weighted sum of any test function unchanged.
 time	ClockOddLagOrder	3,4,12,13,14	Where can the first nonzero odd moment occur?	Its order is at least three and strictly less than twice the number of distinct active radii.
 time	ClockOddLagSilent	3,4,12,13,14	Can an irregular choice of offsets rescue a reflection-symmetric spectrum?	A single phase rule works for arbitrary real dates, giving an adverse conserving frame for every joint measurement.
+time	ClockOddPowerTaylor	3,4,12,13,14	How accurately does the exponential polynomial represent the overlap?	A little-o estimate survives summation over finitely many levels, including levels at the mean.
+time	ClockOddPowerTerms	3,4,12,13,14	Which Taylor terms have an imaginary part?	Odd powers supply signed odd moments and even powers are real.
+time	ClockOddPowerLeading	3,4,12,13,14	How does a missing sequence of lower moments affect the overlap?	Dividing its imaginary part by the first surviving power gives a nonzero finite limit.
+time	ClockOddPowerRescale	3,4,12,13,14	What happens at negative, zero or unequal gaps?	An arbitrary fixed real multiplier enters to the same odd power.
+time	ClockOddPowerProduct	3,4,12,13,14	How do small imaginary parts combine in a closed path?	The leading coefficients add over products whose factors tend to one.
+time	ClockOddPowerCalendar	3,4,12,13,14	Which part depends on the calendar?	Each permutation has a signed sum of gap powers. Removing the mean is exact.
+time	ClockOddPowerTriangle	3,4,12,13,14	Can the response cancel between two short forward steps and a return?	The signed power sum is strictly negative for positive steps at every relevant order.
+time	ClockOddPowerCriterion	3,4,12,13,14	When is some real schedule sufficient to orient a stationary pure pair?	Reflection asymmetry is necessary and sufficient. Every fixed positive ratio of two gaps works close to zero.
+time	ClockOddPowerTwo	3,4,12,13,14	Could many copies at only two dates be enough?	A common unitary can reverse the list after one relative phase adjustment.
+time	ClockOddPowerList	3,4,12,13,14	Which fixed lists work when scaled down?	At least three distinct offsets and an asymmetric occupied law are jointly necessary and sufficient.
