@@ -12170,7 +12170,7 @@ The measurement in the second line is the pretty good measurement, completed on 
 
 For positive overlap tending to zero, [both coefficients approach one quarter](../../explainer/index.html#emergence/553). This determines a leading constant left open by the [simpler error conversion](../../explainer/index.html#emergence/544). The derivation is a statement about state discrimination. It applies as soon as the dates supply flat states. A Hamiltonian, a time origin or even a clock need not be given to prove the inequalities.
 
-The [literature comparison](../../explainer/index.html#literature/23) covers the standard square-root measurement and total bound. The [interactive example](../../explainer/index.html#time?lab=horizon) uses a different, fixed measurement, which is convenient when recalibrating is expensive.
+The [literature comparison](../../explainer/index.html#literature/23) covers the standard square-root measurement and total bound. The [sharper comparison](../../explainer/index.html#literature/24) derives the upper coefficient from Tyson's result and isolates the need for the converse. The [interactive example](../../explainer/index.html#time?lab=horizon) uses a different, fixed measurement, which is convenient when recalibrating is expensive.
 
 **Files** [ClockDateRiskFlat.lean](ClockDateRiskFlat.lean) · [ClockDateRiskUpper.lean](ClockDateRiskUpper.lean)
 
@@ -12373,7 +12373,7 @@ $$
  &=\frac{n}{d}(u-v)^2 .
 \end{aligned}
 $$
-This is an instance of minimum-error readout for symmetric states. The optimality of square-root measurements on such pure families has precedent in Eldar and Forney, Theorem 4 (quant-ph/0005132). The [overlap comparison](../../explainer/index.html#emergence/554) uses this exact family to test a bound valid beyond symmetric ensembles.
+This is an instance of minimum-error readout for symmetric states. The [pyramid comparison](../../explainer/index.html#literature/25) identifies this exact minimum error in earlier work. The [overlap comparison](../../explainer/index.html#emergence/554) uses this exact family to test a bound valid beyond symmetric ensembles.
 
 **Files** [ClockDateEdgesOptimal.lean](ClockDateEdgesOptimal.lean) · [ClockDateEdgesMeter.lean](ClockDateEdgesMeter.lean) · [ClockDateEdgesMatch.lean](ClockDateEdgesMatch.lean)
 
@@ -12593,7 +12593,7 @@ To turn [a cycle test](../../explainer/index.html#emergence/561) into an optimal
 $$
  I,\ V,\ V^2,\ S_{12},\ S_{23},\ S_{13}.
 $$
-This is the three-factor case of Schur–Weyl duality. Here is the [finite proof](../../explainer/index.html#proof/ClockNetwork.ThreeSymmetry.iff_six) used in the calculation.
+This is the three-factor case of Schur–Weyl duality. The [symmetry comparison](../../explainer/index.html#literature/26) shows how the sector decision follows from Eggeling and Werner's representation. Here is the [finite proof](../../explainer/index.html#proof/ClockNetwork.ThreeSymmetry.iff_six) used in the calculation.
 
 ### Start with entries in the product basis
 
@@ -12756,7 +12756,7 @@ $$
  4|\Im\mathrm{Tr}(ABC)|\le
  \sum_i a_i b_i c_i .
 $$
-Clock readings have the [same eigenvalues](../../explainer/index.html#proof/ClockNetwork.CycleSpread.shifted), so the product becomes a cube. Degeneracy and zeros are allowed. The following derivation explains why the gaps are paired this way.
+Clock readings have the [same eigenvalues](../../explainer/index.html#proof/ClockNetwork.CycleSpread.shifted), so the product becomes a cube. Degeneracy and zeros are allowed. A [published commutator bound](../../explainer/index.html#literature/27) already implies this inequality. The following independent finite proof explains why the gaps pair this way.
 
 **Files** [ClockCycleSpreadDiagonalize.lean](ClockCycleSpreadDiagonalize.lean) · [ClockCycleSpreadResult.lean](ClockCycleSpreadResult.lean)
 

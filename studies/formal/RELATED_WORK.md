@@ -34,6 +34,8 @@ The [symmetry comparison](../../explainer/index.html#literature/17) explains why
 
 The [polygon comparison](../../explainer/index.html#literature/21) connects a classical distance problem to direction detection. The [population constraint](../../explainer/index.html#literature/22) limits how many dates can be separated. The [discrimination comparison](../../explainer/index.html#literature/23) explains which error bounds follow from earlier work.
 
+For nearly orthogonal dates, the [sharp error comparison](../../explainer/index.html#literature/24) separates the two sides of the bound. The [pyramid examples](../../explainer/index.html#literature/25) explain how equal binary scores can hide different global errors. A [three-port measurement](../../explainer/index.html#literature/26) also tests orientation. The [spectral comparison](../../explainer/index.html#literature/27) identifies the extra constraint that all three points must come from one clock.
+
 ### Does any of this establish the emergence of time?
 
 [Relational dynamics, measurement and intervention](../../explainer/index.html#literature/20) separates three questions that one stationary-state experiment can easily conflate. What changes conditional on the clock? What can an observer record? What determines which action can influence which later record?
@@ -603,3 +605,97 @@ For comparison [Hayashi and Nagaoka · quant-ph/0206186](https://arxiv.org/abs/q
 For the square-root reader write $B=A^{-1/2}$ on the range, zero on the kernel. Every input is supported in the range. Positivity of $(B-I)P_i(B-I)$ gives success at least $2\,\mathrm{Tr}(B\rho_i)-1$. Apply the scalar tangent $x^{-1/2}\ge(3-x)/2$ to positive eigenvalues. This gives success at least $1-L_i$. Thus the coefficient alone is a deduction by familiar methods. The explicit resolvent and conservation proof give another route.
 
 [Montanaro · 1908.08312](https://arxiv.org/abs/1908.08312 "Pretty simple bounds on quantum state discrimination") treats worst-case mixed-state error using fidelities in Lemma 3. [Escobar and Pechan · 2508.19085](https://arxiv.org/abs/2508.19085 "Pretty Good Bounds on the worst-case Pretty Good Measurement") obtain quadratic loss at small maximum amplitude overlap for pure states in Theorem 3.1. Those fidelities differ from the mixed-state trace overlaps here. The clock application also optimizes the date list. It has to show that [every such list on the specified quadratic grid](../../explainer/index.html#emergence/545) pays a positive cost.
+
+## 24. Which side of the date error already follows from earlier estimates?
+
+For $m$ uniformly likely labels and inputs $\rho_i=P_i/r$, put $A=\sum_i P_i$, $N=mr$ and $t=\mathrm{Tr}(A^2)-N$. The cost $C=rE$ equals $N$ times the average error. Count the positive eigenvalues of $A$ with multiplicity and pad with zeros to make a list $\lambda$ of length $N$. The rank cannot exceed $N$. Then
+$$
+ \sum_j \lambda_j=N,
+ \qquad \sum_j(\lambda_j-1)^2=t .
+$$
+
+### A known upper bound
+
+[Tyson · 0907.2094](https://arxiv.org/abs/0907.2094 "Two-sided estimates of minimum-error distinguishability of mixed quantum states via generalized Holevo-Curlander bounds") gives two sides for general mixed ensembles in Theorem 10, Eqs. (27)–(28). With $Z=\mathrm{Tr}\sqrt A$ the parameter there is $\Gamma=1-Z/N$, since
+$$
+ \sum_i (\rho_i/m)^2=A/N^2 .
+$$
+Thus the optimum cost and the cost of his quadratically weighted measurement obey
+$$
+ N-Z\le C_*\le C_{\mathrm{pg}}
+ \le N-Z^2/N .
+$$
+The weights here reduce to those of the pretty good measurement. Its completion can [respect energy conservation](../../explainer/index.html#emergence/551). The upper end is at most
+$$
+ 2(N-Z)=\sum_j(1-\sqrt{\lambda_j})^2 .
+$$
+With $\eta=\sqrt t\le1$ use $\lambda_j\ge 1-\eta$ and rationalize the squares. This gives the [upper edge](../../explainer/index.html#emergence/554) directly. The leading terms of Tyson's lower and upper estimates at small positive $t$ are $t/8$ and $t/4$. The [positive square argument](../../explainer/index.html#emergence/552) raises the lower coefficient to $1/4$, uniformly in the number of labels and the rank. This is the part that needs a separate converse.
+
+### A finite-size deduction
+
+For $N\ge2$ the probability vector $p=\lambda/N$ has fixed purity $(N+t)/N^2$. The right side $N-Z^2/N$ is largest when $\sum_j\sqrt{p_j}$ is smallest. [Sakai and Iwata · 1605.00019](https://arxiv.org/abs/1605.00019 "Sharp Bounds Between Two Rényi Entropies of Distinct Positive Orders") give precisely this extremum in Theorem 1, Eq. (246), with orders 2 and 1/2. See also [Berry and Sanders · quant-ph/0305059](https://arxiv.org/abs/quant-ph/0305059 "Bounds on general entropy measures"), Theorem 1.
+
+The minimizing list has equal large entries, at most one smaller positive entry and zeros elsewhere. For $0\le t\le1$ this means $N-1$ equal entries and one lighter entry, allowing a tie at zero overlap. This is exactly the [negative branch](../../explainer/index.html#emergence/557) with $d=N$ and $x=-\sqrt t$. It saturates the upper cost at this **finite** $N$ when rank and label count can vary at fixed product. The example uses $N$ pure states. Prescribing the two factors separately can rule out this example.
+
+The finite-size comparison is a deduction from the cited bounds and the clock construction. The [formal limiting statement](../../explainer/index.html#emergence/553) has its own proof and does not use an entropy extremum.
+
+## 25. Why equal binary scores can hide a different calendar
+
+The [two calendars](../../explainer/index.html#emergence/558) are familiar pure ensembles. After choosing the phase of each vector, every off-diagonal Gram entry has the same real value $g$. Positive and negative choices give acute and obtuse quantum pyramids. The binary test sees only $g^2$.
+
+[Englert and Řeháček · 0905.0510](https://arxiv.org/abs/0905.0510 "How well can you know the edge of a quantum pyramid?") give the minimum-error projectors and success in Eqs. (21)–(22). Set their $N=d$ and their two weights to
+$$
+ r_0=v^2/d,\qquad r_1=u^2/d .
+$$
+Their success is exactly $(v+(d-1)u)^2/d^2$, the [calibrated clock value](../../explainer/index.html#emergence/556). Theorem 4 of [Eldar and Forney · quant-ph/0005132](https://arxiv.org/abs/quant-ph/0005132 "On Quantum Detection and the Square-Root Measurement") also gives optimality of the square-root measurement for these pure cyclic ensembles.
+
+### What the comparison adds
+
+Here one stationary source per calendar, shifted locally, supplies all dates. One sharp energy-conserving reader handles the whole family. For the two signs, the cyclic triple product $g^3$ [recovers the missing sign](../../explainer/index.html#emergence/559). The distinction between overlaps and higher invariants has precedent. [Oszmaniec, Brod and Galvão · 2109.10006](https://arxiv.org/abs/2109.10006 "Measuring relational information between quantum states, and applications") give triples of Pauli eigenstates with equal pair data on page 3 and give cycle tests in Fig. 1.
+
+The [sharp factor](../../explainer/index.html#emergence/560) compares optimal **errors** at fixed positive ordered projector overlap at most one. The ratio can approach $3+2\sqrt2$ even when every binary optimal score agrees. The pyramid formula already supplies the limiting examples. The upper bound on this ratio for arbitrary flat ensembles uses the [uniform converse](../../explainer/index.html#emergence/552). The individual average errors of the examples vanish.
+
+## 26. A three-port decision without shared axes
+
+The [sign test](../../explainer/index.html#emergence/570) asks which of two equally likely directions led to a labelled triple of independent preparations. A single unknown change of basis acts on all three ports. Two earlier results explain much of the answer.
+
+* [Bartlett, Rudolph and Spekkens · quant-ph/0310009](https://arxiv.org/abs/quant-ph/0310009 "Optimal measurements for relative quantum information") use collective averaging to optimize the readout of relative quantities. Here taking a worst basis and allowing a common unitary of arbitrary dimension lead to a [finite averaging proof](../../explainer/index.html#emergence/563).
+* [Eggeling and Werner · quant-ph/0010096](https://arxiv.org/abs/quant-ph/0010096 "Separability properties of tripartite states with UxUxU-symmetry") give exactly the invariant algebra needed in Eqs. (5a)–(5f). There are two scalar parts and a two-dimensional matrix part, omitting any absent sectors. Their $R_3$ is the difference of the two nontrivial cycle projections up to sign. The [six-permutation reduction](../../explainer/index.html#emergence/565) is an independent Lean proof of established structure.
+
+### How the decision rule follows
+
+Take the difference of the two states. Its trace is zero. If all three swap expectations agree, the scalar symmetric and antisymmetric differences are equal by Eq. (5). They are safe to group together. The other two Pauli coordinates $R_1,R_2$ of the difference vanish, so on the remaining part only the identity and $R_3$ matter. The best invariant effect can be chosen diagonal in the cycle sectors.
+
+For three classical outcomes whose signed differences sum to zero, the total positive difference is the largest absolute difference. One yes-or-no sector question suffices. This gives the [exact decision rule](../../explainer/index.html#emergence/567) as a deduction from familiar symmetry theory. The formal proof covers correlated inputs with matching swaps and shows that the selected projection conserves any common additive energy.
+
+For equal steps the cyclic trace $z$ is conjugated under reversal. The two nontrivial sectors have probability differences of opposite signs and magnitude $2|\operatorname{Im}z|/\sqrt3$. Thus the optimal advantage is $|\operatorname{Im}z|/\sqrt3$. The ancilla circuit of [Oszmaniec, Brod and Galvão · 2109.10006, Fig. 1](https://arxiv.org/abs/2109.10006 "Measuring relational information between quantum states, and applications") can also test the imaginary part directly. Its single binary fringe gives advantage $|\operatorname{Im}z|/2$ with the sign chosen appropriately. Access to the invariant and optimal use in a single trial are separate questions.
+
+## 27. Which part of the spectral optimum is specific to clocks?
+
+### The one-quarter bound is known
+
+[Li, Wagner and Zhang · 2507.14878](https://arxiv.org/abs/2507.14878 "Multi-state imaginarity and coherence in qubit systems") express the imaginary part for qubits as one quarter of the determinant of the three Bloch vectors near Corollary III.7. The absolute determinant is at most one. [Xu · 2506.13266](https://arxiv.org/abs/2506.13266 "Numerical ranges of Bargmann invariants"), Theorem 1, reduces the unrestricted range to qubits. [Pratapsi, Gouveia, Novo and Galvão · 2506.17132](https://arxiv.org/abs/2506.17132 "An Elementary Characterization of Bargmann Invariants") give a polygon description via roots of the invariant, including Theorems 1 and 5. The value $(1+\mathrm{i})/4$ already occurs in the [Pauli example](../../explainer/index.html#literature/25).
+
+### A route to the full spectrum bound
+
+[Massey, Stojanoff and Zárate · 2012.08471](https://arxiv.org/abs/2012.08471 "The spectral spread of Hermitian matrices") study differences between opposite ends of a spectrum. Their [operator paper · 2106.09092](https://arxiv.org/abs/2106.09092 "Norm inequalities for the spectral spread of Hermitian operators"), Theorem 4.4, Eq. (24), bounds the largest eigenvalue sums of
+$$
+ H=\mathrm{i}(AB-BA).
+$$
+For matrices $A,B$ let $a_i,b_i$ be the decreasing lists of those opposite-end differences. **Before** extending by zeros on an infinite space, subtract a median eigenvalue from each matrix. This leaves the commutator unchanged. At most half of each centered spectrum lies strictly on either side of zero. Its operator spread after extension is consequently the same list with zero padding. Section 5.3 of the operator paper explains why padding an uncentered matrix needs care.
+
+For a rank $k$ projection $P$, Theorem 4.4 and the variational principle give
+$$
+ |\mathrm{Tr}(PH)|
+ \le \tfrac12\sum_{i=1}^k a_i b_i .
+$$
+Exchange $A,B$ to cover both signs. Since $H$ has trace zero, using $I-P$ in the original matrix space replaces $k$ by $d-k$. Expand $C$ into weighted prefix projections as in the [layer proof](../../explainer/index.html#emergence/572). The weights on ranks from $i$ to $d-i$ telescope to the opposite-end difference $c_i$. Using $|\mathrm{Tr}(CH)|=2|\operatorname{Im}\mathrm{Tr}(ABC)|$ yields
+$$
+ 4|\operatorname{Im}\mathrm{Tr}(ABC)|
+ \le\sum_i a_i b_i c_i .
+$$
+This makes the [general inequality](../../explainer/index.html#emergence/571) a consequence of earlier work. The local formal proof starts directly from two reflections and positivity.
+
+### What the clock construction contributes
+
+Three independent matrices with arbitrary eigenvectors have more freedom than three points on the same orbit. The [opposite-end pairing](../../explainer/index.html#emergence/574) nevertheless attains the cubic bound for **every prescribed state spectrum**, using the same binary generator and step for all pairs. The [stationary realization](../../explainer/index.html#emergence/578) keeps both local states fixed at the source and allows a completely unknown shared unitary on the energy sector. These are the clock-specific conclusions. The observer still receives labelled samples and a specified translation experiment. Neither the derivation nor the literature check establishes historical priority or the emergence of time.
