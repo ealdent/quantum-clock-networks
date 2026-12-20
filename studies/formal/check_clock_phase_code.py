@@ -50,8 +50,17 @@ def certificate(indices, h):
     den = 28*h
     rhs = np.array([den-(h-1)] + [1-h]*len(freq) + [0]*len(freq), dtype=object)
 
-    # Only the proposal uses floats. The actual moment matrix C has
-    # entrywise distance at most 18*count/S from M = A/S.
+    weights, error = enclose(A, 18*count, rhs, den)
+    return Fraction(h-1, den), weights, error
+
+
+def enclose(A, radius, rhs, den):
+    """Enclose C^{-1}(rhs/den) for every matrix within radius/S of A/S."""
+    assert type(radius) is int and radius >= 0 and type(den) is int and den > 0
+    assert all(type(x) is int for x in rhs)
+    d = len(rhs)
+    assert A.shape == (d, d) and d == 745
+    # Only the inverse proposal uses floats. The residuals use integers.
     D, T = 10**7, 10**12
     Y = np.linalg.inv(A.astype(float)/S)
     B = np.array([[round(float(x)*D) for x in row] for row in Y], dtype=object)
@@ -61,7 +70,7 @@ def certificate(indices, h):
     Q = D*T*np.eye(d, dtype=object)-exact_product(B, A0)
     size = norm(B)
     q = Fraction(norm(Q)+size*d, D*T)
-    delta = Fraction(size*d*18*count, D*S)
+    delta = Fraction(size*d*radius, D*S)
     contraction = q+delta  # upper bound on ||I - (B/D)C||_infinity
     assert contraction < Fraction(1, 10)
 
@@ -77,7 +86,7 @@ def certificate(indices, h):
         x, scale = x*(D*S)+residual, scale*(D*S)
     assert error < Fraction(1, 10**11)
     assert Fraction(min(x), scale)-error > Fraction(1, 10**8)
-    return Fraction(h-1, den), [Fraction(entry, scale) for entry in x], error
+    return [Fraction(entry, scale) for entry in x], error
 
 
 # Times in millionths of one clock unit before the anchor.

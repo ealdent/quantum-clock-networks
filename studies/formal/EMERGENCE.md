@@ -8206,3 +8206,63 @@ The free-phase solution gives the upper bound. The [transfer theorem](../../expl
 **Meaning for time.** A time label can reveal a stationary correlation even when the whole schedule lies on one side of a putative event. This is a comparison of measurements on alternative preparations. It supplies neither a sequence of interventions on one system nor a signal from the future. See the [literature comparison](../../explainer/index.html#literature/9).
 
 **Files** [ClockLampOrbitTransfer.lean](ClockLampOrbitTransfer.lean) · [ClockLampOrbitPhysical.lean](ClockLampOrbitPhysical.lean) · [ClockLampOrbitClock.lean](ClockLampOrbitClock.lean)
+
+## 341. An exact loss for each clock reading
+
+What would it take to reach the [supremum](../../explainer/index.html#emergence/340) exactly? Let $U,V$ denote the two lamp amplitudes at a single time, and use $W,L,\mu$ from [the overlap calculation](../../explainer/index.html#emergence/329). Write $b=W+\mu$. At that time, form the residual
+$$
+ R=\begin{cases}
+ bU-LV & |U|\le |V|,\\
+ bV-\bar L U & |V|<|U| .
+ \end{cases}
+$$
+The row penalty is $P(t)=|R|^2/(2\mu b)$. It is nonnegative. For a fixed complete schedule with weights $q_k$ and optimal decoding, Lean proves the [identity](../../explainer/index.html#proof/ClockNetwork.LampDeficit.deficit)
+$$
+ S_*-S=\sum_k q_k P(t_k).
+$$
+To see why, put
+$$
+ H=W(|U|^2+|V|^2)
+     -2\,\mathrm{Re}(\bar L U\bar V).
+$$
+Expansion gives $P+\left|\,|U|^2-|V|^2\,\right|/2=H/(2\mu)$. By completeness the mean of $H$ is $2\mu^2$. The remaining absolute differences give the gain over chance.
+
+**Equality criterion.** Every label has positive probability. A finite schedule [attains the ceiling](../../explainer/index.html#proof/ClockNetwork.LampDeficit.attain) exactly if every row has zero residual. This reduces the endpoint problem to finding a complete schedule supported entirely on such times. The formula is also useful for numerical work. Tiny deficits can be bounded directly from nonnegative quantities.
+
+**Files** [ClockLampDeficitIdentity.lean](ClockLampDeficitIdentity.lean) · [ClockLampDeficitLocal.lean](ClockLampDeficitLocal.lean) · [ClockLampDeficitAverage.lean](ClockLampDeficitAverage.lean) · [ClockLampDeficitClock.lean](ClockLampDeficitClock.lean)
+
+## 342. A whole neighborhood of the perfect reading is suppressed
+
+Moving a perfectly informative label by a tiny amount cannot evade the [loss at time zero](../../explainer/index.html#emergence/332). For nonzero coupling $a$ let $p$ be the total probability assigned to $|at|\le 0.01$. For the fixed hidden bit and any decoder using the reported clock and lamp, the [neighborhood bound](../../explainer/index.html#proof/ClockNetwork.LampDeficit.budget) gives
+$$
+ p\le 600(S_*-S).
+$$
+In particular, a sequence converging to the optimum must assign **vanishing probability to this fixed interval**. The interval is expressed in scaled time, so it has physical coordinate width $0.02/|a|$ in the model.
+
+**Proof.** The [first frequency moment](../../explainer/index.html#proof/ClockNetwork.LampDeficit.speed) $\sum_j w_j E_j$ of the five positive lamp weights is at most 1.02. Using the linear and quadratic terms of the complex exponential bound, [both amplitudes move](../../explainer/index.html#proof/ClockNetwork.LampDeficit.window) by at most 0.012. The bright modulus is at least 0.988 and the dark modulus is at most 0.012. The overlap exceeds 0.044 in modulus. These bounds force [each row penalty](../../explainer/index.html#proof/ClockNetwork.LampDeficit.separated) above $1/600$. Summing gives the claim.
+
+The constants here are conservative. The necessary loss describes a particular readout and pair of stationary preparations. It does not rule out good conditional predictions near zero.
+
+**Files** [ClockLampDeficitSeparation.lean](ClockLampDeficitSeparation.lean) · [ClockLampDeficitSpeed.lean](ClockLampDeficitSpeed.lean) · [ClockLampDeficitWindow.lean](ClockLampDeficitWindow.lean) · [ClockLampDeficitNeighborhood.lean](ClockLampDeficitNeighborhood.lean) · [ClockLampDeficitResult.lean](ClockLampDeficitResult.lean)
+
+## 343. Two explicit schedules above 90 percent
+
+At unit coupling, both time lists have **745 distinct real readings, all before −1000**. The same paired inputs and the same lamp are used. Neither list contains zero. These examples optimize the decoder given the complete label. They do not minimize the time range.
+
+- The **shorter** schedule ranges from 1,049 to 23,825 units before zero and gives **90.00349%** success.
+- The **longer** schedule ranges from 200,326 to 1,067,170,474 units before zero and gives **90.02226%** success.
+
+The distances and percentages above are rounded. The [integer certificate](../../explainer/index.html#check/time/check_clock_deficit) encloses the shorter success between 0.900034918717 and 0.900034918719. For the longer schedule the [loss](../../explainer/index.html#emergence/341) satisfies
+$$
+ 2.43670 \,10^{-13} < S_* - S <
+ 2.43671 \,10^{-13}.
+$$
+Every individual penalty in the longer schedule is below $10^{-12}$. The large difference in distances illustrates the cost hidden by a bound that only counts outcomes. This pair of examples gives no necessary relation between duration and accuracy.
+
+**Finding times.** We searched near cancellations of each of the two residual amplitudes. The two largest terms suggest candidate times. A local adjustment uses all five terms. We then sought positive weights for the 745 real conditions, dropping candidate times until a square system remained. This search proposes the lists. The certificate can check them without repeating it.
+
+**Certifying them.** The supplied integers specify negative times in units of $10^{-8}$. The code splits each distance into its integer and fractional parts and bounds both rotations by binary powering on an integer grid. It encloses the full moment matrix, checks a proposed inverse by an integer contraction test, and verifies that the exact solution for every listed probability exceeds $10^{-8}$. It then bounds the residual at each exact time and sums using the weight intervals.
+
+Lean proves the score identity and the analytic existence theorem. Python supplies the interval enclosures for these particular lists. This is a statement about mathematical clock readings with exact weights, without a timing precision or implementation budget.
+
+**Files** [check_clock_deficit.py](check_clock_deficit.py)

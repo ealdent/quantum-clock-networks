@@ -1541,3 +1541,12 @@ time	ClockLampOrbitRate	3,4,12,13,14	What is lost at finite phase tolerance?	A l
 time	ClockLampOrbitTransfer	3,4,12,13,14	Does the real time restriction reduce the supremum?	The upper bounds are identical for every equal-weight pair on the five-band block.
 time	ClockLampOrbitPhysical	3,4,12,13,14	How does the supremum transfer to reported data?	Each scheduled table is realized by a conserved joint measurement with an optimal decoder.
 time	ClockLampOrbitClock	3,4,12,13,14	What can an observer learn from earlier labels?	One fixed locally indistinguishable stationary pair has the same sharp success supremum at every cutoff.
+time	ClockLampDeficitIdentity	3,4,12,13,14	How does the overlap enter a single row?	Complete the square with the overlap and the sum of weight and advantage.
+time	ClockLampDeficitLocal	3,4,12,13,14	How is the row penalty chosen?	Use the residual for the smaller intensity. Its squared modulus is continuous at a tie.
+time	ClockLampDeficitAverage	3,4,12,13,14	What does the quadratic term average to?	The two weights and one complex overlap determine the average.
+time	ClockLampDeficitClock	3,4,12,13,14	How is the finite shortfall computed?	Add the row penalties weighted by their label probabilities.
+time	ClockLampDeficitSeparation	3,4,12,13,14	How much does a near-perfect answer cost?	The residual is bounded below from the two moduli and the nonzero overlap.
+time	ClockLampDeficitSpeed	3,4,12,13,14	How much high frequency weight is present?	Rational root and residue bounds give a first moment below 1.02.
+time	ClockLampDeficitWindow	3,4,12,13,14	How quickly can the two amplitudes move?	On a scaled interval of radius 0.01 each changes by at most 0.012.
+time	ClockLampDeficitNeighborhood	3,4,12,13,14	Can labels close to zero recover the optimum?	Each label in that whole interval has a penalty above one part in 600.
+time	ClockLampDeficitResult	3,4,12,13,14	What does the penalty imply for actual decoders?	Every reported score bounds the nearby mass. Exact attainment requires every residual to vanish.
