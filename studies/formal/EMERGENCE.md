@@ -14,7 +14,7 @@ Suppose a single state describes the whole network and never changes under its H
 
 The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two writes, a flip and an order. Here a local rule decides **which configurations are coupled**, without a list of events or a designated first site. A history means a pattern of mutually consistent records. The amplitudes refer to configurations, not to a random movie of configurations.
 
-### Twenty-nine tests
+### Thirty tests
 
 1. **Selection.** Include inconsistent records and cycles in the basis. Does the lowest energy force a consistent order? [Yes for one local flip rule](../../explainer/index.html#emergence/4). Yet the [range of its responses](../../explainer/index.html#emergence/6) is severely limited.
 2. **Accessible order.** Can distant inputs matter and can we deduce direction after hiding the clocks? On a frustrated ring the answer depends on which records are accessible. [Keeping settings](../../explainer/index.html#proof/ClockNetwork.Records.certified_limit) gives a limiting mean of two certified arrows per three sites. [Hiding them](../../explainer/index.html#proof/ClockNetwork.Records.output_law) can erase every clue to the origin.
@@ -62,6 +62,8 @@ The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two
 28. **Hidden bit.** Can a stationary pair hold a perfect binary answer if even the full state of either side gives no clue? [Turn the phases](../../explainer/index.html#time?lab=conceal). A perfect reader must allow [local energy exchange](../../explainer/index.html#emergence/239).
 
 29. **Time and light.** Can a single measurement produce a time label and an answer with useful correlations? [Sample the outcomes](../../explainer/index.html#time?lab=sampling). A rule with [at most 745 times](../../explainer/index.html#emergence/242) works across all 28 marker levels.
+
+30. **Shortest span.** How wide a time interval must the full clock cover? [An attained minimum](../../explainer/index.html#emergence/250) and [two numerical certificates](../../explainer/index.html#emergence/256) locate the scaled span between 1,078.66688 and 1,078.66689. [Inspect the 745 readings](../../explainer/index.html#time?lab=window).
 
 ### What is given at the start?
 
@@ -6525,3 +6527,168 @@ $$
 [Explore a smaller example](../../explainer/index.html#time?lab=sampling) using only the five occupied energies of the legal block. Ten gaps give 1,024 binary choices, compressed to 21 time labels and 42 joint outcomes. In this example the simple comparison scores about 60.72% and choosing the more likely word separately at each outcome scores 74.10%. Its span 18.304274 uses the smaller spectrum. The lower bound in [section 245](../../explainer/index.html#emergence/245) applies to the full 28-level rule.
 
 **Files** [ClockFiniteDialForget.lean](ClockFiniteDialForget.lean) · [ClockFiniteDialOrigin.lean](ClockFiniteDialOrigin.lean) · [ClockFiniteDialDecode.lean](ClockFiniteDialDecode.lean) · [ClockFiniteDialStatistics.lean](ClockFiniteDialStatistics.lean) · [ClockFiniteDialRecord.lean](ClockFiniteDialRecord.lean) · [ClockFiniteDialResult.lean](ClockFiniteDialResult.lean) · [check_clock_sampling.py](check_clock_sampling.py)
+
+## 248. What is the shortest span of the 28-level clock?
+
+For the full phase measurement of [section 240](../../explainer/index.html#emergence/240), let $T_*$ be the smallest value of $|a|(\max_k\tau_k-\min_k\tau_k)$ over all finite positive rules. The coupling $a$ is nonzero. The number of outcomes is unrestricted. The answer, in the units of the preparation Hamiltonian, satisfies
+$$
+ \boxed{1078.66688<T_*\le1078.66689}.
+$$
+**Evidence.** Lean proves attainment and the broader bounds $788.6606865<T_*\le2498.09845588$. Lean also proves the soundness of the two certificate criteria for the narrow interval. An independent integer checker verifies the numerical data for those criteria. [Inspect the interval and weights](../../explainer/index.html#time?lab=window) or [follow the verification](../../explainer/index.html#emergence/256).
+
+### Why a cosine problem suffices
+
+Let $m$ be the midpoint of a containing interval. Write $t_k=|a|\,|\tau_k-m|$ and take the 372 positive spacings $\omega_g$ at unit coupling. Define the real vector
+$$
+ C(t)_g=\cos(\omega_g t).
+$$
+The complex moment equations [force the weighted average](../../explainer/index.html#proof/ClockNetwork.WindowCert.average) $\sum_k p_k C(t_k)=0$. Consequently any rule of scaled span at most $T$ [puts zero in the convex hull](../../explainer/index.html#proof/ClockNetwork.WindowCert.necessary) of $C([0,T/2])$. This step accommodates asymmetric weights and irregular times.
+
+To rule out such a span it suffices to give coefficients $c_g$ such that
+$$
+ \begin{aligned}
+ P(t)&=\sum_g c_g\cos(\omega_g t)>0\\
+ &\quad (0\le t\le T/2).
+ \end{aligned}
+$$
+A positive average of positive values cannot be zero. [The separating polynomial argument](../../explainer/index.html#proof/ClockNetwork.WindowCert.lower) covers any finite number of readings. Both endpoints matter.
+
+**Files** [ClockWindowCertCenter.lean](ClockWindowCertCenter.lean) · [ClockWindowCertLower.lean](ClockWindowCertLower.lean)
+
+## 249. How do real moments produce a complete measurement?
+
+Conversely, suppose a positive distribution on $[0,T/2]$ has zero cosine moments. [Reflect it](../../explainer/index.html#proof/ClockNetwork.WindowCert.symmetric), giving opposite signs of each time equal shares of its weight. The sine terms cancel, and the cosine terms stay fixed. Count a time at zero only once.
+
+Apply convex compression to the complex vectors on $[-T/2,T/2]$. [At most 745 distinct points suffice](../../explainer/index.html#proof/ClockNetwork.WindowCert.sufficient). Divide each signed time by $a$ to restore the original phase equations. A negative coupling simply reverses which signs are used. The covered spacings include either orientation of every pair of levels.
+
+For the 28 actual levels [this gives an equivalence](../../explainer/index.html#proof/ClockNetwork.WindowCert.criterion) for $T\ge0$,
+$$
+ \begin{aligned}
+ &\exists\text{ full rule of scaled span at most }T\\
+ &\hspace{8mm}\Longleftrightarrow
+ 0\in\operatorname{conv}\{C(t):0\le t\le T/2\}.
+ \end{aligned}
+$$
+This solves the measurement feasibility question in terms of a convex hull. It says nothing about the cost of building a device or the duration of a readout interaction.
+
+**Files** [ClockWindowCertReflect.lean](ClockWindowCertReflect.lean) · [ClockWindowCertScale.lean](ClockWindowCertScale.lean) · [ClockWindowCertPhysical.lean](ClockWindowCertPhysical.lean)
+
+## 250. Could optimal spans converge to an unattainable limit?
+
+Fix any finite feasible upper bound and work in the folded interval. The real moment curve has 372 coordinates, so Carathéodory's theorem gives a representation with at most 373 points. For each count, put the proposed radius, weights and locations in a closed bounded product. Allow zero weights and coincident locations in this auxiliary space. Requiring the weights to sum to one, all points to lie within the radius and all moments to vanish gives a closed subset. Projecting it onto the radius gives [a compact set](../../explainer/index.html#proof/ClockNetwork.WindowCert.compact).
+
+Taking [the finite union](../../explainer/index.html#proof/ClockNetwork.WindowCert.compact_radii) for counts up to 373 keeps compactness. Feasibility at the [constructive bound](../../explainer/index.html#emergence/246) makes it nonempty. Therefore [a least feasible radius exists](../../explainer/index.html#proof/ClockNetwork.WindowCert.attainment). The reflection and compression of [section 249](../../explainer/index.html#emergence/249) recover distinct times with strictly positive weights, even if an intermediate limiting distribution had zeros.
+
+[One scaled minimum applies to every nonzero coupling](../../explainer/index.html#proof/ClockNetwork.WindowCert.least). Both [endpoints are actual readings](../../explainer/index.html#proof/ClockNetwork.WindowCert.endpoints) of any optimal rule, since an unused edge could be trimmed. For strength $|a|$, the smallest label span is exactly $T_*/|a|$. At $a=0$ all phases coincide and even one off-diagonal equation contradicts normalization.
+
+**Files** [ClockWindowCertClosed.lean](ClockWindowCertClosed.lean) · [ClockWindowCertCompact.lean](ClockWindowCertCompact.lean) · [ClockWindowCertMinimum.lean](ClockWindowCertMinimum.lean)
+
+## 251. How can a finite computation check positivity between samples?
+
+Divide the candidate half-window into 1,024 equal cells. In each cell use $v\in[0,1]$. The next sections construct a degree-36 polynomial below the true cosine sum. To test a polynomial $A(v)=\sum_{k=0}^n a_k v^k$, use
+$$
+ \begin{aligned}
+ B_{i,n}(v)&=\binom ni v^i(1-v)^{n-i},\\
+ n! A(v)&=\sum_{i=0}^n b_i B_{i,n}(v),
+ \end{aligned}
+$$
+$$
+ b_i=\sum_{k=0}^n\binom ik k!(n-k)!\,a_k .
+$$
+[The conversion](../../explainer/index.html#proof/ClockNetwork.WindowCert.convert_exact) follows by collecting powers using the binomial theorem. This matrix has integer entries. The basis terms are nonnegative and sum to one. If every $b_i>0$ then $A(v)>0$ on the closed cell.
+
+### What if one coefficient fails the test?
+
+Subdivision can expose a better bound. Repeatedly replace neighbors by their sums. At step $i$ take the first and last elements, scaled by $2^{n-i}$. Reading the first list forwards and the last backwards produces coefficients for [the left half](../../explainer/index.html#proof/ClockNetwork.WindowCert.first_value) and [the right half](../../explainer/index.html#proof/ClockNetwork.WindowCert.second_value), both scaled by the same positive factor $2^n$. This is midpoint de Casteljau subdivision with integer arithmetic.
+
+[Induction over the subdivision tree](../../explainer/index.html#proof/ClockNetwork.WindowCert.Verified.sound) proves that successful leaves cover every point of their parent. A depth limit stops the checker with a failure if a leaf is inconclusive. Strict positivity was verified on 1,759 leaves.
+
+**Files** [ClockWindowCertBinomial.lean](ClockWindowCertBinomial.lean) · [ClockWindowCertConvert.lean](ClockWindowCertConvert.lean) · [ClockWindowCertMidpoint.lean](ClockWindowCertMidpoint.lean) · [ClockWindowCertRestriction.lean](ClockWindowCertRestriction.lean) · [ClockWindowCertTree.lean](ClockWindowCertTree.lean)
+
+## 252. How accurate are the complex phases?
+
+Use fixed-point units $\varepsilon=10^{-35}$. For each of the eleven characteristic factors, start at the isolated intervals in [section 246](../../explainer/index.html#emergence/246) and bisect using integer polynomial signs. Disjoint sign brackets use up each factor's degree. This leaves all 28 real roots in intervals of one unit or less. Subtracting the endpoints gives frequency errors at most $2\varepsilon$. After combining the integer-level repeats, the 372 distinct positive gaps are separated even after inflating both errors.
+
+For a step $h\le2$, rounding the product of frequency and step gives angular error at most $5\varepsilon$. [The chord distance is no larger than the angular error](../../explainer/index.html#proof/ClockNetwork.WindowCert.phase_error). Evaluate $e^{\mathrm i x}$ at the rounded angle by an exact degree-76 Taylor sum. At $|x|\le7$ the [tail](../../explainer/index.html#proof/ClockNetwork.WindowCert.tail) is at most $2\cdot 7^{77}/77!<\varepsilon$. Rounding both coordinates costs at most $1.5\varepsilon$ in complex norm. Thus the [base phase error](../../explainer/index.html#proof/ClockNetwork.WindowCert.initial_error) fits within $8\varepsilon$.
+
+- **Neighboring cells.** Repeated multiplication by the base costs at most $18\varepsilon$ per step as long as the accumulated error is at most one. [Induction](../../explainer/index.html#proof/ClockNetwork.WindowCert.successive) gives the bound for all cell origins.
+- **Widely spaced readings.** To reach a large grid index $j$ by binary powering, [any multiplication tree](../../explainer/index.html#proof/ClockNetwork.WindowCert.Power.error) on positive exponents costs at most $(10j-2)\varepsilon$. For indices below $N$, the check $4(10N\varepsilon)^2\le\varepsilon$ controls the product of two earlier errors. The zero index uses the exact phase one.
+
+The checker uses the looser uniform allowance $18N\varepsilon$ for the final cosine entries. This includes the slight uncertainty in the energy spectrum.
+
+**Files** [ClockWindowCertPhase.lean](ClockWindowCertPhase.lean) · [ClockWindowCertRound.lean](ClockWindowCertRound.lean) · [ClockWindowCertMultiply.lean](ClockWindowCertMultiply.lean) · [ClockWindowCertPowers.lean](ClockWindowCertPowers.lean)
+
+## 253. What makes a Taylor polynomial a safe lower bound?
+
+Write a cell as $t=t_0+hv$ with $0\le v\le1$. For one positive gap let $x=\omega h$ and $z=e^{\mathrm i\omega t_0}$. Then
+$$
+ \begin{aligned}
+ \cos(\omega t)&=\sum_{k=0}^{36}
+   \operatorname{Re}(z\,\mathrm i^k)\,\frac{(xv)^k}{k!}+R,\\
+ |R|&\le\frac{2\cdot4^{37}}{37!}.
+ \end{aligned}
+$$
+[This estimate](../../explainer/index.html#proof/ClockNetwork.WindowCert.taylor) takes $|x|\le4$. The real parts cycle through the two coordinates and their negatives. The checker rounds $x$ and $z$, then rounds each power divided by its factorial. Keep track of their errors before summing.
+
+On $[-4,4]$ the absolute value of $x^k/k!$ and the absolute derivative are at most 81 for these powers. The [finite table](../../explainer/index.html#proof/ClockNetwork.WindowCert.small_table) bounds both since the derivative at degree $k>0$ uses degree $k-1$. With $u$ bounding the error in the cell's starting phase, $u\le1$, the approximate phase has modulus at most two. Each coefficient therefore has [error at most](../../explainer/index.html#proof/ClockNetwork.WindowCert.signed_error)
+$$
+ 81u+2(5\cdot81+1)\varepsilon .
+$$
+All powers of $v$ have magnitude at most one. [A single loss allowance](../../explainer/index.html#proof/ClockNetwork.WindowCert.enclosure) for each frequency is
+$$
+ e=37[81u+2(5\cdot81+1)\varepsilon]+\frac{2\cdot4^{37}}{37!}.
+$$
+This is an absolute bound uniform in $v$. Round it up at the final fixed-point scale.
+
+**Files** [ClockWindowCertFactorial.lean](ClockWindowCertFactorial.lean) · [ClockWindowCertCoefficient.lean](ClockWindowCertCoefficient.lean) · [ClockWindowCertTaylor.lean](ClockWindowCertTaylor.lean) · [ClockWindowCertEnclosure.lean](ClockWindowCertEnclosure.lean)
+
+## 254. How does the checker exclude 1,078.66688?
+
+Take the integer coefficients in the checker in order of increasing positive gap. On each cell form the signed sum of the rounded polynomials of [section 253](../../explainer/index.html#emergence/253). Each coefficient can have either sign. [Subtract $e\sum_g|c_g|$ from the constant term](../../explainer/index.html#proof/ClockNetwork.WindowCert.aggregate), using $u=18\cdot1024\varepsilon$ in $e$. The result is everywhere at most the exact sum $P(t)$.
+
+The products of two fixed-point numbers use integer scale $10^{70}$. The [cell proof](../../explainer/index.html#proof/ClockNetwork.WindowCert.Cell.sound) combines this positive scaling, the analytic error allowance and the verified Bernstein tree. Every successful cell implies strict positivity of $P$ on that cell. [The grid proof](../../explainer/index.html#proof/ClockNetwork.WindowCert.Negative.sound) covers all of $[0,1078.66688/2]$, including the far endpoint.
+
+This excludes a scaled span **equal to** 1,078.66688 and every shorter one. The separating sum is highly oscillatory. A search grid can find a candidate but would not by itself certify the claim.
+
+**Files** [ClockWindowCertCombine.lean](ClockWindowCertCombine.lean) · [ClockWindowCertCell.lean](ClockWindowCertCell.lean) · [ClockWindowCertGrid.lean](ClockWindowCertGrid.lean)
+
+## 255. How can tiny positive weights be trusted?
+
+For the proposed upper span 1,078.66689, use 373 nonnegative locations in units of $10^{-8}$, from zero to 539.333445. The desired **exact** weights solve $Cw=e_0$, with $C_{0j}=1$ and $C_{gj}=\cos(\omega_g t_j)$ in the other 372 rows. [A positive solution](../../explainer/index.html#proof/ClockNetwork.WindowCert.solve) suffices.
+
+Let $M$ be the rounded matrix, with entry error at most $\eta$. Let $B$ be a proposed inverse, rounded to integer multiples of $10^{-14}$. Its source can be any solver. Use the maximum absolute row sum for matrices and the maximum absolute entry for vectors. Define
+$$
+ \begin{aligned}
+ Q&=I-BM,\\
+ \Delta&=\|B\|_\infty\,373\eta,\\
+ r&=\|Q\|_\infty+\Delta .
+ \end{aligned}
+$$
+By [the row bound](../../explainer/index.html#proof/ClockNetwork.WindowCert.rounded), $\|I-BC\|_\infty\le r$. The integer check gives $r<0.01$. A vector in the kernel of $C$ would then have norm at most $r$ times itself. Thus $C$ is injective, hence [onto](../../explainer/index.html#proof/ClockNetwork.WindowCert.onto) because it is square. An exact solution exists.
+
+For a proposed vector $v$, [the residual argument](../../explainer/index.html#proof/ClockNetwork.WindowCert.robust) yields
+$$
+ \|w-v\|_\infty\le
+ \frac{\|Be_0+Qv-v\|_\infty+\Delta\|v\|_\infty}{1-r}.
+$$
+Indeed $w=Be_0+(I-BC)w$. Subtract $v$, bound the term containing $w-v$ by $r\|w-v\|_\infty$ and rearrange.
+
+Starting at $Be_0$, the checker applies $v\mapsto Be_0+Qv$ four times with exact fractions. The resulting bound is below $10^{-11}$. Even after the deduction, each grouped weight exceeds $1.8\times10^{-9}$. [The positive certificate](../../explainer/index.html#proof/ClockNetwork.WindowCert.Positive.sound) therefore works for the true spectrum. The weight at zero stays whole and each of the other 372 weights is split in half.
+
+**Files** [ClockWindowCertRow.lean](ClockWindowCertRow.lean) · [ClockWindowCertInverse.lean](ClockWindowCertInverse.lean) · [ClockWindowCertRobust.lean](ClockWindowCertRobust.lean) · [ClockWindowCertSystem.lean](ClockWindowCertSystem.lean) · [ClockWindowCertMass.lean](ClockWindowCertMass.lean)
+
+## 256. Which parts of the window result can be reproduced?
+
+[The Lean result](../../explainer/index.html#proof/ClockNetwork.WindowCert.result) states the unconditional bounds, the attained optimum for every nonzero coupling, and an implication from a negative certificate at 1,078.66688 and a positive certificate at 1,078.66689. The implication takes both data certificates as hypotheses. Lean does not evaluate the two large arrays.
+
+[The standalone checker](../../explainer/index.html#check/time/check_clock_window) stores a vector of 372 integer coefficients and 373 integer locations. Run `python -B check_clock_window.py` in `studies/formal/`. Python integers and fractions check all the inequalities. NumPy proposes an inverse and multiplies arrays of Python integers. The inverse is rounded and tested afresh. A failed bound stops the run. Assertions must be enabled.
+
+### How the candidates were found
+
+For discovery, sample the cosine curve on a trial half-window. Let $\mu$ be the grid mean and ask how far from $\mu$ toward the origin a convex combination can reach. A linear program maximizes $\lambda$ with mean $(1-\lambda)\mu$. Values reaching one suggest a positive rule. A separating linear functional on a failed trial suggests a lower certificate. Adding grid points near missed minima and refining the proposed support produced the two saved lists. The verification uses neither the search tolerances nor the optimizer's decision about feasibility.
+
+### What the number means
+
+The [interval](../../explainer/index.html#time?lab=window) measures how wide a calibrated set of **labels** must be for the 28-level phase effects. It does not measure how long a laboratory needs to wait, how much time an observer experiences, or the cost of accessing the marker. A sparse rule can give some labels exceptionally small probability. It still has the exact conditional evolution at those labels. Requiring a minimum probability or fewer labels poses a different optimization problem.
+
+**Files** [ClockWindowCertResult.lean](ClockWindowCertResult.lean) · [check_clock_window.py](check_clock_window.py)

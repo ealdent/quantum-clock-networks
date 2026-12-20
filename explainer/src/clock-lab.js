@@ -1981,5 +1981,60 @@ function createClockLab(clocks) {
     render();
   }
   sampleClock();
+
+  function windowRule() {
+    // The 373 distances verified by check_clock_window, folded by sign.
+    // Each entry gives the number of distances and their total probability.
+    const bins=[
+      [4,0.0016026974309],
+      [5,0.0036153771164],
+      [5,0.006047918867],
+      [13,0.0206599175409],
+      [16,0.025949996868],
+      [36,0.12388046812],
+      [44,0.172430998189],
+      [33,0.0936970135358],
+      [12,0.019333881492],
+      [23,0.0621528104724],
+      [26,0.0824320554492],
+      [30,0.047135894118],
+      [9,0.0159046437362],
+      [1,0.000686383574213],
+      [6,0.00593962340289],
+      [0,0],
+      [8,0.0112945415597],
+      [0,0],
+      [6,0.00597436289818],
+      [1,0.00113061285515],
+      [6,0.00779531787975],
+      [27,0.0704834275401],
+      [36,0.135988255007],
+      [26,0.085863802347]
+    ];
+    const strength=get("windowStrength"), band=get("windowBand");
+    const x=i=>42+11.7*i, y=p=>187-790*p;
+    const bound=n=>(n/1e7).toFixed(7).replace(/0+$/,"");
+    function render() {
+      const a=+strength.value, k=+band.value-1, [n,p]=bins[k], width=539.333445/(a*bins.length);
+      const labels=2*n-(k===0?1:0);
+      const grid=[0,.1,.2].map(u=>`<path class="lab-track" d="M38 ${y(u)} H327"/><text x="17" y="${y(u)+4}">${u*100}%</text>`).join("");
+      const bars=bins.map(([,q],i)=>`<rect x="${x(i)+1}" y="${y(q)}" width="9.7" height="${790*q}" fill="${i===k?"var(--rust)":"var(--sea)"}" rx=".8"/>`).join("");
+      get("windowChart").innerHTML=`<title id="windowTitle">Band ${k+1} contains ${labels} time labels with ${pct(p)} probability.</title>
+        ${grid}<rect x="${x(k)}" y="16" width="11.7" height="180" fill="var(--rust)" opacity=".16"/>
+        ${bars}${[0,6,12,18,24].map(i=>`<text x="${x(i)}" y="212">${(i*width).toFixed(0)}</text>`).join("")}
+        <text x="177" y="238">Distance from midpoint</text>`;
+      set("windowA",a.toFixed(2));set("windowIndex",`${k+1} of 24`);
+      set("windowLow",bound(Math.floor(10786668800/a)));
+      set("windowHigh",bound(Math.ceil(10786668900/a)));
+      set("windowCount",String(labels));set("windowMass",pct(p));
+      set("windowStatus",`Distance ${(k*width).toFixed(3)} to ${((k+1)*width).toFixed(3)}.`);
+      set("windowNote",n?`This band contains ${labels} of 745 time labels. Together they account for ${pct(p)} of the outcomes.`:"This part of the clock has no labels. Exact evolution is sampled only at the supported times.");
+      each("[data-window-bin]",b=>b.setAttribute("aria-pressed",String(+b.dataset.windowBin===k+1)));
+    }
+    each("[data-window-bin]",b=>b.onclick=()=>{band.value=b.dataset.windowBin;render();});
+    strength.oninput=band.oninput=render;
+    render();
+  }
+  windowRule();
   return show;
 }

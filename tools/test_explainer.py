@@ -1506,6 +1506,30 @@ def run(browser, url, screenshots, all_routes):
     goto("time?lab=sampling")
     print("PASS: one clock measurement, 42 joint outcomes and both decoding scores", flush=True)
 
+    goto("time?lab=window")
+    expect(find("#windowLow")).to_have_text("1078.66688")
+    expect(find("#windowHigh")).to_have_text("1078.66689")
+    expect(find("#windowCount")).to_have_text("88")
+    expect(find("#windowMass")).to_have_text("17.24%")
+    expect(find("#windowChart rect")).to_have_count(25)
+    center("#windowChart")
+    capture("clock-window")
+    find('[data-window-bin="16"]').click()
+    expect(find("#windowCount")).to_have_text("0")
+    expect(find("#windowMass")).to_have_text("0%")
+    find("#windowStrength").fill("2")
+    expect(find("#windowLow")).to_have_text("539.33344")
+    expect(find("#windowHigh")).to_have_text("539.333445")
+    find("#windowBand").fill("1")
+    expect(find("#windowCount")).to_have_text("7")
+    find("#windowStrength").fill("1")
+    find('[data-window-bin="7"]').click()
+    goto("emergence/256")
+    find('.derivation a[href="#proof/ClockNetwork.WindowCert.result"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.WindowCert.result")
+    goto("time?lab=window")
+    print("PASS: certified clock span, 24 bands, scaling and proof boundary", flush=True)
+
     goto("time?lab=reservoir")
     find('[data-reservoir-kind="grouped"]').click()
     find('[data-reference-game="guess"]').click()
@@ -1776,7 +1800,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#phaseArc .tip")).to_have_count(2)
     center(".prediction")
     capture("mobile-record")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window"):
         goto(f"time?lab={name}")
         expect(find(f'[data-pane="{name}"]')).to_be_visible()
         if name == "register":
@@ -1819,6 +1843,8 @@ def run(browser, url, screenshots, all_routes):
             center("#concealChart")
         if name == "sampling":
             center("#samplingChart")
+        if name == "window":
+            center("#windowChart")
         fit()
         capture("mobile-clock-" + name)
     for mode in ("neighbors", "trial"):
@@ -1833,7 +1859,7 @@ def run(browser, url, screenshots, all_routes):
         capture("mobile-switch-" + lab)
         fit()
     goto("time")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window"):
         find(f'[data-lab="{name}"]').click()
         if name == "register":
             find('[data-pane="register"] summary').click()

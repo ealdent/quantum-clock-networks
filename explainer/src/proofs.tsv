@@ -1249,3 +1249,33 @@ time	ClockFiniteDialDecode	3,4,12,13,14	Compute the success of one comparison us
 time	ClockFiniteDialStatistics	3,4,12,13,14	Verify the needed row and column identities for the physical lamp table.	Both words are normalized.
 time	ClockFiniteDialRecord	3,4,12,13,14	Realize the comparison as one conserved measurement of time and lamp.	Each outcome is a pair of answers.
 time	ClockFiniteDialResult	3,4,12,13,14	Guarantee success of at least one half plus 1/745 on actual banks.	This is a constructive lower bound on success.
+time	ClockWindowCertCenter	3,4,12,13,14	Fold a candidate time interval about its midpoint and remove the coupling scale.	The original weights can be asymmetric.
+time	ClockWindowCertLower	3,4,12,13,14	Exclude a whole span with a strictly positive linear combination of the required moments.	A sampled minimum alone does not establish positivity between samples.
+time	ClockWindowCertReflect	3,4,12,13,14	Lift a real cosine distribution to complex phases by pairing opposite times.	The origin can coalesce with its reflection.
+time	ClockWindowCertScale	3,4,12,13,14	Compress and pull back the signed support to the given coupling.	Either coupling sign works.
+time	ClockWindowCertPhysical	3,4,12,13,14	Characterize feasible containing intervals for the actual preparation levels.	All 28 levels are included.
+time	ClockWindowCertClosed	3,4,12,13,14	Project the closed simplex and moment constraints for a fixed number of nodes.	An upper bound makes the parameter box compact.
+time	ClockWindowCertCompact	3,4,12,13,14	Prove existence of a least feasible radius by a finite union of compact projections.	No limit of strictly positive weights is assumed strictly positive.
+time	ClockWindowCertMinimum	3,4,12,13,14	Obtain a common scaled minimum and prove both endpoints are used.	The broad interval follows entirely in Lean.
+time	ClockWindowCertBinomial	3,4,12,13,14	Derive the common binomial identity for conversion and restriction.	The conversion includes the n! scale.
+time	ClockWindowCertConvert	3,4,12,13,14	Convert power coefficients to Bernstein coefficients and justify strict positivity.	The basis also handles the cell endpoints.
+time	ClockWindowCertMidpoint	3,4,12,13,14	Relate the adjacent sums to binomial weights and time reversal.	No floating-point subdivision is needed.
+time	ClockWindowCertRestriction	3,4,12,13,14	Prove the two midpoint restrictions and their common scale.	Each child is a reparameterization of its parent.
+time	ClockWindowCertTree	3,4,12,13,14	Induct over finite subdivision certificates.	Inconclusive leaves cannot certify an interval.
+time	ClockWindowCertPhase	3,4,12,13,14	Prove the chord bound and the factor-two Taylor tail estimate.	The angular range must obey the series bound.
+time	ClockWindowCertRound	3,4,12,13,14	Accumulate root, angle, series and coordinate rounding errors for the first phase.	The scale is measured in fixed-point units.
+time	ClockWindowCertMultiply	3,4,12,13,14	Bound the error of a rounded product including the cross term.	The two recurrence bounds have different hypotheses.
+time	ClockWindowCertPowers	3,4,12,13,14	Control successive products and general positive-exponent multiplication trees.	The binary bound covers repeated squaring.
+time	ClockWindowCertFactorial	3,4,12,13,14	Propagate angular uncertainty through powers divided by factorials.	Includes degree zero.
+time	ClockWindowCertCoefficient	3,4,12,13,14	Combine errors in phase, angle and rounded power for one signed coefficient.	The rounded phase has modulus at most two.
+time	ClockWindowCertTaylor	3,4,12,13,14	Identify the cell polynomial as the real part of a shifted exponential expansion.	The degree-36 tail uses the factor-two estimate.
+time	ClockWindowCertEnclosure	3,4,12,13,14	Sum the coefficient uncertainties and the analytic remainder over a cell.	The factorial table through degree 36 is checked directly.
+time	ClockWindowCertCombine	3,4,12,13,14	Subtract the signed-sum error budget from the constant coefficient.	Weights enter as absolute values in the loss.
+time	ClockWindowCertCell	3,4,12,13,14	Turn the local Taylor estimates and Bernstein certificate into pointwise positivity.	A cell certificate supplies the individual rounded data.
+time	ClockWindowCertGrid	3,4,12,13,14	Pass from adjacent closed cells to exclusion of the entire span.	The numeric instance is checked by the independent program.
+time	ClockWindowCertRow	3,4,12,13,14	Bound the action of a matrix with entrywise uncertainty by row sums.	Uses the vector sup norm.
+time	ClockWindowCertInverse	3,4,12,13,14	Derive existence and a componentwise posterior error from a strict contraction.	The moment matrix is square.
+time	ClockWindowCertRobust	3,4,12,13,14	Use a candidate inverse and approximate moments to certify the true weights.	No solver accuracy is assumed.
+time	ClockWindowCertSystem	3,4,12,13,14	Interpret the first matrix row as normalization and the rest as cosine moments.	One nonnegative location is assigned per column.
+time	ClockWindowCertMass	3,4,12,13,14	Certify the upper span using rational inequality checks on rounded data.	Positive weights restore the exact phase rule after reflection.
+time	ClockWindowCertResult	3,4,12,13,14	Prove attainment with both endpoints, broad unconditional bounds and the implication for the two narrow certificates.	The numerical interval uses the separate integer checker.

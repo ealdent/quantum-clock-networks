@@ -46,7 +46,8 @@
     [220, "Finite exam"], [221, "72 tickets"], [222, "Wrong answers"], [223, "Product bound"], [224, "Equality"], [225, "Average loss"], [226, "Random readers"],
     [227, "Stationary inputs"], [228, "Marginals"], [229, "Energy marker"], [230, "Lost labels"], [231, "Why 28?"], [232, "Relative evolution"], [233, "Conditional curve"],
     [234, "Hidden bit"], [235, "Five words"], [236, "Full bands"], [237, "Phase triangle"], [238, "Half error"], [239, "Exchange"],
-    [240, "Time outcomes"], [241, "Half-periods"], [242, "745 labels"], [243, "Label mass"], [244, "One measurement"], [245, "Two gaps"], [246, "Time window"], [247, "Decoding"]
+    [240, "Time outcomes"], [241, "Half-periods"], [242, "745 labels"], [243, "Label mass"], [244, "One measurement"], [245, "Two gaps"], [246, "Time window"], [247, "Decoding"],
+    [248, "Minimum span"], [249, "Reflection"], [250, "Attainment"], [251, "Subdivision"], [252, "Phase precision"], [253, "Taylor bound"], [254, "Separation"], [255, "Positive weights"], [256, "Reproduction"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

@@ -29,6 +29,7 @@
       <button data-lab="stationary" aria-pressed="false">Stationary readings</button>
       <button data-lab="conceal" aria-pressed="false">Hidden bit</button>
       <button data-lab="sampling" aria-pressed="false">Time and light</button>
+      <button data-lab="window" aria-pressed="false">Shortest span</button>
     </div>
     <div data-pane="records">
       <h3>Can you recover the arrows?</h3>
@@ -1342,6 +1343,48 @@
         <a href="#emergence/245">Span</a>
         <a href="#emergence/247">Decoding</a>
         <a href="#check/time/check_clock_sampling">Experiment →</a>
+      </div>
+    </div>
+    <div data-pane="window" hidden>
+      <h3>How wide must the full clock face be?</h3>
+      <p>See the shortest possible span of time labels for a measurement of all 28 marker energies. Raising the coupling shrinks the interval. The bars show the probability of each distance from the midpoint, grouped into 24 equal bands, for a rule within 0.00001 scaled units of optimal.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="windowChart" viewBox="0 0 340 248" role="img" aria-labelledby="windowTitle"></svg>
+          <figcaption><span class="clock-solid">● Probability in band</span><span class="clock-warm">● Selected band</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="windowStrength">Coupling magnitude <output id="windowA" for="windowStrength"></output></label>
+          <input type="range" min="0.25" max="4" step="0.25" value="1" id="windowStrength">
+          <label for="windowBand">Distance band <output id="windowIndex" for="windowBand"></output></label>
+          <input type="range" min="1" max="24" step="1" value="7" id="windowBand">
+          <div class="lab-row" role="group" aria-label="Choose a distance band">
+            <button data-window-bin="1">Center</button>
+            <button data-window-bin="7">Peak</button>
+            <button data-window-bin="16">Gap</button>
+            <button data-window-bin="24">Edge</button>
+          </div>
+          <p>The 373 distances give 745 signed labels. Only zero has no distinct reflection.</p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Minimum span exceeds</dt><dd id="windowLow"></dd></div>
+        <div><dt>Minimum span at most</dt><dd id="windowHigh"></dd></div>
+        <div><dt>Labels in band</dt><dd id="windowCount"></dd></div>
+        <div><dt>Probability in band</dt><dd id="windowMass"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="windowStatus"></strong><span id="windowNote"></span>
+      </div>
+      <small>The span bounds round outward. The chart uses rounded weights from the upper certificate. Lean proves that a minimum exists and verifies the certificate arguments. A separate integer program checks the numerical data. This is the width of a set of labels, with no assumption that one waits through the interval.</small>
+      <div class="lab-footer">
+        <a href="#emergence/248">Shortest span</a>
+        <a href="#emergence/250">Attainment</a>
+        <a href="#emergence/251">Subdivision</a>
+        <a href="#emergence/254">Lower bound</a>
+        <a href="#emergence/255">Weights</a>
+        <a href="#emergence/256">Proof scope</a>
+        <a href="#check/time/check_clock_window">Check the data →</a>
       </div>
     </div>
   </section>

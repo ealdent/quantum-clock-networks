@@ -92,6 +92,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | Can a fixed energy contain a changing reading? | [Stationary inputs](ClockStationaryObservable.lean), [joint tests](ClockStationaryBalance.lean), [28 levels](ClockStationaryPhysical.lean), [equations](ClockStationaryEquation.lean), [settings](ClockStationarySettings.lean), [checks](check_clock_stationary.py) |
 | Can the marker conceal a whole bit? | [Two phases](ClockHiddenBitPhases.lean), [physical block](ClockHiddenBitClock.lean), [worst-case error](ClockHiddenBitResult.lean), [exchange](ClockHiddenBitExchange.lean), [checks](check_clock_conceal.py) |
 | Can one measurement give both time and lamp? | [Finite rule](ClockFiniteDialRule.lean), [joint test](ClockFiniteDialClock.lean), [span](ClockFiniteDialWindow.lean), [decoding](ClockFiniteDialResult.lean), [checks](check_clock_sampling.py) |
+| What is the shortest full time window? | [Equivalence](ClockWindowCertPhysical.lean), [attainment](ClockWindowCertMinimum.lean), [lower](ClockWindowCertGrid.lean), [upper](ClockWindowCertMass.lean), [scope](ClockWindowCertResult.lean), [data](check_clock_window.py) |
 
 All probabilities and limits refer to the specified finite models and their sequences. The assumptions include a local tensor decomposition, the difference between unused and written memory, particular interactions and preparation conditions. The proofs do not establish a unique physical future.
 
