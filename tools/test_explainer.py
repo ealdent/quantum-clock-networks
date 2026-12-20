@@ -1297,6 +1297,48 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.Reservoir.guess_order")
     goto("time?lab=reservoir")
     print("PASS: finite reference design, cutoff, variance factor and both games", flush=True)
+
+    goto("time?lab=spectrum")
+    expect(find("#spectrumEnergy")).to_have_text("0.133802")
+    expect(find("#spectrumCount")).to_have_text("26")
+    expect(find("#spectrumDim")).to_have_text("1,944")
+    expect(find("#spectrumStatus")).to_have_text("Row 001")
+    expect(find("#spectrumChart circle")).to_have_count(40)
+    center("#spectrumChart")
+    capture("clock-spectrum")
+    find('[data-energy-rank="8"]').click()
+    expect(find("#spectrumCount")).to_have_text("215")
+    expect(find("#spectrumWhy")).to_contain_text("189")
+    center("#spectrumChart")
+    capture("clock-spectrum-shared")
+    for d,spare in [(2,0),(3,0),(6,1),(12,1)]:
+        find("#spectrumTicks").fill(str(d))
+        find(f'[data-bank-extra="{spare}"]').click()
+        vals = find("#spectrumRank").evaluate("""rank => Array.from({length:28},(_,i)=>{
+          rank.value=i+1;
+          rank.dispatchEvent(new Event('input'));
+          const val=id=>Number(document.getElementById(id).textContent.replaceAll(',',''));
+          return [val('spectrumEnergy'),val('spectrumCount')];
+        })""")
+        energies, counts = zip(*vals)
+        m = d*(d+spare)**2
+        assert len(set(energies))==28 and sorted(energies)==list(energies)
+        assert abs(sum(energies)-70)<.00002
+        assert abs(sum((x-2.5)**2 for x in energies)-89)<.0001
+        assert min(counts)==counts[0]==1 and sum(counts)==8*m*d*d
+        assert counts[1]==m-1 and counts[-1]==(d-1)**2*(m-1)
+        assert counts[7]==m-1+(3+2*(d-1))*m
+        expect(find("#spectrumSize")).to_have_text("28")
+        expect(find("#spectrumDim")).to_have_text(f"{8*m*d*d:,}")
+    find('[data-energy-rank="1"]').click()
+    expect(find("#spectrumWhy")).to_contain_text("ground state is unique")
+    find('[data-energy-rank="28"]').click()
+    expect(find("#spectrumEnergy")).to_have_text("5.917286")
+    goto("emergence/184")
+    find('.derivation a[href="#proof/ClockNetwork.Spectrum.count"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Spectrum.count")
+    goto("time?lab=spectrum")
+    print("PASS: 28 distinct energies, moments and all multiplicities summed", flush=True)
     find('#clockIndex a[href="#emergence/27"]').click()
     find('.derivation a[href="#proof/ClockNetwork.Records.universal_iff"]').click()
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.Records.universal_iff")
@@ -1486,7 +1528,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#phaseArc .tip")).to_have_count(2)
     center(".prediction")
     capture("mobile-record")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum"):
         goto(f"time?lab={name}")
         expect(find(f'[data-pane="{name}"]')).to_be_visible()
         if name == "register":
@@ -1515,6 +1557,8 @@ def run(browser, url, screenshots, all_routes):
             center("#monitorChart")
         if name == "reservoir":
             center("#reservoirChart")
+        if name == "spectrum":
+            center("#spectrumChart")
         fit()
         capture("mobile-clock-" + name)
     for mode in ("neighbors", "trial"):
@@ -1529,7 +1573,7 @@ def run(browser, url, screenshots, all_routes):
         capture("mobile-switch-" + lab)
         fit()
     goto("time")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum"):
         find(f'[data-lab="{name}"]').click()
         if name == "register":
             find('[data-pane="register"] summary').click()

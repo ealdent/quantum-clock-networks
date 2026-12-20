@@ -22,6 +22,7 @@
       <button data-lab="event" aria-pressed="false">Grouped answers</button>
       <button data-lab="monitor" aria-pressed="false">Pointer and light</button>
       <button data-lab="reservoir" aria-pressed="false">Finite reference</button>
+      <button data-lab="spectrum" aria-pressed="false">28 energies</button>
     </div>
     <div data-pane="records">
       <h3>Can you recover the arrows?</h3>
@@ -994,6 +995,52 @@
         <a href="#emergence/182">Sharp order</a>
         <a href="#emergence/183">First pass</a>
         <a href="#check/time/check_clock_reservoir">Test →</a>
+      </div>
+    </div>
+    <div data-pane="spectrum" hidden>
+      <h3>Why are there exactly 28 energies?</h3>
+      <p>Remove the free energy of the banks. Each row gives the costs of the first source, second source and initial device, in that order. Zero means aligned and one means perpendicular. Select an energy to see which rows contain it.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="spectrumChart" viewBox="0 0 340 288" role="img" aria-labelledby="spectrumTitle"></svg>
+          <figcaption><span class="clock-solid">● Legal stage</span><span class="clock-warm">◆ Forbidden word</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="spectrumRank">Energy number <output id="spectrumIndex" for="spectrumRank"></output></label>
+          <input type="range" id="spectrumRank" min="1" max="28" value="2">
+          <div class="lab-row">
+            <button data-energy-rank="1">Ground</button>
+            <button data-energy-rank="2">Gap</button>
+            <button data-energy-rank="8">Energy 1</button>
+            <button data-energy-rank="28">Top</button>
+          </div>
+          <label for="spectrumTicks">Ticks per dial <output id="spectrumD" for="spectrumTicks"></output></label>
+          <input type="range" id="spectrumTicks" min="2" max="12" value="3">
+          <div class="lab-row">
+            <button data-bank-extra="0">Ladder only</button>
+            <button data-bank-extra="1">One extra state per bank</button>
+          </div>
+          <p id="spectrumTask"></p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Energy</dt><dd id="spectrumEnergy"></dd></div>
+        <div><dt>States here</dt><dd id="spectrumCount"></dd></div>
+        <div><dt>All states</dt><dd id="spectrumDim"></dd></div>
+        <div><dt>Distinct energies</dt><dd id="spectrumSize"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="spectrumStatus"></strong><span id="spectrumWhy"></span>
+      </div>
+      <p id="spectrumRule"></p>
+      <small>Columns show rank in increasing order. The gaps between columns are equal even when two energies lie very close together. Multiple forbidden words in the same row can contribute to the same diamond. The count of distinct energies is proved in Lean. The counts with multiplicity use the product of the three available dimensions.</small>
+      <div class="lab-footer">
+        <a href="#emergence/184">Assumptions</a>
+        <a href="#emergence/186">Eight blocks</a>
+        <a href="#emergence/188">Factors</a>
+        <a href="#emergence/189">Roots</a>
+        <a href="#emergence/190">Moments</a>
+        <a href="#check/time/check_clock_spectrum">Test →</a>
       </div>
     </div>
   </section>

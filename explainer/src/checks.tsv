@@ -85,3 +85,4 @@ time	check_clock_tolerance	3,4,12,13,14	Cross-check the exact rates, full two-ti
 time	check_clock_event	3,4,12,13,14	Check every binary table through four ticks, direct norms through twelve, and a linear relaxation over conditional offset probabilities through six.
 time	check_clock_monitor	3,4,12,13,14	Solve 272 independent table optimizations, test the complete two-tick Hamiltonian and check the write through six ticks.
 time	check_clock_reservoir	3,4,12,13,14	Construct dense joint effects with incommensurate and repeated energies, test exact calibration numerically and reproduce the six-tick thresholds.
+time	check_clock_spectrum	3,4,12,13,14	Check exact integer factors and full eigenvalue multiplicities for small complex preparation matrices.

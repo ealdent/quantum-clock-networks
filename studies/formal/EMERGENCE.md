@@ -14,7 +14,7 @@ Suppose a single state describes the whole network and never changes under its H
 
 The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two writes, a flip and an order. Here a local rule decides **which configurations are coupled**, without a list of events or a designated first site. A history means a pattern of mutually consistent records. The amplitudes refer to configurations, not to a random movie of configurations.
 
-### Twenty tests
+### Twenty-one tests
 
 1. **Selection.** Include inconsistent records and cycles in the basis. Does the lowest energy force a consistent order? [Yes for one local flip rule](../../explainer/index.html#emergence/4). Yet the [range of its responses](../../explainer/index.html#emergence/6) is severely limited.
 2. **Accessible order.** Can distant inputs matter and can we deduce direction after hiding the clocks? On a frustrated ring the answer depends on which records are accessible. [Keeping settings](../../explainer/index.html#proof/ClockNetwork.Records.certified_limit) gives a limiting mean of two certified arrows per three sites. [Hiding them](../../explainer/index.html#proof/ClockNetwork.Records.output_law) can erase every clue to the origin.
@@ -44,6 +44,8 @@ The [earlier experiment](../../explainer/index.html#page/time/13) prescribed two
 19. **Reading a sealed device.** With a common allowance at all settings, the [pointer and a completion light](../../explainer/index.html#time?lab=monitor) permit [a precise set of response probabilities](../../explainer/index.html#emergence/172). Even an independent quantum reference cannot enlarge that set.
 
 20. **Constructing the reference.** Can exact conservation and a finite clock ever approach the ideal? For a fixed law a [bank of ladders](../../explainer/index.html#time?lab=reservoir) gives a matching [inverse dependence of energy variance on shortfall](../../explainer/index.html#emergence/182).
+
+21. **The whole spectrum.** Does a bigger bank require more energy values to prepare the comparison? The preparation rule [keeps the same 28](../../explainer/index.html#time?lab=spectrum) once there are two or more ticks. This includes the forbidden words.
 
 ### What is given at the start?
 
@@ -5145,7 +5147,7 @@ Set the coupling, bias and visibility to one. Take the [six-tick target](../../e
 | Binary, last miss | 262 | 0.0001001439 |
 | Binary, first pass | 263 | 0.0000993868 |
 
-The adjacent checks and [monotonicity](../../explainer/index.html#proof/ClockNetwork.Reservoir.decreases) settle the first successful sizes for [guessing](../../explainer/index.html#proof/ClockNetwork.Reservoir.guessing_physical) and [binary detection](../../explainer/index.html#proof/ClockNetwork.Reservoir.binary_physical) on the actual clock model. At those sizes the reference variances are about $5544.14 S$ and $2489.14 S$, respectively. Here $S$ still depends on the entire fixed Hamiltonian. The [previous numbers](../../explainer/index.html#emergence/141), 8.82796 and 27.58707, were **lower bounds on standard deviation**. They cannot be compared directly with ladder lengths.
+The adjacent checks and [monotonicity](../../explainer/index.html#proof/ClockNetwork.Reservoir.decreases) settle the first successful sizes for [guessing](../../explainer/index.html#proof/ClockNetwork.Reservoir.guessing_physical) and [binary detection](../../explainer/index.html#proof/ClockNetwork.Reservoir.binary_physical) on the actual clock model. At those sizes the reference variances are about $5544.14 S$ and $2489.14 S$, respectively. Here $S$ still depends on the entire fixed Hamiltonian. Counting the [distinct energies of the preparation](../../explainer/index.html#emergence/184) will give a different measure of size. The [previous numbers](../../explainer/index.html#emergence/141), 8.82796 and 27.58707, were **lower bounds on standard deviation**. They cannot be compared directly with ladder lengths.
 
 ### Checking the physical interpretation
 
@@ -5154,3 +5156,183 @@ The [independent calculation](../../explainer/index.html#check/time/check_clock_
 For the large example it sums one-dimensional ladder amplitudes and checks all shorter lengths. The exact tensor factors avoid allocating the full ten-ring matrix. Nothing here supplies a free internal reference. Preparing the auxiliary state already supplies coherence across energies. The cost of that resource is precisely what this experiment quantifies.
 
 **Files** [ClockReservoirCutoff.lean](ClockReservoirCutoff.lean) · [ClockReservoirSix.lean](ClockReservoirSix.lean) · [ClockReservoirPhysical.lean](ClockReservoirPhysical.lean) · [check_clock_reservoir.py](check_clock_reservoir.py)
+
+## 184. A fixed spectrum for the whole preparation rule
+
+The [finite reference](../../explainer/index.html#time?lab=reservoir) uses one ladder for every energy **basis vector**. Even at six ticks the number of vectors can swamp the useful scale of the experiment. How many different energy labels does the preparation itself need?
+
+Let $K$ be the [nine common constraints and two private penalties](../../explainer/index.html#emergence/109), each at unit strength. For any $d\ge2$, any orthonormal families for the two banks and any normalized sources, $K$ has [exactly 28 distinct energies](../../explainer/index.html#proof/ClockNetwork.Spectrum.count). This includes the unused part of each bank, all pointer values and all eight flag words. The number of states at each energy can grow. [Inspect the eight blocks](../../explainer/index.html#time?lab=spectrum) to see how they reuse the same energies.
+
+### What the count describes
+
+The full energy is $H=F+aK$, with $F$ the energy of the uncoupled banks. The 28 count applies to $K$. Adding $F$ can produce many more levels. Replacing a source can rotate the eigenspaces of $K$ even though it preserves the entire list of eigenvalues. A spectrum by itself therefore cannot tell us which setting was chosen or which way time runs.
+
+At one tick, some of the required perpendicular directions may be missing. The [inclusion in the 28 labels](../../explainer/index.html#proof/ClockNetwork.Spectrum.label) still holds. The equality theorem uses $d\ge2$.
+
+**Files** [ClockSpectrumIndex.lean](ClockSpectrumIndex.lean)
+
+## 185. Undo the writes on every input
+
+Write $p=(x,y)$ for a pair of source labels. On each [valid flag word](../../explainer/index.html#emergence/109), transport an arbitrary initial device vector $w$ by the gates already applied at that word. On each of the three forbidden words use the identity. Denote these maps by $U_{p,l}$. They [preserve inner products](../../explainer/index.html#proof/ClockNetwork.Spectrum.preserves) and are [onto](../../explainer/index.html#proof/ClockNetwork.Spectrum.onto). Thus choosing the transported coordinates is just a change of basis.
+
+The two side operations act on different banks. Consequently the two ways of reaching 110 [give the same map](../../explainer/index.html#proof/ClockNetwork.Spectrum.transitions) on every vector. For a legal edge from $l$ to $m$ with gate $V$, we have $V U_{p,l}=U_{p,m}$. Its energy on a pair of transported amplitudes $z_l,z_m$ becomes
+$$
+ \|U_{p,m}z_m - V U_{p,l}z_l\|^2
+ =\|z_m-z_l\|^2.
+$$
+The [bilinear calculation](../../explainer/index.html#proof/ClockNetwork.Spectrum.wire) establishes the operator action as well as this energy identity.
+
+### Where the penalties go
+
+The initial penalty $I-P_{\mathrm{init}}$ acts at 000, where transport is the identity. Here $P_{\mathrm{init}}$ is projection onto the normalized initial device state. A forbidden word carries a unit penalty, even when a private penalty is active there too.
+
+While a source wire is ready, [transport does not depend](../../explainer/index.html#proof/ClockNetwork.Spectrum.idle) on the value on that wire. Its penalty $I-P_\phi$ or $I-P_\psi$ therefore passes through the change of basis. Together the common and private terms still test every coordinate of the physical space.
+
+**Files** [ClockSpectrumTransport.lean](ClockSpectrumTransport.lean) · [ClockSpectrumFiber.lean](ClockSpectrumFiber.lean) · [ClockSpectrumPenalty.lean](ClockSpectrumPenalty.lean) · [ClockSpectrumCommon.lean](ClockSpectrumCommon.lean)
+
+## 186. Three yes-or-no penalties give eight small matrices
+
+Choose a direction on each source and on the initial device. Take each one either along its requested vector or perpendicular to it. Write $p,q,r$ for the corresponding three costs, zero or one, in that order. The choice of labels $(x,y)$ is still summed over. The letters $p,q$ now denote costs.
+
+Let $f_l$ be the amplitude of word $l$. A vector with these costs and word amplitudes has components
+$$
+ \alpha_x\beta_y f_l (U_{(x,y),l}w)_z .
+$$
+The [invariant subspace calculation](../../explainer/index.html#proof/ClockNetwork.Spectrum.invariant) leaves only the word coordinates to diagonalize. In the order 000, 100, 010, 110, 111, start with the graph Laplacian
+$$
+ L=\begin{pmatrix}
+ 2&-1&-1&0&0\\
+ -1&2&0&-1&0\\
+ -1&0&2&-1&0\\
+ 0&-1&-1&3&-1\\
+ 0&0&0&-1&1
+ \end{pmatrix}.
+$$
+Add $p+q+r$ to the first diagonal entry, $q$ to the second and $p$ to the third. The last two additions vanish. The forbidden words 001, 101, 011 have no edges. Their respective energies are $1+p+q,1+q,1+p$.
+
+### Why this covers the whole space
+
+Start with any nonzero physical eigenvector. Some coordinate has nonzero overlap with it. Use the inverse transport to test that coordinate. Split the first source test into its parallel and perpendicular pieces and keep a piece with nonzero overlap. Repeat for the second source and the device. The eight overlaps, one per word with the same three chosen directions, are [a nonzero solution](../../explainer/index.html#proof/ClockNetwork.Spectrum.complete) of one of the eight scalar systems. This proves exhaustiveness without requiring the state to be a prepared history.
+
+**Files** [ClockSpectrumSheet.lean](ClockSpectrumSheet.lean) · [ClockSpectrumSources.lean](ClockSpectrumSources.lean) · [ClockSpectrumBlocks.lean](ClockSpectrumBlocks.lean) · [ClockSpectrumSplit.lean](ClockSpectrumSplit.lean) · [ClockSpectrumComplete.lean](ClockSpectrumComplete.lean)
+
+## 187. A determinant test that keeps dark modes
+
+For a proposed energy $t$, use diagonal entries
+$$
+ \begin{aligned}
+ A&=t-2-p-q-r,\\
+ B&=t-2-q,\quad C=t-2-p,\\
+ D&=t-3,\quad E=t-1 .
+ \end{aligned}
+$$
+Writing $x,y,z,u,v$ for the five legal amplitudes, [the equations](../../explainer/index.html#proof/ClockNetwork.Spectrum.system) become
+$$
+ \begin{aligned}
+ Ax+y+z&=0,\\
+ By+x+u&=0,\\
+ Cz+x+u&=0,\\
+ Du+y+z+v&=0,\\
+ Ev+u&=0 .
+ \end{aligned}
+$$
+The determinant is
+$$
+ \begin{aligned}
+ P&=ABC(DE-1)\\
+ &\quad-(B+C)(AE+DE-1).
+ \end{aligned}
+$$
+
+### What if the final word is absent?
+
+Combining the rows with the last cofactor column gives $Pv=0$. If $v=0$, the final two equations give $u=0$ and $z=-y$. A nonzero solution then needs $y\ne0$. The remaining equations force $B+C=0$ and $AB=0$, so [again the determinant vanishes](../../explainer/index.html#proof/ClockNetwork.Spectrum.required).
+
+Conversely when $P=0$, use the cofactor vector
+$$
+ \begin{pmatrix}
+ -B-C\\ AC\\ AB\\ -ABC+B+C\\
+ ABCD-(A+D)(B+C)
+ \end{pmatrix}.
+$$
+If $B+C=0$ and $AB=0$, use $(B,-1,1,0,0)$ instead. This gives a [nonzero solution in all cases](../../explainer/index.html#proof/ClockNetwork.Spectrum.sufficient). Setting the forbidden amplitudes to zero works for every such mode.
+
+### Returning to the banks
+
+A normalized vector in dimension at least two has a [nonzero perpendicular direction](../../explainer/index.html#proof/ClockNetwork.Spectrum.directions). At two or more ticks this applies to both sources and, thanks to the pointer alone, to the device. Choose the three directions, multiply by the legal word amplitudes and redo the controlled writes. The result is [nonzero](../../explainer/index.html#proof/ClockNetwork.Spectrum.occupied) and [has the required energy](../../explainer/index.html#proof/ClockNetwork.Spectrum.presence). This proves the reverse implication for all eight blocks.
+
+**Files** [ClockSpectrumSecular.lean](ClockSpectrumSecular.lean) · [ClockSpectrumSystem.lean](ClockSpectrumSystem.lean) · [ClockSpectrumCharacteristic.lean](ClockSpectrumCharacteristic.lean) · [ClockSpectrumSynthesis.lean](ClockSpectrumSynthesis.lean) · [ClockSpectrumOccupied.lean](ClockSpectrumOccupied.lean) · [ClockSpectrumPresence.lean](ClockSpectrumPresence.lean)
+
+## 188. Which energies are shared?
+
+Exchanging the two sources swaps two coordinates of the matrix. The [eight factorizations](../../explainer/index.html#proof/ClockNetwork.Spectrum.covers) can therefore be listed by $p+q$ and $r$.
+
+| $p+q$ | $r$ | Five legal roots from |
+| ---: | ---: | --- |
+| 0 | 0 | $t(t-2) f_0(t)$ |
+| 0 | 1 | $(t-1)(t-2) f_1(t)$ |
+| 1 | 0 | $f_2(t)$ |
+| 1 | 1 | $f_3(t)$ |
+| 2 | 0 | $(t-3) f_4(t)$ |
+| 2 | 1 | $(t-3)(t-4) f_5(t)$ |
+
+The integer energies 1, 2 and 3 of forbidden words already occur on legal words. The remaining factors are
+$$
+ \begin{aligned}
+ f_0&=t^3-8t^2+18t-10,\\
+ f_1&=t^3-8t^2+16t-2,\\
+ f_2&=t^5-12t^4+51t^3\\
+ &\quad -92t^2+64t-11,\\
+ f_3&=t^5-13t^4+60t^3\\
+ &\quad -118t^2+91t-18,\\
+ f_4&=t^4-11t^3+38t^2\\
+ &\quad -44t+12,\\
+ f_5&=t^3-8t^2+13t-4 .
+ \end{aligned}
+$$
+
+A vanishing factor in this table is [necessary and sufficient](../../explainer/index.html#proof/ClockNetwork.Spectrum.exact_levels) for a real energy to occur, given at least two ticks. Counting five integer values and the degrees gives at most 28. We still have to rule out missing, repeated and coinciding roots.
+
+**Files** [ClockSpectrumFactors.lean](ClockSpectrumFactors.lean)
+
+## 189. Separate 28 roots without rounded comparisons
+
+For each nonlinear factor choose rational intervals with endpoints $k/10^{15}$ and $(k+1)/10^{15}$. Lean checks the two signs by exact arithmetic and uses [continuity](../../explainer/index.html#source/studies/formal/ClockSpectrumIntervals.lean) to obtain a root in each interval. For example, the first positive value lies between 0.133801737490977 and 0.133801737490978.
+
+### How to exclude further roots
+
+Suppose a monic polynomial begins $t^n+A t^{n-1}+B t^{n-2}$. Remove a root $x$ by dividing by $t-x$. The next two coefficients are $A+x$ and $B+x(A+x)$ when the quotient has degree at least two. Every larger root remains a root of this quotient. Continuing to the quadratic proves three claims at once.
+
+1. The ordered list exhausts the roots.
+2. Their sum is $-A$.
+3. Their squared values sum to $A^2-2B$.
+
+The [quadratic](../../explainer/index.html#proof/ClockNetwork.Spectrum.quadratic), [cubic](../../explainer/index.html#proof/ClockNetwork.Spectrum.degree_three), [quartic](../../explainer/index.html#proof/ClockNetwork.Spectrum.degree_four) and [quintic](../../explainer/index.html#proof/ClockNetwork.Spectrum.degree_five) arguments use exact identities. For all six factors the intervals are disjoint from each other and from the five integers. The resulting [ordered list](../../explainer/index.html#proof/ClockNetwork.Spectrum.ordered) is [exhaustive](../../explainer/index.html#proof/ClockNetwork.Spectrum.indexed). No floating-point comparison enters the count.
+
+**Files** [ClockSpectrumVieta.lean](ClockSpectrumVieta.lean) · [ClockSpectrumCubics.lean](ClockSpectrumCubics.lean) · [ClockSpectrumDeflation.lean](ClockSpectrumDeflation.lean) · [ClockSpectrumIntervals.lean](ClockSpectrumIntervals.lean) · [ClockSpectrumRootA.lean](ClockSpectrumRootA.lean) · [ClockSpectrumRootB.lean](ClockSpectrumRootB.lean) · [ClockSpectrumRootC.lean](ClockSpectrumRootC.lean) · [ClockSpectrumRootD.lean](ClockSpectrumRootD.lean) · [ClockSpectrumRootE.lean](ClockSpectrumRootE.lean) · [ClockSpectrumRootF.lean](ClockSpectrumRootF.lean) · [ClockSpectrumList.lean](ClockSpectrumList.lean)
+
+## 190. Recover the old endpoints and center the new list
+
+The second entry is [exactly the gap](../../explainer/index.html#proof/ClockNetwork.Spectrum.second_level) from the original preparation estimate. The final entry [agrees with the operator norm](../../explainer/index.html#proof/ClockNetwork.Spectrum.last_level) from the coupling budget. Their approximate values are 0.133802 and 5.917286.
+
+Write $\kappa_i$ for the 28 ordered values, counting each once. The six nonlinear factors and five integer roots give
+$$
+ \sum_i\kappa_i=70,\qquad
+ \sum_i\kappa_i^2=264.
+$$
+For interaction strength $a$, a [change of origin](../../explainer/index.html#proof/ClockNetwork.Spectrum.any_origin) gives
+$$
+ \begin{aligned}
+ &\sum_i(a\kappa_i-c)^2\\
+ &\quad=89a^2+28(5a/2-c)^2.
+ \end{aligned}
+$$
+The [minimum](../../explainer/index.html#proof/ClockNetwork.Spectrum.centered) is $89a^2$. This computation counts **distinct labels**. It cannot simply replace the sum over basis vectors in the [previous implementation](../../explainer/index.html#emergence/181). A physical reference using this smaller list would have to treat repeated eigenspaces together and account for the free energy as well.
+
+### Independent matrix check
+
+The [program](../../explainer/index.html#check/time/check_clock_spectrum) forms all eight real blocks and checks their characteristic coefficients by integer traces. It then constructs the original complex matrices with both definite and superposed source choices. For bank dimension $N$ the device dimension is $m=dN^2$. Choosing a perpendicular source multiplies the number of copies by $d-1$, and choosing a perpendicular device by $m-1$. Parallel choices contribute one copy. The program compares the full sorted list **with** these multiplicities.
+
+At dimensions 256, 576 and 1,944 every eigenvalue agrees. These examples include two and three ticks. At one tick and bank dimension one, the numerical count is six. With a spare bank state it rises to nine. The one-tick examples illustrate why a proof of equality for arbitrary banks needs a size hypothesis.
+
+**Files** [ClockSpectrumMoments.lean](ClockSpectrumMoments.lean) · [ClockSpectrumExtrema.lean](ClockSpectrumExtrema.lean) · [check_clock_spectrum.py](check_clock_spectrum.py)

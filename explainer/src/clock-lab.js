@@ -1594,5 +1594,63 @@ function createClockLab(clocks) {
     render();
   }
   finiteReference();
+
+  function preparationSpectrum() {
+    // Rounded from disjoint rational intervals in ClockSpectrumRootA through RootF.
+    const energy=[0, 0.1338017375, 0.2499636075, 0.2944363122, 0.3895001531, 0.4022648119, 0.8299135134,
+      1, 1.1002348297, 1.2397938864, 1.5601448592, 1.680449195, 2, 2.5403538163,
+      2.574348886, 2.6888921825, 3, 3.210755881, 3.2204479519, 3.6646012327, 3.670842973,
+      4, 4.4811943041, 4.6554423815, 4.8889997946, 5.2268196828, 5.3795120147, 5.9172859931];
+    // A block is specified by the sum of the source costs and the device cost.
+    const roots=[[0,6,12,15,22], [1,7,12,17,23], [2,8,13,18,24],
+                 [3,9,14,19,25], [4,10,16,20,26], [5,11,16,21,27]];
+    const rank=get("spectrumRank"), ticks=get("spectrumTicks");
+    const fmt=n=>n.toLocaleString("en-US");
+    let extra=0;
+    function render() {
+      const i=+rank.value-1, d=+ticks.value, n=d+extra, m=d*n*n;
+      const X=k=>48+10.35*k, Y=k=>46+27*k;
+      let allowed=0, forbidden=0;
+      const matches=[];
+      const rows=ints(8).map(k=>{
+        const p=(k>>2)&1, q=(k>>1)&1, r=k&1;
+        const word=k.toString(2).padStart(3,"0");
+        const copies=(d-1)**(p+q)*(m-1)**r;
+        const good=roots[2*(p+q)+r];
+        const bad=[1+p+q,1+q,1+p].map(x=>energy.indexOf(x));
+        const hits=Number(good.includes(i)), cost=bad.filter(x=>x===i).length;
+        allowed+=hits*copies;
+        forbidden+=cost*copies;
+        if (hits+cost) matches.push(word);
+        const dots=good.map(j=>`<circle cx="${X(j)}" cy="${Y(k)-4.8}" r="4" fill="var(--sea)"/>`).join("");
+        const penalties=Array.from(new Set(bad),j=>`<path d="M${X(j)} ${Y(k)+.5}l4.5 4.5-4.5 4.5-4.5-4.5z" fill="var(--rust)"/>`).join("");
+        return `<g data-spectrum-row="${word}">
+          <rect x="0" y="${Y(k)-13}" width="336" height="26" rx="3" fill="${hits+cost ? "#d5e9df" : k%2 ? "#e9f0ec" : "#f7faf8"}"/>
+          <text x="20" y="${Y(k)+5}">${word}</text>${dots}${penalties}</g>`;
+      }).join("");
+      const marks=[0,3,7,11,15,19,23,27].map(j=>`<text x="${X(j)}" y="267">${j+1}</text>`).join("");
+      set("spectrumIndex",i+1);
+      set("spectrumD",d);
+      set("spectrumEnergy",energy[i].toFixed(6));
+      set("spectrumCount",fmt(allowed+forbidden));
+      set("spectrumDim",fmt(8*d*d*m));
+      set("spectrumSize",energy.length);
+      set("spectrumTask",`Each bank has ${n} states. The two banks and the pointer give ${fmt(m)} device states.${extra ? " The spare states participate in the energy test." : ""}`);
+      set("spectrumStatus",(matches.length===1?"Row ":"Rows ")+matches.join(", "));
+      set("spectrumWhy",`At this energy the legal words contribute ${fmt(allowed)} ${allowed===1?"state":"states"} and the forbidden words contribute ${fmt(forbidden)}.${i===0?" The ground state is unique.":""}`);
+      set("spectrumRule",`Each 1 in the first two places multiplies the number of copies by ${d-1}. A 1 in the last place multiplies it by ${fmt(m-1)}. The list of energies stays fixed. Its mean is 2.5 when each energy counts once.`);
+      each("[data-energy-rank]",btn=>btn.setAttribute("aria-pressed",String(+btn.dataset.energyRank===i+1)));
+      each("[data-bank-extra]",btn=>btn.setAttribute("aria-pressed",String(+btn.dataset.bankExtra===extra)));
+      get("spectrumChart").innerHTML=`<title id="spectrumTitle">Energy ${energy[i].toFixed(6)} in ${matches.join(", ")}. Multiplicity ${allowed+forbidden}.</title>
+        <text x="170" y="19">Three penalties per row</text>
+        ${rows}<rect x="${X(i)-5.15}" y="31" width="10.3" height="219" stroke="var(--deep)" stroke-width="1.4" rx="3" fill="none"/>
+        ${marks}<text x="183" y="285">Energy number</text>`;
+    }
+    each("[data-energy-rank]",btn=>btn.onclick=()=>{rank.value=btn.dataset.energyRank;render();});
+    each("[data-bank-extra]",btn=>btn.onclick=()=>{extra=+btn.dataset.bankExtra;render();});
+    ticks.oninput=rank.oninput=render;
+    render();
+  }
+  preparationSpectrum();
   return show;
 }

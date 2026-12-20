@@ -1010,3 +1010,33 @@ time	ClockReservoirSandwich	3,4,12,13,14	Combine the necessary and sufficient va
 time	ClockReservoirCutoff	3,4,12,13,14	Prove monotone improvement and turn adjacent checks into a first-success theorem.	Applies to the explicit ladder recipe.
 time	ClockReservoirSix	3,4,12,13,14	Certify the first lengths and the corresponding variance factors for the six-tick games.	The absolute shortfall is 0.0001.
 time	ClockReservoirPhysical	3,4,12,13,14	Verify both length thresholds using the full ten-ring system at fixed private terms.	This theorem does not identify the least dimension over other designs.
+time	ClockSpectrumIndex	3,4,12,13,14	Prove exactly 28 distinct preparation energies at two or more ticks.	The uncoupled bank energy is excluded. A one-tick device may lack some levels.
+time	ClockSpectrumTransport	3,4,12,13,14	Remove the controlled gates by an invertible change of basis on all words.	The two side controls must commute on all states.
+time	ClockSpectrumFiber	3,4,12,13,14	Compute the contribution of one legal edge after undoing its unitary.	The tested device direction is arbitrary.
+time	ClockSpectrumPenalty	3,4,12,13,14	Reduce the initial projection and forbidden-word tests.	The initial state must be normalized.
+time	ClockSpectrumCommon	3,4,12,13,14	Sum all nine common tests on a transported cell.	Private penalties are added separately.
+time	ClockSpectrumSheet	3,4,12,13,14	Superpose the transported cells with general source amplitudes.	This step handles the graph and initialization.
+time	ClockSpectrumSources	3,4,12,13,14	Pass the source projection through a ready wire.	Both legal and forbidden words must be included.
+time	ClockSpectrumBlocks	3,4,12,13,14	Obtain the eight-dimensional word action and weak eigenvalue equations.	Each of the three directions has a definite projection cost.
+time	ClockSpectrumSplit	3,4,12,13,14	Split a nonzero test into parallel and perpendicular parts.	At each step at least one overlap must survive.
+time	ClockSpectrumComplete	3,4,12,13,14	Find a nonzero word eigenvector for every full eigenvalue.	Does not require any overlap with the prepared ray.
+time	ClockSpectrumSecular	3,4,12,13,14	Prove necessity and sufficiency even for zero amplitude on the final word.	Uses the specific five-edge graph.
+time	ClockSpectrumSystem	3,4,12,13,14	Write the five coupled scalar equations and the three separate penalties.	The order of the two middle words matters when their costs differ.
+time	ClockSpectrumCharacteristic	3,4,12,13,14	Classify the legal roots and possible exceptional energies.	The legal polynomial alone describes the legal block.
+time	ClockSpectrumSynthesis	3,4,12,13,14	Lift a solution of the scalar equations through the physical writes.	The adjoint signs agree because the edges are undirected in the energy.
+time	ClockSpectrumOccupied	3,4,12,13,14	Guarantee nonvanishing product modes in the full space.	Both projection costs need two or more available directions.
+time	ClockSpectrumPresence	3,4,12,13,14	Realize every legal root for every normalized pair of sources.	Equality in this direction assumes at least two ticks.
+time	ClockSpectrumFactors	3,4,12,13,14	Factor all eight secular expressions and prove the exact root test.	The list alone gives only an upper bound on its distinct roots.
+time	ClockSpectrumVieta	3,4,12,13,14	Establish the root test and moments for a monic quadratic.	The two roots are ordered.
+time	ClockSpectrumCubics	3,4,12,13,14	Deflate a cubic and derive its first two root moments.	All three roots are real and distinct.
+time	ClockSpectrumDeflation	3,4,12,13,14	Extend the deflation proof to degrees four and five.	Ordered root witnesses are required.
+time	ClockSpectrumIntervals	3,4,12,13,14	Use intermediate values in disjoint rational intervals.	Each use checks both endpoint signs.
+time	ClockSpectrumRootA	3,4,12,13,14	Isolate the three roots of the unpinned cubic.	Does not include the two linear factors.
+time	ClockSpectrumRootB	3,4,12,13,14	Isolate the three roots of the cubic for the initial penalty.	The first positive energy comes from this list.
+time	ClockSpectrumRootC	3,4,12,13,14	Isolate five roots for one charged source and the aligned device.	The same polynomial applies to either source.
+time	ClockSpectrumRootD	3,4,12,13,14	Isolate five roots for one charged source and the perpendicular device.	Source exchange repeats these roots.
+time	ClockSpectrumRootE	3,4,12,13,14	Isolate four roots with both sources charged and the device aligned.	A separate linear factor gives three.
+time	ClockSpectrumRootF	3,4,12,13,14	Isolate the three roots of the cubic with all three costs active.	The largest energy comes from this list.
+time	ClockSpectrumList	3,4,12,13,14	Order all 28 energies strictly using rational intervals.	The result counts distinct values with no multiplicities.
+time	ClockSpectrumMoments	3,4,12,13,14	Compute the unweighted list moments and the optimum common origin.	This is a sum over distinct labels, independent of degeneracy.
+time	ClockSpectrumExtrema	3,4,12,13,14	Match the smallest positive and largest entries to the earlier gap and norm.	The free bank Hamiltonian is excluded.
