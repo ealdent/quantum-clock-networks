@@ -9402,3 +9402,65 @@ $$
 The exact minimum is open here. The charge is maximum query depth. A guarantee on expected stopping time would require a further argument. The result assumes a fixed calibration with an exactly known frequency ratio.
 
 **Files** [ClockDualToneScales.lean](ClockDualToneScales.lean) · [ClockDualToneCounts.lean](ClockDualToneCounts.lean) · [ClockDualToneLaw.lean](ClockDualToneLaw.lean)
+
+## 403. Read direction from four numbers
+
+At the [four settings](../../explainer/index.html#emergence/400) let $w_{j0},w_{j1}$ be the observed fractions of yes answers for channel $j$. The subscript 0 means no offset and 1 means a quarter cycle of that channel. Form two complex numbers
+$$
+ z_j=(2w_{j0}-1)+i(1-2w_{j1}).
+$$
+For the known reduced positive ratio $r=p/q$, calculate
+$$
+ S=\sin(q\beta)\,
+    \operatorname{Im}\!\left(z_1^q\,\overline{z_0^p}\right).
+$$
+Report forward precisely when $S>0$. A tie goes to reverse. The [guarantee](../../explainer/index.html#proof/ClockNetwork.ToneRead.decide_direction) excludes ties within its error budget at positive $\delta$.
+
+For exact forward data, [the two numbers](../../explainer/index.html#proof/ClockNetwork.ToneRead.exact_vector) are $e^{it}$ and $e^{i(rt+\beta)}$. For reverse data they are the conjugates. Since $qr=p$, the product cancels the unknown date. The score is $\sin^2(q\beta)$ forward and its negative backward. At zero mismatch the score vanishes in either direction. This is the [balanced product principle](../../explainer/index.html#emergence/388) in a form requiring no search over origins.
+
+**Files** [ClockToneReadComponents.lean](ClockToneReadComponents.lean) · [ClockToneReadProduct.lean](ClockToneReadProduct.lean) · [ClockToneReadDecision.lean](ClockToneReadDecision.lean)
+
+## 404. How much can an estimated phase turn?
+
+Suppose each probability estimate is within $\sin(\delta)/3$ of its true value, where $0<\delta\le\pi/2$. Each Cartesian component in the [phase estimate](../../explainer/index.html#emergence/403) moves by at most twice that amount. Thus the complex error has modulus at most
+$$
+ \frac{\sqrt{8}}{3}\sin\delta<\sin\delta.
+$$
+Rotate a single exact phase to one. The [error disk](../../explainer/index.html#proof/ClockNetwork.ToneRead.disk) lies in the right half-plane. If the estimate has argument $e$ after rotation, the perpendicular distance from one to its line is $|\sin e|$. Thus $|e|<\delta$ and the estimated magnitude is strictly positive. This reasoning never subtracts two principal arguments across their branch cut.
+
+For the two phase errors, the error angle in the product is bounded by
+$$
+ |q e_1-p e_0|<(p+q)\delta=A(q\beta).
+$$
+The right side is the distance to the nearest sine zero. The sine [cannot change sign](../../explainer/index.html#proof/ClockNetwork.ToneRead.same_sign) without reaching such a zero. The measured magnitudes only supply a positive multiplier. This verifies the decision rule on the entire error box, including its corners.
+
+**Files** [ClockToneReadDisk.lean](ClockToneReadDisk.lean) · [ClockToneReadSpin.lean](ClockToneReadSpin.lean)
+
+## 405. A pair with no local date
+
+Give each half of a device two qubits. Label the four basis states by bits $i=(i_0,i_1)$. Put energies $E_i=i_0+r i_1$ on the first half and $-E_i$ on the second. A common energy shift on the second half can make its levels nonnegative. Encode the logical basis by $V|i\rangle=|i,i\rangle$. Write
+$$
+ \begin{aligned}
+ b(x)&=\frac{|0\rangle+e^{ix}|1\rangle}{\sqrt2},\\
+ v&=b(t)\otimes b(rt+\beta).
+ \end{aligned}
+$$
+Prepare $|\Psi\rangle=Vv$. Each populated joint component has total energy zero. The [stationarity proof](../../explainer/index.html#proof/ClockNetwork.ToneRead.fixed) holds even at ratios with extra degeneracies. The relative phases between those components still contain the origin and calibration. Across the two halves this is a product of two entangled pairs with phases.
+
+What can a holder learn from one half? For **every** local operator $M$ the [expectation](../../explainer/index.html#proof/ClockNetwork.ToneRead.marginal) on either half is the real part of $\operatorname{tr}(M)/4$. Off-diagonal terms disappear because the corresponding partner vectors are orthogonal. Each remaining component has weight $1/4$. A local observer with many independent copies still receives the same maximally mixed state at every origin. The information is in correlations.
+
+**Files** [ClockToneReadQubit.lean](ClockToneReadQubit.lean) · [ClockToneReadBank.lean](ClockToneReadBank.lean) · [ClockToneReadPartners.lean](ClockToneReadPartners.lean) · [ClockToneReadPrivate.lean](ClockToneReadPrivate.lean)
+
+## 406. What fixes the direction of the dial?
+
+Apply the relative phase $U_s$ on the first half, multiplying component $i$ by $e^{i E_i s}$. It preserves norm, has inverse $U_{-s}$ and commutes with total energy. On the [encoded family](../../explainer/index.html#emergence/405) it takes $t$ to $t+s$. Test logical bit $j$ against $b(0)$ while leaving the other bit alone. Call that logical projection $Q_j$. The actual joint observable is
+$$
+ D_j(s)=U_s^\dagger V Q_j V^\dagger U_s.
+$$
+The [physical theorem](../../explainer/index.html#proof/ClockNetwork.ToneRead.physical) proves sharpness and conservation on the **entire** joint space. A component outside the code contributes zero yes probability. No favorable outcome has been selected. On the prepared state the two probabilities are exactly $(1+\cos(t+s))/2$ and $(1+\cos(r(t+s)+\beta))/2$.
+
+Ask for $s$. The device might use $s$ or $-s$ consistently. The [four-number decoder](../../explainer/index.html#emergence/403) can identify which convention it uses given a known $\beta$ with positive mismatch. The [finite-trial guarantee](../../explainer/index.html#proof/ClockNetwork.ToneRead.certified) uses fresh copies for the four settings. These are joint measurements and externally specified offsets. The state stays fixed under its total Hamiltonian.
+
+There is a [symmetry](../../explainer/index.html#proof/ClockNetwork.ToneRead.mirror) even with infinite data. Negate the preparation phase $\beta$, negate the origin $t$ and reverse the sign of the dial together. Every probability stays unchanged. Calibrating the source fixes a convention against which an intervention can be read. These measurements alone cannot select a preferred future.
+
+**Files** [ClockToneReadShift.lean](ClockToneReadShift.lean) · [ClockToneReadDetector.lean](ClockToneReadDetector.lean) · [ClockToneReadPhysical.lean](ClockToneReadPhysical.lean)
