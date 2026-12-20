@@ -14923,3 +14923,69 @@ Their combined trace is at most $2ab$, even when one mean is zero. The [signed c
 The arithmetic relies on independent frame choices. A shared unknown basis across the two experiments can carry correlations that cannot be removed one side at a time.
 
 **Files** [ClockParityReadMean.lean](ClockParityReadMean.lean) · [ClockParityReadSplit.lean](ClockParityReadSplit.lean) · [ClockParityReadLift.lean](ClockParityReadLift.lean) · [ClockParityReadBound.lean](ClockParityReadBound.lean)
+
+## 675. Shuffling the clock readings together
+
+Two laboratories each receive three independent [stationary clock pairs](../../explainer/index.html#emergence/602). Each laboratory uses a normalized pure logical source. It has three real delay settings $d_0,d_1,d_2$ and an unknown origin. A hidden sign chooses between those delays and their negatives. The two sources, scales, schedules, origins and energy-preserving frames can differ. The basis change is common within each triple. The comparison question is **do the signs agree?**
+
+Suppose the apparatus presents the ports in an unknown order. It preserves which reading on the left corresponds to which on the right. Equivalently, it applies one permutation to both triples. The observer can number the three connections arbitrarily.
+
+### What survives
+
+For a given laboratory, call the imaginary cyclic trace of the three logical projections $m$. The [cycle meter](../../explainer/index.html#emergence/615) has a signed response proportional to $m$. Write its best individual bias as
+$$
+ a=2|m|/\sqrt3.
+$$
+Its two output names are calibrated using the sign of $m$. A cyclic shift preserves $m$. Interchanging any two ports negates it. This [exhausts all six permutations](../../explainer/index.html#proof/ClockNetwork.RelativeClock.shuffle). Negating the delays [also negates the mark](../../explainer/index.html#proof/ClockNetwork.RelativeClock.relabel).
+
+If the true sign is $\sigma$ and the permutation parity is $\pi$, each in $\{+1,-1\}$, the calibrated meter has [mean](../../explainer/index.html#proof/ClockNetwork.RelativeClock.calibrated) $\sigma\pi a$ for answers encoded as $\pm1$. At zero mark it has zero mean. Both laboratories acquire the same unknown parity factor when the correspondence is kept.
+
+**Files** [ClockRelativeClockShuffle.lean](ClockRelativeClockShuffle.lean) · [ClockRelativeClockFrame.lean](ClockRelativeClockFrame.lean) · [ClockRelativeClockMeter.lean](ClockRelativeClockMeter.lean)
+
+## 676. An optimal comparison with no named first port
+
+Use the two calibrated cycle meters and answer yes when their outcomes agree. Write $a,b$ for the best single-triple biases in a known ordering. With preserved correspondence the exact optimal success is
+$$
+ \boxed{\tfrac12+\tfrac12 ab}.
+$$
+This [single joint effect](../../explainer/index.html#proof/ClockNetwork.RelativeClock.conserved) respects the additive energy in each bank separately. The common parity sign squares to one. In fact, the [same performance](../../explainer/index.html#proof/ClockNetwork.RelativeClock.aligned) holds for any two permutations of **equal parity**, even if their cyclic shifts differ. The formula holds separately at every sign pair, for every origin and frame. Calibration uses the individual marks before shuffling.
+
+### Why it is optimal
+
+With equal prior on the four sign pairs, no joint detector can do better in the worst pair of frames. Even if the observer learns the permutations, the [single-triple ceiling](../../explainer/index.html#proof/ClockNetwork.RelativeClock.ceiling) applies and [shuffling preserves its magnitude](../../explainer/index.html#proof/ClockNetwork.RelativeClock.shuffled). Apply the [comparison bound](../../explainer/index.html#emergence/674) with independent frame groups. The [upper bound](../../explainer/index.html#proof/ClockNetwork.RelativeClock.adverse) supplies a pair of actual conserving frames. Since a guarantee at each sign also bounds the average, the [optimum](../../explainer/index.html#proof/ClockNetwork.RelativeClock.optimum) holds for either criterion.
+
+A strict advantage is possible [exactly when both marks are nonzero](../../explainer/index.html#proof/ClockNetwork.RelativeClock.criterion). The signs here are reversals of supplied schedules. Agreement of those signs alone gives neither a rate comparison nor a physical choice of future.
+
+**Files** [ClockRelativeClockCompare.lean](ClockRelativeClockCompare.lean) · [ClockRelativeClockOptimal.lean](ClockRelativeClockOptimal.lean)
+
+## 677. Which piece of the wiring matters?
+
+Use centered triples $(-s,0,s)$. Exchanging the two endpoints [negates all three delays](../../explainer/index.html#proof/ClockNetwork.RelativeClock.flip). A simultaneous exchange on the two banks with both signs flipped produces the [identical joint density matrix](../../explainer/index.html#proof/ClockNetwork.RelativeClock.same_input). This equality holds even with the frames and origins fixed. No measurement can uniformly name the absolute signs from that input. The relation between the signs survives.
+
+Now allow the right-hand endpoints to be exchanged **independently**. This flips the correct answer while preserving the input after a change of sign. For any detector the [equal-prior scores](../../explainer/index.html#proof/ClockNetwork.RelativeClock.hidden) under the two wirings sum to one. At least one wiring gives [at most chance](../../explainer/index.html#proof/ClockNetwork.RelativeClock.independent). Only the right-hand triple needs to be centered for this obstruction.
+
+### What information did the comparison use?
+
+A common ordering can be completely unknown. Its parity must still be correlated across banks. The experiment does not derive the correspondence, prepare the six input pairs autonomously, or establish that a sequence of interventions took place. It isolates one piece of ordering information sufficient for a measurable relative direction.
+
+**Files** [ClockRelativeClockReverse.lean](ClockRelativeClockReverse.lean)
+
+## 678. How much wiring uncertainty can the comparison tolerate?
+
+Draw the two permutations jointly, independently of the two true signs, from any finite lottery. Let $e$ be the probability that their parities disagree. Unknown origins and frames may depend on the lottery ticket. The observer never sees the ticket. The [exact success of the comparison](../../explainer/index.html#proof/ClockNetwork.RelativeClock.attenuated) is
+$$
+ \tfrac12+(1-2e)\tfrac{ab}{2}.
+$$
+Every mismatch reverses the useful bias. A ten percent chance of a mismatch retains eighty percent of the advantage over chance.
+
+### If the observer only knows an upper bound
+
+Let $e\le\delta$. With a centered right-hand triple, the [optimal guaranteed success](../../explainer/index.html#proof/ClockNetwork.RelativeClock.robust) is
+$$
+ \tfrac12+\max(1-2\delta,0)\tfrac{ab}{2}.
+$$
+Below one half, use the agreement measurement. At and above one half, [a fair coin](../../explainer/index.html#proof/ClockNetwork.RelativeClock.fair) guarantees chance. To see that the guarantee cannot be improved, consider only two possible tickets. Keep the right-hand wiring intact or swap its endpoints. Use swap probability $\min(\delta,1/2)$. The [exact reversal identity](../../explainer/index.html#proof/ClockNetwork.RelativeClock.degrade) applies to **any** joint detector. At the adverse frames from the noiseless proof it gives the [matching ceiling](../../explainer/index.html#proof/ClockNetwork.RelativeClock.worst).
+
+This threshold concerns a bound on the unknown error rate. If a parity reversal is known with certainty the observer can simply swap the names of the answers.
+
+**Files** [ClockRelativeClockLottery.lean](ClockRelativeClockLottery.lean) · [ClockRelativeClockNoise.lean](ClockRelativeClockNoise.lean) · [ClockRelativeClockRobust.lean](ClockRelativeClockRobust.lean)

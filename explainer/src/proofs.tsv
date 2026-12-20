@@ -2590,3 +2590,12 @@ time	ClockParityReadMean	3,4,12,13,14	What limits the information in an invarian
 time	ClockParityReadSplit	3,4,12,13,14	Why can the signed matrix be split into two positive terms?	The spectral expansion gives equal trace and bounds both masses by the single-experiment bias.
 time	ClockParityReadLift	3,4,12,13,14	Does the bound use a physically unavailable averaged input?	A linear score with a fixed auxiliary system has an actual frame no better than the mixture.
 time	ClockParityReadBound	3,4,12,13,14	Can joint effects exploit the negative terms?	Positivity and the trace bounds control both surviving products even at zero bias.
+time	ClockRelativeClockShuffle	3,4,12,13,14	How can a detector use an arbitrary numbering of the connections?	The imaginary cycle trace picks up one parity sign and one orientation sign.
+time	ClockRelativeClockFrame	3,4,12,13,14	How do the unknown bases act on the stationary pairs?	The same conserving frame acts at all three ports of a bank and defines a compact action.
+time	ClockRelativeClockMeter	3,4,12,13,14	What does one meter report after a shuffle?	The mean is the product of the orientation sign, the shuffle parity and a nonnegative bias.
+time	ClockRelativeClockCompare	3,4,12,13,14	What if the two shuffles differ by a cycle?	The product cancels equal parities and gives a separate guarantee for each true pair of signs.
+time	ClockRelativeClockOptimal	3,4,12,13,14	Could an unrestricted joint effect improve on the two cycle meters?	The comparison bound is sharp at every pair of origins, with worst-case independent energy-preserving frames.
+time	ClockRelativeClockReverse	3,4,12,13,14	Can an absolute direction be inferred from the same records?	Endpoint swaps reverse centered calendars exactly, separating shared from independent scrambling.
+time	ClockRelativeClockLottery	3,4,12,13,14	What happens when the wiring is random?	The exact comparator bias is multiplied by one minus twice the parity error rate.
+time	ClockRelativeClockNoise	3,4,12,13,14	Can a collective strategy correct a random endpoint swap?	A two-ticket mixture gives an exact affine identity for every joint effect on the two triples.
+time	ClockRelativeClockRobust	3,4,12,13,14	What is the optimum with only an upper bound on mismatches?	The minimax comparison reaches chance at a half-error allowance when the second triple is centered.
