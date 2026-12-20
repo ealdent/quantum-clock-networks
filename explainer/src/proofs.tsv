@@ -2350,3 +2350,12 @@ time	ClockFullPeriodRate	3,4,12,13,14	Is the guaranteed advantage positive in ev
 time	ClockFullPeriodMissing	3,4,12,13,14	Does a gap elsewhere on the cycle help an observer?	A common translation puts any omitted residue last without changing either Gram matrix.
 time	ClockFullPeriodSchedule	3,4,12,13,14	Which schedules work for a pair of periodic records first separated by one full period?	Surjectivity onto the residues is necessary and sufficient.
 time	ClockFullPeriodResult	3,4,12,13,14	Can a d-dimensional unitary clock demand d plus one distinct positions?	An explicit normalized source and unitary require every residue, even with arbitrary repetition and joint readout.
+time	ClockRayBasisWindow	3,4,12,13,14	Can both the observation span and number of samples be bounded at once?	At most d plus one readings among the first 2d minus one dates, with a comparison set fixed by the first orbit.
+time	ClockRayBasisPhase	3,4,12,13,14	Why does a shared overlap fix the relative phase?	Two unitary transformations agreeing on the same rays must have identical phase ratios across nonorthogonal neighbors.
+time	ClockRayBasisSpan	3,4,12,13,14	How far does agreement on projectors extend?	A connected selection determines the action on every ray of its complex linear span.
+time	ClockRayBasisGrow	3,4,12,13,14	How can we extract a connected selection from the actual list?	Add independent overlapping vectors until every remaining vector is inside the span or orthogonal to it.
+time	ClockRayBasisSplit	3,4,12,13,14	Can disconnected pieces exhaust more than the rank?	The parts are orthogonal, and their dimensions are bounded in sum by the input rank.
+time	ClockRayBasisSelect	3,4,12,13,14	Can a single subset determine the projective action on the whole list?	A selection of at most the rank suffices for every pair of unitaries.
+time	ClockRayBasisTest	3,4,12,13,14	What if different subsets use different aligning unitaries?	Any one alignment of the comparison set agrees on all listed projectors with each of the local alignments.
+time	ClockRayBasisResult	3,4,12,13,14	Does the same choice work for any alternative pure list?	At most the rank of the first list plus one label gives a successful test whenever any test works.
+time	ClockRayBasisSharp	3,4,12,13,14	Can either of these cardinality bounds be reduced?	The cyclic family saturates the rank bound for the comparison set and the rank plus one bound for the full witness.

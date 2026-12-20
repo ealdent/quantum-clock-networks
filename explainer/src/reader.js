@@ -137,7 +137,8 @@
     [584, "How many dates?"], [585, "Local matches"], [586, "Repeat phases"], [587, "Hidden start"],
     [588, "Sharp window"], [589, "Earlier dates"], [590, "Three dates"], [591, "Endpoint signal"],
     [592, "Overlapping dates"], [593, "A scalar per lag"], [594, "Enough triangles"],
-    [595, "Every position"], [596, "Full turn"], [597, "Missing position"]
+    [595, "Every position"], [596, "Full turn"], [597, "Missing position"],
+    [598, "Readings and span"], [599, "Choose labels"], [600, "One more label"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

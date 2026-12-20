@@ -13365,3 +13365,65 @@ If every residue occurs, a basis matching the schedule would restrict to one mat
 The [clock theorem](../../explainer/index.html#proof/ClockNetwork.FullPeriod.full) supplies both physical directions of the comparison under the specified unitary model. A successful test exists that respects every identical additive single-port energy law. With a missing date even an unrestricted effect cannot guarantee an advantage. Neither the order of the labels nor the time step has been inferred from an unlabelled collection of systems.
 
 **Files** [ClockFullPeriodMissing.lean](ClockFullPeriodMissing.lean) · [ClockFullPeriodSchedule.lean](ClockFullPeriodSchedule.lean) · [ClockFullPeriodResult.lean](ClockFullPeriodResult.lean)
+
+## 598. How many readings must the detector keep?
+
+**Two sharp bounds.** If a $d$-dimensional pure unitary clock, $d\ge2$, ever reveals its direction in a common unknown frame, one can use
+* at most $d+1$ distinct labelled readings,
+* all taken from the first $2d-1$ dates, including zero.
+
+The [joint guarantee](../../explainer/index.html#proof/ClockNetwork.RayBasis.sign) holds without a nonzero-neighbor assumption. It says that a nonreal permutation product on some such selection is necessary and sufficient. Even a successful schedule with repeats or dates very far in the future [can be replaced](../../explainer/index.html#proof/ClockNetwork.RayBasis.any_dates) for purposes of obtaining a strict advantage.
+
+| What is scarce? | Uniform bound | Example attaining it |
+| --- | --- | --- |
+| Time span in integer steps | $2d-2$ | [Delayed path](../../explainer/index.html#emergence/588) |
+| Number of readings | $d+1$ | [Wang–Guo cycle](../../explainer/index.html#emergence/595) |
+| Span when neighbors overlap | $d$ | [Immediate return](../../explainer/index.html#emergence/592) |
+
+The three guarantees concern **existence of a positive signal**. The scores need not be preserved by shortening a schedule. Sharpness is separate for each column of costs. The examples need not reach the two general worst cases simultaneously.
+
+### One selection before comparing clocks
+
+The [stronger statement](../../explainer/index.html#proof/ClockNetwork.RayBasis.within) fixes up to $d$ labels using just the first model. For **each** competing homogeneous pure orbit, if a difference can be detected, there is a successful measurement on these labels plus one label from the same window. The extra label and detector can depend on the alternative. The proposed test may require fresh preparations to try different extra labels. It does not identify an unknown model from one shot.
+
+**Files** [ClockRayBasisWindow.lean](ClockRayBasisWindow.lean)
+
+## 599. How a few labels determine all the rays
+
+Take any finite labelled list of normalized vectors $f_i$, with no requirement of time evolution. Only their projectors matter. Suppose two candidate unitary transformations $U,V$ agree on the projectors of certain labels.
+
+### One phase for each connected group
+
+On each such vector, [there is a phase](../../explainer/index.html#proof/ClockNetwork.RayBasis.single_phase)
+$$
+ Uf_i=a_i Vf_i,\qquad |a_i|=1 .
+$$
+Unitarity preserves the inner product. If $\langle f_i,f_j\rangle\ne0$ then [$a_i=a_j$](../../explainer/index.html#proof/ClockNetwork.RayBasis.equalize). Thus adjoining an overlapping vector to a group that already shares one phase [keeps that property](../../explainer/index.html#proof/ClockNetwork.RayBasis.attach). The phase relation extends by linearity. The two transformations now agree on **all projectors in the span** of that group, [including superpositions](../../explainer/index.html#proof/ClockNetwork.RayBasis.fixes).
+
+### Select from the actual list
+
+Start with one label. As long as possible, add a vector outside the current span that overlaps a selected vector. Each choice [increases the dimension](../../explainer/index.html#proof/ClockNetwork.RayBasis.cost) by at least one. In a [maximal selection](../../explainer/index.html#proof/ClockNetwork.RayBasis.grow) any remaining vector outside its span must be orthogonal to every chosen vector.
+
+Set aside all labels inside this span, including dependent copies, and repeat on the rest. The next span is orthogonal to the first. Their [dimensions add](../../explainer/index.html#proof/ClockNetwork.RayBasis.budget) within the rank of the original family. By [finite induction](../../explainer/index.html#proof/ClockNetwork.RayBasis.select) the union $S$ of all selections has size at most that rank. Two unitaries agreeing on these projectors agree on the entire list.
+
+This uses the connected spanning-set principle of Mayer and Knill (1805.04491, Theorem 1). Here a separate phase is allowed on each orthogonal group. No listed vector mixes groups, so that freedom is harmless for this comparison.
+
+**Files** [ClockRayBasisPhase.lean](ClockRayBasisPhase.lean) · [ClockRayBasisSpan.lean](ClockRayBasisSpan.lean) · [ClockRayBasisGrow.lean](ClockRayBasisGrow.lean) · [ClockRayBasisSplit.lean](ClockRayBasisSplit.lean) · [ClockRayBasisSelect.lean](ClockRayBasisSelect.lean)
+
+## 600. One extra label is enough to expose a mismatch
+
+Let $f,g$ be two normalized pure lists with the same labels. Let $r$ be the span dimension of $f$. Choose [the subset](../../explainer/index.html#emergence/599) $S$ using $f$ alone. The following statement holds for every $g$.
+
+### Local matches imply a global match
+
+Suppose for each label $i$ some unitary $V_i$ carries the projectors of $f$ to those of $g$ on $S\cup\{i\}$. Choose any one such unitary $U$. Both $U$ and $V_i$ agree on $S$. Thus they agree on **every** listed projector of $f$. In particular $U$ works at $i$. This gives [one global match](../../explainer/index.html#proof/ClockNetwork.RayBasis.local_to_global). The empty list matches trivially.
+
+The [decision criterion](../../explainer/index.html#emergence/580) turns this into a [comparison theorem](../../explainer/index.html#proof/ClockNetwork.RayBasis.universal). When the full lists are distinguishable for every common frame using one measurement, some $S\cup\{i\}$ already is. Conversely a mismatch on this subset precludes a global match.
+
+### Sharpness and the prior word bound
+
+One may use [a product on at most $r+1$ labels](../../explainer/index.html#proof/ClockNetwork.RayBasis.products). For conjugate Gram matrices, look for [a nonreal product](../../explainer/index.html#proof/ClockNetwork.RayBasis.imaginary). A permutation decomposes into disjoint cycles. If its product is nonreal, at least one cycle has a nonreal product. This agrees with Wang and Guo's sharp pure-state word limit and gives a different proof using common comparison labels. It also compares two lists when the second Gram matrix need not be the conjugate of the first.
+
+Apply the [periodic example](../../explainer/index.html#emergence/595) to the first complete period. The [lower bound](../../explainer/index.html#proof/ClockNetwork.RayBasis.sharp) proves that its span really has dimension $d$, that no subset of $d$ labels can detect the difference, and that a comparison set of fewer than $d$ cannot work by adding one label at a time.
+
+**Files** [ClockRayBasisTest.lean](ClockRayBasisTest.lean) · [ClockRayBasisResult.lean](ClockRayBasisResult.lean) · [ClockRayBasisSharp.lean](ClockRayBasisSharp.lean)
