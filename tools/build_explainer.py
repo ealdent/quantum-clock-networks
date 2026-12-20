@@ -264,17 +264,18 @@ def decoding():
 
 def cut_curves():
     """Each row adds one time to the earlier group. Keep the integer clock grid exact."""
-    curves = {name: [] for name in ("direct", "reverse", "short", "long")}
-    with (ROOT / "studies/formal/clock_cuts.tsv").open() as src:
-        for row in csv.DictReader(src, delimiter="\t"):
-            t, p, b = (int(row[k]) for k in ("time_1e-8", "mass_1e-9", "bias_1e-9"))
-            rows = curves[row["schedule"]]
-            if (not 0 < p <= 10**9 or t >= 0 or abs(b) > min(p, 10**9-p)+10
-                    or rows and (t <= int(rows[-1][0]) or p <= rows[-1][1])):
-                raise ValueError("Invalid cumulative clock cut")
-            rows.append([str(t), p, b])
-    for rows in curves.values():
-        if len(rows) != 745 or rows[-1][1:] != [10**9, 0]:
+    curves = {name: [] for name in ("direct", "reverse", "short", "long", "balanced")}
+    for filename in ("clock_cuts.tsv", "clock_balanced.tsv"):
+        with (ROOT / "studies/formal" / filename).open() as src:
+            for row in csv.DictReader(src, delimiter="\t"):
+                t, p, b = (int(row[k]) for k in ("time_1e-8", "mass_1e-9", "bias_1e-9"))
+                rows = curves[row.get("schedule", "balanced")]
+                if (not 0 < p <= 10**9 or t >= 0 or abs(b) > min(p, 10**9-p)+10
+                        or rows and (t <= int(rows[-1][0]) or p <= rows[-1][1])):
+                    raise ValueError("Invalid cumulative clock cut")
+                rows.append([str(t), p, b])
+    for name, rows in curves.items():
+        if len(rows) != (746 if name == "balanced" else 745) or rows[-1][1:] != [10**9, 0]:
             raise ValueError("Incomplete chronological schedule")
     return curves
 

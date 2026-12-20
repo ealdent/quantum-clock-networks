@@ -1692,12 +1692,29 @@ def run(browser, url, screenshots, all_routes):
     capture("clock-order")
     with (ROOT / "studies/formal/clock_cuts.tsv").open() as f:
         data = list(csv.DictReader(f, delimiter="\t"))
-    for name in ("direct", "reverse", "short", "long"):
+    with (ROOT / "studies/formal/clock_balanced.tsv").open() as f:
+        data.extend(dict(r, schedule="balanced") for r in csv.DictReader(f, delimiter="\t"))
+    for name in ("direct", "reverse", "short", "long", "balanced"):
         find("#cutSchedule").select_option(name)
         rows = [r for r in data if r["schedule"] == name]
         bias = [0] + [int(r["bias_1e-9"])/1e9 for r in rows]
         mass = [0] + [int(r["mass_1e-9"])/1e9 for r in rows]
-        peak = max(range(746), key=lambda k: abs(bias[k]))
+        peak = max(range(len(bias)), key=lambda k: abs(bias[k]))
+        expect(find("#cutIndex")).to_have_attribute("max", str(len(rows)))
+        if name == "balanced":
+            assert peak == 182 and bias[182] == -bias[556]
+            find("#cutBest").click()
+            expect(find("#cutBoundary")).to_contain_text("−830 million")
+            expect(find("#cutSelected")).to_have_text("70.011%")
+            capture("clock-order-balanced")
+            find('[data-cut-policy="reverse"]').click()
+            expect(find("#cutSelected")).to_have_text("29.989%")
+            find("#cutFixed").click()
+            expect(find("#cutIndex")).to_have_value("556")
+            expect(find("#cutBoundary")).to_contain_text("−225 million")
+            expect(find("#cutSelected")).to_have_text("70.011%")
+            expect(find("#cutMass")).to_have_text("74.697%")
+            find("#cutBest").click()
         expect(find("#cutIndex")).to_have_value(str(peak))
         if name == "reverse":
             # Changing the schedule retains the original direct convention.
@@ -1709,18 +1726,20 @@ def run(browser, url, screenshots, all_routes):
         values = page.evaluate("""() => {
             const input = document.getElementById("cutIndex");
             const metric = key => parseFloat(document.getElementById("cut" + key).textContent)/100;
-            return Array.from({length:746}, (_, i) => {
+            return Array.from({length:Number(input.max)+1}, (_, i) => {
                 input.value = i;
                 input.dispatchEvent(new Event("input"));
                 return ["Selected","Opposite","Mass"].map(metric);
             });
         }""")
+        assert len(values) == len(bias)
         for k, (correct, flipped, prob) in enumerate(values):
             assert abs(correct - (.5+bias[k])) < 5.01e-6
             assert abs(flipped - (.5-bias[k])) < 5.01e-6
             assert abs(prob-mass[k]) < 5.01e-6
         find("#cutFixed").click()
-        fixed = sum(int(r["time_1e-8"]) < -55000000000000000 for r in rows)
+        cutoff = -225 if name == "balanced" else -550
+        fixed = sum(int(r["time_1e-8"]) < cutoff*10**14 for r in rows)
         expect(find("#cutIndex")).to_have_value(str(fixed))
         find("#cutBest").click()
         expect(find("#cutIndex")).to_have_value(str(peak))
@@ -1730,12 +1749,18 @@ def run(browser, url, screenshots, all_routes):
         assert abs(shown-100*(.5+abs(bias[peak]))) < .000501
         full = .5+sum(abs(x-y) for x, y in zip(bias, bias[1:]))/2
         assert abs(float(find("#cutFull").text_content().strip("%"))-100*full) < .000501
+    find('[data-pane="order"] a[href="#emergence/359"]').click()
+    find('.derivation a[href="#proof/ClockNetwork.LampPath.common"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.LampPath.common")
+    goto("time?lab=order")
     find("#cutSchedule").select_option("direct")
+    expect(find("#cutIndex")).to_have_attribute("max", "745")
+    expect(find("#cutFixed")).to_have_text("Cut at −550 million")
     find("#cutBest").click()
     find('[data-pane="order"] a[href="#emergence/348"]').click()
     find('.derivation a[href="#proof/ClockNetwork.LampCut.stationary"]').click()
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.LampCut.stationary")
-    print("PASS: all 2984 chronological cuts, both parities, fixed cutoff and optimal decisions", flush=True)
+    print("PASS: all 3731 chronological cuts, both parities, fixed cutoffs and equal peaks", flush=True)
 
     goto("time?lab=onset")
     expect(find("#onsetConditional")).to_have_text("100.00%")
