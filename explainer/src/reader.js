@@ -159,7 +159,8 @@
     [635, "Counting changes"], [636, "Exact list cost"],
     [637, "Mirror limits"], [638, "Cuts at a limit"], [639, "Uniform cost"],
     [640, "Unknown spacing"], [641, "Four-port block"], [642, "One reader"],
-    [643, "Finite step exam"], [644, "Positive weights"], [645, "Degree halving"]
+    [643, "Finite step exam"], [644, "Positive weights"], [645, "Degree halving"],
+    [646, "Centering dates"], [647, "Phase balance"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

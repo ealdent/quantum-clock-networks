@@ -2516,3 +2516,11 @@ time	ClockLagMomentPick	3,4,12,13,14	Can every candidate use the same step value
 time	ClockLagMomentScheme	3,4,12,13,14	Which moments should be removed?	Remove the ceiling of half the step exponent from each overlap power.
 time	ClockLagMomentAverage	3,4,12,13,14	Why is the averaged expression still polynomial?	The step exponent is at most twice the overlap exponent, so no negative power survives.
 time	ClockLagMomentWitness	3,4,12,13,14	What does the degree reduction prove?	The averaged sign response gives an ordinary population witness of degree at most three plus twice the reduced budget.
+time	ClockBlindFrameJoint	3,4,12,13,14	What is the common action on a product of inputs?	The tensor product preserves multiplication, adjoints and the identity.
+time	ClockBlindFrameGroup	3,4,12,13,14	Can all permitted common frames be averaged?	Their simultaneous actions form a compact group.
+time	ClockBlindFrameWorst	3,4,12,13,14	Why does the average preserve strict wins?	Each contrast is bounded below by one attained physical contrast.
+time	ClockBlindFrameCenter	3,4,12,13,14	Can the two directions be centered separately?	Yes after passing to an invariant linear functional.
+time	ClockBlindFrameBalance	3,4,12,13,14	Which entries can carry a nonzero averaged coefficient?	The counts of first-level labels must match on row and column.
+time	ClockBlindFrameBasis	3,4,12,13,14	Can the argument choose the desired basis physically?	A two-dimensional logical rotation extends to a conserving physical frame.
+time	ClockBlindFrameTurn	3,4,12,13,14	Where does the sine of the step appear?	Only the diagonal is odd in time in this basis.
+time	ClockBlindFrameSigned	3,4,12,13,14	What must an arbitrary successful joint reader supply?	One matrix with balanced terms and strict contrast odd in both variables.

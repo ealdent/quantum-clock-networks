@@ -14381,3 +14381,44 @@ $$
 The [positive weights preserve strict success](../../explainer/index.html#proof/ClockNetwork.LagMoment.Scheme.pos) at every listed population. The [root count](../../explainer/index.html#emergence/635) now forces $3+2k$ degrees and hence $n\ge 4k$ extra ports under the [specified response hypothesis](../../explainer/index.html#emergence/643).
 
 **Files** [ClockLagMomentScheme.lean](ClockLagMomentScheme.lean) · [ClockLagMomentAverage.lean](ClockLagMomentAverage.lean) · [ClockLagMomentWitness.lean](ClockLagMomentWitness.lean)
+
+## 646. Why centering the dates is legitimate
+
+The [unknown-step test](../../explainer/index.html#emergence/640) uses the same real origin for both hypothetical directions in each comparison. Simply moving one origin by $-t$ and the other by $+t$ would change that test. A reduction must first justify the move.
+
+Take a joint effect that wins in every allowed frame. Average its matrix over simultaneous energy-preserving changes of frame using the [invariant mixture](../../explainer/index.html#proof/ClockNetwork.UnitaryAverage.exists_fixed). This [action on every port](../../explainer/index.html#proof/ClockNetwork.BlindFrame.action) forms a [compact group](../../explainer/index.html#proof/ClockNetwork.BlindFrame.compact). The resulting matrix $R$ is fixed **once**, independently of both population and step.
+
+For any particular difference of two input states, the [averaged contrast](../../explainer/index.html#proof/ClockNetwork.BlindFrame.contrast) is at least the contrast at some single allowed frame. Compactness ensures that this comparison uses an attained value. Thus [strict success survives](../../explainer/index.html#proof/ClockNetwork.BlindFrame.better) even when no common margin is assumed. We need only a linear functional for this necessity proof.
+
+### Move the origin after averaging
+
+A common date translation acts by a permitted phase on all the inputs. Each [invariant evaluation is independent of its origin](../../explainer/index.html#proof/ClockNetwork.BlindFrame.no_origin). We may now [center both calendars](../../explainer/index.html#proof/ClockNetwork.BlindFrame.center) about their own middle date. The labels become $-t,0,t$ in one direction and $t,0,-t$ in the other. This step uses the unknown common frame. It does not assume the experimenter can choose different origins depending on the true sign.
+
+**Files** [ClockBlindFrameJoint.lean](ClockBlindFrameJoint.lean) · [ClockBlindFrameGroup.lean](ClockBlindFrameGroup.lean) · [ClockBlindFrameWorst.lean](ClockBlindFrameWorst.lean) · [ClockBlindFrameCenter.lean](ClockBlindFrameCenter.lean)
+
+## 647. Which matrix entries survive a common phase?
+
+For $m$ ports, give the first level a phase of order $m+1$. A tuple with $j$ first-level labels acquires that phase to power $j$. Since $0\le j\le m$ these phases are distinct. The [averaged matrix](../../explainer/index.html#emergence/646) commutes with this action. A [nonzero matrix element](../../explainer/index.html#proof/ClockNetwork.BlindFrame.balanced) therefore has equal counts on the row and column. In a product of qubit entries this means that each upper off-diagonal factor can be paired with a lower one.
+
+Use a [specific basis](../../explainer/index.html#proof/ClockNetwork.BlindFrame.unit) extended to the [physical energy shell](../../explainer/index.html#proof/ClockNetwork.BlindFrame.allowed). With $r=p(1-p)$ and $z=1-2p$, the [rotated state](../../explainer/index.html#proof/ClockNetwork.BlindFrame.turn_axis) at centered time $v$ has diagonal entries
+$$
+ \frac{1\mp 2\sqrt r\sin v}{2}
+$$
+and upper off-diagonal entry
+$$
+ \frac{z+2i\sqrt r\cos v}{2}.
+$$
+The other off-diagonal entry is its conjugate. These are [actual physical entries](../../explainer/index.html#proof/ClockNetwork.BlindFrame.viewed) on the matching labels. All entries involving a mismatched label vanish.
+
+### Take the odd part twice
+
+Write $F(p,t)$ for the invariant evaluation. A [reflected population](../../explainer/index.html#proof/ClockNetwork.BlindFrame.mirror) reverses the contrast, so the following expression is [strictly positive](../../explainer/index.html#proof/ClockNetwork.BlindFrame.odd) for every successful trial.
+$$
+ \begin{aligned}
+ &F(p,t)-F(p,-t)\\
+ &-F(1-p,t)+F(1-p,-t).
+ \end{aligned}
+$$
+The [combined reduction](../../explainer/index.html#proof/ClockNetwork.BlindFrame.physical) supplies this expression and the matching counts simultaneously. This lets us track the cost of the sign-sensitive factors without assuming that a reader starts as a collection of pair tests.
+
+**Files** [ClockBlindFrameBalance.lean](ClockBlindFrameBalance.lean) · [ClockBlindFrameBasis.lean](ClockBlindFrameBasis.lean) · [ClockBlindFrameTurn.lean](ClockBlindFrameTurn.lean) · [ClockBlindFrameSigned.lean](ClockBlindFrameSigned.lean)
