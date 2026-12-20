@@ -13768,3 +13768,55 @@ For each direction separately the success equals $1/2+|\Im B|/\sqrt3$. The origi
 The detector needs three labelled inputs in succession or in reverse, a promise on the span and the output convention. It needs neither gap value, a time origin, nor a basis calibration. The promise concerns the specific source. As the span shrinks the guaranteed advantage can be arbitrarily small.
 
 **Files** [ClockOddMeterAverage.lean](ClockOddMeterAverage.lean) · [ClockOddMeterSigned.lean](ClockOddMeterSigned.lean) · [ClockOddMeterPhysical.lean](ClockOddMeterPhysical.lean) · [ClockOddMeterTiming.lean](ClockOddMeterTiming.lean) · [ClockOddMeterCommon.lean](ClockOddMeterCommon.lean)
+
+## 616. Could the clock calibrate its own direction?
+
+A [fixed detector](../../explainer/index.html#emergence/615) can use a single bit to label its answers. Could a longer observation recover that convention from an unknown source? In general the answer is **no**, even with arbitrarily many exact samples.
+
+On the same hardware take two pure sources $x,y$ whose **centered** occupied energy distributions are reflections. Degeneracies are counted by total probability at each level. Writing $F_x,F_y$ for the uncentered overlaps and $\mu_x,\mu_y$ for the means, [reflection gives](../../explainer/index.html#proof/ClockNetwork.OddFlip.reflect)
+$$
+ F_x(t)=e^{\mathrm i(\mu_x+\mu_y)t}F_y(-t).
+$$
+The two families therefore have [matching Gram matrices](../../explainer/index.html#proof/ClockNetwork.OddFlip.compatible) after column phases. Every finite list can be aligned. The unitary group in finite dimension is compact. Closed constraints on the unitary, one for each date, have the finite intersection property. Thus [one unitary works at every real date](../../explainer/index.html#proof/ClockNetwork.OddFlip.gram) simultaneously.
+
+### What this does to stationary readings
+
+Extend the logical unitary by identity outside the encoded subspace. Lean gives a [single energy-preserving frame](../../explainer/index.html#proof/ClockNetwork.OddFlip.origins) mapping the actual density matrix for source $x$ at $a+t$ to the one for $y$ at $b-t$, for every real $t$. The origins $a,b$ are arbitrary and fixed. The ambiguity concerns the entire family. More dates alone cannot name the positive direction when both sources are possible.
+
+**Files** [ClockOddFlipGram.lean](ClockOddFlipGram.lean) · [ClockOddFlipLaw.lean](ClockOddFlipLaw.lean) · [ClockOddFlipFrame.lean](ClockOddFlipFrame.lean)
+
+## 617. How much is the calibration bit worth?
+
+Choose the source once per list. It is $x$ with probability $p$ and its [reflected alternative](../../explainer/index.html#emergence/616) $y$ otherwise. Hide the choice from the detector. The sign is independent and equally likely. The laboratory frame must stay the same for both sources and signs.
+
+**With a fair source choice every finite list has best guaranteed success one half.** With any source probability, the [exact three-date success](../../explainer/index.html#proof/ClockNetwork.OddFlip.tradeoff) is
+$$
+ \frac12 + |2p-1|\frac{|\Im B_x|}{\sqrt3}.
+$$
+For example an 80% reliable calibration retains 60% of the original advantage. The term $B_x$ comes from the first source with the chosen three dates. The more probable source's optimal test attains the formula. The theorem allows different fixed start origins for the two sources.
+
+### Why the common frame cannot rescue the observer
+
+Write $A(W),D(W)$ for the two equal-sign-prior success rates of any one measurement. The [common reflection](../../explainer/index.html#proof/ClockNetwork.OddFlip.opposite_scores) yields a fixed allowed $R$ with
+$$
+ A(WR)+D(W)=1
+$$
+for **every** $W$. Pick a [minimizing frame](../../explainer/index.html#proof/ClockNetwork.OddFlip.minimum) for $A$. Then $A(W)\le A(WR)$, so $D(W)\le1-A(W)$. This proves the [fair-source obstruction](../../explainer/index.html#proof/ClockNetwork.OddFlip.block) and the [biased upper bound](../../explainer/index.html#proof/ClockNetwork.OddFlip.upper) for $p\ge1/2$. Interchange the sources otherwise. A test attaining a constant score on $x$ gives the [complementary constant on the other source](../../explainer/index.html#proof/ClockNetwork.OddFlip.attain). No randomized adversarial frame is needed.
+
+This experiment pools the entire product after choosing a source. Drawing the source independently at each port would define a different mixed input.
+
+**Files** [ClockOddFlipCommon.lean](ClockOddFlipCommon.lean) · [ClockOddFlipPool.lean](ClockOddFlipPool.lean) · [ClockOddFlipExact.lean](ClockOddFlipExact.lean)
+
+## 618. Two clocks that each work and cancel in a hidden mixture
+
+Use the same levels $0,1$ throughout. In the [stationary encoding](../../explainer/index.html#emergence/602), source $x$ has amplitudes $\sqrt{1-q},\sqrt q$ on the two matched words. Source $y$ exchanges them. The [diagonal construction](../../explainer/index.html#proof/ClockNetwork.OddFlip.model) realizes the stated probabilities in a normalized pure state.
+
+The third central moment of the first energy law is
+$$
+ M_3=(1-2q)q(1-q).
+$$
+This [formula](../../explainer/index.html#proof/ClockNetwork.OddFlip.third) holds for every $q$. For $0<q<1$ and $q\ne1/2$ the source is asymmetric. Swapping the occupations [reflects the law](../../explainer/index.html#proof/ClockNetwork.OddFlip.reflects) and reverses the moment's sign. For $q=1/4$ the two values are $3/32$ and $-3/32$.
+
+**Each known source admits a three-date detector.** Hide a fair choice between them and [every finite real schedule fails](../../explainer/index.html#proof/ClockNetwork.OddFlip.separation) to beat chance uniformly. Within a given source both one-party marginals are fixed in time. They may differ across sources. The result assumes an unknown common basis within the conserved shell. Giving the observer a calibrated basis or revealing the source changes that assumption.
+
+**Files** [ClockOddFlipSource.lean](ClockOddFlipSource.lean) · [ClockOddFlipQubit.lean](ClockOddFlipQubit.lean)

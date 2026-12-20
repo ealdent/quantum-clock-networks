@@ -2416,3 +2416,11 @@ time	ClockOddMeterSigned	3,4,12,13,14	What removes the even contribution to the 
 time	ClockOddMeterPhysical	3,4,12,13,14	Does one signed reading work on the full stationary pairs?	The yes rate is independent of common origin and common frame. Reversal complements it.
 time	ClockOddMeterTiming	3,4,12,13,14	How does the odd moment set the outcome labels?	The sign of the reduced coefficient determines whether the raw binary answer should be flipped.
 time	ClockOddMeterCommon	3,4,12,13,14	How much information about the calendar must reach the meter?	One choice between two label assignments works throughout one short interval and attains each conditional optimum simultaneously.
+time	ClockOddFlipGram	3,4,12,13,14	Can one unitary match an uncountable family of readings?	Compactness and the finite Gram isometry give one common basis for every real date.
+time	ClockOddFlipLaw	3,4,12,13,14	What is a reflected alternative when levels are degenerate?	Compare total centered mass at opposite energies. The uncentered overlaps differ by reversal and a linear phase.
+time	ClockOddFlipFrame	3,4,12,13,14	Is the ambiguity physical?	One extension preserves energy and maps each forward stationary reading to its reflected counterpart at the opposite date.
+time	ClockOddFlipCommon	3,4,12,13,14	Can the frame be fixed across the hidden source choice?	The group of allowed frames is compact and admits a minimizing frame for every finite experiment.
+time	ClockOddFlipPool	3,4,12,13,14	What happens at equal source priors?	An adverse common frame brings every measurement on the entire list down to chance or below.
+time	ClockOddFlipExact	3,4,12,13,14	How does a biased hidden choice affect three-date discrimination?	The exact advantage is the known-source advantage times the absolute source-prior imbalance.
+time	ClockOddFlipSource	3,4,12,13,14	Can a finite probability law be realized physically?	A diagonal unitary model with square-root amplitudes gives the desired occupied energies.
+time	ClockOddFlipQubit	3,4,12,13,14	Can the loss of calibration already matter with two levels?	Swapping any unequal nonzero binary occupations reverses the third moment. Either source is readable separately, while hiding a fair source choice defeats all finite schedules.
