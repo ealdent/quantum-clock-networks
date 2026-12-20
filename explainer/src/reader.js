@@ -128,7 +128,8 @@
     [561, "Cycle test"], [562, "Bias or order?"],
     [563, "Unknown basis"], [564, "Two ports"],
     [565, "Six permutations"], [566, "Two levels"],
-    [567, "Cycle optimum"], [568, "Sector bounds"]
+    [567, "Cycle optimum"], [568, "Sector bounds"],
+    [569, "Trace difference"], [570, "Delay sign"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

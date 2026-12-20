@@ -12680,3 +12680,58 @@ holds on every repeated-letter word. This forces [zero difference](../../explain
 Each term is therefore [at most](../../explainer/index.html#proof/ClockNetwork.CycleMaximum.limited) $\max(d_z,0)$. The three differences sum to zero. For three numbers with zero sum, the sum of the positive parts equals the [largest absolute value](../../explainer/index.html#proof/ClockNetwork.CycleMaximum.size). A single sector or its complement achieves it. This last step is specific to having only three outcomes.
 
 **Files** [ClockCycleMaximumFourier.lean](ClockCycleMaximumFourier.lean) · [ClockCycleMaximumFlip.lean](ClockCycleMaximumFlip.lean) · [ClockCycleMaximumBounds.lean](ClockCycleMaximumBounds.lean) · [ClockCycleMaximumMatched.lean](ClockCycleMaximumMatched.lean) · [ClockCycleMaximumPayoff.lean](ClockCycleMaximumPayoff.lean) · [ClockCycleMaximumChoice.lean](ClockCycleMaximumChoice.lean)
+
+## 569. How much can a triple reveal?
+
+For independent samples, a [swap expectation](../../explainer/index.html#proof/ClockNetwork.FrameOrder.ab) is just $\mathrm{Tr}(AB)$ for the two samples it exchanges. Let two triples of states match on **all three** pairwise overlaps. Write the [difference of cyclic traces](../../explainer/index.html#proof/ClockNetwork.FrameOrder.products) as
+$$
+ x+\mathrm{i}y=\mathrm{Tr}(ABC)-\mathrm{Tr}(HJK).
+$$
+The best success probability with equal priors over a completely unknown shared basis is
+$$
+ p_*=\tfrac12+\tfrac16\max
+ \{2|x|,\, |x|+\sqrt3|y|\}.
+$$
+Indeed, the three cycle probabilities differ by $2x/3$ and $(-x\pm\sqrt3 y)/3$. Take the [largest absolute difference](../../explainer/index.html#emergence/567) and apply the [two-coordinate identity](../../explainer/index.html#proof/ClockNetwork.FrameOrder.geometry).
+
+### Apply this to the two calendars
+
+For the [two biases](../../explainer/index.html#emergence/562), the trace difference is $2g^3$. This makes the earlier [sign score optimal](../../explainer/index.html#proof/ClockNetwork.FrameOrder.sign) in an unknown shared basis. For a single calendar versus its reverse, the difference is zero. Thus [even unrestricted joint detection](../../explainer/index.html#proof/ClockNetwork.FrameOrder.neutral) cannot guarantee a better answer than guessing in that comparison.
+
+More generally, for $ABC$ versus $CBA$ with equal adjacent overlaps, reversal conjugates the trace and
+$$
+ p_*=\tfrac12+|\Im\tau|/\sqrt3 .
+$$
+Here $\tau=\mathrm{Tr}(ABC)$. The [adjacent-overlap condition](../../explainer/index.html#proof/ClockNetwork.FrameOrder.reversal) matters. For unequal adjacent overlaps a swap alone can also carry order information.
+
+**Files** [ClockFrameOrderSwaps.lean](ClockFrameOrderSwaps.lean) · [ClockFrameOrderMetric.lean](ClockFrameOrderMetric.lean) · [ClockFrameOrderProducts.lean](ClockFrameOrderProducts.lean) · [ClockFrameOrderCalendar.lean](ClockFrameOrderCalendar.lean)
+
+## 570. Two or three samples for the sign of a delay?
+
+**Experiment.** At each port independently prepare the same finite clock state $\rho$, translated by the local generator $F$. The two hypotheses have the same unknown starting point $t$ and the same unknown change of basis $U$. A fair sign chooses one of
+$$
+ (t,t+s,t+2s),\qquad
+ (t,t-s,t-2s).
+$$
+For the two-sample version omit the last port. Keep the port labels. An adversarial frame may depend on the chosen measurement but is common to the two hypotheses. The observer knows $F,\rho,s$ as templates.
+
+### The answer
+
+Write $\rho_u$ for the translated state. The exact guaranteed success with two samples is [one half](../../explainer/index.html#proof/ClockNetwork.FrameOrder.two). With three samples it is
+$$
+ \boxed{p_*=\tfrac12+\frac{|\Im\tau_s|}{\sqrt3}},
+$$
+$$
+ \tau_s=\mathrm{Tr}(\rho\,\rho_s\,\rho_{2s}).
+$$
+The [same sharp reader](../../explainer/index.html#proof/ClockNetwork.FrameOrder.order) works at every origin and frame and conserves the additive total. Conversely, at **each** origin any joint detector faces some shared basis with success at most this value. The [criterion](../../explainer/index.html#proof/ClockNetwork.FrameOrder.criterion) for a guaranteed direction advantage is exactly $\Im\tau_s\ne0$. A time-dependent state can fail this criterion.
+
+### Keep the first sample fixed
+
+For two samples the negative assignment is a [common translation](../../explainer/index.html#proof/ClockNetwork.FrameOrder.lagged) of the swapped positive assignment. The matrix difference still has [zero invariant average](../../explainer/index.html#proof/ClockNetwork.FrameOrder.hidden). This is why the earlier [two-port obstruction](../../explainer/index.html#emergence/564) extends to the signed experiment.
+
+For three samples, pairwise overlaps depend only on the absolute lag. A translation by $-2s$ maps the reversed positive triple at zero to the negative triple. Their traces are [complex conjugates](../../explainer/index.html#proof/ClockNetwork.FrameOrder.opposite). The [product theorem](../../explainer/index.html#emergence/569) then gives the answer at zero. A common translation can be [absorbed](../../explainer/index.html#proof/ClockNetwork.FrameOrder.sequence) into the shared basis. The argument averages no preferred origin into the state.
+
+If the clock is stationary for a second, total energy and the local shift commutes with that energy, the product [remains stationary](../../explainer/index.html#proof/ClockNetwork.FrameOrder.stationary) before changing the frame. For a physical unknown basis that preserves stationarity one can place all templates in a single degenerate energy shell. A calibrated ordering of the ports and a convention for which delay counts as positive remain inputs to this experiment.
+
+**Files** [ClockFrameOrderMotion.lean](ClockFrameOrderMotion.lean) · [ClockFrameOrderRun.lean](ClockFrameOrderRun.lean) · [ClockFrameOrderCriterion.lean](ClockFrameOrderCriterion.lean) · [ClockFrameOrderTwo.lean](ClockFrameOrderTwo.lean)
