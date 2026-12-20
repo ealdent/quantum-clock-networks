@@ -10931,3 +10931,40 @@ Pad both shorter words with the same letter. Both their sums acquire the same of
 The argument counts many redundant equations. Its purpose is to control the bit cost without assuming any minimum spacing besides the grid. The [sector test](../../explainer/index.html#emergence/482) can certify a specific smaller grid without enforcing the stronger count condition.
 
 **Files** [ClockCompactGridShort.lean](ClockCompactGridShort.lean) · [ClockCompactGridSpacing.lean](ClockCompactGridSpacing.lean) · [ClockCompactGridMesh.lean](ClockCompactGridMesh.lean)
+
+## 492. The exact dependence on calibration tolerance
+
+There is a single **integer radius** $R_*$ for each $1\le r<d$ in the [Fourier-band family](../../explainer/index.html#emergence/456). For every positive tolerance with $2rη\le1$ the [least feasible denominator](../../explainer/index.html#proof/ClockNetwork.GridRadius.formula) is exactly
+$$
+ D_*=\lfloor R_*/η\rfloor+1.
+$$
+Indeed [every integer](../../explainer/index.html#proof/ClockNetwork.GridRadius.cutoff) $D≥D_*$ works, using one pattern of offsets rescaled by $1/D$. Even at an integer ratio one must add one, since the tolerance on each displacement is strict. For larger tolerances write $L=\lfloor R_*/η\rfloor+1$. The [general bracket](../../explainer/index.html#proof/ClockNetwork.GridRadius.bounds) is
+$$
+ L\le D_*\le\max\{L,2rR_*+1\}.
+$$
+
+This removes the real tolerance from the search. The radius is the smallest magnitude limit on signed integer offsets that passes the [finite pattern test](../../explainer/index.html#emergence/493). It [exists](../../explainer/index.html#proof/ClockNetwork.GridRadius.exists_best) and is at most [$d^{2r}$](../../explainer/index.html#proof/ClockNetwork.GridRadius.ceiling). This may be a very large finite problem. The formula does not by itself evaluate the radius for a given clock.
+
+**Files** [ClockGridRadiusCriterion.lean](ClockGridRadiusCriterion.lean) · [ClockGridRadiusResult.lean](ClockGridRadiusResult.lean) · [ClockGridRadiusFinite.lean](ClockGridRadiusFinite.lean)
+
+## 493. A discrete test for a pattern of offsets
+
+Try integers $v_i$ of magnitude at most $R$, with both endpoints fixed at zero. Use the original matrix $ρ^{\otimes r}$. Group its rows by the **pair** of sums
+$$
+ \left(\sum_k i_k,\ \sum_k v_{i_k}\right).
+$$
+Here $i_k$ is the left label of the matched pair in slot $k$. Check whether a [circuit](../../explainer/index.html#emergence/480) inside one group sees different labels in some slot. A pattern passes if no such circuit exists. Equivalently the populated rows in each group must be independent, by the [same row argument](../../explainer/index.html#emergence/484). No sign measurement or real delay appears in this test. The matrix entries still matter.
+
+A rank-$r$ band always admits a report at $r+1$ slots, even with arbitrary common phases. Hence deciding exact cost $r+1$ reduces to [excluding a report at $r$](../../explainer/index.html#proof/ClockNetwork.GridRadius.threshold). Setting $A_i=i+v_i/D$, equal pairs of sums always give equal actual energies. If $D>2rR$, the offset contribution to the difference of two sums is less than one unit. Unequal integer sums then [cannot coincide](../../explainer/index.html#proof/ClockNetwork.GridRadius.separate). At that spacing the pattern test exactly decides the budget.
+
+**Files** [ClockGridRadiusBudget.lean](ClockGridRadiusBudget.lean) · [ClockGridRadiusSums.lean](ClockGridRadiusSums.lean) · [ClockGridRadiusPattern.lean](ClockGridRadiusPattern.lean)
+
+## 494. Why the optimal grid jumps at integer ratios
+
+Each feasible ladder on a mesh $1/D$ defines [integer offsets](../../explainer/index.html#proof/ClockNetwork.GridRadius.represent) $v_i=D(A_i-i)$. They vanish at both endpoints and their largest magnitude is strictly less than $Dη$. Their two-sum groups refine the actual energy groups. Failure of a report on the actual groups forces [failure on the refined groups](../../explainer/index.html#proof/ClockNetwork.GridRadius.hide) as well. Thus $R_*<Dη$ for **every** admissible denominator.
+
+Conversely take an optimal pattern. When $D>2rR_*$ the rescaled levels stay [strictly ordered](../../explainer/index.html#proof/ClockNetwork.GridRadius.ordered) and yield [both complementary grids](../../explainer/index.html#proof/ClockNetwork.GridRadius.sufficient). If $2rη\le1$ the condition $R_*<Dη$ already forces this spacing. The two directions give the [formula](../../explainer/index.html#emergence/492).
+
+The distinction between strict and weak inequalities matters. In the [48-level example](../../explainer/index.html#emergence/488) the integer counting test gives $R_*≥5$. So at tolerance $1/1000$ the denominator is [at least 5001](../../explainer/index.html#proof/ClockNetwork.GridRadius.fine48). This is still a lower bound.
+
+**Files** [ClockGridRadiusExtract.lean](ClockGridRadiusExtract.lean) · [ClockGridRadiusLadder.lean](ClockGridRadiusLadder.lean)

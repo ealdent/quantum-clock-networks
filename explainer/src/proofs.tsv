@@ -2002,3 +2002,11 @@ time	ClockCompactGridPack	3,4,12,13,14	How many collisions must we exclude?	An a
 time	ClockCompactGridShort	3,4,12,13,14	Must we avoid separate lists of shorter words?	Common padding transfers the count test.
 time	ClockCompactGridSpacing	3,4,12,13,14	Are both spectra still ordered?	Integer shifts inside one ladder step keep the exact endpoints.
 time	ClockCompactGridMesh	3,4,12,13,14	Do both clocks really fit this mesh?	Shared denominator with count separation up to the design length.
+time	ClockGridRadiusCriterion	3,4,12,13,14	Which offset radius controls feasibility?	Necessary at every tolerance and sufficient on a fine grid.
+time	ClockGridRadiusResult	3,4,12,13,14	What denominator is optimal as tolerance varies?	Floor plus one is exact below the threshold, with a bracket above it.
+time	ClockGridRadiusFinite	3,4,12,13,14	Why is the radius search finite?	Explicit ceiling, integer counting obstruction and a strict example.
+time	ClockGridRadiusBudget	3,4,12,13,14	Why test only the rank-sized batch?	Failure at rank and the known larger construction fix every budget.
+time	ClockGridRadiusSums	3,4,12,13,14	When do the two integer sums determine the sector?	The displacement cannot cancel one whole unit of energy.
+time	ClockGridRadiusPattern	3,4,12,13,14	Which integer offsets preserve the exact threshold?	Test the same state circuits inside groups labeled by two sums.
+time	ClockGridRadiusExtract	3,4,12,13,14	Does any solution yield an admissible pattern?	Extract bounded signed offsets and apply the refinement implication.
+time	ClockGridRadiusLadder	3,4,12,13,14	Can the pattern be turned back into physical ladders?	Restore strict ordering, endpoints and the common grid.

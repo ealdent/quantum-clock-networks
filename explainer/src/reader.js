@@ -101,7 +101,8 @@
     [479, "Sector test"], [480, "Row spaces"], [481, "Both signs"],
     [482, "Copy budget"], [483, "Specified delays"], [484, "Live groups"], [485, "Unused slots"],
     [486, "Sum count"], [487, "Grid bits"], [488, "Narrow grids"],
-    [489, "Least grid"], [490, "Forbidden values"], [491, "Shorter words"]
+    [489, "Least grid"], [490, "Forbidden values"], [491, "Shorter words"],
+    [492, "Exact tolerance"], [493, "Offset pattern"], [494, "Strict rounding"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];
