@@ -63,6 +63,8 @@ The remaining input, `arrow-of-time-explorer.html`, is a saved ChatGPT page. The
 
 ## Verification
 
+For the direction-window results alone, extract the [standalone Lean package](direction-window/direction-lean.zip) and run `python3 verify.py --cache --fresh` inside it. The [theorem map](direction-window/lean/theorems.tsv) names the statements used in the paper. The [verification guide](direction-window/lean/README.md) explains the pins, assumptions and checks. Use `python3 tools/direction_package.py` in this checkout to compare the packaged proof bodies with the originals and check the archive. These excerpts are counted only at their original locations below.
+
 Run from the repository root. Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0, SymPy 1.14.0, Node 22.22.3 and Lean 4.24.0 were used for the combined run. The selected Mathlib imports use [Paper I’s pinned Lake environment](../papers/cycle-obstruction/formal/lake-manifest.json). The original study modules use only the Lean distribution. Keep Python assertions enabled.
 
 ```sh

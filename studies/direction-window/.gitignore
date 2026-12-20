@@ -1,0 +1,10 @@
+*.aux
+*.out
+*.log
+*.xdv
+*.synctex.gz
+lean/.lake/
+lean/**/*.olean
+lean/**/*.ilean
+lean/*.olean
+lean/*.ilean
