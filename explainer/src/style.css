@@ -642,6 +642,10 @@ video { display:block; width:100%; max-height:70vh; aspect-ratio:16/9; border-ra
 #tripleGrid .lab-body { margin-top:0; }
 #tripleGrid .lab-body p { font-size:.92rem; }
 
+.clock-lab h4 { font:570 1.26rem/1.25 var(--serif); color:var(--deep); margin:22px 0 8px; }
+#hzSummary { margin:12px 0; }
+#hzBound, #hzErr, #hzTime, #hzDate { font-variant-numeric:tabular-nums; }
+#hzTime { font-size:1.26rem; }
 #bandChart text { font-size:15px; }
 #bandChart .lab-number { font-size:33px; font-variant-numeric:tabular-nums; }
 #bandChoose { margin:9px 0; }

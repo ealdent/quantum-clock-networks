@@ -140,7 +140,7 @@ Each numbered section of the derivation lists its Lean modules. The following qu
 | Does a tiny unknown calibration already impose the full preparation cost? | [Open phase patch](ClockPhaseDriftOpen.lean), [drift](ClockPhaseDriftCost.lean), [finite test](ClockPhaseDriftLocal.lean) |
 | Can the exact time-only minimum jump under arbitrarily small detuning? | [Comparison](ClockBandDetuneResult.lean), [fixed endpoints](ClockBandDetuneLadder.lean), [origin intervals](ClockBandDetuneOrigins.lean) |
 | What happens if small error is allowed over a finite horizon? | [Guaranteed rates](ClockPhaseAccuracyResult.lean), [qubit equality](ClockPhaseAccuracyQubit.lean), [two-port phase bound](ClockPhaseAccuracyWindow.lean) |
-| Can a small detuning matter at late origins? | [Windowed amplitudes and phase sums](check_clock_detune.py) |
+| Can a clock read dates accurately yet lose the direction at late starts? | [Date projectors, inverse reader and windowed amplitudes](check_clock_detune.py) |
 | Does the exact jump survive on a rational energy grid? | [Finite-length test](ClockFiniteLadderFinite.lean), [integer labels](ClockFiniteLadderCount.lean), [rational comparison](ClockFiniteLadderResult.lean) |
 | Which energy coincidences allow an error-free report? | [Augmented ranks](ClockSliceReadRank.lean), [circuit criterion and measurement](ClockSliceReadMeasure.lean) |
 | What can any time-only schedule do on at most n copies? | [One slot](ClockTimeReadBudget.lean), [row tests](ClockTimeReadRank.lean), [legal reports](ClockTimeReadUniform.lean) |

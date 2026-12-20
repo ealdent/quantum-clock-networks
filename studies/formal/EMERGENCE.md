@@ -12135,6 +12135,10 @@ At $r=3$, $m=16$ and $D=552000$, Lean [certifies](../../explainer/index.html#pro
 
 These are theoretical probability bounds. They do not come from sampling a million trials. [No list of sixteen dates is perfect](../../explainer/index.html#emergence/539) on this spectrum.
 
+### Compare actual readers
+
+[Explore the two experiments](../../explainer/index.html#time?lab=horizon). As a numerical check, [direct matrix projection](../../explainer/index.html#check/time/check_clock_detune) sums all fifteen wrong outcomes for each date. The largest calculated error is 0.305279 ppm. Its uniform average is 0.115328 ppm. The [inverse reader](../../explainer/index.html#emergence/543) uses the shifted supports and gives a smaller average of 0.031559 ppm. These values are rounded, with no claim that either measurement is optimal.
+
 ### Why this does not contradict the 60.58% sign limit
 
 This reader gets **one input drawn from a known list of possible dates** and knows the calibration. The [two-input sign reader](../../explainer/index.html#emergence/534) faces an unknown date anywhere in a whole period. Both can conserve the same total energy. The ability to name one of several calibrated dates is different from the ability to infer which way an unknown clock has moved.

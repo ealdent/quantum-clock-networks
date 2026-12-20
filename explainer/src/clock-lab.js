@@ -2761,7 +2761,7 @@ function createClockLab(clocks) {
     const a = x - Math.PI*Math.round(x/Math.PI);
     return a === 0 ? 1 : (Math.sin(n*a)/(n*Math.sin(a)))**2;
   }
-  function bandLaw(d, r, beta) {
+  function bandWeights(d, r) {
     let p = [1];
     for (let k=0; k<r; k++) {
       const c = Math.cos(2*Math.PI*k/d), q = Array(p.length+2).fill(0);
@@ -2773,6 +2773,10 @@ function createClockLab(clocks) {
       });
       p = q;
     }
+    return p;
+  }
+  function bandLaw(d, r, beta) {
+    const p = bandWeights(d,r);
     const n = d-2*r;
     let right = 0, wrong = 0;
     for (let k=0; k<=2*r; k++) {
@@ -2878,5 +2882,138 @@ function createClockLab(clocks) {
     render();
   }
   bandExperiment();
+  function horizonExperiment() {
+    const dates = get("hzDates"), signs = get("hzSigns");
+    const label = get("hzLabel"), offset = get("hzOffset");
+    const d = 48, r = 3, m = 16, n = d-2*r, weights = bandWeights(d,r);
+    const ideal = bandLaw(d,r,0)[0], times = ints(m).map(k => (2*k+1-m)*Math.PI/m);
+    const pairs = [];
+    for (let i=1; i<d; i++) for (let j=0; j<i; j++) {
+      pairs.push([i,j,meanWave(r, Math.PI*(i-j)/d)/(d*d)]);
+    }
+    let eps = .001, late = false, sign = 1, e;
+    const ppm = x => x ? (x*1e6).toFixed(6) : "0";
+    const upperPpm = x => x ? (Math.ceil(x*1e12)/1e6).toFixed(6) : "0";
+    const pc = x => (100*x).toFixed(4)+"%";
+    const prob = x => x>0 && x<1e-7 ? "<0.00001%" : pct(x);
+    // In 1 − Tr(P_ideal ρ_actual), pair (i,j) with (j,i) before
+    // subtracting so that tiny errors come from sin², not cancellation.
+    function calendar() {
+      const x = +label.value, variance = (d*d-1)*(d*d-4)/180*(eps/552)**2;
+      const bounds = times.map(t => variance*t*t);
+      const errors = times.map(t => 4*r*pairs.reduce((a,[i,j,w]) =>
+        a + w*Math.sin((e[i]-e[j])*t/2)**2,0));
+      const scale = eps ? eps**2 : 1e-6;
+      const px = k => 54+18*k, py = y => 172-138*y/scale;
+      set("hzDate",x+" / 15");
+      set("hzErr",ppm(errors[x])+" ppm at t = "+(2*x+1-m)+"π/16");
+      set("hzBound",eps ? "Variance bound · "+upperPpm(bounds[x])+" ppm" :
+        "All sixteen inputs occupy disjoint subspaces.");
+      set("hzMean",eps ? "Uniform average · "+ppm(errors.reduce((a,b)=>a+b)/m)+
+        " ppm. The two end dates tie for the largest error." : "Every date can be read perfectly.");
+      dates.dataset.errors = JSON.stringify(errors);
+      dates.innerHTML = `<title id="hzDatesTitle">Errors in parts per million by date. Label ${x} has error ${ppm(errors[x])}, bounded by ${upperPpm(bounds[x])}.</title>
+        <text x="186" y="17" class="lab-index">Wrong answers per million</text>
+        <rect x="${px(x)-8}" y="30" width="16" height="145" rx="4" fill="#d0e5db"/>`+
+        [0,.5,1].map(z => `<path d="M44 ${py(z*scale)}H334" class="lab-track"/>
+        <text class="lab-index" x="20" y="${py(z*scale)+5}">${+(z*scale*1e6).toFixed(3)}</text>`).join("")+
+        errors.map((a,k) => `<rect x="${px(k)-5.5}" y="${py(a)}" width="11" height="${172-py(a)}" fill="var(--sea)" rx="1.5"/>
+        <text x="${px(k)}" y="196" font-weight="${k===x?750:450}" font-size="14">${k}</text>`).join("")+
+        `<polyline class="lab-doubt" points="${bounds.map((a,k)=>px(k)+","+py(a)).join(" ")}"/>
+        <circle cx="${px(x)}" cy="${py(bounds[x])}" r="3.8" fill="var(--rust)"/>
+        <circle cx="${px(x)}" cy="${py(errors[x])}" r="3.5" fill="var(--deep)"/>`;
+    }
+    // Window starts h,g. For a given Fourier-mode difference k, the
+    // unobserved common mode contributes only an overall phase.
+    function filter(t) {
+      if (!eps) return [ideal,0];
+      const a = [], b = [];
+      let yes = 0, no = 0;
+      const modes = ints(2*r-1).map(k => {
+        const theta = 2*Math.PI*(k+1-r)/d;
+        return weights.map((u,j) => [u*Math.cos(j*theta),u*Math.sin(j*theta)]);
+      });
+      for (let h=0; h<n; h++) for (let g=0; g<n; g++) {
+        for (let j=0; j<=2*r; j++) {
+          const phase = t*(e[h+2*r-j]+e[g+j])+sign*Math.PI/2*e[g+j];
+          a[j] = Math.cos(phase);
+          b[j] = Math.sin(phase);
+        }
+        modes.forEach((mode,k) => {
+          let re = 0, im = 0, nr = 0, ni = 0;
+          for (let j=0; j<=2*r; j++) {
+            const [c,s] = mode[j], x = c*a[j]-s*b[j], y = s*a[j]+c*b[j];
+            re += x;
+            im += y;
+            nr += j%2 ? -x : x;
+            ni += j%2 ? -y : y;
+          }
+          const count = r-Math.abs(k+1-r);
+          yes += count*(re*re+im*im);
+          no += count*(nr*nr+ni*ni);
+        });
+      }
+      return [yes/(r*d)**2,no/(r*d)**2];
+    }
+    function direction() {
+      const t = (late ? .173*552/eps : 0)+Number(offset.value);
+      const [right,wrong] = filter(t), silent = 1-right-wrong, score = right+silent/2;
+      const delta = eps*(10+Math.PI/4);
+      const low = (Math.sqrt(ideal)*Math.cos(delta)-Math.sqrt(1-ideal)*Math.sin(delta))**2;
+      const floor = (1+low-Math.sin(delta)**2)/2;
+      const exchange = .5+pairs.reduce((z,[i,j,w]) =>
+        z+w*Math.abs(Math.sin((i-j+e[i]-e[j])*Math.PI/m)),0);
+      const ceiling = .5+1/(2*d*Math.tan(Math.PI/(2*m)));
+      get("hzNear").setAttribute("aria-pressed",!late);
+      get("hzLate").setAttribute("aria-pressed",late);
+      get("hzLate").disabled = !eps;
+      each("[data-hz-sign]",b=>b.setAttribute("aria-pressed",+b.dataset.hzSign===sign));
+      set("hzTime",t.toLocaleString("en-US",{maximumFractionDigits:1}));
+      set("hzRight",prob(right));
+      set("hzWrong",prob(wrong));
+      set("hzSilent",prob(silent));
+      set("hzScore",pc(score));
+      const detail = late ? "Late start" : "Near calibration";
+      signs.dataset.probabilities = JSON.stringify([right,wrong,silent,score,exchange,floor]);
+      signs.innerHTML = `<title id="hzSignsTitle">${detail}. Right ${prob(right)}, silence ${prob(silent)}, wrong ${prob(wrong)}. With a coin, ${pc(score)} correct.</title>
+        <defs><pattern id="hzHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+          <rect width="6" height="6" fill="#f7e4d5"/><path stroke="var(--rust)" stroke-width="5" d="M0 0V6"/>
+        </pattern></defs>
+        <text class="lab-index" x="170" y="21">Correct after guessing on silence</text>
+        <text class="lab-number" x="170" y="58">${pc(score)}</text>
+        <rect x="12" y="83" width="316" height="35" fill="#fffef9" stroke="#86a59e"/>
+        <rect x="12" y="83" width="${316*right}" height="35" fill="var(--sea)"/>
+        <rect x="${328-316*wrong}" y="83" width="${316*wrong}" height="35" fill="url(#hzHatch)"/>
+        <path d="M170 71V129" stroke="#516560" stroke-dasharray="4 3"/>
+        <path d="M${12+316*score} 75v51" stroke="var(--deep)" stroke-width="2.4"/>
+        <text x="22" y="147" class="lab-index">0%</text><text x="170" y="147" class="lab-index">50% · chance</text>
+        <text x="314" y="147" class="lab-index">100%</text>`;
+      set("hzClaim",eps ? "For either sign throughout |t| ≤ 10, the coin strategy gets at least "+
+        (Math.floor(floor*1e4)/100).toFixed(2)+"% right." : "With regular spacing, the filter works equally well at every start.");
+      set("hzScope",late ? "This late trial falls outside that window. The reader has kept the same calibration." :
+        eps ? "Choose a late start to see how the same reader can approach chance." :
+        "With zero shift there is no growing phase error. Choose a shift to enable the late window.");
+      set("hzSummary","With delay π/16 an exchange measurement succeeds "+
+        (100*exchange).toFixed(8)+"% of the time at every start. "+
+        (eps ? "With the start unknown over a full period, the best two-input guarantee for equally likely signs is below "+
+          (Math.ceil(ceiling*1e7)/1e5).toFixed(5)+"%." :
+          "On the regular ladder that score is optimal under arbitrary shared phase shifts. A common unknown time alone allows a higher score."));
+    }
+    function configure() {
+      e = ints(d).map(i => eps*i*(d-1-i)/552);
+      each("[data-shift]",b=>b.setAttribute("aria-pressed",+b.dataset.shift===eps));
+      if (!eps) late = false;
+      calendar();
+      direction();
+    }
+    each("[data-shift]",b=>b.onclick=()=>{eps=+b.dataset.shift;configure();});
+    each("[data-hz-sign]",b=>b.onclick=()=>{sign=+b.dataset.hzSign;direction();});
+    get("hzNear").onclick=()=>{late=false;offset.value=10;direction();};
+    get("hzLate").onclick=()=>{late=true;offset.value=0;direction();};
+    label.oninput=calendar;
+    offset.oninput=direction;
+    configure();
+  }
+  horizonExperiment();
   return show;
 }

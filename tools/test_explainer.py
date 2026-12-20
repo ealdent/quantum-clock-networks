@@ -1620,6 +1620,65 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#detail h1")).to_contain_text("quadratic phase")
     print("PASS: quadratic phases, six direct amplitude checks and bounded detuning", flush=True)
 
+    goto("time?lab=horizon")
+    expect(find('[data-pane="horizon"] h3')).to_be_in_viewport()
+    expect(find("#hzErr")).to_contain_text("0.305279 ppm")
+    expect(find("#hzBound")).to_contain_text("0.837749 ppm")
+    expect(find("#hzWrong")).to_have_text("<0.00001%")
+    expect(find("#hzClaim")).to_contain_text("86.52%")
+    center("#hzDates")
+    capture("clock-horizon")
+    find("#hzLabel").fill("7")
+    expect(find("#hzErr")).to_contain_text("0.001357 ppm")
+    find("#hzLabel").fill("0")
+    find("#hzLate").click()
+    expect(find("#hzTime")).to_have_text("95,496")
+    expect(find("#hzScore")).to_have_text("50.3189%")
+    center("#hzSigns")
+    capture("clock-late")
+    calendars = re.findall(
+        r"dates eps=([\d.]+) max_ppm=([\d.]+) mean_ppm=([\d.]+) inverse_ppm=[\d.]+ "
+        r"exchange=([\d.]+)\n  ppm by label ([\d. ]+)", sample)
+    assert len(calendars) == 4
+    for level, worst, average, exchange, by_label in calendars:
+        find(f'[data-shift="{float(level):g}"]').click()
+        label_errors = find("#hzDates").evaluate("el=>JSON.parse(el.dataset.errors).map(x=>x*1e6)")
+        assert len(label_errors) == len(by_label.split()) == 16
+        for got, ref in zip(label_errors, map(float, by_label.split())):
+            assert abs(got - ref) < 5.1e-7, (level, got, ref)
+        assert abs(sum(label_errors)/16 - float(average)) < 5.1e-7
+        assert abs(max(label_errors) - float(worst)) < 5.1e-7
+        actual = find("#hzSigns").evaluate("el=>JSON.parse(el.dataset.probabilities)[4]")
+        assert abs(actual - float(exchange)) < 6e-13
+        if not float(level):
+            expect(find("#hzLate")).to_be_disabled()
+            expect(find("#hzNear")).to_have_attribute("aria-pressed", "true")
+            expect(find("#hzWrong")).to_have_text("0%")
+            expect(find("#hzSummary")).to_contain_text("arbitrary shared phase")
+        else:
+            expect(find("#hzLate")).to_be_enabled()
+            expect(find("#hzSummary")).to_contain_text("full period")
+    origins = re.findall(r"origin eps=([\d.]+) (near|late) ([+-]\d+) ([\d. ]+)", sample)
+    assert len(origins) == 21
+    for level, when, shift, answers in origins:
+        find(f'[data-shift="{float(level):g}"]').click()
+        find("#hzNear" if when == "near" else "#hzLate").click()
+        find("#hzOffset").fill(str(int(shift)))
+        for sign, first in ((1, 0), (-1, 2)):
+            find(f'[data-hz-sign="{sign}"]').click()
+            prob = find("#hzSigns").evaluate("el=>JSON.parse(el.dataset.probabilities)")
+            right, wrong = map(float, answers.split()[first:first+2])
+            for got, ref in zip(prob, [right, wrong, 1-right-wrong, (1+right-wrong)/2]):
+                assert abs(got - ref) < 1.1e-11, (level, when, shift, sign, got, ref)
+            if when == "near":
+                assert prob[3] + 1e-13 >= prob[-1]
+    find('[data-shift="0.001"]').click()
+    find('[data-hz-sign="1"]').click()
+    find("#hzNear").click()
+    find('[data-pane="horizon"] a[href="#emergence/548"]').click()
+    expect(find("#detail h1")).to_contain_text("Sixteen ticks")
+    print("PASS: 64 calibrated dates and two signs at 21 origins against direct matrices", flush=True)
+
     goto("time?lab=rank")
     expect(find("#rankD")).to_have_text("63")
     expect(find("#rankRaw")).to_have_text("243")
@@ -2217,7 +2276,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#phaseArc .tip")).to_have_count(2)
     center(".prediction")
     capture("mobile-record")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "order", "direction", "band", "rank", "states"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "order", "direction", "band", "horizon", "rank", "states"):
         goto(f"time?lab={name}")
         expect(find(f'[data-pane="{name}"]')).to_be_visible()
         expect(find(f'[data-pane="{name}"] h3')).to_be_in_viewport()
@@ -2281,6 +2340,8 @@ def run(browser, url, screenshots, all_routes):
         if name == "band":
             find('[data-bend="173"]').click()
             center("#bandChart")
+        if name == "horizon":
+            center("#hzSigns")
         if name == "rank":
             center("#rankChart")
         if name == "states":
@@ -2299,7 +2360,7 @@ def run(browser, url, screenshots, all_routes):
         capture("mobile-switch-" + lab)
         fit()
     goto("time")
-    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "order", "direction", "band", "rank", "states"):
+    for name in ("records", "flips", "range", "hands", "hidden", "bell", "memory", "twins", "register", "selection", "memory-copy", "triple", "offset", "coupling", "flag", "apparatus", "universal", "tolerance", "event", "monitor", "reservoir", "spectrum", "storage", "arithmetic", "challenge", "stationary", "conceal", "sampling", "window", "recurrence", "onset", "resolution", "order", "direction", "band", "horizon", "rank", "states"):
         find(f'[data-lab="{name}"]').click()
         if name == "register":
             find('[data-pane="register"] summary').click()

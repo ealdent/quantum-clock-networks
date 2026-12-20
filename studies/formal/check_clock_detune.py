@@ -57,6 +57,74 @@ def windows(d, r, beta=0., *, eps=0., t=0.):
     return result
 
 
+def centered_clock(eps):
+    """All 16 labels in the occupied shell, including every wrong outcome."""
+    d, r, m = 48, 3, 16
+    j = np.arange(d)
+    v = j * (d - 1 - j)
+    times = (2 * np.arange(m) + 1 - m) * pi / m
+    levels = j + eps * v / v.max()
+    base = np.exp(2j * pi / d * np.outer(j, np.arange(r))) / sqrt(d)
+    ideal = np.exp(1j * np.outer(times, j))[:, :, None] * base
+    actual = np.exp(1j * np.outer(times, levels))[:, :, None] * base
+    full = ideal.transpose(1, 0, 2).reshape(d, d)
+    close(full.conj().T @ full, np.eye(d))
+    # Sum probabilities on all the other subspaces to avoid 1 - p cancellation.
+    table = abs(full.conj().T @ actual)**2 / r
+    confusion = table.reshape(m, m, r, r).sum(axis=(2, 3))
+    close(confusion.sum(axis=1), 1)
+    mask = ~np.eye(m, dtype=bool)
+    error = (mask * confusion).sum(axis=1)
+    bound = np.var(levels - j) * times**2
+    assert np.all(error <= bound + 1e-14)
+    assert (np.all(error > 0) if eps else error.max() < 1e-25)
+    # Independently check the inverse reader and the overlap bounds.
+    states = actual @ actual.conj().transpose(0, 2, 1) / r
+    supports = r * states
+    gram = np.einsum('ijk,lkj->il', states, states).real
+    overlap = (mask * gram).sum()
+    a = supports.sum(axis=0)
+    f = 2 * np.linalg.inv(np.eye(d) + a)
+    reader = f @ supports @ f
+    idle = np.eye(d) - reader.sum(axis=0)
+    close(idle, (np.eye(d) - f) @ (np.eye(d) - f))
+    reader[0] += idle
+    close(reader.sum(axis=0), np.eye(d))
+    assert np.linalg.eigvalsh(reader).min() > -1e-13
+    report = np.einsum('ijk,lkj->il', states, reader).real
+    close(report.sum(axis=1), 1)
+    wrong = (mask * report).sum(axis=1)
+    assert np.all(wrong <= r * (gram * mask).sum(axis=1) + 1e-13)
+    for candidate in (error, wrong):
+        assert r * overlap <= 2 * m * candidate.sum() + 1e-12
+    # Hidden-origin exchange guarantee at the fixed delay pi/m.
+    rho = base @ base.conj().T / r
+    angle = np.subtract.outer(levels, levels) * pi / m
+    exchange = (1 + (abs(np.sin(angle)) * abs(rho)**2).sum()) / 2
+    regular = .5 + 1 / (2 * d * np.tan(pi / (2 * m)))
+    assert regular - (regular - .5) * (eps * pi / m)**2 / 2 - 1e-14 <= exchange
+    assert (exchange < regular if eps else abs(exchange - regular) < 1e-14)
+    if eps == .001:
+        assert error.max() < 837749 / 1e12 and error.mean() < 316483 / 1e12
+        assert 605762189498 / 1e12 <= exchange < 605762191539 / 1e12
+    print(f"dates eps={eps:.4f} max_ppm={1e6*error.max():.6f} "
+          f"mean_ppm={1e6*error.mean():.6f} inverse_ppm={(1e6*wrong.mean() if eps else 0.):.6f} "
+          f"exchange={exchange:.12f}")
+    print("  ppm by label", " ".join(f"{1e6*x:.6f}" for x in error))
+
+
+def horizon():
+    print("Calibrated date errors and fixed-delay direction score, d=48 r=3")
+    for eps in (0., .0001, .001, .01):
+        centered_clock(eps)
+        for origin in ("near", "late") if eps else ("near",):
+            center = 0. if origin == "near" else .173 * 552 / eps
+            for offset in (-10, 0, 10):
+                values = windows(48, 3, eps=eps, t=center + offset)
+                print(f"origin eps={eps:.4f} {origin} {offset:+d}",
+                      " ".join(f"{x:.11f}" for x in values.flat))
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Enable assertions for this experiment")
@@ -93,3 +161,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    horizon()

@@ -36,6 +36,7 @@
       <button data-lab="order" aria-pressed="false">One time bit</button>
       <button data-lab="direction" aria-pressed="false">Which way?</button>
       <button data-lab="band" aria-pressed="false">Two or many?</button>
+      <button data-lab="horizon" aria-pressed="false">Dates &amp; direction</button>
       <button data-lab="rank" aria-pressed="false">Visible rank</button>
       <button data-lab="states" aria-pressed="false">Two states</button>
     </div>
@@ -1694,7 +1695,79 @@
         <a href="#emergence/462">Report formula →</a>
         <a href="#emergence/465">Tiny tolerances →</a>
         <a href="#emergence/475">Phase calculation →</a>
+        <a href="#time?lab=horizon">Try two starting windows →</a>
         <a href="#check/time/check_clock_band">Matrix check →</a>
+      </div>
+    </div>
+    <div data-pane="horizon" hidden>
+      <h3>Can you name the tick but miss the direction?</h3>
+      <p>Use one stationary source for two experiments. It mixes three Fourier modes on 48 matched energy levels. Choose how far to shift each ladder. The two shifts cancel in the total energy.</p>
+      <fieldset>
+        <legend>Largest level shift · ε</legend>
+        <div class="lab-row">
+          <button data-shift="0">Regular</button>
+          <button data-shift="0.0001">0.0001</button>
+          <button data-shift="0.001" aria-pressed="true">0.001</button>
+          <button data-shift="0.01">0.01</button>
+        </div>
+      </fieldset>
+      <h4>1 · Which of sixteen dates?</h4>
+      <p>The reader gets one input and a list of dates near calibration. Keep its sixteen projectors fixed as the levels move. Slide between dates to inspect the error probability in parts per million (ppm).</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="hzDates" viewBox="0 0 340 211" role="img" aria-labelledby="hzDatesTitle"></svg>
+          <figcaption><span class="clock-solid">■ Calculated error</span><span class="clock-warm">┄ Variance bound</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="hzLabel">Date label <output id="hzDate" for="hzLabel"></output></label>
+          <input id="hzLabel" type="range" min="0" max="15" step="1" value="0">
+          <div class="lab-stat" aria-live="polite" aria-atomic="true">
+            <strong id="hzErr"></strong><span id="hzBound"></span>
+          </div>
+          <small id="hzMean"></small>
+        </div>
+      </div>
+      <h4>2 · Which way did it move?</h4>
+      <p>Now the reader gets two preparations, at t and t ± π/2. You choose the hidden start and sign. The detector sees neither setting. Compare its three possible reports, then give it a fair coin to break the silence.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="hzSigns" viewBox="0 0 340 162" role="img" aria-labelledby="hzSignsTitle"></svg>
+          <figcaption><span class="clock-solid">■ Right</span><span>□ Silence</span><span class="clock-warm">▧ Wrong</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <div class="lab-row" role="group" aria-label="Starting window">
+            <button id="hzNear" aria-pressed="true">Near calibration</button>
+            <button id="hzLate" aria-pressed="false">Late start</button>
+          </div>
+          <label for="hzOffset">Start · t <output id="hzTime" for="hzOffset"></output></label>
+          <input id="hzOffset" type="range" min="-10" max="10" step="1" value="10">
+          <div class="lab-row" role="group" aria-label="True direction">
+            <button data-hz-sign="1" aria-pressed="true">Forward +π/2</button>
+            <button data-hz-sign="-1" aria-pressed="false">Back −π/2</button>
+          </div>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics" aria-label="Sign reader at this starting time">
+        <div><dt>Right</dt><dd id="hzRight"></dd></div>
+        <div><dt>Silence</dt><dd id="hzSilent"></dd></div>
+        <div><dt>Wrong</dt><dd id="hzWrong"></dd></div>
+        <div><dt>With coin</dt><dd id="hzScore"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="hzClaim"></strong><span id="hzScope"></span>
+      </div>
+      <small id="hzSummary"></small>
+      <details>
+        <summary>How the experiments differ</summary>
+        <p>The left energy at level j is j + ε j(47 − j)/552. The right energy is its complement to 47. For label k the date is (2k − 15)π/16. The first reader projects onto the three regular modes at each date. Its error bound is the variance of the shifts times the squared date. The chart rescales when ε changes.</p>
+        <p>The two-input filter cancels a common phase on a regular ladder. With a shift, phase error can build up. The late window is centered at 0.173 × 552/ε, chosen to illustrate that effect. The example is one possible start. A different reader exchanges levels between preparations and uses a shorter delay of π/16 to work at every start.</p>
+        <p>The bars are numerical probabilities for the chosen measurements. The dated inputs carry coherence within a single total energy. All three measurements conserve that energy. None requires observing a clock move from outside the pair.</p>
+      </details>
+      <div class="lab-footer">
+        <a href="#emergence/548">Date bounds →</a>
+        <a href="#emergence/515">Near calibration →</a>
+        <a href="#emergence/535">Whole period →</a>
+        <a href="#check/time/check_clock_detune">Independent check →</a>
       </div>
     </div>
     <div data-pane="rank" hidden>
