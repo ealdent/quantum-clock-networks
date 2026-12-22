@@ -4,5 +4,6 @@
 
 - [Paper I · Cycle obstruction](papers/cycle-obstruction/AUTHORSHIP.md) includes the review of the original draft by Anthropic's Claude and the resulting revisions.
 - [Paper II · Ring readout](papers/ring-readout/AUTHORSHIP.md) describes the subsequent resource bounds, numerical checks and partial Lean proof.
+- [Paper III · Direction of time](papers/direction-window/AUTHORSHIP.md) details the roles of ChatGPT and Codex in the mathematical research, computations, Lean proofs, literature search, manuscript and figure.
 
 The manuscripts are working drafts for verification. Neither the AI assistance nor the finite checks establish priority or independent peer review.

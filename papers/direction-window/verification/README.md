@@ -1,0 +1,44 @@
+# Verification record
+
+These automated checks cover the [working draft](../release/direction-window.pdf), [source archive](../release/direction-source.zip) and [Lean archive](../release/direction-lean.zip) identified by the [asset checksums](../release/SHA256SUMS). The checks were run on 22 December 2026. Human verification is pending.
+
+## Rebuild the formal results
+
+From a fresh extraction of the proof archive run the following with Python 3.10+, Git, Lean 4.24.0 and Lake.
+
+```sh
+cd direction-lean
+python3 verify.py --cache --fresh
+```
+
+The recorded test used Python 3.15.3, a separate Lean 4.24.0 installation, an isolated home directory and no inherited Lean or Lake search paths. It started outside the repository with no compiled project objects. The nine pinned upstream checkouts and public Mathlib cache were already available. Their revisions matched the [manifest](../formal/lake-manifest.json), including Mathlib `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. No symbolic link in the supplied dependency tree pointed outside the extracted project. A new installation needs network access for those dependencies.
+
+| Check | Outcome |
+| --- | --- |
+| Source checksums before and after compilation | 39 files matched. All 40 extracted files, including the manifest, still matched the ZIP. |
+| Build with warnings as errors | 30 local modules compiled. |
+| Import with `--trust=0` and [transitive axiom audit](../formal/Audit.lean) | 2,419 local constants checked. No local axioms or forbidden dependencies were reported. |
+| [Theorem inventory](../formal/inventory.tsv) | 1,032 names matched their source locations, printed signature hashes and axiom sets. |
+| [Paper index](../formal/theorems.tsv) | Each of 64 explicit `#print axioms` queries reported exactly `propext`, `Classical.choice` and `Quot.sound`. |
+
+The [Lean report](logs/lean.txt) retains the verification summaries and all individual axiom queries. It omits routine cache and compilation progress. Separate test copies with a changed Lean source, an unexpected Lean file or a pre-existing project object were rejected.
+
+The kernel checks proof terms under the definitions and assumptions in the package. The alternative algebra-chain argument, the general trace formula, the analytic perturbation argument and the logarithm example are separate paper arguments or calculations. See page 19 and the [proof guide](../formal/README.md) for the scope and trust assumptions.
+
+## Numerical checks
+
+[check_clock_delay.py](check_clock_delay.py) ran with Python 3.12.16 and NumPy 2.3.5. The [output](logs/check_clock_delay.txt) covers the real gate and phase modification in dimensions 2–48, and sampled clocks in dimensions 2–8. It compares a permutation calculation with physical tensor-product trace norms for ten schedules.
+
+For the optimal six-level example the best triple scores 0.5608924112. A fourth input repeating one of those dates raises this to 0.5745776683. On the five distinct dates 0, 5, 10, 1 and 6, the paper's explicit detector achieves 0.5625838671. The value 0.5667659649 is a **numerical** optimum for that fixed schedule. The five-date proof establishes a strict improvement over triples without claiming an optimal detector.
+
+## Check the distribution
+
+From the paper directory run
+
+```sh
+python3 verification/check_release.py
+```
+
+This standard-library check verifies the asset list, checksums and agreement of each ZIP member with its source. It rejects unexpected files in `release/`. The [manuscript instructions](../README.md#manuscript) explain how to rebuild both the paper and its figure.
+
+Tectonic 0.17.0 generated the supplied PDF. A separate extraction of the source ZIP also compiled with pdfLaTeX from TeX Live 2026, both with the included figure and with the figure rebuilt from TikZ. The supplied PDF and the pdfLaTeX rebuild with the regenerated figure each passed checks for 24 pages and bookmarks, 11 numbered statements mapped to Lean, and the internal citation links and external targets for 21 references. Matching links establishes consistency with the bibliography. The scientific interpretation and priority of the results require separate review.
