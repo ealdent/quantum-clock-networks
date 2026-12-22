@@ -2,6 +2,8 @@
 
 These automated checks cover the [working draft](../release/direction-window.pdf), [source archive](../release/direction-source.zip) and [Lean archive](../release/direction-lean.zip) identified by the [asset checksums](../release/SHA256SUMS). The checks were run on 22 December 2026. Human verification is pending.
 
+The [archive checker](check_release.py), [Lean verifier](../formal/verify.py) and [numerical experiments](check_clock_delay.py) use [Apache 2.0](../formal/LICENSE). This guide uses [CC BY 4.0](../paper/CC-BY-4.0.txt).
+
 ## Rebuild the formal results
 
 From a fresh extraction of the proof archive run the following with Python 3.10+, Git, Lean 4.24.0 and Lake.
@@ -15,7 +17,7 @@ The recorded test used Python 3.15.3, a separate Lean 4.24.0 installation, an is
 
 | Check | Outcome |
 | --- | --- |
-| Source checksums before and after compilation | 39 files matched. All 40 extracted files, including the manifest, still matched the ZIP. |
+| Source checksums before and after compilation | 43 files matched. All 44 extracted files, including the manifest, still matched the ZIP. |
 | Build with warnings as errors | 30 local modules compiled. |
 | Import with `--trust=0` and [transitive axiom audit](../formal/Audit.lean) | 2,419 local constants checked. No local axioms or forbidden dependencies were reported. |
 | [Theorem inventory](../formal/inventory.tsv) | 1,032 names matched their source locations, printed signature hashes and axiom sets. |
@@ -39,6 +41,21 @@ From the paper directory run
 python3 verification/check_release.py
 ```
 
-This standard-library check verifies the asset list, checksums and agreement of each ZIP member with its source. It rejects unexpected files in `release/`. The [manuscript instructions](../README.md#manuscript) explain how to rebuild both the paper and its figure.
+This standard-library check verifies the asset list, checksums and agreement of each ZIP member with its source. It rejects unexpected files in `release/`. The Lean archive contains 44 files and the manuscript archive contains five. The two copies of the BibTeX file and the CC BY text must agree. The Lean package includes the full Apache licence and a copy of the repository's Paper III citation record.
+
+The [citation file](../formal/CITATION.cff) passed CFF 1.2.0 schema validation. A sample bibliography compiled with both [BibTeX entries](../paper/CITATION.bib) from each ZIP produced identical references. In separate test copies, the distribution check rejected a missing Apache licence, mismatched CC BY texts, changed citation records, duplicate archive entries and an unexpected attachment.
+
+## Rebuild the PDFs
+
+The [manuscript instructions](../README.md#manuscript) explain how to rebuild the paper and figure.
 
 Tectonic 0.17.0 generated the supplied PDF. A separate extraction of the source ZIP also compiled with pdfLaTeX from TeX Live 2026, both with the included figure and with the figure rebuilt from TikZ. The supplied PDF and the pdfLaTeX rebuild with the regenerated figure each passed checks for 24 pages and bookmarks, 11 numbered statements mapped to Lean, and the internal citation links and external targets for 21 references. Matching links establishes consistency with the bibliography. The scientific interpretation and priority of the results require separate review.
+
+In the test environment, the following commands reproduced both PDFs byte for byte in a second extraction of `direction-source.zip`. They use the same Tectonic resource cache and the original build timestamp. Other TeX or font versions may produce different bytes.
+
+```sh
+cd direction-source
+export TZ=UTC SOURCE_DATE_EPOCH=1797956920
+tectonic --untrusted --only-cached clock-window.tex
+tectonic --untrusted --only-cached direction-window.tex
+```

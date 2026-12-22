@@ -2,7 +2,7 @@
 
 **Paper III · Working draft for verification** by [Jason Adams](https://github.com/ealdent). Independent human review is pending.
 
-[Read the paper](release/direction-window.pdf) · [Download the LaTeX and figure](release/direction-source.zip) · [Download the standalone Lean project](release/direction-lean.zip) · [Check the files](release/SHA256SUMS) · [Authorship and AI contributions](AUTHORSHIP.md)
+[Read the paper](release/direction-window.pdf) · [Download the LaTeX and figure](release/direction-source.zip) · [Download the standalone Lean project](release/direction-lean.zip) · [Check the files](release/SHA256SUMS) · [Authorship and AI contributions](AUTHORSHIP.md) · [Licences and citation](#licences-and-citation)
 
 ## How long can the sign stay hidden?
 
@@ -40,6 +40,21 @@ The first two pages give the assumptions and main theorems. The [statement index
 | 17, 20–22 | Which extra inputs help? | [Repeat a date](formal/Direction/Repeated.lean#L1083-L1099) · [Minimum distinct dates](formal/Direction/Minimum.lean#L302-L305) · [Five-date gain](formal/Direction/Five.lean#L959-L974) |
 
 Pages 4 and 8 explain the relationship to earlier bounds on algebra chains and a related real gate. Pages 18–19 distinguish the formal claims from the paper arguments and discuss open questions, contributions and limitations.
+
+## Licences and citation
+
+These terms apply to the original contributions to Paper III, to the extent the contributors hold the relevant rights.
+
+| Material | Licence |
+| --- | --- |
+| Manuscript PDF, LaTeX, TikZ source, figure, written derivations and explanatory documentation | [Creative Commons Attribution 4.0 International](paper/CC-BY-4.0.txt) (`CC-BY-4.0`) |
+| Lean definitions and proofs, build configuration, theorem inventories, Python verification code and numerical experiments | [Apache License 2.0](formal/LICENSE) (`Apache-2.0`) |
+
+The licence follows the material in each archive. The [standalone notice](formal/NOTICE.md) credits the earlier construction and identifies third-party dependencies, which retain their own terms.
+
+For the mathematical results, cite Jason Adams (2026), *How Long Can a Quantum Clock Hide the Direction of Time?* Working draft, Paper III in *Quantum clock networks*. When using the formalization, please also cite the **Lean verification package, version 0.1.0**. The draft year identifies this working version.
+
+[Both BibTeX entries](paper/CITATION.bib) are included in each archive. The [Citation File Format record](formal/CITATION.cff) identifies the software and names the paper as the preferred citation. For attribution, link to the [project](https://github.com/ealdent/quantum-clock-networks) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and indicate any changes to reused manuscript material.
 
 ## Reproduce the results
 

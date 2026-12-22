@@ -1,3 +1,6 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Jason Adams, How Long Can a Quantum Clock Hide the Direction of Time?
+% https://creativecommons.org/licenses/by/4.0/
 % Compile twice with clock-window.pdf in the same directory.
 \documentclass[a4paper,12pt]{article}
 \usepackage[T1]{fontenc}
@@ -9,7 +12,7 @@
 \definecolor{deep}{HTML}{006960}
 \definecolor{quiet}{HTML}{405C6D}
 \usepackage[unicode,colorlinks=true,linkcolor=deep,citecolor=deep,urlcolor=deep]{hyperref}
-\hypersetup{pdftitle={How Long Can a Quantum Clock Hide the Direction of Time?},pdfauthor={Jason Adams},pdfsubject={Finite observation windows under a common unknown unitary (working draft)},pdfdisplaydoctitle=true}
+\hypersetup{pdftitle={How Long Can a Quantum Clock Hide the Direction of Time?},pdfauthor={Jason Adams},pdfsubject={Finite observation windows under a common unknown unitary (working draft)},pdfkeywords={Quantum clocks, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/},pdfdisplaydoctitle=true}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\sffamily\footnotesize\color{quiet}How Long Can a Quantum Clock Hide the Direction of Time?}
@@ -52,7 +55,7 @@
 \pdfbookmark[0]{How Long Can a Quantum Clock Hide the Direction of Time?}{start}
 
 \fronttitle
-{\large Jason Adams}\par
+{\large Jason Adams}\hfill{\sffamily\footnotesize\color{quiet}Paper and figure \enspace$\cdot$\enspace\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}\par
 \smallskip
 \textbf{Abstract.} A known unitary step or its inverse generates independent pure states at labelled integer dates, with equal prior odds for the two directions. One unknown change of basis acts on every input. How many consecutive dates must be available to guarantee any advantage over guessing? In dimension \(d\ge 2\), if any finite schedule works, \(2d-1\) dates suffice. We characterize every clock attaining this delay. The first \(d-1\) states must be orthogonal. Under this condition the imaginary part of one triangle of overlaps decides whether the sign is ever visible. In the first informative window only the endpoints and midpoint give an informative triple. The largest possible three-input advantage among these clocks is
 \[
@@ -444,7 +447,7 @@ The accompanying Lean 4.24.0 project pins Mathlib and includes a statement index
 
 Lean checks the mathematical statements against explicit finite-dimensional definitions. The proof of the cutoff propagates Gram phases. The small-port converses use invariant operators and a contraction on permutation expectations. The algebra-chain deduction, the general trace calculation (11), the analytic perturbation argument and the logarithm example are separate paper arguments. The formalization verifies the matrix comparison with the real predecessor and the added phase, without auditing the external channel-index proof.
 
-The package checks transitive axioms and prints them for the indexed results. Kernel checking is conditional on the definitions, axioms and trusted software. It cannot verify the physical interpretation, the match of every sentence to a theorem, or historical priority.
+The proofs and verifier use the \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache 2.0} licence. The verifier checks transitive axioms and lists them for the indexed results. Kernel checking is conditional on the definitions, axioms and trusted software. It cannot verify the physical interpretation, the match of every sentence to a theorem, or historical priority.
 
 \sub{Author contributions and use of AI}
 Jason Adams initiated and directed the quantum clock project. He framed the question about the emergence of time and set the research priorities, including the extremal classification, the sharp signal bound, the formal checks and the comparison with prior work.

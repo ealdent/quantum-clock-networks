@@ -1,6 +1,14 @@
 # Provenance and attribution
 
-These Lean sources accompany *How Long Can a Quantum Clock Hide the Direction of Time?* by Jason Adams. They contain the definitions and proofs needed to check the results listed in [theorems.tsv](theorems.tsv). No additional software licence is granted here.
+These Lean sources accompany *How Long Can a Quantum Clock Hide the Direction of Time?* by Jason Adams. They contain the definitions and proofs needed to check the results listed in [theorems.tsv](theorems.tsv).
+
+## Licences
+
+The original Lean proofs, definitions, audit, Python verifier, build configuration and machine-readable proof inventories are licensed under the [Apache License, Version 2.0](LICENSE) (`Apache-2.0`). The original explanatory text, including the README, is licensed under [Creative Commons Attribution 4.0 International](CC-BY-4.0.txt) (`CC-BY-4.0`), as are the accompanying manuscript and figure.
+
+These grants apply to the rights held by the contributors. Third-party materials retain their own terms. Please retain applicable notices when redistributing the software. For attribution, use Jason Adams, the title above and the [project URL](https://github.com/ealdent/quantum-clock-networks). The [citation metadata](CITATION.cff) and [BibTeX entries](CITATION.bib) identify the manuscript and the software separately.
+
+## Provenance
 
 OpenAI ChatGPT and Codex contributed to the mathematical research, computations, interpretation and writing. Codex wrote and revised Lean code, assembled this distribution and ran the automated checks. The manuscript describes the human direction of the research and the scope of AI assistance. Independent human review is pending.
 

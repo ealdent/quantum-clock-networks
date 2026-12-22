@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Independent finite checks for How Long Can a Quantum Clock Hide the Direction of Time?
 
 Use actual kets and their inverse-step partners, including a dense change of

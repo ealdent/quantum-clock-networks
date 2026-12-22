@@ -16,6 +16,8 @@ Paper II considers one balanced pair per edge on a ring and prices the additiona
 
 Paper III studies independent readings under one unknown change of basis. In dimension $d$, a direction detectable by any finite schedule is detectable within $2d-1$ consecutive dates. The [proof guide](papers/direction-window/#from-the-paper-to-the-proofs) covers the clocks that attain the bound and the sharp three-input score.
 
+The [citation record](CITATION.cff) and [licences for Paper III](papers/direction-window/README.md#licences-and-citation) cover this paper and its companion software only. Papers I and II and the videos retain their existing terms.
+
 ## Reproduce the results
 
 Each paper directory has its own README with the commands to run the checks and rebuild the manuscript. Before rebuilding, verify the distributed files from the repository root with `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS. Each paper also includes a local checksum manifest for use from its own directory. A rebuilt PDF can have a different hash because of build metadata and TeX versions.

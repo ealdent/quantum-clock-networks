@@ -2,6 +2,8 @@
 
 This directory is the complete standalone **project source** for the Lean results in the paper. No parent repository, compiled project files, local paths, editor extension or external manuscript is required. Standard Lean and Mathlib dependencies are fetched separately. See [provenance and terms](NOTICE.md).
 
+The proofs and verification code use [Apache 2.0](LICENSE). Explanatory text uses [CC BY 4.0](CC-BY-4.0.txt). Cite the manuscript for the results and the verification package for the formalization. [Citation metadata](CITATION.cff) · [BibTeX](CITATION.bib)
+
 ## Reproduce the check
 
 Use Python 3.10 or newer, Git, an internet connection, Lean with Lake and a Unix-like shell with `printenv`. [Elan](https://github.com/leanprover/elan) can select the version in `lean-toolchain` automatically. Alternatively place the official Lean 4.24.0 distribution on your path. Run in the extracted directory.

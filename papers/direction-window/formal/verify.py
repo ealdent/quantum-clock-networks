@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Verify this standalone source archive with Python 3.10+, Lean, Lake and Git."""
 from __future__ import annotations
 

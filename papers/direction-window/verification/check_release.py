@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Check the four release files against the paper and proof sources. Python 3.10+."""
 from hashlib import sha256
 from pathlib import Path
@@ -49,13 +50,25 @@ def main():
     formal = ROOT / "formal"
     names = check_manifest(formal) | {"SHA256SUMS"}
     expected = {"Audit.lean", "Direction.lean", "NOTICE.md", "README.md", "SHA256SUMS",
+                "CITATION.cff", "CITATION.bib", "LICENSE", "CC-BY-4.0.txt",
                 "inventory.tsv", "lake-manifest.json", "lakefile.toml", "lean-toolchain",
                 "theorems.tsv", "verify.py"}
     expected.update(p.relative_to(formal).as_posix() for p in (formal / "Direction").glob("*.lean"))
     require(names == expected, "Unexpected proof file list")
     check_archive("direction-lean", formal, names)
-    check_archive("direction-source", ROOT / "paper",
-                  {"direction-window.tex", "clock-window.tex", "clock-window.pdf"})
+    paper = ROOT / "paper"
+    shared = {"CC-BY-4.0.txt", "CITATION.bib"}
+    check_archive("direction-source", paper,
+                  {"direction-window.tex", "clock-window.tex", "clock-window.pdf"} | shared)
+    for name in shared:
+        require((paper / name).read_bytes() == (formal / name).read_bytes(),
+                f"Paper and proof packages disagree on {name}")
+    # The paper directory can also be checked on its own.
+    repo = ROOT.parent.parent
+    if ROOT.parent.name == "papers" and (repo / "README.md").is_file():
+        citation = repo / "CITATION.cff"
+        require(citation.is_file() and citation.read_bytes() == (formal / "CITATION.cff").read_bytes(),
+                "Repository and proof package disagree on CITATION.cff")
     print("PASS  Release file list and checksums agree.")
 
 
