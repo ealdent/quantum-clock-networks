@@ -32,6 +32,16 @@ The paper makes no claim of exclusive priority. Recheck the bibliography and rec
 - [ ] Revise the [detailed AI account](AI-USE.md) and page 19 to reflect the human work actually done. Check every statement, proof, figure and reference. Each author must understand, defend and accept responsibility for the complete work. Keep the draft status until these facts are true.
 - [ ] Check originality, prior-publication and concurrent-review conditions and the rights to every component under the [journal terms](https://quantum-journal.org/about/terms-and-conditions/). Decide how to license the paper and, separately, the code. The [current package notice](lean/NOTICE.md) permits no public release. Review third-party terms and any exceptions to CC BY before sharing any material.
 
+## What would document priority?
+
+A public version records which arguments were available by that date. It cannot rule out an earlier result or prevent independent work. For this project a useful first version would state and prove the classification and sharp signal law, including their hypotheses and the relationship to earlier work. A title, announcement or private commit leaves others without the argument to assess.
+
+After human approval, the simplest route for this paper is the **quant-ph preprint with matching proof sources**. For a TeX submission, [arXiv supports ancillary program code](https://info.arxiv.org/help/ancillary_files.html) under `anc/` and retains it with that particular article version. Include the essential reasoning in the manuscript itself. Confirm licensing, file layout, download and reproducibility before relying on this option. The current two local ZIPs are separate review materials.
+
+GitHub distribution would be optional. The [public tree checked on 22 December 2026](https://github.com/ealdent/quantum-clock-networks/tree/caf9423631bc9bf99950e2864a0ce2bc5c2e32df) contains earlier papers I and II. The local research branch has private inputs under `processed/` and a reader embedding other drafts. **Do not use this branch as the public release tree.** A future release could add only reviewed material to the current public history, preserving independent updates there. [GitHub includes the tagged source tree](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) even when only selected files are attached.
+
+If used, [enable immutability before publishing](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/establish-provenance-and-integrity/prevent-release-changes). Put the exact files, theorem map, version and checksums in the assets. [GitHub locks the tag and assets](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases) and generates an attestation. Notes remain editable and the release can be deleted. An optional [versioned Zenodo record](https://help.zenodo.org/docs/deposit/manage-versions/) for the reviewed proof package would give it a separately citable identifier.
+
 ## Venue steps for a future decision
 
 Guidance checked on 20 December 2026. Recheck at the time of any future decision. These notes authorize no external action.

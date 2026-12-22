@@ -6,11 +6,31 @@ These are automated and AI-assisted checks of the local draft, conducted on macO
 
 ## Proof package
 
+### Fresh build on 22 December 2026
+
+**Passed.** The [standalone archive](direction-lean.zip) with the digest below built outside the repository. The [verification output](lean-report.txt) preserves the summary lines and all 64 individual `#print axioms` reports. Routine cache and per-module progress lines are omitted.
+
+The test used a separate official Lean 4.24.0 installation, Python 3.15.3, an isolated home directory and no inherited Lean or Lake search paths. The pinned nine upstream checkouts and public Mathlib cache were fetched separately. The test started with a new extraction, those third-party dependencies, and no compiled project objects. From the extracted `direction-lean/` directory the command was
+
+```sh
+python3 -Bu verify.py --cache --fresh
+```
+
+The verifier matched all nine revisions, including Mathlib `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. It used 3,063 cached upstream files. The package and toolchain supplied the entire Lean search path. No symlinks pointed outside the package in its Lake directory. All 40 archived files matched the ZIP after verification. A first run without these dependencies needs network access.
+
+Lean built 30 project modules with warnings as errors. The joint `--trust=0` import and transitive audit checked 2,419 local constants. All 1,032 named proofs matched the expected source locations, printed signatures and axiom sets. Each of the 64 paper entries used exactly `propext`, `Classical.choice` and `Quot.sound`. No other axioms appeared in the audit.
+
 ### What the package compares
 
 - The [inventory](lean/inventory.tsv) lists 1,032 named results. The [project-side check](../../tools/direction_package.py) matched the verbatim proof bodies to their original locations and found all named dependencies recorded in the project inventory. Starting at the 64 [paper entries](lean/theorems.tsv), the recorded proof links reach 985 results including the starting points. The remaining 47 support results are present alongside those excerpts. This graph tracks named proofs. A complete build is also necessary for definitions, elaboration and imported instances.
 - The package includes material from 280 original project modules grouped by topic. The [audit](lean/Audit.lean) checks the local environment, including definitions and private and generated declarations. The inventory checks printed theorem signatures, source positions and axiom sets. The verifier also runs `#print axioms` on every paper entry. See the [checks and trust assumptions](lean/README.md#audit-and-trust).
 - In separate temporary copies, the freshness check rejected a pre-existing project object and the checksum check rejected a modified source. The audit rejected a test module with an added axiom. Removing a dependency from a copy of the name set also caused the project-side check to fail. No test fixtures are in the archive.
+
+### Relationship to the larger clock project
+
+The clean repository audit at `776775d` compiled 2,762 modules. Its joint import with `--trust=0` checked 13,109 named results and 27,090 dependency links. All 1,155 archived axiom reports agreed. The supplied Lean examples elaborated and no unexpected axiom was reported.
+
+The subsequent repeated-date extension at `0534f33` added 16 modules and 63 named results, with no affected downstream modules. These passed incremental verification. A comparison with the earlier snapshot found every existing [inventory](../lean-audit.tsv) row unchanged. The combined inventory has 13,172 named results across 2,778 modules and 27,225 links. The focused paper package includes all 63 later results. Its declarations are already counted in those totals.
 
 ## Manuscript and examples
 
