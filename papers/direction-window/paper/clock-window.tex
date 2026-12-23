@@ -1,0 +1,66 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Jason Adams, How Long Can a Quantum Clock Hide the Direction of Time?
+% https://creativecommons.org/licenses/by/4.0/
+\documentclass[tikz,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\definecolor{ink}{HTML}{142E43}
+\definecolor{teal}{HTML}{006960}
+\definecolor{rust}{HTML}{A53B20}
+\definecolor{guide}{HTML}{AAB8C0}
+\usepackage[unicode]{hyperref}
+\hypersetup{pdftitle={Eleven dates in dimension six},pdfauthor={Jason Adams},pdfsubject={Figure 1 of How Long Can a Quantum Clock Hide the Direction of Time? (CC BY 4.0)},pdfkeywords={https://creativecommons.org/licenses/by/4.0/}}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,draw=ink,text=ink,
+  every node/.style={font=\sffamily\small,inner sep=0.6mm},
+  label/.style={font=\sffamily\bfseries\small,anchor=west},
+  thin guide/.style={draw=guide,line width=0.4pt},
+  trace/.style={draw=teal,line width=1.2pt}]
+\path[use as bounding box] (0,0) rectangle (154,92);
+\node[label] at (0,89) {A\quad Which dates matter?};
+\draw[ink] (7,75) -- (147,75);
+\foreach \j in {0,...,10}{
+  \draw[fill=white] ({7+14*\j},75) circle (0.8mm);
+  \node at ({7+14*\j},70.5) {\j};
+}
+\foreach \j in {0,5,10}{
+  \fill[teal] ({7+14*\j},75) circle (1.75mm);
+}
+\draw[trace] (7,77.5) to[bend left=12] (77,77.5)
+  (77,77.5) to[bend left=12] (147,77.5);
+\node[text=teal] at (42,84.5) {$t=5$};
+\node[text=teal] at (112,84.5) {$t=5$};
+\draw[thin guide] (7,67) -- (7,65) -- (133,65) -- (133,67);
+\node[fill=white] at (70,65) {no selection here beats chance};
+\draw[thin guide] (0,59.5) -- (154,59.5);
+\node[label] at (0,54.5) {B\quad Size of the signal};
+\node[label] at (82,54.5) {C\quad Phase at the optimum};
+\draw[thin guide] (78,2) -- (78,56);
+\draw[thin guide,dashed] (12,44.64) -| (57,13);
+\draw[->] (12,13) -- (75,13);
+\draw[->] (12,13) -- (12,49.5);
+\foreach \x/\lab in {12/0,42/{1/2},57/{3/4},72/1}{
+  \draw (\x,13) -- (\x,11.8);
+  \node at (\x,9) {$\lab$};
+}
+\node at (42,3.3) {return probability $a^2$};
+\node at (6,45) {$\frac{27}{256}$};
+% y = 13 + 300 r^3 (1-r), where r is the return probability.
+\draw[trace] plot[domain=0:1,samples=101] ({12+60*\x},{13+300*\x*\x*\x*(1-\x)});
+\node[text=teal] at (31,34) {$(1-a^2)a^6$};
+\fill[teal] (57,44.64) circle (1.3mm);
+\draw[thin guide,->] (85,29) -- (152,29);
+\draw[thin guide,->] (114,9) -- (114,49);
+\node[anchor=east] at (153,25.5) {$\operatorname{Re}T-a^4$};
+\node[anchor=east] at (111,48) {$\operatorname{Im}T$};
+\draw[trace] (114,29) circle (14.5mm);
+\draw[ink,dashed] (114,14.5) -- (114,43.5);
+\fill[ink] (114,29) circle (0.75mm);
+\node[anchor=west] at (115,26) {$0$};
+\fill[teal] (114,43.5) circle (1.35mm);
+\fill[rust] (114,14.5) circle (1.35mm);
+\node[text=teal,anchor=west] at (119,45) {$z^5=-\mathrm{i}$};
+\node[text=rust,anchor=west] at (119,13) {$z^5=+\mathrm{i}$};
+\node at (118,3.3) {circle radius $27/256$};
+\end{tikzpicture}
+\end{document}

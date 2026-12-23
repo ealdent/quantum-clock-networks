@@ -1,0 +1,589 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Jason Adams, How Long Can a Quantum Clock Hide the Direction of Time?
+% https://creativecommons.org/licenses/by/4.0/
+% Compile twice with clock-window.pdf in the same directory.
+\documentclass[a4paper,12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=26mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,graphicx}
+\usepackage{xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{142E43}
+\definecolor{deep}{HTML}{006960}
+\definecolor{quiet}{HTML}{405C6D}
+\usepackage[unicode,colorlinks=true,linkcolor=deep,citecolor=deep,urlcolor=deep]{hyperref}
+\hypersetup{pdftitle={How Long Can a Quantum Clock Hide the Direction of Time?},pdfauthor={Jason Adams},pdfsubject={Finite observation windows under a common unknown unitary (working draft)},pdfkeywords={Quantum clocks, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/},pdfdisplaydoctitle=true}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{quiet}How Long Can a Quantum Clock Hide the Direction of Time?}
+\fancyhead[R]{\sffamily\footnotesize\color{quiet}J. Adams}
+\fancyfoot[L]{\sffamily\footnotesize\color{quiet}Working draft \enspace$\cdot$\enspace Human review pending}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\linespread{1.15}
+\raggedbottom
+\newcommand{\head}[2]{\clearpage\pdfbookmark[1]{#2}{sec#1}{\Large\sffamily\bfseries\color{ink}\hspace*{-\csname @totalleftmargin\endcsname}#2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\addvspace{9pt}{\large\sffamily\bfseries\color{deep}#1\par}\nobreak}
+\newcommand{\result}[1]{\textbf{#1.} }
+\newcommand{\capn}[1]{\par{\small\color{quiet}#1\par}}
+\newcommand{\fig}[1]{\par\noindent\makebox[\linewidth]{\includegraphics[width=0.94\linewidth]{#1.pdf}}\par}
+\newcommand{\fronttitle}{\thispagestyle{opening}{\sffamily\bfseries\color{ink}\fontsize{25}{29}\selectfont How Long Can a Quantum Clock\\Hide the Direction of Time?\par}\vspace{5pt}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\closeproof}{\hfill\(\square\)}
+% Keep the two numbered bibliography pages in one list, with standard citation links.
+\makeatletter
+\renewenvironment{thebibliography}[1]
+ {\normalsize\list{\@biblabel{\@arabic\c@enumiv}}{%
+  \settowidth\labelwidth{\@biblabel{#1}}\leftmargin\labelwidth
+  \advance\leftmargin\labelsep\usecounter{enumiv}%
+  \let\p@enumiv\@empty\renewcommand\theenumiv{\@arabic\c@enumiv}}%
+  \setlength{\itemsep}{9pt}\sloppy\clubpenalty4000\widowpenalty4000}
+ {\endlist}
+\makeatother
+\begin{document}
+\pdfbookmark[0]{How Long Can a Quantum Clock Hide the Direction of Time?}{start}
+
+\fronttitle
+{\large Jason Adams}\hfill{\sffamily\footnotesize\color{quiet}Paper and figure \enspace$\cdot$\enspace\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}\par
+\smallskip
+\textbf{Abstract.} A known unitary step or its inverse generates independent pure states at labelled integer dates, with equal prior odds for the two directions. One unknown change of basis acts on every input. How many consecutive dates must be available to guarantee any advantage over guessing? In dimension \(d\ge 2\), if any finite schedule works, \(2d-1\) dates suffice. We characterize every clock attaining this delay. The first \(d-1\) states must be orthogonal. Under this condition the imaginary part of a single triangle of overlaps decides whether the sign is ever visible. For clocks attaining the delay, only the endpoints and midpoint form an informative triple in the first winning window. Among these clocks the largest three-input advantage in that window is
+\[
+ \frac{2}{\sqrt{3}(d+2)}\left(\frac{d}{d+2}\right)^{d/2}
+ \sim\frac{2}{e\sqrt{3}\,d}.
+\]
+Exactly two classes attain it up to unitary equivalence and scalar step phase. Reversal exchanges them. We realize the experiment with stationary bipartite preparations, fixed marginals and energy-conserving measurements. The cutoff, classification, sharp scores and stationary transfer have Lean proofs.
+
+\sub{1. Introduction}
+Suppose the first five readings of a clock occupy mutually orthogonal states. They are perfectly distinguishable in the preparation basis. Yet an observer who lacks that basis cannot tell whether the clock was stepped forward or backward. Even when later readings overlap, all pairwise transition probabilities agree under reversal. A decision requires information about how overlaps fit together around a closed path.
+
+One might expect the length of that path to set the waiting time. In dimension six there are clocks for which no measurement on any number of copies from dates \(0\) through \(9\) can guarantee an advantage. At date \(10\), a joint test of just the states at \(0,5,10\) wins. We ask what forces so long a wait, how strong the first signal can be, and what a fourth input buys.
+
+The key constraint is that each nonzero return fixes a phase ratio between all pairs of dates at that separation. A short return forces any apparent symmetry to propagate. With no short return, unitarity leaves only two columns to determine. Their residual phase controls the signal.
+
+Throughout, direction means the sign of a specified step relative to the supplied date labels. A preparation may be stationary under common time translation and still depend on a relative offset. We study which aspects of that dependence a reader can detect.
+
+\head{02}{1.1 Main results}
+Let \(d\ge2\). The reader knows the unit vector \(x\in\mathbb C^d\) and the unitary \(U\). For a fair sign \(\sigma=\pm1\), a port dated \(j\) supplies \(W U^{\sigma j}x\) up to phase. The ports are independent conditional on the sign and the same arbitrary \(W\in\U(d)\). The reader may design a joint binary measurement using \(x,U\) and the dates, but \(W\) is unknown. A schedule wins if one such measurement has average success over the sign exceeding \(1/2\) for every \(W\). The window of length \(N\) starts at zero and ends at \(N-1\). Put
+\[
+ t=d-1,\qquad F_k=\langle x,U^k x\rangle,\qquad
+ a=|F_t|,\qquad T=F_t^2\overline{F_{2t}} .
+\]
+Inner products are linear in the second argument.
+
+\result{Theorem 1 (sharp window)} If any finite schedule of nonnegative dates wins, the window of length \(2t+1\) wins. The first winning length is \(2t+1\) exactly when
+\[
+ F_k=0\quad(1\le k<t)\quad\text{and}\quad \im T\ne0. \tag{1}
+\]
+The zero condition is empty for \(t=1\). Such clocks exist in every \(d\ge2\). For each, no finite selection with repetitions from any \(2t\) consecutive dates wins, even with unrestricted effects. One test on \(0,t,2t\) wins and conserves any sum of identical local energies.
+
+\result{Theorem 2 (classification)} For clocks satisfying (1), \(0<a<1\). Up to an orthonormal basis and a scalar step phase, the orbit starts at \(e_0\), shifts along \(e_0,\ldots,e_{t-1}\), and acts on the last two basis vectors by
+\[
+ e_{t-1}\mapsto a e_0+b w,\qquad
+ w\mapsto z(b e_0-a w),\qquad b=\sqrt{1-a^2},\quad |z|=1 .
+\]
+Here \(w\) completes the basis and \(\im(z^t)\ne0\). Every such choice works. The pair \((a,T)\) determines the equivalence class completely.
+
+\result{Theorem 3 (sharp signal)} Let \(d\ge2\) and suppose (1) holds. Among triples in \(0,\ldots,2t\), only \(0,t,2t\) can win, up to order. Its optimal worst-case success satisfies
+\[
+ p_3=\tfrac12+\frac{|\im T|}{\sqrt3}
+ \le \tfrac12+\frac{M_d}{\sqrt3},\qquad
+ M_d=\frac{2}{d+2}\left(\sqrt{\frac{d}{d+2}}\right)^d . \tag{2}
+\]
+Equality holds exactly for \(a^2=d/(d+2)\) and \(z^t=\pm\ii\). This gives two classes exchanged by reversal. The optimal advantage times \(d\) tends to \(2/(e\sqrt3)\).
+
+\result{Theorem 4 (stationary realization)} Every such experiment admits stationary bipartite sources of fixed marginals, with the same cutoff and three-port values even for an unknown common real start. The winning tests conserve total energy. Here \(d\) counts logical levels. Each physical port is a pair of \(d\)-level systems, and the hidden basis change may be any common unitary conserving the pair energy.
+
+\head{03}{1.2 Eleven dates in dimension six}
+Take \(t=5\), \(a=\sqrt3/2\), \(b=1/2\) and \(z=\exp(-\ii\pi/10)\) in Theorem 2. The clock walks through five orthogonal directions before it branches. The two hypotheses have identical transition probabilities even after the branch. At date ten their closed products on \(0,5,10\) have opposite imaginary parts of magnitude \(27/256\).
+
+\fig{clock-window}
+\capn{\textbf{Figure 1.} (A) The filled points give the only informative triple in the window. The bracket includes every date available before the last step. (B) Maximizing over phase gives the signal envelope as a function of \(a^2\). (C) At \(a^2=3/4\), the two vertical extrema give the two optimal classes. The real-axis intersections correspond to clocks that stay blind.}
+
+\sub{Which input is worth adding?}
+Each row uses independent preparations and a joint test. The last date is fixed at ten.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Date labels & Success probability & Guarantee \\
+\midrule
+\(0,5,10\) & \(0.5608924112\) & Optimal triple \\
+\(0,1,5,10\) & \(0.5608924112\) & Optimal four distinct dates \\
+\(0,0,5,10\) & \(0.5745776683\) & Optimal four inputs \\
+\(0,5,10,1,6\) & \(0.5625838671\) & Five-date construction \\
+\bottomrule
+\end{tabular}
+\end{center}
+Within this window a repeated endpoint helps, but one new date cannot (Section~7). The best score on all eleven dates remains open.
+
+Waiting longer can improve the triple score. For this clock on \(0,10,20\), (7) gives \(\lvert\im(F_{10}^2\overline{F_{20}})\rvert=38474757/268435456\), so (12) gives success about \(0.5827514057\).
+
+\head{04}{1.3 Relation to previous work}
+\sub{How much time, how many states, how long a product?}
+A common unknown basis makes a relative measurement natural. Group averaging in this setting is studied by Bartlett, Rudolph and Spekkens~\cite{brs}. Projective unitary equivalence of finite frames can be read from overlaps on a graph, including graphs with missing edges~\cite{cw}. Controlled permutations measure cyclic products of overlaps~\cite{obg}. A nonreal product can witness the impossibility of representing all states by real matrices in one basis~\cite{fern,guo}.
+
+Wang and Guo~\cite{wg} prove an optimal \(d+1\) bound on the order of a Bargmann invariant for pure-state sets and give a phase-weighted cycle example (Theorem 2 and Supplement, Eq.~(22)). The order counts factors in a product. The present constraint is the length of the consecutive interval from which the inputs may be drawn. The first winning interval can have length \(2d-1\) even though a product of order three suffices there. The precise three-input value follows from established discrimination and permutation methods~\cite{wat,ew,gnw}. The constraint of maximal delay then fixes its possible size.
+
+\sub{Why the numerical cutoff has a precedent}
+Jaques and Rahaman~\cite{jw} bound the length of a chain of matrix algebras. Their bound implies the upper window length by a short argument. Rahaman~\cite{rah}, Remark 3.15, recorded the sharpness question for the related multiplicative index. A recent preprint by Pullagurla~\cite{pull} constructs a sharp channel. In Section 3.1 we identify its real orbit within the present family and show how a phase gives a sharp sign example. The real example itself never reveals the sign. These connections narrow the claim of this paper to the decision problem, the full classification, the sharp signal and the consequences for physical readout.
+
+\sub{Which arrow?}
+A two-time process experiment may ask whether observations are consistent with a proposed reverse process~\cite{lcd}. Here each port can come from a new preparation. There is no sequence of measurements disturbing one clock. The issue is whether the recorded offsets are compatible with both orientations under a change of coordinates. The answer depends on which offsets the experiment makes available.
+
+\capn{For references with an arXiv link, numbers of theorems and equations refer to the linked preprint.}
+
+\head{05}{2. The experiment under an unknown basis}
+A schedule is a finite list \(J=(j_1,\ldots,j_n)\) of nonnegative integers. A repeated date requests another copy. Write
+\[
+ \Psi_\sigma(J)=\bigotimes_{\ell=1}^n U^{\sigma j_\ell}x,\qquad
+ \rho_\sigma(W)=W^{\otimes n}|\Psi_\sigma\rangle
+                 \langle\Psi_\sigma|(W^\dagger)^{\otimes n}.
+\]
+A binary effect \(0\le E\le I\) declares \(+\) on its first outcome. The guarantee uses
+\[
+ \begin{aligned}
+ p(E,W)&=\tfrac12+\tfrac12\tr[E(\rho_+(W)-\rho_-(W))],\\
+ p^*(J)&=\max_{0\le E\le I}\min_{W\in\U(d)}p(E,W).
+ \end{aligned} \tag{3}
+\]
+Compactness gives the extrema. The same \(W\) appears in both terms. There is no promise that \(W\) is random. A winning schedule has \(p^*(J)>1/2\). Write \(D(N)\) for this assertion on \(J=(0,\ldots,N-1)\). A reader may ignore extra inputs, so \(D\) is monotone. Moving the whole list by a common integer, keeping all dates nonnegative, has no effect on its optimal value, as the following averaging argument shows.
+
+\sub{An average gives the worst-case value}
+Let \(\bar\rho_\sigma\) denote the Haar average over \(W\). Each lies in the commutant of the collective representation. For any effect the minimum is bounded by its average. Conversely the positive spectral subspace of \(\bar\rho_+-\bar\rho_-\) defines an invariant test with constant performance equal to the best average. Taking the positive part of this traceless difference gives the Holevo--Helstrom formula~\cite{wat}
+\[
+ p^*(J)=\tfrac12+\tfrac14\|\bar\rho_+-\bar\rho_-\|_1 . \tag{4}
+\]
+A common translation of dates right-multiplies \(W\) by a fixed unitary for each hypothesis separately. Each average is therefore unchanged.
+
+An invariant effect commutes with \((e^{\ii s H})^{\otimes n}\) for every Hermitian \(H\) and real \(s\). Differentiation gives commutation with the sum of identical local energies. Thus the same value is possible under this conservation requirement. This is a statement about effects. It assigns no cost to bringing the ports together or building the apparatus.
+
+\head{06}{2.1 Reading closed products}
+For two lists of unit vectors \(u_i,v_i\), write \(G^u_{ij}=\langle u_i,u_j\rangle\), and similarly for \(v\). A closed product on distinct labels \(i_1,\ldots,i_k\) is
+\[
+ B_u(i_1,\ldots,i_k)=G^u_{i_1 i_2}\cdots G^u_{i_k i_1}.
+\]
+For \(k=2\) this is the squared overlap. For the clock hypotheses \(G^-=\overline{G^+}\), including under any pattern of repetitions.
+
+\result{Proposition 5 (frame criterion)} In (3) with the two product lists \(u,v\), a schedule wins precisely if there is no unitary \(L\) and phases \(c_i\) with \(u_i=c_i L v_i\) for every label. Equivalently, some closed products differ. For a step and its inverse this means some closed product is nonreal.
+
+\textit{Proof.} An alignment makes the averages in (4) identical. Conversely, if a product differs, choose the permutation of tensor factors whose expectation is this product. Specifically, let \(P_g\) place input \(g^{-1}(i)\) at output \(i\). Then
+\[
+ \langle\otimes_i u_i,P_g\otimes_i u_i\rangle
+       =\prod_i G^u_{i,g^{-1}(i)} . \tag{5}
+\]
+The product factors over disjoint cycles. Choose the inverse of the differing cycle and fix all other labels, which contribute one. The real or imaginary Hermitian part \(A\) of the permutation separates the lists. It has norm at most one. Choosing the sign of \(A\), the effect \((I+A)/2\) wins for every frame.
+
+To see completeness, suppose all products agree. Length two gives identical overlap magnitudes. On the graph of nonzero overlaps the edge ratios \(G^u_{ij}/G^v_{ij}\) have modulus one and multiply to one on each cycle. In each component assign the root phase one, then choose \(c_j\) along a spanning tree so the ratios are \(\bar c_i c_j\). Every other edge closes a tree path and hence satisfies the same equation. Zero entries impose no constraint. Now \(u_i\) and \(c_i v_i\) have the same Gram matrix. Matching linear combinations preserves their norms and defines an isometry of spans. Extend across the orthogonal complements to a unitary.\closeproof
+
+The argument uses the frame criterion of Chien and Waldron~\cite{cw} in a binary decision setting. In particular a triangle test alone need not suffice for a general graph of overlaps.
+
+\head{07}{3. A short return forces an early decision}
+Call a positive lag \(h\) active when \(F_h\ne0\). Some \(p\le d\) is active, since otherwise \(x,Ux,\ldots,U^d x\) would be orthonormal. Write \(f_j=U^j x\) and \(g_j=U^{-j}x\).
+
+\result{Lemma 6 (propagation)} If \(p\le d\) is active and any finite schedule wins, then \(D(d+p)\) holds. If any schedule wins, then \(D(2d-1)\) holds, and if also \(F_1\ne0\), then \(D(d+1)\) holds.
+
+\textit{Proof.} Let \(N\) be either \(d+p\) or \(2d-1\). If \(D(N)\) fails, Proposition 5 gives phases \(c_j\) aligning the two Grams for \(0\le j<N\). For active \(h<N\),
+\[
+ F_h=\bar c_j c_{j+h}\overline{F_h},
+ \qquad c_{j+h}=\lambda_h c_j,\qquad
+ \lambda_h=F_h/\overline{F_h}\quad (j+h<N). \tag{6}
+\]
+Keep the first \(p\) phases and extend indefinitely by \(c_{j+p}=\lambda_p c_j\). This agrees with every original phase. For any other active \(h\le d\), \(p+h\le N\) because \(p,h\) are distinct. Thus (6) holds for \(j=0,\ldots,p-1\). Shifting both indices by a multiple of \(p\) proves it for all \(j\). Lags with zero return impose no phase constraint. The lists \(f_j,c_jg_j\) now have equal Gram entries for every pair at distance at most \(d\).
+
+For either orbit the first \(d\) vectors span the cyclic subspace. Indeed, the first dependence makes the preceding span invariant, and the unitary maps it onto itself. Every consecutive \(d\) vectors span it as well. Rephasing preserves these spans. Fix a unitary matching the first \(d\) vectors of the two lists. If it already matches through date \(j-1\), the two candidates at \(j\) are in the same span and have the same inner products with its last \(d\) generators. They coincide. This proves a single alignment for every date and hence every schedule, with repetitions.\closeproof
+
+This proves the upper bound in Theorem 1. For a first win at \(2d-1\), every \(1\le p<d-1\) must be inactive. This stronger conclusion is the reason for using the phase proof. The adjacent ratios \(c_{j+1}/c_j\) inherit active periods. At periods \(d-1,d\) the Fine--Wilf threshold is \(2d-2\) ratios~\cite{fine,fw}.
+
+\sub{Comparison with calibration}
+Related diagonally ambiguous Toeplitz data occur in spectral estimation. Eldar, Liao and Tang~\cite{el}, Theorem 1, require a nonzero first lag and \(N\ge s+1\) for \(N\) sensors and \(s\) frequencies under their calibration assumptions. In (6) an active first lag similarly fixes a constant adjacent phase ratio. Here the returns are supplied by a unitary, and the question concerns just the choice between two orientations. Related identification problems include determining a unitary process from connected spanning inputs~\cite{mk} and the single-input \(d+1\)-step tomography design of Verdeil and Deville~\cite{vd}.
+
+\head{08}{3.1 Algebra chains and a real predecessor}
+\sub{Another proof of the upper bound}
+Let \(P_j=U^j|x\rangle\langle x|U^{-j}\) and let \(C_n\) be the commutant of \(P_0,\ldots,P_{n-1}\). These unital star subalgebras decrease toward \(C_\infty=\bigcap_{n\ge0} C_n\), with
+\[
+ C_0=M_d(\mathbb C),\qquad C_{n+1}=C_1\cap U C_n U^\dagger .
+\]
+If \(C_n=C_{n+1}\), the recursion forces equality at every later step. By Lemma 3.5 of Jaques and Rahaman~\cite{jw}, a strictly descending chain has at most \(2d-1\) algebras including the scalars. If necessary append the scalars before applying the lemma. There are at most \(2d-2\) strict inclusions from \(C_0\), so \(C_{2d-2}=C_\infty\). If the first \(N\) projectors of two orbits have been aligned, write \(U,V\) for their steps in those coordinates. For \(0\le j<N-1\), we have \(U P_j U^\dagger=V P_j V^\dagger=P_{j+1}\). Hence \(V^\dagger U\in C_{N-1}\). At \(N=2d-1\) this is \(C_\infty\), so the two conjugations agree on every \(P_j\). The alignment persists by induction. This is a deduction from the algebra lemma. Their Theorem 3.6 bounds the multiplicative index of a channel, a stabilization index distinct from the primitivity index.
+
+\sub{A phase added to the last separated direction}
+Pullagurla~\cite{pull}, Theorem 3 and Section 3.3, attains multiplicative index \(2d-2\) for a channel that removes the coherences between \(\ket{d-1}\) and its orthogonal complement, then applies \(S H\). Here \(S\) is the forward cyclic shift, and \(H\) is Hadamard on \(0,1\) and identity elsewhere. The projector orbit starts at \(\ket{d-1}\) and uses \(H S^\dagger\). Conjugate by \(H\) for \(d\ge3\), or by \(\operatorname{diag}(-1,1)\) for \(d=2\), preserving the start. The step becomes \(W=S^\dagger H\). In the basis \(e_j=\ket{d-1-j}\), \(w=-\ket0\), this is the form of Theorem 2 with \(a=b=1/\sqrt2,\ z=-1\). All overlaps are real.
+
+For this orbit \(Q=|1\rangle\langle1|\) belongs to \(C_{2d-3}\) and \(C_{2d-2}=\mathbb C I\). Indeed, the first \(t\) projectors force diagonality. At date \(t+j\), \(0\le j<t\), the new vector has nonzero components along \(w,e_j\) and support in \(w,e_0,\ldots,e_j\), forcing those diagonal entries to agree successively.
+
+For the sign experiment put \(D=I+(\ii-1)Q\). Both \(WD\) and \(W\bar D\) preserve the original list through date \(2d-3\), because every source projector through date \(2d-4\) commutes with \(D\). The next outputs differ since equality would force \(D^2=I-2Q\) to commute with \(P_{2d-3}\), removing the last strict inclusion. Only scalars align the preceding projectors. The conjugate list has exactly the inverse orbit's Gram, so this extra phase proves sign-specific sharpness by Proposition 5.
+
+\head{09}{4. Which clocks wait longest?}
+By Lemma 6 it remains to analyze orbits with \(F_k=0\) for \(1\le k<t\). Choose a unit scalar \(\lambda\) so that \(V=\lambda U\) satisfies \(G_t=a\), where \(G_k=\langle x,V^k x\rangle=\lambda^k F_k\). If \(F_t=0\), choose \(\lambda=1\). The change preserves every ray and every closed product, including \(T\). The first \(t\) vectors
+\[
+ e_j=V^j x,\qquad 0\le j<t
+\]
+are orthonormal. The next vector \(V^t x\) overlaps \(e_0\) by \(a\) and is orthogonal to \(e_1,\ldots,e_{t-1}\). This uses translation of each inner product back to date zero.
+
+\result{Lemma 7 (forced return)} If \(a=0\) or \(a=1\) no schedule wins. Otherwise \(V\) has the two final columns of Theorem 2 in a basis extending this list. Its returns satisfy
+\[
+ G_{t+j+1}=a G_{j+1}+z(G_j-aG_{t+j}),\qquad j\ge0. \tag{7}
+\]
+
+\textit{Proof.} At \(a=1\), \(V^t x=x\) and the \(t\) rays cycle. At \(a=0\), the first \(t+1=d\) vectors form an orthonormal basis. Their images imply that \(V^d x\) is parallel to \(x\). In both cases, reversal just permutes a cycle of orthogonal rays, even if a direction of the ambient space is unused.
+
+Otherwise set
+\[
+ b=\sqrt{1-a^2},\qquad w=(V^t x-a e_0)/b .
+\]
+This is a unit vector orthogonal to all the \(e_j\). The images already specified are \(e_1,\ldots,e_{t-1},a e_0+bw\). Thus \(Vw=z(b e_0-a w)\) for a unique \(|z|=1\). Conversely these images are an orthonormal basis for every such phase. Applying \(V\) to \(V^t x=a e_0+b w\) gives
+\[
+ V^{t+1}x=a Vx+z(x-a V^t x).
+\]
+Apply \(V^j\) and pair with \(x\) to obtain (7).\closeproof
+
+This is the special case of unitary Hessenberg form in which the first columns are shifts. For the general connection between a cyclic vector, orthogonalization and spectral measure see Killip and Nenciu~\cite{kn}, Section 3. Here the vanishing returns determine the form without a spectral reconstruction.
+
+\head{10}{4.1 The first unmatched product}
+In the interior case \(0<a<1\), iterating (7) from \(G_0=1\), \(G_t=a\) and the early zeros gives
+\[
+ \begin{aligned}
+ G_{t+j}&=b^2z(-az)^{j-1} && (1\le j<t),\\
+ G_{2t}&=a^2+b^2z(-az)^{t-1}. &&
+ \end{aligned} \tag{8}
+\]
+The first line is empty when \(t=1\), and the second then follows directly from (7). Write \(R_d(a)=(1-a^2)a^d\). The triangle is
+\[
+ T=a^4+(-1)^{d-2}R_d(a)\overline{z^t}. \tag{9}
+\]
+
+\sub{Every earlier experiment fails}
+For \(0\le i<2t\) take \(c_i=z^{2(i\bmod t)}\). For \(h=t\) the return is real and \(c_{i+h}=c_i\) wherever both dates exist. If \(h=t+j\), \(0<j<t\), then \(i+j<t\) and
+\[
+ \bar c_i c_{i+h}=z^{2j}=G_h/\overline{G_h}.
+\]
+All smaller positive lags vanish. These phases align the entire block with its reverse. A sublist with repetitions inherits the alignment. A translate has the same Grams. Proposition 5 therefore rules out a guarantee for every joint effect on any of these lists. In fact any continuous real response function of the list of projectors has identical Haar means for the two signs. Its value cannot be strictly greater for the forward list in every common frame.
+
+\sub{The last date, or no date at all}
+If \(\im T\ne0\), the product on \(0,t,2t\) differs under reversal, proving \(D(2t+1)\). If \(\im T=0\), (9) forces \(z^t\) real. Rescale the step to \(z^{-1}V\) and replace \(e_j\) by \(z^{-j}e_j\), leaving \(w\) fixed. The shift entries are one, the return column acquires \(z^{-t}\), and the last column loses \(z\). This matrix is real. The orbit from its real start has real Gram at all dates, so Proposition 5 excludes a decision forever.
+
+Together with Lemmas 6 and 7, this proves (1) and the equivalence \(D(N)\iff N\ge 2t+1\) for every clock satisfying (1). For existence take any interior \(a\) and \(z^t=\ii\). In the phase modification of Section 3.1, replacing \(\ii\) by any unit \(\eta\) gives \(T=a^4-R_d(a)\eta\), as the next change of basis shows.
+
+\head{11}{4.2 Two complete invariants}
+Two pointed steps \((U,x)\) and \((U',x')\) are equivalent if some unitary \(B\) and unit scalar \(\omega\) satisfy
+\[
+ Bx=x',\qquad BU=\omega U' B. \tag{10}
+\]
+An initial global phase can be absorbed into \(B\). Each lag then changes by the corresponding power of \(\omega\). Thus \(a\) and \(T\) are invariant.
+
+\textit{Proof of Theorem 2.} Lemma 7 produces the asserted form. A step of that form has the stated early zeros, and (9) shows that its delay is maximal exactly for \(\im(z^t)\ne0\). To prove completeness, reduce two such steps to this form. Equal \(a\) fixes \(b>0\). Since \(R_d(a)>0\), equal \(T\) forces equality of \(z^t\).
+
+For any scalar \(q\) with \(q^t=1\), multiply \(V\) by \(q\) and replace \(e_j\) by \(q^j e_j\), leaving \(w\) fixed. All shift columns retain coefficient one. The return column acquires \(q^t=1\), and the final phase becomes \(qz\). Taking the ratio of the two phases for \(q\) identifies the matrices and the initial vectors. Undoing the chosen bases and step phases yields (10).\closeproof
+
+\sub{The return circle}
+At fixed \(0<a<1\), (9) describes the circle of radius \(R_d(a)\) centered at \(a^4\). All points occur since every unit complex number has a \(t\)-th root. The two real points give permanent ambiguity. Every other point gives maximal delay. Reversal sends \(T\) to \(\bar T\), so no class of maximally delayed clocks is fixed under reversal. Knowing only the optimal three-input score loses this orientation information.
+
+The invariants also have a direct interpretation in terms of measurements on repeated runs with a specified orientation. The swap expectation at \(0,t\) is \(a^2\). On \(0,t,2t\), all three outcome probabilities for the cyclic permutation determine its complex expectation \(T\). Thus in this class a small set of relational data fixes even the action of the step on the full space. This is an identifiability statement for exact probabilities.
+
+In particular, multiply the return column of the real model \(z=-1\) by \(\eta\). The same basis change with \(q^t\eta=1\) normalizes that column and gives phase \(-q\). Substitution in (9) proves the formula at the end of Section 4.1. For \(\eta=\ii\) the balanced gate has signed signal \(-2^{-(d+2)/2}\). Choosing the balance optimally will replace this exponential decay by an inverse-linear one.
+
+\head{12}{5. The optimal three-input measurement}
+We give one trace calculation for the three- and four-input converses. For \(n\) ports let \(G=S_n\), \(L=n!\), and let \(\Delta(g)\) be the difference of the two expectations of \(P_g\) in (5), forward minus reverse. Form the difference \(K\) of Gram matrices of \((P_g\Psi_\sigma)_{g\in G}\). Then
+\[
+ K_{g,h}=\Delta(g^{-1}h),\qquad
+ p^*(J)=\tfrac12+\frac{\|K\|_1}{4L}. \tag{11}
+\]
+
+\textit{Proof of (11).} On the regular space put \(R_g e_h=e_{hg^{-1}}\). The Hermitian matrix \(A=K^{\top}=\sum_g\Delta(g^{-1})R_g\) has trace zero, and \(\tr(A R_g)/L=\Delta(g)\). Because \(R_g e_1=e_{g^{-1}}\) for the group identity \(1\), the regular matrices are linearly independent. Both families obey the group multiplication and adjoint rules, so \(R_g\mapsto P_g\) extends to a unital star homomorphism on the span. Its image is the invariant algebra by Schur--Weyl duality~\cite{gnw}. Each invariant effect lifts to an effect in the regular span. Take a Hermitian lift and clip its eigenvalues to \([0,1]\) by polynomial interpolation on the union of the two finite spectra. A Hermitian lift exists by symmetrizing any lift. Clipping fixes the spectrum in the image, so the lifted effect still has the prescribed image.
+
+By (4) we may optimize over invariant effects. The difference of expectations on the image of \(E\) is \(\tr(AE)/L\). It is maximized by the positive spectral projection of \(A\), itself a polynomial in \(A\). The maximum is \(\|A\|_1/(2L)\), giving (11) even when the physical permutation matrices are linearly dependent.\closeproof
+
+\sub{Three ports}
+Let \(C\) be the permutation taking \(u\otimes v\otimes w\) to \(v\otimes w\otimes u\), let \(B=\langle u,v\rangle\langle v,w\rangle\langle w,u\rangle\) and \(y=\im B\). Only \(C,C^{-1}\) can have nonzero differences, \(2\ii y,-2\ii y\) respectively. Writing \(R_C\) for the same cycle in the regular representation, \(A=-2\ii y(R_C-R_C^\dagger)\) consists of two order-three blocks, each with eigenvalues \(0,\pm2\sqrt3\,y\). Thus
+\[
+ p^*=\tfrac12+|y|/\sqrt3 . \tag{12}
+\]
+For \(y>0\) declare forward on the \(\exp(2\pi\ii/3)\) eigenspace of the physical \(C\) and reverse elsewhere. For \(y<0\) take the conjugate eigenvalue. This is the image of the optimizing projection. Equivalently, the probability for eigenvalue \(\eta\) is \((1+2\re(\bar\eta B))/3\), so taking the difference at \(B,\bar B\) gives (12) directly. The same test works at every frame and conserves the additive energy.
+
+\head{13}{5.1 The sharp signal and both maximizers}
+\textit{Proof of Theorem 3.} Translate the interval to \(0,\ldots,2t\) and sort any triple. A permutation of the labels can only conjugate its product. A repeated date gives a real product. With positive successive gaps \(r,s\) it is
+\[
+ B=F_r F_s\overline{F_{r+s}}.
+\]
+Unless \(r=s=t\), at least one gap is smaller than \(t\), and that return vanishes. The sole remaining triple uses the whole span and has \(B=T\). This proves the placement claim, including for \(t=1\).
+
+By (9), the signal before the factor \(1/\sqrt3\) is
+\[
+ S=|\im T|=R_d(a)|\im(z^t)|\le R_d(a).
+\]
+At fixed \(a\) either vertical extremum of the circle attains the bound. Moreover,
+\[
+ R_d'(a)=a^{d-1}\bigl(d-(d+2)a^2\bigr).
+\]
+The endpoints give zero. The unique interior maximum is at \(m=\sqrt{d/(d+2)}\), with value \(M_d\) in (2). Thus equality requires the informative placement, \(a=m\), and \(z^t=\pm\ii\). Equivalently, at \(a=m\) one needs \(\re T=a^4\). Each choice is realized by taking a \(t\)-th root and the columns in Theorem 2. By (10) all choices of root for a given sign are equivalent. Their two values of \(T\) are distinct conjugates, and the inverse step exchanges them.
+
+Finally, the optimal advantage obeys
+\[
+ d\frac{M_d}{\sqrt3}
+   =\frac{2}{\sqrt3}\frac{d}{d+2}
+        (1+2/d)^{-d/2}\ \longrightarrow\ \frac{2}{e\sqrt3} .
+\]
+This completes the proof.\closeproof
+
+\sub{Two checks}
+At \(d=2\) the maximal delay is three dates and the optimum has \(a^2=1/2\), giving \(S=1/4\). The phase-modified balanced gate attains it. At \(d=6\), \(a^2=3/4\), and \(M_6=(1/4)(3/4)^3=27/256\). Thus \(p_3=1/2+9\sqrt3/256\), strictly between \(0.56089241120\) and \(0.56089241121\). The balanced gate with the best phase gives only \(S=1/16\) there.
+
+\head{14}{5.2 Near equality and exact zeros}
+The conclusion of maximal delay involves exact equalities. Within the class the maximum has a quantitative stability property. Use \(S,R_d,m\) as in Section 5.1.
+
+\result{Corollary 8 (near maximizers)} Suppose the short returns vanish as in (1), \(0<a<1\), and \(S\ge(1-\delta)M_d\) for \(0\le\delta\le1\). Then
+\[
+ \begin{aligned}
+ (1-\delta)(a-m)^2&\le\delta,\\
+ |\im(z^t)|&\ge1-\delta,\\
+ (\re T-a^4)^2&\le(2\delta-\delta^2)M_d^2 .
+ \end{aligned} \tag{13}
+\]
+
+\textit{Proof.} Keep a remainder in the scalar estimate. Using \(d(1-m^2)=2m^2\) and Bernoulli's inequality at \(m/a>0\) gives
+\[
+ \begin{aligned}
+ R_d(a)+(a-m)^2(a+2m)a^{d-1}
+  &=(1-m^2)\bigl[1+d(m/a-1)\bigr]a^d\\
+  &\le (1-m^2)m^d=M_d .
+ \end{aligned}
+\]
+Both \(R_d(a)\) and \((a+2m)a^{d-1}\) dominate \(S\). Hence \(S(1+(a-m)^2)\le M_d\), giving the first assertion. The second follows from \(S=R_d(a)|\im(z^t)|\) and \(R_d(a)\le M_d\). Squaring (9) in modulus after subtracting the center gives the third.\closeproof
+
+\sub{No positive tolerance for the delay itself}
+Even within (1), \(z^t\) can approach a real phase with the same first winning date and arbitrarily small advantage. Conversely, for \(d\ge3\), an arbitrarily small perturbation can reveal the direction at date two. To see this, keep \(x\) fixed and choose a step \(V\) with occupied phases \(1,\ii\) and weights \(2/3,1/3\) in \(x\). Then \(\im(F_1^2\overline{F_2})=4/27\). Write \(U^\dagger V=e^{\ii H}\) with \(H\) Hermitian. Along \(U e^{\ii s H}\) this triangle's imaginary part is real analytic and nonzero at \(s=1\), hence nonzero arbitrarily close to zero.
+
+Thus (13) controls a loss in signal conditional on the exact early zeros. Inferring those zeros from data with finite precision would require a different statistical statement.
+
+\head{15}{6. Realization by stationary composite sources}
+\textit{Proof of Theorem 4.} Write \(U=V\operatorname{diag}(e^{\ii E_k})V^\dagger\) with \(0\le E_k<2\pi\). Define \(U(s)\) by replacing \(E_k\) in the exponential by \(s E_k\). We use the plus sign for relative offsets. On a pair of \(d\)-level systems take local energies \(E_k\) and \(2\pi-E_k\), respectively. The isometry
+\[
+ Jv=\sum_k(V^\dagger v)_k\ket{k,k}
+\]
+has image in the eigenspace of total energy \(2\pi\). Degeneracies cause no difficulty. At offset \(s\) the source prepares
+\[
+ \psi(s)=JU(s)x=\sum_k (V^\dagger x)_k e^{\ii E_k s}\ket{k,k}. \tag{14}
+\]
+Common time translation gives only a scalar phase. Either marginal is diagonal with weights \(|(V^\dagger x)_k|^2\) independent of \(s\). The phase is stored in correlations. These marginal statements refer to the preparation, before any further joint unitary.
+
+\sub{Unknown origin and hidden frame}
+The inputs are \(W\psi(\tau+\sigma j)\), with an arbitrary real origin \(\tau\) and an arbitrary common \(W\) commuting with the pair Hamiltonian. The reader knows neither. Moving the origin shifts both signs equally, whereas translating the dates by \(l\) adds \(\sigma l\) to the argument. Both shifts preserve the inner products within each list, with \(U(j)=U^j\) for integer \(j\). Permutations of entire pairs realize the same tests. They commute with the sum of the pair Hamiltonians. Their probabilities are unchanged even if the common \(W\) is unrestricted.
+
+For the converse fix any \(\tau\). Every logical unitary \(B\) can be realized in the received list by choosing the allowed frame
+\[
+ W=J B U(-\tau)J^\dagger+I-JJ^\dagger .
+\]
+It acts within the energy eigenspace and as identity off the encoded subspace. A physical effect \(M\) compresses to the logical effect \((J^{\otimes n})^\dagger M J^{\otimes n}\). Its success at \(B\) equals the physical success for this choice of \(W\). Every logical upper bound therefore transfers, even to unrestricted joint measurements. Proposition 5 and (12) supply the other direction for the cutoff and the optimal triples.\closeproof
+
+The same two arguments apply to the permutation tests below. No claim is made that the preparation apparatus supplies its own date labels or that separated observers can implement the joint test locally.
+
+\head{16}{6.1 Real delays and discrete sampling}
+A choice of real generator carries more information than its integer step. For (14), let \(p_k=|(V^\dagger x)_k|^2\), \(\mu=\sum p_k E_k\), \(y_k=E_k-\mu\) and \(\mu_r=\sum p_k y_k^r\). Combine equal levels and discard zero weights. Only the occupied distribution matters.
+
+\result{Proposition 9 (real delays)} There exists a winning schedule of finitely many real dates if and only if the centered distribution is asymmetric under reflection. In this case the first nonzero odd moment has order \(3\le r\le 2d-1\). For fixed \(u,v>0\) and \(h\downarrow0\), the triple at \(0,uh,(u+v)h\) has optimal advantage
+\[
+ \frac{|\mu_r|}{\sqrt3\,r!}
+   \big((u+v)^r-u^r-v^r\big)h^r+o(h^r). \tag{15}
+\]
+This particular triple therefore wins at all sufficiently small positive scales. Asymmetry alone does not guarantee a win on a prescribed set of dates.
+
+\textit{Proof.} The phase of the mean cancels in each closed product. The centered characteristic function \(A(s)=\sum p_k e^{\ii s y_k}\) is real for a symmetric law. Then Proposition 5 rules out every finite schedule. Conversely, let \(q\) range over the \(K\) distinct occupied positive distances \(|y_k|\). The odd moments at orders \(2j+1\) for \(0\le j<K\) are
+\[
+ \sum_{q>0}(q^2)^j q\,\bigl[p(q)-p(-q)\bigr],
+\]
+where \(p(q)\) denotes centered mass. The Vandermonde matrix is invertible. Thus asymmetry forces a nonzero moment in this list, and \(\mu_1=0\). In \(A(uh)A(vh)\overline{A((u+v)h)}\) the first imaginary contribution comes from the three individual terms of order \(r\), since all earlier odd coefficients vanish. Their sum is \(\ii^r\mu_r [u^r+v^r-(u+v)^r]h^r/r!\). Apply (12).\closeproof
+
+Jaming and Kolountzakis~\cite{jk}, Theorem 2.2, establish uniqueness up to translation from the whole triple correlation for certain functions, including real compactly supported integrable functions. The present spectral law is atomic. Here we only ask about reflection. In optics the cubic term describes small-baseline asymmetry~\cite{la}, Eq.~(15). Here higher odd orders matter when skewness vanishes.
+
+For an example allowing different logarithms, take equal weights on \((-1,0,1)\) or \((-1,0,4)\) times \(2\pi/3\). The integer step is identical. At spacing \(1/8\), substitution gives imaginary parts \(0\) and \(2/27\). These lifts go beyond the chosen branch of (14). Shifting all levels and raising the common total energy accommodates them.
+
+\head{17}{7. Four inputs or five distinct dates?}
+Fix a maximally delayed clock. Compare deterministic schedules inside \(0,\ldots,2t\) to its best triple score there, \(p_3=1/2+S/\sqrt3\). The conclusions hold for every translate and for the stationary experiment of Section 6.
+
+\result{Proposition 10 (independent repetitions)} With four inputs the optimum over placements is
+\[
+ p_4^{\rm rep}=\tfrac12+S/\sqrt2. \tag{16}
+\]
+Precisely the schedules using \(0,t,2t\) and doubling one of them attain this value. They alone strictly beat \(p_3\). Four is therefore the minimum number of inputs for improvement with repetitions. Maximizing over clocks gives \(1/2+M_d/\sqrt2\) with the same two classes as in Theorem 3.
+
+\result{Proposition 11 (distinct dates)} A fourth distinct date can at best tie \(p_3\). If \(d\ge3\), five distinct dates are necessary and sufficient to improve. For every integer \(0<j<t\), the ordered ports \(0,t,2t,j,t+j\) admit a conserving test with success
+\[
+ p_5^{\rm test}=\tfrac12+
+ \left(1+\frac{1-a^2}{9}\right)\frac{S}{\sqrt3}>p_3 . \tag{17}
+\]
+For \(d=2\) no strict gain with distinct dates fits in the window.
+
+\sub{Why the minima differ}
+A list with at most two different dates has no nonreal product. If a four-input list repeats a date and has three different dates, Appendix A gives its exact score from the triangle on those three. Theorem 3 identifies the unique informative choice. For four distinct dates, the zero constraints leave at most one inverse pair of permutations with nonzero difference. Appendix B computes its value and shows that equality with \(p_3\) requires the central triple. Appendix C proves (17) by using a second permutation test after a neutral outcome. These calculations prove both propositions.
+
+For \(d=3\), the five-date improvement uses the entire window. For \(d\ge4\), it uses a proper subset. Repetition costs another preparation. The comparison keeps both the clock and the last permitted date fixed. It concerns a single known schedule and allows the detector to act jointly on all its ports.
+
+\head{18}{8. Interpretation and limits}
+\sub{What is determined}
+There are three separate constraints on a clock reading. The observer needs an interval long enough to see a failure of projective equivalence, enough ports to witness that failure, and a measurement sensitive to the surviving phase. Lemma 6 ties the first constraint to the earliest nonzero overlaps. At the largest possible delay, the entire ambiguity reduces to one complex parameter on a known circle once the first return magnitude has been specified.
+
+For these clocks an observer can omit all but three dates without postponing the first decision. Omitting the same dates may cost success probability. In particular, even a detector allowed arbitrary entangling measurements on the three kept ports falls short of a conserving detector on five distinct ports when those dates fit. A single repeated date offers another way to improve. The extra inputs matter because the hypotheses attach different phases to products involving more than one ordering of the ports.
+
+\sub{What stationarity supplies}
+In (14), time translation of the composite is unobservable and neither marginal reports an offset. A comparison across preparations still reveals an orientation of the relative shift. The phase convention of the cycle measurement and the wiring of the labelled ports matter. A simultaneous reversal of the step and of the label convention leaves the preparation rule unchanged. There is no preferred future in the bare stationarity condition.
+
+In particular, (15) and (1) answer different sampling questions for the same apparatus. An arbitrarily short real interval can suffice even when many integer dates fail. A strict advantage can be too small to resolve experimentally. The claims concern probabilities of a specified binary decision, with no finite-sample confidence level attached.
+
+\sub{Open problems}
+Formula (11) gives a factorial-size computation for any fixed small list. A useful next target is a tractable expression for the best joint score on the full first window as a function of \(a,T,d\). It is also open here how far near-zero short returns force a clock toward the classified form under a specified error criterion. An experimental version would need a model for phase drift, preparation errors and the cost of storing multiple ports.
+
+The experiment assumes a source, an ordered set of labels and a common frame error. Explaining how those resources arise within a stationary system, or whether temporal order itself can be recovered without them, is a separate problem.
+
+\head{19}{9. Verification and contributions}
+\sub{Scope of the formal results}
+The accompanying Lean 4.24.0 project pins Mathlib and includes a statement index in \texttt{theorems.tsv}. Within \texttt{ClockNetwork} the cutoff is in \texttt{SignWindow.identify} and \texttt{LastWindow.clock}. For the normal form see \texttt{LastForm.classification}. The complete invariants are in \texttt{LastForm.identify}. Start with \texttt{LastSignal.universal} for the bound, \texttt{LastForm.extremizers} for equality and \texttt{LastSignal.shell\_bound} for the stationary score. The index also covers attainment, the limit and stability bounds, real delays, and the four- and five-input results.
+
+Lean uses Gram phases for the cutoff and invariant operators for the small-port optima. It checks the conservation step for general lists and the matrix comparison with the real predecessor, without auditing the external channel-index proof. The general max--min argument, Haar formula (4) and its translation consequence, algebra-chain and commutant calculations, trace formula (11), perturbation argument, logarithm example and remarks on triangles, Fine--Wilf and Haar means are paper arguments.
+
+The proofs and verifier use the \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache 2.0} licence. The verifier checks transitive axioms and replays project declarations through the Lean kernel. These checks depend on the definitions, axioms and trusted software. They cannot certify physical interpretation, correspondence with every sentence or historical priority.
+
+\sub{Author contributions and use of AI}
+Jason Adams initiated and directed the project. He framed the question about the emergence of time and prioritized the extremal classification, sharp bound, formal verification and comparison with prior work.
+
+OpenAI ChatGPT and Codex proposed questions and conjectures, explored strategies, found counterexamples, derived results and constructed proofs. They wrote Lean code, designed and ran numerical experiments, reviewed the literature and helped interpret the results. Codex drafted and revised the paper, drew the TikZ figure and prepared the bibliography, verification package and separate interactive explanations outside this distribution. Anthropic Claude compared the manuscript with the sources and proofs, wrote the conservation and corollary modules and added kernel replay. AI-assisted checks included comparing formulas with separate matrix calculations and compiling and auditing proofs.
+
+AI tools are not authors. Automated checks and AI review do not constitute independent human review. Human verification of arguments and references, confirmation of contributions and acceptance of responsibility remain pending.
+
+\head{20}{A. The value of an independent duplicate}
+Consider \(u=A\otimes A\otimes B\otimes C\) for arbitrary unit vectors and a second list with conjugate Gram. Here \(A,B,C\) denote individual kets. Write \(y=\im(\langle A,B\rangle\langle B,C\rangle\langle C,A\rangle)\). Number the ports from zero and use brackets for indicators. For \(g\in S_4\),
+\[
+ \Delta(g)=2\ii y\,h(g),\qquad
+ h(g)=[g(3)=2]-[g(2)=3]. \tag{18}
+\]
+Indeed (5) is the product of \(\langle u_{g(i)},u_i\rangle\). With just the first indicated edge the product contains \(\langle B,C\rangle\) and the two complementary overlaps in cyclic order, with one unit factor. Just the second gives the conjugate. Both edges give a transposition of the singletons. When neither edge occurs, all remaining overlaps pair with their conjugates or are unit factors.
+
+\sub{A cubic identity}
+Use the convolution \(D(k)=(h*h)(k)=\sum_g h(g)h(g^{-1}k)\). Write \(i=g(2),j=g(3)\) and \(I=k(2),J=k(3)\). Each ordered pair \(i\ne j\) occurs twice and \(h(g^{-1}k)=[J=i]-[I=j]\), so
+\[
+ D(k)=4-2[J=2]-2[I=3]-6[I=2]-6[J=3].
+\]
+Viewed as an array \(D(i,j)\) off the diagonal, the row sum is \(4-16[i=2]\), the column sum \(4-16[j=3]\). The value \((D*h)(k)\) is twice the row sum at \(J\) minus twice the column sum at \(I\), hence \(-32h(k)\). Also \(\sum_g h(g)^2=8\).
+
+Put \(H=\sum_g h(g)R_g\). Inversion negates \(h\), so \(H^\dagger=-H\). The cubic identity gives \(H^3=-32H\). Hence every nonzero eigenvalue has magnitude \(\sqrt{32}\). The regular matrices satisfy \(\tr(R_g^\dagger R_k)=24[g=k]\), so
+\[
+ \tr(H^\dagger H)=24\sum_g h(g)^2=192.
+\]
+By normality this counts exactly \(192/32=6\) nonzero eigenvalues with multiplicity. In (11), \(K^\top=-2\ii y H\). This gives
+\[
+ p^*=\tfrac12+\frac{12\sqrt{32}|y|}{4\cdot24}
+     =\tfrac12+|y|/\sqrt2 .
+\]
+For \(y>0\) take \(Z=-\ii\sum_g h(g)P_g/\sqrt{32}\). This is the image of \(-\ii H/\sqrt{32}\), whose spectrum lies in \(\{-1,0,1\}\). The forward effect \((Z^2+Z)/2\) is its positive spectral projection and conserves the energy. Exchange answers if \(y<0\). Relabelling covers any choice of doubled port. For a delayed clock, (12) shows that the three original dates must be the two endpoints and the midpoint to beat chance. This proves the repeated-date case of Proposition~10.
+
+\head{21}{B. The value of four distinct dates}
+If an endpoint is missing, the list fits in a shorter block. Otherwise write it in order \(0,i,j,2t\), \(0<i<j<2t\). Any permutation that is its own inverse has real product. The remaining possibilities are a triangle and fixed point, or a four-cycle.
+
+If \(j\le t\), date \(i\) has zero overlap with both \(0\) and \(j\). If \(i\ge t\), date \(j\) has zero overlap with both \(i\) and \(2t\). In either case the indicated vertex cannot participate in a nonvanishing cycle of length at least three. Only a triangle on the rest can contribute. It gives the value \(p_3\) precisely when the midpoint is present. Otherwise the value is \(1/2\).
+
+\sub{The crossing case}
+If \(i<t<j\), the edges \(0,i\) and \(j,2t\) are absent, so only the alternating cycle \(0,j,i,2t\) and its inverse can contribute. For \(j-i<t\) the product vanishes. Otherwise put \(j=t+i+k\) with \(k\ge0\). Total lags balance, so use the gauged returns in its product
+\[
+ Q=G_{2t-i}G_j\overline{G_{2t}G_{t+k}}.
+\]
+From (8), \(G_j=G_{t+i}(-az)^k\). Also
+\[
+ \begin{aligned}
+ (-az)^k\overline{G_{t+k}}&=a H_k,\qquad
+ H_k=\begin{cases}1&k=0,\\-b^2a^{2k-2}&k>0,\end{cases}\\
+ aG_{2t-i}G_{t+i}&=b^2(a^2-G_{2t}).
+ \end{aligned}
+\]
+Consequently \(Q=b^2 H_k(T-|F_{2t}|^2)\).
+
+When only one inverse pair of order \(r\) contributes, (11) reduces to regular cycles of length \(r\). The eigenvalues on each are \(4y\sin(2\pi l/r)\), \(0\le l<r\), up to overall sign, where \(y\) is the product's imaginary part. The advantage is \(|y|/\sqrt3\) for \(r=3\) and \(|y|/2\) for \(r=4\). This proves the triangle assertion above and gives the crossing value
+\[
+ p^*=\tfrac12+b^2|H_k|S/2 < p_3 .
+\]
+More explicitly, if \(\Delta(g)=2\ii y\) for the surviving orientation, declare forward on the positive spectral subspace of
+\[
+ -\ii y(P_g-P_g^\dagger).
+\]
+By (11) this realizes the optimum. The construction permutes whole inputs, so the same rule works for the stationary pairs.
+
+\head{22}{C. A fifth distinct date gives a strict gain}
+Take the five ports of (17), numbered \(0,\ldots,4\), with input vector \(v\). Denote by \(C\) a left rotation of the contents of ports \(0,1,2\) and by \(D\) the analogous rotation of \(2,3,4\). For each cube root \(\eta\) of unity write
+\[
+ \Pi_\eta(C)=\tfrac13(I+\bar\eta C+\eta C^2),\qquad
+ P=\Pi_1(C),\qquad \omega=e^{2\pi\ii/3}.
+\]
+These are projections onto the indicated eigenspaces. For \(\im T>0\), the forward effect is
+\[
+ E=\Pi_\omega(C)+P\Pi_{\bar\omega}(D)P . \tag{19}
+\]
+The second term lies between zero and \(P\), orthogonal to the first. Both commute with the total energy. This measures a second cycle only on the neutral outcome of the first, with all outcomes counted. No commutation of \(C\) and \(D\) is required.
+
+Let \(L=\langle Pv,DPv\rangle\). Under reversal \(T=\langle v,Cv\rangle\) and \(L\) conjugate, since they are real linear combinations of permutation expectations. The neutral weight \(\|Pv\|^2\) is unchanged. Substitution in (19) gives success \(1/2+\im(T-L)/\sqrt3\).
+
+\sub{Why the second cycle helps}
+In \(9L=\sum_{r,s=0}^2\langle C^r v,D C^s v\rangle\), the ket at port two on the right is dated \(j\). It is orthogonal to dates \(0,t\), so the left port there must have date \(2t\) and \(r=0\). On the left, port four has date \(t+j\), orthogonal to \(t,2t\). Thus the right port four must carry date zero, which forces \(s=1\). The surviving product is
+\[
+ 9L=F_t^3\overline{F_{2t-j}F_{t+j}}
+    =-b^2(T-a^4).
+\]
+For the last identity, conjugate \(aG_{2t-j}G_{t+j}=b^2(a^2-G_{2t})\) from (8) and multiply by \(a^2\). Hence \(\im(T-L)=(1+b^2/9)\im T\). For \(\im T<0\), exchange the guesses. This proves the unconditional guarantee in (17).
+
+At the six-dimensional optimum the test yields \(1/2+37\sqrt3/1024\). Evaluating (11) numerically on \(0,5,10,1,6\) gives about \(0.5667659649\), above this witness. That numerical value concerns this particular list.
+
+We also evaluated (4) on the five logical six-level inputs before the stationary encoding. For the difference \(X\) of the two product density matrices, its Haar average is the Hilbert--Schmidt projection onto the permutation span. We solved the normal equations for this projection using \(\tr(P_g^\dagger P_h)\) and \(\tr(P_g^\dagger X)\). A permutation preserves the multiset of letters in each basis string. This splits the \(6^5\) dimensions into 252 blocks. Summing their trace norms gives the same success probability to ten decimal places.
+
+\head{23}{References}
+\begin{thebibliography}{99}
+\bibitem{brs} S. D. Bartlett, T. Rudolph and R. W. Spekkens. \emph{Optimal measurements for relative quantum information.} \href{https://doi.org/10.1103/PhysRevA.70.032321}{Phys. Rev. A \textbf{70}, 032321 (2004)}. \href{https://arxiv.org/abs/quant-ph/0310009}{arXiv:quant-ph/0310009}.
+
+\bibitem{cw} T.-Y. Chien and S. Waldron. \emph{A characterization of projective unitary equivalence of finite frames and applications.} \href{https://doi.org/10.1137/15M1042140}{SIAM J. Discrete Math. \textbf{30}, 976--994 (2016)}. \href{https://arxiv.org/abs/1312.5393}{arXiv:1312.5393}.
+
+\bibitem{obg} M. Oszmaniec, D. J. Brod and E. F. Galv\~ao. \emph{Measuring relational information between quantum states, and applications.} \href{https://doi.org/10.1088/1367-2630/ad1a27}{New J. Phys. \textbf{26}, 013053 (2024)}. \href{https://arxiv.org/abs/2109.10006}{arXiv:2109.10006}.
+
+\bibitem{fern} C. Fernandes, R. Wagner, L. Novo and E. F. Galv\~ao. \emph{Unitary-invariant witnesses of quantum imaginarity.} \href{https://doi.org/10.1103/PhysRevLett.133.190201}{Phys. Rev. Lett. \textbf{133}, 190201 (2024)}. \href{https://arxiv.org/abs/2403.15066}{arXiv:2403.15066}.
+
+\bibitem{guo} Y. Guo, J. Pan, Y. Wang and S. Du. \emph{Measure of set imaginarity.} \href{https://doi.org/10.1103/1yc6-lzfk}{Phys. Rev. A \textbf{114}, 022453 (2026)}. \href{https://arxiv.org/abs/2608.28985}{arXiv:2608.28985}.
+
+\bibitem{wg} Y. Wang and Y. Guo. \emph{Sufficiency and limits of Bargmann-invariant tests for set imaginarity.} Preprint (2026). \href{https://arxiv.org/abs/2612.22054}{arXiv:2612.22054}.
+
+\bibitem{wat} J. Watrous. \emph{The Theory of Quantum Information.} \href{https://doi.org/10.1017/9781316848142}{Cambridge University Press (2018), Theorem 3.4}.
+
+\bibitem{ew} T. Eggeling and R. F. Werner. \emph{Separability properties of tripartite states with \(U\otimes U\otimes U\) symmetry.} \href{https://doi.org/10.1103/PhysRevA.63.042111}{Phys. Rev. A \textbf{63}, 042111 (2001)}. \href{https://arxiv.org/abs/quant-ph/0010096}{arXiv:quant-ph/0010096}.
+
+\bibitem{gnw} D. Gross, S. Nezami and M. Walter. \emph{Schur--Weyl duality for the Clifford group with applications: property testing, a robust Hudson theorem, and de Finetti representations.} \href{https://doi.org/10.1007/s00220-021-04118-7}{Commun. Math. Phys. \textbf{385}, 1325--1393 (2021)}. \href{https://arxiv.org/abs/1712.08628}{arXiv:1712.08628}.
+
+\bibitem{jw} S. Jaques and M. Rahaman. \emph{Spectral properties of tensor products of channels.} \href{https://doi.org/10.1016/j.jmaa.2018.05.052}{J. Math. Anal. Appl. \textbf{465}, 1134--1158 (2018)}. \href{https://arxiv.org/abs/1710.00427v3}{arXiv:1710.00427v3}.
+
+\bibitem{rah} M. Rahaman. \emph{A new bound on quantum Wielandt inequality.} \href{https://doi.org/10.1109/TIT.2019.2945776}{IEEE Trans. Inf. Theory \textbf{66}, 147--154 (2020)}. \href{https://arxiv.org/abs/1807.06872v2}{arXiv:1807.06872v2}.
+
+\head{24}{References continued}
+\bibitem{pull} A. R. Pullagurla. \emph{Quantum Wielandt bounds, multiplicative-index sharpness, and exact primitivity indices in low dimensions (Lean 4 and computer-assisted).} \href{https://doi.org/10.5281/zenodo.24914421}{Zenodo preprint, 7 December 2026, Theorem 3 and Section 3.3}.
+
+\bibitem{lcd} X. Liu, Q. Chen and O. Dahlsten. \emph{Inferring the arrow of time in quantum spatiotemporal correlations.} \href{https://doi.org/10.1103/PhysRevA.109.032219}{Phys. Rev. A \textbf{109}, 032219 (2024)}. \href{https://arxiv.org/abs/2311.07086}{arXiv:2311.07086}.
+
+\bibitem{fine} N. J. Fine and H. S. Wilf. \emph{Uniqueness theorems for periodic functions.} \href{https://doi.org/10.1090/S0002-9939-1965-0174934-9}{Proc. Amer. Math. Soc. \textbf{16}, 109--114 (1965)}.
+
+\bibitem{fw} S. A. Rankin. \emph{Fine--Wilf graphs and the generalized Fine--Wilf theorem.} \href{https://doi.org/10.1515/9783110298161.661}{In B. Landman (ed.), \emph{Integers, Annual Volume 2013}, De Gruyter, 661--678 (2014)}. \href{https://arxiv.org/abs/0906.1780}{arXiv:0906.1780}.
+
+\bibitem{el} Y. C. Eldar, W. Liao and S. Tang. \emph{Sensor calibration for off-the-grid spectral estimation.} \href{https://doi.org/10.1016/j.acha.2018.08.003}{Appl. Comput. Harmon. Anal. \textbf{48}, 570--598 (2020)}. \href{https://arxiv.org/abs/1707.03378}{arXiv:1707.03378}.
+
+\bibitem{mk} K. Mayer and E. Knill. \emph{Quantum process fidelity bounds from sets of input states.} \href{https://doi.org/10.1103/PhysRevA.98.052326}{Phys. Rev. A \textbf{98}, 052326 (2018)}. \href{https://arxiv.org/abs/1805.04491}{arXiv:1805.04491}.
+
+\bibitem{vd} F. Verdeil and Y. Deville. \emph{Unitary quantum process tomography with unreliable pure input states.} \href{https://doi.org/10.1103/PhysRevA.108.062410}{Phys. Rev. A \textbf{108}, 062410 (2023)}. \href{https://arxiv.org/abs/2306.07867}{arXiv:2306.07867}.
+
+\bibitem{kn} R. Killip and I. Nenciu. \emph{Matrix models for circular ensembles.} \href{https://doi.org/10.1155/S1073792804141597}{Int. Math. Res. Not. \textbf{2004}, 2665--2701 (2004)}. \href{https://arxiv.org/abs/math/0410034}{arXiv:math/0410034}.
+
+\bibitem{jk} P. Jaming and M. N. Kolountzakis. \emph{Reconstruction of functions from their triple correlations.} New York J. Math. \textbf{9}, 149--164 (2003). \href{https://arxiv.org/abs/math/0207051}{arXiv:math/0207051}.
+
+\bibitem{la} R. Lachaume. \emph{On marginally resolved objects in optical interferometry.} \href{https://doi.org/10.1051/0004-6361:20030072}{Astron. Astrophys. \textbf{400}, 795--803 (2003)}. \href{https://arxiv.org/abs/astro-ph/0304259}{arXiv:astro-ph/0304259}.
+\end{thebibliography}
+
+\end{document}

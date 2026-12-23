@@ -1,0 +1,16 @@
+Real step, initial ray and phase modification verified for d = 2 through 48.
+First window of 2d-1 dates for maximally delayed clocks.
+d=2  max signal 0.2500000000  best triple 0.6443375673  best four with repeats 0.6767766953  five-date witness unavailable
+d=3  max signal 0.1859032006  best triple 0.6073312629  best four with repeats 0.6314534138  five-date witness 0.6121015413
+d=4  max signal 0.1481481481  best triple 0.5855333732  best four with repeats 0.6047565602  five-date witness 0.5887012759
+d=5  max signal 0.1232003287  best triple 0.5711297429  best four with repeats 0.5871157879  five-date witness 0.5733878300
+d=6  max signal 0.1054687500  best triple 0.5608924112  best four with repeats 0.5745776683  five-date witness 0.5625838671
+     fixed five ports 0,5,10,1,6  numerical minimax 0.5667659649
+d=7  max signal 0.0922108113  best triple 0.5532379367  best four with repeats 0.5652028900  five-date witness 0.5545524537
+d=8  max signal 0.0819200000  best triple 0.5472965341  best four with repeats 0.5579261875  five-date witness 0.5483475681
+Checked 12005 triples including repetitions, 18032 distinct-date quartets, 28665 quartets with repeats and 147 five-date tests.
+Same six-level clock with two different observation spans.
+d=6  dates (0, 5, 10)  Im(B) = 27/256  success 0.560892411204
+d=6  dates (0, 10, 20)  Im(B) = -38474757/268435456  success 0.582751405652
+Logical tensor-product trace norms agree on 10 schedules in d = 2, 3 and 6.  Five ports at d = 6 give 0.5667659649.
+Same integer step with two generators, imaginary product at spacing 1/8 is zero or 0.0740740741.
