@@ -1,1 +1,1 @@
-import Direction.Repeated
+import Direction.Scope

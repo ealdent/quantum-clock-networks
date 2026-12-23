@@ -10,7 +10,7 @@ These grants apply to the rights held by the contributors. Third-party materials
 
 ## Provenance
 
-OpenAI ChatGPT and Codex contributed to the mathematical research, computations, interpretation and writing. Codex wrote and revised Lean code, assembled this distribution and ran the automated checks. The manuscript describes the human direction of the research and the scope of AI assistance. Independent human review is pending.
+OpenAI ChatGPT and Codex contributed to the mathematical research, computations, interpretation and writing. Codex wrote and revised Lean code, assembled this distribution and ran the automated checks. Anthropic’s Claude reviewed the manuscript and proofs, drafted [Conservation.lean](Direction/Conservation.lean) and [Corollaries.lean](Direction/Corollaries.lean), and contributed the explicit kernel replay in [verify.py](verify.py). Codex integrated those contributions, added [Scope.lean](Direction/Scope.lean) and checked the revised package. The manuscript describes the human direction of the research and the scope of AI assistance. Independent human review is pending.
 
 The real channel example in [Direction/Precedent.lean](Direction/Precedent.lean) uses the construction of [Pullagurla, Theorem 3 and Section 3.3](https://doi.org/10.5281/zenodo.24914421). This project proves the matrix comparison and the effect of the phase change. It does not import or audit the preprint's verification files.
 

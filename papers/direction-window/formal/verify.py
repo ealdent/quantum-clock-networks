@@ -114,6 +114,56 @@ def audit(log, expected, modules):
     require(found == expected.keys(), f"Missing source theorems {expected.keys() - found}")
     print(f"PASS  {len(seen)} modules, {count} local constants checked for forbidden axioms.")
     print(f"PASS  {len(found)} named theorem locations, printed signatures and axiom sets agree.")
+    return count
+
+
+# Lean source for the kernel replay. Environment.replay is part of the Lean distribution.
+REPLAY = r"""import Lean
+open Lean
+
+set_option maxHeartbeats 0 in
+run_cmd do
+  let full <- importModules #[{ module := `Direction }] {}
+  let mut outside : Array Import := #[]
+  let mut consts : Std.HashMap Name ConstantInfo := {}
+  let mut lines : Array String := #[]
+  for mod in full.header.moduleNames, data in full.header.moduleData do
+    if !(`Direction).isPrefixOf mod then continue
+    lines := lines.push s!"R\t{mod}\t{data.constants.size}"
+    for c in data.constants do
+      if consts.contains c.name then throwError "repeated constant {c.name}"
+      consts := consts.insert c.name c
+    for i in data.imports do
+      unless (`Direction).isPrefixOf i.module do outside := outside.push i
+  let base <- importModules outside {}
+  for (n, _) in consts do
+    if base.contains n then throwError "constant {n} is already in an imported library"
+  let checked <- base.replay consts
+  for (n, _) in consts do
+    unless checked.contains n do throwError "constant {n} was not replayed"
+  for line in lines do IO.println line
+"""
+
+
+def replay(modules, count):
+    """Send every constant of the compiled project modules back through the Lean kernel.
+
+    The base environment holds only the modules imported from outside the project.
+    The audit reads compiled modules without checking them again, so this is the
+    step that catches a project object that the kernel never accepted.
+    """
+    with tempfile.TemporaryDirectory(dir=ROOT / ".lake") as temp:
+        target = Path(temp) / "Replay.lean"
+        target.write_text(REPLAY, encoding="utf-8")
+        report = run("lake", "env", "lean", "-DwarningAsError=true", str(target))
+    sizes = {}
+    for line in report.splitlines():
+        hit = re.fullmatch(r"R\t(\S+)\t(\d+)", line)
+        require(hit and hit[1] not in sizes, f"Unexpected replay report {line[:240]}")
+        sizes[hit[1]] = int(hit[2])
+    require(sizes.keys() == modules and sum(sizes.values()) == count,
+            "The replay covered a different set of modules or constants")
+    print(f"PASS  {len(sizes)} modules, {count} local constants accepted again by the Lean kernel.")
 
 
 def headlines(expected):
@@ -150,9 +200,11 @@ def main():
     dependencies(opts.cache)
     print("Compiling the proof library with warnings as errors.", flush=True)
     run("lake", "build", "Direction", show=True)
-    print("Checking imports under --trust=0 and auditing transitive axiom use.", flush=True)
-    audit(run("lake", "env", "lean", "--trust=0", "-DwarningAsError=true", "Audit.lean"),
-          expected, modules)
+    print("Auditing transitive axiom use in the compiled modules.", flush=True)
+    count = audit(run("lake", "env", "lean", "--trust=0", "-DwarningAsError=true", "Audit.lean"),
+                  expected, modules)
+    print("Replaying the compiled project modules through the Lean kernel.", flush=True)
+    replay(modules, count)
     headlines(expected)
     sources()
     print("PASS  Direction window verification complete.")

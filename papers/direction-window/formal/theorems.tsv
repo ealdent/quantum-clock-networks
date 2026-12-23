@@ -1,64 +1,145 @@
 pages	item	declaration	scope
 1,2,7	Theorem 1	ClockNetwork.SignWindow.identify	A sign that is ever readable is readable within 2d−1 dates.
+2,5	Theorem 1	ClockNetwork.SignWindow.effect	The window predicate for a clock and its reverse is the existence of any effect on the first n dates that beats one half in every frame.
+2,7	Theorem 1	ClockNetwork.LocalEnergy.window	A window wins with diagonal energies exactly when it wins with every sum of identical local energies conserved.
+5	Theorem 1	ClockNetwork.SignWindow.monotone	A sign readable from the first n dates is readable from every longer initial window.
+5	Conservation	ClockNetwork.LocalEnergy.invariant	An operator fixed by every common unitary commutes with every sum of identical one-port operators.
+5	Conservation	ClockNetwork.LocalEnergy.average	Any effect can be replaced by a conserving one with constant success and the same guarantees.
+5	Conservation	ClockNetwork.LocalEnergy.promote	An exact optimum attained with diagonal energies conserved is also attained with every sum of identical local energies conserved.
 2,5,6	Proposition 5	ClockNetwork.RayFrame.criterion	A guaranteed binary advantage is equivalent to projective inequivalence.
+2,5,6	Proposition 5	ClockNetwork.LocalEnergy.criterion	The frame criterion with tests conserving every sum of identical local energies.
+6	Proposition 5	ClockNetwork.RayFrame.blocked	Projectively equivalent lists defeat every operator, not only conserving tests.
+2,5	Proposition 5	ClockNetwork.RayFrame.unrestricted	A conserving test beats one half in every frame exactly when some effect does, so the conservation requirement does not change which lists win.
 5,6	Proposition 5	ClockNetwork.RayFrame.exact_test	Closed products decide arbitrary finite pure lists.
 5,6	Proposition 5	ClockNetwork.SignWindow.test	A sign needs a nonreal permutation product.
-6,7	Theorem 1	ClockNetwork.SignWindow.arbitrary	Failure at the cutoff excludes any finite schedule, including repetitions.
-7	Lemma 6	ClockNetwork.SignWindow.active	An active lag k at most d gives the shorter d+k bound.
-7	Lemma 6	ClockNetwork.SignWindow.adjacent	A nonzero adjacent overlap gives d+1.
+6	Proposition 5	ClockNetwork.RayFrame.sign	For mirror lists an advantage is equivalent to a nonreal permutation product.
+1,2,6,7	Theorem 1	ClockNetwork.SignWindow.arbitrary	Failure at the cutoff excludes any finite schedule, including repetitions.
+1,2,7,15	Theorem 1	ClockNetwork.Observation.arbitrary_schedule	A win by any effect on any finite schedule implies a win by 2d−1 dates in the logical and stationary models.
+7	Lemma 6	ClockNetwork.SignWindow.active	For a detectable clock, an active lag k with 1≤k≤d gives a winning window of length d+k.
+7	Lemma 6	ClockNetwork.SignWindow.adjacent	For a detectable clock with nonzero adjacent overlap, d+1 dates suffice.
+7	Lemma 6	ClockNetwork.ScopeExamples.identity_example	The identity has adjacent overlap one and no winning window.
+7	Lemma 6	ClockNetwork.SignWindow.never	Aligned orbits defeat every operator on every finite schedule, including repetitions.
 1,2,9,10	Theorem 1	ClockNetwork.LastWindow.clock	Exact equality case in terms of early zeros and the endpoint triangle.
 2,9,10	Theorem 1	ClockNetwork.LastWindow.threshold	All window sizes in one equivalence.
+2,10	Theorem 1	ClockNetwork.Observation.exact_threshold	The full threshold for unrestricted effects is equivalent to the early zeros and nonreal endpoint triangle.
 1,2,10	Theorem 1	ClockNetwork.LastWindow.selected	Translated shorter windows fail for arbitrary sublists and repetitions.
-10	Theorem 1	ClockNetwork.LastWindow.response	The obstruction even covers continuous response functions.
+10	Theorem 1	ClockNetwork.LastWindow.response	At maximal delay, no continuous response of the projector list on dates 0 through 2t−1 is strictly larger for the forward orbit in every frame.
+10	Theorem 1	ClockNetwork.LastWindow.responses	At maximal delay, no continuous response is strictly larger for the forward orbit in every frame on any translate of a list, repetitions allowed, drawn from the first 2t dates.
+1,10,11	Theorem 1	ClockNetwork.LastWindow.dichotomy	At zero triangle signal, the gapped orbit stays blind forever.
+1,2,10,12	Theorem 1	ClockNetwork.LastWindow.endpoint	At maximal delay a conserving test on dates 0, t, 2t alone wins, with its exact optimal value.
+2,12	Theorem 1	ClockNetwork.LocalEnergy.clock	At maximal delay, one test on 0, t, 2t attains the exact value above one half and conserves every sum of identical local energies.
+2,10	Theorem 1	ClockNetwork.LateSign.sharp	Clocks whose first winning window has exactly 2d−1 dates exist in every dimension from two.
 9,10	Lemma 7	ClockNetwork.LastWindow.model	Residuals give a one-phase return law, including degenerate cases.
-10	Lemma 7	ClockNetwork.LastWindow.dichotomy	At zero triangle signal, the gapped orbit stays blind forever.
+9	Lemma 7	ClockNetwork.LastForm.canonical	With b positive, a unitary basis change and a step phase carry the step to the model with the two final columns.
+9	Lemma 7	ClockNetwork.LastWindow.degenerate	With vanishing earlier returns in dimension at most n+2, a return of modulus zero or one at lag n+1 leaves every schedule and every operator with an adverse frame.
 9,10	Lemma 7	ClockNetwork.LastWindow.Split.recurrence	A recurrence propagates the gauged lags.
+10	Lemma 7	ClockNetwork.LastWindow.Coordinates.late	First line of equation (8), the returns at lags t+j with 0<j<t in the split coordinates.
+10	Lemma 7	ClockNetwork.LastWindow.Coordinates.final	Second line of equation (8), the return at lag 2t in the split coordinates.
+10	Lemma 7	ClockNetwork.LastWindow.Coordinates.product	Equation (9), the closed product on 0,t,2t as a point of the circle of radius R_d(a) about a^4.
 2,9,11	Theorem 2	ClockNetwork.LastForm.classification	The full pointed-unitary normal form and its converse.
+2,9	Theorem 2	ClockNetwork.LastForm.interior	In normal-form coordinates a nonzero triangle signal forces a and b positive, so 0 < a < 1.
 2,11	Theorem 2	ClockNetwork.LastForm.identify	Return magnitude and complex triangle are complete invariants.
+10,11	Theorem 2	ClockNetwork.LastSignal.circle	In normal-form coordinates the complex triangle lies on the return circle.
 11	Theorem 2	ClockNetwork.LastSignal.attain_circle	Every phase on the return circle has a unitary representative.
+11	Theorem 2	ClockNetwork.LastForm.reversed	Reversal conjugates the complex triangle.
+11	Theorem 2	ClockNetwork.LastForm.distinct	A clock with early zeros and a nonreal triangle is never equivalent to its reversal.
+11	Theorem 2	ClockNetwork.LastSignal.points	Every point of the return circle at fixed 0<a<1 occurs in dimension n+2, with the full threshold off the real axis and no winning schedule at the two real points.
+11	Theorem 2	ClockNetwork.LastSignal.unoriented	Reversal leaves every three-date success value unchanged although a clock of maximal delay is never equivalent to its reverse.
+11	Theorem 2	ClockNetwork.CycleProbe.determined	The outcome probabilities of the cyclic test at eigenvalues 1 and exp(−2πi/3) determine the complex triple product of three states.
 2,3,12	Theorem 3	ClockNetwork.LastSignal.optimum	The exact three-input score for mirror orbits.
-2,3,12	Theorem 3	ClockNetwork.LastSignal.placement	Only the endpoints and midpoint have nonzero signal in the block.
-1,2,13	Theorem 3	ClockNetwork.LastSignal.universal	Sharp universal bound for any triple with all equality conditions.
+12	Theorem 3	ClockNetwork.LocalEnergy.dates	The exact three-input score is attained by a test conserving every sum of identical local energies.
+2,12	Theorem 3	ClockNetwork.SharpEnergy.triple_all_H	For any three dates one optimal projector works in every frame and conserves all sums of identical one-port energies. Every effect faces the same upper bound.
+12	Theorem 3	ClockNetwork.LastSignal.sectors	The trace formula 1/2−(2/3) Im z · Im B holds for every z. For cube roots of unity it gives the sector test’s success in every frame.
+12	Theorem 3	ClockNetwork.LastSignal.prescription	Declaring forward on the exp(2πi/3) eigenspace of the physical cycle has success 1/2+y/√3 in every frame, and on the conjugate eigenspace 1/2−y/√3.
+1,2,3,13	Theorem 3	ClockNetwork.LastSignal.placement	With the early zeros, only the endpoints and midpoint can give a nonzero signal within a block of 2d−1 dates.
+1,2,13	Theorem 3	ClockNetwork.LastSignal.useful	At maximal delay a triple within a block of 2d−1 dates wins exactly when it covers both endpoints and the midpoint.
+1,2,13	Theorem 3	ClockNetwork.LastSignal.universal	At maximal delay, sharp universal bound for any triple inside a block of 2d−1 consecutive dates, with all equality conditions.
+2,13	Theorem 3	ClockNetwork.ScopeExamples.without_delay	Without maximal delay a six-dimensional clock exceeds the first-window bound on 0,5,10.
+2,13	Theorem 3	ClockNetwork.ScopeExamples.earlier_wins	The same clock already reveals the sign on 0,1,2.
 2,13	Theorem 3	ClockNetwork.LastSignal.tight	Necessary and sufficient conditions on the splitter.
 1,2,11,13	Theorem 3	ClockNetwork.LastForm.extremizers	Exactly two optimal classes up to basis and step phase.
-11,13	Theorem 3	ClockNetwork.LastForm.representatives	The two classes are distinct and exchanged by reversal.
+1,2,11,13	Theorem 3	ClockNetwork.LastForm.representatives	The two classes are distinct and exchanged by reversal.
 1,2,13	Theorem 3	ClockNetwork.LastSignal.asymptotic	Limit of dimension times the optimal advantage.
 2,3,13,15	Theorem 3	ClockNetwork.LastSignal.attain	Simultaneous logical and stationary attainment for every dimension.
+13	Theorem 3	ClockNetwork.LastForm.tuned	The optimal balance with z^t=±i gives a unitary step that attains the maximal signal.
+13	Theorem 3	ClockNetwork.LastForm.Top.triple	A clock attaining the maximal signal has exact optimal three-input success 1/2+M_d/√3 on every translate of 0,t,2t.
 3,13	Example	ClockNetwork.LastSignal.six	Exact six-dimensional score and rational enclosure.
+3	Example	ClockNetwork.LastForm.six	The clock t=5, a=√3/2, b=1/2, z=exp(−iπ/10) is unitary, attains the maximal signal, and its forward and reversed products on 0,5,10 have imaginary parts ±27/256.
+3	Example	ClockNetwork.LastForm.table	For that clock the schedules 0,5,10 and 0,1,5,10 and 0,0,5,10 have the optimal values of the table, and a conserving test attains the five-date value on 0,5,10,1,6.
+13	Example	ClockNetwork.LateSign.two	In dimension two the optimal balance is a^2=1/2 and the maximal signal is 1/4.
+13	Example	ClockNetwork.ReturnTwist.two	The balanced gate with the quarter-turn phase attains the maximal signal 1/4 in dimension two.
+13	Example	ClockNetwork.ReturnTwist.six	In dimension six the balanced gate with unit phase w has signal |Im w|/16, at most 1/16.
 14	Corollary 8	ClockNetwork.LastSignal.stability	Three constraints on near maximizers with exact early zeros.
 14	Corollary 8	ClockNetwork.LastSignal.remainder	A quantitative penalty for the wrong return magnitude.
-1,15	Theorem 4	ClockNetwork.UnitaryClock.realize	A finite spectral model for each unitary.
-1,15	Theorem 4	ClockNetwork.UnitaryClock.physical	The relative preparation is stationary with fixed marginals.
+14	Corollary 8	ClockNetwork.LastSignal.faint	In every dimension from two and for every ε>0, some clock with the full threshold has |Im T|<ε and central three-input success below 1/2+ε.
+1,2,15	Theorem 4	ClockNetwork.UnitaryClock.realize	A finite spectral model for each unitary.
+1,2,15	Theorem 4	ClockNetwork.UnitaryClock.physical	The relative preparation is stationary with fixed marginals.
+15	Theorem 4	ClockNetwork.UnitaryClock.marginals	Both marginals of the stationary source are diagonal with weights |(V†x)_k|^2 at every time.
 15	Theorem 4	ClockNetwork.UnitaryClock.sampled	Integer relative shifts implement the two step directions.
+2,15	Theorem 4	ClockNetwork.ShellSign.integer	For every clock, a stationary integer window is detectable exactly when the logical window is.
+2,15	Theorem 4	ClockNetwork.ShellSign.discrete	For any finite schedule of integer dates, including repetitions, stationary and logical detectability agree.
 2,15	Theorem 4	ClockNetwork.LastWindow.shell	All window sizes in the stationary model.
 10,15	Theorem 4	ClockNetwork.LastWindow.shell_early	Stationary obstruction at any fixed real start.
+2,12,15	Theorem 4	ClockNetwork.LastSignal.physical	For every clock and any three integer dates, the three-port formula is the exact stationary optimum.
 2,12,15	Theorem 4	ClockNetwork.LastSignal.shell_bound	Exact three-port law with an unknown common real start.
+15	Theorem 4	ClockNetwork.DateLimit.transfer	An exact logical optimum caps every physical effect at some allowed frame, for any real start.
 15,16	Theorem 4	ClockNetwork.ShellSign.products	An arbitrary real calendar can be tested by its closed products.
+15,16	Theorem 4	ClockNetwork.ShellSign.obstruction	If no conserving test wins on a real calendar, every effect fails at some allowed frame, for any real start.
 16	Proposition 9	ClockNetwork.OddPower.classification	A finite real calendar exists exactly for asymmetric occupied energies.
 16	Proposition 9	ClockNetwork.OddPower.three_iff	Arbitrarily short triples with any fixed positive gap ratio.
+16	Proposition 9	ClockNetwork.OddLag.first	Asymmetry is equivalent to the existence of a first nonzero odd moment.
 16	Proposition 9	ClockNetwork.OddLag.range	Finite bound on the first nonzero odd centered moment.
+16	Proposition 9	ClockNetwork.OddLag.order	An asymmetric centered distribution has a first nonzero odd moment of order r with 3≤r≤2d−1.
+16	Proposition 9	ClockNetwork.OddScore.physical	The three-date score is the exact stationary optimum for all real spacings and scales.
 16	Proposition 9	ClockNetwork.OddScore.limit	Leading power and coefficient of the short-delay advantage.
+16	Proposition 9	ClockNetwork.OddScore.leading	The triple 0,uh,(u+v)h has an optimal score whose advantage divided by h^r tends to the coefficient in (15).
+16,18	Proposition 9	ClockNetwork.OddPower.insufficient	In every dimension d≥2 some asymmetric clock has no winning list among translates of lists from the first 2(d−1) integer dates, yet wins on a real triple at all small positive scales.
 4,8	Comparison	ClockNetwork.ReturnTwist.predecessor	Pointed matrix identification with the real step.
-8	Comparison	ClockNetwork.ReturnTwist.blind	The real example never distinguishes reversal.
+8	Comparison	ClockNetwork.ReturnTwist.real_overlaps	All overlaps of the real predecessor orbit are real.
+4,8	Comparison	ClockNetwork.ReturnTwist.blind	The real example never distinguishes reversal.
 8	Comparison	ClockNetwork.ReturnTwist.comparison	A start-preserving change of coordinates, including the binary exception.
-8,10	Comparison	ClockNetwork.ReturnTwist.circle	The phase modification has an explicit complex triangle.
-8,10	Comparison	ClockNetwork.ReturnTwist.example_clock	A quarter turn gives the full delay and a signed signal.
+8,10,11	Comparison	ClockNetwork.ReturnTwist.circle	The phase modification has an explicit complex triangle.
+11,13	Comparison	ClockNetwork.ReturnTwist.gate	The phase-modified balanced gate in dimension d has signed signal −2^(−(d+2)/2) Im w.
+4,8,10,11	Comparison	ClockNetwork.ReturnTwist.example_clock	A quarter turn gives the full delay and a signed signal.
 3,17,20	Proposition 10	ClockNetwork.RepeatDate.value_copies	Exact value of a repeated input for any mirror triple.
 17,20	Proposition 10	ClockNetwork.RepeatDate.certificate	The signed permutation sum satisfies a cubic identity.
 17,20	Proposition 10	ClockNetwork.RepeatDate.upper	The contraction gives the matching unrestricted upper bound.
 17,20	Proposition 10	ClockNetwork.RepeatDate.optimum	A conserving detector attains the bound.
-17,20	Proposition 10	ClockNetwork.RepeatDate.shell	All stationary four-input schedules and equality cases.
-17,20	Proposition 10	ClockNetwork.RepeatDate.minimum	Four copies suffice and are necessary with repetition allowed.
-17,20	Proposition 10	ClockNetwork.RepeatDate.universal	The global optimum over four-input schedules.
+17,20	Proposition 10	ClockNetwork.LocalEnergy.copies	The repeated-input value is attained by a test conserving every sum of identical local energies.
+17,20	Proposition 10	ClockNetwork.RepeatDate.logical	At maximal delay, all logical four-input schedules from the window and equality cases.
+17,20	Proposition 10	ClockNetwork.RepeatDate.shell	At maximal delay, all stationary four-input schedules from the window and equality cases.
+17	Proposition 10	ClockNetwork.RepeatDate.short	At maximal delay in the stationary model, no effect on fewer than four inputs from the window, repetition allowed, beats the best triple.
+17	Proposition 10	ClockNetwork.OddPower.two_dates	A list of real dates taking at most two values has only real closed products and no winning stationary test.
+17	Proposition 10	ClockNetwork.RepeatDate.logical_few	With at most two inputs every operator has an adverse frame.
+17	Proposition 10	ClockNetwork.RepeatDate.logical_three	With three inputs no effect exceeds the three-date success of those dates in every frame.
+17	Proposition 10	ClockNetwork.RepeatDate.logical_short	At maximal delay in the plain unknown-frame experiment, no effect on fewer than four inputs from the window beats the best triple score in every frame.
+17	Proposition 10	ClockNetwork.RepeatDate.logical_minimum	At maximal delay in the plain unknown-frame experiment, four is the least number of inputs from the window, repetitions allowed, that strictly beats the best triple score.
+17,20	Proposition 10	ClockNetwork.RepeatDate.minimum	At maximal delay in the stationary model, four is the least number of inputs from the window, repetition allowed, at which a conserving test beats the best triple.
+17,20	Proposition 10	ClockNetwork.RepeatDate.universal	At maximal delay, the global optimum over four-input schedules from the window.
+17	Proposition 10	ClockNetwork.RepeatDate.extremizers	At maximal delay, for four inputs from the window, the optimum equals the universal bound exactly for translates of 0,t,2t with one date doubled and the two extremal classes of Theorem 3.
+3,17	Proposition 10	ClockNetwork.LastForm.Top.inputs	For a clock attaining the maximal signal the best four-input score in the window is at most the duplicate value, with equality exactly for 0,t,2t with one date doubled.
 17,20	Proposition 10	ClockNetwork.RepeatDate.attain	Stationary four-input attainment in every dimension.
 3,17,20	Example	ClockNetwork.RepeatDate.six	Six-dimensional score with a duplicated date.
-17,21	Proposition 11	ClockNetwork.FourDates.clock	Exact four-distinct-date formula.
+3,17,21	Proposition 11	ClockNetwork.FourDates.clock	Exact four-distinct-date formula.
+17,21	Proposition 11	ClockNetwork.LocalEnergy.four	At maximal delay one optimal test on four distinct dates in the window conserves every sum of identical local energies.
+3,17	Proposition 11	ClockNetwork.LastForm.Top.dates	For a clock attaining the maximal signal the best score on four distinct dates in the window is at most the triple value, with equality exactly when the dates contain 0,t,2t.
 17,21	Proposition 11	ClockNetwork.DateLimit.shell	Four distinct dates under an unknown stationary frame.
-17,21	Proposition 11	ClockNetwork.DateLimit.minimum	Five distinct dates are necessary and sufficient from dimension three.
-17,21	Proposition 11	ClockNetwork.DateLimit.possible	Dimension two cannot improve with distinct dates.
+17,21	Proposition 11	ClockNetwork.DateLimit.bound	At maximal delay in the stationary model, no effect on at most four distinct dates from the window beats the best triple.
+17	Proposition 11	ClockNetwork.DateLimit.capacity	A block of 2t+1 consecutive dates holds at most 2t+1 distinct dates.
+17	Proposition 11	ClockNetwork.DateLimit.logical_bound	At maximal delay in the plain unknown-frame experiment, no effect on at most four distinct dates from the window beats the best triple score in every frame.
+17	Proposition 11	ClockNetwork.DateLimit.logical_minimum	At maximal delay in the plain unknown-frame experiment with d≥3, five is the least number of distinct dates from the window that strictly beats the best triple score.
+17	Proposition 11	ClockNetwork.DateLimit.logical_possible	At maximal delay in the plain unknown-frame experiment, distinct dates in the window can strictly beat the best triple score exactly when d≥3.
+17,21,22	Proposition 11	ClockNetwork.DateLimit.minimum	At maximal delay in the stationary model, from dimension three, five is the least number of distinct dates from the window at which a conserving test beats the best triple.
+17,21,22	Proposition 11	ClockNetwork.DateLimit.possible	At maximal delay in the stationary model, a conserving test on distinct dates from the window beats the best triple exactly from dimension three.
 17,22	Proposition 11	ClockNetwork.FiveDates.clock	Five-date conserving witness at any legal interior offset.
-17,22	Proposition 11	ClockNetwork.FiveDates.separation	Strict improvement over every triple in the stationary realization.
-3,17,22	Example	ClockNetwork.FiveDates.six	Exact attained score of the five-input witness in dimension six.
+17,18,22	Proposition 11	ClockNetwork.LocalEnergy.five	The five-date witness conserves every sum of identical local energies.
+17	Proposition 11	ClockNetwork.FiveDates.translate	At maximal delay each translated list s,s+t,s+2t,s+j,s+t+j with 0<j<t admits a conserving test attaining the five-date score in every frame.
+17	Proposition 11	ClockNetwork.FiveDates.shell_translate	For each such translate in the stationary experiment, one conserving test attains that score at every real start and in every frame.
+17,18,22	Proposition 11	ClockNetwork.FiveDates.separation	At maximal delay, strict improvement over every triple from the window in the stationary realization.
+3,17,22	Proposition 11	ClockNetwork.FiveDates.benchmark_value	For a clock with maximal first signal the five-date score equals the benchmark.
+3,17,22	Proposition 11	ClockNetwork.FiveDates.attained	From dimension three a stationary maximally delayed clock attains the five-date benchmark at every interior offset, above the three-input bound.
+3,17	Proposition 11	ClockNetwork.LastForm.Top.five	For a clock attaining the maximal signal a conserving test attains the five-date benchmark value on 0,t,2t,j,t+j in every frame.
+3,17,22	Example	ClockNetwork.FiveDates.six	Exact value and rational enclosure of the five-date benchmark in dimension six.
 12,20,21	Converse	ClockNetwork.PortAverage.adverse	One adverse basis from a fixed sign observable.
 12,20,21	Converse	ClockNetwork.PortAverage.contraction	Contraction on permutation moments without independence assumptions.
 21	Converse	ClockNetwork.SparseCycle.third	Optimal score when one order-three inverse pair contributes.
