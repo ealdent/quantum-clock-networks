@@ -45,8 +45,9 @@ def check_archive(stem, root, names):
 def main():
     assets = {"direction-window.pdf", "direction-source.zip", "direction-lean.zip"}
     require(check_manifest(RELEASE) == assets, "Unexpected release manifest")
-    require({p.name for p in RELEASE.iterdir()} == assets | {"SHA256SUMS"},
-            "Unexpected file in the release directory")
+    allowed = assets | {"SHA256SUMS"}
+    unexpected = {p.name for p in RELEASE.iterdir()} - allowed
+    require(not unexpected, f"Unexpected file in the release directory: {sorted(unexpected)!r}")
     formal = ROOT / "formal"
     names = check_manifest(formal) | {"SHA256SUMS"}
     expected = {"Audit.lean", "Direction.lean", "NOTICE.md", "README.md", "SHA256SUMS",

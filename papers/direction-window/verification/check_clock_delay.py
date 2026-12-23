@@ -4,8 +4,10 @@
 Use actual kets and their inverse-step partners, including a dense change of
 basis and a scalar step phase. The small permutation Gram matrices give an
 independent numerical minimax check. Compare them with the twirled density
-difference on the physical tensor product. No sampling over candidate detectors.
+difference on the logical tensor product before the stationary encoding.
+No sampling over candidate detectors.
 """
+from fractions import Fraction
 from functools import lru_cache, reduce
 from itertools import combinations, combinations_with_replacement, permutations
 from math import factorial, pi, sqrt
@@ -102,8 +104,44 @@ def regular(g, h, dates):
     return .5 + np.abs(ev).sum() / (4 * factorial(len(dates)))
 
 
-def physical_average(forward, backward):
-    """Use Eq. (4) directly, projecting the physical density difference onto the commutant."""
+def later_dates():
+    """Check the first-window restriction on the six-level clock of Section 1.2."""
+    # Put F_k = z^k a^(k mod 2) R_k. Since z^5 = -i, Eq. (7) becomes
+    # R_(k+6) = i R_k + c (i R_(k+1) - R_(k+5)), with c = a² for even k,
+    # 1 otherwise. Keep real and imaginary parts rational throughout.
+    a2 = Fraction(3, 4)
+    r = [(1, 0)] + [(0, 0)]*4 + [(0, 1)]
+    for k in range(15):
+        c = a2 if k % 2 == 0 else 1
+        u, v = r[k]
+        p, q = r[k+1]
+        s, t = r[k+5]
+        r.append((-v - c*(q+s), u + c*(p-t)))
+
+    # z^10 = -1 and z^20 = 1. Compare Im(F_j² conj(F_2j)) at j = 5 and 10.
+    x, y = -r[10][0], -r[10][1]
+    m, n = r[20]
+    first = -a2*y
+    later = 2*x*y*m - (x*x-y*y)*n
+    assert first == Fraction(27, 256)
+    assert later == -Fraction(38474757, 268435456)
+    assert abs(later) > abs(first)
+
+    # Independently form the forward and inverse powers of the same matrix.
+    step = splitter(6, sqrt(a2), np.exp(-1j*pi/10))
+    g, h = (gram(orbit(u, np.eye(6)[0], 21)) for u in (step, step.conj().T))
+    same(g[0, 10], complex(x, y))
+    same(g[0, 20], complex(m, n))
+    for j, signal in ((5, first), (10, later)):
+        dates = (0, j, 2*j)
+        same(oriented(g, *dates).imag, float(signal))
+        score = .5 + float(abs(signal))/sqrt(3)
+        same(regular(g, h, dates), score)
+        print(f"d=6  dates {dates}  Im(B) = {signal}  success {score:.12f}")
+
+
+def logical_average(forward, backward):
+    """Use Eq. (4) directly, projecting the logical density difference onto the commutant."""
     n, d = forward.shape
     shape = (d,) * n
     basis = np.arange(d**n).reshape(shape)
@@ -118,7 +156,7 @@ def physical_average(forward, backward):
     assert (rank == len(actions)) == (d >= n)
     same(metric @ c, rhs)
 
-    # The physical operator sum_g c_g P_g preserves the multiset of letters.
+    # The operator sum_g c_g P_g preserves the multiset of letters.
     # Diagonalize all its blocks, including all multiplicities, without a d^(2n) array.
     sectors = {}
     for i, word in enumerate(np.ndindex(shape)):
@@ -151,7 +189,7 @@ def check_average():
         if d > 2:
             schedules.extend([triple + [1], triple + [1, t+1]])
         for dates in schedules:
-            score = physical_average(f[dates], b[dates])
+            score = logical_average(f[dates], b[dates])
             same(score, regular(gram(f), gram(b), dates))
             scores[d, tuple(dates)] = score
     return scores
@@ -276,11 +314,12 @@ def main():
     for d in range(2, 49):
         real_gate(d)
     print("Real step, initial ray and phase modification verified for d = 2 through 48.")
+    print("First window of 2d-1 dates for maximally delayed clocks.")
     totals = np.zeros(4, int)
     for d in range(2, 9):
         a = sqrt(d/(d+2))
         for magnitude, phase in [(0, 1.2), (1, -2.), (.67, pi), (.41, .85),
-                                  (.79, -.6), (a, -pi/2), (a, pi/2)]:
+                                  (.79, -.6), (a, pi/2), (a, -pi/2)]:
             count, result = example(d, magnitude, phase)
             totals += count
         signal, p3, p4, p5, test = result
@@ -296,8 +335,10 @@ def main():
             print(f"     fixed five ports 0,5,10,1,6  numerical minimax {test:.10f}")
     print(f"Checked {totals[0]} triples including repetitions, {totals[1]} distinct-date "
           f"quartets, {totals[2]} quartets with repeats and {totals[3]} five-date tests.")
+    print("Same six-level clock with two different observation spans.")
+    later_dates()
     scores = check_average()
-    print(f"Physical trace norms agree on {len(scores)} schedules in d = 2, 3 and 6."
+    print(f"Logical tensor-product trace norms agree on {len(scores)} schedules in d = 2, 3 and 6."
           f"  Five ports at d = 6 give {scores[6, (0, 5, 10, 1, 6)]:.10f}.")
     print(f"Same integer step with two generators, imaginary product at spacing 1/8"
           f" is zero or {alias():.10f}.")

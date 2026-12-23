@@ -14,7 +14,7 @@ Paper I studies networks with fixed-number probes and local readout. Its [Lean p
 
 Paper II considers one balanced pair per edge on a ring and prices the additional entanglement needed at readout. Its linear resource bound concerns exactness or a sufficiently large fraction of an exponentially small improvement.
 
-Paper III studies independent readings under one unknown change of basis. In dimension $d$, a direction detectable by any finite schedule is detectable within $2d-1$ consecutive dates. The [proof guide](papers/direction-window/#from-the-paper-to-the-proofs) covers the clocks that attain the bound and the sharp three-input score.
+Paper III studies independent readings under one unknown change of basis. In dimension $d\ge 2$, a direction detectable by any finite schedule is detectable within $2d-1$ consecutive dates. The [proof guide](papers/direction-window/#from-the-paper-to-the-proofs) classifies the clocks that attain this delay and gives their sharp three-input score in the first informative window.
 
 The [citation record](CITATION.cff) and [licences for Paper III](papers/direction-window/README.md#licences-and-citation) cover this paper and its companion software only. Papers I and II and the videos retain their existing terms.
 
