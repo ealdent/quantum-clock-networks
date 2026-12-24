@@ -48,7 +48,7 @@ None of the three rows is preferred by the constraint. Which matter observable s
 
 ## A division of the matter does not help unless the frames break it
 
-A division of the rest into parts gives quantities that are the same in every description respecting it ([parts](../parts/README.md)). Here matter is still at fixed fractions, so every such quantity is constant along the dial under all three rules, for any division the three frames respect. In the two-qubit boost model the boost is a sum over the qubits, the frame to fixed affine distance acts on each qubit separately, and the entanglement between the qubits never changes. Change that no description removes would need a division the frames do not respect, such as a cut at fixed affine distance, supplied independently.
+A division of the rest into parts gives quantities that are the same in every description respecting it ([parts](../parts/README.md)). Here matter is still at fixed fractions, so every such quantity is constant along the dial under all three rules, for any division the three frames respect. In the two-qubit boost model the boost is a sum over the qubits, the frame to fixed affine distance acts on each qubit separately, and the entanglement between the qubits never changes. Change that no description removes would need a division the frames do not respect, such as a cut at fixed affine distance, supplied independently. The source construction supplies one, its own labels for cuts of a ray, and the dilaton supplies the opposite kind ([cuts](../cut/README.md)).
 
 ## What a finite clock would add
 

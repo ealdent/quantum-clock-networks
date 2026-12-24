@@ -140,6 +140,29 @@ Lean --trust=0 -DwarningAsError=true
 'Parts.mix_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Parts.mix_stops' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+[cut/Cut.lean]
+'Cut.inner_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.on_surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.from_tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.from_near_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.to_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.axis_sinh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.to_far_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.fraction_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.fraction_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.midpoint_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.rigid_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.profile_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cut.same_rule' does not depend on any axioms
+'Cut.through_frame' depends on axioms: [propext]
+'Cut.moving_parts' does not depend on any axioms
+'Cut.second_hand' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 [gauge/check.py]
 one-tick laws on three readings: 46656 pairs, 18144 related by a frame, always exactly the pairs with conjugate loop products
 laws with trivial loop product carried to the law that does nothing: 36
@@ -189,4 +212,18 @@ permutations of three things, four subgroups: 864 laws and 5184 pairs of laws, b
 each part in its own picture: 36 cases, the sum is removed and a joint term is not
 two-qubit JT model: with the boost a sum over the qubits their entanglement is the same at every reading under both rules; with a joint level it would change for 2 of 3 vectors
 
-PASS: 15 Lean files, 109 standard-only axiom reports, 6 exact calculation scripts.
+[cut/check.py]
+strip: 28 pairs of points; distance from the line through the tips, from the far corner, from the future tip, and the width, all exact
+the paper's labels 1/12 .. 11/12 at 7 widths: 77 affine fractions, each below its label and falling as the diamond widens
+the paper's midpoint at affine fraction 0.4991, 0.4793, 0.4281, 0.3011, 0.0871, 0.0156, 0.0014
+a cut at fixed distance from the line, from the far corner, or at half the paired side: each falls toward the tip
+six sites, one state that does not change: purity across the cut
+  affine fraction 1/2: 0.2642, 0.2642, 0.2642, 0.2642, 0.2642, 0.2642, 0.2642
+  the paper's label 1/2: 0.2642, 0.2642, 0.2642, 0.4033, 0.5392, 1.0, 1.0
+  fixed distance from the line: outside, 0.4033, 0.4033, 0.5392, 1.0, 1.0, 1.0
+  fixed distance from the far corner: outside, 0.2642, 0.5392, 1.0, 1.0, 1.0, 1.0
+frames on single sites: 3 families, profile unchanged; a site carried across the cut changes it
+state and parts moved together or apart: 100 cases agree with the two general statements
+dilaton: end values and stress at fixed fraction give the profile; one spacetime with a longer ray changes gain and profile
+
+PASS: 16 Lean files, 130 standard-only axiom reports, 7 exact calculation scripts.

@@ -71,7 +71,7 @@ At fixed fractions the [JT constraint](../jt/README.md) is a clock energy alone,
 
 The two-qubit model of the [relative comparison](../../jt-observer/exchange/Relative.md) is a case. Its boost is a sum of one term for each material qubit, with levels 0, 1, 1, 2. The frame to fixed affine distance, $e^{isK/\hbar}$, therefore acts on each qubit separately, and the entanglement between the two qubits is the same at every reading under both rules. The script checks this at quarter turns, and checks that a boost with a joint level would break it.
 
-An invariant history for the JT clock needs a division that these frames do not respect, given independently of the rule for what stays the same. Matter within a fixed affine distance of the tip against matter beyond it is one. In the still description at fixed fractions that cut moves through a fixed state. Whether the gravitational theory supplies such a division is open. So is the meaning of an entanglement spectrum for field matter across a cut, where it needs a cutoff.
+An invariant history for the JT clock needs a division that these frames do not respect, given independently of the rule for what stays the same. Matter within a fixed affine distance of the tip against matter beyond it is one. In the still description at fixed fractions that cut moves through a fixed state. The theory does supply such divisions, and also divisions of the opposite kind: see [cuts](../cut/README.md). The meaning of an entanglement spectrum for field matter across a cut, where it needs a cutoff, is open.
 
 ## Any structure at all
 

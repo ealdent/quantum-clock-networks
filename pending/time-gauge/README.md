@@ -91,7 +91,7 @@ Two interpretive steps are not settled here and may not be mathematical question
 
 Each earlier negative result has the form: data of some kind are reproduced by a static alternative. The table above gives one exact version of that pattern for data read on a dial. Records in a fixed pointer basis are the first kind of data that pin anything, which matches the role of conserved pointers in [clock-emergence](../clock-emergence/README.md). The results there and in the black hole and JT studies are not rederived here.
 
-The loop test has been applied to the [JT clock](jt/README.md). It passes, and could not have failed, because the reading runs along one open line. The constraint there cannot choose among three rules for what stays the same, each with its own clock energy built from the dilaton: the gain, the slope at the corner, and a third that involves the flow selected by the vacuum on a fixed interval. A division of the matter into parts does not choose either, unless the frames between the rules fail to respect it.
+The loop test has been applied to the [JT clock](jt/README.md). It passes, and could not have failed, because the reading runs along one open line. The constraint there cannot choose among three rules for what stays the same, each with its own clock energy built from the dilaton: the gain, the slope at the corner, and a third that involves the flow selected by the vacuum on a fixed interval. A division of the matter into parts does not choose either, unless the frames between the rules fail to respect it. The theory supplies divisions of both kinds ([cuts](cut/README.md)). The source paper labels cuts of a ray by proper distance, and on solutions with a sharp gain such a cut moves through matter that is still, by an amount set by the width of the diamond over the curvature radius. Every cut marked by the dilaton or the matter stays where it is.
 
 ## Prior work
 
@@ -104,7 +104,7 @@ The loop test has been applied to the [JT clock](jt/README.md). It passes, and c
 
 ## What is machine-checked
 
-Fifteen Lean files state and prove 109 audited declarations under Lean 4.24.0 and Mathlib, with standard axioms only. Six scripts repeat the main claims in exact arithmetic, including every pair of frames over the field with three elements, on two readings and a two-level system, for the uniqueness theorem and its converse.
+Sixteen Lean files state and prove 130 audited declarations under Lean 4.24.0 and Mathlib, with standard axioms only. Seven scripts repeat the main claims in exact arithmetic, including every pair of frames over the field with three elements, on two readings and a two-level system, for the uniqueness theorem and its converse.
 
 The following are written arguments or calculations only.
 
@@ -114,6 +114,7 @@ The following are written arguments or calculations only.
 - That the level-raising frame keeps the dial of phase states. The script checks that it commutes with the level shift. Lean covers the arithmetic of the levels.
 - The closed form of the ideal finite clock's matrix elements beyond the sizes the script checks.
 - That the entanglement spectrum is the complete invariant for two parts (the Schmidt decomposition), and that the frame freezing an ideal clock acts on each part separately only when the parts do not interact. Lean has the invariance, the example and the algebraic step `parts_only`.
+- For the JT cuts: that the inner product used is the hyperbolic cosine of the distance, that every label of the source paper falls strictly as the diamond widens (Lean has the midpoint, the script eleven labels at seven widths), and the entries of the table of rules beyond its first row and second column.
 - Every statement of physical interpretation.
 
 ## Directions not developed
@@ -123,7 +124,7 @@ The following are written arguments or calculations only.
 - **Interacting clocks.** The loop product is a curvature. A perturbative version would say how much interaction a clock can have before no frame frees it.
 - **Thermal time.** A state-dependent flow is a rival source of persistence. It needs the same split into clock and system, so the same classification applies before it starts.
 - **Typical constraints.** For $N$ clock levels and $n$ system levels with a fixed labelling, spectra that split fill a set of codimension $(N-1)(n-1)$. A generic constraint has no free clock in any frame.
-- **Parts in the JT clock.** Matter is still at fixed fractions, so no division that the JT frames respect shows change ([parts](parts/README.md)). A cut at fixed affine distance is not respected by them and would. Whether the gravitational theory supplies such a division, and what the entanglement across it means for field matter, is open.
+- **Which cut bounds an observer in the JT clock.** The theory marks cuts that move against still matter and cuts that do not ([cuts](cut/README.md)). Which kind limits what an observer can reach is not decided by the minimal theory. The entanglement across a cut of the scalar field needs a cutoff and a rule for the cutoff, and was not computed. Whether the relabelling between the two kinds of cut is a unitary on the field is open.
 - **More than two parts, and mixed states.** The invariants of several parts under operations on each are not completely known. The spectrum of every group of parts is among them.
 - **A JT clock with an edge.** The [JT application](jt/README.md) shows the gain and the corner slope are told apart only by a lowest gain level or discrete readings. Whether the gravitational theory supplies either is open.
 
@@ -133,7 +134,7 @@ The following are written arguments or calculations only.
 python3 verify.py
 ```
 
-This needs Lean 4.24.0 on `PATH`, or `LEAN` set to its executable, and the compiled Mathlib from `papers/cycle-obstruction/formal`. It compiles every Lean file with `--trust=0 -DwarningAsError=true`, rejects any axiom outside `propext`, `Classical.choice` and `Quot.sound`, and runs the six scripts. The last run is in [verification.txt](verification.txt).
+This needs Lean 4.24.0 on `PATH`, or `LEAN` set to its executable, and the compiled Mathlib from `papers/cycle-obstruction/formal`. It compiles every Lean file with `--trust=0 -DwarningAsError=true`, rejects any axiom outside `propext`, `Classical.choice` and `Quot.sound`, and runs the seven scripts. The last run is in [verification.txt](verification.txt).
 
 | Folder | Contents |
 |---|---|
@@ -143,3 +144,4 @@ This needs Lean 4.24.0 on `PATH`, or `LEAN` set to its executable, and the compi
 | [spectrum](spectrum/README.md) | What the spectrum of the constraint decides |
 | [jt](jt/README.md) | The loop test applied to the JT clock |
 | [parts](parts/README.md) | What a division of the rest into parts fixes |
+| [cut](cut/README.md) | Which divisions the JT theory supplies and which of them its frames break |
