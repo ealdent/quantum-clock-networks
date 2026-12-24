@@ -46,6 +46,10 @@ with $r(s)=2e^{2s}/(1+e^{2s})$.
 
 None of the three rows is preferred by the constraint. Which matter observable stays the same as $s$ changes is the question the review asked as "which physical relation holds the apparatus fixed". The loop test confirms that this cannot be answered from the constraint and the reading.
 
+## A division of the matter does not help unless the frames break it
+
+A division of the rest into parts gives quantities that are the same in every description respecting it ([parts](../parts/README.md)). Here matter is still at fixed fractions, so every such quantity is constant along the dial under all three rules, for any division the three frames respect. In the two-qubit boost model the boost is a sum over the qubits, the frame to fixed affine distance acts on each qubit separately, and the entanglement between the qubits never changes. Change that no description removes would need a division the frames do not respect, such as a cut at fixed affine distance, supplied independently.
+
 ## What a finite clock would add
 
 The loop test is necessary and not sufficient on a finite dial. The complete condition is that the frame turns every block between different readings into a number times the frame, and every block at one reading into one system matrix plus a number ([Rigid](../rigidity/Rigid.lean) `freed_iff`). The second half concerns single readings and is invisible to loops. A system matrix present at one of two readings passes the loop test and has no frame (`switched_loop`, `switched_not_free`).

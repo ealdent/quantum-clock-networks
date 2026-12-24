@@ -115,6 +115,31 @@ Lean --trust=0 -DwarningAsError=true
 'JTAnchor.velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'JTAnchor.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+[parts/Restricted.lean]
+'Restricted.freezable_iff' depends on axioms: [propext]
+'Restricted.accumulated' depends on axioms: [propext]
+'Restricted.invariant' depends on axioms: [propext]
+'Restricted.related_iff' depends on axioms: [propext]
+'Restricted.still_iff' depends on axioms: [propext, Classical.choice]
+'Restricted.orbit_invariant' depends on axioms: [propext]
+'Parts.cnot_not_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parts.cnot_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Picture.product_frame' depends on axioms: [propext]
+'Picture.parts_only' depends on axioms: [propext]
+
+[parts/Entangle.lean]
+'Parts.reduced_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parts.frame_as_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parts.spectrum_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parts.purity_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parts.weight_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parts.not_still' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parts.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parts.purities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parts.changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parts.mix_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Parts.mix_stops' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 [gauge/check.py]
 one-tick laws on three readings: 46656 pairs, 18144 related by a frame, always exactly the pairs with conjugate loop products
 laws with trivial loop product carried to the law that does nothing: 36
@@ -152,4 +177,16 @@ one generator at rates 0, 1, 2 on three readings: 230400 frame pairs, none frees
 constant generator: free; the still constraint in turned labels: free in the still labels, not in the turned ones
 two-level boost model, N = 3..8: the two constraints differ on 4 states at the band edge and have the same physical vectors
 
-PASS: 13 Lean files, 88 standard-only axiom reports, 5 exact calculation scripts.
+[parts/check.py]
+frames on the parts: 224 cases, entanglement spectrum, weight and purity unchanged
+ticks that act on each part: purity stays 1 over 5 ticks and frames on the parts stop the law
+ticks that correlate the parts: purity 1, 337/625, 334177/390625, ... , unchanged by 6 families of frames on the parts
+the frame that stops that history is not a product at any reading
+exchange of the parts: the law has no frame on the parts, one of its histories has
+interaction content of four operators: unchanged in 144 cases
+controlled flip: no product of two matrices over the fields of 2, 3 and 5 elements, 397442 pairs
+permutations of three things, four subgroups: 864 laws and 5184 pairs of laws, both group statements hold
+each part in its own picture: 36 cases, the sum is removed and a joint term is not
+two-qubit JT model: with the boost a sum over the qubits their entanglement is the same at every reading under both rules; with a joint level it would change for 2 of 3 vectors
+
+PASS: 15 Lean files, 109 standard-only axiom reports, 6 exact calculation scripts.

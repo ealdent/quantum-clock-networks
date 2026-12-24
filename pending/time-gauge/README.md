@@ -2,9 +2,9 @@
 
 Research notes for the quantum clock networks project · 24 December 2026 · AI-assisted mathematics and verification · Unreviewed
 
-**Whether time emerges from a quantum clock depends on what is counted as given, and the dependence can be stated exactly.** A stationary state, its constraint and the dial on which the clock is read are each compatible with a system that changes and with one that never does. Add a finite clock whose energy operator connects the readings and does not interact with the system, and the system's law of change is fixed up to a change of basis and an added constant. The ideal continuous clock is on the other side of that line.
+**Whether time emerges from a quantum clock depends on what is counted as given, and the dependence can be stated exactly.** A stationary state, its constraint and the dial on which the clock is read are each compatible with a system that changes and with one that never does. Two additions change that. A finite clock whose energy operator connects the readings and does not interact with the system fixes the system's law of change up to a change of basis and an added constant. The ideal continuous clock is on the other side of that line. A division of the rest of the universe into parts fixes how the entanglement between the parts changes from reading to reading, for any clock, ideal or not.
 
-These are proposed results for review, without a claim of priority. The negative result for ideal clocks is in a 2026 preprint by Stoica, described under [Prior work](#prior-work). The finite uniqueness theorem, the tests and the list of invariants are what this study adds, as far as a limited search could tell.
+These are proposed results for review, without a claim of priority. The negative result for ideal clocks is in a 2026 preprint by Stoica, described under [Prior work](#prior-work). The finite uniqueness theorem, the tests, the list of invariants and the use of a division into parts are what this study adds, as far as a limited search could tell.
 
 ## The line of attack
 
@@ -25,8 +25,10 @@ The Schrödinger and Heisenberg pictures differ by a frame. A statement about ch
 | The same, with a pointer basis kept at every reading | Changes of pointer phase | Every transition probability between pointer values, and the interference relation among four amplitudes | [Pointer](gauge/Pointer.lean) `transition`, `interference` |
 | **A constraint without interaction on a finite dial whose readings the clock energy connects** | **Only frames that are the same at every reading, up to a number** | **The system's energy operator up to a change of basis and an added constant** | [Rigid](rigidity/Rigid.lean) `rigid`, `law`, `not_frozen` |
 | A constraint without interaction, ideal continuous clock | Frames that vary with the reading | Nothing about the law (Stoica) | [Rigid](rigidity/Rigid.lean) `derivative` gives the algebraic step |
+| **One stationary vector, a dial of any kind and a division of the rest into two parts** | **Frames that act on each part separately** | **The entanglement spectrum between the parts at every reading** | [Entangle](parts/Entangle.lean) `spectrum_local`, `changes` |
+| A law for each tick and the same division | The same | Whether each tick acts on the parts separately. A law can be stopped only then. | [Restricted](parts/Restricted.lean) `freezable_iff`, `cnot_clock` |
 
-Rows two to four say that the physical vectors and the dial hold no dynamics at all. Row six says where the dynamics is held.
+Rows two to four say that the physical vectors and the dial hold no dynamics at all. Row six says where the dynamics is held. Row eight is the one positive statement that uses the physical vectors alone.
 
 ## The uniqueness theorem
 
@@ -54,6 +56,14 @@ where $\Pi$ projects on the pairs whose clock level is below the system level ([
 
 So the entire difference between a universe that evolves and one that does not, when both are read on the same finite dial, is a term in the constraint that vanishes on every physical vector.
 
+## A division into parts
+
+The frame that freezes an ideal clock is $g(\tau)=e^{i\tau s}$. If the rest of the universe is a pair and only frames that act on each part separately are permitted, this frame is permitted exactly when the two parts do not interact. So the ideal clock's ambiguity is confined to what each part does by itself.
+
+The statement on the solutions is simpler and needs no energy operator. Write the conditional vector at a reading as a matrix $X$ with rows for the first part and columns for the second. A frame on the parts sends $X$ to $aXb$, the state of the first part $XX^\dagger$ changes by a change of basis, and its spectrum does not change ([Entangle](parts/Entangle.lean) `spectrum_local`). By the Schmidt decomposition nothing else survives. A history that passes from $|00\rangle$ to $\tfrac35|00\rangle+\tfrac45|11\rangle$ is made constant by a frame that mixes the parts and by no frame that respects them (`mix_stops`, `changes`).
+
+The general form: if the permitted frames form a group $H$, a law can be stopped exactly when every tick lies in $H$, and a history can be made constant exactly when its values lie in one orbit of $H$ ([Restricted](parts/Restricted.lean)). See [parts](parts/README.md).
+
 ## Three tests
 
 **Can this dial have a free clock at all?** If some frame removes all interaction from a constraint, the block of the constraint between readings $l$ and $k$ is $h_{lk}\,g_l^{-1}g_k$. Multiplied around any closed walk these give a number. One closed walk whose product is not a number rules out every frame ([Loop](rigidity/Loop.lean) `obstruction`). The example has blocks $1$, $X$, $Z$ around three readings. The test is necessary and not sufficient: `freed_iff` in [Rigid](rigidity/Rigid.lean) gives the complete condition, which adds a requirement on each single reading.
@@ -66,19 +76,22 @@ So the entire difference between a universe that evolves and one that does not, 
 
 It does not confirm or refute that physical time comes from clocks. It replaces the question with one that has a definite mathematical answer for each choice of what is physical.
 
-1. If only the solutions of the constraint are physical, a universe that evolves relative to a given dial and one that is frozen relative to it are the same object in two frames. This holds at every finite size and needs no limit.
+1. If only the solutions of the constraint are physical and the rest of the universe is one undivided system, a universe that evolves relative to a given dial and one that is frozen relative to it are the same object in two frames. This holds at every finite size and needs no limit.
 2. If the constraint is physical away from its solutions, has a finite clock and has no interaction in some frame, the evolution is forced and is unique in the sense above.
 3. In the ideal limit the second statement fails. The limit removes exactly the term that made it true.
+4. If the rest of the universe is divided into parts, the first statement fails on the solutions alone. A change in the entanglement between the parts is the same in every description that respects the division, for finite and ideal clocks alike. What each part does by itself remains a matter of description.
 
-What emerges with a clock is therefore a rule of persistence: which system observable at one reading is the same observable at the next. The stationary vector does not contain it. The dial does not contain it. A finite clock energy that connects the readings supplies one, and only one.
+What emerges with a clock is therefore one of two things. The first is a rule of persistence: which system observable at one reading is the same observable at the next. The stationary vector does not contain it. The dial does not contain it. A finite clock energy that connects the readings supplies one, and only one. The second needs no such rule. It is the change of a quantity that can be compared across readings without identifying observables, and the entanglement spectrum between two parts is the complete list of such quantities for a pair.
 
-The interpretive step, whether the constraint off its solutions is physical, is not settled here and may not be a mathematical question.
+In short: a clock and one system cannot tell time by the solutions alone, and a clock and two systems that interact can.
+
+Two interpretive steps are not settled here and may not be mathematical questions: whether the constraint off its solutions is physical, and where a division into parts comes from.
 
 ## Relation to the earlier studies
 
 Each earlier negative result has the form: data of some kind are reproduced by a static alternative. The table above gives one exact version of that pattern for data read on a dial. Records in a fixed pointer basis are the first kind of data that pin anything, which matches the role of conserved pointers in [clock-emergence](../clock-emergence/README.md). The results there and in the black hole and JT studies are not rederived here.
 
-The loop test has been applied to the [JT clock](jt/README.md). It passes, and could not have failed, because the reading runs along one open line. The constraint there cannot choose among three rules for what stays the same, each with its own clock energy built from the dilaton: the gain, the slope at the corner, and a third that involves the flow selected by the vacuum on a fixed interval.
+The loop test has been applied to the [JT clock](jt/README.md). It passes, and could not have failed, because the reading runs along one open line. The constraint there cannot choose among three rules for what stays the same, each with its own clock energy built from the dilaton: the gain, the slope at the corner, and a third that involves the flow selected by the vacuum on a fixed interval. A division of the matter into parts does not choose either, unless the frames between the rules fail to respect it.
 
 ## Prior work
 
@@ -86,11 +99,12 @@ The loop test has been applied to the [JT clock](jt/README.md). It passes, and c
 - Marletto and Vedral, [arXiv:1610.04773](https://arxiv.org/abs/1610.04773), answered that requiring no interaction selects one split for a given total Hamiltonian and state.
 - Stoica, [arXiv:2604.21805](https://arxiv.org/abs/2604.21805), shows this fails for ideal clocks: the frame $\exp(iT_c\otimes H_r)$ removes the system's dynamics, and any two ideal clock systems of equal dimension are unitarily equivalent. That paper also has a finite cyclic statement and a two-qubit example. I did not read its sections VI to XI or most of its appendix, so the comparison is with its propositions and theorems one and two only. A second preprint, [arXiv:2608.16732](https://arxiv.org/abs/2608.16732), shows the time observable conjugate to a clock energy is not unique.
 - Group averaging, the three faces of relational dynamics and their link to error correction are standard: Höhn, Smith and Lock, [arXiv:1912.00033](https://arxiv.org/abs/1912.00033); Höhn, Krumm and Müller, [arXiv:2107.07545](https://arxiv.org/abs/2107.07545); Carrozza, Chatwin-Davies, Höhn and Mele, [arXiv:2412.15317](https://arxiv.org/abs/2412.15317). The [code](code/README.md) folder is mostly a finite restatement of that structure, kept for the neutrality test.
+- For a division into parts the ingredients are textbook facts about entanglement under operations on separate parts. The [parts](parts/README.md) note lists the sources, among them Makhlin, [arXiv:quant-ph/0002045](https://arxiv.org/abs/quant-ph/0002045), and Cotler, Penington and Ranard, [arXiv:1702.06142](https://arxiv.org/abs/1702.06142).
 - The vanishing of two readings in succession is a form of Kuchař's objection, in "Time and interpretations of quantum gravity", Int. J. Mod. Phys. D 20, 3 (2011). That a split into subsystems is fixed by the accessible observables is from Zanardi, Lidar and Lloyd, [arXiv:quant-ph/0308043](https://arxiv.org/abs/quant-ph/0308043).
 
 ## What is machine-checked
 
-Thirteen Lean files state and prove 88 audited declarations under Lean 4.24.0 and Mathlib, with standard axioms only. Five scripts repeat the main claims in exact arithmetic, including every pair of frames over the field with three elements, on two readings and a two-level system, for the uniqueness theorem and its converse.
+Fifteen Lean files state and prove 109 audited declarations under Lean 4.24.0 and Mathlib, with standard axioms only. Six scripts repeat the main claims in exact arithmetic, including every pair of frames over the field with three elements, on two readings and a two-level system, for the uniqueness theorem and its converse.
 
 The following are written arguments or calculations only.
 
@@ -99,6 +113,7 @@ The following are written arguments or calculations only.
 - The passage from the ring identity `derivative` to $-i\,\partial_\tau$ on functions, including all questions of domain.
 - That the level-raising frame keeps the dial of phase states. The script checks that it commutes with the level shift. Lean covers the arithmetic of the levels.
 - The closed form of the ideal finite clock's matrix elements beyond the sizes the script checks.
+- That the entanglement spectrum is the complete invariant for two parts (the Schmidt decomposition), and that the frame freezing an ideal clock acts on each part separately only when the parts do not interact. Lean has the invariance, the example and the algebraic step `parts_only`.
 - Every statement of physical interpretation.
 
 ## Directions not developed
@@ -108,6 +123,8 @@ The following are written arguments or calculations only.
 - **Interacting clocks.** The loop product is a curvature. A perturbative version would say how much interaction a clock can have before no frame frees it.
 - **Thermal time.** A state-dependent flow is a rival source of persistence. It needs the same split into clock and system, so the same classification applies before it starts.
 - **Typical constraints.** For $N$ clock levels and $n$ system levels with a fixed labelling, spectra that split fill a set of codimension $(N-1)(n-1)$. A generic constraint has no free clock in any frame.
+- **Parts in the JT clock.** Matter is still at fixed fractions, so no division that the JT frames respect shows change ([parts](parts/README.md)). A cut at fixed affine distance is not respected by them and would. Whether the gravitational theory supplies such a division, and what the entanglement across it means for field matter, is open.
+- **More than two parts, and mixed states.** The invariants of several parts under operations on each are not completely known. The spectrum of every group of parts is among them.
 - **A JT clock with an edge.** The [JT application](jt/README.md) shows the gain and the corner slope are told apart only by a lowest gain level or discrete readings. Whether the gravitational theory supplies either is open.
 
 ## Verification
@@ -116,7 +133,7 @@ The following are written arguments or calculations only.
 python3 verify.py
 ```
 
-This needs Lean 4.24.0 on `PATH`, or `LEAN` set to its executable, and the compiled Mathlib from `papers/cycle-obstruction/formal`. It compiles every Lean file with `--trust=0 -DwarningAsError=true`, rejects any axiom outside `propext`, `Classical.choice` and `Quot.sound`, and runs the five scripts. The last run is in [verification.txt](verification.txt).
+This needs Lean 4.24.0 on `PATH`, or `LEAN` set to its executable, and the compiled Mathlib from `papers/cycle-obstruction/formal`. It compiles every Lean file with `--trust=0 -DwarningAsError=true`, rejects any axiom outside `propext`, `Classical.choice` and `Quot.sound`, and runs the six scripts. The last run is in [verification.txt](verification.txt).
 
 | Folder | Contents |
 |---|---|
@@ -125,3 +142,4 @@ This needs Lean 4.24.0 on `PATH`, or `LEAN` set to its executable, and the compi
 | [code](code/README.md) | The physical projector as a propagator and the neutrality test |
 | [spectrum](spectrum/README.md) | What the spectrum of the constraint decides |
 | [jt](jt/README.md) | The loop test applied to the JT clock |
+| [parts](parts/README.md) | What a division of the rest into parts fixes |

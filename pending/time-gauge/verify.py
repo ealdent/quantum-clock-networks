@@ -22,9 +22,11 @@ EXPECTED = {
     "spectrum/Commutant.lean": 6,
     "spectrum/Cancellation.lean": 8,
     "jt/Anchor.lean": 8,
+    "parts/Restricted.lean": 10,
+    "parts/Entangle.lean": 11,
 }
 TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check.py",
-         "jt/check.py")
+         "jt/check.py", "parts/check.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
 LEAN = which(os.environ.get("LEAN", "lean"))
