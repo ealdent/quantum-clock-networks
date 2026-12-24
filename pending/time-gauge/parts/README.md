@@ -58,7 +58,7 @@ The frames on the parts form a subgroup (`productUnits`), so the first table app
 
 1. **A clock and one undivided system do not tell time on the solutions alone.** This is the main note's first conclusion.
 2. **A clock and two parts that become more or less entangled do.** The change needs no rule for which observable at one reading is the same observable at the next. It is a comparison of spectra, and spectra need no such rule.
-3. **The ideal clock is not an exception.** The statement is about one reading at a time and never uses the clock's energy operator.
+3. **The ideal clock is not an exception.** The statement is about one reading at a time and never uses the clock's energy operator. For the same reason it does not need the clock to be free of interaction with the rest. The readings may then have different weights, and the spectrum at each reading is still unchanged.
 4. **Only interaction counts.** Whatever each part does by itself can be absorbed into the description. A universe of parts that never interact has no invariant history of this kind, however fast each part moves.
 
 Under the hypothesis of the [uniqueness theorem](../rigidity/README.md) the frame is one fixed $g$. If it must also respect the parts, the system's energy operator is fixed up to a change of basis on each part and a constant.
