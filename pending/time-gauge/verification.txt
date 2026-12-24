@@ -1,0 +1,155 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lean --trust=0 -DwarningAsError=true
+
+[gauge/Monodromy.lean]
+'Monodromy.transport' depends on axioms: [propext]
+'Monodromy.closes' depends on axioms: [propext]
+'Monodromy.accumulated' depends on axioms: [propext]
+'Monodromy.invariant' depends on axioms: [propext]
+'Monodromy.classification' depends on axioms: [propext]
+'Monodromy.frozen' depends on axioms: [propext]
+'Monodromy.solved' depends on axioms: [propext]
+'Monodromy.constant' depends on axioms: [propext]
+'Monodromy.stationary' depends on axioms: [propext]
+'Monodromy.history' depends on axioms: [propext]
+
+[gauge/Freedom.lean]
+'DialFreedom.unit_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DialFreedom.equal_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DialFreedom.histories' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DialFreedom.still' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DialFreedom.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[gauge/Pointer.lean]
+'Pointer.intertwine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pointer.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pointer.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pointer.interference' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[rigidity/Rigid.lean]
+'DialRigidity.left_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DialRigidity.right_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DialRigidity.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DialRigidity.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DialRigidity.seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DialRigidity.freed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DialRigidity.aligned_of_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DialRigidity.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DialRigidity.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DialRigidity.not_frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DialRigidity.derivative' depends on axioms: [propext]
+'DialRigidity.retarget' depends on axioms: [propext]
+'DialRigidity.loose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DialRigidity.switched_loop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DialRigidity.switched_not_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[rigidity/Loop.lean]
+'DialLoop.path' depends on axioms: [propext, Quot.sound]
+'DialLoop.loop' depends on axioms: [propext, Quot.sound]
+'DialLoop.along_congr' does not depend on any axioms
+'DialLoop.obstruction' depends on axioms: [propext, Quot.sound]
+'DialLoop.line' depends on axioms: [propext]
+'DialLoop.line_loop' depends on axioms: [propext, Quot.sound]
+'DialLoop.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DialLoop.curved' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[rigidity/Wrap.lean]
+'Wrap.wrap' depends on axioms: [propext, Quot.sound]
+'Wrap.raised' depends on axioms: [propext, Quot.sound]
+'Wrap.same_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wrap.differs' depends on axioms: [propext, Quot.sound]
+
+[code/Propagator.lean]
+'Propagator.compose' depends on axioms: [propext, Quot.sound]
+'Propagator.self' depends on axioms: [propext, Quot.sound]
+'Propagator.path_sum' depends on axioms: [propext, Quot.sound]
+'Propagator.carries' depends on axioms: [propext, Quot.sound]
+'Propagator.unprojected' does not depend on any axioms
+'Propagator.reprojected' depends on axioms: [propext]
+
+[code/Neutral.lean]
+'DialCode.inner_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DialCode.weight_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DialCode.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DialCode.equal_length_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[code/Average.lean]
+'GroupDial.average_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupDial.average_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupDial.propagator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupDial.code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupDial.frozen' depends on axioms: [propext, Quot.sound]
+
+[spectrum/Sumset.lean]
+'Sumset.additive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumset.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumset.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumset.sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sumset.four_moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[spectrum/Commutant.lean]
+'Commutant.stays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutant.commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutant.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutant.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutant.freezes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Commutant.not_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[spectrum/Cancellation.lean]
+'Cancellation.mem_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cancellation.total_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cancellation.card_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cancellation.exists_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cancellation.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cancellation.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cancellation.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cancellation.two_ways' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[jt/Anchor.lean]
+'JTAnchor.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTAnchor.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTAnchor.modular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTAnchor.tips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTAnchor.odds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTAnchor.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTAnchor.velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTAnchor.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[gauge/check.py]
+one-tick laws on three readings: 46656 pairs, 18144 related by a frame, always exactly the pairs with conjugate loop products
+laws with trivial loop product carried to the law that does nothing: 36
+pointer frames: 54 transition probabilities unchanged, interference relation exact
+mixing frame: probabilities 9/25, 16/25 become 49/625, 576/625
+unconstrained history carried to a constant one at 8 readings
+
+[rigidity/check.py]
+two readings over three elements: 11520 frames tried, 480 keep the clock free, always exactly the frames equal at both readings up to a number
+chain of three readings: proportional frames keep the constraint free, a bent frame does not
+no clock matrix elements between readings: unequal frames commute with the constraint
+round trip 1, X, Z gives [[0, 1], [-1, 0]], not a number; 110592 frame triples over three elements, none frees the clock
+ideal finite clock: 23 matrix elements between different readings, none zero
+ideal-clock frame at N = 2..6: frozen becomes moving plus N on 35 wrapped pairs
+
+[code/check.py]
+four-reading dial: projector, neutrality, composition, path sum, zero without reprojection, propagator with it
+six-reading dial on all permutations of three points: the same identities, blocks rho(l k^-1) / 6
+two-level clock: the +/- dial is neutral with weight 1/2 for every physical vector
+the energy dial is not neutral: weights 1, 0, 9/25
+
+[spectrum/check.py]
+four levels: 330 ordered quadruples, 70 split without interaction, 12 of those have a two-dimensional physical space
+rectangle rule: 729 labelled spectra, 45 additive
+cancellation: 1190 (clock, system) pairs, no two systems give one total
+{0,...,5} = {0,1} + {0,2,4} = {0,3} + {0,1,2}
+one constraint, one stationary vector: signal 24/25, -24/25 in one description, 0, 0 in the other
+
+[jt/check.py]
+dilaton identities on polynomial profiles: 30 exact, gain = corner slope + boost weight among them
+two rulers: 20 cases of the tangent rule, odds multiplied by 1 + b^2, flow law exact
+line of five readings: 248 closed walks, every block product a number
+switched generator on two readings: loop test passed, 2304 frame pairs, none frees the clock
+one generator at rates 0, 1, 2 on three readings: 230400 frame pairs, none frees the clock
+constant generator: free; the still constraint in turned labels: free in the still labels, not in the turned ones
+two-level boost model, N = 3..8: the two constraints differ on 4 states at the band edge and have the same physical vectors
+
+PASS: 13 Lean files, 88 standard-only axiom reports, 5 exact calculation scripts.

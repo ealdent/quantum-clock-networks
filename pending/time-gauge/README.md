@@ -1,0 +1,127 @@
+# Which part of a quantum clock fixes the history?
+
+Research notes for the quantum clock networks project · 24 December 2026 · AI-assisted mathematics and verification · Unreviewed
+
+**Whether time emerges from a quantum clock depends on what is counted as given, and the dependence can be stated exactly.** A stationary state, its constraint and the dial on which the clock is read are each compatible with a system that changes and with one that never does. Add a finite clock whose energy operator connects the readings and does not interact with the system, and the system's law of change is fixed up to a change of basis and an added constant. The ideal continuous clock is on the other side of that line.
+
+These are proposed results for review, without a claim of priority. The negative result for ideal clocks is in a 2026 preprint by Stoica, described under [Prior work](#prior-work). The finite uniqueness theorem, the tests and the list of invariants are what this study adds, as far as a limited search could tell.
+
+## The line of attack
+
+The five earlier studies in this folder ask whether some body of data contains a history: undated snapshots, records, correlations, a geometric clock. Each finds a static alternative with the same data. All of them hold one thing fixed, the rule that says which system observable at one clock reading is the same observable at another. This study varies that rule and asks what survives.
+
+A **dial** is a measurement of the clock, projections $Q_k$ that sum to one. A **frame** is a change of description that keeps every reading and redescribes the system separately at each one,
+
+$$W=\bigoplus_k g_k .$$
+
+The Schrödinger and Heisenberg pictures differ by a frame. A statement about change between readings has content only if no permitted frame alters it. The method is to list what is given, find the frames that keep it, and find what those frames cannot change.
+
+| What is given | Frames that keep it | What no such frame can change | Checked in Lean |
+|---|---|---|---|
+| A constraint and one stationary vector, no dial | Every unitary that commutes with the constraint | Nothing about change. A vector in which the system oscillates is carried to a product vector. | [Commutant](spectrum/Commutant.lean) `freezes`, `not_local` |
+| One stationary vector and a dial | All frames | The weight of each reading | [Freedom](gauge/Freedom.lean) `histories`, `weights` |
+| A space of physical vectors and a dial whose readings carry no information | All frames | The dimension and the reading weights | Parts: [Average](code/Average.lean) `frozen`, [Neutral](code/Neutral.lean) |
+| A law for each tick of a closed dial | All frames | The loop product up to conjugation | [Monodromy](gauge/Monodromy.lean) `classification` |
+| The same, with a pointer basis kept at every reading | Changes of pointer phase | Every transition probability between pointer values, and the interference relation among four amplitudes | [Pointer](gauge/Pointer.lean) `transition`, `interference` |
+| **A constraint without interaction on a finite dial whose readings the clock energy connects** | **Only frames that are the same at every reading, up to a number** | **The system's energy operator up to a change of basis and an added constant** | [Rigid](rigidity/Rigid.lean) `rigid`, `law`, `not_frozen` |
+| A constraint without interaction, ideal continuous clock | Frames that vary with the reading | Nothing about the law (Stoica) | [Rigid](rigidity/Rigid.lean) `derivative` gives the algebraic step |
+
+Rows two to four say that the physical vectors and the dial hold no dynamics at all. Row six says where the dynamics is held.
+
+## The uniqueness theorem
+
+Take a clock with $N$ readings and a system space $\mathcal H_S$. Write the dial as $Q_k=|k\rangle\langle k|\otimes 1$ and a constraint without interaction as $H=h\otimes 1+1\otimes s$, with $h$ the clock's energy matrix on the dial basis. Let $W=\sum_k |k\rangle\langle k|\otimes g_k$ with no $g_k$ equal to zero, and suppose $W$ carries $H$ to another constraint without interaction,
+
+$$WH=H'W,\qquad H'=h'\otimes 1+1\otimes s' .$$
+
+Between two different readings this equation reads $h_{lk}\,g_l=h'_{lk}\,g_k$. So wherever the clock energy has a matrix element between two readings, the two system frames are proportional. If those matrix elements connect all the readings,
+
+$$g_k=c_k\,g\quad\text{for one } g \text{ and numbers } c_k\neq 0,\qquad s'=g\,s\,g^{-1}+\text{constant} .$$
+
+The frame is a relabelling of the clock and one fixed change of basis of the system. It cannot turn a changing system into a still one: if $s'$ is a number, $s$ was a number already. The proof is four lines of block algebra and holds over any field. See [rigidity](rigidity/README.md).
+
+The hypothesis is met by the standard finite clock. For $N$ equally spaced levels and the dial of phase states, every matrix element of the clock energy between different readings is nonzero. The [check](rigidity/check.py) confirms this exactly for $N=2,3,5,7,11$. If the clock energy is diagonal on the dial, nothing is fixed (`loose`).
+
+## Why the ideal clock is different
+
+For a derivative $d=-i\,\partial_\tau$ and the frame $g(\tau)=e^{i\tau s}$ one has $dg-gd=gs$, and then $g\,(d+s)=d\,g$. The frame removes the system's energy operator entirely. This is Stoica's construction. A derivative has no matrix elements between different readings in the sense the theorem needs, so the frame may vary from one reading to the next.
+
+The finite version can be computed exactly. Give the clock levels $0,\dots,N-1$ and let the system's levels $n$ lie among the same numbers. The frame that raises the clock level by the system level, around the circle of $N$ levels, keeps the dial of phase states. It carries the constraint in which nothing happens to
+
+$$H_c\otimes 1-1\otimes H_S+N\,\Pi ,$$
+
+where $\Pi$ projects on the pairs whose clock level is below the system level ([Wrap](rigidity/Wrap.lean) `raised`). The first two terms are a clock and a moving system without interaction. The two constraints have the same physical vectors (`same_physical`) and differ only by the last term. In absolute units its size is $2\pi$ divided by the spacing of the dial, and it sits where the clock's energy is within the system's energy range of the edge of the clock's band. A clock with levels unbounded in both directions has no edge and no such term.
+
+So the entire difference between a universe that evolves and one that does not, when both are read on the same finite dial, is a term in the constraint that vanishes on every physical vector.
+
+## Three tests
+
+**Can this dial have a free clock at all?** If some frame removes all interaction from a constraint, the block of the constraint between readings $l$ and $k$ is $h_{lk}\,g_l^{-1}g_k$. Multiplied around any closed walk these give a number. One closed walk whose product is not a number rules out every frame ([Loop](rigidity/Loop.lean) `obstruction`). The example has blocks $1$, $X$, $Z$ around three readings. The test is necessary and not sufficient: `freed_iff` in [Rigid](rigidity/Rigid.lean) gives the complete condition, which adds a requirement on each single reading.
+
+**Do the readings relate by unitary maps?** On a complete dial, the conditional vectors of every physical vector have equal length at all readings exactly when $PQ_kP=P/N$ for every reading ([Neutral](code/Neutral.lean) `equal_length_iff`). This is the condition that a reading reveals nothing about which physical vector is present. A two-level clock read in its energy basis fails it.
+
+**Does the spectrum allow a split?** Energies labelled by pairs are sums of a clock part and a system part exactly when opposite corners of every rectangle of labels have equal sums ([Sumset](spectrum/Sumset.lean)). A known finite clock spectrum and the total spectrum determine the system spectrum ([Cancellation](spectrum/Cancellation.lean) `law`). The total spectrum alone does not: six equally spaced levels are a two-level clock with a three-level system in two ways, with system gaps 2 and 1.
+
+## What this says about emergence
+
+It does not confirm or refute that physical time comes from clocks. It replaces the question with one that has a definite mathematical answer for each choice of what is physical.
+
+1. If only the solutions of the constraint are physical, a universe that evolves relative to a given dial and one that is frozen relative to it are the same object in two frames. This holds at every finite size and needs no limit.
+2. If the constraint is physical away from its solutions, has a finite clock and has no interaction in some frame, the evolution is forced and is unique in the sense above.
+3. In the ideal limit the second statement fails. The limit removes exactly the term that made it true.
+
+What emerges with a clock is therefore a rule of persistence: which system observable at one reading is the same observable at the next. The stationary vector does not contain it. The dial does not contain it. A finite clock energy that connects the readings supplies one, and only one.
+
+The interpretive step, whether the constraint off its solutions is physical, is not settled here and may not be a mathematical question.
+
+## Relation to the earlier studies
+
+Each earlier negative result has the form: data of some kind are reproduced by a static alternative. The table above gives one exact version of that pattern for data read on a dial. Records in a fixed pointer basis are the first kind of data that pin anything, which matches the role of conserved pointers in [clock-emergence](../clock-emergence/README.md). The results there and in the black hole and JT studies are not rederived here.
+
+The loop test has been applied to the [JT clock](jt/README.md). It passes, and could not have failed, because the reading runs along one open line. The constraint there cannot choose among three rules for what stays the same, each with its own clock energy built from the dilaton: the gain, the slope at the corner, and a third that involves the flow selected by the vacuum on a fixed interval.
+
+## Prior work
+
+- Albrecht and Iglesias, [arXiv:0708.2743](https://arxiv.org/abs/0708.2743), found that the choice of clock leaves the history open. Row two is that ambiguity for frames that keep a dial.
+- Marletto and Vedral, [arXiv:1610.04773](https://arxiv.org/abs/1610.04773), answered that requiring no interaction selects one split for a given total Hamiltonian and state.
+- Stoica, [arXiv:2604.21805](https://arxiv.org/abs/2604.21805), shows this fails for ideal clocks: the frame $\exp(iT_c\otimes H_r)$ removes the system's dynamics, and any two ideal clock systems of equal dimension are unitarily equivalent. That paper also has a finite cyclic statement and a two-qubit example. I did not read its sections VI to XI or most of its appendix, so the comparison is with its propositions and theorems one and two only. A second preprint, [arXiv:2608.16732](https://arxiv.org/abs/2608.16732), shows the time observable conjugate to a clock energy is not unique.
+- Group averaging, the three faces of relational dynamics and their link to error correction are standard: Höhn, Smith and Lock, [arXiv:1912.00033](https://arxiv.org/abs/1912.00033); Höhn, Krumm and Müller, [arXiv:2107.07545](https://arxiv.org/abs/2107.07545); Carrozza, Chatwin-Davies, Höhn and Mele, [arXiv:2412.15317](https://arxiv.org/abs/2412.15317). The [code](code/README.md) folder is mostly a finite restatement of that structure, kept for the neutrality test.
+- The vanishing of two readings in succession is a form of Kuchař's objection, in "Time and interpretations of quantum gravity", Int. J. Mod. Phys. D 20, 3 (2011). That a split into subsystems is fixed by the accessible observables is from Zanardi, Lidar and Lloyd, [arXiv:quant-ph/0308043](https://arxiv.org/abs/quant-ph/0308043).
+
+## What is machine-checked
+
+Thirteen Lean files state and prove 88 audited declarations under Lean 4.24.0 and Mathlib, with standard axioms only. Five scripts repeat the main claims in exact arithmetic, including every pair of frames over the field with three elements, on two readings and a two-level system, for the uniqueness theorem and its converse.
+
+The following are written arguments or calculations only.
+
+- Every stationary unit vector is carried to every other by a unitary that commutes with the constraint. Lean has the unit sphere statement and the example. The extension by the identity outside the solutions is not formalized.
+- A space of physical vectors with a neutral dial is fixed up to frames by its dimension and its reading weights.
+- The passage from the ring identity `derivative` to $-i\,\partial_\tau$ on functions, including all questions of domain.
+- That the level-raising frame keeps the dial of phase states. The script checks that it commutes with the level shift. Lean covers the arithmetic of the levels.
+- The closed form of the ideal finite clock's matrix elements beyond the sizes the script checks.
+- Every statement of physical interpretation.
+
+## Directions not developed
+
+- **Stability.** If a frame keeps the constraint free only up to a small error, how far can it vary between readings? The block equation suggests a bound in terms of the error divided by the clock matrix element, which grows as the dial is refined. Not proved.
+- **Clocks bounded below.** With levels $0,1,2,\dots$ the level-raising map is an isometry that is not onto. Whether uniqueness survives for such clocks is open and bears on real clocks.
+- **Interacting clocks.** The loop product is a curvature. A perturbative version would say how much interaction a clock can have before no frame frees it.
+- **Thermal time.** A state-dependent flow is a rival source of persistence. It needs the same split into clock and system, so the same classification applies before it starts.
+- **Typical constraints.** For $N$ clock levels and $n$ system levels with a fixed labelling, spectra that split fill a set of codimension $(N-1)(n-1)$. A generic constraint has no free clock in any frame.
+- **A JT clock with an edge.** The [JT application](jt/README.md) shows the gain and the corner slope are told apart only by a lowest gain level or discrete readings. Whether the gravitational theory supplies either is open.
+
+## Verification
+
+```
+python3 verify.py
+```
+
+This needs Lean 4.24.0 on `PATH`, or `LEAN` set to its executable, and the compiled Mathlib from `papers/cycle-obstruction/formal`. It compiles every Lean file with `--trust=0 -DwarningAsError=true`, rejects any axiom outside `propext`, `Classical.choice` and `Quot.sound`, and runs the five scripts. The last run is in [verification.txt](verification.txt).
+
+| Folder | Contents |
+|---|---|
+| [gauge](gauge/README.md) | What frames can and cannot change when no clock energy is given |
+| [rigidity](rigidity/README.md) | The uniqueness theorem, its failure for ideal clocks, the loop test |
+| [code](code/README.md) | The physical projector as a propagator and the neutrality test |
+| [spectrum](spectrum/README.md) | What the spectrum of the constraint decides |
+| [jt](jt/README.md) | The loop test applied to the JT clock |

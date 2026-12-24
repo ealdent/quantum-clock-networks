@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""Replay from this checkout without changing tracked files or fetching packages."""
+import os
+import re
+from pathlib import Path
+from shutil import which
+import subprocess
+import sys
+
+HERE = Path(__file__).resolve().parent
+EXPECTED = {
+    "gauge/Monodromy.lean": 10,
+    "gauge/Freedom.lean": 5,
+    "gauge/Pointer.lean": 4,
+    "rigidity/Rigid.lean": 15,
+    "rigidity/Loop.lean": 8,
+    "rigidity/Wrap.lean": 4,
+    "code/Propagator.lean": 6,
+    "code/Neutral.lean": 4,
+    "code/Average.lean": 5,
+    "spectrum/Sumset.lean": 5,
+    "spectrum/Commutant.lean": 6,
+    "spectrum/Cancellation.lean": 8,
+    "jt/Anchor.lean": 8,
+}
+TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check.py",
+         "jt/check.py")
+AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
+LEAN = which(os.environ.get("LEAN", "lean"))
+
+
+def execute(argv, workdir, env):
+    p = subprocess.run(argv, env=env, cwd=workdir, text=True, stdout=subprocess.PIPE,
+                       stderr=subprocess.STDOUT)
+    if p.returncode:
+        print(p.stdout)
+        raise SystemExit(f"{argv[-1]} exited {p.returncode}")
+    return p.stdout
+
+
+def library():
+    """Compiled Mathlib: LEAN_PACKAGES, this checkout, or the checkout this worktree belongs to."""
+    roots = []
+    if os.environ.get("LEAN_PACKAGES"):
+        roots.append(Path(os.environ["LEAN_PACKAGES"]))
+    roots.append(HERE.parents[1] / PACKAGES)
+    git = subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"],
+                         cwd=HERE, text=True, capture_output=True)
+    if git.returncode == 0 and git.stdout.strip():
+        roots.append(Path(git.stdout.strip()).parent / PACKAGES)
+    for root in roots:
+        paths = sorted(root.glob("*/.lake/build/lib/lean"))
+        if paths:
+            return paths
+    raise SystemExit("No compiled Mathlib found. Build papers/cycle-obstruction/formal, "
+                     "or set LEAN_PACKAGES to its .lake/packages folder.")
+
+
+def audit(rel, out, expected):
+    seen = []
+    for name, used in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", out):
+        keys = {a.strip() for a in used.split(",") if a.strip()}
+        if not keys <= AXIOMS:
+            raise SystemExit(f"{name} has unexpected axioms {keys - AXIOMS}")
+        seen.append(name)
+    seen += re.findall(r"'([^']+)' does not depend on any axioms", out)
+    if len(seen) != expected or len(set(seen)) != len(seen):
+        raise SystemExit(f"{rel}: expected {expected} distinct axiom reports, received {len(seen)}")
+    if "sorryAx" in out or "error:" in out or "warning:" in out:
+        raise SystemExit(f"{rel}: unexpected error, warning or admission")
+    return len(seen)
+
+
+def main():
+    if not __debug__ or sys.version_info < (3, 10):
+        raise SystemExit("Use Python 3.10+ without optimization")
+    if not LEAN:
+        raise SystemExit("Add Lean 4.24.0 to PATH, or set LEAN to its executable.")
+    env = dict(os.environ, LEAN=LEAN, LEAN_PATH=os.pathsep.join(map(str, library())),
+               PYTHONDONTWRITEBYTECODE="1")
+    version = execute([LEAN, "--version"], HERE, env).strip()
+    if "version 4.24.0," not in version:
+        raise SystemExit("Use pinned Lean 4.24.0")
+    print(version)
+    print("Lean --trust=0 -DwarningAsError=true", flush=True)
+    found = {str(p.relative_to(HERE)) for p in HERE.glob("*/*.lean")}
+    if found != set(EXPECTED):
+        raise SystemExit(f"Lean files differ from the manifest: {sorted(found ^ set(EXPECTED))}")
+    reports = 0
+    for rel, expected in EXPECTED.items():
+        source = HERE / rel
+        text = source.read_text()
+        if re.search(r"\b(sorry|admit|native_decide|axiom|unsafe)\b", text):
+            raise SystemExit(f"Review forbidden declaration or token in {rel}")
+        if text.count("#print axioms ") != expected:
+            raise SystemExit(f"{rel}: manifest expects {expected} axiom reports")
+        print(f"\n[{rel}]", flush=True)
+        out = execute([LEAN, "--trust=0", "-DwarningAsError=true", source.name], source.parent, env)
+        print(out.strip(), flush=True)
+        reports += audit(rel, out, expected)
+    for rel in TESTS:
+        print(f"\n[{rel}]", flush=True)
+        print(execute([sys.executable, "-B", Path(rel).name], HERE / Path(rel).parent, env).strip(),
+              flush=True)
+    print(f"\nPASS: {len(EXPECTED)} Lean files, {reports} standard-only axiom reports, "
+          f"{len(TESTS)} exact calculation scripts.")
+
+
+if __name__ == "__main__":
+    main()
