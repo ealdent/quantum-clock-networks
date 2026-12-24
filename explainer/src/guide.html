@@ -114,7 +114,7 @@
   <p>The first value allows the helper to give up its own clock. With separate calibration, the <a href="#page/phase/12">three-pair optimum</a> lies between √5/4 and (1 + √2) cos(π/16)/4 according to the draft. Enforcing one consistent set of relay rotations gives <a href="#page/phase/6">0.558013</a> instead. A numerical review estimate of 0.589319 is not a certified upper bound.</p>
   <div class="scope">
     <h3>What the proof files cover</h3>
-    <p><a href="#proof/Relational.Tree.tree_synchronization">Tree synchronization</a> proves the wired finite relay sum. <a href="#proof/ClockCycle.cycle_obstruction">The cycle contradiction</a> starts from the earlier scalar corner conditions. The two-pair reduction and angular ceiling remain written proofs. <a href="#check/phase/check_certificates">The certificate tests</a> check the paths and weights.</p>
+    <p><a href="#proof/Relational.Tree.tree_synchronization">Tree synchronization</a> proves the wired finite relay sum. <a href="#proof/ClockCycle.cycle_obstruction">The cycle contradiction</a> starts from the earlier scalar corner conditions. Lean proves the <a href="#proof/ClockReadout.two_pair_obstruction">two-pair bound</a> and <a href="#proof/ClockReadout.balanced_triangle">angular ceiling</a> from finite matrix hypotheses. The paper derives these hypotheses from the physical model. <a href="#check/phase/check_certificates">The certificate tests</a> check the paths and weights.</p>
   </div>
   <p class="prior">The joint phase receiver has a precedent in <a href="https://arxiv.org/abs/quant-ph/0304126">Macchiavello’s phase estimation work</a>. <a href="https://arxiv.org/abs/2108.01726">Abiuso and colleagues</a> used the single-photon triangle for a nonlocality test. The proposed contribution here concerns simultaneous optimality across allowed readouts.</p>
 </article>
@@ -930,10 +930,11 @@
   <h1>How Long Can a Quantum Clock Hide the Direction of Time?</h1>
   <p class="summary">In six dimensions, any finite number of copies from the first ten dates can leave you guessing. On the eleventh, a measurement of just three readings can tell forward from backward with 56.09% success.</p>
   <div class="actions">
-    <a class="primary" href="#page/direction/1">Read the paper <span>→</span></a>
+    <a class="primary" href="#page/direction/1">Read the study draft <span>→</span></a>
     <a class="text-link" href="#direction?lab=delay">Try the clock</a>
-    <a class="text-link" href="../studies/direction-window/direction-lean.zip" download>Lean package ↓</a>
-    <a class="text-link" href="../studies/direction-window/direction-source.zip" download>LaTeX source ↓</a>
+    <a class="text-link" href="../papers/direction-window/release/direction-window.pdf">Paper III · v0.1.0</a>
+    <a class="text-link" href="../papers/direction-window/release/direction-lean.zip" download>Released Lean package ↓</a>
+    <a class="text-link" href="../papers/direction-window/release/direction-source.zip" download>Released LaTeX source ↓</a>
   </div>
   <h2>What does the observer get?</h2>
   <p>A fair coin chooses a known step <i>U</i> or its inverse. The source prepares a fresh copy for each labelled date, starting from the same pure state. One unknown change of basis affects the whole list. You may measure the inputs together, but your rule must beat a coin toss for every common basis.</p>

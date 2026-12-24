@@ -12,7 +12,7 @@ import re
 from runpy import run_path
 import subprocess
 
-from verify import ROOT, AUDIT, checks, integrity, proofs, reference
+from verify import ROOT, AUDIT, DIRECTION, checks, integrity, proofs, reference
 
 OUT = ROOT / "explainer"
 # The two pairs of companions share packages and reference outputs.
@@ -78,7 +78,7 @@ LAYOUT = r"""
 """
 
 
-def paper_citations(source):
+def paper_citations(source, book_id):
     """Keep the original page TeX intact and link citations to the local bibliography."""
     refs = {}
     for page in re.split(r"\\section\*\{QCNpage", source)[1:]:
@@ -91,15 +91,17 @@ def paper_citations(source):
 
     def cite(m):
         links = []
-        for key in m[1].split(","):
+        for key in m[2].split(","):
             cited.add(key)
             n, i = refs[key]
-            links.append(rf"\href{{#page/direction/{n}?cite={i}}}{{{i}}}")
+            links.append(rf"\href{{#page/{book_id}/{n}?cite={i}}}{{{i}}}")
+        if m[1]:
+            links.append(m[1])
         return "[" + ", ".join(links) + "]"
 
-    source = re.sub(r"\\cite\{([\w,]+)\}", cite, source)
+    source = re.sub(r"\\cite(?:\[([^\]]+)\])?\{([\w,]+)\}", cite, source)
     if set(refs) != cited:
-        raise ValueError("Check direction-window bibliography and citations")
+        raise ValueError(f"Check {book_id} bibliography and citations")
     source = re.sub(r"\\(?:begin|end)\{thebibliography\}(?:\{99\})?", "", source)
     return re.sub(r"\\bibitem\{(\w+)\}", lambda m: rf"\textbf{{[{refs[m[1]][1]}]}}", source)
 
@@ -138,6 +140,16 @@ def pages(key):
               and not re.match(r"\\newcommand\{\\(head|sub|heading|take|point|pg|page|hd|running|capn|refp|fig|source|result|boxtext|smallnote|fronttitle|closeproof)\}", s)]
     pieces = HEAD.split(body.split(r"\end{document}")[0])
     sections = [("", title, pieces[0]), *zip(pieces[1::3], pieces[2::3], pieces[3::3])]
+    if key == "phase":
+        # Paper I spans two pages of related work and two of references
+        # without numbered headings for the continuation pages.
+        titles = iter(["Related work continued", "References", "References continued"])
+        split = []
+        for no, heading, text in sections:
+            first, *more = re.split(r"\\(?:clearpage|newpage)\b", text)
+            split.append((no, heading, first))
+            split.extend(("", next(titles), part) for part in more)
+        sections = split
     info = subprocess.check_output(["pdfinfo", stem.with_suffix(".pdf")], text=True)
     count = int(re.search(r"^Pages:\s*(\d+)", info, re.M)[1])
     if count != len(sections):
@@ -148,10 +160,19 @@ def pages(key):
     source = re.sub(r"\\setlength\\\w+\{[^}]+\}", "", source)
     source = re.sub(r"\\fig\{([\w-]+)\}", r"\\includegraphics{\1.pdf}", source)
     if key == "direction":
-        source = paper_citations(source.replace(r"\fronttitle", "").replace(r"\closeproof", ""))
+        source = paper_citations(source.replace(r"\fronttitle", "").replace(r"\closeproof", ""), key)
         source = re.sub(r"\\\[(.*?)\\\]", paper_display, source, flags=re.S)
     else:
         source = re.sub(r"\\tag\{(\d+)\}", r"\\qquad(\1)", source)
+        if key == "phase":
+            source = paper_citations(source, key)
+            # Strip only the bibliography's layout commands. Keep its note
+            # about the cited versions and start each item in a new paragraph.
+            source = re.sub(r"^\\(?:pdfbookmark|renewcommand\{\\refname\}|setlength\{|raggedright\\interlinepenalty).*",
+                            "", source, flags=re.M)
+            source = source.replace(r"\item[]\hspace*{-\leftmargin}", "")
+            source = source.replace(r"{\sffamily\large\bfseries\color{sea}References continued}", "")
+            source = re.sub(r"\\textbf\{\[(\d+)\]\}", r"\n\n\\textbf{[\1]}", source)
     source = re.sub(r"\{\\rm\s+([^{}]+)\}", r"{\\mathrm{\1}}", source)
     result = subprocess.run(["pandoc", "--sandbox", "-f", "latex", "-t", "html5",
                              "--math-method=mathml", "--wrap=none"], input=source, text=True,
@@ -189,8 +210,9 @@ def chapter(key, descriptions):
         html = html.replace("Jason Adams<span>", "Jason Adams <span>")
         html = html.replace(' style="color: sea"', "")
         html = mathml(html)
-        if key == "direction":
+        if key in {"direction", "phase"}:
             html = re.sub(r'<p><strong>\[(\d+)\]</strong>', r'<p data-cite="\1"><strong>[\1]</strong>', html)
+        if key == "direction":
             displays = re.findall(r"\\\[(.*?)\\\]", text, re.S)
             if html.count('display="block"') != len(displays):
                 raise ValueError(f"Missing display math on direction page {no}")
@@ -198,7 +220,7 @@ def chapter(key, descriptions):
                 tag = re.search(r"\\tag\{(\d+)\}", displays.pop(0))
                 return 'display="block"' + (f' data-tag="{tag[1]}"' if tag else "")
             html = re.sub(r'display="block"', number, html)
-        if re.search(r'<(?:embed|script|object|iframe|form)\b|(?:src|href)="(?!https://|\.\./|data:image/png|#page/direction/\d+\?cite=\d+")', html):
+        if re.search(r'<(?:embed|script|object|iframe|form)\b|(?:src|href)="(?!https://|\.\./|data:image/png|#page/(?:direction|phase)/\d+\?cite=\d+")', html):
             raise ValueError(f"Unexpected markup in {key} §{no}")
         result.append(dict(section=no, title=heading, tex=text, html=html, figures=labels))
     return result
@@ -428,7 +450,8 @@ def discrimination():
 
 
 def archive():
-    programs = checks()
+    # The reader links the study draft to its original check_clock_delay.py.
+    programs = [p for p in checks() if DIRECTION not in p.parents]
     with (OUT / "src/figures.tsv").open() as f:
         descriptions = {(r["study"], r["figure"]): r["description"]
                         for r in csv.DictReader(f, delimiter="\t")}

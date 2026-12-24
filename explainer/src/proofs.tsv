@@ -1,6 +1,7 @@
 study	module	pages	checked	outside
 phase	Tree	2,3	Finite tree flows, the relay sum and simultaneous wiring of corrections.	The sector model, the optimal joint measurement and its physical local implementation.
-phase	Cycle	4,5	Contradiction from corner products on three nonempty arcs and calibrated scalar hypotheses.	Deriving the hypotheses from a receiver, the two-pair strengthening and the angular bound.
+phase	Cycle	4,5	Contradiction from corner products on three nonempty arcs and calibrated scalar hypotheses.	Deriving the corner hypotheses from a receiver.
+phase	Readout	10,11,12	Two-pair deficit bound and balanced-triangle angular ceiling under the finite matrix hypotheses.	Physical calibration, face isolation, flip estimates and identification of the score.
 readout	RingReadout	4,5,6	Square and cube parity, cover extraction and the number of group merges.	The optimality-to-calibration reduction, triangle, decoder, approximate costs and entropy bound.
 cost	RingCorners	3,4,6	Proves one-link minors, the two-link determinant identity and a scalar dark-weight balance.	The physical derivation is in RingRows and RingBell. The uniform argument uses the minors and determinant identity directly.
 cost	RingStopping	4,5	Supplies the earlier finite first-crossing lemma under given probability and error budgets, plus a binary example.	A separate proof in RingGap uses a penalized average and bypasses these assumed budgets.

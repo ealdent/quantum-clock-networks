@@ -1,10 +1,15 @@
 # Scope of the Lean proofs
 
-The two Lean modules formalize finite steps in Sections 1–5. The [historical log](historical-lean-log.txt) is an extract from an earlier run with Lean 4.24.0. All 58 names match the two source files. The reported dependencies are limited to propositional extensionality, classical choice and the quotient construction. A [fresh audit during the AI review](https://github.com/ealdent/quantum-clock-networks/blob/8835d39678aa6f305659e7547bcb3ed81bc3a68c/review/logs/shipped-checks.txt#L25-L32) reproduced all 64 lines before the final pass summary.
+The [audit log](historical-lean-log.txt) covers 82 named theorems and lemmas in three modules. The only axioms reported are propositional extensionality, classical choice and the quotient construction. The earlier [AI review](https://github.com/ealdent/quantum-clock-networks/blob/8835d39678aa6f305659e7547bcb3ed81bc3a68c/review/logs/shipped-checks.txt#L25-L32) covered the original 58 results in Tree and Cycle. Its [two-station example](https://github.com/ealdent/quantum-clock-networks/blob/8835d39678aa6f305659e7547bcb3ed81bc3a68c/review/NonVacuity.lean) remains on the review branch.
 
-The review also [instantiated the tree theorem](https://github.com/ealdent/quantum-clock-networks/blob/8835d39678aa6f305659e7547bcb3ed81bc3a68c/review/NonVacuity.lean) on two stations sharing a balanced link. It found a summed moment of 1/2. This example remains on the review branch, separate from the 58 declarations counted here.
+## Two pairs and the balanced triangle
 
-The two-pair inequality in Theorem 5 and the angular estimate in Section 11 are written proofs. Neither is formalized here. The Lean results for the original obstruction start from scalar hypotheses. The derivation from the quantum model requires further work.
+[Readout.lean](Readout.lean) adds 24 statements for Sections 9–11 in the namespace `ClockReadout`. A `Frame` is a positive semidefinite complex matrix with diagonal one. Its indices are product labels, including mismatched ends, and one extra index for the normalized central sector. Only product indices enter partial transposes. The proof constructs real unit vectors from the complex matrix and proves the triangle inequalities for chord distance and the angle truncated at $\pi/2$.
+
+- `two_pair_obstruction` assumes $p,D>0$, nonnegative total deficit and one of `Shared`, `Alternating` or `Nonalternating`. Each case specifies orthogonal constant corners, positivity for the required digit swaps and bounds on individual calibrated flips. Lean checks the paths, derives the respective costs $8b,6b,8b$ and proves $\delta_g+\delta_h\ge p/(64D^2)$.
+- `balanced_triangle` takes the six central and six outer real overlaps. `Overlaps.Calibrated` requires a compatible three-arc matrix for each ordering, allowing a different matrix for each pair of corrections. Lean proves both routes, sums all six permutations, checks the effect of truncation and proves the six-term Jensen and supporting-line estimates. The conclusion is `meanScore` at most $(1+\sqrt{2})\cos(\pi/16)/4$.
+
+The manuscript still supplies the measurement model, simultaneous calibration for two contrasts, face isolation, equation (3), the individual flip estimates and the identification of the balanced score with `meanScore`. The Lean results do not establish these physical reductions or the exact optimum.
 
 ## Reproduce the audit
 
@@ -14,6 +19,8 @@ Install Lean through elan, enter this directory and run the following commands. 
 lake exe cache get
 python3 audit.py
 ```
+
+Run `python3 -m unittest` here to test the scanner and report checks without invoking Lean. The scanner masks line comments, nested block comments and ordinary strings before checking for inline placeholders and axiom declarations. It follows the namespace and declaration style in these files.
 
 The audit compiles each source with appended `#print axioms` commands and checks the output for every named theorem and lemma. It fails on Lean errors, warnings, missing declarations or unexpected axioms.
 

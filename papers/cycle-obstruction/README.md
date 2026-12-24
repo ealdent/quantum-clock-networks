@@ -72,7 +72,7 @@ lake exe cache get
 python3 audit.py
 ```
 
-The 58 declarations in the two Lean modules cover parts of the original arguments. [The review run](https://github.com/ealdent/quantum-clock-networks/blob/8835d39678aa6f305659e7547bcb3ed81bc3a68c/review/logs/shipped-checks.txt#L25-L32) reproduced the [historical audit extract](formal/historical-lean-log.txt) line for line before printing the final pass summary. The quantum reduction, Theorem 5 and the Section 11 bound have no Lean proof here. See [the formalization notes](formal/README.md) for the assumptions and missing steps.
+The audit checks 82 named theorems and lemmas in three modules. [Readout.lean](formal/Readout.lean) proves the two-pair inequality from the calibrated flip bounds and the Section 11 estimate from the twelve real overlaps and their compatible matrices. The reduction from physical measurements to those hypotheses remains a written proof. See the [formalization notes](formal/README.md) and [audit log](formal/historical-lean-log.txt).
 
 To build the PDF from this paper’s directory, use pdfLaTeX with the packages listed at the top of the [source](paper/cycle-obstruction.tex). Minimal TeX Live installations may need `tlmgr install fancyhdr microtype` first.
 

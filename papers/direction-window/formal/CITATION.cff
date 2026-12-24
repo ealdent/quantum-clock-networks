@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: >-
+  This record covers Paper III in Quantum clock networks only.
+  Please cite the manuscript for the mathematical results and the
+  versioned Lean package when using the formalization.
+type: software
+title: "How Long Can a Quantum Clock Hide the Direction of Time? Lean verification package"
+authors:
+  - family-names: Adams
+    given-names: Jason
+version: "0.1.0"
+repository-code: "https://github.com/ealdent/quantum-clock-networks"
+license: Apache-2.0
+abstract: >-
+  Lean 4 proofs and verification tools for the sharp observation window,
+  extremal classification and measurement scores in Paper III.
+  The project is in papers/direction-window/formal.
+  The accompanying explanatory text is licensed under CC BY 4.0.
+preferred-citation:
+  type: unpublished
+  title: "How Long Can a Quantum Clock Hide the Direction of Time?"
+  authors:
+    - family-names: Adams
+      given-names: Jason
+  status: in-preparation
+  year: 2026
+  notes: "Working draft. Paper III in Quantum clock networks."
+  url: "https://github.com/ealdent/quantum-clock-networks"
+  license: CC-BY-4.0

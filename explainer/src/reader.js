@@ -1290,7 +1290,7 @@
     }
     if (!typing) $("#content").focus({preventScroll:true});
     const layout = path === "cost" && sixKey(params.get("layout") || "");
-    const cite = k === "direction" && row.type === "page" &&
+    const cite = row?.type === "page" && params.has("cite") &&
       $$("[data-cite]", detail).find(p => p.dataset.cite === params.get("cite"));
     if (cite) {
       cite.classList.add("cited");

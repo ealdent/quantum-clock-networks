@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LAKE = ROOT / "papers/cycle-obstruction/formal"
 AUDIT = ROOT / "studies/lean-audit.tsv"
 INTERVENTIONS = ROOT / "studies/internal-interventions"
+DIRECTION = ROOT / "papers/direction-window"
 # This inventory is for cross-checking source locations. The axiom check in
 # ProofAudit.lean is independent of the spelling or visibility of declarations.
 DECL = re.compile(r"^\s*(?:@\[[^]]+\]\s*)*(?:private\s+)?(?:lemma|theorem)\s+(\S+)")
@@ -35,6 +36,7 @@ def run(cmd, cwd, env=None):
 
 
 def integrity():
+    run([sys.executable, "check_release.py"], DIRECTION / "verification")
     for path in [
         *sorted((ROOT / "papers").glob("*/SHA256SUMS")),
         *sorted((ROOT / "studies").glob("*/SHA256SUMS")),
@@ -47,7 +49,10 @@ def integrity():
 
 
 def proofs():
-    return sorted([*ROOT.glob("papers/*/formal/*.lean"), *ROOT.glob("studies/*/*.lean")])
+    # Paper III has its own Lake project and audit. Its extracted modules
+    # overlap the original declarations under studies/formal.
+    papers = (p for p in ROOT.glob("papers/*/formal/*.lean") if DIRECTION not in p.parents)
+    return sorted([*papers, *ROOT.glob("studies/*/*.lean")])
 
 
 def module_name(path):
@@ -217,7 +222,8 @@ def audit(tmp, jobs, lean_file=None):
 
 
 def checks():
-    files = list(ROOT.glob("papers/*/verification/*.py"))
+    files = [p for p in ROOT.glob("papers/*/verification/*.py")
+             if p != DIRECTION / "verification/check_release.py"]
     for path in ROOT.glob("studies/*/*"):
         if path == INTERVENTIONS / "check.py":
             continue  # Orchestrates the seven programs, with no additional experiment.

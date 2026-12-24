@@ -8,7 +8,7 @@
 \definecolor{earth}{HTML}{A54828}
 \definecolor{muted}{HTML}{496074}
 \definecolor{fog}{HTML}{EFF6F5}
-\hypersetup{urlcolor=sea,linkcolor=sea,pdfauthor={Jason Adams}}
+\hypersetup{urlcolor=sea,linkcolor=sea,citecolor=sea,pdfauthor={Jason Adams}}
 \setlength\parindent{0pt}\setlength\parskip{6pt}
 \setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
 \setlength\abovedisplayshortskip{4pt}\setlength\belowdisplayshortskip{4pt}
@@ -33,9 +33,7 @@
 \newcommand{\D}{\mathcal D}
 \newcommand{\LL}{\mathcal L}
 \newcommand{\R}{\mathbb R}
-\newcommand{\refp}[1]{{\color{sea}\small[#1]}}
 \newcommand{\fig}[1]{\par\centerline{\includegraphics[width=.93\linewidth]{#1.pdf}}}
-\newcommand{\source}[3]{\par\hangindent=1.85em\hangafter=1\makebox[1.85em][l]{\bfseries\color{sea}#1}\href{#2}{#3}}
 \newcommand{\op}{\operatorname}
 \newcommand{\one}{\mathbf{1}}
 \newcommand{\T}{\mathbb T}
@@ -48,7 +46,7 @@
 \setlength\emergencystretch{1.5em}
 
 \hypersetup{pdftitle={A two-pair obstruction to optimal phase estimation in quantum networks}}
-\newcommand{\ar}[2]{\href{https://arxiv.org/pdf/#1}{#2}}
+\newcommand{\preprint}[1]{\href{https://arxiv.org/abs/#1}{\mbox{arXiv:#1}}}
 \newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
 \newcommand{\ii}{\mathrm{i}}
 \begin{document}\color{ink}\raggedbottom
@@ -74,9 +72,11 @@ Let $B$ have columns $b_e=e_u-e_v$ on a finite oriented graph. The two stations 
  \ket{\psi_e}=\sum_{n=0}^{D_e}a_{en}\ket n_u\ket{D_e-n}_v,\qquad
  \sum_n a_{en}^2=1,\qquad a_{en}>0.
 \]
-Known coefficient phases can be removed diagonally. Numbers are energies in units of the common gap. Local rotations are $U(\alpha)=\exp(-i\sum_v\alpha_v N_v)$ with $N_v$ the total local number. A clock is one nondegenerate output ladder per station. Its phase readout has density $\ket\theta\bra\theta$ against $d\theta/(2\pi)$, where $\ket\theta=\sum_n e^{-in\theta}\ket n$. Relative moments can be evaluated jointly without positing a device that reads absolute phase for free.
+Known coefficient phases can be removed diagonally. Numbers are energies in units of the common gap. Local rotations are $U(\alpha)=\exp(-i\sum_v\alpha_v N_v)$ with $N_v$ the total local number. A clock is one nondegenerate output ladder per station. Its canonical phase readout \cite{pellonpaa} has density $\ket\theta\bra\theta$ against $d\theta/(2\pi)$, where $\ket\theta=\sum_n e^{-in\theta}\ket n$. Relative moments can be evaluated jointly without positing a device that reads absolute phase for free.
 
-We allow local operations and classical communication (LOCC) with invariant flags, product stationary ancillas and no extra shared entanglement. Each local instrument is number covariant. For the upper bounds we enlarge this class to allow separable product Kraus branches with a definite charge shift at each site and joint trace preservation. A local covariant map admits this refinement by diagonalizing its Choi matrix within eigenspaces of output minus input charge. Composition adds shifts. All runs count. For a stronger converse let each pair calibrate each branch separately,
+We allow local operations and classical communication (LOCC) with invariant flags, product stationary ancillas and no extra shared entanglement. Each local instrument is number covariant \cite{frames,gour}. For the upper bounds we enlarge this class to allow separable product Kraus branches with a definite charge shift at each site and joint trace preservation. Composition adds shifts. All runs count.
+
+The input is finite dimensional. For finite or countable output ladders we use normal instruments (in the adjoint picture). Their positive Choi operators are trace class. For continuous records take densities against the trace of the Choi measure. The matrix entries have densities, positive on every finite block almost everywhere, with diagonal sum one. Covariance makes each density block diagonal in output minus input charge. The columns of its positive square root in a charge basis give a countable measurable Kraus refinement with definite shifts. Each shift block is finite for a nondegenerate ladder. For a stronger converse let each pair calibrate each branch separately,
 \[
  g=k(e_a-e_b),\quad Z_g=\E e^{ig\cdot\theta},\quad
  S_g=\sum_s p_s|Z_{g|s}|,\qquad |Z_g|\le S_g .
@@ -89,7 +89,7 @@ For total-number projectors $\Pi_x$, set $\rho_g=\sum_x\Pi_{x+g}\rho\Pi_x$. Cova
  S_g\le M_g:=\|\rho_g\|_1,\qquad
  M_g=\sum_x\sqrt{P(x)P(x+g)}\quad\text{for pure input}.
 \]
-The second identity follows from orthogonal rank-one blocks, with $P(x)=\|\Pi_x\psi\|^2$. In the pure model $x=x_0+Bn$. The ceiling is a property of the input and is meaningful even when local operations cannot reach it. See \refp{1,2}.
+The second identity follows from orthogonal rank-one blocks, with $P(x)=\|\Pi_x\psi\|^2$. In the pure model $x=x_0+Bn$. The ceiling is a property of the input and is meaningful even when local operations cannot reach it. See \cite{modes,schuch}.
 
 \head{02}{A single protocol on a tree}
 \result{Theorem 1}On a tree, for every pair and every positive integer $k$, simultaneously,
@@ -98,7 +98,7 @@ The second identity follows from orthogonal rank-one blocks, with $P(x)=\|\Pi_x\
  =\prod_{e\in{\rm path}(a,b)}c_e(k),\qquad
  c_e(k)=\sum_n a_{en}a_{e,n+k}.
 \]
-Out-of-range terms vanish. The same result holds for fixed-total density matrices $R_e$ on $\ket{n,D_e-n}$ with entrywise nonnegative elements, replacing $a_{en}a_{e,n+k}$ by $(R_e)_{n,n+k}$.
+Out-of-range terms vanish. For related transfer coefficients in fixed-number teleportation see \cite{marzolino}. The same result holds for fixed-total density matrices $R_e$ on $\ket{n,D_e-n}$ with entrywise nonnegative elements, replacing $a_{en}a_{e,n+k}$ by $(R_e)_{n,n+k}$.
 
 \sub{Why the upper bound factors}
 An input matrix element changes edge occupations by some vector $f$. Its local mode is $Bf$. Removing an edge gives two components. Summing $Bf=g$ on one side fixes $f_e$ to zero off the path and to $\pm k$ on the path. The unique flow makes the mode a single tensor product. Edge diagonals have trace norm one. Each off-diagonal shift has trace norm equal to the sum of absolute entries on that shift, because it maps distinct basis vectors to distinct basis vectors. This also proves the converse for general complex $R_e$.
@@ -109,7 +109,7 @@ Pad every port to a common length $d>\max_e D_e$. For $r$ incident registers cho
  K_{\delta}=d^{-r/2}\sum_{\boldsymbol n}
  e^{i\delta\cdot\boldsymbol n}\ket{\sum_j n_j}\bra{\boldsymbol n}.
 \]
-This preserves charge. Fourier orthogonality gives $\sum_\delta K_\delta^\dagger K_\delta=I$. One port angle may instead be fixed to zero with prefactor $d^{-(r-1)/2}$ because equality of the sums then fixes its input. The collected phase is constant plus $b\cdot n$, where $b_e=\delta_{ue}-\delta_{ve}$. Solve $B^T\alpha=b$ from a root and rotate the outputs by $U(\alpha)$. All configuration-dependent phases cancel. The map from edge occupations to totals is injective on a tree, so the corrected output keeps all input coefficients and every branch gives the same normalized state. Summing the entries of the commanded mode yields the product above.
+This preserves charge. For two ports it compares phases at fixed number sum, as in the swapping measurement of Kitagawa and Yamamoto \cite{kitagawa}. Fourier orthogonality gives $\sum_\delta K_\delta^\dagger K_\delta=I$. One port angle may instead be fixed to zero with prefactor $d^{-(r-1)/2}$ because equality of the sums then fixes its input. The collected phase is constant plus $b\cdot n$, where $b_e=\delta_{ue}-\delta_{ve}$. Solve $B^T\alpha=b$ from a root and rotate the outputs by $U(\alpha)$. All configuration-dependent phases cancel. The map from edge occupations to totals is injective on a tree, so the corrected output keeps all input coefficients and every branch gives the same normalized state. Summing the entries of the commanded mode yields the product above.
 
 For one chosen $k$, rephase a complex $R_e$ along each chain $n,n+k,\ldots$ to make the selected entries nonnegative. This works for all pairs together. Different $k$ may require incompatible phases.
 
@@ -190,7 +190,7 @@ Writing $x=\cos(S/3)$ gives the best unnormalized mean $G=x/2+x^2/2-1/4$. Its de
 In series, measure the junction total and Fourier erase the labels within it. Given that total, each external occupation determines both link occupations. The residual phase is therefore removable at one terminal. All operations preserve total number, using local fixed-number storage for measured registers. This proves the inductive claim. Averaging the terminal moments gives $\sum_{h,n}\sqrt{P(h,n)P(h,n+k)}=M_g$, since the commanded shift leaves every helper total unchanged.
 
 \sub{Extensions beyond equal widths}
-\textbf{Induced cycles of length at least four.} For a single nondegenerate link per edge the proof extends to arbitrary positive widths. After the calibration of Section 3, change either of two nonincident edges, or both, from zero to maximum. The three new configurations have unique totals. Product locality gives $W_0 C=C^2$ branchwise because no station sees both changes. Hence $W_0=C$ on the support of $C$, and everywhere by equal unit norms. But $\langle C,W_0\rangle$ is the normalized amplitude of the zero configuration in its sector, strictly below one since a common unit increment also occurs.
+\textbf{Induced cycles of length at least four.} The proof extends to arbitrary positive widths, including finite copies per edge. After the calibration of Section 3, change either of two nonincident edges, or both, from zero to maximum. The three new corners are unique within their sectors. Each has a minimum and a maximum, so no nonzero common increment is possible. Product locality gives $W_0 C=C^2$ branchwise because no station sees both changes. Hence $W_0=C$ on the support of $C$, and everywhere by equal unit norms. But $\langle C,W_0\rangle$ is the normalized amplitude of the zero configuration in its sector, strictly below one since a common unit increment also occurs. For repeated links use the sum of the widths on each edge. The two extreme strings remain unique product inputs and full support supplies the unit increment. Degeneracy at intermediate occupations does not affect the argument.
 
 \textbf{Unequal triangles.} The two extreme configurations need not collide. The six mixed corners still give $C^3=W_0P_*Q_*=W_1P_*Q_*$. The arithmetic--geometric mean applied separately to these identities forces equal moduli $|W_0|=|W_1|=|C|$ and then $W_0=W_1$. Hence their amplitudes divided by the square roots of their respective sector probabilities must coincide. This generically fails.
 
@@ -205,17 +205,18 @@ If widths are $(1,1,D)$ with $D\ge2$, divide amplitudes by $C$ on its support an
 
 \textbf{Extracting this resource internally.} For each repeated link let $b<1$ be its largest one-copy basis probability. Any particular string then has probability at most $b^m$. Keep all totals $t$ whose probability is at least $b^{m/2}$, measuring only success or failure. Failure probability is at most $(mD_0+1)b^{m/2}$. In each retained sector the conditional Schmidt probabilities $\lambda_i$ are bounded by $b^{m/2}<1/K$ for any prescribed polynomial rank $K$ and large $m$.
 
-Within that sector write $\lambda$ as a mixture of uniform distributions on $K$-subsets with weights $p_t(S)$. Indeed the vertices of the probability simplex capped at $1/K$ have exactly $K$ occupied entries. Two strictly intermediate coordinates can be oppositely perturbed and a single such coordinate is impossible. On one end use the Kraus map for $S$ sending string $i\in S$ to its subset label with amplitude $\sqrt{p_t(S)/(K\lambda_i)}$, zero otherwise. Completeness follows from the mixture, and the output has equal Schmidt coefficients. This is a sectorwise pure entanglement conversion \refp{5}.
+Within that sector write $\lambda$ as a mixture of uniform distributions on $K$-subsets with weights $p_t(S)$. Indeed the vertices of the probability simplex capped at $1/K$ have exactly $K$ occupied entries. Two strictly intermediate coordinates can be oppositely perturbed and a single such coordinate is impossible. On one end use the Kraus map for $S$ sending string $i\in S$ to its subset label with amplitude $\sqrt{p_t(S)/(K\lambda_i)}$, zero otherwise. Completeness follows from the mixture, and the output has equal Schmidt coefficients. This is a sectorwise pure entanglement conversion \cite{nielsen}.
 
 To preserve superpositions announce a tuple $(S_t)_t$. In sector $t$ multiply its map by $\prod_{s\ne t}\sqrt{p_s(S_s)}$. Every tuple has identical probability across sectors. The other end conditionally relabels. This separates the compressed pure charge link from an independent neutral maximally entangled pair of rank $K$.
 
-Only compressed labels of dimension polynomial in $m$ remain on a fixed graph, so routing them and the controls along a spanning tree takes $O(\log m)$ neutral entangled bits per tree edge. Choose $K$ accordingly. Failed runs produce arbitrary clocks and count. Projecting out probability $\delta$ changes the unit amplitude vector of totals by at most $\sqrt{2\delta}$, so every overlap changes by at most $2\sqrt{2\delta}$. This proves the upper estimate without external assistance. A common random number can index the subset outcomes efficiently in bits. For each $t$, partition $[0,K)$ into intervals of lengths $K\lambda_i$. A uniform point in $[0,1)$ and its $K-1$ integer translates select $K$ labels with inclusion probabilities $K\lambda_i$. Refine the breakpoints modulo one jointly for all $t$, weighting each branch by its common cell length. This replaces the product of subset counts by at most the total number of strings plus one, hence $O(m)$ message bits per edge. The local circuit complexity remains unbounded by this argument.
+Only compressed labels of dimension polynomial in $m$ remain on a fixed graph, so routing them and the controls along a spanning tree takes $O(\log m)$ neutral entangled bits per tree edge. Choose $K$ accordingly. On failure output fixed number eigenstates, so every nonzero moment vanishes on that run.
+
+Write $q_x$ for the joint probability of totals $x$ and success on all edges. The filters commute with the totals, so $q_x\le P(x)$ and $\sum_xq_x=1-\delta$ for total failure probability $\delta$. Set $a_x=\sqrt{P(x)}$, $c_x=\sqrt{q_x}$. Counting failures gives $Z_g=\sum_x c_xc_{x+g}$ for $g\ne0$. Since $\|a-c\|_2^2\le\sum_x(P(x)-q_x)=\delta$, Cauchy--Schwarz gives $M_g-Z_g\le(\|a\|_2+\|c\|_2)\|a-c\|_2\le2\sqrt\delta$. The union bound over edges makes this exponentially small.
+
+To limit communication, partition $[0,K)$ into intervals of lengths $K\lambda_i$ for each $t$. A uniform point in $[0,1)$ and its $K-1$ integer translates select $K$ labels with inclusion probabilities $K\lambda_i$. Refine all breakpoints modulo one across sectors. Weight each cell by its length. The cell count is at most one plus the number of strings, hence $O(m)$ message bits per edge. This gives no circuit complexity bound.
 
 \head{08}{From clocks to distributed measurements}
-Restate the first-harmonic problem for a uniform prior over independent site phases. The measurement formulation also permits a stronger converse.
-
-\sub{Fix the input and the benchmark}
-Each oriented edge $uv$ supplies a pure state $\sum_{n=0}^{D_e}a_{en}\ket n_u\ket{D_e-n}_v$ with every coefficient positive and the squared coefficients summing to one. The whole input $\ket\psi$ is their tensor product. Let $x$ be the vector of local number totals, $\Pi_x$ its projector, $P_x=\|\Pi_x\psi\|^2$ and $\psi_x=\Pi_x\psi/\sqrt{P_x}$ when occupied. For a pair $a,b$ write $g=e_a-e_b$. The first phase moment has ceiling
+Use the pure full-support input $\ket\psi$ of Section 1. Write $\Pi_x$ for the projector onto local totals $x$, $P_x=\|\Pi_x\psi\|^2$ and $\psi_x=\Pi_x\psi/\sqrt{P_x}$ when occupied. For a pair $a,b$ write $g=e_a-e_b$. The first phase moment has ceiling
 \[
  M_g=\sum_x\sqrt{P_xP_{x+g}} .
 \]
@@ -229,7 +230,9 @@ Apply $U_\alpha=\exp(-\ii\sum_v\alpha_vN_v)$ with independent uniform phases. Fo
 \]
 Here $\mu$ is normalized uniform measure and $N_v$ is the number operator at site $v$. Each reported angle can cancel the argument of its own integral. The common phase is redundant.
 
-\textbf{From measurements to clocks.} Refine separable effects into products of rank-one effects $E_s=\bigotimes_v\ket{u_{sv}}\bra{u_{sv}}$. Refinement can only improve the score. Define local maps
+\textbf{Finite refinement.} On a $d$-dimensional input write a separable POVM as $E(B)=d\int_B F_s\,d\nu(s)$ with $\nu$ its trace measure divided by $d$. The $F_s$ are trace-one separable effects almost everywhere. Append to $F_s$ the moduli of the integrals above evaluated at $F_s$ for the finitely many pairs. This continuous image of a compact set is compact. By Carath\'eodory's theorem its mean is a finite convex combination. Multiplying by $d$ preserves completeness and all scores.
+
+\textbf{From measurements to clocks.} Each separable effect splits into finitely many rank-one products $E_s=\bigotimes_v\ket{u_{sv}}\bra{u_{sv}}$. Refinement can only improve the score. Define local maps
 \[
  K_{sv}=\sum_q\ket q\bra{u_{sv}}\Pi_{v,q},\qquad K_s=\bigotimes_v K_{sv}.
 \]
@@ -248,7 +251,7 @@ These preserve local number. Summing $K_s^\dagger K_s$ dephases $\sum_sE_s=I$ in
 Here $p$ is the smallest positive probability, in the original state, of a sector on the face below. The estimate includes any finite common number of copies of full two-level links.}
 
 \sub{A positive matrix contains the operational constraints}
-Use the measurement formulation in Section 8. In fact, assume only that each effect $E_s$ remains positive after transposition on any subset of stations. This condition is called positive partial transpose (PPT) and follows for separable effects by \ar{quant-ph/9604005}{Peres (1996)}. For each $s$ choose the two optimal phase corrections. Two distinct unordered pairs form a forest, so solve both differences by assigning one phase to each site. Let $V_s$ be those local number rotations and $H=\sum_s V_s^\dagger E_s V_s$. Its partial transposes are positive. Within every sector, $\Pi_x H\Pi_x=\Pi_x$ by completeness.
+Use the measurement formulation in Section 8. In fact, assume only that each effect $E_s$ remains positive after transposition on any subset of stations. This condition is called positive partial transpose (PPT) and follows for separable effects by Peres's criterion \cite{peres}. For each $s$ choose the two optimal phase corrections. Two distinct unordered pairs form a forest, so solve both differences by assigning one phase to each site. Let $V_s$ be those local number rotations and $H=\sum_s V_s^\dagger E_s V_s$. Its partial transposes are positive. Within every sector, $\Pi_x H\Pi_x=\Pi_x$ by completeness.
 
 Write $W_t=H^{1/2}\ket t$ for each product basis input and $C_x=H^{1/2}\ket{\psi_x}$. These vectors are unit. Inputs with identical totals retain their inner products. The posterior integral in Section 8 selects terms with displacement $f$. Each rotation multiplies every such term by the same phase. Aligning the sum in each outcome gives
 \[
@@ -294,7 +297,7 @@ The two singleton words connect via the triple with high arcs $2,3,4$. Each of t
 Label the disjoint tested arcs 1 and 3. Transpose the groups touching arc 3. The distance from $W_\varnothing$ to $W_{\{1,3\}}$ becomes the transposed distance between the two singleton words. Route it through their union. Each step changes only one side of the transpose, preserving the real inner product, so costs at most $b$. Complementing bits gives the same bound at the opposite end. Both mixed words lie within $2b$ of the common sector vector. Thus $\sqrt2\le8b$, proving Theorem 5 by squaring.
 
 \head{11}{An analytic bound on the balanced triangle}
-\capn{This upper bound has not been peer reviewed or verified in Lean. It concerns the mean of three separately calibrated first moments.}
+\capn{This bound concerns three separately calibrated moments. Lean checks the argument from calibrated overlaps (Section 14). Human review is pending.}
 \take{For a balanced triangle the joint unrestricted ceiling per pair is $M=(1+\sqrt2)/4\approx0.603553$. The argument below gives
 \[
  \overline S=(S_1+S_2+S_3)/3\ \le\ M\cos(\pi/16)\ \approx\ 0.591956 .
@@ -335,10 +338,10 @@ For a square take the cut $AB\mid CD$ with $A,B$ adjacent. Two Bell links cross 
  \quad 4\Phi_{\rm middle}=(\sqrt{B_{ij}})_{ij}=
  \begin{pmatrix}\sqrt2&1&1\\1&0&1\\1&1&0\end{pmatrix}.
 \]
-The right matrix has determinant $2-\sqrt2$. This is the precise example in \ar{1907.03741}{Glasser et al. (2019), supplement, Lemma 5, p.\ 20}. They also exhibit a rank-two complex amplitude matrix with the same squared moduli. Alignment is what selects the positive square root here. The target has rank $1+3+1=5$, impossible for a product branch from rank four.
+The right matrix has determinant $2-\sqrt2$. This is the precise example in Glasser et al. \cite[supplement, Lemma 5, PDF p.~20]{glasser}. They also exhibit a rank-two complex amplitude matrix with the same squared moduli. Alignment is what selects the positive square root here. The target has rank $1+3+1=5$, impossible for a product branch from rank four.
 
 \sub{A successful local filter on the triangle}
-For each cut of the balanced triangle, the input squared Schmidt coefficients are $(1/4,1/4,1/4,1/4)$ and the target coefficients are $(1/2,1/4,1/4,0)$. These satisfy \ar{quant-ph/9811053}{Nielsen's bipartite conversion criterion} on every cut. More strongly, write each site's incoming and outgoing occupation bits as $i,j$, so its number is $1-i+j$. Apply the success filter
+For each cut of the balanced triangle, the input squared Schmidt coefficients are $(1/4,1/4,1/4,1/4)$ and the target coefficients are $(1/2,1/4,1/4,0)$. These satisfy Nielsen's bipartite conversion criterion \cite{nielsen} on every cut. More strongly, write each site's incoming and outgoing occupation bits as $i,j$, so its number is $1-i+j$. Apply the success filter
 \[
  \ket{00},\ket{11}\mapsto 2^{-1/2}\ket1,\qquad
  \ket{01}\mapsto 2^{-1/4}\ket2,\quad \ket{10}\mapsto 2^{-1/4}\ket0.
@@ -349,44 +352,119 @@ Its rows are orthogonal and have norms at most one. Every mixed corner gets fact
 
 \head{13}{Related work and the global optimum}
 \sub{An unrestricted observer can attain every ceiling}
-\ar{quant-ph/0304126}{Macchiavello (2003), Sec.\ II, Eqs.\ (7)--(15)} treats commuting generators, uniform phases and a Fourier cost. Take a positive sum of cosines as the gain. In the occupied basis $\{\psi_x\}$, positivity and normalization bound the relevant seed entries by one. The all-ones matrix attains the bound simultaneously. An explicit seed on the whole space is
+Macchiavello \cite[Sec.~II, Eqs.~(7)--(15)]{macchiavello} treats commuting generators, uniform phases and a Fourier cost. Take a positive sum of cosines as the gain. In the occupied basis $\{\psi_x\}$, positivity and normalization bound the relevant seed entries by one. The all-ones matrix attains the bound simultaneously. An explicit seed on the whole space is
 \[
  F=\ket f\bra f+\sum_{x}\bigl(\Pi_x-\ket{\psi_x}\bra{\psi_x}\bigr),
  \qquad f=\sum_{x:P_x>0}\psi_x ,
 \]
 where the subtracted projector is zero for unoccupied $x$. Averaging its translates gives $I$. The coefficient at displacement $g$ is $M_g$. A nonseparable example of an optimal seed by itself would leave open other extensions away from the occupied span.
 
-\ar{1312.0680}{Marvian and Spekkens (2014), Propositions 4--5} give trace-norm bounds for symmetry modes, including recorded outcomes. Here the rank-one blocks of the pure-state mode have orthogonal domains and ranges, so the norm is exactly the sum in Section 1. \ar{quant-ph/0404079}{Schuch, Verstraete and Cirac (2004)} distinguish particle-number fluctuations from entanglement within a sector. These tools help identify the ceiling and the resources. They leave its joint local attainability open.
+Marvian and Spekkens \cite[Props.~4--5]{modes} bound the trace norms of $U(1)$ modes, including recorded outcomes. Section 1 uses the product of the site rotations. Here the rank-one blocks of the pure-state mode have orthogonal domains and ranges, so the norm is exactly the sum in Section 1. Schuch, Verstraete and Cirac \cite{schuch} distinguish particle-number fluctuations from entanglement within a sector. These tools help identify the ceiling and the resources. They leave its joint local attainability open.
 
+\sub{Clock synchronization and distributed sensing}
+Jozsa et al. \cite{jozsa} use shared entanglement to synchronize two clocks. K\'om\'ar et al. \cite{komar} combine distant clocks to stabilize a common time scale. Here each station keeps one ladder. A common rotation is invisible, and we ask which phase \emph{differences} can attain their individual ceilings in the same run.
+
+The first circular moment also measures interferometric sharpness \cite{berry}. Two equally likely errors separated by $\pi$ cancel in that moment, however narrow the two peaks. The score therefore depends on the whole error distribution under a uniform prior. Network sensing studies when entangled probes or joint readout improve precision \cite{proctor}. As emphasized in multiphase interferometry \cite{gorecki}, local quantum Fisher information alone cannot settle a global estimation problem. We fix the probes and compare local and joint readout on that same input.
+
+\clearpage
 \sub{The ring and the two circulating configurations}
-\ar{2108.01726}{Abiuso et al. (2022), Supplement IV, Eqs.\ (S56)--(S57)} use one balanced single-photon state on each edge of an arbitrary ring. They compare a specified optical experiment with a classical independent-source model. This is the same $D=1$ input. The experiment fixes the local readouts and asks whether the resulting distribution can be simulated.
+Abiuso et al. \cite[Supplement IV, Eqs.~(S56)--(S57)]{abiuso} use one balanced single-photon state on each edge of an arbitrary ring. They compare a specified optical experiment with a classical independent-source model. This is the same $D=1$ input. The experiment fixes the local readouts and asks whether the resulting distribution can be simulated.
 
-\ar{2202.00905}{Renou and Beigi (2022)} develop rigidity for independent sources distributing a fixed number of tokens. \ar{2209.09921}{Sekatski, Boreiri and Brunner (2023), Eqs.\ (14)--(17)}, and \ar{2406.09510}{Boreiri et al., Appendix B around (B38)}, give the particularly close triangle case. Three binary choices produce six distinct permutations of $(0,1,2)$. The two remaining assignments give $(1,1,1)$ and can interfere. \ar{2004.13080}{Horvat et al., Appendix C, Eqs.\ (C10)--(C15)} also relate equal local counts to phase differences on loops.
+Renou and Beigi \cite{renou} develop rigidity for independent sources distributing a fixed number of tokens. On the triangle, six assignments give distinct permutations of $(0,1,2)$ and two give $(1,1,1)$ \cite[Eqs.~(14)--(17)]{sekatski}. Boreiri et al. give the interference term for the latter in \cite[App.~B, Eqs.~(B31)--(B32)]{boreiri} and a unique assignment in Eq.~(B38). Horvat et al. \cite[App.~C, Eqs.~(C10)--(C15)]{horvat} also relate equal local counts to phase differences on loops.
 
-\textbf{Where the implication stops.} Refuting an independent classical explanation is a different task from optimizing quantum measurements with globally recorded outcomes. The network experiments establish the configuration structure, while the clock proof needs a constraint on every allowed measurement.
+Network Bell tests ask whether independent classical sources can explain an observed distribution \cite{tavakoli}. Network entanglement criteria ask which states local maps can prepare from smaller sources with shared randomness \cite{navascues}. Our input already comes from bipartite sources. We optimize the scores over measurements, keep every outcome and allow the stations to pool their records.
 
 \sub{Network transformations}
-\ar{2105.01090}{Spee and Kraft, Observation 2}, give examples of inaccessible targets on cycles in a rank-preserving setting. This is a close precedent for a distinction between trees and cycles. At a station receiving two binary links, compression to one nondegenerate ladder reduces the local dimension in use from four to at most three. Moreover, the phase task optimizes over all permitted outputs. The earlier examples alone do not resolve it.
+Spee and Kraft \cite[Observation 2]{spee} exhibit targets on cycles that finite-round LOCC cannot reach in a rank-preserving setting. This is a close precedent for a distinction between trees and cycles. At a station receiving two binary links, compression to one nondegenerate ladder reduces the local dimension in use from four to at most three. Moreover, the phase task optimizes over all permitted outputs. The earlier examples alone do not resolve it.
 
-\ar{math/0308280}{Develin and Sullivant, Section 2.1}, give the related quartic identity for a binary graph model. The product proof in Section 4 uses additional inputs with unmatched endpoint labels. The partial-transpose proof instead uses positivity in several groupings of the same local registers.
+Develin and Sullivant \cite[Sec.~2.1, $K_3$]{develin} give the related quartic identity for a binary graph model. The product proof in Section 4 uses additional inputs with unmatched endpoint labels. The partial-transpose proof instead uses positivity in several groupings of the same local registers.
+
+\sub{Which operations does the obstruction exclude?}
+Marvian \cite{locality} shows that local symmetric gates can fail to generate all globally symmetric unitaries. Our stations can also measure, communicate and condition corrections on outcomes. Section 8 moves the question to the effects of the resulting measurement.
+
+Yu, Duan and Ying \cite{ppt} study bipartite state discrimination with PPT measurements. Here we impose positivity after transposition on \emph{every} subset of stations. Each choice gives a triangle inequality on the same product labels. Section 10 changes the transposed subset from one segment to the next to bound two Fourier scores at once. The bound applies to the larger PPT class, even when no LOCC implementation of the measurement is known.
 
 \head{14}{References and verification status}
-\sub{Additional references}
-\source{1}{https://arxiv.org/abs/1312.0680}{Marvian and Spekkens, Modes of asymmetry.} Covariant Fourier modes and their monotones.
-\source{2}{https://arxiv.org/abs/quant-ph/0404079}{Schuch, Verstraete and Cirac, Quantum entanglement theory in the presence of superselection rules.} Number fluctuations and entanglement inside a sector are distinct resources.
-\source{3}{https://arxiv.org/abs/1502.05814}{Marzolino and Buchleitner, Quantum teleportation with identical particles.} Fixed-number transfer coefficients are a close precedent for a route.
-\source{4}{https://arxiv.org/abs/quant-ph/0108105}{Pellonp\"a\"a, On the structure of covariant phase observables.} Positive phase matrices and Gram representations.
-\source{5}{https://arxiv.org/abs/quant-ph/9811053}{Nielsen, Conditions for a class of entanglement transformations.} Pure-state majorization criterion. See also the \href{https://arxiv.org/abs/quant-ph/0610030}{review of reference frames and superselection rules} by Bartlett, Rudolph and Spekkens.
-\source{6}{https://arxiv.org/abs/0711.0043}{Gour and Spekkens, The resource theory of quantum reference frames.} Asymptotic phase resources. See also \href{https://arxiv.org/abs/quant-ph/0202154}{Kitagawa and Yamamoto} on number-sum and phase-difference measurements.
-
 \sub{Proofs and checks}
 \textbf{Written argument.} The two-pair claim rests on (3), positivity of every partial transpose and the explicit paths in Section 10. The key distinction is between the common normalized sector vector and the two orthogonal constant configurations inside its sector. Only the normalized sector can be used as a common intermediate point for the calibrated steps. The transposed paths operate on product inputs, including labels with mismatched link ends.
 
-\textbf{Partial formalization.} The source files \texttt{Tree.lean} and \texttt{Cycle.lean} treat finite reductions of the original tree and cycle arguments. In particular, \texttt{ClockCycle.cycle\_obstruction} assumes the six calibrated corner equalities and the normalization and orthogonality constraints. Its conclusion is a contradiction. The operational derivation of those hypotheses and the two-pair theorem have no end-to-end Lean verification here.
+\textbf{Partial formalization.} Lean checks 82 named theorems and lemmas in three files. \texttt{Tree.lean} and \texttt{Cycle.lean} treat finite parts of the original arguments. The result \texttt{ClockCycle.cycle\_obstruction} assumes the six calibrated corner equalities, normalization and orthogonality.
 
-\textbf{Finite calculations.} The companion programs test the triangle and square, the paths for all three endpoint patterns, the angular multiplicities, the relay and a finite concentration example. Numerical results depend on the assumptions in each calculation. Enumeration checks the stated paths after reduction to arc words. The reduction itself requires the argument in Sections 9--10.
+\texttt{Readout.lean} starts with positive unit-diagonal matrices on the product labels and the central sector. It requires positivity of the indicated partial transposes on product labels alone. Given orthogonality of the constant corners and the individual flip bounds of Section 9, Lean proves all three path bounds and the inequality of Theorem 5. For Section 11 it assumes a compatible matrix for each ordering of the calibrated overlaps and proves the mean bound, including the two routes, averaging and the cosine estimate.
+
+The derivation of these data from the quantum model remains a written argument. This includes the measurement reduction, face isolation, calibration, (3) and identification of the twelve weights in the triangle score.
+
+\textbf{Finite calculations.} The companion programs test the triangle and square, the paths for all three endpoint patterns, the angular multiplicities, the relay and a finite concentration example. Numerical results depend on the assumptions in each calculation. Enumeration checks the stated paths after reduction to arc words. The identification of the arc words with physical inputs uses Section 9.
 
 \textbf{Numerical comparison.} A \href{https://github.com/ealdent/quantum-clock-networks/blob/8835d39678aa6f305659e7547bcb3ed81bc3a68c/review/REVIEW.md}{separate AI review by Claude} reports a two-pair optimum near $1.1786384$ for the balanced triangle under the partial-transpose constraints. This suggests a deficit near $0.028468$, compared with $1/512$ guaranteed by Theorem 5. Averaging the three two-pair sums counts each score twice, so the computed value suggests a mean ceiling near $0.589319$, below the analytic $0.591956$. The calculation uses floating-point arithmetic. It neither certifies a sharper inequality nor establishes attainability by local operations.
 
 \take{The results apply to the specified pure-link model. Zero amplitudes, arbitrary extra entanglement, selection of successful runs or a change of measurement class can alter the question. No claim is made about the optimal score for every unequal-width cycle.}
+\clearpage
+\pdfbookmark[1]{Bibliography}{bibliography}
+\begingroup
+\small
+\renewcommand{\refname}{\sffamily\large\color{sea}References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}
+\setlength{\parskip}{0pt}
+\raggedright\interlinepenalty=10000
+\item[]\hspace*{-\leftmargin}\textit{Section, equation and page numbers refer to the linked arXiv versions.}
+\bibitem{pellonpaa} J.-P. Pellonp\"a\"a, On the structure of covariant phase observables.
+\doi{10.1063/1.1446663}{J. Math. Phys. \textbf{43}, 1299--1308 (2002)}. \preprint{quant-ph/0108105v2}.
+\bibitem{frames} S. D. Bartlett, T. Rudolph and R. W. Spekkens, Reference frames, superselection rules, and quantum information.
+\doi{10.1103/RevModPhys.79.555}{Rev. Mod. Phys. \textbf{79}, 555 (2007)}. \preprint{quant-ph/0610030v3}.
+\bibitem{gour} G. Gour and R. W. Spekkens, The resource theory of quantum reference frames: manipulations and monotones.
+\doi{10.1088/1367-2630/10/3/033023}{New J. Phys. \textbf{10}, 033023 (2008)}. \preprint{0711.0043v2}.
+\bibitem{modes} I. Marvian and R. W. Spekkens, Modes of asymmetry: the application of harmonic analysis to symmetric quantum dynamics and quantum reference frames.
+\doi{10.1103/PhysRevA.90.062110}{Phys. Rev. A \textbf{90}, 062110 (2014)}. \preprint{1312.0680v2}.
+\bibitem{schuch} N. Schuch, F. Verstraete and J. I. Cirac, Quantum entanglement theory in the presence of superselection rules.
+\doi{10.1103/PhysRevA.70.042310}{Phys. Rev. A \textbf{70}, 042310 (2004)}. \preprint{quant-ph/0404079v1}.
+\bibitem{marzolino} U. Marzolino and A. Buchleitner, Quantum teleportation with identical particles.
+\doi{10.1103/PhysRevA.91.032316}{Phys. Rev. A \textbf{91}, 032316 (2015)}. \preprint{1502.05814v2}.
+\bibitem{kitagawa} A. Kitagawa and K. Yamamoto, Maximal entanglement of squeezed vacuum states via swapping with number-phase measurement.
+\doi{10.1103/PhysRevA.66.052312}{Phys. Rev. A \textbf{66}, 052312 (2002)}. \preprint{quant-ph/0202154v2}.
+\bibitem{nielsen} M. A. Nielsen, Conditions for a class of entanglement transformations.
+\doi{10.1103/PhysRevLett.83.436}{Phys. Rev. Lett. \textbf{83}, 436 (1999)}. \preprint{quant-ph/9811053v2}.
+\bibitem{peres} A. Peres, Separability criterion for density matrices.
+\doi{10.1103/PhysRevLett.77.1413}{Phys. Rev. Lett. \textbf{77}, 1413 (1996)}. \preprint{quant-ph/9604005v2}.
+\bibitem{glasser} I. Glasser, R. Sweke, N. Pancotti, J. Eisert and J. I. Cirac, Expressive power of tensor-network factorizations for probabilistic modeling.
+\href{https://proceedings.neurips.cc/paper_files/paper/2019/hash/b86e8d03fe992d1b0e19656875ee557c-Abstract.html}{Adv. Neural Inf. Process. Syst. \textbf{32}, 1496--1508 (2019)}. \preprint{1907.03741v2}.
+\bibitem{macchiavello} C. Macchiavello, Optimal estimation of multiple phases.
+\doi{10.1103/PhysRevA.67.062302}{Phys. Rev. A \textbf{67}, 062302 (2003)}. \preprint{quant-ph/0304126v1}.
+\bibitem{abiuso} P. Abiuso, T. Kriv\'achy, E.-C. Boghiu, M.-O. Renou, A. Pozas-Kerstjens and A. Ac\'in, Single-photon nonlocality in quantum networks.
+\doi{10.1103/PhysRevResearch.4.L012041}{Phys. Rev. Research \textbf{4}, L012041 (2022)}. \preprint{2108.01726v3}.
+\bibitem{renou} M.-O. Renou and S. Beigi, Network nonlocality via rigidity of token-counting and color-matching.
+\doi{10.1103/PhysRevA.105.022408}{Phys. Rev. A \textbf{105}, 022408 (2022)}. \preprint{2202.00905v2}.
+\bibitem{sekatski} P. Sekatski, S. Boreiri and N. Brunner, Partial self-testing and randomness certification in the triangle network.
+\doi{10.1103/PhysRevLett.131.100201}{Phys. Rev. Lett. \textbf{131}, 100201 (2023)}. \preprint{2209.09921v2}.
+\newpage
+\item[]\hspace*{-\leftmargin}{\sffamily\large\bfseries\color{sea}References continued}
+\bibitem{boreiri} S. Boreiri, T. Kriv\'achy, P. Sekatski, A. Girardin and N. Brunner, Topologically robust quantum network nonlocality.
+\doi{10.1103/PhysRevLett.134.010202}{Phys. Rev. Lett. \textbf{134}, 010202 (2025)}. \preprint{2406.09510v1}.
+\bibitem{horvat} S. Horvat, P. A. Gu\'erin, L. Apadula and F. Del Santo, Probing quantum coherence at a distance and Aharonov--Bohm nonlocality.
+\doi{10.1103/PhysRevA.102.062214}{Phys. Rev. A \textbf{102}, 062214 (2020)}. \preprint{2004.13080v3}.
+\bibitem{spee} C. Spee and T. Kraft, Transformations in quantum networks via local operations assisted by finitely many rounds of classical communication.
+\doi{10.22331/q-2024-03-14-1286}{Quantum \textbf{8}, 1286 (2024)}. \preprint{2105.01090v3}.
+\bibitem{develin} M. Develin and S. Sullivant, Markov bases of binary graph models.
+\doi{10.1007/s00026-003-0196-9}{Ann. Comb. \textbf{7}, 441--466 (2003)}. \preprint{math/0308280v1}.
+\bibitem{jozsa} R. Jozsa, D. S. Abrams, J. P. Dowling and C. P. Williams, Quantum clock synchronization based on shared prior entanglement.
+\doi{10.1103/PhysRevLett.85.2010}{Phys. Rev. Lett. \textbf{85}, 2010--2013 (2000)}. \preprint{quant-ph/0004105v3}.
+\bibitem{komar} P. K\'om\'ar, E. M. Kessler, M. Bishof, L. Jiang, A. S. S{\o}rensen, J. Ye and M. D. Lukin, A quantum network of clocks.
+\doi{10.1038/nphys3000}{Nat. Phys. \textbf{10}, 582--587 (2014)}. \preprint{1310.6045v1}.
+\bibitem{berry} D. W. Berry and H. M. Wiseman, Optimal states and almost optimal adaptive measurements for quantum interferometry.
+\doi{10.1103/PhysRevLett.85.5098}{Phys. Rev. Lett. \textbf{85}, 5098--5101 (2000)}. \preprint{quant-ph/0009117v2}.
+\bibitem{proctor} T. J. Proctor, P. A. Knott and J. A. Dunningham, Multiparameter estimation in networked quantum sensors.
+\doi{10.1103/PhysRevLett.120.080501}{Phys. Rev. Lett. \textbf{120}, 080501 (2018)}. \preprint{1707.06252v2}.
+\bibitem{gorecki} W. G\'orecki and R. Demkowicz-Dobrza\'nski, Multiple-phase quantum interferometry: real and apparent gains of measuring all the phases simultaneously.
+\doi{10.1103/PhysRevLett.128.040504}{Phys. Rev. Lett. \textbf{128}, 040504 (2022)}. \preprint{2107.10863v3}.
+\bibitem{tavakoli} A. Tavakoli, A. Pozas-Kerstjens, M.-X. Luo and M.-O. Renou, Bell nonlocality in networks.
+\doi{10.1088/1361-6633/ac41bb}{Rep. Prog. Phys. \textbf{85}, 056001 (2022)}. \preprint{2104.10700v3}.
+\bibitem{navascues} M. Navascu\'es, E. Wolfe, D. Rosset and A. Pozas-Kerstjens, Genuine network multipartite entanglement.
+\doi{10.1103/PhysRevLett.125.240505}{Phys. Rev. Lett. \textbf{125}, 240505 (2020)}. \preprint{2002.02773v3}.
+\bibitem{locality} I. Marvian, Restrictions on realizable unitary operations imposed by symmetry and locality.
+\doi{10.1038/s41567-021-01464-0}{Nat. Phys. \textbf{18}, 283--289 (2022)}. \preprint{2003.05524v3}.
+\bibitem{ppt} N. Yu, R. Duan and M. Ying, Distinguishability of quantum states by positive operator-valued measures with positive partial transpose.
+\doi{10.1109/TIT.2014.2307575}{IEEE Trans. Inf. Theory \textbf{60}, 2069--2079 (2014)}. \preprint{1209.4222v2}.
+\end{thebibliography}
+\endgroup
 \end{document}
