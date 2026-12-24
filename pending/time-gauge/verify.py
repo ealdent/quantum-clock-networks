@@ -26,6 +26,7 @@ EXPECTED = {
     "parts/Entangle.lean": 11,
     "cut/Cut.lean": 21,
     "field/Field.lean": 43,
+    "field/Negativity.lean": 26,
 }
 TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check.py",
          "jt/check.py", "parts/check.py", "cut/check.py", "field/check.py")

@@ -208,6 +208,34 @@ Lean --trust=0 -DwarningAsError=true
 'Field.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Field.piece_odds' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+[field/Negativity.lean]
+'Negativity.ptr_ptr' does not depend on any axioms
+'Negativity.ptr_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Negativity.ptr_kronecker' depends on axioms: [Quot.sound]
+'Negativity.ptr_conjTranspose' depends on axioms: [Quot.sound]
+'Negativity.ptr_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Negativity.conj_unitary' depends on axioms: [propext, Quot.sound]
+'Negativity.ptr_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Negativity.pair_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Negativity.pair_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Negativity.pair_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Negativity.flip_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Negativity.sign_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Negativity.pencil_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Negativity.flip_pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Negativity.mode_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Negativity.pair_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Negativity.squeezed_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Negativity.epr_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Negativity.squeezed_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Negativity.squeezed_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Negativity.term_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Negativity.term_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Negativity.pulled_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Negativity.tan_half_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Negativity.generating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Negativity.rho_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 [gauge/check.py]
 one-tick laws on three readings: 46656 pairs, 18144 related by a frame, always exactly the pairs with conjugate loop products
 laws with trivial loop product carried to the law that does nothing: 36
@@ -299,6 +327,12 @@ dilaton: end values and stress at fixed fraction give the profile; one spacetime
    the flow that fixes tip and corner carries any cut to any other
 5. commutators of the Chebyshev modes are 1 / (n^2 - m^2) for m + n odd: 196 entries
 6. the quoted series for U and for the mutual information agree: eta^2/60 + eta^3/70
+7. the spectrum of the partial transpose is the same in 32 frames that respect the parts,
+   and changes under a rotation that mixes them
+   (3/5)|00> + (4/5)|11>: partial transpose has 9/25, 16/25, 12/25, -12/25; they sum in size to (7/5)^2
+   mirroring a ray reverses the commutators of its modes
+   two squeezed modes with c = 5/8, s = 3/8: values 1/2, 1/2 become 1/4 and 1, by either route
+   powers in Chebyshev polynomials, and the generating function, behind the covariance of the rays
 PASS
 
 [field/numerics.py]
@@ -341,6 +375,35 @@ D. one ray: the two sides of a buffer, by the rule that places its edges
    Metric distances: a rise to a ceiling.
 E. the tip half of the right ray with the whole left ray
    s = -2 .. 3:  1.383e-06  7.081e-05  2.608e-03  3.428e-02  1.409e-01  3.126e-01
+F. the negativity routine on a state whose answer is known
+   two modes squeezed by r: values 1/2, 1/2 before the flip, exp(-2r)/2 and exp(2r)/2
+   after it, negativity 2r, to 1e-12 at r = 0.1, 0.37, 1
+G. the covariance between the two rays, by quadrature and by its power series
+   largest difference over 24 by 24 entries at four widths: 8.3e-17
+H. the two rays of the diamond: mutual information and negativity from N modes a ray
+   w/L   eta          I closed   I from N     E_N at N = 32, 64, 96                 E_N limit    E_N / I   values < 1/2
+   1     0.21355227   0.000932   0.000932     4.085840e-07  4.726806e-07  4.843492e-07    4.936842e-07   0.00053   1
+   2     0.58002566   0.011412   0.011412     8.488393e-04  8.652295e-04  8.681914e-04    8.705610e-04   0.07628   3
+   3     0.81929336   0.041429   0.041429     1.019170e-02  1.026154e-02  1.027569e-02    1.028702e-02   0.24830   4
+   4     0.92934918   0.092846   0.092846     3.531986e-02  3.547606e-02  3.550468e-02    3.552758e-02   0.38265   5
+   6     0.99013396   0.247079   0.247078     1.276815e-01  1.281293e-01  1.282120e-01    1.282782e-01   0.51918   8
+   8     0.99865905   0.447094   0.447089     2.568696e-01  2.580674e-01  2.583012e-01    2.584882e-01   0.57815   11
+   12    0.99997542   0.921693   0.921560     5.693255e-01  5.779447e-01  5.796356e-01    5.809884e-01   0.63035   15
+   16    0.99999955   1.450120   1.446992     8.908197e-01  9.297306e-01  9.404037e-01    9.489423e-01   0.65439   17
+   I from N and E_N limit: N = 64 and 96 with the error taken as 1 / N^2
+   every finite N lies below the next; the negativity and its share of I rise with w
+   growth per unit of w/L over 6..8, 8..12, 12..16: E_N 0.0651, 0.0806, 0.0920 (1/8 = 0.125);  I 0.1000, 0.1186, 0.1321 (1/6 = 0.1667)
+I. small diamonds: the negativity falls faster than the mutual information
+   eta    1/sqrt(eta)   I closed     E_N limit    E_N / I     -d log E_N / d (1/sqrt(eta))
+   0.6    1.2910        1.2675e-02   1.0943e-03   8.633e-02
+   0.45   1.4907        5.5581e-03   1.5603e-04   2.807e-02   9.75
+   0.3    1.8257        2.0285e-03   8.1603e-06   4.023e-03   8.81
+   0.2    2.2361        8.0619e-04   2.7461e-07   3.406e-04   8.27
+   0.15   2.5820        4.3081e-04   1.7005e-08   3.947e-05   8.04
+   I falls like eta^2 / 60. E_N falls like exp(-k / sqrt(eta)) with k between 8 and 10 here.
+J. the same negativity from modes laid out on a line instead of the circle
+   eta = 0.5: line 3.20041e-04, circle 3.20134e-04
+   eta = 0.9: line 2.44667e-02, circle 2.44690e-02
 PASS
 
-PASS: 17 Lean files, 173 standard-only axiom reports, 8 exact calculation scripts, 1 floating-point script.
+PASS: 18 Lean files, 199 standard-only axiom reports, 8 exact calculation scripts, 1 floating-point script.

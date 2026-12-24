@@ -2,8 +2,9 @@
 """Exact checks of the cross ratios behind the field entanglement in the JT diamond.
 
 Rational arithmetic only. Angles enter through rational tangents, widths
-through rational values of e^{a}. The mutual information as a function of
-the cross ratio is the business of numerics.py, not of this file.
+through rational values of e^{a}. The mutual information and the negativity
+as functions of the cross ratio are the business of numerics.py, not of this
+file. Section 7 checks the algebra the negativity calculation rests on.
 """
 from fractions import Fraction as F
 from itertools import product
@@ -258,4 +259,126 @@ u_series = [F(0), F(-1, 6), F(-1, 15), F(-13, 315)]       # U(eta) as quoted
 total = [x + y for x, y in zip(log_series, u_series)]
 assert total == [0, 0, F(1, 60), F(1, 70)]
 print("6. the quoted series for U and for the mutual information agree: eta^2/60 + eta^3/70")
+
+
+# --------------------------------------------------- 7. the partial transpose
+def mat_mul(a, b):
+    return [[sum(x * y for x, y in zip(row, col)) for col in zip(*b)] for row in a]
+
+
+def transpose(a):
+    return [list(col) for col in zip(*a)]
+
+
+def kron(a, b):
+    return [[a[i][k] * b[j][l] for k in range(len(a)) for l in range(len(b))]
+            for i in range(len(a)) for j in range(len(b))]
+
+
+def ptr(m, d=2):
+    """Transpose on the second part of a d by d pair."""
+    return [[m[i * d + l][k * d + j] for k in range(d) for l in range(d)]
+            for i in range(d) for j in range(d)]
+
+
+def charpoly(m):
+    """Coefficients by the Faddeev-LeVerrier recursion, leading one first."""
+    n = len(m)
+    coeffs, aux = [F(1)], [[F(0)] * n for _ in range(n)]
+    for k in range(1, n + 1):
+        aux = [[aux[i][j] + (coeffs[-1] if i == j else 0) for j in range(n)] for i in range(n)]
+        aux = mat_mul(m, aux)
+        coeffs.append(-sum(aux[i][i] for i in range(n)) / k)
+    return coeffs
+
+
+def det(m):
+    m = [row[:] for row in m]
+    n, out = len(m), F(1)
+    for c in range(n):
+        piv = next((r for r in range(c, n) if m[r][c] != 0), None)
+        if piv is None:
+            return F(0)
+        if piv != c:
+            m[c], m[piv] = m[piv], m[c]
+            out = -out
+        out *= m[c][c]
+        for r in range(c + 1, n):
+            f = m[r][c] / m[c][c]
+            m[r] = [x - f * y for x, y in zip(m[r], m[c])]
+    return out
+
+
+def rot(c, s):
+    return [[F(c), F(-s)], [F(s), F(c)]]
+
+
+states = [[[F((3 * i * j + i + j + 2 * (i == j)) % 7 - 2, 1 + (i + j) % 3) for j in range(4)]
+           for i in range(4)],
+          [[F(1, 1 + i + j) for j in range(4)] for i in range(4)]]
+turns = [rot(F(3, 5), F(4, 5)), rot(F(5, 13), F(12, 13)), rot(F(-8, 17), F(15, 17)),
+         [[F(0), F(1)], [F(1), F(0)]]]
+frames = 0
+for m in states:
+    assert m == transpose(m)
+    base = charpoly(ptr(m))
+    for a in turns:
+        for b in turns:
+            u = kron(a, b)
+            moved = mat_mul(mat_mul(u, m), transpose(u))
+            assert charpoly(moved) == charpoly(m) and charpoly(ptr(moved)) == base
+            frames += 1
+    mix = [[F(3, 5), 0, 0, F(-4, 5)], [0, 1, 0, 0], [0, 0, 1, 0], [F(4, 5), 0, 0, F(3, 5)]]
+    moved = mat_mul(mat_mul(mix, m), transpose(mix))
+    assert charpoly(moved) == charpoly(m) and charpoly(ptr(moved)) != base
+print(f"7. the spectrum of the partial transpose is the same in {frames} frames that respect the parts,")
+print("   and changes under a rotation that mixes them")
+
+psi = [F(3, 5), 0, 0, F(4, 5)]
+rho = [[x * y for y in psi] for x in psi]
+want = [F(1)]
+for root in (F(9, 25), F(16, 25), F(12, 25), F(-12, 25)):
+    want = [x - root * y for x, y in zip(want + [F(0)], [F(0)] + want)]
+assert charpoly(ptr(rho)) == want and charpoly(rho) == [1, -1, 0, 0, 0]
+assert F(9, 25) + F(16, 25) + 2 * F(12, 25) == F(7, 5) ** 2
+print("   (3/5)|00> + (4/5)|11>: partial transpose has 9/25, 16/25, 12/25, -12/25; they sum in size to (7/5)^2")
+
+N = 14
+com = [[(F(1, n * n - m * m) if (m + n) % 2 else F(0)) for n in range(1, N + 1)] for m in range(1, N + 1)]
+sign = [[(F((-1) ** m) if m == n else F(0)) for n in range(1, N + 1)] for m in range(1, N + 1)]
+assert mat_mul(mat_mul(sign, com), sign) == [[-x for x in row] for row in com]
+print("   mirroring a ray reverses the commutators of its modes")
+
+c, sq = F(5, 8), F(3, 8)                       # c^2 - s^2 = 1/4: a pure state
+cov = [[c, 0, sq, 0], [0, c, 0, -sq], [sq, 0, c, 0], [0, -sq, 0, c]]
+true = [[0, 1, 0, 0], [-1, 0, 0, 0], [0, 0, 0, 1], [0, 0, -1, 0]]
+flip = [[0, 1, 0, 0], [-1, 0, 0, 0], [0, 0, 0, -1], [0, 0, 1, 0]]
+mirror = [[F(int(i == j) * (-1 if i == 3 else 1)) for j in range(4)] for i in range(4)]
+seen = mat_mul(mat_mul(mirror, cov), mirror)
+for x in (F(0), F(1), F(-2), F(1, 3), F(5, 2), F(7)):
+    def pencil(comm, g):
+        return det([[F(comm[i][j]) - x * g[i][j] for j in range(4)] for i in range(4)])
+    assert pencil(true, cov) == (1 + x * x / 4) ** 2              # values 1/2, 1/2
+    assert pencil(flip, cov) == (1 + x * x / 16) * (1 + x * x)    # values 1/4, 1
+    assert pencil(true, seen) == pencil(flip, cov)
+print("   two squeezed modes with c = 5/8, s = 3/8: values 1/2, 1/2 become 1/4 and 1, by either route")
+
+for k in range(1, N + 1):
+    # x^k = 2^(1-k) sum over j of binom(k, (k - j)/2) T_j(x), half weight at j = 0
+    acc = [F(0)] * (k + 1)
+    for j in range(k % 2, k + 1, 2):
+        w = (F(1, 2) if j == 0 else F(1)) * F(2, 2 ** k)
+        binom = 1
+        for i in range((k - j) // 2):
+            binom = binom * (k - i) // (i + 1)
+        for i, coef in enumerate(T[j]):
+            acc[i] += w * binom * coef
+    assert acc == [F(0)] * k + [F(1)]
+for r in (F(1, 7), F(-2, 5), F(3, 4), F(-9, 10)):
+    b = 2 * r / (1 + r * r)
+    root = (1 - r * r) / (1 + r * r)
+    assert root * root == 1 - b * b and r == b / (1 + root)
+    for x in (F(-1), F(-1, 3), F(2, 7), F(1)):
+        assert 1 + 2 * r * x + r * r == (1 + r * r) * (1 + b * x)
+print("   powers in Chebyshev polynomials, and the generating function, behind the covariance of the rays")
 print("PASS")

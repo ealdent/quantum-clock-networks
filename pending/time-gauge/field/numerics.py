@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Floating-point evaluation of the vacuum mutual information of the chiral current.
+"""Floating-point evaluation of the vacuum correlations of the chiral current.
 
-Two independent routes to one function of the cross ratio eta.
+Mutual information, by two independent routes to one function of the cross
+ratio eta.
 
 A. The closed expression of Arias, Casini, Huerta and Pontello
    (arXiv:1809.00026, their equations 5.74 and 5.75 as transcribed for this
@@ -11,10 +12,15 @@ B. A direct Gaussian calculation with N smeared currents in each interval.
    It uses only the commutator, the two-point function and the entropy of a
    Gaussian state, and gives a lower bound that rises with N.
 
+Logarithmic negativity, for which no closed expression is used: the same
+Gaussian calculation with the sign of one interval's commutators reversed
+(sections F to J). Every finite N is a lower bound.
+
 Pure Python floats. Nothing here is exact.
 """
 import cmath
 import math
+import sys
 
 EULER = 0.5772156649015329
 
@@ -197,6 +203,193 @@ def modes(n, eta, nodes=400):
     return 2 * sa - sab, nu_a
 
 
+# ------------------------------------------- F. the negativity of two intervals
+def tridiagonal(a):
+    """Householder reduction of a symmetric matrix: its diagonal and off-diagonal."""
+    n = len(a)
+    a = [row[:] for row in a]
+    e = [0.0] * n
+    for i in range(n - 1, 0, -1):
+        last = i - 1
+        ai = a[i]
+        scale = sum(abs(ai[k]) for k in range(i)) if last > 0 else 0.0
+        if scale == 0.0:
+            e[i] = ai[last]
+            continue
+        h = 0.0
+        for k in range(i):
+            ai[k] /= scale
+            h += ai[k] * ai[k]
+        f = ai[last]
+        g = -math.copysign(math.sqrt(h), f)
+        e[i] = scale * g
+        h -= f * g
+        ai[last] = f - g
+        f = 0.0
+        for j in range(i):
+            aj = a[j]
+            g = sum(aj[k] * ai[k] for k in range(j + 1)) + sum(a[k][j] * ai[k] for k in range(j + 1, i))
+            e[j] = g / h
+            f += e[j] * ai[j]
+        hh = f / (h + h)
+        for j in range(i):
+            f = ai[j]
+            g = e[j] - hh * f
+            e[j] = g
+            aj = a[j]
+            for k in range(j + 1):
+                aj[k] -= f * e[k] + g * ai[k]
+    return [a[i][i] for i in range(n)], e
+
+
+def implicit_ql(d, e):
+    """Eigenvalues of a symmetric tridiagonal matrix, ascending."""
+    n = len(d)
+    d = d[:]
+    e = e[1:] + [0.0]
+    for low in range(n):
+        sweeps = 0
+        while True:
+            m = low
+            while m < n - 1:
+                dd = abs(d[m]) + abs(d[m + 1])
+                if abs(e[m]) + dd == dd:
+                    break
+                m += 1
+            if m == low:
+                break
+            sweeps += 1
+            assert sweeps < 100
+            g = (d[low + 1] - d[low]) / (2.0 * e[low])
+            r = math.hypot(g, 1.0)
+            g = d[m] - d[low] + e[low] / (g + math.copysign(r, g))
+            s = c = 1.0
+            p = 0.0
+            i = m - 1
+            deflated = False
+            while i >= low:
+                f, b = s * e[i], c * e[i]
+                r = math.hypot(f, g)
+                e[i + 1] = r
+                if r == 0.0:
+                    d[i + 1] -= p
+                    e[m] = 0.0
+                    deflated = True
+                    break
+                s, c = f / r, g / r
+                g = d[i + 1] - p
+                r = (d[i] - g) * s + 2.0 * c * b
+                p = s * r
+                d[i + 1] = g + p
+                g = c * r - b
+                i -= 1
+            if deflated:
+                continue
+            d[low] -= p
+            e[low] = g
+            e[m] = 0.0
+    return sorted(d)
+
+
+def values(com, low):
+    """Symplectic values of a covariance with Cholesky factor low, against commutators com."""
+    n = len(low)
+    y = forward(low, com)
+    mt = forward(low, [[y[j][i] for j in range(n)] for i in range(n)])
+    sq = [[sum(a * b for a, b in zip(mt[i], mt[j])) for j in range(n)] for i in range(n)]
+    ev = implicit_ql(*tridiagonal(sq))
+    return [1 / math.sqrt(0.5 * (ev[k] + ev[k + 1])) for k in range(0, n, 2)]
+
+
+def gauss_entropy(nus):
+    tot = 0.0
+    for nu in nus:
+        d = nu - 0.5
+        if d > 1e-15:
+            tot += (nu + 0.5) * math.log(nu + 0.5) - d * math.log(d)
+    return tot
+
+
+def log_negativity(nus):
+    """Sum of -log(2 nu) over the values below one half."""
+    return sum(-math.log(2 * nu) for nu in nus if nu < 0.5)
+
+
+def cross_diamond(n, y, nodes=None):
+    """Covariance between the modes of the two rays, y = 1 - eta = cos^2(sigma_S).
+
+    In the circle coordinate the rays are (-t, t) and its image under z -> -1/z.
+    Carrying the second ray's modes back through that map leaves the kernel
+    log(1 + a x x') with a = t^2, and its expansion in x gives the entries.
+    """
+    nodes = nodes or max(600, 12 * n)
+    root = math.sqrt(y)
+    a = (1 - root) / (1 + root)
+    g = [[0.0] * n for _ in range(n)]
+    for k in range(nodes):
+        phi = (k + 0.5) * math.pi / nodes
+        b = a * math.cos(phi)
+        rho = -b / (1 + math.sqrt(1 - b * b))
+        cosn = [math.cos(j * phi) for j in range(1, n + 1)]
+        p = 1.0
+        for m in range(1, n + 1):
+            p *= rho
+            w = p / (4 * m) * math.pi / nodes
+            row = g[m - 1]
+            for j in range(n):
+                row[j] += w * cosn[j]
+    return g
+
+
+def cross_series(n, y):
+    """The same entries from the power series of log(1 + a x x')."""
+    root = math.sqrt(y)
+    a = (1 - root) / (1 + root)
+    g = [[0.0] * n for _ in range(n)]
+    k = 0
+    while True:
+        k += 1
+        c = math.pi / 4 * (-a) ** k / k
+        if abs(c) < 1e-19:
+            return g
+        half = [math.comb(k, (k - m) // 2) / (1 << k) for m in range(k % 2 or 2, min(k, n) + 1, 2)]
+        for i, bm in enumerate(half):
+            row = g[(k % 2 or 2) + 2 * i - 1]
+            for j, bn in enumerate(half):
+                row[(k % 2 or 2) + 2 * j - 1] += c * bm * bn
+
+
+def pair(n, x):
+    """Mutual information and negativity of two intervals with cross covariance x."""
+    com = commutators(n)
+    diag = [math.pi / (8 * (m + 1)) for m in range(n)]
+    same = [[0.0] * (2 * n) for _ in range(2 * n)]
+    flip = [[0.0] * (2 * n) for _ in range(2 * n)]
+    cov = [[0.0] * (2 * n) for _ in range(2 * n)]
+    for i in range(n):
+        cov[i][i] = cov[n + i][n + i] = diag[i]
+        for j in range(n):
+            same[i][j] = same[n + i][n + j] = flip[i][j] = com[i][j]
+            flip[n + i][n + j] = -com[i][j]
+            cov[i][n + j] = cov[n + j][i] = x[i][j]
+    low = cholesky(cov)
+    whole = values(same, low)
+    one = values(com, [[(math.sqrt(diag[i]) if i == j else 0.0) for j in range(n)] for i in range(n)])
+    assert min(whole) > 0.5 - 1e-9 and min(one) > 0.5 - 1e-9      # the uncertainty relation
+    turned = values(flip, low)
+    return (2 * gauss_entropy(one) - gauss_entropy(whole), log_negativity(turned),
+            sum(1 for nu in turned if nu < 0.5 - 1e-12))
+
+
+def rays(n, y):
+    return pair(n, cross_diamond(n, y))
+
+
+def limit(coarse, fine, n1=64, n2=96):
+    """Extrapolation with the error taken as 1 / N^2."""
+    return fine + (fine - coarse) * n1 * n1 / (n2 * n2 - n1 * n1)
+
+
 def main():
     print("A. the closed expression")
     for eta in (0.3, 0.5, 0.8):
@@ -277,8 +470,104 @@ def main():
         line.append(info(1 / (1 + od)))
     assert all(x < y for x, y in zip(line, line[1:]))
     print("   s = -2 .. 3:  " + "  ".join(f"{v:.3e}" for v in line))
+
+    print("F. the negativity routine on a state whose answer is known")
+    for r in (0.1, 0.37, 1.0):
+        ch, sh = math.cosh(2 * r) / 2, math.sinh(2 * r) / 2
+        cov = [[ch, 0, sh, 0], [0, ch, 0, -sh], [sh, 0, ch, 0], [0, -sh, 0, ch]]
+        same = [[0, 1, 0, 0], [-1, 0, 0, 0], [0, 0, 0, 1], [0, 0, -1, 0]]
+        flip = [[0, 1, 0, 0], [-1, 0, 0, 0], [0, 0, 0, -1], [0, 0, 1, 0]]
+        low = cholesky(cov)
+        pure, turned = values(same, low), values(flip, low)
+        assert max(abs(nu - 0.5) for nu in pure) < 1e-12
+        assert abs(min(turned) - math.exp(-2 * r) / 2) < 1e-12
+        assert abs(log_negativity(turned) - 2 * r) < 1e-12
+    print("   two modes squeezed by r: values 1/2, 1/2 before the flip, exp(-2r)/2 and exp(2r)/2")
+    print("   after it, negativity 2r, to 1e-12 at r = 0.1, 0.37, 1")
+
+    print("G. the covariance between the two rays, by quadrature and by its power series")
+    worst = 0.0
+    for y in (0.9, 0.5, 0.1, 1e-3):
+        one, two = cross_diamond(24, y), cross_series(24, y)
+        worst = max(worst, max(abs(one[i][j] - two[i][j]) for i in range(24) for j in range(24)))
+        assert max(abs(one[i][j] - one[j][i]) for i in range(24) for j in range(24)) < 1e-15
+    assert worst < 1e-14
+    print(f"   largest difference over 24 by 24 entries at four widths: {worst:.1e}")
+
+    print("H. the two rays of the diamond: mutual information and negativity from N modes a ray")
+    print("   w/L   eta          I closed   I from N     E_N at N = 32, 64, 96                 "
+          "E_N limit    E_N / I   values < 1/2")
+    table = {}
+    for w in (1, 2, 3, 4, 6, 8, 12, 16):
+        y = 1 / math.cosh(w / 2) ** 2
+        closed = info(y)
+        runs = [rays(n, y) for n in (32, 64, 96)]
+        mi, neg = limit(runs[1][0], runs[2][0]), limit(runs[1][1], runs[2][1])
+        assert runs[0][0] < runs[1][0] < runs[2][0] < closed
+        assert abs(mi / closed - 1) < (2e-4 if w <= 12 else 3e-3)
+        assert 0 < runs[0][1] < runs[1][1] < runs[2][1] < neg
+        table[w] = (closed, neg)
+        print(f"   {w:<4d}  {1 - y:.8f}   {closed:.6f}   {mi:.6f}     "
+              + "  ".join(f"{r[1]:.6e}" for r in runs)
+              + f"    {neg:.6e}   {neg / closed:.5f}   {runs[2][2]}")
+    ws = sorted(table)
+    assert all(table[a][1] < table[b][1] for a, b in zip(ws, ws[1:]))
+    assert all(table[a][1] / table[a][0] < table[b][1] / table[b][0] for a, b in zip(ws, ws[1:]))
+    assert all(table[w][1] < table[w][0] for w in ws)
+    print("   I from N and E_N limit: N = 64 and 96 with the error taken as 1 / N^2")
+    print("   every finite N lies below the next; the negativity and its share of I rise with w")
+    grow_e = [(table[b][1] - table[a][1]) / (b - a) for a, b in ((6, 8), (8, 12), (12, 16))]
+    grow_i = [(table[b][0] - table[a][0]) / (b - a) for a, b in ((6, 8), (8, 12), (12, 16))]
+    assert grow_e[0] < grow_e[1] < grow_e[2] < 1 / 8
+    assert all(0.6 < e / i < 0.75 for e, i in zip(grow_e, grow_i))
+    print("   growth per unit of w/L over 6..8, 8..12, 12..16: E_N "
+          + ", ".join(f"{g:.4f}" for g in grow_e) + " (1/8 = 0.125);  I "
+          + ", ".join(f"{g:.4f}" for g in grow_i) + " (1/6 = 0.1667)")
+
+    print("I. small diamonds: the negativity falls faster than the mutual information")
+    print("   eta    1/sqrt(eta)   I closed     E_N limit    E_N / I     -d log E_N / d (1/sqrt(eta))")
+    prev = None
+    slopes = []
+    for eta in (0.6, 0.45, 0.3, 0.2, 0.15):
+        coarse, fine = rays(48, 1 - eta), rays(64, 1 - eta)
+        neg, closed = limit(coarse[1], fine[1], 48, 64), info(1 - eta)
+        x = 1 / math.sqrt(eta)
+        slope = (prev[1] - math.log(neg)) / (x - prev[0]) if prev else float("nan")
+        if prev:
+            slopes.append(slope)
+            assert neg / closed < prev[2]
+        prev = (x, math.log(neg), neg / closed)
+        print(f"   {eta:<5g}  {x:.4f}        {closed:.4e}   {neg:.4e}   {neg / closed:.3e}"
+              + (f"   {slope:.2f}" if slope == slope else ""))
+    assert all(7.5 < v < 10.5 for v in slopes)
+    print("   I falls like eta^2 / 60. E_N falls like exp(-k / sqrt(eta)) with k between 8 and 10 here.")
+
+    print("J. the same negativity from modes laid out on a line instead of the circle")
+    for eta in (0.5, 0.9):
+        gap = 2 / math.sqrt(eta) - 2
+        flat = [pair(n, cross(n, 0.0, 1.0, 2.0 + gap, 1.0, 10 * n))[1] for n in (32, 48)]
+        ring = [rays(n, 1 - eta)[1] for n in (32, 48)]
+        one, two = limit(flat[0], flat[1], 32, 48), limit(ring[0], ring[1], 32, 48)
+        assert abs(one / two - 1) < 0.01
+        print(f"   eta = {eta}: line {one:.5e}, circle {two:.5e}")
     print("PASS")
 
 
+def long_run():
+    """More modes at large widths. Takes about a minute; the checker does not run it."""
+    for w in (8, 12, 16, 20):
+        y = 1 / math.cosh(w / 2) ** 2
+        closed = info(y)
+        sizes = (64, 96, 128, 192)
+        runs = [rays(n, y) for n in sizes]
+        print(f"w/L = {w}: I closed {closed:.6f}")
+        for n, r in zip(sizes, runs):
+            print(f"   N = {n:<4d} I {r[0]:.6f}   E_N {r[1]:.6f}   values below 1/2: {r[2]}")
+        for k in range(len(sizes) - 1):
+            print(f"   limit from N = {sizes[k]}, {sizes[k + 1]}:  "
+                  f"I {limit(runs[k][0], runs[k + 1][0], sizes[k], sizes[k + 1]):.6f}   "
+                  f"E_N {limit(runs[k][1], runs[k + 1][1], sizes[k], sizes[k + 1]):.6f}")
+
+
 if __name__ == "__main__":
-    main()
+    long_run() if "--long" in sys.argv else main()
