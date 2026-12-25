@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Replay from this checkout without changing tracked files or fetching packages."""
+from concurrent.futures import ThreadPoolExecutor
 import os
 import re
 from pathlib import Path
 from shutil import which
 import subprocess
 import sys
+import tempfile
 
 HERE = Path(__file__).resolve().parent
 EXPECTED = {
@@ -28,9 +30,17 @@ EXPECTED = {
     "field/Field.lean": 43,
     "field/Negativity.lean": 26,
     "apart/Apart.lean": 29,
+    "order/Rule.lean": 15,
+    "order/Emerge.lean": 24,
+    "order/Arrow.lean": 14,
+    "order/Axes.lean": 6,
 }
+# Each file here is imported by the next, so they are compiled in this order.
+CHAIN = ("order/Rule.lean", "order/Emerge.lean", "order/Arrow.lean", "order/Axes.lean")
+WORKERS = 4
 TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check.py",
-         "jt/check.py", "parts/check.py", "cut/check.py", "field/check.py", "apart/check.py")
+         "jt/check.py", "parts/check.py", "cut/check.py", "field/check.py", "apart/check.py",
+         "order/check.py")
 FLOATS = ("field/numerics.py", "apart/numerics.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
@@ -94,22 +104,39 @@ def main():
     found = {str(p.relative_to(HERE)) for p in HERE.glob("*/*.lean")}
     if found != set(EXPECTED):
         raise SystemExit(f"Lean files differ from the manifest: {sorted(found ^ set(EXPECTED))}")
-    reports = 0
     for rel, expected in EXPECTED.items():
-        source = HERE / rel
-        text = source.read_text()
+        text = (HERE / rel).read_text()
         if re.search(r"\b(sorry|admit|native_decide|axiom|unsafe)\b", text):
             raise SystemExit(f"Review forbidden declaration or token in {rel}")
         if text.count("#print axioms ") != expected:
             raise SystemExit(f"{rel}: manifest expects {expected} axiom reports")
-        print(f"\n[{rel}]", flush=True)
-        out = execute([LEAN, "--trust=0", "-DwarningAsError=true", source.name], source.parent, env)
-        print(out.strip(), flush=True)
-        reports += audit(rel, out, expected)
-    for rel in TESTS + FLOATS:
-        print(f"\n[{rel}]", flush=True)
-        print(execute([sys.executable, "-B", Path(rel).name], HERE / Path(rel).parent, env).strip(),
-              flush=True)
+    reports = 0
+    with tempfile.TemporaryDirectory() as built, ThreadPoolExecutor(WORKERS) as pool:
+        env["LEAN_PATH"] += os.pathsep + built
+
+        def compile_all(rels):
+            outs = {}
+            for rel in rels:
+                source = HERE / rel
+                keep = ["-o", str(Path(built) / f"{source.stem}.olean")] if rel in CHAIN else []
+                outs[rel] = execute([LEAN, "--trust=0", "-DwarningAsError=true", *keep, source.name],
+                                    source.parent, env)
+            return outs
+
+        def script(rel):
+            return execute([sys.executable, "-B", Path(rel).name], HERE / Path(rel).parent, env)
+
+        groups = [CHAIN] + [(rel,) for rel in EXPECTED if rel not in CHAIN]
+        compiled = [pool.submit(compile_all, group) for group in groups]
+        scripts = {rel: pool.submit(script, rel) for rel in TESTS + FLOATS}
+        outs = {}
+        for job in compiled:
+            outs.update(job.result())
+        for rel, expected in EXPECTED.items():
+            print(f"\n[{rel}]\n{outs[rel].strip()}", flush=True)
+            reports += audit(rel, outs[rel], expected)
+        for rel, job in scripts.items():
+            print(f"\n[{rel}]\n{job.result().strip()}", flush=True)
     print(f"\nPASS: {len(EXPECTED)} Lean files, {reports} standard-only axiom reports, "
           f"{len(TESTS)} exact calculation scripts, {len(FLOATS)} floating-point scripts.")
 

@@ -2,7 +2,7 @@
 
 Research notes for the quantum clock networks project · 25 December 2026 · AI-assisted mathematics and verification · Unreviewed
 
-**Whether time emerges from a quantum clock depends on what is counted as given, and the dependence can be stated exactly.** A stationary state, its constraint and the dial on which the clock is read are each compatible with a system that changes and with one that never does. Two additions change that. A finite clock whose energy operator connects the readings and does not interact with the system fixes the system's law of change up to a change of basis and an added constant. The ideal continuous clock is on the other side of that line. A division of the rest of the universe into parts fixes how the entanglement between the parts changes from reading to reading, for any clock, ideal or not.
+**Whether time emerges from a quantum clock depends on what is counted as given, and the dependence can be stated exactly.** A stationary state, its constraint and the dial on which the clock is read are each compatible with a system that changes and with one that never does. Two additions change that. A finite clock whose energy operator connects the readings and does not interact with the system fixes the system's law of change up to a change of basis and an added constant. The ideal continuous clock is on the other side of that line. A division of the rest of the universe into parts fixes how the entanglement between the parts changes from reading to reading, for any clock, ideal or not. The order of the readings themselves comes out of the solutions when the parts interact, and by no rule when they do not or when there are no parts.
 
 These are proposed results for review, without a claim of priority. The negative result for ideal clocks is in a 2026 preprint by Stoica, described under [Prior work](#prior-work). The finite uniqueness theorem, the tests, the list of invariants and the use of a division into parts are what this study adds, as far as a limited search could tell.
 
@@ -27,8 +27,9 @@ The Schrödinger and Heisenberg pictures differ by a frame. A statement about ch
 | A constraint without interaction, ideal continuous clock | Frames that vary with the reading | Nothing about the law (Stoica) | [Rigid](rigidity/Rigid.lean) `derivative` gives the algebraic step |
 | **One stationary vector, a dial of any kind and a division of the rest into two parts** | **Frames that act on each part separately** | **The entanglement spectrum between the parts at every reading** | [Entangle](parts/Entangle.lean) `spectrum_local`, `changes` |
 | A law for each tick and the same division | The same | Whether each tick acts on the parts separately. A law can be stopped only then. | [Restricted](parts/Restricted.lean) `freezable_iff`, `cnot_clock` |
+| **All solutions, a dial whose readings are not numbered, and the same division** | **The same, and any renaming of the readings** | **For a law $e^{-itX}$ over a short range: the order of the readings up to reversal if the parts interact, and no order at all if they do not** | [Emerge](order/Emerge.lean) `order_iff_interaction`, `no_interaction_no_order` |
 
-Rows two to four say that the physical vectors and the dial hold no dynamics at all. Row six says where the dynamics is held. Row eight is the one positive statement that uses the physical vectors alone.
+Rows two to four say that the physical vectors and the dial hold no dynamics at all. Row six says where the dynamics is held. Row eight and the last row are the positive statements that use the physical vectors alone.
 
 ## The uniqueness theorem
 
@@ -80,10 +81,11 @@ It does not confirm or refute that physical time comes from clocks. It replaces 
 2. If the constraint is physical away from its solutions, has a finite clock and has no interaction in some frame, the evolution is forced and is unique in the sense above.
 3. In the ideal limit the second statement fails. The limit removes exactly the term that made it true.
 4. If the rest of the universe is divided into parts, the first statement fails on the solutions alone. A change in the entanglement between the parts is the same in every description that respects the division, for finite and ideal clocks alike. What each part does by itself remains a matter of description.
+5. The order of the readings need not be supplied. If the solutions follow a law $e^{-itX}$ and nothing says which reading is next to which, the readings have an order over a short range exactly when $X$ makes the parts interact ([order](order/README.md)). One solution is enough to show it. For two two-level parts with coupling $a\,XX+b\,YY+c\,ZZ$ and evenly spaced readings, a rule can also tell the two directions apart exactly when $a$, $b$ and $c$ are all nonzero.
 
-What emerges with a clock is therefore one of two things. The first is a rule of persistence: which system observable at one reading is the same observable at the next. The stationary vector does not contain it. The dial does not contain it. A finite clock energy that connects the readings supplies one, and only one. The second needs no such rule. It is the change of a quantity that can be compared across readings without identifying observables, and the entanglement spectrum between two parts is the complete list of such quantities for a pair.
+What emerges with a clock is therefore one of three things. The first is a rule of persistence: which system observable at one reading is the same observable at the next. The stationary vector does not contain it. The dial does not contain it. A finite clock energy that connects the readings supplies one, and only one. The second needs no such rule. It is the change of a quantity that can be compared across readings without identifying observables, and the entanglement spectrum between two parts is the complete list of such quantities for a pair. The third is the order of the readings, which needs neither a numbering of the dial nor a clock energy. It needs parts that interact.
 
-In short: a clock and one system cannot tell time by the solutions alone, and a clock and two systems that interact can.
+In short: a clock and one system cannot tell time by the solutions alone, and a clock and two systems that interact can. That now covers the order of the readings as well as change between them. It is an order among readings that are all present in the constraint together. Nothing in it moves from one to the next.
 
 Two interpretive steps are not settled here and may not be mathematical questions: whether the constraint off its solutions is physical, and where a division into parts comes from.
 
@@ -108,7 +110,7 @@ That calculation takes the diamond as given and computes the entanglement from i
 
 ## What is machine-checked
 
-Nineteen Lean files state and prove 228 audited declarations under Lean 4.24.0 and Mathlib, with standard axioms only. Nine scripts repeat the main claims in exact arithmetic, including every pair of frames over the field with three elements, on two readings and a two-level system, for the uniqueness theorem and its converse. Two more scripts work in floating point. The first evaluates the mutual information of the scalar field, checks the quoted formula against a direct calculation, and computes the negativity of the two rays from up to 96 modes on each. The second tabulates the states of the test that separates the entanglement from the dilaton.
+Twenty-three Lean files state and prove 287 audited declarations under Lean 4.24.0 and Mathlib, with standard axioms only. Ten scripts repeat the main claims in exact arithmetic, including every pair of frames over the field with three elements, on two readings and a two-level system, for the uniqueness theorem and its converse. Two more scripts work in floating point. The first evaluates the mutual information of the scalar field, checks the quoted formula against a direct calculation, and computes the negativity of the two rays from up to 96 modes on each. The second tabulates the states of the test that separates the entanglement from the dilaton.
 
 The following are written arguments or calculations only.
 
@@ -122,10 +124,12 @@ The following are written arguments or calculations only.
 - For the field: the two-point function of the strip, the formula for the mutual information of two intervals (quoted, and checked in floating point for cross ratios from 0.01 to 0.9), that it increases with the cross ratio, and what is drawn from it about the clock proposal. Lean has the cross ratios and nothing about fields or entropies.
 - For the negativity: every number, which is a lower bound from finitely many modes extrapolated in the number of modes, with no closed formula behind it; that the negativity cannot rise under operations on the parts separately (quoted); and the fits for small and large diamonds. Lean has the invariance of the partial transpose's spectrum under frames that respect the parts, the step from reversed commutators to reflected covariance, and two examples.
 - For the test that separates the entanglement from the dilaton: that a relabelling of the circle acts on the lowest state by a unitary carrying each arc to its image, the entropy of an interval in a relabelled state (both quoted), that the dilaton's source is the mean energy, that any smooth increasing change of the readings on a closed range comes from some state, and that entanglement cannot fall when regions grow (quoted). Lean has the shift, the Schwarzian identities, the derivatives of the entropy formula, the two families and the rise of the dilaton.
+- For the order of the readings: that no rule orders the readings of the JT clock with a sharp gain by its matter, that the content returns beyond the range, and the picture of a reading as a division of the space of solutions. Lean has both directions of the interaction theorem for two parts of any finite sizes, the version for one solution, the condition for a direction and the three-axis control.
 - Every statement of physical interpretation.
 
 ## Directions not developed
 
+- **Which constraints put their readings on a line.** The [order](order/README.md) study shows that a constraint built from one law of interacting parts carries the order of its readings, and gives three readings joined by interactions that have none. What singles out the first kind is open, and is now the main gap between these results and a claim that time emerges. So are parts of infinite size, where the range might have no end, and how many readings can be ordered at a given accuracy.
 - **Stability.** If a frame keeps the constraint free only up to a small error, how far can it vary between readings? The block equation suggests a bound in terms of the error divided by the clock matrix element, which grows as the dial is refined. Not proved.
 - **Clocks bounded below.** With levels $0,1,2,\dots$ the level-raising map is an isometry that is not onto. Whether uniqueness survives for such clocks is open and bears on real clocks.
 - **Interacting clocks.** The loop product is a curvature. A perturbative version would say how much interaction a clock can have before no frame frees it.
@@ -144,7 +148,7 @@ The following are written arguments or calculations only.
 python3 verify.py
 ```
 
-This needs Lean 4.24.0 on `PATH`, or `LEAN` set to its executable, and the compiled Mathlib from `papers/cycle-obstruction/formal`. It compiles every Lean file with `--trust=0 -DwarningAsError=true`, rejects any axiom outside `propext`, `Classical.choice` and `Quot.sound`, and runs the eleven scripts. The last run is in [verification.txt](verification.txt).
+This needs Lean 4.24.0 on `PATH`, or `LEAN` set to its executable, and the compiled Mathlib from `papers/cycle-obstruction/formal`. It compiles every Lean file with `--trust=0 -DwarningAsError=true`, rejects any axiom outside `propext`, `Classical.choice` and `Quot.sound`, and runs the twelve scripts. The last run is in [verification.txt](verification.txt).
 
 | Folder | Contents |
 |---|---|
@@ -157,3 +161,4 @@ This needs Lean 4.24.0 on `PATH`, or `LEAN` set to its executable, and the compi
 | [cut](cut/README.md) | Which divisions the JT theory supplies and which of them its frames break |
 | [field](field/README.md) | The mutual information of the scalar field across a cut and between the two rays, and the negativity of the two rays |
 | [apart](apart/README.md) | Whether the entanglement of the two rays and the dilaton can be changed separately on one diamond |
+| [order](order/README.md) | When the readings of a clock have an order that nobody put in, and when they have a direction |

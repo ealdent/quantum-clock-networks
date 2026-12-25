@@ -267,6 +267,73 @@ Lean --trust=0 -DwarningAsError=true
 'Apart.kernel_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Apart.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+[order/Rule.lean]
+'Order.same_iff_blocks' depends on axioms: [propext]
+'Order.Rule.fixed' depends on axioms: [propext, Quot.sound]
+'Order.Rule3.fixed' depends on axioms: [propext, Quot.sound]
+'Order.all_symmetric' depends on axioms: [propext, Quot.sound]
+'Order.no_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order.no_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order.undivided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order.undivided_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order.rigid_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order.orderable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order.btw_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order.chronology' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order.ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order.history_no_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order.solutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[order/Emerge.lean]
+'Emerge.joint_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Emerge.joint_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Emerge.joint_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Emerge.joint_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Emerge.joint_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Emerge.climbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Emerge.turn_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Emerge.turn_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Emerge.law_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Emerge.realign_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Emerge.content_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Emerge.content_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Emerge.quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Emerge.turn_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Emerge.law_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Emerge.gap_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Emerge.gap_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Emerge.no_interaction_no_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Emerge.order_iff_interaction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Emerge.durations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Emerge.tangle_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Emerge.all_still' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Emerge.no_interaction_no_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Emerge.one_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[order/Arrow.lean]
+'Arrow.eps_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.form_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.tau_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.makhlin_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.sense_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.coupling_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.turn_bell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.tau_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.det_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.sense_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.turned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrow.direction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[order/Axes.lean]
+'Axes.cycle_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axes.both_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axes.both_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axes.both_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axes.world_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Axes.no_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 [gauge/check.py]
 one-tick laws on three readings: 46656 pairs, 18144 related by a frame, always exactly the pairs with conjugate loop products
 laws with trivial loop product carried to the law that does nothing: 36
@@ -382,6 +449,22 @@ PASS
 7. energy that is nowhere negative raises the dilaton between fixed end values and lowers the corner slope by the integral of q T: 5 polynomial sources
 PASS
 
+[order/check.py]
+12  blocks behind frames on both sides, same content and sense
+   21  one strength: content is 16 sin(2ct)^2
+   20  three strengths: sense is a product of three sines
+   25  blocks of the constraint, each 1/N times a unitary
+   25  undivided system: one frame makes every block the identity
+ 1080  triples: which reading lies between, from content
+   90  sets of pairs with equal content, all equally long
+   72  no interaction: renamings that are symmetries
+   72  pairs: which reading comes later, from sense
+   15  one strength zero: ticks reversed by a frame on one part
+    1  three axes: interacting readings that no rule orders
+    1  one strength: content returns to zero after a quarter turn
+   36  pairs: order from the entanglement of one solution
+PASS: exact arithmetic
+
 [field/numerics.py]
 A. the closed expression
    the series in eta and the expansion in 1 - eta agree to 1e-12 at eta = 0.3, 0.5, 0.8
@@ -489,4 +572,4 @@ E. the relabelling tan F = lam tan(theta), diamond of width 4 L
    the offset is log(lam) on every diamond
 PASS
 
-PASS: 19 Lean files, 228 standard-only axiom reports, 9 exact calculation scripts, 2 floating-point scripts.
+PASS: 23 Lean files, 287 standard-only axiom reports, 10 exact calculation scripts, 2 floating-point scripts.
