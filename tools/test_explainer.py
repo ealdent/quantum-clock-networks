@@ -16,7 +16,7 @@ def scan_routes(page, supplements=False):
     """Render every text view and compare it to the embedded source."""
     for width in (1440, 390, 320):
         page.set_viewport_size({"width": width, "height": 910})
-        report = page.evaluate(r"""([width, supplements]) => {
+        report = page.evaluate(r"""async ([width, supplements]) => {
           const data = JSON.parse(document.getElementById("archive").textContent);
           const paths = new Map(["overview", "evidence", ...Object.keys(data.books)].map(k => [k, {}]));
           for (const p of data.literature) {
@@ -96,6 +96,9 @@ def scan_routes(page, supplements=False):
             math += view.querySelectorAll("math").length;
             figures += view.querySelectorAll(".manuscript img").length;
             rendered++;
+            // Let Chrome release discarded proof pages between batches. A
+            // single uninterrupted task can retain an entire viewport sweep.
+            if (rendered % 100 === 0) await new Promise(resolve => setTimeout(resolve, 0));
           }
           const targets = new Set([...paths.keys(), "library", "content", "demo/arrow", "demo/order",
                                    "film/original", "film/scout", "film/dobby"]);
