@@ -79,7 +79,7 @@ For the [JT clock](../jt/README.md) with a sharp gain, matter is still at fixed 
 
 ## Limits
 
-- **The worlds are chosen.** The interaction theorem is about constraints built from a law $e^{-itX}$. It shows that such a constraint remembers the order of the readings when the parts interact and has forgotten it completely when they do not. It does not show that a constraint must be of this kind, and the three-axis example is one that is not. Which constraints put their readings on a line is the open question this leaves.
+- **The worlds are chosen.** The interaction theorem is about constraints built from a law $e^{-itX}$. It shows that such a constraint remembers the order of the readings when the parts interact and has forgotten it completely when they do not. It does not show that a constraint must be of this kind, and the three-axis example is one that is not. Which constraints put their readings on a line is the question this leaves. The [line](../line/README.md) study answers it for commuting constraints.
 - **The dial and the division are given.** Neither is derived. The [selection](../../clock-emergence/selection/README.md) study treats the choice of dial.
 - **The range is finite.** $T$ exists and depends on $X$, with no general formula given. Beyond it the rule fails, since the content of a finite system comes back. For $c\,ZZ$ it returns to zero after a quarter turn, and two readings that far apart are the same place. Whether infinite parts give an unlimited range is not studied.
 - **Exact values.** The rules compare exact numbers. How many readings can be ordered when the numbers are known to finite accuracy is not worked out.

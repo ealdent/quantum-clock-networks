@@ -8,6 +8,7 @@ from shutil import which
 import subprocess
 import sys
 import tempfile
+from threading import Semaphore
 
 HERE = Path(__file__).resolve().parent
 EXPECTED = {
@@ -34,13 +35,23 @@ EXPECTED = {
     "order/Emerge.lean": 24,
     "order/Arrow.lean": 14,
     "order/Axes.lean": 6,
+    "line/Line.lean": 14,
+    "line/Law.lean": 16,
+    "line/Count.lean": 14,
 }
-# Each file here is imported by the next, so they are compiled in this order.
-CHAIN = ("order/Rule.lean", "order/Emerge.lean", "order/Arrow.lean", "order/Axes.lean")
+# Files that import others here. Each is compiled after the files it lists.
+IMPORTS = {
+    "order/Emerge.lean": ("order/Rule.lean",),
+    "order/Arrow.lean": ("order/Emerge.lean",),
+    "order/Axes.lean": ("order/Arrow.lean",),
+    "line/Law.lean": ("order/Emerge.lean", "line/Line.lean"),
+    "line/Count.lean": ("line/Law.lean",),
+}
+IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
 TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check.py",
          "jt/check.py", "parts/check.py", "cut/check.py", "field/check.py", "apart/check.py",
-         "order/check.py")
+         "order/check.py", "line/check.py")
 FLOATS = ("field/numerics.py", "apart/numerics.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
@@ -111,30 +122,34 @@ def main():
         if text.count("#print axioms ") != expected:
             raise SystemExit(f"{rel}: manifest expects {expected} axiom reports")
     reports = 0
-    with tempfile.TemporaryDirectory() as built, ThreadPoolExecutor(WORKERS) as pool:
+    # A thread for every job, of which WORKERS run at a time. Waiting for an import takes no slot.
+    slots = Semaphore(WORKERS)
+    jobs = len(EXPECTED) + len(TESTS + FLOATS)
+    with tempfile.TemporaryDirectory() as built, ThreadPoolExecutor(jobs) as pool:
         env["LEAN_PATH"] += os.pathsep + built
 
-        def compile_all(rels):
-            outs = {}
-            for rel in rels:
-                source = HERE / rel
-                keep = ["-o", str(Path(built) / f"{source.stem}.olean")] if rel in CHAIN else []
-                outs[rel] = execute([LEAN, "--trust=0", "-DwarningAsError=true", *keep, source.name],
-                                    source.parent, env)
-            return outs
+        def build(rel):
+            for need in IMPORTS.get(rel, ()):
+                compiled[need].result()
+            source = HERE / rel
+            keep = ["-o", str(Path(built) / f"{source.stem}.olean")] if rel in IMPORTED else []
+            with slots:
+                return execute([LEAN, "--trust=0", "-DwarningAsError=true", *keep, source.name],
+                               source.parent, env)
 
         def script(rel):
-            return execute([sys.executable, "-B", Path(rel).name], HERE / Path(rel).parent, env)
+            with slots:
+                return execute([sys.executable, "-B", Path(rel).name], HERE / Path(rel).parent, env)
 
-        groups = [CHAIN] + [(rel,) for rel in EXPECTED if rel not in CHAIN]
-        compiled = [pool.submit(compile_all, group) for group in groups]
+        # Files with imports go first. The manifest lists every file after the ones it imports.
+        compiled = {}
+        for rel in sorted(EXPECTED, key=lambda rel: rel not in IMPORTED and rel not in IMPORTS):
+            compiled[rel] = pool.submit(build, rel)
         scripts = {rel: pool.submit(script, rel) for rel in TESTS + FLOATS}
-        outs = {}
-        for job in compiled:
-            outs.update(job.result())
         for rel, expected in EXPECTED.items():
-            print(f"\n[{rel}]\n{outs[rel].strip()}", flush=True)
-            reports += audit(rel, outs[rel], expected)
+            out = compiled[rel].result()
+            print(f"\n[{rel}]\n{out.strip()}", flush=True)
+            reports += audit(rel, out, expected)
         for rel, job in scripts.items():
             print(f"\n[{rel}]\n{job.result().strip()}", flush=True)
     print(f"\nPASS: {len(EXPECTED)} Lean files, {reports} standard-only axiom reports, "

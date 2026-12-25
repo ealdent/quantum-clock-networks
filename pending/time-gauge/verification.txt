@@ -334,6 +334,56 @@ Lean --trust=0 -DwarningAsError=true
 'Axes.world_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Axes.no_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+[line/Line.lean]
+'Line.of_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Line.Steady.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Line.Steady.leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Line.Steady.tripod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Line.Steady.sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Line.Steady.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Line.Steady.betw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Line.Steady.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Line.Steady.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Line.Steady.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Line.no_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Line.plane_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Line.no_sheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Line.later' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[line/Law.lean]
+'Law.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Law.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Law.Even.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Law.Even.cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Law.Even.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Law.Even.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Law.Even.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Law.Even.continuous_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Law.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Law.gapOf_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Law.gapOf_frames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Law.small_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Law.Timeless.steady' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Law.emerges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Law.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Law.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[line/Count.lean]
+'Count.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count.gap_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count.none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count.seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count.sheet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count.steady' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count.line_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count.example_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count.both_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count.both_no_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 [gauge/check.py]
 one-tick laws on three readings: 46656 pairs, 18144 related by a frame, always exactly the pairs with conjugate loop products
 laws with trivial loop product carried to the law that does nothing: 36
@@ -465,6 +515,16 @@ PASS
    36  pairs: order from the entanglement of one solution
 PASS: exact arithmetic
 
+[line/check.py]
+one interaction among three constraints: 360 triples in line, 3 pairs of readings alike
+two interactions: the middle changes on a walk where all readings differ, at three scales;
+  with one interaction the same walk passes a reading that cannot be told from the other
+the law: 64 halves are equal changes, 17 numbers and 289 changes recovered from differences alone
+control: a bent path is in line, and its two equal halves are different changes
+control: without interaction every difference is zero
+control: the three axes tie
+PASS
+
 [field/numerics.py]
 A. the closed expression
    the series in eta and the expansion in 1 - eta agree to 1e-12 at eta = 0.3, 0.5, 0.8
@@ -572,4 +632,4 @@ E. the relabelling tan F = lam tan(theta), diamond of width 4 L
    the offset is log(lam) on every diamond
 PASS
 
-PASS: 23 Lean files, 287 standard-only axiom reports, 10 exact calculation scripts, 2 floating-point scripts.
+PASS: 26 Lean files, 331 standard-only axiom reports, 11 exact calculation scripts, 2 floating-point scripts.
