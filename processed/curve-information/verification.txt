@@ -1,0 +1,103 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lean --trust=0 -DwarningAsError=true
+
+[Domination.lean]
+'InformationGraph.walks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InformationGraph.exp_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InformationGraph.domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InformationGraph.trace_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Gibbs.lean]
+'InformationDual.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InformationDual.variational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InformationDual.fidelity_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Gaussian.lean]
+'GaussianInformation.oscillator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianInformation.thermal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianInformation.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianInformation.gap_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianInformation.log_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GaussianInformation.gap_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Fourier.lean]
+'FourierTest.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierTest.normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierTest.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierTest.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourierTest.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[local/Chart.lean]
+'CurveChart.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveChart.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveChart.cutBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveChart.abel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveChart.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveChart.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[local/Split.lean]
+'SpectralSplit.logLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralSplit.logTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralSplit.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralSplit.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralSplit.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralSplit.entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralSplit.logAux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralSplit.D_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralSplit.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralSplit.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralSplit.split_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralSplit.split_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpectralSplit.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[Optics.lean]
+'OpticalGap.dev_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpticalGap.dev_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpticalGap.shift_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpticalGap.shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpticalGap.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpticalGap.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpticalGap.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpticalGap.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[readout/Endpoint.lean]
+'CurveReadout.margin_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveReadout.margin_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveReadout.log_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveReadout.positive_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveReadout.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveReadout.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[readout/Alphabet.lean]
+'CurveAlphabet.relative_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveAlphabet.rare_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveAlphabet.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveAlphabet.clipping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurveAlphabet.clipping_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Python 3.12.16
+
+[local/check_local.py]
+PASS: 1.2242689485617 < relaxed crossing < 1.2242689485619 radians
+PASS: 1.2214519287783 < 2 atan(0.7) < 1.2214519287785 radians
+
+[readout/check_readout.py]
+PASS: 1.1852508 < readout slope crossover < 1.1852509 (rational enclosures)
+
+[check_curves.py]
+PASS ternary beats binary at L=1.44037 by (8.0,8.1) x 10^-7 nats
+PASS slope comparison covers 1.44037 through pi/2
+PASS large-length lim exp(C(L))/L > 0.73119
+
+[check_optics.py]
+PASS t=0.05: binary in (0.2760322234973004,0.2760322234973006) bits
+PASS full gain in (2.45305588836,2.45305588837) x 10^-50 nats
+PASS full gain in (3.53900,3.53902) x 10^-50 bits
+PASS test vacuum weight in (1.96448,1.96450) x 10^-47
+
+[graph_solver.py]
+NumPy 2.5.5, SciPy 1.18.1
+triangle optimum in nats (numerical) 0.7181075987937664 0.7181075987937665
+PASS 41 graph comparisons incl. 24 random quantum ensembles, max numerical gap 4.08e-11
+
+PASS 9 Lean files, 56 standard-only axiom reports, four rational suites, one numerical suite, relative documentation links.

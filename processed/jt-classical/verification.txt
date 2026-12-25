@@ -1,0 +1,150 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lean --trust=0 -DwarningAsError=true
+
+[contact/Contact.lean]
+'Contact.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contact.strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contact.exclusive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contact.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contact.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contact.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contact.response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contact.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contact.locked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contact.splitGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contact.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contact.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contact.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contact.strain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contact.stress' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[contact/Exterior.lean]
+'Exterior.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exterior.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exterior.strain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exterior.rateBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exterior.exteriorNormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exterior.speeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exterior.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exterior.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exterior.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[contact/Storage.lean]
+'Storage.locked' depends on axioms: [propext]
+'Storage.history' depends on axioms: [propext]
+'Storage.passive' depends on axioms: [propext]
+'Storage.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Storage.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Storage.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Storage.resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Storage.populations' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[contact/Access.lean]
+'Access.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.soft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Access.smoothBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[copies/Registers.lean]
+'Registers.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Registers.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Registers.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Registers.parity_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Registers.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Registers.twirl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Registers.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Registers.flag' depends on axioms: [propext]
+'Registers.joint' depends on axioms: [propext]
+'Registers.reread' does not depend on any axioms
+'Registers.singleMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Registers.cos_sub_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Registers.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Registers.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Registers.baseline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Registers.deviations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Registers.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Registers.majority' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Registers.threeSigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[copies/Capacity.lean]
+'CopyCapacity.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CopyCapacity.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CopyCapacity.gibbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CopyCapacity.sumCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CopyCapacity.bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CopyCapacity.floor_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CopyCapacity.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CopyCapacity.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[rigidity/Rigid.lean]
+'Rigid.disagreement' depends on axioms: [propext]
+'Rigid.symmetric' depends on axioms: [propext]
+'Rigid.cubic' depends on axioms: [propext]
+'Rigid.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigid.classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigid.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigid.noNewBias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rigid.returnBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[rigidity/Band.lean]
+'Band.wRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.rateRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.phaseRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.angleRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Band.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[rigidity/Transverse.lean]
+'Transverse.compression' depends on axioms: [propext]
+'Transverse.rotated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transverse.pauli' depends on axioms: [propext]
+'Transverse.projectionScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transverse.tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transverse.alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[boundary/Latch.lean]
+'Latch.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Latch.ramp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Latch.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Latch.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Latch.spin_lapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Latch.constraint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Latch.no_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Latch.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Latch.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Latch.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Latch.at_resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Latch.potential_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Latch.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Latch.symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Latch.sharp_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Latch.axis' depends on axioms: [propext]
+'Latch.conjugate_reduction' does not depend on any axioms
+'Latch.flux' depends on axioms: [propext]
+'Latch.stable' does not depend on any axioms
+'Latch.mix' does not depend on any axioms
+
+[contact/check.py]
+infall record 1 to 6 pairs, microradians (35167, 35432) (3206328, 3209113)
+  Resonance brackets (2895062, 2901757) (3551394, 3560167)
+large-radius record 1 to 6 pairs, microradians (20427, 34339) (3078883, 3132771)
+  Resonance brackets (2814355, 2829594) (3457541, 3479598)
+16008 contact evaluations and both phase boxes passed.
+
+[copies/check.py]
+288 conditional character moments, exact flag averages, hidden coherence and perfect phase limit checked.
+
+[rigidity/check.py]
+729 sharp disagreement comparisons.
+Ideal disagreement in [29369, 29380]/10^6.
+Sharp extension of angle sign exceeds 1.17% disagreement.
+
+[boundary/check.py]
+216 exact phase and pointer comparisons, plus 101 constitutive samples.
+Ideal 23/40. Certified lower-bound arithmetic 717/1250.
+
+PASS: 10 Lean files, 107 standard-only axiom reports, 4 exact calculation scripts.

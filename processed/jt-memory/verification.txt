@@ -1,0 +1,155 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lean --trust=0 -DwarningAsError=true
+
+[shell/Junction.lean]
+'RingJT.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingJT.lapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingJT.pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingJT.inverseRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingJT.normals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingJT.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingJT.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingJT.roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingJT.noBlackInterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingJT.signAtTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingJT.phaseSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[shell/Display.lean]
+'RingDisplay.legendre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingDisplay.rotorPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingDisplay.semicircle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingDisplay.quadrature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingDisplay.separating' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingDisplay.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingDisplay.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RingDisplay.landen' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[shell/Horizon.lean]
+'Horizon.localDisplay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.radialBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.intRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.invBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.atJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.intAngle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Horizon.horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[shell/Witness.lean]
+'UnknownMemory.equalBlocks' does not depend on any axioms
+'UnknownMemory.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnknownMemory.disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnknownMemory.nullBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnknownMemory.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnknownMemory.againstAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnknownMemory.absolute' depends on axioms: [propext]
+
+[boundary/Morse.lean]
+'Brane.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brane.mass_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brane.raising' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brane.refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brane.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brane.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brane.minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brane.double_resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brane.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brane.nz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brane.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brane.riccati' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brane.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brane.local_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brane.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brane.readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brane.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brane.scalar_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brane.passive' does not depend on any axioms
+'Brane.hidden' depends on axioms: [propext]
+
+[record/Memory.lean]
+'InternalRecord.split' depends on axioms: [propext]
+'InternalRecord.witness' depends on axioms: [propext]
+'InternalRecord.commuting' does not depend on any axioms
+'InternalRecord.differential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternalRecord.controlled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternalRecord.decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternalRecord.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternalRecord.extremal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternalRecord.magnitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternalRecord.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternalRecord.tolerance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternalRecord.old_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternalRecord.cos_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternalRecord.source_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternalRecord.amgm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternalRecord.two_records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternalRecord.saturate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternalRecord.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[record/Blocks.lean]
+'OldBit.trace_spectator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldBit.pinching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldBit.memory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldBit.weight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldBit.positive_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldBit.single_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldBit.joint_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldBit.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldBit.unread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldBit.both_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[record/Brane.lean]
+'TwoReports.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReports.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReports.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoReports.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[relational/Local.lean]
+'LocalJT.integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalJT.gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalJT.equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalJT.corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalJT.passive' depends on axioms: [propext]
+'LocalJT.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalJT.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalJT.kernel_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalJT.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalJT.up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalJT.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalJT.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalJT.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalJT.brackets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalJT.boundL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalJT.boundR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalJT.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalJT.sign_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[shell/check.py]
+Horizon
+  low radians in [34360, 34395] / 10^6
+  high radians in [3141519, 3142851] / 10^6
+  Ideal > 6499/10000 and relative-angle sign > 2977/5000.
+  Witness.lean phase hypotheses certified for the whole spacing.
+Whole band
+  low radians in [30542, 38217] / 10^6
+  high radians in [2852722, 3417427] / 10^6
+  Ideal > 323/500 and relative-angle sign > 593/1000.
+Same-display old-record variant
+  high radians in [1570688, 1570908] / 10^6
+  Relative sign old > 57.6%, new > 53.8%.
+Outer reflection with negative interior mass
+  higher action turns in [2000447, 2000461] / 10^6
+  lower action turns in [2499988, 2500017] / 10^6
+  Ideal > 64999/100000 and relative-angle sign > 59549/100000.
+
+[boundary/check.py]
+960 exact brane phase and reduced-density checks. Rational example above 64.9999%.
+Finite-cut and packet lower bound arithmetic verified at 2573/4000.
+
+[record/check.py]
+384 exact complex density comparisons, three observer encodings.
+
+[relational/check.py]
+3888 JT equations away from null shells, 648 identical exterior jets, 9 matched source pairs and both readout brackets passed.
+
+PASS: 9 Lean files, 105 standard-only axiom reports, 4 exact calculation scripts.

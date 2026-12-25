@@ -1,0 +1,88 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+
+[chronology]
+'Chronology.reconstruction' depends on axioms: [propext, Quot.sound]
+'Chronology.ambiguity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronology.twoBandReconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronology.robustBands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronology.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronology.anyOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chronology.lineOrder' depends on axioms: [propext, Quot.sound]
+Exact orbit, Gram swaps, path and 0.1 noise checks passed for d=3..14,20,32.
+Exhaustive d=3..6: 736,092 permutation tests across both graphs.
+All 120 orders on a single nonperiodic orbit at vector error <0.01, q=393.
+
+[recording]
+'GraphRecords.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphRecords.noRecord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphRecords.chance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphResolvent.slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphResolvent.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphResolvent.simulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphResolvent.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphResolvent.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphResolvent.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Visibility.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Visibility.values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Visibility.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+68 exact graph/shift cases passed
+C6, s=1: lambda=20/9, guess=27/37, old energy=23/37, neighbor overlap=51/74, ground weight=200/333
+
+[causality]
+'ReaderCost.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReaderCost.groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReaderCost.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.inject' depends on axioms: [propext, Quot.sound]
+'Sweep.changed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sweep.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseReader.exact_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhaseReader.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenRecord.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenRecord.hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticCells.existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticCells.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticCells.additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticCells.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticCells.pairSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticCells.internal_setting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockAudit.reverse_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockAudit.parity_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockAudit.expose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockAudit.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockAudit.reduce_sources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockAudit.no_creation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockAudit.promote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockAudit.at_most_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticSource.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticSource.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticSource.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticSource.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticSource.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaticSource.pair_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 6 rankings unique on request, both three-level and 5-bit copied readers. Common-coordinate readout permits none, hidden readout permits all.
+All 512 three-site group selections match the upward closures.
+Insertion sweep and dimension threshold checked for 2–12 sites.
+Sharp tilt bound through six targets, including nonuniform controls.
+Six-ring link: guess 27/37, parity factor 20/37. Biasing the second lab changes clock TV by 1/30 (pointer) or 2/111 (position).
+3 x 3 response matrix is exactly I/72, excluding a complete hidden basis copy.
+336 ordered triples of masks: 108 with one legal order, 228 with none.
+Pairwise stationary construction exactly matches all 192 latent weights.
+Sharp hidden-source distances 0, 1/36, 1/54. Three fidelities reproduced all 192 weights each and matched 72 single-switch comparisons.
+Simultaneous static model: 6 nonconstant binary readouts, one common order. All 96 withheld probabilities across 4 multi-switch settings matched.
+
+[selection]
+'ClockSelection.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSelection.rank_one_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSelection.two_outcomes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSelection.record_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSelection.profile_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSelection.Symmetry.replacements_invariant' depends on axioms: [propext, Quot.sound]
+'ClockSelection.Symmetry.distinct_profiles' depends on axioms: [propext]
+'ClockSelection.Symmetry.constant_off_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSelection.Symmetry.no_asymmetric_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSelection.Symmetry.no_distinguished_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSelection.Visibility.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSelection.Visibility.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSelection.Visibility.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS: 12 standalone Lean files, 62 axiom reports, all three exact check scripts. No nonstandard axioms in printed reports.

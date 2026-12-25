@@ -1,0 +1,108 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lean --trust=0 -DwarningAsError=true
+
+[geometry/Blind.lean]
+'JTBlind.duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTBlind.invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTBlind.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTBlind.intertwine' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[geometry/Interior.lean]
+'JTInterior.zero_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTInterior.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTInterior.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTInterior.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTInterior.left_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTInterior.four_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[exchange/Swap.lean]
+'JTExchange.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTExchange.cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTExchange.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTExchange.erased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTExchange.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTExchange.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTExchange.perfect_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTExchange.example_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTExchange.memory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTExchange.report' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTExchange.positive_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTExchange.mixed_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[gain/Gain.lean]
+'JTGain.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTGain.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTGain.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTGain.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTGain.one_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTGain.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTGain.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTGain.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[local/Ray.lean]
+'JTRay.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTRay.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTRay.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTRay.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTRay.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTRay.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTRay.cutoff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTRay.cutoff_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTRay.test_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTRay.cosine_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTRay.advantage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTRay.flip_zero' depends on axioms: [propext]
+'JTRay.parity_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTRay.quarter_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[pointer/Internal.lean]
+'Internal.superselection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Internal.plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Internal.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Internal.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Internal.minimum_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Internal.string_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Internal.string_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Internal.total_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Internal.acceptance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Internal.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Internal.equal_priors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Internal.rotation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Internal.least_display' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[record/Detector.lean]
+'JTPointer.full_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTPointer.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTPointer.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTPointer.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTPointer.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTPointer.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTPointer.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTPointer.advantage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTPointer.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[exchange/check.py]
+2400 joint input rays, including correlations, and 305 full-rank mixed sources.
+
+[record/check.py]
+9375 interior gain responses with unequal charges allowed.
+605 optimal one-bit decisions, including zero bias and identical distributions.
+10980 clipped kick inequalities and 490 equal-threshold mixtures.
+112 two-bin coherences with unchanged reading statistics.
+
+[gain/check.py]
+315 exact cyclic dephasings. Matter-frame blocks and gain convolution verified.
+360 nonperiodic record comparisons passed the finite-shift inequality.
+2205 complex response derivative identities checked.
+
+[local/check.py]
+288 joint parity, compressed-translation and pinching cases.
+520 exact kick-variance and threshold mixture checks.
+6400 exact finite relative-phase shear checks.
+
+[pointer/check.py]
+15 nontrivial blocks through 6 slots: exact orthogonality, readout, two calibration costs and 66 visibility cases.
+1056 symmetric block selections through 64 slots: exact gain and calibration combinatorics.
+498 collective subblocks: exact spectral ranks, rounding, and noisy exchange tails.
+
+PASS: 7 Lean files, 66 standard-only axiom reports, 5 exact calculation scripts.

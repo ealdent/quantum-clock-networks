@@ -1,0 +1,161 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lean --trust=0 -DwarningAsError=true
+
+[gravity/Geometry.lean]
+'ExteriorBudget.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExteriorBudget.logEnvelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExteriorBudget.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExteriorBudget.areaPointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExteriorBudget.areaBand' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[gravity/Entropy.lean]
+'Funnel.derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Funnel.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Funnel.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Funnel.convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Funnel.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Funnel.horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Funnel.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[gravity/Transfer.lean]
+'Transfer.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.kernelOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.eraseLocal' does not depend on any axioms
+'Transfer.mixedSign' depends on axioms: [propext]
+'Transfer.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Transfer.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[gravity/Record.lean]
+'Permanent.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Permanent.pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Permanent.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Permanent.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Permanent.calibrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Permanent.phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Permanent.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Permanent.success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Permanent.perfectCancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Permanent.decoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Permanent.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Permanent.noisy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[gravity/Parity.lean]
+'Parity.pullback' depends on axioms: [propext]
+'Parity.projected' depends on axioms: [propext]
+'Parity.retain' does not depend on any axioms
+'Parity.noDisagreement' does not depend on any axioms
+
+[gravity/Spectrum.lean]
+'OldReader.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldReader.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldReader.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldReader.layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldReader.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldReader.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OldReader.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ticks/Entropy.lean]
+'ArcEntropy.ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcEntropy.readable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcEntropy.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcEntropy.grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcEntropy.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcEntropy.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcEntropy.nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcEntropy.oscillation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ticks/Guess.lean]
+'TickGuess.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TickGuess.twoBins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TickGuess.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TickGuess.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TickGuess.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TickGuess.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TickGuess.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TickGuess.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TickGuess.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TickGuess.decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[ticks/Rigidity.lean]
+'ShortArc.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortArc.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortArc.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortArc.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortArc.one_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[stalls/Turns.lean]
+'JTTurns.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTTurns.curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTTurns.convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTTurns.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTTurns.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTTurns.uniqueTurn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTTurns.duration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTTurns.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[stalls/Counter.lean]
+'JTCounter.dominant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTCounter.increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTCounter.gentle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTCounter.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTCounter.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTCounter.returning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTCounter.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTCounter.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTCounter.equilibrium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTCounter.neighboring' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[stalls/Gap.lean]
+'JTSpacing.restSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTSpacing.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTSpacing.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTSpacing.aboveCritical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTSpacing.dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTSpacing.turnEnvelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTSpacing.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTSpacing.nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[connection/Gap.lean]
+'MovingGap.inSolutionFrame' depends on axioms: [propext]
+'MovingGap.basis' depends on axioms: [propext]
+'MovingGap.commutator' depends on axioms: [propext]
+'MovingGap.offDiagonal' depends on axioms: [propext]
+'MovingGap.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingGap.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingGap.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingGap.readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MovingGap.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[connection/Strain.lean]
+'Strain.kinematics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strain.pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strain.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strain.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strain.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strain.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strain.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Strain.windings' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[gravity/check.py]
+phase enclosure in millionths: 6282755 6283616
+phase enclosure in millionths: 9424129 9425427
+PASS: fixed-parameter recorder, 144 local subtractions, label constants
+PASS: 576 exact spectral saturation tests, including odd dimensions
+
+[ticks/check.py]
+136 exact fixed-decoder extremizers including endpoints and mixed limits.
+Small-arc binary example: 0.499999 < I/L² < 0.500001 (nats).
+
+[connection/check.py]
+343 unitary products, both control signs and two reader laws.
+256 spectral/pressure boxes and integrated error arithmetic.
+28 cross-block controls.
+
+[stalls/check.py]
+Three polynomial positivity certificates, 1512 shell inequalities and 300 mode spacings.
+12 floating-point phase quadratures agree with the three-term expansion within log(n)/n.
+
+PASS: 14 Lean files, 110 standard-only axiom reports, 4 calculation scripts.

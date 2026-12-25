@@ -1,0 +1,82 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lean --trust=0 -DwarningAsError=true
+
+[constraints/Stationary.lean]
+'Selector.involution' depends on axioms: [propext, Quot.sound]
+'Selector.switches_commute' depends on axioms: [Quot.sound]
+'Selector.setting' depends on axioms: [propext]
+'Selector.other_setting' depends on axioms: [propext]
+'Selector.pin' does not depend on any axioms
+'Selector.first_factor' does not depend on any axioms
+'Selector.second_factor' depends on axioms: [propext, Quot.sound]
+'Selector.lamp_iff' depends on axioms: [propext]
+'Selector.fixed_report' depends on axioms: [propext]
+'HiddenPurity.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HiddenPurity.strict_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.all_four' does not depend on any axioms
+'Selector.two_site_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[graph/Cuts.lean]
+'SwitchCuts.obstruction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchCuts.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchCuts.localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchCuts.bare' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[graph/Leakage.lean]
+'ClockLeak.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockLeak.scatter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockLeak.leak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockLeak.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockLeak.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[graph/Tests.lean]
+'TagTest.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TagTest.minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TagTest.variance_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TagTest.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TagTest.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TagTest.gap_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TagTest.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[graph/Reach.lean]
+'Reach.difference' depends on axioms: [propext]
+'Reach.spectral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reach.population' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reach.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reach.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reach.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[quantum/Dial.lean]
+'InterventionDial.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterventionDial.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterventionDial.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterventionDial.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterventionDial.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterventionDial.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InterventionDial.attained_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[constraints/check.py]
+82,944 states: commuting involutions, individual factors, affected lamps, 1,536 marginalized probabilities exact.
+Distances, sharp forced lamp disturbance, and changes of purity at all-plus in mask-size order 3,0,1: 0 13/373248 13/373248
+256 matrix-element pairs: all 16 parity-preserving setting changes require four changed signs on three sites.
+
+[constraints/check_cycles.py]
+Cycle of length 3 through 5 atoms per setting: 1641 balanced tables. Exact minimum nonclosing mass verified.
+Cycle of length 4 through 4 atoms per setting: 4009 balanced tables. Exact minimum nonclosing mass verified.
+Cycle of length 5 through 3 atoms per setting: 4432 balanced tables. Exact minimum nonclosing mass verified.
+
+[graph/check.py]
+Tree check: 1441 labelled trees, sizes 2 through 6, 85787 nonempty supports.
+Three positions: 4116 rational dial matrices, optimal worst squared gap 2/9
+Unmeasured square: squared commutator 4/25, real part of return 23/25.
+Optimal inaccessible-carrier ceilings: 1485 budget cases and 4323 weighted reference-position checks.
+
+[quantum/check.py]
+Checked exact Bell projector sums in dimensions 2 and 4.
+3179 exact dial constructions in dimensions 2, 3, 4, 5, 8 reached the bounds, including nonzero defects where available.
+
+[classical/check.py]
+Positive 8- and 4-state stars, 18 pairs of priors, 4 strong modes.
+65,536 configurations on the degree-three graph. All four ideal coefficients and remainder bounds passed.
+
+PASS: 6 Lean files, 42 standard-only axiom reports, 5 exact checks.
