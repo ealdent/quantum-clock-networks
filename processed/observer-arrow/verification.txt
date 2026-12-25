@@ -1,0 +1,188 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lean --trust=0 -DwarningAsError=true
+
+[history/Joint.lean]
+'JointClock.factors' depends on axioms: [propext]
+'JointClock.pairSigns' does not depend on any axioms
+'JointClock.bisectors' depends on axioms: [propext]
+'JointClock.bisectorSum' depends on axioms: [propext]
+'JointClock.clockScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointClock.pooling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointClock.noisy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointClock.numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[history/Clock.lean]
+'ClockAlgebra.flip' depends on axioms: [propext]
+'ClockAlgebra.keep' does not depend on any axioms
+'ClockAlgebra.energyDiff' depends on axioms: [propext]
+'ClockAlgebra.oscillator' depends on axioms: [propext]
+'ClockAlgebra.anticommutingSquare' depends on axioms: [propext]
+'ClockAlgebra.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockAlgebra.mirror' depends on axioms: [Quot.sound]
+
+[history/Bridge.lean]
+'ClockBridge.explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockBridge.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockBridge.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockBridge.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockBridge.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[history/Records.lean]
+'StationaryHistory.exactBranches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StationaryHistory.push' depends on axioms: [propext]
+'StationaryHistory.preserved' does not depend on any axioms
+'StationaryHistory.redundant' depends on axioms: [propext]
+'StationaryHistory.subword' does not depend on any axioms
+'StationaryHistory.greedy' depends on axioms: [propext]
+
+[history/Price.lean]
+'HistoryPrice.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoryPrice.rotated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoryPrice.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoryPrice.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoryPrice.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoryPrice.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[history/Score.lean]
+'HistoryScore.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoryScore.character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoryScore.squareSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoryScore.radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoryScore.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoryScore.quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoryScore.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[history/Preference.lean]
+'ClockPreference.masks' does not depend on any axioms
+'ClockPreference.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockPreference.lostMask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockPreference.preference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockPreference.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockPreference.uniquePath' depends on axioms: [propext, Quot.sound]
+'ClockPreference.edgeScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockPreference.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockPreference.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockPreference.relEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockPreference.readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[witness/Wire.lean]
+'ObserverWire.clifford' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverWire.anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverWire.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverWire.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverWire.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverWire.involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverWire.partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverWire.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverWire.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverWire.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverWire.visibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[witness/Witness.lean]
+'ObserverWitness.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverWitness.fidelity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverWitness.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverWitness.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverWitness.wireCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverWitness.optimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverWitness.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverWitness.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverWitness.exampleScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[archive/Exchange.lean]
+'ArchiveExchange.weightedSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArchiveExchange.vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArchiveExchange.groundForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArchiveExchange.bellGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArchiveExchange.bellLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArchiveExchange.labelOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArchiveExchange.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArchiveExchange.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArchiveExchange.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[archive/Report.lean]
+'ArchiveReport.leak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArchiveReport.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArchiveReport.rowOverlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArchiveReport.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArchiveReport.paid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArchiveReport.partialExchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArchiveReport.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[orientation/Return.lean]
+'ClockReturn.countPos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReturn.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReturn.coverOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReturn.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReturn.blockLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReturn.blockUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReturn.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReturn.twoLabs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReturn.twoLabsLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReturn.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReturn.boundedReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReturn.returnPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReturn.completeReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[orientation/Overlap.lean]
+'DirectionalTransfer.normExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectionalTransfer.complementary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectionalTransfer.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectionalTransfer.twirl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectionalTransfer.spill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectionalTransfer.supplied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectionalTransfer.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectionalTransfer.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectionalTransfer.observed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectionalTransfer.transport' depends on axioms: [propext]
+
+[history/check.py]
+Eight-dimensional stationary reader: physical Pauli products, square, traces and biases.
+7040 full branch calculations, all outcome vectors orthogonal with uniform norms.
+502 nonempty path reversals on 2..9 events, all permutations through seven.
+Thermal pair advantage 1782/53125 with x=15/34, z=3/5, r=16/25.
+
+[history/check_bridge.py]
+Remote model: display_archive in [54287589,54287590] / 100000000
+Certified remote score gap > 1/20; n=12 whole-list lead > 1/250.
+Remote model: tag_target in [81070870,81070871] / 100000000
+Remote model: tag_log in [66539055,66539056] / 100000000
+Remote model: memory_log in [59912753,59912754] / 100000000
+x in [52718698,52718699] / 100000000
+clock_log in [47214246,47214247] / 100000000
+tag_target in [81070673,81070674] / 100000000
+tag_log in [66538917,66538918] / 100000000
+tag_command in [89973162,89973163] / 100000000
+memory_log in [59866387,59866388] / 100000000
+clock_memory in [78349297,78349298] / 100000000
+z in [76159415,76159416] / 100000000
+pair_gap in [4950679,4950680] / 100000000
+clock_log_accuracy in [73607123,73607124] / 100000000
+tag_log_accuracy in [83269458,83269459] / 100000000
+memory_log_accuracy in [79933193,79933194] / 100000000
+Certified for n=12: unperturbed whole-list lead > 1/500, pair gap > 1/100.
+
+[history/check_joint.py]
+16x16 thermal state: sectors equiprobable, both single-display gaps zero.
+Joint clock contrast +/-675/1156, adjacent score difference +/-891/7225.
+
+[witness/check.py]
+180 cuts at lengths 3..19. Both stationary strings, partner map and weak read verified.
+32 folded chains. Ground and excited projector coefficients verified.
+Disconnected traceless commutator ranks 78/78 off isotropy and 77/78 at isotropy.
+At 4:1, fault success 529/546, display leakage 17/546, opposite success 17/273.
+
+[archive/check.py]
+Exact exchange eigenvectors, sector connectivity and both visibility tests: 60
+All preorders including ties and incomparability, 2..4 observers: [4, 29, 355]
+Product Bell correction tests: 340
+Closed-memory reflections: 624 / 21 optimal partial exchanges.
+
+[orientation/check.py]
+208 nonempty two-bit partial permutations: all cut, adjoint and direct tests.
+48 rational three-bit maps spanning every positive rank: balanced cuts and return bounds.
+Three-cell shift: directional strengths 3/4 on the cycle, zero on its reverse.
+Restricted identity: raw difference 1/4, both compressed signals zero.
+512 phase lifts of two classically silent reverse maps: common phase transported.
+
+PASS: 13 Lean files, 109 standard-only axiom reports, 6 exact calculation scripts.

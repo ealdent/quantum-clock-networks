@@ -1,0 +1,344 @@
+[
+  {
+    "id": "clock-emergence",
+    "title": "Can a reading reveal a sequence nobody enacted?",
+    "takeaway": "A single dial bit can expose a unique ranking of laboratories even in equilibrium. An independent test of distances can agree with that ranking because both tests reflect the same static wiring.",
+    "relation": "Extends the unmarked graph clock in §§700–705 of the relational-time study, the internal-interventions tests and Paper III. Unordered reconstruction, sign discrimination and physically changing a switch are different experiments.",
+    "status": "The proposed contribution is a joint counterexample with quantitative tests. It separates evidence for order from evidence for an enacted history. It assumes access to specified controls and observables. No independent priority assessment.",
+    "experiments": [
+      {
+        "dir": ".",
+        "title": "Four tests agree in one equilibrium model",
+        "finding": "With lamps alone, every ranking fits. Reveal any nonconstant grouping of dial labels and there is exactly one legal ranking if the distinct laboratory masks are nested, otherwise none. Of 336 tested triples, 108 admitted a unique order.",
+        "argument": "A switch at i affects a dial–lamp correlation at j in proportion to the cells in Bⱼ outside Bᵢ. Incomparable sets force both directions. The negative base-two log of squared probe overlap counts the symmetric difference. Complementing every mask preserves those distances while reversing the order.",
+        "lean": "StaticCells.existence, StaticCells.forced and StaticCells.coarse verify the inclusion and grouping arguments in causality/Joint.lean.",
+        "limits": "A finite equilibrium model with pair interactions predicts 96 held-out probabilities. Both tests share the masks. Cell counts have no time unit."
+      },
+      {
+        "dir": "recording",
+        "title": "How much does a position record disturb the graph?",
+        "finding": "A separate memory can only guess uniformly in the undisturbed connected ground sector. In a six-cycle example, the optimal guess succeeds with probability 27/37 at energy 23/37 in the original constraint.",
+        "argument": "Move to consistent vertex frames. The edge energy bounds squared differences of square roots of joint probabilities. Aligned amplitudes attain equality. On symmetric graphs the optimizer can reveal the graph after labels are shuffled, yet conserved pointers in another stationary law reproduce it.",
+        "lean": "GraphRecords.optimum and GraphRecords.noRecord check the finite vector optimization and zero-energy result. GraphResolvent.tight checks the equality calculation.",
+        "limits": "The notes credit Bagan et al. for the related coherence envelope and Ilyin et al. for the infinite-line extremum. The finite graph inversion needs separate assessment."
+      },
+      {
+        "dir": "chronology",
+        "title": "Find the order before finding the sign",
+        "finding": "For the delayed family in Paper III and d ≥ 3, the first nontrivial length fixing an unlabeled consecutive block up to reversal is 2d − 3. In six dimensions this is nine snapshots. Sign detection with dates supplied first becomes possible at eleven.",
+        "argument": "The nonzero-overlap graph has one isolated midpoint. The two remaining sides are distinguished by their degrees up to exchange. A shorter nontrivial block has interchangeable orthogonal rays. Two separated bands of squared overlaps also allow noisy reconstruction.",
+        "lean": "Chronology.reconstruction, Chronology.twoBandReconstruction and Chronology.ambiguity check combinatorial steps.",
+        "limits": "The Θ(log d) copies per port argument assumes fixed overlap and target success. It is written. With unrestricted gaps, a single orbit can approximate every order."
+      },
+      {
+        "dir": "causality",
+        "title": "Which controls make the ranking meaningful?",
+        "finding": "A neutral dial adds no order constraints when independent report biases provide full coverage. Under restricted controls even a binary dial can expose an entire order. A different two-tick family can select any one of n! orders in shell dimension n.",
+        "argument": "A hidden group response would become visible under a suitable tilt. Conversely, adjacent exchanges force 1 + n(n − 1)/2 independent detector contrasts. In the nested example an unchanged remote reader requires hidden-source shifts as large as 1/36 in total variation.",
+        "lean": "ClockAudit.no_creation, Sweep.fresh, PhaseReader.exact_order and StaticSource.tight check parts of these reductions.",
+        "limits": "The minimum dimension is specific to the stated covariance. A field replacement compares preparations and need not be an action inside one preparation."
+      },
+      {
+        "dir": "selection",
+        "title": "Agreeing on symbols leaves their order open",
+        "finding": "Two disjoint memories predicting fully resolving readings of one dial with 1% error each agree at least 96.58% of the time after a single relabeling. Perfect copies can still leave every candidate neighbor equivalent.",
+        "argument": "Conditional dial states bound a weighted mismatch of the two basis overlaps. A permutation assignment bounds the report disagreement by (1 + 1/√2) times the sum of the two errors. Permutation symmetry then rules out a distinguished successor in the counterexample.",
+        "lean": "ClockSelection.rank_one_rounding proves the assignment bound and ClockSelection.Symmetry.no_distinguished_neighbor checks the symmetry obstruction.",
+        "limits": "This extends work on redundant records using two-projector uncertainty and Birkhoff decomposition. One assignment for average agreement may fail on individual configurations."
+      },
+      {
+        "dir": "intervention",
+        "title": "From an apparent response to a physical switch",
+        "finding": "A prediction from a switch value, a change in an equilibrium field and a reversible map inside one stationary solution space impose successively different tests.",
+        "argument": "Hold the physical law fixed and require the intended setting and all constraints to pass together. Include failures when scoring the change. Then vary the apparatus’s access to the carrier.",
+        "lean": "The constraints, graph and quantum studies below supply the formal bounds for these separate experiments.",
+        "limits": "Access to a transformation is a premise. These tests do not explain how a particular agent initiates it."
+      },
+      {
+        "dir": "intervention/classical",
+        "title": "A static imitation of every positive classical table",
+        "finding": "Every strictly positive finite response table has an equilibrium realization with independent settings and local field changes. For binary variables, degree three suffices and degree two can fail.",
+        "argument": "Start from a positive joint law with uniform settings. A hidden central register mixes nearly deterministic product laws. Inverting a sufficiently small smoothing preserves positive weights. A separate construction distributes the calculation among binary spins.",
+        "lean": "Written construction and rational Python checks only. The degree-three example tests 65,536 configurations.",
+        "limits": "Exact zeros are excluded. The hidden machinery may be exponential and its state may depend on the setting."
+      },
+      {
+        "dir": "intervention/constraints",
+        "title": "Two identical tables, opposite answers about reversibility",
+        "finding": "Keeping a hidden selector allows commuting involutions that implement switch changes. Marginalizing it can destroy that symmetry while leaving all visible switch and lamp statistics intact.",
+        "argument": "Pair configurations by reversible sign changes that preserve local factors. In the reduced description, an altered purity obstructs the specified symmetry. On four uniform setting blocks, the least normalized squared commutator of report-preserving flips is max(0, S/2 − 1) for CHSH value S.",
+        "lean": "Selector.involution, Selector.switches_commute and HiddenPurity.change verify the sign and purity identities. The small cycle tables have an enumeration check.",
+        "limits": "These minima use a written argument. Physical access may extend beyond the nominal lab. The normalization divides the squared Hilbert–Schmidt norm by twice the full dimension."
+      },
+      {
+        "dir": "intervention/graph",
+        "title": "Control of the whole clock can still be insufficient",
+        "finding": "For an unknown carrier on the three-position graph the best guaranteed flip passes with probability 5/9 if position probabilities are preserved, 2/3 if they can change, and 1 with the required carrier access.",
+        "argument": "The desired flip changes the required transport across a cut. An apparatus-only operation cannot impose both rotations on an unknown carrier. Concentrating weight on the heavier side attains the less restricted apparatus-only ceiling.",
+        "lean": "Reach.population, Reach.ceiling and Reach.spectral_bound check inequalities used after the channel reduction. SwitchCuts.obstruction_iff treats compatibility.",
+        "limits": "The experiment starts with both switches off. Worst-case sector membership counts all trials. The operator reduction and access assumptions remain essential."
+      },
+      {
+        "dir": "intervention/quantum",
+        "title": "How often can sorting imitate perfect transmission?",
+        "finding": "With an independent input of dimension d and one common matching of basis values, exact conditional quantum transfer can occupy at most 1/d of the trials. A disjoint memory guessing success cannot improve on always predicting refusal.",
+        "argument": "The ideal tests lie inside one matched subspace. Its weight under independence limits the sum of accepted fidelities. A local joint measurement and a family of phase rotations attain the limit with the allowed source.",
+        "lean": "InterventionDial.envelope, InterventionDial.perfect and InterventionDial.attained_bounds check the scalar error constraints and constructions.",
+        "limits": "Prior correlations or a broader menu of transformations change the bound. The setup grants a measurement and tests conditional statistics."
+      },
+      {
+        "dir": "activation",
+        "title": "Can the stationary interaction depend on an internal control?",
+        "finding": "On a tree with nonparallel incident axes, prescribing one mixing endpoint per switch forces a common origin if a zero-energy state exists. Every vertex can serve as that origin. Removing the endpoint marks allows coherent superpositions.",
+        "argument": "An active link with a bypass contradicts the transport rules. Two incoming links conflict when their rotations fail to commute. The stronger law therefore orients a tree. In the unmarked law exact clock-only access can reveal nothing when every link condition must be preserved.",
+        "lean": "InternalContact.oneRoot and RootBlind.rigid check parts of the orientation and access arguments. The following studies test different assumptions about the device.",
+        "limits": "The engineered interactions and subsystem boundaries provide physical structure. No autonomous measurement schedule follows."
+      },
+      {
+        "dir": "activation/contact",
+        "title": "Identifying an origin differs from selecting one",
+        "finding": "On three positions the clock alone guesses a uniform origin with probability 1/3 for a mixed carrier. Error-free identification on the whole system succeeds in the worst case with (5 − √17)/4. Steering equally frequent origins from a purification succeeds with twice that probability.",
+        "argument": "For sharp origins, the Gram matrix has entries 2^(−distance/2). Its smallest eigenvalue bounds unambiguous identification. Steering instead decomposes the prescribed mixed state.",
+        "lean": "InternalContact.oneRoot treats specified contacts. RootBlind.pathBound, RootBlind.steering and ClockReader.ceiling check reduced bounds.",
+        "limits": "Unmarked contacts allow superpositions. For perpendicular axes even a perfect clock-only position record has a minimum link-test failure rate of about 38.56%."
+      },
+      {
+        "dir": "activation/support",
+        "title": "Which positions require access to the carrier?",
+        "finding": "For a nontrivial bridge rotation, an edit preserving each position generally requires contact across a whole side of the cut. With coherent rearrangement, a single contact at the middle of the equal three-position example can suffice.",
+        "argument": "Protected amplitudes on opposite sides cannot align unless their target rotations agree up to phase. Routing relaxes this condition. For one traceless switched bridge and one rotation the exact contact weight must lie between the two side weights.",
+        "lean": "ClockContact.exact_cut, ClockContact.unread and ClockContact.routed_equal check the reduced amplitude tests and attainable equality.",
+        "limits": "Controlling amplitudes is stronger than reading positions. Tree accessibility and the general channel reduction are written."
+      },
+      {
+        "dir": "activation/trigger",
+        "title": "A third dial label mediates a conditional phase",
+        "finding": "Two pair contacts through a three-level dial suffice to enforce a controlled phase. A two-level dial fails under the idle-setting assumptions. Keeping m perfect copies of one specified dial bit in this coherent code requires an interaction on at least m + 2 subsystems.",
+        "argument": "The auxiliary amplitude stores a scaled switch sign. Routing one carrier component through it gives the sign only where required. Orthogonal flag states eliminate matrix elements that could otherwise connect the branches with low-order terms.",
+        "lean": "PairTrigger.constraints, PairTrigger.no_binary and PairTrigger.many_sites verify the corresponding identities and reduced obstructions.",
+        "limits": "The tensor factors, target subspace and positive gap matter. This compares amplitudes within a ground space."
+      },
+      {
+        "dir": "activation/witness",
+        "title": "Steady circulation and the price of a perfect sign record",
+        "finding": "The same stationary law allows zero or opposite currents with identical position statistics. In the mixed-switch example a perfect bit-preserving copy costs at least 50% probability of leaving the ground space.",
+        "argument": "A controlled phase changes the signed current. Flows at two contacts balance. Resolving a coherent state into bit sectors gives a disk inequality between distinguishability and retained coherence, with partial records attaining the boundary.",
+        "lean": "ClockSign.cut, ClockSign.tradeoff and ClockSign.perfect_record prove the finite balance and readout inequalities.",
+        "limits": "A calibrated interaction supplies the sign convention. Changing the Hamiltonian to include the memory or permitting bit errors changes the test."
+      }
+    ]
+  },
+  {
+    "id": "black-hole-time",
+    "title": "Can one quantum supply a first tick?",
+    "takeaway": "A single excitation shared by a hole, a field and an absorber can encode a four-position clock face. Even an observer who knows the current symbol cannot infer which neighbor comes next from the overlaps.",
+    "relation": "Tests the stationary clocks and unmarked graphs of the relational-time study in a finite energy-exchange model. It adds an inaccessible subsystem and asks which projections a real exterior record could reveal.",
+    "status": "Standard thermal balance and internal coherence are precedents. The proposed advances concern the explicit stationary observer and sharp exterior readout constraints. The finite model assumes a partition, a coupling and a chosen state. It derives neither Hawking radiation nor an irreversible arrow.",
+    "experiments": [
+      {
+        "dir": ".",
+        "title": "Separate five claims about a tick",
+        "finding": "Distinguishable alternatives, interval geometry, a successor, an enacted history and a duration require different evidence. Even a certain outgoing particle can fail as a phase clock.",
+        "argument": "If a binary mode is certainly occupied, its empty block has zero weight. Positivity then forces the off-diagonal coherence with that block to vanish. Letting the location of the excitation vary instead creates alternatives that can interfere.",
+        "lean": "The horizon, memory, flow and collapse studies isolate the finite inequalities and explicit constructions.",
+        "limits": "This statement concerns the occupation degree of freedom. Internal degrees of freedom could still carry a clock."
+      },
+      {
+        "dir": "flow",
+        "title": "Recover a square from undated readings",
+        "finding": "All four equally probable symbols give the same hole, field and absorber probabilities of 8/25, 1/2 and 9/50. Pairwise exterior overlaps distinguish neighbors (962/2500) from opposites (512/2500).",
+        "argument": "The field and absorber share the same hidden mass, so their interference survives tracing out the hole. The resulting square admits rotations and reflections. A reflection fixing any chosen symbol exchanges its neighbors. A projection onto the pointer can retain this geometry.",
+        "lean": "FourSymbols.geometry, FourSymbols.no_first and FourSymbols.no_successor check the explicit square. BH.cut checks current balance.",
+        "limits": "The chosen measurement matters. Projecting onto the four pointer symbols preserves the square but loses 1/4 of the original constraint weight."
+      },
+      {
+        "dir": "horizon",
+        "title": "When does hidden coherence become testable?",
+        "finding": "No exterior-only experiment sees coherence between different hidden masses in the binary shell. For an auditor with access to both sides and two phase-aligned copies, the largest event-probability difference from independent number dephasing is |c|², reaching 1/4 in the balanced pure case.",
+        "argument": "The two strings 01 and 10 have the same total energy on each side. Their surviving off-diagonal block has eigenvalues ±|c|². A plus projection reads out the difference.",
+        "lean": "HorizonShell.invisible and HorizonShell.block_optimum check algebraic steps. The two-copy matrix comparison has exact finite tests.",
+        "limits": "Aggregate mass dephasing leaves that block intact. The two-copy test assumes stronger access than an exterior observer has."
+      },
+      {
+        "dir": "memory",
+        "title": "No net heat differs from complete silence",
+        "finding": "A finite thermal detector in this closed binary contact cannot absorb or learn occupation if it never emits on a vacuum input. At zero net exchange it can still hold a perfect record.",
+        "argument": "Write r = exp(−βΔ) > 0. Energy-preserving exchange with an independent Gibbs memory gives emission f = r a for absorption a. The detector’s conditional trace distance is at most (1 + r)a. Balanced opposite flows can cancel without vanishing individually.",
+        "lean": "HoleRecord.reciprocity and HoleRecord.silent check the reduced exchange identities. Silent.balance covers a related identity-preserving channel argument.",
+        "limits": "Thermal support, the same contact and the specified detector access are essential. A blank or initially correlated memory changes the resource assumptions."
+      },
+      {
+        "dir": "collapse",
+        "title": "Which projection can the observer detect?",
+        "finding": "For equal priors in the four-symbol example, the best exterior test scores 50% against mass projection, 65% against capture projection and 62.5% against pointer projection. Requiring an exact pointer report reduces the last score to 50%.",
+        "argument": "Tracing out the hole already removes inter-mass terms. At fixed symbol, the surviving field–absorber coherence has magnitude 3/10. That block can be tested while retaining the symbol. Detecting pointer dephasing instead requires interference between symbols.",
+        "lean": "ExteriorWitness.zero_record_error and ExteriorWitness.optimum check reduced signal bounds. The example-specific comparisons use flow/Detection.md and exact Python tests.",
+        "limits": "The hypotheses are specified candidate states. Dephasing signatures cannot alone establish fundamental collapse."
+      }
+    ]
+  },
+  {
+    "id": "jt-clock-review",
+    "title": "Which geometric variable can serve as a clock?",
+    "takeaway": "A classical corner calculation supports a logarithmic clock parameter in a specified frame. Changing the matter labels held fixed changes its conjugate momentum. A detector transformed along with the state can see constant statistics.",
+    "relation": "Moves from the finite black-hole dial to a candidate Page–Wootters reduction in two-dimensional Jackiw–Teitelboim gravity. The review points to prior gravitational clocks and motivates the separate JT detector studies.",
+    "status": "The review checks a reduced calculation conditional on smooth classical fields, a shrinking regulator with no extra tip contribution and a corner convention. The referenced external Lean archive was unavailable to the note’s author. The candidate correction and quantum implementation still need independent scrutiny.",
+    "experiments": [
+      {
+        "dir": ".",
+        "title": "Track the detector when changing the clock coordinates",
+        "finding": "At fixed affine fraction, the proposed momentum for s = log(u*/L) is minus the sum of the two dilaton changes after the frame adjustment. Holding the source’s original matter labels fixed instead predicts a correction −∑∫ h(z) Tzz(z) dz.",
+        "argument": "Integrate the derivative of −Φ/(1 + z²) and absorb the endpoint term into a logarithmic corner shift. The scalar relabeling and gravitational integration by parts give the same correction, counted once.",
+        "lean": "JTReview.primitive, JTReview.corner, JTReview.frame_term and JTReview.relabel prove the calculus identities under derivative and integrability hypotheses.",
+        "limits": "The action, field representation, detector anchoring and thermal interpretation remain external."
+      }
+    ]
+  },
+  {
+    "id": "internal-observer",
+    "title": "Can the observer choose, act and keep proof?",
+    "takeaway": "A stationary model can favor a goal and identify a real interaction. A second model can imitate perfect apparent control by changing only which cases the clock selects. A stable report of an outcome is a stronger demand than a record of the wiring.",
+    "relation": "Extends the internal-interventions study and the three-label trigger in clock-emergence. It tests selection bias, physical contact, memory capacity and the possibility of changing one configuration while leaving an outside witness untouched.",
+    "status": "Proposed finite constructions and obstructions. Each test specifies the law, the degrees of freedom accessible to the controller and the meaning of success. No model here establishes an initiated act or an experienced sequence.",
+    "experiments": [
+      {
+        "dir": ".",
+        "title": "Can a sampling rule fake perfect control?",
+        "finding": "Changing the selected cases can move the apparent response from 0% to 100% at equal sampling rates while leaving the entire target and its log unchanged.",
+        "argument": "Matching two observed dial frequencies misses variation across alternatives within the stationary sector. If sampling is uniform there and the untouched log can be read without leaving the sector, conditional response changes by at most twice the report error.",
+        "lean": "Sampling.contrast bounds the difference by 2e + 2h/z after reduction, with error e, sample weight z and residual h.",
+        "limits": "The bound concerns an untouched report. A witness that can respond to the device needs another analysis."
+      },
+      {
+        "dir": "direction",
+        "title": "The seven-bit device and its missing failure record",
+        "finding": "Every allowed ground state meets the goal with probability 225/229 at the record region, even under reversed wiring. The region weighs 229/825. No stable record in the sector can identify individual failures.",
+        "argument": "Solving the energy kernel fixes the ratios of amplitudes. A stable truthful record requires orthogonal compressed yes and no supports. Here a truthful projective readout without repair incurs at least 6568/680625 failure of the sector test. A separate three-slot reversible encoding gives 75% accuracy per slot and perfect joint decoding.",
+        "lean": "AutonomousResponse.fixedWeights fixes the odds. Identify.rigid checks an actuator identification step. RetainedRecord.orthogonal and RetainedRecord.exactPrice verify the support condition and loss arithmetic.",
+        "limits": "Goal dependence across stationary solutions is compatible with fixed odds. No learning sequence is inferred."
+      },
+      {
+        "dir": "mediator",
+        "title": "A working actuator and a disconnected counterfeit",
+        "finding": "A 90-position dial with pair contacts can exchange an occupied memory and a lever while controlling a target flip. On a specified input family, a disconnected target reproduces every test at a definite reading. The best coherent global comparison succeeds about 73.065% of the time.",
+        "argument": "The two stationary rings transport material amplitudes by permutations. At fixed readings the chosen material states hide their difference. Cross-position coherences distinguish the laws.",
+        "lean": "Observer.Exchange.closure and Observer.Exchange.indistinguishable_payload check finite transformations. BlindRecord.noInformation and BlindRecord.threshold in direction treat memory restrictions.",
+        "limits": "Preserving both solution spaces with an independent full-rank memory and a closed unitary removes the advantage. The optimal memory-only strategy requires dimension at least three times initially occupied rank."
+      },
+      {
+        "dir": "audit",
+        "title": "A receipt for the coupling, including a fault",
+        "finding": "With a shared calibration the separate display identifies which of four couplings is present, including omission or substitution. It is perfect at zero energy and scores 91.36% in the chosen full-rank equilibrium ensemble. Restricted dial-diagonal alternatives score 25%.",
+        "argument": "An inaccessible fault changes which relation matches a calibrated template. The detector tests the relation without a command or fault wire. Spectral weights separate the correct and incorrect templates.",
+        "lean": "Receipt.exactReceipt checks matching up to scalar under a full-rank condition. Receipt.contrast and Receipt.staticBound check reduced comparisons.",
+        "limits": "The contacts and ensemble are specified. Reversal symmetry prevents this receipt from dating an event."
+      },
+      {
+        "dir": "choice",
+        "title": "How much choice survives an inaccessible witness?",
+        "finding": "For two pure alternatives with a local marker, a local exact swap exists precisely when the two outside states coincide. A symmetric 99%-accurate inaccessible witness caps the unconditional opposite-branch score at 3.96%.",
+        "argument": "The marker kills reduced cross terms. A local channel preserves the outside state ρ, while transferring population b inside the two-dimensional span would give (1 − b)ρ + bσ. Equal outside states instead permit a swap of the two purifications.",
+        "lean": "RecordedChoice.exact_obstruction and RecordedChoice.binary_disk check the scalar restrictions. ObserverBands.tag_bound treats distributed records.",
+        "limits": "Extra solutions, a ready state or postselection change the task. The full channel reduction is written."
+      }
+    ]
+  },
+  {
+    "id": "observer-arrow",
+    "title": "Can two clock displays select a history?",
+    "takeaway": "Each display alone leaves two directions tied. Together they select a unique best fit to the records, even when the systems being ranked have no mutual interactions.",
+    "relation": "The internal-observer study bounds local control when an outside witness retains a record. The spin chain attains the corresponding tradeoff for matched signs. Paper III assumes dates. The history comparison asks which order the records themselves favor.",
+    "status": "The proposed advance is a two-display construction and counterexample. Its tests share a clock, access neighboring records and associate opposite sides of a path with complementary axes. The conserved displays supply no trigger. The separate spin-chain study credits Fendley for related conserved modes. Priority remains open.",
+    "experiments": [
+      {
+        "dir": "orientation",
+        "title": "A strong directed edge can force a return path",
+        "finding": "For a closed transfer with full coverage, every directed influence has a directed path back. A single reverse edge may vanish. A three-cell shift has strength 3/4 around a cycle and zero on the reverse links.",
+        "argument": "Partition laboratories by reachability from the target above threshold δ. Balance across the cut and at most n²/4 crossing pairs force a return when the loss-inclusive forward quantity exceeds n²(δ + b)/4 and b bounds missing signal.",
+        "lean": "ClockReturn.boundedReturn and ClockReturn.completeReturn use the cut hypotheses. DirectionalTransfer.complementary checks an overlap identity.",
+        "limits": "An edge records operator dependence across two configurations, without implying a signal traveled in a temporal loop. Restricting probes to one basis can hide the return."
+      },
+      {
+        "dir": "archive",
+        "title": "What order can a stationary archive encode?",
+        "finding": "Pairwise spin exchange can encode any finite preorder under channel simulation. If Bob ranks above Alice, he can reproduce her reduced state for every logical input. Tests cover all 355 preorders of four observers, including ties and incomparability.",
+        "argument": "A layer of exchanges encodes each principal lower set with binary weights. Visibility increases with the weight. Simulating multiple layers requires the corresponding coordinatewise order, including for inputs entangled with a reference.",
+        "lean": "ArchiveExchange.realize establishes the order representation. ArchiveExchange.groundForm, ArchiveReport.mixed and ArchiveReport.partialExchange check reduced identities.",
+        "limits": "The couplings encode the relation. For a weak binary report, ground-space leakage is linear in signal bias with maximally mixed memory and quadratic with fresh workspace."
+      },
+      {
+        "dir": "witness",
+        "title": "What does a readable sign cost?",
+        "finding": "In a five-spin chain with 4:1 couplings, endpoint signs identify a faulty link polarity with accuracy 529/546. Unread sharp memory measurement leaves the ground space with probability 17/546. Optimal local switching to the opposite sector succeeds with twice that probability.",
+        "argument": "Splitting a conserved sign into two anticommuting parts gives switching probability w and optimal matched-pair witness bias b = √(1 − w). For uniform full-spectrum sign ensembles, reporting bias d ≤ b costs at least w(1 − √(1 − d²/b²))/2 in sign disturbance, attained by a weak measurement.",
+        "lean": "ObserverWire.clifford, ObserverWire.bound, ObserverWitness.fidelity, ObserverWitness.cost and ObserverWitness.exampleScore cover algebra and numbers.",
+        "limits": "Bias means twice accuracy minus one. The spectral and channel reductions are written. The law supplies no occasion to act."
+      },
+      {
+        "dir": "history",
+        "files": [
+          "README.md",
+          "Score.lean",
+          "check.py"
+        ],
+        "title": "One best history without communication between events",
+        "finding": "Every ordering has orthogonal, equally weighted branches. Yet the chance of matching all reports in the proposed projective test uniquely favors one path direction when the clock’s ZZ correlation z exceeds its XX correlation x. Exchanging axes reverses the winner.",
+        "argument": "With cell polarizations u,v and λ = uv, the neighboring score difference is (z − x)λ(2 + λ)/8, or 1782/53125 in the thermal example. Sign cancellation penalizes every inversion.",
+        "lean": "HistoryScore.quarter and HistoryScore.radical check sign cancellation. ClockPreference.strict in the reader study checks the strict score inequality.",
+        "limits": "Only the tests share neighbors and a clock. The general physical derivation is written. The check evaluates 7,040 branch cases."
+      },
+      {
+        "dir": "history",
+        "files": [
+          "Reader.md",
+          "Clock.lean",
+          "Preference.lean"
+        ],
+        "title": "Can reading a clock break the tie?",
+        "finding": "With a symmetric two-spin clock and a finite reader coupled only to its Z sign at equilibrium, any positive report bias selects an orientation in the path test. A single display spin attains the least possible preference.",
+        "argument": "For bare strength a > 0 and bias d, choose b ≥ 0 so r = √(a² + b²) and d = b tanh(r)/r. Then the clock correlations satisfy z = tanh(a) and x ≤ a tanh(r)/r. A measured relative entropy inequality bounds x.",
+        "lean": "ClockAlgebra.oscillator checks the bare clock identity. ClockPreference.calibrated and ClockPreference.relEntropy check scalar steps.",
+        "limits": "The operator reduction is written. A biased bare clock can imitate the scores. Two equally strong complementary readers can restore a tie."
+      },
+      {
+        "dir": "history",
+        "files": [
+          "Exact.md",
+          "Records.lean",
+          "Price.lean"
+        ],
+        "title": "When can only one order agree perfectly?",
+        "finding": "A unique exact ordering requires coherence across records. If the record projectors preserve the state’s support, one exact order implies all orders work. This includes full-rank states. Independent copies inaccessible to competing tests can have the same effect.",
+        "argument": "Remove any legal final test and repeat. Uniqueness forces each choice. Twice the sum of adjacent swap defects is bounded by the entropy deficit in bits. An outside witness with error e bounds the corresponding defect by 2e(1 − e).",
+        "lean": "StationaryHistory.greedy and StationaryHistory.redundant check the ordering steps. HistoryPrice.outside and HistoryPrice.budget give vector and telescoping bounds.",
+        "limits": "The entropy argument is written. A swap defect measures local consistency, distinct from total failure probability."
+      },
+      {
+        "dir": "history",
+        "files": [
+          "Bridge.md",
+          "Bridge.lean",
+          "check_bridge.py"
+        ],
+        "title": "A connected clock, observer, target and archive",
+        "finding": "In a twelve-event thermal example, one list leads all others by over 0.001. Changing the internal setting sector shifts the target probability by over 80.97 percentage points. A separate archive guesses the setting with over 83.21% accuracy.",
+        "argument": "First disconnect the cells. Rational Taylor bounds on two 64-dimensional matrix exponentials put the adjacent score gap near 0.049507. Connecting the cells with strength 1/14000 costs at most 0.001 in score differences.",
+        "lean": "ClockBridge.explicit, ClockBridge.margin and ClockBridge.conditional check reduced inequalities and symmetry. Python encloses the matrix traces.",
+        "limits": "The perturbation proof is written. The setting is conserved and the correlation reads equally well backwards. No internal switch event follows."
+      },
+      {
+        "dir": "history",
+        "files": [
+          "Joint.md",
+          "Joint.lean",
+          "check_joint.py"
+        ],
+        "title": "Two silent displays select opposite orders together",
+        "finding": "In a four-spin thermal example each display predicts its clock sign with 88.21% accuracy yet leaves both directions tied. Agreement selects one list, disagreement its reverse. The adjacent score difference is ±891/7225.",
+        "argument": "Rotated axes make z − x the sign product times 675/1156. Replacing one display with a remote archive attenuates the preference by a correlation near 0.543. Cutting the link removes it.",
+        "lean": "JointClock.bisectors, JointClock.clockScore and JointClock.pooling check algebra. Python checks the matrices and the bridge study’s check_bridge.py bounds the remote correlation.",
+        "limits": "With all twelve cells connected the conditional lead still exceeds 0.003, but individual-display ties may break. The perturbation proof is written."
+      }
+    ]
+  }
+]

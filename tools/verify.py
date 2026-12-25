@@ -172,6 +172,23 @@ def audit(tmp, jobs, lean_file=None):
     (tmp / "Audit.lean").write_text(source.replace("-- INSERT PROJECT IMPORTS", imports))
     rows = run([*cmd, "--trust=0", "Audit.lean"], tmp,
                dict(os.environ, LEAN_PATH=str(tmp) + os.pathsep + search))
+    result, fresh = inventory(rows, modules)
+    compare_reports(fresh, compiled)
+    if lean_file is not None:
+        # The audited objects are normally removed when this function returns.
+        # Run the caller's separate examples while those exact imports still exist.
+        (tmp / "Examples.lean").write_text(lean_file)
+        output = run([*cmd, "Examples.lean"], tmp,
+                     dict(os.environ, LEAN_PATH=str(tmp) + os.pathsep + search))
+        if output:
+            print(output.rstrip())
+        print("PASS: supplied Lean examples elaborated against the compiled modules.")
+    print(f"PASS: {len(result) - 1} named theorems and lemmas. No unexpected axioms.")
+    return "\n".join(result) + "\n"
+
+
+def inventory(rows, modules):
+    """Match kernel audit records to named source declarations and dependency edges."""
     # Compiler-generated projections and instances may be theorems too.
     # Keep just named source theorems and lemmas for the reader's count.
     found = defaultdict(dict)
@@ -207,18 +224,7 @@ def audit(tmp, jobs, lean_file=None):
     for raw, record in records:
         result.append(record + "\t" + (",".join(links[names[raw]]) or "-"))
     print(f"PASS: {sum(map(len, links.values()))} links between named project results.")
-    compare_reports(fresh, compiled)
-    if lean_file is not None:
-        # The audited objects are normally removed when this function returns.
-        # Run the caller's separate examples while those exact imports still exist.
-        (tmp / "Examples.lean").write_text(lean_file)
-        output = run([*cmd, "Examples.lean"], tmp,
-                     dict(os.environ, LEAN_PATH=str(tmp) + os.pathsep + search))
-        if output:
-            print(output.rstrip())
-        print("PASS: supplied Lean examples elaborated against the compiled modules.")
-    print(f"PASS: {len(result) - 1} named theorems and lemmas. No unexpected axioms.")
-    return "\n".join(result) + "\n"
+    return result, fresh
 
 
 def checks():
