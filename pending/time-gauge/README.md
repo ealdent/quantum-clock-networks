@@ -1,6 +1,6 @@
 # Which part of a quantum clock fixes the history?
 
-Research notes for the quantum clock networks project · 24 December 2026 · AI-assisted mathematics and verification · Unreviewed
+Research notes for the quantum clock networks project · 25 December 2026 · AI-assisted mathematics and verification · Unreviewed
 
 **Whether time emerges from a quantum clock depends on what is counted as given, and the dependence can be stated exactly.** A stationary state, its constraint and the dial on which the clock is read are each compatible with a system that changes and with one that never does. Two additions change that. A finite clock whose energy operator connects the readings and does not interact with the system fixes the system's law of change up to a change of basis and an added constant. The ideal continuous clock is on the other side of that line. A division of the rest of the universe into parts fixes how the entanglement between the parts changes from reading to reading, for any clock, ideal or not.
 
@@ -95,6 +95,8 @@ The loop test has been applied to the [JT clock](jt/README.md). It passes, and c
 
 For the scalar field in the vacuum of the strip, every such entanglement is one function of a cross ratio ([field](field/README.md)). Across a cut of one ray it reads only the width of the cutoff, because a symmetry of the vacuum carries any cut to any other. Between the two rays of the diamond it needs no cut and no cutoff: the reading is half the logarithm of the odds of their cross ratio, and their mutual information increases strictly with it, from $(u_*/L)^4/60$ to about a third of the reading. A solution with a sharp gain holds that number fixed, so it is not the vacuum of one spacetime at two readings. The entanglement alone behaves the same way. The logarithmic negativity of the two rays is the same in every frame that respects the rays, is positive at every size computed, and rises with the reading: $5\times10^{-7}$ nats at $w=L$, $0.26$ at $8L$, $0.95$ at $16L$. It is far smaller than the mutual information for a small diamond and about two thirds as large for a large one. A [page with moving pictures](field/explainer.html) explains this part for readers outside the subject.
 
+That calculation takes the diamond as given and computes the entanglement from it, so it cannot say which of the two accounts for the other. A [test on one fixed diamond](apart/README.md) changes the state and holds each in turn. A wave added to the field raises the dilaton and leaves every entanglement number where it was. A family of squeezed states with waves has one energy at every point of the strip, and so one source for the dilaton, while the mutual information of the rays runs from 0.064 to 0.164 nats and the negativity from 0.021 to 0.077. A state can also be chosen so that the rays of each diamond are as the lowest state has them at any other reading, in order. What every state shares is that the entanglement cannot fall as the diamond grows, which is the nesting of the rays. The two are tied for states reached from the lowest state by relabelling the line: there the entropy of an interval gives the energy, $\Delta T=S''+6S'^2$ in the affine label, and a wave breaks the formula by its own energy. So within one spacetime the entanglement of the rays records the nesting and the state. It does not fix the clock, and the clock does not fix it. The gain constraint is not imposed in that test.
+
 ## Prior work
 
 - Albrecht and Iglesias, [arXiv:0708.2743](https://arxiv.org/abs/0708.2743), found that the choice of clock leaves the history open. Row two is that ambiguity for frames that keep a dial.
@@ -106,7 +108,7 @@ For the scalar field in the vacuum of the strip, every such entanglement is one 
 
 ## What is machine-checked
 
-Eighteen Lean files state and prove 199 audited declarations under Lean 4.24.0 and Mathlib, with standard axioms only. Eight scripts repeat the main claims in exact arithmetic, including every pair of frames over the field with three elements, on two readings and a two-level system, for the uniqueness theorem and its converse. A ninth script works in floating point. It evaluates the mutual information of the scalar field, checks the quoted formula against a direct calculation, and computes the negativity of the two rays from up to 96 modes on each.
+Nineteen Lean files state and prove 228 audited declarations under Lean 4.24.0 and Mathlib, with standard axioms only. Nine scripts repeat the main claims in exact arithmetic, including every pair of frames over the field with three elements, on two readings and a two-level system, for the uniqueness theorem and its converse. Two more scripts work in floating point. The first evaluates the mutual information of the scalar field, checks the quoted formula against a direct calculation, and computes the negativity of the two rays from up to 96 modes on each. The second tabulates the states of the test that separates the entanglement from the dilaton.
 
 The following are written arguments or calculations only.
 
@@ -119,6 +121,7 @@ The following are written arguments or calculations only.
 - For the JT cuts: that the inner product used is the hyperbolic cosine of the distance, that every label of the source paper falls strictly as the diamond widens (Lean has the midpoint, the script eleven labels at seven widths), and the entries of the table of rules beyond its first row and second column.
 - For the field: the two-point function of the strip, the formula for the mutual information of two intervals (quoted, and checked in floating point for cross ratios from 0.01 to 0.9), that it increases with the cross ratio, and what is drawn from it about the clock proposal. Lean has the cross ratios and nothing about fields or entropies.
 - For the negativity: every number, which is a lower bound from finitely many modes extrapolated in the number of modes, with no closed formula behind it; that the negativity cannot rise under operations on the parts separately (quoted); and the fits for small and large diamonds. Lean has the invariance of the partial transpose's spectrum under frames that respect the parts, the step from reversed commutators to reflected covariance, and two examples.
+- For the test that separates the entanglement from the dilaton: that a relabelling of the circle acts on the lowest state by a unitary carrying each arc to its image, the entropy of an interval in a relabelled state (both quoted), that the dilaton's source is the mean energy, that any smooth increasing change of the readings on a closed range comes from some state, and that entanglement cannot fall when regions grow (quoted). Lean has the shift, the Schwarzian identities, the derivatives of the entropy formula, the two families and the rise of the dilaton.
 - Every statement of physical interpretation.
 
 ## Directions not developed
@@ -130,6 +133,7 @@ The following are written arguments or calculations only.
 - **Typical constraints.** For $N$ clock levels and $n$ system levels with a fixed labelling, spectra that split fill a set of codimension $(N-1)(n-1)$. A generic constraint has no free clock in any frame.
 - **Which cut bounds an observer in the JT clock.** The theory marks cuts that move against still matter and cuts that do not ([cuts](cut/README.md)). Which kind limits what an observer can reach is not decided by the minimal theory. For the scalar field in its vacuum the answer depends only on the width of the buffer in the parameter of the vacuum's flow ([field](field/README.md)). Whether the relabelling between the two kinds of cut is a unitary on the field in the paper's own state is open.
 - **The two rays beyond the negativity.** The field note now has the negativity of the two rays by numbers. Open are a closed formula for it, its growth for wide diamonds (the numbers approach $1/8$ for each unit of $w/L$ and do not reach it), the rate of its fall for small ones, and the relative entropy between a sharp-gain solution and the vacuum at a second reading.
+- **The constraint with the field.** Inside one spacetime the entanglement of the rays and the dilaton can be changed separately ([apart](apart/README.md)). The other reading keeps the gain constraint and assumes no spacetime. Whether a solution with a sharp gain exists for the field, and whether the constraint with the field's own stress included forces the entanglement of the rays to change with the reading, is the test that remains.
 - **Other walls and other states.** The two-ray result is for reflecting walls and the lowest state. Walls that let waves through, and the paper's pure state on the diamond, are open. So is the effect of the vacuum's stress on the dilaton.
 - **More than two parts, and mixed states.** The invariants of several parts under operations on each are not completely known. The spectrum of every group of parts is among them.
 - **A JT clock with an edge.** The [JT application](jt/README.md) shows the gain and the corner slope are told apart only by a lowest gain level or discrete readings. Whether the gravitational theory supplies either is open.
@@ -140,7 +144,7 @@ The following are written arguments or calculations only.
 python3 verify.py
 ```
 
-This needs Lean 4.24.0 on `PATH`, or `LEAN` set to its executable, and the compiled Mathlib from `papers/cycle-obstruction/formal`. It compiles every Lean file with `--trust=0 -DwarningAsError=true`, rejects any axiom outside `propext`, `Classical.choice` and `Quot.sound`, and runs the nine scripts. The last run is in [verification.txt](verification.txt).
+This needs Lean 4.24.0 on `PATH`, or `LEAN` set to its executable, and the compiled Mathlib from `papers/cycle-obstruction/formal`. It compiles every Lean file with `--trust=0 -DwarningAsError=true`, rejects any axiom outside `propext`, `Classical.choice` and `Quot.sound`, and runs the eleven scripts. The last run is in [verification.txt](verification.txt).
 
 | Folder | Contents |
 |---|---|
@@ -152,3 +156,4 @@ This needs Lean 4.24.0 on `PATH`, or `LEAN` set to its executable, and the compi
 | [parts](parts/README.md) | What a division of the rest into parts fixes |
 | [cut](cut/README.md) | Which divisions the JT theory supplies and which of them its frames break |
 | [field](field/README.md) | The mutual information of the scalar field across a cut and between the two rays, and the negativity of the two rays |
+| [apart](apart/README.md) | Whether the entanglement of the two rays and the dilaton can be changed separately on one diamond |

@@ -140,6 +140,24 @@
   .two-ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 32px; max-width: 66ch; margin-bottom: 14px; }
   .two-ways div { border-top: 1px solid var(--hair); padding-top: 10px; }
   .two-ways b { font-family: var(--serif); font-size: 17px; font-weight: 600; display: block; }
+
+  .trial { border-top: 1px solid var(--hair); padding: 16px 0 4px; }
+  .trial:first-child { border-top: 0; padding-top: 0; }
+  .trial h3 { font-size: 15px; font-weight: 600; margin: 0 0 2px; }
+  .page .trial .how { font-size: 13px; color: var(--ink2); margin: 0 0 12px; max-width: none; }
+  .meters { display: grid; grid-template-columns: minmax(120px, 190px) 1fr 86px; gap: 9px 12px; align-items: center; margin-top: 14px; font-size: 13px; }
+  .meters .name { color: var(--ink2); }
+  .meters .track { display: block; height: 10px; border-radius: 5px; background: var(--hair); overflow: hidden; }
+  .meters .fill { display: block; height: 100%; width: 0; border-radius: 5px; background: var(--ink2); }
+  .meters .fill.one { background: var(--s1); }
+  .meters .fill.two { background: var(--s2); }
+  .meters .num { text-align: right; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .meters .num small { font-weight: 400; color: var(--ink2); }
+  .page .verdict { font-size: 14px; margin: 12px 0 0; max-width: none; min-height: 3.2em; }
+  @media (max-width: 520px) {
+    .meters { grid-template-columns: 1fr 86px; }
+    .meters .name { grid-column: 1 / -1; margin-bottom: -5px; }
+  }
 </style>
 </head>
 <body>
@@ -230,18 +248,64 @@
   <p>Ordinary empty space between two mirrors does the opposite: the link grows with the size. So the two cannot both hold. The proposal's frozen solutions are not ordinary empty space in one universe, seen at two different readings.</p>
   <div class="two-ways">
     <div><b>Keep the proposal</b>Then its solutions are some other state of matter, and at every reading but one they carry the links of a diamond of the wrong size.</div>
-    <div><b>Keep ordinary empty space</b>Then the matter tells the time by itself. Measure how entangled the two edges are and you know the size of the diamond. Re-describing each edge by itself cannot hide it.</div>
+    <div><b>Keep ordinary empty space</b>Then the matter tells the time by itself. Measure how entangled the two edges are and you know the size of the diamond. Re-describing each edge by itself cannot hide it. This works only if you already know the matter is in its emptiest state, as the next section shows.</div>
   </div>
   <p>This does not settle whether time comes from clocks. It narrows the question: here is a kind of change that survives every allowed change of description, in one model, and one specific proposal disagrees with ordinary empty space about it.</p>
+
+  <h2>Does the entanglement drive the clock, or follow the diamond?</h2>
+  <p>The figure above cannot answer that. We put in the size of the diamond and read out the entanglement, so the two were bound to move together. The way to find out is the way you would test any two things that rise together: hold one still and change the other.</p>
+  <p>The toy universe has one more ingredient. A field spread through it responds to the energy of matter, and the proposed clock's own energy is read from that field. Call it the clock's field. In the two trials below the diamond stays at size 4. Only the state of the matter changes.</p>
+
+  <div class="figure">
+    <div class="trial">
+      <h3>Trial 1: add an ordinary wave</h3>
+      <p class="how">Send a classical wave through the matter, like a ripple along a string.</p>
+      <div class="sizer">
+        <label for="wave"><span>Strength of the wave</span><b id="waveval"></b></label>
+        <input id="wave" type="range" min="0" max="2" step="0.05" value="0">
+      </div>
+      <div class="meters" aria-live="polite">
+        <span class="name">Total correlation</span><span class="track"><span class="fill one" id="m1a"></span></span><span class="num" id="n1a"></span>
+        <span class="name">Entanglement</span><span class="track"><span class="fill two" id="m1b"></span></span><span class="num" id="n1b"></span>
+        <span class="name">Shift in the clock's field</span><span class="track"><span class="fill" id="m1c"></span></span><span class="num" id="n1c"></span>
+      </div>
+      <p class="verdict" id="say1"></p>
+    </div>
+    <div class="trial">
+      <h3>Trial 2: squeeze the matter and keep the energy the same</h3>
+      <p class="how">Squeezing is a purely quantum rearrangement. It changes the energy, so at each setting a wave is adjusted to bring the energy back to the same value at every point.</p>
+      <div class="sizer">
+        <label for="squeeze"><span>Stretch at the middle of each edge</span><b id="squeezeval"></b></label>
+        <input id="squeeze" type="range" min="0.8" max="1.3" step="0.01" value="1">
+      </div>
+      <div class="meters" aria-live="polite">
+        <span class="name">Energy at every point</span><span class="track"><span class="fill" id="m2c"></span></span><span class="num" id="n2c"></span>
+        <span class="name">Total correlation</span><span class="track"><span class="fill one" id="m2a"></span></span><span class="num" id="n2a"></span>
+        <span class="name">Entanglement</span><span class="track"><span class="fill two" id="m2b"></span></span><span class="num" id="n2b"></span>
+      </div>
+      <p class="verdict" id="say2"></p>
+    </div>
+  </div>
+  <p class="small">The shift in the clock's field is measured at the middle of an edge, in the model's own units. The bars for correlation and entanglement share one scale.</p>
+
+  <ul>
+    <li><b>A wave moves the clock's field and leaves the entanglement alone.</b> A wave shifts every measurement by a fixed amount and adds nothing to the links between parts. That step is exact and machine-checked.</li>
+    <li><b>The same energy everywhere, and a different entanglement.</b> The clock's field responds only to the energy, so it cannot tell the settings of the second trial apart. Across that slider the entanglement between the edges changes almost fourfold and the total correlation more than doubles.</li>
+    <li><b>One thing holds in every state.</b> Entanglement cannot fall as the diamond grows, because the bigger edges contain the smaller ones. How much it rises is set by the state of the matter. The state can be chosen so that the edges of one diamond look like the edges of another size.</li>
+    <li><b>In one family the two are locked together.</b> For matter that is only squeezed, with no wave, an exact formula gives the energy from the entanglement. Add a wave and the formula is off by exactly the wave's energy.</li>
+  </ul>
+  <p>So inside one given universe the entanglement does not drive the clock. It records two things: which diamond sits inside which, and what state the matter is in. The first is geometry. The second is extra information that neither the geometry nor the clock's field fixes.</p>
+  <p>One test is left, and it is the harder one. Give no universe in advance. Keep only the theory's own rule, which contains no time, and ask whether that rule by itself forces the entanglement to grow with the clock's reading.</p>
 
   <h2>What this does not show</h2>
   <ul>
     <li><b>The state of matter is our assumption.</b> The paper that proposed the clock leaves it open. We used ordinary empty space with mirrors. Other choices give other numbers, and with no mirrors the number is zero.</li>
     <li><b>The entanglement figures are numerical.</b> Each is a lower limit computed from a finite number of vibration patterns on each edge, then extended to infinitely many. No exact formula exists to compare with. We checked the method on a case with a known answer, and the same computation reproduces the known formula for the correlation.</li>
     <li><b>Only the algebra is machine-checked.</b> The proof assistant Lean verifies, for example, that re-describing each part by itself cannot change the measure of entanglement. It does not verify the physics of the field or the numbers.</li>
+    <li><b>The two trials stay inside one given universe.</b> They take the clock's field to respond to the average energy. The effect of squeezing on the two edges is a standard result that we quoted and did not recompute.</li>
     <li><b>Nobody else has reviewed this.</b></li>
   </ul>
-  <p class="small">The full account, with sources, is the note "How entangled is the scalar field across a cut of the JT diamond?" in this folder (README.md).</p>
+  <p class="small">The full account, with sources, is the note "How entangled is the scalar field across a cut of the JT diamond?" in this folder (README.md). The two trials are in the note "Can the entanglement of the two rays be pulled apart from the clock?" in the folder apart beside it.</p>
 </div>
 
 <script>
@@ -478,6 +542,45 @@
   });
   if (window.ResizeObserver) new ResizeObserver(function () { buildChart(); }).observe(wrap);
   drawTable(); buildChart(); render();
+
+  // ------------------------------------------------------------------ the two trials
+  // The diamond has size 4. HALF is half the angle one of its edges covers on the loop.
+  var HALF = Math.asin(Math.tanh(2)), SCALE = 0.25, RISE = 0.11268;
+  function bar(id, frac) { $(id).style.width = (100 * Math.max(0, Math.min(1, frac))).toFixed(1) + '%'; }
+  function num(id, text, unit) {
+    var node = $(id);
+    node.textContent = text + (unit ? ' ' : '');
+    if (unit) { var u = document.createElement('small'); u.textContent = unit; node.appendChild(u); }
+  }
+  function links(prefix, v) {
+    bar('m' + prefix + 'a', v.corr / SCALE); num('n' + prefix + 'a', fmt(v.corr), 'bits');
+    bar('m' + prefix + 'b', v.ent / SCALE); num('n' + prefix + 'b', fmt(v.ent), 'bits');
+  }
+  function drawWave() {
+    var a = parseFloat($('wave').value), shift = RISE * a * a;
+    $('waveval').textContent = a.toFixed(2);
+    links('1', at(4));
+    bar('m1c', shift / (RISE * 4)); num('n1c', shift.toFixed(2), '');
+    $('say1').textContent = a === 0
+      ? 'No wave yet. Move the slider.'
+      : 'The clock\u2019s field has moved. The link between the two edges is exactly what it was.';
+  }
+  function drawSqueeze() {
+    var p = parseFloat($('squeeze').value);
+    var b = (p - 1) * (p * p + p - 8) / 96, a = (p - 1) / 2 - 2 * b;
+    var moved = HALF + a * Math.sin(2 * HALF) + b * Math.sin(4 * HALF);
+    var w = 2 * Math.atanh(Math.sin(moved));
+    $('squeezeval').textContent = '\u00d7 ' + p.toFixed(2);
+    links('2', at(w));
+    bar('m2c', 0.6); num('n2c', 'unchanged', '');
+    $('say2').textContent = Math.abs(p - 1) < 0.005
+      ? 'No squeezing. The two edges are linked as in the undisturbed diamond of size 4.'
+      : 'The diamond is still size 4 and the energy is the same at every point. Its two edges are now linked '
+        + 'exactly as the edges of an undisturbed diamond of size ' + w.toFixed(2) + ' would be.';
+  }
+  $('wave').addEventListener('input', drawWave);
+  $('squeeze').addEventListener('input', drawSqueeze);
+  drawWave(); drawSqueeze();
 })();
 </script>
 </body>

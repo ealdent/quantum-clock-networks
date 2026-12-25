@@ -27,10 +27,11 @@ EXPECTED = {
     "cut/Cut.lean": 21,
     "field/Field.lean": 43,
     "field/Negativity.lean": 26,
+    "apart/Apart.lean": 29,
 }
 TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check.py",
-         "jt/check.py", "parts/check.py", "cut/check.py", "field/check.py")
-FLOATS = ("field/numerics.py",)
+         "jt/check.py", "parts/check.py", "cut/check.py", "field/check.py", "apart/check.py")
+FLOATS = ("field/numerics.py", "apart/numerics.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
 LEAN = which(os.environ.get("LEAN", "lean"))
@@ -110,7 +111,7 @@ def main():
         print(execute([sys.executable, "-B", Path(rel).name], HERE / Path(rel).parent, env).strip(),
               flush=True)
     print(f"\nPASS: {len(EXPECTED)} Lean files, {reports} standard-only axiom reports, "
-          f"{len(TESTS)} exact calculation scripts, {len(FLOATS)} floating-point script.")
+          f"{len(TESTS)} exact calculation scripts, {len(FLOATS)} floating-point scripts.")
 
 
 if __name__ == "__main__":

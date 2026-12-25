@@ -236,6 +236,37 @@ Lean --trust=0 -DwarningAsError=true
 'Negativity.generating' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Negativity.rho_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+[apart/Apart.lean]
+'Apart.shifted_product' depends on axioms: [propext, Quot.sound]
+'Apart.cov_shift' depends on axioms: [propext, Quot.sound]
+'Apart.energy_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Apart.energy_rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Apart.same_stress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Apart.sch_lf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Apart.sch_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Apart.sch_half_tan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Apart.excess_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Apart.excess_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Apart.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Apart.split_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Apart.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Apart.endpoint_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Apart.endpoint_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Apart.entropy_stress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Apart.sin_mul_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Apart.cos_mul_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Apart.wiggle_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Apart.wiggle_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Apart.tuned_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Apart.dilation_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Apart.dilation_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Apart.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Apart.reading_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Apart.order_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Apart.kernel_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Apart.kernel_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Apart.rise' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 [gauge/check.py]
 one-tick laws on three readings: 46656 pairs, 18144 related by a frame, always exactly the pairs with conjugate loop products
 laws with trivial loop product carried to the law that does nothing: 36
@@ -335,6 +366,22 @@ dilaton: end values and stress at fixed fraction give the profile; one spacetime
    powers in Chebyshev polynomials, and the generating function, behind the covariance of the rays
 PASS
 
+[apart/check.py]
+1. a shift leaves the covariance alone and adds its square: 40 states of two qubits with non-commuting observables
+2. point splitting gives one sixth of the Schwarzian: 60 polynomials of degree 3 to 7, all orders kept
+3. the Schwarzian: zero on linear fractional maps, unchanged by one applied after, the chain rule (40 cases), one half for the tangent of half the angle
+4. energy = 1/24 + S'' + 6 S'^2 for the entropy of an interval moved at one end: 25 rational relabellings, as identities of rational functions
+5. the family with the same energy A^2 sin^2 / 2 at every angle, A = 1:
+   p = 4/5    a = -191/1500    b = 41/3000
+   p = 9/10   a = -3029/48000  b = 629/96000
+   p = 11/10  a = 2969/48000   b = -569/96000
+   p = 6/5    a = 367/3000     b = -67/6000
+   p = 13/10  a = 2901/16000   b = -501/32000
+   slope positive, energy zero at the centre of each ray, wave real at every angle
+6. multiplying the tangent of the angle by lam: energy (slope^2 - 1)/8, odds of the cross ratio times lam^2 (15 cases)
+7. energy that is nowhere negative raises the dilaton between fixed end values and lowers the corner slope by the integral of q T: 5 polynomial sources
+PASS
+
 [field/numerics.py]
 A. the closed expression
    the series in eta and the expansion in 1 - eta agree to 1e-12 at eta = 0.3, 0.5, 0.8
@@ -406,4 +453,40 @@ J. the same negativity from modes laid out on a line instead of the circle
    eta = 0.9: line 2.44667e-02, circle 2.44690e-02
 PASS
 
-PASS: 18 Lean files, 199 standard-only axiom reports, 8 exact calculation scripts, 1 floating-point script.
+[apart/numerics.py]
+A. the energy of a relabelled state against direct point splitting
+   nine relabellings at six angles: worst difference 5.4e-09
+B. a wave d = A sin(theta) on the lowest state, diamond of width 4 L
+   A      I          E_N        gain minus corner slope   dilaton at the middle
+   0      0.092846   0.035529   0.000000                  0.000000
+   0.5    0.092846   0.035529   0.071974                  0.028169
+   1      0.092846   0.035529   0.287897                  0.112676
+   2      0.092846   0.035529   1.151587                  0.450704
+   the entanglement columns do not depend on A: the wave shifts means and nothing else
+C. states with the same energy A^2 sin^2(theta) / 2 at every angle, A = 1, width 4 L
+   p      width whose rays match   I          E_N        least A^2 - 2e/sin^2   charge     energy mismatch
+   0.8    3.4869                   0.063924   0.020516   0.8185                 +3e-18     2e-16
+   0.9    3.7314                   0.077063   0.027142   0.8937                 +2e-18     2e-16
+   1      4.0000                   0.092846   0.035529   1.0000                 +2e-18     0e+00
+   1.1    4.2983                   0.111930   0.046130   0.6759                 +6e-18     3e-16
+   1.2    4.6339                   0.135230   0.059570   0.4352                 +5e-18     3e-16
+   1.3    5.0181                   0.164093   0.076767   0.2560                 -3e-17     3e-16
+   the same dilaton source, and I from 0.0639 to 0.1641, E_N from 0.0205 to 0.0768
+D. one of those states (p = 1.3) on diamonds of several widths
+   width    reading    width whose rays match    reading it matches   I lowest state   I this state
+   1        -0.6518    1.3140                    -0.3491              0.000932         0.002586
+   2        +0.1614    2.6439                    +0.5551              0.011412         0.028226
+   4        +1.2884    5.0181                    +1.8092              0.092846         0.164093
+   6        +2.3044    7.0948                    +2.8534              0.247079         0.352268
+   8        +3.3065    9.1059                    +3.8597              0.447094         0.570493
+   the order of the readings is kept; the offset runs from 0.303 to 0.553
+E. the relabelling tan F = lam tan(theta), diamond of width 4 L
+   lam    offset of the reading   width whose rays match   I          E_N        energy between
+   0.5    -0.6931                 2.7139                   0.030599   0.006116   -0.0937 and +0.3750
+   0.8    -0.2231                 3.5737                   0.068448   0.022754   -0.0450 and +0.0703
+   1.25   +0.2231                 4.4332                   0.121072   0.051347   -0.0450 and +0.0703
+   2      +0.6931                 5.3588                   0.191479   0.093490   -0.0937 and +0.3750
+   the offset is log(lam) on every diamond
+PASS
+
+PASS: 19 Lean files, 228 standard-only axiom reports, 9 exact calculation scripts, 2 floating-point scripts.
