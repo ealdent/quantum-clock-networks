@@ -724,3 +724,58 @@ video { display:block; width:100%; max-height:70vh; aspect-ratio:16/9; border-ra
   .delay-track i:not(.central) { width:4px; height:4px; }
   .direction-index span { display:block; margin-bottom:4px; }
 }
+
+/* The overview starts with a small, editable model of equation (5). */
+.mask-lab {
+  background:#eef3ea; color:var(--deep); border:1px solid #cfddce;
+  border-radius:16px; padding:clamp(17px,2vw,28px); font-size:14px;
+}
+.mask-top,.mask-answer { display:flex; justify-content:space-between; align-items:baseline; gap:6px 12px; flex-wrap:wrap; }
+.mask-top strong,.mask-answer strong { font:500 clamp(1.36rem,2vw,1.8rem)/1.2 var(--serif); letter-spacing:-.03em; }
+.mask-lab p { color:#425c5b; line-height:1.48; margin:8px 0 14px; }
+.mask-top button,.mask-lab a { text-decoration:underline; text-underline-offset:3px; font-size:13px; }
+#maskGrid { display:grid; gap:6px; grid-template-columns: .85fr repeat(3,1fr) .9fr; align-items:center; text-align:center; }
+#maskGrid span { color:var(--sub); font:12px/1.4 var(--mono); }
+#maskGrid button { border-radius:6px; border:1px solid #bbcdbf; height:32px; background:#fcfdf9; }
+#maskGrid button::before { content:""; display:block; width:8px; height:8px; border-radius:50%; margin:auto; border:1px solid #9cb4a6; }
+#maskGrid button[aria-pressed=true] { background:var(--sea); border-color:var(--sea); }
+#maskGrid button[aria-pressed=true]::before { background:#f9ce95; border-color:#f9ce95; }
+#maskGrid button:hover { outline:2px solid #ac5c2c; }
+.mask-controls { display:flex; justify-content:center; flex-wrap:wrap; gap:7px; margin:17px 0; }
+.mask-controls button { background:#fffefa; border:1px solid #c3d2c7; padding:7px 11px; border-radius:6px; font-size:13px; font-weight:590; }
+.mask-controls button:hover { border-color:currentColor; }
+.mask-answer { border-top:1px solid #c3d2c7; padding-top:15px; }
+.mask-answer span { font:12px var(--mono); color:var(--rust); }
+.mask-answer p { flex:1 0 100%; margin:0 0 10px; }
+.hero h2 { margin-top:16px; }
+.research-paths { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 36px; margin:24px 0; }
+.research-paths section { border-top:2px solid var(--sea); padding:18px 0 0; }
+.research-paths section:nth-child(2n) { border-color:#bb7752; }
+.research-paths section p { font-size:.975rem; line-height:1.57; margin-bottom:9px; }
+.research-paths section a { font-size:.9rem; font-weight:600; }
+.intro+.hero,.hero+.intro { margin-top:clamp(44px,5vw,78px); }
+.topic-block { margin:42px 0; }
+.topic-block h2 { margin-top:10px; }
+.topic-row { display:grid; grid-template-columns:24px 1fr 18px; gap:12px; border-top:1px solid var(--line); padding:18px 0; text-decoration:none; }
+.topic-row>span { font:13px var(--mono); margin-top:6px; color:var(--rust); }
+.topic-row strong { font:600 1.025rem/1.5 var(--sans); }
+.manuscript .topic-row p { color:var(--ink); margin:5px 0; font:15px/1.58 var(--sans); }
+.topic-row small { font:13px var(--sans); }
+.study-evidence { margin:26px 0; }
+.study-evidence p { margin:6px 0; font-size:.97rem; }
+.reader-limit { background:#eef3ea; border-left:3px solid var(--sea); padding:clamp(14px,3vw,30px); margin:28px 0; font:1rem/1.55 var(--sans); }
+.reader-limit h3 { margin-top:0; }
+.reader-limit label { display:block; font-weight:600; margin-bottom:6px; }
+.reader-limit input,.reader-limit select { width:100%; margin-bottom:20px; accent-color:var(--sea); }
+.reader-limit select { color:var(--deep); background:#fffefa; border:1px solid #bbcdbf; border-radius:6px; padding:10px; font:inherit; }
+.reader-limit div { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; border-top:1px solid #bdcfbe; padding-top:14px; }
+.reader-limit strong { color:var(--deep); font:500 1.6rem var(--serif); }
+#detail .manuscript pre { max-width:100%; overflow:auto; }
+#detail .manuscript h2,#detail .manuscript h3 { scroll-margin-top:20px; }
+@media (max-width:700px) {
+  .research-paths { grid-template-columns:1fr; gap:20px; }
+  .mask-lab { margin-top:26px; }
+  .mask-controls button { padding:7px 9px; }
+  .topic-row { grid-template-columns:20px 1fr; gap:9px; }
+  .topic-row>b { display:none; }
+}

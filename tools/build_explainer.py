@@ -12,6 +12,7 @@ import re
 from runpy import run_path
 import subprocess
 
+import frontier_reader
 from verify import ROOT, AUDIT, DIRECTION, checks, integrity, proofs, reference
 
 OUT = ROOT / "explainer"
@@ -493,6 +494,7 @@ def main():
     args = parser.parse_args()
     integrity()
     data = archive()
+    frontier_reader.include(data)
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", r"<\/")
     src = OUT / "src"
     document = (src / "index.html").read_text()
@@ -500,8 +502,15 @@ def main():
                         ("CLOCKLAB", "clock-lab.html"), ("CLOCKJS", "clock-lab.js"),
                         ("READER", "reader.js")]:
         document = document.replace("{{" + token + "}}", (src / name).read_text().rstrip())
+    document = document.replace("/* INSERT FRONTIERS */", (src/"frontiers.js").read_text().rstrip())
     declarations = [d for m in data["modules"] for d in m["declarations"]]
     counts = {
+        "NOTES": len(data["notes"]),
+        "SUPPLEMENT": sum("parent" in m for m in data["modules"]),
+        "NEWNAMES": sum(len(m["declarations"]) for m in data["modules"] if "parent" in m),
+        "CASES": sum(len(g["experiments"]) for g in data["frontiers"]),
+        "RUNS": sum("parent" in c for c in data["checks"]),
+        "REPLAYED": data["replayed"],
         "MANUSCRIPTS": len(data["books"]),
         "PAGES": sum(len(b["pages"]) for b in data["books"].values()),
         "MODULES": len(data["modules"]),

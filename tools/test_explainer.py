@@ -12,11 +12,11 @@ ROOT = Path(__file__).resolve().parents[1]
 DOC = ROOT / "explainer/index.html"
 
 
-def scan_routes(page):
+def scan_routes(page, supplements=False):
     """Render every text view and compare it to the embedded source."""
     for width in (1440, 390, 320):
         page.set_viewport_size({"width": width, "height": 910})
-        report = page.evaluate(r"""width => {
+        report = page.evaluate(r"""([width, supplements]) => {
           const data = JSON.parse(document.getElementById("archive").textContent);
           const paths = new Map(["overview", "evidence", ...Object.keys(data.books)].map(k => [k, {}]));
           for (const p of data.literature) {
@@ -32,6 +32,12 @@ def scan_routes(page):
             book.pages.forEach((p, i) => paths.set(`page/${key}/${i+1}`,
               {title:p.title, parts:{".tex pre":p.tex}}));
           }
+          paths.set("frontiers", {title:"Can a reading establish a history?"});
+          for (const group of data.frontiers) {
+            paths.set(group.route, {title:group.title});
+            for (const e of group.experiments) paths.set(e.route, {title:e.title});
+          }
+          for (const n of data.notes) paths.set(n.route, {title:n.title, parts:{".tex pre":n.source}});
           const callers = new Map();
           for (const m of [...data.modules, ...data.support]) {
             const title = m.path.split("/").pop();
@@ -48,7 +54,7 @@ def scan_routes(page):
           }
           for (const c of data.checks) {
             const title = c.path.split("/").pop();
-            paths.set(`check/${c.book}/${title.split(".")[0]}`, {title,
+            paths.set(c.route || `check/${c.book}/${title.split(".")[0]}`, {title,
               parts:{"h2 + pre":c.output, "details pre":c.source}});
           }
           const main = document.querySelector("#content");
@@ -56,7 +62,11 @@ def scan_routes(page):
           const collect = root => root.querySelectorAll("a").forEach(a => links.add(a.getAttribute("href")));
           collect(document);
           let math = 0, figures = 0, rendered = 0;
+          const newViews = new Set(["overview","frontiers","evidence", ...data.frontiers.map(g=>g.route),
+            ...data.modules.filter(m=>m.parent).flatMap(m=>m.declarations.map(d=>"proof/"+d[0]))]);
           for (const [path, check] of paths) {
+            if (supplements && !newViews.has(path) && !/^(note|case|source\/processed)\//.test(path)
+                && !path.startsWith("check/")) continue;
             if (width === 320 && /^(source|check|proof)\//.test(path)) continue;
             history.replaceState(null, "", "#" + path);
             dispatchEvent(new HashChangeEvent("hashchange"));
@@ -93,11 +103,81 @@ def scan_routes(page):
             if (l.startsWith("#") && !targets.has(l.slice(1).split("?")[0])) throw Error("Unknown " + l);
           }
           return {math, figures, rendered, files:[...links].filter(l => l.startsWith("../"))};
-        }""", width)
+        }""", [width, supplements])
         for link in report.pop("files"):
             assert (DOC.parent / unquote(urlsplit(link).path)).is_file(), f"Missing file {link}"
         print(f"PASS: {width}px, {report['rendered']} views, {report['math']} equations, "
               f"{report['figures']} figures, local links and source comparisons", flush=True)
+
+
+def frontier_studies(page):
+    """Check an independent set-inclusion oracle and paths from findings to evidence."""
+    find = page.locator
+    url = page.url.split("#")[0]
+    page.goto(url+"#overview")
+    expect(find("#maskResult")).to_have_text("A → B → C")
+    find("#maskDial").click()
+    expect(find("#maskCount")).to_have_text("6 of 6 orders")
+    find("#maskDial").click()
+    find("#maskInvert").click()
+    expect(find("#maskResult")).to_have_text("C → B → A")
+    find("#maskCross").click()
+    expect(find("#maskResult")).to_have_text("No order fits")
+    # For a chain the ambiguity is exactly permutations inside ties.
+    counts = page.evaluate("""() => {
+      const cells = Array.from(document.querySelectorAll("#maskGrid button"));
+      let unique = 0, distinct = 0;
+      for (let bits=0; bits<512; ++bits) {
+        cells.forEach((b,i) => {
+          if ((b.getAttribute("aria-pressed")==="true") !== Boolean(bits & (1<<i))) b.click();
+        });
+        const s = [bits&7,(bits>>3)&7,(bits>>6)&7];
+        const nested = s.every(a=>s.every(b=>(a&b)===a || (a&b)===b));
+        const groups = new Set(s).size;
+        const n = nested ? [0,6,2,1][groups] : 0;
+        if (parseInt(document.querySelector("#maskCount").textContent) !== n) throw Error("mask "+bits);
+        distinct += groups===3;
+        unique += n===1;
+      }
+      document.querySelector("#maskReset").click();
+      return [distinct,unique];
+    }""")
+    assert counts == [336,108], counts
+    find("a[href='#frontiers'].primary").click()
+    find("#detail a[href='#library?book=frontiers&type=lean']").click()
+    with (ROOT / "studies/frontiers/lean.tsv").open() as f:
+        count = sum(1 for _ in csv.DictReader(f, delimiter="\t"))
+    expect(find("#resultCount")).to_have_text(f"{count:,} results")
+    page.goto(url+"#overview")
+    find("a[href='#case/clock-emergence/1']").first.click()
+    find("#detail a[href='#proof/StaticCells.existence']").first.click()
+    expect(find("#detail h1")).to_have_text("StaticCells.existence")
+    page.goto(url+"#library?book=clock-emergence&type=note&q=stationary+universe")
+    find('a.hit[href="#note/clock-emergence/Joint-test.md"]').click()
+    expect(find(".manuscript math").first).to_be_visible()
+    page.goto(url+"#note/clock-emergence/activation/witness/README.md")
+    find('.manuscript a[href*="?section="]').first.click()
+    expect(find(".manuscript h2").filter(has_text="Removing conservation")).to_be_in_viewport()
+    page.goto(url+"#check/curve-information/graph_solver")
+    expect(find("#detail h2 + pre")).to_contain_text("41 graph comparisons")
+    page.goto(url+"#library?book=jt-capacity&type=lean&q=OldReader.ceiling")
+    find('a.hit[href="#proof/OldReader.ceiling"]').click()
+    find('.module-scope a[href="#case/jt-capacity/1"]').click()
+    expect(find("#detail .summary")).to_contain_text("Γ")
+    expect(find("#readerScore")).to_have_text("80.0% success")
+    find("#readerPhase").fill("30")
+    expect(find("#readerScore")).to_have_text("65.0% success")
+    find("#readerSpectrum").select_option("0.5,0.5")
+    expect(find("#readerScore")).to_have_text("50.0% success")
+    find("#readerSpectrum").select_option("0.6,0.3,0.1")
+    find("#readerPhase").fill("180")
+    expect(find("#readerScore")).to_have_text("75.0% success")
+    find("#readerSpectrum").select_option("1,0")
+    expect(find("#readerScore")).to_have_text("100.0% success")
+    find("#readerPhase").fill("0")
+    expect(find("#readerScore")).to_have_text("50.0% success")
+    page.goto(url+"#overview")
+    print("PASS: 512 masks, binary reader, filtered search, proof, source note and solver output", flush=True)
 
 
 def direction_paper(page, goto, capture):
@@ -238,6 +318,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find(".summary-link")).to_have_count(14)
     expect(find("#networkScore")).to_have_text("0.603553")
     capture("overview")
+    frontier_studies(page)
     direction_paper(page, goto, capture)
     goto("overview")
     find(".new-work a").last.click()
@@ -2685,6 +2766,9 @@ def run(browser, url, screenshots, all_routes):
     if all_routes:
         goto("overview")
         scan_routes(page)
+    else:
+        goto("overview")
+        scan_routes(page, supplements=True)
     if canceled_media:
         print("Aborted media reads during seeking or page changes:", canceled_media)
     assert not errors, errors

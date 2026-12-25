@@ -2,7 +2,46 @@
   <div class="hero">
     <div>
       <div class="kicker">Research guide <i></i> December 2026</div>
-      <h1>What can clocks agree on?</h1>
+      <h1>Can a clock reveal an order?</h1>
+      <p class="lead">Yes, even in a stationary system. A single clock bit can reveal a unique order among three labs. The same evidence can come from fixed connections, leaving open whether any event actually followed another.</p>
+      <div class="actions">
+        <a class="primary" href="#frontiers">Explore the findings <span>→</span></a>
+        <a class="text-link" href="#case/clock-emergence/1">See the argument</a>
+      </div>
+    </div>
+    <section class="mask-lab" aria-label="Order from three sets">
+      <div class="mask-top"><strong>Three labs, no dates</strong><button id="maskReset">Reset</button></div>
+      <p>Toggle which cells each lab shares. Compare the possible orders with and without a dial reading.</p>
+      <div id="maskGrid"></div>
+      <div class="mask-controls"><button id="maskDial" aria-pressed="true">Hide dial</button><button id="maskInvert">Invert cells</button><button id="maskCross">Try a conflict</button></div>
+      <div class="mask-answer" aria-live="polite">
+        <strong id="maskResult"></strong><span id="maskCount"></span>
+        <p id="maskReason"></p>
+      </div>
+      <a href="#note/clock-emergence/Joint-test.md">Why this works · equation (5) →</a>
+    </section>
+  </div>
+  <div class="strip" aria-label="Collection">
+    <a href="#library?type=page"><strong>{{MANUSCRIPTS}}</strong> manuscripts</a>
+    <a href="#library?type=note"><strong>{{NOTES}}</strong> research notes</a>
+    <a href="#library?type=lean"><strong>{{NAMED}}</strong> Lean results</a>
+    <a href="#library?type=check"><strong>{{CHECKS}}</strong> checks</a>
+  </div>
+  <div class="intro">
+    <div class="kicker">The research in four questions</div>
+    <h2>From a reading to a history</h2>
+    <div class="research-paths">
+      <section><h3>What do clocks agree on?</h3><p>A network can support precise pairwise comparisons that cannot all be made at once. For six sites in a ring, four extra Bell pairs recover the joint score.</p><a href="#cost">Readout and entanglement →</a></section>
+      <section><h3>Where does direction enter?</h3><p>With dates supplied, a six-level clock can hide the sign of its step for ten readings. Without dates, a step promise or the controls themselves can supply order.</p><a href="#direction">Labelled dates</a> · <a href="#clock-emergence">Unordered evidence</a></section>
+      <section><h3>Who could verify a record?</h3><p>Detecting lost coherence, writing a memory and reading it later are different tests. In a reduced gravity model a permanent sign can become nearly unreadable.</p><a href="#internal-observer">Internal controls</a> · <a href="#jt-capacity">Gravity and memory</a></section>
+      <section><h3>What limits a reading?</h3><p>Energy conservation prices the reference needed for a measurement. A separate question asks how much information closely spaced signal states can encode.</p><a href="#time?lab=rank">Reference cost</a> · <a href="#curve-information">Signal geometry</a></section>
+    </div>
+    <div class="resource-links"><a href="#frontiers">{{CASES}} new investigations</a><a href="#literature">Related work</a><a href="#evidence">Verification and limits</a></div>
+  </div>
+  <div class="hero">
+    <div>
+      <div class="kicker">Start with a network</div>
+      <h2>What can clocks agree on?</h2>
       <p class="lead">Three labs share two quantum links. Each pair can measure its phase difference as accurately as a lab holding everything. Add a third link and each pair gets a higher target. Can they still reach those targets together?</p>
       <div class="actions">
         <a class="primary" href="#phase">Start with the proof <span>→</span></a>
@@ -53,16 +92,10 @@
       </figcaption>
     </figure>
   </div>
-  <div class="strip" aria-label="Collection">
-    <a href="#library?type=page"><strong>{{MANUSCRIPTS}}</strong> manuscripts</a>
-    <a href="#library?type=page"><strong>{{PAGES}}</strong> pages</a>
-    <a href="#library?type=lean"><strong>{{NAMED}}</strong> Lean results</a>
-    <a href="#library?type=check"><strong>{{CHECKS}}</strong> checks</a>
-  </div>
   <div class="intro">
     <div class="kicker">Proposed new findings</div>
     <h2>What can clocks and their records tell us?</h2>
-    <p>Explore three working papers, eleven companion notes and the new derivations. Each chapter separates the written argument, the part Lean verifies and what the programs test. Independent review and publication priority remain open.</p>
+    <p>Explore three working papers, eleven companion manuscripts and the new derivations. The <a href="#frontiers">new studies</a> connect them to internal observers, gravity and signal geometry. Each chapter separates the written argument, the part Lean verifies and what the programs test. Independent review and publication priority remain open.</p>
     <p class="new-work"><strong>New Lean proofs</strong>
       <a href="#direction">How long can a clock hide direction?</a>
       <a href="#cost">Six stations need four pairs</a>
@@ -77,7 +110,8 @@
       <a href="#time?lab=memory">Read or change a setting</a>
       <a href="#internal">When does a switch count as a cause?</a>
       <a href="#proof/QuantumMatching.density_matching">Clock matching</a>
-      <a href="#library?type=lean&amp;book=new">All {{ADDED}} results →</a>
+      <a href="#library?book=frontiers&amp;type=lean">{{NEWNAMES}} new study results</a>
+      <a href="#library?type=lean&amp;book=new">{{ADDED}} earlier extensions →</a>
     </p>
   </div>
   <div id="map"></div>
@@ -1023,9 +1057,9 @@
   <h2>Four different kinds of evidence</h2>
   <dl class="terms">
     <dt>Manuscript</dt><dd>All {{PAGES}} pages are represented by sections reflowed from the local LaTeX. Read the source or linked PDF for exact typography, numbering, figures and author notes. The short guides are editorial summaries. The <a href="#ring/1">ring proof</a> adds {{PARTS}} sections and the <a href="#emergence/1">stationary clock study</a> adds {{STEPS}}, separate from the archived pages.</dd>
-    <dt>Formal proof</dt><dd>The collection has {{MODULES}} source modules. Verification uses Lean 4.24.0 with warnings as errors. Checkpoints recompile changed modules and affected dependents. Milestone audits compile every module from source and load them together under <code>--trust=0</code>. The index counts {{NAMED}} named theorems and lemmas, including {{PRIVATE}} private helpers. Of these, {{PURE}} have no axiom dependencies. The rest use subsets of propositional extensionality, classical choice and quotient soundness. No extra axiom or admitted proof was found. The {{LINKS}} links under <strong>Uses</strong> and <strong>Used by</strong> trace connections between named results in the checked declarations.</dd>
-    <dt>Computation</dt><dd>All {{CHECKS}} programs passed. Six reference comparisons differed in final digits. Five are <a href="#library?book=internal&amp;type=check">internal-intervention calculations</a> involving numerical diagonalization or logarithms. The largest absolute change across those five was below 4 × 10⁻¹². The maximum discrepancy printed by <a href="#check/loops/check_swap">check_swap</a> was 4.72 × 10⁻¹⁶ here and 4.16 × 10⁻¹⁶ in the archive, both below 2 × 10⁻¹². Output panels preserve the supplied references. The programs use synthetic data or explicit mathematical inputs.</dd>
-    <dt>Illustration</dt><dd>The diagrams, sliders, two original explorers and three captioned films explain the models. They supply no experimental validation. The films focus on the phase puzzle and simplify the proof.</dd>
+    <dt>Formal proof</dt><dd>The collection has {{MODULES}} source modules. Verification uses Lean 4.24.0 with warnings as errors. Checkpoints recompile changed modules and affected dependents. The original collection and new studies are separate import sets. The <a href="../studies/frontiers/README.md">new audit</a> imports {{SUPPLEMENT}} modules together under <code>--trust=0</code> and replays {{REPLAYED}} logical constants through the kernel. The <a href="../studies/frontiers/replay.json">replay record</a> lists three compiler-generated executable helpers separately. Their logical definitions passed. The {{NEWNAMES}} <a href="#library?book=frontiers&amp;type=lean">new proofs</a> were checked for name conflicts against the original inventory. The <a href="../papers/direction-window/verification/README.md">Paper III release</a> has its own audit. Its extracted declarations are excluded from these counts. The index counts {{NAMED}} named theorems and lemmas, including {{PRIVATE}} private helpers. Of these, {{PURE}} have no axiom dependencies. The rest use subsets of propositional extensionality, classical choice and quotient soundness. No extra axiom or admitted proof was found. The {{LINKS}} links under <strong>Uses</strong> and <strong>Used by</strong> trace connections between named results in the checked declarations.</dd>
+    <dt>Computation</dt><dd>All {{CHECKS}} programs passed. The {{RUNS}} new results reproduced their archived output. Six earlier reference comparisons differed in final digits. Five are <a href="#library?book=internal&amp;type=check">internal-intervention calculations</a> involving numerical diagonalization or logarithms. The largest absolute change across those five was below 4 × 10⁻¹². The maximum discrepancy printed by <a href="#check/loops/check_swap">check_swap</a> was 4.72 × 10⁻¹⁶ here and 4.16 × 10⁻¹⁶ in the archive, both below 2 × 10⁻¹². Output panels preserve the supplied references. The programs use synthetic data or explicit mathematical inputs.</dd>
+    <dt>Illustration</dt><dd>The three-lab example evaluates all six permutations. A cell selected at j but absent at i forces i before j when the dial is visible. Complementing all cells flips the constraints. The diagrams, sliders, two original explorers and three captioned films explain the models. They supply no experimental validation. The films focus on the phase puzzle and simplify the proof.</dd>
   </dl>
   <h2>Browse by study</h2>
   <p>The <a href="#direction">direction paper</a> links 64 results and one check from Relational time. These are already included in the collection totals.</p>

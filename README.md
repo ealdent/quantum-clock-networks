@@ -6,6 +6,12 @@ Working drafts by [Jason Adams](https://github.com/ealdent) on quantum networks,
 
 [Literature and novelty](explainer/index.html#literature) compares the direction window, reference cost, three-clock agreement and distributed ring results with earlier work. It separates the Lean proofs from mathematical deductions that use published theorems.
 
+## Can a clock reveal a history?
+
+Start with the [three-lab experiment](explainer/index.html#overview). Hide the dial and every ranking fits. Restore one bit of dial information and a unique ranking can appear, even in equilibrium. The [counterexample](explainer/index.html#case/clock-emergence/1) identifies exactly where the ordering information entered. It leaves open whether measurement can generate time.
+
+The [new study map](explainer/index.html#frontiers) connects eleven collections on clocks, internal observers, gravity and signals to the earlier work. Follow a finding to its derivation, Lean hypotheses, program and output. The [audit and reproduction guide](studies/frontiers/README.md) explains the separate verification scope of these working notes.
+
 ## Papers
 
 | Paper | Question | Files |
@@ -57,6 +63,6 @@ Can one state show a lamp getting brighter and getting dimmer? [Choose different
 
 Each paper directory has its own README with the commands to run the checks and rebuild the manuscript. Before rebuilding, verify the distributed files from the repository root with `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS. Each paper also includes a local checksum manifest. A rebuilt PDF can have a different hash because of build metadata and TeX versions.
 
-After [installing the verification dependencies](studies/README.md#verification), run `python3 tools/verify.py` to replay the computational checks, compile the study and network paper modules together and compare axiom dependencies, proof links and named results with the [inventory](studies/lean-audit.tsv). The inventory includes intermediate lemmas. Paper III has a [separate Lean verifier](papers/direction-window/formal/README.md). Each chapter explains which claims still rely on the manuscript.
+After [installing the verification dependencies](studies/README.md#verification), run `python3 tools/verify.py` for the earlier studies and network papers. It replays the computational checks, compiles their modules together and compares axiom dependencies, proof links and named results with the [inventory](studies/lean-audit.tsv). Run `python3 tools/verify_frontiers.py` for the [eleven later collections](studies/frontiers/README.md#verification). Both inventories include intermediate lemmas. Paper III has a [separate Lean verifier](papers/direction-window/formal/README.md). Each chapter explains which claims still rely on the manuscript.
 
 The [reviewed version of Paper I before the directory move](https://github.com/ealdent/quantum-clock-networks/tree/1a0daf5dd077a209f3ccfd3b008e9645f20d2b42) preserves the original paths used in [PR #2](https://github.com/ealdent/quantum-clock-networks/pull/2). The directory move itself preserved the manuscript, verification programs, logs and formal proofs.

@@ -4,6 +4,12 @@
 
 These are private research drafts. They include eleven companion manuscripts and a new paper on direction. Chapter 14 follows the earlier study draft. See [Paper III](../papers/direction-window/) for the released version and its separate Lean audit. Each imported folder preserves the supplied sources, checks, logs and original checksum manifest. The chapter numbers below refer to the guide. The manuscript links go to the local PDFs.
 
+## Follow-up studies
+
+The [research map](frontiers/README.md) reconciles eleven later collections, numbered 15–25 in the [guide](../explainer/index.html#frontiers). It connects the order and intervention experiments to the earlier chapters, separates finite clocks from the gravitational models and treats signal geometry as an independent study. Each investigation states what follows from Lean, what depends on a written argument and which physical assumptions are still needed.
+
+The original 21 inputs and the verification totals below describe the earlier work. The later collections have a [separate inventory](frontiers/lean.tsv) and [reproduction command](frontiers/README.md#verification).
+
 ## Which findings belong together?
 
 | Chapter | Study | Relationship and scope |

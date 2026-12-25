@@ -197,7 +197,7 @@
   const rows = [];
   const byRoute = new Map();
   const keys = Object.keys(books);
-  const kinds = {all: "All", guide: "Guides", page: "Pages", lean: "Lean", check: "Checks",
+  const kinds = {all: "All", guide: "Guides", note: "Notes", page: "Pages", lean: "Lean", check: "Checks",
                  media: "Media", source: "Source"};
   const sections = ["Which phase targets can be reached together?",
                     "What information survives a change of clock?",
@@ -223,7 +223,7 @@
     if (byRoute.has(route)) throw Error("Duplicate entry " + route);
     const fresh = (type === "lean" || type === "source") &&
       (target?.m || target)?.path?.startsWith("studies/formal/");
-    if (fresh) note += " · New formal work";
+    if (fresh) note += " · Formal extension";
     const row = {route, book, type, title, text, note, target, fresh};
     rows.push(row);
     byRoute.set(route, row);
@@ -236,7 +236,7 @@
     return link(`library?book=${k}&type=${type}`, label);
   }
   function label(k) {
-    return k ? books[k].short : "Collection";
+    return inquiryTitles.get(k) || (k ? books[k].short : "Collection");
   }
   function pdf(k, n = 1) {
     return `<a href="../${books[k].path}.pdf#page=${n}">PDF ↗</a>`;
@@ -253,6 +253,8 @@
     return `<aside class="module-scope direction-back"><strong>${link("direction", "Clock direction paper")}</strong>
       · ${esc(note)}<div>${pages.map(n => link("page/direction/" + n, "p. " + n)).join(" · ")}</div></aside>`;
   }
+
+  /* INSERT FRONTIERS */
 
   function prepare() {
     const map = $("#map");
@@ -308,7 +310,15 @@
           ${i+1 < keys.length ? link(keys[i+1], $("#chapters a[href='#" + keys[i+1] + "']").textContent.slice(2).trim() + " →") : link("evidence", "Evidence and limits →")}
         </nav>`);
     });
-    $("#inventory").innerHTML = `<table><thead><tr><th>Study</th><th>Manuscript</th><th>Formal results</th><th>Programs</th></tr></thead><tbody>${inventory.join("")}</tbody></table>`;
+    for (const g of data.frontiers) {
+      const count = modules.filter(m => m.book === g.id).reduce((a,m) => a + m.declarations.length, 0);
+      const experiments = checks.filter(c => c.book === g.id).length;
+      const notes = data.notes.filter(n => n.book === g.id).length;
+      inventory.push(`<tr><td>${link(g.id,g.short)}</td><td>${browse(g.id,"note",notes + (notes===1 ? " note" : " notes"))}</td>
+        <td>${browse(g.id,"lean",count+" Lean results")}</td><td>${experiments ? browse(g.id,"check",experiments+(experiments===1?" check":" checks")) : "—"}</td></tr>`);
+    }
+    $("#inventory").innerHTML = `<table><thead><tr><th>Study</th><th>Reading</th><th>Formal results</th><th>Programs</th></tr></thead><tbody>${inventory.join("")}</tbody></table>`;
+    prepareInquiries();
     add("evidence", "", "guide", "Evidence and limits", $("#evidence").textContent, "Verification");
     for (const note of data.literature) {
       const paper = document.createElement("article");
@@ -362,11 +372,11 @@
       for (const dep of row.target.uses) byRoute.get("proof/" + dep).target.usedBy.push(row.title);
     }
     for (const c of checks) {
-      add(`check/${c.book}/${stem(c.path)}`, c.book, "check", filename(c.path),
-          c.scope.purpose + "\n" + c.output + "\n" + c.source, "Program & output", c).direction = !!c.directionPages;
+      add(c.route || `check/${c.book}/${stem(c.path)}`, c.book, "check", filename(c.path),
+          c.scope.purpose + "\n" + c.output + "\n" + c.source, c.parent ? c.path.split("/").slice(2).join("/") : "Program & output", c).direction = !!c.directionPages;
     }
     for (const m of support) {
-      add("source/" + m.path, m.book, "source", filename(m.path), m.source, "Supporting code", m);
+      add("source/" + m.path, m.book, "source", filename(m.path), m.source, m.parent ? "Verification file" : "Supporting code", m);
     }
     for (const e of explorers) {
       const title = e.book === "arrow" ? "Arrow of time explorer" : "Causal order explorer";
@@ -791,6 +801,11 @@
     return `<div class="file-bar"><span>${esc(text)}</span><div>${links}</div></div>`;
   }
   function scope(m) {
+    if (m.scope.case) {
+      const note = m.scope.purpose ? "Reproduced calculation" : "Scope of this investigation";
+      return `<aside class="module-scope"><p>${note} · ${link(m.scope.case,m.scope.title)}</p>
+        ${m.scope.checked ? "<p>"+esc(m.scope.checked)+"</p><p>"+esc(m.scope.outside)+"</p>" : ""}</aside>`;
+    }
     const links = m.scope.pages.map(n => link(`page/${m.book}/${n}`, "p. " + n));
     if (m.scope.part) {
       const {parts, start} = derivations[m.book];
@@ -938,7 +953,8 @@
       if (math.closest("table")) continue;
       const parent = math.closest("p,li,h2,article");
       const wrapped = math.parentElement.classList.contains("long-math");
-      const wide = math.getBoundingClientRect().width > parent.clientWidth - 1;
+      // An inline MathML box can shrink even while its operators extend beyond it.
+      const wide = Math.max(math.scrollWidth, math.getBoundingClientRect().width) > parent.clientWidth - 1;
       if (wrapped !== wide) changes.push([math, wide]);
     }
     for (const [math, wide] of changes) {
@@ -1005,7 +1021,7 @@
   }
   function check(row) {
     const c = row.target;
-    const interpreter = c.path.endsWith(".py") ? "python3 -Werror" : "node";
+    const interpreter = c.parent ? "python3 -I -B -Werror" : c.path.endsWith(".py") ? "python3 -Werror" : "node";
     const drift = c.path.endsWith("check_swap.py") ?
       " The new run printed a maximum error of 4.72e−16. The archived run below printed 4.16e−16. Both pass the 2e−12 tolerance." :
       c.book === "internal" ? " Reference values come from the supplied checks.json. Diagonalization and logarithms can differ in the final digits across platforms." : "";
@@ -1062,16 +1078,16 @@
     const back = lastLibrary ? link(lastLibrary, "← Search results") : "";
     detail.innerHTML = `<div class="crumb">${back}${link(row.book || "overview", label(row.book))}${
       browse(row.book, row.type, kinds[row.type])}</div>`;
-    const guide = row.route.startsWith("literature") ? relatedWork : derivation;
-    ({page:manuscript, guide, lean:proof, source, check, media})[row.type](row);
+    const guide = row.target?.kind ? inquiry : row.route.startsWith("literature") ? relatedWork : derivation;
+    ({page:manuscript, note:researchNote, guide, lean:proof, source, check, media})[row.type](row);
     if (activeTerms.length) {
-      if (row.type === "page" || row.type === "guide") {
+      if (row.type === "page" || row.type === "note" || row.type === "guide") {
         const found = highlight($(".manuscript",detail));
         for (const figure of $$(".figure-text", detail)) {
           const match = activeTerms.every(t => normalize(figure.textContent).includes(t));
           if (match && highlight(figure)) figure.open = true;
         }
-        if (!found && !$(".figure-text[open]",detail) && highlight($(".tex pre", detail))) {
+        if (!found && $(".tex pre",detail) && !$(".figure-text[open]",detail) && highlight($(".tex pre", detail))) {
           $(".tex",detail).open = true;
         }
       }
@@ -1182,7 +1198,8 @@
     const matches = [];
     const counts = Object.fromEntries(Object.keys(kinds).map(k => [k,0]));
     for (const row of rows) {
-      if (filter.value === "new" ? !row.fresh : filter.value && row.book !== filter.value &&
+      if (filter.value === "frontiers" ? !inquiryTitles.has(row.book) :
+          filter.value === "new" ? !row.fresh : filter.value && row.book !== filter.value &&
           !(filter.value === "direction" && row.direction)) continue;
       if (activeTerms.some(t => !row.search.includes(t))) continue;
       counts[row.type]++;
@@ -1247,7 +1264,7 @@
       if (!typing) {
         query.value = params.get("q") || "";
         searchType = Object.hasOwn(kinds,params.get("type")) ? params.get("type") : "all";
-        filter.value = [...keys, "new"].includes(params.get("book")) ? params.get("book") : "";
+        filter.value = [...keys, ...inquiryTitles.keys(), "new", "frontiers"].includes(params.get("book")) ? params.get("book") : "";
       }
       title = "Search the collection";
       lastLibrary = location.hash.slice(1);
@@ -1270,7 +1287,7 @@
     for (const a of $$("#chapters a")) {
       a.removeAttribute("aria-current");
       const active = isLibrary ? (searchType === "media" ? "library?type=media" : "library") :
-        path.startsWith("literature") ? "literature" : k || screen.id;
+        path.startsWith("literature") ? "literature" : path === "frontiers" ? path : k || screen.id;
       if (a.getAttribute("href") === "#" + active) {
         a.setAttribute("aria-current", "page");
         const rect = a.getBoundingClientRect();
@@ -1292,7 +1309,12 @@
     const layout = path === "cost" && sixKey(params.get("layout") || "");
     const cite = row?.type === "page" && params.has("cite") &&
       $$("[data-cite]", detail).find(p => p.dataset.cite === params.get("cite"));
-    if (cite) {
+    const section = params.get("section");
+    const heading = row?.type === "note" && section && $$("h2,h3",detail).find(h =>
+      normalize(h.textContent).replaceAll(" ","-") === section);
+    if (heading) {
+      heading.scrollIntoView({block:"start"});
+    } else if (cite) {
       cite.classList.add("cited");
       cite.scrollIntoView({block:"center"});
     } else if (path === "direction" && params.get("lab") === "delay") {
