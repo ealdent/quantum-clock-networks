@@ -9,14 +9,15 @@ import re
 import subprocess
 
 from scan_proofs import inventory
-from verify_frontiers import GROUPS, OUT, ROOT, SOURCES, digest, files, check_runs
+from verify_frontiers import GROUPS, OUT, ROOT, SOURCES, digest, files, check_runs, location
 
 LABELS = {"clock-emergence": "Order without dates", "internal-observer": "Choice and audit",
           "observer-arrow": "Records and return paths", "black-hole-time": "A first tick",
           "jt-clock-review": "The geometric clock", "jt-observer": "Detecting dephasing",
           "jt-autonomy": "Autonomous comparisons", "jt-memory": "Writing a memory",
           "jt-classical": "Keeping a record", "jt-capacity": "Limits on reading",
-          "curve-information": "Information in signals"}
+          "curve-information": "Information in signals",
+          "clock-record-time": "What the reader selects", "path-capacity": "Optimal signal paths"}
 
 
 # Register each proof-bearing study once for the reader and the source checker.
@@ -50,7 +51,7 @@ def route(key, runs):
         return "note/" + key
     if key in runs:
         return "check/" + key.removesuffix(".py")
-    return "source/processed/" + key
+    return "source/" + location(key).relative_to(ROOT).as_posix()
 
 
 def render_note(source, p, paths, runs):
@@ -117,7 +118,7 @@ def include(data):
     runs = json.loads((OUT/"checks.json").read_text())
     check_runs(paths, runs)
     data["reviews"] = list(reviews(paths, runs))
-    groups = {g["id"]:g for name in ("observers", "gravity", "signals")
+    groups = {g["id"]:g for name in ("observers", "gravity", "signals", "readings")
               for g in json.loads((OUT/(name+".json")).read_text())}
     data["frontiers"] = [groups[k] for k in GROUPS]
     data["replayed"] = sum(json.loads((OUT/"replay.json").read_text())["logical"].values())

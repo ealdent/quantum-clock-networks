@@ -181,7 +181,8 @@ function maskExperiment() {
 const inquiryGroups = [
   ["01", "Order, action and witnesses", "Which observations require a history?", 0,3],
   ["02", "From geometry to a readable record", "What must an observer in a gravity model be able to do?", 3,10],
-  ["03", "Information in quantum signals", "Which differences can any measurement reveal?", 10,11]
+  ["03", "Information in quantum signals", "Which differences can any measurement reveal?", 10,11],
+  ["04", "Reading a clock and sending a message", "What changes when we choose what to read?", 11,13]
 ];
 const inquiryTitles = new Map(data.frontiers.map(g => [g.id,g.short]));
 function prepareInquiries() {
@@ -224,6 +225,8 @@ function inquiryMap() {
     <p><strong>${link("emergence/743","Can a clock make the order permanent?")}</strong> Try writing two copies of an early or late reading. Undo one, then both. A new test separates a preassigned order from a reversible record, with a ${link("emergence/747","stationary counterexample")} to a stronger claim about the origin of time. Then ${link("emergence/748","try a local command")} with no external schedule.</p>
     <div class="scope"><h3>What appears new here?</h3>
     <ul>
+      <li>${link("clock-record-time","A cycle or two independent switches.")} Two ways of reading the same stationary state give incompatible rules for composing the answers. The test separates a static quantum source from a prewritten list of answers.</li>
+      <li>${link("path-capacity","How many distinct signals?")} An exact rational calculation places a limit on when two signals suffice. The draft argues that every optimum uses only finitely many.</li>
       <li>${link("case/clock-emergence/1","Agreement without a sequence.")} Switch responses and distances between probes can agree on one ranking because both depend on the same fixed connections. A test of either one can miss that shared cause.</li>
       <li>${link("case/observer-arrow/8","Two displays can pick a direction together.")} In a four-spin model, either display alone leaves the two directions tied. Matching signs select one order and opposite signs select its reverse. This preference survives even with no transmission along the path.</li>
       <li>${link("case/jt-capacity/1","A stable bit can become unreadable.")} In the reduced gravity model, the spectrum of the reader’s old memory and the remaining gravitational phase jointly limit success. Even an arbitrarily long future along the exterior branch need not give a good readout.</li>
@@ -247,7 +250,9 @@ const crossLinks = {
   "jt-memory":["jt-autonomy","jt-classical"],
   "jt-classical":["jt-memory","jt-capacity"],
   "jt-capacity":["jt-classical","curve-information","dimension"],
-  "curve-information":["jt-capacity","time","direction"]
+  "curve-information":["jt-capacity","time","direction","path-capacity"],
+  "clock-record-time":["clock-emergence","internal-observer","observer-arrow","time"],
+  "path-capacity":["curve-information","dimension","time"]
 };
 function investigationLinks(items) {
   if (!items.length) return "";

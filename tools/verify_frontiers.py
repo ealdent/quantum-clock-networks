@@ -1,4 +1,4 @@
-"""Audit the undated-clock, observer, gravity and signal supplements with Lean 4.24."""
+"""Audit the archived clock, observer, gravity and signal studies and their Lean extensions."""
 from __future__ import annotations
 
 import argparse
@@ -13,13 +13,21 @@ import shutil
 import sys
 import tempfile
 
-from verify import ROOT, LAKE, AUDIT, IMPORT, run, inventory, reported_axioms
+from verify import ROOT, LAKE, AUDIT, IMPORT, run, inventory, reported_axioms, compile_ordered
 
 OUT = ROOT / "studies/frontiers"
 SOURCES = ROOT / "processed"
 GROUPS = ("clock-emergence", "internal-observer", "observer-arrow", "black-hole-time",
           "jt-clock-review", "jt-observer", "jt-autonomy", "jt-memory",
-          "jt-classical", "jt-capacity", "curve-information")
+          "jt-classical", "jt-capacity", "curve-information", "clock-record-time", "path-capacity")
+
+# Keep original collections byte-for-byte intact. Within each study, files
+# under extensions/ are new proofs kept separately in studies/frontiers.
+def location(key):
+    parts = Path(key).parts
+    if parts[1] == "extensions":
+        return OUT / parts[0] / Path(*parts[2:])
+    return SOURCES / key
 
 
 def files(root=SOURCES):
@@ -30,6 +38,11 @@ def files(root=SOURCES):
                 raise SystemExit(f"Unexpected link in study sources: {p}")
             if p.is_file() and p.name != ".DS_Store" and "__pycache__" not in p.parts:
                 paths[p.relative_to(root).as_posix()] = p
+        for p in sorted((OUT / group).glob("*.lean")):
+            key = f"{group}/extensions/{p.name}"
+            if p.is_symlink() or key in paths or p != location(key):
+                raise SystemExit(f"Invalid study extension {p}")
+            paths[key] = p
     return paths
 
 
@@ -84,8 +97,12 @@ def environment(tmp, sources):
 def compile_modules(tmp, sources, jobs):
     lean, env = environment(tmp, sources)
     command = [lean, "--trust=0", "-DwarningAsError=true"]
-    def build(item):
-        key, path = item
+    by_module = {module(key): key for key in sources}
+    if len(by_module) != len(sources):
+        raise SystemExit("Module name collision")
+    def build(name):
+        key = by_module[name]
+        path = sources[key]
         target = tmp.joinpath(*module(key).split(".")).with_suffix(".lean")
         target.parent.mkdir(exist_ok=True, parents=True)
         target.write_bytes(path.read_bytes())
@@ -94,8 +111,7 @@ def compile_modules(tmp, sources, jobs):
         output = run([*command, "-o", str(target.with_suffix(".olean")), str(target)], tmp, env)
         print("Checked", key, flush=True)
         return output
-    with ThreadPoolExecutor(jobs) as pool:
-        outputs = list(pool.map(build, sources.items()))
+    outputs = compile_ordered({module(k): p for k, p in sources.items()}, build, jobs)
     return command, env, outputs
 
 
@@ -109,7 +125,12 @@ def experiments(paths, jobs):
                MKL_NUM_THREADS="1", VECLIB_MAXIMUM_THREADS="1")
     scripts = programs(paths)
     def execute(p):
-        return run([sys.executable, "-I", "-B", "-Werror", p.name], p.parent, env).strip()
+        cmd = [sys.executable, "-I", "-B", "-Werror", p.name]
+        if p == SOURCES / "path-capacity/search.py":
+            probe = run([*cmd, "1.44036603428", "--max-n", "5", "--starts", "6"], p.parent, env)
+            if probe.strip() != paths["path-capacity/probe.txt"].read_text().strip():
+                raise SystemExit("Multistart probe differs from the archived encoding")
+        return run(cmd, p.parent, env).strip()
     with ThreadPoolExecutor(jobs) as pool:
         results = dict(zip(scripts, pool.map(execute, scripts.values())))
     print(f"PASS: {len(results)} experiments", flush=True)
@@ -130,7 +151,8 @@ def check_runs(paths, results):
     if set(results) != set(programs(paths)):
         raise SystemExit("Experiment list changed")
     for key, text in results.items():
-        reference = paths[archive_key(paths, key)].read_text()
+        log = "path-capacity/candidates.txt" if key == "path-capacity/search.py" else archive_key(paths, key)
+        reference = paths[log].read_text()
         if not text or f"\n{text}\n" not in f"\n{reference}\n":
             raise SystemExit(f"Check output differs in {key}:\n{text}")
 
@@ -145,6 +167,10 @@ def check_reports(paths, sources, outputs):
         reports = list(reported_axioms(output))
         if len(reports) != sources[key].read_text().count("#print axioms "):
             raise SystemExit(f"Missing axiom report: {key}")
+        if "/extensions/" in key:
+            if reports:
+                raise SystemExit(f"Unexpected archived report in new proof {key}")
+            continue  # New proofs are inspected by ProofAudit and kernel replay.
         archive = archive_key(paths, key)
         actual.update((archive, r) for r in reports)
     if actual != expected or not expected:

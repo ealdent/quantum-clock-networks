@@ -1,0 +1,109 @@
+[
+  {
+    "id": "clock-record-time",
+    "title": "Can the same clock tell two different kinds of time?",
+    "takeaway": "Keep four qubits fixed. One way of reading the clock gives a four-step cycle on the two probes. A second gives two independent switches. The choice changes how the answers fit together. Neither experiment shows the clock visiting those answers in succession.",
+    "relation": "Extends the studies of records and internal observers. Here a reader chooses how to measure two clock qubits already paired with the probes. Compare this with intervening on separately supplied clocks and meters, where independence of preparation can exclude a stationary fit.",
+    "status": "The strongest question is which claims survive a change of reader. A shared list of ready-made answers fails in a trusted test, yet the quantum source itself is stationary. Reading out the transformation while staying inside the original allowed space is a different requirement.",
+    "experiments": [
+      {
+        "dir": ".",
+        "files": [
+          "Time.md",
+          "Clock.lean",
+          "check_clock.py"
+        ],
+        "title": "Cycle, two switches or a prewritten answer?",
+        "finding": "The cycle takes four applications to return to its starting point. Every nontrivial pair of flips returns in two. A prewritten list of probe states with setting-dependent labels scores at most 92.68% on average in the two-reader test. The stationary paired state scores 100%.",
+        "argument": "Check how each requested transformation acts on two named probes. Split the scoring test according to the sign of the second probe. In one half the readers ask the same question. In the other they ask incompatible qubit questions. Their two best biases fit in a unit disk.",
+        "lean": "ClockRead.cycle_double and ClockRead.grid_double distinguish composition laws. ClockRead.no_common_step and ClockRead.primitive_overlap compare the two cyclic calibrations. ClockRead.archive derives the mean ceiling from the disk inequalities.",
+        "limits": "The score uses trusted joint projections on a probe and its reference. A common classical list is a restriction on stationary models. One cannot infer the passage of time or an independent duration from these questions."
+      },
+      {
+        "dir": ".",
+        "files": [
+          "Sector.md",
+          "Geometry.lean"
+        ],
+        "title": "How much of the encoded state can a perfect readout preserve?",
+        "finding": "On the entangled calibration test a perfect report leaves at most one quarter of the weight in the original four-dimensional space where the clock and probes match. With the original space preserved exactly, the target score is at most one quarter.",
+        "argument": "Project the same possible output onto the target and the allowed space in two separate tests. Their angle constrains the two probabilities. Changing the allowed space or storing the report outside changes the comparison.",
+        "lean": "SectorGeometry.angle proves a projection inequality for three unit vectors. ClockRead.mandated_loss gives the perfect-score implication after the overlap bound.",
+        "limits": "The 75% refers to failing a sector test on this output, with every label counted. It does not mean a conservation law fails with that probability. Channel tomography alone can admit a stationary realization."
+      },
+      {
+        "dir": ".",
+        "files": [
+          "Record.md",
+          "Record.lean",
+          "check_record.py"
+        ],
+        "title": "Where must a readable bit live?",
+        "finding": "Two readings stand for a bit and two more test its superpositions. If the entire exterior sees the same state for all four, the memory can distinguish the bit perfectly. In a separate test of a calibrated space, a perfect binary read with repair on the complement costs at least 7/16 of the sector weight.",
+        "argument": "The two extra probes determine both parts of the cross term. Its vanishing forces orthogonal memory supports. For the repair problem the clock marginal must be fixed on every superposition. That condition restricts how much weight can return.",
+        "lean": "ReadCost.twoProbes checks scalar cancellation, Repair.binary_overlap and Repair.loss bound the scalar return expression. Capacity.component_scaled checks a projected-branch identity.",
+        "limits": "The exact four-reading geometry, the entire exterior, and the specified actions matter. The 7/16 cost is for a binary report on a different encoding from the four-transformation test."
+      },
+      {
+        "dir": ".",
+        "files": [
+          "Controls.md",
+          "Exchange.lean"
+        ],
+        "title": "Does loss of interference prove that a record exists?",
+        "finding": "Two instruments can disturb the clock in exactly the same way and leave quite different information in the memory. A failed attempt to reverse an influence can also reflect which states and controls were available.",
+        "argument": "Keep the visibility fixed while turning a mixed memory in different directions. For the influence test, expand opposite rotations of binary observables and compare the resulting commutators on the same input.",
+        "lean": "ExchangeTest.opposite proves the sign reversal. ExchangeTest.same_unread and ExchangeTest.same_leakage compare matched disturbances. RecordFloor.floor assumes two spectral bounds from the written derivation.",
+        "limits": "The reverse comparison requires physically accessible controls. A statement about one reduced memory need not hold for a larger system containing its purification."
+      }
+    ]
+  },
+  {
+    "id": "path-capacity",
+    "title": "How many distinct messages make the best use of a quantum path?",
+    "takeaway": "A transmitter can vary a quantum state along a path of fixed angular length. Should it use a continuum of positions, or only a few? The draft argues that a finite set always wins. A concrete three-state code already beats every binary code at 1.44036603428 radians.",
+    "relation": "Extends the signal study’s short-path bound and approximation by finite alphabets. Length is the sum of angles traveled between states. It is a budget for distinguishability. Converting it to seconds would require an independent dynamical law.",
+    "status": "The numerical crossing near 1.440366034278 compares two candidate families. The rational certificate gives a strict upper bound on how long binary codes can remain best. The exact global transition and the next winning alphabet size remain open.",
+    "experiments": [
+      {
+        "dir": ".",
+        "files": [
+          "Proof.md",
+          "Flux.lean",
+          "Bound.lean"
+        ],
+        "title": "Could an optimum need infinitely many messages?",
+        "finding": "The draft assigns the same positive share of a finite variance to each interior signal and half a share to either endpoint. An infinite alphabet would exhaust that budget. A turn through angle φ assigns mass a(1 − cos φ), where a is the mass at either end.",
+        "argument": "Start at the first endpoint. On a shortest arc the contact function returns to zero with its slope reversed. At the next contact it must jump to turn back down. Repeat until the variance budget runs out.",
+        "lean": "PathFlux.next_zero checks the slope reversal, PathFlux.contact_forced forces a positive mass from a jump, PathFlux.turn_cost computes its cost, and PathCount.count_bound uses the supplied spectral estimates.",
+        "limits": "The passage from arbitrary priors to this contact law needs the variational and operator arguments in the note. The resulting linear upper bound is too large to use for enumeration."
+      },
+      {
+        "dir": ".",
+        "files": [
+          "Green.lean",
+          "Crossing.lean",
+          "certificate.py"
+        ],
+        "title": "Where do two messages cease to be enough?",
+        "finding": "Two equal endpoint messages attain the optimum through approximately 1.22427 radians by the earlier spectral comparison. At 1.44036603428 radians the explicit triple wins by more than 10⁻¹³ nats. The draft argues that once binary coding loses, it cannot return.",
+        "argument": "A positive kernel controls the slope of the best achievable information. A rational calculation bounds the trigonometric functions, roots and logarithms for a feasible triple. It also treats 158 short intervals used in a longer-path estimate.",
+        "lean": "PathGreen.rayleigh bounds the positive eigenvalue. PathCrossing.strict_transition gives the strict scalar slope comparison under its hypotheses. The rational certificate is a separate calculation.",
+        "limits": "The proof of one final transition uses compactness, first variations, regularity and global comparison beyond these lemmas. A strict advantage at one length does not locate the first change exactly."
+      },
+      {
+        "dir": ".",
+        "files": [
+          "search.py",
+          "candidates.txt",
+          "probe.txt"
+        ],
+        "title": "Which candidate codes survive a numerical check?",
+        "finding": "At 1.43 radians the binary candidate wins the pairwise comparison. At 1.45 the three-signal candidate wins. Going to four signals can require unequal angles even in a reflection-symmetric solution.",
+        "argument": "Exponentiate a tridiagonal matrix and solve for weights and neighboring angles consistent with the resulting matrix. Reconstruct the vectors, then check the entropy, total length, tangent identities and spectrum. The separate probe uses six starts per size up to five signals.",
+        "lean": "PathCount.edge_energy checks the cancellation for one edge. Solving the nonlinear equations is a floating-point computation.",
+        "limits": "The search can miss solutions. Here stationary means satisfying the equations for a candidate optimum. It has no connection to a clock state remaining unchanged under a Hamiltonian."
+      }
+    ]
+  }
+]

@@ -39,6 +39,10 @@
     "Frontiers.clock_emergence.selection.Selection": 24,
     "Frontiers.clock_emergence.selection.Symmetry": 8,
     "Frontiers.clock_emergence.selection.Visibility": 5,
+    "Frontiers.clock_record_time.Clock": 31,
+    "Frontiers.clock_record_time.Exchange": 5,
+    "Frontiers.clock_record_time.Geometry": 2,
+    "Frontiers.clock_record_time.Record": 13,
     "Frontiers.curve_information.Domination": 4,
     "Frontiers.curve_information.Fourier": 7,
     "Frontiers.curve_information.Gaussian": 10,
@@ -119,6 +123,10 @@
     "Frontiers.observer_arrow.orientation.Overlap": 14,
     "Frontiers.observer_arrow.orientation.Return": 45,
     "Frontiers.observer_arrow.witness.Wire": 14,
-    "Frontiers.observer_arrow.witness.Witness": 10
+    "Frontiers.observer_arrow.witness.Witness": 10,
+    "Frontiers.path_capacity.Bound": 4,
+    "Frontiers.path_capacity.Crossing": 11,
+    "Frontiers.path_capacity.Flux": 6,
+    "Frontiers.path_capacity.Green": 13
   }
 }

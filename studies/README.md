@@ -6,7 +6,7 @@ These are private research drafts. They include eleven companion manuscripts and
 
 ## Follow-up studies
 
-The [research map](frontiers/README.md) reconciles eleven later collections, numbered 15–25 in the [guide](../explainer/index.html#frontiers). It connects the order and intervention experiments to the earlier chapters, separates finite clocks from the gravitational models and treats signal geometry as an independent study. Each investigation states what follows from Lean, what depends on a written argument and which physical assumptions are still needed.
+The [research map](frontiers/README.md) reconciles thirteen later collections, numbered 15–27 in the [guide](../explainer/index.html#frontiers). It connects the order and intervention experiments to the earlier chapters, separates finite clocks from the gravitational models and treats signal geometry as an independent study. Each investigation states what follows from Lean, what depends on a written argument and which physical assumptions are still needed.
 
 The [two-tick experiment](../explainer/index.html#emergence/743) is a follow-up in the formal extension of Chapter 04. It connects the three-lab and internal-observer studies to a published order inequality. The [proof map](formal/README.md#reversing-a-clock-record) includes a definite-order simulation, a calibration test and a stationary counterexample. Its six modules and the seven for the [local version](../explainer/index.html#emergence/748) are in the main inventory. The [local proof map](formal/README.md#operating-the-clock-from-inside) covers an autonomous walk and a stationary comparison.
 
