@@ -1,0 +1,8 @@
+40,000 integer budget and power checks, including setting-count jumps.
+Bell clock pairs     settings    guaranteed    computed     stationary ceiling
+              32            4       0.00000    0.876678     0.437500
+             128            4       0.00000    0.997323     0.437500
+             512            4       0.75000    >.999999     0.437500
+             800            5       0.75000    >.999999     0.360000
+            1152            6       0.75000    >.999999     0.305556
+             704            8       0.27273    0.999822     0.234375

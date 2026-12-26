@@ -2,6 +2,8 @@
 
 **Yes, with one trusted local measurement each.** The source can supply both switches, entangle them with each other and entangle them with the rest of the apparatus. Lina and Max measure their own switches in a complementary basis before using them. They keep **every** result. The settings are now independent and uniformly distributed. Their input need never have had that property.
 
+The [memory test](MEMORIES.md) checks when an actual recording device achieves this. Even an unknown classical starting position works. An untrusted quantum memory can defeat the experiment.
+
 This is a way a measurement can **create independence** in the experiment. The calculation already distinguishes the first operation from the next. It does not explain why one follows the other.
 
 ## How a single switch works

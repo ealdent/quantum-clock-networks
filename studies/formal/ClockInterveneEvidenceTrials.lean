@@ -54,7 +54,7 @@ theorem subset [NeZero m] (h : covers R S c) (v : Invariant (H+K) S) (s : State 
 
 open Bridge
 
-theorem bell_trials (X : Type) [Fintype X] [Nonempty X] {τ : Table B} (s : State τ) (F : B → ℝ) :
+theorem bell_trials (X : Type) [Fintype X] [Nonempty X] [DecidableEq X] {τ : Table B} (s : State τ) (F : B → ℝ) :
     let H := energySum X (Bridge.west bellLaw)
     let K := energySum X (Bridge.east bellLaw)
     ∃ S, State S ∧ Invariant (H+K) S ∧

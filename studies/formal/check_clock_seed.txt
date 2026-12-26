@@ -1,0 +1,8 @@
+2 levels, 6 settings each, minimum shared values 3.
+  Peak 0.25000000. Lean lower bound on a missed rate 0.04166667.
+3 levels, 10 settings each, minimum shared values 5.
+  Peak 0.11111111. Lean lower bound on a missed rate 0.00740741.
+6 levels, 22 settings each, minimum shared values 11.
+  Peak 0.02777778. Lean lower bound on a missed rate 0.00042088.
+Agreed on all settings and four answers for 2 through 12 levels.
+Exact common shift check on a nonuniform spectrum including a sqrt(2) gap.

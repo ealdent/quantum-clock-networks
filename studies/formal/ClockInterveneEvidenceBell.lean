@@ -56,7 +56,7 @@ theorem occupied (x y : X → Pair) (h : series X bell x y ≠ 0) :
   exact fun z => h (prod_eq_zero (mem_univ i) z)
 
 omit [Fintype X] in
-theorem variance_count (X : Type) [Fintype X] :
+theorem variance_count (X : Type) [Fintype X] [DecidableEq X] :
     moment (series X bell) (fun v => ((count v).val:ℝ)-Fintype.card X/2) =
       (Fintype.card X:ℝ)/4 := by
   have b : State bell := Collective.BellLine.normalized
@@ -77,7 +77,7 @@ theorem variance_count (X : Type) [Fintype X] :
 The same source bounds every positive joint test, including ones with
 arbitrary independent meter and command systems. -/
 omit [Fintype X] in
-theorem bell_bound (X : Type) [Fintype X] [Nonempty X] :
+theorem bell_bound (X : Type) [Fintype X] [Nonempty X] [DecidableEq X] :
     ∃ S, State S ∧ Invariant (clockEnergy X) S ∧
       covers (series X bell) S (4 * Real.sqrt (Fintype.card X)) := by
   have h : 1 ≤ Real.sqrt (Fintype.card X) := by

@@ -37,6 +37,8 @@ The [decision score](../../explainer/index.html#proof/ClockNetwork.Intervene.Vis
 
 Suppose both meters already exist, sit outside the turns and may be correlated with the clocks. Start with the proposed state and remove only the entries between different **total** energies. The result is stationary. This operation, called pinching, commutes with every turn. Each allowed comparison is insensitive to the removed entries. The choice registers can be prepared independently exactly as before. [The very same replacement](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Decision.Internal.simultaneous) works for all diagonal turns, both choices of when to read the labels and every fixed conserving detector on that system.
 
+Even a [finite shared random number](SHARED.md) suffices to prepare that replacement for product sources. A finer scan gives the exact number of values for equally spaced clocks.
+
 This changes something testable **if one can enforce new preparations**. For two or more levels [every such stationary fit must correlate clocks with meters](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Decision.Internal.cannot_be_independent) when they are the only systems and the meters are outside the turns. If their input were a product, stationarity would force the clocks alone to be stationary. Turning both by the same amount would leave the joint state unchanged. That contradicts the two different probabilities.
 
 ## Can independence be checked locally?

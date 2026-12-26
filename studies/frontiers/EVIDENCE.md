@@ -12,6 +12,8 @@ of the same positive result. The [Lean theorem](../../explainer/index.html#proof
 
 For example, 704 clock pairs and 704 meter pairs suffice for the [eight-choice calculation](DECISION.md) with $p$ about 99.98%. Every stationary supplier is below 23.44% for that particular test. The lower bound above guarantees that **some** stationary supplier still passes with probability at least 0.94%. The two bounds answer different questions. Neither number is the probability that a stationary explanation is true.
 
+**Is this scale achievable?** [Yes, using four local comparisons](ACCURACY.md). The matching guarantee holds for every sufficiently large integer budget at a fixed required chance of accepting the proposed source.
+
 ## Why repetition needs care
 
 A supplier can prepare a whole bank in a stationary state even when the proposed clocks are independent copies. Removing coherence **between different total energies of the bank** preserves coherence between distinct assignments of the same energy. Treating each trial as an independent attempt by the stationary supplier would miss these correlations. Multiplying a per-trial error rate is unwarranted unless independence or a conditional bound has been established separately.
