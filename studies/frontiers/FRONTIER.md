@@ -6,6 +6,20 @@ A supplier prepares a clock for Lina and a clock for Max. A second supplier inde
 
 This is a single trial, including failures. The observers can compare records. There is no assumed clock reading supplied from outside. An energy basis and control over comparisons inside degenerate energy spaces are trusted. The suppliers must obey the same independence rule in both hypotheses.
 
+## Does anyone have to read the clock early?
+
+**No.** The observers can each store a label reversibly and wait to read it until the end. Or they can undo both interactions before anyone reads a label. Then even an outside system entangled with the input is left exactly as it was. These are different experiments. Undoing the storage also removes the evidence.
+
+Give each person a private memory with the same energy for every position. Initialize it at a known position $b$. For the local projectors $P_r$ described below use
+
+$$
+ W=\sum_r P_r\otimes S_{br},
+$$
+
+where $S_{br}$ exchanges positions $b$ and $r$. Orthogonal projectors remove all cross terms in $W^2$. The surviving swaps square to the identity and the projectors sum to the identity. Thus $W$ is [unitary](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Frontier.Pointer.unitary) and [undoes itself](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Frontier.Pointer.self_inverse). [Both local interactions conserve energy](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Frontier.Pointer.both_local), and the combined operation [factors across the two labs](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Frontier.Pointer.factors). Neither lab needs the other label.
+
+Reading the memory at the end gives the [same probabilities](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Frontier.Pointer.records) as measuring the projectors directly. Lean checks even the [unnormalized state of a spectator](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Frontier.Pointer.branch) for each outcome. This preserves the [entire optimal detection curve](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Frontier.Pointer.stored). No early irreversible reading is needed. The argument assumes a blank memory, controlled interactions and a specified order of operations. It gives no way to undo a copy that has escaped the observers' control.
+
 ## Calculate the limit
 
 The clock pair is in the uniform superposition of $|i,i\rangle$ over its $a$ energy levels. The meter pair is independently prepared in the corresponding state over $b$ levels. [Regrouping by laboratory](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Frontier.independent) gives a uniform superposition of $|x\rangle_L |x\rangle_R$ over all $N=ab$ local configurations $x=(i,j)$. Write $g(x)=h_i+k_j$ for the local energy. For each distinct sum $s$ let $m_s$ be the number of configurations with that energy. The individual spectra may differ. Assume neither individual spectrum has repeated levels. The sums may repeat in any pattern.
@@ -79,3 +93,6 @@ The fixed readout matters for the question of passage. The optimal evidence in t
 * [Optimize over joint tests](../../explainer/index.html#source/studies/formal/ClockInterveneFrontierOptimal.lean)
 * [Compare with adaptive experiments](../../explainer/index.html#source/studies/formal/ClockInterveneFrontierAdaptive.lean)
 * [Include the memory and other equipment](../../explainer/index.html#source/studies/formal/ClockInterveneFrontierAncilla.lean)
+* [Build a reversible memory](../../explainer/index.html#source/studies/formal/ClockInterveneFrontierPointer.lean)
+* [Read the memory at the end](../../explainer/index.html#source/studies/formal/ClockInterveneFrontierTerminal.lean)
+* [Reach the optimum with two reversible interactions](../../explainer/index.html#source/studies/formal/ClockInterveneFrontierTandem.lean)

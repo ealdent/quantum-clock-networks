@@ -262,6 +262,9 @@ def intervention_tests(page, goto, capture):
             assert math.isclose(cap,(2*s-1)/(s*s),rel_tol=.005)
     prefix = "ClockNetwork.Intervene.Visibility."
     for section, symbol in [("questions","Menu.internal_test"),("questions","Menu.forbidden"),
+                            ("nearest","Menu.Bell.threshold"),("nearest","Menu.preselect"),
+                            ("frontier","Frontier.Pointer.stored"),("frontier","Frontier.Pointer.self_inverse"),
+                            ("design","Frontier.six_optimal"),("design","Frontier.asymptotic"),
                             ("renew","Decision.Internal.Renew.exactly_when"),
                             ("memories","Decision.Internal.Renew.arbitrary_writer"),
                             ("shared","Decision.Seed.minimum"),
@@ -274,7 +277,8 @@ def intervention_tests(page, goto, capture):
         find(f'.module-scope a[href="#review/{section}"]').first.click()
         expect(find("#detail .manuscript")).to_be_visible()
     for query, key in [("six+buttons","questions"), ("shared+values","shared"),
-                       ("unknown+classical+position","memories")]:
+                       ("unknown+classical+position","memories"),
+                       ("different+design+tie","design")]:
         goto("library?q="+query)
         find(f'a.hit[href="#review/{key}"]').click()
         expect(find("#detail .manuscript mark").first).to_be_visible()

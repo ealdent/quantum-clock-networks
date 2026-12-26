@@ -3312,6 +3312,9 @@ time	ClockInterveneFrontierTie	3,11,12,13	Equality holds exactly when every cell
 time	ClockInterveneFrontierRigidity	3,11,12,13	Even one tie before saturation forces equal steps of a common size.	At least two levels in each list.
 time	ClockInterveneFrontierGrowth	3,11,12,13	The cube of the optimal false-alarm limit times d squared tends to two thirds.	A square grid of ordered levels.
 time	ClockInterveneFrontierScale	3,11,12,13	Optimal equal-prior error times d to the two-thirds power tends to the cube root of 9/32.	Uniform independent pair sources, including threshold ties.
+time	ClockInterveneFrontierPointer	3,11,12,13	A projective measurement controls a neutral memory by self-inverse permutations.	Finite projective outcomes. Undo assumes no inaccessible copy.
+time	ClockInterveneFrontierTerminal	3,11,12,13	Each record has the intended probability and conditional state on any spectator.	The neutral memory begins in a known blank position.
+time	ClockInterveneFrontierTandem	3,11,12,13	Separate local unitaries attain the full curve with delayed reading or undo the storage exactly.	Readout and erasure are alternative uses of the two memories.
 time	ClockOverlapSlope	3,11,12,13,14	Derives the single failed bond from a common pad and implications on ordinary bonds.	The implication uses the spatial convention fixed by the marked bond.
 time	ClockOverlapPad	3,11,12,13,14	Shows every old legal pair has exactly one compatible common left pad.	Replaces the old free left pads. Both spatial alignments remain available.
 time	ClockOverlapPadWorld	3,11,12,13,14	Realizes every lamp alternative after tying the left pad to the flags.	Both flag strings are fixed. The right pad is still free.
