@@ -6,6 +6,20 @@ The [direction paper](../direction-window/README.md) uses the clock results belo
 
 The [literature review](RELATED_WORK.md) gives precedents, deductions and remaining questions for the observation window, measurement cost, three-clock agreement and ring readout. Its [searchable version](../../explainer/index.html#literature) links each comparison to the relevant proofs.
 
+## Independent interventions
+
+[Begin with two people and a clock each](../frontiers/LINK_RECORDS.md) · [Try the prediction](../../explainer/index.html#review/links) · [Read the comparison of claims](../frontiers/REVIEW.md)
+
+| Question | Study | Lean entry points |
+|---|---|---|
+| Can local records exclude all stationary inputs at the handoff? | [Two bits per link](../frontiers/LINK_RECORDS.md) | [Agreement and sharp error](ClockInterveneReadLinks.lean) · [Ten-level obstruction](ClockInterveneTenRungs.lean) |
+| When can a stationary source imitate independent preparations? | [Memory spectrum](../frontiers/CARRIER.md) | [Capacity](ClockInterveneCapacity.lean) · [Surviving labels](ClockInterveneMarked.lean) |
+| Does the observed agreement require independent pairs? | [Four settings](../frontiers/PAIRING.md) | [Correlation](ClockInterveneCorrelation.lean) · [Swap](ClockInterveneSwap.lean) |
+| What remains after attempting to undo a reading? | [Repeated comparison](../frontiers/RETURN.md) | [Loss](ClockInterveneRetention.lean) · [Reversal](ClockInterveneEcho.lean) |
+| Is it the start or the reported state that is stationary? | [Relay](../frontiers/RELAY.md) · [Two-site test](../frontiers/CONTACT.md) | [One read](ClockInterveneOneRead.lean) · [Two-site scores](ClockInterveneSharp.lean) |
+
+From the root, run `python3 tools/verify_clock_interventions.py --jobs 3` with the same pinned dependencies as above. This focused clean check repeats the numerical experiments, recompiles every `ClockIntervene*` module and its project imports in isolation, checks the joint proof inventory and replays the safe declarations over the external imports. Repeated identical equation theorems are checked again under fresh names. The report identifies generated unsafe recursion code omitted from logical replay and requires its safe parent. The check establishes the formal implications. It cannot certify the physical wiring of an experiment.
+
 ## Reversing a clock record
 
 [Try the experiment](../../explainer/index.html#emergence/743) · [Read the literature comparison](../../explainer/index.html#literature/44) · [Numerical check](check_clock_order_echo.py) · [Expected output](check_clock_order_echo.txt)

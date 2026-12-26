@@ -168,6 +168,116 @@ def findings(page, goto):
     print("PASS: fixed photo selection, searchable assessments and linked Lean results", flush=True)
 
 
+def intervention_tests(page, goto, capture):
+    """Compare the visible decisions to finite counts and analytic boundary cases."""
+    from itertools import product
+    find = page.locator
+
+    def preset(lab, key):
+        button = find(f'#{lab}Lab [data-mode="{key}"]')
+        button.click()
+        expect(button).to_have_attribute("aria-pressed", "true")
+
+    def set_rate(i, value):
+        find(f"#pair{i}").fill(str(value))
+
+    def counts(size, enabled=(True, True), change=None):
+        # Enumerate all ordered pairs independently of the three-loop JS shortcut.
+        keys = [[j // 3 % size for j in range(10)] for _ in range(2)]
+        if change:
+            i, j = change
+            keys[i][j] = (keys[i][j] + 1) % size
+        eligible = [(a, b, c, d) for a, b, c, d in product(range(10), repeat=4)
+                    if a+b == c+d+6]
+        assert len(eligible) == 415
+        count = sum((not enabled[0] or keys[0][a] == keys[0][c]) and
+                    (not enabled[1] or keys[1][b] == keys[1][d]) for a,b,c,d in eligible)
+        expect(find("#linkCount")).to_have_text(f"{count} of 415")
+        expect(find("#linkVerdict strong")).to_contain_text(
+            "A stationary source still fits" if count else "No stationary source fits")
+
+    find('.link-lead a[href="#review/links"]').click()
+    counts(4)
+    expect(find("#linkNext")).to_be_disabled()
+    key = find('#linksLab [data-site="0"][data-level="9"]')
+    key.press("Space")
+    expect(key).to_be_focused()
+    expect(key).to_have_accessible_name("Lina, step 9, value 0, change value")
+    counts(4, change=(0,9))
+    for n in [2,3]:
+        preset("links", n)
+        counts(n)
+    previous = find("#linkVerdict p").inner_text()
+    find("#linkNext").click()
+    assert previous != find("#linkVerdict p").inner_text()
+    find("#mark0").uncheck()
+    expect(key).to_be_disabled()
+    counts(3, (False, True))
+    find("#mark1").uncheck()
+    counts(3, (False, False))
+    find("#linkReset").click()
+    counts(4)
+    find('#detail a[href="#proof/ClockNetwork.Intervene.Carrier.monitored"]').first.click()
+    expect(find("#detail h1")).to_have_text("ClockNetwork.Intervene.Carrier.monitored")
+    find('.module-scope a[href="#review/links"]').first.click()
+    counts(4)
+    goto("library?q=two+internal+observers")
+    find('a.hit[href="#review/links"]').click()
+    expect(find("#detail .manuscript mark").first).to_be_visible()
+    counts(4)
+    goto("review/carrier")
+    expect(find("#carrierVerdict")).to_contain_text("2 of 3")
+    find('#carrierLab [data-middle="4"]').click()
+    expect(find("#carrierVerdict")).to_contain_text("3 of 3")
+    expect(find("#energySums .energy-hit")).to_have_count(3)
+    find("#middleEnergy").press("Home")
+    expect(find("#carrierVerdict")).to_contain_text("2 of 3")
+    goto("review/pairing")
+    for key, verdicts in [("target", (1,1,0)), ("cross", (1,1,1)), ("shared", (1,1,0)),
+                          ("mild", (1,1,0)), ("linked", (1,0,0)), ("rival", (1,1,1))]:
+        preset("pairing",key)
+        for i,yes in enumerate(verdicts):
+            expect(find(f"#fit{i}")).to_have_text("Fits" if yes else "Excluded")
+    preset("pairing","target")
+    set_rate(4, 25)
+    expect(find("#pairVerdict strong")).to_contain_text("fits within")
+    find("#pair4").press("ArrowLeft")
+    expect(find("#pairVerdict strong")).to_contain_text("excluded")
+    for i,v in enumerate([100,100,100,0]):
+        set_rate(i,v)
+    expect(find("#fit0")).to_have_text("Excluded")
+    goto("review/return")
+    for key, last in [("halves","56.25%"), ("together","62.5%"),
+                      ("both","50%"), ("none","75%"), ("fallback","75%")]:
+        preset("return",key)
+        expect(find("#againRates b").last).to_have_text(last)
+    goto("review/contact")
+    for key, verdict in [("test","85% success · stationarity excluded"),
+                         ("fit","85% success · stationary fit"),
+                         ("limit","88.49% success · stationary fit")]:
+        preset("contact",key)
+        expect(find("#contactVerdict strong")).to_have_text(verdict)
+    goto("review/relay")
+    for key, score in [("idle","50%"), ("ignore","50%"), ("use","85.36%"),
+                       ("gate","85.36%"), ("two","100%"), ("excited","100%")]:
+        preset("relay",key)
+        expect(find("#relayBars b").last).to_have_text(score)
+    for width in (390, 320):
+        page.set_viewport_size({"width":width, "height":900})
+        for lab in ("links","carrier","return","relay","contact","pairing"):
+            goto("review/"+lab)
+            if lab == "links":
+                preset(lab,3)
+                counts(3)
+                find("#linkCount").scroll_into_view_if_needed()
+                capture(f"intervention-{width}")
+            box = find(f"#{lab}Lab")
+            assert box.evaluate("el => el.scrollWidth <= el.clientWidth+1"), (width,lab)
+    page.set_viewport_size({"width":1440, "height":1000})
+    goto("overview")
+    print("PASS: six internal intervention models, private controls, sharp thresholds, proof links and mobile layout", flush=True)
+
+
 def frontier_studies(page):
     """Check an independent set-inclusion oracle and paths from findings to evidence."""
     find = page.locator
@@ -751,6 +861,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#networkScore")).to_have_text("0.603553")
     capture("overview")
     findings(page, goto)
+    intervention_tests(page, goto, capture)
     frontier_studies(page)
     order_echo(page, goto, capture)
     local_clock(page, goto, capture)

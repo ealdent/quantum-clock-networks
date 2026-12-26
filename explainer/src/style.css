@@ -1008,7 +1008,7 @@ video { display:block; width:100%; max-height:70vh; aspect-ratio:16/9; border-ra
 .trial-fields > :last-child input { accent-color:var(--rust); }
 .trial-checks { margin-top:12px; }
 .trial-checks div { display:flex; justify-content:space-between; align-items:baseline; gap:14px; border-bottom:1px solid #ccdad2; padding:6px 0; font-size:.91rem; }
-.trial-checks strong { color:var(--deep); }
+.trial-checks strong { color:var(--deep); flex:none; white-space:nowrap; }
 .trial-checks strong.fails { color:var(--rust); }
 .trial-bar { display:grid; grid-template-columns:1fr max-content; align-items:baseline; gap:5px 8px; margin:3px 0 9px; color:#33504d; font-size:.9rem; }
 .trial-bar b { color:var(--deep); font:600 1.37rem/1 var(--serif); }

@@ -4,6 +4,10 @@
 
 A clock bit can make **one ordering identifiable** in a stationary system. This is a result about what an observer can infer. The same example gives a counterexample to the idea that agreement among records, distances and responses is sufficient evidence that events took place in that order. Whether measurement can generate physical time remains open.
 
+## Can observers intervene?
+
+[Start with two observers](LINK_RECORDS.md). They can choose what to do after receiving clocks, before comparing them with meters. Their combined answer rules out every stationary preparation under a specific restriction on what connects the two deliveries. Try [changing the two records](../../explainer/index.html#review/links), [moving one memory level](../../explainer/index.html#review/carrier) or [undoing the readings](../../explainer/index.html#review/return). The [proof map and check command](../formal/README.md#independent-interventions) cover these extensions separately from the original frontier inventory.
+
 ## Start with three labs
 
 Give each lab a subset of the same three cells. Let A share none, B share the first and C share all three. With the dials hidden, the lamps behave like fair coins. With a dial visible, a switch at one lab can affect the observed dial–lamp correlation at another. The response from i to j is nonzero precisely when j has a cell i lacks. This rule forces A before B before C. It compares settings across stationary preparations.

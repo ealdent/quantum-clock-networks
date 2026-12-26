@@ -16691,6 +16691,8 @@ Lean checks [the probabilities](../../explainer/index.html#proof/ClockNetwork.St
 
 One set of local constraints gives the exact recorded data without an evolution, an initial state or a drain. The [second measurement](../../explainer/index.html#emergence/755) tests whether a record already behaves classically. A [reversible exchange](../../explainer/index.html#emergence/756) can carry a choice if it reaches the route. An isolated fresh setting cannot do so. Finding a relay signal would therefore challenge the isolation or independence assumptions. It would leave open whether the world passed through a sequence of events or the allowed state already related them. A claim that reading creates time still needs a distinct observable prediction under the same allowed contacts.
 
+A [follow-up experiment](../../explainer/index.html#review/links) keeps the same connections for both candidate sources. Each observer can now intervene on one of two memories between deliveries. This changes the question from whether a signal can get through to whether a stationary source can produce the signal even with those connections available.
+
 **Files** [ClockStillLimit.lean](ClockStillLimit.lean)
 
 ## 758. Can I remember a configuration I can no longer see?

@@ -32,6 +32,8 @@ Use fresh, randomly assigned trials for each test. Count every trial. Reading a 
 
 **No, if the only evidence is the final output and a joint measurement is allowed.** Even a complete list of all the outcomes, for every possible input and every choice of test, is compatible with one family of direct measurements on the unchanged paired source. This is stronger than storing the right answers in advance. The source can be independent of the selected experiment.
 
+**What if the source cannot see every choice?** In the [two-delivery experiment](LINK_RECORDS.md), each observer can act on a different link *before* the meters are prepared. Their choices are private. The same stationary source then has to account for both choices through fixed connections. With control over all those connections a stationary explanation can fail. This adds a physical restriction that the argument below does not impose.
+
 To see how, let $s$ be the experiment we choose. Let $R_s(j,i)$ be its reader matrix. The label $j$ stands for three matching values of the clock, memory and witness. Let $T_s(y;j,i)$ be the amplitude from this recorded state with probe value $i$ to final result $y$. Include any discarded outputs in this index, so the columns of $T_s$ are orthonormal. Define the direct measurement row
 
 $$

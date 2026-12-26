@@ -11,7 +11,9 @@ function interventionLab(route) {
   host.className = "intervention-lab";
   host.setAttribute("aria-labelledby", "trialTitle");
   host.id = page+"Lab";
-  $("p",article).after(host);
+  // Define the two deliveries and the readings before asking visitors to choose labels.
+  const anchor = page==="links" ? $("table",article)?.closest(".table-wrap") || $("table",article) : null;
+  (anchor || $("p",article)).after(host);
   const get = s => $(s,host), all = s => $$(s,host);
   const pc = n => +(n*100).toFixed(2)+"%";
   const pts = n => +(n*100).toFixed(2)+" points";
@@ -44,20 +46,20 @@ function interventionLab(route) {
     const sites = ["Lina","Max"];
     const cases = [["4","Four values"],["3","Three values"],["2","Two values"]];
     host.innerHTML = heading("Can a hidden connection still work?",
-      "Two links carry the source’s memory from the clocks to the meters. Each has ten energy levels. Lina and Max can each copy a number from their own link. A stationary source needs two possible configurations that leave identical records, with energy totals six steps apart.")+
+      "Each clock can contribute one unit of energy. To hide a two-unit change, the links must compensate by two units while leaving exactly the same two records. Here each step is a third of a unit, so look for totals six steps apart.")+
       tabs("Number of values available at each site",cases)+
-      `<p class="trial-hint">Select a number to change it. The small number above each box is its energy step. One step is a third of a clock energy unit.</p>
+      `<p class="trial-hint">Start with four values, then try three. The outlined steps show one way to hide the change. Select a box to change the label written for that step.</p>
       ${sites.map((name,i)=>`<div class="link-row">
         <label><input type="checkbox" id="mark${i}" checked> ${name} records</label>
         <div class="link-cells" role="group" aria-label="${name}’s ten labels">
         ${Array.from({length:10},(_,j)=>`<button type="button" data-site="${i}" data-level="${j}">
           <small>${j}</small><b></b></button>`).join("")}</div>
       </div>`).join("")}
-      <div class="link-tally"><span>Stationary routes left</span><strong id="linkCount"></strong></div>
+      <div class="link-tally"><span>Hidden pairs left</span><strong id="linkCount"></strong></div>
       <div class="trial-buttons"><button type="button" id="linkReset">Reset both sites</button>
         <button type="button" id="linkNext">Show another route →</button></div>
       ${outcome("linkVerdict")}
-      <p class="trial-hint">The count covers every layout in this ten-level example. The four-value rule also works for arbitrary finite spectra. One extra unmarked link can carry the missing information.</p>`;
+      <p class="trial-hint">Each pair is two ways of distributing energy across the links. The four-value rule works for any finite set of energies. An unchecked extra link can still hide the change.</p>`;
     // Each candidate is a pair of memory configurations for the clock alternatives 00 and 11.
     const paths=[];
     for(let x=0;x<10;x++) for(let y=0;y<10;y++)
@@ -223,7 +225,7 @@ function interventionLab(route) {
       get("#againRates").innerHTML=bars(["Neither turned","Lina turned","Max turned","Both turned"].map(
         (name,i)=>[name,rates[i],rates[i]<.75]));
       tell("traceVerdict",n===1?"No detectable change in these four rates.":
-        `Best possible error with full reversal: ${pts((1-n)/8)}.`,why+
+        `A fully reversed model misses by at least ${pts((1-n)/8)}.`,why+
         (n===1?"":" A fully reversed first reading gives one constant rate. The midpoint of the extremes minimizes the worst discrepancy."));
     },"both");
   }

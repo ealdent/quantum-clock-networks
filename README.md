@@ -2,13 +2,15 @@
 
 Working drafts by [Jason Adams](https://github.com/ealdent) on quantum networks, clock direction, records and causal order. Each paper includes its manuscript, source, reproducible checks, partial Lean proofs and [contribution statement](AUTHORSHIP.md). Independent human verification is pending.
 
-**[Open the searchable research guide](explainer/index.html)** in a browser from a local copy of this checkout. It connects 14 manuscripts with their derivations, figures, Lean statements and proofs, check programs, reference outputs, two interactive explorers and three captioned films. Press `/` to search. The [reader instructions](explainer/README.md) include offline use and rebuild steps.
+**[Open the searchable research guide](explainer/index.html)** in a browser from a local copy of this checkout. It connects 14 manuscripts with their derivations, figures, Lean statements and proofs, check programs, reference outputs, interactive experiments and three captioned films. Press `/` to search. The [reader instructions](explainer/README.md) include offline use and rebuild steps.
 
 [Literature and novelty](explainer/index.html#literature) compares the direction window, reference cost, three-clock agreement and distributed ring results with earlier work. It separates the Lean proofs from mathematical deductions that use published theorems.
 
 ## Can a clock reveal a history?
 
-Start with the [three-lab experiment](explainer/index.html#overview). Hide the dial and every ranking fits. Restore one bit of dial information and a unique ranking can appear, even in equilibrium. The [counterexample](explainer/index.html#case/clock-emergence/1) identifies exactly where the ordering information entered. It leaves open whether measurement can generate time.
+**[Can two people rule out a stationary explanation?](explainer/index.html#review/links)** Let them mark every connection that carries information from a clock delivery to a later meter delivery. With just two bits each on two links they can force every stationary input at the handoff to predict equal agreement rates where independent clock and meter pairs predict 75% and 25%. This assumes the handoff, calibrated controls and no bypass. [Read the proof](studies/frontiers/LINK_RECORDS.md) · [Check the Lean results](studies/formal/README.md#independent-interventions).
+
+For an earlier inference problem, try the [three-lab experiment](explainer/index.html#overview). Hide the dial and every ranking fits. Restore one bit of dial information and a unique ranking can appear, even in equilibrium. The [counterexample](explainer/index.html#case/clock-emergence/1) identifies exactly where the ordering information entered. It leaves open whether measurement can generate time.
 
 **[Try reversing a clock record](explainer/index.html#emergence/743).** Write which lab acted first, then undo both copies. The predicted score rises from 1.6768 to 1.8536 if the record is reversible. This crosses the [1.75 limit](explainer/index.html#emergence/744) for a specified preassigned order model. A [random tick challenge](explainer/index.html#emergence/746) tests whether the memory actually followed the clock. A [stationary counterexample](explainer/index.html#emergence/747) shows why even crossing the limit cannot establish that time began. These are proposed tests and mathematical predictions.
 
