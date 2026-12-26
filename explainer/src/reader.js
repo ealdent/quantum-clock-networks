@@ -1126,10 +1126,11 @@
     if (indexed) return;
     for (const r of rows) {
       r.heading = normalize(r.title);
-      r.search = normalize([r.title, r.note, label(r.book), r.text,
+      // Padded, normalized text has a space at every word boundary, including both ends.
+      r.search = " " + normalize([r.title, r.note, label(r.book), r.text,
                             r.direction?.item, r.direction?.scope,
                             r.target?.signature, r.target?.scope?.checked, r.target?.scope?.outside,
-                            r.target?.deps?.replace("-", "no axioms")].join(" "));
+                            r.target?.deps?.replace("-", "no axioms")].join(" ")) + " ";
     }
     indexed = true;
   }
@@ -1208,6 +1209,7 @@
   function search() {
     indexRows();
     const phrase = normalize(query.value);
+    const complete = " " + phrase + " ";
     activeTerms = [...new Set(phrase.split(" ").filter(Boolean))];
     const matches = [];
     const counts = Object.fromEntries(Object.keys(kinds).map(k => [k,0]));
@@ -1222,7 +1224,8 @@
       row.score = !phrase ? 0 :
         (row.heading === phrase ? 100 : row.heading.startsWith(phrase) ? 45 :
          row.heading.includes(" " + phrase) ? 35 : row.heading.includes(phrase) ? 15 : 0) +
-        (row.search.includes(phrase) ? 5 : 0) +
+        // Break ties in favour of a complete name or phrase, e.g. Acín over tracing.
+        (row.search.includes(complete) ? 5.5 : row.search.includes(phrase) ? 5 : 0) +
         activeTerms.filter(t => row.heading.includes(t)).length * 3 +
         (row.type === "guide" ? 2 : row.type === "page" ? 1 : 0);
       matches.push(row);

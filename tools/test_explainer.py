@@ -2790,6 +2790,9 @@ def run(browser, url, screenshots, all_routes):
                     ("2007.00513", 47), ("Wolpert", 47),
                     ("2611.14695", 7)):
         goto("library?type=guide&q=" + term.replace(" ", "+"))
+        if term == "Acin":
+            # The author should outrank paper notes containing only fragments like "tracing".
+            expect(find('#results a[href^="#literature/"]').first).to_have_attribute("href", "#literature/19")
         find(f'#results a[href="#literature/{n}"]').click()
         expect(find(f".paper-tabs [aria-current]:nth-child({n})")).to_be_visible()
         expect(find(".paper-note mark").first).to_be_visible()
