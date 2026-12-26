@@ -17002,3 +17002,29 @@ Two controls explain the assumptions.
 **Important assumption.** A stationary quantum state alone supplies neither the proposed pairs nor equal marginal distributions for a selected population of them. These bounds test an additional claim about a population of successors. They do not prohibit learning along a selected part of a history.
 
 **Files** [ClockResidentLearning.lean](ClockResidentLearning.lean) · [ClockResidentFlow.lean](ClockResidentFlow.lean) · [ClockResidentDepth.lean](ClockResidentDepth.lean) · [ClockResidentBounds.lean](ClockResidentBounds.lean)
+
+## 770. Can the detector bit itself be stationary?
+
+Yes. The [earlier recipe](../../explainer/index.html#emergence/763) might sound as if a controller had to find the right cell, choose a setting and wait for a detector to fire. Here is an equivalent description with one ordinary bit already present in each test cell.
+
+### A fixed local readout
+
+Use $Z$ on a flag to assign sign $+1$ to zero and $-1$ to one. Let $O$ denote the detector on **that cell alone**. It always flips the flag in the amplitude calculation, so [reversing the order of $O$ and $Z$ changes the sign](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Axes.anticommute). Use the following basis on every alternate cell.
+
+$$
+ R=(Z+O)/\sqrt{2}.
+$$
+
+This is its [own inverse](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Axes.square). It [exchanges the detector with the ordinary flag observable](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Axes.swap_axes). The product over alternate cells [does not depend on their order](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Axes.independent). Leave the intervening cells alone. Their flags identify [exactly one eligible site](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Axes.survives) on every supported outcome. At that site **an output flag of zero** has [exactly the plus probability](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Axes.read_zero).
+
+One can instead specify the operator in these coordinates from the start. It is [Hermitian](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Axes.hermitian) and [positive](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Axes.lowest), with [a single ground ray](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Axes.static_ground). Distant rotations cancel out of [each comparison](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Axes.localized) and [each local cost](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Axes.diagonal_commutes). Its detector bit needs no additional blank register. The price is that the same bit no longer gives the ordinary lamp flag. The device cannot use it for both questions at once.
+
+### Independent checks
+
+The [numerical calculation](../../explainer/index.html#check/time/check_clock_resident) enumerates every physical word of the three-cell devices, including words with invalid marks. It finds 24,576 connected minima among 262,144 words in each case. It also checks the clockwise symmetry, the two ways to describe a frozen receipt on four cells, and all legal patterns for sizes three through twelve.
+
+For four and six cells the program builds the four-by-four matrix of the readout, combines the test sites and sums the output probabilities over all hidden lamp values. The pads cancel exactly in parity coordinates. To nine decimals the fixed and substituted rates are 0.853553391 and 0.720970869 on four cells, 0.853553391 and 0.706239478 on six. The diagonal control gives 0.5 in either case.
+
+The [witness bound](../../explainer/index.html#emergence/765) can also be reached between its endpoints. Use amplitudes $(x,y)$ in a witness if the selected flag is dark and $(y,x)$ if lit, with $x,y\ge 0$ and $x^2+y^2=1$. The chance of guessing the flag by reading the witness is $x^2$. The interference signal is $2qxy$. Lean proves [equality in the bound](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.attained) and the calculation checks 17 choices. These correlated states demonstrate attainability. No physical sequence of copying or reading follows from writing them down.
+
+**Files** [ClockResidentAxes.lean](ClockResidentAxes.lean) · [ClockResidentReadout.lean](ClockResidentReadout.lean) · [ClockResidentStaticBit.lean](ClockResidentStaticBit.lean) · [ClockResidentRange.lean](ClockResidentRange.lean) · [ClockResidentMarker.lean](ClockResidentMarker.lean) · [check_clock_resident.py](check_clock_resident.py)
