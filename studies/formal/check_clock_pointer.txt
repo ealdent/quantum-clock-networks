@@ -1,0 +1,4 @@
+Two through eight labels. All writer matrices are unitary.
+Classical pointer positions preserve fresh labels. Uniform coherent positions leave inputs intact.
+Two levels, four settings. Local writers and a dense unitary, 256-dimensional control panel.
+The initial joint panel is maximally mixed. Both stationary replacements match all 1024 records.

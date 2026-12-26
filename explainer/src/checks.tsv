@@ -143,3 +143,4 @@ time	check_clock_audit	3,11,12,13	Compare the two-test limit to the largest eige
 time	check_clock_renew	3,11,12,13	Two complementary measurements give uniform settings on every branch and change the prearranged three-level imitation.
 time	check_clock_evidence	3,11,12,13	Check stationary likelihood bounds with degeneracies and Bell sources from 1 through 704 pairs.
 time	check_clock_accuracy	3,11,12,13	Count the two measured quadratures without sampling and check 40,000 integer budgets for the fixed-power Bell test.
+time	check_clock_pointer	3,11,12,13	Test reversible memory writers and two stationary imitations with perfectly random control registers.
