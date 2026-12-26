@@ -16832,3 +16832,57 @@ In the impostor, flipping one flag [changes the lamp selection exactly at its or
 The two lamps sometimes agree by chance. The reconstructed notebook [matches the actual poorer word](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.actual) in [exactly half the assignments](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.wired_overlap) at a contact with an old answer. A method that only tests whether a reconstruction looks possible will miss every one of these failures. What we need to compare is the relation between flag patterns.
 
 **Files** [ClockResidentWiring.lean](ClockResidentWiring.lean) · [ClockResidentIdentity.lean](ClockResidentIdentity.lean) · [ClockResidentAgreement.lean](ClockResidentAgreement.lean)
+
+## 763. An interference test inside the notebook
+
+A resident usually reads the flag to find out which questions it can answer. This test asks a different question about the same register. Can the amplitudes of two reports interfere **without touching any lamp or erasing any old mark elsewhere**?
+
+### Where to look
+
+Use an even number $n$ of cells, at least four. Mark alternate sites as test sites. They are cells 1, 3, 5 in a drawing of six. Each test site uses **only the two flags next to it** to determine eligibility by the [bond rule](../../explainer/index.html#emergence/759). The other flags at test sites can stay unread.
+
+Every valid pattern has one failed bond. Its two ends are eligible. [Exactly one is a test site](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.exactly_one). Changing the flag at that site [does not alter any selection](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.odd_control). It pairs two valid patterns that differ at that flag, and [every pattern appears once](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.sum_pairs). For example, `110000` and `111000` both select cell 3. We never need an initial pattern or an external order in which to try the sites.
+
+### What to measure
+
+At the selected cell write $p=l\oplus r\oplus m$ for the decoded parity. This is just a choice of coordinates on the three data bits. In the ordinary basis $p$ is zero if the flag is dark and is the answer if lit.
+
+1. Measure the flag in the $X$ basis. The two outcomes distinguish the equal sum and the equal difference of its zero and one states.
+2. Measure the parity along the axis $H=(X+Z)/\sqrt{2}$. Here $X$ interchanges zero and one and $Z$ changes the sign of one. One implementation uses the ordinary values of $l,r$ to choose the sign of the $Z$ term on the mark.
+3. Multiply the two signs. Count a plus if they agree. The two measurements commute. The numbering describes how to calculate the statistic. There is no timing requirement.
+
+Together they measure $O=X_{\mathrm{flag}} H_{\mathrm{parity}}$. Lean proves [symmetry](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Port.symmetric), [$O^2=I$](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Port.square) and the [projection rule](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Port.plus_projection). For a state of unit norm the [plus probability](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Port.born) is $(1+\langle O\rangle)/2$.
+
+This is a local alternative to reading the selected flag. A resident who has already made an independent copy of that flag could destroy the very interference being tested. Compare the two settings on separate specimens. Counting frequencies requires access to such specimens and a way of keeping results. The stationary model itself gives probabilities, with no sequence of trials built in.
+
+**Files** [ClockResidentMatching.lean](ClockResidentMatching.lean) · [ClockResidentProbe.lean](ClockResidentProbe.lean)
+
+## 764. Three predictions for the same resident
+
+**On six cells the plus rates are 85.355%, 70.624% and 50%.** These are [calculated probabilities](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.six), rounded to three decimal places. No experiment has been run on hardware.
+
+### Why the rates differ
+
+The [test](../../explainer/index.html#emergence/763) flips one flag in the amplitude calculation. It can connect two rows only if their hidden lamps, persistent data and **all other marks** agree. If any of those bits differs the interference term vanishes. When they agree the parity at the dark end is zero. Either value at the lit end has matrix element $q=1/\sqrt{2}$ with that zero. The [only negative entry](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.no_minus) would require both parities to be one.
+
+For equal positive amplitudes, [summing over pairs](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.measured) gives $\langle O\rangle=q d$, where $d$ is the fraction of comparisons with all old marks intact. Each comparison uses the **same** values of all the hidden bits.
+
+* **Fixed lamps.** All comparisons agree. We get [$d=1$](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.honest_rate).
+* **Substituted lamps.** Of $n$ pairs in the matching, [exactly one](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.empty_pair) contains the empty notebook. That pair always agrees. Each remaining pair agrees half the time. Thus [$d=(n+1)/(2n)$](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.rival_rate). At six cells this is $7/12$.
+* **Diagonal archive.** There are no cross terms between rows. [Every single row gives one half](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.archive_rate), so every ordinary mixture of the rows does too.
+
+The rates are [strictly separated](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.controls) for every even ring in the experiment. No endpoint, false answer or sign is discarded.
+
+### What does a high score certify?
+
+Allow arbitrary complex amplitudes on the rows of a model with correct marks, legal flags and parity zero in every dark cell. Let $d$ now be the probability weight of rows with a matching partner. It counts rows even when the partner has zero amplitude. For amplitudes $u,v$ the [magnitude of the cross term](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.cross_le) is at most $|u|^2+|v|^2$. Thus for a normalized state the [measured bound](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.certified) gives
+
+$$
+ d\ge \sqrt{2}\,|2P(+)-1|.
+$$
+
+For example, a true plus probability of 80% requires agreement on at least 84.85% of the probability weight. A small signal is ambiguous. A lost phase can imitate a lost record. The inference assumes the specified notebook observable, the valid subspace and a fixed way of identifying the unobserved data across reports. Accidental agreement still counts.
+
+All three predictions came from stationary states. Even perfect evidence of coherent, faithful recollection would leave a further question. Did the observer **acquire** the answer?
+
+**Files** [ClockResidentPartner.lean](ClockResidentPartner.lean) · [ClockResidentContrast.lean](ClockResidentContrast.lean) · [ClockResidentRates.lean](ClockResidentRates.lean)
