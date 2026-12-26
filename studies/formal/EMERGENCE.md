@@ -16810,3 +16810,25 @@ Erase all interference between distinct complete rows, keeping their weights. Th
 The two descriptions agree on every ordinary notebook reading. Asking for the ground state is a stronger assumption than asking for stationarity. We can now ask a distinct experimental question. Can a resident, without access to either lamp, detect a coherent relation between notebooks?
 
 **Files** [ClockResidentEnergy.lean](ClockResidentEnergy.lean) · [ClockResidentHamiltonian.lean](ClockResidentHamiltonian.lean) · [ClockResidentGround.lean](ClockResidentGround.lean) · [ClockResidentLocal.lean](ClockResidentLocal.lean)
+
+## 762. A memory that passes every ordinary check and gets the answer wrong
+
+Take the two notebooks `110000` and `111000`. In the first, the second answer is **on**. In the second, it is **off**. The resident with three answers reconstructs a perfectly valid two-answer notebook. Its reconstructed second answer is off. What could expose the mistake?
+
+### A specific impostor
+
+Give each cell the [spare lamp](../../explainer/index.html#emergence/761). Ignore the marked seam. If exactly one ordinary neighbour is lit, use the spare $y$ in place of $x$. Everywhere else use $x$. All other rules stay the same. At cell two, one neighbour is lit in the first notebook and two in the second. Choose $y$ on and $x$ off there. Neither lamp has changed value.
+
+This is another local stationary model. Its [wiring](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.bounded) uses adjacent flags. The [same ground space proof](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.ground) applies with the new rule for correct marks. Each comparison can [change at most three cells](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.outside) and [depends on at most five](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.radius_two), even away from the minimum.
+
+For fixed flags, exchanging two independent lamps permutes the unobserved assignments. The [distribution of every notebook word](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.same_words) is unchanged. So are the sets of possible words used to [reconstruct the order](../../explainer/index.html#emergence/760). Even a quantum instrument confined to the notebook gives [the very same statistics](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.same_panel) if it reads the flags in their ordinary basis. In the probability calculation the two copies of each hidden label are exchanged together. This allows arbitrary interference between different marks and data words at fixed flags.
+
+### What counts as getting it right?
+
+Hold **all the lamp values and persistent bits fixed** across a comparison. This specifies which underlying situations we are comparing. A faithful reconstruction must agree with the other report on those same data. For any choice between the two lamps, Lean proves a [necessary and sufficient condition](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.retains_iff). Each answer already available must still be available and refer to the same lamp. In the ordinary model [all marks outside the contact agree](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.faithful).
+
+In the impostor, flipping one flag [changes the lamp selection exactly at its ordinary neighbours](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.switch_iff). For an empty poorer notebook [none is already lit](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.none_exposed). At every other contact [exactly one is](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.one_exposed). Its old answer becomes [unpredictable even given every bit of the richer notebook](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.coin). Choosing cases based on that richer notebook cannot help.
+
+The two lamps sometimes agree by chance. The reconstructed notebook [matches the actual poorer word](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.actual) in [exactly half the assignments](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.wired_overlap) at a contact with an old answer. A method that only tests whether a reconstruction looks possible will miss every one of these failures. What we need to compare is the relation between flag patterns.
+
+**Files** [ClockResidentWiring.lean](ClockResidentWiring.lean) · [ClockResidentIdentity.lean](ClockResidentIdentity.lean) · [ClockResidentAgreement.lean](ClockResidentAgreement.lean)
