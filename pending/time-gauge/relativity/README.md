@@ -11,6 +11,8 @@
 
 The mathematics behind each of these has close relatives in print, listed under [Prior work](#prior-work). What this study adds, as far as a limited search could tell, is the connection to timeless constraints and interacting parts, and the Lean proofs.
 
+In this study the movements of spacetime are put into the constraints. The [spacetime](../spacetime/README.md) study asks whether they follow from the pattern of interactions.
+
 Part of [Which part of a quantum clock fixes the history?](../README.md)
 
 ## What is counted
