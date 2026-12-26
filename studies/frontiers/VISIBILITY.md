@@ -57,6 +57,10 @@ Remove the coherence between different **total clock energies**. Separately do t
 
 [The same delivery hardware](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Laws.baseline) can now use independently stationary clocks and meters. Leave the links in the same idle state for both explanations and pass the fresh meters through. This proves an exact alternative for the entire family of local tests. A single failed comparison without knowing the other entries would be insufficient.
 
+## Does combining several copies help?
+
+Sometimes. A clock with gap 2 and a meter with gap 3 fail this test one copy at a time. [Compare three copies](COPIES.md) and the local changes can cancel exactly. The finite-batch result tells us when any number of copies could help.
+
 ## What is the research claim?
 
 [Marvian and Spekkens](https://arxiv.org/abs/1312.0680) develop the decomposition of asymmetry into modes. [Bartlett, Rudolph and Spekkens](https://arxiv.org/abs/quant-ph/0610030) explain the restrictions imposed by missing reference frames. The energy selection rules used here follow that background. Our candidate contribution is the operational equivalence for these two deliveries, including a local binary witness with an explicit margin and a stationary implementation when the test fails. Priority has not been established.

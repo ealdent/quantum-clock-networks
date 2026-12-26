@@ -246,6 +246,33 @@ def intervention_tests(page, goto, capture):
     find('.module-scope a[href="#review/pulses"]').first.click()
     expect(find("#pulsesLab")).to_be_visible()
     expect(find("#detail nav.resource-links [aria-current]")).to_have_text("Reversible switches")
+    goto("review/copies")
+    expect(find("#batchFirst")).to_have_text("3")
+    expect(find("#sampleVerdict")).to_contain_text("still fits")
+    preset("copies","three")
+    expect(find("#sampleVerdict")).to_contain_text("12 units")
+    preset("copies","irr")
+    expect(find("#batchFirst")).to_have_text("Never")
+    expect(find("#gapB")).to_be_disabled()
+    preset("copies","reduce")
+    expect(find("#gapB")).to_be_enabled()
+    for i,j in product(range(1,9),repeat=2):
+        find("#gapA").fill(str(i))
+        find("#gapB").fill(str(j))
+        # Exhaust all possible nonzero total energy matches in the displayed range.
+        first = min(max(a,b) for a,b in product(range(1,9),repeat=2) if a*i == b*j)
+        expect(find("#batchFirst")).to_have_text(str(first))
+        find("#sampleN").fill(str(first))
+        expect(find("#sampleVerdict")).to_contain_text("can exclude")
+        if first > 1:
+            find("#sampleN").press("ArrowLeft")
+            expect(find("#sampleVerdict")).to_contain_text("still fits")
+    goto("review/visibility")
+    find('#detail a[href="#proof/ClockNetwork.Intervene.Visibility.Laws.classification"]').first.click()
+    expect(find("#detail h1")).to_have_text("ClockNetwork.Intervene.Visibility.Laws.classification")
+    find('.module-scope a[href="#review/visibility"]').first.click()
+    find('#detail .manuscript a[href="#review/copies"]').first.click()
+    expect(find("#batchFirst")).to_have_text("3")
     goto("review/carrier")
     expect(find("#carrierVerdict")).to_contain_text("2 of 3")
     find('#carrierLab [data-middle="4"]').click()
@@ -285,7 +312,7 @@ def intervention_tests(page, goto, capture):
         expect(find("#relayBars b").last).to_have_text(score)
     for width in (390, 320):
         page.set_viewport_size({"width":width, "height":900})
-        for lab in ("links","pulses","carrier","return","relay","contact","pairing"):
+        for lab in ("links","pulses","copies","carrier","return","relay","contact","pairing"):
             goto("review/"+lab)
             if lab == "links":
                 preset(lab,3)
@@ -296,7 +323,7 @@ def intervention_tests(page, goto, capture):
             assert box.evaluate("el => el.scrollWidth <= el.clientWidth+1"), (width,lab)
     page.set_viewport_size({"width":1440, "height":1000})
     goto("overview")
-    print("PASS: seven internal intervention models, private controls, sharp thresholds, proof links and mobile layout", flush=True)
+    print("PASS: eight internal intervention models, private controls, sharp thresholds, proof links and mobile layout", flush=True)
 
 
 def frontier_studies(page):

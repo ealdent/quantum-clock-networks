@@ -1,6 +1,6 @@
 // Interactive examples for the internal-observer studies. All presets are predictions.
 function interventionLab(route) {
-  const pages = ["links","pulses","pairing","carrier","return","relay","contact"];
+  const pages = ["links","pulses","copies","pairing","carrier","return","relay","contact"];
   const page = route.split("/")[1];
   if (!pages.includes(page)) return;
   const article = $(".manuscript",detail);
@@ -108,6 +108,57 @@ function interventionLab(route) {
     get("#linkNext").onclick=()=>{ at++; refresh(); };
     get("#linkReset").onclick=()=>reset(4);
     presets(cases,([n])=>reset(+n),"4");
+  }
+
+  if (page==="copies") {
+    const cases=[["first","2 and 3",2,3,1],["three","Try three copies",2,3,3],
+      ["reduce","4 and 6",4,6,3],["irr","1 and √2",1,2,8]];
+    host.innerHTML=heading("When can the energies balance?",
+      "Both people have the same equipment. Each clock can go up by its gap, each meter down by its gap. They must balance at each site, using at most the number of copies you supply.")+
+      tabs("Example gaps and copies",cases)+
+      `<div class="trial-fields">
+        <div><label for="gapA">Clock gap<output for="gapA" id="gapAVal"></output></label>
+          <input type="range" min="1" max="8" step="1" id="gapA"></div>
+        <div><label for="gapB">Meter gap<output for="gapB" id="gapBVal"></output></label>
+          <input type="range" min="1" max="8" step="1" id="gapB"></div>
+        <div><label for="sampleN">Copies of each pair<output for="sampleN" id="sizeVal"></output></label>
+          <input type="range" min="1" max="8" step="1" id="sampleN"></div>
+      </div>
+      <div class="trial-checks">
+        <div><span>Clock increases</span><strong id="needClocks"></strong></div>
+        <div><span>Meter decreases</span><strong id="needMeters"></strong></div>
+        <div><span>First useful batch</span><strong id="batchFirst"></strong></div>
+      </div>
+      ${outcome("sampleVerdict")}
+      <p class="trial-hint">The sources use equal superpositions of both low and both high. Copies must be available together. A larger sample of separate readings cannot implement this comparison.</p>`;
+    const a=get("#gapA"), b=get("#gapB"), n=get("#sampleN");
+    const gcd=(i,j)=>j===0?i:gcd(j,i%j);
+    let irr=false;
+    function drawBatch(){
+      const p=+a.value, q=+b.value, size=+n.value;
+      get("#sizeVal").textContent=size;
+      get("#gapAVal").textContent=p;
+      get("#gapBVal").textContent=irr?"√2":q;
+      b.disabled=irr;
+      b.setAttribute("aria-valuetext",irr?"square root of two":String(q));
+      const u=q/gcd(p,q), v=p/gcd(p,q), first=Math.max(u,v);
+      get("#needClocks").textContent=irr?"No match":u+" × "+p+" = "+(u*p);
+      get("#needMeters").textContent=irr?"No match":v+" × "+q+" = "+(v*q);
+      get("#batchFirst").textContent=irr?"Never":String(first);
+      if(irr) {
+        tell("sampleVerdict","No finite batch works.",
+          "No positive integer multiple of √2 equals a positive integer multiple of this clock gap. Choose another example to restore the meter control.");
+      } else {
+        const need=first-size;
+        tell("sampleVerdict",need>0?"A stationary explanation still fits.":"A comparison can exclude every stationary handoff.",
+          need>0?"The two totals can match only if you supply at least "+first+" copies of each pair.":
+          "Both people can keep their local energy unchanged while the two clock groups change by "+(2*u*p)+" units together. Extra copies can stay as they are.");
+      }
+    }
+    all("input").forEach(input=>input.oninput=()=>{choose("mode","");drawBatch();});
+    presets(cases,([key,,p,q,m])=>{
+      irr=key==="irr"; a.value=p;b.value=q;n.value=m;drawBatch();
+    },"first");
   }
 
   if (page==="pulses") {

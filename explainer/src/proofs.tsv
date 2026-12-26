@@ -3016,3 +3016,10 @@ time	ClockInterveneBoundary	3,11,12,13	Exclude all stationary handoffs at once e
 time	ClockInterveneSupply	3,11,12,13	Move the clock half of each switch past any meter delivery and realize independent preparations with a conserving channel.	The machine cannot reach back into the clocks.
 time	ClockInterveneClassification	3,11,12,13	Characterize all answer tables for all switch settings against arbitrary finite stationary handoffs.	Independent fresh resources, exact additive energy and complete link access are assumptions.
 time	ClockInterveneVisibleModes	3,11,12,13	Define the two local balances and prove preservation of the accessible entries when the active transition is absent.	The clocks and meters in the target are prepared independently.
+time	ClockInterveneCollective	3,11,12,13	Prove validity of a product batch and characterize the energy changes across its nonzero entries.	The target supplies independently prepared copies from each source.
+time	ClockInterveneStack	3,11,12,13	Identify realizable changes at all finite sizes with the generated additive group.	The alternative can correlate copies.
+time	ClockInterveneCommon	3,11,12,13	Clear rational denominators and translate a visible transition to the intersection of two lists of local changes.	No rounding of physical energies is permitted.
+time	ClockInterveneActivation	3,11,12,13	Show the shared rational span criterion is equivalent to excluding stationary explanations in some finite batch, and prove a threshold.	One party can measure its whole share of a batch coherently.
+time	ClockInterveneBellLine	3,11,12,13	Bound the signed number of equal changes in a batch of Bell pairs.	Restricts this example to two energies at each site.
+time	ClockInterveneFirstBatch	3,11,12,13	Prove the exact first sample size for rational ratios and failure at every finite size for irrational ratios.	This counts coherent copies, separately from statistical repetitions.
+time	ClockInterveneConsistent	3,11,12,13	Show consistent smaller marginals and distinguish a common energy average from independent averaging.	A different hypothesis insists on independent copies also in the stationary alternative.
