@@ -23,6 +23,7 @@
   "links.py": "2 positions. Connected 1, all link tests pass 1, single line from fixed root 1.\n3 positions. Connected 4, all link tests pass 3, single line from fixed root 2.\n4 positions. Connected 38, all link tests pass 16, single line from fixed root 6.\n5 positions. Connected 728, all link tests pass 125, single line from fixed root 24.\nCrossing example. Every phase pair has a mode. The joint weights expose the failure.\nUncontrolled cycle. All named tests pass. Joint qutrit replacements still factor.\nBoth signs retain zero on each of six selected rim links. The other nine links matter.",
   "mix_controls.py": "25 complete unitary syntheses, 25 directed pairs and sparse switch checks",
   "mix_cycle.py": "28 stationary-sector examples and 5 connected reflections",
+  "orbit_transfer.py": "Orbit, completion, exchange and noncommuting charges on three and four levels",
   "outer.py": "5 gamma identities, 21 weighted extremizers, small-noise exponent and 3 semicircle extremizers",
   "pair_control.py": "Complex unitaries in legal dimensions 3, 7, 15 reduced by [12, 1230, 49578] adjacent controls",
   "phase_labs.py": "21 embedded factors, 336 orbit comparisons and 9 exhaustive four-phase averages",
