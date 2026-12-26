@@ -50,7 +50,8 @@ const reviewLabels = {
   accuracy:"The best error rate",
   memories:"Can we trust the record?",
   shared:"How many shared values?",
-  questions:"Can every question be tested?", nearest:"Which two answers matter?"
+  questions:"Can every question be tested?", nearest:"Which two answers matter?",
+  frontier:"One fixed measurement"
 };
 // A return in each arm uses that arm's own inverse. Both probabilities are
 // unconditional. Intersect the inequalities of PassageFit.noisy_region with [0,1].

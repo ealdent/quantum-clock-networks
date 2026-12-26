@@ -86,7 +86,7 @@ def main():
     for name in ("intervene", "pairing", "return", "handoff", "link_records", "pulses",
                  "visibility", "decision", "phase_cost", "pattern", "budget", "sealed",
                  "filters", "audit", "renew", "evidence", "accuracy", "pointer", "seed", "questions",
-                 "nearest"):
+                 "nearest", "frontier"):
         if not v.experiment(v.ROOT / "studies/formal" / f"check_clock_{name}.py"):
             raise SystemExit(f"Experiment changed: {name}")
         print("Reproduced", name, flush=True)
