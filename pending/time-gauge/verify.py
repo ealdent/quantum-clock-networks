@@ -96,6 +96,9 @@ EXPECTED = {
     "own/Both.lean": 6,
     "own/Alone.lean": 14,
     "own/Grow.lean": 11,
+    "many/Settle.lean": 2,
+    "many/Shared.lean": 7,
+    "many/Exact.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -154,6 +157,8 @@ IMPORTS = {
     "own/Load.lean": ("own/Pull.lean",),
     "own/Both.lean": ("own/Load.lean", "matter/Swing.lean"),
     "own/Alone.lean": ("own/Both.lean", "matter/Filled.lean"),
+    "many/Shared.lean": ("many/Settle.lean",),
+    "many/Exact.lean": ("many/Shared.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
