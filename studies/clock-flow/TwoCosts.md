@@ -1,6 +1,6 @@
 # Recovering laboratories from two unordered energy terms
 
-[Study 26](README.md) · [One common eigenvector](OneRay.md) · [What the stationary pair cannot do](StaticChoice.md)
+[Study 26](README.md) · [Which changes are allowed?](LocalChoice.md) · [One common eigenvector](OneRay.md) · [What the stationary pair cannot do](StaticChoice.md)
 
 **There is a finite stationary model in which two static terms identify individual qubits and their entire local operator algebras.** One term alone and a state stationary for it cannot do this. The extra physical premise is that the separate contributions to energy have meaning. The reconstruction uses a particular test for what counts as a site. It needs neither a chosen tensor split nor the ability to turn a coupling on and off.
 
