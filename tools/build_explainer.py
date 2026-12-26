@@ -497,7 +497,7 @@ def main():
     frontier_reader.include(data)
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", r"<\/")
     src = OUT / "src"
-    document = (src / "index.html").read_text()
+    document = (src / "index.html.in").read_text()
     for token, name in [("STYLE", "style.css"), ("GUIDE", "guide.html"),
                         ("CLOCKLAB", "clock-lab.html"), ("CLOCKJS", "clock-lab.js"),
                         ("READER", "reader.js")]:

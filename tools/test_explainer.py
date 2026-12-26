@@ -271,6 +271,27 @@ def direction_paper(page, goto, capture):
     print("PASS: clock direction scores, date limits, linked proofs, citations and mobile paper", flush=True)
 
 
+def check_entry_points(page, capture):
+    """Both local index files must open the styled, searchable reader."""
+    shortcut = (DOC.parent / "src/index.html").as_uri()
+    for start, width in ((shortcut, 1440), (shortcut, 390), (DOC.as_uri(), 1440)):
+        page.set_viewport_size({"width": width, "height": 900})
+        page.goto(start)
+        expect(page.locator("#overview h1")).to_be_visible()
+        expect(page).to_have_url(DOC.as_uri())
+        expect(page.locator(".layout")).to_have_css("display", "grid" if width == 1440 else "block")
+        expect(page.locator("#maskResult")).to_have_text("A → B → C")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+        capture(("shortcut" if start == shortcut else "reader") + f"-{width}")
+    suffix = "?view=offline#library?book=frontiers&type=note"
+    page.goto(shortcut + suffix)
+    expect(page).to_have_url(DOC.as_uri() + suffix)
+    expect(page.locator("#bookFilter")).to_have_value("frontiers")
+    expect(page.locator("#types [data-type=note]")).to_have_attribute("aria-pressed", "true")
+    page.set_viewport_size({"width": 1440, "height": 1000})
+    print("PASS: both offline entry points, embedded styles and saved search links", flush=True)
+
+
 def run(browser, url, screenshots, all_routes):
     page = browser.new_page(viewport={"width": 1440, "height": 1000})
     errors = []
@@ -317,6 +338,8 @@ def run(browser, url, screenshots, all_routes):
         fit()
 
     print(browser.version, url, flush=True)
+    if url == DOC.as_uri():
+        check_entry_points(page, capture)
     page.goto(url)
     expect(find(".summary-link")).to_have_count(14)
     expect(find("#networkScore")).to_have_text("0.603553")

@@ -26,6 +26,8 @@ Search across the [new notes](index.html#library?book=frontiers&type=note), [new
 
 ## Rebuild and check
 
+The page template is [src/index.html.in](src/index.html.in). Opening [src/index.html](src/index.html) forwards to the [built guide](index.html) and keeps the current chapter or search.
+
 For the later collections, edit the [study descriptions](../studies/frontiers/) and [reader source](src/frontiers.js). The builder verifies source digests and each study’s file assignments, checks named proof references and reflows the complete Markdown notes with MathML. Follow the [supplement verification instructions](../studies/frontiers/README.md#verification) if inputs change. The browser test covers all 512 choices of three masks, then checks navigation into the proof, derivation, section links and solver. The default run checks the new views at desktop and phone sizes. Use `--all` to include every earlier view.
 
 Edit [src/](src/), the [literature review](../studies/formal/RELATED_WORK.md), the [ring derivation](../studies/formal/RING_COST.md) or the [clock derivation](../studies/formal/EMERGENCE.md), then regenerate `index.html`. Both derivations use consecutive numbered headings. Each `**Files**` line assigns the listed Lean sources and checks to one section. Include every new ring and stationary clock file exactly once and add its row to the corresponding table in `src/`. The [Lean inventory](../studies/lean-audit.tsv) must match the sources. Recheck it with the [combined verifier](../studies/README.md#verification) after changes to Lean. The reader build used Python 3.12, Pandoc 3.15 and Poppler 26.12 (`pdfinfo`, `pdftotext` and `pdftoppm`). Other versions can produce different markup or image bytes.
