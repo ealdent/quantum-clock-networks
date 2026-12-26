@@ -57,6 +57,7 @@ EXPECTED = {
     "spacetime/Place.lean": 5,
     "spacetime/Arise.lean": 6,
     "spacetime/Model.lean": 5,
+    "spacetime/Phase.lean": 6,
     "spacetime/Small.lean": 2,
     "spacetime/Four.lean": 5,
     "spacetime/Exchange.lean": 7,
@@ -83,6 +84,7 @@ IMPORTS = {
     "spacetime/Place.lean": ("spacetime/Table.lean",),
     "spacetime/Arise.lean": ("spacetime/Sole.lean", "spacetime/Place.lean"),
     "spacetime/Model.lean": ("spacetime/Arise.lean",),
+    "spacetime/Phase.lean": ("spacetime/Model.lean", "relativity/Covariance.lean"),
     "spacetime/Small.lean": ("spacetime/Arise.lean",),
     "spacetime/Four.lean": ("spacetime/Model.lean",),
     "spacetime/Exchange.lean": ("spacetime/Four.lean",),
@@ -92,7 +94,7 @@ WORKERS = 4
 TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check.py",
          "jt/check.py", "parts/check.py", "cut/check.py", "field/check.py", "apart/check.py",
          "order/check.py", "line/check.py", "sharp/check.py", "rebuild/check.py",
-         "relativity/check.py")
+         "relativity/check.py", "spacetime/check.py")
 FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuild/numerics.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
