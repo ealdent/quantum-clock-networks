@@ -370,15 +370,16 @@ def derivation(data, key, filename):
     """Keep extensions separate from the original manuscripts. Require complete coverage."""
     files = {Path(m["path"]).name: m for m in data["modules"] + data["checks"]
              if m["book"] == key and m["path"].startswith("studies/formal/")}
-    # This cross-study derivation lives in the research guide. Require a
+    # Cross-study derivations live in the research guide. Require a
     # direct link there for each file just as for numbered derivations.
     if key == "time":
-        study = frontier_reader.OUT / "PASSAGE.md"
-        text = study.read_text()
-        sources = re.findall(r"#source/studies/formal/(\w+\.lean)\)", text)
-        scripts = re.findall(r"#check/time/(\w+)\)", text)
-        for name in sources + [stem + ".py" for stem in scripts]:
-            files.pop(name)["scope"]["review"] = frontier_reader.REVIEWS[study]
+        for filename_in_guide in ("PASSAGE.md", "CONTACT.md", "RELAY.md"):
+            study = frontier_reader.OUT / filename_in_guide
+            text = study.read_text()
+            sources = re.findall(r"#source/studies/formal/(\w+\.lean)\)", text)
+            scripts = re.findall(r"#check/time/(\w+)\)", text)
+            for name in sources + [stem + ".py" for stem in scripts]:
+                files.pop(name)["scope"]["review"] = frontier_reader.REVIEWS[study]
     parts = []
     for n, title, body in numbered_notes(filename):
         article, sources = body.split("\n**Files** ")

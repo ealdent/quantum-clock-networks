@@ -32,7 +32,7 @@ function photoExperiment() {
   select("off");
 }
 
-const reviewLabels = ["Findings", "Clocks", "Signals", "Detector proof", "Earlier problems", "Passage test"];
+const reviewLabels = ["Findings", "Clocks", "Signals", "Detector proof", "Earlier problems", "Passage test", "Shared link", "Fresh questions"];
 // A return in each arm uses that arm's own inverse. Both probabilities are
 // unconditional. Intersect the inequalities of PassageFit.noisy_region with [0,1].
 function passageExperiment() {
