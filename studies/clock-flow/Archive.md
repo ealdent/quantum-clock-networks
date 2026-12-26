@@ -42,4 +42,8 @@ For the product-step hypothesis and a normal state, the conclusion is stronger t
 
 Thus **any uniform $\epsilon<1$ is impossible forever**, for every $q>0$. The same recurrence holds in trace norm for a mixed conditional state by finite-rank approximation. This uses a fixed material effect and the unperturbed closed-system orbit. One cannot apply it to a sequence of interventions simply by ignoring the interventions. It does not assume a finite clock, nor does it address distributions of sharp labels of zero individual probability or generalized nonnormal states.
 
+If the **same** normal unread state dominates $q|\psi_j\rangle\langle\psi_j|$ for all dates, the infinite obstruction also holds without an independent step on the reader. For a finite-rank spectral cutoff $P$ of $\rho$,
+$$\sup_j\|(I-P)\psi_j\|^2\le\mathrm{Tr}((I-P)\rho)/q.$$
+The orbit is totally bounded since the tail goes to zero uniformly. Differences between arbitrarily separated dates in a convergent subsequence give returns to the initial vector. The single-seed experiment needs an extra premise, such as product invariance, to supply all the inequalities.
+
 [LatchArchive](formal/LatchArchive.lean) checks the unread inequality, the square-root measurement reduction from the sum rule, purity gap, equality of the nonzero weights and overlap counting. [latch.py](checks/latch.py) checks all 2,035 nonempty frequency subsets for sizes 2 through 10. Exactly 143 attain the bound. The discrimination duality, operator realization, Fourier classification and trace-class recurrence are written arguments.

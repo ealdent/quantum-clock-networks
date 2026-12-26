@@ -48,7 +48,7 @@ This lower bound on the supply alone holds even with a stationary battery. It is
 
 ## Returning the apparatus on success
 
-Now include **all** energy resources in $H_A\ge0$. The fresh receiver and unused ports begin at zero energy. Use a conserving operation with a commuting success flag and nonnegative costs in discarded systems. Require an exact pure writer seed and return the supply in precisely its initial state on success. Purity forces the seed to be independent of the returned supply. Failure may consume everything.
+Now include **all** energy resources in $H_A\ge0$. The fresh receiver and unused ports begin at zero energy. Assume additive input and output energy, with the entire total-energy distribution conserved. Use a projectively read success flag commuting with total energy, or include the flag reader in the conserving operation. Commutation of an effect alone does not constrain the energy after a general instrument. Count nonnegative costs in all discarded systems. Require an exact pure writer seed and return the supply in precisely its initial state on success. Purity forces the seed to be independent of the returned supply. Failure may consume everything.
 
 Write $a$ for the mean initial supply energy and $b=\pi\hbar/T$. Energy accounting gives $a\ge q(a+b)$. The minimum for $0<q<1$ is exactly
 $$\boxed{\quad a_{\min}=\frac{q}{1-q}\frac{\pi\hbar}{T}.\quad}$$

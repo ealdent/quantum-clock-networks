@@ -40,7 +40,7 @@ $$
 (1-r)^2\|\Psi-G_r(b)\|^2+(1-r^2)(p-q)
 \le 2r(\sqrt{1-q^2}-f).
 $$
-Thus equality forces $p=q$ and a unique two-sided geometric envelope around the start, with no additional component outside the occupied orbit. The estimate weakens when $q$ is tiny.
+Thus equality in the pure-state overlap bound forces $p=q$ and a unique two-sided geometric envelope around the start, with no additional component outside the occupied orbit. The estimate weakens when $q$ is tiny.
 
 Write $b=\sqrt q\,\psi\otimes c$ at equality. For $0<q<1$ the effect $B$ preparing $\psi$ has $\langle c,Bc\rangle=1$ and $\langle V^j c,BV^j c\rangle=0$ for every $j\ne0$, by expanding the conditional material diagonal. Thus $Bc=c$ and $BV^j c=0$. This forces **all clock translates of $c$ to be mutually orthogonal**. The two independent clocks are a conclusion of saturation, starting from just a binary register on the material side. The exception at $q=1$ has a single occupied date.
 
@@ -49,6 +49,8 @@ $$
 \Psi=\sqrt q\,\sum_{j\in\mathbb Z}r^{|j|}\psi_j\otimes c_j .
 $$
 The norm is one because $q(1+r^2)/(1-r^2)=1$. The clock projector onto $c$ prepares the seed with probability $q$. Adjacent overlap is $2qr/(1-r^2)=\sqrt{1-q^2}$. For pure states the trace distance is $\sqrt{1-f^2}$. Thus even unlimited ancillary space cannot improve (1).
+
+For **mixed states** trace-distance equality alone cannot give this rigidity. A uniform classical mixture of $N$ consecutive correlated date pairs $(\psi_j,c_j)$ has $q=1/N$ and $D=1/N$ because one endpoint leaves the support and another enters. Its root fidelity is $1-1/N$, below the upper bound for $N>1$.
 
 ## The energy or interaction a reference would have to supply
 
