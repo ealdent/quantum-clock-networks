@@ -4,7 +4,11 @@
 
 We can test a narrower claim. Could a source that stays unchanged under its own energy law explain *every* answer, even if the observers choose what to do in private? Such a source is called **stationary**.
 
-**The best test so far.** Give Lina and Max a clock each, then a meter each. Let each choose whether to turn the phase of their clock by a quarter cycle. Each compares their clock with their meter and gets a plus or a minus. Both answers look like coin flips. With the proposed preparation the two signs agree **75%** of the time when neither turns and **25%** when both turn.
+**The strongest answer so far.** [Check both quantum controls](FILTERS.md). Even when the source supplies all the inputs and correlates them however it likes, two trusted local checks can restore independence on the successful trials. Failed trials count as losses. A stationary source still cannot match the predictions if the observers turn every connection carrying earlier information to the meters. Both checks can run coherently until the end. We can exclude a class of sources without any early reading, and the order of operations is still supplied by the experiment.
+
+**Can the choices really come from inside?** [Two internal quantum registers suffice](INSIDE.md). Reading them early or at the end gives the same evidence. A stationary state can fit the entire experiment if the clocks and meters may start correlated outside the switches. This puts the assumption about their preparation at the center of the question.
+
+**The simplest test.** Give Lina and Max a clock each, then a meter each. Let each choose whether to turn the phase of their clock by a quarter cycle. Each compares their clock with their meter and gets a plus or a minus. Both answers look like coin flips. With the proposed preparation the two signs agree **75%** of the time when neither turns and **25%** when both turn.
 
 * [Start with no shared memory](PAIRING.md). No stationary source can give those rates if the meters really are independent of the clocks. A hidden connection can reproduce every answer.
 * [Allow a memory](CARRIER.md). We can say exactly which memory energies make that imitation possible. Two memories of the same size, even with the same energy gaps, can give opposite answers.

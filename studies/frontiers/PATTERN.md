@@ -59,6 +59,8 @@ For a strict exclusion, the entire uncertainty interval at every equal setting m
 
 **Why the limit is sharp.** Put $d=m-1$. A stationary source uses only the upper $d$ clock labels, each paired coherently with the compensating outside energy. Its fixed meter channel delivers matching labels with weight $d/(1+d^2)$ and the lowest meter labels otherwise, depositing the remaining energy in the environment. The original local tests then miss the peak and the zero values by exactly $\delta_*$, in opposite directions. Every trial counts. This optimizes the equal-setting **two-yes statistic**. The rest of the outcomes and unequal settings could help reject an imperfect fit.
 
+**Could several imperfect explanations hide each other's errors?** [A weighted test](BUDGET.md) proves the same limit even if the source randomly switches among smaller systems before each pair of private choices.
+
 ## Can the wrong levels be ruled out too?
 
 Yes. If the outside has a specified spectrum of dimension $d$, allow each observer the integers $0,\ldots,2d-1$. A stationary fit exists **exactly** when the points $z_s$ on the complex unit circle include all corners of a regular $m$-gon in some orientation. For instance, for $m=3$, energies 0, 2 and 4 qualify. Energies 0, 1 and 2 do not. A whole number of extra turns changes nothing.

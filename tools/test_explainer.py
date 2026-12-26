@@ -171,6 +171,7 @@ def findings(page, goto):
 def intervention_tests(page, goto, capture):
     """Compare the visible decisions to finite counts and analytic boundary cases."""
     from itertools import product
+    from fractions import Fraction
     find = page.locator
 
     def preset(lab, key):
@@ -196,6 +197,37 @@ def intervention_tests(page, goto, capture):
         expect(find("#linkVerdict strong")).to_contain_text(
             "A stationary source still fits" if count else "No stationary source fits")
 
+    find('.link-lead a[href="#review/filters"]').click()
+    expect(find("#filterFail")).to_have_text("34,020")
+    for case in ("ideal","fresh","joint","outside"):
+        preset("filters",case)
+        for timing in ("none","now","later"):
+            click = find(f'[data-checktime="{timing}"]')
+            click.click()
+            expect(click).to_have_attribute("aria-pressed", "true")
+            blocked = case == "joint" and timing != "none"
+            fail = 34992*35//36 if blocked else 0
+            a = (34992-fail)//(36*(27 if blocked or case=="fresh" else 9))
+            b = a if blocked or case=="fresh" else 0
+            expect(find("#filterFail")).to_have_text("No check" if timing=="none" else f"{fail:,}")
+            expect(find("#filterHigh")).to_have_text(str(a))
+            expect(find("#filterLow")).to_have_text(str(b))
+            expect(find("#filterOther")).to_have_text(f"{34992-fail-a-b:,}")
+    expect(find("#filterVerdict strong")).to_contain_text("survives")
+    root = "ClockNetwork.Intervene.Visibility.Decision.Internal."
+    for section, symbol in [("filters","Filter.deferred"), ("filters","Filter.exact_size"),
+                            ("sixinputs","Correlation.six"), ("inside","equivalence"),
+                            ("budget","")]:
+        goto("review/"+section)
+        name = root+symbol if symbol else "ClockNetwork.Intervene.Visibility.Decision.Pattern.Budget.optimal"
+        find(f'#detail a[href="#proof/{name}"]').first.click()
+        expect(find("#detail h1")).to_have_text(name)
+        find(f'.module-scope a[href="#review/{section}"]').first.click()
+        expect(find("#detail .manuscript")).to_be_visible()
+    goto("library?q=two+local+checks")
+    find('a.hit[href="#review/filters"]').click()
+    expect(find("#filterFail")).to_have_text("34,020")
+    goto("overview")
     find('.link-lead a[href="#review/links"]').click()
     counts(4)
     expect(find("#linkNext")).to_be_disabled()
@@ -246,6 +278,63 @@ def intervention_tests(page, goto, capture):
     find('.module-scope a[href="#review/pulses"]').first.click()
     expect(find("#pulsesLab")).to_be_visible()
     expect(find("#detail nav.resource-links [aria-current]")).to_have_text("Reversible switches")
+    goto("overview")
+    find('.clock-findings a[href="#review/pattern"]').click()
+    expect(find("#peakRates")).to_have_text("11.1111% vs 8.8889%")
+    expect(find("#restRates")).to_have_text("0% vs 2.2222%")
+    for m in (2, 3, 4, 6, 10):
+        preset("pattern", m)
+        denominator = m*m*(1+(m-1)**2)
+        expect(find("#patternVerdict strong")).to_contain_text(f"1/{denominator}.")
+        expect(find("#patternChart b")).to_have_text([str(i) for i in range(2*m)])
+        heights = find("#patternChart i").evaluate_all("els=>els.map(e=>parseFloat(e.style.height)/100)")
+        for i in range(2*m):
+            assert heights[2*i] == int(i % m == 0)
+            assert abs(abs(heights[2*i] - heights[2*i+1])/m**2 - 1/denominator) < 1e-6
+        for d in range(1, m):
+            find("#hiddenBudget").fill(str(d))
+            optimum = Fraction(m-d, m*m*(m-d+d*(m-1)))
+            expect(find("#patternVerdict strong")).to_contain_text(str(optimum)+".")
+        find("#hiddenBudget").press("End")
+        expect(find("#patternVerdict strong")).to_contain_text("Every outcome")
+        expect(find("#restRates")).to_have_text("0% vs 0%")
+        find("#hiddenBudget").press("ArrowLeft")
+    expect(find("#toneVerdict p")).to_contain_text("0, 2, 4")
+    for x in (4, 1):
+        find(f'[data-tone="{x}"]').click()
+    expect(find("#toneVerdict strong")).to_contain_text("cannot match")
+    for x in (3, 5):
+        find(f'[data-tone="{x}"]').click()
+    expect(find("#toneVerdict p")).to_contain_text("1, 3, 5")
+    symbol = "ClockNetwork.Intervene.Visibility.Decision.Pattern.Approximation.sharp"
+    find(f'#detail a[href="#proof/{symbol}"]').first.click()
+    expect(find("#detail h1")).to_have_text(symbol)
+    find('.module-scope a[href="#review/pattern"]').first.click()
+    expect(find("#patternLab")).to_be_visible()
+    goto("overview")
+    find('.clock-findings a[href="#review/decision"]').click()
+    expect(find("#decisionVerdict p")).to_contain_text("704 clock pairs")
+    expect(find("#decisionRates b").last).to_have_text("23.44%")
+    # Values from the independent four-outcome matrix calculation in check_clock_decision.
+    for m,n in ((2,17),(4,43),(8,176),(16,765),(64,14530)):
+        preset("decision", m)
+        expect(find("#roundCount")).to_have_text(str(n))
+        assert float(find("#decisionRates b").first.inner_text()[:-1]) >= 99
+        expect(find("#decisionVerdict strong")).to_contain_text("separate")
+        find("#trialPhases").fill(str(m-1))
+        expect(find("#decisionVerdict strong")).to_contain_text("separate" if m <= 8 else "overlap")
+        find("#trialRounds").press("End")
+        expect(find("#decisionVerdict strong")).to_contain_text("separate")
+        find("#trialPhases").press("End")
+        expect(find("#decisionVerdict strong")).to_contain_text("match every answer")
+        find("#decisionReset").click()
+        expect(find("#phaseCount")).to_have_text("1")
+        find("#trialRounds").press("Home")
+        expect(find("#decisionVerdict strong")).to_contain_text("overlap")
+    find('#detail a[href="#proof/ClockNetwork.Intervene.Visibility.Decision.decisive"]').first.click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Intervene.Visibility.Decision.decisive")
+    find('.module-scope a[href="#review/decision"]').first.click()
+    expect(find("#decisionLab")).to_be_visible()
     goto("review/copies")
     expect(find("#batchFirst")).to_have_text("3")
     expect(find("#sampleVerdict")).to_contain_text("still fits")
@@ -312,8 +401,14 @@ def intervention_tests(page, goto, capture):
         expect(find("#relayBars b").last).to_have_text(score)
     for width in (390, 320):
         page.set_viewport_size({"width":width, "height":900})
-        for lab in ("links","pulses","copies","carrier","return","relay","contact","pairing"):
+        for lab in ("links","pulses","pattern","decision","filters","copies","carrier","return","relay","contact","pairing"):
             goto("review/"+lab)
+            if lab == "pattern":
+                preset(lab,10)
+                assert find("#patternChart").evaluate("""chart=>{
+                    const b=Array.from(chart.querySelectorAll("b"),n=>n.getBoundingClientRect());
+                    return b.every((v,i)=>!i || v.left>b[i-1].right || v.top>b[i-1].bottom);
+                }""")
             if lab == "links":
                 preset(lab,3)
                 counts(3)
@@ -323,7 +418,7 @@ def intervention_tests(page, goto, capture):
             assert box.evaluate("el => el.scrollWidth <= el.clientWidth+1"), (width,lab)
     page.set_viewport_size({"width":1440, "height":1000})
     goto("overview")
-    print("PASS: eight internal intervention models, private controls, sharp thresholds, proof links and mobile layout", flush=True)
+    print("PASS: eleven internal intervention models, private controls, sharp thresholds, proof links and mobile layout", flush=True)
 
 
 def frontier_studies(page):

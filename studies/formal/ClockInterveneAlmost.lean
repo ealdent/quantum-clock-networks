@@ -1,6 +1,6 @@
 import Formal.ClockInterveneCenter
 
-/-! A stationary pair with one fewer outside level. Only the d upper levels are used. The meter source sometimes sends the lowest state instead of matching the clock. -/
+/-! A stationary clock pair supported on d chosen labels, with matching or spare meters. -/
 noncomputable section
 namespace ClockNetwork.Intervene.Visibility
 open Sector PairTest Carrier Complex Finset
@@ -11,56 +11,61 @@ namespace Pattern
 namespace Approximation
 open scoped Classical
 open Bridge Harmonics
-variable {d l : ℕ}
-abbrev Clocks (d : ℕ) := Port (d+1)
+variable {m d l : ℕ}
 abbrev Store (d : ℕ) := Unit × Fin d
-def high (j : Fin d) : Clocks d := twin j.succ
-def low (d : ℕ) : Clocks d := twin 0
-def cost (j : Fin d) : ℝ := -(P (high j) + Q (high j))
-def unused (r : Option (Fin d)) := r.elim (0:ℝ) cost
 
-def keep (d : ℕ) : ℝ := d/(1+(d:ℝ)^2)
-def send (i : Store d) (b : Clocks d) (r : Option (Fin d)) : ℂ :=
+/-- Choose d different clock labels. When matching fails both meters
+get a spare label. A separate environment records the energy balance. -/
+structure Design (m d : ℕ) where
+  place : Fin d ↪ Fin m
+  spare : Fin m
+  separate : ∀ j, place j ≠ spare
+  keep : ℝ
+  interval : 0 ≤ keep ∧ keep ≤ 1
+
+variable (g : Design m d)
+def high (j : Fin d) := twin (g.place j)
+def low := twin g.spare
+def cost (j : Fin d) : ℝ := -(P (high g j) + Q (high g j))
+def unused (r : Option (Fin d)) := r.elim (0:ℝ) (fun j => cost g j - F (low g))
+
+def send (i : Store d) (b : Port m) (r : Option (Fin d)) : ℂ :=
   match r with
-  | none => if b = high i.2 then (Real.sqrt (keep d) : ℂ) else 0
-  | some j => if j = i.2 ∧ b = low d then (Real.sqrt (1-keep d) : ℂ) else 0
+  | none => if b = high g i.2 then (Real.sqrt g.keep : ℂ) else 0
+  | some j => if j = i.2 ∧ b = low g then (Real.sqrt (1-g.keep) : ℂ) else 0
 
-theorem interval (d : ℕ) : 0 ≤ keep d ∧ keep d ≤ 1 := by
-  unfold keep
-  exact ⟨by positivity,(div_le_iff₀ (by positivity)).mpr (by nlinarith [sq_nonneg ((d:ℝ)-1)])⟩
-
-theorem conserved : Conserves (sumLaw (0 : Unit → ℝ) (cost (d := d))) F unused send := by
+theorem conserved : Conserves (sumLaw (0 : Unit → ℝ) (cost g)) F (unused g) (send g) := by
   intro x b r h
   rcases r with _|j
-  · have e : b = high x.2 := by by_contra k; simp [send,k] at h
+  · have e : b = high g x.2 := by by_contra k; simp [send,k] at h
     simp [e,F,cost,sumLaw,unused]
-  obtain ⟨e,f⟩ : j = x.2 ∧ b = low d := by by_contra k; simp [send,k] at h
-  simp [e,f,F,low,sumLaw,unused,twin,P,Q]
+  obtain ⟨e,f⟩ : j = x.2 ∧ b = low g := by by_contra k; simp [send,k] at h
+  simp [e,f,sumLaw,unused]
 
-theorem isometry (d : ℕ) : Isometry (send (d := d)) := by
+theorem isometry : Isometry (send g) := by
   rintro ⟨⟨⟩,i⟩ ⟨⟨⟩,j⟩
   rw [sum_comm,Fintype.sum_option]
   by_cases h : i = j
   · subst j
-    have a := (interval d).1
-    have b := sub_nonneg.mpr (interval d).2
+    have a := g.interval.1
+    have b := sub_nonneg.mpr g.interval.2
     simp [send,diagOne,ite_and,ite_mul,← ofReal_mul,Real.mul_self_sqrt a,Real.mul_self_sqrt b]
-  have z : high i ≠ high j := fun e => h (Fin.succ_injective _ (congrArg Prod.fst e))
+  have z : high g i ≠ high g j := fun e => h (g.place.injective (congrArg Prod.fst e))
   simp [send,diagOne,ite_and,ite_mul,h,z]
 
-def start (d : ℕ) (x : Clocks d × Store d) :=
-  if x.1 = high x.2.2 then amp (Fin d) else 0
+def start (x : Port m × Store d) :=
+  if x.1 = high g x.2.2 then amp (Fin d) else 0
 
-theorem state [NeZero d] : State (outer (start d)) := by
+theorem state [NeZero d] : State (outer (start g)) := by
   apply outer_state
   rw [Fintype.sum_prod_type,sum_comm]
   simp [start,ite_mul,norm_amp,NeZero.ne]
 
-theorem stationary : Invariant (sumLaw (P+Q) (sumLaw (0 : Unit → ℝ) cost))
-    (outer (start d)) := by
+theorem stationary : Invariant (sumLaw (P+Q) (sumLaw (0 : Unit → ℝ) (cost g)))
+    (outer (start g)) := by
   intro x y h
-  by_cases e : x.1 = high x.2.2
-  · by_cases f : y.1 = high y.2.2
+  by_cases e : x.1 = high g x.2.2
+  · by_cases f : y.1 = high g y.2.2
     · exact (h (by simp [sumLaw,cost,e,f]; ring)).elim
     simp [start,outer,f]
   simp [start,outer,e]

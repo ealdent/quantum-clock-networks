@@ -1,0 +1,3 @@
+105 weighted bounds checked on arbitrary states by matrix diagonalization in one energy shell.
+All 105 attained with a different score rule, biased labels and a constant answer.
+Eight choices, two tests equally likely. Stationary ceiling 0.742061459.
