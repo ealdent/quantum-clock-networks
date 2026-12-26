@@ -21,8 +21,19 @@ run_cmd do
         unless c.name.getString! == "_unsafe_rec" do throwError "unsafe constant {c.name}"
         generated := generated.push c.name
       else
-        if project.contains c.name then throwError "duplicate {c.name}"
-        project := project.insert c.name c
+        if let some previous := project[c.name]? then
+          -- Sibling modules in the clock study can independently generate
+          -- the same equation lemma. Demand identical theorem declarations
+          -- and submit every repeated proof again under a fresh replay name.
+          let (.thmInfo a, .thmInfo b) := (previous, c) | throwError "duplicate {c.name}"
+          unless (`Formal).isPrefixOf mod && c.name.getString! == "eq_1" &&
+              a == b && b.all == [c.name] do throwError "duplicate {c.name}"
+          let fresh := `_clockReplay ++ mod ++ c.name
+          if project.contains fresh then throwError "replay name collision {fresh}"
+          project := project.insert fresh (.thmInfo { b with name := fresh, all := [fresh] })
+          IO.println s!"E\t{mod}\t{c.name}"
+        else
+          project := project.insert c.name c
         count := count + 1
     IO.println s!"R\t{mod}\t{count}"
   let base ← importModules outside {}

@@ -1,0 +1,274 @@
+// Interactive examples for the internal-observer studies. All presets are predictions.
+function interventionLab(route) {
+  const pages = ["links","pairing","carrier","return","relay","contact"];
+  const page = route.split("/")[1];
+  if (!pages.includes(page)) return;
+  const article = $(".manuscript",detail);
+  const nav = $("nav.resource-links",detail);
+  // Keep the story next to its example. All the other assessments follow the proof.
+  article.after(nav);
+  const host = document.createElement("section");
+  host.className = "intervention-lab";
+  host.setAttribute("aria-labelledby", "trialTitle");
+  host.id = page+"Lab";
+  $("p",article).after(host);
+  const get = s => $(s,host), all = s => $$(s,host);
+  const pc = n => +(n*100).toFixed(2)+"%";
+  const pts = n => +(n*100).toFixed(2)+" points";
+  const heading = (title,intro) => `<div class="kicker">Try the model · simulated predictions</div>
+    <h2 id="trialTitle">${title}</h2><p>${intro}</p>`;
+  const tabs = (label,items,id="mode") =>
+    `<div role="group" aria-label="${label}" class="trial-tabs">${items.map(([key,text])=>
+      `<button type="button" data-${id}="${key}" aria-pressed="false">${text}</button>`).join("")}</div>`;
+  const choose = (id,value) => all(`[data-${id}]`).forEach(b=>
+    b.setAttribute("aria-pressed",String(b.dataset[id]===String(value))));
+  const outcome = id => `<div class="trial-outcome" id="${id}" aria-live="polite" aria-atomic="true">
+      <strong></strong><p></p></div>`;
+  function tell(id,title,body) {
+    const box=get("#"+id);
+    $("strong",box).textContent=title;
+    $("p",box).textContent=body;
+  }
+  function bars(rows) {
+    return rows.map(([label,n,tint])=>`<div class="trial-bar${tint?" other":""}">
+      <span>${label}</span><b>${pc(n)}</b>
+      <div class="guide-track"><i style="width:${100*n}%"></i></div></div>`).join("");
+  }
+  function presets(cases,update,initial) {
+    const set = key => { choose("mode",key); update(cases.find(row=>row[0]===key)); };
+    all("[data-mode]").forEach(b=>b.onclick=()=>set(b.dataset.mode));
+    set(initial);
+  }
+
+  if (page==="links") {
+    const sites = ["Lina","Max"];
+    const cases = [["4","Four values"],["3","Three values"],["2","Two values"]];
+    host.innerHTML = heading("Can a hidden connection still work?",
+      "Two links carry the source’s memory from the clocks to the meters. Each has ten energy levels. Lina and Max can each copy a number from their own link. A stationary source needs two possible configurations that leave identical records, with energy totals six steps apart.")+
+      tabs("Number of values available at each site",cases)+
+      `<p class="trial-hint">Select a number to change it. The small number above each box is its energy step. One step is a third of a clock energy unit.</p>
+      ${sites.map((name,i)=>`<div class="link-row">
+        <label><input type="checkbox" id="mark${i}" checked> ${name} records</label>
+        <div class="link-cells" role="group" aria-label="${name}’s ten labels">
+        ${Array.from({length:10},(_,j)=>`<button type="button" data-site="${i}" data-level="${j}">
+          <small>${j}</small><b></b></button>`).join("")}</div>
+      </div>`).join("")}
+      <div class="link-tally"><span>Stationary routes left</span><strong id="linkCount"></strong></div>
+      <div class="trial-buttons"><button type="button" id="linkReset">Reset both sites</button>
+        <button type="button" id="linkNext">Show another route →</button></div>
+      ${outcome("linkVerdict")}
+      <p class="trial-hint">The count covers every layout in this ten-level example. The four-value rule also works for arbitrary finite spectra. One extra unmarked link can carry the missing information.</p>`;
+    // Each candidate is a pair of memory configurations for the clock alternatives 00 and 11.
+    const paths=[];
+    for(let x=0;x<10;x++) for(let y=0;y<10;y++)
+      for(let u=0;u<10;u++) {
+        const v=x+y-u-6;
+        if (v>=0 && v<10) paths.push([x,y,u,v]);
+      }
+    let size=4, labels, at=0;
+    function refresh() {
+      const on=sites.map((_,i)=>get("#mark"+i).checked);
+      const same=(i,x,y)=>!on[i] || labels[i][x]===labels[i][y];
+      const open=paths.filter(([a,b,c,d])=>same(0,a,c) && same(1,b,d));
+      const picked=open.length ? open[at%open.length] : null;
+      all("[data-level]").forEach(b=>{
+        const i=+b.dataset.site, j=+b.dataset.level, v=labels[i][j];
+        b.disabled=!on[i];
+        b.dataset.color=v;
+        b.classList.toggle("selected",!!picked && (picked[i]===j || picked[i+2]===j));
+        $("b",b).textContent=on[i] ? v : "–";
+        b.setAttribute("aria-label",`${sites[i]}, step ${j}, ${on[i]?"value "+v+", change value":"no record"}`);
+      });
+      get("#linkNext").disabled=open.length<2;
+      get("#linkCount").textContent=`${open.length} of ${paths.length}`;
+      if (!picked) {
+        tell("linkVerdict","No stationary source fits these two links.",
+          "Every possible pair of configurations leaves a distinguishing mark. Agreement must be the same with neither clock turned and both turned. The independent target gives 75% and 25%.");
+      } else {
+        const [a,b,c,d]=picked;
+        const tags=on.map((s,i)=>s ? labels[i][picked[i]] : "off").join(", ");
+        tell("linkVerdict","A stationary source still fits.",
+          `Try steps (${a}, ${b}) and (${c}, ${d}). The sums are ${a+b} and ${c+d}, but both write (${tags}). The source can reproduce 75% and 25% with this route.`);
+      }
+    }
+    function reset(n) {
+      size=n; at=0;
+      labels=sites.map(()=>Array.from({length:10},(_,j)=>Math.floor(j/3)%size));
+      all("input").forEach(b=>b.checked=true);
+      choose("mode",size); refresh();
+    }
+    all("input").forEach(b=>b.onchange=()=>{ at=0; refresh(); });
+    all("[data-level]").forEach(b=>b.onclick=()=>{
+      const row=labels[+b.dataset.site], j=+b.dataset.level;
+      row[j]=(row[j]+1)%size;
+      at=0; refresh();
+    });
+    get("#linkNext").onclick=()=>{ at++; refresh(); };
+    get("#linkReset").onclick=()=>reset(4);
+    presets(cases,([n])=>reset(+n),"4");
+  }
+
+  if (page==="pairing") {
+    const cases = [
+      ["target","Independent pairs",[75,50,50,25],0],
+      ["rival","A one-observer fit",[75,50,50,75],0],
+      ["mild","No entanglement",[56.25,50,50,43.75],0],
+      ["cross","Swap independent imitations",[50,50,50,50],0],
+      ["shared","Swap with a shared phase",[75,50,50,25],0],
+      ["linked","Only correlated",[100,50,50,100],0]
+    ];
+    const labels=["Neither turns","Max alone","Lina alone","Both turn","Possible error per rate"];
+    host.innerHTML=heading("What could give these four rates?",
+      "Each person compares a clock with a meter. Move the rates of matching answers. Independent here means the clocks were prepared separately from the meters. Each pair can still be entangled.")+
+      tabs("Example preparations",cases)+
+      `<div class="trial-fields">${labels.map((title,i)=>`<div>
+        <label for="pair${i}">${title}<output for="pair${i}" id="pairOut${i}"></output></label>
+        <input type="range" id="pair${i}" min="0" max="${i===4?50:100}" step="0.25"></div>`).join("")}</div>
+      <div class="trial-checks">
+        ${["Stationary, correlations allowed","Independent, any state","Stationary and independent"].map(
+          (s,i)=>`<div><span>${s}</span><strong id="fit${i}"></strong></div>`).join("")}
+      </div>
+      ${outcome("pairVerdict")}
+      <p class="trial-hint">The three rows test the exact rates. The box uses the error allowance. This tests agreement only. Individual answer frequencies can add information.</p>`;
+    const inputs=all("input");
+    function calculate(preset) {
+      const p=inputs.map(b=>+b.value/100);
+      p.forEach((n,i)=>get("#pairOut"+i).textContent=i===4?pts(n):pc(n));
+      const [a,b,c,d,err]=p;
+      const x=(a-d)/2, y=(b+c-1)/2, u=(a+d-1)/2, v=(c-b)/2;
+      const r=Math.hypot(x,y), w=Math.hypot(u,v), eps=1e-10;
+      const product=Math.sqrt(r)+Math.sqrt(w)<=.5+eps;
+      const stationary=r<=eps && w<=.25+eps;
+      [r+w<=.5+eps,product,stationary].forEach((ok,i)=>{
+        get("#fit"+i).textContent=ok?"Fits":"Excluded";
+        get("#fit"+i).classList.toggle("fails",!ok);
+      });
+      const trim=(t,budget)=>Math.max(0,Math.abs(t)-budget);
+      const noisy=Math.abs(x)<=err+eps && Math.abs(y)<=err+eps &&
+        Math.hypot(trim(u,err-Math.abs(x)),trim(v,err-Math.abs(y)))<=.25+eps;
+      const cost=Math.hypot(trim(x,err),trim(y,err));
+      const message = {
+        rival:"This matches the independent pairs until both clocks turn.",
+        cross:"Swapping meters across independent stationary copies removes their original link.",
+        shared:"A phase shared across runs survives the swap. These rates are indistinguishable from the target.",
+        mild:"All four qubits can be prepared without entanglement and still show a change.",
+        target:"A stationary imitation needs a link between the two sources at zero error.",
+        linked:"The ideal rates already rule out all independent preparations."
+      }[preset];
+      const detailLine = product ?
+        `With this tolerance the least hidden correlation a stationary explanation needs is ${pc(cost)}, measured by the largest change in a yes probability relative to the product of its own marginals.` :
+        r+w>.5+eps?"Even the ideal joint detector model fails on the exact rates. Check the setup and errors.":
+        "The exact rates contradict independence. Changing the time dependence alone cannot repair that.";
+      tell("pairVerdict",noisy?"A stationary independent input fits within the allowance.":
+        "A stationary independent input is excluded at this tolerance.",[message,detailLine].filter(Boolean).join(" "));
+    }
+    inputs.forEach(b=>b.oninput=()=>{choose("mode","");calculate();});
+    presets(cases,([k,,p,err])=>{
+      [...p,err].forEach((v,i)=>inputs[i].value=v); calculate(k);
+    },"target");
+  }
+
+  if (page==="carrier") {
+    host.innerHTML=heading("Move just one memory level",
+      "The two clocks together can carry 0, 2 or 6 units of energy. A stationary imitation needs a memory partner for each alternative. Can all three pairs add to the same total?")+
+      `<label for="middleEnergy">Middle level<output id="middleRead" for="middleEnergy"></output></label>
+      <input type="range" id="middleEnergy" min="1" max="5" step="1" value="2">
+      <div class="trial-tabs" role="group" aria-label="Example memory spectra">
+        <button data-middle="2">0, 2, 6</button><button data-middle="4">0, 4, 6</button>
+      </div>
+      <p class="trial-hint">Each cell adds a row energy to a column energy. Outlined cells have the most frequent total.</p>
+      <div id="energySums"></div>
+      ${outcome("carrierVerdict")}<p class="trial-hint">The two suggested spectra each have gaps of 2, 4 and 6. A list of gaps alone misses the distinction.</p>`;
+    const input=get("#middleEnergy");
+    function renderLevels() {
+      const mid=+input.value, first=[0,2,6], mem=[0,mid,6];
+      const totals=first.flatMap(x=>mem.map(y=>x+y));
+      const count=t=>totals.filter(y=>y===t).length;
+      const max=Math.max(...totals.map(count));
+      const best=count(6)===max?6:totals.find(t=>count(t)===max);
+      choose("middle",mid);
+      get("#middleRead").textContent=mid;
+      get("#energySums").innerHTML=`<table><caption>Clock pair ↓ · Memory →</caption>
+        <thead><tr><th scope="col">+</th>${mem.map(y=>`<th scope="col">${y}</th>`).join("")}</tr></thead>
+        <tbody>${first.map(x=>`<tr><th scope="row">${x}</th>${mem.map(y=>
+          `<td class="${x+y===best?"energy-hit":""}">${x+y}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+      tell("carrierVerdict",max+" of 3 alternatives can share total energy "+best+".",
+        max===3?"A stationary source can pass every conserving test on the delivered clocks and meters.":
+        "At the correct population the stationary signal is at most two thirds of the target. This source fails.");
+    }
+    all("[data-middle]").forEach(b=>b.onclick=()=>{input.value=b.dataset.middle;renderLevels();});
+    input.oninput=renderLevels; renderLevels();
+  }
+
+  if (page==="return") {
+    // Lottery order is neither, Lina alone, Max alone, both.
+    const cases=[
+      ["none","Undo everything",[1,0,0,0],"The first settings have no influence on later agreement."],
+      ["lina","Lina keeps a copy",[0,1,0,0],"Only a change to Lina’s setting matters."],
+      ["max","Max keeps a copy",[0,0,1,0],"Only a change to Max’s setting matters."],
+      ["both","Both keep copies",[0,0,0,1],"Changing either comparison erases the signal."],
+      ["halves","Two fair coins",[.25,.25,.25,.25],"Each site independently keeps a copy half the time."],
+      ["together","One shared coin",[.5,0,0,.5],"Half the time both keep a copy. Otherwise neither does."],
+      ["fallback","Only fallback bits",[1,0,0,0],"A record survives, but it contains only the random fallback. It does not change the later agreement."]
+    ];
+    host.innerHTML=heading("Which first reading still matters?",
+      "Each observer can turn a clock before measuring it. Undo the first measurements, leaving any extra copies in place. Compare again with both turns off.")+
+      tabs("Copies left behind",cases)+
+      `<h3>Agreement on the second reading</h3>
+      <div class="trial-bars" id="againRates"></div>${outcome("traceVerdict")}
+      <p class="trial-hint">A hidden random phase can produce exactly the same effect as a copy, without storing any answer. The bars compare the four first settings.</p>`;
+    presets(cases,([key,,w,why])=>{
+      const [n,l,m]=w;
+      const rates=[.75,.5+.25*(n+m),.5+.25*(n+l),.5+.25*n];
+      get("#againRates").innerHTML=bars(["Neither turned","Lina turned","Max turned","Both turned"].map(
+        (name,i)=>[name,rates[i],rates[i]<.75]));
+      tell("traceVerdict",n===1?"No detectable change in these four rates.":
+        `Best possible error with full reversal: ${pts((1-n)/8)}.`,why+
+        (n===1?"":" A fully reversed first reading gives one constant rate. The midpoint of the extremes minimizes the worst discrepancy."));
+    },"both");
+  }
+
+  if (page==="relay") {
+    const cases=[
+      ["idle","No read",.5,"Start in the lowest-energy state. All allowed later operations give an even chance."],
+      ["ignore","Ignore one read",.5,"The read supplies energy, but without its result the state is stationary and the score stays at one half."],
+      ["use","Use one read",.5+Math.SQRT2/4,"Use the clock answer to decide a correction. Both answers count. This is optimal from the ground state under the stated restrictions."],
+      ["two","Use two reads",1,"Two uses of the clock operation suffice from the ground state."],
+      ["excited","Start excited",1,"One read suffices with an appropriate stationary state of energy one."],
+      ["gate","Use a reversible gate",.5+Math.SQRT2/4,"A gate from the same ground state reproduces the output of the one-read strategy without storing an answer. This gate also breaks the energy symmetry."]
+    ];
+    host.innerHTML=heading("Does a good score require a reading?",
+      "Two observers set private switches. The detector checks whether the answers have the required parity. Change how the device is prepared.")+
+      tabs("Clock operation and starting state",cases)+
+      `<div class="trial-bars" id="relayBars"></div>${outcome("relayVerdict")}
+      <p class="trial-hint">The 50% ceiling applies to stationary reports under the specified nine-qubit energy law. An operation can change the state before the report.</p>`;
+    presets(cases,([k,title,n,why])=>{
+      get("#relayBars").innerHTML=bars([["Stationary report",.5],["Chosen procedure",n,true]]);
+      tell("relayVerdict",title+" · "+pc(n)+" success",why);
+    },"use");
+  }
+
+  if (page==="contact") {
+    const x=(1-1/Math.sqrt(3))/2;
+    const cases=[["limit","Best stationary score",x,x*(3-4*x)**2],["perfect","Perfect",0,1],
+      ["test","Same score, different rates",0,.7],["fit","Stationary fit",.2,.9]];
+    host.innerHTML=heading("Can a fixed starting state explain both rates?",
+      "Two private choices flip phases on two ends of a link. One detector guesses “different” when its end is occupied. Vary how often it fires in the two cases.")+
+      tabs("Example detector rates",cases)+
+      ["Same choices","Different choices"].map((label,i)=>`<label for="contact${i}">${label}<output id="contactOut${i}" for="contact${i}"></output></label>
+        <input type="range" min="0" max="100" step="0.001" id="contact${i}">`).join("")+
+      `${outcome("contactVerdict")}<p class="trial-hint">This permits any one common contact. The optimum preset uses exact values internally. The controls show rounded rates.</p>`;
+    const inputs=all("input");
+    function compute(p,q) {
+      get("#contactOut0").textContent=pc(p);
+      get("#contactOut1").textContent=pc(q);
+      const overlap=Math.sqrt(p*q)+Math.sqrt((1-p)*(1-q));
+      const drift=Math.max(0,(Math.abs(1-2*p)-overlap)/2);
+      tell("contactVerdict",pc((1-p+q)/2)+" success · "+(drift<1e-10?"stationary fit":"stationarity excluded"),
+        drift<1e-10?"A stationary input and a suitable common contact can match both rates.":
+        `The detector’s occupation probability must change by at least ${pts(drift)} between the unmarked start and the equal-choice result.`);
+    }
+    inputs.forEach(b=>b.oninput=()=>{choose("mode","");compute(...inputs.map(t=>t.value/100));});
+    presets(cases,([k,t,p,q])=>{inputs[0].value=p*100;inputs[1].value=q*100;compute(p,q);},"limit");
+  }
+}

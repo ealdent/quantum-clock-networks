@@ -102,6 +102,7 @@ function reviewPage(row) {
     <details class="tex"><summary>Original text and equations</summary>${codeBlock(report.source)}</details>
     <nav class="prev-next">${link("overview","← The main question")}${original(report.path,"Markdown")}${link("frontiers","All experiments →")}</nav>`;
   if (report.route==="review/passage") passageExperiment();
+  interventionLab(report.route);
   wrapMath();
 }
 

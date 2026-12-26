@@ -973,3 +973,72 @@ video { display:block; width:100%; max-height:70vh; aspect-ratio:16/9; border-ra
 @container (max-width:370px) {
   #labelOptions li { padding:6px 4px; font-size:.8rem; gap:2px; }
 }
+
+/* Internal interventions. Keep controls readable inside the narrower reading column. */
+.link-lead { display:grid; grid-template-columns:1.18fr 1fr; align-items:center; gap:clamp(20px,3vw,46px); padding:clamp(18px,3vw,38px); margin:24px 0; border-block:1px solid #bdd0c8; background:var(--panel); border-radius:10px; }
+.link-lead h3 { font-size:clamp(1.75rem,2.6vw,2.25rem); line-height:1.08; margin:10px 0 14px; color:var(--deep); }
+.link-lead a { font-size:.95rem; font-weight:650; }
+.link-lead p { font-size:.98rem; line-height:1.55; margin-bottom:10px; }
+.link-bars { color:var(--deep); font-variant-numeric:tabular-nums; }
+.link-bars > div:not(.guide-track) { display:flex; align-items:baseline; justify-content:space-between; gap:10px; font-size:.92rem; margin:12px 0 4px; }
+.link-bars b { font:600 1.4rem/1.2 var(--serif); }
+.guide-track { background:#d6e4dc; border-radius:4px; height:9px; overflow:hidden; }
+.guide-track i { display:block; height:100%; background:var(--sea); border-radius:4px; }
+.link-bars .guide-track:last-of-type i, .trial-bar.other i { background:var(--rust); }
+.link-bars p { font-size:.89rem; margin:18px 0 0; }
+.intervention-lab { container-type:inline-size; margin:24px 0 30px; padding:clamp(16px,2.5vw,30px); border:1px solid #c9d8cf; border-radius:12px; font:1rem/1.5 var(--sans); background:var(--panel); color:var(--ink); }
+.intervention-lab h2 { font:550 clamp(1.5rem,2.6vw,2rem)/1.1 var(--serif); margin:8px 0 12px; }
+.intervention-lab h3 { font:620 .93rem/1.4 var(--sans); letter-spacing:0; margin:16px 0 12px; }
+.intervention-lab p { font:400 .96rem/1.55 var(--sans); margin:8px 0 12px; }
+.intervention-lab p.trial-hint { color:#425b59; margin:14px 0 0; font-size:.86rem; }
+.intervention-lab label { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:14px 0 3px; font-size:.92rem; font-weight:610; }
+.intervention-lab output, .trial-outcome, .trial-bars, .trial-checks { font-variant-numeric:tabular-nums; }
+.intervention-lab output { white-space:nowrap; color:var(--deep); }
+.intervention-lab input[type=range] { display:block; margin:1px 0 6px; }
+.trial-tabs, .trial-buttons { display:flex; flex-wrap:wrap; gap:7px; margin:17px 0; }
+.trial-tabs button,.trial-buttons button { padding:8px 11px; font:600 .86rem/1.32 var(--sans); color:var(--deep); background:var(--paper); border:1px solid #9fb7ad; border-radius:7px; min-height:38px; }
+.trial-tabs button:hover, .trial-buttons button:enabled:hover { background:#d8e6dd; }
+.trial-tabs button[aria-pressed=true] { background:var(--sea); border-color:var(--sea); color:white; }
+.trial-buttons button:disabled { color:#647170; background:transparent; border:1px solid var(--line); cursor:default; }
+.trial-outcome { padding:16px 18px; border-left:4px solid var(--sea); background:var(--paper); margin:15px 0 0; }
+.trial-outcome strong { display:block; color:var(--deep); font-size:1.03rem; line-height:1.4; }
+.trial-outcome p { margin:6px 0 0; font-size:.92rem; }
+.trial-bars, .trial-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:end; column-gap:26px; row-gap:6px; }
+.trial-fields > :last-child { grid-column:1/-1; }
+.trial-fields > :last-child input { accent-color:var(--rust); }
+.trial-checks { margin-top:12px; }
+.trial-checks div { display:flex; justify-content:space-between; align-items:baseline; gap:14px; border-bottom:1px solid #ccdad2; padding:6px 0; font-size:.91rem; }
+.trial-checks strong { color:var(--deep); }
+.trial-checks strong.fails { color:var(--rust); }
+.trial-bar { display:grid; grid-template-columns:1fr max-content; align-items:baseline; gap:5px 8px; margin:3px 0 9px; color:#33504d; font-size:.9rem; }
+.trial-bar b { color:var(--deep); font:600 1.37rem/1 var(--serif); }
+.trial-bar .guide-track { grid-column:1/-1; }
+.link-row label { justify-content:flex-start; width:fit-content; cursor:pointer; padding:4px 0; }
+.link-row input { width:18px; height:18px; margin:0; accent-color:var(--sea); }
+.link-cells { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:5px; }
+.link-cells button { min-width:0; text-align:center; transition:background-color .12s; font-variant-numeric:tabular-nums; }
+.link-cells small { display:block; color:#526567; font-size:.77rem; }
+.link-cells b { display:flex; align-items:center; justify-content:center; height:38px; font-size:1rem; background:#d1e6de; color:#12494c; border:1px solid transparent; border-radius:6px; }
+.link-cells button[data-color="1"] b { background:#f4dec0; color:#6f3c0c; }
+.link-cells button[data-color="2"] b { background:#dbe2ee; color:#304b72; }
+.link-cells button[data-color="3"] b { background:#f1dad6; color:#733629; }
+.link-cells button[data-color]:disabled b { background:#e3e9e4; color:var(--sub); }
+.link-cells button:disabled { cursor:default; }
+.link-cells .selected b { border-color:var(--deep); box-shadow:inset 0 0 0 1px var(--deep); }
+.link-cells button:enabled:hover b { border-color:var(--sea); }
+.link-tally { display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:20px; padding-top:14px; border-top:1px solid #bed1c7; font-size:.94rem; font-weight:600; }
+.link-tally strong { color:var(--sea); font:550 1.65rem/1.15 var(--serif); font-variant-numeric:tabular-nums; }
+#energySums table { width:100%; table-layout:fixed; border-spacing:5px; border-collapse:separate; margin:12px 0 0; font-variant-numeric:tabular-nums; }
+#energySums caption { font-size:.89rem; color:var(--sub); }
+#energySums :is(td,th) { text-align:center; padding:7px 0; background:#e5ede5; border:0; border-radius:4px; font-size:1.02rem; }
+#energySums th { background:transparent; font-weight:650; }
+#energySums td.energy-hit { background:#d2e6de; color:var(--deep); box-shadow:inset 0 0 0 2px var(--sea); font-weight:650; }
+@container (max-width:510px) {
+  .trial-bars,.trial-fields { grid-template-columns:minmax(0,1fr); gap:3px; }
+  .trial-outcome { padding:13px; }
+  .link-cells { grid-template-columns:repeat(5,minmax(0,1fr)); }
+  .trial-tabs button { flex:auto; }
+}
+@media (max-width:800px) {
+  .link-lead { grid-template-columns:minmax(0,1fr); }
+}
