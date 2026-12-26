@@ -14,3 +14,5 @@ Four contacts   p=0.25   equal-prior echo success 0.78209686
 Four contacts   p=0.50   equal-prior echo success 0.92370605
 Four contacts   p=0.75   equal-prior echo success 0.98168182
 Four contacts   p=1.00   equal-prior echo success 0.99804688
+24 joint readouts conserve the penalty and match every staged amplitude.
+Either fixed feedback basis works. Identical marginals allow joint scores 1 and 0.

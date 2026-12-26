@@ -207,6 +207,35 @@ def check_flags():
     print("Changing two record signs preserves conditional states but makes joint overlap zero.")
 
 
+def check_static(rng):
+    # A terminal instrument on the 16 populated (record, probe) modes.
+    # Reconstruct one direct test on the original clock and probe, then
+    # compare its full amplitude vector and an alternative feedback protocol.
+    code = np.eye(16)[:, ::5]
+    mismatch = np.eye(16) - code @ code.T
+    for reader in READERS:
+        for _ in range(12):
+            x = isometry(rng, 4, 1).ravel()
+            t = isometry(rng, 23, 16)
+            m = np.einsum("yji,ji->yi", t.reshape(23, 4, 4), reader)
+            direct = np.vstack([m @ code.T, mismatch])
+            same(direct.conj().T @ direct, np.eye(16))
+            for row in direct:
+                effect = np.outer(row.conj(), row)
+                same(mismatch @ effect, effect @ mismatch)
+            staged = t @ (reader @ np.diag(x)).ravel()
+            same(direct @ code @ x, np.r_[staged, np.zeros(16)])
+            for b in READERS:
+                corrected = (2*b.conj()) * (b @ np.diag(x))
+                same((m @ corrected.T).T, np.tile(staged/2, (4, 1)))
+        plus, minus = (reader @ np.diag(x) for x in GRID[:2])
+        same(plus @ plus.conj().T, minus @ minus.conj().T)
+        same(plus.conj().T @ plus, minus.conj().T @ minus)
+        same([abs(np.vdot(plus, out))**2 for out in (plus, minus)], [1, 0])
+    print("24 joint readouts conserve the penalty and match every staged amplitude.")
+    print("Either fixed feedback basis works. Identical marginals allow joint scores 1 and 0.")
+
+
 def check_paths(rng):
     # A coherent continuation mixes earlier paths at each interface.
     # Compare an explicit pure environment with an iterated density update.
@@ -237,3 +266,4 @@ if __name__ == "__main__":
     check_sector(rng)
     check_flags()
     check_paths(rng)
+    check_static(rng)

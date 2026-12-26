@@ -2,6 +2,10 @@
 
 **A cycle can appear and both copies of its reading can still be undone.** The same four-state clock admits two ways of reading it. One gives a repeating four-step pattern. The other gives two independent switches. If the pattern itself makes something irreversible happen, undoing a reading should be harder in the first case. Ordinary quantum mechanics allows a perfect return in both.
 
+Think of a dial with four marks and a pair of light switches. Moving one mark repeatedly visits all four positions. Repeating any one flip pattern on the switches takes you back after two tries. Both devices have four possible answers. Only the first has a single move that visits them all.
+
+**Where we got stuck, precisely.** Even if we choose the reader independently, a joint measurement on the original stationary state can reproduce **every final probability** in this model. It does not need to go through the intermediate readings. A substitute restricted to the clock alone fails. The next question is which physical restrictions an observer can enforce.
+
 ## What would count as passage?
 
 There are three different claims here.
@@ -23,6 +27,28 @@ Use fresh, randomly assigned trials for each test. Count every trial. Reading a 
 * **Compare against one fixed state.** At the point when both copies exist, test both preparations against the **same** coherent switch state. This catches a proposed rule that would identify the cycle by looking at the quantum state itself. The percentages in this test are different from the return percentages.
 
 **The key distinction.** Being able to read a record is compatible with reversing its creation. Actually keeping a readable copy rules out perfect reversal in this experiment. No conscious observer is modeled. These are predictions and numerical checks, with no laboratory data.
+
+## Can we rule out a stationary explanation?
+
+**No, if the only evidence is the final output and a joint measurement is allowed.** Even a complete list of all the outcomes, for every possible input and every choice of test, is compatible with one family of direct measurements on the unchanged paired source. This is stronger than storing the right answers in advance. The source can be independent of the selected experiment.
+
+To see how, let $s$ be the experiment we choose. Let $R_s(j,i)$ be its reader matrix. The label $j$ stands for three matching values of the clock, memory and witness. Let $T_s(y;j,i)$ be the amplitude from this recorded state with probe value $i$ to final result $y$. Include any discarded outputs in this index, so the columns of $T_s$ are orthonormal. Define the direct measurement row
+
+$$
+M_s(y,i)=\sum_j T_s(y;j,i) R_s(j,i).
+$$
+
+On the original matched pair $|i,i\rangle$ use this row. On mismatched pairs add separate outcomes, one for each mismatch. Column orthogonality of $T_s$ and the unit column norms of $R_s$ make this a complete measurement. Each effect is a row's outer product with its adjoint. It acts entirely within one energy sector and commutes with the mismatch penalty. Its amplitude on the original source is $\sum_i M_s(y,i)x_i$, exactly the one from the whole sequence. Summing probabilities over inaccessible outputs preserves equality. No rare outcome has been selected.
+
+Lean proves the equality and completeness for a family indexed by a classical choice. One can implement the mathematical family as a single block-diagonal measurement controlled by an independent classical setting register. This standard way of moving a final measurement back to the input assumes access to the whole source and the chosen test. Commuting effects alone do not supply a local apparatus or a mechanism for choosing a setting.
+
+**How much access makes a difference?** Compare the matched inputs with amplitudes $(1,1,1,1)/2$ and $(1,-1,1,-1)/2$. Either half in isolation has exactly the same state in both cases. Undo the reading and project onto the first input. The probabilities are 1 and 0. A fixed test of one half alone must miss by at least 50 percentage points on one of them. A fair coin attains that error.
+
+Even a restriction to separate devices needs care. If communication and phase corrections are allowed, the clock side can always use the **same** reader, send its four-valued answer to the probe side and let that side correct the phases. The recovered probe carries the full logical input. Applying the direct rows there reproduces every final probability, with each answer contributing a quarter. This second construction uses a message and a prescribed order. It need not conserve energy locally.
+
+This is a limit on what **final data** establish. An experiment that physically hands out records at intermediate stages and allows independent interventions imposes further constraints. To use them, specify who controls each operation, when the choices become available and what systems can communicate. Baking every future choice into a joint detector would then require justification.
+
+[Complete stationary test](../../explainer/index.html#proof/ClockNetwork.PassageStatic.single_test) · [One-sided lower bound](../../explainer/index.html#proof/ClockNetwork.PassageStatic.local_gap) · [One message suffices](../../explainer/index.html#proof/ClockNetwork.PassageStatic.feedback)
 
 ## Can the state itself trigger permanence?
 
@@ -142,6 +168,7 @@ For the proof, split each output amplitude into the matching term and the other 
 
 The Lean files cover finite amplitudes and inequalities. They assume the stated access, normalization and process model. No laboratory isolation or physical passage of time is certified.
 
+* [Direct stationary measurement and the limits of one-sided access](../../explainer/index.html#source/studies/formal/ClockPassageStatic.lean)
 * [Two reader tables and the grid obstruction](../../explainer/index.html#source/studies/formal/ClockPassageBasis.lean)
 * [Encoding, two copies, reversal and paired return](../../explainer/index.html#source/studies/formal/ClockPassageJoint.lean)
 * [Full return and hidden states](../../explainer/index.html#source/studies/formal/ClockPassageReturn.lean)
