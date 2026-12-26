@@ -17593,9 +17593,13 @@ The test only looks a bounded distance away. [All more distant rules are untouch
 
 ### One simultaneous energy
 
-For an amplitude $f(x)$ on the pair, use
+For an amplitude $f(x)$ on the pair, first add the costs of comparing neighbouring amplitudes,
 
-$$E(f)=\sum_x C(x)|f(x)|^2+\frac14\sum_{P,x}|f(x)-f(Px)|^2.$$
+$$D(f)=\frac14\sum_{P,x}|f(x)-f(Px)|^2.$$
+
+Include the cost of each configuration to get the total energy,
+
+$$E(f)=D(f)+\sum_x C(x)|f(x)|^2.$$
 
 These nonnegative terms need no schedule. [Energy zero is equivalent](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.all_ground) to zero amplitude on disallowed pairs and equal amplitudes across every contact. In particular the indicator of either orientation [has zero energy](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.achieved). The indicator for the B break has [amplitude one on our example](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.definite) before normalization. Thus the ambiguity occurs on real support, even when the measured orientation has no uncertainty.
 
@@ -17627,9 +17631,13 @@ For the current flags `10`, the two neighbours are `00` and `11`. Relative to `0
 
 ### Hold the unordered evidence fixed
 
-Normalize $f$ and write $x$ for the whole observed word. Consider a proposed joint table with another word $y$,
+Normalize $f$ and write $x$ for the whole observed word. For $0\le p\le1$, split its weight between the two possible partners,
 
-$$K_p(x,y)=|f(x)|^2\left(p\,\mathbf{1}_{y=Tx}+(1-p)\,\mathbf{1}_{y=T^{-1}x}\right),\qquad 0\le p\le1.$$
+$$K_p(x,Tx)=p\,|f(x)|^2,$$
+
+$$K_p(x,T^{-1}x)=(1-p)\,|f(x)|^2.$$
+
+Set $K_p(x,y)=0$ for all other partners $y$.
 
 Every table has [the same two marginals](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.possible) and respects [every shared label](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.preserves). Even $K_p(x,y)+K_p(y,x)$ is [independent of $p$](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.same_pairs). At a `10` word of positive weight, **if** $y$ is interpreted as the prior report, the conditional probability that answer $i$ was newly acquired is [exactly $p$](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.continuum). With equal prior weights on the two extremes any randomized guess using those unordered data [scores one half](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.odds).
 
@@ -17911,10 +17919,13 @@ At $p=0.99$ the lottery predicts 45% and the superposition gives 55%. The progra
 
 ### Specify the energy test
 
-Subtract the ground energy from a Hermitian operator $H$. Write $f$ for a normalized ground wave, $\Delta$ for its gap to every orthogonal direction and $W$ for an upper energy bound. The [Lean hypotheses](../../explainer/index.html#source/studies/formal/ClockOverlapIsolation.lean) require the following inequalities for every vector $x$, including unnormalized inputs,
+Subtract the ground energy from a Hermitian operator $H$. Write $f$ for a normalized ground wave, $\Delta$ for its gap to every orthogonal direction and $W$ for an upper energy bound. The squared length of the part of $x$ orthogonal to $f$ is
 
-$$\Delta\big(\|x\|^2-|\langle f,x\rangle|^2\big)\le \langle x,Hx\rangle
-\le W\big(\|x\|^2-|\langle f,x\rangle|^2\big).$$
+$$L(x)=\|x\|^2-|\langle f,x\rangle|^2.$$
+
+The [Lean hypotheses](../../explainer/index.html#source/studies/formal/ClockOverlapIsolation.lean) require the following inequalities for every vector $x$, including unnormalized inputs,
+
+$$\Delta L(x)\le \langle x,Hx\rangle\le W L(x).$$
 
 Let $p>0$ be the total probability of valid stacks. Suppose no individual valid stack has probability greater than $r$. For a sum of terms each involving fewer than [the minimum distance](../../explainer/index.html#emergence/798) in banks, [Lean gives](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.isolation)
 
