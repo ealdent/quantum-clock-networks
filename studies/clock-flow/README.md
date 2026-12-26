@@ -25,6 +25,12 @@ Here we hold more fixed. Ask what law must work for **untried** interactions. As
 | A record readable somewhere remains readable by a specified small observer. | False for [passive qubit storage](Broadcast.md) under the stated assumptions. A growing laboratory [can do more](LabMemory.md). |
 | Clock readings or the above reconstructions establish that time comes into existence. | Open. These are statements about inference, realizations and operations inside specified theories. |
 
+## Can a resident write a lasting bit?
+
+One fixed binary effect is certainly blank now and certainly written at every later tick. With a fixed unitary step this **forces an orthogonal clock**, even if nobody can read a date. [The construction](Latch.md) supplies an independent input, two copies and a controlled output under one bounded Hamiltonian. Exact ticks and [continuous retention](LatchNoise.md) have different energy costs.
+
+How often can a passive clock reader supply the exact start? Among $N$ tested dates with false blank probability at most $\epsilon$, any [common unread state](Archive.md) can do so for each date with probability at most $[1+(N-1)\epsilon]/N$. For indefinite exact use, preparing the start with probability $q$ forces [at least $q$ trace distance](Pump.md) from invariance under one independent step. This bound is attained. The proof allows arbitrary reference dimensions. It assumes independent free steps and a physical preparation of the specified seed.
+
 ## The two-clock theorem
 
 1. Specify a laboratory by an algebra $M$ of observables with trivial center and a state vector $\Omega$ that is cyclic and separating. Acting on the vector generates a dense space, and no nonzero laboratory operator kills it. The choice of $M$ fixes which operations are candidates. A logarithmic calibration comes from the state and algebra. [Independent spectators](Calibration.md) single it out within a specified class of rates.
