@@ -9,11 +9,9 @@ function overlapRing() {
   return {cells,words,back,ahead,bad,count};
 }
 
-// 780. Build the graph from the three cell tests. Hold the source and
-// pads fixed, enumerate every possible hidden lamp string for each report.
-function overlapRecords(article) {
-  const {cells,words,back,ahead,bad,count} = overlapRing();
-  const lamps = "011010";
+// The two-bank and stack experiments share these three local comparisons.
+function overlapPairs() {
+  const {cells,words,back,ahead,bad} = overlapRing();
   const pairs = [];
   for (const a of words) {
     if (cells.filter(i => bad(a,i)).length !== 1) continue;
@@ -25,6 +23,14 @@ function overlapRecords(article) {
       pairs.push({a,b,k,side:bad(a,k) ? "A" : "B"});
     }
   }
+  return pairs;
+}
+
+// 780. Hold the source and pads fixed and enumerate every possible lamp
+// string for each report.
+function overlapRecords(article) {
+  const {cells,words,ahead,count} = overlapRing();
+  const pairs = overlapPairs(), lamps = "011010";
   function neighbours(row) {
     const changed = (a,b) => cells.filter(i => a[i] !== b[i]);
     return pairs.filter(other => {
@@ -46,6 +52,7 @@ function overlapRecords(article) {
         <label class="echo-angle"><input id="matchParity" type="checkbox" checked>Read the parity bit</label>
         <button id="matchSwap">Exchange A and B</button>
       </div>
+      <p class="memory-key">A flag of 1 exposes a lamp. A ? means either answer fits. The orange column is where the flags differ. Check which bank has a broken bond ending there.</p>
       <div class="overlap-panes">
         <div class="overlap-pane" id="matchHere"></div>
         <div class="overlap-pane" id="matchThere"></div>
@@ -55,7 +62,8 @@ function overlapRecords(article) {
         <p>These are all the possibilities with the same pads and marks. A lit flag reveals that lamp. A question mark means both answers still fit.</p>
         <div id="matchSources"></div></details>
       <div class="memory-links"><a href="#emergence/783">Build the parity display</a>
-        <a href="#emergence/787">Derive the pairing</a><a href="#emergence/792">Test two copies</a></div>
+        <a href="#emergence/787">Derive the pairing</a><a href="#emergence/792">Test two copies</a>
+        <a href="#emergence/796">Add more banks</a></div>
     </section>`);
   const here = $("#matchPair"), prior = $("#matchPrior"), parity = $("#matchParity");
   const inspect = r => {
@@ -276,4 +284,80 @@ function overlapPhase(article) {
   bias.oninput = choice.onchange = draw;
   $("#phaseReset").onclick = () => { bias.value = "80"; choice.value = "same"; draw(); };
   draw();
+}
+
+// 796. Enumerate the legal spatial layouts instead of assuming a translation.
+// Fix the hidden data for this count. Separately count source words compatible
+// with an entire visible layout.
+function overlapStack(article) {
+  const {cells} = overlapRing(), pairs = overlapPairs();
+  const anchors = [...new Set(pairs.map(row => row.a))];
+  const links = new Map(anchors.map(a => [a,pairs.filter(row => row.a === a)]));
+  const options = items => items.map(x => `<option>${x}</option>`).join("");
+  $("p",article).insertAdjacentHTML("afterend", `
+    <section class="echo overlap-lab" id="overlapStack" aria-label="Compare stacks of adjacent records">
+      <div class="echo-top"><strong>Which layouts fit?</strong><button id="stackReset">Reset</button></div>
+      <div class="echo-fields">
+        <label>Number of banks<select id="stackSize">${options(Array.from({length:12},(_,i) => i+2))}</select></label>
+        <label>Flags in bank 1<select id="stackAnchor">${options(anchors)}</select></label>
+      </div>
+      <div class="overlap-actions">
+        <label class="echo-angle"><input id="stackStraight" type="checkbox" checked>Forbid 010 and 101 down any column</label>
+        <label class="echo-angle"><input id="stackParity" type="checkbox" checked>Read parity</label>
+      </div>
+      <p class="memory-key">Read down each layout to compare neighbouring banks in space. A 1 exposes a lamp. An equals sign marks where the two layouts agree.</p>
+      <table class="memory-sheet stack-sheet" aria-label="Two possible layouts and the remaining lamp patterns for each">
+        <thead><tr><th scope="col">Bank</th><th scope="col">Layout A</th><th scope="col">Layout B</th></tr></thead>
+        <tbody id="stackRows"></tbody><tfoot id="stackCounts"></tfoot>
+      </table>
+      <div class="memory-story" aria-live="polite">
+        <strong id="stackSummary"></strong><p id="stackWhy"></p><p id="stackRead"></p>
+      </div>
+      <div class="memory-links"><a href="#emergence/797">Which answers are new?</a>
+        <a href="#emergence/798">What can four banks measure?</a>
+        <a href="#check/time/check_clock_stacks">Check the counts</a></div>
+    </section>`);
+  const size = $("#stackSize"), anchor = $("#stackAnchor");
+  const straight = $("#stackStraight"), parity = $("#stackParity");
+  function draw() {
+    const m = Number(size.value);
+    let lines = [[anchor.value]];
+    for (let j=1; j<m; j++) {
+      lines = lines.flatMap(line => links.get(line[j-1])
+        .filter(({b}) => !straight.checked || j === 1 ||
+          cells.every(i => line[j-2][i] === line[j-1][i] || line[j-1][i] === b[i]))
+        .map(({b}) => [...line,b]));
+    }
+    const a = lines.find(line => line.slice(1).every((b,j) =>
+      links.get(line[j]).some(row => row.b === b && row.side === "A")));
+    const b = lines.length === 2 ? lines.find(line => line !== a) :
+      lines.find(line => line.every((word,j) => word === a[j%2]));
+    const apart = a.filter((word,j) => word !== b[j]).length;
+    const wordCell = word => `<td>${cells.map(i =>
+      `<span class="flag-${word[i]}">${word[i]}</span>`).join("")}</td>`;
+    $("#stackRows").innerHTML = a.map((word,j) =>
+      `<tr><th scope="row">${j+1}${word === b[j] ? " =" : ""}</th>${wordCell(word)}${wordCell(b[j])}</tr>`).join("");
+    const direct = [a,b].map(line => cells.filter(i => line.some(word => word[i] === "1")).length);
+    const counts = direct.map(d => 2 ** Math.max(0,6-d-Number(parity.checked)));
+    const row = (label,[left,right]) => `<tr><th scope="row">${label}</th><td>${left}</td><td>${right}</td></tr>`;
+    $("#stackCounts").innerHTML = row("Exposed",direct)+row("Patterns",counts);
+    $("#stackSummary").textContent = `${lines.length} layouts fit. The two shown differ at ${apart} ${apart === 1 ? "bank" : "banks"}.`;
+    $("#stackWhy").textContent = m === 2 ? "Two banks give no triple to check. Each possible match fixes a different second bank." :
+      straight.checked ? "Fixing bank 2 would settle the rest. These two layouts differ in as few banks as possible." :
+      "Each contact now allows either choice. Layout B repeats the same two banks as often as needed.";
+    const explain = !parity.checked ? "Every hidden lamp can vary independently." :
+      direct.includes(5) ? "Parity gives the one unexposed lamp when five are visible." :
+      direct.some(d => d < 5) ? "Any two hidden lamps can flip together without changing parity." :
+      "Every lamp is directly visible somewhere in each layout.";
+    $("#stackRead").textContent = `The bottom row counts the lamp patterns consistent with each report. ${explain} The banks have positions, with no dates attached.`;
+  }
+  size.onchange = anchor.onchange = straight.onchange = parity.onchange = draw;
+  const reset = () => {
+    size.value = "6";
+    anchor.value = "000000";
+    straight.checked = parity.checked = true;
+    draw();
+  };
+  $("#stackReset").onclick = reset;
+  reset();
 }

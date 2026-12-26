@@ -843,7 +843,7 @@ def resident_observer(page, goto, capture):
 
 
 def overlap_records(page, goto, capture):
-    """Test the full six-cell example, the relay cut and both phase conventions."""
+    """Test all six-cell pairs, the cut, both phase conventions and spatial stacks."""
     find = page.locator
 
     def fit():
@@ -974,11 +974,54 @@ def overlap_records(page, goto, capture):
         fit()
     find('#overlapPhase a[href="#check/time/check_clock_pair_phase"]').click()
     expect(find("h2 + pre").first).to_contain_text("two zero modes")
+    goto("emergence/796")
+    size, anchor = find("#stackSize"), find("#stackAnchor")
+    straight, parity = find("#stackStraight"), find("#stackParity")
+    summary = find("#stackSummary")
+    counts = find("#stackCounts td")
+    expect(anchor.locator("option")).to_have_count(12)
+    for width in (1440, 390, 320):
+        page.set_viewport_size({"width": width, "height": 1060})
+        find("#stackReset").click()
+        expect(size).to_have_value("6")
+        expect(anchor).to_have_value("000000")
+        expect(counts).to_have_text(["5", "5", "1", "1"])
+        picture("#overlapStack", "stack")
+        straight.focus()
+        straight.press("Space")
+        expect(summary).to_contain_text("32 layouts")
+        expect(counts).to_have_text(["5", "1", "1", "16"])
+        size.select_option("13")
+        expect(summary).to_contain_text("4096 layouts")
+        fit()
+        straight.check()
+        for m in (2, 5, 6, 7, 8, 13):
+            size.select_option(str(m))
+            expect(summary).to_contain_text(f"2 layouts fit. The two shown differ at {m-(m+5)//6} bank")
+            rows = find("#stackRows td").all_text_contents()
+            assert len(rows) == 2*m
+            assert [j for j in range(m) if rows[2*j] == rows[2*j+1]] == list(range(0, m, 6))
+            for layout in (rows[::2], rows[1::2]):
+                for j in range(1, m):
+                    assert layout[j-1]+"/"+layout[j] in keys
+                    if j > 1:
+                        assert layout[j] != layout[j-2]
+            for read in (False, True):
+                parity.set_checked(read)
+                direct = min(m-1, 6)
+                n = 2 ** max(0, 6-direct-int(read))
+                expect(counts).to_have_text([str(direct)]*2 + [str(n)]*2)
+        size.select_option("2")
+        anchor.select_option("111111")
+        expect(counts).to_have_text(["6", "6", "1", "1"])
+        fit()
+    find('#overlapStack a[href="#check/time/check_clock_stacks"]').click()
+    expect(find("h2 + pre").first).to_contain_text("0.0100   0.1000   0.0100")
     goto("emergence/780")
     find('.derivation a[href="#proof/ClockNetwork.Overlap.RingPair.no_test"]').click()
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.Overlap.RingPair.no_test")
     page.set_viewport_size({"width": 1440, "height": 1000})
-    print("PASS: 24 pairs, both parity settings, both neighbours and no occupation, wiring and coherent copies", flush=True)
+    print("PASS: 24 pairs, both parity settings, both neighbours and no occupation, wiring, coherent copies and stacks", flush=True)
 
 
 def direction_paper(page, goto, capture):

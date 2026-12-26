@@ -942,6 +942,17 @@ video { display:block; width:100%; max-height:70vh; aspect-ratio:16/9; border-ra
 .memory-sheet td { font:550 1rem/1.5 var(--mono); background:var(--paper); border-radius:4px; }
 .memory-sheet .memory-now > * { color:white; background:var(--sea); font-weight:650; border-radius:4px; }
 .memory-sheet .memory-less th { color:var(--deep); }
+.memory-sheet.stack-sheet th:first-child { width:24%; text-align:center; padding:0; }
+.stack-sheet tbody td { line-height:1.65; padding:0; }
+.stack-sheet tbody span { display:inline-block; width:16.66%; }
+.stack-sheet .flag-0 { color:var(--sub); }
+.stack-sheet .flag-1 { background:var(--sea); color:white; }
+.stack-sheet tfoot td { padding:3px 0; font-weight:650; color:var(--deep); }
+.stack-sheet tfoot tr:last-child td { background:#dcebe1; }
+@container (max-width:380px) {
+  .stack-sheet :is(th,td) { font-size:.82rem; }
+  .memory-sheet.stack-sheet th:first-child { width:27%; }
+}
 .memory-sheet .memory-change { color:var(--rust); background:#f6e2cd; font-weight:700; }
 #memoryKnown, #witnessReason { margin:12px 0; font-size:.98rem; }
 .memory-story { background:var(--paper); padding:15px 17px; border-left:3px solid var(--sea); }
