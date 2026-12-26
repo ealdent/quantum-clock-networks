@@ -16919,3 +16919,45 @@ For each possible label, split the two amplitudes into the one the witness would
 Here the witness distinguishes two **present alternatives**. Testimony that a prior event really occurred would require an additional rule tying the testimony to that event. The score gives no such rule.
 
 **Files** [ClockResidentTrace.lean](ClockResidentTrace.lean) · [ClockResidentCopies.lean](ClockResidentCopies.lean) · [ClockResidentRegister.lean](ClockResidentRegister.lean) · [ClockResidentMaterial.lean](ClockResidentMaterial.lean)
+
+## 766. Did this observer actually acquire the answer?
+
+**The evidence does not decide it.** We can hold the local law, the entire quantum state, the contents of the notebook and even the values of all lamps fixed. We can still give three different answers to what, if anything, came before.
+
+Consider `111000`. Its uniquely reconstructible poorer neighbour is `110000`. Here are three possibilities for a proposed previous report, conditional on the same present data.
+
+* **The observer learned answer 3.** Assign `110000` to the previous report. The answer was open, is now certain, and every bit of the recollection is right.
+* **The observer lost answer 4.** Assign `111100` to the previous report. Answer 3 was already known. The resident can still reconstruct `110000` perfectly. In this assignment that would be the **next** report.
+* **No change.** Leave `111000` in place. It already contains the same evidence of knowing less. [Nothing was acquired](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.still).
+
+The last case also has a simpler interpretation. We can supply the stationary state alone and decline to assign any predecessor. Repeating a configuration is already an extra description.
+
+### The two moving possibilities work on the whole device
+
+At each failed bond toggle the flag on its right, adjusting the mark by the local lamp. Or do the same on its left. These rules are [inverse permutations](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.on_fault). Each output uses [one neighbouring flag](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.clockwise) and the [local data](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.anticlockwise). On a valid word the two rules pick the two eligible contacts. [Both differ from standing still](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.alternatives).
+
+The surprising part is that even complete quantum measurements of the state cannot resolve the choice. Each permutation [preserves the amplitude vector and commutes with the energy operator](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.compatible). One permutes equal amplitudes. The other undoes that permutation. Both reindex the very same local constraints. Every [test of the given state and operator](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.all_tests) receives identical inputs.
+
+For [every interior report](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.ambiguity) the two orientations disagree on a precise question. Was the extra answer open in the proposed predecessor, certain here, and the reconstructed notebook exactly that predecessor? Give a judge the present physical word as well as the whole state and operator. If the two orientations are equally likely, [every judge scores 50%](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.equal_odds) on that question. Equal odds quantify the failure of identification. The example does not assign odds to physical theories.
+
+A permutation commuting with the energy operator is a symmetry. That fact by itself never says the system enacts the permutation. We introduced candidate successions to see whether the static evidence could select one. We have made no claim that the ground state evolves into its neighbouring basis words.
+
+**Files** [ClockResidentTurn.lean](ClockResidentTurn.lean) · [ClockResidentSymmetry.lean](ClockResidentSymmetry.lean) · [ClockResidentPassage.lean](ClockResidentPassage.lean)
+
+## 767. What if we keep the receipt?
+
+Give the resident a second register promised to be a faithful copy of the report **at an independently established earlier occasion**, held fixed while the first notebook changes. This would work. At `111000` look at flag 3 in the receipt. A dark flag agrees with acquisition from `110000`. A lit flag agrees with coming from `111100`. Lean proves the [one-bit distinction](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.order_bit) at every interior pattern.
+
+### Where the promise enters
+
+Call the complete current physical word $z$. Let $B(z)$ be its visible notebook. Write $U z$ for the word at the proposed earlier end. The hypothetical experiment makes a copy there, takes the system to $z$ by the inverse rule and leaves the copy alone. Its final amplitude on $z$ and receipt $r$ is the original amplitude at $U z$ if $r=B(U z)$, zero otherwise.
+
+There is a second way to obtain exactly this answer. Use the original amplitude at $z$ and impose the joint constraint $r=B(U z)$. The amplitudes at $U z$ and $z$ are equal. This gives [equality of the entire final vectors](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.imitate), including their phases. A quantum test of both notebooks at once still faces the same final state.
+
+This alternative pays for an explicit directional relation in the receipt. It needs [only neighbouring cells](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.near_prior). Each comparison [updates a bounded neighbourhood](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.affected). The state with the purported receipt is the [unique ground ray of that joint law](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.full_imitation). The law itself can reveal which relationship it favours.
+
+Now fix even that joint law. Both opposite shifts [remain symmetries of the whole system](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.with_evidence) if the receipt moves along with the information it describes. This applies to any deterministic extra bits in this construction. A genuine external guarantee of a frozen register would rule out that explanation. The guarantee adds exactly the persistence across a change that we set out to derive.
+
+This distinguishes two questions. The resident can test which earlier report the receipt **describes**. Testing whether the receipt was really made on a previous occasion requires a physical connection to that occasion. A single final state supplies no independent check of its own origin. A theory that supplies distinct interventions or access to a transition could make new predictions outside this comparison.
+
+**Files** [ClockResidentWitness.lean](ClockResidentWitness.lean) · [ClockResidentTransport.lean](ClockResidentTransport.lean)
