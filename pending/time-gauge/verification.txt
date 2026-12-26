@@ -428,6 +428,37 @@ Lean --trust=0 -DwarningAsError=true
 'Sharp.dilation_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Sharp.dilation_cost_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+[rebuild/Rebuild.lean]
+'Rebuild.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rebuild.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rebuild.left_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rebuild.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rebuild.glue_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rebuild.fourth_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rebuild.wedges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rebuild.ray_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rebuild.wedge_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rebuild.piece_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rebuild.split_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rebuild.split_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rebuild.four_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rebuild.pieces_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rebuild.liouville_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rebuild.liouville' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rebuild.entropy_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rebuild.log_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rebuild.separation_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rebuild.uniform_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rebuild.uniform_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rebuild.warm_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rebuild.vacuum_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rebuild.warm_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rebuild.warm_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rebuild.warm_opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rebuild.warm_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rebuild.warm_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rebuild.lowest_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 [gauge/check.py]
 one-tick laws on three readings: 46656 pairs, 18144 related by a frame, always exactly the pairs with conjugate loop products
 laws with trivial loop product carried to the law that does nothing: 36
@@ -588,6 +619,19 @@ PASS
    under a linear fractional map, and the primitive for the second family
 PASS
 
+[rebuild/check.py]
+1. 300 arrangements: complement, order of naming, gluing, linear fractional maps
+2. 100 sets of six points: 3 cross ratios place them and the other 27 agree
+   one of the 27 changed by a hundredth: that pair alone disagrees
+   one of the 3 changed by a hundredth: the 19 other pairs that use the moved point disagree
+3. 200 diamonds: rays, wedges and four pairs of pieces all give the odds b^2,
+   wherever the two cuts are
+4. 180 exact cases: relabelled kernels of a line and the kernel of the circle leave nothing over
+   to first order in the quanta N of mode 1 the circle leaves 8 N (cos 2t - cos t)
+   at the opposite point, N quanta in mode 1 leave 16 N (1 + 2N) / (1 + 8N)
+   a squeezed mode, 1/3 of a quantum with pairing -2/3: something left over at all 79 points tried
+PASS
+
 [field/numerics.py]
 A. the closed expression
    the series in eta and the expansion in 1 - eta agree to 1e-12 at eta = 0.3, 0.5, 0.8
@@ -745,4 +789,85 @@ D. 32 modes on each ray, fixed functions of the fraction, lowest state of one sp
    these modes against the modes of the field note at 4 L, N = 32 and 48 extrapolated: I 0.092841 and 0.092846, E_N 0.035526 and 0.035529
 PASS
 
-PASS: 27 Lean files, 373 standard-only axiom reports, 12 exact calculation scripts, 3 floating-point scripts.
+[rebuild/numerics.py]
+A. the lowest state at width 2 L: the closed expression against the Gaussian calculation
+   pair      cross ratio   I closed       I from modes   relative difference
+   rays      0.580026      1.141244e-02   1.140519e-02   -6.4e-04
+   wedges    0.419974      4.638152e-03   4.635983e-03   -4.7e-04
+   R1L1      0.233036      1.134071e-03   1.133651e-03   -3.7e-04
+   R1L2      0.160134      4.959999e-04   4.958272e-04   -3.5e-04
+   R2L1      0.259014      1.442068e-03   1.441518e-03   -3.8e-04
+   R2L2      0.120112      2.682349e-04   2.681449e-04   -3.4e-04
+   reading of the diamond +0.1614; rebuilt from the modes: rays +0.1612, wedges +0.1616, pieces +0.1613
+   largest error of the machinery in a reading: 2.5e-04
+
+B. the lowest state of another label, from its own two-point function
+   stretched by 0.8  largest relative difference from the image, six pairs: 3.0e-04
+                     rays -0.0616, wedges -0.0617, pieces -0.0616; image -0.0617; diamond +0.1614
+   wiggled, 1.2      largest relative difference from the image, six pairs: 3.5e-04
+                     rays +0.4212, wedges +0.4211, pieces +0.4212; image +0.4212; diamond +0.1614
+
+C. three readings of one diamond
+   width 1 L, reading -0.6518
+     state                   rays      wedges    pieces    spread   sum of the two cross ratios
+     lowest state            -0.6518   -0.6518   -0.6518   0.0000   1.0000
+     stretched by 0.8        -0.8749   -0.8749   -0.8749   0.0001   1.0000
+     wiggled, 1.2            -0.4445   -0.4445   -0.4445   0.0001   1.0000
+     mode 1, 0.01 quanta     -0.6110   -0.6950   -0.6126   0.0840   1.0282
+     mode 1, 0.5 quanta      +0.2792   -1.9589   +0.3218   2.2807   1.6166
+     mode 2 squeezed 0.5     +0.7432   -1.8674   +0.9082   2.7756   1.7922
+     mode 2 squeezed 0.05    -1.2165   -0.4374   -1.1361   0.7790   0.7864
+     warm, beta = 2          -0.2965   -1.0282   -0.2736   0.7546   1.2426
+   width 2 L, reading +0.1614
+     state                   rays      wedges    pieces    spread   sum of the two cross ratios
+     lowest state            +0.1614   +0.1614   +0.1614   0.0000   1.0000
+     stretched by 0.8        -0.0616   -0.0617   -0.0616   0.0001   1.0000
+     wiggled, 1.2            +0.4212   +0.4211   +0.4212   0.0000   1.0000
+     mode 1, 0.01 quanta     +0.2052   +0.1187   +0.2001   0.0866   1.0421
+     mode 1, 0.02 quanta     +0.2469   +0.0784   +0.2377   0.1685   1.0819
+     mode 1, 0.5 quanta      +1.3269   -0.8987   +1.4457   2.3444   1.7921
+     mode 2 squeezed 0.5     +1.4340   -1.1934   +1.7603   2.9537   1.8621
+     mode 2 squeezed 0.05    -0.1450   +0.5567   -0.0229   0.7017   0.6752
+     warm, beta = 2          +0.5290   -0.2001   +0.5870   0.7871   1.3411
+   width 4 L, reading +1.2884
+     state                   rays      wedges    pieces    spread   sum of the two cross ratios
+     lowest state            +1.2884   +1.2884   +1.2884   0.0000   1.0000
+     stretched by 0.8        +1.0654   +1.0653   +1.0653   0.0001   1.0000
+     wiggled, 1.2            +1.6143   +1.6138   +1.6140   0.0004   1.0000
+     mode 1, 0.01 quanta     +1.3251   +1.2491   +1.3151   0.0760   1.0100
+     mode 1, 0.5 quanta      +2.6751   +0.4428   +2.6231   2.2323   1.2873
+     mode 2 squeezed 0.5     +2.5984   -0.0468   +3.1955   3.2423   1.5179
+     mode 2 squeezed 0.05    +1.1388   +2.0537   +1.1990   0.9149   0.9232
+     warm, beta = 2          +1.6606   +0.9376   +1.6199   0.7230   1.0981
+   width 2 L: doubling 0.01 quanta multiplies the spread by 1.946
+
+D. all thirty pairs of arcs of the six points at width 2 L
+   three pairs rebuild an arrangement; the other twenty-seven are compared with it
+   state                   largest gap in cross ratio   pairs within 0.002   against
+   lowest state, modes     3.8e-04                      27 of 27            largest gap from the points: 1.7e-04
+   stretched by 0.8        5.6e-05                      27 of 27            largest gap from the image: 7.3e-05
+   mode 1, 0.01 quanta     3.3e-02                       2 of 27
+   mode 2 squeezed 0.05    2.5e-01                       0 of 27
+
+E. two small arcs of half length 0.02: mutual information against the kernel
+   0.1 quanta in mode 1; the ratio is to the lowest state
+   separation   I lowest / (eta^2 / 60)   I ratio    kernel ratio squared
+   1.5708       1.0007                    0.9996     1.0000
+   2.0944       1.0005                    1.6895     1.6900
+   3.1416       1.0003                    3.2394     3.2400
+
+F. what Liouville's equation leaves over, at the points (0, t)
+   state                   t = pi/3      t = 2 pi/3    t = pi
+   lowest state            +5.139e-10   +1.899e-11   +4.126e-12
+   stretched by 0.8        +5.284e-10   +2.431e-11   -4.863e-12
+   wiggled, 1.2            +5.007e-10   -7.244e-12   +2.374e-11
+   mode 1, 0.01 quanta     -8.061e-02   +5.107e-03   +1.511e-01
+   mode 1, 0.5 quanta      -7.000e+00   +2.520e+00   +3.200e+00
+   mode 2 squeezed 0.5     +4.271e-01   -2.074e-01   +4.825e+00
+   warm, beta = 2          -1.384e+00   +7.681e-01   +9.819e-01
+   0.01 quanta at the opposite point: 0.151111, closed 0.151111
+   0.5 quanta at the opposite point: 3.200000, closed 3.200000
+   to first order in the quanta N of mode 1 it is 8 N (cos 2t - cos t)
+PASS
+
+PASS: 28 Lean files, 402 standard-only axiom reports, 13 exact calculation scripts, 4 floating-point scripts.

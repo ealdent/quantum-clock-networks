@@ -186,7 +186,7 @@ Two things remain on the other side. Among relabelled states the entropy of an i
 - **The join of least energy is not smooth.** Its second derivative jumps at the four ends, which is why part of the energy sits at points. Smooth joins come as close as one likes. That the action by unitaries covers the least join itself rests on an abstract.
 - **One starting state.** The tables are for the solution through the lowest state at $4L$. The formulas hold for any $s_0$. Solutions through other states were not built.
 - **The negativity** is extrapolated from 48 and 64 modes on each ray, as in the field note.
-- **Not done.** The second of the three tests set out earlier, rebuilding the reading from many pairs of regions with no shape given, has not been run.
+- **The second of the three tests** set out earlier, rebuilding the reading from many pairs of regions with no shape given, is the [next note](../rebuild/README.md). The pairs agree only in relabelled lowest states, and there they report the labelling of the state. For a solution of the constraint placed in one spacetime as above, that makes every pair give the reading $s_0$ at which it was built.
 
 ## Files
 
