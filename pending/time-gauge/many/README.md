@@ -73,6 +73,8 @@ The first term is a universe that grows, the second one that contracts. In the f
 
 The proof is general. It holds for any system with bounded energies in place of the field, with any interactions between its parts, as long as the energy differs from a fixed $H$ by no more than a multiple of $s^{-2/3}$ ([Exact](Exact.lean) `exact`). The difference $\|u\|^2-\|v\|^2$ is a conserved quantity of the constraint.
 
+> **A mixture as in our universe.** The same holds if the background consists of empty space with positive energy, matter at rest and radiation together. The matter adds only a common phase ([Whole](Whole.lean) `mixture`).
+>
 > **The field keeps changing.** For $q\le1$ the time $\tau$ grows without limit, and for $q>1$ it does not ([Clock](Clock.lean) `for_ever`). In a universe that grows with $1/3<q\le1$, the share of pair $j$ in its first part swings for ever as $a\cos2m\tau+b\sin2m\tau$. It settles only if $a$ and $b$ are both zero ([Whole](Whole.lean) `lasts`).
 >
 > **A fixed number of pairs shows nothing.** In empty space, or with one pair that is certainly there, $a$ and $b$ are zero (`still`). Change needs a state in which different numbers of pairs occur together.
@@ -118,7 +120,7 @@ A possible reading is that the parts of the field become independent when the ex
 
 1. **Schrödinger's equation with one time follows from a constraint without time.** The constraint contains no time and does not single one out. In a universe that speeds up, a time appears that all parts of the field share, and the usual law holds in it with an error that goes to zero.
 2. **It is not guaranteed.** The same constraint with matter at rest gives change without an exact common time. With negative energy of empty space it gives nothing that lasts.
-3. **Which case holds is a property of the contents of the universe.** The expansion of our universe is observed to speed up. If this goes on, our universe belongs to the case with the exact time. In this model its time would be an approximation that gets better for ever.
+3. **Which case holds is a property of the contents of the universe.** The expansion of our universe is observed to speed up. If this goes on, our universe belongs to the case with the exact time, and the model covers its mixture of empty space, matter and radiation. In this model its time would be an approximation that gets better for ever.
 4. **The direction is not explained.** Every solution consists of a growing and a contracting part, with opposite directions of time. That we see one of them is put in by hand.
 
 For the main question of this folder: this is a proof, within a model, that the time of a quantum field can emerge from a quantum clock, and of the condition for it. The clock is the size of the universe. It does not show that time in our universe arises in this way, because the model leaves out most of gravity.
@@ -131,7 +133,7 @@ For the main question of this folder: this is a proof, within a model, that the 
 - **Spin one half.** Fields without spin and with a very small mass behave differently when the expansion speeds up. They stop swinging. They are not covered.
 - **Pairs do not interact** except through the size of the universe. `exact` allows other interactions. `follows` and `exactly` do not contain them.
 - **Result 4 has the field at rest.** For moving momenta the "if" is proved in Result 3 and the "only if" is not. That change goes on for ever when the expansion slows down is proved for matter at rest only.
-- **One kind of background at a time.** A mixture, such as matter with a cosmological constant, is not a fixed power. Empty space with positive energy wins in the end, so Result 3 should hold, but the theorem as stated does not cover it.
+- **Mixed backgrounds** are covered in Result 3 for empty space with matter at rest and radiation, and not in Result 4. Curvature of space is not covered.
 - **The order of the factors in the constraint is a choice**, as in the last study. So is the condition that states are bounded in Result 2.
 - **"Up to an error that dies out" is a statement about late times.** At any finite size there is an error. The theorems do not bound it, but [numerics](numerics.py) shows its size in examples.
 
@@ -176,6 +178,6 @@ About ten searches were made. None found the link between an exact common time a
 | [Clock.lean](Clock.lean) | When the time goes on for ever, and when the expansion speeds up. Imports `Exact`. Four. |
 | [Edge.lean](Edge.lean) | That there is an exact time if and only if $q>1/3$. Imports `Clock` and `Never`. Five. |
 | [Modes.lean](Modes.lean) | The field with finitely many momenta. Imports `Clock` and `Never`. Nine. |
-| [Whole.lean](Whole.lean) | The results for the field. Imports `Modes`, `Fade` and `Edge`. Six. |
+| [Whole.lean](Whole.lean) | The results for the field. Imports `Modes`, `Fade` and `Edge`. Seven. |
 | [check.py](check.py) | Exact arithmetic, with no Lean result used. The field as a sum of pairs, its lowest state, the moving observer, the constants with Kiefer and Singh's correction, the tie, and the number of dimensions. |
 | [numerics.py](numerics.py) | Floating point. Solves the constraint step by step, takes Schrödinger's equation out and shows that what is left settles, that the tie grows or stops, and that states with negative energy die out. |

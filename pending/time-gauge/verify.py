@@ -104,7 +104,7 @@ EXPECTED = {
     "many/Zero.lean": 4,
     "many/Clock.lean": 4,
     "many/Modes.lean": 9,
-    "many/Whole.lean": 6,
+    "many/Whole.lean": 7,
     "many/Edge.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.

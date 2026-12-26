@@ -27,6 +27,40 @@ theorem follows {m k q : ℝ} (m0 : 0 ≤ m) (k0 : 0 < k) (q0 : 1 / 3 < q) (κ :
       rw [ContinuousLinearMap.sub_apply]; abel
     rw [e]; exact h2 s h
 
+/-- **A mixture as in our universe.** The background is empty space with the
+    positive energy k² s², matter at rest with the energy M, and radiation with
+    the energy R s^(-2/3). The field still follows Schrödinger's equation in one
+    time, up to an error that dies out. The matter adds only a common phase. -/
+theorem mixture {m k M R : ℝ} (m0 : 0 ≤ m) (k0 : 0 < k) (κ : ι → ℝ) {Ψ Ψ' : ℝ → States ι} (h1 : ∀ s, 1 ≤ s → HasDerivAt Ψ (Ψ' s) s)
+    (h2 : ∀ s, 1 ≤ s → HasDerivAt Ψ' (-((((k * s) ^ 2 + M + R * s ^ (-(2 / 3) : ℝ) : ℝ) : ℂ) • Ψ s + energy m κ s (Ψ s))) s) :
+    ∃ u v : States ι, Tendsto (fun s => ((Real.sqrt (k * s) : ℝ) : ℂ) • Ψ s -
+        (exp (-(I * (k * s ^ 2 / 2 : ℝ))) • turn (calm m + ((M : ℝ) : ℂ) • 1) (time k 1 s) u + exp (I * (k * s ^ 2 / 2 : ℝ)) • turn (calm m + ((M : ℝ) : ℂ) • 1) (-time k 1 s) v)) atTop (𝓝 0) ∧
+      ‖u‖ ^ 2 - ‖v‖ ^ 2 = current Ψ Ψ' 1 ∧ (u = 0 → v = 0 → ∀ᶠ s in atTop, Ψ s = 0) := by
+  have one : ∀ s : ℝ, s ^ (1 : ℝ) = s := Real.rpow_one
+  have two : ∀ s : ℝ, s ^ (1 + 1 : ℝ) = s ^ 2 := fun s => by rw [show (1 + 1 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
+  have half : ∀ s : ℝ, k * s ^ 2 / (1 + 1) = k * s ^ 2 / 2 := fun s => by norm_num
+  have := exact (E := States ι) (H := calm m + ((M : ℝ) : ℂ) • 1) (add_sym (calm_sym m) (smul_sym one_sym M))
+    (D := fun s => (energy m κ s - calm m : States ι →L[ℂ] States ι) + ((R * s ^ (-(2 / 3) : ℝ) : ℝ) : ℂ) • 1) (k := k) (q := 1) (d := (∑ j, 2 * |κ j|) + |R|) k0 (by norm_num)
+    (fun s h => by
+      have p := Real.rpow_nonneg (by linarith : 0 ≤ s) (-(2 / 3))
+      have o : ‖(1 : States ι →L[ℂ] States ι)‖ ≤ 1 := ContinuousLinearMap.norm_id_le
+      have r : ‖((R * s ^ (-(2 / 3) : ℝ) : ℝ) : ℂ) • (1 : States ι →L[ℂ] States ι)‖ ≤ |R| * s ^ (-(2 / 3) : ℝ) := by
+        rw [norm_smul, norm_real, Real.norm_eq_abs, abs_mul, abs_of_nonneg p]
+        exact mul_le_of_le_one_right (by positivity) o
+      rw [add_mul]
+      exact (norm_add_le _ _).trans (add_le_add (near_calm m0 κ h) r))
+    (fun s _ => add_sym (fun x y => by
+      have a := energy_sym m κ s x y
+      have b := calm_sym m x y
+      simp only [ContinuousLinearMap.coe_coe, ContinuousLinearMap.sub_apply, inner_sub_left, inner_sub_right] at a b ⊢
+      rw [a, b]) (smul_sym one_sym _))
+    (Ψ := Ψ) (Ψ' := Ψ') (τ := time k 1) (fun s h => time_deriv k0 (by linarith)) h1 (fun s h => by
+      convert h2 s h using 2
+      simp only [one, ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply, ContinuousLinearMap.one_apply]
+      push_cast
+      module)
+  simpa only [one, two, half] using this
+
 /-- How much more of the excitation j is in the first part than in the second,
     as a fraction of the whole. -/
 noncomputable def lead (j : ι) (x : States ι) : ℝ := mean (share j) x / ‖x‖ ^ 2
@@ -230,6 +264,7 @@ theorem exactly {m k q : ℝ} (m0 : 0 < m) (k0 : 0 < k) (q0 : -1 < q) {x : Fin 3
       exact t2
 
 #print axioms follows
+#print axioms mixture
 #print axioms lasts
 #print axioms still
 #print axioms dies
