@@ -1,6 +1,6 @@
 # Can two observers rule out a stationary clock?
 
-**Yes for the nine-qubit device with its original law.** A simple check on the answers succeeds on every trial in the target model. Every stationary state of the same device passes exactly half the time. This includes excited states, mixtures and hidden preparations chosen separately for each pair of questions. The device is allowed to pass a message.
+**Yes if the reported device must stay stationary. No if it need only start stationary.** A simple check on the answers succeeds on every trial in the target model. Every stationary state of the same device passes exactly half the time. This includes excited states, mixtures and hidden preparations chosen separately for each pair of questions. The device is allowed to pass a message.
 
 ## The experiment in ordinary language
 
@@ -95,6 +95,38 @@ If the weights of the two energies on a branch are $p_0,p_1$, the magnitude of t
 
 [Exact projection](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.projected) · [All 512 dimensions](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.one_bound) · [Mixtures](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.one_bound_sum)
 
+## Can a stationary device ever give a perfect response?
+
+**Yes, if it only has to start stationary.** That is the difference between two statements that are easy to confuse. A perfect response excludes every stationary **report** under the specified law. It does not exclude a stationary **preparation** on which the observer is allowed to act. Here is an explicit example with no change of Hamiltonian, and no correlation with the fresh private questions.
+
+Start with one excitation in the state
+
+$$
+ (Z_Kg + Z_{X_1}g)/\sqrt2 .
+$$
+
+Both terms have energy one. This is a stationary pure state. Read the clock bit $K$ once and transfer that coordinate through $B$ to $X_2$. The two possible results leave the two question labels at $00$ and $11$, each with probability one half. In the second case flip both labels with the conserving controls. Both branches give the same ready state up to phase. Only now do the two observers need to supply their independent private bits. **Every later device measurement** agrees with the ready preparation, including the entire target table. The reported device state has left stationarity.
+
+From the original ground state one sharp reading is insufficient. Two readings of the same bit suffice. Transfer the first aligned result to the first question slot. This restores the clock's signed flip to its positive eigenstate. Read again and transfer the second result to the other slot. All four pairs have weight one quarter. They all give the ready state. The contacts between readings matter. Simply measuring the same sharp bit twice in succession would repeat the first answer.
+
+[One stationary input](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.correlated_state) · [Exact output](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.full_output) · [Failure of final stationarity](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.not_stationary_after) · [Two reads](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.two_perfect) · [No trials lost](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.each_weight)
+
+## Is recording a tick necessary?
+
+**No for these outgoing device states.** Replace the sharp reading and its feedback by the reversible operation $(Z_K+S_K)/\sqrt2$ on the clock neighborhood. It produces no measurement result. For the ground input, use the same transfer and balanced split afterwards. For the excited input use the transfer to the second label and one conserving sign correction on the two label neighborhoods. In both cases the final density matrix on the device is identical to the one after measurement and feedback. The alternative also draws on an operation that breaks energy symmetry. The two implementations differ if we inspect a separate record of the measurement.
+
+This is a test of a claim about **necessity**. Any prediction using only the outgoing device, even a sequence of later tests, must agree when the outgoing states agree. A record may matter to a particular observer. The signal in this experiment gives no reason to require a permanent recorded event.
+
+[Ground comparison](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.same_ground_output) · [Excited comparison](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.same_excited_output) · [What the rotation costs](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.turn_cost)
+
+### Could a closed stationary observer supply the read for free?
+
+An independent meter in a stationary state cannot do so using only measurements commuting with the total additive energy. Consider two calibration states $(g\pm Z_Kg)/\sqrt2$. The clock bit is definite, and opposite, in these states. A conserving effect has zero matrix elements between energies zero and one. A stationary meter has no coherence between distinct energies to compensate. Both preparations therefore give identical detector statistics. Every such reader misses by at least **50 percentage points** on one of the two calibrations. A fair coin attains the error. The final answer measurements also need justification if the same symmetry restriction applies to all hardware.
+
+We can allow the notebook to be entangled with the nine qubits. If the whole state is stationary, the Hamiltonian splits into device plus notebook at readout, and each notebook event commutes with its energy, the parity pass probability is exactly half the weight of that event. To prove it, resolve the notebook into energy blocks. Each block retained by a stable test commutes with the device Hamiltonian. Apply the commutator identity to each one. Thus even pre-existing correlations with a stable notebook cannot fake this success. A clock reading that can change under its Hamiltonian falls outside this argument.
+
+[Meter calibration](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.calibration_floor) · [Stable records](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.stable_record) · [Whole system](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.whole_chance)
+
 ## Why every stationary state loses half the trials
 
 Write $X_s$ for the Pauli flip on site $s$. Measuring it gives a bit, with zero for the $+1$ eigenvalue. Let $i,j$ be the independent questions and $b$ Bob's bit. The two answers are the $X$ readings on $A_1,A_2$. Bob reads $X_B$ in this setting. Their product tests agreement. Including Bob only when the questions differ gives the acceptance projector
@@ -123,6 +155,12 @@ On $s$ and these four coordinates take $Z_s U+Z_s X_s W$, with tensor products i
 
 The clock, witness and route all occur in the physical law. The score itself does not ask for a particular clock reading. It can reveal that the supplied state fails a stationarity requirement. To blame the act of reading, we must also explain the preparation and compare what happens with the reader disengaged. [A second test](CONTACT.md) shows why a fixed interaction and the free energy of a pair of clocks can give different answers.
 
+## What might be new?
+
+The question-and-answer experiment builds on [van der Lugt, Barrett and Chiribella](https://arxiv.org/abs/2208.00719) and the clock variation in this project. Their causal test and this fixed-device test have different assumptions. The restriction on the meter is an instance of the symmetry and measurement principles discussed by [Marvian and Spekkens](https://arxiv.org/abs/1212.3378) and [Navascués and Popescu](https://arxiv.org/abs/1211.2101). Equal device states predicting equal outcomes is standard quantum mechanics.
+
+The candidates here are the **exact answer test for the original guarded Hamiltonian**, the matching example for the entire table, the sharp one-reading bound, and how one shared excitation changes that bound. These are mathematical results for this model. The model was built for the research program. These are neither experimental observations nor a resolution of a general conjecture about time.
+
 ## Proof files
 
 * [Exact small matrices](../../explainer/index.html#source/studies/formal/ClockInterveneCertificate.lean)
@@ -144,3 +182,10 @@ The clock, witness and route all occur in the physical law. The score itself doe
 * [Send the result through the apparatus](../../explainer/index.html#source/studies/formal/ClockInterveneRoute.lean)
 * [Exact optimal success after one read](../../explainer/index.html#source/studies/formal/ClockInterveneOneRead.lean)
 * [Physical support of each coupler](../../explainer/index.html#source/studies/formal/ClockInterveneLocal.lean)
+* [Transfer the measured clock bit](../../explainer/index.html#source/studies/formal/ClockInterveneSwap.lean)
+* [A stationary excited input wins after one read](../../explainer/index.html#source/studies/formal/ClockInterveneCounterexample.lean)
+* [Two readings from the ground state](../../explainer/index.html#source/studies/formal/ClockInterveneTwice.lean)
+* [Replace the read by a reversible rotation](../../explainer/index.html#source/studies/formal/ClockInterveneCoherent.lean)
+* [A record-free control for the excited input](../../explainer/index.html#source/studies/formal/ClockInterveneErase.lean)
+* [What a stationary meter cannot read](../../explainer/index.html#source/studies/formal/ClockInterveneMeter.lean)
+* [What an entangled notebook can show](../../explainer/index.html#source/studies/formal/ClockInterveneArchive.lean)
