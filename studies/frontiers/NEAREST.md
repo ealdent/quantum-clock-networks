@@ -51,7 +51,7 @@ $W>0$ [exactly for a locally visible change of clock energy](../../explainer/ind
 
 Projection of a matrix onto a subspace and measuring two complementary phases are familiar. The candidate result is the simultaneous optimum in the weighted and worst-cell errors under the product constraint, with a preselected pair of rates and a sharp tolerance. This uses this particular finite menu. It does not establish a minimum number of measurements across all detector designs, a priority claim or a cause for the passage of time.
 
-[Reproduce the calculations](../../explainer/index.html#check/time/check_clock_nearest) · [Full finite test](QUESTIONS.md) · [Finite evidence](EVIDENCE.md) · [How the settings are chosen](RENEW.md)
+[Reproduce the calculations](../../explainer/index.html#check/time/check_clock_nearest) · [Best fixed readout](FRONTIER.md) · [Full finite test](QUESTIONS.md) · [Finite evidence](EVIDENCE.md) · [How the settings are chosen](RENEW.md)
 
 ## Lean proofs
 * [Project onto the allowed visible entries](../../explainer/index.html#source/studies/formal/ClockInterveneMenuProjection.lean)
