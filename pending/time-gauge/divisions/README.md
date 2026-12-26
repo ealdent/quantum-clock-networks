@@ -6,7 +6,7 @@
 
 $$(B-1)+\sum_e\big(\min(m_e,n_{-e})-1\big).$$
 
-Here $m_e$ clock levels have energy $e$, $n_{-e}$ levels of the rest have energy $-e$, and $B$ counts the energies $e$ that have both. The statement and the route of the proof are Riakhovskiy's, [Zenodo record 24421506](https://zenodo.org/records/24421506). This note adds the formal proof and nothing to the physics.
+Here $m_e$ clock levels have energy $e$, $n_{-e}$ levels of the rest have energy $-e$, and $B$ counts the energies $e$ that have both. The statement and the route of the proof are Riakhovskiy's, [Zenodo record 24421506](https://zenodo.org/records/24421506). This note adds the formal proof and nothing to the physics. One theorem, [Divisions](Divisions.lean) `classification`, states the result whole: for a physical vector of length one, the admissible divisions up to equivalence correspond one to one to the labels.
 
 Part of [Which part of a quantum clock fixes the history?](../README.md)
 
@@ -41,14 +41,32 @@ Another division is the first one moved by a unitary $W$. Riakhovskiy calls it a
 | The labels span a flat set of dimension $\sum_e r_e-1$. | [Family](Family.lean) `dimension` |
 | **That number is $(B-1)+\sum_e(r_e-1)$.** | `count`, [Orbits](Orbits.lean) `count` |
 | With two or more blocks that are not empty it is at least one. For two blocks of one level each it is one. | `count_pos`, [Family](Family.lean) `two_levels` |
+| Every admissible division has a label. A division with a label is admissible. | [Divisions](Divisions.lean) `has_label`, `admissible_of_label` |
+| Equivalent divisions have the same label, and divisions with the same label are equivalent. | `label_eq`, `equivalent_of_label` |
+| Every label belongs to an admissible division. | `label_reached` |
+| **For a physical vector of length one: every admissible division has exactly one label, two divisions are equivalent exactly when their labels agree, every label belongs to a division, and the labels span a flat set of dimension $(B-1)+\sum_e(r_e-1)$.** | `classification` |
 
 ## What the count measures
 
-A **label** lists, for each block, the squares of its Schmidt coefficients from the largest down. They are nonnegative and all of them together add to one. In Riakhovskiy's terms the label of block $e$ is the weight $w_e$ times the squared Schmidt coefficients of the normalized $\psi_e$. By the three statements of [Orbits](Orbits.lean), the divisions that differ correspond one to one to the labels.
+A **label** lists, for each block, the squares of its Schmidt coefficients from the largest down. They are nonnegative and all of them together add to one. In Riakhovskiy's terms the label of block $e$ is the weight $w_e$ times the squared Schmidt coefficients of the normalized $\psi_e$. By [Divisions](Divisions.lean) `classification`, the divisions that differ correspond one to one to the labels.
 
 The labels form a polytope. Its dimension is that of the smallest flat set that contains it, which is $\sum_e r_e-1$. A block that is not empty contributes $1+(r_e-1)$ to the sum, and that gives $(B-1)+\sum_e(r_e-1)$. Riakhovskiy states the count for a generic vector. In this form no such condition is needed, because the number is the dimension of the whole set of labels.
 
 To show the dimension, [Family](Family.lean) takes one label with every coefficient positive and every step down strict. From it one can move a little in any direction whose entries add to zero and still have a label (`ker_le`). Differences of labels add to zero (`span_le`). So the directions spanned by the labels are exactly those that add to zero, one fewer than the number of coefficients.
+
+## The joined theorem
+
+The steps are about two kinds of objects. [Splits](Splits.lean) is about operators on pairs of levels. [Kernel](Kernel.lean) and [Orbits](Orbits.lean) are about matrices of coefficients. [Divisions](Divisions.lean) joins them. The clock has $m_e$ levels of energy $\varepsilon_e$ and the rest has $n_e$ levels of energy $-\varepsilon_e$, for distinct numbers $\varepsilon_e$, and $\Omega$ is a physical vector of length one. Three definitions state the result.
+
+- **Admissible.** A unitary $W$ is admissible if $W^\dagger CW=g\otimes1+1\otimes h$ for Hermitian $g$ and $h$ with the characteristic polynomials of $H_c$ and $H_r$. This is Riakhovskiy's condition.
+- **The label of a division.** $W$ has the label $s$ if $W=M\,(u\otimes v)$, with $u$ and $v$ unitary and $M$ a unitary that commutes with $C$, and $M$ carries the vector with label $s$ to $\Omega$. Seen from the division, $\Omega$ is $W^\dagger\Omega$, and that is the vector with label $s$ after the changes of basis $u^\dagger$ and $v^\dagger$ of clock and rest.
+- **Equivalent.** $W_1$ and $W_2$ are equivalent for $\Omega$ if a unitary $U$ commutes with $C$, sends $\Omega$ to itself times a phase, and carries the first division to the second. The last condition is $UW_1=W_2\,(u\otimes v)$ for unitary $u$ and $v$: $U$ takes the clock of the first division to the clock of the second, and the rest to the rest.
+
+> **`classification`.** Every admissible division has exactly one label. Two divisions are equivalent exactly when their labels agree. Every label belongs to an admissible division. The labels span a flat set of dimension $(B-1)+\sum_e(r_e-1)$.
+
+Riakhovskiy states the equivalence as "unitaries preserving $C$, $\tau_0$ and $\Omega$ up to a phase", and the proof says that "the inequivalent splits correspond to orbits of unit vectors" of the physical space under the unitaries of clock and rest that commute with $C$. Those are the vectors $M^\dagger\Omega$ in the first division. The definition here speaks of the two divisions themselves. It is this note's reading of the source. `label_eq` and `equivalent_of_label` show that it gives the same classes as the orbits.
+
+The proof only puts earlier statements together. By `admissible`, $W=M\,(u\otimes v)$. The vector $M^\dagger\Omega$ is physical and of length one, so it is made of blocks (`physical_iff`) and has a label (`label`). By `local_iff` the unitaries of the blocks are a unitary of the clock and one of the rest, and these go into $M$. If $U$ makes two divisions equivalent, $M_2^\dagger UM_1$ is a unitary of the clock times one of the rest and commutes with $C$. By `product_iff` each factor commutes with its own energy, so it acts block by block and keeps the label. For the third part, `reach_pairs` gives a symmetry that carries the vector with a given label to $\Omega$.
 
 ## Where the proof departs from the source
 
@@ -63,7 +81,7 @@ The first fact also gives step 1. Put the two physical vectors beside the basis 
 
 ## The example with two levels
 
-Give the clock the levels $0$ and $1$ and the rest the levels $0$ and $-1$. The blocks are $|00\rangle$ and $|11\rangle$ with one level each, so $B=2$, $r_e=1$ and the count is one. A label is the pair of weights. The vector $\tfrac35|00\rangle+\tfrac45|11\rangle$ of the [spectrum](../spectrum/README.md) note has the label $(9/25,\,16/25)$ and $|00\rangle$ has $(1,0)$. The unitary of [Commutant](../spectrum/Commutant.lean) `freezes` carries the first to the second and commutes with the constraint, so it is a change of division. The weights of block $00$ are $9/25$ and $1$. By `weight_eq` no symmetry that respects the division changes a weight, in line with `not_local`.
+Give the clock the levels $0$ and $1$ and the rest the levels $0$ and $-1$. The blocks are $|00\rangle$ and $|11\rangle$ with one level each, so $B=2$, $r_e=1$ and the count is one. A label is the pair of weights. The vector $\tfrac35|00\rangle+\tfrac45|11\rangle$ of the [spectrum](../spectrum/README.md) note has the label $(9/25,\,16/25)$ and $|00\rangle$ has $(1,0)$. The unitary of [Commutant](../spectrum/Commutant.lean) `freezes` carries the first to the second and commutes with the constraint, so it is a change of division. The weights of block $00$ are $9/25$ and $1$. By `weight_eq` no symmetry that respects the division changes a weight, in line with `not_local`. In the terms of `classification`, taken by hand for this example: for the first vector the first division has the label $(9/25,\,16/25)$, and the division moved by the inverse of that unitary has the label $(1,0)$. The labels differ, so no symmetry of the constraint that keeps the vector carries one division to the other.
 
 ## Checks
 
@@ -77,8 +95,8 @@ Give the clock the levels $0$ and $1$ and the rest the levels $0$ and $-1$. The 
 ## What this does and does not show
 
 - It confirms Lemma 1 and Proposition 1 of Riakhovskiy's note in the forms of the table. The note is a preprint on Zenodo and is not peer reviewed. The check covers its mathematics for two parts in finite dimension, which is the case the note treats.
-- The chain is proved link by link. No single Lean theorem says that divisions up to equivalence correspond to labels. The first four rows of the table are about operators on pairs of levels and the rest about matrices of coefficients. The fifth row translates between them.
-- In [Kernel](Kernel.lean) and in `reach` the energies are diagonal, with levels grouped by energy. A Hermitian operator has such a basis by the spectral theorem. That step is not restated. `admissible` holds for any Hermitian $H_c$ and $H_r$, and `product_iff` for any matrices.
+- One theorem, `classification`, says that divisions up to equivalence correspond to labels. It joins the rows about operators on pairs of levels with the rows about matrices of coefficients. It holds for every physical vector of length one, with no condition that the vector be generic.
+- In [Kernel](Kernel.lean), in `reach` and in `classification` the energies are diagonal, with levels grouped by energy. A Hermitian operator has such a basis by the spectral theorem. That step is not restated. `admissible` holds for any Hermitian $H_c$ and $H_r$, and `product_iff` for any matrices.
 - The dimension is that of the flat set spanned by the labels. That vectors near one another have labels near one another, and the reverse, is not formalized. The check script counts the directions along a typical orbit instead, and the two agree.
 - Riakhovskiy's remark that the rest changes relative to the clock only if two blocks carry weight is not formalized. Only its use is: two blocks give a count of at least one.
 - The spectra of the two parts are held fixed, as in the source. The [spectrum](../spectrum/README.md) note has six levels that split into clock and rest in two ways with different spectra (`two_ways`). Such divisions are not counted.
@@ -88,6 +106,7 @@ Give the clock the levels $0$ and $1$ and the rest the levels $0$ and $-1$. The 
 
 | File | Contents |
 |---|---|
+| [Divisions.lean](Divisions.lean) | 17 audited declarations. The joined theorem: divisions up to equivalence are the labels. Imports Splits and Kernel. |
 | [Splits.lean](Splits.lean) | 9 audited declarations. Which divisions keep the constraint, and that their unitaries reach every physical vector. Imports Gram. |
 | [Kernel.lean](Kernel.lean) | 8 audited declarations. From the constraint to blocks. Imports Orbits. |
 | [Gram.lean](Gram.lean) | 5 audited declarations. Equal products $AA^\dagger$ differ by a unitary. |

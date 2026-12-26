@@ -876,6 +876,43 @@ Lean --trust=0 -DwarningAsError=true
 'Splits.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Splits.reach_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+[divisions/Divisions.lean]
+'Divisions.star_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Divisions.unit_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Divisions.nonempty_of_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Divisions.energy_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Divisions.norm_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Divisions.constraint_vec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Divisions.blocks_of_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Divisions.model_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Divisions.model_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Divisions.same_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Divisions.local_of_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Divisions.admissible_of_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Divisions.has_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Divisions.label_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Divisions.equivalent_of_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Divisions.label_reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Divisions.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[own/Pull.lean]
+'Pull.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pull.bent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pull.meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pull.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[own/Load.lean]
+'Load.leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Load.leaves_too' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[own/Both.lean]
+'Both.conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Both.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Both.compete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Both.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Both.source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Both.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 [gauge/check.py]
 one-tick laws on three readings: 46656 pairs, 18144 related by a frame, always exactly the pairs with conjugate loop products
 laws with trivial loop product carried to the law that does nothing: 36
@@ -1338,4 +1375,4 @@ F. what Liouville's equation leaves over, at the points (0, t)
    to first order in the quanta N of mode 1 it is 8 N (cos 2t - cos t)
 PASS
 
-PASS: 78 Lean files, 719 standard-only axiom reports, 18 exact calculation scripts, 4 floating-point scripts.
+PASS: 82 Lean files, 748 standard-only axiom reports, 18 exact calculation scripts, 4 floating-point scripts.

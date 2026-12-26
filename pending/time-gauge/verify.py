@@ -90,6 +90,7 @@ EXPECTED = {
     "divisions/Orbits.lean": 8,
     "divisions/Kernel.lean": 8,
     "divisions/Splits.lean": 9,
+    "divisions/Divisions.lean": 17,
     "own/Pull.lean": 4,
     "own/Load.lean": 2,
     "own/Both.lean": 6,
@@ -146,7 +147,8 @@ IMPORTS = {
     "divisions/Orbits.lean": ("divisions/Schmidt.lean", "divisions/Family.lean"),
     "divisions/Kernel.lean": ("divisions/Orbits.lean",),
     "divisions/Splits.lean": ("divisions/Gram.lean",),
-    "own/Pull.lean": ("matter/Flow.lean", "matter/Source.lean"),
+    "divisions/Divisions.lean": ("divisions/Splits.lean", "divisions/Kernel.lean"),
+    "own/Pull.lean": ("matter/Flow.lean", "broken/Source.lean"),
     "own/Load.lean": ("own/Pull.lean",),
     "own/Both.lean": ("own/Load.lean", "matter/Swing.lean"),
 }
