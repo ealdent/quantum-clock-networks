@@ -204,16 +204,6 @@ theorem lorentz (two : 2 ≤ m) (S : Submodule ℝ ((Fin (m + 1) → ℝ) →ₗ
       simp only [LinearMap.add_apply, LinearMap.smul_apply, LinearMap.id_apply, map_add, map_smul, smul_eq_mul]
       rw [form_symm (ax j) (ax i)]
       linarith
-  have unscaled : ∀ A ∈ S, ∀ r : ℝ, A + r • LinearMap.id = 0 → A = 0 ∧ r = 0 := fun A hA r zero => by
-    have r0 : r = 0 := by
-      by_contra ne
-      refine pure ?_
-      have : LinearMap.id = (-r⁻¹) • A := by
-        rw [eq_neg_of_add_eq_zero_left zero, smul_neg, neg_smul, neg_neg, smul_smul, inv_mul_cancel₀ ne, one_smul]
-      rw [this]
-      exact S.smul_mem _ hA
-    subst r0
-    exact ⟨by simpa using zero, rfl⟩
   let Θ : ((Fin (m + 1) → ℝ) →ₗ[ℝ] (Fin (m + 1) → ℝ)) →ₗ[ℝ] (ℝ × (Pairs (m + 1) → ℝ)) :=
     { toFun := fun A => (form (ax 0) (A (ax 0)),
         fun p => form (ax p.1.1) (A (ax p.1.2)))
@@ -238,7 +228,7 @@ theorem lorentz (two : 2 ≤ m) (S : Submodule ℝ ((Fin (m + 1) → ℝ) →ₗ
           rw [LinearMap.add_apply, map_add, LinearMap.smul_apply, map_smul, LinearMap.id_apply] at this
           simp only [form_single] at this ⊢
           simpa [sign] using this
-        exact unscaled A hA r (rest _ (fun i j => by rw [split A hA, h0]; ring)
+        exact unscaled S pure hA (rest _ (fun i j => by rw [split A hA, h0]; ring)
           fun p => congrFun (congrArg Prod.snd h) p)) (Θ K)
     refine ⟨A, hA, r, sub_eq_zero.mp (rest _ (fun i j => ?_) fun p => ?_)⟩
     · have h0 : form (ax 0) (A (ax 0)) + r = 0 := by
@@ -286,7 +276,7 @@ theorem lorentz (two : 2 ≤ m) (S : Submodule ℝ ((Fin (m + 1) → ℝ) →ₗ
   have hK : K ∈ S := by
     rw [made K sk]
     exact S.sum_mem fun i _ => S.sum_mem fun j _ => S.smul_mem _ (all i j)
-  have c0 : c = 0 := (unscaled (A - K) (S.sub_mem hA hK) (-c) (by simp only [K]; module)).2 |> neg_eq_zero.mp
+  have c0 : c = 0 := neg_eq_zero.mp (unscaled S pure (S.sub_mem hA hK) (r := -c) (by simp only [K]; module)).2
   have : K = A := by simp only [K, c0]; simp
   rw [this] at sk
   exact made A sk

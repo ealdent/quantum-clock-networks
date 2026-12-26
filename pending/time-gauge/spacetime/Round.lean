@@ -27,27 +27,57 @@ section counting
 variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V] [AddCommGroup W] [Module ℝ W]
   [FiniteDimensional ℝ W]
 
-/-- **Counting.** If there are as many motions as readings of them, and the
-    readings, together with one rescaling, leave nothing out, then every
-    value of the readings occurs. -/
+/-- A set of motions together with the rescalings. -/
+def wider (S : Submodule ℝ (V →ₗ[ℝ] V)) (Θ : (V →ₗ[ℝ] V) →ₗ[ℝ] W) : (S × ℝ) →ₗ[ℝ] W :=
+  Θ ∘ₗ (S.subtype.coprod (LinearMap.toSpanSingleton ℝ (V →ₗ[ℝ] V) LinearMap.id))
+
+omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] in
+theorem wider_apply (S : Submodule ℝ (V →ₗ[ℝ] V)) (Θ : (V →ₗ[ℝ] V) →ₗ[ℝ] W) (A : S) (r : ℝ) :
+    wider S Θ (A, r) = Θ ((A : V →ₗ[ℝ] V) + r • LinearMap.id) := by simp [wider]
+
+omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] in
+theorem wider_inj (S : Submodule ℝ (V →ₗ[ℝ] V)) (Θ : (V →ₗ[ℝ] V) →ₗ[ℝ] W)
+    (inj : ∀ A ∈ S, ∀ r : ℝ, Θ (A + r • LinearMap.id) = 0 → A = 0 ∧ r = 0) :
+    Function.Injective (wider S Θ) := by
+  rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+  rintro ⟨A, r⟩ h
+  rw [wider_apply] at h
+  obtain ⟨a, b⟩ := inj A A.2 r h
+  exact Prod.ext (Subtype.ext a) b
+
+/-- **Counting.** If some readings of the motions, and of the motions with a
+    rescaling, leave nothing out, there are more readings than motions. -/
+theorem fits (S : Submodule ℝ (V →ₗ[ℝ] V)) (Θ : (V →ₗ[ℝ] V) →ₗ[ℝ] W)
+    (inj : ∀ A ∈ S, ∀ r : ℝ, Θ (A + r • LinearMap.id) = 0 → A = 0 ∧ r = 0) :
+    Module.finrank ℝ S + 1 ≤ Module.finrank ℝ W := by
+  have := LinearMap.finrank_le_finrank_of_injective (wider_inj S Θ inj)
+  rwa [Module.finrank_prod, Module.finrank_self] at this
+
+/-- If there is only one more, every value of the readings occurs. -/
 theorem fill (S : Submodule ℝ (V →ₗ[ℝ] V)) (Θ : (V →ₗ[ℝ] V) →ₗ[ℝ] W)
     (count : Module.finrank ℝ W ≤ Module.finrank ℝ S + 1)
     (inj : ∀ A ∈ S, ∀ r : ℝ, Θ (A + r • LinearMap.id) = 0 → A = 0 ∧ r = 0) (w : W) :
     ∃ A ∈ S, ∃ r : ℝ, Θ (A + r • LinearMap.id) = w := by
-  let Ψ : (S × ℝ) →ₗ[ℝ] W :=
-    Θ ∘ₗ (S.subtype.coprod (LinearMap.toSpanSingleton ℝ (V →ₗ[ℝ] V) LinearMap.id))
-  have hΨ : ∀ A r, Ψ (A, r) = Θ ((A : V →ₗ[ℝ] V) + r • LinearMap.id) := fun A r => by simp [Ψ]
-  have injΨ : Function.Injective Ψ := by
-    rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
-    rintro ⟨A, r⟩ h
-    rw [hΨ] at h
-    obtain ⟨a, b⟩ := inj A A.2 r h
-    exact Prod.ext (Subtype.ext a) b
   have dim : Module.finrank ℝ (S × ℝ) = Module.finrank ℝ W := by
-    refine le_antisymm (LinearMap.finrank_le_finrank_of_injective injΨ) ?_
+    refine le_antisymm (LinearMap.finrank_le_finrank_of_injective (wider_inj S Θ inj)) ?_
     rwa [Module.finrank_prod, Module.finrank_self]
-  obtain ⟨⟨A, r⟩, h⟩ := (LinearMap.injective_iff_surjective_of_finrank_eq_finrank dim).mp injΨ w
-  exact ⟨A, A.2, r, by rw [← hΨ, h]⟩
+  obtain ⟨⟨A, r⟩, h⟩ :=
+    (LinearMap.injective_iff_surjective_of_finrank_eq_finrank dim).mp (wider_inj S Θ inj) w
+  exact ⟨A, A.2, r, by rw [← wider_apply S Θ, h]⟩
+
+omit [FiniteDimensional ℝ V] in
+/-- Without a pure rescaling among them, motions are not undone by one. -/
+theorem unscaled (S : Submodule ℝ (V →ₗ[ℝ] V)) (pure : LinearMap.id ∉ S) {A : V →ₗ[ℝ] V} (hA : A ∈ S) {r : ℝ}
+    (zero : A + r • LinearMap.id = 0) : A = 0 ∧ r = 0 := by
+  have r0 : r = 0 := by
+    by_contra ne
+    refine pure ?_
+    have : LinearMap.id = (-r⁻¹) • A := by
+      rw [eq_neg_of_add_eq_zero_left zero, smul_neg, neg_smul, neg_neg, smul_smul, inv_mul_cancel₀ ne, one_smul]
+    rw [this]
+    exact S.smul_mem _ hA
+  subst r0
+  exact ⟨by simpa using zero, rfl⟩
 end counting
 
 /-- The point with first coordinate t and the others y. -/
@@ -110,34 +140,49 @@ theorem nothing {m : ℕ} (M : (Fin (m + 1) → ℝ) →ₗ[ℝ] (Fin (m + 1) �
 
 variable {m : ℕ} {C : Set (Fin (m + 1) → ℝ)}
 
-/-- **Every rotation is there.** -/
+/-- What a motion does to the first axis, and one number for each pair of
+    the others. -/
+def reading (m : ℕ) : ((Fin (m + 1) → ℝ) →ₗ[ℝ] (Fin (m + 1) → ℝ)) →ₗ[ℝ] ((Fin (m + 1) → ℝ) × (Pairs m → ℝ)) where
+  toFun A := (A (Pi.single 0 1), fun p => A (Pi.single p.1.2.succ 1) p.1.1.succ)
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+/-- In the coordinates of the order these readings leave nothing out. -/
+theorem reading_inj (O : Order C)
+    (frame : ∀ A : (Fin (m + 1) → ℝ) →ₗ[ℝ] (Fin (m + 1) → ℝ), Keeps A C → A (Pi.single 0 1) = 0 →
+      ∀ x y, A x ⬝ᵥ y + x ⬝ᵥ A y = 0)
+    (S : Submodule ℝ ((Fin (m + 1) → ℝ) →ₗ[ℝ] (Fin (m + 1) → ℝ))) (keep : ∀ A ∈ S, Keeps A C)
+    (pure : LinearMap.id ∉ S) : ∀ A ∈ S, ∀ r : ℝ, reading m (A + r • LinearMap.id) = 0 → A = 0 ∧ r = 0 :=
+  fun A hA r h => by
+    have fix : (A + r • LinearMap.id : (Fin (m + 1) → ℝ) →ₗ[ℝ] (Fin (m + 1) → ℝ)) (Pi.single 0 1) = 0 :=
+      congrArg Prod.fst h
+    exact unscaled S pure hA
+      (nothing _ fix (frame _ ((keep A hA).rescale O r) fix) fun p => congrFun (congrArg Prod.snd h) p)
+
+/-- **At most one motion for each pair of differences.** -/
+theorem most (O : Order C)
+    (frame : ∀ A : (Fin (m + 1) → ℝ) →ₗ[ℝ] (Fin (m + 1) → ℝ), Keeps A C → A (Pi.single 0 1) = 0 →
+      ∀ x y, A x ⬝ᵥ y + x ⬝ᵥ A y = 0)
+    (S : Submodule ℝ ((Fin (m + 1) → ℝ) →ₗ[ℝ] (Fin (m + 1) → ℝ))) (keep : ∀ A ∈ S, Keeps A C)
+    (pure : LinearMap.id ∉ S) : Module.finrank ℝ S ≤ Fintype.card (Pairs (m + 1)) := by
+  have := fits S (reading m) (reading_inj O frame S keep pure)
+  rw [Module.finrank_prod, Module.finrank_fin_fun, Module.finrank_fintype_fun_eq_card] at this
+  rw [pairs_succ]
+  omega
+
+/-- **Every rotation is there** if there are as many as possible. -/
 theorem spins (O : Order C)
     (frame : ∀ A : (Fin (m + 1) → ℝ) →ₗ[ℝ] (Fin (m + 1) → ℝ), Keeps A C → A (Pi.single 0 1) = 0 →
       ∀ x y, A x ⬝ᵥ y + x ⬝ᵥ A y = 0)
     (S : Submodule ℝ ((Fin (m + 1) → ℝ) →ₗ[ℝ] (Fin (m + 1) → ℝ))) (keep : ∀ A ∈ S, Keeps A C)
     (pure : LinearMap.id ∉ S) (count : Fintype.card (Pairs (m + 1)) ≤ Module.finrank ℝ S)
-    {y z : Fin m → ℝ} : Keeps (spin y z) C := by
-  let Θ : ((Fin (m + 1) → ℝ) →ₗ[ℝ] (Fin (m + 1) → ℝ)) →ₗ[ℝ] ((Fin (m + 1) → ℝ) × (Pairs m → ℝ)) :=
-    { toFun := fun A => (A (Pi.single 0 1), fun p => A (Pi.single p.1.2.succ 1) p.1.1.succ)
-      map_add' := fun A B => rfl
-      map_smul' := fun r A => rfl }
-  obtain ⟨A, hA, r, h⟩ := fill S Θ
+    (y z : Fin m → ℝ) : Keeps (spin y z) C := by
+  obtain ⟨A, hA, r, h⟩ := fill S (reading m)
     (by
       rw [Module.finrank_prod, Module.finrank_fin_fun, Module.finrank_fintype_fun_eq_card]
       rw [pairs_succ] at count
       omega)
-    (fun A hA r h => by
-      have fix : (A + r • LinearMap.id : (Fin (m + 1) → ℝ) →ₗ[ℝ] (Fin (m + 1) → ℝ)) (Pi.single 0 1) = 0 := congrArg Prod.fst h
-      have zero := nothing _ fix (frame _ ((keep A hA).rescale O r) fix) (fun p => congrFun (congrArg Prod.snd h) p)
-      have r0 : r = 0 := by
-        by_contra ne
-        refine pure ?_
-        have : LinearMap.id = (-r⁻¹) • A := by
-          rw [eq_neg_of_add_eq_zero_left zero, smul_neg, neg_smul, neg_neg, smul_smul, inv_mul_cancel₀ ne, one_smul]
-        rw [this]
-        exact S.smul_mem _ hA
-      subst r0
-      exact ⟨by simpa using zero, rfl⟩) (Θ (spin y z))
+    (reading_inj O frame S keep pure) (reading m (spin y z))
   have fixK : spin y z (Pi.single 0 1) = 0 := by
     rw [spin_apply, pt_first, pt_dot, pt_dot]; simp
   have fix : (A + r • LinearMap.id : (Fin (m + 1) → ℝ) →ₗ[ℝ] (Fin (m + 1) → ℝ)) (Pi.single 0 1) = 0 := (congrArg Prod.fst h).trans fixK
@@ -194,6 +239,17 @@ theorem across (three : 3 ≤ m) (y w : Fin m → ℝ) {q : ℝ} (hq : 0 ≤ q) 
   rw [dotProduct_smul, smul_dotProduct, smul_eq_mul, smul_eq_mul, ← mul_assoc, Real.mul_self_sqrt (by positivity)]
   field_simp
 
+theorem squares {m : ℕ} (y : Fin m → ℝ) : 0 ≤ y ⬝ᵥ y := Finset.sum_nonneg fun _ _ => mul_self_nonneg _
+
+/-- Only the size of the other coordinates matters. -/
+theorem size (three : 3 ≤ m) (spinning : ∀ y z : Fin m → ℝ, Keeps (spin y z) C) {t : ℝ} {y w : Fin m → ℝ}
+    (e : w ⬝ᵥ w = y ⬝ᵥ y) (h : pt t y ∈ C) : pt t w ∈ C := by
+  by_cases y0 : y ⬝ᵥ y = 0
+  · rwa [dotProduct_self_eq_zero.mp (e.trans y0), ← dotProduct_self_eq_zero.mp y0]
+  obtain ⟨z, h1, h2, h3⟩ := across three y w (squares y)
+  exact quarter (spinning z w) (by rw [dotProduct_comm, h2]) (by rw [e, h3]) (by rwa [h3])
+    (quarter (spinning y z) h1 h3 y0 h)
+
 /-- **The cone is round.** If the order is kept by as many motions as there
     are pairs of differences, none a pure rescaling, then in the right
     coordinates x is later exactly when the size of its other coordinates is
@@ -201,14 +257,9 @@ theorem across (three : 3 ≤ m) (y w : Fin m → ℝ) {q : ℝ} (hq : 0 ≤ q) 
 theorem round (three : 3 ≤ m) (O : Order C) (mid : Pi.single 0 1 ∈ interior C)
     (spinning : ∀ y z : Fin m → ℝ, Keeps (spin y z) C) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ t y, pt t y ∈ C ↔ 0 ≤ t ∧ y ⬝ᵥ y ≤ (ρ * t) ^ 2 := by
-  have sq : ∀ y : Fin m → ℝ, 0 ≤ y ⬝ᵥ y := fun y => Finset.sum_nonneg fun i _ => mul_self_nonneg _
   have one : pt 1 0 ∈ C := by rw [← pt_first]; exact interior_subset mid
-  have turn : ∀ t (y w : Fin m → ℝ), w ⬝ᵥ w = y ⬝ᵥ y → pt t y ∈ C → pt t w ∈ C := fun t y w e h => by
-    by_cases y0 : y ⬝ᵥ y = 0
-    · rwa [dotProduct_self_eq_zero.mp (e.trans y0), ← dotProduct_self_eq_zero.mp y0]
-    obtain ⟨z, h1, h2, h3⟩ := across three y w (sq y)
-    refine quarter (spinning z w) (by rw [dotProduct_comm, h2]) (by rw [e, h3]) (by rwa [h3])
-      (quarter (spinning y z) h1 h3 y0 h)
+  have turn : ∀ t (y w : Fin m → ℝ), w ⬝ᵥ w = y ⬝ᵥ y → pt t y ∈ C → pt t w ∈ C := fun _ _ _ e h =>
+    size three spinning e h
   have neg : ∀ t (y : Fin m → ℝ), pt t y ∈ C → pt t (-y) ∈ C := fun t y => turn t y _ (by simp)
   have fwd : ∀ t (y : Fin m → ℝ), pt t y ∈ C → 0 ≤ t := fun t y h => by
     by_contra lt
@@ -265,12 +316,12 @@ theorem round (three : 3 ≤ m) (O : Order C) (mid : Pi.single 0 1 ∈ interior 
     have h3 := O.add _ h1 _ h2
     rwa [pt_smul, pt_smul, pt_add, smul_smul, smul_zero, add_zero, div_mul_cancel₀ _ ρ0.ne', mul_one, mul_one,
       add_sub_cancel] at h3⟩
-  have size : ∀ y : Fin m → ℝ, pt 1 y ∈ C ↔ √(y ⬝ᵥ y) ∈ R := fun y => by
+  have measure : ∀ y : Fin m → ℝ, pt 1 y ∈ C ↔ √(y ⬝ᵥ y) ∈ R := fun y => by
     have e : (√(y ⬝ᵥ y) • u) ⬝ᵥ (√(y ⬝ᵥ y) • u) = y ⬝ᵥ y := by
-      rw [dotProduct_smul, smul_dotProduct, uu, smul_eq_mul, smul_eq_mul, mul_one, Real.mul_self_sqrt (sq y)]
+      rw [dotProduct_smul, smul_dotProduct, uu, smul_eq_mul, smul_eq_mul, mul_one, Real.mul_self_sqrt (squares y)]
     exact ⟨fun h => ⟨Real.sqrt_nonneg _, turn 1 y _ e h⟩, fun h => turn 1 _ y e.symm h.2⟩
   have sized : ∀ y : Fin m → ℝ, pt 1 y ∈ C ↔ y ⬝ᵥ y ≤ ρ ^ 2 := fun y => by
-    rw [size, ← Real.sqrt_le_left ρ0.le]
+    rw [measure, ← Real.sqrt_le_left ρ0.le]
     exact ⟨top _, down _ (Real.sqrt_nonneg _)⟩
   refine ⟨ρ, ρ0, fun t y => ⟨fun h => ?_, fun ⟨t0, h⟩ => ?_⟩⟩
   · have t0 := fwd t y h
@@ -286,7 +337,7 @@ theorem round (three : 3 ≤ m) (O : Order C) (mid : Pi.single 0 1 ∈ interior 
         _ = (ρ * t) ^ 2 := by ring
   · rcases t0.eq_or_lt with e | t0
     · subst e
-      have : y = 0 := dotProduct_self_eq_zero.mp (le_antisymm (by simpa using h) (sq y))
+      have : y = 0 := dotProduct_self_eq_zero.mp (le_antisymm (by simpa using h) (squares y))
       subst this
       have := O.zero
       rwa [show (0 : Fin (m + 1) → ℝ) = pt 0 0 by rw [← zero_smul ℝ (pt 0 0), pt_smul]; simp] at this
@@ -298,7 +349,9 @@ theorem round (three : 3 ≤ m) (O : Order C) (mid : Pi.single 0 1 ∈ interior 
       rwa [pt_smul, smul_smul, mul_inv_cancel₀ t0.ne', one_smul, mul_one] at h2
 
 #print axioms pairs
+#print axioms fits
 #print axioms fill
+#print axioms most
 #print axioms spins
 #print axioms quarter
 #print axioms across
