@@ -4,3 +4,4 @@ Crossed meters separate independent copies, a common phase survives both pairing
 64 products imitate the separable signal, every three-qubit marginal is uniform
 Recovered both coherences on 96 inputs and verified 81 independent constructions
 160 noisy tables verified by interval intersection: 80 fits and 80 exclusions
+Two local memory gates reproduce each effect as a full 16 x 16 matrix

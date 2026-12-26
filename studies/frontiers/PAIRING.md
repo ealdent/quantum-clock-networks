@@ -51,6 +51,14 @@ $$
 
 An equivalent all-trials score predicts matching bits when neither turns and different bits when both turn. When just one turns, predict by a fresh fair coin. [Every stationary product input scores 50%](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.stationary_gain). The [optimum over product preparations](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.maximum_gain) is [62.5%](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.target_optimal).
 
+### How the observers actually store the result
+
+Give each observer a command bit and a blank answer bit. Both values of each bit have the same energy. The command controls the quarter turn on the sensor and is preserved. At a site with one excitation, change from the symmetric and antisymmetric basis to 01 and 10 and copy the first bit into the blank answer. At zero or two excitations, put the blank bit into an equal superposition instead. These are [reversible local operations](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.contact_unit) confined to [one energy at a time](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.preserves).
+
+There is no communication during the readings. [The two gates](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.records_born) give the table above for both bits. With independent fair commands [the whole record](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.book_event) has the corresponding conditional probability divided by four. The final state includes both clocks, both meters, both commands and both answers.
+
+The negative result extends beyond reading these four classical bits. If preparation correlations are allowed, one [stationary input and stationary output](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.internal_copy) give the same statistics for **every energy-conserving joint measurement of the final registers**. This follows by deleting only entries between different total energies, which commutes with these contacts. The circuit specifies a wiring and a blank memory, and the protocol already orders the operations. It does not derive that order from a clock.
+
 ## A stationary imitation on the very same four qubits
 
 Keep the detector, the two independent choices and the physical law. Now allow the two sources to agree on a random phase when they prepare the qubits. Each prepares the pair $(|00\rangle+z|11\rangle)/\sqrt 2$ with **the same** $z$ chosen uniformly from $1,i,-1,-i$. Forget which phase they used. The mixed state is stationary. It gives [exactly the same 16 probabilities](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.shadow_model) as the original target. This uses [shared randomness](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.shared_randomness) across the two sources. No entanglement between the two sources is required.
@@ -178,3 +186,7 @@ The [matrix experiment](../../explainer/index.html#check/time/check_clock_pairin
 * [Move within probability tolerances](../../explainer/index.html#source/studies/formal/ClockInterveneClip.lean)
 * [Minimum correlation at finite error](../../explainer/index.html#source/studies/formal/ClockIntervenePrices.lean)
 * [A stationary fit for noisy rates](../../explainer/index.html#source/studies/formal/ClockInterveneTolerance.lean)
+* [An explicit local detector gate](../../explainer/index.html#source/studies/formal/ClockIntervenePointer.lean)
+* [Both interventions with separate control wires](../../explainer/index.html#source/studies/formal/ClockInterveneRegisters.lean)
+* [Physical states for the stored records](../../explainer/index.html#source/studies/formal/ClockInterveneNotebook.lean)
+* [A stationary explanation of the complete notebooks](../../explainer/index.html#source/studies/formal/ClockInterveneLogReports.lean)

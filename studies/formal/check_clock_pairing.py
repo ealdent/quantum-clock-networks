@@ -267,8 +267,43 @@ def test_noise():
     print(f"160 noisy tables verified by interval intersection: {yes} fits and {no} exclusions")
 
 
+def local_gate(a):
+    # Local order is sensor, meter, answer. The two sites never interact.
+    h = np.array([[1, 1], [1, -1]])/np.sqrt(2)
+    x = np.zeros((8, 8), complex)
+    x[:2, :2] = x[6:, 6:] = h
+    for i, j, bit in product(range(2), repeat=3):
+        x[2+2*j+(bit ^ j), 2+2*i+bit] = h[j, i]
+    x = x @ np.kron(np.diag([1, 1j**a]), np.eye(4))
+    same(x.conj().T @ x, np.eye(8))
+    same(pinch(x, np.repeat(energy, 2)), x)
+    return x
+
+
+def test_records():
+    gates = [local_gate(a) for a in range(2)]
+    for a, b in settings:
+        one = np.kron(gates[a], gates[b])
+        # Columns with two blank memories; regroup by sensor pair then meter pair.
+        order = np.arange(16).reshape([2]*4).transpose(0, 2, 1, 3).ravel()
+        blank = np.array([8*(2*x)+2*y for x in range(4) for y in range(4)])
+        init = one[:, blank[order]]
+        u = np.kron(np.diag([1, 1j**a]), np.diag([1, 1j**b]))
+        turns = np.kron(u, np.eye(4))
+        for j, (r, s) in enumerate(settings):
+            rows = [16*x+8*r+2*y+s for x in range(4) for y in range(4)]
+            m = init[rows]
+            same(m.conj().T @ m, turns.conj().T @ detectors[j] @ turns)
+        t = np.kron(pair(1), pair(1))
+        out = init @ t @ init.conj().T
+        h = np.add.outer(np.repeat(energy, 2), np.repeat(energy, 2)).ravel()
+        same(pinch(out, h), init @ pinch(t) @ init.conj().T)
+    print("Two local memory gates reproduce each effect as a full 16 x 16 matrix")
+
+
 if __name__ == "__main__":
     test_sources()
     test_separable()
     test_regions()
     test_noise()
+    test_records()
