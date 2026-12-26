@@ -2822,3 +2822,8 @@ time	ClockInterveneSector	3,11,12	Proves that removing only cross-energy coheren
 time	ClockInterveneTranscript	3,11,12	Matches every branch probability with a single stationary source on the same space, including fresh settings.	Each branch commutes with pinching. The preparation class must admit the replacement.
 time	ClockInterveneWait	3,11,12	Eliminates even record-dependent delays when no operation can transfer coherence between energies into a visible block.	Uses the same generator throughout. Retains the operation order.
 time	ClockInterveneCalibration	3,11,12	Uses populations and within-energy interference to determine the unique candidate for any further intervention data.	Requires complete access to the specified energy blocks on identically prepared samples.
+time	ClockInterveneCertificate	3,11,12	Checks two integer commutator equations on all pairs of four-bit configurations.	The certificate applies to the specified guarded route flip.
+time	ClockInterveneLift	3,11,12	Lifts the operator calculation to all nine sites for either route, with or without the Bob flip.	The other four coordinates have independent flips after conjugation.
+time	ClockInterveneObservable	3,11,12	Expresses the route-resolved parity observable as an exact commutator with the original Hamiltonian.	The observables are prescribed physical Pauli products.
+time	ClockInterveneStationary	3,11,12	Derives the fair parity test from the stationary density matrix equation, including excited states.	The reported device itself must be stationary before the final measurements.
+time	ClockInterveneQuestion	3,11,12	Shows that the physical parity test separates the target at each pair of fresh settings by half.	Bob uses his first basis. The actual choices supply the score key.
