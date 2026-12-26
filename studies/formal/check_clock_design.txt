@@ -1,0 +1,8 @@
+576 rectangular ladder pairs. Exact optimal risk matches every possible change of slope.
+4096 ordered spectrum pairs. Every cell respects the ladder bound.
+2 by 2. False alarm 1/2, miss 1/4, worst equal-prior error 3/8.
+3 by 3. False alarm 1/2, miss 1/9, worst equal-prior error 11/36.
+6 by 6. False alarm 1/4, miss 5/36, worst equal-prior error 7/36.
+3 by 20. False alarm 1/3, miss 2/45, worst equal-prior error 17/90.
+6 by 1000. False alarm 1/6, miss 7/3600, worst equal-prior error 607/7200.
+100 by 100. False alarm 1/25, miss 13/625, worst equal-prior error 19/625.

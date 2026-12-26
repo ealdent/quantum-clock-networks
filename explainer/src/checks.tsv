@@ -153,3 +153,4 @@ time	check_clock_pair_phase	3,11,12,13,14	Find the two zero modes from four flag
 time	check_clock_overlap	3,11,12,13,14	Check the signed detector for all settings through eight cells and diagonalize every pointer block through four cells.
 time	check_clock_stacks	3,11,12,13,14	Enumerate aligned stacks on two through nine cells. Check the probability and spectral examples on two different five-bit systems.
 time	check_clock_contacts	3,11,12,13,14	Enumerate the local gain and diagonal tests, check reconstruction ranks, compare stationary waves and solve the two-loop example independently.
+time	check_clock_design	3,11,12,13	Enumerate ordered energy grids, compare multiplicities and confirm the minimax cutoff for every size from one to 24 in each lab.

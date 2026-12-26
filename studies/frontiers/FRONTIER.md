@@ -18,6 +18,8 @@ $$
 
 For two equally spaced levels in each device the sizes are $1,2,1$. At $\alpha=1/2$ the ceiling is $3/4$. For six levels with matching spacing the sizes are $1,2,3,4,5,6,5,4,3,2,1$. At $\alpha=1/4$ the ceiling is $31/36$.
 
+[The optimal spacing and decision threshold](DESIGN.md) explain why a common spacing wins at all false-positive limits, and how to pick a limit for equal priors.
+
 ## How to attain the limit
 
 1. In each lab, group local clock and meter configurations by total energy. Record that energy and one more label, a Fourier measurement within the group. For a group of size $m$, number the alternatives $j=0,\ldots,m-1$. Lina uses vectors with components $e^{2\pi i r j/m}/\sqrt m$ for $r=0,\ldots,m-1$. Max uses their complex conjugates with the same numbering.

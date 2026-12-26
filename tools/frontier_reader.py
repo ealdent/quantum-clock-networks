@@ -34,7 +34,7 @@ INTERVENTIONS = (
     ("EVIDENCE.md", "review/evidence"), ("ACCURACY.md", "review/accuracy"),
     ("MEMORIES.md", "review/memories"), ("SHARED.md", "review/shared"),
     ("QUESTIONS.md", "review/questions"), ("NEAREST.md", "review/nearest"),
-    ("FRONTIER.md", "review/frontier"),
+    ("FRONTIER.md", "review/frontier"), ("DESIGN.md", "review/design"),
 )
 
 REVIEWS = {OUT / filename: route for filename, route in (
