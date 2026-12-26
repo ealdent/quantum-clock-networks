@@ -71,6 +71,9 @@ EXPECTED = {
     "broken/Wave.lean": 5,
     "broken/Kept.lean": 2,
     "broken/Seen.lean": 4,
+    "broken/Frozen.lean": 4,
+    "broken/Source.lean": 2,
+    "broken/Gap.lean": 3,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -107,13 +110,16 @@ IMPORTS = {
     "broken/Wave.lean": ("broken/Motion.lean",),
     "broken/Kept.lean": ("broken/Wave.lean",),
     "broken/Seen.lean": ("broken/Kept.lean",),
+    "broken/Frozen.lean": ("broken/Curve.lean",),
+    "broken/Source.lean": ("broken/Timeless.lean",),
+    "broken/Gap.lean": ("spacetime/Model.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
 TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check.py",
          "jt/check.py", "parts/check.py", "cut/check.py", "field/check.py", "apart/check.py",
          "order/check.py", "line/check.py", "sharp/check.py", "rebuild/check.py",
-         "relativity/check.py", "spacetime/check.py")
+         "relativity/check.py", "spacetime/check.py", "broken/check.py")
 FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuild/numerics.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
