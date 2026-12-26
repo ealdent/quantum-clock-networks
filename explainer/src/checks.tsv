@@ -123,3 +123,4 @@ time	check_clock_order_echo	11,12	Compare the clock records, undo both, skip a t
 time	check_clock_local	3,11,12,13,14	Check all contact matrices, the common drain, both local commands, hidden labels and a stationary imitation.
 time	check_clock_still	3,11,12,13,14	Diagonalize four stationary laws, compare all 1,024 entries per table and test the signed read and reversible exchange.
 time	check_clock_passage	3,11,12	Compare cycle and switch measurements, copy and reverse both records, simulate common noise and test the phase control and the sharp bounds.
+time	check_clock_intervene	3,11,12	Recover the certificate, diagonalize the 512-state relay and test the readings, reversible controls and all 64 clock slices independently.

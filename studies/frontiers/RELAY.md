@@ -151,6 +151,24 @@ On $s$ and these four coordinates take $Z_s U+Z_s X_s W$, with tensor products i
 
 [Full operator identity](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.identity) · [Trace argument](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.zero_route) · [Two parity observables](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.zero_strings) · [Full-table lower bound](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.table_floor)
 
+## How accurately must we know the device?
+
+Allow the stationary alternative to use a different Hamiltonian
+
+$$
+ H\otimes I+I\otimes E+T .
+$$
+
+Here $E$ is an arbitrary finite hidden system's energy and $T$ may even couple it to the device. Suppose the operator norm of $T$ is at most $\delta$. Use the specified detector on the device, keep every trial and call the true pass probability $p$. Then
+
+$$
+ |p-\tfrac12|\le \frac{29645}{4794}\,\delta .
+$$
+
+For example, an error of 0.01 in the device's energy units allows at most 56.19%. A [perfect result requires](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.perfect_needs_error) at least $2397/29645\approx0.08086$ error. This is a sufficient tolerance for rejection. The best constant is unknown. A separate error in measuring $p$ would have to be added to the right side. A measured frequency also needs statistical uncertainty.
+
+**Derivation.** Resolve a stationary mixture into energy eigenvectors of the actual Hamiltonian, including their square-root weights. Split each vector into slices $f$ in an energy basis of the memory. Give each slice the total energy of its vector minus its memory energy, denoted by $a$. The sum of $\|(H-a)f\|^2$ is at most $\delta^2$ by the eigenvalue equations. On the other hand the combined commutator matrices above have [absolute row and column sums](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.cost_bound) bounded by 177870 before division by 28764. Apply $2uv\le u^2+v^2$ to each term with a free scale, sum over the slices, and minimize in that scale. This gives a [lower bound on the same sum](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.required_error) of $(4794|p-1/2|/29645)^2$. [Lean checks the comparison](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.imperfect_law) starting from any such eigenvector ensemble, including mixtures in degenerate levels. The usual finite-dimensional spectral decomposition supplies that representation.
+
 ## Setting a wait and reading a clock
 
 Suppose Lina and Max can vary one more thing. A little later the same answers could change. Can they use this to exclude *all* stationary sources, even ones with hidden parts? It depends on who controls the delay.
@@ -209,6 +227,10 @@ The question-and-answer experiment builds on [van der Lugt, Barrett and Chiribel
 
 The candidates here are the **exact answer test for the original guarded Hamiltonian**, the matching example for the entire table, the sharp one-reading bound, and how one shared excitation changes that bound. These are mathematical results for this model. The model was built for the research program. These are neither experimental observations nor a resolution of a general conjecture about time.
 
+## Reproduce the calculation
+
+The [independent matrix check](../../explainer/index.html#check/time/check_clock_intervene) starts from the bit rules. It recovers the integer certificate by solving a singular linear system and verifies both equations with integers. Separately it diagonalizes the full Hamiltonian, tests every matrix element within each of its 33 energy levels, applies the actual control gates to every retained branch and compares 64 joint clock states with ordinary evolution. The numerical tolerances are checks on the interpretation. The Lean proof uses exact arithmetic.
+
 ## Proof files
 
 * [Exact small matrices](../../explainer/index.html#source/studies/formal/ClockInterveneCertificate.lean)
@@ -245,3 +267,7 @@ The candidates here are the **exact answer test for the original guarded Hamilto
 * [Why the extra clock needs three levels](../../explainer/index.html#source/studies/formal/ClockInterveneClockSize.lean)
 * [Four tests of clock dimension](../../explainer/index.html#source/studies/formal/ClockInterveneProbe.lean)
 * [A freely chosen wait](../../explainer/index.html#source/studies/formal/ClockInterveneDelay.lean)
+* [Bounding the integer matrices](../../explainer/index.html#source/studies/formal/ClockInterveneRow.lean)
+* [Stability of the parity identity](../../explainer/index.html#source/studies/formal/ClockInterveneResidual.lean)
+* [Error at an assigned energy](../../explainer/index.html#source/studies/formal/ClockInterveneSpread.lean)
+* [Unknown interactions and hidden memory](../../explainer/index.html#source/studies/formal/ClockInterveneStability.lean)

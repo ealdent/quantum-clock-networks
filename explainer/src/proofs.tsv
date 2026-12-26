@@ -2856,3 +2856,7 @@ time	ClockInterveneJoint	3,11,12	Match the random-time experiment for every pair
 time	ClockInterveneClockSize	3,11,12	Two distinct energy gaps must be available to recover the entire prepared state at one clock outcome from any additive stationary extension.	The parity score alone is a weaker requirement.
 time	ClockInterveneProbe	3,11,12	If the entire companion has dimension at most two, some joint probability misses by at least one in 32.	Requires calibrated tests that mix different device energies.
 time	ClockInterveneDelay	3,11,12	Two delays force an error of at least one half whenever the total input is stationary and the same detector sees no other trace of the choice.	This relies on control of the wait for all accessible memory.
+time	ClockInterveneRow	3,11,12	Bound absolute row and column sums after combining the two routes.	The bound is sufficient and can overestimate the actual norm.
+time	ClockInterveneResidual	3,11,12	Control the parity bias with a weighted sum of entries of the commutator.	Uses the specified Hamiltonian and detector.
+time	ClockInterveneSpread	3,11,12	Relate bias to the squared distance from satisfying an eigenvalue equation.	Vectors may be subnormalized. The energy can differ between terms.
+time	ClockInterveneStability	3,11,12	Bound the error of any finite stationary eigenstate ensemble when the Hamiltonian includes a perturbation of bounded operator norm.	No detector or postselection changes are included. The constant is not asserted optimal.
