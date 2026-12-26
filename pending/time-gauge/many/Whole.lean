@@ -1,5 +1,6 @@
 import Modes
 import Fade
+import Edge
 
 /- The quantum field, whose energy drives the expansion, read against the size
    of the universe. -/
@@ -179,49 +180,59 @@ theorem amplitude {m : ℝ} {A E : ℝ} {x : States ι} (hx : calm m x = (E : �
     rw [inner_neg_right, inner_add_right, inner_smul_right, s1, hx, inner_smul_left, conj_ofReal, inner_zero_left, add_zero]
     push_cast; ring
 
-/-- **Without a faster and faster expansion the field has no exact time.** Let the
-    background energy be k² s^(2q) with 0 ≤ q ≤ 1/3, and let the field be at
-    rest. Take the amplitudes of three states with no pair, one pair and two
-    pairs in a solution of the constraint. If all three belong to a growing
-    universe and none is lost, no time T and no common factor h make them turn
-    like exp(-i E T), not even up to an error that dies out. -/
-theorem no_time {m k q : ℝ} (m0 : 0 < m) (k0 : 0 < k) (q0 : 0 ≤ q) (q1 : q ≤ 1 / 3) {S₀ S₁ S₂ : Finset ι} (n0 : S₀.card = 0) (n1 : S₁.card = 1) (n2 : S₂.card = 2)
+/-- **The field has one exact time, exactly if the expansion speeds up.** Let the
+    background energy be k² s^(2q) with q > -1, and let the field be at rest and
+    obey the constraint. Take three states x with no pair, one pair and two
+    pairs. The amplitude of each is a growing wave u plus a contracting wave v.
+    If the universe grows, so that each v is zero, and each u occurs, then there
+    are a time T and a common factor h with which the three amplitudes turn like
+    exp(-i E T), up to an error that dies out, if and only if q > 1/3. -/
+theorem exactly {m k q : ℝ} (m0 : 0 < m) (k0 : 0 < k) (q0 : -1 < q) {x : Fin 3 → States ι} (hx : ∀ n, calm m (x n) = ((2 * m * (n : ℕ) : ℝ) : ℂ) • x n)
     {Ψ Ψ' : ℝ → States ι} (h1 : ∀ s, 1 ≤ s → HasDerivAt Ψ (Ψ' s) s)
     (h2 : ∀ s, 1 ≤ s → HasDerivAt Ψ' (-((((k * s ^ q) ^ 2 : ℝ) : ℂ) • Ψ s + calm m (Ψ s))) s) :
-    ∃ x₀ x₁ x₂ : States ι, (x₀ ≠ 0 ∧ x₁ ≠ 0 ∧ x₂ ≠ 0) ∧ (calm m x₀ = ((0 : ℝ) : ℂ) • x₀ ∧ calm m x₁ = ((2 * m : ℝ) : ℂ) • x₁ ∧ calm m x₂ = ((2 * (2 * m) : ℝ) : ℂ) • x₂) ∧
-      ∃ u₀ u₁ u₂ v₀ v₁ v₂ : ℂ, (‖u₀‖ ^ 2 - ‖v₀‖ ^ 2 = current (fun s => inner ℂ x₀ (Ψ s)) (fun s => inner ℂ x₀ (Ψ' s)) 1 ∧
-        ‖u₁‖ ^ 2 - ‖v₁‖ ^ 2 = current (fun s => inner ℂ x₁ (Ψ s)) (fun s => inner ℂ x₁ (Ψ' s)) 1 ∧ ‖u₂‖ ^ 2 - ‖v₂‖ ^ 2 = current (fun s => inner ℂ x₂ (Ψ s)) (fun s => inner ℂ x₂ (Ψ' s)) 1) ∧
-        (v₀ = 0 → v₁ = 0 → v₂ = 0 → u₀ ≠ 0 → u₁ ≠ 0 → u₂ ≠ 0 →
-          ¬ ∃ (h : ℝ → ℂ) (T : ℝ → ℝ) (c₀ c₁ c₂ : ℂ), c₀ ≠ 0 ∧ c₁ ≠ 0 ∧ c₂ ≠ 0 ∧ Tendsto (fun s => h s * inner ℂ x₀ (Ψ s) - c₀) atTop (𝓝 0) ∧
-            Tendsto (fun s => h s * inner ℂ x₁ (Ψ s) - exp (-(I * (2 * m * T s : ℝ))) * c₁) atTop (𝓝 0) ∧
-            Tendsto (fun s => h s * inner ℂ x₂ (Ψ s) - exp (-(I * (2 * (2 * m) * T s : ℝ))) * c₂) atTop (𝓝 0)) := by
-  obtain ⟨x₀, z0, e0⟩ := levels m S₀
-  obtain ⟨x₁, z1, e1⟩ := levels m S₁
-  obtain ⟨x₂, z2, e2⟩ := levels m S₂
-  rw [n0] at e0
-  rw [n1] at e1
-  rw [n2] at e2
-  have e0' : calm m x₀ = ((0 : ℝ) : ℂ) • x₀ := by rw [e0]; norm_num
-  have e1' : calm m x₁ = ((2 * m : ℝ) : ℂ) • x₁ := by rw [e1]; norm_num
-  have e2' : calm m x₂ = ((2 * (2 * m) : ℝ) : ℂ) • x₂ := by rw [e2]; congr 2; push_cast; ring
-  have a0 := fun s hs => amplitude e0' (h1 s hs) (h2 s hs)
-  have a1 := fun s hs => amplitude e1' (h1 s hs) (h2 s hs)
-  have a2 := fun s hs => amplitude e2' (h1 s hs) (h2 s hs)
-  have qh : q ≤ 1 / 2 := by linarith
-  obtain ⟨u₀, v₀, l0, c0⟩ := Never.splits k0 q0 qh le_rfl (fun s hs => (a0 s hs).1) fun s hs => (a0 s hs).2
-  obtain ⟨u₁, v₁, l1, c1⟩ := Never.splits k0 q0 qh (by linarith) (fun s hs => (a1 s hs).1) fun s hs => (a1 s hs).2
-  obtain ⟨u₂, v₂, l2, c2⟩ := Never.splits k0 q0 qh (by linarith) (fun s hs => (a2 s hs).1) fun s hs => (a2 s hs).2
-  refine ⟨x₀, x₁, x₂, ⟨z0, z1, z2⟩, ⟨e0', e1', e2'⟩, u₀, u₁, u₂, v₀, v₁, v₂, ⟨c0, c1, c2⟩, fun w0 w1 w2 y0 y1 y2 => ?_⟩
-  rw [w0] at l0
-  rw [w1] at l1
-  rw [w2] at l2
-  simp only [mul_zero, add_zero] at l0 l1 l2
-  exact Never.never k0 q0 q1 (by linarith) y0 y1 y2 l0 l1 l2
+    ∃ u v : Fin 3 → ℂ, (∀ n : Fin 3, Tendsto (fun s => (Real.sqrt (Never.pace k q (2 * m * (n : ℕ)) s) : ℂ) * inner ℂ (x n) (Ψ s) -
+          (exp (-(I * Never.phase k q (2 * m * (n : ℕ)) s)) * u n + exp (I * Never.phase k q (2 * m * (n : ℕ)) s) * v n)) atTop (𝓝 0)) ∧
+      (∀ n, ‖u n‖ ^ 2 - ‖v n‖ ^ 2 = current (fun s => inner ℂ (x n) (Ψ s)) (fun s => inner ℂ (x n) (Ψ' s)) 1) ∧
+      ((∀ n, v n = 0) → (∀ n, u n ≠ 0) →
+        ((∃ (h : ℝ → ℂ) (T : ℝ → ℝ) (c : Fin 3 → ℂ), ∀ n, c n ≠ 0 ∧
+          Tendsto (fun s => h s * inner ℂ (x n) (Ψ s) - exp (-(I * (2 * m * (n : ℕ) * T s : ℝ))) * c n) atTop (𝓝 0)) ↔ 1 / 3 < q)) := by
+  have a := fun n s hs => amplitude (hx n) (h1 s hs) (h2 s hs)
+  have pos : ∀ n : Fin 3, 0 ≤ 2 * m * ((n : ℕ) : ℝ) := fun n => by positivity
+  choose u v l c using fun n => Never.splits k0 q0 (pos n) (fun s hs => (a n s hs).1) fun s hs => (a n s hs).2
+  refine ⟨u, v, l, c, fun hv hu => ?_⟩
+  simp only [hv, mul_zero, add_zero] at l
+  have l0 := l 0
+  have l1 := l 1
+  have l2 := l 2
+  have n2 : 2 * m * (((2 : Fin 3) : ℕ) : ℝ) = 2 * (2 * m) := by norm_num; ring
+  have n1 : 2 * m * (((1 : Fin 3) : ℕ) : ℝ) = 2 * m := by norm_num
+  have n0 : 2 * m * (((0 : Fin 3) : ℕ) : ℝ) = 0 := by norm_num
+  rw [n0] at l0
+  rw [n1] at l1
+  rw [n2] at l2
+  rw [← Edge.exactly k0 (by linarith : 0 < 2 * m) (hu 0) (hu 1) (hu 2) l0 l1 l2]
+  constructor
+  · rintro ⟨h, T, c, H⟩
+    have t0 := (H 0).2
+    have t1 := (H 1).2
+    have t2 := (H 2).2
+    simp only [n0, zero_mul, ofReal_zero, mul_zero, neg_zero, exp_zero, one_mul] at t0
+    simp only [n1] at t1
+    simp only [n2] at t2
+    exact ⟨h, T, c 0, c 1, c 2, (H 0).1, (H 1).1, (H 2).1, t0, t1, t2⟩
+  · rintro ⟨h, T, c₀, c₁, c₂, m0, m1, m2, t0, t1, t2⟩
+    refine ⟨h, T, ![c₀, c₁, c₂], fun n => ?_⟩
+    fin_cases n
+    · exact ⟨m0, by simpa using t0⟩
+    · exact ⟨m1, by simpa [n1] using t1⟩
+    · refine ⟨m2, ?_⟩
+      rw [← n2] at t2
+      exact t2
 
 #print axioms follows
 #print axioms lasts
 #print axioms still
 #print axioms dies
 #print axioms amplitude
-#print axioms no_time
+#print axioms exactly
 end Whole

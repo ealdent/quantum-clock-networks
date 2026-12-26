@@ -2,17 +2,17 @@
 
 26 December 2026 · Research notes · Unreviewed, with Lean checks
 
-**It keeps changing if the energy of empty space is not negative. It has one exact time for all its parts if the expansion of the universe speeds up, and in the models treated here only then.** The study of [a pair whose own energy curves the spacetime](../own/README.md) had a single pair of quantum systems, and its answer depended on where energy is counted from. Here a quantum field takes the place of the pair.
+**All its parts share one exact time if and only if the expansion of the universe speeds up. With ordinary matter the expansion slows down. Then the field keeps changing, but no time is exact. If the energy of empty space is negative, nothing lasts.** This is proved in a model with one number for the size of the universe. The study of [a pair whose own energy curves the spacetime](../own/README.md) had a single pair of quantum systems, and its answer depended on where energy is counted from. Here a quantum field takes the place of the pair.
 
 - **A field settles where energy is counted from, up to one number.** That number is the energy density of empty space. The choice that stopped all change in the last study is not allowed for a field with finitely many momenta.
 - **If the energy density of empty space is negative, nothing lasts.** Every state that stays bounded dies out while the universe grows, whatever it contains.
-- **If it is zero and the universe is filled with ordinary matter, change goes on, but there is no exact time.** No function of the size of the universe can serve as the time $t$ in Schrödinger's equation for all parts of the field at once. The misfit does not die out. It grows without limit.
+- **If it is zero and the universe is filled with ordinary matter or radiation, there is no exact time.** No function of the size of the universe can serve as the time $t$ in Schrödinger's equation for all parts of the field at once. The misfit does not die out. It grows without limit. With matter at rest the field still changes for ever.
 - **If it is positive, there is one exact time.** All parts of the field then follow Schrödinger's equation in the same time, with an error that goes to zero. This time is the usual cosmic time, and it never ends.
-- **The dividing line is the acceleration.** For energy that thins out like a fixed power of the volume, the field gets its exact time at the same value at which the expansion starts to speed up.
+- **The dividing line is the acceleration.** Take any background whose energy thins out like a fixed power of the volume and whose pressure is less than its energy density. A field at rest has an exact time if and only if that background makes the expansion speed up.
 
 Schrödinger's equation is not assumed here. It follows from a constraint that contains no time, and what fills the universe decides whether it follows exactly.
 
-The misfit is far too small to measure. For two protons in a region as large as the observed universe it adds up to a phase of about $10^{-40}$. So it matters for the question of principle only. The model has one number for the size of the universe and finitely many momenta. See [Limits](#limits) and [Prior work](#prior-work).
+The misfit is far too small to measure. For two protons in a region as large as the observed universe it adds up to a phase of about $10^{-40}$. So it matters for the question of principle only. The field in the model has finitely many momenta. See [Limits](#limits) and [Prior work](#prior-work).
 
 Part of [Which part of a quantum clock fixes the history?](../README.md)
 
@@ -79,21 +79,23 @@ The proof is general. It holds for any system with bounded energies in place of 
 
 As momenta shrink, the creation of pairs by the expansion dies out too. It is contained in the error that goes to zero.
 
-## Result 4. Otherwise no time is exact
+## Result 4. The time is exact only if the expansion speeds up
 
-In a universe with matter at rest each state of the field still turns for ever. The question is whether they turn with one time.
+In a universe whose expansion slows down, each state of the field still turns for ever. The question is whether they turn with one time.
 
-> Let $0\le q\le1/3$, and let the field be at rest in a universe that grows. Take a state in which no pair, one pair and two pairs all occur. There is no function $T$ of the size, and no common factor $h$, such that their amplitudes turn as $e^{-iET}$ with their energies $E=0$, $2m$ and $4m$, not even up to an error that dies out ([Whole](Whole.lean) `no_time`, [Never](Never.lean) `never`).
+> Let $q>-1$, and let the field be at rest in a universe that grows. Take a state in which no pair, one pair and two pairs all occur. **There are a function $T$ of the size and a common factor $h$ such that their amplitudes turn as $e^{-iET}$ with their energies $E=0$, $2m$ and $4m$, up to an error that dies out, if and only if $q>1/3$** ([Whole](Whole.lean) `exactly`, [Edge](Edge.lean) `exactly`).
 
-The reason can be put in one number. Let $\varphi_n$ be the phase of the state with $n$ pairs. In Schrödinger's equation phases are proportional to energies, so with any time and any common phase the **tie**
+The condition $q>-1$ means that the pressure of the background is less than its energy density. It includes matter, radiation and empty space with positive energy.
+
+The reason for the "only if" can be put in one number. Let $\varphi_n$ be the phase of the state with $n$ pairs. In Schrödinger's equation phases are proportional to energies, so with any time and any common phase the **tie**
 
 $$\varphi_0+\varphi_2-2\varphi_1$$
 
 is zero. It measures whether two pairs turn independently of each other. In the constraint the phase grows with the square root of the total energy, and a square root bends. So the tie does not vanish.
 
-> For $0\le q\le1/3$ the tie grows without limit (`tie_grows`).
+> For $q\le1/3$ the tie grows without limit ([Never](Never.lean) `tie_grows`). For $q>1/3$ the phase of each energy $E$ approaches $E\tau$ plus a common phase and a constant ([Edge](Edge.lean) `fixed`).
 
-For $q>1/3$ it converges to a finite value, which the constants $u$ and $v$ of Result 3 absorb. For matter at rest it grows like the size $s$, and at the dividing line like its logarithm ([numerics](numerics.py)).
+So for $q>1/3$ the tie settles at a finite value, which the constants $u$ and $v$ of Result 3 absorb. For matter and for radiation it grows like the size $s$, and at the dividing line like its logarithm ([numerics](numerics.py)).
 
 In physical terms the pairs disturb the clock that they all share. The energy of one pair makes the universe expand slightly faster, and so the other pair reads a slightly different time. To first order the tie grows at the rate $-E_AE_B/(2M\hbar)$, where $M$ is the energy of the background in the region. This acts like an attraction between the two that does not depend on their distance.
 
@@ -103,7 +105,7 @@ In physical terms the pairs disturb the clock that they all share. The energy of
 
 > In the time $\tau$, the speed of a length grows with the size exactly if $q>1/3$ ([Clock](Clock.lean) `speeds_up`).
 
-This is the number at which Results 3 and 4 meet. The parts of the field get one common exact time exactly in those universes, among the ones treated here, whose expansion speeds up.
+This is the number of Result 4. So the parts of the field get one common exact time exactly in those universes, among the ones treated here, whose expansion speeds up.
 
 Two separate corrections have to die out, and both do so from the same number on.
 
@@ -115,7 +117,7 @@ A possible reading is that the parts of the field become independent when the ex
 ## What this says about emergence
 
 1. **Schrödinger's equation with one time follows from a constraint without time.** The constraint contains no time and does not single one out. In a universe that speeds up, a time appears that all parts of the field share, and the usual law holds in it with an error that goes to zero.
-2. **It is not guaranteed.** The same constraint with matter at rest gives change without an exact common time, and with negative energy of empty space it gives nothing that lasts.
+2. **It is not guaranteed.** The same constraint with matter at rest gives change without an exact common time. With negative energy of empty space it gives nothing that lasts.
 3. **Which case holds is a property of the contents of the universe.** The expansion of our universe is observed to speed up. If this goes on, our universe belongs to the case with the exact time. In this model its time would be an approximation that gets better for ever.
 4. **The direction is not explained.** Every solution consists of a growing and a contracting part, with opposite directions of time. That we see one of them is put in by hand.
 
@@ -127,9 +129,9 @@ For the main question of this folder: this is a proof, within a model, that the 
 - **Finitely many momenta.** All theorems have a finite number of pairs, as large as one likes. The bounds on the errors grow with that number, so a field with infinitely many momenta does not follow.
 - **The background is given.** Its energy is a fixed function of the size. Only the field and the size are quantum quantities.
 - **Spin one half.** Fields without spin and with a very small mass behave differently when the expansion speeds up. They stop swinging. They are not covered.
-- **Pairs do not interact** except through the size of the universe. `exact` allows other interactions, `follows` and `no_time` do not contain them.
-- **Between $q=0$ and $q=1/3$ with moving momenta**, that change goes on for ever is not proved. `no_time` has the field at rest.
-- **Radiation** ($q<0$) is outside Result 4. The tie should grow even faster there, but that is not proved.
+- **Pairs do not interact** except through the size of the universe. `exact` allows other interactions. `follows` and `exactly` do not contain them.
+- **Result 4 has the field at rest.** For moving momenta the "if" is proved in Result 3 and the "only if" is not. That change goes on for ever when the expansion slows down is proved for matter at rest only.
+- **One kind of background at a time.** A mixture, such as matter with a cosmological constant, is not a fixed power. Empty space with positive energy wins in the end, so Result 3 should hold, but the theorem as stated does not cover it.
 - **The order of the factors in the constraint is a choice**, as in the last study. So is the condition that states are bounded in Result 2.
 - **"Up to an error that dies out" is a statement about late times.** At any finite size there is an error. The theorems do not bound it, but [numerics](numerics.py) shows its size in examples.
 
@@ -158,7 +160,7 @@ About ten searches were made. None found the link between an exact common time a
 - The names: energy, pressure, momentum, cosmic time and empty space, and the step from Einstein's equations to the constraint.
 - That a moving observer sees the energy density in `seen`. This is the textbook formula and an input.
 - The size of the misfit in our universe, the rate $-E_AE_B/(2M\hbar)$ and the agreement with Kiefer and Singh. The script has the second and the third.
-- That the tie converges for $q>1/3$ as a statement of its own. It follows from Result 3 and is computed in [numerics](numerics.py).
+- That solutions without a contracting part exist. They do, since the two solutions of each equation and the two waves correspond to each other. In Result 4 this is a condition on the state.
 - The remark about other numbers of dimensions, and about the distance that light can travel.
 
 ## Files
@@ -168,11 +170,12 @@ About ten searches were made. None found the link between an exact common time a
 | [Settle.lean](Settle.lean) | A quantity settles if its changes add up to something finite. Imports Mathlib only. Two audited declarations. |
 | [Shared.lean](Shared.lean) | All parts of any system share one time if the corrections add up to something finite. Imports `Settle`. Seven. |
 | [Exact.lean](Exact.lean) | The constraint with a background $k^2s^{2q}$ and $q>1/3$. Imports `Shared`. Five. |
-| [Never.lean](Never.lean) | The tie, and that no time is exact for $0\le q\le1/3$. Imports `Exact`. Nine. |
+| [Never.lean](Never.lean) | Solutions as growing and contracting waves for $q>-1$, the tie, and that no time is exact for $q\le1/3$. Imports `Exact`. Nine. |
 | [Fade.lean](Fade.lean) | States with negative energy die out. Imports Mathlib only. Three. |
 | [Zero.lean](Zero.lean) | Where energy is counted from. Imports Mathlib only. Four. |
 | [Clock.lean](Clock.lean) | When the time goes on for ever, and when the expansion speeds up. Imports `Exact`. Four. |
+| [Edge.lean](Edge.lean) | That there is an exact time if and only if $q>1/3$. Imports `Clock` and `Never`. Five. |
 | [Modes.lean](Modes.lean) | The field with finitely many momenta. Imports `Clock` and `Never`. Nine. |
-| [Whole.lean](Whole.lean) | The results for the field. Imports `Modes` and `Fade`. Six. |
+| [Whole.lean](Whole.lean) | The results for the field. Imports `Modes`, `Fade` and `Edge`. Six. |
 | [check.py](check.py) | Exact arithmetic, with no Lean result used. The field as a sum of pairs, its lowest state, the moving observer, the constants with Kiefer and Singh's correction, the tie, and the number of dimensions. |
 | [numerics.py](numerics.py) | Floating point. Solves the constraint step by step, takes Schrödinger's equation out and shows that what is left settles, that the tie grows or stops, and that states with negative energy die out. |

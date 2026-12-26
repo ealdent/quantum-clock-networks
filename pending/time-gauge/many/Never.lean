@@ -145,11 +145,13 @@ theorem pace_pos {k q E s : ℝ} (k0 : 0 < k) (hE : 0 ≤ E) (hs : 0 < s) : 0 < 
   have := Real.rpow_pos_of_pos hs q
   exact Real.sqrt_pos.mpr (by positivity)
 
-theorem phase_deriv {k q E : ℝ} (hq : 0 ≤ q) (s : ℝ) : HasDerivAt (phase k q E) (pace k q E s) s := by
-  have c : Continuous (pace k q E) := by
-    unfold pace
-    exact (((continuous_const.mul (Real.continuous_rpow_const hq)).pow 2).add continuous_const).sqrt
-  exact intervalIntegral.integral_hasDerivAt_right (c.intervalIntegrable _ _) (c.stronglyMeasurableAtFilter _ _) c.continuousAt
+theorem phase_deriv {k q E s : ℝ} (h : 0 < s) : HasDerivAt (phase k q E) (pace k q E s) s := by
+  have c : ContinuousOn (pace k q E) (Set.Ioi 0) := fun x hx => by
+    have : ContinuousAt (fun s : ℝ => s ^ q) x := (power q hx).continuousAt
+    have : ContinuousAt (pace k q E) x := Real.continuous_sqrt.continuousAt.comp (((continuousAt_const.mul this).pow 2).add continuousAt_const)
+    exact this.continuousWithinAt
+  have sub : Set.uIcc 1 s ⊆ Set.Ioi 0 := fun x hx => lt_of_lt_of_le (lt_min one_pos h) hx.1
+  exact intervalIntegral.integral_hasDerivAt_right (c.mono sub).intervalIntegrable (c.stronglyMeasurableAtFilter isOpen_Ioi s h) (c.continuousAt (Ioi_mem_nhds h))
 
 /-- The current is the same at every size from one on. -/
 theorem steady {f f' f'' : ℝ → F} (h1 : ∀ s, 1 ≤ s → HasDerivAt f (f' s) s) (h2 : ∀ s, 1 ≤ s → HasDerivAt f' (f'' s) s)
@@ -158,22 +160,27 @@ theorem steady {f f' f'' : ℝ → F} (h1 : ∀ s, 1 ≤ s → HasDerivAt f (f' 
   exact constant_of_has_deriv_right_zero (a := 1) (b := s) (fun x hx => (dc x hx.1).continuousAt.continuousWithinAt) (fun x hx => (dc x hx.1).hasDerivWithinAt) s ⟨h, le_rfl⟩
 
 /-- The numbers in the disturbance. -/
-theorem tiny {q t s : ℝ} (q0 : 0 ≤ q) (q1 : q ≤ 1 / 2) (t0 : 0 ≤ t) (t1 : t ≤ 1) (s0 : 0 < s) :
-    0 ≤ 5 / 16 * (2 * q * t / s) ^ 2 - 1 / 4 * -(2 * q * (1 - 2 * q) * t / s ^ 2) ∧
-      5 / 16 * (2 * q * t / s) ^ 2 - 1 / 4 * -(2 * q * (1 - 2 * q) * t / s ^ 2) ≤ 1 / s ^ 2 := by
+theorem tiny (q : ℝ) {t s : ℝ} (t0 : 0 ≤ t) (t1 : t ≤ 1) (s0 : 0 < s) :
+    |5 / 16 * (2 * q * t / s) ^ 2 - 1 / 4 * -(2 * q * (1 - 2 * q) * t / s ^ 2)| ≤ (3 * q ^ 2 + |q|) / s ^ 2 := by
   have e : 5 / 16 * (2 * q * t / s) ^ 2 - 1 / 4 * -(2 * q * (1 - 2 * q) * t / s ^ 2) = (5 / 16 * (2 * q * t) ^ 2 + 1 / 4 * (2 * q * t * (1 - 2 * q))) / s ^ 2 := by
     field_simp; ring
-  have z0 : 0 ≤ 2 * q * t := by positivity
-  have z1 : 2 * q * t ≤ 1 := by nlinarith
-  have z2 : 2 * q * t * (1 - 2 * q) ≤ 1 := by nlinarith
-  have z3 : 0 ≤ 2 * q * t * (1 - 2 * q) := mul_nonneg z0 (by linarith)
-  rw [e]
-  exact ⟨by positivity, div_le_div_of_nonneg_right (by nlinarith) (by positivity)⟩
+  have a0 := abs_nonneg q
+  have a1 := le_abs_self q
+  have a2 := neg_abs_le q
+  have t2 : t ^ 2 ≤ 1 := pow_le_one₀ t0 t1
+  have z1 : q ^ 2 * t ^ 2 ≤ q ^ 2 := by nlinarith [sq_nonneg q]
+  have z2 : q ^ 2 * t ≤ q ^ 2 := by nlinarith [sq_nonneg q]
+  have z3 : 0 ≤ q ^ 2 * t := by positivity
+  have z4 : q * t ≤ |q| := by nlinarith
+  have z5 : -|q| ≤ q * t := by nlinarith
+  have z6 : 0 ≤ q ^ 2 * t ^ 2 := by positivity
+  rw [e, abs_div, abs_of_pos (by positivity : 0 < s ^ 2)]
+  exact div_le_div_of_nonneg_right (abs_le.mpr ⟨by nlinarith, by nlinarith⟩) (by positivity)
 
 /-- **Every solution with one energy** is, up to an error that dies out, the sum
     of a growing and a contracting wave with the phase `phase`. The background
-    energy is k² s^(2q) with 0 ≤ q ≤ 1/2. -/
-theorem splits {k q E : ℝ} (k0 : 0 < k) (q0 : 0 ≤ q) (q1 : q ≤ 1 / 2) (hE : 0 ≤ E) {f f' : ℝ → ℂ} (h1 : ∀ s, 1 ≤ s → HasDerivAt f (f' s) s)
+    energy is k² s^(2q) with q > -1. -/
+theorem splits {k q E : ℝ} (k0 : 0 < k) (q0 : -1 < q) (hE : 0 ≤ E) {f f' : ℝ → ℂ} (h1 : ∀ s, 1 ≤ s → HasDerivAt f (f' s) s)
     (h2 : ∀ s, 1 ≤ s → HasDerivAt f' (-((((k * s ^ q) ^ 2 + E : ℝ) : ℂ) * f s)) s) :
     ∃ u v : ℂ, Tendsto (fun s => (Real.sqrt (pace k q E s) : ℂ) * f s - (exp (-(I * phase k q E s)) * u + exp (I * phase k q E s) * v)) atTop (𝓝 0) ∧
       ‖u‖ ^ 2 - ‖v‖ ^ 2 = current f f' 1 := by
@@ -181,9 +188,9 @@ theorem splits {k q E : ℝ} (k0 : 0 < k) (q0 : 0 ≤ q) (q1 : q ≤ 1 / 2) (hE 
   let Q₁ : ℝ → ℝ := fun s => 2 * q * (k * s ^ q) ^ 2 / s
   let Q₂ : ℝ → ℝ := fun s => 2 * q * (2 * q - 1) * (k * s ^ q) ^ 2 / s ^ 2
   have pos : ∀ {s : ℝ}, 1 ≤ s → 0 < s := fun h => by linarith
-  have A0 : ∀ {s : ℝ}, 1 ≤ s → k ≤ k * s ^ q := fun h => le_mul_of_one_le_right k0.le (Real.one_le_rpow h q0)
+  have A0 : ∀ {s : ℝ}, 1 ≤ s → 0 < k * s ^ q := fun h => mul_pos k0 (Real.rpow_pos_of_pos (pos h) q)
   have Q0 : ∀ {s : ℝ}, 1 ≤ s → 0 < Q s := fun {s} h => by
-    have := lt_of_lt_of_le k0 (A0 h)
+    have := A0 h
     simp only [Q]; positivity
   have dA : ∀ {s : ℝ}, 1 ≤ s → HasDerivAt (fun s => (k * s ^ q) ^ 2) (2 * q * (k * s ^ q) ^ 2 / s) s := fun {s} h => by
     have := ((power q (pos h)).const_mul k).pow 2
@@ -206,10 +213,12 @@ theorem splits {k q E : ℝ} (k0 : 0 < k) (q0 : 0 ≤ q) (q1 : q ≤ 1 / 2) (hE 
     (((dp _ h).const_mul _).mul (d2 h)) (one h) (h1 s h) (by
       have : pace k q E s ^ 2 = (k * s ^ q) ^ 2 + E := Real.sq_sqrt (Q0 h).le
       rw [this, ContinuousLinearMap.zero_apply, add_zero, smul_eq_mul]; exact h2 s h)
-  -- the disturbance is at most 1 / (k s²)
-  have small : ∀ {s : ℝ}, 1 ≤ s → |g s * g'' s| ≤ k⁻¹ * s ^ (-1 - 1 : ℝ) := fun {s} h => by
+  -- the disturbance is at most c / (k s^(q+2))
+  let c := 3 * q ^ 2 + |q|
+  have small : ∀ {s : ℝ}, 1 ≤ s → |g s * g'' s| ≤ c * k⁻¹ * s ^ (-q - 1 - 1 : ℝ) := fun {s} h => by
     have s0 := pos h
-    have x : s ^ (-1 - 1 : ℝ) = 1 / s ^ 2 := by rw [show (-1 - 1 : ℝ) = -((2 : ℕ) : ℝ) by norm_num, Real.rpow_neg s0.le, Real.rpow_natCast]; field_simp
+    have x : c * k⁻¹ * s ^ (-q - 1 - 1 : ℝ) = (k * s ^ q)⁻¹ * (c / s ^ 2) := by
+      rw [show (-q - 1 - 1 : ℝ) = -q - ((2 : ℕ) : ℝ) by norm_num; ring, Real.rpow_sub s0, Real.rpow_neg s0.le, Real.rpow_natCast, mul_inv]; ring
     have eq : g s * g'' s = Q s ^ (-(1 / 2) : ℝ) * (5 / 16 * (Q₁ s / Q s) ^ 2 - 1 / 4 * (Q₂ s / Q s)) := by
       have a1 : Q s ^ (-(1 / 4) : ℝ) * Q s ^ (-(1 / 4) : ℝ) = Q s ^ (-(1 / 2) : ℝ) := by rw [← Real.rpow_add (Q0 h)]; norm_num
       have := (Q0 h).ne'
@@ -222,21 +231,19 @@ theorem splits {k q E : ℝ} (k0 : 0 < k) (q0 : 0 ≤ q) (q1 : q ≤ 1 / 2) (hE 
     set t := (k * s ^ q) ^ 2 / Q s with ht
     have r1 : Q₁ s / Q s = 2 * q * t / s := by simp only [Q₁, ht]; field_simp
     have r2 : Q₂ s / Q s = -(2 * q * (1 - 2 * q) * t / s ^ 2) := by simp only [Q₂, ht]; field_simp; ring
-    have low : Q s ^ (-(1 / 2) : ℝ) ≤ k⁻¹ := by
+    have low : Q s ^ (-(1 / 2) : ℝ) ≤ (k * s ^ q)⁻¹ := by
       rw [Real.rpow_neg (Q0 h).le, ← pw]
-      refine inv_anti₀ k0 (Real.le_sqrt_of_sq_le ?_)
-      have := pow_le_pow_left₀ k0.le (A0 h) 2
-      linarith
+      exact inv_anti₀ (A0 h) (Real.le_sqrt_of_sq_le (by linarith))
     have low0 : 0 ≤ Q s ^ (-(1 / 2) : ℝ) := Real.rpow_nonneg (Q0 h).le _
-    obtain ⟨in0, in1⟩ := tiny q0 q1 BQ0 BQ s0
     rw [r1, r2] at eq
-    rw [eq, abs_of_nonneg (mul_nonneg low0 in0), x]
-    exact mul_le_mul low in1 in0 (inv_nonneg.mpr k0.le)
+    rw [eq, abs_mul, abs_of_nonneg low0, x]
+    exact mul_le_mul low (tiny q BQ0 BQ s0) (abs_nonneg _) (inv_nonneg.mpr (A0 h).le)
   obtain ⟨u, v, hu, hv⟩ := parts_settle (F := ℂ) (θ := phase k q E) (θ' := pace k q E) (r := fun s => g s * g'' s) (X := amp g f) (P := mom g g' f f') (a := 1) (g := 0)
-    (G := fun s => k⁻¹ * (-1 * s ^ (-1 : ℝ))) (e := fun s => k⁻¹ * s ^ (-1 - 1 : ℝ))
-    (fun s h => (pace_pos k0 hE (pos h)).ne') (fun s _ => phase_deriv q0 s)
-    (fun s h => (((power (-1) (pos h)).const_mul (-1)).const_mul k⁻¹).congr_deriv (by ring))
-    (fun s h => mul_nonpos_of_nonneg_of_nonpos (inv_nonneg.mpr k0.le) (by have := Real.rpow_nonneg (pos h).le (-1); linarith))
+    (G := fun s => c * k⁻¹ / (-q - 1) * s ^ (-q - 1 : ℝ)) (e := fun s => c * k⁻¹ * s ^ (-q - 1 - 1 : ℝ))
+    (fun s h => (pace_pos k0 hE (pos h)).ne') (fun s h => phase_deriv (pos h))
+    (fun s h => ((power (-q - 1) (pos h)).const_mul (c * k⁻¹ / (-q - 1))).congr_deriv (by have : -q - 1 ≠ 0 := by linarith
+                                                                                          field_simp))
+    (fun s h => mul_nonpos_of_nonpos_of_nonneg (div_nonpos_of_nonneg_of_nonpos (by positivity) (by linarith)) (Real.rpow_nonneg (pos h).le _))
     (fun s h => small h) (fun s h => (fst s h).1) (fun s h => by simpa using (fst s h).2)
   have root : ∀ {s : ℝ}, 1 ≤ s → Real.sqrt (pace k q E s) = (g s)⁻¹ := fun {s} h => by
     rw [Real.sqrt_eq_iff_mul_self_eq_of_pos (inv_pos.mpr (g0 h))]
@@ -261,27 +268,26 @@ theorem splits {k q E : ℝ} (k0 : 0 < k) (q0 : 0 ≤ q) (q1 : q ≤ 1 / 2) (hE 
 noncomputable def tie (k q e s : ℝ) : ℝ := phase k q 0 s + phase k q (2 * e) s - 2 * phase k q e s
 
 /-- **Without a faster and faster expansion the tie grows for ever.** -/
-theorem tie_grows {k q e : ℝ} (k0 : 0 < k) (q0 : 0 ≤ q) (q1 : q ≤ 1 / 3) (e0 : 0 < e) : Tendsto (tie k q e) atTop atBot := by
+theorem tie_grows {k q e : ℝ} (k0 : 0 < k) (q1 : q ≤ 1 / 3) (e0 : 0 < e) : Tendsto (tie k q e) atTop atBot := by
   let K := Real.sqrt (k ^ 2 + 2 * e)
   have K0 : 0 < K := Real.sqrt_pos.mpr (by positivity)
   let c := e ^ 2 / (4 * K ^ 3)
   have c0 : 0 < c := by positivity
   have pos : ∀ {s : ℝ}, 1 ≤ s → 0 < s := fun h => by linarith
-  have dt : ∀ s, HasDerivAt (tie k q e) (pace k q 0 s + pace k q (2 * e) s - 2 * pace k q e s) s := fun s =>
-    ((phase_deriv q0 s).add (phase_deriv q0 s)).sub ((phase_deriv q0 s).const_mul 2)
+  have dt : ∀ {s : ℝ}, 1 ≤ s → HasDerivAt (tie k q e) (pace k q 0 s + pace k q (2 * e) s - 2 * pace k q e s) s := fun h =>
+    ((phase_deriv (pos h)).add (phase_deriv (pos h))).sub ((phase_deriv (pos h)).const_mul 2)
   have rate : ∀ s, 1 ≤ s → pace k q 0 s + pace k q (2 * e) s - 2 * pace k q e s ≤ -(c * s⁻¹) := fun s h => by
     have A0 : 0 < (k * s ^ q) ^ 2 := by have := Real.rpow_pos_of_pos (pos h) q; positivity
     have b := bend e0.le A0
-    have up : pace k q (2 * e) s ≤ K * s ^ q := by
-      have s1 : 1 ≤ s ^ q := Real.one_le_rpow h q0
+    have up : pace k q (2 * e) s ≤ K * s ^ (1 / 3 : ℝ) := by
+      have s1 : 1 ≤ s ^ (1 / 3 : ℝ) := Real.one_le_rpow h (by norm_num)
+      have s2 := pow_le_pow_left₀ (Real.rpow_nonneg (pos h).le q) (less h q1) 2
       refine Real.sqrt_le_iff.mpr ⟨by positivity, ?_⟩
       rw [mul_pow, mul_pow, Real.sq_sqrt (by positivity)]
-      nlinarith [one_le_pow₀ s1 (n := 2)]
+      nlinarith [one_le_pow₀ s1 (n := 2), mul_le_mul_of_nonneg_left s2 (sq_nonneg k)]
     have up3 : pace k q (2 * e) s ^ 3 ≤ K ^ 3 * s := by
-      calc pace k q (2 * e) s ^ 3 ≤ (K * s ^ q) ^ 3 := pow_le_pow_left₀ (Real.sqrt_nonneg _) up 3
-        _ = K ^ 3 * s ^ (q * 3) := by rw [mul_pow, Real.rpow_mul (pos h).le]; norm_cast
-        _ ≤ K ^ 3 * s ^ (1 : ℝ) := mul_le_mul_of_nonneg_left (less h (by linarith)) (by positivity)
-        _ = K ^ 3 * s := by rw [Real.rpow_one]
+      calc pace k q (2 * e) s ^ 3 ≤ (K * s ^ (1 / 3 : ℝ)) ^ 3 := pow_le_pow_left₀ (Real.sqrt_nonneg _) up 3
+        _ = K ^ 3 * s := by rw [mul_pow, ← Real.rpow_natCast (s ^ (1 / 3 : ℝ)) 3, ← Real.rpow_mul (pos h).le]; norm_num
     have p0 : 0 < pace k q (2 * e) s := pace_pos k0 (by linarith) (pos h)
     have : c * s⁻¹ ≤ e ^ 2 / (4 * pace k q (2 * e) s ^ 3) := by
       have : c * s⁻¹ = e ^ 2 / (4 * (K ^ 3 * s)) := by simp only [c]; have := (pos h).ne'; field_simp
@@ -293,7 +299,7 @@ theorem tie_grows {k q e : ℝ} (k0 : 0 < k) (q0 : 0 ≤ q) (q1 : q ≤ 1 / 3) (
     linarith
   have anti : AntitoneOn (fun s => tie k q e s + c * Real.log s) (Set.Ici 1) := by
     have d : ∀ s, 1 ≤ s → HasDerivAt (fun s => tie k q e s + c * Real.log s) (pace k q 0 s + pace k q (2 * e) s - 2 * pace k q e s + c * s⁻¹) s :=
-      fun s h => (dt s).add ((Real.hasDerivAt_log (pos h).ne').const_mul c)
+      fun s h => (dt h).add ((Real.hasDerivAt_log (pos h).ne').const_mul c)
     refine antitoneOn_of_deriv_nonpos (convex_Ici 1) (fun s h => (d s h).continuousAt.continuousWithinAt) (fun s h => (d s (interior_subset h)).differentiableAt.differentiableWithinAt) fun s h => ?_
     rw [(d s (interior_subset h)).deriv]
     linarith [rate s (interior_subset h)]
@@ -307,11 +313,11 @@ theorem tie_grows {k q e : ℝ} (k0 : 0 < k) (q0 : 0 ≤ q) (q1 : q ≤ 1 / 3) (
   linarith
 
 /-- **No time makes Schrödinger's equation exact.** Let the background energy be
-    k² s^(2q) with 0 ≤ q ≤ 1/3. Take growing states with the energies 0, e and
+    k² s^(2q) with q ≤ 1/3. Take growing states with the energies 0, e and
     2e, as for no pair, one pair and two pairs at rest. Then there is no time T,
     and no factor h common to all, in which the three amplitudes turn like
     exp(-i E T), not even up to an error that dies out. -/
-theorem never {k q e : ℝ} (k0 : 0 < k) (q0 : 0 ≤ q) (q1 : q ≤ 1 / 3) (e0 : 0 < e) {f₀ f₁ f₂ : ℝ → ℂ} {u₀ u₁ u₂ : ℂ} (n0 : u₀ ≠ 0) (n1 : u₁ ≠ 0) (n2 : u₂ ≠ 0)
+theorem never {k q e : ℝ} (k0 : 0 < k) (q1 : q ≤ 1 / 3) (e0 : 0 < e) {f₀ f₁ f₂ : ℝ → ℂ} {u₀ u₁ u₂ : ℂ} (n0 : u₀ ≠ 0) (n1 : u₁ ≠ 0) (n2 : u₂ ≠ 0)
     (h0 : Tendsto (fun s => (Real.sqrt (pace k q 0 s) : ℂ) * f₀ s - exp (-(I * phase k q 0 s)) * u₀) atTop (𝓝 0))
     (h1 : Tendsto (fun s => (Real.sqrt (pace k q e s) : ℂ) * f₁ s - exp (-(I * phase k q e s)) * u₁) atTop (𝓝 0))
     (h2 : Tendsto (fun s => (Real.sqrt (pace k q (2 * e) s) : ℂ) * f₂ s - exp (-(I * phase k q (2 * e) s)) * u₂) atTop (𝓝 0)) :
@@ -376,8 +382,9 @@ theorem never {k q e : ℝ} (k0 : 0 < k) (q0 : 0 ≤ q) (q1 : q ≤ 1 / 3) (e0 :
     simp only [Function.comp]
     rw [norm_mul, mul_comm I, norm_exp_ofReal_mul_I, one_mul, norm_real, Real.norm_of_nonneg hs.le]
   have last := W.div nr (ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr z0))
-  refine runs (f := tie k q e) (a := 1) (fun s _ => ?_) (tie_grows k0 q0 q1 e0) _ (last.congr' ?_)
-  · exact (((phase_deriv q0 s).add (phase_deriv q0 s)).sub ((phase_deriv q0 s).const_mul 2)).continuousAt.continuousWithinAt
+  refine runs (f := tie k q e) (a := 1) (fun s hs => ?_) (tie_grows k0 q1 e0) _ (last.congr' ?_)
+  · have h0 : 0 < s := lt_of_lt_of_le one_pos hs
+    exact (((phase_deriv h0).add (phase_deriv h0)).sub ((phase_deriv h0).const_mul 2)).continuousAt.continuousWithinAt
   · filter_upwards [rpos] with s hs
     exact mul_div_cancel_right₀ _ (ofReal_ne_zero.mpr hs.ne')
 

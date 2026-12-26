@@ -86,7 +86,7 @@ def exact():
 
 def tie():
     """The phase that ties two pairs at rest to each other, from the solutions themselves."""
-    for q, sizes, grows in ((0.0, (3, 6, 12, 24, 48), True), (1 / 3, (3, 9, 27, 81, 243), True), (1.0, (3, 6, 12, 24, 48), False)):
+    for q, sizes, grows in ((-1 / 3, (3, 6, 12, 24, 48), True), (0.0, (3, 6, 12, 24, 48), True), (1 / 3, (3, 9, 27, 81, 243), True), (1.0, (3, 6, 12, 24, 48), False)):
         # amplitudes for no, one and two pairs, each started as a growing wave with its own energy
         phases = []
         for e in (0.0, 2 * m, 4 * m):
