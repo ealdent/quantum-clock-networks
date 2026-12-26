@@ -116,6 +116,18 @@ For product sources, each entry factors as a clock entry times a meter entry. Ap
 
 [Correlations allowed](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.joint_iff) · [Independent sources](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.independent_iff) · [Independent and stationary](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.stationary_iff)
 
+## What survives uncertainty in the rates?
+
+Use $d$ for a simultaneous bound on how far each reported agreement rate might be from its model value. A direct [decision rule](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.arbitrary_noise) works even when the four reported rates do not fit the ideal experiment.
+
+1. Compute $z,w$ from the reported rates. Each of $|\operatorname{Re} z|$ and $|\operatorname{Im} z|$ must be at most $d$ for a stationary independent fit.
+2. The real component of $w$ can move by the remaining $d-|\operatorname{Re} z|$. Move it that far toward zero, stopping at zero. Do the same with its imaginary component using $d-|\operatorname{Im} z|$.
+3. An independent stationary fit exists exactly when step 1 passes and the resulting magnitude is at most $1/4$.
+
+The reason is that the two equal settings constrain the sum and difference of the **real** components. The unequal settings constrain the imaginary ones. After paying for the shift of $z$ to zero, the two remaining intervals must meet the disk for $w$.
+
+**If correlations between the sources are allowed**, there is a second sharp result for any four rates that fit an independent input before noise. At zero tolerance the [least possible correlation](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.exact_price) in any stationary explanation is exactly $\lvert z\rvert$. With error $d$, move each component of $z$ toward zero by $d$, stopping at zero. The [length of the result](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.profile_price) is the exact cost. This also holds for the [full distributions with fair single-bit answers](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.record_price) in worst-setting total variation. The independent product construction for the smaller $z$ still works. Remove its coherences across total energies. Only the two complementary entries with that amplitude distinguish this stationary construction from the product of its marginals.
+
 ## Would testing every group of three qubits help?
 
 **No.** We can even remove all entanglement. There is a smaller signal from 56.25% agreement down to 43.75%. The [independent preparation](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.mild_best) and [stationary imitation](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.fake_best) are both mixtures in which every component factors into four single-qubit states. There are 16 components in the former mixture and 64 in the latter. The change of $1/8$ is the [largest possible](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.separable_limit) for such states with this apparatus.
@@ -132,7 +144,7 @@ Phase comparison and averaging over an unknown reference are established techniq
 
 ## Reproduce it
 
-The [matrix experiment](../../explainer/index.html#check/time/check_clock_pairing) explicitly builds the two local measurements. It checks the answer probabilities, 41 points of the tradeoff, the eight-qubit meter swap and the 64-product decomposition. It also inverts 96 sample states and checks 81 product constructions. These are numerical cross-checks of the exact proofs.
+The [matrix experiment](../../explainer/index.html#check/time/check_clock_pairing) explicitly builds the two local measurements. It checks the answer probabilities, 41 points of the tradeoff, the eight-qubit meter swap and the 64-product decomposition. It also inverts 96 sample states and checks 81 product constructions and tests 160 noisy tables by a separate interval calculation. These are numerical cross-checks of the exact proofs.
 
 ## Proof files
 
@@ -161,3 +173,8 @@ The [matrix experiment](../../explainer/index.html#check/time/check_clock_pairin
 * [Assemble a stationary realization](../../explainer/index.html#source/studies/formal/ClockIntervenePrepared.lean)
 * [Realize the product boundary](../../explainer/index.html#source/studies/formal/ClockInterveneConstruct.lean)
 * [Three necessary and sufficient tests](../../explainer/index.html#source/studies/formal/ClockInterveneClassify.lean)
+* [A detector for any complex matrix element](../../explainer/index.html#source/studies/formal/ClockInterveneEntryTest.lean)
+* [The sharp cost of a complex signal](../../explainer/index.html#source/studies/formal/ClockInterveneComplexCost.lean)
+* [Move within probability tolerances](../../explainer/index.html#source/studies/formal/ClockInterveneClip.lean)
+* [Minimum correlation at finite error](../../explainer/index.html#source/studies/formal/ClockIntervenePrices.lean)
+* [A stationary fit for noisy rates](../../explainer/index.html#source/studies/formal/ClockInterveneTolerance.lean)

@@ -213,6 +213,12 @@ def test_regions():
                 same(decode(table(x)), [z, u])
                 same(table(pinch(x)), table(x))
                 same(distance(pinch(x), independent(pinch(x))), abs(z))
+                for d in (.01, .07, .13):
+                    a = trim(z.real, d) + 1j*trim(z.imag, d)
+                    y = pinch(split(a, u))
+                    same(distance(y, independent(y)), abs(a))
+                    tv = abs(table(y)-table(x)).sum(axis=(-2, -1))/2
+                    assert tv.max() <= d+1e-12
                 if z == 0:
                     same(pinch(x), x)
                 s = positive_blocks(16, [(3, 12), (6, 9)], k/16*phase, (8-k)/16*phase)
@@ -221,7 +227,48 @@ def test_regions():
     print(f"Recovered both coherences on 96 inputs and verified {n} independent constructions")
 
 
+def trim(x, d):
+    return np.sign(x)*max(0., abs(x)-d)
+
+
+def stationary_fit(t, d):
+    z, u = decode(t)
+    if max(abs(z.real), abs(z.imag)) > d:
+        return None
+    v = trim(u.real, d-abs(z.real)) + 1j*trim(u.imag, d-abs(z.imag))
+    return v if abs(v) <= .25 else None
+
+
+def test_noise():
+    rng = np.random.default_rng(24)
+    yes = no = 0
+    for i in range(160):
+        p = rng.random((2, 2))
+        t = np.zeros((2, 2, 2, 2))
+        t[:, :, 0, 0] = p
+        d = i/320
+        # Independent geometric calculation from the observed intervals.
+        # The stationary model predicts [.5+x,.5-y,.5+y,.5+x].
+        real = np.array([p[0, 0]-.5, p[1, 1]-.5])
+        imag = np.array([.5-p[0, 1], p[1, 0]-.5])
+        u = np.array([real, imag])
+        lo, hi = u.max(axis=1)-d, u.min(axis=1)+d
+        feasible = (lo <= hi).all() and np.linalg.norm(np.clip(0., lo, hi)) <= .25
+        v = stationary_fit(t, d)
+        assert feasible == (v is not None)
+        if feasible:
+            yes += 1
+            x = split(0, v)
+            same(x, pinch(x))
+            assert np.max(abs(match(table(x))-p)) <= d+1e-12
+        else:
+            no += 1
+    assert yes and no
+    print(f"160 noisy tables verified by interval intersection: {yes} fits and {no} exclusions")
+
+
 if __name__ == "__main__":
     test_sources()
     test_separable()
     test_regions()
+    test_noise()

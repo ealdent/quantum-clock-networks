@@ -3,3 +3,4 @@ Agreement 75%, 50%, 50%, 25% with fair individual bits and exact row/column fits
 Crossed meters separate independent copies, a common phase survives both pairings
 64 products imitate the separable signal, every three-qubit marginal is uniform
 Recovered both coherences on 96 inputs and verified 81 independent constructions
+160 noisy tables verified by interval intersection: 80 fits and 80 exclusions
