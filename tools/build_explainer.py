@@ -375,7 +375,7 @@ def derivation(data, key, filename):
     if key == "time":
         for filename_in_guide in ("PASSAGE.md", "CONTACT.md", "RELAY.md", "PAIRING.md", "RETURN.md", "CARRIER.md",
                                   "LINK_RECORDS.md", "PULSES.md", "VISIBILITY.md", "COPIES.md",
-                                  "DECISION.md", "OUTSIDE.md", "PHASE_COST.md", "PATTERN.md", "BUDGET.md", "INSIDE.md", "SIX_INPUTS.md", "FILTERS.md", "AUDIT.md", "RENEW.md", "EVIDENCE.md", "ACCURACY.md", "MEMORIES.md", "SHARED.md"):
+                                  "DECISION.md", "OUTSIDE.md", "PHASE_COST.md", "PATTERN.md", "BUDGET.md", "INSIDE.md", "SIX_INPUTS.md", "FILTERS.md", "AUDIT.md", "RENEW.md", "EVIDENCE.md", "ACCURACY.md", "MEMORIES.md", "SHARED.md", "QUESTIONS.md"):
             study = frontier_reader.OUT / filename_in_guide
             text = study.read_text()
             sources = re.findall(r"#source/studies/formal/(\w+\.lean)\)", text)

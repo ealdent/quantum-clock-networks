@@ -14,7 +14,7 @@ $$
 
 We count the number $k$ of possible shared values. The same $S$ is used for all choices. It must be stationary for the additive energy of the two devices. **Only the mixture is required to be stationary.** Each component can need coherence. The draw is forgotten and is unavailable to the detector. This is a claim about which input states suffice. It gives no recipe for producing the components with only stationary resources.
 
-If a record of $u$ remains accessible, include it in the state whose stationarity is tested. For an ordinary energy-neutral record, stationarity of the enlarged state forces stationarity in each branch. A shared label of that kind cannot supply these coherences.
+If a record of $u$ remains accessible, include it in the state whose stationarity is tested. For an ordinary energy-neutral record, stationarity of the enlarged state [forces stationarity in each branch](QUESTIONS.md). A shared label of that kind cannot supply these coherences.
 
 ## The experiment
 
