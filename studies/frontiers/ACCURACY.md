@@ -22,7 +22,7 @@ Let $f$ be a guaranteed upper bound on the stationary pass probability. For any 
 | Any permitted test with $p\ge3/4$ | $\sqrt N\,f\ge3/16$ |
 | A specific test using at most $N$ pairs with $p\ge3/4$ | $\sqrt N\,f<13$ |
 
-[Both inequalities in one theorem](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Decision.Evidence.three_quarters) · [Definition of an attainable guarantee](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Decision.Evidence.attainable)
+[Both inequalities in one theorem](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Decision.Evidence.three_quarters)
 
 More generally choose any integer $r\ge 2$ and require $p\ge 1-1/r$. For $N\ge32r$ choose $s=\lfloor\sqrt{N/(8r)}\rfloor$ labels per person. Repeat each of four comparisons $n=2rs^2$ times. This uses $4n\le N$ clock pairs. The [finite budget theorem](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Decision.Evidence.fixed_power) gives $f=(2s-1)/s^2$ with $2Nf^2\le81r$. The constants are conservative. This is an optimal order at fixed detection probability. The theorem makes no optimality claim if that probability also tends to one.
 
@@ -58,5 +58,5 @@ The familiar square-root precision of estimating two phase components is establi
 * [Turn the estimate into one decision](../../explainer/index.html#source/studies/formal/ClockInterveneEvidenceNearest.lean)
 * [Implement the finite accuracy guarantee](../../explainer/index.html#source/studies/formal/ClockInterveneEvidenceRate.lean)
 * [Choose settings and repeats with integer arithmetic](../../explainer/index.html#source/studies/formal/ClockInterveneEvidenceBudget.lean)
-* [Define both physical comparisons and the converse](../../explainer/index.html#source/studies/formal/ClockInterveneEvidenceBenchmark.lean)
+* [Define an attainable guarantee, both physical comparisons and the converse](../../explainer/index.html#source/studies/formal/ClockInterveneEvidenceBenchmark.lean)
 * [Prove the optimal exponent](../../explainer/index.html#source/studies/formal/ClockInterveneEvidenceOptimum.lean)

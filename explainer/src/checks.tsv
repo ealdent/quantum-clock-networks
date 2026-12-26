@@ -145,6 +145,9 @@ time	check_clock_evidence	3,11,12,13	Check stationary likelihood bounds with deg
 time	check_clock_accuracy	3,11,12,13	Count the two measured quadratures without sampling and check 40,000 integer budgets for the fixed-power Bell test.
 time	check_clock_pointer	3,11,12,13	Test reversible memory writers and two stationary imitations with perfectly random control registers.
 time	check_clock_seed	3,11,12,13	Test the exact classical coordination cost and the error bound in a phase scan with two independent internal switches.
+time	check_clock_questions	3,11,12,13	Recover every visible entry, test the error bound on adaptive records and compare 36 rates for two pairs.
+time	check_clock_nearest	3,11,12,13	Compare two errors against stationary explanations. Check both reversed cells and the sharp noise threshold on 32 mixed products and a pair of Bell states.
+time	check_clock_frontier	3,11,12,13	Construct the local Fourier readout on seven pairs of spectra. Compare stationary inputs, common shifts and the exact detection curve.
 time	check_clock_matching	3,11,12,13,14	Enumerate the local relay rules, recover contact classes from physical cells and compare lamp patterns in the six-cell pair.
 time	check_clock_pair_phase	3,11,12,13,14	Find the two zero modes from four flags and compare single-bank, ordered and coherent two-pair measurements across nine biases.
 time	check_clock_overlap	3,11,12,13,14	Check the signed detector for all settings through eight cells and diagonalize every pointer block through four cells.
