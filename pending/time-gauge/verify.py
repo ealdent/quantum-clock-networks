@@ -82,6 +82,7 @@ EXPECTED = {
     "matter/Expand.lean": 4,
     "matter/Cosmos.lean": 7,
     "matter/Filled.lean": 8,
+    "matter/Swing.lean": 9,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -125,10 +126,11 @@ IMPORTS = {
     "matter/Vary.lean": ("broken/Frozen.lean",),
     "matter/Energy.lean": ("broken/Source.lean",),
     "matter/One.lean": ("broken/Frame.lean",),
-    "matter/Flow.lean": ("matter/One.lean", "broken/Sign.lean"),
     "matter/Expand.lean": ("broken/Frame.lean", "broken/Sign.lean"),
     "matter/Cosmos.lean": ("matter/Expand.lean",),
     "matter/Filled.lean": ("matter/Cosmos.lean", "matter/Energy.lean", "broken/Frozen.lean"),
+    "matter/Flow.lean": ("matter/One.lean", "broken/Sign.lean"),
+    "matter/Swing.lean": ("matter/Cosmos.lean", "matter/Flow.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

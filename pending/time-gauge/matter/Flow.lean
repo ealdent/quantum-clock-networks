@@ -37,11 +37,11 @@ theorem wave_split (W : ∀ s, wave p D (One.numbers μ ν) ψ s = 0) (a : Fin 2
 
 /-- The two terms of a flow. -/
 theorem halves (S : Conjugate bar p l) {H : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ} (hH : ∀ k, (H k)ᴴ = H k) {φ χ : Fin 2 → B}
-    {c : ℂ} (W : ∀ a, ∑ k, sg B signs k * ∑ b, algebraMap ℂ B (H k a b) * p k (φ b) = algebraMap ℂ B c * χ a) :
+    {c : B} (W : ∀ a, ∑ k, sg B signs k * ∑ b, algebraMap ℂ B (H k a b) * p k (φ b) = c * χ a) :
     out p (fun k => ∑ a, ∑ b, bar (φ a) * (algebraMap ℂ B (H k a b) * φ b)) =
-      algebraMap ℂ B c * ∑ a, bar (φ a) * χ a + bar (algebraMap ℂ B c * ∑ a, bar (φ a) * χ a) := by
+      c * ∑ a, bar (φ a) * χ a + bar (c * ∑ a, bar (φ a) * χ a) := by
   let X : B := ∑ k, sg B signs k * ∑ a, ∑ b, bar (φ a) * (algebraMap ℂ B (H k a b) * p k (φ b))
-  have hX : X = algebraMap ℂ B c * ∑ a, bar (φ a) * χ a := by
+  have hX : X = c * ∑ a, bar (φ a) * χ a := by
     have : X = ∑ a, bar (φ a) * ∑ k, sg B signs k * ∑ b, algebraMap ℂ B (H k a b) * p k (φ b) := by
       simp only [X, mul_sum]
       rw [sum_comm]
