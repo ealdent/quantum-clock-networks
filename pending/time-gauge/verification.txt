@@ -552,6 +552,112 @@ Lean --trust=0 -DwarningAsError=true
 'Noncommuting.steady' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Noncommuting.line_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+[spacetime/Table.lean]
+'Table.Pattern.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Table.Pattern.square_see' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Table.Pattern.square_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Table.Pattern.square_idle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Table.Pattern.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Table.Pattern.idle_idle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Table.Pattern.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[spacetime/Invariant.lean]
+'Invariant.dual_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Invariant.dual_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Invariant.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Invariant.axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[spacetime/Later.lean]
+'Later.flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Later.lasting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Later.Order.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Later.Order.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Later.Keeps.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Later.Order.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[spacetime/Round.lean]
+'Round.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round.fill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round.most' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round.spins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round.quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[spacetime/Light.lean]
+'Light.ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.rot_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.rot_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.made' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Light.lorentz' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[spacetime/Sole.lean]
+'Sole.spin_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sole.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sole.lone' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[spacetime/Place.lean]
+'Place.Known.idle_put' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Place.Known.idle_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Place.Known.pair_put' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Place.Known.move_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Place.space' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[spacetime/Arise.lean]
+'Arise.Ordered.acts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arise.Ordered.recoord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arise.Ordered.most' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arise.Ordered.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arise.Ordered.spacetime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arise.Ordered.sole' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[spacetime/Model.lean]
+'Model.cone_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Model.cone_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Model.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Model.turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Model.pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[spacetime/Phase.lean]
+'Phase.along_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase.both_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase.both_idle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase.realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phase.every' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[spacetime/Speed.lean]
+'Speed.edge_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Speed.edge_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Speed.Weak.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Speed.mixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Speed.whole_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Speed.finite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Speed.slow_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Speed.newton' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[spacetime/Small.lean]
+'Small.no_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Small.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[spacetime/Four.lean]
+'Four.pauli_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.fat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.not_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Four.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[spacetime/Exchange.lean]
+'Exchange.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.gen_pauli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.gen_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.gen_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.exchange_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exchange.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 [gauge/check.py]
 one-tick laws on three readings: 46656 pairs, 18144 related by a frame, always exactly the pairs with conjugate loop products
 laws with trivial loop product carried to the law that does nothing: 36
@@ -744,6 +850,13 @@ slice: pushing by 1 and by a coordinate that is zero at the point moves the poin
 qubits: exchange and joint rotations, four constraints with one interaction: 84 triples of readings in line
 qubits: XX, YX and Z do not commute and have two interactions; walking round a reading at sizes 1/40, 1/400, 1/4000 takes it from the middle to an end while all readings differ
 PASS
+
+[spacetime/check.py]
+Commutators of two interacting constraints: one free number is left, in 4 and 5 dimensions
+Motions that keep a light cone: n(n-1)/2 and one rescaling, for n = 4 and 5
+Motions that keep positive operators: 7 of 7 possible for two levels, 17 of 37 for three
+The space: commutators, kept form and interval, kept point and all directions, for three curvatures
+Two parts with two levels: the same commutators for three curvatures
 
 [field/numerics.py]
 A. the closed expression
@@ -983,4 +1096,4 @@ F. what Liouville's equation leaves over, at the points (0, t)
    to first order in the quanta N of mode 1 it is 8 N (cos 2t - cos t)
 PASS
 
-PASS: 36 Lean files, 479 standard-only axiom reports, 14 exact calculation scripts, 4 floating-point scripts.
+PASS: 50 Lean files, 557 standard-only axiom reports, 15 exact calculation scripts, 4 floating-point scripts.

@@ -105,7 +105,7 @@ This is the sense in which spacetime emerges here. A list of commutators, with a
 
 ## Result 5. Such systems exist
 
-An empty set of assumptions proves anything, so this needs to be checked.
+Assumptions that nothing can meet would prove anything, so this needs to be checked.
 
 - **The pattern exists** for every $\Lambda$ and every $n$ ([Model](Model.lean) `pattern`).
 - **Every such pattern is realized by two quantum systems** ([Phase](Phase.lean) `realized`, `every`). The first is a particle that can be anywhere in the spacetime. The second has two states, and the phase between them is the interval between the particle and one event. The constraints have the forced commutators. The parts do not interact in a constraint exactly when it keeps that event. The motions keep volume, which makes the constraints Hermitian on square-integrable functions. That last step is on paper.
@@ -136,7 +136,7 @@ The Hermitian two-by-two matrices $t+x\sigma_x+y\sigma_y+z\sigma_z$ are positive
 3. **Dimension is a count.** It is the number of independent interactions of two systems, whatever that number is.
 4. **What is not decided** is the curvature, and why there should be a "later", so much symmetry, or interactions that cannot be divided.
 
-The relation to the main question: time does not emerge from quantum clocks without assumptions, and the other studies show where each attempt without them fails. What the constraints and the division into parts contain is a set of differences between readings. This study says what these can be under the three conditions. They can only be the differences between events of a relativistic spacetime.
+The relation to the main question: time does not emerge from quantum clocks without assumptions, and the other studies show how several attempts without them fail. What the constraints and the division into parts contain is a set of differences between readings. This study says what these can be under the three conditions. They can only be the differences between events of a relativistic spacetime.
 
 ## Limits
 
