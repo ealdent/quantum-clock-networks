@@ -39,13 +39,15 @@ On a line of readings the test is empty: invertible neighbouring blocks always h
 
 ## The ideal clock
 
-In any ring, $dg-gd=gs$ implies $g\,(d+s)=d\,g$ ([Rigid](Rigid.lean) `derivative`). With $d=-i\,\partial_\tau$ and $g=e^{i\tau s}$ the hypothesis holds, and the frame removes $s$. This is the frame of Stoica, [arXiv:2604.21805](https://arxiv.org/abs/2604.21805), Proposition 2. By `not_frozen` no clock matrix on a finite connected dial has such a frame unless $s$ is a number. More generally, $dg-gd=gs-s'g$ implies $g\,(d+s)=(d+s')\,g$ (`retarget`), so a derivative lets a frame exchange any system part, even one that varies with the reading, for any other.
+In any ring, $dg-gd=gs$ implies $g\,(d+s)=d\,g$ ([Rigid](Rigid.lean) `derivative`). With $d=-i\,\partial_\tau$ and $g=e^{i\tau s}$ the hypothesis holds, and the frame removes $s$. This is the trivialization map of Höhn, Smith and Lock, [arXiv:1912.00033](https://arxiv.org/abs/1912.00033), Lemma 2. Stoica, [arXiv:2604.21805](https://arxiv.org/abs/2604.21805), Proposition 2, uses it to show that an ideal clock fixes nothing about the law. By `not_frozen` no clock matrix on a finite connected dial has such a frame unless $s$ is a number. More generally, $dg-gd=gs-s'g$ implies $g\,(d+s)=(d+s')\,g$ (`retarget`), so a derivative lets a frame exchange any system part, even one that varies with the reading, for any other.
 
 The finite counterpart is exact. Let the clock have levels $0,\dots,N-1$ and the system levels among the same numbers. The map $(j,n)\mapsto(j+n \bmod N,\;n)$ is built from the clock's level shift and from system projectors. The dial of phase states is the basis in which the level shift is diagonal, so the map is a frame for that dial. It carries the constraint that counts the clock level alone to
 
 $$j-n+N\,[\,j<n\,]$$
 
 ([Wrap](Wrap.lean) `wrap`, `raised`). This vanishes on the same pairs as $j-n$ (`same_physical`) and differs from it by $N$ on the pairs that wrapped (`differs`). So the frame that freezes the ideal clock fails at finite size by a term supported at the edge of the clock's band, and that term is zero on every physical vector.
+
+That the generator of a finite history is fixed only up to multiples of $N$ is in Boette, Rossignoli, Gigena and Cerezo, [arXiv:1512.07313](https://arxiv.org/abs/1512.07313). Stoica's Theorem 1 draws from it that a finite clock that ticks round a circle is as ambiguous as an ideal one when only the tick and the solutions are given. The theorem above is about the energy operator, which that paper counts as extra data. The [check of prior work](../prior/README.md) compares the two.
 
 Here the constraint is clock level minus system level. In the usual sign convention the system's energy operator is the negative of its level.
 
@@ -58,3 +60,4 @@ For levels $0,\dots,N-1$ and the dial of phase states, the clock matrix element 
 - The theorem assumes the dial is given. Without a dial the split is not unique, as the [spectrum](../spectrum/README.md) examples show.
 - It assumes the constraint is exactly free in both descriptions. Nothing is proved about approximate freedom.
 - The step from the ring identity to differential operators is not formalized.
+- No earlier statement of the theorem was found. The nearest is Appendix A.2 of Rijavec, [arXiv:2204.11740](https://arxiv.org/abs/2204.11740), for an ideal clock and a hypothesis on states. See the [check of prior work](../prior/README.md).

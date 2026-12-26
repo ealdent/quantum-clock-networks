@@ -91,12 +91,14 @@ For the [JT clock](../jt/README.md) with a sharp gain, matter is still at fixed 
 ## Prior work
 
 - That a reference system induces its own division of the space of solutions into subsystems is from Ali Ahmad, Galley, Höhn, Lock and Smith, [arXiv:2103.01232](https://arxiv.org/abs/2103.01232). The picture of a reading as a division is an instance.
-- Makhlin, [arXiv:quant-ph/0002045](https://arxiv.org/abs/quant-ph/0002045), gives the invariants of two-level pairs. The rule for direction uses the first.
+- The content of a block is Zanardi's operator entanglement, [arXiv:quant-ph/0010074](https://arxiv.org/abs/quant-ph/0010074), times $2D^2$ for parts of total dimension $D$. That paper has its invariance, its zero set and the value for $ZZ$. It does not discuss time or order. The [check of prior work](../prior/README.md) gives the derivation.
+- Makhlin, [arXiv:quant-ph/0002045](https://arxiv.org/abs/quant-ph/0002045), gives the invariants of two-level pairs. The rule for direction uses the first. The product of three sines is equation 30 of Zhang, Vala, Sastry and Whaley, [arXiv:quant-ph/0209120](https://arxiv.org/abs/quant-ph/0209120), after a substitution.
+- Briggs and Rost, Found. Phys. 31, 693 (2001), remark that without an interaction between a system and its clock the time dependence "can be transformed away". Marletto and Vedral, [arXiv:1610.04773](https://arxiv.org/abs/1610.04773), postulate that entanglement between two parts of the rest grows with time. Neither recovers an order.
 - Bennett and coauthors, [arXiv:quant-ph/0107035](https://arxiv.org/abs/quant-ph/0107035), give the normal form $h_1\ge h_2\ge|h_3|$ with the sign of $h_3$ equal to that of the determinant of the coupling matrix. Their section VII gives the rate at which $H$ can simulate $-H$ using operations on the parts, $1-2h_3$ when the three sum to one. That is full rate exactly when $h_3=0$, the same condition as here. I read these passages and not the whole paper.
 - The [chronology](../../clock-emergence/chronology/README.md) study orders snapshots of one system up to reversal from their overlaps. It needs one description to hold for all snapshots. The rules here allow a different frame at every reading.
 - Page and Wootters, and the discussion in Höhn, Smith and Lock, [arXiv:1912.00033](https://arxiv.org/abs/1912.00033), are the source of the setting.
 
-A limited search found no earlier statement that the readings can be ordered exactly when the parts interact. No priority is claimed.
+A wider [check](../prior/README.md) found the invariant and the method of ordering in print, and no earlier statement that the readings can be ordered exactly when the parts interact. No priority is claimed.
 
 ## Files
 

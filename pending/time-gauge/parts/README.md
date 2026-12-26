@@ -46,7 +46,7 @@ The frames on the parts form a subgroup (`productUnits`), so the first table app
 - **A law fixes more than one history does.** Exchanging the two parts is not a product, so that law cannot be stopped. Its history from the vector $|01\rangle$ has no entanglement at any reading and can be stopped, by flipping both parts at odd readings. The script checks both.
 - **Each part in its own picture.** When the clock part $d$ differentiates and each frame removes its own part's term, the product frame removes the sum: $g_1g_2\,(d+s_1+s_2)=d\,g_1g_2$ (`product_frame`). Conversely, whatever a product of two frames removes is the sum of what each removes alone (`parts_only`). An interaction between the parts is never removed.
 
-**The ideal clock.** Stoica's frame $g(\tau)=e^{i\tau s}$ freezes an ideal clock with system energy operator $s$. It acts on each part separately at every reading exactly when $s=s_1\otimes 1+1\otimes s_2$ plus a constant. The reason is that a continuous one-parameter family of products has a generator of that form, and `parts_only` is the algebraic step. So the frame that defeats the uniqueness theorem is a frame on the parts only when the parts do not interact. With an interaction, the most a frame on the parts can do is remove each part's own energy operator. That is the interaction picture, and the entanglement spectrum is the same in it as in any other.
+**The ideal clock.** The frame $g(\tau)=e^{i\tau s}$, the trivialization map of the [rigidity](../rigidity/README.md) note, freezes an ideal clock with system energy operator $s$. It acts on each part separately at every reading exactly when $s=s_1\otimes 1+1\otimes s_2$ plus a constant. The reason is that a continuous one-parameter family of products has a generator of that form, and `parts_only` is the algebraic step. So the frame that defeats the uniqueness theorem is a frame on the parts only when the parts do not interact. With an interaction, the most a frame on the parts can do is remove each part's own energy operator. That is the interaction picture, and the entanglement spectrum is the same in it as in any other.
 
 ## What this adds to the main question
 
@@ -83,17 +83,18 @@ The orbit statement answers the question for any structure, not only parts. Only
 - **Two parts only.** With three or more parts the same proof makes the spectrum of every group of parts invariant. The complete list of invariants is not known in general.
 - **Pure vectors only.** Mixed states of the pair are not treated.
 - **Finite matrices.** The Lean statements are for finite matrices over a commutative ring with a conjugation. For a continuous dial the statement is applied at each reading, and questions of domain are not treated.
-- **Written only.** The completeness step, the claim about Stoica's frame, the estimate of the rate and the remark on general structures.
+- **Written only.** The completeness step, the claim about the freezing frame, the estimate of the rate and the remark on general structures.
 
 ## Prior work
 
 - The Schmidt decomposition and the invariance of entanglement under unitaries on the parts are in any textbook of quantum information.
 - Makhlin, [arXiv:quant-ph/0002045](https://arxiv.org/abs/quant-ph/0002045), gives the complete invariants of an operation on two two-level systems up to operations on each. Nielsen and coauthors, [arXiv:quant-ph/0208077](https://arxiv.org/abs/quant-ph/0208077), use the decomposition of an operator into products.
 - Dür, Vidal, Cirac, Linden and Popescu, [arXiv:quant-ph/0006034](https://arxiv.org/abs/quant-ph/0006034), measure an interaction by the rate at which it creates entanglement.
-- Page and Wootters, and Marletto and Vedral, [arXiv:1610.04773](https://arxiv.org/abs/1610.04773), place time in the entanglement between the clock and the rest. The quantity here is the entanglement between two parts of the rest, conditioned on the reading.
+- Page and Wootters place time in the entanglement between the clock and the rest. The quantity here is the entanglement between two parts of the rest, conditioned on the reading. It is not new. Page, [arXiv:gr-qc/9303020](https://arxiv.org/abs/gr-qc/9303020), computes the entropy of each of two coupled spins at each reading of a clock spin. Marletto and Vedral, [arXiv:1610.04773](https://arxiv.org/abs/1610.04773), specify the arrow of time "by the increase in entanglement between the observer and the observed", two parts of the rest, as a separate postulate. Neither states its invariance under frames.
+- Höhn, Kotecha and Mele, [arXiv:2308.09131](https://arxiv.org/abs/2308.09131), give the condition for the entanglement spectrum to agree before and after a change of reference system. That is a different operation from a frame at a fixed clock. They count a division as the same after an exchange of equal parts. With that convention the law that exchanges the two parts, in the examples above, can be stopped.
 - Zanardi, Lidar and Lloyd, [arXiv:quant-ph/0308043](https://arxiv.org/abs/quant-ph/0308043). Cotler, Penington and Ranard, [arXiv:1702.06142](https://arxiv.org/abs/1702.06142).
 
-The identifiers were confirmed by search. The papers were not reread for this note, and the descriptions above are from their abstracts and from memory.
+The identifiers were confirmed by search. Except for the last two items, the papers were not reread for this note, and the descriptions are from their abstracts and from memory. A later [check of prior work](../prior/README.md) read the passages that matter. It found every ingredient in print and no statement of the result.
 
 ## Files
 

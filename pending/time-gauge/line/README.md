@@ -97,9 +97,10 @@ So in this class "time emerges from quantum clocks" is neither simply true nor s
 - Result 1 is close to a classical theorem. Eilenberg, "Ordered topological spaces", Amer. J. Math. 63 (1941) 39, gives the condition for a connected space to carry a continuous order, and Khan and Uyanık, [arXiv:2007.01952](https://arxiv.org/abs/2007.01952), review it and later work on such relations. I read the abstract of the second and a description of the first, and `later` is probably known in some form. The version with a middle instead of a later one is proved here directly.
 - That several gauge constraints lead to a many-fingered time is well known. Calcinari and Gielen, [arXiv:2407.03432](https://arxiv.org/abs/2407.03432), extend the Page and Wootters construction to many independent gauge symmetries. Anderson, [arXiv:1009.2157](https://arxiv.org/abs/1009.2157), reviews the problem of time in gravity. I read the abstracts only. What seems to be added here is that interactions are what is to be counted, and that the count excludes every steady rule.
 - That a continuous one-parameter group of unitaries has the form $e^{-itX}$ is Stone's theorem. Result 3 does not start from a group with a parameter. It obtains the parameter.
+- Condition 3 reads $V_z=V_yV_x^{-1}V_y$. This is the midpoint relation of a group regarded as a symmetric space, which goes back to Loos. The mathematical core of Result 3 is therefore probably classical. Its use for a timeless constraint was not found.
 - Page and Wootters, and the discussion in Höhn, Smith and Lock, [arXiv:1912.00033](https://arxiv.org/abs/1912.00033), are the source of the setting.
 
-A limited search found no earlier statement of Results 2 and 3. No priority is claimed.
+A wider [check](../prior/README.md) found no earlier statement of Result 2, and found Result 3 only as mathematics about midpoints, with no use of it for a constraint. No priority is claimed.
 
 ## What Lean does not cover
 
