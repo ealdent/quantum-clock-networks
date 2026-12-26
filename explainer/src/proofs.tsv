@@ -2832,3 +2832,12 @@ time	ClockInterveneCode	3,11,12	Derives the exact Hamiltonian, normalization and
 time	ClockInterveneTable	3,11,12	Derives the earlier target table from one ready state and two independent commands, summing all stored labels.	Bob and Charlie use the same calibrated readouts.
 time	ClockInterveneAttain	3,11,12	Proves stationarity and the exact half-and-half mixture, and bounds the error for every report event.	Uses an excited state at energy one. Restricting all alternatives to the ground state would exclude it.
 time	ClockInterveneResponse	3,11,12	Links the physical Pauli test and the full table on every encoded input, and proves the optimal worst-setting discrepancy.	The lower bound requires stationary reported states and the identified answer measurements.
+time	ClockInterveneSpin	3,11,12	Identifies five exact two-level coordinates under the original Hamiltonian.	The physical sign correction depends on neighboring sites.
+time	ClockInterveneFirstEnergy	3,11,12	Projects onto the complete first-energy sector using the unique ground state.	The ground-state uniqueness and the original Hamiltonian are essential.
+time	ClockInterveneOneBound	3,11,12	Bounds every fresh parity score on superpositions and mixtures in these two energies.	Coherent contributions from other energies are outside this bound.
+time	ClockInterveneReading	3,11,12	Proves the exact upper bound for one reading and any conserving follow-up, counting both results.	Starts from the unique ground state. A sharp reading of K is supplied.
+time	ClockInterveneCoupler	3,11,12	Proves the Hamiltonian symmetry and Hermitian property of each transfer operator.	Energy conservation refers to the follow-up operations.
+time	ClockInterveneRotate	3,11,12	Proves the couplers preserve norm on all states and gives the coefficients for a transfer and a balanced split.	Physical realizability with limited available controls is a separate engineering question.
+time	ClockInterveneRoute	3,11,12	Constructs feedback and routes the clock excitation to the two question coordinates.	The resident can use the clock result for a conditional sign correction.
+time	ClockInterveneOneRead	3,11,12	Attains the one-reading ceiling and proves chance when the outcome is ignored before a common conserving gate.	The initial measurement can supply energy and phase information.
+time	ClockInterveneLocal	3,11,12	Proves commutation with every outside single-site X and Z, on the full space.	Each allowed contact can act on the union of two original neighborhoods.

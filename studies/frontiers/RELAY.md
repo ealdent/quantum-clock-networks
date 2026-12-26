@@ -42,6 +42,59 @@ Every event in the stationary table differs from its target probability by at mo
 
 [Physical controls](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.pulse_action) · [Conservation](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.pulse_commutes) · [Ready input](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.ready_table) · [Stationary input](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.tied_stationary) · [Same probabilities by two routes](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.physical_table) · [Sharp error](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.best_radius)
 
+## Does reading the internal clock make a difference?
+
+Start again in the original lowest-energy state, the unique ground state. Leave both private questions independent. This time an observer can measure the actual clock bit $K$ before sending the questions. From then on, each step must preserve the device's energy. A memory may remember which result occurred. It cannot donate additional excitation. We ask how often the parity check passes.
+
+* **Leave the clock alone.** Every permitted follow-up gives 50%.
+* **Read it and disregard the answer.** The device has gained energy. Its state is still stationary and the score stays at 50%.
+* **Use the answer.** Both results count. A simple correction and three local operations reach **85.3553%**. No follow-up respecting the stated restriction can do better. The exact value is $1/2+\sqrt2/4$.
+
+This identifies a real role for a reading. It can supply a usable phase when the apparatus acts on the result. The measurement here is an intervention. The physical clock bit does not commute with the Hamiltonian. Supplying this sharp read as a free starting operation would hide a resource.
+
+[One-read bound](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.one_read) · [Discarded answer](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.discarded_read) · [Both outcomes counted](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.one_optimum) · [No feedback](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.no_feedback)
+
+### What the observer does
+
+Write $g$ for the ground state. For five of the sites, including $K$, the signed flip $S_i$ commutes with $H$ and $Z_i g$ has energy one. Here $Z_i$ changes the sign when that physical bit is one. The two conditional states after a standard binary reading of $K$ are
+
+$$
+ (g+Z_Kg)/\sqrt2,\qquad (g-Z_Kg)/\sqrt2 .
+$$
+
+Each has probability one half. Ignoring the bit cancels the cross terms, giving an equal mixture of the two energies. Acting on the second outcome with $S_K$ instead aligns the two states. The observer can now move the excitation from $K$ to $B$, then to $X_1$, and split it equally between $X_1$ and $X_2$. The state before the questions is
+
+$$
+ g/\sqrt2+(Z_{X_1}g+Z_{X_2}g)/2 .
+$$
+
+The observer now uses the same private controls as before. Each transfer is an extra allowed gate on the union of two original neighborhoods. It touches at most five of the nine sites. The first correction may also access the one-bit outcome. No global change of basis is performed in the experiment.
+
+An explicit family of gates on sites $m,n$ and their neighbors is
+
+$$
+ aS_m+bS_n+cZ_mZ_n(I-S_mS_n),\quad
+ a+b=1,\quad c^2=ab .
+$$
+
+Take $a=b=c=1/2$ to exchange the two single excitations. For a balanced split take $b-a=1/\sqrt2$ and $2c=1/\sqrt2$. These real-coefficient operators are self-adjoint involutions and conserve the full Hamiltonian. Lean checks their action on outside sites as well as on the states used.
+
+[Energy law](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.dial_H) · [Gate conservation](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.conserved_pair) · [Locality](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.one_read_contacts) · [Gate sizes](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.count_contacts) · [Actual packet](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.implemented)
+
+### Why one reading cannot do better
+
+The post-measurement states have support only at energies zero and one. This remains true on each branch of any follow-up whose Kraus operators commute with $H$. Let $O_e=X_{A_1}X_{A_2} X_B^e$. Its expectation within either energy vanishes by the commutator calculation below. The part of $O_e g$ at energy one is exactly
+
+$$
+ \frac{Z_{X_1}+(-1)^e Z_{X_2}}2\,g .
+$$
+
+Its norm is $1/\sqrt2$. To see why nothing else contributes, the remaining terms are multiples of $Z_{X_i}Z_Dg$. For any energy-one vector $u$, the lowering operation $Z_{X_i}(I-S_{X_i})u$ lies in the ground space. But $Z_Dg$ is orthogonal to that space. Moving the signed flip from one side of the inner product to the other shows $\langle Z_{X_i}Z_Dg,u\rangle=0$.
+
+If the weights of the two energies on a branch are $p_0,p_1$, the magnitude of the cross term is at most $2\sqrt{p_0p_1}/\sqrt2$, hence at most $(p_0+p_1)/\sqrt2$. Summing all branches proves the bound. It includes all energy-one excitations of the original device, even those outside the two logical labels.
+
+[Exact projection](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.projected) · [All 512 dimensions](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.one_bound) · [Mixtures](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.one_bound_sum)
+
 ## Why every stationary state loses half the trials
 
 Write $X_s$ for the Pauli flip on site $s$. Measuring it gives a bit, with zero for the $+1$ eigenvalue. Let $i,j$ be the independent questions and $b$ Bob's bit. The two answers are the $X$ readings on $A_1,A_2$. Bob reads $X_B$ in this setting. Their product tests agreement. Including Bob only when the questions differ gives the acceptance projector
@@ -82,3 +135,12 @@ The clock, witness and route all occur in the physical law. The score itself doe
 * [Unconditional output law](../../explainer/index.html#source/studies/formal/ClockInterveneTable.lean)
 * [A stationary input attaining the bound](../../explainer/index.html#source/studies/formal/ClockInterveneAttain.lean)
 * [Physical probabilities and exact optimum](../../explainer/index.html#source/studies/formal/ClockInterveneResponse.lean)
+* [Energy changes caused by a clock read](../../explainer/index.html#source/studies/formal/ClockInterveneSpin.lean)
+* [Which part of the detector is visible at energy one?](../../explainer/index.html#source/studies/formal/ClockInterveneFirstEnergy.lean)
+* [Bound for any mixture of energies zero and one](../../explainer/index.html#source/studies/formal/ClockInterveneOneBound.lean)
+* [The initial clock intervention](../../explainer/index.html#source/studies/formal/ClockInterveneReading.lean)
+* [Reversible coupling between two device coordinates](../../explainer/index.html#source/studies/formal/ClockInterveneCoupler.lean)
+* [Exact transfer operators](../../explainer/index.html#source/studies/formal/ClockInterveneRotate.lean)
+* [Send the result through the apparatus](../../explainer/index.html#source/studies/formal/ClockInterveneRoute.lean)
+* [Exact optimal success after one read](../../explainer/index.html#source/studies/formal/ClockInterveneOneRead.lean)
+* [Physical support of each coupler](../../explainer/index.html#source/studies/formal/ClockInterveneLocal.lean)
