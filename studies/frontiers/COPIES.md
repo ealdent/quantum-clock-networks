@@ -41,7 +41,7 @@ This operation can correlate copies within a batch. [Already at two copies](../.
 
 [Shiraishi and Takagi, Definition S.6](https://arxiv.org/pdf/2308.12338) already use integer combinations of coherent energy changes in studying asymmetry transformations. [Kondra, Ganardi and Streltsov](https://arxiv.org/abs/2308.12814) also analyze energy changes available in coherence manipulation. Here the changes have two local coordinates and we intersect the two sources' accessible changes, requiring a nonzero combined clock change. The research claim to assess is the precise operational classification, including the stationary alternatives and local witnesses. We make no claim to have discovered the arithmetic of resonances. The test still uses an order of operations.
 
-[Return to the question of time](REVIEW.md) · [Check a hidden correlation](PULSES.md)
+[From a small signal to a reliable decision](DECISION.md) · [Return to the question of time](REVIEW.md) · [Check a hidden correlation](PULSES.md)
 
 ## Lean proofs
 * [Tensor powers of the two-site density matrix](../../explainer/index.html#source/studies/formal/ClockInterveneCollective.lean)

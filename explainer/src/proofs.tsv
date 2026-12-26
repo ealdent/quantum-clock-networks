@@ -3023,3 +3023,14 @@ time	ClockInterveneActivation	3,11,12,13	Show the shared rational span criterion
 time	ClockInterveneBellLine	3,11,12,13	Bound the signed number of equal changes in a batch of Bell pairs.	Restricts this example to two energies at each site.
 time	ClockInterveneFirstBatch	3,11,12,13	Prove the exact first sample size for rational ratios and failure at every finite size for irrational ratios.	This counts coherent copies, separately from statistical repetitions.
 time	ClockInterveneConsistent	3,11,12,13	Show consistent smaller marginals and distinguish a common energy average from independent averaging.	A different hypothesis insists on independent copies also in the stationary alternative.
+time	ClockInterveneRepeat	3,11,12,13	Verify the joint sign probabilities and independent repetitions.	The proposed source supplies independent copies.
+time	ClockInterveneAffinity	3,11,12,13	Derive strict overlap and bound confusion across repeated answer sheets.	No large sample approximation.
+time	ClockInterveneContest	3,11,12,13	Sum over classes with identical responses and charge ties as failures.	The scorer sees the choices only after the answers are fixed.
+time	ClockInterveneReliable	3,11,12,13	Obtain a uniform exponential bound for a finite list of competing likelihoods.	The exponent can depend on the source and number of settings.
+time	ClockInterveneGrid	3,11,12,13	Count differences and the other setting pairs sharing one difference.	Independent uniform choices with the same number of options per person.
+time	ClockInterveneShift	3,11,12,13	Prove invariance at fixed difference even for an arbitrary joint response.	Every route carrying a setting must pass through its phase control.
+time	ClockInterveneCircle	3,11,12,13	Show that a full set of calibrated phase increments separates all rivals.	Uses a known nonzero gap and exact controls.
+time	ClockInterveneBank	3,11,12,13	Recover one complex entry using four pairs of local energy-conserving binary comparisons.	No variation of the comparisons with the private settings.
+time	ClockInterveneBatchScore	3,11,12,13	Bound both error probabilities simultaneously against arbitrary stationary responses.	The number of settings and copies can grow.
+time	ClockInterveneNoGain	3,11,12,13	Simulate every setting with stationary inputs when no matching entry exists.	The simulation uses separately averaged sources.
+time	ClockInterveneAmplify	3,11,12,13	Decide arbitrary reliability using the same rational spans as for finite detection.	The sizes of the comparison blocks can stay fixed.
