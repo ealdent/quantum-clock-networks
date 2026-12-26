@@ -905,6 +905,16 @@ video { display:block; width:100%; max-height:70vh; aspect-ratio:16/9; border-ra
 .overlap-detail { font-size:.94rem; margin-top:12px; }
 .overlap-detail p { margin:7px 0; }
 .overlap-detail code { font-size:.92rem; display:inline-block; }
+.diag-gates { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:clamp(4px,1vw,11px); margin-top:14px; }
+.diag-gates button { display:grid; text-align:center; justify-items:center; border:1px dashed #9baea5; color:var(--sub);
+  background:var(--paper); border-radius:6px; font:500 .9rem/1.4 var(--mono); padding:7px 1px; min-width:0; }
+.diag-gates b { font:600 1.4rem/1.6 var(--mono); }
+.diag-gates button[aria-pressed=true] { border:1px solid var(--sea); color:white; background:var(--sea); }
+.diag-gates button.diag-hit { background:#f8e2cc; color:#7d3518; border-color:#a04622; }
+.diag-gates button:hover { box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--sea); }
+.diag-key { display:flex; justify-content:center; gap:3px 18px; flex-wrap:wrap; color:var(--sub); margin:9px 0 16px; font-size:.92rem; }
+#diagOptions[hidden], #diagOptions button[hidden] { display:none; }
+#pairGain { color:var(--deep); font-weight:580; }
 .wire-grid { display:grid; grid-template-columns:20% repeat(6,minmax(0,1fr)); gap:6px; align-items:center; text-align:center; font-size:.94rem; margin:16px 0; }
 .wire-grid b { text-align:left; color:var(--deep); }
 .wire-grid span { color:var(--sub); }

@@ -52,18 +52,20 @@ function overlapRecords(article) {
         <label class="echo-angle"><input id="matchParity" type="checkbox" checked>Read the parity bit</label>
         <button id="matchSwap">Exchange A and B</button>
       </div>
-      <p class="memory-key">A flag of 1 exposes a lamp. A ? means either answer fits. The orange column is where the flags differ. Check which bank has a broken bond ending there.</p>
+      <p class="memory-key">A flag of 1 exposes a lamp. A question mark means either answer fits. The orange column is where the flags differ. Check which bank has a broken bond ending there.</p>
       <div class="overlap-panes">
         <div class="overlap-pane" id="matchHere"></div>
         <div class="overlap-pane" id="matchThere"></div>
       </div>
+      <p id="pairGain"></p>
       <div class="memory-story" aria-live="polite"><strong id="matchClaim"></strong><p id="matchWhy"></p></div>
       <details class="overlap-detail"><summary>Which lamp patterns fit?</summary>
         <p>These are all the possibilities with the same pads and marks. A lit flag reveals that lamp. A question mark means both answers still fit.</p>
         <div id="matchSources"></div></details>
       <div class="memory-links"><a href="#emergence/783">Build the parity display</a>
         <a href="#emergence/787">Derive the pairing</a><a href="#emergence/792">Test two copies</a>
-        <a href="#emergence/796">Add more banks</a></div>
+        <a href="#emergence/796">Add more banks</a>
+        <a href="#emergence/801">Check the two flags</a><a href="#emergence/802">Choose the probes</a></div>
     </section>`);
   const here = $("#matchPair"), prior = $("#matchPrior"), parity = $("#matchParity");
   const inspect = r => {
@@ -97,6 +99,10 @@ function overlapRecords(article) {
     $("#matchSources").innerHTML = list("Observed",current)+(t ? list("Proposed",alt) : "");
     const open = alt && alt.answers[r.k] === "?";
     const gain = open && current.possible.every(q => alt.possible.includes(q));
+    const known = mask => mask[r.k] === "1" || (parity.checked && count(mask) === 5);
+    $("#pairGain").textContent = known(r.a) && known(r.b) ?
+      `Both banks know answer ${index}. Parity supplies it under the dark flag.` :
+      `Only ${known(r.a) ? "A" : "B"} knows answer ${index}. Does that mean I learned it?`;
     $("#matchClaim").textContent = !t ? "The match alone gives no acquisition." :
       gain ? `Yes, if I occupied that pair. Answer ${index} was open.` :
       open ? "One answer replaces another." : `No. That pair already gives answer ${index}.`;
@@ -359,5 +365,84 @@ function overlapStack(article) {
     draw();
   };
   $("#stackReset").onclick = reset;
+  reset();
+}
+
+// 802. Every inference below uses the selected discrepancy bits alone.
+// Exhibit a pair with the same A flags in both alignments whenever a
+// detector set leaves a blind spot.
+function overlapProbes(article) {
+  const {cells,back} = overlapRing(), pairs = overlapPairs();
+  const key = r => r.a+"/"+r.b;
+  const select = pairs.map(r => `<option value="${key(r)}">${r.a} / ${r.b}</option>`).join("");
+  const discrepancy = (r,i) => (r.a[back(i)] !== r.b[i]) !== (i === 0);
+  const gates = cells.map(i => `<button type="button" aria-pressed="false">
+    <span>${i === 0 ? "¬" : ""}A${back(i)+1}</span><b></b><span>B${i+1}</span>
+  </button>`).join("");
+  $("p",article).insertAdjacentHTML("afterend", `
+    <section class="echo overlap-lab" id="overlapProbes" aria-label="Choose local probes">
+      <div class="echo-top"><strong>Which way do the banks line up?</strong><button id="diagReset">Reset</button></div>
+      <div class="echo-fields">
+        <label>Actual flags in A / B<select id="diagPair">${select}</select></label>
+        <label>Connected probes<select id="diagSet">
+          <option value="101010">Odd sites</option><option value="010101">Even sites</option>
+          <option value="111111">All six</option><option value="000000">None</option>
+          <option value="custom" disabled>Custom</option></select></label>
+      </div>
+      <p class="memory-key">Tap a probe to connect or disconnect it. Each compares the indicated flags. Probe 1 inverts A6 at the seam. Only connected results enter the decision.</p>
+      <div class="diag-gates" id="diagGates">${gates}</div>
+      <div class="diag-key"><span>= Agree</span><span>≠ Differ</span><span>– Off</span></div>
+      <div class="memory-story" aria-live="polite">
+        <strong id="diagVerdict"></strong><p id="diagReport"></p><p id="diagCover"></p>
+      </div>
+      <div class="overlap-actions" id="diagOptions" hidden>
+        <button id="diagBlind">Show an ambiguous pair</button><button id="diagOther">Switch its alignment</button>
+      </div>
+      <div class="memory-links"><a href="#emergence/801">Test for a new answer</a>
+        <a href="#emergence/803">Try just one probe</a><a href="#emergence/804">Recover the joint table</a>
+        <a href="#check/time/check_clock_contacts">Check every pair</a></div>
+    </section>`);
+  const actual = $("#diagPair"), preset = $("#diagSet");
+  const buttons = [...$("#diagGates").querySelectorAll("button")];
+  let enabled = [];
+  function draw() {
+    const row = pairs.find(r => key(r) === actual.value);
+    const reading = r => cells.map(i => !enabled[i] ? "–" : discrepancy(r,i) ? "≠" : "=").join("");
+    const bits = reading(row), m = enabled.filter(Boolean).length;
+    buttons.forEach((button,i) => {
+      button.setAttribute("aria-pressed",String(enabled[i]));
+      button.setAttribute("aria-label",`Probe ${i+1}, ${i === 0 ? "inverted " : ""}A${back(i)+1} and B${i+1}, ${
+        !enabled[i] ? "off" : discrepancy(row,i) ? "different" : "agree"}`);
+      button.classList.toggle("diag-hit",bits[i] === "≠");
+      $("b",button).textContent = bits[i];
+    });
+    const mask = enabled.map(Number).join("");
+    preset.value = [...preset.options].some(opt => opt.value === mask) ? mask : "custom";
+    const compatible = pairs.filter(r => reading(r) === bits);
+    const forward = compatible.filter(r => r.side === "A").length;
+    const reverse = compatible.length - forward;
+    $("#diagVerdict").textContent = forward && reverse ? "Both alignments fit." :
+      forward ? "Forward alignment." : "Reverse alignment.";
+    $("#diagReport").textContent = `These readings fit ${forward} forward and ${reverse} reverse pairs.`;
+    const blind = pairs.filter(r => r.side === "B" && !reading(r).includes("≠"));
+    const other = pairs.find(r => r.a === row.a && r.side !== row.side && reading(r) === bits);
+    $("#diagCover").textContent = (m === 1 ? "One probe" : `${m} probes`) + (blind.length ?
+      ` leave${m === 1 ? "s" : ""} ${blind.length} reverse pairs that look forward. Try each alignment with A fixed.` :
+      ` decide every legal pair. ${m === 3 ? "Removing any probe leaves a blind spot." : "Three alternating probes would also suffice."}`);
+    $("#diagOptions").hidden = !blind.length;
+    $("#diagBlind").hidden = !!other;
+    $("#diagOther").hidden = !other;
+    $("#diagBlind").onclick = () => { actual.value = key(blind[0]); draw(); };
+    $("#diagOther").onclick = () => { actual.value = key(other); draw(); };
+  }
+  buttons.forEach((b,i) => { b.onclick = () => { enabled[i] = !enabled[i]; draw(); }; });
+  actual.onchange = draw;
+  preset.onchange = () => { enabled = [...preset.value].map(b => b === "1"); draw(); };
+  const reset = () => {
+    actual.value = "111000/110000";
+    preset.value = "101010";
+    preset.onchange();
+  };
+  $("#diagReset").onclick = reset;
   reset();
 }

@@ -878,6 +878,10 @@ def overlap_records(page, goto, capture):
             side = "A" if (a[k] == a[k-1]) == (k == 0) else "B"
             view, total = knowledge(key, parity)
             expect(find("#matchHere .overlap-total")).to_contain_text(f"{total} possible")
+            knows_a = a[k] == "1" or (parity and a.count("1") == 5)
+            knows_b = b[k] == "1" or (parity and b.count("1") == 5)
+            gain = "Both banks" if knows_a and knows_b else "Only A" if knows_a else "Only B"
+            expect(find("#pairGain")).to_contain_text(gain)
             expect(find("#matchHere .overlap-read")).to_contain_text(f"Break in {side} at cell {k+1}")
             expect(find("#matchHere tbody tr:last-child td")).to_have_text(
                 [digit if i in view else "?" for i, digit in enumerate("011010")])
@@ -1017,11 +1021,76 @@ def overlap_records(page, goto, capture):
         fit()
     find('#overlapStack a[href="#check/time/check_clock_stacks"]').click()
     expect(find("h2 + pre").first).to_contain_text("0.0100   0.1000   0.0100")
+    goto("emergence/802")
+    probes = find("#diagGates button")
+    pair = find("#diagPair")
+    verdict = find("#diagVerdict")
+    # Check the entire decision table without thousands of browser round trips.
+    # Independently group pairs by the disagreement in each connected column.
+    outcomes = page.evaluate("""() => {
+      const buttons = [...document.querySelectorAll("#diagGates button")];
+      const pair = document.querySelector("#diagPair");
+      return Array.from({length:64}, (_,m) => {
+        buttons.forEach((b,i) => {
+          if ((b.getAttribute("aria-pressed")==="true") !== Boolean(m & 1<<i)) b.click();
+        });
+        return [...pair.options].map(o => {
+          pair.value = o.value;
+          pair.dispatchEvent(new Event("change"));
+          return [o.value,buttons.map(b=>b.querySelector("b").textContent).join(""),
+            document.querySelector("#diagVerdict").textContent,
+            document.querySelector("#diagOptions").hidden];
+        });
+      });
+    }""")
+    for m, table in enumerate(outcomes):
+        assert len(table) == 24 and {x[0] for x in table} == set(keys)
+        covers = all(m & 1 << i or m & 1 << ((i+1) % 6) for i in range(6))
+        for key, reading, call, complete in table:
+            a, b = key.split("/")
+            k, = [i for i in range(6) if a[i] != b[i]]
+            reverse = (b[k] == b[k-1]) == (k == 0)
+            assert reading == "".join("–" if not m & 1 << i else
+                                      "≠" if reverse and i in (k, (k+1) % 6) else "="
+                                      for i in range(6))
+            assert complete == covers
+            expected = ("Reverse" if "≠" in reading else "Forward" if covers else "Both")
+            assert call.startswith(expected)
+    for width in (1440, 390, 320):
+        page.set_viewport_size({"width": width, "height": 1000})
+        find("#diagReset").click()
+        expect(verdict).to_have_text("Reverse alignment.")
+        expect(find("#diagCover")).to_contain_text("3 probes decide every legal pair")
+        picture("#overlapProbes", "probes")
+        probes.nth(2).focus()
+        probes.nth(2).press("Space")
+        expect(find("#diagSet")).to_have_value("custom")
+        expect(verdict).to_have_text("Both alignments fit.")
+        expect(find("#diagOther")).to_be_visible()
+        reading = probes.locator("b").all_text_contents()
+        find("#diagOther").click()
+        expect(pair).to_have_value("111000/111100")
+        assert reading == probes.locator("b").all_text_contents()
+        find("#diagSet").select_option("010101")
+        expect(verdict).to_have_text("Forward alignment.")
+        find("#diagSet").select_option("111111")
+        probes.nth(0).click()
+        probes.nth(1).click()
+        find("#diagBlind").click()
+        expect(verdict).to_have_text("Both alignments fit.")
+        expect(find("#diagOther")).to_be_visible()
+        fit()
+    find('#overlapProbes a[href="#emergence/803"]').click()
+    find('.derivation a[href="#proof/ClockNetwork.Overlap.Network.Six.counterexample"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Overlap.Network.Six.counterexample")
+    goto("emergence/801")
+    find('.derivation a[href="#proof/ClockNetwork.Overlap.Network.Six.distinction"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Overlap.Network.Six.distinction")
     goto("emergence/780")
     find('.derivation a[href="#proof/ClockNetwork.Overlap.RingPair.no_test"]').click()
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.Overlap.RingPair.no_test")
     page.set_viewport_size({"width": 1440, "height": 1000})
-    print("PASS: 24 pairs, both parity settings, both neighbours and no occupation, wiring, coherent copies and stacks", flush=True)
+    print("PASS: 24 pairs, both parity settings, both neighbours and no occupation, wiring, coherent copies, stacks and 64 probe sets", flush=True)
 
 
 def direction_paper(page, goto, capture):

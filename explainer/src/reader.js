@@ -198,7 +198,9 @@
     [780, "Matching records without observer labels"],
     [789, "What can two banks measure?"],
     [793, "Detecting a match by interference"],
-    [796, "How much does a longer record tell us?"]
+    [796, "How much does a longer record tell us?"],
+    [801, "Which flags answer the question?"],
+    [804, "Which probabilities are fixed?"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];
@@ -900,6 +902,7 @@
     if (row.book === "time" && n === 783) overlapWiring($(".derivation",detail));
     if (row.book === "time" && n === 792) overlapPhase($(".derivation",detail));
     if (row.book === "time" && n === 796) overlapStack($(".derivation",detail));
+    if (row.book === "time" && n === 802) overlapProbes($(".derivation",detail));
     $(".page-picker select", detail).onchange = e => location.hash = start + e.target.value;
     wrapMath();
   }
