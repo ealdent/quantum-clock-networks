@@ -101,6 +101,10 @@ EXPECTED = {
     "many/Exact.lean": 5,
     "many/Never.lean": 9,
     "many/Fade.lean": 3,
+    "many/Zero.lean": 4,
+    "many/Clock.lean": 4,
+    "many/Modes.lean": 9,
+    "many/Whole.lean": 6,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -162,6 +166,9 @@ IMPORTS = {
     "many/Shared.lean": ("many/Settle.lean",),
     "many/Exact.lean": ("many/Shared.lean",),
     "many/Never.lean": ("many/Exact.lean",),
+    "many/Clock.lean": ("many/Exact.lean",),
+    "many/Modes.lean": ("many/Clock.lean", "many/Never.lean"),
+    "many/Whole.lean": ("many/Modes.lean", "many/Fade.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
