@@ -1,6 +1,6 @@
 # Can a nearly stationary state select a stable laboratory?
 
-[Study 26](README.md) · [The exact symmetry](StaticChoice.md) · [Sources](StaticSources.md)
+[Study 26](README.md) · [The exact symmetry](StaticChoice.md) · [One shared eigenvector](OneRay.md) · [Sources](StaticSources.md)
 
 **A tiny violation of stationarity can distinguish laboratories in principle. It cannot pick a short list stably, in the sense below.** At fixed accuracy better than $1/2$ in a normalized distance, covering the possible orientations of even one laboratory costs exponentially many choices in the dimension of the Hilbert space.
 
@@ -22,7 +22,7 @@ $$
 \left(\frac14-4L^2\kappa^2\right)^2\right]}
 \quad\text{for the second bound when }2L\kappa\le\tfrac12 .
 $$
-At exact stationarity there is no such finite rule. For one laboratory the first bound improves to $1\le 4 L\kappa$. The cost concerns a concrete choice. A whole equivalence class presented without representatives evades this test.
+The [local argument for a single ray](OneRay.md) improves this to $1\le 2L\kappa$ for every finite list when the input error controls the output even at infinitesimal angles. At exact stationarity there is no such finite rule. For one laboratory the first bound improves to $1\le 4 L\kappa$. The cost concerns a concrete choice. A whole equivalence class presented without representatives evades this test.
 
 ## Why a phase matters so much
 
