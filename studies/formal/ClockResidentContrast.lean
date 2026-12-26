@@ -35,11 +35,16 @@ theorem match_end (e : Edge m) (u : Input m) (t : Bool) :
 
 variable [NeZero m]
 
-theorem across (ha : Dark A) (hf : Supported A f) (e : Edge m) (u : Input m) (t : Bool) :
+def TestBlank (A : RecordRule (2*m)) := ∀ k : Fin m, BlankAt A (site k)
+
+omit [NeZero m] in
+theorem at_sites (ha : Dark A) : TestBlank A := fun _ a u => ha a u _
+
+theorem across (ha : TestBlank A) (hf : Supported A f) (e : Edge m) (u : Input m) (t : Bool) :
     amp A (ports.O f) e u t =
       if aligned A e u then (q:ℂ) * amp A f e u (!t) else 0 := by
   unfold amp row
-  simp only [paired_value ha hf ports _ _ _ (on_pair e t),opposite_end,match_end]
+  simp only [paired_value hf ports _ _ _ (on_pair e t) (ha e.2),opposite_end,match_end]
 
 theorem sum_pairs {X : Type*} [AddCommMonoid X] (A : RecordRule (2*m)) (g : Point (2*m) → X)
     (h : ∀ z, penalty (frame A z) ≠ 0 → g z = 0) :
@@ -71,7 +76,7 @@ theorem elementary (x y : ℂ) :
   simp [cross,Complex.mul_re,Complex.mul_im]
   ring
 
-theorem measured (ha : Dark A) (hf : Supported A f) :
+theorem measured (ha : TestBlank A) (hf : Supported A f) :
     signal f = q * ∑ e : Edge m, ∑ u : Input m, if aligned A e u then
       cross (amp A f e u false) (amp A f e u true) else 0 := by
   simp only [signal,Law.inner,Complex.re_sum]
@@ -97,7 +102,7 @@ theorem cross_le (x y : ℂ) : |cross x y| ≤ Complex.normSq x + Complex.normSq
   · nlinarith [sq_nonneg (x.re + y.re),sq_nonneg (x.im + y.im)]
   · nlinarith [sq_nonneg (x.re - y.re),sq_nonneg (x.im - y.im)]
 
-theorem certified (ha : Dark A) (hf : Supported A f) :
+theorem certified (ha : TestBlank A) (hf : Supported A f) :
     |signal f| ≤ q * agreement A f := by
   rw [measured ha hf,abs_mul,abs_of_pos q_pos,agreement]
   apply mul_le_mul_of_nonneg_left _ q_pos.le

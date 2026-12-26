@@ -143,7 +143,7 @@ def receipt(n):
             assert abs(2*(2*plus-1)**2 + (2*hit-1)**2 - 1) < 1e-12
 
 
-def readout(n, substitute):
+def readout(n, substitute, phase=1.):
     size = 1 << n
     good = ordinary(n)
     candidates = sum(1 << i for i in range(0, n, 2))
@@ -190,24 +190,44 @@ def readout(n, substitute):
         b = 1 << j
         u = indices[(indices & (b*size+b)) == 0]
         quartets.append(u[:, None] + np.array([0, b, size*b, size*b+b]))
-    total = hits = 0.
+    # In the same setting read X on every intervening parity. Its sign
+    # equals X on the mark. The selected neighbour depends only on the
+    # intervening flags, never on these signs or any hidden lamp.
+    right = test << 1
+    near = np.where((test == 1) | ((flags & right) != 0), right, test >> 1)
+    side = (indices & near) == 0
+    pairs = []
+    for j in range(1, n, 2):
+        b = 1 << j
+        u = indices[(indices & b) == 0]
+        pairs.append(u[:, None] + np.array([0, b]))
+    H = np.array([[1., 1.], [1., -1.]])/sqrt(2)
+    table = np.zeros((2, 2))
     for rows in np.array_split(v, max(1, len(v)//64)):
-        psi = np.zeros((len(rows), size*size))
+        psi = np.zeros((len(rows), size*size), dtype=np.result_type(phase, float))
         for a in good:
-            psi[np.arange(len(rows)), a*size + parity[a][rows]] = 1.
+            psi[np.arange(len(rows)), a*size + parity[a][rows]] = phase**count(a)
         for block in quartets:
             psi[:, block] = psi[:, block] @ R.T
+        for pair in pairs:
+            psi[:, pair] = psi[:, pair] @ H.T
         assert not np.any(psi[:, ~ok])
-        total += np.sum(psi**2)
-        hits += np.sum(psi[:, plus]**2)
-    np.testing.assert_allclose(total, len(v)*2*n, rtol=1e-12)
-    mu = hits/total
-    predicted = (1 + ((n+1)/(2*n) if substitute else 1)/sqrt(2))/2
-    assert abs(predicted - mu) < 1e-12
+        prob = np.sum(np.abs(psi)**2, axis=0)
+        for a in (0, 1):
+            for b in (0, 1):
+                table[a, b] += prob[(plus == bool(a)) & (side == bool(b))].sum()
+    np.testing.assert_allclose(table.sum(), len(v)*2*n, rtol=1e-12)
+    table /= table.sum()
+    hit = (n+1)/(2*n) if substitute else 1.
+    for a in (0, 1):
+        for b in (0, 1):
+            # W alone is fair, O detects agreement, O*W disagreement.
+            corr = (hit + (2*b-1)*(1-hit))*phase.real/sqrt(2)
+            assert abs(table[a, b] - (1 + (2*a-1)*corr)/4) < 1e-12
     # Every dephased row gives half in the selected flag, independently
     # of the other gates. With a copied flag the cross term is zero too.
     np.testing.assert_allclose(np.sum(R[:2]**2, axis=0), .5, atol=1e-14)
-    return mu
+    return table[1].sum(), table.trace()
 
 
 if __name__ == "__main__":
@@ -219,5 +239,10 @@ if __name__ == "__main__":
     receipt(4)
     print("n=4       frozen and stationary receipt amplitudes agree, 17 marker strengths saturate the bound")
     for length in (4, 6):
-        fixed, swapped = (readout(length, alternative) for alternative in (False, True))
+        fixed, null = readout(length, False)
+        swapped, error = readout(length, True)
+        d = (length+1)/(2*length)
+        same, shifted = readout(length, False, complex(d, sqrt(1-d*d)))
+        np.testing.assert_allclose([same, shifted, null], [swapped, .5, .5], atol=1e-12, rtol=0)
         print(f"n={length}       fixed {fixed:.9f}   substitution {swapped:.9f}   archive 0.500000000")
+        print(f"          equal first {same:.9f}   product plus: phase {shifted:.9f}, substitution {error:.9f}")

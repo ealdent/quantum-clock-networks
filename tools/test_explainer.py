@@ -388,9 +388,7 @@ def resident_observer(page, goto, capture):
         page.set_viewport_size({"width": width, "height": 940})
         for a in masks:
             mask.select_option(a)
-            erased = min(2, a.count("1"))
-            if erased == 2 and "0" in a:
-                erased = 1
+            erased = 0 if a == "000000" else 2 if a == "111111" else 1
             expect(find(".memory-less")).to_have_count(erased)
             expect(find(".memory-more")).to_have_count(2*(2-erased))
             expect(find(".memory-now td")).to_have_text(
@@ -444,13 +442,43 @@ def resident_observer(page, goto, capture):
     guess.press("End")
     expect(find("#witnessRate0")).to_have_text("50.000%")
     page.set_viewport_size({"width": 1440, "height": 1000})
+    find('.resident-test a[href="#emergence/771"]').click()
+    expect(find("#firstPlus0")).to_have_text("70.624%")
+    for width in (1440, 390, 320):
+        page.set_viewport_size({"width": width, "height": 1000})
+        for n in (4, 6, 8, 12, 20, 100):
+            size.select_option(str(n))
+            for v in (50, 80, 100):
+                guess.fill(str(v))
+                visible = math.sqrt(v*(100-v))/50
+                low = (n+1)/(2*n)*visible
+                bad = (n-1)/(2*n)*visible
+                first = 50 + 50*low/math.sqrt(2)
+                second = 50 + 50*bad/math.sqrt(2)
+                for i in (0, 1):
+                    expect(find(f"#firstPlus{i}")).to_have_text(f"{first:.3f}%")
+                expect(find("#jointPlus0")).to_have_text("50.000%")
+                expect(find("#jointPlus1")).to_have_text(f"{second:.3f}%")
+                expect(find("#rangeText0")).to_have_text(f"{100*low:.2f}% to 100.00%")
+                bound = "(one value)" if v == 50 else f"to {100*(1-bad):.2f}%"
+                expect(find("#rangeText1")).to_have_text(f"{100*low:.2f}% {bound}")
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+        find("#witnessReset").click()
+        expect(find("#jointPlus1")).to_have_text("64.731%")
+        find(".resident-test").scroll_into_view_if_needed()
+        capture(f"resident-comparison-{width}")
+    find('.resident-test a[href="#emergence/772"]').click()
+    find('.derivation a[href="#proof/ClockNetwork.Resident.Ring.Side.joint"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Resident.Ring.Side.joint")
+    page.set_viewport_size({"width": 1440, "height": 1000})
+    goto("emergence/771")
     find('.resident-test a[href="#emergence/770"]').click()
     find('.derivation a[href="#check/time/check_clock_resident"]').click()
     expect(find("#detail h2 + pre")).to_contain_text("substitution 0.706239478")
     goto("emergence/766")
     find('.derivation a[href="#proof/ClockNetwork.Resident.Ring.equal_odds"]').click()
     expect(find("#detail .symbol")).to_have_text("ClockNetwork.Resident.Ring.equal_odds")
-    print("PASS: all resident notebooks and histories, interference controls, Lean and computation", flush=True)
+    print("PASS: all notebook patterns and histories, matched phase test, agreement bounds, Lean and computation", flush=True)
 
 
 def direction_paper(page, goto, capture):

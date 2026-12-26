@@ -37,7 +37,7 @@ theorem positive_weight (A : RecordRule (2*m)) : 0 < Law.mass (ray A 1) := by
 
 theorem equal_signal (A : RecordRule (2*m)) (ha : Dark A) :
     signal (ray A 1) = q * 2 * ∑ e : Edge m, overlap A e.1 (site e.2) := by
-  rw [measured ha (on_support A 1),mul_assoc]
+  rw [measured (at_sites ha) (on_support A 1),mul_assoc]
   congr 1
   rw [mul_sum]
   apply sum_congr rfl

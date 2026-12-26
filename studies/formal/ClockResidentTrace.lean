@@ -78,7 +78,7 @@ theorem statistics (ha : Dark A) (hf : ∀ r, Supported A (F r)) :
     2 * plusMass F - mass F = q * visibility A F := by
   rw [plusMass,mass,visibility,mul_sum,← sum_sub_distrib,mul_sum]
   refine sum_congr rfl fun v _ => ?_
-  rw [← measured ha (hf v),Port.born,signal]
+  rw [← measured (at_sites ha) (hf v),Port.born,signal]
   ring
 
 theorem distinguish (ha : Dark A) (hf : ∀ r, Supported A (F r)) (g : Guess m R) :

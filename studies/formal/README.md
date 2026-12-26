@@ -68,6 +68,8 @@ In a single stationary state one report contains a complete reconstruction of an
 | [What about a long history?](../../explainer/index.html#emergence/768) | [Nested recall and depth counts](ClockResidentSpan.lean) |
 | [Could everyone be learning?](../../explainer/index.html#emergence/769) | [Equal access and distinctions](ClockResidentLearning.lean) · [Population balance](ClockResidentFlow.lean) · [Rank changes](ClockResidentDepth.lean) · [Sharp examples](ClockResidentBounds.lean) |
 | [Can a fixed bit give the test result?](../../explainer/index.html#emergence/770) | [Local basis](ClockResidentAxes.lean) · [Born probabilities](ClockResidentReadout.lean) · [Conjugated law](ClockResidentStaticBit.lean) · [Local support](ClockResidentRange.lean) · [Witness saturation](ClockResidentMarker.lean) |
+| [Can a phase change imitate a bad memory?](../../explainer/index.html#emergence/771) | [Neighbour choice](ClockResidentNeighbour.lean) · [Disagreement](ClockResidentDisagree.lean) · [Joint law](ClockResidentPairedReadout.lean) · [Rates](ClockResidentTwoRates.lean) · [Matched control](ClockResidentPhaseControl.lean) · [Stationary realization](ClockResidentPhaseLaw.lean) |
+| [What do the two signs certify?](../../explainer/index.html#emergence/772) | [Agreement interval and witness bound](ClockResidentTwoSigns.lean) · [Partial copy](ClockResidentVisibility.lean) |
 
 Run `python3 studies/formal/check_clock_resident.py` from the root with NumPy and SciPy. It checks the two three-cell devices on the full physical basis, tests the two possible descriptions of a receipt and computes the four- and six-cell probabilities from local matrices.
 

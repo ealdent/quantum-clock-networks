@@ -576,11 +576,24 @@ function residentNotebook(article) {
 
 // EMERGENCE 764. All comparisons count. The optional two-amplitude
 // witness marks the selected flag with the same strength on every pair.
-function residentInterference(article) {
+function residentInterference(article, paired=false) {
   const rows = ["Fixed lamps", "Substituted lamps", "Diagonal archive"];
+  const comparison = `
+    <div class="matched-signs" role="group" aria-label="Two predictions with the same first score" aria-live="polite">
+      ${["Phase shift","Substitution"].map((name,i)=>`
+        <div class="matched-case">
+          <h4>${name}</h4>
+          <p>Detector + <b id="firstPlus${i}"></b></p>
+          <p>Signs agree <b id="jointPlus${i}"></b></p>
+          <div class="matched-limit">Possible share of correct memories<strong id="rangeText${i}"></strong>
+            <div class="matched-line" aria-hidden="true"><i></i></div>
+            <div class="witness-scale" aria-hidden="true"><span>0%</span><span>100%</span></div>
+          </div>
+        </div>`).join("")}
+    </div>`;
   $("p", article).insertAdjacentHTML("afterend", `
     <section class="echo resident-test" aria-label="Predicted notebook interference">
-      <div class="echo-top"><strong>How much can a witness keep?</strong><button id="witnessReset">Reset</button></div>
+      <div class="echo-top"><strong>${paired ? "Same first score, different memories" : "How much can a witness keep?"}</strong><button id="witnessReset">Reset</button></div>
       <div class="witness-fields">
         <label>Cells<select id="witnessCells">${[4,6,8,12,20,100].map(n=>`<option>${n}</option>`).join("")}</select></label>
         <label for="witnessGuess">Correct flag guesses <output id="witnessValue" for="witnessGuess"></output>
@@ -588,16 +601,17 @@ function residentInterference(article) {
         </label>
       </div>
       <p id="witnessDetail"></p>
-      <div class="witness-chart" role="group" aria-label="Predicted plus probabilities" aria-live="polite">
+      ${paired ? comparison : `<div class="witness-chart" role="group" aria-label="Predicted plus probabilities" aria-live="polite">
         <div class="witness-scale" aria-hidden="true"><span>0%</span><span>Chance · 50%</span><span>100%</span></div>
         ${rows.map((name,i)=>`<div class="witness-bar">
           <div><b>${name}</b><strong id="witnessRate${i}"></strong></div>
           <div class="still-bar" aria-hidden="true"><i></i></div>
         </div>`).join("")}
-      </div>
+      </div>`}
       <p id="witnessReason"></p>
       <div class="memory-links"><a href="#emergence/765">What can be copied?</a>
-        <a href="#emergence/770">Check the detector</a></div>
+        <a href="#emergence/770">Check the detector</a>
+        ${paired ? '<a href="#emergence/772">Why this range?</a>' : '<a href="#emergence/771">Test a phase change</a>'}</div>
     </section>`);
   const size = $("#witnessCells"), guess = $("#witnessGuess");
   function paint() {
@@ -606,6 +620,28 @@ function residentInterference(article) {
     const match = (n+1)/(2*n);
     $("#witnessValue").textContent = guess.value+"%";
     guess.setAttribute("aria-valuetext", guess.value+" percent correct");
+    if (paired) {
+      const first = visibility*match, extra = visibility*(1-match);
+      const pct = x => (100*x).toFixed(2)+"%";
+      const plus = x => (50*(1+Math.SQRT1_2*x)).toFixed(3)+"%";
+      $("#witnessDetail").textContent = "Count how often the detector gives a plus. Then compare its sign with the sign from the neighbouring mark in the X basis. Both come from the same measurement.";
+      [0,extra].forEach((score,i) => {
+        const end = 1-score;
+        $("#firstPlus"+i).textContent = plus(first);
+        $("#jointPlus"+i).textContent = plus(score);
+        $("#rangeText"+i).textContent = pct(first) === pct(end) ?
+          pct(first)+" (one value)" : pct(first)+" to "+pct(end);
+        const bar = $$(".matched-line i",article)[i];
+        bar.style.left = (100*first)+"%";
+        bar.style.width = (100*Math.max(0,end-first))+"%";
+      });
+      $("#witnessReason").textContent = g === 1 ?
+        "With the flag fully recorded, both signs are fair. They give no bound beyond 0% to 100%." :
+        `The share of correct memories stays at 100% with a phase shift and ${pct(match)} with substitution. ` +
+        (g === .5 ? "Only the substitution scores pin it down exactly." :
+          "The two signs leave more possibilities as the flag record improves.");
+      return;
+    }
     $("#witnessDetail").textContent = g === 1 ?
       "A perfect copy identifies the flag. The two alternatives can no longer interfere in this test." :
       g === .5 ?

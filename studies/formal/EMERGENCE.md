@@ -16702,6 +16702,7 @@ One set of local constraints gives the exact recorded data without an evolution,
 * [Reconstruct the order](../../explainer/index.html#emergence/760) from undated notebooks, then [catch an incorrect recollection](../../explainer/index.html#emergence/762).
 * [Compare three observable predictions](../../explainer/index.html#emergence/764) or [give the resident a second notebook](../../explainer/index.html#emergence/765).
 * [See why passage remains undecided](../../explainer/index.html#emergence/766), [test a frozen receipt](../../explainer/index.html#emergence/767) and [count the cost of insisting on growth](../../explainer/index.html#emergence/769).
+* [Match the first score exactly](../../explainer/index.html#emergence/771) and [check how much of the memory is reliable](../../explainer/index.html#emergence/772).
 * [Inspect the calculations](../../explainer/index.html#check/time/check_clock_resident) · [Compare related work](../../explainer/index.html#literature/47)
 
 The [previous obstruction](../../explainer/index.html#emergence/756) concerned a notebook added to a system that must remain in its unique pure state. Put the notebook **inside** the system instead. Compare possible reports of the very same physical registers. Start without dates, a designated initial report or an instruction to write anything.
@@ -16888,7 +16889,7 @@ $$
  d\ge \sqrt{2}\,|2P(+)-1|.
 $$
 
-For example, a true plus probability of 80% requires agreement on at least 84.85% of the probability weight. A small signal is ambiguous. A lost phase can imitate a lost record. The inference assumes the specified notebook observable, the valid subspace and a fixed way of identifying the unobserved data across reports. Accidental agreement still counts.
+For example, a true plus probability of 80% requires agreement on at least 84.85% of the probability weight. A small signal is ambiguous. A lost phase can imitate a lost record. [One neighbouring mark](../../explainer/index.html#emergence/771) lets us test this explanation. The inference assumes the specified notebook observable, the valid subspace and a fixed way of identifying the unobserved data across reports. Accidental agreement still counts.
 
 All three predictions came from stationary states. Even perfect evidence of coherent, faithful recollection would leave a further question. Did the observer **acquire** the answer?
 
@@ -17034,10 +17035,70 @@ For four and six cells the program builds the four-by-four matrix of the readout
 
 The [witness bound](../../explainer/index.html#emergence/765) can also be reached between its endpoints. Use amplitudes $(x,y)$ in a witness if the selected flag is dark and $(y,x)$ if lit, with $x,y\ge 0$ and $x^2+y^2=1$. The chance of guessing the flag by reading the witness is $x^2$. The interference signal is $2qxy$. Lean proves [equality in the bound](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.attained) and the calculation checks 17 choices. These correlated states demonstrate attainability. When the same marker is used with substituted lamps, the identical overlap $2xy$ multiplies the surviving interference terms. The [calculator](../../explainer/index.html#emergence/764) applies this model with $x$ at least as large as $y$. No physical sequence of copying or reading follows from writing down the joint state.
 
+**Files** [ClockResidentAxes.lean](ClockResidentAxes.lean) · [ClockResidentReadout.lean](ClockResidentReadout.lean) · [ClockResidentStaticBit.lean](ClockResidentStaticBit.lean) · [ClockResidentRange.lean](ClockResidentRange.lean) · [ClockResidentMarker.lean](ClockResidentMarker.lean) · [check_clock_resident.py](check_clock_resident.py)
+
+## 771. A lost answer or a change of phase?
+
+**The first detector can read 70.624% even when every answer is right.** On six cells a phase change and an actual substitution give exactly the same first score. Read one neighbouring mark in a different basis on the same specimen. The two explanations now predict **50% and 64.731%** for the second score.
+
+### Give the first test a serious control
+
+Compare the [substituted lamps](../../explainer/index.html#emergence/762) with a notebook that keeps every original lamp. In the latter, multiply each amplitude by $z$ for each lit flag. This is a phase, $|z|=1$. No ordinary notebook probability changes. Choose the real part of $z$ to be $d=(n+1)/(2n)$.
+
+Neighbouring patterns differ in exactly one flag. Their interference is reduced by the real part of that one extra factor. That [matches the first plus rate exactly](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Side.matched) for every even size in the experiment. At six cells the factor is $7/12$.
+
+This is a different stationary model. Conjugate the energy operator by the [product of single-cell phases](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Side.factors), keeping the detector fixed. Its ground ray is [unique](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Side.unique). No change of the notebook at a particular moment is required.
+
+### Use the mark next door
+
+In the comparison of `110000` and `111000`, the first detector acts on cell 3. The old answer that might be wrong is in cell 2. Use the same detector sign $O$ as [before](../../explainer/index.html#emergence/763). Read $X$ on the **mark** in cell 2, giving a second sign $W$. Score both $O$ and the product $OW$. A plus for the product means the two signs agree.
+
+Here is the rule at every test site. Use its right neighbour if that neighbour is lit, otherwise use the left. At the first cell always use the right neighbour to avoid crossing the seam. This [finds the exposed old answer](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Side.chooses_old) whenever there is one. In the empty pair the right neighbour is dark. Count it too. All intervening flags can be read in their usual basis and all intervening marks in the $X$ basis. No lamp is used.
+
+The two signs [commute](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Side.simultaneous). $W$ alone is [exactly fair](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Side.halves). For a normalized state put $s=\langle O\rangle$ and $t=\langle OW\rangle$. Lean gives the [joint probabilities](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Side.table) for signs $a,b\in\{-1,1\}$.
+
+$$
+ P(O=a,W=b)=\frac{1+a s+ab t}{4}.
+$$
+
+In the amplitude calculation $OW$ interchanges the two values of the neighbouring mark. That [connects rows](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Side.test) only when this mark is the **only** disagreement outside the selected cell. The first test connects rows with no disagreement. In the substitution model that [exhausts the possibilities](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Side.complementary).
+
+With equal positive amplitudes, put $q=1/\sqrt{2}$. Fixed lamps give $s=q$ and $t=0$. Substitution gives $s=qd$ and [$t=q(1-d)$](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Side.rival_plus). The matched phase control gives $s=qd$ and $t=0$. Both signals vanish in the diagonal archive. The [independent matrix calculation](../../explainer/index.html#check/time/check_clock_resident) checks the four joint outcomes on four and six cells.
+
+These two signs can be collected together. They cannot also supply the ordinary value of the tested flag and the neighbouring answer. This is a test of how information is stored across reports. It gives no account of one observer undergoing two readings.
+
+**Files** [ClockResidentNeighbour.lean](ClockResidentNeighbour.lean) · [ClockResidentDisagree.lean](ClockResidentDisagree.lean) · [ClockResidentPairedReadout.lean](ClockResidentPairedReadout.lean) · [ClockResidentTwoRates.lean](ClockResidentTwoRates.lean) · [ClockResidentPhaseControl.lean](ClockResidentPhaseControl.lean) · [ClockResidentPhaseLaw.lean](ClockResidentPhaseLaw.lean)
+
+## 772. How much of the memory must be right?
+
+Suppose we trust the [two sign measurements](../../explainer/index.html#emergence/771) but do not know the phases. Let $D$ be the probability weight of rows whose old answers all agree, using the same hidden lamps and data on both sides. In the calculator we call those correct memories. A pair with no old answer counts as correct because nothing disagrees. The following [two-sided guarantee](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Side.records) holds for an arbitrary normalized joint state on the specified rows, including any additional registers left unread.
+
+$$
+ \sqrt{2}|s| \le D \le 1-\sqrt{2}|t|.
+$$
+
+To use the formula, double each plus probability and subtract one to get $s$ and $t$. The first signal needs matching rows. The second needs rows that disagree. [No pair can count twice](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Side.disjoint). For either kind of pair the signal is at most $1/\sqrt{2}$ times its weight.
+
+* On six cells, the ideal substitution scores force $D=7/12$. Exactly $5/12$ of the weight gives a wrong reconstruction.
+* With the matched phase shift the interval is $7/12$ to $1$. Here every answer happens to be right. The data alone guarantee less.
+* For fixed lamps the [second signal vanishes identically](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Side.honest_null), even with arbitrary loss of coherence. A nonzero second signal rules out that explanation within this model. Zero can still hide a mistake.
+
+These are statements about the true probabilities. Finite counts would need error bars. Each allowed flag pattern and hidden input must specify a single mark word, with the stated dark parity. Leakage outside that space or an incorrectly calibrated detector can give a misleading result. Changing the identity of a lamp while keeping the answer the same still counts as agreement.
+
+### How much evidence can coexist with a memory of the flag?
+
+Let $g$ be a witness's chance of correctly identifying which flag value was present. The [earlier witness bound](../../explainer/index.html#emergence/765) strengthens to a bound on [both signs together](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Side.joint).
+
+$$
+ 2(|s|+|t|)^2+(2g-1)^2\le 1.
+$$
+
+A [perfect flag record](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Side.invisible) makes both tests fair. A witness with the two amplitudes in [the calculator](../../explainer/index.html#emergence/771) multiplies [each signal](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Side.both) by $2\sqrt{g(1-g)}$. The ideal fixed-lamp and substitution models reach the bound with this witness. The guaranteed interval widens as more information goes to the witness. This loss of evidence can occur even when actual agreement is unchanged.
+
 ### What would it take to establish a sequence of experiences?
 
 The three-answer resident has enough information to report “I remember knowing two, and I can tell you what I learned.” Everything in that sentence that concerns the **contents** of its notebook can be tested here. The claim “I was that two-answer observer” adds a connection between occasions. The same present evidence works when that connection runs the other way, or is absent.
 
 A theory of passage would have to say how that connection affects something the resident can check. A clock label, a correct reconstruction or a longer chain of memories alone leaves the [three accounts](../../explainer/index.html#emergence/766) available. Our operational definition of an observer covers what it can distinguish and report. It makes no assumption about whether a report is accompanied by conscious experience.
 
-**Files** [ClockResidentAxes.lean](ClockResidentAxes.lean) · [ClockResidentReadout.lean](ClockResidentReadout.lean) · [ClockResidentStaticBit.lean](ClockResidentStaticBit.lean) · [ClockResidentRange.lean](ClockResidentRange.lean) · [ClockResidentMarker.lean](ClockResidentMarker.lean) · [check_clock_resident.py](check_clock_resident.py)
+**Files** [ClockResidentTwoSigns.lean](ClockResidentTwoSigns.lean) · [ClockResidentVisibility.lean](ClockResidentVisibility.lean)

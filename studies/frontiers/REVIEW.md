@@ -40,7 +40,7 @@ The crucial distinction is between **replacing** the command independently and *
 
 ### Could I tell that I had just learned something?
 
-An [undated notebook](../../explainer/index.html#emergence/758) can describe its own less informed counterpart down to the last bit. A [local interference test](../../explainer/index.html#emergence/764) can even expose a change in which lamp an answer refers to. Now hold the entire state and the energy law fixed. A report of three answers fits [learning the third, losing a fourth or no change](../../explainer/index.html#emergence/766). A [second notebook](../../explainer/index.html#emergence/767) identifies a previous report if we know it stayed fixed through the change. That premise already assumes a change. And if we require learning at every step, [which endpoints enter the sample](../../explainer/index.html#emergence/769) matters.
+An [undated notebook](../../explainer/index.html#emergence/758) can describe its own less informed counterpart down to the last bit. A [local interference test](../../explainer/index.html#emergence/771) can even separate a mistaken answer from a phase change that gives the same first score. Now hold the entire state and the energy law fixed. A report of three answers fits [learning the third, losing a fourth or no change](../../explainer/index.html#emergence/766). A [second notebook](../../explainer/index.html#emergence/767) identifies a previous report if we know it stayed fixed through the change. That premise already assumes a change. And if we require learning at every step, [which endpoints enter the sample](../../explainer/index.html#emergence/769) matters.
 
 ### Hold the disturbance fixed and vary the information
 

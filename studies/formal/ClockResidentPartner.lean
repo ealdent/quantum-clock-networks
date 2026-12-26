@@ -45,20 +45,24 @@ theorem mark_flip (d v : Mask n) (i : Fin n) (h : ∀ j, j ≠ i → d j = v j)
     cases t : d i <;> cases r : v i <;> simp_all
   · simp [StillGround.flip,k,h j k]
 
+/-- Only the selected cell must have parity zero at its dark end. -/
+def BlankAt (A : RecordRule n) (i : Fin n) :=
+  ∀ (a : Mask n) (u : Data n), a i = false → A a u i = (u.2.1 i ^^ u.2.2 i)
+
 /-- The negative entry of the Hadamard matrix never occurs on a
 matching pair. One of the two flags is dark, forcing parity zero. -/
-theorem no_minus (ha : Dark A) (a : Mask n) (u : Data n) (i : Fin n)
+theorem no_minus (a : Mask n) (u : Data n) (i : Fin n) (ha : BlankAt A i)
     (h : A a u i = A (StillGround.flip i a) u i) :
     ((u.2.1 i ^^ u.2.2 i) ^^ A a u i) = false := by
   cases e : a i with
-  | false => rw [ha _ _ _ e]; simp
+  | false => rw [ha _ _ e]; simp
   | true =>
     have b : StillGround.flip i a i = false := by simp [StillGround.flip,e]
-    rw [h,ha _ _ _ b]
+    rw [h,ha _ _ b]
     simp
 
-theorem paired_value [NeZero n] (ha : Dark A) (hf : Supported A f) (s : Port n)
-    (a : Mask n) (u : Data n) (i : Fin n) (hi : s.index a = i) :
+theorem paired_value [NeZero n] (hf : Supported A f) (s : Port n)
+    (a : Mask n) (u : Data n) (i : Fin n) (hi : s.index a = i) (ha : BlankAt A i) :
     s.O f (a,u,A a u) = if Match A a i u
       then (q:ℂ) * f (StillGround.flip i a,u,A (StillGround.flip i a) u) else 0 := by
   simp only [Port.O,Port.target,Port.parity,hi,if_true,Bool.false_eq_true,if_false]
@@ -73,7 +77,7 @@ theorem paired_value [NeZero n] (ha : Dark A) (hf : Supported A f) (s : Port n)
         intro g
         have d := congrFun g i
         simp [StillGround.flip,e] at d
-      rw [off_mark hf _ _ _ ne,no_minus ha _ _ _ e,key]
+      rw [off_mark hf _ _ _ ne,no_minus _ _ _ ha e,key]
       simp [sign]
     · rw [off_mark hf _ _ _ (fun g => e (congrFun g i)),mark_flip _ _ _ h e]
       simp

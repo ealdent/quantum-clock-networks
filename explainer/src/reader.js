@@ -889,7 +889,7 @@
     if (row.book === "time" && n === 748) localExperiment($(".derivation",detail));
     if (row.book === "time" && n === 753) stillExperiment($(".derivation",detail));
     if (row.book === "time" && n === 758) residentNotebook($(".derivation",detail));
-    if (row.book === "time" && n === 764) residentInterference($(".derivation",detail));
+    if (row.book === "time" && (n === 764 || n === 771)) residentInterference($(".derivation",detail),n === 771);
     $(".page-picker select", detail).onchange = e => location.hash = start + e.target.value;
     wrapMath();
   }

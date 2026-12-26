@@ -2,4 +2,6 @@ n=3..12   legal masks, neighbours, both arms and depth counts agree
 n=3       both laws on 262144 physical words, 24576 connected minima each
 n=4       frozen and stationary receipt amplitudes agree, 17 marker strengths saturate the bound
 n=4       fixed 0.853553391   substitution 0.720970869   archive 0.500000000
+          equal first 0.720970869   product plus: phase 0.500000000, substitution 0.632582521
 n=6       fixed 0.853553391   substitution 0.706239478   archive 0.500000000
+          equal first 0.706239478   product plus: phase 0.500000000, substitution 0.647313913
