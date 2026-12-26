@@ -23,6 +23,25 @@ A stationary initial state followed by an operation that drives it out of statio
 
 [What counts as a hit](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.question_rule) · [Target](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.target_hit) · [Stationary rate](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.stationary_half) · [Separation](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.half_gap)
 
+## Can the same device attain both results?
+
+Yes, by changing its preparation. Both experiments use the same nine qubits, all nine original Hamiltonian terms and the same final detector settings. Each observer has the same choice of two operations. A zero does nothing. A one flips the corresponding question qubit and changes a sign controlled by the route and the opposite answer qubit. The sign is negative for Lina's operation when the route is zero and the second answer site is one. For Max the corresponding condition is route one and first answer site one. The contacts touch three sites each. Both operations are reversible, commute with each other and conserve the full Hamiltonian. They could be controlled by separate private registers with degenerate energies. The coupling to the opposite answer is part of the apparatus.
+
+To describe the two preparations, use the coordinates after removing the signs. Leave seven qubits in uniform superposition. The two remaining qubits hold the variable question labels. In the original basis the amplitude is
+
+$$
+ \psi_f(x)=(-1)^{\phi(x)}f(x_1,x_2)/\sqrt{128}.
+$$
+
+On these coordinates the Hamiltonian acts as $I-(X_1+X_2)/2$ where the two flips are on the question sites. The independent commands add $(i,j)$ to the labels modulo two. At fixed labels the previous route calculation applies. Distinct labels are orthogonal, so when we ignore them we add their probabilities. We also sum every internal prediction and tick. Write $T_{ij}$ for the earlier four-output distribution with both internal coins fair, giving visibility $3/4$.
+
+* **Ready preparation.** Begin with labels $|00\rangle$. Every pair of commands gives exactly $T_{ij}$. This source already fails stationarity when both commands are zero.
+* **Stationary preparation.** Begin with $(|00\rangle-|11\rangle)/\sqrt2$. The two flip terms cancel, giving energy one. After any commands the output is still stationary. Its entire table is $(T_{ij}+T_{\bar i\bar j})/2$, where the bars mean both private bits are reversed.
+
+Every event in the stationary table differs from its target probability by at most one half. The parity test attains that difference. Thus **one half is the exact minimum worst-case error** in total variation across settings. This holds for the four outputs consisting of two answers, Bob and Charlie, including both detector choices. It does not cover adding arbitrary measurements of the private apparatus. This example also explains why the result needs the full stationary-state condition. An energy-one superposition can be stationary even though each of its two label components, taken alone, is not.
+
+[Physical controls](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.pulse_action) · [Conservation](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.pulse_commutes) · [Ready input](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.ready_table) · [Stationary input](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.tied_stationary) · [Same probabilities by two routes](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.physical_table) · [Sharp error](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.best_radius)
+
 ## Why every stationary state loses half the trials
 
 Write $X_s$ for the Pauli flip on site $s$. Measuring it gives a bit, with zero for the $+1$ eigenvalue. Let $i,j$ be the independent questions and $b$ Bob's bit. The two answers are the $X$ readings on $A_1,A_2$. Bob reads $X_B$ in this setting. Their product tests agreement. Including Bob only when the questions differ gives the acceptance projector
@@ -58,3 +77,8 @@ The clock, witness and route all occur in the physical law. The score itself doe
 * [Restore the physical signs](../../explainer/index.html#source/studies/formal/ClockInterveneObservable.lean)
 * [Zero expectation in every stationary state](../../explainer/index.html#source/studies/formal/ClockInterveneStationary.lean)
 * [The full table and the gap](../../explainer/index.html#source/studies/formal/ClockInterveneQuestion.lean)
+* [Independent operations on the original device](../../explainer/index.html#source/studies/formal/ClockInterveneControls.lean)
+* [Two encoded questions](../../explainer/index.html#source/studies/formal/ClockInterveneCode.lean)
+* [Unconditional output law](../../explainer/index.html#source/studies/formal/ClockInterveneTable.lean)
+* [A stationary input attaining the bound](../../explainer/index.html#source/studies/formal/ClockInterveneAttain.lean)
+* [Physical probabilities and exact optimum](../../explainer/index.html#source/studies/formal/ClockInterveneResponse.lean)
