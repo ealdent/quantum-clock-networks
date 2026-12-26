@@ -10,6 +10,8 @@ This is a way to weaken the [independent preparation assumption](PAIRING.md). Wi
 
 The model specifies the order of the two deliveries and the physical separation between them. The observers cannot learn that separation from answer frequencies alone. If the source can reach back into the clocks or a shared phase can bypass the memory, the limit below need not hold.
 
+Can we do anything if the memory is enormous? Yes. If two observers can intervene on all the connections, [two bits of private recording each](LINK_RECORDS.md) suffice to defeat the stationary alternative in this model.
+
 ## The result in one line
 
 Let $h_i$ be the $d$ distinct one-clock energies. In the first delivery the clocks share the state $\sum_i |i,i\rangle/\sqrt d$. An independent meter pair has the same amplitudes. Label the meter levels with energies $-h_i$, up to a common offset. For a qubit this is just reversing the meter labels. The target already contains coherence between different energies.

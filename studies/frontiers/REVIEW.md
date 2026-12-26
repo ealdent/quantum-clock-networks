@@ -2,9 +2,11 @@
 
 **The main question is open.** A quantum clock can organize observations into a convincing story of change while the overall state stays fixed. We have a way to test one proposed rule for when a sequence becomes permanent. We have no demonstration that the act of reading creates the sequence.
 
+**The strongest test uses [two bits at each site](LINK_RECORDS.md).** A source delivers clocks, then meters. Let two observers privately mark everything that carries information from the first delivery to the second. The source keeps its energy. It loses the interference that made a stationary input look like the independent clocks. This rules out **every stationary source under that wiring**, however large its finite memory. The two deliveries and the chance to intervene between them were assumed. The test cannot explain why there is a before and an after.
+
 **The simplest intervention test uses [two clock comparisons](PAIRING.md).** A private quarter turn by either observer gives an individually inconclusive result. Together they can force agreement from 75% down to 25%. Every stationary source with the clocks prepared independently of the meters gives no change. Swapping meters between independent runs tests that assumption. Whether those runs secretly share a phase matters.
 
-**Can we allow some shared memory?** Yes. When the clocks are delivered before the meters, [the spectrum of the connecting memory](CARRIER.md) determines whether any stationary explanation works. Deliver the clocks and lose access to them. At three clock energies, two registers can have identical gaps, yet only one allows a perfect imitation. This is the strongest result here for independent interventions.
+**Can we allow some shared memory?** Yes. When the clocks are delivered before the meters, [the spectrum of the connecting memory](CARRIER.md) determines whether any stationary explanation works. Deliver the clocks and lose access to them. At three clock energies, two registers can have identical gaps, yet only one allows a perfect imitation. The two-bit test uses this criterion to block the imitation.
 
 **What if the observers [undo the measurements](RETURN.md)?** The two observers can locate the effects of an incomplete reversal. They can even test whether the losses occur independently. A hidden random phase produces exactly the same accessible state as making an unread copy, and the same stationary alternative still works. This is a test of what the measurement changes.
 
