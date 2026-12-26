@@ -142,7 +142,7 @@ The relation to the main question: time does not emerge from quantum clocks with
 
 - **"Later" is assumed.** It is not derived that the differences have an order. If they have none, other sets of commutators fit, among them those of a space with no time or with two times. The [check](check.py) solves for the table with two times and finds the same single free number.
 - **"One whole" is assumed.** It is a condition on the interactions and not on space or light. But a universe of Newton's kind violates it, and nothing here says why ours should not.
-- **The symmetry is assumed.** "As many idle constraints as possible" means a spacetime that looks the same at all events and to all observers. Spacetimes with matter, waves or black holes have fewer symmetries and are not covered. Nothing is said about Einstein's equations.
+- **The symmetry is assumed.** "As many idle constraints as possible" means a spacetime that looks the same at all events and to all observers. Spacetimes with matter, waves or black holes have fewer symmetries and are not covered here. The [broken](../broken/README.md) study takes them up, with Einstein's equations.
 - **The number four.** Results 1 to 4 need $n\ge4$. For $n=1$ see the [line](../line/README.md) study. The cases $n=2$ and $n=3$ are open here.
 - **The curvature is one free number.** Only its sign has a meaning without a unit of length.
 - **Quantum theory, clocks and the division into two parts are inputs**, as in the rest of the folder.

@@ -77,6 +77,33 @@ theorem both (x : Reading) : (∃ a, look x (ψ (.inl a)) ≠ 0) ∧ ∃ b, look
   · exact ⟨⟨0, by simpa [ψ] using ⟨h, x.pos.ne'⟩⟩, ⟨1, by simpa [ψ] using ⟨h, x.pos.ne'⟩⟩⟩
   · exact ⟨⟨1, by simpa [ψ] using ⟨h, x.pos.ne'⟩⟩, ⟨0, by simpa [ψ] using ⟨h, x.pos.ne'⟩⟩⟩
 
+/-- **Time still passes.** An observer in free fall moves along a direction v
+    without turning. If v is not a light ray, the state changes along v at
+    every reading. -/
+theorem moves (v : Fin 4 → ℝ) (hv : form v v ≠ 0) (x : Reading) : ∃ a, look x (P α ε v (ψ (.inl a))) ≠ 0 := by
+  by_contra none
+  push_neg at none
+  obtain ⟨-, b, hb⟩ := both x
+  have e : ∀ a, pauli v a 0 * look x (ψ (.inr 0)) + pauli v a 1 * look x (ψ (.inr 1)) = 0 := fun a => by
+    have h := congrArg (look x) (steps α ε v (.inl a))
+    rw [map_add, none a, zero_add, look_act, map_zero, exchange_apply] at h
+    simp only [fromBlocks_apply₁₁, fromBlocks_apply₁₂, map_zero, Matrix.zero_apply, zero_mul, sub_zero, zero_add] at h
+    simpa [ψ] using h
+  have det : pauli v 0 0 * pauli v 1 1 - pauli v 0 1 * pauli v 1 0 = ((form v v : ℝ) : ℂ) := by
+    rw [form_four]
+    simp only [pauli, LinearMap.coe_mk, AddHom.coe_mk, of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val_fin_one, Complex.ofReal_sub, Complex.ofReal_mul]
+    linear_combination (v 2 * v 2 : ℂ) * Complex.I_mul_I
+  have ne : ((form v v : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hv
+  have z0 : look x (ψ (.inr 0)) = 0 := (mul_eq_zero.mp (by
+    rw [← det]; linear_combination pauli v 1 1 * e 0 - pauli v 0 1 * e 1)).resolve_left ne
+  have z1 : look x (ψ (.inr 1)) = 0 := (mul_eq_zero.mp (by
+    rw [← det]; linear_combination pauli v 0 0 * e 1 - pauli v 1 0 * e 0)).resolve_left ne
+  fin_cases b
+  · exact hb z0
+  · exact hb z1
+
 #print axioms obeys
 #print axioms both
+#print axioms moves
 end Kept

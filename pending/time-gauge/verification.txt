@@ -658,6 +658,80 @@ Lean --trust=0 -DwarningAsError=true
 'Exchange.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Exchange.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+[broken/Bend.lean]
+'Bend.Readings.mix_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bend.Readings.idle_com' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bend.Readings.none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bend.Readings.settle' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[broken/Curve.lean]
+'Curve.Curved.jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curve.Curved.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curve.Curved.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Curve.Curved.conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bend.Readings.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[broken/Timeless.lean]
+'Timeless.hold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Timeless.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Timeless.first_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Timeless.second_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Timeless.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Timeless.Obeys.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Timeless.Obeys.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Timeless.Obeys.wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[broken/Sign.lean]
+'Sign.Conjugate.real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sign.calm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sign.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sign.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[broken/Bundle.lean]
+'Bundle.Tangent.curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bundle.Tangent.make' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bundle.Tangent.bar' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[broken/Motion.lean]
+'Motion.L_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.L_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.com_z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.com_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.gen_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[broken/Wave.lean]
+'Wave.curved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave.conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave.com_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave.still_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave.mix_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[broken/Kept.lean]
+'Kept.obeys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kept.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kept.moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[broken/Seen.lean]
+'Seen.six_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seen.numbers_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seen.ricci_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Seen.wave_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[broken/Frozen.lean]
+'Frozen.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frozen.frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frozen.generic_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frozen.planes' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[broken/Source.lean]
+'Source.light_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Source.matter' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[broken/Gap.lean]
+'Gap.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 [gauge/check.py]
 one-tick laws on three readings: 46656 pairs, 18144 related by a frame, always exactly the pairs with conjugate loop products
 laws with trivial loop product carried to the law that does nothing: 36
@@ -857,6 +931,16 @@ Motions that keep a light cone: n(n-1)/2 and one rescaling, for n = 4 and 5
 Motions that keep positive operators: 7 of 7 possible for two levels, 17 of 37 for three
 The space: commutators, kept form and interval, kept point and all directions, for three curvatures
 Two parts with two levels: the same commutators for three curvatures
+
+[broken/check.py]
+no wave: curvature -1 everywhere, all 4 states of the pair survive
+wave: the curvature is as stated for 6 choices, Einstein's vacuum equations hold for alpha = 5/2,
+      exactly 1 state of the pair survives, with weights 4:1 in the two parts
+mass: the curvature is generic for 6 observers, and no state of the pair survives
+random: 20 numbers describe the curvature at a reading, and for 12 random choices no state survives
+light: the interval is the only quadratic form that vanishes on all light rays
+lost: 5 idle constraints never close in 40 tries, and the 4 that keep a light ray do
+All checks passed.
 
 [field/numerics.py]
 A. the closed expression
@@ -1096,4 +1180,4 @@ F. what Liouville's equation leaves over, at the points (0, t)
    to first order in the quanta N of mode 1 it is 8 N (cos 2t - cos t)
 PASS
 
-PASS: 50 Lean files, 557 standard-only axiom reports, 15 exact calculation scripts, 4 floating-point scripts.
+PASS: 62 Lean files, 607 standard-only axiom reports, 16 exact calculation scripts, 4 floating-point scripts.

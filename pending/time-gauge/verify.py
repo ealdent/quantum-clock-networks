@@ -69,7 +69,7 @@ EXPECTED = {
     "broken/Bundle.lean": 3,
     "broken/Motion.lean": 5,
     "broken/Wave.lean": 5,
-    "broken/Kept.lean": 2,
+    "broken/Kept.lean": 3,
     "broken/Seen.lean": 4,
     "broken/Frozen.lean": 4,
     "broken/Source.lean": 2,
