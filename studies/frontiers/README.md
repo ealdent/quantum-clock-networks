@@ -6,6 +6,10 @@ A clock bit can make **one ordering identifiable** in a stationary system. This 
 
 ## Can observers intervene?
 
+**Private choices alone leave a stationary explanation.** A shared, hidden shift of the starting time preserves every conserving prediction. With separate clock and meter preparations, [a finite list of questions](QUESTIONS.md) decides whether any stationary state can reproduce every permitted conversation on the specified hardware. In the two-level example [two agreement rates](NEAREST.md) suffice.
+
+[One fixed test](FRONTIER.md) reaches the best possible detection probability for the two uniform entangled sources, even against joint adaptive competitors. The observers can keep the results in reversible memories. [Choose the levels and threshold](DESIGN.md) to see the six-level optimum and how the error falls with increasing dimension.
+
 [Start with two observers](LINK_RECORDS.md). They can choose what to do after receiving clocks, before comparing them with meters. Their combined answer rules out every stationary preparation under a specific restriction on what connects the two deliveries. Try [changing the two records](../../explainer/index.html#review/links), [moving one memory level](../../explainer/index.html#review/carrier) or [undoing the readings](../../explainer/index.html#review/return). The [proof map and check command](../formal/README.md#independent-interventions) cover these extensions separately from the original frontier inventory.
 
 ## Start with three labs
