@@ -17377,7 +17377,9 @@ In A the flags read `111000`. In B they read `110000`. A lit flag lets the resid
 
 ### What can I check here?
 
-The banks disagree at cell 3. Compare the flags at cells 2 and 3 in each bank. **B has the break** there. The [couplings](../../explainer/index.html#emergence/787) force a single mismatch and the same underlying lamps in both banks. They leave two ways to pair the records. This small comparison identifies which way the apparatus is paired. It never uses an earlier or later label.
+The banks disagree at cell 3. Compare the flags at cells 2 and 3 in each bank. **B has the break ending at cell 3.** Its flags change from 1 to 0 where that bond requires them to agree. A has its break one cell further around the ring. The [couplings](../../explainer/index.html#emergence/787) force a single mismatch and the same underlying lamps in both banks. They leave two ways to pair the records. This small comparison identifies which way the apparatus is paired. It never uses an earlier or later label.
+
+Here A alone determines B’s lamp answers and one more. We can point to the less informative bank without first deciding that the resident used to occupy it.
 
 Now ask *was the third answer new to me?* An answer counts as new relative to another report if I can reconstruct that report, it left both answers possible, and mine rules one out. Count the lamp patterns that give precisely the observed pads, marks and parity in both banks.
 
@@ -17394,6 +17396,7 @@ The top and bottom rows are **both** local neighbours of the bold row. All three
 * [Derive a match without names](../../explainer/index.html#emergence/781), [read the result locally](../../explainer/index.html#emergence/783) and [ask what the old device alone could have shown](../../explainer/index.html#emergence/785).
 * [Build the two banks](../../explainer/index.html#emergence/787) and [check the full energy calculation](../../explainer/index.html#emergence/788).
 * [Vary the proposed chance of learning](../../explainer/index.html#emergence/789), then [try to distinguish the pairings with two copies](../../explainer/index.html#emergence/792).
+* [Add more banks](../../explainer/index.html#emergence/796), [test whether any answers remain unknown](../../explainer/index.html#emergence/797) and [find the smallest joint measurement](../../explainer/index.html#emergence/798).
 * [Replace exact consistency with an energy test](../../explainer/index.html#emergence/793), [check its limits](../../explainer/index.html#emergence/795) or [compare related work](../../explainer/index.html#literature/48).
 
 **Files** [ClockOverlapExample.lean](ClockOverlapExample.lean) · [ClockOverlapOperational.lean](ClockOverlapOperational.lean)
@@ -17783,4 +17786,150 @@ Take any proper subset of lamp positions and inspect even the interaction terms 
 
 The [exact equations](../../explainer/index.html#emergence/783) force a record with no state selection. The [energy implementation](../../explainer/index.html#emergence/794) trades those equations for a testable restriction on the state. A [pair of notebooks](../../explainer/index.html#emergence/787) can even identify its own relative alignment. Yet in the [six-cell experiment](../../explainer/index.html#emergence/780), the very same oriented record is compatible with having learned an answer, having known it already, and never having moved. A stronger proposal would have to explain which *present observable* differs between those accounts and why its value tracks occupation. Adding another faithful copy of the present evidence leaves that question open.
 
+[Can more records settle the matter?](../../explainer/index.html#emergence/796) The final experiment lets the resident compare a whole stack of banks.
+
 **Files** [ClockOverlapPointer.lean](ClockOverlapPointer.lean) · [ClockOverlapLayer.lean](ClockOverlapLayer.lean) · [ClockOverlapAnyCell.lean](ClockOverlapAnyCell.lean) · [ClockOverlapJoint.lean](ClockOverlapJoint.lean) · [ClockOverlapStationary.lean](ClockOverlapStationary.lean) · [check_clock_overlap.py](check_clock_overlap.py)
+
+## 796. Would a longer record settle the question?
+
+**A line of six notebooks can determine every lamp on a six-cell ring.** It still needs no event in which a resident comes to know one. This is a stronger test than comparing [two records](../../explainer/index.html#emergence/780). We can derive the alignment of an arbitrarily long collection of banks from short local comparisons.
+
+### Add one symmetric check
+
+Place any number of banks side by side. Their positions are spatial. Apply the [same two-bank rules](../../explainer/index.html#emergence/787) to every neighbouring pair. Even if two adjacent banks satisfy every pair comparison, a third bank could simply repeat the first. [Both choices are allowed](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.choices).
+
+At each cell look across three adjacent banks. Forbid `010` and `101` in the three flags there. In words, the site of disagreement cannot be the same on both sides of the middle bank. Turning the line around leaves the check unchanged. It uses neither a direction of travel nor a name shared by the three banks.
+
+Each pair has just one disagreement, and its location fixes the entire partner once a full physical bank is specified. So the new check is [equivalent to ruling out immediate return](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.distinct). It forces the two pairs to [agree on their relative orientation](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.agree). Over the whole line, [every interface has the same sign](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.shared). The lamps and pads [agree throughout](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.same_world).
+
+### How much of the stack is specified?
+
+* Fix one complete physical bank at **any** position. [Exactly two aligned layouts](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.either_side) contain it, one of each sign.
+* Fix any adjacent legal pair anywhere. There is [exactly one completion](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.every_pair). This statement uses the physical entries of that pair, including hidden ones. Two visible reports can leave many possible lamps.
+* Add the [pair costs](../../explainer/index.html#emergence/788) and one unit per forbidden triple. [Minimum cost zero](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.minimum) is equivalent to the local checks. [Both signs occur at that minimum](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.achieved).
+
+A convenient formula lists the banks as successive powers of a permutation. [The formula follows from the comparisons](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.local_iff). The exponent is a distance along the array. No part of the apparatus counts those powers. The extra triple test matters. Without it the local pairings alone need not continue in one direction.
+
+[How much can the resident learn from the entire array?](../../explainer/index.html#emergence/797) And [how many banks would a quantum comparison have to involve?](../../explainer/index.html#emergence/798)
+
+**Files** [ClockOverlapTriple.lean](ClockOverlapTriple.lean) · [ClockOverlapLine.lean](ClockOverlapLine.lean) · [ClockOverlapAnchor.lean](ClockOverlapAnchor.lean) · [ClockOverlapStackLaw.lean](ClockOverlapStackLaw.lean)
+
+## 797. How many banks suffice to answer every lamp question?
+
+Take $n$ cells per bank. The resident can read all the visible notebooks at once, including their parity bits. It has no direct access to a lamp or relay.
+
+**Exactly $n$ banks are needed to guarantee every lamp answer.** With fewer, there is always a possible layout hiding at least two lamps. A lucky layout can reveal all the answers much sooner. Without using parity, the guarantee takes $n+1$ banks.
+
+### Why is the threshold so sharp?
+
+The mismatched site lies one cell further around the ring at each interface. This [follows from the flags](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.progression). [The first $n$ such positions are distinct](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.separate). Each of those sites has a lit flag in one of the two banks.
+
+* In $n$ banks there are $n-1$ interfaces. [At most one lamp can be missed](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.covers). Parity resolves that one. Lean checks that equal visible stacks [force the same complete lamp pattern and pads](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.knows_all).
+* In $n+1$ banks, [every lamp occurs under a lit flag](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.direct).
+* For tight examples put the all-dark pattern at one end. Add the patterns with one leading flag lit, then two, and so on. With $n$ banks [one flag position stays dark everywhere](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.no_direct). With fewer [two lamps can reverse together](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.hidden). The whole stack, including every parity bit, looks identical. [Both alternatives have physical realizations](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.varies).
+
+### A specific answer that might be new
+
+Lower the bank count to five on the six-cell ring. Compare three stacks of leading ones. The numbers below are counts of lit flags **at different spatial positions**.
+
+| Flag counts across the five banks | What the resident knows |
+| --- | --- |
+| 0, 1, 2, 3, 4 | Lamps 1 through 4. Parity leaves two possibilities for 5 and 6. |
+| **1, 2, 3, 4, 5** | All six lamps. Parity gives answer 6. |
+| 2, 3, 4, 5, 6 | All six lamps directly. |
+
+In the middle stack, was answer 5 new? Relative to the first it was. Relative to the last it was already known. The orientation is identical. This uses the [exact joint knowledge test](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.acquisition), including reconstruction of the poorer report. The [general theorem](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.new_answer) gives this ambiguity precisely when there are at least two banks and fewer banks than lamps. At or above the threshold every valid proposed earlier stack [already knew every lamp](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.saturated).
+
+These comparisons concern alternative configurations of the same design with fixed lamp values. Translating the *whole* array is a [much stronger physical demand](../../explainer/index.html#emergence/798) than comparing a single pair.
+
+**Files** [ClockOverlapOffsets.lean](ClockOverlapOffsets.lean) · [ClockOverlapCoverage.lean](ClockOverlapCoverage.lean) · [ClockOverlapThreshold.lean](ClockOverlapThreshold.lean) · [ClockOverlapAllBanks.lean](ClockOverlapAllBanks.lean) · [ClockOverlapAlternatives.lean](ClockOverlapAlternatives.lean)
+
+## 798. What does redundancy cost a local interaction?
+
+Use six banks with six cells each. Suppose the alignment checks hold exactly. A single measurement involving **any four banks**, even with complete access to their hidden registers, cannot distinguish a coherent superposition of aligned stacks from an ordinary lottery over those stacks with the same weights. Five banks can suffice.
+
+### Why four are insufficient
+
+Two distinct aligned stacks with the same orientation [differ at every bank](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.same_direction). A single common physical bank would fix both layouts. For opposite orientations, suppose they agree somewhere. At the next bank one layout differs in a particular column. The other cannot differ in that column until it has gone the other way around the ring. Lean proves [any two agreements less than $n$ positions apart force equality everywhere](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.nearby).
+
+In a longer line the alignments can meet again. At distance $n$ **every flag is complemented** [in either orientation](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.both_ways), with pads and the other independent coordinates fixed. At $2n$ the complete bank repeats. For $m\ge2$ banks of $n\ge2$ cells each, the fewest banks in which two distinct valid stacks can differ is
+
+$$D=m-\lceil m/n\rceil.$$
+
+The ceiling counts the blocks of up to $n$ banks. Each permits [at most one agreement](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.agreement_limit). Opposite layouts agreeing at an end bank [attain the count](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.exact_count). On six cells, stacks of six, seven and eight banks have minimum distances five, five and six.
+
+### Why this is a measurement limit
+
+A term supported on selected banks acts as the identity elsewhere. Its matrix element between two stacks vanishes if an untouched bank differs. For fewer than $D$ banks [all off-diagonal entries between valid stacks vanish](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.no_coupling). The conclusion [survives a sum of terms](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.total) even if together they cover every bank. This is a restriction on each term's support. It need not hold for a product of many measurements.
+
+* For a wave on valid stacks, the [exact expectation](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.dephase) uses only the probabilities of individual stacks. [Arbitrary phases are invisible](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.invisible) to this class of tests.
+* For the [converse](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.tight), take two closest stacks. Compare their two patterns on the $D$ differing banks with a Hermitian exchange matrix and act as identity elsewhere. The [off-diagonal entry is one](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.element_entry). Constructive and destructive superpositions of that pair can now give different expectations.
+
+The converse counts whole banks. It gives no claim that the required joint exchange is a nearest-neighbour gate or is available from the visible flags. A physical term may still connect aligned configurations to faulty ones. [How much can those extra amplitudes reveal?](../../explainer/index.html#emergence/799)
+
+**Files** [ClockOverlapSpacing.lean](ClockOverlapSpacing.lean) · [ClockOverlapSeparation.lean](ClockOverlapSeparation.lean) · [ClockOverlapRecurrence.lean](ClockOverlapRecurrence.lean) · [ClockOverlapDistance.lean](ClockOverlapDistance.lean) · [ClockOverlapMeasurement.lean](ClockOverlapMeasurement.lean)
+
+## 799. Does a small alignment error ruin the limit?
+
+Suppose a full check would find an invalid stack with probability at most 1%. A yes/no measurement on four of the six banks can then disagree with the following classical model by **at most ten percentage points**.
+
+1. Keep the weights of the valid stacks and discard the faulty ones.
+2. Divide by the total retained weight so the remaining weights sum to one.
+3. Use this same lottery for every proposed test. For each stack use that test's acceptance probability on the stack.
+
+The 1% is a bound on **any failure in the whole array**. It is stronger than a 1% bound on each separate check. The measurement may be coherent. The faulty component may also be coherent.
+
+### The square root matters
+
+Let $f$ be a normalized wave, $u$ its restriction to valid stacks and $p=\|u\|^2>0$. For any tested effect $A$ write $E(x)=\langle x,Ax\rangle$. Our only probability condition is $0\le E(x)\le\|x\|^2$ for every input. By [locality](../../explainer/index.html#emergence/798), $E(u)/p$ is the classical prediction above for every test involving fewer than $D$ banks.
+
+For two vectors $x,y$ of equal squared length $a$ and nonnegative real overlap $b$, [the probability inequality](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.probability_bound) gives
+
+$$\big(E(x)-E(y)\big)^2\le a^2-b^2.$$
+
+To see why, bound the acceptance weight on $(r+1)x+(r-1)y$ by its squared length, and the weight with $x,y$ exchanged by zero from below. Subtraction cancels the cross terms of the effect. The resulting [quadratic inequality](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.parabola) holds for every real $r$. Substitute $r=(E(x)-E(y))/(a+b)$ when $a+b>0$.
+
+Use $x=\sqrt p\, f$ and $y=u$. Then $a=p$ and $b=p\sqrt p$. Divide by $p^2$ for the [squared error](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.error_sq), or take the [absolute error](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.tolerance),
+
+$$\left|E(f)-E(u)/p\right|\le\sqrt{1-p}.$$
+
+### Can an individual test reach the bound?
+
+Yes. Take one valid stack and a faulty one differing in a single bank. Use amplitudes $\sqrt p,\sqrt{1-p}$. On the two alternatives of that bank, the [matrix example](../../explainer/index.html#check/time/check_clock_stacks) tests the projector
+
+$$\frac12\begin{pmatrix}1-\sqrt{1-p}&\sqrt p\\ \sqrt p&1+\sqrt{1-p}\end{pmatrix}.$$
+
+At $p=0.99$ the lottery predicts 45% and the superposition gives 55%. The program also tests three other error levels. The inequality is proved in Lean. The example is an explicit two-by-two calculation. A [separate energy question](../../explainer/index.html#emergence/800) asks what it would cost to select such a coherent state.
+
+**Files** [ClockOverlapQuadratic.lean](ClockOverlapQuadratic.lean) · [ClockOverlapEffect.lean](ClockOverlapEffect.lean) · [ClockOverlapLeakage.lean](ClockOverlapLeakage.lean)
+
+## 800. Can a local energy select a coherent, perfectly aligned stack?
+
+**There is a tradeoff.** On six aligned banks of six cells each, give each interaction access to at most four banks. A state supported on several valid stacks cannot be separated from every orthogonal state by a positive energy gap. Small probabilities of invalid stacks permit a small gap. This conclusion uses no evolution or assumption about continuity of a subject.
+
+### Specify the energy test
+
+Subtract the ground energy from a Hermitian operator $H$. Write $f$ for a normalized ground wave, $\Delta$ for its gap to every orthogonal direction and $W$ for an upper energy bound. The [Lean hypotheses](../../explainer/index.html#source/studies/formal/ClockOverlapIsolation.lean) require the following inequalities for every vector $x$, including unnormalized inputs,
+
+$$\Delta\big(\|x\|^2-|\langle f,x\rangle|^2\big)\le \langle x,Hx\rangle
+\le W\big(\|x\|^2-|\langle f,x\rangle|^2\big).$$
+
+Let $p>0$ be the total probability of valid stacks. Suppose no individual valid stack has probability greater than $r$. For a sum of terms each involving fewer than [the minimum distance](../../explainer/index.html#emergence/798) in banks, [Lean gives](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.isolation)
+
+$$\Delta(1-r)\le W(1-p).$$
+
+Restrict the wave to valid stacks. The upper energy bound on this part is $Wp(1-p)$. Its energy is also a [weighted sum of the individual stack energies](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.price). Each of those is at least $\Delta(1-r)$. Cancel $p$. At $p=1$ with more than one populated stack the [gap must vanish](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.pure_limit).
+
+### A sharper test for equal groups
+
+When the valid probability divides equally into two groups, reverse the sign of one group. The restricted wave now has [zero overlap with the original](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.sign_overlap). Its [energy is unchanged](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.sign_energy). This gives the stronger [balanced bound](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.balanced)
+
+$$\Delta\le W(1-p).$$
+
+With 99% valid weight the gap can be at most 1% of the energy range. A [five-bit example](../../explainer/index.html#check/time/check_clock_stacks) attains this ratio numerically. It fixes one bank and retains two specified physical words in each of the other five. Every term acts on at most four banks. Its ground probabilities are 49.5% on each of two opposite alignments and 1% on a faulty combination. This is a check on the restricted 32-dimensional device. We have no such attainment claim for the full physical basis.
+
+### What has the resident established?
+
+The [matching](../../explainer/index.html#emergence/781), the [visible bit](../../explainer/index.html#emergence/783), the [relative orientation](../../explainer/index.html#emergence/787) and the [long aligned layout](../../explainer/index.html#emergence/796) are all consequences of explicit local rules. A resident can verify differences between configurations and can have a report that determines a poorer one. The proof also identifies exactly when there are [no unknown lamp answers left](../../explainer/index.html#emergence/797). Neither a unique layout nor its coherent superposition says that the resident successively occupied its banks. A proposed physical account of that event must predict some difference in accessible evidence beyond the alignment itself.
+
+**Files** [ClockOverlapIsolation.lean](ClockOverlapIsolation.lean) · [ClockOverlapBalance.lean](ClockOverlapBalance.lean) · [check_clock_stacks.py](check_clock_stacks.py)
