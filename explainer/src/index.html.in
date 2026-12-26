@@ -44,6 +44,7 @@
     <a href="#overview" class="nav-top">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg> Overview
     </a>
+    <a class="nav-top" href="#review">What looks new? <span>↗</span></a>
     <a class="nav-top" href="#frontiers">New studies <span>↗</span></a>
     <p>Phase readout</p>
     <a href="#phase"><span>01</span> Trees and cycles</a>

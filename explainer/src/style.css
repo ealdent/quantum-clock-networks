@@ -725,7 +725,7 @@ video { display:block; width:100%; max-height:70vh; aspect-ratio:16/9; border-ra
   .direction-index span { display:block; margin-bottom:4px; }
 }
 
-/* The overview starts with a small, editable model of equation (5). */
+/* Editable model of equation (5). */
 .mask-lab {
   background:#eef3ea; color:var(--deep); border:1px solid #cfddce;
   border-radius:16px; padding:clamp(17px,2vw,28px); font-size:14px;
@@ -778,4 +778,47 @@ video { display:block; width:100%; max-height:70vh; aspect-ratio:16/9; border-ra
   .mask-controls button { padding:7px 9px; }
   .topic-row { grid-template-columns:20px 1fr; gap:9px; }
   .topic-row>b { display:none; }
+}
+
+/* The opening thought experiment keeps all four photos visible. */
+.opening { grid-template-columns:1.12fr 1fr; align-items:center; }
+.opening h1 { font-size:clamp(2.65rem,4.5vw,4.3rem); max-width:17ch; line-height:1.04; }
+.opening > *, .findings li > * { min-width:0; }
+.album { padding:clamp(18px,2.1vw,32px); background:var(--panel); border:1px solid #c8d9d0; border-radius:16px; }
+.album h2 { font-size:clamp(1.7rem,2.2vw,2rem); margin:0; }
+.album p { color:#385254; font-size:.94rem; line-height:1.48; margin:10px 0 14px; }
+.album a { font-size:.85rem; font-weight:600; }
+.photo-options { display:flex; background:#dae7df; padding:4px; border-radius:9px; }
+.photo-options button { flex:1; padding:7px 3px; font-size:.85rem; font-weight:600; border-radius:6px; }
+.photo-options button[aria-pressed=true] { background:var(--sea); color:white; }
+.photos { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(5px,.65vw,12px); margin:18px 0; }
+.snapshot { color:#607270; text-align:center; font:600 .73rem/1.4 var(--sans); border:1px dashed #93aaa2; border-radius:6px; padding:4px; }
+.snapshot svg { display:block; color:#456267; fill:#c3d5cf; background:#e2ebe5; width:100%; border-radius:3px; margin-bottom:6px; }
+.snapshot.on svg { background:#fcf3dd; color:#995117; fill:#ffcd54; }
+.snapshot.picked { background:white; color:var(--deep); border:1px solid var(--sea); box-shadow:0 0 0 1px var(--sea); }
+.snapshot.picked.on svg { background:#ffedc6; }
+.snapshot.picked.off svg { background:#cde2df; }
+.snapshot:not(.picked) svg { opacity:.6; }
+.album-result { display:flex; align-items:baseline; justify-content:space-between; gap:10px; border-top:1px solid #c8d9d0; padding-top:12px; }
+.album-result strong { color:var(--sea); font:500 1.96rem/1 var(--serif); }
+.album-result span { color:var(--sub); font-size:.84rem; }
+.album #photoLesson { min-height:3em; }
+.findings { padding:0; margin:26px 0 0; list-style:none; }
+.findings li { display:grid; grid-template-columns:1fr 1.55fr; gap:clamp(24px,4vw,70px); border-top:1px solid #c6d3cb; padding:24px 0; }
+.findings h3 { margin-top:8px; font-size:clamp(1.48rem,2vw,1.95rem); line-height:1.14; }
+.findings li p { margin:0 0 8px; font-size:.97rem; }
+.findings a { font-size:.9rem; font-weight:600; }
+.advances .resource-links { align-items:center; margin:0; padding-top:4px; padding-bottom:34px; border-top:none; }
+.discoveries, .hero+.hero { margin-top:clamp(40px,5vw,72px); }
+@media (max-width:760px) {
+  .opening { display:block; }
+  .opening h1 { font-size:clamp(2.32rem,8.8vw,3.65rem); }
+  .album { margin-top:25px; }
+  .album .photos { max-width:400px; margin-inline:auto; }
+  .album #photoLesson { min-height:0; }
+  .findings li { grid-template-columns:1fr; gap:12px; }
+}
+@media (max-width:420px) {
+  .snapshot { padding:2px; font-size:.63rem; }
+  .photo-options button { font-size:.76rem; }
 }

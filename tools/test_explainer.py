@@ -19,6 +19,9 @@ def scan_routes(page, supplements=False):
         report = page.evaluate(r"""async ([width, supplements]) => {
           const data = JSON.parse(document.getElementById("archive").textContent);
           const paths = new Map(["overview", "evidence", ...Object.keys(data.books)].map(k => [k, {}]));
+          for (const p of data.reviews) {
+            paths.set(p.route, {title:p.title, parts:{".tex pre":p.source}});
+          }
           for (const p of data.literature) {
             paths.set(p.route, {title:p.title, parts:{".tex pre":p.tex}});
           }
@@ -62,7 +65,8 @@ def scan_routes(page, supplements=False):
           const collect = root => root.querySelectorAll("a").forEach(a => links.add(a.getAttribute("href")));
           collect(document);
           let math = 0, figures = 0, rendered = 0;
-          const newViews = new Set(["overview","frontiers","evidence", ...data.frontiers.map(g=>g.route),
+          const newViews = new Set(["overview","frontiers","evidence", ...data.reviews.map(p=>p.route),
+            ...data.frontiers.map(g=>g.route),
             ...data.modules.filter(m=>m.parent).flatMap(m=>m.declarations.map(d=>"proof/"+d[0]))]);
           for (const [path, check] of paths) {
             if (supplements && !newViews.has(path) && !/^(note|case|source\/processed)\//.test(path)
@@ -111,6 +115,31 @@ def scan_routes(page, supplements=False):
             assert (DOC.parent / unquote(urlsplit(link).path)).is_file(), f"Missing file {link}"
         print(f"PASS: {width}px, {report['rendered']} views, {report['math']} equations, "
               f"{report['figures']} figures, local links and source comparisons", flush=True)
+
+
+def findings(page, goto):
+    find = page.locator
+    expect(find("#overview h1")).to_contain_text("Does time emerge")
+    expect(find("#photoRate")).to_have_text("0% on")
+    log = find(".snapshot").all_text_contents()
+    for mode, rate, count in (("on", 100, 2), ("all", 50, 4), ("off", 0, 2)):
+        find(f'[data-photos="{mode}"]').click()
+        expect(find("#photoRate")).to_have_text(f"{rate}% on")
+        expect(find(".snapshot.picked")).to_have_count(count)
+        assert log == find(".snapshot").all_text_contents()
+    find(".opening .primary").click()
+    expect(find("#chapters a[aria-current]")).to_have_attribute("href", "#review")
+    find('#detail .manuscript a[href="#proof/FourierTest.counterexample"]').click()
+    expect(find("#detail h1")).to_have_text("FourierTest.counterexample")
+    goto("library?q=Jozsa+Schlienz")
+    find('a.hit[href="#review/signals"]').click()
+    expect(find("#detail .manuscript mark").first).to_be_visible()
+    find('#detail nav a[href="#review/programming"]').click()
+    expect(find("#detail .manuscript math").first).to_be_visible()
+    find('#detail .manuscript a[href="#proof/ClockNetwork.ProgramPacking.sharp"]').click()
+    expect(find("#detail h1")).to_have_text("ClockNetwork.ProgramPacking.sharp")
+    goto("overview")
+    print("PASS: fixed photo selection, searchable assessments and linked Lean results", flush=True)
 
 
 def frontier_studies(page):
@@ -344,6 +373,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find(".summary-link")).to_have_count(14)
     expect(find("#networkScore")).to_have_text("0.603553")
     capture("overview")
+    findings(page, goto)
     frontier_studies(page)
     direction_paper(page, goto, capture)
     goto("overview")
@@ -2629,6 +2659,11 @@ def run(browser, url, screenshots, all_routes):
     page.set_viewport_size({"width": 390, "height": 844})
     goto("overview")
     capture("mobile")
+    find('[data-photos="all"]').click()
+    expect(find("#photoRate")).to_have_text("50% on")
+    goto("review/clocks")
+    expect(find("#detail .manuscript")).to_be_visible()
+    goto("overview")
     find(".menu").click()
     expect(find("#content")).to_have_attribute("inert", "")
     page.keyboard.press("Escape")

@@ -1287,7 +1287,7 @@
     for (const a of $$("#chapters a")) {
       a.removeAttribute("aria-current");
       const active = isLibrary ? (searchType === "media" ? "library?type=media" : "library") :
-        path.startsWith("literature") ? "literature" : path === "frontiers" ? path : k || screen.id;
+        path.startsWith("review") ? "review" : path.startsWith("literature") ? "literature" : path === "frontiers" ? path : k || screen.id;
       if (a.getAttribute("href") === "#" + active) {
         a.setAttribute("aria-current", "page");
         const rect = a.getBoundingClientRect();

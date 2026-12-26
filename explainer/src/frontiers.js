@@ -1,3 +1,51 @@
+// A classical illustration of selection in Sampling.md. The photos never change.
+function photoExperiment() {
+  const photos = ["off","on","on","off"];
+  const buttons = $$("[data-photos]");
+  $(".photos").innerHTML = photos.map((state,i) =>
+    `<div class="snapshot ${state}" role="img">
+      <svg viewBox="0 0 60 66" aria-hidden="true">
+        <path d="M30 0V14" stroke="currentColor" stroke-width="2"/>
+        <path d="M24 14h12v8H24z" fill="currentColor"/>
+        <circle cx="30" cy="33" r="11" stroke="currentColor" stroke-width="2"/>
+        ${state==="on" ? '<path d="M10 33h-6m12 14-5 5m19 1v6m14-12 5 5m1-19h6" stroke="currentColor" stroke-width="2"/>' : ""}
+      </svg>
+      <span>Log · ${state}</span>
+    </div>`).join("");
+  function select(mode) {
+    const selected = photos.filter(state => mode==="all" || state===mode);
+    buttons.forEach(b=>b.setAttribute("aria-pressed", b.dataset.photos===mode));
+    $$(".snapshot").forEach((el,i)=>{
+      const chosen = mode==="all" || photos[i]===mode;
+      el.classList.toggle("picked",chosen);
+      el.setAttribute("aria-label",`Photo ${i+1}, lamp and log ${photos[i]}, ${chosen?"selected":"excluded"}`);
+    });
+    $("#photoRate").textContent = (100*selected.filter(s=>s==="on").length/selected.length)+"% on";
+    $("#photoCount").textContent = selected.length+" of 4 photos";
+    $("#photoLesson").textContent = {
+      off:"Only the two dark lamps count. Try setting B.",
+      on:"Now every selected lamp is on. The log agrees. Did anything in the photos change?",
+      all:"Nothing changed in any photo. The clock just selected a different half of the collection."
+    }[mode];
+  }
+  buttons.forEach(b=>b.onclick=()=>select(b.dataset.photos));
+  select("off");
+}
+
+const reviewLabels = ["Findings", "Clocks", "Signals", "Detector proof", "Earlier problems"];
+function reviewPage(row) {
+  const {report} = row.target;
+  const nav = data.reviews.map((v,i)=> v===report ?
+    `<strong aria-current="page">${reviewLabels[i]}</strong>` : link(v.route,reviewLabels[i])).join("");
+  detail.innerHTML += `<div class="kicker">Research assessment · December 2026</div>
+    <h1>${esc(report.title)}</h1>
+    <nav class="resource-links" aria-label="Research assessments">${nav}</nav>
+    <article class="manuscript">${report.html}</article>
+    <details class="tex"><summary>Original text and equations</summary>${codeBlock(report.source)}</details>
+    <nav class="prev-next">${link("overview","← The main question")}${original(report.path,"Markdown")}${link("frontiers","All experiments →")}</nav>`;
+  wrapMath();
+}
+
 // This file runs inside the reader's closure. The response factors are from
 // Joint-test, eq. (5). Only their vanishing matters for a ranking.
 function maskExperiment() {
@@ -54,7 +102,12 @@ const inquiryGroups = [
 ];
 const inquiryTitles = new Map(data.frontiers.map(g => [g.id,g.short]));
 function prepareInquiries() {
+  photoExperiment();
   maskExperiment();
+  for (const report of data.reviews) {
+    add(report.route,"","guide",report.title,report.source,
+      "Novelty and open problems",{kind:"review",report});
+  }
   const panel = $("#chapters .nav-bottom");
   panel.insertAdjacentHTML("beforebegin", "<p>New studies</p>" + data.frontiers.map((g,i) =>
     `<a href="#${g.id}"><span>${15+i}</span> ${esc(g.short)}</a>`).join(""));
@@ -84,6 +137,7 @@ function inquiryMap() {
   detail.innerHTML += `<div class="kicker">Research map · Working results</div>
     <h1>Can a reading establish a history?</h1>
     <article class="manuscript"><p class="summary">A clock can tell us how to sort observations. A stronger test asks whether a physical intervention left a record that another observer can verify. The gap between these tests runs through the new studies.</p>
+    <p>${link("review","Which results look new?")} · ${link("review/clocks","What would show time emerges?")} · ${link("review/problems","Earlier open problems")}</p>
     <div class="scope"><h3>What appears new here?</h3>
     <ul>
       <li>${link("case/clock-emergence/1","Agreement without a sequence.")} Switch responses and distances between probes can agree on one ranking because both depend on the same fixed connections. A test of either one can miss that shared cause.</li>
@@ -170,6 +224,7 @@ function setReaderLimit() {
 
 function inquiry(row) {
   const {g,e,kind} = row.target;
+  if (kind==="review") return reviewPage(row);
   if (kind==="map") return inquiryMap();
   const paths = crossLinks[g.id];
   const pos = g.experiments.indexOf(e);

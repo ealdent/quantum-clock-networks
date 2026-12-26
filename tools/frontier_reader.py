@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import subprocess
 
+from scan_proofs import inventory
 from verify_frontiers import GROUPS, OUT, ROOT, SOURCES, digest, files, check_runs
 
 LABELS = {"clock-emergence": "Order without dates", "internal-observer": "Choice and audit",
@@ -16,6 +17,13 @@ LABELS = {"clock-emergence": "Order without dates", "internal-observer": "Choice
           "jt-autonomy": "Autonomous comparisons", "jt-memory": "Writing a memory",
           "jt-classical": "Keeping a record", "jt-capacity": "Limits on reading",
           "curve-information": "Information in signals"}
+
+
+REVIEWS = {OUT / filename: route for filename, route in (
+    ("REVIEW.md", "review"), ("CLOCK_PRIORITY.md", "review/clocks"),
+    ("SIGNAL_PRIORITY.md", "review/signals"), ("PROGRAMMING.md", "review/programming"),
+    ("EARLIER_PROBLEMS.md", "review/problems"),
+)}
 
 
 def route(key, runs):
@@ -46,17 +54,40 @@ def render_note(source, p, paths, runs):
         dest = (p.parent / base).resolve() if base else p
         if not dest.is_relative_to(ROOT) or not dest.is_file():
             raise ValueError(f"Unresolved note link: {p} {href}")
-        if dest.is_relative_to(SOURCES) and dest.relative_to(SOURCES).as_posix() in paths:
+        if dest in REVIEWS:
+            new = "#" + REVIEWS[dest]
+        elif dest == ROOT / "explainer/index.html" and fragment:
+            new = "#" + fragment
+        elif dest.is_relative_to(SOURCES) and dest.relative_to(SOURCES).as_posix() in paths:
             new = "#" + route(dest.relative_to(SOURCES).as_posix(), runs)
             if fragment:
                 new += "?section=" + fragment
         else:
             new = "../" + dest.relative_to(ROOT).as_posix()
+            if fragment:
+                new += "#" + fragment
         return 'href="' + html.escape(new, quote=True) + '"'
     body = re.sub(r'href="([^"]+)"', target, body)
     if re.search(r'<(?:embed|script|object|img|iframe|form|style|h1)\b| (?:on\w+|src)=', body, re.I):
         raise ValueError(f"Unexpected markup in {p}")
     return body
+
+
+def reviews(paths, runs):
+    for path, key in REVIEWS.items():
+        source = path.read_text()
+        body = render_note(source, path, paths, runs)
+        if key == "review":
+            report = inventory()
+            _, files, entries, names, *_ = report.splitlines()[-1].split("\t")
+            body += (f'<details class="proof-scan"><summary>Scan totals · {int(names):,} distinct names, '
+                     f'{int(entries):,} entries, {int(files):,} files</summary>'
+                     '<p>Each name counts once in inventory order. Tags overlap and describe '
+                     'name patterns only. The totals omit unindexed drafts.</p>'
+                     f'<pre>{html.escape(report)}</pre></details>')
+        yield dict(route=key, title=source.splitlines()[0].removeprefix("# "),
+                   source=source, html=body,
+                   path=path.relative_to(ROOT).as_posix())
 
 
 def include(data):
@@ -66,6 +97,7 @@ def include(data):
         raise ValueError("Supplement sources changed. Verify before rebuilding the guide.")
     runs = json.loads((OUT/"checks.json").read_text())
     check_runs(paths, runs)
+    data["reviews"] = list(reviews(paths, runs))
     groups = {g["id"]:g for name in ("observers", "gravity", "signals")
               for g in json.loads((OUT/(name+".json")).read_text())}
     data["frontiers"] = [groups[k] for k in GROUPS]
