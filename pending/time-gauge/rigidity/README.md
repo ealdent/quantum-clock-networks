@@ -35,6 +35,8 @@ If a frame makes a constraint free, its block between readings $l$ and $k$ is $h
 
 The test is necessary and not sufficient. A frame frees a constraint exactly when it turns every block between different readings into a number times the frame and every block at one reading into one system matrix plus a number (`freed_iff`). A system matrix present at one of two readings passes the loop test and has no frame (`switched_loop`, `switched_not_free`).
 
+For blocks between different readings the test is the balance of a gain graph. That a graph whose closed walks all have product one can have every gain removed is a lemma that Cavaleri and Donno, [arXiv:2111.12428](https://arxiv.org/abs/2111.12428), refer to Zaslavsky (1989). The blocks at one reading are outside that theory.
+
 On a line of readings the test is empty: invertible neighbouring blocks always have the required form, and every closed walk by single steps gives a number (`line`, `line_loop`). The [JT clock](../jt/README.md) is this case.
 
 ## The ideal clock
@@ -57,7 +59,7 @@ For levels $0,\dots,N-1$ and the dial of phase states, the clock matrix element 
 
 ## Limits
 
-- The theorem assumes the dial is given. Without a dial the split is not unique, as the [spectrum](../spectrum/README.md) examples show.
+- The theorem assumes the dial is given. Without a dial the split is not unique, as the [spectrum](../spectrum/README.md) examples show. Riakhovskiy, [Zenodo record 24421506](https://zenodo.org/records/24421506), counts the splits that remain.
 - It assumes the constraint is exactly free in both descriptions. Nothing is proved about approximate freedom.
 - The step from the ring identity to differential operators is not formalized.
-- No earlier statement of the theorem was found. The nearest is Appendix A.2 of Rijavec, [arXiv:2204.11740](https://arxiv.org/abs/2204.11740), for an ideal clock and a hypothesis on states. See the [check of prior work](../prior/README.md).
+- No earlier statement of the theorem was found. The nearest is Appendix A.2 of Rijavec, [arXiv:2204.11740](https://arxiv.org/abs/2204.11740), for an ideal clock and a hypothesis on states. See the [check of prior work](../prior/README.md). The core of the proof, that the frames are fixed along a tree of a connected graph, is in print for angles in Singer, [arXiv:0905.3174](https://arxiv.org/abs/0905.3174).

@@ -36,7 +36,7 @@ The pointer result is the first place where data pin the dynamics. A system with
 
 Not claimed: that transition probabilities and the four-amplitude relations are a complete set of invariants for pointer frames.
 
-The classification by loop products is the usual description of a connection on a circle. For histories of a clock it is Theorem III.1 of Churilov, [arXiv:2608.05748](https://arxiv.org/abs/2608.05748): "two cyclic protocols are gauge equivalent if and only if their monodromies are unitarily conjugate". See the [check of prior work](../prior/README.md).
+The classification by loop products is the usual description of a connection on a circle. For histories of a clock it is Theorem III.1 of Churilov, [arXiv:2608.05748](https://arxiv.org/abs/2608.05748): "two cyclic protocols are gauge equivalent if and only if their monodromies are unitarily conjugate". For a graph of any shape and any group it is Theorem 3.3 of Cavaleri and Donno, [arXiv:2111.12428](https://arxiv.org/abs/2111.12428), on gain graphs. See the [check of prior work](../prior/README.md).
 
 ## Checks
 
