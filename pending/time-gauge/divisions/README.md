@@ -1,0 +1,120 @@
+# How many divisions keep a clock free of interaction?
+
+26 December 2026 · Research notes · Unreviewed, with Lean checks
+
+**Riakhovskiy's count is now checked in Lean.** Take a constraint that is a clock energy plus an energy of the rest, with no dial. The divisions into clock and rest that keep it of that form, with the same spectra for the two parts, are told apart by the Schmidt coefficients in each block of the physical space. These numbers fill a set of dimension
+
+$$(B-1)+\sum_e\big(\min(m_e,n_{-e})-1\big).$$
+
+Here $m_e$ clock levels have energy $e$, $n_{-e}$ levels of the rest have energy $-e$, and $B$ counts the energies $e$ that have both. The statement and the route of the proof are Riakhovskiy's, [Zenodo record 24421506](https://zenodo.org/records/24421506). This note adds the formal proof and nothing to the physics. One theorem, [Divisions](Divisions.lean) `classification`, states the result whole: for a physical vector of length one, the admissible divisions up to equivalence correspond one to one to the labels.
+
+Part of [Which part of a quantum clock fixes the history?](../README.md)
+
+## The statement
+
+The clock has the energy operator $H_c$, the rest has $H_r$, and the constraint is $C=H_c\otimes 1+1\otimes H_r$. A vector is physical if $C$ sends it to zero. Clock levels of energy $e$ pair with levels of the rest of energy $-e$, and a physical vector is a sum over $e$ of vectors of these blocks. The vector of block $e$ is a matrix of coefficients with $m_e$ rows and $n_{-e}$ columns.
+
+Another division is the first one moved by a unitary $W$. Riakhovskiy calls it admissible if $C$ is again a clock part plus a part of the rest, with the spectra of $H_c$ and $H_r$. The argument has three steps.
+
+1. **Which divisions.** The admissible divisions are those moved by a unitary $M$ that commutes with $C$, up to separate changes of basis of clock and rest. Describing the physical vector $\Omega$ in the division moved by $M$ is describing $M^\dagger\Omega$ in the first one. Every physical vector of length one arises in this way.
+2. **Which of them differ.** Two divisions are the same for physics if a unitary on the clock times a unitary on the rest, commuting with $C$, exchanges the two vectors. Such a unitary acts on block $e$ by a unitary on its rows and a unitary on its columns. Two vectors are exchanged exactly when every block has the same Schmidt coefficients.
+3. **How many numbers.** Block $e$ has $r_e=\min(m_e,n_{-e})$ Schmidt coefficients. Their squares, over all blocks, add to one and are otherwise free.
+
+## Results
+
+| Statement | Lean |
+|---|---|
+| If the constraint, seen from the division moved by $W$, is $g\otimes1+1\otimes h$ with $g$, $h$ Hermitian and of the spectra of $H_c$, $H_r$, then $W=M\,(u\otimes v)$ with $u$, $v$ unitary and $M$ a unitary that commutes with $C$. | [Splits](Splits.lean) `admissible` |
+| A unitary that commutes with $C$ leaves $C$ as it is. | `admissible_of_commutes` |
+| For unitary $u$ and $v$, $u\otimes v$ commutes with $C$ exactly when $u$ commutes with $H_c$ and $v$ with $H_r$. | `product_iff` |
+| For energies that are diagonal, a unitary that commutes with $C$ carries any physical vector of length one to any other. | `reach`, `reach_pairs` |
+| On the matrix of coefficients $\Psi$, $u\otimes v$ acts as $u\,\Psi\,v^{T}$ and $C$ as $H_c\Psi+\Psi H_r^{T}$. | `coefficients`, `constraint_coefficients` |
+| With levels grouped by energy, the physical vectors are the matrices of coefficients made of blocks. | [Kernel](Kernel.lean) `physical_iff` |
+| A change of basis of one part commutes with its energy exactly when it is made of blocks. It is unitary exactly when every block is. | `commutes_iff`, `unitary_blocks` |
+| Unitaries on clock and on rest that commute with the two energies exchange two physical vectors exactly when, in every block, the two differ by a unitary on either side. | `local_iff` |
+| The squared length of a physical vector is the sum of the weights of its blocks. | `length` |
+| If $AA^\dagger=BB^\dagger$ then $A=BV$ for a unitary $V$. | [Gram](Gram.lean) `right` |
+| Two vectors of a block differ by a unitary on either side exactly when $AA^\dagger$ and $BB^\dagger$ have the same characteristic polynomial. | [Schmidt](Schmidt.lean) `same_iff` |
+| Every vector of a block is carried by such unitaries to a diagonal form with $\min(m,n)$ squared coefficients, nonnegative and from the largest down. The form is unique. | `normal`, `diag_injective` |
+| Such unitaries keep the weight of a block, and the weight is the sum of the squared coefficients. | `weight_eq`, `diag_weight` |
+| Every physical vector of length one has exactly one label. Every label belongs to such a vector. Two vectors are exchanged block by block exactly when their labels agree. | [Orbits](Orbits.lean) `label`, `model_normalized`, `same_iff_label` |
+| The labels span a flat set of dimension $\sum_e r_e-1$. | [Family](Family.lean) `dimension` |
+| **That number is $(B-1)+\sum_e(r_e-1)$.** | `count`, [Orbits](Orbits.lean) `count` |
+| With two or more blocks that are not empty it is at least one. For two blocks of one level each it is one. | `count_pos`, [Family](Family.lean) `two_levels` |
+| Every admissible division has a label. A division with a label is admissible. | [Divisions](Divisions.lean) `has_label`, `admissible_of_label` |
+| Equivalent divisions have the same label, and divisions with the same label are equivalent. | `label_eq`, `equivalent_of_label` |
+| Every label belongs to an admissible division. | `label_reached` |
+| **For a physical vector of length one: every admissible division has exactly one label, two divisions are equivalent exactly when their labels agree, every label belongs to a division, and the labels span a flat set of dimension $(B-1)+\sum_e(r_e-1)$.** | `classification` |
+
+## What the count measures
+
+A **label** lists, for each block, the squares of its Schmidt coefficients from the largest down. They are nonnegative and all of them together add to one. In Riakhovskiy's terms the label of block $e$ is the weight $w_e$ times the squared Schmidt coefficients of the normalized $\psi_e$. By [Divisions](Divisions.lean) `classification`, the divisions that differ correspond one to one to the labels.
+
+The labels form a polytope. Its dimension is that of the smallest flat set that contains it, which is $\sum_e r_e-1$. A block that is not empty contributes $1+(r_e-1)$ to the sum, and that gives $(B-1)+\sum_e(r_e-1)$. Riakhovskiy states the count for a generic vector. In this form no such condition is needed, because the number is the dimension of the whole set of labels.
+
+To show the dimension, [Family](Family.lean) takes one label with every coefficient positive and every step down strict. From it one can move a little in any direction whose entries add to zero and still have a label (`ker_le`). Differences of labels add to zero (`span_le`). So the directions spanned by the labels are exactly those that add to zero, one fewer than the number of coefficients.
+
+## The joined theorem
+
+The steps are about two kinds of objects. [Splits](Splits.lean) is about operators on pairs of levels. [Kernel](Kernel.lean) and [Orbits](Orbits.lean) are about matrices of coefficients. [Divisions](Divisions.lean) joins them. The clock has $m_e$ levels of energy $\varepsilon_e$ and the rest has $n_e$ levels of energy $-\varepsilon_e$, for distinct numbers $\varepsilon_e$, and $\Omega$ is a physical vector of length one. Three definitions state the result.
+
+- **Admissible.** A unitary $W$ is admissible if $W^\dagger CW=g\otimes1+1\otimes h$ for Hermitian $g$ and $h$ with the characteristic polynomials of $H_c$ and $H_r$. This is Riakhovskiy's condition.
+- **The label of a division.** $W$ has the label $s$ if $W=M\,(u\otimes v)$, with $u$ and $v$ unitary and $M$ a unitary that commutes with $C$, and $M$ carries the vector with label $s$ to $\Omega$. Seen from the division, $\Omega$ is $W^\dagger\Omega$, and that is the vector with label $s$ after the changes of basis $u^\dagger$ and $v^\dagger$ of clock and rest.
+- **Equivalent.** $W_1$ and $W_2$ are equivalent for $\Omega$ if a unitary $U$ commutes with $C$, sends $\Omega$ to itself times a phase, and carries the first division to the second. The last condition is $UW_1=W_2\,(u\otimes v)$ for unitary $u$ and $v$: $U$ takes the clock of the first division to the clock of the second, and the rest to the rest.
+
+> **`classification`.** Every admissible division has exactly one label. Two divisions are equivalent exactly when their labels agree. Every label belongs to an admissible division. The labels span a flat set of dimension $(B-1)+\sum_e(r_e-1)$.
+
+Riakhovskiy states the equivalence as "unitaries preserving $C$, $\tau_0$ and $\Omega$ up to a phase", and the proof says that "the inequivalent splits correspond to orbits of unit vectors" of the physical space under the unitaries of clock and rest that commute with $C$. Those are the vectors $M^\dagger\Omega$ in the first division. The definition here speaks of the two divisions themselves. It is this note's reading of the source. `label_eq` and `equivalent_of_label` show that it gives the same classes as the orbits.
+
+The proof only puts earlier statements together. By `admissible`, $W=M\,(u\otimes v)$. The vector $M^\dagger\Omega$ is physical and of length one, so it is made of blocks (`physical_iff`) and has a label (`label`). By `local_iff` the unitaries of the blocks are a unitary of the clock and one of the rest, and these go into $M$. If $U$ makes two divisions equivalent, $M_2^\dagger UM_1$ is a unitary of the clock times one of the rest and commutes with $C$. By `product_iff` each factor commutes with its own energy, so it acts block by block and keeps the label. For the third part, `reach_pairs` gives a symmetry that carries the vector with a given label to $\Omega$.
+
+## Where the proof departs from the source
+
+Riakhovskiy's proof refers to the Schmidt decomposition of each block. The Mathlib used here has the spectral theorem for Hermitian matrices and no singular value decomposition. Two facts take its place.
+
+- If $AA^\dagger=BB^\dagger$ then $A=BV$ for a unitary $V$. The maps $x\mapsto A^\dagger x$ and $x\mapsto B^\dagger x$ give every vector the same length. So one is the other followed by a map that keeps lengths on the range, and such a map extends to a unitary of the whole space.
+- Hermitian matrices with the same characteristic polynomial differ by a unitary change of basis. Mathlib lists eigenvalues from the largest down, so equal polynomials give equal lists.
+
+If $AA^\dagger$ and $BB^\dagger$ have the same characteristic polynomial, the second fact gives $BB^\dagger=(UA)(UA)^\dagger$ and the first gives $B=UAV$. The diagonal form takes the eigenvalues of $AA^\dagger$ when the block has no more rows than columns and those of $A^\dagger A$ otherwise.
+
+The first fact also gives step 1. Put the two physical vectors beside the basis vectors that lie outside the physical space. The two arrangements have the same products, so a unitary carries one to the other. It fixes the basis vectors outside the physical space and so commutes with the constraint (`reach`).
+
+## The example with two levels
+
+Give the clock the levels $0$ and $1$ and the rest the levels $0$ and $-1$. The blocks are $|00\rangle$ and $|11\rangle$ with one level each, so $B=2$, $r_e=1$ and the count is one. A label is the pair of weights. The vector $\tfrac35|00\rangle+\tfrac45|11\rangle$ of the [spectrum](../spectrum/README.md) note has the label $(9/25,\,16/25)$ and $|00\rangle$ has $(1,0)$. The unitary of [Commutant](../spectrum/Commutant.lean) `freezes` carries the first to the second and commutes with the constraint, so it is a change of division. The weights of block $00$ are $9/25$ and $1$. By `weight_eq` no symmetry that respects the division changes a weight, in line with `not_local`. In the terms of `classification`, taken by hand for this example: for the first vector the first division has the label $(9/25,\,16/25)$, and the division moved by the inverse of that unitary has the label $(1,0)$. The labels differ, so no symmetry of the constraint that keeps the vector carries one division to the other.
+
+## Checks
+
+[check.py](check.py) uses fractions only.
+
+- For the 16 block shapes up to four by four, the symmetries move a typical vector in $2mn-\min(m,n)$ real directions. This is a second route to the count. The unit vectors of all blocks have $2\sum_e m_en_{-e}-1$ real dimensions, and taking away the directions along the orbits leaves $(B-1)+\sum_e(r_e-1)$ in all 819 lists of up to three blocks.
+- For 84 polytopes of labels the corners are affinely independent, so the dimension is the count.
+- 27 random vectors keep the traces of all powers of $AA^\dagger$ when moved by exact unitaries, and 9 diagonal vectors moved in the same way give back their coefficients.
+- The two labels of the example differ.
+
+## What this does and does not show
+
+- It confirms Lemma 1 and Proposition 1 of Riakhovskiy's note in the forms of the table. The note is a preprint on Zenodo and is not peer reviewed. The check covers its mathematics for two parts in finite dimension, which is the case the note treats.
+- One theorem, `classification`, says that divisions up to equivalence correspond to labels. It joins the rows about operators on pairs of levels with the rows about matrices of coefficients. It holds for every physical vector of length one, with no condition that the vector be generic.
+- In [Kernel](Kernel.lean), in `reach` and in `classification` the energies are diagonal, with levels grouped by energy. A Hermitian operator has such a basis by the spectral theorem. That step is not restated. `admissible` holds for any Hermitian $H_c$ and $H_r$, and `product_iff` for any matrices.
+- The dimension is that of the flat set spanned by the labels. That vectors near one another have labels near one another, and the reverse, is not formalized. The check script counts the directions along a typical orbit instead, and the two agree.
+- Riakhovskiy's remark that the rest changes relative to the clock only if two blocks carry weight is not formalized. Only its use is: two blocks give a count of at least one.
+- The spectra of the two parts are held fixed, as in the source. The [spectrum](../spectrum/README.md) note has six levels that split into clock and rest in two ways with different spectra (`two_ways`). Such divisions are not counted.
+- No dial is given here. With a dial whose readings the clock energy connects, a frame that keeps the dial and the form of the constraint is a change on the clock times one change on the rest. That is the [uniqueness theorem](../rigidity/README.md). Such a frame leaves the division where it is, so the family of this note does not arise. Riakhovskiy lists fixing the meaning of the clock's observables as one way to remove the freedom.
+
+## Files
+
+| File | Contents |
+|---|---|
+| [Divisions.lean](Divisions.lean) | 17 audited declarations. The joined theorem: divisions up to equivalence are the labels. Imports Splits and Kernel. |
+| [Splits.lean](Splits.lean) | 9 audited declarations. Which divisions keep the constraint, and that their unitaries reach every physical vector. Imports Gram. |
+| [Kernel.lean](Kernel.lean) | 8 audited declarations. From the constraint to blocks. Imports Orbits. |
+| [Gram.lean](Gram.lean) | 5 audited declarations. Equal products $AA^\dagger$ differ by a unitary. |
+| [Schmidt.lean](Schmidt.lean) | 13 audited declarations. One block: invariants, diagonal form, weights. Imports Gram. |
+| [Orbits.lean](Orbits.lean) | 8 audited declarations. All blocks: one label for each vector, and the count. Imports Schmidt and Family. |
+| [Family.lean](Family.lean) | 10 audited declarations. The dimension of the set of labels. |
+| [check.py](check.py) | Exact checks: directions along orbits, corners of the polytope, invariants under exact unitaries, the example. |
+
+## Source
+
+Riakhovskiy, "Non-interacting clocks do not remove the clock ambiguity in finite Page–Wootters models", [Zenodo record 24421506](https://zenodo.org/records/24421506), 21 November 2026. Five pages, read in full. Zenodo spells the author's name Ryakhovsky.

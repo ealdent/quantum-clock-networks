@@ -37,11 +37,11 @@ theorem wave_split (W : ∀ s, wave p D (One.numbers μ ν) ψ s = 0) (a : Fin 2
 
 /-- The two terms of a flow. -/
 theorem halves (S : Conjugate bar p l) {H : Fin 4 → Matrix (Fin 2) (Fin 2) ℂ} (hH : ∀ k, (H k)ᴴ = H k) {φ χ : Fin 2 → B}
-    {c : ℂ} (W : ∀ a, ∑ k, sg B signs k * ∑ b, algebraMap ℂ B (H k a b) * p k (φ b) = algebraMap ℂ B c * χ a) :
+    {c : B} (W : ∀ a, ∑ k, sg B signs k * ∑ b, algebraMap ℂ B (H k a b) * p k (φ b) = c * χ a) :
     out p (fun k => ∑ a, ∑ b, bar (φ a) * (algebraMap ℂ B (H k a b) * φ b)) =
-      algebraMap ℂ B c * ∑ a, bar (φ a) * χ a + bar (algebraMap ℂ B c * ∑ a, bar (φ a) * χ a) := by
+      c * ∑ a, bar (φ a) * χ a + bar (c * ∑ a, bar (φ a) * χ a) := by
   let X : B := ∑ k, sg B signs k * ∑ a, ∑ b, bar (φ a) * (algebraMap ℂ B (H k a b) * p k (φ b))
-  have hX : X = algebraMap ℂ B c * ∑ a, bar (φ a) * χ a := by
+  have hX : X = c * ∑ a, bar (φ a) * χ a := by
     have : X = ∑ a, bar (φ a) * ∑ k, sg B signs k * ∑ b, algebraMap ℂ B (H k a b) * p k (φ b) := by
       simp only [X, mul_sum]
       rw [sum_comm]
@@ -185,6 +185,43 @@ theorem time (v : Fin 4 → ℝ) : (∀ w : Fin 2 → ℂ, w ≠ 0 → 0 < form 
           sq_nonneg ((v 0 + v 3) * (w 1).im - v 1 * (w 0).im - v 2 * (w 0).re)]
     nlinarith
 
+/-- The same directions are found from the second part. -/
+theorem time_too (v : Fin 4 → ℝ) : (∀ w : Fin 2 → ℂ, w ≠ 0 → 0 < form v (yar w)) ↔ 0 < v 0 ∧ 0 < form v v := by
+  have e : ∀ w : Fin 2 → ℂ, yar w = ray ![-star (w 1), star (w 0)] := fun w => by
+    funext i; fin_cases i <;> simp [ray, yar] <;> ring
+  have e' : ∀ w : Fin 2 → ℂ, ray w = yar ![star (w 1), -star (w 0)] := fun w => by
+    funext i; fin_cases i <;> simp [ray, yar] <;> ring
+  rw [← time v]
+  constructor
+  · intro h w hw
+    rw [e']
+    refine h _ fun z => hw ?_
+    have z0 := congrFun z 0
+    have z1 := congrFun z 1
+    simp at z0 z1
+    funext i; fin_cases i <;> assumption
+  · intro h w hw
+    rw [e]
+    refine h _ fun z => hw ?_
+    have z0 := congrFun z 0
+    have z1 := congrFun z 1
+    simp at z0 z1
+    funext i; fin_cases i <;> assumption
+
+/-- **What ten constraints allow.** Their numbers are -4 and -Λ. A weight that
+    is positive in both parts fits them only if Λ is negative. -/
+theorem negative (Λ : ℝ) : (∃ α β : ℝ, 0 < α ∧ 0 < β ∧ (α : ℂ) * (-4) + β * star (-Λ : ℂ) = 0) ↔ Λ < 0 := by
+  have c : ∀ α β : ℝ, (α : ℂ) * (-4) + β * star (-Λ : ℂ) = ((-(4 * α + β * Λ) : ℝ) : ℂ) := fun α β => by
+    simp; ring
+  constructor
+  · rintro ⟨α, β, a, b, h⟩
+    rw [c, Complex.ofReal_eq_zero] at h
+    by_contra n
+    nlinarith [mul_nonneg b.le (not_lt.mp n)]
+  · intro h
+    refine ⟨-Λ, 4, by linarith, by norm_num, ?_⟩
+    rw [c, Complex.ofReal_eq_zero]; ring
+
 /-- Two light rays together are slower than light by the overlap of the two
     states. -/
 theorem together (w z : Fin 2 → ℂ) : form (ray w + yar z) (ray w + yar z) = Complex.normSq (star w ⬝ᵥ z) := by
@@ -214,6 +251,8 @@ theorem rate (S : Conjugate bar p l) (W : ∀ s, wave p D (One.numbers μ ν) ψ
 #print axioms exchanged
 #print axioms conserved
 #print axioms time
+#print axioms time_too
+#print axioms negative
 #print axioms together
 #print axioms rate
 end Flow

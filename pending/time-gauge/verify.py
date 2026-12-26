@@ -77,8 +77,25 @@ EXPECTED = {
     "broken/Gap.lean": 3,
     "matter/Vary.lean": 3,
     "matter/One.lean": 6,
-    "matter/Flow.lean": 6,
+    "matter/Flow.lean": 8,
     "matter/Energy.lean": 3,
+    "matter/Expand.lean": 4,
+    "matter/Cosmos.lean": 7,
+    "matter/Filled.lean": 8,
+    "matter/Swing.lean": 10,
+    "matter/Tied.lean": 5,
+    "divisions/Gram.lean": 5,
+    "divisions/Schmidt.lean": 13,
+    "divisions/Family.lean": 10,
+    "divisions/Orbits.lean": 8,
+    "divisions/Kernel.lean": 8,
+    "divisions/Splits.lean": 9,
+    "divisions/Divisions.lean": 17,
+    "own/Pull.lean": 4,
+    "own/Load.lean": 2,
+    "own/Both.lean": 6,
+    "own/Alone.lean": 14,
+    "own/Grow.lean": 11,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -122,15 +139,31 @@ IMPORTS = {
     "matter/Vary.lean": ("broken/Frozen.lean",),
     "matter/Energy.lean": ("broken/Source.lean",),
     "matter/One.lean": ("broken/Frame.lean",),
+    "matter/Expand.lean": ("broken/Frame.lean", "broken/Sign.lean"),
+    "matter/Cosmos.lean": ("matter/Expand.lean",),
+    "matter/Filled.lean": ("matter/Cosmos.lean", "matter/Energy.lean", "broken/Frozen.lean"),
     "matter/Flow.lean": ("matter/One.lean", "broken/Sign.lean"),
+    "matter/Swing.lean": ("matter/Cosmos.lean", "matter/Flow.lean"),
+    "matter/Tied.lean": ("matter/Swing.lean",),
+    "divisions/Schmidt.lean": ("divisions/Gram.lean",),
+    "divisions/Orbits.lean": ("divisions/Schmidt.lean", "divisions/Family.lean"),
+    "divisions/Kernel.lean": ("divisions/Orbits.lean",),
+    "divisions/Splits.lean": ("divisions/Gram.lean",),
+    "divisions/Divisions.lean": ("divisions/Splits.lean", "divisions/Kernel.lean"),
+    "own/Pull.lean": ("matter/Flow.lean", "broken/Source.lean"),
+    "own/Load.lean": ("own/Pull.lean",),
+    "own/Both.lean": ("own/Load.lean", "matter/Swing.lean"),
+    "own/Alone.lean": ("own/Both.lean", "matter/Filled.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
 TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check.py",
          "jt/check.py", "parts/check.py", "cut/check.py", "field/check.py", "apart/check.py",
          "order/check.py", "line/check.py", "sharp/check.py", "rebuild/check.py",
-         "relativity/check.py", "spacetime/check.py", "broken/check.py")
-FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuild/numerics.py")
+         "relativity/check.py", "spacetime/check.py", "broken/check.py", "matter/check.py",
+         "divisions/check.py", "own/check.py")
+FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuild/numerics.py",
+          "own/numerics.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
 LEAN = which(os.environ.get("LEAN", "lean"))
