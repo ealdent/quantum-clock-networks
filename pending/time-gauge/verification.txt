@@ -913,6 +913,35 @@ Lean --trust=0 -DwarningAsError=true
 'Both.source' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Both.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+[own/Alone.lean]
+'Alone.meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alone.spinless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alone.weigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alone.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alone.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alone.dust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alone.alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alone.everywhere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alone.passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alone.most' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alone.hidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alone.lives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alone.no_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alone.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[own/Grow.lean]
+'Grow.rate_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grow.obeys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grow.every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grow.dies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grow.constraint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grow.share_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grow.goes_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grow.swings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grow.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grow.clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grow.faster' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 [gauge/check.py]
 one-tick laws on three readings: 46656 pairs, 18144 related by a frame, always exactly the pairs with conjugate loop products
 laws with trivial loop product carried to the law that does nothing: 36
@@ -1136,6 +1165,12 @@ count: 819 lists of up to three blocks, unit vectors minus orbits leave (B - 1) 
 labels: 84 polytopes of labels, corners affinely independent, dimension equal to the count
 invariants: 27 vectors moved by exact unitaries keep the traces of all powers, 9 diagonal vectors give back their coefficients
 two levels each: count 1, labels 9/25, 16/25 and 1, 0 differ
+
+[own/check.py]
+curvature identities for both parts: 10
+universes with the pair as the only matter: 19
+rates of swinging compared: 435
+all checks passed
 
 [field/numerics.py]
 A. the closed expression
@@ -1375,4 +1410,13 @@ F. what Liouville's equation leaves over, at the points (0, t)
    to first order in the quanta N of mode 1 it is 8 N (cos 2t - cos t)
 PASS
 
-PASS: 82 Lean files, 748 standard-only axiom reports, 18 exact calculation scripts, 4 floating-point scripts.
+[own/numerics.py]
+other matter 0.0 m: the share of the first part goes from 1.00 to 0.500 and stays
+other matter 0.5 m: the share of the first part goes from 1.00 to 0.500 and stays
+other matter 0.9 m: the share of the first part goes from 1.00 to 0.499 and stays
+other matter 1.0 m: the share swings between 0 and 1 for ever, 1.4142 times as fast as without its own energy
+other matter 2.0 m: the share swings between 0 and 1 for ever, 1.0353 times as fast as without its own energy
+other matter 25.0 m: the share swings between 0 and 1 for ever, 1.0002 times as fast as without its own energy
+all checks passed
+
+PASS: 84 Lean files, 773 standard-only axiom reports, 19 exact calculation scripts, 5 floating-point scripts.
