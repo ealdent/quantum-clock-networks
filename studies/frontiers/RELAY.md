@@ -151,6 +151,54 @@ On $s$ and these four coordinates take $Z_s U+Z_s X_s W$, with tensor products i
 
 [Full operator identity](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.identity) · [Trace argument](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.zero_route) · [Two parity observables](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.zero_strings) · [Full-table lower bound](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.table_floor)
 
+## Setting a wait and reading a clock
+
+Suppose Lina and Max can vary one more thing. A little later the same answers could change. Can they use this to exclude *all* stationary sources, even ones with hidden parts? It depends on who controls the delay.
+
+### Set the wait without telling the detector
+
+Prepare the device, set the two switches and wait for either zero or half a cycle. Use the same detector both times. Our device passes with probability **one at the start and zero after half a cycle**. Every trial counts. This is genuine Schrödinger evolution for the original nine-qubit Hamiltonian.
+
+To check that statement, use the two label coordinates $a,b$ of the encoded device with the signs removed. Before applying the switches its amplitudes at time $t$ are
+
+$$
+ f_t(a,b)=\tfrac14(1+(-1)^a z)(1+(-1)^b z),\qquad z=e^{-it}.
+$$
+
+Writing the encoded state as $v_0+zv_1+z^2v_2$ separates energies $0,1,2$ with weights $1/4,1/2,1/4$. The switches commute with the Hamiltonian. The [equation of motion](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.schrodinger) holds in all 512 coordinates. The [pass probability](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.timed_rate) is $(1+\cos t)/2$ for each question pair.
+
+Assume the wait acts freely on **everything the detector can use**, including hidden memory. The choice has no other route to the detector. A stationary input is the same after either wait, so *any* common downstream procedure gives identical statistics. It [misses by at least half](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.imposed_floor) on one of the two tests. If a suspected source can change the tested rate by at most $d$ and two other errors are bounded by $a,b$, its observed difference is [at most](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.delay_margin) $d+a+b$.
+
+That premise is strong. Two [local button presses](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.wait_by_controls) can imitate a half cycle on the ready state. Applying a gate to a subsystem is different from waiting under the total Hamiltonian. A controller that sets a global wait already has access to a schedule. We cannot quietly give an internal observer that ability.
+
+### Read an extra clock and keep every trial
+
+Now give both accounts a clock with three levels. Keep the same device, its Hamiltonian and both fresh interventions. Pair $v_n$ with clock state $|n\rangle$ of energy $2-n$. The single source
+
+$$
+ |\Psi\rangle=\sum_{n=0}^{2}|n\rangle\otimes v_n
+$$
+
+has total energy two. It is normalized, stationary and prepared before the observers choose. The very same [two switches](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.common_history) act only on the device. The clock reader may independently choose a phase setting $t$. It reports one of four outcomes $k=0,1,2,3$, using rows $r_{kn}=e^{-in(t+k\pi/2)}/2$. Their [four effects](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.complete_time) sum to the identity. The clock result is random, with each value equally likely.
+
+For **every** device test $F$, both switch choices and every phase setting, the [full joint prediction](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.same_experiment) is
+
+$$
+ \Pr(k,\text{yes}\mid i,j,t)=\tfrac14\,\Pr_{\rm evolving}(\text{yes}\mid i,j,t+k\pi/2).
+$$
+
+For example at setting zero the four conditional pass rates are 100%, 50%, 0% and 50%. The corresponding probabilities of the reading **and** a pass are 25%, 12.5%, 0% and 12.5%. Together they give [50%](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.marginal_hit). The device alone remains stationary. Sorting by a clock gives exactly the changing predictions without discarding failed trials. There is no way here to *choose* which quarter will occur.
+
+The extra clock costs a physical system. Its [readout mixes energies](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.moving_event). This construction applies when the same kind of readout is available in both accounts. It does not allow a closed energy-conserving reader with a stationary meter to supply the measurement for free.
+
+### How small can that extra system be?
+
+If a single clock-only result of nonzero probability must recover the **entire ready state**, three levels [suffice](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.clock_witness) and [are necessary](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.clock_minimum). Allow an arbitrary mixed stationary source and include all companions in the clock. Assume the total energy is the sum of device and companion energies. The recovered state has nonzero cross terms from energy zero to energies one and two. Stationarity forces both gaps to exist on the companion side. Two levels can only supply one positive gap.
+
+There is a [four-test version](../../explainer/index.html#proof/ClockNetwork.Intervene.Relay.small_clock_error). Use zero for both switches and the first clock outcome at phase zero. Test the device with the four effects $|v_0\pm v_n\rangle\langle v_0\pm v_n|$ for $n=1,2$, using the original unnormalized components. Each vector has squared norm at most one. For each sign count the fraction of **all** trials giving both this clock reading and a yes. The plus-minus differences are $1/8$ and $1/16$. A clock of dimension at most two must give zero for one difference. It misses at least one of the four joint rates by **$1/32$**, even if its own clock-reading probability differs. These extra calibrated tests see energy coherence. The original answer check alone does not give this dimension bound.
+
+The underlying construction goes back to [Page and Wootters](https://doi.org/10.1103/PhysRevD.27.2885). [Favalli and Smerzi](https://arxiv.org/abs/2003.09042) analyze finite clock observables and recovery of Schrödinger evolution. The contribution here is the comparison on this particular device, with the same independent controls, full joint probabilities and a finite four-test cost for this stationary explanation.
+
 ## Why this leaves the larger question open
 
 The clock, witness and route all occur in the physical law. The score itself does not ask for a particular clock reading. It can reveal that the supplied state fails a stationarity requirement. To blame the act of reading, we must also explain the preparation and compare what happens with the reader disengaged. [A second test](CONTACT.md) shows why a fixed interaction and the free energy of a pair of clocks can give different answers.
@@ -189,3 +237,11 @@ The candidates here are the **exact answer test for the original guarded Hamilto
 * [A record-free control for the excited input](../../explainer/index.html#source/studies/formal/ClockInterveneErase.lean)
 * [What a stationary meter cannot read](../../explainer/index.html#source/studies/formal/ClockInterveneMeter.lean)
 * [What an entangled notebook can show](../../explainer/index.html#source/studies/formal/ClockInterveneArchive.lean)
+* [Three occupied energies](../../explainer/index.html#source/studies/formal/ClockInterveneBands.lean)
+* [The evolving preparation](../../explainer/index.html#source/studies/formal/ClockInterveneDynamics.lean)
+* [One stationary state with a clock](../../explainer/index.html#source/studies/formal/ClockInterveneHistory.lean)
+* [Four outcomes of a clock reading](../../explainer/index.html#source/studies/formal/ClockInterveneFourTimes.lean)
+* [Every joint detector probability](../../explainer/index.html#source/studies/formal/ClockInterveneJoint.lean)
+* [Why the extra clock needs three levels](../../explainer/index.html#source/studies/formal/ClockInterveneClockSize.lean)
+* [Four tests of clock dimension](../../explainer/index.html#source/studies/formal/ClockInterveneProbe.lean)
+* [A freely chosen wait](../../explainer/index.html#source/studies/formal/ClockInterveneDelay.lean)
