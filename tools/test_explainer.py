@@ -1,5 +1,6 @@
 """Exercise the generated reader in a real browser, including local-file mode."""
 import argparse
+import cmath
 import csv
 import math
 import re
@@ -197,6 +198,87 @@ def intervention_tests(page, goto, capture):
         expect(find("#linkVerdict strong")).to_contain_text(
             "A stationary source still fits" if count else "No stationary source fits")
 
+    find('.opening a[href="#review/questions"]').click()
+    for mode in ("bell","separate","shared"):
+        preset("questions",mode)
+        cells = find("#questionsLab .rate-grid [role=cell]")
+        expect(cells).to_have_count(36)
+        expected = []
+        for i,j in product(range(6),repeat=2):
+            # Diagonal tests pick one of four equally weighted local configurations.
+            if i == j and i < 4:
+                expected.append("62.5")
+            elif {i,j} == {4,5} and mode != "separate":
+                expected.append("75")
+            else:
+                expected.append("50")
+        assert cells.all_text_contents() == expected, mode
+        expect(find("#questionsLab .marked")).to_have_count(2)
+    goto("overview")
+    find('.link-lead a[href="#review/renew"]').click()
+    for source in ("independent","planned","outside"):
+        preset("renew",source)
+        for timing in ("none","now","end"):
+            find(f'#renewLab [data-timing="{timing}"]').click()
+            assert find("#memoryControls").is_visible() == (timing!="none")
+            for pointer in ("blank","classical","coherent"):
+                if timing!="none":
+                    find(f'#renewLab [data-pointer="{pointer}"]').click()
+                changed = source=="planned" and timing!="none" and pointer!="coherent"
+                high,low = (1,1) if changed else (3,0)
+                expect(find("#renewHigh")).to_have_text(str(high))
+                expect(find("#renewLow")).to_have_text(str(low))
+                expect(find("#renewOther")).to_have_text(str(972-high-low))
+                if timing=="none":
+                    break
+    goto("review/shared")
+    for m in range(2,7):
+        preset("shared",m)
+        r = 2*m-1
+        expect(find("#sharedOptions")).to_have_text(str(2*r))
+        bars = find("#sharedCurve i").evaluate_all("a => a.map(v=>parseFloat(v.style.height))")
+        probs = [abs(sum(cmath.exp(2j*math.pi*n*i/r) for i in range(m)))**2/m**4
+                 for n in range(r)]
+        assert len(bars)==r and max(abs(a-100*b/probs[0]) for a,b in zip(bars,probs))<.0002
+        expect(find("#sharedVerdict p")).to_contain_text(f"1/{r*m**3}")
+        find("#sharedCount").press("End")
+        expect(find("#sharedVerdict strong")).to_contain_text(f"{r} shared values suffice")
+        find("#sharedCount").press("Home")
+        expect(find("#sharedVerdict strong")).to_contain_text("must differ")
+    def number(selector):
+        return int(find(selector).inner_text().replace(",", ""))
+
+    goto("review/accuracy")
+    for r in (4,10,100):
+        preset("accuracy",r)
+        for key in ("Home","ArrowRight","End"):
+            find("#budgetIndex").press(key)
+            budget = number("#budgetN")
+            s = math.isqrt(budget//(8*r))
+            assert budget>=32*r and s==number("#budgetS")
+            assert number("#budgetUsed")==number("#budgetMeters")==8*r*s*s <= budget
+            floor,cap = (float(v.rstrip("%"))/100 for v in find("#riskBars b").all_text_contents())
+            assert math.isclose(floor,(1-1/r)/(4*math.sqrt(budget)),rel_tol=.005)
+            assert math.isclose(cap,(2*s-1)/(s*s),rel_tol=.005)
+    prefix = "ClockNetwork.Intervene.Visibility."
+    for section, symbol in [("questions","Menu.internal_test"),("questions","Menu.forbidden"),
+                            ("renew","Decision.Internal.Renew.exactly_when"),
+                            ("memories","Decision.Internal.Renew.arbitrary_writer"),
+                            ("shared","Decision.Seed.minimum"),
+                            ("accuracy","Decision.Evidence.three_quarters"),
+                            ("evidence","Decision.Evidence.possible")]:
+        goto("review/"+section)
+        name = prefix + symbol
+        find(f'#detail a[href="#proof/{name}"]').first.click()
+        expect(find("#detail h1")).to_have_text(name)
+        find(f'.module-scope a[href="#review/{section}"]').first.click()
+        expect(find("#detail .manuscript")).to_be_visible()
+    for query, key in [("six+buttons","questions"), ("shared+values","shared"),
+                       ("unknown+classical+position","memories")]:
+        goto("library?q="+query)
+        find(f'a.hit[href="#review/{key}"]').click()
+        expect(find("#detail .manuscript mark").first).to_be_visible()
+    goto("overview")
     find('.link-lead a[href="#review/filters"]').click()
     expect(find("#filterFail")).to_have_text("34,020")
     for case in ("ideal","fresh","joint","outside"):
@@ -228,7 +310,7 @@ def intervention_tests(page, goto, capture):
     find('a.hit[href="#review/filters"]').click()
     expect(find("#filterFail")).to_have_text("34,020")
     goto("overview")
-    find('.link-lead a[href="#review/links"]').click()
+    find('.clock-findings a[href="#review/links"]').click()
     counts(4)
     expect(find("#linkNext")).to_be_disabled()
     key = find('#linksLab [data-site="0"][data-level="9"]')
@@ -401,7 +483,8 @@ def intervention_tests(page, goto, capture):
         expect(find("#relayBars b").last).to_have_text(score)
     for width in (390, 320):
         page.set_viewport_size({"width":width, "height":900})
-        for lab in ("links","pulses","pattern","decision","filters","copies","carrier","return","relay","contact","pairing"):
+        for lab in ("questions","renew","accuracy","shared","links","pulses","pattern","decision","filters",
+                    "copies","carrier","return","relay","contact","pairing"):
             goto("review/"+lab)
             if lab == "pattern":
                 preset(lab,10)
@@ -418,7 +501,7 @@ def intervention_tests(page, goto, capture):
             assert box.evaluate("el => el.scrollWidth <= el.clientWidth+1"), (width,lab)
     page.set_viewport_size({"width":1440, "height":1000})
     goto("overview")
-    print("PASS: eleven internal intervention models, private controls, sharp thresholds, proof links and mobile layout", flush=True)
+    print("PASS: fifteen internal intervention models, private controls, sharp thresholds, proof links and mobile layout", flush=True)
 
 
 def frontier_studies(page):

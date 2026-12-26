@@ -118,8 +118,9 @@ function reviewPage(row) {
   }).join("");
   detail.innerHTML += `<div class="kicker">Research assessment · December 2026</div>
     <h1>${esc(report.title)}</h1>
-    <nav class="resource-links" aria-label="Research assessments">${nav}</nav>
+    <div class="review-route">${link("review","Findings")}${link("review/questions","36 questions")}${link("review/renew","Private choices")}${link("review/shared","Shared phase")}${link("review/accuracy","Strength of evidence")}</div>
     <article class="manuscript">${report.html}</article>
+    <nav class="resource-links" aria-label="Research assessments">${nav}</nav>
     <details class="tex"><summary>Original text and equations</summary>${codeBlock(report.source)}</details>
     <nav class="prev-next">${link("overview","← The main question")}${original(report.path,"Markdown")}${link("frontiers","All experiments →")}</nav>`;
   if (report.route==="review/passage") passageExperiment();

@@ -19,16 +19,28 @@ LABELS = {"clock-emergence": "Order without dates", "internal-observer": "Choice
           "curve-information": "Information in signals"}
 
 
+# Register each proof-bearing study once for the reader and the source checker.
+INTERVENTIONS = (
+    ("PASSAGE.md", "review/passage"), ("CONTACT.md", "review/contact"),
+    ("RELAY.md", "review/relay"), ("PAIRING.md", "review/pairing"),
+    ("RETURN.md", "review/return"), ("CARRIER.md", "review/carrier"),
+    ("LINK_RECORDS.md", "review/links"), ("PULSES.md", "review/pulses"),
+    ("VISIBILITY.md", "review/visibility"), ("COPIES.md", "review/copies"),
+    ("DECISION.md", "review/decision"), ("OUTSIDE.md", "review/outside"),
+    ("PHASE_COST.md", "review/register"), ("PATTERN.md", "review/pattern"),
+    ("BUDGET.md", "review/budget"), ("INSIDE.md", "review/inside"),
+    ("SIX_INPUTS.md", "review/sixinputs"), ("FILTERS.md", "review/filters"),
+    ("AUDIT.md", "review/audit"), ("RENEW.md", "review/renew"),
+    ("EVIDENCE.md", "review/evidence"), ("ACCURACY.md", "review/accuracy"),
+    ("MEMORIES.md", "review/memories"), ("SHARED.md", "review/shared"),
+    ("QUESTIONS.md", "review/questions"),
+)
+
 REVIEWS = {OUT / filename: route for filename, route in (
     ("REVIEW.md", "review"), ("CLOCK_PRIORITY.md", "review/clocks"),
     ("SIGNAL_PRIORITY.md", "review/signals"), ("PROGRAMMING.md", "review/programming"),
-    ("EARLIER_PROBLEMS.md", "review/problems"), ("PASSAGE.md", "review/passage"),
-    ("CONTACT.md", "review/contact"), ("RELAY.md", "review/relay"),
-    ("PAIRING.md", "review/pairing"), ("RETURN.md", "review/return"),
-    ("CARRIER.md", "review/carrier"), ("LINK_RECORDS.md", "review/links"),
-    ("PULSES.md", "review/pulses"), ("VISIBILITY.md", "review/visibility"),
-    ("COPIES.md", "review/copies"), ("DECISION.md", "review/decision"),
-    ("OUTSIDE.md", "review/outside"), ("PHASE_COST.md", "review/register"), ("PATTERN.md", "review/pattern"), ("BUDGET.md", "review/budget"), ("INSIDE.md", "review/inside"), ("SIX_INPUTS.md", "review/sixinputs"), ("FILTERS.md", "review/filters"), ("AUDIT.md", "review/audit"), ("RENEW.md", "review/renew"), ("EVIDENCE.md", "review/evidence"), ("ACCURACY.md", "review/accuracy"), ("MEMORIES.md", "review/memories"), ("SHARED.md", "review/shared"), ("QUESTIONS.md", "review/questions"),
+    ("EARLIER_PROBLEMS.md", "review/problems"),
+    *INTERVENTIONS,
 )}
 
 
