@@ -4,7 +4,7 @@
 
 Think of a dial with four marks and a pair of light switches. Moving one mark repeatedly visits all four positions. Repeating any one flip pattern on the switches takes you back after two tries. Both devices have four possible answers. Only the first has a single move that visits them all.
 
-**Where we got stuck, precisely.** Even if we choose the reader independently, a joint measurement on the original stationary state can reproduce **every final probability** in this model. It does not need to go through the intermediate readings. A substitute restricted to the clock alone fails. The next question is which physical restrictions an observer can enforce.
+**Where we got stuck, precisely.** Even if we choose the reader independently, a joint measurement on the original stationary state can reproduce **every final probability** in this model. It does not need to go through the intermediate readings. A substitute restricted to the clock alone fails. The [fresh choice experiment](CONTACT.md) gives both models the same chance to send a message and tests stationarity of that very contact.
 
 ## What would count as passage?
 
