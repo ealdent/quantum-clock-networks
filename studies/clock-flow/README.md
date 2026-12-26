@@ -6,6 +6,8 @@
 
 **Which changes are possible inside that model?** [Legal one-site channels](LocalChoice.md) can set a bit and cannot erase it. The total energy and stationary state alone leave even that verdict ambiguous. An [apparatus conserving total energy](WriteEnergy.md) on all inputs cannot make the one-site write. With [connected two-site control](JointChoice.md), every unitary on the legal space becomes available while conserving total energy.
 
+**How much control does a resident need?** Given independent phases on a distinguished basis and fixed reversible devices, [two finite tests](MixControl.md) determine every available unitary and the finest predictable reading. The zeros of the device matrices suffice. The proof builds operations by finite products.
+
 **Which devices could a resident build?** A [finite matrix criterion](StationaryMeter.md) characterizes every instrument compatible with independent stationary apparatus and unrestricted energy-conserving couplings. Every such instrument has a reversible implementation which undoes itself on a second application. The blank input still singles out one side of the operation.
 
 **Can the stationary state identify that blank?** Given a register and data, [one rule recovers the blank and a full channel](GroundMap.md) from a stationary projection even after erasing the register basis. Every finite channel on the data admits such an encoding with one extra neutral qubit. The unitary that exchanges the two sides leaves every ground vector unchanged. [Preparing a certain blank](GroundStart.md) requires exactly half the weight outside the ground space. When that constraint is conserved, an independent stationary apparatus cannot push the blank probability above half, even by keeping only selected outcomes.
