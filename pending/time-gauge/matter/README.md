@@ -140,8 +140,8 @@ For the main question of this folder: that time is a relation inside a timeless 
 
 - **Uniqueness is proved for the smallest pair** and for constraints with one equation for each amplitude, fixed matrices and first shifts only. With other numbers of equations there are others, such as the twistor equation. Larger systems have other equations, such as Maxwell's. The four numbers in the theorem may also be zero, and then the equation is weaker than Dirac's.
 - **The idle constraints are assumed to survive.** This is the principle that clocks can be turned and set in motion in the same way everywhere.
-- **The pair does not act back on the universe.** Its own energy is not in Einstein's equations. The matter is a number at each event and not a quantum system.
-- **Gravity is not quantized.** The spacetime is given by the commutators, and the metric is a function.
+- **The pair does not act back on the universe.** Its own energy is not in Einstein's equations. The matter is a number at each event and not a quantum system. The state of Result 5 also has no energy on average, because it mixes positive and negative energies equally. The study of [a pair whose own energy curves the spacetime](../own/README.md) treats states with energy.
+- **Gravity is not quantized.** The spacetime is given by the commutators, and the metric is a function. The [same study](../own/README.md) treats the size of the universe as a quantum quantity.
 - **There is one pair and one excitation.** This is the setting of a single particle. Creation of pairs, which an expanding universe causes, is left out.
 - **The weight along a direction is a density.** To call it a probability one has to sum it over a slice of space. The state here spreads evenly over infinite space, so its sum is infinite.
 - **Result 6 is for strengths that depend on cosmic time only**, in this one universe.

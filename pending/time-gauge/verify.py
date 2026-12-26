@@ -94,6 +94,8 @@ EXPECTED = {
     "own/Pull.lean": 4,
     "own/Load.lean": 2,
     "own/Both.lean": 6,
+    "own/Alone.lean": 14,
+    "own/Grow.lean": 11,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -151,6 +153,7 @@ IMPORTS = {
     "own/Pull.lean": ("matter/Flow.lean", "broken/Source.lean"),
     "own/Load.lean": ("own/Pull.lean",),
     "own/Both.lean": ("own/Load.lean", "matter/Swing.lean"),
+    "own/Alone.lean": ("own/Both.lean", "matter/Filled.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -158,8 +161,9 @@ TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check
          "jt/check.py", "parts/check.py", "cut/check.py", "field/check.py", "apart/check.py",
          "order/check.py", "line/check.py", "sharp/check.py", "rebuild/check.py",
          "relativity/check.py", "spacetime/check.py", "broken/check.py", "matter/check.py",
-         "divisions/check.py")
-FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuild/numerics.py")
+         "divisions/check.py", "own/check.py")
+FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuild/numerics.py",
+          "own/numerics.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
 LEAN = which(os.environ.get("LEAN", "lean"))
