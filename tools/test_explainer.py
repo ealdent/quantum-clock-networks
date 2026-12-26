@@ -577,7 +577,7 @@ def frontier_studies(page):
 def order_echo(page, goto, capture):
     find = page.locator
     goto("overview")
-    find('.hero a[href="#emergence/743"]').click()
+    find('.clock-findings a[href="#emergence/743"]').click()
     score = find("#echoScore")
     arm = find("#echoArm")
     loss = find("#echoLoss")

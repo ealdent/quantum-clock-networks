@@ -145,4 +145,4 @@ time	check_clock_evidence	3,11,12,13	Check stationary likelihood bounds with deg
 time	check_clock_accuracy	3,11,12,13	Count the two measured quadratures without sampling and check 40,000 integer budgets for the fixed-power Bell test.
 time	check_clock_pointer	3,11,12,13	Test reversible memory writers and two stationary imitations with perfectly random control registers.
 time	check_clock_seed	3,11,12,13	Test the exact classical coordination cost and the error bound in a phase scan with two independent internal switches.
-time	check_clock_questions	3,11,12,13	Recover the entire locally visible state from binary agreements and compare 36 rates for two clock and meter pairs.
+time	check_clock_questions	3,11,12,13	Recover every visible entry, test the error bound on adaptive records and compare 36 rates for two pairs.

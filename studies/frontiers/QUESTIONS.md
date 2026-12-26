@@ -50,6 +50,28 @@ The two effects are $(I\pm M)/2$. An agreement probability for buttons $M,N$ is 
 
 If two probability tables differ by at most $\epsilon$ per rate, [every retained matrix entry differs by at most $2\epsilon$](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Menu.entries). In particular a matched clock and meter coherence with product of magnitudes $w$ forces [a discrepancy of at least $w/2$](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Menu.tolerance) against any preparation with that clock coherence absent. This is a bound on the true probabilities. It does not include the sampling error of estimating all the rates.
 
+## What if the rates nearly agree?
+
+Suppose the two predictions differ a little in several cells. Can the observers make that difference arbitrarily large just by talking longer and reusing the same systems? **No.** There is one error bound for a conversation of any finite length. It covers an event like “the last three answers agree” just as well as a single complete transcript.
+
+Let $d$ be the joint dimension of the two labs, excluding the switches. Assign weight $c_p=1$ to a button that checks a single possibility and $c_p=1/2$ to a phase comparison. Write $a_{pq}(R)$ for the predicted agreement rate at buttons $p,q$. Compute
+
+$$
+ D^2(R,S)=\sum_{p,q} c_p c_q \left(a_{pq}(R)-a_{pq}(S)\right)^2.
+$$
+
+For every allowed follow-up event $F$ on the same input,
+
+$$
+ \left|\Pr_R(F)-\Pr_S(F)\right|\leq \sqrt{d}\,D(R,S).
+$$
+
+The formula starts from [the recorded joint law](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Menu.from_records). It bounds the *unconditional* probability of the event. Conditioning on a rare success can magnify small errors. Drawing new copies changes the input and its dimension.
+
+**Proof.** The buttons are orthogonal in the matrix inner product. Their squared lengths are 1 or 2, which explains the weights. [Summing the squares](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Menu.euclidean) gives $4D^2=\sum_{ij}|V(R)_{ij}-V(S)_{ij}|^2$. The whole experiment reduces to [one binary effect](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Menu.reduce) on the visible input. At each round we pull each possible final decision back through its branch and sum over the outcomes. The resulting effect $E$ has $0\le E\le I$. Subtracting the identity from $2E$ costs nothing in a difference of normalized probabilities. Its [squared matrix norm is at most $d$](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Menu.budget) because $\operatorname{tr}(E(I-E))\ge0$. Cauchy–Schwarz now gives the bound.
+
+[Lean checks the physical version](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Menu.physical_bound) for complete quantum instruments whose terms each have fixed energy changes at both sites. These operations can depend on the entire transcript. The [general statement](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Menu.adaptive) needs the two deletion rules and the ability to pull all conditional binary tests back to binary effects. Arbitrary rescalings of probabilities are excluded.
+
 ## What if the observers can test the whole system?
 
 A joint detector need only preserve the **total** energy. Write $\Delta(R)$ for the matrix retaining all entries with equal total energies. Now the [only stationary state](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Menu.unique) that could match every allowed joint experiment on those registers is $\Delta(R)$ itself. Thus a stationary explanation exists [exactly when the rules permit that matrix](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Menu.membership). This uniqueness requires access to all the relevant tests. It need not hold for one chosen readout.
@@ -87,3 +109,9 @@ Information loss under symmetry restrictions and reconstruction from a spanning 
 * [Locate the forbidden mixture](../../explainer/index.html#source/studies/formal/ClockInterveneMenuOrigin.lean)
 * [Include records in the energy law](../../explainer/index.html#source/studies/formal/ClockInterveneMenuFlag.lean)
 * [Check the criterion for independent supply](../../explainer/index.html#source/studies/formal/ClockInterveneMenuSeparated.lean)
+* [Weigh the two types of button](../../explainer/index.html#source/studies/formal/ClockInterveneMenuMetric.lean)
+* [Measure the whole visible difference](../../explainer/index.html#source/studies/formal/ClockInterveneMenuDistance.lean)
+* [Bound the effect of a binary readout](../../explainer/index.html#source/studies/formal/ClockInterveneMenuCentered.lean)
+* [Allow adaptive choices and arbitrary events](../../explainer/index.html#source/studies/formal/ClockInterveneMenuAdaptive.lean)
+* [Include quantum instruments](../../explainer/index.html#source/studies/formal/ClockInterveneMenuKraus.lean)
+* [Start from the recorded joint law](../../explainer/index.html#source/studies/formal/ClockInterveneMenuCalibration.lean)

@@ -49,6 +49,37 @@ def recover(data, state, rng):
     return rates.real.reshape(len(a), len(b))
 
 
+def squared_gap(data, x, y):
+    a, b, matrix, mask, _ = data
+    weights = [1/(1+(i != j))/(1+(k != l)) for i, j in a for k, l in b]
+    diff = (matrix @ (x-y).ravel()).real/2
+    gap = np.dot(weights, diff**2)
+    same(4*gap, np.linalg.norm((x-y)[mask])**2)
+    return gap
+
+
+def records(data, rho, rng, depth):
+    # One history-dependent unitary mixing within each joint local block,
+    # followed by a binary filter. Reuse this tree for both input states.
+    mask = data[3]
+    def visit(input_, n):
+        if n == 0:
+            return [np.trace(input_).real]
+        z = rng.normal(size=mask.shape)+1j*rng.normal(size=mask.shape)
+        u, _ = np.linalg.qr(z * mask)
+        same(u*(~mask), np.zeros_like(u))
+        p = rng.uniform(0, 1, len(u))
+        a = u @ input_ @ u.conj().T
+        out = []
+        for phase in (p, 1-p):
+            v = np.sqrt(phase)
+            out.extend(visit(a * np.outer(v, v), n-1))
+        return out
+    law = np.array(visit(rho, depth))
+    same(law.sum(), 1)
+    return law
+
+
 def random_inputs(rng):
     count = 0
     for h, k in [([1], [0, 1]), ([0, 0, 1], [1, 2, 2]),
@@ -63,6 +94,14 @@ def random_inputs(rng):
             expected = recover(data, state, rng)
             same(expected, recover(data, cut, rng))
             same(expected, recover(data, state*data[3], rng))
+            y = rng.normal(size=(d, 3))+1j*rng.normal(size=(d, 3))
+            alt = y @ y.conj().T/np.linalg.norm(y)**2
+            gap = squared_gap(data, state, alt)
+            key = rng.integers(2**32)
+            x_law = records(data, state, np.random.default_rng(key), 4)
+            y_law = records(data, alt, np.random.default_rng(key), 4)
+            # Total variation is the largest discrepancy for a subset of records.
+            assert np.abs(x_law-y_law).sum()/2 <= np.sqrt(d*gap)+1e-12
             count += 1
     return count
 
@@ -75,6 +114,7 @@ def bell(rng):
     independent = np.diag(abs(v)**2)
     seen = recover(data, initial, rng)
     alt = recover(data, independent, rng)
+    same(squared_gap(data, initial, independent), 1/32)
     same(np.max(abs(seen-alt)), .25)
     assert np.count_nonzero(abs(seen-alt) > 1e-12) == 2
     same(seen[2:4, 2:4], [[.5, .75], [.75, .5]])
@@ -86,5 +126,6 @@ if __name__ == "__main__":
     count = random_inputs(generator)
     bell(generator)
     print(f"{count} finite states. Recovered every local block and tested the factor-two error bound.")
+    print("Squared-distance identity and adaptive event bound checked with four binary rounds.")
     print("All rates agree under total-energy pinching and separate site-energy pinching.")
     print("Bell pairs. Six buttons each, 36 rates. Two reveal a 25 percentage point change.")
