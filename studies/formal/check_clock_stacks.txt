@@ -1,0 +1,14 @@
+Six cells per bank. Counts use the least informative valid line.
+ 2 banks    5 never lit   16 sources    1 apart
+ 3 banks    4 never lit    8 sources    2 apart
+ 4 banks    3 never lit    4 sources    3 apart
+ 5 banks    2 never lit    2 sources    4 apart
+ 6 banks    1 never lit    1 sources    5 apart
+ 7 banks    0 never lit    1 sources    5 apart
+ 8 banks    0 never lit    1 sources    6 apart
+Verified 2..9 cells, stack lengths 2 through 2n+1
+Separate five-bit examples: faulty weight, probability shift, gap/width
+0.0001   0.0100   0.0001
+0.0100   0.1000   0.0100
+0.0400   0.2000   0.0400
+0.1000   0.3162   0.1000
