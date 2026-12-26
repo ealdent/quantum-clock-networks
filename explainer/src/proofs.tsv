@@ -3068,3 +3068,8 @@ time	ClockInterveneObserved	3,11,12,13	Pull back a later joint event to the stat
 time	ClockInterveneOnePair	3,11,12,13	Prove the minimum hidden dimension for an exact fit to all the settings.	One independent meter pair per trial.
 time	ClockInterveneCoset	3,11,12,13	Use a rotated set of equally spaced outside phases in a conserving simulation.	An accessible link can hold extra complete turns.
 time	ClockInterveneShape	3,11,12,13	Classify spectra and bound the effect of errors on dimension exclusion.	Only the exact spectral characterization requires exact zeros.
+time	ClockInterveneDependence	3,11,12,13	Find a common linear relation and bound the central probability by its neighbors.	Only the number of outside frequencies matters.
+time	ClockInterveneCenter	3,11,12,13	Prove the dimension exclusion for imperfect equal-setting probabilities.	Uses twice as many setting options as the basic test.
+time	ClockInterveneAlmost	3,11,12,13	Prepare a smaller globally stationary source and fully conserving meter delivery.	The source uses the upper clock labels.
+time	ClockInterveneProjection	3,11,12,13	Evaluate the two-yes statistic for the smaller source, including its lowest-meter branch.	All outcomes remain normalized.
+time	ClockInterveneBestTolerance	3,11,12,13	Prove the exact least maximum error of a smaller stationary explanation.	The optimum concerns the equal-setting coincidence probabilities.
