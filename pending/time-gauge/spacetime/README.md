@@ -1,0 +1,10 @@
+# Does spacetime follow from the pattern of interactions?
+
+26 December 2026 · Research notes · Unreviewed, with Lean checks · In progress
+
+The question is whether the pattern of interactions alone fixes the number of dimensions and the light-speed limit. Nothing about space, time, coordinates or light is put in. The input is a set of constraints with its commutators, and the subset of idle constraints, in which the two parts do not interact.
+
+Proved so far:
+
+- [Table](Table.lean) `forced`. If the idle constraints act on the differences of the readings as the moves that keep a quadratic form, then all other commutators are fixed up to one number.
+- [Round](Round.lean) `round` and [Light](Light.lean) `lorentz`. If the differences have a notion of later that idle constraints respect, and there are as many idle constraints as pairs of differences, then "later" is a round light cone and the idle constraints are the rotations and boosts of relativity.

@@ -48,6 +48,11 @@ EXPECTED = {
     "relativity/Cone.lean": 8,
     "relativity/Flat.lean": 11,
     "relativity/Noncommuting.lean": 12,
+    "spacetime/Table.lean": 7,
+    "spacetime/Invariant.lean": 4,
+    "spacetime/Later.lean": 5,
+    "spacetime/Round.lean": 6,
+    "spacetime/Light.lean": 6,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -64,6 +69,9 @@ IMPORTS = {
     "relativity/Newton.lean": ("relativity/Turn.lean",),
     "relativity/Cone.lean": ("relativity/Turn.lean",),
     "relativity/Noncommuting.lean": ("line/Count.lean",),
+    "spacetime/Later.lean": ("spacetime/Invariant.lean",),
+    "spacetime/Round.lean": ("spacetime/Later.lean",),
+    "spacetime/Light.lean": ("spacetime/Round.lean", "spacetime/Table.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
