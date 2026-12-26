@@ -194,7 +194,10 @@
     [753, "A prediction without a beginning"],
     [758, "Memory without a date"],
     [763, "Testing a recollection"],
-    [766, "Did the observer acquire an answer?"]
+    [766, "Did the observer acquire an answer?"],
+    [780, "Matching records without observer labels"],
+    [789, "What can two banks measure?"],
+    [793, "Detecting a match by interference"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];
@@ -892,6 +895,9 @@
     if (row.book === "time" && (n === 764 || n === 771)) residentInterference($(".derivation",detail),n === 771);
     if (row.book === "time" && n === 773) residentNeighbour($(".derivation",detail));
     if (row.book === "time" && n === 777) residentGuess($(".derivation",detail));
+    if (row.book === "time" && n === 780) overlapRecords($(".derivation",detail));
+    if (row.book === "time" && n === 783) overlapWiring($(".derivation",detail));
+    if (row.book === "time" && n === 792) overlapPhase($(".derivation",detail));
     $(".page-picker select", detail).onchange = e => location.hash = start + e.target.value;
     wrapMath();
   }

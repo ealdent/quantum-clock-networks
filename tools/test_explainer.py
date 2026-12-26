@@ -842,6 +842,145 @@ def resident_observer(page, goto, capture):
     print("PASS: all notebook histories, detector bounds, 64 sign strings, 3 tasks, Lean and counts", flush=True)
 
 
+def overlap_records(page, goto, capture):
+    """Test the full six-cell example, the relay cut and both phase conventions."""
+    find = page.locator
+
+    def fit():
+        assert page.evaluate("""() => document.documentElement.scrollWidth <= innerWidth+1 &&
+          [...document.querySelectorAll(".overlap-lab, .overlap-pane, .overlap-lab .table-wrap")]
+            .every(el => el.scrollWidth <= el.clientWidth+1)"""), page.url
+
+    def picture(selector, name):
+        find(selector).evaluate("el => el.scrollIntoView({block:'center'})")
+        fit()
+        capture(f"overlap-{name}-{width}")
+
+    def knowledge(word, parity):
+        a, b = word.split("/")
+        union = [i for i in range(6) if a[i] == "1" or b[i] == "1"]
+        known = set(range(6)) if parity and len(union) == 5 else set(union)
+        return known, 2 ** max(0, 6 - len(union) - int(parity))
+
+    goto("overview")
+    find('.clock-findings a[href="#emergence/780"]').click()
+    chosen, prior = find("#matchPair"), find("#matchPrior")
+    expect(chosen).to_have_value("111000/110000")
+    expect(prior).to_have_value("110000/100000")
+    keys = chosen.locator("option").evaluate_all("nodes=>nodes.map(o=>o.value)")
+    assert len(set(keys)) == len(keys) == 24
+    for parity in (True, False):
+        find("#matchParity").set_checked(parity)
+        for key in keys:
+            chosen.select_option(key)
+            a, b = key.split("/")
+            k, = [i for i in range(6) if a[i] != b[i]]
+            side = "A" if (a[k] == a[k-1]) == (k == 0) else "B"
+            view, total = knowledge(key, parity)
+            expect(find("#matchHere .overlap-total")).to_contain_text(f"{total} possible")
+            expect(find("#matchHere .overlap-read")).to_contain_text(f"Break in {side} at cell {k+1}")
+            expect(find("#matchHere tbody tr:last-child td")).to_have_text(
+                [digit if i in view else "?" for i, digit in enumerate("011010")])
+            observed = find("#matchHere").text_content()
+            neighbours = prior.locator("option").evaluate_all("nodes=>nodes.map(o=>o.value)")
+            assert len(set(neighbours)) == 3 and "" in neighbours
+            for other in neighbours:
+                prior.select_option(other)
+                assert observed == find("#matchHere").text_content()
+                if not other:
+                    expect(find("#matchClaim")).to_contain_text("no acquisition")
+                    continue
+                assert other in keys
+                u, v = other.split("/")
+                i, = [x for x in range(6) if a[x] != u[x]]
+                j, = [x for x in range(6) if b[x] != v[x]]
+                assert (i-j) % 6 in (1, 5) and k in (i, j)
+                old, count = knowledge(other, parity)
+                expect(find("#matchThere .overlap-total")).to_contain_text(f"{count} possible")
+                expect(find("#matchThere .overlap-read")).to_contain_text(f"Break in {side}")
+                verdict = "Yes, if" if old < view else "already gives" if k in old else "replaces"
+                expect(find("#matchClaim")).to_contain_text(verdict)
+    for width in (1440, 390, 320):
+        page.set_viewport_size({"width": width, "height": 1040})
+        find("#pairReset").click()
+        expect(find("#matchHere .overlap-total")).to_contain_text("4 possible")
+        expect(find("#matchThere .overlap-total")).to_contain_text("8 possible")
+        picture("#overlapRecords", "records")
+        chosen.focus()
+        chosen.press("Tab")
+        expect(prior).to_be_focused()
+        prior.select_option("111100/111000")
+        expect(prior).to_have_value("111100/111000")
+        expect(find("#matchThere .overlap-total")).to_contain_text("2 possible")
+        expect(find("#matchClaim")).to_contain_text("already gives answer 3")
+        find("#matchSwap").click()
+        expect(chosen).to_have_value("110000/111000")
+        expect(prior).to_have_value("111000/111100")
+        expect(find("#matchHere .overlap-read")).to_contain_text("Break in A")
+        find("#overlapRecords summary").click()
+        expect(find("#matchSources code")).to_have_count(6)
+        find("#matchParity").uncheck()
+        expect(find("#matchSources code")).to_have_count(12)
+        fit()
+        find("#overlapRecords summary").click()
+    page.reload()
+    expect(prior).to_have_value("110000/100000")
+    find('#overlapRecords a[href="#emergence/783"]').click()
+    for width in (1440, 390, 320):
+        page.set_viewport_size({"width": width, "height": 1000})
+        find("#wireReset").click()
+        expect(find("#wireAnswer")).to_contain_text("Only 1 fits")
+        expect(find("#relay0 .relay-meta")).to_contain_text("ends disagree")
+        expect(find(".wire-fault.failed")).to_have_count(1)
+        flag = find('button[aria-label="Flag 5"]')
+        flag.focus()
+        flag.press("Space")
+        expect(flag).to_have_attribute("aria-pressed", "true")
+        expect(find(".wire-fault.failed")).to_have_count(3)
+        expect(find("#wireAnswer")).to_contain_text("Only 1 fits")
+        picture("#overlapWiring", "wiring")
+        find('button[aria-label="Lamp 5"]').click()
+        expect(find("#wireAnswer")).to_contain_text("Only 0 fits")
+        expect(find("#relay0 .relay-title span")).to_have_text("2 solutions")
+        expect(find("#relay1 .relay-title span")).to_have_text("0 solutions")
+        find("#wireOpen").check()
+        expect(find("#wireAnswer")).to_have_text("Both readings fit.")
+        expect(find("#overlapWiring .relay-fit")).to_have_count(2)
+        fit()
+    goto("emergence/792")
+    bias = find("#phaseBias")
+    for width in (1440, 390, 320):
+        page.set_viewport_size({"width": width, "height": 940})
+        find("#phaseReset").click()
+        expect(find("#orderLeft")).to_have_text("80%")
+        expect(find("#orderRight")).to_have_text("20%")
+        expect(find("#tieLeft")).to_have_text("68%")
+        expect(find("#tieRight")).to_have_text("68%")
+        expect(find("#signalLeft")).to_have_text("+0.4800")
+        expect(find("#signalRight")).to_have_text("−0.4800")
+        picture("#overlapPhase", "phase")
+        find("#phaseSign").select_option("opposite")
+        expect(find("#signalRight")).to_have_text("+0.4800")
+        expect(find("#phaseClaim")).to_contain_text("anonymous copy test agrees")
+        find("#phaseSign").select_option("same")
+        bias.press("Home")
+        expect(find("#signalRight")).to_have_text("0.0000")
+        expect(find("#phaseClaim")).to_contain_text("anonymous copy test agrees")
+        bias.fill("50")
+        expect(find("#phaseClaim")).to_contain_text("coincide")
+        bias.press("End")
+        expect(find("#tieLeft")).to_have_text("100%")
+        expect(find("#phaseClaim")).to_contain_text("anonymous copy test agrees")
+        fit()
+    find('#overlapPhase a[href="#check/time/check_clock_pair_phase"]').click()
+    expect(find("h2 + pre").first).to_contain_text("two zero modes")
+    goto("emergence/780")
+    find('.derivation a[href="#proof/ClockNetwork.Overlap.RingPair.no_test"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Overlap.RingPair.no_test")
+    page.set_viewport_size({"width": 1440, "height": 1000})
+    print("PASS: 24 pairs, both parity settings, both neighbours and no occupation, wiring and coherent copies", flush=True)
+
+
 def direction_paper(page, goto, capture):
     """Exercise the paper, exact-vs-achievable labels and cross-links without network access."""
     find = page.locator
@@ -1010,6 +1149,7 @@ def run(browser, url, screenshots, all_routes):
     local_clock(page, goto, capture)
     still_clock(page, goto, capture)
     resident_observer(page, goto, capture)
+    overlap_records(page, goto, capture)
     direction_paper(page, goto, capture)
     goto("overview")
     find(".new-work a").last.click()

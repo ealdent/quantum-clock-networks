@@ -517,7 +517,7 @@ def main():
                         ("READER", "reader.js")]:
         document = document.replace("{{" + token + "}}", (src / name).read_text().rstrip())
     frontier_js = "\n".join((src/name).read_text().rstrip()
-                            for name in ("frontiers.js", "intervention-labs.js"))
+                            for name in ("frontiers.js", "intervention-labs.js", "overlap-labs.js"))
     document = document.replace("/* INSERT FRONTIERS */", frontier_js)
     declarations = [d for m in data["modules"] for d in m["declarations"]]
     counts = {
