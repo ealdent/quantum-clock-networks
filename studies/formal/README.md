@@ -48,6 +48,29 @@ Run `python3 studies/formal/check_clock_local.py` from the root with NumPy and S
 
 Run `python3 studies/formal/check_clock_still.py` with NumPy and SciPy. It independently diagonalizes the local operators, checks the physical supports, compares four complete tables with the circuit and tests the command symmetry. Lean proves the state and readout identities and the bounds. The numerical gaps, sampling plan and physical implementation are separate. The state selection rule, locality graph and readout bases are inputs. No trajectory or preparation method follows from the result.
 
+## An undated notebook
+
+[Compare possible pasts](../../explainer/index.html#emergence/758) · [Related work](../../explainer/index.html#literature/47) · [Independent calculation](check_clock_resident.py) · [Expected output](check_clock_resident.txt)
+
+In a single stationary state one report contains a complete reconstruction of another and one answer that the other could only guess. No common predecessor is implied. The central [ambiguity theorem](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.ambiguity) keeps every lamp, the complete state and its energy operator fixed.
+
+| Question | Lean sources |
+| --- | --- |
+| [What counts as knowing a new fact?](../../explainer/index.html#emergence/758) | [Recovery and local comparison](ClockResidentView.lean) · [Fair guesses and capacity](ClockResidentBranch.lean) |
+| [What makes one contact eligible?](../../explainer/index.html#emergence/759) | [Minima](ClockResidentMask.lean) · [Connectivity](ClockResidentLinks.lean) · [Unique neighbours](ClockResidentOrder.lean) |
+| [What can the resident reconstruct?](../../explainer/index.html#emergence/760) | [Immediate inclusions](ClockResidentCovers.lean) · [Certainty and open alternatives](ClockResidentRecall.lean) |
+| [What selects the state?](../../explainer/index.html#emergence/761) | [Penalties](ClockResidentEnergy.lean) · [Operator](ClockResidentHamiltonian.lean) · [Unique ground ray](ClockResidentGround.lean) · [Range and diagonal control](ClockResidentLocal.lean) |
+| [Can the wrong lamp pass every fixed-flag test?](../../explainer/index.html#emergence/762) | [Substitution](ClockResidentWiring.lean) · [Distinguishing sources](ClockResidentIdentity.lean) · [Exact error](ClockResidentAgreement.lean) |
+| [Can the notebook itself expose the difference?](../../explainer/index.html#emergence/763) | [Local choice](ClockResidentMatching.lean) · [Detector](ClockResidentProbe.lean) · [Matrix elements](ClockResidentPartner.lean) · [Arbitrary phases](ClockResidentContrast.lean) · [Exact predictions](ClockResidentRates.lean) |
+| [What can a second memory keep?](../../explainer/index.html#emergence/765) | [Coherence bound](ClockResidentTrace.lean) · [Copies](ClockResidentCopies.lean) · [Common information](ClockResidentRegister.lean) · [Joint state](ClockResidentMaterial.lean) |
+| [Was that configuration occupied?](../../explainer/index.html#emergence/766) | [Opposite local assignments](ClockResidentTurn.lean) · [Invariant state and law](ClockResidentSymmetry.lean) · [Failure of identification](ClockResidentPassage.lean) |
+| [Does a receipt settle the question?](../../explainer/index.html#emergence/767) | [Frozen receipt](ClockResidentWitness.lean) · [Stationary imitation](ClockResidentTransport.lean) |
+| [What about a long history?](../../explainer/index.html#emergence/768) | [Nested recall and depth counts](ClockResidentSpan.lean) |
+| [Could everyone be learning?](../../explainer/index.html#emergence/769) | [Equal access and distinctions](ClockResidentLearning.lean) · [Population balance](ClockResidentFlow.lean) · [Rank changes](ClockResidentDepth.lean) · [Sharp examples](ClockResidentBounds.lean) |
+| [Can a fixed bit give the test result?](../../explainer/index.html#emergence/770) | [Local basis](ClockResidentAxes.lean) · [Born probabilities](ClockResidentReadout.lean) · [Conjugated law](ClockResidentStaticBit.lean) · [Local support](ClockResidentRange.lean) · [Witness saturation](ClockResidentMarker.lean) |
+
+Run `python3 studies/formal/check_clock_resident.py` from the root with NumPy and SciPy. It checks the two three-cell devices on the full physical basis, tests the two possible descriptions of a receipt and computes the four- and six-cell probabilities from local matrices.
+
 ## Ring cost
 
 [Open the proof in the reader](../../explainer/index.html#cost) · [Read the derivation](RING_COST.md) · [General Lean statements](RingResult.lean) · [Six stations](RingSixResult.lean)

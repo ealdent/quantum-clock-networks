@@ -192,7 +192,9 @@
     [743, "Writing and reversing a clock record"],
     [748, "Operating a clock from inside"],
     [753, "A prediction without a beginning"],
-    [758, "Remembering a less informed observer"]
+    [758, "Memory without a date"],
+    [763, "Testing a recollection"],
+    [766, "Did the observer acquire an answer?"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];
@@ -886,6 +888,8 @@
     if (row.book === "time" && n === 743) orderExperiment($(".derivation",detail));
     if (row.book === "time" && n === 748) localExperiment($(".derivation",detail));
     if (row.book === "time" && n === 753) stillExperiment($(".derivation",detail));
+    if (row.book === "time" && n === 758) residentNotebook($(".derivation",detail));
+    if (row.book === "time" && n === 764) residentInterference($(".derivation",detail));
     $(".page-picker select", detail).onchange = e => location.hash = start + e.target.value;
     wrapMath();
   }

@@ -38,6 +38,10 @@ Here is the criterion for interpreting such a contrast. A fixed archive followed
 
 The crucial distinction is between **replacing** the command independently and **finding** a different command in a prepared archive. The latter can change what we infer even in a stationary description. If the command can propagate through actual contacts, ordinary dynamics can also explain a difference. To test the origin of time we still need two accounts that make different predictions with the same preparations, contacts and opportunities to read records.
 
+### Could I tell that I had just learned something?
+
+An [undated notebook](../../explainer/index.html#emergence/758) can describe its own less informed counterpart down to the last bit. A [local interference test](../../explainer/index.html#emergence/764) can even expose a change in which lamp an answer refers to. Now hold the entire state and the energy law fixed. A report of three answers fits [learning the third, losing a fourth or no change](../../explainer/index.html#emergence/766). A [second notebook](../../explainer/index.html#emergence/767) identifies a previous report if we know it stayed fixed through the change. That premise already assumes a change. And if we require learning at every step, [which endpoints enter the sample](../../explainer/index.html#emergence/769) matters.
+
 ### Hold the disturbance fixed and vary the information
 
 Loss of interference alone does not tell us whether an observer learned the answer. [The matched memory example](CLOCK_PRIORITY.md) gives exactly the same observable clock behavior with and without an informative memory. This suggests a sharper control. Verify how often a separate reader can identify the tick, match the disturbance of the clock in both arms, and reverse **all** the interactions. Specify in advance whether the proposed onset of time depends on information available in the material memory, an inaccessible copy, or an actual readout. Each choice gives a different target for falsification.

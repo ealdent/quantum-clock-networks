@@ -12,6 +12,8 @@ The [two-tick experiment](../explainer/index.html#emergence/743) is a follow-up 
 
 The [stationary prediction](../explainer/index.html#emergence/753) removes the starting configuration, propagation and exit. Its [proof map](formal/README.md#a-prediction-without-a-beginning) covers the all-trial bet, the complete table with recorded questions, a separate coherence measurement and the limit for isolated labs with fresh settings.
 
+The [undated notebook](../explainer/index.html#emergence/758) puts memory inside the stationary system. A [local test](../explainer/index.html#emergence/764) distinguishes three accounts of how the answers are stored. The [same physical evidence](../explainer/index.html#emergence/766) can still fit opposite accounts of which configuration came first. See the [proof map](formal/README.md#an-undated-notebook).
+
 The original 21 inputs and the verification totals below describe the earlier work. The later collections have a [separate inventory](frontiers/lean.tsv) and [reproduction command](frontiers/README.md#verification).
 
 ## Which findings belong together?

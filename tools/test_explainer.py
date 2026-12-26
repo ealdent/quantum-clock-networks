@@ -65,7 +65,7 @@ def scan_routes(page, supplements=False):
           const collect = root => root.querySelectorAll("a").forEach(a => links.add(a.getAttribute("href")));
           collect(document);
           let math = 0, figures = 0, rendered = 0;
-          const newViews = new Set(["overview","frontiers","evidence","literature/44","literature/45","literature/46",
+          const newViews = new Set(["overview","frontiers","evidence","literature/44","literature/45","literature/46","literature/47",
             ...data.emergence.filter(e=>e.n>=743).map(e=>"emergence/"+e.n),
             ...data.modules.filter(m=>!m.parent && m.scope.part>=743).flatMap(m=>
               ["source/"+m.path,...m.declarations.map(d=>"proof/"+d[0])]),
@@ -375,6 +375,84 @@ def still_clock(page, goto, capture):
     print("PASS: stationary prediction, complementary measurement, proof and numerical check", flush=True)
 
 
+def resident_observer(page, goto, capture):
+    """One fixed report under opposite histories, then the incompatible detector."""
+    find = page.locator
+    goto("overview")
+    find('.clock-findings a[href="#emergence/758"]').click()
+    mask, prior = find("#memoryMask"), find("#memoryPrior")
+    expect(mask).to_have_value("111000")
+    masks = mask.locator("option").evaluate_all("nodes=>nodes.map(x=>x.value)")
+    assert len(masks) == len(set(masks)) == 12
+    for width in (1440, 390, 320):
+        page.set_viewport_size({"width": width, "height": 940})
+        for a in masks:
+            mask.select_option(a)
+            erased = min(2, a.count("1"))
+            if erased == 2 and "0" in a:
+                erased = 1
+            expect(find(".memory-less")).to_have_count(erased)
+            expect(find(".memory-more")).to_have_count(2*(2-erased))
+            expect(find(".memory-now td")).to_have_text(
+                [x if flag == "1" else "?" for flag, x in zip(a, "011010")])
+            rows = find("#memoryRows").inner_text()
+            options = prior.locator("option").evaluate_all("nodes=>nodes.map(x=>x.value)")
+            assert set(options) == {"", a, *(b for b in masks if sum(i != j for i, j in zip(a, b)) == 1)}
+            for b in options:
+                prior.select_option(b)
+                claim = ("No earlier" if not b else "No answer" if a == b else
+                         "was learned" if a.count("1") > b.count("1") else "was lost")
+                expect(find("#memoryClaim")).to_contain_text(claim)
+                assert find("#memoryRows").inner_text() == rows
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+        find("#memoryReset").click()
+        expect(prior).to_have_value("")
+        expect(find(".memory-less td")).to_have_text(list("01????"))
+        for i in (0, 1):
+            expect(find(".memory-more").nth(i).locator("td")).to_have_text(list(f"011{i}??"))
+        prior.select_option("111100")
+        expect(find("#memoryClaim")).to_contain_text("Answer 4 was lost")
+        find(".resident-note").scroll_into_view_if_needed()
+        capture(f"resident-notebook-{width}")
+    mask.focus()
+    mask.press("Tab")
+    expect(prior).to_be_focused()
+    page.reload()
+    expect(find("#memoryPrior")).to_have_value("")
+    find('.resident-note a[href="#emergence/764"]').click()
+    size, guess = find("#witnessCells"), find("#witnessGuess")
+    for width in (1440, 390, 320):
+        page.set_viewport_size({"width": width, "height": 940})
+        for n in (4, 6, 8, 12, 20, 100):
+            size.select_option(str(n))
+            for v in (50, 80, 100):
+                guess.fill(str(v))
+                expect(find("#witnessValue")).to_have_text(f"{v}%")
+                for i, d in enumerate((1, (n+1)/(2*n), 0)):
+                    p = 50 + d*math.sqrt(v*(100-v)/2)
+                    expect(find(f"#witnessRate{i}")).to_have_text(f"{p:.3f}%")
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+        find("#witnessReset").click()
+        expect(find("#witnessRate1")).to_have_text("70.624%")
+        find(".resident-test").scroll_into_view_if_needed()
+        capture(f"resident-test-{width}")
+    size.focus()
+    size.press("Tab")
+    expect(guess).to_be_focused()
+    guess.press("ArrowRight")
+    expect(find("#witnessValue")).to_have_text("51%")
+    guess.press("End")
+    expect(find("#witnessRate0")).to_have_text("50.000%")
+    page.set_viewport_size({"width": 1440, "height": 1000})
+    find('.resident-test a[href="#emergence/770"]').click()
+    find('.derivation a[href="#check/time/check_clock_resident"]').click()
+    expect(find("#detail h2 + pre")).to_contain_text("substitution 0.706239478")
+    goto("emergence/766")
+    find('.derivation a[href="#proof/ClockNetwork.Resident.Ring.equal_odds"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Resident.Ring.equal_odds")
+    print("PASS: all resident notebooks and histories, interference controls, Lean and computation", flush=True)
+
+
 def direction_paper(page, goto, capture):
     """Exercise the paper, exact-vs-achievable labels and cross-links without network access."""
     find = page.locator
@@ -541,6 +619,7 @@ def run(browser, url, screenshots, all_routes):
     order_echo(page, goto, capture)
     local_clock(page, goto, capture)
     still_clock(page, goto, capture)
+    resident_observer(page, goto, capture)
     direction_paper(page, goto, capture)
     goto("overview")
     find(".new-work a").last.click()
@@ -2536,10 +2615,10 @@ def run(browser, url, screenshots, all_routes):
 
     goto("literature")
     expect(find("#chapters a[aria-current]")).to_have_attribute("href", "#literature")
-    expect(find(".paper-tabs a")).to_have_count(45)
+    expect(find(".paper-tabs a")).to_have_count(46)
     capture("literature")
     refs = set()
-    for n in range(2, 47):
+    for n in range(2, 48):
         find(f'.paper-tabs a[href="#literature/{n}"]').click()
         expect(find(f".paper-tabs [aria-current]:nth-child({n})")).to_be_visible()
         expect(find('.paper-note a[href^="https://"]').first).to_be_visible()
@@ -2547,7 +2626,7 @@ def run(browser, url, screenshots, all_routes):
         assert papers and set(papers) == set(find(".paper-note p a[title], .paper-note li a[title]")
                                              .evaluate_all("nodes => nodes.map(a=>a.href)"))
         refs.update(x.replace("arxiv.org/pdf/", "arxiv.org/abs/") for x in papers)
-    assert len(refs) == 135, len(refs)
+    assert len(refs) == 141, len(refs)
     for term, n in (("Navascues", 2), ("Barycentric programming", 3),
                     ("2302.14066", 4), ("Svozil", 5), ("Fiurasek", 6), ("0407103", 6),
                     ("0412201", 6), ("Hegerfeldt", 8), ("Girard", 9), ("0810.1970", 9),
@@ -2572,6 +2651,7 @@ def run(browser, url, screenshots, all_routes):
                     ("2602.06193", 35), ("2512.10810", 35), ("1803.09030", 36), ("0007046", 37), ("1605.02431", 38), ("Iglói", 38),
                     ("Jaques", 39), ("Pullagurla", 40), ("24914421", 40), ("1707.03378", 41), ("Rankin", 41), ("Hessenberg", 41), ("1712.08628", 42), ("Fernandes", 42), ("Lachaume", 43), ("0207051", 43),
                     ("Vilasini", 44), ("1609.08571", 44), ("0806.1972", 45), ("1211.5554", 46),
+                    ("2007.00513", 47), ("Wolpert", 47),
                     ("2611.14695", 7)):
         goto("library?type=guide&q=" + term.replace(" ", "+"))
         find(f'#results a[href="#literature/{n}"]').click()
@@ -2581,7 +2661,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#detail .symbol")).to_have_text("RingResult.six_gap")
     goto("literature/4")
     expect(find(".paper-note h3").first).to_be_visible()
-    print("PASS: 46 literature guides, 135 sources, title and author search, ring proof", flush=True)
+    print("PASS: 47 literature guides, 141 sources, title and author search, ring proof", flush=True)
 
     goto("time?lab=reservoir")
     find('[data-reservoir-kind="grouped"]').click()

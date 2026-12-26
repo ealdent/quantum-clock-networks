@@ -491,3 +491,137 @@ function stillExperiment(article) {
   $("#stillReset").onclick = () => { tag.checked = classical.checked = false; paint(); };
   paint();
 }
+
+// EMERGENCE 758. The menus select descriptions of the same report.
+// No control advances a clock or draws a new lamp assignment.
+function residentNotebook(article) {
+  const n = 6;
+  const cells = Array.from({length:n}, (_, i) => i);
+  const lamps = "011010";
+  const masks = ["000000", ...cells.slice(1).flatMap(k =>
+    ["1".repeat(k)+"0".repeat(n-k), "0".repeat(n-k)+"1".repeat(k)]), "111111"];
+  const count = a => a.split("1").length - 1;
+  const patterns = masks.map(a => `<option value="${a}">${a} · ${count(a)} known</option>`).join("");
+  $("p", article).insertAdjacentHTML("afterend", `
+    <section class="echo resident-note" aria-label="An undated notebook">
+      <div class="echo-top"><strong>One notebook, different pasts</strong><button id="memoryReset">Reset</button></div>
+      <div class="echo-fields">
+        <label>Flags in this report<select id="memoryMask">${patterns}</select></label>
+        <label>Assumed earlier flags<select id="memoryPrior"></select></label>
+      </div>
+      <p class="memory-key">A flag of 1 reveals its lamp. The entries below are answers. <b>1</b> means on, <b>0</b> off, <b>?</b> unknown.</p>
+      <div id="memoryRecord" aria-live="polite">
+        <table class="memory-sheet" aria-label="Which answers are known">
+          <thead><tr><th scope="col">Cell</th>${cells.map(i=>`<th scope="col">${i+1}</th>`).join("")}</tr></thead>
+          <tbody id="memoryRows"></tbody>
+        </table>
+        <p id="memoryKnown"></p>
+      </div>
+      <div class="memory-story" aria-live="polite"><strong id="memoryClaim"></strong>
+        <p id="memoryReason"></p></div>
+      <div class="memory-links"><a href="#emergence/764">Test a false memory</a>
+        <a href="#emergence/766">Can a past be identified?</a></div>
+    </section>`);
+  const mask = $("#memoryMask"), prior = $("#memoryPrior");
+  function explain() {
+    const a = mask.value, b = prior.value;
+    const i = cells.find(i => a[i] !== b[i]);
+    let claim, reason;
+    if (!b) {
+      claim = "No earlier occasion is given.";
+      reason = "Choose an earlier pattern above. Watch which conclusions change while the notebook stays fixed.";
+    } else if (a === b) {
+      claim = "No answer was acquired.";
+      reason = "Repeating the report leaves the same recollections and the same open questions.";
+    } else if (a[i] === "1") {
+      claim = `Answer ${i+1} was learned in this account.`;
+      reason = `With flags ${b}, lamp ${i+1} could have been on or off. This report says ${lamps[i]==="1"?"on":"off"}.`;
+    } else {
+      claim = `Answer ${i+1} was lost in this account.`;
+      reason = `With flags ${b}, the resident knew lamp ${i+1}. The present report cannot tell which answer it had.`;
+    }
+    $("#memoryClaim").textContent = claim;
+    $("#memoryReason").textContent = reason;
+  }
+  function inspect() {
+    const a = mask.value;
+    const neighbours = masks.filter(b => cells.filter(i=>a[i]!==b[i]).length === 1);
+    const less = neighbours.filter(b=>count(b)<count(a));
+    const more = neighbours.filter(b=>count(b)>count(a));
+    prior.replaceChildren(new Option("No assumption",""),
+      ...less.map(b=>new Option(b+" · one fewer",b)), new Option(a+" · same",a),
+      ...more.map(b=>new Option(b+" · one more",b)));
+    const row = (label, data, state, index) =>
+      `<tr class="${state}"><th scope="row">${label}</th>${data.map((v,i)=>
+        `<td${i===index?' class="memory-change"':""}>${v}</td>`).join("")}</tr>`;
+    const answers = b => cells.map(i=>b[i]==="1"?lamps[i]:"?");
+    const diff = b => cells.find(i=>a[i]!==b[i]);
+    const minor = less.map(b=>row("Recover "+b,answers(b),"memory-less",diff(b)));
+    const major = more.flatMap(b=>["0","1"].map(v=>row("Possible "+b,
+      answers(a).map((x,i)=>i===diff(b)?v:x),"memory-more",diff(b))));
+    $("#memoryRows").innerHTML = [...minor,row("This report",answers(a),"memory-now"),...major].join("");
+    $("#memoryKnown").textContent = less.length === 0 ?
+      "No answers yet. Two different cells could reveal the first answer, each with two possible values." :
+      more.length === 0 ?
+      "All answers are known. Two poorer reports fit, so there is no unique last answer." :
+      `Answer ${diff(less[0])+1} is the extra fact. Only cell ${diff(more[0])+1} can add an answer, and both values fit.`;
+    explain();
+  }
+  const reset = () => { mask.value = "111000"; inspect(); };
+  $("#memoryReset").onclick = reset;
+  prior.onchange = explain;
+  mask.onchange = inspect;
+  reset();
+}
+
+// EMERGENCE 764. All comparisons count. The optional two-amplitude
+// witness marks the selected flag with the same strength on every pair.
+function residentInterference(article) {
+  const rows = ["Fixed lamps", "Substituted lamps", "Diagonal archive"];
+  $("p", article).insertAdjacentHTML("afterend", `
+    <section class="echo resident-test" aria-label="Predicted notebook interference">
+      <div class="echo-top"><strong>How much can a witness keep?</strong><button id="witnessReset">Reset</button></div>
+      <div class="witness-fields">
+        <label>Cells<select id="witnessCells">${[4,6,8,12,20,100].map(n=>`<option>${n}</option>`).join("")}</select></label>
+        <label for="witnessGuess">Correct flag guesses <output id="witnessValue" for="witnessGuess"></output>
+          <input type="range" id="witnessGuess" min="50" max="100" step="1">
+        </label>
+      </div>
+      <p id="witnessDetail"></p>
+      <div class="witness-chart" role="group" aria-label="Predicted plus probabilities" aria-live="polite">
+        <div class="witness-scale" aria-hidden="true"><span>0%</span><span>Chance · 50%</span><span>100%</span></div>
+        ${rows.map((name,i)=>`<div class="witness-bar">
+          <div><b>${name}</b><strong id="witnessRate${i}"></strong></div>
+          <div class="still-bar" aria-hidden="true"><i></i></div>
+        </div>`).join("")}
+      </div>
+      <p id="witnessReason"></p>
+      <div class="memory-links"><a href="#emergence/765">What can be copied?</a>
+        <a href="#emergence/770">Check the detector</a></div>
+    </section>`);
+  const size = $("#witnessCells"), guess = $("#witnessGuess");
+  function paint() {
+    const n = Number(size.value), g = Number(guess.value)/100;
+    const visibility = 2*Math.sqrt(g*(1-g));
+    const match = (n+1)/(2*n);
+    $("#witnessValue").textContent = guess.value+"%";
+    guess.setAttribute("aria-valuetext", guess.value+" percent correct");
+    $("#witnessDetail").textContent = g === 1 ?
+      "A perfect copy identifies the flag. The two alternatives can no longer interfere in this test." :
+      g === .5 ?
+      "The witness cannot identify the flag. It could still hold every answer the two notebooks share." :
+      "A partial copy makes the flag easier to guess. This model keeps the maximum interference compatible with that accuracy for fixed lamps.";
+    [1, match, 0].forEach((d,i) => {
+      const p = 50 * (1 + Math.SQRT1_2 * d * visibility);
+      $("#witnessRate"+i).textContent = p.toFixed(3)+"%";
+      $$(".witness-bar i",article)[i].style.width = p+"%";
+    });
+    $("#witnessReason").textContent = g === 1 ?
+      "All three give the same rate. A result at chance alone cannot identify the cause." :
+      `With substitution, one of ${n} pairs has no old answer to lose. The other ${n-1} agree half the time. Overall, ${(100*match).toFixed(2)}% of pairs agree when weighted by the hidden data.`;
+  }
+  const reset = () => { size.value = "6"; guess.value = "50"; paint(); };
+  $("#witnessReset").onclick = reset;
+  size.onchange = guess.oninput = paint;
+  reset();
+}

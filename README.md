@@ -16,6 +16,8 @@ Start with the [three-lab experiment](explainer/index.html#overview). Hide the d
 
 **[Take away the beginning and the exit](explainer/index.html#emergence/753).** Five stationary qubits give the same 62% prediction on every trial. Nine reproduce the full table with recorded questions. A [second measurement](explainer/index.html#emergence/755) tests whether the prediction bit is already classical. [Fresh questions](explainer/index.html#emergence/757) expose the limit of the imitation when the labs cannot communicate.
 
+**[Could I tell that I learned something?](explainer/index.html#emergence/758)** Recover the exact notebook with one fewer answer. The [interference test](explainer/index.html#emergence/764) can expose a substituted lamp. Even with a perfectly faithful memory, [three accounts of what happened](explainer/index.html#emergence/766) agree on every present record.
+
 The [new study map](explainer/index.html#frontiers) connects eleven collections on clocks, internal observers, gravity and signals to the earlier work. Follow a finding to its derivation, Lean hypotheses, program and output. The [audit and reproduction guide](studies/frontiers/README.md) explains the separate verification scope of these working notes.
 
 ## Papers

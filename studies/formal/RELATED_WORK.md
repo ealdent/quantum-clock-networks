@@ -1002,3 +1002,25 @@ The [nine-qubit example](../../explainer/index.html#emergence/754) belongs to an
 [Zhu and Hayashi · 1806.05565](https://arxiv.org/abs/1806.05565 "Efficient Verification of Hypergraph States") study verification with local measurements. Our [second test](../../explainer/index.html#emergence/755) uses a single signed flip. It probes coherence of the prediction bit. Passing this one test cannot certify the whole state.
 
 The choices specific to this comparison are the restricted route flip that keeps the largest support at five, the exact match to the earlier detector table and the [sharp error when the recorded questions become independent settings](../../explainer/index.html#emergence/757). They give a counterexample to inferring temporal passage from these correlations alone. Establishing priority for this combination would require a wider review.
+
+## 47. Could a resident remember a history it never lived?
+
+The [notebook experiment](../../explainer/index.html#emergence/758) asks what evidence one internal observer could have for having learned something. Several parts of this question have close precedents.
+
+### Which structures are already familiar?
+
+[Anderson · 0709.1892](https://arxiv.org/abs/0709.1892 "Records Theory") studies how localized information and correlations within one configuration could support an account of history. The distinction between finding a record and establishing its origin is central here.
+
+[Marletto and Vedral · 1610.04773](https://arxiv.org/abs/1610.04773 "Evolution without evolution, and without ambiguities") discuss an observer's memory in a stationary universe. Their example on pp. 10–11 includes an initially blank memory. [Dias · 2007.00513](https://arxiv.org/abs/2007.00513 "A quantum formalism for events and how time can emerge from its foundations") relates the apparent flow of time to a sequence of events with growing memory, particularly on pp. 14–16. Here the local rule has no designated starting notebook. It still pays for memory space through parity constraints on the dark cells.
+
+[Caha, Landau and Nagaj · 1712.07395](https://arxiv.org/abs/1712.07395 "The Feynman-Kitaev computer's clock: bias, gaps, idling and pulse tuning") give a particularly close clock construction. Figure 5 and Eqs. (106)–(111) describe a qutrit cycle with a special bond, two orientations of a domain wall and a uniform ground state. Our [ring](../../explainer/index.html#emergence/759) uses binary flags, one unavoidable fault, and conditional flips that preserve the fault count. The geometry of the clock alone is no claim of priority.
+
+### What can interference certify?
+
+[Englert · 1996](https://doi.org/10.1103/PhysRevLett.77.2154 "Fringe Visibility and Which-Way Information: An Inequality") bounds interference in terms of information available about two alternatives. In our [witness calculation](../../explainer/index.html#emergence/765) the alternatives are two adjacent reports. The factor of two in front of the squared detector contrast comes from the parity readout. A complete copy of the poorer report can be common to both alternatives. It cannot by itself tell them apart.
+
+[Wolpert and Kipper · 2309.10927](https://arxiv.org/abs/2309.10927 "Memory Systems, the Epistemic Arrow of Time, and the Second Law") distinguish kinds of physical memory using what a present system tells us about another time. The [test of acquisition](../../explainer/index.html#emergence/766) asks which predecessor, if any, is identified before such a relation is given.
+
+### Scope of this comparison
+
+The particular calculations here combine the [order recovered from possible data words](../../explainer/index.html#emergence/760), a [local source substitution](../../explainer/index.html#emergence/762), and a [notebook-only interference measurement](../../explainer/index.html#emergence/763). The model also gives [opposite assignments of succession](../../explainer/index.html#emergence/766) with identical state and energy operator, and a [stationary reconstruction of the complete receipt](../../explainer/index.html#emergence/767). These are mathematical comparisons in a specified model. A prior publication search cannot establish originality or decide what an observer experiences.
