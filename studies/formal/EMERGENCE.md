@@ -16961,3 +16961,44 @@ Now fix even that joint law. Both opposite shifts [remain symmetries of the whol
 This distinguishes two questions. The resident can test which earlier report the receipt **describes**. Testing whether the receipt was really made on a previous occasion requires a physical connection to that occasion. A single final state supplies no independent check of its own origin. A theory that supplies distinct interventions or access to a transition could make new predictions outside this comparison.
 
 **Files** [ClockResidentWitness.lean](ClockResidentWitness.lean) · [ClockResidentTransport.lean](ClockResidentTransport.lean)
+
+## 768. How long a past could a single report contain?
+
+Pick a block of lit flags attached to one side of the seam. Number its cells by distance from that side. A notebook with $k$ answers can reconstruct the one with $j$ answers on the same side [exactly when $j\le k$](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.includes). Either spatial direction works. [Every valid notebook](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.own_arm) belongs to such a chain.
+
+Take the notebook `111100`. It can reconstruct `111000`, `110000`, `100000` and `000000` with all their marks and data. Each link is [one immediate contact](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.adjacent). At any cut in the chain the two assignments differing only on the next lamp agree on **every** reconstruction on the poorer side. They disagree on the new answer. Lean checks [the whole nested family](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.long_recall) at arbitrary finite length.
+
+How special is a resident who can do this? For $d\ge 1$ and $2d\le n$, count notebooks with room for at least $d$ comparisons in either direction. They have between $d$ and $n-d$ answers, inclusive. The [exact count](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.room) is $2(n-2d+1)$ out of $2n$ flag patterns. On a ring of 100 cells, 81% of the weight has room for ten steps on both sides. For any fixed depth the fraction approaches one as the ring grows.
+
+This is a strong form of internal consistency. At each smaller report one really would have had less information. All these reports fit into the same stationary description. The [ambiguity about occupation](../../explainer/index.html#emergence/766) survives at every interior point, however long the reconstructed past.
+
+**Files** [ClockResidentSpan.lean](ClockResidentSpan.lean)
+
+## 769. Can learning itself pick the direction?
+
+Try declaring that the observer always goes to the richer neighbour. At the completely lit notebook there is no such neighbour. A more general argument shows precisely how much a rule like this costs.
+
+### A test that needs no ring or quantum mechanics
+
+Suppose someone supplies a finite weighted collection of pairs called “before” and “after”. Each member describes what the observer would report for each possible underlying world. Pick any two worlds. In each report they either look the same or can be told apart.
+
+The weight of pairs that gain this distinction minus the weight of pairs that lose it is [exactly the decrease in the weight of indistinguishability](../../explainer/index.html#proof/ClockNetwork.Resident.Learning.account). Pairs that agree on both sides cancel out.
+
+Suppose every distinction is available equally often on the two sides. Also require that every old report can be reconstructed from its paired new one. Losing any distinction is then impossible. So is gaining one. Lean proves [recovery in both directions on every positive-weight pair](../../explainer/index.html#proof/ClockNetwork.Resident.Learning.no_gain). The worlds and the report alphabets can be arbitrarily large. The underlying fact is that [having a decoder](../../explainer/index.html#proof/ClockNetwork.Resident.Learning.distinctions) means preserving every distinction.
+
+Equal counts of output symbols are insufficient. In context $t$, a fair bit known to the decoder, compare printing $t$ with printing $t\oplus x$ for a hidden lamp $x$. Each output looks fair after pooling the contexts, for either value of $x$. [Only the second answer distinguishes the two lamps](../../explainer/index.html#proof/ClockNetwork.Resident.Learning.totals_mislead) within each context.
+
+### Exactly how many gains are possible?
+
+Return to the number of readable lamps. Write $G$ for the fraction of comparisons with a gain and $L$ for the fraction with a loss. Normalize the total weight to one. Suppose the two sides have the same distribution of that count. Then for every threshold the weight going up through it [equals the weight coming down](../../explainer/index.html#proof/ClockNetwork.Resident.Flow.one_cut).
+
+A [single local contact](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.unit) changes the count by at most one. Therefore [$G=L$](../../explainer/index.html#proof/ClockNetwork.Resident.Flow.local_balance) and $G\le 1/2$. The [clockwise assignment](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.sharp_ring) attains one half. If we allow no losses, the [count cannot increase anywhere of positive weight](../../explainer/index.html#proof/ClockNetwork.Resident.Flow.no_forgetting).
+
+Two controls explain the assumptions.
+
+* **Hide a reset.** Without the one-answer restriction, one loss can erase as many as $n$ answers. The [upper bound](../../explainer/index.html#proof/ClockNetwork.Resident.Flow.jump_bound) becomes $n/(n+1)$. The cycle of counts $0,1,\ldots,n,0$ [attains it](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.sharp_reset). This assumes a reset that is absent from the local model.
+* **Select endpoints.** Let the fraction above each threshold differ by at most $\epsilon$ between the two sides. The [local bound](../../explainer/index.html#proof/ClockNetwork.Resident.Flow.local_bound) becomes $2G\le 1+n\epsilon$. Take only the $n$ [growing contacts](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.climbing) from zero answers through $n$. Every pair gains. The first sample omits the full notebook and the second omits the empty one. At every internal cut the [difference is exactly $1/n$](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.offset), just enough to [reach the bound](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.sharp_drift).
+
+**Important assumption.** A stationary quantum state alone supplies neither the proposed pairs nor equal marginal distributions for a selected population of them. These bounds test an additional claim about a population of successors. They do not prohibit learning along a selected part of a history.
+
+**Files** [ClockResidentLearning.lean](ClockResidentLearning.lean) · [ClockResidentFlow.lean](ClockResidentFlow.lean) · [ClockResidentDepth.lean](ClockResidentDepth.lean) · [ClockResidentBounds.lean](ClockResidentBounds.lean)
