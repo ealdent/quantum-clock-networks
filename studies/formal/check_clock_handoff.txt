@@ -1,0 +1,5 @@
+d = 2: reflected and padded memory reproduce the complete pinched state
+d = 3: reflected and padded memory reproduce the complete pinched state
+d = 4: reflected and padded memory reproduce the complete pinched state
+36 random stationary inputs and unconstrained second channels respect the bound
+Same gaps, unequal capacity: [0, 2, 6] carries 2 alternatives; [0, 4, 6] carries 3
