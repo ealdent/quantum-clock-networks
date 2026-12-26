@@ -51,6 +51,40 @@ $$
 
 An equivalent all-trials score predicts matching bits when neither turns and different bits when both turn. When just one turns, predict by a fresh fair coin. [Every stationary product input scores 50%](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.stationary_gain). The [optimum over product preparations](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.maximum_gain) is [62.5%](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.target_optimal).
 
+## A stationary imitation on the very same four qubits
+
+Keep the detector, the two independent choices and the physical law. Now allow the two sources to agree on a random phase when they prepare the qubits. Each prepares the pair $(|00\rangle+z|11\rangle)/\sqrt 2$ with **the same** $z$ chosen uniformly from $1,i,-1,-i$. Forget which phase they used. The mixed state is stationary. It gives [exactly the same 16 probabilities](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.shadow_model) as the original target. This uses [shared randomness](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.shared_randomness) across the two sources. No entanglement between the two sources is required.
+
+How could we miss that correlation? In the logical basis $0=00$ and $1=11$ for each pair, the state has four equal diagonal weights. Its only two other entries join $01$ to $10$ and back. Those alternatives have the same energy, and differ on **all four** physical qubits. Leaving even one qubit out of a direct test [erases the difference](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.forget_one) from the product of the two stationary marginals. The local comparisons together see it.
+
+This example is closely related to a known construction. In the logical basis the stationary mixture and its four-phase decomposition are precisely [Verstraete and Cirac, Example 1, Eqs. 4–5](https://arxiv.org/abs/quant-ph/0302039). Here the two logical systems are the two sources, each distributed across the observers. The preparation of the individual phases can itself require a reference. The argument concerns the allowed mixed input.
+
+### When the swap works and when it fails
+
+Use the same stationary mixture twice, **drawing the phase independently** each time. A meter swap breaks its correlation and [all four outcomes become equally likely](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.crossed_shadow) for every setting. The original independent target keeps its 75% to 25% change.
+
+Instead remove only the coherences between total energies of the two runs taken together. The resulting [stationary eight-qubit state](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.shared_preparation) has the same four-qubit stationary marginal on **each** run. It [passes before and after swapping](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.shared_wins). The two runs [are correlated](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.actually_shared).
+
+More generally, treat the entire finite collection of apparatuses as one system. Erasing its cross-energy terms gives a [single stationary source](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.whole_bank) that matches every energy-conserving final test. This includes random re-pairings that preserve energy. [The argument for adaptive conversations](CONTACT.md) gives the conditions for intermediate operations too. No increase in the number of trials can force independence under this broad alternative.
+
+## How much hidden correlation is enough?
+
+Compare a stationary input with the product of its **own** two marginals. Define $c$ as the largest change in a yes probability over all binary quantum tests on the four qubits. This operational distance counts any correlation, including ordinary shared randomness. It is zero for a product. It is **not** the fraction of bad trials.
+
+Let $d$ be the error allowed in each two-bit distribution, measured by total variation. A stationary fit with correlation at most $c$ and worst error at most $d$ exists **if and only if**
+
+$$
+ c+d\ \ge\ 1/4 .
+$$
+
+For error averaged over two fair choices the corresponding condition is $c+2d\ge 1/4$.
+
+For example, bounding correlation by five percentage points leaves at least twenty points of error in one setting. With no bound on the correlation the stationary explanation above can match perfectly. To reject the model from real counts, the experimental uncertainty would also have to fit inside the gap.
+
+**Why exact?** Replacing the state by the product of its marginals changes each of the two agreement rates by at most $c$. The two new rates must be equal. Allowing another $d$ at either end of a gap of $1/2$ proves necessity. For sufficiency, mix the shared-phase state with the product of its marginals. The marginals remain fixed. The only changed entries are the two equal-energy cross terms. A binary effect has off-diagonal magnitude at most $1/2$, so the mixture reaches the bound on the full table.
+
+[Exact cost of the imitation](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.shadow_exact) · [Worst setting](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.frontier) · [Average setting](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.average_frontier)
+
 ## Why this is a test about the source
 
 A violation can reveal coherence already present in the preparation. The calculations give no reason for time to start at the act of comparison. The question of whether observers can provide truly independent preparations without borrowing an external phase is essential. Compare [one stationary input for every conserving intervention](CONTACT.md) and [the readout of a nine-qubit device](RELAY.md).
@@ -70,3 +104,10 @@ Phase comparison and averaging over an unknown reference are established techniq
 * [Two Bell pairs and their rivals](../../explainer/index.html#source/studies/formal/ClockInterveneTwin.lean)
 * [What only the joint data can exclude](../../explainer/index.html#source/studies/formal/ClockInterveneTwoObservers.lean)
 * [Exact error over all answers](../../explainer/index.html#source/studies/formal/ClockInterveneUniform.lean)
+* [A stationary copy of all 16 probabilities](../../explainer/index.html#source/studies/formal/ClockInterveneStationaryCopy.lean)
+* [Necessary correlation with a meter](../../explainer/index.html#source/studies/formal/ClockInterveneCorrelation.lean)
+* [Exact correlation cost](../../explainer/index.html#source/studies/formal/ClockInterveneCorner.lean)
+* [All intermediate stationary fits](../../explainer/index.html#source/studies/formal/ClockInterveneBlend.lean)
+* [The exact independence and error tradeoff](../../explainer/index.html#source/studies/formal/ClockInterveneFit.lean)
+* [Two preparations sharing one phase](../../explainer/index.html#source/studies/formal/ClockInterveneBatch.lean)
+* [Four random phases and the missing qubit](../../explainer/index.html#source/studies/formal/ClockInterveneLocalMix.lean)
