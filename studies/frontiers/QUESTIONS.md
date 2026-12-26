@@ -11,7 +11,7 @@ Lina has a two-level clock and a two-level meter. Max has one of each too. Each 
 Give each person six buttons. Four ask about the four individual possibilities. The other two compare the middle alternatives at two different phases. Each person makes one private choice and reports one bit. Now count the fraction of matching bits for each of the 36 pairs of buttons.
 
 * **Proposed source.** The two clocks share a Bell state, a coherent superposition of both low and both high. The meters share a second, independent Bell state.
-* **Separate stationary preparations.** Remove the phase of each pair independently. Two of the 36 agreement rates drop from 75% to 50%. The other 34 stay the same. Other independent stationary states can change those other rates, but none can match the whole table.
+* **Separate stationary preparations.** Remove the phase of each pair independently. Two of the 36 agreement rates drop from 75% to 50%. The other 34 stay the same. [Every independent stationary input](NEAREST.md) predicts an average of 50% in those two cells. Those two rates alone are enough.
 * **One prearranged source.** Remove only phases between different total energies of all four devices together. All 36 rates stay the same. Every allowed follow-up comparison does too.
 
 This is a [reproducible calculation](../../explainer/index.html#check/time/check_clock_questions). The [general proof](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Menu.internal_test) rules out *every* independent stationary product when the clocks and meters have an energy transition that can be compared locally. It includes unequal and degenerate energy levels, mixed states and initially untrusted question registers.

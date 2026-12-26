@@ -1,0 +1,3 @@
+32 mixed product inputs. Both distances minimized by separate energy deletion.
+All four two-rate formulas, simultaneous reversal, midpoint and noise threshold passed.
+Bell inputs. Largest change 1/4. Common-table error 1/8. Weighted square 1/32.

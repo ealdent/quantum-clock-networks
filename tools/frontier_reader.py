@@ -33,7 +33,7 @@ INTERVENTIONS = (
     ("AUDIT.md", "review/audit"), ("RENEW.md", "review/renew"),
     ("EVIDENCE.md", "review/evidence"), ("ACCURACY.md", "review/accuracy"),
     ("MEMORIES.md", "review/memories"), ("SHARED.md", "review/shared"),
-    ("QUESTIONS.md", "review/questions"),
+    ("QUESTIONS.md", "review/questions"), ("NEAREST.md", "review/nearest"),
 )
 
 REVIEWS = {OUT / filename: route for filename, route in (
