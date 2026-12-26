@@ -41,7 +41,17 @@ const reviewLabels = {
   register:"Exact hidden size",
   pattern:"One pair",
   budget:"Changing sources",
-  inside:"Choices from inside"
+  inside:"Choices from inside",
+  sixinputs:"A hidden correlation",
+  filters:"Checking both choices",
+  audit:"Testing on separate runs",
+  renew:"Fresh choices with every outcome",
+  evidence:"What a finite record proves",
+  accuracy:"The best error rate",
+  memories:"Can we trust the record?",
+  shared:"How many shared values?",
+  questions:"Can every question be tested?", nearest:"Which two answers matter?",
+  frontier:"One fixed measurement", design:"Best clock spacing"
 };
 // A return in each arm uses that arm's own inverse. Both probabilities are
 // unconditional. Intersect the inequalities of PassageFit.noisy_region with [0,1].
@@ -109,8 +119,9 @@ function reviewPage(row) {
   }).join("");
   detail.innerHTML += `<div class="kicker">Research assessment · December 2026</div>
     <h1>${esc(report.title)}</h1>
-    <nav class="resource-links" aria-label="Research assessments">${nav}</nav>
+    <div class="review-route">${link("review","Findings")}${link("review/questions","36 questions")}${link("review/frontier","One fixed test")}${link("review/design","Best spacing")}${link("review/renew","Private choices")}${link("review/shared","Shared phase")}${link("review/accuracy","Strength of evidence")}</div>
     <article class="manuscript">${report.html}</article>
+    <nav class="resource-links" aria-label="Research assessments">${nav}</nav>
     <details class="tex"><summary>Original text and equations</summary>${codeBlock(report.source)}</details>
     <nav class="prev-next">${link("overview","← The main question")}${original(report.path,"Markdown")}${link("frontiers","All experiments →")}</nav>`;
   if (report.route==="review/passage") passageExperiment();

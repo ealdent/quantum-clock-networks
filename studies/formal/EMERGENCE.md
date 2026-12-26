@@ -16707,6 +16707,7 @@ A [follow-up experiment](../../explainer/index.html#review/links) keeps the same
 * [Match the first score exactly](../../explainer/index.html#emergence/771) and [check how much of the memory is reliable](../../explainer/index.html#emergence/772).
 * [Try one fixed cell](../../explainer/index.html#emergence/773), [bound what another notebook can say](../../explainer/index.html#emergence/774) and [choose a sample size](../../explainer/index.html#emergence/775).
 * [Read all the signs together](../../explainer/index.html#emergence/776) to bound the reliability of a proposed past. [Remove the assumption about the lamps](../../explainer/index.html#emergence/777) and [allow for imperfect local checks](../../explainer/index.html#emergence/779).
+* [Try to derive the missing connection from local interactions](../../explainer/index.html#emergence/780) with both notebooks in view.
 * [Inspect the calculations](../../explainer/index.html#check/time/check_clock_resident) · [Check the single cell](../../explainer/index.html#check/time/check_clock_neighbour) · [Compare related work](../../explainer/index.html#literature/47)
 
 The [previous obstruction](../../explainer/index.html#emergence/756) concerned a notebook added to a system that must remain in its unique pure state. Put the notebook **inside** the system instead. Compare possible reports of the very same physical registers. Start without dates, a designated initial report or an instruction to write anything.
@@ -17364,4 +17365,872 @@ The three-answer resident has enough information to report “I remember knowing
 
 A theory of passage would have to say how that connection affects something the resident can check. A clock label, a correct reconstruction or a longer chain of memories alone leaves the [three accounts](../../explainer/index.html#emergence/766) available. Our operational definition of an observer covers what it can distinguish and report. It makes no assumption about whether a report is accompanied by conscious experience.
 
+[Can the interactions themselves supply a connection?](../../explainer/index.html#emergence/780) The next experiment lets the resident read both banks and a new bit forced by the nearby comparisons.
+
 **Files** [ClockResidentTolerance.lean](ClockResidentTolerance.lean) · [ClockResidentDistance.lean](ClockResidentDistance.lean) · [ClockResidentImperfect.lean](ClockResidentImperfect.lean)
+
+## 780. Can the records themselves tell us who learned what?
+
+**Local comparisons can identify a matching record. They leave open whether anyone ever occupied it.** Give a resident two banks of six cells. Call the banks A and B by their positions. Both can be read together. There is no clock, starting configuration, exit, or rule saying that any two readings belong to the same person.
+
+In A the flags read `111000`. In B they read `110000`. A lit flag lets the resident decode a hidden lamp at that position. The resident also sees a new bit at every cell, the parity of all six lamps. This means it knows whether the number of lit lamps is odd. The [local equations](../../explainer/index.html#emergence/783) force the bit even at a cell whose own lamp is hidden.
+
+A [version using only the original six bits per cell](../../explainer/index.html#emergence/808) removes the minimum-energy assumption. It gives a [stronger result for every accepted board](../../explainer/index.html#emergence/810), even when there is only one candidate neighbour.
+
+### What can I check here?
+
+The banks disagree at cell 3. Compare the flags at cells 2 and 3 in each bank. **B has the break ending at cell 3.** Its flags change from 1 to 0 where that bond requires them to agree. A has its break one cell further around the ring. The [couplings](../../explainer/index.html#emergence/787) force a single mismatch and the same underlying lamps in both banks. They leave two ways to pair the records. This small comparison identifies which way the apparatus is paired. It never uses an earlier or later label.
+
+**[The two flags at cell 3 suffice](../../explainer/index.html#emergence/801).** In every legal pair, A gives an answer to question 3 that B leaves open exactly when A’s flag there is 1 and B’s is 0. Here A also determines the rest of B’s report. We can identify the less informative bank without first deciding that the resident used to occupy it.
+
+Now ask *was the third answer new to me?* An answer counts as new relative to another report if I can reconstruct that report, it left both answers possible, and mine rules one out. Count the lamp patterns that give precisely the observed pads, marks and parity in both banks.
+
+| Pair of flag readings | Possible lamp patterns | Can I tell lamp 3? |
+| --- | ---: | --- |
+| `110000` and `100000` | 8 | No |
+| **`111000` and `110000`** | **4** | **Yes** |
+| `111100` and `111000` | 2 | Yes |
+
+The top and bottom rows are **both** local neighbours of the bold row. All three give the same answer to the comparison above, with the break in B at the mismatch. If the top row was mine, I gained answer 3. If the bottom row was mine, I already had it. A single undated pair needs no such event at all. The table compares possibilities. Its row order has no physical meaning.
+
+[Lean checks the example](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.six) for every choice of lamps and pads. [Even a state with this pairing certain](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.definite) leaves the two candidate predecessors available. The [two assignments](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.no_test) give the same interaction law, complete present configuration and quantum state. Any test using those inputs returns the same result. This conclusion concerns the proposed account of succession. It says nothing about whether a particular observer is conscious.
+
+* [Derive a match without names](../../explainer/index.html#emergence/781), [read the result locally](../../explainer/index.html#emergence/783) and [ask what the old device alone could have shown](../../explainer/index.html#emergence/785).
+* [Build the two banks](../../explainer/index.html#emergence/787) and [check the full energy calculation](../../explainer/index.html#emergence/788).
+* [Vary the proposed chance of learning](../../explainer/index.html#emergence/789), then [try to distinguish the pairings with two copies](../../explainer/index.html#emergence/792).
+* [Test one undated pair](../../explainer/index.html#emergence/802), [try a stationary counterexample](../../explainer/index.html#emergence/803) or [reconstruct a full distribution](../../explainer/index.html#emergence/804).
+* [Find which observations would settle a probability](../../explainer/index.html#emergence/806) when several loops are possible.
+* [Add more banks](../../explainer/index.html#emergence/796), [test whether any answers remain unknown](../../explainer/index.html#emergence/797) and [find the smallest joint measurement](../../explainer/index.html#emergence/798).
+* [Replace exact consistency with an energy test](../../explainer/index.html#emergence/793), [check its limits](../../explainer/index.html#emergence/795) or [compare related work](../../explainer/index.html#literature/48).
+
+**Files** [ClockOverlapExample.lean](ClockOverlapExample.lean) · [ClockOverlapOperational.lean](ClockOverlapOperational.lean)
+
+## 781. Can unnamed records be matched?
+
+Suppose a little register has two readable ends $u,v$. Its local rule is $u\oplus v=s$, where $\oplus$ means addition modulo two. It allows exactly two readings. For $s=0$ they are `00` and `11`. For $s=1$ they are `01` and `10`. Neither reading comes with a name.
+
+Compare the second end of one register with the first end of the next. Require the two ends to agree. **Exactly one reading next door works**, whichever second register we use. [This is a deduction](../../explainer/index.html#proof/ClockNetwork.Overlap.partner) from the two sets of allowed readings. We supplied the contact and the equality test. We supplied no map of individuals.
+
+### Do these matches hold together?
+
+Arrange the contacts in one closed chain. The chain may be a diagram of *possible* records. Pick a direction for the calculation. Write $e(v)$ for the neighbour of position $v$ in that direction. A consistent choice of one alternative per position must satisfy
+
+$$g_{e(v)}=g_v\oplus s_v.$$
+
+Cut any one comparison. [All the others can be met](../../explainer/index.html#proof/ClockNetwork.Overlap.cut) with either choice at the cut. Restoring the comparison gives an exact test.
+
+* **Even number of ones in $s$.** There are [two complete choices](../../explainer/index.html#proof/ClockNetwork.Overlap.aligned), exchanged by flipping every choice. A name that agrees across every contact can distinguish the two. [Every such name](../../explainer/index.html#proof/ClockNetwork.Overlap.all_names) is a function of this one distinction.
+* **Odd number of ones.** The comparisons join all the alternatives into one circuit. A name that agrees across every contact [must be constant](../../explainer/index.html#proof/ClockNetwork.Overlap.no_names), even on the two alternatives in the very same register. Every individual match was unique.
+
+Relabelling the two slots independently at every position adds $h_v\oplus h_{e(v)}$ to $s_v$. Each $h$ occurs twice, so the parity stays fixed. [Conversely](../../explainer/index.html#proof/ClockNetwork.Overlap.complete), any two tables with equal parity differ only by such relabellings. The [test for distinct consistent names](../../explainer/index.html#proof/ClockNetwork.Overlap.identity_test) therefore needs no preferred names. A successful test establishes agreement among records. It supplies no subject travelling between them.
+
+**Files** [ClockOverlapPorts.lean](ClockOverlapPorts.lean) · [ClockOverlapParity.lean](ClockOverlapParity.lean) · [ClockOverlapAlignment.lean](ClockOverlapAlignment.lean) · [ClockOverlapNames.lean](ClockOverlapNames.lean)
+
+## 782. Where do the two alternatives come from?
+
+Use the [old notebook](../../explainer/index.html#emergence/758) without adding a label. At cell $i$ it shows a flag $a_i$, two pads $L_i,R_i$ and a mark
+
+$$m_i=L_i\oplus R_i\oplus(a_i\land q_i).$$
+
+Here $q_i$ is the hidden lamp and $\land$ means “both”. Take $u=L_i$ and $v=R_i\oplus m_i$. The resident can read both. For fixed lamps the two [possible readings](../../explainer/index.html#proof/ClockNetwork.Overlap.old_ports) have $s_i=a_i\land q_i$.
+
+### How do we know which records touch?
+
+Arrange the cells in a ring. Ordinary bonds ask adjacent flags to agree. One marked bond, the seam, asks them to differ. The [minimum number of failures is one](../../explainer/index.html#emergence/759). At a legal flag pattern use the cell $j$ where that failed bond ends. It is identifiable from two neighbouring flags and the local bond rule. For that pattern the register in the comparison has $s=a_j\land q_j$.
+
+The old information order identifies [exactly the undirected contacts](../../explainer/index.html#proof/ClockNetwork.Overlap.Book.contacts) between legal patterns. Two patterns touch if one gives strictly more flag information and no intermediate possible pattern separates them. To write the equations, call the neighbour obtained by flipping flag $j$ the positive one. Either convention gives the same parity.
+
+Each physical cell occurs [exactly twice in the product](../../explainer/index.html#proof/ClockNetwork.Overlap.Book.twice), once with each flag value. Only one occurrence contributes $q_j$. So the $2n$-pattern problem has [two consistent choices](../../explainer/index.html#proof/ClockNetwork.Overlap.Book.classification) exactly when the $n$ lamps contain an even number of ones. For six lit lamps the choices exist. With five they fail.
+
+### Which part did we add?
+
+The pads and marks already give the two alternatives. We **chose** to compare right and left ends across a contact. The original notebook alone does not demand that comparison. [The next construction](../../explainer/index.html#emergence/783) gives a physical register whose reading answers the global question, using one constraint per bond. [The second bank](../../explainer/index.html#emergence/787) asks a separate question about the relative position of two whole notebooks.
+
+**Files** [ClockOverlapNotebook.lean](ClockOverlapNotebook.lean) · [ClockOverlapReceipt.lean](ClockOverlapReceipt.lean)
+
+## 783. Can a resident read a fact about the entire ring at one cell?
+
+**Yes, if every bond enforces the same two equations.** Keep both pads and the mark. Use the spare hidden bit at each cell as a relay $r_i$ and provide a visible bit $z_i$. Let $d_i$ say whether the bond ending at $i$ fails its flag rule. Require
+
+$$z_{i-1}=z_i,\qquad r_{i-1}\oplus r_i=q_i\oplus(d_i\land z_i).$$
+
+Each check involves two adjacent cells. No term knows the ring length, reads a remote lamp or contains a list of reports. We impose all the checks together. The index labels a position in space.
+
+### Why does this work for every flag pattern?
+
+1. The displays all agree on some value $b$. Take the XOR of all the second equations. Every relay occurs twice and cancels.
+2. The failures have [odd parity](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.odd). Each flag also occurs twice, with a single reversal from the seam. This holds even for a messy pattern with many failures.
+3. What remains is $0=(\bigoplus_i q_i)\oplus b$. [Each display must show lamp parity](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.answer). A zero [certifies that the two alternatives can be named consistently](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.reports) in the notebook comparison.
+
+This would be an empty prediction if the equations ruled out inconvenient lamps. In fact [every lamp and flag pattern works](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.extend). Either choice for a relay at any specified cell gives a unique completion, so there are exactly two. No relay has to be set in advance. [Every old report remains possible](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.completion).
+
+### What information did the resident get?
+
+Flip a lamp under a dark flag. The [old report stays identical and every display differs](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.new_record). This compares two possible configurations, with the relays allowed to satisfy the equations in each. It gives a genuine extra observable. It provides no signal speed or instruction for a display to respond to a distant action.
+
+If exactly one flag is dark, parity already tells the resident the last answer. If two are dark, [flipping both lamps](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.two_dark) keeps parity and all visible marks fixed. These alternatives give the [exact criterion for knowledge](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.knows_iff). Revealing a particular dark lamp [adds an answer](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.information) precisely when at least one other flag was dark.
+
+There is no ground-state or probability assumption here. There **is** a strong physical assumption that all allowed configurations meet the bond equations exactly. [Why these equations?](../../explainer/index.html#emergence/784) And [what happens when the checks have energy costs instead?](../../explainer/index.html#emergence/793)
+
+**Files** [ClockOverlapSyndrome.lean](ClockOverlapSyndrome.lean) · [ClockOverlapInformation.lean](ClockOverlapInformation.lean)
+
+## 784. Did we put the answer into the interaction?
+
+We chose the question the device should answer. We can let the **local rule** be unknown.
+
+Keep a common display $b$. Give each bond the same yes/no table. Its inputs are $b$, the local failure bit, one lamp and the two neighbouring relay symbols. Allow any entries, including several possible partners or none. The design requirement is that a ring has some consistent relay assignment **if and only if** its proposed display is correct.
+
+For two relay symbols [the entire table is forced](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.unique). Correctness on rings of just two, three and four cells [implies correctness at all sizes](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.all_sizes). Here is a shorter test.
+
+### Seven small rings per display value
+
+Fix $b$. Call the four possible relations between neighbouring relay symbols A, B, C and D.
+
+| Bond condition | Lamp value | Relation | Forced entries |
+| --- | --- | --- | --- |
+| Satisfied | 0 | A | equal |
+| Satisfied | 1 | B | unequal |
+| Failed | $b$ | C | equal |
+| Failed | $1-b$ | D | unequal |
+
+Write the letters around a circle. Accept if some assignment satisfies them all. [Seven actual flag and lamp choices](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.rings) require acceptance of `BBC`, `DDC`, `ABAD` and `CBCD`, and rejection of `BC`, `DBB` and `AD`.
+
+* In `BBC` neither B can relate a symbol to itself. Deleting that B would give a solution for `BC`. With two symbols we have seen both unequal pairs. C must therefore allow only equal pairs.
+* `DBB` rules out either equal pair in D. Then `DDC` forces both unequal pairs in D. `AD` confines A to equal pairs.
+* `ABAD` and `CBCD` force both equal pairs in A and C. Consequently `BC` forbids equal pairs in B.
+
+[This argument](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.forced_table) gives exactly the [relay equation](../../explainer/index.html#emergence/783). An [independent enumeration](../../explainer/index.html#check/time/check_clock_matching) leaves one of the 65,536 binary tables for each display. Even with unrestricted branching [one relay symbol is insufficient](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.needs_symbol).
+
+The failure bit matters too. If the table cannot see it, [repeat a two-cell assignment twice](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.need_defect). An odd lamp pattern becomes even and the wrong display still passes. This obstruction allows any number of relay symbols. The uniqueness result has a narrower scope. It assumes a common binary display, two relay symbols, the specified inputs and exact correctness. Locality by itself chooses neither the question nor that architecture.
+
+**Files** [ClockOverlapSamples.lean](ClockOverlapSamples.lean) · [ClockOverlapRings.lean](ClockOverlapRings.lean) · [ClockOverlapUnique.lean](ClockOverlapUnique.lean)
+
+## 785. What can remain the same without assuming an observer persists?
+
+Forget about an observer for a moment. Put down **all** configurations satisfying the [bond equations](../../explainer/index.html#emergence/783), including flag patterns with many failures. Call two configurations a one-cell contact if they agree **outside** that cell. Inside, allow everything to differ, including the hidden lamps. Ask for every possible label that takes equal values across every contact.
+
+This is a test of the physical configuration space. There is no trajectory in the definition. We can even let the label take values in an arbitrary set.
+
+### A lamp the rule never asked to keep
+
+Write $b$ for the common display. Introduce the coordinate $g_i=r_i\oplus(a_i\land b)$. Substituting into the bond equation gives
+
+$$q_i=g_{i-1}\oplus g_i\oplus(c_i\land b),$$
+
+where $c_i=1$ only at the seam. [All choices](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.generated) of $g$, $b$, flags and pads work, and they [cover every possibility](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.onto). These coordinates only simplify the proof. The contact test uses the physical cell values.
+
+Suppose everything outside cell $i$ matches. Its next neighbour fixes $b$, $g_{i+1}$ and $q_{i+1}$, so it fixes $g_i$ too. The formula now [forces even the lamp inside the cell to agree](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.same_source). No separate equality of lamp identities was stipulated.
+
+| Which contacts must respect the label? | What can it depend on? |
+| --- | --- |
+| [Every one-cell contact](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.single_class), $n\ge2$ | Exactly $b$ and the string $g$ |
+| [Every adjacent two-cell contact](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.pair_class), $n\ge3$ | Only $b$ |
+| [One-cell contacts, resident can read the label](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.visible_class) | Only $b$ |
+| [Same contacts, old visible registers alone](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.old_class) | Nothing, it is constant |
+
+For two adjacent cells one can [complement their shared $g_i$](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.pair_changes), reversing two lamps together. On a ring of just two cells the pair covers [everything](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.whole), so even $b$ can differ. For the resident, the all-dark report with fixed pads hides every $g$ at the same $b$. That eliminates any extra readable label.
+
+### What if we keep the original interactions?
+
+On the [old notebook](../../explainer/index.html#emergence/758) itself, a label preserved by all of its flag, lamp and pad comparisons is [constant on the entire zero-penalty set](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.old_device). Ordinary visible reports can of course differ. What they lack is a distinction preserved across *every* comparison. The relay constraints and display supply one. It labels a whole class of configurations, with many possible records and no unique individual.
+
+The [independent check](../../explainer/index.html#check/time/check_clock_matching) builds contacts by comparing cell values. On four cells it groups 131,072 possible words into 32 classes for single-cell contacts, two for adjacent contacts and one if a label must be readable from the old report alone.
+
+**Files** [ClockOverlapCoordinates.lean](ClockOverlapCoordinates.lean) · [ClockOverlapLocal.lean](ClockOverlapLocal.lean) · [ClockOverlapInvariant.lean](ClockOverlapInvariant.lean) · [ClockOverlapVisible.lean](ClockOverlapVisible.lean) · [check_clock_matching.py](check_clock_matching.py)
+
+## 786. Could a quantum measurement find another shared label?
+
+A quantum test can compare amplitudes, so a classification of ordinary strings needs another argument. Use the allowed configurations as a basis. Call a matrix shared if it commutes with each of these interactions.
+
+* A local yes/no test for any specified cell value.
+* At each position, a mixing matrix with entry one between every two allowed words agreeing outside the chosen cell, and zero otherwise. We can also use adjacent pairs as the chosen region.
+
+The second matrix is the ordinary local matrix of ones restricted to allowed words on both sides. Both kinds of test are Hermitian. We ask for commutation term by term. Commuting with their sum alone would be weaker.
+
+### Why do these tests suffice?
+
+If two words differ, some local question separates them. Commuting with that question [forces the matrix entry between them to vanish](../../explainer/index.html#proof/ClockNetwork.Overlap.MatrixTest.separates). The shared matrix must be diagonal. For a diagonal matrix with entries $f(x)$, the mixing test demands $f(x)=f(y)$ at every contact. These two conditions [also suffice](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.universal) for commutation with any matrix supported on the same contacts.
+
+Thus the complete answer for [one cell](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.full_one) is a function of $b,g$. For [adjacent pairs](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.full_two) on three or more cells it is a function of $b$ alone. This set of commuting matrices is called the *commutant*.
+
+### Give the resident only the visible registers
+
+Allow an arbitrary joint matrix on the report, acting as the identity on lamps and relays, restricted to allowed configurations. Now require commutation with just the **visible** local questions and the one-cell mixing tests. Equal hidden values and equal visible answers already fix the whole configuration. [The same argument applies](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.resident). The resident gets exactly the functions of $b$, and [reading the display implements all of them](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.realizes_bit).
+
+This counts every shared quantum test in that model. It distinguishes the interactions the apparatus has from the registers the resident can read. It leaves open measurements that fail to commute with one of the interactions, and devices with different allowed cells.
+
+**Files** [ClockOverlapAlgebra.lean](ClockOverlapAlgebra.lean) · [ClockOverlapCommutant.lean](ClockOverlapCommutant.lean) · [ClockOverlapInternal.lean](ClockOverlapInternal.lean)
+
+## 787. Can two notebooks find their own matching?
+
+Take two banks of the [wired cells](../../explainer/index.html#emergence/783) on the same spatial ring. A cell in A touches the cell across from it in B. The two sides need no common observer label. For now use the [one-failure patterns](../../explainer/index.html#emergence/759) in A. We will [recover this condition from a local energy](../../explainer/index.html#emergence/788).
+
+### Three short comparisons
+
+1. Where the flags agree, compare the whole cell across the banks. All entries must agree.
+2. Where the flags differ, require equal pads and exactly one failed A bond incident on this cell. **Leave the two lamps, relays and marks there free** subject to each bank's own wiring.
+3. Each failed A bond must have different flags across the banks at exactly one of its two ends.
+
+The apparatus can compare hidden entries even though the resident cannot read them. The rules use the spatial pairing of the cells. They never specify a pairing of entire notebooks.
+
+Rule 2 confines mismatches to the two ends of the failure. Rule 3 [selects exactly one of them](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.unique). The [single-cell argument](../../explainer/index.html#emergence/785) then recovers the missing agreement of the lamps. B is automatically legal. In fact [both choices work and these are all the possibilities](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.possibilities). [Exchanging the banks](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.other) still gives an allowed pair with the same source and pads.
+
+### Read an orientation without a clock
+
+At the mismatch, check the bond ending there in A. A failure says B is its positive neighbour in the convention of the [contact diagram](../../explainer/index.html#emergence/782). Otherwise B is its negative neighbour. [This is a local test](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.local_read). It requires locating a mismatch, which might be anywhere on the ring. [Exchanging A and B reverses the result](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.reverse_side). The sign requires distinguishable bank positions and a spatial convention.
+
+Now compare two **pairs**. Use a flag comparison at one cell in A and at an adjacent cell in B. Require a mismatch at one of these cells and keep the allowed pairs. [Exactly two neighbours survive](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.exactly). In the diagram both banks shift together by one contact in either direction. The relative sign [stays fixed](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.invariant).
+
+With pads, $b$ and $g$ held fixed, the sign is [the whole remaining distinction](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.classes) preserved by these comparisons. Each sign labels a circuit of $2n$ paired records. That is why the [six-cell experiment](../../explainer/index.html#emergence/780) can both identify the partner and leave two possible predecessors of the whole pair.
+
+**Files** [ClockOverlapSeam.lean](ClockOverlapSeam.lean) · [ClockOverlapContact.lean](ClockOverlapContact.lean) · [ClockOverlapCycle.lean](ClockOverlapCycle.lean) · [ClockOverlapStrands.lean](ClockOverlapStrands.lean)
+
+## 788. Does the pairing require a hand-picked starting state?
+
+**We can derive every allowed pairing at minimum energy.** Start with all pairs of [wired words](../../explainer/index.html#emergence/783), including unequal lamps, arbitrary flags and any number of mismatches. Keep the exact wiring within a bank. Give a pair $x$ a cost $C(x)$ of one per failed bond in A beyond the unavoidable first, plus one per site violating the [three comparisons](../../explainer/index.html#emergence/787). This is a sum of local costs with one constant subtracted. Its [zeros are exactly the allowed pairs](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.cheapest).
+
+At site $i$ in A, a flag comparison complements the flag, adds the local lamp to the mark modulo two and adds the display to the relay. Combine it with the same comparison on either adjacent site $j$ in B. To enable it, require the A flag to be at one failed bond, a mismatch at $i$ or $j$, and all affected site rules to pass on both alternatives. Otherwise compare the word to itself.
+
+The test only looks a bounded distance away. [All more distant rules are untouched](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.far). Each comparison $P$ is [its own inverse](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.returns). Lean checks [every desired contact occurs](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.present) and [no extra one leaves the allowed set](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.inside).
+
+### One simultaneous energy
+
+For an amplitude $f(x)$ on the pair, first add the costs of comparing neighbouring amplitudes,
+
+$$D(f)=\frac14\sum_{P,x}|f(x)-f(Px)|^2.$$
+
+Include the cost of each configuration to get the total energy,
+
+$$E(f)=D(f)+\sum_x C(x)|f(x)|^2.$$
+
+These nonnegative terms need no schedule. [Energy zero is equivalent](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.all_ground) to zero amplitude on disallowed pairs and equal amplitudes across every contact. In particular the indicator of either orientation [has zero energy](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.achieved). The indicator for the B break has [amplitude one on our example](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.definite) before normalization. Thus the ambiguity occurs on real support, even when the measured orientation has no uncertainty.
+
+Write $T$ for the simultaneous positive shift on allowed pairs. The [unweighted contact graph](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.formula) has Laplacian $2I-T-T^{-1}$ on that set. This graph counts each neighbour once. Both proposed directions [commute](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.forward) with this [graph operator](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.backward). For the full energy above, the result we need is that [both permutations preserve every zero-energy wave](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.fixed_wave).
+
+### Why a definite pairing is insufficient
+
+Put the candidate predecessor at $T^{-1}x$, at $Tx$, or posit no previous occupation. For the [middle row](../../explainer/index.html#emergence/780) these give different conclusions about gaining answer 3. There is an [entire family](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.novel) of such examples. Even giving a test the complete present wave, including its phases, [fails to distinguish the assignments](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.no_test). Reading more of the same wave cannot tell us which assignment to use.
+
+The premise here is a ground state. The proof describes the entire space of such states and offers no account of preparation or relaxation. The [bit in a single bank](../../explainer/index.html#emergence/783) needed only the exact constraints. [Constrain the two pads](../../explainer/index.html#emergence/808) to obtain the paired comparison without this energy premise.
+
+**Files** [ClockOverlapRestricted.lean](ClockOverlapRestricted.lean) · [ClockOverlapUnrestricted.lean](ClockOverlapUnrestricted.lean) · [ClockOverlapRealized.lean](ClockOverlapRealized.lean)
+
+## 789. How uncertain is “I just learned this”?
+
+**As uncertain as possible under the following evidence.** We can fix every single-record probability, every unordered pair probability and every shared label while the proposed chance of acquiring a particular answer ranges from zero to one.
+
+Here is a smaller experiment so we can test what extra evidence helps. Keep the [exact wiring](../../explainer/index.html#emergence/783) and allow all flags. At each cell use three comparisons, one for the [flag](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.local_flag) and one for [each pad](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.local_pad). Each compensates the affected bits in that same cell. Minimize the sum of squared amplitude differences, as in the [ring](../../explainer/index.html#emergence/788), with no extra cost. The [zero-energy waves](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.joint) are precisely the amplitudes $f$ constant across one-cell contacts, so they can depend on $b,g$.
+
+### One fixed pair of neighbouring sites
+
+Pick two adjacent sites $i,j$. There are four local flag settings. Draw a square joining settings that differ in one flag. Write $T$ for the permutation
+
+$$(a_i,a_j)\longmapsto (a_j,1-a_i).$$
+
+It keeps the pads, $b$ and $g$ fixed. [Both ways around the square](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.neighbours) use a single allowed comparison at every word. They [respect the interaction](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.rotation). A direction around a drawing is a candidate relation, with no assumption that a system takes a step.
+
+For the current flags `10`, the two neighbours are `00` and `11`. Relative to `00` the answer at $i$ is new, since even the parity leaves two lamps unresolved there. Relative to `11` it was already known. [Lean proves both conclusions](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.square), including the case of no change.
+
+### Hold the unordered evidence fixed
+
+Normalize $f$ and write $x$ for the whole observed word. For $0\le p\le1$, split its weight between the two possible partners,
+
+$$K_p(x,Tx)=p\,|f(x)|^2,$$
+
+$$K_p(x,T^{-1}x)=(1-p)\,|f(x)|^2.$$
+
+Set $K_p(x,y)=0$ for all other partners $y$.
+
+Every table has [the same two marginals](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.possible) and respects [every shared label](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.preserves). Even $K_p(x,y)+K_p(y,x)$ is [independent of $p$](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.same_pairs). At a `10` word of positive weight, **if** $y$ is interpreted as the prior report, the conditional probability that answer $i$ was newly acquired is [exactly $p$](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.continuum). With equal prior weights on the two extremes any randomized guess using those unordered data [scores one half](../../explainer/index.html#proof/ClockNetwork.Overlap.Wire.odds).
+
+The interpretation of $y$ is doing work here. Can we [derive that pair as a physical object](../../explainer/index.html#emergence/790) and actually [measure its bias](../../explainer/index.html#emergence/791)?
+
+**Files** [ClockOverlapHamiltonian.lean](ClockOverlapHamiltonian.lean) · [ClockOverlapSymmetry.lean](ClockOverlapSymmetry.lean) · [ClockOverlapSquare.lean](ClockOverlapSquare.lean) · [ClockOverlapPassage.lean](ClockOverlapPassage.lean) · [ClockOverlapCoupling.lean](ClockOverlapCoupling.lean) · [ClockOverlapOdds.lean](ClockOverlapOdds.lean)
+
+## 790. Can the interaction produce the square without being given a direction?
+
+Take two banks of the [smaller device](../../explainer/index.html#emergence/789). Use the same two adjacent sites $i,j$. Penalize a disagreement of flags outside them. At the two sites require exactly one disagreement. As in the [full ring](../../explainer/index.html#emergence/787), compare the whole cell where flags agree and only the two pads where they differ.
+
+The untouched neighbour and the bond equations [force the missing entries](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.match_one). The zero-cost pairs are [exactly](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.derived) $(x,Tx)$ and $(x,T^{-1}x)$. Neither permutation was given as an input to the cost.
+
+### Couple the comparisons
+
+Pair each pad comparison with the same one across the banks. Pair flag comparisons across the same positions too, except at the two probe sites, where A's $i$ pairs with B's $j$ and vice versa. This specifies a spatial coupling. Add the squared amplitude differences for these comparisons to the cost. The [complete Hamiltonian respects bank exchange](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.neutral).
+
+The [entire zero-energy space](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.paired) has a simple description. On $y=Tx$ use any allowed single-bank amplitude. On $y=T^{-1}x$ use another independently chosen one. Elsewhere put zero. A comparison of two visible flags, $a_j$ in A and $a_i$ in B, [tells which relation holds](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.role) and [keeps its value under every coupled comparison](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.stays).
+
+### Now let the observer read both
+
+The pair reveals the [union of the two sets of lit flags](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.joint_iff) plus parity. Suppose the first two sites are the probe and a third is dark. All three pairs below have the same value of the measured comparison.
+
+| A | B | What the resident can infer |
+| --- | --- | --- |
+| `110` | `010` | The current pair gives answer 1. |
+| `010` | `000` | Answer 1 is undetermined. Lamps 1 and 3 can both reverse. |
+| `100` | `110` | Answer 1 is already known. |
+
+The last two are [local alternatives to the first](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.boundary). Each can be related to it by a permutation that [commutes with the full Hamiltonian and fixes every ground wave](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.preserved). To extend a comparison to penalized words, allow it only when the two probe cells each match across banks up to a flag comparison. This guard is local.
+
+The first pair has [nonzero weight in a ground state](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.supported). [Every present-only test](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.no_test) still gets identical inputs under the two proposed pasts. We have a measurable relation inside a larger system. The larger system faces the original question about occupation.
+
+**Files** [ClockOverlapBonds.lean](ClockOverlapBonds.lean) · [ClockOverlapPairLaw.lean](ClockOverlapPairLaw.lean) · [ClockOverlapPairGround.lean](ClockOverlapPairGround.lean) · [ClockOverlapGuard.lean](ClockOverlapGuard.lean) · [ClockOverlapSymmetries.lean](ClockOverlapSymmetries.lean) · [ClockOverlapPairMotion.lean](ClockOverlapPairMotion.lean) · [ClockOverlapBothBanks.lean](ClockOverlapBothBanks.lean) · [ClockOverlapBoundary.lean](ClockOverlapBoundary.lean)
+
+## 791. Can an internal measurement tell the two pairings apart?
+
+**Yes if the positions of A and B are distinguishable.** Measure the flag at $j$ in A and at $i$ in B. A match means the pair lies on $y=Tx$. With the law below the chance of a match is [exactly $p$](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.distinguish). This uses two nearby flags. Calling the second bank the past would be a separate premise.
+
+### Could a quantum test do this without the bank labels?
+
+Take a normalized single-bank ground wave $f$. Put $F(x,y)=f(x)$ when $y=Tx$, and zero otherwise. Let $S$ exchange the banks. Consider the pure state
+
+$$u_p=\sqrt p\,F+\mathrm i\sqrt{1-p}\,SF.$$
+
+The [same local Hamiltonian](../../explainer/index.html#emergence/790) has [every one of these waves at zero energy](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.every_bias). Its squared amplitudes give [the exact table](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.born) from the preceding calculation. The two alternatives have disjoint support.
+
+* [Bank A](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.left_bank) and [bank B](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.right_bank) separately have the same density matrix for every $p$. It is diagonal with entries $|f(x)|^2$. Pairing has generally lost single-bank coherence. We have no claim that the original pure state survives in either bank.
+* If the test on one pair is unchanged by exchanging the banks, [its entire expectation is independent of $p$](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.all_tests). The two direct contributions agree. The cross terms cancel because the relative phase is $\mathrm i$. This also applies separately to each exchange-invariant outcome of a measurement.
+
+The phase choice is intentional. This family is a counterexample to universal identification from one unlabelled pair. Changing the relative phase can make interference visible. Even at this phase [a second pair gives more information](../../explainer/index.html#emergence/792).
+
+**Files** [ClockOverlapCoherence.lean](ClockOverlapCoherence.lean) · [ClockOverlapAmplitude.lean](ClockOverlapAmplitude.lean) · [ClockOverlapReduced.lean](ClockOverlapReduced.lean) · [ClockOverlapRoles.lean](ClockOverlapRoles.lean)
+
+## 792. Can a second pair replace the missing bank labels?
+
+Take two independent pairs in the [same state](../../explainer/index.html#emergence/791). They share a spatial convention. The experiment can tell which banks correspond across pairs, while the names A and B can be interchanged **on both pairs together**. These are separate specimens. No observer has to persist from one reading to another.
+
+### Compare the ordinary answers
+
+Ask whether the two pairs give the same verdict on the cross-bank flag comparison. Under simultaneous exchange both verdicts reverse. [The agreement probability](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.repeat_test) is
+
+$$R(p)=p^2+(1-p)^2.$$
+
+It determines $p$ [up to $p\leftrightarrow1-p$](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.ambiguity). For 80% and 20% it gives 68% either way. If the banks could be exchanged independently in each pair this test would [lose its meaning](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.independent).
+
+### Keep the phase information
+
+Let $D$ be the indicator of equality of A's $j$ and B's $i$ flags minus the same indicator with banks reversed. Put $Z=\operatorname{diag}(D)$ and $Y=-\mathrm i ZS$, where $S$ swaps the banks. These [Hermitian tests](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.real_test) both reverse sign on exchange. Their product on separate pairs, $Z\otimes Y$, is [unchanged by joint exchange](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.unbiased). The exchange requires coherent access to the relevant cells, including hidden entries. On the state's support the banks [agree everywhere outside the probe](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.confined), so a swap there has no effect.
+
+With the specified $+\mathrm i$ phase the [expected product](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.signal) is
+
+$$C(p)=(2p-1)\,2\sqrt{p(1-p)}.$$
+
+The predictions are $+0.48$ at 80% and $-0.48$ at 20%. Together $R$ and $C$ [identify every interior value](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.resolves). [The independent matrix check](../../explainer/index.html#check/time/check_clock_pair_phase) constructs the two ground components from the local terms and tests these numbers.
+
+### What if the phase is unknown?
+
+Reverse the phase sign as well as the bias. The new state is [exactly a bank exchange](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.phase) up to an overall phase. It gives [identical exchange-averaged matrix entries at every copy count](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.anonymous_copies). The two endpoints $p=0,1$ [remain indistinguishable](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.extreme_copies) even with the phase specified.
+
+There is a useful completeness result here. With access to **all** matrix entries averaged over the shared exchange, [one and two copies determine the state up to exchange](../../explainer/index.html#proof/ClockNetwork.Overlap.Pair.tomography). Separate each entry into its average and its difference under the exchange. The second data give all pairwise products of the differences, determining them [up to one common sign](../../explainer/index.html#proof/ClockNetwork.Overlap.Tomography.exactly). [No larger independent product](../../explainer/index.html#proof/ClockNetwork.Overlap.Tomography.complete) resolves that choice. Full matrix access is a stronger resource than reading flags. Even perfect knowledge of the bias describes a correlation of two banks. It leaves the [occupation question](../../explainer/index.html#emergence/790) intact.
+
+**Files** [ClockOverlapCopies.lean](ClockOverlapCopies.lean) · [ClockOverlapExchange.lean](ClockOverlapExchange.lean) · [ClockOverlapContrast.lean](ClockOverlapContrast.lean) · [ClockOverlapTwoPairs.lean](ClockOverlapTwoPairs.lean) · [ClockOverlapTomography.lean](ClockOverlapTomography.lean) · [ClockOverlapOrbit.lean](ClockOverlapOrbit.lean) · [check_clock_pair_phase.py](check_clock_pair_phase.py)
+
+## 793. Can the matching obstruction be measured by interference?
+
+Return to the [two alternatives in the old notebook](../../explainer/index.html#emergence/782). This is an independent detector. Remove the exact relay equations. Treat the lamp pattern $q$ as fixed local settings, one per cell. We will use a **minimum-energy** condition instead. Compare two six-cell settings.
+
+| Lamps | Chance of each ordinary reading | Chance of the plus sign |
+| --- | ---: | ---: |
+| `111111` | $1/24$ | 0 |
+| `011111` | $1/24$ | 1 |
+
+An ordinary reading specifies the flag pattern and the choice of one of its two alternatives. The plus test asks whether the two alternatives at the same pattern add constructively. One reads it in a different basis. Identical ordinary probabilities can hide completely different answers.
+
+### The calculation on the contact diagram
+
+Write $J$ for the [matching permutation](../../explainer/index.html#proof/ClockNetwork.Overlap.edge) and $S$ for exchange of the two alternatives at each pattern. Compare amplitudes across every matched contact and put a small cost $\mu>0$ on the symmetric combination $P_+=(I+S)/2$. This gives the [Hermitian operator](../../explainer/index.html#proof/ClockNetwork.Overlap.hermitian)
+
+$$H=2I-J-J^{-1}+\mu P_+.$$
+
+Each matched difference contributes a nonnegative squared magnitude to the [energy](../../explainer/index.html#proof/ClockNetwork.Overlap.budget). The plus part sees ordinary differences. The minus part sees a sign reversal at each contact with $s=1$.
+
+* **Even parity.** Opposite amplitudes on the two consistently named circuits make [every cost zero](../../explainer/index.html#proof/ClockNetwork.Overlap.flat). Only the minus sign occurs.
+* **Odd parity.** Consistent minus amplitudes are impossible. Following the equations once around $2n$ patterns compares an amplitude to its negative. The squared differences [cost at least](../../explainer/index.html#proof/ClockNetwork.Overlap.gap) $\kappa=4/(2n)^2=1/n^2$ per unit of minus weight. This bound follows by adding the discrepancies and applying Cauchy–Schwarz. If $\mu<\kappa$, [equal amplitudes everywhere](../../explainer/index.html#proof/ClockNetwork.Overlap.twisted) minimize the energy at $\mu$ per unit weight.
+
+Thus [every minimum](../../explainer/index.html#proof/ClockNetwork.Overlap.perfect) has equal ordinary probabilities and a definite interference sign. The [numerical check](../../explainer/index.html#check/time/check_clock_overlap) tests all 508 settings for two through eight cells. Its first crossing in the odd case agrees with $2-2\cos(\pi/(2n))$, about 0.06815 for six cells. The Lean guarantee uses the smaller sufficient bound $1/36$ there.
+
+The diagram has $4n$ vertices. [Do we need an interaction that knows this entire diagram?](../../explainer/index.html#emergence/794)
+
+**Files** [ClockOverlapTension.lean](ClockOverlapTension.lean) · [ClockOverlapDetector.lean](ClockOverlapDetector.lean) · [ClockOverlapModes.lean](ClockOverlapModes.lean) · [ClockOverlapGround.lean](ClockOverlapGround.lean) · [ClockOverlapReadout.lean](ClockOverlapReadout.lean)
+
+## 794. Can we replace the diagram by physical cells?
+
+**Each site needs a flag and a two-valued spin** for this detector, plus its local lamp setting. A spin on a failed bond encodes the first end of the [two-ended reading](../../explainer/index.html#emergence/781). The local parity rule determines the other end. A spin on a satisfied bond should be zero. Keep all $4^n$ flag and spin words, including those that violate these preferences.
+
+### Use the same rule at every site
+
+* Charge two units per failed bond beyond the first and two per nonzero spin on a satisfied bond.
+* If exactly one bond incident on flag $i$ fails, compare the word with the alternative having flag $i$ complemented and the two incident spins exchanged. In the direction that sends the failed bond from $i$ to $i+1$, add $a_i\land q_i$ modulo two to the carried spin. In the opposite direction use the inverse. Otherwise the word compares with itself.
+* At each failed bond charge $\mu$ for the plus combination of the two spin alternatives.
+
+The [comparison is an involution](../../explainer/index.html#proof/ClockNetwork.Overlap.Book.back_bond) and [depends only on nearby data](../../explainer/index.html#proof/ClockNetwork.Overlap.Book.local_rule). On a one-failure word with idle spins zero it pairs precisely those readings whose ends [agree](../../explainer/index.html#proof/ClockNetwork.Overlap.Book.matching). The register at another location is never addressed by a pattern number.
+
+### Why keep all those extra words?
+
+Removing them by hand could hide a lower-energy state. Lean checks [Hermiticity](../../explainer/index.html#proof/ClockNetwork.Overlap.Book.symmetric) and an [exact energy decomposition](../../explainer/index.html#proof/ClockNetwork.Overlap.Book.level_split) into the diagram calculation and the remaining words. The latter cost [at least two per unit weight](../../explainer/index.html#proof/ClockNetwork.Overlap.Book.expensive). This remains true for arbitrary superpositions.
+
+One [safe setting](../../explainer/index.html#proof/ClockNetwork.Overlap.Book.safe) is $\mu=1/(2n^2)$ with $\kappa=1/n^2$. The local form is uniform. This choice of the overall strength uses the ring size. An [excess-energy inequality](../../explainer/index.html#proof/ClockNetwork.Overlap.Book.excess) controls both the wrong interference sign and all the weight on extra words. We can now [make the sign readable at an arbitrary cell](../../explainer/index.html#emergence/795).
+
+**Files** [ClockOverlapCarrier.lean](ClockOverlapCarrier.lean) · [ClockOverlapBridge.lean](ClockOverlapBridge.lean) · [ClockOverlapOperator.lean](ClockOverlapOperator.lean) · [ClockOverlapReduction.lean](ClockOverlapReduction.lean) · [ClockOverlapBlocks.lean](ClockOverlapBlocks.lean) · [ClockOverlapCalibration.lean](ClockOverlapCalibration.lean)
+
+## 795. Is a stationary apparatus enough?
+
+**No. The same stationary wave can give the wrong answer at every cell.** The energy assumption in the [interference detector](../../explainer/index.html#emergence/793) has an observable consequence.
+
+### Put a pointer at each position
+
+Allow every assignment of pointer bits. Charge one unit when neighbouring pointers differ. At each failed bond charge for disagreement between the local spin test and its pointer. The pointer code is zero for minus and one for plus. All of these terms belong to [one joint operator](../../explainer/index.html#proof/ClockNetwork.Overlap.Book.reciprocal). There is no instruction to copy a result from one cell to the next.
+
+For $0<\mu<\kappa=1/n^2$ the minimum energy of a normalized state is $E_0=0$ for even parity and $E_0=\mu$ for odd parity. [Both minima are attained](../../explainer/index.html#proof/ClockNetwork.Overlap.Book.attained_total). In every minimum, [every pointer in every word of nonzero amplitude](../../explainer/index.html#proof/ClockNetwork.Overlap.Book.reports) says zero exactly when the [unnamed alternatives admit consistent names](../../explainer/index.html#emergence/781).
+
+At any specified cell and for any normalized state, [Lean bounds the error](../../explainer/index.html#proof/ClockNetwork.Overlap.Book.local_bound) by
+
+$$\Pr(\text{wrong pointer})\le\frac{E-E_0}{\min(\mu,\kappa-\mu)}.$$
+
+For six cells choose $\mu=1/72$. An excess of at most $1/7200$ then bounds the error at that cell by 1%. This requires evidence of the energy bound. The [matrix check](../../explainer/index.html#check/time/check_clock_overlap) includes all 336 pointer blocks for two to four cells, with all the extra words retained.
+
+### Remove minimum energy
+
+Use equal amplitudes on the ordinary legal words, idle spins zero, and every pointer at one. For **every** lamp setting this same vector is a [nonzero](../../explainer/index.html#proof/ClockNetwork.Overlap.Book.nonzero) [eigenvector of energy $\mu$](../../explainer/index.html#proof/ClockNetwork.Overlap.Book.same_state). It is a minimum for odd parity. For even parity it gives [the wrong answer with certainty](../../explainer/index.html#proof/ClockNetwork.Overlap.Book.wrong_everywhere).
+
+Take any proper subset of lamp positions and inspect even the interaction terms there. Reverse one omitted lamp. [The inspected terms and the entire stationary state can agree](../../explainer/index.html#proof/ClockNetwork.Overlap.Book.missing) while the correct answer reverses. Knowing all the lamp settings would of course give away the answer.
+
+### How far did the local interactions get us?
+
+The [exact equations](../../explainer/index.html#emergence/783) force a record with no state selection. The [energy implementation](../../explainer/index.html#emergence/794) trades those equations for a testable restriction on the state. A [pair of notebooks](../../explainer/index.html#emergence/787) can even identify its own relative alignment. Yet in the [six-cell experiment](../../explainer/index.html#emergence/780), the very same oriented record is compatible with having learned an answer, having known it already, and never having moved. A stronger proposal would have to explain which *present observable* differs between those accounts and why its value tracks occupation. Adding another faithful copy of the present evidence leaves that question open.
+
+[Can more records settle the matter?](../../explainer/index.html#emergence/796) The next experiment lets the resident compare a whole stack of banks.
+
+**Files** [ClockOverlapPointer.lean](ClockOverlapPointer.lean) · [ClockOverlapLayer.lean](ClockOverlapLayer.lean) · [ClockOverlapAnyCell.lean](ClockOverlapAnyCell.lean) · [ClockOverlapJoint.lean](ClockOverlapJoint.lean) · [ClockOverlapStationary.lean](ClockOverlapStationary.lean) · [check_clock_overlap.py](check_clock_overlap.py)
+
+## 796. Would a longer record settle the question?
+
+**A line of six notebooks can determine every lamp on a six-cell ring.** It still needs no event in which a resident comes to know one. This is a stronger test than comparing [two records](../../explainer/index.html#emergence/780). We can derive the alignment of an arbitrarily long collection of banks from short local comparisons.
+
+### Add one symmetric check
+
+Place any number of banks side by side. Their positions are spatial. Apply the [same two-bank rules](../../explainer/index.html#emergence/787) to every neighbouring pair. Even if two adjacent banks satisfy every pair comparison, a third bank could simply repeat the first. [Both choices are allowed](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.choices).
+
+At each cell look across three adjacent banks. Forbid `010` and `101` in the three flags there. In words, the site of disagreement cannot be the same on both sides of the middle bank. Turning the line around leaves the check unchanged. It uses neither a direction of travel nor a name shared by the three banks.
+
+Each pair has just one disagreement, and its location fixes the entire partner once a full physical bank is specified. So the new check is [equivalent to ruling out immediate return](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.distinct). It forces the two pairs to [agree on their relative orientation](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.agree). Over the whole line, [every interface has the same sign](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.shared). The lamps and pads [agree throughout](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.same_world).
+
+### How much of the stack is specified?
+
+* Fix one complete physical bank at **any** position. [Exactly two aligned layouts](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.either_side) contain it, one of each sign.
+* Fix any adjacent legal pair anywhere. There is [exactly one completion](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.every_pair). This statement uses the physical entries of that pair, including hidden ones. Two visible reports can leave many possible lamps.
+* Add the [pair costs](../../explainer/index.html#emergence/788) and one unit per forbidden triple. [Minimum cost zero](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.minimum) is equivalent to the local checks. [Both signs occur at that minimum](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.achieved).
+
+A convenient formula lists the banks as successive powers of a permutation. [The formula follows from the comparisons](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.local_iff). The exponent is a distance along the array. No part of the apparatus counts those powers. The extra triple test matters. Without it the local pairings alone need not continue in one direction.
+
+[How much can the resident learn from the entire array?](../../explainer/index.html#emergence/797) And [how many banks would a quantum comparison have to involve?](../../explainer/index.html#emergence/798)
+
+**Files** [ClockOverlapTriple.lean](ClockOverlapTriple.lean) · [ClockOverlapLine.lean](ClockOverlapLine.lean) · [ClockOverlapAnchor.lean](ClockOverlapAnchor.lean) · [ClockOverlapStackLaw.lean](ClockOverlapStackLaw.lean)
+
+## 797. How many banks suffice to answer every lamp question?
+
+Take $n$ cells per bank. The resident can read all the visible notebooks at once, including their parity bits. It has no direct access to a lamp or relay.
+
+**Exactly $n$ banks are needed to guarantee every lamp answer.** With fewer, there is always a possible layout hiding at least two lamps. A lucky layout can reveal all the answers much sooner. Without using parity, the guarantee takes $n+1$ banks.
+
+### Why is the threshold so sharp?
+
+The mismatched site lies one cell further around the ring at each interface. This [follows from the flags](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.progression). [The first $n$ such positions are distinct](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.separate). Each of those sites has a lit flag in one of the two banks.
+
+* In $n$ banks there are $n-1$ interfaces. [At most one lamp can be missed](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.covers). Parity resolves that one. Lean checks that equal visible stacks [force the same complete lamp pattern and pads](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.knows_all).
+* In $n+1$ banks, [every lamp occurs under a lit flag](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.direct).
+* For tight examples put the all-dark pattern at one end. Add the patterns with one leading flag lit, then two, and so on. With $n$ banks [one flag position stays dark everywhere](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.no_direct). With fewer [two lamps can reverse together](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.hidden). The whole stack, including every parity bit, looks identical. [Both alternatives have physical realizations](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.varies).
+
+### A specific answer that might be new
+
+Lower the bank count to five on the six-cell ring. Compare three stacks of leading ones. The numbers below are counts of lit flags **at different spatial positions**.
+
+| Flag counts across the five banks | What the resident knows |
+| --- | --- |
+| 0, 1, 2, 3, 4 | Lamps 1 through 4. Parity leaves two possibilities for 5 and 6. |
+| **1, 2, 3, 4, 5** | All six lamps. Parity gives answer 6. |
+| 2, 3, 4, 5, 6 | All six lamps directly. |
+
+In the middle stack, was answer 5 new? Relative to the first it was. Relative to the last it was already known. The orientation is identical. This uses the [exact joint knowledge test](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.acquisition), including reconstruction of the poorer report. The [general theorem](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.new_answer) gives this ambiguity precisely when there are at least two banks and fewer banks than lamps. At or above the threshold every valid proposed earlier stack [already knew every lamp](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.saturated).
+
+These comparisons concern alternative configurations of the same design with fixed lamp values. Translating the *whole* array is a [much stronger physical demand](../../explainer/index.html#emergence/798) than comparing a single pair.
+
+**Files** [ClockOverlapOffsets.lean](ClockOverlapOffsets.lean) · [ClockOverlapCoverage.lean](ClockOverlapCoverage.lean) · [ClockOverlapThreshold.lean](ClockOverlapThreshold.lean) · [ClockOverlapAllBanks.lean](ClockOverlapAllBanks.lean) · [ClockOverlapAlternatives.lean](ClockOverlapAlternatives.lean)
+
+## 798. What does redundancy cost a local interaction?
+
+Use six banks with six cells each. Suppose the alignment checks hold exactly. A single measurement involving **any four banks**, even with complete access to their hidden registers, cannot distinguish a coherent superposition of aligned stacks from an ordinary lottery over those stacks with the same weights. Five banks can suffice.
+
+### Why four are insufficient
+
+Two distinct aligned stacks with the same orientation [differ at every bank](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.same_direction). A single common physical bank would fix both layouts. For opposite orientations, suppose they agree somewhere. At the next bank one layout differs in a particular column. The other cannot differ in that column until it has gone the other way around the ring. Lean proves [any two agreements less than $n$ positions apart force equality everywhere](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.nearby).
+
+In a longer line the alignments can meet again. At distance $n$ **every flag is complemented** [in either orientation](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.both_ways), with pads and the other independent coordinates fixed. At $2n$ the complete bank repeats. For $m\ge2$ banks of $n\ge2$ cells each, the fewest banks in which two distinct valid stacks can differ is
+
+$$D=m-\lceil m/n\rceil.$$
+
+The ceiling counts the blocks of up to $n$ banks. Each permits [at most one agreement](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.agreement_limit). Opposite layouts agreeing at an end bank [attain the count](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.exact_count). On six cells, stacks of six, seven and eight banks have minimum distances five, five and six.
+
+### Why this is a measurement limit
+
+A term supported on selected banks acts as the identity elsewhere. Its matrix element between two stacks vanishes if an untouched bank differs. For fewer than $D$ banks [all off-diagonal entries between valid stacks vanish](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.no_coupling). The conclusion [survives a sum of terms](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.total) even if together they cover every bank. This is a restriction on each term's support. It need not hold for a product of many measurements.
+
+* For a wave on valid stacks, the [exact expectation](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.dephase) uses only the probabilities of individual stacks. [Arbitrary phases are invisible](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.invisible) to this class of tests.
+* For the [converse](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.tight), take two closest stacks. Compare their two patterns on the $D$ differing banks with a Hermitian exchange matrix and act as identity elsewhere. The [off-diagonal entry is one](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.element_entry). Constructive and destructive superpositions of that pair can now give different expectations.
+
+The converse counts whole banks. It gives no claim that the required joint exchange is a nearest-neighbour gate or is available from the visible flags. A physical term may still connect aligned configurations to faulty ones. [How much can those extra amplitudes reveal?](../../explainer/index.html#emergence/799)
+
+**Files** [ClockOverlapSpacing.lean](ClockOverlapSpacing.lean) · [ClockOverlapSeparation.lean](ClockOverlapSeparation.lean) · [ClockOverlapRecurrence.lean](ClockOverlapRecurrence.lean) · [ClockOverlapDistance.lean](ClockOverlapDistance.lean) · [ClockOverlapMeasurement.lean](ClockOverlapMeasurement.lean)
+
+## 799. Does a small alignment error ruin the limit?
+
+Suppose a full check would find an invalid stack with probability at most 1%. A yes/no measurement on four of the six banks can then disagree with the following classical model by **at most ten percentage points**.
+
+1. Keep the weights of the valid stacks and discard the faulty ones.
+2. Divide by the total retained weight so the remaining weights sum to one.
+3. Use this same lottery for every proposed test. For each stack use that test's acceptance probability on the stack.
+
+The 1% is a bound on **any failure in the whole array**. It is stronger than a 1% bound on each separate check. The measurement may be coherent. The faulty component may also be coherent.
+
+### The square root matters
+
+Let $f$ be a normalized wave, $u$ its restriction to valid stacks and $p=\|u\|^2>0$. For any tested effect $A$ write $E(x)=\langle x,Ax\rangle$. Our only probability condition is $0\le E(x)\le\|x\|^2$ for every input. By [locality](../../explainer/index.html#emergence/798), $E(u)/p$ is the classical prediction above for every test involving fewer than $D$ banks.
+
+For two vectors $x,y$ of equal squared length $a$ and nonnegative real overlap $b$, [the probability inequality](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.probability_bound) gives
+
+$$\big(E(x)-E(y)\big)^2\le a^2-b^2.$$
+
+To see why, bound the acceptance weight on $(r+1)x+(r-1)y$ by its squared length, and the weight with $x,y$ exchanged by zero from below. Subtraction cancels the cross terms of the effect. The resulting [quadratic inequality](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.parabola) holds for every real $r$. Substitute $r=(E(x)-E(y))/(a+b)$ when $a+b>0$.
+
+Use $x=\sqrt p\, f$ and $y=u$. Then $a=p$ and $b=p\sqrt p$. Divide by $p^2$ for the [squared error](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.error_sq), or take the [absolute error](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.tolerance),
+
+$$\left|E(f)-E(u)/p\right|\le\sqrt{1-p}.$$
+
+### Can an individual test reach the bound?
+
+Yes. Take one valid stack and a faulty one differing in a single bank. Use amplitudes $\sqrt p,\sqrt{1-p}$. On the two alternatives of that bank, the [matrix example](../../explainer/index.html#check/time/check_clock_stacks) tests the projector
+
+$$\frac12\begin{pmatrix}1-\sqrt{1-p}&\sqrt p\\ \sqrt p&1+\sqrt{1-p}\end{pmatrix}.$$
+
+At $p=0.99$ the lottery predicts 45% and the superposition gives 55%. The program also tests three other error levels. The inequality is proved in Lean. The example is an explicit two-by-two calculation. A [separate energy question](../../explainer/index.html#emergence/800) asks what it would cost to select such a coherent state.
+
+**Files** [ClockOverlapQuadratic.lean](ClockOverlapQuadratic.lean) · [ClockOverlapEffect.lean](ClockOverlapEffect.lean) · [ClockOverlapLeakage.lean](ClockOverlapLeakage.lean)
+
+## 800. Can a local energy select a coherent, perfectly aligned stack?
+
+**There is a tradeoff.** On six aligned banks of six cells each, give each interaction access to at most four banks. A state supported on several valid stacks cannot be separated from every orthogonal state by a positive energy gap. Small probabilities of invalid stacks permit a small gap. This conclusion uses no evolution or assumption about continuity of a subject.
+
+### Specify the energy test
+
+Subtract the ground energy from a Hermitian operator $H$. Write $f$ for a normalized ground wave, $\Delta$ for its gap to every orthogonal direction and $W$ for an upper energy bound. The squared length of the part of $x$ orthogonal to $f$ is
+
+$$L(x)=\|x\|^2-|\langle f,x\rangle|^2.$$
+
+The [Lean hypotheses](../../explainer/index.html#source/studies/formal/ClockOverlapIsolation.lean) require the following inequalities for every vector $x$, including unnormalized inputs,
+
+$$\Delta L(x)\le \langle x,Hx\rangle\le W L(x).$$
+
+Let $p>0$ be the total probability of valid stacks. Suppose no individual valid stack has probability greater than $r$. For a sum of terms each involving fewer than [the minimum distance](../../explainer/index.html#emergence/798) in banks, [Lean gives](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.isolation)
+
+$$\Delta(1-r)\le W(1-p).$$
+
+Restrict the wave to valid stacks. The upper energy bound on this part is $Wp(1-p)$. Its energy is also a [weighted sum of the individual stack energies](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.price). Each of those is at least $\Delta(1-r)$. Cancel $p$. At $p=1$ with more than one populated stack the [gap must vanish](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.pure_limit).
+
+### A sharper test for equal groups
+
+When the valid probability divides equally into two groups, reverse the sign of one group. The restricted wave now has [zero overlap with the original](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.sign_overlap). Its [energy is unchanged](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.sign_energy). This gives the stronger [balanced bound](../../explainer/index.html#proof/ClockNetwork.Overlap.Stack.balanced)
+
+$$\Delta\le W(1-p).$$
+
+With 99% valid weight the gap can be at most 1% of the energy range. A [five-bit example](../../explainer/index.html#check/time/check_clock_stacks) attains this ratio numerically. It fixes one bank and retains two specified physical words in each of the other five. Every term acts on at most four banks. Its ground probabilities are 49.5% on each of two opposite alignments and 1% on a faulty combination. This is a check on the restricted 32-dimensional device. We have no such attainment claim for the full physical basis.
+
+### What has the resident established?
+
+The [matching](../../explainer/index.html#emergence/781), the [visible bit](../../explainer/index.html#emergence/783), the [relative orientation](../../explainer/index.html#emergence/787) and the [long aligned layout](../../explainer/index.html#emergence/796) are all consequences of explicit local rules. A resident can verify differences between configurations and can have a report that determines a poorer one. The proof also identifies exactly when there are [no unknown lamp answers left](../../explainer/index.html#emergence/797). Neither a unique layout nor its coherent superposition says that the resident successively occupied its banks. A proposed physical account of that event must predict some difference in accessible evidence beyond the alignment itself.
+
+[How much of this structure can the resident actually see at one cell?](../../explainer/index.html#emergence/801) The next tests count the flags needed for each conclusion.
+
+**Files** [ClockOverlapIsolation.lean](ClockOverlapIsolation.lean) · [ClockOverlapBalance.lean](ClockOverlapBalance.lean) · [check_clock_stacks.py](check_clock_stacks.py)
+
+## 801. Can two flags certify a genuinely new answer?
+
+**Look at cell 3 in the two banks. A shows 1 and B shows 0.** Those two flags alone certify that A gives an answer B lacks. Neither bank alone could certify the difference, even with access to every hidden bit on its own side.
+
+Here “new” is relative to the other bank, which is physically present. Use the [two-bank checks](../../explainer/index.html#emergence/787) and [parity wiring](../../explainer/index.html#emergence/783). We need no probabilities, special state, date, or assumption that the same person used the two banks.
+
+### What the two bits prove
+
+For this lamp the following three statements hold together [exactly when the flags read 1 and 0](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.Six.lamp_three).
+
+1. The answers available in A determine the complete report B would give at its specified flags.
+2. Some choice of lamps with the very same B report gives the opposite answer to question 3.
+3. Every choice giving the same A report agrees on answer 3.
+
+Why does a test of two flags suffice? The interaction forces the banks to share their lamps and pads and to differ in just one flag. Their reports are [comparable by information](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.nested). A dark flag at cell 3 cannot be the only dark one. Two hidden lamps can flip together without affecting the visible parity. The test certifies the **difference in information**. Reading the value of lamp 3 still takes A’s pads and mark.
+
+The [necessity check](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.Six.both_needed) keeps A fixed at `111000` and replaces B’s `110000` with `111100`. B now knows answer 3. Or keep B at `110000` and replace A’s `111000` with `100000`. A now lacks it too.
+
+### Check the ends of the marked bond
+
+On any ring of at least two cells, a bank [knows an answer](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.local_knowledge) when its flag is lit, or in one of two exceptional cases. At cell 1 also check cell 2. At the last cell also check the penultimate cell. A lit neighbour in this test certifies that at most the endpoint itself is dark. Parity supplies the remaining lamp.
+
+For example, compare A at `011111` with B at `001111`. Both flags at cell 1 are dark. A still knows lamp 1 and B does not. Replace A with `000111`. Both now lack it. [These pairs pass the same local checks](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.Six.seam). At every site [knowledge on one side and uncertainty on the other suffice](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.local_gain) for all three conditions above. Away from the marked bond [only the two flags at the site matter](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.inside).
+
+### Does this settle “I learned it”?
+
+[No, in the six-cell example](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.Six.distinction). The same pair that passes the two-flag test occurs with nonzero weight in a minimum-energy state of definite alignment. Even if the resident gets the full joint distribution of both flag strings, the [two possible neighbours of the pair](../../explainer/index.html#emergence/780) disagree on whether the resident learned answer 3. No earlier occupation is required for either the two-flag test or its correct answer.
+
+[How many neighbouring comparisons identify the alignment?](../../explainer/index.html#emergence/802) Or [recover the probabilities of every pair of flag strings from local data](../../explainer/index.html#emergence/804).
+
+**Files** [ClockOverlapGain.lean](ClockOverlapGain.lean) · [ClockOverlapReading.lean](ClockOverlapReading.lean)
+
+## 802. Can the resident find the alignment without locating the break?
+
+**Three simultaneous comparisons suffice on six cells.** At cells 1, 3 and 5 compare the flag in B with the flag one place back in A. At cell 1 reverse the expected answer because that bond crosses the seam. Any discrepancy means reverse alignment. If all three comparisons agree, the alignment is forward.
+
+### What the apparatus measures
+
+Write $a_i,b_i$ for the flags in A and B. Let $c_i$ equal 1 at the seam and 0 elsewhere. Each diagonal comparison gives a bit
+
+$$d_i=b_i\oplus a_{i-1}\oplus c_i.$$
+
+Positions wrap around the ring. Forward means $b=Ta$ with $(Ta)_i=a_{i-1}\oplus c_i$. Reverse means $b=T^{-1}a$. These are [the only possibilities](../../explainer/index.html#emergence/787). Forward and reverse are spatial conventions.
+
+* In the forward layout, every $d_i$ vanishes.
+* In the reverse layout, let $j$ be the cell where A’s failed bond ends. [Exactly two comparisons differ](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.detects), at $j$ and the cell just before it. One is at an odd position on the six-cell ring.
+
+The comparisons can be separate indicators. The conclusion about the layout uses their joint report. There is no claim that an individual indicator instantly receives the others’ readings.
+
+### How many indicators are necessary?
+
+With any fixed set of these diagonal probes, a decision is possible [if and only if](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.hits) every neighbouring pair of positions includes a probe. Leave two consecutive positions uncovered and [a reverse pair can imitate the all-clear reading](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.missed). Each chosen position covers at most two possible locations of the break. This gives the [lower bound](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.needed) of $\lceil n/2\rceil$. The [odd-numbered positions attain it](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.enough). The bound concerns this specified family of comparisons.
+
+### Separate probabilities or a joint report?
+
+On an even ring [sum the discrepancies at odd positions](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.disjoint). The sum is exactly zero or one. On any ring [half the sum over all positions works](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.half). The corresponding weighted sum of [separate discrepancy probabilities](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.local_sum) gives the chance of reverse alignment under *any* distribution on legal pairs.
+
+On an odd ring a joint test can still check for any discrepancy at the selected sites. A fixed weighted sum that works in every configuration has to give each possible adjacent pair of discrepancies [total weight one](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.reads_iff). With an odd number of sites this [forces weight one half everywhere](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.only_half). A single comparison [sometimes suffices under a stronger state assumption](../../explainer/index.html#emergence/803).
+
+**Files** [ClockOverlapCover.lean](ClockOverlapCover.lean) · [ClockOverlapSites.lean](ClockOverlapSites.lean)
+
+## 803. When can a single diagonal comparison be trusted?
+
+**At minimum energy on six cells, multiply the discrepancy probability by three.** This gives the probability of reverse alignment. An excited state can be stationary, pass every flag check and give the answer 50% when the true probability is 100%.
+
+### What minimum energy contributes
+
+Add the [amplitude comparisons](../../explainer/index.html#emergence/788) to the local consistency checks. For a ground wave, sum the squared amplitudes over all the hidden entries with the specified pair of flag patterns. [All the probability is accounted for](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.total). The resulting table is [unchanged by shifting both patterns together](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.ground). Therefore [each forward pair has the same weight](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.constant) and each reverse pair has the same weight, possibly different from the forward one.
+
+Of the $2n$ possible reverse pairs, [exactly four give a discrepancy at a specified site](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.diagnose). A forward pair never does. At any site $i$ we have the [exact identity](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.negative_mass)
+
+$$P(\text{reverse})=\frac n2 P(d_i=1).$$
+
+With normalization fixed, [this identifies the full flag table](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.all_ground). It gives no information about phases between sectors. The formula uses a probability. A single registered discrepancy [does certify reverse alignment](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.excludes) under just the hard checks. A single agreement can occur either way.
+
+### How stationarity can fool the test
+
+Keep **exactly the same six-cell Hamiltonian**. Take the ground wave supported on reverse pairs with equal amplitudes. Multiply each amplitude by the number below at the position of A’s failed bond.
+
+| Position | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Multiplier | 2 | −1 | −1 | 2 | −1 | −1 |
+| Squared multiplier | 4 | 1 | 1 | 4 | 1 | 1 |
+
+Each multiplier and its two neighbours sum to zero. Lean checks the [multiplicity of the physical comparisons](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.Six.restricted), including [the extra configurations](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.Six.outside). The new wave is [an eigenvector with energy $3/2$](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.Six.standing). After normalization the break weights are proportional to the bottom row.
+
+The diagonal at cell 2 detects breaks at 2 and 3. Its probability is $(1+1)/12=1/6$. The formula would report one half. [All the actual weight is reverse](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.Six.counterexample). The [matrix check](../../explainer/index.html#check/time/check_clock_contacts) also compares all four possible readings of these two flags. Their distribution is identical to that of a ground wave with equal weight on the two alignments.
+
+[Read all the necessary comparisons](../../explainer/index.html#emergence/802) to avoid this error, or [use a three-flag measurement](../../explainer/index.html#emergence/804) with separate bank statistics to recover much more.
+
+**Files** [ClockOverlapFlagLaw.lean](ClockOverlapFlagLaw.lean) · [ClockOverlapDiagonal.lean](ClockOverlapDiagonal.lean) · [ClockOverlapShortProbe.lean](ClockOverlapShortProbe.lean) · [ClockOverlapMass.lean](ClockOverlapMass.lean) · [ClockOverlapWeights.lean](ClockOverlapWeights.lean) · [ClockOverlapMode.lean](ClockOverlapMode.lean) · [ClockOverlapFailure.lean](ClockOverlapFailure.lean)
+
+## 804. Can the entire pair distribution be read locally?
+
+**Yes, in either of two ways.** We can use three-flag probabilities at every site. Or, given each bank’s distribution of full flag strings, use just two probabilities at a single site. This result needs the [pair constraints](../../explainer/index.html#emergence/787) and allows any probability weights on their solutions.
+
+Use $K(x,y)$ for the probability that A has flag string $x$ and B has string $y$. We only seek the joint flag distribution. The complete hidden state need never be identifiable. Every [permitted pair can be realized with physical cells](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.any_law) in the same lamp and pad sector. The hard checks alone do not supply a probability measure.
+
+### Read one corner
+
+Choose any site $i$. Read A’s preceding flag, A’s flag here and B’s flag here. Convert the first two into the failure bit for the bond ending here, including the special seam convention. Keep the triple **(failure in A, flag in A, flag in B)**.
+
+| Reading at cell 3 | A | B |
+| --- | --- | --- |
+| 101 | `110000` | `111000` |
+| 010 | `111000` | `110000` |
+| 110 | `001111` | `000111` |
+| 001 | `000111` | `001111` |
+
+Each row identifies a whole *ordered* pair. For example, a failure at 3 with A dark there fixes the rest of A because every other bond works. A mismatch fixes the partner. [The first reading](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.sees) and [its reverse](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.exchanged) pick out the two orders on one contact. The two other mismatch readings do this for the complementary flags. Using [these four probabilities at each site](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.all_sites) gives every entry, with no marginal or energy assumption.
+
+### How can one site suffice?
+
+Suppose we also have the separate probabilities of all A strings and all B strings. Draw an edge for each allowable contact between flag strings. This is a cycle of $2n$ vertices. Write $Tx$ for the forward neighbour. Once the entries $K(x,Tx)$ and $K(Tx,x)$ are known, subtract them from the given row and column totals at $x$. This determines the entries in both orders on the other incident edge. The calculation continues all the way around the cycle.
+
+Thus the first two probabilities in the table [fix everything](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.recover_table) even with unequal marginals. With **exact** marginals, errors at most $\epsilon$ in the two inputs give [at most $\epsilon$ absolute error in any individual entry](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.no_amplification) between compatible tables. The proof compares two consistent laws. A noisy set of measured frequencies may have no exact completion.
+
+If all unordered edge probabilities are given as well, [the first outcome alone suffices](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.one_read). In fact [the two-flag diagonal test also suffices with those data](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.plus_unordered). These tests exploit the physical distinction between the two bank positions. Calling one position “earlier” would require a further premise.
+
+[Why are three visible flags ever necessary?](../../explainer/index.html#emergence/805) What if the [contact diagram has several loops](../../explainer/index.html#emergence/806)?
+
+**Files** [ClockOverlapTwoEntries.lean](ClockOverlapTwoEntries.lean) · [ClockOverlapLocalCorner.lean](ClockOverlapLocalCorner.lean) · [ClockOverlapReadAll.lean](ClockOverlapReadAll.lean)
+
+## 805. Could one bit from each bank do just as well?
+
+**No, for arbitrary legal weights and one fixed choice of bits.** Even if each bit can be any function of its entire bank’s flag string and both separate bank distributions are known, two distinct joint tables can give exactly the same four outcome probabilities.
+
+### Two independent unknowns
+
+At each legal string $x$, give the forward contact weight $1+p_c$ and the reverse contact weight $1-p_c$, where $c$ is the parity of the number of lit flags in $x$. The two parameters $p_0,p_1$ can vary independently between $-1$ and $1$. To obtain probabilities divide by $4n$.
+
+Every [row](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.uniform_rows) sums to two before division. Every [column](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.uniform_cols) also sums to two because the two neighbours of a given string [have the same parity](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.other_color). The separate bank distributions never change. Yet any change from zero parameters [changes the joint table](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.different).
+
+A single expectation differs from its value at $(0,0)$ by [a linear expression](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.two_parameters) $a p_0+b p_1$. There is always a nonzero choice that [keeps it unchanged](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.one_number), with positive weight on every legal contact. For two binary questions their separate distributions are already given. Only [one more number](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.one_extra) is available, the chance of two yes answers. Apply the construction to that number and [all four probabilities coincide](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.insufficient). Two bits from the same bank are covered by its own distribution.
+
+### Scope
+
+This is a lower bound for **one fixed choice** of two binary functions on separate flag strings. Several settings, coherent measurements on the physical registers, and [minimum energy](../../explainer/index.html#emergence/803) are different experiments. On six cells the [independent check](../../explainer/index.html#check/time/check_clock_contacts) finds 24 legal ordered entries. The single-bank totals have rank 22. Adding every unordered count gives rank 23. Adding one [three-flag distribution](../../explainer/index.html#emergence/804) to the bank totals gives rank 24.
+
+**Files** [ClockOverlapAlternating.lean](ClockOverlapAlternating.lean) · [ClockOverlapOneNumber.lean](ClockOverlapOneNumber.lean) · [ClockOverlapTwoBits.lean](ClockOverlapTwoBits.lean)
+
+## 806. Which contacts would actually settle the odds of learning?
+
+Suppose we have a finite collection of reports, the probability of each report on the first bank, and every unordered pair probability. We may also have ordered weights from a few comparisons. **The remaining uncertainty about any one answer has an exact test.**
+
+Fix one report $X$. Mark a partner “yes” if its information leaves a chosen answer open and $X$ supplies it while determining the partner’s report. We can also use any other yes/no classification. Ask for the chance of a yes partner given $X$. This calculates the odds of learning **if we assign the partner the role of the resident’s previous report**. The mathematical calculation concerns pairs.
+
+### An example with two loops
+
+The following numbers are weights, with the same arbitrary unit throughout. The two weight columns specify one compatible table. Imagine that only the sum on each edge and the row totals are given. Among the neighbours of $X$, only $Y$ counts as yes.
+
+| Contact | First to second | Second to first | Sum |
+| --- | ---: | ---: | ---: |
+| X, Y | 4 | 2 | 6 |
+| Y, U | 2 | 0 | 2 |
+| U, N | 2 | 0 | 2 |
+| Y, V | 2 | 2 | 4 |
+| V, N | 2 | 2 | 4 |
+| N, X | 4 | 2 | 6 |
+
+The total in row $X$ is six. Increase $X,Y$ by one and decrease $Y,X$ by one. The row totals can be restored by doing the same around $Y,V,N,X$. All unordered comparisons agree. Trying the route through $U$ instead would require decreasing its zero entry on $U,Y$.
+
+| Additional ordered readings | Possible yes weight out of six | Conditional chance |
+| --- | --- | --- |
+| None | 0 to 6 | 0 to 1 |
+| $K(Y,U)=2$ | 2 to 6 | 1/3 to 1 |
+| $K(Y,V)=2$ | 2 to 4 | 1/3 to 2/3 |
+| Both | 4 | 2/3 |
+
+Both measurements are away from $X$. [Enumeration](../../explainer/index.html#check/time/check_clock_contacts) checks the integer tables and all cuts. Lean proves that every intermediate **real** weight is possible too. This is a contact diagram for the inference question. We have made no claim that this five-vertex diagram is the physical six-cell ring.
+
+### The general test
+
+Start with any compatible table. A directed entry has room to grow if its reverse has positive weight and neither order was separately measured. From $X$ take a yes edge with room. Look for a route along entries with room that returns to $X$ through a no partner, with no intervening visit to $X$.
+
+* [Such a route exists exactly when the yes weight can increase](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.larger).
+* Interchange yes and no to test for a decrease. If neither route exists, the supplied comparisons already settle the fraction, provided row $X$ has positive weight.
+
+Directions in this test are proposed adjustments to a table. The resident never needs to traverse a path of reports. [How large can the shift in probability be?](../../explainer/index.html#emergence/807)
+
+**Files** [ClockOverlapEvidence.lean](ClockOverlapEvidence.lean) · [ClockOverlapRoute.lean](ClockOverlapRoute.lean)
+
+## 807. Why does a cut give the exact uncertainty?
+
+Take a compatible reference table $B$ as in the [two-loop example](../../explainer/index.html#emergence/806). Let $J=K-B$ be the adjustment. Holding the unordered contacts and the first marginal fixed gives
+
+$$J_{ij}=-J_{ji},\qquad \sum_j J_{ij}=0.$$
+
+The [second marginal follows](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.second). Set $c_{ij}=0$ if either order was measured separately, and $c_{ij}=B_{ji}$ otherwise. The only remaining conditions are $J_{ij}\le c_{ij}$. [Every compatible table obeys these conditions](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.diff) and [every such adjustment works](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.restore). This includes self-pairs, whose adjustment must be zero.
+
+### Split one vertex for the calculation
+
+Make two copies of $X$ in the diagram. Attach its yes contacts to one copy and its no contacts to the other. Put the yes copy on the left and the no copy on the right. Assign every other vertex to either side. The cost of this cut is the sum of $c_{ij}$ over entries pointing from left to right.
+
+Sum the adjustments on the left. Internal pairs cancel and every unsplit row sums to zero. The [net adjustment across the cut](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.balance) is exactly the increase in yes weight. So every cut [bounds that increase](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.bound).
+
+Why is some cut tight? A [maximum exists](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.maximum) on the closed bounded set of adjustments. Mark everything reachable from the yes copy along entries still below their limits. If the no copy were reachable, a small adjustment around that route [would increase the answer](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.bypass_gain). The proof allows repeated edges and [chooses a positive step small enough](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.improve) for every entry. Thus the marked vertices define a cut with [every outward entry saturated](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.exhausted).
+
+### The interval
+
+Let $C_+$ denote the [least cut cost](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.sharp) and $C_-$ the corresponding cost after exchanging yes and no. If the reference yes weight is $s$ and the fixed row total is $m>0$, the exact conditional range is
+
+$$\left[\frac{s-C_-}{m},\,\frac{s+C_+}{m}\right].$$
+
+The [Lean theorem](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.attainable) proves the unnormalized interval in both directions. Scaling a maximizing adjustment realizes every intermediate value. With $m=0$ there is no conditional prediction.
+
+### What changed in the original experiment?
+
+The [two-flag comparison](../../explainer/index.html#emergence/801) certifies a strict difference in knowledge. The [diagonal comparisons](../../explainer/index.html#emergence/802) locate the relationship between the notebooks. The [three-flag probabilities](../../explainer/index.html#emergence/804) can even determine the full pairing distribution. In the example above, enough comparisons fix an exact conditional probability. These are observable connections between records.
+
+The assignment “that bank was once mine” remains an extra hypothesis. In [the same six-cell state](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.Six.distinction) the two proposed neighbours of the whole pair give opposite answers about learning. A model that equates experience with a relation between records can specify that relation precisely. To test an additional claim of passage, it would have to predict a difference in evidence between those assignments.
+
+**Files** [ClockOverlapCut.lean](ClockOverlapCut.lean) · [ClockOverlapOptimum.lean](ClockOverlapOptimum.lean) · [ClockOverlapSharpCut.lean](ClockOverlapSharpCut.lean) · [ClockOverlapInterval.lean](ClockOverlapInterval.lean) · [check_clock_contacts.py](check_clock_contacts.py)
+
+## 808. Can the interaction work without a minimum-energy assumption?
+
+**Yes. Two undated banks of the original six-bit cells suffice.** The price is that the two visible pads now have jobs. Every test sees just two neighbouring columns, each containing one cell in A and one in B. The only landmark is the old marked bond. No term reads a clock, a name, the size of the ring or a list of configurations.
+
+A cell contains a flag, a hidden lamp, a hidden relay, two visible pads and the [old mark](../../explainer/index.html#emergence/782). Here is the [same rule at every bond](../../explainer/index.html#source/studies/formal/ClockOverlapPadHardware.lean).
+
+1. Keep the mark equation. In each bank use the right pad as the display in the [parity equations](../../explainer/index.html#emergence/783). The equations force the parity of the lamps. No extra display is needed.
+2. Compare the left pads across the banks and along A. Neighbours must agree. Call their common value $b$. On each ordinary bond, in each bank, if the flag on the right equals $b$, the flag on the left must also equal $b$. The marked bond is exempt from that implication.
+3. Within a column, equal flags require identical cells. Different flags require equal pads. Forbid two adjacent columns with differing flags across banks. Every failed A bond must have a mismatch at exactly one end.
+
+Why does this work? Cut the drawing at the mark. The flags in each bank begin with a run of $b$, possibly empty, followed by copies of its opposite. That gives [one failed bond](../../explainer/index.html#proof/ClockNetwork.Overlap.Pad.legal), even for a uniform string. Two such runs can disagree only on an interval. The ban on adjacent mismatches limits the interval to one cell. The failed bond requires one. The apparent choice of A in rule 3 [does not privilege it](../../explainer/index.html#proof/ClockNetwork.Overlap.Pad.swap).
+
+[Lean starts from arbitrary physical bits](../../explainer/index.html#proof/ClockNetwork.Overlap.Pad.support). Every old valid pair of flag strings survives. The left pad is [uniquely determined](../../explainer/index.html#proof/ClockNetwork.Overlap.Pad.unique_pad). The right pad is fixed by the lamps. Every lamp string works, with exactly two choices for the hidden relays, distinguished by one relay bit. There are $4n$ flag pairs, so the [full count](../../explainer/index.html#proof/ClockNetwork.Overlap.Pad.count) is $4n$ times $2^n$ times two.
+
+On six cells that gives 3,072 boards. The [independent enumeration](../../explainer/index.html#check/time/check_clock_pads) finds 752 distinct joint reports. These are counts of possibilities. No sampling or preparation is assumed. Left and right denote spatial positions. No rule says a configuration is visited.
+
+**Files** [ClockOverlapSlope.lean](ClockOverlapSlope.lean) · [ClockOverlapPad.lean](ClockOverlapPad.lean) · [ClockOverlapPadWorld.lean](ClockOverlapPadWorld.lean) · [ClockOverlapContactTest.lean](ClockOverlapContactTest.lean) · [ClockOverlapPadBonds.lean](ClockOverlapPadBonds.lean) · [ClockOverlapPadRegister.lean](ClockOverlapPadRegister.lean) · [ClockOverlapPadHardware.lean](ClockOverlapPadHardware.lean) · [ClockOverlapPadSlots.lean](ClockOverlapPadSlots.lean) · [ClockOverlapPadCount.lean](ClockOverlapPadCount.lean) · [check_clock_pads.py](check_clock_pads.py)
+
+## 809. Can the cells tell us which report was mine?
+
+**They pick out the possible neighbours. They leave their occupation undecided.** Compare two boards that pass the [four-cell rule](../../explainer/index.html#emergence/808). Ask only that they differ at exactly one physical cell in each bank, in distinct columns. Include all six bits when comparing cells. Supply no identity for the resident or the lamps across boards.
+
+The equations [force the two columns to be adjacent](../../explainer/index.html#proof/ClockNetwork.Overlap.Pad.derive). The underlying lamps, both pads and the relative alignment [agree automatically](../../explainer/index.html#proof/ClockNetwork.Overlap.Pad.preserve). The distinct-column condition matters. Simply exchanging A and B can put both differences in the same column.
+
+Take A = `111000` and B = `110000`. The [two flags at cell 3](../../explainer/index.html#proof/ClockNetwork.Overlap.Pad.comparison) certify that A answers question 3 and B leaves it open. [Every alternative assignment](../../explainer/index.html#proof/ClockNetwork.Overlap.Pad.possible) consistent with that visible information is still physically possible. Reusing the pads has not supplied B with a hidden answer.
+
+| What to compare with this board | Compatible lamp strings | Did that report settle lamp 3? |
+| --- | ---: | --- |
+| `110000` and `100000` | 8 | No |
+| Present pair | 4 | Yes |
+| `111100` and `111000` | 2 | Yes |
+
+The first and last rows exhaust the permitted neighbours. [The theorem](../../explainer/index.html#proof/ClockNetwork.Overlap.Pad.result) works for every assignment of the lamps. If the first report was mine, answer 3 was new. If the last was mine, it was already settled. Every physical bit on the present board is identical under the two assignments. The rule also makes sense without either occupation. [Try these alternatives](../../explainer/index.html#emergence/780) in the original comparison. Other boards can lose a neighbour when the pads are constrained.
+
+**Files** [ClockOverlapPadReading.lean](ClockOverlapPadReading.lean) · [ClockOverlapPadDifference.lean](ClockOverlapPadDifference.lean) · [ClockOverlapPadPartners.lean](ClockOverlapPadPartners.lean) · [ClockOverlapPadResult.lean](ClockOverlapPadResult.lean)
+
+## 810. Could a unique neighbour force a new answer?
+
+**No. Every accepted board has a distinct neighbour that supplies all its answers.** This holds on every ring with at least two cells. Even if we grant that the observer occupied some neighbour, a new answer never follows from the present board alone.
+
+The [two runs](../../explainer/index.html#proof/ClockNetwork.Overlap.Pad.form) of the left pad value have lengths $k$ and $k+1$, in either bank order. Compare with the pair whose two lengths differ from these by one in the same direction. This [differs in exactly the required cells](../../explainer/index.html#proof/ClockNetwork.Overlap.Pad.consecutive).
+
+* When the pad is 1, take the longer runs if possible. This exposes another lamp while retaining all the available answers.
+* When the pad is 0, take the shorter runs if possible. This also exposes another lamp.
+* At the fully lit end the comparison goes the other way. One lamp loses its flag, but the parity and the other lamps still give its value.
+
+In every case the neighbouring report determines the entire present report once the flag settings are specified. [One and the same neighbour](../../explainer/index.html#proof/ClockNetwork.Overlap.Pad.universal) therefore preserves the answer to **every question about the lamp data** that the present report settles. The proof quantifies over arbitrary functions of those data.
+
+Of the 3,072 six-cell boards, 2,048 have two neighbours and 1,024 have only one. In the [one-neighbour case](../../explainer/index.html#proof/ClockNetwork.Overlap.Pad.sole_neighbour) the only candidate already provides every answer. In the two-neighbour case a gain can be possible, as in the [example](../../explainer/index.html#emergence/809).
+
+The conclusion concerns this local rule and this specified comparison. It does not rule out other models of observers or settle what a conscious experience is. A claim that an observer actually acquired an answer would need evidence selecting an occupied predecessor over the equally informative alternative.
+
+**Files** [ClockOverlapPadForm.lean](ClockOverlapPadForm.lean) · [ClockOverlapPadRefinement.lean](ClockOverlapPadRefinement.lean) · [ClockOverlapPadUniversal.lean](ClockOverlapPadUniversal.lean)
+
+## 811. What did we pay for short interactions?
+
+The [new rule](../../explainer/index.html#emergence/808) keeps every permitted flag pair and lamp assignment. It restricts the old pad settings. Suppose instead that we insist on keeping **every physical solution** of the [earlier two-bank model](../../explainer/index.html#emergence/787), with its free pads. How large a window must an individual test be allowed to inspect?
+
+For $n$ at least six, the [sharp minimum](../../explainer/index.html#proof/ClockNetwork.Overlap.Window.sharp) is
+
+$$\lfloor n/3\rfloor+1$$
+
+consecutive columns. Each window can use its own predicate and see both banks, including hidden bits. The board passes if every test passes. There are no auxiliary signals or further comparisons of the results in this question.
+
+On twelve cells take A = `111100001111`. Give B the flags one place back in A, inverting at the seam. There are three failures, four bonds apart. [Every four-column window](../../explainer/index.html#proof/ClockNetwork.Overlap.Window.fooled) can be copied from a legal pair, even on the hidden entries. Different windows can use different pairs. Any such test accepting all legal pairs accepts this false positive too.
+
+Why do five suffice? Apply the original column checks and reject a window containing two mismatches. The seam forces an odd number of failures. Each requires a different mismatch, so an illegal pair passing the column checks has [at least three](../../explainer/index.html#proof/ClockNetwork.Overlap.Window.avoid). Somewhere two must be at most four bonds apart. [The same argument works at every size](../../explainer/index.html#proof/ClockNetwork.Overlap.Window.exact_check). Constraining the pads lets a fixed two-column rule work independently of the ring length.
+
+**Files** [ClockOverlapWindow.lean](ClockOverlapWindow.lean) · [ClockOverlapWindowSpacing.lean](ClockOverlapWindowSpacing.lean) · [ClockOverlapWindowLimit.lean](ClockOverlapWindowLimit.lean)

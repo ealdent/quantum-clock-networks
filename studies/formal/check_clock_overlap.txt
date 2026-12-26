@@ -1,0 +1,5 @@
+2..8 cells: all 508 local settings, compatible partners, components and sign spectra
+2..4 cells: all 336 pointer blocks including illegal flag and spin configurations
+6 cells 111111: raw probability 0.04166667 per word, energy 0.00000000, plus 0.00000000
+6 cells 011111: raw probability 0.04166667 per word, energy 0.01388889, plus 1.00000000
+6 cells: lower bound 0.02777778, exact sign threshold 0.06814835

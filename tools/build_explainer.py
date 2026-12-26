@@ -357,7 +357,7 @@ def literature():
               ("time", "Comparison"), ("time", "Relative direction"), ("time", "Short grids"),
               ("time", "Algebra chains"), ("time", "Real predecessor"), ("time", "Calibration and periods"), ("time", "Cycle scores"), ("time", "Continuous delays"),
               ("time", "Reversible records"), ("time", "Local operation"), ("time", "No initial state"),
-              ("time", "Memory and passage")]
+              ("time", "Memory and passage"), ("time", "Matching records")]
     result = []
     for (book_key, label), (n, title, body) in zip(labels, numbered_notes(filename), strict=True):
         entry = note(filename, n, title, body, citations=True)
@@ -373,15 +373,13 @@ def derivation(data, key, filename):
     # Cross-study derivations live in the research guide. Require a
     # direct link there for each file just as for numbered derivations.
     if key == "time":
-        for filename_in_guide in ("PASSAGE.md", "CONTACT.md", "RELAY.md", "PAIRING.md", "RETURN.md", "CARRIER.md",
-                                  "LINK_RECORDS.md", "PULSES.md", "VISIBILITY.md", "COPIES.md",
-                                  "DECISION.md", "OUTSIDE.md", "PHASE_COST.md", "PATTERN.md", "BUDGET.md", "INSIDE.md"):
+        for filename_in_guide, route in frontier_reader.INTERVENTIONS:
             study = frontier_reader.OUT / filename_in_guide
             text = study.read_text()
             sources = re.findall(r"#source/studies/formal/(\w+\.lean)\)", text)
             scripts = re.findall(r"#check/time/(\w+)\)", text)
             for name in sources + [stem + ".py" for stem in scripts]:
-                files.pop(name)["scope"]["review"] = frontier_reader.REVIEWS[study]
+                files.pop(name)["scope"]["review"] = route
     parts = []
     for n, title, body in numbered_notes(filename):
         article, sources = body.split("\n**Files** ")
@@ -517,7 +515,7 @@ def main():
                         ("READER", "reader.js")]:
         document = document.replace("{{" + token + "}}", (src / name).read_text().rstrip())
     frontier_js = "\n".join((src/name).read_text().rstrip()
-                            for name in ("frontiers.js", "intervention-labs.js"))
+                            for name in ("frontiers.js", "intervention-labs.js", "overlap-labs.js"))
     document = document.replace("/* INSERT FRONTIERS */", frontier_js)
     declarations = [d for m in data["modules"] for d in m["declarations"]]
     counts = {

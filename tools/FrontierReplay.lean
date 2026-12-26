@@ -10,6 +10,8 @@ run_cmd do
   let mut outside : Array Import := #[]
   let mut project : Std.HashMap Name ConstantInfo := {}
   let mut generated := #[]
+  let mut normalized : NameSet := {}
+  let mut renamed : NameSet := {}
   for mod in full.header.moduleNames, data in full.header.moduleData do
     if !(`Frontiers).isPrefixOf mod then continue
     for imp in data.imports do
@@ -21,7 +23,29 @@ run_cmd do
         unless c.name.getString! == "_unsafe_rec" do throwError "unsafe constant {c.name}"
         generated := generated.push c.name
       else
-        if let some previous := project[c.name]? then
+        -- Lean 4.24 indexes private names without the exporting module when
+        -- replaying in one environment. Two modules can each independently
+        -- generate the same private matcher helpers. Keep both bodies and
+        -- types unchanged. Only an unreferenced, non-mutual helper can be
+        -- given a distinct name without changing any reference (checked below).
+        let user := privateToUserName c.name
+        if user != c.name && normalized.contains user && !project.contains c.name then
+          let fresh := `_clockReplay ++ mod ++ c.name
+          if project.contains fresh then throwError "replay name collision {fresh}"
+          unless c.name.getString! ∈ ["eq_1", "eq_2", "splitter"] do
+            throwError "unexpected private name collision {c.name}"
+          let tagged ← match c with
+            | .thmInfo a => do
+              unless a.all == [c.name] do throwError "mutual theorem {c.name}"
+              pure (ConstantInfo.thmInfo { a with name := fresh, all := [fresh] })
+            | .defnInfo a => do
+              unless a.all == [c.name] do throwError "mutual definition {c.name}"
+              pure (ConstantInfo.defnInfo { a with name := fresh, all := [fresh] })
+            | _ => throwError "unexpected private helper {c.name}"
+          project := project.insert fresh tagged
+          renamed := renamed.insert c.name
+          IO.println s!"P\t{mod}\t{c.name}"
+        else if let some previous := project[c.name]? then
           -- Sibling modules in the clock study can independently generate
           -- the same equation lemma. Demand identical theorem declarations
           -- and submit every repeated proof again under a fresh replay name.
@@ -34,11 +58,16 @@ run_cmd do
           IO.println s!"E\t{mod}\t{c.name}"
         else
           project := project.insert c.name c
+        normalized := normalized.insert user
         count := count + 1
     IO.println s!"R\t{mod}\t{count}"
   let base ← importModules outside {}
   for (n, _) in project do
     if base.contains n then throwError "external collision {n}"
+  if !renamed.isEmpty then
+    for (_, c) in project do
+      for dep in c.getUsedConstantsAsSet.toList do
+        if renamed.contains dep then throwError "cannot rename {dep}, used by {c.name}"
   let checked ← base.replay project
   for (n, _) in project do
     unless checked.contains n do throwError "unreplayed declaration {n}"

@@ -72,6 +72,8 @@ def audit(tmp, jobs):
     for line in rows:
         if line.startswith("E\t"):
             print("Repeated identical theorem replayed:", line[2:])
+        elif line.startswith("P\t"):
+            print("Independent private helper replayed with module prefix:", line[2:])
         elif line.startswith("G\t"):
             print("Generated recursor excluded, safe parent replayed:", line[2:])
         elif not line.startswith("R\t"):
@@ -84,7 +86,9 @@ def main():
     parser.add_argument("--jobs", type=int, default=2)
     args = parser.parse_args()
     for name in ("intervene", "pairing", "return", "handoff", "link_records", "pulses",
-                 "visibility", "decision", "phase_cost", "pattern", "budget"):
+                 "visibility", "decision", "phase_cost", "pattern", "budget", "sealed",
+                 "filters", "audit", "renew", "evidence", "accuracy", "pointer", "seed", "questions",
+                 "nearest", "frontier", "design"):
         if not v.experiment(v.ROOT / "studies/formal" / f"check_clock_{name}.py"):
             raise SystemExit(f"Experiment changed: {name}")
         print("Reproduced", name, flush=True)

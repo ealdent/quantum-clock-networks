@@ -1,5 +1,6 @@
 """Exercise the generated reader in a real browser, including local-file mode."""
 import argparse
+import cmath
 import csv
 import math
 import re
@@ -65,7 +66,7 @@ def scan_routes(page, supplements=False):
           const collect = root => root.querySelectorAll("a").forEach(a => links.add(a.getAttribute("href")));
           collect(document);
           let math = 0, figures = 0, rendered = 0;
-          const newViews = new Set(["overview","frontiers","evidence","literature/44","literature/45","literature/46","literature/47",
+          const newViews = new Set(["overview","frontiers","evidence","literature/44","literature/45","literature/46","literature/47","literature/48",
             ...data.emergence.filter(e=>e.n>=743).map(e=>"emergence/"+e.n),
             ...data.modules.filter(m=>!m.parent && m.scope.part>=743).flatMap(m=>
               ["source/"+m.path,...m.declarations.map(d=>"proof/"+d[0])]),
@@ -197,7 +198,123 @@ def intervention_tests(page, goto, capture):
         expect(find("#linkVerdict strong")).to_contain_text(
             "A stationary source still fits" if count else "No stationary source fits")
 
-    find('.link-lead a[href="#review/links"]').click()
+    find('.opening a[href="#review/questions"]').click()
+    for mode in ("bell","separate","shared"):
+        preset("questions",mode)
+        cells = find("#questionsLab .rate-grid [role=cell]")
+        expect(cells).to_have_count(36)
+        expected = []
+        for i,j in product(range(6),repeat=2):
+            # Diagonal tests pick one of four equally weighted local configurations.
+            if i == j and i < 4:
+                expected.append("62.5")
+            elif {i,j} == {4,5} and mode != "separate":
+                expected.append("75")
+            else:
+                expected.append("50")
+        assert cells.all_text_contents() == expected, mode
+        expect(find("#questionsLab .marked")).to_have_count(2)
+    goto("overview")
+    find('.link-lead a[href="#review/renew"]').click()
+    for source in ("independent","planned","outside"):
+        preset("renew",source)
+        for timing in ("none","now","end"):
+            find(f'#renewLab [data-timing="{timing}"]').click()
+            assert find("#memoryControls").is_visible() == (timing!="none")
+            for pointer in ("blank","classical","coherent"):
+                if timing!="none":
+                    find(f'#renewLab [data-pointer="{pointer}"]').click()
+                changed = source=="planned" and timing!="none" and pointer!="coherent"
+                high,low = (1,1) if changed else (3,0)
+                expect(find("#renewHigh")).to_have_text(str(high))
+                expect(find("#renewLow")).to_have_text(str(low))
+                expect(find("#renewOther")).to_have_text(str(972-high-low))
+                if timing=="none":
+                    break
+    goto("review/shared")
+    for m in range(2,7):
+        preset("shared",m)
+        r = 2*m-1
+        expect(find("#sharedOptions")).to_have_text(str(2*r))
+        bars = find("#sharedCurve i").evaluate_all("a => a.map(v=>parseFloat(v.style.height))")
+        probs = [abs(sum(cmath.exp(2j*math.pi*n*i/r) for i in range(m)))**2/m**4
+                 for n in range(r)]
+        assert len(bars)==r and max(abs(a-100*b/probs[0]) for a,b in zip(bars,probs))<.0002
+        expect(find("#sharedVerdict p")).to_contain_text(f"1/{r*m**3}")
+        find("#sharedCount").press("End")
+        expect(find("#sharedVerdict strong")).to_contain_text(f"{r} shared values suffice")
+        find("#sharedCount").press("Home")
+        expect(find("#sharedVerdict strong")).to_contain_text("must differ")
+    def number(selector):
+        return int(find(selector).inner_text().replace(",", ""))
+
+    goto("review/accuracy")
+    for r in (4,10,100):
+        preset("accuracy",r)
+        for key in ("Home","ArrowRight","End"):
+            find("#budgetIndex").press(key)
+            budget = number("#budgetN")
+            s = math.isqrt(budget//(8*r))
+            assert budget>=32*r and s==number("#budgetS")
+            assert number("#budgetUsed")==number("#budgetMeters")==8*r*s*s <= budget
+            floor,cap = (float(v.rstrip("%"))/100 for v in find("#riskBars b").all_text_contents())
+            assert math.isclose(floor,(1-1/r)/(4*math.sqrt(budget)),rel_tol=.005)
+            assert math.isclose(cap,(2*s-1)/(s*s),rel_tol=.005)
+    prefix = "ClockNetwork.Intervene.Visibility."
+    for section, symbol in [("questions","Menu.internal_test"),("questions","Menu.forbidden"),
+                            ("nearest","Menu.Bell.threshold"),("nearest","Menu.preselect"),
+                            ("frontier","Frontier.Pointer.stored"),("frontier","Frontier.Pointer.self_inverse"),
+                            ("design","Frontier.six_optimal"),("design","Frontier.asymptotic"),
+                            ("renew","Decision.Internal.Renew.exactly_when"),
+                            ("memories","Decision.Internal.Renew.arbitrary_writer"),
+                            ("shared","Decision.Seed.minimum"),
+                            ("accuracy","Decision.Evidence.three_quarters"),
+                            ("evidence","Decision.Evidence.possible")]:
+        goto("review/"+section)
+        name = prefix + symbol
+        find(f'#detail a[href="#proof/{name}"]').first.click()
+        expect(find("#detail h1")).to_have_text(name)
+        find(f'.module-scope a[href="#review/{section}"]').first.click()
+        expect(find("#detail .manuscript")).to_be_visible()
+    for query, key in [("six+buttons","questions"), ("shared+values","shared"),
+                       ("unknown+classical+position","memories"),
+                       ("different+design+tie","design")]:
+        goto("library?q="+query)
+        find(f'a.hit[href="#review/{key}"]').click()
+        expect(find("#detail .manuscript mark").first).to_be_visible()
+    goto("overview")
+    find('.link-lead a[href="#review/filters"]').click()
+    expect(find("#filterFail")).to_have_text("34,020")
+    for case in ("ideal","fresh","joint","outside"):
+        preset("filters",case)
+        for timing in ("none","now","later"):
+            click = find(f'[data-checktime="{timing}"]')
+            click.click()
+            expect(click).to_have_attribute("aria-pressed", "true")
+            blocked = case == "joint" and timing != "none"
+            fail = 34992*35//36 if blocked else 0
+            a = (34992-fail)//(36*(27 if blocked or case=="fresh" else 9))
+            b = a if blocked or case=="fresh" else 0
+            expect(find("#filterFail")).to_have_text("No check" if timing=="none" else f"{fail:,}")
+            expect(find("#filterHigh")).to_have_text(str(a))
+            expect(find("#filterLow")).to_have_text(str(b))
+            expect(find("#filterOther")).to_have_text(f"{34992-fail-a-b:,}")
+    expect(find("#filterVerdict strong")).to_contain_text("survives")
+    root = "ClockNetwork.Intervene.Visibility.Decision.Internal."
+    for section, symbol in [("filters","Filter.deferred"), ("filters","Filter.exact_size"),
+                            ("sixinputs","Correlation.six"), ("inside","equivalence"),
+                            ("budget","")]:
+        goto("review/"+section)
+        name = root+symbol if symbol else "ClockNetwork.Intervene.Visibility.Decision.Pattern.Budget.optimal"
+        find(f'#detail a[href="#proof/{name}"]').first.click()
+        expect(find("#detail h1")).to_have_text(name)
+        find(f'.module-scope a[href="#review/{section}"]').first.click()
+        expect(find("#detail .manuscript")).to_be_visible()
+    goto("library?q=two+local+checks")
+    find('a.hit[href="#review/filters"]').click()
+    expect(find("#filterFail")).to_have_text("34,020")
+    goto("overview")
+    find('.clock-findings a[href="#review/links"]').click()
     counts(4)
     expect(find("#linkNext")).to_be_disabled()
     key = find('#linksLab [data-site="0"][data-level="9"]')
@@ -370,7 +487,8 @@ def intervention_tests(page, goto, capture):
         expect(find("#relayBars b").last).to_have_text(score)
     for width in (390, 320):
         page.set_viewport_size({"width":width, "height":900})
-        for lab in ("links","pulses","pattern","decision","copies","carrier","return","relay","contact","pairing"):
+        for lab in ("questions","renew","accuracy","shared","links","pulses","pattern","decision","filters",
+                    "copies","carrier","return","relay","contact","pairing"):
             goto("review/"+lab)
             if lab == "pattern":
                 preset(lab,10)
@@ -387,7 +505,7 @@ def intervention_tests(page, goto, capture):
             assert box.evaluate("el => el.scrollWidth <= el.clientWidth+1"), (width,lab)
     page.set_viewport_size({"width":1440, "height":1000})
     goto("overview")
-    print("PASS: ten internal intervention models, private controls, sharp thresholds, proof links and mobile layout", flush=True)
+    print("PASS: fifteen internal intervention models, private controls, sharp thresholds, proof links and mobile layout", flush=True)
 
 
 def frontier_studies(page):
@@ -463,7 +581,7 @@ def frontier_studies(page):
 def order_echo(page, goto, capture):
     find = page.locator
     goto("overview")
-    find('.hero a[href="#emergence/743"]').click()
+    find('.clock-findings a[href="#emergence/743"]').click()
     score = find("#echoScore")
     arm = find("#echoArm")
     loss = find("#echoLoss")
@@ -811,6 +929,257 @@ def resident_observer(page, goto, capture):
     print("PASS: all notebook histories, detector bounds, 64 sign strings, 3 tasks, Lean and counts", flush=True)
 
 
+def overlap_records(page, goto, capture):
+    """Test all six-cell pairs, the cut, both phase conventions and spatial stacks."""
+    find = page.locator
+
+    def fit():
+        assert page.evaluate("""() => document.documentElement.scrollWidth <= innerWidth+1 &&
+          [...document.querySelectorAll(".overlap-lab, .overlap-pane, .overlap-lab .table-wrap")]
+            .every(el => el.scrollWidth <= el.clientWidth+1)"""), page.url
+
+    def picture(selector, name):
+        find(selector).evaluate("el => el.scrollIntoView({block:'center'})")
+        fit()
+        capture(f"overlap-{name}-{width}")
+
+    def knowledge(word, parity):
+        a, b = word.split("/")
+        union = [i for i in range(6) if a[i] == "1" or b[i] == "1"]
+        known = set(range(6)) if parity and len(union) == 5 else set(union)
+        return known, 2 ** max(0, 6 - len(union) - int(parity))
+
+    goto("overview")
+    find('.clock-findings a[href="#emergence/780"]').click()
+    chosen, prior = find("#matchPair"), find("#matchPrior")
+    expect(chosen).to_have_value("111000/110000")
+    expect(prior).to_have_value("110000/100000")
+    keys = chosen.locator("option").evaluate_all("nodes=>nodes.map(o=>o.value)")
+    assert len(set(keys)) == len(keys) == 24
+    for parity in (True, False):
+        find("#matchParity").set_checked(parity)
+        for key in keys:
+            chosen.select_option(key)
+            a, b = key.split("/")
+            k, = [i for i in range(6) if a[i] != b[i]]
+            side = "A" if (a[k] == a[k-1]) == (k == 0) else "B"
+            view, total = knowledge(key, parity)
+            expect(find("#matchHere .overlap-total")).to_contain_text(f"{total} possible")
+            knows_a = a[k] == "1" or (parity and a.count("1") == 5)
+            knows_b = b[k] == "1" or (parity and b.count("1") == 5)
+            gain = "Both banks" if knows_a and knows_b else "Only A" if knows_a else "Only B"
+            expect(find("#pairGain")).to_contain_text(gain)
+            expect(find("#matchHere .overlap-read")).to_contain_text(f"Break in {side} at cell {k+1}")
+            expect(find("#matchHere tbody tr:last-child td")).to_have_text(
+                [digit if i in view else "?" for i, digit in enumerate("011010")])
+            observed = find("#matchHere").text_content()
+            neighbours = prior.locator("option").evaluate_all("nodes=>nodes.map(o=>o.value)")
+            assert len(set(neighbours)) == 3 and "" in neighbours
+            for other in neighbours:
+                prior.select_option(other)
+                assert observed == find("#matchHere").text_content()
+                if not other:
+                    expect(find("#matchClaim")).to_contain_text("no acquisition")
+                    continue
+                assert other in keys
+                u, v = other.split("/")
+                i, = [x for x in range(6) if a[x] != u[x]]
+                j, = [x for x in range(6) if b[x] != v[x]]
+                assert (i-j) % 6 in (1, 5) and k in (i, j)
+                old, count = knowledge(other, parity)
+                expect(find("#matchThere .overlap-total")).to_contain_text(f"{count} possible")
+                expect(find("#matchThere .overlap-read")).to_contain_text(f"Break in {side}")
+                verdict = "Yes, if" if old < view else "already gives" if k in old else "replaces"
+                expect(find("#matchClaim")).to_contain_text(verdict)
+    for width in (1440, 390, 320):
+        page.set_viewport_size({"width": width, "height": 1040})
+        find("#pairReset").click()
+        expect(find("#matchHere .overlap-total")).to_contain_text("4 possible")
+        expect(find("#matchThere .overlap-total")).to_contain_text("8 possible")
+        picture("#overlapRecords", "records")
+        chosen.focus()
+        chosen.press("Tab")
+        expect(prior).to_be_focused()
+        prior.select_option("111100/111000")
+        expect(prior).to_have_value("111100/111000")
+        expect(find("#matchThere .overlap-total")).to_contain_text("2 possible")
+        expect(find("#matchClaim")).to_contain_text("already gives answer 3")
+        find("#matchSwap").click()
+        expect(chosen).to_have_value("110000/111000")
+        expect(prior).to_have_value("111000/111100")
+        expect(find("#matchHere .overlap-read")).to_contain_text("Break in A")
+        find("#overlapRecords summary").click()
+        expect(find("#matchSources code")).to_have_count(6)
+        find("#matchParity").uncheck()
+        expect(find("#matchSources code")).to_have_count(12)
+        fit()
+        find("#overlapRecords summary").click()
+    page.reload()
+    expect(prior).to_have_value("110000/100000")
+    find('#overlapRecords a[href="#emergence/783"]').click()
+    for width in (1440, 390, 320):
+        page.set_viewport_size({"width": width, "height": 1000})
+        find("#wireReset").click()
+        expect(find("#wireAnswer")).to_contain_text("Only 1 fits")
+        expect(find("#relay0 .relay-meta")).to_contain_text("ends disagree")
+        expect(find(".wire-fault.failed")).to_have_count(1)
+        flag = find('button[aria-label="Flag 5"]')
+        flag.focus()
+        flag.press("Space")
+        expect(flag).to_have_attribute("aria-pressed", "true")
+        expect(find(".wire-fault.failed")).to_have_count(3)
+        expect(find("#wireAnswer")).to_contain_text("Only 1 fits")
+        picture("#overlapWiring", "wiring")
+        find('button[aria-label="Lamp 5"]').click()
+        expect(find("#wireAnswer")).to_contain_text("Only 0 fits")
+        expect(find("#relay0 .relay-title span")).to_have_text("2 solutions")
+        expect(find("#relay1 .relay-title span")).to_have_text("0 solutions")
+        find("#wireOpen").check()
+        expect(find("#wireAnswer")).to_have_text("Both readings fit.")
+        expect(find("#overlapWiring .relay-fit")).to_have_count(2)
+        fit()
+    goto("emergence/792")
+    bias = find("#phaseBias")
+    for width in (1440, 390, 320):
+        page.set_viewport_size({"width": width, "height": 940})
+        find("#phaseReset").click()
+        expect(find("#orderLeft")).to_have_text("80%")
+        expect(find("#orderRight")).to_have_text("20%")
+        expect(find("#tieLeft")).to_have_text("68%")
+        expect(find("#tieRight")).to_have_text("68%")
+        expect(find("#signalLeft")).to_have_text("+0.4800")
+        expect(find("#signalRight")).to_have_text("−0.4800")
+        picture("#overlapPhase", "phase")
+        find("#phaseSign").select_option("opposite")
+        expect(find("#signalRight")).to_have_text("+0.4800")
+        expect(find("#phaseClaim")).to_contain_text("anonymous copy test agrees")
+        find("#phaseSign").select_option("same")
+        bias.press("Home")
+        expect(find("#signalRight")).to_have_text("0.0000")
+        expect(find("#phaseClaim")).to_contain_text("anonymous copy test agrees")
+        bias.fill("50")
+        expect(find("#phaseClaim")).to_contain_text("coincide")
+        bias.press("End")
+        expect(find("#tieLeft")).to_have_text("100%")
+        expect(find("#phaseClaim")).to_contain_text("anonymous copy test agrees")
+        fit()
+    find('#overlapPhase a[href="#check/time/check_clock_pair_phase"]').click()
+    expect(find("h2 + pre").first).to_contain_text("two zero modes")
+    goto("emergence/796")
+    size, anchor = find("#stackSize"), find("#stackAnchor")
+    straight, parity = find("#stackStraight"), find("#stackParity")
+    summary = find("#stackSummary")
+    counts = find("#stackCounts td")
+    expect(anchor.locator("option")).to_have_count(12)
+    for width in (1440, 390, 320):
+        page.set_viewport_size({"width": width, "height": 1060})
+        find("#stackReset").click()
+        expect(size).to_have_value("6")
+        expect(anchor).to_have_value("000000")
+        expect(counts).to_have_text(["5", "5", "1", "1"])
+        picture("#overlapStack", "stack")
+        straight.focus()
+        straight.press("Space")
+        expect(summary).to_contain_text("32 layouts")
+        expect(counts).to_have_text(["5", "1", "1", "16"])
+        size.select_option("13")
+        expect(summary).to_contain_text("4096 layouts")
+        fit()
+        straight.check()
+        for m in (2, 5, 6, 7, 8, 13):
+            size.select_option(str(m))
+            expect(summary).to_contain_text(f"2 layouts fit. The two shown differ at {m-(m+5)//6} bank")
+            rows = find("#stackRows td").all_text_contents()
+            assert len(rows) == 2*m
+            assert [j for j in range(m) if rows[2*j] == rows[2*j+1]] == list(range(0, m, 6))
+            for layout in (rows[::2], rows[1::2]):
+                for j in range(1, m):
+                    assert layout[j-1]+"/"+layout[j] in keys
+                    if j > 1:
+                        assert layout[j] != layout[j-2]
+            for read in (False, True):
+                parity.set_checked(read)
+                direct = min(m-1, 6)
+                n = 2 ** max(0, 6-direct-int(read))
+                expect(counts).to_have_text([str(direct)]*2 + [str(n)]*2)
+        size.select_option("2")
+        anchor.select_option("111111")
+        expect(counts).to_have_text(["6", "6", "1", "1"])
+        fit()
+    find('#overlapStack a[href="#check/time/check_clock_stacks"]').click()
+    expect(find("h2 + pre").first).to_contain_text("0.0100   0.1000   0.0100")
+    goto("emergence/802")
+    probes = find("#diagGates button")
+    pair = find("#diagPair")
+    verdict = find("#diagVerdict")
+    # Check the entire decision table without thousands of browser round trips.
+    # Independently group pairs by the disagreement in each connected column.
+    outcomes = page.evaluate("""() => {
+      const buttons = [...document.querySelectorAll("#diagGates button")];
+      const pair = document.querySelector("#diagPair");
+      return Array.from({length:64}, (_,m) => {
+        buttons.forEach((b,i) => {
+          if ((b.getAttribute("aria-pressed")==="true") !== Boolean(m & 1<<i)) b.click();
+        });
+        return [...pair.options].map(o => {
+          pair.value = o.value;
+          pair.dispatchEvent(new Event("change"));
+          return [o.value,buttons.map(b=>b.querySelector("b").textContent).join(""),
+            document.querySelector("#diagVerdict").textContent,
+            document.querySelector("#diagOptions").hidden];
+        });
+      });
+    }""")
+    for m, table in enumerate(outcomes):
+        assert len(table) == 24 and {x[0] for x in table} == set(keys)
+        covers = all(m & 1 << i or m & 1 << ((i+1) % 6) for i in range(6))
+        for key, reading, call, complete in table:
+            a, b = key.split("/")
+            k, = [i for i in range(6) if a[i] != b[i]]
+            reverse = (b[k] == b[k-1]) == (k == 0)
+            assert reading == "".join("–" if not m & 1 << i else
+                                      "≠" if reverse and i in (k, (k+1) % 6) else "="
+                                      for i in range(6))
+            assert complete == covers
+            expected = ("Reverse" if "≠" in reading else "Forward" if covers else "Both")
+            assert call.startswith(expected)
+    for width in (1440, 390, 320):
+        page.set_viewport_size({"width": width, "height": 1000})
+        find("#diagReset").click()
+        expect(verdict).to_have_text("Reverse alignment.")
+        expect(find("#diagCover")).to_contain_text("3 probes decide every legal pair")
+        picture("#overlapProbes", "probes")
+        probes.nth(2).focus()
+        probes.nth(2).press("Space")
+        expect(find("#diagSet")).to_have_value("custom")
+        expect(verdict).to_have_text("Both alignments fit.")
+        expect(find("#diagOther")).to_be_visible()
+        reading = probes.locator("b").all_text_contents()
+        find("#diagOther").click()
+        expect(pair).to_have_value("111000/111100")
+        assert reading == probes.locator("b").all_text_contents()
+        find("#diagSet").select_option("010101")
+        expect(verdict).to_have_text("Forward alignment.")
+        find("#diagSet").select_option("111111")
+        probes.nth(0).click()
+        probes.nth(1).click()
+        find("#diagBlind").click()
+        expect(verdict).to_have_text("Both alignments fit.")
+        expect(find("#diagOther")).to_be_visible()
+        fit()
+    find('#overlapProbes a[href="#emergence/803"]').click()
+    find('.derivation a[href="#proof/ClockNetwork.Overlap.Network.Six.counterexample"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Overlap.Network.Six.counterexample")
+    goto("emergence/801")
+    find('.derivation a[href="#proof/ClockNetwork.Overlap.Network.Six.distinction"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Overlap.Network.Six.distinction")
+    goto("emergence/780")
+    find('.derivation a[href="#proof/ClockNetwork.Overlap.RingPair.no_test"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Overlap.RingPair.no_test")
+    page.set_viewport_size({"width": 1440, "height": 1000})
+    print("PASS: 24 pairs, both parity settings, both neighbours and no occupation, wiring, coherent copies, stacks and 64 probe sets", flush=True)
+
+
 def direction_paper(page, goto, capture):
     """Exercise the paper, exact-vs-achievable labels and cross-links without network access."""
     find = page.locator
@@ -979,6 +1348,7 @@ def run(browser, url, screenshots, all_routes):
     local_clock(page, goto, capture)
     still_clock(page, goto, capture)
     resident_observer(page, goto, capture)
+    overlap_records(page, goto, capture)
     direction_paper(page, goto, capture)
     goto("overview")
     find(".new-work a").last.click()
@@ -2974,10 +3344,10 @@ def run(browser, url, screenshots, all_routes):
 
     goto("literature")
     expect(find("#chapters a[aria-current]")).to_have_attribute("href", "#literature")
-    expect(find(".paper-tabs a")).to_have_count(46)
+    expect(find(".paper-tabs a")).to_have_count(47)
     capture("literature")
     refs = set()
-    for n in range(2, 48):
+    for n in range(2, 49):
         find(f'.paper-tabs a[href="#literature/{n}"]').click()
         expect(find(f".paper-tabs [aria-current]:nth-child({n})")).to_be_visible()
         expect(find('.paper-note a[href^="https://"]').first).to_be_visible()
@@ -2985,7 +3355,7 @@ def run(browser, url, screenshots, all_routes):
         assert papers and set(papers) == set(find(".paper-note p a[title], .paper-note li a[title]")
                                              .evaluate_all("nodes => nodes.map(a=>a.href)"))
         refs.update(x.replace("arxiv.org/pdf/", "arxiv.org/abs/") for x in papers)
-    assert len(refs) == 141, len(refs)
+    assert len(refs) == 146, len(refs)
     for term, n in (("Navascues", 2), ("Barycentric programming", 3),
                     ("2302.14066", 4), ("Svozil", 5), ("Fiurasek", 6), ("0407103", 6),
                     ("0412201", 6), ("Hegerfeldt", 8), ("Girard", 9), ("0810.1970", 9),
@@ -3011,6 +3381,7 @@ def run(browser, url, screenshots, all_routes):
                     ("Jaques", 39), ("Pullagurla", 40), ("24914421", 40), ("1707.03378", 41), ("Rankin", 41), ("Hessenberg", 41), ("1712.08628", 42), ("Fernandes", 42), ("Lachaume", 43), ("0207051", 43),
                     ("Vilasini", 44), ("1609.08571", 44), ("0806.1972", 45), ("1211.5554", 46),
                     ("2007.00513", 47), ("Wolpert", 47),
+                    ("Moudgalya", 48), ("1712.10163", 48),
                     ("2611.14695", 7)):
         goto("library?type=guide&q=" + term.replace(" ", "+"))
         if term == "Acin":
@@ -3023,7 +3394,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#detail .symbol")).to_have_text("RingResult.six_gap")
     goto("literature/4")
     expect(find(".paper-note h3").first).to_be_visible()
-    print("PASS: 47 literature guides, 141 sources, title and author search, ring proof", flush=True)
+    print("PASS: 48 literature guides, 146 sources, title and author search, ring proof", flush=True)
 
     goto("time?lab=reservoir")
     find('[data-reservoir-kind="grouped"]').click()

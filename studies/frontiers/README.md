@@ -6,7 +6,17 @@ A clock bit can make **one ordering identifiable** in a stationary system. This 
 
 ## Can observers intervene?
 
+**Private choices alone leave a stationary explanation.** A shared, hidden shift of the starting time preserves every conserving prediction. With separate clock and meter preparations, [a finite list of questions](QUESTIONS.md) decides whether any stationary state can reproduce every permitted conversation on the specified hardware. In the two-level example [two agreement rates](NEAREST.md) suffice.
+
+[One fixed test](FRONTIER.md) reaches the best possible detection probability for the two uniform entangled sources, even against joint adaptive competitors. The observers can keep the results in reversible memories. [Choose the levels and threshold](DESIGN.md) to see the six-level optimum and how the error falls with increasing dimension.
+
 [Start with two observers](LINK_RECORDS.md). They can choose what to do after receiving clocks, before comparing them with meters. Their combined answer rules out every stationary preparation under a specific restriction on what connects the two deliveries. Try [changing the two records](../../explainer/index.html#review/links), [moving one memory level](../../explainer/index.html#review/carrier) or [undoing the readings](../../explainer/index.html#review/return). The [proof map and check command](../formal/README.md#independent-interventions) cover these extensions separately from the original frontier inventory.
+
+### Verification of the internal interventions
+
+The later intervention proofs live under [studies/formal](../formal/), separately from the original supplement below. At the reversible-memory checkpoint the incremental compiler outputs for 318 intervention modules and 12 dependencies were imported together. The axiom and statement audit checked 1,898 intervention lemmas and theorems (2,075 including dependencies). All 23 intervention calculations reproduced their reference outputs. Replay against external imports alone checked 5,284 logical declarations. Two generated executable recursion helpers were excluded and their logical parent definitions checked.
+
+Lean generates three private matcher helpers twice when simplifying the same detector in different files. In one replay environment Lean drops their file prefixes for name lookup. The [replay tool](../../tools/FrontierReplay.lean) gives the second copies distinct names, keeps their types and bodies, and rejects any incoming references to the renamed declarations. This repairs a replay naming collision without changing the proofs. To reproduce with fresh project objects, use `python3 tools/verify_clock_interventions.py --jobs 3` from the repository root with the pinned Lean dependencies installed.
 
 ## Start with three labs
 
@@ -67,4 +77,4 @@ The supplement verifier accepts `--only lean` or `--only checks`. Use `--write` 
 
 The compiler uses Lean 4.24.0, the revisions recorded in [lake-manifest.json](../../papers/cycle-obstruction/formal/lake-manifest.json), `--trust=0` and warnings as errors. Sources receive separate module paths in a temporary directory. The [audit](../../tools/ProofAudit.lean) inspects all local constants and rejects axiom dependencies outside propositional extensionality, classical choice and quotient soundness. The [replay](../../tools/FrontierReplay.lean) checks local logical declarations over imported libraries. Compiler-generated executable recursors are counted separately. Every such entry must have its safe parent replayed.
 
-This is a separate joint import of the additions. The verifier checks named results against the [earlier inventory](../lean-audit.tsv) for collisions. It does not rebuild the 2,989 main inventory modules or the standalone Paper III extraction. A kernel check certifies implications in the encoded mathematics. Whether the hypotheses describe a physical reader, gravity or a history is a further question.
+This is a separate joint import of the additions. The verifier checks named results against the [earlier inventory](../lean-audit.tsv) for collisions. It does not rebuild the 3,335 main inventory modules or the standalone Paper III extraction. A kernel check certifies implications in the encoded mathematics. Whether the hypotheses describe a physical reader, gravity or a history is a further question.

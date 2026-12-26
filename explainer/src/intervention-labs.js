@@ -1,18 +1,21 @@
 // Interactive examples for the internal-observer studies. All presets are predictions.
 function interventionLab(route) {
-  const pages = ["links","pulses","pattern","decision","copies","pairing","carrier","return","relay","contact"];
+  const pages = ["questions","renew","accuracy","shared","links","pulses","pattern","decision","filters","copies","pairing","carrier","return","relay","contact"];
   const page = route.split("/")[1];
   if (!pages.includes(page)) return;
   const article = $(".manuscript",detail);
-  const nav = $("nav.resource-links",detail);
-  // Keep the story next to its example. All the other assessments follow the proof.
-  article.after(nav);
   const host = document.createElement("section");
   host.className = "intervention-lab";
   host.setAttribute("aria-labelledby", "trialTitle");
   host.id = page+"Lab";
   // Define the two deliveries and the readings before asking visitors to choose labels.
-  const anchor = ["links","pulses","pattern"].includes(page) ? $("table",article)?.closest(".table-wrap") || $("table",article) : page==="decision" ? $$("p",article)[3] : null;
+  const anchor = page==="questions" ? $$("p",article)[3] :
+    page==="renew" ? $$("p",article)[3] :
+    page==="accuracy" ? $$("p",article)[1] :
+    ["links","pulses","pattern","shared"].includes(page) ?
+    $("table",article)?.closest(".table-wrap") || $("table",article) :
+    page==="decision" ? $$("p",article)[3] :
+    page==="filters" ? $("ol",article) : null;
   (anchor || $("p",article)).after(host);
   const get = s => $(s,host), all = s => $$(s,host);
   const pc = n => +(n*100).toFixed(2)+"%";
@@ -40,6 +43,197 @@ function interventionLab(route) {
     const set = key => { choose("mode",key); update(cases.find(row=>row[0]===key)); };
     all("[data-mode]").forEach(b=>b.onclick=()=>set(b.dataset.mode));
     set(initial);
+  }
+
+  if (page==="questions") {
+    const cases=[["bell","Proposed pairs"],["separate","Separate stationary pairs"],
+      ["shared","Shared starting phase"]];
+    const labels=["LL","LH","HL","HH","A","B"];
+    host.innerHTML=heading("Look for the two changing answers",
+      "Each cell gives the chance of agreement, in percent. Lina picks a row and Max picks a column. Compare the outlined cells as you change how their equipment was prepared.")+
+      tabs("Preparation of clocks and meters",cases)+
+      `<div class="rate-grid" role="table" aria-label="Percent agreement by Lina’s row and Max’s column">
+        <div role="row"><span role="columnheader">%</span>${labels.map(v=>`<span role="columnheader">${v}</span>`).join("")}</div>
+        ${labels.map((v,i)=>`<div role="row"><span role="rowheader">${v}</span>
+          ${labels.map((_,j)=>`<b role="cell" data-row="${i}" data-col="${j}"></b>`).join("")}</div>`).join("")}
+      </div>
+      <p class="trial-hint">L means low and H means high, clock first and meter second. A and B compare LH with HL at two different phases. The total energy of those alternatives is equal.</p>
+      ${outcome("menuVerdict")}
+      <p class="trial-hint">The second tab shows one separate stationary input. The proof in this article excludes all such independent inputs from an exact fit. Tab three permits a correlation between suppliers.</p>`;
+    presets(cases,([key])=>{
+      // In the site basis both pairs together give (1/2) sum_x |x,x>.
+      // Matched diagonal buttons see 1/4. The two opposite quadratures
+      // have signed correlation 1/2 if the LH–HL term is retained.
+      all(".rate-grid b").forEach(cell=>{
+        const i=+cell.dataset.row, j=+cell.dataset.col;
+        const changed=i>=4 && j>=4 && i!==j;
+        const chance=i===j && i<4 ? 62.5 : changed && key!=="separate" ? 75 : 50;
+        cell.textContent=String(chance);
+        cell.dataset.value=chance;
+        cell.classList.toggle("marked",changed);
+        cell.setAttribute("aria-label",`Lina ${labels[i]}, Max ${labels[j]}, ${chance}% agreement`);
+      });
+      const [title,body]={
+        bell:["75% on A–B and B–A","Both clocks share a superposition of low and high. The two meters share a second one. The two suppliers prepare their pairs independently."],
+        separate:["Two cells fall to 50%","The suppliers erase the phase of each pair independently. The low and high populations are unchanged. The two highlighted correlations disappear."],
+        shared:["All 36 rates match the proposed pairs","The suppliers forget one common time shift. Their joint state is stationary. No allowed follow-up conversation can reveal the difference on this equipment."]
+      }[key];
+      tell("menuVerdict",title,body);
+    },"bell");
+    return;
+  }
+
+  if (page==="renew") {
+    const cases=[["independent","Proposed pairs"],["planned","Prearranged switches"],["outside","Hidden link"]];
+    const timing=[["none","Skip the writer"],["now","Read immediately"],["end","Read at the end"]];
+    const memory=[["blank","Blank"],["classical","Unknown position"],["coherent","Uniform superposition"]];
+    host.innerHTML=heading("Can a stationary imitation survive?",
+      "Lina and Max each have a three-level clock, a meter and a switch with six positions. A writer stores a first reading of each switch in a memory. Next each switch controls a turn. Both people compare their clocks with their meters.")+
+      `<h3>1. How was the test prepared?</h3>`+tabs("Input and hidden paths",cases)+
+      `<p id="renewSource" class="memory-note"></p><h3>2. When do they read the memories?</h3>`+
+      tabs("Memory timing",timing,"timing")+
+      `<section id="memoryControls"><h3>3. How do the memories start?</h3>`+
+      tabs("Starting positions",memory,"pointer")+
+      `<p id="renewMemory" class="memory-note"></p></section>
+      <div class="count-band">
+        <span>Both use 0<br>and say yes<b id="renewHigh"></b></span>
+        <span>Both use 1<br>and say yes<b id="renewLow"></b></span>
+        <span>All other<br>trials<b id="renewOther"></b></span>
+      </div>
+      <p class="trial-hint">Expected counts per 972 trials. All first readings count. Actual results fluctuate.</p>
+      ${outcome("renewVerdict")}
+      <p class="trial-hint"><a href="#review/memories">Why a quantum memory can defeat the test →</a></p>`;
+    const state={mode:"planned",timing:"end",pointer:"blank"};
+    function show(){
+      for (const [key,v] of Object.entries(state)) choose(key,v);
+      const skipped=state.timing==="none";
+      const working=!skipped && state.pointer!=="coherent";
+      const changed=state.mode==="planned" && working;
+      get("#memoryControls").hidden=skipped;
+      get("#renewSource").textContent={
+        independent:"Both pairs are prepared independently, as are the initial switch labels. No hidden connection.",
+        planned:"The supplier has correlated the switches with the clocks and links in advance. The switches cover every link to the meters.",
+        outside:"The clocks and meters share a phase outside the turns. The choices are genuinely independent."
+      }[state.mode];
+      get("#renewMemory").textContent={
+        blank:"Each memory starts at zero. The writer records the first result faithfully.",
+        classical:"The unknown old positions shift the written labels. The final settings are still fresh, even if the old positions were correlated.",
+        coherent:"An equal superposition stays unchanged when shifted. The writer leaves the switches alone. Reading the memory gives random labels."
+      }[state.pointer];
+      get("#renewHigh").textContent=changed ? 1 : 3;
+      get("#renewLow").textContent=changed ? 1 : 0;
+      get("#renewOther").textContent=changed ? 970 : 969;
+      if (state.mode==="independent") {
+        tell("renewVerdict","The proposed signal survives","The two counts differ. The starting switch labels were already independent. The timing of the memory reading does not affect these predictions.");
+      } else if (state.mode==="outside") {
+        tell("renewVerdict","A stationary explanation still fits","Even perfectly independent settings cannot remove the prior correlation outside the turns. This source reproduces the whole prediction.");
+      } else if (changed) {
+        tell("renewVerdict","The imitation loses the difference","This stationary input predicts one hit in each column. Every stationary input with fresh settings and all links controlled predicts equal rates. Reading early gives no extra evidence.");
+      } else {
+        tell("renewVerdict","The imitation reproduces the difference",skipped ?
+          "The supplier’s original plan survives. Try using the writer with blank memories." :
+          "Neither writer has changed the prearranged switches. The recorded positions look random, but the settings still follow the supplier’s plan.");
+      }
+    }
+    for(const key of Object.keys(state)) all("[data-"+key+"]").forEach(b=>b.onclick=()=>{
+      state[key]=b.dataset[key];
+      show();
+    });
+    show();
+    return;
+  }
+
+  if (page==="shared") {
+    const cases=[2,3,4,5,6].map(n=>[String(n),n+" levels"]);
+    host.innerHTML=heading("How many values can the suppliers share?",
+      "Both observers independently choose a setting. Look at the cases where their settings match. The bars show the predicted chance of two yes answers over one cycle, scaled to the peak.")+
+      tabs("Clock levels",cases)+
+      `<div id="sharedCurve" aria-label="Double-yes probability by common setting"></div>
+      <div class="trial-checks">
+        <div>At the peak <strong id="sharedPeak"></strong></div>
+        <div>Sum of the other rates <strong id="sharedRest"></strong></div>
+        <div>Difference <strong id="sharedMargin"></strong></div>
+      </div>
+      <label for="sharedCount">Shared values allowed <output id="sharedSize"></output></label>
+      <input id="sharedCount" type="range" min="1" max="5" step="1" value="4">
+      ${outcome("sharedVerdict")}
+      <p class="trial-hint">The peak appears twice in the full scan of <b id="sharedOptions"></b> choices each. Any window of one cycle containing a peak has the same total. The bound concerns true probabilities. It does not include sampling error.</p>`;
+    const count=get("#sharedCount");
+    function draw(m){
+      const r=2*m-1;
+      count.max=r;
+      count.value=r-1;
+      get("#sharedOptions").textContent=2*r;
+      const data=Array.from({length:r},(_,j)=>{
+        const angle=Math.PI*j/r;
+        return j===0 ? 1/(m*m) : (Math.sin(m*angle)/Math.sin(angle))**2/m**4;
+      });
+      get("#sharedCurve").innerHTML=data.map((v,j)=>
+        `<span aria-label="Setting ${j}, ${pc(v)}" title="Both choose ${j} · ${pc(v)}">
+          <i style="height:${100*v/data[0]}%"></i><b>${j}</b></span>`).join("");
+      const rest=data.slice(1).reduce((a,b)=>a+b,0);
+      get("#sharedPeak").textContent=pc(data[0]);
+      get("#sharedRest").textContent=pc(rest);
+      get("#sharedMargin").textContent=pts(data[0]-rest);
+      count.oninput=()=>{
+        const k=+count.value;
+        get("#sharedSize").textContent=k+" of "+r;
+        if(k<r){
+          tell("sharedVerdict","At least one rate must differ",
+            "A stationary source with this budget cannot reproduce the peak and its neighbors. It misses a rate by at least 1/"+(r*m**3)+" (about "+(100/(r*m**3)).toPrecision(3)+" percentage points). This guarantee applies to every smaller budget too.");
+        }else{
+          tell("sharedVerdict",r+" shared values suffice",
+            "A uniform draw from "+r+" starting phases reproduces all answers, including unequal settings, on the same equipment. The source needs a connection outside the controls. Keeping a readable record of the draw inside the stationarity test changes the rules.");
+        }
+      };
+      count.oninput();
+    }
+    presets(cases,([n])=>draw(+n),"3");
+    return;
+  }
+
+  if (page==="accuracy") {
+    const powers=[["4","75%"],["10","90%"],["100","99%"]];
+    const budget=Array.from({length:17},(_,i)=>128*2**i);
+    const fmt=x=>x.toLocaleString("en-US");
+    const percent=x=>(100*x).toPrecision(3)+"%";
+    host.innerHTML=heading("How much evidence can a batch give?",
+      "Keep one private choice per person across the batch. The aim is to recognize the proposed source often and accept a stationary imitation as rarely as possible. Assume all connections are controlled.")+
+      `<h3>Minimum chance of accepting the proposed source</h3>`+
+      tabs("Detection probability",powers)+
+      `<label for="budgetIndex">Clock pairs available <output id="budgetN"></output></label>
+      <input type="range" min="0" max="${budget.length-1}" value="4" id="budgetIndex">
+      <div class="trial-checks">
+        <div>Settings per observer <strong id="budgetS"></strong></div>
+        <div>Clock pairs used <strong id="budgetUsed"></strong></div>
+        <div>Meter pairs used <strong id="budgetMeters"></strong></div>
+      </div>
+      <h3>How often can a stationary source pass?</h3>
+      <div id="riskBars"></div>
+      ${outcome("budgetVerdict")}
+      <p class="trial-hint">The first figure is a lower bound on the worst-case risk of any permitted test at this power. The second is a ceiling for one specific construction. Both percentages are rounded. The gap between the bounds is open.</p>`;
+    const slider=get("#budgetIndex");
+    presets(powers,([n])=>{
+      const r=+n;
+      slider.min=budget.findIndex(N=>N>=32*r);
+      slider.value=Math.max(+slider.min,+slider.value);
+      slider.oninput=()=>{
+        const N=budget[+slider.value], s=Math.floor(Math.sqrt(N/(8*r)));
+        const used=8*r*s*s, floor=(1-1/r)/(4*Math.sqrt(N)), cap=(2*s-1)/(s*s);
+        get("#budgetN").textContent=fmt(N);
+        slider.setAttribute("aria-valuetext",fmt(N)+" clock pairs");
+        get("#budgetS").textContent=fmt(s);
+        get("#budgetUsed").textContent=get("#budgetMeters").textContent=fmt(used);
+        // Percent labels are calculated separately so very small nonzero risks never round to zero.
+        get("#riskBars").innerHTML=[["Unavoidable risk",floor],["Constructed test ceiling",cap]].map(
+          ([label,x],i)=>`<div class="trial-bar${i?" other":""}"><span>${label}</span><b>${percent(x)}</b>
+            <div class="guide-track"><i style="width:${x*100}%"></i></div></div>`).join("");
+        tell("budgetVerdict", cap<1-1/r ? "A guaranteed separation" : "The conservative guarantees touch",
+          "The test uses "+fmt(2*r*s*s)+" rounds of four comparisons. A stationary source can pass at most "+fmt(2*s-1)+" times in "+fmt(s*s)+" on average. The smallest budget shown depends on the detection probability. No finite batch makes the risk zero.");
+      };
+      slider.oninput();
+    },"4");
+    return;
   }
 
   if (page==="links") {
@@ -108,6 +302,64 @@ function interventionLab(route) {
     get("#linkNext").onclick=()=>{ at++; refresh(); };
     get("#linkReset").onclick=()=>reset(4);
     presets(cases,([n])=>reset(+n),"4");
+  }
+
+  if (page==="filters") {
+    const cases=[["ideal","Proposed source"],["joint","Prearranged choices"],
+      ["fresh","Fresh choices"],["outside","Unchecked link"]];
+    const checks=[["none","Skip checks"],["now","Read flags first"],["later","Read flags last"]];
+    host.innerHTML=heading("Which explanation survives the checks?",
+      "Give each person a three-level clock and six choices. Count a hit only when both people pick the specified number and both say yes.")+
+      '<h3>1 · Select the input</h3>'+tabs("Source and connections",cases)+
+      '<p id="sourceStory"></p><h3>2 · Check both choice registers</h3>'+
+      tabs("When to check the flags",checks,"checktime")+
+      `<div class="filter-counts">
+        <h3>Expected counts in 34,992 trials</h3>
+        <div class="trial-checks">
+          <div><span>Checks failed</span><strong id="filterFail"></strong></div>
+          <div><span>Both chose 0 and said yes</span><strong id="filterHigh"></strong></div>
+          <div><span>Both chose 1 and said yes</span><strong id="filterLow"></strong></div>
+          <div><span>All other trials</span><strong id="filterOther"></strong></div>
+        </div>
+        <div class="filter-line" id="filterShown"></div>
+      </div>
+      ${outcome("filterVerdict")}
+      <p class="trial-hint">These are exact expectations, with no data collected. The total makes all four counts whole numbers. It is not a required sample size.</p>
+      <p class="trial-hint"><a href="#review/sixinputs">See what a five-part check can miss →</a></p>`;
+    const stories={
+      ideal:"The two clocks share a quantum state. The meters share another, prepared independently. Both choice registers start in pure, uniform superpositions.",
+      joint:"The source is stationary. It supplies both choices and both meters. Every five of its six inputs look just as they would with fresh classical labels. Only the full input reveals the correlation.",
+      fresh:"Keep the same clocks and links as the prearranged source, but supply fresh choice registers in pure superpositions. The clocks and links together are still stationary.",
+      outside:"The choices are fresh, but the meters already share correlations with the clocks and are beyond the controls. A stationary preparation on this hardware can imitate all the answers."
+    };
+    let source="joint", when="now";
+    const count=n=>n.toLocaleString("en-US");
+    function showFilters(){
+      const checking=when!=="none", checked=checking && source==="joint";
+      const constant=checked || source==="fresh";
+      const total=34992, fail=checked?total*35/36:0;
+      const hits=(total-fail)/(36*(constant?27:9)), other=constant?hits:0;
+      get("#sourceStory").textContent=stories[source];
+      get("#filterFail").textContent=checking?count(fail):"No check";
+      get("#filterHigh").textContent=count(hits);
+      get("#filterLow").textContent=count(other);
+      get("#filterOther").textContent=count(total-fail-hits-other);
+      get("#filterShown").textContent=when==="later"?"All flags and answers are read together at the end.":
+        checking?"Flags are read before the turns. Any failure counts as a loss.":"The registers control the turns without a check.";
+      const result=source==="outside"?["A stationary explanation survives.",
+          "The checks can secure the choices. They cannot control a connection the observers cannot reach."]:
+        source==="ideal"?["The proposed signal survives.","The two shared settings have different rates. With both checks and all links covered, no stationary input could do this."]:
+        source==="fresh"?["The signal disappears.",
+          "A common turn has no effect. Both settings give the same count, with or without checks."]:
+        checking?["The prearranged source fails.",
+          "It fails at least one check in 35 out of every 36 trials on average. The two hit counts are equal. Switching when the flags are read makes no difference."]:
+          ["The imitation matches the proposed source.",
+          "This stationary preparation reproduces all the answers when the observers trust the labels. Check the registers to separate the two explanations."];
+      tell("filterVerdict",...result);
+    }
+    all("[data-checktime]").forEach(b=>b.onclick=()=>{when=b.dataset.checktime;choose("checktime",when);showFilters();});
+    choose("checktime",when);
+    presets(cases,([key])=>{source=key;showFilters();},"joint");
   }
 
   if (page==="pattern") {

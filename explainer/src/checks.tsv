@@ -137,3 +137,21 @@ time	check_clock_decision	3,11,12,13	Compute the four-comparison pass probabilit
 time	check_clock_phase_cost	3,11,12,13	Check the complete stationary channel for mixed sources and repeated Bell pairs, including its action on unused inputs.
 time	check_clock_pattern	3,11,12,13	Compute both binary outcomes at each site and check the outside phase criterion by independent complex matrix ranks.
 time	check_clock_budget	3,11,12,13	Enumerate every smaller set of labels through nine clock levels, check all the meter isometries and compare their average to the predicted optimum.
+time	check_clock_sealed	3,11,12,13	Compare all six reduced states for the correlated source and an independent reference. Check complete four-outcome predictions under the two prescribed local controls.
+time	check_clock_filters	3,11,12,13	Apply the two local flag gates to 330 inputs, including entangled states, and verify the full scored distribution against early projection.
+time	check_clock_audit	3,11,12,13	Compare the two-test limit to the largest eigenvalue on a stationary energy shell and verify all 105 examples achieving equality.
+time	check_clock_renew	3,11,12,13	Two complementary measurements give uniform settings on every branch and change the prearranged three-level imitation.
+time	check_clock_evidence	3,11,12,13	Check stationary likelihood bounds with degeneracies and Bell sources from 1 through 704 pairs.
+time	check_clock_accuracy	3,11,12,13	Count the two measured quadratures without sampling and check 40,000 integer budgets for the fixed-power Bell test.
+time	check_clock_pointer	3,11,12,13	Test reversible memory writers and two stationary imitations with perfectly random control registers.
+time	check_clock_seed	3,11,12,13	Test the exact classical coordination cost and the error bound in a phase scan with two independent internal switches.
+time	check_clock_questions	3,11,12,13	Recover every visible entry, test the error bound on adaptive records and compare 36 rates for two pairs.
+time	check_clock_nearest	3,11,12,13	Compare two errors against stationary explanations. Check both reversed cells and the sharp noise threshold on 32 mixed products and a pair of Bell states.
+time	check_clock_frontier	3,11,12,13	Construct the local Fourier readout on seven pairs of spectra. Compare stationary inputs, common shifts and the exact detection curve.
+time	check_clock_matching	3,11,12,13,14	Enumerate the local relay rules, recover contact classes from physical cells and compare lamp patterns in the six-cell pair.
+time	check_clock_pair_phase	3,11,12,13,14	Find the two zero modes from four flags and compare single-bank, ordered and coherent two-pair measurements across nine biases.
+time	check_clock_overlap	3,11,12,13,14	Check the signed detector for all settings through eight cells and diagonalize every pointer block through four cells.
+time	check_clock_stacks	3,11,12,13,14	Enumerate aligned stacks on two through nine cells. Check the probability and spectral examples on two different five-bit systems.
+time	check_clock_contacts	3,11,12,13,14	Enumerate the local gain and diagonal tests, check reconstruction ranks, compare stationary waves and solve the two-loop example independently.
+time	check_clock_design	3,11,12,13	Enumerate ordered energy grids, compare multiplicities and confirm the minimax cutoff for every size from one to 24 in each lab.
+time	check_clock_pads	3,11,12,13,14	Enumerate the original physical bits, all possible two-cell differences, joint reports and the shortest windows that recognize legal flag pairs.
