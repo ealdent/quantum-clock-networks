@@ -459,6 +459,99 @@ Lean --trust=0 -DwarningAsError=true
 'Rebuild.warm_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Rebuild.lowest_passes' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+[relativity/Spacetime.lean]
+'Spacetime.is_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spacetime.inner_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spacetime.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spacetime.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spacetime.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spacetime.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spacetime.zero_of_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spacetime.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spacetime.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spacetime.stay' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[relativity/Slice.lean]
+'Slice.dirac_within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.within_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.every_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.all_of_within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.spacetime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slice.stay' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[relativity/Covariance.lean]
+'Covariance.separate_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Covariance.covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Covariance.idle_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Covariance.relativity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Covariance.relativity_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Covariance.time_alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Covariance.no_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Covariance.at_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Covariance.event' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Covariance.polys_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Covariance.meeting_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Covariance.reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Covariance.no_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[relativity/Turn.lean]
+'Turn.respects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turn.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turn.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turn.reversed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turn.B_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turn.B_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turn.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turn.unseen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turn.still_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turn.relativity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[relativity/Newton.lean]
+'Newton.later_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Newton.sym_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Newton.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Newton.only_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Newton.one_time_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Newton.quantum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[relativity/Cone.lean]
+'Cone.same_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.to_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.same_for_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.before_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.agreed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.order_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cone.all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[relativity/Flat.lean]
+'Flat.jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.all_or_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.no_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.only_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.everything' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.never_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.light_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.newton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.comm1_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flat.one_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[relativity/Noncommuting.lean]
+'Noncommuting.minors_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noncommuting.all_differ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noncommuting.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noncommuting.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noncommuting.quiet_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noncommuting.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noncommuting.commutators_idle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noncommuting.never_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noncommuting.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noncommuting.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noncommuting.steady' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Noncommuting.line_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 [gauge/check.py]
 one-tick laws on three readings: 46656 pairs, 18144 related by a frame, always exactly the pairs with conjugate loop products
 laws with trivial loop product carried to the law that does nothing: 36
@@ -630,6 +723,26 @@ PASS
    to first order in the quanta N of mode 1 the circle leaves 8 N (cos 2t - cos t)
    at the opposite point, N quanta in mode 1 leave 16 N (1 + 2N) / (1 + 8N)
    a squeezed mode, 1/3 of a quantum with pairing -2/3: something left over at all 79 points tried
+PASS
+
+[relativity/check.py]
+flat: the commutators in Flat.lean are those of 5 x 5 matrices acting on (t, x, y, z, 1)
+flat, c = 1: numbers of missing constraints found [0, 2, 3, 4, 5, 6, 7, 8, 9]; with the energy missing [3, 4, 5, 6, 7, 8, 9]
+flat, c = 3: numbers of missing constraints found [0, 3, 4, 5, 6, 7, 8, 9]; with the energy missing [4, 6, 7, 8, 9]
+flat, c infinite: numbers of missing constraints found [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]; with the energy missing [1, 3, 4, 5, 6, 7, 8, 9]
+flat: momentum, rotation and velocity are closed for c infinite, and generate the energy for c finite
+flat: Dirac's front, instant and point forms have 7, 6 and 6 of the ten free of interaction
+flat: with one direction of space, energy + momentum and velocity are closed: one of three is missing
+half-turns: with 1/c^2 = 1, four of them make a shift in time by 3
+half-turns: with 1/c^2 = 1/9, four of them make a shift in time by 1
+half-turns: with 1/c^2 = 0, four of them make a shift in time by 0
+half-turns: with c infinite, 400 random products of six of them leave the time alone
+events: 3 apart in time and 5 in space can be exchanged; 5 and 3 stay in order under 400 random moves
+spacetime: the identity behind the bound holds for 25 random choices of polynomial fields
+slice: Dirac's commutator is that of fields on spacetime, for 20 random choices
+slice: pushing by 1 and by a coordinate that is zero at the point moves the point within the slice
+qubits: exchange and joint rotations, four constraints with one interaction: 84 triples of readings in line
+qubits: XX, YX and Z do not commute and have two interactions; walking round a reading at sizes 1/40, 1/400, 1/4000 takes it from the middle to an end while all readings differ
 PASS
 
 [field/numerics.py]
@@ -870,4 +983,4 @@ F. what Liouville's equation leaves over, at the points (0, t)
    to first order in the quanta N of mode 1 it is 8 N (cos 2t - cos t)
 PASS
 
-PASS: 28 Lean files, 402 standard-only axiom reports, 13 exact calculation scripts, 4 floating-point scripts.
+PASS: 36 Lean files, 479 standard-only axiom reports, 14 exact calculation scripts, 4 floating-point scripts.

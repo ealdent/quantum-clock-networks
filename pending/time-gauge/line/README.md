@@ -79,7 +79,7 @@ Together with the order study this gives a definite answer for a definite class 
 
 So in this class "time emerges from quantum clocks" is neither simply true nor simply false. It is true exactly when the count is one.
 
-**General relativity.** Its Hamiltonian constraint holds at every point of space, so it is not one constraint but one for each point, and the readings of its clocks are known to form more than a line ("many-fingered time"). The count above is a finite and much simpler version of that situation. If it carries over, universal time should be absent for the reason in Result 2, while a single clock, which passes through one line of readings, would still have a time of its own. This is an expectation. The constraints of general relativity do not commute, there are infinitely many of them, and no theorem here covers them.
+**Relativity.** The constraints of general relativity do not commute, and there are infinitely many of them, so no theorem here covers them. The [relativity](../relativity/README.md) study does. There the count is never one: it is zero or at least the number of dimensions of space. So universal time is absent for the reason in Result 2. A single clock, which passes through one line of readings, still has a time of its own.
 
 ## Limits
 
@@ -87,7 +87,7 @@ So in this class "time emerges from quantum clocks" is neither simply true nor s
 - **Condition 3 is a real assumption.** It is where the constancy of the law comes from. The theorem shows what it is equivalent to. It does not say why nature should satisfy it.
 - **The descriptions are chosen in Result 3.** Conditions 1 and 2 are the same in every permitted description. Conditions 3 and 4 hold in some descriptions and not in others, so the theorem says that the law is $e^{-i\tau X}$ once suitable descriptions exist.
 - **Everything is local.** Results 2 and 3 are about readings near one another. In a finite system the differences come back at long range and ties appear. No bound for the range is given in general.
-- **Commuting constraints.** The part of Result 1 about sheets does not need this. The count does.
+- **Commuting constraints.** The proof of the count here uses this. It has since been extended to constraints that do not commute, if they contain their commutators ([Noncommuting](../relativity/Noncommuting.lean) `line_iff`).
 - **Two parts of finite size.** Two constraints that act on separate pairs of systems are covered by calling the first members one part and the second members the other.
 - **No passage.** All readings are present together in the constraint. What comes out is an order with durations and a law, and not a movement along it.
 - **Direction.** Nothing here tells the two directions apart. The [order](../order/README.md) study has the condition for that in the case of two two-level parts.
@@ -107,7 +107,7 @@ A wider [check](../prior/README.md) found no earlier statement of Result 2, and 
 - The sentence that $\Psi_k$ solves the $r$ constraints. Lean starts from the unitaries $e^{-ik\cdot X}$.
 - That what holds near the reading $k=0$ holds near every other. The change between two readings depends only on $k-l$ (`block`), so this is immediate.
 - That descriptions as in condition 4 exist for a given constraint.
-- Everything said about general relativity, and the reading of condition 3 as "nothing acts on the clock".
+- What is said about relativity, for which see the [relativity](../relativity/README.md) study, and the reading of condition 3 as "nothing acts on the clock".
 
 ## Files
 

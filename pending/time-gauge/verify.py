@@ -40,6 +40,14 @@ EXPECTED = {
     "line/Count.lean": 14,
     "sharp/Sharp.lean": 42,
     "rebuild/Rebuild.lean": 29,
+    "relativity/Spacetime.lean": 10,
+    "relativity/Slice.lean": 7,
+    "relativity/Covariance.lean": 13,
+    "relativity/Turn.lean": 10,
+    "relativity/Newton.lean": 6,
+    "relativity/Cone.lean": 8,
+    "relativity/Flat.lean": 11,
+    "relativity/Noncommuting.lean": 12,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -50,12 +58,19 @@ IMPORTS = {
     "line/Count.lean": ("line/Law.lean",),
     "sharp/Sharp.lean": ("field/Negativity.lean",),
     "rebuild/Rebuild.lean": ("field/Field.lean",),
+    "relativity/Slice.lean": ("relativity/Spacetime.lean",),
+    "relativity/Covariance.lean": ("relativity/Slice.lean", "line/Line.lean"),
+    "relativity/Turn.lean": ("line/Line.lean",),
+    "relativity/Newton.lean": ("relativity/Turn.lean",),
+    "relativity/Cone.lean": ("relativity/Turn.lean",),
+    "relativity/Noncommuting.lean": ("line/Count.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
 TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check.py",
          "jt/check.py", "parts/check.py", "cut/check.py", "field/check.py", "apart/check.py",
-         "order/check.py", "line/check.py", "sharp/check.py", "rebuild/check.py")
+         "order/check.py", "line/check.py", "sharp/check.py", "rebuild/check.py",
+         "relativity/check.py")
 FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuild/numerics.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
