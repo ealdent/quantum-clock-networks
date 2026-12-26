@@ -1004,6 +1004,19 @@ video { display:block; width:100%; max-height:70vh; aspect-ratio:16/9; border-ra
 .trial-outcome strong { display:block; color:var(--deep); font-size:1.03rem; line-height:1.4; }
 .trial-outcome p { margin:6px 0 0; font-size:.92rem; }
 .trial-bars, .trial-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:end; column-gap:26px; row-gap:6px; }
+.intervention-lab label.trial-toggle { justify-content:flex-start; line-height:1.4; }
+.pattern-key { display:flex; flex-wrap:wrap; gap:3px 18px; font-size:.86rem; margin:16px 0 8px; }
+.pattern-key span::before { display:inline-block; content:""; width:10px; height:10px; margin-right:6px; border-radius:2px; background:var(--sea); }
+.pattern-key span + span::before,#patternChart i+i { background:var(--rust); }
+#patternChart { display:flex; height:102px; gap:clamp(1px,.75cqi,6px); margin:8px 0 32px; }
+#patternChart div { flex:1; display:flex; align-items:end; justify-content:center; gap:1px; position:relative; background:#e0ece4; border-bottom:1px solid #809991; }
+#patternChart i { width:46%; max-width:42px; background:var(--sea); border-radius:3px 3px 0 0; }
+#patternChart b { position:absolute; top:105%; font:500 clamp(.75rem,2.5cqi,.86rem)/1 var(--sans); white-space:nowrap; }
+#patternLab .trial-checks div { flex-wrap:wrap; gap:1px 10px; }
+#spectrumTrial h3 { margin:0; font:550 1.4rem/1.2 var(--serif); }
+#spectrumTrial button { flex:1; }
+#trialPhases { accent-color:var(--rust); }
+#decisionRates { margin-top:18px; }
 #pairingLab .trial-fields > :last-child, #copiesLab .trial-fields > :last-child { grid-column:1/-1; }
 .trial-fields > :last-child input { accent-color:var(--rust); }
 .trial-checks { margin-top:12px; }
@@ -1038,6 +1051,7 @@ video { display:block; width:100%; max-height:70vh; aspect-ratio:16/9; border-ra
   .trial-outcome { padding:13px; }
   .link-cells { grid-template-columns:repeat(5,minmax(0,1fr)); }
   .trial-tabs button { flex:auto; }
+  #patternChart:has(div:nth-child(20)) { display:grid; grid-template-columns:repeat(10,1fr); grid-template-rows:repeat(2,90px); row-gap:30px; height:auto; }
 }
 @media (max-width:800px) {
   .link-lead { grid-template-columns:minmax(0,1fr); }

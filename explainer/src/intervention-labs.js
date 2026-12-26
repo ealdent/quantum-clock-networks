@@ -1,6 +1,6 @@
 // Interactive examples for the internal-observer studies. All presets are predictions.
 function interventionLab(route) {
-  const pages = ["links","pulses","copies","pairing","carrier","return","relay","contact"];
+  const pages = ["links","pulses","pattern","decision","copies","pairing","carrier","return","relay","contact"];
   const page = route.split("/")[1];
   if (!pages.includes(page)) return;
   const article = $(".manuscript",detail);
@@ -12,7 +12,7 @@ function interventionLab(route) {
   host.setAttribute("aria-labelledby", "trialTitle");
   host.id = page+"Lab";
   // Define the two deliveries and the readings before asking visitors to choose labels.
-  const anchor = ["links","pulses"].includes(page) ? $("table",article)?.closest(".table-wrap") || $("table",article) : null;
+  const anchor = ["links","pulses","pattern"].includes(page) ? $("table",article)?.closest(".table-wrap") || $("table",article) : page==="decision" ? $$("p",article)[3] : null;
   (anchor || $("p",article)).after(host);
   const get = s => $(s,host), all = s => $$(s,host);
   const pc = n => +(n*100).toFixed(2)+"%";
@@ -108,6 +108,133 @@ function interventionLab(route) {
     get("#linkNext").onclick=()=>{ at++; refresh(); };
     get("#linkReset").onclick=()=>reset(4);
     presets(cases,([n])=>reset(+n),"4");
+  }
+
+  if (page==="pattern") {
+    const cases=[["2","2 levels"],["3","3 levels"],["4","4 levels"],["6","6 levels"],["10","10 levels"]];
+    host.innerHTML=heading("How close can a stationary source get?",
+      "Give each person twice as many settings as clock levels. Compare the chance that both answer yes when they picked the same number. The source can use a hidden system that neither switch touches.")+
+      tabs("Levels in each clock and meter",cases)+
+      `<label class="trial-toggle"><input id="fullHidden" type="checkbox"> Allow as many hidden levels as clock levels</label>
+      <div class="pattern-key"><span>Independent pairs</span><span id="patternAlt"></span></div>
+      <div id="patternChart" role="img"></div>
+      <p class="trial-hint">Each column shows a shared setting number. Heights are relative to the highest probability for that clock size.</p>
+      <div class="trial-checks">
+        <div><span id="patternPeak"></span><strong id="peakRates"></strong></div>
+        <div><span>All other shared settings</span><strong id="restRates"></strong></div>
+      </div>
+      ${outcome("patternVerdict")}
+      <p class="trial-hint">The calculation assumes exact private controls. The smaller source is as close as possible for this one statistic. A real trial also needs a sampling error estimate.</p>`;
+    let m;
+    const fmt = x=>+(100*x).toFixed(4)+"%";
+    function compare() {
+      const d=m-1, fit=get("#fullHidden").checked, h=fit?m:d, high=1/(m*m);
+      const diff=fit?0:high/(1+d*d);
+      const top=high-diff, alt=h+" hidden level"+(h===1?"":"s");
+      const chart=get("#patternChart");
+      get("#patternAlt").textContent=alt;
+      chart.innerHTML=Array.from({length:2*m},(_,i)=>{
+        const isTop=i%m===0;
+        return `<div><i style="height:${isTop?100:0}%"></i><i style="height:${100*(isTop?top:diff)/high}%"></i><b>${i}</b></div>`;
+      }).join("");
+      chart.setAttribute("aria-label",`Shared choices from 0 to ${2*m-1}. At 0 and ${m}, independent pairs give ${fmt(high)} and the source with ${alt} gives ${fmt(top)}. Elsewhere they give zero and ${fmt(diff)}.`);
+      get("#patternPeak").textContent="Both choose 0 or both choose "+m;
+      get("#peakRates").textContent=fmt(high)+" vs "+fmt(top);
+      get("#restRates").textContent="0% vs "+fmt(diff);
+      if (fit) {
+        tell("patternVerdict","Every outcome can match.",
+          "With "+m+" suitably spaced hidden levels, a stationary source can reproduce even the cases where the settings differ. The source can choose its link energies and how to supply the meters.");
+      } else {
+        const denom=m*m*(1+d*d);
+        tell("patternVerdict","The closest fit misses by 1/"+denom+".",
+          "That’s about "+(+(100*diff).toFixed(4))+" percentage points. Any stationary source with at most "+alt+" must miss at least one of these probabilities by that much. This example misses all of them by exactly that amount.");
+      }
+    }
+    get("#fullHidden").onchange=compare;
+    presets(cases,([key])=>{m=+key;compare();},"3");
+
+    // A fixed three-level example isolates the distinction between size and spacing.
+    const place=$$("h2",article).find(h=>h.textContent.includes("wrong levels"));
+    if (place) {
+      const box=document.createElement("section");
+      box.className="intervention-lab";
+      box.id="spectrumTrial";
+      box.setAttribute("aria-labelledby","spectrumTrialHeader");
+      box.innerHTML=`<h3 id="spectrumTrialHeader">Try a three-level clock. Which hidden energies would work?</h3>
+        <p>Choose any subset of six integer energies for the hidden system. Each step of six gives the same phase. Assume twelve choices per person, enough to test all six energies.</p>
+        <div class="trial-tabs" role="group" aria-label="Hidden energies">${Array.from({length:6},(_,i)=>`<button type="button" data-tone="${i}" aria-pressed="${i%2===0}">${i}</button>`).join("")}</div>
+        ${outcome("toneVerdict")}`;
+      place.nextElementSibling.after(box);
+      const tones=$$("[data-tone]",box);
+      function spectrum() {
+        const on=tones.map(t=>t.getAttribute("aria-pressed")==="true");
+        tones.forEach((t,i)=>t.disabled=on[i] && on.filter(Boolean).length===1);
+        const triple=[[0,2,4],[1,3,5]].find(u=>u.every(i=>on[i]));
+        $("strong",box).textContent=triple?"A stationary explanation fits.":"The phases cannot match.";
+        $("#toneVerdict p",box).textContent=triple?
+          "Energies "+triple.join(", ")+" give three equally spaced phases. The source can leave other levels unused.":
+          "Try all three even numbers or all three odd numbers. At least one of these groups must be present.";
+      }
+      tones.forEach(t=>t.onclick=()=>{t.setAttribute("aria-pressed",String(t.getAttribute("aria-pressed")!=="true"));spectrum();});
+      spectrum();
+    }
+  }
+
+  if (page==="decision") {
+    const cases=[["2","2 choices"],["4","4 choices"],["8","8 choices"],["16","16 choices"],["64","64 choices"]];
+    host.innerHTML=heading("Can the answers identify the two choices?",
+      "Lina and Max each keep their number for a whole batch. A scorer reads the answers, learns the difference between the numbers, and checks which pair best explains the answers. A tie loses. All trials count.")+
+      tabs("Choices per person",cases)+
+      `<label for="trialRounds">Repeats of four comparisons<output id="roundCount" for="trialRounds"></output></label>
+      <input type="range" min="1" step="1" id="trialRounds">
+      <label for="trialPhases">Distinct phases outside the controls<output id="phaseCount" for="trialPhases"></output></label>
+      <input type="range" min="1" step="1" id="trialPhases">
+      <p class="trial-hint">One phase gives the same limit as full control. Extra hidden phases can help a stationary source.</p>
+      <div class="trial-bars" id="decisionRates"></div>
+      ${outcome("decisionVerdict")}
+      <div class="trial-buttons"><button type="button" id="decisionReset">Reset to the 99% target</button></div>
+      <p class="trial-hint">Numerical bounds for independent Bell pairs. The source being tested can coordinate its entire batch. The upper bound allows any joint detector and can overestimate what the actual detector can do.</p>`;
+    const rounds=get("#trialRounds"), phases=get("#trialPhases");
+    let m, logR;
+    const overlap=(p,q)=>Math.sqrt(p*q)+Math.sqrt((1-p)*(1-q));
+    function worstOverlap() {
+      // Two comparisons along each axis. Equal differences give sums of equal parity.
+      const rates=Array.from({length:2*m-1},(_,i)=>[Math.cos,Math.sin].map(f=>.5+f(Math.PI*i/m)/4));
+      let r=0;
+      for (let i=0;i<rates.length;i++) for(let j=i+2;j<rates.length;j+=2) {
+        const [a,b]=rates[i], [c,d]=rates[j];
+        r=Math.max(r,(overlap(a,c)*overlap(b,d))**2);
+      }
+      return r;
+    }
+    function judge(){
+      const n=+rounds.value,k=+phases.value;
+      const miss=(m-1)*Math.exp(n*logR);
+      const low=Math.max(0,1-miss), high=1-((m-k)/m)**2;
+      get("#roundCount").textContent=n;
+      get("#phaseCount").textContent=k;
+      get("#decisionRates").innerHTML=bars([["Bell pairs · at least",low],["Stationary · at most",high,true]]);
+      // Round the lower prediction down and the ceiling up. Never promise a perfect count.
+      const labels=all("#decisionRates b");
+      labels[0].textContent=Math.min(9999,Math.floor(10000*low))/100+"%";
+      labels[1].textContent=Math.ceil(10000*high)/100+"%";
+      const need=4*n;
+      const cost=need.toLocaleString("en-US")+" clock pairs and "+need.toLocaleString("en-US")+" meter pairs per batch. ";
+      const gap=miss<((m-k)/m)**2;
+      const title=gap?"The two ranges are separate.":k===m?"A stationary source can match every answer.":"These bounds overlap.";
+      const reason=k===m?"The hidden levels need suitable energies. The source may also choose how to prepare and deliver the meters.":
+        gap?(miss<1/(m*m)?"Even "+(m-1)+" hidden "+(m===2?"phase is":"phases are")+" insufficient. Exactly "+m+" suitable hidden levels can reproduce every answer.":
+          "A stationary source with this limit on hidden phases cannot reach the predicted pass rate."):
+        "This comparison alone cannot settle the question. Try more repeats or reduce the number of hidden phases.";
+      tell("decisionVerdict",title,cost+reason);
+    }
+    function start(){
+      const n=Math.ceil(Math.log(.01/(m-1))/logR);
+      rounds.max=2*n; rounds.value=n; phases.max=m; phases.value=1; judge();
+    }
+    rounds.oninput=phases.oninput=judge;
+    get("#decisionReset").onclick=start;
+    presets(cases,([key])=>{m=+key;logR=Math.log(worstOverlap());start();},"8");
   }
 
   if (page==="copies") {
