@@ -3073,3 +3073,6 @@ time	ClockInterveneCenter	3,11,12,13	Prove the dimension exclusion for imperfect
 time	ClockInterveneAlmost	3,11,12,13	Prepare a smaller globally stationary source and fully conserving meter delivery.	The source uses the upper clock labels.
 time	ClockInterveneProjection	3,11,12,13	Evaluate the two-yes statistic for the smaller source, including its lowest-meter branch.	All outcomes remain normalized.
 time	ClockInterveneBestTolerance	3,11,12,13	Prove the exact least maximum error of a smaller stationary explanation.	The optimum concerns the equal-setting coincidence probabilities.
+time	ClockInterveneTrace	3,11,12,13	A complex matrix of shifted amplitudes has squared trace at most the number of distinct phases times its squared Frobenius norm.	This is linear algebra with no probabilistic normalization.
+time	ClockInterveneLinear	3,11,12,13	Turns the amplitude inequality into a weighted constraint for any joint event in the stationary model. Convex combinations preserve it.	The number of phases is bounded per branch. Detector information cannot include leaked commands.
+time	ClockInterveneRandomize	3,11,12,13	The error floor applies to any finite lottery over physical sources with at most d hidden dimensions per draw.	The probability compared is the unconditional double click at each aligned setting. The lottery must be independent of settings.

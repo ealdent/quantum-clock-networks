@@ -39,7 +39,8 @@ const reviewLabels = {
   carrier:"Source memory", links:"Two-bit test", pulses:"Reversible switches", visibility:"Which clocks work?",
   copies:"Several copies", decision:"Reliable decisions", outside:"Hidden systems",
   register:"Exact hidden size",
-  pattern:"One pair"
+  pattern:"One pair",
+  budget:"Changing sources"
 };
 // A return in each arm uses that arm's own inverse. Both probabilities are
 // unconditional. Intersect the inequalities of PassageFit.noisy_region with [0,1].

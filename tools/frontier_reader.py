@@ -28,7 +28,7 @@ REVIEWS = {OUT / filename: route for filename, route in (
     ("CARRIER.md", "review/carrier"), ("LINK_RECORDS.md", "review/links"),
     ("PULSES.md", "review/pulses"), ("VISIBILITY.md", "review/visibility"),
     ("COPIES.md", "review/copies"), ("DECISION.md", "review/decision"),
-    ("OUTSIDE.md", "review/outside"), ("PHASE_COST.md", "review/register"), ("PATTERN.md", "review/pattern"),
+    ("OUTSIDE.md", "review/outside"), ("PHASE_COST.md", "review/register"), ("PATTERN.md", "review/pattern"), ("BUDGET.md", "review/budget"),
 )}
 
 
