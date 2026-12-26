@@ -2999,3 +2999,6 @@ time	ClockInterveneBandsFour	3,11,12,13	Use local remainders of scaled energy to
 time	ClockInterveneTenRungs	3,11,12,13	Show any two three-colorings of ten addresses have identical labels on sums differing by six.	Both colorings are fixed before the alternative is chosen.
 time	ClockInterveneFourValues	3,11,12,13	Prove optimality of four values in the worst case and factor the two interventions into separate writes.	One deterministic classical label per link.
 time	ClockInterveneReadLinks	3,11,12,13	Prove zero quarter-turn gap and the sharp worst and mean error floors against the independent target.	For four coarse labels the specified binary comparison is essential.
+time	ClockIntervenePulse	3,11,12,13	Factor a function of the whole handoff energy into two private reversible gates and prove exact invariance of the equal settings.	Requires accurate phases on all the specified energy levels.
+time	ClockInterveneSwitched	3,11,12,13	Commute the local clock turn through the meter delivery and prove identity of the output states.	Excludes a separate setting wire or prior correlations with the fresh input.
+time	ClockIntervenePulseLimit	3,11,12,13	Prove the sharp worst and average errors and give an explicit conserving channel for the target and a closest stationary model.	The time order of the deliveries is part of the setup.

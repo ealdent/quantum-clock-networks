@@ -9,6 +9,7 @@ We can test a narrower claim. Could a source that stays unchanged under its own 
 * [Start with no shared memory](PAIRING.md). No stationary source can give those rates if the meters really are independent of the clocks. A hidden connection can reproduce every answer.
 * [Allow a memory](CARRIER.md). We can say exactly which memory energies make that imitation possible. Two memories of the same size, even with the same energy gaps, can give opposite answers.
 * [Let each person mark one link](LINK_RECORDS.md). Two bits each suffice to block every stationary imitation at the handoff, even with arbitrarily large finite memory, **if those two links carry everything forward**. We prove the exact limit for this kind of local recording. One missed connection can bring the imitation back.
+* [Replace the records by reversible switches](PULSES.md). A phase turn on each clock and its link gives the same sharp separation. Nobody needs to read the link.
 
 **Why this still leaves passage open.** The test assumes that the observers get their clocks before their meters. The proposed preparation already supplies a phase relation. The test can expose that resource. It cannot explain where the sequence of deliveries came from.
 

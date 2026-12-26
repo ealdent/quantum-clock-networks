@@ -131,3 +131,4 @@ time	check_clock_return	3,11,12,13	Test hidden copies, random phases and a secon
 time	check_clock_handoff	3,11,12,13	Compare memory spectra and reconstruct the signal from two independent observers for two through four clock levels.
 time	check_clock_labels	3,11,12,13,14	Compare two reduced notebook states, test every local comparison and count optimal witness predictions on three to six cells. Repeat with uneven weights and a weak copy of the flags.
 time	check_clock_link_records	3,11,12,13	Test the four-value rule on two links, classify every trit encoding by its hidden gaps and compare 415 stationary preparations.
+time	check_clock_pulses	3,11,12,13	Compare local switch placements on mixed stationary inputs and measure the cost of admitting an unturned correlated source.

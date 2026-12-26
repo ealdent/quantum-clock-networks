@@ -82,6 +82,8 @@ The two hidden configurations allow a [stationary imitation for any chosen pair 
 
 The intervention makes a real difference to the competing explanations. With no marks, **the same energy-conserving machine** can reproduce all conserving tests on the delivered systems under either hypothesis. Even its retained memory can have the same marginal state. With marks, the independent target keeps its signal while the stationary source loses it. [The machine construction](../../explainer/index.html#proof/ClockNetwork.Intervene.Carrier.Layout.one_machine) specifies the fresh input port. The target supplies an independent meter pair. The stationary alternative uses an empty port and makes the pair from memory. The fresh port is outside the observers' readout.
 
+**A control experiment.** The [two-switch version](PULSES.md) gives the same gap without writing a memory value. It uses a reversible phase operation on each link and reuses the local setting at the clock. This separates the ability to test stationarity from the act of making a record.
+
 The target already has coherence between different energies. An unread measurement removes a way of imitating that coherence. Nothing here requires the measurement to create time. The test assumes two ordered deliveries, blank registers and the ability to intervene between them. For an alternative that asks what a reading leaves behind, [undo the first measurement](RETURN.md). For the general obstruction when the whole apparatus can be prepared jointly, see [the stationary replacement](CONTACT.md).
 
 ## Precedents and checks
