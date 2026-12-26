@@ -783,7 +783,7 @@ video { display:block; width:100%; max-height:70vh; aspect-ratio:16/9; border-ra
 /* The opening thought experiment keeps all four photos visible. */
 .opening { grid-template-columns:1.12fr 1fr; align-items:center; }
 .opening h1 { font-size:clamp(2.65rem,4.5vw,4.3rem); max-width:17ch; line-height:1.04; }
-.opening > *, .findings li > * { min-width:0; }
+.opening > *, .clock-findings li > * { min-width:0; }
 .album { padding:clamp(18px,2.1vw,32px); background:var(--panel); border:1px solid #c8d9d0; border-radius:16px; }
 .album h2 { font-size:clamp(1.7rem,2.2vw,2rem); margin:0; }
 .album p { color:#385254; font-size:.94rem; line-height:1.48; margin:10px 0 14px; }
@@ -803,11 +803,11 @@ video { display:block; width:100%; max-height:70vh; aspect-ratio:16/9; border-ra
 .album-result strong { color:var(--sea); font:500 1.96rem/1 var(--serif); }
 .album-result span { color:var(--sub); font-size:.84rem; }
 .album #photoLesson { min-height:3em; }
-.findings { padding:0; margin:26px 0 0; list-style:none; }
-.findings li { display:grid; grid-template-columns:1fr 1.55fr; gap:clamp(24px,4vw,70px); border-top:1px solid #c6d3cb; padding:24px 0; }
-.findings h3 { margin-top:8px; font-size:clamp(1.48rem,2vw,1.95rem); line-height:1.14; }
-.findings li p { margin:0 0 8px; font-size:.97rem; }
-.findings a { font-size:.9rem; font-weight:600; }
+.clock-findings { padding:0; margin:26px 0 0; list-style:none; }
+.clock-findings li { display:grid; grid-template-columns:1fr 1.55fr; gap:clamp(24px,4vw,70px); border-top:1px solid #c6d3cb; padding:24px 0; }
+.clock-findings h3 { margin-top:8px; font-size:clamp(1.48rem,2vw,1.95rem); line-height:1.14; }
+.clock-findings li p { margin:0 0 8px; font-size:.97rem; }
+.clock-findings a { font-size:.9rem; font-weight:600; }
 .advances .resource-links { align-items:center; margin:0; padding-top:4px; padding-bottom:34px; border-top:none; }
 .discoveries, .hero+.hero { margin-top:clamp(40px,5vw,72px); }
 @media (max-width:760px) {
@@ -816,7 +816,7 @@ video { display:block; width:100%; max-height:70vh; aspect-ratio:16/9; border-ra
   .album { margin-top:25px; }
   .album .photos { max-width:400px; margin-inline:auto; }
   .album #photoLesson { min-height:0; }
-  .findings li { grid-template-columns:1fr; gap:12px; }
+  .clock-findings li { grid-template-columns:1fr; gap:12px; }
 }
 @media (max-width:420px) {
   .snapshot { padding:2px; font-size:.63rem; }

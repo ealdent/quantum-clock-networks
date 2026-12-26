@@ -6,6 +6,31 @@ Three questions help separate the results. Can a reading reveal an order? Can th
 
 [Start with the reversible record experiment](REVIEW.md) for the most direct test of a proposed change at measurement. This comparison covers three complementary approaches.
 
+## What can the choice of measurement actually create?
+
+**A single four-step cycle can appear or disappear.** Imagine two dials, each marked in quarter turns. The first reader offers four possible turns of the pair. Apply the same rule repeatedly, one quarter turn on the first dial and half a turn on the second. That generates the complete set. A second reader offers two independent half turns. Every choice undoes itself on repetition. No one rule from that set generates all four choices.
+
+This is a concrete positive result about the **structure** of the inferred evolution. The measurement supplies the differences between the two sets. It gives no evidence of anything actually taking four steps. Here is the argument from the clock-record study.
+
+Take the same two clock bits and two probe bits for both readers. The zero-energy states of a penalty for each mismatched pair are spanned by $|a,b\rangle_C |a,b\rangle_S$. Encode every two-bit input linearly in that subspace. Read the clock in a basis of kets
+
+$$
+(|0\rangle+i^{-p}|1\rangle)\otimes (|0\rangle+i^{-q}|1\rangle)/2 .
+$$
+
+Choose the four pairs $(p,q)$ from either row below. In each row, any two kets differ by half a turn on at least one component, so they are orthogonal.
+
+* **One cycle.** $(0,0),(1,2),(2,0),(3,2)$.
+* **Two independent switches.** $(0,0),(2,0),(0,2),(2,2)$.
+
+Taking the inner product with the clock ket multiplies each probe amplitude by $i^{pa+qb}/2$. Thus every outcome has probability $1/4$ for every input, including inputs entangled with another system. The conditional operations compose by adding the pairs modulo four. The two sets are the cyclic group of order four and the Klein four-group. No change of names can turn one into the other. Ignoring the reading removes the same off-diagonal entries in both experiments.
+
+[Albrecht and Iglesias](https://arxiv.org/abs/0708.2743) and [Marletto and Vedral](https://arxiv.org/abs/1610.04773) discuss ambiguity in defining clocks. The useful distinction here is keeping the law, the clock and the named probes fixed while changing only the measurement basis. Choosing the phases is a physical resource. We cannot assume these two readers also obey the same independently prescribed shift symmetry.
+
+**Why this still permits a static explanation.** For any finite set of measurements producing positive subnormalized Choi matrices $J_{j|x}$ with a common sum $J$ for a channel, purify $J$. On its support, the operators $(J^{-1/2}J_{j|x}J^{-1/2})^\top$ form a measurement for each setting $x$. Here the transpose uses the purification basis. Measuring that register gives exactly the target matrices. With normalized Choi states, the input reference is maximally mixed, so the purification is the state of an isometric encoding $W$. The Hamiltonian $I-WW^\dagger$ makes its entire range stationary. This is a direct [channel steering](https://arxiv.org/pdf/1411.0397) construction. It allows an unrestricted Hamiltonian and one chosen reader per trial. Independent local interventions and the physical state of a device after readout impose additional constraints.
+
+The two examples above are written arguments. The finite arithmetic inside a reader and the claim that a physical process took place are separate issues.
+
 ## 1. A stationary system can pass several tests of chronology at once
 
 In the [three-lab experiment](../../processed/clock-emergence/Joint-test.md), the lamps look like independent fair coins. Reveal one bit about a shared dial and changing a switch can change which lamp answers go with that bit. The responses can pick out A before B before C. A separate set of quantum probes recovers the distances along the same line. Even a probe that appears to rotate at a steady rate can fit the inferred positions.
@@ -38,6 +63,24 @@ The [ring model](../../processed/jt-memory/README.md) adds matter, uses a [dimen
 [Markham and colleagues, Theorem 4](https://arxiv.org/pdf/0711.4286#page=7) already give Γ as the maximum trace distance under unrestricted rotations. The upper bound with the angle correction is also a short deduction from [Massey, Stojanoff and Zárate, Theorem 3.1](https://arxiv.org/pdf/2012.08471#page=14). For a relative rotation with phases in [−B, B] and B ≤ π/2, subtracting cos B times the identity leaves operator norm at most sin B without changing its commutator with the state.
 
 The distinctive claim is the gravitational phase limit together with a family of passive devices approaching it under additive material energies and the stated pressure restriction. The devices use a designed response to radius. A material path through spacetime and a choice of branch are already assumed.
+
+## 4. Does damage to a clock prove that a record exists?
+
+**No.** A clock can lose the same amount of interference in two setups, even though the material memory can tell the readings apart in only one of them. This is a useful control because both setups act identically on the clock, including on a clock initially correlated with a separate reference.
+
+Here is a finite example from the clock-record study. Use a memory of two qubits in state $\tau=(I+rZ)/2\otimes I/2$ for $0<r<1$, initially independent of the clock. The labels zero and one control identity and the following unitary, respectively. $X$ flips a bit, $Z$ changes the sign of the one component, and $0\le v<1$.
+
+$$
+U_\theta=vI+i\sqrt{1-v^2}\,(\cos\theta\, Z+\sin\theta\, X)\otimes Z .
+$$
+
+The clock keeps its label probabilities. Its interference term gets the multiplier $\operatorname{Tr}(\tau U_\theta)=v$ at every angle, since the second memory bit has zero average sign. Yet the trace distance between the two memory states is $r\sqrt{1-v^2}|\sin\theta|$. To check it, split into the two equally weighted blocks of the last $Z$. In either block, the transition amplitude between the first bit's two basis states has magnitude $\sqrt{1-v^2}|\sin\theta|$. The maximally mixed part is unchanged and the pure part contributes $r$ times this magnitude.
+
+Thus at angle zero the memory guesses the tick at chance. At a right angle it succeeds with probability $(1+r\sqrt{1-v^2})/2$ for equal priors. For example $v=0.6$ and $r=0.75$ give **50% versus 80%**. A reader with access to an additional purifying system is a different observer.
+
+[Englert](https://doi.org/10.1103/PhysRevLett.77.2154) gives the familiar upper tradeoff. [Zwolak, Quan and Zurek](https://arxiv.org/abs/0911.4307) and [García-Pérez and colleagues](https://arxiv.org/abs/1907.12447) already separate decoherence from information accessible in the environment. The value of the example here is as a control for a specific onset rule. It is a written calculation.
+
+A second caution concerns a four-reading calibration with conditional states $u,v,(u+v)/\sqrt 2,(u+iv)/\sqrt 2$ for orthogonal unit $u,v$. Their projectors span the Hermitian operators on the encoded qubit. If the entire exterior has the same reduced state on all four, the missing qubit information must be recoverable in the memory. The crucial precedents are the [four-state Gram matrix of Buscemi, Chiribella and D’Ariano](https://arxiv.org/pdf/quant-ph/0504195#page=3) and [Zhu’s no-hiding result for informationally complete sets, Theorem 1](https://arxiv.org/pdf/2010.07843#page=3). The exact implication follows from known results. How accurate and repeatable the readout can be while preserving a specified stationary sector is the more interesting question.
 
 ## What would change the assessment?
 

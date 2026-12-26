@@ -2,6 +2,8 @@
 
 **The main question is open.** A quantum clock can organize observations into a convincing story of change while the overall state stays fixed. We have a way to test one proposed rule for when a sequence becomes permanent. We have no demonstration that the act of reading creates the sequence.
 
+**What I would put forward for review.** The sharp cost of rejecting alternative histories is the most distinctive mathematical claim here about time. For an experiment, I would prioritize undoing a record with a control that disturbs the clock just as much while learning nothing from it. For a mathematical result outside clocks, the strongest candidate is the exact bound for information on a graph. The literature already contains evolution relative to a clock, experiments on indefinite order and interference lost when a path is recorded. The three specific claims below have to earn their significance beyond that background.
+
 ## The three most useful findings for the clock question
 
 **1. Try to undo a reading.** Imagine a clock says which of two places a signal visited first. Copy the reading twice. If the first readable record permanently chooses an order, reversing the two copying operations should leave an observable trace. Ordinary reversible quantum mechanics predicts complete recovery of interference if every copy is undone. That difference makes this the most promising experiment.
@@ -25,6 +27,18 @@ For the simplest illustration consider equally weighted routes with memory state
 3. Test the alternatives symmetrically. Recovery contradicts the stipulated irreversible rule. Failure to recover permits other explanations. If the same data fit a stationary apparatus with the permitted local contacts and choices, the data cannot distinguish the two descriptions.
 
 The missing mathematical step is to define those contacts and choices **without presupposing an external schedule**, then find a prediction separating the descriptions or prove they agree for every allowed test. This would settle an operational question even if the broader question of why there is time remained open.
+
+### Change the command without changing the sample
+
+A clock that selects photographs can make the **selected** group look different. A more useful test changes one private command, holds the source fixed, and counts every trial. Ask how often two detectors elsewhere give the same answer. Two fair bits can agree 74% of the time or 98% of the time while each, on its own, stays perfectly random. Looking at just one detector misses the entire effect.
+
+Here is the criterion for interpreting such a contrast. A fixed archive followed only by a local change of the command, with no subsequent contact, predicts one agreement probability for both commands. A trace-preserving local operation leaves the joint state of the two remote records unchanged. For an operation with matrices $K_i$ and a remote event $F$, its effective test is $\sum_i (K_i^\dagger K_i)\otimes F=I\otimes F$. In the numerical example any such prediction misses at least one arm by 12 percentage points. This is the standard no-signalling identity and an elementary midpoint bound.
+
+The crucial distinction is between **replacing** the command independently and **finding** a different command in a prepared archive. The latter can change what we infer even in a stationary description. If the command can propagate through actual contacts, ordinary dynamics can also explain a difference. To test the origin of time we still need two accounts that make different predictions with the same preparations, contacts and opportunities to read records.
+
+### Hold the disturbance fixed and vary the information
+
+Loss of interference alone does not tell us whether an observer learned the answer. [The matched memory example](CLOCK_PRIORITY.md) gives exactly the same observable clock behavior with and without an informative memory. This suggests a sharper control. Verify how often a separate reader can identify the tick, match the disturbance of the clock in both arms, and reverse **all** the interactions. Specify in advance whether the proposed onset of time depends on information available in the material memory, an inaccessible copy, or an actual readout. Each choice gives a different target for falsification.
 
 ## Did we answer another field’s open problem?
 
