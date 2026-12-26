@@ -29,7 +29,7 @@ Let the rest of the universe be a pair, $\mathcal H_1\otimes\mathcal H_2$, and l
 | The weight of the reading and the purity of the first part are unchanged. | `weight_local`, `purity_local` |
 | If two readings have different purity, no frames on the parts carry the two conditional vectors to one vector. | `not_still` |
 
-By the Schmidt decomposition, two vectors of a pair with the same entanglement spectrum are related by a unitary on each part. That step is standard and is not formalized here. With it the list is complete:
+By the Schmidt decomposition, two vectors of a pair with the same entanglement spectrum are related by a unitary on each part. That step is standard. It is not formalized in this folder. For complex matrices the [divisions](../divisions/README.md) note proves it in Lean ([Schmidt](../divisions/Schmidt.lean) `same_iff`). With it the list is complete:
 
 > Given a stationary vector, a dial and a division of the rest into two parts, the frames that respect all three leave the entanglement spectrum at every reading unchanged, and they can change everything else.
 
@@ -83,7 +83,7 @@ The orbit statement answers the question for any structure, not only parts. Only
 - **Two parts only.** With three or more parts the same proof makes the spectrum of every group of parts invariant. The complete list of invariants is not known in general.
 - **Pure vectors only.** Mixed states of the pair are not treated.
 - **Finite matrices.** The Lean statements are for finite matrices over a commutative ring with a conjugation. For a continuous dial the statement is applied at each reading, and questions of domain are not treated.
-- **Written only.** The completeness step, the claim about the freezing frame, the estimate of the rate and the remark on general structures.
+- **Written only.** The claim about the freezing frame, the estimate of the rate and the remark on general structures. The completeness step is written here and proved in Lean in the [divisions](../divisions/README.md) note, for complex matrices.
 
 ## Prior work
 

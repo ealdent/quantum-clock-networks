@@ -84,6 +84,12 @@ EXPECTED = {
     "matter/Filled.lean": 8,
     "matter/Swing.lean": 10,
     "matter/Tied.lean": 5,
+    "divisions/Gram.lean": 5,
+    "divisions/Schmidt.lean": 13,
+    "divisions/Family.lean": 10,
+    "divisions/Orbits.lean": 8,
+    "divisions/Kernel.lean": 8,
+    "divisions/Splits.lean": 9,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -133,13 +139,18 @@ IMPORTS = {
     "matter/Flow.lean": ("matter/One.lean", "broken/Sign.lean"),
     "matter/Swing.lean": ("matter/Cosmos.lean", "matter/Flow.lean"),
     "matter/Tied.lean": ("matter/Swing.lean",),
+    "divisions/Schmidt.lean": ("divisions/Gram.lean",),
+    "divisions/Orbits.lean": ("divisions/Schmidt.lean", "divisions/Family.lean"),
+    "divisions/Kernel.lean": ("divisions/Orbits.lean",),
+    "divisions/Splits.lean": ("divisions/Gram.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
 TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check.py",
          "jt/check.py", "parts/check.py", "cut/check.py", "field/check.py", "apart/check.py",
          "order/check.py", "line/check.py", "sharp/check.py", "rebuild/check.py",
-         "relativity/check.py", "spacetime/check.py", "broken/check.py", "matter/check.py")
+         "relativity/check.py", "spacetime/check.py", "broken/check.py", "matter/check.py",
+         "divisions/check.py")
 FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuild/numerics.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"

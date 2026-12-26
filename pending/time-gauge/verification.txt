@@ -692,19 +692,26 @@ Lean --trust=0 -DwarningAsError=true
 'Bundle.Tangent.make' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Bundle.Tangent.bar' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+[broken/Frame.lean]
+'Frame.L_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.gen_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.mix_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.still_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.spin_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.Steps.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.Steps.idle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frame.no_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 [broken/Motion.lean]
 'Motion.L_P' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Motion.L_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Motion.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Motion.com_z' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Motion.com_u' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Motion.gen_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 [broken/Wave.lean]
 'Wave.curved' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Wave.conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Wave.com_P' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Wave.still_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Wave.mix_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wave.free' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 [broken/Kept.lean]
 'Kept.obeys' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -731,6 +738,143 @@ Lean --trust=0 -DwarningAsError=true
 'Gap.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Gap.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Gap.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[matter/Vary.lean]
+'Vary.anything' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vary.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vary.numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[matter/One.lean]
+'One.differ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'One.closes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'One.only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'One.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'One.contained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'One.none_or_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[matter/Flow.lean]
+'Flow.halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flow.exchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flow.conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flow.time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flow.time_too' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flow.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flow.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Flow.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[matter/Energy.lean]
+'Energy.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Energy.moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Energy.einstein_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[matter/Expand.lean]
+'Expand.go_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Expand.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Expand.com_z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Expand.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[matter/Cosmos.lean]
+'Cosmos.roll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cosmos.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cosmos.mix_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cosmos.bend_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cosmos.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cosmos.conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cosmos.curved' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[matter/Filled.lean]
+'Filled.p_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filled.T_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filled.matter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filled.motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filled.ricci_is' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filled.einstein_is' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filled.generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Filled.stopped' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[matter/Swing.lean]
+'Swing.P_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swing.P_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swing.collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swing.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swing.kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swing.amounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swing.leads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swing.passes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swing.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swing.grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[matter/Tied.lean]
+'Tied.com_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tied.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tied.space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tied.must' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tied.tied' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[divisions/Gram.lean]
+'Gram.isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gram.inner_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gram.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gram.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gram.transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[divisions/Schmidt.lean]
+'Schmidt.trace_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.conj_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.trace_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.same_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.weight_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.emb_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.diag_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.diag_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.diag_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.antitone_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Schmidt.diag_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[divisions/Family.lean]
+'Family.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.norm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.base_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.span_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.ker_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.counted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Family.at_least_one' depends on axioms: [propext, Quot.sound]
+'Family.two_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[divisions/Orbits.lean]
+'Orbits.same_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbits.model_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbits.label_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbits.label_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbits.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbits.same_iff_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbits.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orbits.count_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[divisions/Kernel.lean]
+'Kernel.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.constraint_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.physical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.commutes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.unitary_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.transpose_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.local_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kernel.length' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[divisions/Splits.lean]
+'Splits.similar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Splits.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Splits.admissible_of_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Splits.product_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Splits.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Splits.constraint_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Splits.constraint_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Splits.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Splits.reach_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 [gauge/check.py]
 one-tick laws on three readings: 46656 pairs, 18144 related by a frame, always exactly the pairs with conjugate loop products
@@ -941,6 +1085,20 @@ random: 20 numbers describe the curvature at a reading, and for 12 random choice
 light: the interval is the only quadratic form that vanishes on all light rays
 lost: 5 idle constraints never close in 40 tries, and the 4 that keep a light ray do
 All checks passed.
+
+[matter/check.py]
+one more constraint: 2 free numbers with the shifts and 2 without. Together this is Dirac's equation
+expanding universe: Einstein's equations hold, with energy above zero. k = 3/2 has no pressure, k = 2 a third
+ten constraints: two states if the strengths follow the expansion, 4AB = H², and none otherwise
+one constraint: the state obeys Dirac's equation, and its whole weight stays the same
+weights: positive exactly along directions slower than light, and each part alone flows at the speed of light
+
+[divisions/check.py]
+orbits: 16 block shapes up to 4 by 4, the symmetries move a typical vector in 2mn - min(m,n) real directions
+count: 819 lists of up to three blocks, unit vectors minus orbits leave (B - 1) + sum(min(m,n) - 1)
+labels: 84 polytopes of labels, corners affinely independent, dimension equal to the count
+invariants: 27 vectors moved by exact unitaries keep the traces of all powers, 9 diagonal vectors give back their coefficients
+two levels each: count 1, labels 9/25, 16/25 and 1, 0 differ
 
 [field/numerics.py]
 A. the closed expression
@@ -1180,4 +1338,4 @@ F. what Liouville's equation leaves over, at the points (0, t)
    to first order in the quanta N of mode 1 it is 8 N (cos 2t - cos t)
 PASS
 
-PASS: 62 Lean files, 607 standard-only axiom reports, 16 exact calculation scripts, 4 floating-point scripts.
+PASS: 78 Lean files, 719 standard-only axiom reports, 18 exact calculation scripts, 4 floating-point scripts.
