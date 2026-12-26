@@ -16704,7 +16704,7 @@ One set of local constraints gives the exact recorded data without an evolution,
 * [See why passage remains undecided](../../explainer/index.html#emergence/766), [test a frozen receipt](../../explainer/index.html#emergence/767) and [count the cost of insisting on growth](../../explainer/index.html#emergence/769).
 * [Match the first score exactly](../../explainer/index.html#emergence/771) and [check how much of the memory is reliable](../../explainer/index.html#emergence/772).
 * [Try one fixed cell](../../explainer/index.html#emergence/773), [bound what another notebook can say](../../explainer/index.html#emergence/774) and [choose a sample size](../../explainer/index.html#emergence/775).
-* [Read all the signs together](../../explainer/index.html#emergence/776) to bound the reliability of a proposed past.
+* [Read all the signs together](../../explainer/index.html#emergence/776) to bound the reliability of a proposed past. [Remove the assumption about the lamps](../../explainer/index.html#emergence/777) and see what the resident alone can establish.
 * [Inspect the calculations](../../explainer/index.html#check/time/check_clock_resident) · [Check the single cell](../../explainer/index.html#check/time/check_clock_neighbour) · [Compare related work](../../explainer/index.html#literature/47)
 
 The [previous obstruction](../../explainer/index.html#emergence/756) concerned a notebook added to a system that must remain in its unique pure state. Put the notebook **inside** the system instead. Compare possible reports of the very same physical registers. Start without dates, a designated initial report or an instruction to write anything.
@@ -17231,7 +17231,7 @@ On six cells the original device gives an average of $3+1/\sqrt{2}$ plus signs p
 
 Assume the current flags obey the [one-fault rule](../../explainer/index.html#emergence/759). On each possible row the lit marks must give the specified lamp answers and the dark marks must obey the parity rule. The same assignment of hidden lamp values must make sense across patterns. The proposed other pattern must be legal for this comparison. It can give completely wrong answers. We make no assumption of a ground state, equal probabilities or an uncorrelated witness.
 
-This is stronger than the assumptions of the single-cell test. In particular the resident cannot verify the identity of an inaccessible lamp by reading that lamp directly. And measuring the signs takes the place of reading the flags. Any additional check of the ordinary answers uses different specimens.
+This is stronger than the assumptions of the single-cell test. In particular the resident cannot verify the identity of an inaccessible lamp by reading that lamp directly. The [next experiment](../../explainer/index.html#emergence/777) drops this assumption. And measuring the signs takes the place of reading the flags. Any additional check of the ordinary answers uses different specimens.
 
 ### How one count constrains all the rows
 
@@ -17259,10 +17259,78 @@ On six cells a mean plus rate of at least 61.7% gives $S\ge 1.404$. The chance o
 
 These limits concern a proposed receipt made available separately. The resident can still [reconstruct the poorer pattern](../../explainer/index.html#emergence/760) from its own marks and flags on any interior report. That reconstruction uses precisely what the separate witness lacked.
 
+**Files** [ClockResidentArray.lean](ClockResidentArray.lean) · [ClockResidentCycle.lean](ClockResidentCycle.lean) · [ClockResidentArc.lean](ClockResidentArc.lean) · [ClockResidentVariation.lean](ClockResidentVariation.lean) · [ClockResidentTotal.lean](ClockResidentTotal.lean) · [ClockResidentReceipt.lean](ClockResidentReceipt.lean) · [ClockResidentReadings.lean](ClockResidentReadings.lean)
+
+## 777. What if I cannot check the lamps?
+
+**All the resident's measurements can agree while a witness's best prediction changes.** On six cells, a witness reading the ordinary lamps can give a legal neighbour with probability **16.67%**. A different reading of the same hidden qubits raises this to **58.46%**. The second reading sacrifices the guarantee that the witness can still give the original lamp answers.
+
+### What is visible?
+
+Each flag says which lamps the resident can read. Decode the parity of the three data bits at each cell. Read that parity in the sum and difference basis, keeping the flags in their ordinary basis. Write `1` for a difference, or minus sign. The six flags $a$ and six parity signs $t$ are ordinary outcomes in this setting. A sign does **not** tell us whether a lamp is on.
+
+The [stationary device](../../explainer/index.html#emergence/761) gives each legal flag pattern and sign string the same probability. There are twelve legal patterns and 64 sign strings, for 768 equally weighted words. The two persistent bits per cell factor out after decoding.
+
+### Two readings outside the notebook
+
+* **Read the lamp values.** Every flag pattern is equally likely for every lamp word. Whatever legal pattern the witness names, [two of the twelve](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.honest) are one flag away.
+* **Read each lamp in the sum and difference basis.** If its flag is dark, the lamp is in the equal sum and always gives plus. If its flag is lit, the lamp and decoded parity give the same sign. So the hidden minus signs are [exactly the positions where the flag is lit and the visible sign is minus](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.hidden). Call this string $s$. The witness can see $s$ without seeing either $a$ or $t$ separately.
+
+The statement about an illuminated cell follows from the local parity rule. In the ordinary basis, lamp and parity are in the equal sum of `00` and `11`. Expressing both in the sign basis gives the equal sum of two pluses and two minuses. Lean [derives the amplitudes from the original rows](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.visible) and proves the [basis change preserves norms](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.unchanged).
+
+### An example the witness can work out
+
+For `010000` the lamp at position 2 gave minus. The second flag must be lit. There are 33 compatible words. Of those, 16 have flags `110000` and four have flags `111100`. Naming `111000` therefore earns credit as a neighbour on 20 of the 33. It takes only one minus sign to improve the odds. The other five plus signs leave their flags in doubt.
+
+The witness cannot use the same measurement to read both the source values and these signs. Even a resident able to test **the entire notebook at once** gets [exactly the same predictions](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.separation) with either choice outside. Every [linear combination of the visible amplitudes](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.observer) has the same squared norm after the unseen outcomes are summed out.
+
+The [earlier bound](../../explainer/index.html#emergence/776) required that the witness and the actual lamp values be readable together. The [next bound](../../explainer/index.html#emergence/778) requires only checks that can be made on the resident's side.
+
+**Files** [ClockResidentWalsh.lean](ClockResidentWalsh.lean) · [ClockResidentNotebook.lean](ClockResidentNotebook.lean) · [ClockResidentVerdict.lean](ClockResidentVerdict.lean)
+
+## 778. How much evidence of a poorer report can exist elsewhere?
+
+**A separate witness can correctly name a pattern with one fewer answer at most 364 times in 768**, about **47.40%**, under the six-cell checks below. The witness can attain this rate. This is a limit on evidence in other registers. An observer using its own marks can reconstruct the poorer report [every time on an interior pattern](../../explainer/index.html#emergence/760).
+
+### Three checks the resident can make
+
+Use the flag and the [parity sign](../../explainer/index.html#emergence/777) as the two local bits. The comparisons use different measurement settings on specimens with the same state. The resident has no access to the witness during these checks.
+
+1. Check the ordinary flags for a single failed bond. In the setting with flags and parity signs, require equal probability for every legal word. For six cells this is a check of all 768 frequencies in the ideal limit.
+2. When the flag is dark, test the difference of the two parity-sign alternatives at that cell. It should never occur. Equivalently the decoded parity of a dark cell should always be zero in its ordinary basis.
+3. When the parity sign is plus and the two neighbouring flags [enable the comparison](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.sensor), test the difference of the two flag alternatives. It should never occur either.
+
+Both difference tests are [local projections](../../explainer/index.html#proof/ClockNetwork.Resident.Law.projector). Their separate probabilities are nonnegative. A [zero sum](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.local_tests) therefore implies equal amplitudes on each tested pair **for every value of the remaining registers**, even though those registers went unread. These two tests need no addresses in a temporal sequence. The uniformity condition costs more data than a single local expectation.
+
+### Why those checks suffice
+
+Take any visible word and write down the positions where a flag is lit and the parity sign is minus. Keep just that string $s$.
+
+* The [dark-cell equalities](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.erase) let us replace all signs at dark cells by plus in the amplitude calculation.
+* The [flag equalities](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.extend) let us fill in every dark flag along legal comparisons with those plus signs. The string $s$ stays fixed.
+
+We arrive at the same all-lit representative for every word having that string. This proves a [necessary and sufficient description](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.iff_label). All amplitudes outside the notebook depend on the word only through $s$, with the same total weight for each word. Nothing needs to be physically replaced or filled in. This argument compares terms of one vector.
+
+### The best possible witness
+
+Give the witness $s$ itself. A candidate current pattern must have a lit flag at each minus position of $s$. If it does, each of its dark cells allows two visible signs. With $k$ lit flags that makes [$2^{n-k}$ words](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.possible). Otherwise the count is [zero](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.impossible).
+
+For each $s$, add the counts of the patterns on which the proposed guess would win. Use the highest total, then sum those maxima over $s$. A witness that receives anything less can only form a [weighted average of those scores](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.limit). Reading the lamp signs [attains the maximum](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.attain). This remains true if the witness has a large quantum register and optimizes its joint readout.
+
+| Claim about the proposed pattern | Best correct count out of 768 |
+| --- | --- |
+| It is the current pattern | [364](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.six_here) |
+| It is either legal neighbour | [449](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.six_near) |
+| It has exactly one fewer answer along a legal contact | [364](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.six_poorer) |
+
+Lean checks [all three limits](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.six) and proves the last condition is exactly [immediate inclusion of information](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.genuine). These are three separately optimized guesses. The [matrix calculation](../../explainer/index.html#check/time/check_clock_labels) checks all local comparisons, both hidden readings and the complete reduced state for three to six cells.
+
+Keep both ends of the range. There is no poorer neighbour at the empty notebook and there are two at the full one. A complete earlier notebook would also have to get the marks right. None of the three scores establishes that anyone occupied the guessed configuration.
+
 ### What would it take to establish a sequence of experiences?
 
 The three-answer resident has enough information to report “I remember knowing two, and I can tell you what I learned.” Everything in that sentence that concerns the **contents** of its notebook can be tested here. The claim “I was that two-answer observer” adds a connection between occasions. The same present evidence works when that connection runs the other way, or is absent.
 
 A theory of passage would have to say how that connection affects something the resident can check. A clock label, a correct reconstruction or a longer chain of memories alone leaves the [three accounts](../../explainer/index.html#emergence/766) available. Our operational definition of an observer covers what it can distinguish and report. It makes no assumption about whether a report is accompanied by conscious experience.
 
-**Files** [ClockResidentArray.lean](ClockResidentArray.lean) · [ClockResidentCycle.lean](ClockResidentCycle.lean) · [ClockResidentArc.lean](ClockResidentArc.lean) · [ClockResidentVariation.lean](ClockResidentVariation.lean) · [ClockResidentTotal.lean](ClockResidentTotal.lean) · [ClockResidentReceipt.lean](ClockResidentReceipt.lean) · [ClockResidentReadings.lean](ClockResidentReadings.lean)
+**Files** [ClockResidentGuards.lean](ClockResidentGuards.lean) · [ClockResidentFactor.lean](ClockResidentFactor.lean) · [ClockResidentLikelihood.lean](ClockResidentLikelihood.lean) · [ClockResidentOptimum.lean](ClockResidentOptimum.lean) · [ClockResidentSix.lean](ClockResidentSix.lean) · [check_clock_labels.py](check_clock_labels.py)

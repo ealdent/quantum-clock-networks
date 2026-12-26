@@ -74,10 +74,14 @@ In a single stationary state one report contains a complete reconstruction of an
 | [How reliable can a neighbour be?](../../explainer/index.html#emergence/774) | [Joint predictions](ClockResidentCell.lean) · [Local projection](ClockResidentLocalCheck.lean) · [Reduction](ClockResidentExtract.lean) · [All pairs](ClockResidentEveryPair.lean) · [Flag inference](ClockResidentAdjacent.lean) · [Optimal encodings](ClockResidentExtensions.lean) |
 | [What counts would distinguish them?](../../explainer/index.html#emergence/775) | [Rejection errors](ClockResidentNoise.lean) · [Verified answer](ClockResidentReliable.lean) · [Sharp examples](ClockResidentSharp.lean) · [Binomial thresholds](ClockResidentCounts.lean) |
 | [Can all cells be read together?](../../explainer/index.html#emergence/776) | [One setting](ClockResidentArray.lean) · [Squared differences](ClockResidentCycle.lean) · [Paths](ClockResidentArc.lean) · [Weight bounds](ClockResidentVariation.lean) · [Total sign](ClockResidentTotal.lean) · [Separate receipt](ClockResidentReceipt.lean) · [Rates](ClockResidentReadings.lean) |
+| [What if the lamps are untrusted?](../../explainer/index.html#emergence/777) | [Two bases](ClockResidentWalsh.lean) · [Observable equivalence](ClockResidentNotebook.lean) · [Exact comparison](ClockResidentVerdict.lean) |
+| [How often can a witness guess the poorer pattern?](../../explainer/index.html#emergence/778) | [Local tests](ClockResidentGuards.lean) · [Shared data](ClockResidentFactor.lean) · [Compatible words](ClockResidentLikelihood.lean) · [Optimal readout](ClockResidentOptimum.lean) · [Six-cell counts](ClockResidentSix.lean) |
 
 Run `python3 studies/formal/check_clock_resident.py` from the root with NumPy and SciPy. It checks the two three-cell devices on the full physical basis, tests the two possible descriptions of a receipt and computes the four- and six-cell probabilities from local matrices.
 
 Run `python3 studies/formal/check_clock_neighbour.py` with NumPy for the [single-cell comparison](check_clock_neighbour.py). It traces out the unused registers on rings of three through six cells and reproduces the [probability bounds and count thresholds](check_clock_neighbour.txt).
+
+Run `python3 studies/formal/check_clock_labels.py` to [change the hidden reading](check_clock_labels.py), compare the full notebook states and reproduce the [optimal counts](check_clock_labels.txt).
 
 ## Ring cost
 

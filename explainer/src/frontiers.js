@@ -684,9 +684,9 @@ function residentNeighbour(article) {
         <p><b id="neighbourVerdict"></b> <span id="neighbourWhy"></span></p>
       </div>
       <div class="memory-links"><a href="#emergence/776">Read all cells together</a>
-        <a href="#emergence/774">Check one pair</a>
+        <a href="#emergence/777">Try a witness’s guess</a>
         <a href="#emergence/775">How many specimens?</a>
-        <a href="#emergence/767">Could this date a receipt?</a></div>
+        <a href="#emergence/774">Check one pair</a></div>
     </section>`);
   const size = $("#neighbourCells"), error = $("#neighbourError");
   function paint() {
@@ -710,5 +710,80 @@ function residentNeighbour(article) {
   const reset = () => { size.value = "6"; error.value = "0"; paint(); };
   $("#neighbourReset").onclick = reset;
   size.onchange = error.oninput = paint;
+  reset();
+}
+
+// EMERGENCE 777. Condition on a witness's lamp signs. Count all visible
+// sign strings compatible with each legal current pattern.
+function residentGuess(article) {
+  const masks = ["000000","111111"];
+  for (let k=1;k<6;k++) masks.push("1".repeat(k)+"0".repeat(6-k),"0".repeat(6-k)+"1".repeat(k));
+  const count = a => a.split("1").length - 1;
+  const fits = (a,b,task) => {
+    if (task === "exact") return a === b;
+    return [...a].filter((x,i)=>x !== b[i]).length === 1 && (task === "either" || count(a) > count(b));
+  };
+  function solve(bits,task) {
+    const rows = masks.filter(a=>[...bits].every((x,i)=>x === "0" || a[i] === "1"))
+      .map(a=>({a,n:2**(6-count(a))})).sort((x,y)=>y.n-x.n);
+    const score = b => rows.reduce((t,{a,n})=>t+(fits(a,b,task)?n:0),0);
+    const best = Math.max(...masks.map(score));
+    return {rows, best, guesses:masks.filter(b=>score(b)===best), total:rows.reduce((t,x)=>t+x.n,0)};
+  }
+  const totals = {};
+  for (const task of ["exact","either","poorer"]) {
+    totals[task] = Array.from({length:64}, (_,s)=>solve(s.toString(2).padStart(6,"0"),task).best)
+      .reduce((a,b)=>a+b,0);
+  }
+  $("p",article).insertAdjacentHTML("afterend", `
+    <section class="echo resident-test guess-test" aria-label="Guess a pattern using only lamp signs">
+      <div class="echo-top"><strong>What can the witness tell?</strong><button id="labelReset">Reset</button></div>
+      <label>Give credit for<select id="labelTask">
+        <option value="either">Either legal neighbour</option>
+        <option value="poorer">One fewer answer</option>
+        <option value="exact">The current flags</option>
+      </select></label>
+      <p class="memory-key">Try a reading of the six hidden signs. Each minus requires a lit flag. A plus alone gives no definite answer.</p>
+      <div class="label-bits" role="group" aria-label="Minus signs at the six cells">
+        ${Array.from({length:6},(_,i)=>`<button aria-label="Minus at cell ${i+1}" aria-pressed="false"></button>`).join("")}
+      </div>
+      <div class="echo-results" aria-live="polite">
+        <div class="echo-readout">Best guess<strong id="labelPick"></strong></div>
+        <p id="labelOdds"></p>
+        <p class="label-lead">Possible current flags and their counts</p>
+        <ul id="labelOptions"></ul>
+        <p id="labelTotal"></p>
+      </div>
+      <div class="memory-links"><a href="#emergence/778">Why is this optimal?</a>
+        <a href="#check/time/check_clock_labels">Inspect the counts</a>
+        <a href="#emergence/766">Was that my past?</a></div>
+    </section>`);
+  const task = $("#labelTask"), signs = $$(".label-bits button",article);
+  function paint() {
+    const bits = signs.map(b=>b.getAttribute("aria-pressed") === "true" ? "1":"0").join("");
+    signs.forEach((b,i)=>b.textContent = bits[i] === "1" ? "−":"+");
+    const {rows, total, best, guesses} = solve(bits,task.value);
+    const pick = guesses[0];
+    $("#labelPick").textContent = pick;
+    $("#labelOdds").textContent = `For ${bits}, this guess wins ${best} of ${total}. ` +
+      (guesses.length > 1 ? `${guesses.length} guesses tie.` : "It is the only best guess.");
+    $("#labelOptions").innerHTML = rows.map(({a,n})=> {
+      const win = fits(a,pick,task.value);
+      return `<li class="${win?"wins":""}"><span>${win?"✓ ":""}${a}</span><b>${n}</b></li>`;
+    }).join("");
+    const overall = totals[task.value];
+    $("#labelTotal").textContent = `Check marks show wins. Across all 64 sign strings the best witness gets ${overall} of 768 right (${(100*overall/768).toFixed(2)}%).`;
+  }
+  signs.forEach(b=>b.onclick = ()=>{
+    b.setAttribute("aria-pressed",b.getAttribute("aria-pressed") !== "true");
+    paint();
+  });
+  const reset = () => {
+    signs.forEach((b,i)=>b.setAttribute("aria-pressed",i===1));
+    task.value = "either";
+    paint();
+  };
+  task.onchange = paint;
+  $("#labelReset").onclick = reset;
   reset();
 }

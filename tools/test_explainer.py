@@ -521,7 +521,72 @@ def resident_observer(page, goto, capture):
     find('.derivation a[href="#check/time/check_clock_neighbour"]').click()
     expect(find("#detail h2 + pre")).to_contain_text("109 of 194")
     page.set_viewport_size({"width": 1440, "height": 1000})
-    print("PASS: all notebook histories, matched phase test, one-cell bounds, Lean and counts", flush=True)
+    goto("emergence/773")
+    find('.neighbour-test a[href="#emergence/777"]').click()
+    expect(find("#labelPick")).to_have_text("111000")
+    expect(find("#labelOdds")).to_contain_text("20 of 33")
+    bits = find(".label-bits button")
+    find("#labelTask").focus()
+    page.keyboard.press("Tab")
+    expect(bits.first).to_be_focused()
+    bits.first.press("Space")
+    expect(bits.first).to_have_attribute("aria-pressed", "true")
+    # Use the bond test independently of the reader's pattern generator.
+    valid = [a for a in range(64) if sum(((a >> j) ^ (a >> ((j+1)%6)) ^
+                                        (j == 5)) & 1 for j in range(6)) == 1]
+    for width in (1440, 390, 320):
+        page.set_viewport_size({"width": width, "height": 1000})
+        for task, target in (("exact", 364), ("either", 449), ("poorer", 364)):
+            find("#labelTask").select_option(task)
+            outcomes = page.evaluate("""() => {
+              const buttons = [...document.querySelectorAll(".label-bits button")];
+              const text = id => document.getElementById(id).textContent;
+              return Array.from({length:64}, (_,s) => {
+                const value = s.toString(2).padStart(6,"0");
+                buttons.forEach((b,i)=>{
+                  if ((b.getAttribute("aria-pressed")==="true") !== (value[i]==="1")) b.click();
+                });
+                const list = document.getElementById("labelOptions");
+                if (document.documentElement.scrollWidth > innerWidth + 1 ||
+                    [...list.children].some(r=>r.scrollWidth > r.clientWidth + 1)) throw Error("Guess grid overflows");
+                return [text("labelPick"),text("labelOdds"),text("labelTotal"),
+                  [...list.children].map(r=>[r.querySelector("span").textContent.slice(-6),
+                    +r.querySelector("b").textContent,r.classList.contains("wins")])];
+              });
+            }""")
+            correct = 0
+            for s, (choice, detail, total, rows) in enumerate(outcomes):
+                counts = {a: sum(a & t == s for t in range(64)) for a in valid}
+                counts = {a: v for a, v in counts.items() if v}
+
+                def wins(a, b):
+                    adjacent = (a ^ b).bit_count() == 1
+                    return a == b if task == "exact" else (
+                        adjacent and (task == "either" or b.bit_count() < a.bit_count()))
+
+                scores = {b: sum(v for a, v in counts.items() if wins(a, b)) for b in valid}
+                pick = int(choice, 2)
+                best = max(scores.values())
+                assert scores[pick] == best
+                assert f"{s:06b}" in detail and f"{best} of {sum(counts.values())}." in detail
+                assert f"{target} of 768" in total
+                assert {int(k, 2): (v, w) for k, v, w in rows} == {
+                    a: (v, wins(a, pick)) for a, v in counts.items()}
+                correct += best
+            assert correct == target
+        find("#labelReset").click()
+        expect(find("#labelPick")).to_have_text("111000")
+        expect(find("#labelOdds")).to_contain_text("20 of 33")
+        find(".guess-test").scroll_into_view_if_needed()
+        capture(f"resident-guess-{width}")
+    find('.guess-test a[href="#emergence/778"]').click()
+    find('.derivation a[href="#proof/ClockNetwork.Resident.Ring.Label.six"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.Resident.Ring.Label.six")
+    goto("emergence/777")
+    find('.guess-test a[href="#check/time/check_clock_labels"]').click()
+    expect(find("#detail h2 + pre")).to_contain_text("364 449 364")
+    page.set_viewport_size({"width": 1440, "height": 1000})
+    print("PASS: all notebook histories, detector bounds, 64 sign strings, 3 tasks, Lean and counts", flush=True)
 
 
 def direction_paper(page, goto, capture):
