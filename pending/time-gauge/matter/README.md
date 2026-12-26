@@ -2,12 +2,12 @@
 
 26 December 2026 · Research notes · Unreviewed, with Lean checks
 
-**Yes, if one constraint takes the place of ten. Letting the interactions vary is not enough.** The study of [broken symmetry](../broken/README.md) ended with a problem. If a timeless universe obeys one constraint for every movement of its clocks, and its parts interact in the same way at every reading, then the curvature that comes with matter stops time. Two ways out were left open. The interactions may vary from reading to reading, or fewer constraints may hold. Both are worked out here.
+**Yes, if one constraint takes the place of the four with interaction. Letting the interactions vary is not enough.** The study of [broken symmetry](../broken/README.md) ended with a problem. If a timeless universe obeys one constraint for every movement of its clocks, and its parts interact in the same way at every reading, then the curvature that comes with matter stops time. Two ways out were left open. The interactions may vary from reading to reading, or fewer constraints may hold. Both are worked out here.
 
 - **Interactions that vary freely make the constraints empty.** Every history then obeys them, so they say nothing. If only numbers vary, as they do for a charge in an electric field, nothing is gained and time still stops.
 - **Fewer constraints work, and there is only one way to do it.** The six constraints without interaction can be kept in every curved spacetime. For the smallest pair of quantum systems, one more can join them if it has one equation for each amplitude and uses the shifts of the clocks. It is Dirac's equation, the one that the electron obeys. Its form is not chosen. It follows from the demand that it agrees with the other six.
-- **This constraint singles out time.** It conserves a weight. Seen along a direction, this weight is positive for every state exactly if the direction leads to later events, slower than light. So the difference between time and space can be read off from the states.
-- **There is an explicit universe with matter where all of this happens.** It expands, it is filled with matter, and Einstein's equations hold in it with ordinary attraction. All ten constraints together would stop it. With the one constraint, a pair of quantum systems keeps changing along the path of everything slower than light, and no weight is lost.
+- **This constraint singles out time.** If its two numbers fit together, as they do for the electron, it conserves a weight. Seen along a direction, this weight is positive for every state exactly if the direction leads to later events, slower than light. So the difference between time and space can be read off from the states.
+- **There is an explicit universe with matter where all of this happens.** It expands, it is filled with matter, and Einstein's equations hold in it with ordinary attraction. All ten constraints together would stop it. With the six and the one, a pair of quantum systems keeps changing along the path of everything slower than light, and no weight is lost.
 - **Varying interactions can save the ten constraints in this universe only at a price.** If their strength changes with cosmic time only, it has to follow the rate of expansion at every moment. The state known for this case gains weight everywhere, so the weights are not probabilities.
 
 This is a positive answer in a restricted sense. It shows that time, as a relation between clocks and the rest of a timeless universe, is compatible with matter and gravity. It does not derive quantum theory, clocks or the division into parts, and most of the physics is known in other words. See [Limits](#limits).
@@ -27,7 +27,7 @@ The **smallest pair** consists of two two-level systems that share one excitatio
 | Result 1 | The interactions vary from reading to reading. All ten constraints hold | Free variation: the constraints are empty. Varying numbers: time stops as before |
 | Results 2 and 3 | The interactions are fixed. Fewer constraints hold | One can join the six idle ones. It conserves a weight and singles out time |
 | Result 4 | Matter is added | Its equation of motion and Einstein's equations belong together |
-| Result 5 | An expanding universe with matter | Time passes with one constraint. With ten it stops |
+| Result 5 | An expanding universe with matter | Time passes with the six idle constraints and the one. With all ten it stops |
 | Result 6 | The same universe. All ten hold and their strength varies with cosmic time | The strength has to follow the expansion |
 
 ## Result 1. Interactions that vary
@@ -63,7 +63,7 @@ Two more facts support that this is the right replacement:
 - **It is contained in the ten.** Every state that obeys all ten constraints obeys this one, with $\mu=-4$ and $\nu=-\Lambda$ (`contained`).
 - **Nothing lies between.** One could try to keep the shifts in some directions and drop the others. The idle constraints turn every direction into every other, so with two or more dimensions of space one has to keep all or none (`none_or_all`).
 
-The curvature does not enter the condition. What stops time with ten constraints is that two interacting ones have a commutator, which is the curvature. One constraint has no partner to disagree with.
+The curvature does not enter the condition. What stops time with ten constraints is that two interacting ones have a commutator, which is the curvature. If there is only one, this commutator does not arise.
 
 ## Result 3. What the constraint says about time
 
