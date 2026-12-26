@@ -3289,3 +3289,22 @@ time	ClockOverlapCut	3,11,12,13,14	Bounds the extra yes weight by every cut that
 time	ClockOverlapOptimum	3,11,12,13,14	Proves existence of a maximizing adjustment and a positive step in every improving feasible direction.	Finite sets and real weights. No rationality or time parameter is required.
 time	ClockOverlapSharpCut	3,11,12,13,14	Proves the exact path criterion and shows a cut attains the upper bound for any such table.	The split vertex and directed residual edges describe the inference problem.
 time	ClockOverlapInterval	3,11,12,13,14	Gives both endpoints and realizes all intermediate weights with any chosen ordered contacts fixed.	Conditional probabilities divide by the given row mass only for a positive row. Occupation is a separate interpretation.
+time	ClockOverlapSlope	3,11,12,13,14	Derives the single failed bond from a common pad and implications on ordinary bonds.	The implication uses the spatial convention fixed by the marked bond.
+time	ClockOverlapPad	3,11,12,13,14	Shows every old legal pair has exactly one compatible common left pad.	Replaces the old free left pads. Both spatial alignments remain available.
+time	ClockOverlapPadWorld	3,11,12,13,14	Realizes every lamp alternative after tying the left pad to the flags.	Both flag strings are fixed. The right pad is still free.
+time	ClockOverlapContactTest	3,11,12,13,14	Constructs two neighbours with opposite acquisition verdicts under the left pad constraint.	No energy or sampling condition. The comparison of reports is conditional.
+time	ClockOverlapPadBonds	3,11,12,13,14	Reduces the flag and left pad rules to comparisons of two consecutive columns.	The common pad restricts the set of old configurations.
+time	ClockOverlapPadRegister	3,11,12,13,14	Uses the right pad to report parity and recovers a wired word uniquely.	Uses the six original bits at each physical cell.
+time	ClockOverlapPadHardware	3,11,12,13,14	Proves exact equivalence with one rule on four physical cells and the seam mark.	The rule constrains simultaneous configurations and leaves the occupation question open.
+time	ClockOverlapPadSlots	3,11,12,13,14	Identifies every hidden degree of freedom once the flags and lamps are given.	One relay value suffices for both banks.
+time	ClockOverlapPadCount	3,11,12,13,14	Counts every physical board and all 3072 six-cell solutions.	The count assigns no probability to any solution.
+time	ClockOverlapPadReading	3,11,12,13,14	Verifies that hidden alternatives and the local knowledge test survive reuse of both pads.	The observer can compare the reports at their specified flag settings.
+time	ClockOverlapPadDifference	3,11,12,13,14	Derives the entire cell comparison from a single physical difference in each bank.	The two changed cells must be in distinct columns for the contact test.
+time	ClockOverlapPadPartners	3,11,12,13,14	Derives adjacency, common lamp data and alignment from the physical differences.	All compared boards must satisfy the same four-cell rule.
+time	ClockOverlapPadResult	3,11,12,13,14	Constructs a board with precisely two neighbours and opposite learning verdicts for every lamp pattern.	The hypothetical predecessor is the complete board. There is no assumption it was occupied.
+time	ClockOverlapPadForm	3,11,12,13,14	Classifies every accepted pair as two consecutive run lengths in either bank order.	The lengths are spatial. Either value of the left pad is possible.
+time	ClockOverlapPadRefinement	3,11,12,13,14	Finds a neighbouring report that determines the present report, including the fully lit endpoint.	Uses parity at that endpoint. No temporal direction is assigned.
+time	ClockOverlapPadUniversal	3,11,12,13,14	Proves no accepted board forces a new answer for any question about the lamp data.	Applies to this rule and the specified two-cell differences, even with just one neighbour.
+time	ClockOverlapWindow	3,11,12,13,14	Constructs a false pair that agrees with a true pair inside each short inspection window.	Tests must retain every physical setting of the earlier free-pad model.
+time	ClockOverlapWindowSpacing	3,11,12,13,14	Shows that any false pair passing the original rung checks has at least three mismatches.	Uses odd failure parity and the requirement of one mismatch at each failure.
+time	ClockOverlapWindowLimit	3,11,12,13,14	Proves the sharp minimum window for exact validation of the old pairs.	At least six positions. All separate checks must pass and arbitrary site-dependent predicates are permitted.

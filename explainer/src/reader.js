@@ -200,7 +200,8 @@
     [793, "Detecting a match by interference"],
     [796, "How much does a longer record tell us?"],
     [801, "Which flags answer the question?"],
-    [804, "Which probabilities are fixed?"]
+    [804, "Which probabilities are fixed?"],
+    [808, "The original six bits suffice"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

@@ -17375,6 +17375,8 @@ A theory of passage would have to say how that connection affects something the 
 
 In A the flags read `111000`. In B they read `110000`. A lit flag lets the resident decode a hidden lamp at that position. The resident also sees a new bit at every cell, the parity of all six lamps. This means it knows whether the number of lit lamps is odd. The [local equations](../../explainer/index.html#emergence/783) force the bit even at a cell whose own lamp is hidden.
 
+A [version using only the original six bits per cell](../../explainer/index.html#emergence/808) removes the minimum-energy assumption. It gives a [stronger result for every accepted board](../../explainer/index.html#emergence/810), even when there is only one candidate neighbour.
+
 ### What can I check here?
 
 The banks disagree at cell 3. Compare the flags at cells 2 and 3 in each bank. **B has the break ending at cell 3.** Its flags change from 1 to 0 where that bond requires them to agree. A has its break one cell further around the ring. The [couplings](../../explainer/index.html#emergence/787) force a single mismatch and the same underlying lamps in both banks. They leave two ways to pair the records. This small comparison identifies which way the apparatus is paired. It never uses an earlier or later label.
@@ -17609,7 +17611,7 @@ Write $T$ for the simultaneous positive shift on allowed pairs. The [unweighted 
 
 Put the candidate predecessor at $T^{-1}x$, at $Tx$, or posit no previous occupation. For the [middle row](../../explainer/index.html#emergence/780) these give different conclusions about gaining answer 3. There is an [entire family](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.novel) of such examples. Even giving a test the complete present wave, including its phases, [fails to distinguish the assignments](../../explainer/index.html#proof/ClockNetwork.Overlap.RingPair.no_test). Reading more of the same wave cannot tell us which assignment to use.
 
-The premise here is a ground state. The proof describes the entire space of such states and offers no account of preparation or relaxation. The [bit in a single bank](../../explainer/index.html#emergence/783) needed only the exact constraints.
+The premise here is a ground state. The proof describes the entire space of such states and offers no account of preparation or relaxation. The [bit in a single bank](../../explainer/index.html#emergence/783) needed only the exact constraints. [Constrain the two pads](../../explainer/index.html#emergence/808) to obtain the paired comparison without this energy premise.
 
 **Files** [ClockOverlapRestricted.lean](ClockOverlapRestricted.lean) · [ClockOverlapUnrestricted.lean](ClockOverlapUnrestricted.lean) · [ClockOverlapRealized.lean](ClockOverlapRealized.lean)
 
@@ -18162,3 +18164,73 @@ The [two-flag comparison](../../explainer/index.html#emergence/801) certifies a 
 The assignment “that bank was once mine” remains an extra hypothesis. In [the same six-cell state](../../explainer/index.html#proof/ClockNetwork.Overlap.Network.Six.distinction) the two proposed neighbours of the whole pair give opposite answers about learning. A model that equates experience with a relation between records can specify that relation precisely. To test an additional claim of passage, it would have to predict a difference in evidence between those assignments.
 
 **Files** [ClockOverlapCut.lean](ClockOverlapCut.lean) · [ClockOverlapOptimum.lean](ClockOverlapOptimum.lean) · [ClockOverlapSharpCut.lean](ClockOverlapSharpCut.lean) · [ClockOverlapInterval.lean](ClockOverlapInterval.lean) · [check_clock_contacts.py](check_clock_contacts.py)
+
+## 808. Can the interaction work without a minimum-energy assumption?
+
+**Yes. Two undated banks of the original six-bit cells suffice.** The price is that the two visible pads now have jobs. Every test sees just two neighbouring columns, each containing one cell in A and one in B. The only landmark is the old marked bond. No term reads a clock, a name, the size of the ring or a list of configurations.
+
+A cell contains a flag, a hidden lamp, a hidden relay, two visible pads and the [old mark](../../explainer/index.html#emergence/782). Here is the [same rule at every bond](../../explainer/index.html#source/studies/formal/ClockOverlapPadHardware.lean).
+
+1. Keep the mark equation. In each bank use the right pad as the display in the [parity equations](../../explainer/index.html#emergence/783). The equations force the parity of the lamps. No extra display is needed.
+2. Compare the left pads across the banks and along A. Neighbours must agree. Call their common value $b$. On each ordinary bond, in each bank, if the flag on the right equals $b$, the flag on the left must also equal $b$. The marked bond is exempt from that implication.
+3. Within a column, equal flags require identical cells. Different flags require equal pads. Forbid two adjacent columns with differing flags across banks. Every failed A bond must have a mismatch at exactly one end.
+
+Why does this work? Cut the drawing at the mark. The flags in each bank begin with a run of $b$, possibly empty, followed by copies of its opposite. That gives [one failed bond](../../explainer/index.html#proof/ClockNetwork.Overlap.Pad.legal), even for a uniform string. Two such runs can disagree only on an interval. The ban on adjacent mismatches limits the interval to one cell. The failed bond requires one. The apparent choice of A in rule 3 [does not privilege it](../../explainer/index.html#proof/ClockNetwork.Overlap.Pad.swap).
+
+[Lean starts from arbitrary physical bits](../../explainer/index.html#proof/ClockNetwork.Overlap.Pad.support). Every old valid pair of flag strings survives. The left pad is [uniquely determined](../../explainer/index.html#proof/ClockNetwork.Overlap.Pad.unique_pad). The right pad is fixed by the lamps. Every lamp string works, with exactly two choices for the hidden relays, distinguished by one relay bit. There are $4n$ flag pairs, so the [full count](../../explainer/index.html#proof/ClockNetwork.Overlap.Pad.count) is $4n$ times $2^n$ times two.
+
+On six cells that gives 3,072 boards. The [independent enumeration](../../explainer/index.html#check/time/check_clock_pads) finds 752 distinct joint reports. These are counts of possibilities. No sampling or preparation is assumed. Left and right denote spatial positions. No rule says a configuration is visited.
+
+**Files** [ClockOverlapSlope.lean](ClockOverlapSlope.lean) · [ClockOverlapPad.lean](ClockOverlapPad.lean) · [ClockOverlapPadWorld.lean](ClockOverlapPadWorld.lean) · [ClockOverlapContactTest.lean](ClockOverlapContactTest.lean) · [ClockOverlapPadBonds.lean](ClockOverlapPadBonds.lean) · [ClockOverlapPadRegister.lean](ClockOverlapPadRegister.lean) · [ClockOverlapPadHardware.lean](ClockOverlapPadHardware.lean) · [ClockOverlapPadSlots.lean](ClockOverlapPadSlots.lean) · [ClockOverlapPadCount.lean](ClockOverlapPadCount.lean) · [check_clock_pads.py](check_clock_pads.py)
+
+## 809. Can the cells tell us which report was mine?
+
+**They pick out the possible neighbours. They leave their occupation undecided.** Compare two boards that pass the [four-cell rule](../../explainer/index.html#emergence/808). Ask only that they differ at exactly one physical cell in each bank, in distinct columns. Include all six bits when comparing cells. Supply no identity for the resident or the lamps across boards.
+
+The equations [force the two columns to be adjacent](../../explainer/index.html#proof/ClockNetwork.Overlap.Pad.derive). The underlying lamps, both pads and the relative alignment [agree automatically](../../explainer/index.html#proof/ClockNetwork.Overlap.Pad.preserve). The distinct-column condition matters. Simply exchanging A and B can put both differences in the same column.
+
+Take A = `111000` and B = `110000`. The [two flags at cell 3](../../explainer/index.html#proof/ClockNetwork.Overlap.Pad.comparison) certify that A answers question 3 and B leaves it open. [Every alternative assignment](../../explainer/index.html#proof/ClockNetwork.Overlap.Pad.possible) consistent with that visible information is still physically possible. Reusing the pads has not supplied B with a hidden answer.
+
+| What to compare with this board | Compatible lamp strings | Did that report settle lamp 3? |
+| --- | ---: | --- |
+| `110000` and `100000` | 8 | No |
+| Present pair | 4 | Yes |
+| `111100` and `111000` | 2 | Yes |
+
+The first and last rows exhaust the permitted neighbours. [The theorem](../../explainer/index.html#proof/ClockNetwork.Overlap.Pad.result) works for every assignment of the lamps. If the first report was mine, answer 3 was new. If the last was mine, it was already settled. Every physical bit on the present board is identical under the two assignments. The rule also makes sense without either occupation. [Try these alternatives](../../explainer/index.html#emergence/780) in the original comparison. Other boards can lose a neighbour when the pads are constrained.
+
+**Files** [ClockOverlapPadReading.lean](ClockOverlapPadReading.lean) · [ClockOverlapPadDifference.lean](ClockOverlapPadDifference.lean) · [ClockOverlapPadPartners.lean](ClockOverlapPadPartners.lean) · [ClockOverlapPadResult.lean](ClockOverlapPadResult.lean)
+
+## 810. Could a unique neighbour force a new answer?
+
+**No. Every accepted board has a distinct neighbour that supplies all its answers.** This holds on every ring with at least two cells. Even if we grant that the observer occupied some neighbour, a new answer never follows from the present board alone.
+
+The [two runs](../../explainer/index.html#proof/ClockNetwork.Overlap.Pad.form) of the left pad value have lengths $k$ and $k+1$, in either bank order. Compare with the pair whose two lengths differ from these by one in the same direction. This [differs in exactly the required cells](../../explainer/index.html#proof/ClockNetwork.Overlap.Pad.consecutive).
+
+* When the pad is 1, take the longer runs if possible. This exposes another lamp while retaining all the available answers.
+* When the pad is 0, take the shorter runs if possible. This also exposes another lamp.
+* At the fully lit end the comparison goes the other way. One lamp loses its flag, but the parity and the other lamps still give its value.
+
+In every case the neighbouring report determines the entire present report once the flag settings are specified. [One and the same neighbour](../../explainer/index.html#proof/ClockNetwork.Overlap.Pad.universal) therefore preserves the answer to **every question about the lamp data** that the present report settles. The proof quantifies over arbitrary functions of those data.
+
+Of the 3,072 six-cell boards, 2,048 have two neighbours and 1,024 have only one. In the [one-neighbour case](../../explainer/index.html#proof/ClockNetwork.Overlap.Pad.sole_neighbour) the only candidate already provides every answer. In the two-neighbour case a gain can be possible, as in the [example](../../explainer/index.html#emergence/809).
+
+The conclusion concerns this local rule and this specified comparison. It does not rule out other models of observers or settle what a conscious experience is. A claim that an observer actually acquired an answer would need evidence selecting an occupied predecessor over the equally informative alternative.
+
+**Files** [ClockOverlapPadForm.lean](ClockOverlapPadForm.lean) · [ClockOverlapPadRefinement.lean](ClockOverlapPadRefinement.lean) · [ClockOverlapPadUniversal.lean](ClockOverlapPadUniversal.lean)
+
+## 811. What did we pay for short interactions?
+
+The [new rule](../../explainer/index.html#emergence/808) keeps every permitted flag pair and lamp assignment. It restricts the old pad settings. Suppose instead that we insist on keeping **every physical solution** of the [earlier two-bank model](../../explainer/index.html#emergence/787), with its free pads. How large a window must an individual test be allowed to inspect?
+
+For $n$ at least six, the [sharp minimum](../../explainer/index.html#proof/ClockNetwork.Overlap.Window.sharp) is
+
+$$\lfloor n/3\rfloor+1$$
+
+consecutive columns. Each window can use its own predicate and see both banks, including hidden bits. The board passes if every test passes. There are no auxiliary signals or further comparisons of the results in this question.
+
+On twelve cells take A = `111100001111`. Give B the flags one place back in A, inverting at the seam. There are three failures, four bonds apart. [Every four-column window](../../explainer/index.html#proof/ClockNetwork.Overlap.Window.fooled) can be copied from a legal pair, even on the hidden entries. Different windows can use different pairs. Any such test accepting all legal pairs accepts this false positive too.
+
+Why do five suffice? Apply the original column checks and reject a window containing two mismatches. The seam forces an odd number of failures. Each requires a different mismatch, so an illegal pair passing the column checks has [at least three](../../explainer/index.html#proof/ClockNetwork.Overlap.Window.avoid). Somewhere two must be at most four bonds apart. [The same argument works at every size](../../explainer/index.html#proof/ClockNetwork.Overlap.Window.exact_check). Constraining the pads lets a fixed two-column rule work independently of the ring length.
+
+**Files** [ClockOverlapWindow.lean](ClockOverlapWindow.lean) · [ClockOverlapWindowSpacing.lean](ClockOverlapWindowSpacing.lean) · [ClockOverlapWindowLimit.lean](ClockOverlapWindowLimit.lean)
