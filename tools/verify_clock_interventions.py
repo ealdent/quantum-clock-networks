@@ -72,6 +72,8 @@ def audit(tmp, jobs):
     for line in rows:
         if line.startswith("E\t"):
             print("Repeated identical theorem replayed:", line[2:])
+        elif line.startswith("P\t"):
+            print("Independent private helper replayed with module prefix:", line[2:])
         elif line.startswith("G\t"):
             print("Generated recursor excluded, safe parent replayed:", line[2:])
         elif not line.startswith("R\t"):
