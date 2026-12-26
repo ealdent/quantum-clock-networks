@@ -75,6 +75,7 @@ EXPECTED = {
     "broken/Source.lean": 2,
     "broken/Gap.lean": 3,
     "matter/Vary.lean": 3,
+    "matter/One.lean": 6,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -115,6 +116,7 @@ IMPORTS = {
     "broken/Source.lean": ("broken/Timeless.lean",),
     "broken/Gap.lean": ("spacetime/Model.lean",),
     "matter/Vary.lean": ("broken/Frozen.lean",),
+    "matter/One.lean": ("broken/Motion.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
