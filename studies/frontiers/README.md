@@ -4,6 +4,8 @@
 
 A clock bit can make **one ordering identifiable** in a stationary system. This is a result about what an observer can infer. The same example gives a counterexample to the idea that agreement among records, distances and responses is sufficient evidence that events took place in that order. Whether measurement can generate physical time remains open.
 
+[Study 26](../clock-flow/README.md) follows up the [clock-record question](CLOCK_PRIORITY.md). It tests what changes when a resident can alter a coupling or compare two clocks. Its verification is separate from the eleven collections here.
+
 ## Start with three labs
 
 Give each lab a subset of the same three cells. Let A share none, B share the first and C share all three. With the dials hidden, the lamps behave like fair coins. With a dial visible, a switch at one lab can affect the observed dial–lamp correlation at another. The response from i to j is nonzero precisely when j has a cell i lacks. This rule forces A before B before C. It compares settings across stationary preparations.

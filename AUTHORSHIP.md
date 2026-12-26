@@ -14,4 +14,6 @@ At Jason’s request Codex also developed the [stationary clock extensions](stud
 
 Jason supplied the [later collections](studies/frontiers/README.md) from ChatGPT conversations. Codex organized them into investigations, wrote the summaries and comparisons, implemented the three-lab illustration, built the searchable links and checked the new Lean sources and calculation outputs. The original notes give the available provenance of their derivations. Automated verification and AI-assisted reconciliation leave the mathematical interpretation, physical assumptions and literature comparisons for human review.
 
+Jason directed the investigation in [Study 26](studies/clock-flow/README.md) and provided the starting clock-record questions and research. OpenAI’s Codex developed the new models, counterexamples, mathematical arguments, literature comparisons, Lean proofs, computational checks, verification tooling and study text. The scope notes distinguish formal results, written deductions and physical interpretations. The new work awaits independent human review.
+
 The manuscripts are working drafts for verification. Neither the AI assistance nor the finite checks establish priority or independent peer review.

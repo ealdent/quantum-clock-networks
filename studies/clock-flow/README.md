@@ -1,0 +1,65 @@
+# 26 · How much time can quantum clocks determine?
+
+[Study map](../README.md) · [Starting question](../frontiers/CLOCK_PRIORITY.md) · [Related work](RELATED_WORK.md) · [Proof inventory](lean.tsv) · [Kernel replay](replay.json) · [Checks](checks.json) · [Source hashes](sources.tsv)
+
+**One clock is insufficient, even with exact knowledge of its state and all its experiments in the model below.** Keep those data fixed. One extension returns every state after a common period. In another extension every excitation eventually has vanishing overlap with its initial state. A [joint experiment](Curvature.md) distinguishes them.
+
+**Two suitably related clocks can determine a geometry of time.** Under explicit assumptions on an infinite quantum system, one can recover translations, a future cone and the elapsed time along a path in one spatial dimension. No list of instants or prescribed Hamiltonian on that spacetime enters the tests. There is still a physical choice of which observables count as local, an assumption of exact access, and a choice to interpret positive energy as future. No argument here shows that reading a clock makes events happen.
+
+These are research drafts prompted by the clock-record study. The examples and implications below have different hypotheses. They are not steps of one proof about our universe.
+
+## What changed since the clock-record experiment?
+
+In the [starting example](../frontiers/CLOCK_PRIORITY.md), a change of reader turned four cyclic steps into two independent flips. A general obstruction explained why better single-reader statistics would not settle the question. If all settings give the same quantum channel when their outcomes are discarded, purify its Choi matrix once. Measurements on the purifying system reproduce every labeled branch of every setting. The whole encoding can be put in a stationary space.
+
+Here we hold more fixed. Ask what law must work for **untried** interactions. Ask whether two independently reconstructed clocks are compatible. Then include the physical system that will have to keep the answer. These changes expose structure invisible in one table of readings.
+
+| If the claim is… | What the evidence supports |
+| --- | --- |
+| A stationary law can force an order of quantum updates. | Yes in [two finite models](#finite-tests). Individual link twists can force a tree. A separate overlap test forces all its paths to be prefixes of one list. |
+| One clock uniquely selects time for everything else. | False for the [same first clock](Curvature.md). Even separate calibration of two clocks and successful flatness tests can leave different particle masses. |
+| A state plus suitable accessible operators can determine a relativistic duration. | Yes in the [two-clock theorem](#the-two-clock-theorem). Its requirements exclude every finite matrix algebra. |
+| A resident can freely edit a stationary history at just one position. | False in the [tree model](Records.md). An untouched position fixes every amplitude of a legal history in that sector. |
+| A record readable somewhere remains readable by a specified small observer. | False for [passive qubit storage](Broadcast.md) under the stated assumptions. A growing laboratory [can do more](LabMemory.md). |
+| Clock readings or the above reconstructions establish that time comes into existence. | Open. These are statements about inference, realizations and operations inside specified theories. |
+
+## The two-clock theorem
+
+1. Specify a laboratory by an algebra $M$ of observables with trivial center and a state vector $\Omega$ that is cyclic and separating. Acting on the vector generates a dense space, and no nonzero laboratory operator kills it. The choice of $M$ fixes which operations are candidates. A logarithmic calibration comes from the state and algebra. [Independent spectators](Calibration.md) single it out within a specified class of rates.
+2. Apply a bounded spectral filter computed from that pair. For one set of probes require **all** nonnegative powers to commute with a second set, in a squared-commutator test on $\Omega$. Require each two-sided orbit to generate the lab. [One line](CausalLine.md) turns this into a standard half-sided modular inclusion, a subalgebra preserved by one half of a modular group. Established reconstruction theorems then give a positive translation generator $P$. Repeat with opposite orientation to obtain $Q$.
+3. Compare the two orders of displacement at one pair of positive distances. [Comparability by inclusion](Square.md) of the resulting algebras forces **all** translations to commute. This single pair still involves an entire algebra. Even [a finite uniform ratio](Ratio.md) of the two filtered success probabilities on **all inputs** works. Absolute errors give a [much weaker conclusion](Undamping.md).
+4. [Recover the cones](LightCone.md). With displacements $u=t+x,\ v=x-t$, taking a wedge inside itself means $x\ge |t|$. Having a nonnegative generator means $t\ge |x|$. Minimizing the same probe's generator mean over boosts and dividing by the reference minimum gives $\sqrt{t^2-x^2}$ for future timelike displacements. [Five state comparisons](Ruler.md) can also recover coordinates of a wedge known to belong to this family.
+
+This gives a conditional meaning to emergence. The algebraic data determine spacetime relations in clock units. To identify them with the behavior of a watch, the watch needs a preparation, coupling and readout. A direction of positive energy also differs from entropy increase, memory growth and the experience of passage.
+
+## Finite tests
+
+Start with a finite Hermitian constraint with one bare zero mode, nonzero at every position. No order on those positions is supplied.
+
+* [Change contacts](Resonance.md). Measurements involving singles, pairs and triples can force a circular list of quantum updates for arbitrary finite payloads. Scalar resonances alone can hide the labels. Three calibrated Pauli contacts reveal a comparison by the presence or absence of a zero mode. See [one simultaneous test](Tests.md), [closest incorrect order](Rivals.md), [hidden sectors](Hidden.md) and [wiring](Wiring.md).
+* [Change connections](Branches.md). Twist the phase of every coupling individually in both directions. Under the complete wiring hypothesis, survival of a zero mode forces a tree. Arbitrary unitary replacements then act along its unique paths. [Include the program and memories](Records.md) to see why switching between complete histories has a price.
+* [Refine a clock](Refinement.md). Two slope tests control the limit of the updates. [A positivity obstruction](Scale.md) explains why simply adding more positions can fail.
+
+## Other approaches and their tests
+
+| Starting question | Derivations |
+| --- | --- |
+| Can the optimal probability at two distant endpoints force every intervening layer? | [Finite bound](Distance.md), [coarser clocks](Decimation.md), [continuum model](Continuum.md), [static response](Detuning.md) |
+| Do different local coordinates agree on the occupied space? Do extended controls enforce dynamics? | [Local clock](LocalClock.md), [signed response](Directional.md), [Schrödinger law](Splicing.md), [finite spacing error](ControlError.md) |
+| Can the same clock keep succeeding at arbitrarily distant readings? | [Indefinite use](Sustained.md), [finite lists](Sparse.md), [explicit realization](HalfLine.md) |
+| Could a signal with a preferred side come from a stationary mixture? | [Fluctuations](Arrow.md), [spin examples](Spin.md), [finite noise](WeakTests.md) |
+| What survives noisy calibration? | [Rate error](ClockError.md), [sharp exponent](SharpError.md), [calibrated response](Modular.md), [near silence](Outer.md), [rare outcomes](Rare.md) |
+| What matter and clocks can a flat model support? | [Spectrum](Matter.md), [perfect ticks and continuous readings](TimePOVM.md) |
+| Which observers can keep and share information? | [Lifetime access](Tube.md), [energy cost](Messages.md), [growing register](LabMemory.md), [small readers](Broadcast.md), [velocity windows](Velocity.md), [localized writer](Packets.md) |
+
+## Verification
+
+Follow the [Python and pinned Lean setup](../README.md#verification) and run from the repository root.
+
+~~~sh
+python3 -B tools/verify_clock_flow.py
+~~~
+
+[The verifier](../../tools/verify_clock_flow.py) compiles fresh temporary copies with Lean 4.24.0, zero import trust and warnings as errors. It checks the joint import, declaration dependencies and name collisions with the earlier inventories. It replays the local logical declarations in the kernel over external imports. The allowed foundational dependencies are `propext`, `Classical.choice` and `Quot.sound`. The replay record lists compiler-generated executable recursion helpers separately. The logical definitions they implement must pass. The proof inventory includes intermediate lemmas and the exact hypotheses. Use `--only lean` or `--only checks` for a partial comparison and `--packages PATH` for another build of the pinned dependencies. `--write` refreshes the four records on a full run.
+
+Lean checks selected mathematical arguments. In particular the spectral representation, several limiting arguments, the passage from observations to operator-algebra hypotheses and the use of published reconstruction theorems include written mathematics. A passing experiment checks its examples. It cannot certify infinitely many hypotheses. See the proof notes in each chapter and [AI contributions](../../AUTHORSHIP.md). Independent review and priority assessment remain open.

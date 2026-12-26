@@ -12,6 +12,8 @@ Start with the [three-lab experiment](explainer/index.html#overview). Hide the d
 
 The [new study map](explainer/index.html#frontiers) connects eleven collections on clocks, internal observers, gravity and signals to the earlier work. Follow a finding to its derivation, Lean hypotheses, program and output. The [audit and reproduction guide](studies/frontiers/README.md) explains the separate verification scope of these working notes.
 
+**[Study 26 · How much time can quantum clocks determine?](studies/clock-flow/)** The same state and first clock allow an exact return in one model and no return off the vacuum in another. [One mixed experiment](studies/clock-flow/Curvature.md) distinguishes these choices. With stronger [compatibility and access assumptions](studies/clock-flow/Square.md), two clocks determine a [relativistic duration](studies/clock-flow/LightCone.md). The [record test](studies/clock-flow/Records.md) asks which changes a resident can actually make.
+
 ## Papers
 
 | Paper | Question | Files |
@@ -63,6 +65,6 @@ Can one state show a lamp getting brighter and getting dimmer? [Choose different
 
 Each paper directory has its own README with the commands to run the checks and rebuild the manuscript. Before rebuilding, verify the distributed files from the repository root with `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS. Each paper also includes a local checksum manifest. A rebuilt PDF can have a different hash because of build metadata and TeX versions.
 
-After [installing the verification dependencies](studies/README.md#verification), run `python3 tools/verify.py` for the earlier studies and network papers. It replays the computational checks, compiles their modules together and compares axiom dependencies, proof links and named results with the [inventory](studies/lean-audit.tsv). Run `python3 tools/verify_frontiers.py` for the [eleven later collections](studies/frontiers/README.md#verification). Both inventories include intermediate lemmas. Paper III has a [separate Lean verifier](papers/direction-window/formal/README.md). Each chapter explains which claims still rely on the manuscript.
+After [installing the verification dependencies](studies/README.md#verification), run `python3 tools/verify.py` for the earlier studies and network papers. It replays the computational checks, compiles their modules together and compares axiom dependencies, proof links and named results with the [inventory](studies/lean-audit.tsv). Run `python3 tools/verify_frontiers.py` for the [eleven later collections](studies/frontiers/README.md#verification). Run `python3 -B tools/verify_clock_flow.py` for [Study 26](studies/clock-flow/README.md#verification). These inventories include intermediate lemmas. Paper III has a [separate Lean verifier](papers/direction-window/formal/README.md). Each chapter explains which claims still rely on the manuscript.
 
 The [reviewed version of Paper I before the directory move](https://github.com/ealdent/quantum-clock-networks/tree/1a0daf5dd077a209f3ccfd3b008e9645f20d2b42) preserves the original paths used in [PR #2](https://github.com/ealdent/quantum-clock-networks/pull/2). The directory move itself preserved the manuscript, verification programs, logs and formal proofs.

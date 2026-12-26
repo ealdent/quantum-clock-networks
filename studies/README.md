@@ -10,6 +10,8 @@ The [research map](frontiers/README.md) reconciles eleven later collections, num
 
 The original 21 inputs and the verification totals below describe the earlier work. The later collections have a [separate inventory](frontiers/lean.tsv) and [reproduction command](frontiers/README.md#verification).
 
+[26 · How much time can quantum clocks determine?](clock-flow/README.md) continues the clock-record investigation. It compares orders inferred from stationary constraints, two-clock spacetime reconstruction, inequivalent extensions of the same clock and the limits on usable memories. It has its own [proof inventory](clock-flow/lean.tsv) and [verification command](clock-flow/README.md#verification).
+
 ## Which findings belong together?
 
 | Chapter | Study | Relationship and scope |

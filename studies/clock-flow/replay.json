@@ -333,6 +333,7 @@
     "ClockFlow.ScatteringCore": 2,
     "ClockFlow.Schrodinger": 15,
     "ClockFlow.Screen": 2,
+    "ClockFlow.SecondClock": 6,
     "ClockFlow.SecondOrder": 26,
     "ClockFlow.SectorLimit": 6,
     "ClockFlow.Seen": 3,
