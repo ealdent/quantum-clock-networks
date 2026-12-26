@@ -2,11 +2,23 @@
 
 [Study map](../README.md) · [Starting question](../frontiers/CLOCK_PRIORITY.md) · [Related work](RELATED_WORK.md) · [Proof inventory](lean.tsv) · [Kernel replay](replay.json) · [Checks](checks.json) · [Source hashes](sources.tsv)
 
+## What can we derive without assuming time?
+
+**The finite models distinguish three claims.**
+
+1. **The data select a rule.** A bare stationary state and a single constraint leave too much symmetry to specify a concrete laboratory. Richer static data can identify a laboratory in one model and a full channel in another.
+2. **A resident can implement the rule.** This can be decided for specified apparatus and interactions. The stationary description alone has yet to explain why those resources are physically available to the resident.
+3. **A transition occurs.** This remains open. The [stationary channel construction](GroundMap.md) illustrates the gap. Its inferred operation acts on every possible data input, yet its implementing unitary fixes every vector in the occupied space. Even [two records that disagree](BasisLinks.md#no-succession-is-required-to-see-this-statistic) can coexist in a single stationary state.
+
+A decisive next result would have to say what physical observation distinguishes an event from a static correlation under the same resource assumptions. Giving an ordered sequence of interventions would put the order into the premise. The results below rule out specific inferences and give conditional constructions. They leave the broader origin of time unresolved.
+
+## Results by question
+
 **Can a stationary description supply its own laboratory?** A finite-dimensional stationary state and its single Hermitian constraint cannot [pick even a finite list of proper tensor factors](StaticChoice.md) by a rule that respects their symmetries. Every reversible operation chosen in a finite list fixes that state. An irreversible operation can change the populations. Even [one shared eigenvector](OneRay.md) of arbitrarily many operators forces a continuum of alternatives. [Near stationarity](PhaseGap.md), finite lists remain unstable. Giving [two separate energy terms](TwoCosts.md) changes the answer. In a specific stationary model their matrix equations recover all the qubits. [Compare earlier approaches](StaticSources.md).
 
 **Can any reversible device selected by the data change the state?** [Two rounds of linear equations](LinearMove.md) decide this under arbitrary specified conservation laws. Two extra terms can together specify a legal exchange even when each alone fails and neither is itself a conserving operation. With [distinguishable basis labels and diagonal charges](BasisLinks.md), every permitted exchange has the full probability range from zero to one. A stationary pair of registers can reproduce the label statistics even when both marginal states must stay fixed.
 
-**Can one device act correctly on several superpositions?** [A third linear system](OrbitTransfer.md) identifies the matrices to test. Comparing their entries between all proposed inputs and between all corresponding outputs determines whether one candidate unitary can make every transfer. Extra comparisons decide when the same device can also undo them all. With [mixed inputs](OrbitRecord.md) a feasible table can force some further predictions while leaving uncountably many possibilities for others. A full-rank stationary density and a purification of that density have different powers to identify a device.
+**Can one device act correctly on several superpositions?** [A third linear system](OrbitTransfer.md) identifies the matrices to test. Comparing their entries between all proposed inputs and between all corresponding outputs determines whether one candidate unitary can make every transfer. Extra comparisons decide when the same device can also undo them all. With [mixed inputs](OrbitRecord.md) a feasible table can force some further predictions while leaving uncountably many possibilities for others. A full-rank stationary density and a purification of that density have different powers to identify a device. [Two stationary inputs](OrbitRecord.md#the-exact-boundary-of-stationary-calibration) suffice to fix every stationary prediction under a common unitary.
 
 **Which changes are possible inside the qubit model?** [Legal one-site channels](LocalChoice.md) can set a bit and cannot erase it. The total energy and stationary state alone leave even that verdict ambiguous. An [apparatus conserving total energy](WriteEnergy.md) on all inputs cannot make the one-site write. With [connected two-site control](JointChoice.md), every unitary on the legal space becomes available while conserving total energy.
 

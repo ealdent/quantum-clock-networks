@@ -59,6 +59,19 @@ This happens precisely when $R$ consists of scalars. Otherwise there are uncount
 
 If the inputs themselves are mutually commuting Hermitian elements of $T$, each lies in $R$. Were $R$ only scalars, all the inputs would be scalar, and $R$ would equal $T$. Thus **even a whole commuting table of this kind identifies a channel only if the identity is the only candidate channel**. The first row of the opening table is the one-input case. The hypothesis that the probes lie in $T$ matters. A single coherent probe outside the algebra of diagonal devices can determine their relative phase on a qubit.
 
+## The exact boundary of stationary calibration
+
+Let $C=\operatorname{diag}(e)$ be the system energy in a chosen eigenbasis of dimension $n$. Assume $C\in T$, as when it is both supplied in $D$ and the only charge. Give any feasible table of stationary inputs $F_i$. Since $C$ commutes with each input and its adjoint, $C$ lies in $R$. **No such table can determine the output on a state with coherence across different energies.** There are uncountably many possible outputs on each such state.
+
+Conversely, **two stationary inputs suffice for every stationary prediction** under the same unitary. They are
+$$
+ F_0=\operatorname{diag}(1,2,\ldots,n)\big/\sum_{j=1}^n j,\qquad
+ (F_1)_{ij}=\frac{1}{n}\,\mathbf 1_{e_i=e_j}.
+$$
+Both are positive with trace one. The second is a rescaled Gram matrix of basis vectors marked by energy. Commuting with $F_0$ forces a matrix to be diagonal. Commuting with $F_1$ forces its entries to be constant within each energy block. Every stationary state commutes with every such matrix, so the prediction test passes. This direction works even without $C\in T$. No minimality claim is needed.
+
+For a concrete case, levels with energies $(0,0,1)$ allow coherence between the first two levels. The second probe supplies that coherence. Exact outputs on both probes fix the result on any mixture or superposition within the first two levels. Under the stated hypothesis on $C$ they cannot fix the result on an equal superposition of the first and third levels. The two inputs require a choice of basis inside degenerate energy spaces. Their construction adapts the [two-input unitary characterization of Reich, Gualdi and Koch](https://arxiv.org/pdf/1305.3222#page=3) to block-diagonal probes.
+
 ## Limits
 
 These tests assume the same reversible channel fits every input, with exact data. They give no statistical guarantee from finite measurements. The proof allows arbitrary Hermitian probes as algebraic tests. Available preparations, available readouts, the assignment of the two roles, and the actual occurrence of an interaction require separate arguments.
@@ -67,4 +80,5 @@ These tests assume the same reversible channel fits every input, with exact data
 
 * [Support](formal/OrbitSupport.lean), [phase freedom](formal/OrbitFreedom.lean), [distinct channels](formal/OrbitDistinct.lean), [count test](formal/OrbitCount.lean), [full support](formal/OrbitFaithful.lean).
 * [Square root](formal/OrbitSquareRoot.lean), [intertwining](formal/OrbitIntertwine.lean), [mixed table criterion](formal/OrbitMixed.lean), [coset](formal/OrbitRecord.lean), [prediction](formal/OrbitPredict.lean), [whole device](formal/OrbitDevices.lean), [commuting probes](formal/OrbitCommuting.lean), [stationary density and reference](formal/OrbitStationary.lean).
+* [Stationary limitation](formal/CalibrateEnergy.lean), [first input](formal/CalibrateWeights.lean), [second input](formal/CalibrateBlocks.lean), [exact boundary](formal/CalibratePair.lean).
 * [Exact checks](checks/orbit_mixed.py) include a singular solution space, a coherent qubit probe and a joint entangled input.
