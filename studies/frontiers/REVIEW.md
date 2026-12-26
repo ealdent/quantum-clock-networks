@@ -15,7 +15,7 @@ We can test a narrower claim. Could a source that stays unchanged under its own 
 
 **How decisive can this be?** With [more private settings and repeated comparisons](DECISION.md) the observers can make both types of error as small as they like. A stationary source can coordinate its answers across the whole batch. It still cannot tell two questions apart if both people have turned their controls by the same extra amount.
 
-**How much might be hidden?** With eight choices each, a 99% chance of passing requires a globally stationary explanation to have [at least eight distinguishable energy phases](OUTSIDE.md) outside the controls. That conclusion allows even a joint final detector.
+**How much might be hidden?** With eight choices each, a 99% chance of passing requires a globally stationary explanation to have [at least eight distinguishable energy phases](OUTSIDE.md) outside the controls. That conclusion allows even a joint final detector. In the Bell experiment [eight hidden dimensions suffice](PHASE_COST.md) to reproduce every answer with the original detectors, provided the source can choose the accessible memory spectrum. More generally, the exact cost is one dimension per option after enough repeats.
 
 **Why this still leaves passage open.** The test assumes that the observers get their clocks before their meters. The proposed preparation already supplies a phase relation. The test can expose that resource. It cannot explain where the sequence of deliveries came from.
 

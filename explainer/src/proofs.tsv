@@ -3044,3 +3044,17 @@ time	ClockInterveneLadder	3,11,12,13	Prove the exact orthogonality relations use
 time	ClockInterveneWheel	3,11,12,13	Turn a local setting into a Fourier label using a stationary entangled pair.	The opposite energy ladder is outside the controls.
 time	ClockInterveneLadderRead	3,11,12,13	Read the first setting modulo the number of levels.	Includes a complete assignment of off-shell answers.
 time	ClockInterveneTight	3,11,12,13	Prove the exact optimum when the difference is available for scoring.	Allows the codebook to be chosen, distinct from optimizing the Bell likelihood score.
+time	ClockInterveneAddress	3,11,12,13	Prepare a mixed clock with coherent labels in a single total energy.	Equal energies share labels.
+time	ClockInterveneReleaseMeters	3,11,12,13	Deliver arbitrary mixed meters with the exact total-energy projection.	The retained memory carries the label, with a fresh finite environment.
+time	ClockInterveneRemainder	3,11,12,13	Split an energy into an outside representative and a dormant multiple on the controlled link.	The memory spectrum is chosen for the calibrated step.
+time	ClockInterveneSimulate	3,11,12,13	Reproduce all conserving observations without revisiting the clocks.	The outside participates in the second delivery.
+time	ClockInterveneParallel	3,11,12,13	Derive the law of independent repeats from normalized product sources and effects.	Independence applies to the proposed preparation.
+time	ClockInterveneTransport	3,11,12,13	Track the separate registers through the two laboratory orderings.	Reindexing preserves energy and output probabilities.
+time	ClockInterveneParallelInput	3,11,12,13	Relate one turn of a whole batch to identical turns of its independent copies.	Uses additive energies and a shared step.
+time	ClockInterveneLocalSchedule	3,11,12,13	Realize the target score with exactly the fixed local comparisons.	Every outcome has an energy-conserving effect.
+time	ClockIntervenePullEffect	3,11,12,13	Pull a general finite response back to the handoff preserving positivity and completeness.	The delivery cannot use the issued clocks.
+time	ClockIntervenePeriodic	3,11,12,13	Keep the required number of outside phases bounded as the number of copies grows.	The occupied phases are roots of unity for the chosen grid.
+time	ClockInterveneApparatus	3,11,12,13	Transfer the hidden phase bound to stationary preparations followed by meter delivery.	The lower bound even permits two commuting controls on a shared link.
+time	ClockInterveneExactSize	3,11,12,13	Derive the minimum hidden dimension above the last exclusion threshold.	Applies to any commuting final effect under the stated phase condition.
+time	ClockIntervenePhaseCost	3,11,12,13	Prove exact minimum dimension for periodic sources with a qualifying transition.	The comparison bank stays fixed across questions.
+time	ClockInterveneBellCost	3,11,12,13	Specialize the exact hidden dimension theorem to two independent Bell sources.	The Lean repeat threshold is existential.

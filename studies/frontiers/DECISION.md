@@ -36,7 +36,7 @@ Take independent Bell pairs of clocks and meters, each in $(|00\rangle+|11\rangl
 
 For $m=8$ the [matrix calculation and count enumeration](../../explainer/index.html#check/time/check_clock_decision) give $r\approx0.96338835$. With 176 repeats the formula guarantees at least 99% up to numerical evaluation of $r$, using 704 clock pairs and 704 meter pairs. Summing the probabilities of the possible agreement counts gives about **99.98%**. The stationary ceiling is still 23.44%. These are predictions for the ideal preparation. The example has no measured data. Lean checks the general inequality. The displayed decimals come from the numerical calculation.
 
-[What if something is hidden outside both observers' reach?](OUTSIDE.md) The same test can put a lower bound on how many distinct phases that system must provide.
+[What if something is hidden outside both observers' reach?](OUTSIDE.md) The same test can put a lower bound on how many distinct phases that system must provide. With repeated Bell pairs we can [match that bound with a stationary model](PHASE_COST.md).
 
 ## What the result can tell us
 

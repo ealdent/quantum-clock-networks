@@ -18,7 +18,7 @@ Equivalently a success probability $p$ [requires](../../explainer/index.html#pro
 
 * **One phase.** The original ceiling $(2m-1)/m^2$ returns. The outside can have unlimited degeneracy.
 * **Any fixed finite limit on phases.** [There is a test](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Decision.bounded_outside) driving the stationary pass probability and the proposed preparation's failure probability as low as desired, provided a qualifying clock transition exists. The required settings and number of copies can grow with the limit.
-* **No such limit.** For a fixed experiment, a sufficiently rich outside may restore a stationary explanation. The next example proves sharpness of the bound across guessing tests. It leaves the exact optimum for the particular four-comparison score open.
+* **No such limit.** For a fixed experiment, a sufficiently rich outside may restore a stationary explanation. For [repeated Bell pairs](PHASE_COST.md), exactly $m$ hidden dimensions are necessary and sufficient for reproducing all the answers once the proposed pass rate exceeds $1-1/m^2$. The best *partial* score with fewer dimensions remains open for that particular experiment. The example below proves sharpness across guessing tests.
 
 ## Why the square appears
 
