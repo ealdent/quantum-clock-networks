@@ -1,6 +1,6 @@
 # Which changes can a resident make?
 
-[Study 26](README.md) · [Deriving the individual laboratories](TwoCosts.md) · [Adding an apparatus](WriteEnergy.md)
+[Study 26](README.md) · [Deriving the individual laboratories](TwoCosts.md) · [Adding an apparatus](WriteEnergy.md) · [Two-site control](JointChoice.md)
 
 **One-site operations that keep every possible input in the ground space give a strict order in the two-cost model.** A legal basis word can be taken to another with certainty exactly when every bit set in the source is also set in the target. Even a nonzero amplitude is impossible in the other cases, including through intermediate superpositions. A physical requirement on the apparatus [changes this answer](WriteEnergy.md).
 

@@ -1,6 +1,6 @@
 # Can an energy-conserving apparatus make the write?
 
-[Study 26](README.md) · [Two static terms](TwoCosts.md) · [Which changes preserve the ground space?](LocalChoice.md)
+[Study 26](README.md) · [Two static terms](TwoCosts.md) · [One-site access](LocalChoice.md) · [Two-site access](JointChoice.md)
 
 **In the two-cost model, an apparatus acting at a single site cannot write a 1 from a 0 if its joint operation conserves total energy for all inputs.** A pure blank memory does not remove the obstruction. The result needs an untouched remote system with both a blank and an occupied configuration. The operation must be the same for both configurations.
 
