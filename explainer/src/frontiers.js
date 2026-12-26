@@ -48,7 +48,8 @@ const reviewLabels = {
   renew:"Fresh choices with every outcome",
   evidence:"What a finite record proves",
   accuracy:"The best error rate",
-  memories:"Can we trust the record?"
+  memories:"Can we trust the record?",
+  shared:"How many shared values?"
 };
 // A return in each arm uses that arm's own inverse. Both probabilities are
 // unconditional. Intersect the inequalities of PassageFit.noisy_region with [0,1].
