@@ -101,6 +101,24 @@ Run `python3 studies/formal/check_clock_neighbour.py` with NumPy for the [single
 
 Run `python3 studies/formal/check_clock_labels.py` to [change the hidden reading](check_clock_labels.py), compare the full notebook states and reproduce the [optimal counts](check_clock_labels.txt).
 
+## Matching without observer labels
+
+[Six-cell experiment](../../explainer/index.html#emergence/780) · [Related work](../../explainer/index.html#literature/48) · [Full derivation](EMERGENCE.md#780-can-the-records-themselves-tell-us-who-learned-what)
+
+A match can be measurable even when the proposed predecessor of the **whole pair** is ambiguous. Start with [the three pairs](ClockOverlapExample.lean) and [the present-only test](ClockOverlapOperational.lean). Each part of the derivation lists all its source files. These are the main entry points.
+
+| Question | Key proofs |
+| --- | --- |
+| [Can anonymous alternatives be named consistently?](../../explainer/index.html#emergence/781) | [Local partners](ClockOverlapPorts.lean) · [Global names](ClockOverlapNames.lean) · [Notebook reduction](ClockOverlapNotebook.lean) |
+| [Can every cell report the obstruction?](../../explainer/index.html#emergence/783) | [Exact equations](ClockOverlapSyndrome.lean) · [New information](ClockOverlapInformation.lean) · [Seven rings](ClockOverlapSamples.lean) · [Unique binary rule](ClockOverlapUnique.lean) |
+| [What survives every local comparison?](../../explainer/index.html#emergence/785) | [Hidden data](ClockOverlapLocal.lean) · [Invariants](ClockOverlapInvariant.lean) · [Commutant](ClockOverlapCommutant.lean) · [Visible tests](ClockOverlapInternal.lean) |
+| [Why does the six-cell pair work?](../../explainer/index.html#emergence/787) | [Allowed pairs](ClockOverlapSeam.lean) · [Both neighbours](ClockOverlapCycle.lean) · [Local sign](ClockOverlapStrands.lean) · [Unrestricted flags](ClockOverlapUnrestricted.lean) |
+| [How much can the proposed probability vary?](../../explainer/index.html#emergence/789) | [Complete interval](ClockOverlapOdds.lean) · [Local Hamiltonian](ClockOverlapPairLaw.lean) · [Ground space](ClockOverlapPairGround.lean) · [Reading both banks](ClockOverlapBoundary.lean) |
+| [Do coherent copies help?](../../explainer/index.html#emergence/791) | [One pair](ClockOverlapCoherence.lean) · [Two pairs](ClockOverlapTwoPairs.lean) · [All averaged data](ClockOverlapTomography.lean) · [Unknown phase](ClockOverlapOrbit.lean) |
+| [Is a stationary detector enough?](../../explainer/index.html#emergence/793) | [Signs](ClockOverlapReadout.lean) · [Full physical basis](ClockOverlapBlocks.lean) · [Pointer error](ClockOverlapLayer.lean) · [Counterexample](ClockOverlapStationary.lean) |
+
+Run the three checks from the repository root with Python, NumPy and SciPy. [Matching](check_clock_matching.py) enumerates the binary rules and computes connected components from physical cells. [Pair phase](check_clock_pair_phase.py) diagonalizes a four-flag device and measures coherent products. [Overlap](check_clock_overlap.py) tests the interference detector across all lamp settings through eight cells and the full pointer operator through four. These are finite numerical checks. The Lean sources prove the size-independent statements under the indicated hypotheses.
+
 ## Ring cost
 
 [Open the proof in the reader](../../explainer/index.html#cost) · [Read the derivation](RING_COST.md) · [General Lean statements](RingResult.lean) · [Six stations](RingSixResult.lean)

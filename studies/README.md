@@ -14,6 +14,8 @@ The [stationary prediction](../explainer/index.html#emergence/753) removes the s
 
 The [undated notebook](../explainer/index.html#emergence/758) puts memory inside the stationary system. A [local test](../explainer/index.html#emergence/764) distinguishes three accounts of how the answers are stored. The [same physical evidence](../explainer/index.html#emergence/766) can still fit opposite accounts of which configuration came first. On a ring of six cells, [one fixed cell](../explainer/index.html#emergence/773) gives a 61.785% plus rate. A separate record guaranteed to differ by one flag forces 50%. See the [proof map](formal/README.md#an-undated-notebook).
 
+The [paired notebook](../explainer/index.html#emergence/780) asks whether local interactions can identify which earlier report belonged to a resident. Two adjacent cells can reveal the relative alignment of both banks. The same aligned state [admits opposite conclusions about acquisition](../explainer/index.html#emergence/788). The [proof map](formal/README.md#matching-without-observer-labels) separates hard local constraints from minimum energy and stationarity.
+
 The original 21 inputs and the verification totals below describe the earlier work. The later collections have a [separate inventory](frontiers/lean.tsv) and [reproduction command](frontiers/README.md#verification).
 
 ## Which findings belong together?

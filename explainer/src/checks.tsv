@@ -142,3 +142,6 @@ time	check_clock_filters	3,11,12,13	Apply the two local flag gates to 330 inputs
 time	check_clock_audit	3,11,12,13	Compare the two-test limit to the largest eigenvalue on a stationary energy shell and verify all 105 examples achieving equality.
 time	check_clock_renew	3,11,12,13	Two complementary measurements give uniform settings on every branch and change the prearranged three-level imitation.
 time	check_clock_evidence	3,11,12,13	Check stationary likelihood bounds with degeneracies and Bell sources from 1 through 704 pairs.
+time	check_clock_matching	3,11,12,13,14	Enumerate the local relay rules, recover contact classes from physical cells and compare lamp patterns in the six-cell pair.
+time	check_clock_pair_phase	3,11,12,13,14	Find the two zero modes from four flags and compare single-bank, ordered and coherent two-pair measurements across nine biases.
+time	check_clock_overlap	3,11,12,13,14	Check the signed detector for all settings through eight cells and diagonalize every pointer block through four cells.
