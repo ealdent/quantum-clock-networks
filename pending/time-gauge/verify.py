@@ -65,6 +65,7 @@ EXPECTED = {
     "broken/Bend.lean": 4,
     "broken/Curve.lean": 5,
     "broken/Timeless.lean": 8,
+    "broken/Sign.lean": 4,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -96,6 +97,7 @@ IMPORTS = {
     "broken/Bend.lean": ("spacetime/Table.lean",),
     "broken/Curve.lean": ("broken/Bend.lean",),
     "broken/Timeless.lean": ("broken/Curve.lean", "spacetime/Exchange.lean"),
+    "broken/Sign.lean": ("broken/Timeless.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
