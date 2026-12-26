@@ -115,7 +115,8 @@ function interventionLab(route) {
     host.innerHTML=heading("How close can a stationary source get?",
       "Give each person twice as many settings as clock levels. Compare the chance that both answer yes when they picked the same number. The source can use a hidden system that neither switch touches.")+
       tabs("Levels in each clock and meter",cases)+
-      `<label class="trial-toggle"><input id="fullHidden" type="checkbox"> Allow as many hidden levels as clock levels</label>
+      `<label for="hiddenBudget">Hidden levels allowed per trial<output id="hiddenCount" for="hiddenBudget"></output></label>
+      <input type="range" min="1" step="1" id="hiddenBudget">
       <div class="pattern-key"><span>Independent pairs</span><span id="patternAlt"></span></div>
       <div id="patternChart" role="img"></div>
       <p class="trial-hint">Each column shows a shared setting number. Heights are relative to the highest probability for that clock size.</p>
@@ -124,12 +125,15 @@ function interventionLab(route) {
         <div><span>All other shared settings</span><strong id="restRates"></strong></div>
       </div>
       ${outcome("patternVerdict")}
-      <p class="trial-hint">The calculation assumes exact private controls. The smaller source is as close as possible for this one statistic. A real trial also needs a sampling error estimate.</p>`;
+      <p class="trial-hint">The source may randomly change its hidden energies before each trial. The guarantee assumes exact private controls. Real data would need a sampling error estimate. <a href="#review/budget">Why the bound survives random choices →</a></p>`;
+    const budget=get("#hiddenBudget");
+    const divisor=(a,b)=>b===0?a:divisor(b,a%b);
     let m;
     const fmt = x=>+(100*x).toFixed(4)+"%";
     function compare() {
-      const d=m-1, fit=get("#fullHidden").checked, h=fit?m:d, high=1/(m*m);
-      const diff=fit?0:high/(1+d*d);
+      const h=+budget.value, fit=h===m, high=1/(m*m);
+      const total=m*m*(m-h+h*(m-1)), diff=(m-h)/total;
+      get("#hiddenCount").textContent=h;
       const top=high-diff, alt=h+" hidden level"+(h===1?"":"s");
       const chart=get("#patternChart");
       get("#patternAlt").textContent=alt;
@@ -145,13 +149,13 @@ function interventionLab(route) {
         tell("patternVerdict","Every outcome can match.",
           "With "+m+" suitably spaced hidden levels, a stationary source can reproduce even the cases where the settings differ. The source can choose its link energies and how to supply the meters.");
       } else {
-        const denom=m*m*(1+d*d);
-        tell("patternVerdict","The closest fit misses by 1/"+denom+".",
+        const g=divisor(m-h,total);
+        tell("patternVerdict","The closest fit misses by "+((m-h)/g)+"/"+(total/g)+".",
           "That’s about "+(+(100*diff).toFixed(4))+" percentage points. Any stationary source with at most "+alt+" must miss at least one of these probabilities by that much. This example misses all of them by exactly that amount.");
       }
     }
-    get("#fullHidden").onchange=compare;
-    presets(cases,([key])=>{m=+key;compare();},"3");
+    budget.oninput=compare;
+    presets(cases,([key])=>{m=+key;budget.max=m;budget.value=m-1;compare();},"3");
 
     // A fixed three-level example isolates the distinction between size and spacing.
     const place=$$("h2",article).find(h=>h.textContent.includes("wrong levels"));

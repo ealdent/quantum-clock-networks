@@ -3070,9 +3070,12 @@ time	ClockInterveneCoset	3,11,12,13	Use a rotated set of equally spaced outside 
 time	ClockInterveneShape	3,11,12,13	Classify spectra and bound the effect of errors on dimension exclusion.	Only the exact spectral characterization requires exact zeros.
 time	ClockInterveneDependence	3,11,12,13	Find a common linear relation and bound the central probability by its neighbors.	Only the number of outside frequencies matters.
 time	ClockInterveneCenter	3,11,12,13	Prove the dimension exclusion for imperfect equal-setting probabilities.	Uses twice as many setting options as the basic test.
-time	ClockInterveneAlmost	3,11,12,13	Prepare a smaller globally stationary source and fully conserving meter delivery.	The source uses the upper clock labels.
-time	ClockInterveneProjection	3,11,12,13	Evaluate the two-yes statistic for the smaller source, including its lowest-meter branch.	All outcomes remain normalized.
+time	ClockInterveneAlmost	3,11,12,13	Prepare a smaller globally stationary source and fully conserving meter delivery.	The source chooses d clock labels and keeps a spare for unmatched meters.
+time	ClockInterveneProjection	3,11,12,13	Evaluate the two-yes statistic for the smaller source, including its spare-meter branch.	All outcomes remain normalized.
 time	ClockInterveneBestTolerance	3,11,12,13	Prove the exact least maximum error of a smaller stationary explanation.	The optimum concerns the equal-setting coincidence probabilities.
 time	ClockInterveneTrace	3,11,12,13	A complex matrix of shifted amplitudes has squared trace at most the number of distinct phases times its squared Frobenius norm.	This is linear algebra with no probabilistic normalization.
 time	ClockInterveneLinear	3,11,12,13	Turns the amplitude inequality into a weighted constraint for any joint event in the stationary model. Convex combinations preserve it.	The number of phases is bounded per branch. Detector information cannot include leaked commands.
 time	ClockInterveneRandomize	3,11,12,13	The error floor applies to any finite lottery over physical sources with at most d hidden dimensions per draw.	The probability compared is the unconditional double click at each aligned setting. The lottery must be independent of settings.
+time	ClockIntervenePermute	3,11,12,13	Average the squared magnitude of a partial sum over permutations of a zero-sum list of unit phases.	The labels are sampled without replacement.
+time	ClockInterveneDesign	3,11,12,13	Each subset gives a stationary preparation and an energy-conserving way to supply the two meters.	Hidden energies and delivery may be chosen before the commands.
+time	ClockInterveneRandomBudget	3,11,12,13	The smallest worst error over physical lotteries equals the phase bound for every d below m.	This compares all shared-setting double clicks. The statement does not optimize the full answer table.

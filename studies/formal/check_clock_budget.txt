@@ -1,0 +1,12 @@
+m=2, d=1, least maximum error 1/8, 2 choices of levels.
+m=3, d=1, least maximum error 1/18, 3 choices of levels.
+m=3, d=2, least maximum error 1/45, 3 choices of levels.
+m=4, d=1, least maximum error 1/32, 4 choices of levels.
+m=4, d=2, least maximum error 1/64, 6 choices of levels.
+m=4, d=3, least maximum error 1/160, 4 choices of levels.
+m=5, d=4, least maximum error 1/425, 5 choices of levels.
+m=6, d=5, least maximum error 1/936, 6 choices of levels.
+m=7, d=6, least maximum error 1/1813, 7 choices of levels.
+m=8, d=7, least maximum error 1/3200, 8 choices of levels.
+m=9, d=8, least maximum error 1/5265, 9 choices of levels.
+1004 conserving channels, 36 uniform lotteries and 720 extra complex amplitude tests.

@@ -171,6 +171,7 @@ def findings(page, goto):
 def intervention_tests(page, goto, capture):
     """Compare the visible decisions to finite counts and analytic boundary cases."""
     from itertools import product
+    from fractions import Fraction
     find = page.locator
 
     def preset(lab, key):
@@ -259,10 +260,14 @@ def intervention_tests(page, goto, capture):
         for i in range(2*m):
             assert heights[2*i] == int(i % m == 0)
             assert abs(abs(heights[2*i] - heights[2*i+1])/m**2 - 1/denominator) < 1e-6
-        find("#fullHidden").check()
+        for d in range(1, m):
+            find("#hiddenBudget").fill(str(d))
+            optimum = Fraction(m-d, m*m*(m-d+d*(m-1)))
+            expect(find("#patternVerdict strong")).to_contain_text(str(optimum)+".")
+        find("#hiddenBudget").press("End")
         expect(find("#patternVerdict strong")).to_contain_text("Every outcome")
         expect(find("#restRates")).to_have_text("0% vs 0%")
-        find("#fullHidden").uncheck()
+        find("#hiddenBudget").press("ArrowLeft")
     expect(find("#toneVerdict p")).to_contain_text("0, 2, 4")
     for x in (4, 1):
         find(f'[data-tone="{x}"]').click()
