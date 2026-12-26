@@ -1,6 +1,6 @@
 // Interactive examples for the internal-observer studies. All presets are predictions.
 function interventionLab(route) {
-  const pages = ["links","pulses","pattern","decision","copies","pairing","carrier","return","relay","contact"];
+  const pages = ["links","pulses","pattern","decision","filters","copies","pairing","carrier","return","relay","contact"];
   const page = route.split("/")[1];
   if (!pages.includes(page)) return;
   const article = $(".manuscript",detail);
@@ -12,7 +12,10 @@ function interventionLab(route) {
   host.setAttribute("aria-labelledby", "trialTitle");
   host.id = page+"Lab";
   // Define the two deliveries and the readings before asking visitors to choose labels.
-  const anchor = ["links","pulses","pattern"].includes(page) ? $("table",article)?.closest(".table-wrap") || $("table",article) : page==="decision" ? $$("p",article)[3] : null;
+  const anchor = ["links","pulses","pattern"].includes(page) ?
+    $("table",article)?.closest(".table-wrap") || $("table",article) :
+    page==="decision" ? $$("p",article)[3] :
+    page==="filters" ? $("ol",article) : null;
   (anchor || $("p",article)).after(host);
   const get = s => $(s,host), all = s => $$(s,host);
   const pc = n => +(n*100).toFixed(2)+"%";
@@ -108,6 +111,64 @@ function interventionLab(route) {
     get("#linkNext").onclick=()=>{ at++; refresh(); };
     get("#linkReset").onclick=()=>reset(4);
     presets(cases,([n])=>reset(+n),"4");
+  }
+
+  if (page==="filters") {
+    const cases=[["ideal","Proposed source"],["joint","Prearranged choices"],
+      ["fresh","Fresh choices"],["outside","Unchecked link"]];
+    const checks=[["none","Skip checks"],["now","Read flags first"],["later","Read flags last"]];
+    host.innerHTML=heading("Which explanation survives the checks?",
+      "Give each person a three-level clock and six choices. Count a hit only when both people pick the specified number and both say yes.")+
+      '<h3>1 · Select the input</h3>'+tabs("Source and connections",cases)+
+      '<p id="sourceStory"></p><h3>2 · Check both choice registers</h3>'+
+      tabs("When to check the flags",checks,"checktime")+
+      `<div class="filter-counts">
+        <h3>Expected counts in 34,992 trials</h3>
+        <div class="trial-checks">
+          <div><span>Checks failed</span><strong id="filterFail"></strong></div>
+          <div><span>Both chose 0 and said yes</span><strong id="filterHigh"></strong></div>
+          <div><span>Both chose 1 and said yes</span><strong id="filterLow"></strong></div>
+          <div><span>All other trials</span><strong id="filterOther"></strong></div>
+        </div>
+        <div class="filter-line" id="filterShown"></div>
+      </div>
+      ${outcome("filterVerdict")}
+      <p class="trial-hint">These are exact expectations, with no data collected. The total makes all four counts whole numbers. It is not a required sample size.</p>
+      <p class="trial-hint"><a href="#review/sixinputs">See what a five-part check can miss →</a></p>`;
+    const stories={
+      ideal:"The two clocks share a quantum state. The meters share another, prepared independently. Both choice registers start in pure, uniform superpositions.",
+      joint:"The source is stationary. It supplies both choices and both meters. Every five of its six inputs look just as they would with fresh classical labels. Only the full input reveals the correlation.",
+      fresh:"Keep the same clocks and links as the prearranged source, but supply fresh choice registers in pure superpositions. The clocks and links together are still stationary.",
+      outside:"The choices are fresh, but the meters already share correlations with the clocks and are beyond the controls. A stationary preparation on this hardware can imitate all the answers."
+    };
+    let source="joint", when="now";
+    const count=n=>n.toLocaleString("en-US");
+    function showFilters(){
+      const checking=when!=="none", checked=checking && source==="joint";
+      const constant=checked || source==="fresh";
+      const total=34992, fail=checked?total*35/36:0;
+      const hits=(total-fail)/(36*(constant?27:9)), other=constant?hits:0;
+      get("#sourceStory").textContent=stories[source];
+      get("#filterFail").textContent=checking?count(fail):"No check";
+      get("#filterHigh").textContent=count(hits);
+      get("#filterLow").textContent=count(other);
+      get("#filterOther").textContent=count(total-fail-hits-other);
+      get("#filterShown").textContent=when==="later"?"All flags and answers are read together at the end.":
+        checking?"Flags are read before the turns. Any failure counts as a loss.":"The registers control the turns without a check.";
+      const result=source==="outside"?["A stationary explanation survives.",
+          "The checks can secure the choices. They cannot control a connection the observers cannot reach."]:
+        source==="ideal"?["The proposed signal survives.","The two shared settings have different rates. With both checks and all links covered, no stationary input could do this."]:
+        source==="fresh"?["The signal disappears.",
+          "A common turn has no effect. Both settings give the same count, with or without checks."]:
+        checking?["The prearranged source fails.",
+          "It fails at least one check in 35 out of every 36 trials on average. The two hit counts are equal. Switching when the flags are read makes no difference."]:
+          ["The imitation matches the proposed source.",
+          "This stationary preparation reproduces all the answers when the observers trust the labels. Check the registers to separate the two explanations."];
+      tell("filterVerdict",...result);
+    }
+    all("[data-checktime]").forEach(b=>b.onclick=()=>{when=b.dataset.checktime;choose("checktime",when);showFilters();});
+    choose("checktime",when);
+    presets(cases,([key])=>{source=key;showFilters();},"joint");
   }
 
   if (page==="pattern") {

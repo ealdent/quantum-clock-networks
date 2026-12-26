@@ -197,6 +197,37 @@ def intervention_tests(page, goto, capture):
         expect(find("#linkVerdict strong")).to_contain_text(
             "A stationary source still fits" if count else "No stationary source fits")
 
+    find('.link-lead a[href="#review/filters"]').click()
+    expect(find("#filterFail")).to_have_text("34,020")
+    for case in ("ideal","fresh","joint","outside"):
+        preset("filters",case)
+        for timing in ("none","now","later"):
+            click = find(f'[data-checktime="{timing}"]')
+            click.click()
+            expect(click).to_have_attribute("aria-pressed", "true")
+            blocked = case == "joint" and timing != "none"
+            fail = 34992*35//36 if blocked else 0
+            a = (34992-fail)//(36*(27 if blocked or case=="fresh" else 9))
+            b = a if blocked or case=="fresh" else 0
+            expect(find("#filterFail")).to_have_text("No check" if timing=="none" else f"{fail:,}")
+            expect(find("#filterHigh")).to_have_text(str(a))
+            expect(find("#filterLow")).to_have_text(str(b))
+            expect(find("#filterOther")).to_have_text(f"{34992-fail-a-b:,}")
+    expect(find("#filterVerdict strong")).to_contain_text("survives")
+    root = "ClockNetwork.Intervene.Visibility.Decision.Internal."
+    for section, symbol in [("filters","Filter.deferred"), ("filters","Filter.exact_size"),
+                            ("sixinputs","Correlation.six"), ("inside","equivalence"),
+                            ("budget","")]:
+        goto("review/"+section)
+        name = root+symbol if symbol else "ClockNetwork.Intervene.Visibility.Decision.Pattern.Budget.optimal"
+        find(f'#detail a[href="#proof/{name}"]').first.click()
+        expect(find("#detail h1")).to_have_text(name)
+        find(f'.module-scope a[href="#review/{section}"]').first.click()
+        expect(find("#detail .manuscript")).to_be_visible()
+    goto("library?q=two+local+checks")
+    find('a.hit[href="#review/filters"]').click()
+    expect(find("#filterFail")).to_have_text("34,020")
+    goto("overview")
     find('.link-lead a[href="#review/links"]').click()
     counts(4)
     expect(find("#linkNext")).to_be_disabled()
@@ -370,7 +401,7 @@ def intervention_tests(page, goto, capture):
         expect(find("#relayBars b").last).to_have_text(score)
     for width in (390, 320):
         page.set_viewport_size({"width":width, "height":900})
-        for lab in ("links","pulses","pattern","decision","copies","carrier","return","relay","contact","pairing"):
+        for lab in ("links","pulses","pattern","decision","filters","copies","carrier","return","relay","contact","pairing"):
             goto("review/"+lab)
             if lab == "pattern":
                 preset(lab,10)
@@ -387,7 +418,7 @@ def intervention_tests(page, goto, capture):
             assert box.evaluate("el => el.scrollWidth <= el.clientWidth+1"), (width,lab)
     page.set_viewport_size({"width":1440, "height":1000})
     goto("overview")
-    print("PASS: ten internal intervention models, private controls, sharp thresholds, proof links and mobile layout", flush=True)
+    print("PASS: eleven internal intervention models, private controls, sharp thresholds, proof links and mobile layout", flush=True)
 
 
 def frontier_studies(page):
