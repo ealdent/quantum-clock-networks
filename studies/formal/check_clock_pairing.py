@@ -162,6 +162,66 @@ def test_separable():
     print("64 products imitate the separable signal, every three-qubit marginal is uniform")
 
 
+def decode(t):
+    a, b, c, d = match(t).ravel()
+    return ((a-d + 1j*(c+b-1))/2, (a+d-1 + 1j*(c-b))/2)
+
+
+def positive_blocks(n, endpoints, z, u):
+    # Each prescribed entry consumes twice its modulus in trace.
+    m = np.zeros((n, n), complex)
+    for (a, b), value in zip(endpoints, [z, u]):
+        m[a, a] = m[b, b] = abs(value)
+        m[a, b], m[b, a] = value, value.conjugate()
+    assert m.trace().real <= 1 + 1e-12
+    m[endpoints[0][0], endpoints[0][0]] += 1 - m.trace()
+    state(m)
+    return m
+
+
+def split(z, u):
+    def factor(v):
+        return v/np.sqrt(abs(v)) if v else 0
+    ij = [(0, 3), (1, 2)]
+    a = positive_blocks(4, ij, factor(z), factor(u))
+    b = positive_blocks(4, ij, np.sqrt(abs(z)), np.sqrt(abs(u)))
+    return np.kron(a, b)
+
+
+def test_regions():
+    rng = np.random.default_rng(127)
+    for _ in range(96):
+        # Arbitrary states including local biases. Recover only the two
+        # off-diagonal entries from the four measured agreement rates.
+        f = rng.normal(size=(16, 5)) + 1j*rng.normal(size=(16, 5))
+        any_state = f @ f.conj().T / np.linalg.norm(f)**2
+        t = table(any_state)
+        same(table(pinch(any_state)), t)
+        same(decode(t), [any_state[3, 12], any_state[6, 9]])
+        z, u = decode(t)
+        fair = positive_blocks(16, [(3, 12), (6, 9)], z, u)
+        same(pinch(fair), fair)
+        same(match(table(fair)), match(t))
+    n = 0
+    for phase in (1, -1j, np.exp(.37j)):
+        for k in range(9):
+            for scale in (0, .4, 1):
+                z = (k/16)**2 * phase * scale
+                u = ((8-k)/16)**2 * phase.conjugate() * scale
+                x = split(z, u)
+                same(independent(x), x)
+                same(decode(table(x)), [z, u])
+                same(table(pinch(x)), table(x))
+                same(distance(pinch(x), independent(pinch(x))), abs(z))
+                if z == 0:
+                    same(pinch(x), x)
+                s = positive_blocks(16, [(3, 12), (6, 9)], k/16*phase, (8-k)/16*phase)
+                same(decode(table(s)), [k/16*phase, (8-k)/16*phase])
+                n += 1
+    print(f"Recovered both coherences on 96 inputs and verified {n} independent constructions")
+
+
 if __name__ == "__main__":
     test_sources()
     test_separable()
+    test_regions()

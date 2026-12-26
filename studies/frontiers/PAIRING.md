@@ -85,6 +85,37 @@ For example, bounding correlation by five percentage points leaves at least twen
 
 [Exact cost of the imitation](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.shadow_exact) · [Worst setting](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.frontier) · [Average setting](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.average_frontier)
 
+## Which other results could we see?
+
+We can decide this exactly for **any four agreement rates** on these particular qubits. Write $p_{ab}$ for the chance of equal answers with settings $a,b$. The two complex numbers recovered by the experiment are
+
+$$
+ z=\frac{p_{00}-p_{11}}2+i\,\frac{p_{10}+p_{01}-1}2,\qquad
+ w=\frac{p_{00}+p_{11}-1}2+i\,\frac{p_{10}-p_{01}}2.
+$$
+
+The magnitude $\lvert z\rvert$ measures sensitivity to turning both sensors. The magnitude $\lvert w\rvert$ measures the response to their relative phase. Measuring a single difference of rates can miss a signal in the other part of $z$. [Lean checks the inversion](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.read_both).
+
+| Allowed preparation | Exact condition for the four rates |
+|---|---|
+| Stationary with arbitrary source correlations | $\lvert z\rvert+\lvert w\rvert\le 1/2$ |
+| Independent, with energy coherence allowed | $\sqrt{\lvert z\rvert}+\sqrt{\lvert w\rvert}\le 1/2$ |
+| Independent and stationary | $z=0$ and $\lvert w\rvert\le 1/4$ |
+
+**Read the rows from the top.** Fail the first and the ideal apparatus itself cannot fit. Pass only the first and the data contradict independent preparation, even if we permit time dependence. Pass the first two but fail the third and a trusted independent preparation rules out stationarity. Pass all three and a stationary product is possible. Compatibility never establishes that this is the actual state.
+
+For example, 75%, 50%, 50%, 25% gives $z=1/4$ and $w=0$. In contrast, 100%, 50%, 50%, 100% gives $z=0$ and $w=1/2$. That second table fits a stationary **correlated** state and is impossible for any independent sources. The absence of change when both controls turn cannot certify independence.
+
+**What about the individual answers?** An independent stationary input forces both local bits to be fair in every setting. Add that check to the third row and the result is [necessary and sufficient for the full 16 probabilities](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.stationary_records_iff). For fair local bits the first two rows also classify the entire table. For biased bits they classify only agreement. Irrespective of bias, any actual four-qubit input has a [stationary copy of all its data](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.full_imitation) once correlations are allowed.
+
+### How we know the limits can be attained
+
+The two matrix entries occupy disjoint pairs of basis states. Positivity makes each entry consume at least twice its magnitude from their combined diagonal probabilities. This gives the first bound. Put just that much weight in a positive two-by-two block for each, fill any remainder on a diagonal, and stay entirely at total energy two.
+
+For product sources, each entry factors as a clock entry times a meter entry. Apply the same two-entry bound to each source and use $2\sqrt{ab}\le a+b$. To attain the result, give the two sources equal magnitudes for each factor, placing its phase on the clock. Finally stationarity in a product forbids the transition from 00 to 11 inside either source. The remaining transition between 01 and 10 costs no change in energy.
+
+[Correlations allowed](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.joint_iff) · [Independent sources](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.independent_iff) · [Independent and stationary](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.stationary_iff)
+
 ## Would testing every group of three qubits help?
 
 **No.** We can even remove all entanglement. There is a smaller signal from 56.25% agreement down to 43.75%. The [independent preparation](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.mild_best) and [stationary imitation](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.fake_best) are both mixtures in which every component factors into four single-qubit states. There are 16 components in the former mixture and 64 in the latter. The change of $1/8$ is the [largest possible](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.separable_limit) for such states with this apparatus.
@@ -97,11 +128,11 @@ A violation can reveal coherence already present in the preparation. The calcula
 
 ## What may be new
 
-Phase comparison and averaging over an unknown reference are established techniques. [Bartlett, Rudolph and Spekkens](https://arxiv.org/abs/quant-ph/0610030) cover shared phase references, fixed-energy encodings and two-copy protocols. [Clements and colleagues, Eq. 2](https://arxiv.org/abs/2007.02193) separate the sum and difference of phases in clock correlation spectroscopy. [Branciard and colleagues](https://arxiv.org/abs/1112.4502) use source independence in quantum networks. Their bilocality question is different from stationarity. The candidate contribution here is the precise separation for these controls and readouts, including compatible one-observer data, sharp errors and the cost of relaxing independence. This is a model calculation. No experiment was performed and no priority claim follows.
+Phase comparison and averaging over an unknown reference are established techniques. [Bartlett, Rudolph and Spekkens](https://arxiv.org/abs/quant-ph/0610030) cover shared phase references, fixed-energy encodings and two-copy protocols. [Clements and colleagues, Eq. 2](https://arxiv.org/abs/2007.02193) separate the sum and difference of phases in clock correlation spectroscopy. [Branciard and colleagues](https://arxiv.org/abs/1112.4502) use source independence in quantum networks. Their bilocality question is different from stationarity. [Martinelli and Soares-Pinto](https://arxiv.org/abs/1808.04209) and [Carmo and Soares-Pinto](https://arxiv.org/abs/2007.15592) study asymmetry shared between systems and its role for relational clocks. We use a probability distance and infer a constraint on the preparation from fixed local comparisons. The candidate contribution here is the precise separation for these controls and readouts, including compatible one-observer data, sharp errors and the cost of relaxing independence. This is a model calculation. No experiment was performed and no priority claim follows.
 
 ## Reproduce it
 
-The [matrix experiment](../../explainer/index.html#check/time/check_clock_pairing) explicitly builds the two local measurements. It checks the answer probabilities, 41 points of the tradeoff, the eight-qubit meter swap and the 64-product decomposition. These are numerical cross-checks of the exact proofs.
+The [matrix experiment](../../explainer/index.html#check/time/check_clock_pairing) explicitly builds the two local measurements. It checks the answer probabilities, 41 points of the tradeoff, the eight-qubit meter swap and the 64-product decomposition. It also inverts 96 sample states and checks 81 product constructions. These are numerical cross-checks of the exact proofs.
 
 ## Proof files
 
@@ -124,3 +155,9 @@ The [matrix experiment](../../explainer/index.html#check/time/check_clock_pairin
 * [Two pairs made without entanglement](../../explainer/index.html#source/studies/formal/ClockInterveneNoEntanglement.lean)
 * [The best signal without entanglement](../../explainer/index.html#source/studies/formal/ClockInterveneSeparable.lean)
 * [No proper marginal can see this correlation](../../explainer/index.html#source/studies/formal/ClockInterveneHidden.lean)
+* [Read out both complex entries](../../explainer/index.html#source/studies/formal/ClockInterveneQuadratures.lean)
+* [Necessary limits for three source models](../../explainer/index.html#source/studies/formal/ClockInterveneRegions.lean)
+* [Build positive matrices with prescribed entries](../../explainer/index.html#source/studies/formal/ClockInterveneBlocks.lean)
+* [Assemble a stationary realization](../../explainer/index.html#source/studies/formal/ClockIntervenePrepared.lean)
+* [Realize the product boundary](../../explainer/index.html#source/studies/formal/ClockInterveneConstruct.lean)
+* [Three necessary and sufficient tests](../../explainer/index.html#source/studies/formal/ClockInterveneClassify.lean)
