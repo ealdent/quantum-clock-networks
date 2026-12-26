@@ -1,0 +1,6 @@
+1136 independent setting pairs. Verified all four unconditional probabilities.
+864 spectra checked by complex matrix ranks. 211 contain the required phases.
+2 levels. Peak 0.250000, error below 0.125 excludes smaller hidden dimensions.
+3 levels. Peak 0.111111, error below 0.00584795 excludes smaller hidden dimensions.
+4 levels. Peak 0.062500, error below 0.000422297 excludes smaller hidden dimensions.
+8 levels. Peak 0.015625, error below 1.38392e-07 excludes smaller hidden dimensions.

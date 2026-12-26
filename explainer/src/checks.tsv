@@ -135,3 +135,4 @@ time	check_clock_pulses	3,11,12,13	Compare local switch placements on mixed stat
 time	check_clock_visibility	3,11,12,13	Compare the transition criterion with full mixed-state matrices and independent binary measurements, including swapped local energies.
 time	check_clock_decision	3,11,12,13	Compute the four-comparison pass probability from the Bell-state matrices and test a separate stationary construction with hidden energy ladders.
 time	check_clock_phase_cost	3,11,12,13	Check the complete stationary channel for mixed sources and repeated Bell pairs, including its action on unused inputs.
+time	check_clock_pattern	3,11,12,13	Compute both binary outcomes at each site and check the outside phase criterion by independent complex matrix ranks.

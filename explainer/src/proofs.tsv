@@ -3058,3 +3058,13 @@ time	ClockInterveneApparatus	3,11,12,13	Transfer the hidden phase bound to stati
 time	ClockInterveneExactSize	3,11,12,13	Derive the minimum hidden dimension above the last exclusion threshold.	Applies to any commuting final effect under the stated phase condition.
 time	ClockIntervenePhaseCost	3,11,12,13	Prove exact minimum dimension for periodic sources with a qualifying transition.	The comparison bank stays fixed across questions.
 time	ClockInterveneBellCost	3,11,12,13	Specialize the exact hidden dimension theorem to two independent Bell sources.	The Lean repeat threshold is existential.
+time	ClockInterveneLine	3,11,12,13	Bound an initial amplitude by the next values of a sum of finitely many unit waves.	No separation or uniqueness of frequencies is needed.
+time	ClockInterveneMoments	3,11,12,13	Collect duplicate frequencies and prove finite moment uniqueness.	Uses exact zeros for the phase classification.
+time	ClockInterveneResponseModes	3,11,12,13	Expand any stationary coincidence event into squared finite amplitudes.	The controlled side has arbitrary finite size.
+time	ClockInterveneSilent	3,11,12,13	Turn a pattern of zeros into dimension and phase constraints.	The number of distinct settings and the size of the hidden system are different.
+time	ClockInterveneClicks	3,11,12,13	Construct positive complete measurements within each local energy sector.	One yes or no from each site.
+time	ClockInterveneFlash	3,11,12,13	Compute the probability for every common setting using the complete finite states.	The peak is rare at large dimension.
+time	ClockInterveneObserved	3,11,12,13	Pull back a later joint event to the stationary preparation.	Any isometric channel under the given access order.
+time	ClockInterveneOnePair	3,11,12,13	Prove the minimum hidden dimension for an exact fit to all the settings.	One independent meter pair per trial.
+time	ClockInterveneCoset	3,11,12,13	Use a rotated set of equally spaced outside phases in a conserving simulation.	An accessible link can hold extra complete turns.
+time	ClockInterveneShape	3,11,12,13	Classify spectra and bound the effect of errors on dimension exclusion.	Only the exact spectral characterization requires exact zeros.

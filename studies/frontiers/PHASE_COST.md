@@ -34,7 +34,7 @@ For an exact fit, the stationary source must pass the very same scoring rule as 
 
 Increasing the number of repeats alone cannot force the outside system to grow without limit at a fixed grid. Increasing the number of independent **options** can. The result gives a falsifiable resource requirement for a stationary account. It also demonstrates exactly why an inference from successful intervention to the creation of time would go too far.
 
-[Reproduce the emission matrices](../../explainer/index.html#check/time/check_clock_phase_cost) · [Return to the key findings](REVIEW.md)
+[Use one larger clock per observer](PATTERN.md) · [Reproduce the emission matrices](../../explainer/index.html#check/time/check_clock_phase_cost) · [Return to the key findings](REVIEW.md)
 
 ## Lean proofs
 * [Stationary extension with a coherent energy label](../../explainer/index.html#source/studies/formal/ClockInterveneAddress.lean)
