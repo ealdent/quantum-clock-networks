@@ -2816,3 +2816,9 @@ time	ClockInterveneBorn	3,11,12	Derives the overlap test and the stationary succ
 time	ClockInterveneReflect	3,11,12	Constructs and checks a complex reflection that preserves a chosen input.	The contact is free to couple the two modes.
 time	ClockInterveneRegion	3,11,12	Characterizes all stationary pairs of output rates and constructs every compatible triple.	The detector subspaces may each have two modes.
 time	ClockInterveneSharp	3,11,12	Attains the least occupation change and the maximum stationary success with or without a fair detector.	A separately calibrated interaction may give a lower ceiling.
+time	ClockInterveneExchange	3,11,12	Shows that a fixed exchange gives perfect success on one input and chance on every invariant two-rail density matrix.	The calibrated exchange leaves spectator modes alone.
+time	ClockInterveneRails	3,11,12	Verifies the same perfect data on a stationary two-site source, with separate local phase choices and a conserving exchange.	Stationarity is relative to the additive energy of the uncoupled sites.
+time	ClockInterveneSector	3,11,12	Proves that removing only cross-energy coherences preserves validity, invariant readings and independent degenerate program registers.	The supplied energy basis includes degeneracies.
+time	ClockInterveneTranscript	3,11,12	Matches every branch probability with a single stationary source on the same space, including fresh settings.	Each branch commutes with pinching. The preparation class must admit the replacement.
+time	ClockInterveneWait	3,11,12	Eliminates even record-dependent delays when no operation can transfer coherence between energies into a visible block.	Uses the same generator throughout. Retains the operation order.
+time	ClockInterveneCalibration	3,11,12	Uses populations and within-energy interference to determine the unique candidate for any further intervention data.	Requires complete access to the specified energy blocks on identically prepared samples.
