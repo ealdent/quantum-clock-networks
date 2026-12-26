@@ -41,7 +41,7 @@ The trusted elements matter. The check projectors, control operations and final 
 
 ## Can we avoid adding the two flags?
 
-Yes. [Check the switches on separate runs](AUDIT.md) and leave them completely untouched on the clock trials. The observer who chooses which test to run must be independent of the source. The weighted inequality quantifies the price of dropping the flags.
+Yes. The simplest option is to [use every outcome of a complementary measurement](RENEW.md). Another option is to [check the switches on separate runs](AUDIT.md) and leave them completely untouched on the clock trials. The observer who chooses which test to run must be independent of the source. The weighted inequality quantifies the price of dropping the flags.
 
 ## Context and reproducibility
 

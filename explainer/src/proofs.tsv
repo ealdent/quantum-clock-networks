@@ -3106,3 +3106,11 @@ time	ClockInterveneAuditEvent	3,11,12,13	The pre-gate binary effect has the same
 time	ClockInterveneAuditScore	3,11,12,13	A stationary supplier of both commands and the device cannot reach 74.21 percent on the balanced eight-choice test.	Independent choice of test after preparation.
 time	ClockInterveneAuditAxes	3,11,12,13	A constant response wins exactly on the axes for a normalized prediction rule.	The example allows biased switch labels.
 time	ClockInterveneAuditOptimal	3,11,12,13	A stationary pure switch state saturates every weighted boundary for full control of the links.	Optimal across prediction rules. A particular detector or uniform labels can impose extra constraints.
+time	ClockInterveneFreshProcess	3,11,12,13	Uniform label effects enforce independence against every finite spectator.	Only the diagonal label blocks feed the scorer.
+time	ClockInterveneFreshCriterion	3,11,12,13	A single stationary entangled witness decides universal freshness. The environment dimension is at least the number of settings.	Pure dilation. A neutral environment requires a constant switch energy.
+time	ClockInterveneFreshBasis	3,11,12,13	All rank-one projected outcomes work exactly for mutually unbiased bases.	The measurement uses the projected state update.
+time	ClockInterveneFreshLocal	3,11,12,13	Independent complementary projectors reach the joint minimum environment dimension.	Zero switch and record energies.
+time	ClockInterveneFreshPlay	3,11,12,13	All labels and answers equal the external-setting law. A preloaded stationary replacement works across all conserving readouts.	The replacement can retain prior correlations beyond the turns.
+time	ClockInterveneFreshCosts	3,11,12,13	The stationary fit threshold survives arbitrary initial switch correlations. Three levels give 3 versus 0 and 1 versus 1 in 972.	The full label and answer law is compared, with the same meter delivery restrictions.
+time	ClockInterveneFreshBatch	3,11,12,13	Two local measurements and one private setting per bank suffice for arbitrarily small decision errors.	A visible transition, calibrated pulses and independent target sources.
+time	ClockInterveneFreshDichotomy	3,11,12,13	The transition criterion and rational span condition are unchanged by internal generation of the settings.	Within the specified score and repeated local comparisons.

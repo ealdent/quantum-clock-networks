@@ -140,3 +140,4 @@ time	check_clock_budget	3,11,12,13	Enumerate every smaller set of labels through
 time	check_clock_sealed	3,11,12,13	Compare all six reduced states for the correlated source and an independent reference. Check complete four-outcome predictions under the two prescribed local controls.
 time	check_clock_filters	3,11,12,13	Apply the two local flag gates to 330 inputs, including entangled states, and verify the full scored distribution against early projection.
 time	check_clock_audit	3,11,12,13	Compare the two-test limit to the largest eigenvalue on a stationary energy shell and verify all 105 examples achieving equality.
+time	check_clock_renew	3,11,12,13	Two complementary measurements give uniform settings on every branch and change the prearranged three-level imitation.
