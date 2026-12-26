@@ -64,6 +64,17 @@ def orbit():
             assert abs(blank-(1 if j in (0, n) else target)) < 1e-12
     assert np.allclose(raw[0], raw[1])
 
+    # A deterministic phase operation with no recorded outcome activates
+    # the writer too. Both local reductions equal their idle values.
+    kick = np.diag([1., 1., -1.])
+    x = (np.kron(kick, np.eye(3)) @ idle).reshape(3, 3)
+    assert np.allclose(x @ x.T, np.diag(p)) and np.allclose(x.T @ x, np.diag(p))
+    assert abs(np.vdot(idle, x.ravel())) < 1e-13
+    v = np.kron(x.ravel(), start)
+    for j in range(n+1):
+        y = basis @ (np.exp(-1j*j*eig)*(basis.conj().T @ v))
+        assert abs(np.linalg.norm(y[::2])**2-int(j in (0, n))) < 1e-12
+
 
 def random_checks():
     rng = np.random.default_rng(239)
@@ -91,5 +102,5 @@ def random_checks():
 if __name__ == "__main__":
     orbit()
     random_checks()
-    print("126-dimensional fixed Hamiltonian, matched effects and marginals, 16 reads")
+    print("126-dimensional fixed Hamiltonian, matched effects and marginals, phase-only control, 24 reads")
     print("200 phase optima and 200 incoherent competitors")

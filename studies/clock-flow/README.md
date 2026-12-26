@@ -2,6 +2,8 @@
 
 [Study map](../README.md) · [Starting question](../frontiers/CLOCK_PRIORITY.md) · [Related work](RELATED_WORK.md) · [Proof inventory](lean.tsv) · [Kernel replay](replay.json) · [Checks](checks.json) · [Source hashes](sources.tsv)
 
+**Does a lasting memory imply a clock?** [One exact bit](Latch.md) forces every integer date to be distinguishable under a fixed closed unitary step. [Any nonzero allowance for error changes the answer](DateGuess.md). A memory can be reliable at every later tick while even the best joint measurement on any fixed number of copies becomes arbitrarily bad at naming an unknown date. Both models have the same mean energy and bounded Hamiltonians. In the example, [the number of copies needed](Copies.md) grows like the logarithm of the logarithm of the date range.
+
 **Can a reading start a lasting record?** [Two readers](Reader.md) give identical outcomes and identical immediate local states. One changes a joint phase and starts a writer which sets two memories and uses the second to light a lamp. The other leaves the lamp dark half the time. A control that applies a phase without reporting any outcome starts the same writer with certainty. More generally, in a stationary device initially certain to be blank, a Lüders outcome of probability $q$ leaves at least probability $q$ of a blank at **every** later reading under the same law. This bound allows arbitrary clock interactions.
 
 **Where does the timing come from?** If the start must work under time translations and the extra devices are stationary, a successful permanent write implies the [incoming apparatus already distinguishes all integer delays](Supply.md) with the same conclusive probability. The proof pulls an actual measurement back to the input. It rules out producing that resource from wholly stationary inputs in this class. Covariance itself presumes a comparison of displacements.
@@ -61,7 +63,7 @@ Start with a finite Hermitian constraint with one bare zero mode, nonzero at eve
 | Can the same clock keep succeeding at arbitrarily distant readings? | [Indefinite use](Sustained.md), [finite lists](Sparse.md), [explicit realization](HalfLine.md) |
 | Could a signal with a preferred side come from a stationary mixture? | [Fluctuations](Arrow.md), [spin examples](Spin.md), [finite noise](WeakTests.md) |
 | What survives noisy calibration? | [Rate error](ClockError.md), [sharp exponent](SharpError.md), [calibrated response](Modular.md), [near silence](Outer.md), [rare outcomes](Rare.md) |
-| What matter and clocks can a flat model support? | [Spectrum](Matter.md), [perfect ticks and continuous readings](TimePOVM.md) |
+| What matter and clocks can a flat model support? | [Spectrum](Matter.md), [perfect ticks and continuous readings](TimePOVM.md), [optimal precision](TickOptimum.md), [limits at both ends](TickLimits.md) |
 | Which observers can keep and share information? | [Lifetime access](Tube.md), [energy cost](Messages.md), [growing register](LabMemory.md), [small readers](Broadcast.md), [velocity windows](Velocity.md), [localized writer](Packets.md) |
 
 ## Verification

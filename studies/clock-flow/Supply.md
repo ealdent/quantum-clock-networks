@@ -1,6 +1,6 @@
 # Does the apparatus have to bring its own clock?
 
-[Study 26](README.md) · [Active reader](Reader.md) · [One-bit theorem](Latch.md) · [What can be returned?](#returning-the-apparatus-on-success)
+[Study 26](README.md) · [Active reader](Reader.md) · [One-bit theorem](Latch.md) · [Allow errors](DateGuess.md) · [What can be returned?](#returning-the-apparatus-on-success)
 
 The phase-changing reader activated a writer. Where did the ability to start it come from? Add the apparatus, and require the operation to work without favoring one time of use. An exact start then forces an experimentally meaningful timing capability in the input. One can also quantify the price of returning that input for another attempt.
 

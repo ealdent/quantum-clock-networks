@@ -1,6 +1,6 @@
 # Can a clock with perfect ticks also measure a continuous delay?
 
-[Study 26](README.md) · [Energy spectrum](Matter.md) · [Local readers](Velocity.md)
+[Study 26](README.md) · [Energy spectrum](Matter.md) · [Local readers](Velocity.md) · [Optimum for every energy](TickOptimum.md) · [Endpoint corrections](TickLimits.md)
 
 A clock can distinguish **every integer multiple** of a chosen tick interval with zero error while doing very poorly between ticks. At the smallest possible mean energy for those ticks, **every** covariant continuous reading has infinite root mean square error. Increasing the energy even slightly permits finite error. The best variance diverges inversely with the excess energy as that excess goes to zero.
 

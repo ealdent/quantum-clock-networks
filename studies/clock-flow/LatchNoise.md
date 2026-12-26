@@ -12,6 +12,8 @@ by Cauchy–Schwarz with $\sqrt M$ and $\sqrt M\psi=\psi$. Testing only one dela
 
 This converse can give an actual pointer for any spectral law. Attach a blank bit, let $P$ project onto the seed on the original space and conjugate $H\otimes I$ by $P\otimes I+(I-P)\otimes X$, where $X$ flips the bit. Exactly the component projected by $P$ leaves the bit blank. The initial energy distribution is unchanged. This construction makes no claim of spatial locality.
 
+For an arbitrarily accurate record with vanishing probability of guessing an unknown date over long windows, see [the missing-digit example](DateGuess.md). It also shows that excluding all clocks with a nonzero long-window success probability, even on finite tensor powers, leaves the following energy infimum unchanged.
+
 ## Integer times only
 
 Put $\delta=\sqrt\epsilon$, $0<\delta\le1/2$, $N=\lfloor1/(2\delta)\rfloor$, $H_N=\sum_{j=1}^N1/j$. Denote the least possible mean in units of $2\pi$ by the infimum $L_*$. Requiring the error at **every positive integer**, we obtain
