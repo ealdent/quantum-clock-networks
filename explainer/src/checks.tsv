@@ -125,3 +125,4 @@ time	check_clock_still	3,11,12,13,14	Diagonalize four stationary laws, compare a
 time	check_clock_passage	3,11,12	Compare cycle and switch measurements, copy and reverse both records, simulate common noise and test the phase control and the sharp bounds.
 time	check_clock_intervene	3,11,12	Recover the certificate, diagonalize the 512-state relay and test the readings, reversible controls and all 64 clock slices independently.
 time	check_clock_resident	3,11,12,13,14	Enumerate local comparisons, compare frozen and stationary records and compute the detector probabilities from one-cell matrices.
+time	check_clock_neighbour	3,11,12,13,14	Trace out the other registers, compare every single cell, check the sharp rejection curves and compute the exact count thresholds.

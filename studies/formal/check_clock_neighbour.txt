@@ -1,0 +1,7 @@
+n=3   every fixed site   resident 0.735702260   paired 0.500000000
+n=4   every fixed site   resident 0.676776695   paired 0.500000000
+n=5   every fixed site   resident 0.641421356   paired 0.500000000
+n=6   every fixed site   resident 0.617851130   paired 0.500000000
+101 points on each of three sharp curves, 21 unrestricted error levels
+109 of 194   paired upper tail 0.049213194   resident lower tail 0.047463772
+zero rejections   17 at 1/6: 0.045073244   8 at 1/3: 0.039018442

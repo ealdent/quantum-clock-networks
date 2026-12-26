@@ -70,8 +70,13 @@ In a single stationary state one report contains a complete reconstruction of an
 | [Can a fixed bit give the test result?](../../explainer/index.html#emergence/770) | [Local basis](ClockResidentAxes.lean) · [Born probabilities](ClockResidentReadout.lean) · [Conjugated law](ClockResidentStaticBit.lean) · [Local support](ClockResidentRange.lean) · [Witness saturation](ClockResidentMarker.lean) |
 | [Can a phase change imitate a bad memory?](../../explainer/index.html#emergence/771) | [Neighbour choice](ClockResidentNeighbour.lean) · [Disagreement](ClockResidentDisagree.lean) · [Joint law](ClockResidentPairedReadout.lean) · [Rates](ClockResidentTwoRates.lean) · [Matched control](ClockResidentPhaseControl.lean) · [Stationary realization](ClockResidentPhaseLaw.lean) |
 | [What do the two signs certify?](../../explainer/index.html#emergence/772) | [Agreement interval and witness bound](ClockResidentTwoSigns.lean) · [Partial copy](ClockResidentVisibility.lean) |
+| [Can one fixed cell detect a second notebook?](../../explainer/index.html#emergence/773) | [Parity](ClockResidentParity.lean) · [Arbitrary states](ClockResidentUnconditional.lean) · [Fixed address](ClockResidentFixed.lean) · [Stationary comparison](ClockResidentCompanion.lean) |
+| [How reliable can a neighbour be?](../../explainer/index.html#emergence/774) | [Joint predictions](ClockResidentCell.lean) · [Local projection](ClockResidentLocalCheck.lean) · [Reduction](ClockResidentExtract.lean) · [All pairs](ClockResidentEveryPair.lean) · [Flag inference](ClockResidentAdjacent.lean) · [Optimal encodings](ClockResidentExtensions.lean) |
+| [What counts would distinguish them?](../../explainer/index.html#emergence/775) | [Rejection errors](ClockResidentNoise.lean) · [Verified answer](ClockResidentReliable.lean) · [Sharp examples](ClockResidentSharp.lean) · [Binomial thresholds](ClockResidentCounts.lean) |
 
 Run `python3 studies/formal/check_clock_resident.py` from the root with NumPy and SciPy. It checks the two three-cell devices on the full physical basis, tests the two possible descriptions of a receipt and computes the four- and six-cell probabilities from local matrices.
+
+Run `python3 studies/formal/check_clock_neighbour.py` with NumPy for the [single-cell comparison](check_clock_neighbour.py). It traces out the unused registers on rings of three through six cells and reproduces the [probability bounds and count thresholds](check_clock_neighbour.txt).
 
 ## Ring cost
 

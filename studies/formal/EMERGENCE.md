@@ -16703,7 +16703,8 @@ One set of local constraints gives the exact recorded data without an evolution,
 * [Compare three observable predictions](../../explainer/index.html#emergence/764) or [give the resident a second notebook](../../explainer/index.html#emergence/765).
 * [See why passage remains undecided](../../explainer/index.html#emergence/766), [test a frozen receipt](../../explainer/index.html#emergence/767) and [count the cost of insisting on growth](../../explainer/index.html#emergence/769).
 * [Match the first score exactly](../../explainer/index.html#emergence/771) and [check how much of the memory is reliable](../../explainer/index.html#emergence/772).
-* [Inspect the calculations](../../explainer/index.html#check/time/check_clock_resident) · [Compare related work](../../explainer/index.html#literature/47)
+* [Try one fixed cell](../../explainer/index.html#emergence/773), [bound what another notebook can say](../../explainer/index.html#emergence/774) and [choose a sample size](../../explainer/index.html#emergence/775).
+* [Inspect the calculations](../../explainer/index.html#check/time/check_clock_resident) · [Check the single cell](../../explainer/index.html#check/time/check_clock_neighbour) · [Compare related work](../../explainer/index.html#literature/47)
 
 The [previous obstruction](../../explainer/index.html#emergence/756) concerned a notebook added to a system that must remain in its unique pure state. Put the notebook **inside** the system instead. Compare possible reports of the very same physical registers. Start without dates, a designated initial report or an instruction to write anything.
 
@@ -16962,7 +16963,7 @@ Call the complete current physical word $z$. Let $B(z)$ be its visible notebook.
 
 There is a second way to obtain exactly this answer. Use the original amplitude at $z$ and impose the joint constraint $r=B(U z)$. The amplitudes at $U z$ and $z$ are equal. This gives [equality of the entire final vectors](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.imitate), including their phases. A quantum test of both notebooks at once still faces the same final state.
 
-This alternative pays for an explicit directional relation in the receipt. It needs [only neighbouring cells](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.near_prior). Each comparison [updates a bounded neighbourhood](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.affected). The state with the purported receipt is the [unique ground ray of that joint law](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.full_imitation). The law itself can reveal which relationship it favours.
+This alternative pays for an explicit directional relation in the receipt. It needs [only neighbouring cells](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.near_prior). Each comparison [updates a bounded neighbourhood](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.affected). The state with the purported receipt is the [unique ground ray of that joint law](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.full_imitation). The law itself can reveal which relationship it favours. A [test on just one cell](../../explainer/index.html#emergence/773) can detect the cost of keeping such a receipt even when the resident cannot read it.
 
 Now fix even that joint law. Both opposite shifts [remain symmetries of the whole system](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.with_evidence) if the receipt moves along with the information it describes. This applies to any deterministic extra bits in this construction. A genuine external guarantee of a frozen register would rule out that explanation. The guarantee adds exactly the persistence across a change that we set out to derive.
 
@@ -17095,10 +17096,130 @@ $$
 
 A [perfect flag record](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Side.invisible) makes both tests fair. A witness with the two amplitudes in [the calculator](../../explainer/index.html#emergence/771) multiplies [each signal](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Side.both) by $2\sqrt{g(1-g)}$. The ideal fixed-lamp and substitution models reach the bound with this witness. The guaranteed interval widens as more information goes to the witness. This loss of evidence can occur even when actual agreement is unchanged.
 
+**Files** [ClockResidentTwoSigns.lean](ClockResidentTwoSigns.lean) · [ClockResidentVisibility.lean](ClockResidentVisibility.lean)
+
+## 773. Can I test for a second notebook without opening it?
+
+**Pick one cell in a six-cell notebook.** Leave the lamps and all the other cells alone. The original stationary model predicts a plus sign **61.785%** of the time. If a separate register always holds a pattern one flag away from this notebook, the prediction is **50%**. Both devices can give exactly the same ordinary answers in the first notebook.
+
+### What the second notebook promises
+
+For `111000` it could show `110000` or `111100`. It could even show `101000`, which fails the ring's own rules. Give it credit whenever exactly one flag differs. Ignore whether its answers are right and which flag differs. Require that the pattern can be read from a physically separate register. It can be strongly correlated with this one.
+
+This last condition matters. The resident can always **calculate** `110000` from `111000` using the current marks. The test asks whether a separate record is available **alongside** the current one. A theory in which a past report need never coexist with the present report makes no such promise.
+
+### One question at one address
+
+Use the [same two signs](../../explainer/index.html#emergence/763) on the flag and the parity of the three data bits in the chosen cell. Count a plus when the signs agree. Keep every outcome, even when the chosen cell is far from the failed bond. No other flag selects the cell. A [change of basis](../../explainer/index.html#emergence/770) makes this a fixed local bit.
+
+In the original ground state, [four of the $2n$ patterns](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Parity.four) have a partner differing at that cell. They [contribute](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Parity.contribution) $1/\sqrt{2}$ each to the mean sign before averaging. The others contribute zero. Convert the mean sign into a probability by adding one and dividing by two. At [any chosen address](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Parity.prediction) the result is
+
+$$
+ P_+=\frac12+\frac{1}{n\sqrt{2}}.
+$$
+
+With six cells this gives the [quoted rate](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Parity.six). The [higher 85.355% rate](../../explainer/index.html#emergence/764) used neighbouring flags to choose an eligible cell in every pattern.
+
+### Why a separate neighbour costs interference
+
+Count the lit flags. Two patterns one flag apart have [opposite parity](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Parity.needed) of that count. Hold the second pattern fixed. Every allowed first pattern must now have the same count parity. The detector [flips exactly one flag](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Parity.changes). Every possible interference partner therefore has zero amplitude with that same second pattern. The mean sign vanishes.
+
+This proves [50% at every site](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Parity.one_site) for any joint amplitudes with that promise. There is no assumption about the relative frequency of the patterns, their legality or the identities of the lamps. The [stationary receipt](../../explainer/index.html#emergence/767) is a concrete example. Lean checks [the same probabilities for every ordinary current word](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Parity.same_data), [a neighbour on every supported word](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Parity.adjacent) and the [two different plus rates](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Parity.comparison).
+
+### If some receipts are wrong
+
+Suppose the fraction that differ in zero or several flags is at most $\epsilon\le 1/2$. Split the amplitudes by the parity of the difference. Interference needs terms from both groups. Bounding their product gives the [necessary inequality](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Parity.imperfect)
+
+$$
+ (P_+-1/2)^2\le\epsilon(1-\epsilon).
+$$
+
+At 1% errors the plus rate can reach at most 59.950%. This still excludes the six-cell ground prediction. A rate of 50% alone establishes very little. An ordinary mixture with no second notebook at all can produce it. Even a perfect match to the receipt model leaves open [how the receipt came to exist](../../explainer/index.html#emergence/767).
+
+**Files** [ClockResidentParity.lean](ClockResidentParity.lean) · [ClockResidentUnconditional.lean](ClockResidentUnconditional.lean) · [ClockResidentFixed.lean](ClockResidentFixed.lean) · [ClockResidentCompanion.lean](ClockResidentCompanion.lean)
+
+## 774. How often could another notebook get the neighbour right?
+
+A sharper test is possible if we can check a little more about the cell. In the ideal case **no separate record can supply a pattern one flag away more than 75% of the time**. If the same readout can also give the exact lamp answer whenever the flag is lit, the limit drops to **50%**.
+
+### What a neighbour would tell us
+
+Consider the pair `110000` and `111000`. Cover the third flag. Give a witness all the remaining flags and allow a joint reading of registers outside the tested flag and parity. Ask it for any pattern one flag away from the current notebook.
+
+If its pattern is one flag away from `110000`, guess the third flag is dark. Otherwise guess lit. This always succeeds when the pattern is a neighbour. [No pattern can be one flag away from both](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Cell.no_triangle). Hence the chance of giving a neighbour [cannot exceed the chance of guessing the flag](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Cell.reduction). Conversely, [giving the opposite end of the pair](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Cell.opposite) turns any flag guess into a pattern with exactly that success rate. This says nothing about the correctness of its marks.
+
+Use the [alternate sites](../../explainer/index.html#emergence/763) on an even ring of at least four cells. [Every pattern belongs to a pair](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Cell.all_cases), including the empty and full notebooks. The [other flags identify the pair](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Cell.slice) without giving away which end is present.
+
+### A result that should never occur
+
+Keep just two bits at the test cell, its flag and decoded parity. In order, call the three allowed words $d$ (dark, no answer), $u$ (lit, off) and $v$ (lit, on). We assume dark with parity one is absent. We also require equal total probabilities for dark and lit within the pair.
+
+In the original device the local state is an equal mixture of two vectors. With the source off it is $(d+u)/\sqrt{2}$. With the source on it is $(d+v)/\sqrt{2}$. Lean [derives this local state](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Cell.from_ring) for every pair by [summing over the rest of the device](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Cell.cell). In particular both assumptions hold.
+
+Ask whether the cell lies along $(d-u-v)/\sqrt{3}$. Call a yes a **rejection**. That direction is perpendicular to both vectors, so the predicted rejection probability $Q$ is zero. It takes just [one local projection](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Cell.projector) to test this prediction. Checking dark and lit frequencies uses other specimens.
+
+For an arbitrary device, label the remaining outcomes by $r$. Write $d_r,u_r,v_r$ for the complex amplitudes, scaled so their total squared norm is four. The [probability of rejection](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Cell.born) is
+
+$$
+ Q=\frac{1}{12}\sum_r |d_r-u_r-v_r|^2.
+$$
+
+So $Q=0$ requires [equality $d_r=u_r+v_r$ for each outcome](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Cell.null_iff). The rest of the system has very little freedom to tell the two ends apart.
+
+### Two questions of the same witness
+
+Let $G$ be the probability of guessing the flag. Let $p$ be the probability of correctly predicting the answer **conditional on a lit flag**. Both guesses must be available from the same reading of the other registers. This rules out using two incompatible measurements as if they had supplied two bits together. When $Q=0$ Lean proves
+
+$$
+ (4G-2)^2+(2p-1)^2\le 1.
+$$
+
+The [tradeoff](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Cell.tradeoff) gives [at most 75%](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Cell.no_duplicate) for a neighbour even without trusting any source label. At $p=1$ the [limit is 50%](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Cell.confirmed). The [ring result](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Cell.independent) allows any linear encoding of the other registers that preserves norms.
+
+The 75% limit is real. Read a fair source in its sum and difference basis. The dark component gives the sum every time. On the lit half the two signs are equally likely. Guess dark on a sum and lit on a difference. This wins half the cases outright and half of the rest. It gives up the ability to read the exact lamp answer at the same time. Lean constructs [a two-bit record for every accuracy $p$](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Cell.attainable) reaching the upper curve, including a [75% neighbour](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Cell.best), while preserving [every test of the local state](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Cell.exact_local).
+
+**Files** [ClockResidentCell.lean](ClockResidentCell.lean) · [ClockResidentLocalCheck.lean](ClockResidentLocalCheck.lean) · [ClockResidentExtract.lean](ClockResidentExtract.lean) · [ClockResidentEveryPair.lean](ClockResidentEveryPair.lean) · [ClockResidentAdjacent.lean](ClockResidentAdjacent.lean) · [ClockResidentExtensions.lean](ClockResidentExtensions.lean)
+
+## 775. What would count as evidence?
+
+**On 194 independent six-cell specimens, count plus signs at the same address.** With the [single-cell test](../../explainer/index.html#emergence/773), 109 or more favours the original notebook. Fewer favours a separate, always neighbouring record. Under either exact prediction the chance of choosing the other model is below 5%.
+
+* At 50% plus, the chance of counting at least 109 is about **4.921%**.
+* At 61.785% plus, the chance of counting at most 108 is about **4.746%**.
+
+Lean [certifies both inequalities](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Parity.decision) with integer arithmetic, rounding the probabilities outwards. The calculation assumes the binomial law. These are probabilities of errors under two specified models. They do not give the probability that a particular model is true. Other devices can have the same rates.
+
+### A smaller sample with more assumptions
+
+The [three-word test](../../explainer/index.html#emergence/774) assumes balance in each pair and excludes the fourth word. The ideal resident never gives a rejection. If another register always gives a neighbour, the [rejection probability](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Cell.forced) is at least $1/6$. It is exactly $1/3$ if the same reading always gives the right answer on the lit half.
+
+* With **17** independent specimens, the chance of missing every rejection in the first case is at most $(5/6)^{17}$, about **4.507%**.
+* With the extra guarantee about the answer, **8** suffice. The chance of missing every rejection is $(2/3)^8$, about **3.902%**.
+
+Lean checks [both thresholds and the failure of one fewer specimen at the boundary](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Parity.all_clear). These counts exclude any specimens used to check the assumptions.
+
+### What if rejections are rare?
+
+Let $C$ be the probability that a separate register gives a neighbour. If $x=\sqrt{6Q}\le1$, the [bound with imperfect interference](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Cell.noisy) is
+
+$$
+ C\le 1-\frac{(1-x)^2}{4}.
+$$
+
+For example, at $Q=1/150$ the limit is 84%. If the lit answer is read perfectly as well, [a stronger bound](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Cell.reliable) uses the flag guess $G$ with $C\le G$,
+
+$$
+ (2G-1)^2+(1-3Q)^2\le 1.
+$$
+
+Explicit states reach the boundary [without](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Cell.noise_sharp) and [with](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Cell.reliable_sharp) the answer guarantee. The [independent calculation](../../explainer/index.html#check/time/check_clock_neighbour) checks the local matrices, both curves, the ideal tradeoff and the count probabilities.
+
+All these bounds use actual probabilities. Estimating a small $Q$ needs a sampling bound. Zero observed rejections alone cannot establish $Q=0$. Detector error, unaccounted outcomes or unbalanced pairs require separate controls. Repeating one shared bit across 194 registers would also defeat the binomial argument. The stationary law gives single-device probabilities. Independent specimens and a way to compare their results are extra resources. No one needs to experience 194 successive trials in order to define the joint count.
+
 ### What would it take to establish a sequence of experiences?
 
 The three-answer resident has enough information to report “I remember knowing two, and I can tell you what I learned.” Everything in that sentence that concerns the **contents** of its notebook can be tested here. The claim “I was that two-answer observer” adds a connection between occasions. The same present evidence works when that connection runs the other way, or is absent.
 
 A theory of passage would have to say how that connection affects something the resident can check. A clock label, a correct reconstruction or a longer chain of memories alone leaves the [three accounts](../../explainer/index.html#emergence/766) available. Our operational definition of an observer covers what it can distinguish and report. It makes no assumption about whether a report is accompanied by conscious experience.
 
-**Files** [ClockResidentTwoSigns.lean](ClockResidentTwoSigns.lean) · [ClockResidentVisibility.lean](ClockResidentVisibility.lean)
+**Files** [ClockResidentNoise.lean](ClockResidentNoise.lean) · [ClockResidentReliable.lean](ClockResidentReliable.lean) · [ClockResidentSharp.lean](ClockResidentSharp.lean) · [ClockResidentCounts.lean](ClockResidentCounts.lean) · [check_clock_neighbour.py](check_clock_neighbour.py)
