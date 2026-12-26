@@ -191,7 +191,8 @@
     [739, "One duplicated ray"], [740, "Four-input detector"], [741, "Four copies or five dates?"], [742, "Reproduce the table"],
     [743, "Writing and reversing a clock record"],
     [748, "Operating a clock from inside"],
-    [753, "A prediction without a beginning"]
+    [753, "A prediction without a beginning"],
+    [758, "Remembering a less informed observer"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];

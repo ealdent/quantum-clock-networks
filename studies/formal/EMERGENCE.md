@@ -16692,3 +16692,41 @@ Lean checks [the probabilities](../../explainer/index.html#proof/ClockNetwork.St
 One set of local constraints gives the exact recorded data without an evolution, an initial state or a drain. The [second measurement](../../explainer/index.html#emergence/755) tests whether a record already behaves classically. A [reversible exchange](../../explainer/index.html#emergence/756) can carry a choice if it reaches the route. An isolated fresh setting cannot do so. Finding a relay signal would therefore challenge the isolation or independence assumptions. It would leave open whether the world passed through a sequence of events or the allowed state already related them. A claim that reading creates time still needs a distinct observable prediction under the same allowed contacts.
 
 **Files** [ClockStillLimit.lean](ClockStillLimit.lean)
+
+## 758. Can I remember a configuration I can no longer see?
+
+**An observer can have a record of knowing less.** It can reconstruct all the bits of a less informed version of itself, say exactly which question that version could not answer and now give the right answer. This is a concrete test for a claim about memory. Whether one version actually became the other is a further question.
+
+The [previous obstruction](../../explainer/index.html#emergence/756) concerned a notebook added to a system that must remain in its unique pure state. Put the notebook **inside** the system instead. Compare possible reports of the very same physical registers. Start without dates, a designated initial report or an instruction to write anything.
+
+### What counts as a new fact?
+
+Imagine getting two descriptions of a notebook, with their dates removed. One lets you reconstruct the other perfectly, down to its last mark. Trying to go the other way leaves two possible notebooks. They disagree about a lamp. Each is right about the lamp in its own world. You can put the reports in order of information without knowing which came first.
+
+Call a report richer if one fixed decoder can reproduce the poorer report for **every** choice of the underlying data and no decoder can do the reverse. Require more to call a fact fresh. Among worlds with exactly the same poorer report the new answer must be equally likely to be zero and one. This excludes any lookup based only on the poorer report. It allows a fact that already exists elsewhere in the world, including in a complete archive.
+
+### A cell with four readable bits
+
+Each cell carries a flag $a$, two persistent bits $l,r$ and a mark $m$. The source bit $x$ is outside the notebook. The proposed relation is
+
+$$
+ m=l\oplus r\oplus (a x).
+$$
+
+Here $\oplus$ means addition modulo two. With a dark flag the mark repeats the parity of the two persistent bits. With a lit flag the observer can read $x$ by taking the parity of all three data bits. For example, take $l=1,r=0$. A dark cell reads $1,0,1$. A lit cell reading $1,0,0$ tells the observer the lamp is on. The observer can also reconstruct the entire dark cell. The flag matters even when the lamp is off and the mark itself agrees in both descriptions.
+
+Take the sources and persistent bits to be independent and fair for this comparison. Lean proves the following for any finite bank.
+
+* [Exact recovery](../../explainer/index.html#proof/ClockNetwork.Resident.recover_iff) is equivalent to inclusion of the sets of lit flags. This conclusion follows from what the reports reveal. It is independent of how the cells are named.
+* For one extra lit flag, [the extra bit is readable](../../explainer/index.html#proof/ClockNetwork.Resident.one_more). Every predictor based on the poorer report is [right exactly half the time](../../explainer/index.html#proof/ClockNetwork.Resident.fair), even in any nonempty group selected using that report. Pair each world with the one differing only at that lamp.
+* Comparing the reports takes one [local operation](../../explainer/index.html#proof/ClockNetwork.Resident.contact). Flip the flag and flip the mark if the lamp is on. This comparison is [its own inverse](../../explainer/index.html#proof/ClockNetwork.Resident.toggle_twice). There is no direction in that operation.
+
+### Where the room comes from
+
+A dark cell has no individual data bit fixed at zero. It still contains one bit of redundancy. The four possible triples with the correct parity become eight possible triples when the lamp can be learned. The number of complete report words [doubles exactly](../../explainer/index.html#proof/ClockNetwork.Resident.doubles).
+
+This cost is unavoidable. With perfect recall, two possible answers above each old report require [at least twice as many distinct reports](../../explainer/index.html#proof/ClockNetwork.Resident.capacity). If all the words of the same finite alphabet were already in use, [there would be no room](../../explainer/index.html#proof/ClockNetwork.Resident.no_room). Moving a blank into a correlation can hide its location. It cannot remove the need for capacity.
+
+One problem remains even at the level of reports. If five lamps are recorded, any of the five could be the extra one. We need a reason why this observer can identify a particular predecessor.
+
+**Files** [ClockResidentView.lean](ClockResidentView.lean) · [ClockResidentBranch.lean](ClockResidentBranch.lean)
