@@ -65,7 +65,7 @@ def scan_routes(page, supplements=False):
           const collect = root => root.querySelectorAll("a").forEach(a => links.add(a.getAttribute("href")));
           collect(document);
           let math = 0, figures = 0, rendered = 0;
-          const newViews = new Set(["overview","frontiers","evidence","literature/44","literature/45","literature/46","literature/47",
+          const newViews = new Set(["overview","frontiers","evidence","literature/44","literature/45","literature/46","literature/47","literature/48",
             ...data.emergence.filter(e=>e.n>=743).map(e=>"emergence/"+e.n),
             ...data.modules.filter(m=>!m.parent && m.scope.part>=743).flatMap(m=>
               ["source/"+m.path,...m.declarations.map(d=>"proof/"+d[0])]),
@@ -3005,10 +3005,10 @@ def run(browser, url, screenshots, all_routes):
 
     goto("literature")
     expect(find("#chapters a[aria-current]")).to_have_attribute("href", "#literature")
-    expect(find(".paper-tabs a")).to_have_count(46)
+    expect(find(".paper-tabs a")).to_have_count(47)
     capture("literature")
     refs = set()
-    for n in range(2, 48):
+    for n in range(2, 49):
         find(f'.paper-tabs a[href="#literature/{n}"]').click()
         expect(find(f".paper-tabs [aria-current]:nth-child({n})")).to_be_visible()
         expect(find('.paper-note a[href^="https://"]').first).to_be_visible()
@@ -3016,7 +3016,7 @@ def run(browser, url, screenshots, all_routes):
         assert papers and set(papers) == set(find(".paper-note p a[title], .paper-note li a[title]")
                                              .evaluate_all("nodes => nodes.map(a=>a.href)"))
         refs.update(x.replace("arxiv.org/pdf/", "arxiv.org/abs/") for x in papers)
-    assert len(refs) == 141, len(refs)
+    assert len(refs) == 146, len(refs)
     for term, n in (("Navascues", 2), ("Barycentric programming", 3),
                     ("2302.14066", 4), ("Svozil", 5), ("Fiurasek", 6), ("0407103", 6),
                     ("0412201", 6), ("Hegerfeldt", 8), ("Girard", 9), ("0810.1970", 9),
@@ -3042,6 +3042,7 @@ def run(browser, url, screenshots, all_routes):
                     ("Jaques", 39), ("Pullagurla", 40), ("24914421", 40), ("1707.03378", 41), ("Rankin", 41), ("Hessenberg", 41), ("1712.08628", 42), ("Fernandes", 42), ("Lachaume", 43), ("0207051", 43),
                     ("Vilasini", 44), ("1609.08571", 44), ("0806.1972", 45), ("1211.5554", 46),
                     ("2007.00513", 47), ("Wolpert", 47),
+                    ("Moudgalya", 48), ("1712.10163", 48),
                     ("2611.14695", 7)):
         goto("library?type=guide&q=" + term.replace(" ", "+"))
         if term == "Acin":
@@ -3054,7 +3055,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#detail .symbol")).to_have_text("RingResult.six_gap")
     goto("literature/4")
     expect(find(".paper-note h3").first).to_be_visible()
-    print("PASS: 47 literature guides, 141 sources, title and author search, ring proof", flush=True)
+    print("PASS: 48 literature guides, 146 sources, title and author search, ring proof", flush=True)
 
     goto("time?lab=reservoir")
     find('[data-reservoir-kind="grouped"]').click()

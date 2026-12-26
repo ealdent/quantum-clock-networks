@@ -1024,3 +1024,23 @@ The [notebook experiment](../../explainer/index.html#emergence/758) asks what ev
 ### Scope of this comparison
 
 The particular calculations here combine the [order recovered from possible data words](../../explainer/index.html#emergence/760), a [local source substitution](../../explainer/index.html#emergence/762), and a [notebook-only interference measurement](../../explainer/index.html#emergence/763). [A second sign](../../explainer/index.html#emergence/771) resolves an exact ambiguity with a phase control and bounds the weight of wrong answers. The model also gives [opposite assignments of succession](../../explainer/index.html#emergence/766) with identical state and energy operator, and a [stationary reconstruction of the complete receipt](../../explainer/index.html#emergence/767). These are mathematical comparisons in a specified model. A prior publication search cannot establish originality or decide what an observer experiences.
+
+## 48. What can anonymous local matches establish?
+
+The [two-bank experiment](../../explainer/index.html#emergence/780) separates three questions. Can neighbouring alternatives be matched? Can the matches be named consistently around a loop? Can a resident infer that it occupied a particular matched record? The first two have standard mathematical precedents.
+
+### From local comparisons to a global bit
+
+Doubling the vertices of a graph and using straight or crossed pairs of edges gives a *2-lift*. [Bilu and Linial · math/0312022](https://arxiv.org/abs/math/0312022 "Constructing expander graphs by 2-lifts and discrepancy vs. spectral gap") study such graphs in an expander construction. Our [two alternatives](../../explainer/index.html#emergence/781) give the elementary cycle case. The sign of the product counts whether its lift has one component or two.
+
+[Bandeira, Singer and Spielman · 1204.3873](https://arxiv.org/abs/1204.3873 "A Cheeger Inequality for the Graph Connection Laplacian") relate agreement of local orthogonal transformations to a graph operator. The [minus channel](../../explainer/index.html#emergence/793) here uses just the two real signs. The [seven-ring calculation](../../explainer/index.html#emergence/784) asks an inverse question. Given the required output, which *relations* between two hidden binary symbols can realize it?
+
+### What access does an observer have?
+
+[Moudgalya and Motrunich · 2108.10324](https://arxiv.org/abs/2108.10324 "Hilbert Space Fragmentation and Commutant Algebras") study operators that commute with every interaction term and the sectors these distinguish. We [calculate this algebra](../../explainer/index.html#emergence/786) for the constrained notebook and then restrict the readable registers. The restriction matters even when all comparisons are local.
+
+[Bartlett, Rudolph and Spekkens · quant-ph/0302111](https://arxiv.org/abs/quant-ph/0302111 "Classical and quantum communication without a shared reference frame") study information accessible without a common reference frame. [Bandeira et al. · 1712.10163](https://arxiv.org/abs/1712.10163 "Estimation under group actions: recovering orbits from invariants") study estimating an orbit from noisy transformed data. Our [two-copy calculation](../../explainer/index.html#emergence/792) uses the simpler group with only identity and bank exchange. It assumes exact matrix data for the completeness statement. It gives no sample complexity for estimating those entries.
+
+### Limits of the comparison
+
+An [undated record](../../explainer/index.html#literature/47) can constrain other possible records. The [full two-bank example](../../explainer/index.html#emergence/788) keeps a measurable relative alignment and all the present quantum data fixed while changing the proposed predecessor of the pair. This is a counterexample in one model. Neither the graph terminology nor the detector turns consistency into a test of personal continuity. We make no claim that the mathematical constructions above originated here.

@@ -357,7 +357,7 @@ def literature():
               ("time", "Comparison"), ("time", "Relative direction"), ("time", "Short grids"),
               ("time", "Algebra chains"), ("time", "Real predecessor"), ("time", "Calibration and periods"), ("time", "Cycle scores"), ("time", "Continuous delays"),
               ("time", "Reversible records"), ("time", "Local operation"), ("time", "No initial state"),
-              ("time", "Memory and passage")]
+              ("time", "Memory and passage"), ("time", "Matching records")]
     result = []
     for (book_key, label), (n, title, body) in zip(labels, numbered_notes(filename), strict=True):
         entry = note(filename, n, title, body, citations=True)
