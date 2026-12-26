@@ -10,6 +10,7 @@
   "errors.py": "Entry perturbation scale 1e-06. Ordered cases certified 40/40.\nEntry perturbation scale 0.001. Ordered cases certified 40/40.\nEntry perturbation scale 0.01. Ordered cases certified 0/40.\n240 experiments. No false certifications. 120 perturbed qutrit returns bounded.",
   "hidden.py": "PASS 200 hidden reverse-order scalar matches, 4 orthogonal-label failures\nPASS 48 arbitrary block comparisons and 12 singular interior responses",
   "links.py": "2 positions. Connected 1, all link tests pass 1, single line from fixed root 1.\n3 positions. Connected 4, all link tests pass 3, single line from fixed root 2.\n4 positions. Connected 38, all link tests pass 16, single line from fixed root 6.\n5 positions. Connected 728, all link tests pass 125, single line from fixed root 24.\nCrossing example. Every phase pair has a mode. The joint weights expose the failure.\nUncontrolled cycle. All named tests pass. Joint qutrit replacements still factor.\nBoth signs retain zero on each of six selected rim links. The other nine links matter.",
+  "outer.py": "5 gamma identities, 21 weighted extremizers, small-noise exponent and 3 semicircle extremizers",
   "rare.py": "3 direct matrix tests up to 1100 digits, 8 scaled tests to E = 180, 320 mixed-basis trials",
   "records.py": "PASS 28 supports x 3 branch types, 5 noncommuting edits, program loss 1/2\nPASS 3-site open and 9-site closed records, entangled unread-channel control",
   "refinement.py": "PASS 36 complete stationary histories, dimensions 2/3/5, all prefixes and weighted displays\nPASS 6 fixed-generator refinements, 5 two-site concentration controls\nAt N=16385, endpoint half-phase error 0.0353, two-site mass 0.9961",
@@ -20,5 +21,6 @@
   "splicing.py": "PASS 33 independent two-channel integrations including full reversal\nPASS 9 mesh pairs, full spectra and end weights match, midpoint test rejects",
   "square.py": "120 positive kernel pairs, 605 massive fibers, 4 finite-ratio witnesses, 24 boost and interval tests",
   "sustained.py": "PASS 72 gated finite sections, full partner spectra, all cuts and dark controls\nPASS 210 simultaneous strict wins in 25 finite designs, odds and exterior norm\nPASS 180 noncommuting compressions, paired and direct predictors, finite costs",
+  "velocity.py": "5 apertures, both writer quadratures, 30 propagated packets and their exterior controls",
   "wiring.py": "N=3..11. Local path matches dense rule for independent qutrit detunings.\n2035 distinct cuts matched the run count. 4016 perturbed principal blocks simple.\n9 positive local ground models with N-1 auxiliaries, no direct edges, maximum degree four."
 }
