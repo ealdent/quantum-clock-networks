@@ -38,7 +38,7 @@ private theorem triple (E : Table X) (b : Bool) (a q : Mask 3) :
     refine ⟨![y,z,x],fun i => ?_⟩
     fin_cases i <;> first | exact g | exact h | exact t
 
-private theorem square (E : Table X) (b : Bool) (a q : Mask 4) :
+private theorem ring_four (E : Table X) (b : Bool) (a q : Mask 4) :
     Admits E b a q ↔ four (E b (bad a 0) (q 0)) (E b (bad a 1) (q 1))
       (E b (bad a 2) (q 2)) (E b (bad a 3) (q 3)) := by
   constructor
@@ -58,7 +58,7 @@ theorem rings {E : Table X} {b : Bool} (k : Small E b) :
     Samples (E b false false) (E b false true) (E b true b) (E b true (!b)) := by
   have p (a q : Mask 2) := (pair E b a q).symm.trans (k (by decide) (by decide) _ _)
   have t (a q : Mask 3) := (triple E b a q).symm.trans (k (by decide) (by decide) _ _)
-  have s (a q : Mask 4) := (square E b a q).symm.trans (k (by decide) (by decide) _ _)
+  have s (a q : Mask 4) := (ring_four E b a q).symm.trans (k (by decide) (by decide) _ _)
   constructor
   · exact mt (p ![false,true] ![true,b]).mp (by
       cases b <;> norm_num [loop,Fin.prod_univ_two])
