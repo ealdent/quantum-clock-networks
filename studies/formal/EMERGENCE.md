@@ -16886,3 +16886,36 @@ For example, a true plus probability of 80% requires agreement on at least 84.85
 All three predictions came from stationary states. Even perfect evidence of coherent, faithful recollection would leave a further question. Did the observer **acquire** the answer?
 
 **Files** [ClockResidentPartner.lean](ClockResidentPartner.lean) · [ClockResidentContrast.lean](ClockResidentContrast.lean) · [ClockResidentRates.lean](ClockResidentRates.lean)
+
+## 765. Could another notebook confirm the experience?
+
+Suppose we find a second notebook with every bit of the two-answer report `110000`, including its marks for unanswered questions. Does this prove that someone with a three-answer report actually lived through the two-answer one?
+
+Be precise about the open answer. The two-answer notebook has the dark parity mark at cell 3. It says **no answer recorded here**. It does not reveal the third lamp. A good copy reproduces that absence too.
+
+### Two different kinds of trace
+
+Take the [matched pairs](../../explainer/index.html#emergence/763) with fixed lamps. Add four more bits at every cell.
+
+* **Copy the common information.** At an eligible test site use a dark flag and the dark parity mark in the copy. Everywhere else duplicate the notebook. Both members of a pair now have [the identical, complete poorer report](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.one_copy) in the second bank. Even with this corroboration the plus rate is [still 85.355%](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.common_signal).
+* **Copy the current information.** Duplicate the actual flag and data at every cell. Now the two ends have different copies. The plus rate [falls to 50%](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.present_signal). Even a [single bit distinguishing the ends](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.flag_copy) suffices.
+
+These copies can be physical parts of two different stationary devices. Charge one unit for each incorrect copy bit. In each reversible comparison adjust just those extra bits whose required values differ. Each requirement [reads adjacent cells](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.reads_here). The extra adjustments [stay local](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.local_write). Lean [solves the joint constraints](../../explainer/index.html#proof/ClockNetwork.Resident.Law.factor) and checks the [unique ground ray in each case](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.joined). The second bank costs real space and imposes a correlation. No copying event has been assumed. The device with a current copy need not keep the original notebook in a pure state.
+
+For a deterministic additional record in an orthogonal basis, the [exact criterion for preserving the maximum](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.survives_iff) is that **both members of every tested pair have the same extra record**. A statement “I remember these two answers” could meet this test even if no earlier act of remembering occurred.
+
+### A quantitative check for an imperfect witness
+
+Allow any finite extra register and arbitrary complex amplitudes on the valid rows. In one setting measure the resident's plus rate $P$. In another ask a witness to guess which member of a pair is present. Give it the label read from the extra register, the identity of the unordered pair, even the values of both lamp banks and the persistent bits. Withhold the flag being guessed and the rest of the notebook. Call its probability of a correct answer $G$.
+
+For unit total probability Lean [bounds both scores together](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.normalized).
+
+$$
+ 2(2P-1)^2+(2G-1)^2\le 1.
+$$
+
+For each possible label, split the two amplitudes into the one the witness would guess and the other one. Their contribution to interference is bounded by [a sum of two squares](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.young). Sum over pairs, data and labels and [optimize the relative weights](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.disc). At the maximum signal [every such guess is at chance](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.maximum). A perfect witness [forces the interference to vanish](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Trace.perfect_copy). There are many other ways to lose interference.
+
+Here the witness distinguishes two **present alternatives**. Testimony that a prior event really occurred would require an additional rule tying the testimony to that event. The score gives no such rule.
+
+**Files** [ClockResidentTrace.lean](ClockResidentTrace.lean) · [ClockResidentCopies.lean](ClockResidentCopies.lean) · [ClockResidentRegister.lean](ClockResidentRegister.lean) · [ClockResidentMaterial.lean](ClockResidentMaterial.lean)
