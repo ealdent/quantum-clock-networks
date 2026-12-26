@@ -2966,3 +2966,14 @@ time	ClockInterveneEchoLocal	3,11,12,13	Compute the trace and phase response whe
 time	ClockInterveneEcho	3,11,12,13	Prove the two-site agreement law for arbitrary inputs and a single stationary model for every direct and reversed answer pair.	Stationary alternatives may correlate clocks and meters.
 time	ClockInterveneMasks	3,11,12,13	Invert the four later rates, prove feasibility, and isolate the blind case when the baseline is one half.	The random pattern is independent of the input and both switches.
 time	ClockInterveneRetention	3,11,12,13	Test independence of two recorded traces and minimize worst agreement error under complete reversal.	The threshold uses only four later agreement rates at one fixed new setting.
+time	ClockInterveneEmit	3,11,12,13	Prove positivity, normalization and covariance of a later channel with no way to revisit the first systems.	New independent resources can be folded into the channel.
+time	ClockInterveneSupport	3,11,12,13	Bound an unnormalized coherent sum by the number of supported labels times their diagonal mass.	A finite positive matrix.
+time	ClockInterveneCarrier	3,11,12,13	A stationary prefix restricts coherence to the clock energies that can coexist at one total energy.	Only correlations carried by the specified memory reach the next preparation.
+time	ClockInterveneScreen	3,11,12,13	Compute the target sums for any finite level count and propagate worst discrepancies into a spectral bound.	The tolerance applies to reconstructed summaries.
+time	ClockInterveneDispenser	3,11,12,13	Construct a full isometry using reflected clock energies even when other levels are degenerate.	The output environment is discarded.
+time	ClockInterveneHandOff	3,11,12,13	Prove an identity of the entire output density and an equivalence for the two statistics.	Invariant final measurements on delivered systems.
+time	ClockInterveneSwitch	3,11,12,13	Certify both binary effects mixing two selected basis vectors.	Selected alternatives have equal energy.
+time	ClockInterveneSides	3,11,12,13	Build the product tests for arbitrary pairs of private choices and recover the required populations.	Each observer holds one clock and one meter.
+time	ClockInterveneCarriedSignal	3,11,12,13	Recover the coherent sum from signed answer probabilities, allowing arbitrary other entries.	Uses the calibrated real and imaginary comparisons.
+time	ClockInterveneCapacity	3,11,12,13	Decide when one stationary source matches the observers and prove the least possible memory dimension.	The first systems stay out of reach and the memory carries all source correlations.
+time	ClockInterveneTriple	3,11,12,13	Separate two three-level registers with identical energy gaps by moving their middle level.	The clock energies are zero, one and three.

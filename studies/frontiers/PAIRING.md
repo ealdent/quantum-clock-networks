@@ -75,6 +75,8 @@ Instead remove only the coherences between total energies of the two runs taken 
 
 More generally, treat the entire finite collection of apparatuses as one system. Erasing its cross-energy terms gives a [single stationary source](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.whole_bank) that matches every energy-conserving final test. This includes random re-pairings that preserve energy. [The argument for adaptive conversations](CONTACT.md) gives the conditions for intermediate operations too. No increase in the number of trials can force independence under this broad alternative.
 
+If the clocks are delivered first, what has to persist until the meters are prepared? There is an [exact memory test](CARRIER.md) for any number of distinct clock levels. It allows the second machine to use a quantum register, provided there is no other route back to the clocks.
+
 ## How much hidden correlation is enough?
 
 Compare a stationary input with the product of its **own** two marginals. Define $c$ as the largest change in a yes probability over all binary quantum tests on the four qubits. This operational distance counts any correlation, including ordinary shared randomness. It is zero for a product. It is **not** the fraction of bad trials.

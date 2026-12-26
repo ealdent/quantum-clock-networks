@@ -128,3 +128,4 @@ time	check_clock_resident	3,11,12,13,14	Enumerate local comparisons, compare fro
 time	check_clock_pairing	3,11,12,13	Evaluate local binary comparisons, 41 stationary fits, crossed eight-qubit preparations and a mixture of 64 four-qubit products.
 time	check_clock_neighbour	3,11,12,13,14	Trace out the other registers, compare every single cell, check the sharp rejection curves and compute the exact count thresholds.
 time	check_clock_return	3,11,12,13	Test hidden copies, random phases and a second read at two sites across 256 choices and 165 distributions of traces.
+time	check_clock_handoff	3,11,12,13	Compare memory spectra and reconstruct the signal from two independent observers for two through four clock levels.
