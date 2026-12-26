@@ -82,7 +82,7 @@ EXPECTED = {
     "matter/Expand.lean": 4,
     "matter/Cosmos.lean": 7,
     "matter/Filled.lean": 8,
-    "matter/Swing.lean": 9,
+    "matter/Swing.lean": 10,
     "matter/Tied.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.
@@ -139,7 +139,7 @@ WORKERS = 4
 TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check.py",
          "jt/check.py", "parts/check.py", "cut/check.py", "field/check.py", "apart/check.py",
          "order/check.py", "line/check.py", "sharp/check.py", "rebuild/check.py",
-         "relativity/check.py", "spacetime/check.py", "broken/check.py")
+         "relativity/check.py", "spacetime/check.py", "broken/check.py", "matter/check.py")
 FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuild/numerics.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"

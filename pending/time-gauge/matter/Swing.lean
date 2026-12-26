@@ -214,6 +214,11 @@ theorem seven : (∀ i j s, One.idle l i j (ψ χ) s = 0) ∧ ∀ s, wave (p k m
   · refine join k m (fun a => ((collect hf hg a).1).trans ?_) fun a => ((collect hf hg a).2).trans ?_ <;>
       refine look_ext fun x => ?_ <;> simp only [ψ, Sum.elim_inl, Sum.elim_inr, map_mul, map_add, map_sub, map_neg, look_num, map_ofNat] <;> ring
 
+/-- **Nothing is lost.** The flows of the two parts together are conserved. -/
+theorem kept : Flow.out (p k m) (fun i => algebraMap ℂ Fun (1 : ℝ) * Flow.first bar (ψ χ) i +
+    algebraMap ℂ Fun (1 : ℝ) * Flow.second bar (ψ χ) i) = 0 :=
+  Flow.conserved (conjugate k m) (seven k m χ).2 (by simp)
+
 /-- How much of the excitation is in each part, along the time of the
     universe. -/
 theorem amounts (f g : Fun) :
@@ -346,6 +351,7 @@ theorem grows : Flow.out (p k m) (Flow.first bar (ψ' χ)) = num 4 * H * (z 8 * 
 #print axioms P_up
 #print axioms collect
 #print axioms seven
+#print axioms kept
 #print axioms amounts
 #print axioms leads
 #print axioms passes
