@@ -15,6 +15,8 @@ We can test a narrower claim. Could a source that stays unchanged under its own 
 
 **How decisive can this be?** With [more private settings and repeated comparisons](DECISION.md) the observers can make both types of error as small as they like. A stationary source can coordinate its answers across the whole batch. It still cannot tell two questions apart if both people have turned their controls by the same extra amount.
 
+**How much might be hidden?** With eight choices each, a 99% chance of passing requires a globally stationary explanation to have [at least eight distinguishable energy phases](OUTSIDE.md) outside the controls. That conclusion allows even a joint final detector.
+
 **Why this still leaves passage open.** The test assumes that the observers get their clocks before their meters. The proposed preparation already supplies a phase relation. The test can expose that resource. It cannot explain where the sequence of deliveries came from.
 
 **What looks worth independent review?** The transition criterion, memory spectrum and sharp recording rule are our strongest new candidates for this question. For the act of measurement itself, try [undoing both readings](RETURN.md) or [reversing a clock record](PASSAGE.md). Even perfect statistics cannot in general distinguish an unread copy from an unrecorded random phase. The separate [nine-qubit game](RELAY.md) shows why we must say *when* stationarity is assumed, and the [two-site contact](CONTACT.md) shows why the permitted interaction matters. With unrestricted access to the chosen test, [one joint measurement](../../explainer/index.html#proof/ClockNetwork.PassageStatic.single_test) can reproduce all the final data in the reversal experiment.

@@ -83,7 +83,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jobs", type=int, default=2)
     args = parser.parse_args()
-    for name in ("intervene", "pairing", "return", "handoff", "link_records", "pulses", "visibility"):
+    for name in ("intervene", "pairing", "return", "handoff", "link_records", "pulses",
+                 "visibility", "decision"):
         if not v.experiment(v.ROOT / "studies/formal" / f"check_clock_{name}.py"):
             raise SystemExit(f"Experiment changed: {name}")
         print("Reproduced", name, flush=True)

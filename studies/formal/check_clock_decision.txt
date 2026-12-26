@@ -1,0 +1,13 @@
+Bell sources and four fixed local comparison pairs per repeat
+m= 2   r=0.75000000   repeats for 99% bound=   17   stationary cap=0.750000
+  Pass probability by summing all count pairs at n=17 is 0.9992693.
+m= 3   r=0.81451912   repeats for 99% bound=   26   stationary cap=0.555556
+  Pass probability by summing all count pairs at n=26 is 0.9993549.
+m= 4   r=0.87500000   repeats for 99% bound=   43   stationary cap=0.437500
+  Pass probability by summing all count pairs at n=43 is 0.9994764.
+m= 8   r=0.96338835   repeats for 99% bound=  176   stationary cap=0.234375
+  Pass probability by summing all count pairs at n=176 is 0.9998255.
+m=16   r=0.99048494   repeats for 99% bound=  765   stationary cap=0.121094
+m=32   r=0.99759816   repeats for 99% bound= 3344   stationary cap=0.061523
+m=64   r=0.99939809   repeats for 99% bound=14530   stationary cap=0.031006
+Separate guessing test. All 130 grid and bypass-size combinations attain the level bound.

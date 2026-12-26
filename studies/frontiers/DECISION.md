@@ -30,6 +30,14 @@ For one rival, on an answer with at least as much likelihood under the rival as 
 
 Choose $m$ first, then $n$. [Lean proves](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Decision.decisive) that for any positive error tolerance, both the chance of rejecting the proposed preparation and the chance of accepting any such stationary explanation can fall below it. [The converse](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Decision.score_test) uses separately stationary preparations that give the same answers when no transition qualifies. With collective comparisons on blocks of $k$ copies, the [same rational matching criterion](COPIES.md) decides whether some **fixed** $k$ suffices for all error tolerances. Each batch then uses $4kn$ clock pairs and $4kn$ meter pairs.
 
+## How many copies in the two-qubit example?
+
+Take independent Bell pairs of clocks and meters, each in $(|00\rangle+|11\rangle)/\sqrt{2}$. The higher level on each qubit has energy one. Now $\Delta=2$. For private numbers $a,b$ write $\theta=\pi(a+b)/m$. Opposite rotations of the two comparison phases cancel an unwanted transition. For this source it vanishes already. Two comparisons have agreement probability $1/2+\cos(\theta)/4$ and two give $1/2+\sin(\theta)/4$. Each individual result looks fair.
+
+For $m=8$ the [matrix calculation and count enumeration](../../explainer/index.html#check/time/check_clock_decision) give $r\approx0.96338835$. With 176 repeats the formula guarantees at least 99% up to numerical evaluation of $r$, using 704 clock pairs and 704 meter pairs. Summing the probabilities of the possible agreement counts gives about **99.98%**. The stationary ceiling is still 23.44%. These are predictions for the ideal preparation. The example has no measured data. Lean checks the general inequality. The displayed decimals come from the numerical calculation.
+
+[What if something is hidden outside both observers' reach?](OUTSIDE.md) The same test can put a lower bound on how many distinct phases that system must provide.
+
 ## What the result can tell us
 
 The test assumes exact phase controls, private independent settings, complete access to both links, independent fresh supplies, and no other path from the choices to the answers. Only the proposed preparation needs independent repeats. The stationary competitor can have arbitrary finite memory. A bypass can [restore an exact stationary explanation](PULSES.md). A pass is a statistical rejection under the stated assumptions. It cannot prove that a clock reading makes time pass. The preparation supplies coherence and the experiment already orders the choices, deliveries and scoring.

@@ -3034,3 +3034,13 @@ time	ClockInterveneBank	3,11,12,13	Recover one complex entry using four pairs of
 time	ClockInterveneBatchScore	3,11,12,13	Bound both error probabilities simultaneously against arbitrary stationary responses.	The number of settings and copies can grow.
 time	ClockInterveneNoGain	3,11,12,13	Simulate every setting with stationary inputs when no matching entry exists.	The simulation uses separately averaged sources.
 time	ClockInterveneAmplify	3,11,12,13	Decide arbitrary reliability using the same rational spans as for finite detection.	The sizes of the comparison blocks can stay fixed.
+time	ClockInterveneOutcomes	3,11,12,13	Convert any set of joint answers into a binary effect.	Allows arbitrary finite outcomes on both sides of the boundary.
+time	ClockInterveneLeakage	3,11,12,13	Lower-bound the change a binary test must detect after removing outside correlations.	Needs only a stationary controlled marginal.
+time	ClockInterveneDephase	3,11,12,13	Bound any event by the number of labels times its probability after sector dephasing.	Uses the standard pinching inequality.
+time	ClockInterveneCount	3,11,12,13	Sum the maximum allowed score on each diagonal.	Each question pair is equally likely.
+time	ClockInterveneUnseen	3,11,12,13	Control the contribution of a globally stationary bypass by its phase classes.	No restriction on the joint final measurement.
+time	ClockInterveneFiniteOutside	3,11,12,13	Invert the inequality and prove arbitrary reliability with bounded outside resources.	The number of settings and the sample size can depend on that bound.
+time	ClockInterveneLadder	3,11,12,13	Prove the exact orthogonality relations used to build the stationary example.	Any positive number of levels.
+time	ClockInterveneWheel	3,11,12,13	Turn a local setting into a Fourier label using a stationary entangled pair.	The opposite energy ladder is outside the controls.
+time	ClockInterveneLadderRead	3,11,12,13	Read the first setting modulo the number of levels.	Includes a complete assignment of off-shell answers.
+time	ClockInterveneTight	3,11,12,13	Prove the exact optimum when the difference is available for scoring.	Allows the codebook to be chosen, distinct from optimizing the Bell likelihood score.
