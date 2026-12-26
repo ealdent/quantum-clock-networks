@@ -1,0 +1,4 @@
+330 joint inputs, including entanglement, zero pass rate and unit pass rate.
+Coherent flag readout and early projection agree on all successes and total failures.
+Shared increments leave all surviving stationary-answer laws unchanged.
+For six choices each, the classical imitation passes both checks with probability 1/36.

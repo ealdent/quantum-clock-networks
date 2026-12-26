@@ -42,7 +42,8 @@ const reviewLabels = {
   pattern:"One pair",
   budget:"Changing sources",
   inside:"Choices from inside",
-  sixinputs:"A hidden correlation"
+  sixinputs:"A hidden correlation",
+  filters:"Checking both choices"
 };
 // A return in each arm uses that arm's own inverse. Both probabilities are
 // unconditional. Intersect the inequalities of PassageFit.noisy_region with [0,1].

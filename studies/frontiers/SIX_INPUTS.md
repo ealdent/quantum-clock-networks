@@ -39,7 +39,7 @@ These are equalities of full reduced density matrices. They cover joint measurem
 
 ## What would discriminate these explanations?
 
-A check confined to five inputs before the turns cannot tell this specific pair apart. An intervention that really replaces the two controls with fresh choices can. After replacing them, the input of the imitation becomes the independent reference. A source with an uncontrolled link is a separate issue. [Its cost can be bounded](BUDGET.md) when choices are genuinely fresh.
+A check confined to five inputs before the turns cannot tell this specific pair apart. [Two local checks](FILTERS.md) can prepare a genuinely independent branch while keeping failures in the score. The imitation passes both checks only once in $4m^2$ trials on average. An intervention that really replaces the two controls with fresh choices can also separate them when the links are covered. After replacing them, the input of the imitation becomes the independent reference. A source with an uncontrolled link is a separate issue. [Its cost can be bounded](BUDGET.md) when choices are genuinely fresh.
 
 [Hall](https://arxiv.org/abs/1007.5518) studies how correlations with measurement settings affect Bell tests. [Walck and Lyons](https://arxiv.org/abs/0707.4428) characterize pure qubit states undetermined by all their proper reductions. The six-component construction here uses mixed states, specific additive energies and fixed interventions. Its interest is the combination of those constraints with an exact imitation of the proposed clock experiment. This is a candidate contribution awaiting independent review.
 
