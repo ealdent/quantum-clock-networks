@@ -6,7 +6,7 @@ For the unmodified digit model of odd base $b\ge5$, let $G_{N,d}$ be the optimal
 $$
 \boxed{\quad d_p(N)=\frac{\log\log N}{-2\log\gamma}+O_{b,p}(1).\quad}
 $$
-This is slow growth. For every fixed copy count the success tends to zero. A growing supply can reverse this, without a change in the law or a more accurate binary pointer. The formula is asymptotic in the length of the date list at fixed base. The additive error can depend on the model and target. It does not price the laboratory needed to implement a collective measurement.
+This is slow growth. For every fixed copy count the success tends to zero. A growing supply can reverse this, without a change in the law or a more accurate binary pointer. For a different family where even the errors vanish at late times, see [Decay](Decay.md). The formula here is asymptotic in the length of the date list at fixed base. The additive error can depend on the model and target. It does not price the laboratory needed to implement a collective measurement.
 
 ## The two measurement bounds
 

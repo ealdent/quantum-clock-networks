@@ -1,6 +1,6 @@
 # A reliable record with arbitrarily bad date information
 
-[Study 26](README.md) · [Exact record](Latch.md) · [Error and energy](LatchNoise.md) · [Unambiguous date test](Supply.md) · [How many copies suffice?](Copies.md)
+[Study 26](README.md) · [Exact record](Latch.md) · [Error and energy](LatchNoise.md) · [Unambiguous date test](Supply.md) · [How many copies suffice?](Copies.md) · [Vanishing errors](Decay.md)
 
 Does the clock forced by one permanent bit survive small errors? **No, even if the error bound holds forever.** For any $\epsilon>0$ a closed, pure-state model with a fixed binary pointer has all the following properties.
 

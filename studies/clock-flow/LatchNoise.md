@@ -32,6 +32,8 @@ For all positive integers the **total** pure point weight is at most $\delta$. T
 
 ## Every delay after the switch
 
+[The decaying-error construction](Decay.md) shows that even accuracy on the entire late ray with error tending to zero need not make a date identifiable. The energy cost of accuracy still obeys the following bound.
+
 If the blank probability is at most $\epsilon$ for every $t\ge1$, semibounded energy implies
 $$
 \boxed{\ \langle H\rangle\ \ge\ \frac{\log(1/\epsilon)}{\pi}\ }.
