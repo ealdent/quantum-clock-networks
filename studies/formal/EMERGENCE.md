@@ -16704,6 +16704,7 @@ One set of local constraints gives the exact recorded data without an evolution,
 * [See why passage remains undecided](../../explainer/index.html#emergence/766), [test a frozen receipt](../../explainer/index.html#emergence/767) and [count the cost of insisting on growth](../../explainer/index.html#emergence/769).
 * [Match the first score exactly](../../explainer/index.html#emergence/771) and [check how much of the memory is reliable](../../explainer/index.html#emergence/772).
 * [Try one fixed cell](../../explainer/index.html#emergence/773), [bound what another notebook can say](../../explainer/index.html#emergence/774) and [choose a sample size](../../explainer/index.html#emergence/775).
+* [Read all the signs together](../../explainer/index.html#emergence/776) to bound the reliability of a proposed past.
 * [Inspect the calculations](../../explainer/index.html#check/time/check_clock_resident) · [Check the single cell](../../explainer/index.html#check/time/check_clock_neighbour) · [Compare related work](../../explainer/index.html#literature/47)
 
 The [previous obstruction](../../explainer/index.html#emergence/756) concerned a notebook added to a system that must remain in its unique pure state. Put the notebook **inside** the system instead. Compare possible reports of the very same physical registers. Start without dates, a designated initial report or an instruction to write anything.
@@ -17136,7 +17137,9 @@ $$
 
 At 1% errors the plus rate can reach at most 59.950%. This still excludes the six-cell ground prediction. A rate of 50% alone establishes very little. An ordinary mixture with no second notebook at all can produce it. Even a perfect match to the receipt model leaves open [how the receipt came to exist](../../explainer/index.html#emergence/767).
 
-**Files** [ClockResidentParity.lean](ClockResidentParity.lean) · [ClockResidentUnconditional.lean](ClockResidentUnconditional.lean) · [ClockResidentFixed.lean](ClockResidentFixed.lean) · [ClockResidentCompanion.lean](ClockResidentCompanion.lean)
+In fact [every rate in the interval is possible](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Parity.fill) if we check only this sign and the proportion of neighbours. Keep the second pattern fixed. Put amplitude of magnitude $\sqrt{\epsilon}$ on a current word with the very same pattern. Put the rest on the vector obtained by applying the detector to that word. This flips one flag. Vary the relative phase to fill the interval. The example can fail other checks on the marks. A [test using every cell](../../explainer/index.html#emergence/776) exploits those extra assumptions.
+
+**Files** [ClockResidentParity.lean](ClockResidentParity.lean) · [ClockResidentUnconditional.lean](ClockResidentUnconditional.lean) · [ClockResidentFixed.lean](ClockResidentFixed.lean) · [ClockResidentCompanion.lean](ClockResidentCompanion.lean) · [ClockResidentEnvelope.lean](ClockResidentEnvelope.lean)
 
 ## 774. How often could another notebook get the neighbour right?
 
@@ -17216,10 +17219,50 @@ Explicit states reach the boundary [without](../../explainer/index.html#proof/Cl
 
 All these bounds use actual probabilities. Estimating a small $Q$ needs a sampling bound. Zero observed rejections alone cannot establish $Q=0$. Detector error, unaccounted outcomes or unbalanced pairs require separate controls. Repeating one shared bit across 194 registers would also defeat the binomial argument. The stationary law gives single-device probabilities. Independent specimens and a way to compare their results are extra resources. No one needs to experience 194 successive trials in order to define the joint count.
 
+**Files** [ClockResidentNoise.lean](ClockResidentNoise.lean) · [ClockResidentReliable.lean](ClockResidentReliable.lean) · [ClockResidentSharp.lean](ClockResidentSharp.lean) · [ClockResidentCounts.lean](ClockResidentCounts.lean) · [check_clock_neighbour.py](check_clock_neighbour.py)
+
+## 776. Can the resident check every cell at once?
+
+**Yes.** Use the [one-cell detector](../../explainer/index.html#emergence/773) at every address. Count pluses and subtract minuses. All the signs fit in a single stationary configuration. There is no choice of a first detector, no schedule and no need to write one result down before reading another.
+
+On six cells the original device gives an average of $3+1/\sqrt{2}$ plus signs per specimen. With the calibration below, a witness seeing everything **except the flags and marks** then has only a **1 in 12** chance of naming the current pattern. Give it credit for naming either legal neighbour instead. It gets **1 in 6**.
+
+### What needs to be trusted?
+
+Assume the current flags obey the [one-fault rule](../../explainer/index.html#emergence/759). On each possible row the lit marks must give the specified lamp answers and the dark marks must obey the parity rule. The same assignment of hidden lamp values must make sense across patterns. The proposed other pattern must be legal for this comparison. It can give completely wrong answers. We make no assumption of a ground state, equal probabilities or an uncorrelated witness.
+
+This is stronger than the assumptions of the single-cell test. In particular the resident cannot verify the identity of an inaccessible lamp by reading that lamp directly. And measuring the signs takes the place of reading the flags. Any additional check of the ordinary answers uses different specimens.
+
+### How one count constrains all the rows
+
+Use the [local basis change](../../explainer/index.html#emergence/770) on every cell. The [order is immaterial](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Panel.order). Each output flag gives the [correct single-cell probability](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Panel.marginal). Write $S$ for the expected number of pluses minus minuses. It is the [sum of the individual means](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Panel.frequencies), even in the presence of correlations.
+
+Draw the $2n$ legal patterns in a circle with neighbours one flag apart. At each fixed choice of hidden data and extra record, write $f(a)$ for the complex amplitude on pattern $a$. Call its neighbour on one side $a'$. The choice of side just enumerates the edges. Let $D$ be the sum of $|f(a)-f(a')|^2$ over those edges and all the hidden data and records. Use unit total probability.
+
+Only the [two adjacent patterns](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Panel.two_terms) contribute interference at any row. Expanding the squares gives the [exact identity](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Panel.account)
+
+$$
+ S=\frac{2-D}{\sqrt{2}}.
+$$
+
+The [original notebook](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Panel.original) reaches $S=\sqrt{2}$. At this value every difference vanishes. The circle is connected, so [all the amplitudes are equal](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Panel.maximum) within each fixed assignment. Even given the hidden data and the extra record, every legal pattern is equally likely whenever the assignment has nonzero weight. Exactly [two of those patterns](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Panel.both) are adjacent to any proposed legal one. This proves the [two guessing rates](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Panel.at_top).
+
+### A bound when the sign count is imperfect
+
+Let $C$ be the probability of giving either legal neighbour. For a particular choice of all other registers, compare the weights of two patterns. Write their difference as a [sum along an arc](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Panel.arc). The complementary arc gives the opposite difference. For each edge the change in squared magnitude is the real part of the product of an amplitude difference and a conjugated sum. The [quadratic bound on these products](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Panel.oscillation) gives a [bound on the advantage over guessing](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Panel.advantage). Summing over the data gives the [observable inequality](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Panel.interval)
+
+$$
+ (C-1/n)^2+2S^2\le4.
+$$
+
+On six cells a mean plus rate of at least 61.7% gives $S\ge 1.404$. The chance of a legal neighbour is then [below 40.66%](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Panel.six). This uses a lower bound on the **true** mean. Six signs on one device need not behave like six independent samples. The [matrix check](../../explainer/index.html#check/time/check_clock_neighbour) computes the full distribution of sign strings on sixteen examples.
+
+These limits concern a proposed receipt made available separately. The resident can still [reconstruct the poorer pattern](../../explainer/index.html#emergence/760) from its own marks and flags on any interior report. That reconstruction uses precisely what the separate witness lacked.
+
 ### What would it take to establish a sequence of experiences?
 
 The three-answer resident has enough information to report “I remember knowing two, and I can tell you what I learned.” Everything in that sentence that concerns the **contents** of its notebook can be tested here. The claim “I was that two-answer observer” adds a connection between occasions. The same present evidence works when that connection runs the other way, or is absent.
 
 A theory of passage would have to say how that connection affects something the resident can check. A clock label, a correct reconstruction or a longer chain of memories alone leaves the [three accounts](../../explainer/index.html#emergence/766) available. Our operational definition of an observer covers what it can distinguish and report. It makes no assumption about whether a report is accompanied by conscious experience.
 
-**Files** [ClockResidentNoise.lean](ClockResidentNoise.lean) · [ClockResidentReliable.lean](ClockResidentReliable.lean) · [ClockResidentSharp.lean](ClockResidentSharp.lean) · [ClockResidentCounts.lean](ClockResidentCounts.lean) · [check_clock_neighbour.py](check_clock_neighbour.py)
+**Files** [ClockResidentArray.lean](ClockResidentArray.lean) · [ClockResidentCycle.lean](ClockResidentCycle.lean) · [ClockResidentArc.lean](ClockResidentArc.lean) · [ClockResidentVariation.lean](ClockResidentVariation.lean) · [ClockResidentTotal.lean](ClockResidentTotal.lean) · [ClockResidentReceipt.lean](ClockResidentReceipt.lean) · [ClockResidentReadings.lean](ClockResidentReadings.lean)

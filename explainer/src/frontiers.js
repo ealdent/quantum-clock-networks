@@ -683,7 +683,8 @@ function residentNeighbour(article) {
         <div class="echo-scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
         <p><b id="neighbourVerdict"></b> <span id="neighbourWhy"></span></p>
       </div>
-      <div class="memory-links"><a href="#emergence/774">A stronger test</a>
+      <div class="memory-links"><a href="#emergence/776">Read all cells together</a>
+        <a href="#emergence/774">Check one pair</a>
         <a href="#emergence/775">How many specimens?</a>
         <a href="#emergence/767">Could this date a receipt?</a></div>
     </section>`);

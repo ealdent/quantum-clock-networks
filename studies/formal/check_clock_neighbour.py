@@ -122,6 +122,56 @@ def local():
     print("101 points on each of three sharp curves, 21 unrestricted error levels")
 
 
+def panel(n):
+    """Read every sign in one tensor-product basis on the same state."""
+    rng = np.random.default_rng(n)
+    masks = [sum(1 << j for j in range(i)) for i in range(n)]
+    masks += [a ^ ((1 << n)-1) for a in masks]
+    assert all((masks[i] ^ masks[i-1]).bit_count() == 1 for i in range(2*n))
+    # Four disjoint labels, each with an arbitrary fixed hidden lamp word.
+    lamps = rng.integers(0, 1 << n, size=4)
+    detector = np.kron(X, H)
+    basis = (np.diag([1, 1, -1, -1]) + detector)/sqrt(2)
+    words = np.indices((4,)*n)
+    signed = np.where(words < 2, 1, -1).sum(axis=0)
+    noise = rng.normal(size=(2*n, 4)) + 1j*rng.normal(size=(2*n, 4))
+    for eps in (0., .001, .05, 1.):
+        psi = 1 + eps*noise
+        psi /= np.linalg.norm(psi)
+        out = np.zeros((4,)*n + (4,), dtype=complex)
+        for i, a in enumerate(masks):
+            for j, x in enumerate(lamps):
+                word = tuple((2 + (x >> k & 1)) if a >> k & 1 else 0 for k in range(n))
+                out[word+(j,)] = psi[i, j]
+        for k in range(n):
+            out = np.moveaxis(np.tensordot(basis, out, axes=(1, k)), 0, k)
+        close(np.linalg.norm(out), 1.)
+        score = (signed * (abs(out)**2).sum(axis=-1)).sum()
+        loss = np.linalg.norm(psi - np.roll(psi, 1, axis=0))**2
+        close(score, (2-loss)/sqrt(2))
+        w = abs(psi)**2
+        exact = w.max(axis=0).sum()
+        adjacent = (np.roll(w, 1, axis=0) + np.roll(w, -1, axis=0)).max(axis=0).sum()
+        assert 4*(exact-1/(2*n))**2 + 2*score**2 <= 4+2e-12
+        assert (adjacent-1/n)**2 + 2*score**2 <= 4+2e-12
+        if not eps:
+            close([exact, adjacent, score], [1/(2*n), 1/n, sqrt(2)])
+        if n == 6 and score >= 1.404:
+            assert adjacent < .4066
+
+
+def envelope():
+    # A constant second mask. The fourth local word need not be excluded.
+    first = np.eye(4)[0]
+    other = np.kron(X, H) @ first
+    for e in np.linspace(0, .5, 21):
+        for phase in (0., .6, 1.7, np.pi):
+            psi = sqrt(e)*np.exp(1j*phase)*first + sqrt(1-e)*other
+            close(np.linalg.norm(psi[2:])**2, 1-e)
+            close(np.vdot(psi, PLUS @ psi), .5 + np.cos(phase)*sqrt(e*(1-e)))
+    print("One cell: 84 boundary and interior states. All signs together: 16 calibrated states.")
+
+
 def counts():
     # The inequalities themselves are integer comparisons. No simulated trials.
     false_positive = sum(comb(194, k) for k in range(109, 195))
@@ -139,6 +189,8 @@ def counts():
 if __name__ == "__main__":
     for k in range(3, 7):
         ring(k)
+        panel(k)
+    envelope()
     arbitrary()
     local()
     counts()
