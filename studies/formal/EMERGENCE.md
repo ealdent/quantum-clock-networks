@@ -16778,3 +16778,35 @@ For an interior pattern, consider **all** underlying lamp assignments that could
 This yields a precise asymmetry between remembering and anticipating. It does not show that an observer ever occupied the poorer configuration. The comparison also assumes that a lamp in one report is the same lamp in the other. A different wiring could make an apparent recollection false. That assumption needs its own test.
 
 **Files** [ClockResidentCovers.lean](ClockResidentCovers.lean) · [ClockResidentRecall.lean](ClockResidentRecall.lean)
+
+## 761. Can a local energy law choose these reports?
+
+Yes, if we ask for a state of minimum energy. Here is the entire law for any ring size. It specifies no clock reading at which the system must start. There is no instruction to advance, stop or discard a trial.
+
+Use six qubits per cell. Four are the [notebook](../../explainer/index.html#emergence/758). The other two are the lamp $x$ and a spare lamp $y$ for a test of mistaken identity. Penalize each failed bond by one unit and each incorrect mark by one unit. Subtract the unavoidable one from the total. This sets the zero of energy.
+
+### Specify which amplitudes must agree
+
+For a comparison $S$ that undoes itself, add the energy term $(I-S)/2$. It gives zero for equal amplitudes at the two ends. Here are the five comparisons at each cell.
+
+* **Flag.** When exactly one incident bond fails, flip the flag and toggle the mark if $x=1$. The [eligibility test](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.sensor) can ignore the centre flag. It uses the neighbouring flags and the position of the marked bond.
+* **Lamps.** Flip $x$ and toggle the mark if the flag is lit. Independently, allow a flip of $y$ alone.
+* **Data.** Allow a flip of either persistent bit together with the mark.
+
+The last four comparisons are separate terms. Lean checks the [flag rule](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.flag_term) and [all four data rules](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.data_term) on every word, including incorrect ones. The largest term here involves five qubits. None needs the number of recorded answers, a copy of a notebook, or a list of solutions.
+
+### Solve the constraints
+
+The sum is [Hermitian](../../explainer/index.html#proof/ClockNetwork.Resident.Law.hermitian). Its [energy](../../explainer/index.html#proof/ClockNetwork.Resident.Law.energy_eq) for a normalized state is the average cost plus a sum of squared differences. Zero requires zero amplitude on every invalid word and [equality across every comparison](../../explainer/index.html#proof/ClockNetwork.Resident.Law.energy_zero).
+
+For the proof, replace each mark by its error bit, the parity of its actual and required values. This is a [reversible change of coordinates](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.undo). It leaves us with one failed bond, zero error bits and four free bits at each site. All allowed patterns are connected and [all choices of the free bits](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.all_inputs) are connected. Therefore [every minimum has the same amplitude](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.all_minima). The uniform superposition works and [exhausts the ground space](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.ground) up to a scalar.
+
+There are [$2n\,2^{4n}$ rows](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.size). The [Born probabilities](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.average) give each row the same weight after [normalization](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.normal). This supplies the independent fair bits used in the prediction argument. It includes both extreme notebooks. No mechanism for cooling the ring or preparing the state has been assumed or derived.
+
+### A control that is just as stationary
+
+Erase all interference between distinct complete rows, keeping their weights. This gives an ordinary random archive of notebooks and lamps. The archive [commutes with the same energy operator](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.commutes). The reason is that every comparison preserves the set of valid words. It is stationary too, although it is a mixture and the ground space is one dimensional.
+
+The two descriptions agree on every ordinary notebook reading. Asking for the ground state is a stronger assumption than asking for stationarity. We can now ask a distinct experimental question. Can a resident, without access to either lamp, detect a coherent relation between notebooks?
+
+**Files** [ClockResidentEnergy.lean](ClockResidentEnergy.lean) · [ClockResidentHamiltonian.lean](ClockResidentHamiltonian.lean) · [ClockResidentGround.lean](ClockResidentGround.lean) · [ClockResidentLocal.lean](ClockResidentLocal.lean)
