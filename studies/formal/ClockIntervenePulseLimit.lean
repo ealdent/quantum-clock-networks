@@ -13,10 +13,10 @@ variable {X Y M F D : Type}
 
 /-- On the benchmark branch pass on the fresh meter pair and discard
 the two memory links. This makes sense for every nonempty link spectrum. -/
-def pass : Send (M × Pair) Pair M := fun i b k => diagOne i.1 k * diagOne i.2 b
+def pass {B : Type} : Send (M × B) B M := fun i b k => diagOne i.1 k * diagOne i.2 b
 
-theorem pass_energy (E : M → ℝ) :
-    Conserves (sumLaw E energy) energy E pass := by
+theorem pass_energy {B : Type} (E : M → ℝ) (L : B → ℝ) :
+    Conserves (sumLaw E L) L E pass := by
   rintro ⟨x,y⟩ b k h
   by_cases e : x = k ∧ y = b
   · rcases e with ⟨rfl,rfl⟩
@@ -26,13 +26,13 @@ theorem pass_energy (E : M → ℝ) :
   · simp [pass,diagOne,e q] at h
   simp [pass,diagOne,q] at h
 
-theorem pass_iso [Fintype M] : Isometry (pass (M := M)) := by
+theorem pass_iso {B : Type} [Fintype B] [Fintype M] : Isometry (pass (B := B) (M := M)) := by
   classical
   rintro ⟨x,y⟩ ⟨x',y'⟩
   simp [pass,diagOne,ite_mul,mul_ite]
   split_ifs <;> simp_all
 
-theorem dispense [Fintype M] (ρ : Table (Pair × M)) (τ : Table Pair) :
+theorem dispense {A B : Type} [Fintype B] [Fintype M] (ρ : Table (A × M)) (τ : Table B) :
     emit (load ρ τ) pass = tensor (left ρ) τ := by
   classical
   funext i j
@@ -89,7 +89,7 @@ theorem attained {E : X → ℝ} {G : Y → ℝ}
     let good := deliver E G (tensor (pairDM false false) μ) (pairDM false false) pass
     let out := deliver E G (tensor uniformPair μ) uniformPair pass
     State (tensor (pairDM false false) μ) ∧ State (pairDM false false) ∧
-    Isometry (pass (M := X × Y)) ∧
+    Isometry (pass (M := X × Y) (B := Pair)) ∧
     Conserves (sumLaw (sumLaw E G) energy) energy (sumLaw E G) pass ∧
     (∀ a b, good a b = target) ∧
     State (tensor uniformPair μ) ∧ State uniformPair ∧
@@ -98,7 +98,7 @@ theorem attained {E : X → ℝ} {G : Y → ℝ}
     (∀ a b, radius target (out a b) a b = if a = b then 1/4 else 0) ∧
     meanError out = 1/8 := by
   intro good out
-  refine ⟨tensor_state (pair_state _ _) m, pair_state _ _, pass_iso,pass_energy _,
+  refine ⟨tensor_state (pair_state _ _) m, pair_state _ _, pass_iso,pass_energy _ _,
     fun _ _ => output E G (pair_state _ _) m _ _ _,tensor_state uniform_ok m,uniform_ok,
     tensor_fixed uniform_fixed h,uniform_fixed,?_⟩
   have z (a b : Bool) : out a b = blank := output E G uniform_ok m _ _ _

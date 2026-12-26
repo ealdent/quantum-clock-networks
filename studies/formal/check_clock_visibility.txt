@@ -1,0 +1,3 @@
+Clock gaps (1, 2), meter gaps (1, 2) give one local witness. Swapped gaps (2, 1) give none.
+72 mixed inputs with degeneracies. 49 visible, 23 stationary fits.
+All 786 visible entries reach the agreement bound with local binary effects.

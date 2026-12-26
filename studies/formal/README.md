@@ -12,6 +12,7 @@ The [literature review](RELATED_WORK.md) gives precedents, deductions and remain
 
 | Question | Study | Lean entry points |
 |---|---|---|
+| Which finite preparations separate the hypotheses? | [Local energy rule](../frontiers/VISIBILITY.md) | [Local signal](ClockInterveneModesTest.lean) · [Complete equivalence](ClockInterveneClassification.lean) |
 | Does testing the handoff require recording anything on the links? | [Reversible switches](../frontiers/PULSES.md) | [Clock turns](ClockInterveneSwitched.lean) · [Sharp errors](ClockIntervenePulseLimit.lean) |
 | Can local records exclude all stationary inputs at the handoff? | [Two bits per link](../frontiers/LINK_RECORDS.md) | [Agreement and sharp error](ClockInterveneReadLinks.lean) · [Ten-level obstruction](ClockInterveneTenRungs.lean) |
 | When can a stationary source imitate independent preparations? | [Memory spectrum](../frontiers/CARRIER.md) | [Capacity](ClockInterveneCapacity.lean) · [Surviving labels](ClockInterveneMarked.lean) |

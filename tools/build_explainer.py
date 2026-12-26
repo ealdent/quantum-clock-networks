@@ -374,7 +374,7 @@ def derivation(data, key, filename):
     # direct link there for each file just as for numbered derivations.
     if key == "time":
         for filename_in_guide in ("PASSAGE.md", "CONTACT.md", "RELAY.md", "PAIRING.md", "RETURN.md", "CARRIER.md",
-                                  "LINK_RECORDS.md", "PULSES.md"):
+                                  "LINK_RECORDS.md", "PULSES.md", "VISIBILITY.md"):
             study = frontier_reader.OUT / filename_in_guide
             text = study.read_text()
             sources = re.findall(r"#source/studies/formal/(\w+\.lean)\)", text)

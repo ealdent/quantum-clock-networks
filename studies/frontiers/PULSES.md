@@ -36,6 +36,8 @@ The independent target is a coherent pair of clocks and a separately prepared co
 
 Even granting the stationary machine the best possible $q$, one of the two equal settings has an error of at least a quarter. For four equally likely settings the mean error is at least an eighth. These are [bounds for the full answer distributions](../../explainer/index.html#proof/ClockNetwork.Intervene.Carrier.Pulse.switch_test) in total variation. [Uniform independent answers attain both](../../explainer/index.html#proof/ClockNetwork.Intervene.Carrier.Pulse.attained) with the same energy-conserving delivery channel as the target. These are probability bounds. A finite experiment needs uncertainty estimates.
 
+For arbitrary finite clock and meter states, [the energy matching test](VISIBILITY.md) says exactly when any comparison of this kind can work. Changing which site receives each meter can change the answer.
+
 ## How much can one hidden connection explain?
 
 Let $T$ contain the two clocks and the two controlled links. Let $Z$ be everything else the final experiment can use. Suppose we relax just one restriction and allow the two groups to start correlated. A hidden memory need not be a wire in the laboratory. The source could have prepared the later meters in advance.
