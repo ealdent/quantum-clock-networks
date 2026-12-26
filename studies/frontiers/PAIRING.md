@@ -146,6 +146,10 @@ Write $|u\rangle=(|0\rangle+u|1\rangle)/\sqrt2$ for a phase $u$ drawn uniformly 
 
 A violation can reveal coherence already present in the preparation. The calculations give no reason for time to start at the act of comparison. The question of whether observers can provide truly independent preparations without borrowing an external phase is essential. Compare [one stationary input for every conserving intervention](CONTACT.md) and [the readout of a nine-qubit device](RELAY.md).
 
+### Can we remove the first reading?
+
+Keep both choices private, [undo both comparisons and read again](RETURN.md). If an unseen copy or other disturbance survives, agreement can drop to 50% at particular settings. Four later rates diagnose where the disturbance acts within a specified model. The same stationary mixture remains a perfect fit across all the original and reversed tests.
+
 ## What may be new
 
 Phase comparison and averaging over an unknown reference are established techniques. [Bartlett, Rudolph and Spekkens](https://arxiv.org/abs/quant-ph/0610030) cover shared phase references, fixed-energy encodings and two-copy protocols. [Clements and colleagues, Eq. 2](https://arxiv.org/abs/2007.02193) separate the sum and difference of phases in clock correlation spectroscopy. [Branciard and colleagues](https://arxiv.org/abs/1112.4502) use source independence in quantum networks. Their bilocality question is different from stationarity. [Martinelli and Soares-Pinto](https://arxiv.org/abs/1808.04209) and [Carmo and Soares-Pinto](https://arxiv.org/abs/2007.15592) study asymmetry shared between systems and its role for relational clocks. We use a probability distance and infer a constraint on the preparation from fixed local comparisons. The candidate contribution here is the precise separation for these controls and readouts, including compatible one-observer data, sharp errors and the cost of relaxing independence. This is a model calculation. No experiment was performed and no priority claim follows.

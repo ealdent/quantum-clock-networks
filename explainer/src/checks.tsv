@@ -127,3 +127,4 @@ time	check_clock_intervene	3,11,12	Recover the certificate, diagonalize the 512-
 time	check_clock_resident	3,11,12,13,14	Enumerate local comparisons, compare frozen and stationary records and compute the detector probabilities from one-cell matrices.
 time	check_clock_pairing	3,11,12,13	Evaluate local binary comparisons, 41 stationary fits, crossed eight-qubit preparations and a mixture of 64 four-qubit products.
 time	check_clock_neighbour	3,11,12,13,14	Trace out the other registers, compare every single cell, check the sharp rejection curves and compute the exact count thresholds.
+time	check_clock_return	3,11,12,13	Test hidden copies, random phases and a second read at two sites across 256 choices and 165 distributions of traces.

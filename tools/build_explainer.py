@@ -373,7 +373,7 @@ def derivation(data, key, filename):
     # Cross-study derivations live in the research guide. Require a
     # direct link there for each file just as for numbered derivations.
     if key == "time":
-        for filename_in_guide in ("PASSAGE.md", "CONTACT.md", "RELAY.md", "PAIRING.md"):
+        for filename_in_guide in ("PASSAGE.md", "CONTACT.md", "RELAY.md", "PAIRING.md", "RETURN.md"):
             study = frontier_reader.OUT / filename_in_guide
             text = study.read_text()
             sources = re.findall(r"#source/studies/formal/(\w+\.lean)\)", text)

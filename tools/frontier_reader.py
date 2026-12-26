@@ -24,7 +24,7 @@ REVIEWS = {OUT / filename: route for filename, route in (
     ("SIGNAL_PRIORITY.md", "review/signals"), ("PROGRAMMING.md", "review/programming"),
     ("EARLIER_PROBLEMS.md", "review/problems"), ("PASSAGE.md", "review/passage"),
     ("CONTACT.md", "review/contact"), ("RELAY.md", "review/relay"),
-    ("PAIRING.md", "review/pairing"),
+    ("PAIRING.md", "review/pairing"), ("RETURN.md", "review/return"),
 )}
 
 

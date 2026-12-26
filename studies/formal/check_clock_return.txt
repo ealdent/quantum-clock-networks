@@ -1,0 +1,4 @@
+16 local settings: hidden copy and hidden random phase agree on all matrix units
+256 joint settings: every final answer agrees with the same stationary substitution
+165 mask lotteries: inverse, independence test and sharp reversal tolerance verified
+Both copies kept, final setting 00: 75.00%, 50.00%, 50.00%, 50.00%
