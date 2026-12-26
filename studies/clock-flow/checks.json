@@ -25,6 +25,7 @@
   "scale.py": "PASS 110 probability profiles, 107 cyclic witnesses (4 major arcs), dominant counterexample\nPASS 480 two-energy tests, 3 tuned single-energy false positives and 3 refinements",
   "splicing.py": "PASS 33 independent two-channel integrations including full reversal\nPASS 9 mesh pairs, full spectra and end weights match, midpoint test rejects",
   "square.py": "120 positive kernel pairs, 605 massive fibers, 4 finite-ratio witnesses, 24 boost and interval tests",
+  "static_choice.py": "20 instruments in dimensions 2 to 5, exact finite phase averages and 200 entry tests\nMatched stationary states for idle and replacement laws, nonunitary jump controls",
   "supply.py": "240 phase-orbit bounds and contractions\n55 energy-conserving finite bank swaps, including cutoff and return errors",
   "sustained.py": "PASS 72 gated finite sections, full partner spectra, all cuts and dark controls\nPASS 210 simultaneous strict wins in 25 finite designs, odds and exterior norm\nPASS 180 noncommuting compressions, paired and direct predictors, finite costs",
   "ticks.py": "18 boundary problems at 9 prices and two band cutoffs\n72 integral checks, slope, shifted-profile sum rule and both endpoint corrections",

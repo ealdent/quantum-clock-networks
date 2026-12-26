@@ -2,6 +2,8 @@
 
 [Study map](../README.md) · [Starting question](../frontiers/CLOCK_PRIORITY.md) · [Related work](RELATED_WORK.md) · [Proof inventory](lean.tsv) · [Kernel replay](replay.json) · [Checks](checks.json) · [Source hashes](sources.tsv)
 
+**Can a stationary description supply its own laboratory?** A finite-dimensional stationary state and its single Hermitian constraint cannot [pick even a finite list of proper tensor factors](StaticChoice.md) by a rule that respects their symmetries. Every reversible operation chosen in a finite list fixes that state. An irreversible operation can change the populations. [What earlier approaches supply](StaticSources.md) matters for interpreting this obstruction.
+
 **Does a lasting memory imply a clock?** [One exact bit](Latch.md) forces every integer date to be distinguishable under a fixed closed unitary step. [Any nonzero allowance for error changes the answer](DateGuess.md). A memory can be reliable at every later tick while even the best joint measurement on any fixed number of copies becomes arbitrarily bad at naming an unknown date. Both models have the same mean energy and bounded Hamiltonians. In the example, [the number of copies needed](Copies.md) grows like the logarithm of the logarithm of the date range.
 
 **What if the memory keeps improving?** Even when the probability of a false blank tends to zero through all late real times, [the date can still be lost](Decay.md). Any inverse-power decay at integer ticks suffices for recovery on a finite number of copies of a pure state. The measurement may abstain, but every date it does report is correct.
