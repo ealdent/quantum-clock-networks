@@ -945,3 +945,14 @@ video { display:block; width:100%; max-height:70vh; aspect-ratio:16/9; border-ra
   .witness-scale { font-size:.78rem; }
   .memory-sheet th:first-child { width:33%; }
 }
+
+.neighbour-test .echo-readout { flex-wrap:wrap; gap:1px 16px; font-size:.94rem; }
+.neighbour-test .echo-readout + .echo-readout { color:var(--rust); margin-top:6px; }
+.neighbour-test .echo-readout strong { font-size:clamp(1.18rem,4.5cqi,1.5rem); }
+.neighbour-test .echo-meter { background:#dee2dc; margin:23px 0 10px; }
+.neighbour-test .echo-meter::before { display:none; }
+#neighbourBand { position:absolute; left:50%; transform:translateX(-50%); min-width:3px; inset-block:-1px; border-radius:5px; background:var(--rust); }
+#neighbourBand::before, #neighbourBand::after { content:""; position:absolute; inset-block:-4px; width:2px; background:inherit; }
+#neighbourBand::after { right:0; }
+#neighbourPoint { background:var(--deep); }
+.neighbour-test .echo-results p { font-size:.96rem; }

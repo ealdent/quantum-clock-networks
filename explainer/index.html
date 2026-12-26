@@ -956,6 +956,17 @@ video { display:block; width:100%; max-height:70vh; aspect-ratio:16/9; border-ra
   .witness-scale { font-size:.78rem; }
   .memory-sheet th:first-child { width:33%; }
 }
+
+.neighbour-test .echo-readout { flex-wrap:wrap; gap:1px 16px; font-size:.94rem; }
+.neighbour-test .echo-readout + .echo-readout { color:var(--rust); margin-top:6px; }
+.neighbour-test .echo-readout strong { font-size:clamp(1.18rem,4.5cqi,1.5rem); }
+.neighbour-test .echo-meter { background:#dee2dc; margin:23px 0 10px; }
+.neighbour-test .echo-meter::before { display:none; }
+#neighbourBand { position:absolute; left:50%; transform:translateX(-50%); min-width:3px; inset-block:-1px; border-radius:5px; background:var(--rust); }
+#neighbourBand::before, #neighbourBand::after { content:""; position:absolute; inset-block:-4px; width:2px; background:inherit; }
+#neighbourBand::after { right:0; }
+#neighbourPoint { background:var(--deep); }
+.neighbour-test .echo-results p { font-size:.96rem; }
 </style>
 </head>
 <body>
@@ -8380,7 +8391,8 @@ function residentNotebook(article) {
       <div class="memory-story" aria-live="polite"><strong id="memoryClaim"></strong>
         <p id="memoryReason"></p></div>
       <div class="memory-links"><a href="#emergence/764">Test a false memory</a>
-        <a href="#emergence/766">Can a past be identified?</a></div>
+        <a href="#emergence/766">Can a past be identified?</a>
+        <a href="#emergence/773">Test for a second notebook</a></div>
     </section>`);
   const mask = $("#memoryMask"), prior = $("#memoryPrior");
   function explain() {
@@ -8519,6 +8531,55 @@ function residentInterference(article, paired=false) {
   const reset = () => { size.value = "6"; guess.value = "50"; paint(); };
   $("#witnessReset").onclick = reset;
   size.onchange = guess.oninput = paint;
+  reset();
+}
+
+// EMERGENCE 773. This address is chosen before considering any flags.
+// The comparison assumes one error budget for a separate mask.
+function residentNeighbour(article) {
+  $("p", article).insertAdjacentHTML("afterend", `
+    <section class="echo resident-test neighbour-test" aria-label="One fixed cell">
+      <div class="echo-top"><strong>Read the same cell every time</strong><button id="neighbourReset">Reset</button></div>
+      <div class="witness-fields">
+        <label>Cells<select id="neighbourCells">${[3,4,5,6,8,12,20,100].map(n=>`<option>${n}</option>`).join("")}</select></label>
+        <label for="neighbourError">Errors allowed <output id="neighbourValue" for="neighbourError"></output>
+          <input type="range" id="neighbourError" min="0" max="50" step="0.1" aria-describedby="neighbourHelp">
+        </label>
+      </div>
+      <p id="neighbourHelp" class="memory-key">Give the second notebook credit if exactly one flag differs. Any other pattern counts as an error.</p>
+      <div class="echo-results" aria-live="polite">
+        <div class="echo-readout">Original plus rate<strong id="neighbourRate"></strong></div>
+        <div class="echo-readout">Allowed with a neighbour<strong id="neighbourInterval"></strong></div>
+        <div class="echo-meter" aria-hidden="true"><span id="neighbourBand"></span><i id="neighbourPoint"></i></div>
+        <div class="echo-scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+        <p><b id="neighbourVerdict"></b> <span id="neighbourWhy"></span></p>
+      </div>
+      <div class="memory-links"><a href="#emergence/774">A stronger test</a>
+        <a href="#emergence/775">How many specimens?</a>
+        <a href="#emergence/767">Could this date a receipt?</a></div>
+    </section>`);
+  const size = $("#neighbourCells"), error = $("#neighbourError");
+  function paint() {
+    const n = Number(size.value), e = Number(error.value)/100;
+    const point = 50 + 100*Math.SQRT1_2/n, spread = 100*Math.sqrt(e*(1-e));
+    const apart = point > 50 + spread;
+    const limit = 50*(1-Math.sqrt(1-2/(n*n)));
+    const pct = x => x.toFixed(3)+"%";
+    $("#neighbourValue").textContent = Number(error.value).toFixed(1)+"%";
+    error.setAttribute("aria-valuetext", error.value+" percent of patterns may be wrong");
+    $("#neighbourRate").textContent = pct(point);
+    $("#neighbourInterval").textContent = e === 0 ? pct(50) : pct(50-spread)+" to "+pct(50+spread);
+    $("#neighbourPoint").style.left = point+"%";
+    $("#neighbourBand").style.width = (2*spread)+"%";
+    $("#neighbourVerdict").textContent = apart ?
+      "The dot lies outside the allowed range." : "The dot is inside the allowed range.";
+    $("#neighbourWhy").textContent = apart ?
+      `The original rate is ${(point-50-spread).toFixed(3)} percentage points above the limit. The predictions touch at about ${pct(limit)} errors.` :
+      `The bound stops separating the predictions at about ${pct(limit)} errors. A match alone cannot establish a second record.`;
+  }
+  const reset = () => { size.value = "6"; error.value = "0"; paint(); };
+  $("#neighbourReset").onclick = reset;
+  size.onchange = error.oninput = paint;
   reset();
 }
 
@@ -9150,6 +9211,7 @@ function residentInterference(article, paired=false) {
     if (row.book === "time" && n === 753) stillExperiment($(".derivation",detail));
     if (row.book === "time" && n === 758) residentNotebook($(".derivation",detail));
     if (row.book === "time" && (n === 764 || n === 771)) residentInterference($(".derivation",detail),n === 771);
+    if (row.book === "time" && n === 773) residentNeighbour($(".derivation",detail));
     $(".page-picker select", detail).onchange = e => location.hash = start + e.target.value;
     wrapMath();
   }
