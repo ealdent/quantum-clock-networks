@@ -32,7 +32,12 @@ function photoExperiment() {
   select("off");
 }
 
-const reviewLabels = ["Findings", "Clocks", "Signals", "Detector proof", "Earlier problems", "Passage test", "Shared link", "Fresh questions", "Independent sources", "Read again", "Source memory", "Two-bit test"];
+const reviewLabels = {
+  review:"Findings", clocks:"Clocks", signals:"Signals", programming:"Detector proof",
+  problems:"Earlier problems", passage:"Passage test", contact:"Shared link",
+  relay:"Fresh questions", pairing:"Independent sources", return:"Read again",
+  carrier:"Source memory", links:"Two-bit test", pulses:"Reversible switches"
+};
 // A return in each arm uses that arm's own inverse. Both probabilities are
 // unconditional. Intersect the inequalities of PassageFit.noisy_region with [0,1].
 function passageExperiment() {
@@ -93,8 +98,10 @@ function passageExperiment() {
 
 function reviewPage(row) {
   const {report} = row.target;
-  const nav = data.reviews.map((v,i)=> v===report ?
-    `<strong aria-current="page">${reviewLabels[i]}</strong>` : link(v.route,reviewLabels[i])).join("");
+  const nav = data.reviews.map(v=>{
+    const label = reviewLabels[v.route.split("/").at(-1)] || v.title;
+    return v===report ? `<strong aria-current="page">${esc(label)}</strong>` : link(v.route,label);
+  }).join("");
   detail.innerHTML += `<div class="kicker">Research assessment · December 2026</div>
     <h1>${esc(report.title)}</h1>
     <nav class="resource-links" aria-label="Research assessments">${nav}</nav>

@@ -36,6 +36,29 @@ The independent target is a coherent pair of clocks and a separately prepared co
 
 Even granting the stationary machine the best possible $q$, one of the two equal settings has an error of at least a quarter. For four equally likely settings the mean error is at least an eighth. These are [bounds for the full answer distributions](../../explainer/index.html#proof/ClockNetwork.Intervene.Carrier.Pulse.switch_test) in total variation. [Uniform independent answers attain both](../../explainer/index.html#proof/ClockNetwork.Intervene.Carrier.Pulse.attained) with the same energy-conserving delivery channel as the target. These are probability bounds. A finite experiment needs uncertainty estimates.
 
+## How much can one hidden connection explain?
+
+Let $T$ contain the two clocks and the two controlled links. Let $Z$ be everything else the final experiment can use. Suppose we relax just one restriction and allow the two groups to start correlated. A hidden memory need not be a wire in the laboratory. The source could have prepared the later meters in advance.
+
+We measure the size $c$ of the allowed correlation by asking how much the probability of a yes could change, in the most sensitive binary test, if we replaced the joint state by independent systems with the **same two marginals**. Mathematically this is trace distance. It need not be measurable by the individual observers. The case $c=0$ is strict independence. A budget of 0.2 allows a change of at most 20 percentage points in any such test.
+
+For error tolerances $d$ in the worst setting and $u$ on average, [a stationary explanation exists exactly when](../../explainer/index.html#proof/ClockNetwork.Intervene.Carrier.Pulse.sharp)
+
+$$
+ c+d\ \geq\ \tfrac14,\qquad c+2u\ \geq\ \tfrac14 .
+$$
+
+All three tolerances are nonnegative. For example, with errors of up to 5 points in each setting, the outside connection must carry at least 20 points of correlation. With perfect agreement data, it needs 25 points.
+
+* **Why that much?** A stationary joint state has a stationary marginal on $T$ under additive energy. Replace the joint state by its separate marginals. The two equal settings now agree exactly. Putting the correlation back can move each of these two rates by at most $c$, so their difference is [at most $2c$](../../explainer/index.html#proof/ClockNetwork.Intervene.Carrier.Pulse.residual). This needs only a stationary controlled marginal and a common downstream question, even if asked by one unrestricted detector. [Summing the errors](../../explainer/index.html#proof/ClockNetwork.Intervene.Carrier.Pulse.necessary) gives the second inequality.
+* **Why does that suffice?** Put the controlled links at fixed energy levels. Keep the meters on the unturned side. Average the target over a common phase to obtain a stationary state. Mix it with the product of its own marginals, giving the common-phase state weight $\min(1,4c)$. The [same two local comparisons](../../explainer/index.html#proof/ClockNetwork.Intervene.Carrier.Pulse.local_witness) now attain both limits at once for every nonempty finite pair of link spectra. The target and the imitation can have individually random signs throughout.
+
+### Can a more elaborate calibration prove independence?
+
+In the closed experiment, one and the same [stationary replacement](../../explainer/index.html#proof/ClockNetwork.Intervene.Carrier.Pulse.closed) agrees with the target on every finite adaptive transcript whose retained operations commute with removing coherence between different total energies and whose final effect conserves energy. This includes [operations with fixed energy shifts on each fine outcome](../../explainer/index.html#proof/ClockNetwork.Intervene.Sector.shift_branch). It is enough to remove those coherences once, before anyone chooses a setting. The extra correlation is in the initial state. The imitation does not receive a copy of anyone’s future choice.
+
+Thus a laboratory using only those operations cannot establish the independence promise from the very same data. A protected preparation boundary or some other independently justified physical restriction matters. An unturned extra system that really is independent of the controlled side causes no problem.
+
 ## Where does measurement enter?
 
 There is still a final reading. The earlier operation on the link can be undone and stores **no information about its energy**. A four-valued record is optimal for the fixed local classical labelling problem. This protocol changes the operation and uses the setting in two places. It requires control of the phase of the connection. Counting that as a smaller record would mix two different questions.
@@ -51,3 +74,8 @@ There is still a final reading. The earlier operation on the link can be undone 
 * [Reversible local phases](../../explainer/index.html#source/studies/formal/ClockIntervenePulse.lean)
 * [The two operations separated by a delivery](../../explainer/index.html#source/studies/formal/ClockInterveneSwitched.lean)
 * [Sharp test and explicit delivery](../../explainer/index.html#source/studies/formal/ClockIntervenePulseLimit.lean)
+* [Observed contrast and outside correlations](../../explainer/index.html#source/studies/formal/ClockInterveneExposure.lean)
+* [Extend a stationary example to any monitored memory](../../explainer/index.html#source/studies/formal/ClockInterveneDormant.lean)
+* [One stationary state for every allowed history](../../explainer/index.html#source/studies/formal/ClockInterveneBypass.lean)
+* [Measure the error of the full two-sign distribution](../../explainer/index.html#source/studies/formal/ClockInterveneOutside.lean)
+* [The exact price of an unturned correlation](../../explainer/index.html#source/studies/formal/ClockInterveneOutsidePrice.lean)

@@ -1,6 +1,6 @@
 // Interactive examples for the internal-observer studies. All presets are predictions.
 function interventionLab(route) {
-  const pages = ["links","pairing","carrier","return","relay","contact"];
+  const pages = ["links","pulses","pairing","carrier","return","relay","contact"];
   const page = route.split("/")[1];
   if (!pages.includes(page)) return;
   const article = $(".manuscript",detail);
@@ -12,7 +12,7 @@ function interventionLab(route) {
   host.setAttribute("aria-labelledby", "trialTitle");
   host.id = page+"Lab";
   // Define the two deliveries and the readings before asking visitors to choose labels.
-  const anchor = page==="links" ? $("table",article)?.closest(".table-wrap") || $("table",article) : null;
+  const anchor = ["links","pulses"].includes(page) ? $("table",article)?.closest(".table-wrap") || $("table",article) : null;
   (anchor || $("p",article)).after(host);
   const get = s => $(s,host), all = s => $$(s,host);
   const pc = n => +(n*100).toFixed(2)+"%";
@@ -108,6 +108,35 @@ function interventionLab(route) {
     get("#linkNext").onclick=()=>{ at++; refresh(); };
     get("#linkReset").onclick=()=>reset(4);
     presets(cases,([n])=>reset(+n),"4");
+  }
+
+  if (page==="pulses") {
+    const examples=[["none","Fully independent",0,0],["small","5 points of error",20,5],
+      ["hidden","A perfect imitation",25,0]];
+    host.innerHTML=heading("How much hidden correlation would it take?",
+      "The target gives 75% agreement with both switches off and 25% with both on. Allow part of the source to escape the switches. How close can a stationary preparation get?")+
+      tabs("Assumptions about the source",examples)+
+      `<div class="trial-fields">
+        <div><label for="outsideCost">Allowed correlation<output for="outsideCost" id="pulseCost"></output></label>
+        <input type="range" min="0" max="25" step=".5" id="outsideCost"></div>
+        <div><label for="worstAllowed">Error per setting<output for="worstAllowed" id="pulseAllowed"></output></label>
+        <input type="range" min="0" max="25" step=".5" id="worstAllowed"></div>
+      </div>
+      <p class="trial-hint">Ten points of correlation means that replacing the joint state by its independent parts changes the chance of a yes by at most ten percentage points in any test.</p>
+      <h3>One closest stationary prediction</h3><div class="trial-bars" id="pulseRates"></div>
+      ${outcome("pulseVerdict")}
+      <p class="trial-hint">Either switch alone gives 50% in both models. The mean gives all four settings equal weight. The correlation allowance needs separate justification.</p>`;
+    const cost=get("#outsideCost"), limit=get("#worstAllowed");
+    function render() {
+      const c=+cost.value/100, d=+limit.value/100, miss=.25-c;
+      get("#pulseCost").textContent=pts(c);
+      get("#pulseAllowed").textContent=pts(d);
+      get("#pulseRates").innerHTML=bars([["Both off",.5+c],["Both on",.5-c,true]]);
+      tell("pulseVerdict",c+d>=.25-1e-10?"A stationary source fits.":"Every stationary source exceeds the allowance.",
+        "The smallest possible worst error is "+pts(miss)+". The smallest mean error is "+pts(miss/2)+". One preparation attains both.");
+    }
+    cost.oninput=limit.oninput=()=>{choose("mode",""); render();};
+    presets(examples,([,,c,d])=>{cost.value=c; limit.value=d; render();},"none");
   }
 
   if (page==="pairing") {

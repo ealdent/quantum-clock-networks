@@ -225,6 +225,27 @@ def intervention_tests(page, goto, capture):
     find('a.hit[href="#review/links"]').click()
     expect(find("#detail .manuscript mark").first).to_be_visible()
     counts(4)
+    goto("review/pulses")
+    expect(find("#pulseVerdict")).to_contain_text("25 points")
+    preset("pulses","small")
+    expect(find("#pulseVerdict strong")).to_have_text("A stationary source fits.")
+    expect(find("#pulseRates b")).to_have_text(["70%", "30%"])
+    for c in range(26):
+        find("#outsideCost").fill(str(c))
+        find("#worstAllowed").fill(str(25-c))
+        expect(find("#pulseVerdict strong")).to_have_text("A stationary source fits.")
+        expect(find("#pulseRates b")).to_have_text([f"{50+c}%",f"{50-c}%"])
+        expect(find("#pulseVerdict p")).to_contain_text(f"mean error is {(25-c)/2:g} points")
+        if c < 25:
+            find("#worstAllowed").press("ArrowLeft")
+            expect(find("#pulseVerdict strong")).to_contain_text("exceeds")
+    preset("pulses","hidden")
+    expect(find("#pulseRates b")).to_have_text(["75%", "25%"])
+    find('#detail a[href="#proof/ClockNetwork.Intervene.Carrier.Pulse.sharp"]').first.click()
+    expect(find("#detail h1")).to_have_text("ClockNetwork.Intervene.Carrier.Pulse.sharp")
+    find('.module-scope a[href="#review/pulses"]').first.click()
+    expect(find("#pulsesLab")).to_be_visible()
+    expect(find("#detail nav.resource-links [aria-current]")).to_have_text("Reversible switches")
     goto("review/carrier")
     expect(find("#carrierVerdict")).to_contain_text("2 of 3")
     find('#carrierLab [data-middle="4"]').click()
@@ -264,7 +285,7 @@ def intervention_tests(page, goto, capture):
         expect(find("#relayBars b").last).to_have_text(score)
     for width in (390, 320):
         page.set_viewport_size({"width":width, "height":900})
-        for lab in ("links","carrier","return","relay","contact","pairing"):
+        for lab in ("links","pulses","carrier","return","relay","contact","pairing"):
             goto("review/"+lab)
             if lab == "links":
                 preset(lab,3)
@@ -275,7 +296,7 @@ def intervention_tests(page, goto, capture):
             assert box.evaluate("el => el.scrollWidth <= el.clientWidth+1"), (width,lab)
     page.set_viewport_size({"width":1440, "height":1000})
     goto("overview")
-    print("PASS: six internal intervention models, private controls, sharp thresholds, proof links and mobile layout", flush=True)
+    print("PASS: seven internal intervention models, private controls, sharp thresholds, proof links and mobile layout", flush=True)
 
 
 def frontier_studies(page):
