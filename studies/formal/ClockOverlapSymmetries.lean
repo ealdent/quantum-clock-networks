@@ -17,10 +17,10 @@ theorem unchanged_price (h : 2 ≤ n) (ne : i ≠ j) (a : k = i ∨ k = j)
         (decide ((!x) = y) ≠ decide (z = !w) ↔ decide (x = y) ≠ decide (z = w)) ∧
         (decide (x = !y) ≠ decide ((!z) = w) ↔ decide (x = y) ≠ decide (z = w)) := by decide
     rcases a with rfl|rfl
-    · simpa only [split,coupled,cross,relabel,compareCell,Equiv.coe_fn_mk,if_true,
+    · simpa only [split,coupled,cross,relabel,flag_comparison,Equiv.coe_fn_mk,if_true,
         Equiv.swap_apply_left,StillGround.flip,if_neg ne,if_neg (Ne.symm ne)]
         using (l (r.1.flags k) (r.2.flags k) (r.1.flags j) (r.2.flags j)).1
-    · simpa only [split,coupled,cross,relabel,compareCell,Equiv.coe_fn_mk,if_true,
+    · simpa only [split,coupled,cross,relabel,flag_comparison,Equiv.coe_fn_mk,if_true,
         Equiv.swap_apply_right,StillGround.flip,if_neg ne,if_neg (Ne.symm ne)]
         using (l (r.1.flags i) (r.2.flags i) (r.1.flags k) (r.2.flags k)).2
   simp only [penalty,d]
@@ -48,7 +48,7 @@ theorem involution (i j k : Fin n) : Function.Involutive (optional i j k) := by
 theorem local_commute (k : Fin n) (p : Knob n) (x : Word n) :
     compareCell (k,none) (compareCell p x) = compareCell p (compareCell (k,none) x) := by
   obtain ⟨l,_|(_|_)⟩ := p
-  · simp only [compareCell,Word.mk.injEq,and_true]
+  · simp only [flag_comparison,Word.mk.injEq,and_true]
     funext d
     simp only [StillGround.flip]
     split_ifs <;> rfl

@@ -26,11 +26,11 @@ theorem read_masks (h : 2 ≤ n) (ne : i ≠ j) {x : Word n}
   all_goals
     by_cases u : d = i
     · subst d
-      simp [combined,witness,coupled,cross,relabel,compareCell,StillGround.flip,ne,a]
+      simp [combined,witness,coupled,cross,relabel,flag_comparison,StillGround.flip,ne,a]
     by_cases v : d = j
     · subst d
-      simp [combined,witness,coupled,cross,relabel,compareCell,StillGround.flip,Ne.symm ne,b]
-    simp [combined,witness,coupled,cross,relabel,compareCell,StillGround.flip,u,v]
+      simp [combined,witness,coupled,cross,relabel,flag_comparison,StillGround.flip,Ne.symm ne,b]
+    simp [combined,witness,coupled,cross,relabel,flag_comparison,StillGround.flip,u,v]
 
 theorem boundary (h : 2 ≤ n) (ne : i ≠ j) {x : Word n}
     (a : x.flags i = true) (b : x.flags j = true) (c : x.flags k = false) :
@@ -42,7 +42,7 @@ theorem boundary (h : 2 ≤ n) (ne : i ≠ j) {x : Word n}
   have d : k ≠ i := by rintro rfl; simp [a] at c
   obtain ⟨u,v,w⟩ := read_masks h ne a b
   refine ⟨(local_constraint h ne _ _).mpr (Or.inl rfl),
-    by simp [witness,agree,compareCell,StillGround.flip,a,b],
+    by simp [witness,agree,flag_comparison,StillGround.flip,a,b],
     preserved h ne (Or.inl rfl),preserved h ne (Or.inr rfl),?_,?_,still _ _ _⟩
   · rw [joint_iff,u,v]
     have t := (information (StillGround.flip i x.flags) i

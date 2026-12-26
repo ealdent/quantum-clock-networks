@@ -9,6 +9,10 @@ open Wire Resident
 open Resident.Ring (back)
 variable {n : ℕ}
 
+/-- Use the flag comparison directly when the contact is known. -/
+theorem flag_comparison (k : Fin n) (x : Word n) :
+    compareCell (k,none) x = {x with flags := StillGround.flip k x.flags} := rfl
+
 def sameCell (r : Row n) (k : Fin n) :=
   r.1.cell k = r.2.cell k ∨ (compareCell (k,none) r.1).cell k = r.2.cell k
 
