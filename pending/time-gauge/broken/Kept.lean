@@ -3,19 +3,19 @@ import Wave
 /- The symmetry can be broken without losing time. In the universe of `Wave`
    there is a state that obeys all timeless constraints. -/
 namespace Kept
-open Finset Matrix Table Bend Curve Model Exchange Four Timeless Sign Bundle Motion Wave
+open Finset Matrix Table Bend Curve Model Exchange Four Timeless Sign Bundle Frame Motion Wave
 open Light hiding ray
 
 variable (α ε : ℝ)
 
 /-- The state. The first two numbers are for the excitation in the first part,
     the other two for the excitation in the second part. -/
-noncomputable def ψ : Fin 2 ⊕ Fin 2 → Fn
+noncomputable def ψ : Fin 2 ⊕ Fin 2 → Fun
   | .inl 0 => num 2 * (u 1 1 * z 1)
   | .inl 1 => -(num 2 * (u 1 0 * z 1))
   | .inr b => w 1 b * z 1
 
-theorem look_act (M : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ) (s : Fin 2 ⊕ Fin 2) (x : Reading) : look x (act M ψ s) =
+theorem look_act (M : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) ℂ) (s : Fin 2 ⊕ Fin 2) (x : Place) : look x (act M ψ s) =
     M s (.inl 0) * (2 * (x.G 1 1 * x.z 1)) - M s (.inl 1) * (2 * (x.G 1 0 * x.z 1)) +
       (M s (.inr 0) * (star (x.G 1 0) * x.z 1) + M s (.inr 1) * (star (x.G 1 1) * x.z 1)) := by
   simp only [act, Fintype.sum_sum_type, Fin.sum_univ_two, map_add, map_mul, num_eq, ψ, look_num, look_u, look_w, look_z,
@@ -65,8 +65,8 @@ theorem spins (h : Skew 3) (s : Fin 2 ⊕ Fin 2) : L h (ψ s) + act (exchange (-
 theorem obeys : Obeys (-1) (p α ε) l ψ := ⟨fun _ s => steps α ε _ s, fun _ _ s => spins _ s⟩
 
 /-- At every reading the excitation can be found in each of the two parts. -/
-theorem both (x : Reading) : (∃ a, look x (ψ (.inl a)) ≠ 0) ∧ ∃ b, look x (ψ (.inr b)) ≠ 0 := by
-  have zp : (x.z 1 : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr x.pos.ne'
+theorem both (x : Place) : (∃ a, look x (ψ (.inl a)) ≠ 0) ∧ ∃ b, look x (ψ (.inr b)) ≠ 0 := by
+  have zp : (x.z 1 : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (up x).ne'
   have row : x.G 1 1 ≠ 0 ∨ x.G 1 0 ≠ 0 := by
     by_contra h
     push_neg at h
@@ -74,13 +74,13 @@ theorem both (x : Reading) : (∃ a, look x (ψ (.inl a)) ≠ 0) ∧ ∃ b, look
     rw [h.1, h.2] at this
     simp at this
   rcases row with h | h
-  · exact ⟨⟨0, by simpa [ψ] using ⟨h, x.pos.ne'⟩⟩, ⟨1, by simpa [ψ] using ⟨h, x.pos.ne'⟩⟩⟩
-  · exact ⟨⟨1, by simpa [ψ] using ⟨h, x.pos.ne'⟩⟩, ⟨0, by simpa [ψ] using ⟨h, x.pos.ne'⟩⟩⟩
+  · exact ⟨⟨0, by simpa [ψ] using ⟨h, (up x).ne'⟩⟩, ⟨1, by simpa [ψ] using ⟨h, (up x).ne'⟩⟩⟩
+  · exact ⟨⟨1, by simpa [ψ] using ⟨h, (up x).ne'⟩⟩, ⟨0, by simpa [ψ] using ⟨h, (up x).ne'⟩⟩⟩
 
 /-- **Time still passes.** An observer in free fall moves along a direction v
     without turning. If v is not a light ray, the state changes along v at
     every reading. -/
-theorem moves (v : Fin 4 → ℝ) (hv : form v v ≠ 0) (x : Reading) : ∃ a, look x (P α ε v (ψ (.inl a))) ≠ 0 := by
+theorem moves (v : Fin 4 → ℝ) (hv : form v v ≠ 0) (x : Place) : ∃ a, look x (P α ε v (ψ (.inl a))) ≠ 0 := by
   by_contra none
   push_neg at none
   obtain ⟨-, b, hb⟩ := both x

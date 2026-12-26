@@ -67,8 +67,9 @@ EXPECTED = {
     "broken/Timeless.lean": 8,
     "broken/Sign.lean": 4,
     "broken/Bundle.lean": 3,
-    "broken/Motion.lean": 5,
-    "broken/Wave.lean": 5,
+    "broken/Frame.lean": 8,
+    "broken/Motion.lean": 3,
+    "broken/Wave.lean": 4,
     "broken/Kept.lean": 3,
     "broken/Seen.lean": 4,
     "broken/Frozen.lean": 4,
@@ -110,7 +111,8 @@ IMPORTS = {
     "broken/Curve.lean": ("broken/Bend.lean",),
     "broken/Timeless.lean": ("broken/Curve.lean", "spacetime/Exchange.lean"),
     "broken/Sign.lean": ("broken/Timeless.lean",),
-    "broken/Motion.lean": ("broken/Bundle.lean", "broken/Sign.lean"),
+    "broken/Frame.lean": ("broken/Bundle.lean", "broken/Timeless.lean"),
+    "broken/Motion.lean": ("broken/Frame.lean", "broken/Sign.lean"),
     "broken/Wave.lean": ("broken/Motion.lean",),
     "broken/Kept.lean": ("broken/Wave.lean",),
     "broken/Seen.lean": ("broken/Kept.lean",),
@@ -118,9 +120,9 @@ IMPORTS = {
     "broken/Source.lean": ("broken/Timeless.lean",),
     "broken/Gap.lean": ("spacetime/Model.lean",),
     "matter/Vary.lean": ("broken/Frozen.lean",),
-    "matter/One.lean": ("broken/Motion.lean",),
-    "matter/Flow.lean": ("matter/One.lean",),
     "matter/Energy.lean": ("broken/Source.lean",),
+    "matter/One.lean": ("broken/Frame.lean",),
+    "matter/Flow.lean": ("matter/One.lean", "broken/Sign.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

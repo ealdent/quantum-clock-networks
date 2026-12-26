@@ -1,4 +1,4 @@
-import Motion
+import Frame
 
 /- Which constraints can be kept in every spacetime. All ten leave no room for
    curvature. The six idle ones always agree with each other. This file finds
@@ -190,8 +190,8 @@ theorem gen_all (a b : Fin 2) :
       gen (spin 0 3) a b = !![-1 / 2, 0; 0, 1 / 2] a b) ∧
     (gen (spin 1 2) a b = !![-Complex.I / 2, 0; 0, Complex.I / 2] a b ∧ gen (spin 1 3) a b = !![0, 1 / 2; -1 / 2, 0] a b ∧
       gen (spin 2 3) a b = !![0, -Complex.I / 2; -Complex.I / 2, 0] a b) := by
-  refine ⟨⟨?_, ?_, ?_⟩, ?_, ?_, ?_⟩ <;> rw [Motion.gen_spin (by decide)] <;> fin_cases a <;> fin_cases b <;>
-    simp [Motion.tab] <;> ring
+  refine ⟨⟨?_, ?_, ?_⟩, ?_, ?_, ?_⟩ <;> rw [Frame.gen_spin (by decide)] <;> fin_cases a <;> fin_cases b <;>
+    simp [Frame.tab] <;> ring
 
 /-- The first and second part turn alike, and change velocity oppositely. -/
 theorem sides (a : Fin 4) (ha : a = 1 ∨ a = 2 ∨ a = 3) : (gen (spin 0 a))ᴴ = gen (spin 0 a) ∧

@@ -1,4 +1,5 @@
 import One
+import Sign
 
 /- What the one constraint conserves, in which directions the conserved weight
    is positive, and how fast an excitation can pass between two parts. -/

@@ -2,27 +2,27 @@ import Kept
 
 /- The curvature of the universe of `Wave`, in the frame of the wave. -/
 namespace Seen
-open Finset Matrix Table Bend Curve Model Exchange Four Timeless Sign Bundle Motion Wave Kept
+open Finset Matrix Table Bend Curve Model Exchange Four Timeless Sign Bundle Frame Motion Wave Kept
 open Light hiding ray
 
 variable (α ε : ℝ)
 
-theorem P_om (v : Fin 4 → ℝ) (Y : Fin 2 → Fin 2 → Fn) :
+theorem P_om (v : Fin 4 → ℝ) (Y : Fin 2 → Fin 2 → Fun) :
     ∀ a b, P α ε v (om α ε Y a b) = om α ε (fun c d => P α ε v (Y c d)) a b := by
   refine pair (pair ?_ ?_) (pair ?_ ?_) <;>
     simp only [om, ex, ey, Derivation.leibniz, D_num, map_add, map_sub, map_neg, smul_eq_mul, mul_zero, add_zero]
-theorem P_om' (v : Fin 4 → ℝ) (Y : Fin 2 → Fin 2 → Fn) :
+theorem P_om' (v : Fin 4 → ℝ) (Y : Fin 2 → Fin 2 → Fun) :
     ∀ a b, P α ε v (om' α ε Y a b) = om' α ε (fun c d => P α ε v (Y c d)) a b := by
   refine pair (pair ?_ ?_) (pair ?_ ?_) <;>
     simp only [om', ex, ey, Derivation.leibniz, D_num, map_add, map_sub, map_neg, smul_eq_mul, mul_zero, add_zero]
 
 /-- The matrix of a direction in the frame of the wave. -/
-theorem X_at {x : Reading} (h : x.G = 1) (v : Fin 4 → ℝ) : look x (X v 0 0) = v 0 + v 3 ∧ look x (X v 0 1) = v 1 - v 2 * Complex.I ∧
+theorem X_at {x : Place} (h : x.G = 1) (v : Fin 4 → ℝ) : look x (X v 0 0) = v 0 + v 3 ∧ look x (X v 0 1) = v 1 - v 2 * Complex.I ∧
     look x (X v 1 0) = v 1 + v 2 * Complex.I ∧ look x (X v 1 1) = v 0 - v 3 := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [X, h, pauli]
 
 /-- The four numbers of a direction and of the turn of the basis along it. -/
-theorem om_at {x : Reading} (h : x.G = 1) (v : Fin 4 → ℝ) : look x (ex (X v)) = v 1 ∧ look x (ey (X v)) = v 2 ∧
+theorem om_at {x : Place} (h : x.G = 1) (v : Fin 4 → ℝ) : look x (ex (X v)) = v 1 ∧ look x (ey (X v)) = v 2 ∧
     look x (om α ε (X v) 0 1) = (v 0 + v 3 + ε * (v 0 - v 3)) / 2 ∧ look x (om α ε (X v) 1 0) = (v 0 - v 3) / 2 ∧
     look x (om' α ε (X v) 0 1) = (v 0 + v 3 + ε * (v 0 - v 3)) / 2 ∧ look x (om' α ε (X v) 1 0) = (v 0 - v 3) / 2 := by
   obtain ⟨a0, a1, a2, a3⟩ := X_at h v
@@ -33,7 +33,7 @@ theorem om_at {x : Reading} (h : x.G = 1) (v : Fin 4 → ℝ) : look x (ex (X v)
   · linear_combination -(v 2 : ℂ) * I2
   all_goals ring
 
-theorem P_X_at {x : Reading} (h : x.G = 1) (v v' : Fin 4 → ℝ) :
+theorem P_X_at {x : Place} (h : x.G = 1) (v v' : Fin 4 → ℝ) :
     look x (P α ε v (X v' 0 0)) = -(α - 1) * v 1 * (v' 0 + v' 3) + (v 0 + v 3 + ε * (v 0 - v 3)) * v' 1 ∧
     look x (ex fun c d => P α ε v (X v' c d)) = -(v 2 * v' 2) + ((v 0 + v 3) * (v' 0 - v' 3) + (v' 0 + v' 3) * (v 0 - v 3) +
       ε * (v 0 - v 3) * (v' 0 - v' 3)) / 2 ∧
@@ -60,13 +60,13 @@ theorem P_X_at {x : Reading} (h : x.G = 1) (v v' : Fin 4 → ℝ) :
 /-- The ray of the wave, with the signs of the interval, and its profile. -/
 def κ (v : Fin 4 → ℝ) : ℝ := v 0 - v 3
 
-theorem turned_at {x : Reading} (h : x.G = 1) (v v' : Fin 4 → ℝ) :
-    look x (turned α ε v v' 0 0) = Complex.I / 2 * (v 1 * v' 2 - v' 1 * v 2) -
+theorem turned_at {x : Place} (h : x.G = 1) (v v' : Fin 4 → ℝ) :
+    look x (turned (P α ε) (fun v => om α ε (X v)) v v' 0 0) = Complex.I / 2 * (v 1 * v' 2 - v' 1 * v 2) -
       ((v 0 + v 3) * (v' 0 - v' 3) - (v' 0 + v' 3) * (v 0 - v 3)) / 4 ∧
-    look x (turned α ε v v' 0 1) = -((v 1 * (v' 0 + v' 3) - v' 1 * (v 0 + v 3)) / 2) +
+    look x (turned (P α ε) (fun v => om α ε (X v)) v v' 0 1) = -((v 1 * (v' 0 + v' 3) - v' 1 * (v 0 + v 3)) / 2) +
       ε * (α - 2) * (v 1 * (v' 0 - v' 3) - v' 1 * (v 0 - v 3)) + Complex.I / 2 * (v 2 * (v' 0 + v' 3) - v' 2 * (v 0 + v 3) +
         ε * (v 2 * (v' 0 - v' 3) - v' 2 * (v 0 - v 3))) ∧
-    look x (turned α ε v v' 1 0) = -((v 1 * (v' 0 - v' 3) - v' 1 * (v 0 - v 3)) / 2) -
+    look x (turned (P α ε) (fun v => om α ε (X v)) v v' 1 0) = -((v 1 * (v' 0 - v' 3) - v' 1 * (v 0 - v 3)) / 2) -
       Complex.I / 2 * (v 2 * (v' 0 - v' 3) - v' 2 * (v 0 - v 3)) := by
   obtain ⟨a0, a1, a2, a3⟩ := P_X_at α ε h v v'
   obtain ⟨b0, b1, b2, b3⟩ := P_X_at α ε h v' v
@@ -75,22 +75,22 @@ theorem turned_at {x : Reading} (h : x.G = 1) (v v' : Fin 4 → ℝ) :
   refine ⟨?_, ?_, ?_⟩ <;> simp only [turned, P_om, map_add, map_sub, map_mul, c2, c3, d2, d3] <;>
     simp only [om, map_add, map_neg, map_mul, look_num, a0, a1, a2, a3, b0, b1, b2, b3, c0, c1, d0, d1] <;> ring
 
-theorem turned'_at {x : Reading} (h : x.G = 1) (v v' : Fin 4 → ℝ) :
-    look x (turned' α ε v v' 0 0) = -(Complex.I / 2 * (v 1 * v' 2 - v' 1 * v 2)) -
+theorem turned'_at {x : Place} (h : x.G = 1) (v v' : Fin 4 → ℝ) :
+    look x (turned (P α ε) (fun v => om' α ε (X v)) v v' 0 0) = -(Complex.I / 2 * (v 1 * v' 2 - v' 1 * v 2)) -
       ((v 0 + v 3) * (v' 0 - v' 3) - (v' 0 + v' 3) * (v 0 - v 3)) / 4 ∧
-    look x (turned' α ε v v' 0 1) = -((v 1 * (v' 0 + v' 3) - v' 1 * (v 0 + v 3)) / 2) +
+    look x (turned (P α ε) (fun v => om' α ε (X v)) v v' 0 1) = -((v 1 * (v' 0 + v' 3) - v' 1 * (v 0 + v 3)) / 2) +
       ε * (α - 2) * (v 1 * (v' 0 - v' 3) - v' 1 * (v 0 - v 3)) - Complex.I / 2 * (v 2 * (v' 0 + v' 3) - v' 2 * (v 0 + v 3) +
         ε * (v 2 * (v' 0 - v' 3) - v' 2 * (v 0 - v 3))) ∧
-    look x (turned' α ε v v' 1 0) = -((v 1 * (v' 0 - v' 3) - v' 1 * (v 0 - v 3)) / 2) +
+    look x (turned (P α ε) (fun v => om' α ε (X v)) v v' 1 0) = -((v 1 * (v' 0 - v' 3) - v' 1 * (v 0 - v 3)) / 2) +
       Complex.I / 2 * (v 2 * (v' 0 - v' 3) - v' 2 * (v 0 - v 3)) := by
   obtain ⟨a0, a1, a2, a3⟩ := P_X_at α ε h v v'
   obtain ⟨b0, b1, b2, b3⟩ := P_X_at α ε h v' v
   obtain ⟨c0, c1, c2, c3, c4, c5⟩ := om_at α ε h v
   obtain ⟨d0, d1, d2, d3, d4, d5⟩ := om_at α ε h v'
-  refine ⟨?_, ?_, ?_⟩ <;> simp only [turned', P_om', map_add, map_sub, map_mul, c4, c5, d4, d5] <;>
+  refine ⟨?_, ?_, ?_⟩ <;> simp only [turned, P_om', map_add, map_sub, map_mul, c4, c5, d4, d5] <;>
     simp only [om', map_add, map_sub, map_neg, map_mul, look_num, a0, a1, a2, a3, b0, b1, b2, b3, c0, c1, d0, d1] <;> ring
 
-theorem six_numbers {x : Reading} (h : x.G = 1) (v v' : Fin 4 → ℝ) :
+theorem six_numbers {x : Place} (h : x.G = 1) (v v' : Fin 4 → ℝ) :
     look x (W α ε v v' 0 1) = (-(v 0 * v' 1 - v 1 * v' 0) + (2 - α) * ε * (κ v' * v 1 - κ v * v' 1) : ℝ) ∧
     look x (W α ε v v' 0 2) = (-(v 0 * v' 2 - v 2 * v' 0) + ε / 2 * (κ v' * v 2 - κ v * v' 2) : ℝ) ∧
     look x (W α ε v v' 0 3) = (-(v 0 * v' 3 - v 3 * v' 0) : ℝ) ∧
@@ -124,7 +124,7 @@ noncomputable def side (a c : Fin 4) : ℝ := if a = c then ![0, (2 - α) * ε, 
 /-- The direction of the wave. -/
 def along : Fin 4 → ℝ := ![1, 0, 0, 1]
 
-theorem numbers_at {x : Reading} (h : x.G = 1) (i j a c : Fin 4) : look x (r α ε i j a c) =
+theorem numbers_at {x : Place} (h : x.G = 1) (i j a c : Fin 4) : look x (r α ε i j a c) =
     ((-1 * (g i a * g j c - g i c * g j a) + bump (Timeless.low along) (side α ε) i j a c : ℝ) : ℂ) := by
   have flip : ∀ a c, look x (r α ε i j a c) = - look x (r α ε i j c a) := fun a c => by
     rw [(curved α ε).last, map_neg]
@@ -144,7 +144,7 @@ theorem numbers_at {x : Reading} (h : x.G = 1) (i j a c : Fin 4) : look x (r α 
     · rw [flip, flip', six c a l, Complex.ofReal_neg]
   intro a c l
   obtain ⟨w01, w02, w03, w12, w13, w23⟩ := six_numbers α ε h (Pi.single i 1) (Pi.single j 1)
-  have s : ∀ k, look x (sg Fn signs k) = (Light.sign 3 k : ℂ) := fun k => AlgHom.commutes _ _
+  have s : ∀ k, look x (sg Fun signs k) = (Light.sign 3 k : ℂ) := fun k => AlgHom.commutes _ _
   have s0 : Light.sign 3 0 = 1 := rfl
   have s1 : Light.sign 3 1 = -1 := rfl
   have s2 : Light.sign 3 2 = -1 := rfl
@@ -191,7 +191,7 @@ theorem numbers_at {x : Reading} (h : x.G = 1) (i j a c : Fin 4) : look x (r α 
     simp [s2, s3, k2, k3]; ring
 
 /-- Ricci's numbers. The wave adds radiation in the amount (α - 5/2) ε. -/
-theorem ricci_at {x : Reading} (h : x.G = 1) (j c : Fin 4) : look x (ricci signs (r α ε) j c) =
+theorem ricci_at {x : Place} (h : x.G = 1) (j c : Fin 4) : look x (ricci signs (r α ε) j c) =
     ((3 * -1 * g j c + (α - 5 / 2) * ε * (Timeless.low along j * Timeless.low along c) : ℝ) : ℂ) := by
   have null : form along along = 0 := by rw [form_four]; simp [along]
   have symm : ∀ a c, side α ε a c = side α ε c a := fun a c => by
@@ -213,10 +213,11 @@ theorem ricci_at {x : Reading} (h : x.G = 1) (j c : Fin 4) : look x (ricci signs
   unfold ricci
   rw [map_sum, Complex.ofReal_sum]
   refine sum_congr rfl fun i _ => ?_
-  rw [map_mul, show look x (sg Fn signs i) = (Light.sign 3 i : ℂ) from AlgHom.commutes _ _, numbers_at α ε h, Complex.ofReal_mul]
+  rw [map_mul, show look x (sg Fun signs i) = (Light.sign 3 i : ℂ) from AlgHom.commutes _ _, numbers_at α ε h, Complex.ofReal_mul]
 
 /-- Every place and time has a reading in the frame of the wave. -/
-theorem frame (y : Fin 5 → ℝ) (pos : 0 < y 1) : ∃ x : Reading, x.z = y ∧ x.G = 1 := ⟨⟨y, 1, by simp, pos⟩, rfl, rfl⟩
+theorem frame (y : Fin 5 → ℝ) (pos : 0 < y 1) : ∃ x : Place, x.z = y ∧ x.G = 1 :=
+  ⟨⟨y, 1, by simp, fun i hi => by rw [mem_singleton.mp hi]; exact pos⟩, rfl, rfl⟩
 
 /-- **A broken symmetry with a timeless state.** There is a universe of clocks
     and the smallest pair in which the commutators are not those of the
@@ -224,11 +225,11 @@ theorem frame (y : Fin 5 → ℝ) (pos : 0 < y 1) : ∃ x : Reading, x.z = y ∧
     curvature obeys Einstein's equations for empty spacetime, and a state
     obeys all timeless constraints. The excitation is found in each part with
     a probability that is not zero. -/
-theorem wave_exists : ∃ (p : Fin 4 → Derivation ℂ Fn Fn) (l : Fin 4 → Fin 4 → Derivation ℂ Fn Fn)
-    (r : Fin 4 → Fin 4 → Fin 4 → Fin 4 → Fn) (ψ : Fin 2 ⊕ Fin 2 → Fn),
+theorem wave_exists : ∃ (p : Fin 4 → Derivation ℂ Fun Fun) (l : Fin 4 → Fin 4 → Derivation ℂ Fun Fun)
+    (r : Fin 4 → Fin 4 → Fin 4 → Fin 4 → Fun) (ψ : Fin 2 ⊕ Fin 2 → Fun),
     Conjugate bar p l ∧ Curved signs p l r ∧ Obeys (-1) p l ψ ∧
     (∀ x, (∃ a, look x (ψ (.inl a)) ≠ 0) ∧ ∃ b, look x (ψ (.inr b)) ≠ 0) ∧
-    ∀ x : Reading, x.G = 1 → (∀ j c, look x (ricci signs r j c) = ((3 * -1 * g j c : ℝ) : ℂ)) ∧
+    ∀ x : Place, x.G = 1 → (∀ j c, look x (ricci signs r j c) = ((3 * -1 * g j c : ℝ) : ℂ)) ∧
       look x (r 0 1 0 1) ≠ ((-1 * (g 0 0 * g 1 1 - g 0 1 * g 1 0) : ℝ) : ℂ) := by
   refine ⟨p (5 / 2) 1, l, r (5 / 2) 1, ψ, conjugate _ _, curved _ _, obeys _ _, both, fun x h => ⟨fun j c => ?_, ?_⟩⟩
   · rw [ricci_at _ _ h]; norm_num
