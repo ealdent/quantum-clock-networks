@@ -202,6 +202,8 @@ So no solution with a sharp gain is the vacuum of the strip at two different rea
 
 **The second reading needs the state to be known.** On one fixed diamond the entanglement of the rays and the dilaton can each be changed with the other held still, and a state can be chosen whose rays are as the vacuum has them at another reading ([apart](../apart/README.md)). The matter tells the reading only once it is known to be in the vacuum. What holds in every state is that the entanglement cannot fall as the diamond grows.
 
+**The first reading has been followed through.** With the constraint kept, the corrections from the quantum field are numbers and the entanglement of the rays stays fixed. A solution exists as a state of the field. It is the lowest state of a strip that grows with the diamond, and in one spacetime it carries energy beside the rays at every reading but one. The rise needs an exchange between the rays and the wedges, which the constraint does not contain ([sharp](../sharp/README.md)).
+
 ## What this does and does not show
 
 - **The state is assumed.** The numbers are for the lowest state of the strip with reflecting walls. The paper's state is a pure Gaussian on the diamond with its widths left free. The vacuum restricted to the diamond is mixed, so the two are different states. With walls that let waves through, or with another state, the two-ray number is different. If the two rays carry independent fields, as in flat space, it is zero.

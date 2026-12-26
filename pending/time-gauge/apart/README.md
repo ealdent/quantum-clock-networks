@@ -171,7 +171,7 @@ So within one fixed spacetime the entanglement of the rays is a record of two th
 
 The tie in the last section is the part of the proposal that survives. For states made from the lowest state by relabelling, entanglement and the dilaton's source carry the same information. A wave is the simplest thing outside that class, and it is also what ordinary matter looks like.
 
-None of this touches the other reading of the field note, in which the gain constraint is kept and no spacetime is assumed. That is the remaining test.
+None of this touches the other reading of the field note, in which the gain constraint is kept and no spacetime is assumed. That test is the [next note](../sharp/README.md). The constraint holds the entanglement of the rays fixed, and the rise needs the one spacetime.
 
 ## What this does and does not show
 

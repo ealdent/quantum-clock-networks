@@ -38,6 +38,7 @@ EXPECTED = {
     "line/Line.lean": 14,
     "line/Law.lean": 16,
     "line/Count.lean": 14,
+    "sharp/Sharp.lean": 42,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -46,13 +47,14 @@ IMPORTS = {
     "order/Axes.lean": ("order/Arrow.lean",),
     "line/Law.lean": ("order/Emerge.lean", "line/Line.lean"),
     "line/Count.lean": ("line/Law.lean",),
+    "sharp/Sharp.lean": ("field/Negativity.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
 TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check.py",
          "jt/check.py", "parts/check.py", "cut/check.py", "field/check.py", "apart/check.py",
-         "order/check.py", "line/check.py")
-FLOATS = ("field/numerics.py", "apart/numerics.py")
+         "order/check.py", "line/check.py", "sharp/check.py")
+FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
 LEAN = which(os.environ.get("LEAN", "lean"))

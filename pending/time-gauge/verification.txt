@@ -384,6 +384,50 @@ Lean --trust=0 -DwarningAsError=true
 'Count.both_family' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Count.both_no_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+[sharp/Sharp.lean]
+'Sharp.rid_kronecker' depends on axioms: [propext, Quot.sound]
+'Sharp.rest_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.rest_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.rid_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.rid_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.rid_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.rid_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.lid_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.lid_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.lid_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.lid_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.exchange' depends on axioms: [propext, Quot.sound]
+'Sharp.same_rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.other_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.label_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.label_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.keep_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.keep_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.tip_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.corner_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.slopes_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.fraction_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.vacuum_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.magnified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.no_common_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.const_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.const_connection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.connection_lf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.corner_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.tip_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.corner_trig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.tip_trig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.cost_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.matching_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.cost_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.dilation_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.dilation_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sharp.dilation_cost_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 [gauge/check.py]
 one-tick laws on three readings: 46656 pairs, 18144 related by a frame, always exactly the pairs with conjugate loop products
 laws with trivial loop product carried to the law that does nothing: 36
@@ -525,6 +569,25 @@ control: without interaction every difference is zero
 control: the three axes tie
 PASS
 
+[sharp/check.py]
+1. six random states of two rays and a third system, dimensions 2, 2 and 3
+   a step on each separately: all four spectra kept, six times of six
+   a step that makes the rays interact: joint spectrum kept, the others moved, six of six
+   a step that couples one ray to the third system: joint spectrum moved, six of six
+2. six two-level systems, each ray exchanged with its own member of an outside pair
+   each ray alone: one half of the identity before, between and after
+   the two rays together: spectrum 1/4 four times before, and 1, 0, 0, 0 after
+   mutual information 0 bits before and 2 bits after; the partial transpose gains -1/2
+3. 4 pairs of readings in the half-angle variable
+   the map that keeps fractions is linear fractional on each ray, with slopes
+   tan s / tan s0 at the tip and sin 2s / sin 2s0 at the corner
+   the two rays need two maps: one map serves both only when the readings agree
+   at fixed fractions the lowest state has kernel b^2 / (1 + b^2 q q')^2, and the
+   relabelled state has the kernel of the first reading at the second
+4. 9 exact cases: the condition on nu, the four jumps, a map of constant Schwarzian
+   under a linear fractional map, and the primitive for the second family
+PASS
+
 [field/numerics.py]
 A. the closed expression
    the series in eta and the expansion in 1 - eta agree to 1e-12 at eta = 0.3, 0.5, 0.8
@@ -632,4 +695,54 @@ E. the relabelling tan F = lam tan(theta), diamond of width 4 L
    the offset is log(lam) on every diamond
 PASS
 
-PASS: 26 Lean files, 331 standard-only axiom reports, 11 exact calculation scripts, 2 floating-point scripts.
+[sharp/numerics.py]
+A. the two rays at fixed fractions; the solution is the lowest state at width 4 L
+   width   lowest state against b^2/(1+b^2 q q')^2   relabelled state against b0^2/(1+b0^2 q q')^2   one ray, relabelled, against 1/(q-q')^2
+   1       4.4e-16                                  3.0e-15                                         6.2e-15
+   2       6.7e-16                                  8.9e-16                                         6.7e-16
+   3       4.4e-16                                  1.2e-15                                         1.8e-15
+   4       6.7e-16                                  6.7e-16                                         6.7e-15
+   5       1.6e-15                                  3.6e-15                                         6.7e-15
+   6       1.8e-15                                  2.2e-15                                         1.8e-14
+   8       5.6e-16                                  6.9e-15                                         3.1e-14
+   the lowest state's kernel carries the reading b = exp(s); the relabelled state's does not
+B. the energy of the relabelled state above the lowest state
+   width   branch       rate v      on the rays   wedge density   by point splitting   two wedges   two corners   two tips    total       integrated
+   1       circular     1.287291    2.5e-10       -0.234520       -0.234520            -1.02290     +1.32253      +5.44288    5.742507    5.742507
+   2       circular     1.674752    2.8e-10       -0.425799       -0.425799            -1.20080     +0.76006      +2.42971    1.988969    1.988969
+   3       circular     1.976348    4.5e-10       -0.609325       -0.609325            -1.07014     +0.46438      +1.13912    0.533356    0.533356
+   4       circular     0.500000    3.2e-10       +0.000000       +0.000000            +0.00000     -0.00000      -0.00000    0.000000    -0.000000
+   5       hyperbolic   5.590695    4.9e-10       +5.250979       +5.250979            +3.44050     -0.95333      -1.59934    0.887836    0.887836
+   6       hyperbolic   13.610438   4.3e-10       +30.915669      +30.915667           +12.30345    -2.90766      -4.35846    5.037329    5.037329
+   8       hyperbolic   56.371866   1.4e-09       +529.672874     +529.672678          +77.60170    -14.25204     -18.72002   44.629645   44.629645
+   the energy is zero only where the reading is the one the solution was built at
+   other choices in the wedges, each keeping H and H' at the ends: the energy added
+   width   least over the trials   trials   added / eps^2 at eps = 0.005, 0.01
+   2       3.577e-03               32       45.1323, 45.7756
+   4       1.609e-02               32       151.9261, 153.6120
+   6       6.356e-02               32       533.2861, 537.8450
+   every trial costs more, and the cost grows as the square of the change
+   the second family, tan F = exp(s0 - s) tan(theta): closed energy against integration
+   width 1   offset -1.9402: 2.004237 and 2.004237
+   width 2   offset -1.1269: 0.553780 and 0.553780
+   width 6   offset +1.0160: 0.441462 and 0.441462
+C. one spacetime against the constraint, the solution taken through the lowest state at 4 L
+   width   reading    one spacetime: I   E_N        constraint: I   E_N        least energy   second family
+   1       -0.6518    0.000932           0.000000   0.092846        0.035529   5.7425         2.0042
+   2       +0.1614    0.011412           0.000871   0.092846        0.035529   1.9890         0.5538
+   4       +1.2884    0.092846           0.035529   0.092846        0.035529   0.0000         0.0000
+   6       +2.3044    0.247079           0.128276   0.092846        0.035529   5.0373         0.4415
+   8       +3.3065    0.447094           0.258478   0.092846        0.035529   44.6296        2.2216
+   one spacetime: I from 0.0009 to 0.4471, E_N from 4.95e-07 to 0.2585. The constraint: 0.0928 and 0.0355 at every reading.
+D. 32 modes on each ray, fixed functions of the fraction, lowest state of one spacetime
+   width   entropy of one ray   entropy of both   mutual information   closed value   negativity
+   1       2.036635             4.072339          0.000930             0.000932       0.000000
+   2       2.036635             4.061881          0.011389             0.011412       0.000847
+   4       2.036635             3.980767          0.092502             0.092846       0.035111
+   6       2.036635             3.829104          0.244165             0.247079       0.125189
+   8       2.036635             3.642432          0.430837             0.447094       0.238909
+   the state of each ray is the same at every reading; the entropy of the pair falls by 0.4299
+   these modes against the modes of the field note at 4 L, N = 32 and 48 extrapolated: I 0.092841 and 0.092846, E_N 0.035526 and 0.035529
+PASS
+
+PASS: 27 Lean files, 373 standard-only axiom reports, 12 exact calculation scripts, 3 floating-point scripts.
