@@ -192,7 +192,8 @@ theorem Known.move_comm (N : Known b see η l p Λ) (x y : G) : move b see η p 
     dimensions as there are independent interactions. The motions have the
     commutators of the constraints and leave nothing out. They keep a form,
     so that the points with value one are a space of constant curvature, and
-    every direction in this space is the direction of some constraint. A
+    they keep the interval of differences. Every direction in this space is
+    the direction of some constraint. A
     constraint changes a reading in the way in which it moves one point of
     the space. So the constraints without interaction are those that leave
     this point where it is, and they tell it from all other points but its
@@ -202,6 +203,7 @@ theorem space [CharZero K] (P : Pattern b see η l) (four : 4 ≤ Fintype.card �
       (∀ x y, motion (b x y) = motion x * motion y - motion y * motion x) ∧
       Function.Injective motion ∧
       (∀ x w, dist η Λ w (motion x w) = 0) ∧
+      (∀ x v, gap η v (motion x (v, 0)).1 = 0) ∧
       (∀ w u, dist η Λ w w = 1 → dist η Λ w u = 0 → ∃ x, motion x w = u) ∧
       (∀ x, motion x (0, 1) = (see x, 0)) ∧
       ∀ w, dist η Λ w w = 1 → ((∀ h, see h = 0 → motion h w = 0) ↔ w = (0, 1) ∨ w = (0, -1)) := by
@@ -212,7 +214,12 @@ theorem space [CharZero K] (P : Pattern b see η l) (four : 4 ≤ Fintype.card �
     refine Prod.ext ?_ ?_
     · simp
     · simp [gap]
-  refine ⟨Λ, move b see η p Λ, N.move_comm, ?_, fun x w => ?_, fun w u hw hu => ?_, base, fun w hw => ?_⟩
+  have turned : ∀ x v, gap η v (see (b (x - put p (see x)) (put p v))) = 0 := fun x v => by
+    have h1 := N.idle_gap (N.rest x) v v
+    rw [gap_symm] at h1
+    have : (2 : K) * gap η v (see (b (x - put p (see x)) (put p v))) = 0 := by rw [two_mul]; exact h1
+    exact (mul_eq_zero.mp this).resolve_left two_ne_zero
+  refine ⟨Λ, move b see η p Λ, N.move_comm, ?_, fun x w => ?_, fun x v => ?_, fun w u hw hu => ?_, base, fun w hw => ?_⟩
   · rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
     intro x hx
     have sx : see x = 0 := by
@@ -225,12 +232,8 @@ theorem space [CharZero K] (P : Pattern b see η l) (four : 4 ≤ Fintype.card �
     have h2 : see (b x (z - put p (see z))) = 0 := P.idle_idle sx (N.rest z)
     rw [map_sub, map_sub, sub_eq_zero] at h2
     exact h2.trans this
-  · have h1 := N.idle_gap (N.rest x) w.1 w.1
-    rw [gap_symm] at h1
-    have h2 : gap η w.1 (see (b (x - put p (see x)) (put p w.1))) = 0 := by
-      have : (2 : K) * gap η w.1 (see (b (x - put p (see x)) (put p w.1))) = 0 := by rw [two_mul]; exact h1
-      exact (mul_eq_zero.mp this).resolve_left two_ne_zero
-    rw [move_apply, dist, gap_add, gap_smul, h2, gap_symm η w.1]; ring
+  · rw [move_apply, dist, gap_add, gap_smul, turned, gap_symm η w.1]; ring
+  · rw [move_apply, zero_smul, zero_add, turned]
   · obtain ⟨v, s⟩ := w
     obtain ⟨u, t⟩ := u
     have hw : s * s - Λ * gap η v v = 1 := hw

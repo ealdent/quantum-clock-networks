@@ -168,10 +168,12 @@ theorem Ordered.coordinates (three : 3 ≤ m) (W : Ordered b see C)
        commutators of these motions.
     3. Different constraints are different motions.
     4. The points with value one form the space. All motions keep it.
-    5. Every direction at every point is that of some constraint.
-    6. A constraint changes a reading as it moves one of the points. So the
+    5. All motions keep the interval, time squared less distance squared, of
+       a difference.
+    6. Every direction at every point is that of some constraint.
+    7. A constraint changes a reading as it moves one of the points. So the
        idle constraints are those that leave this point where it is.
-    7. They tell this point from all others but its opposite.
+    8. They tell this point from all others but its opposite.
 
     One number Λ is left open. The space is flat if it is zero, and it is
     curved to one or the other side if it is not. -/
@@ -183,16 +185,17 @@ theorem Ordered.spacetime (three : 3 ≤ m) (W : Ordered b see C)
       (∀ x y, motion (b x y) = motion x * motion y - motion y * motion x) ∧
       Function.Injective motion ∧
       (∀ x w, Place.dist (Light.sign m) Λ w (motion x w) = 0) ∧
+      (∀ x v, form v (motion x (v, 0)).1 = 0) ∧
       (∀ w u, Place.dist (Light.sign m) Λ w w = 1 → Place.dist (Light.sign m) Λ w u = 0 → ∃ x, motion x w = u) ∧
       (∀ x, motion x (0, 1) = (Q.symm (see x), 0)) ∧
       ∀ w, Place.dist (Light.sign m) Λ w w = 1 →
         ((∀ h, see h = 0 → motion h w = 0) ↔ w = (0, 1) ∨ w = (0, -1)) := by
   obtain ⟨Q, l, hC, P⟩ := W.coordinates three many
-  obtain ⟨Λ, motion, h1, h2, h3, h4, h5, h6⟩ := Place.space P (by rw [Fintype.card_fin]; omega)
-  refine ⟨Q, Λ, motion, fun v => ?_, h1, h2, h3, h4, h5, fun w hw => ?_⟩
+  obtain ⟨Λ, motion, h1, h2, h3, h4, h5, h6, h7⟩ := Place.space P (by rw [Fintype.card_fin]; omega)
+  refine ⟨Q, Λ, motion, fun v => ?_, h1, h2, h3, h4, h5, h6, fun w hw => ?_⟩
   · show v ∈ Q ⁻¹' C ↔ _
     rw [hC]; rfl
-  · rw [← h6 w hw]
+  · rw [← h7 w hw]
     exact forall_congr' fun h => imp_congr Q.symm.map_eq_zero_iff.symm Iff.rfl
 
 /-- **The interactions leave no choice of the light cone.** Two orders that

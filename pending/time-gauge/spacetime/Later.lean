@@ -55,6 +55,24 @@ theorem flow (A : (ι → ℝ) →ₗ[ℝ] (ι → ℝ)) : ∃ T : ℝ → (ι �
     have := is_const_of_deriv_eq_zero (fun t => (d t).differentiableAt) (fun t => (d t).deriv) s 0
     exact this.trans (zero x)
 
+omit [DecidableEq ι] in
+/-- A curve that follows a linear motion and is ever at zero is always there. -/
+theorem lasting (A : (ι → ℝ) →ₗ[ℝ] (ι → ℝ)) {c : ℝ → ι → ℝ} (hc : ∀ s, HasDerivAt c (A (c s)) s) {r : ℝ}
+    (zero : c r = 0) (s : ℝ) : c s = 0 := by
+  let a : (ι → ℝ) →L[ℝ] (ι → ℝ) := LinearMap.toContinuousLinearMap A
+  have ha : ∀ x, a x = A x := fun _ => rfl
+  have d : ∀ t, HasDerivAt (fun t : ℝ => NormedSpace.exp ℝ (t • -a) (c t)) 0 t := fun t => by
+    have h := (hasDerivAt_exp_smul_const (𝕂 := ℝ) (-a) t).clm_apply (hc t)
+    simpa [ha] using h
+  have e := is_const_of_deriv_eq_zero (fun t => (d t).differentiableAt) (fun t => (d t).deriv) s r
+  simp only [zero, map_zero] at e
+  have h : NormedSpace.exp ℝ (s • a) * NormedSpace.exp ℝ (s • -a) = 1 := by
+    rw [← NormedSpace.exp_add_of_commute (((Commute.refl a).neg_right.smul_left _).smul_right _), ← smul_add,
+      add_neg_cancel, smul_zero, NormedSpace.exp_zero]
+  have := congrArg (fun L : (ι → ℝ) →L[ℝ] (ι → ℝ) => L (c s)) h
+  simp only [ContinuousLinearMap.mul_apply, e, map_zero, ContinuousLinearMap.one_apply] at this
+  exact this.symm
+
 omit [Fintype ι] [DecidableEq ι] in
 theorem Order.zero {C : Set (ι → ℝ)} (O : Order C) : (0 : ι → ℝ) ∈ C := by
   obtain ⟨p, hp⟩ := O.room
@@ -251,6 +269,7 @@ theorem Order.frame {m : ℕ} {C : Set (Fin (m + 1) → ℝ)} (O : Order C) :
     exact d.unique (hasDerivAt_const 0 _)
 
 #print axioms flow
+#print axioms lasting
 #print axioms Order.between
 #print axioms Order.inner
 #print axioms Keeps.rescale
