@@ -807,6 +807,7 @@
         ${m.scope.checked ? "<p>"+esc(m.scope.checked)+"</p><p>"+esc(m.scope.outside)+"</p>" : ""}</aside>`;
     }
     const links = m.scope.pages.map(n => link(`page/${m.book}/${n}`, "p. " + n));
+    if (m.scope.review) links.unshift(link(m.scope.review, "The clock reversal test"));
     if (m.scope.part) {
       const {parts, start} = derivations[m.book];
       const p = parts[m.scope.part - 1];

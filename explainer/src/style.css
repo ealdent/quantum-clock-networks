@@ -822,3 +822,18 @@ video { display:block; width:100%; max-height:70vh; aspect-ratio:16/9; border-ra
   .snapshot { padding:2px; font-size:.63rem; }
   .photo-options button { font-size:.76rem; }
 }
+
+/* The return control and the fixed grid projection use different scores. */
+#passageLab { padding:clamp(16px,3vw,32px); margin:24px auto 32px; background:var(--panel); border:1px solid #cadbd2; border-radius:12px; font:1rem/1.5 var(--sans); }
+#passageLab h2 { font:600 clamp(1.42rem,2.5vw,1.95rem)/1.12 var(--serif); margin:8px 0 12px; }
+#passageLab p { font:inherit; font-size:.94rem; margin:10px 0 0; }
+.passage-presets { display:flex; flex-wrap:wrap; gap:7px; margin:18px 0; }
+.passage-presets button { padding:7px 11px; background:var(--paper); border:1px solid #a1bbb2; color:var(--sea); font-weight:600; font-size:.87rem; border-radius:6px; }
+.passage-presets button[aria-pressed=true] { color:white; background:var(--sea); border-color:var(--sea); }
+#passageLab label { display:flex; justify-content:space-between; gap:10px; font-weight:600; font-size:.94rem; }
+#passageLab output { white-space:nowrap; font-variant-numeric:tabular-nums; }
+#passageLab input { display:block; margin:3px 0 12px; }
+#passageLab #return1 { accent-color:var(--rust); }
+.passage-answer { background:var(--paper); padding:14px 18px; border-left:4px solid var(--sea); }
+.passage-answer span { color:var(--sub); font-size:.88rem; }
+#passageRange { display:block; color:var(--deep); font:600 1.6rem/1.25 var(--serif); }

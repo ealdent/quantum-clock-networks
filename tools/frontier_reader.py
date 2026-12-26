@@ -22,7 +22,7 @@ LABELS = {"clock-emergence": "Order without dates", "internal-observer": "Choice
 REVIEWS = {OUT / filename: route for filename, route in (
     ("REVIEW.md", "review"), ("CLOCK_PRIORITY.md", "review/clocks"),
     ("SIGNAL_PRIORITY.md", "review/signals"), ("PROGRAMMING.md", "review/programming"),
-    ("EARLIER_PROBLEMS.md", "review/problems"),
+    ("EARLIER_PROBLEMS.md", "review/problems"), ("PASSAGE.md", "review/passage"),
 )}
 
 

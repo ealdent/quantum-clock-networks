@@ -29,7 +29,7 @@ Taking the inner product with the clock ket multiplies each probe amplitude by $
 
 **Why this still permits a static explanation.** For any finite set of measurements producing positive subnormalized Choi matrices $J_{j|x}$ with a common sum $J$ for a channel, purify $J$. On its support, the operators $(J^{-1/2}J_{j|x}J^{-1/2})^\top$ form a measurement for each setting $x$. Here the transpose uses the purification basis. Measuring that register gives exactly the target matrices. With normalized Choi states, the input reference is maximally mixed, so the purification is the state of an isometric encoding $W$. The Hamiltonian $I-WW^\dagger$ makes its entire range stationary. This is a direct [channel steering](https://arxiv.org/pdf/1411.0397) construction. It allows an unrestricted Hamiltonian and one chosen reader per trial. Independent local interventions and the physical state of a device after readout impose additional constraints.
 
-The two examples above are written arguments. The finite arithmetic inside a reader and the claim that a physical process took place are separate issues.
+The [combined experiment](PASSAGE.md) now proves the two reader tables, a robust obstruction to a single repeated switch step and the reversal predictions in Lean. Its coherent comparison fixes the switch row order explicitly. The general steering argument above is a written derivation.
 
 ## 1. A stationary system can pass several tests of chronology at once
 

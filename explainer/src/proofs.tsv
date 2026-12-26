@@ -2778,3 +2778,11 @@ time	ClockRepeatDateCalendar	3,4,12,13,14	Which four-input schedules strictly im
 time	ClockRepeatDatePhysical	3,4,12,13,14	Does the exact score survive an unknown real start?	Transfer both inequalities to independent stationary pairs.
 time	ClockRepeatDateMinimum	3,4,12,13,14	How many inputs are needed when repetitions are allowed?	Exclude all shorter lists and double one central date.
 time	ClockRepeatDatePeak	3,4,12,13,14	Which clocks attain the sharp four-input maximum?	Combine the schedule criterion with the same two optimal oriented classes.
+time	ClockPassageBasis	3,11,12	Constructs two flat readers, verifies their different composition laws and bounds the error of a single step for three switch dates.	The metric argument assumes a contractive step and calibrated test states.
+time	ClockPassageJoint	3,11,12	Connects both readers to the paired encoding, uniform reports, two reversible records and paired return.	The reading and the subsequent undo are supplied operations.
+time	ClockPassageSector	3,11,12	Finds the sharp tradeoff between staying in the original matched subspace and verifying a phase report, with attaining isometries.	The reader acts locally on the clock. It need not conserve energy.
+time	ClockPassagePaths	3,11,12	Equates hidden copies with partial dephasing on every label path and proves the sharp repeated decision probability.	The finite circuit expansion and independent fresh environments are modeling assumptions.
+time	ClockPassageReturn	3,11,12	Shows that the full return is independent of reader under shared local noise and computes the cost of hidden tags.	The spectator stays untouched and the common input is balanced.
+time	ClockPassageFit	3,11,12	Characterizes the region of two returns and simulates the full response curve by one unitary.	The response concerns this return test with one common disturbance.
+time	ClockPassageInference	3,11,12	Bounds extra loss from two returns with simultaneous errors or a third calibration and identifies the blind region.	The error budget must come from an independent analysis of the experiment.
+time	ClockPassageFlag	3,11,12	Bounds setting information for selective loss by a single process and solves the two-vector matching problem.	The channel extension is a written step. The overlap depends on the coherent implementation.

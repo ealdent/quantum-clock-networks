@@ -66,6 +66,9 @@ def scan_routes(page, supplements=False):
           collect(document);
           let math = 0, figures = 0, rendered = 0;
           const newViews = new Set(["overview","frontiers","evidence", ...data.reviews.map(p=>p.route),
+            ...data.modules.filter(m=>m.scope.review).flatMap(m=>
+              ["source/"+m.path,...m.declarations.map(d=>"proof/"+d[0])]),
+            ...data.checks.filter(c=>c.scope.review).map(c=>"check/"+c.book+"/"+c.path.split("/").pop().slice(0,-3)),
             ...data.frontiers.map(g=>g.route),
             ...data.modules.filter(m=>m.parent).flatMap(m=>m.declarations.map(d=>"proof/"+d[0]))]);
           for (const [path, check] of paths) {
@@ -127,6 +130,25 @@ def findings(page, goto):
         expect(find("#photoRate")).to_have_text(f"{rate}% on")
         expect(find(".snapshot.picked")).to_have_count(count)
         assert log == find(".snapshot").all_text_contents()
+    find('.opening a[href="#review/passage"]').click()
+    result = find("#passageRange")
+    expect(result).to_have_text("0%")
+    for rates, interval in (("100,25,0", "100%"), ("25,25,0", "0% to 100%"),
+                            ("90,75,1", "19.48% to 25.76%")):
+        find(f'[data-returns="{rates}"]').click()
+        expect(result).to_have_text(interval)
+    find("#return2").press("Home")
+    expect(result).to_have_text("22.22% to 23.08%")
+    find("#return1").press("End")
+    expect(result).to_have_text("No fit")
+    find('#detail a[href="#proof/ClockNetwork.PassageFlag.sharp"]').click()
+    expect(find("#detail h1")).to_have_text("ClockNetwork.PassageFlag.sharp")
+    find('.module-scope a[href="#review/passage"]').first.click()
+    expect(result).to_have_text("0%")
+    goto("library?q=selective+dephasing")
+    find('a.hit[href="#review/passage"]').click()
+    expect(find("#detail .manuscript mark").first).to_be_visible()
+    goto("overview")
     find(".opening .primary").click()
     expect(find("#chapters a[aria-current]")).to_have_attribute("href", "#review")
     find('#detail .manuscript a[href="#proof/FourierTest.counterexample"]').click()
