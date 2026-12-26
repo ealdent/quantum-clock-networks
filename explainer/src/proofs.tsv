@@ -3114,3 +3114,11 @@ time	ClockInterveneFreshPlay	3,11,12,13	All labels and answers equal the externa
 time	ClockInterveneFreshCosts	3,11,12,13	The stationary fit threshold survives arbitrary initial switch correlations. Three levels give 3 versus 0 and 1 versus 1 in 972.	The full label and answer law is compared, with the same meter delivery restrictions.
 time	ClockInterveneFreshBatch	3,11,12,13	Two local measurements and one private setting per bank suffice for arbitrarily small decision errors.	A visible transition, calibrated pulses and independent target sources.
 time	ClockInterveneFreshDichotomy	3,11,12,13	The transition criterion and rational span condition are unchanged by internal generation of the settings.	Within the specified score and repeated local comparisons.
+time	ClockInterveneEvidenceGram	3,11,12,13	A positive Gram factor proves the weighted pinching inequality.	Finite sectors and positive reciprocal weights.
+time	ClockInterveneEvidenceBound	3,11,12,13	A normalized stationary majorant works for any independent auxiliary input and every joint effect.	A multiplicative probability bound.
+time	ClockInterveneEvidenceFinite	3,11,12,13	One pair of independent stationary preparations supports every possible event of the original sources.	Conserving effects when both sources are made stationary.
+time	ClockInterveneEvidenceLattice	3,11,12,13	A telescoping inequality bounds a shifted finite Lorentzian sum by four times its scale.	Integer grid and scale at least one half.
+time	ClockInterveneEvidenceVariance	3,11,12,13	An energy-label second moment yields a simultaneous probability bound for arbitrary mixed inputs.	Energy is fixed by the label on occupied entries.
+time	ClockInterveneEvidenceMoments	3,11,12,13	The variance of a finite independent centered sum adds exactly.	The independence used here concerns the proposed state.
+time	ClockInterveneEvidenceBell	3,11,12,13	For N independent Bell pairs one stationary bank covers every effect within a factor of four times the square root of N.	The stationary competitor may correlate copies.
+time	ClockInterveneEvidenceTrials	3,11,12,13	All finite events in the whole internal record obey the same inequality with the original meter hardware.	The meter and clock banks remain independent.

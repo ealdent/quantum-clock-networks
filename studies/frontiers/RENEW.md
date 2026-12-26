@@ -23,7 +23,7 @@ Consider [three levels and six settings each](SIX_INPUTS.md). Count a hit when b
 
 [Lean checks the first and third rows](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Decision.Internal.Renew.counts). The [six-input construction](SIX_INPUTS.md) gives the second. For the last row, turning both controlled arms equally acts by a common phase within each total energy. It leaves a stationary state unchanged. The value of the common count can vary.
 
-This is a comparison of probability laws. We can make [both kinds of decision error](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Decision.Internal.Renew.decisive) as small as we specify, by increasing the number of settings and the number of clock and meter pairs, whenever a visible transition exists. The proof includes a bound fixed in advance on any uncontrolled phases. A stationary source can coordinate the entire batch.
+This is a comparison of probability laws. [No single finite record rules out every stationary source](EVIDENCE.md). We can make [both kinds of decision error](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Decision.Internal.Renew.decisive) as small as we specify, by increasing the number of settings and the number of clock and meter pairs, whenever a visible transition exists. The proof includes a bound fixed in advance on any uncontrolled phases. A stationary source can coordinate the entire batch.
 
 ## What does this exclude?
 
