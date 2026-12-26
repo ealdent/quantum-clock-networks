@@ -11,6 +11,7 @@
   "directional.py": "PASS 120 signed transfers with shifted detectors, including one-way limits\nPASS the ring violates the one-sided full-length inference, satisfies the average bound\nPASS signed inverse compression 279 to 29 levels, 6 probes, a withheld disagreement",
   "distance.py": "PASS 165 optimal Jacobi laws, every cut probability and both endpoint vectors\nPASS 54 hidden laws, operator shortfall identity, noncommuting and singular effects\nPASS 9 fixed-band perturbations with square-root scaling of cut error",
   "echo.py": "80 matrix factorizations and Gaussian identities\n9 optimized dilation laws, 9009 price comparisons, 108 energy-capped echoes\n27 cubic-scale coefficient checks",
+  "energy_meter.py": "32 stationary devices, 32 reversible blank dilations, 192 branch comparisons",
   "errors.py": "Entry perturbation scale 1e-06. Ordered cases certified 40/40.\nEntry perturbation scale 0.001. Ordered cases certified 40/40.\nEntry perturbation scale 0.01. Ordered cases certified 0/40.\n240 experiments. No false certifications. 120 perturbed qutrit returns bounded.",
   "hidden.py": "PASS 200 hidden reverse-order scalar matches, 4 orthogonal-label failures\nPASS 48 arbitrary block comparisons and 12 singular interior responses",
   "joint_current.py": "61 maximal joint states, 5 full phase averages, 1 entangled boundary example",
