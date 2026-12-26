@@ -77,7 +77,7 @@ EXPECTED = {
     "broken/Gap.lean": 3,
     "matter/Vary.lean": 3,
     "matter/One.lean": 6,
-    "matter/Flow.lean": 6,
+    "matter/Flow.lean": 8,
     "matter/Energy.lean": 3,
     "matter/Expand.lean": 4,
     "matter/Cosmos.lean": 7,

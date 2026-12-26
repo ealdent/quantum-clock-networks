@@ -129,15 +129,15 @@ So this symmetry cannot be broken a little. With three dimensions of space, at l
 1. **Spacetime does not depend on the symmetry.** Its existence, its light cones and the conservation law behind gravity need only the commutators with idle constraints. No quantum state is needed for this.
 2. **Time as a relation in a timeless state does.** If all constraints hold exactly and the interactions are the same everywhere, such a state needs symmetry. General curvature removes it completely, for a system of any size.
 3. **What can be kept is a wave.** It is the only kind of breaking that the smallest pair tolerates, and Einstein's equations come out for it.
-4. **Where to look next.** In a universe with matter, the operators through which systems interact have to depend on the reading, or some constraints have to go. Known physics does both. Interactions are carried by fields, and a quantum field in curved spacetime obeys one equation at each point and not ten. How much time is then left is the open question.
+4. **Where to look next.** In a universe with matter, the operators through which systems interact have to depend on the reading, or some constraints have to go. Known physics does both. Interactions are carried by fields, and a quantum field in curved spacetime obeys one equation at each point and not ten. How much time is then left is the subject of the [next study](../matter/README.md). In short, one constraint in place of the interacting ones is enough.
 
 For the main question of this folder this is a negative result with an exception. A universe that is one exact timeless state, with a constraint for every movement of the clocks and fixed interactions, has time only if its spacetime keeps some symmetry.
 
 ## Limits
 
 - **The pattern with idle constraints is assumed to survive** at every reading. Result 7 looks at the other case, and only at the count.
-- **Results 2 to 5 assume that the interactions are the same at every reading.** If the operators may depend on it, they can compensate any curvature, and there is no restriction.
-- **All constraints have to hold.** A theory with fewer constraints, such as one with a single constraint for the energy, is not covered by Result 2.
+- **Results 2 to 5 assume that the interactions are the same at every reading.** If the operators may depend on it, they can compensate any curvature, and there is no restriction ([proof](../matter/Vary.lean)).
+- **All constraints have to hold.** A theory with fewer constraints is not covered by Result 2. The [next study](../matter/README.md) is about this case.
 - **Result 2 is about exact statements.** How slowly time stops if the curvature is weak is not studied. For systems with infinitely many states approximate solutions may exist.
 - **Results 3 to 5 are for one pair of systems.** Larger pairs have more states, and other kinds of breaking are possible for them. By analogy with supergravity, charged black holes are among them if an electric field is added.
 - **The matrices of the smallest pair are not Hermitian.** No finite system has Hermitian ones ([Small](../spacetime/Small.lean)). So the weights are not probabilities in the usual sense.
@@ -168,7 +168,7 @@ Two searches for work that connects timeless constraints of the Page and Wootter
 
 ## What Lean does not cover
 
-- That functions on an actual region of spacetime meet the assumptions, except in the example of Result 5. There the readings, the functions and the shifts are constructed ([Bundle](Bundle.lean), [Motion](Motion.lean), [Wave](Wave.lean)).
+- That functions on an actual region of spacetime meet the assumptions, except in the example of Result 5. There the readings, the functions and the shifts are constructed ([Bundle](Bundle.lean), [Frame](Frame.lean), [Motion](Motion.lean), [Wave](Wave.lean)).
 - That the surroundings of a mass are generic for observers in motion. Lean has the observer at rest, and the script has six in motion.
 - The names of the spacetimes, that $\Lambda>0$ is an expanding universe, and that $\rho$ is radiation. This is textbook physics.
 - That one state is left in Result 5, and that four idle constraints can be left in Result 7. The script counts them.
@@ -183,8 +183,9 @@ Two searches for work that connects timeless constraints of the Page and Wootter
 | [Timeless.lean](Timeless.lean) | What the smallest pair allows. Imports `Curve` and [Exchange](../spacetime/Exchange.lean). Eight. |
 | [Sign.lean](Sign.lean) | Positive, zero and negative background curvature. Imports `Timeless`. Four. |
 | [Bundle.lean](Bundle.lean) | Readings of place, time, direction and speed, and their shifts. Three. |
-| [Motion.lean](Motion.lean) | The shifts in a spacetime with a wave. Imports `Bundle` and `Sign`. Five. |
-| [Wave.lean](Wave.lean) | They meet all assumptions. Imports `Motion`. Five. |
+| [Frame.lean](Frame.lean) | What all sets of readings have in common: directions seen from a reading, and the idle constraints. Imports `Bundle` and `Timeless`. Eight. |
+| [Motion.lean](Motion.lean) | The shifts in a spacetime with a wave. Imports `Frame` and `Sign`. Three. |
+| [Wave.lean](Wave.lean) | They meet all assumptions. Imports `Motion`. Four. |
 | [Kept.lean](Kept.lean) | The state that obeys all constraints, and that it changes. Imports `Wave`. Three. |
 | [Seen.lean](Seen.lean) | The curvature of the example, and the summary of Result 5. Imports `Kept`. Four. |
 | [Source.lean](Source.lean) | Einstein's equations from the focusing of light. Imports `Timeless`. Two. |
