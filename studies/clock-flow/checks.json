@@ -23,6 +23,7 @@
   "scale.py": "PASS 110 probability profiles, 107 cyclic witnesses (4 major arcs), dominant counterexample\nPASS 480 two-energy tests, 3 tuned single-energy false positives and 3 refinements",
   "splicing.py": "PASS 33 independent two-channel integrations including full reversal\nPASS 9 mesh pairs, full spectra and end weights match, midpoint test rejects",
   "square.py": "120 positive kernel pairs, 605 massive fibers, 4 finite-ratio witnesses, 24 boost and interval tests",
+  "supply.py": "240 phase-orbit bounds and contractions\n55 energy-conserving finite bank swaps, including cutoff and return errors",
   "sustained.py": "PASS 72 gated finite sections, full partner spectra, all cuts and dark controls\nPASS 210 simultaneous strict wins in 25 finite designs, odds and exterior norm\nPASS 180 noncommuting compressions, paired and direct predictors, finite costs",
   "velocity.py": "5 apertures, both writer quadratures, 30 propagated packets and their exterior controls",
   "wiring.py": "N=3..11. Local path matches dense rule for independent qutrit detunings.\n2035 distinct cuts matched the run count. 4016 perturbed principal blocks simple.\n9 positive local ground models with N-1 auxiliaries, no direct edges, maximum degree four."

@@ -1,6 +1,6 @@
 # Can reading the clock actually start the writer?
 
-[Study 26](README.md) · [Warm-up with one memory](Latch.md) · [Stationary comparison](Pump.md) · [Finite device](checks/readers.py)
+[Study 26](README.md) · [What powers the reader?](Supply.md) · [Warm-up with one memory](Latch.md) · [Stationary comparison](Pump.md) · [Finite device](checks/readers.py)
 
 **Yes for an active clock instrument in a specified quantum model. No for a positive-probability Lüders outcome producing an exact permanent change from an initially certain blank under the same closed law.** The two readers can have the same reported effect, the same immediate repeatability, the same post-read clock state and the same state on everything outside the clock. A relative phase in their joint state decides the outcome. This extends the [original clock-record question](../frontiers/CLOCK_PRIORITY.md) to an explicit use of the memory.
 
