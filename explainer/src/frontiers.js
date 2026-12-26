@@ -197,6 +197,7 @@ function inquiryMap() {
     <h1>Can a reading establish a history?</h1>
     <article class="manuscript"><p class="summary">A clock can tell us how to sort observations. A stronger test asks whether a physical intervention left a record that another observer can verify. The gap between these tests runs through the new studies.</p>
     <p>${link("review","Which results look new?")} · ${link("review/clocks","What would show time emerges?")} · ${link("review/problems","Earlier open problems")}</p>
+    <p><strong>${link("emergence/743","Can a clock make the order permanent?")}</strong> Try writing two copies of an early or late reading. Undo one, then both. A new test separates a preassigned order from a reversible record, with a ${link("emergence/747","stationary counterexample")} to a stronger claim about the origin of time. Then ${link("emergence/748","try a local command")} with no external schedule.</p>
     <div class="scope"><h3>What appears new here?</h3>
     <ul>
       <li>${link("case/clock-emergence/1","Agreement without a sequence.")} Switch responses and distances between probes can agree on one ranking because both depend on the same fixed connections. A test of either one can miss that shared cause.</li>
@@ -322,4 +323,171 @@ function researchNote(row) {
     <details class="tex"><summary>Original text and equations</summary>${codeBlock(n.source)}</details>
     <nav class="prev-next">${link(parent.route,"← "+parent.title)}${link("frontiers","All new studies →")}</nav>`;
   wrapMath();
+}
+
+// The order test in EMERGENCE 743. Values are population predictions.
+function orderExperiment(article) {
+  $("p",article).insertAdjacentHTML("afterend", `
+    <section class="echo" aria-label="Reversible clock records">
+      <div class="echo-top"><strong>Two routes, one clock</strong><button id="echoReset">Reset</button></div>
+      <div class="echo-fields">
+        <label>Clock between visits
+          <select id="echoTick"><option value="1">Advance one tick</option><option value="0">Skip the tick</option></select>
+        </label>
+        <label>Records at lab 1
+          <select id="echoArm">
+            <option value="bypass">Bypass the writer</option>
+            <option value="keep">Keep both copies</option>
+            <option value="partial">Clear the first copy</option>
+            <option value="undo" selected>Undo both copies</option>
+          </select>
+        </label>
+      </div>
+      <div class="echo-paths">
+        <span>Visit order</span><span>At write</span><span>At exit</span>
+        <b>Lab 1 → 2</b><i id="echoEarly"></i><i>0 0</i>
+        <b>Lab 2 → 1</b><i id="echoLate"></i><i id="echoLeft"></i>
+      </div>
+      <label for="echoLoss">Extra coherence loss at the write <output id="echoPercent"></output></label>
+      <input type="range" min="0" max="100" value="0" id="echoLoss">
+      <label class="echo-angle"><input type="checkbox" id="echoTune"> Tune the detector to the remaining interference</label>
+      <div class="echo-results" aria-live="polite">
+        <div class="echo-readout"><span>Predicted score</span><strong id="echoScore"></strong></div>
+        <div class="echo-meter" aria-hidden="true"><i id="echoDot"></i></div>
+        <div class="echo-scale"><span>1.50</span><span>1.75 limit</span><span>2.00</span></div>
+        <p id="echoParts"></p>
+        <p id="echoVerdict"></p>
+      </div>
+      <small>Model predictions only. The two digits show each route’s memory bits. No intermediate readout is performed on reversal trials. <a href="#emergence/744">Scoring rules</a></small>
+    </section>`);
+  const tick = $("#echoTick"), arm = $("#echoArm"), loss = $("#echoLoss"), tune = $("#echoTune");
+  function paint() {
+    const writes = arm.value !== "bypass";
+    const distinct = writes && tick.value === "1";
+    const restored = arm.value === "undo";
+    const v = !distinct ? 1 : restored ? 1 - Number(loss.value)/100 : 0;
+    const ratio = tune.checked ? v : 1;
+    const h = .5 + (1 + v*ratio)/(4*Math.hypot(1,ratio));
+    $("#echoEarly").textContent = writes ? "0 0" : "—";
+    $("#echoLate").textContent = !writes ? "—" : distinct ? "1 1" : "0 0";
+    $("#echoLeft").textContent = !distinct || restored ? "0 0" : arm.value === "partial" ? "0 1" : "1 1";
+    loss.disabled = !distinct || !restored;
+    $("#echoPercent").textContent = loss.disabled ? "No effect" : loss.value + "%";
+    $("#echoScore").textContent = (1+h).toFixed(5);
+    $("#echoDot").style.left = ((h-.5)*200) + "%";
+    $("#echoParts").textContent = "Messages 1.00000 + Bell test " + h.toFixed(5);
+    const why = !writes ? "The clock leaves no copy." :
+      !distinct ? "Both routes write 00, so the copies reveal no order." :
+      !restored ? "A surviving copy still distinguishes the routes." :
+      v === 1 ? "Both copies have been undone. Interference returns in full." :
+      "Both copies are clear. A hidden random phase can imitate this loss.";
+    $("#echoVerdict").textContent = why + (h > .75 ?
+      " The score rules out a preassigned lab order under the test assumptions." :
+      " A preassigned order can reproduce all four participants’ answers.");
+  }
+  for (const el of [tick,arm,loss,tune]) el.oninput = paint;
+  $("#echoReset").onclick = () => {
+    tick.value = "1"; arm.value = "undo"; loss.value = "0"; tune.checked = false;
+    paint();
+  };
+  paint();
+}
+
+// EMERGENCE 748. Joint output frequencies for one fixed pair of bases.
+// The order score uses a separate ensemble with randomized settings.
+function localExperiment(article) {
+  $("p",article).insertAdjacentHTML("afterend", `
+    <section class="echo local-clock" aria-label="A command at lab 1">
+      <div class="echo-top"><strong>Change the local command</strong><button id="localReset">Reset</button></div>
+      <div class="echo-fields">
+        <label>Lab 1
+          <select id="localChoice">
+            <option value="0">Keep the witness</option>
+            <option value="0.5">Use a fair coin</option>
+            <option value="1">Erase the witness</option>
+          </select>
+        </label>
+        <label>What else survives?
+          <select id="localTrace">
+            <option value="none">No extra record</option>
+            <option value="write">A copy of the tick</option>
+            <option value="route">A label of the route</option>
+          </select>
+        </label>
+      </div>
+      <div class="echo-results" aria-live="polite">
+        <div class="echo-readout">Detector agreement<strong id="localRate"></strong></div>
+        <div class="local-pairs" aria-label="Predicted joint frequencies">
+          <span>Bob ↓</span><span>Charlie 0</span><span>Charlie 1</span>
+          <span>0</span><b id="pair00"></b><i id="pair01"></i>
+          <span>1</span><i id="pair10"></i><b id="pair11"></b>
+        </div>
+        <p id="localCoin" hidden></p>
+        <p id="localWhy"></p>
+        <div class="echo-readout">Order score<strong id="localScore"></strong></div>
+        <div class="echo-meter" aria-hidden="true"><i id="localDot"></i></div>
+        <div class="echo-scale"><span>1.50</span><span>1.75 limit</span><span>2.00</span></div>
+        <p id="localVerdict"></p>
+      </div>
+      <small>Fixed settings for agreement, random settings for the order test. Both include every tick and skipped tick. <a href="#emergence/750">Test assumptions</a> · <a href="#emergence/752">Stationary imitation</a></small>
+    </section>`);
+  const choice = $("#localChoice"), trace = $("#localTrace");
+  function paint() {
+    const v = trace.value === "route" ? 0 : trace.value === "write" ? .5 : (1 + Number(choice.value))/2;
+    const rate = 50 + 48*v, score = 1.57 + .24*v;
+    $("#localRate").textContent = rate + "%";
+    $("#pair00").textContent = $("#pair11").textContent = rate/2 + "%";
+    $("#pair01").textContent = $("#pair10").textContent = (100-rate)/2 + "%";
+    const coin = $("#localCoin");
+    coin.hidden = choice.value !== "0.5";
+    coin.textContent = "Predict a match for erase and a mismatch for keep. The local coin wins " +
+      (trace.value === "none" ? "62%" : "50%") + " of all trials.";
+    $("#localWhy").textContent = trace.value === "route" ? "The route label always tells the paths apart. The two bits agree only by chance." :
+      trace.value === "write" ? "A hidden copy gives away the route whenever the clock ticks. Erasing the witness cannot undo that copy." :
+      v === 1 ? "Erasing the witness restores interference on both tick outcomes. Each detector alone still gives 50% zeros." :
+      v === .5 ? "The witness reveals the route on the half of trials when the clock ticks. Try erasing it." :
+      "The route is exposed only if the clock ticks and the coin says keep. That happens one time in four.";
+    $("#localScore").textContent = score.toFixed(2);
+    $("#localDot").style.left = (14 + 48*v) + "%";
+    $("#localVerdict").textContent = v > .75 ? "Above the limit for a preassigned order under the test assumptions. A stationary history can still imitate the score." :
+      (v === .75 ? "Right at the limit. " : "Below the limit. ") + "A preassigned order can reproduce all four participants’ answers.";
+  }
+  choice.oninput = trace.oninput = paint;
+  $("#localReset").onclick = () => { choice.value = "0"; trace.value = "none"; paint(); };
+  paint();
+}
+
+// EMERGENCE 753. Two incompatible readouts on separate specimens.
+function stillExperiment(article) {
+  $("p",article).insertAdjacentHTML("afterend", `
+    <section class="echo still-clock" aria-label="Two tests of a stationary clock">
+      <div class="echo-top"><strong>Which record survives?</strong><button id="stillReset">Reset</button></div>
+      <label class="echo-angle"><input type="checkbox" id="stillTag">Leave a hidden copy of the tick</label>
+      <label class="echo-angle"><input type="checkbox" id="stillClassical">Make the prediction bit classical</label>
+      <div class="echo-results" aria-live="polite">
+        <div class="echo-readout">Correct bets<strong id="stillWins"></strong></div>
+        <div class="still-bar" aria-hidden="true"><i id="stillBetBar"></i></div>
+        <p id="stillBet"></p>
+        <div class="echo-readout">Sign test passes<strong id="stillPass"></strong></div>
+        <div class="still-bar" aria-hidden="true"><i id="stillSignBar"></i></div>
+        <p id="stillSign"></p>
+      </div>
+      <small>The mark shows chance (50%). Use separate specimens for each test. Count every bet with five qubits, or use the two zero questions with nine. <a href="#emergence/755">How to read the bits</a> · <a href="#emergence/756">Who can set them?</a></small>
+    </section>`);
+  const tag = $("#stillTag"), classical = $("#stillClassical");
+  function paint() {
+    const keep = 74, erase = tag.checked ? keep : 98;
+    const wins = (100 - keep + erase)/2, pass = classical.checked ? 50 : 100;
+    $("#stillWins").textContent = $("#stillBetBar").style.width = wins + "%";
+    $("#stillPass").textContent = $("#stillSignBar").style.width = pass + "%";
+    $("#stillBet").textContent = tag.checked ?
+      "With a hidden copy, the detectors agree 74% of the time for either prediction. The bit gives no advantage." :
+      "The detectors agree 74% of the time for “keep” and 98% for “erase”. Bet on a match only for “erase”.";
+    $("#stillSign").textContent = classical.checked ?
+      "The ordinary bets stay the same, but the prediction bit has lost its phase relation to its neighbours." :
+      "Read the prediction bit in a different basis. Its sign always agrees with the rule set by its three neighbours.";
+  }
+  tag.oninput = classical.oninput = paint;
+  $("#stillReset").onclick = () => { tag.checked = classical.checked = false; paint(); };
+  paint();
 }

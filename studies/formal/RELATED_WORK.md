@@ -968,3 +968,37 @@ The integer grid measures powers of one step. A continuous clock also specifies 
 ### What is being inferred
 
 [Liu, Chen and Dahlsten · 2311.07086](https://arxiv.org/abs/2311.07086 "Inferring the arrow of time in quantum spatiotemporal correlations") consider order in two-time process correlations. Our reader is given independently prepared, labelled offsets. Its decision concerns the sign of a specified step under a common unknown basis. The [stationary implementation](../../explainer/index.html#emergence/602) makes the relative phase accessible without a preferred external origin. It still assumes sampling labels, a generator or step, a sign convention and an input law. Whether a physical process supplies these conditions internally is a further question.
+
+## 44. Can a clock record make order irreversible?
+
+The [two-tick experiment](../../explainer/index.html#emergence/743) combines a published order test with reversible records, a challenge to the clock and explicit competing models. The results here are theoretical predictions. No physical run or priority claim is implied.
+
+### What came before
+
+[Van der Lugt, Barrett and Chiribella · 2023](https://doi.org/10.1038/s41467-023-40162-8 "Device-independent certification of indefinite causal order in the quantum switch"), Theorem 1, Eq. (6) and Fig. 3, supply the four-party test, the bound $7/4$ and the ideal score $3/2+\sqrt2/4$. The [Lean proof](../../explainer/index.html#proof/ClockNetwork.OrderBound.definite_order) works with the marginals used by that inequality. Exceeding it rejects the conjunction of definite order, relativistic restrictions and free interventions. It does not independently certify those restrictions.
+
+[Rubino et al. · 1608.01683](https://arxiv.org/abs/1608.01683 "Experimental verification of an indefinite causal order") used coherent coupling to auxiliary systems in a quantum switch to avoid exposing the order. Destruction and recovery of interference through access to records have precedent. [Guo et al. · 2506.20516](https://arxiv.org/abs/2506.20516 "Experimental violation of a Bell-like inequality for causal order") report a photonic order test and explain why excluding two-way signalling in their implementation requires information about the devices.
+
+### What this proposal tests
+
+We add a clock read at lab 1 and a second copy of the bit. The [random tick challenge](../../explainer/index.html#emergence/746) can expose a tag that only copies the routing control. We give a [full-table classical simulation](../../explainer/index.html#proof/ClockNetwork.OrderModel.reproduce) up to a sharp boundary in this visibility family and a detector choice for every positive real visibility. A hidden phase lottery and irreversible pinching are indistinguishable on the accessible registers. An observed loss cannot identify a new physical law by itself.
+
+[Vilasini and Renner · 2408.13387](https://arxiv.org/abs/2408.13387 "Fundamental limits for realising quantum processes in spacetime") show how a finer description can restore acyclic order under their spacetime assumptions. A different issue is whether any succession of acts is needed to encode the observations. [Bausch and Crosson · 1609.08571](https://arxiv.org/abs/1609.08571 "Analysis and limitations of modified circuit-to-Hamiltonian constructions") give weighted history constructions. Our [two-sector counterexample](../../explainer/index.html#emergence/747) allows a global coupling containing the entire program. It illustrates why certifying an order inequality and explaining the origin of time are distinct problems.
+
+## 45. Can the observer operate the clock locally?
+
+The [local experiment](../../explainer/index.html#emergence/748) asks whether a resident can operate the [reversible record test](../../explainer/index.html#literature/44) with fixed couplings. Several earlier ideas help distinguish this question from the origin of time.
+
+[Childs · 0806.1972](https://arxiv.org/abs/0806.1972 "Universal computation by quantum walk") shows how a low-degree graph can carry a computation under a time-independent Hamiltonian. Here the neighbouring links carry reversible contacts and a common one-way exit collects the result. The port symbols, layout and launch state still supply the protocol.
+
+[Baumann, Krumm, Guérin and Brukner · 2105.02304](https://arxiv.org/abs/2105.02304 "Noncausal Page-Wootters circuits") study several agents with local quantum clocks in a history-state framework. [Felce et al. · 2107.08076](https://arxiv.org/abs/2107.08076 "Indefinite Causal Orders from Superpositions in Time") use uncertain event times to implement a quantum switch. These are precedents for combining clocks and coherent order. They do not supply the ready-state and independent-replacement assumptions used in the [command test](../../explainer/index.html#emergence/750).
+
+The [stationary comparison](../../explainer/index.html#emergence/752) specializes the weighted histories discussed by [Bausch and Crosson · 1609.08571](https://arxiv.org/abs/1609.08571 "Analysis and limitations of modified circuit-to-Hamiltonian constructions"). Keeping the same local operations and adding idle sites suffices to approximate the output tables. Preparing those histories is a different physical task from changing one private bit. The comparison concerns what a proposed experiment could distinguish. It makes no priority claim.
+
+## 46. Can the clock statistics be entirely stationary?
+
+The [nine-qubit example](../../explainer/index.html#emergence/754) belongs to an established family. [Rossi, Huber, Bruß and Macchiavello · 1211.5554](https://arxiv.org/abs/1211.5554 "Quantum Hypergraph States") associate qubit states with hypergraphs using controlled phases. [Qu, Wang, Li and Bao · 1211.3911](https://arxiv.org/abs/1211.3911 "Encoding Hypergraphs into Quantum States") relate this representation to equal-weight real amplitudes. Expanding the two negated bits modulo two gives exactly that form here. A phase polynomial describes the common solution of all nine rules.
+
+[Zhu and Hayashi · 1806.05565](https://arxiv.org/abs/1806.05565 "Efficient Verification of Hypergraph States") study verification with local measurements. Our [second test](../../explainer/index.html#emergence/755) uses a single signed flip. It probes coherence of the prediction bit. Passing this one test cannot certify the whole state.
+
+The choices specific to this comparison are the restricted route flip that keeps the largest support at five, the exact match to the earlier detector table and the [sharp error when the recorded questions become independent settings](../../explainer/index.html#emergence/757). They give a counterexample to inferring temporal passage from these correlations alone. Establishing priority for this combination would require a wider review.

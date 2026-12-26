@@ -10,6 +10,12 @@ Working drafts by [Jason Adams](https://github.com/ealdent) on quantum networks,
 
 Start with the [three-lab experiment](explainer/index.html#overview). Hide the dial and every ranking fits. Restore one bit of dial information and a unique ranking can appear, even in equilibrium. The [counterexample](explainer/index.html#case/clock-emergence/1) identifies exactly where the ordering information entered. It leaves open whether measurement can generate time.
 
+**[Try reversing a clock record](explainer/index.html#emergence/743).** Write which lab acted first, then undo both copies. The predicted score rises from 1.6768 to 1.8536 if the record is reversible. This crosses the [1.75 limit](explainer/index.html#emergence/744) for a specified preassigned order model. A [random tick challenge](explainer/index.html#emergence/746) tests whether the memory actually followed the clock. A [stationary counterexample](explainer/index.html#emergence/747) shows why even crossing the limit cannot establish that time began. These are proposed tests and mathematical predictions.
+
+**[Run the test from inside](explainer/index.html#emergence/748).** One local command changes how often two detectors agree, from 74% to 98% in the model. All contacts stay on. The [same final evidence](explainer/index.html#emergence/752) can come from local stationary histories, but switching between those histories requires more than changing that one bit.
+
+**[Take away the beginning and the exit](explainer/index.html#emergence/753).** Five stationary qubits give the same 62% prediction on every trial. Nine reproduce the full table with recorded questions. A [second measurement](explainer/index.html#emergence/755) tests whether the prediction bit is already classical. [Fresh questions](explainer/index.html#emergence/757) expose the limit of the imitation when the labs cannot communicate.
+
 The [new study map](explainer/index.html#frontiers) connects eleven collections on clocks, internal observers, gravity and signals to the earlier work. Follow a finding to its derivation, Lean hypotheses, program and output. The [audit and reproduction guide](studies/frontiers/README.md) explains the separate verification scope of these working notes.
 
 ## Papers

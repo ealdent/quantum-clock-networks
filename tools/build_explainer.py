@@ -355,7 +355,8 @@ def literature():
               ("time", "Geometric moments"), ("time", "Chebyshev bound"), ("time", "Unknown source"),
               ("time", "Sign degree"), ("time", "Coin factories"),
               ("time", "Comparison"), ("time", "Relative direction"), ("time", "Short grids"),
-              ("time", "Algebra chains"), ("time", "Real predecessor"), ("time", "Calibration and periods"), ("time", "Cycle scores"), ("time", "Continuous delays")]
+              ("time", "Algebra chains"), ("time", "Real predecessor"), ("time", "Calibration and periods"), ("time", "Cycle scores"), ("time", "Continuous delays"),
+              ("time", "Reversible records"), ("time", "Local operation"), ("time", "No initial state")]
     result = []
     for (book_key, label), (n, title, body) in zip(labels, numbered_notes(filename), strict=True):
         entry = note(filename, n, title, body, citations=True)

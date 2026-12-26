@@ -65,7 +65,11 @@ def scan_routes(page, supplements=False):
           const collect = root => root.querySelectorAll("a").forEach(a => links.add(a.getAttribute("href")));
           collect(document);
           let math = 0, figures = 0, rendered = 0;
-          const newViews = new Set(["overview","frontiers","evidence", ...data.reviews.map(p=>p.route),
+          const newViews = new Set(["overview","frontiers","evidence","literature/44","literature/45","literature/46",
+            ...data.emergence.filter(e=>e.n>=743).map(e=>"emergence/"+e.n),
+            ...data.modules.filter(m=>!m.parent && m.scope.part>=743).flatMap(m=>
+              ["source/"+m.path,...m.declarations.map(d=>"proof/"+d[0])]),
+            ...data.reviews.map(p=>p.route),
             ...data.modules.filter(m=>m.scope.review).flatMap(m=>
               ["source/"+m.path,...m.declarations.map(d=>"proof/"+d[0])]),
             ...data.checks.filter(c=>c.scope.review).map(c=>"check/"+c.book+"/"+c.path.split("/").pop().slice(0,-3)),
@@ -234,6 +238,143 @@ def frontier_studies(page):
     print("PASS: 512 masks, binary reader, filtered search, proof, source note and solver output", flush=True)
 
 
+def order_echo(page, goto, capture):
+    find = page.locator
+    goto("overview")
+    find('.hero a[href="#emergence/743"]').click()
+    score = find("#echoScore")
+    arm = find("#echoArm")
+    loss = find("#echoLoss")
+    expect(score).to_have_text("1.85355")
+    expect(find("#echoLate")).to_have_text("1 1")
+    expect(find("#echoLeft")).to_have_text("0 0")
+    find(".echo").scroll_into_view_if_needed()
+    capture("order-echo")
+    for setting, pair in (("keep", "1 1"), ("partial", "0 1")):
+        arm.select_option(setting)
+        expect(find("#echoLeft")).to_have_text(pair)
+        expect(score).to_have_text("1.67678")
+        expect(loss).to_be_disabled()
+    find("#echoTick").select_option("0")
+    expect(score).to_have_text("1.85355")
+    expect(find("#echoLate")).to_have_text("0 0")
+    find("#echoTick").select_option("1")
+    arm.select_option("undo")
+    loss.fill("100")
+    expect(score).to_have_text("1.67678")
+    expect(find("#echoVerdict")).to_contain_text("random phase")
+    loss.fill("75")
+    expect(score).to_have_text("1.72097")
+    loss.press("Tab")
+    expect(find("#echoTune")).to_be_focused()
+    page.keyboard.press("Space")
+    expect(score).to_have_text("1.75769")
+    expect(find("#echoVerdict")).to_contain_text("rules out")
+    arm.select_option("bypass")
+    expect(find("#echoEarly")).to_have_text("—")
+    expect(score).to_have_text("1.85355")
+    for width in (390, 320):
+        page.set_viewport_size({"width": width, "height": 910})
+        find("#echoReset").click()
+        expect(loss).to_have_value("0")
+        expect(find("#echoTune")).not_to_be_checked()
+        loss.fill("75")
+        find(".echo").scroll_into_view_if_needed()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+        capture(f"order-echo-{width}")
+    page.set_viewport_size({"width": 1440, "height": 1000})
+    find('.echo a[href="#emergence/744"]').click()
+    find('.derivation a[href="#proof/ClockNetwork.OrderBound.definite_order"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.OrderBound.definite_order")
+    goto("emergence/743")
+    find('.derivation a[href="#check/time/check_clock_order_echo"]').click()
+    expect(find("#detail h2 + pre")).to_contain_text("all 256 entries")
+    print("PASS: order records, missed tick, weak interference, keyboard, phone and proof links", flush=True)
+
+
+def local_clock(page, goto, capture):
+    find = page.locator
+    goto("overview")
+    find('.opening a[href="#emergence/748"]').click()
+    choice, trace = find("#localChoice"), find("#localTrace")
+    for width in (1440, 390, 320):
+        page.set_viewport_size({"width": width, "height": 910})
+        find("#localReset").click()
+        expect(trace).to_have_value("none")
+        expect(choice).to_have_value("0")
+        for label, rate, score in (("none", None, None), ("write", 74, "1.69"), ("route", 50, "1.57")):
+            trace.select_option(label)
+            for cmd, agreement, result in (("0", 74, "1.69"), ("0.5", 86, "1.75"), ("1", 98, "1.81")):
+                choice.select_option(cmd)
+                expect(find("#localRate")).to_have_text(f"{rate or agreement}%")
+                expect(find("#localScore")).to_have_text(score or result)
+                if cmd == "0.5":
+                    expect(find("#localCoin")).to_be_visible()
+                    expect(find("#localCoin")).to_contain_text("62%" if label == "none" else "50%")
+                else:
+                    expect(find("#localCoin")).to_be_hidden()
+                for i in "01":
+                    for j in "01":
+                        value = (rate or agreement)//2
+                        expect(find(f"#pair{i}{j}")).to_have_text(f"{value if i==j else 50-value}%")
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+            if label == "none":
+                expect(find("#localVerdict")).to_contain_text("stationary history")
+                find(".local-clock").scroll_into_view_if_needed()
+                capture(f"local-clock-{width}")
+    page.set_viewport_size({"width": 1440, "height": 1000})
+    choice.focus()
+    choice.press("Tab")
+    expect(trace).to_be_focused()
+    find('.local-clock a[href="#emergence/752"]').click()
+    find('.derivation a[href="#proof/ClockNetwork.LocalHistory.preparation_gap"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.LocalHistory.preparation_gap")
+    goto("emergence/748")
+    find('.derivation a[href="#check/time/check_clock_local"]').click()
+    expect(find("#detail h2 + pre")).to_contain_text("Agreement 98.00%")
+    print("PASS: local commands, joint records, leakage, stationary proof and simulation", flush=True)
+
+
+def still_clock(page, goto, capture):
+    """Vary the two independent mechanisms and follow the result into Lean."""
+    find = page.locator
+    goto("overview")
+    find('.clock-findings a[href="#emergence/753"]').click()
+    tag, classical = find("#stillTag"), find("#stillClassical")
+    for width in (1440, 390, 320):
+        page.set_viewport_size({"width": width, "height": 910})
+        find("#stillReset").click()
+        expect(tag).not_to_be_checked()
+        expect(classical).not_to_be_checked()
+        for hidden, read in ((False, False), (False, True), (True, True), (True, False)):
+            tag.set_checked(hidden)
+            classical.set_checked(read)
+            for result, bar, value in (("Wins", "Bet", "50%" if hidden else "62%"),
+                                       ("Pass", "Sign", "50%" if read else "100%")):
+                expect(find("#still" + result)).to_have_text(value)
+                assert find(f"#still{bar}Bar").evaluate("el => el.style.width") == value
+            expect(find("#stillBet")).to_contain_text("no advantage" if hidden else "98%")
+            expect(find("#stillSign")).to_contain_text("lost" if read else "always")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+            if not hidden and not read:
+                find(".still-clock").scroll_into_view_if_needed()
+                capture(f"still-clock-{width}")
+    page.set_viewport_size({"width": 1440, "height": 1000})
+    tag.focus()
+    tag.press("Tab")
+    expect(classical).to_be_focused()
+    find('.still-clock a[href="#emergence/755"]').click()
+    find('.derivation a[href="#proof/ClockNetwork.StillTests.signatures"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.StillTests.signatures")
+    goto("emergence/756")
+    find('.derivation a[href="#proof/ClockNetwork.StillTests.no_copy"]').click()
+    expect(find("#detail .symbol")).to_have_text("ClockNetwork.StillTests.no_copy")
+    goto("emergence/753")
+    find('.derivation a[href="#check/time/check_clock_still"]').click()
+    expect(find("#detail h2 + pre")).to_contain_text("unconditional win 0.62")
+    print("PASS: stationary prediction, complementary measurement, proof and numerical check", flush=True)
+
+
 def direction_paper(page, goto, capture):
     """Exercise the paper, exact-vs-achievable labels and cross-links without network access."""
     find = page.locator
@@ -397,6 +538,9 @@ def run(browser, url, screenshots, all_routes):
     capture("overview")
     findings(page, goto)
     frontier_studies(page)
+    order_echo(page, goto, capture)
+    local_clock(page, goto, capture)
+    still_clock(page, goto, capture)
     direction_paper(page, goto, capture)
     goto("overview")
     find(".new-work a").last.click()
@@ -2392,10 +2536,10 @@ def run(browser, url, screenshots, all_routes):
 
     goto("literature")
     expect(find("#chapters a[aria-current]")).to_have_attribute("href", "#literature")
-    expect(find(".paper-tabs a")).to_have_count(42)
+    expect(find(".paper-tabs a")).to_have_count(45)
     capture("literature")
     refs = set()
-    for n in range(2, 44):
+    for n in range(2, 47):
         find(f'.paper-tabs a[href="#literature/{n}"]').click()
         expect(find(f".paper-tabs [aria-current]:nth-child({n})")).to_be_visible()
         expect(find('.paper-note a[href^="https://"]').first).to_be_visible()
@@ -2403,7 +2547,7 @@ def run(browser, url, screenshots, all_routes):
         assert papers and set(papers) == set(find(".paper-note p a[title], .paper-note li a[title]")
                                              .evaluate_all("nodes => nodes.map(a=>a.href)"))
         refs.update(x.replace("arxiv.org/pdf/", "arxiv.org/abs/") for x in papers)
-    assert len(refs) == 124, len(refs)
+    assert len(refs) == 135, len(refs)
     for term, n in (("Navascues", 2), ("Barycentric programming", 3),
                     ("2302.14066", 4), ("Svozil", 5), ("Fiurasek", 6), ("0407103", 6),
                     ("0412201", 6), ("Hegerfeldt", 8), ("Girard", 9), ("0810.1970", 9),
@@ -2427,6 +2571,7 @@ def run(browser, url, screenshots, all_routes):
                     ("0401067", 34), ("Montanaro", 34), ("0309222", 35), ("1509.06183", 35),
                     ("2602.06193", 35), ("2512.10810", 35), ("1803.09030", 36), ("0007046", 37), ("1605.02431", 38), ("Iglói", 38),
                     ("Jaques", 39), ("Pullagurla", 40), ("24914421", 40), ("1707.03378", 41), ("Rankin", 41), ("Hessenberg", 41), ("1712.08628", 42), ("Fernandes", 42), ("Lachaume", 43), ("0207051", 43),
+                    ("Vilasini", 44), ("1609.08571", 44), ("0806.1972", 45), ("1211.5554", 46),
                     ("2611.14695", 7)):
         goto("library?type=guide&q=" + term.replace(" ", "+"))
         find(f'#results a[href="#literature/{n}"]').click()
@@ -2436,7 +2581,7 @@ def run(browser, url, screenshots, all_routes):
     expect(find("#detail .symbol")).to_have_text("RingResult.six_gap")
     goto("literature/4")
     expect(find(".paper-note h3").first).to_be_visible()
-    print("PASS: 43 literature guides, 124 sources, title and author search, ring proof", flush=True)
+    print("PASS: 46 literature guides, 135 sources, title and author search, ring proof", flush=True)
 
     goto("time?lab=reservoir")
     find('[data-reservoir-kind="grouped"]').click()

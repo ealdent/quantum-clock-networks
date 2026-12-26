@@ -6,6 +6,48 @@ The [direction paper](../direction-window/README.md) uses the clock results belo
 
 The [literature review](RELATED_WORK.md) gives precedents, deductions and remaining questions for the observation window, measurement cost, three-clock agreement and ring readout. Its [searchable version](../../explainer/index.html#literature) links each comparison to the relevant proofs.
 
+## Reversing a clock record
+
+[Try the experiment](../../explainer/index.html#emergence/743) · [Read the literature comparison](../../explainer/index.html#literature/44) · [Numerical check](check_clock_order_echo.py) · [Expected output](check_clock_order_echo.txt)
+
+| Question | Proof |
+| --- | --- |
+| What can a preassigned lab order explain? | [Order inequality, witnesses and sharpness](ClockOrderBound.lean) |
+| Does undoing both copies restore interference? | [Clock gates and phase counterexample](ClockOrderEcho.lean) · [Measurement probabilities](ClockOrderLink.lean) |
+| Can a definite-order device match the entire table? | [Explicit simulator and exact boundary](ClockOrderModel.lean) |
+| What happens with weak interference or a prewritten tag? | [Optimal symmetric angles and random tick challenge](ClockOrderPower.lean) |
+| Could a stationary law still exceed the bound? | [Unrestricted programmed coupling](ClockOrderStatic.lean) |
+
+Run `python3 studies/formal/check_clock_order_echo.py` from the root with NumPy. The physical setup, spacetime assumptions and statistical design are written arguments. The simulation supplies two time slots. It does not derive the origin of those slots.
+
+## Operating the clock from inside
+
+[Change a local command](../../explainer/index.html#emergence/748) · [Compare earlier work](../../explainer/index.html#literature/45) · [Numerical check](check_clock_local.py) · [Expected output](check_clock_local.txt)
+
+| Question | Proof |
+| --- | --- |
+| What can one resident do? | [Lab contacts and coin operations](ClockLocalPorts.lean) |
+| Does the carrier finish without a timed measurement? | [Absorption and mean waiting time](ClockLocalAbsorb.lean) · [Gate transport, output and stationary live block](ClockLocalWalk.lean) |
+| Could a private edit of a fixed archive do this? | [Remote invariance and error floor](ClockLocalEdit.lean) |
+| What changes in the joint records? | [Scores, matched axes and hidden copy](ClockLocalScore.lean) · [Leakage and route information](ClockLocalLeak.lean) |
+| Could the final records be stationary anyway? | [Local history, accuracy and preparation gap](ClockLocalHistory.lean) |
+
+Run `python3 studies/formal/check_clock_local.py` from the root with NumPy and SciPy. The check constructs the ten-qubit contact matrices, verifies the reduction of the live generator on each prepared subspace, and compares the distributions with the earlier circuit and a weighted history. The Lean proofs cover the component identities. The lab layout, launch, independent choice, bath and readout are assumptions. The model still uses time in its equation of motion.
+
+## A prediction without a beginning
+
+[Compare the two measurements](../../explainer/index.html#emergence/753) · [Related work](../../explainer/index.html#literature/46) · [Numerical check](check_clock_still.py) · [Expected output](check_clock_still.txt)
+
+| Question | Proof |
+| --- | --- |
+| What selects the state? | [Local penalties and their joint kernel](ClockStillGround.lean) · [Why stationarity alone fails](ClockStillNeutral.lean) |
+| Can the bet work on every trial? | [Five sites and the complete prediction distribution](ClockStillBet.lean) |
+| Can all the earlier answers be recovered? | [Nine qubits, local support and uniqueness](ClockStillModel.lean) · [Basis changes and exact tables](ClockStillRead.lean) |
+| What would a classical prediction change? | [Coherence and measurement disturbance](ClockStillAudit.lean) · [Hidden copy, sign test and limits on a separate memory](ClockStillTests.lean) |
+| Can the resident supply a choice? | [Released constraint and reversible exchange](ClockStillChoice.lean) · [Sharp obstruction for isolated labs](ClockStillLimit.lean) |
+
+Run `python3 studies/formal/check_clock_still.py` with NumPy and SciPy. It independently diagonalizes the local operators, checks the physical supports, compares four complete tables with the circuit and tests the command symmetry. Lean proves the state and readout identities and the bounds. The numerical gaps, sampling plan and physical implementation are separate. The state selection rule, locality graph and readout bases are inputs. No trajectory or preparation method follows from the result.
+
 ## Ring cost
 
 [Open the proof in the reader](../../explainer/index.html#cost) · [Read the derivation](RING_COST.md) · [General Lean statements](RingResult.lean) · [Six stations](RingSixResult.lean)

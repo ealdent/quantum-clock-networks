@@ -188,7 +188,10 @@
     [732, "An isolated cycle"], [733, "Exact cycle scores"],
     [734, "Four distinct dates"], [735, "Two overlap patterns"], [736, "Cycle attenuation"],
     [737, "Stationary four-date law"], [738, "Five distinct dates"],
-    [739, "One duplicated ray"], [740, "Four-input detector"], [741, "Four copies or five dates?"], [742, "Reproduce the table"]
+    [739, "One duplicated ray"], [740, "Four-input detector"], [741, "Four copies or five dates?"], [742, "Reproduce the table"],
+    [743, "Writing and reversing a clock record"],
+    [748, "Operating a clock from inside"],
+    [753, "A prediction without a beginning"]
   ];
   function groups(parts, key) {
     if (key !== "time") return [[null,parts]];
@@ -879,6 +882,9 @@
         <details class="tex"><summary>Markdown and equations</summary>${codeBlock(tex)}</details>
         <p class="caption">${original("studies/formal/" + file,"Complete derivation")} ${link(row.book,"Return to the study guide")}</p>
       </div>`;
+    if (row.book === "time" && n === 743) orderExperiment($(".derivation",detail));
+    if (row.book === "time" && n === 748) localExperiment($(".derivation",detail));
+    if (row.book === "time" && n === 753) stillExperiment($(".derivation",detail));
     $(".page-picker select", detail).onchange = e => location.hash = start + e.target.value;
     wrapMath();
   }

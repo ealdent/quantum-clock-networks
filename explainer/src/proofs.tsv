@@ -2778,6 +2778,28 @@ time	ClockRepeatDateCalendar	3,4,12,13,14	Which four-input schedules strictly im
 time	ClockRepeatDatePhysical	3,4,12,13,14	Does the exact score survive an unknown real start?	Transfer both inequalities to independent stationary pairs.
 time	ClockRepeatDateMinimum	3,4,12,13,14	How many inputs are needed when repetitions are allowed?	Exclude all shorter lists and double one central date.
 time	ClockRepeatDatePeak	3,4,12,13,14	Which clocks attain the sharp four-input maximum?	Combine the schedule criterion with the same two optimal oriented classes.
+time	ClockOrderEcho	11,12	Two-tick writes and reversal, a phase lottery, binary measurement effects and a finite Born sum.	The controlled routes, initialization and clock advance are supplied.
+time	ClockOrderBound	11,12	Sharp 7/4 bound for the stated marginals, contamination and archive limits.	Free interventions and spatial separation cannot be inferred from observed marginals alone.
+time	ClockOrderLink	11,12	Relates the circuit probabilities to both games and derives the score.	An experimental implementation of the gates and measurements.
+time	ClockOrderModel	11,12	Sharp boundary and a shared-bit model reproducing every lab event below it.	The result applies to the stated visibility family and accessible outputs.
+time	ClockOrderPower	11,12	Fixed and tuned detectors, discrimination margins and a random tick challenge.	The statistical design and calibration assumptions need separate checks.
+time	ClockOrderStatic	3,13,14	Stationary encoding of a unitary, unconditional output error and a score above 7/4.	The coupling can encode the whole circuit. The local construction uses different dynamics.
+time	ClockLocalPorts	3,11,12,13,14	Reversible contacts, local command, tick challenge and both paths through the lab registers.	Spatial wiring and independent preparation of commands.
+time	ClockLocalAbsorb	3,11,12,13,14	Survival, eventual absorption and exact mean waiting time on a path of any length.	The one-way drain and the time parameter are supplied.
+time	ClockLocalWalk	3,11,12,13,14	Moving basis, jump statistics, finite margin and absence of a stationary live block.	The contact unitaries and master equation are model inputs.
+time	ClockLocalEdit	3,11,12	Remote invariance, a sharp 12 percentage point error bound and chance success with a fresh coin.	A later contact or conditional archive lies outside the exclusion.
+time	ClockLocalScore	3,11,12	Unconditional four-party law, optimal margins, hidden tags and a 62% prediction with one preparation.	The assumptions underlying the order bound need independent checks.
+time	ClockLocalLeak	3,11,12	Sharp tradeoff between visibility and information in a discarded record.	Normalized pure branch records in a shared basis.
+time	ClockLocalHistory	3,11,12,13,14	Local stationary histories, arbitrary accuracy with idle sites and a preparation gap.	State preparation and the live capture process are distinct.
+time	ClockStillGround	3,11,12,13,14	Hermitian local projectors, energy identity, kernel and connectivity criterion for signed flips.	Zero energy is a physical restriction on admissible states.
+time	ClockStillModel	3,11,12,13,14	Nine qubits, support at most five, consistency and unique ground ray.	The contact graph and dependence of the signs are supplied.
+time	ClockStillChoice	3,11,12,13,14	Free and pinned command spaces and a reversible exchange commuting with the released law.	The exchange reaches Charlie’s qubit and specifies no direction of change.
+time	ClockStillRead	3,11,12	Four basis changes, exact joint probabilities, 74% and 98% agreement and the 62% prediction.	The two lab questions are recorded labels.
+time	ClockStillAudit	3,11,12	Signed flip measurement, coherence bound, branch weight and energy cost of an ordinary read.	Uses the projective measurement rule.
+time	ClockStillTests	3,11,12	Complementary tests separate a hidden tick copy from loss of prediction coherence. A separate memory factors from the unique ground state.	Known observables and separate specimens are required for the tests. Exact support is needed for factorization.
+time	ClockStillLimit	3,11,12	Sharp half-distance obstruction with independent questions and a matching shared-coin model.	Requires isolation of each sender from the recipient and Bob jointly.
+time	ClockStillNeutral	3,11,12	A maximally mixed stationary state gives chance predictions for a remote event.	Fixed orthonormal readouts, with no ground-space assumption.
+time	ClockStillBet	3,11,12	Five qubits with local constraints, direct joint Born probabilities and 62% wins on all trials.	This smaller model omits both lab questions and answers.
 time	ClockPassageBasis	3,11,12	Constructs two flat readers, verifies their different composition laws and bounds the error of a single step for three switch dates.	The metric argument assumes a contractive step and calibrated test states.
 time	ClockPassageJoint	3,11,12	Connects both readers to the paired encoding, uniform reports, two reversible records and paired return.	The reading and the subsequent undo are supplied operations.
 time	ClockPassageSector	3,11,12	Finds the sharp tradeoff between staying in the original matched subspace and verifying a phase report, with attaining isometries.	The reader acts locally on the clock. It need not conserve energy.

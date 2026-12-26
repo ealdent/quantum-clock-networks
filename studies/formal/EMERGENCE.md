@@ -16122,3 +16122,573 @@ Each $A_{gh}$ counts the basis strings on which the two permutations agree. The 
 For the five indicated dates in dimension six, this divides a space of dimension $6^5=7776$ into 252 blocks. It gives $0.5667659649$, matching the much smaller $120$ by $120$ calculation. The two routes agree on ten schedules across dimensions two, three and six, including cases with singular $A$. Both use Schur–Weyl duality. This is a numerical test, with no exact five-port optimum asserted.
 
 **Files** [check_clock_delay.py](check_clock_delay.py)
+
+## 743. Does writing the order make it permanent?
+
+Send one bit through two labs in a quantum superposition of both routes. At lab 1, a two-tick clock says **early** or **late**. Copy that reading into a memory and a second register. Now reverse both copying operations. Does interference between the routes come back?
+
+### What would the answer tell us?
+
+Try **Keep both copies** and **Undo both copies** above. If a copy contains the route, the alternatives cannot interfere in the final detector. Undoing the interaction brings that interference back in standard quantum mechanics. A test of time generation needs a prediction beyond this familiar effect.
+
+The [three-lab puzzle](../../explainer/index.html#overview) lets a clock reveal a ranking even in equilibrium. Here the labs must also pass fresh messages. A second test checks whether the two possible routes can still interfere. Add the two success probabilities. Under [explicit assumptions](../../explainer/index.html#emergence/744), a device that picks the labs' order in advance can score at most **1.75 out of 2**.
+
+* **A preassigned order** must respect that ceiling even if no clock record is made. A score above it on bypass rules out this explanation under those assumptions.
+* **A reversible record** can be perfectly readable while it exists. Leaving either copy behind gives 1.6768 in the ideal circuit. Undoing both gives 1.8536, just like bypass.
+* **An irreversible commitment at the write** is a testable extra rule. Suppose the first readable copy destroys all coherence between different ticks, even in a sealed device. Undoing both now gives 1.6768. Recovery above the ceiling would contradict this rule in the specified circuit.
+
+These are predictions. The last rule is one possible meaning of creating a definite order. A theory that says time begins at measurement but changes no probabilities has no separate signature here. Even [a stationary system can exceed 1.75](../../explainer/index.html#emergence/747).
+
+### What gets reversed?
+
+Use a control qubit $D$. Its zero branch routes the target through lab 1 then lab 2. Its one branch swaps those visits. The clock $C$ starts at zero and flips once between the slots in either route. Only lab 1 performs the two controlled flips $C\to M$ then $M\to W$. Both memories start at zero. The [stored bits](../../explainer/index.html#proof/ClockNetwork.OrderEcho.readable) are 00 on the early route and 11 on the late route. The second memory has no direct wire from the clock.
+
+Run the inverse gates in reverse order during that same visit. The [inverse works on every register input](../../explainer/index.html#proof/ClockNetwork.OrderEcho.inverse_on_all_inputs). The clock itself finishes at one on both routes. [Clearing just the first memory](../../explainer/index.html#proof/ClockNetwork.OrderEcho.endpoint) leaves the route in the other. Resetting a bit by dumping its value into the environment would leave another copy.
+
+On separate runs, [randomly skip the tick](../../explainer/index.html#emergence/746) while keeping both visits. A device that copied a route label in advance now makes mistakes. An ideal clock follows that change on every trial.
+
+Check the copies on separate calibration runs. During reversal trials **nobody reads out a copy**. The operation being tested is a reversible measurement interaction, often called a premeasurement. This design cannot test a claim triggered only by conscious observation, a macroscopic permanent record or an actual irreversible readout.
+
+[Remove the external schedule](../../explainer/index.html#emergence/748) · [How the score works](../../explainer/index.html#emergence/744) · [Challenge the clock](../../explainer/index.html#emergence/746) · [Run the circuit check](../../explainer/index.html#check/time/check_clock_order_echo) · [Experiments and earlier theory](../../explainer/index.html#literature/44)
+
+**Files** [ClockOrderEcho.lean](ClockOrderEcho.lean) · [check_clock_order_echo.py](check_clock_order_echo.py)
+
+## 744. Two tests for a preassigned order
+
+The first test rewards passing a message in the right direction. The second rewards preserving quantum interference. A preassigned order can do well on either one. Its [combined limit](../../explainer/index.html#proof/ClockNetwork.OrderBound.definite_order) is the order inequality of [van der Lugt, Barrett and Chiribella](../../explainer/index.html#literature/44).
+
+### The four participants
+
+Prepare Bob's qubit $B$ and the route control $D$ in $(|00\rangle+|11\rangle)/\sqrt2$. The target starts at zero. Each lab swaps it with a register containing its independent input bit $x_i$. The register keeps the incoming bit $a_i$. The [second visitor receives the first visitor's input](../../explainer/index.html#proof/ClockNetwork.OrderEcho.messages). Lab 1 also has the [clock hardware](../../explainer/index.html#emergence/743).
+
+Bob is spacelike separated from both labs and Charlie. Charlie receives the route control after both labs. Bob chooses $Z$ for $y=0$ or $X$ for $y=1$. Charlie chooses $rZ+(-1)^z sX$ with $r,s\ge 0$ and $r^2+s^2=1$. Report eigenvalue $+1$ as bit 0 and $-1$ as bit 1, giving $b,c$. The standard choice is $r=s=1/\sqrt2$.
+
+An eight-qubit processor can emulate this logic with two controlled swap networks, a tick flip and local basis rotations. That checks the predicted tables with a supplied gate schedule. A test of the spacetime assumptions instead needs physically separated stations, an independently switched clock, equal delays, and a way to exclude extra communication during each lab's possible visits. A processor simulation cannot supply that evidence.
+
+Choose the four settings $x_1,x_2,y,z$ independently and uniformly. Average over every unspecified setting. Define
+
+$$
+\begin{aligned}
+ G &= P(b=0,a_2=x_1\mid y=0)\\
+   &\quad + P(b=1,a_1=x_2\mid y=0),\\
+ H &= P(b\mathbin{\oplus}c=yz\mid x_1=x_2=0),\\
+ S &= G+H.
+\end{aligned}
+$$
+
+Bob's bit chooses which message counts. Both values count. On the zero-input trials neither lab leaves a distinguishing payload, so Bob and Charlie play the binary CHSH game. Selection is by **settings only**. A trial can contribute to both terms. No missing report, wrong bit or awkward clock value may be discarded.
+
+### Why 1.75?
+
+Suppose one setting-independent lottery picks the order for both tests. Within each order Bob and Charlie cannot signal to each other on the Bell settings. Bob's marginal is independent of the labs' settings and Charlie's choice. The earlier lab's answer **jointly with Bob's** cannot depend on the later input. These are constraints inside each hidden sector. Checking observed marginals alone cannot establish them. The [Lean definition](../../explainer/index.html#source/studies/formal/ClockOrderBound.lean) uses just the needed marginals.
+
+In one sector let $q$ be the probability that Bob asks for a message backwards. That guess is [right half the time](../../explainer/index.html#proof/ClockNetwork.OrderBound.backward), so $G\le 1-q/2$. Adding four nonnegative losses gives [the complementary bound](../../explainer/index.html#proof/ClockNetwork.OrderBound.chsh_identity) $H\le 3/4+q/2$. Add and average over the orders. A [simple relay](../../explainer/index.html#proof/ClockNetwork.OrderBound.sharp) attains $7/4$. If an exceptional fraction $\delta$ with the same weight at every setting may instead score up to two, then [at least](../../explainer/index.html#proof/ClockNetwork.OrderBound.exceptional_fraction) $4(S-7/4)$ of the weight must be exceptional whenever the bound is exceeded.
+
+### What the clock predicts
+
+Let $v$ be the real multiplier of the off-diagonal route blocks after discarding unused registers. We consider $0\le v\le1$. Orthogonal leftover copies give zero. A clean reversal gives one. [Tracing the tags](../../explainer/index.html#proof/ClockNetwork.OrderEcho.trace_rule) gives the same factor on both cross terms. In the [finite Born sum](../../explainer/index.html#source/studies/formal/ClockOrderEcho.lean), each pair of routes contributes half its multiplier times the two local measurement entries, provided their final target and lab records agree and the requested lab event holds. The tags never suppress a diagonal term. The [marginals](../../explainer/index.html#proof/ClockNetwork.OrderLink.h_law) give
+
+$$
+\begin{aligned}
+ G &= 1,\\
+ H &= \tfrac12+(r+vs)/4,\\
+ S &= \tfrac32+(r+vs)/4.
+\end{aligned}
+$$
+
+The [link to the game](../../explainer/index.html#proof/ClockNetwork.OrderLink.score_eq) and [formula](../../explainer/index.html#proof/ClockNetwork.OrderEcho.prediction) are checked in Lean. The independent [eight-qubit calculation](../../explainer/index.html#check/time/check_clock_order_echo) uses gate permutations and numerical eigenspaces. It checks all 256 conditional table entries per arm. Only the cells with $x_1=x_2=0$ and $y=1$ change between ideal bypass and a retained record.
+
+**Files** [ClockOrderBound.lean](ClockOrderBound.lean) · [ClockOrderLink.lean](ClockOrderLink.lean)
+
+## 745. When can an ordinary relay imitate every answer?
+
+At the standard detector angles, losing enough coherence makes the entire table reproducible by a definite order. No better analysis of those same observations can fix that. Changing the detector settings can.
+
+### The exact boundary for this family
+
+For nonnegative $r,s,v$ in the [circuit model](../../explainer/index.html#emergence/744), the [boundary](../../explainer/index.html#proof/ClockNetwork.OrderModel.threshold) is $r+vs=1$. Above it the inequality excludes a preassigned order. At or below it, here is an explicit competing experiment.
+
+1. Draw independent fair bits $d,k$. Give Bob both. Route the target in the order $d$ and let the labs exchange bits as before. Bob returns $d$ for $y=0$ and $k$ otherwise.
+2. Charlie may receive both lab settings, the shared bits and his setting $z$. With probability $r$ he says $d$. If both lab inputs are zero, reserve a further probability $vs$ for $k\mathbin{\oplus}z$. Use a fresh fair coin for the remaining probability, including the unused allocation on other inputs.
+3. The [weights are valid](../../explainer/index.html#proof/ClockNetwork.OrderModel.coin_law) precisely where required. The [mixture](../../explainer/index.html#proof/ClockNetwork.OrderModel.split_game) has the stipulated one-way behaviour. Charlie's extra access to the lab settings is allowed in this rival class. Bob exchanges no message with anyone.
+
+[Lean proves equality](../../explainer/index.html#proof/ClockNetwork.OrderModel.reproduce) for every setting, both outside answers and **any event** on the lab replies. This includes outcomes that never enter the score. The result concerns the four-party table. A new setting or access to an additional register poses a different identification problem.
+
+### Detecting a weak remnant
+
+With $r=s=1/\sqrt2$ the relay works through [visibility $\sqrt2-1$](../../explainer/index.html#proof/ClockNetwork.OrderPower.fixed_axes), about 41.42%. At 25% the fixed test scores 1.7210. Choose instead
+
+$$
+ (r,s)=\frac{(1,v)}{\sqrt{1+v^2}},\qquad S=\frac32+\frac{\sqrt{1+v^2}}4.
+$$
+
+This [attains the best score](../../explainer/index.html#proof/ClockNetwork.OrderPower.tuned) within the [specified symmetric family](../../explainer/index.html#proof/ClockNetwork.OrderPower.ceiling). At 25% it gives 1.7577. Every positive visibility works in the population limit. The excess is only about $v^2/8$ near zero. Set the angle from an independent pilot and freeze it before scoring fresh trials. For a direct comparison between arms use the **same** frozen angles. Changes to the message accuracy, populations or phase require new analysis.
+
+**Files** [ClockOrderModel.lean](ClockOrderModel.lean)
+
+## 746. Was it the tick, a hidden copy or ordinary noise?
+
+A record of the route written before the clock even ticks can pass the normal calibration. The proposed control changes the tick independently of the route.
+
+### Challenge a prewritten record
+
+On separate **keep** trials set Bob to $Z$. In the gap between visits use a fresh, private fair bit $k$ to apply $X^k$ to the clock. Hold both slots, the route, delays and other interactions fixed. Read the second memory $W$. Score one for $W=kb$ and zero otherwise. The ideal clock [scores 100%](../../explainer/index.html#proof/ClockNetwork.OrderPower.challenge). A prewritten route bit agrees on every ordinary tick trial and scores only 75% over the challenge.
+
+More generally let $P_k(b,w)$ be the joint distribution at each setting. For fair $b$ in each group the [bound](../../explainer/index.html#proof/ClockNetwork.OrderPower.challenge_bound) is
+
+$$
+ P(W=kb)\le \tfrac34 + \tfrac12 [P_0(1,0)-P_1(1,0)].
+$$
+
+The correction vanishes for any **jointly** prewritten pair independent of $k$. If Bob is biased, compare that joint cell directly against zero difference. Block any other path from the challenge to the witness. A wire carrying $k$ could fake success. This test certifies sensitivity to a fresh input with a supplied location between visits. A conventional clock can pass. It is a calibration across trials, never a surviving receipt for an individual reversal.
+
+A genuinely surviving classical archive imposes a further limit. On the Bell settings suppose its bit has setting-independent weights and each conditional Bob–Charlie table is nonsignalling. Its error in predicting Bob's $Z$ answer is [at least](../../explainer/index.html#proof/ClockNetwork.OrderBound.archive_error) $2(S-7/4)$, or 20.71% at the ideal coherent score. A witness that still reveals the route perfectly cannot coexist with that score under these conditions.
+
+### How to falsify a specific onset rule
+
+Randomly interleave bypass, keep, clear only the first copy, undo both, and undo after a known random phase flip. Match the time spent in the device. Repeat with the clock held fixed. On hold runs both routes write 00. A loss on those runs points to an effect other than distinguishing the ticks. Independently check each route, both memory writes and both inverse gates. Read leakage, phase stability and detector efficiency on calibration runs. No calibration proves the absence of hidden copies.
+
+Suppose a readable record causes complete dephasing with probability $p$. This rule acts **during storage**, before any reversal. With matched baseline visibility $u$, the [predicted loss](../../explainer/index.html#proof/ClockNetwork.OrderPower.echo_loss) from bypass to full reversal is $usp/4$. With $u=1$ at the standard angles the competing endpoint predictions for that difference are zero and 0.1768. If each predicted difference has total error radius $\epsilon$, the intervals are [disjoint exactly when](../../explainer/index.html#proof/ClockNetwork.OrderPower.separable) $us/4>2\epsilon$. This budget must cover statistical uncertainty and hardware mismatch. The bypass alone cannot determine that mismatch.
+
+There is a hard ambiguity. An uncontrolled phase flip on the written memory with probability $p/2$ gives [the same density matrix](../../explainer/index.html#proof/ClockNetwork.OrderEcho.phase_lottery) as the proposed rule, even with an entangled spectator. No later detector on those systems can tell the causes apart. Recovering the interference rules out complete irreversible loss at the specified write under the model. Losing it is insufficient to identify what happened. A known phase lottery is a positive control. Retaining its random key would give access to a different experiment.
+
+### A prespecified decision rule
+
+For a simple conservative design, use independent identically distributed trials with private uniform settings and fixed sample counts per arm. Report all setting counts, failures and full tables. Define a local default bit for every missing output before starting. Estimate $S$ by the mean of $2$ times the indicator of a message win **and** $y=0$, plus $4$ times the indicator of a Bell win **and** $x_1=x_2=0$. This variable lies in $[0,6]$ and has expectation $S$. Trials outside both tests count as zero.
+
+For $m$ planned score estimates with $n$ trials each, a simultaneous two-sided radius is $6\sqrt{\log(2m/\alpha)/(2n)}$ by [Hoeffding's inequality](../../explainer/index.html#literature/10) and a union bound. For example, two arms with 100,000 trials each at 95% confidence give about 0.0281 per score, or 0.0562 for the difference, before systematic error. Use a lower bound above 1.75 to reject the definite-order class. Test the reversal loss separately against the two predictions. If neither fits, revisit the model. If both fit, the test is inconclusive. This statistical prescription is a written calculation. Drift, device memory, setting leakage and postselection can invalidate it.
+
+**Files** [ClockOrderPower.lean](ClockOrderPower.lean)
+
+## 747. A stationary system can also cross the line
+
+A score above 1.75 excludes the stated lottery over lab orders. Could it establish that something started time? There are two counterexamples.
+
+First, the [circuit itself](../../explainer/index.html#check/time/check_clock_order_echo) uses two existing slots, a clock advance, initialized memories and a rule for routing lab operations. It runs in ordinary time. Treating each lab as a single event is an additional assumption when its components can act in either slot.
+
+Second, even a **stationary** description can approximate the whole set of output tables, with no trials discarded, if its interaction may encode the entire circuit. Here is a small version of a [weighted history construction](../../explainer/index.html#literature/44).
+
+### One fixed law
+
+Let $U$ be the unitary of the whole device, including controlled choices of arm, input settings, readout bases and any ancillas. Preserve a copy of each program label. An unread measurement can be implemented by correlating another register and ignoring it. All of this is a modelling input. For two orthogonal flag sectors with amplitudes $a,b$, define
+
+$$
+\begin{aligned}
+ L(a,b)&=b-tUa,\\
+ H&=L^\dagger L,\\
+ \Psi_x&=\frac{(x,tUx)}{\sqrt{1+t^2}}.
+\end{aligned}
+$$
+
+For any unit input $x$ and real $t$, the [Gram identity](../../explainer/index.html#proof/ClockNetwork.OrderStatic.gram) gives positive energy or zero. The [zero-energy states](../../explainer/index.html#proof/ClockNetwork.OrderStatic.kernel) are exactly the pairs with $b=tUa$. Hence $\Psi_x$ is stationary. No act of evolving from one flag value to the other is required. This also works block by block for a classical mixture of independently chosen program labels.
+
+Measure the same output event on both sectors, ignore the flag and count **every** trial. For a projector $P$ the [Born probability](../../explainer/index.html#proof/ClockNetwork.OrderStatic.all_trials) is
+
+$$
+ \frac{\|Px\|^2+t^2\|PUx\|^2}{1+t^2}.
+$$
+
+For each fixed setting, this changes the probability of any output event by [at most](../../explainer/index.html#proof/ClockNetwork.OrderStatic.distance) $1/(1+t^2)$ relative to the circuit, uniformly over events. One $t$ reaches [any positive tolerance](../../explainer/index.html#proof/ClockNetwork.OrderStatic.arbitrary_accuracy). The flag weights are independent of the program. At $t=5$ even an input sector scoring zero leaves at least $(25/26)(3/2+\sqrt2/4)>1.75$ in the coherent arm. [Lean checks the violation](../../explainer/index.html#proof/ClockNetwork.OrderStatic.stationary_violation) for every nonnegative input score. The same weights retain at least $25/26$ of a perfect tick challenge score.
+
+### Where order entered
+
+This rival pays for the match by putting the entire programmed transformation in one possibly nonlocal coupling. It supplies an input sector and a large output weight. Reading a setting sector in that state does not implement a fresh choice by a resident lab. Lean proves the abstract unitary construction and score bound. Encoding the physical apparatus and its spatial separation in $U$ is a separate assumption. No claim of a local autonomous implementation follows.
+
+[The next experiment](../../explainer/index.html#emergence/748) removes the global gate and the timed pulses. A local command can change the records. A [local stationary imitation](../../explainer/index.html#emergence/752) explains why observing those records alone still leaves the question open.
+
+[Return to the experiment](../../explainer/index.html#emergence/743) · [Internal observer](../../explainer/index.html#internal-observer) · [Two displays](../../explainer/index.html#case/observer-arrow/8)
+
+**Files** [ClockOrderStatic.lean](ClockOrderStatic.lean)
+
+## 748. Can a lab run the test from inside?
+
+Change one bit in lab 1. Nobody tells the labs when to operate or when to read a clock. Two other detectors now agree on **98%** of the test trials instead of **74%**. Neither detector changes its own frequency of zeros. The difference is visible only when their records meet. These are predictions for a proposed device.
+
+Try **Use a fair coin**. Now the device can start the same way on every trial. A local qubit tells the lab whether to keep or undo its second copy of the clock reading. Can that qubit [predict agreement](../../explainer/index.html#emergence/750) better than chance? Try leaving a hidden copy behind.
+
+### A local instruction
+
+Imagine a carrier that can reach the same workbench by two paths. On one it visits lab 1 first, on the other it visits lab 2 first. It carries a target bit and a clock bit $C$ initially zero. The two paths must remain coherent. Use the [four participants](../../explainer/index.html#emergence/744) with the same independent inputs, the same entangled route and Bob qubits, and a common exit at Charlie.
+
+Lab 1 owns two blank memories $M,W$, a qubit $Q$ prepared in $|+\rangle$ and a command bit $R$. **Replace just $R$** with a private 0 or 1, independently of the prepared apparatus. Leave its value in place. A resident actuator reads it at the same contact on every visit. Even if the carrier arrives in a superposition of different arrival times there is no pulse to time.
+
+Each path has [14 links](../../explainer/index.html#proof/ClockNetwork.LocalPorts.matched). The following is a map of neighbours. All the links are on at once.
+
+* **At lab 1**, swap the target with the lab input, copy $C$ to $M$, then $M$ to the witness $W$ by controlled flips. At the fourth link apply a sign change $Z^R$ to $Q$ followed by a Hadamard. The [resulting bit](../../explainer/index.html#proof/ClockNetwork.LocalPorts.command) is $q=R$. For $q=1$ repeat the flip from $M$ to $W$. Finally repeat the flip from $C$ to $M$.
+* **At lab 2**, swap the target with its own input and traverse five idle links to match the length. Either lab can be the first stop.
+* **At the hub between stops**, apply a Hadamard to a blank qubit $K$ and use it to flip $C$. This is the [tick challenge](../../explainer/index.html#emergence/746) built into the route. The tick bit $k$ is fair. Nobody has to decide when to skip a tick.
+
+Equivalently, leave $R=0$ and supply $|+\rangle$ or $|-\rangle$ at $Q$. These preparations differ only in relative phase. A third preparation $|0\rangle$ gives a fair choice at the contact. The coins remain quantum registers. They can be ignored at the end. No intermediate measurement, selection on a coin, or appeal to an observer outside the device is required.
+
+The [exit law](../../explainer/index.html#proof/ClockNetwork.LocalPorts.output_law) for route bit $d$ is
+
+$$
+ C=k,\qquad M=0,\qquad W=kd(1-q).
+$$
+
+Lab 1 has cleared its first copy in both arms. The second copy distinguishes the routes only when the clock ticked and the command was **keep**. The test of a readable record refers to the register during the visit. Nobody is asked to see a bit and then forget it.
+
+### What the law has to know
+
+Use one reversible decoder and a small, read-only symbol at each contact. A symbol selects a swap, controlled flip, coin operation or idle. The decoder is the same for any arrangement of symbols. A contact can be changed by replacing local program data. The [permutation part](../../explainer/index.html#proof/ClockNetwork.LocalPorts.programmable) preserves its symbol. Neither [lab 1](../../explainer/index.html#proof/ClockNetwork.LocalPorts.station_one) nor [lab 2](../../explainer/index.html#proof/ClockNetwork.LocalPorts.station_two) consults the other's registers. A backwards hop applies the inverse contact, including [reversing the order](../../explainer/index.html#proof/ClockNetwork.LocalPorts.undo_command) of the two coin operations.
+
+This removes the [whole-circuit interaction](../../explainer/index.html#emergence/747). It still takes **a prepared layout**. The route geometry, port contents and a source at one end encode an order of encounters. Demanding that no part of the initial conditions or wiring specify the experiment would be a stronger problem.
+
+[How it finishes](../../explainer/index.html#emergence/749) · [What to count](../../explainer/index.html#emergence/750) · [Run the numerical check](../../explainer/index.html#check/time/check_clock_local) · [Related experiments and models](../../explainer/index.html#literature/45)
+
+**Files** [ClockLocalPorts.lean](ClockLocalPorts.lean) · [check_clock_local.py](check_clock_local.py)
+
+## 749. Who decides when to stop?
+
+A common exit catches the carrier. Nobody samples it at a chosen instant. In this model it arrives with probability one, even though the carrier can hop backwards and undo its own work.
+
+### A machine with every link always on
+
+Number the 15 positions from 0 to 14. Each has two rail modes $d=0,1$. Put positions 0, 6, 7, 8 and 14 at the hub. On each rail put positions 1 through 5 at its first lab and 9 through 13 at its second. The two passes through a given lab share its actual registers. A boundary link connects the hub to the adjacent lab. The route is a mode of the carrier. The two rails and the exit bath must leave no incidental trace of which path was used.
+
+Let $U_j$ describe the contact from $j$ to $j+1$. It is the direct sum of the two rail operations. Physically these are separate hopping terms, each touching only its own adjacent modes and local registers. For a local symbol $g$ the rule uses the corresponding block of $\sum_g |g\rangle\langle g|\otimes V_g$. Bob's system never couples to the walk. This is locality on a graph. It supplies no proof of spacelike separation.
+
+In units with hopping amplitude and $\hbar$ equal to one, use the time-independent Hamiltonian and one jump
+
+$$
+\begin{aligned}
+ T_j&=|j+1\rangle\langle j|\otimes U_j,\\
+ H&=\sum_{j=0}^{13}(T_j+T_j^\dagger),\\
+ J&=\sqrt2\,|\mathrm{done}\rangle\langle14|\otimes I .
+\end{aligned}
+$$
+
+The output has no return link. Use the Markov master equation with Hamiltonian $H$ and dissipator $J\rho J^\dagger-\{J^\dagger J,\rho\}/2$. **One** jump means the bath cannot distinguish the two rails. Two separate detectors that announce which rail arrived would ruin the test. The dissipative law, the ready source and a blank latch are assumptions with a direction already built in.
+
+### Why wandering does not spoil the answer
+
+Write $V_0=I$ and $V_{j+1}=U_j V_j$. This product is for the calculation alone. Starting from input $x$ at position zero, describe the unabsorbed amplitude at position $j$ by $(-i)^j a_j V_j x$. On each edge, [forward](../../explainer/index.html#proof/ClockNetwork.LocalWalk.towards) and [backward](../../explainer/index.html#proof/ClockNetwork.LocalWalk.back) terms reduce to plus and minus the adjacent amplitude. Thus with $L$ the shift towards the exit and $n=14$,
+
+$$
+\begin{aligned}
+ A&=L-L^\top-|n\rangle\langle n|,\\
+ R(t)&=\exp(tA),\quad a=R(t)e_0,\\
+ S_{\mathrm{live}}(t)&=\sum_{j=0}^n a_j^2 .
+\end{aligned}
+$$
+
+The [surviving mass](../../explainer/index.html#proof/ClockNetwork.LocalWalk.mass) is independent of the settings. The [rate of loss](../../explainer/index.html#proof/ClockNetwork.LocalAbsorb.loss) is $2a_n^2$. At every possible capture the output is the same $V_n x$ up to scalar. For a projector $P$, the [integrated probability](../../explainer/index.html#proof/ClockNetwork.LocalWalk.accumulated) of capture with that outcome by $t$ is
+
+$$
+ (1-S_{\mathrm{live}}(t))\,\|P V_n x\|^2 .
+$$
+
+For any path length, put $F=\|R(t)(I+L^\top)\|_F^2$, the sum of squared matrix entries. Its initial value is $2n+1$ and its [derivative](../../explainer/index.html#proof/ClockNetwork.LocalAbsorb.spent) is $-2S_{\mathrm{live}}$. Since survival decreases, it is [at most](../../explainer/index.html#proof/ClockNetwork.LocalAbsorb.tail) $(2n+1)/(2t)$ for $t>0$. Hence [eventual capture](../../explainer/index.html#proof/ClockNetwork.LocalAbsorb.drains) is certain. All [matrix entries decay](../../explainer/index.html#proof/ClockNetwork.LocalAbsorb.columns), so $F$ tends to zero too. The [exact mean wait](../../explainer/index.html#proof/ClockNetwork.LocalAbsorb.mean) is $n+1/2$, here **14.5**. No component needs this number.
+
+### Getting the reports home
+
+Let Charlie's fixed local detector read the captured mode. Bob's setting and measurement can operate independently since they commute with the walk. Seal each detector's answer before collecting reports. The done latch can send a classical pulse down each adjacent return wire. At a lab it enables copying the frozen swap output into a report. A one-way transfer at any fixed positive rate per enabled link suffices on a finite wire. The collector compares reports only once all are present. No return wire can influence a detector or select runs. This readout design and the passage from the master equation to its live block are physical modelling arguments. Lean checks the edge identities, live flow and integrated flux. The [simulation](../../explainer/index.html#check/time/check_clock_local) checks the full 15,360-dimensional live generator on the prepared subspaces.
+
+**Files** [ClockLocalAbsorb.lean](ClockLocalAbsorb.lean) · [ClockLocalWalk.lean](ClockLocalWalk.lean)
+
+## 750. What counts as an intervention?
+
+A resident can ask a sharper question than “which lab went first?” If I change only my own command, will two sealed records elsewhere agree more often? We can test that prediction without ever sorting the trials by which path the carrier took.
+
+### One preparation, one prediction per trial
+
+Choose **Use a fair coin** in the [local experiment](../../explainer/index.html#emergence/748). Leave the command at zero and start the resident qubit at zero on every run. Both lab inputs are zero. Bob measures $X$ and Charlie measures $(7Z+24X)/25$. Only when the carrier meets the fourth link at lab 1, after writing both copies, does the Hadamard split the resident qubit. Keep that qubit as the prediction. No operator needs to alternate settings or inspect it in flight.
+
+* For erase ($q=1$), predict that the two detectors agree.
+* For keep ($q=0$), predict that the two detectors disagree.
+
+Compare the three bits when the reports meet. Count each trial once. The [reversible prediction](../../explainer/index.html#proof/ClockNetwork.LocalScore.contrast_all) is **62% correct**, half of 98% plus half of 26%. An extra inaccessible copy of the written tick gives **50%**. With 1,000 independent trials a two-sided 95% Hoeffding radius for this single fraction is about 4.3 percentage points, before systematic error. Prespecify any missing report as a loss and budget for the resulting bias.
+
+Why require a **private** coin? If each outcome has quantum effect $I/2$ on the entire incoming state, it is fair on every input. With no subsequent contact to the remote records, each outcome then carries [exactly half of every remote event](../../explainer/index.html#proof/ClockNetwork.LocalEdit.fresh), even with prior entanglement. The prediction succeeds [exactly half the time](../../explainer/index.html#proof/ClockNetwork.LocalEdit.chance). In the walk the prediction controls a subsequent contact, so this restriction no longer applies.
+
+Observed fairness alone is insufficient. A [fixed archive](../../explainer/index.html#proof/ClockNetwork.LocalScore.archived) of 100 equally weighted entries can pair 50 keep labels with 37 matches and 13 mismatches, and 50 erase labels with 49 matches and one mismatch. It wins 62 times too. Give Bob an independent fair bit and set Charlie's bit by the stored match indicator. Even the individual detector frequencies look right. This is why we also want an independent replacement test.
+
+### Check the effect of a local replacement
+
+Use two ensembles with the same source state and independent local replacements of $R$. Choose the commands privately and randomly across repetitions. Specify the switch and readout wiring in advance. Leave the setting generators and the initial state of everything else alone. In a dedicated test fix both lab inputs at zero. Bob measures $X$ and Charlie measures $(7Z+24X)/25$. Count **every** pair of answers in each preparation, including both tick values. The observers can compare the two records later. Neither needs a timestamp.
+
+The prediction is 74% agreement for keep and 98% for erase. Both [individual outputs](../../explainer/index.html#proof/ClockNetwork.LocalScore.individual) stay fair. These numbers concern the joint output of two systems outside the command register. Charlie can be influenced by subsequent contacts. There is no signal to Bob.
+
+Suppose instead the entire remote record already exists in a common state $\rho$. Allow any local trace-preserving quantum operation on the observer's share, then **no further contact** to the detectors. This includes replacing a qubit, measuring and forgetting the outcome, or using a private ancilla. Summing over all outcomes leaves the [remote state unchanged](../../explainer/index.html#proof/ClockNetwork.LocalEdit.no_signal). Every fixed remote event then has one probability for both commands. Even the [best single number](../../explainer/index.html#proof/ClockNetwork.LocalEdit.midpoint), 86%, [misses by at least 12 percentage points](../../explainer/index.html#proof/ClockNetwork.LocalEdit.imitation) in one arm.
+
+This bound does not cover sorting an archive by a **correlated** command label. That can give different conditional frequencies for free. It matters that the command is an independent replacement, that all trials are counted and that the event definition and detector settings stay fixed. Those conditions need evidence from the apparatus. An output table cannot establish them.
+
+### Then test the order model
+
+In a second series randomize all four settings uniformly and independently of the command. Use the [message and Bell games](../../explainer/index.html#emergence/744) with Charlie's two axes $rZ\pm sX$, where $r=7/25$ and $s=24/25$. Both games use the same preparation. The ceiling of 1.75 assumes a setting-independent mixture of definite orders, the joint restrictions on receiving future inputs and the stated nonsignalling conditions within each order. A device with long random transit times cannot guarantee spacelike separation just from a wiring diagram. Treat the score here as a model comparison.
+
+Write $p=P(q=1)$, the erase probability. When $k=0$ both routes write zero. When $k=1$ only the erase branch restores full interference. Ignoring both orthogonal coin registers gives the [whole four-party distribution](../../explainer/index.html#proof/ClockNetwork.LocalScore.table) of the earlier experiment at visibility $v=(1+p)/2$. Thus the message success is one and the [two predictions](../../explainer/index.html#proof/ClockNetwork.LocalScore.response) are
+
+$$
+\begin{aligned}
+ S&=1.69+0.12p,\\
+ P_{\mathrm{agree}}&=0.74+0.24p .
+\end{aligned}
+$$
+
+Keep, fair and erase score **1.69, 1.75 and 1.81**. Up to and including $p=1/2$, a [definite-order simulation](../../explainer/index.html#emergence/745) matches all four participants' answers. Above that [boundary](../../explainer/index.html#proof/ClockNetwork.LocalScore.straddle) it cannot. This statement leaves out the private coin registers. The fixed axes [maximize the smaller margin](../../explainer/index.html#proof/ClockNetwork.LocalScore.optimal) on the two sides, 0.06. With the original 45-degree axes **both** arms exceed 1.75. Changing the detector can change a verdict about these statistics without changing anything in the labs.
+
+### What would falsify a rule about time?
+
+Suppose every distinguishable tick written to $W$ leaves a permanent inaccessible copy. Model it by a spare tag on the write link, untouched by the deliberate undo. A backwards traversal still inverts the entire link. For real tag overlap $u$ the [output law](../../explainer/index.html#proof/ClockNetwork.LocalScore.tagged_table) replaces $p$ by $pu$. Full distinguishability [fixes both arms](../../explainer/index.html#proof/ClockNetwork.LocalScore.irreversible) at 1.69 and 74%. Recovery in the erase arm contradicts that specific rule. Ordinary leakage has the same effect as the tag. A continuous measurement that changes the motion would require a different generator.
+
+Use the [fixed-sample design](../../explainer/index.html#emergence/746) for both scores. For the separate agreement test, 1,000 independent pairs per arm give a simultaneous 95% Hoeffding radius of about 4.7 percentage points per arm. Add known systematic uncertainties. A positive lower bound for the difference rejects the unchanged-record model under the intervention assumptions. Test the two absolute levels too. Inspect the keep arm with $y=0$ on calibration trials to check $W=kb$. Disable the tick in a control and verify the contrast disappears. Run a known extra tag to test loss. Count failures with prespecified local defaults. Report any uncertainty about missing trials.
+
+An [unfinished fraction](../../explainer/index.html#proof/ClockNetwork.LocalScore.early) at most $1/32$ common to all settings still preserves both strict score decisions, even with arbitrary valid unfinished scores. The [conservative bound](../../explainer/index.html#proof/ClockNetwork.LocalWalk.finite_margin) guarantees that by 464 hopping units in the ideal walk. This is a robustness calculation. The internal protocol uses the latch and has no timed cutoff.
+
+[Could a stationary system do this too?](../../explainer/index.html#emergence/752)
+
+**Files** [ClockLocalEdit.lean](ClockLocalEdit.lean) · [ClockLocalScore.lean](ClockLocalScore.lean)
+
+## 751. What if the exit remembers the route?
+
+A local mechanism can accidentally record which lab came first. Clearing the two intended memories does nothing to an extra copy. The exit may announce “done” but must leave the two routes indistinguishable in everything else it discards.
+
+Consider the erase setting at zero lab inputs. Let $f,g$ be normalized pure states of the ignored systems on the two routes. Use a common basis, which may include a detector's pointer. Ignoring that basis [multiplies the interference term](../../explainer/index.html#proof/ClockNetwork.LocalLeak.trace_entry) by their overlap. Identical records preserve it. [Disjoint labels](../../explainer/index.html#proof/ClockNetwork.LocalLeak.disjoint) kill it. With the fixed axes this takes the score down to **1.57** and the agreement rate to **50%**, even if the clock skipped its tick.
+
+Suppose someone tries to infer the route from those labels with error $e$ for equal prior probabilities. Write $V$ for the magnitude of the overlap. Then
+
+$$
+ V^2 + (1-2e)^2 \le 1.
+$$
+
+For each label place the magnitude of the guessed branch in one list and that of the other branch in another. Their squared lengths are $2(1-e)$ and $2e$. The magnitude of the overlap is at most the dot product. Cauchy–Schwarz gives the [bound](../../explainer/index.html#proof/ClockNetwork.LocalLeak.tradeoff). [Two symmetric labels](../../explainer/index.html#proof/ClockNetwork.LocalLeak.sharp) attain it.
+
+At the proposed axes crossing 1.75 requires real visibility above $3/4$. If its magnitude is bounded by $V$, even a reader of the discarded labels must then err [more often than](../../explainer/index.html#proof/ClockNetwork.LocalLeak.local_floor)
+
+$$
+ (4-\sqrt7)/8 \simeq 16.93\%.
+$$
+
+This is a limit on the information available in the specified record model. It does not identify why visibility was lost. Compare the [separate bound on classical archives](../../explainer/index.html#emergence/746), which has different hypotheses.
+
+**Files** [ClockLocalLeak.lean](ClockLocalLeak.lean)
+
+## 752. A stationary imitation using only local contacts
+
+Final records alone still leave a loophole. Even if every interaction is local and equally strong along the track, a stationary state can imitate the final tables to arbitrary accuracy. There is a way to see what the imitation costs.
+
+### Use the same contacts in another law
+
+Keep the two rails and the same $U_j$. Replace hopping and capture with a positive Hamiltonian whose energy on a vector with site components $\psi_j$ is
+
+$$
+ \sum_j \|\psi_{j+1}-2U_j\psi_j\|^2 .
+$$
+
+Every term uses two neighbouring addresses, the same fixed ratio 2 and one local operation. It splits by rail. Use the [two-site Gram identity](../../explainer/index.html#proof/ClockNetwork.OrderStatic.gram) on each link. Given input $x$, put $\psi_j=2^j V_j x$ and normalize. Every term [annihilates this state](../../explainer/index.html#proof/ClockNetwork.LocalHistory.zero_link). A solution is supplied for each input, with no claim it is the unique ground state or can be prepared locally by the observer.
+
+Ignore the position and measure the same output registers everywhere. The [weights](../../explainer/index.html#proof/ClockNetwork.LocalHistory.born) are proportional to $4^j$ whatever the settings. The first complete output sits at position 14. Append $m-1$ [idle links](../../explainer/index.html#proof/ClockNetwork.LocalHistory.idle), giving $m$ positions with identical completed payload. The total probability of the preceding positions is
+
+$$
+ \frac{4^{14}-1}{4^{14+m}-1}\le 4^{-m}.
+$$
+
+This bounds the [error of any event](../../explainer/index.html#proof/ClockNetwork.LocalHistory.distance) at every setting, including joint readouts. No positions are discarded. [Two idle links](../../explainer/index.html#proof/ClockNetwork.LocalHistory.two_idle) already suffice to put keep below 1.75 and erase above it. The [simulation](../../explainer/index.html#check/time/check_clock_local) gives 1.68996 and 1.80791. More idle links reach [any positive tolerance](../../explainer/index.html#proof/ClockNetwork.LocalHistory.uniform) with no change to the interaction strengths. This approximation concerns output statistics. A measurement of the track or the capture process asks a different question.
+
+### Two checks the imitation cannot pass as stated
+
+* **Who set the command?** With just those two idle links, the two stationary histories already differ by [at least 20.875 percentage points](../../explainer/index.html#proof/ClockNetwork.LocalHistory.preparation_gap) in remote agreement. Replacing a command locally on one common state cannot prepare both histories without further contact. Choosing which entire history to supply, or conditioning on a correlated command, changes the operational meaning of choice.
+* **Was the apparatus ready?** Keep the [actual one-way drain](../../explainer/index.html#emergence/749), prevent resets and replenishment, and independently certify a carrier at the entrance with the latch blank. For each pair of payload indices in the transformed basis, the live density block $B$ evolves as $R(t)B R(t)^\top$. Every entry goes to zero. A [stationary live block](../../explainer/index.html#proof/ClockNetwork.LocalWalk.no_live_block) must therefore be zero already. A completed archive can be stationary under this law. A ready device with positive launch probability cannot. Seeing a final “done” bit alone does not certify its provenance.
+
+### What we gained
+
+The local machine needs no external sequence of gate signals or chosen observation time. It can turn a resident command into new correlations under a specified evolution law. A fixed archive with no subsequent interaction fails the intervention test. A different, entirely local stationary law can still imitate the final reports when given suitably correlated states.
+
+The walk assumes change, a prepared beginning and an irreversible exit. [Remove all three](../../explainer/index.html#emergence/753) and ask which of the same probabilities can still be recovered. A theory in which time itself begins at a record needs a different prediction under the same physical assumptions for us to tell it apart.
+
+[Try the command](../../explainer/index.html#emergence/748) · [Intervention test](../../explainer/index.html#emergence/750) · [Internal observers](../../explainer/index.html#internal-observer) · [Literature](../../explainer/index.html#literature/45)
+
+**Files** [ClockLocalHistory.lean](ClockLocalHistory.lean)
+
+## 753. Can the prediction survive without a beginning?
+
+**Yes, as a correlation.** Remove the moving carrier, the prepared entrance and the absorbing exit. Five stationary qubits give the same 62% prediction as the [local experiment](../../explainer/index.html#emergence/748) on every trial. Nine reproduce the full table of recorded answers. Whether the observer can *choose* a different command is a separate, testable question.
+
+### One photograph of the whole device
+
+Imagine looking at three bits in a single photograph. One is a prediction, the other two belong to Bob and Charlie. If the prediction reads “erase”, bet that Bob and Charlie match. If it reads “keep”, bet they differ. The photograph has no timestamps. All three bits can be read together.
+
+Out of 100 photographs on average, the prediction says keep 50 times and wins on 13 of them. It says erase 50 times and wins on 49. That gives **62 wins**. Each detector alone shows a perfect 50–50 split. The names “keep” and “erase” describe what the corresponding answers meant in the earlier experiment. Nobody has yet established that a bit was actually written and then erased here.
+
+A list of 100 entries can give the same counts. This construction goes further. The allowed state follows from small, overlapping quantum constraints. No term contains the percentages. Another measurement can distinguish the solution from a list in which the prediction bit is already classical.
+
+### A bet with no discarded trials
+
+Use just five qubits. Bob reads $B$, Charlie reads the route $D$, and the resident reads the prediction $Q$. Nobody needs to read the tick $K$ or witness $W$. The [local rules](../../explainer/index.html#proof/ClockNetwork.StillBet.local_rule) are the ones on the [next page](../../explainer/index.html#emergence/754) with both questions and both lab answers absent. The route flip requires only $w=0$. Each rule touches two, three or four of the five sites. The [unique solution](../../explainer/index.html#proof/ClockNetwork.StillBet.solution) has amplitudes
+
+$$
+ \frac{(-1)^{db \oplus dk\bar q w}}{\sqrt{32}}.
+$$
+
+Bob and the resident read ordinary bits. Charlie uses the two perpendicular rows $(4,3)/5$ and $(3,-4)/5$. For example, when $b=0$, the two route amplitudes have equal signs unless $dk\bar q w$ changes with $d$. Equal signs give a sum proportional to $4+3$, opposite signs give $4-3$. The corresponding [squared amplitudes](../../explainer/index.html#proof/ClockNetwork.StillBet.amplitude) give the factor of 49.
+
+Summing over both unread bits gives the [joint distribution](../../explainer/index.html#proof/ClockNetwork.StillBet.table). Out of 200 trials, keep contributes 37 of each matching pair and 13 of each mismatch on average. Erase contributes 49 of each match and one of each mismatch. That is [124 wins in 200](../../explainer/index.html#proof/ClockNetwork.StillBet.every_trial). The [second measurement](../../explainer/index.html#proof/ClockNetwork.StillBet.signed_test) also works on this smaller device. There are no question labels to select here.
+
+**Why compare with 50%?** The resident must predict each answer equally often. An independent, balanced prediction wins half the time. If the aim were simply to win as often as possible, always betting on agreement would win 86%. The information we want to detect is the 24-point change in agreement between the two prediction groups.
+
+### What replaces the initial condition?
+
+Use the rule “satisfy every local constraint” at once. It fixes a unique state up to an irrelevant overall phase. It specifies no earlier configuration, schedule, direction of travel or final flag. It **does** impose a physical state rule. The completely mixed state [commutes with any finite Hamiltonian](../../explainer/index.html#proof/ClockNetwork.StillNeutral.stationary). It would qualify under stationarity alone and gives [only chance performance](../../explainer/index.html#proof/ClockNetwork.StillNeutral.chance) in these fixed readouts. We make no assumption about a process that cooled or prepared the device.
+
+* [Why the constraints have one solution](../../explainer/index.html#emergence/754)
+* [How the same answers emerge](../../explainer/index.html#emergence/755)
+* [Which controls a resident can use](../../explainer/index.html#emergence/756)
+* [What remains impossible](../../explainer/index.html#emergence/757)
+* [Numerical check](../../explainer/index.html#check/time/check_clock_still) · [Prior work](../../explainer/index.html#literature/46)
+
+**Files** [ClockStillBet.lean](ClockStillBet.lean) · [ClockStillNeutral.lean](ClockStillNeutral.lean) · [check_clock_still.py](check_clock_still.py)
+
+## 754. Nine local constraints and one state
+
+Each qubit has two possible values in the ordinary binary basis. Call the qubits $D,B,X_1,X_2,A_1,A_2,Q,K,W$. They label a route, Bob's half of a pair, two questions, two answers, a prediction, a clock bit and a witness. These names describe the tests we will make. They carry no dates.
+
+### The physical rules
+
+Give a configuration amplitude $f(x)$. For each bit $i$, pair $x$ with $x^i$, the same configuration with that bit flipped. A local rule asks for the two amplitudes to agree, or to have opposite signs. Use opposite signs when the condition beside that bit is true. Products of bits mean AND, and a bar means NOT.
+
+* For $B$, use $d$.
+* For $X_1$ and $A_2$, use $\bar d a_2$ and $\bar d x_1$ respectively.
+* For $X_2$ and $A_1$, use $d a_1$ and $d x_2$ respectively.
+* For $Q,K,W$, use $dkw$, $d\bar q w$ and $dk\bar q$ respectively.
+* For $D$, use $b$, **only** when $a_1=a_2=w=0$. Otherwise impose no constraint on that pair.
+
+The last restriction keeps the largest term down to five qubits. It tests a neighbourhood, with no designation of a first moment. Every configuration has the same weight in the solution. The test of zero bits in this rule does not require a blank memory supplied at the start.
+
+Each rule gives an energy penalty. On an enabled pair let $S_i$ exchange its amplitudes with the prescribed sign. On a disabled pair it does nothing. The penalty is $(I-S_i)/2$. These are Hermitian projectors and their sum is positive. They need not commute. Local means supported on a bounded set of neighbouring qubits in this graph. The hub $D$ participates in several contacts. The model supplies neither a metric distance nor relativistic separation.
+
+### Solve the constraints simultaneously
+
+Write $\oplus$ for addition modulo two. A potential for the edge signs is
+
+$$
+\begin{aligned}
+ \phi &= db \oplus d x_2 a_1\\
+ &\quad\oplus\bar d x_1 a_2\\
+ &\quad\oplus d k \bar q w .
+\end{aligned}
+$$
+
+The change of $\phi$ across an enabled pair is exactly its local condition. Multiply the amplitude at each configuration by $(-1)^{\phi(x)}$. The new amplitude must be equal across every enabled pair. All bits except $D$ can be flipped freely in this comparison. Within either value of $D$ one can reach $a_1=a_2=w=0$, where the two halves are joined. The graph is connected. These are steps in a proof of equality, never instructions for evolving a state.
+
+Thus every zero-energy vector is proportional to the same signed vector. Its normalized amplitudes are
+
+$$
+ f(x)=(-1)^{\phi(x)}/\sqrt{512}.
+$$
+
+Equivalently the density matrix supported on the ground space is unique. The wiring still specifies who can depend on whom. None of the nine terms specifies the whole experiment, the detector angles or the answer table.
+
+Lean checks the [support sizes](../../explainer/index.html#proof/ClockNetwork.StillModel.size), [local dependence](../../explainer/index.html#proof/ClockNetwork.StillModel.neighbourhood), [sign differences](../../explainer/index.html#proof/ClockNetwork.StillModel.difference) and [operator identity](../../explainer/index.html#proof/ClockNetwork.StillModel.physical). The [energy formula](../../explainer/index.html#proof/ClockNetwork.StillGround.energy_eq) and [kernel criterion](../../explainer/index.html#proof/ClockNetwork.StillGround.kernel_iff) turn [connectivity](../../explainer/index.html#proof/ClockNetwork.StillModel.connected) into [uniqueness](../../explainer/index.html#proof/ClockNetwork.StillModel.unique).
+
+**Files** [ClockStillGround.lean](ClockStillGround.lean) · [ClockStillModel.lean](ClockStillModel.lean)
+
+## 755. Read the correlations in a different basis
+
+In the ordinary basis all 512 strings are equally probable. The signs become visible in the plus/minus basis. For each bit this amounts to taking the sum and difference of its two amplitudes, divided by $\sqrt2$. Equal signs cancel in the difference. Opposite signs cancel in the sum.
+
+### From signs to reports
+
+Express $B,A_1,A_2,W$ in that basis. Put $i=x_1$ and $j=x_2$. The [four sign factors](../../explainer/index.html#proof/ClockNetwork.StillRead.characters) leave only [32 components](../../explainer/index.html#proof/ClockNetwork.StillRead.amplitude) of [equal squared magnitude](../../explainer/index.html#proof/ClockNetwork.StillRead.ground_mass) $1/32$. Their labels obey
+
+$$
+\begin{aligned}
+ b'&=d, & w'&=dk\bar q,\\
+ a'_1&=dj, & a'_2&=\bar d i .
+\end{aligned}
+$$
+
+The primes mark coordinates in the new basis. **Do not measure the route or Bob's intermediate label.** The two values of $d$ can still interfere. Read the primed answers. Bob's choice $y=0,1$ measures physical $X,Z$ respectively because his basis has been exchanged. Charlie reads $rZ+(-1)^z sX$ on $D$, with $r^2+s^2=1$. These are separate, single-qubit detector choices. The prediction $Q$, tick $K$ and questions are read in the ordinary $Z$ basis.
+
+For fixed $i,j,q,k$, add both route amplitudes before squaring wherever the unobserved records agree. Ignoring $W$ [removes interference](../../explainer/index.html#proof/ClockNetwork.StillRead.overlap) exactly when $k=1$ and $q=0$. The old travelling target [gave no extra distinction](../../explainer/index.html#proof/ClockNetwork.StillRead.reports) once the lab answers agreed. Thus the [joint probability](../../explainer/index.html#proof/ClockNetwork.StillRead.joint_table) of those four labels and any specified detector and lab reports is **one sixteenth** of the [old conditional table](../../explainer/index.html#proof/ClockNetwork.StillRead.conditioned). All sixteen label combinations occur equally often. This equality holds for both choices at each detector and every event on the lab answers.
+
+### Count the wins
+
+Take $r=7/25$, $s=24/25$, $y=1$, $z=0$. For $i=j=0$, agreement is 98% when interference survives and 50% when it is lost. Average both tick values. The [keep and erase rates](../../explainer/index.html#proof/ClockNetwork.StillRead.rates) are 74% and 98%. Overall agreement is 86%. The [prediction success](../../explainer/index.html#proof/ClockNetwork.StillRead.correct) is
+
+$$
+\tfrac12(1-0.74+0.98)=0.62.
+$$
+
+No selection on prediction, tick, route or completion is needed. To count every photograph, count the joint event “both questions zero **and** a win”. It has probability $31/200$, compared with $1/8$ for a fair guess. Pooling the [whole table](../../explainer/index.html#proof/ClockNetwork.StillRead.all_records) gives the earlier order score 1.75, with 1.69 and 1.81 in the two prediction groups. These are descriptive scores. The lab questions here are records, so the premise of independently assigned settings in the [causal test](../../explainer/index.html#emergence/744) is missing.
+
+### A second test on different specimens
+
+Two changes to the model have different fingerprints.
+
+* Give the tick a hidden copy of $dk$. One extra bit $h$ with phase term $dkh$ does this in the plus/minus basis. Include $h=0$ in the route guard, so the largest term now touches six sites. Ignoring this [orthogonal tag](../../explainer/index.html#proof/ClockNetwork.StillTests.tag_fourier) destroys [route interference](../../explainer/index.html#proof/ClockNetwork.StillTests.marked_overlap) on every tick. Both prediction groups now show 74% agreement and the bet [wins half the time](../../explainer/index.html#proof/ClockNetwork.StillTests.marked_prediction).
+* Make $Q$ classical by removing coherence between its two ordinary values. This leaves [every entry of the first test unchanged](../../explainer/index.html#proof/ClockNetwork.StillTests.same_table). Instead measure $X$ on $Q$ and $Z$ on $D,K,W$. Here $w$ is the ordinary bit, **before** the change of basis used in the calculation above. Pass if the sign reported at $Q$ equals [the local sign](../../explainer/index.html#proof/ClockNetwork.StillTests.test_rule) $(-1)^{dkw}$. All four readings can be compared at the same contact. The first test needs $Z$ on $Q$, so use distinct specimens.
+
+The [signed test](../../explainer/index.html#proof/ClockNetwork.StillTests.signatures) passes with certainty for the coherent solution, even with the hidden tag. For [any state diagonal in the prediction bit](../../explainer/index.html#proof/ClockNetwork.StillAudit.incoherent) it passes half the time. With trusted readouts an excess over half [lower bounds coherence](../../explainer/index.html#proof/ClockNetwork.StillAudit.coherence_bound). An unrestricted box that knows the requested measurement can fake such answers. This is a test of specified states and detectors.
+
+As one sampling plan, use 1,000 independent zero-question records for the bet and 1,000 independent specimens for the signed test. Retain the frequency of zero questions as a separate check. The two-sided Hoeffding bound with a union bound gives simultaneous 95% error radii of 4.69 percentage points. That separates the four ideal predictions if the rates are close to their predicted values. This estimate assumes repeatable sampling. The zero-energy condition alone supplies no stream of trials.
+
+**Files** [ClockStillRead.lean](ClockStillRead.lean) · [ClockStillTests.lean](ClockStillTests.lean) · [ClockStillAudit.lean](ClockStillAudit.lean)
+
+## 756. Does the observer control the answer?
+
+Compare three ways a resident might obtain the “erase” result. Keep track of what must change in each one.
+
+### Read the bit
+
+In the original model there is only one allowed ray. A symmetry that keeps that ray cannot change any of its probabilities. Selecting $Q=1$ does give the 98% group. A sharp read of $Q$ has [equal branch weights](../../explainer/index.html#proof/ClockNetwork.StillAudit.unbiased) and the projection back into the ground space is [half the original vector](../../explainer/index.html#proof/ClockNetwork.StillAudit.compression) for either answer. Each branch has squared norm $1/2$. Of that, $1/4$ lies at [energy one](../../explainer/index.html#proof/ClockNetwork.StillAudit.sharp_excitation). After normalization, [half the weight](../../explainer/index.html#proof/ClockNetwork.StillAudit.rejected_mass) is outside the allowed space. Even [forgetting the answer](../../explainer/index.html#proof/ClockNetwork.StillAudit.discard_energy) leaves mean energy $1/2$ in units of one violated projector. This is a comparison of states by the projection rule. No account of how a detector changes in time follows from it.
+
+### Could a separate memory already contain the answer?
+
+Allow an arbitrary additional memory inside the universe, even a quantum one. Require the original device to satisfy its local constraints exactly. For a joint density matrix this means that every column, at each fixed memory index, lies in the device's ground space.
+
+Since that space has dimension one, the [whole joint state factors](../../explainer/index.html#proof/ClockNetwork.StillTests.factor) into the original device state and a memory state. In particular, the two [memory matrices for the two possible prediction bits](../../explainer/index.html#proof/ClockNetwork.StillTests.no_copy) coincide entry by entry, including their off-diagonal entries. No choice of how to read that extra memory can tell them apart. This applies to both the five-site and nine-site laws. It says nothing against correlations **within** the device, which are exactly what the bet uses.
+
+This is where reading has a cost. The resident can be one of the correlated registers. For a distinct notebook to contain a faithful copy of the current prediction, the device must leave its unique allowed state or the joint law must change. The argument uses no initial condition for the notebook and assigns no date to the copy.
+
+### Change one constraint
+
+Remove the flip penalty on $Q$ alone. Now the [general solution](../../explainer/index.html#proof/ClockNetwork.StillChoice.free) is
+
+$$
+ f(x)=c_{q}(-1)^{\phi(x)} .
+$$
+
+The two complex numbers $c_0,c_1$ are free. A [selected branch](../../explainer/index.html#proof/ClockNetwork.StillTests.selected) belongs to this space. Adding a single-site penalty for $q\ne r$ [selects just that arm](../../explainer/index.html#proof/ClockNetwork.StillChoice.pinned) for either desired bit $r$. Those are two stationary laws. Changing a constraint this way has supplied the setting.
+
+### Exchange a command reversibly
+
+Leave the penalty off. Include a resident's command qubit $R$, unconstrained by this law. Swap $R$ and $Q$ and multiply the amplitude by
+
+$$
+ (-1)^{(r\oplus q)dkw}.
+$$
+
+The sign cancels exactly the change in $\phi$. This five-qubit operation is [its own inverse](../../explainer/index.html#proof/ClockNetwork.StillChoice.reversible), [preserves norm](../../explainer/index.html#proof/ClockNetwork.StillChoice.isometry) and [commutes with the entire modified Hamiltonian](../../explainer/index.html#proof/ClockNetwork.StillChoice.symmetry). For [arbitrary joint amplitudes](../../explainer/index.html#proof/ClockNetwork.StillChoice.encoded) it exchanges the command with the bit encoded in the allowed space. With [a definite command](../../explainer/index.html#proof/ClockNetwork.StillChoice.replace) the chosen arm is fixed regardless of the old logical state. The old information goes into $R$. No blank target or discarded output is needed.
+
+The price is precise. The released law no longer fixes a fair prediction bit. A definite intent is an input to the comparison. And the contact includes $D$, the qubit Charlie measures. A private operation isolated from both detectors could never move their agreement from 74% to 98% on one fixed state. It would [miss at least one rate by 12 points](../../explainer/index.html#proof/ClockNetwork.LocalEdit.imitation). Finally, a reversible symmetry relates two allowed configurations in either direction. It cannot say that anyone actually performed the exchange or which configuration came first.
+
+**Files** [ClockStillChoice.lean](ClockStillChoice.lean)
+
+## 757. An operational limit without a time parameter
+
+The same printed numbers can have different meanings. In the nine-qubit state the lab questions are part of the photograph. An observer who could choose either question afresh would be asking for a stronger result.
+
+### Try to send a fresh bit
+
+Let each lab choose a fair question independently of a common source and of the other choices. Give each a complete local operation. Allow no channel from either sender to the other lab and Bob jointly, and count every outcome. Ignoring the sender's result [leaves the joint marginal unchanged](../../explainer/index.html#proof/ClockNetwork.StillLimit.quiet_of_local). Independence of the two individual outputs alone would be insufficient.
+
+Set Bob's detector to $y=0$. If Bob reports zero, check that the second lab answered the first question. Otherwise check that the first lab answered the second question. This is the relay part of the [earlier score](../../explainer/index.html#emergence/744). In the target table it succeeds every time. Under the restrictions just given, the answer together with Bob's bit is independent of the question it is supposed to predict. Averaged over fair settings the success rate is [exactly one half](../../explainer/index.html#proof/ClockNetwork.StillLimit.relay_chance). With the [same validity conditions](../../explainer/index.html#proof/ClockNetwork.StillLimit.score_limit) the full score is at most 1.5. This last bound is [attainable for nonsignalling tables](../../explainer/index.html#proof/ClockNetwork.StillLimit.tight_score) using an idealized box. We make no claim of quantum attainability for that score.
+
+### How close could a local imitation get?
+
+For each setting compare the probabilities assigned to any event on the four outputs. Take the largest absolute difference over events and settings. This is the worst total variation distance across settings. The [eight relay events](../../explainer/index.html#proof/ClockNetwork.StillLimit.hit_mean) already imply a [lower bound of one half](../../explainer/index.html#proof/ClockNetwork.StillLimit.distance_floor). Some event at some setting must miss by at least 50 percentage points.
+
+Here is a local imitation that meets that bound. Write $t=vs$ for the transverse detector coefficient after visibility loss. Assume $r,t\ge0$ and $r^2+t^2\le1$. Share [three fair independent bits](../../explainer/index.html#proof/ClockNetwork.StillLimit.three_coins) $m,d,k$.
+
+* Ignore both actual lab questions. The labs report $(0,m)$ if $d=0$, and $(m,0)$ otherwise. Bob reports $d$ for $y=0$ and $k$ for $y=1$.
+* Charlie reports $d$ with probability $R$, reports $k\oplus z$ with probability $T$ and uses a private fair bit otherwise.
+* When $m=1$, use $R=r,T=0$. When $m=0$, use $R=\max(0,2r-1)$ and $T=\max(0,2t-1)$.
+
+Lean checks [the probabilities](../../explainer/index.html#proof/ClockNetwork.StillLimit.charlie_valid) and [the upper bound for every event](../../explainer/index.html#proof/ClockNetwork.StillLimit.attained). Thus the half is sharp for this comparison. It concerns the full table with independently chosen questions. It does not bound how accurately a device can copy the 62% statistic alone.
+
+### Where the gap stands
+
+One set of local constraints gives the exact recorded data without an evolution, an initial state or a drain. The [second measurement](../../explainer/index.html#emergence/755) tests whether a record already behaves classically. A [reversible exchange](../../explainer/index.html#emergence/756) can carry a choice if it reaches the route. An isolated fresh setting cannot do so. Finding a relay signal would therefore challenge the isolation or independence assumptions. It would leave open whether the world passed through a sequence of events or the allowed state already related them. A claim that reading creates time still needs a distinct observable prediction under the same allowed contacts.
+
+**Files** [ClockStillLimit.lean](ClockStillLimit.lean)
