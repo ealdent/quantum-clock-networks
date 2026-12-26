@@ -1,6 +1,6 @@
 # Standalone Lean 4.24.0 Proof Suites
 
-Self-contained, independently verifiable Lean 4.24.0 (`--trust=0 -DwarningAsError=true`) proof suites covering the repository's flagship open-problem resolutions and standalone formalizations. Every suite uses Mathlib `v4.24.0`, contains zero `sorry`/`admit`/`axiom`/`native_decide`/`unsafe`, and audits all flagship theorems against Lean's three standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
+Self-contained, independently verifiable Lean 4.24.0 (`--trust=0 -DwarningAsError=true`) proof suites for selected results. The archive index below distinguishes the formal statements from their interpretation. Every suite uses Mathlib `v4.24.0`, contains zero `sorry`/`admit`/`axiom`/`native_decide`/`unsafe`, and audits all flagship theorems against Lean's three standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Extracted Flagship Suites (`standalone/`)
 
@@ -18,9 +18,11 @@ Each directory below contains a verbatim, byte-for-byte transitive dependency co
 | Suite | Scope | Verify |
 |---|---|---|
 | [`papers/direction-window/formal/`](../papers/direction-window/formal/) | Paper III standalone archive: exact $2d-1$ time-direction detection window, normal-form classification, sharp three-/four-/five-date bounds, and stationary realizations | `python3 -B papers/direction-window/formal/verify.py` |
-| [`pending/time-gauge/`](../pending/time-gauge/README.md) | Emergent time from timeless constraints, gauge rigidity, discrete spacetime, relativistic covariance, curved spacetime, matter backreaction, and Riakhovskiy's division count | `python3 -B pending/time-gauge/verify.py` |
-| [`pending/programmable-measurements/`](../pending/programmable-measurements/README.md) | Exact program-dimension scaling $\Theta(\delta^{-q/2})$ for rank-$(r_1,\dots,r_m)$ projective measurements, resolving Yoshida–Soeda–Murao (2024, arXiv:2401.10137), Pérez-García (2006), and all binary POVMs ($\Theta(\delta^{-\lfloor d^2/4\rfloor})$) | `python3 -B pending/programmable-measurements/verify.py` |
-| [`pending/signal-information/`](../pending/signal-information/README.md) | Matrix Gibbs variational inequality, exact pure-state graph Holevo optimization (Jozsa–Schlienz 1999 §5), refutation of Jozsa–Schlienz (1999, p. 10 & §5 capacity monotonicity), and refutation of Fannes–de Melo–Roga–Życzkowski (2012, Conjecture 1) | `python3 -B pending/signal-information/verify.py` |
+| [Time and the choice of frame](../processed/time-gauge/README.md) | What fixes an evolution law, relative order on short intervals, division counts and conditional geometric models | `python3 -B processed/time-gauge/verify.py` |
+| [Programmable measurements](../processed/programmable-measurements/README.md) | Sharp dimension exponents at fixed ranks for projective measurements and for arbitrary binary measurements, uniform over targets and inputs. [Scope of the earlier questions](../studies/frontiers/EARLIER_PROBLEMS.md) | `python3 -B processed/programmable-measurements/verify.py` |
+| [Signal information](../processed/signal-information/README.md) | Finite pure-state entropy optimization, two obstructions to the Jozsa–Schlienz deformation conjecture and an affirmative answer to their capacity question. [Scope and correction](../studies/frontiers/SIGNAL_PRIORITY.md) | `python3 -B processed/signal-information/verify.py` |
+
+**A correction to the archived signal package.** The theorem named `SignalInfo.fannes_conjecture1_counterexample` disproves a proposed **four-state extension**. [Conjecture 1 of Fannes et al.](https://arxiv.org/pdf/1104.2271#page=10) concerns **three** states and is unaffected. The positive-definite matrices in the example are the weighted Gram matrix and its entrywise modulus. The four signals themselves are pure.
 
 ## Verification Notes
 
