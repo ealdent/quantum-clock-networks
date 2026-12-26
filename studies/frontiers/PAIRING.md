@@ -85,6 +85,12 @@ For example, bounding correlation by five percentage points leaves at least twen
 
 [Exact cost of the imitation](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.shadow_exact) · [Worst setting](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.frontier) · [Average setting](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.average_frontier)
 
+## Would testing every group of three qubits help?
+
+**No.** We can even remove all entanglement. There is a smaller signal from 56.25% agreement down to 43.75%. The [independent preparation](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.mild_best) and [stationary imitation](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.fake_best) are both mixtures in which every component factors into four single-qubit states. There are 16 components in the former mixture and 64 in the latter. The change of $1/8$ is the [largest possible](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.separable_limit) for such states with this apparatus.
+
+Write $|u\rangle=(|0\rangle+u|1\rangle)/\sqrt2$ for a phase $u$ drawn uniformly from $1,i,-1,-i$. Prepare the sensor pair in $|u\rangle|\bar u\rangle$ and the meters independently in $|v\rangle|\bar v\rangle$. For the imitation draw a third phase $z$ and use $zu,zv$ on the first qubit of each pair, leaving the other two as they were. The four-qubit density is the identity divided by sixteen with just two extra entries of $1/16$ between $0011$ and $1100$. This is a coherence entirely inside one energy. The [correlation distance](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.fake_correlation) is $1/16$. Any [direct measurement on fewer than four qubits](../../explainer/index.html#proof/ClockNetwork.Intervene.PairTest.all_proper) gives exactly the same result as four independent, completely random qubits. Checking all those marginals cannot establish the product assumption.
+
 ## Why this is a test about the source
 
 A violation can reveal coherence already present in the preparation. The calculations give no reason for time to start at the act of comparison. The question of whether observers can provide truly independent preparations without borrowing an external phase is essential. Compare [one stationary input for every conserving intervention](CONTACT.md) and [the readout of a nine-qubit device](RELAY.md).
@@ -92,6 +98,10 @@ A violation can reveal coherence already present in the preparation. The calcula
 ## What may be new
 
 Phase comparison and averaging over an unknown reference are established techniques. [Bartlett, Rudolph and Spekkens](https://arxiv.org/abs/quant-ph/0610030) cover shared phase references, fixed-energy encodings and two-copy protocols. [Clements and colleagues, Eq. 2](https://arxiv.org/abs/2007.02193) separate the sum and difference of phases in clock correlation spectroscopy. [Branciard and colleagues](https://arxiv.org/abs/1112.4502) use source independence in quantum networks. Their bilocality question is different from stationarity. The candidate contribution here is the precise separation for these controls and readouts, including compatible one-observer data, sharp errors and the cost of relaxing independence. This is a model calculation. No experiment was performed and no priority claim follows.
+
+## Reproduce it
+
+The [matrix experiment](../../explainer/index.html#check/time/check_clock_pairing) explicitly builds the two local measurements. It checks the answer probabilities, 41 points of the tradeoff, the eight-qubit meter swap and the 64-product decomposition. These are numerical cross-checks of the exact proofs.
 
 ## Proof files
 
@@ -111,3 +121,6 @@ Phase comparison and averaging over an unknown reference are established techniq
 * [The exact independence and error tradeoff](../../explainer/index.html#source/studies/formal/ClockInterveneFit.lean)
 * [Two preparations sharing one phase](../../explainer/index.html#source/studies/formal/ClockInterveneBatch.lean)
 * [Four random phases and the missing qubit](../../explainer/index.html#source/studies/formal/ClockInterveneLocalMix.lean)
+* [Two pairs made without entanglement](../../explainer/index.html#source/studies/formal/ClockInterveneNoEntanglement.lean)
+* [The best signal without entanglement](../../explainer/index.html#source/studies/formal/ClockInterveneSeparable.lean)
+* [No proper marginal can see this correlation](../../explainer/index.html#source/studies/formal/ClockInterveneHidden.lean)

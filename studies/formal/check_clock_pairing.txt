@@ -1,0 +1,4 @@
+Agreement 75%, 50%, 50%, 25% with fair individual bits and exact row/column fits
+41 stationary mixtures saturate both total variation bounds
+Crossed meters separate independent copies, a common phase survives both pairings
+64 products imitate the separable signal, every three-qubit marginal is uniform
