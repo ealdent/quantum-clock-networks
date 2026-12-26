@@ -16727,6 +16727,54 @@ A dark cell has no individual data bit fixed at zero. It still contains one bit 
 
 This cost is unavoidable. With perfect recall, two possible answers above each old report require [at least twice as many distinct reports](../../explainer/index.html#proof/ClockNetwork.Resident.capacity). If all the words of the same finite alphabet were already in use, [there would be no room](../../explainer/index.html#proof/ClockNetwork.Resident.no_room). Moving a blank into a correlation can hide its location. It cannot remove the need for capacity.
 
-One problem remains even at the level of reports. If five lamps are recorded, any of the five could be the extra one. We need a reason why this observer can identify a particular predecessor.
+One problem remains even at the level of reports. If five lamps are recorded, any of the five could be the extra one. The [ring construction](../../explainer/index.html#emergence/759) supplies a reason to identify a particular predecessor.
 
 **Files** [ClockResidentView.lean](ClockResidentView.lean) · [ClockResidentBranch.lean](ClockResidentBranch.lean)
+
+## 759. Which fact is the extra one?
+
+Arrange $n\ge 3$ identical cells in a ring. On ordinary bonds equal flags fit. On one marked bond opposite flags fit. No assignment can please every bond. There is no preferred direction around the ring. The marked bond is a physical landmark.
+
+### Try six cells
+
+Cut the drawing at the mark. Read the pattern `111000`. The middle bond is the only one that fails. A cell can take part in a comparison when exactly one of its two bonds fails. Flip its flag and do the [same reversible comparison](../../explainer/index.html#proof/ClockNetwork.Resident.contact) of the lamp and the mark as before. The fault changes sides. The rule reads the cell and its two neighbours.
+
+* `110000` is compatible. This report has one less answer.
+* `111100` is compatible. This report has one more answer.
+* `101000` has three faults. It cannot be a minimum of this bond energy.
+
+Suppose the first lamp is off and the next two are on. The observer with three answers can read “off, on, on”. With just two it can read “off, on”. A report on the other side of the ring, `000111`, would order the cells in the opposite spatial direction under exactly the same law.
+
+### Every length
+
+The [least number of faults](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.unavoidable) is one. For each possible faulty bond, [exactly two patterns](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.coords) achieve this. Starting on either side of the marked bond the lit flags form a single block. In total there are [$2n$ patterns](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.count). The local comparison is [reversible](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.reverse), [preserves the number of faults](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.preserves) and [connects all the minima](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.connected). Connectivity here means a chain of mathematical equalities can reach every pattern.
+
+In every pattern except [two](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.extremes), the two eligible cells are on opposite sides of a boundary. One is lit and one is dark. This identifies a [unique poorer neighbour and a unique richer neighbour](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.identify). In the [completely dark pattern](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.endpoints) the two neighbours both have more information. In the completely lit pattern both have less. These exceptions count. With uniform weights, the probability of identifying both neighbours is $1-1/n$.
+
+This uses a spatial arrangement, a preference for one mismatch and a distinction between a cell that can report the lamp and a cell that repeats a parity. The drawing supplies no direction of travel, date, first report or instruction to follow a link.
+
+**Files** [ClockResidentMask.lean](ClockResidentMask.lean) · [ClockResidentLinks.lean](ClockResidentLinks.lean) · [ClockResidentOrder.lean](ClockResidentOrder.lean)
+
+## 760. A report of having known less
+
+Suppose all you have is the unordered collection of possible reports. Take the groups with different flag patterns. Within each group hide the flags themselves, and keep the set of possible data words. In the [parity model](../../explainer/index.html#emergence/758) a dark cell allows four triples and a lit cell allows all eight. No other restriction on the words within a group survives.
+
+### Recover which reports are consecutive
+
+Look for strict inclusion of one group's word set in another, with **no third group strictly in between**. This is called a cover. It uses no list of neighbouring cells, no sampling order and no clock labels. A common relabelling of all the data words preserves the answer.
+
+Lean proves [inclusion is equivalent to recoverability](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.observable) for this model. It then checks both directions of a stronger claim. **The covers are exactly the local contacts, oriented from less information to more.** A [single extra bit leaves no intermediate report](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.no_between). For [every strict inclusion](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.boundary) one eligible cell can be added while staying inside the larger set of readable lamps. Thus [an immediate inclusion](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.covers) has to be that single contact. The [exceptional patterns](../../explainer/index.html#emergence/759) are precisely where a unique neighbour on each side fails.
+
+This reconstruction uses the whole family of possible words. A single resident need not collect that family. Given the local law it can find the same answer from the three flags at each candidate contact. Inferring a law from finitely many sampled reports would be a different statistical problem.
+
+### What can the resident say from just this report?
+
+For an interior pattern, consider **all** underlying lamp assignments that could give the resident exactly the same notebook. Call an answer certain if all those assignments agree and open if both answers remain possible.
+
+1. The resident identifies one cell at which its answer is certain. It can reconstruct every bit of the immediately poorer notebook, including the old mark. **Within that reconstructed report the same answer was open.** Every world compatible with the present report gives the same reconstruction. This is the [self-report theorem](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.awareness).
+2. On the other side, the identity of the next cell is fixed. [Exactly two entire richer notebooks](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.anticipation) are possible, one for each answer. They are distinct even if the lamp happens to be off.
+3. Any less informative report is [reconstructible](../../explainer/index.html#proof/ClockNetwork.Resident.single_recollection). [All such reconstructions together](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.entire_past) still fail to discriminate the two possibilities. The same pair of worlds fools all of them at once.
+
+This yields a precise asymmetry between remembering and anticipating. It does not show that an observer ever occupied the poorer configuration. The comparison also assumes that a lamp in one report is the same lamp in the other. A different wiring could make an apparent recollection false. That assumption needs its own test.
+
+**Files** [ClockResidentCovers.lean](ClockResidentCovers.lean) · [ClockResidentRecall.lean](ClockResidentRecall.lean)
