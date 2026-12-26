@@ -1,0 +1,271 @@
+#!/usr/bin/env python3
+"""Replay from this checkout without changing tracked files or fetching packages."""
+from concurrent.futures import ThreadPoolExecutor
+import os
+import re
+from pathlib import Path
+from shutil import which
+import subprocess
+import sys
+import tempfile
+from threading import Semaphore
+
+HERE = Path(__file__).resolve().parent
+EXPECTED = {
+    "gauge/Monodromy.lean": 10,
+    "gauge/Freedom.lean": 5,
+    "gauge/Pointer.lean": 4,
+    "rigidity/Rigid.lean": 15,
+    "rigidity/Loop.lean": 8,
+    "rigidity/Wrap.lean": 4,
+    "code/Propagator.lean": 6,
+    "code/Neutral.lean": 4,
+    "code/Average.lean": 5,
+    "spectrum/Sumset.lean": 5,
+    "spectrum/Commutant.lean": 6,
+    "spectrum/Cancellation.lean": 8,
+    "jt/Anchor.lean": 8,
+    "parts/Restricted.lean": 10,
+    "parts/Entangle.lean": 11,
+    "cut/Cut.lean": 21,
+    "field/Field.lean": 43,
+    "field/Negativity.lean": 26,
+    "apart/Apart.lean": 29,
+    "order/Rule.lean": 15,
+    "order/Emerge.lean": 24,
+    "order/Arrow.lean": 14,
+    "order/Axes.lean": 6,
+    "line/Line.lean": 14,
+    "line/Law.lean": 16,
+    "line/Count.lean": 14,
+    "sharp/Sharp.lean": 42,
+    "rebuild/Rebuild.lean": 29,
+    "relativity/Spacetime.lean": 10,
+    "relativity/Slice.lean": 7,
+    "relativity/Covariance.lean": 13,
+    "relativity/Turn.lean": 10,
+    "relativity/Newton.lean": 6,
+    "relativity/Cone.lean": 8,
+    "relativity/Flat.lean": 11,
+    "relativity/Noncommuting.lean": 12,
+    "spacetime/Table.lean": 7,
+    "spacetime/Invariant.lean": 4,
+    "spacetime/Later.lean": 6,
+    "spacetime/Round.lean": 8,
+    "spacetime/Light.lean": 6,
+    "spacetime/Sole.lean": 3,
+    "spacetime/Place.lean": 5,
+    "spacetime/Arise.lean": 6,
+    "spacetime/Model.lean": 5,
+    "spacetime/Phase.lean": 6,
+    "spacetime/Speed.lean": 8,
+    "spacetime/Small.lean": 2,
+    "spacetime/Four.lean": 5,
+    "spacetime/Exchange.lean": 7,
+    "broken/Bend.lean": 4,
+    "broken/Curve.lean": 5,
+    "broken/Timeless.lean": 8,
+    "broken/Sign.lean": 4,
+    "broken/Bundle.lean": 3,
+    "broken/Frame.lean": 8,
+    "broken/Motion.lean": 3,
+    "broken/Wave.lean": 4,
+    "broken/Kept.lean": 3,
+    "broken/Seen.lean": 4,
+    "broken/Frozen.lean": 4,
+    "broken/Source.lean": 2,
+    "broken/Gap.lean": 3,
+    "matter/Vary.lean": 3,
+    "matter/One.lean": 6,
+    "matter/Flow.lean": 8,
+    "matter/Energy.lean": 3,
+    "matter/Expand.lean": 4,
+    "matter/Cosmos.lean": 7,
+    "matter/Filled.lean": 8,
+    "matter/Swing.lean": 10,
+    "matter/Tied.lean": 5,
+    "divisions/Gram.lean": 5,
+    "divisions/Schmidt.lean": 13,
+    "divisions/Family.lean": 10,
+    "divisions/Orbits.lean": 8,
+    "divisions/Kernel.lean": 8,
+    "divisions/Splits.lean": 9,
+    "divisions/Divisions.lean": 17,
+    "own/Pull.lean": 4,
+    "own/Load.lean": 2,
+    "own/Both.lean": 6,
+    "own/Alone.lean": 14,
+    "own/Grow.lean": 11,
+}
+# Files that import others here. Each is compiled after the files it lists.
+IMPORTS = {
+    "order/Emerge.lean": ("order/Rule.lean",),
+    "order/Arrow.lean": ("order/Emerge.lean",),
+    "order/Axes.lean": ("order/Arrow.lean",),
+    "line/Law.lean": ("order/Emerge.lean", "line/Line.lean"),
+    "line/Count.lean": ("line/Law.lean",),
+    "sharp/Sharp.lean": ("field/Negativity.lean",),
+    "rebuild/Rebuild.lean": ("field/Field.lean",),
+    "relativity/Slice.lean": ("relativity/Spacetime.lean",),
+    "relativity/Covariance.lean": ("relativity/Slice.lean", "line/Line.lean"),
+    "relativity/Turn.lean": ("line/Line.lean",),
+    "relativity/Newton.lean": ("relativity/Turn.lean",),
+    "relativity/Cone.lean": ("relativity/Turn.lean",),
+    "relativity/Noncommuting.lean": ("line/Count.lean",),
+    "spacetime/Later.lean": ("spacetime/Invariant.lean",),
+    "spacetime/Round.lean": ("spacetime/Later.lean",),
+    "spacetime/Light.lean": ("spacetime/Round.lean", "spacetime/Table.lean"),
+    "spacetime/Sole.lean": ("spacetime/Light.lean",),
+    "spacetime/Place.lean": ("spacetime/Table.lean",),
+    "spacetime/Arise.lean": ("spacetime/Sole.lean", "spacetime/Place.lean"),
+    "spacetime/Model.lean": ("spacetime/Arise.lean",),
+    "spacetime/Speed.lean": ("spacetime/Model.lean",),
+    "spacetime/Phase.lean": ("spacetime/Model.lean", "relativity/Covariance.lean"),
+    "spacetime/Small.lean": ("spacetime/Arise.lean",),
+    "spacetime/Four.lean": ("spacetime/Model.lean",),
+    "spacetime/Exchange.lean": ("spacetime/Four.lean",),
+    "broken/Bend.lean": ("spacetime/Table.lean",),
+    "broken/Curve.lean": ("broken/Bend.lean",),
+    "broken/Timeless.lean": ("broken/Curve.lean", "spacetime/Exchange.lean"),
+    "broken/Sign.lean": ("broken/Timeless.lean",),
+    "broken/Frame.lean": ("broken/Bundle.lean", "broken/Timeless.lean"),
+    "broken/Motion.lean": ("broken/Frame.lean", "broken/Sign.lean"),
+    "broken/Wave.lean": ("broken/Motion.lean",),
+    "broken/Kept.lean": ("broken/Wave.lean",),
+    "broken/Seen.lean": ("broken/Kept.lean",),
+    "broken/Frozen.lean": ("broken/Curve.lean",),
+    "broken/Source.lean": ("broken/Timeless.lean",),
+    "broken/Gap.lean": ("spacetime/Model.lean",),
+    "matter/Vary.lean": ("broken/Frozen.lean",),
+    "matter/Energy.lean": ("broken/Source.lean",),
+    "matter/One.lean": ("broken/Frame.lean",),
+    "matter/Expand.lean": ("broken/Frame.lean", "broken/Sign.lean"),
+    "matter/Cosmos.lean": ("matter/Expand.lean",),
+    "matter/Filled.lean": ("matter/Cosmos.lean", "matter/Energy.lean", "broken/Frozen.lean"),
+    "matter/Flow.lean": ("matter/One.lean", "broken/Sign.lean"),
+    "matter/Swing.lean": ("matter/Cosmos.lean", "matter/Flow.lean"),
+    "matter/Tied.lean": ("matter/Swing.lean",),
+    "divisions/Schmidt.lean": ("divisions/Gram.lean",),
+    "divisions/Orbits.lean": ("divisions/Schmidt.lean", "divisions/Family.lean"),
+    "divisions/Kernel.lean": ("divisions/Orbits.lean",),
+    "divisions/Splits.lean": ("divisions/Gram.lean",),
+    "divisions/Divisions.lean": ("divisions/Splits.lean", "divisions/Kernel.lean"),
+    "own/Pull.lean": ("matter/Flow.lean", "broken/Source.lean"),
+    "own/Load.lean": ("own/Pull.lean",),
+    "own/Both.lean": ("own/Load.lean", "matter/Swing.lean"),
+    "own/Alone.lean": ("own/Both.lean", "matter/Filled.lean"),
+}
+IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
+WORKERS = 4
+TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check.py",
+         "jt/check.py", "parts/check.py", "cut/check.py", "field/check.py", "apart/check.py",
+         "order/check.py", "line/check.py", "sharp/check.py", "rebuild/check.py",
+         "relativity/check.py", "spacetime/check.py", "broken/check.py", "matter/check.py",
+         "divisions/check.py", "own/check.py")
+FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuild/numerics.py",
+          "own/numerics.py")
+AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
+LEAN = which(os.environ.get("LEAN", "lean"))
+
+
+def execute(argv, workdir, env):
+    p = subprocess.run(argv, env=env, cwd=workdir, text=True, stdout=subprocess.PIPE,
+                       stderr=subprocess.STDOUT)
+    if p.returncode:
+        print(p.stdout)
+        raise SystemExit(f"{argv[-1]} exited {p.returncode}")
+    return p.stdout
+
+
+def library():
+    """Compiled Mathlib: LEAN_PACKAGES, this checkout, or the checkout this worktree belongs to."""
+    roots = []
+    if os.environ.get("LEAN_PACKAGES"):
+        roots.append(Path(os.environ["LEAN_PACKAGES"]))
+    roots.append(HERE.parents[1] / PACKAGES)
+    git = subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"],
+                         cwd=HERE, text=True, capture_output=True)
+    if git.returncode == 0 and git.stdout.strip():
+        roots.append(Path(git.stdout.strip()).parent / PACKAGES)
+    for root in roots:
+        paths = sorted(root.glob("*/.lake/build/lib/lean"))
+        if paths:
+            return paths
+    raise SystemExit("No compiled Mathlib found. Build papers/cycle-obstruction/formal, "
+                     "or set LEAN_PACKAGES to its .lake/packages folder.")
+
+
+def audit(rel, out, expected):
+    seen = []
+    for name, used in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", out):
+        keys = {a.strip() for a in used.split(",") if a.strip()}
+        if not keys <= AXIOMS:
+            raise SystemExit(f"{name} has unexpected axioms {keys - AXIOMS}")
+        seen.append(name)
+    seen += re.findall(r"'([^']+)' does not depend on any axioms", out)
+    if len(seen) != expected or len(set(seen)) != len(seen):
+        raise SystemExit(f"{rel}: expected {expected} distinct axiom reports, received {len(seen)}")
+    if "sorryAx" in out or "error:" in out or "warning:" in out:
+        raise SystemExit(f"{rel}: unexpected error, warning or admission")
+    return len(seen)
+
+
+def main():
+    if not __debug__ or sys.version_info < (3, 10):
+        raise SystemExit("Use Python 3.10+ without optimization")
+    if not LEAN:
+        raise SystemExit("Add Lean 4.24.0 to PATH, or set LEAN to its executable.")
+    env = dict(os.environ, LEAN=LEAN, LEAN_PATH=os.pathsep.join(map(str, library())),
+               PYTHONDONTWRITEBYTECODE="1")
+    version = execute([LEAN, "--version"], HERE, env).strip()
+    if "version 4.24.0," not in version:
+        raise SystemExit("Use pinned Lean 4.24.0")
+    print(version)
+    print("Lean --trust=0 -DwarningAsError=true", flush=True)
+    found = {str(p.relative_to(HERE)) for p in HERE.glob("*/*.lean")}
+    if found != set(EXPECTED):
+        raise SystemExit(f"Lean files differ from the manifest: {sorted(found ^ set(EXPECTED))}")
+    for rel, expected in EXPECTED.items():
+        text = (HERE / rel).read_text()
+        if re.search(r"\b(sorry|admit|native_decide|axiom|unsafe)\b", text):
+            raise SystemExit(f"Review forbidden declaration or token in {rel}")
+        if text.count("#print axioms ") != expected:
+            raise SystemExit(f"{rel}: manifest expects {expected} axiom reports")
+    reports = 0
+    # A thread for every job, of which WORKERS run at a time. Waiting for an import takes no slot.
+    slots = Semaphore(WORKERS)
+    jobs = len(EXPECTED) + len(TESTS + FLOATS)
+    with tempfile.TemporaryDirectory() as built, ThreadPoolExecutor(jobs) as pool:
+        env["LEAN_PATH"] += os.pathsep + built
+
+        def build(rel):
+            for need in IMPORTS.get(rel, ()):
+                compiled[need].result()
+            source = HERE / rel
+            keep = ["-o", str(Path(built) / f"{source.stem}.olean")] if rel in IMPORTED else []
+            with slots:
+                return execute([LEAN, "--trust=0", "-DwarningAsError=true", *keep, source.name],
+                               source.parent, env)
+
+        def script(rel):
+            with slots:
+                return execute([sys.executable, "-B", Path(rel).name], HERE / Path(rel).parent, env)
+
+        # Files with imports go first. The manifest lists every file after the ones it imports.
+        compiled = {}
+        for rel in sorted(EXPECTED, key=lambda rel: rel not in IMPORTED and rel not in IMPORTS):
+            compiled[rel] = pool.submit(build, rel)
+        scripts = {rel: pool.submit(script, rel) for rel in TESTS + FLOATS}
+        for rel, expected in EXPECTED.items():
+            out = compiled[rel].result()
+            print(f"\n[{rel}]\n{out.strip()}", flush=True)
+            reports += audit(rel, out, expected)
+        for rel, job in scripts.items():
+            print(f"\n[{rel}]\n{job.result().strip()}", flush=True)
+    print(f"\nPASS: {len(EXPECTED)} Lean files, {reports} standard-only axiom reports, "
+          f"{len(TESTS)} exact calculation scripts, {len(FLOATS)} floating-point scripts.")
+
+
+if __name__ == "__main__":
+    main()

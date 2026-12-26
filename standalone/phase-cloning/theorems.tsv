@@ -1,0 +1,18 @@
+declaration	module	summary
+ClockNetwork.Cloning.Ensemble.frontier	Formal.ClockCloningEnsemble	Exact local-vs-joint fidelity Pareto frontier for finite-Kraus probabilistic cloners
+ClockNetwork.Cloning.Ensemble.cost	Formal.ClockCloningEnsemble	Sharp upper bound on total acceptance probability along the fidelity frontier
+ClockNetwork.Cloning.Unique.unique	Formal.ClockCloningUnique	Uniqueness of the Choi matrix of every frontier-optimal probabilistic phase cloner
+ClockNetwork.Cloning.Unique.unique_map	Formal.ClockCloningUnique	Uniqueness of the optimal cloning quantum instrument as a linear map
+ClockNetwork.Cloning.Single.bound	Formal.ClockCloningSingleResult	Sharp acceptance bound for single-Kraus (pure) phase cloners, including noncovariant maps
+ClockNetwork.Cloning.Single.best	Formal.ClockCloningSingleResult	Exact attainment of the single-Kraus phase-cloning ceiling in every dimension d
+ClockNetwork.Cloning.Single.strictly_less	Formal.ClockCloningSingleResult	Strict separation: single-Kraus acceptance is strictly below multi-Kraus optimum for even d
+ClockNetwork.Cloning.Single.same	Formal.ClockCloningSingleResult	Parity dichotomy: single-Kraus equals multi-Kraus optimum for every odd dimension d
+ClockNetwork.Cloning.six	Formal.ClockCloningSix	Exact rational-certified 99% local-fidelity frontier point in dimension d = 6
+ClockNetwork.Cloning.six_unrestricted	Formal.ClockCloningSix	Exact unrestricted probabilistic cloning acceptance 9/11 in dimension d = 6
+ClockNetwork.Cloning.Single.six	Formal.ClockCloningSingleSix	Single-Kraus 99%-accuracy rational enclosure and strict gap in dimension d = 6
+ClockNetwork.Witness.frontier	Formal.ClockWitnessExact	Exact witness accuracy-vs-agreement tradeoff frontier for physical clock Hamiltonians
+ClockNetwork.Witness.interval_bound	Formal.ClockWitnessPriceResult	Exact algebraic two-sided enclosure for optimal clock-witness performance
+ClockNetwork.Witness.ninety_nine	Formal.ClockWitnessPriceResult	Floating-point-free 10⁻⁸ rational certification at 99% agreement in d = 6
+ClockNetwork.Witness.six_certificates	Formal.ClockWitnessPriceResult	Complete certified triple (b = 0, 0.99, 1) on the physical 6-bank clock Hamiltonian
+ClockNetwork.Witness.mixed_ceiling	Formal.ClockWitnessMixed	Universal mixed-state witness ceiling across arbitrary finite registers
+ClockNetwork.Witness.exact_overlap	Formal.ClockWitnessSharpness	Exact sharpness attaining the witness bound at arbitrary overlap ε
