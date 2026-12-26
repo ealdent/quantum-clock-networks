@@ -3307,3 +3307,8 @@ time	ClockInterveneFrontierKnot	3,11,12,13	Derive the exact miss rate from the n
 time	ClockInterveneFrontierThreshold	3,11,12,13	There exists an integer cutoff minimizing the worst equal-prior risk over the whole curve.	False negatives and false positives are weighted equally.
 time	ClockInterveneFrontierDecision	3,11,12,13	A fixed pair of projective readouts followed by classical scoring minimizes worst-case error even over all ordered spectra.	A definite input suffices for the converse. No extra phase reference or extra copy is permitted.
 time	ClockInterveneFrontierSix	3,11,12,13	At six levels the maximum worst-case equal-prior success is 29/36.	This is a single clock pair and a separately supplied meter pair with six levels per device.
+time	ClockInterveneFrontierRanks	3,11,12,13	A minimal number of sums fixes the sorted rank at each grid point.	Strict increase of both energy lists.
+time	ClockInterveneFrontierTie	3,11,12,13	Equality holds exactly when every cell is maximal or already gets full credit.	Positive false-alarm budget.
+time	ClockInterveneFrontierRigidity	3,11,12,13	Even one tie before saturation forces equal steps of a common size.	At least two levels in each list.
+time	ClockInterveneFrontierGrowth	3,11,12,13	The cube of the optimal false-alarm limit times d squared tends to two thirds.	A square grid of ordered levels.
+time	ClockInterveneFrontierScale	3,11,12,13	Optimal equal-prior error times d to the two-thirds power tends to the cube root of 9/32.	Uniform independent pair sources, including threshold ties.

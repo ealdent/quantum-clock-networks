@@ -23,6 +23,12 @@ Move down the rows of equal-valued cells. Because both spectra increase strictly
 
 If both devices have the same spacing, every anti-diagonal is constant. Its [length reaches the bound](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Frontier.length). The detection probability at false-positive limit $\alpha$ is the [average](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Frontier.volume) of $\min(1,\alpha m_{ij})$ over the grid. Each term increases or stays fixed as its multiplicity increases. Therefore the matching ladder [wins at every limit](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Frontier.dominates), even for unequal sizes. Independent shifts of the two energy zeros and a common change of units leave every group unchanged.
 
+## Can a different design tie?
+
+Yes, at some settings. Take clock levels $0,1,2$. Try meters $0,1,2,3$ and then $0,1,3,4$. At false-alarm limit $1/2$, both detect $11/12$ of the proposed inputs. Every repeated sum already earns full credit. At limit $1/3$ they detect $7/9$ and $11/18$ respectively. In general, a [tie at any positive limit](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Frontier.ties) requires and suffices that each cell reach its multiplicity bound or already earn full credit.
+
+**Only equal steps tie at every setting** if both devices have at least two levels. In fact [one tie](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Frontier.unique_steps) with $0<\alpha\leq 1/\min(a,b)$ forces this conclusion. At that limit every multiplicity must be maximal. Sum $1/m_{ij}$ over the cells. Each distinct energy contributes one, so the number of distinct sums [equals the ladder's](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Frontier.few_sums). A path from the bottom energy to the top, increasing one index by one at a time, visits $a+b-1$ increasing energies. These exhaust the list. Thus the [rank of cell $(i,j)$](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Frontier.ranked), counting from zero, must be $i+j$. In particular $h_{i+1}+k_j=h_i+k_{j+1}$, so each clock increment equals every meter increment.
+
 ## How to set the decision threshold
 
 With equal prior probabilities, minimize half the sum of the missed-detection and worst false-positive probabilities. Let $N=ab$. Choose the **largest** integer $k$ between $1$ and $\min(a,b)$ satisfying
@@ -48,6 +54,19 @@ The energy-group sizes are $1,2,3,4,5,6,5,4,3,2,1$. The cutoff is $k=4$. The mat
 
 [Lean checks the six-level numbers](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Frontier.six) and [proves optimality](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Frontier.six_optimal). [Independent calculations](../../explainer/index.html#check/time/check_clock_design) enumerate 576 rectangular ladder sizes and 4,096 pairs of small ordered spectra.
 
+## How fast does the error fall?
+
+With $d$ levels on each of the four devices, the [exact leading constant](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Frontier.asymptotic) is
+
+$$
+ d^{2/3}\Pr(\mathrm{error})_{\rm worst,opt}\ \longrightarrow\
+ (9/32)^{1/3}\ \simeq\ 0.655185 .
+$$
+
+Multiply the number of levels by eight and the error eventually falls by a factor of four. This limits what one trial with two such sources can accomplish. For example with 100 levels the optimal rule has a 4% false-alarm limit and misses 2.08% of the proposed inputs, giving 3.04% worst equal-prior error.
+
+To see the scaling, bracket $3d^2$ between $(k-1)k(2k-1)$ and $k(k+1)(2k+1)$. Thus $k$ grows without bound and [dividing by $3k^3$](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Frontier.scaled_size) gives $d^2/k^3\to 2/3$. Substituting in the risk formula gives [$k$ times the risk tending to $3/4$](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Frontier.scaled_risk). Cubing and combining gives the result, including either cutoff at a tie.
+
 **Scope.** This improves a test for coherence already in the proposed sources. It cannot decide whether measuring a clock makes time pass. A [shared random start](SHARED.md) changes the physical restrictions and removes the distinction. Dimensional gain here concerns a larger coherent pair in one trial. The [many-pair error rate](ACCURACY.md) uses a different resource and objective.
 
 [How the detectors work](FRONTIER.md) · [What looks new?](REVIEW.md)
@@ -63,3 +82,8 @@ The energy-group sizes are $1,2,3,4,5,6,5,4,3,2,1$. The cutoff is $k=4$. The mat
 * [Choose the best threshold](../../explainer/index.html#source/studies/formal/ClockInterveneFrontierThreshold.lean)
 * [Optimize the hardware and decision together](../../explainer/index.html#source/studies/formal/ClockInterveneFrontierDecision.lean)
 * [Check two and six levels](../../explainer/index.html#source/studies/formal/ClockInterveneFrontierSix.lean)
+* [Order all the distinct sums](../../explainer/index.html#source/studies/formal/ClockInterveneFrontierRanks.lean)
+* [Find all ties at a given limit](../../explainer/index.html#source/studies/formal/ClockInterveneFrontierTie.lean)
+* [Show when matching steps are necessary](../../explainer/index.html#source/studies/formal/ClockInterveneFrontierRigidity.lean)
+* [Find the growth of the optimal cutoff](../../explainer/index.html#source/studies/formal/ClockInterveneFrontierGrowth.lean)
+* [Prove the sharp error law](../../explainer/index.html#source/studies/formal/ClockInterveneFrontierScale.lean)

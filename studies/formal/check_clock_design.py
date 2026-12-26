@@ -41,6 +41,10 @@ def ordered(h,k):
         same = sum(m*m for m in u.values()) == sum(m*m for m in v.values())
         uniform = len({seq[t+1]-seq[t] for seq in (h,k) for t in range(len(seq)-1)}) == 1
         assert same == uniform
+        for alpha in (Q(1,min(a,b)),Q(1,2),Q(1,3),Q(1,5)):
+            tie = all(u[h[i]+k[j]] == v[i+j] or alpha*u[h[i]+k[j]] >= 1
+                      for i,j in product(range(a),range(b)))
+            assert tie == (ceiling(u,alpha) == ceiling(v,alpha))
 
 
 if __name__ == "__main__":
@@ -51,6 +55,10 @@ if __name__ == "__main__":
         ordered(h,k)
     print("576 rectangular ladder pairs. Exact optimal risk matches every possible change of slope.")
     print("4096 ordered spectrum pairs. Every cell respects the ladder bound.")
+    l = law(range(3),range(4))
+    w = law(range(3),(0,1,3,4))
+    for alpha in (Q(1,2),Q(1,3)):
+        print(f"At {alpha} the 3 by 4 ladder detects {ceiling(l,alpha)}, the uneven one {ceiling(w,alpha)}.")
     for a,b in [(2,2),(3,3),(6,6),(3,20),(6,1000),(100,100)]:
         k,miss,error = threshold(a,b)
         print(f"{a} by {b}. False alarm {Q(1,k)}, miss {miss}, worst equal-prior error {error}.")
