@@ -6,6 +6,8 @@
 
 **Two suitably related clocks can determine a geometry of time.** Under explicit assumptions on an infinite quantum system, one can recover translations, a future cone and the elapsed time along a path in one spatial dimension. No list of instants or prescribed Hamiltonian on that spacetime enters the tests. There is still a physical choice of which observables count as local, an assumption of exact access, and a choice to interpret positive energy as future. No argument here shows that reading a clock makes events happen.
 
+**Finite tests can miss a return.** In a [family of periodic models](Return.md), every fixed finite protocol of the specified kind approaches the predictions of the nonreturning model. A test comparing the two orders of displacement resolves a difference at a window proportional to the return period raised to the power $2/3$ for a fixed excited input. [Redesigning the input under the same mean energy ceiling](Echo.md) reduces this to the square root of the period.
+
 These are research drafts prompted by the clock-record study. The examples and implications below have different hypotheses. They are not steps of one proof about our universe.
 
 ## What changed since the clock-record experiment?

@@ -1,6 +1,6 @@
 # One clock allows both a recurrent and a nonrecurrent universe
 
-[Study 26](README.md) · [One line](CausalLine.md) · [Checking a pair](Square.md) · [Flat geometry](LightCone.md) · [Flat spectrum](Matter.md)
+[Study 26](README.md) · [One line](CausalLine.md) · [Checking a pair](Square.md) · [Flat geometry](LightCone.md) · [Flat spectrum](Matter.md) · [Finite tests of a return](Return.md)
 
 **Keep the state, the laboratory algebra, the first clock and all its experiments fixed.** In one realization two different choices of the second clock pass the individual recognition tests. In one case the sum of the two positive generators gives a nonrecurrent flow off the vacuum. In the other case every state returns exactly. One mixed commutator experiment separates these particular alternatives.
 
