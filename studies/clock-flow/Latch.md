@@ -1,6 +1,6 @@
 # A single lasting bit forces an entire clock
 
-[Study 26](README.md) · [A resident's options](Records.md) · [Stationary alternatives](Archive.md) · [Quantitative obstruction](Pump.md) · [Noise](LatchNoise.md)
+[Study 26](README.md) · [Activate by reading](Reader.md) · [A resident's options](Records.md) · [Stationary alternatives](Archive.md) · [Quantitative obstruction](Pump.md) · [Noise](LatchNoise.md)
 
 A memory starts blank. At a tick it says “written” and keeps saying so at every later tick. No one needs to count the ticks, operate the pointer again or extract a sequence of dates. **If that binary report is exact in a closed system with the same unitary step each time, the whole system necessarily contains a perfectly distinguishable clock.** Its mean energy above a lower bound times the tick interval is at least $\pi\hbar$. One bounded, time-independent Hamiltonian attains the bound, copies a choice into two memories and uses the second copy to control a lamp.
 

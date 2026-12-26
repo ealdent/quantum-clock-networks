@@ -14,6 +14,7 @@
   "links.py": "2 positions. Connected 1, all link tests pass 1, single line from fixed root 1.\n3 positions. Connected 4, all link tests pass 3, single line from fixed root 2.\n4 positions. Connected 38, all link tests pass 16, single line from fixed root 6.\n5 positions. Connected 728, all link tests pass 125, single line from fixed root 24.\nCrossing example. Every phase pair has a mode. The joint weights expose the failure.\nUncontrolled cycle. All named tests pass. Joint qutrit replacements still factor.\nBoth signs retain zero on each of six selected rim links. The other nine links matter.",
   "outer.py": "5 gamma identities, 21 weighted extremizers, small-noise exponent and 3 semicircle extremizers",
   "rare.py": "3 direct matrix tests up to 1100 digits, 8 scaled tests to E = 180, 320 mixed-basis trials",
+  "readers.py": "126-dimensional fixed Hamiltonian, matched effects and marginals, 16 reads\n200 phase optima and 200 incoherent competitors",
   "records.py": "PASS 28 supports x 3 branch types, 5 noncommuting edits, program loss 1/2\nPASS 3-site open and 9-site closed records, entangled unread-channel control",
   "refinement.py": "PASS 36 complete stationary histories, dimensions 2/3/5, all prefixes and weighted displays\nPASS 6 fixed-generator refinements, 5 two-site concentration controls\nAt N=16385, endpoint half-phase error 0.0353, two-site mass 0.9961",
   "register.py": "48 spectral windows, 3 high-energy tails and an adaptive binary tree with 8,192 final leaves",

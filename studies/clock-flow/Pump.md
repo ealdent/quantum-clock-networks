@@ -1,6 +1,6 @@
 # The exact price of a visible start
 
-[Study 26](README.md) · [One lasting bit](Latch.md) · [Stationary alternatives](Archive.md) · [Lean identity](formal/LatchPump.lean)
+[Study 26](README.md) · [Keep the same interacting law](Reader.md) · [One lasting bit](Latch.md) · [Stationary alternatives](Archive.md) · [Lean identity](formal/LatchPump.lean)
 
 Can approximate stationarity rescue the independent-clock explanation? For an exact permanent write the answer has a sharp numerical boundary, even with arbitrarily many hidden degrees of freedom.
 

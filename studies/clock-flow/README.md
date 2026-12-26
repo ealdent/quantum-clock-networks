@@ -2,6 +2,8 @@
 
 [Study map](../README.md) · [Starting question](../frontiers/CLOCK_PRIORITY.md) · [Related work](RELATED_WORK.md) · [Proof inventory](lean.tsv) · [Kernel replay](replay.json) · [Checks](checks.json) · [Source hashes](sources.tsv)
 
+**Can a reading start a lasting record?** [Two readers](Reader.md) give identical outcomes and identical immediate local states. One changes a joint phase and starts a writer which sets two memories and uses the second to light a lamp. The other leaves the lamp dark half the time. More generally, in a stationary device initially certain to be blank, a Lüders outcome of probability $q$ leaves at least probability $q$ of a blank at **every** later reading under the same law. This bound allows arbitrary clock interactions.
+
 **One clock is insufficient, even with exact knowledge of its state and all its experiments in the model below.** Keep those data fixed. One extension returns every state after a common period. In another extension every excitation eventually has vanishing overlap with its initial state. A [joint experiment](Curvature.md) distinguishes them.
 
 **Two suitably related clocks can determine a geometry of time.** Under explicit assumptions on an infinite quantum system, one can recover translations, a future cone and the elapsed time along a path in one spatial dimension. No list of instants or prescribed Hamiltonian on that spacetime enters the tests. There is still a physical choice of which observables count as local, an assumption of exact access, and a choice to interpret positive energy as future. No argument here shows that reading a clock makes events happen.
