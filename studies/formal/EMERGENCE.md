@@ -16704,7 +16704,7 @@ One set of local constraints gives the exact recorded data without an evolution,
 * [See why passage remains undecided](../../explainer/index.html#emergence/766), [test a frozen receipt](../../explainer/index.html#emergence/767) and [count the cost of insisting on growth](../../explainer/index.html#emergence/769).
 * [Match the first score exactly](../../explainer/index.html#emergence/771) and [check how much of the memory is reliable](../../explainer/index.html#emergence/772).
 * [Try one fixed cell](../../explainer/index.html#emergence/773), [bound what another notebook can say](../../explainer/index.html#emergence/774) and [choose a sample size](../../explainer/index.html#emergence/775).
-* [Read all the signs together](../../explainer/index.html#emergence/776) to bound the reliability of a proposed past. [Remove the assumption about the lamps](../../explainer/index.html#emergence/777) and see what the resident alone can establish.
+* [Read all the signs together](../../explainer/index.html#emergence/776) to bound the reliability of a proposed past. [Remove the assumption about the lamps](../../explainer/index.html#emergence/777) and [allow for imperfect local checks](../../explainer/index.html#emergence/779).
 * [Inspect the calculations](../../explainer/index.html#check/time/check_clock_resident) · [Check the single cell](../../explainer/index.html#check/time/check_clock_neighbour) · [Compare related work](../../explainer/index.html#literature/47)
 
 The [previous obstruction](../../explainer/index.html#emergence/756) concerned a notebook added to a system that must remain in its unique pure state. Put the notebook **inside** the system instead. Compare possible reports of the very same physical registers. Start without dates, a designated initial report or an instruction to write anything.
@@ -17325,7 +17325,36 @@ For each $s$, add the counts of the patterns on which the proposed guess would w
 
 Lean checks [all three limits](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.six) and proves the last condition is exactly [immediate inclusion of information](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.genuine). These are three separately optimized guesses. The [matrix calculation](../../explainer/index.html#check/time/check_clock_labels) checks all local comparisons, both hidden readings and the complete reduced state for three to six cells.
 
-Keep both ends of the range. There is no poorer neighbour at the empty notebook and there are two at the full one. A complete earlier notebook would also have to get the marks right. None of the three scores establishes that anyone occupied the guessed configuration.
+Keep both ends of the range. There is no poorer neighbour at the empty notebook and there are two at the full one. A complete earlier notebook would also have to get the marks right. None of the three scores establishes that anyone occupied the guessed configuration. The [next calculation](../../explainer/index.html#emergence/779) allows small errors in the tests.
+
+**Files** [ClockResidentGuards.lean](ClockResidentGuards.lean) · [ClockResidentFactor.lean](ClockResidentFactor.lean) · [ClockResidentLikelihood.lean](ClockResidentLikelihood.lean) · [ClockResidentOptimum.lean](ClockResidentOptimum.lean) · [ClockResidentSix.lean](ClockResidentSix.lean) · [check_clock_labels.py](check_clock_labels.py)
+
+## 779. What if the local checks sometimes fail?
+
+**The witness can still be held below one correct guess in two** on the [poorer-pattern question](../../explainer/index.html#emergence/778). The following sufficient conditions are demanding. For six cells keep the legal flags and the specified measurements, and put two limits on their true probabilities.
+
+* Every one of the 768 visible words has probability at most $1.002/768$. This allows a relative excess of 0.2% above uniform.
+* For every enabled local comparison, the chance of a difference is at most **one in a million**, conditional on the other visible bits. A small average could hide a large error on a rare pair.
+
+These assumptions give a [ceiling of 49.895425%](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.minority) on the witness's success, including both endpoint patterns. We have made no assumption about how well the witness can read the lamps.
+
+### Where does the margin come from?
+
+Write $N=2n\,2^n$ for the number of words on $n$ cells. Let $U/N$ bound the probability of each word and let $x^2$ bound the conditional error with $x\ge 0$. For any of the three questions, take its best success rate $P_*$ under the exact checks. Then [every separate witness obeys](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.robust)
+
+$$P \le U(P_*+4nx).$$
+
+In the six-cell example substitute $364/768$ for $P_*$, $1.002$ for $U$ and $0.001$ for $x$. The square root matters. Allowing one error in a million already adds about 2.4 percentage points to the bound.
+
+1. For a compared pair, collect the amplitudes of all remaining registers in two vectors $f$ and $g$. The [conditional error](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.conditional) is the squared length of $f-g$ divided by twice the sum of their squared lengths. An empty pair contributes nothing.
+2. Fix a proposed set of winning witness answers. The [difference in their weights](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.event) is bounded by the product of the lengths of $f-g$ and $f+g$. This [costs at most](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.nearby) $4xU/N$ in probability per comparison. Keep the original question fixed even when comparing two different flag patterns.
+3. It takes [at most two comparisons per dark flag](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.to_full) to reach the common all-lit representative in the calculation. Complementary flag patterns have $n$ dark flags between them. The [average budget](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.mean_cost) is therefore $n$ comparisons per word. Sum the costs over all $N$ words and use the [original counting argument](../../explainer/index.html#proof/ClockNetwork.Resident.Ring.Label.weighted) with the weight cap.
+
+### A check with a weak copy
+
+The [numerical experiment](../../explainer/index.html#check/time/check_clock_labels) gives a separate register a small chance, one in a million, of showing the exact flags. It also shifts word weights by 0.1% above or below uniform according to the first flag. The largest conditional error is about 0.75 in a million. The chosen readout guesses the poorer pattern correctly **47.40%** of the time, within its calculated **49.52%** ceiling.
+
+These are predictions for specified states. Seeing zero failures in a few trials would give little evidence for a one-in-a-million limit on every pair. The [194-reading plan](../../explainer/index.html#emergence/775) tests a different, single-cell prediction. It cannot certify these many conditions.
 
 ### What would it take to establish a sequence of experiences?
 
@@ -17333,4 +17362,4 @@ The three-answer resident has enough information to report “I remember knowing
 
 A theory of passage would have to say how that connection affects something the resident can check. A clock label, a correct reconstruction or a longer chain of memories alone leaves the [three accounts](../../explainer/index.html#emergence/766) available. Our operational definition of an observer covers what it can distinguish and report. It makes no assumption about whether a report is accompanied by conscious experience.
 
-**Files** [ClockResidentGuards.lean](ClockResidentGuards.lean) · [ClockResidentFactor.lean](ClockResidentFactor.lean) · [ClockResidentLikelihood.lean](ClockResidentLikelihood.lean) · [ClockResidentOptimum.lean](ClockResidentOptimum.lean) · [ClockResidentSix.lean](ClockResidentSix.lean) · [check_clock_labels.py](check_clock_labels.py)
+**Files** [ClockResidentTolerance.lean](ClockResidentTolerance.lean) · [ClockResidentDistance.lean](ClockResidentDistance.lean) · [ClockResidentImperfect.lean](ClockResidentImperfect.lean)

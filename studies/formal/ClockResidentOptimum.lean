@@ -19,25 +19,31 @@ theorem total (c : Checks F) : (∑ r, ∑ w, Complex.normSq (F w r)) = (2*n*2^n
   change ∑ w, Law.mass (F w) = _
   simp [c.uniform,count]
 
-theorem condition (h : 2 ≤ n) (c : Checks F) (r : R) :
+omit [Fintype R] in
+theorem condition (sameLabel : ∀ w, F w = F (full,label w)) (r : R) :
     (∑ w : Word n, if win w.1 (predict r) then Complex.normSq (F w r) else 0) =
       ∑ s, (tally win s (predict r):ℝ) * Complex.normSq (F (full,s) r) := by
   simp only [← group,Nat.cast_sum,sum_mul]
   rw [sum_comm]
   refine sum_congr rfl fun w _ => ?_
-  rw [factor h c w]
+  rw [sameLabel w]
   cases win w.1 (predict r) <;> simp [ite_mul]
 
-theorem limit (h : 2 ≤ n) (c : Checks F) : success win F predict ≤ optimum win := by
-  simp only [success,condition win F predict h c,optimum,Nat.cast_sum]
+theorem weighted (sameLabel : ∀ w, F w = F (full,label w))
+    (U : ℝ) (cap : ∀ w, Law.mass (F w) ≤ U) : success win F predict ≤ optimum win * U := by
+  simp only [success,condition win F predict sameLabel,optimum,Nat.cast_sum,sum_mul]
   rw [sum_comm]
   refine sum_le_sum fun s _ => ?_
   calc
     _ ≤ ∑ r, (best win s:ℝ) * Complex.normSq (F (full,s) r) := by
       refine sum_le_sum fun r _ => mul_le_mul_of_nonneg_right ?_ (Complex.normSq_nonneg _)
       exact_mod_cast le_sup (f := tally win s) (mem_univ (predict r))
-    _ = _ := by
-      rw [← mul_sum,show (∑ r, Complex.normSq (F (full,s) r)) = 1 from c.uniform _,mul_one]
+    _ ≤ _ := by
+      rw [← mul_sum]
+      exact mul_le_mul_of_nonneg_left (cap _) (by positivity)
+
+theorem limit (h : 2 ≤ n) (c : Checks F) : success win F predict ≤ optimum win := by
+  simpa only [mul_one] using weighted win F predict (factor h c) 1 (fun w => (c.uniform w).le)
 
 theorem attain (h : 2 ≤ n) :
     ∃ p : Mask n → Legal n, success win marks p = optimum win := by
@@ -46,7 +52,7 @@ theorem attain (h : 2 ≤ n) :
     exact ⟨b,e⟩
   choose p hp using max
   refine ⟨p,?_⟩
-  simp only [success,condition win marks p h marked,optimum,Nat.cast_sum]
+  simp only [success,condition win marks p (factor h marked),optimum,Nat.cast_sum]
   refine sum_congr rfl fun r _ => ?_
   simp [marks,all,apply_ite Complex.normSq,hp]
 

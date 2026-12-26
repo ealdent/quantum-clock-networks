@@ -76,6 +76,7 @@ In a single stationary state one report contains a complete reconstruction of an
 | [Can all cells be read together?](../../explainer/index.html#emergence/776) | [One setting](ClockResidentArray.lean) · [Squared differences](ClockResidentCycle.lean) · [Paths](ClockResidentArc.lean) · [Weight bounds](ClockResidentVariation.lean) · [Total sign](ClockResidentTotal.lean) · [Separate receipt](ClockResidentReceipt.lean) · [Rates](ClockResidentReadings.lean) |
 | [What if the lamps are untrusted?](../../explainer/index.html#emergence/777) | [Two bases](ClockResidentWalsh.lean) · [Observable equivalence](ClockResidentNotebook.lean) · [Exact comparison](ClockResidentVerdict.lean) |
 | [How often can a witness guess the poorer pattern?](../../explainer/index.html#emergence/778) | [Local tests](ClockResidentGuards.lean) · [Shared data](ClockResidentFactor.lean) · [Compatible words](ClockResidentLikelihood.lean) · [Optimal readout](ClockResidentOptimum.lean) · [Six-cell counts](ClockResidentSix.lean) |
+| [What if a local check sometimes fails?](../../explainer/index.html#emergence/779) | [Error probability](ClockResidentTolerance.lean) · [Comparison count](ClockResidentDistance.lean) · [Imperfect tests](ClockResidentImperfect.lean) |
 
 Run `python3 studies/formal/check_clock_resident.py` from the root with NumPy and SciPy. It checks the two three-cell devices on the full physical basis, tests the two possible descriptions of a receipt and computes the four- and six-cell probabilities from local matrices.
 
