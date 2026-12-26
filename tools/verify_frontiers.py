@@ -19,7 +19,10 @@ OUT = ROOT / "studies/frontiers"
 SOURCES = ROOT / "processed"
 GROUPS = ("clock-emergence", "internal-observer", "observer-arrow", "black-hole-time",
           "jt-clock-review", "jt-observer", "jt-autonomy", "jt-memory",
-          "jt-classical", "jt-capacity", "curve-information", "clock-record-time", "path-capacity")
+          "jt-classical", "jt-capacity", "curve-information", "clock-record-time", "path-capacity",
+          "time-gauge", "programmable-measurements", "signal-information")
+LOOSE_IMPORTS = frozenset({"time-gauge", "programmable-measurements", "signal-information"})
+PRINT_ONLY = {"signal-information/Main.lean": "SignalInfo", "programmable-measurements/Main.lean": "ProgMeas"}
 
 # Keep original collections byte-for-byte intact. Within each study, files
 # under extensions/ are new proofs kept separately in studies/frontiers.
@@ -38,6 +41,8 @@ def files(root=SOURCES):
                 raise SystemExit(f"Unexpected link in study sources: {p}")
             if p.is_file() and p.name != ".DS_Store" and "__pycache__" not in p.parts:
                 paths[p.relative_to(root).as_posix()] = p
+        if root != SOURCES:
+            continue
         for p in sorted((OUT / group).glob("*.lean")):
             key = f"{group}/extensions/{p.name}"
             if p.is_symlink() or key in paths or p != location(key):
@@ -94,24 +99,53 @@ def environment(tmp, sources):
     return lean, env
 
 
+def prepare_modules(tmp, sources):
+    """Resolve bare study-local imports only in scratch copies, preserving line numbers."""
+    aliases, modules = {}, {}
+    for key, path in sources.items():
+        group = key.split("/")[0]
+        if group in LOOSE_IMPORTS and "/extensions/" not in key:
+            alias = group, path.stem
+            if alias in aliases:
+                raise SystemExit(f"Ambiguous local import: {alias}")
+            aliases[alias] = module(key)
+    for key, path in sources.items():
+        name = module(key)
+        if name in modules:
+            raise SystemExit(f"Module name collision: {key}")
+        target = tmp.joinpath(*name.split(".")).with_suffix(".lean")
+        target.parent.mkdir(exist_ok=True, parents=True)
+        text = path.read_text()
+        group = key.split("/")[0]
+        def qualify(match):
+            ref = match.group(1)
+            if ref.startswith("Mathlib."):
+                return match.group()
+            if (group, ref) not in aliases:
+                raise SystemExit(f"Unresolved import {ref} in {key}")
+            return "import " + aliases[group, ref]
+        if group in LOOSE_IMPORTS and "/extensions/" not in key:
+            text = IMPORT.sub(qualify, text)
+        # One archival module describes its own "#print axioms" commands.
+        scan = text.replace("Re-exports and axiom-audits", "Re-exports and audits")
+        if re.search(r"\b(sorry|admit|native_decide|axiom|unsafe)\b", scan):
+            raise SystemExit(f"Review proof token: {key}")
+        if not target.is_file() or target.read_text() != text:
+            target.write_text(text)
+        modules[name] = target
+    return modules
+
+
 def compile_modules(tmp, sources, jobs):
+    modules = prepare_modules(tmp, sources)
     lean, env = environment(tmp, sources)
     command = [lean, "--trust=0", "-DwarningAsError=true"]
-    by_module = {module(key): key for key in sources}
-    if len(by_module) != len(sources):
-        raise SystemExit("Module name collision")
     def build(name):
-        key = by_module[name]
-        path = sources[key]
-        target = tmp.joinpath(*module(key).split(".")).with_suffix(".lean")
-        target.parent.mkdir(exist_ok=True, parents=True)
-        target.write_bytes(path.read_bytes())
-        if re.search(r"\b(sorry|admit|native_decide|axiom|unsafe)\b", target.read_text()):
-            raise SystemExit(f"Review proof token: {key}")
+        target = modules[name]
         output = run([*command, "-o", str(target.with_suffix(".olean")), str(target)], tmp, env)
-        print("Checked", key, flush=True)
+        print("Checked", name, flush=True)
         return output
-    outputs = compile_ordered({module(k): p for k, p in sources.items()}, build, jobs)
+    outputs = compile_ordered(modules, build, jobs)
     return command, env, outputs
 
 
@@ -159,7 +193,7 @@ def check_runs(paths, results):
 
 def check_reports(paths, sources, outputs):
     """Match printed results to their original logs, including axiom-free proofs."""
-    expected, actual = Counter(), Counter()
+    expected, actual, direct = Counter(), Counter(), []
     for key, log in paths.items():
         if key.endswith("/verification.txt"):
             expected.update((key, r) for r in reported_axioms(log.read_text()))
@@ -171,11 +205,23 @@ def check_reports(paths, sources, outputs):
             if reports:
                 raise SystemExit(f"Unexpected archived report in new proof {key}")
             continue  # New proofs are inspected by ProofAudit and kernel replay.
+        if key in PRINT_ONLY:
+            # These packages supply #print commands without a transcript.
+            names = re.findall(r"^#print axioms ([\w.]+)$", sources[key].read_text(), re.M)
+            qualified = [n if "." in n else PRINT_ONLY[key] + "." + n for n in names]
+            if not qualified or qualified != [n for n, _ in reports]:
+                raise SystemExit(f"Unexpected proof report: {key}")
+            direct.extend(reports)
+            continue
+        if key.split("/")[0] in {"programmable-measurements", "signal-information"}:
+            if reports:
+                raise SystemExit(f"Unregistered axiom reports: {key}")
+            continue
         archive = archive_key(paths, key)
         actual.update((archive, r) for r in reports)
     if actual != expected or not expected:
         raise SystemExit(f"Axiom mismatch: missing {expected-actual}, extra {actual-expected}")
-    return [report for _, report in actual.elements()]
+    return [report for _, report in actual.elements()] + direct
 
 
 def check_imports(tmp, paths, sources, command, env, outputs):
@@ -194,7 +240,7 @@ def check_imports(tmp, paths, sources, command, env, outputs):
     if any(fresh.get(name) != deps for name, deps in reports):
         raise SystemExit("Printed and imported axiom dependencies differ")
     print(f"PASS: {len(modules)} joint imports, {len(fresh)} named proofs, "
-          f"{len(reports)} archived reports", flush=True)
+          f"{len(reports)} checked axiom reports", flush=True)
     return "\n".join(lines) + "\n", replay(tmp, modules, imports, command, env)
 
 
@@ -203,19 +249,24 @@ def replay(tmp, modules, imports, command, env):
     run([*command, "-o", "Frontiers.olean", "Frontiers.lean"], tmp, env)
     shutil.copyfile(Path(__file__).with_name("FrontierReplay.lean"), tmp / "Replay.lean")
     records = run([*command, "Replay.lean"], tmp, env)
-    counts, generated = {}, []
+    counts, generated, renamed = {}, [], []
     for row in records.splitlines():
         if row.startswith("G\t"):
             generated.append(row[2:])
             continue
         tag, m, n = row.split("\t")
+        if tag in {"E", "P", "C"} and m in modules:
+            renamed.append([tag, m, n])
+            continue
         if tag != "R" or m in counts:
             raise SystemExit("Unexpected replay output")
         counts[m] = int(n)
-    if set(counts) != set(modules) | {"Frontiers"} or any(counts[m] == 0 for m in modules):
+    empty = {m for m in modules if counts.get(m) == 0}
+    # An audit-only file contains imports and #print commands, no definitions.
+    if set(counts) != set(modules) | {"Frontiers"} or empty != modules.keys() & {module("signal-information/Main.lean")}:
         raise SystemExit("Incomplete replay")
     print(f"PASS: kernel replay of {sum(counts.values())} local constants")
-    return {"logical": counts, "generated": generated}
+    return {"logical": counts, "generated": generated, "replayNames": sorted(renamed)}
 
 
 def record(name, text, write):

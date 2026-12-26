@@ -17,7 +17,9 @@ LABELS = {"clock-emergence": "Order without dates", "internal-observer": "Choice
           "jt-autonomy": "Autonomous comparisons", "jt-memory": "Writing a memory",
           "jt-classical": "Keeping a record", "jt-capacity": "Limits on reading",
           "curve-information": "Information in signals",
-          "clock-record-time": "What the reader selects", "path-capacity": "Optimal signal paths"}
+          "clock-record-time": "What the reader selects", "path-capacity": "Optimal signal paths",
+          "time-gauge": "Order and the choice of frame", "programmable-measurements": "Programming a detector",
+          "signal-information": "Overlap and information"}
 
 
 # Register each proof-bearing study once for the reader and the source checker.
@@ -118,7 +120,7 @@ def include(data):
     runs = json.loads((OUT/"checks.json").read_text())
     check_runs(paths, runs)
     data["reviews"] = list(reviews(paths, runs))
-    groups = {g["id"]:g for name in ("observers", "gravity", "signals", "readings")
+    groups = {g["id"]:g for name in ("observers", "gravity", "signals", "readings", "frames")
               for g in json.loads((OUT/(name+".json")).read_text())}
     data["frontiers"] = [groups[k] for k in GROUPS]
     data["replayed"] = sum(json.loads((OUT/"replay.json").read_text())["logical"].values())
@@ -135,6 +137,11 @@ def include(data):
                         (names is None or Path(k).name in names)]
             if names is not None and set(names) != {Path(k).name for k in selected}:
                 raise ValueError((study["route"], names, selected))
+            for extension in study.pop("extensions", []):
+                k = f"{key}/extensions/{extension}"
+                if k not in paths:
+                    raise ValueError("Missing extension: " + k)
+                selected.append(k)
             for k in selected:
                 if k in mapped:
                     raise ValueError("Duplicate assignment: " + k)
@@ -167,7 +174,8 @@ def include(data):
                      route=route(k,runs), parent=study["route"])
         scope = dict(pages=[], case=study["route"], title=study["title"])
         if p.suffix == ".lean":
-            declarations = inv.pop(entry["path"])
+            # This entry point contains only imports and #print commands.
+            declarations = [] if k == "signal-information/Main.lean" else inv.pop(entry["path"])
             entry.update(scope=dict(scope,checked=study["lean"],outside=study["limits"]),
                          declarations=declarations)
             data["modules"].append(entry)

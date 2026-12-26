@@ -208,7 +208,7 @@ def inventory(rows, modules):
     for mod, path in modules.items():
         for start, line in enumerate(path.read_text().splitlines(), 1):
             if match := DECL.match(line):
-                short = match.group(1)
+                short = match.group(1).removeprefix("_root_.")
                 hits = [(name, *entry) for (n, name), entry in found[mod].items()
                         if n == start and (name == short or name.endswith("." + short))]
                 if len(hits) != 1:

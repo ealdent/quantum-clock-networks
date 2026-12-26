@@ -1,0 +1,279 @@
+[
+  {
+    "id": "time-gauge",
+    "title": "Can we tell which reading came between two others?",
+    "takeaway": "Erase the dates on three clock readings. Keep the same two physical parts at each reading. If those parts interact under one fixed law over a short enough interval, a quantity computed from their joint transformations identifies the endpoints. The third reading is the middle one.",
+    "relation": "This asks how much order survives when we can change the description at each reading. A frame is a choice of coordinates for the other systems, made separately at each clock value. The answer depends on which changes preserve the physical setup. One stationary vector, the full space of allowed states and the full constraint operator supply different evidence.",
+    "status": "The strongest result recovers relative order inside a specified family. It assumes the common law and a division into parts. It also needs access to joint transformations or equivalent information about the space of solutions. A collection of single-clock outcomes does not supply that information. Neither a present moving through the readings nor a cause of passage follows.",
+    "experiments": [
+      {
+        "dir": "order",
+        "title": "How can undated readings be put in order?",
+        "finding": "Compare each pair of readings. In a short interval, the strength of the interaction visible in a pair grows with its separation. The strongest pair contains the endpoints. This identifies the middle even if we change the basis of each part independently at each reading.",
+        "argument": "Write the transformation between two readings as a matrix whose two indices now refer to the two parts. Add the squared sizes of its two-by-two minors. The result vanishes for a product transformation. For a single interacting Hermitian generator it increases strictly near zero. A second invariant can orient a short, equally spaced two-qubit example when all three couplings are present.",
+        "lean": "Emerge.gap_local and Emerge.order_iff_interaction give the invariant test. Order.chronology fixes an injective order up to reversal. Arrow.direction_iff treats the extra direction test. Axes.no_order shows why interaction alone is insufficient.",
+        "limits": "The data are blocks of a common law on a fixed split, with independent local changes of basis. The time parameters appear in the generating model. Large separations can repeat the same score. An experiment that reconstructs these blocks must justify how it obtains them."
+      },
+      {
+        "dir": "rigidity",
+        "title": "When does a finite clock fix one law?",
+        "finding": "If the full constraint is an additive clock energy plus a system energy, and clock energy connects every reading by some chain, a reader preserving that form has only one system basis change and a phase for each reading.",
+        "argument": "Look at an off-diagonal clock block. Equality of the two descriptions forces adjacent changes of basis to be proportional. Propagate around the connected graph. A diagonal block then gives a single conjugation and a shift of the energy origin.",
+        "lean": "DialRigidity.rigid and DialRigidity.law give the matrix identities. DialRigidity.switched_not_free checks a failure of a weaker loop test. Wrap.same_physical and Wrap.differs distinguish matching solutions from matching the full constraint.",
+        "limits": "Unitarity turns proportionality into a phase. Fixing the dial and the whole operator is stronger than fixing the stationary states. The ideal continuous clock involves a derivative and needs a separate domain analysis."
+      },
+      {
+        "dir": "gauge",
+        "title": "What if the description can change at each tick?",
+        "finding": "With a dial and just one stationary vector, two descriptions with the same reading probabilities are interchangeable. Even an apparently changing conditional state can be made constant when the weights agree.",
+        "argument": "At each label, map one conditional vector to another of the same length. If a cyclic update rule is supplied, carry the successive changes of basis around the loop. What survives is the product of all the steps up to conjugation.",
+        "lean": "DialFreedom.histories and DialFreedom.still handle individual states. Monodromy.classification handles the closed loop. Pointer.interference treats a further restriction on the permitted basis changes.",
+        "limits": "A transformation of coordinates also changes the observables. Forbidding a change of a calibrated apparatus is an extra physical condition."
+      },
+      {
+        "dir": "parts",
+        "title": "What survives if we keep the same two subsystems?",
+        "finding": "Separate basis changes on two parts preserve their conditional Schmidt spectra. If these spectra vary with the reading, no permitted change of coordinates makes all conditional states identical.",
+        "argument": "Trace out one part. Its reduced matrix changes by conjugation, which leaves its eigenvalues and purity fixed. In contrast, allowing one joint change of basis can erase this distinction.",
+        "lean": "Parts.spectrum_local and Parts.purity_local give invariants. Restricted.freezable_iff characterizes removal of the step within an allowed group.",
+        "limits": "This witnesses a difference. Assigning a unique order, orienting that order and explaining why a next reading occurs are further questions. Mixtures require separate checks."
+      },
+      {
+        "dir": "code",
+        "title": "Does composition through an intermediate reading imply motion?",
+        "finding": "No. When the probability of a dial value is independent of the physical vector, normalized blocks of the projector onto allowed states compose through a third label. All the labels can be unordered.",
+        "argument": "Restriction to a given reading acts as a scaled isometry on the space of solutions. Its adjoint followed by itself cancels the intermediate map. This proves a composition identity with no assumption that a measurement actually occurred.",
+        "lean": "DialCode.equal_length_iff and Propagator.compose give the algebra. GroupDial.frozen contrasts a frame in which the solutions look constant. Propagator.reprojected checks the effect of projection.",
+        "limits": "The identity is on conditional images, with the specified normalization. A sequence of interventions involves physical back-action and additional statistics."
+      },
+      {
+        "dir": "line",
+        "title": "What makes the readings one-dimensional?",
+        "finding": "In the local model of commuting generators, a single independent interaction gives a line. Two independent interaction directions give a patch that cannot support the same continuous notion of betweenness.",
+        "argument": "Quotient out changes on either part alone. Count how many independent generators remain. A continuous line cannot accommodate the three branches of a tripod embedded in a sheet. With an additional equal-halves law, refining intervals gives exponential evolution.",
+        "lean": "Count.line_iff and Line.no_sheet address dimension. Law.emerges uses midpoint hypotheses. Law.equation differentiates the resulting exponential.",
+        "limits": "Continuity, a local neighborhood, commuting constraints, the definition of a line and the midpoint rule matter. Schrödinger evolution is a conditional deduction."
+      },
+      {
+        "dir": "spectrum",
+        "title": "Can the energy levels pick the clock?",
+        "finding": "A known finite clock spectrum constrains the remaining spectrum by cancellation. Even the total energy operator and a stationary state may allow inequivalent choices of clock if a dial is unspecified.",
+        "argument": "Compare multisets of pairwise sums. Then rotate the joint zero-energy subspace while preserving the constraint. The conditional motion seen in one split can disappear in another.",
+        "lean": "Cancellation.law treats cancellation. Commutant.freezes and Commutant.not_local show how the example escapes separate basis changes. Sumset.additive_iff checks the spectral criterion.",
+        "limits": "The ambiguity and two-level example overlap Riakhovskiy’s work. This freedom changes the physical division. It is compatible with uniqueness when the dial is fixed."
+      },
+      {
+        "dir": "divisions",
+        "title": "Exactly which alternative divisions are inequivalent?",
+        "finding": "With the local spectra fixed and no dial, group the zero-energy sector by clock energy. The sorted squared Schmidt coefficients within each block label the remaining choices. Their total sum is one.",
+        "argument": "Reduce to unitaries preserving the constraint. Show equal labels give equivalent divisions, then construct every allowed label. With block sizes m and n, each contributes min(m,n) entries before the one normalization constraint.",
+        "lean": "Divisions.classification and Divisions.label_reached give the equivalence and reachability. Family.dimension and Family.count formalize the parameter count.",
+        "limits": "Credit for the count goes to Riakhovskiy, Proposition 1. The integer counts continuous parameters, not individual clocks. The formal label space includes zero weights and rank-deficient faces."
+      },
+      {
+        "dir": "relativity",
+        "title": "Do all observers share a single time coordinate?",
+        "finding": "A finite light speed and the specified three-dimensional boost and translation relations obstruct a frame-independent line of time. Taking a Newtonian limit changes the algebra and can restore such a line.",
+        "argument": "Compare a proposed ordering with the transformations that leave the physical problem unchanged. In the relativistic example the boosts mix a candidate time direction with spatial directions.",
+        "lean": "Noncommuting.line_iff, Covariance.no_line and Newton.one_time_iff distinguish the cases. Cone.order_iff concerns an invariant partial order.",
+        "limits": "These are results about specified actions and commutators. They leave open the construction of a quantum gravity theory with those actions. Local causal order permits incomparable events."
+      },
+      {
+        "dir": "spacetime",
+        "title": "How much geometry follows from the interaction pattern?",
+        "finding": "A comparison called later, a condition preventing the interaction directions from splitting, and a large enough symmetry group sharply constrain the possible local geometry. The causal cone is an input to this reconstruction.",
+        "argument": "Separate generators acting only on individual parts from genuine interactions. Demand that the former preserve later. Close the commutators and examine the remaining parameter and the allowed number of directions.",
+        "lean": "Table.Pattern.forced, Light.lorentz and Arise.Ordered.sole check the conditional classification. Small.finite and Speed.newton test limiting cases.",
+        "limits": "The argument assumes some order, strong symmetry and specified dimensions. Local commutator identities alone do not construct a global spacetime, a physical representation or an origin of time."
+      },
+      {
+        "dir": "broken",
+        "title": "What happens when curvature breaks a symmetry?",
+        "finding": "The same constraints can become too restrictive. In a generic curved case an extra consistency condition removes the transformations that would have changed the pair. A specially structured wave avoids the obstruction.",
+        "argument": "Act with the commutator of two shifts on a solution in two ways. Comparing the curvature term with the response of the pair gives an additional condition on that solution.",
+        "lean": "Bend.Readings.settle and Frame.no_motion examine the constraint on motion. Seen.wave_exists checks an exception. Timeless.Obeys.wave links the constraints to a wave equation.",
+        "limits": "The no-motion statement uses a particular constraint system and symmetry hypotheses. It does not say that gravitational curvature generally stops clocks."
+      },
+      {
+        "dir": "matter",
+        "title": "Can weakening the constraint allow change again?",
+        "finding": "Keeping one coupled equation in place of four independent equations admits an expanding model in which a pair changes with the reading. Varying coupling strengths alone need not fix the obstruction.",
+        "argument": "Constrain how the equation can transform under changes of frame. In the small representation studied, this restricts its first-order form. Then check the field, source and evolution equations on an explicit family.",
+        "lean": "One.none_or_all and Tied.tied constrain the ansatz. Energy.einstein_holds and Swing.grows check parts of the example.",
+        "limits": "Choosing the weaker constraint changes the model. The identification with standard matter and gravity, larger representations and more general equations require further justification."
+      },
+      {
+        "dir": "own",
+        "title": "What if the clock and the source of curvature are coupled?",
+        "finding": "In a homogeneous expanding model the pair can contribute to the source and still have two allowed branches. Energy assigned to the branches restricts which relative changes can occur.",
+        "argument": "Write down the two energy budgets and impose their compatibility with a common geometry. Quantizing the scale variable gives a candidate reading against which to compare the pair.",
+        "lean": "Both.budget, Load.leaves_too and Alone.lives examine the allowed solutions. Alone.no_sum shows a limitation of combining solutions. Alone.speed checks the rate identity.",
+        "limits": "The worked solution uses flat, homogeneous expansion and a pair at rest. The quantization choices and interpretation of the scale variable are physical inputs."
+      },
+      {
+        "dir": "jt",
+        "title": "Can one geometric dial settle the choice of frame?",
+        "finding": "A first-order dial on an open line passes the loop test automatically. Closing a walk only undoes its outward path. The test cannot select which description keeps matter fixed.",
+        "argument": "Trace the allowed walks and compare the clock variable with ratios formed from the tips of a causal diamond. A second physical marker would constrain possible changes of frame.",
+        "lean": "JTAnchor.tips, JTAnchor.compose and JTAnchor.rate check geometric identities for the proposed Jackiw–Teitelboim dial.",
+        "limits": "The loop criterion supplies a necessary test. Passing it here gives no evidence that the geometric parameter advances."
+      },
+      {
+        "dir": "cut",
+        "title": "Can apparatus fixed to a light ray select a frame?",
+        "finding": "A fixed fraction of proper distance and a fixed fraction of affine length can mark different cuts as a diamond changes size. Which apparatus is kept fixed changes the inferred motion.",
+        "argument": "Transform one convention into the other and carry the marked cut along. A second marker can supply a comparison between the two prescriptions.",
+        "lean": "Cut.through_frame, Cut.moving_parts and Cut.second_hand compare the two calibration rules.",
+        "limits": "The geometry supports both choices. Treating one as a physical standard needs a specification of the detector and its coupling."
+      },
+      {
+        "dir": "sharp",
+        "title": "Must entanglement grow as the geometric reading increases?",
+        "finding": "A proposed gain constraint admits solutions with unchanged entanglement. Changing the reading can amount to a dilation of the same field state.",
+        "argument": "Track the dilation that relates the two restrictions and the separate energy cost of preparing the rescaled state. A positive cost is compatible with zero change of the correlation measure.",
+        "lean": "Sharp.matching_zero, Sharp.cost_zero and Sharp.dilation_cost_pos check the specified matching and cost formulas.",
+        "limits": "The field interpretation depends on the proposed constraint, state class and corrections. The Lean equations do not establish a universal field-theory result."
+      },
+      {
+        "dir": "apart",
+        "title": "Do field correlations and a geometric clock have to agree?",
+        "finding": "The examples vary the geometric source without changing the correlation data and vary correlations while keeping the same source. One number cannot reconstruct the other throughout this family.",
+        "argument": "Compare a field displacement with a change in the state’s two-region correlations. Separate algebraic identities and positivity checks from numerical estimates of mutual information.",
+        "lean": "Apart.reading_offset, Apart.order_kept and Apart.rise check specified comparisons. The calculation files contain the numerical examples.",
+        "limits": "The examples concern a fixed diamond and a chosen field model. They do not rule out reconstruction with additional measurements or state assumptions."
+      },
+      {
+        "dir": "field",
+        "title": "What can a field reveal about a diamond?",
+        "finding": "In the specified vacuum model, ratios of four endpoint separations control the correlation test. Different sizes and cuts can have the same ratio, so a single correlation measurement can be ambiguous.",
+        "argument": "Rewrite the endpoint expressions in terms of a cross ratio. Compare single cuts with choices involving both rays and examine the numerical field calculation.",
+        "lean": "Field.eta_width, Field.eta_rate and Negativity.rho_inverse verify auxiliary identities. The original visual essay is preserved as text with the source files.",
+        "limits": "These calculations start from a choice of state and geometry. The identities do not prove the continuum field formula or certify all floating-point values."
+      },
+      {
+        "dir": "rebuild",
+        "title": "Can many correlations reconstruct one set of positions?",
+        "finding": "The ground-state examples admit a consistent reconstruction. In a thermal example, different subsets of regions can demand incompatible positions. The inferred geometry can depend on the state.",
+        "argument": "Infer apparent cross ratios from different pairs of regions. Check whether one arrangement of the endpoints realizes them all. Redundant pairs make consistency testable.",
+        "lean": "Rebuild.warm_defect, Rebuild.warm_fails and Rebuild.lowest_passes isolate an algebraic obstruction and a control case. The accompanying scripts explore the inverse problem numerically.",
+        "limits": "This tests a particular inverse map. Recovering a configuration in that model is different from determining a unique spacetime or the passage of time."
+      },
+      {
+        "dir": "prior",
+        "title": "Which of these ideas have precedents?",
+        "finding": "The ambiguity of clock choices, conditional entanglement, operator entanglement and unitary evolution from regularity conditions all have precedents. A more specific question concerns the exact assumptions under which these ingredients identify a relative order.",
+        "argument": "Separate the data fixed by each study before comparing conclusions. In particular, a fixed full constraint and fixed dial impose stronger conditions than a space of solutions without a dial.",
+        "lean": "This is a literature review. Use DialRigidity.rigid, Divisions.classification and Emerge.order_iff_interaction to check the precise statements being compared.",
+        "limits": "The survey records the archive’s assessments. It is neither an exhaustive search nor independent validation. Its confidence estimates do not measure priority."
+      }
+    ]
+  },
+  {
+    "id": "programmable-measurements",
+    "title": "How much memory programs a quantum detector?",
+    "takeaway": "Build one device. To ask a different question of a system, change only the quantum state in a program register. A more accurate universal detector needs a larger register. For labelled projective measurements, each pair of independent real parameters costs one power of inverse error in the required dimension.",
+    "relation": "This concerns the size of a program that specifies a measurement. A clock reader under energy conservation is a different problem. There the law of conservation and the energy differences that the reader sees determine the exponent.",
+    "status": "The two-sided scaling is proved for fixed outcome ranks and for all two-outcome measurements. It addresses the uniform version of the Yoshida–Soeda–Murao conjecture. The general question for arbitrary measurements with three or more outcomes remains separate.",
+    "experiments": [
+      {
+        "dir": ".",
+        "title": "Which questions must one detector answer?",
+        "finding": "Choose the detector once. For each target there must be a program state that works for every input. With rank k versus d−k in dimension d, the minimum program dimension grows like the inverse error raised to k(d−k). For rank one against the rest of a four-level system, that exponent is three.",
+        "argument": "Add up squared outcome ranks and subtract from d². The result q counts independent real parameters in the labelled decomposition. The growth exponent is q/2. Rank-one bases give d(d−1)/2. For all two-outcome measurements the exponent is the integer part of d²/4.",
+        "lean": "ProgMeas.projective_scaling, ProgMeas.yoshida_soeda_murao_conjecture, ProgMeas.perez_garcia_projective and ProgMeas.binary_povm_scaling give the two-sided bounds. The definitions file gives the quantifiers.",
+        "limits": "Fixed dimension and ranks, worst-case total variation error and sufficiently small positive error. Constants may depend on the dimension and ranks. The statement gives neither an exact register size at one error nor an exponent for arbitrary many-outcome measurements.",
+        "files": [
+          "Basic.lean",
+          "Main.lean"
+        ]
+      },
+      {
+        "dir": ".",
+        "title": "How can a single program be used in a lower bound?",
+        "finding": "A good detector allows a coherent implementation of a phase operation. A decoder can use this implementation repeatedly within a single circuit. Its final outcome probabilities define a measurement on the one supplied program.",
+        "argument": "Dilate the joint measurement, assign a phase to each result and undo the dilation. The deviation accumulates at most linearly in the number of queries times the square root of probability error. A single small register cannot reliably name too many distinct alternatives.",
+        "lean": "ProgMeas.QueryCircuit.telescoping controls the error. ProgMeas.QueryCircuit.induced_program_povm and ProgMeas.one_use_dimension_bound give the dimension test.",
+        "limits": "This is a mathematical reduction using a coherent dilation of the processor. It does not require an experimenter to recover the program after an arbitrary destructive readout.",
+        "files": [
+          "Dilation.lean"
+        ]
+      },
+      {
+        "dir": ".",
+        "title": "How many different detectors must a decoder distinguish?",
+        "finding": "A small patch of projective measurements has q independent coordinates. Resolving each to one part in M gives on the order of M to the power q distinct targets, distinguishable with order M queries.",
+        "argument": "Use a local parametrization to build a finite grid of target measurements. A sequence of increasingly precise probes resolves its coordinates. Choosing M proportional to inverse square root error leaves a constant success probability in the one-program test.",
+        "lean": "ProgMeas.bernoulli_hoeffding controls repeated probes. ProgMeas.adaptive_decoder_exists builds the decoder. ProgMeas.universal_lower_bound applies the count.",
+        "limits": "The argument fixes all system parameters before decreasing error. It allows mixed programs and bounds their Hilbert-space dimension.",
+        "files": [
+          "LowerBound.lean"
+        ]
+      },
+      {
+        "dir": ".",
+        "title": "Why can a finite list attain the exponent?",
+        "finding": "Program nearby measurements by mixing a small set of grid points. Averaging cancels the leading displacement. The remaining error is quadratic in the mesh, so a mesh of order square root error suffices.",
+        "argument": "Cover the allowed measurements by finitely many coordinate patches. Round the coordinates randomly, preserving their means. For a general two-outcome effect, mix nested spectral projections across all possible ranks.",
+        "lean": "ProgMeas.local_chart_surjective and ProgMeas.universal_upper_bound supply the projective construction. ProgMeas.binary_povm_convex_proj and ProgMeas.binary_povm_upper_bound give the binary extension.",
+        "limits": "Randomized interpolation achieves the exponent. The lower bound does not rule out constant-factor improvements from quantum programs.",
+        "files": [
+          "UpperBound.lean"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "signal-information",
+    "title": "Can more similar signals carry more information?",
+    "takeaway": "Yes. Three equally spaced directions in a plane encode at most one bit per signal. Replace them with three vectors whose pairwise overlaps are all larger, and the capacity rises to about 1.061 bits. The full pattern of overlaps matters.",
+    "relation": "This asks how much information can be encoded in an entire family of signals. In the clock problem the signals are conditional states at different readings. Similarity constraints alone cannot determine a history or its direction.",
+    "status": "The fixed-prior pure-state optimization, counterexamples to a deformation conjecture, and capacity increase are different results. A fourth result concerns a proposed four-state extension of a three-state fidelity conjecture. The theorem name in the archived package overstates what that last example disproves.",
+    "experiments": [
+      {
+        "dir": ".",
+        "title": "How can capacity go up when every pair gets closer?",
+        "finding": "The first three unit vectors have pairwise inner products −1/2. The replacements have inner products +5/8. Capacity rises from one bit to 1 + log₂(32/27)/4 bits. This answers the capacity question in section 5 of Jozsa and Schlienz in the affirmative.",
+        "argument": "The first ensemble fits in a plane. The second occupies three dimensions. Its average at equal priors has eigenvalues 3/4, 1/8 and 1/8. The capacity bounds range over every prior. Separate triples with overlaps +1/4 and −1/4 prevent the two respective directions of the proposed entropy deformation.",
+        "lean": "SignalInfo.jozsa_schlienz_capacity_increase gives a strict separation. SignalInfo.mbStates_uniform_entropy and SignalInfo.defStates_capacity_exact give the exact capacities. SignalInfo.jozsa_schlienz_D1_impossible and SignalInfo.jozsa_schlienz_D2_impossible are statements about weighted Gram matrices.",
+        "limits": "The example changes the span. Embed the plane in the larger space for a common alphabet dimension. Capacity here is the maximum entropy of the average pure-state signal. It is different from the success rate of a one-copy guessing game.",
+        "files": [
+          "JozsaSchlienzCounterexamples.lean"
+        ]
+      },
+      {
+        "dir": ".",
+        "title": "What is the most information compatible with overlap bounds?",
+        "finding": "Fix the sending probabilities. Require each signal pair to have at least a specified overlap magnitude. A single real positive matrix of the size of the alphabet encodes the optimum over pure signals in every finite dimension.",
+        "argument": "Put priors on the diagonal of a weighted Gram matrix. Use the desired overlaps, multiplied by square roots of the priors, as entrywise lower bounds. Maximize its entropy. An optimizer gives actual signals with no more dimensions than labels.",
+        "lean": "SignalInfo.maximizer_kkt gives the optimality conditions. SignalInfo.jozsa_schlienz_exact proves an upper bound, attainment and uniqueness for the real matrix optimization.",
+        "limits": "Positive priors, symmetric lower bounds strictly below one off the diagonal. The optimizer may exceed some bounds. Its uniqueness does not identify every realizing ensemble. The unrestricted mixed and separable-space argument is separate.",
+        "files": [
+          "JozsaSchlienzOpt.lean"
+        ]
+      },
+      {
+        "dir": ".",
+        "title": "Does taking absolute values always raise entropy?",
+        "finding": "No. A loop of four pure signals with one negative link has larger entropy than its entrywise magnitude matrix. Both weighted matrices are positive definite for every link magnitude strictly between zero and one half.",
+        "argument": "The two eigenvalue lists can be written down exactly. The sign changes a product around the loop that no rephasing of individual vectors can remove. The entropy difference is positive even though all link magnitudes agree.",
+        "lean": "SignalInfo.fannesH_posDef, SignalInfo.fannesAbsH_posDef and the archived SignalInfo.fannes_conjecture1_counterexample establish the four-state inequality and its realization by unit vectors. The audit entry point lists the headline results.",
+        "limits": "Correction to the archived name and comments. Conjecture 1 of Fannes and coauthors concerns exactly three states. This rules out the four-state extension even when both matrices are positive definite. The individual pure signal states have rank one.",
+        "files": [
+          "FannesCounterexample.lean",
+          "Main.lean"
+        ]
+      },
+      {
+        "dir": ".",
+        "title": "How does the matrix comparison work?",
+        "finding": "A matrix whose off-diagonal entries are all real and nonpositive can certify a minimum of entropy. A different comparison, using the exponential, provides upper bounds. The direction of the inequality matters.",
+        "argument": "Expand powers as sums over walks. Magnitudes bound each term, while a Gibbs variational inequality converts the trace of an exponential into a bound for entropy. For the minimum use the entropy series and compare powers of the complementary matrix.",
+        "lean": "SignalInfo.matrix_gibbs_variational, SignalInfo.trace_exp_domination, SignalInfo.dual_certificate and SignalInfo.negative_offdiag_min_entropy supply the finite matrix inequalities.",
+        "limits": "These statements concern Hermitian or positive matrices with specified diagonal, normalization and entry bounds. They do not justify replacing every complex Gram matrix by its absolute values.",
+        "files": [
+          "VonNeumann.lean"
+        ]
+      }
+    ]
+  }
+]

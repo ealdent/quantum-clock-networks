@@ -9,6 +9,7 @@ run_cmd do
   let full ← importModules #[{ module := `Frontiers }] {}
   let mut outside : Array Import := #[]
   let mut project : Std.HashMap Name ConstantInfo := {}
+  let mut simpOwners : Std.HashMap Name Name := {}
   let mut generated := #[]
   let mut normalized : NameSet := {}
   let mut renamed : NameSet := {}
@@ -50,7 +51,7 @@ run_cmd do
           -- the same equation lemma. Demand identical theorem declarations
           -- and submit every repeated proof again under a fresh replay name.
           let (.thmInfo a, .thmInfo b) := (previous, c) | throwError "duplicate {c.name}"
-          unless (`Formal).isPrefixOf mod && c.name.getString! == "eq_1" &&
+          unless (`Frontiers).isPrefixOf mod && c.name.getString! == "eq_1" &&
               a == b && b.all == [c.name] do throwError "duplicate {c.name}"
           let fresh := `_clockReplay ++ mod ++ c.name
           if project.contains fresh then throwError "replay name collision {fresh}"
@@ -58,10 +59,23 @@ run_cmd do
           IO.println s!"E\t{mod}\t{c.name}"
         else
           project := project.insert c.name c
+          if c.name.getString! == "congr_simp" then simpOwners := simpOwners.insert c.name mod
         normalized := normalized.insert user
         count := count + 1
     IO.println s!"R\t{mod}\t{count}"
   let base ← importModules outside {}
+  -- An unrelated Mathlib import may already supply a generated congruence
+  -- theorem. Require identical declarations, including proof bodies. Keep
+  -- references to that exact theorem and replay the local copy as well.
+  for (n, owner) in simpOwners do
+    if let some old := base.find? n then
+      let some (.thmInfo a) := project[n]? | throwError "expected theorem {n}"
+      let .thmInfo b := old | throwError "external collision {n}"
+      unless a == b && a.all == [n] do throwError "external collision {n}"
+      let fresh := `_clockReplay ++ owner ++ n
+      if project.contains fresh then throwError "replay name collision {fresh}"
+      project := (project.erase n).insert fresh (.thmInfo { a with name := fresh, all := [fresh] })
+      IO.println s!"C\t{owner}\t{n}"
   for (n, _) in project do
     if base.contains n then throwError "external collision {n}"
   if !renamed.isEmpty then

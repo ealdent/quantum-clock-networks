@@ -182,7 +182,9 @@ const inquiryGroups = [
   ["01", "Order, action and witnesses", "Which observations require a history?", 0,3],
   ["02", "From geometry to a readable record", "What must an observer in a gravity model be able to do?", 3,10],
   ["03", "Information in quantum signals", "Which differences can any measurement reveal?", 10,11],
-  ["04", "Reading a clock and sending a message", "What changes when we choose what to read?", 11,13]
+  ["04", "Reading a clock and sending a message", "What changes when we choose what to read?", 11,13],
+  ["05", "Clocks and reference frames", "Which descriptions agree on the order?", 13,14],
+  ["06", "Detectors and signals", "What information can a finite device encode?", 14,16]
 ];
 const inquiryTitles = new Map(data.frontiers.map(g => [g.id,g.short]));
 function prepareInquiries() {
@@ -225,6 +227,9 @@ function inquiryMap() {
     <p><strong>${link("emergence/743","Can a clock make the order permanent?")}</strong> Try writing two copies of an early or late reading. Undo one, then both. A new test separates a preassigned order from a reversible record, with a ${link("emergence/747","stationary counterexample")} to a stronger claim about the origin of time. Then ${link("emergence/748","try a local command")} with no external schedule.</p>
     <div class="scope"><h3>What appears new here?</h3>
     <ul>
+      <li>${link("case/time-gauge/1","Which reading was in the middle?")} For a short stretch of a common evolution law, the interactions between two fixed parts can reveal the order of undated readings. This uses information about their transformations that a lone clock display does not give.</li>
+      <li>${link("case/programmable-measurements/1","One detector, many settings.")} The dimension needed to store a measurement setting grows with a sharp exponent. For a binary projection it is the product of the two ranks.</li>
+      <li>${link("case/signal-information/1","More alike, yet more informative.")} A three-signal example raises capacity from 1 to about 1.061 bits while every pair gets closer. The ${link("case/signal-information/3","four-state example")} concerns an extension of a different conjecture.</li>
       <li>${link("clock-record-time","A cycle or two independent switches.")} Two ways of reading the same stationary state give incompatible rules for composing the answers. The test separates a static quantum source from a prewritten list of answers.</li>
       <li>${link("path-capacity","How many distinct signals?")} An exact rational calculation places a limit on when two signals suffice. The draft argues that every optimum uses only finitely many.</li>
       <li>${link("case/clock-emergence/1","Agreement without a sequence.")} Switch responses and distances between probes can agree on one ranking because both depend on the same fixed connections. A test of either one can miss that shared cause.</li>
@@ -252,7 +257,10 @@ const crossLinks = {
   "jt-capacity":["jt-classical","curve-information","dimension"],
   "curve-information":["jt-capacity","time","direction","path-capacity"],
   "clock-record-time":["clock-emergence","internal-observer","observer-arrow","time"],
-  "path-capacity":["curve-information","dimension","time"]
+  "path-capacity":["curve-information","dimension","time","signal-information"],
+  "time-gauge":["clock-record-time","clock-emergence","jt-clock-review","time"],
+  "programmable-measurements":["review/programming","review/problems","dimension"],
+  "signal-information":["review/signals","curve-information","path-capacity"]
 };
 function investigationLinks(items) {
   if (!items.length) return "";
@@ -348,6 +356,9 @@ function researchNote(row) {
     <h1>${esc(row.title)}</h1>
     <div class="resource-links">${link(parent.route,"← "+parent.title)}${original(n.path,"Original Markdown")}</div>
     <p class="caption">Unreviewed source. For archived commands replace <code>pending/</code> with <code>processed/</code>. ${link("evidence","Verification scope")}</p>
+    ${n.book==="signal-information" ? `<aside class="module-scope"><strong>Correction to the archive</strong><p>The four-signal calculation rules out a proposed extension. <a href="https://arxiv.org/pdf/1104.2271#page=10">Conjecture 1</a> is about three states. ${link("case/signal-information/3","See the exact distinction.")}</p></aside>` : ""}
+    ${n.book==="programmable-measurements" ? `<aside class="module-scope"><strong>Scope of the claim</strong><p>The bound fixes the ranks and is uniform over targets and inputs. It covers labelled projective measurements and arbitrary binary measurements. ${link("review/problems","Compare the earlier problems.")}</p></aside>` : ""}
+    ${n.book==="time-gauge" ? `<aside class="module-scope"><strong>Reading this source</strong><p>Here “time” may mean a relative ordering, a changing conditional state or a coordinate built into a model. ${link(n.parent,"See the assumptions and limits.")}</p></aside>` : ""}
     <article class="manuscript">${n.html}</article>
     <details class="tex"><summary>Original text and equations</summary>${codeBlock(n.source)}</details>
     <nav class="prev-next">${link(parent.route,"← "+parent.title)}${link("frontiers","All new studies →")}</nav>`;
