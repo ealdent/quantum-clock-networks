@@ -103,7 +103,7 @@ Run `python3 studies/formal/check_clock_labels.py` to [change the hidden reading
 
 ## Matching without observer labels
 
-[Six-cell experiment](../../explainer/index.html#emergence/780) · [Related work](../../explainer/index.html#literature/48) · [Full derivation](EMERGENCE.md#780-can-the-records-themselves-tell-us-who-learned-what)
+[Six-cell experiment](../../explainer/index.html#emergence/780) · [Local gain test](../../explainer/index.html#emergence/801) · [Related work](../../explainer/index.html#literature/48) · [Full derivation](EMERGENCE.md#780-can-the-records-themselves-tell-us-who-learned-what)
 
 A match can be measurable even when the proposed predecessor of the **whole pair** is ambiguous. Start with [the three pairs](ClockOverlapExample.lean) and [the present-only test](ClockOverlapOperational.lean). Each part of the derivation lists all its source files. These are the main entry points.
 
@@ -118,8 +118,12 @@ A match can be measurable even when the proposed predecessor of the **whole pair
 | [Is a stationary detector enough?](../../explainer/index.html#emergence/793) | [Signs](ClockOverlapReadout.lean) · [Full physical basis](ClockOverlapBlocks.lean) · [Pointer error](ClockOverlapLayer.lean) · [Counterexample](ClockOverlapStationary.lean) |
 | [Would a longer stack help?](../../explainer/index.html#emergence/796) | [Three-bank check](ClockOverlapTriple.lean) · [Any adjacent pair](ClockOverlapAnchor.lean) · [Sharp knowledge threshold](ClockOverlapThreshold.lean) · [Acquisition](ClockOverlapStackLaw.lean) |
 | [What can a local term measure?](../../explainer/index.html#emergence/798) | [Distance](ClockOverlapDistance.lean) · [Exchange test](ClockOverlapMeasurement.lean) · [Arbitrary errors](ClockOverlapLeakage.lean) · [Gap bound](ClockOverlapBalance.lean) |
+| [Can A answer a question that B cannot?](../../explainer/index.html#emergence/801) | [Local criterion](ClockOverlapGain.lean) · [Difference from acquisition](ClockOverlapReading.lean) |
+| [How many comparisons are necessary?](../../explainer/index.html#emergence/802) | [Cover](ClockOverlapSites.lean) · [Two flags at minimum energy](ClockOverlapMass.lean) · [Stationary counterexample](ClockOverlapFailure.lean) |
+| [Can I learn the joint flag distribution?](../../explainer/index.html#emergence/804) | [Three-flag test](ClockOverlapReadAll.lean) · [Lower bound](ClockOverlapTwoBits.lean) |
+| [Which other probabilities are fixed?](../../explainer/index.html#emergence/806) | [Admissible tables](ClockOverlapEvidence.lean) · [Path criterion](ClockOverlapSharpCut.lean) · [Exact range](ClockOverlapInterval.lean) |
 
-Run the four checks from the repository root with Python, NumPy and SciPy. [Matching](check_clock_matching.py) enumerates the binary rules and computes connected components from physical cells. [Pair phase](check_clock_pair_phase.py) diagonalizes a four-flag device and measures coherent products. [Overlap](check_clock_overlap.py) tests the interference detector across all lamp settings through eight cells and the full pointer operator through four. [Stacks](check_clock_stacks.py) enumerates the layouts and checks examples of the error and gap bounds. These are finite numerical checks. The Lean sources prove the size-independent statements under the indicated hypotheses.
+Run the five checks from the repository root with Python, NumPy and SciPy. [Matching](check_clock_matching.py) enumerates the binary rules and computes connected components from physical cells. [Pair phase](check_clock_pair_phase.py) diagonalizes a four-flag device and measures coherent products. [Overlap](check_clock_overlap.py) tests the interference detector across all lamp settings through eight cells and the full pointer operator through four. [Stacks](check_clock_stacks.py) enumerates the layouts and checks examples of the error and gap bounds. [Contacts](check_clock_contacts.py) checks the local gain and alignment rules, reconstructs the joint law and compares stationary waves. These are finite numerical checks. The Lean sources prove the size-independent statements under the indicated hypotheses.
 
 ## Ring cost
 
