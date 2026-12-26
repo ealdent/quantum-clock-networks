@@ -1,6 +1,6 @@
 # Can a stationary state pick its own laboratory?
 
-[Study 26](README.md) · [Sources and assumptions](StaticSources.md) · [A program inside a fixed law](Records.md)
+[Study 26](README.md) · [Sources and assumptions](StaticSources.md) · [Near stationarity](PhaseGap.md) · [A program inside a fixed law](Records.md)
 
 **With only a finite-dimensional Hilbert space, one Hermitian constraint $H$ and one stationary density matrix $\rho$, no basis-independent rule can pick even a finite nonempty list of proper quantum tensor factors.** This includes an unordered list in which the factors can be exchanged. The same data can specify some transformations. Every member of a finite list of reversibles selected in this way leaves $\rho$ fixed. Nonunitary branches have more freedom.
 
