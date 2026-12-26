@@ -39,6 +39,10 @@ Delay **all** readings. Each person starts with one trusted blank flag. A revers
 
 The trusted elements matter. The check projectors, control operations and final comparisons must act as specified. The blank flags in the coherent implementation are extra local degrees of freedom. They must have no prior correlation with the source. Surviving choices cannot leak to an answer device. If the meters already share an uncontrolled correlation with the clocks, a [stationary replacement on the same hardware](INSIDE.md) can reproduce all the predictions, including the checks.
 
+## Can we avoid adding the two flags?
+
+Yes. [Check the switches on separate runs](AUDIT.md) and leave them completely untouched on the clock trials. The observer who chooses which test to run must be independent of the source. The weighted inequality quantifies the price of dropping the flags.
+
 ## Context and reproducibility
 
 Rank-one measurement as preparation and the possibility of delaying measurements are established ideas. See [Pellonpää](https://arxiv.org/abs/1206.6310) and [Gurevich and Blass](https://arxiv.org/abs/2107.08324). [Cao and colleagues](https://arxiv.org/abs/1508.04880) also study using trusted measurements to obtain randomness from an untrusted source under different assumptions. The candidate contribution is how the internal implementation, the stationary counterexample and the exact resource thresholds fit together with the same final tests. These are theoretical results awaiting independent review.

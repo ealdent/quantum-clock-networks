@@ -3100,3 +3100,9 @@ time	ClockIntervenePlusFlag	3,11,12,13	Each neutral two-valued flag can be toggl
 time	ClockIntervenePlusCircuit	3,11,12,13	An isometric circuit stores the flags and runs the unchanged control gates while preserving stationarity.	The flags cannot feed the answer apparatus.
 time	ClockIntervenePlusDeferred	3,11,12,13	Late readout with failures counted has exactly the same scored probability law as two initial checks.	All unsuccessful answers are reported as one failure outcome.
 time	ClockIntervenePlusClick	3,11,12,13	Compute the unconditioned double-click probabilities of the proposal and one specified imitation.	The example counts are expectations, not a data set or a sample-size recommendation.
+time	ClockInterveneAuditResidual	3,11,12,13	A projected input minus a real multiple of the original amplitude gives a positive matrix with explicit trace and weight.	Algebraic auxiliary matrices of arbitrary trace.
+time	ClockInterveneAuditTrade	3,11,12,13	The score on a projected branch bounds the simultaneous performance on two alternative tests.	One common density matrix and a binary effect.
+time	ClockInterveneAuditEvent	3,11,12,13	The pre-gate binary effect has the same probability as the unfiltered game.	The apparatus receives no extra setting information.
+time	ClockInterveneAuditScore	3,11,12,13	A stationary supplier of both commands and the device cannot reach 74.21 percent on the balanced eight-choice test.	Independent choice of test after preparation.
+time	ClockInterveneAuditAxes	3,11,12,13	A constant response wins exactly on the axes for a normalized prediction rule.	The example allows biased switch labels.
+time	ClockInterveneAuditOptimal	3,11,12,13	A stationary pure switch state saturates every weighted boundary for full control of the links.	Optimal across prediction rules. A particular detector or uniform labels can impose extra constraints.
