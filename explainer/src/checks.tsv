@@ -137,3 +137,4 @@ time	check_clock_decision	3,11,12,13	Compute the four-comparison pass probabilit
 time	check_clock_phase_cost	3,11,12,13	Check the complete stationary channel for mixed sources and repeated Bell pairs, including its action on unused inputs.
 time	check_clock_pattern	3,11,12,13	Compute both binary outcomes at each site and check the outside phase criterion by independent complex matrix ranks.
 time	check_clock_budget	3,11,12,13	Enumerate every smaller set of labels through nine clock levels, check all the meter isometries and compare their average to the predicted optimum.
+time	check_clock_sealed	3,11,12,13	Compare all six reduced states for the correlated source and an independent reference. Check complete four-outcome predictions under the two prescribed local controls.

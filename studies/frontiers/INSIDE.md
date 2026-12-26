@@ -39,6 +39,10 @@ Suppose both meters already exist, sit outside the turns and may be correlated w
 
 This changes something testable **if one can enforce new preparations**. For two or more levels [every such stationary fit must correlate clocks with meters](../../explainer/index.html#proof/ClockNetwork.Intervene.Visibility.Decision.Internal.cannot_be_independent) when they are the only systems and the meters are outside the turns. If their input were a product, stationarity would force the clocks alone to be stationary. Turning both by the same amount would leave the joint state unchanged. That contradicts the two different probabilities.
 
+## Can independence be checked locally?
+
+Uniform labels alone are insufficient. A [six-component counterexample](SIX_INPUTS.md) passes even every check of any five initial components while imitating the entire clock signal.
+
 ## What this says about passage
 
 The familiar principle of [deferred measurement, formalized for circuits by Gurevich and Blass](https://arxiv.org/abs/2107.08324), accounts for the freedom to delay the label readout. The specific application here is the exact preservation of the stationary fit problem and its resource bounds under internal controls. It does not require that anyone experiences a choice while the registers are coherent. We still specify an input, a controlled interaction and a final readout in that order. Nothing here shows why one event should follow another.

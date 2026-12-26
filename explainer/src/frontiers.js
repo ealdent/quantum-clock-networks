@@ -41,7 +41,8 @@ const reviewLabels = {
   register:"Exact hidden size",
   pattern:"One pair",
   budget:"Changing sources",
-  inside:"Choices from inside"
+  inside:"Choices from inside",
+  sixinputs:"A hidden correlation"
 };
 // A return in each arm uses that arm's own inverse. Both probabilities are
 // unconditional. Intersect the inequalities of PassageFit.noisy_region with [0,1].
