@@ -1,0 +1,12 @@
+Local stationary search, L=1.44036603428 n<=5, 6 starts per size
+n=2 recovered 1 roots, bits [0.98776318610472]
+n=3 recovered 1 roots, bits [0.98776318610523]
+n=4 recovered 0 roots, bits []
+n=5 recovered 0 roots, bits []
+Highest candidate found. Global comparison unverified.
+bits 0.9877631861052321 slope in nats 0.3582305921968791
+prior [0.43035118 0.13929763 0.43035118] edge angles [0.72018302 0.72018302]
+unit signal vectors, one per row
+[[1.         0.         0.        ]
+ [0.75168504 0.65952225 0.        ]
+ [0.27085333 0.83103889 0.48581153]]

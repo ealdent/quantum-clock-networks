@@ -1,0 +1,65 @@
+Python 3.12.16 NumPy 2.3.5
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Exchange.lean
+'ExchangeTest.opposite' depends on axioms: [propext]
+'ExchangeTest.complete_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExchangeTest.same_unread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExchangeTest.same_leakage' depends on axioms: [propext]
+Record.lean
+'RecordFloor.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordFloor.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadCost.twoProbes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadCost.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadCost.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadCost.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadCost.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Repair.binary_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Repair.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Repair.purity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Repair.fidelity_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity.component_scaled' depends on axioms: [propext]
+'Cost.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Clock.lean
+'ClockRead.first_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockRead.grid_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockRead.cycle_double' depends on axioms: [propext]
+'ClockRead.origin_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockRead.no_common_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockRead.primitive_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockRead.no_grid_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockRead.fourier_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockRead.root_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockRead.common_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockRead.add_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockRead.archive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockRead.archive_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockRead.flat_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockRead.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockRead.instrument' depends on axioms: [propext, Quot.sound]
+'ClockRead.mandated_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Geometry.lean
+'SectorGeometry.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SectorGeometry.angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+check_record.py
+Haar tests 10000 positive lower bounds 5378 attaining 7954 reverse tests 800
+matched visibility 1323
+1200 record locality bounds
+2000 tests with access preserving the clock label
+800 800 204 random instruments, attaining instruments, projective high-accuracy optima
+binary error 0 minimum departure 0.4375
+binary error 0.01 minimum departure 0.3504385993
+binary error 0.05 minimum departure 0.2467981712
+binary error 0.1 minimum departure 0.175
+binary error 0.5 minimum departure 0.0
+9 tensor powers and 176 sharp dimension ratios
+check_clock.py
+[(0, 0), (1, 2), (2, 0), (3, 2)] element orders [1, 4, 2, 4]
+[(0, 0), (2, 1), (0, 2), (2, 3)] element orders [1, 4, 2, 4]
+[(0, 0), (2, 0), (0, 2), (2, 2)] element orders [1, 2, 2, 2]
+No common primitive shift. Attained minimax trace distance 0.4330127018922193
+101 tight archive pairs and 250 random parents. Mean ceiling 0.9267766952966369
+505 saturations, 250 random instruments, 303 direct projection tests
+36 distinct subset-sum constructions. Two valid rates and a resonant negative control
+400 arbitrary sectors and marginal-spectrum equalities
+240 externally specified decompositions realized on stationary purifications
+PASS: 4 Lean files, 36 audited declarations and 2 numerical scripts
