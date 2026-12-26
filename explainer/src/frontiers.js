@@ -46,7 +46,8 @@ const reviewLabels = {
   filters:"Checking both choices",
   audit:"Testing on separate runs",
   renew:"Fresh choices with every outcome",
-  evidence:"What a finite record proves"
+  evidence:"What a finite record proves",
+  accuracy:"The best error rate"
 };
 // A return in each arm uses that arm's own inverse. Both probabilities are
 // unconditional. Intersect the inequalities of PassageFit.noisy_region with [0,1].

@@ -3122,3 +3122,12 @@ time	ClockInterveneEvidenceVariance	3,11,12,13	An energy-label second moment yie
 time	ClockInterveneEvidenceMoments	3,11,12,13	The variance of a finite independent centered sum adds exactly.	The independence used here concerns the proposed state.
 time	ClockInterveneEvidenceBell	3,11,12,13	For N independent Bell pairs one stationary bank covers every effect within a factor of four times the square root of N.	The stationary competitor may correlate copies.
 time	ClockInterveneEvidenceTrials	3,11,12,13	All finite events in the whole internal record obey the same inequality with the original meter hardware.	The meter and clock banks remain independent.
+time	ClockInterveneEvidenceSample	3,11,12,13	Four fixed comparisons estimate one complex transition.	Any state in the prescribed energy blocks.
+time	ClockInterveneEvidenceNoise	3,11,12,13	The mean squared error falls at least as fast as one over twice the number of rounds.	Independent copies of the proposed source.
+time	ClockInterveneEvidenceChord	3,11,12,13	An elementary sine estimate separates rivals uniformly on the phase grid.	Distinct settings with the same difference.
+time	ClockInterveneEvidenceCenters	3,11,12,13	Rival expected statistics are separated by four times the transition magnitude divided by the setting count.	Calibrated turns and a nonzero transition.
+time	ClockInterveneEvidenceNearest	3,11,12,13	Losing or tying requires a large absolute error, regardless of how many rivals exist.	The prediction strictly closest to the statistic wins.
+time	ClockInterveneEvidenceRate	3,11,12,13	The internal test attains a finite accuracy bound on all visible transitions.	No independence between different stationary answers is assumed.
+time	ClockInterveneEvidenceBudget	3,11,12,13	Rounding the grid still meets the error bound at every allowed integer budget.	One comparison sheet consumes four clock and meter pairs.
+time	ClockInterveneEvidenceBenchmark	3,11,12,13	Even the same hardware imposes the square-root obstruction. The larger null model admits arbitrary joint detectors.	Independent Bell target with separately supplied meters.
+time	ClockInterveneEvidenceOptimum	3,11,12,13	A fixed required true-positive probability strictly between zero and one gives inverse square-root optimal false-positive scaling.	Explicit constants. No assertion of the best coefficient.
