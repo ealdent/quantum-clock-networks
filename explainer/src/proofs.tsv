@@ -2860,6 +2860,15 @@ time	ClockInterveneRow	3,11,12	Bound absolute row and column sums after combinin
 time	ClockInterveneResidual	3,11,12	Control the parity bias with a weighted sum of entries of the commutator.	Uses the specified Hamiltonian and detector.
 time	ClockInterveneSpread	3,11,12	Relate bias to the squared distance from satisfying an eigenvalue equation.	Vectors may be subnormalized. The energy can differ between terms.
 time	ClockInterveneStability	3,11,12	Bound the error of any finite stationary eigenstate ensemble when the Hamiltonian includes a perturbation of bounded operator norm.	No detector or postselection changes are included. The constant is not asserted optimal.
+time	ClockInterveneSplit	3,11,12,13	Trace out either subsystem. Crossing independent preparations produces the product of the two retained marginals.	Two copies with equal marginals need not be independent.
+time	ClockInterveneTurns	3,11,12,13	Prove the common operation cannot change a stationary independent clock pair even with extra hidden registers.	The detector receives no copy of the commands.
+time	ClockInterveneBinary	3,11,12,13	Use Gram factors to bound every off-diagonal entry of a normalized density or binary effect by one half in magnitude.	The basis and normalization are fixed.
+time	ClockInterveneComparator	3,11,12,13	Prove positivity, completeness and conservation for the four joint responses of the two binary meters.	Outcomes at zero and two excitations are randomized and included.
+time	ClockInterveneFringe	3,11,12,13	Evaluate the agreement rate on all inputs and recover the full table when single flips have zero coefficient.	Balanced inputs are needed only for the individual outcome formula.
+time	ClockInterveneHarmonic	3,11,12,13	Isolate the double transition and bound the score for independent and stationary independent sources.	The product split is across the sources.
+time	ClockInterveneTwin	3,11,12,13	Compute every Born probability in the target and in two stationary rivals.	Pair phases are specified in the preparation.
+time	ClockInterveneTwoObservers	3,11,12,13	Show every row and column can be reproduced separately. Two diagonal settings force a large discrepancy, even for crossed preparations.	Independent choices alone cannot ensure physically independent preparations.
+time	ClockInterveneUniform	3,11,12,13	Find both sharp total variation errors for the full two-bit records and a single model attaining both.	Both independent settings are fair for the average error.
 time	ClockResidentMask	3,11,12,13,14	One frustrated bond is unavoidable and single faults select complementary patterns.	The ring geometry and the marked bond are given.
 time	ClockResidentLinks	3,11,12,13,14	Reversible local comparisons preserve the fault count and connect every minimum.	The graph supplies no occurrence or direction of movement.
 time	ClockResidentOrder	3,11,12,13,14	Counts the configurations and determines the poorer and richer neighbour at every interior report.	The two exceptional reports have no unique orientation.
