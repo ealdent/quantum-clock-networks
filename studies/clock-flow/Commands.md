@@ -48,6 +48,8 @@ In the [two clocks](Shifts.md#the-half-period-example), summing both answers lea
 
 Relative phase is a resource. Multiplying each branch of just one command by $-1$ changes the result even if every definite-command statistic stays the same. This test presupposes the phase convention in the rival class. It also presupposes access to coherences between answers. Ordinary durable labels read as classical data do not give this access.
 
+[Two copies without calibrated answer bases](Interference.md) give a different test. A hidden random sign, sampled independently for each copy, can defeat even that test.
+
 A [general local instrument](Remote.md) can use a fresh pointer. A stationary state can also contain the entire tested matrix directly. The exclusion concerns the specified rule for reading a common state, and says nothing by itself about the occurrence of a transition.
 
 ## Verification
