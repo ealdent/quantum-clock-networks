@@ -64,9 +64,9 @@
   {
     "id": "path-capacity",
     "title": "How many distinct messages make the best use of a quantum path?",
-    "takeaway": "A transmitter can vary a quantum state along a path of fixed angular length. Should it use a continuum of positions, or only a few? Lean rules out infinite support under the draft’s integrated path equation and optimality conditions. Establishing those conditions for every optimum is a separate written argument. A concrete three-state code already beats every binary code at 1.44036603428 radians.",
+    "takeaway": "A transmitter can vary a quantum state along a path of fixed angular length. Should it use a continuum of positions, or only a few? Lean rules out infinite support under the draft’s integrated path equation and optimality conditions. Establishing those conditions for every optimum is a separate written argument. For a qubit, two pure signals already achieve the optimum at every budget. A three-level source beats that optimum at 1.44036603428 radians.",
     "relation": "Extends the signal study’s short-path bound and approximation by finite alphabets. Length is the sum of angles traveled between states. It is a budget for distinguishability. Converting it to seconds would require an independent dynamical law.",
-    "status": "The numerical crossing near 1.440366034278 compares two candidate families. Lean verifies a strict win against every binary code in finite dimension at every budget of 1.44036603428 radians or more. The exact global transition and the next winning alphabet size remain open.",
+    "status": "The numerical crossing near 1.440366034278 compares two candidate families. Lean verifies a strict win against every finite qubit alphabet and every binary code in finite dimension at every budget of 1.44036603428 radians or more. The exact global transition and the next winning alphabet size remain open.",
     "experiments": [
       {
         "dir": ".",
@@ -130,6 +130,23 @@
         "argument": "For two levels the determinant determines the entropy. Averaging the fidelity formula splits four times the determinant of the mean into a term for separation and one for mixing. Strict concavity bounds their sum. A second convexity inequality accounts for the entropy already present in each individual signal.",
         "lean": "PathQubit.entropy_bound and PathQubit.attain give the sharp function of the average for every finite qubit alphabet. PathQubit.sharp_iff proves equality exactly when all signals are pure or all identical. PathQubit.arc relates the Bures angles to ordinary spherical geometry.",
         "limits": "Two-dimensional output, positive weights summing to one, no order assumed. A single measurement may yield less information. Three orthogonal levels can already take the average below the qubit range."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "QubitPlaces.lean",
+          "QubitChord.lean",
+          "QubitOptimum.lean",
+          "ThreeLevels.lean",
+          "QubitEndpoints.lean",
+          "QubitClassify.lean"
+        ],
+        "title": "Can more messages compensate for having just two levels?",
+        "finding": "No. At every angular budget the best qubit alphabet is matched by two equally likely pure signals. Up to a right angle, a positive budget forces every optimum to use just the two endpoints with equal weights, allowing repeats. From 1.44036603428 radians a single three-level code beats every qubit alphabet.",
+        "argument": "Place each signal at the distance traveled from the start. Doubled Bures angles are spherical angles for qubits. Straightening the path onto a circular arc can only decrease the mean cosine. Project onto the arc bisector to get a lower bound on average fidelity. Only balanced endpoints saturate it for a positive budget up to π/2.",
+        "lean": "PathQubit.optimum compares an attaining pair with every finite ordered list of mixed qubits. PathQubit.classify and PathQubit.whole give the equality cases. PathQubit.needs_three also rules out every two-message source in finite output dimension.",
+        "limits": "The criterion is Holevo information with no receiver fixed. The three-level construction can beat the qubit ceiling without being globally optimal. A path length in radians requires a dynamical model to imply a time in seconds."
       }
     ]
   }

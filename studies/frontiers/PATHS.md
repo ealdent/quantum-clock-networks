@@ -2,7 +2,7 @@
 
 A sender prepares a quantum state at a chosen position along a path. There is a limit $L$ on the sum of angles between successive states. Sending many distinct states might seem to make best use of a continuous path. There are several ways to measure the resources.
 
-* **What if the carrier has only two levels?** A [sharp qubit ceiling](QUBIT.md) bounds the information of an arbitrary finite alphabet from the average fidelity of two random signals.
+* **What if the carrier has only two levels?** Two pure signals already [attain the sharp qubit ceiling](QUBIT.md) for any number of messages at any budget. Adding levels and adding messages are distinct resources.
 
 * **Can three beat every pair?** Yes. [Try the comparison](../../explainer/index.html#case/path-capacity/2). The gap is certified even when the displayed numbers round to the same value.
 * **Could a winning distribution use infinitely many positions?** Under the integrated path equation and optimality assumptions below, no. Lean starts with an arbitrary Borel probability distribution. It proves finite support and counts its positions. The derivation of those assumptions from full entropy maximization is still a written argument.
@@ -29,7 +29,7 @@ The finite comparison is separate from the continuous optimization. The [numeric
 
 ## What about every larger budget?
 
-The answer from $L_0=1.44036603428$ onward is settled for finite outputs. [PathCode.all_larger](../../explainer/index.html#proof/PathCode.all_larger) constructs a triple that beats every pair at each $L\ge L_0$. Set $t=\min(L,\pi/2)$. The certified advantage in nats is greater than
+From $L_0=1.44036603428$ onward, [one code](../../explainer/index.html#proof/PathQubit.needs_three) beats both resource limits. It uses three labels on three levels. It beats every finite qubit alphabet, including mixed states, and every pair in arbitrary finite dimension. [PathCode.all_larger](../../explainer/index.html#proof/PathCode.all_larger) constructs a triple that beats every pair at each $L\ge L_0$. Set $t=\min(L,\pi/2)$. The certified advantage in nats is greater than
 
 $$
 3\times 10^{-13}+\frac{\cos L_0-\cos t}{8}.

@@ -60,3 +60,36 @@ The first step uses strict concavity of $g$ and $g(0)=0$. Split the chord from z
 [Fannes, de Melo, Roga and Życzkowski, Proposition 7](https://arxiv.org/pdf/1104.2271#page=18) bound qubit information by the entropy of the positive matrix with entries $\sqrt{p_i p_j} F_{ij}$. That theorem uses the whole matrix. For two equiprobable pure states with overlap $1/2$, its smaller eigenvalue is $3/8$ and the present expression uses $1/4$. Their separate root-fidelity conjecture concerns a different matrix. See the [signal comparison](SIGNAL_PRIORITY.md).
 
 The result to compare for priority is the sharp function of **one weighted average** for arbitrary finite qubit ensembles, with equality cases. The older ingredients and the pure-state entropy formula are established. This comparison establishes no claim of first discovery. Larger systems can behave differently. For example three equally probable orthogonal signals have $f=1/3$.
+
+## A qubit path has an exact optimum
+
+How much can a single two-level carrier say if there are many candidate readings? For a finite sequence let $L$ bound the sum of adjacent Bures angles $\alpha_{ij}=\arccos\sqrt{F_{ij}}$. Define $\ell=\min(L,\pi/2)$. [PathQubit.optimum](../../explainer/index.html#proof/PathQubit.optimum) proves that the maximum is
+
+$$
+ h_2\left(\frac{1-\cos\ell}{2}\right).
+$$
+
+Choose two pure signals at angle $\ell$ with equal probabilities. **For $0<L\le\pi/2$, every optimum is this pair up to repeats and a choice of basis.** In particular each endpoint must receive total mass $1/2$. A third different signal lowers the score. At zero all signals coincide. Above $\pi/2$ there can be other optima. At these higher budgets [the general equality condition](../../explainer/index.html#proof/PathQubit.ceiling_iff) is purity and average fidelity $1/2$, equivalent to a completely mixed average state.
+
+### Why a whole path reduces to two endpoints
+
+Append the height $w_i$ to each three-component Bloch vector. On the resulting real unit sphere the inner product is $2F_{ij}-1=\cos(2\alpha_{ij})$. This gives the [hemisphere representation](../../explainer/index.html#proof/PathQubit.arc) including singular states. The [angle triangle inequality](../../explainer/index.html#proof/PathSphere.angle_triangle) follows from Cauchy–Schwarz applied to the components orthogonal to the middle vector.
+
+Take $L\le\pi/2$ and write $t_i$ for the accumulated length up to label $i$. Then $\alpha_{ij}\le |t_i-t_j|$. Set $\phi_i=2t_i-L$. Taking the average of the doubled-angle cosines gives
+
+$$
+ 2f-1 \ \ge\ \sum_{ij}p_i p_j\cos(\phi_i-\phi_j)
+ =\left(\sum_i p_i\cos\phi_i\right)^2
+  +\left(\sum_i p_i\sin\phi_i\right)^2
+ \ \ge\ \cos^2 L.
+$$
+
+Every $\phi_i$ lies between $-L$ and $L$. An interior position contributes strictly more than $\cos L$ to the first average. With just the endpoints, the sine average vanishes only for equal weights. Combine these facts with the scalar bound above. At a right angle the first lower bound reaches zero. Beyond it the single bit available in a qubit suffices as the upper bound.
+
+[Accumulated length](../../explainer/index.html#proof/PathQubit.distance) · [Chord](../../explainer/index.html#proof/PathQubit.chord) · [Projection](../../explainer/index.html#proof/PathQubit.projection_bound) · [Necessity and sufficiency](../../explainer/index.html#proof/PathQubit.classify) · [Full separation](../../explainer/index.html#proof/PathQubit.whole).
+
+### What the extra level buys
+
+At every budget from 1.44036603428 radians upward, [one real three-level source](../../explainer/index.html#proof/PathQubit.needs_three) beats **both** any number of qubit signals and any pair of finite-dimensional signals. At $\pi/2$ the certified advantage over one bit exceeds 0.016 nats. This is a dimension test for [Holevo information under the stated path budget](PATHS.md). It does not say three levels are optimal among all dimensions, or give a single-shot receiver. An actual clock experiment would also need a law for the time between preparations.
+
+[Górecki, Lu, Macchiavello and Maccone, Theorem 3, Eq. (15)](https://arxiv.org/pdf/2403.10248#page=4) give a dimension-independent upper bound for differentiable families in terms of the integral of the square root of quantum Fisher information. The [earlier short-path argument](../../explainer/index.html#note/curve-information/local/README.md) in this project covers unrestricted dimension on an initial interval. The qubit result fixes the dimension and treats all budgets. Its finite proof uses neither the optimization over a continuum nor the proposed equations for an unrestricted maximizer.
