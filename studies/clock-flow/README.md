@@ -4,6 +4,8 @@
 
 ## What can we derive without assuming time?
 
+[Can an observer tell whether something happened?](Inside.md) Start with the two-clock experiment and see which extra measurements change the answer.
+
 **The finite models distinguish three claims.**
 
 1. **The data select a rule.** A bare stationary state and a single constraint leave too much symmetry to specify a concrete laboratory. Richer static data can identify a laboratory in one model and a full channel in another.
