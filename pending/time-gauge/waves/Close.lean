@@ -15,7 +15,7 @@ theorem parts {s : ℝ} (of : Ok (f s)) (ov : Ok (v s)) :
   have o2 := grow_ok (ε := -1) of ov
   constructor
   · ext x; rw [add_at, of.at_, o1.at_, o2.at_]; simp only [grow]; push_cast; module
-  · ext x; rw [smul_at, sub_at, ov.at_, o1.at_, o2.at_]; simp only [grow]; push_cast
+  · ext x; rw [smul_at, sub_at, ov.at_, o1.at_, o2.at_]; simp only [grow]; push_cas
     linear_combination (norm := module) (I_mul_I) • v s x
 
 theorem wave_sub {φ ψ : Shape n → V} (ε s : ℝ) (x : Shape n) : wave w ε (fun x => φ x - ψ x) s x = wave w ε φ s x - wave w ε ψ s x := by
@@ -87,7 +87,7 @@ theorem limit (T : Tame w C G) (a : w.Runs f v ρ) (hf : Sm f) {A m : ℝ} (Q : 
   obtain ⟨S, B, S1, B0, -, h⟩ := settles T a hf Q hm hε
   have m1 := Q.one
   obtain ⟨L, -, hL⟩ := tends (F := fun t => (pack (still w ε f v t) : UniformSpace.Completion (States n V))) (S := S) (B := B) (by linarith : 0 < (m - 1) / 2) fun b hb t ht => by
-    rw [← UniformSpace.Completion.coe_sub, UniformSpace.Completion.norm_coe]; exact h b hb t ht
+    rw [← UniformSpace.Completion.coe_sub, UniformSpace.Completion.norm_coe]; exact h b hb t h
   exact ⟨S, B, S1, B0, L, hL⟩
 
 /-! ## What is conserved -/
@@ -98,7 +98,7 @@ omit [CompleteSpace V] in
 theorem product (a : w.Runs f v ρ) (b : w.Runs g u σ) (sy : ∀ s, 0 < s → inner ℂ (pack (g s)) (pack (ρ s)) = inner ℂ (pack (σ s)) (pack (f s))) {s t : ℝ} (s0 : 0 < s) (t0 : 0 < t) :
     Holds.share g u f v s = Holds.share g u f v t := by
   have d : ∀ x ∈ Set.Ioi (0 : ℝ), HasDerivWithinAt (Holds.share g u f v) 0 (Set.Ioi 0) x := fun x hx => by
-    refine ((turning a b hx).congr_deriv ?_).hasDerivWithinAt
+    refine ((turning a b hx).congr_deriv ?_).hasDerivWithinA
     rw [sy x hx, sub_self, mul_zero]
   have := (convex_Ioi (0 : ℝ)).norm_image_sub_le_of_norm_hasDerivWithin_le (C := 0) d (fun x _ => by simp) t0 s0
   rw [zero_mul] at this
@@ -126,7 +126,7 @@ theorem dies (T : Tame w C G) (a : w.Runs f v ρ) {A m : ℝ} (b : w.Runs g u σ
   obtain ⟨S, M, S1, M0, F⟩ := facts T b hg Q'
   have lim : Tendsto (Holds.share g u f v) atTop (𝓝 0) := by
     refine squeeze_zero_norm' ((eventually_ge_atTop S).mono fun t ht => ?_) (by simpa using (z2.const_mul M).add (z1.const_mul M))
-    obtain ⟨⟨o1, o2⟩, ⟨x1, x2⟩, -⟩ := F t ht
+    obtain ⟨⟨o1, o2⟩, ⟨x1, x2⟩, -⟩ := F t h
     have n1 := norm_inner_le_norm (𝕜 := ℂ) (pack (g t)) (pack (v t))
     have n2 := norm_inner_le_norm (𝕜 := ℂ) (pack (u t)) (pack (f t))
     have m1 := mul_le_mul_of_nonneg_right ((low_norm T.toFirm (top_two o1.1) o1.2).trans x1) (norm_nonneg (pack (v t)))
@@ -144,7 +144,7 @@ theorem lives (T : Tame w C G) (a : w.Runs f v ρ) {A m : ℝ} (b : w.Runs g u �
   have h := dies T a b hg Q' sy z1 z2 s0
   simp only [Holds.share, Stays.cross] at h
   rw [start.1, start.2, inner_neg_left, sub_neg_eq_add, inner_self_eq_norm_sq_to_K, inner_self_eq_norm_sq_to_K] at h
-  have h' : ‖pack (v s)‖ ^ 2 + ‖pack (f s)‖ ^ 2 = 0 := by 
+  have h' : ‖pack (v s)‖ ^ 2 + ‖pack (f s)‖ ^ 2 = 0 := by
     have := congrArg re h
     simpa [← ofReal_pow] using this
   have n1 := sq_nonneg ‖pack (v s)‖
@@ -152,8 +152,8 @@ theorem lives (T : Tame w C G) (a : w.Runs f v ρ) {A m : ℝ} (b : w.Runs g u �
   exact ⟨norm_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp (by linarith)), norm_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp (by linarith))⟩
 
 #print axioms whole
-#print axioms limit
-#print axioms product
+#print axioms limi
+#print axioms produc
 #print axioms product_is
 #print axioms dies
 #print axioms lives

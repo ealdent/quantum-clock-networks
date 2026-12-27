@@ -167,6 +167,7 @@ EXPECTED = {
     "endless/Exactly.lean": 4,
     "endless/Cosmos.lean": 4,
     "endless/Count.lean": 3,
+    "endless/Fade.lean": 2,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -290,6 +291,7 @@ IMPORTS = {
     "endless/Exactly.lean": ("endless/Spent.lean",),
     "endless/Cosmos.lean": ("endless/Exactly.lean",),
     "endless/Count.lean": ("endless/Regardless.lean", "many/Exact.lean"),
+    "endless/Fade.lean": ("endless/Exactly.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -299,7 +301,7 @@ TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check
          "relativity/check.py", "spacetime/check.py", "broken/check.py", "matter/check.py",
          "divisions/check.py", "own/check.py", "many/check.py", "waves/check.py")
 FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuild/numerics.py",
-          "own/numerics.py", "many/numerics.py", "waves/numerics.py", "waves/closed.py")
+          "own/numerics.py", "many/numerics.py", "waves/numerics.py", "waves/closed.py", "endless/numerics.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
 LEAN = which(os.environ.get("LEAN", "lean"))

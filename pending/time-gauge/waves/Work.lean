@@ -15,7 +15,7 @@ theorem works {x y z r : ℝ → F} {N ω κ μ ℓ L R : ℝ → ℝ} {N' : ℝ
     (hx : ∀ s ∈ Set.Icc a t, HasDerivAt x ((ω s : ℂ) • y s) s)
     (hy : ∀ s ∈ Set.Icc a t, HasDerivAt y (-((ω s : ℂ) • (x s + z s + r s))) s)
     (hN : ∀ s ∈ Set.Icc a t, HasDerivAt N (N' s) s) (fall : ∀ s ∈ Set.Icc a t, N' s ≤ 2 * ω s * (inner ℂ (y s) (z s)).re + ℓ s * ‖x s‖ ^ 2)
-    (low : ∀ s ∈ Set.Icc a t, -(1 / 2) * ‖x s‖ ^ 2 ≤ N s) 
+    (low : ∀ s ∈ Set.Icc a t, -(1 / 2) * ‖x s‖ ^ 2 ≤ N s)
     (hr : ∀ s ∈ Set.Icc a t, -(2 * ω s * (inner ℂ (y s) (r s)).re) ≤ 2 * κ s * total x y N s + 2 * μ s * Real.sqrt (total x y N s))
     (e1 : ∀ s ∈ Set.Icc a t, 0 ≤ κ s) (e2 : ∀ s ∈ Set.Icc a t, 0 ≤ μ s) (l0 : ∀ s ∈ Set.Icc a t, 0 ≤ ℓ s)
     (hL : ∀ s ∈ Set.Icc a t, HasDerivAt L (κ s + ℓ s) s) (hR : ∀ s ∈ Set.Icc a t, HasDerivAt R (μ s) s) :
@@ -117,7 +117,7 @@ theorem bound {f v ρ : ℝ → Shape n → V} (a : w.Runs f v ρ) {A m S t : �
     have : 1 - m ≠ 0 := by linarith
     rw [show 1 - m - 1 = -m by ring]; field_simp
   have key := works (x := fun s => pack (f s)) (y := fun s => pack (v s)) (z := fun s => pack (w.push f s)) (r := fun s => pack (ρ s)) (N := Holds.load w f) (N' := N') (ω := w.pace)
-    (κ := fun s => A * s ^ (-m)) (μ := μ) (ℓ := ℓ) (L := L) (R := R) St
+    (κ := fun s => A * s ^ (-m)) (μ := μ) (ℓ := ℓ) (L := L) (R := R) S
     (fun s h => a.moves₁ (pos s h)) (fun s h => a.moves₂ (pos s h)) (fun s h => dN s (pos s h)) (fun s h => hN s (pos s h))
     (fun s h => by
       have l := Holds.load_low a (pos s h)
@@ -155,7 +155,7 @@ theorem bound {f v ρ : ℝ → Shape n → V} (a : w.Runs f v ρ) {A m S t : �
   have mono : R S ≤ R t := by
     have := monotoneOn_of_deriv_nonneg (convex_Icc S t) (fun s h => (hR s h).continuousAt.continuousWithinAt) (fun s h => (hR s (interior_subset h)).differentiableAt.differentiableWithinAt)
       (fun s h => by rw [(hR s (interior_subset h)).deriv]; exact μ0 s (interior_subset h))
-    exact this ⟨le_rfl, St⟩ ⟨St, le_rfl⟩ St
+    exact this ⟨le_rfl, St⟩ ⟨St, le_rfl⟩ S
   exact key.trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr Lt) (by
     have := Real.sqrt_nonneg (Stays.total (fun s => pack (f s)) (fun s => pack (v s)) (Holds.load w f) S)
     linarith))
