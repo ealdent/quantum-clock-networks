@@ -267,6 +267,23 @@
           "Regimes.lean",
           "Field.lean"
         ]
+      },
+      {
+        "dir": "many",
+        "title": "Does a solution of the field equation actually reach the largest contrast?",
+        "finding": "Yes. For any positive mass and background scale, two or more modes and 0 ≤ q ≤ 1/3, there is an exact solution whose two output probabilities differ by arbitrarily close to +25 and −25 percentage points at arbitrarily large sizes.",
+        "argument": "Solve a scalar equation with unit current. Combining that solution with its complex conjugate eliminates one branch and fixes the weight of the other. Assemble three such solutions at zero, one and two excited pairs. Correct their weights for the size envelope to get limiting populations 1/4, 1/2, 1/4.",
+        "lean": "SizeIVP.half_line constructs the global solution. SizeIVP.outgoing chooses its branch. SizeIVP.instantiate builds the field. SizeIVP.attain reaches the contrast bound with no other components.",
+        "limits": "This proves existence within the finite field model. Preparing two copies of the conditional state is a separate assumption. The 25 points refer to the difference of the two outputs of the specified mixer.",
+        "files": [],
+        "extensions": [
+          "IntervalFlow.lean",
+          "GlobalFlow.lean",
+          "Oscillator.lean",
+          "Outgoing.lean",
+          "FieldSource.lean",
+          "Attain.lean"
+        ]
       }
     ]
   },

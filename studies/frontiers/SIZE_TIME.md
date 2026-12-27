@@ -76,6 +76,18 @@ $$
 
 Here we are in the oscillating range $0\le q\le1/3$. Lean expresses this as an eventual bound with arbitrarily small positive slack. The upper estimate follows from the triangle inequality. The two opposite subsequential limits force the matching lower estimate. The best constant prediction is zero. It is available to a competing clock by a choice of phases. For limiting populations $1/4,1/2,1/4$ the error is 25 percentage points in the probability **difference**. It can be arbitrarily small for other populations. The theorem gives no universal finite observation size or sample count.
 
+## Can the equation attain that contrast?
+
+Yes. A proof about possible limiting coefficients would leave open whether an exact solution has those coefficients. Start a scalar wave at $y(1)=1,\ y'(1)=-i$ with
+
+$$
+y''(s)=-[(ks^q)^2+E]y(s).
+$$
+
+On every compact interval the first-order system has a uniform Lipschitz bound. We [join local solutions](../../explainer/index.html#proof/SizeIVP.half_line) by uniqueness to get a solution on the whole half-line. Its current is one. If $u,v$ are its growing and contracting coefficients, then $|u|^2-|v|^2=1$. Conjugation exchanges the branches and conjugates the coefficients. Thus $w(\bar u\,y-v\bar y)$ [has coefficients](../../explainer/index.html#proof/SizeIVP.outgoing) $w,0$ for any complex $w$.
+
+Take any finite set of at least two modes with mass $m>0$, all at rest. [Assemble three such solutions](../../explainer/index.html#proof/SizeIVP.instantiate) on orthonormal eigenstates with zero, one and two excited pairs, so $e=2m$. No other component is needed. For $0\le q\le1/3$ choose the coefficients to give $b=(1,\sqrt2,1)$, dividing out the positive envelope ratios when $q=0$. This gives [an exact field solution](../../explainer/index.html#proof/SizeIVP.attain) with $R=1/4$. There is no projection loss in this example. Access to two copies remains an assumption.
+
 ## What is new and what is assumed
 
 [Kiefer, §3.2, Eq. (3.16)](https://arxiv.org/pdf/gr-qc/9312015#page=25) already exhibits a quadratic matter-Hamiltonian correction in a different homogeneous model. [Nambu, Eq. (13)](https://arxiv.org/pdf/2201.02770#page=4) has opposite branches and logarithmic volume phases for a qubit. [Rotondo and Nambu](https://arxiv.org/pdf/1901.02767) treat conditional time in quantum cosmology. Deriving an effective time by using geometry and finding corrections are established ideas.
