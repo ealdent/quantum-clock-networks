@@ -573,6 +573,22 @@
         "argument": "The failure state has trace 1 − q and must cancel the retained coherence. Test it along its phase to get a bound. At fixed motion L the balancing angle is the smallest x between L and π/2 with q(1 + (L/x) cos x) ≤ 1. Faster or slower qubits cannot exceed ½ + L sin(x)/(2x).",
         "lean": "MixedDate.sine, MixedDate.motion, MixedDate.remainder, MixedDate.loss, MixedDate.exists_fit, MixedDate.Fit.unique and MixedDate.Fit.upper.",
         "limits": "The upper bound uses actual angular motion, allows any finite stationary partner and any initial marginal, and covers all mixed two-level orbits. A general mixed signal can occupy more levels."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "MixedPartner.lean",
+          "DampedSignal.lean",
+          "DampedPreparation.lean",
+          "DampedOptimum.lean",
+          "DampedAdvantage.lean"
+        ],
+        "title": "Can a mixed qubit beat all pure clocks after losses?",
+        "finding": "Yes, across the whole interval where the minimum fraction kept exceeds the sender threshold but is below one. At π/4 a mixed qubit keeps 8/11 and scores 82.48% correct among those kept. Matching that score with a pure clock under the same marginal rule requires keeping at most 2/3.",
+        "argument": "Use equal populations and reduce the magnitude of the coherence so the actual motion is still L. A Bell pair with opposite partner energies gives a physical implementation. The discarded outcomes cancel the retained average coherence. The best qubit rotates through a smaller angle than the optimal pure clock.",
+        "lean": "MixedDate.from_bell, MixedDate.admissible, MixedDate.supplied, MixedDate.Fit.maximum, MixedDate.edge, MixedDate.strict and MixedDate.quarter.",
+        "limits": "Each source has its own energy populations fixed before filtering. The pure comparison covers every finite dimension. The mixed optimum here is over qubits. Energy spread can exceed actual Bures length on a mixed clock."
       }
     ]
   }
