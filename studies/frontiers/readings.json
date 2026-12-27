@@ -505,7 +505,7 @@
         "title": "How much can a missed reading improve the score?",
         "finding": "For a pure clock with its dephased initial state as the unconditional signal, keeping at least 1/(1 + cos x) of attempts forces every occupied gap to be at least 2x. At total motion L the chance of correctly guessing a fair date label among successes is at most ½ + L sin(x)/(2x).",
         "argument": "Test the failure effect on two energy amplitudes phased at the midpoint. Then bound the sine of each phase displacement and sum with the same pair weights as the energy variance. Two representative dates bound the score for arbitrary date distributions.",
-        "lean": "ChosenDate.pair, separation, gain_falls, strict_cap, whole, witness and upper link a physical success submeasurement to the conditional score.",
+        "lean": "ChosenDate.pair, ChosenDate.separation, ChosenDate.gain_falls, ChosenDate.strict_cap, ChosenDate.whole, ChosenDate.witness and ChosenDate.upper link a physical success submeasurement to the conditional score.",
         "limits": "Here 0 < x ≤ π/2. The receiver gets the signal alone, the two classes are balanced among successes and a failure is reported. Mixed signal orbits and other unconditional marginals need separate analysis."
       },
       {
@@ -521,8 +521,27 @@
         "title": "How many attempts can we keep and still match the sender?",
         "finding": "Exactly 1/(1 + cos L) of attempts at most for 0 < L ≤ π/2. At π/4, keeping all gives 75% correct. Keeping two thirds allows 82.48%. Keeping 2 − √2 (about 58.58%) already allows the sender’s full 85.36%.",
         "argument": "Choose two energies separated by 2x, where x is the larger of L and arccos(1/q − 1) with the argument capped at one. Adjust the populations to keep length L. The failure effect is a nonnegative multiple of the identity plus a positive rank-one term. This realizes the upper bound for every required fraction q.",
-        "lean": "ChosenDate.prepare, full_cost, attained, maximum, threshold, beats and quarter include the physical readout, an explicit detector and the comparison even to clocks retaining more than required.",
+        "lean": "ChosenDate.prepare, ChosenDate.full_cost, ChosenDate.attained, ChosenDate.maximum, ChosenDate.threshold, ChosenDate.beats and ChosenDate.quarter include the physical readout, an explicit detector and the comparison even to clocks retaining more than required.",
         "limits": "Among successes the two labels are equally likely. The proof allows any finite pure orbit with its prescribed dephased marginal. The maximum covers zero and surplus motion separately. It is not a finite-sample confidence bound."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "CosineSupport.lean",
+          "CosineMoment.lean",
+          "FastestClock.lean",
+          "SharpSpacing.lean",
+          "SelectedSpectrum.lean",
+          "SelectedEquality.lean",
+          "SelectedLabels.lean",
+          "ExactSelection.lean"
+        ],
+        "title": "Could a more complicated clock tie the optimum?",
+        "finding": "At 0 < L ≤ π/2, any optimal pure clock spends the full budget. The bit identifies opposite endpoints with certainty as dates, even though the receiver can guess it incorrectly. There are exactly two occupied energies. Their separation is 2x and their population product is (L/(2x))². When the fraction constraint binds, the apparatus must use exactly that fraction.",
+        "argument": "The supporting parabola for the return amplitude fixes the offsets for a clock reaching the sender bound. On the other branch each occupied pair must attain its own sine inequality. A common distance on the energy line permits only two occupied values. Equality of averages forces the original conditional date laws to be point masses.",
+        "lean": "ChosenDate.fastest, ChosenDate.limited, ChosenDate.shape, ChosenDate.Game.sharp, ChosenDate.distribution and ChosenDate.exact. The result is about the original date laws and total population in each energy eigenspace.",
+        "limits": "Unoccupied energies, energy degeneracy and phases inside the occupied eigenspaces can remain. A classification of every joint preparation or every detector is a different question."
       }
     ]
   }
