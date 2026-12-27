@@ -222,6 +222,22 @@
         "argument": "Represent each pair by unit vectors whose inner product equals the root fidelity. A shortest spherical arc projects to a path of density matrices. Projection can only shorten distances, and the endpoints already use the entire arc length. Joining such arcs preserves the cost of the whole list.",
         "lean": "PathMoments.segment and PathMoments.realize check the geometry including singular states. PathMoments.insert_list keeps the prior. PathMoments.connected_values gives the equivalence and PathMoments.three_levels the strict dimension comparison.",
         "limits": "The paths may have corners or change spectrum. Equal spacing of the labels does not impose a single clock Hamiltonian. The geometry is established. The first transition could occur earlier."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "PathEndpoints.lean",
+          "EndpointLaw.lean",
+          "ContinuousEquality.lean",
+          "SphereBetween.lean",
+          "WholeArc.lean"
+        ],
+        "title": "Can an optimal qubit clock use infinitely many dates?",
+        "finding": "Yes, if several dates produce the same state. At positive budgets up to a right angle the optimum requires exactly two pure endpoint states, with probability one half each. Below a right angle the entire path must be pure. At a right angle its midpoint can be completely mixed.",
+        "argument": "Preserve one extra average for each test of the states. Each sampled optimum uses the entire budget so all tests refer to the same two endpoint states. A nonnegative test vanishing just there forces concentration. Shortest arcs on the sphere determine the intermediate states below a right angle.",
+        "lean": "PathMoments.Source.optimal_iff classifies every Borel prior. PathMoments.Source.all_pure forces even unused states to be pure. PathMoments.mixed_middle checks the exception at a right angle.",
+        "limits": "Positions with the same state count together. The exact equality test assumes no imposed noise floor. It says nothing about the rate at which a clock traverses a path."
       }
     ]
   }

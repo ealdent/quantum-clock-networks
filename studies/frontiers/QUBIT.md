@@ -88,6 +88,28 @@ Every $\phi_i$ lies between $-L$ and $L$. An interior position contributes stric
 
 [Accumulated length](../../explainer/index.html#proof/PathQubit.distance) · [Chord](../../explainer/index.html#proof/PathQubit.chord) · [Projection](../../explainer/index.html#proof/PathQubit.projection_bound) · [Necessity and sufficiency](../../explainer/index.html#proof/PathQubit.classify) · [Full separation](../../explainer/index.html#proof/PathQubit.whole).
 
+### Can the optimal prior have infinitely many dates?
+
+Yes, if many dates give exactly the same state. For example, a path may wait at each endpoint for a whole interval. Put half the probability uniformly over each wait. There are infinitely many dates and only two physically different readings.
+
+For $0<L\le\pi/2$, [the full equality test](../../explainer/index.html#proof/PathMoments.Source.optimal_iff) is an equivalence, for **any** Borel prior. Both endpoint states must be pure, their angle must equal $L$, and the prior must give half its probability to the set of positions preparing each endpoint state. All other states have total probability zero.
+
+The distinction between **some finite representation** and **the original probability law** matters. Selecting a finite list that matches the mean state and entropy does not by itself prove concentration. Instead, match one additional continuous test of the state, choosing a different finite list for each test if needed. The finite equality case uses up the whole angular budget. [The true endpoints](../../explainer/index.html#proof/PathMoments.Source.pin) must therefore agree with the first and last selected states. Every test averages to the same two-state mean. In particular, the product of the distances to the two endpoints is nonnegative and has average zero, which forces concentration. Distance to one endpoint, divided by the distance between them, then gives the probability of the other.
+
+[Additional statistic](../../explainer/index.html#proof/PathMoments.Source.exact_stat) · [Concentration](../../explainer/index.html#proof/PathMoments.Source.concentrated) · [Equal probabilities](../../explainer/index.html#proof/PathMoments.Source.fair_events) · [Converse](../../explainer/index.html#proof/PathMoments.Source.same_info).
+
+### What happens between the two readings?
+
+Below a right angle **even unused positions must have pure states**. The endpoint distance saturates the entire budget. In the lifted sphere, distances $a,b$ from a point $y$ to the endpoints $x,z$ satisfy $a+b=2L$. Equality in the angle triangle inequality implies
+
+$$
+ \sin(2L)y=\sin(b)x+\sin(a)z.
+$$
+
+At both endpoints the height coordinate vanishes. For $L<\pi/2$ the coefficient on the left is positive, forcing the height to vanish everywhere. At $L=\pi/2$ the coefficient is zero. A shortest path can now pass through the completely mixed state. The endpoints still transmit one bit when selected equally often. This is a difference in what can be inferred about the whole preparation, even before asking whether it measures time.
+
+[Forced arc](../../explainer/index.html#proof/PathMoments.Source.forced_arc) · [Whole path pure](../../explainer/index.html#proof/PathMoments.Source.all_pure) · [Completely mixed midpoint](../../explainer/index.html#proof/PathMoments.mixed_middle).
+
 ### What the extra level buys
 
 At every budget from 1.44036603428 radians upward, [one real three-level source](../../explainer/index.html#proof/PathQubit.needs_three) beats **both** any number of qubit signals and any pair of finite-dimensional signals. At $\pi/2$ the certified advantage over one bit exceeds 0.016 nats. This is a dimension test for [Holevo information under the stated path budget](PATHS.md). It does not say three levels are optimal among all dimensions, or give a single-shot receiver. An actual clock experiment would also need a law for the time between preparations.
