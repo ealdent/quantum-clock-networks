@@ -197,6 +197,26 @@
         "argument": "Follow a great circle in the lifted sphere of qubit states. The noise is lowest at the ends. The angle between any two positions equals their separation times the full angle, so refining the partition cannot increase its cost. Use the two endpoints equally often.",
         "lean": "PathMoments.Tilt.distance computes every angle. PathMoments.Tilt.inputs checks the entropy floor. PathMoments.attain and PathMoments.pure_optimum include arbitrary Borel probability competitors.",
         "limits": "This controls the full path in state space. Intermediate states can change spectrum, a restriction that matters for clocks driven by a fixed Hamiltonian."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "PolarFrame.lean",
+          "Uhlmann.lean",
+          "BuresAngle.lean",
+          "SphereArc.lean",
+          "BuresSegment.lean",
+          "PathJoin.lean",
+          "PathSampling.lean",
+          "PathEquivalence.lean",
+          "ContinuousThree.lean"
+        ],
+        "title": "Does a continuous path cost more than the readings on it?",
+        "finding": "Every finite list can be joined continuously in the same dimension at exactly its original cost. At each budget the attainable information values agree in both descriptions. A continuous three-level source beats all qubit paths and all two-signal lists from 1.44036603428 radians upward.",
+        "argument": "Represent each pair by unit vectors whose inner product equals the root fidelity. A shortest spherical arc projects to a path of density matrices. Projection can only shorten distances, and the endpoints already use the entire arc length. Joining such arcs preserves the cost of the whole list.",
+        "lean": "PathMoments.segment and PathMoments.realize check the geometry including singular states. PathMoments.insert_list keeps the prior. PathMoments.values gives the equivalence and PathMoments.three_levels the strict dimension comparison.",
+        "limits": "The paths may have corners or change spectrum. Equal spacing of the labels does not impose a single clock Hamiltonian. The geometry is established. The first transition could occur earlier."
       }
     ]
   }
