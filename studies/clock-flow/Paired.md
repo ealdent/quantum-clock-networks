@@ -48,6 +48,8 @@ Lean proves strict separation from $1/2$ for the product, exact equality for the
 
 ## What the test assumes
 
+[Giving the alternative a hidden system](Unseen.md) makes the example above reproducible on a larger stationary source. The exchange of the visible systems leaves the hidden ones alone. The fixed-system test and that construction therefore ask different questions.
+
 The observer needs two identified copies of the same kind of system, access to the indicated joint effects and a specified meaning for the labels. The equivalences concern the product law. Equality of the marginals cannot supply independence. All the distinguishing data may coexist in one joint stationary density. The exchange observable tests a proposed explanation for those data. Its expectation alone gives no history of how the data were acquired.
 
 ## Verification
