@@ -1,6 +1,6 @@
 # When do the same two controls have to work together?
 
-[Study 26](README.md) · [Classical phase criterion](PhaseLaw.md) · [Classical error bound](PhaseDisk.md) · [General local instruments](Remote.md) · [Inventory](lean.tsv)
+[Study 26](README.md) · [Classical phase criterion](PhaseLaw.md) · [Classical error bound](PhaseDisk.md) · [Imperfect controls](MirrorRegion.md) · [General local instruments](Remote.md) · [Inventory](lean.tsv)
 
 **A quantum system the resident cannot inspect can imitate both clock operations perfectly. Requiring the same controls to compose in the specified order changes the answer.** If the two individual tests are exact, one question on the combined command distinguishes the two proposals with certainty. This conclusion survives an arbitrarily large finite inaccessible system, an arbitrary mixed joint state with the specified marginal and arbitrary complete calibrated readouts.
 

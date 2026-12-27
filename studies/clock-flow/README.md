@@ -20,7 +20,7 @@
 
 **Can this hidden bit explain several operations?** [All finite classical phase models](PhaseLaw.md) with fixed readouts and a common preparation obey an exact criterion. Every operation must preserve the source, and they must commute on its occupied space. The two-clock shift and an exchange pass separately and fail together. For [the calibrated clock comparison](PhaseDisk.md), every common classical phase explanation has a mean rejection rate of at least 14.64% across the two settings. The ideal rate is zero.
 
-**What if the hidden system is quantum?** [A single stationary quantum source](MirrorOrder.md) reproduces both clock operations perfectly, even with coherent references. Using the same controls for a product forces their visible order to reverse. If both individual tests pass perfectly, the clock product test rejects that account with certainty. Assigning a separate control to each whole command restores exact agreement.
+**What if the hidden system is quantum?** [A single stationary quantum source](MirrorOrder.md) reproduces both clock operations perfectly, even with coherent references. Using the same controls for a product forces their visible order to reverse. If both individual tests pass perfectly, the clock product test rejects that account with certainty. [Imperfect controls](MirrorRegion.md) still give at least 25% mean rejection on the two commands and their product. Individual rates of at most 1% force a product rate of at least 96.04%. Assigning a separate control to each whole command restores exact agreement.
 
 ## Results by question
 
