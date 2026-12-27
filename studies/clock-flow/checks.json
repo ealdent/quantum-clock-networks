@@ -16,6 +16,7 @@
   "echo.py": "80 matrix factorizations and Gaussian identities\n9 optimized dilation laws, 9009 price comparisons, 108 energy-capped echoes\n27 cubic-scale coefficient checks",
   "energy_meter.py": "32 stationary devices, 32 reversible blank dilations, 192 branch comparisons",
   "errors.py": "Entry perturbation scale 1e-06. Ordered cases certified 40/40.\nEntry perturbation scale 0.001. Ordered cases certified 40/40.\nEntry perturbation scale 0.01. Ordered cases certified 0/40.\n240 experiments. No false certifications. 120 perturbed qutrit returns bounded.",
+  "global_phase.py": "63 phases: fixed count invisible, coherent bypass invisible on zero support",
   "ground_relation.py": "60 random register rotations and channels, 3 charged models, 2 failed blank tests",
   "ground_start.py": "96 feasible triples, 252 optimal blank states, 48 conserved measurement effects",
   "hidden.py": "PASS 200 hidden reverse-order scalar matches, 4 orthogonal-label failures\nPASS 48 arbitrary block comparisons and 12 singular interior responses",

@@ -1,6 +1,6 @@
 # What can any resident detect with repeated questions?
 
-[Study 26](README.md) · [Two local readers](Tag.md) · [Two records](RecordOrder.md) · [Proof inventory](lean.tsv)
+[Study 26](README.md) · [Two local readers](Tag.md) · [Two records](RecordOrder.md) · [Coherent bypass](Bypass.md) · [Proof inventory](lean.tsv)
 
 Suppose two proposals differ about a reversible operation in the universe. Give the resident unusually generous access to every operation that preserves a specified list of charges. **If any experiment below can see a difference, comparing two answers to a single yes/no question already has a chance of revealing it.** One proposal gives exactly zero probability of disagreement. In the other the probability is positive. This is a criterion for some statistical difference. The resident may still obtain matching answers, even on many trials.
 
