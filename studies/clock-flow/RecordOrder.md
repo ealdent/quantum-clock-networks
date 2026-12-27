@@ -1,6 +1,6 @@
 # Can a resident decide which record was made first?
 
-[Study 26](README.md) · [What a signal rules out](Tag.md) · [A fixed list of answers](Answers.md)
+[Study 26](README.md) · [What a signal rules out](Tag.md) · [A fixed list of answers](Answers.md) · [Many records](Schedules.md)
 
 **With no independently varied settings, either order works in the model below.** The two realizations can have identical output amplitudes on every input, including the phases between records. With settings, a test on one stationary state gives exactly which orders work. It can leave one, both or neither. Even if it leaves just one, the same data still have a stationary joint description.
 
