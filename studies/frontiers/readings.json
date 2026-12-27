@@ -325,7 +325,22 @@
         "finding": "For a pure orbit with a stationary average, write L for its angular budget and take 0 ≤ L ≤ π/2. The upper bound in bits is binary entropy evaluated at (1 − √(1 − 4L²/π²))/2. For positive L, matching it requires two occupied energies and the entire allowed length.",
         "argument": "Every narrower Gaussian also weighs the occupied energies no more heavily than a pair one unit apart. Choose the Gaussian coefficient from the derivative of binary entropy with respect to the variance. The resulting tangent bound touches the desired curve at the specified budget.",
         "lean": "ClockStationary.compression and binary_envelope control the Gaussian sums. ClockStationary.sharp handles both endpoints. PathClock.Clock.bound applies it to the actual source, including continuous priors.",
-        "limits": "The exact short-window comparison charges every point on the orbit and assumes a stationary average of pure states. Longer windows allow other patterns, including more than two optimal levels."
+        "limits": "The exact short-window comparison charges every point on the orbit and assumes a stationary average of pure states. Longer windows can carry more than one bit."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "DateRigidity.lean",
+          "Resonance.lean",
+          "StationaryEquality.lean",
+          "OptimalClock.lean"
+        ],
+        "title": "When does a clock reach the limit?",
+        "finding": "Every positive budget up to a right angle has an optimizer. Use two occupied energies one half-cycle apart across the window. Send the first and last dates equally often. The energy populations multiply to (L/π)², so these populations are equal only at L = π/2. Repeated energy levels and unused dimensions do not improve the score.",
+        "argument": "The information and the variance determine the phase gap. Cancellation at π forces the actual date distribution onto the endpoints because the sine is positive everywhere between them. The real part fixes their equal weights. The reverse construction gives the bound exactly, including a constant clock at zero.",
+        "lean": "PathClock.Clock.endpoint_law identifies the entire probability measure. PathClock.Clock.equality is the equivalence for positive budgets. PathClock.Clock.optimum constructs a two-level clock and compares it with every finite dimension.",
+        "limits": "At zero cost every reading is the same state, so the date law is unrestricted. The classification concerns a stationary average and charges time times energy spread, with no restriction on the spacing of available levels."
       }
     ]
   }
