@@ -33,7 +33,7 @@ In the [half-period example](Shifts.md#the-half-period-example) the result appli
 
 Let $s$ be a bit specifying whether to insert $U$ or leave the slot empty. The static account reads $b$ and assigns $a=b\mathbin{\mathrm{xor}}s$. This is a single decoding rule. All of its branch projections commute with $P$. For each classical command the complete record states agree. They also agree if the classical command is retained with any probability distribution. The result is per input $R$ satisfying the theorem. It does not claim calibration on arbitrary fresh states.
 
-The static rule has access to the command when assigning $a$. A requirement that the first answer has already been made and sealed against that choice would exclude the rule. Treating the two labels as evidence for that requirement would assume the issue under study. The theorem for a classical command by itself says nothing about a superposition of commands.
+The static rule has access to the command when assigning $a$. A requirement that the first answer has already been made and sealed against that choice would exclude the rule. Treating the two labels as evidence for that requirement would assume the issue under study. [A superposition of commands](Coherence.md) provides an additional test on the equal mixture.
 
 ## Approximate equivalence with an undisturbed first reading
 
