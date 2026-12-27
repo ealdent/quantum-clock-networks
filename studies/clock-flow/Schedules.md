@@ -1,6 +1,6 @@
 # Which schedules of many records work?
 
-[Study 26](README.md) · [Two records](RecordOrder.md) · [Proof inventory](lean.tsv)
+[Study 26](README.md) · [Two records](RecordOrder.md) · [A prescribed order](Patterns.md) · [Proof inventory](lean.tsv)
 
 An observer can sometimes infer a unique sequence **among candidate devices with a specified access rule**. We can decide this for any finite number of settings and records, including joint effects that are invisible in each individual record. We can also determine the smallest number of positions any step must handle together.
 
