@@ -66,7 +66,7 @@
     "title": "How many distinct messages make the best use of a quantum path?",
     "takeaway": "A transmitter can vary a quantum state along a path of fixed angular length. Should it use a continuum of positions, or only a few? Lean rules out infinite support under the draft’s integrated path equation and optimality conditions. Establishing those conditions for every optimum is a separate written argument. A concrete three-state code already beats every binary code at 1.44036603428 radians.",
     "relation": "Extends the signal study’s short-path bound and approximation by finite alphabets. Length is the sum of angles traveled between states. It is a budget for distinguishability. Converting it to seconds would require an independent dynamical law.",
-    "status": "The numerical crossing near 1.440366034278 compares two candidate families. The rational certificate gives a strict upper bound on how long binary codes can remain best. The exact global transition and the next winning alphabet size remain open.",
+    "status": "The numerical crossing near 1.440366034278 compares two candidate families. Lean verifies the strict win at 1.44036603428 against every binary code in finite dimension. The exact global transition and the next winning alphabet size remain open.",
     "experiments": [
       {
         "dir": ".",
@@ -80,7 +80,7 @@
         "finding": "Under the integrated path equation and optimality conditions, every signal position in the interior consumes the same positive share of a finite variance. Either endpoint uses half a share. Hence a continuum or even an accumulating sequence cannot occur. A turn through angle φ assigns mass a(1 − cos φ), where a is the mass at either end.",
         "argument": "Start at the first endpoint. On a shortest arc the contact function returns to zero with its slope reversed. At the next contact it must jump to turn back down. Repeat until the variance budget runs out.",
         "lean": "PathFlow.from_integral starts with a Borel probability measure. PathFlow.differentiate handles atoms, PathFlow.laws derives the contact equations and PathContact.exhaustion rules out accumulation. PathFlow.bound adds the explicit numerical ceiling when supplied the spectral estimates.",
-        "limits": "Transferring a mixed-state optimizer to a pure path, establishing existence, deriving the integrated equation by varying it and justifying the domain of the logarithm remain written arguments. The numerical ceiling is too large for enumeration."
+        "limits": "PathCode.shorter handles finite lists and finite outputs. Passing to a continuum, establishing existence, deriving the integrated equation by varying the path and justifying the domain of the logarithm remain written arguments. The numerical ceiling is too large for enumeration."
       },
       {
         "dir": ".",
@@ -89,10 +89,11 @@
           "Crossing.lean",
           "certificate.py"
         ],
+        "extensions": ["Cosine.lean","Logarithm.lean","LogBounds.lean","Values.lean","Spectrum.lean","CodeMatrix.lean","Angles.lean","PairBound.lean","PairExact.lean","CrossingCode.lean"],
         "title": "Where do two messages cease to be enough?",
-        "finding": "Two equal endpoint messages attain the optimum through approximately 1.22427 radians by the earlier spectral comparison. At 1.44036603428 radians the explicit triple wins by more than 10⁻¹³ nats. The draft argues that once binary coding loses, it cannot return.",
+        "finding": "Two equal endpoint messages attain the optimum through approximately 1.22427 radians by the earlier spectral comparison. At 1.44036603428 radians the explicit triple wins by more than 3 × 10⁻¹³ nats. The draft argues that once binary coding loses, it cannot return.",
         "argument": "A positive kernel controls the slope of the best achievable information. A rational calculation bounds the trigonometric functions, roots and logarithms for a feasible triple. It also treats 158 short intervals used in a longer-path estimate.",
-        "lean": "PathGreen.rayleigh bounds the positive eigenvalue. PathCrossing.strict_transition gives the strict scalar slope comparison under its hypotheses. The rational certificate is a separate calculation.",
+        "lean": "PathCode.crossing constructs the three real signals. PathCode.binary_ceiling and PathCode.binary_attained settle the two-signal benchmark at every length up to π/2. PathGreen.rayleigh and PathCrossing.strict_transition give separate conditional slope steps.",
         "limits": "The proof of one final transition uses compactness, first variations, regularity and global comparison beyond these lemmas. A strict advantage at one length does not locate the first change exactly."
       },
       {
