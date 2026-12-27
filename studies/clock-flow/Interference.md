@@ -45,6 +45,8 @@ The actual two-clock notebook is exactly $(X_++X_-)/2$. Consequently no single l
 
 If the sign is sampled independently for each notebook, the entire state of **any finite number** of these notebooks agrees with the independent clock prediction. The proof distributes the tensor product over the uniform mixture of all sign assignments. Every joint measurement on those registers gives the same probabilities. This conclusion concerns notebooks alone. It allows an inaccessible classical label to vary the phase between preparations. It does not require changing either sharp question.
 
+[Retaining the clocks](SourceSign.md) distinguishes an independent random sign from a sign correlated with the energy. The latter reproduces the whole joint state.
+
 A stationary description can contain either joint matrix. Establishing the preparation and coherence assumptions requires information beyond the single observed notebook.
 
 ## Verification

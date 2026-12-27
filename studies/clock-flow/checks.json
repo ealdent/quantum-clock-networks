@@ -57,6 +57,7 @@
   "sharp_archive.py": "All four logical cases, one signed table, 90 complex tables including singular sources",
   "sharp_current.py": "51 systems, 27 minimax comparisons, 48 attaining channels and 612 tested pairs",
   "snapshot_pairs.py": "109 stationary transport tests, exchange, additive energy and coherent contacts through dimension 9",
+  "source_signs.py": "Four orthogonal joint outputs, exact source inversion and 121 sign-error laws",
   "splicing.py": "PASS 33 independent two-channel integrations including full reversal\nPASS 9 mesh pairs, full spectra and end weights match, midpoint test rejects",
   "square.py": "120 positive kernel pairs, 605 massive fibers, 4 finite-ratio witnesses, 24 boost and interval tests",
   "static_choice.py": "20 instruments in dimensions 2 to 5, exact finite phase averages and 200 entry tests\nMatched stationary states for idle and replacement laws, nonunitary jump controls",
