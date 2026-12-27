@@ -270,7 +270,7 @@ TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check
          "relativity/check.py", "spacetime/check.py", "broken/check.py", "matter/check.py",
          "divisions/check.py", "own/check.py", "many/check.py", "waves/check.py")
 FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuild/numerics.py",
-          "own/numerics.py", "many/numerics.py", "waves/numerics.py")
+          "own/numerics.py", "many/numerics.py", "waves/numerics.py", "waves/closed.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
 LEAN = which(os.environ.get("LEAN", "lean"))
