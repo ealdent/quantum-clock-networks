@@ -474,6 +474,23 @@
         "argument": "Take a small step to either side of every date. The common unitary law and the partition budget bound the change in the state. Compare the two answers with opposite signs. Stationarity makes the cost of the two probes identical after averaging. Divide the measurement entries by their energy gaps, which are at least π where the answer changes. A sine limit recovers the original score.",
         "lean": "DateBit.Orbit.cost and variation bound translated states without sampling new dates. DateBit.Orbit.central combines the conditional averages. DateBit.probe_cost and signal recover the observable in the limit. DateBit.Orbit.angular_limit needs only a stationary mean. DateBit.angular_maximum and angular_separation give the exact decision theorem and gap.",
         "limits": "The partner acts alone, the state follows a single unitary orbit and all outcomes count. This is a single-use result on a fair binary label. It makes no claim that a mixed orbit has the same Holevo information limit as a pure one."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "ActiveGap.lean",
+          "HalfTurnRequired.lean",
+          "EndpointDates.lean",
+          "DateWeights.lean",
+          "MixedEndpoints.lean",
+          "ExactDates.lean"
+        ],
+        "title": "Which dates can attain the stationary decision limit?",
+        "finding": "With a positive angular budget up to and including π/2, attaining the linear bound forces the two answers to identify opposite endpoints of the actual window. The correct bit is fair, so each endpoint has probability one half. This holds for mixed signals as well.",
+        "argument": "If every entry carrying the answer crosses more than a half turn, finite dimension permits a stricter bound. Equality needs an exact half turn. Averaging this entry to zero excludes all interior dates. Any imperfect assignment of answers to the endpoints then strictly shrinks the bias.",
+        "lean": "DateBit.Orbit.requires_half_turn forces an active gap of π. DateBit.either_end and opposite constrain both original measures. DateBit.Orbit.shrinks gives the exact loss on relabelling. DateBit.Orbit.exact proves necessity. DateBit.angular_maximum supplies an example.",
+        "limits": "This classifies the date distributions. It does not classify all optimal density matrices or detectors. Zero motion and surplus budget beyond π/2 have different equality cases."
       }
     ]
   }
