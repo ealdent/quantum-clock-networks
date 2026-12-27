@@ -294,6 +294,22 @@
         "argument": "Center each energy and divide by πℏ per window, giving x. The sum of exp(−2x²) over occupied levels is at most 2exp(−1/2). Moving the nearest two apart costs more than every remaining term combined. Comparing the populations with these normalized Gaussian weights gives an entropy bound in any finite dimension.",
         "lean": "ClockStationary.gaussian includes the strict result for three or more levels. ClockStationary.entropy proves the full quadratic upper bound. ClockStationary.one_bit gives the threshold and the equality conditions on the populations.",
         "limits": "This is a bound on the entropy of a finite energy distribution under common phase cancellation. Turning it into a test of a physical source requires relating those assumptions to the measurement and the prepared states."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "EnergySupport.lean",
+          "OrbitBlocks.lean",
+          "BlockEntropy.lean",
+          "CommonDates.lean",
+          "AngleCeiling.lean"
+        ],
+        "title": "Can the date come from a stationary source?",
+        "finding": "At 1.5 radians a stationary average forces less than 0.93645 bits for every finite pure clock on a single Hamiltonian orbit. Supplying three dates from outside gives over 1.0002996 bits. The margin exceeds 0.06384 bits and does not rely on fixing the number of levels.",
+        "argument": "Average all readings. If this state commutes with the Hamiltonian, every off-block matrix entry is zero. Replace the date distribution by a finite one with the identical average. Combine repeated energies and use the cancellation bound. This charges the whole trajectory between the first and last allowed dates.",
+        "lean": "PathClock.Clock.quiet_iff, classical_value and common derive the assumptions. PathClock.Clock.quadratic and right_limit give the general bounds. PathClock.Clock.excluded compares the example directly in bits.",
+        "limits": "The restriction applies to a pure orbit with stationary mean. An interacting source, a signal that is actively changed on receipt or discarded outcomes may evade it. This comparison alone cannot establish a passage of time."
       }
     ]
   }
