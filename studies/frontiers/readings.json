@@ -491,6 +491,22 @@
         "argument": "If every entry carrying the answer crosses more than a half turn, finite dimension permits a stricter bound. Equality needs an exact half turn. Averaging this entry to zero excludes all interior dates. Any imperfect assignment of answers to the endpoints then strictly shrinks the bias.",
         "lean": "DateBit.Orbit.requires_half_turn forces an active gap of π. DateBit.either_end and opposite constrain both original measures. DateBit.Orbit.shrinks gives the exact loss on relabelling. DateBit.Orbit.exact proves necessity. DateBit.angular_maximum supplies an example.",
         "limits": "This classifies the date distributions. It does not classify all optimal density matrices or detectors. Zero motion and surplus budget beyond π/2 have different equality cases."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "SelectionPair.lean",
+          "SelectedSpacing.lean",
+          "SineCap.lean",
+          "SelectionBudget.lean",
+          "SelectionLimit.lean"
+        ],
+        "title": "How much can a missed reading improve the score?",
+        "finding": "For a pure clock with its dephased initial state as the unconditional signal, keeping at least 1/(1 + cos x) of attempts forces every occupied gap to be at least 2x. At total motion L the chance of correctly guessing a fair date label among successes is at most ½ + L sin(x)/(2x).",
+        "argument": "Test the failure effect on two energy amplitudes phased at the midpoint. Then bound the sine of each phase displacement and sum with the same pair weights as the energy variance. Two representative dates bound the score for arbitrary date distributions.",
+        "lean": "ChosenDate.pair, separation, gain_falls, strict_cap, whole, witness and upper link a physical success submeasurement to the conditional score.",
+        "limits": "Here 0 < x ≤ π/2. The receiver gets the signal alone, the two classes are balanced among successes and a failure is reported. Mixed signal orbits and other unconditional marginals need separate analysis."
       }
     ]
   }
