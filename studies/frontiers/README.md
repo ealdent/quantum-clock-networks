@@ -50,7 +50,7 @@ The guide links every investigation to its finding, argument, checked part, limi
 | [26 · What the reader selects](../../explainer/index.html#clock-record-time) | Extends 15–17. The same stationary preparation supports incompatible composition rules. A common archive, a stationary realization and a physical readout that stays in its original sector face different tests. | [Index](../../processed/clock-record-time/README.md) |
 | [27 · Optimal signal paths](../../explainer/index.html#path-capacity) | Extends 25. [The contact proof](PATHS.md) derives finite support and the count identity for measures obeying the integrated equation, with separate analytical prerequisites. A rational certificate and a numerical search answer different questions about the first transition. | [Index](../../processed/path-capacity/README.md) |
 | [28 · Order and the choice of frame](../../explainer/index.html#time-gauge) | Extends 15 and 26. Fixing two parts and a common interacting law lets observers infer which reading is between two others. The full constraint contains more information than one stationary solution. |
-| [29 · Programming a detector](../../explainer/index.html#programmable-measurements) | Extends the clock programming argument. The complete dimension exponent is proved at fixed ranks, as well as for all binary measurements. |
+| [29 · Programming a detector](../../explainer/index.html#programmable-measurements) | Extends the clock programming argument. The memory exponent is proved at fixed ranks, for all mixtures across ranks and for every binary measurement. The [three-outcome separation](../../explainer/index.html#case/programmable-measurements/6) marks the limit of the mixture argument. |
 | [30 · Overlap and information](../../explainer/index.html#signal-information) | Extends 25. Three pure signals can carry more information when every pair gets closer. The four-signal example concerns an extension of a three-state conjecture. |
 
 ## Results worth testing independently
@@ -66,13 +66,20 @@ These are candidate contributions from the supplied work. No exhaustive priority
 
 ## Verification
 
-The 16 original collections contain **477 files**. The guide organizes them into 103 investigations with 130 Markdown notes, 216 Lean sources, 81 calculation programs and 50 supporting files. The proofs added here live separately from the archived originals.
+The 16 original collections contain **477 files**. The guide organizes them into 105 investigations with 130 Markdown notes, 216 Lean sources, 81 calculation programs and 50 supporting files. The proofs added here live separately from the archived originals.
 
 * **2,688 original named proofs** include 49 without axiom dependencies. There are 3,287 links between named results. All 1,810 reports supplied in verification logs matched. The detector and signal suites supplied commands for another 18 reports without logs. We compared those outputs with the command names and the dependencies found by joint import.
 * **6,587 logical constants from the original files** passed kernel replay. Ten generated executable recursion helpers are counted separately. Every logical parent was checked. The [replay inventory](replay.json) lists nine generated name conflicts. Four identical equation lemmas and two congruence lemmas identical to imported Mathlib proofs were replayed under fresh names. Three private matcher helpers were checked for absence of references before replay under fresh names. No proof body was discarded. The signal package’s Main file contains only imports and audit commands.
 * **81 programs** reproduced the corresponding blocks in the supplied logs with outer whitespace stripped. The [candidate search](../../processed/path-capacity/search.py) also reproduces the six-start [probe](../../processed/path-capacity/probe.txt). The [rational certificate](../../processed/path-capacity/certificate.py) proves a feasible three-state advantage at one length. The exact first transition needs further analysis.
 
-The [clock-reader extension](READERS.md) adds 53 results deriving the archive frontier, constructing six-entry tables and checking both projective measurements against the same paired state. The [two order modules](time-gauge/) add 22 named results. An incremental import and kernel replay covered both and their local dependencies. The original archive totals above exclude these extensions.
+The extensions add **337 results in 36 modules**, checked by incremental imports and kernel replay with local dependencies. The counts above exclude them.
+
+| Extension | Results | What was added |
+| --- | ---: | --- |
+| [Clock records](READERS.md) and [memory](BINARY.md) | 178 | The archive limit, paired-state construction, cost of leaving the sector, location of a bit and optimal binary repair |
+| [Signals along a path](PATHS.md) | 65 | The integrated path equation implies one-sided contact laws and finite support |
+| [Reading order](FRAME_ORDER.md) | 22 | Necessary and sufficient noise margins, with an interacting two-qubit example |
+| [Detector programs](PROGRAMMING.md) | 72 | Changing ranks, finite mixtures and the exact distance of a three-outcome qubit test |
 
 All 175 files from the five latest collections matched their hashes before and after archival. For the two smaller collections we ran their original runners as well. For time-gauge, programmable-measurements and signal-information we qualified only the collection-local Lean imports in scratch copies, preserving source lines and preventing collisions between unrelated entry points. The guide displays the original files. See the [signal correction](SIGNAL_PRIORITY.md) before interpreting the four-state theorem name.
 

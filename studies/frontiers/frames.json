@@ -177,7 +177,7 @@
     "title": "How much memory programs a quantum detector?",
     "takeaway": "Build one device. To ask a different question of a system, change only the quantum state in a program register. A more accurate universal detector needs a larger register. For labelled projective measurements, each pair of independent real parameters costs one power of inverse error in the required dimension.",
     "relation": "This concerns the size of a program that specifies a measurement. A clock reader under energy conservation is a different problem. There the law of conservation and the energy differences that the reader sees determine the exponent.",
-    "status": "The two-sided scaling is proved for fixed outcome ranks and for all two-outcome measurements. It addresses the uniform version of the Yoshida–Soeda–Murao conjecture. The general question for arbitrary measurements with three or more outcomes remains separate.",
+    "status": "Lean verifies the fixed-rank exponent, the cost of a single detector for every mixture of projective measurements, and the full two-outcome case. That resolves the exponent in the uniform version of the Yoshida–Soeda–Murao conjecture. A three-outcome qubit test shows precisely why the mixture argument cannot settle all measurements.",
     "experiments": [
       {
         "dir": ".",
@@ -222,6 +222,37 @@
         "limits": "Randomized interpolation achieves the exponent. The lower bound does not rule out constant-factor improvements from quantum programs.",
         "files": [
           "UpperBound.lean"
+        ]
+      },
+      {
+        "dir": ".",
+        "title": "What if the program chooses the outcome ranks too?",
+        "finding": "One detector must handle all sharp measurements on a d-level system with m named outcomes, and any finite mixtures of them. The most expensive ranks share the d dimensions as evenly as possible. Extra names past d do not raise the exponent.",
+        "argument": "Put the individual programs in disjoint parts of one register. The sum of finitely many sizes grows at the rate of its largest term. For a random choice of target, mix the corresponding programs with the same probabilities. Arbitrary random relabelling of outcomes fits this construction. For every error tolerance, mixing preserves the exact minimum size whenever coverage is possible.",
+        "lean": "ProgMenu.combine constructs a single detector. ProgMenu.stochastic verifies relabelling. ProgMenu.same_cost and ProgMenu.menu_scaling give the exact equality and the two-sided order. ProgMenu.memory_law gives the logarithmic cost. ProgMenu.exact_impossible excludes a perfect finite register when d and m are at least two.",
+        "limits": "The exponent describes the leading growth as error tends to zero with d and m fixed. Program selection is independent of the measured state. No external target label goes to the detector. ProgMenu.binary covers all two-outcome measurements.",
+        "files": [],
+        "extensions": [
+          "Menu.lean",
+          "Mixture.lean",
+          "Ranks.lean",
+          "Universal.lean",
+          "Relabel.lean",
+          "Budget.lean"
+        ]
+      },
+      {
+        "dir": ".",
+        "title": "Which three-outcome measurement escapes that construction?",
+        "finding": "On a qubit, choose three possible signals. The ideal detector never gives an outcome with the same label as the signal sent. Mixtures of projective measurements miss those ideal statistics by at least 4.466 percentage points in the worst case, rounded to three decimals. A random choice among three binary tests achieves the exact minimum.",
+        "argument": "At least one outcome of any sharp qubit test with three labels is always absent. For the two remaining labels, positivity and the overlap of the two input vectors bound the sum of the forbidden probabilities. This bound survives mixing. The matching detector picks a pair of labels uniformly and measures along their difference.",
+        "lean": "ProgMenu.Trine.floor bounds the forbidden probabilities. ProgMenu.Trine.legitimate and ProgMenu.Trine.forbidden verify the target. ProgMenu.Trine.best_mem and ProgMenu.Trine.attain construct the simulator. ProgMenu.Trine.closest gives the exact uniform total variation distance for arbitrary input density matrices.",
+        "limits": "A boundary of the target class. The detector in a programming problem is itself allowed to be a general joint measurement. This example leaves open the sharp cost of programming all three-outcome measurements.",
+        "files": [],
+        "extensions": [
+          "Exclusion.lean",
+          "Branches.lean",
+          "Distance.lean"
         ]
       }
     ]

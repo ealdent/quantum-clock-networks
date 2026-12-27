@@ -2,14 +2,14 @@
 
 A single detector should be able to measure along any chosen set of axes. The only way to tell it which measurement to make is to give it a program state. How small can that state be if the detector must be accurate on every input?
 
-**Answer for projective measurements.** Fix system dimension $d$ and the ordered list of positive outcome ranks $r_1,\ldots,r_m$ summing to $d$. For error at most $\delta$ in total variation, the minimum program dimension is
+**Answer for projective measurements.** Fix system dimension $d$ and the ordered list of nonnegative outcome ranks $r_1,\ldots,r_m$ summing to $d$. For error at most $\delta$ in total variation, the minimum program dimension is
 
 $$
 D_*(\delta)=\Theta(\delta^{-q/2}),\qquad
 q=d^2-\sum_j r_j^2 .
 $$
 
-This is a written deduction from the [clock programming argument](../../explainer/index.html#literature/3) and published unitary estimation. In particular, for two outcomes of ranks $k,d-k$, the cost is $k(d-k)\log_2(1/\delta)+O(1)$ qubits. This gives the exponent conjectured by [Yoshida, Soeda and Murao after Eq. (148)](https://arxiv.org/pdf/2401.10137#page=30) under the uniform interpretation below. The constants may depend on the ranks and dimension. Independent review and priority checks remain open.
+[Lean proves the fixed-rank theorem](../../explainer/index.html#proof/ProgMeas.projective_scaling), including the [binary projection case](../../explainer/index.html#proof/ProgMeas.yoshida_soeda_murao_conjecture). The new [changing-rank theorem](../../explainer/index.html#proof/ProgMenu.menu_scaling) also handles every finite mixture. On a qubit, [one three-outcome measurement](../../explainer/index.html#case/programmable-measurements/6) stays a strictly positive distance from every such mixture. In particular, for two outcomes of ranks $k,d-k$, the cost is $k(d-k)\log_2(1/\delta)+O(1)$ qubits. This gives the exponent conjectured by [Yoshida, Soeda and Murao after Eq. (148)](https://arxiv.org/pdf/2401.10137#page=30) under the uniform interpretation below. The constants may depend on the ranks and dimension. Independent review and priority checks remain open.
 
 ## Problem and quantifiers
 
@@ -19,11 +19,13 @@ $$
 \frac12\sum_j\left|\operatorname{Tr}(T_j(\rho\otimes\sigma_P))-\operatorname{Tr}(P_j\rho)\right|\le\delta.
 $$
 
-The program is independent of the input. All ancillary resources available to the decoder apart from that register are independent of the target. We require the outcome statistics only. With one outcome the answer is one register level. Below take $m\ge2$.
+The program is independent of the input. All ancillary resources available to the decoder apart from that register are independent of the target. We require the outcome statistics only. With one outcome the answer is one register level. For the written derivation below discard any identically zero outcomes and take at least two positive ranks.
 
 Equation (145) in the cited text prints an infimum over targets alongside a worst-case description. An infimum alone would allow a device to hardwire one target and score zero error. The universal question is the one above.
 
 ## Lower bound. One program can identify many targets
+
+Here is a short derivation using published unitary estimation. The checked formalization builds its own decoder. The final section links both major steps.
 
 **1. Turn the detector into a coherent query.** Let $E_j$ be the system effects induced by $\sigma_P$. Testing singleton events on every pure input gives $\|E_j-P_j\|_{\mathrm{op}}\le\delta$. Dilate the fixed detector to projections $Q_j$ on system, register and a fixed ancillary space. Explicitly, extend the isometry $v\mapsto\sum_j\sqrt{T_j}v\otimes |j\rangle$ from the input slice with ancilla zero to a unitary, and pull the label projections back through it.
 
@@ -65,8 +67,47 @@ Use an orthogonal program label for each vertex. The detector reads the label in
 
 ## Consequences and limits
 
-* For a labelled rank-one basis the exponent is $d(d-1)/2$. This answers the projective version of [Pérez-García’s question](https://arxiv.org/pdf/quant-ph/0602084#page=4).
-* For **all binary POVMs** the exponent is $\lfloor d^2/4\rfloor$. Any effect $0\le E\le I$ is the mean of its spectral projections onto eigenvalues at least a uniform threshold in $[0,1]$. Only finitely many projections occur. Mix their programs using a direct sum over ranks. The largest exponent controls the sum and the balanced projective subfamily supplies the lower bound. This argument does not cover arbitrary measurements with three or more outcomes.
+* For a [labelled rank-one basis](../../explainer/index.html#proof/ProgMeas.perez_garcia_projective) the exponent is $d(d-1)/2$. This answers the projective version of [Pérez-García’s question](https://arxiv.org/pdf/quant-ph/0602084#page=4).
+* For **[all binary POVMs](../../explainer/index.html#proof/ProgMeas.binary_povm_scaling)** the exponent is $\lfloor d^2/4\rfloor$. Any effect $0\le E\le I$ is the mean of its spectral projections onto eigenvalues at least a uniform threshold in $[0,1]$. Only finitely many projections occur. Mix their programs using a direct sum over ranks. The largest exponent controls the sum and the balanced projective subfamily supplies the lower bound. This argument does not cover arbitrary measurements with three or more outcomes.
 * [Hashimoto, Yoshida and Murao, Theorem 1](https://arxiv.org/pdf/2611.02441) already analyze smooth unitary families. The point here is the reduction from outcome probabilities to coherent queries and the constant-success count. The projective upper bound uses interpolation. No conservation law is imposed on this detector.
 
-**Proof status.** [ProgramPacking.sharp](../../explainer/index.html#proof/ClockNetwork.ProgramPacking.sharp) proves a related conditional dimension estimate given specific finite decoder hypotheses. The proof above uses a direct constant-success count. The tomography result, its use with one program, the local packing and interpolation are outside that Lean theorem. The [conserved clock rank theorem](../../explainer/index.html#emergence/265) is a different problem.
+## Let the program choose the ranks
+
+[Try different system sizes and labels](../../explainer/index.html#case/programmable-measurements/5). A system with six levels can be split into two sectors of sizes 1 and 5, or 3 and 3. The exponents are 5 and 9. A device covering both needs exponent 9. Allow three named outcomes and the hardest split becomes 2, 2, 2 with exponent 12.
+
+The extension lets a target be **any mixture of projective measurements** with $m$ labels, including zero effects and random reassignment of outcomes. This is the established class of projective-simulable measurements. See [Oszmaniec et al., Fact 1](https://arxiv.org/pdf/1609.06139#page=2). Take $t=\lfloor d/m\rfloor$ and $u=d\bmod m$. The minimum dimension obeys
+
+$$
+D_*(\delta)=\Theta(\delta^{-e}),\qquad
+e=\frac{d^2-mt^2-(2t+1)u}{2}.
+$$
+
+1. **Balance the ranks.** For every integer $n\ge0$, $(n-t)(n-t-1)\ge0$. Summing over the ranks with fixed sum $d$ gives the least possible sum of squares when $u$ ranks are $t+1$ and the others $t$. This gives the largest exponent. That single family already costs $\Omega(\delta^{-e})$. [Lean proof of the maximum](../../explainer/index.html#proof/ProgMenu.largest).
+2. **Build one detector.** Place the programs for all ordered rank lists in orthogonal parts of one register. The detector is block diagonal. Its dimension is the sum of the individual program sizes. There are only finitely many lists for fixed $d,m$. This preserves the largest exponent and charges for the choice of block. [Construction](../../explainer/index.html#proof/ProgMenu.combine).
+3. **Mix the programs.** If a device implements two targets within $\delta$, mixing their program states in the desired proportions implements their mixture within $\delta$ by linearity and the triangle inequality. The opposite direction uses the original targets. The same hardware works, so the [minimum is exactly equal](../../explainer/index.html#proof/ProgMenu.same_cost) at each achievable tolerance. To relabel stochastically, draw one new label independently for each old one. Each resulting deterministic map groups orthogonal projections and the mixture implements the requested [stochastic rule](../../explainer/index.html#proof/ProgMenu.stochastic).
+
+[The two-sided bound](../../explainer/index.html#proof/ProgMenu.menu_scaling) includes existence and the minimum over positive integer sizes. It yields [logarithmic memory](../../explainer/index.html#proof/ProgMenu.memory_law) of $e\log_2(1/\delta)+O(1)$ qubits, with rounding costing less than a qubit. For $m\ge d$ the exponent stays at $d(d-1)/2$. When $d,m\ge 2$, [no finite program works perfectly](../../explainer/index.html#proof/ProgMenu.exact_impossible). For a single outcome a one-dimensional program suffices. [Every binary measurement is in the class](../../explainer/index.html#proof/ProgMenu.binary).
+
+## A sharp limit of this extension
+
+[Inspect the three-outcome example](../../explainer/index.html#case/programmable-measurements/6). Suppose the source sends one of three unit vectors
+$v_0=(1,0)$, $v_1=(-1,\sqrt3)/2$, $v_2=(-1,-\sqrt3)/2$.
+Their real overlaps are $-1/2$. Define $P_i=|v_i\rangle\langle v_i|$. The sum is $3I/2$, so $E_i=2(I-P_i)/3$ is a legitimate measurement. It never outputs $i$ on input $v_i$. This is an exclusion test. It leaves the receiver uncertain between the other two inputs.
+
+Among all projective-simulable measurements $A$ on this qubit, the exact distance is
+
+$$
+\min_A\max_\rho \frac12\sum_i
+\left|\operatorname{Tr}((A_i-E_i)\rho)\right|
+=\frac{2-\sqrt3}{6}\approx 0.0446582 .
+$$
+
+**Why the error cannot vanish.** Any sharp three-outcome qubit measurement has a zero effect. Write its other two effects as $A,B$, with corresponding vectors $u,w$. Let $H=\langle u|A|u\rangle+\langle w|B|w\rangle$. Add the nonnegative expectations of $A$ on $tu+w$ and $B$ on $u+tw$, using $A+B=I$ and $t=2+\sqrt3$. Their sum is $(t^2-1)H-t+2$. Hence $H\ge1-\sqrt3/2$. This is a linear bound on the sum of the three forbidden probabilities, so it survives every mixture. On at least one test input, the forbidden probability is at least $(2-\sqrt3)/6$. Total variation bounds each individual discrepancy. [Lower bound](../../explainer/index.html#proof/ProgMenu.Trine.need).
+
+**How to match it.** Choose one of the three unordered pairs $i,j$ uniformly. Use the binary projector $I/2+(P_j-P_i)/\sqrt3$ to report $i$, and its complement for $j$. The resulting effects are $I/3+(\sqrt3/6)(I-2P_i)$. Each probability differs from the target by at most $(2-\sqrt3)/6$ on every density matrix. For three probabilities summing to one, total variation equals the largest absolute coordinate difference. [Construction](../../explainer/index.html#proof/ProgMenu.Trine.best_mem) · [exact if and only if](../../explainer/index.html#proof/ProgMenu.Trine.closest).
+
+The trine and the pair construction have precedents. [Rout et al., Theorem IV.2 and Appendix A.2](https://arxiv.org/pdf/2611.33559#page=8) use the same local visibility $\sqrt3/2$ for correlations on two qubits. Here the input is a single arbitrary qubit and the metric is worst-case total variation. The positive distance rules out filling the gap by mixing sharp tests on the original system. A general programmable detector is allowed to perform a joint measurement. This example does not force a larger programming exponent.
+
+## What Lean checks
+
+The [archived suite](../../explainer/index.html#programmable-measurements) proves both bounds with finite-dimensional constructions. [One supplied program](../../explainer/index.html#proof/ProgMeas.one_use_dimension_bound) is tested using a [coherent circuit](../../explainer/index.html#proof/ProgMeas.QueryCircuit.telescoping). A [decoder with increasing resolution](../../explainer/index.html#proof/ProgMeas.adaptive_decoder_exists) and a [matching interpolation](../../explainer/index.html#proof/ProgMeas.universal_upper_bound) give the result. The earlier [conditional counting lemma](../../explainer/index.html#proof/ClockNetwork.ProgramPacking.sharp) and the external tomography theorem above are unnecessary for the Lean proof. The [new proofs](../../explainer/index.html#case/programmable-measurements/5) add the changing ranks, convex hull, minimum cost and exact separation. None of these proofs imposes an energy conservation law. The [conserved clock-reader theorem](../../explainer/index.html#emergence/265) concerns a different physical restriction.
