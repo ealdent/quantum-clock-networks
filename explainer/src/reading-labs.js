@@ -2,6 +2,9 @@
 // The controls change ideal predictions and error bounds, not empirical data.
 const readingLabs = {
   "case/time-gauge/1": spacingLab,
+  "case/time-gauge/26": sizeLab,
+  "case/time-gauge/30": coinLab,
+  "case/signal-information/1": similarityLab,
   "case/clock-record-time/1": archiveLab,
   "case/clock-record-time/2": sectorLab,
   "case/clock-record-time/3": binaryLab,
@@ -320,5 +323,158 @@ function trineLab(area) {
   }
   input.oninput=update;
   area.querySelectorAll("[data-trine]").forEach(b=>b.onclick=()=>{input.value=b.dataset.trine;update()});
+  update();
+}
+
+function sizeLab(area) {
+  area.innerHTML=`<p class="kicker">A universe with three field energies · Exact example</p>
+    <h2 id="sizeHeading">Does one time work for all three?</h2>
+    <p>If the energies are 0, 1 and 2, two copies at energy 1 should keep pace with one at 0 and one at 2. This detector compares those alternatives. A single clock running at any rate predicts a flat line. Move along the curve to see what the size equation predicts.</p>
+    <div class="reading-controls">
+      <label>Size s <output id="sizeValue"></output>
+        <input type="range" id="sizeStep" min="0" max="720" value="0" aria-describedby="sizeLaw"></label>
+      <label>Population at energy 1 <output id="sizeMiddle"></output>
+        <input type="range" id="sizeWeight" min="0" max="100" value="50"></label>
+    </div>
+    <div class="reading-actions">
+      <button type="button" data-size-step="0">Start</button>
+      <button type="button" data-size-step="90">Midpoint</button>
+      <button type="button" data-size-step="180">Trough</button>
+      <button type="button" data-size-step="360">Next peak</button>
+      <button type="button" id="sizeReset">Balance the levels</button>
+    </div>
+    <div class="wave-heading"><span>Yes probability</span><strong id="sizeProb"></strong></div>
+    <div class="size-wave" aria-hidden="true">
+      <div><span>50%</span><span>25%</span><span>0%</span></div>
+      <svg viewBox="0 0 600 140" preserveAspectRatio="none">
+        <path class="size-grid" d="M0 0H600 M0 70H600 M0 140H600 M150 0V140 M300 0V140 M450 0V140"></path>
+        <path class="size-base" id="sizeBase"></path>
+        <path class="size-curve" id="sizeCurve"></path>
+        <path class="size-cursor" id="sizeCursor"></path>
+      </svg>
+      <b id="sizeMark"></b>
+    </div>
+    <div class="wave-axis" aria-hidden="true"><span>s = 1</span><span id="sizeHalf"></span><span id="sizeEnd"></span></div>
+    <p class="caption" id="sizePred"></p>
+    <div class="reading-result" aria-live="polite"><strong id="sizeVerdict"></strong><p id="sizeReason"></p></div>
+    <p class="caption" id="sizeLaw">Here q = 0 and k = 1. The equation has constant coefficients. The three phases advance at rates 1, √2 and √3 per unit of size. Each copy has the same state. Only the two-copy comparison sees the mismatch. These are calculated probabilities.</p>
+    <div class="resource-links">${link("review/size","Why the test works")}${link("case/time-gauge/30","Try two sources of noise")}${link("proof/SizeTest.two_copies","Equivalence in Lean")}</div>`;
+  const get=id=>area.querySelector("#"+id),position=get("sizeStep"),middle=get("sizeWeight");
+  const rate=2*Math.SQRT2-1-Math.sqrt(3);
+  const size=angle=>labNumber(1+angle*Math.PI/(180*rate),2);
+  const pct=p=>labNumber(100*p,2)+"%";
+  get("sizeHalf").textContent=size(360);
+  get("sizeEnd").textContent=size(720);
+  function update() {
+    const a=+position.value,p=+middle.value/100,x=(1-p)/2;
+    const mean=x*x+p*p/2,amp=Math.SQRT2*x*p,signal=d=>mean+amp*Math.cos(d*Math.PI/180);
+    const y=p=>140-280*p,at=signal(a);
+    get("sizeValue").textContent=size(a);
+    get("sizeMiddle").textContent=pct(p);
+    position.setAttribute("aria-valuetext","Size "+size(a));
+    middle.setAttribute("aria-valuetext",pct(p));
+    get("sizeProb").textContent=pct(at);
+    get("sizeBase").setAttribute("d",`M0 ${y(mean)}H600`);
+    get("sizeCurve").setAttribute("d",Array.from({length:241},(_,i)=>
+      (i?"L":"M")+i*2.5+" "+y(signal(3*i)).toFixed(4)).join(" "));
+    get("sizeCursor").setAttribute("d",`M${a*5/6} 0V140`);
+    get("sizeMark").style.left=a/7.2+"%";
+    get("sizeMark").style.top=y(at)/1.4+"%";
+    get("sizePred").textContent=`Solid curve · two copies. Dashed line · best constant prediction, ${pct(mean)}. One copy always reports the levels in proportions ${pct(x)}, ${pct(p)}, ${pct(x)}.`;
+    get("sizeVerdict").textContent=amp>0 ? `The same test ranges from ${pct(mean-amp)} to ${pct(mean+amp)}` : "The signal disappears";
+    get("sizeReason").textContent=amp>0 ?
+      `The curve repeats every ${labNumber(2*Math.PI/rate,2)} size units. Any prediction that settles down misses by at least ${labNumber(100*amp,2)} percentage points at some arbitrarily large sizes.` :
+      "One of the alternatives is absent. The remaining levels admit a common time. The three-level obstruction requires all three.";
+    area.querySelectorAll("[data-size-step]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.sizeStep===a));
+  }
+  position.oninput=middle.oninput=update;
+  area.querySelectorAll("[data-size-step]").forEach(b=>b.onclick=()=>{position.value=b.dataset.sizeStep;update()});
+  get("sizeReset").onclick=()=>{middle.value="50";update()};
+  update();
+}
+
+function coinLab(area) {
+  area.innerHTML=`<p class="kicker">Two copies · One coin or two?</p>
+    <h2 id="coinHeading">Give both copies the same noise</h2>
+    <p>The three levels have probabilities 25%, 50% and 25%. A proposed clock sometimes reverses the sign of the lowest amplitude. Share one flip across both copies, or flip independently for each. Either way, every one-copy statistic agrees between the models.</p>
+    <div class="reading-controls">
+      <label>Chance of a sign flip <output id="coinWeight"></output>
+        <input type="range" min="0" max="100" value="50" id="coinBias"></label>
+      <div>Chance the copies differ <output id="coinSplit"></output></div>
+    </div>
+    <div class="reading-actions">
+      <button type="button" data-flip="0">No flip</button>
+      <button type="button" data-flip="50">Fair coin</button>
+      <button type="button" data-flip="100">Always flip</button>
+    </div>
+    <p><strong>One yes/no test</strong> combines the comparison at total energy 2 with a check for symmetry at energy 1. The shaded band shows the range of the actual field. Each dot is a prediction.</p>
+    <div id="coinPlot"></div>
+    <div class="reading-result" aria-live="polite"><strong id="coinVerdict"></strong><p id="coinReason"></p></div>
+    <p class="caption">This control shows one test and one family of preparations. The proof uses sixteen tests and allows every independent pair of identical noisy states with converging predictions. Its 30.18-point lower bound concerns the worst test, so a particular test can have a smaller error.</p>
+    <div class="resource-links">${link("case/time-gauge/26","Change the size")}${link("review/size","Derive the bounds")}${link("proof/SizeTest.separation","All three results in Lean")}</div>`;
+  const get=id=>area.querySelector("#"+id),bias=get("coinBias"),pct=x=>labNumber(x*100,2)+"%";
+  function update() {
+    const p=+bias.value/100,split=2*p*(1-p),c=7/16,r=Math.SQRT2/8;
+    // A shared flip preserves both exchange coherences. Different signs lose
+    // 1/16 of symmetric weight at energy 2 and 1/4 at energy 1.
+    const shared=c+(1-2*p)*r,independent=shared-5*split/16;
+    get("coinWeight").textContent=pct(p);
+    bias.setAttribute("aria-valuetext",pct(p));
+    get("coinSplit").textContent="0% shared · "+pct(split)+" independent";
+    get("coinPlot").innerHTML=[["One coin",shared],["Two coins",independent]].map(([label,v],i)=>
+      `<div class="reading-bar${i?" longest":""}"><span>${label}</span><div aria-hidden="true"><b style="left:${(c-r)*100}%;width:${200*r}%"></b><i style="left:${100*v}%"></i></div><span>${pct(v)} yes</span></div>`).join("");
+    get("coinVerdict").textContent=split===0 ? "The two preparations coincide" :
+      `The joint predictions differ by ${labNumber(100*5*split/16,3)} points`;
+    get("coinReason").textContent=`The field ranges from ${pct(c-r)} to ${pct(c+r)}. The largest error on this test is ${labNumber(100*(r+Math.abs(c-shared)),2)} points with one coin and ${labNumber(100*(r+Math.abs(c-independent)),2)} with two.`;
+    area.querySelectorAll("[data-flip]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.flip===+bias.value));
+  }
+  bias.oninput=update;
+  area.querySelectorAll("[data-flip]").forEach(b=>b.onclick=()=>{bias.value=b.dataset.flip;update()});
+  update();
+}
+
+function similarityLab(area) {
+  area.innerHTML=`<p class="kicker">Three pure signals · Equal probabilities</p>
+    <h2 id="similarityHeading">How much can the three signals encode?</h2>
+    <p>The starting signals lie in a plane. Each pair has inner product −½. Change that common inner product for all three pairs. A larger magnitude makes a pair harder to distinguish. A third dimension can still make the whole set more informative.</p>
+    <div class="reading-controls">
+      <label>Signed inner product <output id="signalOverlap"></output>
+        <input type="range" id="signalInner" min="-0.5" max="1" step="0.005" value="0.625"></label>
+      <div>Capacity <output id="signalCapacity"></output></div>
+    </div>
+    <div class="reading-actions">
+      <button type="button" data-inner="-0.5">Start in a plane</button>
+      <button type="button" data-inner="0">Orthogonal</button>
+      <button type="button" data-inner="0.5">Flip the sign</button>
+      <button type="button" data-inner="0.625">Closer pairs</button>
+      <button type="button" data-inner="1">Identical</button>
+    </div>
+    <p>Each bar is one eigenvalue of the average state. More evenly spread weights give higher entropy. Dots mark the starting weights.</p>
+    <div id="signalPlot"></div>
+    <div class="reading-result" aria-live="polite"><strong id="signalVerdict"></strong><p id="signalReason"></p></div>
+    <p class="caption">The matrix of inner products is unchanged by any permutation of the three labels. Averaging label probabilities cannot lower the entropy, so equal probabilities give capacity here. These bits describe coding over many uses with joint decoding.</p>
+    <div class="resource-links">${link("review/signals","The 1999 question")}${link("proof/SignalInfo.jozsa_schlienz_capacity_increase","Exact example in Lean")}${link("review/mixed","What if the signals are noisy?")}</div>`;
+  const get=id=>area.querySelector("#"+id),inner=get("signalInner");
+  function update() {
+    const x=+inner.value,y=(1-x)/3,weights=[(1+2*x)/3,y,y];
+    const bits=weights.reduce((s,p)=>s-(p?p*Math.log2(p):0),0);
+    get("signalOverlap").textContent=labNumber(x);
+    get("signalCapacity").textContent=labNumber(bits,5)+(bits===1?" bit":" bits");
+    get("signalPlot").innerHTML=weights.map((p,j)=>
+      `<div class="reading-bar${j?"":" longest"}"><span>Weight ${j+1}</span><div aria-hidden="true"><b style="left:0;width:${100*p}%"></b><i style="left:${j?50:0}%"></i></div><span>${labNumber(p,5)}</span></div>`).join("");
+    const relation=Math.abs(x)>0.5?"Closer pairs":Math.abs(x)<0.5?"Less similar pairs":"Same pairwise similarity";
+    get("signalVerdict").textContent=relation+(Math.abs(bits-1)<1e-10?" · same capacity":
+      " · "+labNumber(Math.abs(bits-1),5)+" bits "+(bits>1?"gained":"lost"));
+    const rank=weights.filter(p=>p>0).length;
+    get("signalReason").textContent=`The span has dimension ${rank}. The squared overlap of every pair is ${labNumber(100*x*x,3)}%, compared with 25% at the start. `+
+      (x===1?"No information survives when all three signals coincide.":
+       x===-0.5?"Try “Closer pairs” to open the third dimension.":
+       x===0?"All three signals can be distinguished perfectly.":
+       x===0.5?"The sign of the three-way product changes even though each pair is as distinguishable as before.":
+       "Pairwise similarity alone cannot rank the information in a whole ensemble.");
+    area.querySelectorAll("[data-inner]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.inner===x));
+  }
+  inner.oninput=update;
+  area.querySelectorAll("[data-inner]").forEach(b=>b.onclick=()=>{inner.value=b.dataset.inner;update()});
   update();
 }

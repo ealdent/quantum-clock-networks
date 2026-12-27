@@ -508,6 +508,61 @@ def intervention_tests(page, goto, capture):
     print("PASS: fifteen internal intervention models, private controls, sharp thresholds, proof links and mobile layout", flush=True)
 
 
+def energy_and_signal_labs(page):
+    """Check the displays against amplitudes, enumerated flips and entropy."""
+    find = page.locator
+    url = page.url.split("#")[0]
+    page.goto(url+"#case/time-gauge/26")
+    expect(find("#sizeVerdict")).to_contain_text("1.07% to 36.43%")
+    assert find(".size-wave div span").first.evaluate("e=>e.offsetHeight<=18"), "Wrapped chart ticks"
+    for weight, angle in [(50, 0), (50, 180), (50, 360), (10, 212), (89, 550), (0, 0), (100, 720)]:
+        find("#sizeWeight").fill(str(weight))
+        find("#sizeStep").fill(str(angle))
+        p = weight/100
+        t = math.radians(angle)/(2*math.sqrt(2)-1-math.sqrt(3))
+        assert abs(float(find("#sizeValue").inner_text())-(1+t)) <= 0.0051
+        a, b, c = [math.sqrt(w)*cmath.exp(-1j*t*math.sqrt(j+1))
+                   for j, w in enumerate([(1-p)/2, p, (1-p)/2])]
+        exact = abs(a*c + b*b/math.sqrt(2))**2
+        shown = float(find("#sizeProb").inner_text().rstrip("%"))
+        assert abs(shown-100*exact) <= 0.0051, (weight, angle, shown, exact)
+    expect(find("#sizeVerdict")).to_have_text("The signal disappears")
+    find("#sizeReset").click()
+    find("[data-size-step='90']").click()
+    expect(find("#sizeProb")).to_have_text("18.75%")
+    find(".reading-lab a[href='#case/time-gauge/30']").click()
+    for value in [0, 25, 50, 77, 100]:
+        find("#coinBias").fill(str(value))
+        p = value/100
+        def both(x, y):
+            amplitude = (x+y)/8 + 0.5/math.sqrt(2)
+            return amplitude**2 + ((x+y)/4)**2
+        sides = [(1, 1-p), (-1, p)]
+        expected = [sum(w*both(x, x) for x, w in sides),
+                    sum(w*v*both(x, y) for x, w in sides for y, v in sides)]
+        actual = find("#coinPlot .reading-bar span:last-child").all_inner_texts()
+        assert len(actual)==2
+        for a, e in zip(actual, expected):
+            assert abs(float(a.split("%")[0])-100*e) <= 0.0051, (a, e)
+    expect(find("#coinVerdict")).to_have_text("The two preparations coincide")
+    find("[data-flip='50']").click()
+    expect(find("#coinVerdict")).to_contain_text("15.625 points")
+    find(".reading-lab a[href='#proof/SizeTest.separation']").click()
+    expect(find("#detail h1")).to_have_text("SizeTest.separation")
+    page.goto(url+"#case/signal-information/1")
+    expect(find("#signalVerdict")).to_contain_text("0.06128 bits gained")
+    for x in [-0.5, 0, 0.5, 0.625, 0.84, 1]:
+        find("#signalInner").fill(str(x))
+        spectrum = [(1+2*x)/3, (1-x)/3, (1-x)/3]
+        h = -sum(p*math.log2(p) for p in spectrum if p)
+        assert abs(float(find("#signalCapacity").inner_text().split()[0])-h)<0.000006
+    find("[data-inner='0.5']").click()
+    expect(find("#signalVerdict")).to_contain_text("Same pairwise similarity")
+    find(".reading-lab a[href='#review/mixed']").click()
+    expect(find("#detail .manuscript")).to_be_visible()
+    print("PASS: size evolution, shared and independent flips, three-signal capacity", flush=True)
+
+
 def reading_studies(page):
     """Every overview must render even when a related item is a review, not a book."""
     find = page.locator
@@ -605,6 +660,7 @@ def reading_studies(page):
     expect(find("#trineResult")).to_contain_text("allows all three")
     find(".reading-lab a[href='#proof/ProgMenu.Trine.closest']").click()
     expect(find("#detail h1")).to_have_text("ProgMenu.Trine.closest")
+    energy_and_signal_labs(page)
     page.goto(url+"#note/signal-information/README.md")
     expect(find("#detail .module-scope")).to_contain_text("three states")
     print(f"PASS: {len(groups)} study pages, three-reading thresholds and source correction", flush=True)

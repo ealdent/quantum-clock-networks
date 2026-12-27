@@ -1199,3 +1199,20 @@ video { display:block; width:100%; max-height:70vh; aspect-ratio:16/9; border-ra
   .reading-bar { grid-template-columns:auto 1fr; font-size:.82rem; gap:9px 5px; margin:20px 0; }
   .reading-bar > div { grid-column:1/-1; grid-row:2; }
 }
+
+/* Exact three-energy example. Keep the chart labels in HTML at phone sizes. */
+.wave-heading, .wave-axis { display:flex; align-items:baseline; justify-content:space-between; gap:5px; }
+.wave-heading strong { color:var(--sea); font-size:1.38rem; }
+.size-wave { position:relative; margin:14px 6px 0 3.1rem; height:clamp(105px,19vw,164px); }
+.size-wave div, .wave-axis { font:500 .82rem/1.15 var(--sans); color:var(--sub); }
+.size-wave div { position:absolute; width:3rem; white-space:nowrap; right:calc(100% + 8px); top:-.47rem; bottom:-.47rem;
+  display:flex; flex-direction:column; justify-content:space-between; text-align:right; }
+.size-wave svg { display:block; width:100%; height:100%; overflow:visible; }
+.size-wave path { fill:none; vector-effect:non-scaling-stroke; stroke:var(--sea); stroke-width:1.5; }
+.size-wave .size-curve { stroke-width:2.7; }
+.size-wave .size-grid { stroke:#b6c9bd; stroke-width:1; }
+.size-wave .size-base { stroke:var(--rust); stroke-width:2; stroke-dasharray:6 4; }
+.size-wave .size-cursor { stroke:var(--deep); stroke-dasharray:2 3; }
+.size-wave b { position:absolute; width:14px; height:14px; transform:translate(-50%,-50%);
+  border:2px solid white; background:var(--deep); border-radius:50%; }
+.wave-axis { margin:10px 0 16px 2.85rem; }
