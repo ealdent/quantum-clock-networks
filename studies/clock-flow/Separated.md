@@ -35,6 +35,8 @@ If $U$ varies and commutes with $R$, one may instead hold the source at $|\sqrt 
 
 For $R=I/2$ and $U=I$, every first projective question qualifies. On the entangled pair $(|00\rangle+|11\rangle)/\sqrt 2$ the two results agree with certainty for $X$, $Y$, and $Z$ **if the first site uses the transpose**. The sign of $Y$ reverses. Requiring the *same* calibrated axes at both sites instead gives the [three-axis obstruction](ObserverSources.md#three-settings-that-can-exclude-a-shared-state). Which explanation is excluded depends on how the resident could establish that orientation.
 
+[General local instruments](Remote.md) can leave a coherent answer in a neutral pointer. This changes the criterion, even when a single hidden reader must still handle every command.
+
 ## Verification
 
 * [Products of questions](formal/SeparatedPair.lean), [the balanced state](formal/SeparatedSource.lean), [local partial trace](formal/SeparatedLocal.lean) and [necessity](formal/SeparatedNecessary.lean).

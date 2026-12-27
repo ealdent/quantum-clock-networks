@@ -44,6 +44,7 @@
   "register.py": "48 spectral windows, 3 high-energy tails and an adaptive binary tree with 8,192 final leaves",
   "relative_sector.py": "55 spectra and instruments, 108 dimension checks, label and channel recovery",
   "relative_start.py": "15 relative preparations, 180 phase choices and matched readouts",
+  "remote_instruments.py": "8 remote reconstructions with singular sectors, full cross blocks and idle-setting gaps",
   "repeat_trial.py": "192 comparisons, 24 invisible pairs including 8 with noncentral dark block",
   "resident_reader.py": "360 comparisons, exact optimum at all 201 qubit error levels",
   "resonance.py": "24 orders agree on 20 further scalar settings. All 144 qubit comparisons recover the pair order.\n3 sites plus reference. Pairs pass 8/8, uniform triples 8, ordered 6.\n4 sites plus reference. Pairs pass 64/64, uniform triples 24, ordered 24.\n5 sites plus reference. Pairs pass 1024/1024, uniform triples 120, ordered 120.\nThe zero-gap branch gives the additive law.\nUnequal pairs rejected.",
