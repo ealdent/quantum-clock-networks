@@ -276,6 +276,24 @@
         "argument": "Fold the dates about the midpoint. Each gap is a zero of the same average cosine. At most one positive zero fits up to 2π. When two adjacent gaps coincide their doubled frequency must also cancel. A near-minimal gap forces dates toward the endpoints, where two further phases cannot both cancel at bounded frequency.",
         "lean": "ClockStationary.Dates.spacing, harmonic and triple prove the gap and span bounds. ClockStationary.Dates.repel gives a quantitative lower bound on the excess over a minimal gap.",
         "limits": "This step assumes exact cancellation of the centered cosine moments. Gaps are measured in units of πℏ divided by the duration. A stationary state alone need not supply a pure orbit of readings."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "GaussianPair.lean",
+          "GaussianLoss.lean",
+          "GaussianConstants.lean",
+          "GaussianTail.lean",
+          "WindowSum.lean",
+          "GibbsWeights.lean",
+          "TimeEntropy.lean"
+        ],
+        "title": "Can many rare energy levels hide an extra bit?",
+        "finding": "No. Suppose one distribution over dates cancels every occupied gap. The entropy of the energy probabilities is at most 1 bit if the duration times the energy uncertainty is at most πℏ/2. Equality requires exactly two occupied energies, equal populations and the full budget.",
+        "argument": "Center each energy and divide by πℏ per window, giving x. The sum of exp(−2x²) over occupied levels is at most 2exp(−1/2). Moving the nearest two apart costs more than every remaining term combined. Comparing the populations with these normalized Gaussian weights gives an entropy bound in any finite dimension.",
+        "lean": "ClockStationary.gaussian includes the strict result for three or more levels. ClockStationary.entropy proves the full quadratic upper bound. ClockStationary.one_bit gives the threshold and the equality conditions on the populations.",
+        "limits": "This is a bound on the entropy of a finite energy distribution under common phase cancellation. Turning it into a test of a physical source requires relating those assumptions to the measurement and the prepared states."
       }
     ]
   }
