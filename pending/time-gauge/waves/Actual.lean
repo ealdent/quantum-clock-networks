@@ -84,10 +84,10 @@ theorem level_on (T : Tame w C G) {s : ℝ} (s0 : 0 < s) (g : n * G ^ 2 / 4 * th
   have th := thin0 (w := w) s0
   obtain ⟨-, k1, k2⟩ := Level.parts T s0 g o.1 o.2
   have l0 := norm_nonneg (pack (level w C s f))
-  have hf : ‖pack f‖ ≤ 2 * ‖pack (level w C s f)‖ := (low_norm T (top_two o.1) o.2).trans (abs_le_of_sq_le_sq' (by nlinarith) (by linarith)).2
-  have ol : Ok (level w C s f) := ⟨level_top T o.1, level_bounded o.2⟩
+  have hf : ‖pack f‖ ≤ 2 * ‖pack (level w C s f)‖ := (low_norm T.toFirm (top_two o.1) o.2).trans (abs_le_of_sq_le_sq' (by nlinarith) (by linarith)).2
+  have ol : Ok (level w C s f) := ⟨level_top T.toFirm o.1, level_bounded o.2⟩
   have oM := on_ok hM o
-  have olM : Ok (level w C s fun x => M x (f x)) := ⟨level_top T oM.1, level_bounded oM.2⟩
+  have olM : Ok (level w C s fun x => M x (f x)) := ⟨level_top T.toFirm oM.1, level_bounded oM.2⟩
   have o1 : ∀ j, Ok fun x => fderiv ℝ M x (axis j) (dir (axis j) f x) := fun j => on_ok (slope_top hM _) (o.dir _)
   have o2 : ∀ j, Ok fun x => fderiv ℝ (fun y => fderiv ℝ M y (axis j)) x (axis j) (f x) := fun j => on_ok (slope_top (slope_top hM _) _) o
   have e : pack (level w C s fun x => M x (f x)) = pack (fun x => M x (level w C s f x)) -
@@ -179,7 +179,7 @@ theorem quiet (T : Tame w C G) (hD : Gentle D d p) (a : Solves w D Ψ Ψ') (hΨ 
     filter_upwards [e1, e2, eventually_ge_atTop 1] with s g t1 hs
     have s0 : 0 < s := by linarith
     have g' : n * G ^ 2 / 4 * thin w s ≤ 1 / 4 := by simp only [thin]; linarith
-    have ol : ∀ {f : Shape n → V}, Ok f → Ok (level w C s f) := fun o => ⟨level_top T o.1, level_bounded o.2⟩
+    have ol : ∀ {f : Shape n → V}, Ok f → Ok (level w C s f) := fun o => ⟨level_top T.toFirm o.1, level_bounded o.2⟩
     have e : pack (level w C s (rest w D Ψ s)) = ((w.b₃ s : ℝ) : ℂ) • (pack (level w C s fun x => D s x (amp w Ψ s x)) + ((own w * s ^ (-2 : ℝ) : ℝ) : ℂ) • pack (level w C s (amp w Ψ s))) := by
       ext x
       rw [(ol (or s s0)).at_, smul_at, add_at, smul_at, (ol (oD s s0)).at_, (ol (ok s s0)).at_, re s s0]

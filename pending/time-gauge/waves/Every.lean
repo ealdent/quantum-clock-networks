@@ -82,7 +82,7 @@ theorem known (T : Tame w C G) (a : w.Runs f v ρ) (hf : Sm f) {A m : ℝ} (Q : 
   obtain ⟨S, M, S1, M0, F⟩ := facts T a hf Q
   refine ⟨S, M, A * M, S1, M0, mul_nonneg Q.A0 M0, Q.one, le_rfl, by linarith, fun s h => (F s h).1, fun s h => (F s h).2.1, fun s h => (F s h).2.2, fun s h => ?_⟩
   obtain ⟨⟨o1, -⟩, ⟨x1, -⟩, -⟩ := F s h
-  exact (Q.plain s (S1.trans h)).trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left ((low_norm T (top_two o1.1) o1.2).trans x1) Q.A0) (Real.rpow_nonneg (by linarith) _))
+  exact (Q.plain s (S1.trans h)).trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left ((low_norm T.toFirm (top_two o1.1) o1.2).trans x1) Q.A0) (Real.rpow_nonneg (by linarith) _))
 
 section one
 variable {ε : ℝ} {s M : ℝ}
@@ -94,7 +94,7 @@ theorem mix (hε : ε * ε = 1) {X Y : States n V} (h1 : ‖X‖ ≤ M) (h2 : �
   rw [norm_smul, norm_sign hε, one_mul] at this
   rw [norm_smul, show ‖(1 / 2 : ℂ)‖ = 1 / 2 by norm_num]; linarith
 
-theorem grow_high (T : Tame w C G) (hε : ε * ε = 1) (of : Ok (f s)) (ov : Ok (v s)) (h1 : ‖pack (high w C (f s))‖ ≤ M) (h2 : ‖pack (high w C (v s))‖ ≤ M) :
+theorem grow_high (T : Firm w C) (hε : ε * ε = 1) (of : Ok (f s)) (ov : Ok (v s)) (h1 : ‖pack (high w C (f s))‖ ≤ M) (h2 : ‖pack (high w C (v s))‖ ≤ M) :
     ‖pack (high w C (grow ε f v s))‖ ≤ M := by
   have e : pack (high w C (grow ε f v s)) = (1 / 2 : ℂ) • (pack (high w C (f s)) + (I * ε : ℂ) • pack (high w C (v s))) := by
     ext x; rw [((grow_ok of ov).high T).at_, smul_at, add_at, smul_at, (of.high T).at_, (ov.high T).at_]; simp only [high, grow]; module
@@ -114,13 +114,13 @@ theorem grow_dir (hε : ε * ε = 1) (of : Ok (f s)) (ov : Ok (v s)) (e : Shape 
 
 variable [CompleteSpace V]
 
-theorem still_ok (T : Tame w C G) (of : Ok (f s)) (ov : Ok (v s)) : Ok (still w ε f v s) := (grow_ok of ov).dress T _ _ _ _
+theorem still_ok (T : Firm w C) (of : Ok (f s)) (ov : Ok (v s)) : Ok (still w ε f v s) := (grow_ok of ov).dress T _ _ _ _
 
 /-- Dressing the still state gives back the growing part. -/
 theorem back (f v : ℝ → Shape n → V) (ε s : ℝ) : wave w ε (still w ε f v s) s = grow ε f v s := dress_undo _ _ _ _ _ _ _
 
 /-- The product with a trial solution, with all phases taken out. -/
-theorem seen (T : Tame w C G) {φ : Shape n → V} (oφ : Ok φ) (of : Ok (f s)) (ov : Ok (v s)) :
+theorem seen (T : Firm w C) {φ : Shape n → V} (oφ : Ok φ) (of : Ok (f s)) (ov : Ok (v s)) :
     inner ℂ (pack (wave w ε φ s)) (pack (grow ε f v s)) = inner ℂ (pack φ) (pack (still w ε f v s)) := by
   rw [← back (w := w) f v ε s, inner_is, inner_is]
   refine integral_congr_ae (Eventually.of_forall fun x => ?_)
@@ -143,13 +143,13 @@ theorem still_bounds (T : Tame w C G) {ε s M β : ℝ} (hε : ε * ε = 1) (s1 
       ∀ j, ‖pack (dir (axis j) (still w ε f v s))‖ ≤ M * (1 + 1 / (2 * w.k * (w.r + 1 - w.q)) * G) * s ^ β := by
   have s0 : 0 < s := by linarith
   have M0 := (norm_nonneg _).trans x1
-  have o := still_ok (w := w) (ε := ε) T o1 o2
-  have g2 := grow_high T hε o1 o2 x1 x2
+  have o := still_ok (w := w) (ε := ε) T.toFirm o1 o2
+  have g2 := grow_high T.toFirm hε o1 o2 x1 x2
   have k0 := w.k0
   have slow := w.slow
   have G0 := T.G0
   have pr : 0 < w.r + 1 - w.q := by linarith
-  refine ⟨(high_same T o (grow_ok (ε := ε) o1 o2) fun x => norm_dress w.sym _ _ _ _ _ x).le.trans g2, fun j => ?_⟩
+  refine ⟨(high_same T.toFirm o (grow_ok (ε := ε) o1 o2) fun x => norm_dress w.sym _ _ _ _ _ x).le.trans g2, fun j => ?_⟩
   have y := dir_le T (grow_ok (ε := ε) o1 o2) hε (-phase w s) (-bend w s) (-Clock.time w.k w.q s) j
   refine y.trans ?_
   rw [abs_neg, bend_is s0]
@@ -168,7 +168,7 @@ theorem linked (T : Tame w C G) {ε s : ℝ} (hε : ε * ε = 1) (s0 : 0 < s) {�
   have e := Lasts.rate_is (w := w) hε (top_two oφ.1) oφ.2 s0
   have g : pack (grow ε f v s) = (1 / 2 : ℂ) • (pack (f s) + (I * ε : ℂ) • pack (v s)) := by
     ext x; rw [(grow_ok o1 o2).at_, smul_at, add_at, smul_at, o1.at_, o2.at_]; rfl
-  rw [← seen T oφ o1 o2, g]
+  rw [← seen T.toFirm oφ o1 o2, g]
   simp only [Holds.share, Stays.cross]
   rw [e, inner_neg_left, inner_smul_left, inner_add_left, inner_smul_right, inner_add_right, inner_smul_right, map_mul, conj_I, conj_ofReal]
   linear_combination (1 / 2 : ℂ) * (inner ℂ (pack (wave w ε φ s)) (pack (f s)) + inner ℂ (pack (Trial.lift w (w.b₂ s / 2) (w.b₃ s / 2) (wave w ε φ s))) (pack (f s))) * ee
@@ -186,15 +186,15 @@ theorem small (T : Tame w C G) {ε s m L M : ℝ} (s1 : 1 ≤ s) (hm : m ≤ 3 *
   have M0 := (norm_nonneg _).trans x1
   obtain ⟨-, b2, b3⟩ := Holds.b_pos (w := w) s0
   have b32 : w.b₃ s ≤ w.b₂ s := mul_le_mul_of_nonneg_left (less s1 (by linarith [w.r0])) (by positivity)
-  have oW : Ok (wave w ε φ s) := oφ.dress T _ _ _ _
-  have y1 := lift_le T oW (w.b₂ s / 2) (w.b₃ s / 2)
-  rw [abs_of_nonneg (by linarith : 0 ≤ w.b₂ s / 2), abs_of_nonneg (by linarith : 0 ≤ w.b₃ s / 2), high_same T oW oφ fun x => norm_dress w.sym _ _ _ _ _ x] at y1
+  have oW : Ok (wave w ε φ s) := oφ.dress T.toFirm _ _ _ _
+  have y1 := lift_le T.toFirm oW (w.b₂ s / 2) (w.b₃ s / 2)
+  rw [abs_of_nonneg (by linarith : 0 ≤ w.b₂ s / 2), abs_of_nonneg (by linarith : 0 ≤ w.b₃ s / 2), high_same T.toFirm oW oφ fun x => norm_dress w.sym _ _ _ _ _ x] at y1
   have y2 : w.b₂ s / 2 * (1 + |C|) + w.b₃ s / 2 * ‖w.H‖ ≤ w.b₂ s / 2 * (1 + |C| + ‖w.H‖) := by
     have := mul_le_mul_of_nonneg_right (by linarith : w.b₃ s / 2 ≤ w.b₂ s / 2) H0
     linarith
   have y3 := y1.trans (mul_le_mul y2 p1 (norm_nonneg _) (by positivity))
   have y4 : w.b₂ s ≤ 1 / w.k ^ 2 * s ^ (1 - m) := mul_le_mul_of_nonneg_left (less s1 (by linarith)) (by positivity)
-  refine (norm_inner_le_norm _ _).trans ((mul_le_mul y3 ((low_norm T (top_two o1.1) o1.2).trans x1) (norm_nonneg _) (by positivity)).trans ?_)
+  refine (norm_inner_le_norm _ _).trans ((mul_le_mul y3 ((low_norm T.toFirm (top_two o1.1) o1.2).trans x1) (norm_nonneg _) (by positivity)).trans ?_)
   have := mul_le_mul_of_nonneg_right y4 (by positivity : 0 ≤ 1 / 2 * (1 + |C| + ‖w.H‖) * L * M)
   calc _ = w.b₂ s * (1 / 2 * (1 + |C| + ‖w.H‖) * L * M) := by ring
     _ ≤ _ := this
@@ -224,7 +224,7 @@ theorem drifts (T : Tame w C G) (a : w.Runs f v ρ) {ε s B m L M β : ℝ} (hε
     have L0 := (norm_nonneg _).trans p1
     calc _ ≤ w.pace s * (‖pack φ‖ * ‖pack (ρ s)‖) := mul_le_mul_of_nonneg_left z1 pc.le
       _ = ‖pack φ‖ * (w.pace s * ‖pack (ρ s)‖) := by ring
-      _ ≤ L * (B * s ^ (-m)) := mul_le_mul ((low_norm T (top_two oφ.1) oφ.2).trans p1) pl (mul_nonneg pc.le (norm_nonneg _)) L0
+      _ ≤ L * (B * s ^ (-m)) := mul_le_mul ((low_norm T.toFirm (top_two oφ.1) oφ.2).trans p1) pl (mul_nonneg pc.le (norm_nonneg _)) L0
       _ = _ := by ring
   rw [norm_mul, norm_real, Real.norm_of_nonneg pc.le]
   calc _ ≤ w.pace s * (‖inner ℂ (pack (miss w ε φ s)) (pack (f s))‖ + ‖inner ℂ (pack (wave w ε φ s)) (pack (ρ s))‖) := mul_le_mul_of_nonneg_left (norm_sub_le _ _) pc.le
@@ -315,13 +315,13 @@ theorem step (T : Tame w C G) (a : w.Runs f v ρ) {S M B β m : ℝ} (K : Known 
   obtain ⟨u1, u2⟩ := still_bounds T hε (b1'.trans ht.1) K.up o1 o2 x1 x2 (K.slope t St)
   obtain ⟨u1', u2'⟩ := still_bounds T hε b1' K.up o1' o2' x1' x2' (K.slope b hb)
   rw [← hJ] at u2 u2'
-  have q1 := still_ok (w := w) (ε := ε) T o1 o2
-  have q2 := still_ok (w := w) (ε := ε) T o1' o2'
+  have q1 := still_ok (w := w) (ε := ε) T.toFirm o1 o2
+  have q2 := still_ok (w := w) (ε := ε) T.toFirm o1' o2'
   have eφ := pack_sub q1 q2
   have oφ := q1.sub q2
   have p1 : ‖pack (high w C fun x => still w ε f v t x - still w ε f v b x)‖ ≤ L := by
     have : pack (high w C fun x => still w ε f v t x - still w ε f v b x) = pack (high w C (still w ε f v t)) - pack (high w C (still w ε f v b)) := by
-      ext x; rw [(oφ.high T).at_, sub_at, (q1.high T).at_, (q2.high T).at_]; simp only [high]; module
+      ext x; rw [(oφ.high T.toFirm).at_, sub_at, (q1.high T.toFirm).at_, (q2.high T.toFirm).at_]; simp only [high]; module
     rw [this]; exact (norm_sub_le _ _).trans (by linarith)
   have p2 : ∀ σ ∈ Set.Icc b t, ∀ j, ‖pack (dir (axis j) fun x => still w ε f v t x - still w ε f v b x)‖ ≤ L * σ ^ β := fun σ hσ j => by
     have e : pack (dir (axis j) fun x => still w ε f v t x - still w ε f v b x) = pack (dir (axis j) (still w ε f v t)) - pack (dir (axis j) (still w ε f v b)) := by

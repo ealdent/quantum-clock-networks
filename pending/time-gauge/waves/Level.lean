@@ -8,10 +8,13 @@ open scoped ContDiff
 
 variable {n : ℕ} {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
 
-/-- The energy U of the shape is smooth, and it is steep only where it is large. -/
-structure Tame (w : World n V) (C G : ℝ) : Prop where
+/-- The energy U of the shape is smooth and has a lowest value. -/
+structure Firm (w : World n V) (C : ℝ) : Prop where
   smooth : ContDiff ℝ ∞ w.U
   one : ∀ x, 1 ≤ w.U x + C
+
+/-- The energy U of the shape is smooth, and it is steep only where it is large. -/
+structure Tame (w : World n V) (C G : ℝ) : Prop extends Firm w C where
   G0 : 0 ≤ G
   steep : ∀ j x, |tilt w.U (axis j) x| ≤ G * (w.U x + C)
 
@@ -30,7 +33,7 @@ theorem thin_b {s : ℝ} (h : 0 < s) : w.b₁ s = thin w s * w.b₂ s := by
   have : s ^ (-2 * w.q - 2) = s ^ (-(w.r + 2)) * s ^ (w.r - 2 * w.q) := by rw [← Real.rpow_add h]; ring_nf
   rw [World.b₁, World.b₂, thin, this]; ring
 
-theorem high_smooth (T : Tame w C G) {m : ℕ∞} {f : Shape n → V} (hf : ContDiff ℝ m f) : ContDiff ℝ m (high w C f) := by
+theorem high_smooth (T : Firm w C) {m : ℕ∞} {f : Shape n → V} (hf : ContDiff ℝ m f) : ContDiff ℝ m (high w C f) := by
   have hc : ContDiff ℝ m fun x => ((w.U x + C : ℝ) : ℂ) := ofRealCLM.contDiff.comp ((T.smooth.of_le (by exact_mod_cast le_top)).add contDiff_const)
   exact (ContinuousLinearMap.lsmul ℝ ℂ (E := V)).isBoundedBilinearMap.contDiff.comp₂ hc hf
 
@@ -45,7 +48,7 @@ theorem re_is (f g : States n V) : (inner ℂ f g).re = ∫ x, (inner ℂ (f x) 
 theorem re_fits (f g : States n V) : Integrable fun x => (inner ℂ (f x) (g x)).re := (fits f g).re
 
 /-- The slope of the energy of the shape. -/
-theorem dir_high (T : Tame w C G) {f : Shape n → V} (hf : ContDiff ℝ 1 f) (e x : Shape n) : dir e (high w C f) x = high w C (dir e f) x + ((tilt w.U e x : ℝ) : ℂ) • f x := by
+theorem dir_high (T : Firm w C) {f : Shape n → V} (hf : ContDiff ℝ 1 f) (e x : Shape n) : dir e (high w C f) x = high w C (dir e f) x + ((tilt w.U e x : ℝ) : ℂ) • f x := by
   have hU : ContDiff ℝ 1 w.U := T.smooth.of_le (WithTop.coe_le_coe.mpr le_top)
   have d1 := along (high_smooth (m := 1) T hf) e x
   have dU := ((along hU e x).add_const C).ofReal_comp
@@ -55,7 +58,7 @@ theorem dir_high (T : Tame w C G) {f : Shape n → V} (hf : ContDiff ℝ 1 f) (e
   show fderiv ℝ (high w C f) x e = _
   rw [u]; rfl
 
-theorem low_norm (T : Tame w C G) {f : Shape n → V} (hf : ContDiff ℝ 2 f) (cf : HasCompactSupport f) : ‖pack f‖ ≤ ‖pack (high w C f)‖ := norm_mono fun x => by
+theorem low_norm (T : Firm w C) {f : Shape n → V} (hf : ContDiff ℝ 2 f) (cf : HasCompactSupport f) : ‖pack f‖ ≤ ‖pack (high w C f)‖ := norm_mono fun x => by
   rw [pack_at hf.continuous cf, pack_at (high_smooth (m := 2) T hf).continuous (high_bounded cf), high, norm_smul, norm_real, Real.norm_of_nonneg (by linarith [T.one x])]
   exact le_mul_of_one_le_left (norm_nonneg _) (T.one x)
 
@@ -64,13 +67,13 @@ theorem low_norm (T : Tame w C G) {f : Shape n → V} (hf : ContDiff ℝ 2 f) (c
 theorem apart (T : Tame w C G) {f : Shape n → V} (hf : ContDiff ℝ 2 f) (cf : HasCompactSupport f) :
     -(n * G ^ 2 / 4 * ‖pack (high w C f)‖ ^ 2) ≤ (inner ℂ (pack (kin f)) (pack (high w C f))).re := by
   have hf1 : ContDiff ℝ 1 f := hf.of_le (by norm_num)
-  have hh := high_smooth (m := 2) T hf
+  have hh := high_smooth (m := 2) T.toFirm hf
   have ch : HasCompactSupport (high w C f) := high_bounded cf
   have one : ∀ j, -(G ^ 2 / 4 * (inner ℂ (pack f) (pack (high w C f))).re) ≤ (inner ℂ (pack (dir (axis j) f)) (pack (dir (axis j) (high w C f)))).re := fun j => by
     rw [re_is, re_is, ← integral_const_mul, ← integral_neg]
     refine integral_mono ((re_fits _ _).const_mul _).neg (re_fits _ _) fun x => ?_
     simp only
-    rw [pack_at hf.continuous cf, pack_at hh.continuous ch, pack_at (dir_cont hf1 _) (dir_bounded cf _), pack_at (dir_cont (hh.of_le (by norm_num)) _) (dir_bounded ch _), dir_high T hf1]
+    rw [pack_at hf.continuous cf, pack_at hh.continuous ch, pack_at (dir_cont hf1 _) (dir_bounded cf _), pack_at (dir_cont (hh.of_le (by norm_num)) _) (dir_bounded ch _), dir_high T.toFirm hf1]
     have u := T.one x
     have t := T.steep j x
     simp only [high, inner_add_right, inner_smul_right, add_re, re_ofReal_mul]
@@ -85,7 +88,7 @@ theorem apart (T : Tame w C G) {f : Shape n → V} (hf : ContDiff ℝ 2 f) (cf :
     nlinarith
   have up : (inner ℂ (pack f) (pack (high w C f))).re ≤ ‖pack (high w C f)‖ ^ 2 := by
     refine ((le_abs_self _).trans ((abs_re_le_norm _).trans (norm_inner_le_norm (𝕜 := ℂ) _ _))).trans ?_
-    rw [sq]; exact mul_le_mul_of_nonneg_right (low_norm T hf cf) (norm_nonneg _)
+    rw [sq]; exact mul_le_mul_of_nonneg_right (low_norm T.toFirm hf cf) (norm_nonneg _)
   have sum : (inner ℂ (pack (kin f)) (pack (high w C f))).re = ∑ j, (inner ℂ (pack (dir (axis j) f)) (pack (dir (axis j) (high w C f)))).re := by
     rw [← kin_sym hf cf hh ch, kin_with hf cf hh ch, Complex.re_sum]
   rw [sum]
@@ -113,13 +116,13 @@ theorem kin_top {f : Shape n → V} (hf : ContDiff ℝ ∞ f) : ContDiff ℝ ∞
 
 theorem top_two {f : Shape n → V} (hf : ContDiff ℝ ∞ f) : ContDiff ℝ 2 f := hf.of_le (WithTop.coe_le_coe.mpr le_top)
 
-theorem level_top (T : Tame w C G) {s : ℝ} {f : Shape n → V} (hf : ContDiff ℝ ∞ f) : ContDiff ℝ ∞ (level w C s f) :=
+theorem level_top (T : Firm w C) {s : ℝ} {f : Shape n → V} (hf : ContDiff ℝ ∞ f) : ContDiff ℝ ∞ (level w C s f) :=
   (high_smooth (m := ⊤) T hf).add ((kin_top hf).const_smul _)
 
 theorem level_bounded {s : ℝ} {f : Shape n → V} (cf : HasCompactSupport f) : HasCompactSupport (level w C s f) :=
   (high_bounded cf).add ((kin_bounded cf).comp_left (g := fun v => ((thin w s : ℝ) : ℂ) • v) (smul_zero _))
 
-theorem level_pack (T : Tame w C G) {s : ℝ} {f : Shape n → V} (hf : ContDiff ℝ ∞ f) (cf : HasCompactSupport f) :
+theorem level_pack (T : Firm w C) {s : ℝ} {f : Shape n → V} (hf : ContDiff ℝ ∞ f) (cf : HasCompactSupport f) :
     pack (level w C s f) = pack (high w C f) + ((thin w s : ℝ) : ℂ) • pack (kin f) := by
   ext x
   rw [add_at, smul_at, pack_at (level_top T hf).continuous (level_bounded cf), pack_at (high_smooth (m := ⊤) T hf).continuous (high_bounded cf), pack_at (kin_cont (top_two hf)) (kin_bounded cf)]
@@ -133,7 +136,7 @@ theorem parts (T : Tame w C G) {s : ℝ} (s0 : 0 < s) (g : n * G ^ 2 / 4 * thin 
     rw [inner_smul_left, conj_ofReal, re_ofReal_mul]
     have := mul_le_mul_of_nonneg_left (apart T (top_two hf) cf) (thin0 (w := w) s0)
     linarith
-  rw [level_pack T hf cf]
+  rw [level_pack T.toFirm hf cf]
   exact ⟨h, split h g⟩
 
 /-! ## The constraint and the level can be exchanged -/
@@ -152,7 +155,7 @@ theorem kin_lin {f g : Shape n → V} (hf : ContDiff ℝ 2 f) (hg : ContDiff ℝ
   rw [kin_add (hf.const_smul a) hg, Equation.kin_scale hf]
 
 /-- The energies of the constraint and the level can be exchanged. -/
-theorem push_level (T : Tame w C G) {f : ℝ → Shape n → V} {s : ℝ} (s0 : 0 < s) (hf : ContDiff ℝ ∞ (f s)) (x : Shape n) :
+theorem push_level (T : Firm w C) {f : ℝ → Shape n → V} {s : ℝ} (s0 : 0 < s) (hf : ContDiff ℝ ∞ (f s)) (x : Shape n) :
     w.push (fun s => level w C s (f s)) s x = level w C s (w.push f s) x := by
   have hk := top_two (kin_top hf)
   have hU : ContDiff ℝ 2 fun x => ((w.U x : ℝ) : ℂ) • f s x := factor (m := 2) (ofRealCLM.contDiff.comp (T.smooth.of_le (WithTop.coe_le_coe.mpr le_top))) (top_two hf)

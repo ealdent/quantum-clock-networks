@@ -27,8 +27,8 @@ variable [CompleteSpace V]
     still state. -/
 theorem apart_same (T : Tame w C G) {ε s : ℝ} (hε : ε * ε = 1) (s0 : 0 < s) {φ : Shape n → V} (oφ : Ok φ) (of : Ok (f s)) (ov : Ok (v s)) :
     ‖pack (grow ε f v s) - pack (wave w ε φ s)‖ = ‖pack (still w ε f v s) - pack φ‖ := by
-  have o := still_ok (w := w) (ε := ε) T of ov
-  have o1 : Ok (wave w ε φ s) := oφ.dress T _ _ _ _
+  have o := still_ok (w := w) (ε := ε) T.toFirm of ov
+  have o1 : Ok (wave w ε φ s) := oφ.dress T.toFirm _ _ _ _
   have o2 := o.sub oφ
   rw [← pack_sub (grow_ok of ov) o1, ← pack_sub o oφ, ← Lasts.size_wave (w := w) hε (top_two o2.1) o2.2 s0]
   congr 2; funext x
@@ -47,8 +47,8 @@ theorem whole (T : Tame w C G) (a : w.Runs f v ρ) (hf : Sm f) {A m : ℝ} (Q : 
   have b1 := (le_max_left _ _).trans hb
   have b2 := (le_max_right _ _).trans hb
   obtain ⟨of, ov⟩ := o b b1
-  have p1 := still_ok (w := w) (ε := 1) T of ov
-  have p2 := still_ok (w := w) (ε := -1) T of ov
+  have p1 := still_ok (w := w) (ε := 1) T.toFirm of ov
+  have p2 := still_ok (w := w) (ε := -1) T.toFirm of ov
   refine ⟨_, _, p1, p2, fun t ht => ?_⟩
   obtain ⟨of', ov'⟩ := o t (b1.trans ht)
   have t0 : 0 < t := by linarith
@@ -109,7 +109,7 @@ theorem product (a : w.Runs f v ρ) (b : w.Runs g u σ) (sy : ∀ s, 0 < s → i
 theorem product_is (T : Tame w C G) {s : ℝ} (of : Ok (f s)) (ov : Ok (v s)) (og : Ok (g s)) (ou : Ok (u s)) :
     Holds.share g u f v s = (-2 * I) * (inner ℂ (pack (still w 1 g u s)) (pack (still w 1 f v s)) - inner ℂ (pack (still w (-1) g u s)) (pack (still w (-1) f v s))) := by
   have k : ∀ ε : ℝ, inner ℂ (pack (still w ε g u s)) (pack (still w ε f v s)) = inner ℂ (pack (grow ε g u s)) (pack (grow ε f v s)) := fun ε => by
-    rw [← seen T (still_ok (w := w) (ε := ε) T og ou) of ov, back]
+    rw [← seen T.toFirm (still_ok (w := w) (ε := ε) T.toFirm og ou) of ov, back]
   obtain ⟨e1, e2⟩ := parts of ov
   obtain ⟨e3, e4⟩ := parts og ou
   rw [k, k]
@@ -129,8 +129,8 @@ theorem dies (T : Tame w C G) (a : w.Runs f v ρ) {A m : ℝ} (b : w.Runs g u σ
     obtain ⟨⟨o1, o2⟩, ⟨x1, x2⟩, -⟩ := F t ht
     have n1 := norm_inner_le_norm (𝕜 := ℂ) (pack (g t)) (pack (v t))
     have n2 := norm_inner_le_norm (𝕜 := ℂ) (pack (u t)) (pack (f t))
-    have m1 := mul_le_mul_of_nonneg_right ((low_norm T (top_two o1.1) o1.2).trans x1) (norm_nonneg (pack (v t)))
-    have m2 := mul_le_mul_of_nonneg_right ((low_norm T (top_two o2.1) o2.2).trans x2) (norm_nonneg (pack (f t)))
+    have m1 := mul_le_mul_of_nonneg_right ((low_norm T.toFirm (top_two o1.1) o1.2).trans x1) (norm_nonneg (pack (v t)))
+    have m2 := mul_le_mul_of_nonneg_right ((low_norm T.toFirm (top_two o2.1) o2.2).trans x2) (norm_nonneg (pack (f t)))
     exact (norm_sub_le _ _).trans (add_le_add (n1.trans m1) (n2.trans m2))
   refine tendsto_nhds_unique (tendsto_const_nhds.congr' ((eventually_gt_atTop 0).mono fun t t0 => ?_)) lim
   exact product a b sy s0 t0

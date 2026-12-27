@@ -127,11 +127,11 @@ theorem slopes (T : Tame w C G) (a : w.Runs f v ρ) (hf : Sm f) {A m : ℝ} (Q :
         obtain ⟨X, hX, z⟩ := a.near s s s0
         exact bounded hX fun x hx => (z s ⟨le_rfl, le_rfl⟩ x hx).2.2.2
       have hh : ‖pack (high w C (f s))‖ ≤ M₁ := (h1 s sS).1
-      have fl : ‖pack (f s)‖ ≤ M₁ := (low_norm T (hf.two s0) cf).trans hh
+      have fl : ‖pack (f s)‖ ≤ M₁ := (low_norm T.toFirm (hf.two s0) cf).trans hh
       have ds : ‖pack (drive w (axis j) f ρ s)‖ ≤ ‖pack (dir (axis j) (ρ s))‖ + w.b₂ s * (G * M₁) := by
         have b2 := (Holds.b_pos (w := w) s0).2.1
         have e : ‖pack (drive w (axis j) f ρ s) - pack (dir (axis j) (ρ s))‖ ≤ ‖((w.b₂ s * G : ℝ) : ℂ) • pack (high w C (f s))‖ := norm_mono fun x => by
-          rw [sub_at, ((R j).good s0).2.2.2.1, pack_at (dir_cont (one_of (hρ.slice s0)) _) (dir_bounded cρ _), smul_at, pack_at (high_smooth (m := ⊤) T (hf.slice s0)).continuous (high_bounded cf), drive, add_sub_cancel_left,
+          rw [sub_at, ((R j).good s0).2.2.2.1, pack_at (dir_cont (one_of (hρ.slice s0)) _) (dir_bounded cρ _), smul_at, pack_at (high_smooth (m := ⊤) T.toFirm (hf.slice s0)).continuous (high_bounded cf), drive, add_sub_cancel_left,
             high, norm_smul, norm_smul, norm_smul, norm_smul, norm_real, norm_real, norm_real, norm_real, Real.norm_of_nonneg b2, Real.norm_of_nonneg (mul_nonneg b2 G0), Real.norm_of_nonneg (by linarith [T.one x] : 0 ≤ w.U x + C)]
           have := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (T.steep j x) (norm_nonneg (f s x))) b2
           rw [Real.norm_eq_abs]; linarith

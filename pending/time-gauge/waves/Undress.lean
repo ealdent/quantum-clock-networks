@@ -39,7 +39,7 @@ variable {f h : Shape n → V}
 
 theorem at_ (a : Ok f) (x : Shape n) : pack f x = f x := pack_at a.1.continuous a.2 x
 theorem dir (a : Ok f) (e : Shape n) : Ok (dir e f) := ⟨dir_smooth_top a.1 e, dir_bounded a.2 e⟩
-theorem high (T : Tame w C G) (a : Ok f) : Ok (high w C f) := ⟨high_smooth (m := ⊤) T a.1, high_bounded a.2⟩
+theorem high (T : Firm w C) (a : Ok f) : Ok (high w C f) := ⟨high_smooth (m := ⊤) T a.1, high_bounded a.2⟩
 theorem kin (a : Ok f) : Ok (kin f) := ⟨kin_top a.1, kin_bounded a.2⟩
 theorem add (a : Ok f) (b : Ok h) : Ok fun x => f x + h x := ⟨a.1.add b.1, a.2.add b.2⟩
 theorem smul (a : Ok f) (c : ℂ) : Ok fun x => c • f x := ⟨a.1.const_smul c, a.2.comp_left (g := fun v => c • v) (smul_zero c)⟩
@@ -49,12 +49,12 @@ theorem sub (a : Ok f) (b : Ok h) : Ok fun x => f x - h x := ⟨a.1.sub b.1, by
   rw [Function.mem_support] at hx ⊢; intro z; refine hx ?_
   simp only [Pi.add_apply, neg_smul, one_smul, ← sub_eq_add_neg] at z; exact z⟩
 
-theorem dress [CompleteSpace V] (T : Tame w C G) (a : Ok f) (ε t g r : ℝ) : Ok (dress w.U w.H ε t g r f) := by
+theorem dress [CompleteSpace V] (T : Firm w C) (a : Ok f) (ε t g r : ℝ) : Ok (dress w.U w.H ε t g r f) := by
   refine ⟨?_, bounded a.2 fun x hx => dress_zero _ _ _ _ (image_eq_zero_of_notMem_tsupport hx)⟩
   have e : ContDiff ℝ ∞ fun x => exp (-(I * ε * (t + g * w.U x : ℝ))) := ((contDiff_const.mul (ofRealCLM.contDiff.comp (contDiff_const.add (contDiff_const.mul T.smooth)))).neg).cexp
   exact (ContinuousLinearMap.lsmul ℝ ℂ (E := V)).isBoundedBilinearMap.contDiff.comp₂ e (((turn w.H (ε * r)).restrictScalars ℝ).contDiff.comp a.1)
 
-theorem lift (T : Tame w C G) (a : Ok f) (p q : ℝ) : Ok (Trial.lift w p q f) := by
+theorem lift (T : Firm w C) (a : Ok f) (p q : ℝ) : Ok (Trial.lift w p q f) := by
   have hc : ContDiff ℝ ∞ fun x => ((p * w.U x : ℝ) : ℂ) := ofRealCLM.contDiff.comp (contDiff_const.mul T.smooth)
   refine ⟨((ContinuousLinearMap.lsmul ℝ ℂ (E := V)).isBoundedBilinearMap.contDiff.comp₂ hc a.1).add (((w.H.restrictScalars ℝ).contDiff.comp a.1).const_smul _), a.2.mono fun x hx => ?_⟩
   rw [Function.mem_support] at hx ⊢; intro z; exact hx (by simp only [Trial.lift, z, map_zero, smul_zero, add_zero])
@@ -69,10 +69,10 @@ variable {f h : Shape n → V}
 theorem norm_same (a : Ok f) (b : Ok h) (e : ∀ x, ‖f x‖ = ‖h x‖) : ‖pack f‖ = ‖pack h‖ :=
   le_antisymm (norm_mono fun x => by rw [a.at_, b.at_]; exact (e x).le) (norm_mono fun x => by rw [a.at_, b.at_]; exact (e x).ge)
 
-theorem high_same (T : Tame w C G) (a : Ok f) (b : Ok h) (e : ∀ x, ‖f x‖ = ‖h x‖) : ‖pack (high w C f)‖ = ‖pack (high w C h)‖ :=
+theorem high_same (T : Firm w C) (a : Ok f) (b : Ok h) (e : ∀ x, ‖f x‖ = ‖h x‖) : ‖pack (high w C f)‖ = ‖pack (high w C h)‖ :=
   norm_same (a.high T) (b.high T) fun x => by simp only [Level.high, norm_smul, e]
 
-theorem lift_sym (T : Tame w C G) (a : Ok f) (b : Ok h) (p q : ℝ) : inner ℂ (pack (Trial.lift w p q f)) (pack h) = inner ℂ (pack f) (pack (Trial.lift w p q h)) := by
+theorem lift_sym (T : Firm w C) (a : Ok f) (b : Ok h) (p q : ℝ) : inner ℂ (pack (Trial.lift w p q f)) (pack h) = inner ℂ (pack f) (pack (Trial.lift w p q h)) := by
   rw [inner_is, inner_is]
   refine integral_congr_ae (Eventually.of_forall fun x => ?_)
   simp only
@@ -80,7 +80,7 @@ theorem lift_sym (T : Tame w C G) (a : Ok f) (b : Ok h) (p q : ℝ) : inner ℂ 
   rw [(a.lift T p q).at_, (b.lift T p q).at_, a.at_, b.at_, Trial.lift, Trial.lift, inner_add_left, inner_add_right, inner_smul_left, inner_smul_left, inner_smul_right, inner_smul_right, conj_ofReal, conj_ofReal, s]
 
 /-- The energies are at most as large as the energy of the shape. -/
-theorem lift_le (T : Tame w C G) (a : Ok f) (p q : ℝ) : ‖pack (Trial.lift w p q f)‖ ≤ (|p| * (1 + |C|) + |q| * ‖w.H‖) * ‖pack (high w C f)‖ := by
+theorem lift_le (T : Firm w C) (a : Ok f) (p q : ℝ) : ‖pack (Trial.lift w p q f)‖ ≤ (|p| * (1 + |C|) + |q| * ‖w.H‖) * ‖pack (high w C f)‖ := by
   have k : 0 ≤ |p| * (1 + |C|) + |q| * ‖w.H‖ := by positivity
   have := norm_mono (f := pack (Trial.lift w p q f)) (g := ((|p| * (1 + |C|) + |q| * ‖w.H‖ : ℝ) : ℂ) • pack (high w C f)) fun x => by
     rw [smul_at, (a.lift T p q).at_, (a.high T).at_, norm_smul, norm_real, Real.norm_of_nonneg k, Level.high, norm_smul, norm_real, Real.norm_of_nonneg (by linarith [T.one x])]
@@ -104,7 +104,7 @@ theorem lift_le (T : Tame w C G) (a : Ok f) (p q : ℝ) : ‖pack (Trial.lift w 
 theorem dir_le [CompleteSpace V] (T : Tame w C G) (a : Ok f) {ε : ℝ} (hε : ε * ε = 1) (t g r : ℝ) (j : Fin n) :
     ‖pack (dir (axis j) (dress w.U w.H ε t g r f))‖ ≤ ‖pack (dir (axis j) f)‖ + |g| * G * ‖pack (high w C f)‖ := by
   have hU1 : ContDiff ℝ 1 w.U := T.smooth.of_le (WithTop.coe_le_coe.mpr le_top)
-  have d := (a.dress T ε t g r).dir (axis j)
+  have d := (a.dress T.toFirm ε t g r).dir (axis j)
   have G0 := T.G0
   have at' : ∀ x, ‖pack (dir (axis j) (dress w.U w.H ε t g r f)) x‖ = ‖slope w.U ε g (axis j) f x‖ := fun x => by
     rw [d.at_, dir_dress hU1 ε t g r (Slopes.one_of a.1), norm_dress w.sym]
@@ -117,7 +117,7 @@ theorem dir_le [CompleteSpace V] (T : Tame w C G) (a : Ok f) {ε : ℝ} (hε : �
   have e1 : ‖pack (dir (axis j) (dress w.U w.H ε t g r f))‖ ≤ ‖pack (slope w.U ε g (axis j) f)‖ := norm_mono fun x => by rw [at' x, ok.at_]
   have e2 : ‖pack (slope w.U ε g (axis j) f) - pack (dir (axis j) f)‖ ≤ ‖((|g| * G : ℝ) : ℂ) • pack (high w C f)‖ := norm_mono fun x => by
     have u : 0 ≤ w.U x + C := by linarith [T.one x]
-    rw [sub_at, ok.at_, (a.dir _).at_, smul_at, (a.high T).at_, Fixed.slope, sub_sub_cancel_left, norm_neg, norm_smul, norm_mul, norm_mul, norm_sign hε, one_mul, norm_real, norm_real, Level.high, norm_smul, norm_smul, norm_real, norm_real,
+    rw [sub_at, ok.at_, (a.dir _).at_, smul_at, (a.high T.toFirm).at_, Fixed.slope, sub_sub_cancel_left, norm_neg, norm_smul, norm_mul, norm_mul, norm_sign hε, one_mul, norm_real, norm_real, Level.high, norm_smul, norm_smul, norm_real, norm_real,
       Real.norm_of_nonneg (by positivity : 0 ≤ |g| * G), Real.norm_of_nonneg u, Real.norm_eq_abs, Real.norm_eq_abs]
     have := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (T.steep j x) (norm_nonneg (f x))) (abs_nonneg g)
     linarith
@@ -169,26 +169,26 @@ theorem missed [CompleteSpace V] (T : Tame w C G) {ε : ℝ} (hε : ε * ε = 1)
   have b32 : w.b₃ s ≤ w.b₂ s := mul_le_mul_of_nonneg_left (less hs (by linarith)) (by positivity)
   have pr : 0 < w.r + 1 - w.q := by linarith
   set W := wave w ε φ s with hW
-  have oW : Ok W := a.dress T _ _ _ _
+  have oW : Ok W := a.dress T.toFirm _ _ _ _
   have nW : ∀ x, ‖W x‖ = ‖φ x‖ := fun x => norm_dress w.sym _ _ _ _ _ x
-  have hh : ‖pack (high w C W)‖ ≤ L := (high_same T oW a nW).le.trans p1
+  have hh : ‖pack (high w C W)‖ ≤ L := (high_same T.toFirm oW a nW).le.trans p1
   let h := 1 + |C| + ‖w.H‖
   have h0 : 0 ≤ h := by simp only [h]; positivity
   have le : ∀ {X : Shape n → V}, Ok X → ‖pack (Trial.lift w (w.b₂ s / 2) (w.b₃ s / 2) X)‖ ≤ w.b₂ s / 2 * h * ‖pack (high w C X)‖ := fun {X} oX => by
-    refine (lift_le T oX _ _).trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
+    refine (lift_le T.toFirm oX _ _).trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
     rw [abs_of_nonneg (by linarith : 0 ≤ w.b₂ s / 2), abs_of_nonneg (by linarith : 0 ≤ w.b₃ s / 2)]
     have := mul_le_mul_of_nonneg_right (by linarith : w.b₃ s / 2 ≤ w.b₂ s / 2) H0
     simp only [h]; linarith
   let a' := (w.r - 2 * w.q) * w.b₂ s / s / 2 / w.pace s
   let b' := -2 * w.q * w.b₃ s / s / 2 / w.pace s
-  have oL := oW.lift T (w.b₂ s / 2) (w.b₃ s / 2)
+  have oL := oW.lift T.toFirm (w.b₂ s / 2) (w.b₃ s / 2)
   have eq : pack (miss w ε φ s) = pack (Trial.lift w (w.b₂ s / 2) (w.b₃ s / 2) (Trial.lift w (w.b₂ s / 2) (w.b₃ s / 2) W)) + (I * ε : ℂ) • pack (Trial.lift w a' b' W) - ((w.b₁ s : ℝ) : ℂ) • pack (kin W) := by
     ext x
     have cφ := a.2
-    rw [((Trial.runs (w := w) hε (top_two a.1) cφ).good s0).2.2.2.1, sub_at, add_at, smul_at, smul_at, (oL.lift T _ _).at_, (oW.lift T _ _).at_, oW.kin.at_]; rfl
+    rw [((Trial.runs (w := w) hε (top_two a.1) cφ).good s0).2.2.2.1, sub_at, add_at, smul_at, smul_at, (oL.lift T.toFirm _ _).at_, (oW.lift T.toFirm _ _).at_, oW.kin.at_]; rfl
   -- the three parts
   have t1 : ‖inner ℂ (pack (Trial.lift w (w.b₂ s / 2) (w.b₃ s / 2) (Trial.lift w (w.b₂ s / 2) (w.b₃ s / 2) W))) (pack F)‖ ≤ (w.b₂ s / 2 * h) ^ 2 * (L * M) := by
-    rw [lift_sym T oL b]
+    rw [lift_sym T.toFirm oL b]
     refine (norm_inner_le_norm _ _).trans ?_
     have x1 := (le oW).trans (mul_le_mul_of_nonneg_left hh (by positivity))
     have x2 := (le b).trans (mul_le_mul_of_nonneg_left f1 (by positivity))
@@ -205,11 +205,11 @@ theorem missed [CompleteSpace V] (T : Tame w C G) {ε : ℝ} (hε : ε * ε = 1)
       have e : b' = -(2 * w.q * w.b₃ s / s / 2 / w.pace s) := by simp only [b']; ring
       rw [e, abs_neg, abs_of_nonneg (by positivity)]; gcongr
     have x1 : ‖pack (Trial.lift w a' b' W)‖ ≤ 2 * w.q * w.b₂ s / s / 2 / w.pace s * h * L := by
-      refine (lift_le T oW _ _).trans (mul_le_mul ?_ hh (norm_nonneg _) (by positivity))
+      refine (lift_le T.toFirm oW _ _).trans (mul_le_mul ?_ hh (norm_nonneg _) (by positivity))
       have := mul_le_mul_of_nonneg_right na (by positivity : 0 ≤ 1 + |C|)
       have := mul_le_mul_of_nonneg_right nb H0
       simp only [h]; linarith
-    exact (mul_le_mul x1 ((low_norm T (top_two b.1) b.2).trans f1) (norm_nonneg _) (by positivity)).trans (le_of_eq (by ring))
+    exact (mul_le_mul x1 ((low_norm T.toFirm (top_two b.1) b.2).trans f1) (norm_nonneg _) (by positivity)).trans (le_of_eq (by ring))
   let J := 1 / (2 * w.k * (w.r + 1 - w.q))
   have J0 : 0 ≤ J := by simp only [J]; positivity
   have t3 : ‖inner ℂ (((w.b₁ s : ℝ) : ℂ) • pack (kin W)) (pack F)‖ ≤ w.b₁ s * (n * (1 + J * G)) * (s ^ β) ^ 2 * (L * M) := by

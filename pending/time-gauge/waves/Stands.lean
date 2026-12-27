@@ -35,7 +35,7 @@ theorem all_smooth (hU : ContDiff ℝ ∞ w.U) (a : w.Runs f v ρ) (hf : Sm f) :
   refine ⟨hv, (((c.smul (hv.rate a.dv)).neg.sub hf).sub (push_sm hU hf)).congr fun s h x => ?_⟩
   rw [smul_neg, smul_smul, ← ofReal_mul, pi s h, ofReal_one, one_smul]; abel
 
-theorem level_sm (T : Tame w C G) (hf : Sm f) : Sm fun s => level w C s (f s) :=
+theorem level_sm (T : Firm w C) (hf : Sm f) : Sm fun s => level w C s (f s) :=
   ((shape_fac (T.smooth.add contDiff_const)).smul hf).add ((size_fac (n := n) (pow_fac w.c (-(w.r + 2)))).smul hf.kin)
 
 theorem level_near (h : Near f) : Near fun s => level w C s (f s) :=
@@ -68,7 +68,7 @@ theorem level_neg {f g h : Shape n → V} (hf : ContDiff ℝ 2 f) (hg : ContDiff
   simp only [level, high]; module
 
 /-- **The level of a solution obeys the constraint, up to a disturbance.** -/
-theorem lifted (T : Tame w C G) (a : w.Runs f v ρ) (hf : Sm f) : w.Runs (fun s => level w C s (f s)) (lrate w C f v) (lrest w C f v ρ) := by
+theorem lifted (T : Firm w C) (a : w.Runs f v ρ) (hf : Sm f) : w.Runs (fun s => level w C s (f s)) (lrate w C f v) (lrest w C f v ρ) := by
   obtain ⟨hv, hρ⟩ := all_smooth T.smooth a hf
   have nf : Near f := fun A B h => (a.near A B h).imp fun _ c => ⟨c.1, fun s hs x hx => (c.2 s hs x hx).1⟩
   have nv : Near v := fun A B h => (a.near A B h).imp fun _ c => ⟨c.1, fun s hs x hx => (c.2 s hs x hx).2.2.1⟩
@@ -193,7 +193,7 @@ theorem stands (T : Tame w C G) (a : w.Runs f v ρ) (hf : Sm f) {A m : ℝ} (Q :
     exact ⟨S1.trans h, h1, h2, by simp only [thin]; linarith, h4⟩
   generalize max S₀ 1 = S at S1 big
   let N : ℝ → ℝ := fun s => Real.sqrt (Holds.size w (fun s => level w C s (f s)) (lrate w C f v) s)
-  have R := lifted T a hf
+  have R := lifted T.toFirm a hf
   have nf : ∀ s, 0 < s → HasCompactSupport (f s) := fun s h => (a.good h).1
   have nv : ∀ s, 0 < s → HasCompactSupport (v s) := fun s h => by
     obtain ⟨K, hK, z⟩ := a.near s s h
@@ -208,11 +208,11 @@ theorem stands (T : Tame w C G) (a : w.Runs f v ρ) (hf : Sm f) {A m : ℝ} (Q :
   -- the rate and the disturbance as states
   have eV : ∀ s, 0 < s → pack (lrate w C f v s) = pack (high w C (v s)) + ((thin w s : ℝ) : ℂ) • pack (kin (v s)) - ((al s : ℝ) : ℂ) • (((thin w s : ℝ) : ℂ) • pack (kin (f s))) := fun s h => by
     ext x
-    rw [(R.good h).2.2.1, ← level_pack T (hv.slice h) (nv s h), sub_at, smul_at, smul_at, pack_at (level_top T (hv.slice h)).continuous (level_bounded (nv s h)), pack_at (kin_cont (hf.two h)) (kin_bounded (nf s h)), lrate, la s h]
+    rw [(R.good h).2.2.1, ← level_pack T.toFirm (hv.slice h) (nv s h), sub_at, smul_at, smul_at, pack_at (level_top T.toFirm (hv.slice h)).continuous (level_bounded (nv s h)), pack_at (kin_cont (hf.two h)) (kin_bounded (nf s h)), lrate, la s h]
     push_cast; module
   have eσ : ∀ s, 0 < s → pack (lrest w C f v ρ s) = pack (level w C s (ρ s)) + ((2 * al s : ℝ) : ℂ) • (((thin w s : ℝ) : ℂ) • pack (kin (v s))) - ((be s : ℝ) : ℂ) • (((thin w s : ℝ) : ℂ) • pack (kin (f s))) := fun s h => by
     ext x
-    rw [(R.good h).2.2.2.1, sub_at, add_at, smul_at, smul_at, smul_at, smul_at, pack_at (level_top T (hρ.slice h)).continuous (level_bounded (nρ s h)), pack_at (kin_cont (hf.two h)) (kin_bounded (nf s h)),
+    rw [(R.good h).2.2.2.1, sub_at, add_at, smul_at, smul_at, smul_at, smul_at, pack_at (level_top T.toFirm (hρ.slice h)).continuous (level_bounded (nρ s h)), pack_at (kin_cont (hf.two h)) (kin_bounded (nf s h)),
       pack_at (kin_cont (hv.two h)) (kin_bounded (nv s h)), lrest, la s h]
     simp only [be]; push_cast; module
   have basic : ∀ s, S ≤ s → ‖pack (lrate w C f v s)‖ ≤ N s ∧ ‖pack (level w C s (f s))‖ ≤ 2 * N s ∧ ‖((thin w s : ℝ) : ℂ) • pack (kin (f s))‖ ≤ 2 * N s := fun s h => by
@@ -234,7 +234,7 @@ theorem stands (T : Tame w C G) (a : w.Runs f v ρ) (hf : Sm f) {A m : ℝ} (Q :
       have p0 := (pace_pos (w := w) s0).le
       have P : ∀ p : ℝ, 0 < s ^ p := fun p => Real.rpow_pos_of_pos s0 p
       have pv := parts T s0 th (hv.slice s0) (nv s s0)
-      rw [level_pack T (hv.slice s0) (nv s s0)] at pv
+      rw [level_pack T.toFirm (hv.slice s0) (nv s s0)] at pv
       have z0 : 0 ≤ Holds.size w (fun s => level w C s (f s)) (lrate w C f v) s := le_trans (by positivity) (Holds.size_low R s0 dip)
       have be0 : 0 ≤ be s := by have := al0 s s0; have := pace_pos (w := w) s0; simp only [be]; positivity
       have wk := worked (R := pack (level w C s (ρ s))) (A := A * s ^ (-m)) p0 (al0 s s0) a1 be0 (mul_nonneg g0 (thin0 s0)) (Real.sqrt_nonneg _) (by rw [← eV s s0]; exact b1) b3 pv.1 pv.2.2
@@ -272,7 +272,7 @@ theorem stands (T : Tame w C G) (a : w.Runs f v ρ) (hf : Sm f) {A m : ℝ} (Q :
   have pf := parts T s0 th (hf.slice s0) (nf s s0)
   have pv := parts T s0 th (hv.slice s0) (nv s s0)
   have lv : ‖pack (level w C s (v s))‖ ≤ 3 * M := by
-    have : pack (level w C s (v s)) = pack (lrate w C f v s) + ((al s : ℝ) : ℂ) • (((thin w s : ℝ) : ℂ) • pack (kin (f s))) := by rw [eV s s0, level_pack T (hv.slice s0) (nv s s0)]; abel
+    have : pack (level w C s (v s)) = pack (lrate w C f v s) + ((al s : ℝ) : ℂ) • (((thin w s : ℝ) : ℂ) • pack (kin (f s))) := by rw [eV s s0, level_pack T.toFirm (hv.slice s0) (nv s s0)]; abel
     rw [this]
     refine (norm_add_le _ _).trans ?_
     rw [norm_smul, norm_real, Real.norm_of_nonneg (al0 s s0)]

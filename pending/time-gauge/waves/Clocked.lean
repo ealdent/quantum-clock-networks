@@ -90,7 +90,7 @@ variable {w : World n V} {C G : ℝ} {f v ρ : ℝ → Shape n → V}
     time. The phases of the waves drop out exactly. -/
 theorem matter_later (T : Tame w C G) (ε : ℝ) {s : ℝ} (of : Ok (f s)) (ov : Ok (v s)) (M : V →L[ℂ] V) :
     matter (pack (grow ε f v s)) M = matter (pack (still w ε f v s)) (later w.H (ε * Clock.time w.k w.q s) M) := by
-  have o := still_ok (w := w) (ε := ε) T of ov
+  have o := still_ok (w := w) (ε := ε) T.toFirm of ov
   rw [matter_is, matter_is, inner_is, inner_is]
   refine integral_congr_ae (Eventually.of_forall fun x => ?_)
   simp only
@@ -142,7 +142,7 @@ theorem one_time (T : Tame w C G) (a : w.Runs f v ρ) (hf : Sm f) {A m : ℝ} (Q
     have e : on (1 : V →L[ℂ] V) (pack (still w ε f v t)) = pack (still w ε f v t) := by ext x; rw [on_at]; rfl
     have n : ‖pack (grow ε f v t)‖ = ‖pack (still w ε f v t)‖ := by
       rw [← back (w := w) f v ε t]
-      have o := still_ok (w := w) (ε := ε) T of ov
+      have o := still_ok (w := w) (ε := ε) T.toFirm of ov
       exact Lasts.size_wave (w := w) hε (top_two o.1) o.2 (by linarith)
     simp only [Function.comp, matter_is]
     rw [e, inner_self_eq_norm_sq_to_K, n]; norm_cast
