@@ -6,7 +6,7 @@
 
 $$(B-1)+\sum_e\big(\min(m_e,n_{-e})-1\big).$$
 
-Here $m_e$ clock levels have energy $e$, $n_{-e}$ levels of the rest have energy $-e$, and $B$ counts the energies $e$ that have both. The statement and the route of the proof are Riakhovskiy's, [Zenodo record 24421506](https://zenodo.org/records/24421506). This note adds the formal proof and nothing to the physics. One theorem, [Divisions](Divisions.lean) `classification`, states the result whole: for a physical vector of length one, the admissible divisions up to equivalence correspond one to one to the labels.
+Here $m_e$ clock levels have energy $e$, $n_{-e}$ levels of the rest have energy $-e$, and $B$ counts the energies $e$ that have both. The statement and the route of the proof are Riakhovskiy's, [Zenodo record 24421506](https://zenodo.org/records/24421506). This note adds the formal proof and nothing to the physics. One theorem, [Divisions](Divisions.lean) `classification`, states the result whole: for a physical vector of length one, the admissible divisions up to equivalence correspond one to one to the labels. They are all equivalent exactly when the number above is zero ([Unique](Unique.lean) `unique_iff`).
 
 Part of [Which part of a quantum clock fixes the history?](../README.md)
 
@@ -45,6 +45,10 @@ Another division is the first one moved by a unitary $W$. Riakhovskiy calls it a
 | Equivalent divisions have the same label, and divisions with the same label are equivalent. | `label_eq`, `equivalent_of_label` |
 | Every label belongs to an admissible division. | `label_reached` |
 | **For a physical vector of length one: every admissible division has exactly one label, two divisions are equivalent exactly when their labels agree, every label belongs to a division, and the labels span a flat set of dimension $(B-1)+\sum_e(r_e-1)$.** | `classification` |
+| The relation between divisions is reflexive, symmetric and transitive. A division moved by separate changes of basis of clock and rest is equivalent to the division before the move. | [Unique](Unique.lean) `refl`, `symm`, `trans`, `product` |
+| Two divisions moved by symmetries $M_1$ and $M_2$ of the constraint are equivalent exactly when a unitary of the clock times a unitary of the rest, each commuting with its own energy, carries $M_1^\dagger\Omega$ to $M_2^\dagger\Omega$ times a phase. | `orbit_iff` |
+| **All admissible divisions are equivalent exactly when the count is zero.** With a count of one or more, and so with two shared energies, two admissible divisions are not equivalent. | `unique_iff`, `ambiguous`, `two_blocks` |
+| The count is zero exactly when clock and rest share one energy at most and one of the two has a single level there. | `count_zero_iff` |
 
 ## What the count measures
 
@@ -64,7 +68,9 @@ The steps are about two kinds of objects. [Splits](Splits.lean) is about operato
 
 > **`classification`.** Every admissible division has exactly one label. Two divisions are equivalent exactly when their labels agree. Every label belongs to an admissible division. The labels span a flat set of dimension $(B-1)+\sum_e(r_e-1)$.
 
-Riakhovskiy states the equivalence as "unitaries preserving $C$, $\tau_0$ and $\Omega$ up to a phase", and the proof says that "the inequivalent splits correspond to orbits of unit vectors" of the physical space under the unitaries of clock and rest that commute with $C$. Those are the vectors $M^\dagger\Omega$ in the first division. The definition here speaks of the two divisions themselves. It is this note's reading of the source. `label_eq` and `equivalent_of_label` show that it gives the same classes as the orbits.
+Riakhovskiy states the equivalence as "unitaries preserving $C$, $\tau_0$ and $\Omega$ up to a phase", and the proof says that "the inequivalent splits correspond to orbits of unit vectors" of the physical space under the unitaries of clock and rest that commute with $C$. Those are the vectors $M^\dagger\Omega$ in the first division. The definition here speaks of the two divisions themselves. It is this note's reading of the source. [Unique](Unique.lean) `orbit_iff` shows that it gives the classes of the source's proof. Let two divisions be moved by symmetries $M_1$ and $M_2$ of the constraint. They are equivalent exactly when a unitary of the clock times a unitary of the rest, each commuting with its own energy, carries $M_1^\dagger\Omega$ to $M_2^\dagger\Omega$ times a phase. The relation is reflexive, symmetric and transitive (`refl`, `symm`, `trans`).
+
+Read word for word, the source's phrase could also ask that the unitary keep the first division, which is to say that it be a product. That reading does not give the source's count. Take the example with two levels and a vector with weight on both. The unitaries that commute with the constraint have six dimensions and the products among them three. The products that keep the vector up to a phase act as a number on each eigenspace of the constraint, so they identify nothing further. That leaves a family of three dimensions, where the source counts one. This paragraph is argued by hand.
 
 The proof only puts earlier statements together. By `admissible`, $W=M\,(u\otimes v)$. The vector $M^\dagger\Omega$ is physical and of length one, so it is made of blocks (`physical_iff`) and has a label (`label`). By `local_iff` the unitaries of the blocks are a unitary of the clock and one of the rest, and these go into $M$. If $U$ makes two divisions equivalent, $M_2^\dagger UM_1$ is a unitary of the clock times one of the rest and commutes with $C$. By `product_iff` each factor commutes with its own energy, so it acts block by block and keeps the label. For the third part, `reach_pairs` gives a symmetry that carries the vector with a given label to $\Omega$.
 
@@ -81,7 +87,7 @@ The first fact also gives step 1. Put the two physical vectors beside the basis 
 
 ## The example with two levels
 
-Give the clock the levels $0$ and $1$ and the rest the levels $0$ and $-1$. The blocks are $|00\rangle$ and $|11\rangle$ with one level each, so $B=2$, $r_e=1$ and the count is one. A label is the pair of weights. The vector $\tfrac35|00\rangle+\tfrac45|11\rangle$ of the [spectrum](../spectrum/README.md) note has the label $(9/25,\,16/25)$ and $|00\rangle$ has $(1,0)$. The unitary of [Commutant](../spectrum/Commutant.lean) `freezes` carries the first to the second and commutes with the constraint, so it is a change of division. The weights of block $00$ are $9/25$ and $1$. By `weight_eq` no symmetry that respects the division changes a weight, in line with `not_local`. In the terms of `classification`, taken by hand for this example: for the first vector the first division has the label $(9/25,\,16/25)$, and the division moved by the inverse of that unitary has the label $(1,0)$. The labels differ, so no symmetry of the constraint that keeps the vector carries one division to the other.
+Give the clock the levels $0$ and $1$ and the rest the levels $0$ and $-1$. The blocks are $|00\rangle$ and $|11\rangle$ with one level each, so $B=2$, $r_e=1$ and the count is one. A label is the pair of weights. The vector $\tfrac35|00\rangle+\tfrac45|11\rangle$ of the [spectrum](../spectrum/README.md) note has the label $(9/25,\,16/25)$ and $|00\rangle$ has $(1,0)$. The unitary of [Commutant](../spectrum/Commutant.lean) `freezes` carries the first to the second and commutes with the constraint, so it is a change of division. The weights of block $00$ are $9/25$ and $1$. By `weight_eq` no symmetry that respects the division changes a weight, in line with `not_local`. In the terms of `classification`, taken by hand for this example: for the first vector the first division has the label $(9/25,\,16/25)$, and the division moved by the inverse of that unitary has the label $(1,0)$. The labels differ, so no symmetry of the constraint that keeps the vector carries one division to the other. The count is one, so by [Unique](Unique.lean) `ambiguous` every physical vector of length one has two admissible divisions that are not equivalent.
 
 ## Checks
 
@@ -95,18 +101,20 @@ Give the clock the levels $0$ and $1$ and the rest the levels $0$ and $-1$. The 
 ## What this does and does not show
 
 - It confirms Lemma 1 and Proposition 1 of Riakhovskiy's note in the forms of the table. The note is a preprint on Zenodo and is not peer reviewed. The check covers its mathematics for two parts in finite dimension, which is the case the note treats.
-- One theorem, `classification`, says that divisions up to equivalence correspond to labels. It joins the rows about operators on pairs of levels with the rows about matrices of coefficients. It holds for every physical vector of length one, with no condition that the vector be generic.
+- One theorem, `classification`, says that divisions up to equivalence correspond to labels. It joins the rows about operators on pairs of levels with the rows about matrices of coefficients. It holds for every physical vector of length one, with no condition that the vector be generic. All admissible divisions are equivalent exactly when the count is zero (`unique_iff`).
+- Which divisions count as the same is this note's reading of one phrase of the source. `orbit_iff` shows that the reading agrees with the orbits named in the source's proof. That the other reading of the phrase gives another count is argued by hand.
 - In [Kernel](Kernel.lean), in `reach` and in `classification` the energies are diagonal, with levels grouped by energy. A Hermitian operator has such a basis by the spectral theorem. That step is not restated. `admissible` holds for any Hermitian $H_c$ and $H_r$, and `product_iff` for any matrices.
 - The dimension is that of the flat set spanned by the labels. That vectors near one another have labels near one another, and the reverse, is not formalized. The check script counts the directions along a typical orbit instead, and the two agree.
 - Riakhovskiy's remark that the rest changes relative to the clock only if two blocks carry weight is not formalized. Only its use is: two blocks give a count of at least one.
 - The spectra of the two parts are held fixed, as in the source. The [spectrum](../spectrum/README.md) note has six levels that split into clock and rest in two ways with different spectra (`two_ways`). Such divisions are not counted.
-- No dial is given here. With a dial whose readings the clock energy connects, a frame that keeps the dial and the form of the constraint is a change on the clock times one change on the rest. That is the [uniqueness theorem](../rigidity/README.md). Such a frame leaves the division where it is, so the family of this note does not arise. Riakhovskiy lists fixing the meaning of the clock's observables as one way to remove the freedom.
+- No dial is given here. With a dial whose readings the clock energy connects, a frame that keeps the dial and the form of the constraint is a change on the clock times one change on the rest. That is the [uniqueness theorem](../rigidity/README.md). Such a frame leaves the division where it is ([Unique](Unique.lean) `product`), so the family of this note does not arise. Riakhovskiy lists fixing the meaning of the clock's observables as one way to remove the freedom.
 
 ## Files
 
 | File | Contents |
 |---|---|
 | [Divisions.lean](Divisions.lean) | 17 audited declarations. The joined theorem: divisions up to equivalence are the labels. Imports Splits and Kernel. |
+| [Unique.lean](Unique.lean) | 11 audited declarations. When the division is unique, and that the classes are the orbits of the source. Imports Divisions. |
 | [Splits.lean](Splits.lean) | 9 audited declarations. Which divisions keep the constraint, and that their unitaries reach every physical vector. Imports Gram. |
 | [Kernel.lean](Kernel.lean) | 8 audited declarations. From the constraint to blocks. Imports Orbits. |
 | [Gram.lean](Gram.lean) | 5 audited declarations. Equal products $AA^\dagger$ differ by a unitary. |
