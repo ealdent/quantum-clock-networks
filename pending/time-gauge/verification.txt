@@ -1482,6 +1482,117 @@ Lean --trust=0 -DwarningAsError=true
 'Explicit.sums' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Explicit.ours' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+[forever/Bracket.lean]
+'Bracket.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bracket.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bracket.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bracket.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bracket.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[forever/Comoving.lean]
+'Comoving.grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comoving.carried' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comoving.rest_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comoving.mean_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[forever/Carries.lean]
+'Carries.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carries.sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carries.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[forever/Pairs.lean]
+'Pairs.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pairs.swap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pairs.br_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pairs.br_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pairs.wave_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pairs.br_d_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pairs.br_n_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[forever/Throng.lean]
+'Throng.br_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Throng.all_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Throng.on_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[forever/Rooted.lean]
+'Rooted.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rooted.root_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rooted.with_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rooted.adds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[forever/Radix.lean]
+'Radix.exists_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[forever/Onward.lean]
+'Onward.wave_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onward.Sky.Holds.same_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onward.Sky.Holds.Q_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onward.Sky.Holds.has_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[forever/Holding.lean]
+'Holding.stays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holding.moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holding.untouched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holding.part_still' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[forever/Sums.lean]
+'Sums.added' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sums.one_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sums.all_waves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sums.better' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[forever/Settles.lean]
+'Settles.late_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settles.settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[forever/Shares.lean]
+'Shares.limit_of_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shares.from_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shares.one_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[forever/Covers.lean]
+'Covers.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Covers.wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Covers.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Covers.matter' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[forever/Possible.lean]
+'Possible.Ψ_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Possible.holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Possible.coupling_is' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[late/Reach.lean]
+'Reach.u_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reach.bounded_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reach.damped' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[late/Logarithm.lean]
+'Logarithm.quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Logarithm.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Logarithm.grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Logarithm.no_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Logarithm.width_is' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Logarithm.energy_is' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[late/Calm.lean]
+'Calm.explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calm.steady' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calm.same_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calm.differs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calm.stops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Calm.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[late/Between.lean]
+'Between.through_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Between.as_if_alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Between.energy_is' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Between.still_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Between.tie_stops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Between.tie_is' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Between.tie_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Between.mean_is' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Between.counted' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 [gauge/check.py]
 one-tick laws on three readings: 46656 pairs, 18144 related by a frame, always exactly the pairs with conjugate loop products
 laws with trivial loop product carried to the law that does nothing: 36
@@ -2044,4 +2155,55 @@ Our universe: k = 3.67e+42 per cubic metre.
   one over the entropy of the horizon: 3.0e-123
 PASS: floating-point calculations.
 
-PASS: 156 Lean files, 1169 standard-only axiom reports, 21 exact calculation scripts, 9 floating-point scripts.
+[forever/numerics.py]
+1. The whole constraint, one wave per unit of volume
+weak waves
+   volume   s|Kg|/|g| growing  shrinking   if all added up   matter, turned back: growing        shrinking          balance
+     1.44       0.0015           0.0015         0.0032         -0.3298 +0.0624i     -0.1286 -0.3544i    -6e-15
+     2.08       0.0032           0.0032         0.0070         -0.3259 +0.0668i     -0.1266 -0.3550i    -1e-14
+     3.00       0.0040           0.0039         0.0113         -0.3271 +0.0608i     -0.1302 -0.3543i    -2e-14
+     4.33       0.0040           0.0038         0.0160         -0.3240 +0.0642i     -0.1284 -0.3549i    -4e-14
+     6.24       0.0037           0.0034         0.0212         -0.3248 +0.0592i     -0.1313 -0.3544i    -6e-14
+     9.00       0.0033           0.0029         0.0270         -0.3241 +0.0625i     -0.1294 -0.3547i    -9e-14
+stronger waves
+   volume   s|Kg|/|g| growing  shrinking   if all added up   matter, turned back: growing        shrinking          balance
+     1.44       0.0106           0.0103         0.0126         +0.3397 -0.0917i     +0.0431 -0.0030i    +7e-16
+     2.08       0.0243           0.0237         0.0287         +0.3405 -0.0896i     +0.0474 +0.0103i    +2e-16
+     3.00       0.0320           0.0312         0.0474         +0.3402 -0.0913i     +0.0377 +0.0008i    -2e-15
+     4.33       0.0343           0.0335         0.0683         +0.3407 -0.0883i     +0.0419 +0.0133i    -1e-14
+     6.24       0.0331           0.0323         0.0917         +0.3402 -0.0914i     +0.0299 +0.0068i    -2e-14
+     9.00       0.0303           0.0295         0.1184         +0.3407 -0.0884i     +0.0388 +0.0111i    -3e-14
+
+2. How short the waves may be in our universe (estimates for a field like that of electrons)
+   now, with the energy of empty space: Hubble length 1.7e+26 m, coupling below one for wavelengths above 6.4e+02 m (no assumption on the waves), 5.9e-04 m (waves that follow the expansion slowly)
+      in Hubble lengths: 3.8e-24 and 3.6e-30
+   inflation at 10^13 GeV: Hubble length 2.0e-29 m, coupling below one for wavelengths above 7.1e-31 m (no assumption on the waves), 2.0e-31 m (waves that follow the expansion slowly)
+      in Hubble lengths: 3.6e-02 and 1.0e-02
+ok
+
+[late/check.py]
+1. The equations, in exact arithmetic
+   the energy (P k^2 + Q x^2)/2 and its square give the equations for the two coefficients: ok
+   the energy of the wave itself is the same in both variables, and the usual one is another: ok
+
+2. The correction to the mean square of the wave, step by step
+   the solution in print (equations 150, 155 and 158) solves the usual equations: ok
+   size since start    usual variable, three starts        the amplitude itself, three starts
+           10          +4.9097    +3.2568    +7.2746         +0.86715   -0.78577   +3.23204
+          100          +9.5463    +7.8942   +11.9105         +0.86830   -0.78383   +3.23248
+         1000         +14.1518   +12.4997   +16.5160         +0.86830   -0.78383   +3.23248
+        10000         +18.7570   +17.1049   +21.1212         +0.86830   -0.78383   +3.23248
+   the usual one grows by 2 log 10 = 4.6052 for every factor of ten, as in equation 158; the other one stops: ok
+
+3. The start that does not swing in the far past, in exact arithmetic
+   the correction is -3/4 at six times from -1000 to -1/1000, in units of kappa H^2/k^3: ok
+   the same solution followed step by step from -10 to -0.01: ok
+
+4. Two waves, with the terms of the squared energy that tie them
+   the equation for the tie, and for one wave beside another, in exact arithmetic: ok
+   the mean square of a wave beside another one is the same as alone, if the mean energy of the other is taken out: ok
+   the squares of two waves vary together by (a^2+3ab+b^2)/(2ab(a+b)^3) at late times, 0.1243 for the last pair: ok
+   with the mean energy of the wave itself counted with the background, -3/4 becomes -1/2 at all times: ok
+ok
+
+PASS: 174 Lean files, 1244 standard-only axiom reports, 21 exact calculation scripts, 11 floating-point scripts.
