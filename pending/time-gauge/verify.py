@@ -161,6 +161,7 @@ EXPECTED = {
     "endless/Matter.lean": 4,
     "endless/Toll.lean": 7,
     "endless/Endless.lean": 6,
+    "endless/Sea.lean": 4,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -279,6 +280,7 @@ IMPORTS = {
     "endless/Matter.lean": ("endless/Ahead.lean",),
     "endless/Toll.lean": ("endless/Matter.lean",),
     "endless/Endless.lean": ("endless/Joint.lean", "endless/Toll.lean"),
+    "endless/Sea.lean": ("endless/Endless.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

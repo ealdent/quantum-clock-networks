@@ -12,14 +12,14 @@ variable {w : Sky} {h p : ℕ → Module.End ℂ F} {H : F →L[ℂ] F} {N : ℕ
 
 /-- **A solution x of the constraint, with its rate y.** Between the entries of wave n
     and wave n+1 the constraint contains the first n+1 waves. The energies can be
-    applied to x, and depend continuously on the size. At the size at which a
-    wave enters, x is in the bell curve of this wave. A further disturbance r is allowed. -/
+    applied to x, and depend continuously on the size. A wave that has not entered
+    is in its bell curve. A further disturbance r is allowed. -/
 structure Solves (w : Sky) (h p : ℕ → Module.End ℂ F) (H : F →L[ℂ] F) (N : ℕ) (x y r : ℝ → F) : Prop where
   cx : ContinuousOn x (Set.Ici (w.S 0))
   cy : ContinuousOn y (Set.Ici (w.S 0))
   ch : ∀ j < N, ContinuousOn (fun s => (h j ^ 2) (x s)) (Set.Ici (w.S 0))
   cp : ∀ j < N, ContinuousOn (fun s => (p j ^ 2) (x s)) (Set.Ici (w.S 0))
-  enter : ∀ j < N, 0 < j → Bell (h j) (p j) (w.z j (w.S j)) (x (w.S j))
+  enter : ∀ j < N, 0 < j → ∀ s ∈ Set.Icc (w.S 0) (w.S j), Bell (h j) (p j) (w.z j (w.S j)) (x s)
   dx : ∀ n < N, ∀ s ∈ Set.Ioo (w.S n) (w.S (n + 1)), HasDerivAt x (((w.pace s : ℝ) : ℂ) • y s) s
   dy : ∀ n < N, ∀ s ∈ Set.Ioo (w.S n) (w.S (n + 1)), HasDerivAt y (-(((w.pace s : ℝ) : ℂ) • (x s + full w h p H (n + 1) s (x s) + r s))) s
 
@@ -273,7 +273,7 @@ theorem enters (st : Stage h p H N) (tr : Rest w h p H N g) (so : Solves w h p H
   have f : ∀ x, full w h p H (n + 1 + 1) s x = full w h p H (n + 1) s x + a x := fun x => by
     rw [full_at, full_at, Finset.sum_range_succ, ← ha]; abel
   have b : Bell (h (n + 1)) (p (n + 1)) (w.z (n + 1) s) (x s - wave w g s) := by
-    have b1 := so.enter (n + 1) hn n.succ_pos
+    have b1 := so.enter (n + 1) hn n.succ_pos s ⟨S0, le_rfl⟩
     have b2 := bg.smul (spin w s)
     rw [Bell] at b1 b2 ⊢
     rw [map_sub, map_sub, wave, b1, b2, smul_sub]
