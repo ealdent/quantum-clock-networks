@@ -35,6 +35,7 @@ function photoExperiment() {
 const reviewLabels = {
   review:"Findings", clocks:"Clocks", signals:"Signals", mixed:"Noisy signals", programming:"Detector proof",
   frames:"Which reading came first?", readers:"Two readers", binary:"Recording a bit",
+  qubit:"One qubit", orbit:"One Hamiltonian", stationary:"Who supplies the date?",
   size:"A common time", paths:"Choosing signals", problems:"Earlier problems", passage:"Passage test", contact:"Shared link",
   relay:"Fresh questions", pairing:"Independent sources", return:"Read again",
   carrier:"Source memory", links:"Two-bit test", pulses:"Reversible switches", visibility:"Which clocks work?",
@@ -228,6 +229,7 @@ function inquiryMap() {
     <p><strong>${link("emergence/743","Can a clock make the order permanent?")}</strong> Try writing two copies of an early or late reading. Undo one, then both. A new test separates a preassigned order from a reversible record, with a ${link("emergence/747","stationary counterexample")} to a stronger claim about the origin of time. Then ${link("emergence/748","try a local command")} with no external schedule.</p>
     <div class="scope"><h3>What appears new here?</h3>
     <ul>
+      <li>${link("case/path-capacity/17","Does the clock supply the date?")} A sender can encode more than a bit with three dates at a cost of 1.5 radians. A ${link("review/stationary","stationary pair")} can supply at most 0.93547 bits to the displayed precision when every reading counts. ${link("case/path-capacity/20","Try leaving out failures.")}</li>
       <li>${link("review/size","Can three energies share a time?")} A wave equation with no external time can give different answers depending on the background. ${link("case/time-gauge/26","One fixed measurement")} can expose a failure even if the proposed clock can run at any rate. ${link("case/time-gauge/30","Compare a shared coin with two independent coins.")}</li>
       <li>${link("case/time-gauge/1","Which reading was in the middle?")} For a short stretch of a common evolution law, the interactions between two fixed parts can reveal the order of undated readings. This uses information about their transformations that a lone clock display does not give.</li>
       <li>${link("case/programmable-measurements/1","One detector, many settings.")} The dimension needed to store a measurement setting grows with a sharp exponent. For a binary projection it is the product of the two ranks. ${link("case/programmable-measurements/5","Vary the number of labels")} or ${link("case/programmable-measurements/6","try the trine test")}.</li>
@@ -259,7 +261,7 @@ const crossLinks = {
   "jt-capacity":["jt-classical","curve-information","dimension"],
   "curve-information":["jt-capacity","time","direction","path-capacity"],
   "clock-record-time":["clock-emergence","internal-observer","observer-arrow","time"],
-  "path-capacity":["review/orbit","review/qubit","review/paths","curve-information","dimension","time","signal-information"],
+  "path-capacity":["review/stationary","review/orbit","review/qubit","review/paths","curve-information","dimension","time","signal-information"],
   "time-gauge":["review/size","review/frames","clock-record-time","clock-emergence","jt-clock-review","time"],
   "programmable-measurements":["review/programming","review/problems","dimension"],
   "signal-information":["review/signals","review/mixed","curve-information","path-capacity"]

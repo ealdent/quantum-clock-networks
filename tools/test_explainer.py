@@ -563,6 +563,93 @@ def energy_and_signal_labs(page):
     print("PASS: size evolution, shared and independent flips, three-signal capacity", flush=True)
 
 
+def stationary_lab(page):
+    """Compare the optimum to two endpoint states and test the success boundary by minors."""
+    find = page.locator
+    url = page.url.split("#")[0]
+    page.goto(url+"#overview")
+    find(".opening a[href='#case/path-capacity/17']").click()
+    expect(find("#pairLimit")).to_have_text("0.935475 bits")
+    def check(l, invariant=False):
+        def entropy(z):
+            return -sum(p*math.log2(p) for p in (z,1-z) if p>0)
+        def score(key):
+            return float(find("#pair"+key).inner_text().split()[0])
+        assert abs(score("L")-l)<1e-6
+        # The dephased endpoint pair has determinant (L/π)². The sender's
+        # endpoint Gram matrix has eigenvalues (1 ± cos L)/2.
+        x = 2*(l/math.pi)**2/(1+math.sqrt(max(0,1-4*(l/math.pi)**2)))
+        b = 0 if invariant else entropy(x)
+        a = entropy((1-math.cos(l))/2)
+        assert abs(score("Limit")-b)<1e-6 and abs(score("Free")-a)<1e-6
+        assert a+1e-10>=b
+        assert find(".orbit-chart circle").count()==2
+        for i,val in enumerate((a,b)):
+            dot = find(".orbit-chart circle").nth(i)
+            assert abs(float(dot.get_attribute("cy"))-(174-158*val))<1e-6
+    for key,l in [("half",math.pi/4),("one",1),("sample",1.5),("full",math.pi/2)]:
+        find(f'[data-pair="{key}"]').click()
+        check(l)
+    expect(find("#pairVerdict")).to_contain_text("full bit")
+    find("#pairRule").select_option("invariant")
+    check(math.pi/2,True)
+    expect(find("#pairVerdict")).to_contain_text("cannot supply")
+    find("#pairRule").select_option("free")
+    for l in (0,.247,1.171,1.5):
+        find("#pairBudget").fill(str(l))
+        check(l)
+    def fits():
+        for width in (320,390,820,990,1440):
+            page.set_viewport_size({"width":width,"height":900})
+            assert find(".reading-lab").evaluate("el=>el.scrollWidth<=el.clientWidth+1"),width
+    fits()
+    find(".reading-lab a[href='#review/stationary']").click()
+    expect(find(".manuscript math").first).to_be_visible()
+    find(".manuscript a[href='#proof/RemoteTime.maximum']").first.click()
+    expect(find("#detail h1")).to_have_text("RemoteTime.maximum")
+    page.goto(url+"#case/path-capacity/20")
+    expect(find("#filterBest")).to_have_text("57.662949%")
+    expect(find("#filterVerdict")).to_contain_text("impossible")
+    find("#filterKeep").fill("57")
+    expect(find("#filterVerdict")).to_have_text("Keeping 57% is possible")
+    find("#filterKeep").fill("0")
+    expect(find("#filterVerdict")).to_contain_text("Nothing")
+    find("#filterKeep").fill("100")
+    def check_limit(t,p):
+        import cmath
+        # Form the physical residual M - rate * average without rephasing.
+        e = [-2.,0.,2.]
+        v = [9/32,7/16,9/32]
+        w = [(1-p)/2,p,(1-p)/2]
+        avg = [[sum(m*math.sqrt(v[i]*v[j])*cmath.exp(-1j*(e[i]-e[j])*k*t/2)
+                    for k,m in enumerate(w)) for j in range(3)] for i in range(3)]
+        def psd(q):
+            r = [[(v[i] if i==j else 0)-q*avg[i][j] for j in range(3)] for i in range(3)]
+            minors = [r[i][i].real for i in range(3)]
+            minors += [(r[i][i]*r[j][j]).real-abs(r[i][j])**2 for i in range(3) for j in range(i)]
+            det = sum(r[0][i]*(r[1][(i+1)%3]*r[2][(i+2)%3]-r[1][(i+2)%3]*r[2][(i+1)%3])
+                      for i in range(3))
+            return min(*minors,det.real)>=-1e-14
+        rate = float(find("#filterBest").inner_text().strip("%"))/100
+        miss = float(find("#filterMiss").inner_text().strip("%"))/100
+        assert abs(rate+miss-1)<1e-8
+        assert psd(rate-1e-6) and not psd(rate+1e-6),(t,p,rate)
+        assert ("impossible" in find("#filterVerdict").inner_text())==(rate<.9999999)
+    for key,t,p in [("thirds",2*math.pi/3,1/3),("repeat",math.pi,1/3),
+                    ("pair",1,0),("example",1,1/8)]:
+        find(f'[data-trial="{key}"]').click()
+        check_limit(t,p)
+    for t,p in [(0,.4),(.75,.55),(2.841,.11),(1,1)]:
+        find("#filterTime").fill(str(t))
+        find("#filterPrior").fill(str(p))
+        check_limit(t,p)
+    find(".reading-lab details summary").click()
+    fits()
+    find(".reading-lab a[href='#proof/RemoteTime.Example.exact_rate']").click()
+    expect(find("#detail h1")).to_have_text("RemoteTime.Example.exact_rate")
+    print("PASS: stationary optimum, energy rule, phase cancellation, failure threshold and proof links", flush=True)
+
+
 def orbit_lab(page):
     """Recompute the spectrum from the time-domain matrix independently of the JS roots."""
     find = page.locator
@@ -773,6 +860,7 @@ def reading_studies(page):
     energy_and_signal_labs(page)
     qubit_path_lab(page)
     orbit_lab(page)
+    stationary_lab(page)
     page.goto(url+"#note/signal-information/README.md")
     expect(find("#detail .module-scope")).to_contain_text("three states")
     print(f"PASS: {len(groups)} study pages, three-reading thresholds and source correction", flush=True)

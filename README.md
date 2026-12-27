@@ -8,6 +8,8 @@ Working drafts by [Jason Adams](https://github.com/ealdent) on quantum networks,
 
 ## Can a clock reveal a history?
 
+**[Who supplies the date?](explainer/index.html#case/path-capacity/17)** A sender can encode just over a bit using three dates on one orbit of length 1.5 radians. At the same cost [measuring only a partner in a stationary pair](studies/frontiers/STATIONARY_ORBIT.md) can supply at most about 0.93547 bits on pure orbits if every reading counts. [See what happens when failures are hidden](explainer/index.html#case/path-capacity/20).
+
 **[Can two people rule out a stationary explanation?](explainer/index.html#review/links)** Let them mark every connection that carries information from a clock delivery to a later meter delivery. With just two bits each on two links they can force every stationary input at the handoff to predict equal agreement rates where independent clock and meter pairs predict 75% and 25%. This assumes the handoff, calibrated controls and no bypass. [Read the proof](studies/frontiers/LINK_RECORDS.md) · [Check the Lean results](studies/formal/README.md#independent-interventions).
 
 For an earlier inference problem, try the [three-lab experiment](explainer/index.html#overview). Hide the dial and every ranking fits. Restore one bit of dial information and a unique ranking can appear, even in equilibrium. The [counterexample](explainer/index.html#case/clock-emergence/1) identifies exactly where the ordering information entered. It leaves open whether measurement can generate time.

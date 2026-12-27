@@ -10,6 +10,8 @@ const readingLabs = {
   "case/clock-record-time/3": binaryLab,
   "case/path-capacity/2": signalsLab,
   "case/path-capacity/11": orbitLab,
+  "case/path-capacity/17": stationaryLab,
+  "case/path-capacity/20": selectionLab,
   "case/path-capacity/5": area=>qubitLab(area,false),
   "case/path-capacity/6": area=>qubitLab(area,true),
   "case/programmable-measurements/5": detectorLab,
@@ -128,7 +130,7 @@ function sectorLab(area) {
         <input type="range" id="sectorScore" min="25" max="100" step="any" value="100" aria-describedby="sectorScope"></label>
       <div>Best remaining match <output id="sectorKeep"></output></div>
     </div>
-    <div class="reading-actions">
+    <div class="reading-actions orbit-presets">
       <button type="button" data-pair="25">Preserve every match</button>
       <button type="button" data-pair="list">Match the list’s ceiling</button>
       <button type="button" data-pair="100">Perfect reading</button>
@@ -240,6 +242,157 @@ function signalsLab(area) {
   update();
 }
 
+// Both curves use an angular budget with orthogonality at π/2. The
+// sender uses a qubit, the stationary comparison allows any finite dimension.
+function stationaryLab(area) {
+  area.innerHTML=`<p class="kicker">All outcomes count · Pure signals</p>
+    <h2 id="pairTitle">Who chooses the time?</h2>
+    <p>A sender can choose when to stop a two-level clock. A second team tries to do as well by reading only the partner of a signal in a stationary pair. They may use as many levels as they like. Give both teams the same limit on how far the state can move.</p>
+    <div class="reading-controls">
+      <label>Maximum angle traveled <output id="pairL" for="pairBudget"></output>
+        <input type="range" id="pairBudget" min="0" max="${Math.PI/2}" step="any" value="1.5"></label>
+      <label>What can the partner reader detect?
+        <select id="pairRule"><option value="free">Energy and relative phase</option>
+        <option value="invariant">Only within each energy</option></select></label>
+    </div>
+    <div class="reading-actions orbit-presets">
+      <button type="button" data-pair="half">π/4</button>
+      <button type="button" data-pair="one">1 radian</button>
+      <button type="button" data-pair="sample">1.5 radians</button>
+      <button type="button" data-pair="full">π/2</button>
+    </div>
+    <div class="orbit-key">
+      <div>Sender · Two levels<strong id="pairFree"></strong></div>
+      <div>Partner · Any size<strong id="pairLimit"></strong></div>
+    </div>
+    <svg class="orbit-chart" viewBox="0 0 384 209" role="img" aria-labelledby="pairCaption"></svg>
+    <p class="caption" id="pairCaption">Maximum information in bits against angular budget in radians. The dots show the two scores at the selected budget. Both assume a receiver who can compare phases.</p>
+    <div class="reading-result" aria-live="polite"><strong id="pairVerdict"></strong><p id="pairHow"></p></div>
+    <p class="caption">The score is Holevo information, relevant to communication over many uses. At 1.5 radians a sender with a third level does better still. The graph stops at π/2, the last budget covered by the stationary optimum.</p>
+    <div class="resource-links">${link("review/stationary","How the proof works")}${link("proof/RemoteTime.maximum","Optimum in Lean")}${link("proof/RemoteTime.equality","Which signals tie?")}${link("proof/RemoteTime.silent","Reader without a phase reference")}${link("case/path-capacity/11","Give the sender a third level")}${link("case/path-capacity/20","What if failures go missing?")}</div>`;
+  const get=id=>area.querySelector("#"+id), angle=get("pairBudget"), rule=get("pairRule");
+  const settings={half:Math.PI/4,one:1,sample:1.5,full:Math.PI/2};
+  const bits=q=>q>0&&q<1?-q*Math.log2(q)-(1-q)*Math.log2(1-q):0;
+  const population=l=>(1-Math.sqrt(Math.max(0,1-(2*l/Math.PI)**2)))/2;
+  const sender=l=>bits(Math.sin(l/2)**2);
+  const partner=l=>rule.value==="free"?bits(population(l)):0;
+  const x=l=>43+325*l/settings.full, y=i=>174-158*i;
+  const path=f=>Array.from({length:101},(_,i)=>{
+    const l=i*settings.full/100;
+    return (i?"L":"M")+x(l).toFixed(3)+" "+y(f(l)).toFixed(3);
+  }).join("");
+  function draw() {
+    const L=Math.abs(+angle.value-settings.full)<1e-12?settings.full:+angle.value;
+    const a=sender(L), b=partner(L), q=population(L);
+    const invisible=rule.value==="invariant";
+    for(const k of area.querySelectorAll("[data-pair]"))
+      k.setAttribute("aria-pressed",Math.abs(L-settings[k.dataset.pair])<1e-12);
+    get("pairL").textContent=labNumber(L,6)+(L===1?" radian":" radians");
+    angle.setAttribute("aria-valuetext",get("pairL").textContent);
+    get("pairFree").textContent=a.toFixed(6)+" bits";
+    get("pairLimit").textContent=b.toFixed(6)+" bits";
+    area.querySelector("svg").innerHTML=`
+      <g fill="currentColor" font-size="13" text-anchor="end">
+        ${[0,.25,.5,.75,1].map(v=>`<path d="M43 ${y(v)}h325" stroke="#bfcebf" stroke-width="0.8"/>
+          <text x="36" y="${y(v)+4}">${v}</text>`).join("")}
+      </g>
+      <g fill="currentColor" font-size="13" text-anchor="middle">
+        ${["0","π/8","π/4","3π/8","π/2"].map((t,i)=>`<text x="${x(i*Math.PI/8)}" y="198">${t}</text>`).join("")}
+      </g>
+      <path d="M${x(L)} 16V174" stroke="currentColor" stroke-dasharray="3 3"/>
+      <path d="${path(sender)}" fill="none" stroke="var(--rust)" stroke-width="2.6"/>
+      <path d="${path(partner)}" fill="none" stroke="var(--sea)" stroke-width="2.6" stroke-dasharray="6 3"/>
+      <circle cx="${x(L)}" cy="${y(a)}" r="6.4" stroke="var(--panel)" fill="var(--rust)"/>
+      <circle cx="${x(L)}" cy="${y(b)}" r="4.2" stroke="var(--panel)" fill="var(--sea)"/>`;
+    get("pairVerdict").textContent=L===0?"Both signals stand still":
+      invisible?"The partner cannot supply any changing pure signal":
+      L===settings.full?"Both can now carry a full bit":
+      a-b<5e-7?"The difference is below the displayed precision":
+      "The sender gains "+labNumber(a-b,6)+" bits";
+    get("pairHow").textContent=L===0?"With no spread in energy, the physical state stays the same for every date.":
+      invisible?"Each reading must leave the signal stationary. This rules out a changing pure orbit, even if the whole pair is entangled. Joint measurements on both parts obey a different rule.":
+      "The best partner uses two energies and gives the start or end with equal chance. The phase turns by π. The two energy populations are "+
+      labNumber(q*100,4)+"% and "+labNumber((1-q)*100,4)+"%. "+
+      (L===settings.full?"The endpoint signals are orthogonal.":"The sender uses equal populations and a smaller phase turn.");
+  }
+  angle.oninput=rule.onchange=draw;
+  for(const k of area.querySelectorAll("[data-pair]")) k.onclick=()=>{angle.value=settings[k.dataset.pair];draw();};
+  draw();
+}
+
+const orbitSettings={example:[1,1/8],pair:[1,0],thirds:[2*Math.PI/3,1/3],repeat:[Math.PI,1/3]};
+
+// Center the three dates. Normalize the mean by the fixed, dephased
+// marginal. This matrix has unit diagonal, unlike the signal's Gram matrix.
+function selectionLab(area) {
+  area.innerHTML=`<p class="kicker">Discarded trials · One fixed starting state</p>
+    <h2 id="selectedTitle">How many failures could be hidden?</h2>
+    <p>Read only the partner of a three-level system. Before the reading, the system has populations 9/32, 7/16 and 9/32 with no coherence between energies. A success has to give the intended signal at the reported date. Among successes the date frequencies must also be right.</p>
+    <div class="reading-controls">
+      <label>Duration <output id="filterT" for="filterTime"></output>
+        <input type="range" id="filterTime" min="0" max="${Math.PI}" step="any" value="1"></label>
+      <label>Middle date among successes <output id="filterP" for="filterPrior"></output>
+        <input type="range" id="filterPrior" min="0" max="1" step="any" value="0.125"></label>
+    </div>
+    <div class="reading-actions orbit-presets">
+      <button type="button" data-trial="example">Certified example</button>
+      <button type="button" data-trial="pair">Endpoints only</button>
+      <button type="button" data-trial="thirds">Thirds of a cycle</button>
+      <button type="button" data-trial="repeat">One full cycle</button>
+    </div>
+    <p class="caption" id="filterDist"></p>
+    <div class="orbit-key">
+      <div>Minimum failures<strong id="filterMiss"></strong></div>
+      <div>Maximum successes<strong id="filterBest"></strong></div>
+    </div>
+    <div class="reading-controls"><label>Fraction you want to keep <output id="filterQ" for="filterKeep"></output>
+      <input type="range" id="filterKeep" min="0" max="100" step="1" value="60"></label></div>
+    <div class="filter-limit" aria-hidden="true"><span></span><i></i></div>
+    <p class="caption">The marker must stay inside the green region or on its boundary. Rates refer to probabilities over repeated independent runs.</p>
+    <div class="reading-result" aria-live="polite"><strong id="filterVerdict"></strong><p id="filterReason"></p></div>
+    <details><summary>Where the threshold comes from</summary>
+      <p id="filterMath"></p>
+      <p>We keep the three physical energies fixed at −2, 0 and 2, even at zero duration. At that endpoint every date gives the same pure signal. Preparing that fixed coherent state from this particular mixed marginal still requires selection.</p>
+      <p>Lean certifies the example at duration 1. The controls use floating-point approximations. The construction permits phase-sensitive measurements on the partner.</p></details>
+    <div class="resource-links">${link("review/stationary","See the measurement")}${link("proof/RemoteTime.Example.exact_rate","Exact threshold in Lean")}${link("proof/RemoteTime.best_rate","General formula")}${link("case/path-capacity/11","See the three signals")}${link("case/path-capacity/17","Keep every reading")}</div>`;
+  const get=id=>area.querySelector("#"+id), time=get("filterTime"), prior=get("filterPrior"), keep=get("filterKeep");
+  function draw() {
+    const T=+time.value,p=+prior.value,q=+keep.value;
+    const a=p+(1-p)*Math.cos(T), b=p+(1-p)*Math.cos(2*T);
+    const top=Math.max(1-b,1+(b+Math.hypot(b,Math.sqrt(8)*a))/2);
+    const rate=Math.min(100,100/top), allowed=q<=rate+1e-10;
+    for(const k of area.querySelectorAll("[data-trial]")){
+      const [t0,p0]=orbitSettings[k.dataset.trial];
+      k.setAttribute("aria-pressed",Math.abs(T-t0)+Math.abs(p-p0)<1e-12);
+    }
+    get("filterT").textContent=labNumber(T,5)+(T===1?" time unit":" time units");
+    get("filterP").textContent=labNumber(100*p,3)+"%";
+    get("filterQ").textContent=q+"%";
+    for(const [el,id] of [[time,"filterT"],[prior,"filterP"],[keep,"filterQ"]])
+      el.setAttribute("aria-valuetext",get(id).textContent);
+    get("filterDist").textContent="Among successes, "+labNumber(50*(1-p),3)+"% report the start, "+
+      labNumber(100*p,3)+"% the midpoint and "+labNumber(50*(1-p),3)+"% the end.";
+    get("filterMiss").textContent=labNumber(100-rate,6)+"%";
+    get("filterBest").textContent=labNumber(rate,6)+"%";
+    area.querySelector(".filter-limit span").style.width=rate+"%";
+    area.querySelector(".filter-limit i").style.left=q+"%";
+    get("filterVerdict").textContent=q===0?"Nothing left to compare":
+      allowed?"Keeping "+q+"% is possible":"Keeping "+q+"% is impossible";
+    get("filterReason").textContent=q===0?"Zero success is always allowed. It produces no signal.":
+      rate>100-1e-10?"The three phases cancel on average. The stationary pair can supply this distribution even if every trial counts.":
+      allowed?"A phase measurement with a failure flag works. Looking only at the retained trials could hide the difference between this stationary source and a sender who chose the dates.":
+      "The requested successes would leave an impossible state for the failures. Try reducing the fraction kept, or choose thirds of a cycle.";
+    get("filterMath").textContent="Scale the desired average by the inverse square root of the initial marginal on both sides. After centering the phases, its diagonal entries are one, the neighboring entries are "+
+      labNumber(a,8)+" and the two outer entries are "+labNumber(b,8)+". Its largest eigenvalue is "+
+      labNumber(top,8)+". Taking the reciprocal gives the largest possible success probability.";
+  }
+  for(const k of area.querySelectorAll("[data-trial]")) k.onclick=()=>{
+    [time.value,prior.value]=orbitSettings[k.dataset.trial];draw();
+  };
+  time.oninput=prior.oninput=keep.oninput=draw;
+  draw();
+}
+
 function orbitLab(area) {
   area.innerHTML=`<p class="kicker">One Hamiltonian · Three energy levels</p>
     <h2 id="dialTitle">How much does the date tell you?</h2>
@@ -265,15 +418,15 @@ function orbitLab(area) {
       <p>One step has overlap <span id="dialNear"></span> and the two endpoints have overlap <span id="dialFar"></span>. A negative overlap also has a phase. The entropy depends on all three overlaps together.</p>
       <p>The average state has eigenvalues <span id="dialSpectrum"></span>. Its entropy is the information shown for this clock. The second bar is the best two-level path at the same angular budget.</p></details>
     <p class="caption">The bars use a common scale from 0 to log₂ 3 bits. This is Holevo information for coding and collective decoding. Lean checks the default example. The sliders use floating-point arithmetic.</p>
-    <div class="resource-links">${link("review/orbit","Energy and time")}${link("proof/PathClock.Dial.separation","The comparison in Lean")}${link("proof/PathClock.Clock.length_iff","Exact path length")}${link("case/path-capacity/2","Change the path freely")}</div>`;
+    <div class="resource-links">${link("case/path-capacity/20","Could a stationary pair fake it?")}${link("case/path-capacity/17","All outcomes count")}${link("review/orbit","Energy and time")}${link("proof/PathClock.Dial.separation","The comparison in Lean")}${link("proof/PathClock.Clock.length_iff","Exact path length")}${link("case/path-capacity/2","Change the path freely")}</div>`;
   const get=id=>area.querySelector("#"+id), time=get("dialTime"), prior=get("dialPrior");
-  const settings={example:[1,1/8],pair:[1,0],thirds:[2*Math.PI/3,1/3],repeat:[Math.PI,1/3]};
+  const settings=orbitSettings;
   const entropy=xs=>xs.reduce((s,x)=>x>0?s-x*Math.log2(x):s,0);
   function show() {
     const T=+time.value,p=+prior.value,a=(1-p)/2,L=1.5*T;
     const preset=Object.keys(settings).find(k=>Math.abs(T-settings[k][0])+Math.abs(p-settings[k][1])<1e-12);
     for(const b of area.querySelectorAll("[data-dial]")) b.setAttribute("aria-pressed",b.dataset.dial===preset);
-    get("dialT").textContent=labNumber(T,5)+" time units";
+    get("dialT").textContent=labNumber(T,5)+(T===1?" time unit":" time units");
     get("dialP").textContent=labNumber(p*100,3)+"%";
     time.setAttribute("aria-valuetext",get("dialT").textContent);
     prior.setAttribute("aria-valuetext",get("dialP").textContent);

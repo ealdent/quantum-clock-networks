@@ -6,6 +6,8 @@
 
 This answers a question left by the [adjustable paths](PATHS.md). A sender could be switching the dynamics between readings and supplying part of the timing information that way. Here the same Hamiltonian generates the whole signal. The choice of date and the rule linking change to time are still given. Learning about that choice does not explain why time passes.
 
+**Could reading one part of a stationary pair give the same signals?** [It cannot if every reading counts.](STATIONARY_ORBIT.md) At a fixed reduced state there is an exact [threshold for discarding failures](../../explainer/index.html#case/path-capacity/20).
+
 ## What the experiment measures
 
 Prepare the same state in every run. Let it evolve for a chosen duration. Give the receiver just the resulting state, without a label telling them which duration was used. The score is the Holevo information of this ensemble. In ordinary memoryless communication it describes an asymptotic coding rate with collective decoding. It need not be the number of bits obtained from a single reading. The comparison assumes access to the phases of the signals and puts no conservation restriction on the decoder.
