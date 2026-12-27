@@ -190,7 +190,7 @@ theorem w_Q (σ : Bool) (j : ℕ) {s : ℝ} (hs : W.s₀ ≤ s) : Commute (W.w �
 theorem w_rate (σ : Bool) (j : ℕ) {s : ℝ} (hs : W.s₀ ≤ s) : HasDerivWithinAt (W.w σ j) (W.w' σ j s) (Set.Ici W.s₀) s :=
   wave_rate (h.along σ j) (fun s _ => h.Q_star s) hs (h.rate₁ σ j s hs) (h.rate₂ σ j s hs) (h.w_Q σ j hs)
 
-theorem same' (j : ℕ) {s : ℝ} (hs : W.s₀ ≤ s) : W.w' false j s = W.w' true j s := by
+theorem same_rate (j : ℕ) {s : ℝ} (hs : W.s₀ ≤ s) : W.w' false j s = W.w' true j s := by
   have h1 := h.w_rate false j hs
   have h2 := (h.w_rate true j hs).congr (f₁ := W.w false j) (fun t ht => h.same j t ht) (h.same j s hs)
   exact ((uniqueDiffOn_Ici W.s₀) s hs).eq_deriv _ h1 h2
@@ -198,7 +198,7 @@ theorem same' (j : ℕ) {s : ℝ} (hs : W.s₀ ≤ s) : W.w' false j s = W.w' tr
 theorem K'_is (σ : Bool) {s : ℝ} (hs : W.s₀ ≤ s) {m : ℕ} (hm : W.count s ≤ m) : W.K' s = ∑ j ∈ Finset.range m, W.w' σ j s := by
   have e : ∑ j ∈ Finset.range m, W.w' σ j s = ∑ j ∈ Finset.range m, W.w' true j s := Finset.sum_congr rfl fun j _ => by
     cases σ
-    · exact h.same' j hs
+    · exact h.same_rate j hs
     · rfl
   rw [e]
   refine Finset.sum_subset (Finset.range_subset_range.mpr hm) fun j _ hj => (h.out hs ?_).2
@@ -267,7 +267,7 @@ theorem has_root : ∃ B B' : ℝ → F →L[ℂ] F, ∀ s, W.s₀ ≤ s → sta
 end Sky.Holds
 
 #print axioms wave_rate
-#print axioms Sky.Holds.same'
+#print axioms Sky.Holds.same_rate
 #print axioms Sky.Holds.Q_rate
 #print axioms Sky.Holds.has_root
 end Onward
