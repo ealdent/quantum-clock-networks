@@ -1128,6 +1128,107 @@ Lean --trust=0 -DwarningAsError=true
 'Edge.turning' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Edge.exactly' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+[waves/Thin.lean]
+'Thin.solved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thin.splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Mixed.lean]
+'Mixed.bend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.rests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.tie_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.together' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mixed.exactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Stretch.lean]
+'Stretch.speed_is' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.speeds_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.strength_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.weaker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.freezes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stretch.dies_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Stays.lean]
+'Stays.stays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stays.crossed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stays.settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Packet.lean]
+'Packet.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.norm_is' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.norm_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packet.norm_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Paths.lean]
+'Paths.flows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paths.moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paths.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paths.kin_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paths.kin_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Fixed.lean]
+'Fixed.norm_dress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.dir_dress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.kin_dress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fixed.kin_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Runs.lean]
+'Runs.World.Runs.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.World.Runs.moves₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.World.Runs.moves₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Runs.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Holds.lean]
+'Holds.push_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holds.load_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holds.load_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holds.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Holds.meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Trial.lean]
+'Trial.wave_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trial.rate_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trial.runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trial.miss_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Equation.lean]
+'Equation.root_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Equation.amp_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Equation.mom_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Equation.runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Equation.rest_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Lasts.lean]
+'Lasts.size_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lasts.stays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lasts.follows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lasts.settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lasts.final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lasts.kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Shapes.lean]
+'Shapes.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shapes.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shapes.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shapes.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Ours.lean]
+'Ours.reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ours.thins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ours.follows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ours.final' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ours.turn_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ours.one_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ours.exact_waves' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Ticks.lean]
+'Ticks.goes_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticks.either' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticks.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticks.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticks.curved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ticks.waves_alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 [gauge/check.py]
 one-tick laws on three readings: 46656 pairs, 18144 related by a frame, always exactly the pairs with conjugate loop products
 laws with trivial loop product carried to the law that does nothing: 36
@@ -1367,6 +1468,16 @@ constants: the time is cosmic time, and the first correction is that of Kiefer a
 tie between two parts: 64 exact cases
 expansion: it speeds up exactly if the correction s^(-3q) adds up to something finite, and only in three dimensions of space
 all checks passed
+
+[waves/check.py]
+In 3 dimensions the motion of the waves enters with 4/9 s^(-2), if the unit is 3 pi G hbar^2/2.
+The energy of a wave with the amplitude b and the wave number kappa is that of an oscillator, because the curvature is -2 b'^2.
+The curvature of the six kinds of homogeneous space agrees with the energy of the waves. Only the closed space goes below zero, to -3/2.
+Two contents share a time from these q on: matter at rest with matter at rest 1/3, matter at rest with light and short waves 1/9, light and short waves with light and short waves -1/9, matter at rest with frozen waves and curvature 5/9, frozen waves and curvature with frozen waves and curvature 7/9, matter at rest with longest waves -1/3.
+The edge for matter at rest is q = 1/3 in every dimension. It is the edge of acceleration in 3 dimensions only.
+An exact time for matter at rest and light that never stops exclude each other in 2 and 3 dimensions, and not in 4 to 11.
+With empty space as the background the phases of frozen waves settle in 2 and 3 dimensions of space, and not in 4 to 11.
+PASS: exact calculations.
 
 [field/numerics.py]
 A. the closed expression
@@ -1631,4 +1742,25 @@ q = 1.00: the tie between two pairs reaches -0.0343, -0.0432, -0.0480, -0.0459 a
 negative energy of empty space: the size of the bounded state falls by a factor 44326614 up to s = 6.0
 all checks passed
 
-PASS: 100 Lean files, 927 standard-only axiom reports, 20 exact calculation scripts, 6 floating-point scripts.
+[waves/numerics.py]
+started at the size 2, the solution is away from the trial solution by 0.0926 at 3 and 0.1636 at 4.4
+started at the size 4, the solution is away from the trial solution by 0.0312 at 6 and 0.0494 at 8.8
+started at the size 8, the solution is away from the trial solution by 0.0141 at 12 and 0.0234 at 17.6
+the weights of the amplitudes still change by 0.0455, 0.0172, 0.0069 when the size doubles
+from the size 4 to 8 the matter turns by a time between 0.3161 and 0.3398, at 12 amplitudes and two energies. log(s)/2 gives 0.3466
+from the size 8 to 16 the matter turns by a time between 0.3353 and 0.3450, at 12 amplitudes and two energies. log(s)/2 gives 0.3466
+from the size 16 to 32 the matter turns by a time between 0.3425 and 0.3462, at 12 amplitudes and two energies. log(s)/2 gives 0.3466
+q = 1: the amplitude of a wave at the sizes 50, 100, 200 and 400 is 0.7221, 0.7195, 0.7185, 0.7181
+q = 0.6: the amplitude of a wave at the sizes 50, 100, 200 and 400 is 0.3450, 0.3180, 0.3014, 0.2909
+q = 0: the amplitude of a wave at the sizes 50, 100, 200 and 400 is 0.0673, -0.0527, 0.0215, 0.0171
+q = 0, matter with matter: each doubling of the size changes the tie 2.000 times as much as the last, so it grows for ever
+q = 0, light with light: each doubling of the size changes the tie 0.794 times as much as the last, so it settles
+q = 0, matter with light: each doubling of the size changes the tie 1.260 times as much as the last, so it grows for ever
+q = 0.2, matter with light: each doubling of the size changes the tie 0.832 times as much as the last, so it settles
+q = 0.5, matter with frozen waves: each doubling of the size changes the tie 1.124 times as much as the last, so it grows for ever
+q = 0.6, matter with frozen waves: each doubling of the size changes the tie 0.912 times as much as the last, so it settles
+q = 0.7, frozen waves with each other: each doubling of the size changes the tie 1.176 times as much as the last, so it grows for ever
+q = 0.85, frozen waves with each other: each doubling of the size changes the tie 0.861 times as much as the last, so it settles
+PASS: floating-point calculations.
+
+PASS: 115 Lean files, 998 standard-only axiom reports, 21 exact calculation scripts, 7 floating-point scripts.
