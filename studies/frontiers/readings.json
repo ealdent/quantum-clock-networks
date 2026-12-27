@@ -402,6 +402,25 @@
         "argument": "Center the phases at the middle date. In the resulting 3 by 3 matrix the diagonal entries are one, the adjacent entries are (1 + 7 cos 1)/8 and the outside entries are (1 + 7 cos 2)/8. Factor the odd and even parts, certify the largest eigenvalue and take its reciprocal.",
         "lean": "RemoteTime.Example.entry computes the matrix. RemoteTime.Example.permitted proves both directions for every success rate. RemoteTime.Example.exact_rate certifies the optimal probability between 0.57662948 and 0.57662950.",
         "limits": "The retained trials must have exactly the specified relative probabilities and states. The target before selection has the same three energy populations and no off-diagonal entries. The theorem does not bound a source free to change that state."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "BinaryScore.lean",
+          "GapMask.lean",
+          "MaskedTrace.lean",
+          "DateEstimate.lean",
+          "MixedOrbit.lean",
+          "DateArc.lean",
+          "SingleDate.lean",
+          "DatePartner.lean"
+        ],
+        "title": "Can I test the date from one noisy signal?",
+        "finding": "Ask a fair yes-or-no question about the date. At energy spread times duration L in units of ℏ, a stationary partner can give at most 1/2 + L/π probability of a correct answer. This upper bound allows mixed signals on a single unitary orbit, any two conditional date distributions and an unrestricted measurement on the signal.",
+        "argument": "Give the two answers the same prior. Their average state is stationary. Within an energy block they agree. Below a relative half turn, rotating a matrix entry across the window cannot average it to zero unless it starts at zero. Thus any difference visible to the receiver must cross at least a half turn. Weight the binary observable by distances from the mean energy and use positivity of two squares.",
+        "lean": "DateBit.Orbit.gap proves the support restriction. DateBit.restore handles energy degeneracies. DateBit.estimate bounds any observable satisfying the second moment bound. DateBit.Orbit.advantage applies to stationary means and DateBit.Orbit.limit to arbitrary stationary partners.",
+        "limits": "The energy spread is that of the original density matrix. For mixed signals it need not equal the statistical path length. The reader keeps every trial and acts only on the partner. The receiver gets no extra system or date label. This is a decision probability, distinct from the Holevo score."
       }
     ]
   }
