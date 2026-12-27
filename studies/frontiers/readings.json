@@ -40,11 +40,12 @@
           "Record.lean",
           "check_record.py"
         ],
+        "extensions": ["Localize.lean", "TracePair.lean", "Repair.lean", "Return.lean", "Turn.lean", "Embed.lean", "Price.lean", "Work.lean"],
         "title": "Where must a readable bit live?",
-        "finding": "Two readings stand for a bit and two more test its superpositions. If the entire exterior sees the same state for all four, the memory can distinguish the bit perfectly. In a separate test of a calibrated space, a perfect binary read with repair on the complement costs at least 7/16 of the sector weight.",
+        "finding": "Two readings stand for a bit and two more test its superpositions. If the entire exterior sees the same state for all four, the memory can distinguish the bit perfectly. In a separate test, a perfect binary report costs at least 7/16 of the weight in the original allowed space, even with repair. One measurement attains the minimum on every input.",
         "argument": "The two extra probes determine both parts of the cross term. Its vanishing forces orthogonal memory supports. For the repair problem the clock marginal must be fixed on every superposition. That condition restricts how much weight can return.",
-        "lean": "ReadCost.twoProbes checks scalar cancellation, Repair.binary_overlap and Repair.loss bound the scalar return expression. Capacity.component_scaled checks a projected-branch identity.",
-        "limits": "The exact four-reading geometry, the entire exterior, and the specified actions matter. The 7/16 cost is for a binary report on a different encoding from the four-transformation test."
+        "lean": "MemoryRecord.universal produces one decoder from calibration on all superpositions. MemoryRecord.size gives the memory dimension bound and MemoryRecord.three a counterexample with a missing phase test. BinaryRecord.physical, BinaryRecord.full_work and BinaryRecord.sharp give the measurement tradeoff and attainment. BinaryRecord.concrete realizes the perfect case.",
+        "limits": "Locating the bit requires the entire exterior, including any purification. The cost assumes a fixed clock marginal for every state in the allowed space and access only to its complement. The strongest construction may need that entire complement. The binary report uses a different encoding from the four-transformation test."
       },
       {
         "dir": ".",

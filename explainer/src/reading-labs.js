@@ -3,7 +3,8 @@
 const readingLabs = {
   "case/time-gauge/1": spacingLab,
   "case/clock-record-time/1": archiveLab,
-  "case/clock-record-time/2": sectorLab
+  "case/clock-record-time/2": sectorLab,
+  "case/clock-record-time/3": binaryLab
 };
 
 function mountReadingLab(route) {
@@ -148,5 +149,38 @@ function sectorLab(area) {
     range.value=b.dataset.pair==="list" ? ceiling : b.dataset.pair;
     update();
   });
+  update();
+}
+
+function binaryLab(area) {
+  area.innerHTML=`<p class="kicker">Try the bound · One bit</p>
+    <h2 id="binaryHeading">Can we read the bit and put the device back?</h2>
+    <p>Two labels stand for 0 and 1. Two more test the phase between them. Leave the clock alone and let the reader repair everything else. On separate runs, test whether the device is still in its original allowed space.</p>
+    <div class="reading-controls">
+      <label>Accuracy on the two bit labels <output id="bitAccuracy"></output>
+        <input type="range" id="bitReport" min="50" max="100" value="90" step="0.1" aria-describedby="bitScope"></label>
+      <div>Best return over all four labels <output id="bitKeep"></output></div>
+    </div>
+    <div class="reading-actions">
+      <button type="button" data-bit="50">Guess</button><button type="button" data-bit="90">Nine in ten</button><button type="button" data-bit="100">Perfect report</button>
+    </div>
+    <div class="reading-result"><strong id="bitLoss" aria-live="polite"></strong>
+      <p id="bitReason"></p></div>
+    <p class="caption" id="bitScope">Every state in the original space must have the same calibrated clock state. These four labels encode a binary question. The previous four-transformation test uses different states and operations.</p>
+    <div class="resource-links">${link("review/binary","Where is the bit?")}${link("proof/MemoryRecord.universal","One decoder")}${link("proof/BinaryRecord.physical","Limit with repairs")}${link("proof/BinaryRecord.sharp","Exact cost")}</div>`;
+  const get=id=>area.querySelector("#"+id);
+  const range=get("bitReport");
+  function update() {
+    const a=+range.value,e=(100-a)/100,loss=43.75*(1-2*Math.sqrt(e*(1-e)));
+    get("bitAccuracy").textContent=labNumber(a)+"%";
+    range.setAttribute("aria-valuetext",labNumber(a)+" percent accuracy");
+    get("bitKeep").textContent=labNumber(100-loss,4)+"%";
+    get("bitLoss").textContent=a===50 ? "A guess can leave every state intact" :
+      "At least "+labNumber(loss,4)+"% fail the return test";
+    get("bitReason").textContent=a===50 ? "No information is required to score one half on equally likely labels." :
+      "One fixed measurement reaches this limit for every input in the allowed space. It may require access to the entire system outside the clock.";
+  }
+  range.oninput=update;
+  area.querySelectorAll("[data-bit]").forEach(b=>b.onclick=()=>{range.value=b.dataset.bit;update();});
   update();
 }

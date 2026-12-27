@@ -6,6 +6,8 @@ A clock bit can make **one ordering identifiable** in a stationary system. This 
 
 **Which reading came in the middle?** [The new analysis](FRAME_ORDER.md) separates the order inferred from pair transformations from the status of any past event. The best spacing in a two-qubit example tolerates every bounded score error below 28.125 percentage points. At the boundary one reported table fits all possible middle labels. [Try the calculation](../../explainer/index.html#case/time-gauge/1).
 
+**What does the measurement change?** A paired clock and material system can support [two ideal readers](READERS.md). A common list with only its labels changed is limited to 92.68% on both. A perfect reading costs 75% of the original pairings. A [different calibration](BINARY.md) localizes one bit in memory and gives an exact 43.75% disturbance cost for reading that bit without touching the clock. The comparison fixes which output space is tested. Neither experiment supplies a physical order for the readings.
+
 ## Can observers intervene?
 
 **Private choices alone leave a stationary explanation.** A shared, hidden shift of the starting time preserves every conserving prediction. With separate clock and meter preparations, [a finite list of questions](QUESTIONS.md) decides whether any stationary state can reproduce every permitted conversation on the specified hardware. In the two-level example [two agreement rates](NEAREST.md) suffice.
