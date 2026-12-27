@@ -61,6 +61,9 @@ Another division is the first one moved by a unitary $W$. Riakhovskiy calls it a
 | A Hermitian matrix, in the basis of its eigenvectors grouped by eigenvalue, is the energy with levels grouped by energy. | `basis_diagonal`, `diagonalize` |
 | **For any Hermitian energies of clock and rest and a physical vector of length one, a map gives every admissible division a label. Two admissible divisions are equivalent exactly when their labels agree. Every label is the label of an admissible division. The labels span a flat set of dimension $(B-1)+\sum_e(r_e-1)$, where $m_e$ and $n_{-e}$ are the multiplicities of $e$ and $-e$ among the eigenvalues of the two energies.** | `classification`, `clock_eq`, `rest_eq` |
 | For any Hermitian energies, all admissible divisions are equivalent exactly when the count is zero. | `unique_iff` |
+| The unitary matrices on a finite set of levels form a compact set, and so do the labels. The pairs of an admissible division and its label form a compact set. | [Near](Near.lean) `unitary_compact`, `labels_compact`, `graph_compact` |
+| Any map that gives every admissible division its label is continuous on the admissible divisions. | `label_continuous` |
+| **The classes of equivalent admissible divisions, with the topology they get from the matrices that move the first division, are homeomorphic to the set of labels. The homeomorphism sends each class to the label of its divisions.** | `homeomorphic` |
 
 ## What the count measures
 
@@ -99,6 +102,22 @@ So the admissible divisions up to equivalence correspond one to one to the label
 The proof is a change of basis. Mathlib's spectral theorem gives each energy a unitary matrix of eigenvectors. Grouping the eigenvectors by eigenvalue gives a matrix $A$ from the levels of the clock to the grouped levels with $A^\dagger H_cA$ diagonal (`basis_diagonal`), and a matrix $B$ for the rest. The map $X\mapsto(A\otimes B)^\dagger X\,(A\otimes B)$ keeps products of operators, unitaries, operators that are a clock part times a part of the rest, and characteristic polynomials. So it carries admissible divisions to admissible divisions and equivalent ones to equivalent ones, and so does its inverse (`admissible_move`, `equivalent_move`). The theorem for grouped levels then gives the theorem here.
 
 The theorem says that such a map exists. That the label of a division does not depend on the eigenvectors chosen is not stated. The statements about change in the next section stay with diagonal energies.
+
+## Divisions near one another
+
+The count is the dimension of the flat set that the labels span. For it to be the dimension of the family of divisions, the labels must also sit among the divisions as they sit in that flat set. [Near](Near.lean) proves this, for diagonal energies with levels grouped by energy and a physical vector $\Omega$ of length one.
+
+A division is the first one moved by a unitary $W$, so the admissible divisions are a set of matrices. Two of them are near one another when the entries of their matrices are.
+
+> **`label_continuous`.** Any map that gives every admissible division its label is continuous on the admissible divisions.
+
+> **`homeomorphic`.** Put the equivalent divisions into classes. A set of classes is open when the divisions in them form an open set of admissible divisions. The map that sends a class to its label is a homeomorphism from the classes onto the set of labels.
+
+So divisions near one another have labels near one another. In the other direction, a set of labels is open exactly when the divisions with those labels form an open set. The family of divisions up to equivalence is the set of labels as a space, and not only as a set.
+
+The proof uses compactness. The entries of a unitary matrix are at most one in size, so the unitary matrices form a closed and bounded set (`unitary_compact`). A division $W$ has the label $s$ when $W=M(u\otimes v)$ for a symmetry $M$ of the constraint with $M\Omega_s=\Omega$, where $\Omega_s$ is the vector with label $s$. The lists $(s,M,u,v)$ with these properties form a closed subset of a compact set, and the pairs $(W,s)$ are its image under a continuous map, so they form a compact set (`graph_compact`). A function whose graph is compact is continuous (`continuous_of_graph`). The admissible divisions form a compact set as well (`admissible_compact`), and a continuous one-to-one map from a compact space onto a Hausdorff space is a homeomorphism.
+
+The set of labels is cut out of its flat set by the conditions that the coefficients of each block do not increase and are not negative. That such a set has the dimension of its flat set as a space is standard and is not restated. The proof of `ker_le` in [Family](Family.lean) shows that from one label a small step in any direction of the flat set stays among the labels.
 
 ## When the rest changes
 
@@ -151,7 +170,7 @@ The [spectrum](../spectrum/README.md) note has the same example with other numbe
 - One theorem, `classification`, says that divisions up to equivalence correspond to labels. It joins the rows about operators on pairs of levels with the rows about matrices of coefficients. It holds for every physical vector of length one, with no condition that the vector be generic. All admissible divisions are equivalent exactly when the count is zero (`unique_iff`).
 - Which divisions count as the same is this note's reading of one phrase of the source. `orbit_iff` shows that the reading agrees with the orbits named in the source's proof. That the other reading of the phrase gives another count is argued by hand.
 - [General](General.lean) `classification` and `unique_iff` hold for any Hermitian energies on any finite sets of levels. The step from energies that are diagonal, by the spectral theorem, is proved there. The statements about change in [Change](Change.lean) and the [example](Example.lean) are for diagonal energies, because the state of the clock at a reading is defined by phases on levels of fixed energy.
-- The dimension is that of the flat set spanned by the labels. That vectors near one another have labels near one another, and the reverse, is not formalized. The check script counts the directions along a typical orbit instead, and the two agree.
+- The dimension is that of the flat set spanned by the labels. The classes of divisions are homeomorphic to the set of labels ([Near](Near.lean) `homeomorphic`). That the set of labels has, as a space, the dimension of its flat set is standard and is not restated. The check script counts the directions along a typical orbit, and the two agree. `homeomorphic` and `label_continuous` are for diagonal energies and are not carried to any Hermitian energies.
 - Riakhovskiy's remark is proved in [Change](Change.lean): the rest changes relative to the clock exactly when two energies carry weight, and then the division is not unique. The state of the clock at a reading is defined there by phases on levels of fixed energy. That this is the exponential of the energy is not restated.
 - The spectra of the two parts are held fixed, as in the source. The [spectrum](../spectrum/README.md) note has six levels that split into clock and rest in two ways with different spectra (`two_ways`). Such divisions are not counted.
 - No dial is given here. With a dial whose readings the clock energy connects, a frame that keeps the dial and the form of the constraint is a change on the clock times one change on the rest. That is the [uniqueness theorem](../rigidity/README.md). Such a frame leaves the division where it is ([Unique](Unique.lean) `product`), so the family of this note does not arise. Riakhovskiy lists fixing the meaning of the clock's observables as one way to remove the freedom.
@@ -161,6 +180,7 @@ The [spectrum](../spectrum/README.md) note has the same example with other numbe
 | File | Contents |
 |---|---|
 | [Divisions.lean](Divisions.lean) | 17 audited declarations. The joined theorem: divisions up to equivalence are the labels. Imports Splits and Kernel. |
+| [Near.lean](Near.lean) | 11 audited declarations. Compactness of the unitary matrices, of the labels and of the admissible divisions, continuity of the label, and the homeomorphism from classes of divisions to labels. Imports Unique. |
 | [General.lean](General.lean) | 25 audited declarations. Any Hermitian energies: the change of basis to grouped levels, the classification and the criterion for uniqueness. Imports Unique. |
 | [Example.lean](Example.lean) | 15 audited declarations. The example with two levels as an instance: a line of divisions, and the probability to return. Imports Change. |
 | [Change.lean](Change.lean) | 20 audited declarations. When the rest changes relative to the clock, and that the division is then not unique. Imports Unique. |
