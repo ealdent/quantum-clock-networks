@@ -344,9 +344,10 @@ function inquiry(row) {
         `<a class="topic-row" href="#${study.route}"><span>${String(i+1).padStart(2,"0")}</span>
         <div><strong>${esc(study.title)}</strong><p>${esc(study.finding)}</p></div><b>→</b></a>`).join("")}
       ${investigationLinks(g.items)}
-      <h2>Connected studies</h2><div class="resource-links">${paths.map(k=>link(k,label(k))).join("")}</div>`}
+      <h2>Connected studies</h2><div class="resource-links">${paths.map(k=>link(k,k.startsWith("review/") ? byRoute.get(k).title : label(k))).join("")}</div>`}
     </article>`;
   if ($("#readerPhase",detail)) setReaderLimit();
+  mountReadingLab(row.route);
 }
 
 function researchNote(row) {

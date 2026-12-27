@@ -9,10 +9,14 @@
       {
         "dir": "order",
         "title": "How can undated readings be put in order?",
-        "finding": "Compare each pair of readings. In a short interval, the strength of the interaction visible in a pair grows with its separation. The strongest pair contains the endpoints. This identifies the middle even if we change the basis of each part independently at each reading.",
+        "finding": "Compare each pair of readings. In a short interval, the strength of the interaction visible in a pair grows with its separation. The strongest pair contains the endpoints. This identifies the middle even if we change the basis of each part independently at each reading. At the best spacing for two qubits coupled along one axis, the ordering test can tolerate any error below 28.125 percentage points on each normalized score.",
         "argument": "Write the transformation between two readings as a matrix whose two indices now refer to the two parts. Add the squared sizes of its two-by-two minors. The result vanishes for a product transformation. For a single interacting Hermitian generator it increases strictly near zero. A second invariant can orient a short, equally spaced two-qubit example when all three couplings are present.",
-        "lean": "Emerge.gap_local and Emerge.order_iff_interaction give the invariant test. Order.chronology fixes an injective order up to reversal. Arrow.direction_iff treats the extra direction test. Axes.no_order shows why interaction alone is insufficient.",
-        "limits": "The data are blocks of a common law on a fixed split, with independent local changes of basis. The time parameters appear in the generating model. Large separations can repeat the same score. An experiment that reconstructs these blocks must justify how it obtains them."
+        "lean": "Emerge.gap_local and Emerge.order_iff_interaction give the invariant test. Order.chronology fixes an injective order up to reversal. Arrow.direction_iff treats the extra direction test. Axes.no_order shows why interaction alone is insufficient. ReadingOrder.recoverable_iff tests all relabellings. ReadingOrder.sharp and ReadingOrder.zz_tolerance give the exact error thresholds.",
+        "limits": "The data are blocks of a common law on a fixed split, with independent local changes of basis. The time parameters appear in the generating model. Large separations can repeat the same score. An experiment that reconstructs these blocks must justify how it obtains them. The error budget is on reconstructed scalar scores. It is not a bound on the number of experiments needed.",
+        "extensions": [
+          "RobustOrder.lean",
+          "ZZScore.lean"
+        ]
       },
       {
         "dir": "rigidity",

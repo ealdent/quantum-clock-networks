@@ -508,8 +508,45 @@ def intervention_tests(page, goto, capture):
     print("PASS: fifteen internal intervention models, private controls, sharp thresholds, proof links and mobile layout", flush=True)
 
 
+def reading_studies(page):
+    """Every overview must render even when a related item is a review, not a book."""
+    find = page.locator
+    url = page.url.split("#")[0]
+    groups = page.evaluate("""() => JSON.parse(document.getElementById('archive').textContent)
+                           .frontiers.map(g => [g.id,g.title])""")
+    for group, title in groups:
+        page.goto(url+"#"+group)
+        expect(find("#detail h1")).to_have_text(title)
+        expect(find(f"#detail a[href='#case/{group}/1']").first).to_be_visible()
+    page.goto(url+"#overview")
+    find(".opening a[href='#case/time-gauge/1']").click()
+    expect(find("#zzVerdict")).to_have_text("C must be in the middle")
+    expect(find("#zzExplain")).to_contain_text("28.125")
+    find("#zzTie").click()
+    expect(find("#zzVerdict")).to_contain_text("any label")
+    expect(find("#zzExplain")).to_contain_text("65.625%")
+    for s in (1, 19.5, 37.5, 50):
+        bound = (3*s - 4*s*s/100)/2
+        find("#zzStep").fill(str(s))
+        find("#zzTie").click()
+        assert abs(float(find("#zzError").input_value()) - bound) < 1e-8
+        expect(find("#zzVerdict")).to_contain_text("any label")
+        find("#zzError").fill(str(round(bound-0.005, 3)))
+        expect(find("#zzVerdict")).to_contain_text("C must")
+    find("#zzBest").click()
+    expect(find("#zzStep")).to_have_value("37.5")
+    find(".reading-lab a[href='#proof/ReadingOrder.zz_tolerance']").click()
+    expect(find("#detail h1")).to_have_text("ReadingOrder.zz_tolerance")
+    page.goto(url+"#review/frames")
+    expect(find(".manuscript math").first).to_be_visible()
+    page.goto(url+"#note/signal-information/README.md")
+    expect(find("#detail .module-scope")).to_contain_text("three states")
+    print(f"PASS: {len(groups)} study pages, three-reading thresholds and source correction", flush=True)
+
+
 def frontier_studies(page):
     """Check an independent set-inclusion oracle and paths from findings to evidence."""
+    reading_studies(page)
     find = page.locator
     url = page.url.split("#")[0]
     page.goto(url+"#overview")

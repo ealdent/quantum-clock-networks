@@ -170,6 +170,8 @@
     "Frontiers.time_gauge.divisions.Orbits": 13,
     "Frontiers.time_gauge.divisions.Schmidt": 22,
     "Frontiers.time_gauge.divisions.Splits": 16,
+    "Frontiers.time_gauge.extensions.RobustOrder": 27,
+    "Frontiers.time_gauge.extensions.ZZScore": 17,
     "Frontiers.time_gauge.field.Field": 141,
     "Frontiers.time_gauge.field.Negativity": 64,
     "Frontiers.time_gauge.gauge.Freedom": 5,

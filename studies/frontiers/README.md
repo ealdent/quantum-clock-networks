@@ -4,6 +4,8 @@
 
 A clock bit can make **one ordering identifiable** in a stationary system. This is a result about what an observer can infer. The same example gives a counterexample to the idea that agreement among records, distances and responses is sufficient evidence that events took place in that order. Whether measurement can generate physical time remains open.
 
+**Which reading came in the middle?** [The new analysis](FRAME_ORDER.md) separates the order inferred from pair transformations from the status of any past event. The best spacing in a two-qubit example tolerates every bounded score error below 28.125 percentage points. At the boundary one reported table fits all possible middle labels. [Try the calculation](../../explainer/index.html#case/time-gauge/1).
+
 ## Can observers intervene?
 
 **Private choices alone leave a stationary explanation.** A shared, hidden shift of the starting time preserves every conserving prediction. With separate clock and meter preparations, [a finite list of questions](QUESTIONS.md) decides whether any stationary state can reproduce every permitted conversation on the specified hardware. In the two-level example [two agreement rates](NEAREST.md) suffice.
@@ -67,6 +69,8 @@ The 16 original collections contain **477 files**. The guide organizes them into
 * **2,688 original named proofs** include 49 without axiom dependencies. There are 3,287 links between named results. All 1,810 reports supplied in verification logs matched. The detector and signal suites supplied commands for another 18 reports without logs. We compared those outputs with the command names and the dependencies found by joint import.
 * **6,587 logical constants from the original files** passed kernel replay. Ten generated executable recursion helpers are counted separately. Every logical parent was checked. The [replay inventory](replay.json) lists nine generated name conflicts. Four identical equation lemmas and two congruence lemmas identical to imported Mathlib proofs were replayed under fresh names. Three private matcher helpers were checked for absence of references before replay under fresh names. No proof body was discarded. The signal package’s Main file contains only imports and audit commands.
 * **81 programs** reproduced the corresponding blocks in the supplied logs with outer whitespace stripped. The [candidate search](../../processed/path-capacity/search.py) also reproduces the six-start [probe](../../processed/path-capacity/probe.txt). The [rational certificate](../../processed/path-capacity/certificate.py) proves a feasible three-state advantage at one length. The exact first transition needs further analysis.
+
+The [two order modules](time-gauge/) add 22 named results. An incremental import and kernel replay covered both and their local dependencies. The original archive totals above exclude these extensions.
 
 All 175 files from the five latest collections matched their hashes before and after archival. For the two smaller collections we ran their original runners as well. For time-gauge, programmable-measurements and signal-information we qualified only the collection-local Lean imports in scratch copies, preserving source lines and preventing collisions between unrelated entry points. The guide displays the original files. See the [signal correction](SIGNAL_PRIORITY.md) before interpreting the four-state theorem name.
 

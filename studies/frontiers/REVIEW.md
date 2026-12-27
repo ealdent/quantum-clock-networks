@@ -4,6 +4,8 @@
 
 We can test a narrower claim. Could a source that stays unchanged under its own energy law explain *every* answer, even if the observers choose what to do in private? Such a source is called **stationary**.
 
+**Order without an arrow.** Three undated readings can identify a middle one if the same two parts are known to interact under a common law, the interval is short and the pair transformations are available. Reversing the list gives the same scores. The [new error theorem](FRAME_ORDER.md) specifies exactly when misleading data can fit two different orderings. In the two-qubit example the best normalized tolerance is strictly below $9/32$ per pair. [Try making the ranges touch](../../explainer/index.html#case/time-gauge/1). This is evidence for relational order inside a model. The following tests ask a different question about changes an observer could cause.
+
 ## Four results to check first
 
 1. **The strongest test here needs no change of settings.** [Two observers each make one fixed measurement](FRONTIER.md). With independent suppliers and six equally spaced levels, they distinguish the specified quantum preparation from every stationary product with [at least 29/36 correct decisions at equal priors](DESIGN.md). This is optimal even allowing other spacings and joint adaptive tests. [Reversible memories](FRONTIER.md) reach the same optimum. The evidence can come from a phase relation in the preparation. An irreversible early measurement is unnecessary.
