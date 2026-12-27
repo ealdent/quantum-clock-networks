@@ -12,6 +12,8 @@ $$
 
 A receiver with one measurement is subject to further restrictions. This calculation does not assert that such a receiver can extract $\chi$ bits or nats in one shot.
 
+For a **fixed two-level output**, [the qubit bound](QUBIT.md) gives the sharp ceiling when only one average of squared root fidelities is known. Its proof uses both eigenvalues explicitly.
+
 ## Why a loop is a real issue
 
 For two noisy signals one can align purifications to achieve their fidelity. Along a chain one can do this successively. Closing a loop can demand two incompatible choices for the same purification. The [original derivation](../../processed/curve-information/Fidelity.md) instead assigns an operator to **each pair**. The proof below uses that idea and gives a finite-dimensional route to the required exponential estimate without assuming a matrix trace inequality.

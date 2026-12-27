@@ -1,6 +1,8 @@
 # How many signals does a continuous path need?
 
-A sender prepares a quantum state at a chosen position along a path. There is a limit $L$ on the sum of angles between successive states. Sending many distinct states might seem to make best use of a continuous path. Two questions have different answers.
+A sender prepares a quantum state at a chosen position along a path. There is a limit $L$ on the sum of angles between successive states. Sending many distinct states might seem to make best use of a continuous path. There are several ways to measure the resources.
+
+* **What if the carrier has only two levels?** A [sharp qubit ceiling](QUBIT.md) bounds the information of an arbitrary finite alphabet from the average fidelity of two random signals.
 
 * **Can three beat every pair?** Yes. [Try the comparison](../../explainer/index.html#case/path-capacity/2). The gap is certified even when the displayed numbers round to the same value.
 * **Could a winning distribution use infinitely many positions?** Under the integrated path equation and optimality assumptions below, no. Lean starts with an arbitrary Borel probability distribution. It proves finite support and counts its positions. The derivation of those assumptions from full entropy maximization is still a written argument.

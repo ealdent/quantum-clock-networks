@@ -108,6 +108,28 @@
         "argument": "Exponentiate a tridiagonal matrix and solve for weights and neighboring angles consistent with the resulting matrix. Reconstruct the vectors, then check the entropy, total length, tangent identities and spectrum. The separate probe uses six starts per size up to five signals.",
         "lean": "PathCount.edge_energy checks the cancellation for one edge. Solving the nonlinear equations is a floating-point computation.",
         "limits": "The search can miss solutions. Here stationary means satisfying the equations for a candidate optimum. It has no connection to a clock state remaining unchanged under a Hamiltonian."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "QubitRatio.lean",
+          "QubitEntropy.lean",
+          "QubitMixing.lean",
+          "QubitDeterminant.lean",
+          "QubitFidelity.lean",
+          "SphereTriangle.lean",
+          "QubitSphere.lean",
+          "QubitSpread.lean",
+          "QubitBound.lean",
+          "QubitAttain.lean",
+          "QubitEquality.lean"
+        ],
+        "title": "Can one average bound the information in every qubit signal?",
+        "finding": "Draw two labels independently, including repeats. Average their fidelities, the squares of the root fidelities used for the path. This one number determines a sharp Holevo ceiling even if the source uses many noisy messages. At an average of 5/8 it is about 0.8113 bits.",
+        "argument": "For two levels the determinant determines the entropy. Averaging the fidelity formula splits four times the determinant of the mean into a term for separation and one for mixing. Strict concavity bounds their sum. A second convexity inequality accounts for the entropy already present in each individual signal.",
+        "lean": "PathQubit.entropy_bound and PathQubit.attain give the sharp function of the average for every finite qubit alphabet. PathQubit.sharp_iff proves equality exactly when all signals are pure or all identical. PathQubit.arc relates the Bures angles to ordinary spherical geometry.",
+        "limits": "Two-dimensional output, positive weights summing to one, no order assumed. A single measurement may yield less information. Three orthogonal levels can already take the average below the qubit range."
       }
     ]
   }
