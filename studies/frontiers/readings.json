@@ -436,6 +436,23 @@
         "argument": "Use the balanced superpositions of the energy eigenstates as the two readout directions when the gap is π. With a sender, give both energies population one half and choose gap 2L. Set the phase of the readout to match that gap. At L = π/4 the success rates are exactly 75% and (2 + √2)/4, about 85.36%.",
         "lean": "DateBit.Axis.endpoint computes the score of the phase measurement. DateBit.maximum proves attainability and the upper bound against mixed signals. DateBit.separation covers the whole strict interval. DateBit.quarter gives both exact numbers.",
         "limits": "The two tasks have the same variance budget, equal priors and one unrestricted measurement on the signal. They can use different spectra. The advantage concerns information about the time label. Neither trial model generates the order of operations."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "TestContraction.lean",
+          "PurifiedTest.lean",
+          "BinaryVariation.lean",
+          "PathDecision.lean",
+          "MixedSpeed.lean",
+          "DateSender.lean"
+        ],
+        "title": "Can a freely moving sender do better with many dates or states?",
+        "finding": "For a fair bit, the sender’s optimum is (1 + sin L)/2 up to π/2 and one for all larger budgets. No number of additional levels or intermediary dates helps. This holds even for an arbitrary continuous path of mixed states within the angular budget. One fixed two-level Hamiltonian already attains it.",
+        "argument": "Choose purifications at the Bures angle. Write the difference of acceptance probabilities as a real inner product involving their sum and difference. The binary observable contracts norm. This gives the sine of the angle. Averaging over both conditional date laws cannot increase that difference. A mixed clock has path length at most its energy spread times the window in units of ℏ.",
+        "lean": "DateBit.fidelity verifies the probability bound. DateBit.path_limit transfers it to arbitrary Borel date laws. DateBit.Orbit.motion converts the energy budget and DateBit.sender_maximum proves attainability.",
+        "limits": "This is a consequence of standard state discrimination and speed bounds. It concerns one fair bit about a date. The Holevo information optimum for a free path can benefit from more than two signals."
       }
     ]
   }
