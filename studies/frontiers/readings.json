@@ -66,7 +66,7 @@
     "title": "How many distinct messages make the best use of a quantum path?",
     "takeaway": "A transmitter can vary a quantum state along a path of fixed angular length. Should it use a continuum of positions, or only a few? Lean rules out infinite support under the draft’s integrated path equation and optimality conditions. Establishing those conditions for every optimum is a separate written argument. A concrete three-state code already beats every binary code at 1.44036603428 radians.",
     "relation": "Extends the signal study’s short-path bound and approximation by finite alphabets. Length is the sum of angles traveled between states. It is a budget for distinguishability. Converting it to seconds would require an independent dynamical law.",
-    "status": "The numerical crossing near 1.440366034278 compares two candidate families. Lean verifies the strict win at 1.44036603428 against every binary code in finite dimension. The exact global transition and the next winning alphabet size remain open.",
+    "status": "The numerical crossing near 1.440366034278 compares two candidate families. Lean verifies a strict win against every binary code in finite dimension at every budget of 1.44036603428 radians or more. The exact global transition and the next winning alphabet size remain open.",
     "experiments": [
       {
         "dir": ".",
@@ -89,11 +89,11 @@
           "Crossing.lean",
           "certificate.py"
         ],
-        "extensions": ["Cosine.lean","Logarithm.lean","LogBounds.lean","Values.lean","Spectrum.lean","CodeMatrix.lean","Angles.lean","PairBound.lean","PairExact.lean","CrossingCode.lean"],
+        "extensions": ["Cosine.lean","Logarithm.lean","LogBounds.lean","Values.lean","Spectrum.lean","CodeMatrix.lean","Angles.lean","PairBound.lean","PairExact.lean","CrossingCode.lean","Movement.lean","Persists.lean","Longer.lean"],
         "title": "Where do two messages cease to be enough?",
-        "finding": "Two equal endpoint messages attain the optimum through approximately 1.22427 radians by the earlier spectral comparison. At 1.44036603428 radians the explicit triple wins by more than 3 × 10⁻¹³ nats. The draft argues that once binary coding loses, it cannot return.",
+        "finding": "Two equal endpoint messages attain the optimum through approximately 1.22427 radians by the earlier spectral comparison. At 1.44036603428 radians the explicit triple wins by more than 3 × 10⁻¹³ nats. A real triple stays ahead at every larger budget. The draft also argues against any earlier loss and return.",
         "argument": "A positive kernel controls the slope of the best achievable information. A rational calculation bounds the trigonometric functions, roots and logarithms for a feasible triple. It also treats 158 short intervals used in a longer-path estimate.",
-        "lean": "PathCode.crossing constructs the three real signals. PathCode.binary_ceiling and PathCode.binary_attained settle the two-signal benchmark at every length up to π/2. PathGreen.rayleigh and PathCrossing.strict_transition give separate conditional slope steps.",
+        "lean": "PathCode.crossing constructs the three real signals. PathCode.binary_ceiling and PathCode.binary_attained settle the two-signal benchmark at every length up to π/2. PathCode.all_larger extends the strict win to every larger budget. PathGreen.rayleigh and PathCrossing.strict_transition give separate conditional slope steps.",
         "limits": "The proof of one final transition uses compactness, first variations, regularity and global comparison beyond these lemmas. A strict advantage at one length does not locate the first change exactly."
       },
       {

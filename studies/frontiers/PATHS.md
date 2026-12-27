@@ -23,7 +23,19 @@ At $L=1.44036603428$ the [rational certificate](../../explainer/index.html#check
 
 [PathCode.crossing](../../explainer/index.html#proof/PathCode.crossing) gives an independent Lean proof of a slightly stronger margin, **more than $3\times10^{-13}$ nats**, against every binary competitor in finite dimension. It [bounds the cosine at half length](../../explainer/index.html#proof/PathCode.near_box) by alternating series, [encloses the logarithms](../../explainer/index.html#proof/PathCode.log_est) after scaling by powers of two and [certifies the separation](../../explainer/index.html#proof/PathCode.advantage). A [factorization](../../explainer/index.html#proof/PathCode.factor) counts all three eigenvalues with multiplicity. Finally, [the realizing vectors](../../explainer/index.html#proof/PathCode.triple_code) have exactly the advertised total Bures angle and Holevo information.
 
-The finite comparison is separate from the continuous optimization. The [numerical search](../../explainer/index.html#case/path-capacity/3) can miss solutions. Defeating the best pair does not prove that this triple is optimal, that three is the next winning size or that a pair can never regain the lead.
+The finite comparison is separate from the continuous optimization. The [numerical search](../../explainer/index.html#case/path-capacity/3) can miss solutions. Defeating the best pair does not prove that this triple is optimal, that three is the next winning size or that an earlier loss could never have been followed by a recovery.
+
+## What about every larger budget?
+
+The answer from $L_0=1.44036603428$ onward is settled for finite outputs. [PathCode.all_larger](../../explainer/index.html#proof/PathCode.all_larger) constructs a triple that beats every pair at each $L\ge L_0$. Set $t=\min(L,\pi/2)$. The certified advantage in nats is greater than
+
+$$
+3\times 10^{-13}+\frac{\cos L_0-\cos t}{8}.
+$$
+
+Use the same weights and the same endpoint overlap at every budget. Change the adjacent overlap to $\cos(t/2)$. After a right angle the triple can stay fixed because no pair can exceed one bit.
+
+[The earlier comparison](../../explainer/index.html#note/curve-information/Curves.md) starts at 1.44037 with slightly different parameters. The new proof bounds finite changes in entropy. Put $x=\cos t$. When $x$ falls by $d\ge0$, the smaller eigenvalue of the two-dimensional block [gains at least](../../explainer/index.html#proof/PathCode.movement) $0.09d$. Throughout the interval the ratio of the larger eigenvalue to the smaller is at least 24. A [tangent inequality](../../explainer/index.html#proof/PathCode.secant) for entropy then bounds the triple’s gain below by $0.279d$ and the best pair’s gain above by $0.152d$. Their difference [grows by at least](../../explainer/index.html#proof/PathCode.widens) $d/8$. This argument only follows the explicit triple and the exact binary benchmark. It does not require regularity of any globally winning family.
 
 ## From the continuum to a finite answer
 

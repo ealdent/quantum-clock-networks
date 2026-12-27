@@ -74,12 +74,12 @@ The 16 original collections contain **496 files**. The guide organizes them into
 * **7,021 logical constants from the original files** passed kernel replay. Ten generated executable recursion helpers are counted separately. Every logical parent was checked. The [replay inventory](replay.json) lists ten generated name conflicts. Four identical equation lemmas and three congruence lemmas identical to imported Mathlib proofs were replayed under fresh names. Three private matcher helpers were checked for absence of references before replay under fresh names. No proof body was discarded. The signal package’s Main file contains only imports and audit commands.
 * **83 programs** reproduced the corresponding blocks in the supplied logs with outer whitespace stripped. The [candidate search](../../processed/path-capacity/search.py) also reproduces the six-start [probe](../../processed/path-capacity/probe.txt). The [rational certificate](../../processed/path-capacity/certificate.py) proves a feasible three-state advantage at one length. The exact first transition needs further analysis.
 
-The extensions add **723 results in 97 modules**, checked by incremental imports and kernel replay with local dependencies. The counts above exclude them.
+The extensions add **747 results in 100 modules**, checked by incremental imports and kernel replay with local dependencies. The counts above exclude them.
 
 | Extension | Results | What was added |
 | --- | ---: | --- |
 | [Clock records](READERS.md) and [memory](BINARY.md) | 178 | The archive limit, paired-state construction, cost of leaving the sector, location of a bit and optimal binary repair |
-| [Signals along a path](PATHS.md) | 123 | Optimal two-signal information, a certified ternary win and finite support under the integrated path equation |
+| [Signals along a path](PATHS.md) | 147 | Optimal two-signal information, a certified ternary win and finite support under the integrated path equation |
 | [Reading order](FRAME_ORDER.md) and [shared time](SIZE_TIME.md) | 202 | Sharp noise margins, two-qubit spacing and optimal conserving tests of a shared time in a model of expansion |
 | [Detector programs](PROGRAMMING.md) | 72 | Changing ranks, finite mixtures and the exact distance of a three-outcome qubit test |
 | [Signal ensembles](SIGNAL_PRIORITY.md) and [mixed states](MIXED.md) | 148 | Realizations, strict and weak changes, the aligned-phase test and mixed-state bounds |
