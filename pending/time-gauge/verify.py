@@ -142,6 +142,9 @@ EXPECTED = {
     "waves/Cutoff.lean": 3,
     "waves/Weigh.lean": 4,
     "waves/Spread.lean": 3,
+    "waves/Second.lean": 3,
+    "waves/Rises.lean": 3,
+    "waves/Slowly.lean": 3,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -241,6 +244,9 @@ IMPORTS = {
     "waves/Every.lean": ("waves/Undress.lean", "waves/Lasts.lean"),
     "waves/Weigh.lean": ("waves/Undress.lean",),
     "waves/Spread.lean": ("waves/Weigh.lean",),
+    "waves/Second.lean": ("waves/Spread.lean",),
+    "waves/Rises.lean": ("waves/Second.lean", "waves/Actual.lean"),
+    "waves/Slowly.lean": ("waves/Rises.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
