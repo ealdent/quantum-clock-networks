@@ -57,6 +57,7 @@
   "sustained.py": "PASS 72 gated finite sections, full partner spectra, all cuts and dark controls\nPASS 210 simultaneous strict wins in 25 finite designs, odds and exterior norm\nPASS 180 noncommuting compressions, paired and direct predictors, finite costs",
   "tag_signal.py": "24 independent command tables with complex instruments, 15 conserving tests and 5 certain flips",
   "ticks.py": "18 boundary problems at 9 prices and two band cutoffs\n72 integral checks, slope, shifted-profile sum rule and both endpoint corrections",
+  "twin_records.py": "4 exact clock cases, 40 rotated sources and 101 qubit distances attaining the bound",
   "velocity.py": "5 apertures, both writer quadratures, 30 propagated packets and their exterior controls",
   "wiring.py": "N=3..11. Local path matches dense rule for independent qutrit detunings.\n2035 distinct cuts matched the run count. 4016 perturbed principal blocks simple.\n9 positive local ground models with N-1 auxiliaries, no direct edges, maximum degree four."
 }

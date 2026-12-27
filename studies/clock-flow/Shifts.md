@@ -1,6 +1,6 @@
 # A detectable shift with no detectable choice of clock
 
-[Study 26](README.md) · [Repeated question](Repeat.md) · [Coherent bypass](Bypass.md) · [Proof inventory](lean.tsv)
+[Study 26](README.md) · [Repeated question](Repeat.md) · [Coherent bypass](Bypass.md) · [Entire final state](Twins.md) · [Proof inventory](lean.tsv)
 
 **A resident can detect a shift with certainty and still have no experiment in the model that tells which of the two clocks moved.** In the example below the first unread measurement and the proposed shift each leave the original stationary density unchanged. The evidence is entirely in the correlations. The measurement schedule and controls are physical assumptions in the transition hypothesis.
 
