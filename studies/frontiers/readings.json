@@ -453,6 +453,27 @@
         "argument": "Choose purifications at the Bures angle. Write the difference of acceptance probabilities as a real inner product involving their sum and difference. The binary observable contracts norm. This gives the sine of the angle. Averaging over both conditional date laws cannot increase that difference. A mixed clock has path length at most its energy spread times the window in units of ℏ.",
         "lean": "DateBit.fidelity verifies the probability bound. DateBit.path_limit transfers it to arbitrary Borel date laws. DateBit.Orbit.motion converts the energy budget and DateBit.sender_maximum proves attainability.",
         "limits": "This is a consequence of standard state discrimination and speed bounds. It concerns one fair bit about a date. The Holevo information optimum for a free path can benefit from more than two signals."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "DateTranslate.lean",
+          "UniformMotion.lean",
+          "DateMoments.lean",
+          "ClockVariation.lean",
+          "MeanVariation.lean",
+          "GapProbe.lean",
+          "ProbeMoment.lean",
+          "DateSlope.lean",
+          "DateLimit.lean",
+          "AngularDecision.lean"
+        ],
+        "title": "Does the gap survive if only actual motion counts?",
+        "finding": "Yes. Measure the total motion of the mixed state by the Bures angle, summing the changes over any partition of the whole window. A stationary partner still cannot beat min(1, 1/2 + L/π) for one fair bit. Every budget is attained. This removes the need to bound unused energy spread.",
+        "argument": "Take a small step to either side of every date. The common unitary law and the partition budget bound the change in the state. Compare the two answers with opposite signs. Stationarity makes the cost of the two probes identical after averaging. Divide the measurement entries by their energy gaps, which are at least π where the answer changes. A sine limit recovers the original score.",
+        "lean": "DateBit.Orbit.cost and variation bound translated states without sampling new dates. DateBit.Orbit.central combines the conditional averages. DateBit.probe_cost and signal recover the observable in the limit. DateBit.Orbit.angular_limit needs only a stationary mean. DateBit.angular_maximum and angular_separation give the exact decision theorem and gap.",
+        "limits": "The partner acts alone, the state follows a single unitary orbit and all outcomes count. This is a single-use result on a fair binary label. It makes no claim that a mixed orbit has the same Holevo information limit as a pure one."
       }
     ]
   }
