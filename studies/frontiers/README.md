@@ -6,6 +6,8 @@ A clock bit can make **one ordering identifiable** in a stationary system. This 
 
 **Does one time work for several energies?** In a model that uses volume to read a quantum field, [one measurement on two copies](SIZE_TIME.md) detects the failure of every common-time fit in a precise range. Below that range a frozen state can give a misleading success.
 
+**How much does one clock tell us?** [Three dates on a clock with a fixed Hamiltonian](ORBIT.md) exceed one bit of Holevo information at 1.5 radians of motion. This beats every two-level path and every pair of signals. The sender supplies the dates. [Try adjusting the duration](../../explainer/index.html#case/path-capacity/11).
+
 **Which reading came in the middle?** [The new analysis](FRAME_ORDER.md) separates the order inferred from pair transformations from the status of any past event. The best spacing in a two-qubit example tolerates every bounded score error below 28.125 percentage points. At the boundary one reported table fits all possible middle labels. [Try the calculation](../../explainer/index.html#case/time-gauge/1).
 
 **What does the measurement change?** A paired clock and material system can support [two ideal readers](READERS.md). A common list with only its labels changed is limited to 92.68% on both. A perfect reading costs 75% of the original pairings. A [different calibration](BINARY.md) localizes one bit in memory and gives an exact 43.75% disturbance cost for reading that bit without touching the clock. The comparison fixes which output space is tested. Neither experiment supplies a physical order for the readings.
@@ -68,18 +70,18 @@ These are candidate contributions from the supplied work. No exhaustive priority
 
 ## Verification
 
-The 16 original collections contain **496 files**. The guide organizes them into 126 investigations with 131 Markdown notes, 232 Lean sources, 83 calculation programs and 50 supporting files. The proofs added here live separately from the archived originals.
+The 16 original collections contain **496 files**. The guide organizes them into 127 investigations with 131 Markdown notes, 232 Lean sources, 83 calculation programs and 50 supporting files. The proofs added here live separately from the archived originals.
 
 * **2,877 original named proofs** include 49 without axiom dependencies. There are 3,609 links between named results. All 1,964 reports supplied in verification logs matched. Four concern definitions in the updated clock study. They are checked after joint import and excluded from the proof count. The detector and signal suites supplied commands for another 18 reports without logs. We compared those outputs with the command names and the dependencies found by joint import.
 * **7,021 logical constants from the original files** passed kernel replay. Ten generated executable recursion helpers are counted separately. Every logical parent was checked. The [replay inventory](replay.json) lists ten generated name conflicts. Four identical equation lemmas and three congruence lemmas identical to imported Mathlib proofs were replayed under fresh names. Three private matcher helpers were checked for absence of references before replay under fresh names. No proof body was discarded. The signal package’s Main file contains only imports and audit commands.
 * **83 programs** reproduced the corresponding blocks in the supplied logs with outer whitespace stripped. The [candidate search](../../processed/path-capacity/search.py) also reproduces the six-start [probe](../../processed/path-capacity/probe.txt). The [rational certificate](../../processed/path-capacity/certificate.py) proves a feasible three-state advantage at one length. The exact first transition needs further analysis.
 
-The extensions add **1000 results in 153 modules**, checked by incremental imports and kernel replay with local dependencies. The counts above exclude them.
+The extensions add **1058 results in 164 modules**, checked by incremental imports and kernel replay with local dependencies. The counts above exclude them.
 
 | Extension | Results | What was added |
 | --- | ---: | --- |
 | [Clock records](READERS.md) and [memory](BINARY.md) | 178 | The archive limit, paired-state construction, cost of leaving the sector, location of a bit and optimal binary repair |
-| [Signals along a path](PATHS.md) and [qubit bounds](QUBIT.md) | 400 | Finite and continuous equivalence in fixed dimension, exact qubit optimum, three-level advantage and finite support under the integrated path equation |
+| [Signals along a path](PATHS.md) and [qubit bounds](QUBIT.md) | 458 | Finite and continuous equivalence in fixed dimension, exact qubit optimum, three-level advantage and finite support under the integrated path equation |
 | [Reading order](FRAME_ORDER.md) and [shared time](SIZE_TIME.md) | 202 | Sharp noise margins, two-qubit spacing and optimal conserving tests of a shared time in a model of expansion |
 | [Detector programs](PROGRAMMING.md) | 72 | Changing ranks, finite mixtures and the exact distance of a three-outcome qubit test |
 | [Signal ensembles](SIGNAL_PRIORITY.md) and [mixed states](MIXED.md) | 148 | Realizations, strict and weak changes, the aligned-phase test and mixed-state bounds |

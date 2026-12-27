@@ -238,6 +238,28 @@
         "argument": "Preserve one extra average for each test of the states. Each sampled optimum uses the entire budget so all tests refer to the same two endpoint states. A nonnegative test vanishing just there forces concentration. Shortest arcs on the sphere determine the intermediate states below a right angle.",
         "lean": "PathMoments.Source.optimal_iff classifies every Borel prior. PathMoments.Source.all_pure forces even unused states to be pure. PathMoments.mixed_middle checks the exception at a right angle.",
         "limits": "Positions with the same state count together. The exact equality test assumes no imposed noise floor. It says nothing about the rate at which a clock traverses a path."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "OrbitMesh.lean",
+          "OrbitSpeed.lean",
+          "EnergyClock.lean",
+          "OrbitOverlap.lean",
+          "OrbitVariance.lean",
+          "ClockLength.lean",
+          "DialSpectrum.lean",
+          "DialEntropy.lean",
+          "ThreeEnergy.lean",
+          "DialGram.lean",
+          "FixedSeparation.lean"
+        ],
+        "title": "Can one fixed clock carry more than a bit?",
+        "finding": "Yes. Three dates on one fixed three-level clock carry between 1.0002996 and 1.0002999 bits at an angular cost of 1.5 radians. This exceeds all qubit paths even with arbitrary reading distributions, and all two-signal alphabets even with more levels.",
+        "argument": "The clock energies are −2, 0 and 2. Their probabilities are 9/32, 7/16 and 9/32. Give the midpoint one eighth of the probability and split the rest between the endpoints. Compute the full cost from the energy variance and the information from the three eigenvalues of the weighted overlap matrix.",
+        "lean": "PathClock.Clock.length_iff proves the pure-orbit length formula. PathClock.Dial.full_cost, PathClock.Dial.interval and PathClock.Dial.separation check the whole trajectory, the bit interval and both comparisons.",
+        "limits": "Holevo information describes an asymptotic encoding limit with collective decoding. The date is supplied to the encoder. Neither the first winning clock nor the existence of physical passage follows."
       }
     ]
   }
