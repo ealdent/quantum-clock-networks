@@ -371,6 +371,22 @@
         "argument": "An invariant effect has entries only between equal reader energies. Additive stationarity then forces equal signal energies for every surviving matrix element, separately on every measurable set of dates. A true orbit has fixed nonzero magnitude for each coherence between occupied energies.",
         "lean": "RemoteTime.no_coherence proves the block restriction for each event. RemoteTime.autonomous_iff characterizes feasibility and RemoteTime.silent gives the identical states and zero information.",
         "limits": "The effect acts only on the partner. A test comparing both systems together can conserve their total energy while accessing relative phase. Supplying a separate phase reference also changes the model."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "RemotePositive.lean",
+          "RemoteInverse.lean",
+          "ClockFilter.lean",
+          "Heralding.lean",
+          "BestFraction.lean"
+        ],
+        "title": "How often can a stationary source imitate a chosen signal?",
+        "finding": "If a success flag is allowed and the unconditioned target state is fixed to the dephased starting state, any desired date law is possible on some runs. The maximum success probability is the reciprocal of the largest eigenvalue of the phase matrix. At least one run per occupied energy level can be kept on average.",
+        "argument": "Failure must leave a positive residual state. Invert the purification on its occupied subspace to turn this into one matrix inequality. The phase measurement scaled by the success probability works exactly whenever the inequality holds. Its missing probability is the flagged failure outcome.",
+        "lean": "RemoteTime.success checks both outcome probabilities. RemoteTime.filter_iff gives the exact test, RemoteTime.best_rate its closed interval of solutions, and RemoteTime.universal a dimension bound.",
+        "limits": "The target reduced state before selection keeps each energy block of the initial pure state and removes coherence between unequal energies. The result allows all partner measurements. Changing this marginal, charging the phase reference or allowing a date-dependent target operation changes the problem."
       }
     ]
   }
