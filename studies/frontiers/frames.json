@@ -4,7 +4,7 @@
     "title": "Can we tell which reading came between two others?",
     "takeaway": "Erase the dates on three clock readings. Keep the same two physical parts at each reading. If those parts interact under one fixed law over a short enough interval, a quantity computed from their joint transformations identifies the endpoints. The third reading is the middle one.",
     "relation": "This asks how much order survives when we can change the description at each reading. A frame is a choice of coordinates for the other systems, made separately at each clock value. The answer depends on which changes preserve the physical setup. One stationary vector, the full space of allowed states and the full constraint operator supply different evidence.",
-    "status": "The strongest result recovers relative order inside a specified family. It assumes the common law and a division into parts. It also needs access to joint transformations or equivalent information about the space of solutions. A collection of single-clock outcomes does not supply that information. Neither a present moving through the readings nor a cause of passage follows.",
+    "status": "These studies ask different questions. Recovering an order from undated readings needs a common law and a specified division into parts. Conditional change can coexist with several inequivalent choices of clock. In a separate expanding model the geometry can supply a common Schrödinger time in a precise large-size limit. Neither result explains why measuring a clock would make time pass.",
     "experiments": [
       {
         "dir": "order",
@@ -72,7 +72,18 @@
         "finding": "With the local spectra fixed and no dial, group the zero-energy sector by clock energy. The sorted squared Schmidt coefficients within each block label the remaining choices. Their total sum is one.",
         "argument": "Reduce to unitaries preserving the constraint. Show equal labels give equivalent divisions, then construct every allowed label. With block sizes m and n, each contributes min(m,n) entries before the one normalization constraint.",
         "lean": "Divisions.classification and Divisions.label_reached give the equivalence and reachability. Family.dimension and Family.count formalize the parameter count.",
-        "limits": "Credit for the count goes to Riakhovskiy, Proposition 1. The integer counts continuous parameters, not individual clocks. The formal label space includes zero weights and rank-deficient faces."
+        "limits": "Credit for the count goes to Riakhovskiy, Proposition 1. The integer counts continuous parameters, not individual clocks. The formal label space includes zero weights and rank-deficient faces.",
+        "files": [
+          "README.md",
+          "Divisions.lean",
+          "Family.lean",
+          "Gram.lean",
+          "Kernel.lean",
+          "Orbits.lean",
+          "Schmidt.lean",
+          "Splits.lean",
+          "check.py"
+        ]
       },
       {
         "dir": "relativity",
@@ -169,6 +180,75 @@
         "argument": "Separate the data fixed by each study before comparing conclusions. In particular, a fixed full constraint and fixed dial impose stronger conditions than a space of solutions without a dial.",
         "lean": "This is a literature review. Use DialRigidity.rigid, Divisions.classification and Emerge.order_iff_interaction to check the precise statements being compared.",
         "limits": "The survey records the archive’s assessments. It is neither an exhaustive search nor independent validation. Its confidence estimates do not measure priority."
+      },
+      {
+        "dir": "divisions",
+        "files": [
+          "General.lean",
+          "Near.lean",
+          "Unique.lean",
+          "Reading.lean"
+        ],
+        "title": "When is there just one way to split off the clock?",
+        "finding": "With the two spectra fixed, no chosen dial, and the stated equivalence of divisions, there is one class exactly when the sum of the smaller multiplicities in the matched energy blocks is one. For grouped energies the labels also describe which classes are close.",
+        "argument": "Diagonalize both Hermitian operators and reduce the comparison to the energy blocks of experiment 8. A compact graph gives continuity. On two levels, exchanging two matched pairs preserves an equal-amplitude state yet cannot be performed by a product transformation.",
+        "lean": "General.classification and General.unique_iff include arbitrary Hermitian energies. Near.label_continuous and Near.homeomorphic describe the topology in grouped coordinates. Reading.differ distinguishes two readings of equivalence.",
+        "limits": "Riakhovskiy’s count uses orbits of the state with respect to local energy symmetries. Requiring the transformation itself to preserve the initial split is stricter. The dimension claim for that second reading remains a written argument."
+      },
+      {
+        "dir": "divisions",
+        "files": [
+          "Change.lean",
+          "Example.lean"
+        ],
+        "title": "Does seeing change tell us which part is the clock?",
+        "finding": "No. With additive energy and a stationary pure vector, some clock reading can reveal change of the remaining system exactly when at least two clock energies have weight. Then there are inequivalent ways to split off a clock.",
+        "argument": "A single energy can only contribute a common phase. For two occupied energies, build a clock probe with one component in each and change the relative phase by π. In a two-level example the probability of return at half a cycle is (1 − 2w)² for population w.",
+        "lean": "Change.schrodinger derives the conditional evolution. Change.changes_iff and Change.ambiguous give the criterion and the ambiguity. Example.at_pi evaluates the two-level return.",
+        "limits": "Here change means two conditional vectors that are not scalar multiples. The result is existential over probes. It assumes grouped diagonal energies, no interaction, and no externally specified dial. It does not say every admissible division shows change."
+      },
+      {
+        "dir": "many",
+        "files": [
+          "README.md",
+          "Zero.lean",
+          "Fade.lean",
+          "check.py"
+        ],
+        "title": "How does the choice of zero energy affect a clock made from geometry?",
+        "finding": "In this homogeneous model an observer-independent vacuum density gives a contribution proportional to volume. For a negative leading density, bounded solutions decay at large size.",
+        "argument": "The pressure rule and the volume derivative force the linear term. The lowest-energy shifts of finitely many modes stay bounded. For a negative volume term the constraint forces the squared norm of a bounded solution toward zero.",
+        "lean": "Zero.same, Zero.volume and Zero.middle check the energy conventions. Fade.below and Whole.dies prove the bounded-solution implication. The exact calculation separately builds the field from creation and annihilation operators.",
+        "limits": "Decay of a bounded wave amplitude is the mathematical conclusion. A statement about the lifetime of the universe requires additional physics. The model has one size variable and a finite number of momenta."
+      },
+      {
+        "dir": "many",
+        "files": [
+          "Exact.lean",
+          "Settle.lean",
+          "Shared.lean",
+          "Modes.lean"
+        ],
+        "title": "Can one time coordinate work for a whole quantum field?",
+        "finding": "Yes in a particular limit. In a homogeneous model with a background term k²s²ᑫ and q > 1/3, all finitely many modes can share one Schrödinger time. A second branch runs in reverse.",
+        "argument": "The size coordinate s is proportional to the square root of volume. Remove an overall oscillation and rescale the amplitude. The remaining error is integrable. The two parts approach opposite evolutions generated by the field energy at rest, with dτ/ds = 1/(2ksᑫ).",
+        "lean": "Settle.settles, Shared.shared and Exact.exact control the limiting equation. Modes.near_calm gives the perturbation estimate. Whole.follows applies it to finitely many modes and Whole.mixture treats an additional matter and radiation term.",
+        "limits": "The approximation error tends to zero in the rescaled state as size grows. This is not an exact identity at finite size. The model specifies the constraint and the size coordinate, and does not select a single branch by a measurement."
+      },
+      {
+        "dir": "many",
+        "files": [
+          "Whole.lean",
+          "Clock.lean",
+          "Edge.lean",
+          "Never.lean",
+          "numerics.py"
+        ],
+        "title": "When does every choice of one common time fail?",
+        "finding": "Consider three occupied levels at rest with energies 0, e and 2e on a growing branch. An asymptotic fit retaining all three with one time and one common multiplier exists exactly for q > 1/3. This is also the acceleration condition in the given three-dimensional model.",
+        "argument": "In a common time, the phases at the two ends add up to twice the middle phase, up to a constant. Actual rates contain a square root of background plus energy. Its curvature gives a phase mismatch whose accumulated value runs through infinitely many turns for q ≤ 1/3.",
+        "lean": "Never.tie_grows and Edge.fixed control the two regimes. Edge.exactly and Whole.exactly give the equivalence. Clock.speeds_up and Clock.for_ever separate acceleration from whether the effective time is unbounded.",
+        "limits": "Assume k > 0, e > 0 and q > −1. The obstruction needs three nonzero growing coefficients and no contracting component there. It does not exclude every notion of time. The necessity result for general moving modes remains separate."
       }
     ]
   },

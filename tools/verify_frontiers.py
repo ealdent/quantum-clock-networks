@@ -224,6 +224,25 @@ def check_reports(paths, sources, outputs):
     return [report for _, report in actual.elements()] + direct
 
 
+def confirm_reports(tmp, imports, command, env, reports, proofs):
+    # The updated time-gauge logs include four definitions. Check them
+    # again in the joint environment without counting them as proofs.
+    definitions = {"Near.classes", "Reading.Literal", "Reading.trade", "Reading.exchange"}
+    missing = {name for name, _ in reports} - proofs.keys()
+    if missing - definitions:
+        raise SystemExit(f"Unindexed axiom reports: {sorted(missing - definitions)}")
+    extra = {}
+    if missing:
+        queries = "\n".join(f"#print axioms {name}" for name in sorted(missing))
+        (tmp / "Definitions.lean").write_text(f"{imports}\n{queries}\n")
+        extra = dict(reported_axioms(run([*command, "Definitions.lean"], tmp, env)))
+        if extra.keys() != missing:
+            raise SystemExit("Incomplete definition audit")
+    checked = proofs | extra
+    if any(checked.get(name) != deps for name, deps in reports):
+        raise SystemExit("Printed and imported axiom dependencies differ")
+
+
 def check_imports(tmp, paths, sources, command, env, outputs):
     modules = {module(k): p for k, p in sources.items()}
     if len(modules) != len(sources):
@@ -237,8 +256,7 @@ def check_imports(tmp, paths, sources, command, env, outputs):
     previous = {x.split("\t")[3] for x in AUDIT.read_text().splitlines()[1:]}
     if fresh.keys() & previous:
         raise SystemExit(f"Duplicate proof names: {fresh.keys() & previous}")
-    if any(fresh.get(name) != deps for name, deps in reports):
-        raise SystemExit("Printed and imported axiom dependencies differ")
+    confirm_reports(tmp, imports, command, env, reports, fresh)
     print(f"PASS: {len(modules)} joint imports, {len(fresh)} named proofs, "
           f"{len(reports)} checked axiom reports", flush=True)
     return "\n".join(lines) + "\n", replay(tmp, modules, imports, command, env)
