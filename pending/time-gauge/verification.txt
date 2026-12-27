@@ -1390,6 +1390,98 @@ Lean --trust=0 -DwarningAsError=true
 'Limits.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Limits.one_time' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+[endless/Quiet.lean]
+'Quiet.means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quiet.act_is' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quiet.act_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quiet.act_act_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quiet.lowest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quiet.share_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[endless/Crowd.lean]
+'Crowd.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crowd.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Crowd.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[endless/Joint.lean]
+'Joint.stays_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[endless/Entry.lean]
+'Entry.Sky.part_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entry.Sky.part_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Entry.Sky.first_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[endless/Ahead.lean]
+'Ahead.full_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ahead.full_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ahead.wave_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ahead.rate_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[endless/Matter.lean]
+'Matter.steady' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matter.mean_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matter.turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matter.norm_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[endless/Toll.lean]
+'Toll.lose_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toll.err_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toll.loseH_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toll.errH_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toll.full_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toll.drift_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toll.miss_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[endless/Endless.lean]
+'Endless.load_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endless.load_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endless.drift_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endless.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endless.enters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Endless.stays' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[endless/Sea.lean]
+'Sea.follows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sea.forever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sea.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sea.clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[endless/Regardless.lean]
+'Regardless.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Regardless.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Regardless.off_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Regardless.slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Regardless.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[endless/Spent.lean]
+'Spent.act_seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spent.act_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spent.moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spent.sea_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spent.fades_down' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[endless/Exactly.lean]
+'Exactly.calm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactly.whole_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactly.off_heap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exactly.exactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[endless/Arrivals.lean]
+'Arrivals.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrivals.fixed_not' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arrivals.slowly' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[endless/Dwindle.lean]
+'Dwindle.fade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dwindle.state' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[endless/Explicit.lean]
+'Explicit.curve_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Explicit.first_is' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Explicit.sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Explicit.ours' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 [gauge/check.py]
 one-tick laws on three readings: 46656 pairs, 18144 related by a frame, always exactly the pairs with conjugate loop products
 laws with trivial loop product carried to the law that does nothing: 36
@@ -1935,4 +2027,21 @@ energies 0 and 2 together, over all amplitudes: the matter turns by the times 0.
 energies 0 and 4 together, over all amplitudes: the matter turns by the times 0.2923, 0.3320, 0.3429 when the size doubles. log(s)/2 gives 0.3466
 PASS: floating-point calculations.
 
-PASS: 141 Lean files, 1107 standard-only axiom reports, 21 exact calculation scripts, 8 floating-point scripts.
+[endless/numerics.py]
+The law with random contents: largest mismatch 9.5e-10.
+One excited wave with a shrinking part: size, growing part, shrinking part (each turned back by the time).
+   1.0   +2.4619+0.0000i   +0.9005+0.0000i
+   2.0   +2.2102-0.0209i   +0.6481+0.0179i
+   4.0   +2.1546-0.0255i   +0.5918+0.0154i
+   8.0   +2.1326-0.0283i   +0.5701+0.0116i
+  largest change from size to size: 2.5e-01, 5.6e-02, 2.2e-02
+Our universe: k = 3.67e+42 per cubic metre.
+  shortest wavelength     sum of shares    sum of costs    e-folds of volume until the costs reach 1%
+  1 km                      1.6e-27          1.5e-02         6.7e-01
+  1000 km                   1.6e-39          1.5e-17         6.7e+14
+  1 light year              2.0e-79          2.0e-67         5.1e+64
+  2 pi Hubble lengths      2.0e-123         3.3e-122        3.0e+119
+  one over the entropy of the horizon: 3.0e-123
+PASS: floating-point calculations.
+
+PASS: 156 Lean files, 1169 standard-only axiom reports, 21 exact calculation scripts, 9 floating-point scripts.
