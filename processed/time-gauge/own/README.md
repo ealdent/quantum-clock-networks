@@ -129,7 +129,7 @@ For the main question of this folder: time as a relation between a clock and a s
 - **Result 4 quantizes one number.** The shape of space and all waves are left out. Such a cut is common, but it is not known to be a good approximation to a full theory of quantum gravity.
 - **The order of the factors is a choice.** The constraint is taken in the form that is simplest in $s$, with the time at rest as the unit. DeWitt made the same choice. The sign of the energy and with it the condition of Result 4 come from the classical law. The rates for small universes could change with another choice.
 - **"Bounded" and "growing" are conditions.** The parts of the state that grow without limit or that describe a contracting universe are left out by hand.
-- **One pair is not a quantum field.** Mixing positive and negative energies is allowed for one particle. In a quantum field it means that pairs of particles appear, and the second reading of the energies above is then the better one.
+- **One pair is not a quantum field.** Mixing positive and negative energies is allowed for one particle. In a quantum field it means that pairs of particles appear, and the second reading of the energies above is then the better one. The study of [a field](../many/README.md) confirms this and shows when all its parts share one time.
 - **The volume has to be finite** for the energy in it to make sense. In a flat universe one has to choose a region, or let space close on itself.
 - **Light is still an input.** That light is focused in proportion to energy is assumed in Result 1.
 - **The six constraints without interaction, Dirac's equation for the pair, quantum theory and the clocks** are inputs, as in the matter study.
