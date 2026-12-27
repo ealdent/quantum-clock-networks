@@ -6,7 +6,7 @@
 
 $$(B-1)+\sum_e\big(\min(m_e,n_{-e})-1\big).$$
 
-Here $m_e$ clock levels have energy $e$, $n_{-e}$ levels of the rest have energy $-e$, and $B$ counts the energies $e$ that have both. The statement and the route of the proof are Riakhovskiy's, [Zenodo record 24421506](https://zenodo.org/records/24421506). This note adds the formal proof and nothing to the physics. One theorem, [Divisions](Divisions.lean) `classification`, states the result whole: for a physical vector of length one, the admissible divisions up to equivalence correspond one to one to the labels. They are all equivalent exactly when the number above is zero ([Unique](Unique.lean) `unique_iff`).
+Here $m_e$ clock levels have energy $e$, $n_{-e}$ levels of the rest have energy $-e$, and $B$ counts the energies $e$ that have both. The statement and the route of the proof are Riakhovskiy's, [Zenodo record 24421506](https://zenodo.org/records/24421506). This note adds the formal proof and nothing to the physics. One theorem, [Divisions](Divisions.lean) `classification`, states the result whole: for a physical vector of length one, the admissible divisions up to equivalence correspond one to one to the labels. They are all equivalent exactly when the number above is zero ([Unique](Unique.lean) `unique_iff`). Both hold for any Hermitian energies of clock and rest ([General](General.lean) `classification`, `unique_iff`).
 
 Part of [Which part of a quantum clock fixes the history?](../README.md)
 
@@ -57,6 +57,10 @@ Another division is the first one moved by a unitary $W$. Riakhovskiy calls it a
 | The product of the state of the rest at reading zero with its state at the reading $t$ is $\sum_q e^{i\varepsilon_q t}\,\lvert\psi_0(q)\rvert^2$, where level $q$ of the rest has the energy $-\varepsilon_q$. | `overlap` |
 | With one level at each of two energies, every physical vector of length one has an admissible division for each share $w$ of the weight from 0 to 1, and no two of these are equivalent. | [Example](Example.lean) `family` |
 | Seen from the division with the share $w$, with the clock in the sum of its two levels, the rest is found again in its first state at the reading $t$ with probability $1-4w(1-w)\sin^2(t/2)$. | `returns`, `unit`, `unit_at`, `at_pi` |
+| A unitary change of basis of the clock and one of the rest, between any finite sets of levels, carries the constraint to the constraint of the two energies in the new bases. It carries admissible divisions to admissible divisions and equivalent divisions to equivalent ones. | [General](General.lean) `move_constraint`, `admissible_move`, `equivalent_move` |
+| A Hermitian matrix, in the basis of its eigenvectors grouped by eigenvalue, is the energy with levels grouped by energy. | `basis_diagonal`, `diagonalize` |
+| **For any Hermitian energies of clock and rest and a physical vector of length one, a map gives every admissible division a label. Two admissible divisions are equivalent exactly when their labels agree. Every label is the label of an admissible division. The labels span a flat set of dimension $(B-1)+\sum_e(r_e-1)$, where $m_e$ and $n_{-e}$ are the multiplicities of $e$ and $-e$ among the eigenvalues of the two energies.** | `classification`, `clock_eq`, `rest_eq` |
+| For any Hermitian energies, all admissible divisions are equivalent exactly when the count is zero. | `unique_iff` |
 
 ## What the count measures
 
@@ -81,6 +85,20 @@ Riakhovskiy states the equivalence as "unitaries preserving $C$, $\tau_0$ and $\
 Read word for word, the source's phrase could also ask that the unitary keep the first division, which is to say that it be a product. That reading does not give the source's count. Take the example with two levels and a vector with weight on both. The unitaries that commute with the constraint have six dimensions and the products among them three. The products that keep the vector up to a phase act as a number on each eigenspace of the constraint, so they identify nothing further. That leaves a family of three dimensions, where the source counts one. This paragraph is argued by hand.
 
 The proof only puts earlier statements together. By `admissible`, $W=M\,(u\otimes v)$. The vector $M^\dagger\Omega$ is physical and of length one, so it is made of blocks (`physical_iff`) and has a label (`label`). By `local_iff` the unitaries of the blocks are a unitary of the clock and one of the rest, and these go into $M$. If $U$ makes two divisions equivalent, $M_2^\dagger UM_1$ is a unitary of the clock times one of the rest and commutes with $C$. By `product_iff` each factor commutes with its own energy, so it acts block by block and keeps the label. For the third part, `reach_pairs` gives a symmetry that carries the vector with a given label to $\Omega$.
+
+## Any Hermitian energies
+
+[Divisions](Divisions.lean) takes the two energies diagonal, with levels grouped by energy. [General](General.lean) removes that condition. The clock energy $H_c$ and the energy $H_r$ of the rest are any Hermitian matrices on any finite sets of levels.
+
+The energies $e$ are the eigenvalues of $H_c$, together with those of $H_r$ with the sign reversed. The number $m_e$ is the multiplicity of $e$ among the eigenvalues of $H_c$ (`clock_eq`), and $n_{-e}$ that of $-e$ among the eigenvalues of $H_r$ (`rest_eq`). Admissible and equivalent are defined as before, with $H_c$ and $H_r$ in place of the diagonal energies (`admissible_iff`, `equivalent_iff`).
+
+> **`classification`.** Let $H_c$ and $H_r$ be Hermitian and $\Omega$ a physical vector of length one. There is a map from divisions to labels with these properties. Every admissible division gets a label. Two admissible divisions are equivalent exactly when they get the same label. Every label is the label of an admissible division. The labels span a flat set of dimension $(B-1)+\sum_e(\min(m_e,n_{-e})-1)$.
+
+So the admissible divisions up to equivalence correspond one to one to the labels, whatever the Hermitian energies. They are all equivalent exactly when the count is zero (`unique_iff`).
+
+The proof is a change of basis. Mathlib's spectral theorem gives each energy a unitary matrix of eigenvectors. Grouping the eigenvectors by eigenvalue gives a matrix $A$ from the levels of the clock to the grouped levels with $A^\dagger H_cA$ diagonal (`basis_diagonal`), and a matrix $B$ for the rest. The map $X\mapsto(A\otimes B)^\dagger X\,(A\otimes B)$ keeps products of operators, unitaries, operators that are a clock part times a part of the rest, and characteristic polynomials. So it carries admissible divisions to admissible divisions and equivalent ones to equivalent ones, and so does its inverse (`admissible_move`, `equivalent_move`). The theorem for grouped levels then gives the theorem here.
+
+The theorem says that such a map exists. That the label of a division does not depend on the eigenvectors chosen is not stated. The statements about change in the next section stay with diagonal energies.
 
 ## When the rest changes
 
@@ -132,7 +150,7 @@ The [spectrum](../spectrum/README.md) note has the same example with other numbe
 - It confirms Lemma 1 and Proposition 1 of Riakhovskiy's note in the forms of the table. The note is a preprint on Zenodo and is not peer reviewed. The check covers its mathematics for two parts in finite dimension, which is the case the note treats.
 - One theorem, `classification`, says that divisions up to equivalence correspond to labels. It joins the rows about operators on pairs of levels with the rows about matrices of coefficients. It holds for every physical vector of length one, with no condition that the vector be generic. All admissible divisions are equivalent exactly when the count is zero (`unique_iff`).
 - Which divisions count as the same is this note's reading of one phrase of the source. `orbit_iff` shows that the reading agrees with the orbits named in the source's proof. That the other reading of the phrase gives another count is argued by hand.
-- In [Kernel](Kernel.lean), in `reach` and in `classification` the energies are diagonal, with levels grouped by energy. A Hermitian operator has such a basis by the spectral theorem. That step is not restated. `admissible` holds for any Hermitian $H_c$ and $H_r$, and `product_iff` for any matrices.
+- [General](General.lean) `classification` and `unique_iff` hold for any Hermitian energies on any finite sets of levels. The step from energies that are diagonal, by the spectral theorem, is proved there. The statements about change in [Change](Change.lean) and the [example](Example.lean) are for diagonal energies, because the state of the clock at a reading is defined by phases on levels of fixed energy.
 - The dimension is that of the flat set spanned by the labels. That vectors near one another have labels near one another, and the reverse, is not formalized. The check script counts the directions along a typical orbit instead, and the two agree.
 - Riakhovskiy's remark is proved in [Change](Change.lean): the rest changes relative to the clock exactly when two energies carry weight, and then the division is not unique. The state of the clock at a reading is defined there by phases on levels of fixed energy. That this is the exponential of the energy is not restated.
 - The spectra of the two parts are held fixed, as in the source. The [spectrum](../spectrum/README.md) note has six levels that split into clock and rest in two ways with different spectra (`two_ways`). Such divisions are not counted.
@@ -143,6 +161,7 @@ The [spectrum](../spectrum/README.md) note has the same example with other numbe
 | File | Contents |
 |---|---|
 | [Divisions.lean](Divisions.lean) | 17 audited declarations. The joined theorem: divisions up to equivalence are the labels. Imports Splits and Kernel. |
+| [General.lean](General.lean) | 25 audited declarations. Any Hermitian energies: the change of basis to grouped levels, the classification and the criterion for uniqueness. Imports Unique. |
 | [Example.lean](Example.lean) | 15 audited declarations. The example with two levels as an instance: a line of divisions, and the probability to return. Imports Change. |
 | [Change.lean](Change.lean) | 20 audited declarations. When the rest changes relative to the clock, and that the division is then not unique. Imports Unique. |
 | [Unique.lean](Unique.lean) | 11 audited declarations. When the division is unique, and that the classes are the orbits of the source. Imports Divisions. |
