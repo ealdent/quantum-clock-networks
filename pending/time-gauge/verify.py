@@ -185,6 +185,7 @@ EXPECTED = {
     "late/Reach.lean": 3,
     "late/Logarithm.lean": 6,
     "late/Calm.lean": 6,
+    "late/Between.lean": 9,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -324,6 +325,7 @@ IMPORTS = {
     "forever/Possible.lean": ("forever/Covers.lean",),
     "late/Logarithm.lean": ("late/Reach.lean",),
     "late/Calm.lean": ("late/Logarithm.lean",),
+    "late/Between.lean": ("late/Calm.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

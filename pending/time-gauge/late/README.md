@@ -6,6 +6,7 @@
 
 - **Why this matters for time.** Time in these studies comes out of the constraint as a first approximation, with corrections. If the first correction grew without end, the approximation would fail at late times, and Schrödinger's equation with it.
 - **What is proved.** In the usual variable the correction grows like $-2\log(-\eta)$ for every start. In the amplitude it has a limit for every start. The two calculations differ in one place only, the energy that is squared.
+- **Many waves.** The square of the energy ties all waves to each other. The papers drop these ties and say that a thorough treatment is missing. To first order they are solved here: each wave changes as if it were alone, and the strengths of two waves vary together by an amount with a simple formula.
 - **What this is not.** The value −3/4 is not a prediction for the sky. General relativity has more terms of the same order, and they are left out here as in the papers.
 
 This holds within a model. See [Limits](#limits).
@@ -61,19 +62,38 @@ The state is a bell-shaped curve with a small correction of second and fourth or
 
 The numbers are from [check.py](check.py). It also derives both sets of equations in exact arithmetic and confirms that the formula in print solves the usual ones. So the calculation in print is right for its equations. What fails is the step before them.
 
+## Many waves at once
+
+With several waves the energy is a sum, $E=\sum_jE_j$, and $E^2$ contains $2E_iE_j$ for every pair. The 2021 paper leaves these terms out under the name random phase approximation and says that "a thorough treatment of the random phase approximation for the master WDW equation (65) is lacking in the literature". To the order of the first correction the question has a short answer.
+
+> **Other waves act on one wave only through their mean energy.** Let the waves start without ties. Take any quantity $X$ of one wave, and let $R$ be the energy of all the others. To first order, the terms with $R$ change the mean of $X$ exactly as much as if $R$ were the number $\langle R\rangle$ ([Between](Between.lean) `through_mean`).
+
+> **As if alone.** If the mean energies are counted with the background, the other waves have no effect on a single wave, however many there are (`as_if_alone`).
+
+So for one wave at a time, leaving these terms out is exact, provided that the mean energies are treated in this way. It is not exact for comparing two waves.
+
+> **Two waves end up tied.** For the start without swings, and for wave numbers $a$ and $b$ in units of $k$, the squares of the two amplitudes vary together. Relative to the product of their mean values, and in units of $\kappa H_0^2$, the amount at late times is
+> $$\frac{a^2+3ab+b^2}{2ab\,(a+b)^3}>0$$
+> (`tie_is`, `tie_ends`). For any other start the tie also stops (`tie_stops`).
+
+The reason is that all waves share one clock. The size of the universe reacts to the energy of each, and so a strong wave comes with other strong waves. No paper read here gives this amount. As with −3/4, it is not a prediction, because terms of the same order are missing.
+
+**The mean energy of the wave itself.** If it is also counted with the background, as in the studies with infinitely many waves, the correction to the mean square is exactly $-\tfrac12$ at all times in place of $-\tfrac34$ (`counted`). The papers do not do this.
+
 ## Beyond the first correction
 
 The [waves](../waves/README.md) study treats the same kind of constraint without an expansion, for matter and any finite number of oscillators that are frozen in this way. There the whole solution settles, with an error that falls like $s^{-1/3}$, where $s$ is the square root of the volume ([Universe](../waves/Universe.lean) `ours_whole`). In the state that it settles to, the weight of each amplitude never changes. So the probabilities for the amplitude settle, and no logarithm can add up in them at any order.
 
 ## What this says about time
 
-1. **A reason for doubt is gone.** The papers on inflation gave the logarithm as a reason why the emergence of Schrödinger's equation may fail at late times. In the amplitude the first correction does not grow.
-2. **Which variables are held fixed matters.** "The size is the clock" is only a complete statement if one also says what is kept fixed while the size changes. Here, keeping $h$ fixed gives a clean time, and a careless use of $v$ gives an error that looks like a failure of time.
+1. **A reason for doubt is gone.** The logarithm endangers the expansion from which Schrödinger's equation comes, as the papers say. In the amplitude the first correction does not grow, and the expansion stays good at late times to this order.
+2. **A shared clock ties what it times.** The size of the universe is one clock for all waves. To first order this does not disturb any single wave. It shows only when two of them are compared.
+3. **Which variables are held fixed matters.** "The size is the clock" is only a complete statement if one also says what is kept fixed while the size changes. Here, keeping $h$ fixed gives a clean time, and a careless use of $v$ gives an error that looks like a failure of time.
 
 ## Limits
 
-- **A free wave.** For a field without mass, on a space that is taken to be the same everywhere, the constraint with $h$ has no further terms. For gravitational waves general relativity has further terms of third and fourth order in $h$. They are of the same order as $E^2$, and nobody has included them. So the complete correction for gravitational waves is not known, and it could contain a logarithm from another source.
-- **One wave at a time.** The square of the energy also ties different waves to each other. Those terms are left out here, as in the papers. The [forever](../forever/README.md) study keeps them in another model.
+- **A free wave.** For a field without mass, on a space that is taken to be the same everywhere, the constraint with $h$ has no further terms. For gravitational waves general relativity has further terms of third and fourth order in $h$. They are of the same order as $E^2$, and none of the papers read here includes them. So the complete correction for gravitational waves is not known, and it could contain a logarithm from another source.
+- **Waves without ties at the start, and first order only.** The statements about several waves use both. The [forever](../forever/README.md) study has the whole constraint with many waves, in another model.
 - **The start is formal.** Far in the past the correction is not small compared with the wave's own energy. The start without swings is chosen as in the literature.
 - **An exact constant rate.** Real inflation slows down and ends.
 - **Nothing that can be seen.** With the known bounds on inflation, $\kappa H_0^2$ is about $10^{-10}$ or smaller.
@@ -84,18 +104,19 @@ The [waves](../waves/README.md) study treats the same kind of constraint without
 |---|---|---|
 | Kiefer and Krämer 2012, [arXiv:1103.4967](https://arxiv.org/abs/1103.4967), and Bini, Esposito, Kiefer, Krämer and Pessina 2013, [arXiv:1303.0531](https://arxiv.org/abs/1303.0531) | The same correction in the amplitude of a field, with the same energy squared. The term of fourth order is dropped, and the correction is assumed to vanish at late times. | **The nearest work.** There is no logarithm in it. It does not say so, because the logarithm was found later. |
 | Brizuela, Kiefer and Krämer 2016, [arXiv:1511.05545](https://arxiv.org/abs/1511.05545) | The change to $v$. A more fundamental quantization would need "to complete the above-mentioned canonical transformation to the background degrees of freedom by correcting them with quadratic terms in the perturbations". | Names the step that is missing. It says that the Hamiltonian stays the same, which holds up to second order in the wave. It finds a "freezing" and no logarithm, after taking out the imaginary terms of its equation. The 2021 paper puts them back. |
-| Chataignier and Krämer 2021, [arXiv:2011.06426](https://arxiv.org/abs/2011.06426) | The full first correction in $v$, equation 158, with the term of fourth order. It "diverges" at late times. | The calculation that is repeated here. |
+| Chataignier and Krämer 2021, [arXiv:2011.06426](https://arxiv.org/abs/2011.06426) | The full first correction in $v$, equation 158, with the term of fourth order. It "diverges" at late times. The terms between different waves are left out. | The calculation that is repeated here, and the question about the terms between waves. |
 | Brizuela and Muniain 2019, [arXiv:1901.08391](https://arxiv.org/abs/1901.08391) | A "logarithmic term, which slowly diverges", by another method. | Same variable $v$. |
-| Chataignier, Kiefer and Moniz 2023, [arXiv:2306.14948](https://arxiv.org/abs/2306.14948) | A review. "One of the central issues" is "the validity of perturbation theory in the presence of secularly growing terms such as the logarithm". It suggests methods that sum up such terms. | Shows that the question was open then. |
+| Chataignier, Kiefer and Moniz 2023, [arXiv:2306.14948](https://arxiv.org/abs/2306.14948) | A review. For its expansion, "one of the central issues" is "the validity of perturbation theory in the presence of secularly growing terms such as the logarithm". It suggests methods that sum up such terms. | Shows that the question was open then. |
 | Sonet, Tronconi and Venturi 2026, [arXiv:2608.07164](https://arxiv.org/abs/2608.07164) | Mentions the "logarithmic contribution" and sends the reader to the 2021 paper for its "possible origin". | Names no solution. |
 | Castelló Gomar, Fernández-Méndez, Mena Marugán and Olmedo 2014, [arXiv:1407.0998](https://arxiv.org/abs/1407.0998) | The completed change of variables, in loop quantum cosmology. | Uses it for another purpose. |
 
-No paper found says that the logarithm comes from the variable. The search cannot show that there is none. The mathematics is elementary. No priority is claimed.
+No paper found says that the logarithm comes from the variable, or treats the ties between waves in this expansion. The search cannot show that there is none. The mathematics is elementary. No priority is claimed.
 
 ## What Lean does not cover
 
 - The step from the constraint to the corrected equation, and from that to the two sets of equations. The second part is checked in exact arithmetic by [check.py](check.py).
 - That the equations `Usual` are those of the 2021 paper. The script compares them with the formulas in print.
+- That the first-order change of a mean value is the sum over time of the rate in `through_mean`. This is standard perturbation theory.
 - The names: wave, size, amplitude.
 
 ## Files
@@ -105,4 +126,5 @@ No paper found says that the logarithm comes from the variable. The search canno
 | [Reach.lean](Reach.lean) | A curve that is damped by the expansion and pushed by something bounded has a limit. Imports Mathlib only. Three audited declarations. |
 | [Logarithm.lean](Logarithm.lean) | The usual variable. Imports `Reach`. Six. |
 | [Calm.lean](Calm.lean) | The amplitude. Imports `Logarithm`. Six. |
-| [check.py](check.py) | The equations in exact arithmetic, the formula in print, the table above, and the explicit solution. |
+| [Between.lean](Between.lean) | Several waves, and the mean energy of the wave itself. Imports `Calm`. Nine. |
+| [check.py](check.py) | The equations in exact arithmetic, for one wave and for two. The formula in print, the table above, the explicit solutions, and one wave beside another. |

@@ -6,7 +6,8 @@ energy act twice on a bell-shaped state and compares powers of the amplitude. It
 differ by terms of the kind that the usual calculation drops.
 Part 2 solves both sets of equations step by step and compares the usual one with the closed formula in
 print, arXiv:2011.06426, equation 158.
-Part 3 evaluates the explicit solution of Calm.lean. Units: wave number 1 and Hubble length 1. Standard library only.
+Part 3 evaluates the explicit solution of Calm.lean. Part 4 has two waves with the terms that tie them,
+and checks Between.lean. Units: wave number 1 and Hubble length 1. Standard library only.
 """
 import cmath
 import math
@@ -176,4 +177,100 @@ W = (39 / 32 - 117 / 32 * z + 39 / 8 * z ** 2 - 15 / 4 * z ** 3 + 3 / 2 * z ** 4
 G2, W2 = run(direct, [G, W], -10.0, -0.01, 8000)
 assert abs(correction(1 / (1 + 1e-4), [G2, W2]) + 0.75) < 1e-6
 print("   the same solution followed step by step from -10 to -0.01: ok")
+print("\n4. Two waves, with the terms of the squared energy that tie them")
+
+
+def act2(kin, spr, s, p):
+    """sum of (kin_j k_j^2 + spr_j x_j^2)/2 on p(x, y) exp(-(s_0 x^2 + s_1 y^2)/2). Polynomials are dictionaries."""
+    out = {}
+    def add(k, v): out[k] = out.get(k, C(0)) + v
+    for (m, n), v in p.items():
+        for j in (0, 1):
+            k = (m, n)[j]
+            up = lambda d: (m + d, n) if j == 0 else (m, n + d)
+            # second derivative of x^k exp(-s x^2/2)
+            if k > 1: add(up(-2), F(-1, 2) * kin[j] * k * (k - 1) * v)
+            add((m, n), F(1, 2) * kin[j] * (2 * k + 1) * s[j] * v)
+            add(up(2), F(1, 2) * (spr[j] - kin[j] * s[j] * s[j]) * v)
+    return out
+
+
+for _ in range(20):
+    # any energies, widths and corrections, with numbers m taken out of the two energies in the square
+    kin, spr, g, m = (rnd(), rnd()), (rnd(), rnd()), rnd(), (rnd(), rnd())
+    s = (C(rnd(), rnd()), C(rnd(), rnd()))
+    W, (Ga, Gb, Gt) = (C(rnd(), rnd()), C(rnd(), rnd())), (C(rnd(), rnd()), C(rnd(), rnd()), C(rnd(), rnd()))
+    corr = {(2, 0): F(-1, 2) * W[0], (0, 2): F(-1, 2) * W[1], (4, 0): F(-1, 4) * Ga, (0, 4): F(-1, 4) * Gb, (2, 2): F(-1, 2) * Gt}
+    one = act2(kin, spr, s, {(0, 0): C(1)})
+    less = dict(one); less[0, 0] = less[0, 0] - m[0] - m[1]
+    two = act2(kin, spr, s, less)
+    for k, v in less.items(): two[k] = two.get(k, C(0)) - (m[0] + m[1]) * v
+    rate = act2(kin, spr, s, corr)
+    for (a, b), v in one.items():
+        for (c1, d), w in corr.items(): rate[a + c1, b + d] = rate.get((a + c1, b + d), C(0)) - v * w
+    for k, v in two.items(): rate[k] = rate.get(k, C(0)) - g / 2 * v
+    E = [spr[j] - kin[j] * s[j] * s[j] for j in (0, 1)]
+    assert -2 * rate[2, 2] == 2 * (kin[0] * s[0] + kin[1] * s[1]) * Gt + g / 2 * E[0] * E[1]
+    assert -2 * rate[2, 0] == (2 * kin[0] * s[0] * W[0] - 3 * kin[0] * Ga - kin[1] * Gt
+                               + g * E[0] * (F(3, 2) * kin[0] * s[0] + F(1, 2) * kin[1] * s[1] - m[0] - m[1]))
+print("   the equation for the tie, and for one wave beside another, in exact arithmetic: ok")
+
+still = lambda k, e: -1j * k * k / (e * (1 - 1j * k * e))
+energy = lambda k, e: k * k / e ** 2 - e * e * still(k, e) ** 2
+
+
+def mean(k, e):
+    w = still(k, e)
+    return (e * e * abs(w) ** 2 + k * k / e ** 2) / (4 * w.real)
+
+
+def beside(a, b, own=0):
+    """Wave a and wave b, with the mean energy of b taken out (and that of a, if own is 1)."""
+    def f(e, y):
+        W, G, T = y
+        s, r, E, h = still(a, e), still(b, e), energy(a, e), e * e
+        return (-1j * (2 * h * s * W - 3 * h * G - h * T + h * h * E * (1.5 * h * s + 0.5 * h * r - mean(b, e) - own * mean(a, e))),
+                -1j * (4 * h * s * G + h * h / 2 * E * E), -1j * (2 * h * (s + r) * T + h * h / 2 * E * energy(b, e)))
+    return f
+
+
+def lonely(a):
+    def f(e, y):
+        s, E, h = still(a, e), energy(a, e), e * e
+        return -1j * (2 * h * s * y[0] - 3 * h * y[1] + 1.5 * h ** 3 * s * E), -1j * (4 * h * s * y[1] + h * h / 2 * E * E)
+    return f
+
+
+for a, b in [(1.0, 1.7), (0.6, 2.5), (2.0, 0.5)]:
+    y, z = run(beside(a, b), [0j] * 3, -3.0, -1e-3, 6000), run(lonely(a), [0j] * 2, -3.0, -1e-3, 6000)
+    s, r = still(a, -1e-3).real, still(b, -1e-3).real
+    u, v = -y[0].real / s - 1.5 * y[1].real / s ** 2 - 0.5 * y[2].real / (s * r), -z[0].real / s - 1.5 * z[1].real / s ** 2
+    assert abs(u - v) < 1e-7 * abs(v), (u, v)
+print("   the mean square of a wave beside another one is the same as alone, if the mean energy of the other is taken out: ok")
+
+
+def tie(a, b, e):
+    n = a + b
+    return (-(a * b) ** 2 / 2 * (1 / n + a * b / n ** 3 - 1j * e * (1 + 2 * a * b / n ** 2) - 2 * a * b * e * e / n)
+            / ((1 - 1j * a * e) ** 2 * (1 - 1j * b * e) ** 2))
+
+
+for a, b in [(1.0, 1.0), (1.0, 1.7), (0.6, 2.5)]:
+    y = run(beside(a, b), [0j, 0j, tie(a, b, -5.0)], -5.0, -1e-3, 6000)
+    assert abs(y[2] - tie(a, b, -1e-3)) < 1e-7
+    law = (a * a + 3 * a * b + b * b) / (2 * a * b * (a + b) ** 3)
+    assert abs(-tie(a, b, -1e-6).real / (a * b) ** 3 - law) < 1e-9
+print(f"   the squares of two waves vary together by (a^2+3ab+b^2)/(2ab(a+b)^3) at late times, {law:.4f} for the last pair: ok")
+
+# the mean energy of the wave itself counted with the background as well: the explicit solution of Between.lean
+for e in [F(-1, 1000), F(-1, 7), F(-1), F(-5, 3), F(-20)]:
+    z = I * e
+    q = 1 - z
+    extra = (F(-1, 4) + F(3, 4) * z - z * z + F(1, 2) * z * z * z) / (q * q)
+    assert F(-3, 4) - extra.a * (1 + e * e) == F(-1, 2)
+start = (-1 / 4 + 3 / 4 * -5j - (-5j) ** 2 + 1 / 2 * (-5j) ** 3) / (1 + 5j) ** 2
+z = run(lambda e, y: (-1j * (2 * e * e * still(1, e) * y[0] - e ** 4 * energy(1, e) * mean(1, e)),), [start], -5.0, -1e-2, 6000)
+end = (-1 / 4 + 3 / 4 * -0.01j - (-0.01j) ** 2 + 1 / 2 * (-0.01j) ** 3) / (1 + 0.01j) ** 2
+assert abs(z[0] - end) < 1e-8, (z, end)
+print("   with the mean energy of the wave itself counted with the background, -3/4 becomes -1/2 at all times: ok")
 print("ok")
