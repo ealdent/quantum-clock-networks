@@ -1185,6 +1185,11 @@ video { display:block; width:100%; max-height:70vh; aspect-ratio:16/9; border-ra
 .reading-lab .caption { font: .86rem/1.5 var(--sans); color:var(--sub); }
 .reading-bar { display:grid; grid-template-columns:5rem 1fr 12rem; font:550 .9rem/1.5 var(--sans); margin:14px 0; align-items:center; gap:5px 15px; color:var(--sea); }
 .reading-bar span:last-child { text-align:right; }
+.program-groups { display:flex; gap:8px; flex-wrap:wrap; }
+.program-groups > span { display:flex; align-items:center; gap:8px; border:1px solid #b1c9be; border-radius:5px; padding:8px 10px; color:var(--deep); font:550 1rem var(--mono); }
+.program-groups span[aria-hidden] { display:grid; grid-template-columns:repeat(4, 9px); gap:3px; }
+.program-groups i { height:9px; background:var(--sea); border-radius:1px; }
+.program-groups span:empty { display:none; }
 .reading-bar.longest { color:var(--rust); }
 .reading-bar > div { position:relative; height:14px; background:#dfe6dc; border-radius:3px; }
 .reading-bar b,.reading-bar i { position:absolute; display:block; background:currentColor; }

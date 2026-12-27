@@ -5,7 +5,9 @@ const readingLabs = {
   "case/clock-record-time/1": archiveLab,
   "case/clock-record-time/2": sectorLab,
   "case/clock-record-time/3": binaryLab,
-  "case/path-capacity/2": signalsLab
+  "case/path-capacity/2": signalsLab,
+  "case/programmable-measurements/5": detectorLab,
+  "case/programmable-measurements/6": trineLab
 };
 
 function mountReadingLab(route) {
@@ -229,5 +231,94 @@ function signalsLab(area) {
     const exact=b.dataset.code==="exact";
     range.value=exact ? exactLength : b.dataset.code;update(exact);
   });
+  update();
+}
+
+function detectorLab(area) {
+  area.innerHTML=`<p class="kicker">Program memory · Small-error limit</p>
+    <h2 id="programHeading">How much does another outcome cost?</h2>
+    <p>A sharp test splits the system into groups of orthogonal states. Each group lights one lamp. The detector must handle every choice of groups, with the program as its only instruction.</p>
+    <div class="reading-controls">
+      <label>System levels <output id="programD"></output>
+        <input type="range" id="programSize" min="2" max="16" value="6"></label>
+      <label>Named outcomes <output id="programM"></output>
+        <input type="range" id="programLabels" min="1" max="12" value="3"></label>
+    </div>
+    <div class="reading-actions">
+      <button type="button" data-program="6,2">Two lamps</button>
+      <button type="button" data-program="6,3">Three lamps</button>
+      <button type="button" data-program="6,6">One per level</button>
+      <button type="button" data-program="6,9">Spare labels</button>
+    </div>
+    <p class="caption">Most expensive group sizes · Each square represents one dimension</p>
+    <div id="programGroups" class="program-groups"></div>
+    <div class="reading-result"><strong id="programRate" aria-live="polite"></strong>
+      <p id="programCalc"></p><p id="programEffect"></p></div>
+    <p class="caption">One device covers all sharp tests with these labels and all their finite mixtures. The exponent gives the leading growth. The theorem leaves the additive constant in the qubit count undetermined.</p>
+    <div class="resource-links">${link("proof/ProgMenu.menu_scaling","Minimum dimension")}${link("proof/ProgMenu.memory_law","Qubit cost")}${link("case/programmable-measurements/6","What mixtures miss")}${link("review/programming","Derivation")}</div>`;
+  const get=id=>area.querySelector("#"+id),size=get("programSize"),labels=get("programLabels");
+  function update() {
+    const d=+size.value, m=+labels.value;
+    const ranks=Array.from({length:m},(_,j)=>Math.floor(d/m)+(j<d%m?1:0));
+    const squares=ranks.reduce((s,k)=>s+k*k,0), exp=(d*d-squares)/2;
+    get("programD").textContent=d;get("programM").textContent=m;
+    get("programGroups").innerHTML=ranks.map((k,j)=>
+      `<span role="group" aria-label="Group ${j+1}"><span aria-hidden="true">${"<i></i>".repeat(k)}</span>${k}</span>`).join("");
+    get("programRate").textContent=exp ? "Growth exponent "+exp : "One program level is enough";
+    get("programCalc").textContent=exp ?
+      "Square the number of levels, subtract the sum of squared group sizes and halve. ("+d+"² − "+squares+") / 2 = "+exp+"." :
+      "With one possible report the detector always lights the same lamp.";
+    get("programEffect").textContent=!exp ? "" :
+      (m>=d ? "All groups have size one or zero. Extra labels no longer raise the exponent. " : "")+
+      "At an error of 2⁻ⁿ the leading term is "+exp+" × n qubits.";
+    area.querySelectorAll("[data-program]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.program===d+","+m));
+  }
+  size.oninput=labels.oninput=update;
+  area.querySelectorAll("[data-program]").forEach(b=>b.onclick=()=>{
+    [size.value,labels.value]=b.dataset.program.split(",");update();
+  });
+  update();
+}
+
+function trineLab(area) {
+  area.innerHTML=`<p class="kicker">Three lamps · One qubit</p>
+    <h2 id="trineHeading">The outcome that should never happen</h2>
+    <p>Send signal A. The ideal detector can light B or C, never A. Try B or C and the same rule applies. Compare that device with the best mixture of sharp tests. It picks a pair of lamps at random and tests which one to light.</p>
+    <div class="reading-controls">
+      <label>Input vector angle <output id="trineDegrees"></output>
+        <input type="range" min="0" max="180" id="trineInput" value="0"></label>
+      <div>Total variation error <output id="trineError"></output></div>
+    </div>
+    <div class="reading-actions">
+      <button type="button" data-trine="0">Signal A</button>
+      <button type="button" data-trine="120">Signal B</button>
+      <button type="button" data-trine="60">Signal C</button>
+      <button type="button" data-trine="15">Between signals</button>
+    </div>
+    <p class="caption">Outcome probability · Filled bar for the ideal detector, dot for the mixture</p>
+    <div id="trinePlot"></div>
+    <div class="reading-result"><strong id="trineResult" aria-live="polite"></strong>
+      <p>Even an arbitrarily long list of sharp tests cannot beat 4.466 percentage points of worst-case error, rounded. The three-test mixture attains the exact bound.</p></div>
+    <p class="caption">The slider sends real unit vectors (cos θ, sin θ). Negating a vector leaves all probabilities unchanged. The proof covers complex and mixed input states as well. A general three-outcome detector can perform the ideal measurement exactly.</p>
+    <div class="resource-links">${link("proof/ProgMenu.Trine.closest","Exact distance")}${link("proof/ProgMenu.Trine.best_mem","Three tests")}${link("review/programming","Proof in words")}</div>`;
+  const get=id=>area.querySelector("#"+id), input=get("trineInput");
+  function update() {
+    const degrees=+input.value, ideal=[], approx=[],names=["A","B","C"];
+    get("trineDegrees").textContent=degrees+"°";
+    input.setAttribute("aria-valuetext",degrees+" degrees");
+    get("trinePlot").innerHTML=[0,120,60].map((a,i)=>{
+      const x=Math.cos((degrees-a)*Math.PI/180)**2;
+      const p=2*(1-x)/3,q=1/3+Math.sqrt(3)*(1-2*x)/6;
+      ideal.push(p);approx.push(q);
+      return `<div class="reading-bar${p<1e-12?" longest":""}"><span>Lamp ${names[i]}</span><div aria-hidden="true"><b style="left:0;width:${100*p}%"></b><i style="left:${100*q}%"></i></div><span>${labNumber(100*p)}% vs ${labNumber(100*q)}%</span></div>`;
+    }).join("");
+    const err=0.5*ideal.reduce((s,p,i)=>s+Math.abs(p-approx[i]),0),missing=ideal.findIndex(p=>p<1e-12);
+    get("trineError").textContent=labNumber(100*err)+"%";
+    get("trineResult").textContent=missing<0 ? "This input allows all three outcomes" :
+      "The mixture lights "+names[missing]+" on "+labNumber(100*approx[missing])+"% of these trials";
+    area.querySelectorAll("[data-trine]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.trine===degrees%180));
+  }
+  input.oninput=update;
+  area.querySelectorAll("[data-trine]").forEach(b=>b.onclick=()=>{input.value=b.dataset.trine;update()});
   update();
 }
