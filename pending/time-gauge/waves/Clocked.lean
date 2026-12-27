@@ -88,9 +88,9 @@ variable {w : World n V} {C G : ℝ} {f v ρ : ℝ → Shape n → V}
 
 /-- The matter of the growing part is that of the still state, after the one
     time. The phases of the waves drop out exactly. -/
-theorem matter_later (T : Tame w C G) (ε : ℝ) {s : ℝ} (of : Ok (f s)) (ov : Ok (v s)) (M : V →L[ℂ] V) :
+theorem matter_later (T : Firm w C) (ε : ℝ) {s : ℝ} (of : Ok (f s)) (ov : Ok (v s)) (M : V →L[ℂ] V) :
     matter (pack (grow ε f v s)) M = matter (pack (still w ε f v s)) (later w.H (ε * Clock.time w.k w.q s) M) := by
-  have o := still_ok (w := w) (ε := ε) T.toFirm of ov
+  have o := still_ok (w := w) (ε := ε) T of ov
   rw [matter_is, matter_is, inner_is, inner_is]
   refine integral_congr_ae (Eventually.of_forall fun x => ?_)
   simp only
@@ -130,7 +130,7 @@ theorem one_time (T : Tame w C G) (a : w.Runs f v ρ) (hf : Sm f) {A m : ℝ} (Q
   have at_M : ∀ M, Tendsto (fun t => matter (pack (still w ε f v t)) M) atTop (𝓝 (θ M)) := fun M => ((ContinuousLinearMap.apply ℂ ℂ M).continuous.tendsto θ).comp hθ
   refine ⟨S, B * (2 * N), S1, by positivity, θ, fun s hs M => ?_, fun M pos => ?_, ?_⟩
   · obtain ⟨of, ov⟩ := o s hs
-    rw [matter_later T ε of ov, ← ContinuousLinearMap.sub_apply]
+    rw [matter_later T.toFirm ε of ov, ← ContinuousLinearMap.sub_apply]
     have P := Real.rpow_nonneg (by linarith : 0 ≤ s) (-((m - 1) / 2))
     exact (ContinuousLinearMap.le_opNorm _ _).trans (mul_le_mul (hK s hs) (later_le w.sym _ M) (norm_nonneg _) (by positivity))
   · refine ge_of_tendsto' ((continuous_re.tendsto _).comp (at_M M)) fun t => ?_

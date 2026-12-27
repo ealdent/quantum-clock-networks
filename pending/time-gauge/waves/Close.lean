@@ -25,10 +25,10 @@ variable [CompleteSpace V]
 
 /-- A trial solution stays as close to the growing part as its state is to the
     still state. -/
-theorem apart_same (T : Tame w C G) {ε s : ℝ} (hε : ε * ε = 1) (s0 : 0 < s) {φ : Shape n → V} (oφ : Ok φ) (of : Ok (f s)) (ov : Ok (v s)) :
+theorem apart_same (T : Firm w C) {ε s : ℝ} (hε : ε * ε = 1) (s0 : 0 < s) {φ : Shape n → V} (oφ : Ok φ) (of : Ok (f s)) (ov : Ok (v s)) :
     ‖pack (grow ε f v s) - pack (wave w ε φ s)‖ = ‖pack (still w ε f v s) - pack φ‖ := by
-  have o := still_ok (w := w) (ε := ε) T.toFirm of ov
-  have o1 : Ok (wave w ε φ s) := oφ.dress T.toFirm _ _ _ _
+  have o := still_ok (w := w) (ε := ε) T of ov
+  have o1 : Ok (wave w ε φ s) := oφ.dress T _ _ _ _
   have o2 := o.sub oφ
   rw [← pack_sub (grow_ok of ov) o1, ← pack_sub o oφ, ← Lasts.size_wave (w := w) hε (top_two o2.1) o2.2 s0]
   congr 2; funext x
@@ -53,8 +53,8 @@ theorem whole (T : Tame w C G) (a : w.Runs f v ρ) (hf : Sm f) {A m : ℝ} (Q : 
   obtain ⟨of', ov'⟩ := o t (b1.trans ht)
   have t0 : 0 < t := by linarith
   obtain ⟨e1, e2⟩ := parts of' ov'
-  have y1 := (apart_same T (ε := 1) (by norm_num) t0 p1 of' ov').le.trans (h1 b b1 t ht)
-  have y2 := (apart_same T (ε := -1) (by norm_num) t0 p2 of' ov').le.trans (h2 b b2 t ht)
+  have y1 := (apart_same T.toFirm (ε := 1) (by norm_num) t0 p1 of' ov').le.trans (h1 b b1 t ht)
+  have y2 := (apart_same T.toFirm (ε := -1) (by norm_num) t0 p2 of' ov').le.trans (h2 b b2 t ht)
   revert e1 e2 y1 y2
   generalize pack (grow 1 f v t) = X₁
   generalize pack (grow (-1) f v t) = X₂
@@ -106,10 +106,10 @@ theorem product (a : w.Runs f v ρ) (b : w.Runs g u σ) (sy : ∀ s, 0 < s → i
 
 /-- The product, in terms of the still states: the growing parts count positive,
     the shrinking ones negative. -/
-theorem product_is (T : Tame w C G) {s : ℝ} (of : Ok (f s)) (ov : Ok (v s)) (og : Ok (g s)) (ou : Ok (u s)) :
+theorem product_is (T : Firm w C) {s : ℝ} (of : Ok (f s)) (ov : Ok (v s)) (og : Ok (g s)) (ou : Ok (u s)) :
     Holds.share g u f v s = (-2 * I) * (inner ℂ (pack (still w 1 g u s)) (pack (still w 1 f v s)) - inner ℂ (pack (still w (-1) g u s)) (pack (still w (-1) f v s))) := by
   have k : ∀ ε : ℝ, inner ℂ (pack (still w ε g u s)) (pack (still w ε f v s)) = inner ℂ (pack (grow ε g u s)) (pack (grow ε f v s)) := fun ε => by
-    rw [← seen T.toFirm (still_ok (w := w) (ε := ε) T.toFirm og ou) of ov, back]
+    rw [← seen T (still_ok (w := w) (ε := ε) T og ou) of ov, back]
   obtain ⟨e1, e2⟩ := parts of ov
   obtain ⟨e3, e4⟩ := parts og ou
   rw [k, k]
