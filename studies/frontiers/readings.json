@@ -13,10 +13,11 @@
           "Clock.lean",
           "check_clock.py"
         ],
+        "extensions": ["Archive.lean", "ArchiveOptimal.lean", "ArchiveReadout.lean", "Calibrated.lean"],
         "title": "Cycle, two switches or a prewritten answer?",
         "finding": "The cycle takes four applications to return to its starting point. Every nontrivial pair of flips returns in two. A prewritten list of probe states with setting-dependent labels scores at most 92.68% on average in the two-reader test. The stationary paired state scores 100%.",
         "argument": "Check how each requested transformation acts on two named probes. Split the scoring test according to the sign of the second probe. In one half the readers ask the same question. In the other they ask incompatible qubit questions. Their two best biases fit in a unit disk.",
-        "lean": "ClockRead.cycle_double and ClockRead.grid_double distinguish composition laws. ClockRead.no_common_step and ClockRead.primitive_overlap compare the two cyclic calibrations. ClockRead.archive derives the mean ceiling from the disk inequalities.",
+        "lean": "ClockRead.cycle_double and ClockRead.grid_double distinguish composition laws. ClockRead.no_common_step and ClockRead.primitive_overlap compare the two cyclic calibrations. ReaderArchive.tested_frontier derives the disk bound for the original cycle and switch projectors. ReaderArchive.random_frontier allows randomized reports. ReaderArchive.tested_attainment constructs the six stored states. ReaderArchive.perfect_reading verifies both quantum settings.",
         "limits": "The score uses trusted joint projections on a probe and its reference. A common classical list is a restriction on stationary models. One cannot infer the passage of time or an independent duration from these questions."
       },
       {

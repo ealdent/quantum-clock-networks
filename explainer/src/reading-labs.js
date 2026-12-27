@@ -1,7 +1,8 @@
 // Small, deterministic calculations attached to the study that justifies them.
 // The controls change ideal predictions and error bounds, not empirical data.
 const readingLabs = {
-  "case/time-gauge/1": spacingLab
+  "case/time-gauge/1": spacingLab,
+  "case/clock-record-time/1": archiveLab
 };
 
 function mountReadingLab(route) {
@@ -65,5 +66,44 @@ function spacingLab(area) {
   x.oninput = error.oninput = ()=>update();
   get("zzBest").onclick = ()=>{ x.value="37.5"; update(); };
   get("zzTie").onclick = ()=>update(true);
+  update();
+}
+
+function archiveLab(area) {
+  area.innerHTML = `<p class="kicker">Try the limit · The same four qubits</p>
+    <h2 id="archiveHeading">Could someone have stored both answers?</h2>
+    <p>Imagine a supplier stores a list of probe states before learning which reader will be used. It can report a different label for each reader. A trusted test checks the reported state against that label on every trial.</p>
+    <div class="reading-controls">
+      <label>Required cycle score <output id="archiveNeed"></output>
+        <input type="range" id="archiveCycle" min="0" max="90" step="0.5" value="45" aria-describedby="archiveUnit"></label>
+      <label>Highest possible switch score <output id="archiveBest"></output>
+        <span id="archiveMean"></span></label>
+    </div>
+    <div class="reading-actions">
+      <button type="button" data-arc="45">Best equal scores</button>
+      <button type="button" data-arc="90">Perfect cycle</button>
+      <button type="button" data-arc="0">Perfect switches</button>
+    </div>
+    <div id="archiveChart"></div>
+    <div class="reading-result"><strong id="archiveVerdict" aria-live="polite"></strong>
+      <p>Choosing the quantum measurement on a fixed paired state gives 100% on either test. The choice selects different ways of producing the same average state. A single list with label changes alone cannot do that.</p></div>
+    <p class="caption" id="archiveUnit">The score is an average projection probability. Six stored states suffice on the curved boundary. Here the source must average to the completely mixed state on the trusted four-dimensional subspace. Neither score measures elapsed time.</p>
+    <div class="resource-links">${link("review/readers","Why six entries suffice")}${link("proof/ReaderArchive.tested_frontier","Upper bound")}${link("proof/ReaderArchive.perfect_reading","Quantum readout")}</div>`;
+  const get = id=>area.querySelector("#"+id);
+  const range = get("archiveCycle");
+  const pct = n=>labNumber(n,4)+"%";
+  function update() {
+    const a=+range.value*Math.PI/180, x=75+25*Math.sin(a), y=75+25*Math.cos(a);
+    get("archiveNeed").textContent=pct(x);
+    get("archiveBest").textContent=pct(y);
+    get("archiveMean").textContent=pct((x+y)/2)+" mean score";
+    range.setAttribute("aria-valuetext",pct(x)+" cycle score");
+    get("archiveVerdict").textContent = +range.value===45 ? "The best common score is "+pct(x) :
+      "Giving one reader more certainty limits the other";
+    get("archiveChart").innerHTML=[["Cycle",x],["Switches",y]].map(([name,score])=>
+      `<div class="reading-bar"><span>${name}</span><div aria-hidden="true"><b style="left:0;width:${score}%"></b><i style="left:${score}%"></i></div><span>${labNumber(100-score,4)} points short</span></div>`).join("");
+  }
+  range.oninput=update;
+  area.querySelectorAll("[data-arc]").forEach(b=>b.onclick=()=>{range.value=b.dataset.arc;update();});
   update();
 }

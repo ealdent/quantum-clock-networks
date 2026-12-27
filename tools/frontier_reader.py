@@ -44,6 +44,7 @@ REVIEWS = {OUT / filename: route for filename, route in (
     ("REVIEW.md", "review"), ("CLOCK_PRIORITY.md", "review/clocks"),
     ("SIGNAL_PRIORITY.md", "review/signals"), ("PROGRAMMING.md", "review/programming"),
     ("EARLIER_PROBLEMS.md", "review/problems"), ("FRAME_ORDER.md", "review/frames"),
+    ("READERS.md", "review/readers"),
     *INTERVENTIONS,
 )}
 
