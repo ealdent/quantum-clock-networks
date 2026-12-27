@@ -2,7 +2,8 @@
 // The controls change ideal predictions and error bounds, not empirical data.
 const readingLabs = {
   "case/time-gauge/1": spacingLab,
-  "case/clock-record-time/1": archiveLab
+  "case/clock-record-time/1": archiveLab,
+  "case/clock-record-time/2": sectorLab
 };
 
 function mountReadingLab(route) {
@@ -88,7 +89,7 @@ function archiveLab(area) {
     <div class="reading-result"><strong id="archiveVerdict" aria-live="polite"></strong>
       <p>Choosing the quantum measurement on a fixed paired state gives 100% on either test. The choice selects different ways of producing the same average state. A single list with label changes alone cannot do that.</p></div>
     <p class="caption" id="archiveUnit">The score is an average projection probability. Six stored states suffice on the curved boundary. Here the source must average to the completely mixed state on the trusted four-dimensional subspace. Neither score measures elapsed time.</p>
-    <div class="resource-links">${link("review/readers","Why six entries suffice")}${link("proof/ReaderArchive.tested_frontier","Upper bound")}${link("proof/ReaderArchive.perfect_reading","Quantum readout")}</div>`;
+    <div class="resource-links">${link("review/readers","Why six entries suffice")}${link("proof/ReaderArchive.tested_frontier","Upper bound")}${link("proof/ReaderArchive.perfect_reading","Quantum readout")}${link("case/clock-record-time/2","What does reading disturb?")}</div>`;
   const get = id=>area.querySelector("#"+id);
   const range = get("archiveCycle");
   const pct = n=>labNumber(n,4)+"%";
@@ -105,5 +106,47 @@ function archiveLab(area) {
   }
   range.oninput=update;
   area.querySelectorAll("[data-arc]").forEach(b=>b.onclick=()=>{range.value=b.dataset.arc;update();});
+  update();
+}
+
+function sectorLab(area) {
+  area.innerHTML = `<p class="kicker">Try the tradeoff · Four clock levels</p>
+    <h2 id="sectorHeading">What remains after a reading?</h2>
+    <p>Start with matching clock and probe labels. In one run check the reported transformation on a probe entangled with a reference. In another run check whether the clock and probe labels still match after reading. Choose a required score on the first test.</p>
+    <div class="reading-controls">
+      <label>Required reading score <output id="sectorNeed"></output>
+        <input type="range" id="sectorScore" min="25" max="100" step="any" value="100" aria-describedby="sectorScope"></label>
+      <div>Best remaining match <output id="sectorKeep"></output></div>
+    </div>
+    <div class="reading-actions">
+      <button type="button" data-pair="25">Preserve every match</button>
+      <button type="button" data-pair="list">Match the list’s ceiling</button>
+      <button type="button" data-pair="100">Perfect reading</button>
+    </div>
+    <div id="sectorPlot"></div>
+    <div class="reading-result"><strong id="sectorVerdict" aria-live="polite"></strong><p id="sectorMeaning"></p></div>
+    <p id="sectorScope" class="caption">Both settings have this exact curve. A clock-only measurement attains it. The failure rate refers to the original pairing test. Energy conservation during readout is a separate requirement.</p>
+    <div class="resource-links">${link("case/clock-record-time/1","Which list?")}${link("review/readers","Calculation")}${link("proof/PairedTest.survival_le","Upper bound")}${link("proof/PairedTest.each_setting","Attainment")}${link("proof/PairedTest.above_mean","Two settings")}</div>`;
+  const get = id=>area.querySelector("#"+id);
+  const range=get("sectorScore"), ceiling=100*(6+Math.SQRT2)/8;
+  const pct=n=>labNumber(n,4)+"%";
+  function update() {
+    const f=+range.value, keep=Math.min(100,(Math.sqrt(f)+Math.sqrt(3*(100-f)))**2/4);
+    get("sectorNeed").textContent=pct(f);
+    get("sectorKeep").textContent=pct(keep);
+    range.setAttribute("aria-valuetext",pct(f)+" required score");
+    get("sectorPlot").innerHTML=[["Reading",f],["Pairing",keep]].map(([name,score])=>
+      `<div class="reading-bar"><span>${name}</span><div aria-hidden="true"><b style="left:0;width:${score}%"></b><i style="left:${score}%"></i></div><span>${pct(score)} pass</span></div>`).join("");
+    get("sectorVerdict").textContent=f===25 ? "All pairings can survive" : "At least "+pct(100-keep)+" of pairings fail";
+    get("sectorMeaning").textContent=Math.abs(f-ceiling)<1e-8 ?
+      "This is the highest score a shared list of prewritten states can give both readers. Beat that average and at least one reader must disturb more pairings than this." :
+      f===25 ? "A random label already scores one quarter. No interaction is needed." :
+      "Even with repairs and extra storage, keeping more pairings would miss the requested score. Include every report, including failed attempts.";
+  }
+  range.oninput=update;
+  area.querySelectorAll("[data-pair]").forEach(b=>b.onclick=()=>{
+    range.value=b.dataset.pair==="list" ? ceiling : b.dataset.pair;
+    update();
+  });
   update();
 }

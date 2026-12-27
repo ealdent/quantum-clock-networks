@@ -26,10 +26,11 @@
           "Sector.md",
           "Geometry.lean"
         ],
-        "title": "How much of the encoded state can a perfect readout preserve?",
-        "finding": "On the entangled calibration test a perfect report leaves at most one quarter of the weight in the original four-dimensional space where the clock and probes match. With the original space preserved exactly, the target score is at most one quarter.",
-        "argument": "Project the same possible output onto the target and the allowed space in two separate tests. Their angle constrains the two probabilities. Changing the allowed space or storing the report outside changes the comparison.",
-        "lean": "SectorGeometry.angle proves a projection inequality for three unit vectors. ClockRead.mandated_loss gives the perfect-score implication after the overlap bound.",
+        "extensions": ["Sector.lean", "Paired.lean", "Instrument.lean", "Readings.lean"],
+        "title": "Can a perfect reading preserve the original pairing?",
+        "finding": "A perfect reading leaves a 25% chance that clock and probes will still match. A perfect match caps the reading score at 25%. Beating the prewritten list on average costs more than 48.7786% failed matches for at least one setting.",
+        "argument": "Use separate runs for the entangled calibration test and for checking the original pairing. Split every possible output into matching and mismatching coordinates. Their overlaps with the target bound the score. A measurement on the clock alone reaches the limit while preserving the average state on the probes and reference.",
+        "lean": "SectorGeometry.angle gives the geometry. PairedTest.survival_le bounds arbitrary finite outputs. PairedTest.optimum constructs a complete clock-only measurement at each requested high score. PairedTest.marginal computes the unread state. PairedTest.each_setting, PairedTest.loss_range and PairedTest.above_mean apply to the four labels.",
         "limits": "The 75% refers to failing a sector test on this output, with every label counted. It does not mean a conservation law fails with that probability. Channel tomography alone can admit a stationary realization."
       },
       {

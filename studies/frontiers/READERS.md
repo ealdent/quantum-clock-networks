@@ -48,3 +48,38 @@ In the same coordinates prepare $\Omega=\tfrac12\sum_i |i\rangle_C|i\rangle_{SR}
 The result excludes a preassigned list with relabelling alone. It leaves a stationary quantum source that permits different measurements. This is related to [channel steering](https://arxiv.org/abs/1411.0397) and to [Busch and Heinosaari’s perpendicular qubit tests](https://arxiv.org/pdf/0706.1415#page=9). The new formal work applies those ideas to these two calibrated readers and supplies exact witnesses on both sides of the comparison. It does not establish first priority for the qubit tradeoff.
 
 Whether a readout **preserves** the original allowed sector is a separate physical question. The derivation above imposes stationarity on the prepared state. It does not impose energy conservation on every operation or identify a physical trigger for reading. [Inspect the sector test](../../explainer/index.html#case/clock-record-time/2).
+
+## What remains after a reading?
+
+There are two questions about the same output preparation. On one copy, does the joint probe and reference pass the test for the reported transformation? On a separate copy, do the clock and probe still match in the original copying basis? Write $F$ and $s$ for the two probabilities. Both count every run. Keeping a readable copy of the label on the original clock is an additional condition.
+
+**For the four labels, a perfect reading forces exactly 75% of the pairings to fail.** Requiring every pairing to survive forces $F\le 1/4$. At the equal-score ceiling of a common list, the minimum failure rate is $48.77863989\ldots\%$. If the mean beats that ceiling, at least one reader exceeds that failure rate. [Try the two tests](../../explainer/index.html#case/clock-record-time/2) · [Certified interval](../../explainer/index.html#proof/PairedTest.loss_range) · [Strict implication](../../explainer/index.html#proof/PairedTest.above_mean).
+
+### Upper bound including repairs
+
+In dimension $d$ let the calibrated phases $w_{ji}$ have modulus one. Given a report $j$ the target on the probe and reference is $d^{-1/2}\sum_i w_{ji}|i,i\rangle$. Keep a branch for each report, final clock coordinate $c$ and any purification or work indices. The output amplitudes $x_e(i,r)$ can be arbitrary except for total squared norm one. The copies used for the two tests have the same preparation. This already allows wrong reference labels, arbitrary correlations between the two systems and any final repairs.
+
+Split the branch into matching coordinates $i=c$ and the rest. The target has squared mass $p=1/d$ on the first part. If the two parts of the branch have squared masses $s_e,t_e$, its contribution to $F$ is at most $(\sqrt{p s_e}+\sqrt{(1-p)t_e})^2$ by Cauchy–Schwarz. Sum the branches using $\sum_e\sqrt{s_e t_e}\le\sqrt{s(1-s)}$. Therefore
+
+$$
+ F \le B_p(s),\qquad B_p(s)=(\sqrt{ps}+\sqrt{(1-p)(1-s)})^2.
+$$
+
+For a requested score $F_0\ge p$, necessarily $s\le B_p(F_0)$. To see which side of the curve to use, write $\sqrt p=\cos\theta$, $\sqrt s=\cos\alpha$, $\sqrt{F_0}=\cos\beta$ in the first quadrant. Then $|\theta-\alpha|\le\beta\le\theta$, so $\alpha\ge\theta-\beta$. For a lower request the best survival is simply one. The proof in Lean works directly with square roots.
+
+[Branch bound](../../explainer/index.html#proof/SectorTest.tradeoff) · [Target mass](../../explainer/index.html#proof/PairedTest.balanced) · [Inversion](../../explainer/index.html#proof/SectorTest.inverse) · [General finite outputs](../../explainer/index.html#proof/PairedTest.survival_le) · [Perfect reading](../../explainer/index.html#proof/PairedTest.perfect).
+
+### A measurement that attains the limit
+
+Assume $d>1$ and the phase columns are orthogonal. Choose $a=\sqrt s$ and $b=\sqrt{(1-s)/(d-1)}$. Act only on the clock with one Kraus matrix per outcome,
+
+$$
+ K_j(c,i)=\frac{\bar w_{jc} w_{ji}}{\sqrt d}
+ \begin{cases}a&c=i,\\ b&c\ne i.\end{cases}
+$$
+
+In $\sum_j K_j^\dagger K_j$ the off-diagonal entries vanish by phase orthogonality. Each diagonal gives $a^2+(d-1)b^2=1$. The clock retains the original label with probability $a^2$ for every copied input. Contracting the entangled calibration input against each target and summing gives $(a+(d-1)b)^2/d=B_p(s)$. Take $s=B_p(F_0)$ to attain the optimum.
+
+[Completeness](../../explainer/index.html#proof/PairedTest.instrument) · [All copied inputs](../../explainer/index.html#proof/PairedTest.input_independent) · [Exact score](../../explainer/index.html#proof/PairedTest.achieves) · [Optimal measurement](../../explainer/index.html#proof/PairedTest.optimum) · [Both tables](../../explainer/index.html#proof/PairedTest.each_setting) · [Unchanged average](../../explainer/index.html#proof/PairedTest.marginal).
+
+The original paired space is a specified test on particular factors. Its failure probability measures disturbance of that pairing. The construction makes no energy-conserving implementation claim. An apparatus that replaces the average state loses the premise for the common-list ceiling, even though the separate disturbance inequality still holds. The broader [argument for arbitrary subspaces](../../explainer/index.html#note/clock-record-time/Sector.md) uses projection geometry. The full finite calculation here concerns the pair constraint.
