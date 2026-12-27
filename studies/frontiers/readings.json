@@ -421,6 +421,21 @@
         "argument": "Give the two answers the same prior. Their average state is stationary. Within an energy block they agree. Below a relative half turn, rotating a matrix entry across the window cannot average it to zero unless it starts at zero. Thus any difference visible to the receiver must cross at least a half turn. Weight the binary observable by distances from the mean energy and use positivity of two squares.",
         "lean": "DateBit.Orbit.gap proves the support restriction. DateBit.restore handles energy degeneracies. DateBit.estimate bounds any observable satisfying the second moment bound. DateBit.Orbit.advantage applies to stationary means and DateBit.Orbit.limit to arbitrary stationary partners.",
         "limits": "The energy spread is that of the original density matrix. For mixed signals it need not equal the statistical path length. The reader keeps every trial and acts only on the partner. The receiver gets no extra system or date label. This is a decision probability, distinct from the Holevo score."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "DateAxis.lean",
+          "DateResponse.lean",
+          "DateOptimum.lean",
+          "SuppliedDates.lean"
+        ],
+        "title": "How well can we read a single bit about a date?",
+        "finding": "At any budget L the stationary optimum is min(1, 1/2 + L/π). The same two levels, populations and fair endpoint dates as in the short-window information optimum also give the most reliable binary answer. A sender allowed to choose dates can strictly outperform this for every L between zero and π/2.",
+        "argument": "Use the balanced superpositions of the energy eigenstates as the two readout directions when the gap is π. With a sender, give both energies population one half and choose gap 2L. Set the phase of the readout to match that gap. At L = π/4 the success rates are exactly 75% and (2 + √2)/4, about 85.36%.",
+        "lean": "DateBit.Axis.endpoint computes the score of the phase measurement. DateBit.maximum proves attainability and the upper bound against mixed signals. DateBit.separation covers the whole strict interval. DateBit.quarter gives both exact numbers.",
+        "limits": "The two tasks have the same variance budget, equal priors and one unrestricted measurement on the signal. They can use different spectra. The advantage concerns information about the time label. Neither trial model generates the order of operations."
       }
     ]
   }
