@@ -55,6 +55,8 @@ Another division is the first one moved by a unitary $W$. Riakhovskiy calls it a
 | Seen from a division with the label $s$, the rest changes exactly when two energies have coefficients that are not all zero. Every sharing of the weight among the shared energies is a label. | `label_changes_iff`, `spike_mem` |
 | Seen from some admissible division nothing changes. With two shared energies the rest changes seen from another. | `still`, `moving` |
 | The product of the state of the rest at reading zero with its state at the reading $t$ is $\sum_q e^{i\varepsilon_q t}\,\lvert\psi_0(q)\rvert^2$, where level $q$ of the rest has the energy $-\varepsilon_q$. | `overlap` |
+| With one level at each of two energies, every physical vector of length one has an admissible division for each share $w$ of the weight from 0 to 1, and no two of these are equivalent. | [Example](Example.lean) `family` |
+| Seen from the division with the share $w$, with the clock in the sum of its two levels, the rest is found again in its first state at the reading $t$ with probability $1-4w(1-w)\sin^2(t/2)$. | `returns`, `unit`, `unit_at`, `at_pi` |
 
 ## What the count measures
 
@@ -106,7 +108,15 @@ The first fact also gives step 1. Put the two physical vectors beside the basis 
 
 ## The example with two levels
 
-Give the clock the levels $0$ and $1$ and the rest the levels $0$ and $-1$. The blocks are $|00\rangle$ and $|11\rangle$ with one level each, so $B=2$, $r_e=1$ and the count is one. A label is the pair of weights. The vector $\tfrac35|00\rangle+\tfrac45|11\rangle$ of the [spectrum](../spectrum/README.md) note has the label $(9/25,\,16/25)$ and $|00\rangle$ has $(1,0)$. The unitary of [Commutant](../spectrum/Commutant.lean) `freezes` carries the first to the second and commutes with the constraint, so it is a change of division. The weights of block $00$ are $9/25$ and $1$. By `weight_eq` no symmetry that respects the division changes a weight, in line with `not_local`. In the terms of `classification`, taken by hand for this example: for the first vector the first division has the label $(9/25,\,16/25)$, and the division moved by the inverse of that unitary has the label $(1,0)$. The labels differ, so no symmetry of the constraint that keeps the vector carries one division to the other. The count is one, so by [Unique](Unique.lean) `ambiguous` every physical vector of length one has two admissible divisions that are not equivalent.
+Give the clock the levels $0$ and $1$ and the rest the levels $0$ and $-1$. The blocks are $|00\rangle$ and $|11\rangle$ with one level each, so $B=2$, $r_e=1$ and the count is one. A label is a pair of shares $(w,\,1-w)$ of the weight. [Example](Example.lean) takes this case through the theorems.
+
+- **A line of divisions (`family`).** Every physical vector of length one has an admissible division with the label $(w,\,1-w)$ for each $w$ from 0 to 1. Two of them are equivalent only if their shares agree.
+- **Whether the rest changes (`changes_iff`).** Seen from the division with the share $w$, the rest changes relative to the clock exactly when $w$ is neither 0 nor 1.
+- **What the share does (`returns`).** Put the clock in the sum of its two levels. Seen from the division with the share $w$, the state of the rest has length one at every reading (`unit`, `unit_at`). The rest is found in its first state again at the reading $t$ with probability $1-4w(1-w)\sin^2(t/2)$. At $t=\pi$ this is $1-4w(1-w)$ (`at_pi`).
+
+The last formula is the one in Riakhovskiy's note, and it gives the three rows of the table there: 0 for equal shares, $\tfrac12$ for the shares $\cos^2(\pi/8)$ and $\sin^2(\pi/8)$, and 1 when one energy has all the weight. So the share can be read off a history, and divisions with different shares give different histories.
+
+The [spectrum](../spectrum/README.md) note has the same example with other numbers. The vector $\tfrac35|00\rangle+\tfrac45|11\rangle$ has the label $(9/25,\,16/25)$ and $|00\rangle$ has $(1,0)$. The unitary of [Commutant](../spectrum/Commutant.lean) `freezes` carries the first to the second and commutes with the constraint, so it is a change of division. By `weight_eq` no symmetry that respects the division changes a weight, in line with `not_local`. That file uses other index types than the files here, and the two are joined by hand: for the first vector the first division has the share $9/25$ and the division moved by the inverse of that unitary has the share $1$.
 
 ## Checks
 
@@ -133,6 +143,7 @@ Give the clock the levels $0$ and $1$ and the rest the levels $0$ and $-1$. The 
 | File | Contents |
 |---|---|
 | [Divisions.lean](Divisions.lean) | 17 audited declarations. The joined theorem: divisions up to equivalence are the labels. Imports Splits and Kernel. |
+| [Example.lean](Example.lean) | 15 audited declarations. The example with two levels as an instance: a line of divisions, and the probability to return. Imports Change. |
 | [Change.lean](Change.lean) | 20 audited declarations. When the rest changes relative to the clock, and that the division is then not unique. Imports Unique. |
 | [Unique.lean](Unique.lean) | 11 audited declarations. When the division is unique, and that the classes are the orbits of the source. Imports Divisions. |
 | [Splits.lean](Splits.lean) | 9 audited declarations. Which divisions keep the constraint, and that their unitaries reach every physical vector. Imports Gram. |
