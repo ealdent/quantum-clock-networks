@@ -120,6 +120,7 @@ EXPECTED = {
     "waves/Paths.lean": 5,
     "waves/Fixed.lean": 4,
     "waves/Runs.lean": 4,
+    "waves/Holds.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -198,6 +199,7 @@ IMPORTS = {
     "waves/Paths.lean": ("waves/Packet.lean",),
     "waves/Fixed.lean": ("waves/Paths.lean", "many/Shared.lean"),
     "waves/Runs.lean": ("waves/Paths.lean", "waves/Stays.lean", "many/Exact.lean"),
+    "waves/Holds.lean": ("waves/Runs.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
