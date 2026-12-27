@@ -157,7 +157,7 @@ If the energy of the whole is negative at all large sizes, every state that stay
 
 ## Limits
 
-- **Finitely many waves.** The bounds grow with their number and with the range of amplitudes. All waves of a real field together are infinitely many, and nothing follows for them.
+- **Finitely many waves.** The bounds grow with their number and with the range of amplitudes. The [next study](../endless/README.md) treats infinitely many small waves.
 - **Small amplitudes for waves that differ from place to place.** For them the constraint is the lowest order of Einstein's equations. Their effect on each other and on the smooth changes of the density is dropped, and so are the other three constraints of relativity, which say that the total momentum is zero. For the homogeneous waves the constraint is exact within the class of homogeneous universes.
 - **Matter is the same everywhere.** The field has finitely many momenta and does not clump. Its reaction to the waves is allowed only if it is bounded and thins out.
 - **Existence is not proved here.** The theorems are about solutions that are smooth and vanish outside a bounded range of amplitudes at each size, and about limits of them. That such solutions exist for any smooth start is standard for wave equations, and not in Lean.
