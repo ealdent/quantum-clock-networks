@@ -310,6 +310,22 @@
         "argument": "Average all readings. If this state commutes with the Hamiltonian, every off-block matrix entry is zero. Replace the date distribution by a finite one with the identical average. Combine repeated energies and use the cancellation bound. This charges the whole trajectory between the first and last allowed dates.",
         "lean": "PathClock.Clock.quiet_iff, classical_value and common derive the assumptions. PathClock.Clock.quadratic and right_limit give the general bounds. PathClock.Clock.excluded compares the example directly in bits.",
         "limits": "The restriction applies to a pure orbit with stationary mean. An interacting source, a signal that is actively changed on receipt or discarded outcomes may evade it. This comparison alone cannot establish a passage of time."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "GaussianScale.lean",
+          "DominatingPair.lean",
+          "BinaryTangent.lean",
+          "EntropyEnvelope.lean",
+          "StationaryBound.lean"
+        ],
+        "title": "What is the short-window information limit?",
+        "finding": "For a pure orbit with a stationary average, write L for its angular budget and take 0 ≤ L ≤ π/2. The upper bound in bits is binary entropy evaluated at (1 − √(1 − 4L²/π²))/2. For positive L, matching it requires two occupied energies and the entire allowed length.",
+        "argument": "Every narrower Gaussian also weighs the occupied energies no more heavily than a pair one unit apart. Choose the Gaussian coefficient from the derivative of binary entropy with respect to the variance. The resulting tangent bound touches the desired curve at the specified budget.",
+        "lean": "ClockStationary.compression and binary_envelope control the Gaussian sums. ClockStationary.sharp handles both endpoints. PathClock.Clock.bound applies it to the actual source, including continuous priors.",
+        "limits": "The exact short-window comparison charges every point on the orbit and assumes a stationary average of pure states. Longer windows allow other patterns, including more than two optimal levels."
       }
     ]
   }
