@@ -5,6 +5,7 @@
   "broadcast.py": "4 singlet spectra, 60 word ensembles, 300 modular drifts and 200 spacelike packings",
   "calibration.py": "126 product states, exact forward expansion, a periodic warp and forbidden coefficients",
   "clock_error.py": "11 continuous warps up to N = 1024, exact segment energies, four independent Fourier projections",
+  "compare_reader.py": "300 general and commuting comparisons, 961 sharp pairs of errors",
   "cost_labs.py": "276 gap tests in 23 randomly rotated systems, 35 unique solutions and a nonlocal control",
   "date_decay.py": "27 finite products, convolution powers, spectral floors, filters and Gram bounds",
   "date_guess.py": "13 date windows with feasible and dual bounds, 6000 digit moments, 27 filters",

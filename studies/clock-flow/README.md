@@ -12,7 +12,7 @@
 
 **The strongest order comparison so far** allows a resident to inspect every retained quantum record. With no independent changes of setting, [both orders of making two records](RecordOrder.md) reproduce the same final amplitudes, including phases, under the stated conservation and control assumptions. With settings, a test on one stationary state can leave a unique compatible order. Even that state can be read as a joint correlation. What remains open is whether the stationary description itself can establish the access and independence assumptions that would make a sequence physically necessary.
 
-**Holding the observer fixed gives a stronger restriction.** Suppose the candidate branches add up to the same state of the universe, including the notebook. If a fixed reader always recovers the proposed branch, [the present state and the reader determine every branch](Readable.md). The same calculation gives sharp limits on what an imperfect record could hide, even if a validation test were handed the true label.
+**Holding the observer fixed gives a stronger restriction.** Suppose the candidate branches add up to the same state of the universe, including the notebook. If a fixed reader always recovers the proposed branch, [the present state and the reader determine every branch](Readable.md). The same calculation gives sharp limits on what an imperfect record could hide, even if a validation test were handed the true label. For a binary record, [two proposed accounts with the same state and reader](Compare.md) have a different sharp bound.
 
 ## Results by question
 

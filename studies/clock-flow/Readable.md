@@ -1,6 +1,6 @@
 # What if the observer and its reader stay fixed?
 
-[Study 26](README.md) · [Stationary pairs](Snapshot.md) · [Calibrated comparisons](Answers.md) · [Proof inventory](lean.tsv)
+[Study 26](README.md) · [Stationary pairs](Snapshot.md) · [Two accounts](Compare.md) · [Calibrated comparisons](Answers.md) · [Proof inventory](lean.tsv)
 
 An observer's notebook is part of the universe. If an explanation says it records which branch occurred, what could the observer verify with it?
 
