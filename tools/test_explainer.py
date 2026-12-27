@@ -563,6 +563,50 @@ def energy_and_signal_labs(page):
     print("PASS: size evolution, shared and independent flips, three-signal capacity", flush=True)
 
 
+def date_bit_lab(page):
+    """Compute both probabilities directly from two kets and a two-outcome measurement."""
+    import cmath
+    find = page.locator
+    url = page.url.split("#")[0]
+    page.goto(url+"#overview")
+    find(".opening a[href='#case/path-capacity/23']").first.click()
+    expect(find("#bitFree")).to_have_text("85.3553%")
+    expect(find("#bitPartner")).to_have_text("75%")
+    expect(find("#bitDecision")).to_have_text("Only the sender can reach 80%")
+    def check(l, target):
+        def born(x,p):
+            z = 1j*cmath.exp(-1j*x)
+            return sum(abs(math.sqrt(1-p)+s*z.conjugate()*math.sqrt(p)*cmath.exp(-2j*t*x))**2
+                       for t,s in [(0,1),(1,-1)])/4
+        a = born(l,.5)
+        b = born(math.pi/2,.5*(1-math.sqrt(max(0,1-4*(l/math.pi)**2))))
+        for i,(name,val) in enumerate([("Free",a),("Partner",b)]):
+            got = float(find("#bit"+name).inner_text().rstrip("%"))
+            assert abs(got-100*val)<.000051,(l,name,got,val)
+            dot = find(".orbit-chart circle").nth(i)
+            assert abs(float(dot.get_attribute("cy"))-(174-316*(val-.5)))<1e-6
+        decision = "Both" if target<=b+1e-12 else "Only the sender" if target<=a+1e-12 else "Neither"
+        expect(find("#bitDecision")).to_contain_text(decision+" can reach")
+    for key,l,q in [("above",math.pi/4,.9),("edge",math.pi/4,.75),
+                    ("end",math.pi/2,1),("example",math.pi/4,.8)]:
+        find(f'[data-prob="{key}"]').click()
+        check(l,q)
+    for l,q in [(0,50),(0,50.1),(.24,58),(1.1,89.4),(1.4,96),(1.54,100)]:
+        find("#bitLength").fill(str(l))
+        find("#bitTarget").fill(str(q))
+        check(l,q/100)
+    find('[data-prob="example"]').click()
+    find(".reading-lab details summary").click()
+    for width in (320,390,820,990,1440):
+        page.set_viewport_size({"width":width,"height":900})
+        assert find(".reading-lab").evaluate("el=>el.scrollWidth<=el.clientWidth+1"),width
+    find(".reading-lab a[href='#review/datebit']").click()
+    expect(find(".manuscript math").first).to_be_visible()
+    find(".manuscript a[href='#proof/DateBit.Orbit.exact']").first.click()
+    expect(find("#detail h1")).to_have_text("DateBit.Orbit.exact")
+    print("PASS: one fair question, measurement probabilities, boundary decisions and endpoint proof", flush=True)
+
+
 def stationary_lab(page):
     """Compare the optimum to two endpoint states and test the success boundary by minors."""
     find = page.locator
@@ -861,6 +905,7 @@ def reading_studies(page):
     qubit_path_lab(page)
     orbit_lab(page)
     stationary_lab(page)
+    date_bit_lab(page)
     page.goto(url+"#note/signal-information/README.md")
     expect(find("#detail .module-scope")).to_contain_text("three states")
     print(f"PASS: {len(groups)} study pages, three-reading thresholds and source correction", flush=True)

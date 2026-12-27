@@ -4,6 +4,8 @@
 
 [Compare the two experiments](../../explainer/index.html#case/path-capacity/17) · [Try discarding readings](../../explainer/index.html#case/path-capacity/20) · [Sharp bound in Lean](../../explainer/index.html#proof/RemoteTime.maximum) · [All equality cases](../../explainer/index.html#proof/RemoteTime.equality).
 
+**What if I only get one guess?** The [binary decision experiment](DATE_BIT.md) gives exact scores for a single signal, including noisy clocks. At half the angular cost of orthogonal signals a sender reaches 85.36% and the stationary partner limit is 75%.
+
 ## Who supplies the date?
 
 Imagine receiving the same small system over and over. On each run someone asks how much you can tell about the date from its state. You never get the label itself. The two possible ways to generate the data are physically different.

@@ -48,6 +48,7 @@ REVIEWS = {OUT / filename: route for filename, route in (
     ("BINARY.md", "review/binary"),
     ("PATHS.md", "review/paths"), ("QUBIT.md", "review/qubit"),
     ("ORBIT.md", "review/orbit"), ("STATIONARY_ORBIT.md", "review/stationary"),
+    ("DATE_BIT.md", "review/datebit"),
     ("MIXED.md", "review/mixed"), ("SIZE_TIME.md", "review/size"),
     *INTERVENTIONS,
 )}

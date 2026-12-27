@@ -12,6 +12,7 @@ const readingLabs = {
   "case/path-capacity/11": orbitLab,
   "case/path-capacity/17": stationaryLab,
   "case/path-capacity/20": selectionLab,
+  "case/path-capacity/23": dateBitLab,
   "case/path-capacity/5": area=>qubitLab(area,false),
   "case/path-capacity/6": area=>qubitLab(area,true),
   "case/programmable-measurements/5": detectorLab,
@@ -242,6 +243,104 @@ function signalsLab(area) {
   update();
 }
 
+function orbitChart(svg,L,sender,partner,target=null) {
+  const bit=target!==null;
+  const lower=bit ? .5 : 0;
+  const a=sender(L), b=partner(L);
+  const x=l=>43+325*l/(Math.PI/2), y=i=>174-158*(i-lower)/(1-lower);
+  const ticks=bit?[.5,.625,.75,.875,1]:[0,.25,.5,.75,1];
+  const path=f=>Array.from({length:101},(_,i)=>{
+    const l=i*(Math.PI/2)/100;
+    return (i?"L":"M")+x(l).toFixed(3)+" "+y(f(l)).toFixed(3);
+  }).join("");
+  svg.innerHTML=`
+    <g fill="currentColor" font-size="13" text-anchor="end">
+      ${ticks.map(v=>`<path d="M43 ${y(v)}h325" stroke="#bfcebf" stroke-width="0.8"/>
+        <text x="36" y="${y(v)+4}">${bit?labNumber(100*v,1):v}</text>`).join("")}
+    </g>
+    <g fill="currentColor" font-size="13" text-anchor="middle">
+      ${["0","π/8","π/4","3π/8","π/2"].map((t,i)=>`<text x="${x(i*Math.PI/8)}" y="198">${t}</text>`).join("")}
+    </g>
+    <path d="M${x(L)} 16V174" stroke="currentColor" stroke-dasharray="3 3"/>
+    <path d="${path(sender)}" fill="none" stroke="var(--rust)" stroke-width="2.6"/>
+    <path d="${path(partner)}" fill="none" stroke="var(--sea)" stroke-width="2.6" stroke-dasharray="6 3"/>
+    ${bit?`<path d="M43 ${y(target)}h325" fill="none" stroke="var(--deep)" stroke-width="1.25" stroke-dasharray="1 3" stroke-linecap="round"/>
+      <path d="M${x(L)-4} ${y(target)}l4 -4 4 4 -4 4Z" fill="var(--deep)"/>`:""}
+    <circle cx="${x(L)}" cy="${y(a)}" r="6.4" stroke="var(--panel)" fill="var(--rust)"/>
+    <circle cx="${x(L)}" cy="${y(b)}" r="4.2" stroke="var(--panel)" fill="var(--sea)"/>`;
+}
+
+function dateBitLab(area) {
+  area.innerHTML=`<p class="kicker">One decision per signal · All trials count</p>
+    <h2 id="bitTimeTitle">Was the clock at the start or the end?</h2>
+    <p>Each answer is equally likely. A sender can choose the date and give you the corresponding state. Could someone give you equally good evidence by reading only the other half of a stationary pair? Both have the same limit on how far the signal can move.</p>
+    <div class="reading-controls">
+      <label>Maximum motion <output id="bitL" for="bitLength"></output>
+        <input type="range" id="bitLength" min="0" max="${Math.PI/2}" step="any" value="${Math.PI/4}"></label>
+      <label>Proposed chance of a correct guess <output id="bitQ" for="bitTarget"></output>
+        <input type="range" id="bitTarget" min="50" max="100" step="0.1" value="80"></label>
+    </div>
+    <div class="reading-actions orbit-presets">
+      <button type="button" data-prob="example">80% at π/4</button>
+      <button type="button" data-prob="edge">75% at π/4</button>
+      <button type="button" data-prob="above">90% at π/4</button>
+      <button type="button" data-prob="end">Perfect at π/2</button>
+    </div>
+    <div class="orbit-key">
+      <div>Best sender<strong id="bitFree"></strong></div>
+      <div>Best stationary partner<strong id="bitPartner"></strong></div>
+    </div>
+    <svg class="orbit-chart" viewBox="0 0 384 209" role="img" aria-labelledby="bitChartCaption"></svg>
+    <p class="caption" id="bitChartCaption">Correct guesses in percent against maximum motion in radians. The solid and dashed curves give the two limits. The dotted horizontal line marks the proposed probability.</p>
+    <div class="reading-result" aria-live="polite"><strong id="bitDecision"></strong>
+      <p id="bitWhy"></p></div>
+    <details><summary>Build the two optimal clocks</summary>
+      <p id="bitBuild"></p>
+      <p>Both give the start and end with equal chance. At a positive budget up to π/2, every stationary optimum must use these two dates, even if more dates were allowed. This fixes the dates without specifying all optimal devices.</p>
+    </details>
+    <p class="caption">Each decision uses a single system. The limits allow mixed signals and any finite dimension. The partner model assumes additive energy, one fixed evolution law and no operation on the signal. An observed percentage from a finite sample has statistical uncertainty.</p>
+    <div class="resource-links">${link("review/datebit","How the experiment works")}${link("proof/DateBit.angular_maximum","Stationary optimum")}${link("proof/DateBit.sender_maximum","Sender optimum")}${link("proof/DateBit.Orbit.exact","Why two dates?")}${link("case/path-capacity/17","Compare bits over many runs")}${link("case/path-capacity/20","See how failures can mislead")}</div>`;
+  const get=id=>area.querySelector("#"+id), angle=get("bitLength"), target=get("bitTarget");
+  const settings={example:[Math.PI/4,80],edge:[Math.PI/4,75],above:[Math.PI/4,90],end:[Math.PI/2,100]};
+  const sender=l=>(1+Math.sin(l))/2, partner=l=>.5+l/Math.PI;
+  const pct=x=>labNumber(100*x,4)+"%";
+  function draw() {
+    const L=Math.abs(+angle.value-Math.PI/2)<1e-12?Math.PI/2:+angle.value;
+    const q=+target.value/100, a=sender(L), b=partner(L);
+    for(const k of area.querySelectorAll("[data-prob]")){
+      const [l0,p0]=settings[k.dataset.prob];
+      k.setAttribute("aria-pressed",Math.abs(L-l0)<1e-12&&p0===+target.value);
+    }
+    get("bitL").textContent=(Math.abs(L-Math.PI/4)<1e-12?"π/4":L===Math.PI/2?"π/2":labNumber(L,5))+
+      (L===1?" radian":" radians");
+    get("bitQ").textContent=pct(q);
+    angle.setAttribute("aria-valuetext",get("bitL").textContent);
+    target.setAttribute("aria-valuetext",pct(q));
+    get("bitFree").textContent=pct(a);
+    get("bitPartner").textContent=pct(b);
+    orbitChart(area.querySelector("svg"),L,sender,partner,q);
+    const fitsPartner=q<=b+1e-12, fitsSender=q<=a+1e-12;
+    get("bitDecision").textContent=fitsPartner?"Both can reach "+pct(q):
+      fitsSender?"Only the sender can reach "+pct(q):"Neither can reach "+pct(q);
+    get("bitWhy").textContent=fitsPartner?
+      (L===0?"Without motion, guessing at random is optimal.":Math.abs(q-b)<1e-12?
+      "The proposed rate is exactly the stationary ceiling. Even a perfectly matched result would leave both explanations possible.":
+      "A stationary pair can supply enough information. The receiver can always lower the score by guessing at random on some trials."):
+      fitsSender?"The proposed rate exceeds the stationary ceiling by "+labNumber(100*(q-b),4)+
+      " percentage points. This would rule out this particular preparation if the budget and the rate were known exactly.":
+      "Even a sender choosing the date cannot achieve that rate at this budget. Check the motion limit or look for other clues reaching the receiver.";
+    const u=(1-Math.sqrt(Math.max(0,1-(2*L/Math.PI)**2)))/2;
+    get("bitBuild").textContent=L===0?"Use a constant state in either experiment.":
+      "The sender puts half the population in each energy level. Their relative phase changes by "+
+      labNumber(2*L,5)+" radians. The partner uses a half turn with energy populations "+pct(u)+" and "+pct(1-u)+".";
+  }
+  for(const k of area.querySelectorAll("[data-prob]")) k.onclick=()=>{
+    [angle.value,target.value]=settings[k.dataset.prob];draw();
+  };
+  angle.oninput=target.oninput=draw;
+  draw();
+}
+
 // Both curves use an angular budget with orthogonality at π/2. The
 // sender uses a qubit, the stationary comparison allows any finite dimension.
 function stationaryLab(area) {
@@ -269,18 +368,13 @@ function stationaryLab(area) {
     <p class="caption" id="pairCaption">Maximum information in bits against angular budget in radians. The dots show the two scores at the selected budget. Both assume a receiver who can compare phases.</p>
     <div class="reading-result" aria-live="polite"><strong id="pairVerdict"></strong><p id="pairHow"></p></div>
     <p class="caption">The score is Holevo information, relevant to communication over many uses. At 1.5 radians a sender with a third level does better still. The graph stops at π/2, the last budget covered by the stationary optimum.</p>
-    <div class="resource-links">${link("review/stationary","How the proof works")}${link("proof/RemoteTime.maximum","Optimum in Lean")}${link("proof/RemoteTime.equality","Which signals tie?")}${link("proof/RemoteTime.silent","Reader without a phase reference")}${link("case/path-capacity/11","Give the sender a third level")}${link("case/path-capacity/20","What if failures go missing?")}</div>`;
+    <div class="resource-links">${link("case/path-capacity/23","Try a single guess")}${link("review/stationary","How the proof works")}${link("proof/RemoteTime.maximum","Optimum in Lean")}${link("proof/RemoteTime.equality","Which signals tie?")}${link("proof/RemoteTime.silent","Reader without a phase reference")}${link("case/path-capacity/11","Give the sender a third level")}${link("case/path-capacity/20","What if failures go missing?")}</div>`;
   const get=id=>area.querySelector("#"+id), angle=get("pairBudget"), rule=get("pairRule");
   const settings={half:Math.PI/4,one:1,sample:1.5,full:Math.PI/2};
   const bits=q=>q>0&&q<1?-q*Math.log2(q)-(1-q)*Math.log2(1-q):0;
   const population=l=>(1-Math.sqrt(Math.max(0,1-(2*l/Math.PI)**2)))/2;
   const sender=l=>bits(Math.sin(l/2)**2);
   const partner=l=>rule.value==="free"?bits(population(l)):0;
-  const x=l=>43+325*l/settings.full, y=i=>174-158*i;
-  const path=f=>Array.from({length:101},(_,i)=>{
-    const l=i*settings.full/100;
-    return (i?"L":"M")+x(l).toFixed(3)+" "+y(f(l)).toFixed(3);
-  }).join("");
   function draw() {
     const L=Math.abs(+angle.value-settings.full)<1e-12?settings.full:+angle.value;
     const a=sender(L), b=partner(L), q=population(L);
@@ -291,19 +385,7 @@ function stationaryLab(area) {
     angle.setAttribute("aria-valuetext",get("pairL").textContent);
     get("pairFree").textContent=a.toFixed(6)+" bits";
     get("pairLimit").textContent=b.toFixed(6)+" bits";
-    area.querySelector("svg").innerHTML=`
-      <g fill="currentColor" font-size="13" text-anchor="end">
-        ${[0,.25,.5,.75,1].map(v=>`<path d="M43 ${y(v)}h325" stroke="#bfcebf" stroke-width="0.8"/>
-          <text x="36" y="${y(v)+4}">${v}</text>`).join("")}
-      </g>
-      <g fill="currentColor" font-size="13" text-anchor="middle">
-        ${["0","π/8","π/4","3π/8","π/2"].map((t,i)=>`<text x="${x(i*Math.PI/8)}" y="198">${t}</text>`).join("")}
-      </g>
-      <path d="M${x(L)} 16V174" stroke="currentColor" stroke-dasharray="3 3"/>
-      <path d="${path(sender)}" fill="none" stroke="var(--rust)" stroke-width="2.6"/>
-      <path d="${path(partner)}" fill="none" stroke="var(--sea)" stroke-width="2.6" stroke-dasharray="6 3"/>
-      <circle cx="${x(L)}" cy="${y(a)}" r="6.4" stroke="var(--panel)" fill="var(--rust)"/>
-      <circle cx="${x(L)}" cy="${y(b)}" r="4.2" stroke="var(--panel)" fill="var(--sea)"/>`;
+    orbitChart(area.querySelector("svg"),L,sender,partner);
     get("pairVerdict").textContent=L===0?"Both signals stand still":
       invisible?"The partner cannot supply any changing pure signal":
       L===settings.full?"Both can now carry a full bit":
