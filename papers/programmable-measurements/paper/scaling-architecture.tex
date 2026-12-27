@@ -1,0 +1,173 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Jason Adams, Exact Program-Dimension Scaling for Universal Programmable Quantum Measurements
+% https://creativecommons.org/licenses/by/4.0/
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{ink}{HTML}{142E43}
+\definecolor{teal}{HTML}{006960}
+\definecolor{rust}{HTML}{A53B20}
+\definecolor{guide}{HTML}{AAB8C0}
+\definecolor{tint}{HTML}{EAF3F2}
+\definecolor{rusttint}{HTML}{F9ECE8}
+\definecolor{band}{HTML}{E3EEF0}
+\usepackage[unicode]{hyperref}
+\hypersetup{
+  pdftitle={Architecture and exact scaling exponents for universal programmable quantum measurements},
+  pdfauthor={Jason Adams},
+  pdfsubject={Figure 1 of Exact Program-Dimension Scaling for Universal Programmable Quantum Measurements (CC BY 4.0)},
+  pdfkeywords={https://creativecommons.org/licenses/by/4.0/}
+}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,draw=ink,text=ink,
+  every node/.style={font=\sffamily\footnotesize,inner sep=1.2mm},
+  label/.style={font=\sffamily\bfseries\small,anchor=west,inner sep=0mm},
+  thin guide/.style={draw=guide,line width=0.45pt},
+  box/.style={draw=ink,rounded corners=1.4pt,line width=0.55pt,align=center,minimum height=11.5mm},
+  lbox/.style={box,fill=rusttint,draw=rust},
+  ubox/.style={box,fill=tint,draw=teal},
+  arr/.style={-{Stealth[length=2.1mm,width=1.5mm]},line width=0.7pt}]
+
+\path[use as bounding box] (0,0) rectangle (160,118);
+
+% ===== PANEL A: Matching Lower & Upper Bound Architecture =====
+\node[label] at (0,114.5) {A\quad Matching lower-bound and upper-bound architectures ($q = d^2 - \sum_j r_j^2$)};
+
+% Lower bound row (y = 101)
+\node[font=\sffamily\bfseries\scriptsize,text=rust,anchor=west] at (0,108.5) {Lower bound (arbitrary mixed programs)};
+\node[lbox,minimum width=31mm] (L1) at (16,100.5) {Universal POVM $T$\\[-0.5mm]{\scriptsize TV error $\le\delta$}};
+\node[lbox,minimum width=35mm] (L2) at (56,100.5) {Naimark dilation $W$\\[-0.5mm]{\scriptsize query error $\sqrt{2m\delta}$}};
+\node[lbox,minimum width=39mm] (L3) at (100,100.5) {Adaptive $L$-stage zoom\\[-0.5mm]{\scriptsize $O(2^L)$ queries, $(2^{L-2})^q$ grid}};
+\node[lbox,minimum width=31mm] (L4) at (143.5,100.5) {One-use trace bound\\[-0.5mm]{\scriptsize $D \ge c\,\delta^{-q/2}$}};
+\draw[arr,draw=rust] (L1.east) -- (L2.west);
+\draw[arr,draw=rust] (L2.east) -- (L3.west);
+\draw[arr,draw=rust] (L3.east) -- (L4.west);
+
+% Upper bound row (y = 81)
+\node[font=\sffamily\bfseries\scriptsize,text=teal,anchor=west] at (0,88.8) {Upper bound (classical randomized diagonal programs)};
+\node[ubox,minimum width=31mm] (U1) at (16,80.8) {Compact flag atlas\\[-0.5mm]{\scriptsize $M$ charts, polar lift}};
+\node[ubox,minimum width=35mm] (U2) at (56,80.8) {Chart $\sqrt{I+X^2}+X$\\[-0.5mm]{\scriptsize $q$-cube, mesh $h\asymp\sqrt{\delta}$}};
+\node[ubox,minimum width=39mm] (U3) at (100,80.8) {Randomized rounding\\[-0.5mm]{\scriptsize 1st order cancels, $O(h^2)$}};
+\node[ubox,minimum width=31mm] (U4) at (143.5,80.8) {Diagonal program $\sigma$\\[-0.5mm]{\scriptsize $D \le C\,\delta^{-q/2}$}};
+\draw[arr,draw=teal] (U1.east) -- (U2.west);
+\draw[arr,draw=teal] (U2.east) -- (U3.west);
+\draw[arr,draw=teal] (U3.east) -- (U4.west);
+
+\draw[thin guide] (0,71.2) -- (160,71.2);
+
+% ===== PANEL B: Scaling Exponents vs Dimension d =====
+\node[label] at (0,66.5) {B\quad Program-dimension exponent $\alpha$ in $D_*(\delta)=\Theta(\delta^{-\alpha})$};
+
+% Plot frame B: x in [12, 82] for d = 2..8 (10mm per step: x = 14 + 11*(d-2))
+% Wait: d=2->14, d=8->80 (step 11mm). y in [14, 60] for alpha in [0, 56] -> y = 14 + 0.8*alpha (alpha=56 -> 58.8)
+\begin{scope}
+  % Shaded interval [(d-1)/2, d(d-1)] between the Perez-Garcia lower bound and the D'Ariano-Perinotti upper bound, d=2..8
+  % (2, 0.5..2), (3, 1..6), (4, 1.5..12), (5, 2..20), (6, 2.5..30), (7, 3..42), (8, 3.5..56)
+  \fill[band]
+    (14,{14+0.8*0.5}) -- (25,{14+0.8*1.0}) -- (36,{14+0.8*1.5}) -- (47,{14+0.8*2.0}) --
+    (58,{14+0.8*2.5}) -- (69,{14+0.8*3.0}) -- (80,{14+0.8*3.5}) --
+    (80,{14+0.8*56}) -- (69,{14+0.8*42}) -- (58,{14+0.8*30}) -- (47,{14+0.8*20}) --
+    (36,{14+0.8*12}) -- (25,{14+0.8*6}) -- (14,{14+0.8*2}) -- cycle;
+
+  % Subtle horizontal grid lines
+  \foreach \a in {10,20,30,40,50}{
+    \draw[thin guide,opacity=0.55] (12,{14+0.8*\a}) -- (82,{14+0.8*\a});
+    \node[anchor=east,font=\sffamily\scriptsize,text=ink] at (11,{14+0.8*\a}) {\a};
+  }
+  \node[anchor=east,font=\sffamily\scriptsize,text=ink] at (11,14) {0};
+
+  % Axes
+  \draw[->] (12,14) -- (84,14);
+  \draw[->] (12,14) -- (12,62);
+  \foreach \d in {2,...,8}{
+    \draw ({14+11*(\d-2)},14) -- ({14+11*(\d-2)},12.7);
+    \node[font=\sffamily\scriptsize] at ({14+11*(\d-2)},10.2) {\d};
+  }
+  \node[font=\sffamily\scriptsize] at (48,4.8) {system dimension $d$};
+  \node[font=\sffamily\scriptsize,rotate=90] at (3.2,38) {exponent $\alpha$};
+
+  % Full unitary group SU(d): (d^2 - 1)/2: 1.5, 4, 7.5, 12, 17.5, 24, 31.5
+  \draw[ink,dashed,line width=0.85pt]
+    (14,{14+0.8*1.5}) -- (25,{14+0.8*4.0}) -- (36,{14+0.8*7.5}) -- (47,{14+0.8*12.0}) --
+    (58,{14+0.8*17.5}) -- (69,{14+0.8*24.0}) -- (80,{14+0.8*31.5});
+
+  % Rank-1 projective basis: d(d-1)/2: 1, 3, 6, 10, 15, 21, 28
+  \draw[teal,line width=1.15pt]
+    (14,{14+0.8*1}) -- (25,{14+0.8*3}) -- (36,{14+0.8*6}) -- (47,{14+0.8*10}) --
+    (58,{14+0.8*15}) -- (69,{14+0.8*21}) -- (80,{14+0.8*28});
+  \foreach \d/\a in {2/1,3/3,4/6,5/10,6/15,7/21,8/28}{
+    \fill[teal] ({14+11*(\d-2)},{14+0.8*\a}) circle (1.05mm);
+  }
+
+  % All binary POVMs / balanced Grassmannian: floor(d^2/4): 1, 2, 4, 6, 9, 12, 16
+  \draw[rust,line width=1.15pt]
+    (14,{14+0.8*1}) -- (25,{14+0.8*2}) -- (36,{14+0.8*4}) -- (47,{14+0.8*6}) --
+    (58,{14+0.8*9}) -- (69,{14+0.8*12}) -- (80,{14+0.8*16});
+  \foreach \d/\a in {2/1,3/2,4/4,5/6,6/9,7/12,8/16}{
+    \fill[rust] ({14+11*(\d-2)-0.95},{14+0.8*\a-0.95}) rectangle ++(1.9,1.9);
+  }
+
+  % Legend inside Panel B (top-left clear region)
+  \node[anchor=west,font=\sffamily\scriptsize,text=ink] at (14,57.5) {\tikz{\fill[band,draw=guide] (0,0) rectangle (3.5mm,2.1mm);}\; Earlier bounds $[\tfrac{d-1}{2},\,d(d-1)]$};
+  \node[anchor=west,font=\sffamily\scriptsize,text=ink] at (14,53.0) {\tikz{\draw[ink,dashed,line width=0.85pt] (0,1mm) -- (3.5mm,1mm);}\; $\mathrm{SU}(d)$ unitaries $\frac{d^2-1}{2}$};
+  \node[anchor=west,font=\sffamily\scriptsize,text=teal] at (14,48.5) {\tikz{\draw[teal,line width=1.15pt] (0,1mm) -- (3.5mm,1mm); \fill[teal] (1.75mm,1mm) circle (0.85mm);}\; Rank-1 projective $\frac{d(d-1)}{2}$};
+  \node[anchor=west,font=\sffamily\scriptsize,text=rust] at (14,44.0) {\tikz{\draw[rust,line width=1.15pt] (0,1mm) -- (3.5mm,1mm); \fill[rust] (1.0mm,0.25mm) rectangle (2.5mm,1.75mm);}\; Binary POVMs $\lfloor d^2/4\rfloor$};
+\end{scope}
+
+% Vertical divider between B and C
+\draw[thin guide] (88.5,2) -- (88.5,68.5);
+
+% ===== PANEL C: Binary rank-k exponent k(d-k) for d = 6, 8 =====
+\node[label] at (92,66.5) {C\quad Binary rank-$k$ exponent $k(d-k)$};
+
+% Plot frame C: x in [101, 155] for k = 0..8 -> x = 102 + 6.5*k
+% y in [14, 60] for exp in [0, 18] -> y = 14 + 2.45*exp (exp=16 -> 53.2)
+\begin{scope}
+  \foreach \e in {4,8,12,16}{
+    \draw[thin guide,opacity=0.55] (100,{14+2.45*\e}) -- (156,{14+2.45*\e});
+    \node[anchor=east,font=\sffamily\scriptsize] at (99,{14+2.45*\e}) {\e};
+  }
+  \node[anchor=east,font=\sffamily\scriptsize] at (99,14) {0};
+
+  \draw[->] (100,14) -- (158,14);
+  \draw[->] (100,14) -- (100,62);
+  \foreach \k in {0,...,8}{
+    \draw ({102+6.5*\k},14) -- ({102+6.5*\k},12.7);
+    \node[font=\sffamily\scriptsize] at ({102+6.5*\k},10.2) {\k};
+  }
+  \node[font=\sffamily\scriptsize] at (128,4.8) {projector rank $k$};
+  \node[font=\sffamily\scriptsize,rotate=90] at (92.2,38) {exponent $k(d-k)$};
+
+  % d = 8 curve: k(8-k): 0, 7, 12, 15, 16, 15, 12, 7, 0
+  \draw[teal,line width=1.1pt]
+    (102,{14+2.45*0}) -- (108.5,{14+2.45*7}) -- (115,{14+2.45*12}) -- (121.5,{14+2.45*15}) --
+    (128,{14+2.45*16}) -- (134.5,{14+2.45*15}) -- (141,{14+2.45*12}) -- (147.5,{14+2.45*7}) --
+    (154,{14+2.45*0});
+  \foreach \k/\v in {0/0,1/7,2/12,3/15,4/16,5/15,6/12,7/7,8/0}{
+    \fill[teal] ({102+6.5*\k},{14+2.45*\v}) circle (0.95mm);
+  }
+  \draw[thin guide,dashed] (100,{14+2.45*16}) -- (128,{14+2.45*16});
+  \node[font=\sffamily\scriptsize,text=teal,anchor=south] at (128,{14+2.45*16+1.2}) {$d=8$: peak $\lfloor 8^2/4\rfloor=16$};
+
+  % d = 6 curve: k(6-k): 0, 5, 8, 9, 8, 5, 0
+  \draw[rust,line width=1.1pt]
+    (102,{14+2.45*0}) -- (108.5,{14+2.45*5}) -- (115,{14+2.45*8}) -- (121.5,{14+2.45*9}) --
+    (128,{14+2.45*8}) -- (134.5,{14+2.45*5}) -- (141,{14+2.45*0});
+  \foreach \k/\v in {0/0,1/5,2/8,3/9,4/8,5/5,6/0}{
+    \fill[rust] ({102+6.5*\k-0.85},{14+2.45*\v-0.85}) rectangle ++(1.7,1.7);
+  }
+  \node[font=\sffamily\scriptsize,text=rust,anchor=south] at (123.5,{14+2.45*9.6}) {$d=6$: peak $9$};
+
+  % d = 4 curve: k(4-k): 0, 3, 4, 3, 0
+  \draw[ink,line width=0.9pt,densely dotted]
+    (102,{14+2.45*0}) -- (108.5,{14+2.45*3}) -- (115,{14+2.45*4}) -- (121.5,{14+2.45*3}) --
+    (128,{14+2.45*0});
+  \foreach \k/\v in {0/0,1/3,2/4,3/3,4/0}{
+    \fill[ink] ({102+6.5*\k},{14+2.45*\v}) circle (0.75mm);
+  }
+  \node[font=\sffamily\scriptsize,text=ink,anchor=center] at (115,{14+2.45*1.5}) {$d=4$ (peak $4$)};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

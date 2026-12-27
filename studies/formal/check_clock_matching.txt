@@ -1,0 +1,6 @@
+7 small rings per display: tables surviving out of 65536 each = [1, 1]
+2 cells: 512 wired words; classes for one, two, visible, old = [8, 1, 2, 1]
+3 cells: 8192 wired words; classes for one, two, visible, old = [16, 2, 2, 1]
+4 cells: 131072 wired words; classes for one, two, visible, old = [32, 2, 2, 1]
+6 cells: compatible sources at 110000/100000, 111000/110000, 111100/111000 = [8, 4, 2]
+2..8 cells: two components of 2n legal pairs, two neighbours per pair

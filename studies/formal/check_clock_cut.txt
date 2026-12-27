@@ -1,0 +1,6 @@
+Short: best of all 746 cuts is after 290, 0.535435843 < success < 0.535435845
+Long: best of all 746 cuts is after 188, 0.526852299 < success < 0.526852300
+Direct: 372 early, 373 late, 2.73181e-12 < deficit < 2.73183e-12
+Reverse: 373 early, 372 late, 2.99027e-12 < deficit < 2.99029e-12
+Cut -550000000 with margin above 50000000. Both parity scores in (0.900222613183, 0.900222613184)
+PASS: 4 exact rules, 2984 cuts including empty groups, all cumulative data within 5e-9

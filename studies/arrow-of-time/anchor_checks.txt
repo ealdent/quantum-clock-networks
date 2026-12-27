@@ -1,0 +1,8 @@
+B1  real isometries, unique real parent ground state, commutation, phase normalization
+    explicit reduced spectra and entropies at 39 phases on both branches verified
+B2  derivative bound and endpoint equalities for 27 laws x 81 noise levels
+B3  one-spectator equality and majority bounds for 162 Gibbs laws
+    N=9 k=1 beta=1.5 m=0.60529550, q*=14.87973172
+    q= 2, net gain=3.776030, smallest step=-0.053668
+    q=14, net gain=14.376686, smallest step=-0.000664
+    q=15, net gain=14.752535, smallest step=0.001215

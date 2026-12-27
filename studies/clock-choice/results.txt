@@ -1,0 +1,8 @@
+500 ensemble pairs with four Hermitian observables each, including singular states, passed.
+N    original     rephased     new variance    invariant J   (g=0.6)
+3     0.688006    -0.576166      0.688006        0.094003
+5     0.637337    -0.264745      0.539602        0.059560
+7     0.636120    -0.145116      0.511345        0.065968
+9     0.654150    -0.082609      0.517643        0.075483
+Two-frequency rephasing, entropy and witness checks passed.
+24 Gaussian ensemble integrations agree with the Fourier-space errors and satisfy the bound.

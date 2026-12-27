@@ -1,0 +1,52 @@
+1. Exact scaling exponents D_*(delta) = Theta(delta^{-alpha})
+   d | binary rank-k max = floor(d^2/4) | rank-1 basis d(d-1)/2 | Perez-Garcia [(d-1)/2, d(d-1)] | SU(d) (d^2-1)/2
+   2 |                                1 |                     1 | [ 0.5,    2]                   |   1.5
+   3 |                                2 |                     3 | [ 1.0,    6]                   |   4.0
+   4 |                                4 |                     6 | [ 1.5,   12]                   |   7.5
+   5 |                                6 |                    10 | [ 2.0,   20]                   |  12.0
+   6 |                                9 |                    15 | [ 2.5,   30]                   |  17.5
+   7 |                               12 |                    21 | [ 3.0,   42]                   |  24.0
+   8 |                               16 |                    28 | [ 3.5,   56]                   |  31.5
+   PASS
+
+2. Naimark phase-kickback unitary dilation and coherent query error
+   d=2, ranks=(1, 1), delta=1e-01: max_tv=5.00e-02, ||WJ-JU_P||=4.4721e-01 <= sqrt(2m delta)=6.3246e-01
+   d=2, ranks=(1, 1), delta=1e-02: max_tv=4.98e-03, ||WJ-JU_P||=1.4142e-01 <= sqrt(2m delta)=2.0000e-01
+   d=2, ranks=(1, 1), delta=1e-04: max_tv=4.99e-05, ||WJ-JU_P||=1.4142e-02 <= sqrt(2m delta)=2.0000e-02
+   d=3, ranks=(1, 2), delta=1e-01: max_tv=5.00e-02, ||WJ-JU_P||=4.4721e-01 <= sqrt(2m delta)=6.3246e-01
+   d=3, ranks=(1, 2), delta=1e-02: max_tv=5.00e-03, ||WJ-JU_P||=1.4142e-01 <= sqrt(2m delta)=2.0000e-01
+   d=3, ranks=(1, 2), delta=1e-04: max_tv=4.97e-05, ||WJ-JU_P||=1.4142e-02 <= sqrt(2m delta)=2.0000e-02
+   d=3, ranks=(1, 1, 1), delta=1e-01: max_tv=6.41e-02, ||WJ-JU_P||=4.4721e-01 <= sqrt(2m delta)=7.7460e-01
+   d=3, ranks=(1, 1, 1), delta=1e-02: max_tv=6.42e-03, ||WJ-JU_P||=1.4142e-01 <= sqrt(2m delta)=2.4495e-01
+   d=3, ranks=(1, 1, 1), delta=1e-04: max_tv=6.51e-05, ||WJ-JU_P||=1.4142e-02 <= sqrt(2m delta)=2.4495e-02
+   PASS
+
+3. Reuse of one program register across five interleaved coherent queries
+   d=2, ranks=(1, 1), D=3, eta=3e-01: delta=1.090e-01, single query=2.8098e-01 <= 6.6017e-01, 5-query drift=8.4694e-01 <= 3.3009e+00
+   d=2, ranks=(1, 1), D=3, eta=1e-01: delta=3.952e-03, single query=5.8717e-02 <= 1.2573e-01, 5-query drift=9.8872e-02 <= 6.2867e-01
+   d=2, ranks=(1, 1), D=3, eta=1e-02: delta=3.593e-03, single query=8.1106e-03 <= 1.1988e-01, 5-query drift=1.0827e-02 <= 5.9941e-01
+   d=3, ranks=(1, 2), D=3, eta=3e-01: delta=4.418e-02, single query=2.7520e-01 <= 4.2039e-01, 5-query drift=5.0510e-01 <= 2.1020e+00
+   d=3, ranks=(1, 2), D=3, eta=1e-01: delta=5.650e-02, single query=1.5525e-01 <= 4.7538e-01, 5-query drift=2.4587e-01 <= 2.3769e+00
+   d=3, ranks=(1, 2), D=3, eta=1e-02: delta=4.160e-03, single query=1.1229e-02 <= 1.2899e-01, 5-query drift=1.2657e-02 <= 6.4496e-01
+   d=3, ranks=(1, 1, 1), D=3, eta=3e-01: delta=1.575e-01, single query=3.4733e-01 <= 9.7221e-01, 5-query drift=4.4282e-01 <= 4.8610e+00
+   d=3, ranks=(1, 1, 1), D=3, eta=1e-01: delta=5.367e-02, single query=1.1121e-01 <= 5.6746e-01, 5-query drift=1.5628e-01 <= 2.8373e+00
+   d=3, ranks=(1, 1, 1), D=3, eta=1e-02: delta=4.402e-03, single query=9.4188e-03 <= 1.6252e-01, 5-query drift=2.1130e-02 <= 8.1261e-01
+   PASS
+
+4. Randomized rounding on U(X)=sqrt(I+X^2)+X within the chart and mesh bounds
+   d=2, ranks=(1, 1), q=2: ||X||_F=0.05839, 15 cells, max effect Frobenius error / (42 q h^2)=0.0084
+     h=2^-8: randomized TV bound=7.636e-06 (slope 2.000), deterministic TV bound=2.760e-03 (slope 1.000)
+   d=3, ranks=(1, 2), q=4: ||X||_F=0.09454, 15 cells, max effect Frobenius error / (42 q h^2)=0.0073
+     h=2^-8: randomized TV bound=1.528e-05 (slope 2.000), deterministic TV bound=3.907e-03 (slope 1.000)
+   d=3, ranks=(1, 1, 1), q=6: ||X||_F=0.11111, 15 cells, max effect Frobenius error / (42 q h^2)=0.0049
+     h=2^-8: randomized TV bound=2.295e-05 (slope 2.000), deterministic TV bound=5.860e-03 (slope 1.000)
+   PASS
+
+5. Spectral threshold convex decomposition of arbitrary binary POVMs
+   d=2: 50 random binary POVMs decomposed into <= 3 projectors, max error=1.00e-15
+   d=3: 50 random binary POVMs decomposed into <= 4 projectors, max error=1.64e-15
+   d=4: 50 random binary POVMs decomposed into <= 5 projectors, max error=2.07e-15
+   d=6: 50 random binary POVMs decomposed into <= 7 projectors, max error=2.28e-15
+   PASS
+
+PASS: all independent numerical checks succeeded.

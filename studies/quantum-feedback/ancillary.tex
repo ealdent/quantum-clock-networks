@@ -1,0 +1,97 @@
+\head{A1}{How much must a fixed processor remember?}
+\sub{A classical baseline for arbitrary feedback}
+At lab $i$, let $m_i$ denote one of $M_i$ possible memories and let $x_i$ denote one of $q_i$ options there. A local deterministic table $t_i$ selects one option for each memory. Require exactly one record $r(t)$ satisfying $x_i=t_i(m_i)$ at every lab in the allowed support, for every tuple of tables $t$. Remove unused memories. Only single-use consistency enters this appendix.
+
+Independent samples of each table entry, with probabilities $\pi_i(x\mid m)$, give
+\[
+             \Pr(r)=\prod_i \pi_i(x_i\mid m_i)
+\]
+on the allowed records. Indeed $r(t)=r$ fixes precisely the indicated entries. The probabilities of all unused entries sum out. There are exactly $B=\prod_i q_i^{M_i-1}$ tables per allowed record. The rule requires no sequence of evaluations.
+
+\sub{A sharp bound for a specified architecture}
+Suppose each lab supplies an independent quantum program state depending only on its policy, and a \emph{fixed} channel and readout give the above law. A program might encode its table in a superposition or in a mixed state. Finite dimensions are assumed.
+
+\take{Every program register needs dimension at least $q_i^{M_i}$. If the joint processor is an isometry and the final records are sharp, each complete record sector after encoding needs dimension at least $B$. The latter statement counts all retained degrees of freedom, including any environment of the isometry.}
+
+\textbf{Proof.} Hold the other tables fixed. Varying $t_i$ cannot change the memory at $i$. Otherwise there are two solutions with different memories there. One combined table at $i$ can agree with each solution at its respective memory. Both then survive, contradicting uniqueness. For any desired memory, choose other tables realizing it. This context reads the corresponding entry of any supplied table.
+
+Two deterministic tables differing at one or more entries are therefore perfectly distinguishable by a suitable context. Their program states must have orthogonal supports. The other inputs are identical in that test. This works for every pair, giving the first bound. If only positive policies are admitted, take simultaneous convergent subsequences for the finitely many deterministic limits and use continuity of the fixed channel. Distinct table tuples have orthogonal product supports. The $B$ yielding a given record remain orthogonal under any isometry, proving the second bound.
+
+\capn{This uses the principle of quantum random access codes. Compare \ar{quant-ph/9904093}{Nayak} and \ar{quant-ph/9703032}{Nielsen and Chuang} on related program bounds. These dimensions need not apply when changing a Hamiltonian induces a new ground state through a policy-dependent map.}
+
+\head{A2}{A stationary realization with a uniform gap}
+Give lab $i$ physical coordinates $(t_i,u_i)$, where $u_i$ ranges over a cyclic group of size $M_i$. Read out $(u_i,t_i(u_i))$. This is just a local permutation of the alphabet consisting of the visible record and its unused entries. Every complete record sector has dimension $B$.
+
+\sub{An exact change of coordinates}
+Use the permutation matrix
+\[
+   W\ket{t,d}=\ket{t,d+m(r(t))}.
+\]
+Here $m(r(t))$ is the whole vector of memories, and addition is componentwise. The inverse subtracts the same vector. This is a definition of matrix entries, without any assertion that $W$ is an available local operation. The map $W\ket{t,0}$ encodes the independent input programs with the sharp dimensions of A1.
+
+For each entry $e=(i,m)$ put $q=q_i$ and let $L_e=I-\mathbf{1}\mathbf{1}^{\mathsf T}/q$, where $\mathbf{1}$ is the column of ones. Take a fixed Hamiltonian and independently adjustable diagonal terms
+\[
+ H_0=W\left[\sum_i \one\{d_i\ne0\}+\sum_e L_e\right]W^\dagger ,
+ \quad
+ D_e(a)=\frac{\sum_b v_e(b)}{q\,v_e(a)}-1 ,
+ \quad v_e(a)=\sqrt{\pi_i(a\mid m)}>0 .
+\]
+The energy $D_e$ acts on the local table entry $t_i(m)$, even when $u_i\ne m$. It is unchanged by the coordinate transformation. In the $(t,d)$ basis, $H_0+\sum_e D_e$ thus separates into independent factors.
+
+\sub{Unique solution}
+Each $L_e+D_e$ kills $v_e$. Its quadratic form on $z$ is
+\[
+ \frac{1}{q}\sum_{a<b}v_e(a)v_e(b)
+       \left|z(a)/v_e(a)-z(b)/v_e(b)\right|^2 .
+\]
+Consequently its kernel is one dimensional. On the subspace orthogonal to $\mathbf{1}$ the quotient is at least $1/q$ from the diagonal term $I+D_e$. The minimum--maximum principle gives this lower bound for its first excitation. The full Hamiltonian has gap at least $1/\max_i q_i$ and unique normalized ground vector, up to phase,
+\[
+               \sum_t\left[\prod_e v_e(t_e)\right]W\ket{t,0}.
+\]
+The visible law is exactly A1. Some fields diverge at deterministic limits.
+
+\take{This solves the feedback problem for visible probabilities with enlarged records. It embeds the full solution relation into $W$. No chronological order is required, but the fixed coupling can involve every lab and every inactive table entry is available to the energy controls.}
+
+\head{A3}{Why the fixed terms can span the network}
+Consider any fixed Hermitian $H$ with one orthogonal product word $\ket{t,m(r(t))}$ for each table tuple. Require precisely the positive coherent amplitudes of A2, supported on these words, as a unique ground state. Allow arbitrary local diagonal energies $D_i(v_i,t_i,m_i)$, where $v_i$ is the full list of amplitude rows at $i$. Write $H_{st}$ for the compression to those words. A larger space is allowed.
+
+\take{A nonzero off-diagonal $H_{st}$ can change only one lab's table. Its value for a change $s_i\to t_i$ is identical in every outside context having the same memory at $i$. For table-only fields the value is identical in all outside contexts.}
+
+\sub{Proof by extracting one coefficient}
+For a reference row $s$, use independent ratios $z_{e,a}=v_e(a)/v_e(s_e)$ for $a\ne s_e$. All positive ratios are possible by normalization. The divided eigenvector equation is
+\[
+ F_s=\sum_t H_{st}\prod_{e:t_e\ne s_e}z_{e,t_e}
+      =E(v)-\sum_i D_i(v_i,s_i,m_i(r(s))).
+\]
+Fix $z=z_{e,a}$ at lab $i$, and take $u$ equal to $s$ except $u_e=a$. Then $F_s=A+zB$ and $F_u=C+D/z$ in the same variables. Change the rows at a different lab. The induced difference of $F_s-F_u$ must be constant in $z$, since the energy cancels and the local terms at $i$ are unchanged. Thus $B$ is independent of all other labs' variables. Every monomial is distinct, so any coefficient changing two labs is zero.
+
+Now compare rows with identical $s_i$ and memory there. Their divided difference is independent of $v_i$. The surviving nonconstant monomials at $i$ have matching coefficients. If fields ignore memory only $s_i$ must match. These arguments are finite. Sampling every independent ratio in $\{1,2,3\}$ suffices, since a constant $A+Bz+C/z$ at three values forces $B=C=0$, and multilinear polynomials are determined by two values per variable. Use each reference row's normalization in turn.
+
+\sub{A sharp cost on a chain}
+The graph of nonzero compressed transitions must be connected. Otherwise split the ground vector by components. After subtracting its energy, each part has nonnegative expectation and their sum vanishes, giving degeneracy. For a chain with records $x_1,(x_1,x_2),\ldots,(x_{n-1},x_n)$, some transition changes the first bit. Its site has constant memory. That transition must persist when all other tables copy their inputs, in which case every record changes. No term missing a lab can connect those two words. An $n$-lab term is necessary and A2 suffices.
+
+\head{A4}{A cyclic example with no possible first lab}
+\sub{One use}
+Take the known three-party Ara\'ujo--Feix or Lugano process, studied by \ar{1507.01714}{Baumeler and Wolf}. For binary outputs $(a,b,c)$ the memories are
+\[
+       m(a,b,c)=((1-b)c,\ (1-c)a,\ (1-a)b).
+\]
+The rule is invariant under cyclic rotation of the labs. Each memory can vary, so no lab can be first in a fixed listing in which earlier records determine every memory.
+
+For table tuple $t$ let $x^0$ contain its three entries at memory zero. The unique compatible outputs are $x_i=t_i(m_i(x^0))$. Indeed if all outputs coincide, all memories vanish. Otherwise precisely one memory is one, and its two determining outputs have memory zero. For instance a one at A requires $b=0,c=1$ and these two values alone force the other memories to vanish, whatever $a$ is. The same statements hold cyclically. Thus the pattern is already determined by $x^0$.
+
+\sub{Why two-lab interactions cannot suffice for A3}
+Compare all-zero outputs with the remaining records. Connectivity requires a transition leaving this set. At some site its zero entry must change, by the formula for $x^0$. Rotate that site to A. Its memory was zero. A3 forces the same transition when B's table is $(1,0)$ and C's is $(0,0)$, entries ordered by memory. For both A tables the resulting outputs and memories are
+\[
+           (a,1-a,0),\qquad (0,a,1-a),\qquad a=t_{\rm A}(0).
+\]
+All three local words change, requiring a three-lab term. This bound concerns the specific coherent encoding and field assumptions of A3.
+
+\sub{Why the example does not settle repeated use}
+On two instances, let $(u,v)$ be the two memories at each site. Choose output pairs $(0,u)$ at A, $(0,1-v)$ at B and $(1-v,0)$ at C. Two different stacks of outputs satisfy these same local rules,
+\[
+                      (000,010)\quad\text{and}\quad (001,100).
+\]
+Single-use consistency does not license arbitrary joint policies on independent copies. The cyclic influence pattern is built into the allowed words. This example derives neither that pattern nor a preferred direction of time.
+
+\capn{\texttt{Ancillary.lean} checks the cylinder identity, the independence of a site's own memory from its table, coefficient extraction and the cyclic witnesses. \texttt{ancillary\_checks.py} diagonalizes the complete matrices for three-site chain and cyclic examples, including invalid words.}

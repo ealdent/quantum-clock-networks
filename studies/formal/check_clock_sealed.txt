@@ -1,0 +1,4 @@
+m=2. All six reductions agree. Joint trace distance 0.25000000. Double yes at shared labels 0 and 1 gives 0.25000000 and 0.
+m=3. All six reductions agree. Joint trace distance 0.44444444. Double yes at shared labels 0 and 1 gives 0.11111111 and 0.
+m=4. All six reductions agree. Joint trace distance 0.56250000. Double yes at shared labels 0 and 1 gives 0.06250000 and 0.
+116 setting pairs, each tested against all four local outcomes.

@@ -1,0 +1,6 @@
+Five occupied energies   1024 masks   21 readings   42 answers
+Span 18.304274   common lamp marginal 0.4026499
+Time alone 0.5   light alone 0.5   compare 0.6071632   best decoding 0.7409959
+Full marker   372 frequencies   at most 745 labels
+At unit coupling   two-gap bound 788.660687   construction 2498.098456
+PASS: one stationary measurement with two uninformative marginals

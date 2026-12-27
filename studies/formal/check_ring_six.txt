@@ -1,0 +1,9 @@
+680 multisets of three links, including parallel pairs
+74 orbits under rotations and reflections
+504 without a connected cover, 144 grouped
+02 03 04 star_ports 6
+02 03 24 chain_ports 12
+02 03 25 crossed_ports 6
+02 03 35 straight_ports 6
+02 04 24 alternating_ports 2
+Lean table regenerated exactly, 120 + 45 + 6 = 171 witnesses

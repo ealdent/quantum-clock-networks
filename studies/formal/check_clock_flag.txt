@@ -1,0 +1,8 @@
+d=2  local operator dimension 16  commuting dimension 1
+d=3  local operator dimension 36  commuting dimension 1
+eta=0.00  six equally likely inputs 0.3333333333  binary separation 0.2000000000
+eta=0.25  six equally likely inputs 0.3429224411  binary separation 0.2121320344
+eta=0.50  six equally likely inputs 0.3656188239  binary separation 0.2449489743
+eta=0.75  six equally likely inputs 0.3939805592  binary separation 0.2915475947
+eta=1.00  six equally likely inputs 0.4247639617  binary separation 0.3464101615
+PASS: physical reduction, optimal detection and invariant effects for the comparison

@@ -1,0 +1,4 @@
+48 finite states. Recovered every local block and tested the factor-two error bound.
+Squared-distance identity and adaptive event bound checked with four binary rounds.
+All rates agree under total-energy pinching and separate site-energy pinching.
+Bell pairs. Six buttons each, 36 rates. Two reveal a 25 percentage point change.

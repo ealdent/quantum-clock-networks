@@ -1,0 +1,16 @@
+\head{08c}{How many cells buy a reliable sign?}
+Take the ordered thermodynamic limit first, with any fixed number of observed cells. The reduced states after discarding the clock are phase averages of pure products. Near the transition, weak order makes a single triple hard to read. Measuring larger groups together has a provable advantage.
+
+\sub{Best measurement on one triple}
+In the $X$ occupation basis with frequencies $(1,1,2)$ the only equal-energy pair of opposite parity is $110,001$. In this block the two reduced matrices differ by a purely imaginary off-diagonal entry of magnitude $2(m/2)^3$. Thus the trace distance is $m^3/4$, and diagonalizing the difference gives exactly the $J$ measurement with random choice at zero. For equally likely branches its optimum success probability is
+\[
+                 P_1=\tfrac12+m^3/8 .
+\]
+The probability of a nonzero outcome is $a=m^2/4$ since the two occupations have total probability $p^2(1-p)+p(1-p)^2$ with $p=(1+g)/2$. A nonzero outcome is correct with probability $(1+m)/2$. At $g=0.6$, the success rate is $56.4\%$ overall and $90\%$ on the $16\%$ of trials with a nonzero reading.
+
+Outcomes on disjoint triples are independent in this limit because each triple measurement commutes with its energy and its law is independent of the common phase. The sum of square roots of products of the two outcome laws is $1-a+a\sqrt{1-m^2}=1-\Theta(m^4)$. For $b$ triples this overlap is raised to power $b$. For classical distributions of overlap $z$, the total variation lies between $1-z$ and $\sqrt{1-z^2}$ by the pointwise minimum and Cauchy--Schwarz. Thus independent $J$ readouts require order $m^{-4}$ cells for a fixed error below one half as $m\downarrow0$.
+
+\sub{Optimal scaling if joint measurements are allowed}
+Estimate $z_\nu=\avg{Z-\ii Y}=\pm\ii m e^{\ii\nu t}$ at frequencies one and two by using $k$ cells for each real and imaginary part. The sign of $\operatorname{Im}(\widehat z_1^2\overline{\widehat z_2})$ is correct if all four errors are below $m/8$, since $(1+\sqrt2/8)^3-1<1$. The error probability is at most $8e^{-km^2/128}$ by the bounded-sample tail inequality. Averaging the two decision effects over the common phase gives an energy-commuting measurement with exactly the same success on the phase-averaged states.
+
+Conversely the two pure products of $l$ cells before averaging have squared overlap $g^{2l}=(1-m^2)^l$. Averaging contracts trace distance, so the optimum error is at least $(1-\sqrt{1-(1-m^2)^l})/2$. Thus $\Theta(m^{-2})$ cells are necessary and sufficient at fixed error in $(0,1/2)$. This sequential limit does not interchange $m\downarrow0$ and $N\to\infty$.

@@ -1,0 +1,546 @@
+[
+  {
+    "id": "time-gauge",
+    "title": "Can we tell which reading came between two others?",
+    "takeaway": "Erase the dates on three clock readings. Keep the same two physical parts at each reading. If those parts interact under one fixed law over a short enough interval, a quantity computed from their joint transformations identifies the endpoints. The third reading is the middle one.",
+    "relation": "This asks how much order survives when we can change the description at each reading. A frame is a choice of coordinates for the other systems, made separately at each clock value. The answer depends on which changes preserve the physical setup. One stationary vector, the full space of allowed states and the full constraint operator supply different evidence.",
+    "status": "These studies ask different questions. Recovering an order from undated readings needs a common law and a specified division into parts. Conditional change can coexist with several inequivalent choices of clock. In a separate expanding model the geometry can supply a common Schrödinger time in a precise large-size limit. Neither result explains why measuring a clock would make time pass.",
+    "experiments": [
+      {
+        "dir": "order",
+        "title": "How can undated readings be put in order?",
+        "finding": "Compare each pair of readings. In a short interval, the strength of the interaction visible in a pair grows with its separation. The strongest pair contains the endpoints. This identifies the middle even if we change the basis of each part independently at each reading. At the best spacing for two qubits coupled along one axis, the ordering test can tolerate any error below 28.125 percentage points on each normalized score.",
+        "argument": "Write the transformation between two readings as a matrix whose two indices now refer to the two parts. Add the squared sizes of its two-by-two minors. The result vanishes for a product transformation. For a single interacting Hermitian generator it increases strictly near zero. A second invariant can orient a short, equally spaced two-qubit example when all three couplings are present.",
+        "lean": "Emerge.gap_local and Emerge.order_iff_interaction give the invariant test. Order.chronology fixes an injective order up to reversal. Arrow.direction_iff treats the extra direction test. Axes.no_order shows why interaction alone is insufficient. ReadingOrder.recoverable_iff tests all relabellings. ReadingOrder.sharp and ReadingOrder.zz_tolerance give the exact error thresholds.",
+        "limits": "The data are blocks of a common law on a fixed split, with independent local changes of basis. The time parameters appear in the generating model. Large separations can repeat the same score. An experiment that reconstructs these blocks must justify how it obtains them. The error budget is on reconstructed scalar scores. It is not a bound on the number of experiments needed.",
+        "extensions": [
+          "RobustOrder.lean",
+          "ZZScore.lean"
+        ]
+      },
+      {
+        "dir": "rigidity",
+        "title": "When does a finite clock fix one law?",
+        "finding": "If the full constraint is an additive clock energy plus a system energy, and clock energy connects every reading by some chain, a reader preserving that form has only one system basis change and a phase for each reading.",
+        "argument": "Look at an off-diagonal clock block. Equality of the two descriptions forces adjacent changes of basis to be proportional. Propagate around the connected graph. A diagonal block then gives a single conjugation and a shift of the energy origin.",
+        "lean": "DialRigidity.rigid and DialRigidity.law give the matrix identities. DialRigidity.switched_not_free checks a failure of a weaker loop test. Wrap.same_physical and Wrap.differs distinguish matching solutions from matching the full constraint.",
+        "limits": "Unitarity turns proportionality into a phase. Fixing the dial and the whole operator is stronger than fixing the stationary states. The ideal continuous clock involves a derivative and needs a separate domain analysis."
+      },
+      {
+        "dir": "gauge",
+        "title": "What if the description can change at each tick?",
+        "finding": "With a dial and just one stationary vector, two descriptions with the same reading probabilities are interchangeable. Even an apparently changing conditional state can be made constant when the weights agree.",
+        "argument": "At each label, map one conditional vector to another of the same length. If a cyclic update rule is supplied, carry the successive changes of basis around the loop. What survives is the product of all the steps up to conjugation.",
+        "lean": "DialFreedom.histories and DialFreedom.still handle individual states. Monodromy.classification handles the closed loop. Pointer.interference treats a further restriction on the permitted basis changes.",
+        "limits": "A transformation of coordinates also changes the observables. Forbidding a change of a calibrated apparatus is an extra physical condition."
+      },
+      {
+        "dir": "parts",
+        "title": "What survives if we keep the same two subsystems?",
+        "finding": "Separate basis changes on two parts preserve their conditional Schmidt spectra. If these spectra vary with the reading, no permitted change of coordinates makes all conditional states identical.",
+        "argument": "Trace out one part. Its reduced matrix changes by conjugation, which leaves its eigenvalues and purity fixed. In contrast, allowing one joint change of basis can erase this distinction.",
+        "lean": "Parts.spectrum_local and Parts.purity_local give invariants. Restricted.freezable_iff characterizes removal of the step within an allowed group.",
+        "limits": "This witnesses a difference. Assigning a unique order, orienting that order and explaining why a next reading occurs are further questions. Mixtures require separate checks."
+      },
+      {
+        "dir": "code",
+        "title": "Does composition through an intermediate reading imply motion?",
+        "finding": "No. When the probability of a dial value is independent of the physical vector, normalized blocks of the projector onto allowed states compose through a third label. All the labels can be unordered.",
+        "argument": "Restriction to a given reading acts as a scaled isometry on the space of solutions. Its adjoint followed by itself cancels the intermediate map. This proves a composition identity with no assumption that a measurement actually occurred.",
+        "lean": "DialCode.equal_length_iff and Propagator.compose give the algebra. GroupDial.frozen contrasts a frame in which the solutions look constant. Propagator.reprojected checks the effect of projection.",
+        "limits": "The identity is on conditional images, with the specified normalization. A sequence of interventions involves physical back-action and additional statistics."
+      },
+      {
+        "dir": "line",
+        "title": "What makes the readings one-dimensional?",
+        "finding": "In the local model of commuting generators, a single independent interaction gives a line. Two independent interaction directions give a patch that cannot support the same continuous notion of betweenness.",
+        "argument": "Quotient out changes on either part alone. Count how many independent generators remain. A continuous line cannot accommodate the three branches of a tripod embedded in a sheet. With an additional equal-halves law, refining intervals gives exponential evolution.",
+        "lean": "Count.line_iff and Line.no_sheet address dimension. Law.emerges uses midpoint hypotheses. Law.equation differentiates the resulting exponential.",
+        "limits": "Continuity, a local neighborhood, commuting constraints, the definition of a line and the midpoint rule matter. Schrödinger evolution is a conditional deduction."
+      },
+      {
+        "dir": "spectrum",
+        "title": "Can the energy levels pick the clock?",
+        "finding": "A known finite clock spectrum constrains the remaining spectrum by cancellation. Even the total energy operator and a stationary state may allow inequivalent choices of clock if a dial is unspecified.",
+        "argument": "Compare multisets of pairwise sums. Then rotate the joint zero-energy subspace while preserving the constraint. The conditional motion seen in one split can disappear in another.",
+        "lean": "Cancellation.law treats cancellation. Commutant.freezes and Commutant.not_local show how the example escapes separate basis changes. Sumset.additive_iff checks the spectral criterion.",
+        "limits": "The ambiguity and two-level example overlap Riakhovskiy’s work. This freedom changes the physical division. It is compatible with uniqueness when the dial is fixed."
+      },
+      {
+        "dir": "divisions",
+        "title": "Exactly which alternative divisions are inequivalent?",
+        "finding": "With the local spectra fixed and no dial, group the zero-energy sector by clock energy. The sorted squared Schmidt coefficients within each block label the remaining choices. Their total sum is one.",
+        "argument": "Reduce to unitaries preserving the constraint. Show equal labels give equivalent divisions, then construct every allowed label. With block sizes m and n, each contributes min(m,n) entries before the one normalization constraint.",
+        "lean": "Divisions.classification and Divisions.label_reached give the equivalence and reachability. Family.dimension and Family.count formalize the parameter count.",
+        "limits": "Credit for the count goes to Riakhovskiy, Proposition 1. The integer counts continuous parameters, not individual clocks. The formal label space includes zero weights and rank-deficient faces.",
+        "files": [
+          "README.md",
+          "Divisions.lean",
+          "Family.lean",
+          "Gram.lean",
+          "Kernel.lean",
+          "Orbits.lean",
+          "Schmidt.lean",
+          "Splits.lean",
+          "check.py"
+        ]
+      },
+      {
+        "dir": "relativity",
+        "title": "Do all observers share a single time coordinate?",
+        "finding": "A finite light speed and the specified three-dimensional boost and translation relations obstruct a frame-independent line of time. Taking a Newtonian limit changes the algebra and can restore such a line.",
+        "argument": "Compare a proposed ordering with the transformations that leave the physical problem unchanged. In the relativistic example the boosts mix a candidate time direction with spatial directions.",
+        "lean": "Noncommuting.line_iff, Covariance.no_line and Newton.one_time_iff distinguish the cases. Cone.order_iff concerns an invariant partial order.",
+        "limits": "These are results about specified actions and commutators. They leave open the construction of a quantum gravity theory with those actions. Local causal order permits incomparable events."
+      },
+      {
+        "dir": "spacetime",
+        "title": "How much geometry follows from the interaction pattern?",
+        "finding": "A comparison called later, a condition preventing the interaction directions from splitting, and a large enough symmetry group sharply constrain the possible local geometry. The causal cone is an input to this reconstruction.",
+        "argument": "Separate generators acting only on individual parts from genuine interactions. Demand that the former preserve later. Close the commutators and examine the remaining parameter and the allowed number of directions.",
+        "lean": "Table.Pattern.forced, Light.lorentz and Arise.Ordered.sole check the conditional classification. Small.finite and Speed.newton test limiting cases.",
+        "limits": "The argument assumes some order, strong symmetry and specified dimensions. Local commutator identities alone do not construct a global spacetime, a physical representation or an origin of time."
+      },
+      {
+        "dir": "broken",
+        "title": "What happens when curvature breaks a symmetry?",
+        "finding": "The same constraints can become too restrictive. In a generic curved case an extra consistency condition removes the transformations that would have changed the pair. A specially structured wave avoids the obstruction.",
+        "argument": "Act with the commutator of two shifts on a solution in two ways. Comparing the curvature term with the response of the pair gives an additional condition on that solution.",
+        "lean": "Bend.Readings.settle and Frame.no_motion examine the constraint on motion. Seen.wave_exists checks an exception. Timeless.Obeys.wave links the constraints to a wave equation.",
+        "limits": "The no-motion statement uses a particular constraint system and symmetry hypotheses. It does not say that gravitational curvature generally stops clocks."
+      },
+      {
+        "dir": "matter",
+        "title": "Can weakening the constraint allow change again?",
+        "finding": "Keeping one coupled equation in place of four independent equations admits an expanding model in which a pair changes with the reading. Varying coupling strengths alone need not fix the obstruction.",
+        "argument": "Constrain how the equation can transform under changes of frame. In the small representation studied, this restricts its first-order form. Then check the field, source and evolution equations on an explicit family.",
+        "lean": "One.none_or_all and Tied.tied constrain the ansatz. Energy.einstein_holds and Swing.grows check parts of the example.",
+        "limits": "Choosing the weaker constraint changes the model. The identification with standard matter and gravity, larger representations and more general equations require further justification."
+      },
+      {
+        "dir": "own",
+        "title": "What if the clock and the source of curvature are coupled?",
+        "finding": "In a homogeneous expanding model the pair can contribute to the source and still have two allowed branches. Energy assigned to the branches restricts which relative changes can occur.",
+        "argument": "Write down the two energy budgets and impose their compatibility with a common geometry. Quantizing the scale variable gives a candidate reading against which to compare the pair.",
+        "lean": "Both.budget, Load.leaves_too and Alone.lives examine the allowed solutions. Alone.no_sum shows a limitation of combining solutions. Alone.speed checks the rate identity.",
+        "limits": "The worked solution uses flat, homogeneous expansion and a pair at rest. The quantization choices and interpretation of the scale variable are physical inputs."
+      },
+      {
+        "dir": "jt",
+        "title": "Can one geometric dial settle the choice of frame?",
+        "finding": "A first-order dial on an open line passes the loop test automatically. Closing a walk only undoes its outward path. The test cannot select which description keeps matter fixed.",
+        "argument": "Trace the allowed walks and compare the clock variable with ratios formed from the tips of a causal diamond. A second physical marker would constrain possible changes of frame.",
+        "lean": "JTAnchor.tips, JTAnchor.compose and JTAnchor.rate check geometric identities for the proposed Jackiw–Teitelboim dial.",
+        "limits": "The loop criterion supplies a necessary test. Passing it here gives no evidence that the geometric parameter advances."
+      },
+      {
+        "dir": "cut",
+        "title": "Can apparatus fixed to a light ray select a frame?",
+        "finding": "A fixed fraction of proper distance and a fixed fraction of affine length can mark different cuts as a diamond changes size. Which apparatus is kept fixed changes the inferred motion.",
+        "argument": "Transform one convention into the other and carry the marked cut along. A second marker can supply a comparison between the two prescriptions.",
+        "lean": "Cut.through_frame, Cut.moving_parts and Cut.second_hand compare the two calibration rules.",
+        "limits": "The geometry supports both choices. Treating one as a physical standard needs a specification of the detector and its coupling."
+      },
+      {
+        "dir": "sharp",
+        "title": "Must entanglement grow as the geometric reading increases?",
+        "finding": "A proposed gain constraint admits solutions with unchanged entanglement. Changing the reading can amount to a dilation of the same field state.",
+        "argument": "Track the dilation that relates the two restrictions and the separate energy cost of preparing the rescaled state. A positive cost is compatible with zero change of the correlation measure.",
+        "lean": "Sharp.matching_zero, Sharp.cost_zero and Sharp.dilation_cost_pos check the specified matching and cost formulas.",
+        "limits": "The field interpretation depends on the proposed constraint, state class and corrections. The Lean equations do not establish a universal field-theory result."
+      },
+      {
+        "dir": "apart",
+        "title": "Do field correlations and a geometric clock have to agree?",
+        "finding": "The examples vary the geometric source without changing the correlation data and vary correlations while keeping the same source. One number cannot reconstruct the other throughout this family.",
+        "argument": "Compare a field displacement with a change in the state’s two-region correlations. Separate algebraic identities and positivity checks from numerical estimates of mutual information.",
+        "lean": "Apart.reading_offset, Apart.order_kept and Apart.rise check specified comparisons. The calculation files contain the numerical examples.",
+        "limits": "The examples concern a fixed diamond and a chosen field model. They do not rule out reconstruction with additional measurements or state assumptions."
+      },
+      {
+        "dir": "field",
+        "title": "What can a field reveal about a diamond?",
+        "finding": "In the specified vacuum model, ratios of four endpoint separations control the correlation test. Different sizes and cuts can have the same ratio, so a single correlation measurement can be ambiguous.",
+        "argument": "Rewrite the endpoint expressions in terms of a cross ratio. Compare single cuts with choices involving both rays and examine the numerical field calculation.",
+        "lean": "Field.eta_width, Field.eta_rate and Negativity.rho_inverse verify auxiliary identities. The original visual essay is preserved as text with the source files.",
+        "limits": "These calculations start from a choice of state and geometry. The identities do not prove the continuum field formula or certify all floating-point values."
+      },
+      {
+        "dir": "rebuild",
+        "title": "Can many correlations reconstruct one set of positions?",
+        "finding": "The ground-state examples admit a consistent reconstruction. In a thermal example, different subsets of regions can demand incompatible positions. The inferred geometry can depend on the state.",
+        "argument": "Infer apparent cross ratios from different pairs of regions. Check whether one arrangement of the endpoints realizes them all. Redundant pairs make consistency testable.",
+        "lean": "Rebuild.warm_defect, Rebuild.warm_fails and Rebuild.lowest_passes isolate an algebraic obstruction and a control case. The accompanying scripts explore the inverse problem numerically.",
+        "limits": "This tests a particular inverse map. Recovering a configuration in that model is different from determining a unique spacetime or the passage of time."
+      },
+      {
+        "dir": "prior",
+        "title": "Which of these ideas have precedents?",
+        "finding": "The ambiguity of clock choices, conditional entanglement, operator entanglement and unitary evolution from regularity conditions all have precedents. A more specific question concerns the exact assumptions under which these ingredients identify a relative order.",
+        "argument": "Separate the data fixed by each study before comparing conclusions. In particular, a fixed full constraint and fixed dial impose stronger conditions than a space of solutions without a dial.",
+        "lean": "This is a literature review. Use DialRigidity.rigid, Divisions.classification and Emerge.order_iff_interaction to check the precise statements being compared.",
+        "limits": "The survey records the archive’s assessments. It is neither an exhaustive search nor independent validation. Its confidence estimates do not measure priority."
+      },
+      {
+        "dir": "divisions",
+        "files": [
+          "General.lean",
+          "Near.lean",
+          "Unique.lean",
+          "Reading.lean"
+        ],
+        "title": "When is there just one way to split off the clock?",
+        "finding": "With the two spectra fixed, no chosen dial, and the stated equivalence of divisions, there is one class exactly when the sum of the smaller multiplicities in the matched energy blocks is one. For grouped energies the labels also describe which classes are close.",
+        "argument": "Diagonalize both Hermitian operators and reduce the comparison to the energy blocks of experiment 8. A compact graph gives continuity. On two levels, exchanging two matched pairs preserves an equal-amplitude state yet cannot be performed by a product transformation.",
+        "lean": "General.classification and General.unique_iff include arbitrary Hermitian energies. Near.label_continuous and Near.homeomorphic describe the topology in grouped coordinates. Reading.differ distinguishes two readings of equivalence.",
+        "limits": "Riakhovskiy’s count uses orbits of the state with respect to local energy symmetries. Requiring the transformation itself to preserve the initial split is stricter. The dimension claim for that second reading remains a written argument."
+      },
+      {
+        "dir": "divisions",
+        "files": [
+          "Change.lean",
+          "Example.lean"
+        ],
+        "title": "Does seeing change tell us which part is the clock?",
+        "finding": "No. With additive energy and a stationary pure vector, some clock reading can reveal change of the remaining system exactly when at least two clock energies have weight. Then there are inequivalent ways to split off a clock.",
+        "argument": "A single energy can only contribute a common phase. For two occupied energies, build a clock probe with one component in each and change the relative phase by π. In a two-level example the probability of return at half a cycle is (1 − 2w)² for population w.",
+        "lean": "Change.schrodinger derives the conditional evolution. Change.changes_iff and Change.ambiguous give the criterion and the ambiguity. Example.at_pi evaluates the two-level return.",
+        "limits": "Here change means two conditional vectors that are not scalar multiples. The result is existential over probes. It assumes grouped diagonal energies, no interaction, and no externally specified dial. It does not say every admissible division shows change."
+      },
+      {
+        "dir": "many",
+        "files": [
+          "README.md",
+          "Zero.lean",
+          "Fade.lean",
+          "check.py"
+        ],
+        "title": "How does the choice of zero energy affect a clock made from geometry?",
+        "finding": "In this homogeneous model an observer-independent vacuum density gives a contribution proportional to volume. For a negative leading density, bounded solutions decay at large size.",
+        "argument": "The pressure rule and the volume derivative force the linear term. The lowest-energy shifts of finitely many modes stay bounded. For a negative volume term the constraint forces the squared norm of a bounded solution toward zero.",
+        "lean": "Zero.same, Zero.volume and Zero.middle check the energy conventions. Fade.below and Whole.dies prove the bounded-solution implication. The exact calculation separately builds the field from creation and annihilation operators.",
+        "limits": "Decay of a bounded wave amplitude is the mathematical conclusion. A statement about the lifetime of the universe requires additional physics. The model has one size variable and a finite number of momenta."
+      },
+      {
+        "dir": "many",
+        "files": [
+          "Exact.lean",
+          "Settle.lean",
+          "Shared.lean",
+          "Modes.lean"
+        ],
+        "title": "Can one time coordinate work for a whole quantum field?",
+        "finding": "Yes in a particular limit. In a homogeneous model with a background term k²s²ᑫ and q > 1/3, all finitely many modes can share one Schrödinger time. A second branch runs in reverse.",
+        "argument": "The size coordinate s is proportional to the square root of volume. Remove an overall oscillation and rescale the amplitude. The remaining error is integrable. The two parts approach opposite evolutions generated by the field energy at rest, with dτ/ds = 1/(2ksᑫ).",
+        "lean": "Settle.settles, Shared.shared and Exact.exact control the limiting equation. Modes.near_calm gives the perturbation estimate. Whole.follows applies it to finitely many modes and Whole.mixture treats an additional matter and radiation term.",
+        "limits": "The approximation error tends to zero in the rescaled state as size grows. This is not an exact identity at finite size. The model specifies the constraint and the size coordinate, and does not select a single branch by a measurement."
+      },
+      {
+        "dir": "many",
+        "files": [
+          "Whole.lean",
+          "Clock.lean",
+          "Edge.lean",
+          "Never.lean",
+          "numerics.py"
+        ],
+        "title": "When does every choice of one common time fail?",
+        "finding": "Consider three occupied levels at rest with energies 0, e and 2e on a growing branch. An asymptotic fit retaining all three with one time and one common multiplier exists exactly for q > 1/3. This is also the acceleration condition in the given three-dimensional model.",
+        "argument": "In a common time, the phases at the two ends add up to twice the middle phase, up to a constant. Actual rates contain a square root of background plus energy. Its curvature gives a phase mismatch whose accumulated value runs through infinitely many turns for q ≤ 1/3.",
+        "lean": "Never.tie_grows and Edge.fixed control the two regimes. Edge.exactly and Whole.exactly give the equivalence. Clock.speeds_up and Clock.for_ever separate acceleration from whether the effective time is unbounded.",
+        "limits": "Assume k > 0, e > 0 and q > −1. The obstruction needs three nonzero growing coefficients and no contracting component there. It does not exclude every notion of time. The necessity result for general moving modes remains separate."
+      },
+      {
+        "dir": "many",
+        "title": "Could one measurement detect the failure of a common time?",
+        "finding": "Yes, within the three-level growing family. Test two copies at the same size. A fixed pair of output probabilities has a difference that keeps oscillating exactly for 0 ≤ q ≤ 1/3. Below zero a fit with only one surviving level becomes possible. Above 1/3 the three levels can share a time.",
+        "argument": "Mix the equally energetic alternatives lowest plus highest and middle plus middle. Their phase difference cancels any common choice of time. A growing mismatch visits both extremes repeatedly, but only surviving weights make those visits visible. For limiting normalized populations p₀,p₁,p₂ the best constant prediction misses by 2p₁√(p₀p₂) in worst late probability difference in the oscillating regime.",
+        "lean": "SizeRead.conserves and SizeRead.contrast check the measurement. SizeRead.visible_iff and SizeRead.measured_iff classify the result. SizeRead.sharp gives the exact limiting error. SizeRead.field connects it to the constraint for modes at rest.",
+        "limits": "Use three equally spaced energies at rest with positive spacing, k > 0, q > −1, three nonzero growing coefficients and no contracting component there. The test needs two independent copies in the same conditional state. If there are other levels, the normalization assumes projection onto the selected three. It cannot establish that making a measurement creates time.",
+        "files": [],
+        "extensions": [
+          "Fringe.lean",
+          "Detector.lean",
+          "Circle.lean",
+          "Margin.lean",
+          "Envelope.lean",
+          "Regimes.lean",
+          "Field.lean"
+        ]
+      },
+      {
+        "dir": "many",
+        "title": "Does a solution of the field equation actually reach the largest contrast?",
+        "finding": "Yes. For any positive mass and background scale, two or more modes and 0 ≤ q ≤ 1/3, there is an exact solution whose two output probabilities differ by arbitrarily close to +25 and −25 percentage points at arbitrarily large sizes.",
+        "argument": "Solve a scalar equation with unit current. Combining that solution with its complex conjugate eliminates one branch and fixes the weight of the other. Assemble three such solutions at zero, one and two excited pairs. Correct their weights for the size envelope to get limiting populations 1/4, 1/2, 1/4.",
+        "lean": "SizeIVP.half_line constructs the global solution. SizeIVP.outgoing chooses its branch. SizeIVP.instantiate builds the field. SizeIVP.attain reaches the contrast bound with no other components.",
+        "limits": "This proves existence within the finite field model. Preparing two copies of the conditional state is a separate assumption. The 25 points refer to the difference of the two outputs of the specified mixer.",
+        "files": [],
+        "extensions": [
+          "IntervalFlow.lean",
+          "GlobalFlow.lean",
+          "Oscillator.lean",
+          "Outgoing.lean",
+          "FieldSource.lean",
+          "Attain.lean"
+        ]
+      },
+      {
+        "dir": "many",
+        "title": "How much does a second copy buy?",
+        "finding": "One copy gives a limiting probability in every fixed energy-conserving test. Two copies suffice to detect failure of a nonzero common-time fit. For the balanced field the best yes/no probability repeatedly approaches 1.07% and 36.43%, a gap of 35.36 percentage points.",
+        "argument": "The middle pair can interfere with both orders of the low and high levels. In a conserving effect E the entire oscillating part is the real part of Z times a complex coefficient. Positivity of E and its complement bound the coefficient by 1/√2. Projection onto the vector with weights 1/2, 1/√2, 1/2 on those three alternatives attains it.",
+        "lean": "SizeTest.one_copy gives the single-copy limit. SizeTest.separate, SizeTest.gain_le and SizeTest.optimal solve the two-copy optimization. SizeTest.exact_error and SizeTest.two_copies connect that calculation to the fit.",
+        "limits": "Fixed measurements, equally spaced nondegenerate levels and no external phase reference. This is a yes/no probability. The simpler mixer in case 26 measures a difference of two probabilities.",
+        "files": [],
+        "extensions": [
+          "Effects.lean",
+          "Bands.lean",
+          "Gain.lean",
+          "Beam.lean",
+          "Population.lean",
+          "Limits.lean"
+        ]
+      },
+      {
+        "dir": "many",
+        "title": "Can the same proposed clock explain every test?",
+        "finding": "For a given test, one common clock can center the predicted probability. For all tests, one pure clock that also reproduces the observed one-copy populations has exactly twice the optimal worst late error. Sharing one fair random choice of phase across the two copies restores the smaller error.",
+        "argument": "For each test the late probabilities approach both endpoints of an interval. Its half-width is the smallest possible error for a convergent prediction. Two opposite phases average to the midpoint for every test. For any one pure candidate, a test aligned with its phase instead puts its prediction at an endpoint.",
+        "lean": "SizeTest.tailored solves the one-test problem. SizeTest.all_lower and SizeTest.all_shared give the best common error. SizeTest.one_model computes the exact cost for any fitting pure proposal with the right populations.",
+        "limits": "The error is asymptotic, with a separate late threshold allowed for each fixed detector. The common choice is shared across two copies in each trial. The population condition matters for the exact factor of two.",
+        "files": [],
+        "extensions": [
+          "Predictors.lean",
+          "SingleModel.lean"
+        ]
+      },
+      {
+        "dir": "many",
+        "title": "Could independent noise do what the shared coin does?",
+        "finding": "No, even allowing different level populations. For the balanced solution a shared phase choice attains 17.68 percentage points of worst late error. Two identical, independently prepared mixed states following a common time incur at least 30.18 points in one of sixteen fixed yes/no tests.",
+        "argument": "Pair the optimal interference test with a second projection at another energy. The added outcomes check whether the two copies retain coherence when exchanged. For independent copies the two exchange signals are squared magnitudes of matrix entries. Their product fixes the magnitude of the interference term. A shared phase choice can erase that term and preserve both exchange signals.",
+        "lean": "SizeTest.discrepancy gives the finite inequality. SizeTest.extra passes to limiting probabilities. SizeTest.independent covers mixed clocks with vanishing error. SizeTest.separation witnesses all three error statements in a single exact field.",
+        "limits": "The lower bound allows singular density matrices and any converging predictions on these tests from a product of two identical states. The shared choice correlates the copies. This does not exclude a stationary model with other correlations or extra resources. The exact independent mixed optimum is open here.",
+        "files": [],
+        "extensions": [
+          "Density.lean",
+          "Coherences.lean",
+          "AddSector.lean",
+          "DoubleValue.lean",
+          "Sixteen.lean",
+          "Independent.lean",
+          "MixedClock.lean",
+          "Separation.lean"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "programmable-measurements",
+    "title": "How much memory programs a quantum detector?",
+    "takeaway": "Build one device. To ask a different question of a system, change only the quantum state in a program register. A more accurate universal detector needs a larger register. For labelled projective measurements, each pair of independent real parameters costs one power of inverse error in the required dimension.",
+    "relation": "This concerns the size of a program that specifies a measurement. A clock reader under energy conservation is a different problem. There the law of conservation and the energy differences that the reader sees determine the exponent.",
+    "status": "Lean verifies the fixed-rank exponent, the cost of a single detector for every mixture of projective measurements, and the full two-outcome case. That resolves the exponent in the uniform version of the Yoshida–Soeda–Murao conjecture. A three-outcome qubit test shows precisely why the mixture argument cannot settle all measurements.",
+    "experiments": [
+      {
+        "dir": ".",
+        "title": "Which questions must one detector answer?",
+        "finding": "Choose the detector once. For each target there must be a program state that works for every input. With rank k versus d−k in dimension d, the minimum program dimension grows like the inverse error raised to k(d−k). For rank one against the rest of a four-level system, that exponent is three.",
+        "argument": "Add up squared outcome ranks and subtract from d². The result q counts independent real parameters in the labelled decomposition. The growth exponent is q/2. Rank-one bases give d(d−1)/2. For all two-outcome measurements the exponent is the integer part of d²/4.",
+        "lean": "ProgMeas.projective_scaling, ProgMeas.yoshida_soeda_murao_conjecture, ProgMeas.perez_garcia_projective and ProgMeas.binary_povm_scaling give the two-sided bounds. The definitions file gives the quantifiers.",
+        "limits": "Fixed dimension and ranks, worst-case total variation error and sufficiently small positive error. Constants may depend on the dimension and ranks. The statement gives neither an exact register size at one error nor an exponent for arbitrary many-outcome measurements.",
+        "files": [
+          "Basic.lean",
+          "Main.lean"
+        ]
+      },
+      {
+        "dir": ".",
+        "title": "How can a single program be used in a lower bound?",
+        "finding": "A good detector allows a coherent implementation of a phase operation. A decoder can use this implementation repeatedly within a single circuit. Its final outcome probabilities define a measurement on the one supplied program.",
+        "argument": "Dilate the joint measurement, assign a phase to each result and undo the dilation. The deviation accumulates at most linearly in the number of queries times the square root of probability error. A single small register cannot reliably name too many distinct alternatives.",
+        "lean": "ProgMeas.QueryCircuit.telescoping controls the error. ProgMeas.QueryCircuit.induced_program_povm and ProgMeas.one_use_dimension_bound give the dimension test.",
+        "limits": "This is a mathematical reduction using a coherent dilation of the processor. It does not require an experimenter to recover the program after an arbitrary destructive readout.",
+        "files": [
+          "Dilation.lean"
+        ]
+      },
+      {
+        "dir": ".",
+        "title": "How many different detectors must a decoder distinguish?",
+        "finding": "A small patch of projective measurements has q independent coordinates. Resolving each to one part in M gives on the order of M to the power q distinct targets, distinguishable with order M queries.",
+        "argument": "Use a local parametrization to build a finite grid of target measurements. A sequence of increasingly precise probes resolves its coordinates. Choosing M proportional to inverse square root error leaves a constant success probability in the one-program test.",
+        "lean": "ProgMeas.bernoulli_hoeffding controls repeated probes. ProgMeas.adaptive_decoder_exists builds the decoder. ProgMeas.universal_lower_bound applies the count.",
+        "limits": "The argument fixes all system parameters before decreasing error. It allows mixed programs and bounds their Hilbert-space dimension.",
+        "files": [
+          "LowerBound.lean"
+        ]
+      },
+      {
+        "dir": ".",
+        "title": "Why can a finite list attain the exponent?",
+        "finding": "Program nearby measurements by mixing a small set of grid points. Averaging cancels the leading displacement. The remaining error is quadratic in the mesh, so a mesh of order square root error suffices.",
+        "argument": "Cover the allowed measurements by finitely many coordinate patches. Round the coordinates randomly, preserving their means. For a general two-outcome effect, mix nested spectral projections across all possible ranks.",
+        "lean": "ProgMeas.local_chart_surjective and ProgMeas.universal_upper_bound supply the projective construction. ProgMeas.binary_povm_convex_proj and ProgMeas.binary_povm_upper_bound give the binary extension.",
+        "limits": "Randomized interpolation achieves the exponent. The lower bound does not rule out constant-factor improvements from quantum programs.",
+        "files": [
+          "UpperBound.lean"
+        ]
+      },
+      {
+        "dir": ".",
+        "title": "What if the program chooses the outcome ranks too?",
+        "finding": "One detector must handle all sharp measurements on a d-level system with m named outcomes, and any finite mixtures of them. The most expensive ranks share the d dimensions as evenly as possible. Extra names past d do not raise the exponent.",
+        "argument": "Put the individual programs in disjoint parts of one register. The sum of finitely many sizes grows at the rate of its largest term. For a random choice of target, mix the corresponding programs with the same probabilities. Arbitrary random relabelling of outcomes fits this construction. For every error tolerance, mixing preserves the exact minimum size whenever coverage is possible.",
+        "lean": "ProgMenu.combine constructs a single detector. ProgMenu.stochastic verifies relabelling. ProgMenu.same_cost and ProgMenu.menu_scaling give the exact equality and the two-sided order. ProgMenu.memory_law gives the logarithmic cost. ProgMenu.exact_impossible excludes a perfect finite register when d and m are at least two.",
+        "limits": "The exponent describes the leading growth as error tends to zero with d and m fixed. Program selection is independent of the measured state. No external target label goes to the detector. ProgMenu.binary covers all two-outcome measurements.",
+        "files": [],
+        "extensions": [
+          "Menu.lean",
+          "Mixture.lean",
+          "Ranks.lean",
+          "Universal.lean",
+          "Relabel.lean",
+          "Budget.lean"
+        ]
+      },
+      {
+        "dir": ".",
+        "title": "Which three-outcome measurement escapes that construction?",
+        "finding": "On a qubit, choose three possible signals. The ideal detector never gives an outcome with the same label as the signal sent. Mixtures of projective measurements miss those ideal statistics by at least 4.466 percentage points in the worst case, rounded to three decimals. A random choice among three binary tests achieves the exact minimum.",
+        "argument": "At least one outcome of any sharp qubit test with three labels is always absent. For the two remaining labels, positivity and the overlap of the two input vectors bound the sum of the forbidden probabilities. This bound survives mixing. The matching detector picks a pair of labels uniformly and measures along their difference.",
+        "lean": "ProgMenu.Trine.floor bounds the forbidden probabilities. ProgMenu.Trine.legitimate and ProgMenu.Trine.forbidden verify the target. ProgMenu.Trine.best_mem and ProgMenu.Trine.attain construct the simulator. ProgMenu.Trine.closest gives the exact uniform total variation distance for arbitrary input density matrices.",
+        "limits": "A boundary of the target class. The detector in a programming problem is itself allowed to be a general joint measurement. This example leaves open the sharp cost of programming all three-outcome measurements.",
+        "files": [],
+        "extensions": [
+          "Exclusion.lean",
+          "Branches.lean",
+          "Distance.lean"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "signal-information",
+    "title": "Can more similar signals carry more information?",
+    "takeaway": "Yes. Three equally spaced directions in a plane encode at most one bit per signal. Replace them with three vectors whose pairwise overlaps are all larger, and the capacity rises to about 1.061 bits. The full pattern of overlaps matters.",
+    "relation": "This asks how much information can be encoded in an entire family of signals. In the clock problem the signals are conditional states at different readings. Similarity constraints alone cannot determine a history or its direction.",
+    "status": "The fixed-prior pure-state optimization, counterexamples to a deformation conjecture, and capacity increase are different results. A fourth result concerns a proposed four-state extension of a three-state fidelity conjecture. The theorem name in the archived package overstates what that last example disproves.",
+    "experiments": [
+      {
+        "dir": ".",
+        "title": "How can capacity go up when every pair gets closer?",
+        "finding": "The first three unit vectors have pairwise inner products −1/2. The replacements have inner products +5/8. Capacity rises from one bit to 1 + log₂(32/27)/4 bits. This answers the capacity question in section 5 of Jozsa and Schlienz in the affirmative.",
+        "argument": "The first ensemble fits in a plane. The second occupies three dimensions. Its average at equal priors has eigenvalues 3/4, 1/8 and 1/8. The capacity bounds range over every prior. Separate triples with overlaps +1/4 and −1/4 prevent the two respective directions of the proposed entropy deformation.",
+        "lean": "SignalInfo.jozsa_schlienz_capacity_increase gives the separation. SignalInfo.mbStates_uniform_entropy and SignalInfo.defStates_capacity_exact give the capacities. SignalLab.no_D1 and SignalLab.no_D2 lift the distinct deformation counterexamples from weighted Gram matrices to unit vectors and all finite output dimensions.",
+        "limits": "The example changes the span. Embed the plane in the larger space for a common alphabet dimension. Capacity here is the maximum entropy of the average pure-state signal. It is different from the success rate of a one-copy guessing game.",
+        "files": [
+          "JozsaSchlienzCounterexamples.lean"
+        ],
+        "extensions": [
+          "Ensemble.lean",
+          "Extremes.lean"
+        ]
+      },
+      {
+        "dir": ".",
+        "title": "What is the most information compatible with overlap bounds?",
+        "finding": "Fix the sending probabilities. Require each signal pair to have at least a specified overlap magnitude. A single real positive matrix of the size of the alphabet encodes the optimum over pure signals in every finite dimension.",
+        "argument": "Put priors on the diagonal of a weighted Gram matrix. Use the desired overlaps, multiplied by square roots of the priors, as entrywise lower bounds. Maximize its entropy. An optimizer gives actual signals with no more dimensions than labels.",
+        "lean": "SignalInfo.maximizer_kkt gives the optimality conditions. SignalInfo.jozsa_schlienz_exact proves an upper bound, attainment and uniqueness for the real matrix optimization.",
+        "limits": "Positive priors, symmetric lower bounds strictly below one off the diagonal. The optimizer may exceed some bounds. Its uniqueness does not identify every realizing ensemble. See experiment 7 for arbitrary finite mixed signals and thresholds equal to one.",
+        "files": [
+          "JozsaSchlienzOpt.lean"
+        ]
+      },
+      {
+        "dir": ".",
+        "title": "Does taking absolute values always raise entropy?",
+        "finding": "No. A loop of four pure signals with one negative link has larger entropy than its entrywise magnitude matrix. Both weighted matrices are positive definite for every link magnitude strictly between zero and one half.",
+        "argument": "The two eigenvalue lists can be written down exactly. The sign changes a product around the loop that no rephasing of individual vectors can remove. The entropy difference is positive even though all link magnitudes agree.",
+        "lean": "SignalLab.four_signals realizes both weighted Gram matrices by two sets of pure signals of the same dimension. SignalInfo.fannesH_posDef and SignalInfo.fannesAbsH_posDef give positive definiteness. SignalInfo.fannes_conjecture1_counterexample proves the four-state inequality despite its historically inaccurate name.",
+        "limits": "Correction to the archived name and comments. Conjecture 1 of Fannes and coauthors concerns exactly three states. This rules out the four-state extension even when both matrices are positive definite. The individual pure signal states have rank one.",
+        "files": [
+          "FannesCounterexample.lean",
+          "Main.lean"
+        ]
+      },
+      {
+        "dir": ".",
+        "title": "How does the matrix comparison work?",
+        "finding": "A matrix whose off-diagonal entries are all real and nonpositive can certify a minimum of entropy. A different comparison, using the exponential, provides upper bounds. The direction of the inequality matters.",
+        "argument": "Expand powers as sums over walks. Magnitudes bound each term, while a Gibbs variational inequality converts the trace of an exponential into a bound for entropy. For the minimum use the entropy series and compare powers of the complementary matrix.",
+        "lean": "SignalInfo.matrix_gibbs_variational, SignalInfo.trace_exp_domination, SignalInfo.dual_certificate and SignalInfo.negative_offdiag_min_entropy supply the finite matrix inequalities.",
+        "limits": "These statements concern Hermitian or positive matrices with specified diagonal, normalization and entry bounds. They do not justify replacing every complex Gram matrix by its absolute values.",
+        "files": [
+          "VonNeumann.lean"
+        ]
+      },
+      {
+        "dir": ".",
+        "title": "When can making every pair closer raise the information?",
+        "finding": "Suppose the phases of the signal vectors can be chosen to give real nonnegative overlaps. Keep the sending probabilities fixed and assume no two signals are identical up to phase. A strict gain is possible exactly when the weighted Gram matrix has a zero eigenvalue or its matrix logarithm has a negative entry off the diagonal.",
+        "argument": "If no candidate improves entropy, the starting matrix must solve the real optimization. Its optimality conditions force positive eigenvalues and nonnegative off-diagonal log entries. Conversely these two properties give a certificate against every complex competitor. Mixing a better matrix a little toward identical signals makes every pair strictly closer while retaining a gain.",
+        "lean": "SignalLab.strict_gain_iff proves the criterion. SignalLab.strict_iff equates strict and weak possibilities even when the original phases cannot be aligned. SignalLab.no_drop excludes the opposite change for all nonpositive off-diagonals. SignalLab.certificate provides a matching entropy certificate.",
+        "limits": "Positive priors. The new signals may use as many dimensions as there are labels. Compute the matrix logarithm from eigenvalues and eigenvectors. When an eigenvalue vanishes the first condition already decides the test.",
+        "files": [],
+        "extensions": [
+          "Dual.lean",
+          "Strict.lean",
+          "Gain.lean"
+        ]
+      },
+      {
+        "dir": ".",
+        "title": "How can the bound survive loops and zero eigenvalues?",
+        "finding": "A matrix split into one block per signal can represent a mixed preparation. One test per pair bounds the entropy, even when different pairs require incompatible ways to line up their internal states.",
+        "argument": "First prove that reading in a basis cannot increase relative entropy. Complete a square in two eigenbases and compare the slopes of functions whose endpoint differences give the two entropies. Then sum over walks on the graph. Each step contracts by at most the weight assigned to the edge. This bounds all loops at once.",
+        "lean": "SignalRead.measured proves the basis comparison, including singular references on the stated support. SignalRead.gibbs gives the weighted exponential bound. InformationGraph.domination and SignalRead.normed_shift bound the block exponential. SignalRead.block_bound combines the results.",
+        "limits": "The finite block calculation assumes a trace-one positive matrix, diagonal data for each label and an admissible contraction for each pair. The reference can have zeros. Experiment 7 builds this matrix from the source.",
+        "files": [],
+        "extensions": [
+          "Rate.lean",
+          "Probe.lean",
+          "Quadratic.lean",
+          "Measured.lean",
+          "GibbsBound.lean",
+          "BlockHeat.lean",
+          "BlockBound.lean"
+        ]
+      },
+      {
+        "dir": ".",
+        "title": "Can real pure signals replace a noisy source?",
+        "finding": "Yes. For any fixed positive prior, replace n noisy signals by n real unit vectors in n dimensions. Every pair is at least as similar as before and the source carries at least as much Holevo information. Even a pair required to be identical is allowed.",
+        "argument": "Stack the square roots of the states with their probability weights. The resulting block matrix has the spectrum needed for the information calculation. A separate contraction for each pair extracts its root fidelity. The entropy bound is tight, and a real matrix factor gives the new vectors. Approach thresholds equal to one by a sequence of slightly weaker requirements.",
+        "lean": "SignalRead.Ensemble.mixed_bound handles every finite output size. SignalRead.optimum constructs an optimizer. SignalRead.real_signals makes all coordinates real. SignalRead.replace_noise takes the original similarities as the required lower bounds.",
+        "limits": "The source may be redesigned for the given prior. This proves neither a common physical channel nor a one-shot decoding rate. The infinite-dimensional argument in the notes is separate.",
+        "files": [],
+        "extensions": [
+          "Polar.lean",
+          "Signals.lean",
+          "Edges.lean",
+          "Rays.lean",
+          "Optimum.lean",
+          "Fidelity.lean",
+          "Replacement.lean"
+        ]
+      },
+      {
+        "dir": ".",
+        "title": "What do we know about pairs that were never tested?",
+        "finding": "Place similarity bounds only on chosen pairs. The other real matrix entries can have either sign. There is exactly one maximizing scalar matrix, all of its entries are nonnegative, and an entropy shortfall bounds the error in the entire matrix.",
+        "argument": "A positive matrix with diagonal p already bounds every entry below by −√(pᵢpⱼ). For the error estimate, keep the quadratic term of a convergent entropy series. Convexity controls all remaining terms, including at singular matrices. A feasible matrix within δ nats of optimal has Frobenius distance at most √(2δ) from that optimum.",
+        "lean": "SignalRead.free_entries removes restrictions on untested pairs. SignalRead.graph gives the physical optimum with only the specified edges. SignalRead.strong_entropy, SignalRead.loss and SignalRead.unique give the error estimate and uniqueness.",
+        "limits": "The graph is undirected and thresholds are at most one. The estimate presumes a feasible scalar matrix and a certified bound on the shortfall. It does not imply that two physical implementations are close.",
+        "files": [],
+        "extensions": [
+          "PartialGraph.lean",
+          "Strong.lean",
+          "Loss.lean"
+        ]
+      }
+    ]
+  }
+]

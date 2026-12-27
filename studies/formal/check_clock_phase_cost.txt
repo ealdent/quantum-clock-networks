@@ -1,0 +1,3 @@
+Checked 203 settings with mixed sources, degeneracies and both signs of energy.
+Checked 93 more settings on the occupied sectors of 2 to 4 Bell pairs per source.
+Each complete channel is isometric and energy conserving. All outputs equal the common energy average.

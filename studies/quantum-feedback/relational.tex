@@ -1,0 +1,101 @@
+\head{D1}{How pure can an autonomous network be?}
+Consider a stronger operational demand. Interpret a stationary density operator $\rho$ as the normalized process matrix for independent quantum laboratories. This is a hypothesis to test. It is not implied by stationarity or by the existence of a Hamiltonian response. An ordinary density operator describing outcomes on a final slice need not be the process connecting the devices.
+
+\sub{Normalization without a global order}
+At laboratory $i$ try a local factorization $I_i\otimes O_i$ into an incoming and an outgoing port. Write $d_i=\dim O_i$, $d=\min_i d_i$, $D=\prod_i d_i$, $I=\bigotimes_i I_i$, $O=\bigotimes_i O_i$. Use the \ar{1105.4464}{Oreshkov--Costa--Brukner} framework, with any full transpose absorbed into the channel convention. The usual process matrix is $W=D\rho$. A local channel has positive Choi matrix $C_i$ satisfying $\tr_{O_i} C_i=\id_{I_i}$. For $J_i=d_i C_i$ the condition is
+\[
+                 \tr\!\left[\rho\bigotimes_i J_i\right]=1
+                 \qquad\text{for all such channels}.
+\]
+The completely depolarizing channel gives $J_i=\id$. This convention treats a maximally entangled link as a normalized state. Bonding the labs along symmetric links alone does not guarantee this equation.
+
+\take{\textbf{Single-use bound.} Let $r=\op{rank}\rho$. Then $\lambda_{\max}(\rho)\le 1/d$ and $r\ge d$. For $d\ge2$, either $r\ge2d$ or there is a lab $j$ with $r=d_j$ and
+$\rho=\ketbra{\phi}_{I\,O_{\ne j}}\otimes\id_{O_j}/d_j$.
+Saturation of the eigenvalue bound also forces this form with $d_j=d$.}
+
+\sub{Proof by orthogonal environmental records}
+Constant output preparations give $\rho_O=\id_O/D$ by linearity. Purify $\rho$ minimally to $O\otimes I\otimes E$, $\dim E=r$. The purification is $D^{-1/2}\sum_b\ket b\otimes V\ket b$ for an isometry $V:O\to I\otimes E$ in a fixed basis. For a product unit vector $x$ on $O$ let $R_x$ denote the reduced state on $E$ of $Vx$.
+
+If $x_i\perp y_i$ for every lab, then $\tr_E V\ket x\bra y V^\dagger=0$. Indeed each local operator with zero outgoing partial trace is in the complex span of differences of scaled channels, by small Hermitian perturbations about identity. Test products of arbitrary incoming operators and the traceless outgoing matrix units $\ket{\overline y_i}\bra{\overline x_i}$. The alternating sum of normalizations vanishes, giving the stated identity. In coefficient matrices this is $M_x M_y^\dagger=0$. Hence $R_x,R_y$ have orthogonal supports.
+
+\head{D2}{Low rank forces a terminal laboratory}
+Take $d$ product vectors by choosing orthonormal $d$-frames independently at every output and pairing columns of equal index. For the resulting $x^{(a)}$ the states $R_{x^{(a)}}$ have orthogonal supports. Thus
+\[
+             \sum_{a=1}^d R_{x^{(a)}}\le\id_E .
+\]
+Uniform random frames give each column the same product distribution. Averaging gives $d\rho_E\le\id_E$. The nonzero spectra of $\rho_E$ and $\rho$ agree. In particular, a pure state cannot itself connect a set of such fully controllable ports with every $d_i\ge2$.
+
+Let $s$ be the largest rank of $R_x$ on product vectors. It is attained almost surely, since a nonzero $s$-rowed minor of $M_x$ is polynomial in the local coordinates and is nonzero almost everywhere. This holds simultaneously for the $d$ columns, so $r\ge ds$. If $s\ge2$, each of these states almost surely has norm strictly below one. Their orthogonal sum then has norm strictly below one, as does its average. Either $r<2d$ or $\lambda_{\max}(\rho)=1/d$ therefore forces $s=1$.
+
+\sub{Splitting the isometry}
+Now $V$ takes every product word to a product across $I$ and $E$. Here is a short argument adapted to this case of \href{https://msp.org/pjm/1967/23-3/pjm-v23-n3-p21-p.pdf}{Westwick's tensor preserver problem}. Regard $M_x$ as a polynomial matrix in the separate groups of coordinates $x_i$. Each nonzero entry is homogeneous of degree one in every group. All two-rowed minors vanish identically. Divide a nonzero column by the greatest common divisor of its entries to get a primitive column $u$. Every other column is a rational multiple of $u$. The reduced denominator divides all its entries, hence is constant. Thus $M_x=u(x)v(x)^\top$ with polynomial factors.
+
+Factors of a multihomogeneous polynomial are multihomogeneous, by comparing lowest and highest degrees in each group. Every group therefore occurs on exactly one side. This factors $V$ as two linear maps on complementary groups of ports. Both are isometries after reciprocal scaling since their tensor product is isometric. Minimality makes the map to $E$ onto. At least one output goes there since $r\ge d\ge2$. Two would give $r\ge d^2\ge2d$ and $\rho_E=\id/r$ with norm $<1/d$. Thus in either exceptional regime just one output goes to $E$. Tracing out $E$ gives the form on D1.
+
+\capn{The spectator output makes $j$ eligible to be last. It need not order the remaining labs. The dimensional argument uses an ordinary purification. It does not require a reversible extension as in \ar{1611.08535}{Ara\'ujo et al.} A global pure state remains possible if some systems lie outside the tested ports.}
+
+\head{D3}{Sharpness and near saturation}
+\sub{Examples at the two thresholds}
+With $d$-dimensional ports, let A have a pure incoming state, join A's outgoing port to B's incoming port by a normalized maximally entangled state, and put $\id/d$ on B's outgoing port. This has rank $d$ and norm $1/d$. Tracing against B's scaled channel removes B's outgoing port and leaves identity on its incoming port, which reduces the link to $\id/d$ on A's outgoing port. The remaining channel gives one.
+
+For the threshold $2d$, mix this example and its reversal with positive weights. Add a two-valued flag to A's incoming port to distinguish the branches. Conditioning a local channel on a fixed flag still gives a channel. The supports are orthogonal, giving rank $2d$. Both outgoing ports are correlated with other factors, hence neither is a spectator. Letting one weight tend to zero shows that near saturation cannot imply an \emph{exact} terminal lab.
+
+\sub{A quantitative statement that survives}
+Write $\lambda=\lambda_{\max}(\rho)$, let $e$ be a top unit eigenvector of $\rho_E$, and take product-uniform $x$. Define $g(x)=\bra eR_x\ket e$ and $h(x)=1-\tr R_x^2$. Then
+\[
+       \E h \ \le\ \frac{2(1-d\lambda)}{d\lambda}\,
+                         \prod_i(1+2/d_i).
+\]
+Indeed with $\ell_x=\|R_x\|$ one has $h(x)\le2(1-\ell_x)$ and $g(x)/\ell_x$ is bounded by the squared projection of $e$ onto the support of $R_x$. Sum over the orthogonal supports on D2 and average. This gives $d\,\E[gh]\le2(1-d\lambda)$.
+
+For the converse estimate, $g$ is a sum of squared moduli of multilinear forms. Also $h$ is twice the sum of squared moduli of two-rowed minors of $M_x$, by the singular value formula. For a multilinear $q$ and a form $p$ of degree two in each group,
+\[
+      \E |qp|^2 \ge \prod_i\frac{d_i}{d_i+2}\ \E |q|^2\,\E |p|^2 .
+\]
+To verify this, represent the coefficients of $p$ by a tensor symmetric in each pair. The uniform degree-$k$ moment of a complex unit vector is the symmetric projector divided by $\binom{d_i+k-1}{k}$. In the third moment, symmetrization within each triple reduces in expectation to the average of identity and the two swaps of the single index with a paired index. Every product of these swaps has nonnegative expectation on $q\otimes p$, since it is the trace of the product of two positive reduced matrices. Retain just identity with weight $3^{-n}$ and divide by the first and second moment factors. This proves the estimate. Sum over the forms and use $\E g=\lambda$.
+
+\capn{This bounds typical entanglement of the conditional pure vectors with $E$. The constant deteriorates with the number of small ports. It does not bound distance to any particular ordered circuit.}
+
+\head{D4}{When observers can change port assignments}
+A local menu can contain different tensor factorizations $\alpha$ on the same laboratory space, even incompatible quantum decompositions. For each define the incoming algebra $A_i^\alpha=\mathcal L(I_i^\alpha)\otimes\id_{O_i^\alpha}$. Put $A_i=\bigcap_\alpha A_i^\alpha$. Assume nonempty menus, independently selectable across sites and copies. On $k$ independent copies, each lab may use any channel on its own combined ports. No order between laboratories is imposed.
+
+For a subset $S$ of laboratories write $\rho_S$ for its reduced operator. Call $i\in S$ eligible for removal if $\rho_S$ lies in $A_i\otimes\mathcal L(\mathcal H_{S\setminus\{i\}})$. Equivalently its outgoing port for \emph{each} proposed split is maximally mixed and independent of everything else in $S$, including that lab's incoming port.
+
+\take{\textbf{Common order test.} All repetitions pass normalization exactly when repeatedly removing an eligible lab exhausts the set. Any eligible choice works. Removal lists the sites from last to first. Tests through $n$ copies suffice for $n$ labs.}
+
+\textbf{Proof.} Eligibility persists under tracing out more labs. If the removal succeeds then in every copy the same site can be removed last. Contracting its joint channel against those maximally mixed output factors gives identity on its inputs. Continue.
+
+If the procedure stalls on $S$, for each $i\in S$ there is a split and a product of Hermitian contractions $X_j^{(i)}$ on $j\in S$ with
+\[
+     \tr_{O_i^\alpha} X_i^{(i)}=0,\qquad
+     c_i=\tr\!\left[\rho_S\bigotimes_{j\in S} X_j^{(i)}\right]\ne0 .
+\]
+This is just linear separation, since products span the operator space on the remaining factors. Put one witness on each copy $i$. At lab $j$ use the scaled channel
+$J_j=\id+s_j\bigotimes_{i\in S}X_j^{(i)}$ with $s_j=\pm1$ and the chosen split in copy $j$. It is positive and its perturbation has zero output partial trace on account of copy $j$. Use identity elsewhere. The coefficient of $\prod_{j\in S}s_j$ in the weight is $\prod_{i\in S}c_i\ne0$, contradicting normalization. If all weight errors are at most $\epsilon$, signed averaging gives $\prod_i|c_i|\le\epsilon$ instead. Hence a removal order exists if one ignores contrasts at most $\epsilon^{1/n}$ for $0<\epsilon<1$.
+
+\sub{A symmetry test for an arrow}
+Suppose $n\ge2$, all $d_i=d\ge2$, and symmetries of $\rho$ act transitively on the labs, preserving the chosen port roles. At one use $r\ge2d$. Otherwise D2 forces one spectator output, hence by symmetry all of them, giving $r\ge d^n\ge2d$. With independent reuse the common order test forces a first removal. Symmetry again makes every lab removable, giving $\rho=\sigma_I\otimes\id_O/D$. Local instruments can share correlations but cannot transmit a signal. For error $\epsilon$ transitivity bounds every above product contrast by $\epsilon^{1/n}$. D5 attains that exponent. Conditioning can break transitivity. Two uses can also share a branch index and cease to be independent.
+
+\capn{This extends the product test of \ar{1706.05532}{Jia and Sakharwade} and the terminal-laboratory search of \ar{1704.00800}{Giarmatzi and Costa} to independently changing local assignments. Arbitrary joint use is a substantive restriction. See \ar{1806.10374}{Gu\'erin et al.} on composition.}
+
+\head{D5}{Recovering roles from the raw state}
+\sub{An exact inverse test}
+Suppose there is no supplied menu. Specify the desired dimension $d_i$ of each outgoing port and search over all local factorizations for \emph{one} fixed feasible assignment. At stage $S$ form the unital complex algebra $K_i(S)$ generated by all operator slices
+\[
+       \tr_{S\setminus i}\big[(\id_i\otimes T)\rho_S\big]
+        \qquad (T\ \text{arbitrary on the other labs in } S).
+\]
+It is closed under adjoints. Compute its representation on the whole local space, including any null sectors, as $\bigoplus_b M_{a_b}\otimes\id_{m_b}$.
+
+\textbf{Criterion.} Remove $i$ exactly when $d_i$ divides every $m_b$. Indeed the outgoing matrix algebra must commute with $K_i(S)$. The commutant is $\bigoplus_b\id_{a_b}\otimes M_{m_b}$, so it admits a unital copy of $M_{d_i}$ precisely under the stated divisibilities. Factoring this copy out gives the required port. Further partial traces only shrink the slice algebra. A feasible listing remains feasible after moving any currently eligible site to the last position and assigning it the current split. This proves greediness also for the existential problem.
+
+\sub{Universal freedom is different}
+If every menu intersection $A_i$ is scalar, already the single-use condition forces the completely mixed state. At each lab the span of the perturbations over the menu is the whole traceless space, since their orthogonal complements intersect in the scalars. Alternating signs on arbitrary subsets then eliminates every nonconstant correlation. In the exceptional low rank regime on D1 with $d$ the smallest output dimension over all menus, at least one lab must be a spectator for \emph{every} one of its choices. Otherwise pick one violating split at each site and contradict D2.
+
+\sub{Why the copy count can be sharp}
+On binary incoming and outgoing ports let $Z$ denote the diagonal sign. For $n\ge2$ use the density operator
+\[
+   \rho=4^{-n}\left(\id+\gamma\sum_i Z_{O_i}\prod_{j\ne i}Z_{I_j}\right),
+     \qquad 0<\gamma\le 1/n .
+\]
+It is positive by the triangle inequality. In any nonconstant product term on fewer than $n$ copies, some site is never selected as the outgoing index. There the term has only incoming factors and at least one traceless sign, so contraction with any joint channel gives zero. At $n$ copies the D4 test picks a different outgoing index per copy, with every $c_i=\gamma$. Thus even the quantum test can require $n$ copies. The same example limits accuracy. At $n$ copies only the $n!$ permutations can cause a normalization error, each of magnitude at most $\gamma^n$ by positivity and trace normalization of the tested channels. Every exact common order loses at least one contrast $\gamma$.

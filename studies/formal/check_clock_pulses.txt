@@ -1,0 +1,4 @@
+16 mixed stationary inputs, 64 interleaved gates, both equal settings give identical states
+Direct delivery gives 75, 50, 50, 25 percent. A meter stored in each turned link gives 75 throughout
+Optimal stationary errors 0.25 worst setting, 0.125 mean
+With an unturned correlated system, all 101 samples saturate the correlation and error bounds

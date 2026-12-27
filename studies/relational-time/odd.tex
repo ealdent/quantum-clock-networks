@@ -1,0 +1,45 @@
+\head{05}{An odd ring with two assisted endpoints}
+\sub{The two slices share the same middle tensor}
+Fix a regular row. The satellite factors $P(a,c),Q(b,d)$ are nowhere zero since each local input occurs on a nonconstant word. Remove the phases and common scale of the regular row and divide by the satellite factors. Each reciprocal table is a product of row and column multipliers times a table $\left(\begin{smallmatrix}1&1\\1&X\end{smallmatrix}\right)$ with $X\ne0$. Absorb the multipliers into the three hubs. In row order $ab$ and column order $cd$ the two slices are
+\[
+ F_t=(A_t\otimes C_t)B=K+\gamma_t e_{tt}e_{tt}^{\mathsf T},\qquad
+ K=\begin{pmatrix}1&1\\1&X\end{pmatrix}\otimes
+   \begin{pmatrix}1&1\\1&Y\end{pmatrix},
+ \qquad (\gamma_0,\gamma_1)=(u-1,(v-1)XY).
+\]
+Here $e_{tt}$ is a coordinate vector. The $2\times2$ matrices $A_t,C_t$ act on the two Bell indices. Only the endpoints see $t$, so $B$ is common to both slices.
+
+Suppose both corrections are nonzero. In slice $t$ fix $c=d=t$. The resulting $a,b$ table has rank two since changing one entry of a nowhere-zero product table makes its determinant nonzero. Thus both endpoint matrices are invertible for each $t$, giving $F_1=(L\otimes M)F_0$ for invertible $L,M$.
+
+If either factor of $K$ is singular, the difference of $e_{11}$ and the coordinate vector obtained by flipping the corresponding bit lies in $\ker F_0$ but not $\ker F_1$. Otherwise a common null vector must vanish at $00,11$ by subtraction and hence lie in $\ker K=\{0\}$. Thus $F_0$ is invertible. The middle rows of $F_1F_0^{-1}$ are those of the identity, forcing both $L,M$ diagonal by their tensor form. Every row contains an unchanged nonzero entry, so the diagonal action is trivial, a contradiction. Since $u+v=\sqrt2$, exactly one corner changes, to $\sqrt2-1$.
+
+\sub{Positive matrices at a prefix}
+After dividing out the satellite weights, the hub probabilities have the form
+\[
+ p_{tab,y}=\tr[(M_{ta}\otimes N_{tb})O_y],\qquad y=cd .
+\]
+The endpoint matrices are positive semidefinite $2\times2$ diagonal blocks of the local effects, transposed in the Bell bases. $O_y$ is the corresponding $4\times4$ block at $B$. Absorb scalar normalizations including the Bell factors. Zero trace of a product of positive matrices means their supports are orthogonal.
+
+Suppose only the two corners have positive weight. For each $t$, $O_{\bar t\bar t}$ with $\bar t=1-t$ annihilates the product of the supports of $\sum_a M_{ta}$ and $\sum_b N_{tb}$. Since it is nonzero, at least one sum has rank one. Its wrong-bit term ($a=\bar t$ or $b=\bar t$) must vanish, since otherwise it is proportional to the correct term and gives a positive noncorner weight.
+
+\head{06}{Excluding a dark limit on the odd ring}
+\sub{A live parent cannot converge to a dark node}
+Suppose the bounded factors of Section 5 converge, both corner weights stay positive in the limit, and all other weights are $(1+o(1))q$ with $q\to0$ positive. Here $q$ denotes the rescaled $q^\prime=16q_{\rm prefix}$ after removing the satellite weights. Use support statements for the limiting matrices and estimates for the sequence. Write $j=01$ for a fixed interior column. At each $t$ at least one wrong-bit term vanishes in the limit.
+
+\textbf{Both vanish at one slice, say $t=0$.} Let $\alpha=\tr M_{01}$ and $\beta=\tr N_{01}$. Both are positive along the sequence. Pass to a subsequence and let $X,Y$ be the supports of the limits of $M_{01}/\alpha,N_{01}/\beta$. Let $U,V$ be the limiting supports of $M_{00},N_{00}$. Boundedness gives $q=O(\alpha\beta)$ from $a=b=1$. Thus $q/\alpha,q/\beta\to0$. Applying the trace formula with one wrong bit shows that every $O_y$ annihilates
+\[
+ X\otimes V\quad\text{and}\quad U\otimes Y .
+\]
+Since $O_{00}$ acts nontrivially on $U\otimes V$, we have $U\not\subseteq X$, $V\not\subseteq Y$. Hence $U+X=V+Y=\mathbb C^2$. For $y\ne00$, $O_y$ also annihilates $U\otimes V$, so its support lies in $U^\perp\otimes V^\perp$. This is a line since $O_{11}\ne0$. As $O_{11}$ gives positive weight at the other corner, $O_j$ on this same line must vanish. But $O_{11}$ acts nontrivially on $X\otimes Y$. Using $a=b=1$ in the first slice and dividing by $\alpha\beta$ now gives incompatible limits for $q/(\alpha\beta)$ from columns $11$ and $j$.
+
+\textbf{Exactly one vanishes per slice.} By symmetry assume $M_{01}\to0$. The sum $N_{00}+N_{01}$ has full limiting rank. Write $U=\operatorname{supp}M_{00}$ in the limit. Since $O_{11}$ kills $U\otimes\mathbb C^2$, $U$ is a line. Since $O_{00}$ acts there, the partial trace over the second qubit of $O_{00}+O_{11}$ is positive definite. Consequently
+\[
+ \tr M_{01}=O(q)
+ \quad\text{by summing}\quad
+ \sum_{b=0}^1\sum_{y\in\{00,11\}}p_{0,1,b,y}=(4+o(1))q .
+\]
+Indeed $N_{00}+N_{01}\succeq cI$ and $\tr_2(O_{00}+O_{11})\succeq c'I$ eventually for some $c,c'>0$, so the sum is at least $cc'\tr M_{01}$.
+
+If $M_{10}\to0$ too, the correct endpoint supports at the two slices are distinct lines, since $O_{11}$ distinguishes them. Then $O_j$ kills both lines tensored with $\mathbb C^2$ and vanishes. Otherwise $N_{10}\to0$. Put $W=\operatorname{supp}N_{11}$. Both $O_{00}$ and $O_j$ kill $\mathbb C^2\otimes W$. Also $O_{00}$ kills $U\otimes\operatorname{supp}N_{01}$ but acts on $U\otimes\mathbb C^2$, forcing $\operatorname{supp}N_{01}\subseteq W$. Either way $p_{0,1,1,j}=o(q)$, a contradiction.
+
+\textbf{The last jump.} The limiting parent therefore has positive noncorner weights. At the dark child any vanishing wrong term must belong to the changed party. Thus the same endpoint loses both wrong terms. The distinct-lines argument forces $O_j=0$ at the unchanged middle party, impossible for the parent.

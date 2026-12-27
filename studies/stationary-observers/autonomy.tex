@@ -1,0 +1,64 @@
+\head{19f}{A limit on fully independent policy changes}
+\sub{A question beyond forests}
+Can the same trick select \emph{every} memory-dependent policy, including arbitrarily biased but strictly positive ones? Keep any finite reusable table, one basis vector per word, and work in its span. Fix a Hermitian $H$. Site $i$ can add a real diagonal energy $D_i(v_i,r_i)$ depending only on its local symbol and its own policy. Allow arbitrary functional dependence and additive offsets. For every memory block choose positive amplitudes $v_i(s)$ with $\sum_{s\in B}v_i(s)^2=1$. Ask that
+\[
+       H+\sum_i D_i(v_i,R_i)
+       \quad\text{have unique ground vector}\quad
+       \psi_v(r)=\prod_i v_i(r_i).
+\]
+Its square is exactly the policy law of Section 8. The norm is one by reusability. Fixed word-dependent phases can be removed by one basis change. If $H$ has real nonpositive off-diagonal entries, taking absolute values never increases energy, so uniqueness and the target probabilities alone imply this positive form.
+
+\take{\textbf{Theorem 7.} Such a family exists if and only if all memories are constant. A single strict precedence in the inferred order rules it out. This concerns independent diagonal changes of the same Hamiltonian with unique coherent ground states. It permits arbitrarily many levels of each control.}
+
+\sub{Why the Hamiltonian cannot connect two changing records}
+Divide the eigenvector equation by the amplitude in each row. Write
+\[
+ F_r(v)=\sum_{s\in\Omega} H_{rs}\prod_j\frac{v_j(s_j)}{v_j(r_j)}
+             = E(v)-\sum_j D_j(v_j,r_j).
+\]
+Pick a row $r$, a site $i$, and another row $r'$ with $r'_i\ne r_i$. Decrease $v_i(r_i)$ to zero keeping every other amplitude at that site positive in the limit. Take the difference $F_r-F_{r'}$, then subtract that same difference at a second arbitrary choice of the other policies. Multiply by $v_i(r_i)$ and take the limit. On the right, $E$ cancels and the $i$ terms cancel, leaving a bounded number times a vanishing factor. No boundedness of $D_i$ near zero was assumed.
+
+On the left the $r'$ terms vanish. Thus for every allowed limiting vector $u_i$, the quantity
+\[
+          \sum_{s:\,s_i\ne r_i} H_{rs}\,u_i(s_i)
+                     \prod_{j\ne i}v_j(s_j)/v_j(r_j)
+\]
+is constant as the other policies vary. The next page shows why this forces an exact zero pattern, even with complex matrix entries and cancellations of signs.
+
+\head{19g}{Why memory changes the answer}
+\sub{Finish the proof}
+At a single site the amplitude coordinates are linearly independent as functions of the allowed policies. Indeed a linear form vanishing on a product of positive unit spheres must be constant on each sphere separately. In dimension at least two no nonzero linear functional is constant on the positive sphere, as is seen by continuity at the coordinate axes and their normalized pairwise sums. After fixing one coordinate to zero there can be one singleton sphere. Its one constant coefficient must then also vanish.
+
+Dividing by the common positive denominator $v_j(r_j)$ preserves linear independence. One ratio is the constant one. Products over independent sites are linearly independent by applying the one-site statement successively. Consequently the last expression on 19f has zero coefficient for every outside tuple differing from $r_{-i}$. Varying the boundary amplitudes $u_i$ forces each such $H_{rs}$ to vanish separately. No matrix entry can change two sites.
+
+Two valid words differing at just one site have identical memories everywhere. At the changed site this follows since the earlier records are unchanged. Thus the Hamiltonian and every permitted potential split into sectors of fixed memory tuple. A full-support ground vector in two such sectors cannot be unique. If all memories are constant, the table is a Cartesian product, and the independent Laplacian construction of 19e works. \qedmark
+
+\sub{What survives the obstruction}
+For independent biases, the same private label has the same amplitude in every memory block. Repeating the argument in label coordinates then only forbids transitions changing two \emph{labels}. A single label change may update several records. This is exactly the freedom used on 19d. For unrestricted policies, a change at a second laboratory can change its amplitude even when its private label stays fixed.
+
+\sub{Scope of the conclusion}
+The necessity also applies to a larger physical space if the exact candidate vectors are supported on those product words and the potentials act diagonally there. Compress to that span. A second minimum of the compression also minimizes the full operator by the variational principle. The result leaves open policy-dependent phases for general complex Hamiltonians, hidden quantum systems, mixed states, non-diagonal controls and more general encodings.
+
+\take{A static menu law from Section 9 can contain every local policy. A unique ground vector can also encode all independent biases by 19e. Requiring a single coherent ground-state response to arbitrary independently set, memory-dependent diagonal controls is strictly stronger.}
+
+\head{19h}{A finite test of the feedback obstruction}
+\sub{Nine settings in the two-lab example}
+Let A record $a$ and B record $(a,b)$ for independent binary labels $a,b$. Vary A's amplitude ratio $t=v_A(1)/v_A(0)$ over $1,2,1/2$. Fix B's positive unit vector at $a=0$. Independently vary its vector $w$ at $a=1$ over
+\[
+                    (3,4)/5,\quad (4,3)/5,\quad (5,12)/13.
+\]
+Use the difference of row $(0,b)$ and any row $(1,b')$ in the divided equation on 19f. Multiply by the fixed B amplitude at $(0,b)$. It takes the form
+\[
+       K(w)+t A(w)+B(w)/t=P(t)+C(w),\qquad
+       A(w)=H_{(0,b),(1,0)}w_0+H_{(0,b),(1,1)}w_1.
+\]
+The right side separates since only local controllers change. Eliminating $K,B,C$ gives $3A(w)=4P(2)+2P(1/2)-6P(1)$. A linear form constant on the three displayed points must vanish. Both entries are zero. Use both choices of $b$. Thus the entire block connecting the two values of A vanishes. This contradicts uniqueness. \texttt{Feedback.lean} checks the elimination over ordered fields. For complex entries apply it to real and imaginary parts.
+
+\sub{Why finitely many policies suffice in general}
+In the argument on 19f take $r'_i$ in the same block as $a=r_i$ but different from $a$. Put $v_i(a)=1/\sqrt{1+t^2}$ and set the remaining amplitudes in that block to $t$ times a positive unit vector divided by $\sqrt{1+t^2}$. Fix all other blocks at that site. The double difference on 19f, multiplied by $t$, has form
+\[
+                    P_2(t)+\sqrt{1+t^2}\,P_1(t),
+\]
+with polynomial degrees at most two and one. Five distinct positive samples forcing zero give $P_2^2=(1+t^2)P_1^2$ identically. The simple roots of $1+t^2$ make this impossible unless both vanish. Thus the double difference vanishes for all positive $t$ and the limit argument applies.
+
+For each other site choose finitely many positive policy vectors spanning its coordinate space. Their existence follows from 19g. Dividing each vector by its coordinate at the reference symbol preserves span. Choose a spanning family of boundary vectors for the distinguished site in the same way. Test all the indicated combinations for each reference row and site. This gives a finite certificate, potentially exponential in the number of labs. It requires exact eigenvector responses and independent control of the stated settings.

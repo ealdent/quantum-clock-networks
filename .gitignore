@@ -9,3 +9,6 @@ __pycache__/
 **/paper/*.out
 **/paper/*.log
 **/paper/*.synctex.gz
+# Saved ChatGPT page. The standalone research explorer is in studies/.
+/pending/arrow-of-time-explorer.html
+/processed/arrow-of-time-explorer.html

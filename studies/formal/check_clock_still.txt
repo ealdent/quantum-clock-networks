@@ -1,0 +1,10 @@
+Term support sizes in order (H),D,B,X1,X2,A1,A2,Q,K,W. H is an extra hidden tag.
+fair q   gap 0.07605575  supports 523333444  agreement 0.86  win 0.62  S 1.75
+P(+X_Q), P(+signed X_Q)   coherent 0.875, 1.000    Z-dephased 0.500, 0.500
+pin q=0  gap 0.07605575  supports 523333144  agreement 0.74  win 0.26  S 1.69
+pin q=1  gap 0.07605575  supports 523333144  agreement 0.98  win 0.98  S 1.81
+extra H  gap 0.04026820  supports 3623333454  agreement 0.74  win 0.50  S 1.69
+P(+X_Q), P(+signed X_Q)   coherent 0.875, 1.000    Z-dephased 0.500, 0.500
+Each kernel is one-dimensional. All four 1024-entry tables match.
+Without P_Q the kernel has dimension 2. The five-site signed swap commutes with the law and exchanges R and logical Q.
+Five qubits D,B,Q,K,W  supports 32444  agreement 0.86  unconditional win 0.62

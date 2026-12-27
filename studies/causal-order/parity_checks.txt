@@ -1,0 +1,3 @@
+Full word detector: 90 tests using all 256 basis inputs per setting
+Adjacency detector: 1626 full matrix simulations at 3 and 4 vertices
+Erasing any input bit erases the bias. Entropy identity checked through 10 bits.

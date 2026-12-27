@@ -1,0 +1,28 @@
+\head{02b}{What a clock reading cannot decide}
+\sub{An exact comparison with time supplied from outside}
+Take a nondegenerate clock with $N_C\ket k=k\ket k$ for $0\le k<d$ and a finite system with integer number operator $N_S$. Fix total number $Q$. Write $P_j$ for the system projection onto number $j$ and let $\mathcal K$ be the direct sum of the ranges of $P_{Q-k}$ for the clock levels available. Assume $\mathcal K\ne0$. Define
+\[
+ V\psi=\sum_{k=0}^{d-1}\ket k\otimes P_{Q-k}\psi,\qquad
+ \ket t=\sum_{k=0}^{d-1} e^{-\ii k\omega t}\ket k .
+\]
+The clock effect is $\ketbra t$ against $dt/T$. The map $V$ takes $\mathcal K$ unitarily onto the total-$Q$ subspace. Orthogonality gives $V^\dagger V=I_{\mathcal K}$ and the direct sum exhausts the shell. Contracting the clock gives
+\[
+ (\bra t\otimes I)V
+ =\sum_k e^{\ii k\omega t}P_{Q-k}
+ =e^{\ii Q\omega t} e^{-\ii\omega t N_S}\big|_{\mathcal K}.
+\]
+\take{\textbf{Same predictions for every single reading.} For every stationary history $V\sigma V^\dagger$ in this shell and every system effect $B$, the clock density is one and
+\[
+ \Pr(B\mid t)=\tr\!\left(B e^{-\ii\omega tN_S}\sigma e^{\ii\omega tN_S}\right).
+\]
+Conversely every initial density operator $\sigma$ on $\mathcal K$ has exactly this history in the shell.}
+
+\sub{Why this limits a claim about time}
+One description starts with a system and applies an external evolution for time $t$. Another prepares a stationary state and asks what can be predicted given a clock reading. On this set of observations the two models assign the same likelihood to every data set, including repeated independent trials with different system measurements. Better precision on these observations cannot distinguish the explanations. This is a finite periodic version of the conditional dynamics in Section 9.
+
+Dephasing the clock in its number basis replaces $\sigma$ by $\sum_j P_j\sigma P_j$. It preserves the total number, both reduced states and the uniform reading distribution. All dependence on $t$ disappears. Thus even energy conservation and exactly the same separate clock and system statistics leave open whether there is observable change.
+
+There is also an asymmetry in the inference. A state can select a generator under Section 1's assumptions. Conversely, if the free total energy is nondegenerate, its eigenvector is a product of energy eigenvectors, so there is no conditional change. The balanced ring illustrates the difference. Its selected number operator has $\binom{2N}{N}$ independent eigenstates at total number $N$. Energy alone does not specify the history.
+
+\sub{What lies outside the comparison}
+The proof fixes the clock, the factorization and the generator. It does not cover arbitrary interacting histories or interventions at several readings. A measurement of a memory at one reading still falls under the identity when that memory is part of this free system. To study causal order one has to specify how an intervention changes the history and what records can survive it.

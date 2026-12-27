@@ -1,0 +1,109 @@
+[
+  {
+    "id": "curve-information",
+    "title": "How many bits can a quantum signal carry?",
+    "takeaway": "A quantum signal can encode more information than one measurement can recover. At a fixed sensitivity with a Gaussian input, the example below gives 0.798 bits encoded and 0.500 bits in one readout.",
+    "relation": "This independent study extends the sensitivity question in Relational time. A pure clock orbit over duration T has Bures length L = T√Var(H)/ℏ. For the balanced pair, L = |ω|T/2. On a short arc the two endpoints can attain both proposed bounds if we may choose the label probabilities and measurement. A stationary clock can instead supply a uniform phase and restrict the allowed measurements. These results presume a parameter and say nothing about where its order comes from.",
+    "status": "The proposed advances concern mixed signals on arbitrary graphs, sharp sensor limits and the size of optical alphabets. Chain purification, heat-kernel inequalities and the classical Gaussian readout bound have precedents. The supplied literature assessment leaves priority open. Lean checks the finite mixed-source optimum and selected sensor and optical steps. Holevo information χ bounds what a receiver learns in one measurement and can describe a communication rate with long codewords and joint decoding. All results below use natural logarithms unless marked in bits.",
+    "experiments": [
+      {
+        "dir": ".",
+        "files": ["Fidelity.md", "Domination.lean", "Gibbs.lean", "graph_solver.py", "Literature.md"],
+        "title": "Can noise help when pairs of signals must look alike?",
+        "finding": "For n labels with fixed positive probabilities, the sharp maximum of χ is the entropy of a real positive semidefinite matrix G, maximized with diagonal pᵢ and Gᵢⱼ ≥ √(pᵢpⱼ)cᵢⱼ on specified edges. Here c bounds root fidelity from below. Real pure signals in n dimensions suffice.",
+        "argument": "Align each pair separately, bound the exponential of the block matrix by summing walks and use a Gibbs inequality. This treats loops where a common purification can fail. The solver tests 41 examples.",
+        "lean": "InformationGraph.domination proves the exponential bound. InformationDual.fidelity_certificate assumes two comparisons. The later SignalRead.optimum and SignalRead.replace_noise discharge the finite physical problem, including thresholds equal to one.",
+        "limits": "The infinite-dimensional limit remains a written argument. Numerical agreement cannot certify the optimum. Fixing exact overlaps changes the problem."
+      },
+      {
+        "dir": "local",
+        "title": "When do two endpoint messages encode as much as any path?",
+        "finding": "For freely designed signals of total Bures length L through 1.22426894856 radians, the notes derive χ = h₂(sin²(L/2)) bits at the optimum. Here h₂ is binary entropy. Two equiprobable pure states on a shortest arc attain it.",
+        "argument": "Project the path from its midpoint and telescope the changes. For pure states this bounds the sum of the square roots of all but the largest average eigenvalue by √λ₁ tan(L/2). Optimize entropy under this relaxed constraint.",
+        "lean": "CurveChart.chart checks the finite contraction estimate. SpectralSplit.binary proves the entropy comparison through 2 arctan(0.7) ≈ 1.22145.",
+        "limits": "The larger cutoff uses a written comparison and rational enclosures. Purification and limits remain analytic. The true transition is open."
+      },
+      {
+        "dir": "readout",
+        "files": ["README.md", "Endpoint.lean", "check_readout.py"],
+        "title": "How much can one readout recover?",
+        "finding": "Through L = 1.1852508 radians the proposed single-measurement optimum is 1 − h₂((1 − sin L)/2) bits. Even a classical channel that flips either of two equiprobable labels with probability (1 − sin L)/2 attains it.",
+        "argument": "Measurement cannot increase Bures length. Represent the resulting probabilities by their square roots. At a stationary maximum with three or more active inputs, the two end arcs limit the gain per radian to 1.1 sin(L/2), below the binary slope in this interval.",
+        "lean": "CurveReadout.endpoint and CurveReadout.pair verify the multiplier bound given stationarity and a sine budget.",
+        "limits": "Rational arithmetic brackets the slope crossing. The optimization and general-prior extension are written proofs. The crossing only bounds this method."
+      },
+      {
+        "dir": ".",
+        "files": ["Curves.md", "check_curves.py"],
+        "title": "Where does a third message start to help?",
+        "finding": "Three messages beat every binary code for L ≥ 1.44037. At the boundary the certified gain lies between 8.0 and 8.1 times 10⁻⁷ nats. This leaves a gap above the proven binary interval.",
+        "argument": "Join three rays by equal arcs. Give the middle ray probability 0.1393 and the outer pair overlap 0.2705. Compare the weighted Gram eigenvalues and entropy slopes up to π/2, then keep the winning code. Sampling one label per equal-length cell bounds the loss with m messages by h₂(sin²(L/(2m))) bits for L/m in the short interval.",
+        "lean": "The ternary and large-length examples use rational Python checks. The general interpolation and limit arguments are written.",
+        "limits": "The code need not be globally optimal. The exact large-length coefficient remains open."
+      },
+      {
+        "dir": ".",
+        "files": ["Orders.md"],
+        "title": "Why do two different Rényi thresholds appear?",
+        "finding": "At fixed positive finite length the supremum of Rényi entropy of the average pure-state ensemble is finite exactly for orders α > 1/3. A nonzero interval of exact binary optimality exists exactly for α > 1/2.",
+        "argument": "Segmenting the curve gives eigenvalue decay of order j⁻³. A periodic example with weights proportional to 1/(j³ log² j) reaches divergence at the boundary. A weak third signal improves the two-point spectrum up to order 1/2. Above it a short-path comparison favors the endpoints.",
+        "lean": "The argument uses the finite estimates in CurveChart.chart. The two classifications are written deductions.",
+        "limits": "These are spectral statistics of pure-signal averages. Only order one directly gives the Holevo quantity here."
+      },
+      {
+        "dir": ".",
+        "files": ["Sensors.md", "Gaussian.lean"],
+        "title": "What can a fixed sensitivity encode?",
+        "finding": "For a Gaussian input let s be variance times the mean quantum Fisher budget. Shifted Gaussian wave packets attain both design ceilings. At s = 1 they give 0.798 bits encoded and 0.500 bits from a position measurement. The gap tends to 1 − log 2 nats per direction at high sensitivity.",
+        "argument": "Extend the graph result via fine nets. The thermal entropy at mean occupation (√(1+s) − 1)/2 gives the encoded optimum. The readout optimum is ½ log(1+s). On compact homogeneous spaces with uniform input a heat kernel attains the analogous spectral bound.",
+        "lean": "GaussianInformation.budget and GaussianInformation.gap_mono check the scalar comparison and monotonicity.",
+        "limits": "The continuum reduction, heat kernel argument and attainment remain written. Fixed dimension, energy or readout restrictions may lower the ceilings."
+      },
+      {
+        "dir": ".",
+        "files": ["Phase.md", "Fourier.lean"],
+        "title": "Which phase-information estimate fails?",
+        "finding": "The notes challenge the suggested Fourier entropy bound in Lu et al., arXiv:2403.17345v2, Eq. (20). With q = exp(−20), masses q/2, 1 − q, q/2 at −1, 0, 1 have variance q and entropy above 20q. The proposed upper estimate is below 16q.",
+        "argument": "A squared cosine-based prior realizes these weights with a deterministic outcome conveying zero bits. A separate heat-flow argument bounds the entropy deficit of the posterior from its Fisher information, preserving the measured-information bound in Eq. (16).",
+        "lean": "FourierTest.counterexample proves the strict entropy comparison. FourierTest.variance checks the second moment.",
+        "limits": "The Fourier realization and replacement proof are analytic. The optimal one-readout value at intermediate Fisher budgets remains open."
+      },
+      {
+        "dir": ".",
+        "files": ["Optics.md", "Optics.lean", "FinitePower.md", "check_optics.py"],
+        "title": "How much does a rare vacuum signal buy?",
+        "finding": "For a single real coherent amplitude with peak mean photon number t = 0.05 per signal, the endpoints encode 0.2760322 bits. The continuum adds only (3.53900 to 3.53902) × 10⁻⁵⁰ bits per use. Here the optical curve is fixed, so the free-path optimum does not apply.",
+        "argument": "Give the vacuum about 1.9645 × 10⁻⁴⁷ probability. Bound the gain directly using the three-state spectrum, a uniform cost and rational intervals. As t tends to zero, the notes predict a gain asymptotic to t^(2/t − 2) nats, with a still smaller fourth-signal correction.",
+        "lean": "OpticalGap.bound and OpticalGap.attained check scalar inequalities given spectral data.",
+        "limits": "The global upper estimate and weak-power asymptotics are written. This assumes shared phase, pure coherent outputs and collective decoding. The predicted gain is practically negligible."
+      },
+      {
+        "dir": "readout",
+        "files": ["Alphabet.md", "Alphabet.lean"],
+        "title": "Can any finite optical alphabet attain the limit?",
+        "finding": "For each fixed positive peak t the best N real amplitudes fall strictly short of the Holevo optimum. The proposed gap Δ obeys log log(1/Δ) = N log N + Oₜ(N) as N grows.",
+        "argument": "A polynomial vanishing at the chosen amplitudes identifies an unused direction in the first N + 1 photon levels. A rare new signal exploits it. In reverse, clip the logarithmic cost operator and use Hermite interpolation to concentrate nearly all optimal mass near finitely many points.",
+        "lean": "CurveAlphabet.gain and CurveAlphabet.clipping_sum prove the rare-event gain and finite spectral estimate.",
+        "limits": "The interpolation, infinite sums and asymptotics are analytic. Arbitrarily precise amplitudes and weights are allowed."
+      },
+      {
+        "dir": "readout",
+        "files": ["OpticalSupport.md"],
+        "title": "Can infinitely many useful amplitudes occupy almost no space?",
+        "finding": "At each positive real peak the proposed unique optimal distribution has infinite support and puts positive mass at both endpoints. Yet a set of Hausdorff dimension zero carries all its probability.",
+        "argument": "At almost every used amplitude, the relative entropy to the optimal average equals capacity. A positive portion with bounded logarithmic potential would analytically continue this equality along the real line, contradicting the growth of relative entropy far outside the interval. Separately, dilating and clipping the amplitudes forces endpoint mass.",
+        "lean": "The potential theory and endpoint arguments are written proofs.",
+        "limits": "A full-measure set and its closure can differ. Whether all the mass lies on countably many atoms remains open. The argument depends on one real parameter."
+      },
+      {
+        "dir": ".",
+        "files": ["Translations.md"],
+        "title": "Why does a uniform optical input work at high power?",
+        "finding": "At large peak t the optimum is ½ log(2et/π) + O(1/√t) nats. The uniform input loses at most log(1 + √(2πe)/(4√t)) nats. Rescaled optimal inputs converge weakly to uniform while remaining singular at every finite peak.",
+        "argument": "Real amplitude shifts leave the momentum law fixed. An entropy uncertainty inequality and a noisy position bound control all priors. Compressing the Fourier multiplier to the allowed interval gives a matching lower bound for uniform signaling.",
+        "lean": "The Fourier compression, entropy bounds and translation limit are written arguments.",
+        "limits": "This comparison fixes the transmitted wave packet. The separate limiting gap of 1 − log 2 nats refers specifically to position readout."
+      }
+    ]
+  }
+]

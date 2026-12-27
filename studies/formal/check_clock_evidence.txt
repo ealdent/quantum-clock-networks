@@ -1,0 +1,8 @@
+100 mixed-state tests with degenerate local energy levels and independent meters.
+Multiplicative factors bounding proposed probability divided by stationary probability.
+  1 pairs   universal    4.00000   weighted    2.00000   sector optimum    2.00000
+  4 pairs   universal    8.00000   weighted    4.80000   sector optimum    4.46212
+ 16 pairs   universal   16.00000   weighted   10.71967   sector optimum    9.84094
+ 64 pairs   universal   32.00000   weighted   23.17352   sector optimum   19.97224
+256 pairs   universal   64.00000   weighted   48.27584   sector optimum   40.06659
+704 pairs   universal  106.13199   weighted   81.35965   sector optimum   66.48468

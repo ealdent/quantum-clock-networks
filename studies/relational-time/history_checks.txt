@@ -1,0 +1,5 @@
+Finite-shell conditioning at 41 angles agrees with free evolution
+Program 0, one ground state, joint record probabilities [[0.4999999999999999, 0.0], [0.0, 0.4999999999999999]]
+Program 1, one ground state, joint record probabilities [[0.0, 0.4999999999999999], [0.4999999999999999, 0.0]]
+Ground and interior energy bounds saturated on 342 weighted paths
+Ten clocks, 1% disagreement, one change per transition: 0.0001242759

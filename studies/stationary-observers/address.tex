@@ -1,0 +1,68 @@
+\head{D1}{Can anonymous laboratories get addresses?}
+How can identical laboratories tell which one should use which policy? \ar{2106.01038}{Parker and Costa, Section 5} encode a reference frame into physical labels and average over permutations. Here the label state itself is selected by a stationary law on an arbitrary connected undirected graph. The graph is given and can have symmetries. No site receives a predetermined name.
+
+\sub{A local law}
+Give each of $n\ge2$ sites a register of dimension $n$. At each edge $ij$ let $S_{ij}$ swap its endpoints and $P_{ij}=\sum_{a=1}^n\ketbra{aa}$ penalize matching symbols. With $\alpha,\beta>0$ take
+\[
+ H=\sum_{ij\in E}\big[\alpha(I-S_{ij})+\beta P_{ij}\big],
+ \qquad
+ \ket\Omega=\frac{1}{\sqrt{n!}}\sum_{\pi\in S_n}
+                 \ket{\pi(1),\ldots,\pi(n)} .
+\]
+The operator is real, positive and invariant under graph symmetries and simultaneous symbol permutations. The stated equality projector determines the local symbol rays up to relabeling. Indeed a product vector in its range must have singleton support at each end with the same symbol.
+
+\textbf{Uniqueness.} Every zero-energy vector is invariant under edge swaps, which generate all permutations by connectivity. Its coefficients therefore depend only on the multiplicities of the symbols. If any symbol occurs twice, some permutation places it on an edge, where its coefficient must vanish. This leaves only the displayed permutation sum, and every term annihilates it.
+
+\sub{What a local reading supplies}
+Each site sees a uniform random label and every label occurs once. For a prescribed menu of local channels $\Phi_a$, the identical instruction at every site can read the local register and use $\Phi_a$ on seeing $a$. Conditional on the assignment $\pi$, the resulting product operation on independent target ports is $\bigotimes_i\Phi_{\pi(i)}$. Independent identically distributed private seeds remain independent when indexed by address. Perfect local identification of $n$ alternatives needs at least $n$ dimensions by orthogonality of the distinguishable supports.
+
+One way to make the local record redundant is to encode each symbol as $r$ copies using a repetition isometry at every site. Add equality penalties within a site, swap the entire blocks on each edge and compare the first copies in the edge penalty. The unique zero state follows by restricting to the within-site equality subspace and applying the proof above. The edge swap now involves $2r$ factors. No production of blank copies by a deterministic local operation is assumed.
+
+\take{Addresses distinguish laboratories without ranking them. The law provides neither the menu nor the physical capacity to implement it. Reading a register generally destroys the ground-state coherence. This argument makes no claim of a nondisturbing, repeatable operation on the ground state.}
+
+\head{D2}{An exact test for the stability of names}
+Let $L$ be the graph Laplacian with unit edge weights, with eigenvalues $0=\lambda_1<\lambda_2\le\cdots\le\lambda_n$. Form the graph of unordered pairs of distinct sites. Move either member along an edge without landing on the other member. Write $L_2$ for its Laplacian and $A$ for the diagonal indicator that the two members occupy adjacent sites.
+
+\sub{Reducing the full Hamiltonian to two particles}
+The spectral gap above $\ket\Omega$ is exactly
+\[
+ \Delta=\min\{\alpha\lambda_2,\ \lambda_{\min}(\alpha L_2+\beta A)\}.
+\]
+The Hamiltonian preserves all symbol multiplicities. The all-distinct block is the interchange Laplacian times $\alpha$. Its gap is $\alpha\lambda_2$ by \ar{0906.1238}{Caputo, Liggett and Richthammer}.
+
+In any other block, distinguish the tokens even when their symbols coincide. Lift each basis string to the uniform normalized sum over token assignments giving that string. This isometry intertwines the swap terms. On the lifted space the penalty counts adjacent equal-symbol pairs and hence dominates the penalty for one specified equal pair.
+
+On the full token space retain just that pair's penalty. A ground vector can be taken nonnegative by replacing entries with their absolute values in the swap energy. Average it over exchanges of the chosen tokens and over all permutations of the remaining tokens. This is still a nonzero ground vector, now depending only on the two occupied sites. The resulting operator is exactly $\alpha L_2+\beta A$. In a sector with just one duplicated symbol and all other tokens distinct, this vector lies in the lift and the penalty is exact. This proves both directions.
+
+\sub{Meaning of the gap}
+If $\tr(H\rho)\le e$, the probability of any repeated address is at most $e/\lambda_{\min}(\alpha L_2+\beta A)$ and $1-\bra\Omega\rho\ket\Omega\le e/\Delta$. A transposition leaves $\ket\Omega$ invariant but exchanges two addresses in any particular assignment. The energy bound protects the quality of a jointly readable naming system. It says nothing about the lifetime of a given name.
+
+\sub{An explicit penalty for a definite assignment}
+Every basis permutation has mean energy $\alpha|E|$ since each edge swap maps it to an orthogonal permutation. The mixture obtained by fully dephasing $\ket\Omega$ has that same energy and perfect address uniqueness. Consequently the low-energy condition is sufficient for reliable labels, while coherence is necessary to minimize this particular Hamiltonian.
+
+\capn{At $\beta=2\alpha$ the pair operator is also the Laplacian for two walkers killed on meeting, restricted to symmetric functions. See \href{https://stat-www.berkeley.edu/users/aldous/RWG/Book_Ralph/Ch14.S2.html}{Aldous and Fill, Section 14.2} for related meeting-time theory. The walkers are a mathematical device here.}
+
+\head{D3}{The link to electrical resistance}
+Let $T=\tr L^+=\sum_{k=2}^n1/\lambda_k$, where $L^+$ inverts $L$ on the nonconstant space and vanishes on constants. For effective resistances $R_{ij}=(e_i-e_j)^\top L^+(e_i-e_j)$ one has $\sum_{i<j}R_{ij}=nT$ by summing the outer products. Let $\nu$ be the unique root
+\[
+ \sum_{k=2}^n\frac{\nu}{2\lambda_k-\nu}=1,\qquad 0<\nu\le\lambda_2 .
+\]
+The sum increases from zero to at least one. Bounding each denominator between $\lambda_k$ and $2\lambda_k$ gives $1/T\le\nu\le2/T$.
+
+\take{For $\beta=2\alpha$, every connected graph has $\Delta\ge\alpha\nu$, with equality if its symmetries act transitively on the vertices. Thus on these graphs the gap is within a factor two of $\alpha/T$. For other couplings multiply the lower and upper bounds by $\min(1,\beta/(2\alpha))$ and $\max(1,\beta/(2\alpha))$, respectively, by termwise comparison.}
+
+\sub{Proof by enlarging the trial space}
+Represent a pair amplitude by a real symmetric matrix $F$ with zero diagonal. The Rayleigh quotient of $L_2+2A$ is
+\[
+              \frac{\langle F, LF+FL\rangle_F}{\|F\|_F^2}
+\]
+with the Frobenius inner product. Indeed every attempted step onto the other walker contributes the square of the amplitude, giving two penalties per adjacent pair. The two labelings of each unordered pair double both numerator and denominator.
+
+Relax the zero-diagonal constraint to $\tr F=0$. In an orthonormal eigenbasis of $L$ each off-diagonal entry costs at least $\lambda_2$. The diagonal entries $x_k$ sum to zero. Weighted Cauchy--Schwarz and the root equation give
+\[
+       \nu x_1^2=\nu\left(\sum_{k\ge2}x_k\right)^2
+         \le\sum_{k\ge2}(2\lambda_k-\nu)x_k^2 .
+\]
+This proves the bound. Equality in the relaxation holds for $F=(2L-\nu I)^{-1}$. On a vertex-transitive graph its diagonal in the site basis is constant by symmetry and hence zero by the root equation. Thus the matrix is admissible in the original problem.
+
+\capn{For the complete graph $\nu=2$. For cycles $\nu$ is of order $n^{-2}$ since $\lambda_k$ run through $4\sin^2(\pi j/n)$, $0\le j<n$. The numerical checks compare the full matrix and the reduction on every connected labeled graph of two to four vertices.}

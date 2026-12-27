@@ -1,0 +1,8 @@
+Rank zero   exact dimension 1 with a degenerate level
+rank   n   rack packed   joint    worst error
+   1   2      8      4      24   0.4285714286
+   1   3     27      7      42   0.3341013825
+   2   2     16      8      56   0.4285714286
+   2   3     81     21     147   0.3341013825
+   3   2     32     16     128   0.4285714286
+   3   3    243     63     504   0.3341013825

@@ -1,0 +1,17 @@
+\head{06b}{Exactly one dimension under local activity}
+\sub{A sharper conclusion on ordinary regions}
+Let $X$ be a compact $d$-dimensional cube or compact smooth $d$-manifold, possibly with boundary, $d\ge1$. More generally take a finite pure $d$-dimensional simplicial complex. Pure means every simplex lies in a top-dimensional one. Keep the reuse and openness assumptions.
+
+\take{Exactly one of the following occurs. If every nonempty open region contains some internal effect, then $q=d-1$. If any nonempty open region is quiet, then $q=d$. The first case permits arbitrarily many directions in which individual pairs cannot communicate.}
+
+\sub{Why there is no missing intermediate case}
+If some open region is quiet, it contains a small closed $d$-ball inside a top-dimensional simplex. Hence $q=d$. Otherwise every closed quiet $Q$ has empty interior. For completeness we prove that its dimension is at most $d-1$ using the open-cover definition of dimension.
+
+Choose a triangulation of mesh less than $\epsilon$, using repeated subdivision. Each top-dimensional simplex contains a point of its interior outside $Q$. In that simplex project radially from the chosen point onto its boundary. These maps are continuous on the part in $Q$, fix common faces and so give a continuous map from $Q$ into the $(d-1)$-skeleton. All points stay in their original simplices.
+
+In the skeleton use the open stars of vertices, the sets where a vertex has positive barycentric coordinate. They cover with multiplicity at most $d$, since a point of the skeleton belongs to a face with at most $d$ vertices. Each pulled-back star lies within $\epsilon$ of its vertex and has diameter at most $2\epsilon$. For an arbitrary finite open cover of $Q$ choose this diameter below its Lebesgue number, so these sets refine the cover. This proves $\dim Q\le d-1$. Section 6 supplies the matching lower bound.
+
+\sub{What the equality means}
+In a four-dimensional region where effects occur arbitrarily locally, at least one closed three-dimensional set has no internal signals and no closed four-dimensional set has that property. The same statement holds inside every smaller closed ball. No clock, metric signature, synchrony convention or meaning of space was used to draw these sets.
+
+\capn{This counts a difference of topological dimensions. It does not make the separator a smooth surface of simultaneous events, identify a foliation, or bound the number of independent partial-order coordinates. A physical interpretation requires additional structure.}

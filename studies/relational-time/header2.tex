@@ -1,0 +1,57 @@
+\newcommand{\running}{QUANTUM NETWORKS\quad /\quad RING READOUT}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.92in,right=0.92in,top=0.96in,bottom=0.93in,headheight=16pt,headsep=16pt,footskip=30pt]{geometry}
+\usepackage{lmodern,amssymb,amsmath,booktabs,xcolor,graphicx,fancyhdr,microtype}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{162F42}
+\definecolor{sea}{HTML}{096A65}
+\definecolor{earth}{HTML}{A54828}
+\definecolor{muted}{HTML}{496074}
+\definecolor{fog}{HTML}{EFF6F5}
+\hypersetup{urlcolor=sea,linkcolor=sea,pdfauthor={Private research notes}}
+\setlength\parindent{0pt}\setlength\parskip{6pt}
+\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}
+\setlength\abovedisplayshortskip{4pt}\setlength\belowdisplayshortskip{4pt}
+\setlength\jot{4pt}
+\renewcommand{\arraystretch}{1.17}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{sea}\running}
+\fancyhead[R]{\sffamily\footnotesize\color{muted}FOR VERIFICATION}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}QUANTUM CLOCK NETWORKS\qquad $\cdot$\qquad Working draft}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand\headrulewidth{0.35pt}
+\newcommand{\head}[2]{\clearpage\pdfbookmark[0]{#2}{p#1}{\sffamily\color{earth}\small\bfseries #1}\par\vspace{1pt}{\sffamily\color{ink}\bfseries\fontsize{21}{24}\selectfont #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\sffamily\large\color{sea}\bfseries #1}\par\nopagebreak}
+\newcommand{\take}[1]{\par\smallskip\begingroup\setlength\fboxsep{9pt}\colorbox{fog}{\parbox{\dimexpr\linewidth-18pt\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\capn}[1]{{\small\color{muted}#1\par}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\id}{\mathbb I}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\R}{\mathbb R}
+\newcommand{\refp}[1]{{\color{sea}\small[#1]}}
+\newcommand{\fig}[1]{\par\centerline{\includegraphics[width=.93\linewidth]{#1.pdf}}}
+\newcommand{\source}[3]{\par\hangindent=1.85em\hangafter=1\makebox[1.85em][l]{\bfseries\color{sea}#1}\href{#2}{#3}}
+\newcommand{\op}{\operatorname}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sign}{\operatorname{sgn}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\heading}[1]{{\sffamily\fontsize{28}{31}\selectfont\bfseries #1\par}\vspace{3pt}}
+\newcommand{\result}[1]{\textcolor{earth}{\bfseries #1.}\ }
+\setlength\parskip{5pt}
+\setlength\emergencystretch{1.5em}
+
+\hypersetup{pdftitle={The four-station ring and a stronger lower bound}}
+\newcommand{\ar}[2]{\href{https://arxiv.org/pdf/#1}{#2}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ketbra}[1]{\ket{#1}\bra{#1}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\paperII}{\href{https://github.com/ealdent/quantum-clock-networks/blob/798f4baf68ed0399dd49a2868d88701f0d5bd4fb/papers/ring-readout/paper/ring-readout.pdf}{Paper II}}
+\begin{document}\color{ink}\raggedbottom

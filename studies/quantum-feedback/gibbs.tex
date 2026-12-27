@@ -1,0 +1,135 @@
+\head{F1}{Exact feedback at positive temperature}
+Fix a finite valid table $\Omega$ such that independent policy rows $p_i$ give the normalized law $\pi_r=\prod_i p_i(r_i)$. Each row of site $i$ is a distribution on one memory block of size $q_i\ge2$. Use finite hidden spaces of arbitrary dimensions within each record, with projections $P_r$ summing to identity on the allowed space. This is a hard constraint. A finite-temperature state with finite energies on a larger space assigns positive mass to every nonzero forbidden projection there.
+
+Set $K=-\beta H$ for fixed $0<\beta<\infty$. Use natural logarithms. First put the local energy $-\beta^{-1}\log p_i(r_i)$ at each site. For strictly positive policies this gives
+\[
+     \rho=\frac{\exp(K+\sum_r P_r\log\pi_r)}
+                    {\tr\exp(K+\sum_r P_r\log\pi_r)} .
+\]
+\take{The rule $\tr(P_r\rho)=\pi_r$ holds for every policy exactly when $K$ preserves each record and the hidden partition weights $\tr_{P_r}\exp(K_{rr})$ are identical, where $K_{rr}$ is the restriction to the block. It suffices to check one exact baseline and one directional derivative per lab.}
+
+\sub{A local diagnostic}
+At that baseline choose a score $S=S(r_i)$ of distinct real values, centered within every local block under $p_i$. Such a choice exists by avoiding finitely many proper linear subspaces. Vary this site's probabilities to $p_i(1+tS)$ for small $t$. Normalization gives $\avg S=0$ and the desired response of the \emph{fixed} score is $\partial_t\avg S|_0=\avg{S^2}$. Differentiating the exponential by its power series gives the discrepancy
+\[
+ D=\avg{S^2}-\partial_t\avg S|_0
+ =\sum_{a,b}|S_{ab}|^2\left[\frac{\lambda_a+\lambda_b}{2}
+                  -\int_0^1\lambda_a^u\lambda_b^{1-u}\,du\right]
+ \ \ge\ \tfrac16\|[\rho,S]\|_2^2 .
+\]
+Here the entries are in the eigenbasis of $\rho$, with eigenvalues $\lambda_a$ and Hilbert--Schmidt norm $\|\cdot\|_2$. Indeed, for $x,y>0$ put $v=|x-y|/(x+y)$. The integral is $(x+y)v/(2\operatorname{arctanh}v)$ by continuity. The power series gives $\operatorname{arctanh}v\ge v/(1-v^2/3)$ since $3^j\ge2j+1$. Thus the bracket is at least $(x-y)^2/[6(x+y)]$, and distinct indices give $x+y\le1$.
+
+Zero discrepancies force $\log\rho$, hence $K$, to commute with all the scores. Their joint projections are exactly $P_r$. The baseline then forces equal hidden weights. Conversely these weights cancel when normalizing any policy.
+
+\capn{The fluctuation and susceptibility difference is the quantum variance of \ar{1509.06741}{Fr\'erot and Roscilde}. The classification applies it to feedback. The parameter $t$ indexes static comparisons. No order of labs is used.}
+
+\head{F2}{Arbitrarily calibrated thermal controls}
+Now replace $\log p_i(r_i)$ by \emph{any} finite scalar function $b_i(p_i,r_i)$ of the entire local policy and local symbol. Allow unbounded growth as probabilities approach zero. Write
+\[
+   \log\rho=K+X,\qquad X=\sum_r x_r P_r,\qquad
+   x_r=\sum_i b_i(p_i,r_i)-\log Z,\qquad w_r=\tr(P_r\rho).
+\]
+There is no smoothness assumption. Let $d$ be total dimension, $L=\|K\|$, $B=L+\sqrt d$, $Q=\prod_i q_i$, $M=\sum_i(q_i-1)$. Unsubscripted norms are operator norms.
+
+\take{Suppose $c\pi_r\le w_r\le C\pi_r$ for all policies and words with fixed $0<c\le1\le C$. Then $P_r K P_s=0$ whenever $r,s$ differ at two or more sites. On a table with exactly one word per joint deterministic policy, all thermal states therefore split into sectors of definite memory tuple.}
+
+The last implication uses only that two valid words differing at one site have the same memory there. Otherwise a common deterministic policy could select both. Within a memory sector, quantum superpositions may still occur.
+
+\sub{Four settings suffice for a quantitative test}
+Fix $r,s$ differing at $k\ge2$ sites and choose one such site $i$. Compare two choices for $i$ and two for the other sites together. Choice 0 uses uniform rows. Choice 1 assigns $1-(q_j-1)\epsilon$ to one winner per block at lab $j$, and $\epsilon$ to each other option. Make $s_j$ a winner and $r_j$ a loser whenever distinct, possible even in different blocks. Require $0<\epsilon\le\min_j1/q_j$ and $CM\epsilon\le1/2$.
+
+For the three reference choices $a=00,10,01$, $\pi_s^a\ge1/Q$ and $\pi_r^a\ge\epsilon^{k-1}/Q$, since at least one differing site is uniform. At $11$, $\pi_r^{11}\le\epsilon^k$ and $1-\pi_s^{11}\le M\epsilon$. Thus under the stated calibration bounds,
+\[
+  1-w_s^{11}\le CM\epsilon,\qquad
+  \frac{\sqrt{w_r^{11}w_s^{11}}}{\sqrt{w_j^a}}\le
+                  \sqrt{CQ\epsilon/c}\quad(j=r,s).
+\]
+\sub{Why even large fields can be bounded}
+In every setting $|x_j|\sqrt{w_j}\le B$. Indeed,
+\[
+ |x_j|\sqrt{w_j}=\|P_j(\log\rho-K)\sqrt\rho\|_2
+             \le\sqrt d+L
+\]
+because each eigenvalue $\lambda$ satisfies $\lambda(\log\lambda)^2\le1$ and $\|\sqrt\rho\|_2=1$. This estimate controls the unobserved logarithmic fields using the measured probabilities.
+
+\head{F3}{Coherence across memories has a cost}
+Let $D=x_s-x_r$. The normalization cancels and each lab contributes independently. Therefore $D^{11}=D^{10}+D^{01}-D^{00}$. Applying the previous estimates to the six reference terms gives
+\[
+        |D^{11}|\sqrt{w_r^{11}w_s^{11}}\le 6B\sqrt{CQ\epsilon/c}.
+\]
+All remaining quantities are evaluated at $11$. Stationarity gives
+$P_r[K,\rho]P_s=D P_r\rho P_s$ since $K+X=\log\rho$. Also $\|P_r\rho P_s\|\le\sqrt{w_rw_s}$ by factoring $\rho$ into square roots. Isolate the term linking the two blocks,
+\[
+  P_r K P_s\rho P_s =
+    P_r[K,\rho]P_s+P_r\rho K P_s-P_rK(I-P_s)\rho P_s .
+\]
+The last two terms have norms at most $L\sqrt{w_r}$ and $L\sqrt{1-w_s}$, respectively. Both are at most $L\sqrt{CM\epsilon}$.
+
+\sub{Why hidden dimensions cannot conceal the coupling}
+Since $w_s\ge1/2$, $x_s\ge-\sqrt2 B$. For every unit vector $u$ in $P_s$, scalar convexity in the spectral measure of $\log\rho$ gives
+\[
+       \bra u\rho\ket u\ge\exp(\bra u\log\rho\ket u)
+                            \ge e^{-L-\sqrt2 B}.
+\]
+Thus $P_s\rho P_s$ has a bounded inverse on its range. Multiplying on the right by this inverse gives
+\take{$\displaystyle
+    \|P_rKP_s\|\le e^{L+\sqrt2 B}
+       \big(6B\sqrt{CQ/c}+2L\sqrt{CM}\big)\sqrt\epsilon .
+$}
+Taking $\epsilon$ arbitrarily small proves F2. The bound can be loose in large dimension or at very low temperature. It concerns multiplicative accuracy even for rare alternatives. A fixed absolute tolerance need not control them.
+
+\sub{Coherence within a memory survives}
+Take records $a$ at A and $(a,b)$ at B, with $b$ binary. Let $K=\kappa X_b$ with fixed $\kappa>0$, using Pauli matrices on $b$. Add $\log p_A(a)$ at A. At B add $t_a Z_b-\log(2\cosh R_a)I$ conditional on its local copy of $a$, where $R_a=\sqrt{\kappa^2+t_a^2}$. Each B block has partition weight one. Exponentiating the two-by-two matrix gives
+\[
+   \Pr(b=0\mid a)=\tfrac12(1+t_a\tanh R_a/R_a),\qquad
+   \avg{X_b\mid a}=\kappa\tanh R_a/R_a>0 .
+\]
+The probability rises continuously from zero to one as $t_a$ runs from $-\infty$ to $+\infty$. This implements every positive policy, with coherence measurable in the complementary basis. A classical model still reproduces the record probabilities.
+
+\sub{The physical distinction}
+For $K=0$ and equal sector dimensions, logarithmic energies already implement every positive feedback policy. This assumes a Gibbs state on the allowed space. The result for scalar control leaves open controllers acting inside hidden sectors. The bound is not uniform at zero temperature.
+
+\capn{The operator identities, scalar estimates after the norm bounds and the vanishing argument are checked in \texttt{Gibbs.lean}. The thermal and spectral arguments are written proofs.}
+
+\head{F4}{Exactly which words can remain coherent?}
+Assume exactly one consistent word for each tuple of deterministic policies. At a site call two used symbols interchangeable when their sets of possible exterior words coincide. Here the exterior comprises all other sites. Interchangeable symbols belong to the same memory block, by the observation in F2. These classes are determined by the support alone.
+
+\take{In the scalar Gibbs model of F2, coherence $P_r\rho P_s\ne0$ is possible only if $r_i,s_i$ are interchangeable at every site. One fixed $K$ with suitable local controls attains all these pairs simultaneously for every strictly positive policy, with exact probabilities.}
+
+\sub{A missing substitution forces a zero}
+F2 already handles matrix entries of $K$ changing multiple sites. Consider a single change $a\leftrightarrow b$ at site $i$ where the two symbols are not interchangeable. Orient them so there is a word $u$ with $u_i=a$ for which substitution of $b$ fails. Fix deterministic policies elsewhere accepting $u$. Switching $i$'s selection to $b$ at this memory gives a unique word $v$ with $v_i=b$, since any word using another memory would already have been accepted. Some other symbol must change, hence some other memory must change under the fixed policies.
+
+Soften the policies selecting $v$ as on F2, assigning each loser $\epsilon$. Then $w_v\to1$ and $w_u$ is bounded above and below by positive multiples of $\epsilon$. Since $K$ preserves memory tuples, the sector containing $u$ has mass $W$ between $w_u$ and $1-w_v=O(\epsilon)$. Apply the row estimate in F2 to its normalized state, using the restricted $K$. This gives $x_u-\log W=O(1)$, while $x_v=O(1)$. Change just $i$ to uniform. Now both words have mass bounded below, so both fields are bounded. Subtracting the two field differences shows
+\[
+          b_i(p_i,a)-b_i(p_i,b)=\log\epsilon+O(1).
+\]
+For any pair $r,s$ differing only by this substitution, retain this policy at $i$ and soften the other sites' choices to favor $s$ instead. Then $w_s\to1$, $w_r=O(\epsilon)$, and $|x_r-x_s|\sqrt{w_r}\to0$. F3's block isolation forces $P_r K P_s=0$. Thus $K$ and its biased exponential preserve every tuple of interchangeability classes.
+
+\sub{Attainment}
+Each occurring class tuple supports its full Cartesian product, by successive substitution. At each site use a fixed all-ones matrix on each class $A$, with zero entries between classes. Sum those local terms for $K$. Add a diagonal field $z$ on $A$ so that $\exp(\one\one^\top+\operatorname{diag}z)$ has diagonal $p_i|_A$. To see existence, minimize
+\[
+  \log\tr\exp(\one\one^\top+\operatorname{diag}z)
+            -z\cdot p_i|_A/p_i(A)
+\]
+on $\sum z_j=0$, where $\one$ is the column of ones. The objective dominates the maximum coordinate minus its strictly positive weighted average and is coercive. Differentiation fixes the normalized diagonal. A scalar shift fixes the trace. The exponential is strictly positive entrywise by the power series after a scalar shift. On each product block the factors multiply, giving exactly $\pi$ and all claimed coherences.
+
+\head{F5}{Uniform accuracy without a uniform gap}
+Apply B4's Hamiltonian to the hard valid-table space of dimension $d$. Let $q_*=\max_i q_i$, $n$ be the number of sites and $E$ the mean energy of any state. Write $w$ for its distribution of entire tables $t$, $\mu$ for the visible law and $\pi$ for the target law from independent cells with probabilities $p_e$. The energy units are those of B4.
+
+\take{If the process admits a common listing, $\tv(\mu,\pi)\le\sqrt{n q_* E}$. For a thermal state $E\le\log(d)/\beta$. Even for single-use processes without a common listing, the visible error tends uniformly to zero as $\beta\to\infty$, over all strictly positive policies for a fixed finite process.}
+
+\sub{A bound at each active cell}
+Fix every cell but $e$. Whenever $e$ is active this entire slice is active. With $v_a=\sqrt{p_e(a)}$ and $q=q_i$, its contribution to B4 is
+\[
+   L_e=q^{-1}\left[\operatorname{diag}\left(\frac{\sum_a v_a}{v_b}\right)_b
+                       -\one\one^\top\right].
+\]
+Its kernel is spanned by $v$. The diagonal term before subtraction is at least $1/q$ after scaling, so rank-one interlacing bounds the second eigenvalue below by $1/q$. In a slice of mass $m$ and normalized state $\sigma$, conditional symbol probabilities differ from $p_e$ by total variation at most $\sqrt{1-\bra v\sigma\ket v}$, by purification and trace-distance contraction. Consequently the sum of these differences weighted by $m$ over all active slices is at most $\sqrt{nq_*E}$ by Cauchy--Schwarz. Each table contributes to exactly $n$ slices, and the slice energies sum to $E$.
+
+With a listing, the prefix determines the next active cell without using its entry. Its conditional distribution is an average over the slices just tested. Convexity and replacing the conditional laws in reverse order bound the total error by that sum. The thermal estimate follows from $\beta E=S(\rho)-\log Z\le\log d$ since the ground energy is zero.
+
+\sub{Without a listing}
+Take any sequence with $E\to0$ and pass to convergent subsequences of policies and table distributions. In the limit every active slice of positive mass has exactly its specified law, possibly with zeros. Call a cell reachable if it is active in a table with all entries of positive policy probability.
+
+Every table of positive limiting mass must use supported entries on all reachable cells. Indeed, toward a witness of reachability change active mismatches as in B4 until first activation. Each replacement has positive conditional probability and preserves positive table mass, so the original entry at activation is supported. Conversely, with all reachable entries supported, replacing the others by supported values gives a witness table. Its active cells are reachable, so restoring the others leaves the word unchanged.
+
+Fix the unreachable entries. The reset proof of B4 connects all supported choices on reachable cells, now using supported witnesses. Along each edge positive mass propagates and its ratio equals the ratio of cell probabilities. Thus in each occupied component the reachable entries have their independent product law. All components give the same target visible law. Compactness proves uniform convergence by contradiction.

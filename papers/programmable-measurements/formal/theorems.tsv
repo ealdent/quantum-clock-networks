@@ -1,0 +1,40 @@
+pages	item	declaration	scope
+3,13,14,15,18	Theorem 1	ProgMeas.projective_scaling	Exact two-sided program-dimension scaling Θ(δ^{-q/2}) for rank-(r₁,…,rₘ) projective measurements.
+3,15,18	Theorem 1	ProgMeas.projective_scaling_classical	Theorem 1 with the upper bound attained by classical (diagonal) program states; the lower bound holds for arbitrary mixed programs.
+3,15,18	Theorem 2	ProgMeas.yoshida_soeda_murao_conjecture	Binary rank-k projective scaling Θ(δ^{-k(d-k)}), for fixed d and k as conjectured by Yoshida, Soeda and Murao. The leading constant remains open.
+3,15,18	Theorem 3	ProgMeas.perez_garcia_projective	Complete rank-1 projective exponent d(d−1)/2, inside the earlier interval [(d−1)/2, d(d−1)].
+4,16,18	Theorem 4	ProgMeas.binary_povm_scaling	Exact universal program-dimension scaling Θ(δ^{-⌊d²/4⌋}) for all binary POVMs on ℂ^d.
+4,16,18	Theorem 4	ProgMeas.binary_povm_scaling_classical	Theorem 4 with the upper bound attained by classical (diagonal) program states.
+7,18	Lemma 5	ProgMeas.paramDim_eq_twice_cross	Flag manifold real dimension identity q = d² − ∑ r_j² = ∑_{i≠j} r_i r_j.
+7,18	Lemma 5	ProgMeas.paramDim_even	Parity of the flag manifold dimension: q is even for every rank profile.
+7,15,18	Lemma 5	ProgMeas.paramDim_binary	Binary rank-(k, d−k) dimension formula q = 2 k (d − k).
+7,15,18	Lemma 5	ProgMeas.paramDim_rankOne	Complete rank-1 projective dimension formula q = d (d − 1).
+7,16,18	Lemma 5	ProgMeas.binary_exponent_le	Upper bound k (d − k) ≤ ⌊d²/4⌋ over all binary ranks 0 ≤ k ≤ d.
+7,16,18	Lemma 5	ProgMeas.binary_exponent_attained	Attainment of ⌊d²/4⌋ at balanced rank k = ⌊d/2⌋.
+7,18	Lemma 6	ProgMeas.effect_op_close	TV error ≤ δ on every density matrix implies operator-norm effect error ‖E_j − P_j‖_op ≤ δ.
+8,18	Lemma 7	ProgMeas.povm_unitary_dilation	Explicit Naimark phase-kickback unitary dilation W with 0-ancilla compression ∑ z_j T_j.
+8,18	Lemma 8	ProgMeas.coherent_query_error	Single-query coherent vector error ≤ √(2 m δ) with purified mixed program return.
+9,18	Proposition 9	ProgMeas.QueryCircuit.telescoping	Inductive s-query vector drift ≤ s √(2 m δ) under coherent program reuse.
+9,18	Proposition 9	ProgMeas.QueryCircuit.event_prob_diff	Event probability drift ≤ 2 s √(2 m δ) for any s-query adaptive circuit.
+9,10,18	Proposition 9	ProgMeas.QueryCircuit.induced_program_povm	Fixed induced POVM on the D-dimensional program register independent of the purification.
+10,18	Theorem 10	ProgMeas.povm_disjoint_trace_le_dim	Trace-packing bound ∑_i ∑_{o ∈ S_i} Tr(F_o σ_i) ≤ D for disjoint acceptance regions.
+10,18	Theorem 10	ProgMeas.one_use_dimension_bound	Master one-use dimension bound |I| (a − 2 s √(2 m δ)) ≤ D.
+11	Section 4.1	ProgMeas.cayley_conj_first_err	First-order bound ‖V(Y)†V(X) − I‖ ≤ 2ε for Cayley conjugation of nearby chart points.
+11,18	Section 4.1	ProgMeas.cayley_conj_linear_err	Second-order bound ‖V(Y)†V(X) − (I + 2(X − Y))‖ ≤ 4Mε for Cayley conjugation.
+11,18	Section 4.1	ProgMeas.unitary_pow_linear_err	Bound ‖R^n − (I + nA)‖ ≤ n b + n² a² for the n-th power of a near-identity unitary.
+12,18	Section 4.2	ProgMeas.probe_prob_approx	Single-coordinate interferometric probe probability approximation at one zoom stage.
+12,18	Section 4.2	ProgMeas.bernoulli_hoeffding	Elementary Bernoulli Hoeffding tail inequality for repeated binary probes.
+12,18	Section 4.2	ProgMeas.stepCoord_sound	Soundness of the three-way empirical-frequency coordinate update rule.
+13,18	Proposition 11	ProgMeas.adaptive_decoder_exists	Self-contained L-stage adaptive zoom-in circuit using ≤ 1 + 2 q C_rep 2^L queries to distinguish (2^{L−2})^q projective measurements with ideal success ≥ 3/4.
+13,18	Theorem 1(a)	ProgMeas.universal_lower_bound	Universal lower bound D ≥ c δ^{-q/2} for arbitrary mixed programs.
+14,18	Lemma 12	ProgMeas.chartU_taylor2	Zero-series second-order Sylvester Taylor expansion of the unitary chart U(X) = √(I + X²) + X.
+14,18	Proposition 13	ProgMeas.local_chart_surjective	Explicit polar-decomposition local surjectivity of U(X) onto a Frobenius neighborhood in IsProjMeas r.
+14,18	Proposition 13	ProgMeas.isCompact_isProjMeas	Compactness of the complex flag manifold of rank-r projective measurements.
+14,18	Proposition 13	ProgMeas.projMeas_finite_atlas	Existence of a finite chart atlas covering IsProjMeas r with bounded Frobenius coordinates.
+15,18	Theorem 1(b)	ProgMeas.chart_rounding_frob_bound	Coordinatewise randomized rounding cancels first-order terms, yielding Frobenius error ≤ 42 q h².
+15,18	Theorem 1(b)	ProgMeas.universal_classical_upper_bound	Universal upper bound D ≤ C δ^{-q/2} with every program state classical (diagonal).
+15,18	Theorem 1(b)	ProgMeas.universal_upper_bound	Universal upper bound D ≤ C δ^{-q/2}, the corollary of the classical statement for arbitrary program states.
+16,18	Lemma 14	ProgMeas.binary_povm_convex_proj	Spectral threshold convex decomposition of any binary POVM into at most d + 1 rank-(k, d−k) projective measurements.
+16,18	Theorem 4	ProgMeas.binary_povm_classical_upper_bound	Universal upper bound D ≤ C δ^{-⌊d²/4⌋} for all binary POVMs with every program state classical (diagonal).
+16,18	Theorem 4	ProgMeas.binary_povm_upper_bound	Universal upper bound D ≤ C δ^{-⌊d²/4⌋} for all binary POVMs via direct sum over ranks.
+16,18	Theorem 4	ProgMeas.binary_povm_lower_bound	Matching lower bound D ≥ c δ^{-⌊d²/4⌋} for all binary POVMs via balanced Grassmannian subfamily.

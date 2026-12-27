@@ -1,0 +1,82 @@
+\head{09}{Inferring order from incomplete assumptions}
+\sub{What binary records can recover}
+Let $\mathcal S$ be a family of marked subsets of a finite event set. Define $i\le j$ if every set marking $j$ also marks $i$. This is a preorder. Identifying events always marked together makes it a partial order. If $\mathcal S$ contains the empty and full sets and is closed under unions and intersections, it equals exactly the downsets of this order. Indeed the intersection of all records containing $j$ gives its principal downset. Unions give every downset. The converse is immediate. This is the classical representation by a family of sets.
+
+For separated events, $i$ immediately precedes $j$ precisely when, holding all other marks fixed, $00,10,11$ occur and $01$ is globally forbidden. A third intermediate event would have to change across these configurations. Conversely remove $i,j$ from the principal downset of $j$ and reinsert them in order. For incomparable events take the union of their strict pasts. All four corners are then available. These local tests assume the full downset family. Branching paths that exclude each other need not satisfy union closure.
+
+\sub{Which way does a bit point?}
+Suppose both uniform extremes are supported. Reversing the meaning of the bits on a subset $F$ leaves both extremes possible precisely if $F$ and its complement occur. Comparable events must be flipped together, since one of the two configurations would otherwise violate the implication. With full downset support any union of connected components of the comparability graph works. Thus on a connected component one trusted polarity suffices to orient the rest. With no such calibration both global reversals are consistent with the extremes.
+
+\sub{What symmetry prevents}
+If a relabelling preserves every part of the supplied data, an equivariant extraction rule must preserve the resulting order. An event and another in the same finite orbit cannot be strictly comparable under that relabelling. Iterating the comparison would produce a strict cycle.
+
+For two proposed orientations with equal prior probabilities and observation laws $p,q$, the optimal success probability is $(1+\tv(p,q))/2$. Select the larger likelihood at each observed value and sum. If the observation laws are identical, even a randomized decoder achieves only one half. This is a discrimination bound on the stated data. It does not preclude a branch record that changes those laws.
+
+\take{Record inclusion can reconstruct a dependency order under explicit support assumptions. The time at which a record was written and its causal role require additional tests.}
+
+\head{10}{Recovering all compatible orders}
+\sub{An algorithm using only observable probabilities}
+Give each laboratory an independent setting and a recorded outcome. Call $D$ autonomous when its full joint marginal is independent of settings outside it. The empty and full sets are autonomous. If $D,F$ are autonomous then $D\cap F$ is autonomous. For two setting vectors agreeing there, splice the first on $D$ to the second on its complement. The intermediate experiment preserves the first marginal on $D$ and the second on $F$, so the two intersection marginals agree.
+
+A compatible total order exists exactly when the full set can reach the empty set by deleting one site at a time through autonomous sets. Read the deletions backwards. Intersection closure makes the following rule exact.
+
+\take{\textbf{Greedy elimination.} Remove any site whose removal preserves autonomy. Stalling before reaching the empty set proves that no common order exists. If a common order exists, keeping $j$ and removing every other removable site until stuck leaves exactly $j$ and the sites that must precede it.}
+
+\textbf{Proof.} Intersect a complete deletion sequence with any autonomous set $D$, dropping repeats. This gives a complete sequence below $D$. Thus every reachable autonomous set extends to an order. If removal stalls at $D$ while retaining $j$, intersect $D$ with any sequence ending at a reachable set $F$ containing $j$. No strict step is possible, so $D=D\cap F$. Conversely $D$ itself occurs as a prefix. This proves necessity and sufficiency, including when raw autonomous sets are not reachable.
+
+\sub{Why pairwise tests can fail}
+Let the outputs at $A,B$ be individually fair bits. Their exclusive OR equals the freely chosen bit of $C$. A single receiver learns nothing about $C$. Jointly $A,B$ identify its choice. Any total order is allowed except those with $C$ last. No pair has a mandatory direction. Consequently these compatible orders cannot be the linear extensions of any single partial order. Section 5 of the other note obtains a simpler pair criterion only because its carrier can actively probe every co-visited pair.
+
+\sub{Combinatorial characterization}
+For a finite intersection-closed family containing both extremes, every excluded set $D$ has an element $i\notin D$ belonging to all allowed supersets of $D$. The implication $D\Rightarrow i$ excludes it without excluding any allowed set. All the admissible sets are therefore the models of such implications. A candidate order passes exactly when each conclusion $i$ occurs before the last element of its premise. The accessible deleted sets form a union-closed family admitting stepwise removal, the usual antimatroid structure when a complete sequence exists.
+
+\head{11}{Every such constraint has a classical model}
+\sub{An explicit process}
+For each nonempty premise $U$ with conclusion $i\notin U$, choose positive coefficients $\epsilon_{Ui}$ summing to less than one. Use two qubit ports per site. Call the first input and the second output provisionally and put
+\[
+ W=2^{-n}\left(I+\sum_{U\Rightarrow i}\epsilon_{Ui}
+ Z_{i,1}Z_{i,2}\prod_{u\in U} Z_{u,1}\right).
+\]
+Here $Z$ is the usual Pauli operator. Positivity follows from the norm bound. Each nonconstant term vanishes on every product of trace-preserving channels because at a premise site the term touches only the input. Thus $W$ is normalized. The state $W/2^n$ is diagonal and commutes with the additive number operator. Each two-port laboratory is locally maximally mixed.
+
+A prefix $D$ containing the whole premise but missing the conclusion fails autonomy. Vary the channel at $i$ with a perturbation proportional to $Z_{i,1}Z_{i,2}$, and measure the product of the input signs of $U$. Orthogonality of Pauli terms isolates the coefficient. Conversely each term with a premise site outside $D$ is killed when summing over outside outcomes, and any other term satisfying the implication lies wholly within $D$. Hence the autonomy family is exactly the chosen family. This supplies a realization even for joint effects invisible in all single-site receivers.
+
+\sub{Removing the provisional port names}
+In any nonidentity product term, the latest touched site must be touched on just its designated input. To infer whether a given ranking admits a consistent assignment, examine each site $i$ and every pair of terms touching opposite ports there, allowing the same term twice. Some other site in the union of the two supports must be later than $i$. Otherwise both ports would have to be its input. Conversely this condition makes all terms for which $i$ is latest demand the same port. Assign that port and choose an arbitrary input at unconstrained sites.
+
+For the displayed construction the conclusion touches both ports. Thus no port naming can rescue a failed ranking. Naming every first port as input realizes every passing ranking. The directional constraints can be made arbitrarily weak by reducing the coefficients, which rules out exact inference from finite-precision data without a margin.
+
+\take{These models deliberately encode constraints into a distribution. They demonstrate how much order can be present in equilibrium correlations, and how little that fact alone tells us about why a particular order occurs. An experimenter still needs a justified process interpretation.}
+
+\head{12}{A reciprocity test for stationary responses}
+\sub{When probes are conjugate to their controls}
+Let $H(x)$ and $\rho(x)$ be smooth finite-dimensional Hermitian and density matrices on a parameter patch, $[H,\rho]=0$. Use $X_u=\partial_u H$ as the probe conjugate to control $u$. Put $C_{uv}=\tr[(\partial_u\rho)X_v]$. The derivative of the measured mean also contains $\tr(\rho\,\partial_u\partial_v H)$, which cancels in the skew part. On a patch of constant multiplicities let $P_j$ be the smooth projections for the $s$ distinct eigenvalues $p_j$ of $\rho$, and put $E_j=\tr(P_j H)$.
+
+Since $H$ preserves each $P_j$ and the derivative of a projector is off diagonal relative to that projector, $\tr[(\partial_uP_j)H]=0$. Thus $\tr(\rho\,dH)=\sum_j p_j\,dE_j$, and
+\[
+ C_{uv}-C_{vu}=\sum_j(\partial_u p_j\,\partial_v E_j-\partial_v p_j\,\partial_u E_j),
+ \qquad \operatorname{rank}(C-C^{\mathsf T})\le 2(s-1).
+\]
+The rank follows from $\sum_j \operatorname{rank}(P_j)\,dp_j=0$. With fixed populations the responses are reciprocal, including any smooth pure eigenstate even through an energy degeneracy. At fixed temperature the Gibbs case is reciprocal because the one-form is the derivative of free energy. No choice of asymmetric geometry changes this statement.
+
+\sub{The rank is attainable by programming population changes}
+Take $m$ pairs of bits $A_i,B_i$ with local number probes, controls $x_i,y_i$ multiplying those probes, and a diagonal Hamiltonian. Let $A$ be uniformly mixed. Partition $B$ strings into group zero (all zero) and groups $i$ according to the first one. Put mass $w_i$ uniformly within group $i$. The columns of the matrix $D$ of conditional mean $B$ numbers for nonzero groups have zeros before $i$, one at $i$ and halves thereafter. Thus $D$ is invertible.
+
+Set $w=w^*+D^{-1}x$ for the nonzero groups and let group zero take the remaining mass. Choose $w^*$ giving all positive and distinct per-string probabilities near zero. Then $s=m+1$, $\langle n_A\rangle$ is constant and $\langle n_B\rangle=Dw^*+x$. The skew rank is $2m$. This example explicitly supplies the population response. It can imitate directional effects in a static family.
+
+\take{The route model compares record observables to program settings. They are not pairs of conjugate probes. This is why its one-way responses are consistent with reciprocity. Neither argument excludes a retarded dynamical response.}
+
+\head{13}{Review guide and provenance}
+\sub{Nearest conceptual precedents}
+\textbf{Process matrices.} \doi{10.1038/ncomms2076}{Oreshkov, Costa and Brukner} introduced a framework without a prior global order. \ar{1506.05449}{Oreshkov and Giarmatzi}, especially Proposition 3.2, give conditions on operator expansions and causal compatibility. \ar{1704.00800}{Giarmatzi and Costa} use causal discovery by elimination. \ar{2603.12283}{Ferradini, Mazzola and Vilasini} relate direction-agnostic tensor networks and operational signalling. Our normalization tests cover all local trace-preserving channels without a successful postselection condition.
+
+\textbf{Records and structure.} The representation of orders by downsets is classical. See Birkhoff, \doi{10.1215/S0012-7094-37-00334-X}{Rings of sets}, and \ar{1508.05465}{Yoshikawa, Hirai and Makino} on antimatroids and Horn rules. \ar{1811.05485}{Cotler et al.} analyze quantum causal influence including joint targets. \ar{2007.00513}{Dias} relates time to correlations among events. None of these broad ideas is claimed here as an original discovery.
+
+\textbf{Static response.} Spectral decompositions of the energy differential are standard, for example in \ar{quant-ph/0508161}{Kieu}. Section 12 groups equal populations to make the rank bound explicit. It assumes smoothness on the patch, not a prescribed relaxation law.
+
+\sub{Where the manuscript is most vulnerable}
+Check the normalization convention, the single-defect block reconstruction in Section 3, the trace-norm estimates of Sections 7--8 and the operational interpretation of the boundary in Section 6. The stability estimates are a separate extension. The exact optimizer proof does not rely on them. The feedback-edge result assumes a fixed wire orientation. The ring optimizer theorem explicitly optimizes over the two possible input assignments at every site.
+
+\textbf{Verification.} The companion Lean files cover binary parity, scalar defect counts, order and port logic, greedy elimination and symmetry. They assume the corresponding operator reductions. Python tests cover finite examples of the residue law, cut witnesses, polarized examples, and small order tests. These computational checks do not prove the general operator claims. No comprehensive priority review or human peer review has been completed.
+
+\take{\textbf{What the original clock state determines.} Energy and local symmetries can constrain the choice of a generator. A normalized process over all those same sharp-charge ports is impossible here. An observed boundary supplies specific information that resolves the direction of a remaining chain. The model leaves open why any boundary should be preferred.}

@@ -1,0 +1,25 @@
+16 positive integer rows checked. Ring splitting 0.0243603959539987506051
+Preparation gap 0.133801737491  norm 5.917285993094  ratio 0.022612011258
+Six ticks require norm > 5.386605304, or > 2.693302652 centered
+d=2  full matrix 576  threshold 0.182063375  unit surplus 0.109441342
+d=3  full matrix 1944  threshold 0.364126751  unit surplus 0.085080946
+Unit coupling, strictly positive surplus. A dash means no bank with d >= 2.
+sites   splitting         ceiling   interval
+ring  3 0.20871215252208       1   -
+ring  4 0.08503130474471       2   36.946307
+ring  5 0.04280187367590       4   36.699242
+ring  6 0.02436039595400       6   42.987706
+ring  7 0.01502730569321       9   46.457543
+ring  8 0.00981766607576      14   45.713406
+ring  9 0.00669874902540      20   46.898199
+ring 10 0.00473020654897      29   45.803827
+ring 12 0.00255367825821      53   46.423494
+ring 16 0.00093007699334     144   46.913569
+ring 24 0.00020906058482     641   46.886701
+n= 32  d/n^4=0.0018272  interval=46.951280
+n= 48  d/n^4=0.0017501  interval=46.957312
+n= 64  d/n^4=0.0017224  interval=46.958802
+n= 96  d/n^4=0.0017031  interval=46.958873
+n=128  d/n^4=0.0016969  interval=46.958836
+Limits d/n^4=0.0016946  interval=46.958922  with surplus > 0.01: 50.751996
+PASS: crossover, resource calibration, six-site cutoff and sampling intervals

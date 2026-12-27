@@ -1,0 +1,666 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=.9in,right=.9in,top=.94in,bottom=.92in,headheight=15pt,headsep=15pt,footskip=30pt]{geometry}
+\usepackage{fix-cm,amsmath,amssymb,booktabs,graphicx,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{142F42}\definecolor{green}{HTML}{086D63}
+\definecolor{red}{HTML}{A44520}\definecolor{mist}{HTML}{EFF6F5}
+\definecolor{slate}{HTML}{486176}
+\hypersetup{colorlinks=true,urlcolor=green,linkcolor=green,pdftitle={Can observers intervene inside a stationary universe?},pdfauthor={Quantum clock networks | Research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{green}QUANTUM CLOCK NETWORKS\quad / \quad INTERNAL INTERVENTIONS}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}18 DEC 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}WORKING PAPER\quad $\cdot$\quad FOR INDEPENDENT REVIEW}
+\fancyfoot[R]{\sffamily\bfseries\color{green}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.3pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.22}
+\newcommand{\page}[2]{\clearpage\pdfbookmark[0]{#2}{p#1}{\sffamily\bfseries\color{green}\small #1 \quad\textcolor{slate}{/}\quad}\textsf{\LARGE\bfseries #2}\par\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\fontsize{13.1}{15}\selectfont\bfseries\color{green}#1}\par\nobreak}
+\newcommand{\smallnote}[1]{\par{\small\color{slate}#1\par}}
+\newcommand{\boxtext}[1]{\par\vspace{2pt}\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\ket}[1]{|#1\rangle}\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\pr}[1]{|#1\rangle\langle #1|}\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\TV}{\operatorname{TV}}\newcommand{\pa}{\operatorname{pa}}
+\newcommand{\OR}{\mathsf{R}}\newcommand{\on}{\mathsf{1}}\newcommand{\off}{\mathsf{0}}
+\newcommand{\E}{\mathbb E}\newcommand{\K}{\mathcal K}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\chk}[1]{\smallnote{\textbf{Verification.} #1}}
+\begin{document}\color{ink}\raggedbottom
+\pdfbookmark[0]{Main finding}{start}
+{\fontsize{26}{29}\selectfont\sffamily\bfseries Can observers intervene inside\\a stationary universe?\par}
+{\sffamily\large\color{green}What independent physical choices can tell us about time\par}
+Imagine two laboratories in a universe described by one unchanging quantum state. Both have switches. Both leave records. If one switch reads 1, how can we tell whether it made something happen elsewhere, or whether both readings merely inherited the same bit?
+
+\boxtext{\textbf{The answer depends on what is given.} Even the complete wavefunction can leave the answer ambiguous. With the local laws, we can sometimes identify a switch, prove its alternatives are independently represented, and calculate exactly what would differ if one local preparation changed. These tests require no ordering of the laboratories.}
+\sub{The most revealing example}
+Give every site three possible policies. It can send zero, send one, or relay a one if any neighbor it listens to sends one. Allow errors. Initially let even circular dependencies compete. In this model a working feedback loop supplies extra self-consistent records. That changes the relative frequencies of the policies themselves.
+\begin{center}\includegraphics[width=.94\linewidth]{contacts.pdf}\end{center}
+\smallnote{In the noise-free all-relay example, a site with no input sends zero. The loop also sustains a one with no source. The proof on pp.~7--9 allows errors and a hidden mixture of wirings.}
+
+\textbf{The result.} For this family, independent settings at their locally specified odds are equivalent to zero weight on cyclic wiring. Different records can support opposite directions for the same pair. A second construction implements noncommuting quantum operations. A third puts the controller itself into a spin model with no clock (pp.~22--27).
+
+\textbf{Boundary of the claim.} These are existence and identification results for specified classes of stationary laws. They do not derive the laws, the tensor factors, human volition, a unique cosmic arrow or the origin of spacetime. Nothing here requires an observer to initiate the universe.
+\smallnote{Private research draft for Jason. Substantial mathematical development, writing, formalization and numerical checks by OpenAI's ChatGPT. Priority is unestablished.}
+
+\renewcommand{\normalsize}{\fontsize{11.9}{14.8}\selectfont}\normalsize
+\page{01}{What an intervention would have to mean}
+\textbf{Stationary} here means a state satisfying $H\Psi=0$ for a time-independent positive operator. Every positive term annihilates it individually, a property called frustration freedom. We use the Born rule. We assign no physical time to diagonalizing $H$.
+
+\sub{Three tests for a physical switch}
+\textbf{1. Independent alternatives.} A local device has a readable setting. The single state supports every combination of settings with the product probabilities predicted by the devices' local preparations. An observer can use a policy that responds to incoming information. Independence is required of the private random seed or policy index. The action produced after seeing data may depend on those data.
+
+\textbf{2. Local replacement.} Replace only the source term for that device by one that fixes the chosen alternative. A new solution exists without adjusting any other law. The normalized branch of the original solution gives the same state as the solution of the changed constraint. Our main theorem also handles coherent changes of preparation.
+
+\textbf{3. Efficacy.} For some alternatives an accessible record elsewhere has different probabilities. Tests 1 and 2 alone also admit an unplugged switch. A later calculation tests for a directed effect while counting all records, including idle devices.
+\sub{A stronger demand is impossible}
+Let $A,B$ be disjoint registers in a fixed state $\rho$. An ordinary deterministic operation $\mathcal E_A$ preserving trace cannot change any measurement $M_B$ by itself. The adjoint obeys $\mathcal E_A^*(I_A)=I_A$, hence
+\[
+ \tr[(I\otimes M_B)(\mathcal E_A\otimes{\rm id})(\rho)]
+ =\tr[(I\otimes M_B)\rho].
+\]
+This remains true for an apparatus with private auxiliary registers and a discarded outcome. A selected outcome can change a conditional distribution. That fact alone does not establish causal influence.
+
+\boxtext{The physical alternatives below coexist inside one state. The changed local term defines the counterfactual against which we test them. An inhabitant gets no operation that overwrites an already complete universe or chooses which branch becomes real.}
+
+\sub{Which ordering assumptions remain?}
+No pair of observers is assigned an earlier and a later time by the general test. In the first example we allow cyclic dependence. In the second, local records distinguish completed and ready states. That distinction supplies a direction of record formation. It is important to separate it from an ordering of observers.
+
+\page{02}{The same state can hide different answers}
+\textbf{Proposition 1.} Two finite stationary models can have identical unique ground vectors, the same setting and readout registers, and different responses to precisely the same local source replacement. Full state tomography cannot settle the question in general.
+\sub{An explicit pair}
+Use one binary clock, one switch and a target qubit. Write $\ket{\pm}=(\ket0\pm\ket1)/\sqrt2$ and $\ket{\Phi_\pm}=(\ket{00}\pm\ket{11})/\sqrt2$. Pick any unitary extensions of the isometries
+\[
+ U_\theta\ket{+,0}=\ket{\Phi_+},\qquad
+ U_\theta\ket{-,0}=e^{i\theta}\ket{\Phi_-}.
+\]
+For clock amplitudes $(v_0,v_1)$ impose the positive energy
+\[
+ \tfrac12\|v_1-U_\theta v_0\|^2+
+ \|(I-\pr\chi)_{\rm switch}v_0\|^2+
+ \|(I-\pr0)_{\rm target}v_0\|^2 .
+\]
+Zero energy fixes $v_0$ up to scale, then fixes $v_1$. For $\chi=+$ every $\theta$ gives exactly
+\[
+ \ket{\Psi}=(\ket0\ket{+,0}+\ket1\ket{\Phi_+})/\sqrt2 .
+\]
+Setting the source locally to $\ket x$ instead gives the clock-one probability of target one
+\[
+ \Pr(1\mid {\rm clock}=1,\ {\rm force}\ x)
+   =\tfrac12[1-(-1)^x\cos\theta].
+\]
+Thus $\theta=0$ gives perfect transmission and $\theta=\pi/2$ gives no change. Including clock-zero outcomes halves the contrast. No measurement on the natural state distinguishes the two laws.
+
+\sub{What can be inferred}
+At $\theta=0$ the switch value read in the natural state agrees with local replacement. At $\pi/2$ conditioning on the completed switch still predicts the target perfectly, and that prediction is wrong for the forced experiment. The distinction survives access to all quantum coherences in the natural state. The missing information concerns what a constraint does on other inputs.
+
+\boxtext{We will therefore use the local Hamiltonian and a proposed decomposition into physical regions. If the stationary universe means the wavefunction alone with no such information, Proposition 1 answers the question negatively.}
+\chk{\texttt{Coherence.lean} verifies the two-amplitude phase calculation and response contrast. The unitary extension and ground-state argument are analytic.}
+
+\page{03}{A test using only stationary constraints}
+Take distinct private registers $P_i$ of dimensions $d_i$ and remaining degrees of freedom $B$. A local projection $R_i$ on $B$ marks when a source term acts. Different $R_i$ need not fire together. They need not define a time coordinate. Consider
+\[
+ H(\chi)=H_c+\sum_i R_i\otimes(I-\pr{\chi_i})_{P_i},\quad
+ H_c=\sum_a h_a,\quad h_a\ge0,\quad \K=\ker H_c .
+\]
+Identities are implicit. The common part stays fixed across local replacements. Let $\Psi$ be a normalized zero-energy vector of $H(\chi)$. Choose candidate one-dimensional setting projections $Q_{ix}=\pr{x}_i$ forming a basis measurement at each site. Write $\pi_i(x)=|\langle x|\chi_i\rangle|^2>0$. Fix phases so these amplitudes are positive. For a subset $S$ let $Q_{S,x}=\prod_{i\in S}Q_{ix_i}$.
+
+\sub{Theorem 2 \quad Local tests give a full family of controls}
+Let $T_a$ be the private registers touched by $h_a$. Let $P$ project onto $\K$. Assume
+\begin{align*}
+ &h_a Q_{T_a,x}\Psi=0 &&\text{for every term and local assignment},\\
+ &P R_i P=r_i P,\quad r_i>0 &&\text{for each site},\\
+ &\dim\K\le D=\prod_i d_i . &&
+\end{align*}
+Then every partial setting mask has squared norm $\prod_{i\in S}\pi_i(x_i)$. In fact $\dim\K=D$ and an isometry $V:\bigotimes_i P_i\longrightarrow\K$ identifies the unique normalized solution up to phase for \emph{every} choice of pure source vectors $\phi_i$ as follows.
+\[
+ \Psi(\phi)=V\bigotimes_i\ket{\phi_i},\qquad
+ \frac{Q_{S,x}\Psi}{\|Q_{S,x}\Psi\|}=
+ \Psi(\phi_i=\ket{x_i}\ \text{on }S,\ \phi_j=\chi_j\ \text{elsewhere}).
+\]
+
+The first condition is a local zero-energy test. The second says the chance the source is ready is independent of the common solution. It concerns a whole subspace. The dimension bound excludes additional silent solutions. These last two are global checks in general. If at most $k$ private registers occur in a term, testing its masks requires at most $d_{\max}^k$ settings.
+
+\boxtext{The proof requires no time index, interaction graph, open intervention port or assumed product distribution of measured settings. The private factors and locally replaceable preparation terms are real assumptions. The spectral test on p.~22 dispenses with designated preparation terms.}
+
+\page{04}{Proof and discovery of the setting basis}
+\textbf{Step 1.} Sum local tests over unspecified entries of $T_a$ and commute all outside filters past $h_a$. Thus every partial mask $z=Q_{S,x}\Psi$ lies in $\K$. Conversely this closure implies the local tests.
+
+\textbf{Step 2.} For $i\notin S$, $R_i z$ factors through $\chi_i$ by the original pin. For any $x_i$,
+\[
+ r_i\|Q_{ix_i}z\|^2=\|R_i Q_{ix_i}z\|^2
+ =\pi_i(x_i)\|R_i z\|^2=\pi_i(x_i)r_i\|z\|^2 .
+\]
+Cancel $r_i$. Iteration proves independence. The $D$ full masks are orthogonal and nonzero, so their normalized vectors $V\ket{x}$ form a basis of $\K$.
+
+\textbf{Step 3.} Hold $x_{-i}$ fixed. The pin and the phase convention give
+\[
+ R_i V\ket{x_i,x_{-i}}=\sqrt{r_i}\ket{x_i}\ket{u_{i,x_{-i}}},
+\]
+where the unit vector $u$ is the same for all $x_i$. Indeed projecting $R_iQ_{-i,x}\Psi$ onto $x_i$ produces the amplitude $\sqrt{\pi_i(x_i)}$ which cancels on normalization. Different $x_{-i}$ have orthogonal private labels. For any matrix $M_i$,
+\[
+ V^\dagger R_i M_i V=r_i(M_i\otimes I_{-i}).
+\]
+Compress all changed pins to $\K$. Their common kernel is the product ray of the requested $\phi_i$. Positivity lifts that ray to an actual zero of each term. Expanding $V(\bigotimes_i\ket{\chi_i})$ proves the mask formula. \hfill$\square$
+
+\sub{Discovering a binary observable}
+For one qubit use Pauli matrices $\sigma_\alpha$ and form the real, positive semidefinite matrix
+\[
+ G_{\alpha\beta}=\operatorname{Re}\langle\sigma_\alpha\Psi|H_c|\sigma_\beta\Psi\rangle .
+\]
+A unit vector $u$ gives both masks $(I\pm u\cdot\sigma)/2$ in $\K$ exactly when $Gu=0$. This follows by summing their energies, which gives $u^TGu/2$. Nullity one recovers the axis up to interchanging names. Nullity zero rules out a sharp switch satisfying this closure test on this qubit. If no term meets two private registers, these single-site tests suffice. Otherwise joint tests remain necessary.
+\chk{\texttt{Locality}, \texttt{Calibration}, \texttt{Certification} and \texttt{Coherence} verify the mask, mass, forced-ray and coordinate arguments. Compression and the Pauli calculation are proved here.}
+
+\page{05}{How false positives arise}
+\sub{Single-site tests can all pass and a joint test fail}
+With two private qubits let $U=I-2\pr{--}$ and
+\[
+ Vz=(\ket0 z+\ket1 Uz)/\sqrt2,\quad H_c=I-VV^\dagger,\quad
+ R_1=R_2=\pr0_{\rm clock}.
+\]
+Both source pins prepare $+$. The common space has dimension four and readiness $1/2$. The reference solution $V\ket{++}$ and both single-site computational masks pass the tests because the other qubit is still $+$. But the mask onto $00$ has energy $1/16$ before normalization. Its component along $--$ sees the sign change. Thus no test of single choices alone suffices for general two-source constraints.
+
+\sub{Every mask can pass and choices still be correlated}
+Instead use $V\ket x=\ket x(c_x\ket0+\sqrt{1-c_x^2}\ket1)$ with $c=(1/2,1,1,1/2)$ in binary order. Keep the same $H_c$ formula and both ready pins. Every mask preserves $\K$. The ready part requires the coefficient of $V\ket x$ to be proportional to $1/c_x$. The unique solution therefore gives
+\[
+  (\Pr(00),\Pr(01),\Pr(10),\Pr(11))=(0.4,0.1,0.1,0.4),
+\]
+so each bit looks fair. Forcing the first bit to one now makes the second one with probability $0.8$. The projected branches solve the corresponding changed constraints, yet these sources fail the independence test. Their ready weights depend on the settings.
+
+\sub{The weakest exact calibration test for the masses}
+Assume mask closure and that no nonzero common vector is invisible to $R_i$. With $z$ any other-site mask and $Q=Q_{ix}$, require
+\[
+ \|R_iQz\|^2\|z\|^2=\|R_iz\|^2\|Qz\|^2 .
+\]
+This is necessary and sufficient for the product mass formula. Substitute the ready pin equality from Step 2 and cancel when $z\ne0$. It allows readiness to depend on other sites. The full scalar compression in Theorem 2 is stronger and yields the coherent family.
+\chk{\texttt{Calibration.joint\_iff\_invariant} proves the equivalence. \texttt{quantum.py} constructs both failures explicitly.}
+
+\page{06}{An order test that admits loops initially}
+Take $n$ sites with private policies $s_i\in\{\off,\on,\OR\}$, a binary activity flag $e_i$ and a bit $b_i$. A hidden configuration $g$ gives each site a set $N_i(g)$ of other bits to which it responds. Reciprocal dependence is allowed. No ranking or acyclicity is imposed. The letter $\OR$ denotes logical OR, true if at least one listed bit is true. Define
+\[
+ f_i(\off,b)=0,\quad f_i(\on,b)=1,\quad
+ f_i(\OR,b)=\bigvee_{j\in N_i(g)} b_j,\qquad \bigvee\varnothing=0.
+\]
+The locally favored value is $e_i f_i$. The factor $K_i$ is $1-\epsilon$ for a match with $b_i$ and $\epsilon$ otherwise, where $0<\epsilon<1/2$. Let $\ell(1)=\lambda=1-\ell(0)$ with $0<\lambda<1$, and let $\mu$ be a normalized prior on hidden configurations. Define
+\[
+ w_s(g,e,b)=\mu(g)\prod_i \ell(e_i)K_i(b_i\mid s_i,e_i,b,g),
+ \quad Z_s=\sum_{g,e,b}w_s,\qquad \pi(s)=\prod_i\pi_i(s_i).
+\]
+Use one normalized pure state with computational amplitudes proportional to $\sqrt{\pi(s)w_s(g,e,b)}$. There is one global normalization. Normalizing each policy separately would erase precisely the effect under investigation.
+
+\sub{A Hamiltonian that produces these amplitudes}
+For a local realization take $g$ to consist of finite, independent hidden spins with positive weights, and each $N_i$ to depend on nearby spins. A single hidden bit suffices for the two-site examples. For each nonpolicy variable $t$ and fixed surroundings, put in $H_c$ the projector orthogonal to the unit vector with entries proportional to $\sqrt{w_s(t,\text{rest})}$. Group contexts as a block-diagonal local term. Only factors touching $t$ are needed because all others cancel in ratios.
+
+Positivity connects all single-variable changes at fixed $s$. Thus zero energy fixes all amplitude ratios in that sector. The common space has one normalized ray per fixed policy string. Add the source terms of Theorem 2 with $R_i=[e_i=0]$ and $\chi_i=\sum_x\sqrt{\pi_i(x)}\ket x$. When $e_i=0$, the weights ignore $s_i$, so these terms fix the relative amplitudes between sectors, including for arbitrary replacement vectors by the same argument. This proves uniqueness directly even in the cyclic case.
+\smallnote{For arbitrary finite $\mu$, take $g$ as one register restricted to its positive support and allow every change of that register. A nonlocal prior may require nonlocal terms or additional variables. These stationary amplitudes encode classical record probabilities in a quantum ground state.}
+
+\page{07}{Independent switches rule out active loops}
+Let $G_g$ have edge $j\to i$ for $j\in N_i(g)$. Put $q=\lambda(1-2\epsilon)>0$. Let $F$ mean all relay and $O$ all zero. The policy law is $P(s)=\pi(s)Z_s/\sum_t\pi(t)Z_t$.
+\sub{Theorem 3 \quad Equivalent tests in this family}
+For positive local policy weights, the following conditions are equivalent.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Every $G_g$ of positive prior weight has no directed cycle.
+\item All source readiness projections compress to $(1-\lambda)I$ on the common space.
+\item The policies have joint law $\pi$. Even mutual independence with unspecified marginals suffices here.
+\item The single odds contrast $D=P(F)\pi(O)/[P(O)\pi(F)]-1$ vanishes.
+\end{enumerate}
+In fact, writing $\mu_{\rm cyc}$ for the prior weight of cyclic graphs,
+\[
+ \boxed{\quad D=Z_F-1\ \ge\ q^n\mu_{\rm cyc}.\quad}
+\]
+A single directed ring attains the coefficient. The contrast can be measured using setting frequencies alone once the local odds are known.
+
+\textbf{Proof.} On an acyclic graph the sum over $b$ is one at fixed $s,e,g$. Repeatedly sum out a vertex with no successors, using normalization of its own factor. Each common basis vector then has readiness $1-\lambda$. Off-diagonal terms vanish by policy labels. This gives 1 to 2. All policy projections preserve the common space, so Theorem 2 gives 2 to 3. A single departure from $O$ leaves at most one responsive vertex and no self-edge, so $Z_O=Z_{\rm single}=1$. Under independence each marginal odds ratio to zero therefore equals its local ratio. This gives the full product and 3 to 4.
+
+For the converse, sum out the activities. At an all-relay site the law is a mixture of deterministic OR, constant one and constant zero, with weights $q,\epsilon,1-\epsilon-q$. Expanding the product, the partition sum is the expected number of solutions. Each realization has at least one. Set to one precisely the forced ones and everything reached from them through relays. If every site relays and there is a directed cycle, both zero and the descendants of that cycle solve the equations. That event costs $q^n$. No deficits can cancel its surplus. On a ring any constant breaks the loop and all relay gives exactly two solutions. \hfill$\square$
+\chk{\texttt{Disjunction.lean} proves the fixed-point criterion and counts. \texttt{Noise.lean} checks the probabilistic bound, observable contrast and ring equality.}
+
+\page{08}{Localizing a hidden loop without seeing it}
+For a subset $S$, set exactly those sites to relay and all others to zero. Define $D(S)$ by the same odds ratio against $O$. It equals $Z_S-1$. Denote by $P_g(T)$ the union of input neighbors of sites in $T$. Write $q_i=q\,1_{i\in S}$ and $r_i'=1-\epsilon-q_i$.
+
+\sub{Theorem 4 \quad Positive expansion}
+For each wiring, with its partition denoted by $Z_{g,S}$,
+\[
+ Z_{g,S}=\sum_{\substack{T\subseteq S\\T\subseteq P_g(T)}}
+       q^{|T|}\prod_{j\in P_g(T)\setminus T}r_j'.
+\]
+The empty term is one. All other terms are positive. A nonempty set contributes precisely when every member has a successor inside the set. Following successors in a finite set produces a directed cycle. The vertices of any cycle themselves contribute.
+
+\textbf{Proof.} Set $y_i=1-b_i$ and let $\operatorname{Ber}_r(y)$ give mass $r$ to one. The exact site factor after summing activity is
+\[
+ \operatorname{Ber}_{r_i'}(y_i)+q_i(2y_i-1)\prod_{j\in N_i(g)}y_j .
+\]
+Expand by the set $T$ of second terms. Repeated binary factors collapse since $y^k=y$ for $k>0$. A selected bit without a selected successor sums to zero. A selected bit with a selected successor gives $q_i$. An unselected parent gives $r_i'$, and every remaining bit sums to one. \hfill$\square$
+
+\textbf{Consequences.} $D(S)>0$ exactly when some positive-weight wiring has a cycle in $S$. Consequently the \emph{minimal} positive sets are identifiable even after hiding the wiring. For a minimal such set,
+\[
+ D(S)=q^{|S|}\E_\mu\!\left[1_{\{G_g[S]\ {\rm cyclic}\}}
+                     (1-\epsilon)^{|P_g(S)\setminus S|}\right].
+\]
+This recovers the participating sites, not a unique sequence or external neighborhood. For a graph with shortest cycle length $k$, the all-relay excess is at least $q^k(1-\epsilon)^{n-k}$. Let the cycle relay and require no constant ones outside it. Then at least two fixed points coexist. This bound improves $q^n$ for a shorter cycle.
+\chk{\texttt{Expansion.lean} proves the partition identity and the exact sink criterion. \texttt{cycles.py} verifies the minimal-set formula and both bounds exhaustively through four sites.}
+
+\page{09}{What can be learned from the records?}
+\sub{Recovering the candidate wiring}
+The stationary probability table itself can nominate a wiring in this restricted family when the hidden labels are accessible. Divide the odds of changing only $s_i$ from $\off$ to $x$ at fixed $(g,e,b,s_{-i})$ by the local preparation odds. The ratio must ignore all other settings. It is one for $e_i=0$. At $e_i=1$ it is
+\[
+ \left[(1-\epsilon)/\epsilon\right]^{(2b_i-1) f_i(x,b)} .
+\]
+Thus the $\on$ policy calibrates the scale. For $\OR$, setting just $b_j=1$ among the other bits in the table identifies $j\in N_i$. Check the disjunction on the remaining patterns. Also require $\Pr(g\mid O)=\mu(g)$ and $\Pr(e,b\mid g,O)=\prod_i\ell(e_i)\operatorname{Ber}_\epsilon(b_i)$. These tests suffice. To see this, telescope the single-site ratios from $O$ to any string to recover the entire table up to normalization. Reading the ratios presumes a basis and site partition. Marginalizing $g$ generally loses this reconstruction.
+
+\sub{Influence after calibration}
+\textbf{Proposition 5.} Suppose Theorem 3 passes. Change $s_a$ from $\off$ to $\on$ and leave all other settings sampled from their original positive menus. For $a\ne b$, the probability of a one at $b$ increases strictly iff a positive-weight wiring has a directed path from $a$ to $b$.
+
+\textbf{Proof.} Conditional on any wiring the normalized distribution is generated by evaluating sites in any topological order. Couple both experiments by the same uniforms, activation flags and other policies. All gates are monotone in their inputs. With no path the target stays fixed. For a path, force all its sites except $a$ to relay by a positive-probability choice of their random policies. Realize the responsive component at $a$ and on the path, and constant zeros elsewhere. The target changes on this positive-weight event and never changes in the opposite direction. The wiring prior is unaffected by the replacement. \hfill$\square$
+
+\boxtext{For fixed wiring the response relation recovers its transitive closure. For a mixture it recovers a union of such relations. Both $A$ affecting $B$ and $B$ affecting $A$ can then be true of averages even when no individual wiring permits a round trip.}
+
+\smallnote{With $\lambda=3/4$, $\epsilon=1/6$ and equal weights on the two one-edge directions, the effect at a receiver fixed to relay is $q^2/2=1/8$. Replacing one direction by reciprocal wiring gives $D=1/8$. The second number measures excess odds, a different observable.}
+
+\page{10}{Why this is a conditional result}
+\sub{A monotone counterexample}
+Let a third site supply a bit $C$. Replace the two relay laws by
+\[
+  A=B\wedge C,\qquad B=A\vee C.
+\]
+Each of the two dependencies on the other site is real for some input. If $C=0$ the first law becomes constant. If $C=1$ the second does. Independently replacing either law by a constant preserves uniqueness. With the same activation and flip model the random deterministic realizations therefore always have one solution, provided $C$ is an independent source. The graph of possible dependencies contains a cycle. The loop never operates as a whole. Even monotonicity cannot replace the special relay condition.
+
+\sub{Cancellation and hidden priors}
+Two noiseless bits that copy one another have two fixed points. With one inversion they have none. Equal mixture gives one on average. Signed feedback, phase interference, or an explicit reweighting by $1/Z_s$ can hide the proposed witness. The noisy OR family rules these out by construction. The globally normalized state exists even if the witness is positive. What fails then is the independence criterion for those particular devices.
+
+\sub{An exact finite-data warning}
+For a prior supported on a directed ring and an acyclic alternative, with ring weight $\alpha$, $D=\alpha q^n$. No better universal conversion from this single odds ratio to cycle risk is possible. If a valid upper bound on $D$ is $\delta$, the deduction is only $\mu_{\rm cyc}\le\min(1,\delta/q^n)$. At $q=1/2$ and $n=20$ a ring of weight one produces $D<10^{-6}$. Entire policy strings may themselves be rare.
+
+\sub{Where the direction enters}
+The activation flag in the first model is an ordinary static spin. Its zero state lets a local source act. The laws distinguish policy registers from response bits and privilege one form of dependence. They do not require a clock reading, a first intervention or a topological ordering. The graph can be inferred within the specified law, but the law is still doing physical work. In particular the system need not suppress a cyclic alternative. It can instead give up independent choices.
+
+\boxtext{A law admitting loops plus calibrated independent choices is more restrictive than a stationary law by itself. The equivalence establishes a compatibility condition. It is no dynamical mechanism for eliminating loops.}
+
+\page{11}{A quantum realization with no fixed schedule}
+We now address what the first model leaves open. Can a stationary device implement distinct, even noncommuting, quantum operations with internal records? This second model uses an undirected graph of contacts. Sites can each act once on a path of growing records. That single-use structure is an assumption. We derive how much order information the reversible constraints must retain.
+
+\sub{Theorem 6 \quad Which histories may merge?}
+A schedule is a list of distinct sites. On the same active set, two schedules have identical action for every family of reversible maps commuting on nonadjacent sites iff they order every adjacent pair identically.
+
+\textbf{Proof.} Locate the first element of the second list in the first. All intervening sites must be nonneighbors, so its map commutes past them. Match the first element and repeat. Conversely if $a,b$ reverse order, let them swap $0,1$ and $1,2$ respectively on one three-level carrier initially zero. All other maps are identity. The two final states are 2 and 1. A separate single-site test detects a differing active set. \hfill$\square$
+
+The attainable pair labels are exactly the acyclic orientations of the active graph. A list orients every edge from earlier to later. Conversely every acyclic orientation admits a topological listing. Therefore a deterministic clock graph with probe-independent endpoints and one transported vector per endpoint for each probe, needs at least
+\[
+ \sum_{S\subseteq V} a(G[S])
+\]
+distinguishable configuration labels if it admits all partial schedules and implements these probes. Here $a$ counts acyclic orientations. This counts endpoint labels, not the dimension of arbitrary encodings with nonorthogonal clocks, path-dependent hidden data or interference.
+
+\sub{A phase-sensitive obstruction}
+Along an edge impose $\psi_y=U_{yx}\psi_x$, with reverse transport $U_{yx}^\dagger$. A root vector extends to a parallel section precisely if all loop products fix it. Use any path from the root to define the section. Two choices agree by traversing one and reversing the other. With Pauli $X,Z$ on one carrier, opposite orders differ by a minus sign. At a single common endpoint this forces the vector to vanish. The three-level witness also works if overall phases are identified.
+\chk{\texttt{Traces.lean} proves both implications and the finite label bound. \texttt{Sections.lean} verifies loop consistency, uniqueness and the two collision witnesses. The combinatorial equivalence is classical trace theory.}
+
+\page{12}{The minimal clock and its local law}
+\textbf{Construction.} Each site stores a number $h_i$ in $\{0,\ldots,n\}$. Zero means unused. Adjacent positive numbers must differ. If $h_i>1$, a neighbor must have number $h_i-1$. Orient each occupied contact from the smaller to the larger number. This forbids directed cycles. Conversely in any acyclic orientation, assign one plus the maximum number of an incoming neighbor, taking an empty maximum as zero. The local conditions force exactly this assignment. The numbers count longest incoming paths in vertices.
+
+An unused site may switch to $1+\max_{j\sim i}h_j$ with only its neighbors consulted. It becomes a sink, a vertex with no outgoing edge. A sink can be removed by the inverse rule. Its removal cannot remove another site's required lower neighbor. Repeated removal connects every legal configuration to the empty one. Thus these configurations attain the label bound with no ordering between nonneighbors beyond transitive requirements.
+
+\sub{A positive local Hamiltonian}
+Choose strictly positive clock weights $m_h$ whose change ratios are local. For an allowed addition $h\leftrightarrow h'$ at $i$ take the energy
+\[
+ \frac{\|\sqrt{m_h}\,\psi_{h'}-\sqrt{m_{h'}}\,U_i\psi_h\|^2}
+ {m_h+m_{h'}}.
+\]
+Here $U_i$ is the same unitary at every occurrence of site $i$. Nonneighbors have disjoint workspaces. The term is a normalized projector on the paired clock subspace. Sum it over allowed moves. Add diagonal penalties for illegal local patterns. To implement on the full tensor space, pair 0 with the prescribed value in each neighbor context where the value is in range. No move connects a legal state to an illegal one. Contexts at one site give a block projector.
+
+For any list building $h$, let $U_h$ be its product. Theorem 6 makes this unambiguous. With $Z=\sum_h m_h$ every parallel section has the form
+\[
+  Vz=\sum_h\sqrt{m_h/Z}\ket h U_h z .
+\]
+The formula satisfies every edge, including backward moves. Connectivity proves uniqueness given $z$. This is an isometry. It uses no external sequence of applied gates.
+
+\smallnote{On a forest an activity bit per site and an inactive or oriented symbol per edge suffice. All orientations there are acyclic. Heights are unnecessary. On general graphs the height test enforces acyclicity to exclude otherwise disconnected cyclic sectors. This restriction is precisely why the separate loop-permitting model matters.}
+\chk{\texttt{Heights.orientation\_iff} and \texttt{legal\_iff\_built} prove the local representation and reachability.}
+
+\page{13}{What a physical observer can do}
+Each site carries a private setting $P_i$, initially unused memory, and access only to its incident carriers. Use the inactivity projector as $R_i$. Pin every memory and private environment to a pure blank whenever its owner is inactive, and each carrier to a fixed pure state when both ends are inactive. At a contact allow
+\[
+ U_i=\sum_x\pr x_{P_i}\otimes W_{i,x}.
+\]
+Here $W_{i,x}$ acts on memory, a private environment and the incident carriers. It can reversibly store an incoming reading and use it to choose what to send. Any specified finite menu of finite-dimensional quantum instruments can be represented by adding enough local memory, storing outcome labels and extending the resulting isometries to unitaries. Copy a classical label to an inaccessible register if decoherence of that label is wanted.
+
+\sub{Why these controls pass the stationary test}
+The empty configuration fixes all nonprivate inputs by the blank constraints. Those constraints remain true wherever their devices have not acted. Parallel extension therefore leaves exactly $D$ free amplitudes. The private setting projections commute with propagation. Since $U_h$ preserves norms, every ready flag compresses to its clock probability, independent of the input. Positive weights include the empty configuration. All hypotheses of Theorem 2 follow. The switches' joint probabilities in the interacting state are consequently the product of their local source weights.
+
+\textbf{A concrete witness.} On each contact place a carrier with symbols blank, 0 and 1. Each active endpoint copies its policy bit into a local blank slot and swaps the slot with the carrier. Extend these classical permutations linearly. On an occupied edge the first endpoint's slot reads blank and the second endpoint's slot reads the first bit. Neither endpoint has to consult an order register. At a fixed clock configuration changing an earlier setting can change a later receipt. A later action cannot alter a stored earlier receipt that it never accesses.
+
+\boxtext{An apparatus is built into this example. Its placement relative to the other observers is left open. The inverse test in Theorem 2 can also reject a proposed setting or identify its basis without assuming this controlled form.}
+
+\smallnote{One may locally rotate each inactive preparation to a standard blank, conjugating the source and propagation terms together. In that representation the contact creates the superposition of policy labels. Both descriptions predict the same records. The time of the birth of a choice is therefore not an invariant of the construction.}
+
+\page{14}{Autonomy, records and repeated uses}
+\textbf{An internal policy.} A device that merely emits a random bit need not be an observer. Add memory for incoming data $m$ and let the alternatives be complete response tables, for example send $m$ or send $1-m$. A local reversible dilation keeps $m$, the table index and a receipt. The selected table is independent. The bit actually sent generally is not. Conditioning on a bit chosen in response to $m$ can confound the attempted intervention.
+
+For a classical transcript $h$ and privately randomized policy $x$ of weight $p_i(x)>0$, a different supported distribution $q_i(x|h)$ gives, for any final score $F$,
+\[
+ \E_q F=\E_p\left[F\prod_{i\ {\rm acting}}
+ \frac{q_i(x_i|h_i)}{p_i(x_i)}\right].
+\]
+Expand the finite instrument sums. The factors replace the corresponding probabilities term by term. A policy can use only information delivered to its own registers. Swapping two unrelated steps preserves the law if their kernels commute, neither can see the other's fresh record, and later rules use site-tagged records independently of that swap. A formal reweighting can describe an unavailable policy if these physical restrictions are ignored.
+
+\sub{No selection of completed histories}
+When a private label can be read only after its device acts, let $A_i$ be activation. For a clock-diagonal test $F$ commuting with the active setting readout and ignoring the idle private register, forcing $x$ gives
+\[
+ \E_{{\rm force}\ x}F
+ =\E\!\left[F\left(1_{A_i^c}+
+             \frac{1_{A_i}1_{X_i=x}}{\pi_i(x)}\right)\right].
+\]
+This follows by separating idle sectors, unaffected by that policy, from active ones. All idle outcomes count. The formula is not intended for coherent tests across clock sectors.
+
+\sub{The grouped comparison from the previous note}
+Put several carrier lanes on each edge. A single local unitary can access all its lanes at one activation. For example it can measure the symmetry of two blocks under exchange and prepare one of two output states. This implements the grouped swap test on lanes sharing an order. Independently oriented copies can disagree about which lab is first. Identifying both copies' events at each lab would then require $A<B$ and $B<A$ in one schedule. The construction supplies no such joint event. It explains why independent repetitions and arbitrary access must be checked separately.
+\chk{\texttt{Instruments.lean} proves replacement, prefix preservation under the specified invariance, reweighting and interchange for abstract kernels.}
+
+\page{15}{How far can a choice travel?}
+Use a path of $n\ge2$ sites. Each endpoint writes its private bit to a blank slot and swaps with its adjacent carrier. Each interior site swaps its two incident carriers. Wires start at zero. There is no preferred end. Count a missing reception as zero, with an idle flag available separately.
+
+\textbf{Lemma.} A change at the left endpoint affects the right receipt exactly on the full left-to-right orientation. Follow the unique location of the changed bit. Each site can move it one edge and can act at most once. Reaching the opposite end requires every swap in increasing order. Conversely that list delivers the bit. Reflection proves the reverse claim. The two successful cases are disjoint.
+
+\sub{Weights with no directional preference}
+Let the weight be $m_h=a^{|S|}w^{J(h)}$ where $S$ is the active set and $J$ counts consecutive pairs of occupied edges aligned along the path in either direction. The ratio for an activation uses only a radius-two neighborhood. For an active run of length $j\ge2$ the sum of orientation factors is $2(1+w)^{j-2}$, obtained by choosing the first direction and then continuing or turning. A singleton contributes one.
+
+Write $Z_n$ for the sum of weights. Let $u,v,r$ track sequences ending in a hole, a singleton run, or a longer run. From $(1,0,0)$ repeat
+\[
+ (u,v,r)\mapsto(u+v+r,\;au,\;2av+a(1+w)r).
+\]
+After $n$ steps $Z_n=u+v+r$. The raw probability difference at either receiver when forcing the opposite source from 0 to 1 is
+\[
+ L_n=\frac{a^n w^{n-2}}{Z_n}
+ =\frac{\Pr(\text{all active})}{2}\left(\frac{w}{1+w}\right)^{n-2}.
+\]
+No normalization by success, orientation or activation appears in this signal.
+
+\boxtext{A useful contrast with correlations alone is that the order recorded along the path predicts exactly when changing one local source changes the other end. On two equally weighted sites there are five configurations and $L_2=1/5$.}
+\chk{\texttt{Relay.lean} proves both implications for arbitrary fixed background bits. \texttt{pathcheck.py} checks all clock sectors for $6\le n\le11$.}
+
+\page{16}{A threshold for long-range response}
+\textbf{Theorem 7.} Fix $w=n$ and $a=d/(n+1)$ with $d>0$ fixed. Then
+\[
+ \lim_{n\to\infty} L_n=\frac{1}{2e}\big(\max\{0,1-1/d\}\big)^2 .
+\]
+For $d\le1$, $L_n=\Theta(d^n/n^2)$. These couplings vary with size. At fixed finite $w$ the preceding formula already forces exponential decay regardless of $a$.
+
+\textbf{Proof.} Set $t=n+1$. Long runs of size $j\ge2$ weigh $2d^j/t^2$, singletons $d/t$, and the full mask weighs $B_n=2d^n/t^2$. For $d\le1$ ignore the exclusion between active runs to upper-bound $Z_n$ by the product of one plus the weight of each interval. Its log is at most $n/t+n(n-1)/t^2\le2$. The empty mask gives $Z_n\ge1$.
+
+For $d>1$ a single long run without singletons contributes, relative to $B_n$,
+\[
+ \sum_{k=0}^{n-2}(k+1)d^{-k}\longrightarrow(1-1/d)^{-2}.
+\]
+Here $k$ holes split between the ends. All masks without a long run contribute at most $e^d/B_n\to0$. For $\ell\ge1$ long runs and $s$ singletons, a mask with $k$ holes has ratio $(2/t^2)^{\ell-1}t^{-s}d^{-k}$. At fixed gaps there are at most $n^{\ell-1}$ long length choices and $\binom{\ell+s}{s}$ orders. The two end gaps sum to $(1-1/d)^{-2}$ and each internal positive gap to $1/(d-1)$. Thus the total ratio with a long run is at most
+\[
+ (1-1/d)^{-2}\sum_{\ell\ge1,s\ge0}\binom{\ell+s}{s}u^{\ell-1}v^s
+ =\frac{(1-1/d)^{-2}}{(1-v)(1-u-v)},
+ \quad u=\frac{2n}{t^2(d-1)},\quad v=\frac1{t(d-1)}.
+\]
+The sum converges for large $n$. Both $u,v$ vanish, giving the matching limit. Finally $(n/(n+1))^{n-2}\to e^{-1}$. \hfill$\square$
+
+\smallnote{At $d=2$, the limiting probability of a full mask is $1/4$ and each directional response approaches $1/(8e)\simeq0.04598$. At 2,000 sites the exact recurrence gives $0.04595$.}
+
+\page{17}{The spectral price in one local family}
+\textbf{Theorem 8.} Set $a=w=n$, $n\ge6$. Each directional signal is at least $e^{-2}/2$. For the normalized propagation projectors, diagonal legality penalties and ready pins specified here, the unique-ground-state spectral gap satisfies
+\[
+ \Delta_n\ \le\ \frac{8e^3}{(n-5)n^2(n+1)^4}=O(n^{-7}).
+\]
+This is an upper bound for one family. It gives neither a universal cost of agency nor an exact gap exponent.
+
+\textbf{Proof.} Keep $a,w$ at the full-chain values on all subpaths. For $m\ge2$ let $B_m=2a^m(1+w)^{m-2}$. Then $B_m\le Z_m\le B_m(1+1/a)^m$. Indeed for a fixed mask extend by adding the missing sinks in a fixed order. This injects its orientations into full ones and cannot reduce alignment. The probability of a full monotone orientation in either direction combined is therefore at least $(1+1/n)^{-2n+2}\ge e^{-2}$.
+
+On edges $i=3,\ldots,n-3$ define $s_i=\pm1$ by direction, treating a single absent endpoint as a sink, and $s_i=0$ for two holes. Put $F=\sum_i s_i$, $k=n-5$. Reflection gives mean zero and $\E F^2\ge k^2e^{-2}$. The vector $F\Psi$ is orthogonal to the ground state. All nonpropagation terms still annihilate it. Writing $\mu_h=m_h/Z_n$, its energy equals
+\[
+ \sum_{h\leftrightarrow h'}\frac{\mu_h\mu_{h'}}{\mu_h+\mu_{h'}}(F_h-F_{h'})^2
+ \ \le\ 4\sum_{i=3}^{n-3}\Pr(i,i+1\text{ both absent}).
+\]
+Only a pair of holes can change its sign variable under addition. At most two edge variables change, each by one, and each pair permits two additions. The harmonic factor is bounded by the pre-addition probability. For each interior pair,
+\[
+ \frac{Z_{i-1}Z_{n-i-1}}{Z_n}
+ \le\frac{2(1+1/a)^{n-2}}{a^2(1+w)^4}.
+\]
+Divide by the trial norm squared to obtain the bound. \hfill$\square$
+\smallnote{Small gaps can undermine stability to perturbations. This calculation does not assign a preparation time to the universe. At $n=11$ the exact trial quotient is $3.63\times10^{-7}$, versus a numerical $2.34\times10^{-8}$ first excitation in the legal propagation block.}
+
+\page{18}{How much can an imperfect switch certify?}
+\textbf{Theorem 9.} Keep the pure ready pins and scalar readiness of Theorem 2, allowing its mask tests to fail. Let $z_x=Q_x\Psi$ for full masks, $p_x=\|z_x\|^2$, and let the gap of $H_c$ above its kernel be $\Delta_c>0$. The total measured defect is
+\[
+ E=\sum_a\sum_{x_{T_a}}\langle Q_{T_a,x}\Psi|h_a|Q_{T_a,x}\Psi\rangle
+   =\sum_x\langle z_x|H_c|z_x\rangle.
+\]
+The equality follows by summing over projections outside each term. Then
+\[
+ \TV(p,\pi)\le\sqrt{\frac{E}{\Delta_c}\sum_i\frac1{r_i}}.
+\]
+If every fully forced Hamiltonian has a unique zero-energy state $f_x$ and gap at least $\delta>0$, then, writing $T$ for trace distance,
+\[
+ \sum_{p_x>0}p_x T(z_x/\sqrt{p_x},f_x)\le\sqrt{E/\delta}.
+\]
+Thus the sum of the bounds controls the distance between joint classical-setting, quantum-record states. Rare individual choices need separate control.
+
+\textbf{Proof.} The forced pins annihilate $z_x$. The gap inequality for each forced state bounds $p_xT^2$ by its common energy divided by $\delta$. Sum and apply Cauchy--Schwarz. For the first claim, set $b_{ix}=\|R_i z_x\|^2$. Projection onto the common space and its orthogonal complement gives
+\[
+ \left|\sqrt{b_{ix}}-\sqrt{r_i p_x}\right|\le\|(I-P)z_x\|.
+\]
+Indeed for normalized $z_x$, put $\sin^2\alpha=b_{ix}/p_x$, $\sin^2\beta=r_i$ in the first quadrant. Splitting any unit common vector at $R_i$ bounds its overlap with normalized $z_x$ by $\cos(\alpha-\beta)$. Use $|\sin\alpha-\sin\beta|\le|\sin(\alpha-\beta)|$.
+
+The vector with entries $\sqrt{b_{ix}/r_i}$ factors through $\sqrt{\pi_i}$ on coordinate $i$ by the ready pin. Hence the squared distance of $\sqrt p$ to this factor subspace is at most $E/(r_i\Delta_c)$. The coordinate projections commute. The defect from their intersection, the line $\sqrt\pi$, is bounded in square by the sum. Finally $\TV(p,\pi)\le\sqrt{1-\langle\sqrt p,\sqrt\pi\rangle^2}$ by Cauchy--Schwarz. \hfill$\square$
+\chk{\texttt{Locality.local\_total} proves the energy identity for binary masks. The Hilbert-space bounds are analytic.}
+
+\page{19}{What changes when a setting changes?}
+\sub{A test that uses weak local biases}
+For an observable $B$ supported outside the private settings, tilt a local preparation by multiplying each amplitude by $\exp(t f(x_i)/2)$ and normalizing. Theorem 2 and orthogonality of private labels imply
+\[
+ \left.\frac{d}{dt}\langle B\rangle_t\right|_{t=0}
+ =\langle f(X_i)B\rangle-\langle f(X_i)\rangle\langle B\rangle.
+\]
+Indeed the only surviving terms have equal settings on the two sides, and the derivative of the new probabilities is $\pi_i(x)(f(x)-\E f)$. This makes an independent prediction for a small field change. A correlation alone does not license this formula for an arbitrary change to a Hamiltonian. A disconnected switch has zero response for all remote tests.
+
+\sub{Why a local flip cannot rewrite a recorded choice}
+Fix the other source vectors. The two normalized alternatives have the form $\ket0\ket{u_0},\ket1\ket{u_1}$, with all other degrees of freedom in $u_x$. Any trace-preserving operation on this private register alone leaves the outside state at $\pr{u_0}$. Its maximum probability to pass the global target projection for alternative one is therefore $|\langle u_0|u_1\rangle|^2$, attained by preparing $\ket1$ locally. For a forced Hamiltonian with unique ground ray and gap $\delta_1$ the resulting energy is at least
+\[
+ \delta_1(1-|\langle u_0|u_1\rangle|^2).
+\]
+A perfectly copied bit makes local rewriting orthogonal to the target. A genuine source change and a late overwrite are experimentally different operations.
+
+\sub{Robust obstruction to forgetting order}
+For two paths of lengths $k,l$ sharing endpoints, let $E_1,E_2$ sum squared unweighted transport defects, counting shared edges with multiplicity. If the ideal endpoint maps are $U,W$, then
+\[
+ \|(U-W)z\|^2\le(k+l)(E_1+E_2).
+\]
+Telescope the errors along each isometric path, use the triangle inequality at the common endpoint and apply Cauchy--Schwarz. For opposite Pauli orders the left side is $4\|z\|^2$. This uses unscaled amplitudes satisfying exact transport in the ideal case. Tiny root amplitudes weaken a global energy witness.
+\chk{\texttt{Sections.merge\_energy} proves the inequality for nonexpanding maps in an abstract distance space.}
+
+\page{20}{Two very different size effects}
+\begin{center}\includegraphics[width=\linewidth]{signals.pdf}\end{center}
+\smallnote{Left, exact excess odds of the noisy ring. The scale is logarithmic. Right, signal for the reversible chain with $w=n$, $a=d/(n+1)$. These are distinct constructions. All values are calculated predictions.}
+
+\sub{What was checked independently}
+\begin{tabular}{@{}p{.25\linewidth}p{.69\linewidth}@{}}
+\toprule
+\textbf{Test} & \textbf{Result}\\\midrule
+Static noisy sites & A 288-dimensional local Hamiltonian has nine common solutions before the two source pins. Direct diagonalization gives the two contrasts on p.~10 within $10^{-12}$.\\[3pt]
+Directed graphs & All 4,165 labelled loopless graphs on one to four sites and 66,066 relay subsets. Exact integer sums match the expansion. All 6,672 ordered distinct pairs in acyclic graphs match reachability with all other sites set to relay.\\[3pt]
+Undirected graphs & 1,099 labelled graphs through five sites. All 338,124 partial schedules, including full ones, agree with the local height and probe tests.\\[3pt]
+Quantum contacts & In dimension 160, four full forced ground-state projectors match the masked predictions to under $10^{-12}$ in Frobenius norm. A rotated setting axis was recovered up to sign.\\[3pt]
+Path clocks & 46,224 configurations across lengths 6 to 11. Exact energies and directional counts match. Sparse eigenvalues are estimates restricted to the legal propagation block.\\
+\bottomrule
+\end{tabular}
+
+\smallnote{The graph checks use $\lambda=3/4$, $\epsilon=1/6$ for noisy sites. Finite enumeration tests implementations. It does not extend the hypotheses of the proofs. The proof archive includes source, a reproduction command, versions and raw results.}
+
+
+\page{21}{Can the law reveal an unmarked switch?}
+Theorem 2 starts with identifiable preparation terms. We can remove that requirement for a class of binary controls. Keep the physical tensor factors and a finite Hamiltonian $H$ with unique ground vector $\Psi$ of energy zero. Frustration freedom is unnecessary. Look for disjoint local Hermitian observables $Z_i$ with $Z_i^2=I$. No source fields are present in the reference state. Use $Z_S=\prod_{i\in S}Z_i$.
+
+\sub{Theorem 10 \quad A spectral test for control by local fields}
+Assume each summand of $H$ touches at most $k\ge1$ candidate regions. Find $d_i>0$ such that, for all $|S|\le k$,
+\[
+ H Z_S\Psi=2\left(\sum_{i\in S}d_i\right) Z_S\Psi. \tag{1}
+\]
+Then all the $Z_i$ read as independent fair bits in $\Psi$. For sufficiently weak real fields $h_i$, leaving every interaction unchanged, the unique ground vector of
+$H(h)=H-\sum_i h_i Z_i$ is exactly
+\[
+ \Psi_h=\prod_i\frac{I+u_i Z_i}{\sqrt{1+u_i^2}}\Psi,\quad
+ t_i=\sqrt{d_i^2+h_i^2},\quad u_i=\frac{h_i}{d_i+t_i}. \tag{2}
+\]
+The energy is $\sum_i(d_i-t_i)$. The new probabilities are independent with $P_h(Z_i=\pm1)=(1\pm h_i/t_i)/2$. Within any selected sector the normalized state is unchanged. The formulas hold for all finite fields if the orbit spans the space, or if the energy on its orthogonal complement at zero field is at least $\sum_i d_i$.
+
+\boxtext{A strong field of the appropriate sign then picks out the same normalized branch as the corresponding reading in the unbiased state, in the infinite-field limit. Finite fields give an exact, continuously tunable response. The mathematical comparison adds a field. No inhabitant is presumed able to turn a field on from outside.}
+
+\sub{Finding the observables}
+For a single qubit, scan excitation energies $2d$. Compute the real Gram matrix of the three vectors $(H-2d)\sigma_\alpha\Psi$. Any real unit null vector gives a candidate Pauli axis. No null vector excludes this particular exact mechanism. A candidate still has to pass joint tests and have an effect away from its site. The state in Proposition 1 alone cannot supply this information. A null vector tests a transition from the ground state. It does not imply an operator identity on unpopulated sectors.
+
+\page{22}{Proof and converse of the spectral test}
+\textbf{Local to global.} Multiply (1) by $Z_S$. Every coordinate of
+\[
+ L(S)=\left(Z_S H Z_S-2\sum_{i\in S}d_i\right)\Psi
+\]
+is a sum of functions depending on at most $k$ membership bits. Therefore its multilinear polynomial has degree at most $k$. Evaluations on subsets of size up to $k$ determine every coefficient by successive subtraction, so $L=0$ everywhere. This requires knowledge of interactions' supports and the ground state, and can still be computationally expensive.
+
+\textbf{Independence.} For every nonempty $S$, $Z_S\Psi$ has positive energy and is orthogonal to $\Psi$. All nontrivial binary moments vanish. Expanding the joint projections gives $2^{-n}$ for each string. Moreover
+$\langle Z_S\Psi|Z_T\Psi\rangle=\langle\Psi|Z_{S\triangle T}|\Psi\rangle=\delta_{ST}$.
+In this orbit basis each $Z_i$ toggles membership. The field Hamiltonian is a sum of independent two-level blocks, one per coordinate,
+\[
+ \begin{pmatrix}0&-h_i\\-h_i&2d_i\end{pmatrix}.
+\]
+The lower eigenvalue is $d_i-t_i$ with eigenvector proportional to $(1,u_i)$. This gives (2). The complement is invariant and can fall by at most $\sum_i|h_i|$. Continuity gives the weak-field claim. The stated complement bound suffices for all finite fields because $t_i>|h_i|$.
+
+\textbf{Converse.} Suppose the unbiased readings are uniform jointly and (2) holds as a ground ray throughout an open neighborhood of zero. Uniformity makes the orbit orthonormal. Differentiating the ground energy gives $-\langle Z_i\rangle_h=-h_i/t_i$ and hence the same energy as above. Define $H_*$ on the orbit by the additive energies in (1). Then $(H-H_*)\Psi_h=0$ throughout that neighborhood. Multiplication by the normalization gives a vector polynomial in the independently variable $u_i$. Comparing coefficients proves (1) for every $S$. \hfill$\square$
+
+\smallnote{Testing a single excitation per spin is insufficient. Adding a penalty on a pair of simultaneous excitations leaves the vacuum and those tests unchanged. The numerical instance on the next page detects the missing condition.}
+\chk{\texttt{LocalSpectrum.lean} proves the degree argument. \texttt{Flip.lean} checks the commuting toggle laws. \texttt{Field.lean} verifies the block identities. Spectral and differentiability steps are analytic.}
+
+\page{23}{An undirected spin system with no clock}
+Take an ordinary weighted graph state. For each bit string $x$ define
+\[
+ U\ket x=\exp\left(i\sum_{\{i,j\}\in E}\theta_{ij}x_ix_j\right)\ket x,\qquad
+ H=\sum_i d_i(I-U X_i U^\dagger).
+\]
+Here $X_i$ flips bit $i$. Every term lives on a site and its neighbors. The graph is undirected. This Hamiltonian has no ready flags, scheduled gates, designated controller or clock. Writing it by a conjugation specifies a matrix, with no claim of physical preparation by that circuit.
+
+Its unique ground vector is $U\ket{+}^{\otimes n}$. A $Z_i$ commutes with $U$ and changes just the sign of $X_i$ in the undressed basis, so (1) holds and the orbit is complete. Any subset of spins may serve as the controls. What is visible to a separate single-spin receiver $j$ when $i$ is forced to bit $x$? Tracing the other spins gives
+\[
+ 2(\rho_j^{(x)})_{10}=e^{i\theta_{ij}x}
+        \prod_{k\sim j,\ k\ne i}\frac{1+e^{i\theta_{jk}}}{2},\qquad
+ T(\rho_j^{(0)},\rho_j^{(1)})=
+ \left|\sin\frac{\theta_{ij}}2\right|
+ \prod_{k\sim j,\ k\ne i}\left|\cos\frac{\theta_{jk}}2\right|.
+\]
+Absent angles are zero. The diagonals are $1/2$. Each traced neighbor contributes one phase average. Thus a remote response can be nonzero in either experimental direction. At the special angle $\pi$, other neighbors can also hide a response from single-spin readout.
+
+\sub{A check with the axes hidden}
+On a five-spin ring with unequal couplings, rotate the local bases and hand the axis search only the matrix, its ground vector and the qubit partition. It recovers all five axes up to signs. For three finite field profiles the largest projector error is below $10^{-12}$. The first neighbor's limiting trace distance is $0.16318$. An added joint-excitation penalty of $0.8$ gives exactly that residual on its pair and leaves the single tests intact.
+
+\boxtext{\textbf{The distinction that matters for time.} This is equilibrium response. The receiver can require a different measurement basis from its own control. These correlations supply neither a persistent transcript of sequential acts nor a signal sent in physical time. They show why even a successful intervention test need not select a chronology.}
+\page{24}{Why equilibrium control alone gives no arrow}
+\textbf{Proposition 11 \quad Static reciprocity.} For any finite, nondegenerate ground state with gap $\gamma>0$, let $\chi(A,B)$ be the derivative of the expectation of Hermitian $B$ when the law is changed from $H$ to $H-hA$ at $h=0$. Then
+\[
+ \chi(A,B)=\chi(B,A),\qquad
+ |\chi(A,B)|\le\frac{2}{\gamma}\operatorname{sd}(A)\operatorname{sd}(B).
+\]
+This is standard equilibrium response theory. It is particularly restrictive for proposals to recover chronology by testing arbitrary local perturbations.
+
+\textbf{Proof.} Shift the ground energy to zero, use $\widehat A=A-\langle A\rangle I$ and let $G$ be the inverse of $H$ on the excited subspace and zero on the ground ray. Choose the phase so the differentiated vector is orthogonal to $\Psi$. Differentiation of the eigenvalue equation gives $\partial_h\Psi=G\widehat A\Psi$. Hence
+\[
+ \chi(A,B)=2\operatorname{Re}\langle\widehat B\Psi|G|\widehat A\Psi\rangle .
+\]
+Self-adjointness and $\|G\|\le1/\gamma$ prove both statements. \hfill$\square$
+
+\sub{The cost of distinguishing sending from receiving}
+If each region can use the same family of observables for perturbations and readouts, the maximum absolute response between two regions is exactly reciprocal. Even a nonzero response in one direction implies a response back with the two roles exchanged. This statement concerns equilibrium derivatives, not delayed transmission.
+
+For a control $A_i$ and record $B_i$ of standard deviations at most one, put $\delta_i=\operatorname{sd}(B_i-A_i)$. Subtract the symmetric term $\chi(A_i,A_j)$ in both directions to obtain
+\[
+ |\chi(A_i,B_j)-\chi(A_j,B_i)|\le 2(\delta_i+\delta_j)/\gamma .
+\]
+Thus directional contrast requires some distinction between the accessible control and record observables. In Theorem 10, $\chi(Z_i,Z_j)=0$ at distinct sites. Detecting another site's choice requires another observable.
+
+\boxtext{This identifies a question closer to the origin of temporal direction. Can the same microscopic laws make certain variables easy to control locally and other variables stable enough to read but hard to change? Without an account of that difference, static susceptibility cannot orient an event network.}
+
+\page{25}{Putting the field control inside the universe}
+The spin test still compares different externally specified fields. Can one fixed law contain their alternatives? Add a private controller spin $a$ to a graph site $s$ from p.~24. Include $-h Z_sZ_a-\eta X_a$, with $h,\eta>0$. All graph interactions stay in place. The first term couples the device to its controller. The second lets the controller fluctuate. There is no externally chosen sign.
+
+\sub{Theorem 12 \quad The field of an internal controller}
+In the unique ground state the two controller readings $Z_a=z=\pm1$ have equal probability. Conditional on either, the entire graph state is exactly the ground state for a local field of sign $z$ and magnitude
+\[
+ \boxed{\qquad h_{\rm eff}=\frac{dh}{d+\eta}.\qquad}
+\]
+Here $d=d_s$ is the original site energy scale. An independent controller of this form can be attached at every site. All their readings are jointly uniform. Neither a schedule nor a history of clock ticks occurs in the Hamiltonian.
+
+\textbf{Proof.} Undo the diagonal conjugation $U$ algebraically. The graph separates into independent sites or pairs. Discard the constant energy offset. On a pair the law is
+\[
+ -dX_s-\eta X_a-hZ_sZ_a .
+\]
+The parity $X_sX_a$ commutes with it. In the even sector use the two vectors $(\ket{00}+\ket{11})/\sqrt2$ and $(\ket{10}+\ket{01})/\sqrt2$. In the odd sector use the two differences. The block matrices and energy scales are
+\[
+ \begin{pmatrix}-h&-(d\pm\eta)\\-(d\pm\eta)&h\end{pmatrix},
+ \qquad t_\pm=\sqrt{(d\pm\eta)^2+h^2}.
+\]
+The lowest energy $-t_+$ is simple. In the even sector its vector has coefficients proportional to $(t_++h,d+\eta)$. Reading the controller gives the indicated pair of system amplitudes or their reverse, at equal probabilities. These are the ground vectors of $-(d+\eta)X_s-zh Z_s$. Rescale by $d/(d+\eta)$ and restore $U$, which commutes with the controller projections. This proves the claim, including the multisite version. \hfill$\square$
+
+\smallnote{The two-spin diagonalization is elementary. The operational point is that a readable spin does not generally act as a field of its nominal strength. The test makes a quantitative prediction for what the readings mean.}
+
+\page{26}{The price of an internal choice}
+\textbf{A deliberate distinction.} If the counterfactual clamps the controller to $Z_a=z$, its transverse term disappears on that subspace. The resulting field has magnitude $h$. Reading the fluctuating controller yields $h_{\rm eff}$ instead. Both comparisons can be calculated exactly. Interpreting the internal reading as a literal clamp would give the wrong answer.
+
+The probability that the controlled site's $Z_s$ agrees with the controller is $(1+h/t_+)/2$. Its deficit relative to clamping and the isolated pair gap are
+\[
+ \delta=\frac h2\left(\frac1{\sqrt{d^2+h^2}}-\frac1{t_+}\right),\qquad
+ g=t_+-t_-=\frac{4d\eta}{t_++t_-}.
+\]
+For fixed positive $d,h$, the deficit is strictly positive for every $\eta>0$. In the limit $\eta\downarrow0$, it vanishes, but the two controller sectors become degenerate. Rationalizing the first difference gives
+\[
+ \lim_{\eta\downarrow0}\frac{\delta}{g}=\frac{h}{4(d^2+h^2)}.
+\]
+This is a statement about this autonomous realization. Theorem 2 can give exact replacement at nonzero gap with a different preparation mechanism.
+
+\sub{A target field can still be realized exactly}
+If the target magnitude is $b$, choose the fixed coupling $h=b(1+\eta/d)$. Then both readings in the same unique ground state implement the calibrated fields $\pm b$. Under this comparison every outcome is used. With only one controller attached, changing its label changes a neighbor's reduced state by the limiting distance on p.~24 multiplied by $h/t_+$. This follows because tracing out the sender turns the two sign choices into opposite mixtures of the two limiting bit states.
+
+\boxtext{This answers a limited version of the bootstrap question. The controller is part of the joint law, with an exactly calculable response. No earlier measurement turns it on. The symmetry of equilibrium response still prevents us from reading a first event from this example.}
+
+\chk{\texttt{Autonomous.lean} verifies the sector and calibration algebra, mismatch and gap identity. \texttt{autonomous.py} diagonalizes a graph with two controlled sites and checks all four signs at five fluctuation strengths. The analytic comparison with a clamp is distinct from the field equivalence.}
+
+\page{27}{What the literature already supplies}
+These links delimit the claims. The search covered relational clocks, operational causal models, Boolean dynamics, quantum information and Hamiltonians for computation. This is a targeted comparison, not a priority certification.
+
+\sub{Clock-relative measurement}
+\arx{2105.02304}{Baumann, Krumm, Gu\'erin and Brukner} give discrete noncausal Page--Wootters circuits with explicit assumptions about agents. \arx{2308.10967}{Hausmann, Schmidhuber and Castro-Ruiz} analyze two formulations of clock-relative measurements and the complications of finite clocks. \arx{2603.08845}{Baumann and Lock}, especially sections V--VII, analyze changes of clock frame and of intervention generators. Our finite setting test compares masked solutions to a specific local change of terms. It does not prove equivalence under arbitrary changes of clock frame or resolve overlapping continuous interactions.
+
+\sub{Causal models and consistency}
+\arx{1811.05485}{Cotler et al.} study influence in states encoding dynamics. \arx{2603.12283}{Ferradini, Mazzola and Vilasini} explicitly connect undirected tensor networks with emergent time direction. \arx{1906.10726}{Barrett, Lorenz and Oreshkov} develop quantum causal models, and \arx{2302.11783}{Suresh, Frembs and Cavalcanti} distinguish counterfactual questions. \arx{1711.04065}{Milz et al.} show why constant success probability can still accompany conditioning. We count all configurations for the operational signal.
+
+\arx{1507.01714}{Baumeler and Wolf}, \arx{2210.12796}{Tselentis and Baumeler} and \arx{2609.39735}{Dourdent et al.} study consistency beyond definite order. A graph of possible influences may have cycles. Our OR test uses a special set of jointly available responses. It cannot disprove more general consistent cyclic processes.
+
+\sub{Mathematical ingredients}
+\arx{0805.0275}{Jarrah, Laubenbacher and Veliz-Cuba} already analyze fixed points of AND and OR networks. \arx{quant-ph/0601075}{Verstraete et al.} study ground states encoding classical thermal weights. \href{https://irma.math.unistra.fr/~foata/paper/pub11.pdf}{Cartier--Foata commutation theory} supplies the schedule combinatorics. \arx{1605.01718}{Bausch, Cubitt and Ozols}, \arx{1609.08571}{Bausch and Crosson} and \arx{1311.6101}{Breuckmann and Terhal} supply related graph and local-clock constructions. Scalar compressions are familiar in \arx{quant-ph/0608071}{quantum error correction}. The \arx{quant-ph/9703032}{programming limitation} motivates a finite exact menu. No claim is made to have invented these ingredients.
+
+\smallnote{\arx{quant-ph/0307130}{Hein, Eisert and Briegel} and \arx{0808.3862}{Kruszynska and Kraus} provide graph-state measurement rules and phase-state stabilizers. The proposed test in Theorem 10 starts from arbitrary local terms and checks an additive excitation orbit. Static reciprocity is the familiar symmetry of an energy Hessian.}
+
+\page{28}{Verification and the remaining question}
+\sub{What Lean verifies}
+The archive contains 263 explicit theorem declarations in sixteen files, checked with Lean 4.24.0 using its core library. This count includes helper lemmas. The audit prints the dependencies of each theorem and allows only Lean's standard propositional extensionality, classical choice and quotient soundness axioms. There are no admitted proofs or custom axioms.
+
+{\small\begin{tabular}{@{}p{.30\linewidth}p{.64\linewidth}@{}}
+\toprule
+\textbf{Files} & \textbf{Formal scope}\\\midrule
+Locality, Calibration, Certification, Coherence & Local closure, probabilities, calibration equivalence and bounds, replacement given uniqueness, phase counterexample and product coefficients.\\
+Disjunction, Noise, Expansion & Existence and uniqueness for OR with resets, weighted noise and ring contrast, exact partition expansion and normalization criterion.\\
+Heights, Traces, Sections & Local clock representation, order equivalence, distinguishing probes, parallel transport, merging and defect bounds.\\
+Instruments, Relay & Abstract instrument laws, supported adaptive changes, interchange and the path delivery criterion.\\
+LocalSpectrum, Flip, Field, Autonomous & Finite differences, commuting involutions, symmetry of the binary orbit, field and controller algebra.\\
+\bottomrule
+\end{tabular}}
+
+The physical interpretation and finite-dimensional operator arguments are written proofs. The full Hamiltonians, the compression-to-isometry step, response and spectral theorems, gap bound, asymptotics and trace-distance estimates have no end-to-end Lean proof. The numerical programs are additional checks. Theorem counts measure coverage of specific propositions, not scientific importance.
+
+\sub{Where this leaves the original question}
+The strongest result to pursue independently is the link between local preparation terms, observed policy independence and the positive loop expansion. It identifies a precise class in which consistency of internal controls detects feedback without choosing a schedule. The other tests separate two physical abilities. A spin can supply a calibrated choice even in equilibrium. Keeping a readable account of what happened in which order requires further structure.
+
+\boxtext{\textbf{The unresolved step is physical selection.} Why would a closed universe develop stable, independently readable controls and the low-entropy resources for records? The loop model allows the sources to lose independence. We have no general law favoring independence over that alternative. A measurement that starts all time is unnecessary in these models.}
+
+\smallnote{An independent experimental test could fix a microscopic Hamiltonian before proposing any controller, search for the excitation axes on p.~22, then compare with weak-bias measurements. The internal field prediction on p.~26 adds an independent test of the controller coupling. Failure of the prediction would reject the proposed identification.}
+
+\end{document}

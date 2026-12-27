@@ -1,0 +1,12 @@
+n=3 position basis=3375 clean=12 pinned modes=1 count dephasing=1.500000 unresolved parity=0.000000
+n=4 position basis=40000 clean=28 pinned modes=1 count dephasing=2.000000 unresolved parity=0.428571
+n=5 position basis=390625 clean=55 pinned modes=1 count dephasing=2.363636 unresolved parity=-0.090909
+n=6 position basis=3375000 clean=96 pinned modes=1 count dephasing=2.625000 unresolved parity=0.250000
+Fixed step and refined step, all readings retained
+      n      fixed pi      pi/n      2 pi/n     n P(d=n/4)
+      8      0.172414   0.487485   0.034483      0.827586
+     64      0.016361   0.412092   0.000496      0.761527
+    512      0.001965   0.406084   0.000008      0.751462
+   4096      0.000244   0.405384   0.000000      0.750183
+  32768      0.000031   0.405297   0.000000      0.750023
+Shared-qubit X/Z square, minimum energy=0.585786438

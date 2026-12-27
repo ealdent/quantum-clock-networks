@@ -1,0 +1,13 @@
+Ring n=6, q=4. Spacing 0.02436039595. Sharp coupling for a full copy
+d= 2 norm=0.01722540 norm*tick=2.2214415 exact copy=1.0000 partial (a=.1)=0.9977376
+d= 3 norm=0.02812896 norm*tick=2.4183992 exact copy=1.0000 partial (a=.1)=0.9922481
+d= 4 norm=0.03851717 norm*tick=2.4836471 exact copy=1.0000 partial (a=.1)=0.9819779
+d= 5 norm=0.04872079 norm*tick=2.5132741 exact copy=1.0000 partial (a=.1)=0.9659913
+d= 6 norm=0.05883595 norm*tick=2.5292224 exact copy=1.0000 partial (a=.1)=0.9441796
+d= 7 norm=0.06890160 norm*tick=2.5387903 exact copy=1.0000 partial (a=.1)=0.9171174
+d= 8 norm=0.07893670 norm*tick=2.5449809 exact copy=1.0000 partial (a=.1)=0.8857869
+d= 9 norm=0.08895159 norm*tick=2.5492165 exact copy=1.0000 partial (a=.1)=0.8513221
+d=10 norm=0.09895240 norm*tick=2.5522419 exact copy=1.0000 partial (a=.1)=0.8148305
+d=11 norm=0.10894300 norm*tick=2.5544781 exact copy=1.0000 partial (a=.1)=0.7772937
+d=12 norm=0.11892598 norm*tick=2.5561775 exact copy=1.0000 partial (a=.1)=0.7395255
+PASS: agreement, full meters, energy decomposition, arbitrary tags and sharp interaction

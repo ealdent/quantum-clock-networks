@@ -1,0 +1,41 @@
+\head{10}{How well isolated is the history?}
+Write $\Delta$ for the first positive energy in the specified sector. Let $m=\max_r m_r$, $D_G$ be the diameter of $G$, and keep the unit weights in Section 2. Take at least one nontrivial memory pinned at a vertex or at the two ends of an edge.
+\take{\textbf{Bounds for uniform routes.}
+\[
+ \frac1{1+2M(1+D_G)+2(N-1)m}\ \le\Delta\le\frac2M .
+\]
+The upper bound becomes $1/M$ with a vertex memory. For the complete graph the gap is of order $1/N!$. The number of equally weighted routes creates a cost in this Hamiltonian.}
+
+\sub{Proof}
+In the space of true paths, apply the unitary change of basis $V_p^\dagger$ at each label. This reduces the propagation energy to squared differences of neighboring vectors. Coincidence pins are unchanged because the path is empty. Resolve data into a common product basis of the pins. In every basis direction except the prescribed input, at least one coincidence vertex $a$ is penalized. In the input direction take amplitudes orthogonal to the ground vector, hence of sum zero. Subtracting their value at any anchor $a$ only increases the squared norm and leaves all differences unchanged. This makes their anchor value zero.
+
+For scalar amplitudes $f$, write $f_r$ for the empty path at $r$. Along the coincidence graph Cauchy--Schwarz gives $|f_r|^2\le(1+D_G)(|f_a|^2+E_{\rm pair})$. Along each branch,
+\[
+ \sum_{p\in\mathcal P_r}|f_p|^2
+ \le 2m_r |f_r|^2+2(N-1)m_r E_{{\rm grow},r}.
+\]
+Indeed the longest chain from $r$ has length $N-1$ and no difference is counted more than $m_r$ times. Summing proves the needed estimate inside the true sector.
+
+For a fixed nonempty collection of stray cycles, retract the path to coincidence as in Section 3. Use the same inequalities on the remaining valid paths, undoing their unitary transports. Their counts are at most $m_r$. The coincidence anchor $a$ on a cycle has its norm charged by a degree violation. Paired hops are available even at invalid positions. Different cycle collections use disjoint growth terms, paired hops and anchor labels. Invalid configurations themselves have total squared norm at most the degree energy. Adding the estimates proves the lower bound.
+
+For the upper bound choose a constant vector in the transported basis with one wrong memory. It is orthogonal to the ground state and pays only the one or two coincidence pins. Finally, $M=N!\sum_{j=0}^{N-1}1/j!$ on $K_N$, where $m=M/N$ and $D_G=1$.
+
+\head{11}{A collective count can remove the factorial cost}
+\sub{An explicit change of resources}
+On $K_{n+1}$, $n\ge2$, allow the transition coefficient to depend on the total number $q$ of flags. This is an extra collective resource. Also penalize coincidence at $q>0$ by one. Keep paired hopping and other pins. Set
+\[
+ \nu_0=\nu_n=1,\quad \nu_q=1/\sqrt n\ (0<q<n),\quad
+ \phi_q=\nu_q/\sqrt{b_q},\quad \alpha_q=\phi_{q+1}/\phi_q.
+\]
+Use the growth penalty $\|\psi_{\rm child}-\alpha_q V\psi_{\rm parent}\|^2/(1+\alpha_q^2)$. A permitted growth checks emptiness at its target. On invalid labels with $q\ge n$ choose $\alpha_q=1$. Section 3 still applies, with amplitudes proportional to $\phi_q$. Now $P_n=1/(3-1/n)$ and all permutations are still equiprobable given completion.
+
+\take{\textbf{Weighted gap.} With these conventions,
+$\displaystyle \frac{1}{1+12n^2}\le\Delta\le\frac{6}{n^2}$.}
+
+After undoing the unitaries, write $\psi_p=\phi_q f_p$. An edge from level $q$ has coefficient $c_q=(\phi_q^{-2}+\phi_{q+1}^{-2})^{-1}$ on squared differences. The descendant weight for this edge is $\sum_{j\ge q+1}\nu_j^2/b_{q+1}\le3/b_{q+1}\le6n c_q$. Thus the branch inequality in Section 10 becomes
+\[
+ \sum_{p\in\mathcal P_r}\|\psi_p\|^2\le 6|f_r|^2+12n^2 E_{{\rm grow},r}.
+\]
+At coincidence $\sum_r|f_r|^2\le2N|f_a|^2+2E_{\rm pair}$ by direct links, with the weighted-mean subtraction for the correct input. Since $N=n+1\le n^2$, these coefficients suffice. A stray collection of $c$ cycle edges occupies exactly $c$ vertices, so branching at total flag count $q$ remains $n-q$. Its branch root contributes at most $6|f_r|^2/b_c\le6n\|\psi_r\|^2$ paid by the added coincidence penalty. Invalid labels cost at most one extra copy of the energy. For the upper bound choose $f_p=q/n-1/2$ in the correct input direction. Its weighted mean is zero, its squared norm per root is at least $1/2$, and its energy per root is at most $3/n^2$ since $c_q\le\phi_{q+1}^2$.
+\fig{gaps}
+\capn{Left, exact order conflict on a ring. Right, two different Hamiltonians on complete graphs. The plotted gap inequalities are one-sided and use the term weights specified in the text.}

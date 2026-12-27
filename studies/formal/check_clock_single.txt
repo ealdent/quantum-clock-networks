@@ -1,0 +1,10 @@
+d  2   S=.99   single 0.980392157   unrestricted 1.000000000
+d  3   S=.99   single 0.985221675   unrestricted 0.985221675
+d  4   S=.99   single 0.985782676   unrestricted 0.988967809
+d  5   S=.99   single 0.986416779   unrestricted 0.986416779
+d  6   S=.99   single 0.986672731   unrestricted 0.988192386
+d  7   S=.99   single 0.986944692   unrestricted 0.986944692
+d  8   S=.99   single 0.987095976   unrestricted 0.988044389
+d  9   S=.99   single 0.987253505   unrestricted 0.987253505
+d 10   S=.99   single 0.987355558   unrestricted 0.988027044
+1376 comparisons with exact phase quadrature

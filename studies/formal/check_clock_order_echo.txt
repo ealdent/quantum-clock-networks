@@ -1,0 +1,18 @@
+Circuit                     G           H           S
+Bypass                 1.00000000  0.85355339  1.85355339
+Keep M and W           1.00000000  0.67677670  1.67677670
+Clear only M           1.00000000  0.67677670  1.67677670
+Undo both              1.00000000  0.85355339  1.85355339
+Project M then undo    1.00000000  0.67677670  1.67677670
+Fair phase then undo   1.00000000  0.67677670  1.67677670
+Definite mixture       1.00000000  0.67677670  1.67677670
+No tick, keep M and W  1.00000000  0.85355339  1.85355339
+No tick, project+undo  1.00000000  0.85355339  1.85355339
+No tick, keep D tag    1.00000000  0.67677670  1.67677670
+101 projection strengths match random phases in all 256 entries.
+The definite-order simulator reproduces all 42 grid points below threshold.
+Visibility 0.000000   tuned score 1.75000000
+Visibility 0.250000   tuned score 1.75769410
+Visibility 0.414214   tuned score 1.77059805
+Visibility 0.500000   tuned score 1.77950850
+Visibility 1.000000   tuned score 1.85355339

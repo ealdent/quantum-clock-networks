@@ -1,0 +1,8 @@
+Full H n=3 q=2 dim=1000 local commutator entries=40
+n=3 wall agreement=0.614264067 fair orbit optimum at equal weights=0.500000000
+Full H n=4 q=3 dim=50625 local commutator entries=1800
+n=4 wall agreement=0.478428025 fair orbit optimum at equal weights=0.375000000
+Full H n=5 q=2 dim=100000 local commutator entries=4000
+n=5 wall agreement=0.389917026 fair orbit optimum at equal weights=0.300000000
+n=6 wall agreement=0.328130149 fair orbit optimum at equal weights=0.250000000
+PASS: mixed signals, phase budgets, orbit identities, 1,200 random decoders, sharp scores

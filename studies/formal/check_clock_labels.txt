@@ -1,0 +1,6 @@
+Best counts in order: current, either neighbour, immediately poorer
+3 cells,  48 words   lamps  8  16  16   signs  24  30  24
+4 cells, 128 words   lamps 16  32  32   signs  62  76  62
+5 cells, 320 words   lamps 32  64  64   signs 152 187 152
+Nonuniform six-cell control: worst conditional rejection 0.000000750, poorer guess 0.473995, upper bound 0.495238
+6 cells, 768 words   lamps 64 128 128   signs 364 449 364

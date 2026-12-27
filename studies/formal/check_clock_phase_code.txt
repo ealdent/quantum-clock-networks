@@ -1,0 +1,5 @@
+Earlier labels: 1006324069 to 6726236798 millionths before zero
+Target mass 9/280   fraction of upper bound 9/10
+Earlier labels: 8804975468 to 1823113800240 millionths before zero
+Target mass 142857/4000000   fraction of upper bound 999999/1000000
+PASS: two 746-label schedules, all earlier weights above 10^-8

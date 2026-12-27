@@ -1,0 +1,10 @@
+n=   1   labels reconstructed   50   qubits   0   D/n^18 1.000000
+n=   2   labels reconstructed  761   qubits  27   D/n^18 275.871548
+n=   3   labels reconstructed 1536   qubits  40   D/n^18 1488.791597
+n=   4   labels reconstructed 2290   qubits  48   D/n^18 3441.250192
+n=   5   labels reconstructed 3104   qubits  55   D/n^18 5670.702630
+n=   6   labels reconstructed 3845   qubits  60   D/n^18 7897.400207
+n=  16   labels reconstructed  300   qubits  87   D/n^18 21982.209225
+n= 263   labels reconstructed  300   qubits 160   D/n^18 38786.800203
+n= 393   labels reconstructed  300   qubits 171   D/n^18 39258.507973
+n=1000   labels reconstructed  300   qubits 195   D/n^18 39845.435858

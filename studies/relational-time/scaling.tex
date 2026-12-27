@@ -1,0 +1,18 @@
+\head{04c}{How many pairs keep a long path useful?}
+\sub{A threshold that allows the distance to grow}
+Let each of $L$ links carry $K$ independent balanced pairs. Helpers may mix their copies at fixed total local charge. Put $p_i=2^{-K}\binom Ki$, zero off $0,\ldots,K$, and $h_s=\sum_i\sqrt{p_i p_{i+s}}$. Write $J=\mathcal F^{(K)}_{a\to b}/\omega^2$.
+\take{\textbf{Finite bounds.} For $L,K\ge1$,
+\[
+ \frac{h_1^{2L}}{1-h_1^{2L}}\ \le J\le\
+ \min\left\{\frac K L,\ 2\sum_{s=1}^K s^2 e^{-Ls^2/(2K)}\right\}.
+\]
+As $L$ grows, a fixed positive target for $J$ requires and can be met with order $L$ pairs per link. With $K/L\to\infty$ the efficiency $J/(K/L)$ tends to one. With $K/L\to0$ the information falls exponentially in $L/K$ or faster.}
+
+\sub{Proof by comparing adjacent counts}
+Orient the path toward $b$. The counts $Z_1,\ldots,Z_L$ on the initial halves of the links are independent with distribution $p$. The helper charges determine precisely the successive differences. Given those differences $y$, let $q_y(i)$ be the posterior law of $Z_1$, and $a_s(y)=\sum_i\sqrt{q_y(i)q_y(i+s)}$. Two compatible strings differing by $s$ at the start differ by $s$ throughout. Summing over all strings, independence gives $\E a_s=h_s^L$.
+
+For a probability vector $q$, put $\xi_i=\sqrt{q(i)}$ on $\ell^2(\Z)$, let $X$ be position and $U$ the unit shift. Then $[X,U]=U$. Subtract the means from both operators in the commutator. Cauchy--Schwarz gives $a_1\le 2\sqrt{\Var_q X}\sqrt{1-a_1^2}$, since both centered shifts have the same norm on $\xi$. Jensen for the convex function $x^2/(1-x^2)$ proves the lower bound using Section 3.
+
+For the other direction $\Var_q X=\sum_{s>0}s^2\sum_i q(i)q(i+s)\le\frac12\sum_{s>0}s^2 a_s$ since $q(i)+q(i+s)\le1$. Apply Cauchy--Schwarz to $h_s$ with opposite exponential tilts. For $\lambda>0$, symmetry and $\cosh(x)\le e^{x^2/2}$ yield $h_s\le e^{-\lambda s/2}\cosh(\lambda/2)^K\le e^{-\lambda s/2+K\lambda^2/8}$. Set $\lambda=2s/K$. Section 4 gives the electrical bound.
+
+Finally $h_1=\E\sqrt{1-D^2}$ for $D$ the average of $K+1$ independent fair signs, by Pascal's identity as in Section 6. Since $\E D^2=1/(K+1)$ and $\E D^4\le3/(K+1)^2$, $1-h_1=1/(2K)+O(K^{-2})$ by $0\le1-\sqrt{1-x}-x/2\le x^2/2$. Hence for $K/L\to c>0$ finite the lower bound tends to $1/(e^{1/c}-1)$. The two extreme regimes follow from the displayed bounds, using the summable Gaussian tail when $L/K$ diverges.

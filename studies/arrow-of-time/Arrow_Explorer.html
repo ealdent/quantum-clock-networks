@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two ends, one stationary state</title>
+<style>
+:root{--ink:#162f42;--sea:#006961;--red:#a34522;--muted:#475f71;--rule:#cbd9dc}*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;font-size:16px;color:var(--ink);background:#f5f7f6;margin:0;line-height:1.52}
+main{max-width:990px;padding:clamp(16px,4vw,44px);margin:auto;background:white}
+header{max-width:760px}h1{font-size:clamp(29px,5vw,46px);line-height:1.08;letter-spacing:-.045em;margin:8px 0}
+h2{font-size:1.25em;line-height:1.2;letter-spacing:-.02em;margin:0 0 .5em}p{margin:.6em 0}
+.small,footer{color:var(--muted);font-size:.87em}.tag{font-size:.74em;letter-spacing:.12em;color:var(--sea);font-weight:750;text-transform:uppercase}
+.controls{background:#e6f3f0;margin:22px 0;padding:18px 22px;display:grid;grid-template-columns:1fr 1fr;gap:12px 32px}
+label{display:block;font-weight:650}output{float:right;color:var(--sea);font-variant-numeric:tabular-nums}
+input{display:block;width:100%;margin:9px 0;accent-color:var(--sea);cursor:pointer}
+button{color:var(--ink);border:1px solid #96b4b3;border-radius:5px;background:white;font:inherit;padding:7px 10px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+section{margin:25px 0;border-bottom:1px solid var(--rule);padding-bottom:24px}
+.flow{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:center}
+svg{width:100%;height:auto;display:block}svg text{font:13px system-ui;fill:var(--muted)}
+.value{font-size:1.85em;line-height:1.25;font-weight:700;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.pos{color:var(--sea)}.neg{color:var(--red)}.meter{height:11px;margin:5px 0 7px;background:#e2eaeb;border-radius:8px}
+.meter span{background:var(--sea);display:block;height:100%;border-radius:8px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{padding:12px 15px;border-left:3px solid var(--sea);margin-top:17px;background:#f2f7f6}
+footer{padding-bottom:34px}
+@media(max-width:680px){.controls,.flow{grid-template-columns:1fr;gap:12px}.value{font-size:1.65em}.controls{padding:13px 16px}button{font-size:.9em}}
+</style></head>
+<body><main>
+<header><div class="tag">Quantum clock networks &nbsp; / &nbsp; Research model</div><h1>Two ends, one stationary state</h1>
+<p>One observer finds more entanglement at the right end of the interval. Another finds more at the left. Both descriptions occur with equal weight. Explore what an observer can measure when the clock itself is hidden.</p></header>
+<div class="controls">
+<div><label for="field">Transverse field <i>g</i> <output id="gv">0.60</output></label><input type="range" min="0.01" max="1.3" step="0.01" id="field" value=".6">
+<div class="small">Order vanishes at <i>g</i> = 1 in the large-system limit.</div></div>
+<div><label for="phase">Clock reading <output id="pv">90°</output></label><input type="range" min="-90" max="270" step="1" id="phase" value="90">
+<div class="small">Compare −90° with +90°. At +270° the cycle repeats.</div></div></div>
+<section><h2>How the two records differ</h2>
+<div class="flow"><div>
+<svg viewBox="0 0 464 255" role="img" aria-label="One-sided entropy for each branch over a full cycle">
+<rect x="40" width="202" y="17" height="193" fill="#edf6f4"/>
+<path d="M40 17H444 M40 113.5H444 M40 210H444" fill="none" stroke="#c5d5d6"/>
+<text x="21" y="22">1</text><text x="11" y="118">½</text><text x="21" y="214">0</text>
+<g text-anchor="middle"><text x="40" y="232">−90°</text><text x="141" y="232">0°</text><text x="242" y="232">90°</text><text x="343" y="232">180°</text><text x="444" y="232">270°</text></g>
+<path id="up" fill="none" stroke="#006961" stroke-width="3.5"/>
+<path id="down" fill="none" stroke="#a34522" stroke-width="3.5" stroke-dasharray="7 4"/>
+<line id="at" y1="12" y2="214" stroke="#162f42" stroke-width="1.5"/>
+<circle r="5" id="p1" fill="#006961" stroke="white"/><circle r="5" id="p2" fill="#a34522" stroke="white"/></svg>
+<div class="small">Shading marks the chosen half-cycle. Each curve shows the limiting entropy in bits of one member of a two-qubit pair.</div>
+</div>
+<div><div class="nums"><div class="pos"><b>+ &nbsp;Solid</b><div class="value" id="plus"></div></div><div class="neg"><b>− &nbsp;Dashed</b><div class="value" id="minus"></div></div></div>
+<p id="story"></p><div class="small">A branch identifies the less entangled end. Neither branch is preferred by the full state.</div></div></div>
+</section>
+<section><h2>Hide the clock and try to identify the branch</h2>
+<p>Each cell has a frequency. With three identical frequencies a half-turn exchanges the two histories. A 1 + 1 = 2 resonance preserves a measurable difference even when the phase is unknown.</p>
+<nav><button id="single" aria-pressed="false">Frequencies 1, 1, 1</button><button id="double" aria-pressed="true">Frequencies 1, 1, 2</button></nav>
+<div class="flow" style="margin-top:22px"><div><label for="triples">Disjoint triples <output id="nv">1</output></label><input id="triples" type="range" min="1" max="250" step="1" value="1">
+<div id="facts" class="small"></div></div>
+<div><div class="value pos" id="prob"></div><div class="meter"><span id="bar"></span></div><b>Chance of identifying the branch</b></div></div>
+<div class="note" id="explanation"></div>
+<p class="small">These are exact predictions for the indicated measurement after taking the thermodynamic limit. Zero outcomes give no vote. Ties are resolved randomly. The one-triple test is optimal. Joint measurements across many triples can do better.</p>
+</section>
+<section><h2>What the ordering law has to supply</h2>
+<div class="nums"><div><div class="value" id="order"></div>Ordered moment</div><div><div class="value" id="cost"></div>Minimum measured entropy deficit per cell in bits</div></div>
+<p>The clock equation permits every seed. A symmetric interaction favors alignment between cells. Reading the shared sign reveals that underlying order. The entropy deficit is measured against uniformly random spin strings.</p></section>
+<footer>Use with <i>Arrow_of_Time.pdf</i>, Sections 8–10. This is a calculation for an ideal periodic model. It gives no unique future or irreversible dynamics. All controls operate locally without network access.</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const put=(id,v)=>{el(id).textContent=v};
+function h(p){return p<=0||p>=1?0:-p*Math.log2(p)-(1-p)*Math.log2(1-p)}
+function S(p){return h((1-Math.sqrt(Math.max(0,1-p*p)))/2)}
+function majority(m,n){
+ const a=m*m/4, good=a*(1+m)/2, bad=a-good;
+ let d=new Float64Array(2*n+3);d[n+1]=1;
+ for(let k=0;k<n;k++){
+   const e=new Float64Array(d.length);
+   for(let j=n+1-k;j<=n+1+k;j++){
+     e[j-1]+=d[j]*bad;e[j]+=d[j]*(1-a);e[j+1]+=d[j]*good;
+   }
+   d=e;
+ }
+ let p=d[n+1]/2;for(let i=n+2;i<d.length;i++)p+=d[i];return Math.min(1,p)
+}
+let resonant=true;
+function render(){
+ const g=+el('field').value, m=Math.sqrt(Math.max(0,1-g*g)),t=+el('phase').value,n=+el('triples').value;
+ const x=v=>40+(v+90)*404/360, y=p=>210-p*193;
+ const entropy=(d,s)=>S((1+s*m*Math.sin(d*Math.PI/180))/2);
+ put('gv',g.toFixed(2));put('pv',t+'°');put('nv',n);
+ for(const [s,id,dot,out] of [[1,'up','p1','plus'],[-1,'down','p2','minus']]){
+   let path='';
+   for(let i=-90;i<=270;i+=2)path+=(i===-90?'M':'L')+x(i).toFixed(2)+' '+y(entropy(i,s)).toFixed(2);
+   el(id).setAttribute('d',path);el(dot).setAttribute('cx',x(t));el(dot).setAttribute('cy',y(entropy(t,s)));
+   put(out,entropy(t,s).toFixed(3))
+ }
+ el('at').setAttribute('x1',x(t));el('at').setAttribute('x2',x(t));
+ put('story',m===0?'Both curves coincide. The two signs no longer produce a macroscopic difference.':'From −90° to +90° the solid branch gains '+(S((1+m)/2)-S((1-m)/2)).toFixed(3)+' bits per pair. The dashed branch loses the same amount.');
+ const p=resonant?majority(m,n):.5;
+ put('prob',p>.99995?'>99.995%':(100*p).toFixed(2)+'%');el('bar').style.width=(100*p)+'%';
+ put('facts',!resonant?'The two reduced states are exactly equal.':m===0?'Order has vanished, so the resonance carries no sign.':'A triple votes '+(25*m*m).toFixed(2)+'% of the time. When it votes, it is correct '+(50*(1+m)).toFixed(1)+'% of the time.');
+ put('explanation',!resonant?'No clock-free measurement can improve on a fair guess with only frequency one.':m===0?'Having the right frequencies is insufficient without collective order.':'The measured correlation has opposite signs in the two branches. Changing the clock reading leaves this test unchanged.');
+ put('order',m.toFixed(3));put('cost',(1-h((1+m)/2)).toFixed(3));
+ el('single').setAttribute('aria-pressed',String(!resonant));el('double').setAttribute('aria-pressed',String(resonant));
+}
+for(const id of ['field','phase','triples'])el(id).addEventListener('input',render);
+el('single').onclick=()=>{resonant=false;render()};el('double').onclick=()=>{resonant=true;render()};render()
+</script></body></html>

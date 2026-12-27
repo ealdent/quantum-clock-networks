@@ -1,0 +1,21 @@
+study	figure	description
+arrow	order	The two branches exchange their entanglement profiles over a clock cycle. The difference vanishes as the transverse field reaches the transition in the large-system limit.
+arrow	transition	The full state has two magnetization peaks in the ordered phase. Rescaling the critical magnetization compares distributions at three sizes.
+arrow	resonance	A half-turn reverses a frequency-one signal and leaves a frequency-two signal unchanged.
+choice	contrast	Rephasing removes the opposite-reading contrast in the record mean. The spread increases and the clock-independent witness stays fixed.
+order	square	Clockwise and counterclockwise routes from the same root encounter A and B in opposite orders.
+order	gaps	The smallest conflicting fraction on a ring approaches one half. The second panel compares gap bounds for complete graphs.
+loops	gaps	The copy count needed to reveal a cycle under phase covariance varies with the three edge gaps.
+loops	agreement	The upper bound with entangled readers approaches the separable ceiling of 81.83 percent as the number of readers grows.
+observer	reading	A chooses a bit, B reads it and chooses a second bit, and C reads the second bit before choosing a third.
+observer	typical	The extreme record probabilities approach the uniform value as the number of states per record pattern increases.
+observer	contexts	Disjoint pairs let B infer the memory block. Overlapping pairs leave the same local symbol compatible with different blocks.
+feedback	triangle	Labs A, B and C each have a rule and a record. Eight permitted triples of symbols obey the same pair constraint on all three links.
+feedback	gap	The computed energy gap and its lower bound both decrease as the smallest option becomes less likely.
+dimension	split	Separators on a path, a surface and a three-dimensional volume have dimension at least zero, one and two respectively.
+dimension	seam	A scalar coordinate on a cut circle has to jump where the two ends represent the same point.
+dimension	held	Two orientations of six sites yield identical values for all five measured correlations.
+dimension	bias	Net orientation bias compares the fractions of consistent assignments pointing in opposite directions along a path with loose ports.
+internal	contacts	Three sites have the same possible contacts. In one directed wiring the all-relay rule gives only 000. A directed cycle also allows 111.
+internal	signals	On a noisy ring the excess odds fall exponentially with size. On a separate weighted path the limiting transmission starts rising above scaled activity one.
+direction	clock-window	In six dimensions the first informative triple uses dates 0, 5 and 10. The envelope peaks at a² = 3/4 with signal 27/256. The top and bottom of the return circle give the two maximizing orientations.

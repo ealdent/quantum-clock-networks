@@ -1,0 +1,4 @@
+42 arbitrary correlated inputs, two to eight labels each, all local outcomes retained.
+Each pair of labels has equal weight even given the two classical outcomes and the spectator.
+Three levels. Expected joint hits in 972 runs at labels (0,0) and (1,1).
+Proposed source 3 and 0. Stationary imitation 3 and 0 before the intervention, 1 and 1 after.

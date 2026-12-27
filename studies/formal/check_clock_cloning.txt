@@ -1,0 +1,8 @@
+d 2   success at joint maximum 1.000000000   at S=.99   a 7.8994949   T 0.593994949   success 1.000000000
+d 3   success at joint maximum 0.777777778   at S=.99   a 16.6977156   T 0.467984771   success 0.985221675
+d 4   success at joint maximum 0.857142857   at S=.99   a 22.2832191   T 0.388085129   success 0.988967809
+d 5   success at joint maximum 0.760000000   at S=.99   a 28.1976220   T 0.343238507   success 0.986416779
+d 6   success at joint maximum 0.818181818   at S=.99   a 32.9508907   T 0.309467130   success 0.988192386
+d 7   success at joint maximum 0.755102041   at S=.99   a 37.8132618   T 0.286499522   success 0.986944692
+d 8   success at joint maximum 0.800000000   at S=.99   a 42.0155051   T 0.267632527   success 0.988044389
+49 Choi optimum and success LP comparisons, 833 direct phase checks

@@ -1,0 +1,111 @@
+'BellPath.marked_exact' does not depend on any axioms
+'BellPath.unmarked_exact' does not depend on any axioms
+'BellPath.ring_impossible' does not depend on any axioms
+'ChargeParity.parity_mask' does not depend on any axioms
+'ChargeParity.parity_mass' depends on axioms: [propext, Quot.sound]
+'ChargeParity.parity_equal' depends on axioms: [propext, Quot.sound]
+'ChargeParity.sharp_impossible' depends on axioms: [Quot.sound]
+'CycleWitness.strict_bin' does not depend on any axioms
+'CycleWitness.bin_certificate' does not depend on any axioms
+'CycleWitness.sum_certificate' does not depend on any axioms
+'CycleWitness.moment_rigidity' does not depend on any axioms
+'CycleWitness.attains' does not depend on any axioms
+'Kernel.same_anchor' does not depend on any axioms
+'Kernel.all_pins' does not depend on any axioms
+'Kernel.stray_zero' does not depend on any axioms
+'Kernel.from_pin' does not depend on any axioms
+'Kernel.unique_given_anchor' does not depend on any axioms
+'Kernel.extension_exists' does not depend on any axioms
+'Kernel.ordered_norm' does not depend on any axioms
+'Kernel.branch_weight' does not depend on any axioms
+'OperationalCuts.autonomous_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalCuts.reachable_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalCuts.greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalCuts.prefix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalCuts.forced_by_peeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OperationalCuts.models_closed' does not depend on any axioms
+'OperationalCuts.horn_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orientation.all_flips_reverse' does not depend on any axioms
+'Orientation.allowed_coherent' does not depend on any axioms
+'Orientation.mask_classification' does not depend on any axioms
+'Orientation.component_reversal' does not depend on any axioms
+'Orientation.agree_on_component' does not depend on any axioms
+'Orientation.anchored' does not depend on any axioms
+'Orientation.connected_dichotomy' does not depend on any axioms
+'Orientation.at_fixed_data' does not depend on any axioms
+'Orientation.swapped_incomparable' does not depend on any axioms
+'Orientation.periodic_orbit_incomparable' does not depend on any axioms
+'Orientation.no_unique_origin' does not depend on any axioms
+'Orientation.optimal_rule_valid' does not depend on any axioms
+'Orientation.optimal_at_bin' does not depend on any axioms
+'Orientation.optimal_at_all_bins' does not depend on any axioms
+'Orientation.bin_identity' does not depend on any axioms
+'Orientation.optimum_identity' does not depend on any axioms
+'Orientation.finite_risk' does not depend on any axioms
+'Orientation.identical_laws' does not depend on any axioms
+'ParityDecoder.runs' depends on axioms: [propext, Quot.sound]
+'ParityDecoder.recognized' depends on axioms: [propext, Quot.sound]
+'ParityDecoder.counts' depends on axioms: [propext, Quot.sound]
+'ParityFactor.transport' does not depend on any axioms
+'ParityFactor.cancels' depends on axioms: [propext]
+'PathOrder.middle' does not depend on any axioms
+'PathOrder.conflict' does not depend on any axioms
+'PathOrder.cycle_conflict' does not depend on any axioms
+'PathOrder.lower' does not depend on any axioms
+'PathOrder.increasing' does not depend on any axioms
+'PathOrder.block_schedule' does not depend on any axioms
+'RecordOrder.before_refl' does not depend on any axioms
+'RecordOrder.before_trans' does not depend on any axioms
+'RecordOrder.separated_iff_antisymm' does not depend on any axioms
+'RecordOrder.supported_down' does not depend on any axioms
+'RecordOrder.exact_iff' does not depend on any axioms
+'RecordOrder.recover' does not depend on any axioms
+'RecordOrder.principal_supported' does not depend on any axioms
+'RecordOrder.complete_iff_closed' does not depend on any axioms
+'RecordOrder.insertion_iff' does not depend on any axioms
+'RecordOrder.cover_iff_three' does not depend on any axioms
+'RecordOrder.incomparable_iff_four' does not depend on any axioms
+'RecordOrder.reverse_iff' does not depend on any axioms
+'RecordOrder.symmetric_no_arrow' does not depend on any axioms
+'RingBound.uniform_counts' does not depend on any axioms
+'RingBound.overlap_bound' does not depend on any axioms
+'RingBound.rank_order' does not depend on any axioms
+'RingBound.count_unique' does not depend on any axioms
+'RingBound.count_exists' does not depend on any axioms
+'RingBound.count_prefix' does not depend on any axioms
+'RingBound.count_initial' does not depend on any axioms
+'RingBound.counted_bound' does not depend on any axioms
+'RingBound.bad_lower' does not depend on any axioms
+'RingBound.witness_linear' does not depend on any axioms
+'RingBound.witness_cw' does not depend on any axioms
+'RingBound.witness_cc' does not depend on any axioms
+'RingBound.witness_attains' does not depend on any axioms
+'RingBound.optimal' does not depend on any axioms
+'RouteOrder.earlier_mem' does not depend on any axioms
+'RouteOrder.earlier_ne' does not depend on any axioms
+'RouteOrder.earlier_trans' does not depend on any axioms
+'RouteOrder.must_may' does not depend on any axioms
+'RouteOrder.may_ne' does not depend on any axioms
+'RouteOrder.must_trans' does not depend on any axioms
+'RouteOrder.must_strict' does not depend on any axioms
+'RouteOrder.prefix_mem' does not depend on any axioms
+'RouteOrder.earlier_of_left' does not depend on any axioms
+'RouteOrder.must_iff_record' does not depend on any axioms
+'RouteOrder.pairwise_iff' does not depend on any axioms
+'RouteOrder.compatible_iff' does not depend on any axioms
+'RouteOrder.least_common_order' does not depend on any axioms
+'RouteOrder.acyclic_iff' does not depend on any axioms
+'RouteOrder.crossed_distinct' does not depend on any axioms
+'RouteOrder.crossed_may' does not depend on any axioms
+'RouteOrder.crossed_cycle' does not depend on any axioms
+'RouteOrder.crossed_not_must' does not depend on any axioms
+'RouteSignal.hot' depends on axioms: [propext]
+'RouteSignal.witness' depends on axioms: [propext]
+'RouteSignal.baseline' depends on axioms: [propext]
+'RouteSignal.inside_iff' depends on axioms: [propext, Quot.sound]
+'RouteSignal.bad_iff' depends on axioms: [propext, Quot.sound]
+'RouteSignal.unseen' depends on axioms: [propext]
+'RouteSignal.independent' depends on axioms: [propext]
+'RouteSignal.full_count' depends on axioms: [propext]
+'UnorientedPorts.ports_eliminated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnorientedPorts.exact_encoding' depends on axioms: [propext, Classical.choice, Quot.sound]

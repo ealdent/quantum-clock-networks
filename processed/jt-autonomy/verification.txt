@@ -1,0 +1,109 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lean --trust=0 -DwarningAsError=true
+
+[control/Algebra.lean]
+'Reading.preserved' depends on axioms: [propext]
+'Reading.invisible' depends on axioms: [propext]
+'Reading.instrument' depends on axioms: [propext]
+
+[control/Distance.lean]
+'DistanceTest.fixed' does not depend on any axioms
+'DistanceTest.pinching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceTest.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceTest.collar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistanceTest.advantage' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[control/Readout.lean]
+'JTReadout.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTReadout.untouched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTReadout.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTReadout.full_requires_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTReadout.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTReadout.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTReadout.back_to_chance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTReadout.diagonal_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTReadout.no_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTReadout.sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[free/Transport.lean]
+'FreeDiamond.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeDiamond.receiver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeDiamond.odds_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeDiamond.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeDiamond.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeDiamond.blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeDiamond.mix' does not depend on any axioms
+'FreeDiamond.ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeDiamond.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeDiamond.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeDiamond.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[imprint/Focus.lean]
+'Focus.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Focus.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Focus.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Focus.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Focus.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Focus.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[imprint/Parity.lean]
+'Rail.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rail.orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rail.marginal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rail.dephase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rail.eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rail.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rail.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rail.blind_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[boundary/Shock.lean]
+'JTShock.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTShock.blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTShock.projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTShock.resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTShock.reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTShock.lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTShock.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTShock.packets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTShock.contrast_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTShock.exchange_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTShock.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[continuum/Edge.lean]
+'JTBoundary.tip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTBoundary.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTBoundary.susceptibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTBoundary.bilateral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTBoundary.collar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTBoundary.kink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTBoundary.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTBoundary.normal_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTBoundary.kick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTBoundary.schwarzian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTBoundary.low_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JTBoundary.high_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[control/check.py]
+14641 calibration bounds for arbitrary diagonal entries of effects.
+561 coherent charge-conserving rotations at the bound.
+1331 conditional memory basis changes with zero signal.
+
+[free/check.py]
+6859 fractional receiver, involution and separation checks.
+6561 current transports with independent zero offsets.
+2400 material-port comparisons with arbitrary real joint amplitudes.
+
+[imprint/check.py]
+2750 discrete dilaton constraints with separated source and sampling bands.
+361 full-rank parity mixtures, both local marginals, spectrum and two geometric scores.
+7875 spectral threshold reductions and symmetric current shifts.
+
+[boundary/check.py]
+86 full-rank logical states and 946 exact phase and dilation comparisons.
+
+[continuum/check.py]
+1331 moment triples including 5 compensated cases.
+3159 strict cross-covariance differences under one-sided dilations.
+444 grid Green identities and 168 compensated stress shifts.
+
+PASS: 8 Lean files, 66 standard-only axiom reports, 5 exact calculation scripts.

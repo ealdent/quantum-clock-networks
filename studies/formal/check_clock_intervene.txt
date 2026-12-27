@@ -1,0 +1,5 @@
+Integer commutator recovered: both 16 x 16 equations and paired bound 177870
+512 dimensions, 33 energies: both parity operators vanish within every energy
+Four question pairs: 50% at rest, 85.355339% after one ground read, 100% with help
+Every branch retained: both outputs also match reversible gates with no read
+64 joint slices agree with free evolution, probe differences 1/8 and 1/16

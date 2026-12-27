@@ -1,0 +1,6 @@
+746 positive weights above 0.00005, 745 moments and one exact balance equation
+182 positive, 374 negative, 190 positive. Both cut margins exceed 20000000
+Direct at -830000000 and reverse at -225000000 have equal accuracy
+0.70011130659155246282 < each < 0.70011130659155246283
+0.90022261318310492564 < full < 0.90022261318310492565
+PASS: 1.57766e-12 < each shortfall < 1.57767e-12, cumulative data within 5e-9

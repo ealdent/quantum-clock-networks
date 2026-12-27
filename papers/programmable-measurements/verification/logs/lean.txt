@@ -1,0 +1,58 @@
+Checked 19 source files. No local imports outside this distribution are needed.
+Fresh project object check passed.
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Using precompiled Mathlib packages from papers/cycle-obstruction/formal/.lake/packages
+Compiling the proof library with --trust=0 -DwarningAsError=true.
+  [ProgMeas/Basic.lean] OK
+  [ProgMeas/Dilation.lean] OK
+  [ProgMeas/LowerBound.lean] OK
+  [ProgMeas/UpperBound.lean] OK
+  [ProgMeas/Main.lean] OK
+  [ProgMeas.lean] OK
+Auditing transitive axiom use in the compiled modules.
+PASS  6 modules, 583 local constants checked for forbidden axioms.
+PASS  199 named theorem locations, printed signatures and axiom sets agree.
+Replaying the compiled project modules through the Lean kernel.
+PASS  6 modules, 583 local constants accepted again by the Lean kernel.
+'ProgMeas.projective_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.projective_scaling_classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.yoshida_soeda_murao_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.perez_garcia_projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.binary_povm_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.binary_povm_scaling_classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.paramDim_eq_twice_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.paramDim_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.paramDim_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.paramDim_rankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.binary_exponent_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.binary_exponent_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.effect_op_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.povm_unitary_dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.coherent_query_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.QueryCircuit.telescoping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.QueryCircuit.event_prob_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.QueryCircuit.induced_program_povm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.povm_disjoint_trace_le_dim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.one_use_dimension_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.cayley_conj_first_err' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.cayley_conj_linear_err' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.unitary_pow_linear_err' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.probe_prob_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.bernoulli_hoeffding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.stepCoord_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.adaptive_decoder_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.universal_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.chartU_taylor2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.local_chart_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.isCompact_isProjMeas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.projMeas_finite_atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.chart_rounding_frob_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.universal_classical_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.universal_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.binary_povm_convex_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.binary_povm_classical_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.binary_povm_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProgMeas.binary_povm_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  39 paper links independently checked with #print axioms.
+Checked 19 source files. No local imports outside this distribution are needed.
+PASS  Programmable measurements verification complete.

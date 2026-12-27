@@ -1,0 +1,6 @@
+Shorter schedule: 745 times, 0.900034918717 < success < 0.900034918719
+Longer schedule: 745 times, 0.90022261318601657842 < success < 0.90022261318601657843
+2.43670e-13 < deficit < 2.43671e-13, every row penalty below 1e-12
+Times from -2382462658329/100000000 to -104927347709/100000000
+Times from -106717047421888872/100000000 to -20032578156156/100000000
+PASS: exact weights above 1e-8, complete on all 28 bands, all times before -1000

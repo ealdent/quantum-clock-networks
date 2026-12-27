@@ -1,0 +1,4 @@
+16 ideal rows, 80 unit phases, 25 second moments and 16 strict decision signs
+Overlap bound and score differ by less than 10^-19 in the interval calculation
+Fair success strictly between 0.900222613186 and 0.900222613187
+No real time coordinates imposed

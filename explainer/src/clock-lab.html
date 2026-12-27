@@ -1,0 +1,2075 @@
+<section class="experiment clock-lab" id="clockLab" aria-labelledby="clockLabTitle">
+    <div class="kicker" id="clockLabTitle">Clock experiments</div>
+    <div class="lab-choices" role="group" aria-label="Clock experiment">
+      <button data-lab="records" aria-pressed="true">Read the records</button>
+      <button data-lab="flips" aria-pressed="false">Write and erase</button>
+      <button data-lab="range" aria-pressed="false">Long rings</button>
+      <button data-lab="hands" aria-pressed="false">Two hands</button>
+      <button data-lab="hidden" aria-pressed="false">Hidden phases</button>
+      <button data-lab="bell" aria-pressed="false">Coherent order</button>
+      <button data-lab="memory" aria-pressed="false">Internal observers</button>
+      <button data-lab="twins" aria-pressed="false">Two rings</button>
+      <button data-lab="register" aria-pressed="false">Perfect ticks</button>
+      <button data-lab="selection" aria-pressed="false">Preparation</button>
+      <button data-lab="memory-copy" aria-pressed="false">Third observer</button>
+      <button data-lab="triple" aria-pressed="false">Three clocks</button>
+      <button data-lab="offset" aria-pressed="false">Writing an offset</button>
+      <button data-lab="coupling" aria-pressed="false">Coupling budget</button>
+      <button data-lab="flag" aria-pressed="false">Coherent readout</button>
+      <button data-lab="apparatus" aria-pressed="false">Timing reference</button>
+      <button data-lab="universal" aria-pressed="false">One detector</button>
+      <button data-lab="tolerance" aria-pressed="false">Error tolerance</button>
+      <button data-lab="event" aria-pressed="false">Grouped answers</button>
+      <button data-lab="monitor" aria-pressed="false">Pointer and light</button>
+      <button data-lab="reservoir" aria-pressed="false">Finite reference</button>
+      <button data-lab="spectrum" aria-pressed="false">28 energies</button>
+      <button data-lab="storage" aria-pressed="false">Shifted energies</button>
+      <button data-lab="arithmetic" aria-pressed="false">Independent gaps</button>
+      <button data-lab="challenge" aria-pressed="false">72 tickets</button>
+      <button data-lab="stationary" aria-pressed="false">Stationary readings</button>
+      <button data-lab="conceal" aria-pressed="false">Hidden bit</button>
+      <button data-lab="sampling" aria-pressed="false">Time and light</button>
+      <button data-lab="window" aria-pressed="false">Shortest span</button>
+      <button data-lab="recurrence" aria-pressed="false">Opposite trends</button>
+      <button data-lab="onset" aria-pressed="false">Rare events</button>
+      <button data-lab="resolution" aria-pressed="false">Time resolution</button>
+      <button data-lab="order" aria-pressed="false">One time bit</button>
+      <button data-lab="direction" aria-pressed="false">Which way?</button>
+      <button data-lab="band" aria-pressed="false">Two or many?</button>
+      <button data-lab="horizon" aria-pressed="false">Dates &amp; direction</button>
+      <button data-lab="frame" aria-pressed="false">Three stationary pairs</button>
+      <button data-lab="lag" aria-pressed="false">Cost of calibration</button>
+      <button data-lab="relative" aria-pressed="false">Compare directions</button>
+      <button data-lab="rank" aria-pressed="false">Visible rank</button>
+      <button data-lab="states" aria-pressed="false">Two states</button>
+    </div>
+    <div data-pane="records">
+      <h3>Can you recover the arrows?</h3>
+      <p>The first clock emits its own input. Each later clock copies its parent’s output for input 0 and flips it for input 1. This is XOR. Hide the origin, bond colors and receipts. Each circle shows an output or a dash for an empty clock.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="recordRing" viewBox="0 0 320 312" role="img" aria-labelledby="recordDesc"></svg>
+          <figcaption><span class="clock-solid">→ Certain</span><span class="clock-warm">? Disputed</span><span>○ Empty</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <fieldset>
+            <legend>Input bits · Tap one to change it</legend>
+            <div class="lab-bits" id="recordBits"></div>
+          </fieldset>
+          <div class="lab-row" role="group" aria-label="Input presets">
+            <button data-bits="001101">Ambiguous</button>
+            <button data-bits="101010">Alternate</button>
+            <button data-bits="000000">All zero</button>
+          </div>
+          <label class="lab-check"><input type="checkbox" id="recordHide"> Hide inputs from the decoder</label>
+          <details id="recordSetup">
+            <summary>Choose the underlying history</summary>
+            <div class="lab-select">
+              <label>Origin<select id="recordOrigin"></select></label>
+              <label>Occupied<select id="recordSize"></select></label>
+              <label>Clockwise steps<select id="recordArm"></select></label>
+            </div>
+            <p id="recordActual"></p>
+          </details>
+          <div class="lab-stat" aria-live="polite" aria-atomic="true">
+            <strong id="recordRoots"></strong>
+            <span id="recordNote"></span>
+          </div>
+        </div>
+      </div>
+      <div class="lab-footer">
+        <span id="recordRate"></span>
+        <a href="#emergence/25">Why arrows can disappear →</a>
+      </div>
+      <small>The decoder tries every admissible origin, comparing the visible word each would produce. The mean counts all 96 positions and arm patterns equally, including the six blanks. <a href="#check/time/check_clock_wall">All 6,144 input and pattern combinations</a></small>
+    </div>
+    <div data-pane="flips" hidden>
+      <h3>Which histories have any weight?</h3>
+      <p>In the first model a clock can activate when blank and unread. It writes a snapshot of all occupied neighbors. Reverse that move only if nobody has used it. Try writing 0, then 1, then erasing 0.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="writeRing" viewBox="0 0 320 312" role="img" aria-labelledby="writeDesc"></svg>
+          <figcaption><span>→ Receipt</span><span class="clock-warm">× In use</span><span>○ Empty</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <fieldset>
+            <legend>Tap a site to write or erase</legend>
+            <div id="writeSites" class="lab-bits"></div>
+          </fieldset>
+          <div class="lab-row" role="group" aria-label="Record examples">
+            <button data-word="000000">Blank</button>
+            <button data-word="122220">Long path</button>
+            <button data-word="122224">Full</button>
+            <button data-word="222222">Loop</button>
+          </div>
+          <div class="lab-stat" aria-live="polite" aria-atomic="true">
+            <strong id="writeStat"></strong><span id="writeNote"></span>
+          </div>
+          <label class="lab-control">Compare this word with
+            <select id="wallColors">
+              <option value="5">Five bond colors</option>
+              <option value="4">Four bond colors</option>
+              <option value="2">Two bond colors</option>
+            </select>
+          </label>
+          <p id="writeWall" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="lab-footer">
+        <a href="#emergence/4">Why the flip rule works</a>
+        <a href="#emergence/23">The color control →</a>
+      </div>
+      <small>The numbers are probabilities of the displayed receipt pattern, summed over hidden colors. The flip weights come from the <a href="#check/time/check_clock_graph">320-state calculation</a>. For two colors we use equal amplitudes over the six minimum configurations. With four or five colors <a href="#emergence/28">every ground state</a> predicts the same pattern probabilities.</small>
+    </div>
+    <div data-pane="range" hidden>
+      <h3>Does a distant input still matter?</h3>
+      <p>Change the bit at one site. Count a one at the target over all histories of the one-particle ring. A blank target counts as a miss. Move the target to compare the two directions around the ring.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="routePlot" viewBox="0 0 336 272" role="img" aria-labelledby="plotDesc"></svg>
+          <figcaption><span class="clock-solid">Both directions</span><span class="clock-warm">One lane</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="clockN">Sites <output id="clockSites" for="clockN"></output></label>
+          <input type="range" min="3" max="320" value="6" id="clockN">
+          <label for="clockD">Clockwise steps <output id="clockSteps" for="clockD"></output></label>
+          <input type="range" min="1" max="5" value="3" id="clockD">
+          <div class="lab-row">
+            <button id="clockFar">Farthest</button>
+            <button id="clockSmall">Six sites</button>
+            <button id="clockLarge">320 sites</button>
+          </div>
+          <div class="lab-stat" aria-live="polite" aria-atomic="true"><strong id="routeMass"></strong><span id="routeNote"></span></div>
+        </div>
+      </div>
+      <p id="routeGap"></p>
+      <div class="lab-footer">
+        <a href="#emergence/9">Count the paths</a>
+        <a href="#emergence/11">The quantum carrier</a>
+        <a href="#emergence/14">Test robustness →</a>
+      </div>
+      <small>Both directions contribute to a Boolean relay. One clockwise lane gives the exact success probability for a separate quantum carrier. The gap bounds use the fixed-table particle model with unit strengths.</small>
+    </div>
+    <div data-pane="hands" hidden>
+      <h3>What does the lag reveal?</h3>
+      <p>Two hands carry spins along opposite arms. Compare their phase at a known lag with the average when the lag is lost. The radius of each arrow gives the contrast.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="handPlot" viewBox="0 0 320 285" role="img" aria-labelledby="handDesc"></svg>
+          <figcaption><span class="clock-solid">Known lag</span><span class="clock-warm">Lag ignored</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <div class="lab-select pairs">
+            <label>Spin input<select id="spinState"><option value="1">Entangled</option><option value="0.5">Product ++</option></select></label>
+            <label>Angle per step<select id="spinStep"><option value="parity">π</option><option value="quarter">π / 2</option><option value="half">π / n</option><option value="turn">2π / n</option></select></label>
+          </div>
+          <label for="handN">Sites <output id="handSites" for="handN"></output></label>
+          <input type="range" min="3" max="128" value="6" id="handN">
+          <label for="handD">Signed lag <output id="handLag" for="handD"></output></label>
+          <input type="range" min="-4" max="4" value="1" id="handD">
+          <label class="lab-check"><input type="checkbox" id="axisReset"> Undo each spin’s local rotation</label>
+          <div class="lab-stat" aria-live="polite" aria-atomic="true"><strong id="handStat"></strong><span id="handNote"></span></div>
+        </div>
+      </div>
+      <div class="lab-footer">
+        <a href="#emergence/19">The separable ceiling</a>
+        <a href="#emergence/20">What survives at large sizes?</a>
+        <a href="#emergence/21">Calibration →</a>
+      </div>
+      <small>The dashed circle is the largest normalized fringe of a separable input at that reading. The reset uses local counters at the hands. It preserves the reading probabilities and changes the spin comparison axes.</small>
+    </div>
+    <div data-pane="hidden" hidden>
+      <h3>Can the records certify the state?</h3>
+      <p>Six clocks relay the input at site 0. Count the trials with input one and a one at the opposite site, including every blank in the denominator. The grid shows the hidden amplitude for each wall position and bond color.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="phaseGrid" viewBox="0 0 320 310" role="img" aria-labelledby="hiddenDesc"></svg>
+          <figcaption><span>Needle angle · phase</span><span>Disk area · probability</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <div class="lab-select lab-hidden">
+            <label>Preparation<select id="hiddenMode">
+              <option value="flat">Uniform ground</option>
+              <option value="winding" selected>Phase winding</option>
+              <option value="tilt">Triangular tilt</option>
+            </select></label>
+            <label>Colors<select id="hiddenCount"><option>4</option><option>5</option><option>7</option></select></label>
+          </div>
+          <label for="hiddenStep">Inspect a slide <output id="slideLabel" for="hiddenStep"></output></label>
+          <input type="range" min="0" max="11" value="0" id="hiddenStep">
+          <p id="slideNote"></p>
+          <div class="lab-stat" aria-live="polite" aria-atomic="true">
+            <strong id="hiddenRead"></strong><span id="hiddenState"></span>
+          </div>
+        </div>
+      </div>
+      <p id="hiddenExplain"></p>
+      <div class="lab-footer">
+        <a href="#emergence/30">Interference tests</a>
+        <a href="#emergence/31">Compute the gap</a>
+        <a href="#emergence/33">When records change →</a>
+      </div>
+      <small>The slider follows allowed moves between blank configurations. It does not simulate elapsed time. The inputs are fair. Energy is measured above the minimum. The two altered waves are trial preparations.</small>
+    </div>
+    <div data-pane="bell" hidden>
+      <h3>Can two orders interfere?</h3>
+      <p>Let an unread environment copy information in some trials. Every ordinary snapshot keeps the same probability. Can two labs still beat the classical limit of 2 in a Bell test?</p>
+      <div class="lab-row bell-tests" role="group" aria-label="Bell experiment">
+        <button data-bell="order" aria-pressed="true">Alternating sites</button>
+        <button data-bell="neighbors" aria-pressed="false">Two neighbors</button>
+        <button data-bell="trial" aria-pressed="false">Low-energy trial</button>
+        <button data-bell="payload" aria-pressed="false">A bit and its copy</button>
+      </div>
+      <p id="bellWho"></p>
+      <div class="lab-body">
+        <figure>
+          <svg id="bellChart" viewBox="0 0 320 289" role="img" aria-labelledby="bellDesc"></svg>
+          <figcaption><span class="clock-solid">● Predicted score</span><span class="clock-warm">╌ Classical limit</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <div class="lab-select pairs" id="bellSettings">
+            <label>Copy<select id="bellCopy">
+              <option value="arrows">Arrows only</option>
+              <option value="full">Full record</option>
+            </select></label>
+            <label>Axes<select id="bellAxis">
+              <option value="fixed">Original</option>
+              <option value="tuned">Retune</option>
+            </select></label>
+          </div>
+          <dl class="trial-metrics" hidden id="trialData">
+            <div><dt>Excess energy</dt><dd id="trialEnergy"></dd></div>
+            <div><dt>Snapshot distance</dt><dd id="trialTV"></dd></div>
+          </dl>
+          <label for="bellSize"><span id="bellRing">Even ring</span> <output id="bellN" for="bellSize"></output></label>
+          <input type="range" min="4" max="100" step="2" value="6" id="bellSize">
+          <label for="bellKeep">Untouched trials <output id="bellPct" for="bellKeep"></output></label>
+          <input type="range" min="0" max="100" step="1" value="100" id="bellKeep">
+          <div class="lab-row" role="group" aria-label="Dephasing presets">
+            <button data-keep="0">Copy all</button>
+            <button data-keep="80">Leave 80%</button>
+            <button data-keep="100">No copies</button>
+          </div>
+          <div class="lab-stat" aria-live="polite" aria-atomic="true">
+            <strong id="bellRead"></strong>
+            <span id="bellThreshold"></span>
+          </div>
+        </div>
+      </div>
+      <p id="bellWhy"></p>
+      <small id="bellNote"></small>
+      <div class="lab-footer">
+        <a href="#emergence/37">The Bell bound</a>
+        <a href="#emergence/40">Bit test</a>
+        <a href="#emergence/44">Alternating sites</a>
+        <a href="#emergence/50">Low energy</a>
+        <a href="#emergence/51">Two sites</a>
+        <a href="#emergence/55">Two-angle cutoff →</a>
+      </div>
+      <small>The color count must not divide the ring size. Each experiment uses the same preparation for its four setting pairs. Every trial counts, including blank ones.</small>
+    </div>
+    <div data-pane="memory" hidden>
+      <h3>Read a setting or force it?</h3>
+      <p>Two observers at neighboring sites each store a question and an answer. Pick a pair of questions, then change which settings are forced. The answers given those questions stay the same. Watch the probability of the pair and the energy change.</p>
+      <div class="lab-body">
+        <figure>
+          <table class="answer-grid">
+            <caption id="answerCaption"></caption>
+            <thead><tr><th scope="col">A ∖ B</th><th scope="col">Blank</th><th scope="col">+</th><th scope="col">−</th></tr></thead>
+            <tbody id="answerCells"></tbody>
+          </table>
+          <figcaption>Row · A’s answer &nbsp; Column · B’s answer</figcaption>
+          <dl class="trial-metrics memory-metrics" aria-live="polite">
+            <div><dt>Pair probability</dt><dd id="memoryPair"></dd></div>
+            <div><dt>Excess energy</dt><dd id="memoryEnergy"></dd></div>
+          </dl>
+        </figure>
+        <div class="lab-controls">
+          <fieldset>
+            <legend>Questions · A first, B second</legend>
+            <div class="lab-row">
+              <button data-ask="00">00</button>
+              <button data-ask="01">01</button>
+              <button data-ask="10">10</button>
+              <button data-ask="11">11</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Local switches</legend>
+            <div class="lab-row">
+              <button data-force="read">Just read</button>
+              <button data-force="a">Fix A</button>
+              <button data-force="b">Fix B</button>
+              <button data-force="both">Fix both</button>
+            </div>
+          </fieldset>
+          <label for="memoryEta">Each completes <output id="memoryPct" for="memoryEta"></output></label>
+          <input type="range" min="0" max="1000" step="1" value="995" id="memoryEta">
+          <div class="lab-row" role="group" aria-label="Completion presets">
+            <button data-eta="990">99%</button>
+            <button data-eta="995">99.5%</button>
+            <button data-eta="1000">100%</button>
+          </div>
+          <div class="lab-stat" aria-live="polite" aria-atomic="true">
+            <strong id="memoryRead"></strong>
+            <span id="memoryStat"></span>
+          </div>
+        </div>
+      </div>
+      <p id="memoryNote"></p>
+      <small>Six clocks, four colors, no copied arrows. The Bell score combines all four question pairs in the fair ensemble. Blanks count as zero. A fixed pair alone gives just one correlation.</small>
+      <details id="memoryBudget">
+        <summary>How much does a biased setting cost?</summary>
+        <p>Change each observer’s chance of asking question 1. The two sliders set independent choices. The minimum energy above the fair ground state is the sum of the two local costs.</p>
+        <div class="lab-body">
+          <div class="lab-controls">
+            <label for="biasA">A asks 1 <output id="biasAPct" for="biasA"></output></label>
+            <input type="range" min="0" max="100" value="50" id="biasA">
+            <label for="biasB">B asks 1 <output id="biasBPct" for="biasB"></output></label>
+            <input type="range" min="0" max="100" value="50" id="biasB">
+            <label class="lab-check"><input type="checkbox" id="biasShared"> Instead, share one fair bit</label>
+          </div>
+          <div>
+            <div class="lab-stat" aria-live="polite">
+              <strong id="biasCost"></strong>
+              <span id="biasLaw"></span>
+            </div>
+            <small>Try one shared bit. Both local frequencies are still 50%, but the joint distribution changes.</small>
+          </div>
+        </div>
+      </details>
+      <div class="lab-footer">
+        <a href="#emergence/57">The memory model</a>
+        <a href="#emergence/61">A classical reconstruction</a>
+        <a href="#emergence/64">Cost of a switch →</a>
+      </div>
+    </div>
+    <div data-pane="twins" hidden>
+      <h3>Does one ring tell time for another?</h3>
+      <p>Two rings share a single excitation. The pair is stationary. Read ring A, then ask what that answer predicts for ring B. Two transitions in B have the same energy gap. On a single orbit their phases must turn together.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="twinChart" viewBox="0 0 336 325" role="img" aria-labelledby="twinDesc"></svg>
+          <figcaption id="twinCaption"></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <fieldset>
+            <legend>How both rings are read</legend>
+            <div class="lab-row">
+              <button data-meter="wall" aria-pressed="true">Wall</button>
+              <button data-meter="balanced" aria-pressed="false">Balanced</button>
+              <button data-meter="matched" aria-pressed="false">Tuned</button>
+              <button data-meter="local" aria-pressed="false">Local</button>
+            </div>
+          </fieldset>
+          <div class="lab-select pairs">
+            <label>Sites per ring<select id="twinN"></select></label>
+            <label>Reading on A<select id="twinA"></select></label>
+          </div>
+          <label for="twinP">Forward preparation <output id="twinPercent" for="twinP"></output></label>
+          <input id="twinP" type="range" min="0" max="100" value="50">
+          <div class="lab-row">
+            <button data-forward="0">Reverse</button>
+            <button data-forward="50">Equal mix</button>
+            <button data-forward="100">Forward</button>
+          </div>
+          <div class="lab-stat" aria-live="polite" aria-atomic="true" id="twinStatus">
+            <strong id="twinPass"></strong><span id="twinWhy"></span>
+          </div>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Contrast</dt><dd id="twinVisibility"></dd></div>
+        <div><dt>Chance of matching A</dt><dd id="twinAgree"></dd></div>
+        <div><dt>Time per label</dt><dd id="twinStep"></dd></div>
+        <div><dt>Mean current</dt><dd id="twinCurrent"></dd></div>
+      </dl>
+      <p id="twinLimit"><a href="#emergence/82">Best fair guess on one orbit</a> <strong id="twinMax"></strong> <span id="twinCompare"></span></p>
+      <p id="twinNote"></p>
+      <small>Each dial shows a relative phase from label 0. The bars show the probabilities of B’s answers. Dashes mark the independent baseline. Changing the selected label compares conditional states, with no sequence of measurements on one pair.</small>
+      <details id="twinEnergy">
+        <summary>Could a static copy do the same?</summary>
+        <p>In a separate test, measure A’s wall and compare B’s phase with the forward winding. A copy of A’s entire basis record keeps the same conditional states for that readout, but it changes the total energy distribution.</p>
+        <dl class="trial-metrics">
+          <div><dt>Energy spacing δ</dt><dd id="twinDelta"></dd></div>
+          <div><dt>Common score W</dt><dd id="twinW"></dd></div>
+          <div><dt>Separable RMS floor</dt><dd id="twinFloor"></dd></div>
+          <div><dt>Copied RMS error</dt><dd id="twinCopy"></dd></div>
+        </dl>
+        <small id="twinWitness"></small>
+        <p><a href="#emergence/70">Why energy width matters</a> · <a href="#emergence/71">Build the static copy</a></p>
+      </details>
+      <div class="lab-footer">
+        <a href="#emergence/65">The two-ring argument</a>
+        <a href="#emergence/75">The mixture test</a>
+        <a href="#emergence/84">Six sites</a>
+        <a href="#check/time/check_clock_resonance">Matrix checks →</a>
+      </div>
+    </div>
+    <div data-pane="register" hidden>
+      <h3>Two banks of rings, one shared time</h3>
+      <p>Build a clock with as many distinct ticks as there are shared energy levels. Each ring has six sites and four colors. Try copying time, then energy. Can you tell the preparations apart from the readings alone?</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="bankTable" viewBox="0 0 342 345" role="img" aria-labelledby="bankDesc"></svg>
+          <figcaption id="bankCaption"></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <fieldset>
+            <legend>Preparation</legend>
+            <div class="lab-row bank-source">
+              <button data-bank="shared" aria-pressed="true">Coherent</button>
+              <button data-bank="time" aria-pressed="false">Copy time</button>
+              <button data-bank="energy" aria-pressed="false">Copy energy</button>
+            </div>
+          </fieldset>
+          <div class="lab-select">
+            <label>Ticks<select id="bankD"></select></label>
+            <label>Offset A − B<select id="bankLag"></select></label>
+            <label>Reading on A<select id="bankA"></select></label>
+          </div>
+          <div id="bankMix" hidden>
+            <label for="bankB">Keep coherence <output id="bankPct" for="bankB"></output></label>
+            <input id="bankB" type="range" min="0" max="100" value="0">
+          </div>
+          <div class="lab-stat" id="bankVerdict" aria-live="polite" aria-atomic="true">
+            <strong id="bankAnswer"></strong><span id="bankReason"></span>
+          </div>
+          <p id="bankMechanism"></p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Predict B</dt><dd id="bankHit"></dd></div>
+        <div><dt>Pass joint test</dt><dd id="bankTest"></dd></div>
+        <div><dt>Rings per bank</dt><dd id="bankSize"></dd></div>
+        <div><dt>Time per tick</dt><dd id="bankStep"></dd></div>
+      </dl>
+      <p id="bankComparison"></p>
+      <small>The readings use separate phase measurements. The joint test checks the specified coherent offset on another preparation. It commutes with total energy and needs both banks. A local reader restricted to energy-compatible measurements can only guess the time at chance.</small>
+      <details>
+        <summary>Where do the levels come from?</summary>
+        <p id="bankLevels"></p>
+        <svg id="bankPairs" viewBox="0 0 340 182" role="img" aria-labelledby="pairsDesc"></svg>
+        <small>These are the complementary counts in the coherent state. Each row contributes equally. The gray circles are in the lower mode. Copying time changes the energy distribution.</small>
+      </details>
+      <div class="lab-footer">
+        <a href="#emergence/85">Construct the clock</a>
+        <a href="#emergence/88">Read an offset</a>
+        <a href="#emergence/90">Two kinds of copy</a>
+        <a href="#check/time/check_clock_register">Matrix checks →</a>
+      </div>
+    </div>
+    <div data-pane="selection" hidden>
+      <h3>What holds a synchronized clock together?</h3>
+      <p>Pair the rings across the two banks. Add a coupling that rewards one shared excitation per pair and equal amplitudes across the counts. Try turning it down or adding ticks. All energies in the plot use the ring spacing δ as one unit.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="selectionChart" viewBox="0 0 340 310" role="img" aria-labelledby="selectionTitle"></svg>
+          <figcaption><span class="clock-warm">● One vacancy</span><span class="clock-solid">◆ First wave</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="selectionD">Ticks <output id="selectionTicks" for="selectionD"></output></label>
+          <input id="selectionD" type="range" min="2" max="12" value="6">
+          <label for="selectionA">Coupling a / δ <output id="selectionCoupling" for="selectionA"></output></label>
+          <input id="selectionA" type="range" min="50" max="350" value="200">
+          <label for="selectionE">Excess energy / δ <output id="selectionExcess" for="selectionE"></output></label>
+          <input id="selectionE" type="range" min="0" max="100" value="10">
+          <div class="lab-stat" aria-live="polite" aria-atomic="true">
+            <strong id="selectionAnswer"></strong><span id="selectionReason"></span>
+          </div>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>One vacancy / δ</dt><dd id="selectionHole"></dd></div>
+        <div><dt>First wave / δ</dt><dd id="selectionWave"></dd></div>
+        <div><dt>Clock gap / δ</dt><dd id="selectionGap"></dd></div>
+        <div><dt>Pass at least</dt><dd id="selectionPass"></dd></div>
+      </dl>
+      <p id="selectionCertificate"></p>
+      <small>The target has zero offset. The thick line gives the gap from threshold onward. An upward triangle marks a value above the chart. The slider gives energy above the actual minimum. The certificate uses an invariant test of the synchronized state on a fresh preparation. Its error bound applies to mixtures.</small>
+      <div class="lab-footer">
+        <a href="#emergence/91">Three local rules</a>
+        <a href="#emergence/93">Threshold</a>
+        <a href="#emergence/94">Exact gap</a>
+        <a href="#emergence/95">Energy certificate</a>
+        <a href="#check/time/check_clock_selector">Spectrum →</a>
+      </div>
+    </div>
+    <div data-pane="memory-copy" hidden>
+      <h3>Can a third observer know the time?</h3>
+      <p>The two banks agree on every trial. Give a third observer access only to a memory prepared with them. How often can that observer predict the common tick? Turn up the allowed interaction while keeping the whole system stationary.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="copyChart" viewBox="0 0 340 310" role="img" aria-labelledby="copyTitle"></svg>
+          <figcaption><span class="clock-solid">━ Best possible</span><span class="clock-warm">┄ Blind guess</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="copyD">Ticks <output id="copyTicks" for="copyD"></output></label>
+          <input id="copyD" type="range" min="2" max="12" value="6">
+          <label for="copyBudget">Interaction budget <output id="copyShare" for="copyBudget"></output></label>
+          <input id="copyBudget" type="range" min="0" max="100" value="50">
+          <small>100% is the least interaction strength that allows a perfect record. Try 0% first.</small>
+          <div class="lab-stat" aria-live="polite" aria-atomic="true">
+            <strong id="copyAnswer"></strong><span id="copyReason"></span>
+          </div>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Blind guess</dt><dd id="copyBlind"></dd></div>
+        <div><dt>Best prediction</dt><dd id="copyBest"></dd></div>
+        <div><dt>Norm budget</dt><dd id="copyNorm"></dd></div>
+        <div><dt>Perfect record</dt><dd id="copyFull"></dd></div>
+      </dl>
+      <p id="copyScale"></p>
+      <small>Both banks use their full Fourier detectors. The memory may have any finite size, any Hamiltonian and any measurement. The curve is attainable with a specially chosen interaction spanning both banks and the memory. It describes stationary correlations. It gives no procedure for writing a record in time.</small>
+      <div class="lab-footer">
+        <a href="#emergence/96">Zero coupling</a>
+        <a href="#emergence/98">Energy cost</a>
+        <a href="#emergence/100">Optimal measurement</a>
+        <a href="#emergence/101">Sharp threshold</a>
+        <a href="#check/time/check_clock_witness">Test →</a>
+      </div>
+    </div>
+    <div data-pane="triple" hidden>
+      <h3>How often can three clocks agree?</h3>
+      <p>Remove every interaction. Ask three stationary banks to report the same tick. How much does the third clock lose when you demand that the first two agree more reliably?</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="tripleChart" viewBox="0 0 340 310" role="img" aria-labelledby="tripleTitle"></svg>
+          <figcaption><span class="clock-solid">━ Best three-way score</span><span class="clock-warm">┄ Plateau ends</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="tripleD">Ticks <output id="tripleTicks" for="tripleD"></output></label>
+          <input id="tripleD" type="range" min="2" max="12" value="6">
+          <label for="tripleFloor">Required pair agreement <output id="tripleReq" for="tripleFloor"></output></label>
+          <input id="tripleFloor" type="range" min="750" max="1000" value="990">
+          <div class="lab-row">
+            <button data-pair="750">75%</button>
+            <button data-pair="990">99%</button>
+            <button data-pair="1000">Perfect pair</button>
+          </div>
+          <div class="lab-stat" aria-live="polite" aria-atomic="true">
+            <strong id="tripleAnswer"></strong><span id="tripleReason"></span>
+          </div>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>First two agree</dt><dd id="tripleAgree"></dd></div>
+        <div><dt>All three agree</dt><dd id="tripleBest"></dd></div>
+        <div><dt>Overlap test</dt><dd id="tripleOverlap"></dd></div>
+        <div><dt>Guaranteed</dt><dd id="tripleBound"></dd></div>
+      </dl>
+      <p id="tripleStory"></p>
+      <small>The first two scores count all trials. The overlap test asks on a fresh copy how often the first pair passes a test for the original synchronized state. The guarantee uses just the required agreement. Drag to 100% to see what happens to the third observer.</small>
+      <details id="tripleGrid">
+        <summary>See the excitation counts in the state</summary>
+        <p id="tripleCells"></p>
+        <div class="lab-body">
+          <figure>
+            <svg id="tripleMap" role="img" aria-labelledby="tripleMapTitle"></svg>
+            <figcaption>Darker cells carry more weight</figcaption>
+          </figure>
+          <p>The row and column give the first and second excitation counts. The number inside is the third count. The state combines the allowed entries coherently. A classical lottery over those entries would give three independent, uniform readings.</p>
+        </div>
+      </details>
+      <div class="lab-footer">
+        <a href="#emergence/102">What counts?</a>
+        <a href="#emergence/104">Overlap</a>
+        <a href="#emergence/105">Limit</a>
+        <a href="#emergence/106">Construction</a>
+        <a href="#emergence/107">Optimum</a>
+        <a href="#check/time/check_clock_triple">Test →</a>
+      </div>
+    </div>
+    <div data-pane="offset" hidden>
+      <h3>Can the observer see a one-tick change?</h3>
+      <p>Change the first setting by one tick. The second dial adds uncertainty to the difference. Try hiding its setting, then give it back to the observer.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="offsetChart" viewBox="0 0 340 324" role="img" aria-labelledby="offsetTitle"></svg>
+          <figcaption><span id="offsetFirst" class="clock-solid"></span><span id="offsetOther" class="clock-warm"></span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="offsetD">Ticks <output id="offsetTicks" for="offsetD"></output></label>
+          <input id="offsetD" type="range" min="2" max="12" value="6">
+          <div class="lab-select pairs">
+            <label>Force A<select id="offsetX"></select></label>
+            <label>Favor on B<select id="offsetY"></select></label>
+          </div>
+          <label for="offsetB">Bias toward B’s label <output id="offsetBias" for="offsetB"></output></label>
+          <input id="offsetB" type="range" min="0" max="100" value="100">
+          <div class="lab-row">
+            <button data-bias="0">Uniform</button>
+            <button data-bias="50">Halfway</button>
+            <button data-bias="100">Fixed</button>
+          </div>
+          <label class="lab-check"><input type="checkbox" id="offsetRead"> Also read B’s actual setting</label>
+          <div class="lab-stat" aria-live="polite" aria-atomic="true">
+            <strong id="offsetAnswer"></strong><span id="offsetReason"></span>
+          </div>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>B picks favorite</dt><dd id="offsetPrior"></dd></div>
+        <div><dt>Completed</dt><dd>20%</dd></div>
+        <div><dt>Separation</dt><dd id="offsetTV"></dd></div>
+        <div><dt>When complete</dt><dd id="offsetGiven"></dd></div>
+      </dl>
+      <p id="offsetStory"></p>
+      <small>Each of the five allowed words has 20% weight. The three other words would record a result too early and carry zero weight. The bars count all trials. Separation is total variation, the largest difference in probability for any set of reports.</small>
+      <details id="offsetDetails">
+        <summary>See every report and the preparation guarantee</summary>
+        <table>
+          <thead><tr><th>Report</th><th id="offsetA"></th><th id="offsetZ"></th></tr></thead>
+          <tbody id="offsetTable"></tbody>
+        </table>
+        <p>The gap above the unique preparation ground state is 0.13380173749 in units of one test penalty for every tick count here. A wrong initial pointer attains it. With a mean penalty of 0.001 the squared overlap with the intended state exceeds 99.25%.</p>
+      </details>
+      <div class="lab-footer">
+        <a href="#internal">Interventions</a>
+        <a href="#emergence/108">Write a difference</a>
+        <a href="#emergence/111">Replacement</a>
+        <a href="#emergence/113">Gap</a>
+        <a href="#emergence/116">Separation</a>
+        <a href="#check/time/check_clock_offset">Test →</a>
+      </div>
+    </div>
+    <div data-pane="coupling" hidden>
+      <h3>Can the clock beat two banks at rest?</h3>
+      <p>Start at six sites and unit coupling. The six-tick clock wins. Add one tick without changing the interaction. The resting banks save enough energy to win instead.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="couplingChart" viewBox="0 0 340 316" role="img" aria-labelledby="couplingTitle"></svg>
+          <figcaption>Lower energy wins. Both bars omit the free minimum. The circle marks the current coupling and the dashed line marks the tie.</figcaption>
+        </figure>
+        <div class="lab-controls">
+          <div class="lab-select pairs">
+            <label>Sites per ring<select id="couplingN"></select></label>
+            <label>Ticks<select id="couplingD"></select></label>
+          </div>
+          <label for="couplingA">Coupling a <output id="couplingValue" for="couplingA"></output></label>
+          <input id="couplingA" type="range" min="0" max="2" step="any" value="1">
+          <div class="lab-row">
+            <button data-strength="unit">a = 1</button>
+            <button data-strength="tie">Tie</button>
+            <button data-strength="raw">Norm 1</button>
+            <button data-strength="center">Centered 1</button>
+          </div>
+          <div class="lab-stat" aria-live="polite" aria-atomic="true">
+            <strong id="couplingWinner"></strong><span id="couplingReason"></span>
+          </div>
+          <div class="lab-row">
+            <button id="couplingFit">Most ticks</button>
+            <button id="couplingNext">One more</button>
+          </div>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Tick ceiling</dt><dd id="couplingLimit"></dd></div>
+        <div><dt>Tick interval</dt><dd id="couplingStep"></dd></div>
+        <div><dt>Norm</dt><dd id="couplingNorm"></dd></div>
+        <div><dt>Centered norm</dt><dd id="couplingHalf"></dd></div>
+      </dl>
+      <p id="couplingStory"></p>
+      <small>The norm prices the entire preparation term. Centering subtracts a constant energy and leaves the outcome unchanged. The interval measures spacing along a conditional free-clock orbit. The resting alternative still pays for its failed initialization.</small>
+      <div class="lab-footer">
+        <a href="#time?lab=offset">Write an offset</a>
+        <a href="#emergence/118">Crossing</a>
+        <a href="#emergence/120">Six ticks</a>
+        <a href="#emergence/122">Energy zero</a>
+        <a href="#emergence/123">Large rings</a>
+        <a href="#check/time/check_clock_coupling">Test →</a>
+      </div>
+    </div>
+    <div data-pane="flag" hidden>
+      <h3>What does reading the flag first cost?</h3>
+      <p>The observer sees only the completion flag and the pointer. Compare measuring them together with reading the flag first. Every trial counts, including all four unfinished branches.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="flagChart" viewBox="0 0 340 294" role="img" aria-labelledby="flagTitle"></svg>
+          <figcaption><span class="clock-solid">● Joint</span><span class="clock-warm">– – Flag first</span><span>··· No signal</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <fieldset>
+            <legend>Question</legend>
+            <div class="lab-row">
+              <button data-goal="guess" aria-pressed="true">Guess the input</button>
+              <button data-goal="change" aria-pressed="false">Detect a change</button>
+            </div>
+          </fieldset>
+          <label for="flagD">Input labels <output id="flagCount" for="flagD"></output></label>
+          <input id="flagD" type="range" min="2" max="12" value="6">
+          <label for="flagBias">Second dial bias <output id="flagB" for="flagBias"></output></label>
+          <input id="flagBias" type="range" min="0" max="100" value="100">
+          <label for="flagVisibility">Coherence left <output id="flagV" for="flagVisibility"></output></label>
+          <input id="flagVisibility" type="range" min="0" max="100" value="100">
+          <label class="lab-check"><input type="checkbox" id="flagFull"> Require full energy conservation by each local effect</label>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt id="flagResult">Best success</dt><dd id="flagBest"></dd></div>
+        <div><dt>Joint</dt><dd id="flagJoint"></dd></div>
+        <div><dt>Flag first</dt><dd id="flagFirst"></dd></div>
+        <div><dt>No signal</dt><dd id="flagNull"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="flagWinner"></strong><span id="flagWhy"></span>
+      </div>
+      <p id="flagStory"></p>
+      <small>The second dial’s favorite label is known. Its actual setting stays hidden. Joint and flag-first scores assume access to detectors conserving the free bank energy. Requiring each local effect to commute with the entire Hamiltonian rules out both informative detectors at any nonzero coupling.</small>
+      <div class="lab-footer">
+        <a href="#time?lab=offset">Label reports</a>
+        <a href="#emergence/124">Local state</a>
+        <a href="#emergence/127">Optimal detector</a>
+        <a href="#emergence/128">Two inputs</a>
+        <a href="#emergence/130">Invariant effects</a>
+        <a href="#check/time/check_clock_flag">Test →</a>
+      </div>
+    </div>
+    <div data-pane="apparatus" hidden>
+      <h3>How good a clock must the observer bring?</h3>
+      <p>Give the observer a reference and let the joint measurement conserve the full interacting energy. Can it recover the <a href="#time?lab=flag">ideal signal</a> on the last flag and pointer? Try six inputs, a known second setting and unit coupling.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="apparatusChart" viewBox="0 0 340 302" role="img" aria-labelledby="apparatusTitle"></svg>
+          <figcaption><span id="apparatusLegend" class="clock-solid">● Upper bound</span><span id="apparatusLine" class="clock-warm">– – Ideal</span><span>··· Required σ</span></figcaption>
+          <label class="lab-check"><input type="checkbox" id="apparatusZoom"> Magnify small gaps on a log scale</label>
+        </figure>
+        <div class="lab-controls">
+          <fieldset>
+            <legend>Measurement task</legend>
+            <div class="lab-row">
+              <button data-reference="guess" aria-pressed="true">Guess the input</button>
+              <button data-reference="change" aria-pressed="false">Detect a change</button>
+            </div>
+          </fieldset>
+          <label for="apparatusSpread">Energy spread σ <output id="apparatusSigma" for="apparatusSpread"></output></label>
+          <input id="apparatusSpread" type="range" min="0" max="400" value="200">
+          <div class="lab-row">
+            <button data-spread="0">Zero</button>
+            <button data-spread="10">0.01</button>
+            <button data-spread="200">1</button>
+            <button data-spread="300">10</button>
+          </div>
+          <label for="apparatusVisibility">Coherence left <output id="apparatusV" for="apparatusVisibility"></output></label>
+          <input id="apparatusVisibility" type="range" min="0" max="100" value="100">
+          <label for="apparatusTolerance">Allowed shortfall</label>
+          <select id="apparatusTolerance">
+            <option value="0.05">5 percentage points</option>
+            <option value="0.01">1 percentage point</option>
+            <option value="0.001">0.1 percentage points</option>
+            <option value="0.0001" selected>0.01 percentage points</option>
+            <option value="0.00001">0.001 percentage points</option>
+          </select>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Upper bound</dt><dd id="apparatusMax"></dd></div>
+        <div><dt>Ideal</dt><dd id="apparatusIdeal"></dd></div>
+        <div><dt>Target</dt><dd id="apparatusTarget"></dd></div>
+        <div><dt>Required σ ≥</dt><dd id="apparatusFloor"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="apparatusStatus"></strong><span id="apparatusWhy"></span>
+      </div>
+      <p id="apparatusStory"></p>
+      <small>σ is the standard deviation of the reference energy. The curved line combines two necessary bounds. Points below it may still be impossible. Calibration must reproduce the same local effect on every input for a fixed Hamiltonian. Every trial counts.</small>
+      <div class="lab-footer">
+        <a href="#emergence/132">What is required?</a>
+        <a href="#emergence/139">Two bounds</a>
+        <a href="#emergence/140">Classical mixture</a>
+        <a href="#emergence/141">Six-setting proof</a>
+        <a href="#check/time/check_clock_apparatus">Test →</a>
+      </div>
+    </div>
+    <div data-pane="universal" hidden>
+      <h3>What can the same detector still distinguish?</h3>
+      <p>A and B each choose one of six inputs. All 36 pairs are equally likely. Give the observer both dials and a reference, but keep its detector fixed. It must conserve energy at every setting in the test list. Try adding a coherent setting to the eleven sharp tests.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="universalChart" viewBox="0 0 340 330" role="img" aria-labelledby="universalTitle"></svg>
+          <figcaption><span class="clock-solid">■ Same response</span><span class="clock-warm">□ Actual input</span></figcaption>
+          <div class="lab-select pairs">
+            <label>Actual A<select id="universalX"></select></label>
+            <label>Actual B<select id="universalY"></select></label>
+          </div>
+        </figure>
+        <div class="lab-controls">
+          <fieldset>
+            <legend>Settings for the conservation test</legend>
+            <div class="lab-row intervention-presets">
+              <button data-series="base">Sharp only</button>
+              <button data-series="subset">Partial support</button>
+              <button data-series="chain">Linked pairs</button>
+              <button data-series="dense">Both uniform</button>
+            </div>
+          </fieldset>
+          <div id="universalEdit">
+            <p>Toggle the labels with nonzero amplitude in one extra setting. Keep at least one on each dial.</p>
+            <fieldset>
+              <legend>Source A</legend>
+              <div id="universalA" class="lab-bits source-support"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Source B</legend>
+              <div id="universalB" class="lab-bits source-support"></div>
+            </fieldset>
+          </div>
+          <p id="universalChain" hidden>Five extra settings use successive pairs on both dials. The first joins 0 and 1, the next joins 1 and 2, and so on. The overlap connects all six labels.</p>
+          <label class="lab-check"><input id="universalBlind" type="checkbox"> Require identical responses at the start</label>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Distinct laws</dt><dd id="universalLaws"></dd></div>
+        <div><dt>Classes</dt><dd id="universalClasses"></dd></div>
+        <div><dt>Pairs like this</dt><dd id="universalSize"></dd></div>
+        <div><dt>Best guess</dt><dd id="universalScore"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="universalStatus"></strong><span id="universalWhy"></span>
+      </div>
+      <p>Each square shows a guess for that input. Report the lowest pair sharing its response. You get exactly one pair right per class. The score averages over all 36 inputs.</p>
+      <small>The reference starts independently. These are exact conservation tests. A tiny nonzero amplitude changes the exact rule, but may have little effect under <a href="#emergence/151">approximate conservation</a>.</small>
+      <div class="lab-footer">
+        <a href="#emergence/143">One detector</a>
+        <a href="#emergence/147">Local pointer</a>
+        <a href="#emergence/149">Support rule</a>
+        <a href="#emergence/150">Best score</a>
+        <a href="#check/time/check_clock_universal">Test →</a>
+      </div>
+    </div>
+    <div data-pane="tolerance" hidden>
+      <h3>How much can a small conservation error reveal?</h3>
+      <p>Guess both inputs with one detector. It still conserves energy exactly for the sharp settings. Allow a small error for each answer under one extra setting, a uniform superposition on both dials. The bands show how the best rule distributes its guesses.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="toleranceChart" viewBox="0 0 340 294" role="img" aria-labelledby="toleranceTitle"></svg>
+          <figcaption><span class="clock-solid">■ Correct</span><span class="clock-warm">■ One wrong</span><span>▧ Both wrong</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="toleranceTicks">Ticks per dial <output id="toleranceD" for="toleranceTicks"></output></label>
+          <input id="toleranceTicks" type="range" min="2" max="12" value="6">
+          <label for="toleranceError">Error ε per answer <output id="toleranceE" for="toleranceError"></output></label>
+          <input id="toleranceError" type="range" min="0" max="1" step="0.0001" value="0.1">
+          <div class="lab-row intervention-presets">
+            <button data-allowance="zero">Exact</button>
+            <button data-allowance="small">0.0001</button>
+            <button data-allowance="turn">Transition</button>
+            <button data-allowance="perfect">Perfect reading</button>
+          </div>
+          <p id="toleranceCosts"></p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Blind guess</dt><dd id="toleranceBase"></dd></div>
+        <div><dt>Best score</dt><dd id="toleranceHit"></dd></div>
+        <div><dt>One wrong</dt><dd id="toleranceNear"></dd></div>
+        <div><dt>Both wrong</dt><dd id="toleranceFar"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="toleranceStatus"></strong><span id="toleranceWhy"></span>
+      </div>
+      <p id="toleranceRule"></p>
+      <small>Unit coupling, uniform inputs and an independent reference. The allowed error is a commutator norm in energy units. The optimal detector reads the source dials directly. A pointer observer with no initial input signal stays blind. Combining several answers into one event can <a href="#emergence/160">increase the error</a>.</small>
+      <div class="lab-footer">
+        <a href="#emergence/153">Assumptions</a>
+        <a href="#emergence/156">Two branches</a>
+        <a href="#emergence/158">Full operator</a>
+        <a href="#emergence/159">Six ticks</a>
+        <a href="#check/time/check_clock_tolerance">Test →</a>
+      </div>
+    </div>
+    <div data-pane="event" hidden>
+      <h3>What if the reader combines answers?</h3>
+      <p>Report the difference A − B around the dial. A reader can then ask if that difference belongs to any group of k offsets. Choose how large a group must pass the energy test. Bigger groups can make the test harder until they reach half the dial.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="eventChart" viewBox="0 0 340 332" role="img" aria-labelledby="eventTitle"></svg>
+          <figcaption><span class="clock-solid">■ Yes, in the group</span><span>□ No</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="eventTicks">Ticks per dial <output id="eventD" for="eventTicks"></output></label>
+          <input type="range" id="eventTicks" min="2" max="12" value="6">
+          <label for="eventCount">Group size k <output id="eventK" for="eventCount"></output></label>
+          <input type="range" id="eventCount" min="1" max="5" value="3">
+          <div class="lab-row">
+            <button data-group-test="single">One answer</button>
+            <button data-group-test="all">Every group</button>
+          </div>
+          <label for="eventError">Allowed error ε <output id="eventE" for="eventError"></output></label>
+          <input type="range" id="eventError" min="0" max="1" step="0.001" value="0.1">
+          <div class="lab-row">
+            <button data-group-error="0">Exact</button>
+            <button data-group-error="0.1">0.1</button>
+            <button data-group-error="0.75">0.75</button>
+            <button data-group-error="1">1</button>
+          </div>
+          <p id="eventExample"></p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Blind guess</dt><dd id="eventBase"></dd></div>
+        <div><dt>Best score</dt><dd id="eventScore"></dd></div>
+        <div><dt>Read directly</dt><dd id="eventMix"></dd></div>
+        <div><dt>Perfect at ε</dt><dd id="eventCost"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="eventStatus"></strong><span id="eventWhy"></span>
+      </div>
+      <p id="eventCompare"></p>
+      <small>Every input pair is equally likely. The detector has global access, preserves the sharp settings exactly and faces the error test at one extra uniform setting. Unit coupling. The score counts the exact offset on every run, including when the detector guesses. Grouping the labels tests the measurement, while scoring still uses the original report.</small>
+      <div class="lab-footer">
+        <a href="#emergence/161">Guarantee</a>
+        <a href="#emergence/163">One change</a>
+        <a href="#emergence/165">Offset proof</a>
+        <a href="#emergence/168">Six ticks</a>
+        <a href="#check/time/check_clock_event">Test →</a>
+      </div>
+    </div>
+    <div data-pane="monitor" hidden>
+      <h3>How much does a completion light help?</h3>
+      <p>The inputs are sealed away. A pointer shows zero on four of the five stages and the true offset on the last. Give one observer a light that comes on when the write is complete. How much more can that observer learn under the same conservation requirement?</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="monitorChart" viewBox="0 0 340 284" role="img" aria-labelledby="monitorTitle"></svg>
+          <figcaption><span class="clock-warm">◆ Pointer only</span><span class="clock-solid">● With light</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <div class="lab-row">
+            <button data-monitor-mode="offset">Name the offset</button>
+            <button data-monitor-mode="binary">Yes or no</button>
+          </div>
+          <label for="monitorTicks">Ticks per dial <output id="monitorD" for="monitorTicks"></output></label>
+          <input type="range" id="monitorTicks" min="2" max="12" value="6">
+          <label for="monitorError">Error ÷ coupling <output id="monitorE" for="monitorError"></output></label>
+          <input type="range" id="monitorError" min="0" max="1" step="0.0001" value="0.1">
+          <div class="lab-row">
+            <button data-monitor-budget="0">Exact</button>
+            <button data-monitor-budget="0.1">0.1</button>
+            <button data-monitor-budget="peak">Biggest gain</button>
+            <button data-monitor-budget="1">1</button>
+          </div>
+          <p id="monitorTask"></p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Pointer only</dt><dd id="monitorPointer"></dd></div>
+        <div><dt>With light</dt><dd id="monitorLamp"></dd></div>
+        <div><dt>Gain in points</dt><dd id="monitorGain"></dd></div>
+        <div><dt>Ceiling</dt><dd id="monitorCap"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="monitorStatus"></strong><span id="monitorWhy"></span>
+      </div>
+      <p id="monitorRule"></p>
+      <small>All trials count. The same error bound holds for every group at every setting, including sharp settings. Each observer may have its own finite reference. The light is a classical bit. The <a href="#time?lab=flag">coherent readout</a> experiment allows interference between its two states.</small>
+      <div class="lab-footer">
+        <a href="#emergence/169">Experiment</a>
+        <a href="#emergence/170">Write edge</a>
+        <a href="#emergence/172">Exact tables</a>
+        <a href="#emergence/173">Offset proof</a>
+        <a href="#emergence/174">Binary proof</a>
+        <a href="#check/time/check_clock_monitor">Test →</a>
+      </div>
+    </div>
+    <div data-pane="reservoir" hidden>
+      <h3>How close can a finite reference get?</h3>
+      <p>Choose a timing reference for a fixed six-tick system. The apparatus conserves total energy exactly. Its only error is a uniform guess on a calculable fraction of trials. Find the first ladder that gets within 0.0001 of the ideal score.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="reservoirChart" viewBox="0 0 340 292" role="img" aria-labelledby="reservoirTitle"></svg>
+          <figcaption><span class="clock-solid">● Shortfall</span><span class="clock-warm">┄ Target</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <div class="lab-row">
+            <button data-reference-game="guess">Guess one of six</button>
+            <button data-reference-game="binary">Binary contrast</button>
+          </div>
+          <label for="reservoirSteps">Levels per ladder <output id="reservoirN" for="reservoirSteps"></output></label>
+          <input type="range" id="reservoirSteps" min="1" max="800" value="393">
+          <div class="lab-row">
+            <button data-levels="1">One level</button>
+            <button data-levels="miss">Last miss</button>
+            <button data-levels="pass">First pass</button>
+            <button data-levels="800">800</button>
+          </div>
+          <p id="reservoirTask"></p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Uniform guesses</dt><dd id="reservoirMix"></dd></div>
+        <div><dt>Actual score</dt><dd id="reservoirScore"></dd></div>
+        <div><dt>Shortfall</dt><dd id="reservoirGap"></dd></div>
+        <div><dt>Variance factor</dt><dd id="reservoirV"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="reservoirStatus"></strong><span id="reservoirWhy"></span>
+      </div>
+      <h4>What does the same accuracy cost?</h4>
+      <div class="lab-row">
+        <button data-reservoir-kind="reduced">Reduced</button>
+        <button data-reservoir-kind="grouped">28 energies</button>
+        <button data-reservoir-kind="basis">Every basis vector</button>
+      </div>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="reservoirPrice"></strong>
+        <span id="reservoirRule"></span>
+      </div>
+      <details id="capacityDetails">
+        <summary>Exact count for the reduced state</summary>
+        <p>One vector for each of <strong id="capacityExact"></strong> occupied energies. This input needs <strong id="capacityBits"></strong> qubits of capacity if encoded exactly. A different input could still achieve the same score.</p>
+        <p>The dimension divided by <i>n</i><sup>18</sup> is <strong id="capacityRatio"></strong>. The <a href="#emergence/218">limiting ratio</a> is 40,230.</p>
+      </details>
+      <small>Unit coupling, known second setting, full visibility. Each step down the chart is a tenfold improvement. The cost is for <a href="#emergence/176">one fixed Hamiltonian</a>. Changing the source can require new joint effects. The <a href="#time?lab=apparatus">necessary spread</a> applies only at the stated accuracy.</small>
+      <div class="lab-footer">
+        <a href="#emergence/177">Energy transfer</a>
+        <a href="#emergence/179">Ladder</a>
+        <a href="#emergence/181">Variance</a>
+        <a href="#emergence/182">Sharp order</a>
+        <a href="#emergence/183">First pass</a>
+        <a href="#check/time/check_clock_reservoir">Array test</a>
+        <a href="#emergence/191">28 ladders</a>
+        <a href="#emergence/195">Spreads</a>
+        <a href="#check/time/check_clock_grouped">Band test</a>
+        <a href="#emergence/196">Storage</a>
+        <a href="#emergence/199">Count</a>
+        <a href="#emergence/200">Guarantee</a>
+        <a href="#check/time/check_clock_compressed">Reduction test</a>
+        <a href="#emergence/216">Coincidences</a>
+        <a href="#emergence/219">Minimum</a>
+        <a href="#check/time/check_clock_capacity">Reconstruction test →</a>
+      </div>
+    </div>
+    <div data-pane="spectrum" hidden>
+      <h3>Why are there exactly 28 energies?</h3>
+      <p>Remove the free energy of the banks. Each row gives the costs of the first source, second source and initial device, in that order. Zero means aligned and one means perpendicular. Select an energy to see which rows contain it.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="spectrumChart" viewBox="0 0 340 288" role="img" aria-labelledby="spectrumTitle"></svg>
+          <figcaption><span class="clock-solid">● Legal stage</span><span class="clock-warm">◆ Forbidden word</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="spectrumRank">Energy number <output id="spectrumIndex" for="spectrumRank"></output></label>
+          <input type="range" id="spectrumRank" min="1" max="28" value="2">
+          <div class="lab-row">
+            <button data-energy-rank="1">Ground</button>
+            <button data-energy-rank="2">Gap</button>
+            <button data-energy-rank="8">Energy 1</button>
+            <button data-energy-rank="28">Top</button>
+          </div>
+          <label for="spectrumTicks">Ticks per dial <output id="spectrumD" for="spectrumTicks"></output></label>
+          <input type="range" id="spectrumTicks" min="2" max="12" value="3">
+          <div class="lab-row">
+            <button data-bank-extra="0">Ladder only</button>
+            <button data-bank-extra="1">One extra state per bank</button>
+          </div>
+          <p id="spectrumTask"></p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Energy</dt><dd id="spectrumEnergy"></dd></div>
+        <div><dt>States here</dt><dd id="spectrumCount"></dd></div>
+        <div><dt>All states</dt><dd id="spectrumDim"></dd></div>
+        <div><dt>Distinct energies</dt><dd id="spectrumSize"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="spectrumStatus"></strong><span id="spectrumWhy"></span>
+      </div>
+      <p id="spectrumRule"></p>
+      <small>Columns show rank in increasing order. The gaps between columns are equal even when two energies lie very close together. Multiple forbidden words in the same row can contribute to the same diamond. The count of distinct energies is proved in Lean. The counts with multiplicity use the product of the three available dimensions.</small>
+      <div class="lab-footer">
+        <a href="#emergence/184">Assumptions</a>
+        <a href="#emergence/186">Eight blocks</a>
+        <a href="#emergence/188">Factors</a>
+        <a href="#emergence/189">Roots</a>
+        <a href="#emergence/190">Moments</a>
+        <a href="#check/time/check_clock_spectrum">Test →</a>
+      </div>
+    </div>
+    <div data-pane="storage" hidden>
+      <h3>Why does an accurate reading need so many energies?</h3>
+      <p>Try a two-state question first. The system can give one energy unit to its reference. A good detector must keep that exchange hard to spot. Compare the reference with a copy shifted one step to the right.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="storageChart" viewBox="0 0 340 246" role="img" aria-labelledby="storageTitle"></svg>
+          <figcaption><span class="clock-solid">▮ Original</span><span class="clock-warm">○ Shifted by one</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="storageN">Energy levels <output id="storageCount" for="storageN"></output></label>
+          <input type="range" id="storageN" min="1" max="32" value="8">
+          <div class="lab-row">
+            <button data-gap-length="1">1</button>
+            <button data-gap-length="4">4</button>
+            <button data-gap-length="8">8</button>
+            <button data-gap-length="32">32</button>
+          </div>
+          <fieldset>
+            <legend>Reference amplitudes</legend>
+            <div class="lab-row">
+              <button data-gap-profile="flat">Flat</button>
+              <button data-gap-profile="curved">Tapered</button>
+            </div>
+          </fieldset>
+          <p id="storageShape"></p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Probability overlap</dt><dd id="storageCommon"></dd></div>
+        <div><dt>Moved mass</dt><dd id="storageMoved"></dd></div>
+        <div><dt>Amplitude overlap</dt><dd id="storageAmplitude"></dd></div>
+        <div><dt>Worst error</dt><dd id="storageError"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="storageStatus"></strong><span id="storageWhy"></span>
+      </div>
+      <p>Here the detector asks whether the two energies occur in their equal, in-phase superposition. Its largest error on any input is half the missing <em>amplitude</em> overlap. The moved <em>probability</em> is the best change an energy event can detect.</p>
+      <small>This example has one energy gap. The completion light on the coupled clock connects many gaps at once. One auxiliary state has to work for all of them.</small>
+      <div class="lab-footer">
+        <a href="#emergence/201">Reading a bit</a>
+        <a href="#emergence/202">Two errors</a>
+        <a href="#emergence/203">Energy shift</a>
+        <a href="#emergence/204">Count states</a>
+        <a href="#emergence/206">Clock gaps</a>
+        <a href="#check/time/check_clock_storage">Matrix test →</a>
+      </div>
+    </div>
+    <div data-pane="arithmetic" hidden>
+      <h3>Do all 18 gaps count independently?</h3>
+      <p>The six polynomials give six families of roots. A successful step moves the chosen family enough to solve for its coefficients, while keeping every later family fixed. Pick a family in proof order, then vary the number of applications of the prime-power map.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="arithmeticChart" viewBox="0 0 340 278" role="img" aria-labelledby="arithmeticTitle"></svg>
+          <figcaption>Polynomial coefficients modulo the selected prime. The columns run from 1 to the highest retained power of X.</figcaption>
+        </figure>
+        <div class="lab-controls">
+          <fieldset>
+            <legend>Root family in proof order</legend>
+            <div class="lab-row">
+              <button data-gap-family="0">f₀</button>
+              <button data-gap-family="3">f₃</button>
+              <button data-gap-family="5">f₅</button>
+              <button data-gap-family="1">f₁</button>
+              <button data-gap-family="2">f₂</button>
+              <button data-gap-family="4">f₄</button>
+            </div>
+          </fieldset>
+          <label for="arithmeticK">Applications <output id="arithmeticPower" for="arithmeticK"></output></label>
+          <input type="range" id="arithmeticK" min="1" max="30" value="4">
+          <div class="lab-row">
+            <button data-gap-step="chosen">Proof value</button>
+            <button data-gap-step="short">One fewer</button>
+            <button data-gap-step="zero">Fix all</button>
+          </div>
+          <p id="arithmeticRest"></p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Prime</dt><dd id="arithmeticPrime"></dd></div>
+        <div><dt>Target period</dt><dd id="arithmeticPeriod"></dd></div>
+        <div><dt>Determinant</dt><dd id="arithmeticDet"></dd></div>
+        <div><dt>Later families fixed</dt><dd id="arithmeticFixed"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="arithmeticStatus"></strong><span id="arithmeticWhy"></span>
+      </div>
+      <p>The first row uses the zero sum of the coefficients after removing the trace. Each other row compares an iterated power of X with its image after the chosen number of extra applications. A nonzero determinant makes the equations independent. In each step we set aside the families already solved.</p>
+      <small>All six proof settings pass. Together with the integer trace equations, this leaves 18 independent directions. Each costs a factor of 1/√ε in dimension. The resulting power of nine applies to a conserved reading of the completion light on every input.</small>
+      <div class="lab-footer">
+        <a href="#emergence/208">The result</a>
+        <a href="#emergence/209">Trace test</a>
+        <a href="#emergence/210">Prime maps</a>
+        <a href="#emergence/211">Matrix proof</a>
+        <a href="#emergence/213">All six steps</a>
+        <a href="#emergence/215">Scope</a>
+        <a href="#check/time/check_clock_arithmetic">Integer test →</a>
+      </div>
+    </div>
+    <div data-pane="challenge" hidden>
+      <h3>How can a test of one bit require so much memory?</h3>
+      <p>The examiner chooses a gap from 18 possibilities and one of its two endpoints. Splitting the endpoint into yes and no gives at most 72 <a href="#emergence/221">hidden tickets</a>. A reader that rarely misses must keep its energy distribution almost unchanged under each shift.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="challengeChart" viewBox="0 0 340 248" role="img" aria-labelledby="challengeTitle"></svg>
+          <figcaption><span class="clock-solid">● Retained</span><span class="clock-warm">○ Displaced</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <fieldset>
+            <legend>Compare two shifts</legend>
+            <div class="lab-row">
+              <button data-shifts="two">Independent</button>
+              <button data-shifts="one">Duplicate</button>
+            </div>
+          </fieldset>
+          <label for="challengeWidth">First length <output id="challengeX" for="challengeWidth"></output></label>
+          <input type="range" min="1" max="12" value="5" id="challengeWidth">
+          <label for="challengeHeight">Second length <output id="challengeY" for="challengeHeight"></output></label>
+          <input type="range" min="1" max="8" value="3" id="challengeHeight">
+          <p id="challengeNote"></p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>First moved mass</dt><dd id="challengeFirst"></dd></div>
+        <div><dt>Second moved mass</dt><dd id="challengeSecond"></dd></div>
+        <div><dt>Occupied energies</dt><dd id="challengeSize"></dd></div>
+        <div><dt>Reciprocal product</dt><dd id="challengeBound"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="challengeStatus"></strong><span id="challengeWhy"></span>
+      </div>
+      <h4>The full test has 18 independent shifts</h4>
+      <p>Each shift costs a factor proportional to one over the square root of the error. For all 18 together, halving the error multiplies the dimension bound by 512. Explore the numerical coefficient from the six reduced blocks.</p>
+      <label class="lab-control" for="challengePower">Mean error at most <output id="challengeError" for="challengePower"></output></label>
+      <input type="range" min="6" max="32" value="16" id="challengePower">
+      <p id="challengePrice" aria-live="polite"></p>
+      <small>The example uses a numerical coefficient of 4.9044 × 10⁻²⁹. This is a lower bound for one choice of inputs. The exponent is proved exactly. The examiner supplies the coherent states and the reader provides an independent reference.</small>
+      <div class="lab-footer">
+        <a href="#emergence/220">Finite exam</a>
+        <a href="#emergence/223">Product proof</a>
+        <a href="#emergence/224">When it is exact</a>
+        <a href="#emergence/225">Ninth power</a>
+        <a href="#emergence/226">Lotteries</a>
+        <a href="#check/time/check_clock_challenge">72 preparations →</a>
+      </div>
+    </div>
+    <div data-pane="stationary" hidden>
+      <h3>Can the reading change in a stationary state?</h3>
+      <p>Begin with the completion light on. A marker carries the opposite of the preparation energy. The joint state has one fixed energy. Compare what the light predicts at different readings of the marker with what survives if you discard it.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="stationaryChart" viewBox="0 0 340 246" role="img" aria-labelledby="stationaryTitle"></svg>
+          <figcaption><span class="clock-solid">● Joint prediction</span><span class="clock-warm">┄ Marker lost</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label class="lab-control" for="stationaryBlock">Source and device penalties
+            <select id="stationaryBlock">
+              <option value="000">000 · all aligned</option>
+              <option value="001">001 · device</option>
+              <option value="010" selected>010 · second source</option>
+              <option value="011">011 · second and device</option>
+              <option value="110">110 · both sources</option>
+              <option value="111">111 · all perpendicular</option>
+            </select>
+          </label>
+          <label for="stationaryTime">Reading τ <output id="stationaryTau" for="stationaryTime"></output></label>
+          <input type="range" min="0" max="13" step="0.01" value="5" id="stationaryTime">
+          <div class="lab-row" role="group" aria-label="Example readings">
+            <button data-at-time="0">0</button>
+            <button data-at-time="1">1</button>
+            <button data-at-time="5">5</button>
+            <button data-at-time="8">8</button>
+            <button data-at-time="13">13</button>
+          </div>
+          <p>Each 1 marks a direction perpendicular to a pin. The coupling is 0.75. Five preparation energies contribute in each block.</p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Light on at τ</dt><dd id="stationaryJoint"></dd></div>
+        <div><dt>After losing the marker</dt><dd id="stationaryLost"></dd></div>
+        <div><dt>Marker click alone</dt><dd>1 / 28</dd></div>
+        <div><dt>Joint energy</dt><dd>1.625</dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="stationaryStatus"></strong><span id="stationaryNote"></span>
+      </div>
+      <small>Each τ selects one binary test. The conserved joint test returns the conditional probability directly. Testing the marker alone would require a coherent projection. These settings have no built-in order of execution.</small>
+      <div class="lab-footer">
+        <a href="#emergence/227">Stationary inputs</a>
+        <a href="#emergence/229">Energy balance</a>
+        <a href="#emergence/231">Why 28?</a>
+        <a href="#emergence/232">Relative evolution</a>
+        <a href="#emergence/233">Conserved test</a>
+        <a href="#check/time/check_clock_stationary">Six blocks →</a>
+      </div>
+    </div>
+    <div data-pane="conceal" hidden>
+      <h3>Where can a stationary pair hide a bit?</h3>
+      <p>Rotate two energy components of the bright word. The five probabilities of the preparation energies stay fixed. Watch the three arrows in the lamp amplitude close into a triangle while each side of the pair keeps exactly the same state.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="concealChart" viewBox="0 0 340 244" role="img" aria-labelledby="concealTitle"></svg>
+          <figcaption><span class="clock-solid">● Amplitudes</span><span class="clock-warm">┄ Sum</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="concealTurn">Fraction of the two turns <output id="concealPct" for="concealTurn"></output></label>
+          <input type="range" id="concealTurn" min="0" max="100" step="1" value="100">
+          <div class="lab-row" role="group" aria-label="Phase choices">
+            <button data-turn-bit="0">Bright</button>
+            <button data-turn-bit="50">Halfway</button>
+            <button data-turn-bit="100">Dark</button>
+          </div>
+          <p>The two angles move in opposite directions. The other three amplitudes add to a fixed horizontal arrow. The joint lamp probability is the squared length of the sum.</p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Joint lamp</dt><dd id="concealJoint"></dd></div>
+        <div><dt>Marker lost</dt><dd id="concealLost"></dd></div>
+        <div><dt>First phase</dt><dd id="concealFirst"></dd></div>
+        <div><dt>Second phase</dt><dd id="concealSecond"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="concealStatus"></strong><span id="concealNote"></span>
+      </div>
+      <small>The slider chooses the encoded input in block 010. It changes preparation phases independently of elapsed time. A reader conserving either local energy is blind to these choices. Conserving the sum allows a perfect test of the two endpoints.</small>
+      <div class="lab-footer">
+        <a href="#emergence/234">Two inputs</a>
+        <a href="#emergence/236">Full energy bands</a>
+        <a href="#emergence/237">Phase triangle</a>
+        <a href="#emergence/238">Half error</a>
+        <a href="#emergence/239">Energy exchange</a>
+        <a href="#check/time/check_clock_conceal">Physical checks →</a>
+      </div>
+    </div>
+    <div data-pane="sampling" hidden>
+      <h3>Can one pair of readings tell you which word was prepared?</h3>
+      <p>One fixed measurement returns a time label and a lamp answer. The two possible inputs are equally likely. Inspect a row of the 21-label experiment to see how the chance of light depends on the input. The slider reads the probability table, so moving it does not set the clock.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="samplingChart" viewBox="0 0 340 244" role="img" aria-labelledby="samplingTitle"></svg>
+          <figcaption><span class="clock-solid">● Bright input</span><span class="clock-warm">● Dark input</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="samplingRow">Label <output id="samplingIndex" for="samplingRow"></output></label>
+          <input type="range" min="1" max="21" step="1" value="1" id="samplingRow">
+          <div class="lab-row" role="group" aria-label="Inspect a time label">
+            <button data-sample-row="1">First</button>
+            <button data-sample-row="11">Middle</button>
+            <button data-sample-row="21">Last</button>
+          </div>
+          <p>Each column shows the conditional chance of light for both inputs. All 21 labels have the same probabilities for the two inputs, though the labels have different weights.</p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Time label τ</dt><dd id="samplingTime"></dd></div>
+        <div><dt>Label probability</dt><dd id="samplingMass"></dd></div>
+        <div><dt>Light given bright</dt><dd id="samplingBright"></dd></div>
+        <div><dt>Light given dark</dt><dd id="samplingDark"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="samplingStatus"></strong><span id="samplingNote"></span>
+      </div>
+      <small>These 42 outcomes use only the five occupied energies. For all 28 levels, Lean proves that at most 745 labels suffice and that comparing the answers can always beat chance on this pair. A single pair of outcomes establishes no sequence of events.</small>
+      <div class="lab-footer">
+        <a href="#emergence/240">One measurement</a>
+        <a href="#emergence/241">Cancellation</a>
+        <a href="#emergence/243">Label weights</a>
+        <a href="#emergence/245">Span</a>
+        <a href="#emergence/247">Decoding</a>
+        <a href="#check/time/check_clock_sampling">Experiment →</a>
+      </div>
+    </div>
+    <div data-pane="window" hidden>
+      <h3>How wide must the full clock face be?</h3>
+      <p>See the shortest possible span of time labels for a measurement of all 28 marker energies. Raising the coupling shrinks the interval. The bars show the probability of each distance from the midpoint, grouped into 24 equal bands, for a rule within 0.00001 scaled units of optimal.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="windowChart" viewBox="0 0 340 248" role="img" aria-labelledby="windowTitle"></svg>
+          <figcaption><span class="clock-solid">● Probability in band</span><span class="clock-warm">● Selected band</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="windowStrength">Coupling magnitude <output id="windowA" for="windowStrength"></output></label>
+          <input type="range" min="0.25" max="4" step="0.25" value="1" id="windowStrength">
+          <label for="windowBand">Distance band <output id="windowIndex" for="windowBand"></output></label>
+          <input type="range" min="1" max="24" step="1" value="7" id="windowBand">
+          <div class="lab-row" role="group" aria-label="Choose a distance band">
+            <button data-window-bin="1">Center</button>
+            <button data-window-bin="7">Peak</button>
+            <button data-window-bin="16">Gap</button>
+            <button data-window-bin="24">Edge</button>
+          </div>
+          <p>The 373 distances give 745 signed labels. Only zero has no distinct reflection.</p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Minimum span exceeds</dt><dd id="windowLow"></dd></div>
+        <div><dt>Minimum span at most</dt><dd id="windowHigh"></dd></div>
+        <div><dt>Labels in band</dt><dd id="windowCount"></dd></div>
+        <div><dt>Probability in band</dt><dd id="windowMass"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="windowStatus"></strong><span id="windowNote"></span>
+      </div>
+      <small>The span bounds round outward. The chart uses rounded weights from the upper certificate. Lean proves that a minimum exists and verifies the certificate arguments. A separate integer program checks the numerical data. This is the width of a set of labels, with no assumption that one waits through the interval.</small>
+      <div class="lab-footer">
+        <a href="#emergence/248">Shortest span</a>
+        <a href="#emergence/250">Attainment</a>
+        <a href="#emergence/251">Subdivision</a>
+        <a href="#emergence/254">Lower bound</a>
+        <a href="#emergence/255">Weights</a>
+        <a href="#emergence/256">Proof scope</a>
+        <a href="#check/time/check_clock_window">Check the data →</a>
+      </div>
+    </div>
+    <div data-pane="recurrence" hidden>
+      <h3>Can the same clock tell opposite stories?</h3>
+      <p>One stationary input and one measurement produce 315 possible time readings. Switch the highlighted group. Every dot stays put. Only the five readings used to describe the trend change.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="recurrenceChart" viewBox="0 0 340 248" role="img" aria-labelledby="recurrenceTitle"></svg>
+          <figcaption><span class="clock-solid">● All readings</span><span class="clock-warm">● Selected five</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <div class="lab-row" role="group" aria-label="Highlight a group of readings">
+            <button data-trend="0">Rising</button>
+            <button data-trend="1">Falling</button>
+            <button data-trend="2">Mixed</button>
+          </div>
+          <label for="recurrencePick">Reading in group <output id="recurrenceIndex" for="recurrencePick"></output></label>
+          <input type="range" min="1" max="5" step="1" value="1" id="recurrencePick">
+          <p>Height gives the chance of seeing the light at that time. The line joins selected dots to show the trend. Each trial reports one dot and a light or dark result.</p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Time label</dt><dd id="recurrenceTime"></dd></div>
+        <div><dt>Light at this label</dt><dd id="recurrenceLit"></dd></div>
+        <div><dt>Chance of this label</dt><dd id="recurrenceWeight"></dd></div>
+        <div><dt>Light over all trials</dt><dd id="recurrenceAll"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="recurrenceStatus"></strong><span id="recurrenceNote"></span>
+      </div>
+      <small>This simulation uses the five occupied energies. The Lean proof covers arbitrary finite lists of probabilities strictly between zero and one, using the full 28-level marker. Label selection alone cannot establish a causal direction.</small>
+      <div class="lab-footer">
+        <a href="#emergence/257">One input</a>
+        <a href="#emergence/259">Phase alignment</a>
+        <a href="#emergence/261">Exact hits</a>
+        <a href="#emergence/263">One measurement</a>
+        <a href="#emergence/264">The simulation</a>
+        <a href="#check/time/check_clock_recurrence">Reproduce it →</a>
+      </div>
+    </div>
+    <div data-pane="onset" hidden>
+      <h3>Can rare events fake a sudden change?</h3>
+      <p>Two settings keep the same fraction of trials. The first always reports no. The second sometimes reports yes. Thin out those yes events and watch what happens near time zero.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="onsetChart" viewBox="0 0 340 248" role="img" aria-labelledby="onsetTitle"></svg>
+          <figcaption><span class="clock-warm">━ Yes among kept trials</span><span class="clock-solid">┄ Fraction kept</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="onsetRarity">Kept at zero <output id="onsetFraction" for="onsetRarity"></output></label>
+          <input id="onsetRarity" type="range" min="1" max="13" step="1" value="6">
+          <label for="onsetTime">Inspect time <output id="onsetPhase" for="onsetTime"></output></label>
+          <input id="onsetTime" type="range" min="0" max="400" step="1" value="400">
+          <div class="lab-row" role="group" aria-label="Inspect a time">
+            <button data-onset="0">−π</button>
+            <button data-onset="200">−π/2</button>
+            <button data-onset="400">Zero</button>
+          </div>
+          <p>Shading marks the earlier interval. The sharp peak at zero comes from dividing by an increasingly small probability.</p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Fraction kept</dt><dd id="onsetKeep"></dd></div>
+        <div><dt>Yes among kept</dt><dd id="onsetConditional"></dd></div>
+        <div><dt>Yes among all</dt><dd id="onsetJoint"></dd></div>
+        <div><dt>Earlier peak</dt><dd id="onsetEarlier"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="onsetStatus"></strong><span id="onsetNote"></span>
+      </div>
+      <small>One qubit, one test per trial. The graph shows the second setting. With the first setting the yes probabilities are always zero. The two settings use the same clock and selection rule.</small>
+      <div class="lab-footer">
+        <a href="#emergence/305">Finite clocks</a>
+        <a href="#emergence/310">Taking a limit</a>
+        <a href="#emergence/311">Conditional answers</a>
+        <a href="#emergence/312">Qubit example</a>
+        <a href="#check/time/check_clock_onset">Reproduce it →</a>
+      </div>
+    </div>
+    <div data-pane="resolution" hidden>
+      <h3>How much does the time stamp tell you?</h3>
+      <p>Try to read a hidden bit from the time stamp and the lamp together. Keep time zero separate. Group the 745 earlier readings, then give the decoder finer time information. The two schedules differ in how far their labels extend.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="resolutionChart" viewBox="0 0 340 248" role="img" aria-labelledby="resolutionTitle"></svg>
+          <figcaption><span class="clock-solid">▲ Shorter wins</span><span class="clock-warm">▼ Longer wins</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="resolutionBits">Earlier groups <output id="resolutionGroups" for="resolutionBits"></output></label>
+          <input id="resolutionBits" type="range" min="0" max="10" step="1" value="2">
+          <div class="lab-row" role="group" aria-label="Choose time resolution">
+            <button data-resolution="0">One</button>
+            <button data-resolution="2">Four</button>
+            <button data-resolution="10">All 745</button>
+          </div>
+          <p>Both schedules have 746 times. The shorter spans 6,726 units and the longer about 1.82 million. The lamp or time alone gives 50% correct.</p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Shorter correct</dt><dd id="resolutionShort"></dd></div>
+        <div><dt>Longer correct</dt><dd id="resolutionLong"></dd></div>
+        <div><dt>Lead in points</dt><dd id="resolutionLead"></dd></div>
+        <div><dt>Earlier bits</dt><dd id="resolutionCost"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="resolutionStatus"></strong><span id="resolutionNote"></span>
+      </div>
+      <small>Scores use equal priors and the best decision for each time group and lamp result. Each added bit splits earlier groups by label order, up to one label per group. The zero flag is separate. Both schedules stay fixed.</small>
+      <div class="lab-footer">
+        <a href="#emergence/319">Time ceiling</a>
+        <a href="#emergence/325">Schedules</a>
+        <a href="#emergence/326">Best decoder</a>
+        <a href="#emergence/327">Grouping</a>
+        <a href="#emergence/328">Reversal</a>
+        <a href="#check/time/check_clock_resolution">Check the data →</a>
+      </div>
+    </div>
+    <div data-pane="order" hidden>
+      <h3>Can one time bit recover the signal?</h3>
+      <p>A hidden bit is equally likely to be 0 or 1. You see a lamp and whether the reading came before the cutoff. On one side of the cutoff a lit lamp means guess 1. On the other side, reverse the guess. Which side should use the lamp directly?</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="cutChart" viewBox="0 0 340 252" role="img" aria-labelledby="cutTitle"></svg>
+          <figcaption><span class="clock-solid">● Earlier direct</span><span class="clock-warm">◆ Later direct</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="cutSchedule" class="lab-control">Clock schedule
+            <select id="cutSchedule">
+              <option value="direct">A · Earlier direct</option>
+              <option value="reverse">B · Later direct</option>
+              <option value="short">C · Shorter, interleaved</option>
+              <option value="long">D · Longer, interleaved</option>
+              <option value="balanced">E · Two equal peaks</option>
+            </select>
+          </label>
+          <div class="lab-row" role="group" aria-label="Use a lit lamp to guess 1">
+            <button data-cut-policy="direct">Earlier direct</button>
+            <button data-cut-policy="reverse">Later direct</button>
+          </div>
+          <label for="cutIndex">Earlier readings <output id="cutCount" for="cutIndex"></output></label>
+          <input id="cutIndex" type="range" min="0" max="745" step="1" value="372">
+          <div class="lab-row">
+            <button id="cutBest">Best cut and rule</button>
+            <button id="cutFixed">Cut at −550 million</button>
+          </div>
+          <p id="cutBoundary"></p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Your success</dt><dd id="cutSelected"></dd></div>
+        <div><dt>Rule flipped</dt><dd id="cutOpposite"></dd></div>
+        <div><dt>With full time</dt><dd id="cutFull"></dd></div>
+        <div><dt>Earlier share</dt><dd id="cutMass"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="cutStatus"></strong><span id="cutNote"></span>
+      </div>
+      <small>The x-axis counts labels in time order. Their probabilities differ. Switching schedules moves the split to each schedule’s best position and keeps your rule. The vertical scale adjusts to the signal. Scores count every trial. A–D use 745 times each. E uses 746. All five omit zero.</small>
+      <div class="lab-footer">
+        <a href="#emergence/348">One time bit</a>
+        <a href="#emergence/349">How scoring works</a>
+        <a href="#emergence/351">Four schedules</a>
+        <a href="#emergence/359">Shared limit</a>
+        <a href="#emergence/360">Two equal peaks</a>
+        <a href="#check/time/check_clock_cut">Check A–D</a>
+        <a href="#check/time/check_clock_balanced">Check E →</a>
+      </div>
+    </div>
+    <div data-pane="direction" hidden>
+      <h3>Which way do the readings run?</h3>
+      <p>At each setting, compare the lamp probabilities on two known inputs. The decoder gets the 14 differences in order. It knows the spacing and the prepared phase. It never sees the starting date.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="dirChart" viewBox="0 0 340 292" role="img" aria-labelledby="dirTitle"></svg>
+          <figcaption><span class="clock-solid">▰ True contrast</span><span class="clock-warm">● Supplied value</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <div class="lab-row" role="group" aria-label="Direction of offsets">
+            <button data-direction="1">Forward</button>
+            <button data-direction="-1">Reversed</button>
+          </div>
+          <label for="dirOrigin">Starting date <output id="dirTime" for="dirOrigin"></output></label>
+          <input id="dirOrigin" type="range" min="-50" max="50" value="3" step="0.1">
+          <label for="dirError">Error per contrast <output id="dirErrorLabel" for="dirError"></output></label>
+          <input id="dirError" type="range" min="0" max="90" step="1" value="0">
+          <div class="lab-row">
+            <button data-direction-error="0">Exact</button>
+            <button data-direction-error="45">At bound</button>
+            <button id="dirFail">Force a miss</button>
+          </div>
+          <label class="lab-check" for="dirMirror"><input type="checkbox" id="dirMirror"> Conjugate the prepared phase</label>
+          <div class="lab-row">
+            <button id="dirReflect">Mirror all three</button>
+            <button id="dirReset">Reset</button>
+          </div>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Actual order</dt><dd id="dirActual"></dd></div>
+        <div><dt>Decoded order</dt><dd id="dirGuess"></dd></div>
+        <div><dt>1,000 × Im J</dt><dd id="dirScore"></dd></div>
+        <div><dt>Within guarantee</dt><dd id="dirSafe"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="dirStatus"></strong><span id="dirNote"></span>
+      </div>
+      <small>At unit coupling, successive settings differ by 6.912. The supplied values add errors in the repeating pattern + + − − and may exceed the physical range. The 0.045 guarantee covers every sign pattern with the calibrated inputs. “Mirror all three” negates the origin, reverses the order and conjugates the dark input. This leaves every probability unchanged.</small>
+      <details id="dirBudget">
+        <summary>How many independent lamp readings give 99% confidence?</summary>
+        <p>Start a separate experiment with the calibrated inputs and no systematic error. Replace each probability with a light count divided by the number of trials. The count below applies to both columns at all 14 settings.</p>
+        <label for="dirShots">Trials per column per setting <output id="dirCount" for="dirShots"></output></label>
+        <input type="range" id="dirShots" min="1" max="7000" value="3920" step="1">
+        <div class="lab-row">
+          <button data-shots="2000">2,000</button>
+          <button data-shots="3919">3,919</button>
+          <button data-shots="3920">3,920</button>
+          <button data-shots="6000">6,000</button>
+        </div>
+        <dl class="trial-metrics" aria-live="polite" aria-atomic="true">
+          <div><dt>Total readings</dt><dd id="dirTotal"></dd></div>
+          <div><dt>Success at least</dt><dd id="dirBound"></dd></div>
+        </dl>
+        <small id="dirExplanation"></small>
+        <small> The bound covers every starting date. It uses fresh independent copies and the 0.045 allowance for sampling error alone. It can be conservative. <a href="#emergence/381">See the calculation.</a> <a href="#emergence/383">Follow the complete Lean proof.</a></small>
+      </details>
+      <div class="lab-footer">
+        <a href="#emergence/365">Direction theorem</a>
+        <a href="#emergence/367">Source of the sign</a>
+        <a href="#emergence/370">Error bound</a>
+        <a href="#emergence/371">One stable bit</a>
+        <a href="#check/time/check_clock_direction">Check the filters →</a>
+      </div>
+    </div>
+
+    <div data-pane="band" hidden>
+      <h3>When are two preparations enough?</h3>
+      <p>Two copies of a stationary pair arrive with a shared unknown start. The second has a relative delay of +π/2 or −π/2. Can the observer read the sign? The pair mixes <em>r</em> hidden Fourier modes on two complementary energy ladders.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="bandChart" viewBox="0 0 340 285" role="img" aria-labelledby="bandTitle"></svg>
+          <figcaption><span class="clock-solid">■ Right</span><span>□ No report</span><span class="clock-warm">▧ Wrong</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="bandRank">Hidden modes · r <output id="bandCount" for="bandRank"></output></label>
+          <input id="bandRank" type="range" min="1" max="100" step="1" value="3">
+          <label for="bandSize">Levels per clock · d <output id="bandLevels" for="bandRank bandSize"></output></label>
+          <select id="bandSize">
+            <option value="4">Short ladder · 4r</option>
+            <option value="8">8r</option>
+            <option value="10">10r</option>
+            <option value="16" selected>16r</option>
+            <option value="32">32r</option>
+            <option value="square">Growing ladder · 10r²</option>
+            <option value="number">Set a level count</option>
+          </select>
+          <label id="bandChoose" hidden>Choose d <input type="number" id="bandCustom" min="12" max="100000" value="48" step="1"></label>
+          <div class="lab-row" role="group" aria-label="Clock sizes">
+            <button data-band="1">One mode</button>
+            <button data-band="3">48 levels</button>
+            <button data-band="100">100,000 levels</button>
+          </div>
+          <label for="bandBend">Extra phase · βj² <output id="bandPhase" for="bandBend"></output></label>
+          <input id="bandBend" type="range" min="0" max="200" step="1" value="0" aria-describedby="bandHelp">
+          <div class="lab-row" role="group" aria-label="Phase calibration">
+            <button data-bend="0">Calibrated</button>
+            <button data-bend="173">Add 0.173 j²</button>
+            <button id="bandReset">Reset</button>
+          </div>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics" aria-label="Quarter-turn detector outcomes">
+        <div><dt>Inputs used</dt><dd>2</dd></div>
+        <div><dt>Right</dt><dd id="bandRight"></dd></div>
+        <div><dt>No report</dt><dd id="bandSilent"></dd></div>
+        <div><dt>Wrong</dt><dd id="bandWrong"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="bandStatus"></strong><span id="bandNote"></span>
+      </div>
+      <small id="bandHelp">The counts above compare minimum batch sizes for <b>any positive chance</b> of a report with zero mistakes. The bars show one specific two-input detector. At label j, the phase slider adds βj² radians on both copies, leaving the detector unchanged. A fixed known distortion can be undone. The phase minimum concerns an unknown open range of shared phases.</small>
+      <details id="bandTolerance">
+        <summary>What if the level spacings are slightly wrong?</summary>
+        <p>In this separate test, turn off the extra phase. Keep the same input, detector and total energy. Move each local energy by at most ε with complementary shifts on the other half. Bound the starting time by |t| ≤ T.</p>
+        <label for="bandEnergy">Level error · ε <output id="bandEpsilon" for="bandEnergy"></output></label>
+        <input type="range" id="bandEnergy" min="0" max="50" step="1" value="1">
+        <label for="bandHorizon">Time limit · T <output id="bandTime" for="bandHorizon"></output></label>
+        <input type="range" id="bandHorizon" min="0" max="100" step="1" value="10">
+        <dl class="trial-metrics twin-metrics" aria-live="polite" aria-atomic="true">
+          <div><dt>Δ in radians</dt><dd id="bandDelta"></dd></div>
+          <div><dt>Right at least</dt><dd id="bandFloor"></dd></div>
+          <div><dt>Wrong at most</dt><dd id="bandCeiling"></dd></div>
+          <div><dt>Exact cost can reach</dt><dd id="bandReach"></dd></div>
+        </dl>
+        <small id="bandGuarantee"></small>
+        <small>Δ = ε(2T + π/2). The guarantee is uniform over the window and both signs. These are bounds for separate outcomes. <a href="#emergence/471">Follow the calculation</a> or <a href="#emergence/468">see the exact detuning comparison</a>.</small>
+      </details>
+      <div class="lab-footer">
+        <a href="#emergence/461">Two versus r + 1 →</a>
+        <a href="#emergence/462">Report formula →</a>
+        <a href="#emergence/465">Tiny tolerances →</a>
+        <a href="#emergence/475">Phase calculation →</a>
+        <a href="#time?lab=horizon">Try two starting windows →</a>
+        <a href="#check/time/check_clock_band">Matrix check →</a>
+      </div>
+    </div>
+    <div data-pane="horizon" hidden>
+      <h3>Can you name the tick but miss the direction?</h3>
+      <p>Use one stationary source for two experiments. It mixes three Fourier modes on 48 matched energy levels. Choose how far to shift each ladder. The two shifts cancel in the total energy.</p>
+      <fieldset>
+        <legend>Largest level shift · ε</legend>
+        <div class="lab-row">
+          <button data-shift="0">Regular</button>
+          <button data-shift="0.0001">0.0001</button>
+          <button data-shift="0.001" aria-pressed="true">0.001</button>
+          <button data-shift="0.01">0.01</button>
+        </div>
+      </fieldset>
+      <h4>1 · Which of sixteen dates?</h4>
+      <p>The reader gets one input and a list of dates near calibration. Keep its sixteen projectors fixed as the levels move. Slide between dates to inspect the error probability in parts per million (ppm).</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="hzDates" viewBox="0 0 340 211" role="img" aria-labelledby="hzDatesTitle"></svg>
+          <figcaption><span class="clock-solid">■ Calculated error</span><span class="clock-warm">┄ Variance bound</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="hzLabel">Date label <output id="hzDate" for="hzLabel"></output></label>
+          <input id="hzLabel" type="range" min="0" max="15" step="1" value="0">
+          <div class="lab-stat" aria-live="polite" aria-atomic="true">
+            <strong id="hzErr"></strong><span id="hzBound"></span>
+          </div>
+          <small id="hzMean"></small>
+        </div>
+      </div>
+      <h4>2 · Which way did it move?</h4>
+      <p>Now the reader gets two preparations, at t and t ± π/2. You choose the hidden start and sign. The detector sees neither setting. Compare its three possible reports, then give it a fair coin to break the silence.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="hzSigns" viewBox="0 0 340 162" role="img" aria-labelledby="hzSignsTitle"></svg>
+          <figcaption><span class="clock-solid">■ Right</span><span>□ Silence</span><span class="clock-warm">▧ Wrong</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <div class="lab-row" role="group" aria-label="Starting window">
+            <button id="hzNear" aria-pressed="true">Near calibration</button>
+            <button id="hzLate" aria-pressed="false">Late start</button>
+          </div>
+          <label for="hzOffset">Start · t <output id="hzTime" for="hzOffset"></output></label>
+          <input id="hzOffset" type="range" min="-10" max="10" step="1" value="10">
+          <div class="lab-row" role="group" aria-label="True direction">
+            <button data-hz-sign="1" aria-pressed="true">Forward +π/2</button>
+            <button data-hz-sign="-1" aria-pressed="false">Back −π/2</button>
+          </div>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics" aria-label="Sign reader at this starting time">
+        <div><dt>Right</dt><dd id="hzRight"></dd></div>
+        <div><dt>Silence</dt><dd id="hzSilent"></dd></div>
+        <div><dt>Wrong</dt><dd id="hzWrong"></dd></div>
+        <div><dt>With coin</dt><dd id="hzScore"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="hzClaim"></strong><span id="hzScope"></span>
+      </div>
+      <small id="hzSummary"></small>
+      <details>
+        <summary>How the experiments differ</summary>
+        <p>The left energy at level j is j + ε j(47 − j)/552. The right energy is its complement to 47. For label k the date is (2k − 15)π/16. The first reader projects onto the three regular modes at each date. Its error bound is the variance of the shifts times the squared date. The chart rescales when ε changes.</p>
+        <p>The two-input filter cancels a common phase on a regular ladder. With a shift, phase error can build up. The late window is centered at 0.173 × 552/ε, chosen to illustrate that effect. The example is one possible start. A different reader exchanges levels between preparations and uses a shorter delay of π/16 to work at every start.</p>
+        <p>The bars are numerical probabilities for the chosen measurements. The dated inputs carry coherence within a single total energy. All three measurements conserve that energy. None requires observing a clock move from outside the pair.</p>
+      </details>
+      <div class="lab-footer">
+        <a href="#emergence/548">Date bounds →</a>
+        <a href="#emergence/515">Near calibration →</a>
+        <a href="#emergence/535">Whole period →</a>
+        <a href="#check/time/check_clock_detune">Independent check →</a>
+      </div>
+    </div>
+    <div data-pane="frame" hidden>
+      <h3>Can you tell which way three stationary pairs point?</h3>
+      <p>A source prepares one pair at each of three relative delays, t, t ± s and t ± 2s. It hides the start t and chooses one sign by a fair coin. At the source neither member alone shows the delay. A common change of basis hides the axes before you receive the three labelled pairs.</p>
+      <h4>1 · Set the motion inside each pair</h4>
+      <div class="lab-body">
+        <figure>
+          <svg id="axesBall" viewBox="0 0 340 265" role="img" aria-labelledby="axesBallTitle"></svg>
+          <figcaption><span class="clock-solid">● Three source directions</span><span class="clock-warm">◆ Origin</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="axesStep">Step size <output id="axesSize" for="axesStep"></output></label>
+          <input id="axesStep" type="range" min="0" max="180" value="120">
+          <label for="axesZ">Height <output id="axesHeight" for="axesZ"></output></label>
+          <input id="axesZ" type="range" min="-1" max="1" step="any" value="0.5773502691896258">
+          <div class="lab-row">
+            <button id="axesPeak">Best angles</button>
+            <button id="axesEquator">Equator</button>
+            <button id="axesMirror">Flip height</button>
+          </div>
+          <small>These three arrows show the positive step in one two-level block. Each arrow represents a separate preparation. The tips and the origin enclose a volume. Flatten it and the sign disappears.</small>
+        </div>
+      </div>
+      <h4>2 · Hide some of the signal</h4>
+      <p>Mix r orthogonal states equally in d levels. Add a fraction of completely uniform noise. Pair the largest population with the smallest, then work inward. Each unequal pair gives one copy of the geometry above, weighted by its population gap cubed.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="axesBars" viewBox="0 0 340 232" role="img" aria-labelledby="axesBarsTitle"></svg>
+          <figcaption><span class="clock-solid">■ Positive step</span><span class="clock-warm">▧ Negative step</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <div class="lab-select pairs">
+            <label>Levels d<select id="axesD"></select></label>
+            <label>Initial rank r<select id="axesR"></select></label>
+          </div>
+          <label for="axesNoise">Uniform noise <output id="axesMix" for="axesNoise"></output></label>
+          <input id="axesNoise" type="range" min="0" max="100" step="1" value="0">
+          <div class="lab-row">
+            <button data-axes="pure">Pure</button>
+            <button data-axes="half">Half full</button>
+            <button data-axes="full">Uniform</button>
+          </div>
+          <small id="axesPairs"></small>
+        </div>
+      </div>
+      <div class="lab-stat" id="axesResult" aria-live="polite" aria-atomic="true">
+        <strong id="axesScore"></strong><span id="axesBound"></span><span id="axesRead"></span>
+      </div>
+      <p>Read the cycle outcome on all three pairs and choose the more likely sign. A tie carries no information. Every permitted shared change of basis gives the same success. Two labelled pairs guarantee only 50%.</p>
+      <details>
+        <summary>What do the picture and bars measure?</summary>
+        <p>Each source direction is a unit Bloch vector for the higher population of an opposite-end pair, before noise and before the shared change of basis. Height is the difference in its two energy probabilities. The left energy is zero or one. The partner carries the remainder to one. This is a diagram in the joint energy subspace. Neither local state is a rotating arrow.</p>
+        <p>The three bars per sign are the probabilities of the cycle projections Q(1), Q(ω) and Q(ω̄). They use the trace of the product of the three states, in port order. Reading the first row cannot tell the signs apart. The other two rows trade places when the sign changes. The detector conserves total energy.</p>
+        <p>The best angles use a third of a turn and height 1/√3. The ceiling allows any generator and angles for the chosen populations. The plot uses a fixed probability scale and the percentages are rounded. The source supplies a sequence of ordered inputs. Recognizing its orientation leaves the origin of the sequence open.</p>
+      </details>
+      <div class="lab-footer">
+        <a href="#emergence/570">Optimal sign test →</a>
+        <a href="#emergence/574">Any spectrum →</a>
+        <a href="#emergence/578">Stationary pairs →</a>
+        <a href="#check/time/check_clock_axes">Matrix check →</a>
+        <a href="#literature/27">Earlier results →</a>
+      </div>
+    </div>
+    <div data-pane="lag" hidden>
+      <h3>What does knowing the step buy?</h3>
+      <p>Each port gives you a fresh stationary pair. You choose a label, 0, 1 or 2, for each port. The source uses equal steps between labels and hides the start, the sign and the common basis. Can you beat a coin flip on the sign for every allowed preparation?</p>
+      <h4>1 · Choose the possible populations</h4>
+      <p>The source picks one value of <i>p</i>, the probability of energy one on the first member. It uses that value throughout the trial. Sort by the smaller of <i>p</i> and 1 − <i>p</i>, then count how often the more populated level changes.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="lagGrid" viewBox="0 0 340 248" role="img" aria-labelledby="lagTitle"></svg>
+          <figcaption><span class="clock-solid">● Level 0</span><span class="clock-warm">◆ Level 1</span><span>× No sign</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <fieldset id="lagLevels">
+            <legend>Possible values of <i>p</i></legend>
+            <div class="lag-input">
+              <label for="lagA">A <output id="lagValueA" for="lagA"></output></label>
+              <input id="lagA" type="range" min="0" max="100" step="1" value="10">
+              <button data-flip-lag="A" aria-label="Exchange levels for A">Flip</button>
+            </div>
+            <div class="lag-input">
+              <label for="lagB">B <output id="lagValueB" for="lagB"></output></label>
+              <input id="lagB" type="range" min="0" max="100" step="1" value="80">
+              <button data-flip-lag="B" aria-label="Exchange levels for B">Flip</button>
+            </div>
+            <div class="lag-input">
+              <label for="lagC">C <output id="lagValueC" for="lagC"></output></label>
+              <input id="lagC" type="range" min="0" max="100" step="1" value="30">
+              <button data-flip-lag="C" aria-label="Exchange levels for C">Flip</button>
+            </div>
+            <div class="lag-input">
+              <label for="lagD">D <output id="lagValueD" for="lagD"></output></label>
+              <input id="lagD" type="range" min="0" max="100" step="1" value="60">
+              <button data-flip-lag="D" aria-label="Exchange levels for D">Flip</button>
+            </div>
+          </fieldset>
+          <div class="lab-row" role="group" aria-label="Population examples">
+            <button data-lag="10,20,30,40">Same side</button>
+            <button data-lag="10,20,70,60">One change</button>
+            <button data-lag="10,80,30,60">Alternate</button>
+            <button data-lag="10,80,20,60">Mirrors</button>
+          </div>
+          <small>Flip a row to exchange its levels while keeping its smaller population fixed. Repeated entries count once.</small>
+        </div>
+      </div>
+      <div class="lab-stat" id="lagResult" aria-live="polite" aria-atomic="true">
+        <strong id="lagVerdict"></strong>
+        <span id="lagDetail"></span>
+      </div>
+      <h4>2 · See the cost and the signal</h4>
+      <label for="lagAngle">Actual step <output id="lagDeg" for="lagAngle"></output></label>
+      <input id="lagAngle" type="range" min="0" max="180" value="90">
+      <div class="lag-cost" id="lagCost" aria-live="polite" aria-atomic="true">
+        <div><span>Step known</span><strong id="lagKnown"></strong><span id="lagOn"></span></div>
+        <div><span>Step hidden</span><strong id="lagHidden"></strong><span id="lagOff"></span></div>
+      </div>
+      <small id="lagNote"></small>
+      <details>
+        <summary>What do the two readers measure?</summary>
+        <p>Both use a cycle measurement on three ports. Each change needs a correction. The calibrated reader uses one fresh pair of ports and a swap test. The hidden-step reader can use a fixed group of four ports, choosing a test with a short or long lag or using two disjoint tests. It works from just above 0° to just below 180° without receiving the slider setting.</p>
+        <p>Port counts are exact minima for any strict edge over chance. The numbers above ½ show the smallest success gain across your list for two explicit readers at the chosen angle. Other readers may do better. A gain of 10⁻⁶ means one extra correct answer per million trials in expectation. The sign refers to the supplied labels.</p>
+      </details>
+      <h4>3 · Give the reader a short list of possible steps</h4>
+      <p>Use 10%, 80%, 30% and 60% throughout. The reader knows the first few entries are possible. You choose how many, the scale of the full list and the port budget. The true spacing stays hidden. The reader may draw a layout independently before each trial. Every draw must fit the budget. Try six possibilities with 13 and then 15 ports.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="lagCurve" viewBox="0 0 340 226" role="img" aria-labelledby="lagCurveTitle"></svg>
+          <figcaption>Minimum port cap by number of possible steps</figcaption>
+          <div class="lab-stat" aria-live="polite" aria-atomic="true">
+            <strong id="lagCap"></strong><span id="lagSteps"></span>
+          </div>
+          <small>Each entry doubles 1 − cos(step). The seventh angle sets the scale even when it lies outside the selected list. The displayed angles are rounded.</small>
+        </figure>
+        <div class="lab-controls">
+          <label for="lagCount">Possible steps <output id="lagN" for="lagCount"></output></label>
+          <input id="lagCount" type="range" min="1" max="7" step="1" value="6">
+          <label for="lagScale">Seventh angle <output id="lagScaleDeg" for="lagScale"></output></label>
+          <input id="lagScale" type="range" min="1" max="90" step="1" value="90">
+          <label for="lagBudget">Available ports <output id="lagAvailable" for="lagBudget"></output></label>
+          <input id="lagBudget" type="range" min="9" max="15" step="1" value="13">
+          <div class="lab-stat" aria-live="polite" aria-atomic="true">
+            <strong id="lagPower"></strong><span id="lagExplain"></span>
+          </div>
+          <small>The power describes how quickly the best guaranteed advantage vanishes as the whole list shrinks. Smaller powers are better near zero. The angle scale affects the gain itself. The power alone gives no exact probability.</small>
+        </div>
+      </div>
+      <div class="lab-footer">
+        <a href="#emergence/635">Count changes →</a>
+        <a href="#emergence/650">Unknown spacing →</a>
+        <a href="#emergence/658">Sharp curve →</a>
+        <a href="#emergence/659">Reader formulas →</a>
+        <a href="#emergence/671">Signal powers →</a>
+        <a href="#emergence/672">Reproduce the table →</a>
+        <a href="#check/time/check_clock_calibration">Exact and matrix checks →</a>
+      </div>
+    </div>
+    <div data-pane="relative" hidden>
+      <h3>Can two clocks agree on direction?</h3>
+      <p>Each clock supplies three stationary pairs at offsets −<i>s</i>, 0 and +<i>s</i>, or the reverse. The two signs are fair and independent. Both clocks have the same hidden probability <i>p</i> of occupying the higher energy level. A separate unknown basis hides each clock’s axes.</p>
+      <h4>1 · Compare two sets of readings</h4>
+      <div class="lab-body">
+        <figure>
+          <svg id="relDials" viewBox="0 0 340 254" role="img" aria-labelledby="relDialsTitle"></svg>
+          <figcaption>Source phases before shuffling. The signed numbers are the imaginary triple traces.</figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="relP"><span>Population <i>p</i></span><output id="relPop" for="relP"></output></label>
+          <input id="relP" type="range" min="0" max="1" step="any" value="0.21132486540518713">
+          <label for="relStep"><span>Step <i>s</i></span><output id="relAngle" for="relStep"></output></label>
+          <input id="relStep" type="range" min="0" max="180" step="1" value="120">
+          <div class="lab-row" role="group" aria-label="Direction settings">
+            <button id="relPeak">Best angles</button>
+            <button id="relMirror">Mirror both</button>
+            <button id="relBalance">Balance</button>
+          </div>
+          <label class="lab-check"><input id="relReverse" type="checkbox">Reverse clock B</label>
+          <small>Mirror both exchanges the two energy populations on each clock. Reverse B changes one true sign. Neither setting is shown to the detector.</small>
+        </div>
+      </div>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="relTruth"></strong><span id="relProduct"></span>
+      </div>
+      <h4>2 · Hide the wiring</h4>
+      <p>Each meter gives one bit. Call the directions equal if the two bits match. A common shuffle can hide both individual signs. A mismatch in permutation parity reverses the comparison signal.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="relPlot" viewBox="0 0 340 223" role="img" aria-labelledby="relPlotTitle"></svg>
+          <figcaption>Best guaranteed success as the allowed mismatch rate grows. A fair guess scores 50%.</figcaption>
+        </figure>
+        <div class="lab-controls">
+          <label for="relCap">Mismatch cap <output id="relLimit" for="relCap"></output></label>
+          <input type="range" id="relCap" min="0" max="100" step="1" value="0">
+          <div class="lab-row" role="group" aria-label="Wiring examples">
+            <button data-rel-cap="0">Matched</button>
+            <button data-rel-cap="10">One in ten</button>
+            <button data-rel-cap="50">Fair swap</button>
+          </div>
+          <div class="lab-stat" aria-live="polite" aria-atomic="true">
+            <strong id="relScore"></strong><span id="relMatched"></span>
+            <span id="relPolicy"></span>
+          </div>
+          <small>The slider sets an upper bound. If an exchange were certain and known, the observer could reverse the answer.</small>
+        </div>
+      </div>
+      <p>Try the mirror. Both nonzero marks change sign together and the comparison survives. If the source secretly chooses between the two mirror populations with equal odds, any guess of one sign alone has a worst-case ceiling of 50%. The best comparison reaches 13/24.</p>
+      <div class="lab-footer">
+        <a href="#emergence/678">Wiring threshold →</a>
+        <a href="#emergence/681">Why six inputs →</a>
+        <a href="#emergence/688">More energy levels →</a>
+        <a href="#emergence/690">Mirror ambiguity →</a>
+        <a href="#check/time/check_clock_comparison">Matrix check →</a>
+      </div>
+    </div>
+    <div data-pane="rank" hidden>
+      <h3>Which energy gaps cost reference space?</h3>
+      <p>One dot is one distinct energy in a working reference. Choose how many independent steps the question connects. A further shift of √5 separates two sectors that the question never mixes.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="rankChart" viewBox="0 0 340 248" role="img" aria-labelledby="rankTitle"></svg>
+          <figcaption id="rankCaption"></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <div class="lab-row" role="group" aria-label="Number of independent visible gaps">
+            <button data-rank="0">0</button>
+            <button data-rank="1">1</button>
+            <button data-rank="2">2</button>
+            <button data-rank="3">3</button>
+          </div>
+          <label for="rankLength">Ladder length <output id="rankN" for="rankLength"></output></label>
+          <input type="range" min="2" max="5" step="1" value="3" id="rankLength">
+          <p id="rankExample"></p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Full gap rank</dt><dd id="rankFull"></dd></div>
+        <div><dt>Product size</dt><dd id="rankRaw"></dd></div>
+        <div><dt>After compression</dt><dd id="rankD"></dd></div>
+        <div><dt>Worst error</dt><dd id="rankError"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="rankStatus"></strong><span id="rankNote"></span>
+      </div>
+      <small>These finite sizes come from one construction. The theorem fixes the growth exponent of the least dimension. It allows arbitrary finite reference spectra and requires exact conservation and accuracy on every system input.</small>
+      <div class="lab-footer">
+        <a href="#emergence/265">The general theorem</a>
+        <a href="#emergence/267">Invisible gaps</a>
+        <a href="#emergence/269">Reader design</a>
+        <a href="#emergence/271">The 18 directions</a>
+        <a href="#emergence/272">Count the dots</a>
+        <a href="#check/time/check_clock_rank">Reproduce it →</a>
+      </div>
+    </div>
+    <div data-pane="states" hidden>
+      <h3>Can a reader tell two orthogonal states apart?</h3>
+      <p>Hide the preparation ticket. One of two mixtures arrives, carrying the correct answer in the dark or lit subspace. A perfectly calibrated lamp could tell them apart. Energy conservation limits this reader.</p>
+      <div class="lab-body">
+        <figure>
+          <svg id="statesChart" viewBox="0 0 340 242" role="img" aria-labelledby="statesTitle"></svg>
+          <figcaption><span class="clock-solid">● Correct</span><span class="clock-warm">● Wrong</span></figcaption>
+        </figure>
+        <div class="lab-controls">
+          <div class="lab-row" role="group" aria-label="Choice of prior probabilities">
+            <button data-prior-law="0">Ticket priors</button>
+            <button data-prior-law="1">Equal priors</button>
+          </div>
+          <div class="lab-row" role="group" aria-label="Supplied reference">
+            <button data-ref-size="0">None</button>
+            <button data-ref-size="1">2 levels</button>
+            <button data-ref-size="2">19 levels</button>
+          </div>
+          <label for="statesCoherence">Coherence retained <output id="statesFraction" for="statesCoherence"></output></label>
+          <input type="range" min="0" max="100" step="25" value="100" id="statesCoherence">
+          <label for="statesChance">Use this reference <output id="statesShare" for="statesChance"></output></label>
+          <input type="range" min="0" max="100" step="1" value="100" id="statesChance">
+          <p>On other trials the reader works without a reference, counted as dimension one. Each draw is independent of the input.</p>
+        </div>
+      </div>
+      <dl class="trial-metrics twin-metrics">
+        <div><dt>Mean dimension</dt><dd id="statesCost"></dd></div>
+        <div><dt>False yes if dark</dt><dd id="statesYes"></dd></div>
+        <div><dt>False no if lit</dt><dd id="statesNo"></dd></div>
+        <div><dt>Wrong overall</dt><dd id="statesRisk"></dd></div>
+      </dl>
+      <div class="lab-stat" aria-live="polite" aria-atomic="true">
+        <strong id="statesStatus"></strong><span id="statesNote"></span>
+      </div>
+      <small>The six-block simulation keeps the energy populations fixed and scales the off-diagonal entries by the retained fraction. It optimizes the measurement anew at each setting. The 19-level design spreads amplitude over more gaps. A larger device could always adopt the two-level design.</small>
+      <div class="lab-footer">
+        <a href="#emergence/273">The two inputs</a>
+        <a href="#emergence/275">Exact equality</a>
+        <a href="#emergence/277">Change the priors</a>
+        <a href="#emergence/278">The ninth power</a>
+        <a href="#emergence/279">Six blocks</a>
+        <a href="#emergence/289">Mixed readers</a>
+        <a href="#emergence/290">Why coherence matters</a>
+        <a href="#check/time/check_clock_states">Pure test</a>
+        <a href="#check/time/check_clock_mixed_reference">Mixed test →</a>
+      </div>
+    </div>
+  </section>

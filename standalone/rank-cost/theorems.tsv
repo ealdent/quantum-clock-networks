@@ -1,0 +1,11 @@
+declaration	module	summary
+ClockNetwork.RankCost.lower	Formal.ClockRankCostOrder	Matching universal lower bound D ≥ c · ε^{-r/2} from ℚ-linearly independent transition gaps
+ClockNetwork.RankCost.upper	Formal.ClockRankCostUpper	Matching universal upper bound D ≤ C · ε^{-r/2} via compressed reference-energy ladders
+ClockNetwork.RankCost.half	Formal.ClockRankCostOrder	Exact two-sided dimensional scaling law D(ε) = Θ(ε^{-r/2}) governed by rational rank r
+ClockNetwork.RankCost.as_power	Formal.ClockRankCostOrder	Explicit constant-trapped power-law form c / ε^{r/2} ≤ D*(ε) ≤ C / ε^{r/2}
+ClockNetwork.RankCost.commuting	Formal.ClockRankCostZero	Rank-zero characterization: commuting observables require O(1) reference dimension
+ClockNetwork.RankCost.eighteen	Formal.ClockRankCostClock	Exact identification of the ℚ-linear visible transition rank r = 18 on the physical clock apparatus
+ClockNetwork.RankCost.complete	Formal.ClockRankCostClock	Full exhibition of 18 ℚ-linearly independent physical clock transitions spanning the visible space
+ClockNetwork.BinaryStates.even_power	Formal.ClockBinaryStatesClock	Reduction of half-integer scaling √ε^{2k} to exact integer power ε^k for binary discrimination
+ClockNetwork.BinaryStates.clock	Formal.ClockBinaryStatesClock	Unconditional two-state discrimination error scaling Θ(ε^{-9}) on the 18-transition clock bank
+ClockNetwork.MixedReference.clock	Formal.ClockMixedReferenceClock	Persistence of the exact Θ(ε^{-9}) dimensional scaling law for genuinely mixed reference states and randomized readers

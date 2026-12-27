@@ -1,0 +1,169 @@
+\head{12}{A local model with equally likely readings}
+Can a bounded-degree network give both endpoints appreciable weight and select an entropy difference without preparing either end? The following construction does so in the ground state, conditional on a collective record. It uses a ring with one frustrated bond.
+
+\sub{A clock with one domain wall}
+Take odd $N\ge3$ sites, each with a clock bit $C_i$ and a logical bit $D_i$ encoded as $\ket{00}$ or $q^{-1/2}\sum_{a=1}^q\ket{aa}$ on two rails. Work in the code. Indices wrap around. Write $X,Z$ for bit flip and sign. Set $\eta_N=-1$, $\eta_i=1$ elsewhere, and
+\[
+ b_i=\eta_i Z_{C_i}Z_{C_{i+1}},\qquad W_i=Z_{C_i}Z_{D_i}.
+\]
+In units with the two clock coefficients equal to one, choose $J,g>0$ and
+\begin{align*}
+ H_{\rm k}&=\sum_i(1-b_i)/2-1,\\
+ H_{\rm p}&=\sum_i \tfrac12(1-b_{i-1}b_i)(1-X_{C_i}X_{D_i}),\\
+ H_{\rm f}&=-J\sum_i W_iW_{i+1}-g\sum_i X_{D_i},\qquad
+ H=H_{\rm k}+H_{\rm p}+H_{\rm f}.
+\end{align*}
+The product of all $b_i$ is $-1$. The minimum of $H_{\rm k}$ requires exactly one negative bond. The projector in $H_{\rm p}$ is independent of $C_i$ and permits the joint flip precisely when the wall moves. Each summand is positive there and the moves work both ways.
+
+\sub{Exact reduction}
+Conjugate by the product $U$ of controlled flips from $C_i$ to $D_i$. Then $W_i$ becomes $Z_{D_i}$, the joint flip becomes $X_{C_i}$, and the data decouple as the periodic transverse Ising chain
+\[
+ F=-J\sum_i Z_i Z_{i+1}-g\sum_i X_i.
+\]
+On the minimum clock sector the moves form a cycle of length $2N$. Its graph Laplacian has a unique uniform ground vector. Higher wall sectors cost at least two units. The data ground vector $e$ is unique and positive by connectedness of the single-flip graph. Thus the physical ground state is $U$ applied to this product.
+
+\take{The seam fixes a place where the two uniform clock strings occur. Neither string is favored. The probability of each clock reading is $1/(2N)$. All couplings occupy at most three consecutive sites.}
+
+One can implement the logical model in the full cell space. Extend each data Pauli by zero on the orthogonal complement of its code and add $L$ per leaked cell. Each leakage pattern is invariant. Replacing one leaked cell by a code state changes the remaining energy by at most $1+2J+g$ from its joint flip, its two bonds and its transverse field. Thus $L>1+2J+g$ excludes leakage from the ground space.
+
+\head{13}{A free clock constraint on the same state}
+\sub{One unitary for every tick}
+On either register let $T$ shift the last bit to the front, flipping just that bit in transit. Then $T^N=X^{\otimes N}$ and $T^{2N}=1$. Write $c_t=T_C^t 0^N$. For $0\le t\le N$, $c_t$ has $t$ leading ones. The remaining readings are their complements. These are precisely the one-wall strings.
+
+Let $\phi$ be any data vector invariant under ordinary cyclic translation. For each $t$, $T_D^t$ is the ordinary shift by $t$ followed by flips on the support of $c_t$. Thus
+\[
+ \ket{\Psi(\phi)}
+ = U\left[\frac{1}{\sqrt{2N}}\sum_t\ket{c_t}\otimes\ket{\phi}\right]
+ =\frac{1}{\sqrt{2N}}\sum_t\ket{c_t}\otimes T_D^t\ket{\phi}.
+\]
+This includes $e$ and both oriented states below. The joint step $T_C\otimes T_D$ fixes every such history. It translates the $b_i$ and $W_i$ and commutes with $H$.
+
+\sub{Additive Page--Wootters equation}
+Let $\omega=\pi/N$ and $P_k$ project onto the $e^{-\ii k\omega}$ eigenspace of $T_D$, with $0\le k<2N$. Define
+\[
+ \ket{f_k}=(2N)^{-1/2}\sum_t e^{-\ii k\omega t}\ket{c_t},
+ \quad L_C=-\sum_k k\omega\ketbra{f_k},\qquad L_D=\sum_k k\omega P_k .
+\]
+Then $\Psi(\phi)=\sum_k\ket{f_k}\otimes P_k\ket{\phi}$, so
+$(L_C\otimes\id+\id\otimes L_D)\Psi(\phi)=0$. Each tick is exact. These logarithms can be nonlocal. The local parent selects a state in this constraint space. The additive equation alone allows arbitrary seeds.
+
+\sub{Which reversal is broken?}
+Let $R$ reverse site order on both registers, and $K$ be complex conjugation. $R$ inverts the shifts. Thus $RK$ acts as $t\mapsto-t$ and $X_C^{\otimes N}RK$ as $t\mapsto N-t$. Both antiunitaries preserve the parent and the additive generators. For real reflection-invariant $\phi$, the first fixes its history and the second replaces $\phi$ by $X_D^{\otimes N}\phi$.
+
+\take{One branch can distinguish the two ends while retaining a reflection through each end. This is a preference for the low-entropy end. The full cycle has no preferred circulation.}
+
+Indeed, complex conjugation reverses eigenphases and the spatial reflection inverts the real shift. Together they preserve each spectral projector of the shift. The extra clock complement is a half-period translation and commutes with the clock generator. The endpoint exchange therefore combines a reversal and a half-period shift. It is distinct from complex conjugation alone, which fixes the real parent.
+
+\head{14}{How large is the entropy difference?}
+Let $e,o$ be the lowest even and odd eigenvectors of $F$ under $X^{\otimes N}$. In the $X$ basis the neighbor flips connect every configuration of given parity, so both vectors can be chosen positive in their sectors, real, translation and reflection invariant. Put
+\[
+ M=N^{-1}\sum_i Z_i,\quad a_N=\bra{e}M\ket{o}>0,\qquad
+ \phi_\pm=(e\pm o)/\sqrt{2}.
+\]
+The orientation is local in the sense that $\avg{W_i}_{\Psi(\phi_\pm)}=\pm a_N$ for every site and reading. For a pure seed, the reduced rail entropy equals the Shannon entropy of its logical string distribution plus $\log_2 q$ times the expected number of high cells. This follows from disjoint Schmidt supports. The first term is invariant under bit permutations and flips. Hence for $0\le t\le N$
+\[
+ S_\pm(t)-S_\pm(0)=\pm t\,a_N\log_2 q.
+\]
+The other half-cycle undoes the change. The unconditioned $e$ history has constant rail entropy.
+
+\sub{A bound throughout the ordered phase}
+For $0<r=g/J<1$, let $P,Q$ be the $N$ integer and half-integer momentum grids $2\pi j/N$, $2\pi(j+1/2)/N$. Write $\epsilon_p=(1+r^2-2r\cos p)^{1/2}$. The vacuum matrix element of \ar{1011.2603}{Iorgov, Shadura and Tykhyy, Eq.~(80)}, with spin axes interchanged, gives
+\[
+ a_N^2=(1-r^2)^{1/4}\xi_N,\qquad
+ \log\xi_N=-\tfrac14\sum_{p,p'\in P\cup Q}
+ d_p d_{p'}\log(\epsilon_p+\epsilon_{p'}),\quad
+ d_p=\begin{cases}1&p\in P,\\-1&p\in Q.\end{cases}
+\]
+Using $\log x=\int_0^\infty(e^{-u}-e^{-ux})\,du/u$ and $\sum d_p=0$ gives
+\[
+ \log\xi_N=\tfrac14\int_0^\infty\left(\sum_p d_p e^{-u\epsilon_p}\right)^2du/u\ \ge 0 .
+\]
+The log kernel is periodic and analytic in a strip for fixed $r<1$. Its Fourier coefficients decay exponentially by contour shift. A signed grid sum annihilates every frequency except odd multiples of $N$ in each variable. Thus $\log\xi_N=O_r(N^2e^{-c_rN})$ for some $c_r>0$.
+
+\take{The entropy difference per cell is at least $(1-r^2)^{1/8}\log_2 q$ in magnitude for the doublet branches, with equality in the limit. The Ising form factor is an input from prior work.}
+
+There is also a direct experimental distinction between the branches in the model. A single observer who reads $C_i$ and distinguishes zero from nonzero on one rail has the sign of $W_i$. Guessing the branch from this sign succeeds with probability $(1+a_N)/2$ for equally likely doublet states. This is a test of distinguishability. Measuring one spin can disturb the state.
+
+\head{15}{Does the ground state contain the branches?}
+\sub{A sign readout picks the same states in the limit}
+For $0<r<1$, write $\delta=E_o-E_e$. The periodic-chain solution of \ar{1308.5917}{Damski and Rams, Sections III--IV} gives
+\[
+ 0<\delta=\frac{4NJr^N}{\pi}
+ \int_0^1\frac{u^{N-3/2}\sqrt{(1-u)(1-r^2u)}}{1-(ru)^{2N}}\,du
+ =O_r(J r^N).
+\]
+Indeed, drop the square root and bound the denominator below by $1-r^{2N}$. Above each parity vacuum, excitations preserving parity require at least two occupation changes, each costing $2J\epsilon_p\ge2J(1-r)$. Thus $F-E_e\ge GQ_\perp$, where $G=4J(1-r)$ and $Q_\perp$ removes both vacua.
+
+For $v=e,o$,
+\[
+ \bra{v}M(F-E_v)M\ket{v}
+ =\tfrac12\avg{[M,[F,M]]}_v
+ =\frac{2g}{N^2}\sum_i\avg{X_i}_v\le 2g/N.
+\]
+Inside the doublet, $M$ exchanges $e,o$ with amplitude $a_N$. Parity makes the two leakage vectors orthogonal. Since $\|M\|\le1$,
+\[
+ \Var_{\phi_\pm}(M)
+ =\tfrac12\sum_{v=e,o}\|Q_\perp Mv\|^2
+ \le (2g/N+\delta/2)/G=:B_N .
+\]
+Write $P_\pm$ for the sign projectors of $M$, physically read as the sign of $\sum_i W_i$. Each sign occurs with probability $1/2$ in $e$. Chebyshev gives $\|P_\mp\phi_\pm\|^2\le B_N/a_N^2$. By spin flip and orthogonality,
+$\|\sqrt{2}P_\pm e-\phi_\pm\|^2\le2B_N/a_N^2$.
+The conditional slope magnitude is exactly $\avg{|M|}_e\log_2 q$, approaching the doublet value.
+
+\sub{Selection by a vanishing perturbation}
+Add $-\lambda_N\sum_i W_i/N$, with $\lambda_N>0$ tending to zero and $\delta/\lambda_N\to0$. The clock still factors. Compare the perturbed data ground vector $v$ to $\phi_+$. Its energy is at most $E_e+\delta/2-\lambda_N a_N$. Hence
+\[
+ \avg{M}_v\ge a_N-\delta/(2\lambda_N),\qquad
+ \|Q_\perp v\|^2\le(\lambda_N+\delta/2)/G.
+\]
+As leakage vanishes, the projected magnetization must approach its doublet maximum. Since $a_N$ stays positive, the overlap magnitude with $\phi_+$ tends to one. A negative perturbing coefficient selects the opposite branch. No field is present in the sign-readout result.
+
+\sub{Two controls}
+For $r\ge1$ the ground expectation $\avg{M^2}_e$ vanishes in the limit. By \ar{1507.05355}{Miyao, Example 4(iii) and Remark 4.7}, it decreases with $g$. Bound it at any smaller $r'<1$ by $a_N(r')^2+2g'/(NG')$, take $N\to\infty$, then $r'\uparrow1$. The conditional slope vanishes by Cauchy--Schwarz.
+
+Under the parent alone the transition probability between doublet branches after external duration $s$ is $\sin^2(\delta s/2)$ in units $\hbar=1$. Exponentially slow tunneling measures isolated stability. This proves neither thermal protection nor dynamical collapse in the stationary ground state.
+
+\head{15b}{How many bits can become readable?}
+\sub{From entropy to an observable record}
+Extend each cell by a binary source $Y_i$ conserved by the parent. Keep the low pair $\ket{00}$. For source value $y$, use
+$q^{-1/2}\sum_{a=1}^q\ket{a,y}_A\ket{a,y}_B$ as the high pair, with supports disjoint from zero and each other. Conjugate the previous parent tensored with a free source by this local encoding. Its ground space now has source degeneracy. The conditional entanglement formula of Section 14 holds at fixed source. Unresolved sources can add entropy.
+
+Here $X$ denotes a classical message. Given $X=x$, prepare the source as
+$\sum_y\sqrt{\Pr(Y=y\mid x)}\ket y$, independently of the spin and clock. Use a law invariant under cyclic shifts and reflections for each $x$. Extending $T_D$ by ordinary source translation gives exactly the additive history of Section 13. The encoding law is an extra assumption. The parent has no message-dependent coupling and does not select the codebook.
+
+At one reading, either rail alone is diagonal after tracing out the other rail and the source. It reveals the mask $J_t$ of high sites and the bits $Y_{J_t}$ exactly, plus independent uniform indices. The mask is independent of the source. We compare separate single-reading experiments. For the positive sign readout, put $\mu_N=\avg{|M|}_e$. A site reveals its bit with probability $(1-\mu_N)/2$ before its flip and $(1+\mu_N)/2$ after. Every other outcome is a flagged erasure. A fair local source, read against its own source register, thus gains $\mu_N$ readable bits. Errors across sites can be correlated.
+
+\sub{A sharp converse}
+Write $I_t=I(X;J_t,Y_{J_t})$ in bits. For any binary source law,
+\[
+ 0\ \le\ I_N-I_0\ \le\ N\mu_N .
+\]
+To see this, $f(B)=|B|-I(X;Y_B)$ is nondecreasing under inclusion because adding site $i$ changes it by $1-I(X;Y_i\mid Y_B)\ge0$. At the two ends the masks have the ground law $|e|^2$ conditioned on minority and majority ones respectively, by spin inversion. The unconditioned law is positively associated. Indeed the diagonal of the thermal state is a limit of classical Ising slices by the product formula, with ferromagnetic couplings $Jb/L$ and $\frac12\ln\coth(gb/L)$ at inverse temperature $b$ and $L$ slices. Apply the \href{https://web.math.wisc.edu/~roch/mdp/roch-mdp-full.pdf}{Fortuin--Kasteleyn--Ginibre inequality} and take $L$, then $b$, to infinity. Positive association with the majority indicator gives $\E f(J_N)\ge\E f(J_0)$. Applying the same argument to $I(X;Y_B)$ gives the lower bound. Subtracting gives the upper bound because $\E(|J_N|-|J_0|)=N\mu_N$.
+
+For independent fair source bits, the mutual information of a simultaneously read source string with a rail is $\E|J_t|$. This comparison permits early information and reads the source as a reference. The next question is whether one can keep the message hidden at the low end while decoding it reliably at the high end.
+
+\take{This is information about an already present source. The laboratory has access to one rail. The analysis does not infer a signal sent into an earlier or later clock reading.}
+
+\head{15c}{A binary code attains the bound}
+\result{Claim}Work in the positive sign branch, using one rail in separate trials and the independent source model of Section 15b. For a uniform message, require vanishing average decoding error at the high end and vanishing total variation between the joint message and low-end output law and the product of their marginals. The supremum asymptotic message rate per site is
+\[
+ m=\begin{cases}(1-r^2)^{1/8}&0<r<1,\\0&r\ge1.\end{cases}
+\]
+Indeed Fano's inequality and entropy continuity give $I_N\ge H(X)-o(N)$ and $I_0=o(N)$ at fixed bounded rate. Apply Section 15b. We use average criteria over messages and masks, related to \ar{1509.03619}{coding for partial observations}. Without conditioning on the branch the two endpoint channels coincide.
+
+\sub{Construction for the ordered phase}
+Set $p=(1-m)/2$, $\epsilon=N^{-1/4}$, $d=\lfloor N(p+\epsilon)\rfloor$, $h=\lfloor N(m-2\epsilon)\rfloor$ for large $N$. Draw independent uniform binary words of length $N$ indexed by an $h$-bit message and a $d$-bit randomizer. At fixed message mix uniformly over the randomizer and the $2N$ rotations and reflections. This defines the source law.
+
+For a fixed mask of size $k$ and message, the expected total variation from uniform is at most $\frac12\sqrt{2^{k-d}}$ by summing the bin-count variances and using Cauchy--Schwarz. Symmetry averaging preserves the bound by convexity. At the high end the probability of another message matching the visible bits is at most $2N\,2^{h+d-k}$ by a union bound. At the two ends $k$ lies within $N\epsilon/2$ of $Np,N(1-p)$ respectively with probability tending to one by Section 15. Both expected errors vanish, so a fixed table exists. The triangle inequality converts the uniform comparison to the product criterion.
+
+\sub{The full profile can also be attained}
+Uniformly for $0\le t\le N$, $\E\big||J_t|-(Np+mt)\big|=O_r(\sqrt N)$. Indeed replace $M$ in the variance proof by $N^{-1}\sum_i(-1)^{c_{t,i}} Z_i$. The commutator bound is unchanged, the doublet mean becomes $(1-2t/N)a_N$, and the sign-projection norm error is $O_r(N^{-1/2})$.
+
+For $2^b$ independent words, expected entropy on $k$ bits is at least $\min(k,b)-1$ by Jensen and expected collision probability $\le2^{-k}+2^{-b}$. Symmetry averaging only increases entropy, with upper bound $\min(k,b)+\log_2(2N)$. Apply this with $b=h+d,d$ to the two entropies defining $I_t$. Write $z_+=\max(0,z)$. Each expected absolute deviation from its minimum formula is at most $1+2\log_2(2N)$, so
+\[
+ \E_{\rm table}\big|I_t-\E_{\rm mask}\min\{h,(|J_t|-d)_+\}\big|
+ \le 2+4\log_2(2N).
+\]
+The clipped expression changes at most one bit per unit of mask size. Substituting $Np+mt$ incurs $O_r(\sqrt N)$ error, then clipping and rounding cost $O(N\epsilon+1)$ relative to $mt$. Thus $\E_{\rm table}|I_t-mt|=o(N)$ uniformly.
+
+Choose tables making both endpoint errors and the tick average of $|I_t-mt|/N$ vanish by minimizing their sum. Adjacent masks couple by one flip, hence $|I_{t+1}-I_t|\le1$. The normalized error therefore vanishes uniformly. This proves a limiting linear profile. Finite-size increments can fluctuate.

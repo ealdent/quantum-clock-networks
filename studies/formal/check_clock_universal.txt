@@ -1,0 +1,15 @@
+d=2  original dimension 576  legal cells 20  intertwining checked for 6 laws
+d=2  reference dimension 1  common operator dimensions (sharp, one link, dense, chain) [4, 2, 1, 1]
+d=2  reference dimension 3  common operator dimensions (sharp, one link, dense, chain) [20, 10, 5, 5]
+d=3  original dimension 1944  legal cells 45  intertwining checked for 9 laws
+d=3  reference dimension 1  common operator dimensions (sharp, one link, dense, chain) [9, 6, 1, 1]
+d=3  reference dimension 3  common operator dimensions (sharp, one link, dense, chain) [45, 30, 5, 5]
+six ticks  sharp    laws 11  classes 36  best pair guess 1.000000000
+six ticks  partial  laws 12  classes  6  best pair guess 0.166666667
+six ticks  chain    laws 16  classes  1  best pair guess 0.027777778
+six ticks  full     laws 12  classes  1  best pair guess 0.027777778
+six ticks  tail amplitude 0.00000000  direct first-label test residual 0.000000000
+six ticks  tail amplitude 0.00000100  direct first-label test residual 0.000002236
+six ticks  tail amplitude 0.02000000  direct first-label test residual 0.044676616
+six ticks  tail amplitude 0.40824829  direct first-label test residual 0.372677996
+PASS: joint intervention tests, commutant, exact success and residual

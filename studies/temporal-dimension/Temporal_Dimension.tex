@@ -1,0 +1,440 @@
+\input{shared}
+\newcommand{\toS}{\rightsquigarrow}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\Int}{\operatorname{int}}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\dimq}{q}
+\pdfbookmark[0]{Main finding}{start}
+{\sffamily\small\bfseries\color{earth} RESEARCH NOTE\qquad 18 DECEMBER 2026\qquad PRIVATE DRAFT}\par
+\vspace{7pt}
+\heading{How much of time follows\\from consistent interventions?}
+{\large Given a space of possible events, can we identify a single direction of succession without first naming a clock?}\par
+\sub{A bound that lets space remain large}
+Call a collection of possible laboratory locations \emph{quiet} if changing any one setting has no detectable effect on any group of the others in the collection. The laboratories can still share arbitrarily strong correlations. Assume effects persist under small movements, and independently repeated experiments give normalized probabilities when local results control other copies.
+
+\take{In a nonempty compact metric space of finite dimension $d$, there exists a closed quiet set of dimension at least $d-1$. On cubes and smooth manifolds with a signal inside every open region, the maximum is \textbf{exactly $d-1$}. This includes signals visible only in joint correlations.}
+
+\fig{split}
+\capn{Illustrations for ordinary regions with signals. The green separator has the indicated minimum dimension. The proof does not require it to be a smooth curve or sheet.}
+
+\sub{What this buys us}
+A four-dimensional region can have a three-dimensional quiet separator. In a nontrivial connected compact metric space of finite dimension, requiring effects on every nontrivial compact connected subset instead forces dimension one. A separate mobility condition can rule out loops and branching.
+
+\sub{Where the inference stops}
+A static constraint model can reproduce the same tables, including the feedback tests, by solving the constraints anew. A deterministic operation on a fixed, isolated share of a state cannot do that. The distinction between those physical procedures is the unresolved premise. No derivation of time from stationarity alone, novelty claim or experimental detection is asserted.
+
+\head{01}{Which changes count as experiments?}
+A stationary state $\rho$ and a constraint $H$ with $[H,\rho]=0$ do not specify what happens under replacement of part of the experiment. Three different questions are often written with the same conditional probability symbol.
+
+\sub{Reading a register}
+For any finite table $p(y|x)$, including any number of settings and outputs, draw $x$ from a full-support product law $\pi$ and put weights $\pi(x)p(y|x)$ on orthogonal records of $(x,y)$. Duplicate the records as often as desired. A diagonal constraint leaves the state stationary. To obtain a pure state, purify with an auxiliary copy of opposite energy. Every specified conditional is reproduced. Even mutual independence of the \emph{observed settings} is preserved.
+
+\sub{Acting on one share of a fixed state}
+Let $\Phi_x$ be any trace-preserving quantum operation on share $A$. For the same bipartite input in every trial,
+\[
+ \tr_A[(\Phi_x\otimes{\rm id})(\rho_{AB})]=\rho_B.
+\]
+Testing with any $B$ observable proves this, since the adjoint takes identity to identity. This covers a joint receiver, including effects that are invisible to the individual recipients. An actual change in that marginal excludes this class of explanations, provided no outcomes are discarded and the choice was independent of the state. A channel through which the operation propagates would change the model.
+
+\sub{Replacing a local rule}
+We now assume a family of experiments with externally or internally implemented local input registers. In one fixed sector, a setting may be replaced by a constant or by a function of locally available outputs from other independent trials. Each rule may be changed while keeping the rest of the specification fixed. Section 2 states what it means for the weights under those changes to remain consistent.
+
+\take{This grants real counterfactual alternatives and a way of using information locally. Those are substantial physical resources. We do not assume any precedence relation between distinct sites. We do assume that a local readout can supply a local control, so the argument cannot derive every aspect of succession from nothing.}
+
+\capn{In a Page--Wootters construction the conditional state at a clock reading alone supplies neither such alternatives nor a rule for combining two experiments. A proposed derivation must specify where they come from.}
+
+\head{02}{A test with no prespecified global order}
+\sub{Inputs and the composition rule}
+For every allowed context on finitely many sites let $p(y|x)$ be a nonnegative normalized table. Each site has a finite local setting and a finite readout. All combinations of settings are available. Different contexts can have different participating sites and alphabets. For independent trials $a$ and deterministic local choices $g$ define
+\[
+ Z(g)=\sum_{(y^a)_a}\prod_a p_a\big(y^a\mid x^a(g,y)\big).
+\]
+A setting at site $j$ can use only that site's readouts from other trials. The dependencies \emph{within each site} form a directed graph without cycles. Different sites need not choose the same local ordering of trials. They can therefore attempt a loop across sites. We require $Z(g)=1$ for every finite such experiment. Randomization by an independent seed then follows by averaging.
+
+If a physical implementation only allows one trial to finish everywhere before another can start, this test is unavailable. Nor do we assume that arbitrary quantum processes can always be multiplied. The restriction to independently reusable classical ports is essential.
+
+\sub{A signal can reside in a correlation}
+Write $i\toS S$ if changing only $x_i$ changes the marginal law of $y_S$ for some fixed other settings, in some context. Here $\varnothing\ne S$ is a finite set of other sites. A legal listing puts $i$ before \emph{at least one} member of $S$. If a binary switch changes only the parity of two fair coins, it need not precede both coins.
+
+\sub{The finite theorem}
+For a finite union of sites the following are equivalent.
+\begin{enumerate}\setlength\itemsep{1pt}
+\item Every permitted wiring has mass one.
+\item Every nonempty set $B$ contains a site with no effect on any nonempty group of the other members of $B$.
+\item All the contexts admit a common legal listing.
+\end{enumerate}
+
+A set violating item 2 will be called \emph{blocked}. Remove any site with no such effect, list it last, and repeat. This proves $2\Rightarrow3$. Conversely the last member of any subset in a legal listing could have no such effect. The two implications involving normalization are proved next.
+
+\head{03}{Why feedback detects every obstruction}
+\sub{From a blocked set to a failed test}
+For each $i\in B$, choose its own independent trial with an effect $i\toS S_i$ inside $B$. Hold all settings fixed except the two choices $u_i=\pm1$. Choose local signs $f_{ij}(y_j^i)$ for $j\in S_i$ such that
+\[
+ m_i=\tfrac12(\E_{+}-\E_{-})\prod_{j\in S_i} f_{ij}(y_j^i)\ne0 .
+\]
+They exist because a changed finite marginal has a changed atom. Each indicator is half of one plus a sign, so expansion of the atom into products gives a changed product. Fill missing entries with $f_{ij}=1$.
+
+With local offsets $\lambda_j=\pm1$, wire $u_j=\lambda_j\prod_i f_{ij}(y_j^i)$. At site $j$ only its own trial has a variable input. Its control ignores its own trial's output. This obeys the local rule. In the full signed average below, for each fixed output array, substitute $u$ for $\lambda$. This is a bijection of sign strings.
+\begin{align*}
+ 2^{-|B|}\sum_{\lambda}\left(\prod_j\lambda_j\right)(Z(\lambda)-1)
+ &=2^{-|B|}\sum_{u,y}\prod_i
+   \left[u_i p_i(y^i|u_i)\prod_j f_{ij}(y_j^i)\right]\\
+ &=\prod_i m_i .
+\end{align*}
+Thus some test has $|Z-1|\ge\prod_i|m_i|>0$. At most one trial per member suffices, even with purely collective effects. This proves $1\Rightarrow2$.
+
+\sub{Why a common order suffices}
+In a legal order the joint output distribution on every initial segment is independent of all later settings. Otherwise change the later settings one at a time to find a forbidden effect. Conversely prefix independence rules out all such effects by marginalization. Factor each table by the probability chain rule in that order, choosing arbitrary normalized kernels on zero-probability prefixes. The factorization holds for every complete input.
+
+Now evaluate the kernels first by site in common order and then within each site in its own allowed order of trials. Every required input is available. Summing backwards gives total mass one. This proves $3\Rightarrow1$. It is a sequential \emph{representation} of tables. It need not identify the actual internal mechanism.
+
+\head{04}{Which comparisons are forced?}
+\sub{The part of the order one can trust}
+Assume a legal order exists. For different $u,v$, every legal listing puts $u$ before $v$ exactly when some $B$ containing both has the following property. Every member except possibly $v$ has an effect into the rest of $B$. Indeed $v$ must be last in $B$. Conversely impose the extra edge $v\toS\{u\}$. If this destroys feasibility, a newly blocked subset had to use this edge and has the required form.
+
+This allows a prediction for an operation kept out of the inference. If $u$ is forced before $v$ by training data, a fresh test $v\toS\{u\}$ must fail to signal. More generally any new effect forbidden by all surviving listings falsifies joint reuse. A convenient tie-break in one listing has no such predictive power.
+
+\sub{Sharp bottleneck and approximation}
+Give each edge a nonnegative score. Set $w_i(B)$ to the largest score from $i$ into any nonempty subset of $B\setminus\{i\}$, taking zero if absent. For order $\pi$ let $D(\pi)$ be the largest score of a violated edge, with the same default. Thresholding the finite theorem at each $\tau$ gives
+\[
+       \min_\pi D(\pi)=\max_{B\ne\varnothing}\min_{i\in B} w_i(B).
+\]
+For total variation scores on finite tables, fix an order and let $d_i$ be the maximum change in the whole earlier marginal from changing $i$ alone. Write $a_i$ for its number of settings. For one context, with distance the worst input-row total variation,
+\[
+ \tfrac12\max_i d_i\le \inf_{Q\ {\rm prefix\ independent}}\|p-Q\|
+ \le\sum_i(1-1/a_i)d_i .
+\]
+The lower bound is the triangle inequality. Remove the last output and uniformly average the corresponding setting. Each row changes on the earlier outputs by at most $(1-1/a_i)d_i$. Earlier effects cannot increase under averaging. Recurse, then reattach the original conditional last-output kernel, arbitrary at null prefixes. This preserves the previous distance and proves the sum bound.
+
+\capn{With product-sign scores $|m_i|$ instead, error at most $\eta<1$ on tests through $n$ trials implies an order respecting all scores above $\eta^{1/n}$ on $n$ sites. This bound gets weak fast. Joint total variation may exceed the best product-sign score. These two error statements use different quantities.}
+
+
+\head{05}{How many dimensions can signal?}
+\sub{Minimal geometric input}
+Let $X$ be a nonempty compact metric space of possible event placements in one sector, of finite covering dimension $d$. A point identifies a place at which a laboratory can operate. No coordinates, metric signature, trajectories or orientation are supplied. Its topology says which placements are experimentally close. An observed effect $x\toS\{s_1,\ldots,s_r\}$ must persist for every choice of distinct replacements in disjoint open neighborhoods
+\[
+                  U\ \toS\ V_1\times\cdots\times V_r .
+\]
+This is an openness assumption on effects, satisfied by continuous nonzero contrasts on movable probes. A fixed background can be retained if it permits these movements. One may restrict the relation to any subspace by keeping only edges wholly inside it. Silence always refers to the tested class of probes.
+
+Call $Q\subseteq X$ quiet if no edge is wholly inside it. Define
+\[
+    q=\max\{\dim Q:Q\subseteq X\text{ nonempty, closed and quiet}\}.
+\]
+\textbf{Dimension theorem.} Under the reuse rule of Section 2,
+\[
+                    \boxed{\qquad d-1\ \le\ q\ \le\ d .\qquad}
+\]
+In particular, the existence of a quiet set of dimension at least $d-1$ needs neither pairwise signaling nor smooth dynamics.
+
+\sub{A common listing exists even for infinitely many sites}
+Put one binary comparison variable on each pair of distinct points. Totality, transitivity and the requirement for every edge that some target comes later are constraints on finitely many bits each. Every finite subfamily is satisfiable by Section 2, applied to the finite union of sites and witnessing trials. Compactness of the product of binary spaces gives a simultaneous solution. Denote a resulting total order by $\preceq$. It need have no topological regularity and need not be unique. This step is a compactness argument, not an algorithm for an infinite dataset.
+
+\sub{The one topological theorem used}
+For $d\ge1$ the Cantor manifold theorem supplies a closed $d$-dimensional subspace $Y$ that cannot be separated by a closed subset of dimension below $d-1$. See \ar{0807.3756}{Karassev, Krupski, Todorov and Valov} for the classical statement. For $d=0$ take a singleton as the quiet set. We prove the substantive separation step on the next page.
+
+\head{06}{Why a quiet separator must exist}
+Work inside $Y$, with the order and effects restricted to it. If there is no effect, all of $Y$ is quiet and the lower bound follows. Otherwise choose one witness box $U\toS V_1\times\cdots\times V_r$ there.
+
+\sub{Cut the order just beyond the source neighborhood}
+Form the initial segment
+\[
+                 D=\{z:\ z\preceq u\text{ for some }u\in U\}.
+\]
+It contains $U$. It must miss at least one \emph{entire} $V_j$. Otherwise choose $v_j\in V_j\cap D$ and $u_j\in U$ with $v_j\preceq u_j$. Take the greatest of the finitely many $u_j$. It signals to the chosen receiver tuple, all of whose members are at or before it. This contradicts legality.
+
+Consequently the interior of $D$ and the interior of its complement are both nonempty. The boundary $\partial D$ separates them. The construction never needed the cut itself to be open, closed or measurable.
+
+\sub{Why no group on that boundary can receive a signal from it}
+For any initial segment $D$ a stronger implication holds.
+\[
+       x\toS S,\quad S\subseteq\cl D
+                  \quad\Longrightarrow\quad x\in\Int D .
+\]
+Choose an open witness box around this effect. Each receiver neighborhood meets $D$. Choose one representative from each intersection. Every point in the source neighborhood precedes at least one of these representatives, and is therefore in $D$. The entire neighborhood lies inside $D$, proving the implication. Hence $\partial D$ is quiet.
+
+It is closed in $Y$ and thus in $X$. Its dimension is at least $d-1$ by the choice of $Y$. The upper bound $q\le d$ follows by monotonicity of dimension. This completes the proof.
+
+\take{The dimension removed by going to a largest quiet subset is zero or one. If every nontrivial compact connected subset has an internal effect, all closed quiet subsets are totally disconnected and hence zero-dimensional in compact metric spaces. Then a nontrivial connected $X$ has $d=1$.}
+
+\capn{The extra condition concerns effects on \emph{every} such subset. Finding effects in every open ball of a plane would not suffice. Even a line of mutually silent points can have empty interior there.}
+
+\input{exact}
+
+\head{07}{A clock with interval readings}
+\sub{Construct it from the same data}
+A common real label with robust gaps is possible even when a continuous real clock is impossible. Take a countable basis $U_n$ for $X$, $n\ge1$, with repeats allowed. For each $U_n$ take its initial segment $D_n$ as in Section 6. All these segments are nested under inclusion, regardless of the enumeration. Define
+\[
+ a(x)=\sum_n 2^{-n}\one_{X\setminus\cl D_n}(x),\qquad
+ b(x)=\sum_n 2^{-n}\one_{X\setminus\Int D_n}(x).
+\]
+Then $0\le a\le b\le1$, $a$ is lower semicontinuous and $b$ upper semicontinuous, by uniform convergence of the respective semicontinuous sums. The graph of the closed intervals $I(x)=[a(x),b(x)]$ is compact.
+
+\sub{A strict gap, even in the worst case}
+For any edge shrink its source patch to some basis element $U_i$ containing the source. The separation proof picks a receiver patch $V_j$ entirely outside $\cl D_i$. For $x'\in U_i$, $y'\in V_j$,
+\[
+                        a(y')-b(x')\ \ge\ 2^{-i}.
+\]
+Indeed for each $D_n$ containing $D_i$ the contribution at $x'$ is zero. For any smaller $D_n$ the contribution at $y'$ is $2^{-n}$. At $i$ both conclusions hold. Thus for every edge $x\toS S$,
+\[
+                 b(x)<\max_{s\in S}a(s).
+\]
+\textbf{Every} selection $t(x)\in I(x)$ respects every edge. Conversely, such intervals give legal finite listings by sorting any selection and breaking ties. Each slice $\{x:a(x)\le t\le b(x)\}$ is closed and quiet.
+
+\sub{Where the ambiguity lives}
+Exactly $b(x)-a(x)=\sum_n 2^{-n}\one_{\partial D_n}(x)$. The possible ambiguity is confined to a countable union of closed quiet sets of dimension at most $q$, hence of dimension at most $q$ by the countable closed sum theorem. If no open set is quiet, their complement is dense by the Baire theorem. At each point of that complement every selection is continuous by squeezing.
+
+\capn{The countable basis, order extension and weights are choices. The interval widths refer to this construction. They are neither measured uncertainties nor an intrinsic duration.}
+
+\head{08}{When is a continuous clock possible?}
+A real clock here means a continuous $t$ with $t(x)<\max_{s\in S}t(s)$ on every effect. It need not be injective. For each edge choose a single receiver $s$ and draw $x\to s$. Let $K$ be the intersection of all closed reflexive transitive relations on $X$ containing those arrows. In particular $K$ can identify distinct events.
+
+\textbf{Criterion.} Such a clock exists exactly when there is a choice for which no chosen arrow $x\to s$ has $(s,x)\in K$. For necessity choose a receiver strictly later according to $t$. The closed preorder $t(u)\le t(v)$ contains all chosen arrows and excludes their reverses. For sufficiency apply the continuous utility theorem for closed preorders on a compact metric space to $K$. The utility increases strictly on its asymmetric part. See \ar{0909.0890}{Minguzzi on Levin's theorem}. For pair responses no receiver selection is needed.
+
+\sub{A circle that defeats every continuous clock}
+On $S^1$ cut at a point $p$. On the remainder take coordinates $0<u<1$ and allow a signal exactly for $u<v$. Let $p$ be silent in both directions. The edges are open. Any finite group can be sorted and $p$ inserted arbitrarily. A continuous clock would be strictly increasing on $(0,1)$ with both endpoint limits equal, which is impossible.
+
+\fig{seam}
+\capn{The open arc can use the displayed values. Its common endpoint takes the entire interval $[0,1]$ in this example. Any interval representation with closed graph and the strict gaps of Section 7 must have nonzero width there, since a singleton would force matching one-sided limits.}
+
+One can realize the responses smoothly. Write $k(z)=e^{-1/z^2}$ for $z>0$, zero otherwise. A binary channel from $u$ to $v$ has output mean equal to the input sign times $k(u)k(1-u)k(v)k(1-v)k(v-u)$, extended by zero at $p$. Every factor vanishes to all orders at its zero boundary. Here $q=0$ and $d=1$, yet there is no continuous global time.
+
+\head{09}{When can the locations form only a path?}
+\sub{A stronger, separate hypothesis}
+Let $F_r(X)$ be the space of ordered tuples of $r\ge2$ distinct locations. Think of moving labeled probes without collisions. Each template has one source and $r-1$ joint receivers. It can be deployed wherever its ordered tuple lies, including with the roles reassigned to the same set of sites on fresh trials. Suppose on each connected component its effect is either absent or present on an open dense set. A fixed real analytic contrast away from collisions is sufficient on an analytic manifold. Ordinary smoothness is insufficient.
+
+\textbf{Permutation test.} Suppose permutations preserving a component can move the source label to every position. The component cannot support such an effect. Otherwise pull the dense open active set back by one such permutation for each possible source. These finitely many dense open sets intersect. At a tuple in the intersection, every member can influence the rest in some trial. This is exactly a blocked set.
+
+\sub{Consequences for ordinary topologies}
+On a connected manifold of dimension at least two, $F_r$ is path connected. Move the points one at a time to distinct spare locations and then to their destinations. Paths can avoid any finite set of occupied points by local detours. For a circle each component has fixed cyclic label order and permits cyclic permutations, already transitive. For a connected one-dimensional manifold with boundary one can apply the interior argument, since nonzero effects persist on an open set. Therefore a connected manifold with a nonzero effect under this hypothesis is an interval, allowing open or half-open ends.
+
+A connected finite topological graph with a junction of degree at least three also has connected $F_r$. Subdivide at the points and spare targets. Unlabeled configurations slide into a single arm of a three-arm junction along a spanning tree. To justify this, fix a leaf to its target occupancy by bringing the nearest particle or vacancy along its path, remove the leaf and repeat. Once on one arm, adjacent labels can be swapped. Park the nearer particles deep on a second arm, move the selected two in turn to the third arm and the free part of the second, return them in swapped order, then restore the parked particles. Reversing slides completes arbitrary moves.
+
+\take{A path survives, while a fork, a circle and a surface fail this stronger test. The general dimension bound needed only openness. This sharper conclusion requires that an active probe cannot go completely quiet on any open part of its component.}
+
+\head{10}{Does a path determine an arrow?}
+Give the inferred interval either coordinate direction temporarily. Assume the mobility hypothesis for all edges being tested, including each edge's own receiver support. A fixed background must not create extra obstructions to these motions. We test both geometric orders against the same data.
+
+\sub{Opposing endpoints cannot both transmit}
+Suppose an active template of size $r$ can have the source first and one of size $s$ can have the source last. Take a sorted tuple of $n=r+s-2$ locations. Each of the first $s-1$ has at least $r-1$ successors. Each remaining site has at least $s-1$ predecessors. For each position select the corresponding subtuple, assigning the template roles in the requisite order.
+
+Projection from the strictly sorted $n$-tuple space to the selected strictly sorted subtuple is continuous and open, so each dense open activity condition pulls back to a dense open condition. The simultaneous intersection gives a blocked set. Hence the two kinds of endpoint cannot coexist.
+
+A forward order fails only on a last-source edge. A reverse order fails only on a first-source edge. Therefore at least one geometric order is compatible. Exactly one is compatible when an endpoint-source effect exists, in particular for any nonzero pair effect. This is uniqueness among continuous injective real charts up to increasing recalibration. A particular finite data sample may still permit additional listings.
+
+\sub{When only the middle transmits}
+On each sorted triple $a<b<c$ let a binary setting $u$ at $b$ induce
+\[
+                p(y_a,y_c|u)=\tfrac14(1+\alpha u y_a y_c),
+                \qquad 0<\alpha\le1,\quad y_a,y_c=\pm1 .
+\]
+Either singleton remains fair. A legal listing cannot put $b$ last. With these rules on every triple the last site must be an endpoint, since any interior point has neighbors on both sides. Removing either endpoint and repeating yields exactly $2^{n-1}$ listings on $n\ge1$ points. Both geometric directions work. A joint effect alone need not choose an arrow.
+
+\sub{A different triple that looks identical one receiver at a time}
+Allow each of three sites its own trial as the parity source to the other two. Together the trials form a blocked triple. At $\alpha=1/3$ the eight choices of sign offsets have masses $26/27$ or $28/27$. At $\alpha=1$ they have mass zero or two. No single-receiver test sees any signal in either example.
+
+
+\head{11}{A finite experiment with resolution limits}
+\sub{Detect a separator without an infinite dataset}
+Take a finite mesh with $N$ sites and covering radius strictly less than $h$ on a compact connected region. Score edges by the best product-sign contrast in Section 3. Suppose all the corresponding parity tests on up to $N$ trials have $|Z-1|\le\eta<1$. Take $\tau=\eta^{1/N}$. A legal listing for all scores above $\tau$ exists by Section 4. Give the vertices their distinct integer ranks $r_v$. Make a continuous scalar
+\[
+              T(x)=\frac{\sum_v (h-\dist(x,v))_+\,r_v}
+                            {\sum_v (h-\dist(x,v))_+}.
+\]
+Assume each tested contrast varies by at most $Lh$ under simultaneous moves of at most $h$ per site. For every tuple whose mutual distances exceed $2h$,
+\[
+     \text{score}>\tau+Lh \quad\Longrightarrow\quad
+                     T(x)<\max_{s\in S}T(s).
+\]
+To prove it pick a source vertex of greatest rank in its averaging support and, separately, a vertex of least rank in each receiver support. They are distinct. A contrast above the threshold stays above $\tau$ there. The source rank is below at least one chosen receiver rank. Averaging preserves the strict inequality for that receiver. A supremum need not be attained, since the threshold is strict.
+
+Any nontrivial such effect supplies a separating level between the two readings. Within a level, well-separated receivers can have no larger internal contrast. A uniform score uncertainty $e$ can be handled by retaining measured edges above $\tau+e$ and requiring true contrasts above $\tau+2e+Lh$. The continuity bound and the independent-copy condition must be justified separately.
+
+\sub{Why large experiments are expensive}
+At a fixed number of copies a product of weak effects may be difficult to detect. If independent replication of a whole failed test is available, $k$ disjoint repetitions have mass $Z^k$. A uniform bound $|Z^k-1|\le\eta<1$ for all $k$ forces $Z=1$. Finite tolerances on a few trials give much less information. The mass is a prediction from the unrewired tables. A physical device cannot literally return probabilities summing to two. It will instead fail at least one assumption about replacement, independence, accessibility, or normalization.
+
+\capn{The interpolation depends on the mesh and chosen order. No uniform convergence of these approximate clocks is assumed. The silent seam in Section 8 prevents such a conclusion in general.}
+
+\head{12}{Prediction can succeed in a static world}
+\sub{A six-site blind reconstruction}
+Use spins $z_i=\pm1$ on six labeled sites. The generator, kept separate from the order search, samples the static law
+\[
+                 P(z)=2^{-6}\prod_{\{i,j\}\ {\rm on\ a\ path}}(1+c_{ij}z_i z_j).
+\]
+Here $0<c_{ij}<1$. This is a zero-field equilibrium Ising model with symmetric bonds. Summing a leaf spin removes its factor and proves normalization. Successive conditional means, or expansion of the product, give a correlation equal to the product of bond strengths on the connecting path. A binary symmetric channel with gain $c$ also multiplies means by $c$. This is the precise ambiguity being tested.
+
+\sub{Data given to the inference algorithm}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}\toprule
+Pair & AB & AD & AE & AF & BD & BF & CE & CF & DE & EF\\
+Correlation & $3/5$ & $27/50$ & $2/3$ & $3/4$ & $9/10$ & $4/5$ & $5/6$ & $5/12$ & $9/25$ & $1/2$ \\
+\bottomrule\end{tabular}
+\end{center}
+We supplied a hypothesis of multiplicative transmission on a path. For each of the $6!$ possible rankings, solve for positive, strictly decreasing $h_i$ with $c_{ij}=h_j/h_i$ whenever $i$ precedes $j$. Propagation on the connected training graph determines the ratios from one arbitrary normalization. Reject inconsistent ratios or a violation of monotonicity. Exactly two rankings survive.
+
+\fig{held}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Hidden pair & AC & BC & BE & CD & DF\\
+Both predictions & $5/9$ & $1/3$ & $2/5$ & $3/10$ & $18/25$\\
+Direct sum over all 64 states & $5/9$ & $1/3$ & $2/5$ & $3/10$ & $18/25$\\
+\bottomrule\end{tabular}
+\end{center}
+\take{Every prediction is exact. The same reconstruction works on static data because the multiplicative rule is a property of both mechanisms. The exercise tests inference under a stated path model. It is neither empirical evidence for time nor an independent validation of the dimension theorem.}
+
+\head{13}{A stronger static counterexample}
+\sub{Even rewiring can be imitated by solving a new constraint}
+Take any collection of consistent finite tables. On independent copies build classical registers for settings and results, with fixed nonnegative factors $p_a(y^a|x^a)$. At each setting port impose a hard equality to its requested local policy. The resulting weight is
+\[
+ W_g(x,y)=\prod_a p_a(y^a|x^a)
+       \prod_{a,j}\one\{x_j^a=g_j^a(y^{\rm other}_j)\}.
+\]
+Constants are allowed. Summing out $x$ gives exactly the wired weight in Section 2. Its partition sum is already one for every allowed $g$. Each policy only changes a local constraint. On its allowed support this is a classical Gibbs model at unit inverse temperature with diagonal energy $-\log W_g$, with zeros enforced by hard constraints. One can equivalently use a diagonal stationary density matrix.
+
+No setting-dependent normalization correction is needed. A bare lookup table on the uncontrolled ports, which can be many-body and asymmetric, encodes all of the response law. This construction establishes indistinguishability for this family of probabilities. It does not explain the encoding, derive it from a simple Hamiltonian, or show that a physical laboratory can prepare a different global solution by acting on its own share.
+
+\sub{A fixed source that discards trials faces a sharp limit}
+For a single fixed remote detector let $q_x(y)$ be the desired law on successful trials and $t_x$ the success probability. A setting-independent source and a local success filter can reproduce these data exactly if and only if
+\[
+                        \sum_y\max_x t_x q_x(y)\le1.
+\]
+The unconditioned marginal must dominate every successful subdistribution. Conversely pad their pointwise maximum to a probability $r$, make identical copies of $y\sim r$, and accept at the source with probability $t_xq_x(y)/r(y)$ on its support.
+
+For two rows with total variation distance $D$ and allowed row errors $e_0,e_1\ge0$, the largest guaranteed success is
+\[
+                     [1+\max(0,D-e_0-e_1)]^{-1}.
+\]
+The triangle inequality gives the lower limit on row separation. Moving both laws toward each other along their line segment attains it. Appendix C treats arbitrary quantum output states. These costs apply to a fixed prior resource. Re-solving a global constraint is a different physical protocol.
+
+\head{14}{Which dimension did we actually count?}
+\sub{Remove variables that only one laboratory can see}
+If a smooth state manifold $M$ has local readouts $r_i:M\to Y_i$ of constant rank, a shared function readable from each must be constant along every $\ker dr_i$. Its derivative also kills Lie brackets of such vector fields. When the resulting involutive distribution $\mathcal D$ has constant rank, the Frobenius theorem gives local coordinates transverse to it. Every common smooth scalar factors locally through these coordinates. Conversely the transverse coordinates are locally readable from each $r_i$, on small charts with connected local fibers, by the constant rank theorem.
+
+For $r_1(t,a,b)=(t,a)$ and $r_2(t,a,b)=(t,b)$, only $t$ survives. With $(t,s)$ in both readouts, two variables can survive. This is a possible construction of $X$, not a unique prescription. To apply Section 5, changes of the suppressed variables must leave the relevant effects well defined on $X$. Global identifications, disconnected fibers and non-Hausdorff quotients require additional checks.
+
+\sub{A falsifiable differential test}
+Let $A_{ij}$ be derivatives of chosen response summaries with respect to control directions. If they factor through one smooth scalar, $A$ has rank at most one. At a nonzero pivot $A_{rc}$ the missing entry prediction and its residual are
+\[
+    \widehat A_{ij}=A_{ic} A_{rj}/A_{rc},\qquad
+    A_{ij}-\widehat A_{ij}=(A_{rc}A_{ij}-A_{ic}A_{rj})/A_{rc}.
+\]
+If measured entries are bounded by $M$ and differ entrywise by at most $\epsilon$ from a rank-one array, each minor has magnitude at most $4M\epsilon$. Indeed, in the exact rank-one array one of the two rows is $\lambda$ times the other for $|\lambda|\le1$. Subtracting that multiple of the measured row leaves entries at most $2\epsilon$ in magnitude and preserves the determinant. A nonzero rank-one Jacobian of actual smooth functions throughout a patch gives local scalar factorization. Arbitrary lists of proportional one-forms require an integrability check. For example $\alpha=dz-x\,dy$ has $\alpha\wedge d\alpha\ne0$.
+
+\sub{Dimension visible in the cost of imitation}
+If an independent readout embeds $X$ continuously and injectively into finite-dimensional states, the closed quiet set in Section 5 has an image of the same topological dimension. Its lower box dimension is at least $d-1$. Appendix C then gives $\liminf_n(-2\log p_n)/\log n\ge d-1$ for imitating that set of records. A many-dimensional record can be costly to imitate even when no two of its sites can signal internally.
+
+
+\head{15}{A quantum limit on a one-way signal}
+\sub{A test that applies after a channel has been identified}
+For a channel on a bipartition, feed each input half of a maximally entangled pair. Denote the retained reference systems by $A,B$ and corresponding outputs by $C,D$. The result $\omega_{ABCD}$ is the normalized Choi state of the channel. Its reference marginal is maximally mixed and factorizes. Write $a,b,c,d$ for log base two dimensions, assuming only equal \emph{total} sizes $a+b=c+d$. Set $h=S(ABCD)$, the entropy in bits of this state, and
+\[
+      J_{\rm f}=I(A:BD),\qquad J_{\rm r}=I(B:AC),
+\]
+where $I(U:V)=S(U)+S(V)-S(UV)$ is mutual information. Including the receiver's input reference catches a signal hidden by averaging the receiver's input. For example, $J_{\rm r}=0$ exactly when $\omega_{ABC}=\omega_{AC}\otimes\omega_B$. The channel to $C$ then ignores the input corresponding to $B$, by the linear channel--state correspondence. Arbitrary product preparations and local measurements spanning the operator spaces suffice to test this condition.
+
+\take{\textbf{Balance bound.} For any such channel, including interacting mixed channels,
+\[
+         \left| J_{\rm f}-J_{\rm r}-2(a-c) \right|\le 2h .
+\]
+Both signs can attain equality. There is no assumption of an order in this inequality.}
+
+\sub{Proof}
+The entropy triangle inequality gives $|S(BD)-S(AC)|\le h$. Subadditivity gives $S(ABD)\ge S(AB)-S(D)\ge a+b-d=c$. Its upper bound is $S(ABD)\le h+S(C)\le h+c$ by the triangle inequality. In exactly the same way $d\le S(ABC)\le d+h$. Substitute in
+\[
+ J_{\rm f}-J_{\rm r}=a-b+S(BD)-S(AC)+S(ABC)-S(ABD).
+\]
+For equality take four systems of dimension $m$, transfer the first input perfectly to $D$, discard the second and prepare a pure state at $C$. The three numbers $(J_{\rm f},J_{\rm r},h)$ equal $(2,0,1)\log_2 m$. Interchange sides for the opposite sign.
+
+\capn{Here $h$ is also the environment entropy for a pure dilation tested on maximally mixed inputs. It does not measure heat production, the entropy of the universe, or an initial entropy deficit. This is a bound on a specified effective channel.}
+
+\head{16}{Why complete reversible access is a problem}
+\sub{Apply the balance bound to every allowed cut}
+Suppose the experiments come from a single finite unitary between specified input and output factors, with arbitrary local preparations and readouts. Each site has equal input and output dimension. By Sections 2--3, reuse implies a common listing. Across an initial segment and its complement no later input can affect the earlier joint output. Product inputs span the operator space, so $J_{\rm r}=0$. For a unitary $h=0$. With $a=c$, the bound forces $J_{\rm f}=0$ as well.
+
+In fact the pure Choi state factors at that cut. In this case $J_{\rm r}=b+S(AC)-d=S(AC)$. Vanishing entropy makes the $AC$ factor pure. Applying this to every prefix shows that the entire unitary is a product of local unitaries. Thus a nontrivial reusable directed effect under these laboratory assumptions rules out complete access to a balanced reversible map. This agrees with the bipartite semicausal unitary theorem of \ar{quant-ph/0102043}{Beckman, Gottesman, Nielsen and Preskill}.
+
+\sub{How costly is the missing information?}
+For a noisy balanced channel every cut gives $h\ge (J_{\rm f}-J_{\rm r})/2$. In particular an independently certified forward value $F$ with reverse value at most $e$ requires an environment of dimension at least $2^{(F-e)/2}$ in a pure dilation. Across multiple cuts take the maximum of these bounds. Adding them can overcount the very same hidden degrees of freedom.
+
+For example, on $n$ sites shift each input one site to the right, discard the final input, and feed the first output a fixed pure state. For local dimension $m$, each nontrivial prefix has $J_{\rm f}=2\log_2 m$ and $J_{\rm r}=0$, yet $h=\log_2 m$ for the entire channel. Its Choi state is a product of perfect links, a pure output and one maximally mixed reference. The channel can be arbitrarily long at the same cost.
+
+\take{This makes a physical prediction conditional on full access. If the proposed dynamics are truly closed, balanced and fully controllable, consistent reuse leaves no intersite signal. The assumptions to examine are restricted observables, unobserved systems, unequal ports or restrictions on how trials compose. A globally pure stationary state can have a mixed effective channel.}
+
+\sub{The role of restricted access}
+A controlled bit flip transmits from the control to the target in the computational basis. If the control is prepared in $(\ket0+\ket1)/\sqrt2$, choosing the target to be an eigenstate of the bit flip with eigenvalue $+1$ or $-1$ leaves that sign on the control's second amplitude. A complementary measurement on the control then recovers the choice perfectly. Access to the second basis destroys the one-way interpretation.
+
+\head{17}{Start with symmetric stationary pairs}
+\sub{No orientation on the bonds}
+Take a finite undirected graph. Each bond carries its own pair of dimension-$m$ factors, one at either endpoint, $m\ge2$. Put a symmetric maximally entangled state $\ket{\Phi}=m^{-1/2}\sum_j\ket{jj}$ on each. The product is a stationary ground state of the real commuting Hamiltonian $\sum_e(I-\ketbra{\Phi}_e)$. Some sites may also hold \emph{loose} factors in $I/m$, obtained by tracing out inaccessible partners. There is no directed coupling.
+
+\sub{What is being searched over}
+At each visible site try every choice of \emph{one} factor as an input reference. Treat every remaining factor there as output. Keep a choice only if the same density operator is the normalized Choi state of a channel and the resulting preparation and measurement tables pass the independent reuse test. A site with no output has a trivial readout. This is an inference over hypothetical laboratory interfaces. We have supplied the one-input rule and the meaning of a channel. We have not shown that an observer can implement that rule by measuring a shared pair.
+
+\sub{Exact classification}
+If both ends of a bond are inputs, the joint reference marginal fails the maximally mixed test. If exactly one is input, the bond is an identity channel pointing from that site to the other. If both are outputs it is simply a shared output state. A loose input discards a system, and a loose output prepares a maximally mixed system. These observations give an explicit channel for every choice with no double input.
+
+Consequently each site has a single successor or stops at a loose input. Every directed cycle is blocked. Conversely if all successor paths stop, a listing toward the stops respects every effect. The independent links and shared output factors admit no further marginal influences. Thus the surviving structures are precisely spanning forests, each tree directed toward a root with a chosen loose input. This remains true for independent bonds $(1-p)I/m^2+p\ketbra{\Phi}$ with any $0<p\le1$. Such a bond still fails the double-input test and transmits a nonzero signal when split.
+
+\take{A fully closed finite graph with at least one site has no surviving assignment in this class. Giving access to less of the stationary state can create compatible interface choices. This identifies an asymmetry in accessibility, without explaining its physical origin.}
+
+\head{18}{Resistance predicts a directional bias}
+\sub{Count the surviving assignments}
+Let $\ell_i$ count the loose choices at site $i$. Give a chosen bond $ij$ a positive symmetric weight $w_{ij}$, one for uniform counting. Let $L$ be the weighted graph Laplacian, $H=L+\operatorname{diag}\ell$ and $G=H^{-1}$ when each component has a possible root. The total weight of surviving assignments is
+\[
+                         Z_{\rm f}=\det H .
+\]
+Expand the determinant in its rows, using $\ell_i e_i^\top+\sum_j w_{ij}(e_i-e_j)^\top$. A cycle makes the selected rows dependent. For a rooted forest the unweighted rows become triangular with diagonal one by ordering toward the roots. This proves the formula, a form of the classical \ar{math/0602575}{matrix forest theorem}.
+
+Vary one row contribution only, allowing the two directions temporarily different weights. Differentiating the determinant at symmetric weights gives
+\begin{align*}
+ P(i\to j)&=w_{ij}(G_{ii}-G_{ji}),\qquad P(i\text{ stops})=\ell_i G_{ii},\\
+ P(i\to j)-P(j\to i)&=w_{ij}(G_{ii}-G_{jj}).
+\end{align*}
+Ground the loose ports by adding edges of conductance $\ell_i$ to one common ground. Then $G_{ii}$ is the effective resistance from $i$ to ground. The sum of the two probabilities is $w_{ij}(G_{ii}+G_{jj}-2G_{ij})$, the weight times the effective resistance across that bond in the grounded network. Strict majority directions cannot form a cycle because they descend in a scalar potential.
+
+\sub{Open a ring by hiding one site}
+A path of $n$ remaining sites has one loose end at each extreme. It has $n+1$ surviving assignments. Either all arrows run to one end, or one interior bond has two outputs and each side flows to its own end. Across edge $i,i+1$ the rightward minus leftward fraction is $(2i-n)/(n+1)$ for $1\le i<n$.
+
+\fig{bias}
+\capn{For nine visible sites the two outer edges each have bias $0.7$ toward the nearer endpoint. The ensemble is reflection symmetric. These fractions count equally weighted descriptions. There is no proposed physical probability law for selecting them. Different assignments generally cannot be reused together.}
+
+
+\head{19}{What the results actually distinguish}
+\sub{Sharpness and counterexamples}
+On a $d$-cube use a binary channel between $x,y$ with gain $k(y_1-x_1)$, where $k$ is the smooth one-sided function of Section 8. Sorting by the first coordinate works for all trials. The quiet sets lie in single coordinate slices, so $q=d-1$ exactly. Hundreds of independent variables can coexist with a single effective direction. On the square a gain $k(y_1-x_1)k(y_2-x_2)$ allows only strictly increasing displacements in both coordinates. There are incomparable pairs and many possible clocks. Both examples have open regions of silence and deliberately build their ordering into the channels.
+
+A fixed passive state has no effects under local trace-preserving operations on disjoint shares, giving $q=d$. A nonzero signal elsewhere in a space with an entire inactive region can still give $q=d$. Thus the dimension gap has no universal converse. It neither identifies a unique causal geometry nor counts the positive directions of a metric. Appendix B gives a separate statement about that signature if a quadratic transmission region is supplied.
+
+\sub{What one would need to derive next}
+For a stationary universe, specify the physical algebra, its constraints and which localized subsystems are accessible. Determine possible control and readout algebras using symmetries, conserved quantities and which changes preserve the other laboratories' preparation rules. Admit every assignment meeting those tests, including its symmetry partners. Derive the allowed combinations of trials before checking their order. If independent reuse fails, retain the actual combinations and give up the common-order inference unless a weaker argument suffices.
+
+Require the order, quiet boundaries and directional balance to predict held-out interventions using these same algebras. Re-run the test when access to a lost system is restored. In the ring case access to the missing site removes all compatible one-input assignments. That is a sharp model-specific prediction. A genuinely internal derivation would explain why observers in one stationary sector must have particular restrictions, without positing a missing site or a fresh memory as a boundary condition.
+
+\take{The current result explains why reusable directed records, if physically available, put strong limits on temporal geometry. The outstanding question is why observers in a stationary quantum state have these reusable operations at all. The static imitation theorem makes extra physical input unavoidable if the evidence consists only of probability tables.}
+
+\head{20}{What has been checked}
+\sub{Formal and numerical verification}
+The companion archive contains nine Lean 4.24 files using only the standard library. The run checked 147 theorem declarations including helpers, with warnings treated as errors. The audit output lists only standard Lean axioms or no axioms. The count does not represent independent discoveries.
+
+{\small
+\begin{tabular}{@{}p{.225\linewidth}p{.725\linewidth}@{}}\toprule
+\textbf{Lean files} & \textbf{What the checked statements cover}\\\midrule
+Order, Feedback & Prefix effects, blocked sets, forced pairs, thresholds and the full signed sum, including rectangular-event extraction for rational trial weights.\\
+Separation, Intervals & Boundary and separating cut under neighborhood and order hypotheses. Interval gaps with abstract summation and an explicit finite weighted instance.\\
+Mobility, Forest & Finite dense intersection, the endpoint count, and existence of listings exactly when successor paths terminate.\\
+Static, Rank, Balance & Static copies, local trace identity, filtering, minors, differential algebra and the information bound given entropy inequalities.\\\bottomrule
+\end{tabular}\par}
+The product compactness argument, dimension and utility theorems, countable real sums, configuration-space facts, density-matrix interpretation, forest determinant and appendices have written proofs or references. They have no end-to-end formal verification here. Rational calculations check the parity and six-site examples. Other tests include all 512 three-site effect patterns, 4,096 four-site pair patterns, 150 weighted five-site families, 480 channels and 1,024 weighted graph and root choices. Simulated data only.
+
+\sub{Prior work and status}
+\ar{1706.05532}{Jia and Sakharwade} study process products. \ar{1704.00800}{Giarmatzi and Costa} infer possible last laboratories iteratively. See also \ar{2012.01731}{Bai et al.} on order discovery. \ar{2109.12128}{Vilasini and Colbeck} study causal effects including changes visible to groups. \ar{2603.12283}{Ferradini, Mazzola and Vilasini} connect tensor networks to emergent causal structure. \ar{2603.08845}{Baumann and Lock} examine interventions across temporal frames. \ar{2407.03432}{Calcinari and Gielen} address multiple relational clocks.
+
+\doi{10.1007/s41114-019-0019-x}{Minguzzi} reviews achronal boundaries in spacetime. \ar{2001.07774}{Lorenz and Barrett} analyze unitary causal structure. The topology and forest arguments here use established tools in a particular operational problem. The precise joint-response separator, interval construction, quantum balance and imitation bounds merit comparison with adjacent fields. This is a targeted literature check, with no independent peer review or claim of priority.
+
+\input{equilibrium}
+\input{fronts}
+\input{cost}
+\input{costexamples}
+\end{document}
+

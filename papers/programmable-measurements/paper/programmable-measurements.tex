@@ -1,0 +1,795 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Jason Adams, Exact Program-Dimension Scaling for Universal Programmable Quantum Measurements
+% https://creativecommons.org/licenses/by/4.0/
+% Compile with scaling-architecture.pdf in the same directory:
+%   tectonic --untrusted programmable-measurements.tex
+% or two passes of pdflatex.
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,array}
+\usepackage{xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{142E43}
+\definecolor{deep}{HTML}{006960}
+\definecolor{quiet}{HTML}{405C6D}
+\definecolor{rust}{HTML}{A53B20}
+\usepackage[unicode,colorlinks=true,linkcolor=deep,citecolor=deep,urlcolor=deep]{hyperref}
+\hypersetup{
+  pdftitle={Exact Program-Dimension Scaling for Universal Programmable Quantum Measurements},
+  pdfauthor={Jason Adams},
+  pdfsubject={Universal programmable quantum measurements and Lean 4 formalization (working draft)},
+  pdfkeywords={Programmable quantum measurements, quantum information theory, flag manifolds, Lean 4, CC BY 4.0},
+  pdfdisplaydoctitle=true
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{quiet}Exact Program-Dimension Scaling for Universal Programmable Quantum Measurements}
+\fancyhead[R]{\sffamily\footnotesize\color{quiet}J. Adams}
+\fancyfoot[L]{\sffamily\footnotesize\color{quiet}Working draft \enspace$\cdot$\enspace Independent human review pending}
+\fancyfoot[R]{\sffamily\small\bfseries\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+
+\setlength{\parskip}{4.5pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.75}
+\linespread{1.12}
+
+% Section styling matching Paper III's refined sans-serif hierarchy while flowing naturally for journals.
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-16pt \@plus -4pt \@minus -2pt}{6pt \@plus 2pt}%
+  {\Large\sffamily\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-11pt \@plus -3pt \@minus -1pt}{4pt \@plus 1pt}%
+  {\large\sffamily\bfseries\color{deep}}}
+\makeatother
+
+\newtheoremstyle{clean}%
+  {7pt}{6pt}{\normalfont}{}{\sffamily\bfseries\color{ink}}{.}{0.5em}{}
+\theoremstyle{clean}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\renewcommand{\qedsymbol}{\(\square\)}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ketbra}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\code}[1]{\texttt{\footnotesize #1}}
+% Counts reported by formal/verify.py for the released Lean package.
+\newcommand{\LeanTheoremCount}{199}
+\newcommand{\LeanConstantCount}{583}
+
+\begin{document}
+\thispagestyle{opening}
+\pdfbookmark[0]{Exact Program-Dimension Scaling for Universal Programmable Quantum Measurements}{start}
+
+{\sffamily\bfseries\color{ink}\fontsize{21}{26}\selectfont
+Exact Program-Dimension Scaling for Universal\\
+Programmable Quantum Measurements\par}
+\vspace{6pt}
+{\large Jason Adams}\hfill{\sffamily\footnotesize\color{quiet}Paper IV \enspace$\cdot$\enspace\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} (text \& figure) \enspace$\cdot$\enspace \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache 2.0} (Lean \& code)}\par
+\vspace{6pt}
+
+\begin{quote}\small
+\textbf{Abstract.}
+A universal programmable quantum measurement apparatus uses a single fixed joint measurement on a $d$-dimensional data system and a $D$-dimensional program register so that supplying an appropriate program state reproduces any target measurement from a prescribed class within worst-case total variation error $\delta$ over all input states. We determine the exact asymptotic program dimension $D_*(\delta)$ for every class of ordered projective measurements on $\C^d$ with fixed outcome ranks $r_1,\dots,r_m$ summing to $d$:
+\[
+ D_*(\delta) = \Theta\!\left(\delta^{-q/2}\right),
+ \qquad
+ q = d^2 - \sum_{j=1}^m r_j^2 = 2\sum_{1\le i<j\le m} r_i r_j,
+\]
+where $q$ is the real dimension of the complex flag manifold $\U(d)/(\U(r_1)\times\cdots\times\U(r_m))$. The optimal program size is $\frac{q}{2}\log_2(1/\delta)+O(1)$ qubits. The lower bound allows arbitrary mixed quantum programs, and randomized classical programs diagonal in a fixed basis attain the upper bound.
+
+For binary rank-$k$ projective measurements ($0<k<d$), the exponent $k(d-k)$ establishes the scaling conjectured by Yoshida, Soeda, and Murao (\emph{Quantum} \textbf{9}, 1750, 2025) for fixed $d,k$. The leading multiplicative constant remains open. For labelled complete rank-1 projective measurements the exponent is $d(d-1)/2$. For $d\ge 3$ this closes the exponent gap between the lower bound of P\'erez-Garc\'ia (\emph{Phys.\ Rev.\ A} \textbf{73}, 052315, 2006) and the upper bound of D'Ariano and Perinotti. The qubit exponent was already known. For all binary POVMs, our lower bound matches the exponent $\lfloor d^2/4\rfloor$ of the upper bound of Yoshida, Soeda, and Murao.
+
+A reduction to unitary programming shows that the lower bound of Hashimoto, Yoshida, and Murao (arXiv:2611.02441) gives the projective result up to a polylogarithmic factor in $1/\delta$. We remove that factor by decoding a finite family of measurements with constant success probability. Lean~4.24.0 verifies the numbered results, including the classical-program upper bounds, without external tomography assumptions (\LeanTheoremCount{} named theorems, \LeanConstantCount{} kernel-replayed local constants, standard axioms only). The literature comparisons are outside the formalization.
+
+\end{quote}
+
+\smallskip
+{\footnotesize\color{quiet}\textbf{Keywords:} programmable quantum measurements, no-programming theorem, complex flag manifolds, Naimark dilation, barycentric rounding, formal verification, Lean~4.}
+
+\section{Introduction}
+
+In classical computing, a fixed universal processor executes any program stored in a finite memory register. By contrast, the quantum no-programming theorem of Nielsen and Chuang~\cite{nc97} rules out exact universal programming of continuous families of unitary gates with a finite-dimensional quantum program register. The same obstruction extends to universal programmable quantum detectors---devices that receive an unknown data state $\rho$ on $\C^d$ together with a quantum program state $\sigma$ on $\C^D$ and apply a single fixed joint measurement $\{T_j\}_{j=1}^m$ to reproduce the outcome statistics of any measurement in a target family~\cite{fdf02,dp05,pg06}. Once exact universality is impossible, the fundamental resource question becomes quantitative: for a given system dimension $d$, measurement family $\mathcal{M}$, and worst-case statistical error tolerance $\delta\in(0,1]$, what is the smallest program register dimension $D_*(\delta)$---equivalently, the smallest number of program qubits $\log_2 D_*(\delta)$---that suffices to approximate every measurement in $\mathcal{M}$ on every input state?
+
+For universal programming of \emph{unitary gates} the leading-order program cost is known. Yang, Renner, and Chiribella~\cite{yrc20} determined the optimal leading term $\tfrac{d^2-1}{2}\log_2(1/\varepsilon)$ for all of $\SU(d)$, and Hashimoto, Yoshida, and Murao~\cite{hym26} showed that for every compact smooth $\nu$-parameter family of unitaries the optimal number of program qubits lies between $\tfrac{\nu}{2}\log_2(1/\varepsilon)-\tfrac{3\nu}{2}\log_2\log_2(1/\varepsilon)-O(1)$ and $\tfrac{\nu}{2}\log_2(1/\varepsilon)+O(1)$, the upper bound being attained by classical randomized programs. For universal programmable \emph{measurements} the picture before this work was as follows:
+\begin{enumerate}
+  \item \textbf{Binary rank-$k$ projective measurements.} Yoshida, Soeda, and Murao~\cite{ysm25} constructed a universal programmable detector for binary rank-$k$ projective measurements on $\C^d$ using $k(d-k)\log_2(1/\delta)+O(1)$ program qubits at fixed $d$ (Corollary~15, Eq.~(148)) and conjectured, by a parameter count that presupposes the analogous conjecture of~\cite{yrc20} for unitary families, that this cost is optimal (arXiv:2401.10137v3, pp.~29--30, Eqs.~(151)--(152)).
+  \item \textbf{Complete rank-1 projective measurements.} D'Ariano and Perinotti~\cite{dp05} constructed programmable detectors of polynomial size, with exponent $d(d-1)$ for observables on $\C^d$ and with linear size for qubits. P\'erez-Garc\'ia~\cite{pg06} proved that the program dimension must grow at least like $\delta^{-(d-1)/2}$, and like $\delta^{-1}$ for qubits, which settles the qubit exponent; he asked for the gap $(d-1)/2\le\text{exponent}\le d(d-1)$ to be closed in the general case (\S IV of~\cite{pg06}).
+  \item \textbf{All binary POVMs.} Yoshida, Soeda, and Murao~\cite{ysm25} also gave a detector for all two-outcome POVMs on $\C^d$ using $\lfloor d^2/4\rfloor\log_2(1/\delta)+O(1)$ program qubits at fixed $d$ (Corollary~15, Eq.~(149)). No matching lower bound was known.
+\end{enumerate}
+
+A measurement device returns only classical outcome probabilities $\tr(T_j(\rho\otimes\sigma))$; unlike a programmable unitary processor, it does not directly output a coherent transformed state. Bridging outcome statistics back to coherent quantum queries is the step that lets lower-bound techniques for unitaries act on measurements, and it is the starting point of both our proof and the comparison with~\cite{hym26} in Remark~\ref{rem:hym}.
+
+\subsection{Main results}
+
+Throughout, let $d\ge 1$ and $m\ge 1$ be integers, and write $\mathcal{D}(\C^n)$ for the set of $n\times n$ positive semidefinite complex matrices of trace $1$ (density matrices). An $m$-outcome \emph{positive operator-valued measure} (POVM) on $\C^n$ is a tuple $E=(E_1,\dots,E_m)$ of positive semidefinite matrices satisfying $\sum_{j=1}^m E_j = I_n$. Given outcome ranks $r=(r_1,\dots,r_m)\in\N^m$ with $\sum_{j=1}^m r_j = d$, write $\mathcal{F}(r)$ for the set of ordered rank-$r$ projective measurements: tuples $P=(P_1,\dots,P_m)$ of Hermitian matrices on $\C^d$ satisfying $P_j^2 = P_j$, $P_i P_j = 0$ ($i\ne j$), $\sum_{j=1}^m P_j = I_d$, and $\tr(P_j)=r_j$. Geometrically, $\mathcal{F}(r)\cong \U(d)/(\U(r_1)\times\cdots\times\U(r_m))$ is a compact smooth complex flag manifold of real dimension
+\[
+ q(d,r) \coloneqq d^2 - \sum_{j=1}^m r_j^2 = 2\sum_{1\le i<j\le m} r_i r_j.
+\]
+For probability distributions $p,p'$ on $\{1,\dots,m\}$, write $\TV(p,p')\coloneqq \tfrac12\sum_{j=1}^m \abs{p_j-p'_j}$ for their total variation distance.
+
+\begin{definition}[Universal programmable detector]\label{def:universal}
+A $D$-dimensional universal programmable detector for a family $\mathcal{M}$ of $m$-outcome POVMs on $\C^d$ at error tolerance $\delta>0$ is a single fixed $m$-outcome POVM $T=(T_1,\dots,T_m)$ on $\C^d\otimes\C^D$ such that for \emph{every} target measurement $M\in\mathcal{M}$ there exists a program density matrix $\sigma_M\in\mathcal{D}(\C^D)$ satisfying, for \emph{all} input states $\rho\in\mathcal{D}(\C^d)$,
+\begin{equation}\label{eq:univ}
+ \frac{1}{2}\sum_{j=1}^m \left\lvert \tr\!\big(T_j(\rho\otimes\sigma_M)\big) - \tr(M_j\rho)\right\rvert \le \delta.
+\end{equation}
+\end{definition}
+
+Note that the program $\sigma_M$ depends only on the target $M$ and is independent of the input state $\rho$; arbitrary mixed program states are allowed, and no restriction is placed on internal ancillas of the fixed detector $T$. We say a detector is \emph{classical-program} if every $\sigma_M$ is diagonal in a fixed orthonormal basis of $\C^D$ (equivalently, the detector chooses among $D$ fixed measurements according to a classical probability distribution depending on $M$).
+
+\begin{theorem}[General projective measurements]\label{thm:projective}
+Fix integers $d,m\ge 1$ and outcome ranks $r=(r_1,\dots,r_m)$ with $\sum_{j=1}^m r_j = d$, and let $q=d^2-\sum_{j=1}^m r_j^2$. There exist constants $c,C>0$ and $\delta_0\in(0,1]$, depending only on $(d,m,r)$, such that:
+\begin{enumerate}
+  \item[\emph{(a)}] \emph{Lower bound.} For every $0<\delta\le\delta_0$ and every $D$-dimensional universal programmable detector for $\mathcal{F}(r)$ at error $\delta$ (allowing arbitrary mixed quantum programs),
+  \[
+   D \ge c\,\delta^{-q/2}.
+  \]
+  \item[\emph{(b)}] \emph{Upper bound.} For every $0<\delta\le 1$, there exists a classical-program universal programmable detector for $\mathcal{F}(r)$ at error $\delta$ with program dimension $D\ge 1$ satisfying
+  \[
+   D \le C\,\delta^{-q/2}.
+  \]
+\end{enumerate}
+In particular, the optimal program dimension scales as $D_*(\delta)=\Theta(\delta^{-q/2})$, or $\log_2 D_*(\delta)=\tfrac{q}{2}\log_2(1/\delta)+O(1)$ qubits.
+\end{theorem}
+
+Specializing Theorem~\ref{thm:projective} gives the exact scaling for binary rank-$k$ and complete rank-1 projective measurements, and combining it with the spectral threshold decomposition also used in~\cite{ysm25} gives the class of all two-outcome POVMs. Section~\ref{sec:related} states which parts of Theorems~\ref{thm:ysm}--\ref{thm:binary} follow from earlier work.
+
+\begin{theorem}[Binary rank-$k$ projective measurements at fixed dimension]\label{thm:ysm}
+For every $d\ge 2$ and $0<k<d$, the universal programmable measurement problem for binary rank-$(k,d-k)$ projective measurements on $\C^d$ obeys
+\[
+ D_*(\delta) = \Theta\!\left(\delta^{-k(d-k)}\right),
+\]
+i.e., $k(d-k)\log_2(1/\delta)+O(1)$ program qubits (or randomized classical bits) as $\delta\to0$ with $d,k$ fixed.
+\end{theorem}
+
+\begin{theorem}[Complete rank-1 projective measurements; P\'erez-Garc\'ia exponent]\label{thm:pg}
+For every $d\ge 2$, the universal programmable measurement problem for labelled rank-1 projective measurements on $\C^d$ ($m=d$, $r_1=\dots=r_d=1$) obeys
+\[
+ D_*(\delta) = \Theta\!\left(\delta^{-d(d-1)/2}\right).
+\]
+\end{theorem}
+
+\begin{theorem}[All binary POVMs]\label{thm:binary}
+For every $d\ge 2$, let $\mathcal{M}_{\mathrm{bin}}(d)$ denote the class of all two-outcome POVMs $(E,I_d-E)$ on $\C^d$. Then the optimal program dimension for universal programming of $\mathcal{M}_{\mathrm{bin}}(d)$ at error $\delta$ obeys
+\[
+ D_*(\delta) = \Theta\!\left(\delta^{-\lfloor d^2/4\rfloor}\right),
+\]
+attained by classical-program detectors and matched in exponent by the balanced rank-$(\lfloor d/2\rfloor,\lceil d/2\rceil)$ projective subfamily.
+\end{theorem}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=0.95\linewidth]{scaling-architecture.pdf}
+\caption{\textbf{Proof architecture and exact program-dimension exponents.}
+\textbf{(A)}~Matching lower- and upper-bound pipelines establishing $D_*(\delta)=\Theta(\delta^{-q/2})$ for rank-$(r_1,\dots,r_m)$ projective measurements ($q=d^2-\sum_j r_j^2$). The lower bound converts outcome statistics into coherent phase-kickback queries via Naimark dilation and decodes a $(2^{L-2})^q$-point packing grid using a self-contained adaptive zoom-in circuit; the upper bound covers the compact flag manifold by explicit polar charts $U(X)=\sqrt{I+X^2}+X$ and cancels first-order errors via coordinatewise randomized rounding.
+\textbf{(B)}~Exact scaling exponents $\alpha$ in $D_*(\delta)=\Theta(\delta^{-\alpha})$ for $d=2,\dots,8$: complete rank-1 projective measurements ($d(d-1)/2$, teal circles) sit strictly inside the interval $[(d-1)/2,\,d(d-1)]$ between the lower bound of~\cite{pg06} and the upper bound of~\cite{dp05} (shaded band) and just below the leading-order exponent of full $\SU(d)$ unitary programming ($(d^2-1)/2$, dashed~\cite{yrc20}); all binary POVMs ($\lfloor d^2/4\rfloor$, rust squares) lie strictly below both for $d\ge 3$.
+\textbf{(C)}~Binary rank-$k$ Grassmannian exponents $k(d-k)$ (Theorem~\ref{thm:ysm}) for $d=4,6,8$, peaking at $k=\lfloor d/2\rfloor$ where they determine the universal binary-POVM exponent $\lfloor d^2/4\rfloor$ (Theorem~\ref{thm:binary}).}
+\label{fig:architecture}
+\end{figure}
+
+\begin{table}[tb]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Measurement / operation class on $\C^d$ & Real dim.\ $q$ & Program dim.\ $D_*(\delta)$ & Program qubits $\log_2 D_*(\delta)$ \\
+\midrule
+Rank-$(r_1,\dots,r_m)$ projective ($\sum r_j=d$) & $d^2-\sum_j r_j^2$ & $\Theta(\delta^{-q/2})$ & $\tfrac{q}{2}\log_2(1/\delta)+O(1)$ \\
+Binary rank-$k$ projective ($0<k<d$) & $2k(d-k)$ & $\Theta(\delta^{-k(d-k)})$ & $k(d-k)\log_2(1/\delta)+O(1)$ \\
+Complete rank-1 projective basis ($d\ge 2$) & $d(d-1)$ & $\Theta(\delta^{-d(d-1)/2})$ & $\tfrac{d(d-1)}{2}\log_2(1/\delta)+O(1)$ \\
+All binary POVMs $\mathcal{M}_{\mathrm{bin}}(d)$ ($d\ge 2$) & --- & $\Theta(\delta^{-\lfloor d^2/4\rfloor})$ & $\lfloor d^2/4\rfloor\log_2(1/\delta)+O(1)$ \\
+\midrule
+All unitary channels $\SU(d)$~\cite{yrc20,hym26} & $d^2-1$ & $\delta^{-(d^2-1)/2+o(1)}$ & $\bigl(\tfrac{d^2-1}{2}+o(1)\bigr)\log_2(1/\delta)$ \\
+\bottomrule
+\end{tabular}
+\caption{Program-dimension scaling laws proved in this work (rows~1--4, worst-case total variation error $\delta$ at fixed $d,r$) alongside the unitary-gate benchmark (row~5, half-diamond norm error $\delta$). For row~5 the known bounds are $\tfrac{d^2-1}{2}\log_2(1/\delta)-\tfrac{3(d^2-1)}{2}\log_2\log_2(1/\delta)-O(1)\le\log_2 D_*(\delta)\le\tfrac{d^2-1}{2}\log_2(1/\delta)+O(1)$~\cite{yrc20,hym26}; these works do not state a tight $\Theta$ law for $D_*(\delta)$.}
+\label{tab:exponents}
+\end{table}
+
+Figure~\ref{fig:architecture} and Table~\ref{tab:exponents} summarize the proof pipelines and exact exponents across dimensions $d=2,\dots,8$.
+
+\subsection{Relation to previous work}\label{sec:related}
+
+Programmable quantum processors were introduced by Nielsen and Chuang~\cite{nc97} for unitary gates. Programmable measurement devices (``quantum multimeters'') were introduced by Du\v{s}ek and Bu\v{z}ek~\cite{db02} and developed for projective qubit measurements by Fiur\'a\v{s}ek, Du\v{s}ek, and Filip~\cite{fdf02}; D'Ariano and Perinotti~\cite{dp05} gave the first devices of polynomial size, and P\'erez-Garc\'ia~\cite{pg06} the first lower bounds. Related constructions program a projective measurement with copies of the states that define it~\cite{cdmkj18} or learn an unknown von Neumann measurement from finitely many uses~\cite{lkpp22}, and early approximate processors used port-based teleportation~\cite{ih08}. For unitary gates, Kubicki, Palazuelos, and P\'erez-Garc\'ia~\cite{kpp19} quantified the resources of approximate universal processors with Banach-space techniques, Yang, Renner, and Chiribella~\cite{yrc20} established the optimal leading qubit scaling $\tfrac{d^2-1}{2}\log_2(1/\varepsilon)$, Sedl\'ak, Bisio, and Ziman~\cite{sbz19} treated probabilistic storage and retrieval, and Schoute, Grinko, Suba\c{s}{\i}, and Volkoff~\cite{sgsv24} studied programmable reflections. Marvian and Spekkens~\cite{ms12} related no-programming theorems for measurements to the Wigner--Araki--Yanase theorem.
+
+Three earlier lines of work bear directly on Theorems~\ref{thm:projective}--\ref{thm:binary}. For each we state what it already gives.
+\begin{itemize}
+  \item \textbf{Yoshida, Soeda, and Murao~\cite{ysm25}} studied universal adjointation of isometry operations and derived from it (Corollary~15 of arXiv:2401.10137v3) universal programmable detectors with quantum programs: for binary rank-$k$ projective measurements with $k(d-k)\log_2(\Theta(dk)/\delta)$ program qubits (their Eq.~(148)), and for all two-outcome POVMs with $\lfloor d^2/4\rfloor\log_2(\Theta(d^2)/\delta)$ program qubits (their Eq.~(149), proved in their Appendix~F by mixing threshold projectors of the target effect). The upper-bound orders in Theorems~\ref{thm:ysm} and~\ref{thm:binary} are therefore theirs. On the upper-bound side, Theorem~\ref{thm:projective}(b) adds that classical randomized programs suffice and that the same law holds for every rank profile. They conjectured that~(148) is optimal, in the form $\log_2 D_*=k(d-k)\log_2(C_{d,k}/\delta)$ with $C_{d,k}$ independent of $\delta$ (their Eq.~(152)). Theorem~\ref{thm:ysm} establishes the conjectured scaling under the uniform worst-case condition~\eqref{eq:univ}. For fixed $d,k$, it bounds $D_*(\delta)\delta^{k(d-k)}$ between two positive constants as $\delta\to 0$. Whether this quantity has a limit and how the bounds depend on $d,k$ remain open.
+  \item \textbf{Hashimoto, Yoshida, and Murao~\cite{hym26}} introduced \emph{barycentric programming} for compact boundaryless $C^3$ submanifolds of $\mathrm{PU}(d)$ of real dimension $\nu$: a classical label is drawn from a lattice in a coordinate chart with probabilities that cancel the first-order error, which gives $\tfrac{\nu}{2}\log_2(1/\varepsilon)+O(1)$ bits at half-diamond distance $\varepsilon$, and they prove the lower bound $\tfrac{\nu}{2}\log_2(1/\varepsilon)-\tfrac{3\nu}{2}\log_2\log_2(1/\varepsilon)-O(1)$ for arbitrary quantum programs. This is the closest prior work. Our upper bound (Section~\ref{sec:upper}) is their unbiased randomized rounding applied to measurement effects instead of unitary channels; the differences are technical (an explicit algebraic chart $U(X)=\sqrt{I+X^2}+X$ with a finite-algebra Taylor remainder and polar-decomposition local surjectivity, chosen so that the argument can be formalized without inverse-function machinery). For the lower bound, Remark~\ref{rem:hym} shows that a universal programmable detector for $\mathcal{F}(r)$ at error $\delta$ yields a programmable processor, with the same program register, for the $q$-dimensional unitary family $\{\sum_j z_jP_j:P\in\mathcal{F}(r)\}$ at half-diamond error $2m\delta$, so that Theorem~1 of~\cite{hym26} already implies $D\ge c\,\delta^{-q/2}\,(\log(1/\delta))^{-3q/2}$. Theorem~\ref{thm:projective}(a) removes the logarithmic factor, giving the two-sided $\Theta(\delta^{-q/2})$ law. It does so by a different argument: a one-use trace-packing inequality (Theorem~\ref{thm:one_use}) fed by an explicit Heisenberg-limited decoder (Section~\ref{sec:lower}).
+  \item \textbf{P\'erez-Garc\'ia~\cite{pg06} and D'Ariano and Perinotti~\cite{dp05}.} For complete rank-1 measurements, the deterministic net of~\cite{dp05} gives exponent $d(d-1)$ in general and a separate construction gives exponent $1$ for qubits. P\'erez-Garc\'ia obtained lower exponents $(d-1)/2$ in general and $1$ for qubits. Theorem~\ref{thm:pg} gives the exact exponent $d(d-1)/2$.
+
+  It is useful to separate the packing estimate from the detector hypothesis in Theorem~1 of~\cite{pg06}. For the $d$-outcome devices covered there, the stated bound is $D\ge A/d$ for a packing of $A$ pure states. The error in~\cite{pg06} is twice our total variation error. Thus the required separation in the distance $\sqrt{1-\abs{\langle\phi|\varphi\rangle}^2}$ is greater than $a=\sqrt{16d\delta}$. For $d\ge2$ and $0<a<1$, a ball of radius $a$ has normalized volume $a^{2(d-1)}$, since the squared overlap with a fixed ray has the $\mathrm{Beta}(1,d-1)$ distribution under Haar measure. The balls around a maximal separated set cover the space, so $A\ge a^{-2(d-1)}$. This gives exponent $d-1$ under the cited theorem's hypotheses. When $d>2$, programming a binary rank-one test does not supply the other $d-1$ labelled outcomes of a complete basis measurement. We therefore make no inference from that theorem to binary detectors in those dimensions. Our lower bounds use Theorem~\ref{thm:one_use} below.
+
+\end{itemize}
+
+Theorem~\ref{thm:pg} also transfers the lower bound $D=\Omega(\delta^{-d(d-1)/2})$ to all $d$-outcome POVMs on $\C^d$. For general POVMs with $m\ge 3$ outcomes, however, mixtures of projective measurements on $\C^d$ do not reach all POVMs, already for a qubit~\cite{ogwa17}, while enlarging the space to $\C^{d^2}$ by Naimark extension~\cite{dp05} changes the parameter count; the exact exponent for arbitrary POVMs with $m\ge 3$ outcomes remains open.
+
+\section{Setup, Quantifiers, and Effect Closeness}\label{sec:setup}
+
+Let $\mathcal{L}(\C^n)$ denote the space of $n\times n$ complex matrices, equipped with the operator norm $\norm{A}_\op\coloneqq \sup_{\norm{v}_2=1}\norm{Av}_2$ and the Frobenius (Hilbert--Schmidt) norm $\norm{A}_F\coloneqq \sqrt{\tr(A^\dagger A)}$. For a joint matrix $T\in\mathcal{L}(\C^d\otimes\C^D)$ and a program state $\sigma\in\mathcal{D}(\C^D)$, define the \emph{induced system effect} $E = \tr_P[T(I_d\otimes\sigma)]\in\mathcal{L}(\C^d)$ entrywise by
+\[
+ E_{ab} = \sum_{x,y=1}^D T_{(a,x),(b,y)}\,\sigma_{yx},
+\]
+so that $\tr(T(\rho\otimes\sigma)) = \tr(E\rho)$ for every $\rho\in\mathcal{L}(\C^d)$. If $\{T_j\}_{j=1}^m$ is a POVM on $\C^d\otimes\C^D$ and $\sigma\in\mathcal{D}(\C^D)$, then the induced effects $E_j\coloneqq \tr_P[T_j(I_d\otimes\sigma)]$ form an $m$-outcome POVM on $\C^d$.
+
+\begin{remark}[Quantifiers and distance conventions]\label{rem:quantifiers}
+In~\cite{ysm25} (arXiv:2401.10137v3, Eq.~(145)), the error functional is printed with an infimum over targets beside the words ``worst-case''. We read it as a supremum: an infimum over targets would let a fixed $D=1$ apparatus hardwired to one projector score zero error. Definition~\ref{def:universal} enforces the uniform worst-case quantifier: one fixed POVM $T$ must accommodate \emph{every} target $M\in\mathcal{M}$ via some program $\sigma_M$, uniformly over \emph{all} input states $\rho\in\mathcal{D}(\C^d)$. Two further conventions of~\cite{ysm25} differ from ours. Their symbols $(D,d)$ correspond to our system dimension $d$ and projector rank $k$. We reserve $D$ for the program dimension. Their cost (Eq.~(144)) is the logarithm of the dimension of the span of the program supports. Restricting the detector to this span makes the optimal costs coincide. Finally, scaling $\delta$ by $2$ (as in~\cite{pg06}) multiplies $c,C$ by $2^{\pm q/2}$ without altering the exponent.
+\end{remark}
+
+\begin{lemma}[Parameter-dimension identities]\label{lem:paramdim}
+Let $d,m\in\N$ and $r:\{1,\dots,m\}\to\N$ satisfy $\sum_{j=1}^m r_j = d$. Then:
+\begin{enumerate}
+  \item[\emph{(i)}] $q(d,r) \coloneqq d^2 - \sum_{j=1}^m r_j^2 = \sum_{i\ne j} r_i r_j = 2\sum_{i<j} r_i r_j$ is an even nonnegative integer.
+  \item[\emph{(ii)}] For binary ranks $(k,d-k)$ ($k\le d$), $q(d,(k,d-k)) = 2k(d-k)$.
+  \item[\emph{(iii)}] For complete rank-1 bases ($m=d$, $r_j\equiv 1$), $q(d,(1,\dots,1)) = d(d-1)$.
+  \item[\emph{(iv)}] For all $0\le k\le d$, $k(d-k)\le \lfloor d^2/4\rfloor$, with equality at $k=\lfloor d/2\rfloor$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Expanding $d^2=(\sum_j r_j)^2 = \sum_j r_j^2 + \sum_{i\ne j} r_i r_j$ yields~(i) by pairing $(i,j)$ with $(j,i)$. Parts~(ii) and~(iii) are direct substitutions. For~(iv), $4k(d-k) = d^2 - (d-2k)^2\le d^2$, giving $k(d-k)\le\lfloor d^2/4\rfloor$; checking even ($d=2t$) and odd ($d=2t+1$) separately confirms equality at $k=\lfloor d/2\rfloor$.
+\end{proof}
+
+\begin{lemma}[Effect operator-norm closeness]\label{lem:effect_op}
+Suppose $\{E_j\}_{j=1}^m$ and $\{P_j\}_{j=1}^m$ are POVMs on $\C^d$ such that $\tfrac12\sum_{j=1}^m \abs{\tr(E_j\rho)-\tr(P_j\rho)}\le\delta$ for every density matrix $\rho\in\mathcal{D}(\C^d)$, where $\delta\ge 0$. Then for every outcome $j\in\{1,\dots,m\}$,
+\[
+ \norm{E_j - P_j}_\op \le \delta.
+\]
+\end{lemma}
+\begin{proof}
+The hypothesis is equivalent to the same bound on pure states. Indeed, write $\rho=\sum_i p_i\ketbra{v_i}$ by spectral decomposition. Linearity of both outcome distributions and convexity of total variation bound the error by $\sum_i p_i\delta=\delta$. Conversely, every pure state is a density matrix.
+
+Fix $j$ and any unit vector $v\in\C^d$, and let $\Delta_i \coloneqq \bra{v}(E_i-P_i)\ket{v}\in\R$. Because $\sum_{i=1}^m E_i = \sum_{i=1}^m P_i = I_d$, we have $\sum_{i=1}^m \Delta_i = 0$, hence $\Delta_j = -\sum_{i\ne j}\Delta_i$. By the triangle inequality,
+\[
+ 2\abs{\Delta_j} = \abs{\Delta_j} + \left\lvert\sum_{i\ne j}\Delta_i\right\rvert \le \sum_{i=1}^m \abs{\Delta_i} \le 2\delta,
+\]
+so $\abs{\bra{v}(E_j-P_j)\ket{v}}\le\delta$ for all unit vectors $v$. Since $E_j-P_j$ is Hermitian, its operator norm equals its numerical radius $\sup_{\norm{v}_2=1}\abs{\bra{v}(E_j-P_j)\ket{v}}\le\delta$ (verified via spectral decomposition in \code{ProgMeas.hermitian\_norm\_sq\_le}).
+\end{proof}
+
+\section{Coherent Query Dilation and the One-Use Dimension Bound}\label{sec:dilation}
+
+The key obstacle in proving lower bounds on programmable \emph{measurements} is that a detector produces classical outcomes rather than a quantum output state. Here we convert the mathematical description of any fixed detector $T$ into a fixed unitary gate $W$ that approximates a phase-kickback unitary $U_P$ while returning the program register nearly undisturbed, allowing coherent reuse across an arbitrary $s$-query adaptive quantum circuit.
+
+\begin{lemma}[Explicit Naimark phase-kickback dilation]\label{lem:dilation}
+Let $T=(T_1,\dots,T_m)$ be any $m$-outcome POVM on $\C^n$ ($m\ge 1$), and let $z=(z_1,\dots,z_m)\in\C^m$ satisfy $\abs{z_j}=1$ for all $j$. Then there exists a fixed unitary matrix $W\in\U(\C^n\otimes\C^m)$ whose $0$-ancilla compression equals $\sum_{j=1}^m z_j T_j$; that is, for all $a,b\in\{1,\dots,n\}$,
+\[
+ W_{(a,0),(b,0)} = \left(\sum_{j=1}^m z_j T_j\right)_{ab}.
+\]
+\end{lemma}
+\begin{proof}
+Define the block-column map $V:\C^n\to\C^n\otimes\C^m$ by $V\ket{v} = \sum_{j=1}^m (\sqrt{T_j}\ket{v})\otimes\ket{j}$, where $\sqrt{T_j}$ is the unique positive semidefinite square root of $T_j$. Then $V^\dagger V = \sum_{j=1}^m T_j = I_n$, so the columns of $V$ are orthonormal. Extending these $n$ orthonormal columns via an orthonormal basis of their orthogonal complement in $\C^n\otimes\C^m$ (Stinespring--Naimark dilation~\cite{sti55,wat18}) yields a unitary $U_{\mathrm{dil}}\in\U(\C^n\otimes\C^m)$ satisfying $U_{\mathrm{dil}}(\ket{v}\otimes\ket{0}) = V\ket{v}$. Setting
+\[
+ W \coloneqq U_{\mathrm{dil}}^\dagger \Bigl(I_n \otimes \operatorname{diag}(z_1,\dots,z_m)\Bigr) U_{\mathrm{dil}}
+\]
+gives a unitary on $\C^n\otimes\C^m$ whose $(0,0)$-ancilla block is $V^\dagger(I_n\otimes\operatorname{diag}(z))V = \sum_{j=1}^m z_j \sqrt{T_j}\sqrt{T_j} = \sum_{j=1}^m z_j T_j$.
+\end{proof}
+
+Applying Lemma~\ref{lem:dilation} to the joint POVM $T$ on $\C^d\otimes\C^D$ yields a single fixed unitary $W\in\U(\C^d\otimes\C^D\otimes\C^m)$ depending only on $T$ and the chosen phase tuple $z$. For any target projective measurement $P=(P_1,\dots,P_m)\in\mathcal{F}(r)$, define the ideal phase-kickback unitary
+\[
+ U_P \coloneqq \sum_{j=1}^m z_j P_j \in \U(\C^d).
+\]
+For any (possibly mixed) program density matrix $\sigma\in\mathcal{D}(\C^D)$, spectral decomposition $\sigma = \sum_{k=1}^D \lambda_k \ketbra{u_k}$ yields a canonical purification $\ket{\psi_\sigma} = \sum_{k=1}^D \sqrt{\lambda_k}\,\ket{u_k}\otimes\ket{k}\in\C^D\otimes\C^D$ with $\norm{\psi_\sigma}_2=1$ and $\tr_2(\ketbra{\psi_\sigma})=\sigma$. Let $J_\sigma:\C^d\to\C^d\otimes\C^D\otimes\C^m\otimes\C^D$ be the isometry adjoining the initialized $0$-ancilla and $\ket{\psi_\sigma}$, i.e., $J_\sigma\ket{v} = \ket{v}\otimes\ket{\psi_\sigma}_{PK}\otimes\ket{0}_A$ (reordering factors implicitly), and let $W_{\mathrm{act}} \coloneqq W_{SPA}\otimes I_K$ act trivially on the untouched purifying register $K$.
+
+\begin{lemma}[Single-query coherent error with program return]\label{lem:query_err}
+Under the notation above, if $T$ with program $\sigma\in\mathcal{D}(\C^D)$ approximates $P\in\mathcal{F}(r)$ within worst-case total variation error $\delta\ge 0$, then for every vector $v\in\C^d$ (and hence also upon tensoring with any spectator register $R$),
+\[
+ \norm{W_{\mathrm{act}}(J_\sigma v) - J_\sigma(U_P v)}_2 \le \sqrt{2m\delta}\,\norm{v}_2.
+\]
+\end{lemma}
+\begin{proof}
+Because $W_{\mathrm{act}}$, $J_\sigma$, and $U_P$ are isometries, expanding the squared norm gives
+\[
+ \norm{W_{\mathrm{act}}J_\sigma v - J_\sigma U_P v}_2^2
+ = 2\norm{v}_2^2 - 2\re\,\langle J_\sigma U_P v,\, W_{\mathrm{act}}J_\sigma v\rangle.
+\]
+By Lemma~\ref{lem:dilation} and the purification identity $\tr_K\ketbra{\psi_\sigma}=\sigma$,
+\[
+ \langle J_\sigma U_P v,\, W_{\mathrm{act}}J_\sigma v\rangle
+ = \left\langle U_P v,\; \Bigl(\sum_{j=1}^m z_j E_j\Bigr) v\right\rangle
+ = \norm{v}_2^2 + \sum_{j=1}^m z_j\,\langle U_P v,\, (E_j - P_j)v\rangle,
+\]
+using $\sum_j z_j P_j = U_P$ and $U_P^\dagger U_P = I_d$. By Cauchy--Schwarz and Lemma~\ref{lem:effect_op}, each term satisfies $\abs{z_j\,\langle U_P v,(E_j-P_j)v\rangle}\le \norm{U_P v}_2\norm{(E_j-P_j)v}_2\le \delta\norm{v}_2^2$. Summing over $j=1,\dots,m$ yields $\norm{W_{\mathrm{act}}J_\sigma v - J_\sigma U_P v}_2^2\le 2m\delta\norm{v}_2^2$. Because $W_{\mathrm{act}}$ and $U_P$ act identically on each coordinate of an arbitrary spectator register $R$, summing the squared norm over $r\in R$ preserves the exact constant $\sqrt{2m\delta}$.
+\end{proof}
+
+In a coherent $s$-query circuit let $H_t=\C^{R_t}\otimes\C^d$ for $0\le t\le s$. The first factor is a finite workspace and the second is the query register. Start with a unit vector $\psi^{(0)}_{\mathrm{ideal}}=\psi_{\mathrm{init}}\in H_0$. Each oracle call is followed by an isometry $K_t:H_t\to H_{t+1}$, which can store outcomes coherently and prepare the next query conditional on the history. Thus
+\[
+ \psi^{(t+1)}_{\mathrm{ideal}}(U)=K_t(I_{R_t}\otimes U)\psi^{(t)}_{\mathrm{ideal}}(U)
+ \qquad (0\le t<s).
+\]
+A final isometry $K_{\mathrm{end}}:H_s\to\C^{\mathrm{Out}}\otimes\C^{\mathrm{Rem}}$ gives
+\[
+ p_{\mathrm{ideal}}(U;o) \coloneqq \sum_{r\in\mathrm{Rem}} \abs{(K_{\mathrm{end}}\psi^{(s)}_{\mathrm{ideal}}(U))_{(o,r)}}^2.
+\]
+In the real circuit, adjoin the program, ancilla and purifying registers once, using $J_\sigma$. Suppress identity factors on spectators, so that $W_{\mathrm{act}}$ leaves the workspace unchanged and the circuit isometries leave the auxiliary registers unchanged. Then
+\[
+ \psi^{(0)}_{\mathrm{real}}=J_\sigma\psi_{\mathrm{init}},\qquad
+ \psi^{(t+1)}_{\mathrm{real}}=K_t W_{\mathrm{act}}\psi^{(t)}_{\mathrm{real}}.
+\]
+The probability $p_{\mathrm{real}}(W,\psi_\sigma;o)$ sums the squared final amplitudes over $\mathrm{Rem}$ and all auxiliary registers.
+
+\begin{proposition}[Coherent $s$-query telescoping and induced program POVM]\label{prop:circuit}
+Let $C$ be any $s$-query circuit on $\C^d$.
+\begin{enumerate}
+  \item[\emph{(a)}] \emph{Telescoping drift.} Under the hypotheses of Lemma~\ref{lem:query_err}, for every acceptance subset $S\subseteq\mathrm{Out}$,
+  \[
+   \left\lvert \sum_{o\in S} p_{\mathrm{real}}(W,\psi_\sigma;o) - \sum_{o\in S} p_{\mathrm{ideal}}(U_P;o)\right\rvert
+   \le 2s\sqrt{2m\delta}.
+  \]
+  \item[\emph{(b)}] \emph{Induced program POVM.} For any fixed unitary $W\in\U(\C^d\otimes\C^D\otimes\C^m)$, there exists a single fixed POVM $\{F_o\}_{o\in\mathrm{Out}}$ on $\C^D$ (independent of $\sigma$ and $\psi_\sigma$) such that for every density matrix $\sigma\in\mathcal{D}(\C^D)$ and every purification $\psi_\sigma$ of $\sigma$,
+  \[
+   p_{\mathrm{real}}(W,\psi_\sigma;o) = \tr(F_o\sigma) \qquad \forall\, o\in\mathrm{Out}.
+  \]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For~(a), set $e_t=\psi^{(t)}_{\mathrm{real}}-J_\sigma\psi^{(t)}_{\mathrm{ideal}}(U_P)$. We have $e_0=0$. Since adjoining the auxiliary registers commutes with the circuit isometries,
+\[
+ e_{t+1}=K_t W_{\mathrm{act}} e_t
+  +K_t\bigl(W_{\mathrm{act}}J_\sigma-J_\sigma U_P\bigr)\psi^{(t)}_{\mathrm{ideal}}(U_P).
+\]
+The first term has norm $\norm{e_t}_2$. In the second, the ideal state is a unit vector in $H_t$, with the workspace as spectator, so Lemma~\ref{lem:query_err} bounds its contribution by $\sqrt{2m\delta}$. Induction gives $\norm{e_s}_2\le s\sqrt{2m\delta}$. The final isometry preserves this bound. For unit vectors $u,v$ and a coordinate subset $B$, Cauchy--Schwarz gives $\abs{\sum_{b\in B}(\abs{u_b}^2-\abs{v_b}^2)}\le 2\norm{u-v}_2$ (\code{ProgMeas.subset\_prob\_diff\_le}). Take $B$ to include all coordinates whose outcome lies in $S$.
+
+For~(b), notice that $W_{\mathrm{act}}$ acts trivially on the purifying register $K$, so the map from $\psi_\sigma$ to the final state has the form $(K_{\mathrm{end}}\psi^{(s)}_{\mathrm{real}})_{((o,r),x,j,k)} = \sum_{x_0=1}^D L_{((o,r),x,j),\,x_0}\,(\psi_\sigma)_{(x_0,k)}$ for a single linear isometry $L:\C^D\to\C^{\mathrm{Out}\times\mathrm{Rem}\times\mathrm{Fin}\,D\times\mathrm{Fin}\,m}$ independent of $\sigma$. Partitioning the rows of $L$ by $o\in\mathrm{Out}$ into matrices $L_o$ and setting $F_o\coloneqq L_o^\dagger L_o$ gives $F_o\succeq 0$, $\sum_o F_o = L^\dagger L = I_D$, and summing $\abs{\cdot}^2$ over $(r,x,j,k)$ yields $\tr(F_o\sigma)$.
+\end{proof}
+
+Combining Proposition~\ref{prop:circuit} with an elementary trace-packing bound produces the master lower-bound inequality, completely avoiding logarithmic entropy-continuity losses.
+
+\begin{theorem}[Master one-use dimension bound]\label{thm:one_use}
+Suppose $T$ is a $D$-dimensional universal programmable detector for $\mathcal{F}(r)$ at error $\delta\ge 0$, and let $z\in\C^m$ satisfy $\abs{z_j}=1$. If an $s$-query circuit $C$ distinguishes a finite family $\{P^{(i)}\}_{i\in I}\subseteq\mathcal{F}(r)$ with ideal success probability at least $a$ on pairwise disjoint acceptance sets $\{S_i\}_{i\in I}$ (i.e., $\sum_{o\in S_i} p_{\mathrm{ideal}}(U_{P^{(i)}};o)\ge a$ for every $i\in I$), then
+\begin{equation}\label{eq:one_use}
+ \abs{I}\,\bigl(a - 2s\sqrt{2m\delta}\bigr) \le D.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $\{F_o\}$ be the fixed POVM on $\C^D$ from Proposition~\ref{prop:circuit}(b), and let $\sigma_i\in\mathcal{D}(\C^D)$ be a program state for $P^{(i)}$. For every $i\in I$, Proposition~\ref{prop:circuit}(a) gives $\sum_{o\in S_i}\tr(F_o\sigma_i) \ge a - 2s\sqrt{2m\delta}$. Because $0\preceq \sigma_i\preceq I_D$ and $F_o\succeq 0$, we have $\tr(F_o\sigma_i)\le \tr(F_o)$. Summing over $i\in I$ and using pairwise disjointness of $\{S_i\}$ gives
+\[
+ \abs{I}\,\bigl(a - 2s\sqrt{2m\delta}\bigr)
+ \le \sum_{i\in I}\sum_{o\in S_i}\tr(F_o\sigma_i)
+ \le \sum_{i\in I}\sum_{o\in S_i}\tr(F_o)
+ \le \sum_{o\in\mathrm{Out}}\tr(F_o) = \tr(I_D) = D.\qedhere
+\]
+\end{proof}
+
+\begin{remark}[What the unitary-programming bound already gives]\label{rem:hym}
+The dilation also converts a universal programmable detector into a programmable unitary processor in the sense of~\cite{hym26}, with the same program register. Let $T$ be a universal detector for $\mathcal{F}(r)$ at error $\delta$ with $q\ge 1$, fix distinct unit phases $z_1,\dots,z_m$, and let $W$ be the unitary of Lemma~\ref{lem:dilation}. The map
+\[
+ \mathcal{C}(\omega)\coloneqq\tr_{PA}\bigl[W\bigl(\omega\otimes\ketbra{0}_A\bigr)W^\dagger\bigr]
+\]
+is a fixed channel from the data and program registers to the data register. For a target $P$ with program $\sigma$ and induced effects $E_j$, put $G\coloneqq\sum_j z_jE_j$. The identity in the proof of Lemma~\ref{lem:query_err} reads $J_\sigma^\dagger W_{\mathrm{act}}J_\sigma=G$, so $G$ is a contraction, $\norm{G-U_P}_\op\le m\delta$ by Lemma~\ref{lem:effect_op}, and $W_{\mathrm{act}}J_\sigma=J_\sigma G+R$ with $J_\sigma^\dagger R=0$. Tracing out the program, ancilla, and purifying registers, the cross terms vanish and
+\[
+ \mathcal{C}(\rho\otimes\sigma)=G\rho G^\dagger+\Phi(\rho),
+\]
+where $\Phi$ is completely positive with $\Phi^\dagger(I)=I-G^\dagger G$. Hence, writing $\mathcal{U}_P(\rho)=U_P\rho U_P^\dagger$ and using standard properties of the diamond norm~\cite{wat18},
+\[
+ \tfrac12\norm{\mathcal{C}(\,\cdot\otimes\sigma)-\mathcal{U}_P}_\diamond
+ \le\tfrac12\bigl(2\norm{G-U_P}_\op+\norm{I-G^\dagger G}_\op\bigr)\le 2m\delta .
+\]
+The targets $\{[U_P]:P\in\mathcal{F}(r)\}$ form one conjugation orbit in $\mathrm{PU}(d)$, a compact real-analytic submanifold without boundary of dimension $q$. Theorem~1 of~\cite{hym26}, applied with $\nu=q$ and $\varepsilon=2m\delta$, therefore gives
+\[
+ \log_2 D\;\ge\;\tfrac{q}{2}\log_2(1/\delta)-\tfrac{3q}{2}\log_2\log_2(1/\delta)-O(1),
+\]
+that is, $D\ge c\,\delta^{-q/2}(\log(1/\delta))^{-3q/2}$ for small $\delta$. For $r=(1,d-1)$ and $z=(-1,1)$ the unitaries $U_P$ are the reflections $I-2\ketbra{\psi}$, one of the examples treated in~\cite{hym26}. The argument of this section and Section~\ref{sec:lower} removes the logarithmic factor. This remark is a comparison with the literature and is not part of the Lean formalization.
+\end{remark}
+
+\section{Self-Contained Adaptive Zoom-In Decoder and Universal Lower Bound}\label{sec:lower}
+
+To instantiate Theorem~\ref{thm:one_use} with $s = O(2^L)$ queries and $\abs{I} = (2^{L-2})^q$ distinguishable targets, one could appeal externally to the query-optimal unitary channel tomography algorithm of Haah, Kothari, O'Donnell, and Tang~\cite{hkot23} (Theorem~1.1). Instead, we build an \emph{explicit, completely self-contained} $L$-stage adaptive quantum query circuit directly on a local Cayley chart of $\mathcal{F}(r)$ that achieves Heisenberg-limited precision $O(2^{-L})$ in every coordinate simultaneously with only finite-dimensional linear algebra and Hoeffding's inequality~\cite{hoe63}. This keeps the entire lower bound independent of external tomography theorems and fully formalized in Lean~4.
+
+\subsection{Cayley chart on the complex flag manifold}
+
+Fix outcome ranks $r=(r_1,\dots,r_m)$ summing to $d$, and partition $\{1,\dots,d\}$ into consecutive blocks $B_1,\dots,B_m$ of sizes $r_1,\dots,r_m$. Let $P^{(0)}_j$ be the diagonal coordinate projector onto block $B_j$, and fix distinct $m$-th roots of unity $z_j = e^{2\pi\ii (j-1)/m}$, giving the diagonal reference unitary $U_0 = \sum_{j=1}^m z_j P^{(0)}_j$.
+
+Let $\mathcal{P}_{\mathrm{off}} \coloneqq \{(a,b): 1\le a < b\le d,\; \mathrm{block}(a)\ne\mathrm{block}(b)\}$. Then $\abs{\mathcal{P}_{\mathrm{off}}} = \sum_{i<j} r_i r_j = q/2$, so $\mathcal{C}\coloneqq \mathcal{P}_{\mathrm{off}}\times\{0,1\}$ has cardinality exactly $q$. For any coordinate vector $x\in\R^{\mathcal{C}}$, define the off-block skew-Hermitian matrix $X(x) = -X(x)^\dagger\in\mathcal{L}(\C^d)$ by placing $x_{(a,b,0)} + \ii x_{(a,b,1)}$ at entry $(a,b)$ and $-x_{(a,b,0)} + \ii x_{(a,b,1)}$ at entry $(b,a)$, with zero diagonal blocks. Because $X^\dagger = -X$, every vector satisfies $\norm{(I-X)v}_2^2 = \norm{v}_2^2 + \norm{Xv}_2^2 \ge \norm{v}_2^2$, so $I-X$ is invertible with $\norm{(I-X)^{-1}}_\op \le 1$, and the Cayley transform
+\[
+ V(x) \coloneqq (I + X(x))(I - X(x))^{-1} \in \U(\C^d)
+\]
+is unitary for every $x\in\R^{\mathcal{C}}$. Setting $P^{(x)}_j \coloneqq V(x) P^{(0)}_j V(x)^\dagger$ produces a family $P^{(x)}\in\mathcal{F}(r)$ with phase-kickback unitary $U_x \coloneqq U_{P^{(x)}} = V(x) U_0 V(x)^\dagger$.
+
+We also write $V(X)\coloneqq(I+X)(I-X)^{-1}$ for a skew-Hermitian matrix $X$. A direct finite-algebra calculation (without power series) controls the relative Cayley transform of two nearby chart points and the $N$-th power of a unitary close to the identity:
+\begin{enumerate}
+  \item For skew-Hermitian $X,Y$ with $\norm{X}_\op,\norm{Y}_\op\le M$ and $\norm{X-Y}_\op\le\varepsilon$,
+  \[
+   \norm{V(Y)^\dagger V(X) - \bigl(I + 2(X - Y)\bigr)}_\op \le 4M\varepsilon,
+   \qquad
+   \norm{V(Y)^\dagger V(X) - I}_\op \le 2\varepsilon
+  \]
+  (\code{cayley\_conj\_linear\_err} and \code{cayley\_conj\_first\_err}, respectively).
+  \item For a unitary $R$ and a matrix $A$ with $\norm{R-I}_\op\le a$, $\norm{A}_\op\le a$, and $\norm{R-(I+A)}_\op\le b$, and every integer $N\ge 0$ (\code{unitary\_pow\_linear\_err}):
+  \[
+   \norm{R^N - (I + N A)}_\op \le N b + N^2 a^2.
+  \]
+\end{enumerate}
+
+\subsection{Single-coordinate interferometric probe and adaptive zoom-in}
+
+Suppose at stage $k\in\{0,\dots,L-1\}$ we hold a current coordinate estimate $\hat{x}\in\R^{\mathcal{C}}$ satisfying $\abs{x_c - \hat{x}_c} \le r_0 / 2^k$ for every $c\in\mathcal{C}$ (initially $\hat{x}=0$ at $k=0$, where $\abs{x_c}\le r_0$). Given oracle access to $U_x$, applying the known unitaries $V(\hat{x})^\dagger$ and $U_0^\dagger$ around each oracle call yields the \emph{residual unitary}
+\[
+ W(x,\hat{x}) \coloneqq U_0^\dagger V(\hat{x})^\dagger U_x V(\hat{x})
+ = U_0^\dagger V(\hat{x})^\dagger V(x) U_0 V(x)^\dagger V(\hat{x}).
+\]
+Write $\Delta = x - \hat{x}$, so that $X(x)-X(\hat{x})=X(\Delta)$, and let $M$ bound $\norm{X(x)}_\op$ and $\norm{X(\hat{x})}_\op$ and $\varepsilon$ bound $\norm{X(\Delta)}_\op$. Since $W(x,\hat{x}) = U_0^\dagger Q\,U_0\,Q^\dagger$ with $Q=V(\hat{x})^\dagger V(x)$, item~1 above gives
+\[
+ W(x,\hat{x}) = I + A_\Delta + E,
+ \qquad
+ A_\Delta\coloneqq 2\bigl(U_0^\dagger X(\Delta) U_0 - X(\Delta)\bigr),
+\]
+with $\norm{E}_\op\le 8M\varepsilon+4\varepsilon^2$, $\norm{A_\Delta}_\op\le 4\varepsilon$, and $\norm{W(x,\hat{x})-I}_\op\le 4\varepsilon$, so item~2 applies with $a=4\varepsilon$ and $b=8M\varepsilon+4\varepsilon^2$. The diagonal entries of $U_0^\dagger X(\Delta) U_0 - X(\Delta)$ vanish, and on each off-block pair $p=(a,b)\in\mathcal{P}_{\mathrm{off}}$ its $(a,b)$-entry equals
+\[
+ \zeta_p\,\bigl(\Delta_{(p,0)} + \ii\Delta_{(p,1)}\bigr),
+ \qquad
+ \zeta_p \coloneqq \bar{z}_{\mathrm{block}(a)} z_{\mathrm{block}(b)} - 1 \ne 0,
+\]
+where $\zeta_p\ne 0$ because the $m$-th roots of unity are distinct. Let $\gamma \coloneqq \min_{p\in\mathcal{P}_{\mathrm{off}}} \abs{\zeta_p} > 0$, and choose the initial radius $r_0 \coloneqq \gamma/(1500 q)$.
+
+To amplify coordinate $c=(p,\mathrm{part})$ by a factor $N = 2^k$, prepare the two-level probe state
+\[
+ \ket{\phi_c} \coloneqq \frac{1}{\sqrt{2}}\bigl(\ket{a} + \omega_c\ket{b}\bigr),
+ \qquad
+ \omega_c \coloneqq \begin{cases}
+  \bar{\zeta}_p/\abs{\zeta_p} & (\mathrm{part}=0),\\
+  -\ii\,\bar{\zeta}_p/\abs{\zeta_p} & (\mathrm{part}=1),
+ \end{cases}
+\]
+(\code{ProgMeas.probePhase}), apply $W(x,\hat{x})^N$ (using exactly $N=2^k$ queries to $U_x$), and test whether the system is found in $\ket{a}$. To first order $\bra{a}W(x,\hat{x})^N\ket{\phi_c}=\tfrac{1}{\sqrt2}\bigl(1+2N\zeta_p\omega_c(\Delta_{(p,0)}+\ii\Delta_{(p,1)})\bigr)$, and $\re\bigl(\zeta_p\omega_c(\Delta_{(p,0)}+\ii\Delta_{(p,1)})\bigr)=\abs{\zeta_p}\Delta_c$ for both parts, so the hitting probability $p_c(x,\hat{x}) \coloneqq \abs{\bra{a}W(x,\hat{x})^{2^k}\ket{\phi_c}}^2$ satisfies (\code{ProgMeas.probe\_prob\_approx}, with the stage constants of this section)
+\[
+ \left\lvert p_c(x,\hat{x}) - \left(\frac{1}{2} + 2^{k+1}\abs{\zeta_p}(x_c - \hat{x}_c)\right)\right\rvert
+ \le \frac{\gamma r_0}{8}.
+\]
+Thus $p_c(x,\hat{x}) - \tfrac12$ cleanly reveals the sign and rough third of $x_c - \hat{x}_c$ at scale $r_0/2^k$:
+\begin{itemize}
+  \item if $x_c - \hat{x}_c > r_0 / 2^{k+1}$, then $p_c(x,\hat{x}) \ge \tfrac12 + \tfrac{7}{8}\gamma r_0$;
+  \item if $x_c - \hat{x}_c < -r_0 / 2^{k+1}$, then $p_c(x,\hat{x}) \le \tfrac12 - \tfrac{7}{8}\gamma r_0$.
+\end{itemize}
+Let $f$ be the empirical frequency of $R_k \coloneqq C_{\mathrm{rep}}(L-k)$ independent repetitions of this $2^k$-query probe (encoded coherently into the circuit's workspace via \code{appendRepeatProbe}), and normalize it to $\hat{u}\coloneqq (f-\tfrac12)/(2\abs{\zeta_p}r_0)$, an estimate of $u\coloneqq (x_c-\hat{x}_c)/(r_0/2^k)\in[-1,1]$. We shift $\hat{x}_c$ by $+r_0/2^{k+1}$, $0$, or $-r_0/2^{k+1}$ according to whether $\hat{u}>\tfrac38$, $\abs{\hat{u}}\le\tfrac38$, or $\hat{u}<-\tfrac38$ (\code{stepCoord}), keeping the estimate inside $[-r_0,r_0]$. Whenever $f$ stays within $t_0 \coloneqq \gamma r_0/8$ of $p_c(x,\hat{x})$ we have $\abs{\hat{u}-u}\le\tfrac18$, and then the updated estimate obeys $\abs{x_c - \hat{x}'_c}\le r_0/2^{k+1}$ (\code{stepCoord\_sound}). By Hoeffding's inequality~\cite{hoe63} (\code{bernoulli\_hoeffding}), each coordinate fails at stage $k$ with probability at most $2\exp(-R_k t_0^2)$. Choosing $C_{\mathrm{rep}} = \lceil (\ln(16q)+1)/t_0^2\rceil + 1$ ensures $q\cdot 2\exp(-C_{\mathrm{rep}}(L-k)t_0^2) \le \tfrac{1}{8}\,2^{-(L-k)}$.
+
+\begin{proposition}[Adaptive $L$-stage zoom-in decoder]\label{prop:decoder}
+Assume $q=q(d,r)>0$. There exist constants $r_0>0$ and $C_{\mathrm{rep}}\in\N_{>0}$ (depending only on $d,m,r$) such that for every depth $L\ge 2$, there is an $s$-query circuit $C$ with
+\[
+ s \le 1 + 2 q C_{\mathrm{rep}} 2^L
+\]
+and a family $\{P^{(i)}\}_{i\in I}\subseteq\mathcal{F}(r)$ of size $\abs{I} = (2^{L-2})^q$ with pairwise disjoint acceptance sets $\{S_i\}_{i\in I}$ such that every $i\in I$ is decoded with ideal success probability at least $3/4$.
+\end{proposition}
+\begin{proof}
+Chaining stages $k=0,\dots,L-1$ over all $q$ coordinates uses
+\[
+ s = 1 + q C_{\mathrm{rep}} \sum_{k=0}^{L-1}(L-k)2^k \le 1 + 2 q C_{\mathrm{rep}} 2^L
+\]
+queries, since $\sum_{k=0}^{L-1}(L-k)2^k = 2^{L+1}-L-2$. The initial query belongs to the one-outcome circuit \code{unitCircuit} used to start the construction. Its output carries no information. By a union bound over all $L$ stages and $q$ coordinates, the final grid index satisfies $\abs{x_c - \hat{x}_c}\le r_0/2^L$ for all $c$ with probability at least $1 - \tfrac18\sum_{k=0}^{L-1} 2^{-(L-k)} > 1 - \tfrac18 > \tfrac34$. Taking the target grid $I = \{0,\dots,2^{L-2}-1\}^{\mathcal{C}}$ with grid coordinates $x^{(i)}_c = -r_0 + (4 i_c + 2) r_0/2^L \in [-r_0,r_0]$ separates any two distinct indices by at least $4 r_0/2^L$ in some coordinate, ensuring that their $r_0/2^L$-acceptance boxes $S_i$ are pairwise disjoint.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:projective}(a) (universal lower bound)]
+If $q=0$, any universal detector still requires $D\ge 1$ since $\mathcal{D}(\C^D)$ is empty for $D=0$. Assume $q>0$, and let $r_0,C_{\mathrm{rep}}$ be as in Proposition~\ref{prop:decoder}. Set $K_q \coloneqq 1 + 2q C_{\mathrm{rep}}$, $A \coloneqq 8 K_q\sqrt{2m}$, $\delta_0 \coloneqq 1/(64 A^2)$, and $c \coloneqq \tfrac12 (16 A)^{-q}$. For any $0<\delta\le\delta_0$, we have $M_{\mathrm{real}}\coloneqq 1/(A\sqrt{\delta})\ge 8$, so $L \coloneqq \lfloor \log_2 \lfloor M_{\mathrm{real}}\rfloor\rfloor \ge 2$ satisfies $M_{\mathrm{real}}/4 \le 2^L \le M_{\mathrm{real}}$. Invoking Proposition~\ref{prop:decoder} at depth $L$ gives $s \le K_q 2^L$, hence
+\[
+ 2s\sqrt{2m\delta} \le 2 K_q 2^L \sqrt{2m\delta} = \frac{1}{4}\,2^L (A\sqrt{\delta}) \le \frac{1}{4}.
+\]
+Applying Theorem~\ref{thm:one_use} with $a=3/4$ yields
+\[
+ D \ge \abs{I}\left(\frac{3}{4} - \frac{1}{4}\right)
+ = \frac{1}{2}\left(\frac{2^L}{4}\right)^q
+ \ge \frac{1}{2}\left(\frac{M_{\mathrm{real}}}{16}\right)^q
+ = c\,\delta^{-q/2}.\qedhere
+\]
+\end{proof}
+
+\begin{remark}[Alternative tomography route]
+A shorter paper proof of Theorem~\ref{thm:projective}(a) can replace Proposition~\ref{prop:decoder} with the general unitary-channel estimation algorithm of Haah, Kothari, O'Donnell, and Tang~\cite{hkot23} (Theorem~1.1), which estimates an unknown unitary to diamond distance $3\eta$ with probability $\ge 2/3$ using $O_d(1/\eta)$ forward queries; restricting to a $6\eta$-separated grid of size $\Omega(\eta^{-q})$ on a local chart of $\mathcal{F}(r)$ and setting $\eta\asymp\sqrt{\delta}$ again feeds into Theorem~\ref{thm:one_use}. Our explicit adaptive decoder avoids importing~\cite{hkot23} as an unverified external hypothesis and renders the Lean~4 proof completely self-contained.
+\end{remark}
+
+\section{Zero-Series Upper Bound via Randomized Rounding}\label{sec:upper}
+
+To prove the matching upper bound $D\le C\delta^{-q/2}$---and to show that purely classical randomized diagonal programs suffice---we cover the compact flag manifold $\mathcal{F}(r)$ by finitely many smooth coordinate cubes and apply independent coordinatewise randomized rounding, which cancels first-order Taylor errors in expectation so that the averaged measurement has operator error quadratic in the mesh spacing $h$. To avoid infinite power series and abstract manifold theorems, we use the explicit algebraic unitary chart
+\[
+ U(X) \coloneqq \sqrt{I_d + X^2} + X
+\]
+for skew-Hermitian $X\in\mathcal{L}(\C^d)$ with $\norm{X}_F\le \tfrac12$. Because $X^\dagger = -X$, the matrix $I_d + X^2 = I_d - X^\dagger X$ is Hermitian with eigenvalues in $[\tfrac34,1]$, so its positive square root $S(X)=\sqrt{I_d+X^2}$ commutes with $X$ and satisfies $U(X)^\dagger U(X) = (S(X)-X)(S(X)+X) = S(X)^2 - X^2 = I_d$.
+
+\begin{lemma}[Exact second-order Sylvester Taylor expansion]\label{lem:taylor}
+Let $X,\Delta\in\mathcal{L}(\C^d)$ be skew-Hermitian with $\norm{X}_F\le \tfrac14$ and $\norm{\Delta}_F\le \tfrac14$, and let $S_0 \coloneqq \sqrt{I_d+X^2}$. The Sylvester operator $A\mapsto S_0 A + A S_0$ is invertible with $\norm{\mathcal{S}_{S_0}^{-1}(B)}_F \le \norm{B}_F$ (since all eigenvalues of $S_0$ are $\ge\tfrac12$). Setting $L_X(\Delta) \coloneqq \Delta + \mathcal{S}_{S_0}^{-1}(X\Delta + \Delta X)$ defines an $\R$-linear map satisfying
+\[
+ \norm{L_X(\Delta)}_F \le 2\norm{\Delta}_F
+ \qquad\text{and}\qquad
+ \norm{U(X+\Delta) - U(X) - L_X(\Delta)}_F \le 5\norm{\Delta}_F^2.
+\]
+\end{lemma}
+\begin{proof}
+Let $S_1 \coloneqq \sqrt{I_d+(X+\Delta)^2}$ and $E \coloneqq S_1 - S_0$. Then $S_1^2 - S_0^2 = X\Delta + \Delta X + \Delta^2$ has Frobenius norm at most $(2\cdot\tfrac14 + \tfrac14)\norm{\Delta}_F \le \norm{\Delta}_F$. From $S_1 E + E S_0 = S_1^2 - S_0^2$ and $S_0,S_1\succeq \tfrac12 I_d$, taking the Frobenius inner product with $E$ gives $\norm{E}_F^2 \le \re\tr(E^\dagger(S_1 E + E S_0)) \le \norm{E}_F\norm{S_1^2-S_0^2}_F$, so $\norm{E}_F\le \norm{\Delta}_F$. Rewriting $S_0 E + E S_0 = (S_1^2 - S_0^2) - E^2 = (X\Delta + \Delta X) + (\Delta^2 - E^2)$ and applying $\mathcal{S}_{S_0}^{-1}$ gives $E = \mathcal{S}_{S_0}^{-1}(X\Delta + \Delta X) + \mathcal{S}_{S_0}^{-1}(\Delta^2 - E^2)$. Since $U(X+\Delta) - U(X) = E + \Delta$, the remainder equals $\mathcal{S}_{S_0}^{-1}(\Delta^2 - E^2)$, whose Frobenius norm is at most $\norm{\Delta}_F^2 + \norm{E}_F^2 \le 2\norm{\Delta}_F^2 \le 5\norm{\Delta}_F^2$, while $\norm{L_X(\Delta)}_F \le \norm{\Delta}_F + 2\norm{X}_F\norm{\Delta}_F \le \tfrac32\norm{\Delta}_F\le 2\norm{\Delta}_F$.
+\end{proof}
+
+\begin{proposition}[Explicit polar local surjectivity and finite atlas]\label{prop:atlas}
+Let $\eta_0 \coloneqq (500m+1)^{-1}$.
+\begin{enumerate}
+  \item[\emph{(a)}] \emph{Local chart surjectivity.} Every $P\in\mathcal{F}(r)$ satisfying $\norm{P_j - P^{(0)}_j}_F \le \eta_0$ for all $j$ can be written as $P_j = U(X(x)) P^{(0)}_j U(X(x))^\dagger$ for an explicit off-block coordinate vector $x\in\R^{\mathcal{C}}$ with $\norm{X(x)}_F \le \tfrac18$ (hence $\abs{x_c}\le\tfrac18$ for all $c\in\mathcal{C}$).
+  \item[\emph{(b)}] \emph{Compact finite atlas.} There exist a finite integer $M\ge 1$ and unitaries $U_1,\dots,U_M\in\U(\C^d)$ such that every $P\in\mathcal{F}(r)$ has some chart index $a\in\{1,\dots,M\}$ and coordinates $x\in[-\tfrac18,\tfrac18]^{\mathcal{C}}$ with $\norm{X(x)}_F\le\tfrac18$ satisfying
+  \[
+   P_j = U_a U(X(x)) P^{(0)}_j U(X(x))^\dagger U_a^\dagger \qquad \forall\, j\in\{1,\dots,m\}.
+  \]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For~(a), form the intertwiner $A \coloneqq \sum_{j=1}^m P_j P^{(0)}_j$, which obeys $P_j A = A P^{(0)}_j$ and $\norm{A-I_d}_F \le m\eta_0 \le \tfrac{1}{500}$. Its polar unitary $W \coloneqq A(A^\dagger A)^{-1/2}$ satisfies $W P^{(0)}_j W^\dagger = P_j$ and $\norm{W-I_d}_F \le \tfrac{1}{60}$. To remove the block-diagonal unitary gauge, extract the block-diagonal part $B \coloneqq \sum_{j=1}^m P^{(0)}_j W P^{(0)}_j$ and form its polar factor $Z \coloneqq B(B^\dagger B)^{-1/2}$, which commutes with every $P^{(0)}_j$. Then $V \coloneqq W Z^\dagger$ still satisfies $V P^{(0)}_j V^\dagger = P_j$, is close to $I_d$, and has Hermitian positive block-diagonal part $H_0 = \sum_j P^{(0)}_j V P^{(0)}_j$. Decomposing $V = H + X$ into Hermitian and skew-Hermitian parts shows $X = (V-V^\dagger)/2$ is purely off-block (its diagonal blocks vanish because $H_0$ is Hermitian) with $\norm{X}_F \le \tfrac18$, and $H^2 = I_d + X^2$ with $H\succ 0$. By uniqueness of the positive square root (\code{matSqrt\_unique}), $H = \sqrt{I_d+X^2}$ and hence $V = U(X)$ (\code{local\_chart\_surjective}).
+
+For~(b), $\mathcal{F}(r)$ is a closed bounded subset of $(\mathcal{L}(\C^d))^m$ and hence compact (\code{isCompact\_isProjMeas}). Every $P\in\mathcal{F}(r)$ is unitarily conjugate to $P^{(0)}$ by \code{projMeas\_unitary\_conj}. Pulling back the open Frobenius ball of radius $\eta_0$ around $P^{(0)}$ by each such unitary gives an open cover of $\mathcal{F}(r)$, from which compactness yields a finite subcover $U_1,\dots,U_M$ (\code{projMeas\_finite\_atlas}).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:projective}(b) (universal upper bound)]
+Fix a finite atlas $U_1,\dots,U_M$ from Proposition~\ref{prop:atlas}(b). Given $\delta\in(0,1]$, set
+\[
+ N \coloneqq \max\!\left(1,\; \left\lceil \frac{\sqrt{21 m q} + \sqrt{2q}}{\sqrt{\delta}} \right\rceil\right),
+ \qquad
+ h \coloneqq \frac{1}{4N}.
+\]
+In each of the $M$ charts, place the uniform grid of $(N+1)^q$ vertices $\{-\tfrac18 + k_c h : k_c\in\{0,\dots,N\}\}_{c\in\mathcal{C}}$ on $[-\tfrac18,\tfrac18]^{\mathcal{C}}$. Let $D \coloneqq M(N+1)^q$. Because $N\le (\sqrt{21mq}+\sqrt{2q})/\sqrt{\delta}+1$, setting $K \coloneqq \sqrt{21mq}+\sqrt{2q}+2$ and $C \coloneqq M K^q$ gives $D\delta^{q/2} = M((N+1)\sqrt{\delta})^q \le C$.
+
+Attach to each grid label $p=(a,k)\in \{1,\dots,M\}\times\{0,\dots,N\}^{\mathcal{C}}$ the valid projective measurement $P^{(p)}_j \coloneqq U_a U(X(x^{(k)})) P^{(0)}_j U(X(x^{(k)}))^\dagger U_a^\dagger$ (whenever $\norm{X(x^{(k)})}_F\le\tfrac12$, else $P^{(0)}$), and define the fixed block-diagonal POVM on $\C^d\otimes\C^D$ by
+\[
+ T_j \coloneqq \sum_{p=1}^D P^{(p)}_j \otimes \ketbra{p}.
+\]
+Now let $P\in\mathcal{F}(r)$ be any target. Proposition~\ref{prop:atlas}(b) supplies a chart $a$ and $x\in[-\tfrac18,\tfrac18]^{\mathcal{C}}$ with $\norm{X(x)}_F\le\tfrac18$ representing $P$. Each coordinate lies in a grid interval $[-\tfrac18+k_c h,\, -\tfrac18+(k_c+1)h]$ as $x_c = -\tfrac18 + (k_c + \theta_c)h$ with $\theta_c\in[0,1]$. Define the independent product rounding weights over the $2^q$ corners $b\in\{0,1\}^{\mathcal{C}}$ of this cell:
+\[
+ w_b \coloneqq \prod_{c\in\mathcal{C}} \bigl(b_c\theta_c + (1-b_c)(1-\theta_c)\bigr) \ge 0,
+ \qquad
+ \sum_{b} w_b = 1,
+\]
+and let $\sigma_P \coloneqq \sum_b w_b\,\ketbra{(a,k+b)}\in\mathcal{D}(\C^D)$ be the corresponding classical diagonal program state; the formal statement \code{universal\_classical\_upper\_bound} records that every program state of this detector is diagonal (\code{IsClassicalState}). Each corner offset $\Delta^{(b)} = x^{(k+b)} - x$ satisfies $\abs{\Delta^{(b)}_c}\le h$, so $\norm{X(\Delta^{(b)})}_F \le \sqrt{2q}\,h \le \tfrac14$ and hence $\norm{X(x^{(k+b)})}_F \le \tfrac18 + \tfrac14 < \tfrac12$. Crucially, the mean offset vanishes identically: $\sum_b w_b \Delta^{(b)} = 0$, so by $\R$-linearity $\sum_b w_b X(\Delta^{(b)}) = 0$ and $\sum_b w_b L_{X(x)}(X(\Delta^{(b)})) = 0$.
+
+Expanding $U(X(x+\Delta^{(b)})) = U_x + L_b + R_b$ via Lemma~\ref{lem:taylor} (with $\norm{L_b}_F\le 2\sqrt{2q}\,h$ and $\norm{R_b}_F\le 10 q h^2$), conjugating $P^{(0)}_j$, and averaging against $w_b$ cancels both first-order cross terms $L_b P^{(0)}_j U_x^\dagger$ and $U_x P^{(0)}_j L_b^\dagger$ identically. Collecting the remaining quadratic terms (using $\norm{P^{(0)}_j}_\op\le 1$ and unitary invariance of $\norm{\cdot}_F$) yields (\code{chart\_rounding\_frob\_bound})
+\[
+ \norm{E_j - P_j}_F
+ = \left\lVert \sum_b w_b P^{(a,k+b)}_j - P_j \right\rVert_F
+ \le 42 q h^2.
+\]
+Finally, for every state $\rho\in\mathcal{D}(\C^d)$, $\abs{\tr((E_j-P_j)\rho)}\le \norm{E_j-P_j}_F$ (\code{trace\_mul\_state\_le\_frob}), so
+\[
+ \frac{1}{2}\sum_{j=1}^m \abs{\tr(T_j(\rho\otimes\sigma_P)) - \tr(P_j\rho)}
+ \le \frac{1}{2}\cdot m \cdot 42 q h^2
+ = 21 m q h^2
+ = \frac{21 m q}{16 N^2} \le \delta.\qedhere
+\]
+\end{proof}
+
+\section{Consequences for Binary Measurements and Complete Bases}\label{sec:consequences}
+
+\begin{proof}[Proof of Theorems~\ref{thm:ysm} and~\ref{thm:pg}]
+For Theorem~\ref{thm:ysm}, apply Theorem~\ref{thm:projective} with $m=2$ and $r=(k,d-k)$. By Lemma~\ref{lem:paramdim}(ii), $q = 2k(d-k)$, so $(\sqrt{\delta})^q = \delta^{k(d-k)}$, yielding $D_*(\delta)=\Theta(\delta^{-k(d-k)})$. For Theorem~\ref{thm:pg}, apply Theorem~\ref{thm:projective} with $m=d$ and $r=(1,\dots,1)$. By Lemma~\ref{lem:paramdim}(iii), $q = d(d-1)$ is even, so $(\sqrt{\delta})^q = \delta^{d(d-1)/2}$, yielding $D_*(\delta)=\Theta(\delta^{-d(d-1)/2})$.
+\end{proof}
+
+To extend from projective measurements to the full convex set $\mathcal{M}_{\mathrm{bin}}(d)$ of all two-outcome POVMs on $\C^d$, we decompose any binary effect into spectral threshold projections. This decomposition is standard; it is the one used in Appendix~F of~\cite{ysm25} for the same purpose.
+
+\begin{lemma}[Spectral threshold convex decomposition]\label{lem:convex_proj}
+Every binary POVM $M=(M_0,M_1)$ on $\C^d$ is a convex combination of at most $d+1$ binary projective measurements, one of each rank $k\in\{0,1,\dots,d\}$:
+\[
+ M_j = \sum_{k=0}^d w_k P^{(k)}_j \qquad (j\in\{0,1\}),
+\]
+where $w_k\ge 0$, $\sum_{k=0}^d w_k = 1$, and $P^{(k)}\in\mathcal{F}(k,d-k)$.
+\end{lemma}
+\begin{proof}
+Since $0\preceq M_0\preceq I_d$, diagonalize $M_0 = \sum_{i=1}^d \lambda_i \ketbra{u_i}$ with eigenvalues ordered $1\ge \lambda_1\ge\lambda_2\ge\cdots\ge\lambda_d\ge 0$. Set $\lambda_0\coloneqq 1$ and $\lambda_{d+1}\coloneqq 0$, and define $w_k\coloneqq \lambda_k - \lambda_{k+1}\ge 0$ for $k=0,\dots,d$. The weights telescope to $\sum_{k=0}^d w_k = \lambda_0 - \lambda_{d+1} = 1$. Let $P^{(k)}_0 \coloneqq \sum_{i=1}^k \ketbra{u_i}$ (rank $k$) and $P^{(k)}_1 \coloneqq I_d - P^{(k)}_0$ (rank $d-k$). For each eigenvector $u_i$, the coefficient of $\ketbra{u_i}$ in $\sum_{k=0}^d w_k P^{(k)}_0$ is $\sum_{k=i}^d (\lambda_k-\lambda_{k+1}) = \lambda_i$, proving $M_0 = \sum_{k=0}^d w_k P^{(k)}_0$ and hence also $M_1 = I_d - M_0 = \sum_{k=0}^d w_k P^{(k)}_1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:binary}]
+\emph{Upper bound.} An upper bound of this order with quantum programs is Corollary~15, Eq.~(149) of~\cite{ysm25}. The argument below is the same mixture construction, applied to the classical-program detectors of Theorem~\ref{thm:projective}(b). For each rank $k\in\{0,\dots,d\}$, Theorem~\ref{thm:projective}(b) provides a constant $C_k>0$ and, for every $\delta\in(0,1]$, a universal detector $G^{(k)}$ for $\mathcal{F}(k,d-k)$ of program dimension $D_k \le C_k \delta^{-k(d-k)} \le C_k \delta^{-\lfloor d^2/4\rfloor}$ (using Lemma~\ref{lem:paramdim}(iv) and $\delta\le 1$). Form the direct-sum detector $G_j \coloneqq \bigoplus_{k=0}^d G^{(k)}_j$ on $\C^d\otimes\C^D$ with total program dimension $D = \sum_{k=0}^d D_k \le (\sum_{k=0}^d C_k)\delta^{-\lfloor d^2/4\rfloor}$. Given any binary POVM $M\in\mathcal{M}_{\mathrm{bin}}(d)$, apply Lemma~\ref{lem:convex_proj} to write $M = \sum_{k=0}^d w_k P^{(k)}$, let $\sigma_k\in\mathcal{D}(\C^{D_k})$ be the program for $P^{(k)}$ in $G^{(k)}$, and form the block-diagonal program state $\sigma_M \coloneqq \bigoplus_{k=0}^d w_k \sigma_k \in \mathcal{D}(\C^D)$. By linearity of the partial trace and convexity of total variation distance,
+\[
+ \TV\!\big(\tr(G_\cdot(\rho\otimes\sigma_M)),\,\tr(M_\cdot\rho)\big)
+ \le \sum_{k=0}^d w_k\,\TV\!\big(\tr(G^{(k)}_\cdot(\rho\otimes\sigma_k)),\,\tr(P^{(k)}_\cdot\rho)\big)
+ \le \sum_{k=0}^d w_k \delta = \delta.
+\]
+Notice that because every $\sigma_k$ is diagonal, $\sigma_M$ is also diagonal, so classical randomized programs suffice for all binary POVMs as well (\code{binary\_povm\_classical\_upper\_bound}).
+
+\emph{Lower bound.} Every universal detector for $\mathcal{M}_{\mathrm{bin}}(d)$ is in particular a universal detector for the balanced projective subfamily $\mathcal{F}(\lfloor d/2\rfloor,\,d-\lfloor d/2\rfloor)$. By Theorem~\ref{thm:projective}(a) and Lemma~\ref{lem:paramdim}(iv), its dimension obeys $D\ge c\,\delta^{-\lfloor d^2/4\rfloor}$ for $0<\delta\le\delta_0$.
+\end{proof}
+
+\section{Discussion, Verification, and Contributions}\label{sec:verification}
+
+\subsection{Open problems and limitations}
+
+Three natural questions remain open beyond the fixed-$(d,m,r)$ asymptotic laws established here:
+\begin{enumerate}
+  \item \textbf{Joint $(d,r,\delta)$ dependence and optimal leading constants.} Our theorems prove $c(d,m,r)\,\delta^{-q/2}\le D_*(\delta)\le C(d,m,r)\,\delta^{-q/2}$ for fixed $(d,m,r)$ as $\delta\to 0$. For $q>0$ it remains to establish whether $D_*(\delta)\delta^{q/2}$ converges, to determine its limit if it exists, and to describe the scaling when $d$ varies with $\delta$.
+  \item \textbf{General $m$-outcome POVMs for $m\ge 3$.} Theorem~\ref{thm:pg} implies $D_*(\delta)=\Omega(\delta^{-d(d-1)/2})$ for all $d$-outcome POVMs on $\C^d$, and Lemma~\ref{lem:convex_proj} resolves $m=2$ completely. For $m\ge 3$, extreme POVMs need not be projective, already for a qubit (the three-outcome trine measurement is extremal), and projective measurements with classical randomness and post-processing do not simulate all POVMs~\cite{ogwa17}, while lifting to projective measurements on $\C^{d^2}$~\cite{dp05} enlarges the manifold dimension. Finding the exact exponent for all $m$-outcome POVMs ($m\ge 3$) requires characterizing the effective parameter dimension of the convex hull of extreme $m$-outcome POVMs on $\C^d$.
+  \item \textbf{Black-box (incoherent) query models.} Lemma~\ref{lem:dilation} constructs the phase-kickback unitary $W$ from the mathematical specification of the fixed detector $T$, which is valid for proving information-theoretic lower bounds on $D$ regardless of how $T$ is physically operated. Analyzing restricted models where the decoder has only classical black-box access to $T$ is a distinct operational question.
+\end{enumerate}
+
+\subsection{Scope of the Lean~4 formalization and numerical checks}
+
+The definitions and the numbered lemmas, propositions, and theorems of Sections~\ref{sec:setup}--\ref{sec:consequences} are formalized in the accompanying standalone Lean~4.24.0 package (\code{ProgMeas}, pinning Mathlib \code{v4.24.0}). The remarks, including the comparison with~\cite{hym26} in Remark~\ref{rem:hym}, and the statements about earlier work in Section~\ref{sec:related} are not formalized. Table~\ref{tab:lean} indexes the principal formal statements; the complete machine-readable mapping and full signature/location audit are supplied in \code{formal/theorems.tsv} and \code{formal/inventory.tsv}.
+
+\begin{table}[tb]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{8.4cm}l@{}}
+\toprule
+Paper statement & Lean declarations in \code{ProgMeas} & Module \\
+\midrule
+Definition~\ref{def:universal} & \code{IsUniversalProgram}, \code{IsUniversalBinaryPOVM}; classical programs: \code{IsClassicalState}, \code{IsUniversalClassicalProgram}, \code{IsUniversalClassicalBinaryPOVM} & \code{ProgMeas.Basic} \\
+Lemma~\ref{lem:paramdim} & \code{paramDim\_eq\_twice\_cross}, \code{paramDim\_binary}, \code{paramDim\_rankOne}, \code{binary\_exponent\_attained} & \code{ProgMeas.Basic} \\
+Lemma~\ref{lem:effect_op} & \code{effect\_op\_close} & \code{ProgMeas.Basic} \\
+Lemma~\ref{lem:dilation} & \code{povm\_unitary\_dilation} & \code{ProgMeas.Dilation} \\
+Lemma~\ref{lem:query_err} & \code{coherent\_query\_error} & \code{ProgMeas.Dilation} \\
+Proposition~\ref{prop:circuit} & \code{QueryCircuit.telescoping}, \code{QueryCircuit.event\_prob\_diff}, \code{QueryCircuit.induced\_program\_povm} & \code{ProgMeas.Dilation} \\
+Theorem~\ref{thm:one_use} & \code{one\_use\_dimension\_bound} & \code{ProgMeas.Dilation} \\
+Section~\ref{sec:lower} estimates & \code{cayley\_conj\_linear\_err}, \code{unitary\_pow\_linear\_err}, \code{probePhase}, \code{probe\_prob\_approx}, \code{stepCoord\_sound}, \code{bernoulli\_hoeffding} & \code{ProgMeas.LowerBound} \\
+Proposition~\ref{prop:decoder} & \code{adaptive\_decoder\_exists} & \code{ProgMeas.LowerBound} \\
+Theorem~\ref{thm:projective}(a) & \code{universal\_lower\_bound} & \code{ProgMeas.LowerBound} \\
+Lemma~\ref{lem:taylor} & \code{chartU\_taylor2} & \code{ProgMeas.UpperBound} \\
+Proposition~\ref{prop:atlas} & \code{local\_chart\_surjective}, \code{isCompact\_isProjMeas}, \code{projMeas\_finite\_atlas} & \code{ProgMeas.UpperBound} \\
+Theorem~\ref{thm:projective}(b) & \code{chart\_rounding\_frob\_bound}, \code{universal\_classical\_upper\_bound}, \code{universal\_upper\_bound} & \code{ProgMeas.UpperBound} \\
+Lemma~\ref{lem:convex_proj} & \code{binary\_povm\_convex\_proj} & \code{ProgMeas.UpperBound} \\
+Theorem~\ref{thm:binary} (bounds) & \code{binary\_povm\_classical\_upper\_bound}, \code{binary\_povm\_upper\_bound}, \code{binary\_povm\_lower\_bound} & \code{ProgMeas.UpperBound} \\
+Theorem~\ref{thm:projective} & \code{projective\_scaling}, \code{projective\_scaling\_classical} & \code{ProgMeas.Main} \\
+Theorem~\ref{thm:ysm} & \code{yoshida\_soeda\_murao\_conjecture} & \code{ProgMeas.Main} \\
+Theorem~\ref{thm:pg} & \code{perez\_garcia\_projective} & \code{ProgMeas.Main} \\
+Theorem~\ref{thm:binary} & \code{binary\_povm\_scaling}, \code{binary\_povm\_scaling\_classical} & \code{ProgMeas.Main} \\
+\bottomrule
+\end{tabular}
+\caption{Correspondence between numbered statements in this manuscript and formally verified declarations in the standalone Lean~4.24.0 package \code{ProgMeas}.}
+\label{tab:lean}
+\end{table}
+
+In the recorded direct run, the standalone verifier (\code{formal/verify.py}) compiles all 6 modules under Lean~4.24.0 using \code{--trust=0} and \code{-DwarningAsError=true}, scans the proof sources for \code{sorry}, \code{admit}, \code{axiom}, \code{native\_decide}, or \code{unsafe}, runs \code{Audit.lean} over all \LeanConstantCount{} local constants and \LeanTheoremCount{} named theorems to confirm that only Lean's three standard axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}) appear, and re-checks every local constant through Lean's kernel via \code{Lean.Environment.replay}. The script \code{check\_programmable.py} tests Naimark phase-kickback dilations and the single-query bound of Lemma~\ref{lem:query_err}, the accumulation bound of Proposition~\ref{prop:circuit}(a) across five queries that reuse one mixed three-dimensional program register with a random system unitary between calls, the per-effect Frobenius bound $42qh^2$ for randomized rounding under the chart and mesh restrictions of Section~\ref{sec:upper} (empirical midpoint slopes near $2$ for randomized rounding and $1$ for deterministic rounding in dimensions $2,3$), and exact spectral threshold decompositions of random binary POVMs to machine precision ($<3\times 10^{-15}$).
+
+Formal verification certifies the logical validity of the encoded proof terms under Lean's kernel and Mathlib~\code{v4.24.0}; it does not certify physical adequacy of the model, historical priority, or exact correspondence between informal prose and formal definitions. Readers are encouraged to inspect \code{ProgMeas/Basic.lean} and \code{ProgMeas/Main.lean} directly.
+
+\subsection{Author contributions and use of AI}
+
+Jason Adams initiated and directed the \emph{Quantum clock networks} research program, framed the programmable-measurement resource questions within the wider study of quantum reference frames and detectors, prioritized complete formal verification in Lean~4, and directed the literature comparison and preparation of a reproducible manuscript and release distribution.
+
+AI systems provided substantive research, formalization, and writing assistance, and are not authors:
+\begin{itemize}
+  \item \textbf{OpenAI ChatGPT and Codex} developed the original written mathematical deduction connecting quantum reference-frame packing arguments to universal programmable detectors (\code{studies/frontiers/PROGRAMMING.md}) and conducted the initial literature comparison identifying the connections to Yoshida, Soeda, and Murao~\cite{ysm25}, P\'erez-Garc\'ia~\cite{pg06}, and Hashimoto, Yoshida, and Murao~\cite{hym26}. After a second review, Codex aligned the circuit and effect bounds with the formal statements, clarified the scope of earlier results and the conjectured scaling, and revised the query and rounding tests.
+  \item \textbf{Google Gemini (Antigravity)} wrote the initial Lean formalization, including the adaptive Cayley-chart decoder, the Sylvester expansion and the binary POVM decomposition. It implemented the kernel replay, theorem inventory and NumPy tests. It also drafted and typeset the first manuscript and figure, compiled the bibliography and assembled the first release.
+  \item \textbf{Anthropic Claude (Fable~5.2)} independently reviewed the initial release, repeated the formal and numerical checks, and compared the manuscript with the cited sources. It contributed the reduction in Remark~\ref{rem:hym} and the packing calculation in Section~\ref{sec:related}. It revised the probe and chart estimates, corrected the bibliography, formalized the classical-program bounds and implemented the test that reuses one program across five queries.
+\end{itemize}
+
+Automated checks and AI assistance do not substitute for independent human peer review. Human verification of every mathematical argument, citation, attribution, and formal definition remains pending; see \code{AUTHORSHIP.md} for the complete disclosure record.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}
+
+\bibitem{nc97}
+M. A. Nielsen and I. L. Chuang,
+\emph{Programmable quantum gate arrays},
+\href{https://doi.org/10.1103/PhysRevLett.79.321}{Phys.\ Rev.\ Lett.\ \textbf{79}, 321--324 (1997)},
+\href{https://arxiv.org/abs/quant-ph/9703032}{arXiv:quant-ph/9703032}.
+
+\bibitem{db02}
+M. Du\v{s}ek and V. Bu\v{z}ek,
+\emph{Quantum-controlled measurement device for quantum-state discrimination},
+\href{https://doi.org/10.1103/PhysRevA.66.022112}{Phys.\ Rev.\ A \textbf{66}, 022112 (2002)},
+\href{https://arxiv.org/abs/quant-ph/0201097}{arXiv:quant-ph/0201097}.
+
+\bibitem{fdf02}
+J. Fiur\'a\v{s}ek, M. Du\v{s}ek, and R. Filip,
+\emph{Universal measurement apparatus controlled by quantum software},
+\href{https://doi.org/10.1103/PhysRevLett.89.190401}{Phys.\ Rev.\ Lett.\ \textbf{89}, 190401 (2002)},
+\href{https://arxiv.org/abs/quant-ph/0202152}{arXiv:quant-ph/0202152}.
+
+\bibitem{dp05}
+G. M. D'Ariano and P. Perinotti,
+\emph{Efficient universal programmable quantum measurements},
+\href{https://doi.org/10.1103/PhysRevLett.94.090401}{Phys.\ Rev.\ Lett.\ \textbf{94}, 090401 (2005)},
+\href{https://arxiv.org/abs/quant-ph/0410169}{arXiv:quant-ph/0410169}.
+
+\bibitem{pg06}
+D. P\'erez-Garc\'ia,
+\emph{Optimality of programmable quantum measurements},
+\href{https://doi.org/10.1103/PhysRevA.73.052315}{Phys.\ Rev.\ A \textbf{73}, 052315 (2006)},
+\href{https://arxiv.org/abs/quant-ph/0602084}{arXiv:quant-ph/0602084}.
+
+\bibitem{ih08}
+S. Ishizaka and T. Hiroshima,
+\emph{Asymptotic teleportation scheme as a universal programmable quantum processor},
+\href{https://doi.org/10.1103/PhysRevLett.101.240501}{Phys.\ Rev.\ Lett.\ \textbf{101}, 240501 (2008)},
+\href{https://arxiv.org/abs/0807.4568}{arXiv:0807.4568}.
+
+\bibitem{ms12}
+I. Marvian and R. W. Spekkens,
+\emph{An information-theoretic account of the Wigner--Araki--Yanase theorem},
+Preprint (2012),
+\href{https://arxiv.org/abs/1212.3378}{arXiv:1212.3378}.
+
+\bibitem{ogwa17}
+M. Oszmaniec, L. Guerini, P. Wittek, and A. Ac\'in,
+\emph{Simulating positive-operator-valued measures with projective measurements},
+\href{https://doi.org/10.1103/PhysRevLett.119.190501}{Phys.\ Rev.\ Lett.\ \textbf{119}, 190501 (2017)},
+\href{https://arxiv.org/abs/1609.06139}{arXiv:1609.06139}.
+
+\bibitem{cdmkj18}
+U. Chabaud, E. Diamanti, D. Markham, E. Kashefi, and A. Joux,
+\emph{Optimal quantum-programmable projective measurement with linear optics},
+\href{https://doi.org/10.1103/PhysRevA.98.062318}{Phys.\ Rev.\ A \textbf{98}, 062318 (2018)},
+\href{https://arxiv.org/abs/1805.02546}{arXiv:1805.02546}.
+
+\bibitem{kpp19}
+A. M. Kubicki, C. Palazuelos, and D. P\'erez-Garc\'ia,
+\emph{Resource quantification for the no-programming theorem},
+\href{https://doi.org/10.1103/PhysRevLett.122.080505}{Phys.\ Rev.\ Lett.\ \textbf{122}, 080505 (2019)},
+\href{https://arxiv.org/abs/1805.00756}{arXiv:1805.00756}.
+
+\bibitem{sbz19}
+M. Sedl\'ak, A. Bisio, and M. Ziman,
+\emph{Optimal probabilistic storage and retrieval of unitary channels},
+\href{https://doi.org/10.1103/PhysRevLett.122.170502}{Phys.\ Rev.\ Lett.\ \textbf{122}, 170502 (2019)},
+\href{https://arxiv.org/abs/1809.04552}{arXiv:1809.04552}.
+
+\bibitem{yrc20}
+Y. Yang, R. Renner, and G. Chiribella,
+\emph{Optimal universal programming of unitary gates},
+\href{https://doi.org/10.1103/PhysRevLett.125.210501}{Phys.\ Rev.\ Lett.\ \textbf{125}, 210501 (2020)},
+\href{https://arxiv.org/abs/2007.10363}{arXiv:2007.10363}.
+
+\bibitem{lkpp22}
+P. Lewandowska, R. Kukulski, {\L}. Pawela, and Z. Pucha{\l}a,
+\emph{Storage and retrieval of von Neumann measurements},
+\href{https://doi.org/10.1103/PhysRevA.106.052423}{Phys.\ Rev.\ A \textbf{106}, 052423 (2022)},
+\href{https://arxiv.org/abs/2204.03029}{arXiv:2204.03029}.
+
+\bibitem{hkot23}
+J. Haah, R. Kothari, R. O'Donnell, and E. Tang,
+\emph{Query-optimal estimation of unitary channels in diamond distance},
+in \emph{Proc.\ 64th IEEE Annual Symposium on Foundations of Computer Science (FOCS 2023)}, pp.~363--390,
+\href{https://doi.org/10.1109/FOCS57990.2023.00028}{doi:10.1109/FOCS57990.2023.00028},
+\href{https://arxiv.org/abs/2302.14066}{arXiv:2302.14066}.
+
+\bibitem{sgsv24}
+E. Schoute, D. Grinko, Y. Suba\c{s}{\i}, and T. Volkoff,
+\emph{Quantum programmable reflections},
+Preprint (2024),
+\href{https://arxiv.org/abs/2411.03648}{arXiv:2411.03648}.
+
+\bibitem{ysm25}
+S. Yoshida, A. Soeda, and M. Murao,
+\emph{Universal adjointation of isometry operations using conversion of quantum supermaps},
+\href{https://doi.org/10.22331/q-2025-05-20-1750}{Quantum \textbf{9}, 1750 (2025)},
+\href{https://arxiv.org/abs/2401.10137}{arXiv:2401.10137}.
+
+\bibitem{hym26}
+Y. Hashimoto, S. Yoshida, and M. Murao,
+\emph{Barycentric programming: Classical realization of programs for universal quantum processors},
+Preprint (2026),
+\href{https://arxiv.org/abs/2611.02441}{arXiv:2611.02441}.
+
+\bibitem{sti55}
+W. F. Stinespring,
+\emph{Positive functions on $C^*$-algebras},
+\href{https://doi.org/10.1090/S0002-9939-1955-0069403-4}{Proc.\ Amer.\ Math.\ Soc.\ \textbf{6}, 211--216 (1955)}.
+
+\bibitem{hoe63}
+W. Hoeffding,
+\emph{Probability inequalities for sums of bounded random variables},
+\href{https://doi.org/10.1080/01621459.1963.10500830}{J.\ Amer.\ Stat.\ Assoc.\ \textbf{58}(301), 13--30 (1963)}.
+
+\bibitem{wat18}
+J. Watrous,
+\emph{The Theory of Quantum Information},
+\href{https://doi.org/10.1017/9781316848142}{Cambridge University Press (2018)}.
+
+\end{thebibliography}
+
+\end{document}

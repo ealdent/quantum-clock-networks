@@ -1,0 +1,14 @@
+Independent preparations, one quarter-turn, three common times
+All wrong probabilities below 3e-11 before distortion
+d=  4, rank= 1, correct=0.250000000, abstain=0.750000000, wrong with distortion=0.007298148
+d=  8, rank= 2, correct=0.187500000, abstain=0.812500000, wrong with distortion=0.006610437
+d= 12, rank= 3, correct=0.159888418, abstain=0.840111582, wrong with distortion=0.012289823
+d= 48, rank= 3, correct=0.740139967, abstain=0.259860033, wrong with distortion=0.169212031
+d= 64, rank= 7, correct=0.482869950, abstain=0.517130050, wrong with distortion=0.089092711
+d=100, rank=10, correct=0.487623101, abstain=0.512376899, wrong with distortion=0.078693148
+Quadratic ladders, evaluated from the exact formula
+d=    40, rank=  2, correct=0.800088945, phase threshold=3
+d=    90, rank=  3, correct=0.862690023, phase threshold=4
+d=  1000, rank= 10, correct=0.957283054, phase threshold=11
+d= 25000, rank= 50, correct=0.991364045, phase threshold=51
+d=100000, rank=100, correct=0.995676489, phase threshold=101

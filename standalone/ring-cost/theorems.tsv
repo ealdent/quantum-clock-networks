@@ -1,0 +1,15 @@
+declaration	module	summary
+RingResult.occupation	Formal.RingResult	Exact operational occupation bound for finite ring clock synchronization
+RingResult.device	Formal.RingResult	General quantum device converse across arbitrary ancillas and channels
+RingResult.procedure	Formal.RingResult	Adaptive multi-round procedure converse
+RingResult.continuous_outcomes	Formal.RingResult	Converse extended to continuous-outcome POVMs and probability measures
+RingResult.joint_attains	Formal.RingResult	Explicit physical joint-measurement construction attaining the ring score
+RingResult.sandwich	Formal.RingResult	Sharp two-sided sandwich between operational ring cost and geometric invariant
+RingResult.three	Formal.RingResult	Exact closed-form synchronization threshold for the 3-node clock ring
+RingResult.four	Formal.RingResult	Exact closed-form synchronization threshold for the 4-node clock ring
+RingResult.five	Formal.RingResult	Exact closed-form synchronization threshold for the 5-node clock ring
+RingResult.no_optimal_sequence	Formal.RingResult	Strict separation showing no finite sequential strategy attains the joint optimum
+RingResult.operational_iff	Formal.RingResult	Complete operational equivalence characterizing achievable ring accuracy
+RingResult.six	Formal.RingSixResult	Exact synchronization threshold for the 6-node clock ring
+RingResult.six_gap	Formal.RingSixResult	Strict quantitative gap separating local and global protocols at n = 6
+RingResult.through_six	Formal.RingSixResult	Unified exact classification of clock rings for all sizes 3 ≤ n ≤ 6

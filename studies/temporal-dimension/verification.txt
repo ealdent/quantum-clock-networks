@@ -1,0 +1,210 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking Order.lean
+'ResponseOrder.sink_restrict' does not depend on any axioms
+'ResponseOrder.legal_tail' does not depend on any axioms
+'ResponseOrder.legal_iff_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResponseOrder.legal_iff_cuts' depends on axioms: [propext, Quot.sound]
+'ResponseOrder.subset_pass' does not depend on any axioms
+'ResponseOrder.legal_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResponseOrder.pass_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResponseOrder.feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResponseOrder.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResponseOrder.greedy_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResponseOrder.unique_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResponseOrder.opposite_proper' depends on axioms: [propext]
+'ResponseOrder.opposite_legal' depends on axioms: [propext, Quot.sound]
+'ResponseOrder.force_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResponseOrder.forced_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResponseOrder.effect_proper' does not depend on any axioms
+'ResponseOrder.change_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResponseOrder.prefix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResponseOrder.prefix_order_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResponseOrder.prefix_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResponseOrder.above_proper' does not depend on any axioms
+'ResponseOrder.bound_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResponseOrder.fits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResponseOrder.minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResponseOrder.threshold_force' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Feedback.lean
+'SignedFeedback.interchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFeedback.times_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFeedback.times_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFeedback.transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFeedback.total_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFeedback.total_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFeedback.total_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFeedback.grid_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFeedback.grid_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFeedback.grid_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFeedback.grid_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFeedback.grid_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFeedback.grid_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFeedback.sign_xor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFeedback.sign_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFeedback.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFeedback.fixed_outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFeedback.full_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFeedback.times_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFeedback.cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFeedback.normalization_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFeedback.gate_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFeedback.select_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFeedback.total_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedFeedback.event_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Separation.lean
+'Separation.choose_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.closure_to_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.quiet_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.segment_past' does not depend on any axioms
+'Separation.upper' depends on axioms: [propext, Quot.sound]
+'Separation.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Separation.large_quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Intervals.lean
+'IntervalClock.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalClock.upper' depends on axioms: [propext, Quot.sound]
+'IntervalClock.boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalClock.noncrossing' does not depend on any axioms
+'IntervalClock.extra_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalClock.endpoints' does not depend on any axioms
+'IntervalClock.has_reading' does not depend on any axioms
+'IntervalClock.robust_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalClock.any_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalClock.quiet_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalClock.tally_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalClock.tally_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IntervalClock.finiteMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Mobility.lean
+'Mobility.all_meet' depends on axioms: [propext, Quot.sound]
+'Mobility.cannot_cover' depends on axioms: [propext, Quot.sound]
+'Mobility.pullback' does not depend on any axioms
+'Mobility.endpoint_bound' depends on axioms: [propext, Quot.sound]
+'Mobility.no_opposite_endpoints' depends on axioms: [propext, Quot.sound]
+Checking Static.lean
+'Static.t_nil' does not depend on any axioms
+'Static.t_cons' depends on axioms: [propext]
+'Static.t_congr' depends on axioms: [propext, Quot.sound]
+'Static.t_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.t_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.t_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.t_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.unit_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.t_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.t_pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.trace_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.no_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.uniform_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.joint_settings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.static_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.envelope_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.envelope_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.sim_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.accepted_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.common_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.binary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.guaranteed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.dist_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.dist_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.mix_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.mix_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.mix_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.dist_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.split_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.binary_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Static.robust_binary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Rank.lean
+'SharedResponse.minor_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedResponse.anchored_factors' does not depend on any axioms
+'SharedResponse.anchored_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedResponse.anchored_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedResponse.anchor_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedResponse.pivot_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedResponse.all_minors_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedResponse.unique_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedResponse.common_orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedResponse.radius_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedResponse.within_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedResponse.within_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedResponse.within_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedResponse.within_unscale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedResponse.stable_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedResponse.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedResponse.comparable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedResponse.reduced_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedResponse.minor_bound_of_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedResponse.minor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedResponse.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedResponse.sharp_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedResponse.twist_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedResponse.mixed_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedResponse.contact_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SharedResponse.contact_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Balance.lean
+'ChoiBalance.signed_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiBalance.pure_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiBalance.balanced_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiBalance.upper_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiBalance.lower_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChoiBalance.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Forest.lean
+'LooseForest.terminates' depends on axioms: [propext]
+'LooseForest.insert_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LooseForest.insert_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LooseForest.cover_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LooseForest.listing_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LooseForest.has_loose' does not depend on any axioms
+'LooseForest.no_loose' depends on axioms: [propext]
+Balance.lean 6 theorems and 6 audits
+Feedback.lean 25 theorems and 25 audits
+Forest.lean 7 theorems and 7 audits
+Intervals.lean 12 theorems and 13 audits
+Mobility.lean 5 theorems and 5 audits
+Order.lean 25 theorems and 25 audits
+Rank.lean 26 theorems and 26 audits
+Separation.lean 7 theorems and 7 audits
+Static.lean 34 theorems and 34 audits
+147 theorem declarations
+Running checks.py
+Order, greedy, minimax, all forced-pair checks: 512 systems at n = 3
+Order, greedy, minimax, all forced-pair checks: 4096 systems at n = 4
+Order, greedy, minimax, all forced-pair checks: 150 systems at n = 5
+Three-site parity feedback (exact) Z = 0 or 2
+Three-site parity feedback (exact) Z = 26/27 or 28/27
+Three-site parity feedback (exact) Z = 19/20 or 21/20
+All middle-only triple orders at sizes 3 to 7 agree with peeling.
+200 random four-lab causal approximations and static filter bounds passed.
+Six sites, 10 training entries, 5 hidden. Valid ordered fits: ['CEAFBD', 'DBFAEC']
+Exact hidden coefficients: AC=5/9, BC=1/3, BE=2/5, CD=3/10, DF=18/25
+Training coefficients: AB=3/5, AD=27/50, AE=2/3, AF=3/4, BD=9/10, BF=4/5, CE=5/6, CF=5/12, DE=9/25, EF=1/2
+Transitive assignments: 720 of 32768
+n =   4, equatorial optimal success 0.2241089, full sphere 0.2000000
+n =  16, equatorial optimal success 0.1016163, full sphere 0.0588235
+n =  64, equatorial optimal success 0.0500695, full sphere 0.0153846
+n = 256, equatorial optimal success 0.0249584, full sphere 0.0038911
+Running quantum_checks.py
+480 random channels, 160 unitary. Choi balance bound passed.
+Sharp reset and transfer, dimension 2 : forward, reverse, cost [2. 0. 1.]
+Sharp reset and transfer, dimension 3 : forward, reverse, cost [3.169925 0.       1.584963]
+Sharp reset and transfer, dimension 4 : forward, reverse, cost [4. 0. 2.]
+1024 weighted graph and root families checked against direct enumeration.
+Ring count zero and cut-path count n+1 passed at n=3,...,11.
+Running equilibrium_checks.py
+Chain endpoint susceptibilities at beta=0.7
+distance  expected exponent   measured exponent      scaled coefficient ratio
+    1             2                 2.000                       1.0000
+    2             3                 3.000                       1.0000
+    3             4                 4.000                       1.0000
+    4             5                 5.000                       1.0000
+    5             6                 6.000                       1.0000
+16 complex chain coefficients checked to 1 percent.
+16 hypergraph backgrounds passed clique, reciprocity and rank tests.
+Opposite-sign diamond paths cancel for equal pins and separate for unequal pins.
+63 coefficients recovered from order-1 responses with maximum absolute error 3.2e-06.
+54 coefficients recovered from order-2 responses with maximum absolute error 4.1e-06.
+Running fronts_checks.py
+B1    4,096 binary wirings verified
+B1    952 positive chain bounds and 512 equality cases verified
+B2–B3 512 sampled probes, 512 finite grids and extremal products for d = 1,...,16 verified
+B3    midpoint error checked for d = 1,...,256

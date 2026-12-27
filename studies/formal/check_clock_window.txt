@@ -1,0 +1,4 @@
+28 levels, 372 positive gaps and 1759 strictly positive Bernstein cells
+373 grouped weights > 1.8e-9, correction bound < 1e-11
+745 signed readings with the common origin counted once
+PASS: 1078.66688 < minimum scaled span <= 1078.66689

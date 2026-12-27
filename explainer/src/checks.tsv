@@ -1,0 +1,157 @@
+study	program	pages	purpose
+phase	bound_checks	6,7,8,9	Compare the triangle scores, repeated-link estimates and further bounds on converting shared sectors.
+phase	check_certificates	4,5,10,11,12	Verify the square rank change, partial transposes, flip paths and coefficients of the angular bound.
+phase	network_checks	2,3	Compare explicit local channels and mixed fixed-number probes with the predicted path factors.
+readout	check_readout	2,3,6,7	Reconstruct all branches of the small receiver and verify the Gram witness and deficit coefficients.
+readout	check_resources	4,5,6,8	Enumerate partitions and cover obstructions, check multiplicities and evaluate the entropy bound.
+cost	ring_algebra	2,3	Check the single-leaf rank minors symbolically and classify minimum covers for rings of size 4 through 13.
+time	clock_checks	2,5,6,9,10	Compute generator nullities, phase information on small networks and loss when only some labels are kept.
+time	history_checks	3,13,14,15	Test conditional clock motion, two-program histories and gap saturation on 342 weighted paths.
+time	path_checks	7,8	Compare exact posterior variances with the path bounds as the number of copies grows.
+time	record_checks	11,12	Compare coherent sign correction to reading the excited qubit or erasing the sign, counting every trial.
+arrow	anchor_checks	31,32,33	Test a continuous arrow construction and find when every entropy increment has the intended sign.
+arrow	collective_checks	3,4,5,6,7,8,11	Compare small matrices with the collective spin reduction and test the scaling predictions at large finite sizes.
+arrow	explorer_test	13,15,17	Exercise the embedded arrow calculations over 780 field and phase settings and 48 grouped measurements in Node.
+arrow	grain_checks	25,26,27,28,29,30	Enumerate finite records and check how much arrow information survives the loss of clock labels.
+arrow	kink_checks	19,20,21,22,23,24	Compare local Ising histories, matrix elements and energy splittings, including three full parent Hamiltonians.
+arrow	resonance_checks	11,12,13	Compare the odd-resonance criterion with reduced matrices and test the optimal three-cell decision.
+arrow	thermal_checks	9,16,17	Compare finite Gibbs states, ordering costs and sampling errors for small observers.
+choice	check_clocks	2,3,4,5,6	Check rephasing, the unchanged sign observable, matching of 500 ensemble pairs and Gaussian windows.
+order	clock_checks	6,9,10,14,15	Test the bit detector, interference, layer maps and a radial restriction of the Hamiltonian.
+order	explorer_test	7,8	Exercise 264 graph, root and event combinations plus the original interface logic in Node.
+order	graph_checks	6,7,8	Enumerate rooted simple paths on all connected labelled graphs through six vertices and ring schedules through eight.
+order	hamiltonian_checks	3,4	Use exact null vectors and modular ranks to check uniqueness and two deliberately weakened controls.
+order	parity_checks	11,12,13	Test permutation and adjacency detectors. Erase an input bit and check whether the bias disappears.
+boundary	boundary_checks	3,4,6,7,8,9,11,12	Test Bell witnesses, biased cuts, marked paths, charge residues and backward wires on finite cases.
+loops	check_loops	3,4,6,8,9	Check single-use binary choices, repeated direction mixtures and gap profiles against the thresholds.
+loops	check_majority	10,11,12,19	Test perfect records, local operator bounds, majority votes, entangled witnesses and binary clock partitions.
+loops	check_readers	13,14,15,16,17,18	Evaluate coarse clocks, phase averages, projection and interpolation estimates and the two-tick limiting integral.
+loops	check_swap	5,6	Test complex input matrices, swap channels and the first normalization excess for a closed two-port ring.
+observer	address_checks	39,40,41	Compare the address Hamiltonian and its reduction on 43 labelled connected graphs.
+observer	experiments	4,5,6,7,8,10,11,12,19,20	Test unmarked supports, policy collisions, selectors and calibration against direct search.
+observer	locality_checks	22,23,24,25	Include invalid records in the physical matrices and test spectra, optimal support and a two-parent example.
+observer	records_checks	31,32,33,34,35,36,37,38	Compute wall spectra, leakage, trial bounds, redundant records and energy concentration.
+observer	stationary_checks	3,13,14,16,17,18	Recover fragment axes and test sector weights, protected algebras and masked reversals.
+feedback	alignment_checks	22,23,24,25	Enumerate orientations and diagonalize the invariant legal block. The bound outside that block remains analytic.
+feedback	ancillary_checks	28,29,30,31	Compare a cyclic process and a chain with internal programs, checking spectra and visible laws.
+feedback	branches_checks	14,15,16,17	Check signed conflict thresholds, contributing word counts and saturation of the covariance bound.
+feedback	comparator_checks	4,5,6,7,8,9	Verify complex comparison maps, the unique partition of the triangle, its policies and finite gap bounds.
+feedback	gadgets_checks	50,51,52,53,54	Use full cube spectra and path programs to check errors after reducing interaction size.
+feedback	gibbs_checks	58,59,60,61,62	Compare finite-temperature responses, four-setting tests and conditional leaf laws in two bases.
+feedback	histogram_checks	55,56,57	Check coherent spectra, cyclic count kernels and the number of program copies on chains.
+feedback	locality_checks	12,13	Check local kernel dimensions, including every nonempty two-bit support.
+feedback	orientation_checks	18,19,20,21	Check forbidden coefficients, resolved orders and the dimension of supported mixed outputs on Bell links.
+feedback	phases_checks	32,33,34,35,36	Check active table updates on loop and chain programs, their graph diameters and gap bounds.
+feedback	ports_checks	45,46,47,48,49	Check channel normalization, frame assignments, repeated terms and four two-copy contractions.
+feedback	process_checks	10,11	Compare all eight game settings and 80 random instrument pairs. Joining copies breaks normalization.
+feedback	response_checks	37,38,39,40,41,42,43,44	Compare response limits for two spins and the effects of rare root choices on compressed programs.
+dimension	checks	3,4,5,11,13,14,15,16,31,32,33,34,35	Compare exact order search and deletion, parity feedback, static filters and reconstruction of hidden correlations.
+dimension	quantum_checks	17,18,19,20	Test channel balance, directed resets and direct forest enumeration against the matrix formulas.
+dimension	equilibrium_checks	23,24,25,26,27	Check field exponents and interference along paths, reciprocity, rank and recovery of interaction coefficients.
+dimension	fronts_checks	28,29,30	Enumerate two-copy binary wirings, finite chains, grid probes and the midpoint error bound.
+cost	check_ring_prefix	4,5,6,7,8	Checks the 256 input pairs per geometry, rank-one and mixed effects, all 648 one-site interpolation samples and 24 deliberately invalid two-site controls.
+cost	check_ring_receiver	1,3,8	Checks the Fourier receiver and every live sender record for three to six stations, a retry example and predictions based on the first zero to eight bits of an infinite record.
+cost	check_ring_six	2,8	Count 680 three-pair layouts and 74 symmetry classes. Reproduce all 171 witnesses of the formal six-station proof.
+time	check_clock_graph	11,12,13,14	Construct the full flip matrix, identify every component, compare list generation, test Boolean tables and dephasing masks, and supply the reader’s six-site probabilities.
+time	check_clock_token	1,8,12,13	Build the raw matrix, compare spectra and uniform controls, test losses of coherence, and examine the gap and tilted response through 320 sites.
+time	check_clock_carrier	3,8,12,13	Compare local swaps on the full position space to the directed-path count, then check reduced states for 14 routes and 11 reference-spin inputs per route.
+time	check_clock_reuse	1,12,13	Enumerate every pair of diagrams through six sites, check joint field spectra and compare two ways to order the activation of shared streams.
+time	check_clock_hands	3,4,12,13,14	Enumerate raw hand positions, verify the pinned connection, compare coherent, dephased and locally corrected states, and test scaling and a noncommuting square.
+time	check_clock_wall	1,2,12,13,14	Construct the raw wall model, diagonalize its invariant legal block, compare ground and winding density matrices, and exhaustively decode visible records through eight sites.
+time	check_clock_bell	12,13,14	Contract explicit two-site observables on all 19 raw symbols for sizes three through nine and check the score and full dephasing threshold at the original axes.
+time	check_clock_order	12,13,14	Apply the two lab permutations directly for even rings through size 16 and verify the four correlations and arrow dephasing using complex orbit amplitudes.
+time	check_clock_stability	12,13,14	Compare the full legal write and slide graph with direct exchange measurements and the trial formulas. Sum the level populations separately through 262144 sites.
+time	check_clock_adjacent	12,13,14	Traces out the other clocks and contracts full local matrices on 213 bonds before and after arrow copying. Checks finite-size corrections separately.
+time	check_clock_memory	12,13,14	Build pointer matrices, check all 36 outcomes and verify switch energies on the complete three-site Hilbert space.
+time	check_clock_resonance	3,4,12,13,14	Build both physical eigenwaves, test the total energy and signed currents, copy records, and compare wall, balanced and local measurements across direction mixtures.
+time	check_clock_guess	3,4,12,13,14	Check the sharp score, mixed energy signals and irregular phase sampling against 1,200 random decoding measurements.
+time	check_clock_register	3,4,12,13,14	Verify the physical modes, both bank dynamics, the relative measurement and the effects of copying at two to twelve ticks.
+internal	stationary	7,8,10	Solve two hidden-wiring Hamiltonians of dimension 288. Compare directed response, policy odds and readiness calibration.
+internal	cycles	7,8,9,10,11,21	Use exact integer sums on 4,165 digraphs. Check the expansion, minimal relay subsets, bounds and path detection.
+internal	graphs	12,13,21	Enumerate orientations, local heights and reversible three-state probes for all labeled simple graphs through five vertices.
+internal	quantum	3,4,5,6,14,19,21	Diagonalize the legal two-site clock model, compare forced branches, estimate the setting axis and exhibit two failed certification tests.
+internal	pathcheck	16,17,18,21	Compare path partition sums and trial energies. Estimate eigenvalues within the legal propagation block.
+internal	fields	22,23,24,25	Infer local excitation axes and check field responses, joint penalties and trace distances on five spins.
+internal	autonomous	26,27	For two controlled graph sites, test all four sign pairs and five transverse strengths against the predicted effective fields.
+time	check_clock_selector	3,4,12,13,14	Build the interaction before restricting to legal strings. Check both errors, all eigenvalues in products of two or three selected levels, the energy certificate and the six-tick value.
+time	check_clock_witness	3,4,12,13,14	Check arbitrary memory vectors, energy variance and an explicit optimal memory and interaction for 2–12 ticks, including full correction spectra in small cases.
+time	check_clock_triple	3,4,12,13,14	Check three-bank measurement tables, every charge sector, degeneracies, unused detector levels and mixed stationary states.
+time	check_clock_offset	3,4,12,13,14	Assemble all flag sectors at two and three ticks, test source compression and the spectral gap, and verify conditional and unconditional readouts through twelve ticks.
+time	check_clock_coupling	3,4,12,13,14	Rebuild the six-site integer rows, diagonalize every small energy sector and test the threshold, operator norm and large-ring scaling.
+time	check_clock_flag	3,4,12,13,14	Trace the final registers, solve both detection tasks, check matching semidefinite bounds and compute the local commutant on small devices.
+time	check_clock_apparatus	3,4,12,13,14	Tests invariant joint effects and mixtures, two clock matrix elements, guessing stability and six-setting variance bounds.
+time	check_clock_universal	3,4,12,13,14	Rebuilds the legal cells in the physical machine, solves the joint conservation equations, tests the optimal pair game and varies weak links.
+time	check_clock_tolerance	3,4,12,13,14	Cross-check the exact rates, full two-tick matrix, reference blocks and grouped parity example numerically.
+time	check_clock_event	3,4,12,13,14	Check every binary table through four ticks, direct norms through twelve, and a linear relaxation over conditional offset probabilities through six.
+time	check_clock_monitor	3,4,12,13,14	Solve 272 independent table optimizations, test the complete two-tick Hamiltonian and check the write through six ticks.
+time	check_clock_reservoir	3,4,12,13,14	Construct dense joint effects with incommensurate and repeated energies, test exact calibration numerically and reproduce the six-tick thresholds.
+time	check_clock_spectrum	3,4,12,13,14	Check exact integer factors and full eigenvalue multiplicities for small complex preparation matrices.
+time	check_clock_grouped	3,4,12,13,14	Test degeneracy, joint effects, all physical bands and six-tick cutoffs.
+time	check_clock_compressed	3,4,12,13,14	Compare all induced matrix entries and independently count the labels.
+time	check_clock_storage	3,4,12,13,14	Verify complex filter identities, one-gap profiles and 18 visible transitions in the five-word blocks.
+time	check_clock_arithmetic	3,4,12,13,14	Recompute orbit orders, coefficient matrices, determinants and failing powers with integer arithmetic.
+time	check_clock_capacity	3,4,12,13,14	Reconstruct positions and verify their integer energy coordinates at boundaries and interior labels.
+time	check_clock_challenge	3,4,12,13,14	Check exact masses, repeated shifts, 72 normalized tickets and six energy-based voting rules.
+time	check_clock_stationary	3,4,12,13,14	Reproduce all six stored-word curves and test degenerate spectra, conditioned partners and lost coherences.
+time	check_clock_conceal	3,4,12,13,14	Reproduce the phase triangle, marginals and exchange test in the block and two full banks.
+time	check_clock_sampling	3,4,12,13,14	Reproduce 21 readings and two decoding scores in the populated block and test the full gap construction.
+time	check_clock_window	3,4,12,13,14	Isolate the 28 roots and verify both continuous separation and a positive 745-reading rule.
+time	check_clock_recurrence	3,4,12,13,14	Verify three interleaved trends in one 315-label distribution and check all 630 effects.
+time	check_clock_rank	3,4,12,13,14	Construct small compressed joint effects, test exact energy coordinates and compare worst errors with the formula.
+time	check_clock_states	3,4,12,13,14	Construct the two mixtures, solve the fixed-reference discrimination problem in energy sectors and test 202 lotteries.
+time	check_clock_mixed_reference	3,4,12,13,14	Verify compression, rotate the purification, and reoptimize the clock pair for two priors, two reference sizes and five coherence fractions.
+time	check_clock_cloning	3,4,12,13,14	Integrate the two Choi score operators by exact Fourier quadrature, optimize acceptance and compare with the two explicit Kraus filters.
+time	check_clock_choi	3,4,12,13,14	Compare successful ranks and try 768 perturbations preserving mean acceptance.
+time	check_clock_single	3,4,12,13,14	Test 1,376 single-operator choices against the full input effect and phase averages.
+time	check_clock_onset	3,4,12,13,14	Reconstruct a stationary hidden bit from earlier readings and test a rare-event qubit.
+time	check_clock_past	3,4,12,13,14	Test two ordered time groups and an earlier binary event against 36 full target matrices.
+time	check_clock_phase_code	3,4,12,13,14	Certify two 746-label schedules attaining 90% and 99.9999% of the target probability ceiling.
+time	check_clock_resolution	3,4,12,13,14	Enclose 22 decoding probabilities for the two certified schedules and verify a reversal after grouping.
+time	check_clock_frame	3,4,12,13,14	The explicit sixteen-row construction encloses every phase and correlation using integer intervals.
+time	check_clock_deficit	3,4,12,13,14	Two real schedules with 745 outcomes each. Exact weight enclosures and row penalties certify both scores above 90 percent.
+time	check_clock_cut	3,4,12,13,14	Four schedules, opposite parity conventions at the same cutoff and interval checks of every split position.
+time	check_clock_balanced	3,4,12,13,14	Check the exact 746-equation solution, the two equal scores and all cumulative entries.
+time	check_clock_direction	3,4,12,13,14	Check the 6.912 step, the imaginary product, worst-case noise gains and rounded decoder table.
+time	check_clock_band	3,4,12,13,14	Compare the exact rate with independent Born probabilities, test a quadratic phase distortion and evaluate growing-rank examples.
+time	check_clock_detune	3,4,12,13,14	Check sixteen calibrated dates by matrix projection, and compare the sign filter at early and late starts with the exchange reader.
+time	check_clock_axes	3,4,12,13,14	Compute stationary pair matrices, verify the two fixed source marginals and compare cycle outcomes with the basis-invariant optimum.
+time	check_clock_calibration	3,4,12,13,14	Check all three integer tables, synthesize finite lotteries with rational coefficients and compare cycle and swap measurements on stationary pairs.
+time	check_clock_degrees	3,4,12,13,14	Recover all seven signal profiles by rational simplex and compare all ten decisive integer tables with the Lean sources.
+time	check_clock_comparison	3,4,12,13,14	Check 3,168 sign and permutation cases, optimize 22 twirled six-input tests, and reconstruct five spectra from the short grid.
+time	check_clock_delay	3,4,12,13,14	Can the cutoff, gate comparison and sharp three- and four-input scores be reproduced directly?
+time	check_clock_order_echo	11,12	Compare the clock records, undo both, skip a tick and test the classical simulation against the full circuit.
+time	check_clock_local	3,11,12,13,14	Check all contact matrices, the common drain, both local commands, hidden labels and a stationary imitation.
+time	check_clock_still	3,11,12,13,14	Diagonalize four stationary laws, compare all 1,024 entries per table and test the signed read and reversible exchange.
+time	check_clock_passage	3,11,12	Compare cycle and switch measurements, copy and reverse both records, simulate common noise and test the phase control and the sharp bounds.
+time	check_clock_intervene	3,11,12	Recover the certificate, diagonalize the 512-state relay and test the readings, reversible controls and all 64 clock slices independently.
+time	check_clock_resident	3,11,12,13,14	Enumerate local comparisons, compare frozen and stationary records and compute the detector probabilities from one-cell matrices.
+time	check_clock_pairing	3,11,12,13	Evaluate local binary comparisons, 41 stationary fits, crossed eight-qubit preparations and a mixture of 64 four-qubit products.
+time	check_clock_neighbour	3,11,12,13,14	Trace out the other registers, compare every single cell, check the sharp rejection curves and compute the exact count thresholds.
+time	check_clock_return	3,11,12,13	Test hidden copies, random phases and a second read at two sites across 256 choices and 165 distributions of traces.
+time	check_clock_handoff	3,11,12,13	Compare memory spectra and reconstruct the signal from two independent observers for two through four clock levels.
+time	check_clock_labels	3,11,12,13,14	Compare two reduced notebook states, test every local comparison and count optimal witness predictions on three to six cells. Repeat with uneven weights and a weak copy of the flags.
+time	check_clock_link_records	3,11,12,13	Test the four-value rule on two links, classify every trit encoding by its hidden gaps and compare 415 stationary preparations.
+time	check_clock_pulses	3,11,12,13	Compare local switch placements on mixed stationary inputs and measure the cost of admitting an unturned correlated source.
+time	check_clock_visibility	3,11,12,13	Compare the transition criterion with full mixed-state matrices and independent binary measurements, including swapped local energies.
+time	check_clock_decision	3,11,12,13	Compute the four-comparison pass probability from the Bell-state matrices and test a separate stationary construction with hidden energy ladders.
+time	check_clock_phase_cost	3,11,12,13	Check the complete stationary channel for mixed sources and repeated Bell pairs, including its action on unused inputs.
+time	check_clock_pattern	3,11,12,13	Compute both binary outcomes at each site and check the outside phase criterion by independent complex matrix ranks.
+time	check_clock_budget	3,11,12,13	Enumerate every smaller set of labels through nine clock levels, check all the meter isometries and compare their average to the predicted optimum.
+time	check_clock_sealed	3,11,12,13	Compare all six reduced states for the correlated source and an independent reference. Check complete four-outcome predictions under the two prescribed local controls.
+time	check_clock_filters	3,11,12,13	Apply the two local flag gates to 330 inputs, including entangled states, and verify the full scored distribution against early projection.
+time	check_clock_audit	3,11,12,13	Compare the two-test limit to the largest eigenvalue on a stationary energy shell and verify all 105 examples achieving equality.
+time	check_clock_renew	3,11,12,13	Two complementary measurements give uniform settings on every branch and change the prearranged three-level imitation.
+time	check_clock_evidence	3,11,12,13	Check stationary likelihood bounds with degeneracies and Bell sources from 1 through 704 pairs.
+time	check_clock_accuracy	3,11,12,13	Count the two measured quadratures without sampling and check 40,000 integer budgets for the fixed-power Bell test.
+time	check_clock_pointer	3,11,12,13	Test reversible memory writers and two stationary imitations with perfectly random control registers.
+time	check_clock_seed	3,11,12,13	Test the exact classical coordination cost and the error bound in a phase scan with two independent internal switches.
+time	check_clock_questions	3,11,12,13	Recover every visible entry, test the error bound on adaptive records and compare 36 rates for two pairs.
+time	check_clock_nearest	3,11,12,13	Compare two errors against stationary explanations. Check both reversed cells and the sharp noise threshold on 32 mixed products and a pair of Bell states.
+time	check_clock_frontier	3,11,12,13	Construct the local Fourier readout on seven pairs of spectra. Compare stationary inputs, common shifts and the exact detection curve.
+time	check_clock_matching	3,11,12,13,14	Enumerate the local relay rules, recover contact classes from physical cells and compare lamp patterns in the six-cell pair.
+time	check_clock_pair_phase	3,11,12,13,14	Find the two zero modes from four flags and compare single-bank, ordered and coherent two-pair measurements across nine biases.
+time	check_clock_overlap	3,11,12,13,14	Check the signed detector for all settings through eight cells and diagonalize every pointer block through four cells.
+time	check_clock_stacks	3,11,12,13,14	Enumerate aligned stacks on two through nine cells. Check the probability and spectral examples on two different five-bit systems.
+time	check_clock_contacts	3,11,12,13,14	Enumerate the local gain and diagonal tests, check reconstruction ranks, compare stationary waves and solve the two-loop example independently.
+time	check_clock_design	3,11,12,13	Enumerate ordered energy grids, compare multiplicities and confirm the minimax cutoff for every size from one to 24 in each lab.
+time	check_clock_pads	3,11,12,13,14	Enumerate the original physical bits, all possible two-cell differences, joint reports and the shortest windows that recognize legal flag pairs.

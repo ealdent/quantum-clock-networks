@@ -1,0 +1,26 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Bound.lean
+'PathCount.clip_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathCount.pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathCount.count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathCount.edge_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Crossing.lean
+'PathCrossing.kernel_minorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathCrossing.binary_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathCrossing.ratio_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathCrossing.strict_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Flux.lean
+'PathFlux.equal_norm_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathFlux.launch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathFlux.next_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathFlux.contact_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathFlux.turn_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathFlux.sum_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+Green.lean
+'PathGreen.ratio_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathGreen.rayleigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PathGreen.lower_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audited declarations: 17
+PASS explicit ternary advantage > 1e-13 nats at L=1.44036603428
+PASS 158 rational cells from 1.20 to 2.78, W > 1 + 2L/pi + 0.04
+PASS orthogonal extension and tile margins for factor 1.01

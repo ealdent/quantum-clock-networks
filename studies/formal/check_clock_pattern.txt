@@ -1,0 +1,7 @@
+1136 independent setting pairs. Verified all four unconditional probabilities.
+864 spectra checked by complex matrix ranks. 211 contain the required phases.
+A stationary channel with one fewer level reaches the centered error bound for m=2 to 9.
+2 levels. Peak 0.250000, initial bound 0.125, sharp centered bound 0.125.
+3 levels. Peak 0.111111, initial bound 0.00584795, sharp centered bound 0.0222222.
+4 levels. Peak 0.062500, initial bound 0.000422297, sharp centered bound 0.00625.
+8 levels. Peak 0.015625, initial bound 1.38392e-07, sharp centered bound 0.0003125.

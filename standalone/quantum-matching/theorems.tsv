@@ -1,0 +1,9 @@
+declaration	module	summary
+ClockMatching.calibration	ClockMatching	Exact Hilbert-space calibration identity for finite weighted vector ensembles
+ClockMatching.single	ClockMatching	Sharp one-sided matching residual bound for two finite vector families
+ClockMatching.matching	ClockMatching	Universal matching inequality across arbitrary finite Hilbert-space decompositions
+QuantumMatching.support	QuantumMatching	Generalized-inverse fourth-root reconstruction without full-rank or positive-weight assumptions
+QuantumMatching.calibration_trace	QuantumMatching	Trace-form quantum calibration for singular density matrices and zero-probability outcomes
+QuantumMatching.skew	QuantumMatching	Skew-adjoint variance commutator identity for Hermitian observables
+QuantumMatching.variance_bound	QuantumMatching	Sharp Hilbert–Schmidt observable variance bound via fourth-root pseudoinverse
+QuantumMatching.density_matching	QuantumMatching	Finite-dimensional quantum density-matrix matching theorem for arbitrary PSD decompositions

@@ -1,0 +1,9 @@
+Class 0   prior 0.835950049   rank 20   purity 0.074094714
+Class 1   prior 0.164049951   rank  6   purity 0.179940902
+p1 0.164050   D  1   false yes 0.059800418   false no 0.542588339   risk 0.139001752
+p1 0.164050   D  2   false yes 0.052168069   false no 0.518995794   risk 0.128751134
+p1 0.164050   D 19   false yes 0.056659871   false no 0.518618942   risk 0.132444234
+p1 0.500000   D  1   false yes 0.193561886   false no 0.140445080   risk 0.167003483
+p1 0.500000   D  2   false yes 0.185969915   false no 0.116759679   risk 0.151364797
+p1 0.500000   D 19   false yes 0.184529184   false no 0.133058296   risk 0.158793740
+202 lotteries preserve the two conditional errors and satisfy both prices

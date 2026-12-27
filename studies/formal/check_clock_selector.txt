@@ -1,0 +1,10 @@
+Ring n=6 q=4. Gap columns for a/spacing = 1.05, 2 and 5
+rings= 2 levels=2 states=    4 critical count=  2 gap/spacing 0.05000000 1.00000000 4.00000000
+rings= 4 levels=2 states=   16 critical count=  6 gap/spacing 0.05000000 1.00000000 4.00000000
+rings= 6 levels=2 states=   64 critical count= 16 gap/spacing 0.05000000 1.00000000 2.92893219
+rings= 8 levels=2 states=  256 critical count= 41 gap/spacing 0.05000000 0.76393202 1.90983006
+rings= 6 levels=3 states=  729 critical count= 16 gap/spacing 0.05000000 1.00000000 2.92893219
+rings=10 levels=2 states= 1024 critical count=105 gap/spacing 0.05000000 0.53589838 1.33974596
+rings=12 levels=2 states= 4096 critical count=268 gap/spacing 0.05000000 0.39612453 0.99031132
+Six ticks and a = 2*spacing, exact gap = (4-2*sqrt(3))*spacing = 0.0130546968
+PASS: static selection, two competing modes, full spectrum and energy certificate

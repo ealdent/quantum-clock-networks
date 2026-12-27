@@ -1,0 +1,24 @@
+Schedule   bits   earlier groups   correct (absolute error below 10^-7)
+Short   0    1  0.5321428
+Short   1    2  0.5355303
+Short   2    4  0.5685637
+Short   3    8  0.5700097
+Short   4   16  0.5776669
+Short   5   32  0.5900945
+Short   6   64  0.6107399
+Short   7  128  0.6422257
+Short   8  256  0.6791339
+Short   9  512  0.7257870
+Short  10  745  0.7587210
+Long    0    1  0.5357142
+Long    1    2  0.5357142
+Long    2    4  0.5357142
+Long    3    8  0.5416728
+Long    4   16  0.5514363
+Long    5   32  0.5664590
+Long    6   64  0.5946357
+Long    7  128  0.6238142
+Long    8  256  0.6627826
+Long    9  512  0.7119076
+Long   10  745  0.7532234
+PASS: the ordering reverses, with a full-label advantage over half a percentage point

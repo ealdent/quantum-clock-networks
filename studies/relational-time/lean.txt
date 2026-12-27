@@ -1,0 +1,4 @@
+'StationaryAxes.longitudinal_constant' does not depend on any axioms
+'StationaryAxes.even_shift' does not depend on any axioms
+'StationaryAxes.odd_vanish' does not depend on any axioms
+'StationaryAxes.even_permits_any_start' does not depend on any axioms

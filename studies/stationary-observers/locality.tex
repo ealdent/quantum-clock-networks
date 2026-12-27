@@ -1,0 +1,89 @@
+\head{19b}{Can locality tell us what the switch is?}
+Here and through 19e the code is the span of the distinct product words $\ket r$, $r\in\Omega$, one local basis symbol per laboratory. There are no hidden microscopic registers unless explicitly added. Assume the tests of Sections 4--7 passed. A chart is a bijective labelling of the symbols in each memory block. An elementary change exchanges two labels of site $i$, leaving all other labels fixed. The unique compatible word gives its action $T$.
+
+\sub{The smallest physical region}
+An exact implementation on a region $S$ exists on the entire code precisely when
+\[
+ (Tr)_{\bar S}=r_{\bar S},\qquad
+ r_S=s_S\ \Longrightarrow\ (Tr)_S=(Ts)_S
+ \quad\text{for all }r,s\in\Omega.
+\]
+The first condition follows by locality. For the second, a fixed local channel on identical local inputs must give identical local outputs. Conversely the second condition induces an involution on used patterns of $S$. Extend by identity on unused patterns. Its permutation matrix implements $T$ coherently, by the first condition. This is a finite support test with no time coordinate.
+
+\sub{A lower bound that does not depend on the chart}
+Write $C_i$ for the immediate successors of $i$ in the recovered order. Any common region for \emph{all} exchanges at $i$ must contain $S_i=\{i\}\cup C_i$. It needs $i$ itself. For a cover $i\prec j$, Section 8 finds two options at $i$ changing $j$'s memory with all other earlier background labels fixed. This works in any chart, since $P_j\setminus\{i\}$ is downward closed. Some exchange must touch $j$.
+
+Ask whether all the lower bounds can be attained simultaneously. This is an extra locality criterion, testable against a physical inventory of interactions. The regions are computed after inferring the order. One can equivalently search all charts and all supports for simultaneous inclusion minima.
+
+\sub{Why seeing which records change is insufficient}
+Give A and B free bits $a,b$. Let C record $(ab,c)$, with $c$ its own independent bit. Flipping $a$ changes only A and possibly C in this chart. At $a=0$ the input on AC is identical for both values of $b$ at fixed $c$, yet the required output reveals $b$. A device on AC cannot perform the flip. For C recording $(a\oplus b,c)$, a flip on A and the first register of C works. The two orders are identical.
+
+\capn{The physical support includes the receiving record whenever it must change. This construction cannot send a signal by a deterministic operation confined to the original register at A.}
+
+\head{19c}{When the minimum supports fix the choices}
+Suppose the recovered order is a forest, meaning every nonroot has just one immediate predecessor. Let $m_j$ be the inferred memory at $j$. For each symbol $s$ at $i$, examine the vector of child memories $(m_j)_{j\in C_i}$ across all rows with $r_i=s$.
+
+\take{\textbf{Theorem 5.} A chart attaining every region $S_i$ exists exactly when each such vector is single valued, say $Y_i(s)$, and every memory block at $i$ gives the same multiset of vectors. All minimizing charts match equal vectors between blocks. If the vectors within a block are distinct the identification is unique up to one global permutation per site.}
+
+\textbf{Necessity.} A child's memory cannot depend on its own label. A change at any site other than its parent or itself has an allowed region missing that child. Change the other labels one at a time. The child's memory is therefore a function $f_j(x_i)$ of its parent's label alone. Because that label is read locally, the vector is single valued, and each memory block traverses all labels.
+
+\textbf{Sufficiency.} Match vectors across blocks and use the matching as the chart. Then $m_j=f_j(x_i)$ for each child. Changing $x_i$ leaves all records outside $S_i$ unchanged. On each child retain its label and encode it at the new memory. This needs only $S_i$. Section 19b implements it on the code. The same argument describes all residual freedom, including arbitrary permutations within each tie. A leaf has only the empty vector, so locality cannot identify its private label across different memories. \qedmark
+
+\sub{A reversible extension away from the code}
+Identify the memory symbols at $j$ with a cyclic group of their size, arbitrarily. On the entire physical basis use coordinates $x_i$ and the residuals
+\[
+                d_j=m_j-f_j(x_i),\qquad i=\text{parent of }j.
+\]
+Root memories are constant. These coordinates are bijective, even for inconsistent words. The valid words are exactly $d=0$, since there is one for every label tuple. Exchange two values of $x_i$ holding $d$ fixed. On a child $j$ this adds $f_j(x'_i)-f_j(x_i)$ to the memory. If the two values have equal images the child need never be touched. Exchanges at distinct sites commute on the full space. They conserve every Hamiltonian that depends only on $d$.
+
+\sub{Back to the ambiguity on page 1}
+B's child sees $b$, and the vector at B distinguishes both options. Matching by $b$ attains the minimum. Matching by $a\oplus b$ would require A's flip to touch C as well. The answer is determined by the minimum-support demand. The stationary distribution alone still allows both.
+
+\head{19d}{The exact cost of selecting independent choices}
+How many labs must a single interaction term touch to select one coherent state? Count laboratories, with no metric constraint on which ones. Require a unique ground vector with nonzero amplitudes on exactly the valid product words. Restrict to forests passing Theorem 5. At site $i$ give two labels the cost
+\[
+      c_i(a,b)=1+\#\{j\in C_i:f_j(a)\ne f_j(b)\}.
+\]
+Let $k_i$ be the least threshold at which the edges of cost at most that threshold connect the label set. Equivalently this is the largest edge cost in a minimum spanning tree.
+
+\take{\textbf{Theorem 6.} The least possible maximum term size is exactly $k_*=\max_i k_i$. At that size a real positive semidefinite Hamiltonian can select independent uniform labels. The same interaction terms, with only local diagonal potentials varied, can select \emph{any} strictly positive product distribution.}
+
+\sub{Lower bound for arbitrary quantum terms}
+Subtract the ground energy. If $k<k_i$ split the labels at $i$ along a disconnected cut of its threshold graph. Words on opposite sides differ on more than $k$ sites, including $i$ and every child with a different memory. No term connects them. Split the ground vector into the two corresponding parts. Its total energy is the sum of two nonnegative expectations and vanishes. Both nonzero parts must themselves be ground vectors. This contradicts uniqueness, even if the Hamiltonian couples valid words to invalid ones.
+
+\sub{Construction and an order-free way to measure the cost}
+Use the extensions $U_{i,ab}$ of Section 19c for edges of a spanning tree $E_i$ within threshold. In record coordinates set
+\[
+        H_*=\sum_{j\ {\rm nonroot}}\one\{d_j\ne0\}
+                 +\sum_i\sum_{ab\in E_i}(I-U_{i,ab}).
+\]
+Each penalty touches two labs, each exchange costs $c_i(a,b)$. If there is any child, its memory varies, forcing $k_*\ge2$. In $(x,d)$ coordinates the second sum is a sum of independent connected graph Laplacians $L_i$ on labels. The unique zero vector has $d=0$ and constant amplitudes. This proves the uniform case. Different trees can realize the same cost.
+
+One can read $k_*$ directly from the unlabelled words. Join any two words differing in at most $k$ laboratories. The first $k$ giving connectivity equals $k_*$ by the cut argument and the explicit exchanges above. For general supports connectivity is only a necessary test here.
+
+\capn{One binary label copied to $b$ children costs $b+1$. Four labels with child signatures $00,01,11,10$ cost just two, since adjacent signatures already give a connected graph. This measures interaction size, not interaction strength or preparation time.}
+
+\head{19e}{Put the probability controls inside the law}
+\sub{An exact local perturbation}
+For prescribed probabilities $p_i(a)>0$ summing to one use $v_i(a)=\sqrt{p_i(a)}$. Add to $H_*$ only the on-site energies
+\[
+                   D_i(a)=-\frac{(L_iv_i)(a)}{v_i(a)}.
+\]
+The value $a=x_i$ is locally readable. The quadratic form of $L_i+D_i$ on amplitudes $z$ equals
+\[
+     \sum_{ab\in E_i} v_i(a)v_i(b)
+                 \left|\frac{z(a)}{v_i(a)}-\frac{z(b)}{v_i(b)}\right|^2.
+\]
+Expansion proves the formula. Connectivity makes $v_i$ the unique normalized zero vector up to phase. The full ground vector has $d=0$ and amplitude $\prod_i v_i(x_i)$. Varying one site's potential changes only its label probabilities and whatever records encode their consequences. The other label laws remain independent and unchanged. This finishes Theorem 6. Zero probabilities can be approached by a limit, possibly with diverging fields. \qedmark
+
+\sub{A single Hamiltonian containing many biases}
+Append a local register $t_i$ at each site. Give it its own connected graph Laplacian. Apply the same formula on the Cartesian product of its graph and the local label graph, with amplitudes
+\[
+               v_i(t,a)=\sqrt{\mu_i(t)\,p_i(a\mid t)}
+\]
+for any strictly positive normalized table of this form. The potential still acts at one laboratory since $t_i,x_i$ are both there. In the unique ground state the tags are independent with laws $\mu_i$. Conditional on any tag tuple, the labels have exactly the specified independent laws. This agrees with the separate changes of local terms above. The tags are ordinary quantum registers read in a specified basis. Comparing tag sectors is not a physical operation that moves between them.
+
+\sub{Where the arrow could have slipped in}
+The construction is an existence proof built from a recovered forest. For an independent example, on the open chain of page 1 put $(I-ZZ)/2+(I-XX)$ on each equal pair of bits, and $I-X$ on the unpaired bit. These are undirected terms. The unique ground vector is a product of symmetric Bell pairs and a uniform single bit. Its records in the chosen basis give the open table, with no time parameter or directed gates. The grouping into labs and the unpaired end remain physical inputs.
+
+\capn{Tests cover 27 complete spectra and a separate model with internal tags, including inconsistent words. The mechanism assumes a ground state, readable registers and a specific interaction structure. It selects odds for independent biases. It does not show that an observer can impose an arbitrary memory-dependent policy on an already completed state.}

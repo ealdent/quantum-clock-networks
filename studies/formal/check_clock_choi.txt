@@ -1,0 +1,2 @@
+96 successful maps   single Kraus 48   two Kraus 48
+768 positive perturbations preserved mean acceptance and violated a central input bound

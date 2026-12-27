@@ -1,0 +1,4 @@
+d=2  ladder width=3  matrix=576  common kernel=4  selected kernel=1  gap=0.133801737491
+d=3  ladder width=3  matrix=1944  common kernel=9  selected kernel=1  gap=0.133801737491
+force x=4 y=1  stored m=3: 0.200000  hidden uniform y: 0.033333  read y and m: 0.200000
+PASS: all flags, private compression, forcing, decoding and total variation (d=2..12)

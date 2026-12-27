@@ -1,0 +1,75 @@
+\input{header}
+\pdfbookmark[0]{The question}{start}
+\heading{Can a stationary network\\define time?}
+\capn{Private research notes for Jason Adams \quad $\cdot$ \quad Mathematical proposals for independent review}
+\sub{An experiment with two distant clocks}
+Prepare two entangled pairs in a state of sharp total energy, put one qubit from each pair at a middle station and ask whether a clock at one end can tell us anything about the other end.
+
+Before the middle station reports, the endpoints have a product state. Reading the left clock tells us nothing about the right. The middle station can measure without mixing energies. In half the trials it leaves the endpoints with a perfect two-level clock relation, up to a recorded sign. In the other half there is no relation. Averaged over the records, the right endpoint has exactly half the timing information of a direct pair. Ignore the record and the effect disappears.
+
+\take{\textbf{What changed?} The accessible relation between two systems changed. The total state was already allowed to contain that relation. Nothing in the calculation starts a universal flow of time, chooses a future direction or causes a distant observer to see a clock start.}
+
+\sub{Three questions with different answers}
+\textbf{Can the state select a generator?} With a specified station structure and interchangeable local qubits, an odd ring of the balanced pairs in \paperII{} selects a single axis up to sign and scale. An even ring admits a family. Sections 1--2b give the identity, its limitations and the conditional dynamics.
+
+\textbf{Can another system read the clock?} Sections 3--4c give the best assisted clock signal and show how many copies keep it usable over long paths. Sections 5--6 distinguish resolving nearby times from estimating a reading over a full period. One additional classical bit can change how the error scales with network size.
+
+\textbf{Can the clock write history?} Section 7 bounds the change in a freely conserved record. Sections 8--8d give a test, a two-clock history and a sharp limit on how strongly energy can single out a shared history. Section 9 lists precedents and verification limits.
+
+\sub{What would count as further progress?}
+The decisive next step is to seek a model in which local interactions and boundary data determine an order of events without programming a sequence of gates. Section 8b supplies a baseline that gets the records right precisely because it was given the order. Sections 8c--8d show what can go wrong when one also demands perfect agreement.
+
+\capn{The arguments and checks were developed with OpenAI's ChatGPT in response to the research question. These are candidate deductions. No publication priority, human peer review or empirical result is claimed. The separate ring note addresses the cost of phase readout.}
+
+\head{01}{Inferring a generator from a state}
+\sub{What is supplied and what is unknown}
+Take a finite, connected simple graph with at least two vertices. Each edge carries $\ket{\psi^+}=(\ket{01}+\ket{10})/\sqrt2$ in specified bases. Write $\Omega$ for the product of these pairs. The qubits at station $v$ share a local basis convention and are interchangeable for the purpose of its generator. Ask which Hermitian $K=\sum_v K_v$ have $\Omega$ as an eigenstate. There are no interactions between stations in this question. Within a station allow arbitrary permutation-invariant terms.
+
+Expand $K_v$ in products of Pauli matrices $X,Y,Z$. With $\sigma=(X,Y,Z)$, write
+\[
+ K_v=c_v I+\sum_{e\ni v} r_v\cdot\sigma_{ve}+R_v ,
+ \qquad \|R_v\|_{2,v}^2=2^{-\deg v}\tr R_v^2 .
+\]
+All terms of $R_v$ act nontrivially on at least two qubits. The same real three-vector $r_v$ appears on each incident qubit by interchangeability.
+\take{\textbf{Variance identity.} With $P=\operatorname{diag}(-1,-1,1)$,
+\[
+ \Var_\Omega K=\sum_v\|R_v\|_{2,v}^2+
+               \sum_{uv\in E}\|r_u-P r_v\|^2 .
+\]
+On a connected graph containing an odd cycle the only nonscalar solution, up to scale, is the sum of all $Z$ operators. On a bipartite graph there are three independent solutions modulo scalars.}
+
+\sub{Proof}
+Every station is maximally mixed. Orthogonality of Pauli products thus gives its variance as $\deg(v)\|r_v\|^2+\|R_v\|_{2,v}^2$. Two stations share at most one edge. In a cross term any nonidentity factor on another edge has zero expectation. On the shared pair the three same-axis correlations are $1,1,-1$ and all cross-axis correlations vanish. Adding twice the covariances gives the identity.
+
+Zero variance forces $R_v=0$ and $r_u=P r_v$ along every edge. The longitudinal component is constant. Both transverse components alternate signs. On an odd cycle a number must equal its negative, forcing both to vanish everywhere. On a bipartite graph any starting vector extends by the two colors.
+
+\textbf{What is doing the work?} If each edge has its own free choice of local generator, each pair has its own three parameters. The conclusion depends on the common local structure. The state alone, stripped of that structure, cannot pick a clock Hamiltonian.
+
+\head{02}{From a symmetry to a clock reading}
+\sub{How strong is the selection?}
+The odd ring result has a finite tolerance. For odd $N$, write $r_v=(t_v,z_v)$ with transverse vector $t_v$ and mean $\bar z=N^{-1}\sum z_v$. Fourier modes of the cycle give
+\[
+ \Var_\Omega K \ \ge\ \sum_v\|R_v\|_{2,v}^2+
+ 4\sin^2\!\frac{\pi}{2N}\sum_v\|t_v\|^2+
+ 4\sin^2\!\frac{\pi}{N}\sum_v(z_v-\bar z)^2.
+\]
+Indeed the eigenvalues of the transverse sum of squares are $2+2\cos(2\pi j/N)$, and those of the longitudinal one are $2-2\cos(2\pi j/N)$. The smallest relevant eigenvalues shrink quadratically. Distinguishing a unique axis becomes harder on large odd rings.
+
+More generally, a maximally entangled edge has a Pauli correlation matrix $T_{uv}$ obtained by left and right rotations of $\operatorname{diag}(1,1,-1)$. Replace $P$ by $-T_{uv}$, a rotation taking vectors at $v$ to vectors at $u$. Propagate a root vector along a spanning tree. Each extra edge requires that the vector be fixed by the rotation around the resulting loop, expressed at the root. The common fixed space can have dimension three, one or zero. Two rotations with different nonparallel axes can rule out any nonzero solution. A single nonidentity loop rotation selects its axis. This is a graph synchronization calculation.
+
+\sub{Why this is Page--Wootters dynamics}
+Choose an orientation and scale for the balanced odd ring, set $n=(I-Z)/2$ and write $H=\hbar\omega\sum n$. Each edge carries one excitation. For a cut $C|S$, let $N_C,N_S$ count the qubits in state $1$ on their respective sides. For any state $\rho$ of fixed total number, read the clock by a covariant effect density $E(t)=e^{-\ii\omega tN_C} E(0)e^{\ii\omega tN_C}$ over one period, normalized against $dt/T$, $T=2\pi/\omega$. Simultaneous rotation leaves $\rho$ invariant. Moving the rotation through the partial trace gives
+\[
+ \rho_{S|t}=e^{-\ii\omega tN_S}\rho_{S|0}e^{\ii\omega tN_S}.
+\]
+The probability density is uniform. For a single balanced pair the clock vector $\ket0+e^{-\ii\omega t}\ket1$ gives the normalized partner $(\ket0+e^{-\ii\omega t}\ket1)/\sqrt2$ up to a phase. Dephasing either half in the number basis leaves both marginals and energy unchanged but removes this motion. The equation alone can describe a constant state.
+
+A usable clock needs distinguishable conditionals. Quantum Fisher information measures local distinguishability under a small change of the parameter. For a pure orbit it is $4\Var(H_S)/\hbar^2$. It gives neither a count of elapsed cycles nor a preferred time direction.
+
+\input{equivalence}
+\input{time_helpers}
+\input{copies}
+\input{scaling}
+\input{time_labels}
+\input{records}
+\end{document}

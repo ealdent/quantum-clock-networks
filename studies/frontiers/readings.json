@@ -1,0 +1,607 @@
+[
+  {
+    "id": "clock-record-time",
+    "title": "Can the same clock tell two different kinds of time?",
+    "takeaway": "Keep four qubits fixed. One way of reading the clock gives a four-step cycle on the two probes. A second gives two independent switches. The choice changes how the answers fit together. Neither experiment shows the clock visiting those answers in succession.",
+    "relation": "Extends the studies of records and internal observers. Here a reader chooses how to measure two clock qubits already paired with the probes. Compare this with intervening on separately supplied clocks and meters, where independence of preparation can exclude a stationary fit.",
+    "status": "The strongest question is which claims survive a change of reader. A shared list of ready-made answers fails in a trusted test, yet the quantum source itself is stationary. Reading out the transformation while staying inside the original allowed space is a different requirement.",
+    "experiments": [
+      {
+        "dir": ".",
+        "files": [
+          "Time.md",
+          "Clock.lean",
+          "check_clock.py"
+        ],
+        "extensions": ["Archive.lean", "ArchiveOptimal.lean", "ArchiveReadout.lean", "Calibrated.lean"],
+        "title": "Cycle, two switches or a prewritten answer?",
+        "finding": "The cycle takes four applications to return to its starting point. Every nontrivial pair of flips returns in two. A prewritten list of probe states with setting-dependent labels scores at most 92.68% on average in the two-reader test. The stationary paired state scores 100%.",
+        "argument": "Check how each requested transformation acts on two named probes. Split the scoring test according to the sign of the second probe. In one half the readers ask the same question. In the other they ask incompatible qubit questions. Their two best biases fit in a unit disk.",
+        "lean": "ClockRead.cycle_double and ClockRead.grid_double distinguish composition laws. ClockRead.no_common_step and ClockRead.primitive_overlap compare the two cyclic calibrations. ReaderArchive.tested_frontier derives the disk bound for the original cycle and switch projectors. ReaderArchive.random_frontier allows randomized reports. ReaderArchive.tested_attainment constructs the six stored states. ReaderArchive.perfect_reading verifies both quantum settings.",
+        "limits": "The score uses trusted joint projections on a probe and its reference. A common classical list is a restriction on stationary models. One cannot infer the passage of time or an independent duration from these questions."
+      },
+      {
+        "dir": ".",
+        "files": [
+          "Sector.md",
+          "Geometry.lean"
+        ],
+        "extensions": ["Sector.lean", "Paired.lean", "Instrument.lean", "Readings.lean"],
+        "title": "Can a perfect reading preserve the original pairing?",
+        "finding": "A perfect reading leaves a 25% chance that clock and probes will still match. A perfect match caps the reading score at 25%. Beating the prewritten list on average costs more than 48.7786% failed matches for at least one setting.",
+        "argument": "Use separate runs for the entangled calibration test and for checking the original pairing. Split every possible output into matching and mismatching coordinates. Their overlaps with the target bound the score. A measurement on the clock alone reaches the limit while preserving the average state on the probes and reference.",
+        "lean": "SectorGeometry.angle gives the geometry. PairedTest.survival_le bounds arbitrary finite outputs. PairedTest.optimum constructs a complete clock-only measurement at each requested high score. PairedTest.marginal computes the unread state. PairedTest.each_setting, PairedTest.loss_range and PairedTest.above_mean apply to the four labels.",
+        "limits": "The 75% refers to failing a sector test on this output, with every label counted. It does not mean a conservation law fails with that probability. Channel tomography alone can admit a stationary realization."
+      },
+      {
+        "dir": ".",
+        "files": [
+          "Record.md",
+          "Record.lean",
+          "check_record.py"
+        ],
+        "extensions": ["Localize.lean", "TracePair.lean", "Repair.lean", "Return.lean", "Turn.lean", "Embed.lean", "Price.lean", "Work.lean"],
+        "title": "Where must a readable bit live?",
+        "finding": "Two readings stand for a bit and two more test its superpositions. If the entire exterior sees the same state for all four, the memory can distinguish the bit perfectly. In a separate test, a perfect binary report costs at least 7/16 of the weight in the original allowed space, even with repair. One measurement attains the minimum on every input.",
+        "argument": "The two extra probes determine both parts of the cross term. Its vanishing forces orthogonal memory supports. For the repair problem the clock marginal must be fixed on every superposition. That condition restricts how much weight can return.",
+        "lean": "MemoryRecord.universal produces one decoder from calibration on all superpositions. MemoryRecord.size gives the memory dimension bound and MemoryRecord.three a counterexample with a missing phase test. BinaryRecord.physical, BinaryRecord.full_work and BinaryRecord.sharp give the measurement tradeoff and attainment. BinaryRecord.concrete realizes the perfect case.",
+        "limits": "Locating the bit requires the entire exterior, including any purification. The cost assumes a fixed clock marginal for every state in the allowed space and access only to its complement. The strongest construction may need that entire complement. The binary report uses a different encoding from the four-transformation test."
+      },
+      {
+        "dir": ".",
+        "files": [
+          "Controls.md",
+          "Exchange.lean"
+        ],
+        "title": "Does loss of interference prove that a record exists?",
+        "finding": "Two instruments can disturb the clock in exactly the same way and leave quite different information in the memory. A failed attempt to reverse an influence can also reflect which states and controls were available.",
+        "argument": "Keep the visibility fixed while turning a mixed memory in different directions. For the influence test, expand opposite rotations of binary observables and compare the resulting commutators on the same input.",
+        "lean": "ExchangeTest.opposite proves the sign reversal. ExchangeTest.same_unread and ExchangeTest.same_leakage compare matched disturbances. RecordFloor.floor assumes two spectral bounds from the written derivation.",
+        "limits": "The reverse comparison requires physically accessible controls. A statement about one reduced memory need not hold for a larger system containing its purification."
+      }
+    ]
+  },
+  {
+    "id": "path-capacity",
+    "title": "How many distinct messages make the best use of a quantum path?",
+    "takeaway": "Guess the date from one quantum system. At π/4 radians of motion the best sender can give you 85.36% correct. When every attempt counts, a reader on a stationary partner reaches only 75%, even with arbitrary mixed signals. Keep four in five attempts and a mixed qubit can reach 80% where every calibrated pure clock falls short. Over many runs the number of bits a clock can encode is a different question. For a qubit two dates suffice. Three levels can do better. The study follows both questions from arbitrary signal paths to clocks with one Hamiltonian.",
+    "relation": "Extends the signal study’s short-path bound and approximation by finite alphabets. Length is the sum of angles traveled between states. It is a budget for distinguishability. Converting it to seconds would require an independent dynamical law.",
+    "status": "The numerical crossing near 1.440366034278 compares two candidate families. Lean verifies a strict win against every finite qubit alphabet and every binary code in finite dimension at every budget of 1.44036603428 radians or more. The exact global transition and the next winning alphabet size remain open. The general finite support proof assumes the integrated equation and optimality conditions. The separate sharp bounds for stationary clocks and binary decisions are independent of those assumptions. With selective preparation, the pure theorem fixes the dephased marginal. The mixed optimum for intermediate losses is proved for two levels.",
+    "experiments": [
+      {
+        "dir": ".",
+        "files": [
+          "Proof.md",
+          "Flux.lean",
+          "Bound.lean"
+        ],
+        "extensions": ["Contacts.lean", "Propagate.lean", "Finite.lean", "Budget.lean", "Kernel.lean", "Evolution.lean", "Candidate.lean", "Count.lean", "Speed.lean"],
+        "title": "Could an optimum need infinitely many messages?",
+        "finding": "Under the integrated path equation and optimality conditions, every signal position in the interior consumes the same positive share of a finite variance. Either endpoint uses half a share. Hence a continuum or even an accumulating sequence cannot occur. A turn through angle φ assigns mass a(1 − cos φ), where a is the mass at either end.",
+        "argument": "Start at the first endpoint. On a shortest arc the contact function returns to zero with its slope reversed. At the next contact it must jump to turn back down. Repeat until the variance budget runs out.",
+        "lean": "PathFlow.from_integral starts with a Borel probability measure. PathFlow.differentiate handles atoms, PathFlow.laws derives the contact equations and PathContact.exhaustion rules out accumulation. PathFlow.bound adds the explicit numerical ceiling when supplied the spectral estimates.",
+        "limits": "PathCode.shorter handles finite lists and finite outputs. Passing to a continuum, establishing existence, deriving the integrated equation by varying the path and justifying the domain of the logarithm remain written arguments. The numerical ceiling is too large for enumeration."
+      },
+      {
+        "dir": ".",
+        "files": [
+          "Green.lean",
+          "Crossing.lean",
+          "certificate.py"
+        ],
+        "extensions": ["Cosine.lean","Logarithm.lean","LogBounds.lean","Values.lean","Spectrum.lean","CodeMatrix.lean","Angles.lean","PairBound.lean","PairExact.lean","CrossingCode.lean","Movement.lean","Persists.lean","Longer.lean"],
+        "title": "Where do two messages cease to be enough?",
+        "finding": "Two equal endpoint messages attain the optimum through approximately 1.22427 radians by the earlier spectral comparison. At 1.44036603428 radians the explicit triple wins by more than 3 × 10⁻¹³ nats. A real triple stays ahead at every larger budget. The draft also argues against any earlier loss and return.",
+        "argument": "A positive kernel controls the slope of the best achievable information. A rational calculation bounds the trigonometric functions, roots and logarithms for a feasible triple. It also treats 158 short intervals used in a longer-path estimate.",
+        "lean": "PathCode.crossing constructs the three real signals. PathCode.binary_ceiling and PathCode.binary_attained settle the two-signal benchmark at every length up to π/2. PathCode.all_larger extends the strict win to every larger budget. PathGreen.rayleigh and PathCrossing.strict_transition give separate conditional slope steps.",
+        "limits": "The proof of one final transition uses compactness, first variations, regularity and global comparison beyond these lemmas. A strict advantage at one length does not locate the first change exactly."
+      },
+      {
+        "dir": ".",
+        "files": [
+          "search.py",
+          "candidates.txt",
+          "probe.txt"
+        ],
+        "title": "Which candidate codes survive a numerical check?",
+        "finding": "At 1.43 radians the binary candidate wins the pairwise comparison. At 1.45 the three-signal candidate wins. Going to four signals can require unequal angles even in a reflection-symmetric solution.",
+        "argument": "Exponentiate a tridiagonal matrix and solve for weights and neighboring angles consistent with the resulting matrix. Reconstruct the vectors, then check the entropy, total length, tangent identities and spectrum. The separate probe uses six starts per size up to five signals.",
+        "lean": "PathCount.edge_energy checks the cancellation for one edge. Solving the nonlinear equations is a floating-point computation.",
+        "limits": "The search can miss solutions. Here stationary means satisfying the equations for a candidate optimum. It has no connection to a clock state remaining unchanged under a Hamiltonian."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "QubitRatio.lean",
+          "QubitEntropy.lean",
+          "QubitMixing.lean",
+          "QubitDeterminant.lean",
+          "QubitFidelity.lean",
+          "SphereTriangle.lean",
+          "QubitSphere.lean",
+          "QubitSpread.lean",
+          "QubitBound.lean",
+          "QubitAttain.lean",
+          "QubitEquality.lean"
+        ],
+        "title": "Can one average bound the information in every qubit signal?",
+        "finding": "Draw two labels independently, including repeats. Average their fidelities, the squares of the root fidelities used for the path. This one number determines a sharp Holevo ceiling even if the source uses many noisy messages. At an average of 5/8 it is about 0.8113 bits.",
+        "argument": "For two levels the determinant determines the entropy. Averaging the fidelity formula splits four times the determinant of the mean into a term for separation and one for mixing. Strict concavity bounds their sum. A second convexity inequality accounts for the entropy already present in each individual signal.",
+        "lean": "PathQubit.entropy_bound and PathQubit.attain give the sharp function of the average for every finite qubit alphabet. PathQubit.sharp_iff proves equality exactly when all signals are pure or all identical. PathQubit.arc relates the Bures angles to ordinary spherical geometry.",
+        "limits": "Two-dimensional output, positive weights summing to one, no order assumed. A single measurement may yield less information. Three orthogonal levels can already take the average below the qubit range."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "QubitPlaces.lean",
+          "QubitChord.lean",
+          "QubitOptimum.lean",
+          "ThreeLevels.lean",
+          "QubitEndpoints.lean",
+          "QubitClassify.lean"
+        ],
+        "title": "Can more messages compensate for having just two levels?",
+        "finding": "No. At every angular budget the best qubit alphabet is matched by two equally likely pure signals. Up to a right angle, a positive budget forces every optimum to use just the two endpoints with equal weights, allowing repeats. From 1.44036603428 radians a single three-level code beats every qubit alphabet.",
+        "argument": "Place each signal at the distance traveled from the start. Doubled Bures angles are spherical angles for qubits. Straightening the path onto a circular arc can only decrease the mean cosine. Project onto the arc bisector to get a lower bound on average fidelity. Only balanced endpoints saturate it for a positive budget up to π/2.",
+        "lean": "PathQubit.optimum compares an attaining pair with every finite ordered list of mixed qubits. PathQubit.classify and PathQubit.whole give the equality cases. PathQubit.needs_three also rules out every two-message source in finite output dimension.",
+        "limits": "The criterion is Holevo information with no receiver fixed. The three-level construction can beat the qubit ceiling without being globally optimal. A path length in radians requires a dynamical model to imply a time in seconds."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "QubitNoise.lean",
+          "QubitPoints.lean",
+          "QubitJoint.lean",
+          "QubitCompression.lean",
+          "QubitInputEntropy.lean",
+          "QubitStability.lean"
+        ],
+        "title": "How much information survives unavoidable noise?",
+        "finding": "Suppose the signals themselves already have at least 0.4 bits of entropy on average. Even with unlimited path length they carry at most 0.6 bits. A balanced pair reaches that ceiling at a definite budget. An exact formula covers every shorter path and every entropy floor too.",
+        "argument": "Take two states with matching diagonal entries and opposite off-diagonal entries. As their separation increases the average state approaches complete mixing. After that the entropy of the mean cannot grow. The same two-state construction can replace any list, preserving the average fidelity and the mean of twice the square root of the determinant.",
+        "lean": "PathQubit.entropy_optimum and PathQubit.noise_optimum cover a lower bound on average entropy or on average mixing. PathQubit.compress preserves two averages and never lengthens a finite qubit list. PathQubit.near_endpoints limits the weight inside the path when the information deficit is small.",
+        "limits": "The replacement can change all preparations and their probabilities. The noise level here describes the source. A detector error rate alone does not specify the noise level."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "CompactHull.lean",
+          "OrderedMoments.lean",
+          "EntropyContinuity.lean",
+          "MomentRules.lean",
+          "PathCoordinates.lean",
+          "PathNodes.lean",
+          "PathReduction.lean",
+          "CoordinateTie.lean",
+          "SmallerHull.lean",
+          "ConnectedHull.lean",
+          "ConnectedSource.lean",
+          "ExtraMoment.lean"
+        ],
+        "title": "Can finitely many positions reproduce a continuous source?",
+        "finding": "Yes in fixed finite dimension. For a continuous path with d output levels and any probability distribution over positions, at most d² actual positions on an interval suffice to match the average state and mean entropy, hence the information. Allow d² + 1 if the domain can be disconnected or if an interval must also match another continuous average.",
+        "argument": "A Hermitian trace-one state and one entropy value fit in d² real coordinates. Their integrals belong to a compact convex hull. Select a positive finite combination, put its labels back in order and recover the two averages. The ordered sample respects the path length. On a connected set, a tie for the largest rescaled affine coordinate lets one new point replace two.",
+        "lean": "PathMoments.Source.reduce treats compact ordered domains. PathMoments.Source.connected saves a position on connected domains. PathMoments.Source.more preserves one extra average. PathMoments.Source.real_list allows the carrier to change. PathMoments.Source.qubit and PathMoments.Source.noisy give the qubit upper bounds. PathMoments.Source.beats compares the continuous qubit ceiling with the explicit triple.",
+        "limits": "Compact ordered parameter domain with measurable opens and continuous states. Finding one equivalent finite distribution does not show the original distribution was finite. This classical dimension-dependent reduction cannot give a bound uniform in dimension."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "PathTickets.lean",
+          "QubitArc.lean",
+          "ArcLength.lean",
+          "ContinuousQubit.lean"
+        ],
+        "title": "Can the continuous path stay noisy between readings?",
+        "finding": "Yes. The best noisy qubit pair can be joined with no extra angular cost. It attains the optimum even against arbitrary distributions of readings, with a minimum entropy imposed either on each state or on average.",
+        "argument": "Follow a great circle in the lifted sphere of qubit states. The noise is lowest at the ends. The angle between any two positions equals their separation times the full angle, so refining the partition cannot increase its cost. Use the two endpoints equally often.",
+        "lean": "PathMoments.Tilt.distance computes every angle. PathMoments.Tilt.inputs checks the entropy floor. PathMoments.attain and PathMoments.pure_optimum include arbitrary Borel probability competitors.",
+        "limits": "This controls the full path in state space. Intermediate states can change spectrum, a restriction that matters for clocks driven by a fixed Hamiltonian."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "PolarFrame.lean",
+          "Uhlmann.lean",
+          "BuresAngle.lean",
+          "SphereArc.lean",
+          "BuresSegment.lean",
+          "PathJoin.lean",
+          "PathSampling.lean",
+          "PathEquivalence.lean",
+          "ContinuousThree.lean"
+        ],
+        "title": "Does a continuous path cost more than the readings on it?",
+        "finding": "Every finite list can be joined continuously in the same dimension at exactly its original cost. At each budget the attainable information values agree in both descriptions. A continuous three-level source beats all qubit paths and all two-signal lists from 1.44036603428 radians upward.",
+        "argument": "Represent each pair by unit vectors whose inner product equals the root fidelity. A shortest spherical arc projects to a path of density matrices. Projection can only shorten distances, and the endpoints already use the entire arc length. Joining such arcs preserves the cost of the whole list.",
+        "lean": "PathMoments.segment and PathMoments.realize check the geometry including singular states. PathMoments.insert_list keeps the prior. PathMoments.connected_values gives the equivalence and PathMoments.three_levels the strict dimension comparison.",
+        "limits": "The paths may have corners or change spectrum. Equal spacing of the labels does not impose a single clock Hamiltonian. The geometry is established. The first transition could occur earlier."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "PathEndpoints.lean",
+          "EndpointLaw.lean",
+          "ContinuousEquality.lean",
+          "SphereBetween.lean",
+          "WholeArc.lean"
+        ],
+        "title": "Can an optimal qubit clock use infinitely many dates?",
+        "finding": "Yes, if several dates produce the same state. At positive budgets up to a right angle the optimum requires exactly two pure endpoint states, with probability one half each. Below a right angle the entire path must be pure. At a right angle its midpoint can be completely mixed.",
+        "argument": "Preserve one extra average for each test of the states. Each sampled optimum uses the entire budget so all tests refer to the same two endpoint states. A nonnegative test vanishing just there forces concentration. Shortest arcs on the sphere determine the intermediate states below a right angle.",
+        "lean": "PathMoments.Source.optimal_iff classifies every Borel prior. PathMoments.Source.all_pure forces even unused states to be pure. PathMoments.mixed_middle checks the exception at a right angle.",
+        "limits": "Positions with the same state count together. The exact equality test assumes no imposed noise floor. It says nothing about the rate at which a clock traverses a path."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "OrbitMesh.lean",
+          "OrbitSpeed.lean",
+          "EnergyClock.lean",
+          "OrbitOverlap.lean",
+          "OrbitVariance.lean",
+          "ClockLength.lean",
+          "DialSpectrum.lean",
+          "DialEntropy.lean",
+          "ThreeEnergy.lean",
+          "DialGram.lean",
+          "FixedSeparation.lean"
+        ],
+        "title": "Can one fixed clock carry more than a bit?",
+        "finding": "Yes. Three dates on one fixed three-level clock carry between 1.0002996 and 1.0002999 bits at an angular cost of 1.5 radians. This exceeds all qubit paths even with arbitrary reading distributions, and all two-signal alphabets even with more levels.",
+        "argument": "The clock energies are −2, 0 and 2. Their probabilities are 9/32, 7/16 and 9/32. Give the midpoint one eighth of the probability and split the rest between the endpoints. Compute the full cost from the energy variance and the information from the three eigenvalues of the weighted overlap matrix.",
+        "lean": "PathClock.Clock.length_iff proves the pure-orbit length formula. PathClock.Dial.full_cost, PathClock.Dial.interval and PathClock.Dial.separation check the whole trajectory, the bit interval and both comparisons.",
+        "limits": "Holevo information describes an asymptotic encoding limit with collective decoding. The date is supplied to the encoder. Neither the first winning clock nor the existence of physical passage follows."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "CosineDates.lean",
+          "ZeroTriples.lean",
+          "ZeroRadius.lean",
+          "EndpointPressure.lean",
+          "ThirdLevel.lean"
+        ],
+        "title": "How far apart must the energies of a stationary clock be?",
+        "finding": "Averaging every reading of one pure orbit can remove all coherence between different energies only if each occupied gap spans at least π in phase over the observation window. Three occupied levels need a total span of at least 8π/3. As one gap approaches π, every third level must recede without bound.",
+        "argument": "Fold the dates about the midpoint. Each gap is a zero of the same average cosine. At most one positive zero fits up to 2π. When two adjacent gaps coincide their doubled frequency must also cancel. A near-minimal gap forces dates toward the endpoints, where two further phases cannot both cancel at bounded frequency.",
+        "lean": "ClockStationary.Dates.spacing, harmonic and triple prove the gap and span bounds. ClockStationary.Dates.repel gives a quantitative lower bound on the excess over a minimal gap.",
+        "limits": "This step assumes exact cancellation of the centered cosine moments. Gaps are measured in units of πℏ divided by the duration. A stationary state alone need not supply a pure orbit of readings."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "GaussianPair.lean",
+          "GaussianLoss.lean",
+          "GaussianConstants.lean",
+          "GaussianTail.lean",
+          "WindowSum.lean",
+          "GibbsWeights.lean",
+          "TimeEntropy.lean"
+        ],
+        "title": "Can many rare energy levels hide an extra bit?",
+        "finding": "No. Suppose one distribution over dates cancels every occupied gap. The entropy of the energy probabilities is at most 1 bit if the duration times the energy uncertainty is at most πℏ/2. Equality requires exactly two occupied energies, equal populations and the full budget.",
+        "argument": "Center each energy and divide by πℏ per window, giving x. The sum of exp(−2x²) over occupied levels is at most 2exp(−1/2). Moving the nearest two apart costs more than every remaining term combined. Comparing the populations with these normalized Gaussian weights gives an entropy bound in any finite dimension.",
+        "lean": "ClockStationary.gaussian includes the strict result for three or more levels. ClockStationary.entropy proves the full quadratic upper bound. ClockStationary.one_bit gives the threshold and the equality conditions on the populations.",
+        "limits": "This is a bound on the entropy of a finite energy distribution under common phase cancellation. Turning it into a test of a physical source requires relating those assumptions to the measurement and the prepared states."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "EnergySupport.lean",
+          "OrbitBlocks.lean",
+          "BlockEntropy.lean",
+          "CommonDates.lean",
+          "AngleCeiling.lean"
+        ],
+        "title": "Can the date come from a stationary source?",
+        "finding": "At 1.5 radians a stationary average forces less than 0.93645 bits for every finite pure clock on a single Hamiltonian orbit. Supplying three dates from outside gives over 1.0002996 bits. The margin exceeds 0.06384 bits and does not rely on fixing the number of levels.",
+        "argument": "Average all readings. If this state commutes with the Hamiltonian, every off-block matrix entry is zero. Replace the date distribution by a finite one with the identical average. Combine repeated energies and use the cancellation bound. This charges the whole trajectory between the first and last allowed dates.",
+        "lean": "PathClock.Clock.quiet_iff, classical_value and common derive the assumptions. PathClock.Clock.quadratic and right_limit give the general bounds. PathClock.Clock.excluded compares the example directly in bits.",
+        "limits": "The restriction applies to a pure orbit with stationary mean. An interacting source, a signal that is actively changed on receipt or discarded outcomes may evade it. This comparison alone cannot establish a passage of time."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "GaussianScale.lean",
+          "DominatingPair.lean",
+          "BinaryTangent.lean",
+          "EntropyEnvelope.lean",
+          "StationaryBound.lean"
+        ],
+        "title": "What is the short-window information limit?",
+        "finding": "For a pure orbit with a stationary average, write L for its angular budget and take 0 ≤ L ≤ π/2. The upper bound in bits is binary entropy evaluated at (1 − √(1 − 4L²/π²))/2. For positive L, matching it requires two occupied energies and the entire allowed length.",
+        "argument": "Every narrower Gaussian also weighs the occupied energies no more heavily than a pair one unit apart. Choose the Gaussian coefficient from the derivative of binary entropy with respect to the variance. The resulting tangent bound touches the desired curve at the specified budget.",
+        "lean": "ClockStationary.compression and binary_envelope control the Gaussian sums. ClockStationary.sharp handles both endpoints. PathClock.Clock.bound applies it to the actual source, including continuous priors.",
+        "limits": "The exact short-window comparison charges every point on the orbit and assumes a stationary average of pure states. Longer windows can carry more than one bit."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "DateRigidity.lean",
+          "Resonance.lean",
+          "StationaryEquality.lean",
+          "OptimalClock.lean"
+        ],
+        "title": "When does a clock reach the limit?",
+        "finding": "Every positive budget up to a right angle has an optimizer. Use two occupied energies one half-cycle apart across the window. Send the first and last dates equally often. The energy populations multiply to (L/π)², so these populations are equal only at L = π/2. Repeated energy levels and unused dimensions do not improve the score.",
+        "argument": "The information and the variance determine the phase gap. Cancellation at π forces the actual date distribution onto the endpoints because the sine is positive everywhere between them. The real part fixes their equal weights. The reverse construction gives the bound exactly, including a constant clock at zero.",
+        "lean": "PathClock.Clock.endpoint_law identifies the entire probability measure. PathClock.Clock.equality is the equivalence for positive budgets. PathClock.Clock.optimum constructs a two-level clock and compares it with every finite dimension.",
+        "limits": "At zero cost every reading is the same state, so the date law is unrestricted. The classification concerns a stationary average and charges time times energy spread, with no restriction on the spacing of available levels."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "ClockMeasures.lean",
+          "RemotePreparation.lean",
+          "RemoteBorn.lean",
+          "ClockShell.lean",
+          "ShellReader.lean",
+          "RemoteOptimum.lean"
+        ],
+        "title": "Which ensembles can a stationary partner prepare?",
+        "finding": "Exactly those whose average commutes with the signal Hamiltonian. This holds for the entire distribution on a single pure orbit. Arbitrarily large finite auxiliary systems, initial mixtures and general measurements on the partner cannot improve the short-window optimum.",
+        "argument": "Keep every outcome. Averaging the conditional states gives the stationary reduced state. For the reverse direction, pair each occupied energy with its opposite, then measure the partner using the complex conjugate phases. The phase cancellations give a normalized measurement, even for continuous distributions.",
+        "lean": "RemoteTime.born connects the conditional state with joint test probabilities. RemoteTime.criterion proves the equivalence. RemoteTime.maximum and equality give the optimum and all ties. RemoteTime.cannot_supply rules out the specific three-date clock.",
+        "limits": "The total Hamiltonian is additive. The timing observable on the partner may require a phase reference. Discarding failures, touching the signal or treating the entire laboratory as one joint measurement changes the question."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "InvariantClock.lean",
+          "StillClock.lean"
+        ],
+        "title": "What if the partner’s reader must conserve its energy?",
+        "finding": "Every possible report then leaves the signal stationary. On a single pure Hamiltonian orbit all prepared states must be identical and the information is zero. Conversely a constant orbit can be prepared for any requested distribution of reports.",
+        "argument": "An invariant effect has entries only between equal reader energies. Additive stationarity then forces equal signal energies for every surviving matrix element, separately on every measurable set of dates. A true orbit has fixed nonzero magnitude for each coherence between occupied energies.",
+        "lean": "RemoteTime.no_coherence proves the block restriction for each event. RemoteTime.autonomous_iff characterizes feasibility and RemoteTime.silent gives the identical states and zero information.",
+        "limits": "The effect acts only on the partner. A test comparing both systems together can conserve their total energy while accessing relative phase. Supplying a separate phase reference also changes the model."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "RemotePositive.lean",
+          "RemoteInverse.lean",
+          "ClockFilter.lean",
+          "Heralding.lean",
+          "BestFraction.lean"
+        ],
+        "title": "How often can a stationary source imitate a chosen signal?",
+        "finding": "If a success flag is allowed and the unconditioned target state is fixed to the dephased starting state, any desired date law is possible on some runs. The maximum success probability is the reciprocal of the largest eigenvalue of the phase matrix. At least one run per occupied energy level can be kept on average.",
+        "argument": "Failure must leave a positive residual state. Invert the purification on its occupied subspace to turn this into one matrix inequality. The phase measurement scaled by the success probability works exactly whenever the inequality holds. Its missing probability is the flagged failure outcome.",
+        "lean": "RemoteTime.success checks both outcome probabilities. RemoteTime.filter_iff gives the exact test, RemoteTime.best_rate its closed interval of solutions, and RemoteTime.universal a dimension bound.",
+        "limits": "The target reduced state before selection keeps each energy block of the initial pure state and removes coherence between unequal energies. The result allows all partner measurements. Changing this marginal, charging the phase reference or allowing a date-dependent target operation changes the problem."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "DialFilter.lean",
+          "DialPhases.lean",
+          "DialRate.lean",
+          "DialPostselection.lean"
+        ],
+        "title": "Can discarding 40% of trials reproduce the three-date signal?",
+        "finding": "No. With the same dephased target marginal, success lies between zero and 57.662949% to the shown precision. Keeping 60% is impossible. Keeping 57% works. Without a record of failures the accepted data alone cannot distinguish this stationary preparation from supplied dates.",
+        "argument": "Center the phases at the middle date. In the resulting 3 by 3 matrix the diagonal entries are one, the adjacent entries are (1 + 7 cos 1)/8 and the outside entries are (1 + 7 cos 2)/8. Factor the odd and even parts, certify the largest eigenvalue and take its reciprocal.",
+        "lean": "RemoteTime.Example.entry computes the matrix. RemoteTime.Example.permitted proves both directions for every success rate. RemoteTime.Example.exact_rate certifies the optimal probability between 0.57662948 and 0.57662950.",
+        "limits": "The retained trials must have exactly the specified relative probabilities and states. The target before selection has the same three energy populations and no off-diagonal entries. The theorem does not bound a source free to change that state."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "BinaryScore.lean",
+          "GapMask.lean",
+          "MaskedTrace.lean",
+          "DateEstimate.lean",
+          "MixedOrbit.lean",
+          "DateArc.lean",
+          "SingleDate.lean",
+          "DatePartner.lean"
+        ],
+        "title": "Can I test the date from one noisy signal?",
+        "finding": "Ask a fair yes-or-no question about the date. At energy spread times duration L in units of ℏ, a stationary partner can give at most 1/2 + L/π probability of a correct answer. This upper bound allows mixed signals on a single unitary orbit, any two conditional date distributions and an unrestricted measurement on the signal.",
+        "argument": "Give the two answers the same prior. Their average state is stationary. Within an energy block they agree. Below a relative half turn, rotating a matrix entry across the window cannot average it to zero unless it starts at zero. Thus any difference visible to the receiver must cross at least a half turn. Weight the binary observable by distances from the mean energy and use positivity of two squares.",
+        "lean": "DateBit.Orbit.gap proves the support restriction. DateBit.restore handles energy degeneracies. DateBit.estimate bounds any observable satisfying the second moment bound. DateBit.Orbit.advantage applies to stationary means and DateBit.Orbit.limit to arbitrary stationary partners.",
+        "limits": "The energy spread is that of the original density matrix. For mixed signals it need not equal the statistical path length. The reader keeps every trial and acts only on the partner. The receiver gets no extra system or date label. This is a decision probability, distinct from the Holevo score."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "DateAxis.lean",
+          "DateResponse.lean",
+          "DateOptimum.lean",
+          "SuppliedDates.lean"
+        ],
+        "title": "How well can we read a single bit about a date?",
+        "finding": "At any budget L the stationary optimum is min(1, 1/2 + L/π). The same two levels, populations and fair endpoint dates as in the short-window information optimum also give the most reliable binary answer. A sender allowed to choose dates can strictly outperform this for every L between zero and π/2.",
+        "argument": "Use the balanced superpositions of the energy eigenstates as the two readout directions when the gap is π. With a sender, give both energies population one half and choose gap 2L. Set the phase of the readout to match that gap. At L = π/4 the success rates are exactly 75% and (2 + √2)/4, about 85.36%.",
+        "lean": "DateBit.Axis.endpoint computes the score of the phase measurement. DateBit.maximum proves attainability and the upper bound against mixed signals. DateBit.separation covers the whole strict interval. DateBit.quarter gives both exact numbers.",
+        "limits": "The two tasks have the same variance budget, equal priors and one unrestricted measurement on the signal. They can use different spectra. The advantage concerns information about the time label. Neither trial model generates the order of operations."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "TestContraction.lean",
+          "PurifiedTest.lean",
+          "BinaryVariation.lean",
+          "PathDecision.lean",
+          "MixedSpeed.lean",
+          "DateSender.lean"
+        ],
+        "title": "Can a freely moving sender do better with many dates or states?",
+        "finding": "For a fair bit, the sender’s optimum is (1 + sin L)/2 up to π/2 and one for all larger budgets. No number of additional levels or intermediary dates helps. This holds even for an arbitrary continuous path of mixed states within the angular budget. One fixed two-level Hamiltonian already attains it.",
+        "argument": "Choose purifications at the Bures angle. Write the difference of acceptance probabilities as a real inner product involving their sum and difference. The binary observable contracts norm. This gives the sine of the angle. Averaging over both conditional date laws cannot increase that difference. A mixed clock has path length at most its energy spread times the window in units of ℏ.",
+        "lean": "DateBit.fidelity verifies the probability bound. DateBit.path_limit transfers it to arbitrary Borel date laws. DateBit.Orbit.motion converts the energy budget and DateBit.sender_maximum proves attainability.",
+        "limits": "This is a consequence of standard state discrimination and speed bounds. It concerns one fair bit about a date. The Holevo information optimum for a free path can benefit from more than two signals."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "DateTranslate.lean",
+          "UniformMotion.lean",
+          "DateMoments.lean",
+          "ClockVariation.lean",
+          "MeanVariation.lean",
+          "GapProbe.lean",
+          "ProbeMoment.lean",
+          "DateSlope.lean",
+          "DateLimit.lean",
+          "AngularDecision.lean"
+        ],
+        "title": "Does the gap survive if only actual motion counts?",
+        "finding": "Yes. Measure the total motion of the mixed state by the Bures angle, summing the changes over any partition of the whole window. A stationary partner still cannot beat min(1, 1/2 + L/π) for one fair bit. Every budget is attained. This removes the need to bound unused energy spread.",
+        "argument": "Take a small step to either side of every date. The common unitary law and the partition budget bound the change in the state. Compare the two answers with opposite signs. Stationarity makes the cost of the two probes identical after averaging. Divide the measurement entries by their energy gaps, which are at least π where the answer changes. A sine limit recovers the original score.",
+        "lean": "DateBit.Orbit.cost and variation bound translated states without sampling new dates. DateBit.Orbit.central combines the conditional averages. DateBit.probe_cost and signal recover the observable in the limit. DateBit.Orbit.angular_limit needs only a stationary mean. DateBit.angular_maximum and angular_separation give the exact decision theorem and gap.",
+        "limits": "The partner acts alone, the state follows a single unitary orbit and all outcomes count. This is a single-use result on a fair binary label. It makes no claim that a mixed orbit has the same Holevo information limit as a pure one."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "ActiveGap.lean",
+          "HalfTurnRequired.lean",
+          "EndpointDates.lean",
+          "DateWeights.lean",
+          "MixedEndpoints.lean",
+          "ExactDates.lean"
+        ],
+        "title": "Which dates can attain the stationary decision limit?",
+        "finding": "With a positive angular budget up to and including π/2, attaining the linear bound forces the two answers to identify opposite endpoints of the actual window. The correct bit is fair, so each endpoint has probability one half. This holds for mixed signals as well.",
+        "argument": "If every entry carrying the answer crosses more than a half turn, finite dimension permits a stricter bound. Equality needs an exact half turn. Averaging this entry to zero excludes all interior dates. Any imperfect assignment of answers to the endpoints then strictly shrinks the bias.",
+        "lean": "DateBit.Orbit.requires_half_turn forces an active gap of π. DateBit.either_end and opposite constrain both original measures. DateBit.Orbit.shrinks gives the exact loss on relabelling. DateBit.Orbit.exact proves necessity. DateBit.angular_maximum supplies an example.",
+        "limits": "This classifies the date distributions. It does not classify all optimal density matrices or detectors. Zero motion and surplus budget beyond π/2 have different equality cases."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "SelectionPair.lean",
+          "SelectedSpacing.lean",
+          "SineCap.lean",
+          "SelectionBudget.lean",
+          "SelectionLimit.lean"
+        ],
+        "title": "How much can a missed reading improve the score?",
+        "finding": "For a pure clock with its dephased initial state as the unconditional signal, keeping at least 1/(1 + cos x) of attempts forces every occupied gap to be at least 2x. At total motion L the chance of correctly guessing a fair date label among successes is at most ½ + L sin(x)/(2x).",
+        "argument": "Test the failure effect on two energy amplitudes phased at the midpoint. Then bound the sine of each phase displacement and sum with the same pair weights as the energy variance. Two representative dates bound the score for arbitrary date distributions.",
+        "lean": "ChosenDate.pair, ChosenDate.separation, ChosenDate.gain_falls, ChosenDate.strict_cap, ChosenDate.whole, ChosenDate.witness and ChosenDate.upper link a physical success submeasurement to the conditional score.",
+        "limits": "Here 0 < x ≤ π/2. The receiver gets the signal alone, the two classes are balanced among successes and a failure is reported. Mixed signal orbits and other unconditional marginals need separate analysis."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "SelectedEndpoints.lean",
+          "SelectedModel.lean",
+          "SelectedAngle.lean",
+          "SelectedOptimum.lean",
+          "SelectedRates.lean"
+        ],
+        "title": "How many attempts can we keep and still match the sender?",
+        "finding": "Exactly 1/(1 + cos L) of attempts at most for 0 < L ≤ π/2. At π/4, keeping all gives 75% correct. Keeping two thirds allows 82.48%. Keeping 2 − √2 (about 58.58%) already allows the sender’s full 85.36%.",
+        "argument": "Choose two energies separated by 2x, where x is the larger of L and arccos(1/q − 1) with the argument capped at one. Adjust the populations to keep length L. The failure effect is a nonnegative multiple of the identity plus a positive rank-one term. This realizes the upper bound for every required fraction q.",
+        "lean": "ChosenDate.prepare, ChosenDate.full_cost, ChosenDate.attained, ChosenDate.maximum, ChosenDate.threshold, ChosenDate.beats and ChosenDate.quarter include the physical readout, an explicit detector and the comparison even to clocks retaining more than required.",
+        "limits": "Among successes the two labels are equally likely. The proof allows any finite pure orbit with its prescribed dephased marginal. The maximum covers zero and surplus motion separately. It is not a finite-sample confidence bound."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "CosineSupport.lean",
+          "CosineMoment.lean",
+          "FastestClock.lean",
+          "SharpSpacing.lean",
+          "SelectedSpectrum.lean",
+          "SelectedEquality.lean",
+          "SelectedLabels.lean",
+          "ExactSelection.lean"
+        ],
+        "title": "Could a more complicated clock tie the optimum?",
+        "finding": "At 0 < L ≤ π/2, any optimal pure clock spends the full budget. The bit identifies opposite endpoints with certainty as dates, even though the receiver can guess it incorrectly. There are exactly two occupied energies. Their separation is 2x and their population product is (L/(2x))². When the fraction constraint binds, the apparatus must use exactly that fraction.",
+        "argument": "The supporting parabola for the return amplitude fixes the offsets for a clock reaching the sender bound. On the other branch each occupied pair must attain its own sine inequality. A common distance on the energy line permits only two occupied values. Equality of averages forces the original conditional date laws to be point masses.",
+        "lean": "ChosenDate.fastest, ChosenDate.limited, ChosenDate.shape, ChosenDate.Game.sharp, ChosenDate.distribution and ChosenDate.exact. The result is about the original date laws and total population in each energy eigenspace.",
+        "limits": "Unoccupied energies, energy degeneracy and phases inside the occupied eigenspaces can remain. A classification of every joint preparation or every detector is a different question."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "SelectedIsometry.lean",
+          "SelectedCompression.lean",
+          "SelectedDetector.lean",
+          "SelectionClassification.lean"
+        ],
+        "title": "Do these conditions suffice on the actual clock?",
+        "finding": "Yes. For any specified finite pure clock, two conditional date laws and actual retained fraction r at least q, the optimal score is attainable exactly when the labels identify opposite endpoints, the two required energy populations and gap are present, and r(1 + cos x) ≤ 1.",
+        "argument": "Normalize the occupied component in each energy block. These orthogonal vectors define an isometry from the effective qubit into the original clock. Lift the signal path and the detector, explicitly assign the unused complement and verify the full partner measurement by the same phase matrix.",
+        "lean": "ChosenDate.Doublet.iso, ChosenDate.Doublet.lift_state, ChosenDate.Doublet.filter, ChosenDate.Doublet.complete, ChosenDate.Doublet.lift_score and ChosenDate.classification.",
+        "limits": "This equivalence applies at positive motion up to π/2. It decides whether matching devices exist, with the dephased marginal held fixed. It does not assert uniqueness of the receiver or of the joint state."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "MixedContrast.lean",
+          "MixedSpeedLaw.lean",
+          "MixedFailures.lean",
+          "MixedAngle.lean",
+          "MixedDecision.lean"
+        ],
+        "title": "Does mixing the signal change the price of lost readings?",
+        "finding": "For a qubit, let y be half the energy gap and a be twice the magnitude of the off-diagonal entry. Its exact Bures length is ay. Keeping a fraction q requires q(1 + a cos y) ≤ 1 for 0 < y ≤ π/2. This allows smaller gaps than the pure fixed-marginal test.",
+        "argument": "The failure state has trace 1 − q and must cancel the retained coherence. Test it along its phase to get a bound. At fixed motion L the balancing angle is the smallest x between L and π/2 with q(1 + (L/x) cos x) ≤ 1. Faster or slower qubits cannot exceed ½ + L sin(x)/(2x).",
+        "lean": "MixedDate.sine, MixedDate.motion, MixedDate.remainder, MixedDate.loss, MixedDate.exists_fit, MixedDate.Fit.unique and MixedDate.Fit.upper.",
+        "limits": "The upper bound uses actual angular motion, allows any finite stationary partner and any initial marginal, and covers all mixed two-level orbits. A general mixed signal can occupy more levels."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "MixedPartner.lean",
+          "DampedSignal.lean",
+          "DampedPreparation.lean",
+          "DampedOptimum.lean",
+          "DampedAdvantage.lean"
+        ],
+        "title": "Can a mixed qubit beat all pure clocks after losses?",
+        "finding": "Yes, across the whole interval where the minimum fraction kept exceeds the sender threshold but is below one. At π/4 a mixed qubit keeps 8/11 and scores 82.48% correct among those kept. Matching that score with a pure clock under the same marginal rule requires keeping at most 2/3.",
+        "argument": "Use equal populations and reduce the magnitude of the coherence so the actual motion is still L. A Bell pair with opposite partner energies gives a physical implementation. The discarded outcomes cancel the retained average coherence. The best qubit rotates through a smaller angle than the optimal pure clock.",
+        "lean": "MixedDate.from_bell, MixedDate.admissible, MixedDate.supplied, MixedDate.Fit.maximum, MixedDate.edge, MixedDate.strict and MixedDate.quarter.",
+        "limits": "Each source has its own energy populations fixed before filtering. The pure comparison covers every finite dimension. The mixed optimum here is over qubits. Energy spread can exceed actual Bures length on a mixed clock."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "EightyPercent.lean"
+        ],
+        "title": "Can a stationary pair keep 80% and get 80% right?",
+        "finding": "At π/4 of actual motion, a mixed qubit can deliver more than 80% accuracy among successes at an 80% preparation rate. Every finite calibrated pure orbit falls short.",
+        "argument": "The optimal pure clock needs a half-gap greater than 5π/12. A mixed qubit can use a half-gap of 19π/50 with twice the off-diagonal magnitude equal to 25/38. Elementary inequalities certify both conclusions independently of rounding.",
+        "lean": "MixedDate.pure_eighty and MixedDate.mixed_eighty use exact real inequalities. The mixed example uses a stationary pair and a physical measurement with a failure outcome.",
+        "limits": "The two labels are equally common among successes. Each source has the specified dephased initial marginal. The bounds concern population probabilities. A small sample can exceed them by chance."
+      }
+    ]
+  }
+]

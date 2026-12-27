@@ -1,0 +1,187 @@
+\input{shared}
+\hypersetup{pdftitle={From Bell pairs to a causal process}}
+\pdfbookmark[0]{The question}{start}
+\heading{From Bell pairs to\\a causal process}
+\capn{Private mathematical note for Jason Adams \quad $\cdot$ \quad Companion to \emph{Causal Order}}
+
+\sub{A direct test of the original clock network}
+In the original balanced ring, one excitation is shared on each edge. Every station has two qubits. In the earlier generator calculation, an odd cycle selected one common rotation axis under a station symmetry assumption. Does the same state also tell us which station can send information to which other station?
+
+Here is one precise interpretation we can test. Designate one qubit per station as an input and one as an output, leaving the assignment open. Ask whether the rescaled state gives normalized probabilities when every laboratory plugs in any allowed quantum channel. No order is assumed. Even this initial normalization test fails on the intact ring.
+
+\take{\textbf{Proposed sharp result.} For an $n$-station ring of maximally entangled pairs of local dimension $d$, the least trace distance from the ring state to a normalized process, over all port assignments and even allowing processes with no fixed order, is
+\[
+ \boxed{\,1-d^{-2}\,}.
+\]
+For two-level links it is $3/4$. All minimizers, after allowing port assignments, are mixtures of replacements of a single link by the maximally mixed pair.}
+
+\sub{What the result does and does not require}
+This distance compares two density operators on the same physical registers. It is neither a count of gates nor the cost of clock synchronization. Ordinary experiments on the original ring remain valid. A process matrix is a different use of a tensor that must pass additional tests.
+
+The most informative alternative changes which registers count as laboratories. Give one station a boundary role. Read just one of its halves in the number basis and leave the other unseen. Every outcome gives the remaining chain a unique compatible order. Switching the measured half reverses that order. The same stationary resource admits both choices.
+
+\sub{Guide}
+Sections 1--4 give the exact distance, all optimizers and a graph extension. Sections 5--6 quantify the role of energy and the boundary. Sections 7--8 give stability estimates. Sections 9--11 examine what can be inferred without known inputs, outputs or a schedule. Section 12 distinguishes static response from directional signalling.
+
+\capn{Mathematical development with substantial assistance from OpenAI's ChatGPT. Working proofs for review. No priority claim, independent human verification or experimental demonstration is implied.}
+
+\head{01}{A probability law stronger than a state}
+\sub{Convention}
+A laboratory has input $I_i$ and output $O_i$ of dimension $d$. Use an unnormalized Choi operator $J_i$ for a channel, so $J_i\ge0$ and $\tr_{O_i}J_i=I_{I_i}$. We absorb any full transpose in the test convention. A valid process $W\ge0$ obeys
+\[
+ \tr[W\bigotimes_i J_i]=1
+\]
+for every independent choice of trace-preserving channels. Instrument outcomes use positive channel components that sum to those $J_i$. Testing the completely depolarizing channels gives $\tr W=d^n$. Put $\sigma=W/d^n$ and $T(\rho,\sigma)=\frac12\|\rho-\sigma\|_1$. The instrument law is a hypothesis about how these operators are used. Measuring disjoint pieces of $\sigma$ by the ordinary Born rule has no directed signalling.
+
+\sub{Two consequences of normalization}
+\textbf{Output marginal.} Replacement channels $J_i=I_{I_i}\otimes \tau_i$ for arbitrary density operators $\tau_i$ imply $\sigma_O=I_O/d^n$ by linear span.
+
+\textbf{All outputs tested.} Perturb the strictly positive depolarizing channels by independent sufficiently small Hermitian matrices of zero output partial trace. The coefficient of the product of all perturbation parameters must vanish. By linearity,
+\[
+ \tr[\sigma\bigotimes_i (A_i\otimes B_i)]=0
+ \qquad\text{for arbitrary } A_i \text{ and traceless } B_i.
+\]
+Complex matrices are allowed by taking linear combinations. More generally the expectation of a product-basis term vanishes whenever each nonidentity site has a traceless output factor. This follows by perturbing just the sites in its support. Conversely these vanishings and the trace condition imply normalization by expansion.
+
+\sub{A simple failure on the qubit ring}
+Take $P_e$ the projector onto $(\ket{01}+\ket{10})/\sqrt2$ on link $e$, $P=\bigotimes P_e$. For $s_i=\pm1$ use $J_i=(I+s_i Z\otimes Z)/2$. These are valid channels. Expanding yields
+\[
+ \tr[2^n P\bigotimes_i J_i]=1+(-1)^n\prod_i s_i .
+\]
+A proper nonempty set of sites has a crossing link carrying just one $Z$, giving zero. The full set contributes $-1$ from each link. The answer can be zero or two regardless of which ports are called inputs. Dephasing the links in the number basis preserves this failure.
+
+\head{02}{Distance to the set of valid processes}
+\sub{A test independent of the port assignment}
+Use $n\ge3$, $d\ge2$, $D=d^2$, $m=D-1$, $a=1/m$. On each edge let $P_e$ project onto a maximally entangled vector, $Q_e=I-P_e$ and
+\[
+ Z_e=P_e-aQ_e=\frac{DP_e-I}{D-1},\qquad Z_*=\bigotimes_e Z_e .
+\]
+Here $Z_e$ is a two-port witness, distinct from the single-qubit Pauli matrix of Section 1. Its partial trace at either end vanishes. Expand it in a product operator basis of identity and traceless terms. Every term is traceless on both ports. Section 1 gives $\tr(\sigma Z_*)=0$ for every assignment.
+
+Measure the commuting tests $\{P_e,Q_e\}$ and let $K$ count the failed links. Put $p=\Pr(K=0)=\tr(\sigma P)$. Then
+\[
+ 0=\E[(-a)^K]\ge p-a(1-p),\qquad p\le 1/D.
+\]
+Since $0<a<1$, equality requires probability zero for $K\ge2$. Positivity also annihilates coherences into such subspaces. Measuring $P$ gives $T(P,\sigma)\ge 1-p$.
+
+\sub{Attainment}
+Choose a cyclic direction for all links. Replacing one link by $I/D$ turns the rest into an ordered chain. The initial input is maximally mixed, each intact maximally entangled link is the normalized Choi operator of a unitary, and the last output is traced. Multiplying by $d^n$ restores the correct factors. Sequential trace preservation proves validity. Tensoring with the unchanged links preserves distance, so the result is $1-1/D$. Every convex mixture of these single-link cuts is valid for this same assignment, has overlap $1/D$ and commutes with $P$, hence attains the distance.
+
+\take{The overlap bound and the distance bound are different optimizations. A polarized input at the cut can retain the best overlap while moving farther away in trace distance. Section 3 determines both equality cases.}
+
+\sub{A first robust form}
+Let $\delta=1/D-p$ and $\eta=\Pr(K\ge2)$. On the latter set the witness is at least $-a^3$. Thus $(a-a^3)\eta\le(1+a)\delta$, giving
+$\eta\le m^2\delta/(D-2)$. This estimate is uniform in ring length. It only bounds the weight of multiple failed links. Coherences within the remaining space need a separate argument.
+
+\head{03}{Every optimal repair}
+Denote the all-good vector by $|0\rangle$ and the single-defect spaces by $H_e$ (the $Q_e$ space on link $e$ with all others good). At optimal overlap the state is supported on $|0\rangle\oplus\bigoplus_e H_e$. If an edge joins two outputs, its marginal is $I/D$. Failure on that edge alone already exhausts $1-p$. All other edges are pure, forcing the product cut at that edge. Two such edges preclude equality. Otherwise port counting forces one input and one output on every edge, consistently around the ring.
+
+\sub{Eliminating coherences between distinct defects}
+Order each edge as input then output and write $|0_e\rangle$ for its good vector. For a unit defect vector $|b\rangle\in Q_e$, put
+\[
+ T_{eb}=|b\rangle\langle0_e|+Q_e(A\otimes I)Q_e,\qquad
+ A=-\frac{\tr_O(|b\rangle\langle0_e|)}{d-2/d}.
+\]
+The numerator is traceless. Expanding $Q_e$ shows $\tr_O[Q_e(A\otimes I)Q_e]=(d-2/d)A$. Thus $T_{eb}$ has zero output partial trace, sends the good vector to $b$ and has range in $Q_e$. A product of such edge tests, one per edge, has zero expectation by Section 1 since every output is hit by a traceless factor. Use $T_{eb}$ and $T_{fc}^\dagger$ on distinct edges and $Z_g$ elsewhere. Compressed to the allowed space the product is exactly $|e,b\rangle\langle f,c|$. All cross blocks therefore vanish.
+
+\sub{Identifying the remaining blocks}
+Contract $\sigma$ against all $Z_f$ except at $e$, obtaining $R_e$. Testing against every matrix of zero output partial trace gives $R_e=Y_e\otimes I$. Its defect block is exactly $X_e=\sigma|_{H_e}$ and its good-to-defect blocks are those of $\sigma$. Since $X_e\ge0$, $Y_e\ge0$. For each unit input vector one can choose a unit output vector making their product orthogonal to $|0_e\rangle$. The good diagonal is $\tr Y_e/d=\tr X_e/m$. These diagonals sum to $(1-p)/m=p$. Hence
+\[
+ \sigma=\sum_e (Y_e\otimes I)_e\otimes\bigotimes_{f\ne e}P_f .
+\]
+This is a convex mixture of cuts with arbitrary initial input states, and all such mixtures attain the overlap. To attain the distance, $P$ must maximize $\tr[(P-\sigma)E]$ over effects $E$. It must then commute with $\sigma$ by the positive and negative spectral subspaces. Thus each $(Y_e\otimes I)|0_e\rangle$ is proportional to $|0_e\rangle$. Full Schmidt rank forces each $Y_e$ scalar. This proves the claimed characterization.
+
+\head{04}{Graphs beyond a single cycle}
+\sub{When a global order is required}
+Take a finite directed graph without self-loops, with a separate $d$-level output and input for each directed wire. A station may have many ports. Missing input or output spaces have dimension one. Let $P$ again be the product of maximally entangled link projectors. Normalize processes by the total output dimension. For a linear order $\pi$ let $B$ be the set of wires pointing backwards and $b=|B|$.
+
+\take{\textbf{Fixed-order distance.} The least trace distance from $P$ to a process compatible with $\pi$ is $1-d^{-2b}$. Minimizing over orders replaces $b$ by the fewest edges whose removal makes the graph acyclic.}
+
+\textbf{Proof.} Expand $\prod_{e\in B}P_e$ using $P_e=(I+mZ_e)/D$ and implicit identity on all other links. For any nonempty subset of backward edges its latest touched laboratory carries only output factors among the selected edges. In particular its output factor is traceless. Such terms have zero expectation in a process compatible with $\pi$.
+
+To see this directly, sum over later outcomes with depolarizing channels. At the latest touched laboratory vary the channel by a zero-output-trace perturbation. At earlier sites retain arbitrary instrument outcomes, whose Choi matrices span the full local space since sufficiently small positive matrices are possible outcomes. Prefix independence forces each coefficient to vanish. Consequently the probability of passing all backward tests is $D^{-b}$. Passing every link is no more likely. Measuring $P$ gives the lower bound.
+
+For equality replace exactly the backward links by $I/D$, each supplying an independent mixed input and a free output. Every remaining wire goes forward, so composition is normalized. The product commutes with $P$ and attains the bound. Finally any order supplies a feedback edge set, and a topological sort after removing such a set makes at most that many edges backward.
+
+\sub{A bound without a prescribed order}
+For $s$ edge-disjoint directed cycles, put $Z_C=\prod_{e\in C}Z_e$. Each positive contraction $(I+mZ_C)/D$ dominates the all-good projector on that cycle. Products of these contractions commute. In the expansion, every nonempty union of selected cycles touches an output at every touched site, so its witness has mean zero by normalization. Thus $\tr(\sigma P)\le D^{-s}$ even for general processes. This matches the ordered construction when the packing and feedback counts agree. No general equality between these graph parameters is assumed.
+
+\sub{Caution}
+The first bound concerns one specified order or the best such order. The second applies to any valid process. These statements price the conversion of states into process tensors. They do not estimate the cost of measuring phases on the original network.
+
+\head{05}{An energy price for a missing boundary}
+Suppose every laboratory has two $d$-level ports. Label number eigenstates $0,\ldots,d-1$ on each, with equal energy spacing $\hbar\omega$. Let $Q_i$ be the sum of its input and output numbers, and $Q=\sum_i Q_i$.
+
+\take{\textbf{Residue theorem.} In any normalized process state $\sigma$, the $Q_i$ modulo $d$ are independent and uniform. Consequently
+\[
+ \Pr(Q=q)\le 1/d,\qquad \Var Q\ge(d^2-1)/12 .
+\]
+In particular no such process is confined to a single additive energy shell.}
+
+\textbf{Proof.} Fix any list of residues $s_i$. In laboratory $i$, measure the input number $k$ and prepare the output number $s_i-k$ modulo $d$. This is a trace-preserving channel. Its Choi operator is the projector $\Pi_i$ onto the specified local residue. Process normalization gives $\tr(\sigma\bigotimes_i\Pi_i)=d^{-n}$. Summing gives uniform total residue. More strongly, fixing just the input observables and testing products of output phase characters in Section 1 shows that the total output residue is uniform even conditional on any joint measurement of the inputs. The nonconstant characters have traceless output factors at every site.
+
+For any real center $c$, replace each integer outcome by the closest integer to $c$ with the same residue. Choose ties consistently. The resulting $d$ consecutive integers have equal probabilities, so their mean square distance from $c$ is at least their variance $(d^2-1)/12$. Take $c=\E Q$. The proof requires the availability of the classical number-read and preparation tests above. A theory enforcing a strictly closed local energy budget might forbid these tests.
+
+\sub{A sharp cost for a conserving extension}
+Suppose the port state is reduced from a larger state of fixed additive charge $Q+Q_B=q_0$. The boundary $B$ carries the complementary charge with certainty. Its charge distribution has Shannon entropy at least $\log_2 d$ bits, variance at least $(d^2-1)/12$ and at least $d$ occupied levels. Its reduced state is block diagonal in charge. For a pure global state, entanglement entropy across this cut is at least $\log_2 d$.
+
+All bounds are attained by a chain with one fixed-number first input, complementary entangled links $\sum_k\ket{k,d-1-k}/\sqrt d$, and the last output maximally entangled in the same way with one unobserved $d$-level system. The theorem prices this representation of an unrestricted process. It does not require all physical clocks to have such a boundary. Logical ports encoded within a degenerate energy level also fall outside its hypotheses.
+
+\head{06}{What one station can do on the original ring}
+\sub{An order test with the port labels erased}
+Expand a normalized tensor in product bases of identity and traceless operators on the two ports per site. An order and port assignment are compatible exactly when in every nonconstant term of nonzero coefficient the latest touched laboratory is touched only on its input. A violation is detected as in Section 4. Conversely in a prefix test any term extending beyond the prefix has its last input-only factor killed by a trace-preserving channel there. Terms entirely in the prefix are independent of the remaining settings. Taking the empty prefix gives normalization.
+
+\textbf{Broken ring.} Trace out one whole station. There remain $s=n-1$ stations in a path, with one free mixed port at each end. Every intact link contributes a nonzero term on the two ports it joins. Hence a site later than both neighbors would require both ports to be inputs. Conversely if no such interior peak occurs, designate the port pointing to the earlier neighbor as input wherever one exists. The latest site touched in every product term of the links satisfies the rule, because it has at most one earlier neighbor. The first site can use either free choice of input consistent with these tests.
+
+Such permutations are precisely those grown from a connected initial segment by adjoining neighbors, equivalently obtained backwards by removing an endpoint at every step. There are $2^{s-1}$ compatible station orders and no pair has a forced direction.
+
+\textbf{One number measurement.} At the removed station measure the half entangled with the left end, retaining the answer $k$. The corresponding free port is now $\ket{d-1-k}$ for the complementary links of Section 5. The right free port remains maximally mixed. Every $k$ has probability $1/d$ and supplies a nonzero one-port traceless term at the left end. This forces it to be an input. The first intact link therefore requires the second station to be later. Inductively every link points to a later station, and the order is unique. It is valid by ordinary channel composition. Measuring the other half reverses every comparison. Ignoring $k$ restores the unmarked path.
+
+\take{\textbf{Where the asymmetry resides.} The measured half chooses a side, and knowing the result polarizes that endpoint. The unobserved half supplies exactly the minimum boundary system from Section 5. In the conditional state the remaining ports plus that half have sharp total charge.}
+
+\sub{Scope}
+These are exact compatibility statements for a specified Choi interpretation. The physical operation of measuring one half does not by itself turn ordinary state measurements on other laboratories into a channel. In particular the two directional descriptions do not let distant observers send messages by choosing a boundary readout.
+
+\head{07}{Stability of the overlap theorem}
+\sub{How far can a nearly optimal process be from a cut?}
+Consider the cyclic input-to-output assignment of Section 3. Keep its notation and write $\Pi$ for the sum of the all-good and single-defect projections. Put $\rho=\Pi\sigma\Pi$ and $\eta=\tr[(I-\Pi)\sigma]$. The projection estimate $\|\sigma-\rho\|_1\le2\sqrt\eta$ follows by purifying and computing the difference on the two projected components. We give a bound independent of ring length for fixed $d$.
+
+For an exact defect set $S$ let $p_S$ be its probability. Define $R_e$ by the full contraction of Section 3 on $\sigma$. As before $R_e=Y_e\otimes I$. With $X_e$ the single-defect block, let $\epsilon_e=\|Q_eR_eQ_e-X_e\|_1$. All other edge contractions are diagonal in defect patterns, hence
+\[
+ \sum_e\epsilon_e\le\sum_{|S|\ge2}|S|a^{|S|-1}p_S\le\eta.
+\]
+The product-vector test in Section 3 gives $Y_e\ge-\epsilon_e I$. Making each $Y_e$ positive by adding $\epsilon_e I$ costs at most $D\eta$ in summed trace norm.
+
+Embed each $R_e$ with all other links good and add these embeddings. Its good diagonal differs from $p$ by at most $(2\eta+D\delta)/m$, since $\sum_e\tr X_e=1-p-\eta$ and the good diagonal of each $R_e$ equals $\tr(Q_eR_eQ_e)/m$. For the good-to-defect vector on edge $e$, the difference from the corresponding block of $\rho$ has norm at most
+\[
+ \sum_{\emptyset\ne S\not\ni e}a^{|S|}\sqrt{p_Sp_{S\cup\{e\}}}.
+\]
+Indeed each off-diagonal block has trace norm at most the geometric mean of the two diagonal masses by positivity. Its partial contraction has no larger trace norm. Squaring by Cauchy--Schwarz and summing over $e$ gives at most $\sum_{|T|\ge2}|T|a^{2(|T|-1)}p_T\le\eta$. The two off-diagonal directions thus cost at most $2\sqrt\eta$.
+
+\sub{Cross terms between distinct defects}
+Choose unit basis vectors $b$ of each defect space. Use the matrices $T_{eb}$ from Section 3 with $\|T_{eb}\|\le2$, since the partial trace of $|b\rangle\langle0_e|$ has Hilbert--Schmidt norm $1/\sqrt d$. Define a column of operators with rows
+\[
+ L_{eb}=|Z_*|^{1/2}Z_e^{-1}T_{eb}^\dagger .
+\]
+On a vector with $k$ defects this row has norm at most $2a^{k/2-1}\|Q_e v\|$ and reaches only sectors $k,k-1$. Thus $\|Lv\|^2\le4mk a^{k-2}\|v\|^2\le4m^2\|v\|^2$ for $k\ge1$, and it vanishes for $k=0$. At most two input sectors reach any output sector, so $\|L\|^2\le8m^2$.
+
+\head{08}{Stability changes with the objective}
+Let $K^\circ$ be a contraction on defect labels with its diagonal edge blocks deleted, so $\|K^\circ\|\le2$. Then $B=L^\dagger(K^\circ\otimes\operatorname{sgn}Z_*)L$ has norm at most $16m^2$. Expanding, each summand contains $T_{eb},T_{fc}^\dagger$ for $e\ne f$ and all remaining $Z_g$. Its mean on $\sigma$ is zero by Section 3. Its compression to $\Pi$ acts as $K^\circ$ on the defects and kills the good vector. Trace duality bounds the trace norm of all cross-defect blocks together by $32m^2\sqrt\eta$.
+
+Adding Section 7's errors and normalizing the positive sum gives distance to a mixture of possibly polarized cuts at most
+\[
+ (4+32m^2)\sqrt\eta+(D+1)\eta+(2\eta+D\delta)/m .
+\]
+Indeed normalization costs at most the same trace-norm error again, canceled by the factor $1/2$ in distance. If the sum vanishes the bound is trivial. With an output--output edge its mixed marginal confines all other defects to probability at most $\eta+\delta$, giving distance at most $2\sqrt{\eta+\delta}$ to that cut by projection and marginal contraction.
+
+\sub{The trace-distance problem has a different scaling}
+Let $\xi=T(P,\sigma)-(1-1/D)$. Then $\delta\le\xi$. In the good versus orthogonal decomposition write $\sigma=\left(\begin{smallmatrix}p&b^\dagger\\ b&X\end{smallmatrix}\right)$. The only positive eigenvalue of $P-\sigma$ equals the distance $\lambda$ and satisfies
+\[
+ \lambda=1-p+b^\dagger(\lambda I+X)^{-1}b,\qquad \|b\|^2\le2\xi .
+\]
+The corrected embeddings of Section 7 therefore have combined off-diagonal vector norm at most $\sqrt{2\xi}+\sqrt\eta$. Replacing each $Y_e$ by its scalar mean costs at most $D$ times its off-diagonal vector norm, by maximal entanglement and the trace versus Hilbert--Schmidt inequality. Summing by Cauchy--Schwarz adds at most $D\sqrt n(\sqrt{2\xi}+\sqrt\eta)$. Thus distance to the exact unpolarized optimizers is $O_d(\min\{1,\sqrt{n\xi}\})$.
+
+This order is necessary. Mix all cuts uniformly with initial density $(1-s)I/d+s\ketbra0$, using a fixed input basis vector. Then $p=1/D$, $\|b\|^2=s^2(d-1)/(nd^4)$, and $\xi\le s^2/[nd^2(d+1)]$ by the same eigenvalue equation. In every single-defect space the fully polarized block has rank at most $d$. Project onto $m-d$ of its null directions per edge. Every unpolarized mixture gives this test mass $(m-d)/D$, whereas the example gives $(1-s)$ times that. For an allowed excess $t$ choose $s=\min\{1,d\sqrt{(d+1)nt}\}$. The worst distance among processes with $\xi\le t$ is thus $\Theta_d(\min\{1,\sqrt{nt}\})$.
+
+\input{inference}
+\end{document}

@@ -1,0 +1,42 @@
+\head{08}{An internal count and a test of direction}
+\sub{A count recoverable from the constraint}
+Consider the transition graph of the marker and flag labels that have nonzero ground weight. Two distinct labels are adjacent when their Hamiltonian block is nonzero. Assume this physical register decomposition is given. The empty paths form a copy of $G$. At each of them there is a tree of extensions, because every nonempty label has exactly one shorter neighbor and no cycles of such extensions are possible.
+
+If the original graph has minimum degree at least two, repeatedly stripping degree-one vertices from this transition graph leaves exactly the empty paths. Every extension tree is finite and is removed from its outer end. No vertex of $G$ is removed. Thus the $2$-core of the transition graph recovers the boundary without consulting which flag symbol means empty. Distance from it gives a unique nonnegative count $q$ equal to path length. The unique closest point tells us the reference. For a tree the whole transition graph is a tree, so this extraction needs a different boundary cue.
+
+\sub{A step without a list of gates}
+On the complete graph $K_{n+1}$, restrict to a root. Let $\Pi_q$ project onto its legal length-$q$ labels and all data. Define $F_q=-\Pi_{q+1}H\Pi_q$ for $q<n$. Each label has $n-q$ extensions with orthogonal target labels. Different parents have disjoint children. Hence on the parent space
+\[
+ F_q^\dagger F_q=(n-q)I,\qquad
+ \frac{F_q}{\sqrt{n-q}}\ket{\Phi_q}=\ket{\Phi_{q+1}},
+\]
+where $\Phi_q$ is the normalized conditional state in layer $q$. This isometry follows from the off-diagonal blocks and the reconstructed distance. Choosing increasing distance as later uses the special preparation at the core. The count has an endpoint. A periodic free Page--Wootters clock would require more structure.
+
+\sub{A stronger operational distance for large alphabets}
+Let $s$ be the number of events. Give each laboratory an independent uniform symbol in an alphabet of size $d$. It reports its arriving symbol, then writes its own symbol. A route violating order $\pi$ has an adjacent descent in that ranking. Thus some earlier laboratory reports the input of a later one with probability at least $B(\pi)$. In any $\pi$-compatible law, each such guess succeeds with probability at most $1/d$ because of the prefix condition. A union bound over possible pairs gives a lower bound $B(\pi)-\binom{s}{2}/d$ on the worst-setting distance. Together with Section 7 the best distance tends to $\min_\pi B(\pi)$ as $d$ grows at fixed graph size. This is an input--output test. It uses no knowledge of the route to select runs.
+
+\head{09}{Can the different orders interfere?}
+\sub{All permutations from the same spatial rule}
+Use the vertex version on $K_{n+1}$ with fixed reference $r$. There are $b_q=n!/(n-q)!$ labels of length $q$. A complete route visits each of the $n$ remaining vertices once. The probability of this class of records is
+\[
+ P_n=\frac{n!}{\sum_{q=0}^n b_q}
+     =\left(\sum_{j=0}^n\frac1{j!}\right)^{-1}\longrightarrow e^{-1}.
+\]
+This probability is independent of the settings. Without measuring the individual labels, the normalized projection on the class is
+\[
+ \frac1{\sqrt{n!}}\sum_{\pi}\ket{p_\pi}
+ V_{\pi_n}\cdots V_{\pi_1}\ket\Omega .
+\]
+Every permutation has the same weight. The complete graph has no built-in ordering of the other sites. Perfectly symmetric dynamics still specifies how a visit updates the carrier.
+
+\sub{An explicit interference observable}
+Let $n=2$, with other vertices $A,B$, and use carrier-only unitaries. Conditional on $R=r$, a flag on $AB$ identifies the two complete paths. Its probability is $2/5$ for this root, $2/15$ jointly with the choice of root. In this subspace measure the exchange of path labels. It flips the two flags on $rA,rB$ and swaps the mobile marker positions $A,B$. The mean is
+\[
+ \operatorname{Re}\langle V_B V_A\Omega\mid V_A V_B\Omega\rangle .
+\]
+For $V_A=X,V_B=Z$ it equals $-1$ because the Pauli matrices anticommute. For commuting gates it is $+1$. Completely dephasing the two labels first yields zero in both cases. Assigning outcome zero outside the selected pair of paths gives unconditioned means $-2/15$, $2/15$ and zero with the root included. One can therefore retain all trials.
+
+\take{The comparison separates coherent alternatives from a mixture with identical diagonal route statistics. It cannot certify that a laboratory used an unknown gate just once to prepare the state, or rule out an external implementation with an ordinary clock.}
+
+\sub{What the readout changes}
+The order test of Section 5 uses classical records. Interference needs access to coherent labels, with no uncontrolled copy of the route in a discarded environment. A violation of a common order in the classical records alone is compatible with ordinary random selection of a route. Quantum switches and interferometric tests of different gate orders predate this proposal.

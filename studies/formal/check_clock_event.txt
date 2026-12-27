@@ -1,0 +1,10 @@
+d=2  all 16 binary tables by complementation  largest error 1.0000000000
+d=3  all 512 binary tables by complementation  largest error 0.9428090416
+d=4  all 65536 binary tables by complementation  largest error 1.0000000000
+d= 2  perfect single 1.0000000000  all 1.0000000000  at error 0.1 single 0.5500000000  all 0.5500000000
+d= 3  perfect single 0.9428090416  all 0.9428090416  at error 0.1 single 0.4040440115  all 0.4040440115
+d= 5  perfect single 0.8000000000  all 0.9797958971  at error 0.1 single 0.3000000000  all 0.2816496581
+d= 6  perfect single 0.7453559925  all 1.0000000000  at error 0.1 single 0.2784700655  all 0.2500000000
+d=12  perfect single 0.5527707984  all 1.0000000000  at error 0.1 single 0.2491645729  all 0.1750000000
+six ticks  single change  error 0.0001  contrast 0.000346410162
+PASS: one-dial contrast, binary groups, offset norms and unconstrained-table LP

@@ -1,0 +1,6 @@
+48 exact finite Gibbs comparisons (floating-point arithmetic)
+g=0.30 beta=0.80  a(31,101,201,401)= 0.27029 0.16131 0.11704 0.08399 limit 0.000000
+g=0.60 beta=1.50  a(31,101,201,401)= 0.51812 0.55336 0.58692 0.60278 limit 0.614105
+g=0.80 beta=2.00  a(31,101,201,401)= 0.44111 0.45786 0.49091 0.51173 limit 0.526131
+g=0.93 beta=1.30  a(31,101,201,401)= 0.28482 0.18212 0.13686 0.10091 limit 0.000000
+12 Shannon cost checks and 36 hypergeometric observer checks passed

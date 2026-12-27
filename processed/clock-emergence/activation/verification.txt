@@ -1,0 +1,115 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lean --trust=0 -DwarningAsError=true
+
+[contact/Root.lean]
+'InternalContact.allZero' depends on axioms: [propext, Quot.sound]
+'InternalContact.switched' depends on axioms: [propext, Quot.sound]
+'InternalContact.diamond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternalContact.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternalContact.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternalContact.spans' does not depend on any axioms
+'InternalContact.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternalContact.unchanged' depends on axioms: [propext, Quot.sound]
+'InternalContact.determined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InternalContact.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[contact/Rigidity.lean]
+'RootBlind.peel' depends on axioms: [propext]
+'RootBlind.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBlind.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBlind.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBlind.groupSums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBlind.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBlind.pathBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBlind.steering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RootBlind.packingEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[contact/Boundary.lean]
+'ContactBoundary.defect' depends on axioms: [propext, Quot.sound]
+'ContactBoundary.enlarge' depends on axioms: [propext, Quot.sound]
+'ContactBoundary.blocks' does not depend on any axioms
+'ContactBoundary.star' depends on axioms: [propext, Quot.sound]
+
+[contact/Reader.lean]
+'ClockReader.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReader.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReader.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReader.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockReader.tags' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[trigger/Trigger.lean]
+'PairTrigger.constraints' depends on axioms: [propext, Quot.sound]
+'PairTrigger.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairTrigger.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairTrigger.general_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairTrigger.robust_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairTrigger.no_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairTrigger.ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairTrigger.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairTrigger.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairTrigger.overlaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairTrigger.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairTrigger.record_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairTrigger.record_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairTrigger.record_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairTrigger.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairTrigger.many_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PairTrigger.many_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[support/Contact.lean]
+'ClockContact.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockContact.unread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockContact.through_edge' depends on axioms: [propext]
+'ClockContact.invisible' depends on axioms: [propext]
+'ClockContact.fixed_midpoint' depends on axioms: [propext]
+'ClockContact.protected_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockContact.alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockContact.exact_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockContact.robust_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockContact.perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockContact.routed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockContact.budget_condition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockContact.routed_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockContact.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[witness/Reading.lean]
+'ClockSign.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSign.sum_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSign.area_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSign.fidelity_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSign.form_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSign.fidelity_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSign.tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSign.balanced_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSign.rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSign.branch_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSign.switch_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSign.perfect_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockSign.pointer_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[contact/check.py]
+Reader: all 9 root/reading pairs, both projection tests and rational bounds.
+Transport reduction: 7 small trees, 70 endpoint configurations, 320 rooted switch words, 3 forbidden cycles and a commuting control.
+Four- and seven-leaf star relations verified over the rationals.
+Known-origin pair construction and overlap identities passed.
+Three positions with the original two axes: rank 35/35.
+3 vertices: 1 unlabeled shapes, every rank 35/35.
+4 vertices: 2 unlabeled shapes, every rank 63/63.
+5 vertices: 3 unlabeled shapes, every rank 99/99.
+6 vertices: 6 unlabeled shapes, every rank 143/143.
+7 vertices: 11 unlabeled shapes, every rank 195/195.
+
+[trigger/check.py]
+PASS: 143 exact amplitude ratios, 572 sectors per model, 72 sharp bare gaps, all sharp copy distances.
+PASS: 12240 support tests across the three cuts for 1–8 copies.
+
+[support/check.py]
+Protected cuts: 2560 cases. Hidden control: 2205 paired tests.
+Position and setting dependencies: 145 trees, 1110 oriented cuts, 8410 settings.
+Two inward switches: all four assignments with and without phase repair.
+Routing: 225 four-rotation targets, 25 fixed-weight reconstructions.
+
+[witness/check.py]
+PASS: 21 exact triangle eigenmodes, same-code currents and spectra, 12 activation eigenmodes, 41 pointer pairs, 1089 bit-error geometries, 2500 real-matrix identities, 132 balanced readout pairs.
+
+PASS: 7 Lean files, 72 standard-only axiom reports, 4 calculation suites.

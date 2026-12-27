@@ -1,0 +1,5 @@
+59049 ternary rules per site, 57 surviving distance patterns
+Each of 3486784401 pairs of rules leaves at least one hidden gap of six
+Four labels separate the gap on both ladders and a 2401-point signed grid
+415 stationary layouts, four independent recording choices, all answer pairs verified
+Both sites write: worst error 0.250, average 0.125 over the four clock turns

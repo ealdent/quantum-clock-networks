@@ -1,0 +1,187 @@
+\head{E1}{Can pair interactions approximate the controls?}
+Consider a fixed positive semidefinite interaction $G$ and independently adjustable on-site energies $0\le V=\sum_i V_i\le v I$ on finite-dimensional sites. Suppose $L=G+V$ has a unique normalized zero-energy state $\psi$ up to phase, with gap at least $\delta>0$ throughout the tested family. The support and swap construction is an example. This appendix keeps every $V_i$ literally unchanged and replaces only $G$.
+
+Write $G=a_0 I+\sum_j a_j W_j$ with real coefficients, where $W_j$ is a tensor product of Hermitian unitaries on $k_j\ge1$ sites. Such products span all Hermitian matrices by spectral decomposition into projections, each half of identity plus a reflection. Put $\Lambda=\sum_j|a_j|$.
+
+\take{For $s\ge\max\{v,\delta,8\Lambda,16v\Lambda/\delta\}$ there is a fixed Hamiltonian with at most two sites per term, including added qubits. Adding the original $V$ gives a unique ground state with gap at least $\delta/4$. After discarding the added qubits its trace distance from $\ketbra\psi$ is at most
+\[
+                        16\Lambda(1+v/\delta)/s .
+\]
+Trace distance is half the trace norm. No measurement or success condition is required.}
+
+\sub{An undirected graph for each product}
+For one term suppress $j$. Give the subsets of its $k$ sites the edges of a cube, joining two subsets if they differ at just one site $i$. Set $w=2^k$. Take $D_0=I+w L_{\rm cube}$, where $L_{\rm cube}$ is the graph Laplacian. Tensor it with system identity, then change each off-diagonal edge $-wI$ to $-w U_i$, using the corresponding factor of $W$. The new $D_1$ is conjugate to $D_0\otimes I$ by the block unitary applying $\prod_{i\in S}U_i$ at vertex $S$. Every route around a square gives the same product, so no sequence of sites has been specified.
+
+Let $r,t$ be entries of $D_0^{-1}$ at a corner and between opposite corners, respectively. The constant eigenvector contributes $1/w$ to both. All other eigenvalues of the inverse are at most $1/(1+2w)$ since the cube is a product of binary edges. Thus $t\ge1/(2w)$ and $r/t\le3$. The corresponding entries of $D_1^{-1}$ are $rI,tW$. Couple a common base vertex to this cube by
+\[
+ B_1=\sqrt{|a|/(2t)}(\ket\varnothing-\operatorname{sgn}(a)\ket{\rm full})\otimes I.
+ \quad B_1^\dagger D_1^{-1}B_1=|a|(r/t) I-aW.
+\]
+\capn{For related reductions of many-body interactions see \ar{0802.1874}{Jordan and Farhi} and \ar{1408.5881}{Cao and Nagaj}. Here the adjustable terms are kept separate from the simulation of the fixed operator.}
+
+\head{E2}{Removing three-site terms}
+An edge that hops between two auxiliary qubits while applying $U_i$ still touches three sites. Replace each edge $uv$ of $D_1$ by two new vertices. Choose $M\ge6wk$. Give them diagonal blocks
+\[
+             M(2I-U_i),\qquad M(2I+U_i).
+\]
+Connect them to $u,v$ with scalar amplitudes $\sqrt{3wM/2}$ times the respective pairs $(1,1)$ and $(1,-1)$. Delete the old hopping and add $2wI$ at each endpoint for this edge. Eliminating the two new vertices by taking the Schur complement restores exactly $D_1$. Indeed $(2I\mp U_i)^{-1}=(2I\pm U_i)/3$. The two induced diagonal corrections are $-2wI$ each and the off-diagonal correction is $-wU_i$.
+
+\sub{A spectral estimate for the replacement}
+Let $C$ denote the diagonal of new blocks and $J$ the map from old vertices to new ones. Then $C\ge MI$ and $J^\dagger J=3wMk I$ by the degree of the cube. Thus $\|C^{-1}J\|^2\le1/2$. For vectors $(x,y)$ on old and new vertices, the enlarged quadratic form is
+\[
+       \avg{x,D_1x}+\avg{y+C^{-1}Jx,C(y+C^{-1}Jx)}.
+\]
+It dominates $(\|x\|^2+\|y\|^2)/2$ by $\|y\|^2\le2\|y+C^{-1}Jx\|^2+\|x\|^2$. Multiply the enlarged matrix by two to obtain $D_j\ge I$. Extend $B_1$ by zero on the new vertices and multiply it by $\sqrt2$ to obtain $B_j$. Its inverse sandwich is unchanged by block elimination and the two rescalings.
+
+\sub{All terms share one base vertex}
+Take $D=\bigoplus_j D_j$, stack $B_j$ into one column $B$, and set $c=a_0+\sum_j |a_j|r_j/t_j$. The fixed operator on this graph is
+\[
+   K=\begin{pmatrix}cI&\sqrt s B^\dagger\\ \sqrt s B&sD\end{pmatrix},
+   \qquad cI-B^\dagger D^{-1}B=G,\qquad
+   \|B^\dagger D^{-1}B\|\le4\Lambda .
+\]
+In particular $K\ge0$. Off-diagonal entries are scalar multiples of system identity. Diagonal entries contain at most sums of one-site terms.
+
+\sub{Physical qubits}
+Put one qubit at every vertex, including the base. With $b_u=\ket0\bra1$ at $u$, replace the matrix by $\sum_{u,v} b_u^\dagger b_v\otimes K_{uv}$. This is positive on every excitation sector by applying $K$ to the column $(b_v\Psi)_v$ in the quadratic form. Add $\delta(\sum_u b_u^\dagger b_u-I)^2$ and the original $V$. All terms have arity at most two. The one-excitation sector is exactly $K+I\otimes V$. Other sectors cost at least $\delta$.
+
+\head{E3}{A uniform gap and an unconditional error bound}
+Set $T=D^{-1}B/\sqrt s$ and $\tau^2=4\Lambda/s$. Since $D\ge I$, one has $\|T\|\le\tau$. Put $z=y+Tx$. The energy of a vector $(x,y)$ on the base and remaining vertices is exactly
+\[
+             \avg{x,Lx}+s\avg{z,Dz}+\avg{y,(I\otimes V)y}.
+\]
+Below we suppress the identity on graph vertices. Testing $(\psi,-T\psi)$ gives ground energy $0\le E\le v\tau^2\le\delta/4$. For $x\perp\psi$ the form is at least $\delta\|x\|^2+s\|z\|^2$. But
+\[
+      \|x\|^2+\|y\|^2\le (1+2\tau^2)\|x\|^2+2\|z\|^2
+                       \le 2(\|x\|^2+\|z\|^2).
+\]
+This subspace has codimension one. The second eigenvalue is at least $\delta/2$, establishing uniqueness and the gap, also after the excitation penalty.
+
+\sub{Why discarding the qubits improves the estimate}
+For the normalized ground vector, $\|z\|\le\sqrt{E/s}$, hence $\|y\|\le 2\tau$. The two block equations give
+\[
+    sDz=(E-V)y,\qquad (L-E)x=-T^\dagger(E-V)y .
+\]
+Because $0\le E\le v$ and $0\le V\le vI$, the final norm is at most $2v\tau^2$. Projecting away from $\psi$ gives $\|(I-\ketbra\psi)x\|\le4v\tau^2/\delta$. Tracing out the qubits removes all base-to-auxiliary cross terms. The distance of the resulting state from $\ketbra\psi$ is at most
+\[
+   \|x\|\,\|(I-\ketbra\psi)x\|+\|y\|^2
+              \le 4\tau^2(1+v/\delta).
+\]
+This proves E1 and bounds every joint record distribution by the same amount in total variation. The bound holds uniformly over all policies satisfying the stated hypotheses. Rare conditional events can still amplify the error.
+
+\sub{Resource limits}
+A $k$-site product contributes $(k+1)2^k$ qubits, counting both the cube and the two vertices per edge. The expansion itself may also be exponential. One may choose $M=6k2^k$ on each cube. Taking $s$ large improves accuracy at the price of increasing energy scales. The excitation penalty includes couplings between distant qubits. A bound on how many sites participate in each term supplies no bound on spatial range, coordination number or preparation time.
+
+\take{The variable terms act on the original sites throughout. The auxiliary graph has no input time, no schedule and no chosen ordering of the sites within a product. Any directional information in the target operator can still be inherited by the simulator.}
+
+\head{E4}{A smaller construction with a layout choice}
+If the support is given by polynomially many constraints on a bounded number of sites of bounded dimension, one can avoid the exponential expansion. Assume $G=a_0I+\sum_j a_j\operatorname{Re}(A_k\cdots A_1)_j$, where $\operatorname{Re}W=(W+W^\dagger)/2$ and each $A_i$ is a contraction on at most $b$ sites. Products of commuting support checks and the product of local swaps have this form. Place factors on an undirected path of auxiliary vertices. This chooses a layout even among commuting factors. Their order along that layout does not affect their product.
+
+\sub{An exact inverse on the path}
+For one product take $r=k/(k+1)$. Define $D_0$ on $k+1$ blocks by its positive quadratic form
+\[
+ \|y_0\|^2+\sum_{i=1}^k
+   \left\|(I-r^2A_iA_i^\dagger)^{-1/2}(y_i-r A_i y_{i-1})\right\|^2.
+\]
+The inverse has identity diagonal blocks and block $(k,0)$ equal to $r^k A_k\cdots A_1$. Indeed, write the form as $\|Fy\|^2$. The rows of $F^{-1}$ obey the recursion
+$y_i=rA_i y_{i-1}+(I-r^2A_iA_i^\dagger)^{1/2}z_i$ with $y_0=z_0$. Multiplying this triangular inverse by its adjoint proves the claim by induction. Its block entries in $D_0^{-1}$ have norm at most one, so $D=(k+1)D_0\ge I$. Set
+\[
+ B=\sqrt{(k+1)|a|/(2r^k)}(\ket0-\operatorname{sgn}(a)\ket k)\otimes I .
+\]
+Then $B^\dagger D^{-1}B=|a|r^{-k}I-a\operatorname{Re}(A_k\cdots A_1)$ and $r^{-k}\le e<3$. Use these blocks in E2 with $c=a_0+\sum_j|a_j|r_j^{-k_j}$. E3 still applies. Each path block involves at most $b$ system sites, with norm $O(k^2)$ after scaling since $1/(1-r^2)\le k+1$. The qubit implementation now has arity at most $b+2$.
+
+\sub{A second reduction to two sites}
+Apply the cube construction to this fixed bounded-arity operator, including its excitation penalty. The intermediate ground energy $e_0$ can depend on the controls. It is at most $d=\delta/4$, with gap at least $d$. In this second reduction use penalty $2d$, $s\ge4d$, $\tau^2\le1/8$ and $v\tau^2\le d/4$, using the new coefficient sum. The E3 trial bound is $e_0+v\tau^2$ and the codimension-one lower bound is $\min\{4(e_0+d)/5,s/2\}\ge e_0+3d/5$. Also
+\[
+ \|y\|\le\tau+\sqrt{(e_0+v\tau^2)/s},\qquad
+ d\|x_\perp\|^2\le v\tau^2+e_0\|y\|^2
+\]
+by the energy identity, where $x_\perp$ is orthogonal to the intermediate ground vector. The trace error is at most $\|x_\perp\|+\|y\|^2$. Errors add under partial trace. Thus size and strength remain polynomial for polynomial input sizes, coefficient sums, $v$, inverse gap and inverse accuracy.
+
+\head{E5}{A matching cost on the visible sites}
+There is a cost even if interactions among hidden systems are free. In the unique ground state let two patterns on $d$ visible sites have probabilities $p,q$ with $p+q\ge1-\epsilon$. Require that the patterns disagree on every one of these sites. Hidden dimensions are arbitrary. For a Hamiltonian term $h_a$ write $w_a$ for its spectral width, and $k_a\le k$ for the number of these sites touched. Let $J$ be the maximum over the $d$ sites of the sum of spectral widths incident there.
+
+\take{For a full spectral gap $\Delta$ one has
+\[
+ \Delta pq\le\frac{kJ}{4d}(2\sqrt\epsilon+\epsilon)
+      \quad(d>k),\qquad
+ \Delta pq\le\frac{\epsilon k d J}{4(d-2k)^2}
+      \quad(d>2k).
+\]
+Auxiliary-only terms do not enter either bound.}
+
+\sub{Proof by counting votes}
+This is a two-pattern specialization of the trial observable method in \emph{What can a stationary observer change?}, Appendix B. Count the number $N$ of visible symbols agreeing with the first pattern. Use $F=N/d$ in the first case. In the second use $F=(N-k)/(d-2k)$ clipped to $[0,1]$. Write $D=d$ or $d-2k$, respectively. Since the endpoints have values zero and one, $\Var F\ge pq$. The spectral theorem gives
+\[
+   \Delta\Var F\le\sum_a\avg{X_a},\qquad X_a=\tfrac12[F,[h_a,F]].
+\]
+Group configurations by all untouched visible symbols. On each such block $F$ varies by at most $k_a/D$. Subtracting spectral midpoints in the commutators yields $\|X_a\|\le w_a k_a^2/(4D^2)$.
+
+Let $P$ project onto the two patterns. Then $PX_aP=0$ since a term cannot connect them and $F$ is scalar on each. The norm of the ground vector outside $P$ is at most $\sqrt\epsilon$. Splitting the expectation gives $|\avg{X_a}|\le(2\sqrt\epsilon+\epsilon)\|X_a\|$. In the second case $X_aP=0$ as every possible one-term change lies on the same plateau. Only the outside contribution remains. Use $\sum_a w_a k_a^2\le k d J$.
+
+\sub{Sharp exponents for one visible site per term}
+At fixed $d\ge3$ and nonvanishing $p,q,\Delta$, E1 attains the required $J=O(1/\epsilon)$ for a fixed target such as the equal superposition of the two words. For $d=2$ take $G$ equal to identity minus the Bell state projector and $V=0$. For each nonconstant product $a U_1U_2$ in its Pauli expansion take $D_j=I$, $B_j=\sqrt{|a|/2}(U_1-\operatorname{sgn}(a)U_2)$. Then $B_j^\dagger B_j=|a|I-aU_1U_2$. Use E2's block $K$ with $c=a_0+\Lambda$ and one four-level graph register. Only the hops touch visible sites, so $J=O(\sqrt{s})$. E3 gives error $O(1/s)$, attaining the required $1/\sqrt\epsilon$ scaling.
+
+\head{E6}{How many coherent copies are necessary?}
+Here is a separate way to improve the ideal gap before any reduction to pair interactions. Write $M_i$ for the number of memory blocks, $\pi_i(s)$ for the option probability in the block of symbol $s$, and $p_i(s)=\pi_i(s)/M_i$. Let $u_i$ be a unit vector with these squared magnitudes. Assume the allowed words $\Omega$ satisfy $\sum_{r\in\Omega}\prod_i\pi_i(r_i)=1$ for every choice of rows. Define
+\[
+ \psi=\sqrt{\prod_i M_i}\, P_\Omega\bigotimes_i u_i,
+ \qquad U=\bigotimes_i u_i^{\otimes K_i},\qquad K_i\ge1 .
+\]
+Seek $\psi\otimes U$ as a unique ground vector. The adjustable positive terms pin only the program $U$, annihilating $z\otimes U$ for any record vector $z$. The fixed term $0\le G\le I$ must annihilate every target. This bounds the \emph{total} fixed strength and assumes a common zero of all penalties.
+
+\sub{The strongest allowed fixed term}
+Group basis vectors by local counts $N_i(s)$ across the record and the $K_i$ ordered program slots. Keep only vectors with valid record. Let $Q$ project onto the equal superpositions within the nonempty groups. Then $G_*=I-Q$ works. It is maximal in the positive semidefinite order if all independent symbol phases are allowed. Indeed every target amplitude in a group is the same monomial. At uniform magnitudes Fourier projection in the phases isolates each group. Therefore $GQ=0$. Without the phase freedom the construction still works but maximality is not asserted.
+
+Let $r$ have law $\mu(r)=|\psi(r)|^2$. Independently draw the $K_i$ slots at each site from $p_i$. Include $r_i$ in the counts $N_i$. The expectation of $G_*$ on $z\otimes U$, where $z(r)=f(r)\psi(r)$, is exactly $\E\Var(f(r)\mid N)$ since each group projection averages its coefficients.
+
+\sub{The binary copy chain}
+Use records $x_1,(x_1,x_2),\ldots,(x_{n-1},x_n)$, fair root and exact copying. There are two equally likely words. Give them opposite signs $f=\pm1$. Their count laws $P,R$ are products of fair binomials, with a relative shift of one at every site. This orthogonal trial bounds the full gap by
+\[
+ \sum_N\frac{2P(N)R(N)}{P(N)+R(N)}
+ \le\sum_N\sqrt{P(N)R(N)}
+ \le\prod_i\sqrt{1-1/(K_i+1)} .
+\]
+Omit zero denominators. Each overlap factor equals $\E[2\sqrt{Y(m-Y)}/m]$ for $Y$ fair binomial with $m=K_i+1$ trials. Use concavity of square root. At $K_i=1$ the exact first sum is $2^{-n}$. A constant gap requires $\sum_i1/(K_i+1)=O(1)$, hence $\sum_iK_i=\Omega(n^2)$ by Cauchy--Schwarz. The trial bound persists by limits for positive policies approaching copying.
+
+\head{E7}{A matching bound with no ordering input}
+Take $G_*$ of E6 and add one projector $I-\ketbra{u_i}$ per program slot at site $i$. These are local changes. The fixed test uses only the support and equality of counts. It may involve every register at once.
+
+\take{The unique ground state is $\psi\otimes U$. Its gap is at least
+\[
+      1-\sqrt{1-\gamma},\qquad
+      \gamma=\prod_i \frac{K_i}{K_i+2M_i}.
+\]
+Thus $K_i=8n M_i$ gives a gap of at least $1/2$ with $n$ sites. For the copy chain this matches the quadratic total-copy cost up to constants.}
+
+\sub{Resample the record at fixed counts}
+First assume positive probabilities. Conditional on counts $N$, the probability of a valid word $t$ is $X_t/D$ with $X_t=\prod_i N_i(t_i)$ and $D=\sum_{z\in\Omega}X_z$. Indeed the number of compatible orderings of the leftover program slots is proportional to $X_t$. Start at $r$, draw slots, and resample $t$ by this rule. The resulting transition satisfies
+\[
+ T(r,t)=\E_r[X_t/D]\ge(\E_r X_t)^2/\E_r[X_tD]\ge\gamma\mu(t).
+\]
+For the first inequality apply Cauchy--Schwarz. For the second, at one site
+\[
+ \E_r[N_i(t_i)N_i(s)]\le\E_r[N_i(t_i)]
+   \big(K_i p_i(s)+\one\{s=r_i\}+\one\{s=t_i\}\big).
+\]
+Expand the first count as a sum of indicators. Fixing a sampled slot to $t_i$ leaves $K_i-1$ independent draws. The record indicator leaves all $K_i$. Multiply across sites and sum over $z$ with $s=z_i$. Each parenthesis sums to at most $K_i/M_i+2$ in any memory block. Divide by this bound and fill any missing probability in each block. Normalization on $\Omega$ gives
+$\E_r[X_tD]\le\E_r[X_t]\prod_i(K_i/M_i+2)$.
+Also $\E_r X_t\ge\prod_i K_i p_i(t_i)$. This proves the estimate.
+
+\sub{From resampling to the spectrum}
+Conditional variance equals $\tfrac12\sum_{r,t}\mu(r)T(r,t)|f(r)-f(t)|^2\ge\gamma\Var_\mu f$. Let $P$ project onto all vectors with the program pinned. On the target's orthogonal complement $\|QP\|\le\sqrt{1-\gamma}$ by E6, with invalid rows killed by $Q$. Therefore $\|P+Q\|\le1+\sqrt{1-\gamma}$ there, by squaring the sum and bounding the cross term by twice the product of projected norms times $\|QP\|$. The Hamiltonian dominates $2I-P-Q$. Continuity extends the gap to zero probabilities. Finally $\gamma\ge1-\sum_i 2M_i/K_i$. No physical resampling step or multiple histories of the universe are presumed. These are program registers in one state.
+
+\head{E8}{The optimal total number of copies}
+Call labs with $M_i=1$ roots, put $B=\{i:M_i>1\}$ and $S=\sum_{i\in B}\sqrt{M_i}$. Keep exactly the program and strength assumptions of E6, including independent phases for the lower bound. Count program copies, irrespective of their Hilbert space dimensions.
+
+\take{For any memory profile with at least one root, the worst-case cost of a uniform gap of $1/5$ is $\Theta(n+S^2)$, over admissible supports and finite option sizes. The upper bound also works without roots. This concerns the ideal global comparison, without a restriction on its arity.}
+
+\sub{Roots can share the error budget}
+Take one copy per root and $K_i=\lceil8S\sqrt{M_i}\rceil$ on $B$. First reveal just the root counts. Root labels are independent by normalization with arbitrary root probabilities. Their posteriors are the empirical frequencies in the two draws per root. Conditional on those counts the full word therefore still has product policy weights with just the root rows changed. E7 applies conditionally using only the factors from $B$. Indeed multiply $X_t$ by the new root probabilities at $t$ and form its count product only over $B$. The same second-moment proof gives the factor $\gamma_B\ge3/4$, with empty product one.
+
+Revealing root counts alone retains at most half of the variance in the conditional mean of any centered $f$. First average $f$ given just the root labels. At a single root a centered function becomes the average of two independent copies, halving its variance. Tensor products of constants and centered orthonormal functions give an orthogonal basis, and their images remain orthogonal by independence. Every nonconstant product loses at least half. Thus the full expected conditional variance is at least $3/8$ of the original variance. The projection estimate gives gap $1-\sqrt{5/8}>1/5$ or better, using at most $n+8S^2$ copies.
+
+\sub{A family forcing this cost}
+When $B$ is nonempty, chain one root and all of $B$, with each predecessor's option count equal to the next memory count. Use at least two options at the last site. Give the other roots fixed labels in the test. Balance the first root on labels zero and one. Each successor copies these labels and has deterministic answers elsewhere. As on E6 the two-word trial bounds the gap by a product of overlaps.
+
+For $i\in B$ the two hit symbols have common program probability $1/M_i$. Among $m=K_i+1$ independent draws let $X,Y$ count them and $N=X+Y$. Forcing one indicated draw instead multiplies count probabilities by $M_iX/m$ or $M_iY/m$. Thus the overlap is $M_i\E\sqrt{XY}/m$. Conditional on $N$, $X$ is fair binomial, so $2\E[\sqrt{XY}\mid N]\le\sqrt{N(N-1)}$. Weighting $N$ by $N/\E N$ gives $N'=1+\op{Bin}(K_i,2/M_i)$ by marking a hit. Concavity bounds the overlap by $\E\sqrt{1-1/N'}\le(1+M_i/(2K_i))^{-1/2}$. A gap of $1/5$ requires $1+\sum_{i\in B}M_i/(2K_i)\le25$. Cauchy--Schwarz gives $\sum_i K_i\ge S^2/48$, and every site uses at least one copy.

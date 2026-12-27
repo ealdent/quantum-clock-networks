@@ -1,0 +1,2 @@
+m=0.8, 250 disjoint triples, success 0.99999999
+Control logic passed for 780 field/phase settings and 48 grouped measurements.

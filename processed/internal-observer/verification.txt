@@ -1,0 +1,168 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lean --trust=0 -DwarningAsError=true
+
+[direction/Response.lean]
+'AutonomousResponse.matchingSquares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousResponse.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousResponse.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousResponse.mismatchSquares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousResponse.falseWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousResponse.mismatchKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousResponse.fixedWeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousResponse.forceOpposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousResponse.forceGoal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AutonomousResponse.inverse' does not depend on any axioms
+'AutonomousResponse.read' does not depend on any axioms
+'AutonomousResponse.receipt' does not depend on any axioms
+'AutonomousResponse.recover' does not depend on any axioms
+'AutonomousResponse.endogenous' does not depend on any axioms
+
+[direction/Identify.lean]
+'Identify.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Identify.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Identify.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Identify.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Identify.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direction/Capacity.lean]
+'RecordCapacity.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordCapacity.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordCapacity.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordCapacity.pivotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordCapacity.editBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordCapacity.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direction/Retention.lean]
+'RetainedRecord.compressed' depends on axioms: [propext]
+'RetainedRecord.orthogonal' depends on axioms: [propext]
+'RetainedRecord.splitBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetainedRecord.spectralCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetainedRecord.attainYes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetainedRecord.attainNo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetainedRecord.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetainedRecord.costZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetainedRecord.unread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RetainedRecord.exactPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direction/Counterfeit.lean]
+'BlindRecord.intertwine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlindRecord.extracted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlindRecord.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlindRecord.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlindRecord.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlindRecord.noInformation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlindRecord.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlindRecord.optimumCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlindRecord.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BlindRecord.exactCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direction/Sampling.lean]
+'Sampling.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sampling.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sampling.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sampling.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sampling.plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sampling.rotated' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[mediator/Exchange.lean]
+'Observer.Exchange.side_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observer.Exchange.side_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observer.Exchange.route_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observer.Exchange.amplitude_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observer.Exchange.valid_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observer.Exchange.selector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observer.Exchange.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observer.Exchange.routed' does not depend on any axioms
+'Observer.Exchange.closure' does not depend on any axioms
+'Observer.Exchange.mirror' does not depend on any axioms
+'Observer.Exchange.correct_mark' does not depend on any axioms
+'Observer.Exchange.same_record' does not depend on any axioms
+'Observer.Exchange.material_contrasts' does not depend on any axioms
+'Observer.Exchange.wrong_target' does not depend on any axioms
+'Observer.Exchange.indistinguishable_payload' does not depend on any axioms
+'Observer.Exchange.one_band_wrong' does not depend on any axioms
+'Observer.Exchange.swap_expansion' does not depend on any axioms
+'Observer.Exchange.sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observer.Exchange.sharp_attainer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observer.Exchange.bare_memory_leakage' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[audit/Receipt.lean]
+'Receipt.exactReceipt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.templateTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.preservesPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.unbiased' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.staticBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.floorBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.pauli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.aboveChance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.exampleScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Receipt.blindContact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[choice/Choice.lean]
+'RecordedChoice.polar_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordedChoice.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordedChoice.pure_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordedChoice.display_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordedChoice.four_display' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordedChoice.expand_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordedChoice.bessel_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordedChoice.local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordedChoice.no_exact_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordedChoice.sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordedChoice.support_function' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordedChoice.saturate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordedChoice.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordedChoice.binary_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordedChoice.leakage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordedChoice.exact_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordedChoice.symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecordedChoice.small_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[choice/Bands.lean]
+'ObserverBands.dirichlet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverBands.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverBands.split_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverBands.endpoint_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverBands.ramp_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverBands.bond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverBands.tag_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverBands.tags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverBands.tag_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direction/check.py]
+Sharp stimulus selection bound: 67 exact two-sector examples, plus endpoints.
+Wire f=0: physical 128x128 rank 112 after shift, 16 exact ground vectors, full-rank actuator frame. R success 225/229; perfect fault readout.
+Wire f=1: physical 128x128 rank 112 after shift, 16 exact ground vectors, full-rank actuator frame. R success 225/229; perfect fault readout.
+Retention: sharp interpolation for 17 error budgets and a support obstruction.
+361 exact alternative designs: response gain and record frequency bound.
+Odd widths 1..11: reversible majority code, per-display accuracy and all edit sizes.
+All reversible local permutations up to 3 edited bits checked for optimality.
+
+[mediator/check.py]
+All basis columns, 90 labels, three models: passed
+Cross-Gram flip counts by q,o,m: {(0, 0, 0): 8, (0, 0, 1): 44, (0, 1, 0): 44, (0, 1, 1): 44, (1, 0, 0): 26, (1, 0, 1): 44, (1, 1, 0): 26, (1, 1, 1): 44}
+Two-sector test: 16 common rays, 16 nontrivial pairs, optimal projection loss 131/4050
+Memory embedding tests passed at ranks 1,2,3,7.
+Global success in (7306536435, 7306536436) divided by 10000000000
+Memory-protected policy flip bound in (7341195370, 7341195371) divided by 10000000000
+
+[audit/check.py]
+Checked all Bell labels, free reference symmetries, and 448 template overlaps.
+Checked 64 changes of perfect records without accessing tag or fault.
+Checked 64 spectra of 128 levels each. Every incorrect report costs at least 1.
+Shared calibration: 18015018159190406/19718299464275099 = 0.9136192597. Independent tags: 1/4.
+
+[choice/check.py]
+PASS 180 noncommuting frontier points, 14400 local comparisons, 15 wall spectra bounded, 16154 moves, 180 tail bounds, one excited-state counterexample.
+
+PASS: 10 Lean files, 118 standard-only axiom reports, 4 exact calculation scripts.

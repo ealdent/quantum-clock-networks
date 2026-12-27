@@ -1,0 +1,11 @@
+Possible single cells 32, paired columns 160
+Transfer counts agree at 2..24 cells
+Six cells: 3072 physical layouts, 752 joint reports
+One neighbour: 1024, two: 2048, witness layouts: 128
+110000/100000: 8 compatible lamp strings, 2 answers at 3
+111000/110000: 4 compatible lamp strings, 1 answers at 3
+111100/111000: 2 compatible lamp strings, 1 answers at 3
+6 cells, widths 2 and 3: 296 and 24 flag pairs
+7 cells, widths 2 and 3: 700 and 28 flag pairs
+8 cells, widths 2 and 3: 1888 and 32 flag pairs
+9 cells, widths 3 and 4: 84 and 36 flag pairs

@@ -1,0 +1,439 @@
+\input{shared}
+\newcommand{\M}{\mathcal M}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\qedmark}{\hfill{\color{sea}$\square$}}
+\pdfbookmark[0]{Answer and scope}{start}
+{\sffamily\small\bfseries\color{earth} QUANTUM CLOCK NETWORKS\qquad 18 DECEMBER 2026\qquad PRIVATE DRAFT}\par
+\vspace{7pt}
+\heading{Can quantum control support\\feedback without a clock?}
+{\large Independent local choices in a stationary network}\par
+\sub{Yes for the state. The origin of action remains open.}
+A network can have a single lowest-energy state that encodes what each observer would do for every memory it might see. The choices can be varied independently. The records can remain in a pure, entangled state. There need be no first observer, clock register or sequence of gates in the Hamiltonian.
+
+\fig{triangle}
+\capn{Three laboratories, each with a four-level record and a four-level program. Pair constraints allow exactly eight records. Each digit is one local symbol. For strictly positive policies, a fixed set of pair interactions works for every choice of the three local rules. Section 5 gives the complete construction.}
+\sub{Where the previous obstruction really lies}
+If each joint record has only one microscopic state, even arbitrary local quantum controls fail under the exact assumptions of Appendix B. A separate physical register for the rule changes the answer. A fixed quantum comparison selects one coherent record. Under stronger tests, even an order among labs can be recovered from entangled links (Sections 16a--16h).
+\take{The distinction is operational. A stationary law can select consistent responses to different settings. It cannot, by that fact alone, tell us who chose a setting or how a person inside a single state could switch between responses.}
+\capn{Research draft prepared with substantial AI assistance. Contains written proofs, selected Lean formalizations and synthetic checks. No priority claim or independent peer review.}
+
+\head{01}{What would count as feedback?}
+An observer sees a memory $m$ and has options $x$. A policy gives a probability distribution $\pi_i(x\mid m)$ separately for every possible memory at laboratory $i$. Being able to choose the bias of a single coin is weaker than being able to choose a different bias for every value of another record.
+
+\sub{The starting data}
+Use a finite collection of laboratories and a set $\Omega$ of permitted tuples of local record symbols. In one interpretation a symbol is $s=(m,x)$, with $M_i$ possible memories and $q_i\ge2$ options per memory. A deterministic policy selects one symbol from each memory block. Assume that every combination of local policies has one and only one compatible tuple in $\Omega$. We do not assume a causal order. The triangle in Section 5 even allows the blocks to be recovered from the unmarked symbols.
+
+Independent sampling of all entries of the policies gives the desired probabilities
+\[
+             \pi(r)=\prod_i\pi_i(x_i\mid m_i),\qquad
+             \sum_{r\in\Omega}\pi(r)=1.
+\]
+Indeed fixing $r$ fixes exactly the entries at the displayed memories. The unused entries sum out. This single-use consistency condition is closely related to the event characterization of \ar{2609.39735}{Dourdent et al.} It is more permissive than consistency under arbitrary joint policies on repeated copies.
+
+\sub{Three tests that must be kept separate}
+\textbf{Hamiltonian response.} Fix all interactions once. Change only a term local to $i$ when its policy changes. Is the resulting record law exactly $\pi$ in a unique ground state?
+
+\textbf{Internal comparison.} Can one fixed ground state include independent setting registers whose conditional records agree with the responses to separate local perturbations? Section 4 shows how to do this without suppressing interference between settings.
+
+\textbf{Physical execution.} Could an observer apply a local operation on the existing state and thereby change a distant record? Any deterministic trace-preserving operation on one tensor factor leaves the disjoint reduced state invariant. This follows by moving the operation to the identity observable on its factor. Relational propagation would require more structure.
+
+\capn{Sections 2--9 cover the main construction and limits. Sections 10--12 test quantum control. Sections 13--16h derive order and energy bounds under additional assumptions. The six appendices give detailed proofs and variants.}
+
+\head{02}{An obstruction that survives quantum phases}
+\sub{What we changed in the earlier theorem}
+In \emph{What can a stationary observer change?}, Theorem 7 treated positive record amplitudes and local diagonal potentials. Two obvious possible escapes were to let the phases vary and to use local Hamiltonians that mix records. Neither is sufficient in the following setting.
+
+\take{\textbf{Theorem 1.} Give every laboratory exactly one basis vector per local symbol. On their full tensor product let
+\[
+                   H(\pi)=H_0+\sum_i D_i(\pi_i),
+\]
+where $H_0$ is any fixed Hermitian matrix and the $D_i$ are arbitrary local Hermitian matrices. For every strictly positive policy require a unique ground state with the prescribed probabilities on $\Omega$ and zero probability elsewhere. Such a family exists if and only if all memories are constant.}
+The assumption about dimension matters. There are no hidden systems, internal control registers or unresolved copies in this theorem. Even interactions in $H_0$ spanning the entire network are allowed. There is no uniform gap, strength, continuity, phase or reality assumption. Appendix B proves the claim using one-use consistency alone.
+
+\sub{The reason in a two-lab example}
+For records $a,(a,b)$, the two copies of $a$ make it impossible for a single-lab term to have an entry between the two $a$ sectors. A fixed coupling must do all the mixing. When $a=0$ becomes rare, each possible $b$ distribution there still has to be supported coherently. At the same time one can make the $a=1$ branch concentrate on a single symbol. A fixed column of the coupling cannot simultaneously point in all those different directions. Appendix B handles controls whose norms diverge in these limits.
+
+The proof concludes that the fixed matrix cannot join words with different memory tuples. The components of any full-support ground state would then minimize the energy separately. Orthogonality gives degeneracy. For constant memories the allowed table is a Cartesian product and local projectors suffice.
+
+\sub{A sharp distinction}
+Only one direction in Hilbert space was available for a given displayed word. Extra directions let a rare branch carry information about the options in another branch. Appendix C derives lower bounds on how many are needed under specified control restrictions. The next page gives a general construction with additional registers and no hidden mixture in the visible state.
+
+\head{03}{A fixed quantum comparison selects the answer}
+Give lab $i$ a program register in a specified unit vector $u_i$. Write $u=\bigotimes_i u_i$. Take any fixed linear contraction $T$ from the joint program space to the visible record space. Let $p=\|Tu\|^2>0$. A useful case is the projector onto permitted words. Write $S$ for the swap of two copies of the visible space and $\Pi_-=(I-S)/2$.
+
+\take{\textbf{Theorem 2.} On the record and program registers put
+\[
+ G=(I\otimes T)^\dagger\Pi_-(I\otimes T),\qquad
+ H=G+\sum_i (I-\ketbra{u_i})_{P_i}.
+\]
+The unique ground vector, up to phase, and a lower bound on its spectral gap are
+\[
+         \ket{\Psi}=\frac{Tu}{\sqrt p}\otimes u,\qquad
+         \Delta\ge\frac{p}{4+p}.
+\]
+Only the on-site program fields vary. Every displayed term has norm at most one.}
+\textbf{Proof.} All terms are positive. The local kernels force the state to be $z\otimes u$. Its remaining energy is
+\[
+ \|\Pi_-(z\otimes Tu)\|^2
+             =\tfrac12(p\|z\|^2-|\langle z,Tu\rangle|^2).
+\]
+This vanishes exactly on the stated line. Equivalently $z_i(Tu)_j=z_j(Tu)_i$ for all $i,j$. The amplitude calculation, including zero entries, is in \texttt{Comparator.lean}.
+
+For a unit vector orthogonal to $\Psi$, decompose it as $x+y$ along and perpendicular to the joint program constraint. Put $b=\|y\|$ and $e=\|\sqrt G(x+y)\|$. Then $\sqrt{p/2}\,\|x\|\le e+b$. The energy is at least $e^2+b^2$. Therefore $(p/2)(1-b^2)\le2(e^2+b^2)$, proving the bound. \qedmark
+
+\sub{What the construction does and does not assume}
+The swap is used as a term of a static energy. There is no measurement of a success flag. The number $p$ controls a bound on the gap. Obtaining a ground state is a physical assumption. This is not a deterministic channel taking an arbitrary unknown state to a normalized projection. Such a map would generally be nonlinear.
+
+\capn{Antisymmetric comparison is established quantum information theory. See \ar{quant-ph/0202087}{Barnett, Chefles and Jex}. Here it is applied to a transformed program inside a stationary constraint.}
+
+\head{04}{One stationary law with internal settings}
+\sub{Feedback with arbitrary coherent phases}
+Choose $T=P_\Omega$, the diagonal projector on the allowed symbols, and let the program have one basis state per symbol. With independently chosen complex amplitudes set
+\[
+  u_i(m,x)=\frac{v_i(m,x)}{\sqrt{M_i}},\qquad
+      \sum_x|v_i(m,x)|^2=1.
+\]
+By Section 1, $p=1/\prod_i M_i$ for every policy. The normalized visible state is
+\[
+                   \sum_{r\in\Omega}\Big(\prod_i v_i(r_i)\Big)\ket r.
+\]
+This includes deterministic choices, complex phases and zeros. The program uses dimension $M_i q_i$ per site. The field projectors for different programs generally do not commute. The visible state is pure even after the program registers are discarded.
+
+\sub{Turn alternative fields into simultaneous internal records}
+For each lab take a finite menu of policies $v_{i,t}$ with an orthogonal tag $t$. Replace the local program by
+\[
+    u_i(t,m,x)=c_i(t)\,v_{i,t}(m,x)/\sqrt{M_i},
+                  \qquad \sum_t |c_i(t)|^2=1 .
+\]
+Allow every tag in the comparison projector, checking only the original record. This is one fixed Hamiltonian with one fixed set of local fields. Its visible ground vector is
+\[
+          \sum_t\Big(\prod_i c_i(t_i)\Big)\ket t
+            \otimes\sum_{r\in\Omega}\Big(\prod_i v_{i,t_i}(r_i)\Big)\ket r .
+\]
+The tags are independent in their readout basis. Conditional on each nonzero tag tuple, the state agrees exactly with the one selected by the separate policy fields. No timing convention is used. The equality includes amplitudes, not just averages. Measuring the tags in a different basis can reveal their coherence.
+
+\sub{Why this result differs from a programmed channel}
+A fixed channel supplied with one copy of each independent program needs at least $q_i^{M_i}$ dimensions per site to read every possible deterministic policy on demand (A1). Theorem 2 changes a local energy operator. It neither consumes nor copies an unknown program. The two dimension bounds concern different physical tasks.
+
+\take{A positive classical alternative exists for the diagonal statistics. The quantum content has to be tested with additional, noncommuting observables or instruments. The next construction makes that distinction measurable in the model.}
+
+\head{05}{Three equal laboratories with no first site}
+\sub{Start from pair constraints}
+Give each laboratory a raw four-level symbol. On the sides AB, BC, CA in a cyclic spatial convention allow exactly these pairs
+\[
+                 00,\quad 01,\quad 11,\quad 12,\quad 13,\quad 20,\quad 30.
+\]
+The check is a diagonal projector penalizing every other pair. All three edges use the same rule. A spatial reflection combined with the local permutation $0\leftrightarrow1$, $2\leftrightarrow3$ preserves the law. The spatial convention and the lab boundaries are inputs. There is no first lab or time variable.
+
+By intersecting the three checks one obtains
+\[
+                \Omega=\{000,111,201,301,120,130,012,013\}.
+\]
+Suppose each lab contributes two options per memory. Equip the eight words with counting measure. In any consistent partition the two symbols in each memory block must occur equally often. Indeed a lab's own table cannot affect which memory it sees (A1). The four frequencies are $3,3,1,1$ at each site. The only possible blocks are therefore $\{0,1\}$ and $\{2,3\}$.
+
+\sub{Recover the known process}
+Write the symbol as $2m_i+x_i$ and $(x_A,x_B,x_C)=(a,b,c)$. The table then satisfies
+\[
+       (m_A,m_B,m_C)=((1-b)c,\ (1-c)a,\ (1-a)b).
+\]
+This is the established three-party Lugano process. See \ar{1507.01714}{Baumeler and Wolf} and \ar{2201.11832}{Wechs, Branciard and Oreshkov}. Appendix A4 proves consistency directly. Every memory varies, so none is determined by the empty prefix. The variable names and the index order in the equation do not define a schedule.
+
+\sub{A useful first-lab test}
+Give the labs independent fair bits $t_i$. Score one if their memories equal the displayed function of $t$ at all three sites. Any strategy in which a first laboratory is chosen independently of those bits and sees only its own bit scores at most $3/4$. Its correct memory is one with probability $1/4$ independent of its own bit. In the table choose $x_i=t_i$ with probability $0.95$ at either memory. All three guesses are correct at least when all three options agree with the tags, giving $0.95^3>3/4$. Exact enumeration gives $0.89125$.
+
+\capn{This compares a static response table with an operational assumption. Merely reading correlated tags in a stationary state does not establish freely chosen inputs or an experimental violation of causal order.}
+
+\head{06}{All positive policies with pair interactions}
+\sub{No global projector is needed on the triangle}
+Take two four-level registers at each site, record and program. Use the same local program fields as Section 4 and the three pair penalties of Section 5. On each edge form the two classes of raw pairs
+\[
+                \{00,12,13\},\qquad \{11,20,30\}.
+\]
+The remaining site must be zero throughout the first class and one throughout the second. For each unordered pair $d,e$ within a class add the projector on
+\[
+     \big(\ket{d}_R\ket{e}_P-\ket{e}_R\ket{d}_P\big)/\sqrt2
+\]
+on that edge, acting as identity elsewhere. The six vectors per edge are orthonormal. Nothing in the fixed tests names an option, a memory or a policy. All operations here are terms of one Hamiltonian. Each touches at most two laboratories, which can mean four individual registers.
+
+\take{\textbf{Theorem 3.} For every strictly positive policy, with any phases, these fields and fixed pair terms select exactly the pure state in Section 4. If every option probability is at least $\epsilon>0$, the gap is at least $\epsilon(1-\epsilon)/40$.}
+
+\textbf{Proof of uniqueness.} A zero vector of the constraints has program $u$ and visible coefficients $z_r$ supported on $\Omega$. Put $a_r=\prod_i v_i(r_i)$ and $f(r)=z_r/a_r$. An edge comparison says $f(r)=f(s)$ whenever the two words differ by the indicated exchange. The outside register has the same value for both and every required amplitude is nonzero.
+
+Call $000,111$ the two centers. Each of the six other words shares an exterior zero with the first center and an exterior one with the second. Its two relevant pairs are in the displayed classes, so it joins both centers. The graph is connected. Hence $f$ is constant, and a constant does solve all the tests.
+
+\sub{How much direction was assumed?}
+The compatibility relation has real physical content. The interactions were chosen to realize that relation. They do not force a chronological traversal of its links. This is a distinction between specifying which records fit and specifying which operation acts first. It would be circular to claim that the specific compatibility relation itself was derived from stationarity.
+
+\capn{The construction uses identical terms on all three sides. Reflection with the symbol flip exchanges the two classes. For uniform positive real programs the full Hamiltonian also has these symmetries.}
+
+\head{07}{The cost of approaching certainty}
+\sub{Proof of the gap}
+Inside the valid record sector with program pinned, a center-to-other edge $r,s$ sharing exterior symbol $b$ at site $j$ contributes
+\[
+       \frac{\pi(r)\pi(s)}{8|v_j(b)|^2}\,|f(r)-f(s)|^2
+          \ \ge\ \tfrac18\pi(r)\pi(s)|f(r)-f(s)|^2.
+\]
+The factor eight comes from the normalized comparison and the two local memory counts. Let $U$ be total center weight and $L=1-U$. The complete bipartite sum of squared differences with weights $\pi(r)\pi(s)$ dominates $\min(U,L)\Var_\pi f$. To see it, decompose variance within and between the two groups. The two within-group contributions acquire factors $L,U$ respectively. The between-group contribution is unchanged.
+
+For $a_i=\pi_i(0\mid0)$ one has $U=\prod a_i+\prod(1-a_i)$. Its extrema on $[\epsilon,1-\epsilon]^3$ occur at corners. Thus $U\ge\epsilon(1-\epsilon)$ and $L\ge3\epsilon(1-\epsilon)$. The pinned gap is at least $\gamma=\epsilon(1-\epsilon)/8$. Each comparison preserves validity because exterior completions agree. Invalid records cost at least one. In the valid sector repeat the decomposition of Section 3 with fixed comparisons of combined norm at most three. Now $\sqrt\gamma\|x\|\le e+\sqrt3 b$, giving $\Delta\ge\gamma/(4+\gamma)$. This proves Theorem 3. \qedmark
+
+\sub{A matching limitation for every pair Hamiltonian}
+A favors option zero at both memories, B is fair at both and C favors the complement of its memory. Each favored choice has probability $1-\epsilon$. The words $201$ and $012$ each have probability $(1-\epsilon)^2/2$. They differ at every site. No pair term can connect their sectors, even with arbitrary hidden dimensions. For a unique ground state of spectral width $W$ above its ground energy, C1 applied to the normalized projections of that state gives
+\[
+                  \Delta/W\le 1-(1-\epsilon)^2\le2\epsilon .
+\]
+At zero error a unique ground state is impossible. For the construction above $W\le9$. Its linear scaling is therefore sharp in exponent. A term on all three labs suffices even at zero error by Theorem 2. The same upper bound holds if those two individual probabilities are only lower bounds.
+
+\capn{An alternative proof uses the spectral theorem on the normalized sum and difference of the two projected vectors, choosing their phases to match the ground state. Their expectations agree. The difference is orthogonal to the ground for the equal-probability example.}
+
+\head{08}{A quantum witness on the same records}
+\sub{A measurement distinct from reading the table}
+Use uniform real programs. The visible state has amplitude $1/\sqrt8$ on each valid word. At C test whether its symbol is zero. In the sector where it is zero, of probability $3/8$, A and B have state
+\[
+        \frac{\ket{0,0}+\ket{1,2}+\ket{1,3}}{\sqrt3}
+         =\frac{\ket{0,0}+\sqrt2\ket{1,+}}{\sqrt3},\qquad
+         \ket +=(\ket2+\ket3)/\sqrt2 .
+\]
+With B's two-dimensional basis $\ket0,\ket+$, put $l=2\sqrt2/3$. Use the Pauli observables $Z,X$ at A and $(Z\pm l X)/\sqrt{1+l^2}$ at B, extending them by identity on unused dimensions. The Clauser--Horne--Shimony--Holt combination $\mathcal S=A_0(B_0+B_1)+A_1(B_0-B_1)$ has conditional mean $2\sqrt{1+l^2}=2\sqrt{17}/3$.
+
+For a joint test use the full expectation, with $P$ the projector onto zero at C,
+\[
+              \langle P\mathcal S+2(I-P)\rangle
+                     =(5+\sqrt{17})/4\simeq2.28078 .
+\]
+For any classical local assignment of outcomes it is at most two, since $P$ is a fixed separate test and $\mathcal S=\pm2$ on deterministic assignments. No failed trials were dropped. The bound assumes independently chosen measurement settings. The predicted witness distinguishes the coherent state from its dephased version. It cannot prove that an internal observer is free to choose those settings.
+
+\sub{Numerical check of the energy scale}
+\fig{gap}
+
+\capn{The parameter sweep uses the family on page 8. The calculation diagonalizes the invariant 512-dimensional valid sector, including all program directions. The remaining 3,584 dimensions cost at least one. At $\epsilon=0.01$ the gap is $0.00095098$ in the stated energy units. At zero the two-dimensional obstruction is exact.}
+\head{09}{Does this work for arbitrary quantum operations?}
+So far the visible symbols could be read in one basis. Replace the local menus by complete quantum instruments. Each instrument has operations indexed by outcomes $x$ with matrices $K_{xj}$ and $\sum_{xj}K_{xj}^\dagger K_{xj}=I$. Use fixed finite outcome and auxiliary dimensions, padding with zeros. In input-then-output order, write
+\[
+ C_{i,x}=\sum_j\ketbra{K_{i,xj}},\qquad
+ \ket K=\sum_a\ket a\otimes K\ket a,\qquad
+ \tr_{O_i}\sum_x C_{i,x}=I_{I_i}.
+\]
+This is the Choi representation. Let $D_I=\prod_i\dim I_i$. A positive matrix $W$ is normalized for these ports if $\tr(W\bigotimes_i C_i)=1$ for all local channel matrices $C_i$. Use the convention of D1 throughout.
+
+\take{\textbf{Theorem 4.} Every such finite process has a static realization of all its instrument probabilities in Theorem 2, with independent local fields, a pure joint ground state and gap at least $1/(4D_I\|W\|+1)$. No global sequence of the laboratories is required.}
+\textbf{Proof.} Set
+\[
+ u_i=\frac1{\sqrt{\dim I_i}}\sum_{xj}\ket{K_{i,xj}}\ket{x,j},\qquad
+ T=\sqrt{W/\|W\|}\otimes I_{\rm labels}.
+\]
+The local vectors are normalized. Squared norm after applying $T$ is $1/(D_I\|W\|)$ for every instrument. The weight with outcome tuple $x$ is this same constant times $\tr(W\bigotimes_i C_{i,x_i})$. Apply Section 3. A second local tag for a superposed menu works as in Section 4. The probability statement is independent of the Kraus representation. The coherent auxiliary state can depend on it. \qedmark
+
+\sub{The crucial qualification}
+This is a representation of the statistics. It assumes a process $W$ and a choice of local ports. A stationary state is not automatically an operational process. In fact D1--D2 show that the pure ground state itself cannot be the normalized process matrix on ports with every outgoing dimension at least two. Reading the programs as already available physical interventions would assume part of the conclusion.
+
+\capn{The normalization convention comes from \ar{1105.4464}{Oreshkov, Costa and Brukner}. Section 10 uses their example. Appendix D also asks which port roles could be consistent when they have not been supplied.}
+
+\head{10}{The test that fails on a second copy}
+\sub{An established quantum example}
+Use four qubits in order $A_I,A_O,B_I,B_O$. Omit identities from products of Pauli matrices and set
+\[
+     W=\tfrac14\left[I+\frac{U+V}{\sqrt2}\right],
+ \qquad U=Z_{A_O} Z_{B_I},\qquad V=Z_{A_I}X_{B_I} Z_{B_O}.
+\]
+They anticommute and square to identity, so $2W$ is a projection. Each nonconstant term has some laboratory with only a traceless input factor and identity on output. A trace-preserving channel therefore kills that term in the normalization. Theorem 4 gives $p=1/2$ and $\Delta\ge1/9$.
+
+For independent fair bits $a,b,h$, A measures $Z$, reports $x$ and prepares $a$ in the $Z$ basis. If $h=1$, B measures $Z$, reports $y$ and returns a maximally mixed qubit. If $h=0$, B measures $X$ and prepares the result added to $b$ modulo two in the $Z$ basis. Score $y=a$ in the first case and $x=b$ in the second. Substituting the projectors $(I+(-1)^xZ)/2$ and their $X$ counterparts leaves correlation $1/\sqrt2$ in either task. The winning probability is $(2+\sqrt2)/4$. Any first-lab strategy with the usual independent-input assumption wins at most $3/4$.
+
+\sub{Try arbitrary joint local channels}
+Let superscripts label copies, with each laboratory still confined to its own two interfaces. Use these two positive channel matrices on the doubled ports
+\[
+ C_A=\tfrac14(I+Z_{A_O}^{1} Z_{A_I}^{2}),\qquad
+ C_B=\tfrac14(I\pm Z_{B_I}^{1}X_{B_I}^{2}Z_{B_O}^{2}).
+\]
+Their output partial traces are identity. Orthogonality of Pauli strings gives
+\[
+                 \tr[W^{\otimes2}(C_A\otimes C_B)]=1\pm\tfrac12 ,
+\]
+since only the identity and $U^1V^2$ contribute. The doubled object fails normalization. A normalized ground state could still be produced separately in each case, masking the failure by a different normalizer. For equal-amplitude superposed tags the two weights would now be $3/4$ and $1/4$.
+
+\take{The one-use response survives. Free combination does not. This gives an internal diagnostic of an invalid interpretation. Check whether independent controller frequencies remain independent under every allowed local recombination.}
+
+\capn{Process composition can fail in general, as shown by \ar{1706.05532}{Jia and Sakharwade}. This explicit test is checked directly in \texttt{process\_checks.py}.}
+
+\head{11}{Can locality be tested without a schedule?}
+\sub{An exact test for a specified architecture}
+Use one program per site as on page 5 and allow independent complex phases of each symbol. Work in the valid record sector, with the full program space. Let $\mathcal S$ be the sets of labs on which fixed positive terms are allowed. Assume these terms annihilate every target and that the on-site program pins are the only adjustable terms. For the full physical result require that permitted diagonal checks can enforce $\Omega$, for instance the triangle pair checks. The following test concerns uniqueness for all strictly positive policies.
+
+For $S\in\mathcal S$ group local record and program pairs by the tuple $h$ of \emph{unordered} symbol pairs at each site in $S$, allowing repetitions. An orientation $a$ selects one symbol as the record at each site. The leftover program is then determined. For each outside record $e$, form the vector
+\[
+           b_e(a)=\one\{(a,e)\in\Omega\}
+\]
+in this orientation basis. Let $Q_{S,h}$ project onto the span of all these vectors. For a function $f$ on valid records put
+\[
+        (\mathcal L f)_{S,h,e}=(I-Q_{S,h})
+                \big(\one\{(a,e)\in\Omega\} f(a,e)\big)_{a}.
+\]
+Use zero for entries of excluded words. Stack the equations for all regions, groups and exterior records.
+
+\take{\textbf{Theorem 5.} The smallest possible ground multiplicity in this class is $\dim\ker\mathcal L$. A unique ray is possible exactly when $\rank\mathcal L=|\Omega|-1$. The test uses only the allowed record words and regions.}
+
+\textbf{Proof.} At uniform magnitudes, the local coefficients in one group are equal whenever present. Their phase is the same product of the symbols' phases. Distinct groups have distinct phase monomials. Project onto a fixed exterior configuration and extract Fourier coefficients in the phases. Every allowed fixed term must kill every $b_e$ in every group. Conversely projecting onto the orthogonal complements of these spans kills the desired states for all amplitudes. This gives the strongest common positive tests in the stated regions.
+
+A vector surviving the pins has coefficients $f(r)\psi(r)$ on the valid records. In one orientation group the nonzero target coefficient is a common scalar. The remaining equations on $f$ are exactly $\mathcal L f=0$. The constant function always solves them. Positivity turns that intersection of kernels into the ground space. \qedmark
+
+\capn{This adapts the local support method for parent Hamiltonians. Compare \ar{1112.4860}{Ticozzi and Viola}. The rank test uses a whole family of states and depends on independent phase freedom.}
+
+\head{12}{When noncommuting controls are necessary}
+\sub{A simple obstruction to replacing the program fields}
+Suppose a fixed interaction $G$ annihilates every requested ray $\Psi_t$ and we insist on those same rays as unique ground states of $G+D_t$. The $D_t$ can be arbitrary Hermitian matrices. They need not be positive or annihilate the target individually.
+
+\take{\textbf{Theorem 6.} In dimension $d$, a mutually commuting family of these fields can select at most $\binom{d}{\lfloor d/2\rfloor}$ distinct target rays. In particular, it cannot select a continuum.}
+\textbf{Proof.} Use a common eigenbasis of the fields. Each target is an eigenvector of its own field because the fixed part kills it. Its occupied coordinates all have the ground energy as their field eigenvalue. If a second target has support contained in the first, it too minimizes the first Hamiltonian. This contradicts uniqueness. The supports thus form an antichain. A random permutation's chain of prefixes contains a fixed size-$k$ subset with probability $1/\binom dk$. At most one support occurs on each chain. Summing proves the bound.
+
+Hold every other policy fixed in Section 3 and vary a single program continuously through distinct rays. The full target rays are distinct since they contain their programs. Even replacement local fields at this lab must fail to commute somewhere, provided the fixed interaction and target rays stay the same and fields at the other sites act on disjoint systems. Appendix C8 proves a related result where the fixed term need not annihilate the rays.
+
+\sub{What counts as a quantum escape?}
+Theorem 1 excludes arbitrary quantum changes on the visible registers alone. Theorems 2--3 exhibit coherent solutions after adding physical program systems. Theorem 6 certifies that the complete family cannot be implemented using mutually commuting controls with that same fixed comparison. Section 8 gives a separate witness on the visible registers without examining the programs.
+
+None of these claims excludes a classical model for the probabilities of the original record symbols. In fact A2 and B4 give constructions using diagonal controls on larger record spaces. Distinguishing these claims prevents the strength of a quantum implementation from being confused with what one experiment can establish.
+
+\capn{\texttt{Commuting.lean} verifies the support implication, incomparability and finite counting against an enumeration of masks. The random-chain argument for the sharper bound is written above.}
+
+\head{13}{What independent reuse would force}
+We now impose a stronger condition than a stationary fit. Each lab can combine its local interfaces across replicas and use any joint quantum channel. All these choices must remain normalized without reweighting their frequencies. A replica is another instance, with no assumed earlier or later label.
+
+\sub{A test that requires no schedule}
+Use the notation of D1. A normalized process density $\rho$ satisfies $\tr(\rho\bigotimes_i J_i)=1$ for scaled channel matrices $J_i$ whose output trace is $d_i I$. The identity is one such matrix. In a remaining set $S$, a laboratory is eligible to be last when its outgoing port is maximally mixed and independent of the rest of the reduced state, including its own inputs.
+
+Appendix D4 proves that all independent powers $\rho^{\otimes k}$ pass the test exactly when one can repeatedly remove eligible labs until none remain. The reverse of the removal list is a compatible order. This also works for independent menus of port assignments. The sharp worst-case number of copies is $n$ for $n$ labs. This inference uses neither a clock nor an ordering of the interactions. The operational power to perform the joint tests is an assumption.
+
+\sub{The consequence of exact symmetry}
+Suppose a symmetry acts transitively on labs and preserves port roles. If one lab is eligible at the first removal, all are. Consequently every outgoing port is a maximally mixed spectator, and local interventions cannot transmit a signal between labs. Entangled incoming systems can still correlate outcomes. This conclusion is stronger than saying a symmetric state does not distinguish two directions.
+
+\take{Under these assumptions, persistent signalling, exact lab symmetry and unrestricted independent reuse cannot all hold. Shared structure across trials offers a specific escape. The next theorem characterizes it under exchangeability.}
+
+\sub{Why this is relevant to feedback}
+In a ground-state construction any nonzero output can be normalized separately for each policy. Internal tags reveal whether that normalization distorted the setting odds. Universal preservation of odds is an operational premise that can fail, as it did for the two-copy test in Section 10. It is precisely such a test that can force order.
+
+\capn{A consistent order can be partial or nonunique. A sequence of removals certifies a compatible listing. It does not measure elapsed time or prove an entropy gradient.}
+
+\head{14}{An order within each exchangeable branch}
+Assume finite-dimensional trials. Let $\rho^{(k)}$ be symmetric under permutations of the trials and consistent under ordinary partial trace, for every $k$. The quantum de Finetti representation gives one probability measure with
+\[
+                   \rho^{(k)}=\int \sigma^{\otimes k}\,d\mu(\sigma).
+\]
+It suffices to assume this mixture directly. No order is attached to $\sigma$. The measure is fixed across all tests. See \ar{quant-ph/0104088}{Caves, Fuchs and Schack} and \ar{2403.10316}{Costa, Barrett and Shrapnel} on causal structures. We require the stronger joint channels of Section 13.
+
+\take{\textbf{Theorem 7.} With fixed ports, normalization under all joint local channels through $2n$ trials is equivalent to normalization for all trial counts. It holds exactly when almost every $\sigma$ admits a compatible order. Different components may require different orders. For $n\ge2$ the threshold $2n$ is sharp.}
+
+\textbf{Proof.} For any nonempty subset $S$ of labs, suppose no site is eligible in $\sigma_S$. For each $i\in S$ there is then a product of Hermitian contractions $X^{(i)}=\bigotimes_{j\in S}X_j^{(i)}$ with $\tr_{O_i}X_i^{(i)}=0$ and
+\[
+                       c_i(\sigma)=\tr(\sigma_S X^{(i)})\ne0 .
+\]
+These can be chosen from fixed finite bases as in D4. Use two copies of each such test. At lab $j\in S$ choose the scaled channel
+\[
+        J_j=I+s_j\bigotimes_{i\in S}(X_j^{(i)}\otimes X_j^{(i)}),
+                  \qquad s_j\in\{-1,1\}.
+\]
+It is positive and the term at $i=j$ gives the required zero partial trace of the perturbation. Other labs use identity. Average the normalization equality against $\prod_j s_j$. The result is
+\[
+                        0=\int\prod_{i\in S}c_i(\sigma)^2\,d\mu(\sigma).
+\]
+The integrand cannot cancel across branches. Taking all subsets and the finite bases, almost surely no set can stall. Apply D4. Conversely each ordered component passes all tests, so their mixture does too. \qedmark
+
+\capn{With normalization error at most $\eta$, the measure where a particular witness has every $|c_i|\ge b>0$ is at most $\eta/b^{2|S|}$. A finite union bound covers all tested witnesses. The result can be weak for small contrasts.}
+
+\head{15}{Sharpness and a measurable cost of symmetry}
+\sub{Why the doubled test can be necessary}
+Give each lab binary input and output ports. Put $X_i=Z_{O_i}\prod_{j\ne i}Z_{I_j}$. For independent fair signs $s_i$ use
+\[
+              \sigma_s=4^{-n}\left(I+\alpha\sum_i s_i X_i\right),
+                    \qquad 0<\alpha\le1/n .
+\]
+These are positive and normalized. Keep the same sign tuple across trials, then average. No component has an eligible last lab. In the tensor expansion signs kill every term using any index an odd number of times. Any nonconstant surviving term missing an index $j$ acts at $j$ only by input factors, at least one traceless. Its channel contraction vanishes. Thus a failure requires every index at least twice. At $2n$ the test on page 15 gives exactly $\alpha^{2n}$. This proves sharpness. No sign tuple was chosen as a preferred ordering.
+
+\sub{A necessary correlation between independent-looking trials}
+Suppose the law is also invariant under a transitive symmetry of labs acting jointly across trials. Take an orbit of output-sensitive product witnesses, each with zero partial trace over its designated output. Sample an orbit member uniformly. Symmetry makes their mean $m$ and second moment $v$ under $\mu$ common. Every ordered component has a last lab. At least $1/n$ of orbit members therefore vanish on it. Consequently Cauchy--Schwarz gives $m^2\le(1-1/n)v$.
+
+\take{\textbf{Corollary.} For any one such witness $X$, the covariance between two trials satisfies
+\[
+ \tr(\rho^{(2)} X\otimes X)-\tr(\rho^{(1)}X)^2
+                      =v-m^2\ \ge\ \frac{m^2}{n-1}.
+\]
+In particular independence of these statistics across trials rules out a nonzero mean.}
+
+This is sharp. Omit one uniformly random index $j$ from the sum above, keep all remaining signs positive and keep the same $j$ on all trials. Each component has $j$ last, with the remaining reduced operator maximally mixed. Each contrast takes values zero and $\alpha$ with probabilities $1/n$ and $1-1/n$, saturating the inequality. The global law has no distinguished lab.
+
+\capn{The example illustrates the theorem. The proof did not assume a hidden prior over orders. The de Finetti parameter is a statistical component, which need not be a locally readable quantum flag. A nonzero contrast requires symmetry breaking in some components, not a unique order in every one.}
+
+\head{16}{A finite energy bound without exchangeability}
+Here the repeatability premise has a physical cost even without a mixture representation. Suppose $N\ge n\ge2$ disjoint trial regions in a unique ground state have the same reduced process density with transitive lab symmetry. Assume the scaled-channel normalization tests pass on every choice of $n$ distinct trials to absolute error at most $\eta$. Each physical term touches at most $k$ trial regions. At each region the sum of incident spectral widths is at most $J$. Terms acting only on the rest of the universe are unrestricted.
+
+\take{\textbf{Theorem 8.} For any product witness of norm at most one made of local Hermitian contractions, with zero output partial trace at one lab, let $m$ be its expectation. The physical spectral gap $\Delta$ satisfies
+\[
+           |m|^n\ \le\ \eta+
+                \binom n2\,\frac{kJ}{\lfloor N/n\rfloor\Delta}.
+\]
+In particular for fixed $n,k,J$, a persistent $|m|^n>\eta$ bounded away from $\eta$ requires a gap of order $1/N$ or smaller.}
+
+\textbf{Proof.} Change sign if needed so $m\ge0$. Rotate the witness to place the designated output at each lab in turn. Divide the trials into $n$ disjoint groups of $L=\lfloor N/n\rfloor$, ignoring extras. Let $A_i$ be the average of the $i$th rotated witness in its group. The averages are commuting contractions with mean $m$. Expanding their product involves only distinct trials. Signed channel tests as in D4, with one witness per trial, give $|\avg{\prod A_i}|\le\eta$.
+
+For each average the spectral theorem gives
+\[
+ \Delta\Var A_i\le\tfrac12\avg{[A_i,[H,A_i]]}
+        \le\sum_b w_b\,\ell_b^2/L^2\le kJ/L .
+\]
+Here $w_b$ is the width of term $b$ and $\ell_b$ its number of touched regions in that group. Subtract the spectral midpoint of the term. Only the touched summands enter either commutator. Their combined norm is at most $\ell_b/L$, which proves the estimate.
+
+Let $v=kJ/(L\Delta)$. The standard deviation of a product of $s$ averages is at most $s\sqrt v$, by subtracting $m^s$ and telescoping. Its covariance with a further average is at most $sv$. Iterating gives the stated binomial factor. \qedmark
+
+\capn{No geometric decay theorem or external time evolution enters. The trial regions must be physically disjoint with the stated process marginals. This is a conditional bound on candidate physical realizations, not a constraint on arbitrary stationary universes.}
+
+\input{orientation}
+\input{alignment}
+\head{17}{What these results say about emergent time}
+\sub{A conditional route to order}
+The order-free premise with the most leverage is that physical controls can be combined independently across equivalent trials without renormalizing their frequencies. For independent trials this forces a common order. For exchangeable trials it forces an order in almost every statistical component. Transitive symmetry and a persistent signal then require correlations that can be sought in two-trial observables. Section 16 gives a finite energy test.
+
+In the finite Bell experiment of Sections 16a--16h the joint readout can itself display an order. At the ideal limit, every two-lab marginal is a mixture of perfect quantum links with one direction at a time. The joint readout cannot display an intransitive loop. Even the probability of leaving all comparisons decided is fixed. This does not certify the order of every unmeasured system. The premise specifying outgoing and incoming ports already gives a local sense of direction.
+
+\sub{Where the explanation stops}
+A physical Hamiltonian, a state-selection principle, identifiable regions, a class of actions and their allowed combinations are still inputs. A stationary network can contain coherent alternatives and valid comparisons between them. It can also simulate an invalid combination by rescaling the state. An observer who merely reads one record cannot tell those possibilities apart without additional tests.
+
+The gap is an energy difference. It is not a derivation of duration. Neither symmetric averaging nor a decomposition into ordered components proves that an observer experiences a passage of time or that entropy must increase. In the symmetric model the alignment energy favors agreeing incident spins. This suffices to produce an order in each recorded branch. The law never picks a preferred first laboratory. Neither the existence of edge spins nor that interaction follows from stationarity.
+
+\sub{The next decisive problem}
+Take a sequence of local, symmetric Hamiltonians before specifying ports. Identify readable records on spatially separated fragments and independently supported transformations using their operator algebras. Use D5 to search for eligible ports. Then test held-out multi-lab controller combinations for normalization and compare the covariance and gap bounds. The key is to derive which joint controls the microscopic devices can actually support. Excluding one inconvenient feedback experiment by definition can insert an arrow into the allowed operations.
+
+\take{The challenge is now sharper. A candidate law must explain why agents have enough control to recover a common order and which physical structure stores that order across trials. A mechanism predicting independent, symmetric, uniformly gapped replicas and a persistent signal would fail the tests above.}
+
+\head{18}{Proof status and related work}
+\sub{What has been checked}
+The archive includes 17 standalone Lean files with 160 audited theorem declarations, including helper lemmas. The proofs use Lean 4.24.0 and its standard distribution. Thirteen Python scripts check finite and numerical examples. These are mathematical simulations. No physical experiment or independent peer review was performed.
+
+{\small
+\begin{tabular}{@{}p{.27\linewidth}p{.69\linewidth}@{}}\toprule
+Section & Coverage in the archive\\\midrule
+2 and Appendix B & Blocked substitution, slice estimates, limit logic, active coordinates and paths.\\
+3--8 and 12 & Exact comparison kernel over a field, local pin recursion, triangle compatibility and ratio propagation, scalar gap estimates, support incomparability.\\
+9--10 and 13--16h & Operator identities, signs, finite moments, peeling, tie independence, cycle indicators, alignment and scalar energy bounds.\\
+A and C & Table identities, finite coefficient arguments, spectral inequalities, slot and graph reductions.\\
+E and F & Selected energy, projection, count, thermal and sparse-support calculations.\\\bottomrule
+\end{tabular}\par}
+\capn{The formalization is partial. Hilbert-space reductions, spectral arguments, limiting arguments in their physical setting, the full rank test, representation and measure theorems, and the complete resource bounds are written proofs. Read the declarations for their hypotheses.}
+
+\sub{What is inherited}
+Quantum processes without definite causal order and the game on page 11 are due to \ar{1105.4464}{Oreshkov, Costa and Brukner}. \ar{1507.01714}{Baumeler and Wolf} analyze classical processes. \ar{2201.11832}{Wechs et al.} obtain operational realizations on time-delocalized subsystems. \ar{2603.12283}{Ferradini, Mazzola and Vilasini} connect causal descriptions with undirected networks. \ar{1706.05532}{Jia and Sakharwade} study composition. \ar{2403.10316}{Costa et al.} prove a de Finetti theorem for processes. We use ordinary exchangeability of the normalized states and additionally test channels acting jointly across trials at each lab.
+
+The comparison, local support, graph energy, coding and thermal arguments use established methods. The proposed contribution is the combination of precise hypotheses, constructions, obstructions and bounds. The literature review was targeted. No claim that any theorem is first is warranted without a dedicated prior-art review.
+
+\sub{Appendix guide}
+A gives a classical baseline. B proves the full quantum obstruction and examines hidden tables. C quantifies the cost of coherent control. D tests quantum processes and recovers ports. E addresses interaction locality, accuracy and optimal program copy counts. F treats thermal states.
+
+\input{ancillary}
+\input{phases}
+\input{response}
+\input{relational}
+\input{gadgets}
+\input{gibbs}
+\end{document}

@@ -1,0 +1,231 @@
+[
+  {
+    "id": "jt-observer",
+    "title": "Can an internal observer detect lost coherence?",
+    "takeaway": "Rechecking a clock reading cannot reveal whether it was projected and the outcome forgotten. A complementary comparison with matter can reveal the loss of interference, even when the reporting bit looks completely random on its own.",
+    "relation": "This extends the JT clock review by specifying the observable the observer may read. JT autonomy then asks which comparisons the free theory actually supplies.",
+    "status": "Jackiw–Teitelboim (JT) gravity, a choice of frame and the detector algebra are inputs. The scores compare specified states at equal odds. A hidden random phase can reproduce the same statistics as unread projection. Neither result explains why time exists.",
+    "experiments": [
+      {
+        "dir": "geometry",
+        "title": "Which observations are blind to projection?",
+        "finding": "Any test confined to the reading blocks gives exactly 50% success against geometric dephasing, even with old memory correlations. In a single exact gain sector, projecting absolute readings generally violates the constraint.",
+        "argument": "Move the dephasing map onto the effect. It leaves each diagonal block unchanged. A mask suppressing every off-block pair fixes only block-diagonal effects. A projection on reading can instead broaden its conjugate gain.",
+        "lean": "JTBlind.fixed_iff proves the finite mask criterion. JTInterior.transfer checks the interior response to the homogeneous dilaton term.",
+        "limits": "The continuum algebra, boundary terms and sharp-sector interpretation require written arguments. A relative matter projector can preserve the sector."
+      },
+      {
+        "dir": "exchange",
+        "title": "Can one already occupied bit report interference?",
+        "finding": "An old bit agrees with a relative reading 80% of the time under either hypothesis. After an allowed exchange the yes rates are 80% and 50%, giving 65% optimal discrimination for the specified pair.",
+        "argument": "Rotate the complementary marker signal into the display and move the old information into the marker. A fair hidden bit applying identity or a sign flip has the same reduced effect as forgetting a binary projection.",
+        "lean": "JTExchange.report and JTExchange.mixed_control establish the probabilities and the hidden-bit identity.",
+        "limits": "The test still scores 65% at zero marker splitting, when the projector has no clock dependence. The model grants the exchange. Testing geometry itself requires gain packets and stronger access."
+      },
+      {
+        "dir": "record",
+        "title": "How much can a four-mode observer infer?",
+        "finding": "For independent gain packets and memory with parity bias η, one displayed bit reaches ½ + η TV(P,Q)/2, where TV compares the field distributions. At η = ½, a two-bin projection gives 57.96% and a different, smooth disturbance gives 75%.",
+        "argument": "Route the favored memory parity to the display according to the sign of the density difference. With independently unknown sources a symmetric kick is uniformly detectable precisely when its variance exceeds the source second-moment cap about the calibrated center.",
+        "lean": "JTPointer.total and JTPointer.clipped check the weighted bound and truncation inequality.",
+        "limits": "The continuum detector requires extra assumptions. See the later boundary test in JT autonomy."
+      },
+      {
+        "dir": "gain",
+        "title": "What spread does a geometric projection cost?",
+        "finding": "For translation-invariant dephasing retaining visibility V at nonzero log-reading separation a, the added gain variance is at least ℏ² arccos²(V)/a². Two equally likely opposite gain kicks attain equality.",
+        "argument": "The dephasing kernel is a characteristic function. Center the random kick, bound its mean cosine using a quadratic supporting inequality, and solve for its variance. A separate estimate gives σ_G ε ≥ ℏ/2 for root mean square reading error ε.",
+        "lean": "JTGain.tangent and JTGain.spread prove the supporting inequality and its integral. JTGain.aggregate combines register branches.",
+        "limits": "Fourier and operator-domain steps are written. General phase-changing instruments can reduce preexisting gain spread."
+      },
+      {
+        "dir": "local",
+        "title": "Can a field on one light ray carry the test?",
+        "finding": "A relative comparison of two smeared field observables and a correlated internal register reaches at least 62.5% with the specified bias and calibration. Both sharp color bins and a smooth disturbance can remove the tested translation signal.",
+        "argument": "A translation by one bin exchanges the two colors. Projection cancels that off-diagonal contribution. A bounded second moment limits the unprojected loss. Finer translations use a sine-weighted chain whose scaled cutoff tends to π².",
+        "lean": "JTRay.quarter_example verifies the 5/8 bound under the calibration inequalities. JTRay.cutoff_limit checks the limiting constant.",
+        "limits": "The continuum realization and coherent access to the smeared modes are assumptions about the apparatus."
+      },
+      {
+        "dir": "pointer",
+        "title": "Can a collective test leave old words almost unchanged?",
+        "finding": "For n correlated pairs with visibility v and D = 2ⁿ words, one designated bit scores ½ + v(¼ − 1/(2D)). Two pairs at full visibility give 5/8. Reading the whole register admits a separate near-perfect large-system construction.",
+        "argument": "Group words by charge. Within each block a rotation places the uniform coherent component in the accepting subspace whenever that subspace has positive rank. The empty block limits success.",
+        "lean": "Internal.optimum and Internal.minimum_cost check the rotation and disturbance bounds. Internal.acceptance handles the empty block.",
+        "limits": "The asymptotic argument is written. Zero error on every sharp word at finite size forbids the signal. Independent phase randomization destroys it."
+      }
+    ]
+  },
+  {
+    "id": "jt-autonomy",
+    "title": "Does the free theory perform the comparison?",
+    "takeaway": "A free scalar field can carry a signal to a different location and leave a gravitational imprint. The original independent material memory stays blind. The 65% exchange test therefore needs an operation that the free dynamics have yet to supply.",
+    "relation": "This checks the access assumptions in JT observer. Its continuum analysis restricts the earlier absolute-gain proposal. The next study, JT memory, changes the matter model to let geometry affect the observer itself.",
+    "status": "The negative result applies to the specified free diamond and admissible observables. The detector, matter content and gravitational boundary conditions matter. The causal geometry is already present.",
+    "experiments": [
+      {
+        "dir": "control",
+        "title": "Can the detector preserve all the old answers?",
+        "finding": "If each of four definite calibrations changes the old answer with probability at most r, the original detector scores at most ½ + 3r/20. At 90% preservation that is 51.5%.",
+        "argument": "The contrast depends on differences of diagonal response entries. The calibration limits bound their sum and a partial exchange saturates it. Separately, composing the allowed reading-diagonal operations preserves blindness to bare geometric dephasing.",
+        "lean": "JTReadout.stability and JTReadout.sharp check the sharp tradeoff. Reading.invisible handles a commuting projection.",
+        "limits": "This is a particular code and calibration. A charge-conserving exchange is mathematically possible even if the free generator never produces it."
+      },
+      {
+        "dir": "free",
+        "title": "Did the old bit change or did a different mode arrive?",
+        "finding": "Following the original bit along its characteristic yields 50%. A port matched to the arriving signal can recover 65%, because its contents have been replaced.",
+        "argument": "Track the null characteristics between faces of the diamond. A receiver defined by its own affine ruler generally samples different fractions as geometry varies. A fixed compact profile cannot match all those geometries in the sharp-gain model.",
+        "lean": "FreeDiamond.transport, FreeDiamond.cutoff and FreeDiamond.ports check the transport identity, support obstruction and port comparison.",
+        "limits": "The field algebra and packet limits are written. Equal narrowing gain distributions alone need not determine the limiting score."
+      },
+      {
+        "dir": "imprint",
+        "title": "Can the gravity field show what nearby matter misses?",
+        "finding": "A weighted dilaton test sees an 80% versus 50% same-side probability even at fixed total energy. The two local bits are each unbiased. The code has no relative clock motion.",
+        "argument": "For a compact profile h the constraint gives −∫h″Φ = ∫hT. Choosing h linear across a marker band moves the geometric sampling outside it. Free currents in those outer regions can commute with the hidden disturbance.",
+        "lean": "Focus.interior checks the integral identity. Rail.score and Rail.blind_total distinguish a parity report from a total-charge test.",
+        "limits": "The continuum operator-norm obstruction assumes no energy ceiling. Access to the geometric observable is separate from writing a material memory."
+      },
+      {
+        "dir": "continuum",
+        "title": "Does the two-point gain probe survive the continuum limit?",
+        "finding": "In the surrounding current vacuum, a localized sample sensitive to homogeneous gain has logarithmically divergent stress variance. Smoothing the two sampling points does not cure the endpoint problem.",
+        "argument": "The same moment controlling gain sensitivity fixes an endpoint slope of the stress kernel. One-sided rescaling also changes correlations of bounded field operators, obstructing local implementation. Cancelling the offending moments removes gain sensitivity while retaining some material tests.",
+        "lean": "JTBoundary.susceptibility, JTBoundary.collar and JTBoundary.normal_obstruction check the moment, regulator and conditional separation steps.",
+        "limits": "A different vacuum intrinsic to the interval changes implementability. The continuum and matching arguments remain representation-dependent."
+      },
+      {
+        "dir": "boundary",
+        "title": "Would near-horizon scattering supply the missing interaction?",
+        "finding": "For the earlier source, even a large conditional phase gives 50% from the logical memory. Changing the old correlation can instead yield 65% at resonance in the monochromatic limit.",
+        "argument": "Trace the marker after the gravitational phase. A scalar difference of conditional memory blocks cancels. A transverse correlation leaves the contrast cos θ − cos 2θ. At θ = π and bias 3/5 this gives a 15-point advantage.",
+        "lean": "JTShock.blind, JTShock.resonance and JTShock.packets check cancellation, resonance and the narrow-packet estimate.",
+        "limits": "Near-horizon scattering has different boundary data from the finite free diamond. The packet reduction and physical access are written."
+      }
+    ]
+  },
+  {
+    "id": "jt-memory",
+    "title": "Can gravity write into the same material memory?",
+    "takeaway": "A self-gravitating ring can change how two internal angles line up. In the model, comparing those angles at the horizon distinguishes a coherent source from its unread projection with over 59.54% success, without a timed gate.",
+    "relation": "JT autonomy found a gap between a field signal and writing a separate register. Here the matter energy depends on the ring radius and affects its motion in return. The follow-up on classical storage asks whether the answer can stop changing.",
+    "status": "These constructions add material structure, specify old correlations and quantize after reducing the gravitational constraint. A readable quantum phase need not be a permanent classical record. The comparisons work with either orientation of the solution.",
+    "experiments": [
+      {
+        "dir": "relational",
+        "title": "Can a moving query fake an acquired record?",
+        "finding": "Two smooth matter profiles with the same corner and exterior data can be distinguished perfectly by a geometry-dependent query even though the independent observer’s entire material state is unchanged.",
+        "argument": "The stress changes the dilaton profile while the metric has fixed local curvature. A prescribed dilaton threshold crosses the two profiles in different intervals. A fixed pattern in the memory therefore gives different answers at the selected locations.",
+        "lean": "LocalJT.crossing and LocalJT.sign_test check the crossing and discrimination conditions. LocalJT.passive checks a commuting case.",
+        "limits": "The geometry selects which part of the preexisting memory is sampled. No signal reaches that memory through the separate free matter equations."
+      },
+      {
+        "dir": "shell",
+        "title": "A ring with an internal angle display",
+        "finding": "At fixed masses, the angle sign beats 59.54% for the matched states and 59.25% against any projected memory in the code, with the coherent source fixed. The matched score exceeds 59.3% over the tested horizon band.",
+        "argument": "The two marker actions change the phase accumulated by the same memory pair. Near-opposite rotations cancel unknown projected bias. The angle sign retains 2/π of the ideal signal.",
+        "lean": "Horizon.localDisplay proves a conservative 59.1% bound. UnknownMemory.againstAll uses phase bounds supplied by rational enclosures in check.py.",
+        "limits": "The construction chooses one monotone radial branch. An energy-only isolated readout is blind for these couplings."
+      },
+      {
+        "dir": "boundary",
+        "title": "Can reflection supply the comparison?",
+        "finding": "A dynamical boundary carrying two spins can reach 65% for the specified monochromatic source. With nearby packets and finite geometric cuts, the lower estimate is 2573/4000, or 64.325%.",
+        "argument": "In the stationary scattering solution, ratios of reflection phases simplify to products. A double resonance makes the memory phase factors +1 and −1 in the two marker sectors. A preexisting correlation then changes the memory marginal.",
+        "lean": "Brane.exact and Brane.readout check resonance and the score. Brane.local_error bounds one finite-cut correction.",
+        "limits": "The boundary model admits coherent superpositions of rest masses. A passive energy-diagonal test misses the signal."
+      },
+      {
+        "dir": "record",
+        "title": "Can the same display retain an unrelated old fact?",
+        "finding": "In a second boundary calibration, an old answer with 74% initial accuracy remains 62% accurate, while the same sign distinguishes the new hypotheses with 56% success. The two scores refer to different questions.",
+        "argument": "The sum of two phase cosines controls retention and their difference controls acquisition. Positivity limits how much correlation can be allocated to each. A completely independent maximally mixed reader gives no advantage.",
+        "lean": "InternalRecord.two_records proves a square-root tradeoff. InternalRecord.calibrated gives the example. TwoReports.joint checks compatible boundary parameters.",
+        "limits": "The tradeoff assumes the stated source and observable. The memory has prior structure, and no permanent isolated display follows yet."
+      }
+    ]
+  },
+  {
+    "id": "jt-classical",
+    "title": "Can a quantum signal become a permanent classical record?",
+    "takeaway": "A designed contact converts an interference phase into a stable population. On an expanding exterior branch the stored answer persists over unbounded proper length, yet a new reader may have very little opportunity to learn it.",
+    "relation": "This tests whether the changing angles of JT memory constitute a record. The added contact produces a conserved sign. JT capacity then sharpens the bound on reading that sign from far away.",
+    "status": "Permanence means agreement of ideal repeated queries on the locked part of a solution. Accuracy, exact local diagonality and robustness to noise are separate conditions. The unbounded example lies outside the black hole.",
+    "experiments": [
+      {
+        "dir": "rigidity",
+        "title": "Why the original observer cannot simply freeze its answer",
+        "finding": "The original ideal sign disagrees on 2.9369–2.9380% of paired queries across the selected horizon band. Exact agreement on an open band is incompatible with acquiring a new bias under the stated analyticity assumption.",
+        "argument": "For sharp projectors P and Q, disagreement is the expectation of (P − Q)². An analytic function vanishing on a band vanishes throughout a connected branch. Separately, powers of a fixed finite unitary return arbitrarily close to identity.",
+        "lean": "Rigid.noNewBias and Rigid.returnBound formalize the two obstructions. Transverse.tradeoff relates advantage to disagreement.",
+        "limits": "The narrow interval uses rational enclosures. Analyticity alone gives no corresponding uniform lower bound on approximate disagreement."
+      },
+      {
+        "dir": "contact",
+        "title": "How can a passive contact lock a population?",
+        "finding": "For one pair, the specified contact gives over 64.977% success and zero ideal disagreement after locking. An expanding version lasts over unbounded proper length. A fresh reader with the stated resources gets at most ½ + 63000/R at radius R.",
+        "argument": "As one splitting closes, another opens along the measured axis. The resulting transfer preserves its populations. Beyond radius 43 the proper length grows at least logarithmically, but the remaining interaction shrinks.",
+        "lean": "Contact.minimum, Storage.history, Exterior.unbounded and Access.late check the mechanical, algebraic and geometric reductions.",
+        "limits": "Exact locking uses a nonanalytic stop. Smoothing permits a small disagreement. The phase enclosures come from the accompanying script."
+      },
+      {
+        "dir": "copies",
+        "title": "Do three agreeing signs provide three independent witnesses?",
+        "finding": "For the specified correlated source the primary scores over 64.92%, each satellite over 58.95% and the majority over 63.71%. The satellites alone give chance if their preexisting agreement bias is removed.",
+        "argument": "Initially unbiased signs share old correlations. The transport converts those into population differences. Tracing out mixed internal labels removes local coherences. A full-rank reversible state still assigns positive weight to every nonempty disagreement sector.",
+        "lean": "Registers.twirl and Registers.majority check the local averaging and voting rules. CopyCapacity.support and CopyCapacity.bill check probability and entropy constraints.",
+        "limits": "High agreement can predate acquisition. Perfect duplication would need extra resources or constraints that remove disagreement sectors."
+      },
+      {
+        "dir": "boundary",
+        "title": "Can a second boundary coupling lock an ordinary display?",
+        "finding": "The tilted-axis boundary model gives 57.5% at ideal resonance and at least 57.36% on the specified packet band. Its outgoing display populations stay constant on the terminal component.",
+        "argument": "The core rotates the old transverse correlation into a population difference. Outside it, a different energy splitting commutes with the display. An internal symmetry makes the reduced display diagonal. A norm estimate bounds the error from the intervening transition.",
+        "lean": "Latch.at_resonance, Latch.robust and Latch.stable check the scalar score, error budget and commuting transport.",
+        "limits": "The stationary scattering argument is written. The terminal chart spans finite proper length. Reading outgoing populations requires identifying the appropriate branch."
+      }
+    ]
+  },
+  {
+    "id": "jt-capacity",
+    "title": "How much can a reader ever learn through gravity?",
+    "takeaway": "A stored answer can be perfectly stable while the best fresh reader approaches chance. On a complete exterior branch with the pressure bound, the attainable numbers of clock labels and permanent messages both scale as the comparison entropy difference ΔS at fixed radius ratio and fixed success.",
+    "relation": "This sharpens the late-reader estimate from JT classical. The general state-curve argument connects the gravity model to the independent curve-information study. An alphabet of order ΔS represents log₂(ΔS) + O(1) bits. It does not count independent measurements.",
+    "status": "ΔS compares two vacuum mass parameters. It is not an entropy increase along a history. The model reduces to one radial branch before quantization. Whether its constructive phase signals survive in the unreduced theory with both branches remains open.",
+    "experiments": [
+      {
+        "dir": "gravity",
+        "title": "How do the old memory and the remaining gravitational phase combine?",
+        "finding": "For equal binary priors and a marker-independent old reader the best success is the supremum ½ + Γ sin(min{B, π/2})/2. Γ is upper-half minus lower-half eigenvalue mass, omitting the middle entry. B is the optimized half phase difference and decays as 1/R at large radius R.",
+        "argument": "Subtract motion common to both labels. Sum the remaining rotation bounds over spectral layers, pairing large and small eigenvalues to approach equality. A separate correlated parity source transfers its full 65% discrimination score to a conserved sign.",
+        "lean": "OldReader.ceiling, Transfer.optimal and Parity.pullback check key reductions. Permanent.decoder checks a decoding estimate.",
+        "limits": "The spectral construction assumes a known basis. Gravity is the sole interaction between marker and memory. The many-label example gives 71 messages at success ≥ 147/160 under additional design assumptions."
+      },
+      {
+        "dir": "ticks",
+        "title": "How many different sections can one fixed decoder label?",
+        "finding": "For N ≥ 2 equally probable labels with a common pure lift of angular length at most L, the optimum over designs is [1 + (N−1) sin(min{π/2, L/(N−1)})]/N. Perfect labeling permits 1 + ⌊2L/π⌋ sections.",
+        "argument": "Telescope the correct probabilities into adjacent binary tests. Each difference costs at most the sine of its angle. Concavity favors equal spacing. The constructed distributions saturate every cut with the same decoder.",
+        "lean": "TickGuess.sharp verifies the scalar bound. ArcEntropy.readable and ShortArc.strict supply information inequalities.",
+        "limits": "The quantum reduction and Holevo proof are written. The curve-information study extends the binary Holevo optimum from L ≤ 1/16 through about 1.22427 radians. The exact transition remains open."
+      },
+      {
+        "dir": "stalls",
+        "title": "Can the observer gain unlimited readings by hovering or returning?",
+        "finding": "With nonnegative mean vacuum mass and pressure at most density, an ordinary timelike exterior admits at most one turn and no infinite stay at bounded radius. An example with negative mean mass oscillates between radii 2 and 3 with a regular center.",
+        "argument": "The acceleration equation forces strict concavity of log radius and a positive lower bound on the curvature of inverse radius in a bounded band. The counterexample changes the sign condition and constructs a compatible pressure law.",
+        "lean": "JTTurns.uniqueTurn and JTTurns.duration check the obstruction. JTCounter.returning and JTSpacing.critical cover parts of the return and small-gap analyses.",
+        "limits": "The returning example has no interior black hole. A cycle supplies no lap counter or quantum turning-point rule."
+      },
+      {
+        "dir": "connection",
+        "title": "Can an expanding material oscillator evade the bound?",
+        "finding": "A strain-sensitive interaction permits infinitely many high-contrast changes when the physical energy gap shrinks as 1/R². A fixed finite-resolution energy response instead has bounded total variation under the stated pressure assumptions.",
+        "argument": "Follow energy projectors in a common solution frame. Pressure limits their variation weighted by the spectral gap. A rotating anisotropy with a closing gap can keep oscillating within this budget. The effect survives a consistent change of basis.",
+        "lean": "MovingGap.variation and MovingGap.readings check variation estimates. Strain.windings establishes repeated phase extrema under the scalar hypotheses.",
+        "limits": "The positive marker example adds a direct coupling. It neither defeats the gravity-only bound nor supplies arbitrarily many independent records."
+      }
+    ]
+  }
+]

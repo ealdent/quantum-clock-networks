@@ -1,0 +1,3 @@
+923 frequency multisets, 548 with odd resonances; direct reduced states agree with criterion.
+47 opposite parity two-species constructions checked, including minimal size.
+Six optimal three-cell trace distances and 12288 decision-rule corner tests passed.

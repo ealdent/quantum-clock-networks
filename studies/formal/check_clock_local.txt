@@ -1,0 +1,18 @@
+15 sites, mean capture time 14.5 in inverse hopping units
+t =   10   survival 0.25421644   captured 0.74578356
+t =   15   survival 0.13159247   captured 0.86840753
+t =   50   survival 0.03350832   captured 0.96649168
+t =  145   survival 0.00629331   captured 0.99370669
+t = 1000   survival 0.00005312   captured 0.99994688
+Seed   r         G           H           S     (both coins ignored)
+     Agreement 74.00%   stationary score 1.68996323   max TV 0.00025651
++    0.280000  1.00000000  0.69000000  1.69000000
++    0.707107  1.00000000  0.76516504  1.76516504
+     Agreement 86.00%   stationary score 1.74902573   max TV 0.00211656
+0    0.280000  1.00000000  0.75000000  1.75000000
+     Internal coin wins 62.00%, with a hidden copy 50.00%
+0    0.707107  1.00000000  0.80935922  1.80935922
+     Agreement 98.00%   stationary score 1.80791215   max TV 0.00428252
+-    0.280000  1.00000000  0.81000000  1.81000000
+-    0.707107  1.00000000  0.85355339  1.85355339
+Orthogonal route tag at r = 7/25 gives 1.57000000 for every seed.

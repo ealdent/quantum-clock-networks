@@ -1,0 +1,72 @@
+\head{08b}{Two clocks, two records, one intervention}
+\sub{A concrete history that passes the record test}
+Use two four-position clock registers $A,B$ with orthogonal tick states, a system bit $s$ initialized in $\ket{+}$, and two memories $a,b$ initialized to zero. A program bit $x$ selects whether to flip the system between the two writes. For $j=0,1,2$, use reversible gates $U_j$ that respectively copy $s$ into $a$ by controlled addition modulo two, add $x$ to $s$, and copy the new $s$ into $b$. Let $\eta_{j+1}=U_j\eta_j$, where $\eta_0$ includes the program. Put
+\[
+ \ket{\Psi_x}=\tfrac12\sum_{j=0}^3\ket{j,j}_{AB}\ket{\eta_j}.
+\]
+Either clock alone gives the same uniform tick distribution. Both always agree. Conditional on a computational basis value $z$ of the original superposition, the populated strings are
+\begin{center}
+\begin{tabular}{@{}clccc@{}}
+\toprule
+Tick & Operation completed & $s$ & $a$ & $b$\\
+\midrule
+0 & Initial condition & $z$ & 0 & 0\\
+1 & First write & $z$ & $z$ & 0\\
+2 & Program choice applied & $z\oplus x$ & $z$ & 0\\
+3 & Second write & $z\oplus x$ & $z$ & $z\oplus x$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At tick three $\Pr(a=u,b=v\mid x)=\tfrac12\one_{v=u\oplus x}$. The late parity reports $x$ perfectly. Before tick two all data apart from the program itself have the same statistics for either choice. This compares preparations with different program inputs. It does not model a free choice arriving from outside a closed universe.
+
+\sub{How the ordering enters}
+Let $D_j=\bra{j+1,j+1}\otimes I-\bra{j,j}\otimes U_j$. The positive Hamiltonian $\sum_j D_j^\dagger D_j$ annihilates both histories. Add the projector onto disagreeing ticks and the penalty $\ketbra{0,0}\otimes(I-\ketbra{\eta_0})$ for a specified initial program. Then the history is the unique zero-energy state. Every vector in the kernel has agreeing ticks, and the first slice fixes all later slices by the recursion. Leaving the program free instead admits both histories for a common Hamiltonian.
+
+The propagation terms change both clocks together. A path, gates and a boundary condition were supplied. Dephasing between ticks leaves the entire table unchanged and destroys the phase coherence required for zero propagation energy. This is a discrete circuit history, a different model from the free periodic clock in Section 2b. The construction follows the circuit-to-Hamiltonian approach, including \ar{1311.6101}{Breuckmann and Terhal}. The next question is whether separate local changes could select the same history.
+
+\head{08c}{Can a Hamiltonian select a shared history?}
+\sub{A bound on the isolation of a stationary state}
+Take $r$ clock registers with orthogonal tick projectors and any finite environment. A Hamiltonian $H$ has zero matrix blocks between joint tick strings differing at more than $k$ positions, $1\le k<r$. Each transition can change at most $k$ readings. Arbitrary diagonal controls are allowed. This includes sums of terms acting on at most $k$ clocks.
+
+For a pure ground state $\psi$, let $\epsilon<1$ be the probability that the readings do not all agree. Conditional on agreement assume that no single tick has probability above $1/2$. In particular, two equally likely ticks suffice. Define $W=E_{\max}-E_0>0$ and $\Delta=E_1-E_0$ with multiplicities counted. The gap measures energy separation, without specifying how a state is prepared.
+
+\take{\textbf{Proposed sharp bound.} For $n=\lfloor(r-1)/k\rfloor$,
+\[
+ \frac{\Delta}{W}\ \le\
+ \tanh^2\!\left(\frac{\operatorname{arctanh}\sqrt\epsilon}{n}\right).
+\]
+Perfect agreement forces degeneracy. With small disagreement the bound is approximately $\epsilon/n^2$. For ten clocks, single-clock changes and one percent disagreement, $\Delta/W$ is at most $0.000125$. The normalization is essential.}
+
+\sub{Proof by matching moments}
+Let $g$ be the normalized projection of $\psi$ onto agreement. Form $v$ by multiplying its unanimous tick components by phases making $\langle v|g\rangle=0$. This is possible because the conditional probabilities can form a closed polygon, the longest side being at most half the perimeter. Then $v\perp\psi$ and $|\langle g|\psi\rangle|^2=1-\epsilon$. A product of $n$ transitions cannot connect distinct unanimous ticks. Thus $g,v$ have identical expectations of every polynomial in $H$ of degree at most $n$.
+
+If $\Delta=0$ the bound holds. Otherwise the ground state is unique. Write $A=(H-E_0I)/W$, $\delta=\Delta/W$. For $\delta=1$ the degree-one expectations differ, which is impossible. Otherwise use the Chebyshev polynomial $T_n(\cos t)=\cos(nt)$ to form
+\[
+ P(x)=T_n\!\left(\frac{1+\delta-2x}{1-\delta}\right),\quad
+ P(0)=\cosh(2n\operatorname{arctanh}\sqrt\delta).
+\]
+On $[\delta,1]$, $|P|\le1$. Thus $(1-\epsilon)P(0)-\epsilon\le\langle g|P(A)|g\rangle=\langle v|P(A)|v\rangle\le1$. Inversion gives the result.
+
+For any simple energy $E$, take $W_E=\|H-EI\|$ and distance $\Delta_E$ to the remaining spectrum. Apply the proof to $(H-EI)^2$, which changes at most $2k$ readings. For $r>2k$, $\Delta_E/W_E\le\tanh(\operatorname{arctanh}\sqrt\epsilon/\lfloor(r-1)/(2k)\rfloor)$. At zero error the degeneracy statement also follows directly. Each occupied unanimous slice is separately an eigenvector because the images under $H-EI$ are mutually orthogonal.
+
+\head{08d}{Why the bound can be attained}
+\sub{An extremal family with binary clocks}
+Fix $0<\delta<1$. Join the all-zero string to the all-one string by flipping consecutive groups of at most $k$ bits. This takes $n+1=\lceil r/k\rceil$ steps. Use these $n+2$ strings as sites of a tridiagonal Hamiltonian. Give all other basis states energy one. Prescribe the path eigenvalues
+\[
+ x_0=0,\qquad
+ x_{j+1}=\tfrac12(1+\delta-(1-\delta)\cos(j\pi/n)),\quad 0\le j\le n .
+\]
+Define positive weights $w_i$ proportional to $1/|\prod_{\ell\ne i}(x_i-x_\ell)|$, normalized to sum to one. In the inner product $\sum_i w_i f(x_i)h(x_i)$, take the orthonormal polynomials of degrees zero through $n+1$, starting with the constant one. Multiplication by $x$ in this basis is real symmetric and tridiagonal by orthogonality and degree. Its spectrum is exactly the prescribed nodes, by evaluation on the support.
+
+The last polynomial can be chosen to take values $(-1)^i$ at $x_i$. Indeed for every polynomial $q$ of degree at most $n$, Lagrange interpolation and comparison of leading coefficients give
+\[
+ \sum_i \frac{q(x_i)}{\prod_{\ell\ne i}(x_i-x_\ell)}=0.
+\]
+The denominator signs alternate. The sign vector therefore has norm one and is orthogonal to all earlier polynomials. The normalized eigenvector at $x_i$ has endpoint entries $\sqrt{w_i}$ and $(-1)^i\sqrt{w_i}$. The ground state has equal endpoint probabilities and all other strings on the path disagree.
+
+The symmetric endpoint vector $g$ has spectral weight only on even indices. The antisymmetric $v$ uses only odd ones. At every excited node $P(x_i)=(-1)^{i-1}$. Thus both inequalities in Section 8c are equalities. This proves sharpness for every allowed $r,k$ and every $0<\epsilon<1$ in the transition model. It does not impose spatial locality on the controls.
+
+\sub{Even an interior energy can attain its bound}
+Set $n=\lfloor(r-1)/(2k)\rfloor\ge1$ in the node construction and use nodes $0,\ \pm\sqrt{x_i}$ for $1\le i\le n+1$, sorted increasingly. This gives $2n+2$ steps. If that exceeds $\lceil r/k\rceil$ by one, omit the leftmost node $-1$. The remaining path then fits the binary clocks without additional registers. Use the same weight recipe, choosing the endpoint sign positive at the zero node. Indices at offset $i$ from zero have relative sign $(-1)^i$. Squaring the Hamiltonian restores the preceding polynomial equalities at $x_i$. The zero eigenvalue is simple and $\Delta_E/W_E=\sqrt\delta$.
+
+\capn{These are sharp examples for correlations among clock registers. Arbitrarily assigned binary labels need not constitute a physical clock. Spectral isolation is one way to select a state. Degenerate stationary histories and deliberately prepared clocks are still possible.}

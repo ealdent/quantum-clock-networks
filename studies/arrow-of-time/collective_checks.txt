@@ -1,0 +1,30 @@
+full-matrix N=3 g=0.5  chirality= 0.1148304
+full-matrix N=3 g=0.9  chirality= 0.0586610
+full-matrix N=3 g=1.0  chirality= 0.0518363
+full-matrix N=3 g=1.4  chirality= 0.0350877
+full-matrix N=5 g=0.5  chirality= 0.0890625
+full-matrix N=5 g=0.9  chirality= 0.0234496
+full-matrix N=5 g=1.0  chirality= 0.0187182
+full-matrix N=5 g=1.4  chirality= 0.0097412
+full-matrix N=7 g=0.5  chirality= 0.1071033
+full-matrix N=7 g=0.9  chirality= 0.0187126
+full-matrix N=7 g=1.0  chirality= 0.0138370
+full-matrix N=7 g=1.4  chirality= 0.0059234
+35 variational inequalities checked
+364 pure two-qubit spectra checked
+window lambda=-1: limit E 1.58894, |u| 0.95287
+N=   101 scaled energy 1.70504, scaled |Y| 0.99284
+N=  1001 scaled energy 1.64924, scaled |Y| 0.97473
+N= 10001 scaled energy 1.61844, scaled |Y| 0.96385
+N=100001 scaled energy 1.60297, scaled |Y| 0.95816
+window lambda=0: limit E 1.68322, |u| 0.77398
+N=   101 scaled energy 1.49764, scaled |Y| 0.79544
+N=  1001 scaled energy 1.59422, scaled |Y| 0.78498
+N= 10001 scaled energy 1.64135, scaled |Y| 0.77943
+N=100001 scaled energy 1.66367, scaled |Y| 0.77660
+window lambda=1: limit E 3.48370, |u| 0.67800
+N=   101 scaled energy 2.97469, scaled |Y| 0.69702
+N=  1001 scaled energy 3.22902, scaled |Y| 0.68577
+N= 10001 scaled energy 3.36147, scaled |Y| 0.68148
+N=100001 scaled energy 3.42609, scaled |Y| 0.67960
+fixed-g limits within 0.0003 at N=100001

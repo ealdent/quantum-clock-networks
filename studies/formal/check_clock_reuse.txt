@@ -1,0 +1,7 @@
+n=3 pinned input fields raw=164616 valid=96 separation on valid block=0.19034400
+n=3 complex input fields raw=164616 valid=96 separation on valid block=0.19034400
+n=3 independent pairs=144 one opposed test=1 cyclic unions=6 OR weight=25/24 shared OR weight=1
+n=4 independent pairs=784 one opposed test=4 cyclic unions=128 OR weight=57/49 shared OR weight=1
+n=5 independent pairs=3025 one opposed test=25 cyclic unions=880 OR weight=71/55 shared OR weight=1
+n=6 independent pairs=9216 one opposed test=64 cyclic unions=3654 OR weight=2155/1536 shared OR weight=1
+n=6 held-out upper and lower arm orders agree for 96 two-stream control settings, 4096 candidate replies each
