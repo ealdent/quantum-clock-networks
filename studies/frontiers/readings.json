@@ -557,6 +557,22 @@
         "argument": "Normalize the occupied component in each energy block. These orthogonal vectors define an isometry from the effective qubit into the original clock. Lift the signal path and the detector, explicitly assign the unused complement and verify the full partner measurement by the same phase matrix.",
         "lean": "ChosenDate.Doublet.iso, ChosenDate.Doublet.lift_state, ChosenDate.Doublet.filter, ChosenDate.Doublet.complete, ChosenDate.Doublet.lift_score and ChosenDate.classification.",
         "limits": "This equivalence applies at positive motion up to π/2. It decides whether matching devices exist, with the dephased marginal held fixed. It does not assert uniqueness of the receiver or of the joint state."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "MixedContrast.lean",
+          "MixedSpeedLaw.lean",
+          "MixedFailures.lean",
+          "MixedAngle.lean",
+          "MixedDecision.lean"
+        ],
+        "title": "Does mixing the signal change the price of lost readings?",
+        "finding": "For a qubit, let y be half the energy gap and a be twice the magnitude of the off-diagonal entry. Its exact Bures length is ay. Keeping a fraction q requires q(1 + a cos y) ≤ 1 for 0 < y ≤ π/2. This allows smaller gaps than the pure fixed-marginal test.",
+        "argument": "The failure state has trace 1 − q and must cancel the retained coherence. Test it along its phase to get a bound. At fixed motion L the balancing angle is the smallest x between L and π/2 with q(1 + (L/x) cos x) ≤ 1. Faster or slower qubits cannot exceed ½ + L sin(x)/(2x).",
+        "lean": "MixedDate.sine, MixedDate.motion, MixedDate.remainder, MixedDate.loss, MixedDate.exists_fit, MixedDate.Fit.unique and MixedDate.Fit.upper.",
+        "limits": "The upper bound uses actual angular motion, allows any finite stationary partner and any initial marginal, and covers all mixed two-level orbits. A general mixed signal can occupy more levels."
       }
     ]
   }
