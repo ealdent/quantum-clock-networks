@@ -260,6 +260,22 @@
         "argument": "The clock energies are −2, 0 and 2. Their probabilities are 9/32, 7/16 and 9/32. Give the midpoint one eighth of the probability and split the rest between the endpoints. Compute the full cost from the energy variance and the information from the three eigenvalues of the weighted overlap matrix.",
         "lean": "PathClock.Clock.length_iff proves the pure-orbit length formula. PathClock.Dial.full_cost, PathClock.Dial.interval and PathClock.Dial.separation check the whole trajectory, the bit interval and both comparisons.",
         "limits": "Holevo information describes an asymptotic encoding limit with collective decoding. The date is supplied to the encoder. Neither the first winning clock nor the existence of physical passage follows."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "CosineDates.lean",
+          "ZeroTriples.lean",
+          "ZeroRadius.lean",
+          "EndpointPressure.lean",
+          "ThirdLevel.lean"
+        ],
+        "title": "How far apart must the energies of a stationary clock be?",
+        "finding": "Averaging every reading of one pure orbit can remove all coherence between different energies only if each occupied gap spans at least π in phase over the observation window. Three occupied levels need a total span of at least 8π/3. As one gap approaches π, every third level must recede without bound.",
+        "argument": "Fold the dates about the midpoint. Each gap is a zero of the same average cosine. At most one positive zero fits up to 2π. When two adjacent gaps coincide their doubled frequency must also cancel. A near-minimal gap forces dates toward the endpoints, where two further phases cannot both cancel at bounded frequency.",
+        "lean": "ClockStationary.Dates.spacing, harmonic and triple prove the gap and span bounds. ClockStationary.Dates.repel gives a quantitative lower bound on the excess over a minimal gap.",
+        "limits": "This step assumes exact cancellation of the centered cosine moments. Gaps are measured in units of πℏ divided by the duration. A stationary state alone need not supply a pure orbit of readings."
       }
     ]
   }
