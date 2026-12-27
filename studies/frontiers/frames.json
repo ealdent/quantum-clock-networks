@@ -285,7 +285,7 @@
         "finding": "Fix the sending probabilities. Require each signal pair to have at least a specified overlap magnitude. A single real positive matrix of the size of the alphabet encodes the optimum over pure signals in every finite dimension.",
         "argument": "Put priors on the diagonal of a weighted Gram matrix. Use the desired overlaps, multiplied by square roots of the priors, as entrywise lower bounds. Maximize its entropy. An optimizer gives actual signals with no more dimensions than labels.",
         "lean": "SignalInfo.maximizer_kkt gives the optimality conditions. SignalInfo.jozsa_schlienz_exact proves an upper bound, attainment and uniqueness for the real matrix optimization.",
-        "limits": "Positive priors, symmetric lower bounds strictly below one off the diagonal. The optimizer may exceed some bounds. Its uniqueness does not identify every realizing ensemble. The unrestricted mixed and separable-space argument is separate.",
+        "limits": "Positive priors, symmetric lower bounds strictly below one off the diagonal. The optimizer may exceed some bounds. Its uniqueness does not identify every realizing ensemble. See experiment 7 for arbitrary finite mixed signals and thresholds equal to one.",
         "files": [
           "JozsaSchlienzOpt.lean"
         ]
@@ -333,7 +333,7 @@
         "finding": "A matrix split into one block per signal can represent a mixed preparation. One test per pair bounds the entropy, even when different pairs require incompatible ways to line up their internal states.",
         "argument": "First prove that reading in a basis cannot increase relative entropy. Complete a square in two eigenbases and compare the slopes of functions whose endpoint differences give the two entropies. Then sum over walks on the graph. Each step contracts by at most the weight assigned to the edge. This bounds all loops at once.",
         "lean": "SignalRead.measured proves the basis comparison, including singular references on the stated support. SignalRead.gibbs gives the weighted exponential bound. InformationGraph.domination and SignalRead.normed_shift bound the block exponential. SignalRead.block_bound combines the results.",
-        "limits": "The finite block calculation assumes a trace-one positive matrix, diagonal data for each label and an admissible contraction for each pair. The reference can have zeros. The physical construction is a further step.",
+        "limits": "The finite block calculation assumes a trace-one positive matrix, diagonal data for each label and an admissible contraction for each pair. The reference can have zeros. Experiment 7 builds this matrix from the source.",
         "files": [],
         "extensions": [
           "Rate.lean",
@@ -343,6 +343,38 @@
           "GibbsBound.lean",
           "BlockHeat.lean",
           "BlockBound.lean"
+        ]
+      },
+      {
+        "dir": ".",
+        "title": "Can real pure signals replace a noisy source?",
+        "finding": "Yes. For any fixed positive prior, replace n noisy signals by n real unit vectors in n dimensions. Every pair is at least as similar as before and the source carries at least as much Holevo information. Even a pair required to be identical is allowed.",
+        "argument": "Stack the square roots of the states with their probability weights. The resulting block matrix has the spectrum needed for the information calculation. A separate contraction for each pair extracts its root fidelity. The entropy bound is tight, and a real matrix factor gives the new vectors. Approach thresholds equal to one by a sequence of slightly weaker requirements.",
+        "lean": "SignalRead.Ensemble.mixed_bound handles every finite output size. SignalRead.optimum constructs an optimizer. SignalRead.real_signals makes all coordinates real. SignalRead.replace_noise takes the original similarities as the required lower bounds.",
+        "limits": "The source may be redesigned for the given prior. This proves neither a common physical channel nor a one-shot decoding rate. The infinite-dimensional argument in the notes is separate.",
+        "files": [],
+        "extensions": [
+          "Polar.lean",
+          "Signals.lean",
+          "Edges.lean",
+          "Rays.lean",
+          "Optimum.lean",
+          "Fidelity.lean",
+          "Replacement.lean"
+        ]
+      },
+      {
+        "dir": ".",
+        "title": "What do we know about pairs that were never tested?",
+        "finding": "Place similarity bounds only on chosen pairs. The other real matrix entries can have either sign. There is exactly one maximizing scalar matrix, all of its entries are nonnegative, and an entropy shortfall bounds the error in the entire matrix.",
+        "argument": "A positive matrix with diagonal p already bounds every entry below by −√(pᵢpⱼ). For the error estimate, keep the quadratic term of a convergent entropy series. Convexity controls all remaining terms, including at singular matrices. A feasible matrix within δ nats of optimal has Frobenius distance at most √(2δ) from that optimum.",
+        "lean": "SignalRead.free_entries removes restrictions on untested pairs. SignalRead.graph gives the physical optimum with only the specified edges. SignalRead.strong_entropy, SignalRead.loss and SignalRead.unique give the error estimate and uniqueness.",
+        "limits": "The graph is undirected and thresholds are at most one. The estimate presumes a feasible scalar matrix and a certified bound on the shortfall. It does not imply that two physical implementations are close.",
+        "files": [],
+        "extensions": [
+          "PartialGraph.lean",
+          "Strong.lean",
+          "Loss.lean"
         ]
       }
     ]

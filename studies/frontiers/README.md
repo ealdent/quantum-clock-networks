@@ -66,13 +66,13 @@ These are candidate contributions from the supplied work. No exhaustive priority
 
 ## Verification
 
-The 16 original collections contain **477 files**. The guide organizes them into 107 investigations with 130 Markdown notes, 216 Lean sources, 81 calculation programs and 50 supporting files. The proofs added here live separately from the archived originals.
+The 16 original collections contain **477 files**. The guide organizes them into 109 investigations with 130 Markdown notes, 216 Lean sources, 81 calculation programs and 50 supporting files. The proofs added here live separately from the archived originals.
 
 * **2,688 original named proofs** include 49 without axiom dependencies. There are 3,287 links between named results. All 1,810 reports supplied in verification logs matched. The detector and signal suites supplied commands for another 18 reports without logs. We compared those outputs with the command names and the dependencies found by joint import.
 * **6,587 logical constants from the original files** passed kernel replay. Ten generated executable recursion helpers are counted separately. Every logical parent was checked. The [replay inventory](replay.json) lists nine generated name conflicts. Four identical equation lemmas and two congruence lemmas identical to imported Mathlib proofs were replayed under fresh names. Three private matcher helpers were checked for absence of references before replay under fresh names. No proof body was discarded. The signal package’s Main file contains only imports and audit commands.
 * **81 programs** reproduced the corresponding blocks in the supplied logs with outer whitespace stripped. The [candidate search](../../processed/path-capacity/search.py) also reproduces the six-start [probe](../../processed/path-capacity/probe.txt). The [rational certificate](../../processed/path-capacity/certificate.py) proves a feasible three-state advantage at one length. The exact first transition needs further analysis.
 
-The extensions add **419 results in 48 modules**, checked by incremental imports and kernel replay with local dependencies. The counts above exclude them.
+The extensions add **485 results in 58 modules**, checked by incremental imports and kernel replay with local dependencies. The counts above exclude them.
 
 | Extension | Results | What was added |
 | --- | ---: | --- |
@@ -80,7 +80,7 @@ The extensions add **419 results in 48 modules**, checked by incremental imports
 | [Signals along a path](PATHS.md) | 65 | The integrated path equation implies one-sided contact laws and finite support |
 | [Reading order](FRAME_ORDER.md) | 22 | Necessary and sufficient noise margins, with an interacting two-qubit example |
 | [Detector programs](PROGRAMMING.md) | 72 | Changing ranks, finite mixtures and the exact distance of a three-outcome qubit test |
-| [Signal ensembles](SIGNAL_PRIORITY.md) and [mixed states](MIXED.md) | 82 | Realizations, strict and weak changes, the aligned-phase test and mixed-state bounds |
+| [Signal ensembles](SIGNAL_PRIORITY.md) and [mixed states](MIXED.md) | 148 | Realizations, strict and weak changes, the aligned-phase test and mixed-state bounds |
 
 All 175 files from the five latest collections matched their hashes before and after archival. For the two smaller collections we ran their original runners as well. For time-gauge, programmable-measurements and signal-information we qualified only the collection-local Lean imports in scratch copies, preserving source lines and preventing collisions between unrelated entry points. The guide displays the original files. See the [signal correction](SIGNAL_PRIORITY.md) before interpreting the four-state theorem name.
 

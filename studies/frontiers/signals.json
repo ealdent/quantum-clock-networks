@@ -4,16 +4,16 @@
     "title": "How many bits can a quantum signal carry?",
     "takeaway": "A quantum signal can encode more information than one measurement can recover. At a fixed sensitivity with a Gaussian input, the example below gives 0.798 bits encoded and 0.500 bits in one readout.",
     "relation": "This independent study extends the sensitivity question in Relational time. A pure clock orbit over duration T has Bures length L = T√Var(H)/ℏ. For the balanced pair, L = |ω|T/2. On a short arc the two endpoints can attain both proposed bounds if we may choose the label probabilities and measurement. A stationary clock can instead supply a uniform phase and restrict the allowed measurements. These results presume a parameter and say nothing about where its order comes from.",
-    "status": "The proposed advances concern mixed signals on arbitrary graphs, sharp sensor limits and the size of optical alphabets. Chain purification, heat-kernel inequalities and the classical Gaussian readout bound have precedents. The supplied literature assessment leaves priority open. Lean checks individual steps. Holevo information χ bounds what a receiver learns in one measurement and can describe a communication rate with long codewords and joint decoding. All results below use natural logarithms unless marked in bits.",
+    "status": "The proposed advances concern mixed signals on arbitrary graphs, sharp sensor limits and the size of optical alphabets. Chain purification, heat-kernel inequalities and the classical Gaussian readout bound have precedents. The supplied literature assessment leaves priority open. Lean checks the finite mixed-source optimum and selected sensor and optical steps. Holevo information χ bounds what a receiver learns in one measurement and can describe a communication rate with long codewords and joint decoding. All results below use natural logarithms unless marked in bits.",
     "experiments": [
       {
         "dir": ".",
         "files": ["Fidelity.md", "Domination.lean", "Gibbs.lean", "graph_solver.py", "Literature.md"],
         "title": "Can noise help when pairs of signals must look alike?",
-        "finding": "For n labels with fixed positive probabilities, the proposed sharp maximum of χ is the entropy of a real positive semidefinite matrix G, maximized with diagonal pᵢ and Gᵢⱼ ≥ √(pᵢpⱼ)cᵢⱼ on specified edges. Here c bounds root fidelity from below. Real pure signals in n dimensions suffice.",
+        "finding": "For n labels with fixed positive probabilities, the sharp maximum of χ is the entropy of a real positive semidefinite matrix G, maximized with diagonal pᵢ and Gᵢⱼ ≥ √(pᵢpⱼ)cᵢⱼ on specified edges. Here c bounds root fidelity from below. Real pure signals in n dimensions suffice.",
         "argument": "Align each pair separately, bound the exponential of the block matrix by summing walks and use a Gibbs inequality. This treats loops where a common purification can fail. The solver tests 41 examples.",
-        "lean": "InformationGraph.domination proves the exponential bound. InformationDual.fidelity_certificate assumes the partition and trace comparisons.",
-        "limits": "Optimization, equality and infinite-dimensional limits are written arguments. Numerical agreement cannot certify the optimum. Fixing exact overlaps changes the problem."
+        "lean": "InformationGraph.domination proves the exponential bound. InformationDual.fidelity_certificate assumes two comparisons. The later SignalRead.optimum and SignalRead.replace_noise discharge the finite physical problem, including thresholds equal to one.",
+        "limits": "The infinite-dimensional limit remains a written argument. Numerical agreement cannot certify the optimum. Fixing exact overlaps changes the problem."
       },
       {
         "dir": "local",
