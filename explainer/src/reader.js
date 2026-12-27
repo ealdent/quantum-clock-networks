@@ -1280,7 +1280,10 @@
 
   function render(typing = false) {
     clearTimeout(pending);
-    const [path, options] = (location.hash.slice(1) || "overview").split("?");
+    let [path, options] = (location.hash.slice(1) || "overview").split("?");
+    // Browsers escape Unicode in URL fragments. Route keys use the exact Lean names.
+    // Leave the query encoded for URLSearchParams, including any literal % or +.
+    try { path = decodeURIComponent(path); } catch { path = "overview"; }
     const params = new URLSearchParams(options);
     const row = byRoute.get(path);
     const k = row?.book || "";
