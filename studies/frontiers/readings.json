@@ -358,6 +358,19 @@
         "argument": "Keep every outcome. Averaging the conditional states gives the stationary reduced state. For the reverse direction, pair each occupied energy with its opposite, then measure the partner using the complex conjugate phases. The phase cancellations give a normalized measurement, even for continuous distributions.",
         "lean": "RemoteTime.born connects the conditional state with joint test probabilities. RemoteTime.criterion proves the equivalence. RemoteTime.maximum and equality give the optimum and all ties. RemoteTime.cannot_supply rules out the specific three-date clock.",
         "limits": "The total Hamiltonian is additive. The timing observable on the partner may require a phase reference. Discarding failures, touching the signal or treating the entire laboratory as one joint measurement changes the question."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "InvariantClock.lean",
+          "StillClock.lean"
+        ],
+        "title": "What if the partner’s reader must conserve its energy?",
+        "finding": "Every possible report then leaves the signal stationary. On a single pure Hamiltonian orbit all prepared states must be identical and the information is zero. Conversely a constant orbit can be prepared for any requested distribution of reports.",
+        "argument": "An invariant effect has entries only between equal reader energies. Additive stationarity then forces equal signal energies for every surviving matrix element, separately on every measurable set of dates. A true orbit has fixed nonzero magnitude for each coherence between occupied energies.",
+        "lean": "RemoteTime.no_coherence proves the block restriction for each event. RemoteTime.autonomous_iff characterizes feasibility and RemoteTime.silent gives the identical states and zero information.",
+        "limits": "The effect acts only on the partner. A test comparing both systems together can conserve their total energy while accessing relative phase. Supplying a separate phase reference also changes the model."
       }
     ]
   }
