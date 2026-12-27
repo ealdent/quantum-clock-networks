@@ -45,6 +45,8 @@ For $X_{ij}=K_i R K_j^\dagger$ one can take $M_i=K_i\sqrt R$. If $U=\sum_iK_i$ i
 
 In the [qubit example](Paired.md#same-marginals-different-conclusions) the two exchanges exclude a sharp reading on the qubit alone. Yet the cross blocks have zero trace. The [explicit reversal](formal/UnseenExample.lean) gives a sharp fit with a second qubit and the fixed purification of $I/2$. This matches the complete joint record visible to the resident. Independent copies of this fit therefore also match all visible two-copy experiments. The hidden system is outside the exchange performed in those experiments.
 
+[Keeping interference across commands](Commands.md) gives a further exact test. A fixed source can fit every command separately and fail that test.
+
 [Requiring separate local readings](Separated.md) imposes another condition. It matters whether the hidden device can couple to the visible system and know both settings.
 
 ## Verification

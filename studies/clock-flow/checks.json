@@ -7,6 +7,7 @@
   "clock_error.py": "11 continuous warps up to N = 1024, exact segment energies, four independent Fourier projections",
   "clock_shifts.py": "570 sharp comparisons, matching optimum and certain balanced discrepancy",
   "coherent_command.py": "1 constrained pair, 60 complex inputs, 51 examples on each gap boundary",
+  "common_commands.py": "12 three-command reconstructions, calibrated phase tests and clock rates 1/8 and 0",
   "compare_reader.py": "300 general and commuting comparisons, 961 sharp pairs of errors",
   "cost_labs.py": "276 gap tests in 23 randomly rotated systems, 35 unique solutions and a nonlocal control",
   "date_decay.py": "27 finite products, convolution powers, spectral floors, filters and Gram bounds",
