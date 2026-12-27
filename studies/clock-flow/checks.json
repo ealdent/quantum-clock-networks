@@ -31,6 +31,7 @@
   "phase_labs.py": "21 embedded factors, 336 orbit comparisons and 9 exhaustive four-phase averages",
   "rare.py": "3 direct matrix tests up to 1100 digits, 8 scaled tests to E = 180, 320 mixed-basis trials",
   "readers.py": "126-dimensional fixed Hamiltonian, matched effects and marginals, phase-only control, 24 reads\n200 phase optima and 200 incoherent competitors",
+  "record_order.py": "42 coherent singular two-order extensions and all four possible order decisions on identical uniform records",
   "record_swaps.py": "66 product mixtures, 72 binary conserving meters and the sharp half-scale boundary",
   "records.py": "PASS 28 supports x 3 branch types, 5 noncommuting edits, program loss 1/2\nPASS 3-site open and 9-site closed records, entangled unread-channel control",
   "refinement.py": "PASS 36 complete stationary histories, dimensions 2/3/5, all prefixes and weighted displays\nPASS 6 fixed-generator refinements, 5 two-site concentration controls\nAt N=16385, endpoint half-phase error 0.0353, two-site mass 0.9961",
