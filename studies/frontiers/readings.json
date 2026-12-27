@@ -589,6 +589,18 @@
         "argument": "Use equal populations and reduce the magnitude of the coherence so the actual motion is still L. A Bell pair with opposite partner energies gives a physical implementation. The discarded outcomes cancel the retained average coherence. The best qubit rotates through a smaller angle than the optimal pure clock.",
         "lean": "MixedDate.from_bell, MixedDate.admissible, MixedDate.supplied, MixedDate.Fit.maximum, MixedDate.edge, MixedDate.strict and MixedDate.quarter.",
         "limits": "Each source has its own energy populations fixed before filtering. The pure comparison covers every finite dimension. The mixed optimum here is over qubits. Energy spread can exceed actual Bures length on a mixed clock."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "EightyPercent.lean"
+        ],
+        "title": "Can a stationary pair keep 80% and get 80% right?",
+        "finding": "At π/4 of actual motion, a mixed qubit can deliver more than 80% accuracy among successes at an 80% preparation rate. Every finite calibrated pure orbit falls short.",
+        "argument": "The optimal pure clock needs a half-gap greater than 5π/12. A mixed qubit can use a half-gap of 19π/50 with twice the off-diagonal magnitude equal to 25/38. Elementary inequalities certify both conclusions independently of rounding.",
+        "lean": "MixedDate.pure_eighty and MixedDate.mixed_eighty use exact real inequalities. The mixed example uses a stationary pair and a physical measurement with a failure outcome.",
+        "limits": "The two labels are equally common among successes. Each source has the specified dephased initial marginal. The bounds concern population probabilities. A small sample can exceed them by chance."
       }
     ]
   }

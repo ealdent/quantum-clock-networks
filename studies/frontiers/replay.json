@@ -211,6 +211,7 @@
     "Frontiers.path_capacity.extensions.DialRate": 13,
     "Frontiers.path_capacity.extensions.DialSpectrum": 25,
     "Frontiers.path_capacity.extensions.DominatingPair": 5,
+    "Frontiers.path_capacity.extensions.EightyPercent": 2,
     "Frontiers.path_capacity.extensions.EndpointDates": 7,
     "Frontiers.path_capacity.extensions.EndpointLaw": 7,
     "Frontiers.path_capacity.extensions.EndpointPressure": 10,
@@ -522,6 +523,11 @@
   "replayNames": [
     [
       "C",
+      "Frontiers.clock_record_time.extensions.Return",
+      "PiLp.normedAddCommGroup.congr_simp"
+    ],
+    [
+      "C",
       "Frontiers.time_gauge.broken.Bundle",
       "MvPolynomial.mkDerivation.congr_simp"
     ],
@@ -537,8 +543,33 @@
     ],
     [
       "E",
+      "Frontiers.path_capacity.extensions.DateMoments",
+      "PiLp.normedAddCommGroup.congr_simp"
+    ],
+    [
+      "E",
+      "Frontiers.path_capacity.extensions.ThreeEnergy",
+      "PathClock.Clock.spread.eq_1"
+    ],
+    [
+      "E",
+      "Frontiers.signal_information.extensions.PartialGraph",
+      "SignalRead.root.congr_simp"
+    ],
+    [
+      "E",
       "Frontiers.time_gauge.broken.Source",
       "Timeless.signs.eq_1"
+    ],
+    [
+      "E",
+      "Frontiers.time_gauge.extensions.RobustOrder",
+      "Order.Btw.eq_1"
+    ],
+    [
+      "E",
+      "Frontiers.time_gauge.many.Modes",
+      "PiLp.normedAddCommGroup.congr_simp"
     ],
     [
       "E",

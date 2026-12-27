@@ -4,6 +4,8 @@ Alice sends one of $n$ messages with fixed probabilities $p_i>0$. For each pair 
 
 **No, for finite output spaces with no dimension cap.** For a fixed prior, [SignalRead.replace_noise](../../explainer/index.html#proof/SignalRead.replace_noise) replaces every finite noisy source by $n$ real unit vectors. Every pair is at least as similar. The information is at least as large. The vectors can depend on the prior. The theorem designs a different source. It does not supply a physical channel taking each original state to its replacement.
 
+**Why can a mixed clock still win?** In the [clock experiment with failed preparations](KEPT_READINGS.md), the sender must produce one orbit with a motion limit. Successful signals and failures together must give the calibrated state. Replacing the signals by real vectors can break both requirements. The clock experiment also measures the probability of a correct guess after one measurement, a different objective.
+
 Use the **root fidelity** $f_{ij}=\|\sqrt{\rho_i}\sqrt{\rho_j}\|_1$. For two unit vectors it is the magnitude of their inner product. Use natural logarithms. The information is the Holevo quantity
 
 $$

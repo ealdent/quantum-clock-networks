@@ -134,7 +134,7 @@ At $L=\pi/4$ require $q=4/5$. A pure optimal clock has $\cos x\le1/4$. But $\cos
 
 For a mixed qubit take $x=19\pi/50$ and $a=25/38$. These give exactly $ax=\pi/4$. Since $\cos x=\sin(3\pi/25)<19/50$, the rate satisfies $q(1+a\cos x)<1$ and $\sin x>23/25$. Hence $1/2+(a/2)\sin x>4/5$. This witness already separates the models. The optimal mixed qubit does a little better.
 
-[Pure optimum](../../explainer/index.html#proof/ChosenDate.maximum) · [Mixed construction](../../explainer/index.html#proof/MixedDate.design).
+[Pure impossibility](../../explainer/index.html#proof/MixedDate.pure_eighty) · [Mixed construction](../../explainer/index.html#proof/MixedDate.mixed_eighty).
 
 ## What might be new?
 
@@ -147,5 +147,7 @@ The **candidate contributions** are the sharp retained-fraction laws under these
 ## What can the record establish?
 
 Ask for a count of **all** attempts, an independent motion calibration, and evidence that the date is the only way the hidden label reaches the signal. The record can rule out a specified preparation under those assumptions. An 80% score can also come from a stationary system if some readings are missing. The result still presupposes a time window, an evolution law and an order for preparing and reading the system. It leaves open whether a measurement creates the passage of time.
+
+The [pure replacement theorem](MIXED.md) lets a sender redesign a signal ensemble while respecting bounds on pairwise similarity. It need not preserve the clock's motion or the preparation probabilities. It also compares encoded information, whereas the receiver here must make one binary guess.
 
 The exact optimum for **mixed signals of arbitrary finite dimension** with intermediate losses remains open here. The pure classification cannot be applied to a mixed clock by simply adding a purification. A purification may move farther or make a system available to the receiver that they never had.

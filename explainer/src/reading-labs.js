@@ -326,7 +326,7 @@ function keptLab(area) {
       <p>Each clock uses one fixed evolution law. The budget measures how far the signal actually moves. For a mixed clock this can be smaller than the energy spread would suggest.</p>
     </details>
     <p class="caption">The preparation can fail before a guess. The receiver must answer on every signal received. The two labels are equally common among successes. These are exact probability limits, subject to rounding here. The optimum with more than two levels and mixed signals remains open here for intermediate rates.</p>
-    <div class="resource-links">${link("review/kept","Read the argument")}${link("case/path-capacity/23","Count every trial")}${link("proof/ChosenDate.classification","Which pure clocks tie?")}${link("proof/MixedDate.Fit.maximum","Mixed qubit theorem")}${link("proof/MixedDate.quarter","Exact 8/11 example")}</div>`;
+    <div class="resource-links">${link("review/kept","Read the argument")}${link("case/path-capacity/23","Count every trial")}${link("proof/ChosenDate.classification","Which pure clocks tie?")}${link("proof/MixedDate.Fit.maximum","Mixed qubit theorem")}${link("case/path-capacity/32","Exact 80% test")}${link("proof/MixedDate.quarter","Exact 8/11 example")}</div>`;
   const get=id=>area.querySelector("#"+id), l=get("keepLength"), r=get("keepFraction");
   const settings={all:1,four:.8,eight:8/11,two:2/3}, pct=z=>labNumber(100*z,4)+"%";
   const angle=()=>Math.abs(+l.value-Math.PI/2)<1e-12?Math.PI/2:+l.value;

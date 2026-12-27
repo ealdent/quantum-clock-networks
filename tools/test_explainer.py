@@ -624,8 +624,15 @@ def kept_lab(page):
     for width in (320,390,820,990,1440):
         page.set_viewport_size({"width":width,"height":900})
         assert find(".reading-lab").evaluate("el=>el.scrollWidth<=el.clientWidth+1"),width
+    find(".reading-lab a[href='#case/path-capacity/32']").click()
+    expect(find("#detail h1")).to_contain_text("80%")
+    page.go_back()
     find(".reading-lab a[href='#review/kept']").click()
     expect(find(".manuscript math").first).to_be_visible()
+    for proof in ("MixedDate.pure_eighty","MixedDate.mixed_eighty"):
+        find(f".manuscript a[href='#proof/{proof}']").first.click()
+        expect(find("#detail h1")).to_have_text(proof)
+        page.go_back()
     find(".manuscript a[href='#proof/ChosenDate.classification']").first.click()
     expect(find("#detail h1")).to_have_text("ChosenDate.classification")
     print("PASS: conditional guessing, two physical failure matrices, sender threshold and equality proof", flush=True)

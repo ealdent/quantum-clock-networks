@@ -47,11 +47,11 @@ run_cmd do
           renamed := renamed.insert c.name
           IO.println s!"P\t{mod}\t{c.name}"
         else if let some previous := project[c.name]? then
-          -- Sibling modules in the clock study can independently generate
-          -- the same equation lemma. Demand identical theorem declarations
-          -- and submit every repeated proof again under a fresh replay name.
+          -- Sibling modules can independently generate the same equation
+          -- or simp congruence lemma. Require identical theorem declarations,
+          -- including the proof, and replay every copy under a fresh name.
           let (.thmInfo a, .thmInfo b) := (previous, c) | throwError "duplicate {c.name}"
-          unless (`Frontiers).isPrefixOf mod && c.name.getString! == "eq_1" &&
+          unless (`Frontiers).isPrefixOf mod && c.name.getString! ∈ ["eq_1", "congr_simp"] &&
               a == b && b.all == [c.name] do throwError "duplicate {c.name}"
           let fresh := `_clockReplay ++ mod ++ c.name
           if project.contains fresh then throwError "replay name collision {fresh}"
