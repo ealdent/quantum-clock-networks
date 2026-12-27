@@ -117,7 +117,7 @@ theorem bound {f v ρ : ℝ → Shape n → V} (a : w.Runs f v ρ) {A m S t : �
     have : 1 - m ≠ 0 := by linarith
     rw [show 1 - m - 1 = -m by ring]; field_simp
   have key := works (x := fun s => pack (f s)) (y := fun s => pack (v s)) (z := fun s => pack (w.push f s)) (r := fun s => pack (ρ s)) (N := Holds.load w f) (N' := N') (ω := w.pace)
-    (κ := fun s => A * s ^ (-m)) (μ := μ) (ℓ := ℓ) (L := L) (R := R) S
+    (κ := fun s => A * s ^ (-m)) (μ := μ) (ℓ := ℓ) (L := L) (R := R) St
     (fun s h => a.moves₁ (pos s h)) (fun s h => a.moves₂ (pos s h)) (fun s h => dN s (pos s h)) (fun s h => hN s (pos s h))
     (fun s h => by
       have l := Holds.load_low a (pos s h)
@@ -155,7 +155,7 @@ theorem bound {f v ρ : ℝ → Shape n → V} (a : w.Runs f v ρ) {A m S t : �
   have mono : R S ≤ R t := by
     have := monotoneOn_of_deriv_nonneg (convex_Icc S t) (fun s h => (hR s h).continuousAt.continuousWithinAt) (fun s h => (hR s (interior_subset h)).differentiableAt.differentiableWithinAt)
       (fun s h => by rw [(hR s (interior_subset h)).deriv]; exact μ0 s (interior_subset h))
-    exact this ⟨le_rfl, St⟩ ⟨St, le_rfl⟩ S
+    exact this ⟨le_rfl, St⟩ ⟨St, le_rfl⟩ St
   exact key.trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr Lt) (by
     have := Real.sqrt_nonneg (Stays.total (fun s => pack (f s)) (fun s => pack (v s)) (Holds.load w f) S)
     linarith))
