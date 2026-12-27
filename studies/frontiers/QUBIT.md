@@ -93,3 +93,47 @@ Every $\phi_i$ lies between $-L$ and $L$. An interior position contributes stric
 At every budget from 1.44036603428 radians upward, [one real three-level source](../../explainer/index.html#proof/PathQubit.needs_three) beats **both** any number of qubit signals and any pair of finite-dimensional signals. At $\pi/2$ the certified advantage over one bit exceeds 0.016 nats. This is a dimension test for [Holevo information under the stated path budget](PATHS.md). It does not say three levels are optimal among all dimensions, or give a single-shot receiver. An actual clock experiment would also need a law for the time between preparations.
 
 [Górecki, Lu, Macchiavello and Maccone, Theorem 3, Eq. (15)](https://arxiv.org/pdf/2403.10248#page=4) give a dimension-independent upper bound for differentiable families in terms of the integral of the square root of quantum Fisher information. The [earlier short-path argument](../../explainer/index.html#note/curve-information/local/README.md) in this project covers unrestricted dimension on an initial interval. The qubit result fixes the dimension and treats all budgets. Its finite proof uses neither the optimization over a continuum nor the proposed equations for an unrestricted maximizer.
+
+## What if pure states are unavailable?
+
+Suppose the noise prevents even an ideal source from preparing sharp signals. Choose $0\le b\le1$. The following **separate** restrictions give the same exact answer, for the same $b$.
+
+* Every signal has height $w_i\ge b$, or only the average height satisfies $w\ge b$.
+* Every signal has entropy at least $g(b^2)$, or only the mean of their entropies has that lower bound.
+
+These assumptions need not describe the same set of sources. For each one, the best Holevo information over **all finite qubit lists** with angular budget $L$ is
+
+$$
+ \chi_{\max}(L,b)
+ =g\!\left(\min\{1,\sin^2\ell+b^2\}\right)-g(b^2),
+ \qquad\ell=\min(L,\pi/2).
+$$
+
+For instance, if every reading already contains at least 0.4 bits of entropy, then no path can tell us more than 0.6 bits. Two signals attain that limit as soon as the budget reaches $\arccos b$ where $g(b^2)=0.4\log 2$. Increasing the budget further leaves the ceiling unchanged. Signal entropy is defined by the prepared density matrices. It need not be the error rate of a detector.
+
+### Proof and a way to build the pair
+
+For a fixed height average $w$ our identity gives $\chi\le g(2(1-f)+w^2)-g(w^2)$. Use $2(1-f)\le\sin^2\ell$ and the determinant bound $4\det\bar\rho\le1$. Concavity makes a fixed increment of $g$ smaller as its starting point moves right. So the best upper bound for $w\ge b$ occurs at $b$. If we impose only the average entropy condition and $w<b$, the first term is at most $g(\min\{1,\sin^2\ell+b^2\})$ and we still subtract at least $g(b^2)$.
+
+Set $r=\max(b,\cos\ell)$, $z=\sqrt{r^2-b^2}$ and $x=\sqrt{1-r^2}$. Use with equal probabilities
+
+$$
+ \rho_\pm=\frac12
+ \begin{pmatrix}1+z&\pm x\\ \pm x&1-z\end{pmatrix}.
+$$
+
+Each has height $b$. The angle is $\arccos r$. Their mean is diagonal with entries $(1\pm z)/2$, so the construction attains the formula. It also works with $b=1$, where both signals are completely mixed.
+
+[Concavity step](../../explainer/index.html#proof/PathQubit.shift) · [Matrices](../../explainer/index.html#proof/PathQubit.point_pos) · [Exact construction](../../explainer/index.html#proof/PathQubit.make_pair) · [Optimal at a mixing floor](../../explainer/index.html#proof/PathQubit.noise_optimum) · [Optimal at an entropy floor](../../explainer/index.html#proof/PathQubit.entropy_optimum).
+
+**A stronger replacement statement.** Starting with any finite qubit list, choose $b=w$ and $r=\sqrt{2f-1}$ instead. These numbers are feasible because the average state has nonnegative squared Bloch radius $2f-1-w^2$. [The new pair](../../explainer/index.html#proof/PathQubit.compress) preserves both $f$ and $w$, costs at most the original sum of angles and has at least as much information. This changes the messages and prior. It need not preserve individual overlaps or represent physical processing of the input list.
+
+## If the optimum is almost reached
+
+For $0<L\le\pi/2$ let $\delta$ be the deficit in nats from the unrestricted qubit ceiling. Choose $0<d\le L/2$. Write $m$ for the total probability at positions in $[d,L-d]$ and $S=\sum_i p_i\sin(2t_i-L)$. Then
+
+$$
+ m^2\big(\cos(L-2d)-\cos L\big)^2+S^2\le2\delta.
+$$
+
+Thus small deficit forces little weight in any fixed interior interval and small imbalance of the sine projections. This gives a finite tolerance statement. It does not justify inferring exact purity or two exact dates from noisy measurements. [Slope bound](../../explainer/index.html#proof/PathQubit.rise) · [Projection loss](../../explainer/index.html#proof/PathQubit.stability) · [Interior weight](../../explainer/index.html#proof/PathQubit.near_endpoints).

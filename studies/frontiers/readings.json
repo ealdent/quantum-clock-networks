@@ -147,6 +147,23 @@
         "argument": "Place each signal at the distance traveled from the start. Doubled Bures angles are spherical angles for qubits. Straightening the path onto a circular arc can only decrease the mean cosine. Project onto the arc bisector to get a lower bound on average fidelity. Only balanced endpoints saturate it for a positive budget up to π/2.",
         "lean": "PathQubit.optimum compares an attaining pair with every finite ordered list of mixed qubits. PathQubit.classify and PathQubit.whole give the equality cases. PathQubit.needs_three also rules out every two-message source in finite output dimension.",
         "limits": "The criterion is Holevo information with no receiver fixed. The three-level construction can beat the qubit ceiling without being globally optimal. A path length in radians requires a dynamical model to imply a time in seconds."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "QubitNoise.lean",
+          "QubitPoints.lean",
+          "QubitJoint.lean",
+          "QubitCompression.lean",
+          "QubitInputEntropy.lean",
+          "QubitStability.lean"
+        ],
+        "title": "How much information survives unavoidable noise?",
+        "finding": "Suppose the signals themselves already have at least 0.4 bits of entropy on average. Even with unlimited path length they carry at most 0.6 bits. A balanced pair reaches that ceiling at a definite budget. An exact formula covers every shorter path and every entropy floor too.",
+        "argument": "Take two states with matching diagonal entries and opposite off-diagonal entries. As their separation increases the average state approaches complete mixing. After that the entropy of the mean cannot grow. The same two-state construction can replace any list, preserving the average fidelity and the mean of twice the square root of the determinant.",
+        "lean": "PathQubit.entropy_optimum and PathQubit.noise_optimum cover a lower bound on average entropy or on average mixing. PathQubit.compress preserves two averages and never lengthens a finite qubit list. PathQubit.near_endpoints limits the weight inside the path when the information deficit is small.",
+        "limits": "The replacement can change all preparations and their probabilities. The noise level here describes the source. A detector error rate alone does not specify the noise level."
       }
     ]
   }
