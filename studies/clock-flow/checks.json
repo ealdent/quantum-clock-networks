@@ -32,6 +32,7 @@
   "orbit_transfer.py": "Orbit, completion, exchange and noncommuting charges on three and four levels",
   "outer.py": "5 gamma identities, 21 weighted extremizers, small-noise exponent and 3 semicircle extremizers",
   "pair_control.py": "Complex unitaries in legal dimensions 3, 7, 15 reduced by [12, 1230, 49578] adjacent controls",
+  "pair_records.py": "Product 5/8 and correlated 1/2 with equal marginals, reset, 36 tables, 18 joint pure inputs",
   "phase_labs.py": "21 embedded factors, 336 orbit comparisons and 9 exhaustive four-phase averages",
   "rare.py": "3 direct matrix tests up to 1100 digits, 8 scaled tests to E = 180, 320 mixed-basis trials",
   "readers.py": "126-dimensional fixed Hamiltonian, matched effects and marginals, phase-only control, 24 reads\n200 phase optima and 200 incoherent competitors",

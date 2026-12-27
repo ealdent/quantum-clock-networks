@@ -1,6 +1,6 @@
 # Can a whole history be read from one property?
 
-[Study 26](README.md) · [Two labels](Twins.md) · [Readable records](Readable.md) · [Coherent command](Coherence.md)
+[Study 26](README.md) · [Two labels](Twins.md) · [Readable records](Readable.md) · [Coherent command](Coherence.md) · [Tests without knowing the state](Paired.md)
 
 **Hide the notebook. Can a reader of the remaining quantum system recover its entire label without error?** If yes, one sharp measurement on a suitable source can reproduce the full joint quantum state of the system and notebook. This includes every phase visible to the resident. If no, every such one-measurement account fails. An additional test determines whether this one measurement can leave the source unchanged on average.
 
