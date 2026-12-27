@@ -9,6 +9,7 @@ const readingLabs = {
   "case/clock-record-time/2": sectorLab,
   "case/clock-record-time/3": binaryLab,
   "case/path-capacity/2": signalsLab,
+  "case/path-capacity/11": orbitLab,
   "case/path-capacity/5": area=>qubitLab(area,false),
   "case/path-capacity/6": area=>qubitLab(area,true),
   "case/programmable-measurements/5": detectorLab,
@@ -210,7 +211,7 @@ function signalsLab(area) {
     <div id="codePlot"></div>
     <div class="reading-result"><strong id="codeVerdict" aria-live="polite"></strong><p id="codeMeaning"></p></div>
     <p class="caption" id="codeScope">Bars show Holevo information on a 0 to 1 nat scale. One nat is about 1.44 bits. The slider uses ordinary floating-point arithmetic. Lean proves a strict win at the highlighted length and every larger budget. The exact first transition remains open.</p>
-    <div class="resource-links">${link("case/path-capacity/5","Why two levels fall short")}${link("review/paths","Derivation and limits")}${link("proof/PathQubit.needs_three","Dimension proof")}${link("proof/PathCode.crossing","Certified example")}${link("check/path-capacity/certificate","Exact arithmetic")}${link("case/path-capacity/3","Search more codes")}${link("proof/PathFlow.from_integral","Finite support")}</div>`;
+    <div class="resource-links">${link("case/path-capacity/5","Why two levels fall short")}${link("review/paths","Derivation and limits")}${link("proof/PathMoments.three_levels","Continuous dimension proof")}${link("case/path-capacity/11","One fixed Hamiltonian")}${link("proof/PathCode.crossing","Certified example")}${link("check/path-capacity/certificate","Exact arithmetic")}${link("case/path-capacity/3","Search more codes")}${link("proof/PathFlow.from_integral","Finite support")}</div>`;
   const get=id=>area.querySelector("#"+id), range=get("codeBudget"), exactLength=1.44036603428;
   const entropy=eigs=>eigs.reduce((s,x)=>s-x*Math.log(x),0);
   function update(certified=false) {
@@ -237,6 +238,83 @@ function signalsLab(area) {
     range.value=exact ? exactLength : b.dataset.code;update(exact);
   });
   update();
+}
+
+function orbitLab(area) {
+  area.innerHTML=`<p class="kicker">One Hamiltonian · Three energy levels</p>
+    <h2 id="dialTitle">How much does the date tell you?</h2>
+    <p>Start with the same state every time. Send it at the start, halfway through or at the end. The receiver gets only the state. Change how long the clock runs or how often each date is used.</p>
+    <div class="reading-controls">
+      <label>Duration <output id="dialT"></output>
+        <input type="range" id="dialTime" min="0" max="${Math.PI}" step="any" value="1"></label>
+      <label>Chance of the middle date <output id="dialP"></output>
+        <input type="range" id="dialPrior" min="0" max="1" step="any" value="0.125"></label>
+    </div>
+    <div class="reading-actions">
+      <button type="button" data-dial="example">Certified example</button>
+      <button type="button" data-dial="pair">Endpoints only</button>
+      <button type="button" data-dial="thirds">Thirds of a cycle</button>
+      <button type="button" data-dial="repeat">One full cycle</button>
+    </div>
+    <div class="dial-clocks" id="dialClocks"></div>
+    <p class="caption">The hands show the two moving phases relative to the middle energy. The percentages give the probabilities of sending each date. Fixed energies of −2, 0 and 2 give an angular cost of <strong id="dialLength"></strong>.</p>
+    <div id="dialBars"></div>
+    <div class="reading-result"><strong id="dialVerdict" aria-live="polite"></strong>
+      <p id="dialDetail"></p></div>
+    <details><summary>Check the calculation</summary>
+      <p>One step has overlap <span id="dialNear"></span> and the two endpoints have overlap <span id="dialFar"></span>. A negative overlap also has a phase. The entropy depends on all three overlaps together.</p>
+      <p>The average state has eigenvalues <span id="dialSpectrum"></span>. Its entropy is the information shown for this clock. The second bar is the best two-level path at the same angular budget.</p></details>
+    <p class="caption">The bars use a common scale from 0 to log₂ 3 bits. This is Holevo information for coding and collective decoding. Lean checks the default example. The sliders use floating-point arithmetic.</p>
+    <div class="resource-links">${link("review/orbit","Energy and time")}${link("proof/PathClock.Dial.separation","The comparison in Lean")}${link("proof/PathClock.Clock.length_iff","Exact path length")}${link("case/path-capacity/2","Change the path freely")}</div>`;
+  const get=id=>area.querySelector("#"+id), time=get("dialTime"), prior=get("dialPrior");
+  const settings={example:[1,1/8],pair:[1,0],thirds:[2*Math.PI/3,1/3],repeat:[Math.PI,1/3]};
+  const entropy=xs=>xs.reduce((s,x)=>x>0?s-x*Math.log2(x):s,0);
+  function show() {
+    const T=+time.value,p=+prior.value,a=(1-p)/2,L=1.5*T;
+    const preset=Object.keys(settings).find(k=>Math.abs(T-settings[k][0])+Math.abs(p-settings[k][1])<1e-12);
+    for(const b of area.querySelectorAll("[data-dial]")) b.setAttribute("aria-pressed",b.dataset.dial===preset);
+    get("dialT").textContent=labNumber(T,5)+" time units";
+    get("dialP").textContent=labNumber(p*100,3)+"%";
+    time.setAttribute("aria-valuetext",get("dialT").textContent);
+    prior.setAttribute("aria-valuetext",get("dialP").textContent);
+    get("dialLength").textContent=labNumber(L,6)+" radians";
+    get("dialClocks").innerHTML=[a,p,a].map((w,i)=>{
+      const x=33*Math.sin(i*T),y=-33*Math.cos(i*T);
+      return `<div><svg viewBox="-48 -48 96 96" role="img" aria-label="Phases at time ${labNumber(i*T/2,4)}">
+        <circle r="41" fill="none" stroke="#9eb4a9" stroke-width="1.5"/>
+        <path d="M0 -41v6 M41 0h-6 M0 41v-6 M-41 0h6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M0 -38v38" stroke="currentColor" stroke-dasharray="2 3"/>
+        <g stroke-linecap="round"><path d="M0 0L${x} ${y}" stroke="var(--sea)" stroke-width="4"/>
+        <path d="M0 0L${-x*.72} ${y*.72}" stroke="var(--rust)" stroke-width="3.4"/></g>
+        <circle r="3" fill="var(--deep)"/></svg>
+        <strong>${["Start","Halfway","End"][i]}</strong><span>${labNumber(100*w,2)}%</span></div>`;
+    }).join("");
+    const u=(7+9*Math.cos(T))/16, v=(7+9*Math.cos(2*T))/16;
+    const odd=a*(1-v),s=1-odd,det=a*p*(1+v-2*u*u);
+    const d=Math.sqrt(Math.max(0,s*s-4*det));
+    const eigs=[odd,(s-d)/2,(s+d)/2].map(x=>Math.max(0,x));
+    const r=(1-Math.cos(Math.min(L,Math.PI/2)))/2;
+    const H=entropy(eigs),cap=entropy([r,1-r]),gap=H-cap;
+    get("dialNear").textContent=labNumber(u,8);
+    get("dialFar").textContent=labNumber(v,8);
+    get("dialSpectrum").textContent=eigs.map(x=>labNumber(x,9)).join(", ");
+    get("dialBars").innerHTML=[["Clock",H,"dialInfo"],["Qubit",cap,"dialCap"]].map(([title,info,id])=>
+      `<div class="reading-bar"><span>${title}</span><div aria-hidden="true"><b style="left:0;width:${100*info/Math.log2(3)}%"></b></div><span id="${id}">${info.toFixed(7)} bits</span></div>`).join("");
+    get("dialVerdict").textContent=preset==="example"?"A narrow win over one bit":
+      Math.abs(T-Math.PI)<1e-12?"The clock comes back to its start":
+      Math.abs(gap)<1e-9?"The two scores match to this precision":
+      gap>0?"This clock beats the qubit limit":"The best qubit path does better";
+    get("dialDetail").textContent=preset==="example"?
+      "Lean certifies between 1.0002996 and 1.0002999 bits. The clock beats even the absolute one-bit ceiling of a qubit.":
+      Math.abs(T-Math.PI)<1e-12?"The two outer dates prepare the same state. Only two different signals remain.":
+      preset==="thirds"?"Equally spaced phases and equal weights cancel all off-diagonal entries of the average state in the energy basis.":
+      "The difference from the qubit limit is "+(gap>1e-9?"+":"")+labNumber(gap,7)+" bits. Changing the date probabilities does not change the orbit.";
+  }
+  time.oninput=prior.oninput=show;
+  for(const b of area.querySelectorAll("[data-dial]")) b.onclick=()=>{
+    [time.value,prior.value]=settings[b.dataset.dial];show();
+  };
+  show();
 }
 
 function qubitLab(area, noisy) {
@@ -272,7 +350,7 @@ function qubitLab(area, noisy) {
     </div>
     <div class="reading-result" aria-live="polite"><strong id="qVerdict"></strong><p id="qReason"></p></div>
     <p id="qExplain" class="caption">The noise setting is a lower bound on the average entropy of the prepared states, in bits. Fully mixed states have one bit of entropy. The score is Holevo information, an upper bound on what one measurement can recover. The budget counts Bures angles in state space.</p>
-    <div class="resource-links">${link("review/qubit","See the derivation")}${link("proof/PathQubit.classify","Equality in Lean")}${link("proof/PathQubit.entropy_optimum","Noise theorem")}${link("case/path-capacity/2","Give it a third level")}</div>`;
+    <div class="resource-links">${link("review/qubit","See the derivation")}${link("case/path-capacity/10","Which states must appear?")}${link("proof/PathMoments.Source.optimal_iff","Equality in Lean")}${link("proof/PathMoments.attain","Noise theorem")}${link("case/path-capacity/2","Give it a third level")}</div>`;
   const get=id=>area.querySelector("#"+id);
   const angle=get("qAngle"),noise=get("qBits"),middle=get("qMiddle");
   // Entropy in bits from a Bloch radius. Invert on the smaller eigenvalue.
@@ -321,7 +399,7 @@ function qubitLab(area, noisy) {
     get("qReason").textContent=s===1 || degrees===0 ? "There is no way to tell the messages apart." :
       "The best pair uses "+labNumber(used*180/Math.PI,3)+"°. "+
       (used<L-1e-9 ? "Its average state is already completely mixed. More length cannot improve the score." :
-      "No finite list of qubit states can beat it at the same budget and noise level.");
+      "No continuous qubit path can beat it at the same budget and noise level.");
   }
   for (const input of [angle,noise,middle]) input.oninput=update;
   area.querySelectorAll("[data-qubit]").forEach(b=>b.onclick=()=>{

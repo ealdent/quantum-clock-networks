@@ -233,7 +233,7 @@ function inquiryMap() {
       <li>${link("case/programmable-measurements/1","One detector, many settings.")} The dimension needed to store a measurement setting grows with a sharp exponent. For a binary projection it is the product of the two ranks. ${link("case/programmable-measurements/5","Vary the number of labels")} or ${link("case/programmable-measurements/6","try the trine test")}.</li>
       <li>${link("case/signal-information/1","More alike, yet more informative.")} A three-signal example raises capacity from 1 to about 1.061 bits while every pair gets closer. The ${link("case/signal-information/3","four-state example")} concerns an extension of a different conjecture.</li>
       <li>${link("clock-record-time","A cycle or two independent switches.")} Two ways of reading the same stationary state give incompatible rules for composing the answers. The test separates a static quantum source from a prewritten list of answers.</li>
-      <li>${link("case/path-capacity/5","Can more messages replace an extra level?")} Two equally likely signals are optimal for a qubit, even with ${link("case/path-capacity/6","a noise floor")}. From 1.44036603428 radians, ${link("case/path-capacity/2","three levels beat that limit")}. See the ${link("review/qubit","proof and equality cases")} and the separate ${link("review/paths","finite support argument")}.</li>
+      <li>${link("case/path-capacity/5","Can more messages replace an extra level?")} Two equally likely signals are optimal for a qubit, even with ${link("case/path-capacity/6","a noise floor")}. From 1.44036603428 radians, ${link("case/path-capacity/2","three levels beat that limit")}. With ${link("case/path-capacity/11","one fixed Hamiltonian")}, three dates already win at 1.5 radians. Read the ${link("review/qubit","equality cases")} or the ${link("review/paths","continuous path argument")}.</li>
       <li>${link("case/clock-emergence/1","Agreement without a sequence.")} Switch responses and distances between probes can agree on one ranking because both depend on the same fixed connections. A test of either one can miss that shared cause.</li>
       <li>${link("case/observer-arrow/8","Two displays can pick a direction together.")} In a four-spin model, either display alone leaves the two directions tied. Matching signs select one order and opposite signs select its reverse. This preference survives even with no transmission along the path.</li>
       <li>${link("case/jt-capacity/1","A stable bit can become unreadable.")} In the reduced gravity model, the spectrum of the reader’s old memory and the remaining gravitational phase jointly limit success. Even an arbitrarily long future along the exterior branch need not give a good readout.</li>
@@ -259,7 +259,7 @@ const crossLinks = {
   "jt-capacity":["jt-classical","curve-information","dimension"],
   "curve-information":["jt-capacity","time","direction","path-capacity"],
   "clock-record-time":["clock-emergence","internal-observer","observer-arrow","time"],
-  "path-capacity":["review/qubit","review/paths","curve-information","dimension","time","signal-information"],
+  "path-capacity":["review/orbit","review/qubit","review/paths","curve-information","dimension","time","signal-information"],
   "time-gauge":["review/size","review/frames","clock-record-time","clock-emergence","jt-clock-review","time"],
   "programmable-measurements":["review/programming","review/problems","dimension"],
   "signal-information":["review/signals","review/mixed","curve-information","path-capacity"]

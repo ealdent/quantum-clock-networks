@@ -563,6 +563,61 @@ def energy_and_signal_labs(page):
     print("PASS: size evolution, shared and independent flips, three-signal capacity", flush=True)
 
 
+def orbit_lab(page):
+    """Recompute the spectrum from the time-domain matrix independently of the JS roots."""
+    find = page.locator
+    url = page.url.split("#")[0]
+    page.goto(url+"#case/path-capacity/11")
+    expect(find("#dialVerdict")).to_contain_text("narrow win")
+    find(".reading-lab details summary").click()
+    def check(t, p):
+        def number(key):
+            return float(find("#dial"+key).inner_text().split()[0])
+        assert abs(number("Length")-1.5*t) < 1e-6
+        assert abs(number("T")-t) < 1e-5
+        assert abs(float(find("#dialP").inner_text().strip("%"))-p*100) < 1e-3
+        vals = [float(x) for x in find("#dialSpectrum").inner_text().split(",")]
+        assert len(vals)==3 and all(0<=x<=1 for x in vals)
+        assert abs(sum(vals)-1)<2e-9
+        # Verify three spectral moments against the density matrix in the energy basis.
+        e = [-2., 0., 2.]
+        q = [9/32, 7/16, 9/32]
+        import cmath
+        weights = [(1-p)/2, p, (1-p)/2]
+        rho = [[sum(w*math.sqrt(q[i]*q[j])*cmath.exp(-1j*(e[i]-e[j])*t*k/2)
+                    for k,w in enumerate(weights)) for j in range(3)] for i in range(3)]
+        m2 = sum(abs(x)**2 for row in rho for x in row)
+        m3 = sum(rho[i][j]*rho[j][k]*rho[k][i]
+                 for i in range(3) for j in range(3) for k in range(3))
+        assert abs(sum(x*x for x in vals)-m2)<4e-9
+        assert abs(sum(x**3 for x in vals)-m3)<5e-9
+        entropy = lambda w: -sum(x*math.log2(x) for x in w if x>0)
+        assert abs(entropy(vals)-number("Info"))<2e-7
+        u = (1-math.cos(min(t*1.5,math.pi/2)))/2
+        assert abs(entropy([u,1-u])-number("Cap")) < 1e-7
+        assert find("#dialClocks svg").count()==3
+    check(1,1/8)
+    expect(find("#dialInfo")).to_have_text("1.0002998 bits")
+    for key,t,p in [("pair",1,0), ("thirds",2*math.pi/3,1/3),
+                    ("repeat",math.pi,1/3),("example",1,1/8)]:
+        find(f'[data-dial="{key}"]').click()
+        check(t,p)
+        expect(find(f'[data-dial="{key}"]')).to_have_attribute("aria-pressed","true")
+    for t,p in [(0,0.4), (2.51,0.059), (0.613,0.55),(1,1)]:
+        find("#dialTime").fill(str(t))
+        find("#dialPrior").fill(str(p))
+        check(t,p)
+    find('[data-dial="example"]').click()
+    for width in (320,390,820,1440):
+        page.set_viewport_size({"width":width,"height":920})
+        assert find(".reading-lab").evaluate("el=>el.scrollWidth<=el.clientWidth+1"),width
+    find(".reading-lab a[href='#review/orbit']").click()
+    expect(find(".manuscript math").first).to_be_visible()
+    find(".manuscript a[href='#proof/PathClock.Dial.interval']").first.click()
+    expect(find("#detail h1")).to_have_text("PathClock.Dial.interval")
+    print("PASS: fixed three-level orbit, density matrix moments, full cycle and proof links", flush=True)
+
+
 def qubit_path_lab(page):
     """Reconstruct the two Holevo quantities from the plotted Bloch vectors."""
     find = page.locator
@@ -717,6 +772,7 @@ def reading_studies(page):
     expect(find("#detail h1")).to_have_text("ProgMenu.Trine.closest")
     energy_and_signal_labs(page)
     qubit_path_lab(page)
+    orbit_lab(page)
     page.goto(url+"#note/signal-information/README.md")
     expect(find("#detail .module-scope")).to_contain_text("three states")
     print(f"PASS: {len(groups)} study pages, three-reading thresholds and source correction", flush=True)
