@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: >-
+  This record covers Paper IV in Quantum clock networks only.
+  Please cite the manuscript for the mathematical results and the
+  versioned Lean package when using the formalization.
+type: software
+title: "Exact Program-Dimension Scaling for Universal Programmable Quantum Measurements: Lean verification package"
+authors:
+  - family-names: Adams
+    given-names: Jason
+version: "0.1.0"
+repository-code: "https://github.com/ealdent/quantum-clock-networks"
+license: Apache-2.0
+abstract: >-
+  Self-contained Lean 4 proofs and verification tools establishing the exact
+  program-dimension scaling Θ(δ^{-q/2}) for universal programmable projective
+  measurements of ranks (r₁, ..., rₘ) and Θ(δ^{-⌊d²/4⌋}) for all binary POVMs
+  on ℂ^d, with upper bounds attained by classical program states. Special
+  cases are the binary rank-k scaling conjectured by Yoshida, Soeda and Murao
+  (Quantum 9, 1750, 2025) and the complete rank-1 projective exponent
+  d(d−1)/2.
+  The project is in papers/programmable-measurements/formal.
+  The accompanying explanatory text is licensed under CC BY 4.0.
+preferred-citation:
+  type: unpublished
+  title: "Exact Program-Dimension Scaling for Universal Programmable Quantum Measurements"
+  authors:
+    - family-names: Adams
+      given-names: Jason
+  status: in-preparation
+  year: 2026
+  notes: "Working draft. Paper IV in Quantum clock networks."
+  url: "https://github.com/ealdent/quantum-clock-networks"
+  license: CC-BY-4.0

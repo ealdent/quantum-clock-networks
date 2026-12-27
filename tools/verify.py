@@ -22,6 +22,7 @@ LAKE = ROOT / "papers/cycle-obstruction/formal"
 AUDIT = ROOT / "studies/lean-audit.tsv"
 INTERVENTIONS = ROOT / "studies/internal-interventions"
 DIRECTION = ROOT / "papers/direction-window"
+PROGRAMMABLE = ROOT / "papers/programmable-measurements"
 # This inventory is for cross-checking source locations. The axiom check in
 # ProofAudit.lean is independent of the spelling or visibility of declarations.
 DECL = re.compile(r"^\s*(?:@\[[^]]+\]\s*)*(?:private\s+)?(?:lemma|theorem)\s+(\S+)")
@@ -37,6 +38,7 @@ def run(cmd, cwd, env=None):
 
 def integrity():
     run([sys.executable, "check_release.py"], DIRECTION / "verification")
+    run([sys.executable, "check_release.py"], PROGRAMMABLE / "verification")
     for path in [
         *sorted((ROOT / "papers").glob("*/SHA256SUMS")),
         *sorted((ROOT / "studies").glob("*/SHA256SUMS")),
@@ -49,9 +51,11 @@ def integrity():
 
 
 def proofs():
-    # Paper III has its own Lake project and audit. Its extracted modules
-    # overlap the original declarations under studies/formal.
-    papers = (p for p in ROOT.glob("papers/*/formal/*.lean") if DIRECTION not in p.parents)
+    # Papers III and IV have their own standalone Lake projects and kernel-replay audits.
+    papers = (
+        p for p in ROOT.glob("papers/*/formal/*.lean")
+        if DIRECTION not in p.parents and PROGRAMMABLE not in p.parents
+    )
     return sorted([*papers, *ROOT.glob("studies/*/*.lean")])
 
 
@@ -228,8 +232,11 @@ def inventory(rows, modules):
 
 
 def checks():
-    files = [p for p in ROOT.glob("papers/*/verification/*.py")
-             if p != DIRECTION / "verification/check_release.py"]
+    files = [
+        p for p in ROOT.glob("papers/*/verification/*.py")
+        if p not in (DIRECTION / "verification/check_release.py",
+                     PROGRAMMABLE / "verification/check_release.py")
+    ]
     for path in ROOT.glob("studies/*/*"):
         if path == INTERVENTIONS / "check.py":
             continue  # Orchestrates the seven programs, with no additional experiment.

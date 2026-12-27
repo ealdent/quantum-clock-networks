@@ -5,6 +5,7 @@
 - [Paper I · Cycle obstruction](papers/cycle-obstruction/AUTHORSHIP.md) includes the review of the original draft by Anthropic's Claude and the resulting revisions.
 - [Paper II · Ring readout](papers/ring-readout/AUTHORSHIP.md) describes the subsequent resource bounds, numerical checks and partial Lean proof.
 - [Paper III · Direction of time](papers/direction-window/AUTHORSHIP.md) details the research and writing assistance from ChatGPT and Codex and the review, Lean proofs and verifier contributions from Anthropic’s Claude.
+- [Paper IV · Programmable measurements](papers/programmable-measurements/AUTHORSHIP.md) records the initial deduction and literature comparison by ChatGPT and Codex, the Lean formalization, numerical checks and first manuscript by Google’s Gemini, and subsequent reviews and revisions by Anthropic’s Claude and OpenAI’s Codex.
 - The [earlier direction study draft](studies/direction-window/) records the human direction and substantive AI contributions to research, mathematical proofs, Lean, experiments, literature, interpretation, manuscript text, figure and verification package. See [page 19](studies/direction-window/direction-window.pdf#page=19) and the [detailed account](studies/direction-window/AI-USE.md). Human review and final authorship confirmation remain pending.
 - The [companion studies](studies/README.md) preserve the contributions and review status stated in each original private draft and package. These follow-up notes do not supersede the distributed papers.
 
