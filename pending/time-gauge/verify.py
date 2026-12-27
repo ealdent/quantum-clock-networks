@@ -126,7 +126,7 @@ EXPECTED = {
     "waves/Lasts.lean": 6,
     "waves/Shapes.lean": 4,
     "waves/Ours.lean": 7,
-    "waves/Ticks.lean": 5,
+    "waves/Ticks.lean": 6,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {

@@ -131,7 +131,7 @@ def law():
 
 def dimensions():
     """In d dimensions of space a = s^(2/d). Waves freeze if q > 1 - 2/d, which is also where the expansion speeds up."""
-    same, joint = [], []
+    same, joint, both = [], [], []
     for d in range(2, 12):
         l = Q(2, d)
         # distance in the amplitude: ds/s^(q + l) is finite from q + l > 1 on. The speed of a length grows like s^(q + l - 1).
@@ -139,9 +139,14 @@ def dimensions():
         frozen = -(2 - 2 * l)  # curvature a^(d-2) = s^(2 - 2l)
         if freezes == Q(1, 3): same.append(d)
         if 3 * 1 + 2 * frozen > 1: joint.append(d)
+        # matter at rest has an exact time for q > 1/3, and light keeps turning for q + l <= 1
+        if Q(1, 3) < 1 - l:
+            both.append(d)
+            assert 3 * (1 - l) + l > 1  # and there the two share it
         assert 3 * 1 + frozen > 1  # with q = 1 matter and frozen waves share a time in every dimension
-    assert same == [3] and joint == [2, 3]
+    assert same == [3] and joint == [2, 3] and both == list(range(4, 12))
     print("The edge for matter at rest is q = 1/3 in every dimension. It is the edge of acceleration in 3 dimensions only.")
+    print("An exact time for matter at rest and light that never stops exclude each other in 2 and 3 dimensions, and not in 4 to 11.")
     print("With empty space as the background the phases of frozen waves settle in 2 and 3 dimensions of space, and not in 4 to 11.")
 
 

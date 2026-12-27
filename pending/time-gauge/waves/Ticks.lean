@@ -29,6 +29,12 @@ theorem window {k q a : ℝ} (k0 : 0 < k) : (1 < 3 * q + a + a ∧ Tendsto (time
 theorem apart (q : ℝ) : ¬ ((1 - 2 * 0) / 3 < q ∧ q ≤ 1 - 0 ∧ (1 - 2 * (2 / 3)) / 3 < q ∧ q ≤ 1 - 2 / 3) := by
   rintro ⟨h1, -, -, h2⟩; linarith
 
+/-- **Waves in a space with negative curvature.** If the curvature drives the
+    expansion, the background energy is k² s^(2/3). Then waves have an exact time,
+    and it never ends. This is the last case in which they keep turning. -/
+theorem curved {k : ℝ} (k0 : 0 < k) : 1 < 3 * (1 / 3 : ℝ) + 2 / 3 + 2 / 3 ∧ Tendsto (time k (1 / 3 + 2 / 3)) atTop atTop :=
+  (window k0).mpr (by norm_num)
+
 /-- **Waves alone.** If gravitational waves themselves drive the expansion, the
     background energy is k² s^(-2/3). Then two kinds of waves share no exact time,
     not even with a separate phase for each. -/
@@ -46,5 +52,6 @@ theorem waves_alone {k A B : ℝ} (k0 : 0 < k) (hA : 0 < A) (hB : 0 < B) {f₀ f
 #print axioms either
 #print axioms window
 #print axioms apart
+#print axioms curved
 #print axioms waves_alone
 end Ticks
