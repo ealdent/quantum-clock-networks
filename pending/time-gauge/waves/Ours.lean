@@ -79,7 +79,8 @@ theorem follows (m0 : 0 ≤ m) (g0 : 0 ≤ g) (cG : ContinuousOn (fun p : ℝ ×
     {φ : Shape n → Modes.States ι} (hφ : ContDiff ℝ 2 φ) (cφ : HasCompactSupport φ) :
     let w := ours (ι := ι) M m k0 low0 hU above
     ∃ S B : ℝ, 1 ≤ S ∧ ∀ Ψ Ψ' : ℝ → Shape n → Modes.States ι, Solves w (other m κ R G) Ψ Ψ' → ∀ a t, S ≤ a → a ≤ t →
-      (∀ x, amp w Ψ a x = wave w 1 φ a x) → (∀ x, mom w Ψ Ψ' a x = rate w 1 φ a x) → ‖pack (amp w Ψ t) - pack (wave w 1 φ t)‖ ≤ B * a ^ (-(2 / 3) : ℝ) := by
+      (∀ x, amp w Ψ a x = wave w 1 φ a x) → (∀ x, mom w Ψ Ψ' a x = rate w 1 φ a x) →
+        ‖pack (amp w Ψ t) - pack (wave w 1 φ t)‖ ≤ B * a ^ (-(2 / 3) : ℝ) ∧ ‖pack (mom w Ψ Ψ' t) - pack (rate w 1 φ t)‖ ≤ B * a ^ (-(2 / 3) : ℝ) := by
   have := Lasts.follows (thins (k0 := k0) (low0 := low0) (hU := hU) (above := above) (M := M) (R := R) (κ := κ) m0 g0 cG hG) (ε := 1) (by norm_num) hφ cφ
   simpa only [show (1 - 5 / 3 : ℝ) = -(2 / 3) by norm_num] using this
 

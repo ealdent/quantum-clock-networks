@@ -123,9 +123,10 @@ EXPECTED = {
     "waves/Holds.lean": 5,
     "waves/Trial.lean": 4,
     "waves/Equation.lean": 5,
-    "waves/Lasts.lean": 5,
+    "waves/Lasts.lean": 6,
     "waves/Shapes.lean": 4,
     "waves/Ours.lean": 7,
+    "waves/Ticks.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -207,9 +208,10 @@ IMPORTS = {
     "waves/Holds.lean": ("waves/Runs.lean",),
     "waves/Trial.lean": ("waves/Runs.lean", "waves/Fixed.lean", "many/Clock.lean"),
     "waves/Equation.lean": ("waves/Runs.lean",),
-    "waves/Lasts.lean": ("waves/Trial.lean", "waves/Equation.lean", "waves/Holds.lean"),
     "waves/Shapes.lean": ("waves/Packet.lean",),
+    "waves/Lasts.lean": ("waves/Trial.lean", "waves/Equation.lean", "waves/Holds.lean"),
     "waves/Ours.lean": ("waves/Lasts.lean", "many/Whole.lean", "waves/Shapes.lean"),
+    "waves/Ticks.lean": ("many/Clock.lean", "waves/Mixed.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -217,9 +219,9 @@ TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check
          "jt/check.py", "parts/check.py", "cut/check.py", "field/check.py", "apart/check.py",
          "order/check.py", "line/check.py", "sharp/check.py", "rebuild/check.py",
          "relativity/check.py", "spacetime/check.py", "broken/check.py", "matter/check.py",
-         "divisions/check.py", "own/check.py", "many/check.py")
+         "divisions/check.py", "own/check.py", "many/check.py", "waves/check.py")
 FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuild/numerics.py",
-          "own/numerics.py", "many/numerics.py")
+          "own/numerics.py", "many/numerics.py", "waves/numerics.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
 LEAN = which(os.environ.get("LEAN", "lean"))

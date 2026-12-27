@@ -70,7 +70,8 @@ noncomputable def lag (w : World n V) (ε : ℝ) (φ : Shape n → V) (Ψ Ψ' : 
     size t is at most M times the distance at the size a plus B a^(1-m). -/
 theorem stays (T : Thins w D d p m) : ∃ S M : ℝ, 1 ≤ S ∧ 0 ≤ M ∧ ∀ ε : ℝ, ε * ε = 1 → ∀ φ : Shape n → V, ContDiff ℝ 2 φ → HasCompactSupport φ →
     ∃ B : ℝ, 0 ≤ B ∧ ∀ Ψ Ψ' : ℝ → Shape n → V, Solves w D Ψ Ψ' → ∀ a t, S ≤ a → a ≤ t →
-      ‖pack (gap w ε φ Ψ t)‖ ≤ M * (Real.sqrt (Holds.size w (gap w ε φ Ψ) (lag w ε φ Ψ Ψ') a) + B * a ^ (1 - m)) := by
+      ‖pack (gap w ε φ Ψ t)‖ ≤ M * (Real.sqrt (Holds.size w (gap w ε φ Ψ) (lag w ε φ Ψ Ψ') a) + B * a ^ (1 - m)) ∧
+        ‖pack (lag w ε φ Ψ Ψ' t)‖ ≤ M * (Real.sqrt (Holds.size w (gap w ε φ Ψ) (lag w ε φ Ψ Ψ') a) + B * a ^ (1 - m)) := by
   obtain ⟨S₀, hS⟩ := eventually_atTop.mp (Holds.dip_small w)
   have k0 := w.k0
   have q1 := w.q1
@@ -88,9 +89,14 @@ theorem stays (T : Thins w D d p m) : ∃ S M : ℝ, 1 ≤ S ∧ 0 ≤ M ∧ ∀
   have dip : ∀ s, a ≤ s → Holds.dip w s ≤ 1 / 2 := fun s h => hS s ((le_max_left _ _).trans (ha.trans h))
   have key := Holds.bound R m1 A0 (by positivity : 0 ≤ A * ‖pack φ‖ + B) (fun s hs => ?_) a1 dip hat
   · have := Holds.norm_le_size R (by linarith : 0 < t) (dip t hat)
-    refine this.trans ?_
+    change ‖pack (gap w ε φ Ψ t)‖ ≤ 2 * Real.sqrt (Holds.size w (gap w ε φ Ψ) (lag w ε φ Ψ Ψ') t) at this
+    have low : ‖pack (lag w ε φ Ψ Ψ' t)‖ ^ 2 + 1 / 2 * ‖pack (gap w ε φ Ψ t)‖ ^ 2 ≤ Holds.size w (gap w ε φ Ψ) (lag w ε φ Ψ Ψ') t := Holds.size_low R (by linarith : 0 < t) (dip t hat)
+    have v : ‖pack (lag w ε φ Ψ Ψ' t)‖ ≤ Real.sqrt (Holds.size w (gap w ε φ Ψ) (lag w ε φ Ψ Ψ') t) :=
+      Real.le_sqrt_of_sq_le ((le_add_of_nonneg_right (by positivity)).trans low)
+    have r0 := Real.sqrt_nonneg (Holds.size w (gap w ε φ Ψ) (lag w ε φ Ψ Ψ') t)
+    have two : 2 * Real.sqrt (Holds.size w (gap w ε φ Ψ) (lag w ε φ Ψ Ψ') t) ≤ _ := mul_le_mul_of_nonneg_left key two_pos.le
     rw [mul_assoc]
-    exact mul_le_mul_of_nonneg_left key two_pos.le
+    exact ⟨this.trans two, (v.trans (by linarith)).trans two⟩
   · have s0 : 0 < s := by linarith
     have pc := pace_pos (w := w) s0
     have g1 := R1.good s0
@@ -119,7 +125,8 @@ theorem stays (T : Thins w D d p m) : ∃ S M : ℝ, 1 ≤ S ∧ 0 ≤ M ∧ ∀
     for ever**, up to an error of at most B a^(1-m). -/
 theorem follows (T : Thins w D d p m) {ε : ℝ} (hε : ε * ε = 1) {φ : Shape n → V} (hφ : ContDiff ℝ 2 φ) (cφ : HasCompactSupport φ) :
     ∃ S B : ℝ, 1 ≤ S ∧ ∀ Ψ Ψ' : ℝ → Shape n → V, Solves w D Ψ Ψ' → ∀ a t, S ≤ a → a ≤ t →
-      (∀ x, amp w Ψ a x = wave w ε φ a x) → (∀ x, mom w Ψ Ψ' a x = rate w ε φ a x) → ‖pack (amp w Ψ t) - pack (wave w ε φ t)‖ ≤ B * a ^ (1 - m) := by
+      (∀ x, amp w Ψ a x = wave w ε φ a x) → (∀ x, mom w Ψ Ψ' a x = rate w ε φ a x) →
+        ‖pack (amp w Ψ t) - pack (wave w ε φ t)‖ ≤ B * a ^ (1 - m) ∧ ‖pack (mom w Ψ Ψ' t) - pack (rate w ε φ t)‖ ≤ B * a ^ (1 - m) := by
   obtain ⟨S, M, S1, -, h⟩ := stays T
   obtain ⟨B, -, hB⟩ := h ε hε φ hφ cφ
   refine ⟨S, M * B, S1, fun Ψ Ψ' sol a t ha hat h1 h2 => ?_⟩
@@ -130,6 +137,10 @@ theorem follows (T : Thins w D d p m) {ε : ℝ} (hε : ε * ε = 1) {φ : Shape
     ext x
     have g : pack (gap w ε φ Ψ t) x = amp w Ψ t x + (-1 : ℂ) • wave w ε φ t x := ((R1.add R2 (-1)).good t0).2.1 x
     rw [sub_at, (R1.good t0).2.1, (R2.good t0).2.1, g]; module
+  have e' : pack (mom w Ψ Ψ' t) - pack (rate w ε φ t) = pack (lag w ε φ Ψ Ψ' t) := by
+    ext x
+    have g : pack (lag w ε φ Ψ Ψ' t) x = mom w Ψ Ψ' t x + (-1 : ℂ) • rate w ε φ t x := ((R1.add R2 (-1)).good t0).2.2.1 x
+    rw [sub_at, (R1.good t0).2.2.1, (R2.good t0).2.2.1, g]; module
   have z1 : gap w ε φ Ψ a = 0 := by funext x; simp only [gap, h1, Pi.zero_apply]; module
   have z2 : lag w ε φ Ψ Ψ' a = 0 := by funext x; simp only [lag, h2, Pi.zero_apply]; module
   have p0 : pack (0 : Shape n → V) = 0 := by ext x; exact pack_at (f := 0) continuous_const HasCompactSupport.zero x
@@ -137,10 +148,21 @@ theorem follows (T : Thins w D d p m) {ε : ℝ} (hε : ε * ε = 1) {φ : Shape
     simp only [Holds.size, Stays.total, Holds.load, z1, z2, p0, norm_zero, inner_zero_left]; norm_num
   have := hB Ψ Ψ' sol a t ha hat
   rw [s0, Real.sqrt_zero, zero_add, ← mul_assoc] at this
-  rwa [e]
+  rwa [e, e']
 
 /-- The part of a solution that turns with the sign ε. -/
 noncomputable def grown (w : World n V) (ε : ℝ) (Ψ Ψ' : ℝ → Shape n → V) (s : ℝ) : States n V := half ε (pack (amp w Ψ s)) (pack (mom w Ψ Ψ' s))
+
+/-- The rate of the trial solution, as a state. -/
+theorem rate_is {ε : ℝ} (hε : ε * ε = 1) {φ : Shape n → V} (hφ : ContDiff ℝ 2 φ) (cφ : HasCompactSupport φ) {s : ℝ} (h : 0 < s) :
+    pack (rate w ε φ s) = -((I * ε : ℂ) • (pack (wave w ε φ s) + pack (Trial.lift w (w.b₂ s / 2) (w.b₃ s / 2) (wave w ε φ s)))) := by
+  have g := (Trial.runs (w := w) hε hφ cφ).good h
+  have sm : ContDiff ℝ 0 (wave w ε φ s) := (dress_smooth (m := 2) w.smooth ε _ _ _ hφ).of_le (by norm_num)
+  have ct : Continuous (Trial.lift w (w.b₂ s / 2) (w.b₃ s / 2) (wave w ε φ s)) :=
+    ((continuous_ofReal.comp (continuous_const.mul w.smooth.continuous)).smul sm.continuous).add (continuous_const.smul (w.H.continuous.comp sm.continuous))
+  have cs : HasCompactSupport (Trial.lift w (w.b₂ s / 2) (w.b₃ s / 2) (wave w ε φ s)) := bounded cφ fun x hx => by
+    simp only [Trial.lift, (out hε hφ hx s).1, map_zero, smul_zero, add_zero]
+  ext x; rw [g.2.2.1, neg_at, smul_at, add_at, g.2.1, pack_at ct cs]; rfl
 
 /-- **For every solution everything settles.** The share of each state φ, in which
     the waves have fixed amplitudes and the matter turns with the one time, has a
@@ -167,14 +189,7 @@ theorem settles (T : Thins w D d p m) {Ψ Ψ' : ℝ → Shape n → V} (sol : So
   refine ⟨1 / 2 * (I * ε * L - 0), (((hL.const_mul (I * ε : ℂ)).sub z).const_mul (1 / 2 : ℂ)).congr' ?_⟩
   filter_upwards [eventually_gt_atTop 0] with s h
   have ee : (I * ε : ℂ) * (I * ε) = -1 := unit hε
-  have g := R2.good h
-  have sm : ContDiff ℝ 0 (wave w ε φ s) := (dress_smooth (m := 2) w.smooth ε _ _ _ hφ).of_le (by norm_num)
-  have ct : Continuous (lift w (w.b₂ s / 2) (w.b₃ s / 2) (wave w ε φ s)) :=
-    ((continuous_ofReal.comp (continuous_const.mul w.smooth.continuous)).smul sm.continuous).add (continuous_const.smul (w.H.continuous.comp sm.continuous))
-  have cs : HasCompactSupport (lift w (w.b₂ s / 2) (w.b₃ s / 2) (wave w ε φ s)) := bounded cφ fun x hx => by
-    simp only [Trial.lift, (out hε hφ hx s).1, map_zero, smul_zero, add_zero]
-  have e : pack (rate w ε φ s) = -((I * ε : ℂ) • (pack (wave w ε φ s) + pack (lift w (w.b₂ s / 2) (w.b₃ s / 2) (wave w ε φ s)))) := by
-    ext x; rw [g.2.2.1, neg_at, smul_at, add_at, g.2.1, pack_at ct cs]; rfl
+  have e := rate_is (w := w) hε hφ cφ h
   simp only [Holds.share, Stays.cross, grown, half]
   rw [e, inner_neg_left, inner_smul_left, inner_add_left, inner_smul_right, inner_add_right, inner_smul_right, map_mul, conj_I, conj_ofReal]
   linear_combination (1 / 2 : ℂ) * (inner ℂ (pack (wave w ε φ s)) (pack (amp w Ψ s)) + inner ℂ (pack (lift w (w.b₂ s / 2) (w.b₃ s / 2) (wave w ε φ s))) (pack (amp w Ψ s))) * (-ee)
@@ -261,9 +276,49 @@ theorem final (T : Thins w D d p m) {Ψ Ψ' : ℝ → Shape n → V} (sol : Solv
   simp only [f, e'] at this
   exact this
 
+/-- **The final state is not empty.** Take a solution that starts like the trial
+    solution of φ at a large size a. In its final state g the share of φ differs
+    from the full weight of φ by at most B a^(1-m). -/
+theorem kept (T : Thins w D d p m) {ε : ℝ} (hε : ε * ε = 1) {φ : Shape n → V} (hφ : ContDiff ℝ 2 φ) (cφ : HasCompactSupport φ) :
+    ∃ S B : ℝ, 1 ≤ S ∧ ∀ Ψ Ψ' : ℝ → Shape n → V, Solves w D Ψ Ψ' → ∀ a, S ≤ a → (∀ x, amp w Ψ a x = wave w ε φ a x) → (∀ x, mom w Ψ Ψ' a x = rate w ε φ a x) →
+      ∀ z : ℂ, Tendsto (fun s => inner ℂ (grown w ε Ψ Ψ' s) (pack (wave w ε φ s))) atTop (𝓝 z) → ‖z - (‖pack φ‖ ^ 2 : ℝ)‖ ≤ B * a ^ (1 - m) := by
+  obtain ⟨S, B, S1, h⟩ := follows T hε hφ cφ
+  refine ⟨S, B * ‖pack φ‖, S1, fun Ψ Ψ' sol a ha h1 h2 z hz => ?_⟩
+  have ee : (I * ε : ℂ) * (I * ε) = -1 := unit hε
+  have t : Tendsto (fun s => (B * a ^ (1 - m) + 1 / 2 * ‖pack (Trial.lift w (w.b₂ s / 2) (w.b₃ s / 2) (wave w ε φ s))‖) * ‖pack φ‖) atTop (𝓝 (B * a ^ (1 - m) * ‖pack φ‖)) := by
+    have := ((((lift_dies (w := w) hε hφ cφ).norm).const_mul (1 / 2)).const_add (B * a ^ (1 - m))).mul_const ‖pack φ‖
+    rwa [norm_zero, mul_zero, add_zero] at this
+  have b : ‖z - (‖pack φ‖ ^ 2 : ℝ)‖ ≤ B * a ^ (1 - m) * ‖pack φ‖ := by
+    refine le_of_tendsto_of_tendsto (hz.sub_const _).norm t ?_
+    filter_upwards [eventually_ge_atTop a] with s hs
+    have s0 : 0 < s := by linarith
+    obtain ⟨g1, g2⟩ := h Ψ Ψ' sol a s ha hs h1 h2
+    have r := rate_is (w := w) hε hφ cφ s0
+    set W := pack (wave w ε φ s) with hW
+    set l := pack (Trial.lift w (w.b₂ s / 2) (w.b₃ s / 2) (wave w ε φ s)) with hl
+    have nW : ‖W‖ = ‖pack φ‖ := size_wave (w := w) hε hφ cφ s0
+    have eq : grown w ε Ψ Ψ' s - W = (1 / 2 : ℂ) • ((pack (amp w Ψ s) - W) + (I * ε : ℂ) • (pack (mom w Ψ Ψ' s) - pack (rate w ε φ s)) + l) := by
+      rw [grown, half, r]
+      linear_combination (norm := module) (-(1 / 2 : ℂ) * ee) • (W + l)
+    have n1 : ‖grown w ε Ψ Ψ' s - W‖ ≤ B * a ^ (1 - m) + 1 / 2 * ‖l‖ := by
+      rw [eq, norm_smul]
+      have := norm_add₃_le (a := pack (amp w Ψ s) - W) (b := (I * ε : ℂ) • (pack (mom w Ψ Ψ' s) - pack (rate w ε φ s))) (c := l)
+      rw [norm_smul, norm_sign hε, one_mul] at this
+      have h2 : ‖(1 / 2 : ℂ)‖ = 1 / 2 := by norm_num
+      rw [h2]; linarith
+    have eq2 : inner ℂ (grown w ε Ψ Ψ' s) W - ((‖pack φ‖ ^ 2 : ℝ) : ℂ) = inner ℂ (grown w ε Ψ Ψ' s - W) W := by
+      rw [inner_sub_left, inner_self_eq_norm_sq_to_K, nW]; push_cast; rfl
+    rw [eq2]
+    refine (norm_inner_le_norm _ _).trans ?_
+    rw [nW]
+    exact mul_le_mul_of_nonneg_right n1 (norm_nonneg _)
+  calc _ ≤ _ := b
+    _ = _ := by ring
+
 #print axioms size_wave
 #print axioms stays
 #print axioms follows
 #print axioms settles
 #print axioms final
+#print axioms kept
 end Lasts
