@@ -942,6 +942,81 @@ Lean --trust=0 -DwarningAsError=true
 'Grow.clock' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Grow.faster' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+[many/Settle.lean]
+'Settle.grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settle.settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[many/Shared.lean]
+'Shared.turn_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.schroedinger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.norm_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.nearly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.small_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[many/Exact.lean]
+'Exact.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.current_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exact.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[many/Never.lean]
+'Never.bend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Never.runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Never.alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Never.parts_settle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Never.joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Never.phase_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Never.splits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Never.tie_grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Never.never' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[many/Fade.lean]
+'Fade.bends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fade.fades' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fade.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[many/Zero.lean]
+'Zero.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zero.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zero.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zero.lowest' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[many/Clock.lean]
+'Clock.time_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clock.for_ever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clock.speed_is' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clock.speeds_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[many/Modes.lean]
+'Modes.act_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modes.flow_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modes.energy_sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modes.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modes.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modes.levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modes.near_calm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modes.swing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Modes.no_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[many/Whole.lean]
+'Whole.follows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whole.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whole.lasts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whole.still' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whole.dies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whole.amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whole.exactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[many/Edge.lean]
+'Edge.over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge.turning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge.exactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 [gauge/check.py]
 one-tick laws on three readings: 46656 pairs, 18144 related by a frame, always exactly the pairs with conjugate loop products
 laws with trivial loop product carried to the law that does nothing: 36
@@ -1170,6 +1245,16 @@ two levels each: count 1, labels 9/25, 16/25 and 1, 0 differ
 curvature identities for both parts: 10
 universes with the pair as the only matter: 19
 rates of swinging compared: 435
+all checks passed
+
+[many/check.py]
+fermion operators: with one fermion for each momentum the field is one pair for each momentum
+Dirac's energy: each momentum and spin gives the block with m between the parts and the momentum with opposite signs
+lowest state: its energy is zero when counted from minus the sum of the roots
+moving observers: empty space looks the same only if the pressure is minus the energy density
+constants: the time is cosmic time, and the first correction is that of Kiefer and Singh
+tie between two parts: 64 exact cases
+expansion: it speeds up exactly if the correction s^(-3q) adds up to something finite, and only in three dimensions of space
 all checks passed
 
 [field/numerics.py]
@@ -1419,4 +1504,20 @@ other matter 2.0 m: the share swings between 0 and 1 for ever, 1.0353 times as f
 other matter 25.0 m: the share swings between 0 and 1 for ever, 1.0002 times as fast as without its own energy
 all checks passed
 
-PASS: 84 Lean files, 773 standard-only axiom reports, 19 exact calculation scripts, 5 floating-point scripts.
+[many/numerics.py]
+q = 1.0, resting pairs, growing wave: with Schroedinger's equation taken out it still moves by 0.0410, 0.0090, 0.0031, 0.0007
+q = 1.0, resting pairs, contracting wave: with Schroedinger's equation taken out it still moves by 0.0735, 0.0214, 0.0047, 0.0015
+q = 1.0, moving pairs, growing wave: with Schroedinger's equation taken out it still moves by 0.2082, 0.0947, 0.0475, 0.0473
+q = 1.0, moving pairs, contracting wave: with Schroedinger's equation taken out it still moves by 0.0788, 0.0288, 0.0062, 0.0037
+q = 0.7, resting pairs, growing wave: with Schroedinger's equation taken out it still moves by 0.1968, 0.0652, 0.0227, 0.0052
+q = 0.7, resting pairs, contracting wave: with Schroedinger's equation taken out it still moves by 0.1213, 0.0277, 0.0090, 0.0019
+q = 0.7, moving pairs, growing wave: with Schroedinger's equation taken out it still moves by 0.3029, 0.2462, 0.1203, 0.0684
+q = 0.7, moving pairs, contracting wave: with Schroedinger's equation taken out it still moves by 0.1264, 0.0439, 0.0144, 0.0074
+q = -0.33: the tie between two pairs reaches -1.1591, -3.8526, -9.9757, -23.5388 and grows on
+q = 0.00: the tie between two pairs reaches -0.6841, -2.0523, -4.7887, -10.2615 and grows on
+q = 0.33: the tie between two pairs reaches -0.5314, -1.2675, -2.1520, -3.1420 and grows on
+q = 1.00: the tie between two pairs reaches -0.0343, -0.0432, -0.0480, -0.0459 and stops
+negative energy of empty space: the size of the bounded state falls by a factor 44326614 up to s = 6.0
+all checks passed
+
+PASS: 94 Lean files, 828 standard-only axiom reports, 20 exact calculation scripts, 6 floating-point scripts.
