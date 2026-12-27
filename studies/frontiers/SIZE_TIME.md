@@ -129,10 +129,38 @@ For one detector, choose a phase that sets the oscillating term of the model to 
 
 Alternatively toss one coin per trial. Depending on the coin, flip the phase of the lowest level for **both** copies or leave both alone. Each option is a pure common-time model. Their mixture cancels $Z$ and has probability $D_E(b)$ for every test. No model with [convergent predictions](../../explainer/index.html#proof/SizeTest.all_lower) can beat $B$, even one with unrestricted population errors. The coin does not explain away the oscillation.
 
+## Can independent noise replace the shared coin?
+
+[Compare the predictions on one exact solution](../../explainer/index.html#proof/SizeTest.separation). A fair shared choice gives a separable state on the pair. It is generally different from tossing a fresh coin for the second copy. Even allowing an arbitrary mixed state $\rho(s)$ at each size, the independent model $\rho(s)\otimes\rho(s)$ has a strictly larger error if its fixed test probabilities converge. This includes [any mixed common-time fit](../../explainer/index.html#proof/SizeTest.independent), meaning that undoing a common time translation makes the density matrix converge entry by entry. No matching of one-copy populations is required.
+
+Let $p_i=|b_i|^2/M(b)$ be the limiting populations. With $L=\min(p_1 p_0,p_1 p_2)$ the [lower bound](../../explainer/index.html#proof/SizeTest.extra) on worst late error is
+
+$$
+B + L = \sqrt{2}\,p_1\sqrt{p_0p_2}+\min(p_1p_0,p_1p_2).
+$$
+
+In the balanced case this is $(\sqrt2+1)/8$ or **at least 30.18 percentage points**. A pure competitor with matched populations is available at 35.36 points. The exact optimum among independent mixed competitors is left open here.
+
+**Why there is a gap.** The [shared preparation](../../explainer/index.html#proof/SizeTest.middle_density) has zero central coherence and retains the exchange terms $p_1p_j$ between $|1,j\rangle$ and $|j,1\rangle$ for $j=0,2$. For independent copies the same three quantities are [tied together](../../explainer/index.html#proof/SizeTest.central). The exchange terms are $|\rho_{1j}|^2$ and the central term is $2\rho_{10}\rho_{12}$. Keeping both exchange terms forces the central one to persist.
+
+For a quantitative test take the optimal projection above with a phase $v$ multiplying its middle amplitude. Add a projection onto $(|1,j\rangle\pm|j,1\rangle)/\sqrt2$. These vectors occupy different energy sectors, so their sum of projectors is [one allowed binary test](../../explainer/index.html#proof/SizeTest.full). Take all four phases $v\in\{1,-1,i,-i\}$, both signs and both $j$'s. Every one of the sixteen tests still has oscillation radius $B$.
+
+Compare two tests with opposite phases and opposite signs. Half the difference of their prediction errors relative to the shared state is [exactly](../../explainer/index.html#proof/SizeTest.double_difference)
+
+$$
+\sqrt2\,\mathrm{Re}(\bar v\,\rho_{10}\rho_{12}) + |\rho_{1j}|^2 - p_1p_j.
+$$
+
+Take the smaller of the two entry magnitudes for $j$. Its square is at most $|\rho_{10}\rho_{12}|$. One of the four phases makes the first term at most $-|\rho_{10}\rho_{12}|$. Thus one of the sixteen probabilities misses its midpoint by at least $L$. This [finite inequality](../../explainer/index.html#proof/SizeTest.discrepancy) holds at each size. If all sixteen limits missed by less, all sixteen would eventually do so simultaneously, a contradiction. Therefore one **fixed** test has late error at least $B+L$.
+
+These calculations say which repeated preparations can mimic the observations best. They do not require entanglement between the two copies. They also do not rule out all correlated, stationary explanations.
+
 ## What is new and what is assumed
 
 [Kiefer, §3.2, Eq. (3.16)](https://arxiv.org/pdf/gr-qc/9312015#page=25) already exhibits a quadratic matter-Hamiltonian correction in a different homogeneous model. [Nambu, Eq. (13)](https://arxiv.org/pdf/2201.02770#page=4) has opposite branches and logarithmic volume phases for a qubit. [Rotondo and Nambu](https://arxiv.org/pdf/1901.02767) treat conditional time in quantum cosmology. Deriving an effective time by using geometry and finding corrections are established ideas.
 
-The candidates for further review here are the exact large-size criterion in this finite-mode equation and the operational distinction between preserving every component and preserving a nonzero state. The two-copy calculation and sharp error estimate extend the supplied phase argument. The comparison does not establish priority.
+Recovering relative phase information from more than one system under a symmetry restriction is also established. [Marvian and Spekkens, §II, p. 5](https://arxiv.org/pdf/1312.0680#page=5) decompose operators by the difference of their phase labels. Here a conserving detector uses the zero-difference sector of the **pair**, where opposite single-copy differences cancel. [Wiseman and Vaccaro](https://arxiv.org/pdf/quant-ph/0210002#page=4) and [Bartlett, Rudolph and Spekkens, p. 17](https://arxiv.org/pdf/quant-ph/0610030#page=17) discuss gains from combining copies in a different task, extracting entanglement under number restrictions. The clock test uses unconditional binary probabilities.
+
+The candidates for further review here are the exact large-size criterion in this finite-mode equation and the operational distinction between preserving every component and preserving a nonzero state. The optimal two-copy measurement, the dependence on when a competing clock must be chosen, and the penalty for independent noise extend the supplied phase argument. The comparison does not establish priority.
 
 **What this means for the main question.** The field can inherit a common time coordinate from a geometric variable, and we can say when a proposed coordinate fails. The geometry, constraint, choice of branch and access to repeated preparations are inputs. Computing the conditional states does not require an observer to have recorded a reading. No step shows that the act of measurement causes the passage of time, that one branch is selected, or that this model describes our universe.

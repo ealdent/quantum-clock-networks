@@ -314,6 +314,25 @@
           "Predictors.lean",
           "SingleModel.lean"
         ]
+      },
+      {
+        "dir": "many",
+        "title": "Could independent noise do what the shared coin does?",
+        "finding": "No, even allowing different level populations. For the balanced solution a shared phase choice attains 17.68 percentage points of worst late error. Two identical, independently prepared mixed states following a common time incur at least 30.18 points in one of sixteen fixed yes/no tests.",
+        "argument": "Pair the optimal interference test with a second projection at another energy. The added outcomes check whether the two copies retain coherence when exchanged. For independent copies the two exchange signals are squared magnitudes of matrix entries. Their product fixes the magnitude of the interference term. A shared phase choice can erase that term and preserve both exchange signals.",
+        "lean": "SizeTest.discrepancy gives the finite inequality. SizeTest.extra passes to limiting probabilities. SizeTest.independent covers mixed clocks with vanishing error. SizeTest.separation witnesses all three error statements in a single exact field.",
+        "limits": "The lower bound allows singular density matrices and any converging predictions on these tests from a product of two identical states. The shared choice correlates the copies. This does not exclude a stationary model with other correlations or extra resources. The exact independent mixed optimum is open here.",
+        "files": [],
+        "extensions": [
+          "Density.lean",
+          "Coherences.lean",
+          "AddSector.lean",
+          "DoubleValue.lean",
+          "Sixteen.lean",
+          "Independent.lean",
+          "MixedClock.lean",
+          "Separation.lean"
+        ]
       }
     ]
   },
