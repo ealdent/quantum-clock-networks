@@ -249,6 +249,24 @@
         "argument": "In a common time, the phases at the two ends add up to twice the middle phase, up to a constant. Actual rates contain a square root of background plus energy. Its curvature gives a phase mismatch whose accumulated value runs through infinitely many turns for q ≤ 1/3.",
         "lean": "Never.tie_grows and Edge.fixed control the two regimes. Edge.exactly and Whole.exactly give the equivalence. Clock.speeds_up and Clock.for_ever separate acceleration from whether the effective time is unbounded.",
         "limits": "Assume k > 0, e > 0 and q > −1. The obstruction needs three nonzero growing coefficients and no contracting component there. It does not exclude every notion of time. The necessity result for general moving modes remains separate."
+      },
+      {
+        "dir": "many",
+        "title": "Could one measurement detect the failure of a common time?",
+        "finding": "Yes, within the three-level growing family. Test two copies at the same size. A fixed pair of output probabilities has a difference that keeps oscillating exactly for 0 ≤ q ≤ 1/3. Below zero a fit with only one surviving level becomes possible. Above 1/3 the three levels can share a time.",
+        "argument": "Mix the equally energetic alternatives lowest plus highest and middle plus middle. Their phase difference cancels any common choice of time. A growing mismatch visits both extremes repeatedly, but only surviving weights make those visits visible. For limiting normalized populations p₀,p₁,p₂ the best constant prediction misses by 2p₁√(p₀p₂) in worst late probability difference in the oscillating regime.",
+        "lean": "SizeRead.conserves and SizeRead.contrast check the measurement. SizeRead.visible_iff and SizeRead.measured_iff classify the result. SizeRead.sharp gives the exact limiting error. SizeRead.field connects it to the constraint for modes at rest.",
+        "limits": "Use three equally spaced energies at rest with positive spacing, k > 0, q > −1, three nonzero growing coefficients and no contracting component there. The test needs two independent copies in the same conditional state. If there are other levels, the normalization assumes projection onto the selected three. It cannot establish that making a measurement creates time.",
+        "files": [],
+        "extensions": [
+          "Fringe.lean",
+          "Detector.lean",
+          "Circle.lean",
+          "Margin.lean",
+          "Envelope.lean",
+          "Regimes.lean",
+          "Field.lean"
+        ]
       }
     ]
   },

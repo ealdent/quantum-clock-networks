@@ -34,7 +34,8 @@ function photoExperiment() {
 
 const reviewLabels = {
   review:"Findings", clocks:"Clocks", signals:"Signals", mixed:"Noisy signals", programming:"Detector proof",
-  problems:"Earlier problems", passage:"Passage test", contact:"Shared link",
+  frames:"Which reading came first?", readers:"Two readers", binary:"Recording a bit",
+  size:"A common time", paths:"Choosing signals", problems:"Earlier problems", passage:"Passage test", contact:"Shared link",
   relay:"Fresh questions", pairing:"Independent sources", return:"Read again",
   carrier:"Source memory", links:"Two-bit test", pulses:"Reversible switches", visibility:"Which clocks work?",
   copies:"Several copies", decision:"Reliable decisions", outside:"Hidden systems",
@@ -119,7 +120,7 @@ function reviewPage(row) {
   }).join("");
   detail.innerHTML += `<div class="kicker">Research assessment · December 2026</div>
     <h1>${esc(report.title)}</h1>
-    <div class="review-route">${link("review","Findings")}${link("review/questions","36 questions")}${link("review/frontier","One fixed test")}${link("review/design","Best spacing")}${link("review/renew","Private choices")}${link("review/shared","Shared phase")}${link("review/accuracy","Strength of evidence")}</div>
+    <div class="review-route">${link("review","Findings")}${link("review/size","A common time")}${link("review/questions","36 questions")}${link("review/frontier","One fixed test")}${link("review/design","Best spacing")}${link("review/renew","Private choices")}${link("review/shared","Shared phase")}${link("review/accuracy","Strength of evidence")}</div>
     <article class="manuscript">${report.html}</article>
     <nav class="resource-links" aria-label="Research assessments">${nav}</nav>
     <details class="tex"><summary>Original text and equations</summary>${codeBlock(report.source)}</details>
@@ -227,6 +228,7 @@ function inquiryMap() {
     <p><strong>${link("emergence/743","Can a clock make the order permanent?")}</strong> Try writing two copies of an early or late reading. Undo one, then both. A new test separates a preassigned order from a reversible record, with a ${link("emergence/747","stationary counterexample")} to a stronger claim about the origin of time. Then ${link("emergence/748","try a local command")} with no external schedule.</p>
     <div class="scope"><h3>What appears new here?</h3>
     <ul>
+      <li>${link("review/size","Can three energies share a time?")} A wave equation with no external time can give different answers depending on the background. ${link("case/time-gauge/26","One fixed measurement")} can expose a failure even if the proposed clock can run at any rate.</li>
       <li>${link("case/time-gauge/1","Which reading was in the middle?")} For a short stretch of a common evolution law, the interactions between two fixed parts can reveal the order of undated readings. This uses information about their transformations that a lone clock display does not give.</li>
       <li>${link("case/programmable-measurements/1","One detector, many settings.")} The dimension needed to store a measurement setting grows with a sharp exponent. For a binary projection it is the product of the two ranks. ${link("case/programmable-measurements/5","Vary the number of labels")} or ${link("case/programmable-measurements/6","try the trine test")}.</li>
       <li>${link("case/signal-information/1","More alike, yet more informative.")} A three-signal example raises capacity from 1 to about 1.061 bits while every pair gets closer. The ${link("case/signal-information/3","four-state example")} concerns an extension of a different conjecture.</li>
@@ -258,7 +260,7 @@ const crossLinks = {
   "curve-information":["jt-capacity","time","direction","path-capacity"],
   "clock-record-time":["clock-emergence","internal-observer","observer-arrow","time"],
   "path-capacity":["curve-information","dimension","time","signal-information"],
-  "time-gauge":["clock-record-time","clock-emergence","jt-clock-review","time"],
+  "time-gauge":["review/size","review/frames","clock-record-time","clock-emergence","jt-clock-review","time"],
   "programmable-measurements":["review/programming","review/problems","dimension"],
   "signal-information":["review/signals","review/mixed","curve-information","path-capacity"]
 };
