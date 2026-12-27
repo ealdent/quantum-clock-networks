@@ -563,6 +563,61 @@ def energy_and_signal_labs(page):
     print("PASS: size evolution, shared and independent flips, three-signal capacity", flush=True)
 
 
+def qubit_path_lab(page):
+    """Reconstruct the two Holevo quantities from the plotted Bloch vectors."""
+    find = page.locator
+    url = page.url.split("#")[0]
+    page.goto(url+"#case/path-capacity/5")
+
+    def entropy(z):
+        p = (1-min(abs(z), 1))/2
+        return -p*math.log2(p)-(1-p)*math.log2(1-p) if p else 0
+
+    def shown(selector):
+        return float(find(selector).inner_text().split()[0])
+
+    def check(degrees, bits, middle):
+        find("#qAngle").fill(str(degrees))
+        find("#qBits").fill(str(bits))
+        find("#qMiddle").fill(str(middle))
+        (a,z), (b,u), (c,m) = find("#qDots circle").evaluate_all(
+            "es=>es.map(e=>[e.cx.baseVal.value/100,-e.cy.baseVal.value/100])")
+        assert abs(z-u)+abs(a+b)+abs(c)<1e-6
+        radius = math.hypot(a,z)
+        assert abs(entropy(radius)-bits)<1e-5
+        w = math.sqrt(max(0,1-radius**2))
+        assert abs(abs(a)-min(radius,math.sin(math.radians(min(90,degrees)))))<1e-6
+        assert abs(z*m+w*math.sqrt(max(0,1-m*m))-math.sqrt(max(0,1-a*a)))<0.0008
+        t = middle/100
+        expected = entropy((1-t)*z+t*m)-(1-t)*bits-t*entropy(m)
+        assert abs(shown("#qTrial")-expected)<1.5e-5,(degrees, bits, middle, expected)
+        assert abs(shown("#qBest")-(entropy(z)-bits))<1.5e-5
+        assert shown("#qTrial")<=shown("#qBest")
+
+    for entry in [(0,0,100), (60,0,33), (90,0,33), (22.5,0.4,37), (120,0.4,25),
+                  (0,0.4,80), (119,0.99,1), (90,1,75)]:
+        check(*entry)
+    expect(find("#qVerdict")).to_contain_text("fully mixed")
+    find("[data-qubit='90,0,0']").click()
+    expect(find("#qBest")).to_have_text("1 bit")
+    expect(find("#qTrial")).to_have_text("1 bit")
+    find("[data-qubit='90,0.4,25']").click()
+    expect(find("#qTrial")).to_have_text("0.45 bits")
+    page.goto(url+"#case/path-capacity/6")
+    expect(find("#qNoise")).to_have_text("0.4 bits")
+    for width in (320,390,820,1440):
+        page.set_viewport_size({"width":width,"height":920})
+        assert find(".reading-lab").evaluate("el=>el.scrollWidth<=el.clientWidth+1"),width
+        scales = find(".qubit-display .reading-bar > div").evaluate_all(
+            "es => es.map(e=>[e.getBoundingClientRect().left,e.clientWidth])")
+        assert len(scales)==2 and scales[0]==scales[1] and scales[0][1]>50, (width,scales)
+    find(".reading-lab a[href='#review/qubit']").click()
+    expect(find(".manuscript math").first).to_be_visible()
+    find(".manuscript a[href='#proof/PathQubit.needs_three']").first.click()
+    expect(find("#detail h1")).to_have_text("PathQubit.needs_three")
+    print("PASS: qubit path and noise limits from the displayed states, endpoints and proof links", flush=True)
+
+
 def reading_studies(page):
     """Every overview must render even when a related item is a review, not a book."""
     find = page.locator
@@ -635,7 +690,7 @@ def reading_studies(page):
     expect(find("#codeVerdict")).to_contain_text("pair beats")
     find("[data-code='exact']").click()
     expect(find("#codeLength")).to_have_text("1.44036603428")
-    expect(find("#codeGap")).to_have_text("> 0.0000000000001")
+    expect(find("#codeGap")).to_have_text("> 0.0000000000003")
     find("#codeBudget").fill("1.55")
     expect(find("#codeVerdict")).to_contain_text("triple carries more")
     find(".reading-lab a[href='#proof/PathFlow.from_integral']").click()
@@ -661,6 +716,7 @@ def reading_studies(page):
     find(".reading-lab a[href='#proof/ProgMenu.Trine.closest']").click()
     expect(find("#detail h1")).to_have_text("ProgMenu.Trine.closest")
     energy_and_signal_labs(page)
+    qubit_path_lab(page)
     page.goto(url+"#note/signal-information/README.md")
     expect(find("#detail .module-scope")).to_contain_text("three states")
     print(f"PASS: {len(groups)} study pages, three-reading thresholds and source correction", flush=True)

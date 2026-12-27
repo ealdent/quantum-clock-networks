@@ -1200,6 +1200,18 @@ video { display:block; width:100%; max-height:70vh; aspect-ratio:16/9; border-ra
   .reading-bar > div { grid-column:1/-1; grid-row:2; }
 }
 
+.qubit-display { display:grid; grid-template-columns:minmax(130px, 28%) minmax(0,1fr); gap:12px 20px; align-items:center; }
+.qubit-display svg { display:block; width:100%; max-width:204px; margin:auto; }
+.qubit-display .reading-bar { grid-template-columns:4.6rem minmax(0,1fr) 6rem; font-variant-numeric:tabular-nums; }
+.qubit-display .reading-bar b { left:0; opacity:.81; }
+@media(max-width:880px) {
+  .qubit-display .reading-bar { grid-template-columns:auto 1fr; margin:10px 0; }
+}
+@media(max-width:640px) {
+  .qubit-display { display:block; }
+  .qubit-display svg { width:160px; }
+}
+
 /* Exact three-energy example. Keep the chart labels in HTML at phone sizes. */
 .wave-heading, .wave-axis { display:flex; align-items:baseline; justify-content:space-between; gap:5px; }
 .wave-heading strong { color:var(--sea); font-size:1.38rem; }

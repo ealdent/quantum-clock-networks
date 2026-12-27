@@ -96,6 +96,8 @@ At every budget from 1.44036603428 radians upward, [one real three-level source]
 
 ## What if pure states are unavailable?
 
+[Try the source noise control](../../explainer/index.html#case/path-capacity/6). The best pair is teal. The orange third label keeps the same angular cost by choosing the midpoint.
+
 Suppose the noise prevents even an ideal source from preparing sharp signals. Choose $0\le b\le1$. The following **separate** restrictions give the same exact answer, for the same $b$.
 
 * Every signal has height $w_i\ge b$, or only the average height satisfies $w\ge b$.
@@ -127,6 +129,10 @@ Each has height $b$. The angle is $\arccos r$. Their mean is diagonal with entri
 [Concavity step](../../explainer/index.html#proof/PathQubit.shift) · [Matrices](../../explainer/index.html#proof/PathQubit.point_pos) · [Exact construction](../../explainer/index.html#proof/PathQubit.make_pair) · [Optimal at a mixing floor](../../explainer/index.html#proof/PathQubit.noise_optimum) · [Optimal at an entropy floor](../../explainer/index.html#proof/PathQubit.entropy_optimum).
 
 **A stronger replacement statement.** Starting with any finite qubit list, choose $b=w$ and $r=\sqrt{2f-1}$ instead. These numbers are feasible because the average state has nonnegative squared Bloch radius $2f-1-w^2$. [The new pair](../../explainer/index.html#proof/PathQubit.compress) preserves both $f$ and $w$, costs at most the original sum of angles and has at least as much information. This changes the messages and prior. It need not preserve individual overlaps or represent physical processing of the input list.
+
+### What the diagram computes
+
+The disk shows only the two Bloch coordinates. In the lifted unit sphere the endpoints are $(\pm x,0,z,b)$. When $r>0$, the midpoint is $(0,0,z/r,b/r)$. Its inner product with either endpoint is $r$. Since the sphere angle is twice the Bures angle, each half costs $\arccos(r)/2$. The midpoint has at least the required entropy. At $r=0$ choose the pure north pole for the midpoint. Give the midpoint probability $t$ and split $1-t$ equally between the endpoints. The mean Bloch vector points north with length $(1-t)z+t z/r$ for $r>0$. The lab computes the resulting entropy difference in bits. The plotted comparison uses floating point. The optimal ceiling and the test for equality have separate formal proofs.
 
 ## If the optimum is almost reached
 

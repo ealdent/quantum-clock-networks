@@ -9,6 +9,8 @@ const readingLabs = {
   "case/clock-record-time/2": sectorLab,
   "case/clock-record-time/3": binaryLab,
   "case/path-capacity/2": signalsLab,
+  "case/path-capacity/5": area=>qubitLab(area,false),
+  "case/path-capacity/6": area=>qubitLab(area,true),
   "case/programmable-measurements/5": detectorLab,
   "case/programmable-measurements/6": trineLab
 };
@@ -207,8 +209,8 @@ function signalsLab(area) {
     </div>
     <div id="codePlot"></div>
     <div class="reading-result"><strong id="codeVerdict" aria-live="polite"></strong><p id="codeMeaning"></p></div>
-    <p class="caption" id="codeScope">Bars show Holevo information on a 0 to 1 nat scale. One nat is about 1.44 bits. The slider uses ordinary floating-point arithmetic. Only the highlighted example has a separate proof of this tiny gap.</p>
-    <div class="resource-links">${link("review/paths","Derivation and limits")}${link("check/path-capacity/certificate","Exact arithmetic")}${link("case/path-capacity/3","Search more codes")}${link("proof/PathFlow.from_integral","Finite support")}</div>`;
+    <p class="caption" id="codeScope">Bars show Holevo information on a 0 to 1 nat scale. One nat is about 1.44 bits. The slider uses ordinary floating-point arithmetic. Lean proves a strict win at the highlighted length and every larger budget. The exact first transition remains open.</p>
+    <div class="resource-links">${link("case/path-capacity/5","Why two levels fall short")}${link("review/paths","Derivation and limits")}${link("proof/PathQubit.needs_three","Dimension proof")}${link("proof/PathCode.crossing","Certified example")}${link("check/path-capacity/certificate","Exact arithmetic")}${link("case/path-capacity/3","Search more codes")}${link("proof/PathFlow.from_integral","Finite support")}</div>`;
   const get=id=>area.querySelector("#"+id), range=get("codeBudget"), exactLength=1.44036603428;
   const entropy=eigs=>eigs.reduce((s,x)=>s-x*Math.log(x),0);
   function update(certified=false) {
@@ -219,20 +221,112 @@ function signalsLab(area) {
     const delta=ternary-binary, near=Math.abs(delta)<1e-10;
     get("codeLength").textContent=labNumber(L,11);
     range.setAttribute("aria-valuetext",labNumber(L,11)+" radians");
-    get("codeGap").textContent=certified ? "> 0.0000000000001" : (delta>=0?"+":"")+delta.toPrecision(5);
+    get("codeGap").textContent=certified ? "> 0.0000000000003" : (delta>=0?"+":"")+delta.toPrecision(5);
     get("codePlot").innerHTML=[["Two",binary],["Three",ternary]].map(([name,H])=>
       `<div class="reading-bar"><span>${name}</span><div aria-hidden="true"><b style="left:0;width:${100*H}%"></b><i style="left:${100*H}%"></i></div><span>${H.toFixed(7)} nats</span></div>`).join("");
     get("codeVerdict").textContent=certified ? "The triple wins even though the bars look equal" :
       near ? "Too close to call from this calculation" :
       delta>0 ? "The triple carries more information" : "The pair beats this particular triple";
     get("codeMeaning").textContent=certified ?
-      "The rational certificate keeps lower and upper bounds throughout. A strict win rules out every two-signal code here. The first length where a pair loses could be smaller." :
-      "The two-signal benchmark is optimal among pairs. This one triple need not be the best triple. Comparing the two does not locate a global transition.";
+      "Lean proves the displayed margin. This triple beats any number of qubit messages and any pair in any finite dimension. The separate rational program certifies a smaller margin." :
+      "Two pure signals achieve the qubit limit even when more labels are available. The displayed triple uses a third level and need not be the best triple.";
   }
   range.oninput=()=>update();
   area.querySelectorAll("[data-code]").forEach(b=>b.onclick=()=>{
     const exact=b.dataset.code==="exact";
     range.value=exact ? exactLength : b.dataset.code;update(exact);
+  });
+  update();
+}
+
+function qubitLab(area, noisy) {
+  area.innerHTML=`<p class="kicker">Two physical levels · Any number of messages</p>
+    <h2 id="qTitle">Can a middle reading help?</h2>
+    <p>Pick the two states that carry the most information for this budget. Give a third state, halfway along the path, some of their probability. The path stays the same length. What changes is which readings you send.</p>
+    <div class="reading-controls">
+      <label>Angular budget <output id="qLength"></output>
+        <input id="qAngle" type="range" min="0" max="120" step="0.5" value="60"></label>
+      <label>Minimum source entropy <output id="qNoise"></output>
+        <input id="qBits" type="range" min="0" max="1" step="0.01" value="${noisy ? 0.4 : 0}" aria-describedby="qExplain"></label>
+      <label>Probability of the middle <output id="qSplit"></output>
+        <input id="qMiddle" type="range" min="0" max="100" step="1" value="33"></label>
+    </div>
+    <div class="reading-actions">
+      <button type="button" data-qubit="90,0,0">One clean bit</button>
+      <button type="button" data-qubit="60,0,33">Add a middle reading</button>
+      <button type="button" data-qubit="90,0.4,25">Noisy source</button>
+    </div>
+    <div class="qubit-display">
+      <svg id="qDisk" viewBox="-114 -114 228 228" role="img" aria-labelledby="qDiagram">
+        <title id="qDiagram">Qubit states in a slice of the Bloch ball</title>
+        <circle r="100" fill="#fffdf7" stroke="#7f998c" stroke-width="1.4" />
+        <path d="M-100 0H100M0 -100V100" stroke="#cad7ce"/>
+        <path id="qArc" fill="none" stroke="var(--sea)" stroke-width="2.5" stroke-dasharray="4 3"/>
+        <g id="qDots"></g>
+      </svg>
+      <div>
+        <div class="reading-bar"><span>Best pair</span><div aria-hidden="true"><b id="qBarBest"></b></div><span id="qBest"></span></div>
+        <div class="reading-bar longest"><span>This mix</span><div aria-hidden="true"><b id="qBarTrial"></b></div><span id="qTrial"></span></div>
+        <p class="caption">The circle is a slice of the Bloch ball. Pure states lie on the rim. Teal dots mark the best pair. The rust dot is the middle reading. Filled dot area scales with probability. Empty dots have zero weight. Both bars run from zero to one bit.</p>
+      </div>
+    </div>
+    <div class="reading-result" aria-live="polite"><strong id="qVerdict"></strong><p id="qReason"></p></div>
+    <p id="qExplain" class="caption">The noise setting is a lower bound on the average entropy of the prepared states, in bits. Fully mixed states have one bit of entropy. The score is Holevo information, an upper bound on what one measurement can recover. The budget counts Bures angles in state space.</p>
+    <div class="resource-links">${link("review/qubit","See the derivation")}${link("proof/PathQubit.classify","Equality in Lean")}${link("proof/PathQubit.entropy_optimum","Noise theorem")}${link("case/path-capacity/2","Give it a third level")}</div>`;
+  const get=id=>area.querySelector("#"+id);
+  const angle=get("qAngle"),noise=get("qBits"),middle=get("qMiddle");
+  // Entropy in bits from a Bloch radius. Invert on the smaller eigenvalue.
+  function h(p) {
+    if (p <= 0 || p >= 1) return 0;
+    return -p*Math.log2(p) - (1-p)*Math.log2(1-p);
+  }
+  const bitString=x=>labNumber(x,5)+(Math.abs(x-1)<1e-7?" bit":" bits");
+  const cap=x=>Math.min(1,Math.max(0,x));
+  function update() {
+    const degrees=+angle.value, L=degrees*Math.PI/180, s=+noise.value, t=+middle.value/100;
+    let lo=0,hi=0.5;
+    for (let i=0;i<55;i++) {
+      const p=(lo+hi)/2;
+      if (h(p)<s) lo=p; else hi=p;
+    }
+    const p=s===0 ? 0 : (lo+hi)/2, w=2*Math.sqrt(p*(1-p));
+    const r=Math.max(w,degrees>=90 ? 0 : Math.cos(L));
+    const used=Math.acos(r), x=Math.sqrt(cap(1-r*r)), z=Math.sqrt(cap(r*r-w*w));
+    // Orthogonal pure endpoints also admit a pure midpoint on the north axis.
+    const m=r===0 ? 1 : cap(z/r);
+    const best=cap(h((1-z)/2)-s);
+    const trial=Math.min(best,cap(h((1-(1-t)*z-t*m)/2)-(1-t)*s-t*h((1-m)/2)));
+    get("qLength").textContent=labNumber(degrees)+"° · "+labNumber(L)+" radians";
+    get("qNoise").textContent=bitString(s);
+    get("qSplit").textContent=middle.value+"%";
+    for (const [input,text] of [[angle,"qLength"],[noise,"qNoise"],[middle,"qSplit"]]) {
+      input.setAttribute("aria-valuetext",get(text).textContent);
+    }
+    get("qBarBest").style.width=100*best+"%";
+    get("qBarTrial").style.width=100*trial+"%";
+    get("qBest").textContent=bitString(best);
+    get("qTrial").textContent=bitString(trial);
+    get("qArc").setAttribute("d",Array.from({length:81},(_,i)=>{
+      const a=used*(i/40-1);
+      return (i===0?"M":"L")+(100*Math.sin(a)).toFixed(3)+" "+(-100*m*Math.cos(a)).toFixed(3);
+    }).join(""));
+    get("qDots").innerHTML=[[-x,z,(1-t)/2,"sea"],[x,z,(1-t)/2,"sea"],[0,m,t,"rust"]]
+      .map(([a,b,prob,color])=>`<circle cx="${100*a}" cy="${-100*b}" r="${prob?12*Math.sqrt(prob):3}" fill="${prob?`var(--${color})`:"#fffdf7"}" stroke="${prob?"white":`var(--${color})`}" stroke-width="1.5"/>`).join("");
+    get("qDiagram").textContent="Qubit states. Each endpoint has probability "+labNumber(50*(1-t))+"%. The middle has "+middle.value+"%. The pair uses "+labNumber(used*180/Math.PI)+" degrees.";
+    get("qVerdict").textContent=s===1 ? "Every preparation is fully mixed" : degrees===0 ?
+      "All three positions give the same state" : t===0 ? "The pair reaches the ceiling" :
+      t===1 ? "Sending one state carries no information" :
+      best-trial<0.000005 ? "The loss is below the displayed precision" :
+      "Adding the middle costs "+bitString(best-trial);
+    get("qReason").textContent=s===1 || degrees===0 ? "There is no way to tell the messages apart." :
+      "The best pair uses "+labNumber(used*180/Math.PI,3)+"°. "+
+      (used<L-1e-9 ? "Its average state is already completely mixed. More length cannot improve the score." :
+      "No finite list of qubit states can beat it at the same budget and noise level.");
+  }
+  for (const input of [angle,noise,middle]) input.oninput=update;
+  area.querySelectorAll("[data-qubit]").forEach(b=>b.onclick=()=>{
+    [angle.value,noise.value,middle.value]=b.dataset.qubit.split(",");
+    update();
   });
   update();
 }
