@@ -39,6 +39,26 @@ theorem lives (hU : ContDiff ℝ ∞ w.U) (r : w.Runs f v ρ) {A m : ℝ} (r' : 
   have n2 := sq_nonneg ‖pack (f s)‖
   exact ⟨norm_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp (by linarith)), norm_eq_zero.mp (pow_eq_zero_iff two_ne_zero |>.mp (by linarith))⟩
 
+/-- **What is conserved for one solution.** The weight of the growing part minus
+    that of the shrinking part is the same at every size. -/
+theorem weight (hU : ContDiff ℝ ∞ w.U) (r : w.Runs f v ρ) (hf : Sm f) (sy : ∀ s, 0 < s → inner ℂ (pack (f s)) (pack (ρ s)) = inner ℂ (pack (ρ s)) (pack (f s))) {s t : ℝ} (s0 : 0 < s) (t0 : 0 < t) :
+    ‖pack (grow 1 f v s)‖ ^ 2 - ‖pack (grow (-1) f v s)‖ ^ 2 = ‖pack (grow 1 f v t)‖ ^ 2 - ‖pack (grow (-1) f v t)‖ ^ 2 := by
+  have e : ∀ s, 0 < s → Holds.share f v f v s = (-2 * I) * ((‖pack (grow 1 f v s)‖ ^ 2 - ‖pack (grow (-1) f v s)‖ ^ 2 : ℝ) : ℂ) := fun s s0 => by
+    obtain ⟨of, ov, -⟩ := ok_all hU r hf s0
+    obtain ⟨e1, e2⟩ := Close.parts of ov
+    simp only [Holds.share, Stays.cross]
+    rw [e1, e2]
+    generalize pack (grow 1 f v s) = X
+    generalize pack (grow (-1) f v s) = Y
+    simp only [inner_smul_left, inner_smul_right, inner_add_left, inner_add_right, inner_sub_left, inner_sub_right, map_neg, conj_I]
+    have x : inner ℂ X X = ((‖X‖ : ℝ) : ℂ) ^ 2 := inner_self_eq_norm_sq_to_K X
+    have y : inner ℂ Y Y = ((‖Y‖ : ℝ) : ℂ) ^ 2 := inner_self_eq_norm_sq_to_K Y
+    rw [ofReal_sub, ofReal_pow, ofReal_pow]
+    linear_combination (-2 * I) * x + 2 * I * y
+  have h := product r r sy s0 t0
+  rw [e s s0, e t t0] at h
+  exact_mod_cast mul_left_cancel₀ (by simp : (-2 * I : ℂ) ≠ 0) h
+
 variable [CompleteSpace V]
 
 /-- **Every solution, as a whole, comes as close as one likes to waves with fixed
@@ -139,6 +159,7 @@ theorem one_time (F : Fair w C a b e) (r : w.Runs f v ρ) (hf : Sm f) {A m : ℝ
 
 #print axioms dies
 #print axioms lives
+#print axioms weight
 #print axioms whole
 #print axioms limit
 #print axioms one_time

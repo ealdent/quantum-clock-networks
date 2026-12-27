@@ -150,8 +150,8 @@ EXPECTED = {
     "waves/Inside.lean": 3,
     "waves/Settled.lean": 3,
     "waves/Fairly.lean": 4,
-    "waves/Outcome.lean": 5,
-    "waves/Six.lean": 7,
+    "waves/Outcome.lean": 6,
+    "waves/Six.lean": 8,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {

@@ -37,6 +37,18 @@ theorem one_time (F : Fair w C a b e) (hD : Gentle D d p) (r : Solves w D Ψ Ψ'
       Tendsto (fun s => ‖pack (grow ε (amp w Ψ) (mom w Ψ Ψ') s)‖ ^ 2) atTop (𝓝 (θ 1).re) :=
   Outcome.one_time F (Equation.runs hD.smooth.cont r) (amp_smooth hΨ) (mild hD r hΨ m0 m1 m2) hε
 
+/-- **The state that turns is not empty.** If the growing part outweighs the
+    shrinking part at one size, then the final state θ of the matter has at least
+    the difference as its weight. -/
+theorem full (F : Fair w C a b e) (hD : Gentle D d p) (sD : ∀ s x, (D s x : V →ₗ[ℂ] V).IsSymmetric) (r : Solves w D Ψ Ψ') (hΨ : Sm Ψ) (m0 : 1 < m) (m1 : m ≤ w.q + p) (m2 : m ≤ w.q + 2) :
+    ∃ θ : (V →L[ℂ] V) →L[ℂ] ℂ,
+      (∀ δ : ℝ, 0 < δ → ∃ S : ℝ, 1 ≤ S ∧ ∀ s, S ≤ s → ∀ M, ‖Clocked.matter (pack (grow 1 (amp w Ψ) (mom w Ψ Ψ') s)) M - θ (Clocked.later w.H (Clock.time w.k w.q s) M)‖ ≤ δ * ‖M‖) ∧
+      ∀ s, 0 < s → ‖pack (grow 1 (amp w Ψ) (mom w Ψ Ψ') s)‖ ^ 2 - ‖pack (grow (-1) (amp w Ψ) (mom w Ψ Ψ') s)‖ ^ 2 ≤ (θ 1).re := by
+  obtain ⟨θ, h1, -, h3⟩ := one_time F hD r hΨ m0 m1 m2 (ε := 1) (by norm_num)
+  refine ⟨θ, by simpa only [one_mul] using h1, fun s s0 => ge_of_tendsto h3 ((eventually_gt_atTop 0).mono fun t t0 => ?_)⟩
+  rw [Outcome.weight F.smooth (Equation.runs hD.smooth.cont r) (amp_smooth hΨ) (fun _ h => Universe.rest_sym hD.smooth.cont sD r r h) s0 t0]
+  linarith [sq_nonneg ‖pack (grow (-1) (amp w Ψ) (mom w Ψ Ψ') t)‖]
+
 end general
 
 /-! ## A universe like ours, with waves of any strength -/
@@ -123,6 +135,7 @@ theorem six_lives (l0 : 0 ≤ l) (h : (a, b, c) ∈ kinds) (m0 : 0 < m) (hG : Ge
 #print axioms lives
 #print axioms whole
 #print axioms one_time
+#print axioms full
 #print axioms bent_fair
 #print axioms six_whole
 #print axioms six_lives
