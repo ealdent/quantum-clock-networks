@@ -563,9 +563,76 @@ def energy_and_signal_labs(page):
     print("PASS: size evolution, shared and independent flips, three-signal capacity", flush=True)
 
 
+def kept_lab(page):
+    """Check postselection from the physical failure matrix and the two endpoint probabilities."""
+    find = page.locator
+    url = page.url.split("#")[0]
+    page.goto(url+"#case/path-capacity/23")
+    find(".reading-lab a[href='#case/path-capacity/31']").click()
+    expect(find("#keepPure")).to_have_text("78.8464%")
+    expect(find("#keepMixed")).to_have_text("80.7131%")
+    expect(find("#keepDecision")).to_contain_text("Only the mixed qubit")
+    def physical(l,q,mixed):
+        if l==0:
+            return .5
+        def trial(x):
+            # The two candidate signals share the same diagonal at both dates.
+            # Test the determinant of M - q*(rho_start+rho_end)/2 before
+            # taking the two Born probabilities from the phase measurement.
+            c = l/(2*x)
+            p = .5 if mixed else 2*c*c/(1+math.sqrt(max(0,1-4*c*c)))
+            a,b = c,c*cmath.exp(2j*x)
+            residual = p*(1-p)*(1-q)**2 - (q*abs(a+b)/2)**2
+            m = 1j*cmath.exp(-1j*x)
+            yes = .5+(m*a).real
+            no = .5-(m*b).real
+            return residual,(yes+no)/2
+        lo,hi = l,math.pi/2
+        for _ in range(55):
+            x = (lo+hi)/2
+            if trial(x)[0]<0:
+                lo=x
+            else:
+                hi=x
+        det,score = trial(hi)
+        assert det>=-1e-14
+        if hi>l+1e-6:
+            assert trial(hi-1e-6)[0]<0
+        return score
+    def check(l,q):
+        assert abs(float(find("#keepQ").inner_text().rstrip("%"))-100*q)<.000051
+        a,b = [physical(l,q,mixed) for mixed in (False,True)]
+        for i,(name,val) in enumerate([("Pure",a),("Mixed",b)]):
+            actual = float(find("#keep"+name).inner_text().rstrip("%"))
+            assert abs(actual-100*val)<.000051,(l,q,name,actual,val)
+            dot = find(".orbit-chart circle").nth(i)
+            assert abs(float(dot.get_attribute("cx"))-(43+650*(q-.5)))<1e-6
+            assert abs(float(dot.get_attribute("cy"))-(174-316*(val-.5)))<1e-6
+        assert a<=b+1e-12
+        label = "Both" if a>=.8-1e-12 else "Only the mixed qubit" if b>=.8-1e-12 else "Neither"
+        expect(find("#keepDecision")).to_contain_text(label)
+    for key,q in [("all",1),("four",.8),("two",2/3),("eight",8/11),("full",2-math.sqrt(2))]:
+        find(f'[data-kept="{key}"]').click()
+        check(math.pi/4,q)
+    for l,q in [(0,.8),(.2,.51),(.54,.84),(.831,.81),(1.27,.95),(1.41,1),(math.pi/2,.5)]:
+        find("#keepLength").fill(str(l))
+        find("#keepFraction").fill(str(q))
+        check(l,q)
+    find('[data-kept="reset"]').click()
+    check(math.pi/4,.8)
+    find(".reading-lab details summary").click()
+    for width in (320,390,820,990,1440):
+        page.set_viewport_size({"width":width,"height":900})
+        assert find(".reading-lab").evaluate("el=>el.scrollWidth<=el.clientWidth+1"),width
+    find(".reading-lab a[href='#review/kept']").click()
+    expect(find(".manuscript math").first).to_be_visible()
+    find(".manuscript a[href='#proof/ChosenDate.classification']").first.click()
+    expect(find("#detail h1")).to_have_text("ChosenDate.classification")
+    print("PASS: conditional guessing, two physical failure matrices, sender threshold and equality proof", flush=True)
+
+
 def date_bit_lab(page):
     """Compute both probabilities directly from two kets and a two-outcome measurement."""
-    import cmath
     find = page.locator
     url = page.url.split("#")[0]
     page.goto(url+"#overview")
@@ -906,6 +973,7 @@ def reading_studies(page):
     orbit_lab(page)
     stationary_lab(page)
     date_bit_lab(page)
+    kept_lab(page)
     page.goto(url+"#note/signal-information/README.md")
     expect(find("#detail .module-scope")).to_contain_text("three states")
     print(f"PASS: {len(groups)} study pages, three-reading thresholds and source correction", flush=True)

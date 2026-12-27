@@ -13,6 +13,7 @@ const readingLabs = {
   "case/path-capacity/17": stationaryLab,
   "case/path-capacity/20": selectionLab,
   "case/path-capacity/23": dateBitLab,
+  "case/path-capacity/31": keptLab,
   "case/path-capacity/5": area=>qubitLab(area,false),
   "case/path-capacity/6": area=>qubitLab(area,true),
   "case/programmable-measurements/5": detectorLab,
@@ -243,14 +244,16 @@ function signalsLab(area) {
   update();
 }
 
-function orbitChart(svg,L,sender,partner,target=null) {
+function orbitChart(svg,L,sender,partner,target=null,retention=false) {
   const bit=target!==null;
   const lower=bit ? .5 : 0;
   const a=sender(L), b=partner(L);
-  const x=l=>43+325*l/(Math.PI/2), y=i=>174-158*(i-lower)/(1-lower);
+  const left=retention ? .5 : 0, span=retention ? .5 : Math.PI/2;
+  const labels=retention?["50","62.5","75","87.5","100"]:["0","π/8","π/4","3π/8","π/2"];
+  const x=l=>43+325*(l-left)/span, y=i=>174-158*(i-lower)/(1-lower);
   const ticks=bit?[.5,.625,.75,.875,1]:[0,.25,.5,.75,1];
   const path=f=>Array.from({length:101},(_,i)=>{
-    const l=i*(Math.PI/2)/100;
+    const l=left+i*span/100;
     return (i?"L":"M")+x(l).toFixed(3)+" "+y(f(l)).toFixed(3);
   }).join("");
   svg.innerHTML=`
@@ -259,7 +262,7 @@ function orbitChart(svg,L,sender,partner,target=null) {
         <text x="36" y="${y(v)+4}">${bit?labNumber(100*v,1):v}</text>`).join("")}
     </g>
     <g fill="currentColor" font-size="13" text-anchor="middle">
-      ${["0","π/8","π/4","3π/8","π/2"].map((t,i)=>`<text x="${x(i*Math.PI/8)}" y="198">${t}</text>`).join("")}
+      ${labels.map((t,i)=>`<text x="${x(left+i*span/4)}" y="198">${t}</text>`).join("")}
     </g>
     <path d="M${x(L)} 16V174" stroke="currentColor" stroke-dasharray="3 3"/>
     <path d="${path(sender)}" fill="none" stroke="var(--rust)" stroke-width="2.6"/>
@@ -268,6 +271,102 @@ function orbitChart(svg,L,sender,partner,target=null) {
       <path d="M${x(L)-4} ${y(target)}l4 -4 4 4 -4 4Z" fill="var(--deep)"/>`:""}
     <circle cx="${x(L)}" cy="${y(a)}" r="6.4" stroke="var(--panel)" fill="var(--rust)"/>
     <circle cx="${x(L)}" cy="${y(b)}" r="4.2" stroke="var(--panel)" fill="var(--sea)"/>`;
+}
+
+// At each L and required retention fraction q, choose the least allowed half-gap.
+// The two admissibility tests coincide at full retention and below the sender threshold.
+function retainedOptima(L,q) {
+  const stop=Math.PI/2, full=1/(1+Math.cos(L));
+  let pure=L, mixed=L;
+  if (L>0 && q>full) {
+    pure=Math.acos(Math.max(0,Math.min(1,1/q-1)));
+    let a=L,b=stop;
+    for(let i=0;i<54;++i){
+      const x=(a+b)/2;
+      if(q*(1+(L/x)*Math.cos(x))>1) a=x;
+      else b=x;
+    }
+    mixed=b;
+    if(q===1) pure=mixed=stop;
+  }
+  const score=x=>L===0 ? .5 : .5+.5*(L/x)*Math.sin(x);
+  return {full,pure,mixed,anyPure:score(pure),qubit:score(mixed)};
+}
+
+function keptLab(area) {
+  area.innerHTML=`<p class="kicker">Count the failures · One guess per successful preparation</p>
+    <h2 id="keepTitle">What if you only get to guess sometimes?</h2>
+    <p>Someone reports getting 80% right. They also tell you how often the clock failed to give a reading. Could measuring a partner in a stationary pair explain both numbers?</p>
+    <p>We compare two clocks under the same rule. When all attempts are included, each clock must have its initial energy populations, with no coherence between different energies. The receiver sees only the successful signals.</p>
+    <div class="reading-controls">
+      <label>Maximum motion <output id="keepL" for="keepLength"></output>
+        <input type="range" id="keepLength" min="0" max="${Math.PI/2}" step="any" value="${Math.PI/4}"></label>
+      <label>Fraction of attempts kept <output id="keepQ" for="keepFraction"></output>
+        <input type="range" id="keepFraction" min="0.5" max="1" step="any" value="0.8"></label>
+    </div>
+    <div class="reading-actions orbit-presets">
+      <button type="button" data-kept="all">Keep all</button>
+      <button type="button" data-kept="four">4 of 5</button>
+      <button type="button" data-kept="eight">8 of 11</button>
+      <button type="button" data-kept="two">2 of 3</button>
+      <button type="button" data-kept="full">Match sender</button>
+      <button type="button" data-kept="reset">Reset to π/4</button>
+    </div>
+    <p>Best chance of a correct guess among the readings kept</p>
+    <div class="orbit-key">
+      <div>Pure clock · any finite size<strong id="keepPure"></strong></div>
+      <div>Two levels · mixing allowed<strong id="keepMixed"></strong></div>
+    </div>
+    <svg class="orbit-chart" viewBox="0 0 384 209" role="img" aria-labelledby="keepChartCaption"></svg>
+    <p class="caption" id="keepChartCaption">The horizontal axis shows the percentage of attempts kept. Height gives the percentage of guesses correct. The dotted line marks 80%. Keeping less than half gives the same limits as keeping half.</p>
+    <div class="reading-result" aria-live="polite"><strong id="keepDecision"></strong>
+      <p id="keepCount"></p><p id="keepBoundary"></p></div>
+    <details><summary>What changes in the two clocks?</summary>
+      <p id="keepDesign"></p>
+      <p>Each clock uses one fixed evolution law. The budget measures how far the signal actually moves. For a mixed clock this can be smaller than the energy spread would suggest.</p>
+    </details>
+    <p class="caption">The preparation can fail before a guess. The receiver must answer on every signal received. The two labels are equally common among successes. These are exact probability limits, subject to rounding here. The optimum with more than two levels and mixed signals remains open here for intermediate rates.</p>
+    <div class="resource-links">${link("review/kept","Read the argument")}${link("case/path-capacity/23","Count every trial")}${link("proof/ChosenDate.classification","Which pure clocks tie?")}${link("proof/MixedDate.Fit.maximum","Mixed qubit theorem")}${link("proof/MixedDate.quarter","Exact 8/11 example")}</div>`;
+  const get=id=>area.querySelector("#"+id), l=get("keepLength"), r=get("keepFraction");
+  const settings={all:1,four:.8,eight:8/11,two:2/3}, pct=z=>labNumber(100*z,4)+"%";
+  const angle=()=>Math.abs(+l.value-Math.PI/2)<1e-12?Math.PI/2:+l.value;
+  function draw(){
+    const L=angle(), q=+r.value;
+    const {full,pure,mixed,anyPure,qubit}=retainedOptima(L,q);
+    get("keepL").textContent=(Math.abs(L-Math.PI/4)<1e-12?"π/4":L===Math.PI/2?"π/2":labNumber(L,5))+
+      (L===1?" radian":" radians");
+    get("keepQ").textContent=pct(q);
+    l.setAttribute("aria-valuetext",get("keepL").textContent);
+    r.setAttribute("aria-valuetext",pct(q));
+    for(const k of area.querySelectorAll("[data-kept]:not([data-kept=reset])")){
+      const v=k.dataset.kept==="full"?full:settings[k.dataset.kept];
+      k.setAttribute("aria-pressed",Math.abs(q-v)<1e-12);
+    }
+    get("keepPure").textContent=pct(anyPure);
+    get("keepMixed").textContent=pct(qubit);
+    orbitChart(area.querySelector("svg"),q,g=>retainedOptima(L,g).anyPure,g=>retainedOptima(L,g).qubit,.8,true);
+    get("keepDecision").textContent=anyPure>=.8-1e-12?"Both can reach 80%":
+      qubit>=.8-1e-12?"Only the mixed qubit model reaches 80%":"Neither model can reach 80%";
+    get("keepCount").textContent="Per 100 attempts on average, you get "+labNumber(100*q,2)+
+      " guesses. At the two optima that gives "+labNumber(100*q*anyPure,2)+" correct answers with a pure clock or "+
+      labNumber(100*q*qubit,2)+" when mixing is allowed.";
+    get("keepBoundary").textContent=L===0?"With no motion the two labels are indistinguishable.":
+      L===Math.PI/2?"Both can reach 100% without any failures.":
+      "Either can match the sender’s "+pct(.5+.5*Math.sin(L))+" if it keeps at most "+pct(full)+" of attempts.";
+    const p=pure>0 ? .5*(1-Math.sqrt(Math.max(0,1-(L/pure)**2))):0;
+    get("keepDesign").textContent=L===0?"Use a constant state.": "The pure clock rotates through "+
+      labNumber(2*pure,5)+" radians with populations "+pct(p)+" and "+pct(1-p)+
+      ". The best qubit rotates through "+labNumber(2*mixed,5)+" radians with equal populations and "+
+      pct(L/mixed)+" of the maximum possible coherence.";
+  }
+  for(const k of area.querySelectorAll("[data-kept]")) k.onclick=()=>{
+    const id=k.dataset.kept;
+    if(id==="reset"){l.value=Math.PI/4;r.value=.8;}
+    else r.value=id==="full"?1/(1+Math.cos(angle())):settings[id];
+    draw();
+  };
+  l.oninput=r.oninput=draw;
+  draw();
 }
 
 function dateBitLab(area) {
@@ -299,7 +398,7 @@ function dateBitLab(area) {
       <p>Both give the start and end with equal chance. At a positive budget up to π/2, every stationary optimum must use these two dates, even if more dates were allowed. This fixes the dates without specifying all optimal devices.</p>
     </details>
     <p class="caption">Each decision uses a single system. The limits allow mixed signals and any finite dimension. The partner model assumes additive energy, one fixed evolution law and no operation on the signal. An observed percentage from a finite sample has statistical uncertainty.</p>
-    <div class="resource-links">${link("review/datebit","How the experiment works")}${link("proof/DateBit.angular_maximum","Stationary optimum")}${link("proof/DateBit.sender_maximum","Sender optimum")}${link("proof/DateBit.Orbit.exact","Why two dates?")}${link("case/path-capacity/17","Compare bits over many runs")}${link("case/path-capacity/20","See how failures can mislead")}</div>`;
+    <div class="resource-links">${link("review/datebit","How the experiment works")}${link("proof/DateBit.angular_maximum","Stationary optimum")}${link("proof/DateBit.sender_maximum","Sender optimum")}${link("proof/DateBit.Orbit.exact","Why two dates?")}${link("case/path-capacity/17","Compare bits over many runs")}${link("case/path-capacity/31","What if some attempts fail?")}</div>`;
   const get=id=>area.querySelector("#"+id), angle=get("bitLength"), target=get("bitTarget");
   const settings={example:[Math.PI/4,80],edge:[Math.PI/4,75],above:[Math.PI/4,90],end:[Math.PI/2,100]};
   const sender=l=>(1+Math.sin(l))/2, partner=l=>.5+l/Math.PI;

@@ -6,6 +6,8 @@
 
 This is a test of two ways a record could arise. It takes many trials to estimate a success probability, but each decision uses just **one** signal. A success rate reliably above 75% at the stated budget would exclude the stationary partner model. A single correct guess would not. The separate [information theorem](STATIONARY_ORBIT.md) concerns how many bits a code can carry over many uses and assumes pure signals.
 
+**If some attempts go missing, the answer changes.** With the same motion limit and only four attempts in five kept, a mixed qubit can reach 80% even from a stationary source. [Change the fraction](../../explainer/index.html#case/path-capacity/31) or read the [sharp bounds with failures](KEPT_READINGS.md).
+
 ## What both teams get to do
 
 In the sender experiment someone chooses a time and supplies the state corresponding to that time. In the partner experiment a reader touches only the partner of the signal in a stationary joint state. A reported time must be accompanied by the required signal state with the correct probability. The reader can use a phase reference. They must count every outcome and cannot apply a correction to the signal. In both experiments the person answering the question gets only the signal and may make any measurement.
@@ -154,4 +156,4 @@ The sender formula follows from established results. [Fuchs and van de Graaf, Th
 
 **Candidate contribution.** The second curve, especially its upper bound for arbitrary finite mixed clocks at fixed *actual* length and the rigidity of the two date laws, is the part to compare with prior work. The half-turn qubit and the general idea of guessing a date are established ingredients. A targeted search cannot establish priority.
 
-**What could fool the test?** Incorrect calibration of the length, a side channel giving the answer, a different dynamics for each label, or [leaving unsuccessful readings out of the log](../../explainer/index.html#case/path-capacity/20) all change the question. A real experiment needs an uncertainty bound on the scores and the motion budget. The exact theorem does not settle those calibration problems. The test already presupposes the possible dates, the evolution law and the order of the operations. Beating a particular stationary model would not demonstrate that a measurement created time.
+**What could fool the test?** Incorrect calibration of the length, a side channel giving the answer, a different dynamics for each label, or [leaving unsuccessful readings out of the log](../../explainer/index.html#case/path-capacity/31) all change the question. A real experiment needs an uncertainty bound on the scores and the motion budget. The exact theorem does not settle those calibration problems. The test already presupposes the possible dates, the evolution law and the order of the operations. Beating a particular stationary model would not demonstrate that a measurement created time.

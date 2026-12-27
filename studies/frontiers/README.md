@@ -6,6 +6,8 @@ A clock bit can make **one ordering identifiable** in a stationary system. This 
 
 **[Start or end?](../../explainer/index.html#case/path-capacity/23)** At half the motion needed to reach an orthogonal state, the best sender lets you guess a fair bit about the date with 85.36% success. Measuring only a partner in a stationary pair tops out at 75%, even with mixed signals and arbitrary finite dimension. [The proof](DATE_BIT.md) bounds the actual motion and shows why a stationary optimum has to use the two endpoints. This test assumes a clock law and keeps every outcome.
 
+**[How many attempts reached the log?](../../explainer/index.html#case/path-capacity/31)** At the same motion budget, keeping 80% of attempts and guessing 80% of those right is possible with a stationary mixed qubit source. Every pure clock with the [specified initial marginal](KEPT_READINGS.md) falls short. This identifies a concrete limitation of a test based on successful readings alone.
+
 **Does one time work for several energies?** In a model that uses volume to read a quantum field, [one measurement on two copies](SIZE_TIME.md) detects the failure of every common-time fit in a precise range. Below that range a frozen state can give a misleading success.
 
 **How much does one clock tell us?** [Three dates on a clock with a fixed Hamiltonian](ORBIT.md) exceed one bit of Holevo information at 1.5 radians of motion. This beats every two-level path and every pair of signals. The sender supplies the dates. If the dates have to come from [reading one part of a stationary pair](STATIONARY_ORBIT.md), the exact limit at the same cost is about 0.93547 bits in every dimension from two up. [Change the duration](../../explainer/index.html#case/path-capacity/11) or [count the hidden failures](../../explainer/index.html#case/path-capacity/20).
@@ -83,7 +85,7 @@ The extensions add **1486 results in 273 modules**, checked by incremental impor
 | Extension | Results | What was added |
 | --- | ---: | --- |
 | [Clock records](READERS.md) and [memory](BINARY.md) | 178 | The archive limit, paired-state construction, cost of leaving the sector, location of a bit and optimal binary repair |
-| [Signals along a path](PATHS.md) and [qubit bounds](QUBIT.md) | 886 | Finite and continuous equivalence, exact qubit optimum, three-level advantage, conditional finite support, [stationary optimum and selection costs](STATIONARY_ORBIT.md), [one-bit decision curves](DATE_BIT.md) |
+| [Signals along a path](PATHS.md) and [qubit bounds](QUBIT.md) | 886 | Finite and continuous equivalence, exact qubit optimum, three-level advantage, conditional finite support, [stationary optimum and selection costs](STATIONARY_ORBIT.md), [one-bit decision curves](DATE_BIT.md), [optimal retention and pure equality cases](KEPT_READINGS.md) |
 | [Reading order](FRAME_ORDER.md) and [shared time](SIZE_TIME.md) | 202 | Sharp noise margins, two-qubit spacing and optimal conserving tests of a shared time in a model of expansion |
 | [Detector programs](PROGRAMMING.md) | 72 | Changing ranks, finite mixtures and the exact distance of a three-outcome qubit test |
 | [Signal ensembles](SIGNAL_PRIORITY.md) and [mixed states](MIXED.md) | 148 | Realizations, strict and weak changes, the aligned-phase test and mixed-state bounds |

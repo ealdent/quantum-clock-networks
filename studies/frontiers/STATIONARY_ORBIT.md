@@ -6,6 +6,8 @@
 
 **What if I only get one guess?** The [binary decision experiment](DATE_BIT.md) gives exact scores for a single signal, including noisy clocks. At half the angular cost of orthogonal signals a sender reaches 85.36% and the stationary partner limit is 75%.
 
+**What if the preparation can fail?** [Keep four out of five attempts](KEPT_READINGS.md) and the same binary decision can reach 80% with a mixed qubit. The fraction needed for one particular ensemble and the best score after optimizing over clocks are different quantities.
+
 ## Who supplies the date?
 
 Imagine receiving the same small system over and over. On each run someone asks how much you can tell about the date from its state. You never get the label itself. The two possible ways to generate the data are physically different.

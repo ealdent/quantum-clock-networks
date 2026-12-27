@@ -35,7 +35,7 @@ function photoExperiment() {
 const reviewLabels = {
   review:"Findings", clocks:"Clocks", signals:"Signals", mixed:"Noisy signals", programming:"Detector proof",
   frames:"Which reading came first?", readers:"Two readers", binary:"Recording a bit",
-  datebit:"One fair question", qubit:"One qubit", orbit:"One Hamiltonian", stationary:"Who supplies the date?",
+  datebit:"One fair question", kept:"Missing readings", qubit:"One qubit", orbit:"One Hamiltonian", stationary:"Who supplies the date?",
   size:"A common time", paths:"Choosing signals", problems:"Earlier problems", passage:"Passage test", contact:"Shared link",
   relay:"Fresh questions", pairing:"Independent sources", return:"Read again",
   carrier:"Source memory", links:"Two-bit test", pulses:"Reversible switches", visibility:"Which clocks work?",
@@ -229,7 +229,8 @@ function inquiryMap() {
     <p><strong>${link("emergence/743","Can a clock make the order permanent?")}</strong> Try writing two copies of an early or late reading. Undo one, then both. A new test separates a preassigned order from a reversible record, with a ${link("emergence/747","stationary counterexample")} to a stronger claim about the origin of time. Then ${link("emergence/748","try a local command")} with no external schedule.</p>
     <div class="scope"><h3>What appears new here?</h3>
     <ul>
-      <li>${link("case/path-capacity/23","Can you tell the start from the end?")} At π/4 of motion the best single guess is right 85.36% of the time for a sender choosing the date. A stationary partner tops out at 75%, ${link("review/datebit","even with mixed states")}. For ${link("case/path-capacity/17","information over many runs")}, the ${link("review/stationary","pure orbit optimum")} also depends on who supplies the date. ${link("case/path-capacity/20","Try leaving out failures.")}</li>
+      <li>${link("case/path-capacity/23","Can you tell the start from the end?")} At π/4 of motion the best single guess is right 85.36% of the time for a sender choosing the date. With every attempt counted a stationary partner tops out at 75%, ${link("review/datebit","even with mixed states")}. ${link("case/path-capacity/31","Keep only four out of five?")} A mixed qubit can then reach 80% under a calibration that excludes every pure clock.</li>
+      <li>For ${link("case/path-capacity/17","information over many runs")}, the ${link("review/stationary","pure orbit optimum")} also depends on who supplies the date. ${link("case/path-capacity/20","Try leaving out failures.")}</li>
       <li>${link("review/size","Can three energies share a time?")} A wave equation with no external time can give different answers depending on the background. ${link("case/time-gauge/26","One fixed measurement")} can expose a failure even if the proposed clock can run at any rate. ${link("case/time-gauge/30","Compare a shared coin with two independent coins.")}</li>
       <li>${link("case/time-gauge/1","Which reading was in the middle?")} For a short stretch of a common evolution law, the interactions between two fixed parts can reveal the order of undated readings. This uses information about their transformations that a lone clock display does not give.</li>
       <li>${link("case/programmable-measurements/1","One detector, many settings.")} The dimension needed to store a measurement setting grows with a sharp exponent. For a binary projection it is the product of the two ranks. ${link("case/programmable-measurements/5","Vary the number of labels")} or ${link("case/programmable-measurements/6","try the trine test")}.</li>
@@ -261,7 +262,7 @@ const crossLinks = {
   "jt-capacity":["jt-classical","curve-information","dimension"],
   "curve-information":["jt-capacity","time","direction","path-capacity"],
   "clock-record-time":["clock-emergence","internal-observer","observer-arrow","time"],
-  "path-capacity":["review/datebit","review/stationary","review/orbit","review/qubit","review/paths","curve-information","dimension","time","signal-information"],
+  "path-capacity":["review/datebit","review/kept","review/stationary","review/orbit","review/qubit","review/paths","curve-information","dimension","time","signal-information"],
   "time-gauge":["review/size","review/frames","clock-record-time","clock-emergence","jt-clock-review","time"],
   "programmable-measurements":["review/programming","review/problems","dimension"],
   "signal-information":["review/signals","review/mixed","curve-information","path-capacity"]
