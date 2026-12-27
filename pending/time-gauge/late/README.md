@@ -1,0 +1,108 @@
+# Does the first correction to Schrödinger's equation grow without end?
+
+27 December 2026 · Research notes · Unreviewed, with Lean checks
+
+**No, not for the amplitude of a wave. The logarithm that papers on inflation find in this correction appears because they use another variable, the amplitude times the size of the universe, and drop terms that are as large as those they keep. In the amplitude itself the correction stops for every start. For the usual start it is exactly −3/4 at all times.** The papers read for this study leave the logarithm open. One of them says that it "jeopardizes the validity of perturbation theory" ([arXiv:2011.06426](https://arxiv.org/abs/2011.06426)).
+
+- **Why this matters for time.** Time in these studies comes out of the constraint as a first approximation, with corrections. If the first correction grew without end, the approximation would fail at late times, and Schrödinger's equation with it.
+- **What is proved.** In the usual variable the correction grows like $-2\log(-\eta)$ for every start. In the amplitude it has a limit for every start. The two calculations differ in one place only, the energy that is squared.
+- **What this is not.** The value −3/4 is not a prediction for the sky. General relativity has more terms of the same order, and they are left out here as in the papers.
+
+This holds within a model. See [Limits](#limits).
+
+Part of [Which part of a quantum clock fixes the history?](../README.md)
+
+## The question
+
+During inflation the universe expands at a constant rate $H_0$, driven by the energy of empty space. A wave with wave number $k$ is stretched, and at late times its amplitude $h$ stops changing. What is left are the seeds of galaxies in the usual account.
+
+The constraint for the size $a=e^\alpha$ and one wave is
+
+$$\Bigl[-\frac\kappa2p_\alpha^2+U(\alpha)+\text{energy of the wave}\Bigr]\Psi=0,$$
+
+up to factors that depend on the size. The small number $\kappa$ measures the strength of gravity. For $\kappa\to0$ this gives Schrödinger's equation for the wave, with the conformal time $\eta=-1/(H_0a)$, which goes from $-\infty$ up to zero. The next order adds one term:
+
+$$i\,\partial_\eta\psi=E\,\psi-\kappa\,\frac{H_0^2\eta^4}{2}\,E^2\,\psi .$$
+
+$E$ is the energy of the wave. **The new term is the square of that energy.** It is there because the size is a quantum variable too and reacts to the wave. The question is what it does to the mean square of $h$ as $\eta\to0$.
+
+## Where the logarithm comes from
+
+Most papers do not use $h$. They use $v=ah$, for which the wave is a spring of changing strength:
+
+$$E_v=\tfrac12\bigl(p_v^2+(k^2-2/\eta^2)\,v^2\bigr).$$
+
+For a given history of the size this is only another way to write the same thing. **For a quantum size it is not.** The size is now part of the variable, so its momentum changes with it. With $v$ in place of $h$, $p_\alpha$ becomes $p_\alpha+v\,p_v$ plus a term with $v^2$. The square of this has terms of fourth order in the wave. They have the same factor $\kappa$ as $E^2$, which is also of fourth order. The usual calculation keeps $E_v^2$ and drops the others. The authors say that the terms that they neglect "include terms of quartic order", and the first of the papers with this variable notes that a "more fundamental quantization" has to "complete" the change of variables for the background as well ([arXiv:1511.05545](https://arxiv.org/abs/1511.05545)).
+
+With all terms kept, what is squared is the energy of the wave itself:
+
+$$E_h=\tfrac12\Bigl(\eta^2H_0^2\,p_h^2+\frac{k^2}{\eta^2H_0^2}\,h^2\Bigr).$$
+
+For the bell-shaped state of the wave the two are different ([Calm](Calm.lean) `differs`). The part of $E_v$ with $v^2$ is that of $E_h$ times $-1/\eta^2$, which grows without end at late times. Its square brings in the logarithm.
+
+## The results
+
+The state is a bell-shaped curve with a small correction of second and fourth order in the wave, as in the papers. The units are $k=1$ and $H_0=1$. The correction to the mean square of the wave is given relative to its uncorrected value, in units of $\kappa H_0^2/k^3$.
+
+> **The usual variable.** For any solution of the usual equations, correction $+\,2\log(-\eta)$ has a limit as $\eta\to0$. So the correction itself has no bound, whatever it is at the start ([Logarithm](Logarithm.lean) `grows`, `no_bound`).
+
+> **The amplitude.** For any solution of the equations for the amplitude, the correction has a limit ([Calm](Calm.lean) `stops`).
+
+> **The variable is not to blame if nothing is dropped.** If the energy of the wave itself is squared, the equations in $v$ are those in $h$ in other letters, and the correction is the same number at every time (`same`).
+
+> **The usual start.** One solution does not swing in the far past. It can be written out, and its correction is exactly $-\tfrac34$ at every time (`explicit`, `steady`).
+
+| Size since the start | Usual variable, three starts | Amplitude, three starts |
+|---|---|---|
+| 10 | 4.91, 3.26, 7.27 | 0.867, −0.786, 3.232 |
+| 100 | 9.55, 7.89, 11.91 | 0.868, −0.784, 3.232 |
+| 1000 | 14.15, 12.50, 16.52 | 0.868, −0.784, 3.232 |
+| 10000 | 18.76, 17.10, 21.12 | 0.868, −0.784, 3.232 |
+
+The numbers are from [check.py](check.py). It also derives both sets of equations in exact arithmetic and confirms that the formula in print solves the usual ones. So the calculation in print is right for its equations. What fails is the step before them.
+
+## Beyond the first correction
+
+The [waves](../waves/README.md) study treats the same kind of constraint without an expansion, for matter and any finite number of oscillators that are frozen in this way. There the whole solution settles, with an error that falls like $s^{-1/3}$, where $s$ is the square root of the volume ([Universe](../waves/Universe.lean) `ours_whole`). In the state that it settles to, the weight of each amplitude never changes. So the probabilities for the amplitude settle, and no logarithm can add up in them at any order.
+
+## What this says about time
+
+1. **A reason for doubt is gone.** The papers on inflation gave the logarithm as a reason why the emergence of Schrödinger's equation may fail at late times. In the amplitude the first correction does not grow.
+2. **Which variables are held fixed matters.** "The size is the clock" is only a complete statement if one also says what is kept fixed while the size changes. Here, keeping $h$ fixed gives a clean time, and a careless use of $v$ gives an error that looks like a failure of time.
+
+## Limits
+
+- **A free wave.** For a field without mass, on a space that is taken to be the same everywhere, the constraint with $h$ has no further terms. For gravitational waves general relativity has further terms of third and fourth order in $h$. They are of the same order as $E^2$, and nobody has included them. So the complete correction for gravitational waves is not known, and it could contain a logarithm from another source.
+- **One wave at a time.** The square of the energy also ties different waves to each other. Those terms are left out here, as in the papers. The [forever](../forever/README.md) study keeps them in another model.
+- **The start is formal.** Far in the past the correction is not small compared with the wave's own energy. The start without swings is chosen as in the literature.
+- **An exact constant rate.** Real inflation slows down and ends.
+- **Nothing that can be seen.** With the known bounds on inflation, $\kappa H_0^2$ is about $10^{-10}$ or smaller.
+
+## Prior work
+
+| Source | What it has | Relation |
+|---|---|---|
+| Kiefer and Krämer 2012, [arXiv:1103.4967](https://arxiv.org/abs/1103.4967), and Bini, Esposito, Kiefer, Krämer and Pessina 2013, [arXiv:1303.0531](https://arxiv.org/abs/1303.0531) | The same correction in the amplitude of a field, with the same energy squared. The term of fourth order is dropped, and the correction is assumed to vanish at late times. | **The nearest work.** There is no logarithm in it. It does not say so, because the logarithm was found later. |
+| Brizuela, Kiefer and Krämer 2016, [arXiv:1511.05545](https://arxiv.org/abs/1511.05545) | The change to $v$. A more fundamental quantization would need "to complete the above-mentioned canonical transformation to the background degrees of freedom by correcting them with quadratic terms in the perturbations". | Names the step that is missing. It says that the Hamiltonian stays the same, which holds up to second order in the wave. It finds a "freezing" and no logarithm, after taking out the imaginary terms of its equation. The 2021 paper puts them back. |
+| Chataignier and Krämer 2021, [arXiv:2011.06426](https://arxiv.org/abs/2011.06426) | The full first correction in $v$, equation 158, with the term of fourth order. It "diverges" at late times. | The calculation that is repeated here. |
+| Brizuela and Muniain 2019, [arXiv:1901.08391](https://arxiv.org/abs/1901.08391) | A "logarithmic term, which slowly diverges", by another method. | Same variable $v$. |
+| Chataignier, Kiefer and Moniz 2023, [arXiv:2306.14948](https://arxiv.org/abs/2306.14948) | A review. "One of the central issues" is "the validity of perturbation theory in the presence of secularly growing terms such as the logarithm". It suggests methods that sum up such terms. | Shows that the question was open then. |
+| Sonet, Tronconi and Venturi 2026, [arXiv:2608.07164](https://arxiv.org/abs/2608.07164) | Mentions the "logarithmic contribution" and sends the reader to the 2021 paper for its "possible origin". | Names no solution. |
+| Castelló Gomar, Fernández-Méndez, Mena Marugán and Olmedo 2014, [arXiv:1407.0998](https://arxiv.org/abs/1407.0998) | The completed change of variables, in loop quantum cosmology. | Uses it for another purpose. |
+
+No paper found says that the logarithm comes from the variable. The search cannot show that there is none. The mathematics is elementary. No priority is claimed.
+
+## What Lean does not cover
+
+- The step from the constraint to the corrected equation, and from that to the two sets of equations. The second part is checked in exact arithmetic by [check.py](check.py).
+- That the equations `Usual` are those of the 2021 paper. The script compares them with the formulas in print.
+- The names: wave, size, amplitude.
+
+## Files
+
+| File | Contents |
+|---|---|
+| [Reach.lean](Reach.lean) | A curve that is damped by the expansion and pushed by something bounded has a limit. Imports Mathlib only. Three audited declarations. |
+| [Logarithm.lean](Logarithm.lean) | The usual variable. Imports `Reach`. Six. |
+| [Calm.lean](Calm.lean) | The amplitude. Imports `Logarithm`. Six. |
+| [check.py](check.py) | The equations in exact arithmetic, the formula in print, the table above, and the explicit solution. |
