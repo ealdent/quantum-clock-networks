@@ -13,7 +13,7 @@ from runpy import run_path
 import subprocess
 
 import frontier_reader
-from verify import ROOT, AUDIT, DIRECTION, checks, integrity, proofs, reference
+from verify import ROOT, AUDIT, STANDALONE, checks, integrity, proofs, reference
 
 OUT = ROOT / "explainer"
 # The two pairs of companions share packages and reference outputs.
@@ -463,8 +463,8 @@ def discrimination():
 
 
 def archive():
-    # The reader links the study draft to its original check_clock_delay.py.
-    programs = [p for p in checks() if DIRECTION not in p.parents]
+    # The reader indexes the original studies. Standalone papers have separate guides.
+    programs = [p for p in checks() if not any(paper in p.parents for paper in STANDALONE)]
     with (OUT / "src/figures.tsv").open() as f:
         descriptions = {(r["study"], r["figure"]): r["description"]
                         for r in csv.DictReader(f, delimiter="\t")}

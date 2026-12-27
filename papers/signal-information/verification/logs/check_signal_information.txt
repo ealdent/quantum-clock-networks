@@ -1,0 +1,15 @@
+PASS: complex phase, strict feasibility and rank-two examples.
+D1 (+1/4): spectrum=(1/2, 1/4, 1/4), purity=3/8, S = 1.0397207708 nats, (log G+)_ij = 0.2310490602
+D2 (-1/4): spectrum=(1/6, 5/12, 5/12), purity=3/8, S = 1.0281838593 nats
+Capacity increase (1/2 -> 5/8): C_MB = 0.6931471806, C_def = 0.7356219398, gain = 0.0424747592 nats (0.0612781245 bits)
+Four-state signed 4-cycle comparison: S(|H(t)|) < S(H(t)) < S(G_*(t))
+  t=0.10  S(|H|)=1.3762266043  S(H)=1.3762607582  S(G*)=1.3762776274  S(H)-S(|H|)=0.0000341539  S(G*)-S(H)=0.0000168692
+  t=0.20  S(|H|)=1.3451529219  S(H)=1.3457431912  S(G*)=1.3460233340  S(H)-S(|H|)=0.0005902693  S(G*)-S(H)=0.0002801428
+  t=0.25  S(|H|)=1.3208883431  S(H)=1.3224224431  S(G*)=1.3231264763  S(H)-S(|H|)=0.0015340999  S(G*)-S(H)=0.0007040332
+  t=0.30  S(|H|)=1.2899219826  S(H)=1.2933788192  S(G*)=1.2948932781  S(H)-S(|H|)=0.0034568366  S(G*)-S(H)=0.0015144588
+  t=0.40  S(|H|)=1.2022622575  S(H)=1.2164335970  S(G*)=1.2217286041  S(H)-S(|H|)=0.0141713395  S(G*)-S(H)=0.0052950071
+  t=0.45  S(|H|)=1.1389783925  S(H)=1.1672620765  S(G*)=1.1763375547  S(H)-S(|H|)=0.0282836840  S(G*)-S(H)=0.0090754782
+  t=0.49  S(|H|)=1.0677215380  S(H)=1.1219098179  S(G*)=1.1355236645  S(H)-S(|H|)=0.0541882799  S(G*)-S(H)=0.0136138466
+P_3 path (c=1/sqrt(2)): forced-zero S = 0.6365141683, graph optimum S* = 0.7181075988 (gap 0.00e+00, G*_02 = 0.1039397786)
+PASS: 6 complete-graph closed forms + P_3 slack + 24 random mixed ensembles (max absolute primal-dual gap 6.64e-14).
+PASS: four exact rational characteristic polynomials and purities, and all numerical checks.

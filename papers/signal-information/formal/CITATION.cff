@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: >-
+  This record covers Paper V on signal information and its standalone Lean 4
+  verification package in Quantum clock networks. Please cite the manuscript
+  for the mathematical results and the versioned Lean package when using the
+  formalization.
+type: software
+title: "Exact Graph Optimization of Holevo Information and Counterexamples to Pairwise Fidelity Monotonicity: Lean verification package"
+authors:
+  - family-names: Adams
+    given-names: Jason
+version: "0.1.0"
+repository-code: "https://github.com/ealdent/quantum-clock-networks"
+license: Apache-2.0
+abstract: >-
+  Lean 4.24.0 proofs and kernel-replay verification tools for exact pure-state
+  graph Holevo optimization (Jozsa and Schlienz, Phys. Rev. A 62, 012301, 2000),
+  block-operator semigroup domination, negative-off-diagonal entropy minimality,
+  obstructions to the Jozsa-Schlienz deformation conjecture, strict classical
+  capacity increase under larger pairwise overlaps, and the four-state signed
+  cycle obstruction to extending Conjecture 1 of Fannes, de Melo, Roga and
+  Zyczkowski (Quantum Inf. Comput. 12, 472-489, 2012).
+  The project is in papers/signal-information/formal.
+  The accompanying explanatory text is licensed under CC BY 4.0.
+preferred-citation:
+  type: unpublished
+  title: "Exact Graph Optimization of Holevo Information and Counterexamples to Pairwise Fidelity Monotonicity"
+  authors:
+    - family-names: Adams
+      given-names: Jason
+  status: in-preparation
+  year: 2026
+  notes: "Working draft. Paper V in Quantum clock networks."
+  url: "https://github.com/ealdent/quantum-clock-networks"
+  license: CC-BY-4.0

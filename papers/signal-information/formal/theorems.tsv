@@ -1,0 +1,33 @@
+pages	item	declaration	scope
+2,6,7,17	Theorem 1(a)	SignalInfo.scalar_tangent	Elementary tangent inequality p(k - log p) <= exp(k) - p underlying the Gibbs bound.
+2,6,7,17	Theorem 1(a)	SignalInfo.trace_exp_hermitian	Trace of the matrix exponential of a Hermitian matrix equals the sum of exponentiated eigenvalues.
+2,6,7,17	Theorem 1(a)	SignalInfo.matrix_gibbs_variational	Matrix Gibbs variational inequality S(Gamma) + Re Tr(Gamma T) <= log Re Tr(exp T).
+2,7,17	Theorem 1(b)	SignalInfo.matrix_pow_entry_le	Entrywise norm domination for powers of complex matrices dominated by a nonnegative real matrix.
+2,7,17	Theorem 1(b)	SignalInfo.matrix_exp_entry_le	Entrywise norm domination for complex matrix exponentials under entrywise bounds.
+2,7,17	Theorem 1(b)	SignalInfo.trace_exp_domination	Trace exponential domination Re Tr(exp T) <= Tr(exp K) after diagonal shifting.
+2,7,13,17	Theorem 1(b)	SignalInfo.BlockDomination.walks	Block walk domination for finite-graph matrices over any real Banach algebra with norm-one identity.
+2,7,13,17	Theorem 1(b)	SignalInfo.BlockDomination.domination	Entrywise Banach-algebra semigroup domination ||(exp T)_ij|| <= (exp K)_ij on any finite graph.
+2,7,13,17	Theorem 1(b)	SignalInfo.BlockDomination.trace_test	Diagonal trace domination test for block-operator exponentials.
+2,7,17	Theorem 1(c)	SignalInfo.dual_certificate	General dual upper bound on S(Gamma) for arbitrary complex PSD density matrices and real symmetric K.
+7,8,17	Lemma 1	SignalInfo.neg_mul_log_hasSum	Convergent series representation 1 - x + x log x = sum_{m>=0} (1 - x)^(m+2)/((m+2)(m+1)) on [0,1].
+7,8,17	Lemma 1	SignalInfo.seriesEntropy_eq_vNEntropy	Trace-power entropy equals von Neumann entropy for the complexification of a real PSD density matrix.
+8	Theorem 2	SignalInfo.feasible_strict_point	Feasible matrix with a positive lower spectral bound for all real off-diagonal thresholds below one.
+8	Theorem 2	SignalInfo.feasible_isCompact	Compactness of the feasible spectrahedron F(p,c).
+8	Theorem 2	SignalInfo.seriesEntropy_continuousOn	Continuity of the trace-power entropy on F(p,c).
+3,8	Theorem 2	SignalInfo.maximizer_pos_eigenvalues	Strict positive definiteness of any entropy maximizer on F(p, c) when all c_ij < 1.
+3,9,17	Theorem 2	SignalInfo.maximizer_kkt	KKT optimality, nonnegative off-diagonal multipliers and complementary slackness for K_* = log G_*.
+9,11	Theorem 2	SignalInfo.vNEntropy_mul_conjTranspose_eq	Entropy identity for the two products of a rectangular matrix with its adjoint.
+3,8,9,17	Theorem 2	SignalInfo.jozsa_schlienz_exact	Unique positive definite, entrywise nonnegative real maximizer, universal pure bound and attainment by real vectors with the prescribed optimal Gram matrix.
+3,9,10,17	Theorem 3	SignalInfo.negative_offdiag_min_entropy	General n-state minimum-entropy theorem for real PSD density matrices with nonpositive off-diagonal entries.
+3,4,10,17	Theorem 4(a)	SignalInfo.jozsa_schlienz_D1_impossible	Upper entropy comparison against the uniform +1/4 Gram matrix for complex matrices with larger or equal off-diagonal magnitudes.
+3,4,10,17	Theorem 4(b)	SignalInfo.jozsa_schlienz_D2_impossible	Lower entropy comparison against the uniform -1/4 Gram matrix for complex matrices with smaller or equal off-diagonal magnitudes.
+4,10,11,17	Theorem 5	SignalInfo.mbStates_capacity_le	Entropy at most log 2 for the planar Mercedes-Benz states at any prior.
+4,10,11,17	Theorem 5	SignalInfo.mbStates_uniform_entropy	Uniform Mercedes-Benz ensemble has entropy log 2, attaining the initial capacity bound.
+4,10,11,17	Theorem 5	SignalInfo.defStates_capacity_exact	Exact Holevo capacity log 2 + (1/4) log(32/27) for the +5/8 deformed states over all priors.
+4,10,11,17	Theorem 5	SignalInfo.jozsa_schlienz_capacity_increase	Every pairwise magnitude increases and the final uniform entropy strictly exceeds the initial upper bound.
+4,11	Theorem 6(a)	SignalInfo.fannesH_posDef	Signed cycle H(t) is positive definite for 0 < t < 1/2.
+4,11	Theorem 6(a)	SignalInfo.fannesAbsH_posDef	Entrywise modulus |H(t)| is positive definite for 0 < t < 1/2.
+4,11	Theorem 6(a)	SignalInfo.fannesGibbs_posDef	Relaxed Gibbs optimizer G_*(t) is positive definite for 0 < t < 1.
+4,11,12,17	Theorem 6	SignalInfo.fannes_four_state_counterexample	For 0 < t < 1/2 the four realized states have the specified fidelities and average entropy S(H(t)) > S(|H(t)|).
+4,11,12,17	Theorem 6	SignalInfo.fannesGibbs_entropy	Exact closed-form entropy log 4 - (1+t) log(1+t) - (1-t) log(1-t) of the 4-cycle Gibbs maximizer G_*(t).
+4,11,12,17	Theorem 6	SignalInfo.fannes_four_cycle_gibbs_optimum	Strict ordering S(|H(t)|) < S(H(t)) < S(G_*(t)) and universal entropy upper bound for the four-cycle floors.
