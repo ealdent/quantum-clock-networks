@@ -284,6 +284,36 @@
           "FieldSource.lean",
           "Attain.lean"
         ]
+      },
+      {
+        "dir": "many",
+        "title": "How much does a second copy buy?",
+        "finding": "One copy gives a limiting probability in every fixed energy-conserving test. Two copies suffice to detect failure of a nonzero common-time fit. For the balanced field the best yes/no probability repeatedly approaches 1.07% and 36.43%, a gap of 35.36 percentage points.",
+        "argument": "The middle pair can interfere with both orders of the low and high levels. In a conserving effect E the entire oscillating part is the real part of Z times a complex coefficient. Positivity of E and its complement bound the coefficient by 1/√2. Projection onto the vector with weights 1/2, 1/√2, 1/2 on those three alternatives attains it.",
+        "lean": "SizeTest.one_copy gives the single-copy limit. SizeTest.separate, SizeTest.gain_le and SizeTest.optimal solve the two-copy optimization. SizeTest.exact_error and SizeTest.two_copies connect that calculation to the fit.",
+        "limits": "Fixed measurements, equally spaced nondegenerate levels and no external phase reference. This is a yes/no probability. The simpler mixer in case 26 measures a difference of two probabilities.",
+        "files": [],
+        "extensions": [
+          "Effects.lean",
+          "Bands.lean",
+          "Gain.lean",
+          "Beam.lean",
+          "Population.lean",
+          "Limits.lean"
+        ]
+      },
+      {
+        "dir": "many",
+        "title": "Can the same proposed clock explain every test?",
+        "finding": "For a given test, one common clock can center the predicted probability. For all tests, one pure clock that also reproduces the observed one-copy populations has exactly twice the optimal worst late error. Sharing one fair random choice of phase across the two copies restores the smaller error.",
+        "argument": "For each test the late probabilities approach both endpoints of an interval. Its half-width is the smallest possible error for a convergent prediction. Two opposite phases average to the midpoint for every test. For any one pure candidate, a test aligned with its phase instead puts its prediction at an endpoint.",
+        "lean": "SizeTest.tailored solves the one-test problem. SizeTest.all_lower and SizeTest.all_shared give the best common error. SizeTest.one_model computes the exact cost for any fitting pure proposal with the right populations.",
+        "limits": "The error is asymptotic, with a separate late threshold allowed for each fixed detector. The common choice is shared across two copies in each trial. The population condition matters for the exact factor of two.",
+        "files": [],
+        "extensions": [
+          "Predictors.lean",
+          "SingleModel.lean"
+        ]
       }
     ]
   },

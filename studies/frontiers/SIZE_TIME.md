@@ -88,6 +88,47 @@ On every compact interval the first-order system has a uniform Lipschitz bound. 
 
 Take any finite set of at least two modes with mass $m>0$, all at rest. [Assemble three such solutions](../../explainer/index.html#proof/SizeIVP.instantiate) on orthonormal eigenstates with zero, one and two excited pairs, so $e=2m$. No other component is needed. For $0\le q\le1/3$ choose the coefficients to give $b=(1,\sqrt2,1)$, dividing out the positive envelope ratios when $q=0$. This gives [an exact field solution](../../explainer/index.html#proof/SizeIVP.attain) with $R=1/4$. There is no projection loss in this example. Access to two copies remains an assumption.
 
+## Is that the most informative measurement on two copies?
+
+The answer depends on what we count. Compare single **yes/no probabilities** here. If we turn the first mixer into a binary test by tossing a fair coin for the other seven outcomes, the yes probability is $(1+\operatorname{Re}Z)/2$. For the balanced example this oscillates between 37.5% and 62.5%.
+
+[One copy cannot detect the oscillation](../../explainer/index.html#proof/SizeTest.one_copy) with a fixed conserving effect. Since the three energies are distinct, that effect is diagonal. All three populations have limits.
+
+With two copies the key is to use **both** orders of the low and high levels. Every fixed effect $0\le E\le I$ commuting with the total rest energy has [probability](../../explainer/index.html#proof/SizeTest.separate)
+
+$$
+p_E(a)=D_E(a)+\operatorname{Re}(C_E Z(a)),\qquad
+C_E=\langle 11|E|02\rangle+\langle 11|E|20\rangle.
+$$
+
+Here $D_E$ depends only on the populations. Inside an energy sector, exchanging the two copies preserves the input amplitude. The only other possibility is to connect $11$ to $02$ or $20$. Testing the positive contraction on the two vectors $|02\rangle+|20\rangle\pm t|11\rangle$ with $|t|=\sqrt2$ gives $4\operatorname{Re}(\bar t C_E)\le4$. Aligning their phases gives [the sharp bound](../../explainer/index.html#proof/SizeTest.gain_le) $|C_E|\le1/\sqrt2$. [Project onto](../../explainer/index.html#proof/SizeTest.optimal)
+
+$$
+\tfrac12|02\rangle+\tfrac1{\sqrt2}|11\rangle+\tfrac12|20\rangle
+$$
+
+to attain it. Its probability [converges exactly when a nonzero common-time fit exists](../../explainer/index.html#proof/SizeTest.two_copies) under our assumptions. On the balanced example the midpoint is $3/16$. The probability comes arbitrarily close to both $3/16-\sqrt2/8$ and $3/16+\sqrt2/8$, about **1.07% and 36.43%**. These are limits along different sequences of sizes. There is no assertion that the endpoints occur at finite size.
+
+## Can one proposed clock answer every test?
+
+Take $0\le q\le1/3$. The exact worst late error for a convergent yes prediction with limit $d$ is [proved in Lean](../../explainer/index.html#proof/SizeTest.exact_error) to be
+
+$$
+|C_E|R+|D_E(b)-d|.
+$$
+
+Put $B=R/\sqrt2$. Compare three ways to choose a model for two copies. In each comparison take the worst fixed binary detector, and allow the late threshold to depend on that detector.
+
+| What the model can choose | Best worst late error | Balanced case |
+|---|---|---|
+| [A pure clock chosen after seeing the detector](../../explainer/index.html#proof/SizeTest.tailored) | $B$ | 17.68 percentage points |
+| [One pure clock for every detector, matching the one-copy populations](../../explainer/index.html#proof/SizeTest.one_model) | $2B$ | 35.36 points |
+| [A shared fair choice of two clocks for every detector](../../explainer/index.html#proof/SizeTest.all_shared) | $B$ | 17.68 points |
+
+For one detector, choose a phase that sets the oscillating term of the model to zero. If the same pure clock must explain all tests and reproduce the limiting populations, its $Z$ has magnitude $R$. A detector aligned to its phase puts the predicted probability at one endpoint, while the data approach the other. This proves the factor of two, even for an approximate fit with arbitrary time assignment.
+
+Alternatively toss one coin per trial. Depending on the coin, flip the phase of the lowest level for **both** copies or leave both alone. Each option is a pure common-time model. Their mixture cancels $Z$ and has probability $D_E(b)$ for every test. No model with [convergent predictions](../../explainer/index.html#proof/SizeTest.all_lower) can beat $B$, even one with unrestricted population errors. The coin does not explain away the oscillation.
+
 ## What is new and what is assumed
 
 [Kiefer, §3.2, Eq. (3.16)](https://arxiv.org/pdf/gr-qc/9312015#page=25) already exhibits a quadratic matter-Hamiltonian correction in a different homogeneous model. [Nambu, Eq. (13)](https://arxiv.org/pdf/2201.02770#page=4) has opposite branches and logarithmic volume phases for a qubit. [Rotondo and Nambu](https://arxiv.org/pdf/1901.02767) treat conditional time in quantum cosmology. Deriving an effective time by using geometry and finding corrections are established ideas.
