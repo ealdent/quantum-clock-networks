@@ -1112,6 +1112,13 @@ Lean --trust=0 -DwarningAsError=true
 'Modes.swing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Modes.no_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+[many/Edge.lean]
+'Edge.over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge.turning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Edge.exactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 [many/Whole.lean]
 'Whole.follows' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Whole.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1120,13 +1127,6 @@ Lean --trust=0 -DwarningAsError=true
 'Whole.dies' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Whole.amplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Whole.exactly' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-[many/Edge.lean]
-'Edge.over' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Edge.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Edge.even' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Edge.turning' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Edge.exactly' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 [waves/Thin.lean]
 'Thin.solved' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1228,6 +1228,167 @@ Lean --trust=0 -DwarningAsError=true
 'Ticks.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ticks.curved' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ticks.waves_alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Smooth.lean]
+'Smooth.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.Sm.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.dir_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Smooth.dir_kin' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Work.lean]
+'Work.works' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Work.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Level.lean]
+'Level.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Level.push_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Stands.lean]
+'Stands.all_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stands.lifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stands.worked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stands.stands' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Slopes.lean]
+'Slopes.dir_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slopes.sloped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slopes.slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Undress.lean]
+'Undress.dress_undo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Undress.inner_dress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Undress.dir_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Undress.missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Every.lean]
+'Every.doubling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Every.changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Every.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Every.rests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Every.settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Close.lean]
+'Close.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Close.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Close.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Close.product_is' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Close.dies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Close.lives' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Clocked.lean]
+'Clocked.matter_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clocked.heisenberg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clocked.matter_later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clocked.one_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Clocked.motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Actual.lean]
+'Actual.kin_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Actual.slope_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Actual.level_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Actual.quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Universe.lean]
+'Universe.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Universe.one_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Universe.conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Universe.gentle_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Universe.other_gentle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Universe.ours_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Universe.later_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Universe.share_later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Universe.every_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Kinds.lean]
+'Kinds.springs_steep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kinds.bent_tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kinds.bent_steep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kinds.springs_tame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kinds.bent_tame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kinds.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Cutoff.lean]
+'Cutoff.flat_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.cut_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.cut_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Weigh.lean]
+'Weigh.kin_put' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weigh.weighed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weigh.expo_leak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weigh.dir_le_kin' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Spread.lean]
+'Spread.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spread.grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spread.spreads' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Second.lean]
+'Second.virial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Second.parted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Second.worked' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Rises.lean]
+'Rises.cover_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rises.level_mild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rises.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Slowly.lean]
+'Slowly.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slowly.spent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slowly.slowly' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Tight.lean]
+'Tight.calm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tight.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Local.lean]
+'Local.driven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Local.leak_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Inside.lean]
+'Inside.near_tame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inside.inner_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inside.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Settled.lean]
+'Settled.rough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settled.cut_still' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Settled.settled' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Fairly.lean]
+'Fairly.mild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fairly.bent_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fairly.way_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fairly.bent_bends' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Outcome.lean]
+'Outcome.dies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outcome.lives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outcome.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outcome.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outcome.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outcome.one_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Six.lean]
+'Six.lives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.one_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.bent_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.six_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.six_lives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Six.six_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[waves/Limits.lean]
+'Limits.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Limits.held' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Limits.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Limits.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Limits.one_time' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 [gauge/check.py]
 one-tick laws on three readings: 46656 pairs, 18144 related by a frame, always exactly the pairs with conjugate loop products
@@ -1763,4 +1924,15 @@ q = 0.7, frozen waves with each other: each doubling of the size changes the tie
 q = 0.85, frozen waves with each other: each doubling of the size changes the tie 0.861 times as much as the last, so it settles
 PASS: floating-point calculations.
 
-PASS: 115 Lean files, 998 standard-only axiom reports, 21 exact calculation scripts, 7 floating-point scripts.
+[waves/closed.py]
+energy 0: without its phase and the one time, the whole state still changes by 0.6712, 0.1827, 0.0866 when the size doubles
+  the part at amplitudes beyond 0.6, relative to the state, is 0.0975, 0.2635, 0.3076, 0.3037
+energy 2: without its phase and the one time, the whole state still changes by 0.5851, 0.1635, 0.0728 when the size doubles
+  the part at amplitudes beyond 0.6, relative to the state, is 0.0818, 0.2252, 0.2669, 0.2644
+energy 4: without its phase and the one time, the whole state still changes by 0.4881, 0.1369, 0.0607 when the size doubles
+  the part at amplitudes beyond 0.6, relative to the state, is 0.0728, 0.2015, 0.2395, 0.2375
+energies 0 and 2 together, over all amplitudes: the matter turns by the times 0.3046, 0.3373, 0.3444 when the size doubles. log(s)/2 gives 0.3466
+energies 0 and 4 together, over all amplitudes: the matter turns by the times 0.2923, 0.3320, 0.3429 when the size doubles. log(s)/2 gives 0.3466
+PASS: floating-point calculations.
+
+PASS: 141 Lean files, 1107 standard-only axiom reports, 21 exact calculation scripts, 8 floating-point scripts.
