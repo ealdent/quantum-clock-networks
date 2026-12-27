@@ -40,6 +40,8 @@ For a second setting exchange $|00\rangle$ and $|11\rangle$, fixing the other tw
 
 The inference assumes the same preparation and calibrated readouts at both settings. It does not exclude quantum information in the hidden system, an additional operation on the outputs or a direct stationary state carrying the whole correlation. It does not identify which operations occur in nature.
 
+The [exact noisy comparison](PhaseDisk.md) quantifies this obstruction and gives a classical source attaining the optimal rates.
+
 ## Verification
 
 * [Isometries](formal/PhaseLawIso.lean), [overlap](formal/PhaseLawInner.lean), [projection](formal/PhaseLawScore.lean), [mixture](formal/PhaseLawDecision.lean) and [exact equivalence](formal/PhaseLawMatch.lean).

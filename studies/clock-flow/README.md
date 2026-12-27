@@ -18,7 +18,7 @@
 
 **Holding the observer fixed gives a stronger restriction.** Suppose the candidate branches add up to the same state of the universe, including the notebook. If a fixed reader always recovers the proposed branch, [the present state and the reader determine every branch](Readable.md). The same calculation gives sharp limits on what an imperfect record could hide, even if a validation test were handed the true label. For a binary record, [two proposed accounts with the same state and reader](Compare.md) have a different sharp bound.
 
-**Can this hidden bit explain several operations?** [All finite classical phase models](PhaseLaw.md) with fixed readouts and a common preparation obey an exact criterion. Every operation must preserve the source, and they must commute on its occupied space. The two-clock shift and an exchange pass separately and fail together.
+**Can this hidden bit explain several operations?** [All finite classical phase models](PhaseLaw.md) with fixed readouts and a common preparation obey an exact criterion. Every operation must preserve the source, and they must commute on its occupied space. The two-clock shift and an exchange pass separately and fail together. For [the calibrated clock comparison](PhaseDisk.md), every common classical phase explanation has a mean rejection rate of at least 14.64% across the two settings. The ideal rate is zero.
 
 ## Results by question
 
