@@ -4,11 +4,11 @@
 
 **It passes, and it could not have failed.** The reading of the proposed Jackiw–Teitelboim clock runs along a single open line and the constraint is first order in it. The only closed walks on such a dial retrace themselves, and their block products are numbers whatever the matter does. So the constraint and the reading cannot select which matter observable counts as staying the same. The geometry offers at least three such rules, and each comes with its own clock energy built from the dilaton.
 
-Part of [Which part of a quantum clock fixes the history?](../README.md) The model is the one in the [review](../../jt-clock-review/README.md), the [observer study](../../jt-observer/README.md) and the [autonomy study](../../jt-autonomy/README.md). Its inputs are taken from those notes and were not checked again against the source paper.
+Part of [Which part of a quantum clock fixes the history?](../README.md) The model is the one in the [review](../../../processed/jt-clock-review/README.md), the [observer study](../../../processed/jt-observer/README.md) and the [autonomy study](../../../processed/jt-autonomy/README.md). Its inputs are taken from those notes and were not checked again against the source paper.
 
 ## The JT clock as a dial
 
-The [geometry note](../../jt-observer/geometry/README.md) puts the model on $L^2(\mathbb R,ds;\mathcal M)$. The reading is $s=\log(u_*/L)$, the logarithm of the affine length of a ray. The constraint fixes the dilaton gain, $G=g$. With matter described at fixed fractions $q=u/u_*$ of the ray, $G=i\hbar\,\partial_s$. With matter described at fixed affine distance, the change of description is
+The [geometry note](../../../processed/jt-observer/geometry/README.md) puts the model on $L^2(\mathbb R,ds;\mathcal M)$. The reading is $s=\log(u_*/L)$, the logarithm of the affine length of a ray. The constraint fixes the dilaton gain, $G=g$. With matter described at fixed fractions $q=u/u_*$ of the ray, $G=i\hbar\,\partial_s$. With matter described at fixed affine distance, the change of description is
 
 $$W\psi(s)=U_s\psi(s),\qquad U_s=e^{isK/\hbar},\qquad WGW^\dagger=i\hbar\,\partial_s+K,$$
 
@@ -30,7 +30,7 @@ With $d=i\hbar\,\partial_s$ the condition on $g$ is a linear differential equati
 
 ## Three rules and their clock energies
 
-Choose labels along a ray. A matter profile held fixed in those labels changes at fixed fraction as $\partial_s\phi=\xi\,\partial_q\phi$ for some field $\xi$. By the relabelling formula of the [review](../../jt-clock-review/README.md), holding matter fixed at those labels moves a term $\int\xi\,T$ from the clock's energy into the matter. With $\Phi''=-T$ in the fraction $q$, two integrations by parts turn that term into dilaton values ([Anchor](Anchor.lean) `weight`). For one ray:
+Choose labels along a ray. A matter profile held fixed in those labels changes at fixed fraction as $\partial_s\phi=\xi\,\partial_q\phi$ for some field $\xi$. By the relabelling formula of the [review](../../../processed/jt-clock-review/README.md), holding matter fixed at those labels moves a term $\int\xi\,T$ from the clock's energy into the matter. With $\Phi''=-T$ in the fraction $q$, two integrations by parts turn that term into dilaton values ([Anchor](Anchor.lean) `weight`). For one ray:
 
 | Matter held fixed at | Frame from the first row | Matter term | Clock energy |
 |---|---|---|---|
@@ -41,7 +41,7 @@ Choose labels along a ray. A matter profile held fixed in those labels changes a
 with $r(s)=2e^{2s}/(1+e^{2s})$.
 
 - **Second row.** $\Phi(1)-\Phi(0)=\Phi'(1)+\int_0^1 q\,T\,dq$ (`gain`). The constraint "gain $=g$" is the same statement as "corner slope plus boost $=g$". The second form is an ordinary constraint with a clock and a moving system. Both clock energies are properties of the dilaton.
-- **Third row.** Free transport pairs each lower side with the opposite upper side, and the tangent subtraction rule relates the two fractions ([free propagation](../../jt-autonomy/free/README.md)). `tips` and `odds` check that rule, `compose` shows the maps form one flow in $\log(1+e^{2s})$, `velocity` gives the field $q(1-q)$ and `rate` gives $r(s)$. `modular` gives the dilaton form of the matter term.
+- **Third row.** Free transport pairs each lower side with the opposite upper side, and the tangent subtraction rule relates the two fractions ([free propagation](../../../processed/jt-autonomy/free/README.md)). `tips` and `odds` check that rule, `compose` shows the maps form one flow in $\log(1+e^{2s})$, `velocity` gives the field $q(1-q)$ and `rate` gives $r(s)$. `modular` gives the dilaton form of the matter term.
 - **The third frame is the thermal one.** The flow with weight $q(1-q)$ keeps both ends of the ray in place. The review's fourth section identifies it as the flow selected by the conformal vacuum on a fixed interval. In this model it is the change of description between the two tips' fractional rules, run at a rate that depends on the reading. It is a frame like the other two, and on an open dial it leaves no invariant.
 
 None of the three rows is preferred by the constraint. Which matter observable stays the same as $s$ changes is the question the review asked as "which physical relation holds the apparatus fixed". The loop test confirms that this cannot be answered from the constraint and the reading.
@@ -60,14 +60,14 @@ Three consequences for a JT clock with finitely many readings, each checked exac
 2. One generator at different rates at different readings has no frame. The third row would be a real interaction.
 3. The still constraint seen through frames that turn with the reading is free in the still labels and not in the turned ones. The first and second rows become different constraints.
 
-For the two-level boost model of the [relative comparison](../../jt-observer/exchange/Relative.md), with matter levels 0, 1, 1, 2 and a gain with $N$ equally spaced levels, the first and second rows differ on exactly four states, those whose gain level lies below the boost level, and by $N$ on each. They have the same physical vectors. This is the band-edge term of [Wrap](../rigidity/Wrap.lean) for that model.
+For the two-level boost model of the [relative comparison](../../../processed/jt-observer/exchange/Relative.md), with matter levels 0, 1, 1, 2 and a gain with $N$ equally spaced levels, the first and second rows differ on exactly four states, those whose gain level lies below the boost level, and by $N$ on each. They have the same physical vectors. This is the band-edge term of [Wrap](../rigidity/Wrap.lean) for that model.
 
 So a JT clock with a lowest gain level or with discrete readings would distinguish "the gain is the clock's energy" from "the corner slope is the clock's energy". The model in the notes has neither feature, and the difference would not show on physical vectors.
 
 ## Limits
 
 - **Inputs.** The identification of the gain with the momentum of $s$, the normalization $\Phi''=-T$, the relabelling formula and the pairing of sides come from the earlier notes. The second row applies the relabelling formula to a label field that does not vanish at the corner. The review's first derivation covers that case and its second does not.
-- **Quantum matter.** The frames are assumed to be unitary on the matter space. The [continuum study](../../jt-autonomy/continuum/README.md) found that whether a reparametrization is implemented depends on the representation. Where a frame does not exist as a unitary, two rows are different models and this classification says nothing about them. Number-valued corrections to the stress under a change of labels add a number at each reading and do not affect the test.
+- **Quantum matter.** The frames are assumed to be unitary on the matter space. The [continuum study](../../../processed/jt-autonomy/continuum/README.md) found that whether a reparametrization is implemented depends on the representation. Where a frame does not exist as a unitary, two rows are different models and this classification says nothing about them. Number-valued corrections to the stress under a change of labels add a number at each reading and do not affect the test.
 - **The vacuum is not still at fixed fractions.** For the scalar field in the lowest state of the strip, the mutual information of the two rays increases strictly with the reading ([field](../field/README.md)). The frames of the three rows act on each ray separately and cannot change it. So that state is not a solution of the constraint in the first row at more than one reading. What a solution is instead, and what it costs in one spacetime, is in the [sharp](../sharp/README.md) note.
 - **Capped readings.** A cap leaves the dial open, so nothing changes. If the range of readings were closed by a boundary condition, the conjugacy class of the loop product would be the first invariant ([Monodromy](../gauge/Monodromy.lean) `classification`). The model has no such condition.
 - **Not computed.** Whether the clock energy in the third row is the gain measured from the opposite tip.

@@ -6,7 +6,7 @@
 
 Part of [Which part of a quantum clock fixes the history?](../README.md) It continues the notes on [parts](../parts/README.md) and on the [JT clock](../jt/README.md). No priority is claimed.
 
-**Sources.** The geometry is section 2 of Chandrasekaran, "An algebraic quantization of gravity from the null cone", [arXiv:2611.34924](https://arxiv.org/abs/2611.34924). I read sections 2.1 and 2.2 of version 1, dated 25 November 2026, through an automated page reader. Versions 2 to 5 were not compared. The clock proposal is the separate note examined in the [review](../../jt-clock-review/README.md), which makes the dilaton gain the clock's energy. Everything else is taken from the notes in this folder's siblings.
+**Sources.** The geometry is section 2 of Chandrasekaran, "An algebraic quantization of gravity from the null cone", [arXiv:2611.34924](https://arxiv.org/abs/2611.34924). I read sections 2.1 and 2.2 of version 1, dated 25 November 2026, through an automated page reader. Versions 2 to 5 were not compared. The clock proposal is the separate note examined in the [review](../../../processed/jt-clock-review/README.md), which makes the dilaton gain the clock's energy. Everything else is taken from the notes in this folder's siblings.
 
 ## What the question asks
 
@@ -57,7 +57,7 @@ For the paper's midpoint the affine fraction is $0.485$ at $w=L$, $0.324$ at $w=
 
 That every label $0<v<1$ falls strictly, and not only the midpoint, is checked by the [script](check.py) for eleven labels at seven widths in exact arithmetic. A proof needs $x\coth x$ to be increasing and is not formalized.
 
-**The frame.** The change from the paper's labels to affine fractions relabels the ray by $q=\sinh(va)/\sinh a$ at each reading. It fixes both ends. It carries the part of the ray below label $v_0$ to the part below a fraction that depends on the reading. So it respects no cut strictly between the ends. This is a frame of the kind studied in the JT note, and the [review](../../jt-clock-review/README.md) gives its matter term, $\int h\,T$ with $h$ the difference of the two label velocities.
+**The frame.** The change from the paper's labels to affine fractions relabels the ray by $q=\sinh(va)/\sinh a$ at each reading. It fixes both ends. It carries the part of the ray below label $v_0$ to the part below a fraction that depends on the reading. So it respects no cut strictly between the ends. This is a frame of the kind studied in the JT note, and the [review](../../../processed/jt-clock-review/README.md) gives its matter term, $\int h\,T$ with $h$ the difference of the two label velocities.
 
 ## The dilaton stays with the affine fraction
 
@@ -65,13 +65,13 @@ Along a ray the dilaton obeys $\Phi''=-T$ in any affine label, with $T$ the matt
 
 $$\Phi(q)=(1-q)\,\Phi_0+q\,C+\int_0^1[\min(q,x)-qx]\,T(x)\,dx ,$$
 
-as in the [geometry note](../../jt-observer/geometry/README.md). The profile is fixed by the two end values and the stress at each affine fraction, and by nothing else ([Cut](Cut.lean) `profile_unique`). The script confirms the formula on polynomial profiles.
+as in the [geometry note](../../../processed/jt-observer/geometry/README.md). The profile is fixed by the two end values and the stress at each affine fraction, and by nothing else ([Cut](Cut.lean) `profile_unique`). The script confirms the formula on polynomial profiles.
 
 In a sharp gain sector none of those inputs depends on the reading. The corner values are fixed charges. The gain $G=C_R+C_L-2\Phi_0$ is sharp, so the tip value is fixed. Matter is still at fixed affine fraction, so $T(q)$ is the same at every reading. Therefore the whole profile $\Phi(q)$ is the same function of the affine fraction at every reading, and so is every point it can mark: a level, an extremum, or any point defined from the dilaton and the matter together. Without matter the statement is elementary (`level`).
 
 For contrast, keep one spacetime and lengthen the ray. The dilaton and the matter then stay at fixed affine distance, the gain changes with the length, and an extremum of the dilaton moves in affine fraction. The script works one polynomial case. That family is not a sharp gain sector.
 
-This agrees with two remarks in the sibling notes. The [autonomy study](../../jt-autonomy/README.md) says that coordinates anchored by the metric and observables anchored by the dilaton must be distinguished. The [relational note](../../jt-memory/relational/README.md) shows that a point chosen by a dilaton value depends on the matter. Here it depends on the matter and not on the reading.
+This agrees with two remarks in the sibling notes. The [autonomy study](../../../processed/jt-autonomy/README.md) says that coordinates anchored by the metric and observables anchored by the dilaton must be distinguished. The [relational note](../../../processed/jt-memory/relational/README.md) shows that a point chosen by a dilaton value depends on the matter. Here it depends on the matter and not on the reading.
 
 ## The answer as a table
 
@@ -107,13 +107,13 @@ The history in each moving row is one fixed function, the entanglement of the st
 ## What this does and does not show
 
 - **The first row is the proposal.** That a sharp gain holds matter still at fixed affine fraction is the review's identity for the gain as the momentum of the reading, under the assumptions stated there. It was not rederived here.
-- **Supplied is not selected.** The theory marks cuts that move and cuts that do not. The paper labels cuts by proper distance. The dilaton, which is the theory's own dynamical field, marks cuts by affine fraction. Which one bounds what an observer can reach is the access question that the [review](../../jt-clock-review/README.md) left open.
+- **Supplied is not selected.** The theory marks cuts that move and cuts that do not. The paper labels cuts by proper distance. The dilaton, which is the theory's own dynamical field, marks cuts by affine fraction. Which one bounds what an observer can reach is the access question that the [review](../../../processed/jt-clock-review/README.md) left open.
 - **The curvature radius does the work.** In flat space a diamond has no size except in borrowed units, and a point of the ray has one label, its fraction. The paper's label then equals the affine fraction, and a fixed proper distance has no meaning inside the theory. Every moving cut in the table uses $L$.
 - **Small diamonds show almost nothing.** The paper's cut moves by a fraction of order $(w/L)^2$.
 - **Field matter.** For a field the entanglement across a cut needs a cutoff, and the cutoff needs its own rule for how it scales with the reading. Different rules give different answers. The six-site model stands in for it here. The [field](../field/README.md) note does the calculation for the vacuum of the strip. There a single cut has no invariant at all, the answer is the width of the cutoff in the parameter of the vacuum's flow, and the two rays give a finite number that grows with the reading.
-- **Is the frame a unitary?** The relabelling is a map of the ray. Whether it acts as a unitary on the field's Hilbert space is not shown. The [continuum note](../../jt-autonomy/continuum/README.md) found an obstruction to a related one-sided dilation in the ordinary vacuum and a construction in a different representation. If there is no unitary, the two rules are different theories and not two descriptions of one.
+- **Is the frame a unitary?** The relabelling is a map of the ray. Whether it acts as a unitary on the field's Hilbert space is not shown. The [continuum note](../../../processed/jt-autonomy/continuum/README.md) found an obstruction to a related one-sided dilation in the ordinary vacuum and a construction in a different representation. If there is no unitary, the two rules are different theories and not two descriptions of one.
 - **The regulator.** The paper stops each ray at a cap with label $\varepsilon$. It is set to zero here, as in the sibling notes.
-- **Extensions.** The ring and the dynamical boundary of the [memory study](../../jt-memory/README.md) add matter that sits at a dilaton value and moves by its own equations. Those marked points are not analysed here.
+- **Extensions.** The ring and the dynamical boundary of the [memory study](../../../processed/jt-memory/README.md) add matter that sits at a dilaton value and moves by its own equations. Those marked points are not analysed here.
 - **Written only.** The link between $\xi$ and distance, the strict fall of every label, the content of the three-by-three table beyond its first row and second column, and all statements about what is physical.
 
 ## Files
