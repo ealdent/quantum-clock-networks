@@ -168,6 +168,19 @@ EXPECTED = {
     "endless/Arrivals.lean": 3,
     "endless/Dwindle.lean": 2,
     "endless/Explicit.lean": 4,
+    "forever/Bracket.lean": 5,
+    "forever/Comoving.lean": 4,
+    "forever/Carries.lean": 3,
+    "forever/Pairs.lean": 7,
+    "forever/Throng.lean": 3,
+    "forever/Rooted.lean": 4,
+    "forever/Radix.lean": 1,
+    "forever/Onward.lean": 4,
+    "forever/Holding.lean": 4,
+    "forever/Sums.lean": 4,
+    "forever/Settles.lean": 2,
+    "forever/Shares.lean": 3,
+    "forever/Covers.lean": 4,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -292,6 +305,18 @@ IMPORTS = {
     "endless/Exactly.lean": ("endless/Spent.lean",),
     "endless/Dwindle.lean": ("endless/Exactly.lean",),
     "endless/Explicit.lean": ("endless/Exactly.lean",),
+    "forever/Comoving.lean": ("forever/Bracket.lean",),
+    "forever/Carries.lean": ("forever/Comoving.lean",),
+    "forever/Pairs.lean": ("forever/Bracket.lean",),
+    "forever/Throng.lean": ("forever/Pairs.lean",),
+    "forever/Rooted.lean": ("forever/Bracket.lean",),
+    "forever/Radix.lean": ("forever/Bracket.lean",),
+    "forever/Onward.lean": ("forever/Throng.lean", "forever/Carries.lean", "forever/Rooted.lean", "forever/Radix.lean"),
+    "forever/Holding.lean": ("forever/Onward.lean",),
+    "forever/Sums.lean": ("forever/Holding.lean",),
+    "forever/Settles.lean": ("forever/Sums.lean",),
+    "forever/Shares.lean": ("forever/Settles.lean",),
+    "forever/Covers.lean": ("forever/Shares.lean", "many/Shared.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
