@@ -542,6 +542,21 @@
         "argument": "The supporting parabola for the return amplitude fixes the offsets for a clock reaching the sender bound. On the other branch each occupied pair must attain its own sine inequality. A common distance on the energy line permits only two occupied values. Equality of averages forces the original conditional date laws to be point masses.",
         "lean": "ChosenDate.fastest, ChosenDate.limited, ChosenDate.shape, ChosenDate.Game.sharp, ChosenDate.distribution and ChosenDate.exact. The result is about the original date laws and total population in each energy eigenspace.",
         "limits": "Unoccupied energies, energy degeneracy and phases inside the occupied eigenspaces can remain. A classification of every joint preparation or every detector is a different question."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "SelectedIsometry.lean",
+          "SelectedCompression.lean",
+          "SelectedDetector.lean",
+          "SelectionClassification.lean"
+        ],
+        "title": "Do these conditions suffice on the actual clock?",
+        "finding": "Yes. For any specified finite pure clock, two conditional date laws and actual retained fraction r at least q, the optimal score is attainable exactly when the labels identify opposite endpoints, the two required energy populations and gap are present, and r(1 + cos x) ≤ 1.",
+        "argument": "Normalize the occupied component in each energy block. These orthogonal vectors define an isometry from the effective qubit into the original clock. Lift the signal path and the detector, explicitly assign the unused complement and verify the full partner measurement by the same phase matrix.",
+        "lean": "ChosenDate.Doublet.iso, ChosenDate.Doublet.lift_state, ChosenDate.Doublet.filter, ChosenDate.Doublet.complete, ChosenDate.Doublet.lift_score and ChosenDate.classification.",
+        "limits": "This equivalence applies at positive motion up to π/2. It decides whether matching devices exist, with the dephased marginal held fixed. It does not assert uniqueness of the receiver or of the joint state."
       }
     ]
   }
