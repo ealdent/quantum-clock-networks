@@ -1,7 +1,7 @@
 import ClockFlow.OrbitFill
 
-/-! Finite matrix commutants closed under adjoints admit unitary
-completion of every partial isometry, without adding a system. -/
+/-! Every partial isometry in an adjoint-closed matrix commutant
+extends to a unitary there without adding a system. -/
 noncomputable section
 namespace ClockFlow.Conserving
 open Matrix
