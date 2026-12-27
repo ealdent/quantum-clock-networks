@@ -110,8 +110,8 @@ EXPECTED = {
     "many/Zero.lean": 4,
     "many/Clock.lean": 4,
     "many/Modes.lean": 9,
-    "many/Whole.lean": 7,
     "many/Edge.lean": 5,
+    "many/Whole.lean": 7,
     "waves/Thin.lean": 2,
     "waves/Mixed.lean": 6,
     "waves/Stretch.lean": 6,
@@ -222,7 +222,7 @@ IMPORTS = {
     "many/Never.lean": ("many/Exact.lean",),
     "many/Clock.lean": ("many/Exact.lean",),
     "many/Modes.lean": ("many/Clock.lean", "many/Never.lean"),
-    "many/Edge.lean": ("many/Settle.lean", "many/Clock.lean", "many/Never.lean"),
+    "many/Edge.lean": ("many/Clock.lean", "many/Never.lean"),
     "many/Whole.lean": ("many/Modes.lean", "many/Fade.lean", "many/Edge.lean"),
     "waves/Thin.lean": ("many/Never.lean",),
     "waves/Mixed.lean": ("waves/Thin.lean",),
@@ -250,6 +250,7 @@ IMPORTS = {
     "waves/Kinds.lean": ("waves/Universe.lean",),
     "waves/Undress.lean": ("waves/Slopes.lean", "waves/Trial.lean"),
     "waves/Every.lean": ("waves/Undress.lean", "waves/Lasts.lean"),
+    "waves/Cutoff.lean": ("waves/Packet.lean",),
     "waves/Weigh.lean": ("waves/Undress.lean",),
     "waves/Spread.lean": ("waves/Weigh.lean",),
     "waves/Second.lean": ("waves/Spread.lean",),
@@ -335,12 +336,17 @@ def main():
     found = {str(p.relative_to(HERE)) for p in HERE.glob("*/*.lean")}
     if found != set(EXPECTED):
         raise SystemExit(f"Lean files differ from the manifest: {sorted(found ^ set(EXPECTED))}")
+    files, earlier = {Path(rel).stem: rel for rel in EXPECTED}, set()
     for rel, expected in EXPECTED.items():
         text = (HERE / rel).read_text()
         if re.search(r"\b(sorry|admit|native_decide|axiom|unsafe)\b", text):
             raise SystemExit(f"Review forbidden declaration or token in {rel}")
         if text.count("#print axioms ") != expected:
             raise SystemExit(f"{rel}: manifest expects {expected} axiom reports")
+        needs = {files[m] for m in re.findall(r"^import (\w+)$", text, re.M) if m in files}
+        if needs != set(IMPORTS.get(rel, ())) or not needs <= earlier:
+            raise SystemExit(f"{rel}: the manifest must list its imports, and those files before it: {sorted(needs)}")
+        earlier.add(rel)
     reports = 0
     # A thread for every job, of which WORKERS run at a time. Waiting for an import takes no slot.
     slots = Semaphore(WORKERS)

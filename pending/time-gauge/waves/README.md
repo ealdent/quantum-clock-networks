@@ -230,7 +230,7 @@ Fourteen searches were made. None found a proof that every solution of such a co
 | [Actual.lean](Actual.lean) | What else may act on the matter. Imports `Clocked`. Four. |
 | [Universe.lean](Universe.lean) | The statements with a rate for a universe like ours. Imports `Actual` and `Ours`. Nine. |
 | [Kinds.lean](Kinds.lean) | Oscillators and the kinds I, II and VI₀ satisfy the conditions. Imports `Universe`. Six. |
-| [Cutoff.lean](Cutoff.lean) | A smooth function that is one inside an amplitude and zero far outside. Imports Mathlib only. Three. |
+| [Cutoff.lean](Cutoff.lean) | A smooth function that is one inside an amplitude and zero far outside. Imports `Packet`. Three. |
 | [Weigh.lean](Weigh.lean) | A solution times a weight is again nearly a solution. Imports `Undress`. Four. |
 | [Spread.lean](Spread.lean) | How fast a solution can spread to strong waves. Imports `Weigh`. Three. |
 | [Second.lean](Second.lean) | The two energies cancel at most as much as $U$ curves. Imports `Spread`. Three. |
