@@ -182,6 +182,21 @@
         "argument": "A Hermitian trace-one state and one entropy value fit in d² real coordinates. Their integrals belong to a compact convex hull. Select a positive finite combination, put its labels back in order and recover the two averages. The ordered sample respects the path length.",
         "lean": "PathMoments.Source.reduce makes the selection. PathMoments.Source.real_list allows the carrier to change. PathMoments.Source.qubit and PathMoments.Source.noisy give the qubit upper bounds. PathMoments.Source.beats compares the continuous qubit ceiling with the explicit triple.",
         "limits": "Compact ordered parameter domain with measurable opens and continuous states. Finding one equivalent finite distribution does not show the original distribution was finite. This classical dimension-dependent reduction cannot give a bound uniform in dimension."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "PathTickets.lean",
+          "QubitArc.lean",
+          "ArcLength.lean",
+          "ContinuousQubit.lean"
+        ],
+        "title": "Can the continuous path stay noisy between readings?",
+        "finding": "Yes. The best noisy qubit pair can be joined with no extra angular cost. It attains the optimum even against arbitrary distributions of readings, with a minimum entropy imposed either on each state or on average.",
+        "argument": "Follow a great circle in the lifted sphere of qubit states. The noise is lowest at the ends. The angle between any two positions equals their separation times the full angle, so refining the partition cannot increase its cost. Use the two endpoints equally often.",
+        "lean": "PathMoments.Tilt.distance computes every angle. PathMoments.Tilt.inputs checks the entropy floor. PathMoments.attain and PathMoments.pure_optimum include arbitrary Borel probability competitors.",
+        "limits": "This controls the full path in state space. Intermediate states can change spectrum, a restriction that matters for clocks driven by a fixed Hamiltonian."
       }
     ]
   }

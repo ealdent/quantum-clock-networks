@@ -130,6 +130,20 @@ Each has height $b$. The angle is $\arccos r$. Their mean is diagonal with entri
 
 **A stronger replacement statement.** Starting with any finite qubit list, choose $b=w$ and $r=\sqrt{2f-1}$ instead. These numbers are feasible because the average state has nonnegative squared Bloch radius $2f-1-w^2$. [The new pair](../../explainer/index.html#proof/PathQubit.compress) preserves both $f$ and $w$, costs at most the original sum of angles and has at least as much information. This changes the messages and prior. It need not preserve individual overlaps or represent physical processing of the input list.
 
+### A continuous source can attain the same limit
+
+Allow any Borel distribution of positions on $[0,1]$. Count the entire path, even positions the sender never uses. Its length is bounded by $L$ when every finite ordered sample has cost at most $L$. [Exact finite selection](PATHS.md) gives the same upper bound under either the individual or the average entropy constraint.
+
+There is a path that stays above the entropy floor even **between** the two transmitted states. For $r>0$ put $k=z/r$ and $h=b/r$. For $r=0$ take $k=1,h=0$. With $\theta=\arccos r$ and $a=(2t-1)\theta$, use the lifted coordinates
+
+$$
+ (\sin a,0,k\cos a,h\cos a).
+$$
+
+The height is at least $b$ throughout. The inner product at positions $u$ and $t$ is $\cos(2\theta(t-u))$. Consequently their Bures angle is exactly $\theta|t-u|$. The sum over any ordered sample telescopes and the two endpoints alone already cost $\theta$. Selecting them with equal probabilities gives the stated optimum, even compared with priors that spread probability continuously. At $b=0$ the entire path is pure. With noise the intermediate states can have different eigenvalues from the endpoints. Requiring evolution by a single fixed Hamiltonian would impose an additional restriction.
+
+[Endpoint distribution](../../explainer/index.html#proof/PathMoments.Source.finite_prior) · [Exact angles](../../explainer/index.html#proof/PathMoments.Tilt.distance) · [Minimum entropy](../../explainer/index.html#proof/PathMoments.Tilt.inputs) · [Continuous optimum](../../explainer/index.html#proof/PathMoments.attain) · [Pure limit](../../explainer/index.html#proof/PathMoments.pure_optimum).
+
 ### What the diagram computes
 
 The disk shows only the two Bloch coordinates. In the lifted unit sphere the endpoints are $(\pm x,0,z,b)$. When $r>0$, the midpoint is $(0,0,z/r,b/r)$. Its inner product with either endpoint is $r$. Since the sphere angle is twice the Bures angle, each half costs $\arccos(r)/2$. The midpoint has at least the required entropy. At $r=0$ choose the pure north pole for the midpoint. Give the midpoint probability $t$ and split $1-t$ equally between the endpoints. The mean Bloch vector points north with length $(1-t)z+t z/r$ for $r>0$. The lab computes the resulting entropy difference in bits. The plotted comparison uses floating point. The optimal ceiling and the test for equality have separate formal proofs.
