@@ -39,6 +39,8 @@ Let $p$ be the probability of a wrong sign on $|00\rangle$, and $q$ that on $|11
 
 The projection is the sum of the two rank-one correct-sign outputs. All four outputs, including the wrong signs, are mutually orthogonal. The projector commutes with the total charge. Thus even $p=q=1$ gives the right notebook and an orthogonal joint state. Access to the remaining clocks matters as much as access to the phases.
 
+[Arbitrary hidden phases](PhaseLaw.md) must also agree with the operation on each source component. Two individually successful explanations need not combine into one.
+
 ## Verification
 
 * [Equality on a component](formal/SourceSignAgreement.lean), [exact reconstruction](formal/SourceSignClock.lean) and [conservation and the sharp decoder](formal/SourceSignReader.lean).

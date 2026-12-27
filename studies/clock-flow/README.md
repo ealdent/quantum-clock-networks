@@ -18,6 +18,8 @@
 
 **Holding the observer fixed gives a stronger restriction.** Suppose the candidate branches add up to the same state of the universe, including the notebook. If a fixed reader always recovers the proposed branch, [the present state and the reader determine every branch](Readable.md). The same calculation gives sharp limits on what an imperfect record could hide, even if a validation test were handed the true label. For a binary record, [two proposed accounts with the same state and reader](Compare.md) have a different sharp bound.
 
+**Can this hidden bit explain several operations?** [All finite classical phase models](PhaseLaw.md) with fixed readouts and a common preparation obey an exact criterion. Every operation must preserve the source, and they must commute on its occupied space. The two-clock shift and an exchange pass separately and fail together.
+
 ## Results by question
 
 **Can an internal observer tell whether a transition happened?** [A sharp range](Snapshot.md) gives the greatest disagreement between proposed adjacent memories consistent with the full snapshot distribution. In the quantum example, two contacts with one cell across an exchange and two readings of coexisting cells give identical outcome probabilities for every input and measurement branch. With a matched reference and an independent setting, [a perfect signal](Tag.md) can exclude isolated readers of a common source. A single stationary joint measurement still gives the same result. [Four comparisons on one fixed state](Answers.md) decide whether two answers can be stored together in a classical record. [Related experiments](ObserverSources.md) show how much depends on calibration, choice and discarded trials.
