@@ -49,6 +49,18 @@ $$
 $$
 For the upper bound factor $X$ and $JXJ$ using $V\sqrt R V^\dagger$ and $JV(2P-I)\sqrt R V^\dagger$. Their real Hilbert–Schmidt inner product is $1-m$. The [two-factor inequality](formal/RecallContrast.lean) bounds every effect on these two densities. Averaging them to form $Z$ halves the gap. At $m=1$ the two bounds coincide. A probability gap of $1/2$ allows error in a single trial.
 
+## Both bounds are sharp at every rate
+
+Fix $0<m\le1$. For the upper end use a maximally mixed qubit, $P=|0\rangle\langle0|$ and the real reflection
+$$
+ U=\begin{pmatrix}\sqrt{1-m}&\sqrt m\\\sqrt m&-\sqrt{1-m}\end{pmatrix}.
+$$
+Here $D=mI$. More generally, for any experiment with this scalar mismatch effect put $F=JEJ$ and $t=\sqrt{m(2-m)}$. Compression gives $EFE=(1-m)^2E$ and $FEF=(1-m)^2F$. Expanding the cube shows that $C=(E-F)/t$ satisfies $C^3=C$. As $C$ is Hermitian, $(I+C)/2$ is an effect. Its probability on $X$ is $(1+t)/2$, and it is fair on every alternative. All charges shared by $E,J$ are respected.
+
+For the lower end, mix the two-clock input of certain disagreement with a cell fixed by the question and unchanged as a density by the shift. Use weights $m,1-m$. The second component is already in the alternative class. Erasing the first component costs at most $1/2$ in any probability. The mixture therefore costs at most $m/2$, exactly the guaranteed gap of the range test. The spectator occupies a different energy sector in this example. This construction requires stationarity and allows a mixture of energies. At $m=0$ the bounds agree at zero.
+
+The examples have a source left unchanged by the shift and by the unread question. The mismatch rate alone does not specify how much coherence is accessible in the output.
+
 ## What remains possible
 
 In the [balanced example](formal/CoherenceClocks.lean), take the equal mixture, the symmetric question and the first clock's half-period shift. The inserted and idle experiments agree separately with the corresponding one-reading decoder. The controlled output fails the commutation test maximally. Its matrix $X$ is itself a possible stationary state of the system, command and notebook under the inherited charge. Any single joint reading has exactly the same probability on that static matrix. Excluding *all* static accounts would require some further condition that forbids this matrix or its use. If the resident can independently vary the command, a proposed explanation must cover the whole family of settings. That independence needs separate justification.
@@ -58,4 +70,5 @@ In the [balanced example](formal/CoherenceClocks.lean), take the equal mixture, 
 * [Test](formal/CoherenceEffect.lean), [range](formal/CoherenceRange.lean), [command](formal/CoherenceControl.lean), [isometries](formal/CoherenceSetup.lean), [retained question](formal/CoherenceQuestion.lean), [compression](formal/CoherenceCompression.lean) and [probabilities](formal/CoherenceWitness.lean).
 * [Charge and support](formal/CoherenceStationary.lean), [zero discrepancy](formal/CoherenceZero.lean), [idle recovery](formal/CoherenceExtract.lean) and [exact criterion](formal/CoherenceBoundary.lean).
 * [Erasure](formal/CoherencePinch.lean), [uniform comparison](formal/CoherenceNearest.lean), [factor identities](formal/CoherenceLift.lean), [upper bound](formal/CoherenceCeiling.lean) and [two clocks](formal/CoherenceClocks.lean).
+* [Cubic identity](formal/CoherenceCubic.lean), [angle between ranges](formal/CoherenceAngle.lean), [optimal effect](formal/CoherenceScale.lean), [qubit](formal/CoherenceBit.lean), [upper boundary](formal/CoherenceHigh.lean), [mixtures](formal/CoherenceBlend.lean) and [lower boundary](formal/CoherenceLow.lean).
 * [Numerical check](checks/coherent_command.py) directly constructs the full complex matrices, compares their eigenvalues and tests both boundaries at 51 mismatch values.
