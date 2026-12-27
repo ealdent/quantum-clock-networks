@@ -49,6 +49,12 @@ Another division is the first one moved by a unitary $W$. Riakhovskiy calls it a
 | Two divisions moved by symmetries $M_1$ and $M_2$ of the constraint are equivalent exactly when a unitary of the clock times a unitary of the rest, each commuting with its own energy, carries $M_1^\dagger\Omega$ to $M_2^\dagger\Omega$ times a phase. | `orbit_iff` |
 | **All admissible divisions are equivalent exactly when the count is zero.** With a count of one or more, and so with two shared energies, two admissible divisions are not equivalent. | `unique_iff`, `ambiguous`, `two_blocks` |
 | The count is zero exactly when clock and rest share one energy at most and one of the two has a single level there. | `count_zero_iff` |
+| For a physical vector, the state of the rest when the clock is found at the reading $t$ is its state at reading zero moved by the energy of the rest for the time $t$. | [Change](Change.lean) `schrodinger` |
+| **That state changes, as a ray, for some state of the clock and some reading exactly when two energies carry weight.** With a single energy it only gains a phase. | `changes_iff`, `changes`, `frozen` |
+| **If the rest changes relative to the clock, two admissible divisions are not equivalent.** | `ambiguous` |
+| Seen from a division with the label $s$, the rest changes exactly when two energies have coefficients that are not all zero. Every sharing of the weight among the shared energies is a label. | `label_changes_iff`, `spike_mem` |
+| Seen from some admissible division nothing changes. With two shared energies the rest changes seen from another. | `still`, `moving` |
+| The product of the state of the rest at reading zero with its state at the reading $t$ is $\sum_q e^{i\varepsilon_q t}\,\lvert\psi_0(q)\rvert^2$, where level $q$ of the rest has the energy $-\varepsilon_q$. | `overlap` |
 
 ## What the count measures
 
@@ -73,6 +79,19 @@ Riakhovskiy states the equivalence as "unitaries preserving $C$, $\tau_0$ and $\
 Read word for word, the source's phrase could also ask that the unitary keep the first division, which is to say that it be a product. That reading does not give the source's count. Take the example with two levels and a vector with weight on both. The unitaries that commute with the constraint have six dimensions and the products among them three. The products that keep the vector up to a phase act as a number on each eigenspace of the constraint, so they identify nothing further. That leaves a family of three dimensions, where the source counts one. This paragraph is argued by hand.
 
 The proof only puts earlier statements together. By `admissible`, $W=M\,(u\otimes v)$. The vector $M^\dagger\Omega$ is physical and of length one, so it is made of blocks (`physical_iff`) and has a label (`label`). By `local_iff` the unitaries of the blocks are a unitary of the clock and one of the rest, and these go into $M$. If $U$ makes two divisions equivalent, $M_2^\dagger UM_1$ is a unitary of the clock times one of the rest and commutes with $C$. By `product_iff` each factor commutes with its own energy, so it acts block by block and keeps the label. For the third part, `reach_pairs` gives a symmetry that carries the vector with a given label to $\Omega$.
+
+## When the rest changes
+
+Riakhovskiy remarks that the state of the rest at a clock reading "evolves non-trivially only if at least two blocks are populated", and that the count is at least one "whenever the conditional dynamics is non-trivial". [Change](Change.lean) states and proves both.
+
+Take a state $\varphi$ of the clock. At the reading $t$ the clock is in $\varphi_t=e^{-iH_ct}\varphi$. Given that the clock is found there, the state of the rest has the components $\psi_t(q)=\sum_p\overline{\varphi_t(p)}\,\Omega(p,q)$. It is not brought to length one. The rest **changes relative to the clock** if, for some $\varphi$ and some $t$, the state $\psi_t$ is not a number times $\psi_0$.
+
+- **`schrodinger`.** For a physical vector, $\psi_t=e^{-iH_rt}\psi_0$. This is the mechanism of Page and Wootters.
+- **`changes_iff`.** The rest changes exactly when two energies carry weight in $\Omega$. With one energy, $\psi_t$ is $\psi_0$ times a phase (`frozen`). With two, put the clock in a sum of one level of each and wait until the two phases differ by a half turn (`changes`).
+- **`ambiguous`.** Two energies with weight are two shared energies. The count is then at least one, and by `unique_iff` two admissible divisions are not equivalent. So a clock without interaction leaves the division open wherever anything changes at all. This is the claim in the title of Riakhovskiy's note.
+- **`still`, `moving`.** Whether the rest changes depends on the division. Seen from the division moved by $M$ the vector is $M^\dagger\Omega$. For every physical vector of length one, some symmetry $M$ of the constraint gives a vector with all its weight at one energy, and nothing changes. With two shared energies another gives a vector with half the weight at each, and the rest changes. The label of the division decides which (`label_changes_iff`).
+
+Two steps are by hand. Lean defines the moved state by the phase $e^{-i\varepsilon t}$ on each level of energy $\varepsilon$. That this is the exponential of the diagonal energy is not restated, because the compiled Mathlib used here lacks the matrix exponential. And that the division moved by $M$ sees the vector $M^\dagger\Omega$ is step 1 of the source's argument.
 
 ## Where the proof departs from the source
 
@@ -105,7 +124,7 @@ Give the clock the levels $0$ and $1$ and the rest the levels $0$ and $-1$. The 
 - Which divisions count as the same is this note's reading of one phrase of the source. `orbit_iff` shows that the reading agrees with the orbits named in the source's proof. That the other reading of the phrase gives another count is argued by hand.
 - In [Kernel](Kernel.lean), in `reach` and in `classification` the energies are diagonal, with levels grouped by energy. A Hermitian operator has such a basis by the spectral theorem. That step is not restated. `admissible` holds for any Hermitian $H_c$ and $H_r$, and `product_iff` for any matrices.
 - The dimension is that of the flat set spanned by the labels. That vectors near one another have labels near one another, and the reverse, is not formalized. The check script counts the directions along a typical orbit instead, and the two agree.
-- Riakhovskiy's remark that the rest changes relative to the clock only if two blocks carry weight is not formalized. Only its use is: two blocks give a count of at least one.
+- Riakhovskiy's remark is proved in [Change](Change.lean): the rest changes relative to the clock exactly when two energies carry weight, and then the division is not unique. The state of the clock at a reading is defined there by phases on levels of fixed energy. That this is the exponential of the energy is not restated.
 - The spectra of the two parts are held fixed, as in the source. The [spectrum](../spectrum/README.md) note has six levels that split into clock and rest in two ways with different spectra (`two_ways`). Such divisions are not counted.
 - No dial is given here. With a dial whose readings the clock energy connects, a frame that keeps the dial and the form of the constraint is a change on the clock times one change on the rest. That is the [uniqueness theorem](../rigidity/README.md). Such a frame leaves the division where it is ([Unique](Unique.lean) `product`), so the family of this note does not arise. Riakhovskiy lists fixing the meaning of the clock's observables as one way to remove the freedom.
 
@@ -114,6 +133,7 @@ Give the clock the levels $0$ and $1$ and the rest the levels $0$ and $-1$. The 
 | File | Contents |
 |---|---|
 | [Divisions.lean](Divisions.lean) | 17 audited declarations. The joined theorem: divisions up to equivalence are the labels. Imports Splits and Kernel. |
+| [Change.lean](Change.lean) | 20 audited declarations. When the rest changes relative to the clock, and that the division is then not unique. Imports Unique. |
 | [Unique.lean](Unique.lean) | 11 audited declarations. When the division is unique, and that the classes are the orbits of the source. Imports Divisions. |
 | [Splits.lean](Splits.lean) | 9 audited declarations. Which divisions keep the constraint, and that their unitaries reach every physical vector. Imports Gram. |
 | [Kernel.lean](Kernel.lean) | 8 audited declarations. From the constraint to blocks. Imports Orbits. |
