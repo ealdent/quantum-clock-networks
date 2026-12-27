@@ -269,10 +269,14 @@
         "title": "How can capacity go up when every pair gets closer?",
         "finding": "The first three unit vectors have pairwise inner products −1/2. The replacements have inner products +5/8. Capacity rises from one bit to 1 + log₂(32/27)/4 bits. This answers the capacity question in section 5 of Jozsa and Schlienz in the affirmative.",
         "argument": "The first ensemble fits in a plane. The second occupies three dimensions. Its average at equal priors has eigenvalues 3/4, 1/8 and 1/8. The capacity bounds range over every prior. Separate triples with overlaps +1/4 and −1/4 prevent the two respective directions of the proposed entropy deformation.",
-        "lean": "SignalInfo.jozsa_schlienz_capacity_increase gives a strict separation. SignalInfo.mbStates_uniform_entropy and SignalInfo.defStates_capacity_exact give the exact capacities. SignalInfo.jozsa_schlienz_D1_impossible and SignalInfo.jozsa_schlienz_D2_impossible are statements about weighted Gram matrices.",
+        "lean": "SignalInfo.jozsa_schlienz_capacity_increase gives the separation. SignalInfo.mbStates_uniform_entropy and SignalInfo.defStates_capacity_exact give the capacities. SignalLab.no_D1 and SignalLab.no_D2 lift the distinct deformation counterexamples from weighted Gram matrices to unit vectors and all finite output dimensions.",
         "limits": "The example changes the span. Embed the plane in the larger space for a common alphabet dimension. Capacity here is the maximum entropy of the average pure-state signal. It is different from the success rate of a one-copy guessing game.",
         "files": [
           "JozsaSchlienzCounterexamples.lean"
+        ],
+        "extensions": [
+          "Ensemble.lean",
+          "Extremes.lean"
         ]
       },
       {
@@ -291,7 +295,7 @@
         "title": "Does taking absolute values always raise entropy?",
         "finding": "No. A loop of four pure signals with one negative link has larger entropy than its entrywise magnitude matrix. Both weighted matrices are positive definite for every link magnitude strictly between zero and one half.",
         "argument": "The two eigenvalue lists can be written down exactly. The sign changes a product around the loop that no rephasing of individual vectors can remove. The entropy difference is positive even though all link magnitudes agree.",
-        "lean": "SignalInfo.fannesH_posDef, SignalInfo.fannesAbsH_posDef and the archived SignalInfo.fannes_conjecture1_counterexample establish the four-state inequality and its realization by unit vectors. The audit entry point lists the headline results.",
+        "lean": "SignalLab.four_signals realizes both weighted Gram matrices by two sets of pure signals of the same dimension. SignalInfo.fannesH_posDef and SignalInfo.fannesAbsH_posDef give positive definiteness. SignalInfo.fannes_conjecture1_counterexample proves the four-state inequality despite its historically inaccurate name.",
         "limits": "Correction to the archived name and comments. Conjecture 1 of Fannes and coauthors concerns exactly three states. This rules out the four-state extension even when both matrices are positive definite. The individual pure signal states have rank one.",
         "files": [
           "FannesCounterexample.lean",
@@ -307,6 +311,20 @@
         "limits": "These statements concern Hermitian or positive matrices with specified diagonal, normalization and entry bounds. They do not justify replacing every complex Gram matrix by its absolute values.",
         "files": [
           "VonNeumann.lean"
+        ]
+      },
+      {
+        "dir": ".",
+        "title": "When can making every pair closer raise the information?",
+        "finding": "Suppose the phases of the signal vectors can be chosen to give real nonnegative overlaps. Keep the sending probabilities fixed and assume no two signals are identical up to phase. A strict gain is possible exactly when the weighted Gram matrix has a zero eigenvalue or its matrix logarithm has a negative entry off the diagonal.",
+        "argument": "If no candidate improves entropy, the starting matrix must solve the real optimization. Its optimality conditions force positive eigenvalues and nonnegative off-diagonal log entries. Conversely these two properties give a certificate against every complex competitor. Mixing a better matrix a little toward identical signals makes every pair strictly closer while retaining a gain.",
+        "lean": "SignalLab.strict_gain_iff proves the criterion. SignalLab.strict_iff equates strict and weak possibilities even when the original phases cannot be aligned. SignalLab.no_drop excludes the opposite change for all nonpositive off-diagonals. SignalLab.certificate provides a matching entropy certificate.",
+        "limits": "Positive priors. The new signals may use as many dimensions as there are labels. Compute the matrix logarithm from eigenvalues and eigenvectors. When an eigenvalue vanishes the first condition already decides the test.",
+        "files": [],
+        "extensions": [
+          "Dual.lean",
+          "Strict.lean",
+          "Gain.lean"
         ]
       }
     ]
