@@ -39,7 +39,29 @@ Use the same weights and the same endpoint overlap at every budget. Change the a
 
 [The earlier comparison](../../explainer/index.html#note/curve-information/Curves.md) starts at 1.44037 with slightly different parameters. The new proof bounds finite changes in entropy. Put $x=\cos t$. When $x$ falls by $d\ge0$, the smaller eigenvalue of the two-dimensional block [gains at least](../../explainer/index.html#proof/PathCode.movement) $0.09d$. Throughout the interval the ratio of the larger eigenvalue to the smaller is at least 24. A [tangent inequality](../../explainer/index.html#proof/PathCode.secant) for entropy then bounds the triple’s gain below by $0.279d$ and the best pair’s gain above by $0.152d$. Their difference [grows by at least](../../explainer/index.html#proof/PathCode.widens) $d/8$. This argument only follows the explicit triple and the exact binary benchmark. It does not require regularity of any globally winning family.
 
-## From the continuum to a finite answer
+## Exact sampling in fixed dimension
+
+How could we compare a continuum of readings with the best finite code? **On any given continuous path of $d$-level states, one can reproduce the information of any prior using at most $d^2+1$ positions.** The positions are on that same path, the selected weights are positive and the cost stays within the original budget. The prior may have atoms, a density or neither. For a qubit this already lets the finite ceiling and its entropy-floor version cover every such prior.
+
+The [formal statement](../../explainer/index.html#proof/PathMoments.Source.reduce) uses a compact linearly ordered parameter space with measurable opens, a probability measure, a continuous density matrix and a budget bounding each ordered finite sample. On an interval the last condition is exactly a length bound in the Bures angle. No time derivative is required.
+
+### Why this works
+
+1. Keep the average density matrix and the mean entropy of the signals. These two quantities suffice for the exact Holevo information. To put them in $d^2$ real coordinates, encode each entry by its real part plus its imaginary part. Reading the transposed position separates the two parts by Hermitian symmetry. Add the signal entropy to the first diagonal entry. The trace is one, so the diagonal sum now gives one plus that entropy.
+2. The coordinates are continuous, even where the rank changes. For the entropy, use the matrix function of $-x\log x$ extended by zero. Fixed-dimensional functional calculus on $[0,1]$ is continuous. Taking the trace avoids any need for a continuous choice of eigenvectors.
+3. Their integral is in the convex hull of the coordinate image. Compactness matters here. Carathéodory bounds the number of points in a convex combination by $d^2+1$, so the hull is a finite union of continuous images of compact products. Choose a positive representation, take preimages and order them. Recovering the matrix and entropy gives exactly the desired equalities.
+
+[Convex hull](../../explainer/index.html#proof/PathMoments.compact_hull) · [Ordered positive selection](../../explainer/index.html#proof/PathMoments.quadrature) · [Entropy continuity](../../explainer/index.html#proof/PathMoments.continuous_entropy) · [Recover the matrix](../../explainer/index.html#proof/PathMoments.Source.read_state) · [Recover both averages](../../explainer/index.html#proof/PathMoments.Source.nodes).
+
+### What it buys and what it leaves open
+
+* [Every continuous qubit source](../../explainer/index.html#proof/PathMoments.Source.qubit) obeys the same ceiling as the best pair, including [a mean signal entropy floor](../../explainer/index.html#proof/PathMoments.Source.noisy). The [three-level example](../../explainer/index.html#proof/PathMoments.Source.beats) beats even this qubit benchmark at the stated budgets.
+* With the output dimension allowed to change, a [finite real pure list](../../explainer/index.html#proof/PathMoments.Source.real_list) can carry at least as much at no greater cost. The selection step keeps the old states. Only this second step changes them.
+* This finds **one equivalent prior** in fixed dimension. The original prior may still have infinite support. The continuous optimization in the draft allows the dimension itself to grow without bound. The next proof has different assumptions and a different conclusion about the support of a candidate itself.
+
+The sampling principle is classical. [Schumacher and Westmoreland, §5](https://arxiv.org/pdf/quant-ph/9912122#page=8) use Uhlmann and Carathéodory to discuss optimal ensembles with at most $d^2$ states for a channel. Here the request is to match both averages of a specified prior, even for a nonconvex path image. [Merkle, Theorems 3.2–3.3](https://arxiv.org/pdf/1506.05551#page=7) gives the stronger $d^2$ selection for a path-connected domain by applying the mean-value theorem to these coordinates. The $d^2+1$ proof above also allows disconnected parameter sets.
+
+## When the prior itself must have finite support
 
 The [main formal implication](../../explainer/index.html#proof/PathFlow.from_integral) uses a real Hilbert space, $L>0$, $b>0$ and any Borel probability measure $\mu$ on $[0,L]$. It allows atoms, a density, singular continuous weights or a mixture. Write $h$ for the force, intended to be $Hx$ for the centered negative logarithm of the average density. The integrated equation defines
 
