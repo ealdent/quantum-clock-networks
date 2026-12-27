@@ -181,6 +181,7 @@ EXPECTED = {
     "forever/Settles.lean": 2,
     "forever/Shares.lean": 3,
     "forever/Covers.lean": 4,
+    "forever/Possible.lean": 3,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -317,6 +318,7 @@ IMPORTS = {
     "forever/Settles.lean": ("forever/Sums.lean",),
     "forever/Shares.lean": ("forever/Settles.lean",),
     "forever/Covers.lean": ("forever/Shares.lean", "many/Shared.lean"),
+    "forever/Possible.lean": ("forever/Covers.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -326,7 +328,8 @@ TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check
          "relativity/check.py", "spacetime/check.py", "broken/check.py", "matter/check.py",
          "divisions/check.py", "own/check.py", "many/check.py", "waves/check.py")
 FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuild/numerics.py",
-          "own/numerics.py", "many/numerics.py", "waves/numerics.py", "waves/closed.py", "endless/numerics.py")
+          "own/numerics.py", "many/numerics.py", "waves/numerics.py", "waves/closed.py", "endless/numerics.py",
+          "forever/numerics.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
 LEAN = which(os.environ.get("LEAN", "lean"))
