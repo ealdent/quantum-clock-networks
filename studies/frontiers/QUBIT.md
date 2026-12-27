@@ -132,7 +132,7 @@ Each has height $b$. The angle is $\arccos r$. Their mean is diagonal with entri
 
 ### A continuous source can attain the same limit
 
-Allow any Borel distribution of positions on $[0,1]$. Count the entire path, even positions the sender never uses. Its length is bounded by $L$ when every finite ordered sample has cost at most $L$. [Exact finite selection](PATHS.md) gives the same upper bound under either the individual or the average entropy constraint.
+Allow any Borel distribution of positions on $[0,1]$. Count the entire path, even positions the sender never uses. Its length is bounded by $L$ when every finite ordered sample has cost at most $L$. [Exact finite selection](PATHS.md) gives the same upper bound under either the individual or the average entropy constraint. Keeping the [mean height as an extra statistic](../../explainer/index.html#proof/PathMoments.Source.mean_noise) gives the bound under the height constraints too.
 
 There is a path that stays above the entropy floor even **between** the two transmitted states. For $r>0$ put $k=z/r$ and $h=b/r$. For $r=0$ take $k=1,h=0$. With $\theta=\arccos r$ and $a=(2t-1)\theta$, use the lifted coordinates
 

@@ -41,9 +41,9 @@ Use the same weights and the same endpoint overlap at every budget. Change the a
 
 ## Exact sampling in fixed dimension
 
-How could we compare a continuum of readings with the best finite code? **On any given continuous path of $d$-level states, one can reproduce the information of any prior using at most $d^2+1$ positions.** The positions are on that same path, the selected weights are positive and the cost stays within the original budget. The prior may have atoms, a density or neither. For a qubit this already lets the finite ceiling and its entropy-floor version cover every such prior.
+How could we compare a continuum of readings with the best finite code? **On a continuous path of $d$-level states over an interval, at most $d^2$ positions suffice to reproduce the information of any prior.** This means four for a qubit and nine for a three-level system. The positions are on that same path, the selected weights are positive and the cost stays within the original budget. The prior may have atoms, a density or neither. For a qubit this already lets the finite ceiling and its entropy-floor version cover every such prior.
 
-The [formal statement](../../explainer/index.html#proof/PathMoments.Source.reduce) uses a compact linearly ordered parameter space with measurable opens, a probability measure, a continuous density matrix and a budget bounding each ordered finite sample. On an interval the last condition is exactly a length bound in the Bures angle. No time derivative is required.
+The [general statement](../../explainer/index.html#proof/PathMoments.Source.reduce) allows $d^2+1$ positions. It uses a compact linearly ordered parameter space with measurable opens, a probability measure, a continuous density matrix and a budget bounding each ordered finite sample. On an interval the last condition is exactly a length bound in the Bures angle. No time derivative is required.
 
 ### Why this works
 
@@ -61,6 +61,14 @@ The [formal statement](../../explainer/index.html#proof/PathMoments.Source.reduc
 
 The sampling principle is classical. [Schumacher and Westmoreland, §5](https://arxiv.org/pdf/quant-ph/9912122#page=8) use Uhlmann and Carathéodory to discuss optimal ensembles with at most $d^2$ states for a channel. Here the request is to match both averages of a specified prior, even for a nonconvex path image. [Merkle, Theorems 3.2–3.3](https://arxiv.org/pdf/1506.05551#page=7) gives the stronger $d^2$ selection for a path-connected domain by applying the mean-value theorem to these coordinates. The $d^2+1$ proof above also allows disconnected parameter sets.
 
+### Why an interval saves one position
+
+Lean checks the stronger selection for connected sets using an intermediate value argument. Suppose the first reduction needed all $k+1$ points in $k=d^2$ real coordinates. These points are affinely independent, so every other point $y$ has unique coordinates $\alpha_i(y)$ relative to these vertices. They sum to one and can have either sign. Divide each by the corresponding original weight $p_i>0$. At each vertex, its own ratio is strictly largest. Across the connected image, the maximum must be tied somewhere. Otherwise the identity of its winner would split the image into disjoint open sets.
+
+At a tie the maximum $B$ is positive because the weighted average of the ratios is one. Give the new point $y$ weight $1/B$ and the old points weights $p_i-\alpha_i(y)/B$. This preserves the two averages and leaves all weights nonnegative. At least two old weights vanish. Dropping zero weights leaves at most $k$ positions. The same argument with an extra coordinate [preserves one more continuous statistic](../../explainer/index.html#proof/PathMoments.Source.more) using at most $d^2+1$ positions.
+
+[Tie](../../explainer/index.html#proof/PathMoments.equal_max) · [Smaller hull](../../explainer/index.html#proof/PathMoments.smaller) · [Ordered selection](../../explainer/index.html#proof/PathMoments.connected_quadrature) · [Continuous source](../../explainer/index.html#proof/PathMoments.Source.connected) · [Changing the carrier](../../explainer/index.html#proof/PathMoments.Source.connected_change).
+
 ### Can a finite list really be driven along a continuous path?
 
 Yes, when the sender can design any continuous path of density matrices. **The finite and continuous problems have exactly the same attainable information values at each fixed dimension and budget.** The result works for each value, including those below the maximum. It is about the geometry of quantum states. It allows corners, permits changes of spectrum and places no restriction on how to drive the states.
@@ -69,7 +77,7 @@ Here is the missing direction. Suppose a list specifies $n+1$ density matrices. 
 
 Follow the shortest great-circle arc between the vectors. Mapping a point $Z$ on the arc to $ZZ^\dagger$ cannot increase the angle between any two points. Since the endpoints already use the full angle, the triangle inequality forces equality on every subarc. Join the segments. Every ordered partition costs at most the original sum of angles, and sampling at the prescribed positions recovers the whole sum. Assign the original probabilities to those positions. The matrices, their mean entropy and the Holevo information agree exactly. Labels with identical states may occupy different positions.
 
-[Unitary alignment](../../explainer/index.html#proof/PathMoments.aligned) · [Maximum overlap](../../explainer/index.html#proof/PathMoments.overlap_le) · [Triangle inequality](../../explainer/index.html#proof/PathMoments.turn_triangle) · [Shortest arc](../../explainer/index.html#proof/PathMoments.segment) · [Join](../../explainer/index.html#proof/PathMoments.append_track) · [Exact cost](../../explainer/index.html#proof/PathMoments.realize) · [Exact information](../../explainer/index.html#proof/PathMoments.insert_list) · [Both directions](../../explainer/index.html#proof/PathMoments.values).
+[Unitary alignment](../../explainer/index.html#proof/PathMoments.aligned) · [Maximum overlap](../../explainer/index.html#proof/PathMoments.overlap_le) · [Triangle inequality](../../explainer/index.html#proof/PathMoments.turn_triangle) · [Shortest arc](../../explainer/index.html#proof/PathMoments.segment) · [Join](../../explainer/index.html#proof/PathMoments.append_track) · [Exact cost](../../explainer/index.html#proof/PathMoments.realize) · [Exact information](../../explainer/index.html#proof/PathMoments.insert_list) · [Both directions](../../explainer/index.html#proof/PathMoments.connected_values).
 
 The purification method and shortest paths are established geometry. See [Uhlmann on transition probability](https://doi.org/10.1016/0034-4877(76)90060-4) and [Carrasco and Spehner on geodesics for singular states](https://arxiv.org/abs/2606.06759). The formal proof here needs existence, even with changing ranks. It makes no uniqueness claim.
 

@@ -175,12 +175,17 @@
           "MomentRules.lean",
           "PathCoordinates.lean",
           "PathNodes.lean",
-          "PathReduction.lean"
+          "PathReduction.lean",
+          "CoordinateTie.lean",
+          "SmallerHull.lean",
+          "ConnectedHull.lean",
+          "ConnectedSource.lean",
+          "ExtraMoment.lean"
         ],
         "title": "Can finitely many positions reproduce a continuous source?",
-        "finding": "Yes in fixed finite dimension. For a continuous path with d output levels and any probability distribution over positions, at most d² + 1 actual positions suffice to match the average state and mean entropy, hence the information. The same qubit ceiling holds for a continuous spread of readings.",
-        "argument": "A Hermitian trace-one state and one entropy value fit in d² real coordinates. Their integrals belong to a compact convex hull. Select a positive finite combination, put its labels back in order and recover the two averages. The ordered sample respects the path length.",
-        "lean": "PathMoments.Source.reduce makes the selection. PathMoments.Source.real_list allows the carrier to change. PathMoments.Source.qubit and PathMoments.Source.noisy give the qubit upper bounds. PathMoments.Source.beats compares the continuous qubit ceiling with the explicit triple.",
+        "finding": "Yes in fixed finite dimension. For a continuous path with d output levels and any probability distribution over positions, at most d² actual positions on an interval suffice to match the average state and mean entropy, hence the information. Allow d² + 1 if the domain can be disconnected or if an interval must also match another continuous average.",
+        "argument": "A Hermitian trace-one state and one entropy value fit in d² real coordinates. Their integrals belong to a compact convex hull. Select a positive finite combination, put its labels back in order and recover the two averages. The ordered sample respects the path length. On a connected set, a tie for the largest rescaled affine coordinate lets one new point replace two.",
+        "lean": "PathMoments.Source.reduce treats compact ordered domains. PathMoments.Source.connected saves a position on connected domains. PathMoments.Source.more preserves one extra average. PathMoments.Source.real_list allows the carrier to change. PathMoments.Source.qubit and PathMoments.Source.noisy give the qubit upper bounds. PathMoments.Source.beats compares the continuous qubit ceiling with the explicit triple.",
         "limits": "Compact ordered parameter domain with measurable opens and continuous states. Finding one equivalent finite distribution does not show the original distribution was finite. This classical dimension-dependent reduction cannot give a bound uniform in dimension."
       },
       {
@@ -215,7 +220,7 @@
         "title": "Does a continuous path cost more than the readings on it?",
         "finding": "Every finite list can be joined continuously in the same dimension at exactly its original cost. At each budget the attainable information values agree in both descriptions. A continuous three-level source beats all qubit paths and all two-signal lists from 1.44036603428 radians upward.",
         "argument": "Represent each pair by unit vectors whose inner product equals the root fidelity. A shortest spherical arc projects to a path of density matrices. Projection can only shorten distances, and the endpoints already use the entire arc length. Joining such arcs preserves the cost of the whole list.",
-        "lean": "PathMoments.segment and PathMoments.realize check the geometry including singular states. PathMoments.insert_list keeps the prior. PathMoments.values gives the equivalence and PathMoments.three_levels the strict dimension comparison.",
+        "lean": "PathMoments.segment and PathMoments.realize check the geometry including singular states. PathMoments.insert_list keeps the prior. PathMoments.connected_values gives the equivalence and PathMoments.three_levels the strict dimension comparison.",
         "limits": "The paths may have corners or change spectrum. Equal spacing of the labels does not impose a single clock Hamiltonian. The geometry is established. The first transition could occur earlier."
       }
     ]
