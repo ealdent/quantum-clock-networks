@@ -165,6 +165,8 @@ EXPECTED = {
     "endless/Regardless.lean": 5,
     "endless/Spent.lean": 5,
     "endless/Exactly.lean": 4,
+    "endless/Cosmos.lean": 4,
+    "endless/Count.lean": 3,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -286,6 +288,8 @@ IMPORTS = {
     "endless/Sea.lean": ("endless/Endless.lean",),
     "endless/Spent.lean": ("endless/Sea.lean", "endless/Regardless.lean"),
     "endless/Exactly.lean": ("endless/Spent.lean",),
+    "endless/Cosmos.lean": ("endless/Exactly.lean",),
+    "endless/Count.lean": ("endless/Regardless.lean", "many/Exact.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
