@@ -149,8 +149,8 @@ theorem lack0 (T : Tame w C G) : 0 ≤ lack w C G := by
 
 /-- **What a trial solution misses is small for every state that is not too
     steep.** Only one slope of each of the two states is needed. -/
-theorem missed [CompleteSpace V] (T : Tame w C G) {ε : ℝ} (hε : ε * ε = 1) {φ F : Shape n → V} (a : Ok φ) (b : Ok F) {L M m s : ℝ} (hm : m ≤ 3 * w.q - 2 * w.r) (hs : 1 ≤ s) (M0 : 0 ≤ M)
-    (p1 : ‖pack (high w C φ)‖ ≤ L) (p2 : ∀ j, ‖pack (dir (axis j) φ)‖ ≤ L * s ^ (w.r + 1 - w.q)) (f1 : ‖pack (high w C F)‖ ≤ M) (f2 : ∀ j, ‖pack (dir (axis j) F)‖ ≤ M * s ^ (w.r + 1 - w.q)) :
+theorem missed [CompleteSpace V] (T : Tame w C G) {ε : ℝ} (hε : ε * ε = 1) {φ F : Shape n → V} (a : Ok φ) (b : Ok F) {L M m s β : ℝ} (hβ : w.r + 1 - w.q ≤ β) (hm : m ≤ w.q + 2 - 2 * β) (hs : 1 ≤ s) (M0 : 0 ≤ M)
+    (p1 : ‖pack (high w C φ)‖ ≤ L) (p2 : ∀ j, ‖pack (dir (axis j) φ)‖ ≤ L * s ^ β) (f1 : ‖pack (high w C F)‖ ≤ M) (f2 : ∀ j, ‖pack (dir (axis j) F)‖ ≤ M * s ^ β) :
     w.pace s * ‖inner ℂ (pack (miss w ε φ s)) (pack F)‖ ≤ lack w C G * (L * M) * s ^ (-m) := by
   have k0 := w.k0
   have c0 := w.c0
@@ -212,22 +212,23 @@ theorem missed [CompleteSpace V] (T : Tame w C G) {ε : ℝ} (hε : ε * ε = 1)
     exact (mul_le_mul x1 ((low_norm T (top_two b.1) b.2).trans f1) (norm_nonneg _) (by positivity)).trans (le_of_eq (by ring))
   let J := 1 / (2 * w.k * (w.r + 1 - w.q))
   have J0 : 0 ≤ J := by simp only [J]; positivity
-  have t3 : ‖inner ℂ (((w.b₁ s : ℝ) : ℂ) • pack (kin W)) (pack F)‖ ≤ w.b₁ s * (n * (1 + J * G)) * (s ^ (w.r + 1 - w.q)) ^ 2 * (L * M) := by
+  have t3 : ‖inner ℂ (((w.b₁ s : ℝ) : ℂ) • pack (kin W)) (pack F)‖ ≤ w.b₁ s * (n * (1 + J * G)) * (s ^ β) ^ 2 * (L * M) := by
     rw [inner_smul_left, conj_ofReal, norm_mul, norm_real, Real.norm_of_nonneg hb1, ← kin_sym (top_two oW.1) oW.2 (top_two b.1) b.2, kin_with (top_two oW.1) oW.2 (top_two b.1) b.2]
-    have one : ∀ j, ‖inner ℂ (pack (dir (axis j) W)) (pack (dir (axis j) F))‖ ≤ (1 + J * G) * (s ^ (w.r + 1 - w.q)) ^ 2 * (L * M) := fun j => by
+    have one : ∀ j, ‖inner ℂ (pack (dir (axis j) W)) (pack (dir (axis j) F))‖ ≤ (1 + J * G) * (s ^ β) ^ 2 * (L * M) := fun j => by
       refine (norm_inner_le_norm _ _).trans ?_
       have y := dir_le T a hε (phase w s) (bend w s) (Clock.time w.k w.q s) j
-      have y1 : ‖pack (dir (axis j) W)‖ ≤ (1 + J * G) * s ^ (w.r + 1 - w.q) * L := by
+      have y1 : ‖pack (dir (axis j) W)‖ ≤ (1 + J * G) * s ^ β * L := by
         refine y.trans ?_
         rw [bend_is s0]
-        have := mul_le_mul_of_nonneg_left p1 (by have := P (w.r + 1 - w.q); positivity : 0 ≤ J * s ^ (w.r + 1 - w.q) * G)
-        have := p2 j
+        have k1 := mul_le_mul_of_nonneg_left p1 (by have := P (w.r + 1 - w.q); positivity : 0 ≤ J * s ^ (w.r + 1 - w.q) * G)
+        have k2 := mul_le_mul_of_nonneg_left (less hs hβ) (by positivity : 0 ≤ J * G * L)
+        have k3 := p2 j
         simp only [J] at *; linarith
-      exact (mul_le_mul y1 (f2 j) (norm_nonneg _) (by have := P (w.r + 1 - w.q); positivity)).trans (le_of_eq (by ring))
+      exact (mul_le_mul y1 (f2 j) (norm_nonneg _) (by have := P β; positivity)).trans (le_of_eq (by ring))
     have := (norm_sum_le Finset.univ fun j => inner ℂ (pack (dir (axis j) W)) (pack (dir (axis j) F))).trans (Finset.sum_le_sum fun j _ => one j)
     rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] at this
     exact (mul_le_mul_of_nonneg_left this hb1).trans (le_of_eq (by ring))
-  have sum : ‖inner ℂ (pack (miss w ε φ s)) (pack F)‖ ≤ ((w.b₂ s / 2 * h) ^ 2 + 2 * w.q * w.b₂ s / s / 2 / w.pace s * h + w.b₁ s * (n * (1 + J * G)) * (s ^ (w.r + 1 - w.q)) ^ 2) * (L * M) := by
+  have sum : ‖inner ℂ (pack (miss w ε φ s)) (pack F)‖ ≤ ((w.b₂ s / 2 * h) ^ 2 + 2 * w.q * w.b₂ s / s / 2 / w.pace s * h + w.b₁ s * (n * (1 + J * G)) * (s ^ β) ^ 2) * (L * M) := by
     rw [eq, inner_sub_left, inner_add_left]
     refine (norm_sub_le _ _).trans ?_
     have := norm_add_le (inner ℂ (pack (Trial.lift w (w.b₂ s / 2) (w.b₃ s / 2) (Trial.lift w (w.b₂ s / 2) (w.b₃ s / 2) W))) (pack F)) (inner ℂ ((I * ε : ℂ) • pack (Trial.lift w a' b' W)) (pack F))
@@ -240,17 +241,18 @@ theorem missed [CompleteSpace V] (T : Tame w C G) {ε : ℝ} (hε : ε * ε = 1)
     have : s ^ (w.r - 2 * w.q - 1) = s ^ (w.r - 2 * w.q) / s := by rw [Real.rpow_sub_one s0.ne']
     have hp := pc.ne'
     rw [this]; field_simp; simp only [World.b₂]; field_simp
-  have x3 : w.pace s * (w.b₁ s * (n * (1 + J * G)) * (s ^ (w.r + 1 - w.q)) ^ 2) = w.c / w.k * (n * (1 + J * G)) * s ^ (2 * w.r - 3 * w.q) := by
-    have : s ^ (2 * w.r - 3 * w.q) = s ^ w.q * (s ^ (-2 * w.q - 2) * (s ^ (w.r + 1 - w.q) * s ^ (w.r + 1 - w.q))) := by
+  have x3 : w.pace s * (w.b₁ s * (n * (1 + J * G)) * (s ^ β) ^ 2) = w.c / w.k * (n * (1 + J * G)) * s ^ (2 * β - w.q - 2) := by
+    have : s ^ (2 * β - w.q - 2) = s ^ w.q * (s ^ (-2 * w.q - 2) * (s ^ β * s ^ β)) := by
       rw [← Real.rpow_add s0, ← Real.rpow_add s0, ← Real.rpow_add s0]; ring_nf
     simp only [World.pace, World.b₁]; rw [this]; field_simp
   have y1 : s ^ (2 * w.r - 3 * w.q) ≤ s ^ (-m) := less hs (by linarith)
   have y2 : s ^ (w.r - 2 * w.q - 1) ≤ s ^ (-m) := less hs (by linarith)
+  have y3 : s ^ (2 * β - w.q - 2) ≤ s ^ (-m) := less hs (by linarith)
   have z1 := mul_le_mul_of_nonneg_left y1 (by positivity : 0 ≤ h ^ 2 / (4 * w.k ^ 3))
   have z2 := mul_le_mul_of_nonneg_left y2 (by positivity : 0 ≤ w.q * h / w.k ^ 2)
-  have z3 := mul_le_mul_of_nonneg_left y1 (by positivity : 0 ≤ w.c / w.k * (n * (1 + J * G)))
-  calc _ ≤ w.pace s * (((w.b₂ s / 2 * h) ^ 2 + 2 * w.q * w.b₂ s / s / 2 / w.pace s * h + w.b₁ s * (n * (1 + J * G)) * (s ^ (w.r + 1 - w.q)) ^ 2) * (L * M)) := mul_le_mul_of_nonneg_left sum pc.le
-    _ = (w.pace s * (w.b₂ s / 2 * h) ^ 2 + w.pace s * (2 * w.q * w.b₂ s / s / 2 / w.pace s * h) + w.pace s * (w.b₁ s * (n * (1 + J * G)) * (s ^ (w.r + 1 - w.q)) ^ 2)) * (L * M) := by ring
+  have z3 := mul_le_mul_of_nonneg_left y3 (by positivity : 0 ≤ w.c / w.k * (n * (1 + J * G)))
+  calc _ ≤ w.pace s * (((w.b₂ s / 2 * h) ^ 2 + 2 * w.q * w.b₂ s / s / 2 / w.pace s * h + w.b₁ s * (n * (1 + J * G)) * (s ^ β) ^ 2) * (L * M)) := mul_le_mul_of_nonneg_left sum pc.le
+    _ = (w.pace s * (w.b₂ s / 2 * h) ^ 2 + w.pace s * (2 * w.q * w.b₂ s / s / 2 / w.pace s * h) + w.pace s * (w.b₁ s * (n * (1 + J * G)) * (s ^ β) ^ 2)) * (L * M) := by ring
     _ ≤ (h ^ 2 / (4 * w.k ^ 3) * s ^ (-m) + w.q * h / w.k ^ 2 * s ^ (-m) + w.c / w.k * (n * (1 + J * G)) * s ^ (-m)) * (L * M) := by
         rw [x1, x2, x3]; exact mul_le_mul_of_nonneg_right (by linarith) (mul_nonneg L0 M0)
     _ = _ := by simp only [lack, h, J]; ring
