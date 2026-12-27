@@ -341,6 +341,23 @@
         "argument": "The information and the variance determine the phase gap. Cancellation at π forces the actual date distribution onto the endpoints because the sine is positive everywhere between them. The real part fixes their equal weights. The reverse construction gives the bound exactly, including a constant clock at zero.",
         "lean": "PathClock.Clock.endpoint_law identifies the entire probability measure. PathClock.Clock.equality is the equivalence for positive budgets. PathClock.Clock.optimum constructs a two-level clock and compares it with every finite dimension.",
         "limits": "At zero cost every reading is the same state, so the date law is unrestricted. The classification concerns a stationary average and charges time times energy spread, with no restriction on the spacing of available levels."
+      },
+      {
+        "dir": ".",
+        "files": [],
+        "extensions": [
+          "ClockMeasures.lean",
+          "RemotePreparation.lean",
+          "RemoteBorn.lean",
+          "ClockShell.lean",
+          "ShellReader.lean",
+          "RemoteOptimum.lean"
+        ],
+        "title": "Which ensembles can a stationary partner prepare?",
+        "finding": "Exactly those whose average commutes with the signal Hamiltonian. This holds for the entire distribution on a single pure orbit. Arbitrarily large finite auxiliary systems, initial mixtures and general measurements on the partner cannot improve the short-window optimum.",
+        "argument": "Keep every outcome. Averaging the conditional states gives the stationary reduced state. For the reverse direction, pair each occupied energy with its opposite, then measure the partner using the complex conjugate phases. The phase cancellations give a normalized measurement, even for continuous distributions.",
+        "lean": "RemoteTime.born connects the conditional state with joint test probabilities. RemoteTime.criterion proves the equivalence. RemoteTime.maximum and equality give the optimum and all ties. RemoteTime.cannot_supply rules out the specific three-date clock.",
+        "limits": "The total Hamiltonian is additive. The timing observable on the partner may require a phase reference. Discarding failures, touching the signal or treating the entire laboratory as one joint measurement changes the question."
       }
     ]
   }
