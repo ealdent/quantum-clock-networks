@@ -1,4 +1,5 @@
 {
+  "answer_table.py": "64 complex four-probe tests with 13 record labels and 219 joint measurements or failed extensions",
   "arrow.py": "33 finite optima, conjugate folds, 7 faithful delayed returns\n180 irregular spectra, trace budgets, compatibility and noise\n3 short filter recoveries, including 21 readings from 4,920 moments",
   "basis_links.py": "All three-label graphs and charge partitions, two four-label stationary pairs and identity",
   "broadcast.py": "4 singlet spectra, 60 word ensembles, 300 modular drifts and 200 spacelike packings",
