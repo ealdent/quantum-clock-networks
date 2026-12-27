@@ -114,7 +114,7 @@ Two separate corrections have to die out, and both do so from the same number on
 - **The bending of the square root.** Its effect adds up as $\int s^{-3q}\,ds$, which is finite for $q>1/3$.
 - **The momenta.** Their effect adds up as $\int s^{-q-2/3}\,ds$, which is also finite for $q>1/3$. This integral is the distance that light can still travel. It is finite exactly if there are regions from which no signal will ever arrive.
 
-A possible reading is that the parts of the field become independent when the expansion carries them out of each other's reach. **I do not know whether that is the reason.** With $d$ dimensions of space, the speeding up starts at $q=1-2/d$, but the first correction still needs $q>1/3$. The two agree only for $d=3$ ([check](check.py)). This may be a coincidence of the model.
+A possible reading is that the parts of the field become independent when the expansion carries them out of each other's reach. **I do not know whether that is the reason.** With $d$ dimensions of space, the speeding up starts at $q=1-2/d$, but the first correction still needs $q>1/3$. The two agree only for $d=3$ ([check](check.py)). This may be a coincidence of the model. The [next study](../waves/README.md) settles the point for this model. For gravitational waves the link to the speeding up holds in every number of dimensions, and for matter at rest it is a coincidence of three dimensions.
 
 ## What this says about emergence
 
@@ -127,13 +127,13 @@ For the main question of this folder: this is a proof, within a model, that the 
 
 ## Limits
 
-- **One number of the geometry.** Space is flat, finite and the same everywhere. The shape of space and gravitational waves are left out. It is not known whether such a cut is a good approximation to a full quantum theory of gravity.
+- **One number of the geometry.** Space is flat, finite and the same everywhere. The shape of space and gravitational waves are left out here and added in the [next study](../waves/README.md). It is not known whether such a cut is a good approximation to a full quantum theory of gravity.
 - **Finitely many momenta.** All theorems have a finite number of pairs, as large as one likes. The bounds on the errors grow with that number, so a field with infinitely many momenta does not follow.
 - **The background is given.** Its energy is a fixed function of the size. Only the field and the size are quantum quantities.
 - **Spin one half.** Fields without spin and with a very small mass behave differently when the expansion speeds up. They stop swinging. They are not covered.
 - **Pairs do not interact** except through the size of the universe. `exact` allows other interactions. `follows` and `exactly` do not contain them.
 - **Result 4 has the field at rest.** For moving momenta the "if" is proved in Result 3 and the "only if" is not. That change goes on for ever when the expansion slows down is proved for matter at rest only.
-- **Mixed backgrounds** are covered in Result 3 for empty space with matter at rest and radiation, and not in Result 4. Curvature of space is not covered.
+- **Mixed backgrounds** are covered in Result 3 for empty space with matter at rest and radiation, and not in Result 4. Curvature of space is not covered here. The [next study](../waves/README.md) has it.
 - **The order of the factors in the constraint is a choice**, as in the last study. So is the condition that states are bounded in Result 2.
 - **"Up to an error that dies out" is a statement about late times.** At any finite size there is an error. The theorems do not bound it, but [numerics](numerics.py) shows its size in examples.
 
