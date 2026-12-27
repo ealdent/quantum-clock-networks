@@ -30,6 +30,7 @@
   "latch.py": "13-position coherent write, two copies, use and compulsory reset\n1044 vote bounds, 39 spectral witnesses\n2035 cyclic subsets, 143 exact archive optima\n200 cut identities and 74 two-sided overlap saturations",
   "linear_options.py": "Exact commutants, three levels, duplicate sectors and complex phases",
   "links.py": "2 positions. Connected 1, all link tests pass 1, single line from fixed root 1.\n3 positions. Connected 4, all link tests pass 3, single line from fixed root 2.\n4 positions. Connected 38, all link tests pass 16, single line from fixed root 6.\n5 positions. Connected 728, all link tests pass 125, single line from fixed root 24.\nCrossing example. Every phase pair has a mode. The joint weights expose the failure.\nUncontrolled cycle. All named tests pass. Joint qutrit replacements still factor.\nBoth signs retain zero on each of six selected rim links. The other nine links matter.",
+  "mirror_order.py": "252 products, 32 mixed extensions and certain rejection for all four clock embeddings",
   "mix_controls.py": "25 complete unitary syntheses, 25 directed pairs and sparse switch checks",
   "mix_cycle.py": "28 stationary-sector examples and 5 connected reflections",
   "orbit_mixed.py": "Exact determinant, conditional forecasts, phase freedom and full and partial support",
