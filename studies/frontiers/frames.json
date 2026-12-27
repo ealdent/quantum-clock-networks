@@ -326,6 +326,24 @@
           "Strict.lean",
           "Gain.lean"
         ]
+      },
+      {
+        "dir": ".",
+        "title": "How can the bound survive loops and zero eigenvalues?",
+        "finding": "A matrix split into one block per signal can represent a mixed preparation. One test per pair bounds the entropy, even when different pairs require incompatible ways to line up their internal states.",
+        "argument": "First prove that reading in a basis cannot increase relative entropy. Complete a square in two eigenbases and compare the slopes of functions whose endpoint differences give the two entropies. Then sum over walks on the graph. Each step contracts by at most the weight assigned to the edge. This bounds all loops at once.",
+        "lean": "SignalRead.measured proves the basis comparison, including singular references on the stated support. SignalRead.gibbs gives the weighted exponential bound. InformationGraph.domination and SignalRead.normed_shift bound the block exponential. SignalRead.block_bound combines the results.",
+        "limits": "The finite block calculation assumes a trace-one positive matrix, diagonal data for each label and an admissible contraction for each pair. The reference can have zeros. The physical construction is a further step.",
+        "files": [],
+        "extensions": [
+          "Rate.lean",
+          "Probe.lean",
+          "Quadratic.lean",
+          "Measured.lean",
+          "GibbsBound.lean",
+          "BlockHeat.lean",
+          "BlockBound.lean"
+        ]
       }
     ]
   }

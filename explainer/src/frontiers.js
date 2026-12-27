@@ -33,7 +33,7 @@ function photoExperiment() {
 }
 
 const reviewLabels = {
-  review:"Findings", clocks:"Clocks", signals:"Signals", programming:"Detector proof",
+  review:"Findings", clocks:"Clocks", signals:"Signals", mixed:"Noisy signals", programming:"Detector proof",
   problems:"Earlier problems", passage:"Passage test", contact:"Shared link",
   relay:"Fresh questions", pairing:"Independent sources", return:"Read again",
   carrier:"Source memory", links:"Two-bit test", pulses:"Reversible switches", visibility:"Which clocks work?",
@@ -260,7 +260,7 @@ const crossLinks = {
   "path-capacity":["curve-information","dimension","time","signal-information"],
   "time-gauge":["clock-record-time","clock-emergence","jt-clock-review","time"],
   "programmable-measurements":["review/programming","review/problems","dimension"],
-  "signal-information":["review/signals","curve-information","path-capacity"]
+  "signal-information":["review/signals","review/mixed","curve-information","path-capacity"]
 };
 function investigationLinks(items) {
   if (!items.length) return "";

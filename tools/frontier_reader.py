@@ -47,6 +47,7 @@ REVIEWS = {OUT / filename: route for filename, route in (
     ("READERS.md", "review/readers"),
     ("BINARY.md", "review/binary"),
     ("PATHS.md", "review/paths"),
+    ("MIXED.md", "review/mixed"),
     *INTERVENTIONS,
 )}
 
