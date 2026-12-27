@@ -64,7 +64,7 @@
   {
     "id": "path-capacity",
     "title": "How many distinct messages make the best use of a quantum path?",
-    "takeaway": "A transmitter can vary a quantum state along a path of fixed angular length. Should it use a continuum of positions, or only a few? The draft argues that a finite set always wins. A concrete three-state code already beats every binary code at 1.44036603428 radians.",
+    "takeaway": "A transmitter can vary a quantum state along a path of fixed angular length. Should it use a continuum of positions, or only a few? Lean rules out infinite support under the draft’s integrated path equation and optimality conditions. Establishing those conditions for every optimum is a separate written argument. A concrete three-state code already beats every binary code at 1.44036603428 radians.",
     "relation": "Extends the signal study’s short-path bound and approximation by finite alphabets. Length is the sum of angles traveled between states. It is a budget for distinguishability. Converting it to seconds would require an independent dynamical law.",
     "status": "The numerical crossing near 1.440366034278 compares two candidate families. The rational certificate gives a strict upper bound on how long binary codes can remain best. The exact global transition and the next winning alphabet size remain open.",
     "experiments": [
@@ -75,11 +75,12 @@
           "Flux.lean",
           "Bound.lean"
         ],
+        "extensions": ["Contacts.lean", "Propagate.lean", "Finite.lean", "Budget.lean", "Kernel.lean", "Evolution.lean", "Candidate.lean", "Count.lean", "Speed.lean"],
         "title": "Could an optimum need infinitely many messages?",
-        "finding": "The draft assigns the same positive share of a finite variance to each interior signal and half a share to either endpoint. An infinite alphabet would exhaust that budget. A turn through angle φ assigns mass a(1 − cos φ), where a is the mass at either end.",
+        "finding": "Under the integrated path equation and optimality conditions, every signal position in the interior consumes the same positive share of a finite variance. Either endpoint uses half a share. Hence a continuum or even an accumulating sequence cannot occur. A turn through angle φ assigns mass a(1 − cos φ), where a is the mass at either end.",
         "argument": "Start at the first endpoint. On a shortest arc the contact function returns to zero with its slope reversed. At the next contact it must jump to turn back down. Repeat until the variance budget runs out.",
-        "lean": "PathFlux.next_zero checks the slope reversal, PathFlux.contact_forced forces a positive mass from a jump, PathFlux.turn_cost computes its cost, and PathCount.count_bound uses the supplied spectral estimates.",
-        "limits": "The passage from arbitrary priors to this contact law needs the variational and operator arguments in the note. The resulting linear upper bound is too large to use for enumeration."
+        "lean": "PathFlow.from_integral starts with a Borel probability measure. PathFlow.differentiate handles atoms, PathFlow.laws derives the contact equations and PathContact.exhaustion rules out accumulation. PathFlow.bound adds the explicit numerical ceiling when supplied the spectral estimates.",
+        "limits": "Transferring a mixed-state optimizer to a pure path, establishing existence, deriving the integrated equation by varying it and justifying the domain of the logarithm remain written arguments. The numerical ceiling is too large for enumeration."
       },
       {
         "dir": ".",

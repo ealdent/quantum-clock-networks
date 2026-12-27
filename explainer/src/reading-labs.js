@@ -4,7 +4,8 @@ const readingLabs = {
   "case/time-gauge/1": spacingLab,
   "case/clock-record-time/1": archiveLab,
   "case/clock-record-time/2": sectorLab,
-  "case/clock-record-time/3": binaryLab
+  "case/clock-record-time/3": binaryLab,
+  "case/path-capacity/2": signalsLab
 };
 
 function mountReadingLab(route) {
@@ -182,5 +183,51 @@ function binaryLab(area) {
   }
   range.oninput=update;
   area.querySelectorAll("[data-bit]").forEach(b=>b.onclick=()=>{range.value=b.dataset.bit;update();});
+  update();
+}
+
+function signalsLab(area) {
+  area.innerHTML=`<p class="kicker">Compare two codes · Pure signals</p>
+    <h2 id="codesHeading">When is a third message useful?</h2>
+    <p>The first code sends either endpoint with equal probability. The other spends half its path reaching a middle signal. It sends that signal 13.93% of the time and splits the rest evenly. Compare the information in the two average states.</p>
+    <div class="reading-controls">
+      <label>Path length in radians <output id="codeLength"></output>
+        <input type="range" id="codeBudget" min="1.3" max="1.55" step="any" value="1.45" aria-describedby="codeScope"></label>
+      <div>Three minus two, in nats <output id="codeGap"></output></div>
+    </div>
+    <div class="reading-actions">
+      <button type="button" data-code="1.43">1.43 radians</button>
+      <button type="button" data-code="exact">Certified example</button>
+      <button type="button" data-code="1.45">1.45 radians</button>
+    </div>
+    <div id="codePlot"></div>
+    <div class="reading-result"><strong id="codeVerdict" aria-live="polite"></strong><p id="codeMeaning"></p></div>
+    <p class="caption" id="codeScope">Bars show Holevo information on a 0 to 1 nat scale. One nat is about 1.44 bits. The slider uses ordinary floating-point arithmetic. Only the highlighted example has a separate proof of this tiny gap.</p>
+    <div class="resource-links">${link("review/paths","Derivation and limits")}${link("check/path-capacity/certificate","Exact arithmetic")}${link("case/path-capacity/3","Search more codes")}${link("proof/PathFlow.from_integral","Finite support")}</div>`;
+  const get=id=>area.querySelector("#"+id), range=get("codeBudget"), exactLength=1.44036603428;
+  const entropy=eigs=>eigs.reduce((s,x)=>s-x*Math.log(x),0);
+  function update(certified=false) {
+    const L=certified?exactLength:+range.value;
+    const p=0.139297634,r=0.270853333,a=(1-p)/2, x=Math.cos(L);
+    const u=a*(1-r),s=1-u,z=Math.sqrt(s*s-4*a*p*(r-x));
+    const binary=entropy([(1+x)/2,(1-x)/2]),ternary=entropy([u,(s-z)/2,(s+z)/2]);
+    const delta=ternary-binary, near=Math.abs(delta)<1e-10;
+    get("codeLength").textContent=labNumber(L,11);
+    range.setAttribute("aria-valuetext",labNumber(L,11)+" radians");
+    get("codeGap").textContent=certified ? "> 0.0000000000001" : (delta>=0?"+":"")+delta.toPrecision(5);
+    get("codePlot").innerHTML=[["Two",binary],["Three",ternary]].map(([name,H])=>
+      `<div class="reading-bar"><span>${name}</span><div aria-hidden="true"><b style="left:0;width:${100*H}%"></b><i style="left:${100*H}%"></i></div><span>${H.toFixed(7)} nats</span></div>`).join("");
+    get("codeVerdict").textContent=certified ? "The triple wins even though the bars look equal" :
+      near ? "Too close to call from this calculation" :
+      delta>0 ? "The triple carries more information" : "The pair beats this particular triple";
+    get("codeMeaning").textContent=certified ?
+      "The rational certificate keeps lower and upper bounds throughout. A strict win rules out every two-signal code here. The first length where a pair loses could be smaller." :
+      "The two-signal benchmark is optimal among pairs. This one triple need not be the best triple. Comparing the two does not locate a global transition.";
+  }
+  range.oninput=()=>update();
+  area.querySelectorAll("[data-code]").forEach(b=>b.onclick=()=>{
+    const exact=b.dataset.code==="exact";
+    range.value=exact ? exactLength : b.dataset.code;update(exact);
+  });
   update();
 }
