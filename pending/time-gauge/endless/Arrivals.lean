@@ -6,7 +6,7 @@ import Exact
 
 /- How many waves may enter. The condition is that the volumes at which the waves enter
    have a finite sum of 1/volume. -/
-namespace Count
+namespace Arrivals
 open Filter Topology
 
 theorem inv_low (j : ℕ) : Real.log (j + 2) - Real.log (j + 1) ≤ 1 / ((j : ℝ) + 1) := by
@@ -103,4 +103,4 @@ theorem slowly {ε v : ℝ} (ε0 : 0 < ε) (v0 : 0 < v) {V : ℕ → ℝ} (hV : 
 #print axioms fixed
 #print axioms fixed_not
 #print axioms slowly
-end Count
+end Arrivals

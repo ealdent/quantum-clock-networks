@@ -6,18 +6,18 @@ namespace Exactly
 open Filter Topology Complex Quiet Crowd Entry Ahead Matter Toll Endless Sea Spent Regardless
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
-variable {w : Sky} {h p : ℕ → Module.End ℂ F} {H C : F →L[ℂ] F} {x y : ℝ → F}
+variable {w : Sky} {h p : ℕ → Module.End ℂ F} {H C : F →L[ℂ] F} {x y : ℝ → F} {o : ℕ}
 
 /-- **All solutions stay bounded, with their rates.** -/
-theorem calm (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y fun _ => 0) (s1 : Summable w.first) (light : ∑' j, w.first j + w.b₃ (w.S 0) * ‖H‖ ≤ 1 / 2)
+theorem calm (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H o N x y fun _ => 0) (ho : w.S o = w.S 0) (s1 : Summable w.first) (light : ∑' j, w.first j + w.b₃ (w.S 0) * ‖H‖ ≤ 1 / 2)
     (all : Tendsto w.S atTop atTop) : ∃ X, ∀ t, w.S 0 ≤ t → ‖x t‖ ≤ X ∧ ‖y t‖ ≤ X := by
-  set B := Real.exp (∑' j, drag w j + loseH w ‖H‖ 0 2 (w.S 0)) * Real.sqrt (gap w h p H (fun _ => (0 : F)) x y 0 (w.S 0)) with hB
+  set B := Real.exp (∑' j, drag w j + loseH w ‖H‖ 0 2 (w.S 0)) * Real.sqrt (gap w h p H (fun _ => (0 : F)) x y o (w.S 0)) with hB
   have B0 : 0 ≤ B := by positivity
   refine ⟨2 * B, fun t ht => ?_⟩
-  obtain ⟨N, hN, N0⟩ := ((all.eventually_ge_atTop t).and (eventually_gt_atTop 0)).exists
-  obtain ⟨n, hn, h'⟩ := stage (S := w.S) N N0 ⟨ht, hN⟩
+  obtain ⟨N, hN, oN⟩ := ((all.eventually_ge_atTop t).and (eventually_gt_atTop o)).exists
+  obtain ⟨n, on, hn, h'⟩ := later w.mono ho oN ⟨ht, hN⟩
   have l : ∑ j ∈ Finset.range N, w.first j + w.b₃ (w.S 0) * ‖H‖ ≤ 1 / 2 := (add_le_add (s1.sum_le_tsum _ fun j _ => first_nonneg j) le_rfl).trans light
-  have m := stays (st N) (rest_zero (w := w) (h := h) (p := p) (H := H) (N := N)) (so N) (A := 0) (m := 2) le_rfl one_lt_two (fun s _ => by simp) l n hn t h'
+  have m := stays (st N) (rest_zero (w := w) (h := h) (p := p) (H := H) (N := N)) (so N) ho (A := 0) (m := 2) le_rfl one_lt_two (fun s _ => by simp) l n on hn t h'
   rw [norm_zero, zero_mul, add_zero] at m
   have u := (used_le (w := w) (H := H) (A := 0) (m := 2) le_rfl one_lt_two hn (s0_of h'.1)).trans (add_le_add ((drag_sum s1).sum_le_tsum (Finset.range N) fun j _ => drag_nonneg j) le_rfl)
   have k : Real.sqrt (gap w h p H (fun _ => (0 : F)) x y n t) ≤ B := m.trans (mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr u) (Real.sqrt_nonneg _))
@@ -75,11 +75,11 @@ noncomputable def whole (w : Sky) (h p : ℕ → Module.End ℂ F) (H : F →L[�
 
 theorem of_one (N : ℕ) : Of h p N (ContinuousLinearMap.id ℂ F) := fun _ _ => ⟨Commute.one_left _, Commute.one_left _⟩
 
-theorem whole_moves (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y fun _ => 0) {n : ℕ} {s : ℝ} (hs : s ∈ Set.Ioo (w.S n) (w.S (n + 1))) :
+theorem whole_moves (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H o N x y fun _ => 0) {n : ℕ} (on : o ≤ n) {s : ℝ} (hs : s ∈ Set.Ioo (w.S n) (w.S (n + 1))) :
     HasDerivAt (whole w h p H x y) ((fades w h p (ContinuousLinearMap.id ℂ F) x n s).re + -2 * w.q * w.b₃ s / s * (inner ℂ (x s) (H (x s))).re) s := by
   have e : ∀ x, H ((ContinuousLinearMap.id ℂ F) x) - (ContinuousLinearMap.id ℂ F) (H x) = ((0 : ℝ) : ℂ) • (ContinuousLinearMap.id ℂ F) x := fun x => by simp
-  have a := moves st so of_one e 1 (by norm_num) hs
-  have b := moves st so of_one e (-1) (by norm_num) hs
+  have a := moves st so of_one e 1 (by norm_num) on hs
+  have b := moves st so of_one e (-1) (by norm_num) on hs
   have c := reCLM.hasFDerivAt.comp_hasDerivAt s ((a.add b).const_mul (1 / 2 : ℂ))
   have eq : whole w h p H x y = fun s => reCLM (1 / 2 * (Regardless.part 1 (ContinuousLinearMap.id ℂ F) H 0 w.b₃ (sea w h p (ContinuousLinearMap.id ℂ F) x) x y s + Regardless.part (-1) (ContinuousLinearMap.id ℂ F) H 0 w.b₃ (sea w h p (ContinuousLinearMap.id ℂ F) x) x y s)) := by
     funext t
@@ -91,7 +91,7 @@ theorem whole_moves (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x 
   simp only [Regardless.off, zero_mul, zero_div, mul_zero, ofReal_zero, ofReal_one, ofReal_neg, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, ContinuousLinearMap.id_apply]
   ring
 
-theorem part_cont (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y fun _ => 0) (hC : ∀ N, Of h p N C) (σ ν : ℝ) (n : ℕ) :
+theorem part_cont (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H o N x y fun _ => 0) (hC : ∀ N, Of h p N C) (σ ν : ℝ) {n : ℕ} (on : o ≤ n) :
     ContinuousOn (Regardless.part σ C H ν w.b₃ (sea w h p C x) x y) (Set.Icc (w.S n) (w.S (n + 1))) := by
   have sub : Set.Icc (w.S n) (w.S (n + 1)) ⊆ Set.Ici (w.S 0) := fun s hs => (w.mono (Nat.zero_le n)).trans hs.1
   have cx := (so 0).cx.mono sub
@@ -100,15 +100,15 @@ theorem part_cont (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y 
   have c : ∀ a : ℝ, ContinuousOn (fun s => ((ν * w.b₃ s / a : ℝ) : ℂ)) (Set.Icc (w.S n) (w.S (n + 1))) := fun a => continuous_ofReal.comp_continuousOn ((continuousOn_const.mul cb).div_const a)
   have f : ∀ {u v : ℝ → F}, ContinuousOn u (Set.Icc (w.S n) (w.S (n + 1))) → ContinuousOn v (Set.Icc (w.S n) (w.S (n + 1))) → ContinuousOn (fun s => inner ℂ (u s) (C (v s))) (Set.Icc (w.S n) (w.S (n + 1))) :=
     fun hu hv => hu.inner (C.continuous.comp_continuousOn hv)
-  have en := (((f cy cy).add (f cx cx)).add (sea_cont st so hC n)).add ((continuous_ofReal.comp_continuousOn cb).mul (f cx (H.continuous.comp_continuousOn cx)))
+  have en := (((f cy cy).add (f cx cx)).add (sea_cont st so hC on)).add ((continuous_ofReal.comp_continuousOn cb).mul (f cx (H.continuous.comp_continuousOn cx)))
   exact (en.add ((c 2).mul (f cx cx))).add (continuousOn_const.mul (((f cx cy).sub (f cy cx)).add ((c 4).mul ((f cx cy).add (f cy cx)))))
 
-theorem whole_nonneg (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y fun _ => 0) (s1 : Summable w.first) (light : ∑' j, w.first j + w.b₃ (w.S 0) * ‖H‖ ≤ 1 / 2)
-    {n : ℕ} {s : ℝ} (hs : s ∈ Set.Icc (w.S n) (w.S (n + 1))) : 0 ≤ whole w h p H x y s := by
+theorem whole_nonneg (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H o N x y fun _ => 0) (s1 : Summable w.first) (light : ∑' j, w.first j + w.b₃ (w.S 0) * ‖H‖ ≤ 1 / 2)
+    {n : ℕ} (on : o ≤ n) {s : ℝ} (hs : s ∈ Set.Icc (w.S n) (w.S (n + 1))) : 0 ≤ whole w h p H x y s := by
   have l : ∑ j ∈ Finset.range (n + 1), w.first j + w.b₃ (w.S 0) * ‖H‖ ≤ 1 / 2 := (add_le_add (s1.sum_le_tsum _ fun j _ => first_nonneg j) le_rfl).trans light
   have low := load_low (st (n + 1)) n.lt_succ_self x hs.1 (light_at (norm_nonneg H) l n.lt_succ_self hs.1)
   have e : whole w h p H x y s = ‖y s‖ ^ 2 + ‖x s‖ ^ 2 + load w h p H n x s := by
-    rw [whole, energy, sea_is st so of_one hs, load, full_is, inner_add_right, inner_sum, inner_smul_right, add_re, add_re, add_re, add_re, ← self_re, ← self_re, add_assoc]; rfl
+    rw [whole, energy, sea_is st so of_one on hs, load, full_is, inner_add_right, inner_sum, inner_smul_right, add_re, add_re, add_re, add_re, ← self_re, ← self_re, add_assoc]; rfl
   rw [e]
   nlinarith [sq_nonneg ‖y s‖, sq_nonneg ‖x s‖]
 
@@ -118,8 +118,8 @@ noncomputable def heap (w : Sky) (h p : ℕ → Module.End ℂ F) (H C : F →L[
     - X ^ 2 * ((|ν| + ‖H‖) * w.b₃ s + (2 * |ν| * ‖H‖ + 3 / 2 * ν ^ 2) * tail w s))
 
 /-- Between two entries the time is disturbed by no more than this. -/
-theorem off_heap (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y fun _ => 0) (hC : ∀ N, Of h p N C) (q1 : 1 ≤ w.q) {X σ ν : ℝ} (hσ : |σ| = 1)
-    {n : ℕ} {s : ℝ} (hs : s ∈ Set.Ioo (w.S n) (w.S (n + 1))) (hx : ‖x s‖ ≤ X) (hy : ‖y s‖ ≤ X) :
+theorem off_heap (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H o N x y fun _ => 0) (hC : ∀ N, Of h p N C) (q1 : 1 ≤ w.q) {X σ ν : ℝ} (hσ : |σ| = 1)
+    {n : ℕ} (on : o ≤ n) {s : ℝ} (hs : s ∈ Set.Ioo (w.S n) (w.S (n + 1))) (hx : ‖x s‖ ≤ X) (hy : ‖y s‖ ≤ X) :
     ∃ G', HasDerivAt (heap w h p H C x y X ν) G' s ∧ ‖Regardless.off σ C H ν (w.pace s) (w.b₃ s) (-2 * w.q * w.b₃ s / s) (sea w h p C x s) (fades w h p C x n s) x y s‖ ≤ G' := by
   have s0 : 0 < s := Sky.late hs.1.le
   have s1 : 1 ≤ s := (Sky.S1 (w := w) n).trans hs.1.le
@@ -140,7 +140,7 @@ theorem off_heap (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y f
   have hb'' : -2 * w.q * w.b₃ s / s = -b' := by rw [hb']; ring
   set D := (fades w h p (ContinuousLinearMap.id ℂ F) x n s).re + -2 * w.q * w.b₃ s / s * (inner ℂ (x s) (H (x s))).re with hD
   have x2 : ‖x s‖ ^ 2 ≤ X ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hx 2
-  refine ⟨_, (((((((whole_moves st so hs).neg.div_const (2 * w.q - w.r)).add ((((ramp_moves hs).const_mul (1 / (2 * w.q - w.r) + 1 / (2 * w.q + 2))).sub ((b₃_moves (w := w) s0).const_mul (‖H‖ / (2 * w.q - w.r)))).const_mul (X ^ 2)))).const_mul (2 * w.q + 2 + |ν| / w.k)).sub
+  refine ⟨_, (((((((whole_moves st so on hs).neg.div_const (2 * w.q - w.r)).add ((((ramp_moves hs).const_mul (1 / (2 * w.q - w.r) + 1 / (2 * w.q + 2))).sub ((b₃_moves (w := w) s0).const_mul (‖H‖ / (2 * w.q - w.r)))).const_mul (X ^ 2)))).const_mul (2 * w.q + 2 + |ν| / w.k)).sub
     ((((b₃_moves (w := w) s0).const_mul (|ν| + ‖H‖)).add ((tail_moves (w := w) s0).const_mul (2 * |ν| * ‖H‖ + 3 / 2 * ν ^ 2))).const_mul (X ^ 2))).const_mul ‖C‖), ?_⟩
   rw [← hB, ← hD, hb'']
   -- the time runs slower than the logarithm of the size
@@ -162,7 +162,7 @@ theorem off_heap (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y f
     rw [le_div_iff₀ γ]
     calc 1 / s * W * (2 * w.q - w.r) = (2 * w.q - w.r) / s * W := by ring
       _ ≤ _ := down
-  have k1 : ‖sea w h p C x s‖ ≤ ‖C‖ * (W + B * X ^ 2) := (sea_le st so hC c').trans (by gcongr)
+  have k1 : ‖sea w h p C x s‖ ≤ ‖C‖ * (W + B * X ^ 2) := (sea_le st so hC on c').trans (by gcongr)
   have k2 : ‖fades w h p C x n s‖ ≤ ‖C‖ * ((2 * w.q + 2) / s * (W + B * X ^ 2)) := (fades_le st hC hs.1.le).trans (by gcongr)
   refine (off_le (C := C) (H := H) hσ P.le b hx hy).trans ?_
   rw [abs_neg, abs_of_nonneg b0']
@@ -183,27 +183,27 @@ theorem off_heap (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y f
     every quantity C of the matter that changes its energy by ν, the growing part of C (σ = 1)
     turns with exp(iντ) in the end, and the shrinking part (σ = -1) with exp(-iντ). The
     time τ is the same for all solutions, and does not contain the waves. -/
-theorem exactly (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y fun _ => 0) (hC : ∀ N, Of h p N C) (q1 : 1 ≤ w.q)
+theorem exactly (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H o N x y fun _ => 0) (ho : w.S o = w.S 0) (hC : ∀ N, Of h p N C) (q1 : 1 ≤ w.q)
     (s1 : Summable w.first) (light : ∑' j, w.first j + w.b₃ (w.S 0) * ‖H‖ ≤ 1 / 2) (all : Tendsto w.S atTop atTop)
     {ν : ℝ} (e : ∀ x, H (C x) - C (H x) = (ν : ℂ) • C x) {σ : ℝ} (hσ : |σ| = 1) :
     ∃ L, Tendsto (fun s => exp (-(σ * I * ν * ((time w s : ℝ) : ℂ))) * (energy C H w.b₃ (sea w h p C x) x y s + σ * I * weight C x y s)) atTop (𝓝 L) := by
-  obtain ⟨X, hX⟩ := calm st so s1 light all
+  obtain ⟨X, hX⟩ := calm st so ho s1 light all
   have σ2 : σ ^ 2 = 1 := by rw [← sq_abs, hσ, one_pow]
   set f : ℝ → ℂ := fun s => exp (-(σ * I * ν * ((time w s : ℝ) : ℂ))) * Regardless.part σ C H ν w.b₃ (sea w h p C x) x y s with hf
   have unit : ∀ s, ‖exp (-(σ * I * ν * ((time w s : ℝ) : ℂ)))‖ = 1 := fun s => by
     rw [show -((σ : ℂ) * I * ν * ((time w s : ℝ) : ℂ)) = ((-(σ * ν * time w s) : ℝ) : ℂ) * I by push_cast; ring, norm_exp_ofReal_mul_I]
   -- between two entries
-  have near : ∀ n, ∀ a b, w.S n ≤ a → a ≤ b → b ≤ w.S (n + 1) → ‖f b - f a‖ ≤ heap w h p H C x y X ν b - heap w h p H C x y X ν a := fun n a b ha hab hb => by
+  have near : ∀ n, o ≤ n → ∀ a b, w.S n ≤ a → a ≤ b → b ≤ w.S (n + 1) → ‖f b - f a‖ ≤ heap w h p H C x y X ν b - heap w h p H C x y X ν a := fun n on a b ha hab hb => by
     have sub : Set.Icc a b ⊆ Set.Icc (w.S n) (w.S (n + 1)) := Set.Icc_subset_Icc ha hb
     have cb : ContinuousOn w.b₃ (Set.Icc (w.S n) (w.S (n + 1))) := fun s hs => (b₃_moves (Sky.late hs.1)).continuousAt.continuousWithinAt
     have ct : ContinuousOn (tail w) (Set.Icc (w.S n) (w.S (n + 1))) := fun s hs => (tail_moves (Sky.late hs.1)).continuousAt.continuousWithinAt
     have cτ : ContinuousOn (time w) (Set.Icc (w.S n) (w.S (n + 1))) := fun s hs => (time_moves (Sky.late hs.1)).continuousAt.continuousWithinAt
     have cw : ContinuousOn (whole w h p H x y) (Set.Icc (w.S n) (w.S (n + 1))) := by
-      have c1 := part_cont st so of_one 0 0 n
+      have c1 := part_cont st so of_one 0 0 on
       have : whole w h p H x y = fun s => (Regardless.part 0 (ContinuousLinearMap.id ℂ F) H 0 w.b₃ (sea w h p (ContinuousLinearMap.id ℂ F) x) x y s).re := by
         funext t; simp [whole, Regardless.part]
       rw [this]; exact continuous_re.comp_continuousOn c1
-    have cf : ContinuousOn f (Set.Icc (w.S n) (w.S (n + 1))) := (continuous_exp.comp_continuousOn (continuousOn_const.mul (continuous_ofReal.comp_continuousOn cτ)).neg).mul (part_cont st so hC σ ν n)
+    have cf : ContinuousOn f (Set.Icc (w.S n) (w.S (n + 1))) := (continuous_exp.comp_continuousOn (continuousOn_const.mul (continuous_ofReal.comp_continuousOn cτ)).neg).mul (part_cont st so hC σ ν on)
     have cG : ContinuousOn (heap w h p H C x y X ν) (Set.Icc (w.S n) (w.S (n + 1))) := by
       have cr := ramp_cont (w := w) n
       unfold heap
@@ -212,28 +212,32 @@ theorem exactly (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y fu
     have H0 : ∀ s, ∃ G', s ∈ Set.Ioo a b → HasDerivAt (heap w h p H C x y X ν) G' s ∧ ‖Regardless.off σ C H ν (w.pace s) (w.b₃ s) (-2 * w.q * w.b₃ s / s) (sea w h p C x s) (fades w h p C x n s) x y s‖ ≤ G' := fun s => by
       by_cases hs : s ∈ Set.Ioo a b
       · have k := hX s ((w.mono (Nat.zero_le n)).trans (ins s hs).1.le)
-        obtain ⟨G', d, l⟩ := off_heap (ν := ν) st so hC q1 hσ (ins s hs) k.1 k.2
+        obtain ⟨G', d, l⟩ := off_heap (ν := ν) st so hC q1 hσ on (ins s hs) k.1 k.2
         exact ⟨G', fun _ => ⟨d, l⟩⟩
       · exact ⟨0, fun h => absurd h hs⟩
     choose G' hG using H0
     refine slide hab (cf.mono sub) (cG.mono sub) (f' := fun s => exp (-(σ * I * ν * ((time w s : ℝ) : ℂ))) * Regardless.off σ C H ν (w.pace s) (w.b₃ s) (-2 * w.q * w.b₃ s / s) (sea w h p C x s) (fades w h p C x n s) x y s) (fun s hs => ?_) (fun s hs => (hG s hs).1) fun s hs => ?_
     · have s0 : 0 < s := Sky.late (ins s hs).1.le
       have dt := ((lift (time_moves (w := w) s0)).const_mul ((σ : ℂ) * I * ν)).neg.cexp
-      refine (dt.mul (moves st so hC e σ σ2 (ins s hs))).congr_deriv ?_
+      refine (dt.mul (moves st so hC e σ σ2 on (ins s hs))).congr_deriv ?_
       simp only [Pi.neg_apply]; push_cast; ring
     · rw [norm_mul, unit, one_mul]; exact (hG s hs).2
   have far : ∀ s t, w.S 0 ≤ s → s ≤ t → ‖f t - f s‖ ≤ heap w h p H C x y X ν t - heap w h p H C x y X ν s := fun s t hs hst => by
     obtain ⟨N, hN⟩ := (all.eventually_ge_atTop t).exists
-    exact link near N s t hs hst hN
+    refine link (S := fun n => w.S (n + o)) (fun n a b h1 h2 h3 => near (n + o) (Nat.le_add_left o n) a b h1 h2 ?_) N s t ?_ hst (hN.trans (w.mono (Nat.le_add_right N o)))
+    · have : n + 1 + o = n + o + 1 := by ring
+      simpa only [this] using h3
+    · show w.S (0 + o) ≤ s
+      rwa [Nat.zero_add, ho]
   have k0 := w.k0
   have q0 : 0 < w.q := by linarith
   have γ := Sky.γ0 (w := w)
   have top : ∀ s, w.S 0 ≤ s → heap w h p H C x y X ν s ≤ ‖C‖ * ((2 * w.q + 2 + |ν| / w.k) * (X ^ 2 * ((1 / (2 * w.q - w.r) + 1 / (2 * w.q + 2)) * ∑' j, drag w j))) := fun s hs => by
-    obtain ⟨N, hN, N0⟩ := ((all.eventually_ge_atTop s).and (eventually_gt_atTop 0)).exists
-    obtain ⟨n, -, h'⟩ := stage (S := w.S) N N0 ⟨hs, hN⟩
+    obtain ⟨N, hN, oN⟩ := ((all.eventually_ge_atTop s).and (eventually_gt_atTop o)).exists
+    obtain ⟨n, on, -, h'⟩ := later w.mono ho oN ⟨hs, hN⟩
     have s0 : 0 < s := Sky.late hs
     have b := (Sky.b_pos (w := w) s0).2.2
-    have E0 := whole_nonneg st so s1 light h'
+    have E0 := whole_nonneg st so s1 light on h'
     have R := ramp_le s1 h'
     have t0 : 0 ≤ tail w s := by
       have : 0 < 3 * w.q - 1 := by linarith

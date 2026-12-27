@@ -3,24 +3,24 @@ import Exactly
 /- The energy of the waves fades, compared with the energy of empty space, again and
    again to any small amount. So the growing part of the state itself carries matter that
    turns with the time. -/
-namespace Fade
+namespace Dwindle
 open Filter Topology Complex Quiet Crowd Entry Ahead Matter Toll Endless Sea Spent Regardless Exactly
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
-variable {w : Sky} {h p : ℕ → Module.End ℂ F} {H C : F →L[ℂ] F} {x y : ℝ → F}
+variable {w : Sky} {h p : ℕ → Module.End ℂ F} {H C : F →L[ℂ] F} {x y : ℝ → F} {o : ℕ}
 
 /-- **The energy of all waves together fades.** Beyond every size there is a size at which it is as small
     as one likes, also when it is seen with a quantity of the matter. -/
-theorem fade (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y fun _ => 0) (hC : ∀ N, Of h p N C)
+theorem fade (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H o N x y fun _ => 0) (ho : w.S o = w.S 0) (hC : ∀ N, Of h p N C)
     (s1 : Summable w.first) (light : ∑' j, w.first j + w.b₃ (w.S 0) * ‖H‖ ≤ 1 / 2) (all : Tendsto w.S atTop atTop)
     {ε : ℝ} (ε0 : 0 < ε) (a : ℝ) : ∃ s, a ≤ s ∧ w.S 0 ≤ s ∧ ‖sea w h p C x s‖ ≤ ε := by
   by_contra no
   push_neg at no
-  obtain ⟨X, hX⟩ := calm st so s1 light all
+  obtain ⟨X, hX⟩ := calm st so ho s1 light all
   have q0 := Sky.q0 (w := w)
   have r0 := w.r0
   have γ := Sky.γ0 (w := w)
-  obtain ⟨m, hm⟩ := (all.eventually_ge_atTop a).exists
+  obtain ⟨m, hm, om⟩ := ((all.eventually_ge_atTop a).and (eventually_ge_atTop o)).exists
   set δ := ε / (‖C‖ + 1) with hδ
   have c1 : 0 < ‖C‖ + 1 := by positivity
   have δ0 : 0 < δ := by positivity
@@ -29,11 +29,12 @@ theorem fade (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y fun _
   -- as long as the energy does not fade, the expansion keeps drawing on a finite stock
   have near : ∀ n, ∀ u v, w.S (n + m) ≤ u → u ≤ v → v ≤ w.S (n + 1 + m) → ‖(0 : ℝ) - 0‖ ≤ G v - G u := fun n u v hu huv hv => by
     rw [show n + 1 + m = n + m + 1 by ring] at hv
+    have on : o ≤ n + m := om.trans (Nat.le_add_left m n)
     have sub : Set.Icc u v ⊆ Set.Icc (w.S (n + m)) (w.S (n + m + 1)) := Set.Icc_subset_Icc hu hv
     have pos : ∀ s ∈ Set.Icc (w.S (n + m)) (w.S (n + m + 1)), 0 < s := fun s hs => Sky.late hs.1
     have cG : ContinuousOn G (Set.Icc (w.S (n + m)) (w.S (n + m + 1))) := by
       have c2 : ContinuousOn (whole w h p H x y) (Set.Icc (w.S (n + m)) (w.S (n + m + 1))) := by
-        have c1 := part_cont st so of_one 0 0 (n + m)
+        have c1 := part_cont st so of_one 0 0 on
         have : whole w h p H x y = fun s => (Regardless.part 0 (ContinuousLinearMap.id ℂ F) H 0 w.b₃ (sea w h p (ContinuousLinearMap.id ℂ F) x) x y s).re := by
           funext t; simp [whole, Regardless.part]
         rw [this]; exact continuous_re.comp_continuousOn c1
@@ -46,7 +47,7 @@ theorem fade (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y fun _
       huv continuousOn_const (cG.mono sub) (fun s _ => hasDerivAt_const s _) (fun s hs => ?_) fun s hs => ?_
     · have hs' : s ∈ Set.Ioo (w.S (n + m)) (w.S (n + m + 1)) := ⟨hu.trans_lt hs.1, hs.2.trans_le hv⟩
       have s0 : 0 < s := Sky.late hs'.1.le
-      exact ((whole_moves st so hs').neg.add (((ramp_moves hs').const_mul _).sub ((b₃_moves s0).const_mul _))).sub ((Real.hasDerivAt_log s0.ne').const_mul _)
+      exact ((whole_moves st so on hs').neg.add (((ramp_moves hs').const_mul _).sub ((b₃_moves s0).const_mul _))).sub ((Real.hasDerivAt_log s0.ne').const_mul _)
     · have hs' : s ∈ Set.Icc (w.S (n + m)) (w.S (n + m + 1)) := sub ⟨hs.1.le, hs.2.le⟩
       have s0 : 0 < s := Sky.late hs'.1
       have S0 : w.S 0 ≤ s := (w.mono (Nat.zero_le _)).trans hs'.1
@@ -57,7 +58,7 @@ theorem fade (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y fun _
       have B0 : 0 ≤ B := Finset.sum_nonneg fun j _ => bar_nonneg s0
       have W0 : 0 ≤ W := Finset.sum_nonneg fun j _ => add_nonneg (mul_nonneg (Sky.b_pos s0).1 (sq_nonneg _)) (mul_nonneg (Sky.β_pos s0 j) (sq_nonneg _))
       have big : δ ≤ W + B * X ^ 2 := by
-        have l := (no s (hm.trans ((w.mono (Nat.le_add_left m n)).trans hs'.1)) S0).le.trans (sea_le st so hC hs')
+        have l := (no s (hm.trans ((w.mono (Nat.le_add_left m n)).trans hs'.1)) S0).le.trans (sea_le st so hC on hs')
         have l2 : W + B * ‖x s‖ ^ 2 ≤ W + B * X ^ 2 := add_le_add le_rfl (mul_le_mul_of_nonneg_left x2 B0)
         rw [hδ, div_le_iff₀ c1]
         calc ε ≤ ‖C‖ * (W + B * ‖x s‖ ^ 2) := l
@@ -87,9 +88,9 @@ theorem fade (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y fun _
     linarith
   -- the stock is finite
   have dn : ∀ t, w.S 0 ≤ t → G t ≤ X ^ 2 * (k / (2 * w.q + 2)) * (∑' j, drag w j) - (2 * w.q - w.r) * δ * Real.log t := fun t ht => by
-    obtain ⟨N, hN, N0⟩ := ((all.eventually_ge_atTop t).and (eventually_gt_atTop 0)).exists
-    obtain ⟨n, -, h'⟩ := stage (S := w.S) N N0 ⟨ht, hN⟩
-    have E0 := whole_nonneg st so s1 light h'
+    obtain ⟨N, hN, oN⟩ := ((all.eventually_ge_atTop t).and (eventually_gt_atTop o)).exists
+    obtain ⟨n, on, -, h'⟩ := later w.mono ho oN ⟨ht, hN⟩
+    have E0 := whole_nonneg st so s1 light on h'
     have t0 : 0 < t := Sky.late ht
     have b := (Sky.b_pos (w := w) t0).2.2
     have R := mul_le_mul_of_nonneg_left (ramp_le s1 h') (by rw [hk]; positivity : 0 ≤ X ^ 2 * (k / (2 * w.q + 2)))
@@ -105,13 +106,13 @@ theorem fade (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y fun _
 /-- **The matter in the growing part of the state turns with the time.** Here the growing part is
     (x + i y)/2, and (x - i y)/2 is the shrinking one. Beyond every size there are sizes at which the mean of C in it, turned back by
     the time, is as close as one likes to one and the same number L. -/
-theorem state (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y fun _ => 0) (hC : ∀ N, Of h p N C) (q1 : 1 ≤ w.q)
+theorem state (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H o N x y fun _ => 0) (ho : w.S o = w.S 0) (hC : ∀ N, Of h p N C) (q1 : 1 ≤ w.q)
     (s1 : Summable w.first) (light : ∑' j, w.first j + w.b₃ (w.S 0) * ‖H‖ ≤ 1 / 2) (all : Tendsto w.S atTop atTop)
     {ν : ℝ} (e : ∀ x, H (C x) - C (H x) = (ν : ℂ) • C x) {σ : ℝ} (hσ : |σ| = 1) :
     ∃ L : ℂ, ∀ ε, 0 < ε → ∀ a, ∃ s, a ≤ s ∧
       ‖exp (-(σ * I * ν * ((time w s : ℝ) : ℂ))) * inner ℂ ((1 / 2 : ℂ) • (x s + (σ * I) • y s)) (C ((1 / 2 : ℂ) • (x s + (σ * I) • y s))) - L‖ ≤ ε := by
-  obtain ⟨X, hX⟩ := calm st so s1 light all
-  obtain ⟨L, hL⟩ := exactly st so hC q1 s1 light all e hσ
+  obtain ⟨X, hX⟩ := calm st so ho s1 light all
+  obtain ⟨L, hL⟩ := exactly st so ho hC q1 s1 light all e hσ
   have σ2 : σ ^ 2 = 1 := by rw [← sq_abs, hσ, one_pow]
   refine ⟨L / 4, fun ε ε0 a => ?_⟩
   have b0 : Tendsto (fun s => w.b₃ s * (‖C‖ * ‖H‖ * X ^ 2)) atTop (𝓝 0) := by
@@ -125,7 +126,7 @@ theorem state (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y fun 
       exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_le hs (by linarith)) (by positivity)
     simpa using this.mul_const (‖C‖ * ‖H‖ * X ^ 2)
   obtain ⟨a₁, h₁⟩ := eventually_atTop.mp ((Metric.tendsto_nhds.mp hL ε ε0).and (b0.eventually (gt_mem_nhds ε0)))
-  obtain ⟨s, hs, S0, small⟩ := fade st so hC s1 light all ε0 (max a a₁)
+  obtain ⟨s, hs, S0, small⟩ := fade st so ho hC s1 light all ε0 (max a a₁)
   refine ⟨s, (le_max_left _ _).trans hs, ?_⟩
   obtain ⟨n1, n2⟩ := h₁ s ((le_max_right _ _).trans hs)
   rw [split s σ2, dist_eq_norm] at n1
@@ -150,4 +151,4 @@ theorem state (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y fun 
 
 #print axioms fade
 #print axioms state
-end Fade
+end Dwindle

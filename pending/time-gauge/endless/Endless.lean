@@ -8,18 +8,19 @@ namespace Endless
 open Filter Topology Complex Quiet Crowd Entry Ahead Matter Toll
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
-variable {w : Sky} {h p : ℕ → Module.End ℂ F} {H : F →L[ℂ] F} {N : ℕ} {g : ℝ → F}
+variable {w : Sky} {h p : ℕ → Module.End ℂ F} {H : F →L[ℂ] F} {o N : ℕ} {g : ℝ → F}
 
 /-- **A solution x of the constraint, with its rate y.** Between the entries of wave n
     and wave n+1 the constraint contains the first n+1 waves. The energies can be
-    applied to x, and depend continuously on the size. A wave that has not entered
-    is in its bell curve. A further disturbance r is allowed. -/
-structure Solves (w : Sky) (h p : ℕ → Module.End ℂ F) (H : F →L[ℂ] F) (N : ℕ) (x y r : ℝ → F) : Prop where
+    applied to x, and depend continuously on the size. The waves 0 to o are there at the
+    start, in any state. A later wave is in its bell curve until it enters. A further
+    disturbance r is allowed. -/
+structure Solves (w : Sky) (h p : ℕ → Module.End ℂ F) (H : F →L[ℂ] F) (o N : ℕ) (x y r : ℝ → F) : Prop where
   cx : ContinuousOn x (Set.Ici (w.S 0))
   cy : ContinuousOn y (Set.Ici (w.S 0))
   ch : ∀ j < N, ContinuousOn (fun s => (h j ^ 2) (x s)) (Set.Ici (w.S 0))
   cp : ∀ j < N, ContinuousOn (fun s => (p j ^ 2) (x s)) (Set.Ici (w.S 0))
-  enter : ∀ j < N, 0 < j → ∀ s ∈ Set.Icc (w.S 0) (w.S j), Bell (h j) (p j) (w.z j (w.S j)) (x s)
+  enter : ∀ j < N, o < j → ∀ s ∈ Set.Icc (w.S 0) (w.S j), Bell (h j) (p j) (w.z j (w.S j)) (x s)
   dx : ∀ n < N, ∀ s ∈ Set.Ioo (w.S n) (w.S (n + 1)), HasDerivAt x (((w.pace s : ℝ) : ℂ) • y s) s
   dy : ∀ n < N, ∀ s ∈ Set.Ioo (w.S n) (w.S (n + 1)), HasDerivAt y (-(((w.pace s : ℝ) : ℂ) • (x s + full w h p H (n + 1) s (x s) + r s))) s
 
@@ -164,7 +165,7 @@ theorem light_at {M : ℝ} (M0 : 0 ≤ M) (light : ∑ j ∈ Finset.range N, w.f
 variable {x y r : ℝ → F}
 
 /-- **Between two entries** the distance grows by at most what is used up. -/
-theorem between (st : Stage h p H N) (tr : Rest w h p H N g) (so : Solves w h p H N x y r) {A m : ℝ} (A0 : 0 ≤ A) (m1 : 1 < m)
+theorem between (st : Stage h p H N) (tr : Rest w h p H N g) (so : Solves w h p H o N x y r) {A m : ℝ} (A0 : 0 ≤ A) (m1 : 1 < m)
     (hr : ∀ s, w.S 0 ≤ s → w.pace s * ‖r s‖ ≤ A * s ^ (-m) * ‖x s‖) (light : ∑ j ∈ Finset.range N, w.first j + w.b₃ (w.S 0) * ‖H‖ ≤ 1 / 2)
     {n : ℕ} (hn : n < N) {t : ℝ} (ht : t ∈ Set.Icc (w.S n) (w.S (n + 1))) :
     Real.sqrt (gap w h p H g x y n t) ≤ Real.exp ((∑ j ∈ Finset.range (n + 1), (lose w j (w.S n) - lose w j t)) + (loseH w ‖H‖ A m (w.S n) - loseH w ‖H‖ A m t)) *
@@ -259,8 +260,8 @@ theorem between (st : Stage h p H N) (tr : Rest w h p H N g) (so : Solves w h p 
   congr 2 <;> ring
 
 /-- **When a wave enters**, the distance grows by at most 3/4 of its share. -/
-theorem enters (st : Stage h p H N) (tr : Rest w h p H N g) (so : Solves w h p H N x y r) (light : ∑ j ∈ Finset.range N, w.first j + w.b₃ (w.S 0) * ‖H‖ ≤ 1 / 2)
-    {n : ℕ} (hn : n + 1 < N) : Real.sqrt (gap w h p H g x y (n + 1) (w.S (n + 1))) ≤ Real.sqrt (gap w h p H g x y n (w.S (n + 1))) + ‖g (w.S 0)‖ * (3 / 4 * w.first (n + 1)) := by
+theorem enters (st : Stage h p H N) (tr : Rest w h p H N g) (so : Solves w h p H o N x y r) (light : ∑ j ∈ Finset.range N, w.first j + w.b₃ (w.S 0) * ‖H‖ ≤ 1 / 2)
+    {n : ℕ} (on : o ≤ n) (hn : n + 1 < N) : Real.sqrt (gap w h p H g x y (n + 1) (w.S (n + 1))) ≤ Real.sqrt (gap w h p H g x y n (w.S (n + 1))) + ‖g (w.S 0)‖ * (3 / 4 * w.first (n + 1)) := by
   set s := w.S (n + 1) with hs
   have s0 : 0 < s := Sky.late le_rfl
   have S0 : w.S 0 ≤ s := w.mono (Nat.zero_le _)
@@ -273,7 +274,7 @@ theorem enters (st : Stage h p H N) (tr : Rest w h p H N g) (so : Solves w h p H
   have f : ∀ x, full w h p H (n + 1 + 1) s x = full w h p H (n + 1) s x + a x := fun x => by
     rw [full_at, full_at, Finset.sum_range_succ, ← ha]; abel
   have b : Bell (h (n + 1)) (p (n + 1)) (w.z (n + 1) s) (x s - wave w g s) := by
-    have b1 := so.enter (n + 1) hn n.succ_pos s ⟨S0, le_rfl⟩
+    have b1 := so.enter (n + 1) hn (Nat.lt_succ_of_le on) s ⟨S0, le_rfl⟩
     have b2 := bg.smul (spin w s)
     rw [Bell] at b1 b2 ⊢
     rw [map_sub, map_sub, wave, b1, b2, smul_sub]
@@ -299,23 +300,28 @@ theorem enters (st : Stage h p H N) (tr : Rest w h p H N g) (so : Solves w h p H
 
 /-- **A solution stays near the trial solution, however many waves enter.** The
     bound adds up a cost for each wave that has entered. -/
-theorem stays (st : Stage h p H N) (tr : Rest w h p H N g) (so : Solves w h p H N x y r) {A m : ℝ} (A0 : 0 ≤ A) (m1 : 1 < m)
+theorem stays (st : Stage h p H N) (tr : Rest w h p H N g) (so : Solves w h p H o N x y r) (ho : w.S o = w.S 0) {A m : ℝ} (A0 : 0 ≤ A) (m1 : 1 < m)
     (hr : ∀ s, w.S 0 ≤ s → w.pace s * ‖r s‖ ≤ A * s ^ (-m) * ‖x s‖) (light : ∑ j ∈ Finset.range N, w.first j + w.b₃ (w.S 0) * ‖H‖ ≤ 1 / 2) :
-    ∀ n < N, ∀ t ∈ Set.Icc (w.S n) (w.S (n + 1)), Real.sqrt (gap w h p H g x y n t) ≤ Real.exp (used w ‖H‖ A m n t) * (Real.sqrt (gap w h p H g x y 0 (w.S 0)) + ‖g (w.S 0)‖ * cost w ‖H‖ A m n t) := by
-  intro n
-  induction n with
-  | zero =>
+    ∀ n, o ≤ n → n < N → ∀ t ∈ Set.Icc (w.S n) (w.S (n + 1)), Real.sqrt (gap w h p H g x y n t) ≤ Real.exp (used w ‖H‖ A m n t) * (Real.sqrt (gap w h p H g x y o (w.S 0)) + ‖g (w.S 0)‖ * cost w ‖H‖ A m n t) := by
+  intro n on
+  induction n, on using Nat.le_induction with
+  | base =>
     intro hn t ht
-    refine (between st tr so A0 m1 hr light hn ht).trans ?_
-    have f0 := mul_nonneg (norm_nonneg (g (w.S 0))) (first_nonneg (w := w) 0)
-    simp only [used, cost, zero_add, Finset.sum_range_one]
-    refine mul_le_mul_of_nonneg_left ?_ (Real.exp_pos _).le
-    linarith
-  | succ n ih =>
+    have b := between st tr so A0 m1 hr light hn ht
+    have same : ∀ j ∈ Finset.range (o + 1), w.S j = w.S o := fun j hj =>
+      le_antisymm (w.mono (Nat.lt_succ_iff.mp (Finset.mem_range.mp hj))) (ho.le.trans (w.mono (Nat.zero_le j)))
+    have e1 : ∑ j ∈ Finset.range (o + 1), (lose w j (w.S j) - lose w j t) = ∑ j ∈ Finset.range (o + 1), (lose w j (w.S o) - lose w j t) :=
+      Finset.sum_congr rfl fun j hj => by rw [same j hj]
+    have e2 : ∑ j ∈ Finset.range (o + 1), (err w j (w.S o) - err w j t) ≤ ∑ j ∈ Finset.range (o + 1), (err w j (w.S j) + 3 / 4 * w.first j - err w j t) :=
+      Finset.sum_le_sum fun j hj => by rw [same j hj]; linarith [first_nonneg (w := w) j]
+    rw [used, cost, e1]
+    rw [ho] at b e2 ⊢
+    refine b.trans (mul_le_mul_of_nonneg_left (add_le_add le_rfl (mul_le_mul_of_nonneg_left (add_le_add e2 le_rfl) (norm_nonneg _))) (Real.exp_pos _).le)
+  | succ n on ih =>
     intro hn t ht
     have i := ih (Nat.lt_of_succ_lt hn) (w.S (n + 1)) ⟨w.mono n.le_succ, le_rfl⟩
     have b := between st tr so A0 m1 hr light hn ht
-    have c := enters st tr so light hn
+    have c := enters st tr so light on hn
     set a := w.S (n + 1) with ha
     have a0 : 0 < a := Sky.late le_rfl
     have t0 : 0 < t := s0_of ht.1
@@ -355,7 +361,7 @@ theorem stays (st : Stage h p H N) (tr : Rest w h p H N g) (so : Solves w h p H 
       simp only [cost, hD, Finset.sum_range_succ _ (n + 1), Finset.sum_sub_distrib, Finset.sum_add_distrib, ← ha]; ring
     rw [u1, c1, Real.exp_add, mul_assoc]
     refine b.trans (mul_le_mul_of_nonneg_left ?_ (Real.exp_pos _).le)
-    set Q := Real.sqrt (gap w h p H g x y 0 (w.S 0)) + G * cost w ‖H‖ A m n a with hQ
+    set Q := Real.sqrt (gap w h p H g x y o (w.S 0)) + G * cost w ‖H‖ A m n a with hQ
     have k1 : G * (3 / 4 * w.first (n + 1)) + G * D ≤ Real.exp (used w ‖H‖ A m n a) * (G * (3 / 4 * w.first (n + 1)) + G * D) := le_mul_of_one_le_left (by positivity) ex
     calc _ ≤ Real.exp (used w ‖H‖ A m n a) * Q + G * (3 / 4 * w.first (n + 1)) + G * D := by linarith
       _ ≤ Real.exp (used w ‖H‖ A m n a) * Q + Real.exp (used w ‖H‖ A m n a) * (G * (3 / 4 * w.first (n + 1)) + G * D) := by linarith

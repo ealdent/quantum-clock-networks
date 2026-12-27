@@ -8,7 +8,7 @@ namespace Sea
 open Filter Topology Complex Quiet Crowd Entry Ahead Matter Toll Endless
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F]
-variable {w : Sky} {h p : ℕ → Module.End ℂ F} {H : F →L[ℂ] F} {N : ℕ} {g x y r : ℝ → F} {A m : ℝ}
+variable {w : Sky} {h p : ℕ → Module.End ℂ F} {H : F →L[ℂ] F} {o N : ℕ} {g x y r : ℝ → F} {A m : ℝ}
 
 /-- What wave j can add to the exponent and to the error, in terms of its share
     of the energy at its entry. -/
@@ -49,6 +49,16 @@ theorem stage {S : ℕ → ℝ} (N : ℕ) {t : ℝ} (N0 : 0 < N) (ht : t ∈ Set
         exact ⟨k, by omega, hk'⟩
     · exact ⟨n, by omega, ⟨l, ht.2⟩⟩
 
+/-- The same, among the stages after the start. -/
+theorem later {S : ℕ → ℝ} (mono : Monotone S) (ho : S o = S 0) {N : ℕ} (oN : o < N) {t : ℝ} (ht : t ∈ Set.Icc (S 0) (S N)) : ∃ n, o ≤ n ∧ n < N ∧ t ∈ Set.Icc (S n) (S (n + 1)) := by
+  obtain ⟨n, hn, h'⟩ := stage N (Nat.zero_lt_of_lt oN) ht
+  rcases le_total o n with l | l
+  · exact ⟨n, l, hn, h'⟩
+  · rcases l.eq_or_lt with e | lt
+    · exact ⟨n, e.ge, hn, h'⟩
+    · have : t = S o := le_antisymm (h'.2.trans (mono lt)) (ho.le.trans ht.1)
+      exact ⟨o, le_rfl, oN, ⟨this.ge, this.le.trans (mono o.le_succ)⟩⟩
+
 theorem size_le {n : ℕ} (st : Stage h p H N) (hn : n < N) {s : ℝ} (hs : w.S n ≤ s) (light : bars w n s + w.b₃ s * ‖H‖ ≤ 1 / 2) :
     ‖x s - wave w g s‖ ≤ 2 * Real.sqrt (gap w h p H g x y n s) := by
   have l := load_low st hn (fun s => x s - wave w g s) hs light
@@ -59,15 +69,15 @@ theorem size_le {n : ℕ} (st : Stage h p H N) (hn : n < N) {s : ℝ} (hs : w.S 
     _ = _ := by rw [Real.sqrt_mul (by norm_num), Real.sqrt_sq (by norm_num)]
 
 /-- **One bound for any number of waves.** -/
-theorem follows (st : Stage h p H N) (tr : Rest w h p H N g) (so : Solves w h p H N x y r) (A0 : 0 ≤ A) (m1 : 1 < m)
+theorem follows (st : Stage h p H N) (tr : Rest w h p H N g) (so : Solves w h p H o N x y r) (ho : w.S o = w.S 0) (A0 : 0 ≤ A) (m1 : 1 < m)
     (hr : ∀ s, w.S 0 ≤ s → w.pace s * ‖r s‖ ≤ A * s ^ (-m) * ‖x s‖) (light : ∑ j ∈ Finset.range N, w.first j + w.b₃ (w.S 0) * ‖H‖ ≤ 1 / 2)
-    (N0 : 0 < N) {t : ℝ} (ht : t ∈ Set.Icc (w.S 0) (w.S N)) :
+    (oN : o < N) {t : ℝ} (ht : t ∈ Set.Icc (w.S 0) (w.S N)) :
     ‖x t - wave w g t‖ ≤ 2 * (Real.exp (∑ j ∈ Finset.range N, drag w j + loseH w ‖H‖ A m (w.S 0)) *
-      (Real.sqrt (gap w h p H g x y 0 (w.S 0)) + ‖g (w.S 0)‖ * (∑ j ∈ Finset.range N, toll w j + errH w ‖H‖ A m (w.S 0)))) := by
-  obtain ⟨n, hn, h'⟩ := stage (S := w.S) N N0 ht
+      (Real.sqrt (gap w h p H g x y o (w.S 0)) + ‖g (w.S 0)‖ * (∑ j ∈ Finset.range N, toll w j + errH w ‖H‖ A m (w.S 0)))) := by
+  obtain ⟨n, on, hn, h'⟩ := later w.mono ho oN ht
   have t0 : 0 < t := s0_of h'.1
   refine (size_le (y := y) st hn h'.1 (light_at (norm_nonneg H) light hn h'.1)).trans (mul_le_mul_of_nonneg_left ?_ (by norm_num))
-  refine (stays st tr so A0 m1 hr light n hn t h').trans ?_
+  refine (stays st tr so ho A0 m1 hr light n on hn t h').trans ?_
   have c := cost_le (w := w) (H := H) A0 m1 hn t0
   have T0 : 0 ≤ ∑ j ∈ Finset.range N, toll w j + errH w ‖H‖ A m (w.S 0) := add_nonneg (Finset.sum_nonneg fun j _ => toll_nonneg j) (errH_nonneg (norm_nonneg H) A0 m1 (Sky.late le_rfl))
   refine mul_le_mul (Real.exp_le_exp.mpr (used_le A0 m1 hn t0)) (add_le_add le_rfl (mul_le_mul_of_nonneg_left c (norm_nonneg _))) ?_ (Real.exp_pos _).le
@@ -94,7 +104,7 @@ theorem follows (st : Stage h p H N) (tr : Rest w h p H N g) (so : Solves w h p 
       have : errH w ‖H‖ A m t ≤ errH w ‖H‖ A m (w.S 0) := by unfold errH Sky.b₃; gcongr
       linarith
   have := mul_nonneg (norm_nonneg (g (w.S 0))) this
-  have := Real.sqrt_nonneg (gap w h p H g x y 0 (w.S 0))
+  have := Real.sqrt_nonneg (gap w h p H g x y o (w.S 0))
   linarith
 
 /-- The number of the bound for infinitely many waves. -/
@@ -109,22 +119,22 @@ theorem toll_sum (s1 : Summable w.first) (s2 : Summable fun j => w.first j ^ 2 *
     distance between a solution and the trial solution stays below one bound at all
     sizes. In our universe both sums are finite if the volumes V at which the waves
     enter have a finite sum of 1/V. -/
-theorem forever (st : ∀ N, Stage h p H N) (tr : ∀ N, Rest w h p H N g) (so : ∀ N, Solves w h p H N x y r) (A0 : 0 ≤ A) (m1 : 1 < m)
+theorem forever (st : ∀ N, Stage h p H N) (tr : ∀ N, Rest w h p H N g) (so : ∀ N, Solves w h p H o N x y r) (ho : w.S o = w.S 0) (A0 : 0 ≤ A) (m1 : 1 < m)
     (hr : ∀ s, w.S 0 ≤ s → w.pace s * ‖r s‖ ≤ A * s ^ (-m) * ‖x s‖)
     (s1 : Summable w.first) (s2 : Summable fun j => w.first j ^ 2 * w.S j ^ (w.q + 1)) (light : ∑' j, w.first j + w.b₃ (w.S 0) * ‖H‖ ≤ 1 / 2)
     (all : Tendsto w.S atTop atTop) {t : ℝ} (ht : w.S 0 ≤ t) :
-    ‖x t - wave w g t‖ ≤ limit w ‖H‖ A m * (Real.sqrt (gap w h p H g x y 0 (w.S 0)) + ‖g (w.S 0)‖ * total w ‖H‖ A m) := by
-  obtain ⟨N, hN, N0⟩ := ((all.eventually_ge_atTop t).and (eventually_gt_atTop 0)).exists
+    ‖x t - wave w g t‖ ≤ limit w ‖H‖ A m * (Real.sqrt (gap w h p H g x y o (w.S 0)) + ‖g (w.S 0)‖ * total w ‖H‖ A m) := by
+  obtain ⟨N, hN, oN⟩ := ((all.eventually_ge_atTop t).and (eventually_gt_atTop o)).exists
   have l : ∑ j ∈ Finset.range N, w.first j + w.b₃ (w.S 0) * ‖H‖ ≤ 1 / 2 :=
     (add_le_add (s1.sum_le_tsum _ fun j _ => first_nonneg j) le_rfl).trans light
-  refine (follows (st N) (tr N) (so N) A0 m1 hr l N0 ⟨ht, hN⟩).trans ?_
+  refine (follows (st N) (tr N) (so N) ho A0 m1 hr l oN ⟨ht, hN⟩).trans ?_
   have d := (drag_sum s1).sum_le_tsum (Finset.range N) fun j _ => drag_nonneg j
   have c := (toll_sum s1 s2).sum_le_tsum (Finset.range N) fun j _ => toll_nonneg j
   have e := errH_nonneg (w := w) (norm_nonneg H) A0 m1 (Sky.late (le_refl (w.S 0)))
   have c0 : 0 ≤ ∑ j ∈ Finset.range N, toll w j := Finset.sum_nonneg fun j _ => toll_nonneg j
   rw [limit, total, mul_assoc]
   have := norm_nonneg (g (w.S 0))
-  have := Real.sqrt_nonneg (gap w h p H g x y 0 (w.S 0))
+  have := Real.sqrt_nonneg (gap w h p H g x y o (w.S 0))
   gcongr
 
 /-- Nothing is a trial solution too. -/
@@ -138,26 +148,26 @@ theorem rest_zero : Rest w h p H N (fun _ => (0 : F)) where
   movesp n _ s _ j _ := by simpa using hasDerivAt_const s (0 : F)
 
 /-- **No solution grows without limit**, whatever its waves and its matter do at the start. -/
-theorem bounded (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y r) (A0 : 0 ≤ A) (m1 : 1 < m)
+theorem bounded (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H o N x y r) (ho : w.S o = w.S 0) (A0 : 0 ≤ A) (m1 : 1 < m)
     (hr : ∀ s, w.S 0 ≤ s → w.pace s * ‖r s‖ ≤ A * s ^ (-m) * ‖x s‖)
     (s1 : Summable w.first) (s2 : Summable fun j => w.first j ^ 2 * w.S j ^ (w.q + 1)) (light : ∑' j, w.first j + w.b₃ (w.S 0) * ‖H‖ ≤ 1 / 2)
     (all : Tendsto w.S atTop atTop) : ∃ B, ∀ t, w.S 0 ≤ t → ‖x t‖ ≤ B :=
   ⟨_, fun t ht => by
-    have := forever st (fun N => rest_zero) so A0 m1 hr s1 s2 light all ht
+    have := forever st (fun N => rest_zero) so ho A0 m1 hr s1 s2 light all ht
     simpa only [wave, smul_zero, sub_zero, norm_zero, zero_mul, add_zero] using this⟩
 
 /-- **The matter of a solution follows the one time.** Let the solution start as the
     trial solution. A quantity C that changes the energy of the matter by ν turns with exp(iντ), up to an
     error that adds up the costs of all waves. -/
-theorem clock (st : ∀ N, Stage h p H N) (tr : ∀ N, Rest w h p H N g) (so : ∀ N, Solves w h p H N x y r) (A0 : 0 ≤ A) (m1 : 1 < m)
+theorem clock (st : ∀ N, Stage h p H N) (tr : ∀ N, Rest w h p H N g) (so : ∀ N, Solves w h p H o N x y r) (ho : w.S o = w.S 0) (A0 : 0 ≤ A) (m1 : 1 < m)
     (hr : ∀ s, w.S 0 ≤ s → w.pace s * ‖r s‖ ≤ A * s ^ (-m) * ‖x s‖)
     (s1 : Summable w.first) (s2 : Summable fun j => w.first j ^ 2 * w.S j ^ (w.q + 1)) (light : ∑' j, w.first j + w.b₃ (w.S 0) * ‖H‖ ≤ 1 / 2)
     (all : Tendsto w.S atTop atTop) {C : F →L[ℂ] F} (hC : ∀ N, Of h p N C) {ν : ℝ} (e : ∀ x, H (C x) - C (H x) = (ν : ℂ) • C x) {t : ℝ} (ht : w.S 0 ≤ t) :
     ‖inner ℂ (x t) (C (x t)) - exp (I * ν * ((time w t - time w (w.S 0) : ℝ) : ℂ)) * inner ℂ (g (w.S 0)) (C (g (w.S 0)))‖ ≤
-      ‖C‖ * (2 * ‖g (w.S 0)‖ + limit w ‖H‖ A m * (Real.sqrt (gap w h p H g x y 0 (w.S 0)) + ‖g (w.S 0)‖ * total w ‖H‖ A m)) *
-        (limit w ‖H‖ A m * (Real.sqrt (gap w h p H g x y 0 (w.S 0)) + ‖g (w.S 0)‖ * total w ‖H‖ A m)) := by
-  have b := forever st tr so A0 m1 hr s1 s2 light all ht
-  set δ := limit w ‖H‖ A m * (Real.sqrt (gap w h p H g x y 0 (w.S 0)) + ‖g (w.S 0)‖ * total w ‖H‖ A m) with hδ
+      ‖C‖ * (2 * ‖g (w.S 0)‖ + limit w ‖H‖ A m * (Real.sqrt (gap w h p H g x y o (w.S 0)) + ‖g (w.S 0)‖ * total w ‖H‖ A m)) *
+        (limit w ‖H‖ A m * (Real.sqrt (gap w h p H g x y o (w.S 0)) + ‖g (w.S 0)‖ * total w ‖H‖ A m)) := by
+  have b := forever st tr so ho A0 m1 hr s1 s2 light all ht
+  set δ := limit w ‖H‖ A m * (Real.sqrt (gap w h p H g x y o (w.S 0)) + ‖g (w.S 0)‖ * total w ‖H‖ A m) with hδ
   obtain ⟨N, hN⟩ := (all.eventually_ge_atTop t).exists
   have T := turns (st N) (tr N) (hC N) e t ⟨ht, hN⟩
   have G := norm_same (st N) (tr N) t ⟨ht, hN⟩

@@ -56,7 +56,7 @@ theorem act_none (w : Wave h p) (z0 : 0 < z.re) {x : F} (b : Bell h p z x) (ch :
   rw [act_of ch cp, act_is w z0 b', inner_smul_right, off_mean w z0 b b', mul_zero]
 end one
 
-variable {w : Sky} {h p : ℕ → Module.End ℂ F} {H C : F →L[ℂ] F} {x y : ℝ → F}
+variable {w : Sky} {h p : ℕ → Module.End ℂ F} {H C : F →L[ℂ] F} {x y : ℝ → F} {o : ℕ}
 
 /-- The energy of wave j, and of all waves together, seen with a quantity C of the matter. -/
 noncomputable def seen (w : Sky) (h p : ℕ → Module.End ℂ F) (C : F →L[ℂ] F) (x : ℝ → F) (j : ℕ) (s : ℝ) : ℂ := inner ℂ (x s) (C (act (h j) (p j) (w.b₁ s) (w.β s j) (w.z j s) (x s)))
@@ -68,7 +68,7 @@ noncomputable def fades (w : Sky) (h p : ℕ → Module.End ℂ F) (C : F →L[�
 noncomputable def lively (w : Sky) (h p : ℕ → Module.End ℂ F) (x : ℝ → F) (n : ℕ) (s : ℝ) : ℝ := ∑ j ∈ Finset.range (n + 1), (w.b₁ s * ‖p j (x s)‖ ^ 2 + w.β s j * ‖h j (x s)‖ ^ 2)
 
 /-- Only the waves that have entered count. -/
-theorem sea_is (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y fun _ => 0) (hC : ∀ N, Of h p N C) {n : ℕ} {s : ℝ} (hs : s ∈ Set.Icc (w.S n) (w.S (n + 1))) :
+theorem sea_is (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H o N x y fun _ => 0) (hC : ∀ N, Of h p N C) {n : ℕ} (on : o ≤ n) {s : ℝ} (hs : s ∈ Set.Icc (w.S n) (w.S (n + 1))) :
     sea w h p C x s = ∑ j ∈ Finset.range (n + 1), seen w h p C x j s := by
   refine tsum_eq_sum fun j hj => ?_
   have nj : n + 1 ≤ j := by simpa using hj
@@ -80,7 +80,7 @@ theorem sea_is (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y fun
 
 theorem full_is (n : ℕ) (s : ℝ) (x : F) : full w h p H (n + 1) s x = (∑ j ∈ Finset.range (n + 1), act (h j) (p j) (w.b₁ s) (w.β s j) (w.z j s) x) + ((w.b₃ s : ℝ) : ℂ) • H x := full_at _ _ _
 
-theorem seen_cont (so : ∀ N, Solves w h p H N x y fun _ => 0) (j : ℕ) : ContinuousOn (seen w h p C x j) (Set.Ici (w.S j)) := by
+theorem seen_cont (so : ∀ N, Solves w h p H o N x y fun _ => 0) (j : ℕ) : ContinuousOn (seen w h p C x j) (Set.Ici (w.S j)) := by
   have sub : Set.Ici (w.S j) ⊆ Set.Ici (w.S 0) := Set.Ici_subset_Ici.mpr (w.mono (Nat.zero_le j))
   have s0 : ∀ s ∈ Set.Ici (w.S j), 0 < s := fun s hs => Sky.late hs
   have cx := (so (j + 1)).cx.mono sub
@@ -89,12 +89,12 @@ theorem seen_cont (so : ∀ N, Solves w h p H N x y fun _ => 0) (j : ℕ) : Cont
   have c3 : ContinuousOn (fun s => ((w.part j s : ℝ) : ℂ)) (Set.Ici (w.S j)) := continuous_ofReal.comp_continuousOn (Sky.part_cont j)
   exact cx.inner (C.continuous.comp_continuousOn (((c1.smul (((so (j + 1)).cp j j.lt_succ_self).mono sub)).add (c2.smul (((so (j + 1)).ch j j.lt_succ_self).mono sub))).sub (c3.smul cx)))
 
-theorem sea_cont (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y fun _ => 0) (hC : ∀ N, Of h p N C) (n : ℕ) : ContinuousOn (sea w h p C x) (Set.Icc (w.S n) (w.S (n + 1))) := by
-  refine ContinuousOn.congr (f := fun s => ∑ j ∈ Finset.range (n + 1), seen w h p C x j s) (continuousOn_finset_sum _ fun j hj => ?_) fun s hs => sea_is st so hC hs
+theorem sea_cont (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H o N x y fun _ => 0) (hC : ∀ N, Of h p N C) {n : ℕ} (on : o ≤ n) : ContinuousOn (sea w h p C x) (Set.Icc (w.S n) (w.S (n + 1))) := by
+  refine ContinuousOn.congr (f := fun s => ∑ j ∈ Finset.range (n + 1), seen w h p C x j s) (continuousOn_finset_sum _ fun j hj => ?_) fun s hs => sea_is st so hC on hs
   exact (seen_cont so j).mono fun s hs => (w.mono (Nat.lt_succ_iff.mp (Finset.mem_range.mp hj))).trans hs.1
 
 /-- How the energy of one wave changes along a solution. -/
-theorem seen_moves (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y fun _ => 0) (hC : ∀ N, Of h p N C) {j : ℕ} {s : ℝ} {v : F} (hs : w.S j < s) (d : HasDerivAt x v s) :
+theorem seen_moves (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H o N x y fun _ => 0) (hC : ∀ N, Of h p N C) {j : ℕ} {s : ℝ} {v : F} (hs : w.S j < s) (d : HasDerivAt x v s) :
     HasDerivAt (seen w h p C x j) (inner ℂ v (C (act (h j) (p j) (w.b₁ s) (w.β s j) (w.z j s) (x s))) + inner ℂ (act (h j) (p j) (w.b₁ s) (w.β s j) (w.z j s) (x s)) (C v)
       - inner ℂ (x s) (C (act (h j) (p j) ((2 * w.q + 2) * w.b₁ s / s) ((2 * w.q - w.r) * w.β s j / s) (w.z j s) (x s)))) s := by
   have s0 : 0 < s := Sky.late hs.le
@@ -122,8 +122,8 @@ theorem seen_moves (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y
   ring
 
 /-- **The law for infinitely many waves**, between two entries. -/
-theorem moves (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y fun _ => 0) (hC : ∀ N, Of h p N C) {ν : ℝ} (e : ∀ x, H (C x) - C (H x) = (ν : ℂ) • C x)
-    (σ : ℝ) (hσ : σ ^ 2 = 1) {n : ℕ} {s : ℝ} (hs : s ∈ Set.Ioo (w.S n) (w.S (n + 1))) :
+theorem moves (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H o N x y fun _ => 0) (hC : ∀ N, Of h p N C) {ν : ℝ} (e : ∀ x, H (C x) - C (H x) = (ν : ℂ) • C x)
+    (σ : ℝ) (hσ : σ ^ 2 = 1) {n : ℕ} (on : o ≤ n) {s : ℝ} (hs : s ∈ Set.Ioo (w.S n) (w.S (n + 1))) :
     HasDerivAt (Regardless.part σ C H ν w.b₃ (sea w h p C x) x y) (σ * I * ((ν * (w.pace s * w.b₃ s / 2) : ℝ) : ℂ) * Regardless.part σ C H ν w.b₃ (sea w h p C x) x y s
       + Regardless.off σ C H ν (w.pace s) (w.b₃ s) (-2 * w.q * w.b₃ s / s) (sea w h p C x s) (fades w h p C x n s) x y s) s := by
   have s0 : 0 < s := Sky.late hs.1.le
@@ -135,7 +135,7 @@ theorem moves (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y fun 
     refine hy.congr_deriv ?_
     rw [full_is, ← hL, add_zero, add_assoc]
   have at1 : sea w h p C x s = inner ℂ (x s) (C L) := by
-    rw [sea_is st so hC ⟨hs.1.le, hs.2.le⟩, hL, map_sum, inner_sum]; rfl
+    rw [sea_is st so hC on ⟨hs.1.le, hs.2.le⟩, hL, map_sum, inner_sum]; rfl
   have at2 : inner ℂ L (C (x s)) = inner ℂ (x s) (C L) := by
     rw [hL, map_sum, inner_sum, sum_inner]
     refine Finset.sum_congr rfl fun j hj => ?_
@@ -144,7 +144,7 @@ theorem moves (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y fun 
   refine Regardless.law σ hσ hx hy' (b₃_moves s0) (st 0).sym e at1 at2 ?_
   have ev : sea w h p C x =ᶠ[𝓝 s] fun s => ∑ j ∈ Finset.range (n + 1), seen w h p C x j s := by
     filter_upwards [Ioo_mem_nhds hs.1 hs.2] with t ht
-    exact sea_is st so hC ⟨ht.1.le, ht.2.le⟩
+    exact sea_is st so hC on ⟨ht.1.le, ht.2.le⟩
   refine HasDerivAt.congr_of_eventuallyEq ?_ ev
   refine (HasDerivAt.fun_sum fun j hj => seen_moves st so hC (inside hs (Nat.lt_succ_iff.mp (Finset.mem_range.mp hj))) hx).congr_deriv ?_
   rw [Finset.sum_sub_distrib, fades, sub_eq_add_neg, Finset.sum_add_distrib, hL, map_sum, inner_sum, sum_inner, mul_add, Finset.mul_sum, Finset.mul_sum]
@@ -153,10 +153,10 @@ theorem moves (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y fun 
   · exact Finset.sum_congr rfl fun j _ => by rw [map_smul, inner_smul_right]
 
 /-- The energy of the waves and its change are bounded by the energy with the means. -/
-theorem sea_le (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H N x y fun _ => 0) (hC : ∀ N, Of h p N C) {n : ℕ} {s : ℝ} (hs : s ∈ Set.Icc (w.S n) (w.S (n + 1))) :
+theorem sea_le (st : ∀ N, Stage h p H N) (so : ∀ N, Solves w h p H o N x y fun _ => 0) (hC : ∀ N, Of h p N C) {n : ℕ} (on : o ≤ n) {s : ℝ} (hs : s ∈ Set.Icc (w.S n) (w.S (n + 1))) :
     ‖sea w h p C x s‖ ≤ ‖C‖ * (lively w h p x n s + bars w n s * ‖x s‖ ^ 2) := by
   have s0 : 0 < s := Sky.late hs.1
-  rw [sea_is st so hC hs, lively, bars, Finset.sum_mul, ← Finset.sum_add_distrib, Finset.mul_sum]
+  rw [sea_is st so hC on hs, lively, bars, Finset.sum_mul, ← Finset.sum_add_distrib, Finset.mul_sum]
   refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun j hj => ?_)
   have jn := Finset.mem_range.mp hj
   have l : w.S j ≤ s := (w.mono (Nat.lt_succ_iff.mp jn)).trans hs.1

@@ -3,7 +3,7 @@ import Exactly
 /- Our universe with infinitely many gravitational waves: q = 1, r = 2/3, c = 4/9 and
    s the square root of the volume. Each wave has the state that a quantum field has in an
    expansion driven by the energy of empty space. -/
-namespace Cosmos
+namespace Explicit
 open Filter Topology Complex Quiet Crowd Entry Ahead Matter Endless Sea Exactly
 
 /-- The bell curve of a wave with wave number k l at the size s. Here a = s^(2/3) is the
@@ -129,8 +129,8 @@ theorem first_is (j : ℕ) {X : ℝ} (hX : l j = X * S j ^ (2 / 3 : ℝ)) : (sky
 /-- **Our universe: exact time with infinitely many waves.** Let the waves enter at one
     wavelength or at any others, so that their shares (1 + 2X²)/(3kX) · 1/volume add up to a finite number.
     Then the matter of every solution has the exact time log(s)/(2k). -/
-theorem ours {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] {h p : ℕ → Module.End ℂ F} {H C : F →L[ℂ] F} {x y : ℝ → F} {X : ℕ → ℝ}
-    (hX : ∀ j, l j = X j * S j ^ (2 / 3 : ℝ)) (st : ∀ N, Stage h p H N) (so : ∀ N, Solves (sky k k0 l S l0 one mono) h p H N x y fun _ => 0) (hC : ∀ N, Of h p N C)
+theorem ours {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] {h p : ℕ → Module.End ℂ F} {H C : F →L[ℂ] F} {x y : ℝ → F} {o : ℕ} {X : ℕ → ℝ}
+    (hX : ∀ j, l j = X j * S j ^ (2 / 3 : ℝ)) (st : ∀ N, Stage h p H N) (so : ∀ N, Solves (sky k k0 l S l0 one mono) h p H o N x y fun _ => 0) (ho : S o = S 0) (hC : ∀ N, Of h p N C)
     (fin : Summable fun j => (1 + 2 * X j ^ 2) / (3 * k * X j) * (S j ^ 2)⁻¹) (light : ∑' j, (1 + 2 * X j ^ 2) / (3 * k * X j) * (S j ^ 2)⁻¹ + ‖H‖ / (k * S 0) ^ 2 ≤ 1 / 2)
     (all : Tendsto S atTop atTop) {ν : ℝ} (e : ∀ x, H (C x) - C (H x) = (ν : ℂ) • C x) {σ : ℝ} (hσ : |σ| = 1) :
     ∃ L, Tendsto (fun s => exp (-(σ * I * ν * ((Real.log s / (2 * k) : ℝ) : ℂ))) *
@@ -142,7 +142,7 @@ theorem ours {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] {h p :
     simp only [Sky.b₃, sky]
     rw [show -2 * (1 : ℝ) = -((2 : ℕ) : ℝ) by norm_num, Real.rpow_neg S0.le, Real.rpow_natCast]
     field_simp
-  have := exactly st so hC (le_refl (1 : ℝ)) (by rw [f]; exact fin) (by rw [f]; exact (add_le_add le_rfl b.le).trans light) all e hσ
+  have := exactly st so ho hC (le_refl (1 : ℝ)) (by rw [f]; exact fin) (by rw [f]; exact (add_le_add le_rfl b.le).trans light) all e hσ
   simpa only [t] using this
 
 /-- If all waves enter at one wavelength, the two sums of the distance theorem are finite when the sum of 1/volume is. -/
@@ -162,4 +162,4 @@ theorem sums {X : ℝ} (hX : ∀ j, l j = X * S j ^ (2 / 3 : ℝ)) (fin : Summab
 #print axioms first_is
 #print axioms sums
 #print axioms ours
-end Cosmos
+end Explicit

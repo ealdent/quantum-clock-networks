@@ -51,9 +51,9 @@ Now let $K$ be the energy of infinitely many small waves. Wave $j$ comes in at t
 > $$e^{-i\nu\tau(s)}\bigl(E_C+iW_C\bigr)\quad\text{and}\quad e^{+i\nu\tau(s)}\bigl(E_C-iW_C\bigr)$$
 > have limits as $s\to\infty$ ([Exactly](Exactly.lean) `exactly`).
 
-> **The same for the state itself.** The energy of all waves together, relative to the background, becomes as small as one likes at sizes beyond any given one ([Fade](Fade.lean) `fade`). At such sizes the mean of $C$ in the growing part $(x+iy)/2$, turned back by $\tau$, is as close as one likes to one fixed number ([Fade](Fade.lean) `state`).
+> **The same for the state itself.** The energy of all waves together, relative to the background, becomes as small as one likes at sizes beyond any given one ([Dwindle](Dwindle.lean) `fade`). At such sizes the mean of $C$ in the growing part $(x+iy)/2$, turned back by $\tau$, is as close as one likes to one fixed number ([Dwindle](Dwindle.lean) `state`).
 
-The solution need not start near any special state. Waves that have come in may be excited in any way, and the shrinking part may be large.
+The solution need not start near any special state. Any finite number of waves may be there at the start, in any state together with the matter, and the shrinking part may be large. The sum of the $e_j$ includes these waves. Only the waves that come in later must come in quietly. In Lean the waves $0$ to $o$ are the ones at the start, and $o$ is arbitrary ([Endless](Endless.lean) `Solves`).
 
 **Why it works.** The expansion uses up the energy of the waves. At each size it takes away at least a fixed fraction of it per doubling of the volume, and what it can give back is at most the mean energy ([Spent](Spent.lean) `fades_down`). The total energy cannot become negative, so the waves' share, added up over the whole expansion, is bounded by the energy at the start and $\sum_je_j$. The leftover in Result 1 is bounded by the same sum.
 
@@ -63,14 +63,14 @@ In our universe a wave that comes in with the wavelength $\ell$ has the share
 
 $$e_j=\frac{1+2X^2}{3kX}\cdot\frac1{V_j},\qquad X=\frac{2\pi\,\ell_H}{\ell},$$
 
-where $V_j=S_j^2$ is the volume at that moment and $\ell_H$ the Hubble length ([Cosmos](Cosmos.lean) `first_is`). The quiet state is known exactly, and Lean has the whole sequence of waves as one explicit universe (`sky`). Result 2 for it is `ours`. So the condition is about volumes only:
+where $V_j=S_j^2$ is the volume at that moment and $\ell_H$ the Hubble length ([Explicit](Explicit.lean) `first_is`). The quiet state is known exactly, and Lean has the whole sequence of waves as one explicit universe (`sky`). Result 2 for it is `ours`. So the condition is about volumes only:
 
 > **The sum of $1/V_j$ over all waves must be finite.**
 
 | Which waves are counted | Number of waves | Sum of $1/V_j$ |
 |---|---|---|
-| Longer than a fixed length | grows like the volume | grows like the logarithm of the volume, without end ([Count](Count.lean) `fixed`, `fixed_not`) |
-| Longer than a length that grows by any power of the volume, however small | grows like $V^{1/(1+\varepsilon)}$ | at most $(1+1/\varepsilon)/v$, where $v$ is the volume when the first wave comes in ([Count](Count.lean) `slowly`) |
+| Longer than a fixed length | grows like the volume | grows like the logarithm of the volume, without end ([Arrivals](Arrivals.lean) `fixed`, `fixed_not`) |
+| Longer than a length that grows by any power of the volume, however small | grows like $V^{1/(1+\varepsilon)}$ | at most $(1+1/\varepsilon)/v$, where $v$ is the volume when the first wave comes in ([Arrivals](Arrivals.lean) `slowly`) |
 | Longer than a fixed fraction of the universe | finite | finite, the case of the last study |
 
 ## Result 4. One bound for all waves together
@@ -79,7 +79,7 @@ There is also a statement about the state as a whole and not only about the matt
 
 > **One bound for ever.** The distance between a solution and the trial solution, relative to the size of the state, stays below one number at all sizes. It is made of the distance at the start, the sum of the **costs** $\tfrac{27}{2}k\,e_j^2V_j+3e_j$ of the waves, and terms for the matter that are small if the start is late, all times a factor that depends on $\sum_je_j$ ([Sea](Sea.lean) `forever`). The number of waves does not appear. No solution grows without limit (`bounded`), and the matter of a solution that starts as the trial solution keeps to $\tau$ within this bound for ever (`clock`).
 
-For this the sum of $1/V_j$ must be finite too, if the waves come in at one wavelength ([Cosmos](Cosmos.lean) `sums`). The number of waves drops out because the energies of different waves vary independently. Their squares add, like independent errors do ([Crowd](Crowd.lean) `spread`, `twice`).
+For this the sum of $1/V_j$ must be finite too, if the waves come in at one wavelength ([Explicit](Explicit.lean) `sums`). The number of waves drops out because the energies of different waves vary independently. Their squares add, like independent errors do ([Crowd](Crowd.lean) `spread`, `twice`).
 
 ## How large this is in our universe
 
@@ -106,7 +106,7 @@ For wavelengths well below a kilometre the bound of Result 4 says nothing. The c
 ## Limits
 
 - **A fixed shortest wavelength is not covered for all times.** The bounds grow with the logarithm of the volume. That is a limit of the proof. It does not show that the time fails.
-- **Waves come in quietly.** Each new wave is in the state that a quantum field has in this expansion. That is the usual assumption, and nothing here explains it.
+- **Waves come in quietly.** Apart from the finitely many at the start, each new wave is in the state that a quantum field has in this expansion. That is the usual assumption, and nothing here explains it.
 - **The mean energies are taken out.** For a fixed shortest wavelength they add a constant energy density, which is counted with that of empty space. Why the total is so small is not touched.
 - **Results 2 to 4 are for small waves that do not act on each other or on the matter.** Result 1 allows waves that act on each other, but the bound on the leftover is proved for small waves only. The three constraints that say that the total momentum is zero are left out.
 - **The matter has a bounded energy and is the same everywhere.** A field with finitely many momenta is included. Matter with infinitely many momenta is not.
@@ -126,7 +126,7 @@ For wavelengths well below a kilometre the bound of Result 4 says nothing. The c
 | Cortez, Mena Marugán, Velhinho and others, [arXiv:1004.5320](https://arxiv.org/abs/1004.5320), [arXiv:1106.5000](https://arxiv.org/abs/1106.5000) (search) | When the change of a field with infinitely many waves in an expanding space can be described in one space of states. | The difficulty described above for all waves at one size. |
 | Kiefer and Singh 1991, with Kiefer's review [gr-qc/9312015](https://arxiv.org/abs/gr-qc/9312015) (text in part) | Schrödinger's equation from the constraint and its first corrections. A later text by Kiefer calls this formal, because the infinities of the field are not treated (search). | The leftover of Result 1 contains their correction. |
 | Arkani-Hamed, Dubovsky, Nicolis, Trincherini and Villadoro, [arXiv:0704.1814](https://arxiv.org/abs/0704.1814), and Dubovsky, Senatore and Villadoro, [arXiv:0812.2246](https://arxiv.org/abs/0812.2246) (search) | A limit on the growth of an inflating universe set by the entropy of its horizon. | A similar number appears in the last row of the table above. |
-| Bunch and Davies 1978 (memory) | The quiet state of a field in this expansion. | The explicit state of [Cosmos](Cosmos.lean). |
+| Bunch and Davies 1978 (memory) | The quiet state of a field in this expansion. | The explicit state of [Explicit](Explicit.lean). |
 
 Seven searches were made for this part. None found the law of Result 1 with its two directions, a proof for every solution with infinitely many waves, or the condition on $\sum1/V_j$. That is weak evidence. The law is short, and someone who works on quantum cosmology could derive it. No priority is claimed.
 
@@ -154,7 +154,7 @@ Seven searches were made for this part. None found the law of Result 1 with its 
 | [Regardless.lean](Regardless.lean) | Result 1. Imports Mathlib only. Five. |
 | [Spent.lean](Spent.lean) | The expansion uses up the energy of the waves. Imports `Sea` and `Regardless`. Five. |
 | [Exactly.lean](Exactly.lean) | Result 2 for the two numbers. Imports `Spent`. Four. |
-| [Fade.lean](Fade.lean) | Result 2 for the state. Imports `Exactly`. Two. |
-| [Cosmos.lean](Cosmos.lean) | Our universe with infinitely many waves, explicitly. Imports `Exactly`. Four. |
-| [Count.lean](Count.lean) | The two counting laws of Result 3. Imports `Regardless` and `Exact`. Three. |
+| [Dwindle.lean](Dwindle.lean) | Result 2 for the state. Imports `Exactly`. Two. |
+| [Explicit.lean](Explicit.lean) | Our universe with infinitely many waves, explicitly. Imports `Exactly`. Four. |
+| [Arrivals.lean](Arrivals.lean) | The two counting laws of Result 3. Imports `Regardless` and `Exact`. Three. |
 | [numerics.py](numerics.py) | Floating point. The law with random contents that do not commute with each other, one strongly excited wave with a shrinking part, and the numbers for our universe. |
