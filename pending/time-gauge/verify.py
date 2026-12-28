@@ -195,6 +195,7 @@ EXPECTED = {
     "capped/Sorts.lean": 4,
     "late/Orders.lean": 10,
     "late/Ladder.lean": 3,
+    "late/Ties.lean": 8,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -342,6 +343,7 @@ IMPORTS = {
     "capped/Lasting.lean": ("capped/Closes.lean",),
     "capped/Wavelength.lean": ("capped/Lasting.lean",),
     "capped/Sorts.lean": ("capped/Wavelength.lean", "forever/Possible.lean"),
+    "late/Ties.lean": ("late/Ladder.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -352,7 +354,7 @@ TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check
          "divisions/check.py", "own/check.py", "many/check.py", "waves/check.py")
 FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuild/numerics.py",
           "own/numerics.py", "many/numerics.py", "waves/numerics.py", "waves/closed.py", "endless/numerics.py",
-          "forever/numerics.py", "late/check.py", "late/orders.py", "capped/numerics.py")
+          "forever/numerics.py", "late/check.py", "late/orders.py", "late/ties.py", "capped/numerics.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
 LEAN = which(os.environ.get("LEAN", "lean"))

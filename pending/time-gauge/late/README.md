@@ -6,7 +6,7 @@
 
 - **Why this matters for time.** Time in these studies comes out of the constraint as a first approximation, with corrections. If the first correction grew without end, the approximation would fail at late times, and Schrödinger's equation with it.
 - **What is proved.** In the usual variable the correction grows like $-2\log(-\eta)$ for every start. In the amplitude it has a limit for every start. The two calculations differ in one place only, the energy that is squared.
-- **Many waves.** The square of the energy ties all waves to each other. The papers drop these ties and say that a thorough treatment is missing. To first order they are solved here: each wave changes as if it were alone, and the strengths of two waves vary together by an amount with a simple formula.
+- **Many waves.** The square of the energy ties all waves to each other. The papers drop these ties and say that a thorough treatment is missing. For waves that meet only through the expansion, here is one. In the first correction each wave changes as if it were alone, and the strengths of two waves vary together by an amount with a simple formula. Three waves are tied only from the second order on. All ties together are finite and very small.
 - **All orders, with the further terms of general relativity.** For a homogeneous space with three dimensions, the constraint allows one logarithm of the size only, and it is the time of the matter. No correction contains one, at any order. In four dimensions there would be one.
 - **What this is not.** The value −3/4 is not a prediction for the sky. General relativity has more terms of the same order, and they change this number. They do not bring a logarithm back.
 
@@ -65,19 +65,39 @@ The numbers are from [check.py](check.py). It also derives both sets of equation
 
 ## Many waves at once
 
-With several waves the energy is a sum, $E=\sum_jE_j$, and $E^2$ contains $2E_iE_j$ for every pair. The 2021 paper leaves these terms out under the name random phase approximation and says that "a thorough treatment of the random phase approximation for the master WDW equation (65) is lacking in the literature". To the order of the first correction the question has a short answer.
+With several waves the energy is a sum, $E=\sum_jE_j$, and $E^2$ contains $2E_iE_j$ for every pair. The 2021 paper leaves these terms out under the name random phase approximation and says that "a thorough treatment of the random phase approximation for the master WDW equation (65) is lacking in the literature". This section gives one for free waves. They do not act on each other directly, but they share the size of the universe.
+
+**How many waves are tied at which order.** Take out what the background does. The logarithm of the rest of the state is a sum of terms of the orders $\kappa^0,\kappa^1,\kappa^2,\dots$ At the order zero the state is a product with one factor for each wave.
+
+> **The order $n$ ties at most $n+1$ waves.** In the whole constraint, at every order and every later size, and for any number of waves, each term of the order $n$ has the amplitudes of at most $n+1$ different waves, if this holds at the start ([Ties](Ties.lean) `at_most`). So the first correction is a sum of functions of one wave and of two waves. Three waves are tied at the second order at the earliest.
+
+The reason is that the kinetic term can join two groups of waves only at a wave that is in both (`form_ties`), and the reaction of the size joins two separate groups at the cost of one more $\kappa$. [ties.py](ties.py) follows three waves through the whole constraint up to the second order. It finds that the limit is reached: the second order does tie three waves.
+
+**The first order, one wave.**
 
 > **Other waves act on one wave only through their mean energy.** Let the waves start without ties. Take any quantity $X$ of one wave, and let $R$ be the energy of all the others. To first order, the terms with $R$ change the mean of $X$ exactly as much as if $R$ were the number $\langle R\rangle$ ([Between](Between.lean) `through_mean`).
 
 > **As if alone.** If the mean energies are counted with the background, the other waves have no effect on a single wave, however many there are (`as_if_alone`).
 
-So for one wave at a time, leaving these terms out is exact, provided that the mean energies are treated in this way. It is not exact for comparing two waves.
+> **Any start.** If the waves are tied at the start, exactly one more term appears. It is the amount by which the change of $X$ under the energy of its own wave and the energy $R$ of the others vary together (`any_start`).
+
+So for one wave at a time, leaving these terms out is exact in the first order, provided that the waves start without ties and that the mean energies are treated in this way. It is not exact for comparing two waves.
+
+**The first order, two waves.**
 
 > **Two waves end up tied.** For the start without swings, and for wave numbers $a$ and $b$ in units of $k$, the squares of the two amplitudes vary together. Relative to the product of their mean values, and in units of $\kappa H_0^2$, the amount at late times is
 > $$\frac{a^2+3ab+b^2}{2ab\,(a+b)^3}>0$$
 > (`tie_is`, `tie_ends`). For any other start the tie also stops (`tie_stops`).
 
 The reason is that all waves share one clock. The size of the universe reacts to the energy of each, and so a strong wave comes with other strong waves. No paper read here gives this amount. As with −3/4, it is not a prediction, because terms of the same order are missing.
+
+**All ties together.** A real field has infinitely many waves, so many small ties could add up to something large. They do not. The part of the state that is not a product has as its weight one sixteenth of the squares of these amounts, summed over all pairs. In a box with side $L$ the waves are counted with $L^3d^3k/(2\pi)^3$, and $\kappa$ stands for $\kappa/L^3$, so the size of the box drops out. The sum over the second wave is finite and equals $\frac{41}{120}$ (`total`), which leaves
+
+$$\frac{41}{15360\,\pi^4}\,(\kappa H_0^2)^2\approx2.7\times10^{-5}\,(\kappa H_0^2)^2$$
+
+for every factor $e$ in the wavelength of the first wave, and for each pair of kinds of waves. It counts the waves that have been stretched beyond the horizon. With $\kappa H_0^2$ at $10^{-10}$ or below, 60 such factors and two kinds of waves, the state differs from a product by a weight below $10^{-22}$. So the random phase approximation is not exact, but it is very good for the state as a whole.
+
+**Without an expansion.** For waves with a limit on their energy, the [capped](../capped/README.md) study bounds all these effects together, to all orders and for ever. The wave $j$ leaves its own quiet state by at most a constant over the volume at which it enters, whatever the other waves do.
 
 **The mean energy of the wave itself.** If it is also counted with the background, as in the studies with infinitely many waves, the correction to the mean square is exactly $-\tfrac12$ at all times in place of $-\tfrac34$ (`counted`). The papers do not do this.
 
@@ -121,7 +141,7 @@ Here $\Delta$ is the kinetic term of the shape and $\Gamma$ the form that belong
 ## What this says about time
 
 1. **A reason for doubt is gone.** The logarithm endangers the expansion from which Schrödinger's equation comes, as the papers say. In the amplitude no correction grows, at any order, and the expansion stays good at late times.
-2. **A shared clock ties what it times.** The size of the universe is one clock for all waves. To first order this does not disturb any single wave. It shows only when two of them are compared.
+2. **A shared clock ties what it times.** The size of the universe is one clock for all waves. To first order this does not disturb any single wave. It shows only when two of them are compared, and the total over all waves is far too small to matter.
 3. **Which variables are held fixed matters.** "The size is the clock" is only a complete statement if one also says what is kept fixed while the size changes. Here, keeping $h$ fixed gives a clean time, and a careless use of $v$ gives an error that looks like a failure of time.
 
 4. **One logarithm is wanted.** In a universe that expands at a constant rate, the usual time is the logarithm of the size. The constraint puts it in one place, the phase of the matter, and nowhere else. A logarithm in a correction would mix the clock with what it times.
@@ -130,7 +150,7 @@ Here $\Delta$ is the kinetic term of the shape and $\Gamma$ the form that belong
 
 - **Homogeneous spaces, or finitely many small waves.** The numbers −3/4 and −1/2 are for a free wave. The results for every order hold for a constraint of the form above. That covers homogeneous spaces with all terms of general relativity. For waves that vary in space, relativity has one constraint at every point, and here only the part with finitely many amplitudes is treated. For the full theory a paper of 2023 argues for the same picture and calls it a conjecture at all orders, see [Prior work](#prior-work).
 - **Each order, not their sum.** That each order has a limit does not say that the orders add up. The statement without an expansion is the one from the [waves](../waves/README.md) study.
-- **Waves without ties at the start, and first order only.** The statements about several waves use both. The [forever](../forever/README.md) study has the whole constraint with many waves, in another model.
+- **Waves that meet only through the expansion.** The statements about several waves are for free waves, or for waves that act on themselves. In general relativity waves also act on each other directly, and three of them are then tied already at the order $\sqrt\kappa$. The usual calculations of quantum fields treat this part. The formula for two waves and the sum of all ties are of first order and for the start without swings.
 - **The start is formal.** Far in the past the correction is not small compared with the wave's own energy. The start without swings is chosen as in the literature.
 - **An exact constant rate.** Real inflation slows down and ends.
 - **Nothing that can be seen.** With the known bounds on inflation, $\kappa H_0^2$ is about $10^{-10}$ or smaller.
@@ -148,7 +168,7 @@ Here $\Delta$ is the kinetic term of the shape and $\Gamma$ the form that belong
 | Starobinsky 1983 (JETP Letters 37, 66, known here only through later papers), and Chakraborty, Chakravarty, Godet, Paul and Raju 2023, [arXiv:2303.16315](https://arxiv.org/abs/2303.16315) | The late-time series for general relativity without symmetry, by Starobinsky for the classical equations and by Chakraborty and coauthors for the constraint. A term called the anomaly "vanishes for d odd", where d is the number of dimensions of space. "Therefore we conjecture that the form of the solution (3.57) is valid to all orders in the κ-expansion." | **The nearest work for every order.** The reason with odd and even dimensions is known from there and from the older work on anomalies. It covers waves that vary in space. New here are a proof for homogeneous spaces at all orders with any order of the factors, the place of the time of the matter in the series, the limit for real solutions, and the link to the logarithm of the papers on inflation. |
 | Castelló Gomar, Fernández-Méndez, Mena Marugán and Olmedo 2014, [arXiv:1407.0998](https://arxiv.org/abs/1407.0998) | The completed change of variables, in loop quantum cosmology. | Uses it for another purpose. |
 
-No paper found says that the logarithm comes from the variable, or treats the ties between waves in this expansion. The search cannot show that there is none. The mathematics is elementary. No priority is claimed.
+No paper found says that the logarithm comes from the variable, or works out the ties between waves in this expansion. The search cannot show that there is none. The mathematics is elementary. No priority is claimed.
 
 ## What Lean does not cover
 
@@ -156,6 +176,7 @@ No paper found says that the logarithm comes from the variable, or treats the ti
 - That the equations `Usual` are those of the 2021 paper. The script compares them with the formulas in print.
 - That the constraint of general relativity for a homogeneous space has the form used in `Orders`. This is standard. `of_derivatives` shows that every kinetic term made of derivatives is allowed.
 - That the equations of each order for small waves have the form used in `Ladder`. The script derives them for one wave up to the second order. At the lowest order the state is that of a free wave, which is known and regular.
+- The step from the ties of all pairs to the weight in the state, and the counting of waves in a box. Lean has the formula for a pair and the integral.
 - That the first-order change of a mean value is the sum over time of the rate in `through_mean`. This is standard perturbation theory.
 - The names: wave, size, amplitude.
 
@@ -169,5 +190,7 @@ No paper found says that the logarithm comes from the variable, or treats the ti
 | [Between.lean](Between.lean) | Several waves, and the mean energy of the wave itself. Imports `Calm`. Nine. |
 | [Orders.lean](Orders.lean) | Every order at once, as series. Imports Mathlib only. Ten. |
 | [Ladder.lean](Ladder.lean) | One order after the other, for real solutions. Imports Mathlib only. Three. |
+| [Ties.lean](Ties.lean) | Which waves are tied at which order, any start, and the sum of all ties. Imports `Ladder`. Eight. |
+| [ties.py](ties.py) | Three waves in the whole constraint up to the second order, and the sum of all ties. |
 | [orders.py](orders.py) | The series with random further terms in three, four and five dimensions, in exact arithmetic. The equations of each order for a small wave, and the second table above. |
 | [check.py](check.py) | The equations in exact arithmetic, for one wave and for two. The formula in print, the table above, the explicit solutions, and one wave beside another. |
