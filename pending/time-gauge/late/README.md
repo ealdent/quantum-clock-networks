@@ -7,7 +7,8 @@
 - **Why this matters for time.** Time in these studies comes out of the constraint as a first approximation, with corrections. If the first correction grew without end, the approximation would fail at late times, and Schrödinger's equation with it.
 - **What is proved.** In the usual variable the correction grows like $-2\log(-\eta)$ for every start. In the amplitude it has a limit for every start. The two calculations differ in one place only, the energy that is squared.
 - **Many waves.** The square of the energy ties all waves to each other. The papers drop these ties and say that a thorough treatment is missing. To first order they are solved here: each wave changes as if it were alone, and the strengths of two waves vary together by an amount with a simple formula.
-- **What this is not.** The value −3/4 is not a prediction for the sky. General relativity has more terms of the same order, and they are left out here as in the papers.
+- **All orders, with the further terms of general relativity.** For a homogeneous space with three dimensions, the constraint allows one logarithm of the size only, and it is the time of the matter. No correction contains one, at any order. In four dimensions there would be one.
+- **What this is not.** The value −3/4 is not a prediction for the sky. General relativity has more terms of the same order, and they change this number. They do not bring a logarithm back.
 
 This holds within a model. See [Limits](#limits).
 
@@ -80,19 +81,55 @@ The reason is that all waves share one clock. The size of the universe reacts to
 
 **The mean energy of the wave itself.** If it is also counted with the background, as in the studies with infinitely many waves, the correction to the mean square is exactly $-\tfrac12$ at all times in place of $-\tfrac34$ (`counted`). The papers do not do this.
 
-## Beyond the first correction
+## Every order, with the further terms of general relativity
 
-The [waves](../waves/README.md) study treats the same kind of constraint without an expansion, for matter and any finite number of oscillators that are frozen in this way. There the whole solution settles, with an error that falls like $s^{-1/3}$, where $s$ is the square root of the volume ([Universe](../waves/Universe.lean) `ours_whole`). In the state that it settles to, the weight of each amplitude never changes. So the probabilities for the amplitude settle, and no logarithm can add up in them at any order.
+The first correction above is for a free wave. General relativity adds terms of third, fourth and all higher orders in $h$. They are as large as the correction, so one of them could bring the logarithm back. For homogeneous spaces this can be decided for all orders together.
+
+Let $h$ now stand for all numbers that give the shape of space, and let the size be $a$. The constraint of general relativity for a homogeneous space with $n$ dimensions, with empty space that has energy, and with matter at rest, has the form
+
+$$\bigl[\,i\kappa\,(\theta^2S+p\,\theta S-\Delta S)-(\theta S)^2+\Gamma(S,S)\bigr]+n^2b^2a^{2n}+n\,b\,\varepsilon\,a^n+F(a,h)=0,\qquad \Psi=e^{iS/\kappa},\quad\theta=a\,\partial_a .$$
+
+Here $\Delta$ is the kinetic term of the shape and $\Gamma$ the form that belongs to it, both with any dependence on $h$. The number $p$ is for the order of the factors, $b$ for the energy of empty space and $\varepsilon$ for that of the matter. $F$ has the energy of curved space, $a^{2n-2}U(h)$ with any function $U$, and may have radiation. Nothing is assumed to be small. Write $S$ as a series in powers of $a$ whose coefficients are functions of $h$ and may contain any powers of $\log a$.
+
+> **One logarithm, and it is the time.** Let the number of dimensions of space be odd. In every solution with the background $b\,a^n$, the only logarithm is $\kappa c\log a$ with
+> $$2\kappa c=\varepsilon+i\kappa\,(n+p).$$
+> The part with $\varepsilon$ is the energy of the matter times its time. The other part is the usual factor in front of the wave. No other coefficient contains $\log a$, at any power of the size and at any order in $\kappa$ ([Orders](Orders.lean) `only_time`, `no_logarithm`).
+
+> **What grows is a phase.** In three dimensions there is exactly one more term that grows. It is $a\,U(h)$ times a real number, so it drops out of all probabilities for the shape (`three`).
+
+> **Any late state is possible.** For every function $T_0(h)$ there is exactly one such series that ends with it (`every_end`, `unique`). $T_0$ is the logarithm of the wave function of the shape at late times.
+
+> **Four dimensions are different.** There, $\log a$ appears in the term that does not depend on the size, with the factor $\Gamma(T_2,T_2)-4\,T_2^2$, where $T_2$ is $U$ times a number (`four`).
+
+**Why the number of dimensions matters.** Each step down in the powers of the size divides by the power that is reached. At the power zero this is not possible, and a logarithm is needed if anything is left there. Curved space comes with $a^{2n-2}$, which is two powers below the background. All terms that grow then have odd powers if $n$ is odd, and a product of two of them cannot land on the power that would drive the logarithm.
+
+**Real solutions, not only series.** A series can be right in every term and still say little about a solution. For small waves there is a direct argument. Take $z=1/a$ as the variable, take out the time of the matter and the phase that grows, and expand in the strength of gravity. Then the equation of each order is linear in this order and regular at $z=0$, which is the infinite future.
+
+> **Every order stops, for every start.** At each order the correction has a limit. The distance to it is at most a number divided by the size ([Ladder](Ladder.lean) `every_order`).
+
+[orders.py](orders.py) derives these equations in exact arithmetic for a wave with further terms, up to the second order in $\kappa$, and finds them regular. Then it follows two solutions to $z=0$. The further terms are chosen freely, so the numbers show the behavior and not a value for the real universe:
+
+| Size since the start | First order, two starts | Second order, two starts |
+|---|---|---|
+| 10 | −1.22616, −3.20045 | 11.07369, 5.20255 |
+| 100 | −1.21919, −3.19073 | 11.03592, 5.07470 |
+| 1000 | −1.21913, −3.19070 | 11.03592, 5.07445 |
+| no end | −1.21913, −3.19070 | 11.03592, 5.07444 |
+
+**Without an expansion.** The [waves](../waves/README.md) study treats the same kind of constraint without an expansion in $\kappa$, for matter and any finite number of oscillators that are frozen in this way. Every solution settles, with an error that falls like $s^{-1/3}$, where $s$ is the square root of the volume ([Universe](../waves/Universe.lean) `ours_whole`). In the state that it settles to, the weight of each amplitude never changes. So the probabilities for the amplitude settle too. This says nothing about single orders, which is why the results above are needed.
 
 ## What this says about time
 
-1. **A reason for doubt is gone.** The logarithm endangers the expansion from which Schrödinger's equation comes, as the papers say. In the amplitude the first correction does not grow, and the expansion stays good at late times to this order.
+1. **A reason for doubt is gone.** The logarithm endangers the expansion from which Schrödinger's equation comes, as the papers say. In the amplitude no correction grows, at any order, and the expansion stays good at late times.
 2. **A shared clock ties what it times.** The size of the universe is one clock for all waves. To first order this does not disturb any single wave. It shows only when two of them are compared.
 3. **Which variables are held fixed matters.** "The size is the clock" is only a complete statement if one also says what is kept fixed while the size changes. Here, keeping $h$ fixed gives a clean time, and a careless use of $v$ gives an error that looks like a failure of time.
 
+4. **One logarithm is wanted.** In a universe that expands at a constant rate, the usual time is the logarithm of the size. The constraint puts it in one place, the phase of the matter, and nowhere else. A logarithm in a correction would mix the clock with what it times.
+
 ## Limits
 
-- **A free wave.** For a field without mass, on a space that is taken to be the same everywhere, the constraint with $h$ has no further terms. For gravitational waves general relativity has further terms of third and fourth order in $h$. They are of the same order as $E^2$, and none of the papers read here includes them. So the complete correction for gravitational waves is not known, and it could contain a logarithm from another source.
+- **Homogeneous spaces, or finitely many small waves.** The numbers −3/4 and −1/2 are for a free wave. The results for every order hold for a constraint of the form above. That covers homogeneous spaces with all terms of general relativity. For waves that vary in space, relativity has one constraint at every point, and here only the part with finitely many amplitudes is treated. For the full theory a paper of 2023 argues for the same picture and calls it a conjecture at all orders, see [Prior work](#prior-work).
+- **Each order, not their sum.** That each order has a limit does not say that the orders add up. The statement without an expansion is the one from the [waves](../waves/README.md) study.
 - **Waves without ties at the start, and first order only.** The statements about several waves use both. The [forever](../forever/README.md) study has the whole constraint with many waves, in another model.
 - **The start is formal.** Far in the past the correction is not small compared with the wave's own energy. The start without swings is chosen as in the literature.
 - **An exact constant rate.** Real inflation slows down and ends.
@@ -108,6 +145,7 @@ The [waves](../waves/README.md) study treats the same kind of constraint without
 | Brizuela and Muniain 2019, [arXiv:1901.08391](https://arxiv.org/abs/1901.08391) | A "logarithmic term, which slowly diverges", by another method. | Same variable $v$. |
 | Chataignier, Kiefer and Moniz 2023, [arXiv:2306.14948](https://arxiv.org/abs/2306.14948) | A review. For its expansion, "one of the central issues" is "the validity of perturbation theory in the presence of secularly growing terms such as the logarithm". It suggests methods that sum up such terms. | Shows that the question was open then. |
 | Sonet, Tronconi and Venturi 2026, [arXiv:2608.07164](https://arxiv.org/abs/2608.07164) | Mentions the "logarithmic contribution" and sends the reader to the 2021 paper for its "possible origin". | Names no solution. |
+| Starobinsky 1983 (JETP Letters 37, 66, known here only through later papers), and Chakraborty, Chakravarty, Godet, Paul and Raju 2023, [arXiv:2303.16315](https://arxiv.org/abs/2303.16315) | The late-time series for general relativity without symmetry, by Starobinsky for the classical equations and by Chakraborty and coauthors for the constraint. A term called the anomaly "vanishes for d odd", where d is the number of dimensions of space. "Therefore we conjecture that the form of the solution (3.57) is valid to all orders in the κ-expansion." | **The nearest work for every order.** The reason with odd and even dimensions is known from there and from the older work on anomalies. It covers waves that vary in space. New here are a proof for homogeneous spaces at all orders with any order of the factors, the place of the time of the matter in the series, the limit for real solutions, and the link to the logarithm of the papers on inflation. |
 | Castelló Gomar, Fernández-Méndez, Mena Marugán and Olmedo 2014, [arXiv:1407.0998](https://arxiv.org/abs/1407.0998) | The completed change of variables, in loop quantum cosmology. | Uses it for another purpose. |
 
 No paper found says that the logarithm comes from the variable, or treats the ties between waves in this expansion. The search cannot show that there is none. The mathematics is elementary. No priority is claimed.
@@ -116,6 +154,8 @@ No paper found says that the logarithm comes from the variable, or treats the ti
 
 - The step from the constraint to the corrected equation, and from that to the two sets of equations. The second part is checked in exact arithmetic by [check.py](check.py).
 - That the equations `Usual` are those of the 2021 paper. The script compares them with the formulas in print.
+- That the constraint of general relativity for a homogeneous space has the form used in `Orders`. This is standard. `of_derivatives` shows that every kinetic term made of derivatives is allowed.
+- That the equations of each order for small waves have the form used in `Ladder`. The script derives them for one wave up to the second order. At the lowest order the state is that of a free wave, which is known and regular.
 - That the first-order change of a mean value is the sum over time of the rate in `through_mean`. This is standard perturbation theory.
 - The names: wave, size, amplitude.
 
@@ -127,4 +167,7 @@ No paper found says that the logarithm comes from the variable, or treats the ti
 | [Logarithm.lean](Logarithm.lean) | The usual variable. Imports `Reach`. Six. |
 | [Calm.lean](Calm.lean) | The amplitude. Imports `Logarithm`. Six. |
 | [Between.lean](Between.lean) | Several waves, and the mean energy of the wave itself. Imports `Calm`. Nine. |
+| [Orders.lean](Orders.lean) | Every order at once, as series. Imports Mathlib only. Ten. |
+| [Ladder.lean](Ladder.lean) | One order after the other, for real solutions. Imports Mathlib only. Three. |
+| [orders.py](orders.py) | The series with random further terms in three, four and five dimensions, in exact arithmetic. The equations of each order for a small wave, and the second table above. |
 | [check.py](check.py) | The equations in exact arithmetic, for one wave and for two. The formula in print, the table above, the explicit solutions, and one wave beside another. |
