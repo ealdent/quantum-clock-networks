@@ -1,0 +1,51 @@
+Checked 20 source files. No local imports outside this distribution are needed.
+Fresh project object check passed.
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Compiling the proof library with --trust=0 -DwarningAsError=true.
+  [SignalInfo.Imports] OK
+  [SignalInfo.VonNeumann] OK
+  [SignalInfo.Domination] OK
+  [SignalInfo.JozsaSchlienzOpt] OK
+  [SignalInfo.JozsaSchlienzCounterexamples] OK
+  [SignalInfo.FannesCounterexample] OK
+  [SignalInfo] OK
+Auditing transitive axiom use in the compiled modules.
+PASS  7 modules, 251 local constants checked for forbidden axioms.
+PASS  106 named theorem locations, printed signatures and axiom sets agree.
+Replaying the compiled project modules through the Lean kernel.
+PASS  7 modules, 251 local constants accepted again by the Lean kernel.
+'SignalInfo.scalar_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.trace_exp_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.matrix_gibbs_variational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.matrix_pow_entry_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.matrix_exp_entry_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.trace_exp_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.BlockDomination.walks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.BlockDomination.domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.BlockDomination.trace_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.dual_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.neg_mul_log_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.seriesEntropy_eq_vNEntropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.feasible_strict_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.feasible_isCompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.seriesEntropy_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.maximizer_pos_eigenvalues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.maximizer_kkt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.vNEntropy_mul_conjTranspose_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.jozsa_schlienz_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.negative_offdiag_min_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.jozsa_schlienz_D1_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.jozsa_schlienz_D2_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.mbStates_capacity_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.mbStates_uniform_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.defStates_capacity_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.jozsa_schlienz_capacity_increase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.fannesH_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.fannesAbsH_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.fannesGibbs_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.fannes_four_state_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.fannesGibbs_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignalInfo.fannes_four_cycle_gibbs_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  32 paper links independently checked with #print axioms.
+Checked 20 source files. No local imports outside this distribution are needed.
+PASS  Signal information verification complete.

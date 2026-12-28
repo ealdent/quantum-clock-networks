@@ -23,6 +23,8 @@ AUDIT = ROOT / "studies/lean-audit.tsv"
 INTERVENTIONS = ROOT / "studies/internal-interventions"
 DIRECTION = ROOT / "papers/direction-window"
 PROGRAMMABLE = ROOT / "papers/programmable-measurements"
+SIGNAL = ROOT / "papers/signal-information"
+STANDALONE = (DIRECTION, PROGRAMMABLE, SIGNAL)
 # This inventory is for cross-checking source locations. The axiom check in
 # ProofAudit.lean is independent of the spelling or visibility of declarations.
 DECL = re.compile(r"^\s*(?:@\[[^]]+\]\s*)*(?:private\s+)?(?:lemma|theorem)\s+(\S+)")
@@ -37,8 +39,8 @@ def run(cmd, cwd, env=None):
 
 
 def integrity():
-    run([sys.executable, "check_release.py"], DIRECTION / "verification")
-    run([sys.executable, "check_release.py"], PROGRAMMABLE / "verification")
+    for paper in STANDALONE:
+        run([sys.executable, "check_release.py"], paper / "verification")
     for path in [
         *sorted((ROOT / "papers").glob("*/SHA256SUMS")),
         *sorted((ROOT / "studies").glob("*/SHA256SUMS")),
@@ -51,10 +53,10 @@ def integrity():
 
 
 def proofs():
-    # Papers III and IV have their own standalone Lake projects and kernel-replay audits.
+    # Papers III–V have their own standalone Lake projects and kernel-replay audits.
     papers = (
         p for p in ROOT.glob("papers/*/formal/*.lean")
-        if DIRECTION not in p.parents and PROGRAMMABLE not in p.parents
+        if not any(paper in p.parents for paper in STANDALONE)
     )
     return sorted([*papers, *ROOT.glob("studies/*/*.lean")])
 
@@ -234,8 +236,11 @@ def inventory(rows, modules):
 def checks():
     files = [
         p for p in ROOT.glob("papers/*/verification/*.py")
-        if p not in (DIRECTION / "verification/check_release.py",
-                     PROGRAMMABLE / "verification/check_release.py")
+        # Paper V checks its floating-point residuals in its own verifier.
+        if SIGNAL not in p.parents and p not in (
+            DIRECTION / "verification/check_release.py",
+            PROGRAMMABLE / "verification/check_release.py",
+        )
     ]
     for path in ROOT.glob("studies/*/*"):
         if path == INTERVENTIONS / "check.py":

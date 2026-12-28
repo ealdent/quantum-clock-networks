@@ -1,0 +1,200 @@
+% SPDX-License-Identifier: CC-BY-4.0
+% Jason Adams, Exact Graph Optimization of Holevo Information and Counterexamples to Pairwise Fidelity Monotonicity
+% https://creativecommons.org/licenses/by/4.0/
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\definecolor{ink}{HTML}{142E43}
+\definecolor{teal}{HTML}{006960}
+\definecolor{rust}{HTML}{A53B20}
+\definecolor{gold}{HTML}{B57614}
+\definecolor{guide}{HTML}{AAB8C0}
+\definecolor{tint}{HTML}{EBF4F3}
+\usepackage[unicode]{hyperref}
+\hypersetup{
+  pdftitle={Entropy-purity envelope and four-state cycle comparison},
+  pdfauthor={Jason Adams},
+  pdfsubject={Figure 1 of Exact Graph Optimization of Holevo Information and Counterexamples to Pairwise Fidelity Monotonicity (CC BY 4.0)},
+  pdfkeywords={https://creativecommons.org/licenses/by/4.0/}
+}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm,draw=ink,text=ink,
+  every node/.style={font=\sffamily\footnotesize,inner sep=0.5mm},
+  panel/.style={font=\sffamily\bfseries\small,anchor=west},
+  thin guide/.style={draw=guide,line width=0.45pt},
+  teal curve/.style={draw=teal,line width=1.25pt},
+  rust curve/.style={draw=rust,line width=1.25pt},
+  gold curve/.style={draw=gold,line width=1.25pt,densely dashed}]
+
+\path[use as bounding box] (-2,0) rectangle (162,98);
+
+% ================= PANEL A: 3-state purity-entropy diagram =================
+\node[panel] at (0,95) {A\quad Three-state purity--entropy envelope};
+
+% Axes: P in [1/3, 1] -> x in [12, 74] (scale: x = 12 + 93*(P - 1/3))
+%       S in [0, 1.15] -> y in [14, 84] (scale: y = 14 + 60.87*S)
+\draw[->] (12,14) -- (77,14);
+\draw[->] (12,14) -- (12,88);
+
+\foreach \P/\lab in {0.33333/{1/3}, 0.5/{1/2}, 0.75/{3/4}, 1.0/{1}}{
+  \pgfmathsetmacro{\xx}{12 + 93*(\P - 1/3)}
+  \draw (\xx,14) -- (\xx,12.7);
+  \node at (\xx,9.8) {$\lab$};
+}
+\node at (44,4.2) {purity $\operatorname{Tr}(\bar\rho^2)$};
+
+\foreach \S/\lab in {0/{0}, 0.69315/{\ln 2}, 1.09861/{\ln 3}}{
+  \pgfmathsetmacro{\yy}{14 + 60.87*\S}
+  \draw (12,\yy) -- (10.7,\yy);
+  \node[anchor=east] at (10.1,\yy) {$\lab$};
+}
+\node[anchor=west,text=ink] at (13.5,86.5) {$S(\bar\rho)$ (nats)};
+
+% Shaded feasible Berry-Sanders region for d=3
+\fill[tint]
+  plot[domain=0.3334:0.9999,samples=90] ({12 + 93*(\x - 1/3)},{14 + 60.87*(
+    -((1+sqrt(6*\x-2))/3)*ln((1+sqrt(6*\x-2))/3)
+    -2*((2-sqrt(6*\x-2))/6)*ln((2-sqrt(6*\x-2))/6)
+  )})
+  -- (74,14)
+  -- plot[domain=0.9999:0.5001,samples=60] ({12 + 93*(\x - 1/3)},{14 + 60.87*(
+    -((1+sqrt(2*\x-1))/2)*ln((1+sqrt(2*\x-1))/2)
+    -((1-sqrt(2*\x-1))/2)*ln((1-sqrt(2*\x-1))/2)
+  )})
+  -- plot[domain=0.4999:0.3334,samples=50] ({12 + 93*(\x - 1/3)},{14 + 60.87*(
+    -((1-sqrt(6*\x-2))/3)*ln((1-sqrt(6*\x-2))/3)
+    -2*((2+sqrt(6*\x-2))/6)*ln((2+sqrt(6*\x-2))/6)
+  )})
+  -- cycle;
+
+% Upper Berry-Sanders boundary
+\draw[teal curve]
+  plot[domain=0.3334:0.9999,samples=90] ({12 + 93*(\x - 1/3)},{14 + 60.87*(
+    -((1+sqrt(6*\x-2))/3)*ln((1+sqrt(6*\x-2))/3)
+    -2*((2-sqrt(6*\x-2))/6)*ln((2-sqrt(6*\x-2))/6)
+  )});
+% Lower Berry-Sanders boundary (two pieces)
+\draw[rust curve]
+  plot[domain=0.3334:0.4999,samples=50] ({12 + 93*(\x - 1/3)},{14 + 60.87*(
+    -((1-sqrt(6*\x-2))/3)*ln((1-sqrt(6*\x-2))/3)
+    -2*((2+sqrt(6*\x-2))/6)*ln((2+sqrt(6*\x-2))/6)
+  )});
+\draw[rust curve]
+  plot[domain=0.5001:0.9999,samples=60] ({12 + 93*(\x - 1/3)},{14 + 60.87*(
+    -((1+sqrt(2*\x-1))/2)*ln((1+sqrt(2*\x-1))/2)
+    -((1-sqrt(2*\x-1))/2)*ln((1-sqrt(2*\x-1))/2)
+  )});
+
+% Vertical guide at P = 3/8 (x = 15.875)
+\pgfmathsetmacro{\xD}{12 + 93*(3/8 - 1/3)}
+\pgfmathsetmacro{\yDone}{14 + 60.87*1.03972}
+\pgfmathsetmacro{\yDtwo}{14 + 60.87*1.02818}
+\draw[thin guide,dashed] (\xD,14) -- (\xD,\yDone);
+\fill[teal] (\xD,\yDone) circle (1.2mm);
+\fill[rust] (\xD,\yDtwo) circle (1.2mm);
+% Clean non-overlapping callouts with thin leader lines
+\draw[teal,line width=0.45pt] (\xD+1.1,\yDone+0.6) -- (24.5,81.5);
+\node[text=teal,anchor=west] at (25.0,81.5) {D1 blocked ($+1/4$, $P=\tfrac{3}{8}$)};
+\draw[rust,line width=0.45pt] (\xD+1.1,\yDtwo-0.7) -- (26.5,74.5);
+\node[text=rust,anchor=west] at (27.0,74.5) {D2 blocked ($-1/4$, $P=\tfrac{3}{8}$)};
+
+% Capacity-increasing deformation: MB (-1/2) -> Def (+5/8)
+\pgfmathsetmacro{\xMB}{12 + 93*(0.5 - 1/3)}
+\pgfmathsetmacro{\yMB}{14 + 60.87*0.69315}
+\pgfmathsetmacro{\xDef}{12 + 93*(19/32 - 1/3)}
+\pgfmathsetmacro{\yDef}{14 + 60.87*0.73562}
+\fill[rust] (\xMB,\yMB) circle (1.3mm);
+\fill[teal] (\xDef,\yDef) circle (1.3mm);
+\draw[->,line width=1.1pt,ink] (\xMB+1.3,\yMB+0.5) -- (\xDef-1.3,\yDef-0.4);
+% Put MB callout cleanly inside white space below-left of the kink (strictly right of y-axis x=12)
+\draw[rust,line width=0.45pt] (\xMB-0.8,\yMB-1.1) -- (22.0,49.5);
+\node[text=rust,anchor=west] at (13.2,46.0) {MB ($-1/2$)};
+% Put Deformed callout and Delta C cleanly in open white space above the upper curve
+\draw[teal,line width=0.45pt] (\xDef+0.8,\yDef+1.1) -- (42.5,64.8);
+\node[text=teal,anchor=west] at (43.0,65.2) {Deformed ($+5/8$)};
+\node[text=ink,anchor=west] at (43.0,59.4) {$\Delta C = \tfrac{1}{4}\ln\tfrac{32}{27}$};
+
+% Divider between Panel A and Panels B/C
+\draw[thin guide] (82,2) -- (82,97);
+
+% ================= PANEL B: Four-state C4 entropy curves =================
+\node[panel] at (86,95) {B\quad Signed 4-cycle vs.\ modulus and Gibbs lift};
+
+% Axes: t in [0, 0.5] -> x in [94, 146] (scale: x = 94 + 104*t)
+%       S in [1.02, 1.41] -> y in [46, 87] (scale: y = 46 + 105.1*(S - 1.02))
+\draw[->] (94,46) -- (149,46);
+\draw[->] (94,46) -- (94,89.5);
+\foreach \T/\lab in {0/{0}, 0.25/{1/4}, 0.5/{1/2}}{
+  \pgfmathsetmacro{\xx}{94 + 104*\T}
+  \draw (\xx,46) -- (\xx,44.8);
+  \node at (\xx,42.0) {$\lab$};
+}
+\node at (120,37.8) {edge overlap parameter $t$};
+\foreach \S/\lab in {1.03972/{\tfrac{3}{2}\ln 2}, 1.20/{1.20}, 1.38629/{\ln 4}}{
+  \pgfmathsetmacro{\yy}{46 + 105.1*(\S - 1.02)}
+  \draw (94,\yy) -- (92.8,\yy);
+  \node[anchor=east] at (92.2,\yy) {$\lab$};
+}
+
+% S(G_*(t)) = ln 4 - (1+t)ln(1+t) - (1-t)ln(1-t)  [teal]
+\draw[teal curve]
+  plot[domain=0.001:0.495,samples=70] ({94 + 104*\x},{46 + 105.1*(
+    ln(4) - (1+\x)*ln(1+\x) - (1-\x)*ln(1-\x) - 1.02
+  )});
+
+% S(H(t)) = ln 4 - 0.5*((1+sqrt(2)t)ln(1+sqrt(2)t) + (1-sqrt(2)t)ln(1-sqrt(2)t))  [gold dashed]
+\draw[gold curve]
+  plot[domain=0.001:0.495,samples=70] ({94 + 104*\x},{46 + 105.1*(
+    ln(4) - 0.5*((1+1.41421356*\x)*ln(1+1.41421356*\x) + (1-1.41421356*\x)*ln(1-1.41421356*\x)) - 1.02
+  )});
+
+% S(|H(t)|) = ln 4 - 0.25*((1+2t)ln(1+2t) + (1-2t)ln(1-2t))  [rust]
+\draw[rust curve]
+  plot[domain=0.001:0.495,samples=70] ({94 + 104*\x},{46 + 105.1*(
+    ln(4) - 0.25*((1+2*\x)*ln(1+2*\x) + (1-2*\x)*ln(1-2*\x)) - 1.02
+  )});
+
+% Right-margin curve labels aligned directly with t = 0.495 endpoints
+% At t=0.495: S(G*)=1.1322 -> y=57.8; S(H)=1.1179 -> y=56.3; S(|H|)=1.0598 -> y=50.2
+\draw[teal,line width=0.45pt] (145.5,57.8) -- (148.5,63.2);
+\node[text=teal,anchor=west] at (148.8,63.2) {$S(G_*)$};
+\draw[gold,line width=0.45pt] (145.5,56.3) -- (148.5,56.8);
+\node[text=gold,anchor=west] at (148.8,56.8) {$S(H)$};
+\draw[rust,line width=0.45pt] (145.5,50.2) -- (148.5,50.2);
+\node[text=rust,anchor=west] at (148.8,50.2) {$S(|H|)$};
+
+% ================= PANEL C: Graph diagram of H(t) vs G_*(t) =================
+\draw[thin guide] (85,33.5) -- (160,33.5);
+\node[panel] at (86,30.2) {C\quad Frustrated cycle $H(t)$ vs.\ Gibbs lift $G_*(t)$};
+
+% Left small square: H(t)
+\coordinate (a0) at (95,22.5);
+\coordinate (a1) at (111,22.5);
+\coordinate (a2) at (111,9.0);
+\coordinate (a3) at (95,9.0);
+\draw[teal,line width=1.1pt] (a0) -- node[above,text=teal]{$+t$} (a1)
+                             (a1) -- node[right,text=teal]{$+t$} (a2)
+                             (a2) -- node[below,text=teal]{$+t$} (a3);
+\draw[rust,line width=1.25pt,densely dashed] (a3) -- node[left,text=rust]{$-t$} (a0);
+\foreach \p in {a0,a1,a2,a3}{\fill[ink] (\p) circle (1.0mm);}
+\node at (103,15.75) {$H(t)$};
+\node[font=\sffamily\scriptsize,text=ink] at (103,2.5) {opposite overlap $= 0$};
+
+% Arrow
+\draw[->,ink,line width=0.9pt] (117.5,15.75) -- node[above,font=\sffamily\scriptsize]{relax} (127.5,15.75);
+
+% Right small square: G_*(t)
+\coordinate (b0) at (134,22.5);
+\coordinate (b1) at (150,22.5);
+\coordinate (b2) at (150,9.0);
+\coordinate (b3) at (134,9.0);
+\draw[teal,line width=1.1pt] (b0) -- node[above,text=teal]{$+t$} (b1)
+                             (b1) -- node[right,text=teal]{$+t$} (b2)
+                             (b2) -- node[below,text=teal]{$+t$} (b3)
+                             (b3) -- node[left,text=teal]{$+t$} (b0);
+\draw[gold,line width=0.95pt,densely dotted] (b0) -- (b2) (b1) -- (b3);
+\foreach \p in {b0,b1,b2,b3}{\fill[ink] (\p) circle (1.0mm);}
+\node[fill=white,inner sep=0.4mm,text=gold] at (142,15.75) {$+t^2$};
+\node[font=\sffamily\scriptsize,text=teal] at (142,2.5) {$G_*(t)$: opposite overlap $= +t^2$};
+\end{tikzpicture}
+\end{document}
