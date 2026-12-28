@@ -186,6 +186,13 @@ EXPECTED = {
     "late/Logarithm.lean": 6,
     "late/Calm.lean": 6,
     "late/Between.lean": 9,
+    "capped/Excited.lean": 3,
+    "capped/Guests.lean": 5,
+    "capped/Abides.lean": 3,
+    "capped/Closes.lean": 5,
+    "capped/Lasting.lean": 4,
+    "capped/Wavelength.lean": 5,
+    "capped/Sorts.lean": 4,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -326,6 +333,13 @@ IMPORTS = {
     "late/Logarithm.lean": ("late/Reach.lean",),
     "late/Calm.lean": ("late/Logarithm.lean",),
     "late/Between.lean": ("late/Calm.lean",),
+    "capped/Excited.lean": ("forever/Throng.lean",),
+    "capped/Guests.lean": ("capped/Excited.lean", "forever/Carries.lean", "forever/Rooted.lean", "forever/Radix.lean"),
+    "capped/Abides.lean": ("capped/Guests.lean",),
+    "capped/Closes.lean": ("capped/Abides.lean",),
+    "capped/Lasting.lean": ("capped/Closes.lean",),
+    "capped/Wavelength.lean": ("capped/Lasting.lean",),
+    "capped/Sorts.lean": ("capped/Wavelength.lean", "forever/Possible.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -336,7 +350,7 @@ TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check
          "divisions/check.py", "own/check.py", "many/check.py", "waves/check.py")
 FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuild/numerics.py",
           "own/numerics.py", "many/numerics.py", "waves/numerics.py", "waves/closed.py", "endless/numerics.py",
-          "forever/numerics.py", "late/check.py")
+          "forever/numerics.py", "late/check.py", "capped/numerics.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
 LEAN = which(os.environ.get("LEAN", "lean"))

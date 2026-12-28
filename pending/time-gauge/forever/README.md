@@ -7,7 +7,7 @@
 - **The energy that all waves could have never thins out.** There is always the same number of them in each unit of volume. A bound on single waves is therefore not enough.
 - **The energy that they do have thins out.** In every solution it falls at least like one over the square root of the volume, compared with the energy of empty space. This is proved for the whole second-order constraint and not for an approximation to it.
 - **The waves then obey the same law as the matter.** Schrödinger's equation holds with one time in the growing part of the state, and with the same time backwards in the shrinking part.
-- **This does not cover gravitational waves.** A wave with two levels is what a field like that of electrons or neutrinos has. A gravitational wave can hold any amount of energy, and the proof uses that these waves cannot.
+- **This does not cover gravitational waves.** A wave with two levels is what a field like that of electrons or neutrinos has. A gravitational wave can hold any amount of energy, and the proof uses that these waves cannot. A [later study](../capped/README.md) covers waves with any number of levels, if the energy of each has a limit.
 
 This holds within a model. See [Limits](#limits).
 
@@ -111,7 +111,7 @@ So the theorem covers waves far shorter than the visible universe. It does not r
 
 ## Limits
 
-- **Two levels.** Gravitational waves, light and all other fields without this limit are not covered for a fixed shortest wavelength. For them the last study needs the sum of $1/V_j$ to be finite.
+- **Two levels.** Gravitational waves, light and all other fields without this limit are not covered here for a fixed shortest wavelength. The [capped](../capped/README.md) study covers them if each wave has a limit on its energy. Without such a limit the last study needs the sum of $1/V_j$ to be finite.
 - **Weak waves.** The coupling must be below one, and all waves filled together must have at most half the energy of the background. Nothing is shown about what happens otherwise.
 - **Waves come in quietly.** Each new wave is in the state that a field has in this expansion, and is not entangled with other waves. For waves of fixed momentum that act on nothing else this is the usual state of a field. [Cotler and Strominger](https://arxiv.org/abs/2201.11658) describe the growth of space by "new entangled degrees of freedom". If new waves were entangled with old ones, the theorem would not apply.
 - **The mean energies are taken out.** For a fixed shortest wavelength they add up to a constant energy density, which is counted with that of empty space.
