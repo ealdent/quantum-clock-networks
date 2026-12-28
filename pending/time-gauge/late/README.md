@@ -97,7 +97,7 @@ $$\frac{41}{15360\,\pi^4}\,(\kappa H_0^2)^2\approx2.7\times10^{-5}\,(\kappa H_0^
 
 for every factor $e$ in the wavelength of the first wave, and for each pair of kinds of waves. It counts the waves that have been stretched beyond the horizon. With $\kappa H_0^2$ at $10^{-10}$ or below, 60 such factors and two kinds of waves, the state differs from a product by a weight below $10^{-22}$. So the random phase approximation is not exact, but it is very good for the state as a whole.
 
-**Without an expansion.** For waves with a limit on their energy, the [capped](../capped/README.md) study bounds all these effects together, to all orders and for ever. The wave $j$ leaves its own quiet state by at most a constant over the volume at which it enters, whatever the other waves do.
+**Without an expansion.** Two studies bound all these effects together, to all orders and for ever, also when new waves keep coming in. For waves with a limit on their energy this is the [capped](../capped/README.md) study. For real gravitational waves, which can hold any number of quanta, it is the [unlimited](../unlimited/README.md) study. There wave $j$ leaves its own quiet state by at most a constant times $S_j^{-11/24}$, where $S_j^2$ is the volume at which it comes in, whatever the other waves do.
 
 **The mean energy of the wave itself.** If it is also counted with the background, as in the studies with infinitely many waves, the correction to the mean square is exactly $-\tfrac12$ at all times in place of $-\tfrac34$ (`counted`). The papers do not do this.
 

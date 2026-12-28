@@ -2,7 +2,7 @@
 
 27 December 2026 · Research notes · Unreviewed, with Lean checks
 
-**Yes, if the energy of each wave has an upper limit. The limit can be very high, and nothing else is assumed about the kind of wave. Every solution of the constraint then ends with one time, for ever, and the distance to Schrödinger's equation has an explicit bound that goes to zero.** Real gravitational waves have no such limit. For them the question stays open.
+**Yes, if the energy of each wave has an upper limit. The limit can be very high, and nothing else is assumed about the kind of wave. Every solution of the constraint then ends with one time, for ever, and the distance to Schrödinger's equation has an explicit bound that goes to zero.** Real gravitational waves have no such limit. A [later study](../unlimited/README.md) covers them.
 
 - **What is new here.** The study of [waves with two levels](../forever/README.md) covered fields like that of electrons. This one covers waves with any number of levels, also infinitely many. That includes gravitational waves and light, as long as each wave can hold only a limited number of quanta.
 - **How high the limit may be.** For wavelengths above one light year it is about $10^{33}$ quanta in each wave, with the numbers of our universe. For wavelengths above 1000 km it is about $10^8$. The first gravitational wave that was detected had about $10^{39}$ quanta per cube of its wavelength of some 3000 km, so the theorem does not reach it.
@@ -88,7 +88,7 @@ Both columns level off. Six waves show the trend and are far from infinitely man
 
 ## Limits
 
-- **The energy of each wave has a limit.** This is the main limit of the study. A real gravitational wave can hold any number of quanta, and the proof uses that this number is bounded. The limit is a change of the model for very strong waves. The model itself also fails for very strong waves, because it leaves out what gravitational waves do to each other directly, but this does not replace a proof.
+- **The energy of each wave has a limit.** This is the main limit of the study. A [later study](../unlimited/README.md) removes it with another proof. A real gravitational wave can hold any number of quanta, and the proof uses that this number is bounded. The limit is a change of the model for very strong waves. The model itself also fails for very strong waves, because it leaves out what gravitational waves do to each other directly, but this does not replace a proof.
 - **Weak coupling.** Nothing is shown for a coupling of one or more.
 - **Waves come in quietly** and are not entangled with others when they come in.
 - **The mean energies are taken out** and counted with the energy of empty space.
