@@ -1593,6 +1593,187 @@ Lean --trust=0 -DwarningAsError=true
 'Between.mean_is' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Between.counted' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+[capped/Excited.lean]
+'Excited.Asks.br_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excited.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excited.on_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[capped/Guests.lean]
+'Guests.centred_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guests.Host.Holds.q_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guests.Host.Holds.centred_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guests.Host.Holds.Q_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Guests.Host.Holds.has_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[capped/Abides.lean]
+'Abides.stays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Abides.moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Abides.part_still' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[capped/Closes.lean]
+'Closes.added' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Closes.each' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Closes.all_waves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Closes.better' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Closes.settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[capped/Lasting.lean]
+'Lasting.limit_of_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lasting.from_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lasting.one_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lasting.of_matter_and_waves' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[capped/Wavelength.lean]
+'Wavelength.sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wavelength.entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wavelength.coupling_is' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wavelength.Sea.Holds.host' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wavelength.for_ever' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[capped/Sorts.lean]
+'Sorts.moved_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sorts.moved_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sorts.holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sorts.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[late/Orders.lean]
+'Orders.still' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.no_logarithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.every_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.taken_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.only_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Orders.of_derivatives' depends on axioms: [propext, Quot.sound]
+'Orders.logs_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[late/Ladder.lean]
+'Ladder.stays_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ladder.lands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ladder.every_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[late/Ties.lean]
+'Ties.any_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.kin_ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.form_ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.gone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.at_most' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ties.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[unlimited/Fields.lean]
+'Fields.companions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Fields.found' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[unlimited/Budget.lean]
+'Budget.form_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.flow_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.energy_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.climb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Budget.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[unlimited/Hush.lean]
+'Hush.gap_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hush.left_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hush.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[unlimited/Realm.lean]
+'Realm.World.Holds.sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Realm.World.Holds.forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Realm.World.Holds.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[unlimited/Follow.lean]
+'Follow.still' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Follow.grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Follow.matter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Follow.carried' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Follow.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[unlimited/Driven.lean]
+'Driven.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Driven.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Driven.enters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Driven.room_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[unlimited/Single.lean]
+'Single.F_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Single.gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Single.kick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Single.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[unlimited/Heavier.lean]
+'Heavier.thins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heavier.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heavier.arrive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heavier.starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Heavier.each' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[unlimited/Circle.lean]
+'Circle.leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circle.crowd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Circle.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[unlimited/Bounded.lean]
+'Bounded.better' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounded.some_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounded.for_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounded.size_stays' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[unlimited/Unlimited.lean]
+'Unlimited.asked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unlimited.gapA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unlimited.meter_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unlimited.meter_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unlimited.meter_shows' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[unlimited/Limitless.lean]
+'Limitless.out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Limitless.settles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Limitless.means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Limitless.asks_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Limitless.one_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[unlimited/Quanta.lean]
+'Quanta.Empty.norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quanta.Empty.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quanta.Empty.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[unlimited/Canonical.lean]
+'Canonical.Pair.swaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Canonical.weigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Canonical.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Canonical.alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Canonical.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Canonical.thins' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[unlimited/Amplitude.lean]
+'Amplitude.conserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplitude.mean_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplitude.falls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Amplitude.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[unlimited/Oscillator.lean]
+'Oscillator.Ground.quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Oscillator.Ground.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Oscillator.Ground.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[unlimited/Gravitons.lean]
+'Gravitons.Waves.Holds.hush' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gravitons.Waves.Holds.larger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gravitons.Waves.Holds.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[unlimited/Relic.lean]
+'Relic.holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Relic.lasts' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[unlimited/Readout.lean]
+'Readout.alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readout.carried' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readout.time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readout.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 [gauge/check.py]
 one-tick laws on three readings: 46656 pairs, 18144 related by a frame, always exactly the pairs with conjugate loop products
 laws with trivial loop product carried to the law that does nothing: 36
@@ -2206,4 +2387,98 @@ ok
    with the mean energy of the wave itself counted with the background, -3/4 becomes -1/2 at all times: ok
 ok
 
-PASS: 174 Lean files, 1244 standard-only axiom reports, 21 exact calculation scripts, 11 floating-point scripts.
+[late/orders.py]
+1. Series in powers of the size, with random further terms, in exact arithmetic
+   3 dimensions: powers 2 to -5, and gravity to the order 3. No logarithm but the one of matter. Terms: 184
+   5 dimensions: powers 4 to -4, and gravity to the order 3. No logarithm but the one of matter. Terms: 158
+   4 dimensions: a logarithm in the term that does not depend on the size
+
+2. The orders one after the other, for real solutions
+   orders 0 to 4 in g: regular at z = 0, and from order 1 on linear in its own order. Terms: 827
+   corrections of the mean square of the amplitude, relative to order 0
+   size since start      first order in gravity, two starts      second order, two starts
+           10               -1.22616    -3.20045                 +11.07369    +5.20255
+          100               -1.21919    -3.19073                 +11.03592    +5.07470
+         1000               -1.21913    -3.19070                 +11.03592    +5.07445
+        10000               -1.21913    -3.19070                 +11.03592    +5.07444
+       no end               -1.21913    -3.19070                 +11.03592    +5.07444
+   the distance to the end is less than 2 divided by the size: ok
+ok
+
+[late/ties.py]
+1. Three waves, the whole constraint up to the second order, from size 1 to size 20
+   largest term that has 1, 2 or 3 waves, for amplitudes of the usual size
+   order 0:     0.5862     0.0000     0.0000
+   order 1:     8.2869     4.2830     0.0000
+   order 2:   138.0297   150.7813    47.4914
+   the order n ties n + 1 waves and no more: ok
+   in the first order two waves are tied as if there were no third one: ok
+
+2. All ties together, for all waves that are longer than the horizon
+   sum over the second wave: 0.341667, and 41/120 = 0.341667: ok
+   part of the state that is not a product: 2.740e-05 (kappa H^2)^2 for each factor e in wavelength and each pair of kinds of waves
+ok
+
+[capped/numerics.py]
+1. The whole constraint, six waves with three levels each, one per unit of volume
+growing part
+   volume   s|Kg|/|g|     size at entry times how far each of the waves 2 to 6 has left its quiet state    matter, turned back
+     2.01      0.0109      0.000000   0.000000   0.000000   0.000000   0.000000       -0.2889 -0.1497i
+     3.00      0.0172      0.000218   0.000000   0.000000   0.000000   0.000000       -0.2886 -0.1504i
+     4.01      0.0206      0.000535   0.000082   0.000000   0.000000   0.000000       -0.2885 -0.1508i
+     5.00      0.0228      0.000759   0.000258   0.000037   0.000000   0.000000       -0.2885 -0.1510i
+     6.01      0.0244      0.000907   0.000433   0.000142   0.000020   0.000000       -0.2885 -0.1511i
+     7.01      0.0257      0.001018   0.000578   0.000265   0.000085   0.000012       -0.2885 -0.1511i
+     8.00      0.0266      0.001113   0.000700   0.000384   0.000172   0.000054       -0.2885 -0.1512i
+shrinking part
+   volume   s|Kg|/|g|     size at entry times how far each of the waves 2 to 6 has left its quiet state    matter, turned back
+     2.01      0.0133      0.000000   0.000000   0.000000   0.000000   0.000000       -0.3262 -0.1366i
+     3.00      0.0202      0.000267   0.000000   0.000000   0.000000   0.000000       -0.3274 -0.1344i
+     4.01      0.0237      0.000656   0.000100   0.000000   0.000000   0.000000       -0.3281 -0.1333i
+     5.00      0.0258      0.000931   0.000315   0.000045   0.000000   0.000000       -0.3285 -0.1323i
+     6.01      0.0273      0.001110   0.000529   0.000174   0.000024   0.000000       -0.3287 -0.1317i
+     7.01      0.0284      0.001238   0.000704   0.000323   0.000103   0.000014       -0.3289 -0.1310i
+     8.00      0.0293      0.001342   0.000848   0.000467   0.000209   0.000065       -0.3290 -0.1304i
+
+2. How many quanta each gravitational wave may hold in our universe (estimates)
+   wavelengths above 1000 km                            (1.0e+06 m): up to about 10^8 quanta in each wave
+   wavelengths above one light year                     (9.5e+15 m): up to about 10^33 quanta in each wave
+   wavelengths above a thousandth of the Hubble length  (1.7e+23 m): up to about 10^51 quanta in each wave
+   wavelengths above the Hubble length                  (1.7e+26 m): up to about 10^58 quanta in each wave
+   for comparison: a wave like the first one detected, 10^-21 at 100 Hz, has about 10^39 quanta per cube of its wavelength
+ok
+
+[unlimited/numerics.py]
+1. The whole constraint for two waves and matter, with more and more levels
+levels 0 to 18 in each wave
+   volume   s|Kx|/|(x,y)|   wave 2 not quiet, growing part   shrinking part    matter, turned back
+      2.0     0.0949499         0.00000000             0.00000000       +0.161905 +0.382091i
+      4.0     0.1631293         0.00384972             0.00389260       +0.164502 +0.384065i
+      8.0     0.1192689         0.00612969             0.00586650       +0.162701 +0.384310i
+     16.0     0.1027415         0.00826354             0.00778064       +0.163224 +0.384952i
+     32.0     0.0897114         0.00985850             0.00868360       +0.162002 +0.385266i
+levels 0 to 38 in each wave
+   volume   s|Kx|/|(x,y)|   wave 2 not quiet, growing part   shrinking part    matter, turned back
+      2.0     0.0949499         0.00000000             0.00000000       +0.161905 +0.382091i
+      4.0     0.1631293         0.00384972             0.00389260       +0.164502 +0.384065i
+      8.0     0.1192691         0.00612969             0.00586650       +0.162701 +0.384310i
+     16.0     0.1027480         0.00826162             0.00777858       +0.163224 +0.384953i
+     32.0     0.0905747         0.00980414             0.00862098       +0.161990 +0.385319i
+levels 0 to 70 in each wave
+   volume   s|Kx|/|(x,y)|   wave 2 not quiet, growing part   shrinking part    matter, turned back
+      2.0     0.0949499         0.00000000             0.00000000       +0.161905 +0.382091i
+      4.0     0.1631293         0.00384972             0.00389260       +0.164502 +0.384065i
+      8.0     0.1192691         0.00612969             0.00586650       +0.162701 +0.384310i
+     16.0     0.1027480         0.00826162             0.00777858       +0.163224 +0.384953i
+     32.0     0.0905745         0.00980414             0.00862097       +0.161990 +0.385319i
+largest change of any number, from 10 to 20 even levels: 8.6e-04, from 20 to 36: 2.7e-07
+
+2. Which wavelengths the theorem covers in our universe (estimates)
+   shortest wavelength 10 km          : coupling 5e-04, 72 e nu = 1e-29
+   shortest wavelength 1000 km        : coupling 5e-14, 72 e nu = 1e-37
+   shortest wavelength one light year : coupling 6e-64, 72 e nu = 1e-77
+   with the energy of empty space of today: all gravitational waves longer than about 2.2 km
+   during inflation at 10^13 GeV: longer than about 2.4e-30 m, 1.2e-01 of the Hubble length
+ok
+
+PASS: 203 Lean files, 1367 standard-only axiom reports, 21 exact calculation scripts, 15 floating-point scripts.
