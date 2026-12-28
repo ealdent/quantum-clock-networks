@@ -196,6 +196,19 @@ EXPECTED = {
     "late/Orders.lean": 10,
     "late/Ladder.lean": 3,
     "late/Ties.lean": 8,
+    "unlimited/Fields.lean": 2,
+    "unlimited/Budget.lean": 5,
+    "unlimited/Hush.lean": 3,
+    "unlimited/Realm.lean": 3,
+    "unlimited/Follow.lean": 5,
+    "unlimited/Driven.lean": 4,
+    "unlimited/Single.lean": 4,
+    "unlimited/Heavier.lean": 5,
+    "unlimited/Circle.lean": 3,
+    "unlimited/Bounded.lean": 4,
+    "unlimited/Unlimited.lean": 5,
+    "unlimited/Limitless.lean": 5,
+    "unlimited/Quanta.lean": 3,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -344,6 +357,18 @@ IMPORTS = {
     "capped/Wavelength.lean": ("capped/Lasting.lean",),
     "capped/Sorts.lean": ("capped/Wavelength.lean", "forever/Possible.lean"),
     "late/Ties.lean": ("late/Ladder.lean",),
+    "unlimited/Budget.lean": ("unlimited/Fields.lean", "capped/Wavelength.lean"),
+    "unlimited/Hush.lean": ("unlimited/Budget.lean",),
+    "unlimited/Realm.lean": ("unlimited/Hush.lean",),
+    "unlimited/Follow.lean": ("unlimited/Realm.lean",),
+    "unlimited/Driven.lean": ("unlimited/Follow.lean",),
+    "unlimited/Single.lean": ("unlimited/Driven.lean",),
+    "unlimited/Heavier.lean": ("unlimited/Single.lean",),
+    "unlimited/Circle.lean": ("unlimited/Heavier.lean",),
+    "unlimited/Bounded.lean": ("unlimited/Circle.lean",),
+    "unlimited/Unlimited.lean": ("unlimited/Bounded.lean",),
+    "unlimited/Limitless.lean": ("unlimited/Unlimited.lean",),
+    "unlimited/Quanta.lean": ("unlimited/Hush.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
