@@ -131,3 +131,8 @@ proves that reversing the initial normal momentum \(\kappa\) conjugates
 the solution for any real initial data. The two orientations give identical
 position distributions at every volume. In particular recovering the
 signed offset from \(V=1\) does not select expansion over contraction.
+
+The [large-action comparison](TENSOR-LIMIT.md) extends the measurement
+identity to all square-integrable \(C^2\) initial shapes. For the selected
+Gaussian it proves a quantitative reading from one fixed threshold per
+copy on \(1\le V\le T\).
