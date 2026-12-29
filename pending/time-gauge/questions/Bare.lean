@@ -189,13 +189,29 @@ theorem free {c : Fin (k + 1) → D} (l : Untold.Far V ι c) {R : Type*} {t : R 
     congr 2; ring
 
 omit w in
-/-- **Almost every question.** If one question leaves only numbers free, then near every question there are questions that see change and leave only numbers free. On a suitable straight line through any question all but finitely many do. -/
-theorem almost (dense : DenseRange ι) (long : ¬Continuous ψ) (H0 : ∀ μ : ℂ, ∃ x, H x ≠ μ • ι x) {a : Fin (k + 2) → D} (g : Good 0 (products V ι a)) :
+/-- What a question can tell.
+    It sees time: it supplies the rule that says what is the same state of the rest at different readings, and the rest has a history that obeys Schrödinger's equation and in which it does change.
+    The time and the law do not have to be given: let somebody know nothing but the set of the questions, without order and without numbers, and how much each two of them differ. The time `t` fits these differences. Every time `t'` that
+    fits them, with a symmetry `V'` of the universe that moves the questions along in this time, is the time `t` up to the zero point, the unit and the direction, and `V'` does to every state with a sharp reading the same as `V`, up to a
+    number.
+    And nothing is left free: a change of description that keeps the questions is a number on what the clock shows. -/
+def Tells (V : ℝ → J →ₗᵢ[ℂ] J) (ι : D →ₗᵢ[ℂ] J) (ψ : D →ₗ[ℂ] ℂ) (c : Fin k → D) : Prop := Time V ι ψ c ∧
+  (∀ (R : Type) (t : R → ℝ), Function.Bijective t → (∃ κ, Pace.Fits (fun a b => ‖Untold.asked V ι c (t a) - Untold.asked V ι c (t b)‖) κ t) ∧ ∀ (κ : ℝ) (t' : R → ℝ) (E' : ℝ → J →ₗ[ℂ] J) (V' : ℝ → J →ₗᵢ[ℂ] J),
+    Solely.Account (fun r => ask V ι c (t r)) (fun a b => ‖Untold.asked V ι c (t a) - Untold.asked V ι c (t b)‖) κ t' E' V' →
+      ∃ b s : ℝ, s ≠ 0 ∧ (∀ r, t' r = b + s * t r) ∧ ∃ z : ℝ → ℂ, ∀ x y φ, ask V ι c y φ = φ → V' (s * x) φ = z x • V x φ) ∧
+  ∀ W : J →L[ℂ] J, (∀ t x, W (ask V ι c t x) = ask V ι c t (W x)) → ∃ z : ℂ, ∀ Ψ t, ask V ι c t (W Ψ) = z • ask V ι c t Ψ
+
+theorem tells {c : Fin (k + 1) → D} (f : Untold.Far V ι c) (s : Sees ι H ψ c) (g : Good 0 (products V ι c)) : Tells V ι ψ c :=
+  ⟨time w s, fun _ _ bij => ⟨(Untold.untold w f bij fun _ => rfl).1, fun _ _ _ _ a => fixed w f (time w s) s.1 g bij a⟩, (law w (time w s) s.1 g).2⟩
+
+omit w in
+/-- **Almost every question.** If one question leaves only numbers free, and one sees change, then near every question there are questions that see change and leave only numbers free. On a suitable straight line through any question all but finitely many do. -/
+theorem almost {a b : Fin (k + 2) → D} (g : Good 0 (products V ι a)) (s : Sees ι H ψ b) :
     Dense {c : Fin (k + 2) → D | Sees ι H ψ c ∧ Good 0 (products V ι c)} ∧
       ∀ c₀ : Fin (k + 2) → D, ∃ c₁ : Fin (k + 2) → D, {x : ℝ | ¬(Sees ι H ψ (fun i => c₀ i + (x : ℂ) • (c₁ i - c₀ i)) ∧ Good 0 (products V ι fun i => c₀ i + (x : ℂ) • (c₁ i - c₀ i)))}.Finite := by
   -- One question that is good in both ways.
   obtain ⟨c₁, h₁, g₁⟩ : ∃ c : Fin (k + 2) → D, Sees ι H ψ c ∧ Good 0 (products V ι c) := by
-    obtain ⟨b, hb⟩ := (endless dense long H0 k).2 a
+    have hb := Boundless.line s a
     have ga : Good 0 (products V ι fun i => a i + ((0 : ℝ) : ℂ) • (b i - a i)) := by simpa using g
     obtain ⟨x, hx⟩ := (hb.union (line ga)).infinite_compl.nonempty
     rw [Set.mem_compl_iff, Set.mem_union, not_or] at hx
@@ -225,5 +241,6 @@ theorem almost (dense : DenseRange ι) (long : ¬Continuous ψ) (H0 : ∀ μ : �
 #print axioms law
 #print axioms fixed
 #print axioms free
+#print axioms tells
 #print axioms almost
 end Bare

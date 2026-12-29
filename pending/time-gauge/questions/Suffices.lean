@@ -1,5 +1,6 @@
 import Levels
 import Departs
+import Measured
 
 /- One condition on the universe is enough: at least one of its states never comes back. -/
 namespace Suffices
@@ -80,9 +81,8 @@ theorem unmeasured (l : Untold.Leaves V ι) (ne : ψ ≠ 0) : ¬Continuous ψ :=
     rw [e]; linarith
   linarith
 
-/-- Then the energy is not a number. -/
-theorem not_number {x : D} (l : Gone V ι x) (x1 : ‖x‖ = 1) (μ : ℂ) : ∃ x, H x ≠ μ • ι x := by
-  by_contra q; push_neg at q
+/-- Such a state has no sharp energy. -/
+theorem not_number {x : D} (l : Gone V ι x) (x1 : ‖x‖ = 1) (μ : ℂ) : H x ≠ μ • ι x := fun q => by
   have x0 : ⟪x, x⟫_ℂ ≠ 0 := inner_self_ne_zero.mpr fun h => by rw [h, norm_zero] at x1; exact zero_ne_one x1
   -- The energy is real, because the symmetry keeps lengths.
   have re : starRingEnd ℂ μ = μ := by
@@ -232,36 +232,66 @@ theorem touch {x : D} (x1 : ‖x‖ = 1) (k : ℕ) : IsOpen {c : Fin (k + 1) →
   · exact subset_closure h
 
 /-- **One state that never comes back is enough.** Take a universe in which at least one state never comes back: in the long run it becomes as different as possible from every given state. Take any state of this universe that never changes and
-    has no finite length. Then near every question with `k + 2` "yes" states there is a question with these properties.
-    It sees time: it supplies the rule that says what is the same state of the rest at different readings, and the rest has a history that obeys Schrödinger's equation and in which it does change.
-    The time and the law do not have to be given: let somebody know nothing but the set of the questions, without order and without numbers, and how much each two of them differ. Every time `t'` that they can give to the questions, with a
-    symmetry `V'` of the universe that moves the questions along in this time, is the time `t` up to the zero point, the unit and the direction, and `V'` does to every state with a sharp reading the same as `V`, up to a number.
-    And nothing is left free: a change of description that keeps the questions is a number on what the clock shows. -/
-theorem enough (dense : DenseRange ι) (long : ¬Continuous ψ) {x : D} (l : Gone V ι x) (x1 : ‖x‖ = 1) (k : ℕ) :
-    Dense {c : Fin (k + 2) → D | Time V ι ψ c ∧
-      (∀ (R : Type) (t : R → ℝ), Function.Bijective t → (∃ κ, Pace.Fits (fun a b => ‖Untold.asked V ι c (t a) - Untold.asked V ι c (t b)‖) κ t) ∧ ∀ (κ : ℝ) (t' : R → ℝ) (E' : ℝ → J →ₗ[ℂ] J) (V' : ℝ → J →ₗᵢ[ℂ] J),
-        Solely.Account (fun r => ask V ι c (t r)) (fun a b => ‖Untold.asked V ι c (t a) - Untold.asked V ι c (t b)‖) κ t' E' V' →
-          ∃ b s : ℝ, s ≠ 0 ∧ (∀ r, t' r = b + s * t r) ∧ ∃ z : ℝ → ℂ, ∀ x y φ, ask V ι c y φ = φ → V' (s * x) φ = z x • V x φ) ∧
-      ∀ W : J →L[ℂ] J, (∀ t x, W (ask V ι c t x) = ask V ι c t (W x)) → ∃ z : ℂ, ∀ Ψ t, ask V ι c t (W Ψ) = z • ask V ι c t Ψ} := by
+    has no finite length. Then near every question with `k + 2` "yes" states there is a question that tells time and law. -/
+theorem enough (dense : DenseRange ι) (long : ¬Continuous ψ) {x : D} (l : Gone V ι x) (x1 : ‖x‖ = 1) (k : ℕ) : Dense {c : Fin (k + 2) → D | Tells V ι ψ c} := by
   obtain ⟨a, ha⟩ := found w l x1 k
+  obtain ⟨b, hb⟩ := (endless dense long (fun μ => ⟨x, not_number w l x1 μ⟩) k).1.nonempty
   obtain ⟨op, de⟩ := touch x1 (k + 1)
-  refine ((almost dense long (not_number w l x1) ha).1.inter_of_isOpen_right de op).mono fun c hc => ?_
-  obtain ⟨hc, h⟩ := hc
-  have f := far w l x1 h
-  exact ⟨time w hc.1, fun R t bij => ⟨(Untold.untold w f bij fun _ => rfl).1, fun κ t' E' V' a' => fixed w f (time w hc.1) hc.1.1 hc.2 bij a'⟩, (law w (time w hc.1) hc.1.1 hc.2).2⟩
+  exact ((almost ha hb).1.inter_of_isOpen_right de op).mono fun c hc => tells w (far w l x1 hc.2) hc.1.1 hc.1.2
+
+/-- The energy operator is symmetric. -/
+theorem sym (x y : D) : ⟪ι x, H y⟫_ℂ = ⟪H x, ι y⟫_ℂ := by
+  have a := (w.energy x).inner ℂ (w.energy y)
+  simp only [(V _).inner_map_map] at a
+  have := a.unique (hasDerivAt_const _ _)
+  rw [w.none, w.none, inner_smul_left, inner_smul_right, map_neg, Complex.conj_I] at this
+  linear_combination Complex.I * this + (⟪ι x, H y⟫_ℂ - ⟪H x, ι y⟫_ℂ) * Complex.I_mul_I
+
+/-- A universe with a state that never comes back has infinitely many states. -/
+theorem big {x : D} (l : Gone V ι x) (x1 : ‖x‖ = 1) : ¬FiniteDimensional ℂ D := fun _ => by
+  let b := stdOrthonormalBasis ℂ D
+  have nb : (comap (fun t : ℝ => |t|) atTop).NeBot := comap_neBot_iff.mpr fun s hs => by
+    obtain ⟨b, hb⟩ := mem_atTop_sets.mp hs
+    exact ⟨max b 0, hb _ (by rw [abs_of_nonneg (le_max_right _ _)]; exact le_max_left _ _)⟩
+  have e : ∀ t, ∑ i, ‖⟪ι (b i), V t (ι x)⟫_ℂ‖ ^ 2 = 1 := fun t => by
+    have n : ‖U t x‖ = 1 := by rw [← ι.norm_map, w.stays, (V t).norm_map, ι.norm_map, x1]
+    have := b.sum_sq_norm_inner_right (U t x)
+    rw [n, one_pow] at this
+    rw [← this]
+    exact Finset.sum_congr rfl fun i _ => by rw [← w.stays, ι.inner_map_map]
+  have li : Tendsto (fun t => ∑ i, ‖⟪ι (b i), V t (ι x)⟫_ℂ‖ ^ 2) (comap (fun t : ℝ => |t|) atTop) (𝓝 (∑ i : Fin (Module.finrank ℂ D), ‖(0 : ℂ)‖ ^ 2)) := tendsto_finset_sum _ fun i _ => ((l (b i)).norm).pow 2
+  simp only [e] at li
+  have := tendsto_nhds_unique li tendsto_const_nhds
+  simp at this
+
+/-- **A state of finite length.** The same holds if the state of the universe that never changes has a finite length. -/
+theorem measured {Ψ : D} (e : ψ = innerₛₗ ℂ Ψ) (P : Ψ ≠ 0) (dense : DenseRange ι) {x : D} (l : Gone V ι x) (x1 : ‖x‖ = 1) (k : ℕ) : Dense {c : Fin (k + 2) → D | Tells V ι ψ c} := by
+  subst e
+  have h0 : H Ψ = 0 := by
+    have o : ∀ y, ⟪ι y, H Ψ⟫_ℂ = 0 := fun y => by
+      have a := (hasDerivAt_const (0 : ℝ) (ι Ψ)).inner ℂ (w.energy y)
+      have c : ∀ t, ⟪ι Ψ, V t (ι y)⟫_ℂ = ⟪Ψ, y⟫_ℂ := fun t => by rw [← w.stays, ι.inner_map_map]; exact w.still t y
+      simp only [c] at a
+      have := a.unique (hasDerivAt_const _ _)
+      rw [inner_zero_left, add_zero, inner_smul_right, sym w] at this
+      have := (mul_eq_zero.mp this).resolve_left (neg_ne_zero.mpr Complex.I_ne_zero)
+      rw [← inner_conj_symm, this, map_zero]
+    have f : (fun v => ⟪v, H Ψ⟫_ℂ) = fun _ => 0 := dense.equalizer (by fun_prop) continuous_const (funext o)
+    exact inner_self_eq_zero.mp (congrFun f _)
+  -- The state `x` is at right angles to `Ψ`, because their product does not change.
+  have nb : (comap (fun t : ℝ => |t|) atTop).NeBot := comap_neBot_iff.mpr fun s hs => by
+    obtain ⟨b, hb⟩ := mem_atTop_sets.mp hs
+    exact ⟨max b 0, hb _ (by rw [abs_of_nonneg (le_max_right _ _)]; exact le_max_left _ _)⟩
+  have oz : ⟪Ψ, x⟫_ℂ = 0 := tendsto_nhds_unique (tendsto_const_nhds.congr fun t => by rw [← w.stays, ι.inner_map_map]; exact (w.still t x).symm) (l Ψ)
+  obtain ⟨a, ha⟩ := found w l x1 k
+  obtain ⟨b, hb⟩ := Measured.found dense (sym w) h0 P (big w l x1) oz (not_number w l x1) k
+  obtain ⟨op, de⟩ := touch x1 (k + 1)
+  exact ((almost ha hb).1.inter_of_isOpen_right de op).mono fun c hc => tells w (far w l x1 hc.2) hc.1.1 hc.1.2
 
 omit w in
-/-- **The expanding universe of Kasner** never comes back. So in every state that obeys the equation of relativity `∑ y i ^ 2 = p ^ 2`, near every question there is one whose bare set of questions fixes the time and the law, and leaves
-    nothing free. -/
+/-- **The expanding universe of Kasner** never comes back. So in every state that obeys the equation of relativity `∑ y i ^ 2 = p ^ 2`, near every question there is one that tells time and law. -/
 theorem kasner (n k : ℕ) {ψ : State (Departs.vol n) →ₗ[ℂ] ℂ} (ne : ψ ≠ 0) (on : ∀ x : State (Departs.vol n), (∀ p, Departs.cone n p = 0 → x p = 0) → ψ x = 0) :
-    Dense {c : Fin (k + 2) → State (Departs.vol n) | Time (flow (Departs.cone_cont n)) LinearIsometry.id ψ c ∧
-      (∀ (R : Type) (t : R → ℝ), Function.Bijective t → (∃ κ, Pace.Fits (fun a b => ‖Untold.asked (flow (Departs.cone_cont n)) LinearIsometry.id c (t a) - Untold.asked (flow (Departs.cone_cont n)) LinearIsometry.id c (t b)‖) κ t) ∧
-        ∀ (κ : ℝ) (t' : R → ℝ) (E' : ℝ → State (Departs.vol n) →ₗ[ℂ] State (Departs.vol n)) (V' : ℝ → State (Departs.vol n) →ₗᵢ[ℂ] State (Departs.vol n)),
-        Solely.Account (fun r => ask (flow (Departs.cone_cont n)) LinearIsometry.id c (t r)) (fun a b => ‖Untold.asked (flow (Departs.cone_cont n)) LinearIsometry.id c (t a) - Untold.asked (flow (Departs.cone_cont n)) LinearIsometry.id c (t b)‖) κ t' E' V' →
-          ∃ b s : ℝ, s ≠ 0 ∧ (∀ r, t' r = b + s * t r) ∧ ∃ z : ℝ → ℂ, ∀ x y φ, ask (flow (Departs.cone_cont n)) LinearIsometry.id c y φ = φ → V' (s * x) φ = z x • flow (Departs.cone_cont n) x φ) ∧
-      ∀ W : State (Departs.vol n) →L[ℂ] State (Departs.vol n), (∀ t x, W (ask (flow (Departs.cone_cont n)) LinearIsometry.id c t x) = ask (flow (Departs.cone_cont n)) LinearIsometry.id c t (W x)) →
-        ∃ z : ℂ, ∀ Ψ t, ask (flow (Departs.cone_cont n)) LinearIsometry.id c t (W Ψ) = z • ask (flow (Departs.cone_cont n)) LinearIsometry.id c t Ψ} :=
-by
+    Dense {c : Fin (k + 2) → State (Departs.vol n) | Tells (flow (Departs.cone_cont n)) LinearIsometry.id ψ c} := by
   have w := world (μ := Departs.vol n) (Departs.cone_cont n) on
   have l := Departs.cone_leaves n
   obtain ⟨x, hx⟩ : ∃ x, ψ x ≠ 0 := by by_contra h; push_neg at h; exact ne (LinearMap.ext h)
@@ -276,5 +306,8 @@ by
 #print axioms far
 #print axioms touch
 #print axioms enough
+#print axioms sym
+#print axioms big
+#print axioms measured
 #print axioms kasner
 end Suffices

@@ -165,7 +165,8 @@ theorem every (dense : DenseRange ι) (long : ¬Continuous ψ) (inf : {l | Level
     Dense {c : Fin (k + 2) → D | Time V ι ψ c ∧ (∀ V' : ℝ → J →ₗᵢ[ℂ] J, Moves (ask V ι c) V' → ∃ z : ℝ → ℂ, ∀ t y φ, ask V ι c y φ = φ → V' t φ = z t • V t φ) ∧
       ∀ W : J →L[ℂ] J, (∀ t x, W (ask V ι c t x) = ask V ι c t (W x)) → ∃ z : ℂ, ∀ Ψ t, ask V ι c t (W Ψ) = z • ask V ι c t Ψ} := by
   obtain ⟨a, ha⟩ := found w inf k
-  exact (almost dense long (not_number inf) ha).1.mono fun c hc => ⟨time w hc.1, law w (time w hc.1) hc.1.1 hc.2⟩
+  obtain ⟨b, hb⟩ := (endless dense long (not_number inf) k).1.nonempty
+  exact (almost ha hb).1.mono fun c hc => ⟨time w hc.1, law w (time w hc.1) hc.1.1 hc.2⟩
 
 #print axioms choose
 #print axioms drift
