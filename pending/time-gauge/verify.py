@@ -484,6 +484,11 @@ EXPECTED = {
     "gravity/WaveOrder.lean": 4,
     "gravity/JointKernel.lean": 4,
     "gravity/ADMKernelObstruction.lean": 6,
+    "gravity/PositiveDual.lean": 4,
+    "gravity/ADMHalfDensity.lean": 5,
+    "gravity/ADMPositiveDual.lean": 5,
+    "gravity/ADMPositiveWave.lean": 7,
+    "gravity/ADMFormCollapse.lean": 6,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -896,6 +901,11 @@ IMPORTS = {
     "gravity/WaveOrder.lean": ("gravity/FrozenDegree.lean", "gravity/MetricDomain.lean"),
     "gravity/JointKernel.lean": ("gravity/KineticOrder.lean", "gravity/FrozenLower.lean", "gravity/WaveOrder.lean"),
     "gravity/ADMKernelObstruction.lean": ("gravity/JointKernel.lean", "gravity/ADMQuantumAlgebra.lean", "gravity/ADMVolumeSpatial.lean"),
+    "gravity/PositiveDual.lean": ("gravity/MultiLocal.lean",),
+    "gravity/ADMHalfDensity.lean": ("gravity/ADMVolumeOperators.lean",),
+    "gravity/ADMPositiveDual.lean": ("gravity/PositiveDual.lean", "gravity/ADMHalfDensity.lean", "gravity/ADMVolumeSpatial.lean", "gravity/ADMPotential.lean"),
+    "gravity/ADMPositiveWave.lean": ("gravity/ADMPositiveDual.lean", "gravity/ADMQuantumAlgebra.lean"),
+    "gravity/ADMFormCollapse.lean": ("gravity/ADMPositiveWave.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
