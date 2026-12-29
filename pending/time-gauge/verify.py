@@ -956,6 +956,18 @@ EXPECTED = {
     "gravity/GowdyMeasurePair.lean": 4,
     "gravity/GowdyMeasureRotation.lean": 4,
     "gravity/GowdyMeasureEvents.lean": 7,
+    "gravity/GowdyFockCriterion.lean": 4,
+    "gravity/GowdyFockSchur.lean": 3,
+    "gravity/GowdyFockContinuity.lean": 4,
+    "gravity/GowdyFock.lean": 7,
+    "gravity/GowdyRelative.lean": 4,
+    "gravity/GowdyFidelity.lean": 5,
+    "gravity/GowdyFockOverlap.lean": 5,
+    "gravity/GowdyNormal.lean": 4,
+    "gravity/QuantumTest.lean": 4,
+    "gravity/QuantumBias.lean": 4,
+    "gravity/QuantumProjection.lean": 4,
+    "gravity/QuantumOptimal.lean": 2,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1831,6 +1843,17 @@ IMPORTS = {
     "gravity/GowdyMeasurePair.lean": ("gravity/GowdyMeasure.lean", "gravity/GowdyPairOperator.lean"),
     "gravity/GowdyMeasureRotation.lean": ("gravity/GowdyMeasurePair.lean", "gravity/GowdyPairPullback.lean"),
     "gravity/GowdyMeasureEvents.lean": ("gravity/GowdyMeasureRotation.lean",),
+    "gravity/GowdyFockCriterion.lean": ("gravity/GowdyMeasureBorn.lean", "gravity/GowdyProductSchur.lean", "gravity/GowdyWeylEvolution.lean", "gravity/GowdyUV.lean"),
+    "gravity/GowdyFockSchur.lean": ("gravity/GowdyFockCriterion.lean",),
+    "gravity/GowdyFockContinuity.lean": ("gravity/GowdyFockSchur.lean", "gravity/GowdyPropagator.lean"),
+    "gravity/GowdyFock.lean": ("gravity/GowdyFockContinuity.lean",),
+    "gravity/GowdyRelative.lean": ("gravity/GowdyFock.lean",),
+    "gravity/GowdyFidelity.lean": ("gravity/GowdyRelative.lean",),
+    "gravity/GowdyFockOverlap.lean": ("gravity/GowdyFidelity.lean",),
+    "gravity/GowdyNormal.lean": ("gravity/GowdyFockCriterion.lean",),
+    "gravity/QuantumBias.lean": ("gravity/QuantumTest.lean",),
+    "gravity/QuantumProjection.lean": ("gravity/QuantumBias.lean",),
+    "gravity/QuantumOptimal.lean": ("gravity/QuantumProjection.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
