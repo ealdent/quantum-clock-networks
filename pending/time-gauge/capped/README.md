@@ -92,7 +92,7 @@ Both columns level off. Six waves show the trend and are far from infinitely man
 - **Weak coupling.** Nothing is shown for a coupling of one or more.
 - **Waves come in quietly** and are not entangled with others when they come in.
 - **The mean energies are taken out** and counted with the energy of empty space.
-- **The waves do not act on each other directly**, and the matter has a bounded energy.
+- **The waves do not act on each other directly**, and the matter has a bounded energy. The [direct](../direct/README.md) study has the direct action.
 - **The background is given.** It is the energy of empty space, and it does not change.
 - **The three constraints that say that the total momentum is zero are left out.**
 

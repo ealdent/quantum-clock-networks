@@ -59,7 +59,7 @@ For levels $0,\dots,N-1$ and the dial of phase states, the clock matrix element 
 
 ## Limits
 
-- The theorem assumes the dial is given. Without a dial the split is not unique, as the [spectrum](../spectrum/README.md) examples show. Riakhovskiy, [Zenodo record 24421506](https://zenodo.org/records/24421506), counts the splits that remain. The [divisions](../divisions/README.md) note checks that count in Lean.
-- It assumes the constraint is exactly free in both descriptions. Nothing is proved about approximate freedom.
+- The theorem assumes the dial is given. Without a dial the split is not unique, as the [spectrum](../spectrum/README.md) examples show. Riakhovskiy, [Zenodo record 24421506](https://zenodo.org/records/24421506), counts the splits that remain. The [divisions](../divisions/README.md) note checks that count in Lean. The [questions](../questions/README.md) study gets the split from the questions of the clock, if these overlap.
+- It assumes the constraint is exactly free in both descriptions. Nothing is proved about approximate freedom. For clocks whose readings overlap, the [questions](../questions/README.md) study has the approximate version, and a version for any interaction.
 - The step from the ring identity to differential operators is not formalized.
 - No earlier statement of the theorem was found. The nearest is Appendix A.2 of Rijavec, [arXiv:2204.11740](https://arxiv.org/abs/2204.11740), for an ideal clock and a hypothesis on states. See the [check of prior work](../prior/README.md). The core of the proof, that the frames are fixed along a tree of a connected graph, is in print for angles in Singer, [arXiv:0905.3174](https://arxiv.org/abs/0905.3174).

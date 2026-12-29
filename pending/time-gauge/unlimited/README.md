@@ -111,7 +111,7 @@ The coupling falls like the fifth power of the wavelength. For waves longer than
 
 ## Limits
 
-- **No direct action between waves.** In general relativity strong gravitational waves act on each other. The model leaves this out. This is now the main limit.
+- **No direct action between waves.** In general relativity strong gravitational waves act on each other. The model leaves this out. The [direct](../direct/README.md) study puts it in, for finitely many waves without an energy limit and for general relativity with bounded energies.
 - **New waves come in quietly.** The first waves may hold any number of quanta in any state. A later wave that is already strong when it comes in, or entangled with others, is not covered. The waves sent out by black holes that merge are of this kind.
 - **Weak coupling.** Nothing is shown for a coupling of one or more. The constants in the proof are far from the best ones.
 - **The mean energies are taken out** and counted with the energy of empty space.

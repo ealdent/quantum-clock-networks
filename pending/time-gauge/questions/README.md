@@ -1,0 +1,204 @@
+# Can time come out of yes/no questions alone?
+
+29 December 2026 · Research notes · Unreviewed, with Lean checks
+
+**Yes, if the questions change smoothly. Take a universe with an energy operator, in a state that never changes, and one yes/no question about it. The energy operator turns this question into a family of questions, one for each reading of a clock. If the family changes smoothly, it fixes how to compare the rest of the universe at two readings, it fixes the time up to the zero point, the unit and the direction, and the rest obeys Schrödinger's equation. The clock and the rest may act on each other in any way. If "yes" at one reading excludes "yes" at every other reading, nothing of this is fixed.**
+
+- **What is new against the other studies here.** They take the clock, the rest of the universe and the law as given. Here only questions are given. Which part of the universe is the clock and which is the rest comes out.
+- **Why real clocks differ from ideal ones.** The known arguments against time from quantum clocks use an ideal clock, whose readings exclude each other. Its history can be removed by a change of description. Readings of a clock with finite energy overlap, and then it cannot.
+- **Interaction helps.** If the clock and the rest act on each other enough, the questions leave no freedom at all, and they fix the law too.
+- **An expanding universe.** The volume of space, read with a blur of one wave length, is such a clock. The waves in it obey Schrödinger's equation to any precision from some volume on.
+- **What this is not.** The question is an input. Another question gives another clock and another rest. The theorems say what follows from a question. They do not say which question nature asks.
+
+See [Limits](#limits).
+
+Part of [Which part of a quantum clock fixes the history?](../README.md)
+
+## What is given
+
+A space of states $J$ of the universe, and a set of yes/no questions $E_r$ about it. In quantum mechanics such a question is a projection. Nothing says which part of $J$ is a clock, what the readings are called, or in which order they come.
+
+A **change of description** is a map $W$ of $J$ that keeps all the questions, $WE_r=E_rW$. A statement counts as a **fact** if no change of description alters it.
+
+Two questions **overlap** if a universe that answers "yes" to the one can answer "yes" to the other. Two readings are **linked** if a chain of overlapping readings leads from one to the other. Readings that move without jumps are always linked ([Linked](Linked.lean) `all_linked`).
+
+## Clocks that do not act on the rest
+
+> **When do questions belong to a clock?** If and only if every loop of questions gives back a number: asking $E_r$, then other questions, then $E_r$ again is the same as asking $E_r$ and multiplying by a number ([Built](Built.lean) `built`, `exactly_one`, `loops_of_dial`).
+
+> **The clock, the rest and the history are then fixed** up to one constant change of basis of the rest ([Division](Division.lean) `one_division`). The clock is made of the overlaps and nothing else ([Factor](Factor.lean) `factor`). Being linked is also necessary ([Needed](Needed.lean) `exactly`).
+
+> **Coarse readings.** For questions of any kind, also unsharp ones: if only numbers commute with all readings on the clock, a change of description does one and the same thing to the rest at all readings. If something else commutes with them, there is freedom ([Coarse](Coarse.lean) `one_map`, `free`).
+
+> **One law.** If a symmetry of the universe takes questions to questions, the rest obeys one law, the same at all readings ([Moved](Moved.lean) `law`, `group`). The converse holds too: the law is the same at all readings if and only if there is such a symmetry ([Steady](Steady.lean) `law_iff`).
+
+> **Time.** The overlaps fix the time up to the zero point, the unit and the direction ([Ruler](Ruler.lean) `one_time`). So "earlier than", up to direction, and "twice as long as" are facts.
+
+> **Direction.** Three questions in a loop give a number. If one such number is not real, the direction is fixed too ([Direction](Direction.lean) `direction`).
+
+> **When does the rest change?** If and only if the clock and the rest are entangled ([Woven](Woven.lean) `still_iff`). This is a fact, because the questions decide what the clock and the rest are (`fact`).
+
+> **All of it together**, from the states, the questions and a symmetry ([Arises](Arises.lean) `emerges`). Every law without a preferred time occurs ([Allowed](Allowed.lean) `possible`). One question and the symmetry are enough: the other questions are the same question asked after the symmetry has acted ([Again](Again.lean) `time`).
+
+> **The same question about the rest at different times.** An operator that commutes with all questions of the clock does the same to the rest at every reading ([Another](Another.lean) `same_question`). The main study had to put this rule in.
+
+> **Two clocks** moved by one symmetry run at a fixed ratio ([InStep](InStep.lean) `in_step`). A clock with the energies 0, 1, 2, … can be used as well ([Lowest](Lowest.lean)).
+
+## Clocks that act on the rest
+
+If the clock and the rest act on each other, a loop of questions does something to the rest, and no exact division into a clock and a rest exists. Recent papers find that the evolution relative to such a clock is "generally not unitary". Here is another way to proceed.
+
+Take one question $E$ and the energy operator $H$ of the universe. Let $E_t=e^{-iHt}Ee^{iHt}$. Call $S$ the space of the "yes" states of $E$. These are the states of the rest at the reading 0.
+
+**How to compare two readings.** Take a "yes" state at the reading 0 and ask the questions $E_{t/n},E_{2t/n},\dots,E_t$ one after the other. For large $n$ there is a limit, and it is a "yes" state at the reading $t$. This is what "the same state of the rest" means at $t$. The rule uses nothing but the questions.
+
+> **The rule exists, and it is the only one** that changes a state no more than the question changes ([Always](Always.lean) `always`, [Carried](Carried.lean) `Rule.only`). It is the limit of asking neighbouring questions ([Stepwise](Stepwise.lean) `limit`).
+
+> **Schrödinger's equation.** Let every "yes" state change smoothly. Then there is an operator $h=EHE$ on the rest, the energy of the universe averaged over the clock. In every state with $H\Psi=0$, and for any interaction, the rest obeys
+> $$i\,\frac{d\psi}{dt}=h\,\psi$$
+> at all readings (`always`). If $S$ is too large for this, because the rest has energies without limit, the same holds with the domains of the operators given ([Averaged](Averaged.lean) `rule`, `schrodinger`). States $\Psi$ of infinite length are included ([Lawful](Lawful.lean) `unmeasured`).
+
+> **It is a fact.** A change of description that keeps the questions does one thing to the rest at all readings ([Carried](Carried.lean) `Rule.one_map`). The same holds if only the solutions of $H\Psi=0$ have a meaning, and only products of two readings are kept ([Unchanged](Unchanged.lean) `history_kept`).
+
+> **Time.** If the symmetry never brings a question back close to an earlier one, the differences $\lVert E_a-E_b\rVert$ fix the time up to the zero point, the unit and the direction ([Pace](Pace.lean) `one_time`, `clocks`).
+
+> **Direction.** If the energy has a floor and no ceiling, no change of description turns the questions into the same questions in the opposite order ([Floor](Floor.lean) `one_way`). This assumes that only numbers commute with what the questions do to the rest. A clock without a rest is included.
+
+> **Interaction leaves less freedom.** The one change of the rest that is still allowed has to commute with everything that the questions do to the rest. If only numbers do so, no freedom is left, not even the choice of a basis, and every symmetry that moves the questions gives the same law. The questions then know the law ([Bound](Bound.lean) `nothing_free`, `law_fixed`).
+
+> **Where change comes from.** The rate at which the rest changes at $t$ depends only on the part of $\Psi$ in which the clock does not show $t$. If the clock shows $t$ for certain, the rest is not changing. This holds for every state and every smooth family of questions ([Unsure](Unsure.lean) `driven`, `sure`).
+
+> **Sharp questions.** If "yes" at one reading excludes "yes" at every other one, no state at all is carried from one reading to the next (`sharp`). This is the ideal clock.
+
+> **Nearly.** If $H\Psi$ is not zero but small, so that the symmetry moves $\Psi$ by at most $\varepsilon t$, the history is off by at most $\varepsilon t$ (`nearly`).
+
+[interacting.py](interacting.py) checks this for a clock with four states and a rest with two. The energy operator is random, and the interaction has the strength $g$. The last columns give the distance between the state found by asking $n$ questions and the solution of Schrödinger's equation, at the time 1.5.
+
+| $g$ | How far a loop is from a number | Free numbers in the description | How far the rest has moved | $n=10$ | $n=100$ | $n=1000$ | $n=10000$ |
+|---|---|---|---|---|---|---|---|
+| 0 | 4·10⁻¹⁵ | 4 | 2.00 | 0.13 | 0.013 | 0.0013 | 0.00013 |
+| 0.1 | 0.13 | 1 | 1.26 | 0.14 | 0.015 | 0.0016 | 0.00016 |
+| 1 | 0.17 | 1 | 1.81 | 0.71 | 0.11 | 0.012 | 0.0012 |
+| 3 | 0.25 | 1 | 1.10 | 1.0 | 0.57 | 0.081 | 0.0085 |
+
+One free number is the common factor of the whole state, which has no meaning.
+
+## The volume of an expanding universe
+
+In general relativity the constraint of an expanding universe with waves is an equation of second order in the volume $v$. Its solutions have an expanding part $e^{-i\kappa v}$ and a contracting part $e^{i\kappa v}$. The [direct study](../direct/README.md) shows that the expanding part comes close to Schrödinger's equation.
+
+Read the volume with the packet $(1+\cos\kappa s)\frac{\kappa}{2\pi}e^{-i\kappa s}$, which is $\frac{2\pi}\kappa$ wide.
+
+> **One history.** With this blur the readings are linked, and no change of description alters the history. With a sharp volume a change of description removes it ([Blurred](Blurred.lean) `one_history`, `sharp`).
+
+> **Schrödinger's equation to any precision.** The packet lets nothing of the contracting part through ([Volume](Volume.lean) `bell_leak`). For every $\varepsilon$ there is a volume from which on twice the blurred reading differs from a solution of Schrödinger's equation by less than $\varepsilon$, for ever (`volume`). The waves have no limit of energy and act on each other directly.
+
+The largest distance at all later volumes up to 3000, for one state of the waves that starts with the given part of the contracting solution ([numerics.py](numerics.py)):
+
+| Contracting part at the start | Agreement set at the volume | Sharp volume | Blurred volume |
+|---|---|---|---|
+| 0 | 10 | 0.520 | 0.460 |
+| 0 | 100 | 0.246 | 0.186 |
+| 0 | 1000 | 0.102 | 0.040 |
+| 1 | 10 | 1.201 | 0.459 |
+| 1 | 100 | 1.065 | 0.185 |
+| 1 | 1000 | 1.033 | 0.040 |
+
+With a sharp volume the contracting part spoils the agreement for ever. With a blurred one it has no effect.
+
+## How firm this is
+
+> **The price of removing time.** A change of description that keeps the questions only nearly can treat two readings differently, but the error is at least half the overlap times the difference ([Price](Price.lean)).
+
+> **Clocks that are only nearly clocks.** If loops give numbers up to an error $\varepsilon$, the history is fixed up to $2\varepsilon$ divided by the overlap ([Rough](Rough.lean) `nearly`).
+
+> **A law that changes from reading to reading** has to disturb the clock ([Disturbed](Disturbed.lean) `changes`).
+
+> **Chances are enough.** A linear change of description that keeps the chance of each reading in every state keeps the questions. By Wigner's theorem the only other possibility is a mirror image, and it is excluded if one loop of three questions is not real ([Chances](Chances.lean) `keeps`, `no_mirror`).
+
+> **Solutions are enough.** If only solutions of the constraint have a meaning, and products of two readings are kept, the history is still fixed ([Solutions](Solutions.lean) `one_map`).
+
+> **Can the energy operator alone hide time?** For some clocks the rest never changes, in any state. If the energy operator has a level that belongs to one state only, no clock that leaves out more than one state is of this kind ([Unfrozen](Unfrozen.lean) `level`).
+
+[check.py](check.py) counts the freedom of 60 random clocks. It is the number of linked groups times the square of the size of the rest. [numerics.py](numerics.py) hides a clock and a rest by a random change of basis and finds both again from the questions, with errors below 10⁻¹⁴.
+
+## What this says about time
+
+"Time emerges from quantum clocks" can mean two things.
+
+1. **From the state of the universe alone.** This fails. Any state can be read as any other after a change of description. This is known as the clock ambiguity.
+2. **From the state of the universe and what a clock is asked.** This holds if the questions change smoothly. The time, the comparison of states at different times, and the law follow. If the questions exclude each other, it fails even with a clock, a rest and a constraint given.
+
+So an ideal clock is the one kind of clock for which the statement fails, and it is the kind that is mostly used to discuss it. An ideal clock needs energies without a floor and without a ceiling. A clock with a finite spread of energy has readings that overlap.
+
+Change is a fact, and so is the lack of it: the rest changes if and only if it is entangled with the clock, for a clock that does not act on it. In general the change comes from the part of the state in which the clock shows another reading.
+
+## Limits
+
+- **The question is an input.** If $T$ is any map that commutes with the energy operator, the questions $T^{-1}E_tT$ are as good as $E_t$. They make another clock with another rest. For a clock with all energies from $-\infty$ to $\infty$ there is a choice for which the rest never changes. Stoica makes this point against the usual account. The theorems here say that each question fixes a history. They do not remove the choice.
+- **What the rest is called.** For a clock that acts on the rest, "the same state at $t$" is defined by neighbouring questions. It need not be what an observer would call the same, for instance a state with the same number of particles. The questions $E_t$ also contain the interaction. If one keeps the simple questions "the hand of the clock shows $t$" instead, the comparison is simple, but the law changes with $t$ and need not keep lengths.
+- **Far readings.** With an interaction, the comparison of two far readings depends on which readings are asked in between. Neighbouring readings have no such choice. The clocks here have a natural order, so this is no gap in the theorems.
+- **Asking questions one after the other** on states that satisfy the constraint is what Kuchař criticized. The answer of Höhn, Smith and Lock is used here. `Solutions` and `Unchanged` show that solutions and products of two readings are enough.
+- **A constant change of basis** of the rest stays free if the clock does not act on it.
+- **Direction.** The theorem `one_way` uses that a change of description is linear. A map that is not linear, such as the mirror image $\Psi\mapsto\overline\Psi$, can reverse a clock whose loops are all real. That a clock with an energy floor and no ceiling has a loop that is not real is shown for one example only.
+- **The expanding universe.** The blurred volume is a question about the volume and does not contain the waves. The constraint has the form of the [direct study](../direct/README.md), with its limits: finitely many waves, regular solutions, a choice of slices before the quantum theory.
+- **One universe, one clock.** Nothing is said about space.
+
+## Prior work
+
+| Source | What it has | Relation |
+|---|---|---|
+| Page and Wootters 1983 | A clock and a rest in a state that does not change. | The starting point. |
+| Mackey 1949 (the imprimitivity theorem) | Sharp questions with a symmetry fix the division into a clock and a rest. | Does not fix the law. For sharp questions the law can be removed. |
+| Stoica 2026, [arXiv:2604.21805](https://arxiv.org/abs/2604.21805) | The clock ambiguity for ideal clocks, extended to all laws. On unsharp readings: "at least at the level of available decompositions, such generalizations enlarge rather than shrink the space of candidates". The first version says that its theorems "only work for ideal clocks". | The case `sharp`. For overlapping questions that are kept, `one_division` shows the opposite: one division and one history. |
+| Stoica 2026, [arXiv:2608.16732](https://arxiv.org/abs/2608.16732) | For a fixed clock, different time operators give different histories. | This is the choice of the question, which stays an input here. |
+| Höhn, Smith and Lock 2021, [arXiv:1912.00033](https://arxiv.org/abs/1912.00033) | Three descriptions of a clock are the same. The map that removes the history needs a clock with all energies. | The nearest work for clocks with overlapping readings. The questions and the division are given there. |
+| Smith and Ahmadi 2019, [arXiv:1712.00081](https://arxiv.org/abs/1712.00081) | Clocks that act on the rest. The equation is not local in time. | Uses the simple questions. |
+| Semião and Chataignier 2026, [arXiv:2610.40791](https://arxiv.org/abs/2610.40791) | One frame for several approaches to such clocks. The evolution "is generally not unitary if the clock and the system of interest interact with one another". | With the questions moved by the full energy operator and compared by their neighbours, it is unitary. |
+| Giesel and Sathe 2026, [arXiv:2611.36434](https://arxiv.org/abs/2611.36434) | Questions moved by the full energy operator, for clocks that act on the rest. To first order the energy contains the interaction averaged over the clock, with corrections. | **The nearest work for interacting clocks.** The comparison by neighbouring questions is not used there. With it, the averaged energy is exact. |
+| Kato 1950; Wilczek and Zee 1984 | How a moving family of projections compares its states. | The rule `Rule`. It is standard. |
+| Misra and Sudarshan 1977; Burgarth, Facchi, Giovannetti, Nakazato, Pascazio and Yuasa 2013, [arXiv:1305.6433](https://arxiv.org/abs/1305.6433) | Asking a question again and again gives the evolution with $EHE$ (quantum Zeno dynamics). | The energy of the rest is this operator. |
+| Schindler and Bukov 2025, [arXiv:2410.07029](https://arxiv.org/abs/2410.07029) | For driven systems, the same comparison splits the evolution into a geometric part and one with an average energy. | The same step in another setting. |
+| Oszmaniec, Brod and Galvão 2024, [arXiv:2109.10006](https://arxiv.org/abs/2109.10006); Chien and Waldron 2016, [arXiv:1312.5393](https://arxiv.org/abs/1312.5393) | A set of quantum states "can be completely characterized using relational information only": overlaps and loops. | The case of a clock without a rest. |
+| Zanardi, Lidar and Lloyd 2004, [arXiv:quant-ph/0308043](https://arxiv.org/abs/quant-ph/0308043) | What can be observed decides what the parts of a system are. | The same idea for the division. |
+| Ahmad, Galley, Höhn, Lock and Smith 2022, [arXiv:2103.01232](https://arxiv.org/abs/2103.01232) | Different clocks have different parts. | Agrees with the limit on the choice of the question. |
+| Wigner 1932 | An energy with a floor excludes a linear map that reverses time. | The proof of `one_way` uses this argument. |
+| Anandan and Aharonov 1990; Sumaya-Martinez 2026, [arXiv:2605.03958](https://arxiv.org/abs/2605.03958) | The distance between states as a measure of time. | The idea of `Pace`. |
+
+No paper found says that overlapping questions fix the clock, the rest and the law, or that the comparison by neighbouring questions gives Schrödinger's equation for any interaction. The search cannot show that there is none. The parts are standard mathematics, and the step from them to these statements is short. No priority is claimed.
+
+## What Lean does not cover
+
+- That a question in quantum mechanics is a projection, and that a change of description is a map of all states.
+- The existence of the group $e^{-ith}$ if $h$ is not bounded. `Energy` takes it as given. For bounded $h$ it is proved in `Always`.
+- That the readings of a given real clock change smoothly.
+- That $E_t$ never comes back close to an earlier question. This is a hypothesis of `clocks`, and it fails for a clock that repeats.
+- The step from general relativity to the equation in `Volume`.
+- The names: clock, rest, question, time.
+
+## Files
+
+| File | Contents |
+|---|---|
+| [Overlap.lean](Overlap.lean) | Overlapping readings fix the history. Sharp ones do not. Imports Mathlib only. Six audited declarations. |
+| [Linked.lean](Linked.lean) | Readings that move without jumps are linked. Three. |
+| [Price.lean](Price.lean) | The cost of treating two readings differently. Four. |
+| [Solutions.lean](Solutions.lean) | Only solutions of the constraint. Three. |
+| [Lowest.lean](Lowest.lean) | A clock with the energies 0, 1, 2, …. Three. |
+| [Division.lean](Division.lean), [Built.lean](Built.lean), [Factor.lean](Factor.lean), [Needed.lean](Needed.lean) | The clock and the rest from the questions. Four, four, three, two. |
+| [Moved.lean](Moved.lean), [Steady.lean](Steady.lean) | A symmetry and the law. Four, two. |
+| [Ruler.lean](Ruler.lean), [Direction.lean](Direction.lean) | Time and its direction from overlaps and loops. Five, four. |
+| [Arises.lean](Arises.lean), [Allowed.lean](Allowed.lean), [Again.lean](Again.lean) | All together, that it can happen, and with one question. Three, two, three. |
+| [InStep.lean](InStep.lean), [Another.lean](Another.lean) | Two clocks. The same question at different times. Three, two. |
+| [Woven.lean](Woven.lean), [Unfrozen.lean](Unfrozen.lean) | When the rest changes. Three, three. |
+| [Disturbed.lean](Disturbed.lean), [Rough.lean](Rough.lean), [Chances.lean](Chances.lean), [Coarse.lean](Coarse.lean) | Weaker assumptions. Four, two, two, five. |
+| [Carried.lean](Carried.lean) | The comparison made by smoothly changing questions. Imports Mathlib only. Six. |
+| [Lawful.lean](Lawful.lean), [Averaged.lean](Averaged.lean), [Always.lean](Always.lean) | One law, its energy, and the theorem without further assumptions. Five, five, four. |
+| [Stepwise.lean](Stepwise.lean) | The comparison as a limit of asking questions. Four. |
+| [Unsure.lean](Unsure.lean) | Where change comes from. Sharp questions. Four. |
+| [Pace.lean](Pace.lean), [Floor.lean](Floor.lean) | Time and its direction for clocks that act on the rest. Five, two. |
+| [Bound.lean](Bound.lean), [Unchanged.lean](Unchanged.lean) | How much freedom is left. Only solutions, and nearly unchanged states. Three, three. |
+| [Blurred.lean](Blurred.lean), [Carrier.lean](Carrier.lean), [Volume.lean](Volume.lean) | The volume of an expanding universe. Four, three, five. `Volume` uses files of the [direct study](../direct/README.md). |
+| [check.py](check.py) | The freedom of random clocks, the ratio of times, and the price. |
+| [interacting.py](interacting.py) | The first table above. |
+| [numerics.py](numerics.py) | A hidden clock found again, the order of readings, and the second table. |

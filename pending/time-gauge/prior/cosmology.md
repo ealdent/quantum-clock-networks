@@ -45,6 +45,8 @@ About forty papers were downloaded as text. AI research agents read the closest 
 | **One time for the whole theory.** | Anastopoulos, [arXiv:2609.22890](https://arxiv.org/abs/2609.22890), section 5.3: "No global deparametrization of this kind is known for general relativity, and there are strong structural reasons to doubt that one exists" (passage). | The [relativity](../relativity/README.md) study gives such a reason, by counting independent interactions. The count itself was not found in print. |
 | **Several clocks at once.** | Calcinari and Gielen, [arXiv:2407.03432](https://arxiv.org/abs/2407.03432), use one constraint for each kind of wave in a model without interaction (passage). A 2026 preprint, [arXiv:2603.08845](https://arxiv.org/abs/2603.08845), shows "the impossibility of perfectly synchronized clocks" for normalizable states (passage). | Not treated. |
 
+A later study treats the direct action of waves on each other. Its sources are listed [there](../direct/README.md#prior-work).
+
 ## What speaks against these studies
 
 - **The dimension may not be a fixed number.** Sung-Sik Lee, [arXiv:2012.14416](https://arxiv.org/abs/2012.14416), has a model in which "one state can exhibit spacetime manifolds with different dimensions, signatures, topologies and geometries in different frames" (passage). The [spacetime](../spacetime/README.md) study reads the number of dimensions off the constraints and not off the state. If the constraints do not come with a list of those without interaction, his conclusion stands.

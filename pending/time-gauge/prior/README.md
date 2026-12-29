@@ -6,7 +6,7 @@
 
 **A second pass on the same day went through the papers that cite Stoica and most of the sources the first pass had left unread. It changed none of the verdicts.** It found the study's example of a clock without a dial in an earlier note by Riakhovskiy, with a count of such divisions that the study lacked. The [divisions](../divisions/README.md) note has since checked that count in Lean. The second pass also found the mathematical cores of the first and last results in print: a tree argument on a connected graph, and midpoints that give a parameter.
 
-The later studies, in which the size of the universe is the clock, have a [note of their own](cosmology.md).
+The later studies, in which the size of the universe is the clock, have a [note of their own](cosmology.md). The sources nearest to the study of overlapping questions are listed [there](../questions/README.md#prior-work).
 
 Part of [Which part of a quantum clock fixes the history?](../README.md)
 
