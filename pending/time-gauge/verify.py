@@ -317,6 +317,7 @@ EXPECTED = {
     "questions/Generate.lean": 7,
     "questions/Solved.lean": 6,
     "questions/Byparts.lean": 4,
+    "questions/Concur.lean": 5,
     "questions/Founded.lean": 4,
     "questions/Curved.lean": 2,
     "questions/Bianchi.lean": 5,
@@ -576,10 +577,11 @@ IMPORTS = {
     "questions/Byparts.lean": ("questions/Origin.lean",),
     "questions/Curved.lean": ("questions/Walls.lean", "questions/Founded.lean"),
     "questions/Bianchi.lean": ("questions/Curved.lean",),
-    "questions/Founded.lean": ("questions/Origin.lean", "questions/Solved.lean", "questions/Byparts.lean"),
+    "questions/Founded.lean": ("questions/Origin.lean", "questions/Solved.lean", "questions/Byparts.lean", "questions/Concur.lean"),
     "questions/Drift.lean": ("questions/Curved.lean",),
     "questions/Hubble.lean": ("questions/Drift.lean",),
     "questions/Observed.lean": ("questions/Hubble.lean",),
+    "questions/Concur.lean": ("questions/Beats.lean", "questions/Jointly.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
