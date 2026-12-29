@@ -2820,10 +2820,13 @@ Lean --trust=0 -DwarningAsError=true
 'Vacuum.mild' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Vacuum.allows' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+[questions/Advance.lean]
+'Advance.Goes.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Advance.Goes.rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Advance.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Advance.ahead' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 [questions/Ripples.lean]
-'Ripples.Goes.close' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ripples.Goes.rises' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Ripples.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ripples.ahead' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ripples.account' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Ripples.only' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -2858,6 +2861,56 @@ Lean --trust=0 -DwarningAsError=true
 'Unsharp.never' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Unsharp.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Unsharp.hours' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Around.lean]
+'Around.smoothen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Around.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Around.cones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Around.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Around.fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Numbers.lean]
+'Numbers.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Numbers.later' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Numbers.only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Numbers.turned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Numbers.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Numbers.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Unmoved.lean]
+'Unmoved.fades' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unmoved.unmoved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unmoved.not_later' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Named.lean]
+'Named.scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Named.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Named.accounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Named.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Named.partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Named.moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Observers.lean]
+'Observers.clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observers.crosses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observers.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Observers.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Bang.lean]
+'Bang.constraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bang.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bang.tells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bang.only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bang.age' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bang.still' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bang.rescaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bang.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bang.turning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bang.origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bang.beginning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bang.begins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bang.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bang.lost' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 [gauge/check.py]
 one-tick laws on three readings: 46656 pairs, 18144 related by a frame, always exactly the pairs with conjugate loop products
@@ -3117,6 +3170,16 @@ On the sphere the rates of the waves are k + 1 with k (k + 2) + 1 = (k + 1) ** 2
 solutions of Einstein's equations without matter: 12
 geometries with a wrong weight that are no solutions: 12
 bending moments on which the constraint of the clock gives the energy of the wave: 120
+PASS
+
+[questions/bang.py]
+solutions of Einstein's equations without matter: 12
+geometries with a wrong weight that are no solutions: 12
+bending moments on which both constraints hold and the energy is not negative: 120
+waves around the space with the total momentum zero, whose geometry closes: 10
+waves with another total momentum, whose geometry does not close: 10
+events of the other shape at which its even solutions were checked: 72
+of the six numbers b that were tried, those with a smooth geometry: 2
 PASS
 
 [field/numerics.py]
@@ -3655,4 +3718,4 @@ apart: distance of the two comparisons. asked: the same from 400 questions on ea
     1   1.21e-01    0.800   1.0   1.10e-01   1.10e-01   1.21e-01
     1   1.21e-01    0.800   3.0   4.31e-01   4.29e-01   1.09e+00
 
-PASS: 379 Lean files, 2100 standard-only axiom reports, 23 exact calculation scripts, 20 floating-point scripts.
+PASS: 386 Lean files, 2139 standard-only axiom reports, 24 exact calculation scripts, 20 floating-point scripts.
