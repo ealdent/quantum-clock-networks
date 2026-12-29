@@ -554,6 +554,20 @@ EXPECTED = {
     "gravity/ADMDustEnergy.lean": 12,
     "gravity/DustBridge.lean": 7,
     "gravity/DustResponse.lean": 8,
+    "gravity/DustFiltration.lean": 6,
+    "gravity/DustTowers.lean": 5,
+    "gravity/DustHilbertSum.lean": 4,
+    "gravity/DustRows.lean": 4,
+    "gravity/DustTowerEncoding.lean": 8,
+    "gravity/DustDiagonal.lean": 4,
+    "gravity/DustTowerEnergy.lean": 10,
+    "gravity/DustTowerMotion.lean": 13,
+    "gravity/DustTowerSolutions.lean": 6,
+    "gravity/DustTowerDecay.lean": 2,
+    "gravity/DustHessian.lean": 5,
+    "gravity/DustStrict.lean": 3,
+    "gravity/DustKernel.lean": 11,
+    "gravity/DustRigidity.lean": 13,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1035,6 +1049,19 @@ IMPORTS = {
     "gravity/ADMDustEnergy.lean": ("gravity/ADMDustWitness.lean", "gravity/DustDynamics.lean", "gravity/DustOrbit.lean", "gravity/DustClock.lean", "gravity/DustChoice.lean"),
     "gravity/DustBridge.lean": ("gravity/DustUnique.lean", "gravity/DustUniform.lean", "gravity/ADMDustEnergy.lean"),
     "gravity/DustResponse.lean": ("gravity/DustChoice.lean",),
+    "gravity/DustTowers.lean": ("gravity/DustFiltration.lean",),
+    "gravity/DustHilbertSum.lean": ("gravity/DustTowers.lean", "gravity/DustDense.lean"),
+    "gravity/DustRows.lean": ("gravity/DustTowers.lean",),
+    "gravity/DustTowerEncoding.lean": ("gravity/DustHilbertSum.lean", "gravity/DustRows.lean"),
+    "gravity/DustDiagonal.lean": ("gravity/DustHilbertSum.lean",),
+    "gravity/DustTowerEnergy.lean": ("gravity/DustTowerEncoding.lean", "gravity/DustDiagonal.lean", "gravity/DustBounds.lean"),
+    "gravity/DustTowerMotion.lean": ("gravity/DustTowerEnergy.lean", "gravity/DustReadings.lean"),
+    "gravity/DustTowerSolutions.lean": ("gravity/DustTowerMotion.lean", "gravity/DustDynamics.lean"),
+    "gravity/DustTowerDecay.lean": ("gravity/DustTowerMotion.lean", "gravity/DustFading.lean"),
+    "gravity/DustHessian.lean": ("gravity/ADMPotential.lean", "gravity/ADMVolumeSpatial.lean", "gravity/SplitScalar.lean"),
+    "gravity/DustStrict.lean": ("gravity/DustOrder.lean",),
+    "gravity/DustKernel.lean": ("gravity/ADMDustPower.lean", "gravity/DustHessian.lean", "gravity/DustStrict.lean", "gravity/DustTowers.lean"),
+    "gravity/DustRigidity.lean": ("gravity/DustKernel.lean", "gravity/DustUnique.lean", "gravity/DustUniform.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
