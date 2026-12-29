@@ -1,6 +1,6 @@
 # Can a closed universe with a big bang tell its own time?
 
-**For one kind of universe: yes. Space is closed in all directions, so nothing is outside and no clock can be there. There is no matter, only gravitational waves, and the universe begins with a big bang. Take the numbers that quantum theory gives for questions about the waves, in one single state that obeys all constraints of general relativity. Forget the times and places that belong to the questions. The numbers then fix one spacetime only. In it time has a beginning and no end, and the time since the beginning comes out too, measured by the size of space. No motion of the states goes with this time. And close to the big bang, how the area of space is split between two of its directions has no nearly sharp value in any state.**
+**For one kind of universe: yes. Space is closed in all directions, so nothing is outside and no clock can be there. There is no matter, only gravitational waves, and the universe begins with a big bang. Take the numbers that quantum theory gives for questions about the waves, in one single state that obeys all constraints of general relativity. Forget the times and places that belong to the questions. The numbers then fix one spacetime only. In it time has a beginning and no end, and the time since the beginning comes out too, measured by the size of space. This time does not depend on which question at one time one calls the same question at another time. Whether the states move does depend on it, and for the plain choice they do not. Close to the big bang, how the area of space is split between two of its directions has no nearly sharp value in any state in which it has a spread at all.**
 
 Lean checks the theorems. The waves are the same along two of the three directions of space. This symmetry is assumed from the start, and facts about the waves are taken from the literature. This is not quantum gravity in full.
 
@@ -52,7 +52,7 @@ So the big bang is not put in with the clock. It is part of what the numbers say
 
 ## Time without motion
 
-One is used to states that move on in time. Here this fails.
+One is used to states that move on in time. For the questions about $\psi$ this fails here.
 
 > **There is time, but no motion** ([Bang](Bang.lean) `still`, [Unmoved](Unmoved.lean) `unmoved`, `not_later`). Let $t$ be earlier than $u$. By the energies of the questions, the occasion at $u$ is later than the one at $t$. But no motion of the states takes the questions about $\psi$ at $t$ to the same questions at $u$.
 
@@ -88,7 +88,7 @@ The logarithm has no limit at $T=0$. The better the split is known today, the fa
 
 ## What it says about time
 
-In this universe nothing is outside, no matter is needed, and no spacetime is given. Three things that belong to time are found in the numbers of one state: which event can influence which, that time has a beginning, and how long ago the beginning was. A fourth thing is not there: a motion of the states. A fifth is there without sharp values: the shape of space.
+In this universe nothing is outside, no matter is needed, and no spacetime is given. Three things that belong to time are found in the numbers of one state: which event can influence which, that time has a beginning, and how long ago the beginning was. A fourth thing is a matter of names: whether the states move. A fifth is there without sharp values: the shape of space.
 
 So "time emerges" is a theorem for this universe, in the following sense. If the numbers have any account by a spacetime, they have this one only, and it is shown that they have it.
 
