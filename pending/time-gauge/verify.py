@@ -358,6 +358,18 @@ EXPECTED = {
     "questions/Allplaces.lean": 6,
     "questions/Zoom.lean": 9,
     "questions/Lengths.lean": 7,
+    "gravity/Relational.lean": 13,
+    "gravity/RelationalContinuum.lean": 5,
+    "gravity/RelationalLapse.lean": 4,
+    "gravity/RelationalPacket.lean": 4,
+    "gravity/RelationalTransition.lean": 3,
+    "gravity/RelationalKasner.lean": 9,
+    "gravity/RelationalTime.lean": 6,
+    "gravity/Transverse.lean": 13,
+    "gravity/TransverseAverage.lean": 7,
+    "gravity/TransverseRegular.lean": 6,
+    "gravity/TransverseMetric.lean": 5,
+    "gravity/TransverseExample.lean": 6,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -650,6 +662,18 @@ IMPORTS = {
     "questions/Allplaces.lean": ("questions/Everyplace.lean", "questions/Regions.lean"),
     "questions/Zoom.lean": ("questions/Everywhere.lean",),
     "questions/Lengths.lean": ("questions/Zoom.lean",),
+    "gravity/Relational.lean": ("questions/Returns.lean",),
+    "gravity/RelationalContinuum.lean": ("gravity/Relational.lean", "questions/Stretched.lean"),
+    "gravity/RelationalLapse.lean": ("gravity/RelationalContinuum.lean", "questions/Sloped.lean"),
+    "gravity/RelationalPacket.lean": ("gravity/RelationalLapse.lean",),
+    "gravity/RelationalTransition.lean": ("gravity/Relational.lean",),
+    "gravity/RelationalKasner.lean": ("gravity/RelationalPacket.lean", "gravity/RelationalTransition.lean", "questions/Scatters.lean"),
+    "gravity/RelationalTime.lean": ("gravity/Relational.lean", "questions/Lengths.lean"),
+    "gravity/Transverse.lean": ("questions/Lengths.lean", "questions/Duration.lean"),
+    "gravity/TransverseAverage.lean": ("gravity/Transverse.lean",),
+    "gravity/TransverseRegular.lean": ("gravity/TransverseAverage.lean",),
+    "gravity/TransverseMetric.lean": ("gravity/TransverseRegular.lean",),
+    "gravity/TransverseExample.lean": ("gravity/TransverseMetric.lean", "questions/Horizon.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
