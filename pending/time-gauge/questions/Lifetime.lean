@@ -1,11 +1,11 @@
 import Packets
-import HowLong
+import Duration
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /- A closed universe. Its size begins at zero, grows, and shrinks to zero again. How long is there time in it? -/
 namespace Lifetime
-open Kasner MeasureTheory Filter Metric Flight Founded Curved Spans Solved Generate Stretched Packets HowLong Typical Bare Beats Chance Returns Untold
+open Kasner MeasureTheory Filter Metric Flight Founded Curved Spans Solved Generate Stretched Packets HowLong Typical Bare Beats Chance Returns Untold Duration
 open scoped Topology InnerProductSpace ComplexConjugate
 
 variable {I : Type*} [Fintype I] {J : Type*} [NormedAddCommGroup J] [InnerProductSpace ℂ J] {j : State (volume : Measure (I → ℝ)) →ₗᵢ[ℂ] J}
@@ -315,13 +315,6 @@ theorem half_phase (m : ℤ) : phase (Real.pi * m) = half m := by
 noncomputable def same (j : State (volume : Measure (I → ℝ)) →ₗᵢ[ℂ] J) (w : I → ℤ) (ε : ℂ) : Submodule ℂ J :=
   ((LinearMap.ker ((flip fun i => half_sq (w i)).toLinearMap - ε • LinearMap.id)).map j.toLinearMap).topologicalClosure
 
-/-- The motion on a part of the states that it does not leave. -/
-def within (V : ℝ → J →ₗᵢ[ℂ] J) (S : Submodule ℂ J) (h : ∀ t, ∀ x ∈ S, V t x ∈ S) (t : ℝ) : S →ₗᵢ[ℂ] S where
-  toFun x := ⟨V t x, h t x x.2⟩
-  map_add' x y := Subtype.ext (map_add (V t) (x : J) y)
-  map_smul' z x := Subtype.ext (map_smul (V t) z (x : J))
-  norm_map' x := (V t).norm_map x
-
 section universe_
 variable [DecidableEq I] {w : I → ℤ} {E : ℝ} {V : ℝ → J →ₗᵢ[ℂ] J} {ε : ℂ}
 
@@ -356,11 +349,6 @@ theorem same_iff (dense : DenseRange j) (e : Energy j (rule (fun i => (w i : ℝ
 theorem same_stays (dense : DenseRange j) (e : Energy j (rule (fun i => (w i : ℝ)) (pull (fun i => (w i : ℝ)) E)) V) (ε2 : ε * ε = 1) (t : ℝ) (x : J) (hx : x ∈ same j w ε) : V t x ∈ same j w ε := by
   rw [same_iff dense e ε2] at hx ⊢
   rw [← e.add, add_comm, e.add, hx, map_smul]
-
-theorem motion {S : Submodule ℂ J} (e : Energy j (rule (fun i => (w i : ℝ)) (pull (fun i => (w i : ℝ)) E)) V) (h : ∀ t, ∀ x ∈ S, V t x ∈ S) : Motion (within V S h) where
-  none x := Subtype.ext (e.none x)
-  add s t x := Subtype.ext (e.add s t x)
-  cont x := (e.cont x).subtype_mk _
 
 section middle
 variable {i₀ : I} {p : (I → ℂ) → J} (hp : ∀ z, Tendsto (fun n => j (kept z n)) atTop (𝓝 (p z))) (e : Energy j (rule (fun i => (w i : ℝ)) (pull (fun i => (w i : ℝ)) E)) V)
@@ -406,7 +394,7 @@ theorem parts (one : w i₀ = 1 ∨ w i₀ = -1) {t : ℝ} (t0 : 0 < t) (tπ : t
 
 include hp e in
 /-- **The universe is not again what it was before the time `π`.** -/
-theorem not_yet (dense : DenseRange j) (ε2 : ε * ε = 1) (one : w i₀ = 1 ∨ w i₀ = -1) {t : ℝ} (t0 : 0 < t) (tπ : t < Real.pi) : ¬Whole (within V (same j w ε) (same_stays dense e ε2)) t := fun ⟨μ, h⟩ => by
+theorem not_yet (dense : DenseRange j) (ε2 : ε * ε = 1) (one : w i₀ = 1 ∨ w i₀ = -1) {t : ℝ} (t0 : 0 < t) (tπ : t < Real.pi) : ¬Whole (part V (same j w ε) (same_stays dense e ε2)) t := fun ⟨μ, h⟩ => by
   have a : V t (pair i₀ p ε 1) = μ • pair i₀ p ε 1 := congrArg Subtype.val (h ⟨_, pair_same hp e dense ε2 one 1⟩)
   rw [pair_goes hp e 1 t0.le, one_mul] at a
   have ne := parts one t0 tπ
@@ -441,12 +429,12 @@ theorem vast (dense : DenseRange j) (ε2 : ε * ε = 1) (one : w i₀ = 1 ∨ w 
 
 include hp e in
 /-- It has two different energies that are not zero. -/
-theorem levels (dense : DenseRange j) (ε2 : ε * ε = 1) (one : w i₀ = 1 ∨ w i₀ = -1) (full : Dense (Submodule.span ℂ {x | Sharp (within V (same j w ε) (same_stays dense e ε2)) x} : Set (same j w ε))) :
-    ∃ (l l' : ℝ) (a b : same j w ε), Level (within V (same j w ε) (same_stays dense e ε2)) l a ∧ Level (within V (same j w ε) (same_stays dense e ε2)) l' b ∧ a ≠ 0 ∧ b ≠ 0 ∧ l ≠ 0 ∧ l' ≠ 0 ∧ l ≠ l' := by
-  set V' := within V (same j w ε) (same_stays dense e ε2)
+theorem levels (dense : DenseRange j) (ε2 : ε * ε = 1) (one : w i₀ = 1 ∨ w i₀ = -1) (full : Dense (Submodule.span ℂ {x | Sharp (part V (same j w ε) (same_stays dense e ε2)) x} : Set (same j w ε))) :
+    ∃ (l l' : ℝ) (a b : same j w ε), Level (part V (same j w ε) (same_stays dense e ε2)) l a ∧ Level (part V (same j w ε) (same_stays dense e ε2)) l' b ∧ a ≠ 0 ∧ b ≠ 0 ∧ l ≠ 0 ∧ l' ≠ 0 ∧ l ≠ l' := by
+  set V' := part V (same j w ε) (same_stays dense e ε2)
   by_contra no
   push_neg at no
-  have m : Motion V' := motion e _
+  have m : Motion V' := Duration.part_motion ⟨e.none, e.add, e.cont⟩ _
   -- Then all states obey one quadratic law.
   obtain ⟨l, hl⟩ : ∃ l : ℝ, ∀ l' (b : same j w ε), Level V' l' b → b ≠ 0 → l' ≠ 0 → l' = l := by
     by_cases ex : ∃ (l : ℝ) (a : same j w ε), Level V' l a ∧ a ≠ 0 ∧ l ≠ 0
@@ -509,8 +497,8 @@ end middle
     There is exactly one energy operator. After the time `π`, and not earlier, the whole universe is again what it was. In every state that never changes, almost every question with two or more "yes" states sees time, and its bare readings tell the time in every interval shorter than `π`. No question at all does so for an interval as long as `π`: no time whatsoever fits its readings. -/
 theorem lifetime [CompleteSpace J] (dense : DenseRange j) (w : I → ℤ) (E : ℝ) {i₀ : I} (one : w i₀ = 1 ∨ w i₀ = -1) {ε : ℂ} (ε2 : ε * ε = 1) :
     (∃! V : ℝ → J →ₗᵢ[ℂ] J, Energy j (rule (fun i => (w i : ℝ)) (pull (fun i => (w i : ℝ)) E)) V) ∧
-    ∀ V : ℝ → J →ₗᵢ[ℂ] J, Energy j (rule (fun i => (w i : ℝ)) (pull (fun i => (w i : ℝ)) E)) V → ∃ stays : ∀ t, ∀ x ∈ same j w ε, V t x ∈ same j w ε, ∃ m : Motion (within V (same j w ε) stays),
-      let V' := within V (same j w ε) stays
+    ∀ V : ℝ → J →ₗᵢ[ℂ] J, Energy j (rule (fun i => (w i : ℝ)) (pull (fun i => (w i : ℝ)) E)) V → ∃ stays : ∀ t, ∀ x ∈ same j w ε, V t x ∈ same j w ε, ∃ m : Motion (part V (same j w ε) stays),
+      let V' := part V (same j w ε) stays
       Whole V' Real.pi ∧ (∀ t, 0 < t → t < Real.pi → ¬Whole V' t) ∧
       (∀ ψ : Dom V' →ₗ[ℂ] ℂ, ψ ≠ 0 → (∀ t x, ψ (move V' m.add t x) = ψ x) → ∀ k : ℕ, Sure {c : Fin (k + 2) → Dom V' | Time V' (ins V') ψ c ∧ Reads V' (ins V') c Real.pi}) ∧
       ∀ (k : ℕ) (c : Fin k → Dom V') (R : Type) (t : R → ℝ) (a : ℝ), (∀ x, a ≤ x → x ≤ a + Real.pi → ∃ r, t r = x) → ∀ (κ : ℝ) (t' : R → ℝ), ¬Pace.Part (fun x y => ‖asked V' (ins V') c (t x) - asked V' (ins V') c (t y)‖) κ t' := by
@@ -519,15 +507,53 @@ theorem lifetime [CompleteSpace J] (dense : DenseRange j) (w : I → ℤ) (E : �
     exact ⟨V, e, fun V' e' => funext fun t => LinearIsometry.ext fun x => only dense e' e t x⟩
   obtain ⟨p, hp⟩ := packets j
   have stays := same_stays dense e ε2
-  have m : Motion (within V (same j w ε) stays) := motion e stays
+  have m : Motion (part V (same j w ε) stays) := Duration.part_motion ⟨e.none, e.add, e.cont⟩ stays
   haveI : CompleteSpace (same j w ε) := (Submodule.isClosed_topologicalClosure _).completeSpace_coe
-  have whole : Whole (within V (same j w ε) stays) Real.pi := ⟨_, fun x => Subtype.ext ((same_iff dense e ε2 (x : J)).mp x.2)⟩
+  have whole : Whole (part V (same j w ε) stays) Real.pi := ⟨_, fun x => Subtype.ext ((same_iff dense e ε2 (x : J)).mp x.2)⟩
   have full := rounds m Real.pi_pos whole
   obtain ⟨l, l', a, b, ha, hb, a0, b0, l0, l0', ne⟩ := levels hp e dense ε2 one full
   exact ⟨stays, m, whole, fun t t0 tπ => not_yet hp e dense ε2 one t0 tπ, fun ψ ψ0 still k => HowLong.emerges m full (vast hp e dense ε2 one) ha hb a0 b0 l0 l0' ne Real.pi_pos (fun t t0 tπ => not_yet hp e dense ε2 one t0 tπ) ψ ψ0 still k,
     fun k c R t a fill κ t' => stops (world m.none m.add m.cont (ψ := 0) fun _ _ => rfl) Real.pi_pos whole c fill κ t'⟩
 
 end universe_
+
+/-- **If two quantities swing with speeds that do not fit together**, the universe is never again what it was. Then there is time for as long as one likes: take any state that never changes and any length `T`, and almost every question tells the time in every interval shorter than `T`. -/
+theorem unequal [CompleteSpace J] [DecidableEq I] {w : I → ℝ} {E : ℝ} {i₀ i₁ : I} (odd : ∀ m n : ℤ, m ≠ 0 → m * w i₀ ≠ n * w i₁) (w1 : w i₁ ≠ 0) {V : ℝ → J →ₗᵢ[ℂ] J} (e : Energy j (rule w (pull w E)) V) :
+    (∀ x, 0 < x → ¬Whole V x) ∧ ∀ (m : Motion V) (ψ : Dom V →ₗ[ℂ] ℂ), ψ ≠ 0 → (∀ t x, ψ (move V m.add t x) = ψ x) → ∀ (k : ℕ) (T : ℝ), 0 < T → Sure {c : Fin (k + 2) → Dom V | Time V (ins V) ψ c ∧ Reads V (ins V) c T} := by
+  obtain ⟨p, hp⟩ := packets j
+  have turn : ∀ x, 0 < x → Whole V x → ∀ i, ∃ m : ℤ, x * w i = 2 * Real.pi * m := fun x x0 ⟨μ, hμ⟩ i => by
+    have a := hμ (p (Pi.single i 1))
+    rw [goes e hp _ x0.le, spun_one, one_mul] at a
+    have q : phase (x * w i) = phase 0 := by
+      by_contra ne
+      rw [phase_zero] at ne
+      have := free hp i (ζ := ![1, phase (x * w i)]) (fun k l h => by
+        fin_cases k <;> fin_cases l <;> simp at h ⊢
+        · exact ne h.symm
+        · exact ne h) (c := ![-μ, phase (x * rest w E)]) (by
+        rw [Fin.sum_univ_two]
+        show -μ • p _ + phase _ • p _ = 0
+        exact (congrArg (-μ • p (Pi.single i 1) + ·) a).trans (by rw [neg_smul, neg_add_cancel])) 1
+      have n := phase_norm (x * rest w E)
+      rw [show phase _ = 0 from this, norm_zero] at n
+      exact zero_ne_one n
+    obtain ⟨m, hm⟩ := phase_eq q
+    exact ⟨m, by rw [← hm, sub_zero]⟩
+  have never : ∀ x, 0 < x → ¬Whole V x := fun x x0 h => by
+    obtain ⟨m, hm⟩ := turn x x0 h i₀
+    obtain ⟨n, hn⟩ := turn x x0 h i₁
+    have π0 := Real.pi_pos
+    have n0 : n ≠ 0 := fun h => by rw [h, Int.cast_zero, mul_zero] at hn; exact (mul_ne_zero x0.ne' w1) hn
+    refine odd n m n0 ?_
+    have : x * (n * w i₀) = x * (m * w i₁) := by linear_combination (n : ℝ) * hm - (m : ℝ) * hn
+    exact mul_left_cancel₀ x0.ne' this
+  have big : ¬FiniteDimensional ℂ J := fun fd => by
+    let v : Fin (Module.finrank ℂ J + 1) → J := fun k => p (Pi.single i₀ ((k : ℕ) : ℂ))
+    have li : LinearIndependent ℂ v := Fintype.linearIndependent_iff.mpr fun c h k => free hp i₀ (ζ := fun k : Fin (Module.finrank ℂ J + 1) => ((k : ℕ) : ℂ)) (fun k l h => Fin.ext (Nat.cast_injective h)) h k
+    have := li.fintype_card_le_finrank
+    rw [Fintype.card_fin] at this
+    omega
+  exact ⟨never, fun m ψ ψ0 still k T T0 => Duration.emerges m big never ψ ψ0 still k T0⟩
 
 /-- **The life of the closed universe in the theory of Einstein.** Its size begins at zero with the speed `b 0`, and is drawn back in proportion to itself. It is above zero up to the time `π`, and zero again at `π`. -/
 theorem span {a b : ℝ → ℝ} (ha : ∀ t, HasDerivAt a (b t) t) (hb : ∀ t, HasDerivAt b (-a t) t) (a0 : a 0 = 0) (b0 : 0 < b 0) : (∀ t, 0 < t → t < Real.pi → 0 < a t) ∧ a Real.pi = 0 := by
@@ -542,7 +568,7 @@ theorem span {a b : ℝ → ℝ} (ha : ∀ t, HasDerivAt a (b t) t) (hb : ∀ t,
 
 /-- **Such a universe has a state that never changes**, if the energies of the size and of the fields add up to zero when nothing swings. This is so for the size and one field alone. -/
 theorem still [CompleteSpace J] [DecidableEq I] (dense : DenseRange j) {w : I → ℤ} {E : ℝ} (zero : rest (fun i => (w i : ℝ)) E = 0) (i₀ : I) {V : ℝ → J →ₗᵢ[ℂ] J} (e : Energy j (rule (fun i => (w i : ℝ)) (pull (fun i => (w i : ℝ)) E)) V)
-    (stays : ∀ t, ∀ x ∈ same j w 1, V t x ∈ same j w 1) (m : Motion (within V (same j w 1) stays)) : ∃ ψ : Dom (within V (same j w 1) stays) →ₗ[ℂ] ℂ, ψ ≠ 0 ∧ ∀ t x, ψ (move (within V (same j w 1) stays) m.add t x) = ψ x := by
+    (stays : ∀ t, ∀ x ∈ same j w 1, V t x ∈ same j w 1) (m : Motion (part V (same j w 1) stays)) : ∃ ψ : Dom (part V (same j w 1) stays) →ₗ[ℂ] ℂ, ψ ≠ 0 ∧ ∀ t x, ψ (move (part V (same j w 1) stays) m.add t x) = ψ x := by
   obtain ⟨p, hp⟩ := packets j
   have sp : ∀ t, spun (fun i => (w i : ℝ)) (0 : I → ℂ) t = 0 := fun t => funext fun i => zero_mul _
   have go : ∀ t, 0 ≤ t → V t (p 0) = p 0 := fun t t0 => by rw [goes e hp 0 t0, zero, mul_zero, phase_zero, one_smul, sp]
@@ -555,8 +581,8 @@ theorem still [CompleteSpace J] [DecidableEq I] (dense : DenseRange j) {w : I �
     have := free hp i₀ (κ := Unit) (ζ := fun _ => 0) (fun _ _ _ => rfl) (c := fun _ => 1) (by simp [h]) ()
     exact one_ne_zero this
   have ps : p 0 ∈ same j w 1 := by rw [same_iff dense e (one_mul 1), fix, zero, mul_zero, phase_zero, one_mul, one_smul]
-  let P : Dom (within V (same j w 1) stays) := ⟨⟨p 0, ps⟩, by
-    obtain ⟨h, -⟩ := level_gen (V := within V (same j w 1) stays) (l := 0) (a := ⟨p 0, ps⟩) fun t => Subtype.ext (by rw [mul_zero, phase_zero, one_smul]; exact fix t)
+  let P : Dom (part V (same j w 1) stays) := ⟨⟨p 0, ps⟩, by
+    obtain ⟨h, -⟩ := level_gen (V := part V (same j w 1) stays) (l := 0) (a := ⟨p 0, ps⟩) fun t => Subtype.ext (by rw [mul_zero, phase_zero, one_smul]; exact fix t)
     exact h⟩
   refine ⟨(innerₛₗ ℂ P), fun h => p0 ?_, fun t x => ?_⟩
   · have := LinearMap.congr_fun h P
@@ -570,6 +596,7 @@ theorem still [CompleteSpace J] [DecidableEq I] (dense : DenseRange j) {w : I �
 #print axioms only
 #print axioms same_iff
 #print axioms lifetime
+#print axioms unequal
 #print axioms span
 #print axioms still
 end Lifetime
