@@ -157,7 +157,7 @@ All this compares the same question on two occasions. Which question on one occa
 
 So one need not say that observers are slower than light. If the names of the places move faster, the energy that a question adds takes negative values, and then the questions give no order of time.
 
-The questions about the change of the field can be chosen freely as well. For every factor there is a choice for which the energy that a question adds is a sum of squares ([Named](Named.lean) `squares`, `partner`). What does depend on the choice is whether the states have a motion that goes with the time ([Named](Named.lean) `moves`). The [closed universe with a big bang](BANG.md#which-question-is-the-same-question-later) is an example.
+The questions about the change of the field can be chosen freely as well. For every factor there is a choice for which the energy that a question adds is a sum of squares ([Named](Named.lean) `squares`, `partner`). What does depend on the choice is whether the states have a motion that goes with the time ([Named](Named.lean) `moves`). This is known for fields in universes that change ([Cortez, Mena Marugán and Velhinho 2007](https://arxiv.org/abs/gr-qc/0702117)). That the order of time does not depend on the choice was not found in print, after two short searches. The [closed universe with a big bang](BANG.md#which-question-is-the-same-question-later) is an example.
 
 ## Two particles
 

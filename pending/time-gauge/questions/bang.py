@@ -12,7 +12,7 @@
 4. Another shape of space, a sphere times a circle, has the area sin T sin X with X between two poles. Its
    even waves are b log tan(T/2). For each b there is a solution that is smooth at both poles. But if b is
    not 2 or -2, its geometry has no finite value on the light that leaves the poles at the big bang. So in
-   this shape another condition is left for the wave.
+   this shape another condition is left for the wave. It is the matching condition of Gowdy (1974).
 """
 from fractions import Fraction as F
 from itertools import product
