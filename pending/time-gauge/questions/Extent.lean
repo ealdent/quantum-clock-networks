@@ -5,7 +5,7 @@ namespace Extent
 open Kasner MeasureTheory Filter Metric Typical Bare Beats Flight Founded Drift Hubble Rescale Tame Mass Heavy Residue Solved Generate
 open scoped Topology InnerProductSpace ComplexConjugate
 
-variable {I K : Type*} [Fintype I] [DecidableEq I] [Fintype K] [DecidableEq K] (a : K → I)
+variable {I K : Type*} [Fintype I] [DecidableEq I] [Fintype K] [DecidableEq K] (a : K → I → ℝ)
 
 /-! ### Where the states live -/
 

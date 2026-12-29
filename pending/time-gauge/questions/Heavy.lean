@@ -5,7 +5,7 @@ namespace Heavy
 open Kasner MeasureTheory Filter Metric Flight Founded Drift Hubble Rescale Tame Mass
 open scoped Topology ComplexConjugate
 
-variable {I K : Type*} [Fintype I] [DecidableEq I] [Fintype K] [DecidableEq K] (a : K → I)
+variable {I K : Type*} [Fintype I] [DecidableEq I] [Fintype K] [DecidableEq K] (a : K → I → ℝ)
 
 theorem way_add {f g : (I ⊕ K → ℝ) → ℂ} (hf : Differentiable ℝ f) (hg : Differentiable ℝ g) (i : I) (y : I ⊕ K → ℝ) : way a i (fun y => f y + g y) y = way a i f y + way a i g y := by
   have s : ∀ b, slope b (fun y => f y + g y) y = slope b f y + slope b g y := fun b => slope_of ((slopes hf b y).add (slopes hg b y))
@@ -13,8 +13,7 @@ theorem way_add {f g : (I ⊕ K → ℝ) → ℂ} (hf : Differentiable ℝ f) (h
   simp only [s]
   rw [add_add_add_comm, ← Finset.sum_add_distrib]
   congr 1
-  refine Finset.sum_congr rfl fun k _ => ?_
-  split_ifs <;> ring
+  exact Finset.sum_congr rfl fun k _ => by ring
 
 omit [Fintype I] in
 theorem way_zero (i : I) (y : I ⊕ K → ℝ) : way a i (fun _ => 0) y = 0 := by
@@ -43,7 +42,7 @@ theorem way_low {u : (I → ℝ) → ℝ} (hu : Differentiable ℝ u) {f : (I �
   rw [s₁, mul_add, Finset.mul_sum, add_assoc]
   congr 2
   refine Finset.sum_congr rfl fun k _ => ?_
-  rw [s₂]; split_ifs <;> ring
+  rw [s₂]; ring
 
 variable {S : (I → ℝ) → ℝ}
 
@@ -64,8 +63,8 @@ theorem way_phase (sS : ContDiff ℝ 2 S) {f : (I ⊕ K → ℝ) → ℂ} (hf : 
   have s₂ : ∀ k, slope (Sum.inr k) (fun y => f y * turned S y) y = slope (Sum.inr k) f y * turned S y := fun k => by
     have := (slopes hf (Sum.inr k) y).mul_const (turned S y)
     exact slope_of (this.congr_of_eventuallyEq (Eventually.of_forall fun s => by unfold turned; simp only [low_stay]))
-  have t : ∀ k, (if a k = i then (3 / 2 : ℂ) * (y (Sum.inr k) * slope (Sum.inr k) (fun y => f y * turned S y) y + f y * turned S y / 2) else 0) = (if a k = i then (3 / 2 : ℂ) * (y (Sum.inr k) * slope (Sum.inr k) f y + f y / 2) else 0) * turned S y := fun k => by
-    rw [s₂]; split_ifs <;> ring
+  have t : ∀ k, (a k i : ℂ) * (y (Sum.inr k) * slope (Sum.inr k) (fun y => f y * turned S y) y + f y * turned S y / 2) = (a k i : ℂ) * (y (Sum.inr k) * slope (Sum.inr k) f y + f y / 2) * turned S y := fun k => by
+    rw [s₂]; ring
   unfold way
   rw [Finset.sum_congr rfl fun k _ => t k, ← Finset.sum_mul, s₁]; ring
 
@@ -97,8 +96,7 @@ theorem law_phase (even : ∀ i j x, P i j x = P j i x) (sP : ∀ i j, ContDiff 
       have z : way a i (fun y => Complex.I * f y) y = Complex.I * way a i f y := by
         have s : ∀ b, slope b (fun y => Complex.I * f y) y = Complex.I * slope b f y := fun b => slope_of ((slopes hf1 b y).const_mul _)
         unfold way; simp only [s]; rw [mul_add, Finset.mul_sum]; congr 1
-        refine Finset.sum_congr rfl fun k _ => ?_
-        split_ifs <;> ring
+        exact Finset.sum_congr rfl fun k _ => by ring
       rw [e, way_low a ((drive_smooth sP sS i).differentiable le_rfl) (hf1.const_mul _), z]; ring
     rw [one, way_phase a sS d₃, way_add a d₁ d₂, c, way_sum a Finset.univ (f := fun j y => (P i j (low y) : ℂ) * way a j f y) fun j => (hp i j).mul (hw j)]
     congr 3

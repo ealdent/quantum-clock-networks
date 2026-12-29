@@ -162,11 +162,9 @@ theorem Mild.field (k : K) : ∀ n : ℕ, Mild r d n fun _ (y : I ⊕ K → ℝ)
       exact Mild.const n _⟩
 
 /-- The change with a size, with the fields as they are. -/
-theorem Mild.way {n : ℕ} {F : ℝ → (I ⊕ K → ℝ) → ℂ} (h : Mild r d (n + 1) F) (a : K → I) (i : I) : Mild r d n fun t => way a i (F t) := by
+theorem Mild.way {n : ℕ} {F : ℝ → (I ⊕ K → ℝ) → ℂ} (h : Mild r d (n + 1) F) (a : K → I → ℝ) (i : I) : Mild r d n fun t => way a i (F t) := by
   refine (h.2.2 _).add (Mild.sum _ fun k => ?_)
-  split_ifs
-  · exact (Mild.const n _).mul (((Mild.field k n).mul (h.2.2 _)).add (by simp only [div_eq_mul_inv]; exact h.less.mul (Mild.const n _)))
-  · exact Mild.const n 0
+  exact (Mild.const n _).mul (((Mild.field k n).mul (h.2.2 _)).add (by simp only [div_eq_mul_inv]; exact h.less.mul (Mild.const n _)))
 
 #print axioms Hubble.Grows.fast
 #print axioms Mild.way

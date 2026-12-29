@@ -5,15 +5,15 @@ namespace Massive
 open Kasner MeasureTheory Filter Metric Typical Bare Beats Flight Founded Drift Hubble Rescale Tame Mass Heavy Residue Solved Generate Byparts Extent
 open scoped Topology InnerProductSpace ComplexConjugate
 
-variable {I K : Type*} [Fintype I] [DecidableEq I] [Fintype K] [DecidableEq K] (a : K → I)
+variable {I K : Type*} [Fintype I] [DecidableEq I] [Fintype K] [DecidableEq K] (a : K → I → ℝ)
 
 omit [DecidableEq I] [DecidableEq K] in
 theorem fit_smooth {f : (I ⊕ K → ℝ) → ℂ} (h : ContDiff ℝ 2 f) : ContDiff ℝ 2 (fit a f) := by
-  have r : ContDiff ℝ 2 (root a : (I ⊕ K → ℝ) → ℝ) := (contDiff_const.mul (ContDiff.sum fun k _ => contDiff_apply ℝ ℝ _)).exp
+  have r : ContDiff ℝ 2 (root a : (I ⊕ K → ℝ) → ℝ) := (contDiff_const.mul (ContDiff.sum fun k _ => (gain_smooth a k).comp low_smooth)).exp
   have w : ContDiff ℝ 2 (swell a : (I ⊕ K → ℝ) → I ⊕ K → ℝ) := contDiff_pi.mpr fun b => by
     rcases b with i | k
     · exact contDiff_apply ℝ ℝ _
-    · exact (contDiff_const.mul (contDiff_apply ℝ ℝ _)).exp.mul (contDiff_apply ℝ ℝ _)
+    · exact ((gain_smooth a k).comp low_smooth).exp.mul (contDiff_apply ℝ ℝ _)
   exact (coe_smooth r).mul (h.comp w)
 
 /-- The change of the quantities, as a map of states. -/
@@ -23,7 +23,7 @@ noncomputable def fitted : State (volume : Measure (I ⊕ K → ℝ)) →ₗᵢ[
   map_smul' z f := Kasner.ext fun x => by show (root a x : ℂ) * (z * f (swell a x)) = z * (root a x * f (swell a x)); ring
   norm_map' := fits_norm a
 
-omit [Fintype I] [DecidableEq I] [Fintype K] in
+omit [DecidableEq I] [Fintype K] in
 theorem all_even {P : I → I → (I → ℝ) → ℝ} (even : ∀ i j x, P i j x = P j i x) : ∀ b c (x : I ⊕ K → ℝ), all a P b c x = all a P c b x := fun b c x => by
   rcases b with i | k <;> rcases c with j | l
   · exact even i j _
@@ -40,9 +40,9 @@ theorem all_smooth {P : I → I → (I → ℝ) → ℝ} (sP : ∀ i j, ContDiff
   · exact (sP i j).comp low_smooth
   · exact contDiff_const
   · exact contDiff_const
-  · show ContDiff ℝ 1 fun x : I ⊕ K → ℝ => if k = l then -(1 / 2) * Real.exp (-3 * x (Sum.inl (a k))) else 0
+  · show ContDiff ℝ 1 fun x : I ⊕ K → ℝ => if k = l then -(1 / 2) * Real.exp (-2 * gain a k (low x)) else 0
     split_ifs
-    · exact contDiff_const.mul (contDiff_const.mul (contDiff_apply ℝ ℝ _)).exp
+    · exact contDiff_const.mul (contDiff_const.mul ((gain_smooth a k).comp low_smooth)).exp
     · exact contDiff_const
 
 /-- **What has to hold for the path.** The factors `P`, the energies `W` in the scaled fields, the phase `S`, the velocity `d` of the sizes and the shapes `ζ` of the fields at rest. What is left of the constraint dies out faster than every power of the time. -/
