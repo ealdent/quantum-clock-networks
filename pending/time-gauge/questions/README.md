@@ -112,6 +112,8 @@ Relativity has many constraints and not one. A clock can be moved forward, sidew
 
 > **Space-time symmetry of the rest.** Let any group $G$ of symmetries move the question, for instance the symmetries of flat space-time. The route never matters if and only if the rest itself carries the group: there is a representation of $G$ on the rest whose laws are the averaged energies. A clock's own part in $h$ is a number, so the natural statement is the one up to numbers, and it holds too ([Represent](Represent.lean) `carries`, `rays`). Then the rest has one state $\rho(g)u$ at each place $g$ of the group (`history`). For the group of special relativity this says that the rest is a relativistic quantum system.
 
+> **When does this happen?** Whenever the clock does not act on the rest, for any group. If the group acts on the clock and on the rest separately, the state that the questions carry along has the same name at every reading, up to a number that is the same for all states of the rest. The law of the rest is then the action of the group on it, and all routes with the same end agree up to a number ([Aloof](Aloof.lean) `named`, `alone`).
+
 So what one calls the same state of the rest at two far slices can depend on the slices in between, if the clock and the rest act on each other. The dependence is small for small areas and for slow clocks. For large areas it is known that such routes can turn a state into almost any other (see [Prior work](#prior-work)). The questions themselves and what they say about $\Psi$ do not depend on a route.
 
 [routes.py](routes.py) checks this for a clock with four states and a rest with two, moved by two commuting energies, with the interaction of strength $g$. It asks 400 questions on each part of each route.
@@ -243,6 +245,7 @@ No paper found says that overlapping questions fix the clock, the rest and the l
 | [Solely.lean](Solely.lean), [Weakly.lean](Weakly.lean) | Only the set of questions. A weak interaction. Two, two. |
 | [Almost.lean](Almost.lean), [Passes.lean](Passes.lean) | Which questions see change. Three, four. |
 | [Routes.lean](Routes.lean), [Agrees.lean](Agrees.lean), [Represent.lean](Represent.lean) | More than one direction of time. Eight, five, five. |
+| [Aloof.lean](Aloof.lean) | Any group of symmetries and a clock that does not act on the rest. Two. |
 | [Solve.lean](Solve.lean), [Slices.lean](Slices.lean) | Laws that change in time. Any path of symmetries. Three, two. |
 | [Blurred.lean](Blurred.lean), [Carrier.lean](Carrier.lean), [Volume.lean](Volume.lean) | The volume of an expanding universe. Four, three, five. `Volume` uses files of the [direct study](../direct/README.md). |
 | [check.py](check.py) | The freedom of random clocks, the ratio of times, and the price. |

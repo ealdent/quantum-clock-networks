@@ -277,6 +277,7 @@ EXPECTED = {
     "questions/Represent.lean": 5,
     "questions/Solve.lean": 3,
     "questions/Slices.lean": 2,
+    "questions/Aloof.lean": 2,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -491,6 +492,7 @@ IMPORTS = {
     "questions/Agrees.lean": ("questions/Routes.lean",),
     "questions/Represent.lean": ("questions/Always.lean",),
     "questions/Slices.lean": ("questions/Always.lean", "questions/Solve.lean"),
+    "questions/Aloof.lean": ("questions/Represent.lean", "questions/Stepwise.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
