@@ -379,9 +379,9 @@ No paper found says that overlapping questions fix the clock, the rest and the l
 | [Dust.lean](Dust.lean) | The same if one momentum enters the constraint without a square. Three. |
 | [UNIVERSES.md](UNIVERSES.md) | Curved and filled universes, one constraint at every point, clocks at different rates, and how long time lasts, with 59 more Lean files. |
 | [PLACES.md](PLACES.md) | Space and a time at every place, and flat spacetime, from a bare set of questions, with 6 more Lean files. |
-| [LIGHT.md](LIGHT.md) | Curved spacetimes with light, energies that do not commute, quantum fields in any number of dimensions, and how long it takes, with 15 more Lean files. |
+| [LIGHT.md](LIGHT.md) | Curved spacetimes with light, energies that do not commute, quantum fields in any number of dimensions, how long it takes, and which question is the same question later, with 18 more Lean files. |
 | [GRAVITY.md](GRAVITY.md) | Time and light from empty space with gravitational waves, and lengths of time without sharp values, with 2 more Lean files and [cylinder.py](cylinder.py). |
-| [BANG.md](BANG.md) | A closed universe with a big bang, told by the numbers in one state that obeys all constraints, with 5 more Lean files and [bang.py](bang.py). |
+| [BANG.md](BANG.md) | A closed universe with a big bang, told by the numbers in one state that obeys all constraints, with 4 more Lean files and [bang.py](bang.py). |
 | [Returns.lean](Returns.lean), [Awhile.lean](Awhile.lean) | Universes in which every state comes back. Time for a while. Eight, four. |
 | [Enough.lean](Enough.lean), [Tones.lean](Tones.lean), [Bare.lean](Bare.lean) | Questions that leave only numbers free: one is enough for almost every one, an example, and what they tell. Four, six, eight. |
 | [Levels.lean](Levels.lean), [Suffices.lean](Suffices.lean), [Jointly.lean](Jointly.lean) | Time and law from almost every question, from infinitely many energies and from one state that never comes back. Two questions with one time. Five, eleven, three. |

@@ -2,6 +2,7 @@ import Around
 import Cylinder
 import Named
 import Numbers
+import Observers
 import Unsharp
 import Unmoved
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
@@ -203,6 +204,13 @@ theorem root [Nontrivial J] (w : Kicks.Weyl W σ) (e : Vacuum.Rest W μ Ω) (pos
     linarith
   rw [← Real.sqrt_sq (pos t t0).le, key, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (pos 1 since_one).le]
 
+omit [MeasurableSpace Round] [BorelSpace Round] in
+/-- **Which angle at one time is the same angle at another time does not matter either.** The geometry shows the angle only up to the place zero, and one may choose this place anew at each time, as `s t`. If it does not move faster than light, the names of the places are those of observers who meet all moments. So `Observers.order` holds for them. -/
+theorem turning {s : ℝ → ℝ} (slow : ∀ t ∈ Since, ∀ u ∈ Since, |s t - s u| ≤ |t - u|) : ∃ mo : Moment Since 1 Smoothly → Round → ℝ, Observers.Moves Since 1 Smoothly (fun t y => y + (s t : Round)) mo := by
+  refine Observers.clocks since_line (fun y t ht u hu => ?_) (fun t _ x => ⟨x - (s t : Round), sub_add_cancel _ _⟩) since_one
+  rw [dist_add_left, dist_eq_norm]
+  exact (QuotientAddGroup.norm_mk_le_norm (S := AddSubgroup.zmultiples (2 * Real.pi)) (m := s t - s u)).trans (slow t ht u hu)
+
 end names
 
 /-- A moment that is moved around the space by the angle `g`. -/
@@ -324,6 +332,7 @@ theorem lost [Nontrivial J] (l : Waves Since m see see' see'' σ ask push lapse)
 #print axioms still
 #print axioms rescaled
 #print axioms root
+#print axioms turning
 #print axioms origin
 #print axioms beginning
 #print axioms begins

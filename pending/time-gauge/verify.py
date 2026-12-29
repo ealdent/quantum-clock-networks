@@ -385,7 +385,8 @@ EXPECTED = {
     "questions/Beams.lean": 4,
     "questions/Drawn.lean": 4,
     "questions/Vacuum.lean": 2,
-    "questions/Ripples.lean": 6,
+    "questions/Advance.lean": 4,
+    "questions/Ripples.lean": 3,
     "questions/Soft.lean": 3,
     "questions/Tally.lean": 3,
     "questions/Plain.lean": 3,
@@ -395,7 +396,8 @@ EXPECTED = {
     "questions/Numbers.lean": 6,
     "questions/Unmoved.lean": 3,
     "questions/Named.lean": 6,
-    "questions/Bang.lean": 13,
+    "questions/Observers.lean": 4,
+    "questions/Bang.lean": 14,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -709,7 +711,6 @@ IMPORTS = {
     "questions/Rounded.lean": ("questions/Weights.lean", "questions/Even.lean"),
     "questions/Beams.lean": ("questions/Passing.lean", "questions/Rounded.lean", "questions/Kicks.lean"),
     "questions/Vacuum.lean": ("questions/Drawn.lean",),
-    "questions/Ripples.lean": ("questions/Even.lean", "questions/Vacuum.lean"),
     "questions/Soft.lean": ("questions/Weights.lean", "questions/Even.lean"),
     "questions/Drawn.lean": ("questions/Kicks.lean",),
     "questions/Unsharp.lean": ("questions/Vacuum.lean",),
@@ -720,7 +721,10 @@ IMPORTS = {
     "questions/Numbers.lean": ("questions/Ripples.lean",),
     "questions/Unmoved.lean": ("questions/Vacuum.lean",),
     "questions/Named.lean": ("questions/Ripples.lean", "questions/Unmoved.lean"),
-    "questions/Bang.lean": ("questions/Around.lean", "questions/Cylinder.lean", "questions/Named.lean", "questions/Numbers.lean", "questions/Unsharp.lean", "questions/Unmoved.lean"),
+    "questions/Advance.lean": ("questions/Vacuum.lean",),
+    "questions/Ripples.lean": ("questions/Even.lean", "questions/Advance.lean"),
+    "questions/Observers.lean": ("questions/Named.lean",),
+    "questions/Bang.lean": ("questions/Around.lean", "questions/Cylinder.lean", "questions/Named.lean", "questions/Numbers.lean", "questions/Observers.lean", "questions/Unsharp.lean", "questions/Unmoved.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

@@ -64,7 +64,9 @@ That no motion exists was found by Corichi and coauthors and by Torre, who also 
 
 All this uses that one knows which question at one time is the same question as which one at another time. Nature does not say so. One may ask for $\psi$ at both times. One may also ask for $F\psi$, where $F$ is any positive function of the time, for example because the unit in which the wave is counted changes. Then other questions count as the same.
 
-> **Time does not depend on this choice** ([Bang](Bang.lean) `rescaled`, [Named](Named.lean) `scaled`, `order`). The questions about $F\psi$ have all that the theorems use. So they give the same order, the same spacetime, the same beginning and the same time since then. This holds for every free field, also if the factor changes from place to place.
+> **Time does not depend on this choice** ([Bang](Bang.lean) `rescaled`, [Named](Named.lean) `scaled`, `order`). The questions about $F\psi$ have all that the theorems use. So they give the same order, the same spacetime, the same beginning and the same time since then. This holds for [every free field](LIGHT.md#which-question-is-the-same-question-later), also if the factor changes from place to place.
+
+> **It does not depend on the angle zero either** ([Bang](Bang.lean) `turning`, [Observers](Observers.lean) `order`). One may choose the place of the angle zero anew at each time. If it does not move faster than light, the order stays the same.
 
 > **Motion depends on it** ([Bang](Bang.lean) `root`, [Named](Named.lean) `moves`). If the states have a motion for the questions about $F\psi$, from every time to every later one, then $F$ is $\sqrt T$ times a constant.
 
@@ -102,7 +104,7 @@ It does not say why there was a beginning, or what the numbers are for a univers
 - **The larger space.** Which occasion is later is defined with states that come out of the state of the universe by questions. They need not obey the last constraint. By `later` everything about them is contained in the numbers, so they are a tool for reading the numbers.
 - **Any state.** The proof of `only` does not use that the state obeys the last constraint. It holds for every state that is not zero. The constraint is what makes the numbers mean something, by `origin`.
 - **The big bang** need not be a place of unlimited curvature. In general it is, but there are exceptions (Isenberg and Moncrief 1990).
-- **The questions are an input**, as in the rest of the study. Which question at one time is the same as which one at another time is an input too, but time does not depend on it if the choices differ by a factor. Places at different times are compared by the angle that the geometry shows.
+- **The questions are an input**, as in the rest of the study. Which question at one time is the same as which one at another time is an input too, but time does not depend on it if the choices differ by a factor that changes in time, or by an angle zero that moves slower than light. Other choices are not covered.
 
 ## Prior work
 
@@ -135,6 +137,5 @@ That numbers in a state fix a quantum theory up to names is the theorem of Gelfa
 | [Around.lean](Around.lean) | Closed spaces: smooth moments come near to all moments, on a circle in particular. Five audited declarations. |
 | [Numbers.lean](Numbers.lean) | The numbers in given states fix the questions, the order and the spacetime, and one state is enough. Six. |
 | [Unmoved.lean](Unmoved.lean) | Short waves have the same answers in all states, and what follows if they change in time. Three. |
-| [Named.lean](Named.lean) | Which question is the same question later: the time does not depend on it, and the motion does. Six. |
-| [Bang.lean](Bang.lean) | The constraints, the only spacetime, its beginning and its age, time without motion, other names for the questions, and the split of the area close to the big bang. Thirteen. |
+| [Bang.lean](Bang.lean) | The constraints, the only spacetime, its beginning and its age, time without motion, other names for the questions, and the split of the area close to the big bang. Fourteen. |
 | [bang.py](bang.py) | Einstein's equations, both constraints on bent moments, the momentum that has to be zero, and the even solutions of another shape of space, in exact arithmetic. |

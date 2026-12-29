@@ -108,8 +108,8 @@ No energy operator is needed, and nothing is said about how the states change. E
 ### Why it holds
 
 1. **Going back is noticed.** Suppose that no question draws energy without limit. A question that asks for the field with the weight $n\chi$ adds the energy $n^2\rho+n\kappa$ to a state. Here $\rho$ is the energy of the added wave without quantum theory. So $\rho\ge0$ ([Drawn](Drawn.lean) `both`, `forward`).
-2. This wave is zero on the moment, and there it changes at a rate in proportion to $\chi$. So its energy is a mean of the rates at which the places go on, with the weight $\chi^2$ times a positive factor. As $\chi$ is free, no place goes back ([Ripples](Ripples.lean) `Goes.rises`, `forward`, `ahead`).
-3. Nothing is assumed about how the moments on the way depend on the time. That they change at a rate has to be proven from the answers. The waves at a place tell the times from each other, so in a short time no place gets far ([Ripples](Ripples.lean) `Goes.close`). At each event there are two waves whose rates do not keep step. Out of them one makes a sum that has its lowest value on the moment itself. Its rate is zero there, so the square of the change is small against the time.
+2. This wave is zero on the moment, and there it changes at a rate in proportion to $\chi$. So its energy is a mean of the rates at which the places go on, with the weight $\chi^2$ times a positive factor. As $\chi$ is free, no place goes back ([Advance](Advance.lean) `Goes.rises`, `forward`, `ahead`).
+3. Nothing is assumed about how the moments on the way depend on the time. That they change at a rate has to be proven from the answers. The waves at a place tell the times from each other, so in a short time no place gets far ([Advance](Advance.lean) `Goes.close`). At each event there are two waves whose rates do not keep step. Out of them one makes a sum that has its lowest value on the moment itself. Its rate is zero there, so the square of the change is small against the time.
 4. **Going on is allowed.** Let no place go back on a way. A question adds a wave to the vacuum, or to a state that comes from it by finitely many waves. This adds the energy $\rho\ge0$ of the wave, and further terms that are at most in proportion to $\sqrt\rho$. So there is a limit to the energy that any question can draw ([Vacuum](Vacuum.lean) `flows`, `allows`). This holds in any number of dimensions, although the energy density itself has no lowest value. The reason is that the state is held fixed and only the questions vary.
 
 ### What is taken from textbooks
@@ -142,6 +142,23 @@ So the bare questions fix the order of the events and also the length of time be
 
 The proof of `shift` uses light in both accounts. Between two times at one place there is room for light to go to a second place and back. The two accounts agree on what light can reach, so they agree on the time that this takes.
 
+## Which question is the same question later
+
+All this compares the same question on two occasions. Which question on one occasion is the same as which one on another occasion? Nature does not say so. Up to here the question was for the value of the field at the same place. One can choose otherwise.
+
+- **The unit of the field.** One may multiply the field by any positive factor $f$ that changes smoothly with the time and the place, and always ask for the value of $f\varphi$.
+- **The places.** One may name the places by observers who move, and ask every one of them for the value of the field where they are when the moment comes.
+
+> **What is later does not depend on the unit** ([Named](Named.lean) `scaled`, `order`). The questions about $f\varphi$ have all that the theorems on waves use. So the occasions have the same order as before, and the same spacetime is the only account ([Named](Named.lean) `accounts`).
+
+> **It does not depend on the places** ([Observers](Observers.lean) `clocks`, `crosses`, `order`). Let no observer be faster than light, and let there be one at every place at all times. Then every observer meets every moment, and all of them agree on which moment is later. The questions with the names of the observers put the occasions in the same order as before.
+
+> **Not faster than light** ([Observers](Observers.lean) `drift`). Let the names of the places move at the speed $v$. The energy that a question adds at a place is not negative for all waves if and only if $v$ is at most the speed of light.
+
+So one need not say that observers are slower than light. If the names of the places move faster, the energy that a question adds takes negative values, and then the questions give no order of time.
+
+The questions about the change of the field can be chosen freely as well. For every factor there is a choice for which the energy that a question adds is a sum of squares ([Named](Named.lean) `squares`, `partner`). What does depend on the choice is whether the states have a motion that goes with the time ([Named](Named.lean) `moves`). The [closed universe with a big bang](BANG.md#which-question-is-the-same-question-later) is an example.
+
 ## Two particles
 
 This example is by hand. Two places have one particle each, with the energies $h_1=p_1^2$ and $h_2=p_2^2+f(x_1,x_2)$, where $f\ge0$ is smooth and bounded. The two energies do not commute. Let the clocks go on by first moving the second particle by $T_2$ and then the first one by $T_1$. The questions are whether the pair is in one of some given smooth states. For clocks with the rates $N_1$ and $N_2$ the energy has a lowest value exactly if both rates are not negative, because a momentum can be as large as one likes and $f$ is bounded. So `clocks` applies, and the bare questions tell that there are two places and how the times at each of them follow each other.
@@ -163,6 +180,7 @@ The field is still built with a space in mind, because someone who knows the spa
 - **Units need a mass.** From the order alone, the time at each event can be measured in any unit. `lasts` removes this for a field with a mass, in universes with the light of flat space, if both accounts ask for the value of the field with the same weights on the places. The field without mass on a line does not have lengths of its own: it looks the same after the left-moving and the right-moving rays are renamed in any smooth way.
 - **General curved spacetimes.** The theorem `same` holds for every spacetime whose moments have the listed properties. That they have them is proven for universes that stay as they are or expand evenly. For others it is expected and not proven.
 - **All moments.** The set has an occasion for every smooth moment, or for enough of them to come near to all.
+- **Other choices of the same question** are not covered, for example ones that mix places far from each other. For the names given by observers it is assumed that what they find has the same textbook facts as the field.
 - **The questions and the energies are an input**, as in the rest of the study.
 
 ## Prior work
@@ -210,8 +228,11 @@ No paper found gets a spacetime from the order of its moments alone, or from que
 | [Beams.lean](Beams.lean) | The quantum field without mass on a line, and its only spacetime. Four. |
 | [Drawn.lean](Drawn.lean) | The order from the energy that questions add, without motions of the states. Four. |
 | [Vacuum.lean](Vacuum.lean) | A field near its vacuum allows to go on: no question draws energy without limit. Two. |
-| [Ripples.lean](Ripples.lean) | A free field in any space fits only its own spacetime. Six. |
+| [Advance.lean](Advance.lean) | For any family of moments: if no question draws energy without limit, no place goes back in time. Four. |
+| [Ripples.lean](Ripples.lean) | A free field in any space fits only its own spacetime. Three. |
 | [Soft.lean](Soft.lean) | Smooth moments come near to all moments, in flat space with any number of dimensions. Three. |
 | [Tally.lean](Tally.lean) | A mass ticks equally often in all accounts. Three. |
 | [Plain.lean](Plain.lean) | The free field in flat space: its spacetime, and how long it takes. Three. |
+| [Named.lean](Named.lean) | Another unit for the field at each time: the order of time stays the same, and at most one unit allows a motion of the states. Six. |
+| [Observers.lean](Observers.lean) | Places that are named by moving observers: the order of time stays the same, and the names cannot be faster than light. Four. |
 | [waves.py](waves.py) | The energy that a wave carries through a curved moment, in exact arithmetic. |
