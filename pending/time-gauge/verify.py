@@ -230,6 +230,19 @@ EXPECTED = {
     "direct/Falling.lean": 3,
     "direct/Abating.lean": 4,
     "direct/Together.lean": 4,
+    "questions/Overlap.lean": 6,
+    "questions/Linked.lean": 3,
+    "questions/Price.lean": 4,
+    "questions/Solutions.lean": 3,
+    "questions/Lowest.lean": 3,
+    "direct/Root.lean": 4,
+    "questions/Division.lean": 4,
+    "questions/Moved.lean": 4,
+    "questions/Built.lean": 4,
+    "questions/Ruler.lean": 5,
+    "questions/Needed.lean": 2,
+    "questions/Arises.lean": 3,
+    "questions/Possible.lean": 2,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -408,6 +421,16 @@ IMPORTS = {
     "direct/Falling.lean": ("direct/Sinks.lean",),
     "direct/Abating.lean": ("direct/Steep.lean", "direct/Falling.lean"),
     "direct/Together.lean": ("direct/Abating.lean",),
+    "questions/Linked.lean": ("questions/Overlap.lean",),
+    "questions/Price.lean": ("questions/Overlap.lean",),
+    "questions/Solutions.lean": ("questions/Overlap.lean",),
+    "direct/Root.lean": ("direct/Sinks.lean", "unlimited/Budget.lean"),
+    "questions/Division.lean": ("questions/Overlap.lean",),
+    "questions/Moved.lean": ("questions/Overlap.lean", "questions/Division.lean"),
+    "questions/Built.lean": ("questions/Overlap.lean", "questions/Division.lean"),
+    "questions/Needed.lean": ("questions/Overlap.lean",),
+    "questions/Arises.lean": ("questions/Overlap.lean", "questions/Division.lean", "questions/Built.lean", "questions/Moved.lean", "questions/Ruler.lean"),
+    "questions/Possible.lean": ("questions/Overlap.lean", "questions/Division.lean", "questions/Built.lean", "questions/Moved.lean", "questions/Ruler.lean", "questions/Arises.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
