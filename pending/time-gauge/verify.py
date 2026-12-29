@@ -673,6 +673,21 @@ EXPECTED = {
     "gravity/HJSqueezeLaw.lean": 7,
     "gravity/HJSqueezeTower.lean": 11,
     "gravity/HJSqueezeFlow.lean": 9,
+    "gravity/HJWeakModes.lean": 5,
+    "gravity/HJProbe.lean": 5,
+    "gravity/HJNonclosable.lean": 4,
+    "gravity/HJPointwise.lean": 5,
+    "gravity/HJDirectional.lean": 6,
+    "gravity/HJJetLimits.lean": 5,
+    "gravity/HJJetProbe.lean": 6,
+    "gravity/HJMeasureBounds.lean": 2,
+    "gravity/HJSampling.lean": 5,
+    "gravity/HJMeasure.lean": 7,
+    "gravity/HJMeasurePoly.lean": 2,
+    "gravity/HJMeasureWeighted.lean": 4,
+    "gravity/HJJetHilbert.lean": 4,
+    "gravity/HJJetPolynomial.lean": 4,
+    "gravity/HJCounterterm.lean": 6,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1268,6 +1283,21 @@ IMPORTS = {
     "gravity/HJSqueezeLaw.lean": ("gravity/HJSqueezeBoxes.lean",),
     "gravity/HJSqueezeTower.lean": ("gravity/HJSqueezeLaw.lean",),
     "gravity/HJSqueezeFlow.lean": ("gravity/HJSqueezeTower.lean", "gravity/HJObservation.lean"),
+    "gravity/HJWeakModes.lean": ("gravity/HJModes.lean", "gravity/HJTilt.lean"),
+    "gravity/HJProbe.lean": ("gravity/HJWeakModes.lean",),
+    "gravity/HJNonclosable.lean": ("gravity/HJProbe.lean",),
+    "gravity/HJPointwise.lean": ("gravity/HJNonclosable.lean", "gravity/ADMLinearLapse.lean"),
+    "gravity/HJDirectional.lean": ("gravity/HJWaveJets.lean", "gravity/HJPointwise.lean"),
+    "gravity/HJJetLimits.lean": ("gravity/HJDirectional.lean",),
+    "gravity/HJJetProbe.lean": ("gravity/HJJetLimits.lean",),
+    "gravity/HJMeasureBounds.lean": ("gravity/HJPointwise.lean",),
+    "gravity/HJSampling.lean": ("gravity/HJPointwise.lean",),
+    "gravity/HJMeasure.lean": ("gravity/HJMeasureBounds.lean", "gravity/HJSampling.lean"),
+    "gravity/HJMeasurePoly.lean": ("gravity/HJMeasure.lean",),
+    "gravity/HJMeasureWeighted.lean": ("gravity/HJMeasurePoly.lean",),
+    "gravity/HJJetHilbert.lean": ("gravity/HJJetProbe.lean", "gravity/HJMeasureWeighted.lean"),
+    "gravity/HJJetPolynomial.lean": ("gravity/HJJetHilbert.lean", "gravity/ADMPositiveWave.lean"),
+    "gravity/HJCounterterm.lean": ("gravity/HJJetPolynomial.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
