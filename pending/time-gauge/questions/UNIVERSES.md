@@ -13,6 +13,7 @@
 | The same with heavy fields that act on each other, and with fermions | the same | for ever | [Contents](Contents.lean) `emerges`, [Particles](Particles.lean) `emerges` |
 | Positive cosmological constant, expanding evenly, with light and charged matter as quantum fields that act on each other, all waves of light included | the same | for ever | [Coupled](Coupled.lean) `fields`, `charged` |
 | Flat, without a cosmological constant, with matter at rest, all waves of light and fields without mass, at different rates in different directions | the same | for ever | [Slowing](Slowing.lean) `emerges`, `light` |
+| Any finite number of places or regions that do not act on each other, each with its own constraint, all of them satisfied at once | steps in proportion to the volume, or clocks that are carried along; each place at its own rate | for ever | [Separated](Separated.lean) `mixmaster`, [Regions](Regions.lean) `filled` |
 | One constraint at every point of space, any matter | steps in proportion to the volume at the place, at suitable rates | for ever | [Everywhere](Everywhere.lean) `time`, `slicings` |
 | The vacuum of special relativity, beside a horizon | time of someone with constant acceleration | for ever | [Horizon](Horizon.lean) `vacuum` |
 | Closed, with light and fields that move like light | clocks made of light | exactly one life of the universe | [Lifetime](Lifetime.lean) `lifetime`; with all waves of light, [Shining](Shining.lean) `light` |
@@ -88,6 +89,22 @@ With $\Lambda>0$ the universe grows faster and faster, and all that disturbs a s
 
 The error of the state that is followed falls as the time to the power $-4/3$ (`falls`), so all of it together stays finite. This is just enough. Three things are not covered without $\Lambda$, because what they add does not thin out fast enough: curved space, a rest mass that depends on a field without mass, and the action of light on charged matter.
 
+## Every place with its own constraint
+
+So far only the sum of all constraints was used. General relativity asks for more: the energy has to be zero at every single place, and the clocks at each place may run at any rate. For places that do not act on each other all of this can be done.
+
+There are two cases where places stop acting on each other. Close to a beginning or an end of time, or where gravity is very strong, the slopes from place to place are expected to matter less and less. Dropping them gives the strong-coupling limit of general relativity, in which the constraints of different places commute. And in a universe with $\Lambda>0$, regions that are far apart lose sight of each other for ever.
+
+> **One state obeys all constraints.** Take any finite number of clocks, one at each place, which can be set forward separately without any of them changing what another one does. Let there be states of length one on which the energies of all places are as small as one likes. Then there is a state that no clock changes. If places with the same laws are exchanged, it does not change either ([Eachplace](Eachplace.lean) `exists_state`).
+
+> **Time at every place.** Let each place have its own space of states, with an energy operator that leaves some state running away for ever. In every state of the universe that obeys all constraints, almost every question tells time and law, for ever, however the clocks of the places run, as long as one of them runs. This holds for any finite number of choices of the rates at once, and any two questions share one time in each ([Separated](Separated.lean) `emerges`).
+
+This covers a Mixmaster universe at every place, with its own curvature, field and cosmological constant ([Separated](Separated.lean) `mixmaster`). It also covers regions with everything in `Particles`: places inside a region that act on each other, heavy fields and fermions ([Regions](Regions.lean) `filled`). There is exactly one family of clocks for given energy operators of the places (`exists_places`, `only_one`), and the product of the spaces of states exists ([Room](Room.lean) `exists_product`).
+
+That time at one place is not enough by itself needs a proof. The states of two places could each pick up a number while they move, and the two numbers could cancel. The proof shows that a place that comes back up to a number also comes back without it (`returns`).
+
+The exchange of places is what is left here of the constraint that says that moving the points of space changes nothing. With slopes between the places the constraints no longer commute, and the theorem does not apply.
+
 ## One constraint at every point of space
 
 In general relativity there is not one constraint but one at every point. One may let the clocks at the point $p$ run at any rate $N(p)$, and the state must not change for any choice of $N$. The symmetries that move the points of space carry the constraint with $N$ to the one with the moved $N$. This alone gives a result. Nothing has to be known about the matter or the number of points.
@@ -160,7 +177,7 @@ So in this model the time that comes out of the questions lasts from the beginni
 - **The clocks decide.** A closed universe has separate energies with clocks made of light, and so time for a while. With steps in proportion to the volume a closed universe has time for ever (`even`), because then the beginning and the end lie infinitely far away. Multiplying the constraint by a function keeps the classical solutions, but gives another energy operator, other questions $E_t$ and another time. No choice is preferred here.
 - **The question and the energy operator are inputs.** What the first study says about this holds here too. The results say what almost every question sees. They do not say which question is ours.
 - **The time $t$ is not seen by the state.** The motion $e^{-iHt}$ does nothing to a state with $H\Psi=0$. This is often taken to mean that $t$ has no physical content. Here $t$ labels a family of questions, and the content is in the relations between them: how much they differ and how the rest changes from one to the next. Whoever does not accept questions that do not commute with $H$ as physical will not accept the result either.
-- **Finitely many places or an even expansion, one constraint.** The universes with a positive cosmological constant have a finite number of places, or their space is continuous and expands evenly. Then the size reacts to the total energy only, and the gravity between single charges is left out. In both cases only the sum of the constraints is used. What happens when the places are taken closer and closer together is not shown. The theorem for one constraint at every point has no such limit, but it assumes that the constraints and the symmetries of space exist as operators. For full quantum gravity nobody has shown this. It also shows that a state exists for one constraint only. A state that obeys all of them is an assumption.
+- **Finitely many places or an even expansion.** The universes with a positive cosmological constant have a finite number of places, or their space is continuous and expands evenly. Then the size reacts to the total energy only, and the gravity between single charges is left out. For places that act on each other only the sum of the constraints is used. For places that do not, all constraints hold. What happens when the places are taken closer and closer together is not shown. The theorem for one constraint at every point has no such limit, but it assumes that the constraints and the symmetries of space exist as operators. For full quantum gravity nobody has shown this. It also shows that a state exists for one constraint only. A state that obeys all of them is an assumption.
 - **Left out.** For heavy fields with a direction the part of the equations with the slope of the time component is left out, and the gauge symmetry of their forces is not imposed. For light and charges one can solve the gauge condition first and keep only the two directions across each wave.
 - **Short waves of matter.** For charged matter as a quantum field the number of its states of motion is finite. For light it is infinite.
 - **Light fields.** A field with a mass that is not zero and lies below the bound is not covered. Fields without mass are covered.
@@ -177,6 +194,7 @@ The parts of these proofs are well known, and so are most of the universes. The 
 | Source | What it has | Relation |
 |---|---|---|
 | Marolf 1994, [arXiv:gr-qc/9409049](https://arxiv.org/abs/gr-qc/9409049), [arXiv:gr-qc/9404053](https://arxiv.org/abs/gr-qc/9404053) | The constraint of Bianchi IX as an operator, with a continuous spectrum at zero found by an approximation. Observables, and the recollapse. | The same universe. The energies are studied, but not what bare questions tell. |
+| Pilati 1982, [DOI](https://doi.org/10.1103/physrevd.26.2645), and 1983, [DOI](https://doi.org/10.1103/physrevd.28.729); Henneaux, Pilati and Teitelboim 1982, [DOI](https://doi.org/10.1016/0370-2693(82)91019-x); Francisco and Pilati 1985, [DOI](https://doi.org/10.1103/physrevd.31.241); Klauder 2020, [DOI](https://doi.org/10.4236/jhepgc.2020.64044) | Quantum gravity at strong coupling, where each point of space evolves by itself, and its use near the beginning of the universe. | **The nearest work for places that do not act on each other.** The model is theirs, with all points of space. They solve for amplitudes. Nothing about questions that tell time is in the abstracts, which are all that was read of the first four. |
 | Higuchi and Wald 1994, [arXiv:gr-qc/9407038](https://arxiv.org/abs/gr-qc/9407038); Wald 1993, [arXiv:gr-qc/9305024](https://arxiv.org/abs/gr-qc/9305024) | A closed universe with the size as the time. The dynamics can depend on the slicing. | The time is chosen first there. |
 | Kleinschmidt, Koehn and Nicolai 2009, [arXiv:0907.3048](https://arxiv.org/abs/0907.3048); Lo Franco and Montani 2025, [arXiv:2504.00774](https://arxiv.org/abs/2504.00774) (preprint) | Waves near the beginning of a Mixmaster universe. | They study solutions there. This page does not (see the warning above). |
 | Ali, Hassan and Husain 2018, [arXiv:1807.03864](https://arxiv.org/abs/1807.03864) | A universe with dust and $\Lambda$ in the time of the dust is an oscillator, for $\Lambda>0$ an inverted one. | The simplest case of a universe with $\Lambda>0$ in the time of clocks that are carried along. |
@@ -195,6 +213,7 @@ No paper found says that almost every bare question tells time in the curved, fi
 
 ## What Lean does not cover
 
+- That places stop acting on each other near a beginning of time or far apart. `Separated` and `Regions` start from places that do not.
 - The step from general relativity to the constraints. They are written down as they stand in textbooks, in the variables named in the files.
 - That the constraints at all points and the symmetries of space exist as operators in a full theory. `Everywhere` takes them as given.
 - That the vacuum and the symmetries of special relativity exist for a theory with interactions. `Horizon` takes them as given and builds them for one particle.
@@ -215,6 +234,7 @@ No paper found says that almost every bare question tells time in the curved, fi
 | [Rescale.lean](Rescale.lean), [Tame.lean](Tame.lean), [Mass.lean](Mass.lean), [Heavy.lean](Heavy.lean), [Residue.lean](Residue.lean), [Extent.lean](Extent.lean), [Massive.lean](Massive.lean) | Heavy fields that come to rest in a growing universe. Three, two, four, two, three, four, four. |
 | [Laden.lean](Laden.lean), [Contents.lean](Contents.lean) | Heavy fields that act on each other. Two, three. |
 | [Fermions.lean](Fermions.lean), [Particles.lean](Particles.lean) | Fermions. Six, four. |
+| [Eachplace.lean](Eachplace.lean), [Separated.lean](Separated.lean), [Regions.lean](Regions.lean), [Room.lean](Room.lean) | Every place with its own constraint. Five, eight, two, one. |
 | [Stretched.lean](Stretched.lean), [Everywhere.lean](Everywhere.lean), [Horizon.lean](Horizon.lean) | Time from a stretch. One constraint at every point. The vacuum beside a horizon. Eight, nine, five. |
 | [Sectors.lean](Sectors.lean), [Coupled.lean](Coupled.lean) | Quantum fields with infinitely many waves, without and with an interaction. Four, six. |
 | [Tunes.lean](Tunes.lean), [HowLong.lean](HowLong.lean), [Duration.lean](Duration.lean), [Gaps.lean](Gaps.lean) | How long there is time. One, eight, five, three. |
