@@ -299,8 +299,8 @@ EXPECTED = {
     "questions/Suffices.lean": 11,
     "questions/Returns.lean": 8,
     "questions/Awhile.lean": 4,
-    "questions/Jointly.lean": 2,
-    "questions/Criterion.lean": 1,
+    "questions/Jointly.lean": 3,
+    "questions/Criterion.lean": 3,
     "questions/AllOrNone.lean": 5,
     "questions/Decided.lean": 6,
 }

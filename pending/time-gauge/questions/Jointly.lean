@@ -62,6 +62,44 @@ theorem pairs (dense : DenseRange ι) (l : Leaves V ι) (ne : ψ ≠ 0) (k m : �
     rw [inner_smul_right, show ⟪a 0, b 0⟫_ℂ = 0 from z, mul_zero]
   exact (both.inter_of_isOpen_right de op).mono fun p hp => ⟨hp.1.1, hp.1.2, share w l hp.2⟩
 
+omit w in
+theorem number {A : ℝ → ℝ → ℝ} (even : ∀ t s, A t s = A (t - s) 0) {g : ℝ → ℝ} {a a' u u' : ℝ} (n : u ≠ u') (h : ∀ t s, A t s = g (a + u * t - (a' + u' * s))) (x : ℝ) : A x 0 = A 0 0 := by
+  -- Both sides are moved along together until the right side has the value it has for `x = 0`.
+  have e := h (x + -(u * x) / (u - u')) (-(u * x) / (u - u'))
+  rw [even, add_sub_cancel_right] at e
+  rw [e, h 0 0]
+  congr 1
+  have : u - u' ≠ 0 := sub_ne_zero.mpr n
+  field_simp
+  ring
+
+/-- **When do two questions share one time?** Let both not come back. They share one time if and only if the size of the product of a reading of the one and a reading of the other is not the same for all readings. -/
+theorem exactly {k m : ℕ} {c : Fin k → D} {c' : Fin m → D} (f : Far V ι c) (f' : Far V ι c') : OneTime V ι c c' ↔ ∃ x, ‖asked V ι c x ∘L asked V ι c' 0‖ ≠ ‖asked V ι c 0 ∘L asked V ι c' 0‖ := by
+  have even := Common.mixed w c c'
+  refine ⟨fun o => ?_, fun ⟨x, hx⟩ R R' t s bt bs κ κ' t' s' g ft fs hg => ?_⟩
+  · by_contra n
+    push_neg at n
+    -- If nothing depends on the readings, one of the two times can be turned round.
+    obtain ⟨⟨κ, h⟩, -⟩ := untold w f (Function.bijective_id (α := ℝ)) (Q := fun r => asked V ι c r) fun _ => rfl
+    obtain ⟨⟨κ', h'⟩, -⟩ := untold w f' (Function.bijective_id (α := ℝ)) (Q := fun r => asked V ι c' r) fun _ => rfl
+    obtain ⟨a, a', u, -, e, e'⟩ := o ℝ ℝ id id Function.bijective_id Function.bijective_id κ κ' id (fun r => -id r) (fun _ => ‖asked V ι c 0 ∘L asked V ι c' 0‖) h h'.flip fun r r' => by rw [even, n]
+    have h₀ := e 0; have h₁ := e 1; have h₂ := e' 0; have h₃ := e' 1
+    simp only [id] at h₀ h₁ h₂ h₃
+    linarith
+  · obtain ⟨-, un⟩ := untold w f bt (Q := fun r => asked V ι c (t r)) fun _ => rfl
+    obtain ⟨-, un'⟩ := untold w f' bs (Q := fun r => asked V ι c' (s r)) fun _ => rfl
+    obtain ⟨a, u, u0, e⟩ := un κ t' ft
+    obtain ⟨a', u', -, e'⟩ := un' κ' s' fs
+    obtain ⟨r, hr⟩ := bt.2.hasRightInverse
+    obtain ⟨q, hq⟩ := bs.2.hasRightInverse
+    have all : ∀ x y, ‖asked V ι c x ∘L asked V ι c' y‖ = g (a + u * x - (a' + u' * y)) := fun x y => by
+      have := hg (r x) (q y)
+      rwa [e, e', hr, hq] at this
+    by_cases n : u = u'
+    · exact ⟨a, a', u, u0, e, by rw [n]; exact e'⟩
+    · exact absurd (number (A := fun x y => ‖asked V ι c x ∘L asked V ι c' y‖) even n all x) hx
+
 #print axioms share
+#print axioms exactly
 #print axioms pairs
 end Jointly
