@@ -627,6 +627,21 @@ EXPECTED = {
     "gravity/HJUVRotation.lean": 4,
     "gravity/HJUVSample.lean": 4,
     "gravity/HJUVSelection.lean": 7,
+    "gravity/HJRescale.lean": 3,
+    "gravity/HJHomogeneous.lean": 5,
+    "gravity/HJScalePhase.lean": 4,
+    "gravity/HJFlowGraph.lean": 7,
+    "gravity/HJHamilton.lean": 2,
+    "gravity/HJScaleWave.lean": 4,
+    "gravity/HJOrbit.lean": 7,
+    "gravity/HJCharacteristic.lean": 5,
+    "gravity/HJQuadraticLimit.lean": 1,
+    "gravity/HJMovingLimit.lean": 5,
+    "gravity/HJTensorKinetic.lean": 9,
+    "gravity/HJTensorQuadratic.lean": 8,
+    "gravity/HJTensorSymbol.lean": 6,
+    "gravity/HJCoMoving.lean": 3,
+    "gravity/HJScaleTest.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1179,6 +1194,20 @@ IMPORTS = {
     "gravity/HJUVRotation.lean": ("gravity/HJRiccatiBoundary.lean",),
     "gravity/HJUVSample.lean": ("gravity/HJUVRotation.lean",),
     "gravity/HJUVSelection.lean": ("gravity/HJUVSample.lean",),
+    "gravity/HJRescale.lean": ("gravity/HJPhase.lean", "gravity/HJHessian.lean"),
+    "gravity/HJHomogeneous.lean": ("gravity/HJRescale.lean",),
+    "gravity/HJScalePhase.lean": ("gravity/HJHomogeneous.lean", "gravity/HJLinearResponse.lean"),
+    "gravity/HJFlowGraph.lean": ("gravity/HJScalePhase.lean", "gravity/HJWaveJets.lean"),
+    "gravity/HJHamilton.lean": ("gravity/HJFlowGraph.lean",),
+    "gravity/HJScaleWave.lean": ("gravity/HJScalePhase.lean", "gravity/HJObstruction.lean"),
+    "gravity/HJOrbit.lean": ("gravity/HJHamilton.lean", "gravity/HJScaleWave.lean"),
+    "gravity/HJCharacteristic.lean": ("gravity/HJHomogeneous.lean",),
+    "gravity/HJMovingLimit.lean": ("gravity/HJCharacteristic.lean", "gravity/HJQuadraticLimit.lean"),
+    "gravity/HJTensorKinetic.lean": ("gravity/HJCharacteristic.lean", "gravity/HJTensorTest.lean"),
+    "gravity/HJTensorQuadratic.lean": ("gravity/HJTensorKinetic.lean",),
+    "gravity/HJTensorSymbol.lean": ("gravity/HJMovingLimit.lean", "gravity/HJTensorQuadratic.lean"),
+    "gravity/HJCoMoving.lean": ("gravity/HJOrbit.lean", "gravity/HJTensorSymbol.lean"),
+    "gravity/HJScaleTest.lean": ("gravity/HJScaleWave.lean", "gravity/HJTensorTest.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
