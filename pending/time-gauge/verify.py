@@ -215,6 +215,14 @@ EXPECTED = {
     "unlimited/Gravitons.lean": 3,
     "unlimited/Relic.lean": 2,
     "unlimited/Readout.lean": 4,
+    "direct/Sinks.lean": 4,
+    "direct/Beside.lean": 5,
+    "direct/Upheld.lean": 4,
+    "direct/Linear.lean": 3,
+    "direct/Paired.lean": 7,
+    "direct/York.lean": 4,
+    "direct/Positive.lean": 3,
+    "direct/Einstein.lean": 2,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -381,6 +389,11 @@ IMPORTS = {
     "unlimited/Gravitons.lean": ("unlimited/Limitless.lean", "unlimited/Oscillator.lean", "unlimited/Amplitude.lean"),
     "unlimited/Relic.lean": ("unlimited/Gravitons.lean",),
     "unlimited/Readout.lean": ("unlimited/Relic.lean",),
+    "direct/Beside.lean": ("direct/Sinks.lean",),
+    "direct/Upheld.lean": ("direct/Beside.lean",),
+    "direct/Paired.lean": ("direct/Upheld.lean", "direct/Linear.lean"),
+    "direct/Positive.lean": ("direct/Paired.lean",),
+    "direct/Einstein.lean": ("direct/York.lean", "direct/Positive.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

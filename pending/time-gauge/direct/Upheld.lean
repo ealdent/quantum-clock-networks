@@ -1,0 +1,136 @@
+import Beside
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+/- How far a solution of the equation without time can move away from Schrödinger's equation over all later volumes. -/
+namespace Upheld
+open Complex Set Sinks Beside
+open scoped InnerProductSpace
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] {K K' : ℝ → E →L[ℂ] E} {q M a κ : ℝ} {g f ψ : ℝ → E}
+
+/-- The shrinking part obeys the same equation with the sign of the pace turned round. -/
+theorem turned (t : Timeless K κ a g f) : Timeless K (-κ) a f g :=
+  ⟨fun v hv => (t.shrink v hv).congr_deriv (by rw [add_comm (f v) (g v)]; push_cast; module), fun v hv => (t.grow v hv).congr_deriv (by rw [add_comm (f v) (g v)]; push_cast; module)⟩
+
+/-- What is there at one volume bounds what is there at every later one. -/
+theorem bounded (h : Holds K K' q M a) (t : Timeless K κ a g f) {v w : ℝ} (hv : a ≤ v) (vw : v ≤ w) :
+    ‖g w‖ ^ 2 + ‖f w‖ ^ 2 ≤ (1 + M) * (‖g v‖ ^ 2 + ‖f v‖ ^ 2) := by
+  have s := sinks h t (mem_Ici.mpr hv) (mem_Ici.mpr (hv.trans vw)) vw
+  have p := h.pos w (hv.trans vw) (g w + f w)
+  have e := heat_le h hv (g v + f v)
+  have T : top q M a v ≤ M := by
+    have : (a / v) ^ q ≤ 1 := Real.rpow_le_one (div_nonneg h.a0.le (h.a0.le.trans hv)) (div_le_one_of_le₀ hv (h.a0.le.trans hv)) (by linarith [h.q0])
+    have := h.M0
+    unfold top; nlinarith
+  have n : ‖g v + f v‖ ^ 2 ≤ 2 * (‖g v‖ ^ 2 + ‖f v‖ ^ 2) := by
+    have := pow_le_pow_left₀ (norm_nonneg _) (norm_add_le (g v) (f v)) 2
+    nlinarith [sq_nonneg (‖g v‖ - ‖f v‖)]
+  have : top q M a v * ‖g v + f v‖ ^ 2 ≤ M * (2 * (‖g v‖ ^ 2 + ‖f v‖ ^ 2)) := by have := h.M0; gcongr
+  simp only at s
+  linarith
+
+/-- The number that says how far the growing part can be from Schrödinger's equation, if the two agree at the volume `S`. -/
+noncomputable def gap (q M a κ S : ℝ) : ℝ := (1 / 4 * (M * a ^ q) * S ^ (-q) + |κ| * (1 + M) * ((M * a ^ q) ^ 2 / (2 * q - 1)) * S ^ (1 - 2 * q))
+
+theorem gap_nonneg (h : Holds K K' q M a) {S : ℝ} (hS : a ≤ S) : 0 ≤ gap q M a κ S := by
+  have := h.a0; have := h.M0; have := h.q0
+  have s0 := h.a0.trans_le hS
+  have : 0 < 2 * q - 1 := by linarith
+  unfold gap; positivity
+
+/-- **Lasting validity.** If a solution of the equation without time and a solution of Schrödinger's equation agree at the volume `S`, then they stay as close as `gap` at every later volume. -/
+theorem stay (h : Holds K K' q M a) (t : Timeless K κ a g f) (hψ : Lives K κ a ψ) {S v : ℝ} (hS : a ≤ S) (Sv : S ≤ v) (e : ψ S = g S) :
+    ‖g v - ψ v‖ ^ 2 ≤ gap q M a κ S * (‖g S‖ ^ 2 + ‖f S‖ ^ 2) := by
+  have S0 := h.a0.trans_le hS
+  have v0 := S0.trans_le Sv
+  have q1 : 0 < 2 * q - 1 := by linarith [h.q0]
+  set N := ‖g S‖ ^ 2 + ‖f S‖ ^ 2 with hN
+  have N0 : 0 ≤ N := by positivity
+  set c := |κ| / 4 * (4 * (1 + M) * N) with hc
+  have M0 := h.M0
+  have c0 : 0 ≤ c := by positivity
+  let Φ : ℝ → ℝ := fun v => ‖g v - ψ v‖ ^ 2 + 1 / 4 * (⟪g v - ψ v + f v, K v (g v - ψ v + f v)⟫_ℂ).re
+  let Z : ℝ → ℝ := fun t => -(M * a ^ q) ^ 2 / (2 * q - 1) * t ^ (1 - 2 * q)
+  have d : ∀ u ∈ Icc S v, HasDerivAt (fun u => Φ u - c * Z u) (1 / 4 * (⟪g u - ψ u + f u, K' u (g u - ψ u + f u)⟫_ℂ).re + κ / 4 * (⟪K u (ψ u), K u (g u + f u)⟫_ℂ).im - c * top q M a u ^ 2) u := fun u hu =>
+    (apart_rate h t hψ (hS.trans hu.1)).sub ((adds h (hS.trans hu.1)).const_mul c)
+  have anti : AntitoneOn (fun u => Φ u - c * Z u) (Icc S v) := by
+    refine antitoneOn_of_deriv_nonpos (convex_Icc S v) (fun u hu => (d u hu).continuousAt.continuousWithinAt) (fun u hu => (d u (interior_subset hu)).differentiableAt.differentiableWithinAt) fun u hu => ?_
+    have hu := interior_subset hu
+    have au := hS.trans hu.1
+    rw [(d u hu).deriv]
+    have k1 := h.falls u au (g u - ψ u + f u)
+    have k2 := mul_nonneg (div_nonneg (by linarith : 0 ≤ q) (h.a0.le.trans au)) (h.pos u au (g u - ψ u + f u))
+    have T0 := top_pos h au
+    have b := bounded h t hS hu.1
+    have n1 : ‖ψ u‖ ^ 2 ≤ (1 + M) * N := by
+      rw [steady h hψ au hS, e]
+      have : 0 ≤ ‖f S‖ ^ 2 := by positivity
+      nlinarith
+    have n2 : ‖g u + f u‖ ^ 2 ≤ 4 * ((1 + M) * N) := by
+      have := pow_le_pow_left₀ (norm_nonneg _) (norm_add_le (g u) (f u)) 2
+      nlinarith [sq_nonneg (‖g u‖ - ‖f u‖), mul_nonneg (by linarith : 0 ≤ 1 + M) N0]
+    have n3 : ‖ψ u‖ * ‖g u + f u‖ ≤ 4 * (1 + M) * N := by
+      nlinarith [sq_nonneg (2 * ‖ψ u‖ - ‖g u + f u‖), mul_nonneg (by linarith : 0 ≤ 1 + M) N0]
+    have k3 : κ / 4 * (⟪K u (ψ u), K u (g u + f u)⟫_ℂ).im ≤ c * top q M a u ^ 2 := by
+      calc _ ≤ |κ / 4 * (⟪K u (ψ u), K u (g u + f u)⟫_ℂ).im| := le_abs_self _
+        _ = |κ| / 4 * |(⟪K u (ψ u), K u (g u + f u)⟫_ℂ).im| := by rw [abs_mul, abs_div]; norm_num
+        _ ≤ |κ| / 4 * (‖K u (ψ u)‖ * ‖K u (g u + f u)‖) := by gcongr; exact (abs_im_le_norm _).trans (norm_inner_le_norm _ _)
+        _ ≤ |κ| / 4 * ((top q M a u * ‖ψ u‖) * (top q M a u * ‖g u + f u‖)) := by gcongr <;> exact act_le h au _
+        _ = |κ| / 4 * (‖ψ u‖ * ‖g u + f u‖) * top q M a u ^ 2 := by ring
+        _ ≤ _ := by rw [hc]; gcongr
+    linarith
+  have key := anti (left_mem_Icc.mpr Sv) (right_mem_Icc.mpr Sv) Sv
+  have start : Φ S ≤ 1 / 4 * (M * a ^ q) * S ^ (-q) * N := by
+    have := heat_le h hS (f S)
+    rw [top_eq h hS] at this
+    have p : 0 ≤ M * a ^ q * S ^ (-q) := by have := h.a0; positivity
+    have : M * a ^ q * S ^ (-q) * ‖f S‖ ^ 2 ≤ M * a ^ q * S ^ (-q) * N := by gcongr; rw [hN]; linarith [sq_nonneg ‖g S‖]
+    simp only [Φ, e, sub_self, norm_zero, zero_add]
+    norm_num
+    linarith
+  have fin : ‖g v - ψ v‖ ^ 2 ≤ Φ v := by
+    have := h.pos v (hS.trans Sv) (g v - ψ v + f v)
+    simp only [Φ]; linarith
+  have z : c * Z v - c * Z S ≤ |κ| * (1 + M) * ((M * a ^ q) ^ 2 / (2 * q - 1)) * S ^ (1 - 2 * q) * N := by
+    have : 0 ≤ c * ((M * a ^ q) ^ 2 / (2 * q - 1) * v ^ (1 - 2 * q)) := by have := h.a0; positivity
+    have e1 : c * Z v = -(c * ((M * a ^ q) ^ 2 / (2 * q - 1) * v ^ (1 - 2 * q))) := by simp only [Z]; ring
+    have e2 : c * Z S = -(|κ| * (1 + M) * ((M * a ^ q) ^ 2 / (2 * q - 1)) * S ^ (1 - 2 * q) * N) := by simp only [Z, hc]; ring
+    rw [e1, e2]; linarith
+  have : gap q M a κ S * N = 1 / 4 * (M * a ^ q) * S ^ (-q) * N + |κ| * (1 + M) * ((M * a ^ q) ^ 2 / (2 * q - 1)) * S ^ (1 - 2 * q) * N := by rw [gap]; ring
+  simp only at key
+  linarith
+
+/-- The bound goes to zero when the volume grows. -/
+theorem gap_fades (h : Holds K K' q M a) : Filter.Tendsto (gap q M a κ) Filter.atTop (nhds 0) := by
+  have q0 := h.q0
+  have t1 := (tendsto_rpow_neg_atTop (by linarith : 0 < q)).const_mul (1 / 4 * (M * a ^ q))
+  have t2 := (tendsto_rpow_neg_atTop (by linarith : 0 < 2 * q - 1)).const_mul (|κ| * (1 + M) * ((M * a ^ q) ^ 2 / (2 * q - 1)))
+  have := t1.add t2
+  simp only [mul_zero, add_zero, neg_sub] at this
+  exact this
+
+theorem gap_falls (h : Holds K K' q M a) {S T : ℝ} (hS : a ≤ S) (ST : S ≤ T) : gap q M a κ T ≤ gap q M a κ S := by
+  have := h.a0; have := h.M0; have q0 := h.q0
+  have S0 := h.a0.trans_le hS
+  have : 0 < 2 * q - 1 := by linarith
+  have r1 := Real.rpow_le_rpow_of_nonpos S0 ST (by linarith : -q ≤ 0)
+  have r2 := Real.rpow_le_rpow_of_nonpos S0 ST (by linarith : 1 - 2 * q ≤ 0)
+  unfold gap; gcongr
+
+/-- What two solutions of the equation without time share does not change. -/
+theorem shared (h : Holds K K' q M a) (t : Timeless K κ a g f) {g₂ f₂ : ℝ → E} (t₂ : Timeless K κ a g₂ f₂) {v : ℝ} (hv : a ≤ v) :
+    ⟪g v, g₂ v⟫_ℂ - ⟪f v, f₂ v⟫_ℂ = ⟪g a, g₂ a⟫_ℂ - ⟪f a, f₂ a⟫_ℂ := by
+  have d : ∀ u, a ≤ u → HasDerivAt (fun u => ⟪g u, g₂ u⟫_ℂ - ⟪f u, f₂ u⟫_ℂ) 0 u := fun u hu => by
+    refine ((HasDerivAt.inner ℂ (t.grow u hu) (t₂.grow u hu)).sub (HasDerivAt.inner ℂ (t.shrink u hu) (t₂.shrink u hu))).congr_deriv ?_
+    have s := h.sym u hu
+    have r6 : (starRingEnd ℂ) (1 / 2 : ℂ) = 1 / 2 := by rw [show (1 / 2 : ℂ) = ((1 / 2 : ℝ) : ℂ) by norm_num, conj_ofReal]
+    simp only [map_add, inner_smul_right, inner_smul_left, inner_add_right, inner_add_left, map_neg, map_mul, conj_I, conj_ofReal, s, r6]
+    ring
+  exact constant_of_has_deriv_right_zero (a := a) (b := v) (fun u hu => (d u hu.1).continuousAt.continuousWithinAt) (fun u hu => (d u hu.1).hasDerivWithinAt) v (right_mem_Icc.mpr hv)
+
+end Upheld
+
+#print axioms Upheld.bounded
+#print axioms Upheld.stay
+#print axioms Upheld.gap_fades
+#print axioms Upheld.shared
