@@ -128,6 +128,8 @@ Relativity has many constraints and not one. A clock can be moved forward, sidew
 
 > **Clocks that do not act on the rest have no such trouble.** If loops of questions give back numbers, all routes agree ([Agrees](Agrees.lean) `loops`). If the clock acts on the rest, routes can differ. This happens in a universe with three states (`happens`).
 
+> **A slight interaction makes a slight difference.** Split the changes that leave the question into a part of the clock alone, of the sizes $a$ and $b$ for the two directions, and a part made by the interaction, of the sizes $a'$ and $b'$. Up to one phase, two routes to $(s,t)$ differ by at most $2(ab'+a'b+a'b')\lvert s\rvert\,\lvert t\rvert$ ([Slight](Slight.lean) `slight`, `routes`).
+
 > **Space-time symmetry of the rest.** Let any group $G$ of symmetries move the question, for instance the symmetries of flat space-time. The route never matters if and only if the rest itself carries the group: there is a representation of $G$ on the rest whose laws are the averaged energies. A clock's own part in $h$ is a number, so the natural statement is the one up to numbers, and it holds too ([Represent](Represent.lean) `carries`, `rays`). Then the rest has one state $\rho(g)u$ at each place $g$ of the group (`history`). For the group of special relativity this says that the rest is a relativistic quantum system.
 
 > **When does this happen?** Whenever the clock does not act on the rest, for any group. If the group acts on the clock and on the rest separately, the state that the questions carry along has the same name at every reading, up to a number that is the same for all states of the rest. The law of the rest is then the action of the group on it, and all routes with the same end agree up to a number ([Aloof](Aloof.lean) `named`, `alone`).
@@ -267,6 +269,7 @@ No paper found says that overlapping questions fix the clock, the rest and the l
 | [Almost.lean](Almost.lean), [Passes.lean](Passes.lean) | Which questions see change in a finite universe. Three, four. |
 | [Boundless.lean](Boundless.lean), [Typical.lean](Typical.lean), [Measured.lean](Measured.lean), [Occurs.lean](Occurs.lean) | Almost every question sees time in an infinite universe. Five, three, three, two. |
 | [Routes.lean](Routes.lean), [Agrees.lean](Agrees.lean), [Represent.lean](Represent.lean) | More than one direction of time. Eight, five, five. |
+| [Slight.lean](Slight.lean) | Routes for a clock that acts on the rest slightly. Three. |
 | [Aloof.lean](Aloof.lean) | Any group of symmetries and a clock that does not act on the rest. Two. |
 | [Solve.lean](Solve.lean), [Slices.lean](Slices.lean) | Laws that change in time. Any path of symmetries. Three, two. |
 | [Blurred.lean](Blurred.lean), [Carrier.lean](Carrier.lean), [Volume.lean](Volume.lean) | The volume of an expanding universe. Four, three, five. `Volume` uses files of the [direct study](../direct/README.md). |
