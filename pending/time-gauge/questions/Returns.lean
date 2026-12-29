@@ -146,6 +146,31 @@ theorem finite [FiniteDimensional ℂ J] (w : World V ι U H ψ) (c : Fin k → 
   have : ProperSpace J := FiniteDimensional.proper ℂ J
   none w (fun x => bounded fun t => ((V t).norm_map x).le) c bij κ t'
 
+/-- **An ideal clock has no time either.** Let "yes" at one reading exclude "yes" at every other reading. Then all questions differ equally from each other, and no time fits the differences. -/
+theorem ideal {R : Type*} {Q : R → J →L[ℂ] J} (exclude : ∀ a b, a ≠ b → Q a ∘L Q b = 0) (can : ∀ a, ∃ x, x ≠ 0 ∧ Q a x = x) (κ : ℝ) (t' : R → ℝ) : ¬Pace.Fits (fun a b => ‖Q a - Q b‖) κ t' := fun f => by
+  have far : ∀ a b, a ≠ b → 1 ≤ ‖Q a - Q b‖ := fun a b n => by
+    obtain ⟨x, x0, hx⟩ := can a
+    have z : Q b x = 0 := by rw [← hx]; exact DFunLike.congr_fun (exclude b a n.symm) x
+    have := (Q a - Q b).le_opNorm x
+    rw [ContinuousLinearMap.sub_apply, hx, z, sub_zero] at this
+    exact le_of_mul_le_mul_right (by rwa [one_mul]) (norm_pos_iff.mpr x0)
+  have k0 := f.pos
+  obtain ⟨δ, d, h⟩ := f.first 1 one_pos
+  let y := min (δ / 2) (1 / (2 * (κ + 1)))
+  have y0 : 0 < y := lt_min (half_pos d) (by positivity)
+  obtain ⟨a, ha⟩ := f.bij.2 y
+  obtain ⟨b, hb⟩ := f.bij.2 0
+  have ab : a ≠ b := fun e => y0.ne' (by rw [← ha, e, hb])
+  have e : |t' a - t' b| = y := by rw [ha, hb, sub_zero, abs_of_pos y0]
+  have := h a b (by rw [e]; exact (min_le_left _ _).trans_lt (half_lt_self d))
+  rw [e] at this
+  have g := (abs_le.mp this).2
+  have l : y * (2 * (κ + 1)) ≤ 1 := by
+    have := min_le_right (δ / 2) (1 / (2 * (κ + 1)))
+    rwa [le_div_iff₀ (by positivity)] at this
+  have := far a b ab
+  linarith
+
 #print axioms both
 #print axioms bounded
 #print axioms no_time
@@ -153,4 +178,5 @@ theorem finite [FiniteDimensional ℂ J] (w : World V ι U H ψ) (c : Fin k → 
 #print axioms none
 #print axioms sharp
 #print axioms finite
+#print axioms ideal
 end Returns
