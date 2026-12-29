@@ -237,12 +237,8 @@ theorem long {ψ : State μ →ₗ[ℂ] ℂ} (on : ∀ x : State μ, (∀ p, f p
   rw [map_zero] at this
   exact tendsto_nhds_unique (tendsto_const_nhds.congr fun n => (same n).symm) this
 
-/-- **Time for the equation of relativity.** Let the energy operator be any continuous function `f` of the momenta that is zero on a set without volume. In every state that obeys the equation "`f` is zero", almost every question
-    sees time. -/
-theorem constraint {ψ : State μ →ₗ[ℂ] ℂ} (on : ∀ x : State μ, (∀ p, f p = 0 → x p = 0) → ψ x = 0) (thin : μ {p | f p = 0} = 0) (ne : ψ ≠ 0) (k : ℕ) :
-    Dense {q : Fin (k + 2) → State μ | Time (flow c) LinearIsometry.id ψ q} ∧
-      ∀ q₀ : Fin (k + 2) → State μ, ∃ q₁ : Fin (k + 2) → State μ, {s : ℝ | ¬Time (flow c) LinearIsometry.id ψ fun i => q₀ i + (s : ℂ) • (q₁ i - q₀ i)}.Finite := by
-  refine typical (world c on) (fun x => subset_closure ⟨x, rfl⟩) (long c on thin ne) (fun z => ?_) k
+/-- If a state says anything, the energy is not a number. -/
+theorem varied {ψ : State μ →ₗ[ℂ] ℂ} (on : ∀ x : State μ, (∀ p, f p = 0 → x p = 0) → ψ x = 0) (thin : μ {p | f p = 0} = 0) (ne : ψ ≠ 0) (z : ℂ) : ∃ x : State μ, energy c x ≠ z • x := by
   -- A state that `ψ` says something about is not zero at some place where `f` is zero, and it does not vanish at all places where `f` is not zero.
   obtain ⟨x, hx⟩ : ∃ x, ψ x ≠ 0 := by by_contra h; push_neg at h; exact ne (LinearMap.ext h)
   refine ⟨x, fun h => ?_⟩
@@ -261,6 +257,13 @@ theorem constraint {ψ : State μ →ₗ[ℂ] ℂ} (on : ∀ x : State μ, (∀ 
     have := at_p p
     rw [hp, Complex.ofReal_zero, zero_mul] at this
     exact (mul_eq_zero.mp this.symm).resolve_left z0
+
+/-- **Time for the equation of relativity.** Let the energy operator be any continuous function `f` of the momenta that is zero on a set without volume. In every state that obeys the equation "`f` is zero", almost every question
+    sees time. -/
+theorem constraint {ψ : State μ →ₗ[ℂ] ℂ} (on : ∀ x : State μ, (∀ p, f p = 0 → x p = 0) → ψ x = 0) (thin : μ {p | f p = 0} = 0) (ne : ψ ≠ 0) (k : ℕ) :
+    Dense {q : Fin (k + 2) → State μ | Time (flow c) LinearIsometry.id ψ q} ∧
+      ∀ q₀ : Fin (k + 2) → State μ, ∃ q₁ : Fin (k + 2) → State μ, {s : ℝ | ¬Time (flow c) LinearIsometry.id ψ fun i => q₀ i + (s : ℂ) • (q₁ i - q₀ i)}.Finite :=
+  typical (world c on) (fun x => subset_closure ⟨x, rfl⟩) (long c on thin ne) (varied c on thin ne) k
 
 /-- The squares: `f (y, p) = g y - p ^ 2` is zero on a set without volume, for each continuous function `g` of the other momenta. -/
 theorem thin {Y : Type*} [TopologicalSpace Y] [MeasurableSpace Y] [BorelSpace Y] [SecondCountableTopology Y] {ν : Measure Y} [SFinite ν] {g : Y → ℝ} (cg : Continuous g) :
@@ -315,6 +318,7 @@ theorem sharp {Z : Type*} [PseudoMetricSpace Z] [ProperSpace Z] [MeasurableSpace
 
 #print axioms world
 #print axioms long
+#print axioms varied
 #print axioms constraint
 #print axioms thin
 #print axioms solution_on
