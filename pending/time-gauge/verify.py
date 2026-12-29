@@ -658,6 +658,21 @@ EXPECTED = {
     "gravity/HJFitDecay.lean": 6,
     "gravity/HJWidthSigned.lean": 5,
     "gravity/HJWidthRecovery.lean": 4,
+    "gravity/HJSampleCesaro.lean": 2,
+    "gravity/HJSampleEvents.lean": 6,
+    "gravity/HJSampleProduct.lean": 7,
+    "gravity/HJSampleStrong.lean": 4,
+    "gravity/HJSampleLaw.lean": 7,
+    "gravity/HJObservation.lean": 5,
+    "gravity/HJSupport.lean": 5,
+    "gravity/HJSampleFinite.lean": 7,
+    "gravity/HJSampledTime.lean": 7,
+    "gravity/HJObservationSpace.lean": 4,
+    "gravity/HJSqueezeFactor.lean": 4,
+    "gravity/HJSqueezeBoxes.lean": 4,
+    "gravity/HJSqueezeLaw.lean": 7,
+    "gravity/HJSqueezeTower.lean": 11,
+    "gravity/HJSqueezeFlow.lean": 9,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1239,6 +1254,20 @@ IMPORTS = {
     "gravity/HJFitDecay.lean": ("gravity/HJFitReflection.lean",),
     "gravity/HJWidthSigned.lean": ("gravity/HJWidthScale.lean", "gravity/HJFitDecay.lean"),
     "gravity/HJWidthRecovery.lean": ("gravity/HJWidthSigned.lean",),
+    "gravity/HJSampleEvents.lean": ("gravity/HJSampleCesaro.lean",),
+    "gravity/HJSampleProduct.lean": ("gravity/HJSampleEvents.lean",),
+    "gravity/HJSampleStrong.lean": ("gravity/HJSampleCesaro.lean",),
+    "gravity/HJSampleLaw.lean": ("gravity/HJSampleProduct.lean", "gravity/HJSampleStrong.lean"),
+    "gravity/HJObservation.lean": ("gravity/HJClock.lean", "gravity/HJSampleLaw.lean", "gravity/HJWidthRecovery.lean"),
+    "gravity/HJSupport.lean": ("gravity/HJTensorNorm.lean", "gravity/HJSampleEvents.lean"),
+    "gravity/HJSampleFinite.lean": ("gravity/HJSampleLaw.lean",),
+    "gravity/HJSampledTime.lean": ("gravity/HJObservation.lean", "gravity/HJSupport.lean", "gravity/HJSampleFinite.lean"),
+    "gravity/HJObservationSpace.lean": ("gravity/HJSampledTime.lean",),
+    "gravity/HJSqueezeFactor.lean": ("gravity/HJSampleProduct.lean",),
+    "gravity/HJSqueezeBoxes.lean": ("gravity/HJSqueezeFactor.lean",),
+    "gravity/HJSqueezeLaw.lean": ("gravity/HJSqueezeBoxes.lean",),
+    "gravity/HJSqueezeTower.lean": ("gravity/HJSqueezeLaw.lean",),
+    "gravity/HJSqueezeFlow.lean": ("gravity/HJSqueezeTower.lean", "gravity/HJObservation.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
