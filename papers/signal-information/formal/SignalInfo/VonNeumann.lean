@@ -782,16 +782,12 @@ theorem neg_mul_log_hasSum (x : ℝ) (hx0 : 0 ≤ x) (hx1 : x ≤ 1) :
     have htarget : t - 0 - x * (-Real.log x) = (1 - x) + x * Real.log x := by simp [t]
     rwa [htarget] at hcomb
 
-/-- **General Negative-Off-Diagonal Entropy Minimum Theorem (any dimension `n`)**:
-If `G` is a real symmetric PSD density matrix with all off-diagonal entries `G i j ≤ 0`,
-and `H` is ANY complex PSD density matrix with `H i i = G i i` and `‖H i j‖ ≤ |G i j|`
-for `i ≠ j`, then `vNEntropy G ≤ vNEntropy H`. -/
-theorem negative_offdiag_min_entropy {n : Type*} [Fintype n] [DecidableEq n]
-    {G : RMat n} (hG_psd : G.PosSemidef) (hG_tr : G.trace = 1)
-    {H : CMat n} (hH_psd : H.PosSemidef) (hH_tr : H.trace = 1)
-    (hdiag : ∀ i, H i i = (G i i : ℂ))
-    (hoff : ∀ i j, i ≠ j → ‖H i j‖ ≤ -G i j) :
-    vNEntropy (toComplex_posSemidef hG_psd).isHermitian ≤ vNEntropy hH_psd.isHermitian := by
+/-- Trace-power entropy series for a complex density matrix, including
+zero eigenvalues. The trace of each Hermitian power is real. -/
+theorem complex_trace_series {n : Type*} [Fintype n] [DecidableEq n]
+    {X : CMat n} (hX : X.PosSemidef) (hXtr : X.trace = 1) :
+    HasSum (fun m : ℕ => ((1 - X) ^ (m + 2)).trace.re / (((m + 2 : ℕ) : ℝ) * ((m + 1 : ℕ) : ℝ)))
+      ((1 - X).trace.re - vNEntropy hX.isHermitian) := by
   -- Every eigenvalue of any PSD density matrix lies in [0, 1]
   have heig_le1 : ∀ {X : CMat n} (hX : X.PosSemidef), X.trace = 1 → ∀ i,
       0 ≤ hX.isHermitian.eigenvalues i ∧ hX.isHermitian.eigenvalues i ≤ 1 := by
@@ -848,30 +844,35 @@ theorem negative_offdiag_min_entropy {n : Type*} [Fintype n] [DecidableEq n]
         congr; ext i; simp [pow_succ]
     rw [hpow k, trace_mul_cycle, hUl, one_mul, hpowD k, trace_diagonal, Complex.re_sum]
     exact sum_congr rfl fun i _ => Complex.ofReal_re _
-  -- Hence for any PSD density matrix X,
-  -- HasSum (fun m => Tr((1 - X)^(m+2)).re / ((m+2)(m+1))) (Tr(1 - X).re - vNEntropy X)
-  have hseries : ∀ {X : CMat n} (hX : X.PosSemidef) (hXtr : X.trace = 1),
-      HasSum (fun m : ℕ => ((1 - X) ^ (m + 2)).trace.re / (((m + 2 : ℕ) : ℝ) * ((m + 1 : ℕ) : ℝ)))
-        (((1 - X).trace.re) - vNEntropy hX.isHermitian) := by
-    intro X hX hXtr
-    have hterm : ∀ m : ℕ,
-        ((1 - X) ^ (m + 2)).trace.re / (((m + 2 : ℕ) : ℝ) * ((m + 1 : ℕ) : ℝ)) =
-        ∑ i : n, (1 - hX.isHermitian.eigenvalues i) ^ (m + 2) /
-          (((m + 2 : ℕ) : ℝ) * ((m + 1 : ℕ) : ℝ)) := fun m => by
-      rw [htr_pow hX.isHermitian (m + 2), sum_div]
-    simp_rw [hterm]
-    have hsum := hasSum_sum fun i (_ : i ∈ univ) =>
-      neg_mul_log_hasSum (hX.isHermitian.eigenvalues i)
-        (heig_le1 hX hXtr i).1 (heig_le1 hX hXtr i).2
-    have htarget : ∑ i : n, ((1 - hX.isHermitian.eigenvalues i) +
-          hX.isHermitian.eigenvalues i * Real.log (hX.isHermitian.eigenvalues i)) =
-        (1 - X).trace.re - vNEntropy hX.isHermitian := by
-      rw [sum_add_distrib]
-      have htr1 : ∑ i : n, (1 - hX.isHermitian.eigenvalues i) = (1 - X).trace.re := by
-        simpa [pow_one] using (htr_pow hX.isHermitian 1).symm
-      rw [htr1]
-      unfold vNEntropy; ring
-    rwa [htarget] at hsum
+  have hterm : ∀ m : ℕ,
+      ((1 - X) ^ (m + 2)).trace.re / (((m + 2 : ℕ) : ℝ) * ((m + 1 : ℕ) : ℝ)) =
+      ∑ i : n, (1 - hX.isHermitian.eigenvalues i) ^ (m + 2) /
+        (((m + 2 : ℕ) : ℝ) * ((m + 1 : ℕ) : ℝ)) := fun m => by
+    rw [htr_pow hX.isHermitian (m + 2), sum_div]
+  simp_rw [hterm]
+  have hsum := hasSum_sum fun i (_ : i ∈ univ) =>
+    neg_mul_log_hasSum (hX.isHermitian.eigenvalues i)
+      (heig_le1 hX hXtr i).1 (heig_le1 hX hXtr i).2
+  have htarget : ∑ i : n, ((1 - hX.isHermitian.eigenvalues i) +
+        hX.isHermitian.eigenvalues i * Real.log (hX.isHermitian.eigenvalues i)) =
+      (1 - X).trace.re - vNEntropy hX.isHermitian := by
+    rw [sum_add_distrib]
+    have htr1 : ∑ i : n, (1 - hX.isHermitian.eigenvalues i) = (1 - X).trace.re := by
+      simpa [pow_one] using (htr_pow hX.isHermitian 1).symm
+    rw [htr1]
+    unfold vNEntropy; ring
+  rwa [htarget] at hsum
+
+/-- **General Negative-Off-Diagonal Entropy Minimum Theorem (any dimension `n`)**:
+If `G` is a real symmetric PSD density matrix with all off-diagonal entries `G i j ≤ 0`,
+and `H` is ANY complex PSD density matrix with `H i i = G i i` and `‖H i j‖ ≤ |G i j|`
+for `i ≠ j`, then `vNEntropy G ≤ vNEntropy H`. -/
+theorem negative_offdiag_min_entropy {n : Type*} [Fintype n] [DecidableEq n]
+    {G : RMat n} (hG_psd : G.PosSemidef) (hG_tr : G.trace = 1)
+    {H : CMat n} (hH_psd : H.PosSemidef) (hH_tr : H.trace = 1)
+    (hdiag : ∀ i, H i i = (G i i : ℂ))
+    (hoff : ∀ i j, i ≠ j → ‖H i j‖ ≤ -G i j) :
+    vNEntropy (toComplex_posSemidef hG_psd).isHermitian ≤ vNEntropy hH_psd.isHermitian := by
   -- Compare ‖(1 - H) i j‖ ≤ (1 - G) i j entrywise!
   have hGc_tr : (toComplex G).trace = 1 := by
     simp only [trace, diag_apply, toComplex, Matrix.map_apply]
@@ -913,8 +914,8 @@ theorem negative_offdiag_min_entropy {n : Type*} [Fintype n] [DecidableEq n]
     simp only [trace, diag_apply, Complex.re_sum]
     refine sum_le_sum fun i _ => ?_
     exact (Complex.re_le_norm _).trans (matrix_pow_entry_le (1 - H) (1 - G) hentry (m + 2) i i)
-  have hSG := hseries (toComplex_posSemidef hG_psd) hGc_tr
-  have hSH := hseries hH_psd hH_tr
+  have hSG := complex_trace_series (toComplex_posSemidef hG_psd) hGc_tr
+  have hSH := complex_trace_series hH_psd hH_tr
   have hsum_le : ((1 - H).trace.re - vNEntropy hH_psd.isHermitian) ≤
       ((1 - toComplex G).trace.re - vNEntropy (toComplex_posSemidef hG_psd).isHermitian) := by
     refine hasSum_le (fun m => ?_) hSH hSG

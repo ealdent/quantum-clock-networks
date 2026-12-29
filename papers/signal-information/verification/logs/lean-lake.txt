@@ -1,0 +1,26 @@
+Paper V standalone Lake check, 29 December 2026 UTC
+signal-information-lean.zip  SHA-256 c74b6e45d8203a5e5e5988fddb191e38c6b711a099dc855d303de451e41b20df
+python3 verify.py --cache --fresh
+Selected verifier output. Dependency fetch progress, per-module build messages and individual axiom listings omitted.
+
+Checked 166 source files against SHA256SUMS.
+Fresh project object check passed.
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Requesting the cache for all 23 direct Mathlib imports.
+Matched 9/9 pinned Git revisions.
+Package search path is local to the toolchain and project.
+Compiling the proof library with warnings as errors.
+Build completed successfully (2920 jobs).
+Auditing transitive axiom use in the compiled modules.
+PASS  152 modules, 1633 local constants checked for forbidden axioms.
+PASS  744 named theorem locations, printed signatures and axiom sets agree.
+PASS: 61 Appendix A theorems, 744 including dependencies. All six reductions linked.
+PASS: Golden--Thompson bound, deficiency and rigidity independent of the measured bound.
+PASS: 427 extension theorems. Operator, equality, classification, graph, rank and example proofs linked.
+Replaying the compiled project modules through the Lean kernel.
+Replayed identical generated lemma SignalRead.GMT.Z.congr_simp from SignalInfo.GMT.Gibbs under a fresh name.
+Replayed identical generated lemma SignalLab.info.congr_simp from SignalInfo.Mixed.Extremes under a fresh name.
+PASS  152 modules, 1633 local constants accepted again by the Lean kernel.
+PASS  101 paper links independently checked with #print axioms.
+Checked 166 source files against SHA256SUMS.
+PASS  Signal information verification complete.

@@ -1,0 +1,120 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Proof dependencies required by Paper V in either source layout."""
+
+NS = "SignalRead.GMT."
+EXT = "SignalRead.Extension."
+
+
+def check_links(links, proofs, extension=True):
+    def dependencies(name, namespace=NS):
+        todo, used = [namespace + name], set()
+        while todo:
+            key = todo.pop()
+            if key not in links:
+                raise SystemExit(f"Unindexed proof reference: {key}")
+            new = links[key] - used
+            used.update(new)
+            todo.extend(new)
+        return used
+
+    # A biconditional inferred just from two unconditional proofs would
+    # not certify the requested reductions. Check the actual proof graph.
+    chain = dependencies("finiteGraphDuality")
+    for step in ("graphToNormalized", "normalizedToGraph", "normalizedToEntropy",
+                 "entropyToNormalized", "entropyToOptimum", "optimumToEntropy",
+                 "represent", "representFactor", "factorMix", "crossNormAny", "crossNorm", "normScale",
+                 "toWeights", "fromWeights", "stateCoordinates", "attainmentIffFormula"):
+        if NS + step not in chain:
+            raise SystemExit(f"Missing reduction: {step}")
+    canonical = dependencies("canonicalFactor")
+    if not {NS + "factorMix", NS + "normScale"} <= canonical:
+        raise SystemExit("Missing canonical ensemble construction")
+    if chain & {NS + "attained", "SignalRead.optimum", "SignalRead.closed_bound",
+                "SignalRead.Ensemble.mixed_bound"}:
+        raise SystemExit("Conditional proof uses an unconditional mixed optimum or bound")
+    if "SignalRead.optimum" not in dependencies("finiteTraceBound"):
+        raise SystemExit("Missing independent proof of the trace bound")
+    print(f"PASS: {sum(k.startswith(NS) for k in proofs)} Appendix A theorems, "
+          f"{len(proofs)} including dependencies. All six reductions linked.")
+    for key in ("graphIffState", "stateIffEntropy", "entropyIffOptimum",
+                "finiteGraphDuality", "finiteTraceBound"):
+        print(NS + key, proofs[NS + key])
+    if extension:
+        for root, steps in {
+            "scalarTangentIff": ("tangentTight",),
+            "deficiency": ("gibbsRemainder", "supportPartition", "supportGap", "priceGap"),
+            "goldenThompson": ("goldenGap", "dyadicBounds", "productLimit"),
+            "goldenTraceIff": ("goldenEquality", "goldenGap", "splitDifference", "splitLimit",
+                               "splitDecreases", "commuteFromExp"),
+            "goldenBound": ("goldenEnergy", "goldenChain", "cutSame", "cutPreserves",
+                            "weightedTrace", "goldenThompson"),
+            "goldenDeficiency": ("goldenBound", "goldenShortfall", "gibbsRemainder",
+                                 "priceGap", "goldenGap"),
+            "goldenOptimal": ("goldenTight", "goldenContact", "goldenEquality",
+                              "weightedCommutation", "weightedProduct"),
+            "goldenLogEdges": (),
+            "goldenActive": ("goldenFrames", "Route.returns", "Route.transported", "liveIdem"),
+            "goldenRank": ("goldenOptimal", "compressedRank", "sumLive"),
+            "goldenRigidity": ("goldenNecessary", "goldenFrames", "goldenOptimal",
+                               "goldenEdges", "goldenGauge", "Route.agree", "Route.returns",
+                               "Route.saturatedPowers", "Route.transported", "Route.power",
+                               "Route.heat", "goldenRank", "copiesIffTensor", "activeComponent",
+                               "sufficient"),
+            "polarEdges": (),
+            "omegaFormula": (),
+            "rigidity": ("necessary", "sufficient", "gibbsEquality", "Walk.saturated",
+                         "copiesIffTensor", "activeComponent", "rankRequirement"),
+            "separableOptimum": ("compression", "tendstoRelative", "flaggedLimit",
+                                 "overlapTransfer", "liftFeasible", "countableUpper", "enlarge"),
+            "separableReplacement": ("replacement", "overlapLe", "informationEq"),
+            "traceRoot_rebase": ("traceRootSeries", "traceTransfer"),
+            "regTraceSeries": ("traceSwap",),
+            "logTraceLimit": ("correctedLimit", "shiftedLe", "shiftedTendsto", "shiftMono",
+                              "weightedLimit", "normLimit", "errorLimit", "errorVanish"),
+            "logChi_rebase": ("logChiLimit",),
+            "logOptimum": ("operatorOptimum", "logTraceLimit", "traceKernel", "polarFactor",
+                           "traceSwap", "sectionSup", "relativeLower", "contraction", "embedRoot"),
+            "logReplacement": ("operatorReplacement", "logTraceLimit", "traceKernel", "chiEq",
+                               "separableReplacement"),
+            "exactPairs": ("planMax", "necessary", "optimalFidelity"),
+            "allPairs": ("exactPairs", "certify"),
+            "pathOptimum": ("pathCut", "sparseLogUnique"),
+            "rankMaximum": ("thinGram", "rankIff"),
+            "rankGap": ("rankTwoBound", "detOrder"),
+            "pathForced": ("twoSpectrum",),
+            "pathThree": ("arcValue",),
+            "completeOptimal": ("completeFunctional", "certify"),
+            "completeGrowth": ("completeSpectrum",),
+            "transitiveOptimum": ("thermalLog", "certify", "TransitiveGraph.edge"),
+            "TransitiveGraph.parameter": ("TransitiveGraph.limit", "TransitiveGraph.increasing"),
+            "TransitiveGraph.derivative": ("logZderiv",),
+            "sharpDual": ("thermalValue",),
+            "cycleOptimal": ("fourHeat", "cycleThermal", "tanhChoose", "certify"),
+            "threeClass": ("independentPD", "gramStrict", "signedReduction", "signChanges",
+                           "phaseChange", "varyTriple", "detOrder", "productOrder"),
+            "pathPrescribed": ("pathThree", "pathOptimum", "exactPairs"),
+            "cyclePrescribed": ("cycleOptimal", "exactPairs"),
+            "tableSpectra": ("uniformRow",),
+            "tableEntropy": (),
+            "cyclePurities": (),
+            "capacities": ("sameCapacityData", "entropyFromGram"),
+        }.items():
+            missing = {EXT + name for name in steps} - dependencies(root, EXT)
+            if missing:
+                raise SystemExit(f"Missing steps for {root}: {missing}")
+            print(EXT + root, proofs[EXT + root])
+        # Both routes share the scalar, block and isometry results. Check
+        # that the Golden--Thompson path never invokes the measured bound.
+        measured = {"SignalRead.gibbs", "SignalRead.measured", "SignalRead.optimum",
+                    "SignalRead.Ensemble.mixed_bound", EXT + "supportPartition",
+                    EXT + "gibbsEquality", EXT + "optimalBlocks", EXT + "necessary",
+                    EXT + "rigidity", EXT + "deficiency"}
+        if missing := measured - proofs.keys():
+            raise SystemExit(f"Unknown measurement dependency: {sorted(missing)}")
+        for root in ("goldenBound", "goldenDeficiency", "goldenActive", "goldenRigidity"):
+            shortcuts = measured & dependencies(root, EXT)
+            if shortcuts:
+                raise SystemExit(f"{root} used the measurement route: {sorted(shortcuts)}")
+        print("PASS: Golden--Thompson bound, deficiency and rigidity independent of the measured bound.")
+        print(f"PASS: {sum(k.startswith(EXT) for k in proofs)} extension theorems. "
+              "Operator, equality, classification, graph, rank and example proofs linked.")

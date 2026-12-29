@@ -1,7 +1,7 @@
 % SPDX-License-Identifier: CC-BY-4.0
 % Jason Adams, Exact Graph Optimization of Holevo Information and Counterexamples to Pairwise Fidelity Monotonicity
 % https://creativecommons.org/licenses/by/4.0/
-% Compile twice with signal-figures.pdf in the same directory.
+% Run pdfLaTeX with signal-figures.pdf in the same directory until references settle.
 \documentclass[a4paper,11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -77,6 +77,9 @@
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \newcommand{\abs}[1]{\lvert #1\rvert}
 \newcommand{\leantag}[1]{{\footnotesize\sffamily\color{deep}[\begingroup\def\_{\textunderscore\allowbreak}\texttt{#1}\endgroup]}}
+% The hash identifies the ZIP independently of its download location.
+\newcommand{\leanrevision}{main}
+\newcommand{\leandigest}{c74b6e45d8203a5e5e5988fddb191e38c6b711a099dc855d303de451e41b20df}
 
 \makeatletter
 \renewenvironment{thebibliography}[1]
@@ -99,22 +102,23 @@ Counterexamples to Pairwise Fidelity Monotonicity\par}
 \vspace{6pt}
 \noindent{\large Jason Adams}\hfill{\sffamily\footnotesize\color{quiet}Paper and figure \enspace$\cdot$\enspace\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}\par
 \vspace{2pt}
-\noindent{\footnotesize\color{quiet}Working draft for verification \enspace$\cdot$\enspace Standalone Lean 4.24.0 archive: \href{https://github.com/ealdent/quantum-clock-networks}{github.com/ealdent/quantum-clock-networks}}\par
+\noindent{\footnotesize\sffamily\href{https://raw.githubusercontent.com/ealdent/quantum-clock-networks/\leanrevision/papers/signal-information/release/signal-information-lean.zip}{Lean 4.24.0 proofs (ZIP)}}\hfill{\scriptsize\color{quiet}SHA-256 \enspace\texttt{\leandigest}}\par
 \vspace{6pt}
 
 \begin{quote}\small
 \textbf{Abstract.}
-How large can the Holevo information of $n$ signals be if some pairs must have root fidelity at least $c_{ij}$?
-For fixed positive priors $p_i$ and $0\le c_{ij}\le1$, the answer over all separable output spaces is the maximum of $S(G)=-\Tr(G\log G)$ over real positive semidefinite matrices with diagonal $p$ and $G_{ij}\ge\sqrt{p_i p_j}\,c_{ij}$ on the specified pairs.
-Real unit vectors in $\C^n$ attain the bound, even when mixed signals are allowed.
-For bounds strictly below one, the unique maximizer $G_*$ is positive definite and entrywise nonnegative.
-Its logarithm gives an upper bound valid for every feasible ensemble. We decompose the gap into nonnegative terms, classify finite-dimensional equality cases and characterize when exact pure overlaps have the same optimum.
+We answer a question of Jozsa and Schlienz about maximizing ensemble entropy as pure signals become more parallel.
+Fix a positive prior $p$ on $n$ labels and lower bounds $c_{ij}\in[0,1]$ on pairwise root fidelities.
+The maximum Holevo information over all separable output spaces equals the maximum of $S(G)=-\Tr(G\log G)$ over real positive semidefinite matrices with diagonal $p$ and $G_{ij}\ge\sqrt{p_i p_j}\,c_{ij}$ on the specified pairs.
+Consequently, at a given prior, real unit vectors in $\C^n$ can replace any mixed ensemble without decreasing its Holevo information or any pairwise root fidelity.
 
-The distinction between fixed overlaps and lower bounds matters even for four pure signals.
-On a signed $4$-cycle, both the weighted Gram matrix $H$ and its entrywise modulus $\abs H$ are positive definite, yet $S(\abs H)<S(H)<S(G_*)$.
-This rules out a four-state extension of a three-state conjecture of Fannes and collaborators.
-We also give three-state counterexamples to both directions of the Jozsa--Schlienz deformation conjecture and prove a capacity gain of $\tfrac14\log(32/27)$ nats when all overlap magnitudes rise from $1/2$ to $5/8$.
-A standalone Lean archive checks the pure optimization and key comparisons. A separate Lean development proves the finite mixed optimum.
+We prove that the optimization formula over arbitrary finite output dimensions is equivalent by Gibbs duality to the finite-graph case of a trace inequality of G\"uneysu, Milatovic and Truc (2013 preprint).
+For thresholds below one the real lower-bound problem has a unique maximizer $G_*\succ0$. Join $i$ and $j$ when $(\log G_*)_{ij}>0$. Up to isometry, every finite-dimensional optimizer uses orthogonal subspaces for distinct components and tensors the optimal pure signals in each component with a common auxiliary state.
+We also determine when prescribing exact pure overlaps preserves the maximum.
+
+On a signed $4$-cycle, the weighted Gram matrix $H$ and its entrywise modulus $\abs H$ are positive definite, yet $S(\abs H)<S(H)<S(G_*)$ for the optimal $G_*$.
+We also give counterexamples to both directions of the Jozsa--Schlienz deformation conjecture and prove a capacity gain of $\tfrac14\log(32/27)$ nats as all overlap magnitudes rise from $1/2$ to $5/8$.
+Lean verifies the optimization, comparison, equality and rank results under the definitions given here.
 
 \smallskip
 \noindent\textbf{Keywords:} Holevo information; von Neumann entropy; quantum fidelity; Gram matrices; Gibbs manifolds; semigroup domination; formal verification (Lean~4).\\
@@ -128,7 +132,7 @@ A sender chooses label $i\in\{1,\ldots,n\}$ with probability $p_i>0$, $\sum_i p_
   \chi(\{p_i,\rho_i\})=\sum_{i=1}^n p_i D(\rho_i\Vert\bar\rho),
   \qquad \bar\rho=\sum_{i=1}^n p_i\rho_i ,
 \end{equation}
-where $D$ is quantum relative entropy~\cite[\S2]{shirokov2016}.
+where $D$ is quantum relative entropy~\cite[\S2]{shirokov2016}. Since $\bar\rho\ge p_i\rho_i$, $D(\rho_i\Vert\bar\rho)\le-\log p_i$. Equivalently, take the limit of the trace-corrected relative entropies of finite compressions~\cite[\S4.1, Proposition~4]{shirokov2024}. Section~\ref{sec:verification} relates this limit to the Lean definition.
 With $S(\rho)=-\Tr(\rho\log\rho)$ and $0\log 0=0$, we have
 $\chi=S(\bar\rho)-\sum_i p_i S(\rho_i)$ whenever $S(\bar\rho)<\infty$~\cite[Eq.~(3)]{shirokov2016}.
 Identical states of infinite entropy give $\chi=0$ but would give $\infty-\infty$ in the subtraction.
@@ -151,8 +155,8 @@ For four states even positivity of the root-fidelity matrix can fail~\cite[Propo
 
 \subsection{Summary of main results}
 
-The same graph bound controls pure signals (Theorem~\ref{thm:pure-opt}) and mixed signals (Theorem~\ref{thm:mixed-opt}). Its proof starts with a way to handle the phases of all pairwise overlaps at once.
-Bracketed tags identify the main Lean declarations supporting a result. Table~\ref{tab:lean-map} distinguishes their statements from additional arguments in the text.
+Theorems~\ref{thm:pure-opt} and~\ref{thm:mixed-opt} reduce the pure and mixed problems to the same real matrix optimization. Appendix~\ref{app:gmt} proves its finite-dimensional equivalence to the graph trace estimate of~\cite{gmt2014}.
+Bracketed tags identify the main Lean declarations supporting a result. Section~\ref{sec:verification} maps the results to the standalone Lean archive.
 
 \begin{theorem}[Matrix Gibbs variational inequality and semigroup domination certificate]\label{thm:gibbs-dom}
 Let $\Gamma \in \C^{n\times n}$ be positive semidefinite with $\Tr\Gamma = 1$.
@@ -170,8 +174,8 @@ Let $\Gamma \in \C^{n\times n}$ be positive semidefinite with $\Tr\Gamma = 1$.
 \end{enumerate}
 \end{theorem}
 
-Theorem~\ref{thm:gibbs-dom} eliminates the obstruction posed by cycles in a constraint graph: unlike chain purifications~\cite[Proposition~8]{fmrz2012}, the polar phases on each edge of $T$ can be chosen independently because entrywise walk domination controls closed paths around arbitrary loops.
-Applying Theorem~\ref{thm:gibbs-dom} to the KKT multiplier $K_* = \log G_*$ of the real spectrahedral entropy maximization problem answers (Q1).
+To answer (Q1), we choose the phase on each edge independently and take $K_*=\log G_*$ at the real entropy maximizer. The same strategy works for mixed signals with a unitary on each edge.
+The crucial point is that these unitaries enter a trace bound. They need not come from a single choice of purifications, which could impose incompatible conditions around a cycle.
 
 \begin{theorem}[Exact graph optimization for pure-state Holevo information]\label{thm:pure-opt}
 \leantag{SignalInfo.jozsa\_schlienz\_exact}
@@ -188,14 +192,14 @@ Then there exists a unique maximizer $G_* \in \calF(p,c)$ of $S(G)$, and it sati
   \[
     S\Bigl(\sum_{i=1}^n p_i \ketbra{\psi_i}{\psi_i}\Bigr) \;\le\; S(G_*).
   \]
-  \item There exist $n$ real unit vectors $\ket{\psi^*_1},\dots,\ket{\psi^*_n} \in \C^n$ with $\braket{\psi^*_i}{\psi^*_j} = (G_*)_{ij}/\sqrt{p_i p_j} \ge c_{ij}$ attaining $S\bigl(\sum_{i=1}^n p_i \ketbra{\psi^*_i}{\psi^*_i}\bigr) = S(G_*)$.
+  \item Real unit vectors $\ket{\psi^*_i}\in\C^n$ attain $S(G_*)$ with $\braket{\psi^*_i}{\psi^*_j}=(G_*)_{ij}/\sqrt{p_i p_j}$ for all $i,j$. For $i\ne j$ this inner product is at least $c_{ij}$.
 \end{enumerate}
 \end{theorem}
 
 A zero threshold puts no restriction on the signal overlap magnitude. In the real program it requires a nonnegative entry. To leave a real entry free, set its threshold to $-1$, a redundant bound by the $2\times2$ minors. The resulting maximizer is entrywise nonnegative by part~(a), so either convention gives the same optimizer.
 
-Requiring \emph{strict} increases $\abs{\braket{\psi_i}{\psi_j}} > c_{ij}$ whenever all $c_{ij} < 1$ yields the exact same supremum $S(G_*)$, because mixing $G_*$ with the rank-one all-equal matrix $v v^\top$ ($v_i = \sqrt{p_i}$) via $(1-\varepsilon)G_* + \varepsilon v v^\top$ strictly increases every off-diagonal entry while preserving continuity of $S$ as $\varepsilon \downarrow 0$.
-In Section~\ref{sec:mixed}, Theorem~\ref{thm:mixed-opt} extends this exact formula to arbitrary \emph{mixed} density operators on separable Hilbert spaces with root-fidelity lower bounds $F(\rho_i,\rho_j) \ge c_{ij}$ and characterizes all finite-dimensional equality cases.
+Requiring $\abs{\braket{\psi_i}{\psi_j}}>c_{ij}$ for $i\ne j$ leaves the supremum $S(G_*)$ unchanged. For $v_i=\sqrt{p_i}$ and $0<\varepsilon<1$, $(1-\varepsilon)G_*+\varepsilon v v^\top$ satisfies every off-diagonal bound strictly, and its entropy tends to $S(G_*)$ as $\varepsilon\downarrow0$.
+Theorem~\ref{thm:mixed-opt} extends the optimum to mixed signals on separable spaces and classifies the finite-dimensional optimizers for thresholds below one.
 
 Turning from upper bounds to lower bounds, we establish a general $n$-state companion inequality for real density matrices with nonpositive off-diagonal entries.
 
@@ -302,11 +306,11 @@ Relaxing equality on non-edges to lower bounds $G_{ij} \ge \sqrt{p_i p_j}\,c_{ij
   At purity $P = 3/8$, the uniform Gram matrix $G^+$ (overlaps $+1/4$) lies on the upper boundary, blocking any D1 increase, while $G^-$ (overlaps $-1/4$) lies on the lower boundary, blocking any D2 decrease (Theorem~\ref{thm:js-d1-d2}).
   Deforming the Mercedes-Benz states ($-1/2$, kink at $P = 1/2$) to $+5/8$ ($P = 19/32$, upper boundary) increases pairwise overlap magnitudes and raises capacity by $\Delta C = \tfrac{1}{4}\log(32/27)$ nats (Theorem~\ref{thm:capacity}).
   \textbf{(B)} Exact entropy ordering $S(\abs{H(t)}) < S(H(t)) < S(G_*(t))$ on the frustrated $4$-cycle for $t \in (0,1/2)$ (Theorem~\ref{thm:fannes-c4}).
-  \textbf{(C)} Relaxing exact non-edge zeros in $H(t)$ to lower bounds lifts the opposite-vertex overlaps to $+t^2$, producing the unique Gibbs-manifold optimizer $G_*(t)$.}
+  \textbf{(C)} Freeing the two opposite overlaps gives $+t^2$ for both in $G_*(t)$, the unique optimizer of the real program~\eqref{eq:feasible-polytope}. It also attains the complex maximum.}
   \label{fig:main}
 \end{figure}
 
-Table~\ref{tab:ensembles} gives exact expressions and rounded numerical values. The path optimum is numerical. Section~\ref{sec:verification} describes the separate rational, numerical and Lean checks.
+Table~\ref{tab:ensembles} gives exact expressions and rounded numerical values. We check the triple spectra and purities over the rationals. The free path entry and the reported decimal values are numerical. Section~\ref{sec:verification} lists the Lean results.
 
 \begin{table}[t]
   \centering
@@ -330,7 +334,7 @@ Table~\ref{tab:ensembles} gives exact expressions and rounded numerical values. 
 
 \subsection{Relation to prior work}\label{sec:prior}
 
-Page references for~\cite{js2000,fmrz2012,bs2003,gmt2014,shirokov2016} use the linked preprints.
+Numbered results and pages cited below refer to the linked preprints where available.
 
 \textbf{Purity bounds give another proof of Theorem~\ref{thm:js-d1-d2}.}
 For a weighted Gram matrix, purity is $\sum_i p_i^2+2\sum_{i<j}\abs{\Gamma_{ij}}^2$. At fixed priors it increases with the overlap magnitudes.
@@ -345,15 +349,15 @@ The equal-prior example $1/2\to 5/8$ with spectra $(0,1/2,1/2)\to(3/4,1/8,1/8)$ 
 To compare capacities one must also optimize over priors. Theorem~\ref{thm:capacity} proves uniform optimality for both alphabets. We make no claim of historical priority.
 
 \textbf{Fidelity matrices and purifications.}
-Roga, Fannes, and \.{Z}yczkowski~\cite{rfz2010} and Fannes, de Melo, Roga, and \.{Z}yczkowski~\cite{fmrz2012} bounded $\chi$ via correlation and root-fidelity matrices.
-In particular, \cite[Proposition~8]{fmrz2012} aligns purifications sequentially along a chain to saturate adjacent root fidelities.
-Cycles introduce gauge holonomy preventing a single global purification from saturating every edge simultaneously; Theorem~\ref{thm:gibbs-dom} bypasses global alignment by bounding arbitrary closed walks via semigroup domination.
+Roga, Fannes and \.{Z}yczkowski~\cite[Lemma~5]{rfz2010} give the sharp binary matrix bound. The chain construction of Fannes and coauthors~\cite[Proposition~8]{fmrz2012} extends to forests by aligning each child's purification with its parent's. On cycles such choices can be incompatible.
+Hirche and Reeb~\cite[Theorem~V.1, Eq.~(49)]{hr2018} give the block entropy identity used in Appendix~\ref{app:gmt}.
 For the three-state conjecture~\cite[Conjecture~1, p.~10]{fmrz2012}, the trureturing project~\cite{trureturing} reports a Lean proof with an unfinished audit. We have not independently audited it.
 Theorem~\ref{thm:fannes-c4} shows that the four-state extension fails on a signed $4$-cycle. Compare the phase-weighted cycle construction in Wang and Guo~\cite[Supplement, Eq.~(22)]{wg2026}.
 
-\textbf{Semigroup domination and trace inequalities.}
-The block-operator inequality $\norm{(e^T)_{ij}} \le (e^K)_{ij}$ in Theorem~\ref{thm:gibbs-dom}(b) is the finite-graph form of covariant heat-kernel domination for bundle-valued Schr\"odinger semigroups due to G\"uneysu, Milatovic, and Truc~\cite[Proposition~2.20 and Theorem~2.21]{gmt2014}.
-Our extension to mixed ensembles in Section~\ref{sec:mixed} combines this domination step with the Golden--Thompson inequality~\cite{golden1965,thompson1965} and its equality characterization~\cite{hp1993,petz1994}.
+\textbf{What the trace estimate implies.}
+G\"uneysu, Milatovic and Truc (GMT) proved heat-kernel domination and a trace bound for unitary connections on weighted graphs~\cite[Proposition~2.20 and Theorem~2.21(ii)]{gmt2014}.
+Their Eq.~(18) already implies the finite-dimensional value in Theorem~\ref{thm:mixed-opt}(a). We prove the converse for finite graphs in Proposition~\ref{prop:gmt}.
+We know of no earlier statement of this arbitrary-graph optimum, the pure-state replacement, or the classification in Theorem~\ref{thm:mixed-opt}(c). The trace inequality is due to GMT. Here we translate it into a signal design, exhibit an optimizer and classify all finite-dimensional optimizers for thresholds below one.
 
 \textbf{Gibbs manifolds and logarithmically sparse matrices.}
 The optimal matrix $G_* = e^{K_*}$ in Theorem~\ref{thm:pure-opt} has $(K_*)_{ij} = 0$ on every non-edge and every slack edge.
@@ -367,11 +371,11 @@ Every step below is elementary and finite-dimensional, requiring neither differe
 
 \begin{proof}[Proof of Theorem~\ref{thm:gibbs-dom}]
 \emph{Part \textup{(a)}.}
-For every $p \ge 0$ and $k \in \R$, the elementary tangent inequality $\log x \le x - 1$ ($x > 0$) applied to $x = e^k/p$ (and checked directly at $p = 0$) gives
+\leantag{SignalInfo.scalar\_tangent} For every $p \ge 0$ and $k \in \R$, the elementary tangent inequality $\log x \le x - 1$ ($x > 0$) applied to $x = e^k/p$ (and checked directly at $p = 0$) gives
 \begin{equation}\label{eq:scalar-tangent}
   p(k - \log p) \;\le\; e^k - p.
 \end{equation}
-\leantag{SignalInfo.scalar\_tangent} The tangent is tight exactly at $p=e^k$.
+Equality holds exactly at $p=e^k$ \leantag{SignalRead.Extension.scalarTangentIff}.
 Let $\Gamma = U \diag(\lambda) U^\dagger$ and $T = V \diag(\mu) V^\dagger$ be unitary spectral decompositions of the positive semidefinite matrix $\Gamma$ and Hermitian matrix $T$, and set $W_{ij} = \abs{(U^\dagger V)_{ij}}^2$.
 Because $U^\dagger V$ is unitary, $W$ is doubly stochastic: $W_{ij} \ge 0$, $\sum_j W_{ij} = 1$, and $\sum_i W_{ij} = 1$.
 Expanding $\RePart\Tr(\Gamma T) = \sum_{i,j} W_{ij}\,\lambda_i\mu_j$ and $S(\Gamma) = -\sum_{i,j} W_{ij}\,\lambda_i \log\lambda_i$, and applying~\eqref{eq:scalar-tangent} with $k = \mu_j - \log Z$ where $Z = \sum_j e^{\mu_j} = \RePart\Tr(e^T) > 0$, we obtain
@@ -428,7 +432,7 @@ The formalization in \texttt{SignalInfo/JozsaSchlienzOpt.lean} establishes conti
 The written and formal arguments differ in Step~2, as noted there.
 
 \begin{lemma}[Convergent trace-power representation of entropy]\label{lem:series}
-\leantag{SignalInfo.neg\_mul\_log\_hasSum} \leantag{SignalInfo.seriesEntropy\_eq\_vNEntropy}
+\leantag{SignalInfo.neg\_mul\_log\_hasSum} \leantag{SignalInfo.complex\_trace\_series}
 For every $x \in [0,1]$,
 \begin{equation}\label{eq:scalar-series}
   1 - x + x \log x \;=\; \sum_{m=0}^{\infty} \frac{(1-x)^{m+2}}{(m+2)(m+1)}.
@@ -447,7 +451,7 @@ Since every eigenvalue $\lambda_i$ of $G$ lies in $[0,1]$ and $\sum_i \lambda_i 
 \begin{proof}[Proof of Theorem~\ref{thm:pure-opt}]
 Write $b_{ij} = \sqrt{p_i p_j}\,c_{ij}$ for $i \ne j$, and let $v \in \R^n$ be the unit vector $v_i = \sqrt{p_i}$.
 
-\emph{Step 1: Existence.} \leantag{SignalInfo.feasible\_strict\_point}
+\emph{Step 1: Existence.} \leantag{SignalInfo.feasible\_with\_slack}
 Set $M=\max(\{0\}\cup\{c_{ij}:i\ne j\})$ and $\varepsilon=(1-M)/2$. Then $0<\varepsilon\le1/2$ and $1-\varepsilon>M$, including when $n=1$ or all thresholds are negative. Take
 \[
   G_0 \;=\; (1 - \varepsilon)\,v v^\top + \varepsilon\,\diag(p) \;\in\; \calF(p,c).
@@ -518,7 +522,7 @@ Applying Theorem~\ref{thm:gibbs-dom}(c) with $K = K_*$ and using $\Tr(e^{K_*}) =
 
 \emph{Step 5: Attainment in $\C^n$ and uniqueness.}
 Since $G_* = U\diag(r)U^\top$ is real symmetric positive definite with $r_k > 0$, set $R = \diag(\sqrt{r}) U^\top \in \R^{n\times n}$ so $R^\top R = G_*$, and define real unit vectors $\ket{\psi^*_i} \in \C^n$ by $(\psi^*_i)_k = R_{k,i}/\sqrt{p_i}$.
-Then $\braket{\psi^*_i}{\psi^*_j} = (G_*)_{ij}/\sqrt{p_i p_j} \ge c_{ij}$ and $\bar{\rho}^* = R R^\dagger$ has $S(\bar{\rho}^*) = S(R^\dagger R) = S(G_*)$.
+Then $\braket{\psi^*_i}{\psi^*_j} = (G_*)_{ij}/\sqrt{p_i p_j}$ for all $i,j$, with $\braket{\psi^*_i}{\psi^*_j}\ge c_{ij}$ for $i\ne j$. Also $\bar{\rho}^* = R R^\dagger$ has $S(\bar{\rho}^*) = S(R^\dagger R) = S(G_*)$.
 
 Finally, suppose $H \in \calF(p,c)$ also satisfies $S(H) = S(G_*)$.
 Because $(K_*)_{ij} \ge 0$ and $(K_*)_{ij}(G_*)_{ij} = (K_*)_{ij} b_{ij} \le (K_*)_{ij} H_{ij}$ for $i \ne j$ while $H_{ii} = p_i = (G_*)_{ii}$, we have $\Tr(H K_*) \ge \Tr(G_* K_*) = -S(G_*)$.
@@ -581,8 +585,9 @@ Let $G \in \C^{3\times 3}$ be the weighted Gram matrix of three linearly indepen
 \end{enumerate}
 \end{proposition}
 
-\begin{proof}[Proof sketch]
-Part~(a) and the existence halves of~(b) and~(c) are~\cite[Theorem~2]{js2000}.
+\begin{proof}
+Part~(a) and the existence halves of~(b) and~(c) are due to Jozsa and Schlienz~\cite[Theorem~2]{js2000}. Here is the argument used in Lean. At fixed diagonal and off-diagonal magnitudes, changing $\Re P_3$ by $s$ changes $\det(G+tI)$ by $2s$ for every $t\ge0$. Small changes preserve positive definiteness. A phase change allows both signs of $s$ for nonreal $P_3$, and the inward sign at either real endpoint.
+For the perturbed matrix $H$, put $F(t)=\Tr[(H+tI)\log(H+tI)-(G+tI)\log(G+tI)]$. Then $F'(t)=\log(\det(H+tI)/\det(G+tI))$, and $F(t)\to0$ by equal traces and the scalar expansion at infinity. Thus $S(H)-S(G)=-F(0)$ has the sign of $s$.
 For~(b), the directional derivative of $S$ along increasing entry $(i,j)$ is $-2(\log G)_{ij}$; since $G \succ 0$, if some $(\log G)_{ij} < 0$ then a small increase in that coordinate (and much smaller positive increases in the remaining off-diagonal pairs) stays positive definite and strictly raises $S$.
 Conversely, if $(\log G)_{ij} \ge 0$ for all $i \ne j$, Theorem~\ref{thm:gibbs-dom}(c) with $K = \log G$ in the positive gauge rules out any entropy increase for all complex $\Gamma \succeq 0$ with $\Gamma_{ii} = p_i$ and $\abs{\Gamma_{ij}} \ge G_{ij}$.
 For~(c), Theorem~\ref{thm:neg-offdiag} rules out D2 directly.
@@ -644,7 +649,7 @@ Let $s = \sqrt{2}/2$, and consider the two real orthogonal matrices
     1/2 & -1/2 & 0 & -s
   \end{pmatrix}.
 \]
-Direct multiplication verifies $U^\top U = V^\top V = I_4$ and the simultaneous diagonalizations
+Direct multiplication gives $U^\top U=V^\top V=I_4$ and the following diagonalizations. The last two share the basis $V$.
 \begin{align*}
   H(t) &= U \diag\Bigl(\frac{1+\sqrt{2}\,t}{4},\,\frac{1+\sqrt{2}\,t}{4},\,\frac{1-\sqrt{2}\,t}{4},\,\frac{1-\sqrt{2}\,t}{4}\Bigr) U^\top, \\
   \abs{H(t)} &= V \diag\Bigl(\frac{1+2t}{4},\,\frac{1-2t}{4},\,\frac{1}{4},\,\frac{1}{4}\Bigr) V^\top, \\
@@ -701,7 +706,7 @@ Numerically $(G_*)_{02}\approx0.103940$ (overlap $\approx0.311819$) and $S(G_*)\
 
 \section{Extension to mixed ensembles, separable Hilbert spaces, and equality rigidity}\label{sec:mixed}
 
-We now allow mixed signals. We use Golden--Thompson to keep track of equality. The separate finite-dimensional Lean proof uses a basis measurement instead (Section~\ref{sec:verification}).
+We use Golden--Thompson to track equality. Lean checks the resulting proof of rigidity and an alternative based on a measurement in an eigenbasis (Section~\ref{sec:verification}). Appendix~\ref{app:gmt} derives the finite optimum from GMT.
 
 \begin{theorem}[Mixed-state graph optimization and equality rigidity]\label{thm:mixed-opt}
 Fix positive probabilities $p_1,\dots,p_n > 0$ summing to $1$ and symmetric bounds $0 \le c_{ij} = c_{ji} \le 1$ on an undirected graph $E$. Set $c_{ij}=0$ on non-edges. Call the ensemble feasible if $F(\rho_i,\rho_j)\ge c_{ij}$ on every edge.
@@ -730,7 +735,7 @@ Fix positive probabilities $p_1,\dots,p_n > 0$ summing to $1$ and symmetric boun
 On $\bigoplus_{i=1}^n \calH_i$, the row operator $A = [A_1 \cdots A_n]$ satisfies $A A^* = \bar{\rho}$ and $A^* A = \Gamma$, so $S(\bar{\rho}) = S(\Gamma)$, $\Gamma_{ii} = p_i\rho_i\vert_{\calH_i}$, and $\norm{\Gamma_{ij}}_1 = \sqrt{p_i p_j} F(\rho_i,\rho_j)$.
 Since $\rho_i\vert_{\calH_i} > 0$, $B = \bigoplus_i \log(\rho_i\vert_{\calH_i})$ is bounded Hermitian and $\Tr(\Gamma B) = \sum_i p_i \Tr(\rho_i\log\rho_i) = -\sum_i p_i S(\rho_i)$.
 For any real symmetric $K$ with $K_{ij} \ge 0$ ($i \ne j$) and $K_{ij} = 0$ on off-diagonal non-edges, form $T$ using the polar contractions $U_{ij}$ as in Part~(b).
-Then the Gibbs variational inequality~\eqref{eq:gibbs-var}, the Golden--Thompson inequality $\Tr(e^{T+B}) \le \Tr(e^T e^B)$~\cite{golden1965,thompson1965}, and the block-operator domination $\norm{(e^T)_{ii}} \le (e^K)_{ii}$ of Theorem~\ref{thm:gibbs-dom}(b) (applied after shifting $T,K$ by $aI$ so $K + aI \ge 0$ entrywise and padding the shifted blocks by zeros to a common size and compressing the exponential back to the original supports) give
+Pad the off-diagonal blocks by zero and the diagonal blocks by scalar identities. The support sum reduces this operator. Apply Theorem~\ref{thm:gibbs-dom}(b) to the padded $T+aI$ and $K+aI$ with $a$ large enough that $K_{ii}+a\ge0$ for every $i$. Cancelling $e^a$ gives $\norm{(e^T)_{ii}}\le(e^K)_{ii}$. Together with~\eqref{eq:gibbs-var} and Golden--Thompson $\Tr(e^{T+B})\le\Tr(e^T e^B)$~\cite{golden1965,thompson1965}, this gives
 \begin{align}
   \chi + \sum_{i=1}^n p_i K_{ii} + 2\sum_{\{i,j\}\in E} K_{ij}\sqrt{p_i p_j}\,F(\rho_i,\rho_j)
   &\;=\; S(\Gamma) + \Tr\bigl(\Gamma(T + B)\bigr) \nonumber \\
@@ -739,28 +744,38 @@ Then the Gibbs variational inequality~\eqref{eq:gibbs-var}, the Golden--Thompson
 By Step~3 of Theorem~\ref{thm:pure-opt}, $K_*$ vanishes on non-edges. Thus we may substitute $K=K_*$ in~\eqref{eq:mixed-chain}. Feasibility, complementary slackness and $\Tr(e^{K_*})=1$ give $\chi\le S(G_*)$. The pure ensemble of Theorem~\ref{thm:pure-opt}(d) attains equality.
 
 \emph{Unit thresholds.}
-If $c_{ij}=1$, fidelity one forces $\rho_i=\rho_j$. In a feasible real Gram factorization, equality in Cauchy--Schwarz likewise forces identical normalized vectors.
-Contract each connected component of such edges to one label, sum its probabilities, and take the maximum threshold between each pair of components.
-The reduced thresholds are below one. Splitting or merging identical signals preserves the average and the relative-entropy sum~\eqref{eq:holevo-def}. For Gram matrices it preserves the nonzero spectrum, since the weighted rank-one projectors of repeated vectors add to the projector weighted by the merged prior.
-This reduction works in every output space.
+Fidelity one forces identical states, and equality in Cauchy--Schwarz forces identical normalized Gram vectors.
+Merge each component of unit edges, adding its priors and taking the largest threshold between components. All remaining bounds are below one.
+Repeating a signal with split weights preserves the average and~\eqref{eq:holevo-def}. For pure signals it therefore preserves the nonzero Gram spectrum as well.
 
 \emph{Separable output spaces.}
-After contraction, choose finite-rank orthogonal projections $P_m\uparrow I$ strongly. Use the channels
+After contraction, take finite-rank projections $P_m\uparrow I$ strongly and use the channels
 \[
  \Phi_m(X)=P_m X P_m\oplus \Tr((I-P_m)X)\ketbra{*}{*}
 \]
-with a single flag orthogonal to $\calH$. Each output has support in $\operatorname{ran} P_m\oplus\C$. Root fidelity cannot decrease under a channel (apply an isometric dilation to purifications), so each truncated ensemble is feasible and its $\chi$ is bounded by the finite optimum.
-View both $\Phi_m(\rho_i)$ and $\rho_i\oplus0$ on $\calH\oplus\C$. The former converges to the latter in trace norm by finite-rank approximation of $\rho_i$ and vanishing flag weight. The averages converge as well.
+with a flag orthogonal to $\calH$. An isometric dilation applied to purifications shows that channels cannot decrease root fidelity. Thus each ensemble on $\operatorname{ran}P_m\oplus\C$ is feasible.
+On $\calH\oplus\C$, finite-rank approximation and vanishing flag weight give $\Phi_m(\rho_i)\to\rho_i\oplus0$ in trace norm.
 Lower semicontinuity of $\chi$~\cite[Theorem~1, applied to a constant output channel]{shirokov2016} gives
 $\chi(\{p_i,\rho_i\})\le\liminf_m\chi(\{p_i,\Phi_m(\rho_i)\})\le S(G_*)$.
 Real vectors for the reduced problem, repeated within components, attain the bound. Taking the original fidelities as thresholds proves the replacement assertion.
 
 \emph{Part \textup{(b)}.}
-Expanding $D(\Gamma \Vert \Omega) = -S(\Gamma) - \Tr(\Gamma(T+B)) + \log Z$ and using $\Tr(\Gamma(T+B)) = \sum_i p_i (K_*)_{ii} + 2\sum_{\{i,j\}\in E} (K_*)_{ij}\sqrt{p_i p_j}F(\rho_i,\rho_j) - \sum_i p_i S(\rho_i)$ together with complementary slackness $(K_*)_{ij}(G_*)_{ij} = (K_*)_{ij}\sqrt{p_i p_j}\,c_{ij}$ and $S(G_*) = -\Tr(G_* K_*)$ directly rearranges into~\eqref{eq:deficiency}.
-Each of the three terms on the right-hand side is nonnegative ($Z \le \Tr(e^{K_*}) = 1$ by~\eqref{eq:mixed-chain}).
+The deficiency identity adds the Gibbs remainder in~\eqref{eq:mixed-chain} to the constraint slack.
+Indeed $S(\Gamma)+\Tr(\Gamma(T+B))=\log Z-D(\Gamma\Vert\Omega)$.
+Substitute the first line of~\eqref{eq:mixed-chain} at $K_*$ and use $S(G_*)=-\Tr(G_*K_*)$ and complementary slackness to obtain~\eqref{eq:deficiency}. We can sum over all $i<j$ since a zero floor forces $(K_*)_{ij}=0$ by Step~3 of Theorem~\ref{thm:pure-opt}.
+All terms are nonnegative by feasibility, relative entropy positivity and $Z\le\Tr(e^{K_*})=1$.
+
+The partition term controls a commutator. Write $a_m=\Tr[(e^{T/m}e^{B/m})^m]$. For $m=2^k$ set $X=e^{T/(2m)}$, $Y=e^{B/(2m)}$. The dyadic trace inequality (proved by induction in Lean) and cyclicity give $a_{2m}\le\Tr[((XY)^*XY)^m]=a_m$. The Lie product formula yields $a_m\to Z$. Expanding the squared Hilbert--Schmidt norm gives
+\[
+ \tfrac12\norm{[e^{T/2},e^{B/2}]}_{\rm HS}^2
+ = a_1-a_2 \le a_1-Z \le 1-Z\le-\log Z\le S(G_*)-\chi ,
+\]
+where the last three bounds follow from~\eqref{eq:mixed-chain}, $\log Z\le Z-1$ and~\eqref{eq:deficiency}, respectively.
+
+For arbitrary finite Hermitian $T,B$, equality $a_1=Z$ forces $e^{T/2}$ and $e^{B/2}$ to commute by the first bound. Their Hermitian logarithms then commute. Conversely, $[T,B]=0$ gives $e^{T+B}=e^Te^B$. This recovers the Golden--Thompson equality criterion~\cite{hp1993}, \cite[pp.~292--293]{petz1994}.
 
 \emph{Part \textup{(c)}.}
-If $\chi = S(G_*)$, then~\eqref{eq:deficiency} forces $Z = 1$, $\Gamma = \Omega = e^{T+B}$, and equality in every step of~\eqref{eq:mixed-chain}.
+If $\chi=S(G_*)$, then~\eqref{eq:deficiency} gives $Z=1$ and $\Gamma=\Omega=e^{T+B}$. Every step of~\eqref{eq:mixed-chain} is tight, so $[T,B]=0$.
 Expand the exponentials after adding a common diagonal shift $aI$ that makes $K_*+aI$ entrywise nonnegative.
 Each closed walk at $i$ with positive scalar weight contributes that weight times $\RePart\Tr(\rho_i V)$ in the block trace, with $V$ the ordered product of its contractions on $\calH_i$ (identity on a diagonal step).
 Each factor $\RePart\Tr(\rho_i V)$ is at most one. The absolutely convergent sum of the weighted deficits vanishes, so each such factor equals one.
@@ -769,14 +784,14 @@ Its expectation against the faithful restriction of $\rho_i$ vanishes, hence $I-
 As $(I-V)^*(I-V)\preceq2(I-\RePart V)$, every such product is the identity.
 
 The two return walks on a positive-multiplier edge give $U_{ij}U_{ij}^*=I_{\calH_i}$ and $U_{ij}^*U_{ij}=I_{\calH_j}$.
-Choose a root in each component $C$. Transport along a spanning tree provides unitaries $W_i:\calH_C\to\calH_i$ from the root space, with $U_{ij}=W_iW_j^*$ on tree edges. Closing each remaining edge along the tree gives the same identity there.
-In these coordinates $T_C=K_*[C]\otimes I$ and $B_C$ has diagonal blocks $\log(W_i^*\rho_i W_i)$.
-Equality in Golden--Thompson forces $[T,B]=0$~\cite[pp.~292--293]{petz1994}. On each active edge, the off-diagonal commutator block is the nonzero multiplier times the difference of these logarithms.
-Thus the \emph{transported restrictions} $W_i^*\rho_i W_i$ agree throughout $C$, say with value $\sigma_C$. The physical output states may differ.
+Compare the closed-walk criterion for balance in unitary gain graphs~\cite[Proposition~8 and Theorem~3]{cdd2021}.
+Choose a root in each component $C$. Any two paths to the same vertex give the same transport, since following one and reversing the other gives a closed walk. The resulting unitaries $W_i:\calH_C\to\calH_i$ from the root space satisfy $U_{ij}=W_iW_j^*$ on every active edge.
 
-In these coordinates $\Gamma=e^{T+B}=\bigoplus_C G_*[C]\otimes\sigma_C$.
-The maps $A_i W_i$ therefore have the same joint Gram operator as the maps $x\mapsto\sqrt{p_i}\,\psi_i^*\otimes\sqrt{\sigma_C}\,x$ in mutually orthogonal component spaces.
-Sending sums of images of one family to the corresponding sums of the other preserves squared norms, hence defines a common isometry on their spans. Multiplying each map by its adjoint and dividing by $p_i$ gives the stated signal form.
+In root coordinates $T_C=K_*[C]\otimes I$ and $B_C$ has diagonal blocks $L_i=\log(W_i^*\rho_i W_i)$. For each active edge, $0=[T,B]_{ij}=(K_*)_{ij}(L_j-L_i)$. Thus the transported states $W_i^*\rho_i W_i=e^{L_i}$ coincide throughout $C$, say with value $\sigma_C$. The physical states may differ.
+
+Hence $\Gamma=e^{T+B}=\bigoplus_C G_*[C]\otimes\sigma_C$.
+The maps $A_i W_i$ have the same joint Gram operator as the maps $x\mapsto\sqrt{p_i}\,\psi_i^*\otimes\sqrt{\sigma_C}\,x$ in mutually orthogonal component spaces.
+Identifying corresponding sums of images preserves their norms and defines a common isometry on the spans. Multiplying each map by its adjoint and dividing by $p_i$ gives the stated form.
 Moreover $\Gamma\succ0$ on $\bigoplus_i\calH_i$, so $\dim\calH\ge\operatorname{rank}\bar\rho=\operatorname{rank}\Gamma=\sum_i\dim\calH_i\ge n$.
 
 Conversely, the indicated tensor products have the optimal pure root fidelities within each component and zero between components, as does the canonical realization since $G_*=e^{K_*}$ is block diagonal. They are feasible.
@@ -807,22 +822,23 @@ Thus on $P_3$ and $C_4$ in Example~\ref{ex:path-slack} and Theorem~\ref{thm:fann
 Prescribing zero on the remaining pairs as well strictly lowers the optimum. On $P_3$ the zero forces singularity, and on $C_4$ the optimal opposite entries are $t^2/4>0$. This excludes equality for every choice of phases.
 
 \begin{proposition}[Closed-form graph families]\label{prop:closed-forms}
-Let $p = (1/n,\dots,1/n)$ be uniform and $c \in (0,1)$ be a common lower bound on the edges of a simple graph $G_{\mathrm{gr}}=(V,E)$ with adjacency matrix $A$. Non-edges are free. In part~(c) the edge bounds may vary.
+Let $p = (1/n,\dots,1/n)$ be uniform and $c \in (0,1)$ be a common lower bound on the edges of a simple graph $G_{\mathrm{gr}}=(V,E)$ with adjacency matrix $A$. Non-edges are free. Part~(c) allows arbitrary positive priors and varying edge bounds.
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=2pt]
-  \item \textup{(Complete graph $K_n$.)} The unique maximizer has spectrum $\bigl(\tfrac{1+(n-1)c}{n},\,\tfrac{1-c}{n},\dots,\tfrac{1-c}{n}\bigr)$, whose entropy grows as $(1-c)\log n + O(1)$ as $n \to \infty$.
-  \item \textup{(Connected vertex- and edge-transitive graphs of degree $d > 0$.)} Setting $G_\beta = e^{\beta A}/Z(\beta)$ with $Z(\beta) = \Tr(e^{\beta A})$ gives diagonal $1/n$ and common normalized edge entry $f(\beta) = \frac{1}{d}(\log Z)'(\beta)$, which increases strictly from $0$ to $1$ on $(0,\infty)$.
+  \item \textup{(Complete graph $K_n$.)} The real optimizer $G_*$ has spectrum $\bigl(\tfrac{1+(n-1)c}{n},\,\tfrac{1-c}{n},\dots,\tfrac{1-c}{n}\bigr)$, whose entropy grows as $(1-c)\log n + O(1)$ as $n \to \infty$.
+  \item \textup{(Vertex- and edge-transitive graphs of degree $d > 0$.)} Setting $G_\beta = e^{\beta A}/Z(\beta)$ with $Z(\beta) = \Tr(e^{\beta A})$ gives diagonal $1/n$ and common normalized edge entry $f(\beta) = \frac{1}{d}(\log Z)'(\beta)$, which increases strictly from $0$ to $1$ on $(0,\infty)$.
   Choosing the unique $\beta > 0$ with $f(\beta) = c$ yields the exact supremum $\sup\chi = \log Z(\beta) - \beta d c$.
   In particular, for the $4$-cycle $C_4$ ($d = 2$), $Z(\beta) = 4\cosh^2\beta$, $\tanh\beta = c$, and $\sup\chi = \log 4 - (1+c)\log(1+c) - (1-c)\log(1-c)$, recovering Theorem~\ref{thm:fannes-c4}(d).
   \item \textup{(Paths.)} On a path with positive adjacent bounds $c_{i,i+1} \in (0,1)$, every adjacent constraint binds: deleting any vanishing multiplier $(K_*)_{i,i+1} = 0$ would disconnect $K_*$ and force $(e^{K_*})_{i,i+1} = 0 < b_{i,i+1}$.
-  Thus $G_*$ is the unique positive definite completion of the prescribed diagonal and adjacent entries whose logarithm is tridiagonal.
+  Thus $G_*$ is the unique real symmetric positive definite completion of the prescribed diagonal and adjacent entries whose logarithm is tridiagonal.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-For~(a), $n=1$ is immediate. Otherwise the matrix $((1-c)I+c\mathbf{1}\mathbf{1}^\top)/n$ has the displayed spectrum. Its logarithm has constant off-diagonal entry $n^{-1}\log((1+(n-1)c)/(1-c))>0$, so Theorem~\ref{thm:gibbs-dom}(c) certifies optimality. Summing the small eigenvalues' entropy contributions gives the asymptotic formula.
-For~(b), vertex and edge transitivity force $(e^{\beta A})_{ii} = Z(\beta)/n$ and $(e^{\beta A})_{ij} = Z'(\beta)/(nd)$ on every edge; strictly positive variance of $A$'s eigenvalues relative to the Gibbs weights makes $f'(\beta) > 0$, with $f(0) = 0$ and $\lim_{\beta\to\infty} f(\beta) = 1$ since the constant vector has top eigenvalue $d$.
-Thus $K = \beta A$ satisfies KKT optimality and Theorem~\ref{thm:gibbs-dom}(c) certifies $\sup\chi = \log Z(\beta) - \beta d c$.
-For~(c), Step~3 of Theorem~\ref{thm:pure-opt} makes $K_*$ tridiagonal, so the cut argument in the statement applies. If $H=e^L$ with $L$ symmetric tridiagonal has the same diagonal and adjacent entries, then $\Tr((H-G_*)L)=\Tr((H-G_*)K_*)=0$. Hence $D(H\Vert G_*)+D(G_*\Vert H)=0$, forcing $H=G_*$.
+For~(a), $n=1$ is immediate. Otherwise the matrix $((1-c)I+c\mathbf{1}\mathbf{1}^\top)/n$ has the displayed spectrum. Its logarithm has constant off-diagonal entry $n^{-1}\log((1+(n-1)c)/(1-c))>0$, so Theorem~\ref{thm:gibbs-dom}(c) certifies optimality. With $a=(1-c)/n$ and $h(x)=-x\log x$, the remainder is $h(a+c)+h(1-c)-h(a)$, bounded uniformly since $0\le h(x)\le 1/e$ on $[0,1]$.
+For~(b), symmetry gives diagonal $Z/n$ and edge entries $Z'/(nd)$ in $e^{\beta A}$. For $s<t$ the Gibbs states differ since their logarithms differ on each edge. Applying strict Gibbs optimality at both parameters and adding gives $(t-s)d[f(t)-f(s)]>0$.
+Also $f(0)=0$. Comparing with the constant rank-one state gives $\beta d\le \log Z=S(G_\beta)+\beta d f(\beta)\le\log n+\beta d f(\beta)$. Since $f\le1$ by positivity of the two-by-two principal minors, $f(\beta)\to1$. This argument allows disconnected graphs.
+At $f(\beta)=c$ the dual test $K=\beta A$ in Theorem~\ref{thm:gibbs-dom}(c) gives the attained bound $\log Z(\beta)-\beta d c$. The normalized logarithm $K_*=\log G_\beta=\beta A-(\log Z(\beta))I$ has the same off-diagonal multipliers.
+For~(c), Step~3 of Theorem~\ref{thm:pure-opt} makes $K_*$ tridiagonal, so the cut argument forces binding. The fixed-entry characterization then follows from Pavlov, Sturmfels and Telen~\cite[Thm.~5.1]{pst2024} and Pavlov~\cite[Thm.~7.1]{pavlov2024}. If $H=e^L$ with $L$ symmetric tridiagonal has the same diagonal and adjacent entries, then $\Tr((H-G_*)L)=\Tr((H-G_*)K_*)=0$. Hence $D(H\Vert G_*)+D(G_*\Vert H)=0$, forcing $H=G_*$.
 \end{proof}
 
 \section{Dimension restrictions and remaining questions}\label{sec:open}
@@ -842,10 +858,9 @@ $1+2xyz-x^2-y^2-z^2=0$, hence $\Tr(G^2)=(5+4xyz)/9\ge5/9$.
 Writing the two possibly nonzero eigenvalues as $u,1-u$ with $u\ge1/2$ yields $u\ge2/3$.
 Thus $S(G)\le\log3-\tfrac23\log2<\log2$, with equality in the first bound for two identical rays and a third orthogonal ray.
 
-\begin{enumerate}[leftmargin=2em,itemsep=3pt]
-  \item \textbf{Formalization.} The companion Lean development proves the finite mixed optimum by a basis measurement. The separable limit, deficiency identity and equality classification still need formal proofs in this project.
-  \item \textbf{Fixed dimension.} Can the loss caused by a rank cap be estimated from $G_*$ and the thresholds, while allowing complex phases?
-  \item \textbf{Exact overlaps.} Corollary~\ref{cor:exact} decides when the loss vanishes. How large can it be as a function of the prescribed pairs and their slack?
+\begin{enumerate}[leftmargin=2em,itemsep=1pt,topsep=3pt]
+  \item \textbf{Fixed dimension.} Can $G_*$ and the thresholds bound the loss under a rank cap with complex phases?
+  \item \textbf{Exact overlaps.} How does the loss depend on which pairs are prescribed and their slack?
   \item \textbf{Three mixed states.} Independent verification of the proof reported in~\cite{trureturing} would clarify the status of Conjecture~1 of~\cite{fmrz2012}. Theorem~\ref{thm:fannes-c4} concerns four states only.
 \end{enumerate}
 
@@ -853,8 +868,7 @@ Thus $S(G)\le\log3-\tfrac23\log2<\log2$, with equality in the first bound for tw
 
 \subsection{Scope of the formal results}
 
-The standalone archive pins Lean and Mathlib 4.24.0. The offline verifier compiles seven modules with \texttt{--trust=0 -DwarningAsError=true}. It checks source hashes, compares the locations, printed signature hashes and axiom sets of 106 named theorems with \texttt{inventory.tsv}, and runs \texttt{\#print axioms} on the declarations in \texttt{theorems.tsv}.
-\texttt{Audit.lean} rejects local axioms and dependencies beyond \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The verifier replays all 251 local constants through Lean's kernel.
+The verifier checks file hashes and the locations, signatures and axioms of 744 named theorems. Lean~4.24.0 replays all local constants in 152 modules. Proof tags identify supporting results.
 
 \begin{table}[ht]
   \centering
@@ -865,41 +879,186 @@ The standalone archive pins Lean and Mathlib 4.24.0. The offline verifier compil
     \toprule
     Result & Selected declarations in \texttt{SignalInfo} & Scope in the standalone archive \\
     \midrule
-    Thm.~\ref{thm:gibbs-dom} & \nolinkurl{matrix_gibbs_variational}, \nolinkurl{trace_exp_domination}, \nolinkurl{BlockDomination.domination}, \nolinkurl{dual_certificate} & Gibbs, scalar and block domination, and the phase-aligned dual inequality. \\
-    Lemma~\ref{lem:series} & \nolinkurl{neg_mul_log_hasSum}, \nolinkurl{seriesEntropy_eq_vNEntropy} & Scalar series and matrix entropy identity. \\
-    Thm.~\ref{thm:pure-opt} & \nolinkurl{jozsa_schlienz_exact}, \nolinkurl{maximizer_kkt} & Maximum, uniqueness, positivity, universal bound and real vectors with the stated Gram matrix. The second declaration gives the multiplier conditions. \\
+    Thm.~\ref{thm:gibbs-dom} & \nolinkurl{matrix_gibbs_variational}, \nolinkurl{dual_certificate} & Gibbs bound and phase-aligned dual bound. The archive also includes block domination. \\
+    Lemma~\ref{lem:series} & \nolinkurl{neg_mul_log_hasSum}, \nolinkurl{complex_trace_series} & Scalar series and complex matrix entropy identity. \\
+    Thm.~\ref{thm:pure-opt} & \nolinkurl{jozsa_schlienz_exact}, \nolinkurl{maximizer_kkt} & Unique real optimizer, positivity, upper bound, attaining vectors and multipliers. \\
     Thm.~\ref{thm:neg-offdiag} & \nolinkurl{negative_offdiag_min_entropy} & Matrix entropy comparison, including singular competitors. \\
-    Thm.~\ref{thm:js-d1-d2} & \nolinkurl{jozsa_schlienz_D1_impossible}, \nolinkurl{jozsa_schlienz_D2_impossible} & The two matrix inequalities. The text also computes the spectra and purities. \\
-    Thm.~\ref{thm:capacity} & \nolinkurl{mbStates_capacity_le}, \nolinkurl{mbStates_uniform_entropy}, \nolinkurl{defStates_capacity_exact}, \nolinkurl{jozsa_schlienz_capacity_increase} & Bounds for all priors, attainment at the uniform prior, and strict comparisons for the displayed vectors. \\
-    Thm.~\ref{thm:fannes-c4} & \nolinkurl{fannes_four_state_counterexample}, \nolinkurl{fannesGibbs_entropy}, \nolinkurl{fannes_four_cycle_gibbs_optimum} & Realization with entropy $S(H)$, strict chain, entropy formula and global bound. \\
+    Thm.~\ref{thm:js-d1-d2} & \nolinkurl{jozsa_schlienz_D1_impossible}, \nolinkurl{jozsa_schlienz_D2_impossible} & The matrix inequalities. The archive also checks spectra and purities. \\
+    Thm.~\ref{thm:capacity} & \nolinkurl{defStates_capacity_exact}, \nolinkurl{jozsa_schlienz_capacity_increase} & All priors, uniform attainment and strict entropy gain for the displayed vectors. \\
+    Thm.~\ref{thm:fannes-c4} & \nolinkurl{fannes_four_state_counterexample}, \nolinkurl{fannes_four_cycle_gibbs_optimum} & Realization with entropy $S(H)$, strict chain, entropy formula and global bound. \\
     \bottomrule
   \end{tabularx}
-  \caption{\small\color{quiet}Selected formal results. Each tag points to a supporting declaration. Numerical values and additional prose deductions have separate checks or arguments.}
+  \caption{\small\color{quiet}Paper-to-proof index in \nolinkurl{theorems.tsv}. All named theorems appear in \nolinkurl{inventory.tsv}.}
   \label{tab:lean-map}
 \end{table}
 
-\textbf{Companion proofs.}
-The repository's \nolinkurl{studies/frontiers/signal-information} directory separately proves the finite part of Theorem~\ref{thm:mixed-opt}(a).
-Measuring $\Gamma$ and $Q=e^B$ in an eigenbasis of $T$, relative-entropy monotonicity and the scalar Gibbs inequality give $S(\Gamma)+\Tr(\Gamma(B+T))\le\log\Tr(Qe^T)$ directly.
-Thus the upper bound follows without a Golden--Thompson step.
-\texttt{SignalRead.optimum} handles bounds up to one, \texttt{SignalRead.graph} allows free non-edges, and \texttt{SignalRead.unique} proves uniqueness of the real optimizer.
-\nolinkurl{SignalRead.real_signals} and \nolinkurl{SignalRead.replace_noise} give the real realization and replacement results. The latter is an existence statement at fixed prior and need not be implemented by a common quantum channel.
-Run \verb|python3 tools/verify_frontiers.py --only lean| from the repository root to check these proofs.
+Only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} are allowed. In a fresh extraction run \verb|python3 verify.py --cache --fresh|. Some formal proofs take a different route.
 
-\textbf{Written and numerical results.}
-The arguments for Propositions~\ref{prop:three-class} and~\ref{prop:closed-forms}, the separable limit, the Golden--Thompson proof, Theorem~\ref{thm:mixed-opt}(b,c), Corollary~\ref{cor:exact} and the rank example are given in the text.
-The Python script \nolinkurl{verification/check_signal_information.py} checks four characteristic polynomials and purities over the rationals. It tests the capacities on a grid, the cycle formulas at seven parameter values, the path optimum, six complete graphs and 24 mixed ensembles numerically. Floating-point residuals can vary across Python versions.
+\textbf{Companion proofs.}
+In \nolinkurl{SignalInfo/Mixed}, \texttt{SignalRead.optimum} includes unit thresholds. In \nolinkurl{SignalInfo/GMT}, \texttt{representFactor} proves~\eqref{eq:gmt-block} and \texttt{finiteGraphDuality} proves all six implications of Proposition~\ref{prop:gmt} independently of that optimum.
+
+In \nolinkurl{SignalInfo/Extension}, \texttt{logOptimum} and \texttt{logReplacement} prove Theorem~\ref{thm:mixed-opt}(a) for a countably infinite orthonormal basis. A polar contraction realizes the trace norm as an overlap~\cite[cf.\ Thm.~2.4]{houqi}. For $X=\rho_i$, $Y=\bar\rho$, compress to the first $m$ basis vectors. Lean identifies $\lim_m[\Tr X_m(\log X_m-\log Y_m)+\Tr(Y_m-X_m)]$ on the relevant supports with $\lim_{r\downarrow0}\Tr X[\log(X+rI)-\log(Y+rI)]$. The former is $D(X\Vert Y)$ by the compression theorem cited after~\eqref{eq:holevo-def}.
+
+For (b) and (c), \texttt{goldenTraceIff} proves the Golden--Thompson equality criterion. On the support sum, \texttt{goldenDeficiency} gives~\eqref{eq:deficiency} and the commutator bound, and \texttt{goldenRigidity} uses commutation and closed walks. The proofs \texttt{deficiency} and \texttt{rigidity} use a basis measurement.
+
+Lean also checks Propositions~\ref{prop:three-class} and~\ref{prop:closed-forms}, Corollary~\ref{cor:exact}, Example~\ref{ex:path-slack}, the rank obstruction, exact table entries and Theorem~\ref{thm:capacity} for arbitrary realizations of the stated overlaps. The capacity interpretation uses the coding theorem~\cite{sw1997,holevo1998}. Decimal estimates and historical claims lie outside Lean.
 
 \subsection{Author contributions and use of AI}
 
-Jason Adams initiated and directed the research through prompts, questions and suggestions. He did not derive any of the proofs.
+Jason Adams directed the research through prompts and questions. He derived none of the proofs.
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt,topsep=2pt]
-  \item \textbf{OpenAI ChatGPT and Codex} developed the graph and mixed-state arguments, semigroup bound, negative-off-diagonal proof, D1 and D2 examples, signed cycle, initial solver and literature review. Codex wrote the block-domination module, revised the proofs and attribution, derived the exact-overlap criterion and rank example, strengthened the Lean statements for Theorems~\ref{thm:pure-opt} and~\ref{thm:fannes-c4}, and extended the checks.
-  \item \textbf{Google Antigravity (Gemini)} wrote the main standalone Lean modules, including the cycle optimum, built the verifier and Python checks, checked references, drew Figure~\ref{fig:main} and drafted the paper and release.
+  \item \textbf{OpenAI ChatGPT and Codex} developed the graph, mixed-state, walk and negative-off-diagonal proofs, D1 and D2 examples, signed cycle, solver and literature review. Codex proved Corollary~\ref{cor:exact}, the rank example and Proposition~\ref{prop:gmt}, formalized the block results and both rigidity proofs, integrated the archive and revised the paper and checks.
+  \item \textbf{Google Antigravity (Gemini)} wrote the original core Lean modules, verifier and Python checks, checked references, drew Figure~\ref{fig:main} and drafted the paper and release.
   \item \textbf{Anthropic Claude} reviewed the mathematics and references, replaced Step~2 of Theorem~\ref{thm:pure-opt}'s proof and corrected two DOIs.
 \end{itemize}
-No AI system is an author. Formal checks concern the encoded statements. Independent human review of the arguments, references and attribution remains pending.
+No AI system is an author. Independent review of the proofs, references and attribution is pending.
 
+\clearpage
+\appendix
+\section{Equivalence with the finite-graph trace inequality}\label{app:gmt}
+
+The trace estimate of G\"uneysu, Milatovic and Truc~\cite[Theorem~2.21(ii), Eq.~(18), p.~18]{gmt2014}
+appeared in preprint form in 2013. We give both reductions. The equivalence concerns the
+\emph{family} of optimal values as the data vary. It does not include the infinite-graph theory
+of~\cite{gmt2014}, the separable limit, or the classification in Theorem~\ref{thm:mixed-opt}(c).
+
+\textbf{Finite-graph conventions.}
+Let $m_i>0$ be vertex masses and $b_{ij}=b_{ji}\ge0$ edge weights with $b_{ii}=0$.
+On each positive edge choose a unitary $U_{ij}=U_{ji}^*$ on $\C^d$, transporting from $j$ to $i$.
+The scalar Laplacian $L$ and connection Laplacian $L_U$ in orthonormal coordinates have blocks
+\[
+ L_{ii}=\frac{\sum_j b_{ij}}{m_i},\qquad L_{ij}=-\frac{b_{ij}}{\sqrt{m_i m_j}}\ (i\ne j),
+ \qquad (L_U)_{ii}=L_{ii}I_d,\qquad (L_U)_{ij}=L_{ij}U_{ij}\ (i\ne j).
+\]
+Blocks on missing edges are zero. These formulas follow by taking $x_i\mapsto\sqrt{m_i}x_i$
+from the weighted space to ordinary coordinates. In particular, the diagonal entry
+$(e^{-tL})_{ii}$ equals $m_i p(t,i,i)$ in the kernel notation of~\cite{gmt2014}.
+On a finite graph a constant lower bound on the potentials suffices for the hypotheses
+of~\cite[Theorem~2.21(ii)]{gmt2014}. Disconnected graphs follow by addition.
+
+\begin{proposition}[Finite graph duality]\label{prop:gmt}
+The following assertions, quantified over all finite sizes and all indicated data, are equivalent.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em,itemsep=3pt]
+\item \textup{(GMT trace bound.)} For every graph as above, $t>0$ and Hermitian site potentials
+$V=\bigoplus_i V_i$,
+\begin{equation}\label{eq:gmt-trace}
+  \Tr e^{-t(L_U+V)} \le \sum_i (e^{-tL})_{ii}\Tr e^{-tV_i}.
+\end{equation}
+\item \textup{(Normalized bound.)} Let $K=K^\top$ be real with $K_{ij}\ge0$ for $i\ne j$
+and unrestricted diagonal. Set $T_{ii}=K_{ii}I_d$, $T_{ij}=K_{ij}U_{ij}$ for $i\ne j$, with
+independent unitary choices on its positive edges as above. For any positive definite density
+matrices $\sigma_i$ on $\C^d$ and $B=\bigoplus_i\log\sigma_i$,
+\begin{equation}\label{eq:gmt-normal}
+  \Tr e^{T+B}\le\Tr e^K .
+\end{equation}
+\item \textup{(Entropy bound.)} For every such $K$ and every finite ensemble with positive
+priors and finite-dimensional output,
+\begin{equation}\label{eq:gmt-dual}
+ \chi+\sum_i p_i K_{ii}+2\sum_{i<j} K_{ij}\sqrt{p_i p_j}\,F(\rho_i,\rho_j)
+ \le\log\Tr e^K .
+\end{equation}
+\item \textup{(Signal optimum.)} Equality~\eqref{eq:mixed-sup} holds for every positive prior
+and every graph of lower bounds in $[0,1]$, with the supremum over all finite output dimensions.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{(i) implies (ii).}
+Work on each connected component of the positive edges of $K$ separately.
+By Perron--Frobenius applied after a scalar shift, choose $h>0$ with $Kh=\lambda h$ for the
+largest eigenvalue on this component. Take
+\[
+ m_i=h_i^2,\qquad b_{ij}=h_i h_j K_{ij}\quad(i\ne j),\qquad V_i=-\log\sigma_i .
+\]
+The degree is $\sum_j b_{ij}/m_i=\lambda-K_{ii}$. Thus $L=\lambda I-K$ and
+$L_U=\lambda I-T$. This choice of masses absorbs the entire diagonal of $K$.
+At $t=1$ each local trace $\Tr e^{-V_i}$ is one. Cancel $e^{-\lambda}$ on the two sides of
+\eqref{eq:gmt-trace} and sum over components. Isolated vertices give equality.
+
+\emph{(ii) implies (i).}
+Put $z_i=\Tr e^{-tV_i}$, $D=\diag(\log z_i)$, $\sigma_i=e^{-tV_i}/z_i$ and $K=-tL+D$.
+Then $T+B=-t(L_U+V)$. Applying~\eqref{eq:gmt-normal} and then
+Golden--Thompson~\cite{golden1965,thompson1965} on the scalar vertex space gives
+\[
+ \Tr e^{-t(L_U+V)}\le \Tr e^{-tL+D}\le\Tr(e^{-tL}e^D)
+ =\sum_i(e^{-tL})_{ii}z_i .
+\]
+
+\emph{The block representation.}
+Let $X\succeq0$ have trace one on $\bigoplus_{i=1}^n\C^d$, with $p_i=\Tr X_{ii}>0$. For any factorization $X=A^*A$ with $A:\bigoplus_i\C^d\to\C^r$, write
+$A=[A_1\ \cdots\ A_n]$, $q_i=X_{ii}/p_i$ and
+$\rho_i=A_iA_i^*/p_i$. Then, even for singular $X$,
+\begin{equation}\label{eq:gmt-block}
+ \chi=S(X)-\sum_i p_i S(q_i),\qquad
+ \norm{X_{ij}}_1=\sqrt{p_i p_j}\,F(\rho_i,\rho_j).
+\end{equation}
+\leantag{SignalRead.GMT.representFactor} Indeed $AA^*=\bar\rho$ has the nonzero spectrum of $X$, and each $\rho_i$ has that of $q_i$.
+Writing $A_i=\sqrt{p_i}\sqrt{\rho_i}\,W_i$ by polar decomposition gives
+$W_iW_i^*$ equal to the support projection of $\rho_i$. Hence multiplying
+$\sqrt{\rho_i}\sqrt{\rho_j}$ on the left by $W_i^*$ and on the right by $W_j$ preserves
+its nonzero singular values. Conversely, any finite ensemble gives this representation
+with $A_i=\sqrt{p_i}\sqrt{\rho_i}$ \leantag{SignalRead.GMT.canonicalFactor}. For this choice the entropy
+identity is equivalently $\chi=H(p)-D(X\Vert\bigoplus_i X_{ii})$, as in
+Hirche and Reeb~\cite[Eq.~(49)]{hr2018}, with $H(p)=-\sum_i p_i\log p_i$.
+
+\emph{(ii) implies (iii).}
+Use this last choice of $A_i$. For each $i<j$ extend the polar factor of the square
+block $X_{ij}$ to a unitary $U_{ij}$ and set $U_{ji}=U_{ij}^*$. Thus
+$\RePart\Tr(U_{ij}^* X_{ij})=\norm{X_{ij}}_1$.
+With $\sigma_i=(1-\varepsilon)q_i+\varepsilon I_d/d$ for $0<\varepsilon<1$, apply
+the Gibbs bound~\eqref{eq:gibbs-var} and~\eqref{eq:gmt-normal} to obtain
+\[
+ S(X)+\Tr\bigl(X(T+B)\bigr)\le\log\Tr e^{T+B}\le\log\Tr e^K .
+\]
+As $\varepsilon\downarrow0$, $\Tr(q_i\log\sigma_i)\to-S(q_i)$ by diagonalization, even
+when $q_i$ is singular. Equation~\eqref{eq:gmt-block} now gives~\eqref{eq:gmt-dual}.
+
+\emph{(iii) implies (ii).}
+Fix $T,B$ as in (ii) and take $X=e^{T+B}/\Tr e^{T+B}$, which has positive block weights.
+This is the equality case of the Gibbs formula (see also~\cite[Fact~II.2]{bsw2023}).
+Using~\eqref{eq:gmt-block} for this $X$ and $\RePart\Tr(U_{ij}^*X_{ij})\le\norm{X_{ij}}_1$,
+\begin{align*}
+ \log\Tr e^{T+B}
+ &=S(X)+\Tr\bigl(X(T+B)\bigr)\\
+ &\le\chi+\sum_i p_i K_{ii}+2\sum_{i<j} K_{ij}\norm{X_{ij}}_1
+       -\sum_i p_i D(q_i\Vert\sigma_i)
+ \le\log\Tr e^K .
+\end{align*}
+Indeed $\Tr(XB)=-\sum_i p_i\bigl(S(q_i)+D(q_i\Vert\sigma_i)\bigr)$.
+The last step uses (iii) and nonnegativity of relative entropy. This allows arbitrary
+$\sigma_i$, even when they differ from the conditional blocks $q_i$.
+
+\emph{(iii) implies (iv).}
+First take all thresholds below one. Use only the real optimization in
+Theorem~\ref{thm:pure-opt}(a,b) to choose $K_*=\log G_*$. Its off-diagonal entries are
+nonnegative and $\Tr e^{K_*}=1$. Feasibility and complementary slackness in
+\eqref{eq:gmt-dual} give
+\[
+ \chi\le -\sum_i p_i(K_*)_{ii}
+          -2\sum_{i<j}(K_*)_{ij}\sqrt{p_i p_j}\,c_{ij}
+       =-\Tr(G_*K_*)=S(G_*).
+\]
+The vectors $\sqrt{G_*}\,e_i/\sqrt{p_i}$ attain the bound, where $e_i$ are the coordinate vectors.
+For unit thresholds, merge identical signals and sum their priors as in Section~\ref{sec:mixed},
+then repeat the corresponding optimal vectors.
+
+\emph{(iv) implies (iii).}
+Given an ensemble, prescribe its actual fidelities as lower bounds on every pair.
+By (iv) there is a real feasible $G$ with $S(G)\ge\chi$. Since $K_{ij}\ge0$ off the
+diagonal, the left side of~\eqref{eq:gmt-dual} is at most
+$S(G)+\Tr(GK)\le\log\Tr e^K$ by~\eqref{eq:gibbs-var}.
+\end{proof}
+
+\begin{remark}
+For each $K$, the bound~\eqref{eq:gmt-dual} is sharp if the prior may vary.
+Take $G=e^K/\Tr e^K$ and $p_i=G_{ii}$. Adding a scalar multiple of $I$ before
+exponentiating shows that $G$ is entrywise nonnegative. Its normalized Gram vectors
+have $\sqrt{p_i p_j}\,F(\rho_i,\rho_j)=G_{ij}$, so the left side is
+$S(G)+\Tr(GK)=\log\Tr e^K$. At a prescribed prior the role of the real optimization
+is to select a $K_*$ that also satisfies the diagonal and complementary slackness conditions.
+\end{remark}
+
+\clearpage
 \begin{thebibliography}{99}
 
 \bibitem{holevo1973}
@@ -921,6 +1080,16 @@ A.~S.~Holevo.
 M.~E.~Shirokov and A.~S.~Holevo.
 \emph{Lower semicontinuity of the entropic disturbance and its applications in quantum information theory.}
 \href{https://arxiv.org/abs/1608.02203}{arXiv:1608.02203} (2016).
+
+\bibitem{shirokov2024}
+M.~E.~Shirokov.
+\emph{Lower semicontinuity of relative entropy disturbance and its consequences.}
+\href{https://doi.org/10.4213/sm10107e}{Sb.\ Math.\ \textbf{215}, 1549--1581 (2024)}.
+
+\bibitem{houqi}
+J.~Hou and X.~Qi.
+\emph{Fidelity of states in infinite dimensional quantum systems.}
+\href{https://arxiv.org/abs/1107.0354}{arXiv:1107.0354} (2011).
 
 \bibitem{uhlmann1976}
 A.~Uhlmann.
@@ -966,6 +1135,12 @@ Trureturing.
 \href{https://www.trureturing.org/research/fannes-demelo-roga-zyczkowski-2012-root-fidelity-holevo-bound/}{\emph{The three-state root-fidelity Holevo bound.}}
 Online proof report and audit status.
 
+\bibitem{hr2018}
+C.~Hirche and D.~Reeb.
+\emph{Bounds on information combining with quantum side information.}
+\href{https://doi.org/10.1109/TIT.2018.2842180}{IEEE Trans.\ Inf.\ Theory \textbf{64}, 4739--4757 (2018)}.
+\href{https://arxiv.org/abs/1706.09752}{arXiv:1706.09752}.
+
 \bibitem{golden1965}
 S.~Golden.
 \emph{Lower bounds for the Helmholtz function.}
@@ -992,6 +1167,18 @@ B.~G\"uneysu, O.~Milatovic, and F.~Truc.
 \emph{Generalized Schr\"odinger semigroups on infinite graphs.}
 \href{https://doi.org/10.1007/s11118-013-9381-6}{Potential Anal.\ \textbf{41}, 517--541 (2014)}.
 \href{https://arxiv.org/abs/1306.6062}{arXiv:1306.6062}.
+
+\bibitem{bsw2023}
+M.~Berta, D.~Sutter, and M.~Walter.
+\emph{Quantum Brascamp--Lieb dualities.}
+\href{https://doi.org/10.1007/s00220-023-04678-w}{Commun.\ Math.\ Phys.\ (2023)}.
+\href{https://arxiv.org/abs/1909.02383}{arXiv:1909.02383}.
+
+\bibitem{cdd2021}
+M.~Cavaleri, D.~D'Angeli, and A.~Donno.
+\emph{A group representation approach to balance of gain graphs.}
+\href{https://doi.org/10.1007/s10801-020-00977-w}{J.\ Algebr.\ Comb.\ \textbf{54}, 265--293 (2021)}.
+\href{https://arxiv.org/abs/2001.08490}{arXiv:2001.08490}.
 
 \bibitem{pst2024}
 D.~Pavlov, B.~Sturmfels, and S.~Telen.
