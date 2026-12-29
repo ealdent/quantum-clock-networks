@@ -1774,6 +1774,571 @@ Lean --trust=0 -DwarningAsError=true
 'Readout.time' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Readout.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+[direct/Sinks.lean]
+'Sinks.form_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sinks.acts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sinks.act_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sinks.adds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sinks.dip_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sinks.rises_little' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direct/Beside.lean]
+'Beside.from_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beside.to_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beside.steady' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beside.sinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beside.apart_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direct/Upheld.lean]
+'Upheld.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upheld.stay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upheld.gap_fades' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upheld.shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direct/Linear.lean]
+'Linear.exists_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linear.stays_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linear.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direct/Paired.lean]
+'Paired.match_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.lives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.timeless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.both_ways' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.to_one_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.from_one_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.far_fades' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paired.readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direct/York.lean]
+'York.rate_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'York.thins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'York.never_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'York.power_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'York.thins_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direct/Positive.lean]
+'Positive.Rule.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Positive.carries_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Positive.coherent' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direct/Einstein.lean]
+'Einstein.torus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Einstein.holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Einstein.one_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direct/Alike.lean]
+'Alike.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Alike.one_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direct/Threshold.lean]
+'Threshold.never' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direct/Dimensions.lean]
+'Dimensions.thins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimensions.fewer_than_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimensions.four_or_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimensions.even_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimensions.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direct/Steep.lean]
+'Steep.Waves.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steep.Waves.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steep.Waves.act_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steep.Waves.along_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direct/Falling.lean]
+'Falling.slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Falling.Pushed.first_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Falling.Pushed.second_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direct/Abating.lean]
+'Abating.Expands.fall₃' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Abating.Expands.size_falls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Abating.Expands.pushed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Abating.Expands.pushed_lives' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direct/Together.lean]
+'Together.apart_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Together.stay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Together.gap_fades' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Together.for_ever' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Overlap.lean]
+'Overlap.alike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.one_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.change_stays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.change_stays_from' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.law_stays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Overlap.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Linked.lean]
+'Linked.all_linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linked.history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linked.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Price.lean]
+'Price.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Solutions.lean]
+'Solutions.kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solutions.same_stays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solutions.one_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Lowest.lean]
+'Lowest.one_map' depends on axioms: [propext, Quot.sound]
+'Lowest.no_lowest' depends on axioms: [propext, Quot.sound]
+'Lowest.law' depends on axioms: [propext, Quot.sound]
+
+[direct/Root.lean]
+'Root.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Root.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Root.stay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Root.any_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Division.lean]
+'Division.over_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Division.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Division.one_division' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Division.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Moved.lean]
+'Moved.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moved.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moved.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moved.group' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Built.lean]
+'Built.loops_of_dial' depends on axioms: [propext, Quot.sound]
+'Built.walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Built.built' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Built.exactly_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Ruler.lean]
+'Ruler.Even.straight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruler.one_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruler.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruler.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruler.clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Needed.lean]
+'Needed.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Needed.exactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Arises.lean]
+'Arises.same_chance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arises.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Arises.emerges' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Allowed.lean]
+'Allowed.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Allowed.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Again.lean]
+'Again.loops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Again.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Again.time' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/InStep.lean]
+'InStep.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InStep.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InStep.in_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Disturbed.lean]
+'Disturbed.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disturbed.changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disturbed.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disturbed.history' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Factor.lean]
+'Factor.val_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Factor.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Factor.acts' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Blurred.lean]
+'Blurred.ov_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blurred.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blurred.one_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blurred.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Carrier.lean]
+'Carrier.Envelope.packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.steady' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carrier.shows' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Volume.lean]
+'Volume.bell_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Volume.bell_leak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Volume.fades' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Volume.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Volume.exists_packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Direction.lean]
+'Direction.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direction.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direction.no_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direction.lowest' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Chances.lean]
+'Chances.keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chances.no_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Woven.lean]
+'Woven.get_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Woven.still_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Woven.fact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Steady.lean]
+'Steady.turn_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Steady.law_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Rough.lean]
+'Rough.nearly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rough.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Unfrozen.lean]
+'Unfrozen.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unfrozen.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unfrozen.part' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Another.lean]
+'Another.same_question' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Another.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Coarse.lean]
+'Coarse.slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coarse.one_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coarse.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coarse.free' depends on axioms: [propext, Quot.sound]
+'Coarse.single' depends on axioms: [propext, Quot.sound]
+
+[questions/Carried.lean]
+'Carried.kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carried.moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carried.Rule.meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carried.Rule.only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carried.Rule.one_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Carried.Rule.history' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Lawful.lean]
+'Lawful.carries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lawful.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lawful.unmeasured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lawful.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lawful.fact' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Averaged.lean]
+'Averaged.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Averaged.rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Averaged.schrodinger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Averaged.equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Averaged.still' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Stepwise.lean]
+'Stepwise.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stepwise.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stepwise.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Stepwise.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Always.lean]
+'Always.flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Always.flow_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Always.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Always.always' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Unsure.lean]
+'Unsure.driven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unsure.sure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unsure.speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unsure.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Pace.lean]
+'Pace.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.straight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.one_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pace.clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Bound.lean]
+'Bound.tied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bound.nothing_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bound.law_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Unchanged.lean]
+'Unchanged.energy_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unchanged.history_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unchanged.nearly' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Floor.lean]
+'Floor.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Floor.one_way' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Solely.lean]
+'Solely.alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solely.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Weakly.lean]
+'Weakly.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weakly.names' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Almost.lean]
+'Almost.turn_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Almost.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Almost.almost' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Passes.lean]
+'Passes.means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passes.none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passes.some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passes.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Routes.lean]
+'Routes.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.speeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Routes.history' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Agrees.lean]
+'Agrees.settled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agrees.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agrees.leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agrees.loops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agrees.happens' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Represent.lean]
+'Represent.leg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Represent.carries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Represent.rays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Represent.history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Represent.defect' depends on axioms: [propext]
+
+[questions/Solve.lean]
+'Solve.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solve.exists_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Solve.exists_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Slices.lean]
+'Slices.energies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slices.slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Aloof.lean]
+'Aloof.named' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aloof.alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Boundless.lean]
+'Boundless.turn_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundless.means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundless.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundless.found' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundless.endless' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Typical.lean]
+'Typical.core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Typical.time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Typical.typical' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Occurs.lean]
+'Occurs.long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Occurs.occurs' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Measured.lean]
+'Measured.none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Measured.found' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Measured.either' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Slight.lean]
+'Slight.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slight.slight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slight.routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Kasner.lean]
+'Kasner.world' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasner.long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasner.varied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasner.constraint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasner.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasner.solution_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasner.kasner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kasner.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Untold.lean]
+'Untold.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Untold.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Untold.moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Untold.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Untold.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Untold.untold' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Departs.lean]
+'Departs.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Departs.mean_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Departs.fades' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Departs.leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Departs.cone_leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Departs.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Vast.lean]
+'Vast.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vast.tilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vast.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vast.turned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vast.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vast.vast' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Wide.lean]
+'Wide.lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wide.world' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wide.long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wide.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wide.leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wide.kasner' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Plenty.lean]
+'Plenty.question' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plenty.endless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plenty.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plenty.plenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Common.lean]
+'Common.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Common.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Common.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Gradual.lean]
+'Gradual.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gradual.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gradual.carry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gradual.history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gradual.lawless' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Swells.lean]
+'Swells.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swells.steadily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Swells.kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Enough.lean]
+'Enough.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Enough.decide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Enough.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Enough.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Tones.lean]
+'Tones.alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tones.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tones.corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tones.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tones.only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tones.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Bare.lean]
+'Bare.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bare.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bare.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bare.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bare.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bare.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bare.tells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bare.almost' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Levels.lean]
+'Levels.choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Levels.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Levels.products_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Levels.found' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Levels.every' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Suffices.lean]
+'Suffices.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Suffices.unmeasured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Suffices.not_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Suffices.found' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Suffices.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Suffices.touch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Suffices.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Suffices.sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Suffices.big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Suffices.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Suffices.kasner' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Returns.lean]
+'Returns.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Returns.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Returns.no_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Returns.state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Returns.none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Returns.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Returns.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Returns.ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Awhile.lean]
+'Awhile.straight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Awhile.one_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Awhile.awhile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Awhile.always' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Jointly.lean]
+'Jointly.share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jointly.exactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jointly.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Criterion.lean]
+'Criterion.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Criterion.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Criterion.exactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/AllOrNone.lean]
+'AllOrNone.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllOrNone.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllOrNone.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllOrNone.returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllOrNone.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllOrNone.all_or_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Decided.lean]
+'Decided.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decided.one_each' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decided.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decided.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Decided.time' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Beats.lean]
+'Beats.free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beats.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beats.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beats.found' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beats.all_or_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beats.exactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Sloped.lean]
+'Sloped.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sloped.time' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Kicked.lean]
+'Kicked.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kicked.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kicked.time' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/FreeField.lean]
+'FreeField.runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeField.time' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Scatters.lean]
+'Scatters.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scatters.leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Scatters.share' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Dust.lean]
+'Dust.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dust.leaves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dust.share' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 [gauge/check.py]
 one-tick laws on three readings: 46656 pairs, 18144 related by a frame, always exactly the pairs with conjugate loop products
 laws with trivial loop product carried to the law that does nothing: 36
@@ -2481,4 +3046,83 @@ largest change of any number, from 10 to 20 even levels: 8.6e-04, from 20 to 36:
    during inflation at 10^13 GeV: longer than about 2.4e-30 m, 1.2e-01 of the Hubble length
 ok
 
-PASS: 203 Lean files, 1367 standard-only axiom reports, 21 exact calculation scripts, 15 floating-point scripts.
+[direct/numerics.py]
+1. 40 universes at two volumes: smallest t = 2.1e-04 > 0, largest d log t / d log V = -0.66764 <= -2/3 (local scale up to 1.5 times larger in one place than in another)
+2. a wave of strength e: t = 1.000 e^2 -0.109 e^4 + ...
+   e = 1: whole   0.931, cut off   0.891
+   e = 2: whole   3.464, cut off   2.250
+   e = 4: whole  13.171, cut off -12.000
+3. energy of the waves as a share of empty space: 0.2150 at volume 20, 0.0192 at volume 373, 0.0030 at volume 6000
+   largest entry that changes both waves at once: 0.0264
+   a history in one time agrees with the whole solution at S, and is this far from it at any later volume, at most:
+   S =    20: 0.04077   (S^(2/3) times this 0.300; bound from the proof 1.85)
+   S =    80: 0.01072   (S^(2/3) times this 0.199; bound from the proof 1.46)
+   S =   320: 0.00388   (S^(2/3) times this 0.182; bound from the proof 1.16)
+   S =  1280: 0.00225   (S^(2/3) times this 0.265; bound from the proof 0.92)
+
+[questions/check.py]
+Freedom counted exactly for 60 clocks: one map of the rest for each group of linked readings. In 36 of them all readings are linked and one map is left.
+Three sharp readings leave 12 free numbers for a rest with two levels. Three overlapping ones leave 4.
+The change of the rest, computed from the clock alone, is right up to 2e-17.
+energy x width   price of stopping   lower limit from the theorem
+          0.01              0.0100                         0.0061
+          0.10              0.0998                         0.0606
+          0.50              0.4703                         0.2913
+          1.00              0.7951                         0.5236
+          3.00              0.9999                         0.8839
+
+[questions/interacting.py]
+A clock with 4 states, a rest with 2 states, and an interaction of the strength g between them. The time is 1.5.
+loop: how far asking 0, 1.5, 0 is from a number. free: how many numbers a change of description may still choose.
+moved: how far the rest has moved. The last columns compare the rest at the readings 0 and 1.5 by asking n questions
+in between, and give the distance from Schrödinger's equation with the averaged energy.
+    g     loop  free    moved       n=10      n=100     n=1000    n=10000
+    0  3.6e-15     4    1.998    1.3e-01    1.3e-02    1.3e-03    1.3e-04
+  0.1  1.3e-01     1    1.258    1.4e-01    1.5e-02    1.6e-03    1.6e-04
+    1  1.7e-01     1    1.810    7.1e-01    1.1e-01    1.2e-02    1.2e-03
+    3  2.5e-01     1    1.095    1.0e+00    5.7e-01    8.1e-02    8.5e-03
+
+The law found from the matrices of the questions alone, without the energy operator. The questions at t and near t are compared with those at 0 and near 0.
+error: distance from exp(-i t h) up to a number, at t = 1.5. next: how clearly the solution is the only one (0 means that it is not).
+names: how far the state called u at t = 0.5 is from the simple state "hand at t, rest in u", and the limit 2 g |interaction| t.
+    g     error      next     names     limit
+ 0.01   1.4e-08   8.1e-03    0.0139    0.0957
+  0.1   6.3e-07   9.2e-02    0.1398    0.9574
+    1   4.5e-05   5.7e-01    1.0894    9.5738
+    3   1.8e-05   4.1e-01    1.6179   28.7214
+PASS
+
+[questions/numerics.py]
+Clock and rest rebuilt from the questions alone, 20 times with 6 readings:
+  loops differ from numbers by at most 3e-15; one matrix fits the histories at all readings up to 3e-15
+Readings in random order: the overlaps give the order back, up to its direction, for 5, 20 and 60 readings.
+Largest distance to a solution of Schrödinger's equation at all later volumes up to 3000. The state has a length of about 1.
+  contracting part at the start   agree at the volume   blurred reading   sharp reading
+                            0.0                    10            0.4603          0.5203
+                            0.0                   100            0.1859          0.2457
+                            0.0                  1000            0.0398          0.1017
+                            1.0                    10            0.4590          1.2012
+                            1.0                   100            0.1847          1.0648
+                            1.0                  1000            0.0398          1.0327
+PASS
+
+[questions/routes.py]
+A clock with 4 states and a rest with 2 states. Two commuting energies X and Y of the universe move one question to the questions E(s,t).
+The rest at (0,0) is compared with the rest at (s,t) by asking questions first along s and then along t, and in the other order.
+curvature: size of [h,k], where h and k are X and Y averaged over the clock. speeds: the bound 2ab from the speeds of the question.
+apart: distance of the two comparisons. asked: the same from 400 questions on each leg. limit: curvature times s times t.
+    g  curvature   speeds   s=t      apart      asked      limit
+    0   0.00e+00    0.316   0.3   0.00e+00   1.14e-11   0.00e+00
+    0   0.00e+00    0.316   1.0   0.00e+00   3.07e-12   0.00e+00
+    0   0.00e+00    0.316   3.0   0.00e+00   4.33e-11   0.00e+00
+ 0.01   8.58e-04    0.319   0.3   7.65e-05   7.65e-05   7.72e-05
+ 0.01   8.58e-04    0.319   1.0   7.65e-04   7.65e-04   8.58e-04
+ 0.01   8.58e-04    0.319   3.0   2.32e-03   2.32e-03   7.72e-03
+  0.1   9.49e-03    0.349   0.3   8.45e-04   8.45e-04   8.54e-04
+  0.1   9.49e-03    0.349   1.0   8.45e-03   8.45e-03   9.49e-03
+  0.1   9.49e-03    0.349   3.0   2.55e-02   2.54e-02   8.54e-02
+    1   1.21e-01    0.800   0.3   1.08e-02   1.08e-02   1.09e-02
+    1   1.21e-01    0.800   1.0   1.10e-01   1.10e-01   1.21e-01
+    1   1.21e-01    0.800   3.0   4.31e-01   4.29e-01   1.09e+00
+
+PASS: 297 Lean files, 1744 standard-only axiom reports, 21 exact calculation scripts, 20 floating-point scripts.
