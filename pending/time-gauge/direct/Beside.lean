@@ -38,10 +38,10 @@ theorem to_equation {K : ℝ → E →L[ℂ] E} {κ a : ℝ} {g f : ℝ → E} (
 theorem flip {P : E →L[ℂ] E} (sym : ∀ x y, ⟪P x, y⟫_ℂ = ⟪x, P y⟫_ℂ) (x y : E) : ⟪y, P x⟫_ℂ = (starRingEnd ℂ) ⟪x, P y⟫_ℂ := by
   rw [← sym, inner_conj_symm]
 
-variable {K K' : ℝ → E →L[ℂ] E} {q M a κ : ℝ} {g f ψ : ℝ → E}
+variable {K K' : ℝ → E →L[ℂ] E} {q M m a κ : ℝ} {g f ψ : ℝ → E}
 
 /-- The size of a solution of Schrödinger's equation does not change. -/
-theorem steady (h : Holds K K' q M a) (hψ : Lives K κ a ψ) {v w : ℝ} (hv : a ≤ v) (hw : a ≤ w) : ‖ψ v‖ = ‖ψ w‖ := by
+theorem steady (h : Holds K K' q M m a) (hψ : Lives K κ a ψ) {v w : ℝ} (hv : a ≤ v) (hw : a ≤ w) : ‖ψ v‖ = ‖ψ w‖ := by
   have key : ∀ v, a ≤ v → ‖ψ v‖ ^ 2 = ‖ψ a‖ ^ 2 := fun v hv => by
     refine constant_of_has_deriv_right_zero (f := fun t => ‖ψ t‖ ^ 2) (a := a) (b := v) (fun t ht => (sized (hψ t ht.1)).continuousAt.continuousWithinAt)
       (fun t ht => ((sized (hψ t ht.1)).congr_deriv ?_).hasDerivWithinAt) v (right_mem_Icc.mpr hv)
@@ -50,27 +50,49 @@ theorem steady (h : Holds K K' q M a) (hψ : Lives K κ a ψ) {v w : ℝ} (hv : 
     simp [inner_smul_right, inner_add_right, r, r']
   exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).mp ((key v hv).trans (key w hw).symm)
 
-/-- The energy of a solution of the equation without time, counted with both parts, never rises. -/
-theorem sinks (h : Holds K K' q M a) (t : Timeless K κ a g f) :
-    AntitoneOn (fun v => ‖g v‖ ^ 2 + ‖f v‖ ^ 2 + 1 / 2 * (⟪g v + f v, K v (g v + f v)⟫_ℂ).re) (Ici a) := by
-  have d : ∀ v ∈ Ici a, HasDerivAt (fun v => ‖g v‖ ^ 2 + ‖f v‖ ^ 2 + 1 / 2 * (⟪g v + f v, K v (g v + f v)⟫_ℂ).re) (1 / 2 * (⟪g v + f v, K' v (g v + f v)⟫_ℂ).re) v := fun v hv => by
-    refine (((sized (t.grow v hv)).add (sized (t.shrink v hv))).add ((heated (h.der v hv) (h.sym v hv) ((t.grow v hv).add (t.shrink v hv))).const_mul _)).congr_deriv ?_
-    have e1 : (⟪g v, g v⟫_ℂ).im = 0 := conj_eq_iff_im.mp (inner_conj_symm _ _)
-    have e2 : (⟪f v, f v⟫_ℂ).im = 0 := conj_eq_iff_im.mp (inner_conj_symm _ _)
-    have e3 : -(I * (κ : ℂ)) • (g v + (1 / 2 : ℂ) • K v (g v + f v)) + (I * (κ : ℂ)) • (f v + (1 / 2 : ℂ) • K v (g v + f v)) = -(I * (κ : ℂ)) • (g v - f v) := by module
-    rw [e3]
-    simp only [inner_smul_right, inner_smul_left, inner_add_right, inner_sub_left, neg_mul, neg_re, map_neg, map_mul, conj_I, conj_ofReal, mul_re, mul_im, I_re, I_im, ofReal_re, ofReal_im, add_re, add_im, sub_re, sub_im, e1, e2]
-    norm_num
-    ring
-  refine antitoneOn_of_deriv_nonpos (convex_Ici a) (fun v hv => (d v hv).continuousAt.continuousWithinAt) (fun v hv => (d v (interior_subset hv)).differentiableAt.differentiableWithinAt) fun v hv => ?_
-  have hv' : a ≤ v := interior_subset hv
-  rw [(d v hv').deriv]
-  have := h.falls v hv' (g v + f v)
-  have := mul_nonneg (div_nonneg (by linarith [h.q0] : 0 ≤ q) (h.a0.le.trans hv')) (h.pos v hv' (g v + f v))
+/-- The rate of the whole energy of a solution of the equation without time, counted with both parts. -/
+theorem whole_rate (h : Holds K K' q M m a) (t : Timeless K κ a g f) {v : ℝ} (hv : a ≤ v) :
+    HasDerivAt (fun v => ‖g v‖ ^ 2 + ‖f v‖ ^ 2 + 1 / 2 * (⟪g v + f v, K v (g v + f v)⟫_ℂ).re) (1 / 2 * (⟪g v + f v, K' v (g v + f v)⟫_ℂ).re) v := by
+  refine (((sized (t.grow v hv)).add (sized (t.shrink v hv))).add ((heated (h.der v hv) (h.sym v hv) ((t.grow v hv).add (t.shrink v hv))).const_mul _)).congr_deriv ?_
+  have e1 : (⟪g v, g v⟫_ℂ).im = 0 := conj_eq_iff_im.mp (inner_conj_symm _ _)
+  have e2 : (⟪f v, f v⟫_ℂ).im = 0 := conj_eq_iff_im.mp (inner_conj_symm _ _)
+  have e3 : -(I * (κ : ℂ)) • (g v + (1 / 2 : ℂ) • K v (g v + f v)) + (I * (κ : ℂ)) • (f v + (1 / 2 : ℂ) • K v (g v + f v)) = -(I * (κ : ℂ)) • (g v - f v) := by module
+  rw [e3]
+  simp only [inner_smul_right, inner_smul_left, inner_add_right, inner_sub_left, neg_mul, neg_re, map_neg, map_mul, conj_I, conj_ofReal, mul_re, mul_im, I_re, I_im, ofReal_re, ofReal_im, add_re, add_im, sub_re, sub_im, e1, e2]
+  norm_num
+  ring
+
+omit [InnerProductSpace ℂ E] in
+theorem twice (x y : E) : ‖x + y‖ ^ 2 ≤ 2 * (‖x‖ ^ 2 + ‖y‖ ^ 2) := by
+  have := pow_le_pow_left₀ (norm_nonneg _) (norm_add_le x y) 2
+  nlinarith [sq_nonneg (‖x‖ - ‖y‖)]
+
+/-- The size of a solution is at most its whole energy, up to the part below zero. -/
+theorem size_le (h : Holds K K' q M m a) {v : ℝ} (hv : a ≤ v) (x y : E) : (1 - dip q m a v) * (‖x‖ ^ 2 + ‖y‖ ^ 2) ≤ ‖x‖ ^ 2 + ‖y‖ ^ 2 + 1 / 2 * (⟪x + y, K v (x + y)⟫_ℂ).re := by
+  have l : -dip q m a v * ‖x + y‖ ^ 2 ≤ (⟪x + y, K v (x + y)⟫_ℂ).re := h.low v hv (x + y)
+  have := mul_le_mul_of_nonneg_left (twice x y) (dip_nonneg h hv)
   linarith
 
+/-- The whole energy of a solution, corrected for the part below zero, never rises. -/
+theorem sinks (h : Holds K K' q M m a) (t : Timeless K κ a g f) :
+    AntitoneOn (fun v => (‖g v‖ ^ 2 + ‖f v‖ ^ 2 + 1 / 2 * (⟪g v + f v, K v (g v + f v)⟫_ℂ).re) / (1 - dip q m a v)) (Ici a) := by
+  have pos : ∀ v, a ≤ v → 0 < 1 - dip q m a v := fun v hv => by linarith [dip_le h hv, h.half]
+  have d : ∀ v ∈ Ici a, HasDerivAt _ _ v := fun v hv => (whole_rate h t hv).div ((dip_rate h hv).const_sub 1) (pos v hv).ne'
+  refine antitoneOn_of_deriv_nonpos (convex_Ici a) (fun v hv => (d v hv).continuousAt.continuousWithinAt) (fun v hv => (d v (interior_subset hv)).differentiableAt.differentiableWithinAt) fun v hv => ?_
+  have hv' : a ≤ v := interior_subset hv
+  have e := (d v hv').deriv
+  refine e.trans_le (div_nonpos_of_nonpos_of_nonneg ?_ (sq_nonneg _))
+  have r := rises_little h hv' (g v + f v)
+  have w := size_le h hv' (g v) (f v)
+  have p : 0 ≤ q / v * dip q m a v := mul_nonneg (div_nonneg (by linarith [h.q0]) (h.a0.le.trans hv')) (dip_nonneg h hv')
+  have p1 := pos v hv'
+  have k1 := mul_le_mul_of_nonneg_left (twice (g v) (f v)) p
+  have k2 := mul_le_mul_of_nonneg_left w p
+  have k3 := mul_le_mul_of_nonneg_right (r.trans k1) p1.le
+  nlinarith
+
 /-- The distance to Schrödinger's equation, with a part of the energy added, rises only by the square of the energy. -/
-theorem apart_rate (h : Holds K K' q M a) (t : Timeless K κ a g f) (hψ : Lives K κ a ψ) {v : ℝ} (hv : a ≤ v) :
+theorem apart_rate (h : Holds K K' q M m a) (t : Timeless K κ a g f) (hψ : Lives K κ a ψ) {v : ℝ} (hv : a ≤ v) :
     HasDerivAt (fun v => ‖g v - ψ v‖ ^ 2 + 1 / 4 * (⟪g v - ψ v + f v, K v (g v - ψ v + f v)⟫_ℂ).re)
       (1 / 4 * (⟪g v - ψ v + f v, K' v (g v - ψ v + f v)⟫_ℂ).re + κ / 4 * (⟪K v (ψ v), K v (g v + f v)⟫_ℂ).im) v := by
   have dD := (t.grow v hv).sub (hψ v hv)

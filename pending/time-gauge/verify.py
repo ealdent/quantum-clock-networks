@@ -215,14 +215,14 @@ EXPECTED = {
     "unlimited/Gravitons.lean": 3,
     "unlimited/Relic.lean": 2,
     "unlimited/Readout.lean": 4,
-    "direct/Sinks.lean": 4,
+    "direct/Sinks.lean": 6,
     "direct/Beside.lean": 5,
     "direct/Upheld.lean": 4,
     "direct/Linear.lean": 3,
-    "direct/Paired.lean": 7,
-    "direct/York.lean": 4,
+    "direct/Paired.lean": 8,
+    "direct/York.lean": 5,
     "direct/Positive.lean": 3,
-    "direct/Einstein.lean": 2,
+    "direct/Einstein.lean": 3,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {

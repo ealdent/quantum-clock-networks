@@ -21,15 +21,25 @@ theorem Rule.mono {Q : (Z →ᵇ ℝ) →L[ℝ] (E →L[ℂ] E)} (h : Rule Q) {b
   rw [map_sub, ContinuousLinearMap.sub_apply, inner_sub_right, sub_re] at this
   linarith
 
-/-- **The two properties of the classical energy carry over.** If the energy of every single universe is never negative and thins out with the volume, then the quantum energy has the property that the main theorem needs. -/
-theorem carries_over {Q : (Z →ᵇ ℝ) →L[ℝ] (E →L[ℂ] E)} (h : Rule Q) {k k' : ℝ → Z →ᵇ ℝ} {q a : ℝ} (a0 : 0 < a) (q0 : 1 / 2 < q)
-    (der : ∀ v, a ≤ v → HasDerivAt k (k' v) v) (pos : ∀ v, a ≤ v → ∀ z, 0 ≤ k v z) (falls : ∀ v, a ≤ v → ∀ z, k' v z ≤ -(q / v) * k v z) :
-    Holds (fun v => Q (k v)) (fun v => Q (k' v)) q (‖Q (k a)‖ + 1) a where
+/-- **The two properties of the classical energy carry over.** If the energy of every single universe is at least `-m` and thins out with the volume, then the quantum energy has the property that the main theorem needs.
+    The translation of the number 1 may be at most the operator 1. -/
+theorem carries_over {Q : (Z →ᵇ ℝ) →L[ℝ] (E →L[ℂ] E)} (h : Rule Q) (unit : ∀ x, (⟪x, Q 1 x⟫_ℂ).re ≤ ‖x‖ ^ 2) {k k' : ℝ → Z →ᵇ ℝ} {q m a : ℝ} (a0 : 0 < a) (q0 : 1 / 2 < q) (m0 : 0 ≤ m) (half : m ≤ 1 / 2)
+    (der : ∀ v, a ≤ v → HasDerivAt k (k' v) v) (low : ∀ v, a ≤ v → ∀ z, -(m * (a / v) ^ q) ≤ k v z) (falls : ∀ v, a ≤ v → ∀ z, k' v z ≤ -(q / v) * k v z) :
+    Holds (fun v => Q (k v)) (fun v => Q (k' v)) q (‖Q (k a)‖ + 1) m a where
   a0 := a0
   q0 := q0
   M0 := by positivity
+  m0 := m0
+  half := half
+  less := by linarith [norm_nonneg (Q (k a))]
   sym := fun v _ x y => h.sym _ x y
-  pos := fun v hv x => h.pos _ (pos v hv) x
+  low := fun v hv x => by
+    have c0 : 0 ≤ m * (a / v) ^ q := mul_nonneg m0 (Real.rpow_nonneg (div_nonneg a0.le (a0.le.trans hv)) q)
+    have := h.mono (b := (-(m * (a / v) ^ q)) • 1) (c := k v) (fun z => by simpa using low v hv z) x
+    refine le_trans ?_ this
+    rw [map_smul, ContinuousLinearMap.smul_apply, ← Complex.coe_smul, inner_smul_right, re_ofReal_mul]
+    have := mul_le_mul_of_nonneg_left (unit x) c0
+    linarith
   der := fun v hv => Q.hasFDerivAt.comp_hasDerivAt v (der v hv)
   falls := fun v hv x => by
     have := h.mono (b := k' v) (c := (-(q / v)) • k v) (fun z => by simpa using falls v hv z) x

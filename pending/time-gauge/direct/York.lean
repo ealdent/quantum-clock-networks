@@ -48,13 +48,16 @@ theorem rate_of {L : (M → ℝ) → M → ℝ} {Φ : ℝ → M → ℝ} {t : �
   refine (dL.unique (HasDerivAt.congr_of_eventuallyEq h eq)).trans ?_
   norm_num
 
-/-- **The whole energy thins out.** With every direct action of the waves on each other, the share of all waves and all matter falls at least like the power -2/3 of the volume. -/
-theorem thins {μ : Measure M} {L : (M → ℝ) → M → ℝ} {φ u g g' : M → ℝ} {t r V : ℝ} (h : Slice μ L φ u g g' t r V) (t0 : 0 ≤ t) : r ≤ -(2 / 3 / V) * t := by
+theorem Slice.sixth {μ : Measure M} {L : (M → ℝ) → M → ℝ} {φ u g g' : M → ℝ} {t r V : ℝ} (h : Slice μ L φ u g g' t r V) : ∫ x, φ x ^ 5 * u x ∂μ = 1 / 6 := by
+  have : ∫ x, 6 * φ x ^ 5 * u x ∂μ = 6 * ∫ x, φ x ^ 5 * u x ∂μ := by rw [← integral_const_mul]; congr 1; funext x; ring
+  linarith [h.one]
+
+/-- **The whole energy thins out.** With every direct action of the waves on each other, the share of all waves and all matter falls at least like the power -2/3 of the volume.
+    The assumption `wide` follows from `green` if `t` is not negative, see `thins`. On closed spaces such as a sphere the energy can be below zero. Then `wide` says that space has no long necks: the slowest wave on it, in the metric `φ⁴ h`, has at least half of the square frequency `|t|`. -/
+theorem thins_closed {μ : Measure M} {L : (M → ℝ) → M → ℝ} {φ u g g' : M → ℝ} {t r V : ℝ} (h : Slice μ L φ u g g' t r V)
+    (wide : ∫ x, L φ x / φ x * u x ^ 2 ∂μ + 4 * -t * (∫ x, φ x ^ 4 * u x ^ 2 ∂μ - 1 / 36 / V) ≤ ∫ x, u x * L u x ∂μ) : r ≤ -(2 / 3 / V) * t := by
   have V0 := h.V0
-  have a5 : ∫ x, φ x ^ 5 * u x ∂μ = 1 / 6 := by
-    have : ∫ x, 6 * φ x ^ 5 * u x ∂μ = 6 * ∫ x, φ x ^ 5 * u x ∂μ := by rw [← integral_const_mul]; congr 1; funext x; ring
-    linarith [h.one]
-  -- The difference of the two sides of `green`, point by point.
+  have a5 := h.sixth
   have point : ∀ x, u x * L u x - L φ x / φ x * u x ^ 2 ≤ -r * (φ x ^ 5 * u x) - 4 * t * (φ x ^ 4 * u x ^ 2) := fun x => by
     have p := h.pos x
     have k : (g' x - g x / φ x) * u x ^ 2 ≤ 0 := by
@@ -66,6 +69,14 @@ theorem thins {μ : Measure M} {L : (M → ℝ) → M → ℝ} {φ u g g' : M �
   have total : ∫ x, (u x * L u x - L φ x / φ x * u x ^ 2) ∂μ ≤ ∫ x, (-r * (φ x ^ 5 * u x) - 4 * t * (φ x ^ 4 * u x ^ 2)) ∂μ :=
     integral_mono (h.i₅.sub h.i₄) ((h.i₂.const_mul _).sub (h.i₃.const_mul _)) point
   rw [integral_sub h.i₅ h.i₄, integral_sub (h.i₂.const_mul _) (h.i₃.const_mul _), integral_const_mul, integral_const_mul, a5] at total
+  have e : -(2 / 3 / V) * t = -6 * (4 * t * (1 / 36 / V)) := by field_simp; ring
+  rw [e]
+  linarith
+
+/-- The same without any assumption on the shape of space, if the energy is not negative. -/
+theorem thins {μ : Measure M} {L : (M → ℝ) → M → ℝ} {φ u g g' : M → ℝ} {t r V : ℝ} (h : Slice μ L φ u g g' t r V) (t0 : 0 ≤ t) : r ≤ -(2 / 3 / V) * t := by
+  have V0 := h.V0
+  have a5 := h.sixth
   -- The mean of a square is at least the square of the mean.
   have big : 1 / 36 / V ≤ ∫ x, φ x ^ 4 * u x ^ 2 ∂μ := by
     set c := 1 / 6 / V with hc
@@ -77,9 +88,8 @@ theorem thins {μ : Measure M} {L : (M → ℝ) → M → ℝ} {φ u g g' : M �
     rw [e, integral_sub h.i₃ j, integral_sub j₂ j₁, integral_const_mul, integral_const_mul, a5, h.vol] at nn
     have : 2 * c * (1 / 6) - c ^ 2 * V = 1 / 36 / V := by rw [hc]; field_simp; norm_num
     linarith
-  have : 4 * t * (1 / 36 / V) ≤ 4 * t * ∫ x, φ x ^ 4 * u x ^ 2 ∂μ := by gcongr
-  have e : -(2 / 3 / V) * t = -6 * (4 * t * (1 / 36 / V)) := by field_simp; ring
-  rw [e]
+  refine thins_closed h ?_
+  have := mul_nonneg t0 (sub_nonneg.mpr big)
   linarith [h.green]
 
 omit [MeasurableSpace M] in
@@ -118,3 +128,4 @@ end York
 #print axioms York.thins
 #print axioms York.never_negative
 #print axioms York.power_thin
+#print axioms York.thins_closed

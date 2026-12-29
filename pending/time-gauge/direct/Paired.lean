@@ -76,25 +76,25 @@ theorem match_one [CompleteSpace Z] {a C D : ℝ} {P Q : (ℝ → Z) → Prop} (
     exact sub_eq_zero.mp (norm_le_zero_iff.mp this)
 end general
 
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] {K K' : ℝ → E →L[ℂ] E} {q M a κ : ℝ}
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] {K K' : ℝ → E →L[ℂ] E} {q M m a κ : ℝ}
 
 /-- The energy from the start on, and before that the same as at the start. -/
 noncomputable def held (K : ℝ → E →L[ℂ] E) (a v : ℝ) : E →L[ℝ] E := (K (max a v)).restrictScalars ℝ
 
-theorem held_cont (h : Holds K K' q M a) : Continuous (held K a) := by
+theorem held_cont (h : Holds K K' q M m a) : Continuous (held K a) := by
   have c : ContinuousOn K (Ici a) := fun v hv => (h.der v hv).continuousAt.continuousWithinAt
   exact (ContinuousLinearMap.restrictScalarsL ℂ E E ℝ ℝ).continuous.comp (c.comp_continuous (continuous_const.max continuous_id) fun v => le_max_left a v)
 
-theorem top_le (h : Holds K K' q M a) {v : ℝ} (hv : a ≤ v) : top q M a v ≤ M := by
+theorem top_le (h : Holds K K' q M m a) {v : ℝ} (hv : a ≤ v) : top q M a v ≤ M := by
   have : (a / v) ^ q ≤ 1 := Real.rpow_le_one (div_nonneg h.a0.le (h.a0.le.trans hv)) (div_le_one_of_le₀ hv (h.a0.le.trans hv)) (by linarith [h.q0])
   have := h.M0
   unfold top; nlinarith
 
-theorem held_le (h : Holds K K' q M a) (v : ℝ) : ‖held K a v‖ ≤ M :=
+theorem held_le (h : Holds K K' q M m a) (v : ℝ) : ‖held K a v‖ ≤ M :=
   ContinuousLinearMap.opNorm_le_bound _ h.M0.le fun x => (act_le h (le_max_left a v) x).trans (by gcongr; exact top_le h (le_max_left a v))
 
 /-- Schrödinger's equation has a solution through every state at every volume. -/
-theorem lives [CompleteSpace E] (h : Holds K K' q M a) {S : ℝ} (hS : a ≤ S) (κ : ℝ) (c : E) : ∃ ψ, Lives K κ a ψ ∧ ψ S = c := by
+theorem lives [CompleteSpace E] (h : Holds K K' q M m a) {S : ℝ} (hS : a ≤ S) (κ : ℝ) (c : E) : ∃ ψ, Lives K κ a ψ ∧ ψ S = c := by
   let J : E →L[ℝ] E := ((-(I * κ)) • ContinuousLinearMap.id ℂ E).restrictScalars ℝ
   let L : ℝ → E →L[ℝ] E := fun v => J ∘L (ContinuousLinearMap.id ℝ E + (1 / 2 : ℝ) • held K a v)
   have cL : Continuous L := by
@@ -115,7 +115,7 @@ theorem lives [CompleteSpace E] (h : Holds K K' q M a) {S : ℝ} (hS : a ≤ S) 
   rw [← Complex.coe_smul]; norm_num
 
 /-- So does the equation without time. -/
-theorem timeless [CompleteSpace E] (h : Holds K K' q M a) {S : ℝ} (hS : a ≤ S) (κ : ℝ) (c : E × E) : ∃ g f, Timeless K κ a g f ∧ (g S, f S) = c := by
+theorem timeless [CompleteSpace E] (h : Holds K K' q M m a) {S : ℝ} (hS : a ≤ S) (κ : ℝ) (c : E × E) : ∃ g f, Timeless K κ a g f ∧ (g S, f S) = c := by
   let J : E →L[ℝ] E := ((-(I * κ)) • ContinuousLinearMap.id ℂ E).restrictScalars ℝ
   let σ : E × E →L[ℝ] E := ContinuousLinearMap.fst ℝ E E + ContinuousLinearMap.snd ℝ E E
   let L₀ : E × E →L[ℝ] E × E := (J ∘L ContinuousLinearMap.fst ℝ E E).prod (-(J ∘L ContinuousLinearMap.snd ℝ E E))
@@ -151,8 +151,8 @@ theorem less {K : ℝ → E →L[ℂ] E} {κ a : ℝ} {ψ ψ₂ : ℝ → E} (t 
   ((t v hv).sub (t₂ v hv)).congr_deriv (by rw [map_sub]; module)
 
 /-- What is there at one volume bounds what is there at every other one, earlier or later. -/
-theorem both_ways [CompleteSpace E] (h : Holds K K' q M a) {g f : ℝ → E} (t : Timeless K κ a g f) {v w : ℝ} (hv : a ≤ v) (hw : a ≤ w) :
-    ‖g v‖ ^ 2 + ‖f v‖ ^ 2 ≤ (1 + M) * (‖g w‖ ^ 2 + ‖f w‖ ^ 2) := by
+theorem both_ways [CompleteSpace E] (h : Holds K K' q M m a) {g f : ℝ → E} (t : Timeless K κ a g f) {v w : ℝ} (hv : a ≤ v) (hw : a ≤ w) :
+    ‖g v‖ ^ 2 + ‖f v‖ ^ 2 ≤ most M m * (‖g w‖ ^ 2 + ‖f w‖ ^ 2) := by
   rcases le_total w v with l | l
   · exact bounded h t hw l
   · obtain ⟨g₂, f₂, t₂, e⟩ := timeless h hv κ (g v, -f v)
@@ -172,8 +172,9 @@ theorem both_ways [CompleteSpace E] (h : Holds K K' q M a) {g f : ℝ → E} (t 
         _ ≤ _ := by linarith
     set N := ‖g v‖ ^ 2 + ‖f v‖ ^ 2
     have N0 : 0 ≤ N := by positivity
-    have M0 := h.M0
-    have k : N ^ 2 ≤ (‖g w‖ ^ 2 + ‖f w‖ ^ 2) * ((1 + M) * N) := by
+    have B1 := most_ge h
+    have B0 : 0 ≤ most M m := by linarith
+    have k : N ^ 2 ≤ (‖g w‖ ^ 2 + ‖f w‖ ^ 2) * (most M m * N) := by
       calc N ^ 2 ≤ (‖g w‖ * ‖g₂ w‖ + ‖f w‖ * ‖f₂ w‖) ^ 2 := pow_le_pow_left₀ N0 s' 2
         _ ≤ (‖g w‖ ^ 2 + ‖f w‖ ^ 2) * (‖g₂ w‖ ^ 2 + ‖f₂ w‖ ^ 2) := by nlinarith [sq_nonneg (‖g w‖ * ‖f₂ w‖ - ‖f w‖ * ‖g₂ w‖)]
         _ ≤ _ := by gcongr
@@ -182,26 +183,27 @@ theorem both_ways [CompleteSpace E] (h : Holds K K' q M a) {g f : ℝ → E} (t 
     · nlinarith
 
 /-- The distance to Schrödinger's equation at the volume `v`. -/
-noncomputable def far (q M a κ v : ℝ) : ℝ := 4 * (1 + M) ^ 2 * √(2 * gap q M a κ v)
+noncomputable def far (q M m a κ v : ℝ) : ℝ := 4 * most M m ^ 2 * √(2 * gap q M m a κ v)
 
-theorem flow_timeless [CompleteSpace E] (h : Holds K K' q M a) (κ : ℝ) : Flow (Z := E × E) a (2 * (1 + M)) (fun z => Timeless K κ a (fun v => (z v).1) (fun v => (z v).2)) where
-  C0 := by have := h.M0; positivity
+theorem flow_timeless [CompleteSpace E] (h : Holds K K' q M m a) (κ : ℝ) : Flow (Z := E × E) a (2 * most M m) (fun z => Timeless K κ a (fun v => (z v).1) (fun v => (z v).2)) where
+  C0 := by have := most_ge h; linarith
   sub := fun z z' t t' => minus t t'
   ext := fun S hS c => by
     obtain ⟨g, f, t, e⟩ := timeless h hS κ c
     exact ⟨fun v => (g v, f v), t, e⟩
   stab := fun z t v w hv hw => by
     have b := both_ways h t hv hw
-    have M0 := h.M0
+    have B1 := most_ge h
+    have B0 : 0 ≤ most M m := by linarith
     have n1 : ‖(z w).1‖ ^ 2 ≤ ‖z w‖ ^ 2 := by gcongr; exact norm_fst_le _
     have n2 : ‖(z w).2‖ ^ 2 ≤ ‖z w‖ ^ 2 := by gcongr; exact norm_snd_le _
-    have c : (1 + M) * (‖(z w).1‖ ^ 2 + ‖(z w).2‖ ^ 2) ≤ (2 * (1 + M) * ‖z w‖) ^ 2 := by
-      calc _ ≤ (1 + M) * (‖z w‖ ^ 2 + ‖z w‖ ^ 2) := by gcongr
-        _ ≤ _ := by nlinarith [mul_nonneg M0.le (sq_nonneg ‖z w‖), mul_nonneg (mul_nonneg M0.le M0.le) (sq_nonneg ‖z w‖), sq_nonneg ‖z w‖]
+    have c : most M m * (‖(z w).1‖ ^ 2 + ‖(z w).2‖ ^ 2) ≤ (2 * most M m * ‖z w‖) ^ 2 := by
+      calc _ ≤ most M m * (‖z w‖ ^ 2 + ‖z w‖ ^ 2) := by gcongr
+        _ ≤ _ := by nlinarith [mul_nonneg (mul_nonneg B0 (sub_nonneg.mpr B1)) (sq_nonneg ‖z w‖), mul_nonneg B0 (sq_nonneg ‖z w‖)]
     refine max_le ?_ ?_ <;> refine le_of_sq_le_sq ?_ (by positivity) <;> nlinarith [sq_nonneg ‖(z v).1‖, sq_nonneg ‖(z v).2‖]
 where le_of_sq_le_sq {a b : ℝ} (h : a ^ 2 ≤ b ^ 2) (hb : 0 ≤ b) : a ≤ b := (abs_le_of_sq_le_sq' h hb).2
 
-theorem flow_lives [CompleteSpace E] (h : Holds K K' q M a) (κ : ℝ) : Flow (Z := E × E) a 1 (fun z => Lives K κ a (fun v => (z v).1) ∧ Lives K (-κ) a (fun v => (z v).2)) where
+theorem flow_lives [CompleteSpace E] (h : Holds K K' q M m a) (κ : ℝ) : Flow (Z := E × E) a 1 (fun z => Lives K κ a (fun v => (z v).1) ∧ Lives K (-κ) a (fun v => (z v).2)) where
   C0 := one_pos.le
   sub := fun z z' t t' => ⟨less t.1 t'.1, less t.2 t'.2⟩
   ext := fun S hS c => by
@@ -212,35 +214,36 @@ theorem flow_lives [CompleteSpace E] (h : Holds K K' q M a) (κ : ℝ) : Flow (Z
     rw [one_mul, Prod.norm_def, Prod.norm_def, steady h t.1 hv hw, steady h t.2 hv hw]
 
 /-- Both parts stay close to Schrödinger's equation, if they agree with it at one volume. -/
-theorem near_both (h : Holds K K' q M a) {z z' : ℝ → E × E} (t : Timeless K κ a (fun v => (z v).1) (fun v => (z v).2)) (l : Lives K κ a (fun v => (z' v).1) ∧ Lives K (-κ) a (fun v => (z' v).2))
-    {S v : ℝ} (hS : a ≤ S) (Sv : S ≤ v) (e : z S = z' S) : ‖z v - z' v‖ ≤ √(2 * gap q M a κ S) * ‖z S‖ := by
+theorem near_both (h : Holds K K' q M m a) {z z' : ℝ → E × E} (t : Timeless K κ a (fun v => (z v).1) (fun v => (z v).2)) (l : Lives K κ a (fun v => (z' v).1) ∧ Lives K (-κ) a (fun v => (z' v).2))
+    {S v : ℝ} (hS : a ≤ S) (Sv : S ≤ v) (e : z S = z' S) : ‖z v - z' v‖ ≤ √(2 * gap q M m a κ S) * ‖z S‖ := by
   have g0 := gap_nonneg (κ := κ) h hS
   have b1 := stay h t l.1 hS Sv (by simp [e])
   have b2 := stay h (turned t) l.2 hS Sv (by simp [e])
-  have g1 : gap q M a (-κ) S = gap q M a κ S := by simp [gap]
+  have g1 : gap q M m a (-κ) S = gap q M m a κ S := by simp [gap]
   rw [g1, add_comm] at b2
   have n1 : ‖(z S).1‖ ^ 2 ≤ ‖z S‖ ^ 2 := by gcongr; exact norm_fst_le _
   have n2 : ‖(z S).2‖ ^ 2 ≤ ‖z S‖ ^ 2 := by gcongr; exact norm_snd_le _
-  have c : gap q M a κ S * (‖(z S).1‖ ^ 2 + ‖(z S).2‖ ^ 2) ≤ (√(2 * gap q M a κ S) * ‖z S‖) ^ 2 := by
+  have c : gap q M m a κ S * (‖(z S).1‖ ^ 2 + ‖(z S).2‖ ^ 2) ≤ (√(2 * gap q M m a κ S) * ‖z S‖) ^ 2 := by
     rw [mul_pow, Real.sq_sqrt (by positivity)]
-    calc _ ≤ gap q M a κ S * (‖z S‖ ^ 2 + ‖z S‖ ^ 2) := by gcongr
+    calc _ ≤ gap q M m a κ S * (‖z S‖ ^ 2 + ‖z S‖ ^ 2) := by gcongr
       _ = _ := by ring
   exact max_le ((abs_le_of_sq_le_sq' (b1.trans c) (by positivity)).2) ((abs_le_of_sq_le_sq' (b2.trans c) (by positivity)).2)
 
-theorem gap_root (h : Holds K K' q M a) : Tendsto (fun S => √(2 * gap q M a κ S)) atTop (𝓝 0) := by
+theorem gap_root (h : Holds K K' q M m a) : Tendsto (fun S => √(2 * gap q M m a κ S)) atTop (𝓝 0) := by
   have := (((gap_fades (κ := κ) h).const_mul 2).sqrt)
   simpa using this
 
 /-- **One time, exactly.** The equation without time has nothing in it but pairs of histories in one time. Each of its solutions goes over into one pair that obeys Schrödinger's equation, one for the growing and one for the shrinking universe,
     and no other pair does. The waves may act on each other directly in any way. -/
-theorem to_one_time [CompleteSpace E] (h : Holds K K' q M a) {g f : ℝ → E} (t : Timeless K κ a g f) :
-    ∃ ψ χ, (Lives K κ a ψ ∧ Lives K (-κ) a χ) ∧ (∀ v, a ≤ v → ‖g v - ψ v‖ ≤ far q M a κ v * max ‖g a‖ ‖f a‖ ∧ ‖f v - χ v‖ ≤ far q M a κ v * max ‖g a‖ ‖f a‖) ∧
+theorem to_one_time [CompleteSpace E] (h : Holds K K' q M m a) {g f : ℝ → E} (t : Timeless K κ a g f) :
+    ∃ ψ χ, (Lives K κ a ψ ∧ Lives K (-κ) a χ) ∧ (∀ v, a ≤ v → ‖g v - ψ v‖ ≤ far q M m a κ v * max ‖g a‖ ‖f a‖ ∧ ‖f v - χ v‖ ≤ far q M m a κ v * max ‖g a‖ ‖f a‖) ∧
       ∀ ψ' χ', Lives K κ a ψ' → Lives K (-κ) a χ' → Tendsto (fun v => g v - ψ' v) atTop (𝓝 0) → Tendsto (fun v => f v - χ' v) atTop (𝓝 0) → ∀ v, a ≤ v → ψ' v = ψ v ∧ χ' v = χ v := by
   obtain ⟨z', hz', n, u⟩ := match_one (flow_timeless h κ) (flow_lives h κ) (fun S _ => Real.sqrt_nonneg _) (gap_root h) (fun z z' p l S v hS Sv e => near_both h p l hS Sv e) (z := fun v => (g v, f v)) t
-  have M0 := h.M0
-  have k : ∀ v, 2 * (1 + M) * 1 ^ 2 * √(2 * gap q M a κ v) * ‖((g a, f a) : E × E)‖ ≤ far q M a κ v * max ‖g a‖ ‖f a‖ := fun v => by
+  have B1 := most_ge h
+  have B0 : 0 ≤ most M m := by linarith
+  have k : ∀ v, 2 * most M m * 1 ^ 2 * √(2 * gap q M m a κ v) * ‖((g a, f a) : E × E)‖ ≤ far q M m a κ v * max ‖g a‖ ‖f a‖ := fun v => by
     rw [Prod.norm_mk, far]
-    have : 2 * (1 + M) * 1 ^ 2 ≤ 4 * (1 + M) ^ 2 := by nlinarith
+    have : 2 * most M m * 1 ^ 2 ≤ 4 * most M m ^ 2 := by nlinarith
     gcongr
   refine ⟨fun v => (z' v).1, fun v => (z' v).2, hz', fun v hv => ?_, fun ψ' χ' l l' t1 t2 v hv => ?_⟩
   · have := (n v hv).trans (k v)
@@ -249,12 +252,12 @@ theorem to_one_time [CompleteSpace E] (h : Holds K K' q M a) {g f : ℝ → E} (
     exact ⟨congrArg Prod.fst this, congrArg Prod.snd this⟩
 
 /-- **And nothing is missing.** Every pair of histories in one time comes from exactly one solution of the equation without time. -/
-theorem from_one_time [CompleteSpace E] (h : Holds K K' q M a) {ψ χ : ℝ → E} (l : Lives K κ a ψ) (l' : Lives K (-κ) a χ) :
-    ∃ g f, Timeless K κ a g f ∧ (∀ v, a ≤ v → ‖g v - ψ v‖ ≤ far q M a κ v * max ‖ψ a‖ ‖χ a‖ ∧ ‖f v - χ v‖ ≤ far q M a κ v * max ‖ψ a‖ ‖χ a‖) ∧
+theorem from_one_time [CompleteSpace E] (h : Holds K K' q M m a) {ψ χ : ℝ → E} (l : Lives K κ a ψ) (l' : Lives K (-κ) a χ) :
+    ∃ g f, Timeless K κ a g f ∧ (∀ v, a ≤ v → ‖g v - ψ v‖ ≤ far q M m a κ v * max ‖ψ a‖ ‖χ a‖ ∧ ‖f v - χ v‖ ≤ far q M m a κ v * max ‖ψ a‖ ‖χ a‖) ∧
       ∀ g' f', Timeless K κ a g' f' → Tendsto (fun v => g' v - ψ v) atTop (𝓝 0) → Tendsto (fun v => f' v - χ v) atTop (𝓝 0) → ∀ v, a ≤ v → g' v = g v ∧ f' v = f v := by
   obtain ⟨z', hz', n, u⟩ := match_one (flow_lives h κ) (flow_timeless h κ) (fun S _ => Real.sqrt_nonneg _) (gap_root h)
     (fun z z' p l S v hS Sv e => by rw [norm_sub_rev, e]; exact near_both h l p hS Sv e.symm) (z := fun v => (ψ v, χ v)) ⟨l, l'⟩
-  have k : ∀ v, 1 * (2 * (1 + M)) ^ 2 * √(2 * gap q M a κ v) * ‖((ψ a, χ a) : E × E)‖ = far q M a κ v * max ‖ψ a‖ ‖χ a‖ := fun v => by
+  have k : ∀ v, 1 * (2 * most M m) ^ 2 * √(2 * gap q M m a κ v) * ‖((ψ a, χ a) : E × E)‖ = far q M m a κ v * max ‖ψ a‖ ‖χ a‖ := fun v => by
     rw [Prod.norm_mk, far]; ring
   refine ⟨fun v => (z' v).1, fun v => (z' v).2, hz', fun v hv => ?_, fun g' f' t t1 t2 v hv => ?_⟩
   · have := (n v hv).trans (k v).le
@@ -263,8 +266,17 @@ theorem from_one_time [CompleteSpace E] (h : Holds K K' q M a) {ψ χ : ℝ → 
   · have := u (fun v => (g' v, f' v)) t (by simpa using t1.neg.prodMk_nhds t2.neg) v hv
     exact ⟨congrArg Prod.fst this, congrArg Prod.snd this⟩
 
-theorem far_fades (h : Holds K K' q M a) : Tendsto (far q M a κ) atTop (𝓝 0) := by
-  have := (gap_root (κ := κ) h).const_mul (4 * (1 + M) ^ 2)
+/-- **Every reading agrees.** The mean of any bounded quantity in the growing part of a solution and in its history in one time differ by at most a number that goes to zero. This holds for the hands of every clock. -/
+theorem readings {g ψ : E} {d : ℝ} (A : E →L[ℂ] E) (near : ‖g - ψ‖ ≤ d) : ‖⟪g, A g⟫_ℂ - ⟪ψ, A ψ⟫_ℂ‖ ≤ ‖A‖ * d * (‖g‖ + ‖ψ‖) := by
+  have e : ⟪g, A g⟫_ℂ - ⟪ψ, A ψ⟫_ℂ = ⟪g - ψ, A g⟫_ℂ + ⟪ψ, A (g - ψ)⟫_ℂ := by rw [map_sub, inner_sub_left, inner_sub_right]; ring
+  have d0 := (norm_nonneg _).trans near
+  rw [e]
+  calc _ ≤ ‖g - ψ‖ * ‖A g‖ + ‖ψ‖ * ‖A (g - ψ)‖ := (norm_add_le _ _).trans (add_le_add (norm_inner_le_norm _ _) (norm_inner_le_norm _ _))
+    _ ≤ d * (‖A‖ * ‖g‖) + ‖ψ‖ * (‖A‖ * d) := by gcongr; exacts [A.le_opNorm g, (A.le_opNorm _).trans (by gcongr)]
+    _ = _ := by ring
+
+theorem far_fades (h : Holds K K' q M m a) : Tendsto (far q M m a κ) atTop (𝓝 0) := by
+  have := (gap_root (κ := κ) h).const_mul (4 * most M m ^ 2)
   rw [mul_zero] at this
   exact this
 
@@ -277,3 +289,4 @@ end Paired
 #print axioms Paired.to_one_time
 #print axioms Paired.from_one_time
 #print axioms Paired.far_fades
+#print axioms Paired.readings
