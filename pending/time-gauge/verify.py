@@ -590,6 +590,12 @@ EXPECTED = {
     "gravity/HJCommutator.lean": 5,
     "gravity/HJExponential.lean": 3,
     "gravity/HJQuantum.lean": 6,
+    "gravity/HJAlgebra.lean": 18,
+    "gravity/DustVolumeAlgebra.lean": 8,
+    "gravity/DustCommutatorTest.lean": 6,
+    "gravity/DustVolumeBounds.lean": 3,
+    "gravity/DustVolumeSymmetry.lean": 7,
+    "gravity/DustTowerVolume.lean": 8,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1106,6 +1112,12 @@ IMPORTS = {
     "gravity/HJCommutator.lean": ("gravity/HJFormal.lean",),
     "gravity/HJExponential.lean": ("gravity/HJCommutator.lean",),
     "gravity/HJQuantum.lean": ("gravity/HJOperator.lean", "gravity/HJExponential.lean"),
+    "gravity/HJAlgebra.lean": ("gravity/HJQuantum.lean",),
+    "gravity/DustVolumeAlgebra.lean": ("gravity/DustKernel.lean", "gravity/HJTilt.lean"),
+    "gravity/DustCommutatorTest.lean": ("gravity/MetricForm.lean",),
+    "gravity/DustVolumeBounds.lean": ("gravity/DustVolumeAlgebra.lean", "gravity/DustCommutatorTest.lean"),
+    "gravity/DustVolumeSymmetry.lean": ("gravity/DustVolumeBounds.lean",),
+    "gravity/DustTowerVolume.lean": ("gravity/DustVolumeSymmetry.lean", "gravity/DustTowerEnergy.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
