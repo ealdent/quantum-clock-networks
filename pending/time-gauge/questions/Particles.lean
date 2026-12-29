@@ -71,26 +71,49 @@ theorem emerges [Nonempty X] [Nonempty S] {Λ : ℝ} (lam : 0 < Λ) {V : X → (
     rw [map_sum]
     exact Finset.sum_congr rfl fun x _ => herm x s r _ _ _
 
-/-- **There is an energy operator** for this universe, when the laws have a mirror image `σ`: it takes the matrix to its complex conjugate, as a reversal of all motions does, and leaves the masses alone. For a matrix of real numbers `σ` is the identity. -/
+omit [CompleteSpace J] [Fintype K] [DecidableEq K] [Fintype S] in
+/-- The matrix is symmetric when `z` is. -/
+theorem matrix_herm (E : S → ℝ) (herm : ∀ x s r ε o φ, conj (z x s r ε o φ) = z x r s ε o φ) (s r : S) (y : (X × Fin 5) ⊕ K → ℝ) : conj (matrix a b E z s r y) = matrix a b E z r s y := by
+  unfold matrix does
+  rw [map_add, map_sum]
+  refine congrArg₂ (· + ·) ?_ (Finset.sum_congr rfl fun x _ => herm x s r _ _ _)
+  by_cases h : s = r
+  · subst h; rw [if_pos rfl, Complex.conj_ofReal]
+  · rw [if_neg h, if_neg (Ne.symm h), map_zero]
+
+/-- **There is an energy operator** for this universe, when the laws have a mirror image. It takes every number to its complex conjugate, as a reversal of all motions does, and it mixes the ways by a matrix `u` that keeps lengths and mixes only ways of the same mass. Reversing the motion of an electron twice gives a minus sign, and this is covered: nothing is asked of what comes out when it is done twice. -/
 theorem energy (dense : DenseRange j) {Λ : ℝ} {V : X → (Fin 2 → ℝ) → ℝ} (cV : ∀ x, ContDiff ℝ 2 (V x)) (w : X → X → ℝ) {M : X → ℝ → ℝ} (cM : ∀ x, ContDiff ℝ 2 (M x)) {R : X → ℝ → ℝ} (cR : ∀ x, Continuous (R x)) [Nonempty X] (lam : 0 < Λ)
     (m : K → ℝ) (cU : ∀ x, Continuous fun q : ℝ × (X × Fin 5 → ℝ) × (K → ℝ) => U x q.1 q.2.1 q.2.2) (E : S → ℝ) (cz : ∀ x s r, Continuous fun q : ℝ × (X × Fin 5 → ℝ) × (K → ℝ) => z x s r q.1 q.2.1 q.2.2) (herm : ∀ x s r ε o φ, conj (z x s r ε o φ) = z x r s ε o φ)
-    {σ : S → S} (inv : Function.Involutive σ) (masses : ∀ s, E (σ s) = E s) (image : ∀ x s r ε o φ, z x (σ s) (σ r) ε o φ = conj (z x s r ε o φ)) : ∃ W, Fermions.Energy j (rest a b Λ V w M R m U) (matrix a b E z) W := by
-  have u := Observed.whole lam cV w cM cR
-  refine exists_energy dense (Massive.all_even _ u.even) (Massive.all_smooth _ u.factor) (full_cont u.curve.continuous u.rest.continuous u.cont (acts_cont a b cU)) (fun s r => continuous_const.add (does_cont a b cz s r)) (fun s r y => ?_) inv fun s r y => ?_
-  · unfold matrix does
-    rw [map_add, map_sum]
-    refine congrArg₂ (· + ·) ?_ (Finset.sum_congr rfl fun x _ => herm x s r _ _ _)
-    by_cases h : s = r
-    · subst h; rw [if_pos rfl, Complex.conj_ofReal]
-    · rw [if_neg h, if_neg (Ne.symm h), map_zero]
-  · unfold matrix does
-    rw [map_add, map_sum]
-    refine congrArg₂ (· + ·) ?_ (Finset.sum_congr rfl fun x _ => image x s r _ _ _)
-    by_cases h : s = r
-    · subst h; rw [if_pos rfl, if_pos rfl, Complex.conj_ofReal, masses]
-    · rw [if_neg h, if_neg fun e => h (inv.injective e), map_zero]
+    {u : S → S → ℂ} (one : ∀ r q, ∑ s, conj (u s r) * u s q = if r = q then 1 else 0) (one' : ∀ s q, ∑ r, u s r * conj (u q r) = if s = q then 1 else 0) (masses : ∀ s r, u s r ≠ 0 → E s = E r) (image : ∀ x s q ε o φ, ∑ r, z x s r ε o φ * u r q = ∑ r, u s r * conj (z x r q ε o φ)) :
+    ∃ W, Fermions.Energy j (rest a b Λ V w M R m U) (matrix a b E z) W := by
+  have c := Observed.whole lam cV w cM cR
+  refine exists_energy dense (Massive.all_even _ c.even) (Massive.all_smooth _ c.factor) (full_cont c.curve.continuous c.rest.continuous c.cont (acts_cont a b cU)) (fun s r => continuous_const.add (does_cont a b cz s r)) (matrix_herm a b E herm) one one' fun s q y => ?_
+  have e1 : ∀ r, matrix a b E z s r y * u r q = (if s = r then (E s : ℂ) * u r q else 0) + does a b z s r y * u r q := fun r => by
+    unfold matrix; rw [add_mul]; split_ifs <;> simp
+  have e2 : ∀ r, u s r * conj (matrix a b E z r q y) = (if q = r then u s r * (E r : ℂ) else 0) + u s r * conj (does a b z r q y) := fun r => by
+    unfold matrix; rw [map_add, mul_add]
+    by_cases h : q = r
+    · rw [if_pos h, if_pos h.symm, Complex.conj_ofReal]
+    · rw [if_neg h, if_neg (Ne.symm h), map_zero, mul_zero]
+  rw [Finset.sum_congr rfl fun r _ => e1 r, Finset.sum_congr rfl fun r _ => e2 r, Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.sum_ite_eq, if_pos (Finset.mem_univ _), if_pos (Finset.mem_univ _)]
+  refine congrArg₂ (· + ·) ?_ ?_
+  · by_cases h : u s q = 0
+    · rw [h, mul_zero, zero_mul]
+    · rw [masses s q h, mul_comm]
+  · unfold does
+    simp only [Finset.sum_mul, map_sum, Finset.mul_sum]
+    rw [Finset.sum_comm, Finset.sum_comm (f := fun r x => u s r * conj _)]
+    exact Finset.sum_congr rfl fun x _ => image x s q _ _ _
+
+/-- **There is an energy operator** for this universe **whatever the matrix of the fermions is**, also when the laws are not the same for matter and antimatter and have no mirror image at all, if there is room for a second copy beside it. -/
+theorem wider {j : Many (S ⊕ S) ((X × Fin 5) ⊕ K) →ₗᵢ[ℂ] J} (dense : DenseRange j) {Λ : ℝ} {V : X → (Fin 2 → ℝ) → ℝ} (cV : ∀ x, ContDiff ℝ 2 (V x)) (w : X → X → ℝ) {M : X → ℝ → ℝ} (cM : ∀ x, ContDiff ℝ 2 (M x)) {R : X → ℝ → ℝ} (cR : ∀ x, Continuous (R x)) [Nonempty X] (lam : 0 < Λ)
+    (m : K → ℝ) (cU : ∀ x, Continuous fun q : ℝ × (X × Fin 5 → ℝ) × (K → ℝ) => U x q.1 q.2.1 q.2.2) (E : S → ℝ) (cz : ∀ x s r, Continuous fun q : ℝ × (X × Fin 5 → ℝ) × (K → ℝ) => z x s r q.1 q.2.1 q.2.2) (herm : ∀ x s r ε o φ, conj (z x s r ε o φ) = z x r s ε o φ) :
+    ∃ W, Fermions.Energy (j.comp first) (rest a b Λ V w M R m U) (matrix a b E z) W := by
+  have c := Observed.whole lam cV w cM cR
+  exact exists_wider dense (Massive.all_even _ c.even) (Massive.all_smooth _ c.factor) (full_cont c.curve.continuous c.rest.continuous c.cont (acts_cont a b cU)) (fun s r => continuous_const.add (does_cont a b cz s r)) (matrix_herm a b E herm)
 
 #print axioms weak
 #print axioms emerges
 #print axioms energy
+#print axioms wider
 end Particles

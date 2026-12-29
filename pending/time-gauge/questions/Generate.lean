@@ -50,7 +50,7 @@ theorem inner_K (x y : J) : ⟪K x, K y⟫_ℂ = ⟪y, x⟫_ℂ := by
 
 omit [CompleteSpace J] in
 /-- An antiunitary map between two closed subspaces carries an orthonormal basis to an orthonormal basis. -/
-theorem exists_frames (Kinv : ∀ x, K (K x) = x) (P Q : Submodule ℂ J) [CompleteSpace P] (hP : ∀ x ∈ P, K x ∈ Q) (hQ : ∀ x ∈ Q, K x ∈ P) :
+theorem exists_frames {L : J → J} (KL : ∀ x, K (L x) = x) (P Q : Submodule ℂ J) [CompleteSpace P] (hP : ∀ x ∈ P, K x ∈ Q) (hQ : ∀ x ∈ Q, L x ∈ P) :
     ∃ (w : Set P) (a b : (w →₀ ℂ) →ₗ[ℂ] J), (∀ c, ‖a c‖ = ‖b c‖) ∧ LinearMap.range a ≤ P ∧ LinearMap.range b ≤ Q ∧ (∀ z ∈ P, z ∈ (LinearMap.range a)ᗮ → z = 0) ∧ ∀ z ∈ Q, z ∈ (LinearMap.range b)ᗮ → z = 0 := by
   obtain ⟨w, -, on, mx⟩ := exists_maximal_orthonormal (orthonormal_empty ℂ P)
   rw [maximal_orthonormal_iff_orthogonalComplement_eq_bot on] at mx
@@ -78,16 +78,18 @@ theorem exists_frames (Kinv : ∀ x, K (K x) = x) (P Q : Submodule ℂ J) [Compl
   · rw [Finsupp.range_linearCombination, span_le]; rintro _ ⟨i, rfl⟩; exact (i : P).2
   · rw [Finsupp.range_linearCombination, span_le]; rintro _ ⟨i, rfl⟩; exact hP _ (i : P).2
   · exact (mem_orthogonal _ _).mp h _ (by rw [Finsupp.range_linearCombination]; exact subset_span ⟨i, rfl⟩)
-  · have : K z = 0 := tot _ (hQ z hz) fun i => by
+  · have : L z = 0 := tot _ (hQ z hz) fun i => by
       have := (mem_orthogonal _ _).mp h (K (e i)) (by rw [Finsupp.range_linearCombination]; exact subset_span ⟨i, rfl⟩)
-      rw [← Kinv (e i), inner_K Kadd Ksmul Knorm, ← inner_conj_symm, this, map_zero]
-    rw [← norm_eq_zero, ← Knorm, this, norm_zero]
+      rw [← inner_K Kadd Ksmul Knorm, KL, ← inner_conj_symm, this, map_zero]
+    have z0 := KL z
+    rw [this] at z0
+    rw [← norm_eq_zero, ← z0, Knorm, norm_zero]
 end real
 
-/-- The Cayley transform of a real symmetric operator extends to a unitary. -/
+/-- The Cayley transform of a symmetric operator that goes along with a mirror image `K` extends to a unitary. The mirror image may be any, and `L` undoes it. -/
 theorem exists_cayley (C : Submodule ℂ J) (H₀ : C →ₗ[ℂ] J) (sym : ∀ x y : C, ⟪H₀ x, (y : J)⟫_ℂ = ⟪(x : J), H₀ y⟫_ℂ)
-    (K : J → J) (Kadd : ∀ x y, K (x + y) = K x + K y) (Ksmul : ∀ (z : ℂ) x, K (z • x) = conj z • K x) (Knorm : ∀ x, ‖K x‖ = ‖x‖) (Kinv : ∀ x, K (K x) = x)
-    (Kmem : ∀ x : C, K x ∈ C) (Kreal : ∀ x : C, H₀ ⟨K x, Kmem x⟩ = K (H₀ x)) :
+    (K L : J → J) (Kadd : ∀ x y, K (x + y) = K x + K y) (Ksmul : ∀ (z : ℂ) x, K (z • x) = conj z • K x) (Knorm : ∀ x, ‖K x‖ = ‖x‖) (KL : ∀ x, K (L x) = x) (LK : ∀ x, L (K x) = x)
+    (Kmem : ∀ x : C, K x ∈ C) (Lmem : ∀ x : C, L x ∈ C) (Kreal : ∀ x : C, H₀ ⟨K x, Kmem x⟩ = K (H₀ x)) :
     ∃ W : J ≃ₗᵢ[ℂ] J, ∀ x : C, W (H₀ x + I • (x : J)) = H₀ x - I • (x : J) := by
   let p : C →ₗ[ℂ] J := H₀ + I • C.subtype
   let m : C →ₗ[ℂ] J := H₀ - I • C.subtype
@@ -101,15 +103,15 @@ theorem exists_cayley (C : Submodule ℂ J) (H₀ : C →ₗ[ℂ] J) (sym : ∀ 
     simp only [m, LinearMap.sub_apply, LinearMap.smul_apply, coe_subtype]
     rw [norm_sub_sq (𝕜 := ℂ), o, norm_smul]; simp
   have Kp (x : C) : K (p x) = m ⟨K x, Kmem x⟩ := by simp [p, m, Kadd, Ksmul, Kreal, sub_eq_add_neg]
-  have Km (x : C) : K (m x) = p ⟨K x, Kmem x⟩ := by rw [← Kinv (p _), Kp]; simp only [Kinv]
-  have flip (x y : J) : ⟪x, K y⟫_ℂ = ⟪y, K x⟫_ℂ := by have := inner_K Kadd Ksmul Knorm (K x) y; rwa [Kinv] at this
-  obtain ⟨w, a, b, iso, ha, hb, ta, tb⟩ := exists_frames Kadd Ksmul Knorm Kinv (LinearMap.range p)ᗮ (LinearMap.range m)ᗮ
+  have Lm (x : C) : L (m x) = p ⟨L x, Lmem x⟩ := by rw [← LK (p _), Kp]; simp only [KL]
+  have flip (x y : J) : ⟪x, K y⟫_ℂ = ⟪y, L x⟫_ℂ := by have := inner_K Kadd Ksmul Knorm (L x) y; rwa [KL] at this
+  obtain ⟨w, a, b, iso, ha, hb, ta, tb⟩ := exists_frames Kadd Ksmul Knorm KL (LinearMap.range p)ᗮ (LinearMap.range m)ᗮ
     (fun z hz => by
       rw [mem_orthogonal'] at hz ⊢; rintro _ ⟨x, rfl⟩
-      rw [← inner_conj_symm, flip, Km, hz _ ⟨_, rfl⟩, map_zero])
+      rw [← inner_conj_symm, flip, Lm, hz _ ⟨_, rfl⟩, map_zero])
     (fun z hz => by
       rw [mem_orthogonal'] at hz ⊢; rintro _ ⟨x, rfl⟩
-      rw [← inner_conj_symm, flip, Kp, hz _ ⟨_, rfl⟩, map_zero])
+      rw [← inner_conj_symm, ← flip, Kp, hz _ ⟨_, rfl⟩, map_zero])
   have dr (q : C →ₗ[ℂ] J) (S : (w →₀ ℂ) →ₗ[ℂ] J) (t : ∀ z ∈ (LinearMap.range q)ᗮ, z ∈ (LinearMap.range S)ᗮ → z = 0) : DenseRange (q.coprod S) := by
     rw [DenseRange, ← LinearMap.coe_range, dense_iff_topologicalClosure_eq_top, topologicalClosure_eq_top_iff, LinearMap.range_coprod, ← inf_orthogonal, eq_bot_iff]
     exact fun z hz => t z hz.1 hz.2
@@ -279,13 +281,13 @@ theorem exists_group_of_unitary (W : J ≃ₗᵢ[ℂ] J) (dense : DenseRange fun
     (dense.mono (by rintro _ ⟨u, rfl⟩; exact ⟨_, lim u⟩))
   exact ⟨V, V0, Vadd, Vc, fun u => hV _ _ (lim u)⟩
 
-/-- A real symmetric operator on a dense domain generates a strongly continuous group of isometries. -/
+/-- A symmetric operator on a dense domain that goes along with a mirror image `K` generates a strongly continuous group of isometries. -/
 theorem exists_group (C : Submodule ℂ J) (dense : Dense (C : Set J)) (H₀ : C →ₗ[ℂ] J) (sym : ∀ x y : C, ⟪H₀ x, (y : J)⟫_ℂ = ⟪(x : J), H₀ y⟫_ℂ)
-    (K : J → J) (Kadd : ∀ x y, K (x + y) = K x + K y) (Ksmul : ∀ (z : ℂ) x, K (z • x) = conj z • K x) (Knorm : ∀ x, ‖K x‖ = ‖x‖) (Kinv : ∀ x, K (K x) = x)
-    (Kmem : ∀ x : C, K x ∈ C) (Kreal : ∀ x : C, H₀ ⟨K x, Kmem x⟩ = K (H₀ x)) :
+    (K L : J → J) (Kadd : ∀ x y, K (x + y) = K x + K y) (Ksmul : ∀ (z : ℂ) x, K (z • x) = conj z • K x) (Knorm : ∀ x, ‖K x‖ = ‖x‖) (KL : ∀ x, K (L x) = x) (LK : ∀ x, L (K x) = x)
+    (Kmem : ∀ x : C, K x ∈ C) (Lmem : ∀ x : C, L x ∈ C) (Kreal : ∀ x : C, H₀ ⟨K x, Kmem x⟩ = K (H₀ x)) :
     ∃ V : ℝ → J →ₗᵢ[ℂ] J, (∀ x, V 0 x = x) ∧ (∀ s t x, V (s + t) x = V s (V t x)) ∧ (∀ x, Continuous fun t => V t x) ∧
       ∀ x : C, HasDerivAt (fun t => V t (x : J)) (-Complex.I • H₀ x) 0 := by
-  obtain ⟨W, hW⟩ := exists_cayley C H₀ sym K Kadd Ksmul Knorm Kinv Kmem Kreal
+  obtain ⟨W, hW⟩ := exists_cayley C H₀ sym K L Kadd Ksmul Knorm KL LK Kmem Lmem Kreal
   have e (x : C) : W ((2 * I)⁻¹ • (H₀ x + I • (x : J))) = (2 * I)⁻¹ • (H₀ x - I • (x : J)) := by rw [map_smul, hW]
   have h2 : (2 * I)⁻¹ * I = 1 / 2 := by field_simp
   have h3 : (2 * I)⁻¹ = -I / 2 := by rw [mul_inv, inv_I]; ring

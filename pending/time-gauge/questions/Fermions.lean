@@ -109,41 +109,170 @@ theorem mixes_swap (even : ∀ i j x, P i j x = P j i x) (sP : ∀ i j, ContDiff
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun r _ => Finset.sum_congr rfl fun s _ => z s r _ _
 
-/-- The mirror image, which may also exchange the ways. -/
-noncomputable def flips (σ : S → S) : Many S B →ₛₗ[starRingEnd ℂ] Many S B where
-  toFun f := WithLp.toLp 2 fun s => mir B (f (σ s))
-  map_add' f g := PiLp.ext fun s => map_add (mir B) (f (σ s)) (g (σ s))
-  map_smul' z f := PiLp.ext fun s => map_smulₛₗ (mir B) z (f (σ s))
+/-- The mirror image, which may also mix the ways, by a matrix `u`. -/
+noncomputable def flips (u : S → S → ℂ) : Many S B →ₛₗ[starRingEnd ℂ] Many S B where
+  toFun f := WithLp.toLp 2 fun s => ∑ r, u s r • mir B (f r)
+  map_add' f g := PiLp.ext fun s => by
+    show ∑ r, u s r • mir B (f r + g r) = ∑ r, u s r • mir B (f r) + ∑ r, u s r • mir B (g r)
+    rw [← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun r _ => by rw [map_add, smul_add]
+  map_smul' z f := PiLp.ext fun s => by
+    show ∑ r, u s r • mir B (z • f r) = conj z • ∑ r, u s r • mir B (f r)
+    rw [Finset.smul_sum]
+    exact Finset.sum_congr rfl fun r _ => by rw [map_smulₛₗ, smul_comm]
 
 omit [DecidableEq S] [DecidableEq B] in
-theorem flips_norm {σ : S → S} (inv : Function.Involutive σ) (f : Many S B) : ‖flips σ f‖ = ‖f‖ := by
-  refine (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp ?_
-  rw [PiLp.norm_sq_eq_of_L2, PiLp.norm_sq_eq_of_L2]
-  have e : ∀ s, ‖flips σ f s‖ ^ 2 = ‖f (inv.toPerm σ s)‖ ^ 2 := fun s => congrArg (· ^ 2) (mir_norm (f (σ s)))
-  rw [Finset.sum_congr rfl fun s _ => e s]
-  exact Equiv.sum_comp (inv.toPerm σ) fun s => ‖f s‖ ^ 2
+theorem flips_part (u : S → S → ℂ) (f : Many S B) (s : S) : flips u f s = ∑ r, u s r • mir B (f r) := rfl
 
-omit [DecidableEq S] in
-/-- **There is an energy operator**, when the matrix is symmetric and has a mirror image. The mirror image takes the matrix to its complex conjugate and may exchange the ways, as a reversal of the motion does. -/
+omit [DecidableEq S] [DecidableEq B] in
+theorem flips_at (u : S → S → ℂ) (f : Many S B) (s : S) (x : B → ℝ) : flips u f s x = ∑ r, u s r * conj (f r x) := by
+  rw [flips_part, sum_state']; rfl
+
+omit [DecidableEq B] in
+theorem flips_norm {u : S → S → ℂ} (one : ∀ r q, ∑ s, conj (u s r) * u s q = if r = q then 1 else 0) (f : Many S B) : ‖flips u f‖ = ‖f‖ := by
+  have h : ⟪flips u f, flips u f⟫_ℂ = ∑ r, ⟪mir B (f r), mir B (f r)⟫_ℂ := by
+    rw [PiLp.inner_apply]
+    simp only [flips_part, sum_inner, inner_sum, inner_smul_left, inner_smul_right]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun r _ => ?_
+    simp only [Finset.mul_sum]
+    rw [Finset.sum_comm]
+    have e : ∀ q, ∑ s, u s r * (conj (u s q) * ⟪mir B (f q), mir B (f r)⟫_ℂ) = if q = r then ⟪mir B (f q), mir B (f r)⟫_ℂ else 0 := fun q => by
+      rw [Finset.sum_congr rfl fun s _ => show _ = conj (u s q) * u s r * ⟪mir B (f q), mir B (f r)⟫_ℂ by ring, ← Finset.sum_mul, one]
+      split_ifs <;> simp
+    rw [Finset.sum_congr rfl fun q _ => e q, Finset.sum_ite_eq' Finset.univ r, if_pos (Finset.mem_univ r)]
+  have h' : ((‖flips u f‖ ^ 2 : ℝ) : ℂ) = ((‖f‖ ^ 2 : ℝ) : ℂ) := by
+    have n : ((‖flips u f‖ ^ 2 : ℝ) : ℂ) = ⟪flips u f, flips u f⟫_ℂ := by rw [inner_self_eq_norm_sq_to_K (𝕜 := ℂ)]; norm_cast
+    rw [n, h]
+    have : ∀ r, ⟪mir B (f r), mir B (f r)⟫_ℂ = ((‖f r‖ ^ 2 : ℝ) : ℂ) := fun r => by
+      rw [inner_self_eq_norm_sq_to_K (𝕜 := ℂ), mir_norm]; norm_cast
+    rw [Finset.sum_congr rfl fun r _ => this r, ← Complex.ofReal_sum, ← PiLp.norm_sq_eq_of_L2]
+  exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp (by exact_mod_cast h')
+
+omit [DecidableEq B] in
+/-- One mirror image undoes the other. -/
+theorem flips_flips {u v : S → S → ℂ} (inv : ∀ s q, ∑ r, u s r * conj (v r q) = if s = q then 1 else 0) (f : Many S B) : flips u (flips v f) = f := PiLp.ext fun s => ext fun x => by
+  rw [flips_at]
+  have e : ∀ r, u s r * conj (flips v f r x) = ∑ q, u s r * conj (v r q) * f q x := fun r => by
+    rw [flips_at, map_sum, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun q _ => by rw [map_mul, Complex.conj_conj, mul_assoc]
+  rw [Finset.sum_congr rfl fun r _ => e r, Finset.sum_comm]
+  have e' : ∀ q, ∑ r, u s r * conj (v r q) * f q x = if s = q then f q x else 0 := fun q => by
+    rw [← Finset.sum_mul, inv]; split_ifs <;> simp
+  rw [Finset.sum_congr rfl fun q _ => e' q, Finset.sum_ite_eq Finset.univ s, if_pos (Finset.mem_univ s)]
+
+omit [DecidableEq S] [DecidableEq B] in
+theorem flips_smooth (u : S → S → ℂ) {f : Many S B} (h : ∀ s, ContDiff ℝ 2 (f s)) (s : S) : ContDiff ℝ 2 (flips u f s) := by
+  rw [show (flips u f s : (B → ℝ) → ℂ) = fun x => ∑ r, u s r * conj (f r x) from funext fun x => flips_at u f s x]
+  exact ContDiff.sum fun r _ => contDiff_const.mul (mirror_smooth (h r))
+
+/-- **There is an energy operator**, when the matrix is symmetric and the laws have a mirror image. The mirror image takes every number to its complex conjugate and mixes the ways by any matrix `u` that keeps lengths. Nothing is asked of what comes out when it is done twice. For electrons, reversing the motion twice gives a minus sign, and this is covered. -/
 theorem exists_energy [CompleteSpace J] {j : Many S B →ₗᵢ[ℂ] J} (dense : DenseRange j) (even : ∀ i j x, P i j x = P j i x) (sP : ∀ i j, ContDiff ℝ 1 (P i j)) (cW : Continuous W) (cZ : ∀ s r, Continuous (Z s r)) (herm : ∀ s r x, conj (Z s r x) = Z r s x)
-    {σ : S → S} (inv : Function.Involutive σ) (image : ∀ s r x, Z (σ s) (σ r) x = conj (Z s r x)) : ∃ V, Energy j (flux P W) Z V := by
-  obtain ⟨V, V0, Va, Vc, d⟩ := exists_motion dense smooths_dense (mixes sP cW cZ) (mixes_swap even sP cW cZ herm) (flips σ) (flips_norm inv)
-    (fun f => PiLp.ext fun s => ext fun x => by
-      show conj (conj (f (σ (σ s)) x)) = f s x
-      rw [Complex.conj_conj, inv])
-    (fun f s => mirror_smooth (f.2 (σ s))) fun f => PiLp.ext fun s => ext fun x => by
-      show mixes sP cW cZ ⟨flips σ f.1, _⟩ s x = conj (mixes sP cW cZ f (σ s) x)
-      rw [mixes_at, mixes_at]
+    {u : S → S → ℂ} (one : ∀ r q, ∑ s, conj (u s r) * u s q = if r = q then 1 else 0) (one' : ∀ s q, ∑ r, u s r * conj (u q r) = if s = q then 1 else 0) (image : ∀ s q x, ∑ r, Z s r x * u r q = ∑ r, u s r * conj (Z r q x)) : ∃ V, Energy j (flux P W) Z V := by
+  obtain ⟨V, V0, Va, Vc, d⟩ := exists_motion dense smooths_dense (mixes sP cW cZ) (mixes_swap even sP cW cZ herm) (flips u) (flips fun s r => u r s) (flips_norm one)
+    (flips_flips one') (flips_flips fun s q => by
+      rw [show (if s = q then (1 : ℂ) else 0) = if q = s then 1 else 0 from if_congr eq_comm rfl rfl, ← one q s]
+      exact Finset.sum_congr rfl fun r _ => mul_comm _ _)
+    (fun f => flips_smooth u f.2) (fun f => flips_smooth _ f.2) fun f => PiLp.ext fun s => ext fun x => by
+      rw [mixes_at, flips_at]
+      have e : ∀ r, u s r * conj (mixes sP cW cZ f r x) = u s r * conj (flux P W (f.1 r) x) + ∑ q, u s r * conj (Z r q x) * conj (f.1 q x) := fun r => by
+        rw [mixes_at]; unfold mixed
+        rw [map_add, map_sum, mul_add, Finset.mul_sum]
+        exact congrArg _ (Finset.sum_congr rfl fun q _ => by rw [map_mul, mul_assoc])
+      rw [Finset.sum_congr rfl fun r _ => e r, Finset.sum_add_distrib, Finset.sum_comm (f := fun r q => u s r * conj (Z r q x) * conj (f.1 q x))]
       unfold mixed
-      rw [map_add, map_sum, ← flux_mirror]
-      refine congrArg₂ (· + ·) rfl ?_
-      rw [← Equiv.sum_comp (inv.toPerm σ) fun r => conj (Z (σ s) r x * f.1 r x)]
-      refine Finset.sum_congr rfl fun r _ => ?_
-      show Z s r x * conj (f.1 (σ r) x) = conj (Z (σ s) (σ r) x * f.1 (σ r) x)
-      rw [map_mul, image, Complex.conj_conj]
+      refine congrArg₂ (· + ·) ?_ ?_
+      · let g : S → smooth B := fun r => ⟨mirror (f.1 r), mirror_smooth (f.2 r)⟩
+        have e1 : flux P W (flips u f.1 s) = fun x => fluxed sP cW (∑ r, u s r • g r) x := funext fun x => by
+          show _ = flux P W (∑ r, u s r • g r).1 x
+          rw [Submodule.coe_sum]; rfl
+        rw [show flux P W (fun y => flips u f.1 s y) x = fluxed sP cW (∑ r, u s r • g r) x from congrFun e1 x, map_sum, sum_state']
+        refine Finset.sum_congr rfl fun r _ => ?_
+        rw [map_smul]
+        show u s r * flux P W (fun y => conj (f.1 r y)) x = _
+        rw [flux_mirror]
+      · have e2 : ∀ r, Z s r x * flips u f.1 r x = ∑ q, Z s r x * u r q * conj (f.1 q x) := fun r => by
+          rw [flips_at, Finset.mul_sum]; exact Finset.sum_congr rfl fun q _ => by rw [mul_assoc]
+        rw [Finset.sum_congr rfl fun r _ => e2 r, Finset.sum_comm]
+        refine Finset.sum_congr rfl fun q _ => ?_
+        rw [← Finset.sum_mul, ← Finset.sum_mul, image]
   refine ⟨V, ⟨V0, Va, Vc⟩, fun f g fs hg => ?_⟩
   have := d ⟨f, fs⟩
   rwa [show mixes sP cW cZ ⟨f, fs⟩ = g from PiLp.ext fun s => ext fun x => (mixes_at sP cW cZ _ s x).trans (hg s x).symm] at this
+
+/-! ### Laws without a mirror image -/
+
+/-- The states of the first copy. -/
+noncomputable def first : Many S B →ₗᵢ[ℂ] Many (S ⊕ S) B where
+  toFun f := WithLp.toLp 2 (Sum.elim (fun s => f s) fun _ => 0)
+  map_add' f g := PiLp.ext fun s => by
+    rcases s with s | s
+    · rfl
+    · exact (add_zero _).symm
+  map_smul' z f := PiLp.ext fun s => by
+    rcases s with s | s
+    · rfl
+    · exact (smul_zero z).symm
+  norm_map' f := by
+    refine (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp ?_
+    rw [PiLp.norm_sq_eq_of_L2, PiLp.norm_sq_eq_of_L2, Fintype.sum_sum_type]
+    show ∑ s, ‖f s‖ ^ 2 + ∑ _s : S, ‖(0 : State (volume : Measure (B → ℝ)))‖ ^ 2 = _
+    simp
+
+/-- The matrix for both copies. The second copy has the mirror image of the laws, and nothing leads from one copy to the other. -/
+def both (Z : S → S → (B → ℝ) → ℂ) : S ⊕ S → S ⊕ S → (B → ℝ) → ℂ
+  | Sum.inl s, Sum.inl r => Z s r
+  | Sum.inr s, Sum.inr r => fun x => conj (Z s r x)
+  | _, _ => fun _ => 0
+
+/-- **There is an energy operator for every symmetric matrix, also when the laws have no mirror image**, if there is room for a second copy with the laws turned round. The constraint does not lead from one copy to the other. -/
+theorem exists_wider [CompleteSpace J] {j : Many (S ⊕ S) B →ₗᵢ[ℂ] J} (dense : DenseRange j) (even : ∀ i j x, P i j x = P j i x) (sP : ∀ i j, ContDiff ℝ 1 (P i j)) (cW : Continuous W) (cZ : ∀ s r, Continuous (Z s r)) (herm : ∀ s r x, conj (Z s r x) = Z r s x) :
+    ∃ V, Energy (j.comp first) (flux P W) Z V := by
+  let u : S ⊕ S → S ⊕ S → ℂ := fun s r => if s.swap = r then 1 else 0
+  have yes : ∀ s r, s.swap = r → u s r = 1 := fun s r h => if_pos h
+  have no : ∀ {s r}, s.swap ≠ r → u s r = 0 := fun h => if_neg h
+  obtain ⟨V, e⟩ := exists_energy dense even sP cW (Z := both Z)
+    (fun s r => by
+      rcases s with s | s <;> rcases r with r | r
+      · exact cZ s r
+      · exact continuous_const
+      · exact continuous_const
+      · exact Complex.continuous_conj.comp (cZ s r))
+    (fun s r x => by
+      rcases s with s | s <;> rcases r with r | r
+      · exact herm s r x
+      · exact map_zero _
+      · exact map_zero _
+      · exact congrArg conj (herm s r x))
+    (u := u)
+    (fun r q => by
+      rw [Finset.sum_eq_single r.swap (fun s _ h => by rw [no fun e => h (by rw [← e, Sum.swap_swap]), map_zero, zero_mul]) (fun h => absurd (Finset.mem_univ _) h), yes r.swap r (Sum.swap_swap r), map_one, one_mul]
+      exact if_congr (by rw [Sum.swap_swap]) rfl rfl)
+    (fun s q => by
+      rw [Finset.sum_eq_single s.swap (fun r _ h => by rw [no (Ne.symm h), zero_mul]) (fun h => absurd (Finset.mem_univ _) h), yes s _ rfl, one_mul]
+      by_cases h : s = q
+      · subst h; rw [yes s _ rfl, map_one, if_pos rfl]
+      · rw [if_neg h, no fun e => h (by rw [← Sum.swap_swap q, e, Sum.swap_swap]), map_zero])
+    (fun s q x => by
+      rw [Finset.sum_eq_single q.swap (fun r _ h => by rw [no fun e => h (by rw [← e, Sum.swap_swap]), mul_zero]) (fun h => absurd (Finset.mem_univ _) h),
+        Finset.sum_eq_single s.swap (fun r _ h => by rw [no (Ne.symm h), zero_mul]) (fun h => absurd (Finset.mem_univ _) h), yes _ _ (Sum.swap_swap q), yes s _ rfl, mul_one, one_mul]
+      rcases s with s | s <;> rcases q with q | q
+      · exact (map_zero _).symm
+      · exact (Complex.conj_conj _).symm
+      · rfl
+      · exact (map_zero _).symm)
+  refine ⟨V, e.motion, fun f g fs hg => e.acts (first f) (first g) (fun s => ?_) fun s x => ?_⟩
+  · rcases s with s | s
+    · exact fs s
+    · exact (contDiff_const : ContDiff ℝ 2 fun _ : B → ℝ => (0 : ℂ))
+  · unfold mixed
+    rw [Fintype.sum_sum_type]
+    rcases s with s | s
+    · show g s x = flux P W (f s) x + (∑ r, Z s r x * f r x + ∑ _r : S, 0 * 0)
+      rw [hg]; simp [mixed]
+    · show (0 : ℂ) = flux P W (fun _ => 0) x + (∑ r, 0 * f r x + ∑ r, conj (Z s r x) * 0)
+      have z : flux P W (fun _ => 0) x = 0 := congrArg (fun h : State (volume : Measure (B → ℝ)) => h x) (map_zero (fluxed sP cW))
+      rw [z]; simp
 
 end room
 
@@ -264,6 +393,7 @@ theorem emerges [Nonempty S] (c : Universe A L p Λ P G₁ G₀ D) {n : ℝ} (n0
     rwa [Complex.norm_real, norm_norm] at this
 
 #print axioms exists_energy
+#print axioms exists_wider
 #print axioms fades_along
 #print axioms reaches
 #print axioms sails
