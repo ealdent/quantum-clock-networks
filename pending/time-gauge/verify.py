@@ -302,7 +302,7 @@ EXPECTED = {
     "questions/Jointly.lean": 2,
     "questions/Criterion.lean": 1,
     "questions/AllOrNone.lean": 5,
-    "questions/Decided.lean": 5,
+    "questions/Decided.lean": 6,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
