@@ -131,26 +131,62 @@ theorem whole {c : Fin (k + 1) → D} (d : (gram c).det ≠ 0) (g : Good 0 (prod
   have : T = M 0 0 • LinearMap.id := (LinearMap.toMatrix B B).injective (by rw [map_smul, LinearMap.toMatrix_id]; exact sub_eq_zero.mp z)
   rw [this]; rfl
 
-/-- **The questions fix the time and the law.** Let the universe never come back. Let `R` be the bare set of the questions: `Q r` has no number, and only the difference between each two of them is given. Take any account of them: a
-    time `t'` for the questions that fits these differences, and a symmetry `V'` of the universe that moves them along in this time. Then `t'` is the time `t`, up to the zero point, the unit and the direction, and `V'` does to every
-    state with a sharp reading the same as `V`, up to a number. And a change of description that keeps the questions is a number on all that the clock shows. -/
-theorem fixed (l : Untold.Leaves V ι) {c : Fin (k + 1) → D} (seen : Time V ι ψ c) (d : (gram c).det ≠ 0) (g : Good 0 (products V ι c)) :
-    (∀ (R : Type) (t : R → ℝ), Function.Bijective t → ∀ (κ : ℝ) (t' : R → ℝ) (E' : ℝ → J →ₗ[ℂ] J) (V' : ℝ → J →ₗᵢ[ℂ] J),
-      Solely.Account (fun r => ask V ι c (t r)) (fun a b => ‖Untold.asked V ι c (t a) - Untold.asked V ι c (t b)‖) κ t' E' V' →
-        ∃ b s : ℝ, s ≠ 0 ∧ (∀ r, t' r = b + s * t r) ∧ ∃ z : ℝ → ℂ, ∀ x y φ, ask V ι c y φ = φ → V' (s * x) φ = z x • V x φ) ∧
+/-- **The questions fix the law.** Let a symmetry `V'` of the universe move the questions in the same way as `V`. Then it does the same as `V`, up to a number, to every state with a sharp reading. And a change of description that keeps
+    the questions is a number on all that the clock shows. -/
+theorem law {c : Fin (k + 1) → D} (seen : Time V ι ψ c) (d : (gram c).det ≠ 0) (g : Good 0 (products V ι c)) :
+    (∀ V' : ℝ → J →ₗᵢ[ℂ] J, Moves (ask V ι c) V' → ∃ z : ℝ → ℂ, ∀ t y φ, ask V ι c y φ = φ → V' t φ = z t • V t φ) ∧
       ∀ W : J →L[ℂ] J, (∀ t x, W (ask V ι c t x) = ask V ι c t (W x)) → ∃ z : ℂ, ∀ Ψ t, ask V ι c t (W Ψ) = z • ask V ι c t Ψ := by
   obtain ⟨-, P, h, φ, p, rule, P0, -⟩ := seen
   have wh := whole w d g P0
-  refine ⟨fun R t bij κ t' E' V' a' => ?_, fun W keep => ?_⟩
-  · obtain ⟨⟨κ₀, f⟩, -⟩ := Untold.untold w l ⟨0, (independent d).ne_zero 0⟩ bij (Q := fun r => Untold.asked V ι c (t r)) fun _ => rfl
-    have a : Solely.Account (fun r => ask V ι c (t r)) (fun a b => ‖Untold.asked V ι c (t a) - Untold.asked V ι c (t b)‖) κ₀ t (ask V ι c) V := ⟨f, fun _ => rfl, moves w c⟩
-    obtain ⟨b, s, hs, e, z, hz⟩ := Solely.alone (asks w c) rule wh a a'
-    have r : 0 < κ₀ / κ := div_pos f.pos a'.fits.pos
-    refine ⟨b, s, by rcases hs with h | h <;> rw [h] <;> [exact r.ne'; exact (neg_lt_zero.mpr r).ne], e, z, fun x y φ hφ => ?_⟩
+  refine ⟨fun V' m => ?_, fun W keep => ?_⟩
+  · obtain ⟨z, -, hz⟩ := law_fixed (asks w c) rule wh (moves w c) m
+    refine ⟨z, fun t y φ hφ => ?_⟩
     obtain ⟨u, rfl⟩ := rule.onto y φ hφ
-    exact hz x y u
+    exact hz t y u
   · obtain ⟨z, -, hz⟩ := nothing_free (asks w c) rule wh keep
     exact ⟨z, hz⟩
+
+/-- **The questions fix the time and the law.** Let the universe never come back. Let `R` be the bare set of the questions: `Q r` has no number, and only the difference between each two of them is given. Take any account of them: a
+    time `t'` for the questions that fits these differences, and a symmetry `V'` of the universe that moves them along in this time. Then `t'` is the time `t`, up to the zero point, the unit and the direction, and `V'` does to every
+    state with a sharp reading the same as `V`, up to a number. -/
+theorem fixed (l : Untold.Leaves V ι) {c : Fin (k + 1) → D} (seen : Time V ι ψ c) (d : (gram c).det ≠ 0) (g : Good 0 (products V ι c)) {R : Type*} {t : R → ℝ} (bij : Function.Bijective t) {κ : ℝ} {t' : R → ℝ} {E' : ℝ → J →ₗ[ℂ] J}
+    {V' : ℝ → J →ₗᵢ[ℂ] J} (a' : Solely.Account (fun r => ask V ι c (t r)) (fun a b => ‖Untold.asked V ι c (t a) - Untold.asked V ι c (t b)‖) κ t' E' V') :
+    ∃ b s : ℝ, s ≠ 0 ∧ (∀ r, t' r = b + s * t r) ∧ ∃ z : ℝ → ℂ, ∀ x y φ, ask V ι c y φ = φ → V' (s * x) φ = z x • V x φ := by
+  obtain ⟨-, P, h, φ, p, rule, P0, -⟩ := seen
+  obtain ⟨⟨κ₀, f⟩, -⟩ := Untold.untold w l ⟨0, (independent d).ne_zero 0⟩ bij (Q := fun r => Untold.asked V ι c (t r)) fun _ => rfl
+  have a : Solely.Account (fun r => ask V ι c (t r)) (fun a b => ‖Untold.asked V ι c (t a) - Untold.asked V ι c (t b)‖) κ₀ t (ask V ι c) V := ⟨f, fun _ => rfl, moves w c⟩
+  obtain ⟨b, s, hs, e, z, hz⟩ := Solely.alone (asks w c) rule (whole w d g P0) a a'
+  have r : 0 < κ₀ / κ := div_pos f.pos a'.fits.pos
+  refine ⟨b, s, by rcases hs with h | h <;> rw [h] <;> [exact r.ne'; exact (neg_lt_zero.mpr r).ne], e, z, fun x y φ hφ => ?_⟩
+  obtain ⟨u, rfl⟩ := rule.onto y φ hφ
+  exact hz x y u
+
+/-- **No more can be fixed.** Any zero point and any unit, also a negative one, give an account of the same questions. -/
+theorem free (l : Untold.Leaves V ι) {c : Fin (k + 1) → D} (d : (gram c).det ≠ 0) {R : Type*} {t : R → ℝ} (bij : Function.Bijective t) (b : ℝ) {s : ℝ} (s0 : s ≠ 0) :
+    ∃ κ, Solely.Account (fun r => ask V ι c (t r)) (fun a b => ‖Untold.asked V ι c (t a) - Untold.asked V ι c (t b)‖) κ (fun r => b + s * t r) (fun y => ask V ι c (s⁻¹ * (y - b))) fun x => V (s⁻¹ * x) := by
+  obtain ⟨⟨κ, f⟩, -⟩ := Untold.untold w l ⟨0, (independent d).ne_zero 0⟩ bij (Q := fun r => Untold.asked V ι c (t r)) fun _ => rfl
+  have p : 0 < |s| := abs_pos.mpr s0
+  have e : ∀ x y, |b + s * t x - (b + s * t y)| = |s| * |t x - t y| := fun x y => by rw [show b + s * t x - (b + s * t y) = s * (t x - t y) by ring, abs_mul]
+  refine ⟨κ / |s|, ⟨⟨?_, div_pos f.pos p, fun ε e0 => ?_, fun ε e0 => ?_⟩, fun r => ?_, ?_⟩⟩
+  · refine ⟨fun x y h => bij.1 (mul_left_cancel₀ s0 (add_left_cancel h)), fun y => ?_⟩
+    obtain ⟨r, hr⟩ := bij.2 (s⁻¹ * (y - b))
+    exact ⟨r, by show b + s * t r = y; rw [hr, mul_inv_cancel_left₀ s0]; ring⟩
+  · obtain ⟨δ, δ0, h⟩ := f.first (ε * |s|) (by positivity)
+    refine ⟨|s| * δ, by positivity, fun x y hxy => ?_⟩
+    rw [e] at hxy ⊢
+    have := h x y (lt_of_mul_lt_mul_left hxy p.le)
+    rwa [show κ / |s| * (|s| * |t x - t y|) = κ * |t x - t y| by field_simp, ← mul_assoc]
+  · obtain ⟨δ, δ0, h⟩ := f.small (ε / |s|) (by positivity)
+    refine ⟨δ, δ0, fun x y hxy => ?_⟩
+    rw [e]
+    have := h x y hxy
+    rwa [lt_div_iff₀ p, mul_comm] at this
+  · show ask V ι c (t r) = ask V ι c (s⁻¹ * (b + s * t r - b))
+    rw [add_sub_cancel_left, inv_mul_cancel_left₀ s0]
+  · refine ⟨fun x => by rw [mul_zero, w.none], fun x y z => by rw [mul_add, w.add], fun x y z => ?_⟩
+    show V (s⁻¹ * x) (ask V ι c (s⁻¹ * (y - b)) z) = ask V ι c (s⁻¹ * (y + x - b)) (V (s⁻¹ * x) z)
+    rw [(moves w c).shift]
+    congr 2; ring
 
 omit w in
 /-- **Almost every question.** If one question leaves only numbers free, then near every question there are questions that see change and leave only numbers free. On a suitable straight line through any question all but finitely many do. -/
@@ -186,6 +222,8 @@ theorem almost (dense : DenseRange ι) (long : ¬Continuous ψ) (H0 : ∀ μ : �
 #print axioms line
 #print axioms step
 #print axioms whole
+#print axioms law
 #print axioms fixed
+#print axioms free
 #print axioms almost
 end Bare
