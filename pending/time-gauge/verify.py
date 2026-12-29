@@ -393,8 +393,8 @@ EXPECTED = {
     "questions/Unsharp.lean": 5,
     "questions/Around.lean": 5,
     "questions/Numbers.lean": 6,
-    "questions/Bang.lean": 11,
     "questions/Unmoved.lean": 3,
+    "questions/Bang.lean": 11,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
