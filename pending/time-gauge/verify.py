@@ -309,6 +309,16 @@ EXPECTED = {
     "questions/FreeField.lean": 2,
     "questions/Scatters.lean": 3,
     "questions/Dust.lean": 3,
+    "questions/Escapes.lean": 5,
+    "questions/Tracks.lean": 2,
+    "questions/Flight.lean": 3,
+    "questions/Origin.lean": 4,
+    "questions/Walls.lean": 4,
+    "questions/Generate.lean": 7,
+    "questions/Solved.lean": 6,
+    "questions/Byparts.lean": 4,
+    "questions/Curved.lean": 4,
+    "questions/Bianchi.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -553,6 +563,15 @@ IMPORTS = {
     "questions/FreeField.lean": ("questions/Kicked.lean", "questions/Sloped.lean"),
     "questions/Scatters.lean": ("questions/FreeField.lean", "questions/Jointly.lean"),
     "questions/Dust.lean": ("questions/Scatters.lean",),
+    "questions/Escapes.lean": ("questions/Beats.lean",),
+    "questions/Tracks.lean": ("questions/Kasner.lean",),
+    "questions/Flight.lean": ("questions/Escapes.lean", "questions/Tracks.lean"),
+    "questions/Origin.lean": ("questions/Flight.lean",),
+    "questions/Walls.lean": ("questions/Origin.lean",),
+    "questions/Solved.lean": ("questions/Beats.lean", "questions/Generate.lean"),
+    "questions/Byparts.lean": ("questions/Origin.lean",),
+    "questions/Curved.lean": ("questions/Walls.lean", "questions/Solved.lean", "questions/Byparts.lean"),
+    "questions/Bianchi.lean": ("questions/Curved.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
