@@ -383,6 +383,12 @@ EXPECTED = {
     "questions/Passing.lean": 4,
     "questions/Rounded.lean": 2,
     "questions/Beams.lean": 4,
+    "questions/Drawn.lean": 4,
+    "questions/Vacuum.lean": 2,
+    "questions/Ripples.lean": 6,
+    "questions/Soft.lean": 3,
+    "questions/Tally.lean": 3,
+    "questions/Plain.lean": 3,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -695,6 +701,12 @@ IMPORTS = {
     "questions/Passing.lean": ("questions/Weights.lean",),
     "questions/Rounded.lean": ("questions/Weights.lean", "questions/Even.lean"),
     "questions/Beams.lean": ("questions/Passing.lean", "questions/Rounded.lean", "questions/Kicks.lean"),
+    "questions/Vacuum.lean": ("questions/Drawn.lean",),
+    "questions/Ripples.lean": ("questions/Even.lean", "questions/Vacuum.lean"),
+    "questions/Soft.lean": ("questions/Weights.lean", "questions/Even.lean"),
+    "questions/Tally.lean": ("questions/Even.lean",),
+    "questions/Plain.lean": ("questions/Ripples.lean", "questions/Soft.lean", "questions/Tally.lean"),
+    "questions/Drawn.lean": ("questions/Kicks.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -702,7 +714,7 @@ TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check
          "jt/check.py", "parts/check.py", "cut/check.py", "field/check.py", "apart/check.py",
          "order/check.py", "line/check.py", "sharp/check.py", "rebuild/check.py",
          "relativity/check.py", "spacetime/check.py", "broken/check.py", "matter/check.py",
-         "divisions/check.py", "own/check.py", "many/check.py", "waves/check.py")
+         "divisions/check.py", "own/check.py", "many/check.py", "waves/check.py", "questions/waves.py")
 FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuild/numerics.py",
           "own/numerics.py", "many/numerics.py", "waves/numerics.py", "waves/closed.py", "endless/numerics.py",
           "forever/numerics.py", "late/check.py", "late/orders.py", "late/ties.py", "capped/numerics.py", "unlimited/numerics.py",
