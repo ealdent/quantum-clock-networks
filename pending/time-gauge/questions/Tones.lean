@@ -133,6 +133,18 @@ theorem inverse (l : Option (Fin (k + 2)) → ℝ) : ∃ δ : ℂ, δ ≠ 0 ∧ 
   simp only [smul_apply, smul_eq_mul, R, of_apply] at b
   rw [div_mul_eq_mul_div, eq_div_iff n, ← b, mul_comm]
 
+/-- The products that matter. -/
+theorem corners (l : Option (Fin (k + 2)) → ℝ) : ∃ δ : ℂ, δ ≠ 0 ∧ (model l 0).adjugate *ᵥ part none = (fun _ => δ) ∧ (∀ b, part none ⬝ᵥ (model l 0).adjugate *ᵥ part (some b) = δ) ∧
+    ∀ b d, b ≠ d → part (some b) ⬝ᵥ (model l 0).adjugate *ᵥ part (some d) = -δ := by
+  obtain ⟨δ, δ0, hδ⟩ := inverse l
+  refine ⟨δ, δ0, funext fun i => ?_, fun b => ?_, fun b d hb => ?_⟩
+  · simp only [mulVec, dotProduct, part, hδ, mul_one, mul_sub, Finset.sum_sub_distrib, mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    push_cast; ring
+  · simp only [mulVec, dotProduct, part, hδ, mul_one, mul_sub, Finset.sum_sub_distrib, mul_ite, mul_zero, one_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    push_cast; ring
+  · simp only [mulVec, dotProduct, part, hδ, mul_one, mul_ite, mul_zero, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    rw [if_neg hb]; ring
+
 /-- What the questions do, taken apart into oscillations. -/
 theorem parts (l : Option (Fin (k + 2)) → ℝ) (s t : ℝ) : done (model l) s t = ∑ n : Option (Fin (k + 2)) × Option (Fin (k + 2)) × Option (Fin (k + 2)), phase (s * (l n.1 - l n.2.1) + t * (l n.2.1 - l n.2.2)) •
     ((model l 0).adjugate * vecMulVec (part n.1) (part n.1) * ((model l 0).adjugate * vecMulVec (part n.2.1) (part n.2.1)) * ((model l 0).adjugate * vecMulVec (part n.2.2) (part n.2.2))) := by
@@ -148,49 +160,14 @@ theorem parts (l : Option (Fin (k + 2)) → ℝ) (s t : ℝ) : done (model l) s 
   rw [smul_mul_smul_comm, smul_mul_smul_comm, ← phase_add, ← phase_add]
   congr 2; ring
 
-/-- **Only numbers commute.** -/
-theorem good {l : Option (Fin (k + 2)) → ℝ} (h : Apart l) : Good 0 (model l) := by
-  intro W com W0
-  obtain ⟨δ, δ0, hδ⟩ := inverse l
-  have key : ∀ d i j, δ * (if j = d then ∑ x, W i x else 0) = δ * W d j := fun d i j => by
-    obtain ⟨b, hb⟩ := exists_ne d
-    set G := (model l 0).adjugate with hG
-    let T : Option (Fin (k + 2)) × Option (Fin (k + 2)) × Option (Fin (k + 2)) → Matrix (Fin (k + 2)) (Fin (k + 2)) ℂ := fun n =>
-      G * vecMulVec (part n.1) (part n.1) * (G * vecMulVec (part n.2.1) (part n.2.1)) * (G * vecMulVec (part n.2.2) (part n.2.2))
-    have z := alone (fun n : Option (Fin (k + 2)) × Option (Fin (k + 2)) × Option (Fin (k + 2)) => l n.1 - l n.2.1) (fun n => l n.2.1 - l n.2.2) (fun n => (W * T n - T n * W) i j) (fun s t => by
-      have c := com s t
-      rw [parts, Matrix.mul_sum, Matrix.sum_mul, ← sub_eq_zero, ← Finset.sum_sub_distrib] at c
-      have c := congrFun (congrFun c i) j
-      rw [Matrix.sum_apply] at c
-      rw [show (0 : ℂ) = (0 : Matrix (Fin (k + 2)) (Fin (k + 2)) ℂ) i j from rfl, ← c]
-      refine Finset.sum_congr rfl fun n _ => ?_
-      rw [mul_smul_comm, smul_mul_assoc, ← smul_sub, smul_apply, smul_eq_mul, mul_comm]) (n₀ := (none, some b, some d)) (by
-      rintro ⟨x, y, z⟩ h₁ h₂
-      obtain ⟨rfl, rfl⟩ := h _ _ x y (by simp) h₁
-      obtain ⟨-, rfl⟩ := h _ _ _ z (by simpa using hb) h₂
-      rfl)
-    have e₁ : G *ᵥ part none = fun _ => δ := funext fun i => by
-      simp only [mulVec, dotProduct, part, hδ, mul_one, mul_sub, Finset.sum_sub_distrib, mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-      push_cast; ring
-    have e₂ : part none ⬝ᵥ G *ᵥ part (some b) = δ := by
-      simp only [mulVec, dotProduct, part, hδ, mul_one, mul_sub, Finset.sum_sub_distrib, mul_ite, mul_zero, one_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-      push_cast; ring
-    have e₃ : part (some b) ⬝ᵥ G *ᵥ part (some d) = -δ := by
-      simp only [mulVec, dotProduct, part, hδ, mul_one, mul_ite, mul_zero, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-      rw [if_neg hb]; ring
-    have eT : T (none, some b, some d) = (-(δ * δ * δ)) • vecMulVec (fun _ => 1) (part (some d)) := by
-      show G * vecMulVec (part none) (part none) * (G * vecMulVec (part (some b)) (part (some b))) * (G * vecMulVec (part (some d)) (part (some d))) = _
-      rw [mul_vecMulVec G (part none), mul_vecMulVec G (part (some b)), mul_vecMulVec G (part (some d)), vecMulVec_mul_vecMulVec, e₁, e₂, vecMulVec_mul_vecMulVec, smul_dotProduct, e₃]
-      ext i j
-      simp only [vecMulVec_apply, smul_apply, smul_eq_mul, Pi.smul_apply]; ring
-    have z : (W * T (none, some b, some d) - T (none, some b, some d) * W) i j = 0 := z
-    rw [eT, mul_smul_comm, smul_mul_assoc, ← smul_sub, smul_apply, smul_eq_mul] at z
-    have z := (mul_eq_zero.mp z).resolve_left (neg_ne_zero.mpr (mul_ne_zero (mul_ne_zero δ0 δ0) δ0))
-    rw [sub_apply, sub_eq_zero, mul_apply, mul_apply] at z
+/-- Only numbers commute with all the matrices that have ones in one column and zeros elsewhere. -/
+theorem only {W : Matrix (Fin (k + 2)) (Fin (k + 2)) ℂ} (com : ∀ d, W * vecMulVec (fun _ => 1) (part (some d)) = vecMulVec (fun _ => 1) (part (some d)) * W) (W0 : W 0 0 = 0) : W = 0 := by
+  have key : ∀ d i j, (if j = d then ∑ x, W i x else 0) = W d j := fun d i j => by
+    have z := congrFun (congrFun (com d) i) j
+    rw [mul_apply, mul_apply] at z
     simp only [vecMulVec_apply, part, one_mul, ite_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true] at z
     rw [← z]
     split_ifs <;> simp
-  have key : ∀ d i j, (if j = d then ∑ x, W i x else 0) = W d j := fun d i j => mul_left_cancel₀ δ0 (key d i j)
   have off : ∀ i j, i ≠ j → W i j = 0 := fun i j h => by rw [← key i i j, if_neg (Ne.symm h)]
   have all : ∀ i, W i i = 0 := fun i => by
     have a := key i 0 i
@@ -202,8 +179,42 @@ theorem good {l : Option (Fin (k + 2)) → ℝ} (h : Apart l) : Good 0 (model l)
   · rw [h]; exact all j
   · exact off i j h
 
+/-- **Only numbers commute.** -/
+theorem good {l : Option (Fin (k + 2)) → ℝ} (h : Apart l) : Good 0 (model l) := by
+  intro W com W0
+  obtain ⟨δ, δ0, e₁, e₂, e₃⟩ := corners l
+  refine only (fun d => ?_) W0
+  obtain ⟨b, hb⟩ := exists_ne d
+  set G := (model l 0).adjugate with hG
+  let T : Option (Fin (k + 2)) × Option (Fin (k + 2)) × Option (Fin (k + 2)) → Matrix (Fin (k + 2)) (Fin (k + 2)) ℂ := fun n =>
+    G * vecMulVec (part n.1) (part n.1) * (G * vecMulVec (part n.2.1) (part n.2.1)) * (G * vecMulVec (part n.2.2) (part n.2.2))
+  have eT : T (none, some b, some d) = (-(δ * δ * δ)) • vecMulVec (fun _ => 1) (part (some d)) := by
+    show G * vecMulVec (part none) (part none) * (G * vecMulVec (part (some b)) (part (some b))) * (G * vecMulVec (part (some d)) (part (some d))) = _
+    rw [mul_vecMulVec G (part none), mul_vecMulVec G (part (some b)), mul_vecMulVec G (part (some d)), vecMulVec_mul_vecMulVec, e₁, e₂, vecMulVec_mul_vecMulVec, smul_dotProduct, e₃ b d hb]
+    ext i j
+    simp only [vecMulVec_apply, smul_apply, smul_eq_mul, Pi.smul_apply]; ring
+  ext i j
+  have z := alone (fun n : Option (Fin (k + 2)) × Option (Fin (k + 2)) × Option (Fin (k + 2)) => l n.1 - l n.2.1) (fun n => l n.2.1 - l n.2.2) (fun n => (W * T n - T n * W) i j) (fun s t => by
+    have c := com s t
+    rw [parts, Matrix.mul_sum, Matrix.sum_mul, ← sub_eq_zero, ← Finset.sum_sub_distrib] at c
+    have c := congrFun (congrFun c i) j
+    rw [Matrix.sum_apply] at c
+    rw [show (0 : ℂ) = (0 : Matrix (Fin (k + 2)) (Fin (k + 2)) ℂ) i j from rfl, ← c]
+    refine Finset.sum_congr rfl fun n _ => ?_
+    rw [mul_smul_comm, smul_mul_assoc, ← smul_sub, smul_apply, smul_eq_mul, mul_comm]) (n₀ := (none, some b, some d)) (by
+    rintro ⟨x, y, z⟩ h₁ h₂
+    obtain ⟨rfl, rfl⟩ := h _ _ x y (by simp) h₁
+    obtain ⟨-, rfl⟩ := h _ _ _ z (by simpa using hb) h₂
+    rfl)
+  have z : (W * T (none, some b, some d) - T (none, some b, some d) * W) i j = 0 := z
+  rw [eT, mul_smul_comm, smul_mul_assoc, ← smul_sub, smul_apply, smul_eq_mul] at z
+  have z := (mul_eq_zero.mp z).resolve_left (neg_ne_zero.mpr (mul_ne_zero (mul_ne_zero δ0 δ0) δ0))
+  exact sub_eq_zero.mp z
+
 #print axioms alone
 #print axioms powers
+#print axioms corners
 #print axioms parts
+#print axioms only
 #print axioms good
 end Tones

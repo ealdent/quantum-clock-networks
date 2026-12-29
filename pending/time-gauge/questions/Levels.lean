@@ -1,7 +1,7 @@
 import Bare
 import Tones
 
-/- The bare set of questions fixes the time and the law for almost every question. This needs only one thing of the universe: that its energy takes infinitely many values. -/
+/- Almost every question fixes the law. This needs only one thing of the universe: that its energy takes infinitely many values. -/
 namespace Levels
 open Filter Typical Boundless Enough Bare Kasner Carried Lawful
 open scoped InnerProductSpace Topology
@@ -146,37 +146,8 @@ theorem found (inf : {l | Level ι H l}.Infinite) (k : ℕ) : ∃ q : Fin (k + 2
   obtain ⟨n, hn⟩ := (Enough.near (Tones.good ap) lim).exists
   exact ⟨q n, hn⟩
 
-/-- **In a universe that never comes back, a state that never changes has no finite length**, unless it is zero. -/
-theorem unmeasured (l : Untold.Leaves V ι) (ne : ψ ≠ 0) : ¬Continuous ψ := fun c => by
-  let Ψ : D →L[ℂ] ℂ := ⟨ψ, c⟩
-  have M0 : 0 < ‖Ψ‖ := norm_pos_iff.mpr fun h => ne (LinearMap.ext fun x => DFunLike.congr_fun h x)
-  -- A state `x` and the state that it has become are both seen, and in the long run they are at right angles to each other.
-  have half : ∀ x : D, 2 * ‖ψ x‖ ^ 2 ≤ ‖Ψ‖ ^ 2 * ‖x‖ ^ 2 := fun x => by
-    have a : ∀ t, (2 * ‖ψ x‖) ^ 2 ≤ ‖Ψ‖ ^ 2 * (2 * ‖x‖ ^ 2 + 2 * RCLike.re ⟪ι x, V t (ι x)⟫_ℂ) := fun t => by
-      have b : ‖ψ (x + U t x)‖ ≤ ‖Ψ‖ * ‖x + U t x‖ := Ψ.le_opNorm _
-      rw [map_add, w.still, ← two_mul, norm_mul, Complex.norm_ofNat] at b
-      have n : ‖x + U t x‖ ^ 2 = 2 * ‖x‖ ^ 2 + 2 * RCLike.re ⟪ι x, V t (ι x)⟫_ℂ := by
-        rw [← ι.norm_map, map_add, w.stays, @norm_add_sq ℂ, (V t).norm_map, ι.norm_map]; ring
-      rw [← n, ← mul_pow]
-      exact pow_le_pow_left₀ (by positivity) b 2
-    have nb : (comap (fun t : ℝ => |t|) atTop).NeBot := comap_neBot_iff.mpr fun s hs => by
-      obtain ⟨b, hb⟩ := mem_atTop_sets.mp hs
-      exact ⟨max b 0, hb _ (by rw [abs_of_nonneg (le_max_right _ _)]; exact le_max_left _ _)⟩
-    have li : Tendsto (fun t => ‖Ψ‖ ^ 2 * (2 * ‖x‖ ^ 2 + 2 * RCLike.re ⟪ι x, V t (ι x)⟫_ℂ)) (comap (fun t : ℝ => |t|) atTop) (𝓝 (‖Ψ‖ ^ 2 * (2 * ‖x‖ ^ 2 + 2 * RCLike.re (0 : ℂ)))) :=
-      (((RCLike.continuous_re.tendsto _).comp (l x x)).const_mul 2 |>.const_add _).const_mul _
-    have := ge_of_tendsto' li a
-    rw [map_zero, mul_zero, add_zero] at this
-    linarith
-  have : ‖Ψ‖ ≤ 3 / 4 * ‖Ψ‖ := Ψ.opNorm_le_bound (by positivity) fun x => by
-    refine le_of_sq_le_sq ?_ (by positivity)
-    have := half x
-    have e : (3 / 4 * ‖Ψ‖ * ‖x‖) ^ 2 = 9 / 16 * (‖Ψ‖ ^ 2 * ‖x‖ ^ 2) := by ring
-    have p : 0 ≤ ‖Ψ‖ ^ 2 * ‖x‖ ^ 2 := by positivity
-    show ‖ψ x‖ ^ 2 ≤ _
-    rw [e]; linarith
-  linarith
-
 omit w in
+/-- Then the energy is not a number. -/
 theorem not_number (inf : {l | Level ι H l}.Infinite) (μ : ℂ) : ∃ x, H x ≠ μ • ι x := by
   by_contra q; push_neg at q
   refine inf ((Set.finite_singleton μ.re).subset fun l hl => ?_)
@@ -196,21 +167,9 @@ theorem every (dense : DenseRange ι) (long : ¬Continuous ψ) (inf : {l | Level
   obtain ⟨a, ha⟩ := found w inf k
   exact (almost dense long (not_number inf) ha).1.mono fun c hc => ⟨time w hc.1, law w (time w hc.1) hc.1.1 hc.2⟩
 
-/-- **Time and law from the bare set of questions.** Take any universe that never comes back and whose energy takes infinitely many values, in any state that never changes. Near every question with `k + 2` "yes" states there is a question
-    that sees time and has this property. Let somebody know nothing but the set of the questions, without order and without numbers, and how much each two of them differ. Every time `t'` that they can give to the questions, with a symmetry
-    `V'` of the universe that moves the questions along in this time, is the time `t` up to the zero point, the unit and the direction, and `V'` does to every state with a sharp reading the same as `V`, up to a number. -/
-theorem bare (dense : DenseRange ι) (leaves : Untold.Leaves V ι) (ne : ψ ≠ 0) (inf : {l | Level ι H l}.Infinite) (k : ℕ) :
-    Dense {c : Fin (k + 2) → D | Time V ι ψ c ∧ ∀ (R : Type) (t : R → ℝ), Function.Bijective t → ∀ (κ : ℝ) (t' : R → ℝ) (E' : ℝ → J →ₗ[ℂ] J) (V' : ℝ → J →ₗᵢ[ℂ] J),
-      Solely.Account (fun r => ask V ι c (t r)) (fun a b => ‖Untold.asked V ι c (t a) - Untold.asked V ι c (t b)‖) κ t' E' V' →
-        ∃ b s : ℝ, s ≠ 0 ∧ (∀ r, t' r = b + s * t r) ∧ ∃ z : ℝ → ℂ, ∀ x y φ, ask V ι c y φ = φ → V' (s * x) φ = z x • V x φ} := by
-  obtain ⟨a, ha⟩ := found w inf k
-  exact (almost dense (unmeasured w leaves ne) (not_number inf) ha).1.mono fun c hc => ⟨time w hc.1, fun R t bij κ t' E' V' a' => fixed w leaves (time w hc.1) hc.1.1 hc.2 bij a'⟩
-
 #print axioms choose
 #print axioms drift
 #print axioms products_lim
 #print axioms found
-#print axioms unmeasured
 #print axioms every
-#print axioms bare
 end Levels
