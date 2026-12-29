@@ -393,7 +393,8 @@ EXPECTED = {
     "questions/Unsharp.lean": 5,
     "questions/Around.lean": 5,
     "questions/Numbers.lean": 6,
-    "questions/Bang.lean": 9,
+    "questions/Bang.lean": 11,
+    "questions/Unmoved.lean": 3,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -716,7 +717,8 @@ IMPORTS = {
     "questions/Cylinder.lean": ("questions/Ripples.lean", "questions/Soft.lean", "questions/Tally.lean"),
     "questions/Around.lean": ("questions/Ripples.lean", "questions/Weights.lean"),
     "questions/Numbers.lean": ("questions/Ripples.lean",),
-    "questions/Bang.lean": ("questions/Around.lean", "questions/Cylinder.lean", "questions/Numbers.lean", "questions/Unsharp.lean"),
+    "questions/Unmoved.lean": ("questions/Vacuum.lean",),
+    "questions/Bang.lean": ("questions/Around.lean", "questions/Cylinder.lean", "questions/Numbers.lean", "questions/Unsharp.lean", "questions/Unmoved.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

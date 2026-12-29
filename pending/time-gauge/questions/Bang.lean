@@ -2,10 +2,11 @@ import Around
 import Cylinder
 import Numbers
 import Unsharp
+import Unmoved
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /- A closed universe that begins with a big bang, made of gravity only. General relativity in four dimensions without any matter has solutions, found by Gowdy, in which space is closed in all three directions, and gravitational waves run around it in one of them. The area of the other two directions grows from zero, and this area is a clock `T` that the geometry itself shows. The place is an angle `X`, which the geometry shows, too, up to the choice of the place zero. There is no outside, so there is no clock outside.
-  Lean shows what the constraints of general relativity become if one asks for the rest of the geometry when these clocks show a given moment (`constraints`). They are the law of a wave `ψ`. Since space is closed, one number is left over: the momentum of the wave, summed up over the whole space, has to be zero, and this is all that is left (`total`). It is then shown that the bare questions about the wave, answered in any state that obeys this last constraint as well, have one account only (`only`). In any account by times and places the times are those of the clock, and time has a beginning (`age`). That time has a beginning can be read from the order of the events alone (`beginning`). Close to it, the size of the universe in the two directions has no sharp value if it has one today (`lost`). -/
+  Lean shows what the constraints of general relativity become if one asks for the rest of the geometry when these clocks show a given moment (`constraints`). They are the law of a wave `ψ`. Since space is closed, one number is left over: the momentum of the wave, summed up over the whole space, has to be zero, and this is all that is left (`total`). It is then shown that the bare questions about the wave, answered in any state that obeys this last constraint as well, have one account only (`only`). In any account by times and places the times are those of the clock, and time has a beginning (`age`). No motion of the states goes with this time (`still`). That time has a beginning can be read from the order of the events alone (`beginning`). Close to it, the size of the universe in the two directions has no sharp value if it has one today (`lost`). -/
 namespace Bang
 open Set Filter Topology MeasureTheory Layers Drawn Ripples Around
 open scoped ContDiff InnerProductSpace
@@ -129,6 +130,28 @@ theorem age [CompleteSpace J] [CompleteSpace J'] [Nontrivial J] (l : Waves Since
 
 end world
 
+/-- **There is time, but no motion.** Let `t` be earlier than `u`. By the energies that the questions add, the occasion at the time `u` is later than the one at the time `t`. But no motion of the states takes the questions at the time `t` to the same questions at the time `u`. The `χ n` ask for the values of shorter and shorter waves around the space, the `n`-th one with the weight `√n * cos (n X)`. In the vacuum the spread of the answers comes near to `c / t` (`fade`), by the known form of the waves far from the big bang. So it is less at later times, and a motion could not change it. -/
+theorem still [Nontrivial J] (l : Waves Since m see see' see'' σ ask push lapse) (w : Kicks.Weyl W σ) (e : Vacuum.Rest W μ Ω)
+    (way : ∀ T U : Moment Since 1 Smoothly, (∀ x, T.1.1 x ≤ U.1.1 x) → ∃ c : ℝ → Moment Since 1 Smoothly, c 0 = T ∧ c 1 = U ∧ ∀ s, ∃ v v' : K → V, Vacuum.Carries v v' σ μ (fun q t => ask (c t) q) s)
+    {χ : ℕ → Q} {c : ℝ} (c0 : 0 < c) (fade : ∀ t (ht : t ∈ Since), Unmoved.Fades σ μ (fun n => ask (even cones ht) (χ n)) (c / t)) {t u : ℝ} (ht : t ∈ Since) (hu : u ∈ Since) (lt : t < u) :
+    After (field W ask) (even cones ht) (even cones hu) ∧ ¬Upward.Later (field W ask) (even cones ht) (even cones hu) := by
+  refine ⟨((Ripples.account smooth (fine since_open) l since_open since_line since_one w e way).order _ _).mpr (Even.nowhere.mpr fun _ => lt.le), Unmoved.not_later (ι := ask) w e (fade t ht) (fade u hu) ?_⟩
+  exact (div_lt_div_of_pos_left c0 ht lt).ne'
+
+/-- A moment that is moved around the space by the angle `g`. -/
+noncomputable def spin (g : Round) (T : Moment Since 1 Smoothly) : Moment Since 1 Smoothly := ⟨⟨fun x => T.1.1 (x + g), fun x => T.1.2.1 _, by
+  obtain ⟨-, ⟨k, k0, k1, sl⟩, -⟩ := T.1.2
+  exact ⟨k, k0, k1, fun x y => (sl _ _).trans_eq (by rw [dist_add_right])⟩, univ, isCompact_univ, fun x hx => absurd (mem_univ x) hx⟩, by
+  obtain ⟨b, rfl⟩ := QuotientAddGroup.mk_surjective g
+  have h : ContDiff ℝ ∞ fun x : ℝ => T.1.1 x := T.2
+  exact h.comp (contDiff_id.add contDiff_const)⟩
+
+omit [MeasurableSpace Round] [BorelSpace Round] in
+/-- **Nobody can tell where the place zero is.** The clocks show the angle `X` only up to the choice of the place zero. In a state that obeys the last constraint this choice does not matter: the numbers do not change if all moments and all weights are moved around the space together. `κ g` moves the weights. -/
+theorem origin {turn : Round → J ≃ₗᵢ[ℂ] J} {κ : Round → Q → Q} (move : ∀ g T q x, turn g (W (ask T q) x) = W (ask (spin g T) (κ g q)) (turn g x)) (ψ : {x : J // ∀ g, turn g x = x}) (g : Round) (v w : List (Moment Since 1 Smoothly × Q)) :
+    ⟪Numbers.ask (field W ask) (v.map (Prod.map (spin g) (κ g))) ψ.1, Numbers.ask (field W ask) (w.map (Prod.map (spin g) (κ g))) ψ.1⟫_ℂ = ⟪Numbers.ask (field W ask) v ψ.1, Numbers.ask (field W ask) w ψ.1⟫_ℂ :=
+  Numbers.turned (s := fun _ : Unit => ψ.1) (turn g) (spin g) (κ g) (move g) (fun _ => ψ.2 g) v w () ()
+
 omit [MeasurableSpace Round] [BorelSpace Round] in
 /-- **That time has a beginning can be read from the order of the events alone.** In a universe with the space of a circle, time has a beginning if and only if there are two events that have no common past: nothing that happened before the one also happened before the other one. -/
 theorem beginning {I : Set ℝ} (oI : IsOpen I) (ne : I.Nonempty) : (∃ p q : Even.Event I Round, ∀ z, z ≤ p → ¬z ≤ q) ↔ BddBelow I := by
@@ -231,6 +254,8 @@ theorem lost [Nontrivial J] (l : Waves Since m see see' see'' σ ask push lapse)
 #print axioms tells
 #print axioms only
 #print axioms age
+#print axioms still
+#print axioms origin
 #print axioms beginning
 #print axioms begins
 #print axioms sizes
