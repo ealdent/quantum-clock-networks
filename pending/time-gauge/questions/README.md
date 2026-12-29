@@ -8,7 +8,7 @@
 - **Why real clocks differ from ideal ones.** The known arguments against time from quantum clocks use an ideal clock, whose readings exclude each other. Its history can be removed by a change of description. Readings of a clock with finite energy overlap, and then it cannot.
 - **Interaction helps.** If the clock and the rest act on each other enough, the questions leave no freedom at all. The bare set of questions, without times, order or energy operator, then fixes the time and the law.
 - **An expanding universe.** The volume of space, read with a blur of one wave length, is such a clock. The waves in it obey Schrödinger's equation to any precision from some volume on.
-- **What this is not.** The question is an input. Another question gives another clock and another rest. The theorems say what follows from a question. They do not say which question nature asks.
+- **What this is not.** The question is an input. Another question gives another clock and another rest. The theorems say what follows from a question. They do not say which question nature asks. But the choice need not be special: in a universe with finitely many states almost every question sees the rest change.
 
 See [Limits](#limits).
 
@@ -71,6 +71,8 @@ Take one question $E$ and the energy operator $H$ of the universe. Let $E_t=e^{-
 > **Where change comes from.** The rate at which the rest changes at $t$ depends only on the part of $\Psi$ in which the clock does not show $t$. If the clock shows $t$ for certain, the rest is not changing. This holds for every state and every smooth family of questions ([Unsure](Unsure.lean) `driven`, `sure`).
 
 > **Sharp questions.** If "yes" at one reading excludes "yes" at every other one, no state at all is carried from one reading to the next (`sharp`). This is the ideal clock.
+
+> **Almost every question sees change.** Take a universe with finitely many states and an unchanging state $\Psi\neq0$, and all questions with a given number of "yes" states, at least two and not all. There are two cases. Either $H$ multiplies every state at right angles to $\Psi$ by one and the same number. Then no question sees the rest change. Or $H$ does anything else. Then the questions that see the rest change are open and dense: there is one near every question, and near such a question there is no other kind ([Almost](Almost.lean) `almost`, [Passes](Passes.lean) `dichotomy`). To see change means that $\psi$ is not an eigenstate of $h$ (`means`).
 
 > **Nearly.** If $H\Psi$ is not zero but small, so that the symmetry moves $\Psi$ by at most $\varepsilon t$, the history is off by at most $\varepsilon t$ (`nearly`).
 
@@ -148,7 +150,7 @@ Change is a fact, and so is the lack of it: the rest changes if and only if it i
 
 ## Limits
 
-- **The question is an input.** If $T$ is any map that commutes with the energy operator, the questions $T^{-1}E_tT$ are as good as $E_t$. They make another clock with another rest. For a clock with all energies from $-\infty$ to $\infty$ there is a choice for which the rest never changes. Stoica makes this point against the usual account. The theorems here say that each question fixes a history. They do not remove the choice.
+- **The question is an input.** If $T$ is any map that commutes with the energy operator, the questions $T^{-1}E_tT$ are as good as $E_t$. They make another clock with another rest. For a clock with all energies from $-\infty$ to $\infty$ there is a choice for which the rest never changes. Stoica makes this point against the usual account. The theorems here say that each question fixes a history. They do not remove the choice. In a universe with finitely many states, almost every choice gives a history in which something happens (`dichotomy`). The histories differ from question to question.
 - **What the rest is called.** For a clock that acts on the rest, "the same state at $t$" is defined by neighbouring questions. It need not be what an observer would call the same, for instance a state with the same number of particles. The two agree up to $2g\lVert B\rVert t$, so they part for a strong interaction or a long time. The questions $E_t$ also contain the interaction. If one keeps the simple questions "the hand of the clock shows $t$" instead, the comparison is simple, but the law changes with $t$ and need not keep lengths.
 - **Far readings.** With an interaction, the comparison of two far readings depends on which readings are asked in between. Neighbouring readings have no such choice. The clocks here have a natural order, so this is no gap in the theorems.
 - **Asking questions one after the other** on states that satisfy the constraint is what Kuchař criticized. The answer of Höhn, Smith and Lock is used here. `Solutions` and `Unchanged` show that solutions and products of two readings are enough.
@@ -212,6 +214,7 @@ No paper found says that overlapping questions fix the clock, the rest and the l
 | [Pace.lean](Pace.lean), [Floor.lean](Floor.lean) | Time and its direction for clocks that act on the rest. Five, two. |
 | [Bound.lean](Bound.lean), [Unchanged.lean](Unchanged.lean) | How much freedom is left. Only solutions, and nearly unchanged states. Three, three. |
 | [Solely.lean](Solely.lean), [Weakly.lean](Weakly.lean) | Only the set of questions. A weak interaction. Two, two. |
+| [Almost.lean](Almost.lean), [Passes.lean](Passes.lean) | Which questions see change. Three, four. |
 | [Blurred.lean](Blurred.lean), [Carrier.lean](Carrier.lean), [Volume.lean](Volume.lean) | The volume of an expanding universe. Four, three, five. `Volume` uses files of the [direct study](../direct/README.md). |
 | [check.py](check.py) | The freedom of random clocks, the ratio of times, and the price. |
 | [interacting.py](interacting.py) | The first two tables above. |
