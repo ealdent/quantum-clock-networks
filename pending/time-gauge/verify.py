@@ -257,6 +257,7 @@ EXPECTED = {
     "questions/Rough.lean": 2,
     "questions/Unfrozen.lean": 3,
     "questions/Another.lean": 2,
+    "questions/Coarse.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
