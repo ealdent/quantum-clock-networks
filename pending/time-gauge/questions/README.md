@@ -98,6 +98,31 @@ The second part of the script is given only the questions at some readings, with
 
 The last two columns are about names. An observer may call the state of the rest at $t$ by a simple name, "the hand shows $t$ and the rest is in the state $u$". This differs from the state that the questions call $u$ at $t$ by at most $2g\lVert B\rVert t$, where $gB$ is the interaction ([Weakly](Weakly.lean) `apart`, `names`). So for a weak interaction the two ways agree for a long time.
 
+## More than one direction of time
+
+Relativity has many constraints and not one. A clock can be moved forward, sideways or tilted, and there are many ways to go from one slice of space-time to another. Each way is a path of symmetries $V_t$ of the universe.
+
+> **Time along any path.** Let a path of symmetries change one question smoothly. The $V_t$ need not form a group, as they do not in general relativity, where the commutator of two constraints depends on the metric. The questions $V_tEV_t^{-1}$ along the path supply one rule that compares the rest at different slices. In every state with $V_t\Psi=\Psi$ the rest obeys Schrödinger's equation, with the energy at $t$ that moves the universe there, averaged over the clock ([Slices](Slices.lean) `slices`, with [Solve](Solve.lean) for laws that change in time).
+
+> **Does the route matter?** Let two symmetries with the energies $X$ and $Y$ commute, and let $h$ and $k$ be their averages over the clock. Go to the reading $(s,t)$ along $s$ first or along $t$ first. Both routes give the same comparison for all $s$ and $t$ if and only if $hk=kh$ ([Routes](Routes.lean) `agree`). If so, there is one history $\psi(s,t)$ for all readings, with one Schrödinger equation in each direction (`history`).
+
+> **By how much.** Two routes differ by at most $\lvert s\rvert\,\lvert t\rvert\,\lVert hk-kh\rVert$ (`apart`). The commutator $hk-kh$ is made only of the parts of the changes that leave the question, and it is at most $2ab$, where $a$ and $b$ are the speeds at which $X$ and $Y$ change the question (`curve`, `speeds`).
+
+> **Clocks that do not act on the rest have no such trouble.** If loops of questions give back numbers, all routes agree ([Agrees](Agrees.lean) `loops`). If the clock acts on the rest, routes can differ. This happens in a universe with three states (`happens`).
+
+> **Space-time symmetry of the rest.** Let any group $G$ of symmetries move the question, for instance the symmetries of flat space-time. The route never matters if and only if the rest itself carries the group: there is a representation of $G$ on the rest whose laws are the averaged energies. A clock's own part in $h$ is a number, so the natural statement is the one up to numbers, and it holds too ([Represent](Represent.lean) `carries`, `rays`). Then the rest has one state $\rho(g)u$ at each place $g$ of the group (`history`). For the group of special relativity this says that the rest is a relativistic quantum system.
+
+So what one calls the same state of the rest at two far slices can depend on the slices in between, if the clock and the rest act on each other. The dependence is small for small areas and for slow clocks. For large areas it is known that such routes can turn a state into almost any other (see [Prior work](#prior-work)). The questions themselves and what they say about $\Psi$ do not depend on a route.
+
+[routes.py](routes.py) checks this for a clock with four states and a rest with two, moved by two commuting energies, with the interaction of strength $g$. It asks 400 questions on each part of each route.
+
+| $g$ | $\lVert hk-kh\rVert$ | Limit from the speeds | Difference at $s=t=1$ | The same from questions | Its limit |
+|---|---|---|---|---|---|
+| 0 | 0 | 0.32 | 0 | 3·10⁻¹² | 0 |
+| 0.01 | 0.00086 | 0.32 | 0.00076 | 0.00076 | 0.00086 |
+| 0.1 | 0.0095 | 0.35 | 0.0084 | 0.0084 | 0.0095 |
+| 1 | 0.12 | 0.80 | 0.11 | 0.11 | 0.12 |
+
 ## The volume of an expanding universe
 
 In general relativity the constraint of an expanding universe with waves is an equation of second order in the volume $v$. Its solutions have an expanding part $e^{-i\kappa v}$ and a contracting part $e^{i\kappa v}$. The [direct study](../direct/README.md) shows that the expanding part comes close to Schrödinger's equation.
@@ -152,7 +177,7 @@ Change is a fact, and so is the lack of it: the rest changes if and only if it i
 
 - **The question is an input.** If $T$ is any map that commutes with the energy operator, the questions $T^{-1}E_tT$ are as good as $E_t$. They make another clock with another rest. For a clock with all energies from $-\infty$ to $\infty$ there is a choice for which the rest never changes. Stoica makes this point against the usual account. The theorems here say that each question fixes a history. They do not remove the choice. In a universe with finitely many states, almost every choice gives a history in which something happens (`dichotomy`). The histories differ from question to question.
 - **What the rest is called.** For a clock that acts on the rest, "the same state at $t$" is defined by neighbouring questions. It need not be what an observer would call the same, for instance a state with the same number of particles. The two agree up to $2g\lVert B\rVert t$, so they part for a strong interaction or a long time. The questions $E_t$ also contain the interaction. If one keeps the simple questions "the hand of the clock shows $t$" instead, the comparison is simple, but the law changes with $t$ and need not keep lengths.
-- **Far readings.** With an interaction, the comparison of two far readings depends on which readings are asked in between. Neighbouring readings have no such choice. The clocks here have a natural order, so this is no gap in the theorems.
+- **Far readings.** With an interaction, the comparison of two far readings depends on which readings are asked in between. Neighbouring readings have no such choice. A clock with one direction of time has a natural order, so this is no gap in the theorems. With several directions of time there is no such order, and the comparison depends on the route as far as the averaged energies fail to commute (`apart`).
 - **Asking questions one after the other** on states that satisfy the constraint is what Kuchař criticized. The answer of Höhn, Smith and Lock is used here. `Solutions` and `Unchanged` show that solutions and products of two readings are enough.
 - **A constant change of basis** of the rest stays free if the clock does not act on it.
 - **Direction.** The theorem `one_way` uses that a change of description is linear. A map that is not linear, such as the mirror image $\Psi\mapsto\overline\Psi$, can reverse a clock whose loops are all real. That a clock with an energy floor and no ceiling has a loop that is not real is shown for one example only.
@@ -173,6 +198,8 @@ Change is a fact, and so is the lack of it: the rest changes if and only if it i
 | Giesel and Sathe 2026, [arXiv:2611.36434](https://arxiv.org/abs/2611.36434) | Questions moved by the full energy operator, for clocks that act on the rest. To first order the energy contains the interaction averaged over the clock, with corrections. | **The nearest work for interacting clocks.** The comparison by neighbouring questions is not used there. With it, the averaged energy is exact. |
 | Kato 1950; Wilczek and Zee 1984 | How a moving family of projections compares its states. | The rule `Rule`. It is standard. |
 | Misra and Sudarshan 1977; Burgarth, Facchi, Giovannetti, Nakazato, Pascazio and Yuasa 2013, [arXiv:1305.6433](https://arxiv.org/abs/1305.6433) | Asking a question again and again gives the evolution with $EHE$ (quantum Zeno dynamics). | The energy of the rest is this operator. |
+| Burgarth, Facchi, Giovannetti, Nakazato, Pascazio and Yuasa 2014, [arXiv:1403.5752](https://arxiv.org/abs/1403.5752) | Two energies that commute need not commute after projection. "Almost any quantum dynamics will become universal once 'observed'". | The example `happens` is of this kind. For two directions of time it means that routes can turn a state of the rest into almost any other. |
+| Höhn, Russo and Smith 2023, [arXiv:2308.12912](https://arxiv.org/abs/2308.12912); Calcinari and Gielen 2024, [arXiv:2407.03432](https://arxiv.org/abs/2407.03432) | Many directions of time for clocks that do not act on the rest: a field relative to slices of flat space-time, and group field theory. The evolution between two slices does not depend on the slices in between, because the states do not change under the symmetries. | Agrees with `loops`. The route matters only for clocks that act on the rest. |
 | Schindler and Bukov 2025, [arXiv:2410.07029](https://arxiv.org/abs/2410.07029) | For driven systems, the same comparison splits the evolution into a geometric part and one with an average energy. | The same step in another setting. |
 | Oszmaniec, Brod and Galvão 2024, [arXiv:2109.10006](https://arxiv.org/abs/2109.10006); Chien and Waldron 2016, [arXiv:1312.5393](https://arxiv.org/abs/1312.5393) | A set of quantum states "can be completely characterized using relational information only": overlaps and loops. | The case of a clock without a rest. |
 | Zanardi, Lidar and Lloyd 2004, [arXiv:quant-ph/0308043](https://arxiv.org/abs/quant-ph/0308043) | What can be observed decides what the parts of a system are. | The same idea for the division. |
@@ -215,7 +242,10 @@ No paper found says that overlapping questions fix the clock, the rest and the l
 | [Bound.lean](Bound.lean), [Unchanged.lean](Unchanged.lean) | How much freedom is left. Only solutions, and nearly unchanged states. Three, three. |
 | [Solely.lean](Solely.lean), [Weakly.lean](Weakly.lean) | Only the set of questions. A weak interaction. Two, two. |
 | [Almost.lean](Almost.lean), [Passes.lean](Passes.lean) | Which questions see change. Three, four. |
+| [Routes.lean](Routes.lean), [Agrees.lean](Agrees.lean), [Represent.lean](Represent.lean) | More than one direction of time. Eight, five, five. |
+| [Solve.lean](Solve.lean), [Slices.lean](Slices.lean) | Laws that change in time. Any path of symmetries. Three, two. |
 | [Blurred.lean](Blurred.lean), [Carrier.lean](Carrier.lean), [Volume.lean](Volume.lean) | The volume of an expanding universe. Four, three, five. `Volume` uses files of the [direct study](../direct/README.md). |
 | [check.py](check.py) | The freedom of random clocks, the ratio of times, and the price. |
 | [interacting.py](interacting.py) | The first two tables above. |
+| [routes.py](routes.py) | The table for two directions of time. |
 | [numerics.py](numerics.py) | A hidden clock found again, the order of readings, and the table for the volume. |

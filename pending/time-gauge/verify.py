@@ -272,6 +272,11 @@ EXPECTED = {
     "questions/Weakly.lean": 2,
     "questions/Almost.lean": 3,
     "questions/Passes.lean": 4,
+    "questions/Routes.lean": 8,
+    "questions/Agrees.lean": 5,
+    "questions/Represent.lean": 5,
+    "questions/Solve.lean": 3,
+    "questions/Slices.lean": 2,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -482,6 +487,10 @@ IMPORTS = {
     "questions/Solely.lean": ("questions/Pace.lean", "questions/Floor.lean"),
     "questions/Weakly.lean": ("questions/Averaged.lean",),
     "questions/Passes.lean": ("questions/Almost.lean",),
+    "questions/Routes.lean": ("questions/Always.lean",),
+    "questions/Agrees.lean": ("questions/Routes.lean",),
+    "questions/Represent.lean": ("questions/Always.lean",),
+    "questions/Slices.lean": ("questions/Always.lean", "questions/Solve.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -493,7 +502,7 @@ TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check
 FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuild/numerics.py",
           "own/numerics.py", "many/numerics.py", "waves/numerics.py", "waves/closed.py", "endless/numerics.py",
           "forever/numerics.py", "late/check.py", "late/orders.py", "late/ties.py", "capped/numerics.py", "unlimited/numerics.py",
-          "direct/numerics.py", "questions/check.py", "questions/interacting.py", "questions/numerics.py")
+          "direct/numerics.py", "questions/check.py", "questions/interacting.py", "questions/numerics.py", "questions/routes.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
 LEAN = which(os.environ.get("LEAN", "lean"))
