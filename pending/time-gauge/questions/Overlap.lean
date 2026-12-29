@@ -79,7 +79,7 @@ theorem change_stays (h : D.Keeps W) (all : ∀ r r', D.Linked r r') (inj : Func
   rw [b, b]; exact U1.eq_iff
 
 /-- The same with a number in front of the state, which has no meaning in quantum mechanics. -/
-theorem change_stays' (h : D.Keeps W) (all : ∀ r r', D.Linked r r') (inj : Function.Injective W) (Ψ : J) (r r' : R) :
+theorem change_stays_from (h : D.Keeps W) (all : ∀ r r', D.Linked r r') (inj : Function.Injective W) (Ψ : J) (r r' : R) :
     (∃ z : F, D.get r (W Ψ) = z • D.get r' (W Ψ)) ↔ ∃ z : F, D.get r Ψ = z • D.get r' Ψ := by
   haveI : Nonempty R := ⟨r⟩
   obtain ⟨U, a, b⟩ := one_frame h all
@@ -119,7 +119,7 @@ noncomputable def usual {C : Type*} [AddCommGroup C] [Module F C] (c : R → C) 
 #print axioms alike
 #print axioms one_frame
 #print axioms change_stays
-#print axioms change_stays'
+#print axioms change_stays_from
 #print axioms law_stays
 #print axioms sharp
 end Overlap

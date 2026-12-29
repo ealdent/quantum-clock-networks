@@ -40,7 +40,7 @@ theorem history [PreconnectedSpace R] [Nonempty R] {C : Type*} [NormedAddCommGro
 theorem change [PreconnectedSpace R] {C : Type*} [NormedAddCommGroup C] [InnerProductSpace ℂ C] {c : R → C} (nz : ∀ r, c r ≠ 0) (cont : Continuous c)
     {W : TensorProduct ℂ C S →ₗ[ℂ] TensorProduct ℂ C S} (h : (clock (S := S) c nz).Keeps W) (inj : Function.Injective W) (Ψ : TensorProduct ℂ C S) (r r' : R) :
     (∃ z : ℂ, (clock (S := S) c nz).get r (W Ψ) = z • (clock (S := S) c nz).get r' (W Ψ)) ↔ ∃ z : ℂ, (clock (S := S) c nz).get r Ψ = z • (clock (S := S) c nz).get r' Ψ :=
-  change_stays' h (all_linked _ (fun r => (continuous_const.inner cont : Continuous fun r' => ⟪c r, c r'⟫_ℂ)) fun r' => (cont.inner continuous_const : Continuous fun r => ⟪c r, c r'⟫_ℂ)) inj Ψ r r'
+  change_stays_from h (all_linked _ (fun r => (continuous_const.inner cont : Continuous fun r' => ⟪c r, c r'⟫_ℂ)) fun r' => (cont.inner continuous_const : Continuous fun r => ⟪c r, c r'⟫_ℂ)) inj Ψ r r'
 
 #print axioms all_linked
 #print axioms history
