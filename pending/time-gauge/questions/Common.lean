@@ -53,8 +53,8 @@ theorem common (w : World V ι U H ψ) (l : Leaves V ι) {c : Fin k → D} {c' :
     {Q : R → J →L[ℂ] J} {Q' : R' → J →L[ℂ] J} (hQ : ∀ r, Q r = asked V ι c (t r)) (hQ' : ∀ r, Q' r = asked V ι c' (s r)) (related : ∃ r r', Q r ∘L Q' r' ≠ 0)
     {κ κ' : ℝ} {t' : R → ℝ} {s' : R' → ℝ} (ft : Pace.Fits (fun a b => ‖Q a - Q b‖) κ t') (fs : Pace.Fits (fun a b => ‖Q' a - Q' b‖) κ' s') {g : ℝ → ℝ} (hg : ∀ r r', ‖Q r ∘L Q' r'‖ = g (t' r - s' r')) :
     ∃ a a' u : ℝ, u ≠ 0 ∧ (∀ r, t' r = a + u * t r) ∧ ∀ r, s' r = a' + u * s r := by
-  obtain ⟨a, u, u0, e⟩ := (untold w l c0 bt hQ).2 κ t' ft
-  obtain ⟨a', u', u0', e'⟩ := (untold w l c0' bs hQ').2 κ' s' fs
+  obtain ⟨a, u, u0, e⟩ := (untold w (far w l c0) bt hQ).2 κ t' ft
+  obtain ⟨a', u', u0', e'⟩ := (untold w (far w l c0') bs hQ').2 κ' s' fs
   suffices u = u' by subst this; exact ⟨a, a', u, u0, e, e'⟩
   by_contra ne
   obtain ⟨r, r', h⟩ := related

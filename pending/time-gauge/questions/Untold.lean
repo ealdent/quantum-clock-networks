@@ -115,8 +115,11 @@ theorem moved (c : Fin k → D) (x y : ℝ) : ‖asked V ι c x - asked V ι c y
     rw [← (V y).norm_map, ← this, ← (V y).norm_map z]
     exact ContinuousLinearMap.le_opNorm _ _
 
-/-- In the long run the questions differ from the first one by at least one half. -/
-theorem far (l : Leaves V ι) {c : Fin k → D} (c0 : ∃ i, c i ≠ 0) : ∃ T, ∀ t, T < |t| → 1 / 2 < ‖asked V ι c t - asked V ι c 0‖ := by
+/-- The question does not come back: in the long run the questions differ from the first one by at least a fixed amount. -/
+def Far (V : ℝ → J →ₗᵢ[ℂ] J) (ι : D →ₗᵢ[ℂ] J) (c : Fin k → D) : Prop := ∃ η > 0, ∃ T, ∀ t, T < |t| → η < ‖asked V ι c t - asked V ι c 0‖
+
+/-- If the universe never comes back, no question does. The amount is one half. -/
+theorem far (l : Leaves V ι) {c : Fin k → D} (c0 : ∃ i, c i ≠ 0) : Far V ι c := by
   obtain ⟨m, b, n, pos, fix, h⟩ := parts w c
   let i₀ : Fin m := ⟨0, pos c0⟩
   let e := ι (b i₀)
@@ -134,7 +137,7 @@ theorem far (l : Leaves V ι) {c : Fin k → D} (c0 : ∃ i, c i ≠ 0) : ∃ T,
     exact this.eventually_lt_const (by norm_num)
   rw [eventually_comap, eventually_atTop] at ev
   obtain ⟨T, hT⟩ := ev
-  refine ⟨T, fun t ht => ?_⟩
+  refine ⟨1 / 2, by norm_num, T, fun t ht => ?_⟩
   have s : ‖⟪e, asked V ι c t e⟫_ℂ‖ < 1 / 2 := hT _ ht.le t rfl
   have one : ⟪e, asked V ι c 0 e⟫_ℂ = 1 := by rw [(fix i₀ 0).1, inner_self_eq_norm_sq_to_K, e1]; simp
   have up : ‖⟪e, (asked V ι c t - asked V ι c 0) e⟫_ℂ‖ ≤ ‖asked V ι c t - asked V ι c 0‖ := by
@@ -147,9 +150,9 @@ theorem far (l : Leaves V ι) {c : Fin k → D} (c0 : ∃ i, c i ≠ 0) : ∃ T,
   linarith
 
 /-- No question comes back. -/
-theorem once (l : Leaves V ι) {c : Fin k → D} (c0 : ∃ i, c i ≠ 0) {a : ℝ} (h : asked V ι c a = asked V ι c 0) : a = 0 := by
+theorem once {c : Fin k → D} (f : Far V ι c) {a : ℝ} (h : asked V ι c a = asked V ι c 0) : a = 0 := by
   by_contra a0
-  obtain ⟨T, hT⟩ := far w l c0
+  obtain ⟨η, η0, T, hT⟩ := f
   have all : ∀ n : ℕ, asked V ι c (n * a) = asked V ι c 0 := fun n => by
     induction n with
     | zero => rw [Nat.cast_zero, zero_mul]
@@ -161,7 +164,7 @@ theorem once (l : Leaves V ι) {c : Fin k → D} (c0 : ∃ i, c i ≠ 0) {a : �
   rw [div_lt_iff₀ (abs_pos.mpr a0)] at hn
   have := hT (n * a) (by rwa [abs_mul, Nat.abs_cast])
   rw [all, sub_self, norm_zero] at this
-  norm_num at this
+  exact lt_asymm this η0
 
 theorem even (c : Fin k → D) : Continuous (asked V ι c) := by
   obtain ⟨E', d⟩ := smooth w c
@@ -170,48 +173,48 @@ theorem even (c : Fin k → D) : Continuous (asked V ι c) := by
   have b : Tendsto (fun y => y - x) (𝓝 x) (𝓝 0) := by simpa using ((continuous_id (X := ℝ)).sub (continuous_const (y := x))).tendsto x
   exact (a.comp b).congr fun y => (moved w c y x).symm
 
-theorem away (l : Leaves V ι) {c : Fin k → D} (c0 : ∃ i, c i ≠ 0) : ∀ ε > 0, ∃ δ > 0, ∀ x, ‖asked V ι c x - asked V ι c 0‖ < δ → |x| < ε := by
+theorem away {c : Fin k → D} (f : Far V ι c) : ∀ ε > 0, ∃ δ > 0, ∀ x, ‖asked V ι c x - asked V ι c 0‖ < δ → |x| < ε := by
   intro ε e
-  obtain ⟨T, hT⟩ := far w l c0
+  obtain ⟨η, η0, T, hT⟩ := id f
   -- Between `ε` and `T` the difference has a smallest value, and this is not zero.
   let A : Set ℝ := {x | ε ≤ |x|} ∩ Metric.closedBall 0 T
   have cA : IsCompact A := (isCompact_closedBall 0 T).inter_left (isClosed_le continuous_const continuous_abs)
   have cf : Continuous fun x => ‖asked V ι c x - asked V ι c 0‖ := ((even w c).sub continuous_const).norm
-  have out : ∀ x, ε ≤ |x| → x ∉ A → 1 / 2 < ‖asked V ι c x - asked V ι c 0‖ := fun x h n => hT x (by
+  have out : ∀ x, ε ≤ |x| → x ∉ A → η < ‖asked V ι c x - asked V ι c 0‖ := fun x h n => hT x (by
     by_contra q; push_neg at q
     exact n ⟨h, by rwa [Metric.mem_closedBall, Real.dist_eq, sub_zero]⟩)
   by_cases ne : A.Nonempty
   · obtain ⟨x₀, h₀, mn⟩ := cA.exists_isMinOn ne cf.continuousOn
     have p : 0 < ‖asked V ι c x₀ - asked V ι c 0‖ := norm_pos_iff.mpr fun z => by
-      have := once w l c0 (sub_eq_zero.mp z)
+      have := once w f (sub_eq_zero.mp z)
       have h := h₀.1
       rw [this] at h
       simp only [Set.mem_setOf_eq, abs_zero] at h
       linarith
-    refine ⟨min (1 / 2) ‖asked V ι c x₀ - asked V ι c 0‖, lt_min (by norm_num) p, fun x hx => ?_⟩
+    refine ⟨min η ‖asked V ι c x₀ - asked V ι c 0‖, lt_min η0 p, fun x hx => ?_⟩
     by_contra q; push_neg at q
     by_cases i : x ∈ A
     · exact absurd (hx.trans_le (min_le_right _ _)) (not_lt.mpr (mn i))
     · exact absurd (hx.trans_le (min_le_left _ _)) (not_lt.mpr (out x q i).le)
-  · refine ⟨1 / 2, by norm_num, fun x hx => ?_⟩
+  · refine ⟨η, η0, fun x hx => ?_⟩
     by_contra q; push_neg at q
     exact absurd hx (not_lt.mpr (out x q fun i => ne ⟨x, i⟩).le)
 
-/-- **The time is in the questions, not in their numbers.** Let the universe never come back. Take any question with finitely many "yes" states, and let `Q r` be the questions that the symmetry makes of it, in any
+/-- **The time is in the questions, not in their numbers.** Take any question with finitely many "yes" states that does not come back, and let `Q r` be the questions that the symmetry makes of it, in any
     order and with any names `r`. Somebody who only knows how much each two of them differ can find the time: any two times that fit the differences are the same, up to the zero point, the unit and the direction. And the
     time `t` of the symmetry is one that fits. -/
-theorem untold (l : Leaves V ι) {c : Fin k → D} (c0 : ∃ i, c i ≠ 0) {R : Type*} {t : R → ℝ} (bij : Function.Bijective t) {Q : R → J →L[ℂ] J} (hQ : ∀ r, Q r = asked V ι c (t r)) :
+theorem untold {c : Fin k → D} (f : Far V ι c) {R : Type*} {t : R → ℝ} (bij : Function.Bijective t) {Q : R → J →L[ℂ] J} (hQ : ∀ r, Q r = asked V ι c (t r)) :
     (∃ κ, Pace.Fits (fun a b => ‖Q a - Q b‖) κ t) ∧ ∀ (κ : ℝ) (t' : R → ℝ), Pace.Fits (fun a b => ‖Q a - Q b‖) κ t' → ∃ a s : ℝ, s ≠ 0 ∧ ∀ r, t' r = a + s * t r := by
   obtain ⟨E', d⟩ := smooth w c
   have ne : E' ≠ 0 := by
     rintro rfl
-    exact one_ne_zero (once w l c0 (still (moved w c) d 1))
+    exact one_ne_zero (once w f (still (moved w c) d 1))
   have fits : Pace.Fits (fun a b => ‖Q a - Q b‖) ‖E'‖ t := by
     simp only [hQ]
-    exact Pace.clocks d ne (moved w c) (away w l c0) bij
-  refine ⟨⟨_, fits⟩, fun κ t' f => ?_⟩
-  obtain ⟨a, s, hs, e⟩ := Pace.one_time fits f
-  have p : 0 < ‖E'‖ / κ := div_pos fits.pos f.pos
+    exact Pace.clocks d ne (moved w c) (away w f) bij
+  refine ⟨⟨_, fits⟩, fun κ t' g => ?_⟩
+  obtain ⟨a, s, hs, e⟩ := Pace.one_time fits g
+  have p : 0 < ‖E'‖ / κ := div_pos fits.pos g.pos
   exact ⟨a, s, by rcases hs with h | h <;> rw [h] <;> [exact p.ne'; exact (neg_lt_zero.mpr p).ne], e⟩
 
 #print axioms parts

@@ -146,14 +146,14 @@ theorem law {c : Fin (k + 1) → D} (seen : Time V ι ψ c) (d : (gram c).det �
   · obtain ⟨z, -, hz⟩ := nothing_free (asks w c) rule wh keep
     exact ⟨z, hz⟩
 
-/-- **The questions fix the time and the law.** Let the universe never come back. Let `R` be the bare set of the questions: `Q r` has no number, and only the difference between each two of them is given. Take any account of them: a
+/-- **The questions fix the time and the law.** Let the question not come back. Let `R` be the bare set of the questions: `Q r` has no number, and only the difference between each two of them is given. Take any account of them: a
     time `t'` for the questions that fits these differences, and a symmetry `V'` of the universe that moves them along in this time. Then `t'` is the time `t`, up to the zero point, the unit and the direction, and `V'` does to every
     state with a sharp reading the same as `V`, up to a number. -/
-theorem fixed (l : Untold.Leaves V ι) {c : Fin (k + 1) → D} (seen : Time V ι ψ c) (d : (gram c).det ≠ 0) (g : Good 0 (products V ι c)) {R : Type*} {t : R → ℝ} (bij : Function.Bijective t) {κ : ℝ} {t' : R → ℝ} {E' : ℝ → J →ₗ[ℂ] J}
+theorem fixed {c : Fin (k + 1) → D} (l : Untold.Far V ι c) (seen : Time V ι ψ c) (d : (gram c).det ≠ 0) (g : Good 0 (products V ι c)) {R : Type*} {t : R → ℝ} (bij : Function.Bijective t) {κ : ℝ} {t' : R → ℝ} {E' : ℝ → J →ₗ[ℂ] J}
     {V' : ℝ → J →ₗᵢ[ℂ] J} (a' : Solely.Account (fun r => ask V ι c (t r)) (fun a b => ‖Untold.asked V ι c (t a) - Untold.asked V ι c (t b)‖) κ t' E' V') :
     ∃ b s : ℝ, s ≠ 0 ∧ (∀ r, t' r = b + s * t r) ∧ ∃ z : ℝ → ℂ, ∀ x y φ, ask V ι c y φ = φ → V' (s * x) φ = z x • V x φ := by
   obtain ⟨-, P, h, φ, p, rule, P0, -⟩ := seen
-  obtain ⟨⟨κ₀, f⟩, -⟩ := Untold.untold w l ⟨0, (independent d).ne_zero 0⟩ bij (Q := fun r => Untold.asked V ι c (t r)) fun _ => rfl
+  obtain ⟨⟨κ₀, f⟩, -⟩ := Untold.untold w l bij (Q := fun r => Untold.asked V ι c (t r)) fun _ => rfl
   have a : Solely.Account (fun r => ask V ι c (t r)) (fun a b => ‖Untold.asked V ι c (t a) - Untold.asked V ι c (t b)‖) κ₀ t (ask V ι c) V := ⟨f, fun _ => rfl, moves w c⟩
   obtain ⟨b, s, hs, e, z, hz⟩ := Solely.alone (asks w c) rule (whole w d g P0) a a'
   have r : 0 < κ₀ / κ := div_pos f.pos a'.fits.pos
@@ -162,9 +162,9 @@ theorem fixed (l : Untold.Leaves V ι) {c : Fin (k + 1) → D} (seen : Time V ι
   exact hz x y u
 
 /-- **No more can be fixed.** Any zero point and any unit, also a negative one, give an account of the same questions. -/
-theorem free (l : Untold.Leaves V ι) {c : Fin (k + 1) → D} (d : (gram c).det ≠ 0) {R : Type*} {t : R → ℝ} (bij : Function.Bijective t) (b : ℝ) {s : ℝ} (s0 : s ≠ 0) :
+theorem free {c : Fin (k + 1) → D} (l : Untold.Far V ι c) {R : Type*} {t : R → ℝ} (bij : Function.Bijective t) (b : ℝ) {s : ℝ} (s0 : s ≠ 0) :
     ∃ κ, Solely.Account (fun r => ask V ι c (t r)) (fun a b => ‖Untold.asked V ι c (t a) - Untold.asked V ι c (t b)‖) κ (fun r => b + s * t r) (fun y => ask V ι c (s⁻¹ * (y - b))) fun x => V (s⁻¹ * x) := by
-  obtain ⟨⟨κ, f⟩, -⟩ := Untold.untold w l ⟨0, (independent d).ne_zero 0⟩ bij (Q := fun r => Untold.asked V ι c (t r)) fun _ => rfl
+  obtain ⟨⟨κ, f⟩, -⟩ := Untold.untold w l bij (Q := fun r => Untold.asked V ι c (t r)) fun _ => rfl
   have p : 0 < |s| := abs_pos.mpr s0
   have e : ∀ x y, |b + s * t x - (b + s * t y)| = |s| * |t x - t y| := fun x y => by rw [show b + s * t x - (b + s * t y) = s * (t x - t y) by ring, abs_mul]
   refine ⟨κ / |s|, ⟨⟨?_, div_pos f.pos p, fun ε e0 => ?_, fun ε e0 => ?_⟩, fun r => ?_, ?_⟩⟩

@@ -212,7 +212,7 @@ theorem read (n k : ℕ) {ψ : State (vol n) →ₗ[ℂ] ℂ} (ne : ψ ≠ 0) (o
   have w := world (μ := vol n) (cone_cont n) on
   have th : vol n {p | cone n p = 0} = 0 := thin (g := fun y : Fin (n + 1) → ℝ => ∑ i, y i ^ 2) (by fun_prop)
   refine (constraint (cone_cont n) on th ne k).1.mono fun q hq => ⟨hq, fun R t Q bij hQ => ?_⟩
-  exact untold w (cone_leaves n) ⟨0, hq.1.ne_zero 0⟩ bij hQ
+  exact untold w (far w (cone_leaves n) ⟨0, hq.1.ne_zero 0⟩) bij hQ
 
 #print axioms shift
 #print axioms mean_lim

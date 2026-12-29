@@ -1,7 +1,7 @@
 import Levels
 import Departs
 
-/- One condition on the universe is enough: it never comes back. -/
+/- One condition on the universe is enough: at least one of its states never comes back. -/
 namespace Suffices
 open Filter Typical Boundless Enough Bare Kasner Matrix
 open scoped InnerProductSpace Topology
@@ -37,8 +37,11 @@ theorem close {m r : Type*} [Fintype m] [DecidableEq m] {o : m} {M : r → Matri
 variable {D J : Type*} [NormedAddCommGroup D] [InnerProductSpace ℂ D] [NormedAddCommGroup J] [InnerProductSpace ℂ J]
 variable {V : ℝ → J →ₗᵢ[ℂ] J} {ι : D →ₗᵢ[ℂ] J} {U : ℝ → D → D} {H : D →ₗ[ℂ] J} {ψ : D →ₗ[ℂ] ℂ}
 
-theorem away (l : Untold.Leaves V ι) (x : D) {a : ℝ} (a0 : a ≠ 0) : Tendsto (fun n : ℕ => ⟪ι x, V (n * a) (ι x)⟫_ℂ) atTop (𝓝 0) := by
-  refine (l x x).comp (tendsto_comap_iff.mpr ?_)
+/-- The state `x` never comes back: it becomes, in the long run, as different as possible from every given state. -/
+def Gone (V : ℝ → J →ₗᵢ[ℂ] J) (ι : D →ₗᵢ[ℂ] J) (x : D) : Prop := ∀ y : D, Tendsto (fun t => ⟪ι y, V t (ι x)⟫_ℂ) (comap (fun t : ℝ => |t|) atTop) (𝓝 0)
+
+theorem away {x : D} (l : Gone V ι x) {a : ℝ} (a0 : a ≠ 0) : Tendsto (fun n : ℕ => ⟪ι x, V (n * a) (ι x)⟫_ℂ) atTop (𝓝 0) := by
+  refine (l x).comp (tendsto_comap_iff.mpr ?_)
   have : Tendsto (fun n : ℕ => (n : ℝ) * |a|) atTop atTop := tendsto_natCast_atTop_atTop.atTop_mul_const (abs_pos.mpr a0)
   refine this.congr fun n => ?_
   show _ = |(n : ℝ) * a|
@@ -77,11 +80,10 @@ theorem unmeasured (l : Untold.Leaves V ι) (ne : ψ ≠ 0) : ¬Continuous ψ :=
     rw [e]; linarith
   linarith
 
-/-- The energy of a universe that never comes back is not a number. -/
-theorem not_number (l : Untold.Leaves V ι) (ne : ψ ≠ 0) (μ : ℂ) : ∃ x, H x ≠ μ • ι x := by
+/-- Then the energy is not a number. -/
+theorem not_number {x : D} (l : Gone V ι x) (x1 : ‖x‖ = 1) (μ : ℂ) : ∃ x, H x ≠ μ • ι x := by
   by_contra q; push_neg at q
-  obtain ⟨x, hx⟩ : ∃ x, ψ x ≠ 0 := by by_contra h; push_neg at h; exact ne (LinearMap.ext h)
-  have x0 : ⟪x, x⟫_ℂ ≠ 0 := inner_self_ne_zero.mpr fun h => hx (by rw [h, map_zero])
+  have x0 : ⟪x, x⟫_ℂ ≠ 0 := inner_self_ne_zero.mpr fun h => by rw [h, norm_zero] at x1; exact zero_ne_one x1
   -- The energy is real, because the symmetry keeps lengths.
   have re : starRingEnd ℂ μ = μ := by
     have a := (w.energy x).inner ℂ (w.energy x)
@@ -95,12 +97,12 @@ theorem not_number (l : Untold.Leaves V ι) (ne : ψ ≠ 0) (μ : ℂ) : ∃ x, 
     have := d s
     rw [zero_mul, norm_le_zero_iff, sub_eq_zero] at this
     rw [this, inner_smul_right, norm_mul, phase_norm, one_mul, ι.inner_map_map]
-  have := (away l x one_ne_zero).norm
+  have := (away l one_ne_zero).norm
   simp only [e, norm_zero] at this
   exact x0 (norm_eq_zero.mp (tendsto_nhds_unique tendsto_const_nhds this))
 
 /-- **There is a question that leaves only numbers free**, made of one state at different readings. -/
-theorem found (l : Untold.Leaves V ι) {x : D} (x1 : ‖x‖ = 1) (k : ℕ) : ∃ q : Fin (k + 2) → D, Good 0 (products V ι q) := by
+theorem found {x : D} (l : Gone V ι x) (x1 : ‖x‖ = 1) (k : ℕ) : ∃ q : Fin (k + 2) → D, Good 0 (products V ι q) := by
   let e : Option (Fin (k + 2)) → ℕ := fun a => a.elim 0 fun i => i + 1
   have ie : Function.Injective e := by
     rintro (_ | i) (_ | j) h
@@ -136,7 +138,7 @@ theorem found (l : Untold.Leaves V ι) {x : D} (x1 : ‖x‖ = 1) (k : ℕ) : �
       · rw [if_pos h]
         refine tendsto_const_nhds.congr fun n => ?_
         rw [h, mul_zero, w.none, inner_self_eq_norm_sq_to_K, ι.norm_map, x1]; simp
-      · rw [if_neg h]; exact away l x h
+      · rw [if_neg h]; exact away l h
     have := (g.const_mul (Tones.part b j)).const_mul (Tones.part a i)
     rwa [show Tones.part a i * (Tones.part b j * if σ + T b - T a = 0 then (1 : ℂ) else 0) = (if σ + T b - T a = 0 then (1 : ℂ) else 0) * (Tones.part a i * Tones.part b j) by ring] at this
   -- At the reading `0` and at the differences of the readings, one part of the products is left over.
@@ -173,42 +175,106 @@ theorem found (l : Untold.Leaves V ι) {x : D} (x1 : ‖x‖ = 1) (k : ℕ) : �
     rw [show (n : ℝ) * (T (some d) - T (some (b d))) - n * (T none - T (some (b d))) = n * (T (some d) - T none) by ring, show -((n : ℝ) * (T (some d) - T (some (b d)))) = n * (T (some (b d)) - T (some d)) by ring])
   exact ⟨q n, fun W com W0 => hn W (fun d => com _ _) W0⟩
 
-/-- **A universe that never comes back.** This is the only condition: every state becomes, in the long run, as different as possible from every given state. Then in any state of this universe that never changes, near every question with `k + 2`
-    "yes" states there is a question with these properties.
+/-- A question that has something to do with a state that never comes back does not come back. -/
+theorem far {x : D} (l : Gone V ι x) (x1 : ‖x‖ = 1) {k : ℕ} {c : Fin k → D} {i : Fin k} (h : ⟪c i, x⟫_ℂ ≠ 0) : Untold.Far V ι c := by
+  obtain ⟨m, b, -, -, -, p⟩ := Untold.parts w c
+  have as := asks w c
+  have keep : ∀ i, ask V ι c 0 (ι (c i)) = ι (c i) := fun i => by
+    show V 0 ((LinearMap.range (put ι c).toLinearMap).starProjection (V (-0) (ι (c i)))) = _
+    rw [neg_zero, w.none, w.none]
+    exact Submodule.starProjection_eq_self_iff.mpr ⟨⟨c i, Submodule.subset_span ⟨i, rfl⟩⟩, rfl⟩
+  let φ : ℝ → ℂ := fun t => ⟪ι x, Untold.asked V ι c t (ι x)⟫_ℂ
+  have φ0 : φ 0 ≠ 0 := fun z => h (by
+    have e : φ 0 = ⟪ask V ι c 0 (ι x), ask V ι c 0 (ι x)⟫_ℂ := by rw [as.both, as.twice]; rfl
+    have o : ask V ι c 0 (ι x) = 0 := inner_self_eq_zero.mp (e.symm.trans z)
+    have f : ask V ι c 0 (ι (c i)) = ι (c i) := keep i
+    rw [← ι.inner_map_map, ← f, as.both, o, inner_zero_right])
+  have lim : Tendsto φ (comap (fun t : ℝ => |t|) atTop) (𝓝 0) := by
+    have e : ∀ t, φ t = ∑ j, ⟪ι (b j), V (-t) (ι x)⟫_ℂ * starRingEnd ℂ ⟪ι (b j), V (-t) (ι x)⟫_ℂ := fun t => by
+      show ⟪ι x, Untold.asked V ι c t (ι x)⟫_ℂ = _
+      rw [p, ContinuousLinearMap.sum_apply, inner_sum]
+      exact Finset.sum_congr rfl fun j _ => by rw [Untold.swap_apply, inner_smul_right, Untold.adj w, inner_conj_symm, Untold.adj w (-t), neg_neg]
+    have r : Tendsto (fun t : ℝ => -t) (comap (fun t : ℝ => |t|) atTop) (comap (fun t : ℝ => |t|) atTop) := tendsto_comap_iff.mpr (tendsto_comap.congr fun t => (abs_neg t).symm)
+    rw [funext e, show (0 : ℂ) = ∑ j : Fin m, 0 * starRingEnd ℂ 0 by simp]
+    exact tendsto_finset_sum _ fun j _ => ((l (b j)).comp r).mul ((Complex.continuous_conj.tendsto 0).comp ((l (b j)).comp r))
+  have p0 : 0 < ‖φ 0‖ / 2 := half_pos (norm_pos_iff.mpr φ0)
+  have ev := lim.norm
+  rw [norm_zero] at ev
+  have ev := ev.eventually_lt_const p0
+  rw [eventually_comap, eventually_atTop] at ev
+  obtain ⟨T, hT⟩ := ev
+  refine ⟨‖φ 0‖ / 2, p0, T, fun t ht => ?_⟩
+  have s : ‖φ t‖ < ‖φ 0‖ / 2 := hT _ ht.le t rfl
+  have up : ‖⟪ι x, (Untold.asked V ι c t - Untold.asked V ι c 0) (ι x)⟫_ℂ‖ ≤ ‖Untold.asked V ι c t - Untold.asked V ι c 0‖ := by
+    refine (norm_inner_le_norm _ _).trans ?_
+    have := (Untold.asked V ι c t - Untold.asked V ι c 0).le_opNorm (ι x)
+    rw [ι.norm_map, x1] at this ⊢
+    linarith
+  rw [ContinuousLinearMap.sub_apply, inner_sub_right, norm_sub_rev] at up
+  have := norm_sub_norm_le (φ 0) (φ t)
+  linarith
+
+omit w in
+/-- Near every question there is one that has something to do with the state `x`. -/
+theorem touch {x : D} (x1 : ‖x‖ = 1) (k : ℕ) : IsOpen {c : Fin (k + 1) → D | ⟪c 0, x⟫_ℂ ≠ 0} ∧ Dense {c : Fin (k + 1) → D | ⟪c 0, x⟫_ℂ ≠ 0} := by
+  refine ⟨isOpen_ne_fun (by fun_prop) continuous_const, fun c => ?_⟩
+  by_cases h : ⟪c 0, x⟫_ℂ = 0
+  · have t : Tendsto (fun s : ℝ => c + (s : ℂ) • (fun _ => x : Fin (k + 1) → D)) (𝓝[≠] 0) (𝓝 c) := by
+      have : Continuous fun s : ℝ => c + (s : ℂ) • (fun _ => x : Fin (k + 1) → D) := by fun_prop
+      have := this.tendsto 0
+      rw [Complex.ofReal_zero, zero_smul, add_zero] at this
+      exact this.mono_left nhdsWithin_le_nhds
+    refine mem_closure_of_tendsto t ?_
+    filter_upwards [self_mem_nhdsWithin] with s hs
+    show ⟪c 0 + (s : ℂ) • x, x⟫_ℂ ≠ 0
+    rw [inner_add_left, h, zero_add, inner_smul_left, inner_self_eq_norm_sq_to_K, x1, Complex.conj_ofReal]
+    simpa using hs
+  · exact subset_closure h
+
+/-- **One state that never comes back is enough.** Take a universe in which at least one state never comes back: in the long run it becomes as different as possible from every given state. Take any state of this universe that never changes and
+    has no finite length. Then near every question with `k + 2` "yes" states there is a question with these properties.
     It sees time: it supplies the rule that says what is the same state of the rest at different readings, and the rest has a history that obeys Schrödinger's equation and in which it does change.
     The time and the law do not have to be given: let somebody know nothing but the set of the questions, without order and without numbers, and how much each two of them differ. Every time `t'` that they can give to the questions, with a
     symmetry `V'` of the universe that moves the questions along in this time, is the time `t` up to the zero point, the unit and the direction, and `V'` does to every state with a sharp reading the same as `V`, up to a number.
     And nothing is left free: a change of description that keeps the questions is a number on what the clock shows. -/
-theorem enough (dense : DenseRange ι) (l : Untold.Leaves V ι) (ne : ψ ≠ 0) (k : ℕ) :
+theorem enough (dense : DenseRange ι) (long : ¬Continuous ψ) {x : D} (l : Gone V ι x) (x1 : ‖x‖ = 1) (k : ℕ) :
     Dense {c : Fin (k + 2) → D | Time V ι ψ c ∧
-      (∀ (R : Type) (t : R → ℝ), Function.Bijective t → ∀ (κ : ℝ) (t' : R → ℝ) (E' : ℝ → J →ₗ[ℂ] J) (V' : ℝ → J →ₗᵢ[ℂ] J),
+      (∀ (R : Type) (t : R → ℝ), Function.Bijective t → (∃ κ, Pace.Fits (fun a b => ‖Untold.asked V ι c (t a) - Untold.asked V ι c (t b)‖) κ t) ∧ ∀ (κ : ℝ) (t' : R → ℝ) (E' : ℝ → J →ₗ[ℂ] J) (V' : ℝ → J →ₗᵢ[ℂ] J),
         Solely.Account (fun r => ask V ι c (t r)) (fun a b => ‖Untold.asked V ι c (t a) - Untold.asked V ι c (t b)‖) κ t' E' V' →
           ∃ b s : ℝ, s ≠ 0 ∧ (∀ r, t' r = b + s * t r) ∧ ∃ z : ℝ → ℂ, ∀ x y φ, ask V ι c y φ = φ → V' (s * x) φ = z x • V x φ) ∧
       ∀ W : J →L[ℂ] J, (∀ t x, W (ask V ι c t x) = ask V ι c t (W x)) → ∃ z : ℂ, ∀ Ψ t, ask V ι c t (W Ψ) = z • ask V ι c t Ψ} := by
-  obtain ⟨x, x1⟩ : ∃ x : D, ‖x‖ = 1 := by
-    obtain ⟨x, hx⟩ : ∃ x, ψ x ≠ 0 := by by_contra h; push_neg at h; exact ne (LinearMap.ext h)
-    have x0 : x ≠ 0 := fun h => hx (by rw [h, map_zero])
-    exact ⟨((‖x‖⁻¹ : ℝ) : ℂ) • x, by rw [norm_smul, Complex.norm_real, norm_inv, norm_norm, inv_mul_cancel₀ (norm_ne_zero_iff.mpr x0)]⟩
   obtain ⟨a, ha⟩ := found w l x1 k
-  exact (almost dense (unmeasured w l ne) (not_number w l ne) ha).1.mono fun c hc =>
-    ⟨time w hc.1, fun R t bij κ t' E' V' a' => fixed w l (time w hc.1) hc.1.1 hc.2 bij a', (law w (time w hc.1) hc.1.1 hc.2).2⟩
+  obtain ⟨op, de⟩ := touch x1 (k + 1)
+  refine ((almost dense long (not_number w l x1) ha).1.inter_of_isOpen_right de op).mono fun c hc => ?_
+  obtain ⟨hc, h⟩ := hc
+  have f := far w l x1 h
+  exact ⟨time w hc.1, fun R t bij => ⟨(Untold.untold w f bij fun _ => rfl).1, fun κ t' E' V' a' => fixed w f (time w hc.1) hc.1.1 hc.2 bij a'⟩, (law w (time w hc.1) hc.1.1 hc.2).2⟩
 
 omit w in
 /-- **The expanding universe of Kasner** never comes back. So in every state that obeys the equation of relativity `∑ y i ^ 2 = p ^ 2`, near every question there is one whose bare set of questions fixes the time and the law, and leaves
     nothing free. -/
 theorem kasner (n k : ℕ) {ψ : State (Departs.vol n) →ₗ[ℂ] ℂ} (ne : ψ ≠ 0) (on : ∀ x : State (Departs.vol n), (∀ p, Departs.cone n p = 0 → x p = 0) → ψ x = 0) :
     Dense {c : Fin (k + 2) → State (Departs.vol n) | Time (flow (Departs.cone_cont n)) LinearIsometry.id ψ c ∧
-      (∀ (R : Type) (t : R → ℝ), Function.Bijective t → ∀ (κ : ℝ) (t' : R → ℝ) (E' : ℝ → State (Departs.vol n) →ₗ[ℂ] State (Departs.vol n)) (V' : ℝ → State (Departs.vol n) →ₗᵢ[ℂ] State (Departs.vol n)),
+      (∀ (R : Type) (t : R → ℝ), Function.Bijective t → (∃ κ, Pace.Fits (fun a b => ‖Untold.asked (flow (Departs.cone_cont n)) LinearIsometry.id c (t a) - Untold.asked (flow (Departs.cone_cont n)) LinearIsometry.id c (t b)‖) κ t) ∧
+        ∀ (κ : ℝ) (t' : R → ℝ) (E' : ℝ → State (Departs.vol n) →ₗ[ℂ] State (Departs.vol n)) (V' : ℝ → State (Departs.vol n) →ₗᵢ[ℂ] State (Departs.vol n)),
         Solely.Account (fun r => ask (flow (Departs.cone_cont n)) LinearIsometry.id c (t r)) (fun a b => ‖Untold.asked (flow (Departs.cone_cont n)) LinearIsometry.id c (t a) - Untold.asked (flow (Departs.cone_cont n)) LinearIsometry.id c (t b)‖) κ t' E' V' →
           ∃ b s : ℝ, s ≠ 0 ∧ (∀ r, t' r = b + s * t r) ∧ ∃ z : ℝ → ℂ, ∀ x y φ, ask (flow (Departs.cone_cont n)) LinearIsometry.id c y φ = φ → V' (s * x) φ = z x • flow (Departs.cone_cont n) x φ) ∧
       ∀ W : State (Departs.vol n) →L[ℂ] State (Departs.vol n), (∀ t x, W (ask (flow (Departs.cone_cont n)) LinearIsometry.id c t x) = ask (flow (Departs.cone_cont n)) LinearIsometry.id c t (W x)) →
         ∃ z : ℂ, ∀ Ψ t, ask (flow (Departs.cone_cont n)) LinearIsometry.id c t (W Ψ) = z • ask (flow (Departs.cone_cont n)) LinearIsometry.id c t Ψ} :=
-  enough (world (μ := Departs.vol n) (Departs.cone_cont n) on) (fun x => subset_closure ⟨x, rfl⟩) (Departs.cone_leaves n) ne k
+by
+  have w := world (μ := Departs.vol n) (Departs.cone_cont n) on
+  have l := Departs.cone_leaves n
+  obtain ⟨x, hx⟩ : ∃ x, ψ x ≠ 0 := by by_contra h; push_neg at h; exact ne (LinearMap.ext h)
+  have x0 : x ≠ 0 := fun h => hx (by rw [h, map_zero])
+  exact enough w (fun x => subset_closure ⟨x, rfl⟩) (unmeasured w l ne) (x := ((‖x‖⁻¹ : ℝ) : ℂ) • x) (fun y => l y _)
+    (by rw [norm_smul, Complex.norm_real, norm_inv, norm_norm, inv_mul_cancel₀ (norm_ne_zero_iff.mpr x0)]) k
 
 #print axioms close
 #print axioms unmeasured
 #print axioms not_number
 #print axioms found
+#print axioms far
+#print axioms touch
 #print axioms enough
 #print axioms kasner
 end Suffices
