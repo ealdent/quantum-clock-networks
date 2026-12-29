@@ -12,6 +12,7 @@
 | Positive cosmological constant, curved space, matter, radiation, finitely many places | time of clocks that are carried along | for ever | [Observed](Observed.lean) `emerges` |
 | The same with heavy fields that act on each other, and with fermions | the same | for ever | [Contents](Contents.lean) `emerges`, [Particles](Particles.lean) `emerges` |
 | Positive cosmological constant, expanding evenly, with light and charged matter as quantum fields that act on each other, all waves of light included | the same | for ever | [Coupled](Coupled.lean) `fields`, `charged` |
+| Flat, without a cosmological constant, with matter at rest, all waves of light and fields without mass, at different rates in different directions | the same | for ever | [Slowing](Slowing.lean) `emerges`, `light` |
 | One constraint at every point of space, any matter | steps in proportion to the volume at the place, at suitable rates | for ever | [Everywhere](Everywhere.lean) `time`, `slicings` |
 | The vacuum of special relativity, beside a horizon | time of someone with constant acceleration | for ever | [Horizon](Horizon.lean) `vacuum` |
 | Closed, with light and fields that move like light | clocks made of light | exactly one life of the universe | [Lifetime](Lifetime.lean) `lifetime`; with all waves of light, [Shining](Shining.lean) `light` |
@@ -78,6 +79,14 @@ Sort the states into **sectors**. A sector $b$ says how many quanta there are in
 > **Light alone, or any matter whose laws contain no length**, however strongly it acts on itself, does not lead from sector to sector ([Sectors](Sectors.lean) `light`, `emerges`).
 
 The condition of finitely many sectors at a time is met if there are finitely many states of motion for the charged matter. With momentum conserved, each step between two of them goes with one wave of light. So the waves of light need no upper limit, but those of the matter do. Without this limit the first step already leads to infinitely many pairs of particles, and the constraint is not defined on such simple states. This is a known problem of quantum fields, and it is not solved here.
+
+## Without a cosmological constant
+
+With $\Lambda>0$ the universe grows faster and faster, and all that disturbs a state thins out quickly. This is not needed if space is flat. Without $\Lambda$ the growth slows down. In the state that is followed here the size goes as the time to the power $2/3$, as it does in Einstein's theory with matter at rest.
+
+> **There is still time for ever.** Take a flat universe with matter at rest, light, any finite number of fields without mass, and different rates of growth in different directions. There may be infinitely many sectors, so light can be a quantum field with all its waves. Then there is an energy operator. Whichever one takes, there are states that never change, and in each of them almost every question tells time and law, for ever ([Slowing](Slowing.lean) `emerges`, `light`).
+
+The error of the state that is followed falls as the time to the power $-4/3$ (`falls`), so all of it together stays finite. This is just enough. Three things are not covered without $\Lambda$, because what they add does not thin out fast enough: curved space, a rest mass that depends on a field without mass, and the action of light on charged matter.
 
 ## One constraint at every point of space
 
@@ -155,7 +164,7 @@ So in this model the time that comes out of the questions lasts from the beginni
 - **Left out.** For heavy fields with a direction the part of the equations with the slope of the time component is left out, and the gauge symmetry of their forces is not imposed. For light and charges one can solve the gauge condition first and keep only the two directions across each wave.
 - **Short waves of matter.** For charged matter as a quantum field the number of its states of motion is finite. For light it is infinite.
 - **Light fields.** A field with a mass that is not zero and lies below the bound is not covered. Fields without mass are covered.
-- **The cosmological constant** has to be positive for the time of clocks that are carried along. It is a fixed number here.
+- **The cosmological constant** has to be positive for the time of clocks that are carried along, except in a flat universe where matter at rest and light do not act on each other ([Slowing](Slowing.lean)). It is a fixed number here.
 - **"Some state"**, not every state, is shown to go away for ever in the universes above the row with one constraint at every point. For the stretch it is every state without an unchanging part.
 - **"Almost every"** is about all amounts but countably many along a direction. It is not a statement about chance over all questions at once, since there is no even way to choose among infinitely many.
 - **States that never change** need not have a finite length in the universes with curved space or a cosmological constant, just as plane waves have none. That they exist is proved with the axiom of choice, so they are not written down. For the closed universe of light one is written down, and for the vacuum it is part of the assumptions.
@@ -202,6 +211,7 @@ No paper found says that almost every bare question tells time in the curved, fi
 | [Generate.lean](Generate.lean), [Byparts.lean](Byparts.lean), [Solved.lean](Solved.lean), [Founded.lean](Founded.lean) | The energy operator exists, and so do states that never change. Seven, four, six, four. |
 | [Concur.lean](Concur.lean), [Chance.lean](Chance.lean) | One time for many questions. Almost all questions. Five, five. |
 | [Drift.lean](Drift.lean), [Hubble.lean](Hubble.lean), [Observed.lean](Observed.lean) | A positive cosmological constant, with clocks that are carried along. Four, two, two. |
+| [Slowing.lean](Slowing.lean) | A flat universe without a cosmological constant. Six. |
 | [Rescale.lean](Rescale.lean), [Tame.lean](Tame.lean), [Mass.lean](Mass.lean), [Heavy.lean](Heavy.lean), [Residue.lean](Residue.lean), [Extent.lean](Extent.lean), [Massive.lean](Massive.lean) | Heavy fields that come to rest in a growing universe. Three, two, four, two, three, four, four. |
 | [Laden.lean](Laden.lean), [Contents.lean](Contents.lean) | Heavy fields that act on each other. Two, three. |
 | [Fermions.lean](Fermions.lean), [Particles.lean](Particles.lean) | Fermions. Six, four. |
