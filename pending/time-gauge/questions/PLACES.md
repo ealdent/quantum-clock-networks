@@ -89,16 +89,18 @@ The first study showed that one time comes out of the questions. This left open 
 
 This is a statement about which descriptions fit. It does not say why the universe has questions of this kind.
 
+Light connects the places of our universe, so the energies at different places do not commute there. What the bare questions fix in that case, also in a curved spacetime, is the subject of the [page on light](LIGHT.md).
+
 ## Limits
 
-- **The account has to exist.** The theorems say that a bare set has at most one account. They do not say that every set has one. For finitely many directions `made` gives a condition for it. For infinitely many places there is only the example above.
+- **The account has to exist.** The theorems say that a bare set has at most one account. They do not say that every set has one. For finitely many directions `made` gives a condition for it. For infinitely many places there is the example above, and a quantum field with light on a [page of its own](LIGHT.md).
 - **The set is large.** It holds a question for every setting of the clocks, not for one line of them. This is the counterpart of the many slices of spacetime in general relativity. A set for one line of settings tells one time and no places.
-- **Energies at different places commute** in the account by a space, because the motions add up. This is so for dust and for places that do not act on each other. It is not so for general relativity without dust, where the brackets of the constraints contain the metric. The theorems say nothing there.
+- **Energies at different places commute** in the account by a space, because the motions add up. This is so for dust and for places that do not act on each other. It is not so if light connects the places, and not for general relativity without dust, where the brackets of the constraints contain the metric. The theorems on this page say nothing there. [Another page](LIGHT.md) treats energies that do not commute, with less about units.
 - **No distances.** The set fixes the places, which are near each other, and which functions are smooth. It does not fix how far two places are apart. In flat spacetime the light cones give the distances up to one unit.
 - **Zero points and units** can be chosen at every place. The questions do not say that clocks at two places run at the same rate, and in general relativity they need not.
 - **Small steps.** That the differences are in proportion to the size of the step, and equally well in all directions, is a real condition if there are infinitely many directions.
 - **Smooth functions and the second theorem.** Of two smooth functions the larger one need not be smooth. `arises` therefore needs directions such as all functions without jumps. The first theorem needs less and covers smooth times.
-- **Flat only.** `Everywhen` is about flat spacetime. A curved spacetime has no shifts, so the method does not apply to it as it stands.
+- **Flat only.** `Everywhen` is about flat spacetime. A curved spacetime has no shifts, so the method does not apply to it. [Another method](LIGHT.md) does, and it uses curved moments in place of shifts.
 - **The questions are an input**, as in the rest of the study.
 
 ## Prior work
