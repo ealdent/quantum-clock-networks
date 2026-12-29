@@ -968,6 +968,20 @@ EXPECTED = {
     "gravity/QuantumBias.lean": 4,
     "gravity/QuantumProjection.lean": 4,
     "gravity/QuantumOptimal.lean": 2,
+    "gravity/GowdyRenormForm.lean": 7,
+    "gravity/GowdyRenormPhysical.lean": 2,
+    "gravity/GowdyRenormIntegral.lean": 14,
+    "gravity/GowdyRenormRows.lean": 11,
+    "gravity/GowdyRenormMean.lean": 5,
+    "gravity/GowdyRenormLimit.lean": 5,
+    "gravity/GowdyRenormIntegralMean.lean": 5,
+    "gravity/GowdyRenormMeanPath.lean": 6,
+    "gravity/GowdyRenormPrimitive.lean": 7,
+    "gravity/GowdyRenormIntegralPair.lean": 4,
+    "gravity/GowdyRenormPairPath.lean": 6,
+    "gravity/GowdyRenormVector.lean": 8,
+    "gravity/GowdyRenormSlope.lean": 6,
+    "gravity/GowdyRenorm.lean": 3,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1854,6 +1868,20 @@ IMPORTS = {
     "gravity/QuantumBias.lean": ("gravity/QuantumTest.lean",),
     "gravity/QuantumProjection.lean": ("gravity/QuantumBias.lean",),
     "gravity/QuantumOptimal.lean": ("gravity/QuantumProjection.lean",),
+    "gravity/GowdyRenormForm.lean": ("gravity/GowdyUVBound.lean",),
+    "gravity/GowdyRenormPhysical.lean": ("gravity/GowdyRenormForm.lean",),
+    "gravity/GowdyRenormIntegral.lean": ("gravity/GowdyRenormPhysical.lean",),
+    "gravity/GowdyRenormRows.lean": ("gravity/GowdyRenormForm.lean", "gravity/GowdyUVContinuity.lean"),
+    "gravity/GowdyRenormMean.lean": ("gravity/GowdyRenormRows.lean",),
+    "gravity/GowdyRenormLimit.lean": ("gravity/GowdyRenormMean.lean",),
+    "gravity/GowdyRenormIntegralMean.lean": ("gravity/GowdyRenormIntegral.lean", "gravity/GowdyRenormLimit.lean"),
+    "gravity/GowdyRenormMeanPath.lean": ("gravity/GowdyRenormIntegralMean.lean",),
+    "gravity/GowdyRenormPrimitive.lean": ("gravity/GowdyRenormRows.lean", "gravity/GowdyRenormIntegral.lean"),
+    "gravity/GowdyRenormIntegralPair.lean": ("gravity/GowdyRenormPrimitive.lean", "gravity/GowdyRenormMean.lean"),
+    "gravity/GowdyRenormPairPath.lean": ("gravity/GowdyRenormMeanPath.lean", "gravity/GowdyRenormIntegralPair.lean"),
+    "gravity/GowdyRenormVector.lean": ("gravity/GowdyRenormPairPath.lean",),
+    "gravity/GowdyRenormSlope.lean": ("gravity/GowdyRenormVector.lean",),
+    "gravity/GowdyRenorm.lean": ("gravity/GowdyRenormSlope.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
