@@ -4,11 +4,12 @@
 
 **Yes, if the questions change smoothly. Take a universe with an energy operator, in a state that never changes, and one yes/no question about it. The energy operator turns this question into a family of questions, one for each reading of a clock. If the family changes smoothly, it fixes how to compare the rest of the universe at two readings, it fixes the time up to the zero point, the unit and the direction, and the rest obeys Schrödinger's equation. The clock and the rest may act on each other in any way. If "yes" at one reading excludes "yes" at every other reading, nothing of this is fixed.**
 
+- **Time is common.** Take a universe with infinitely many states, any energy operator that is not a number, and a state that never changes and has no finite length. Then almost every yes/no question with two or more "yes" states, finitely many, supplies a time and a rest that changes in it by Schrödinger's equation.
 - **What is new against the other studies here.** They take the clock, the rest of the universe and the law as given. Here only questions are given. Which part of the universe is the clock and which is the rest comes out.
 - **Why real clocks differ from ideal ones.** The known arguments against time from quantum clocks use an ideal clock, whose readings exclude each other. Its history can be removed by a change of description. Readings of a clock with finite energy overlap, and then it cannot.
 - **Interaction helps.** If the clock and the rest act on each other enough, the questions leave no freedom at all. The bare set of questions, without times, order or energy operator, then fixes the time and the law.
 - **An expanding universe.** The volume of space, read with a blur of one wave length, is such a clock. The waves in it obey Schrödinger's equation to any precision from some volume on.
-- **What this is not.** The question is an input. Another question gives another clock and another rest. The theorems say what follows from a question. They do not say which question nature asks. But the choice need not be special: in a universe with finitely many states almost every question sees the rest change.
+- **What this is not.** The question is an input. Another question gives another clock and another rest. The theorems say what follows from a question. They do not say which question nature asks. But the choice need not be special: almost every question sees a rest that changes in time.
 
 See [Limits](#limits).
 
@@ -72,8 +73,6 @@ Take one question $E$ and the energy operator $H$ of the universe. Let $E_t=e^{-
 
 > **Sharp questions.** If "yes" at one reading excludes "yes" at every other one, no state at all is carried from one reading to the next (`sharp`). This is the ideal clock.
 
-> **Almost every question sees change.** Take a universe with finitely many states and an unchanging state $\Psi\neq0$, and all questions with a given number of "yes" states, at least two and not all. There are two cases. Either $H$ multiplies every state at right angles to $\Psi$ by one and the same number. Then no question sees the rest change. Or $H$ does anything else. Then the questions that see the rest change are open and dense: there is one near every question, and near such a question there is no other kind ([Almost](Almost.lean) `almost`, [Passes](Passes.lean) `dichotomy`). To see change means that $\psi$ is not an eigenstate of $h$ (`means`).
-
 > **Nearly.** If $H\Psi$ is not zero but small, so that the symmetry moves $\Psi$ by at most $\varepsilon t$, the history is off by at most $\varepsilon t$ (`nearly`).
 
 [interacting.py](interacting.py) checks this for a clock with four states and a rest with two. The energy operator is random, and the interaction has the strength $g$. The last columns give the distance between the state found by asking $n$ questions and the solution of Schrödinger's equation, at the time 1.5.
@@ -97,6 +96,23 @@ The second part of the script is given only the questions at some readings, with
 | 3 | 1.8·10⁻⁵ | 0.41 | 1.6 | 29 |
 
 The last two columns are about names. An observer may call the state of the rest at $t$ by a simple name, "the hand shows $t$ and the rest is in the state $u$". This differs from the state that the questions call $u$ at $t$ by at most $2g\lVert B\rVert t$, where $gB$ is the interaction ([Weakly](Weakly.lean) `apart`, `names`). So for a weak interaction the two ways agree for a long time.
+
+## Almost every question sees time
+
+The results so far start from one question. Which questions will do? Here nothing is chosen.
+
+> **Finite universes.** Take a universe with finitely many states and an unchanging state $\Psi\neq0$, and all questions with a given number of "yes" states, at least two and not all. There are two cases. Either $H$ multiplies every state at right angles to $\Psi$ by one and the same number. Then no question sees the rest change. Or $H$ does anything else. Then the questions that see the rest change are open and dense: there is one near every question, and near such a question there is no other kind ([Almost](Almost.lean) `almost`, [Passes](Passes.lean) `dichotomy`). To see change means that $\psi$ is not an eigenstate of $h$ (`means`).
+
+> **Infinite universes.** A state with $H\Psi=0$ usually has no finite length if the universe has infinitely many states. It is then known only by its products $\langle\Psi,x\rangle$ with the states $x$ on which $H$ is defined. Let $H$ be anything but a number. Then for every number of "yes" states from two on, near every question there is a question that sees time. That means all of the following ([Typical](Typical.lean) `typical`):
+> - The question, moved by the energy operator, supplies one rule that says what is the same state of the rest at two readings.
+> - There is an energy $h$ of the rest, and a history $\varphi(t)$ that holds everything the state of the universe says at the reading $t$.
+> - The history obeys $i\dot\varphi=h\varphi$, and it is not one state for ever.
+>
+> A suitable straight line through any question has only finitely many questions that do not see time ([Boundless](Boundless.lean) `line`, `endless`).
+
+> **The conditions can be met** in every space of states with infinitely many dimensions ([Occurs](Occurs.lean) `occurs`).
+
+So time does not need a carefully chosen clock. A universe without time, with an energy operator and an unchanging state, contains a time for almost every question one can ask. There are as many times as questions, and the theorem does not say that one of them is special. It also does not say that the history looks like the world around us. It says that something changes, and by which law.
 
 ## More than one direction of time
 
@@ -177,7 +193,8 @@ Change is a fact, and so is the lack of it: the rest changes if and only if it i
 
 ## Limits
 
-- **The question is an input.** If $T$ is any map that commutes with the energy operator, the questions $T^{-1}E_tT$ are as good as $E_t$. They make another clock with another rest. For a clock with all energies from $-\infty$ to $\infty$ there is a choice for which the rest never changes. Stoica makes this point against the usual account. The theorems here say that each question fixes a history. They do not remove the choice. In a universe with finitely many states, almost every choice gives a history in which something happens (`dichotomy`). The histories differ from question to question.
+- **The question is an input.** If $T$ is any map that commutes with the energy operator, the questions $T^{-1}E_tT$ are as good as $E_t$. They make another clock with another rest. For a clock with all energies from $-\infty$ to $\infty$ there is a choice for which the rest never changes. Stoica makes this point against the usual account. The theorems here say that each question fixes a history. They do not remove the choice. Almost every choice gives a history in which something happens (`typical`), and the histories differ from question to question. This is known as the multiple choice problem. The theorem shows how large it is. It does not solve it.
+- **Finitely many "yes" states.** `typical` treats questions with finitely many "yes" states. In such a question the rest has finitely many states. The other theorems have no such limit. The case of a state $\Psi$ of finite length in an infinite universe is not in `typical`.
 - **What the rest is called.** For a clock that acts on the rest, "the same state at $t$" is defined by neighbouring questions. It need not be what an observer would call the same, for instance a state with the same number of particles. The two agree up to $2g\lVert B\rVert t$, so they part for a strong interaction or a long time. The questions $E_t$ also contain the interaction. If one keeps the simple questions "the hand of the clock shows $t$" instead, the comparison is simple, but the law changes with $t$ and need not keep lengths.
 - **Far readings.** With an interaction, the comparison of two far readings depends on which readings are asked in between. Neighbouring readings have no such choice. A clock with one direction of time has a natural order, so this is no gap in the theorems. With several directions of time there is no such order, and the comparison depends on the route as far as the averaged energies fail to commute (`apart`).
 - **Asking questions one after the other** on states that satisfy the constraint is what Kuchař criticized. The answer of Höhn, Smith and Lock is used here. `Solutions` and `Unchanged` show that solutions and products of two readings are enough.
@@ -243,7 +260,8 @@ No paper found says that overlapping questions fix the clock, the rest and the l
 | [Pace.lean](Pace.lean), [Floor.lean](Floor.lean) | Time and its direction for clocks that act on the rest. Five, two. |
 | [Bound.lean](Bound.lean), [Unchanged.lean](Unchanged.lean) | How much freedom is left. Only solutions, and nearly unchanged states. Three, three. |
 | [Solely.lean](Solely.lean), [Weakly.lean](Weakly.lean) | Only the set of questions. A weak interaction. Two, two. |
-| [Almost.lean](Almost.lean), [Passes.lean](Passes.lean) | Which questions see change. Three, four. |
+| [Almost.lean](Almost.lean), [Passes.lean](Passes.lean) | Which questions see change in a finite universe. Three, four. |
+| [Boundless.lean](Boundless.lean), [Typical.lean](Typical.lean), [Occurs.lean](Occurs.lean) | Almost every question sees time in an infinite universe. Five, three, two. |
 | [Routes.lean](Routes.lean), [Agrees.lean](Agrees.lean), [Represent.lean](Represent.lean) | More than one direction of time. Eight, five, five. |
 | [Aloof.lean](Aloof.lean) | Any group of symmetries and a clock that does not act on the rest. Two. |
 | [Solve.lean](Solve.lean), [Slices.lean](Slices.lean) | Laws that change in time. Any path of symmetries. Three, two. |
