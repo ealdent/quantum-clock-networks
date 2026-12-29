@@ -1,7 +1,7 @@
 import Origin
 import Solved
 import Byparts
-import Concur
+import Chance
 import Mathlib.MeasureTheory.Function.L2Space
 
 /- What has to be shown of a constraint, so that time comes out of the questions. Nothing is assumed about the energy operator but what the constraint does to smooth states. -/
@@ -18,11 +18,11 @@ structure Energy (j : State (volume : Measure (I → ℝ)) →ₗᵢ[ℂ] J) (A 
   cont : ∀ x, Continuous fun t => V t x
   acts : ∀ f g : State (volume : Measure (I → ℝ)), ContDiff ℝ 2 f → (∀ x, g x = A f x) → HasDerivAt (fun t => V t (j f)) (-Complex.I • j g) 0
 
-/-- **Time emerges**, for the constraint `A`. There is an energy operator for it. Whichever one takes, there are states that never change. In each of them, take any finite number of questions, each with two or more "yes" states. As near as one likes there are questions that each tell time and law, for ever, and any two of them tell the same time. -/
+/-- **Time emerges**, for the constraint `A`. There is an energy operator for it. Whichever one takes, there are states that never change. In each of them, take any finite number of questions, each with two or more "yes" states, and add any amount of some fixed questions to them. For all amounts but countably many each of the sums tells time and law, for ever, and any two of them tell the same time. So there are such questions as near as one likes, and if the amount is left to chance one finds them for sure. -/
 def Emerges (j : State (volume : Measure (I → ℝ)) →ₗᵢ[ℂ] J) (A : ((I → ℝ) → ℂ) → (I → ℝ) → ℂ) : Prop :=
   (∃ V, Energy j A V) ∧ ∀ (V : ℝ → J →ₗᵢ[ℂ] J) (e : Energy j A V), (∃ ψ : Dom V →ₗ[ℂ] ℂ, ψ ≠ 0 ∧ ∀ t x, ψ (move V e.add t x) = ψ x) ∧
     ∀ ψ : Dom V →ₗ[ℂ] ℂ, ψ ≠ 0 → (∀ t x, ψ (move V e.add t x) = ψ x) → ∀ (S : Type) [Fintype S] (k : S → ℕ),
-      Dense {q : ∀ s, Fin (k s + 2) → Dom V | (∀ s, Tells V (ins V) ψ (q s)) ∧ ∀ s s', s ≠ s' → Jointly.OneTime V (ins V) (q s) (q s')}
+      Chance.Sure {q : ∀ s, Fin (k s + 2) → Dom V | (∀ s, Tells V (ins V) ψ (q s)) ∧ ∀ s s', s ≠ s' → Jointly.OneTime V (ins V) (q s) (q s')}
 
 /-- The smooth states. -/
 def smooth (I : Type*) [Fintype I] : Submodule ℂ (State (volume : Measure (I → ℝ))) where
@@ -118,7 +118,7 @@ theorem emerges (sym : ∀ f g, ⟪B f, g.1⟫_ℂ = ⟪f.1, B g⟫_ℂ) (real :
     (away : ∀ V, Energy j A V → ∃ x : Dom V, Away V (ins V) x) (null : ∀ V, Energy j A V → ∀ ε : ℝ, 0 < ε → ∃ x : Dom V, ‖x‖ = 1 ∧ ‖Generate.gen V x‖ ≤ ε) : Emerges j A :=
   ⟨exists_energy dense B hB sym real, fun V e => ⟨unchanging e.none e.add e.cont (null V e), fun _ ψ0 still S _ k => by
     obtain ⟨_, hx⟩ := away V e
-    exact Concur.many (world e.none e.add e.cont still) (e.all dense B hB) (fine e.none e.add (e.all dense B hB) ψ0 still) hx k⟩⟩
+    exact Chance.many (world e.none e.add e.cont still) (e.all dense B hB) (fine e.none e.add (e.all dense B hB) ψ0 still) hx k⟩⟩
 
 /-- There is such a space of states: the functions with a square that has a finite integral, or the closure of the states in them. -/
 theorem room (I : Type) [Fintype I] : ∃ (J : Submodule ℂ (Lp ℂ 2 (volume : Measure (I → ℝ)))) (j : State (volume : Measure (I → ℝ)) →ₗᵢ[ℂ] J), IsClosed (J : Set (Lp ℂ 2 (volume : Measure (I → ℝ)))) ∧ DenseRange j := by

@@ -318,6 +318,7 @@ EXPECTED = {
     "questions/Solved.lean": 6,
     "questions/Byparts.lean": 4,
     "questions/Concur.lean": 5,
+    "questions/Chance.lean": 4,
     "questions/Founded.lean": 4,
     "questions/Curved.lean": 2,
     "questions/Bianchi.lean": 5,
@@ -586,7 +587,7 @@ IMPORTS = {
     "questions/Byparts.lean": ("questions/Origin.lean",),
     "questions/Curved.lean": ("questions/Walls.lean", "questions/Founded.lean"),
     "questions/Bianchi.lean": ("questions/Curved.lean",),
-    "questions/Founded.lean": ("questions/Origin.lean", "questions/Solved.lean", "questions/Byparts.lean", "questions/Concur.lean"),
+    "questions/Founded.lean": ("questions/Origin.lean", "questions/Solved.lean", "questions/Byparts.lean", "questions/Chance.lean"),
     "questions/Drift.lean": ("questions/Curved.lean",),
     "questions/Hubble.lean": ("questions/Drift.lean",),
     "questions/Observed.lean": ("questions/Hubble.lean",),
@@ -600,6 +601,7 @@ IMPORTS = {
     "questions/Massive.lean": ("questions/Extent.lean",),
     "questions/Laden.lean": ("questions/Massive.lean",),
     "questions/Contents.lean": ("questions/Laden.lean", "questions/Observed.lean"),
+    "questions/Chance.lean": ("questions/Concur.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
