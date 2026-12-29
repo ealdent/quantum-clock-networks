@@ -339,6 +339,11 @@ EXPECTED = {
     "questions/Horizon.lean": 5,
     "questions/Fermions.lean": 5,
     "questions/Particles.lean": 3,
+    "questions/Tunes.lean": 1,
+    "questions/HowLong.lean": 8,
+    "questions/Spans.lean": 3,
+    "questions/Packets.lean": 3,
+    "questions/Lifetime.lean": 6,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -612,6 +617,11 @@ IMPORTS = {
     "questions/Horizon.lean": ("questions/Everywhere.lean", "questions/Drift.lean"),
     "questions/Fermions.lean": ("questions/Laden.lean", "questions/Stretched.lean"),
     "questions/Particles.lean": ("questions/Contents.lean", "questions/Fermions.lean"),
+    "questions/Tunes.lean": ("questions/Kasner.lean",),
+    "questions/HowLong.lean": ("questions/Chance.lean", "questions/Awhile.lean", "questions/Stretched.lean", "questions/Tunes.lean"),
+    "questions/Spans.lean": ("questions/Extent.lean",),
+    "questions/Packets.lean": ("questions/Spans.lean", "questions/Curved.lean", "questions/Stretched.lean"),
+    "questions/Lifetime.lean": ("questions/Packets.lean", "questions/HowLong.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
