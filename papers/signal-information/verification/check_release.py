@@ -71,6 +71,10 @@ def check_manuscript(paper):
     digest = sha256((RELEASE / lean).read_bytes()).hexdigest()
     require(r"\newcommand{\leandigest}{" + digest + "}" in tex and r"\texttt{\leandigest}" in tex,
             "Manuscript must display this Lean ZIP's SHA-256")
+    pinned = re.search(r"\\newcommand\{\\leanrevision\}\{([0-9a-f]{40})\}", tex)
+    link = (r"\href{https://raw.githubusercontent.com/ealdent/quantum-clock-networks/"
+            r"\leanrevision/papers/signal-information/release/signal-information-lean.zip}")
+    require(pinned and link in tex, "Expected a pinned proof link on page 1")
     metadata = (paper / "arxiv-metadata.txt").read_text(encoding="ascii").strip().split("\n\n")
     fields = {}
     for block in metadata[1:]:

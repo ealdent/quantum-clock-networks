@@ -66,6 +66,8 @@ Download the four draft files and `SHA256SUMS` from [release/](release/) into th
 
 ### Lean
 
+[Download the exact proof archive linked on page 1](https://raw.githubusercontent.com/ealdent/quantum-clock-networks/ada99d0d53dcf8def1cfea3e6085b90fef92d55f/papers/signal-information/release/signal-information-lean.zip). Its SHA-256 is `c74b6e45d8203a5e5e5988fddb191e38c6b711a099dc855d303de451e41b20df`.
+
 Extract [signal-information-lean.zip](release/signal-information-lean.zip) into an empty directory. With Python 3.10+, Git, Lean 4.24.0 and Lake, verify the core, finite mixed, Appendix A and extension proofs together. The first run downloads the pinned Mathlib dependencies.
 
 ```sh
