@@ -3,7 +3,7 @@ import Suffices
 import Levels
 import Returns
 
-/- The time and the law together. -/
+/- The time together with the change that a question sees. -/
 namespace Decided
 open Typical Untold Filter Boundless Bare Enough
 open scoped InnerProductSpace Topology
@@ -155,24 +155,9 @@ theorem time (dense : DenseRange ι) (state : State ψ) :
   · push_neg at h
     exact Or.inl fun m c R t bij q => h m c ((Criterion.exactly w c bij).mp q)
 
-/-- **Time and law: from almost every question, or from none.** Let the energy take infinitely many values, and let the state of the universe be any one that never changes. Either no time fits the bare readings of any question with finitely
-    many "yes" states. Or near every question with two or more "yes" states there is one that tells time and law. -/
-theorem all_or_none (dense : DenseRange ι) (state : State ψ) (inf : {l | Levels.Level ι H l}.Infinite) :
-    (∀ (m : ℕ) (c : Fin m → D) (R : Type) (t : R → ℝ), Function.Bijective t → ¬∃ κ t', Pace.Fits (fun a b => ‖asked V ι c (t a) - asked V ι c (t b)‖) κ t') ∨
-      ∀ k, Dense {c : Fin (k + 2) → D | Tells V ι ψ c} := by
-  by_cases h : ∃ (m : ℕ) (c : Fin m → D), Far V ι c
-  · obtain ⟨m, f, far⟩ := h
-    refine Or.inr fun k => ?_
-    obtain ⟨a, ha⟩ := Levels.found w inf k
-    obtain ⟨b, hb⟩ := change w dense state far k
-    exact one_each w far ha hb
-  · push_neg at h
-    exact Or.inl fun m c R t bij q => h m c ((Criterion.exactly w c bij).mp q)
-
 #print axioms mix
 #print axioms one_each
 #print axioms mixed
 #print axioms change
 #print axioms time
-#print axioms all_or_none
 end Decided
