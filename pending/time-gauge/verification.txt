@@ -2661,6 +2661,204 @@ Lean --trust=0 -DwarningAsError=true
 'Lengths.solutions' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Lengths.universe_solutions' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+[questions/Charts.lean]
+'Charts.push_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Charts.straight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Charts.carry_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Charts.lift_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Charts.lower_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Bump.lean]
+'Bump.flat_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bump.exists_bump' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Slides.lean]
+'Slides.slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Slides.slides' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Uneven.lean]
+'Uneven.untouched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uneven.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uneven.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uneven.pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uneven.gather' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uneven.forever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uneven.dust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uneven.one_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Uneven.clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Hilbert.lean]
+'Hilbert.inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Climb.lean]
+'Climb.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Climb.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Neighbours.lean]
+'Neighbours.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Neighbours.nothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Neighbours.clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Wherever.lean]
+'Wherever.upright' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wherever.clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Evened.lean]
+'Evened.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Evened.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Evened.region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Evened.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Evened.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Evened.clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Genuine.lean]
+'Genuine.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Genuine.fixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Genuine.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Genuine.respects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Genuine.seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Genuine.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Straight.lean]
+'Straight.halfway' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Straight.line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Straight.one_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Whereabouts.lean]
+'Whereabouts.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whereabouts.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whereabouts.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Space.lean]
+'Space.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Space.Floor.number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Space.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Space.emerges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Space.symmetries' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Spots.lean]
+'Spots.spot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spots.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spots.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spots.only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spots.arises' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Everywhen.lean]
+'Everywhen.cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Everywhen.emerges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Everywhen.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Everywhen.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Everywhen.either' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Handful.lean]
+'Handful.lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Handful.made' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Layers.lean]
+'Layers.exists_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Layers.one_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Layers.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Layers.alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Layers.not_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Layers.same_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Even.lean]
+'Even.part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Even.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Even.nudges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Even.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Even.light' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Independent.lean]
+'Independent.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Independent.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Upward.lean]
+'Upward.emerges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upward.universes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upward.symmetries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upward.either' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upward.relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Upward.clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Kicks.lean]
+'Kicks.settle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kicks.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kicks.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Weights.lean]
+'Weights.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.Energy.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Passing.lean]
+'Passing.Passes.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passing.Passes.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passing.Passes.fall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Passing.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Rounded.lean]
+'Rounded.smoothen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rounded.fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Beams.lean]
+'Beams.ray_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beams.ahead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beams.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Beams.only' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Drawn.lean]
+'Drawn.weaker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drawn.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drawn.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drawn.emerges' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Vacuum.lean]
+'Vacuum.mild' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vacuum.allows' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Ripples.lean]
+'Ripples.Goes.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ripples.Goes.rises' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ripples.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ripples.ahead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ripples.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ripples.only' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Soft.lean]
+'Soft.smoothen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Soft.fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Soft.two' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Tally.lean]
+'Tally.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tally.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tally.ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Plain.lean]
+'Plain.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plain.only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Plain.lasts' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Cylinder.lean]
+'Cylinder.constraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cylinder.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cylinder.fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cylinder.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cylinder.seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cylinder.only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cylinder.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[questions/Unsharp.lean]
+'Unsharp.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unsharp.steady' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unsharp.never' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unsharp.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unsharp.hours' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 [gauge/check.py]
 one-tick laws on three readings: 46656 pairs, 18144 related by a frame, always exactly the pairs with conjugate loop products
 laws with trivial loop product carried to the law that does nothing: 36
@@ -2910,6 +3108,16 @@ The edge for matter at rest is q = 1/3 in every dimension. It is the edge of acc
 An exact time for matter at rest and light that never stops exclude each other in 2 and 3 dimensions, and not in 4 to 11.
 With empty space as the background the phases of frozen waves settle in 2 and 3 dimensions of space, and not in 4 to 11.
 PASS: exact calculations.
+
+[questions/waves.py]
+The rate of the disturbance is the energy that a wave carries through the moment, and this is a sum of squares: exact, 8 cases.
+On the sphere the rates of the waves are k + 1 with k (k + 2) + 1 = (k + 1) ** 2: True
+
+[questions/cylinder.py]
+solutions of Einstein's equations without matter: 12
+geometries with a wrong weight that are no solutions: 12
+bending moments on which the constraint of the clock gives the energy of the wave: 120
+PASS
 
 [field/numerics.py]
 A. the closed expression
@@ -3447,4 +3655,4 @@ apart: distance of the two comparisons. asked: the same from 400 questions on ea
     1   1.21e-01    0.800   1.0   1.10e-01   1.10e-01   1.21e-01
     1   1.21e-01    0.800   3.0   4.31e-01   4.29e-01   1.09e+00
 
-PASS: 346 Lean files, 1968 standard-only axiom reports, 21 exact calculation scripts, 20 floating-point scripts.
+PASS: 379 Lean files, 2100 standard-only axiom reports, 23 exact calculation scripts, 20 floating-point scripts.
