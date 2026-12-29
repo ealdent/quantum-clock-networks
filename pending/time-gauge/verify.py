@@ -289,6 +289,7 @@ EXPECTED = {
     "questions/Vast.lean": 6,
     "questions/Wide.lean": 6,
     "questions/Plenty.lean": 4,
+    "questions/Common.lean": 3,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -514,6 +515,7 @@ IMPORTS = {
     "questions/Vast.lean": ("questions/Departs.lean",),
     "questions/Wide.lean": ("questions/Vast.lean",),
     "questions/Plenty.lean": ("questions/Wide.lean",),
+    "questions/Common.lean": ("questions/Untold.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
