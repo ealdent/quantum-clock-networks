@@ -568,6 +568,11 @@ EXPECTED = {
     "gravity/DustStrict.lean": 3,
     "gravity/DustKernel.lean": 11,
     "gravity/DustRigidity.lean": 13,
+    "gravity/DustAllData.lean": 10,
+    "gravity/DustFullDynamics.lean": 3,
+    "gravity/DustAllHistories.lean": 9,
+    "gravity/DustTowerClock.lean": 4,
+    "gravity/DustAllReadings.lean": 2,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1062,6 +1067,11 @@ IMPORTS = {
     "gravity/DustStrict.lean": ("gravity/DustOrder.lean",),
     "gravity/DustKernel.lean": ("gravity/ADMDustPower.lean", "gravity/DustHessian.lean", "gravity/DustStrict.lean", "gravity/DustTowers.lean"),
     "gravity/DustRigidity.lean": ("gravity/DustKernel.lean", "gravity/DustUnique.lean", "gravity/DustUniform.lean"),
+    "gravity/DustAllData.lean": ("gravity/DustRigidity.lean", "gravity/DustTowerSolutions.lean"),
+    "gravity/DustFullDynamics.lean": ("gravity/DustTowerSolutions.lean",),
+    "gravity/DustAllHistories.lean": ("gravity/DustAllData.lean", "gravity/DustFullDynamics.lean"),
+    "gravity/DustTowerClock.lean": ("gravity/DustTowerSolutions.lean", "gravity/DustTowerDecay.lean", "questions/Untold.lean"),
+    "gravity/DustAllReadings.lean": ("gravity/DustAllHistories.lean", "gravity/DustTowerClock.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
