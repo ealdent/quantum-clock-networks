@@ -170,8 +170,9 @@ def cone (n : ℕ) (p : Momenta n) : ℝ := (∑ i, p.1 i ^ 2) - p.2 ^ 2
 
 theorem cone_cont (n : ℕ) : Continuous (cone n) := by unfold cone; fun_prop
 
-theorem cone_leaves (n : ℕ) : Leaves (flow (μ := vol n) (cone_cont n)) LinearIsometry.id := by
-  refine leaves (v := fun p => 2 * (p.1 0 - p.2)) (d := (Pi.single 0 1, 1)) (cone_cont n) (by fun_prop) (fun p a => ?_) ?_
+/-- The direction of light, and the places where nothing changes along it, have no volume. -/
+theorem direction (n : ℕ) : (∀ (p : Momenta n) (a : ℝ), cone n (p + a • ((Pi.single 0 1, 1) : Momenta n)) = cone n p + a * (2 * (p.1 0 - p.2))) ∧ vol n {p | phase (2 * (p.1 0 - p.2)) = 1} = 0 := by
+  refine ⟨fun p a => ?_, ?_⟩
   · have e : ∀ i, ((p + a • ((Pi.single 0 1, 1) : Momenta n)).1 i) ^ 2 = p.1 i ^ 2 + (2 * a * p.1 i + a ^ 2) * (Pi.single 0 1 : Fin (n + 1) → ℝ) i := fun i => by
       show (p.1 i + a * (Pi.single 0 1 : Fin (n + 1) → ℝ) i) ^ 2 = _
       by_cases h : i = 0
@@ -196,6 +197,10 @@ theorem cone_leaves (n : ℕ) : Leaves (flow (μ := vol n) (cone_cont n)) Linear
     simp at this
     show y 0 + m * Real.pi = p
     linarith
+
+theorem cone_leaves (n : ℕ) : Leaves (flow (μ := vol n) (cone_cont n)) LinearIsometry.id := by
+  obtain ⟨a, b⟩ := direction n
+  exact leaves (v := fun p : Momenta n => 2 * (p.1 0 - p.2)) (d := ((Pi.single 0 1, 1) : Momenta n)) (cone_cont n) (by fun_prop) a b
 
 /-- **Time and its reading in the expanding universe of Kasner.** Take any state that obeys the equation of relativity `∑ y i ^ 2 = p ^ 2`. Near every question with `k + 2` "yes" states there is a question with these two properties. It
     sees time: it supplies the rule that says what is the same state of the rest at different readings, and the rest has a history that obeys Schrödinger's equation and in which it does change. And the time does not have to be
