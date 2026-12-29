@@ -356,6 +356,7 @@ EXPECTED = {
     "questions/Room.lean": 1,
     "questions/Everyplace.lean": 10,
     "questions/Allplaces.lean": 6,
+    "questions/Zoom.lean": 9,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -646,6 +647,7 @@ IMPORTS = {
     "questions/Room.lean": ("questions/Separated.lean",),
     "questions/Everyplace.lean": ("questions/Separated.lean",),
     "questions/Allplaces.lean": ("questions/Everyplace.lean", "questions/Regions.lean"),
+    "questions/Zoom.lean": ("questions/Everywhere.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
