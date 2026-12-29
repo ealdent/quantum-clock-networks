@@ -43,9 +43,9 @@ theorem lasts [Nontrivial J] [Nontrivial X] (l : Waves I m see see' see'' σ ask
     ∫ t in T.1.1 x..U.1.1 x, M * a (t, x) = ∫ t in (T' T).1 x..(T' U).1 x, M' * a' (t, x) := by
   have first := Ripples.account smooth (Soft.fine oI ho) l oI cI ho w e way
   have : PreconnectedSpace X := ⟨(convex_univ (𝕜 := ℝ)).isPreconnected⟩
-  have far : ∀ (x : X) (d : ℝ), 0 < d → ∃ y, dist x y = d := fun x d hd => by
+  have far : ∃ ρ > 0, ∀ (x : X) (d : ℝ), 0 < d → d < ρ → ∃ y, dist x y = d := ⟨1, one_pos, fun x d hd _ => by
     obtain ⟨v, hv⟩ := exists_norm_eq X hd.le
-    exact ⟨x + v, by rw [dist_eq_norm, sub_add_cancel_left, norm_neg, hv]⟩
+    exact ⟨x + v, by rw [dist_eq_norm, sub_add_cancel_left, norm_neg, hv]⟩⟩
   exact Tally.ticks far (T := fun T : Moment I o (All X) => T.1) oI cI ho oI' cI' ho'
     { same := fun h T => alike smooth (l.along h T).1 (along h T) fun χ => (l.pair T χ h).symm.trans (pair T χ h)
       tells := fun x t ht s hs h => apart l x ht hs h

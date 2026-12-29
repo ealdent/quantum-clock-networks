@@ -3,7 +3,7 @@ import Mathlib.Topology.LocallyConstant.Basic
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
-/- How long it takes. The order of the occasions fixes which event can influence which, but it does not say how much time passes. A field with a mass is a clock itself: a wave of it that is at rest and even in space swings at a rate that is given by the mass. Take two accounts of the same bare questions by spacetimes with the light of flat space, or of any space in one piece in which there is a place at any distance from any place (`far`). In both of them the field has the same value on every occasion at every place. The lengths of time may grow or shrink from event to event, by the factors `a` and `a'`, and the masses `M` and `M'` may differ. It is shown that the two accounts have the same times, up to one common shift (`shift`), and that a clock at rest that is driven by the mass ticks equally often between any two occasions in both accounts (`ticks`). -/
+/- How long it takes. The order of the occasions fixes which event can influence which, but it does not say how much time passes. A field with a mass is a clock itself: a wave of it that is at rest and even in space swings at a rate that is given by the mass. Take two accounts of the same bare questions by spacetimes with the light of flat space, or of any space in one piece in which every place has places at all small distances around it (`far`). In both of them the field has the same value on every occasion at every place. The lengths of time may grow or shrink from event to event, by the factors `a` and `a'`, and the masses `M` and `M'` may differ. It is shown that the two accounts have the same times, up to one common shift (`shift`), and that a clock at rest that is driven by the mass ticks equally often between any two occasions in both accounts (`ticks`). -/
 namespace Tally
 open Set Filter Topology MeasureTheory
 
@@ -37,7 +37,7 @@ theorem steep (U : Even.Cut I o X) {x y : X} (h : x ≠ y) : U.1 x - U.1 y < dis
   nlinarith
 
 /-- **The two accounts have the same times, up to one common shift.** -/
-theorem shift [PreconnectedSpace X] [Nonempty X] (far : ∀ (x : X) (d : ℝ), 0 < d → ∃ y, dist x y = d) (oI : IsOpen I) (cI : I.OrdConnected) (ho : o ∈ I) (oI' : IsOpen I') (cI' : I'.OrdConnected) (ho' : o' ∈ I') (b : Both see see₂ T T') : ∃ τ, ∀ r x, (T' r).1 x = (T r).1 x + τ := by
+theorem shift [PreconnectedSpace X] [Nonempty X] (far : ∃ ρ > 0, ∀ (x : X) (d : ℝ), 0 < d → d < ρ → ∃ y, dist x y = d) (oI : IsOpen I) (cI : I.OrdConnected) (ho : o ∈ I) (oI' : IsOpen I') (cI' : I'.OrdConnected) (ho' : o' ∈ I') (b : Both see see₂ T T') : ∃ τ, ∀ r x, (T' r).1 x = (T r).1 x + τ := by
   classical
   have ex : ∀ x, ∀ t ∈ I, ∃ r, (T r).1 x = t := fun x t ht => by
     obtain ⟨r, -, h, -⟩ := b.two x t ht t ht le_rfl
@@ -84,13 +84,37 @@ theorem shift [PreconnectedSpace X] [Nonempty X] (far : ∀ (x : X) (d : ℝ), 0
     have h₃ := (le x _ ht _ ((T r).2.1 x)).mpr h₁
     have h₄ := (le y _ ((T r).2.1 y) _ hs).mpr h₂
     linarith [steep (T r) n]
-  have at_dist : ∀ x : X, ∀ d > 0, ∃ y, x ≠ y ∧ dist x y = d := fun x d hd => by
-    obtain ⟨y, this⟩ := far x d hd
+  obtain ⟨ρ, ρ0, far⟩ := far
+  have at_dist : ∀ x : X, ∀ d > 0, d < ρ → ∃ y, x ≠ y ∧ dist x y = d := fun x d hd dρ => by
+    obtain ⟨y, this⟩ := far x d hd dρ
     exact ⟨y, fun e => by rw [← e, dist_self] at this; linarith, this⟩
+  -- A long stretch of time is made of short ones.
+  have chain : ∀ F : ℝ → ℝ, (∀ s ∈ I, ∀ t ∈ I, s ≤ t → t - s < ρ → F t ≤ F s) → ∀ s ∈ I, ∀ t ∈ I, s ≤ t → F t ≤ F s := fun F loc => by
+    have step : ∀ n : ℕ, ∀ s ∈ I, ∀ t ∈ I, s ≤ t → t - s < (n + 1 : ℕ) * (ρ / 2) → F t ≤ F s := fun n => by
+      induction n with
+      | zero => exact fun s hs t ht l h => loc s hs t ht l (by push_cast at h; linarith)
+      | succ n ih =>
+        intro s hs t ht l h
+        by_cases q : t - s < ρ
+        · exact loc s hs t ht l q
+        push_neg at q
+        have mI : t - ρ / 2 ∈ I := cI.out hs ht ⟨by linarith, by linarith⟩
+        exact (loc _ mI t ht (by linarith) (by linarith)).trans (ih s hs _ mI (by linarith) (by push_cast at h ⊢; linarith))
+    intro s hs t ht l
+    obtain ⟨n, hn⟩ := exists_nat_gt ((t - s) / (ρ / 2))
+    rw [div_lt_iff₀ (by linarith)] at hn
+    exact step n s hs t ht l (hn.trans_le (mul_le_mul_of_nonneg_right (by push_cast; linarith) (by linarith)))
   -- No stretch of time gets longer.
-  have short : ∀ x, ∀ s ∈ I, ∀ t ∈ I, s ≤ t → G x t - G x s ≤ t - s := fun x s hs t ht l => by
-    refine le_of_forall_pos_le_add fun ε ε0 => ?_
-    obtain ⟨y, n, hy⟩ := at_dist x ((t - s) / 2 + ε / 2) (by linarith)
+  have short : ∀ x, ∀ s ∈ I, ∀ t ∈ I, s ≤ t → G x t - G x s ≤ t - s := fun x s₀ hs₀ t₀ ht₀ l₀ => by
+    suffices G x t₀ - t₀ ≤ G x s₀ - s₀ by linarith
+    refine chain (fun t => G x t - t) (fun s hs t ht l small => ?_) s₀ hs₀ t₀ ht₀ l₀
+    suffices G x t - G x s ≤ t - s by show G x t - t ≤ G x s - s; linarith
+    refine le_of_forall_pos_le_add fun ε' ε0' => ?_
+    have ε0 : 0 < min ε' ρ := lt_min ε0' ρ0
+    refine le_trans ?_ (add_le_add_left (min_le_left ε' ρ) _)
+    have ερ := min_le_right ε' ρ
+    generalize min ε' ρ = ε at ε0 ερ ⊢
+    obtain ⟨y, n, hy⟩ := at_dist x ((t - s) / 2 + ε / 2) (by linarith) (by linarith)
     have mI : (s + t) / 2 ∈ I := cI.out hs ht ⟨by linarith, by linarith⟩
     have h₁ := fwd x y n t ht _ mI (by rw [hy]; linarith)
     have h₂ := fwd y x n.symm _ mI s hs (by rw [dist_comm, hy]; linarith)
@@ -108,11 +132,14 @@ theorem shift [PreconnectedSpace X] [Nonempty X] (far : ∀ (x : X) (d : ℝ), 0
       have h₂ := (le x t ht s hs).mp l
       constructor <;> linarith
   -- No stretch of time gets shorter.
-  have long : ∀ x, ∀ s ∈ I, ∀ t ∈ I, s ≤ t → t - s ≤ G x t - G x s := fun x s hs t ht l => by
+  have long : ∀ x, ∀ s ∈ I, ∀ t ∈ I, s ≤ t → t - s ≤ G x t - G x s := fun x s₀ hs₀ t₀ ht₀ l₀ => by
+    suffices t₀ - G x t₀ ≤ s₀ - G x s₀ by linarith
+    refine chain (fun t => t - G x t) (fun s hs t ht l small => ?_) s₀ hs₀ t₀ ht₀ l₀
+    suffices t - s ≤ G x t - G x s by show t - G x t ≤ s - G x s; linarith
     by_contra no
     push_neg at no
     have g0 := (le x s hs t ht).mp l
-    obtain ⟨y, n, hy⟩ := at_dist x (((t - s) + (G x t - G x s)) / 4) (by linarith)
+    obtain ⟨y, n, hy⟩ := at_dist x (((t - s) + (G x t - G x s)) / 4) (by linarith) (by linarith)
     have h₁ := fwd y x n.symm s hs s hs (by rw [sub_self]; exact dist_pos.mpr n.symm)
     have h₂ := fwd x y n t ht t ht (by rw [sub_self]; exact dist_pos.mpr n)
     rw [dist_comm] at h₁
@@ -162,7 +189,7 @@ structure Swings (I : Set ℝ) (see : K → ℝ × X → ℝ) (M : ℝ) (a : ℝ
   positive : ∀ t ∈ I, ∀ x, 0 ≤ M * a (t, x)
 
 /-- **The mass ticks equally often in both accounts**, at every event. -/
-theorem rate [PreconnectedSpace X] [Nonempty X] (far : ∀ (x : X) (d : ℝ), 0 < d → ∃ y, dist x y = d) (oI : IsOpen I) (cI : I.OrdConnected) (ho : o ∈ I) (oI' : IsOpen I') (cI' : I'.OrdConnected) (ho' : o' ∈ I') (b : Both see see₂ T T') {M M' : ℝ} {a a' : ℝ × X → ℝ} (w : Swings I see M a) (w' : Swings I' see₂ M' a') :
+theorem rate [PreconnectedSpace X] [Nonempty X] (far : ∃ ρ > 0, ∀ (x : X) (d : ℝ), 0 < d → d < ρ → ∃ y, dist x y = d) (oI : IsOpen I) (cI : I.OrdConnected) (ho : o ∈ I) (oI' : IsOpen I') (cI' : I'.OrdConnected) (ho' : o' ∈ I') (b : Both see see₂ T T') {M M' : ℝ} {a a' : ℝ × X → ℝ} (w : Swings I see M a) (w' : Swings I' see₂ M' a') :
     ∃ τ, (∀ r x, (T' r).1 x = (T r).1 x + τ) ∧ ∀ t ∈ I, ∀ x, M * a (t, x) = M' * a' (t + τ, x) := by
   obtain ⟨τ, hτ⟩ := shift far oI cI ho oI' cI' ho' b
   have mem : ∀ t ∈ I, t + τ ∈ I' := fun t ht => by
@@ -193,7 +220,7 @@ theorem rate [PreconnectedSpace X] [Nonempty X] (far : ∀ (x : X) (d : ℝ), 0 
   exact (pow_left_inj₀ (w.positive t ht x) (w'.positive _ (mem t ht) x) two_ne_zero).mp d
 
 /-- **How long it takes comes out of the bare questions.** Between any two occasions `r` and `u`, a clock at rest at the place `x` that is driven by the mass ticks equally often in every account. So the length of time is fixed in units of the mass. -/
-theorem ticks [PreconnectedSpace X] [Nonempty X] (far : ∀ (x : X) (d : ℝ), 0 < d → ∃ y, dist x y = d) (oI : IsOpen I) (cI : I.OrdConnected) (ho : o ∈ I) (oI' : IsOpen I') (cI' : I'.OrdConnected) (ho' : o' ∈ I') (b : Both see see₂ T T') {M M' : ℝ} {a a' : ℝ × X → ℝ} (w : Swings I see M a) (w' : Swings I' see₂ M' a') (r u : R) (x : X) :
+theorem ticks [PreconnectedSpace X] [Nonempty X] (far : ∃ ρ > 0, ∀ (x : X) (d : ℝ), 0 < d → d < ρ → ∃ y, dist x y = d) (oI : IsOpen I) (cI : I.OrdConnected) (ho : o ∈ I) (oI' : IsOpen I') (cI' : I'.OrdConnected) (ho' : o' ∈ I') (b : Both see see₂ T T') {M M' : ℝ} {a a' : ℝ × X → ℝ} (w : Swings I see M a) (w' : Swings I' see₂ M' a') (r u : R) (x : X) :
     ∫ t in (T r).1 x..(T u).1 x, M * a (t, x) = ∫ t in (T' r).1 x..(T' u).1 x, M' * a' (t, x) := by
   obtain ⟨τ, hτ, h⟩ := rate far oI cI ho oI' cI' ho' b w w'
   rw [hτ, hτ, ← intervalIntegral.integral_comp_add_right (fun t => M' * a' (t, x)) τ]

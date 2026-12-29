@@ -234,8 +234,8 @@ theorem times [Nontrivial J] (l : Waves I m see see' see'' σ ask push lapse) (o
     ∃ τ, ∀ T r, (T' T).1 r = T.1.1 r + τ := by
   have first := Ripples.account smooth (fine oI cI ho) l oI cI ho w e way
   have conn : PreconnectedSpace ℝ≥0 := Subtype.preconnectedSpace (convex_Ici (0 : ℝ)).isPreconnected
-  have far : ∀ (x : ℝ≥0) (d : ℝ), 0 < d → ∃ y, dist x y = d := fun x d hd => ⟨x + ⟨d, hd.le⟩, by
-    rw [NNReal.dist_eq, NNReal.coe_add, NNReal.coe_mk, sub_add_cancel_left, abs_neg, abs_of_pos hd]⟩
+  have far : ∃ ρ > 0, ∀ (x : ℝ≥0) (d : ℝ), 0 < d → d < ρ → ∃ y, dist x y = d := ⟨1, one_pos, fun x d hd _ => ⟨x + ⟨d, hd.le⟩, by
+    rw [NNReal.dist_eq, NNReal.coe_add, NNReal.coe_mk, sub_add_cancel_left, abs_neg, abs_of_pos hd]⟩⟩
   exact Tally.shift far (T := fun T : Moment I o Round => T.1) oI cI ho oI' cI' ho'
     { same := fun h T => alike smooth (l.along h T).1 (along h T) fun χ => (l.pair T χ h).symm.trans (pair T χ h)
       tells := fun x t ht s hs h => apart l x ht hs h
