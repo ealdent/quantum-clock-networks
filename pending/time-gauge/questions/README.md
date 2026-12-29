@@ -5,13 +5,13 @@
 **Yes, if the questions change smoothly. Take a universe with an energy operator, in a state that never changes, and one yes/no question about it. The energy operator turns this question into a family of questions, one for each reading of a clock. If the family changes smoothly, it fixes how to compare the rest of the universe at two readings, it fixes the time up to the zero point, the unit and the direction, and the rest obeys Schrödinger's equation. The clock and the rest may act on each other in any way. If "yes" at one reading excludes "yes" at every other reading, nothing of this is fixed.**
 
 - **Time is common.** Take a universe with infinitely many states, any energy operator that is not a number, and a state that never changes and has no finite length. Then almost every yes/no question with two or more "yes" states, finitely many, supplies a time and a rest that changes in it by Schrödinger's equation.
-- **All or none.** Take the numbers and the order away from the readings, so that only a bare set of questions is left. Then there are two kinds of universe and nothing between them. Either almost every question still tells the time, for ever and in one way only, and with it the law of motion. Or no question does for ever, but every question that changes does for a while. The energy operator alone decides which of the two it is.
-- **It holds for an equation of general relativity.** Take the flat empty universe that expands at different rates in different directions (Kasner), with or without fields without mass. In every state that solves its equation, almost every question tells the time and the law. This universe is of the first kind.
+- **All or none.** Take the numbers and the order away from the readings, so that only a bare set of questions is left. Then there are two kinds of universe and nothing between them. Either almost every question still tells the time, for ever and in one way only, and with it the law of motion. Or no question does for ever, but every question that changes does for a while. The first holds if and only if at least one state of the universe never comes back close to what it was.
+- **It holds for an equation of general relativity.** Take the flat empty universe that expands at different rates in different directions (Kasner), with or without fields without mass. In every state that solves its equation, almost every question tells the time and the law, for ever.
 - **What is new against the other studies here.** They take the clock, the rest of the universe and the law as given. Here only questions are given. Which part of the universe is the clock and which is the rest comes out.
 - **Why real clocks differ from ideal ones.** The known arguments against time from quantum clocks use an ideal clock, whose readings exclude each other. Its history can be removed by a change of description. Readings of a clock with finite energy overlap, and then it cannot.
 - **Interaction helps.** If the clock and the rest act on each other enough, the questions leave no freedom at all. The bare set of questions, without times, order or energy operator, then fixes the time and the law. If the energy takes infinitely many values, almost every question leaves no freedom.
 - **An expanding universe.** The volume of space, read with a blur of one wave length, is such a clock. The waves in it obey Schrödinger's equation to any precision from some volume on.
-- **What this is not.** The question is an input. Another question gives another clock and another rest. The theorems say what follows from a question. They do not say which question nature asks. But the choice need not be special: almost every question sees a rest that changes in time.
+- **What this is not.** The question is an input. Another question gives another clock and another rest. The theorems say what follows from a question. They do not say which question is ours. But the choice need not be special: almost every question sees a rest that changes in time.
 
 See [Limits](#limits).
 
@@ -134,11 +134,13 @@ A time **fits** this set if it gives every question a real number and uses every
 >
 > In the second case one can say more. On a suitable straight line through any question all but countably many questions do not come back ([AllOrNone](AllOrNone.lean) `spread`).
 
-The first case or the second is decided by the energy operator. The state of the universe and the choice of the question have no part in it.
+Which of the two cases holds is decided by the energy operator. The state of the universe and the choice of the question have no part in it.
+
+> **When does time come out of the questions for ever?** If and only if at least one state of the universe never comes back, in the same sense as for a question ([Beats](Beats.lean) `exactly`).
 
 The reason for this sharp division can be told in a few words. Let the state $x$ never come back, and let $y$ be any other state. Suppose that $y+\varepsilon x$ comes back for two different numbers $\varepsilon$. For each of them $x$ has a part that does not come back along with it, and these two parts are at right angles to each other. A state has room for at most countably many such parts. So $y+\varepsilon x$ comes back for at most countably many numbers $\varepsilon$, and there are more numbers than that as near to zero as one likes (`few`).
 
-> **Which universes are of which kind?** If the states with a sharp energy make up the universe, no question has a time. This includes every universe with finitely many states ([Returns](Returns.lean) `sharp`, `finite`). If there is at least one state that becomes, in the long run, as different as possible from every given state, almost every question has one ([Suffices](Suffices.lean) `enough`). The universe of Kasner is of this second kind (`kasner`).
+> **Which universes are of which kind?** If the states with a sharp energy make up the universe, no question has a time. This includes every universe with finitely many states ([Returns](Returns.lean) `sharp`, `finite`). If there is at least one state that becomes, in the long run, as different as possible from every given state, almost every question has one ([Suffices](Suffices.lean) `enough`). This is so in the universe of Kasner (`kasner`).
 
 > **For a while, every question that changes tells the time.** This holds in every universe, also in a finite one. Let a question at no time up to $T$ be exactly what it was at the start. Then its bare readings in any interval no longer than $T$ fix the time there. Every question that changes at all has such a $T>0$ ([Awhile](Awhile.lean) `awhile`, `always`).
 
@@ -149,7 +151,7 @@ The reason for this sharp division can be told in a few words. Let the state $x$
 >
 > The proof needs one question that leaves no freedom. Take a state that never comes back, look at it at a few even steps of time, and let the states that it has then be the "yes" states (`good`).
 
-> **The law with given numbers.** If the numbers $t$ are given, the law can be read off near every question in every universe whose energy takes infinitely many values, in a state of no finite length, also in the first case ([Levels](Levels.lean) `every`).
+> **The law with given numbers.** If the numbers $t$ are given, the law can be read off near every question in every universe whose energy takes infinitely many values, in a state of no finite length, also if every state comes back ([Levels](Levels.lean) `every`).
 
 > **More than this cannot be read.** Every other zero point, every other unit and also the opposite direction is an equally good reading of the same set of questions ([Bare](Bare.lean) `free`). The direction is fixed only if one asks for more, for instance that the energy has a floor and no ceiling ([Solely](Solely.lean) `direction`).
 
@@ -157,7 +159,7 @@ The reason for this sharp division can be told in a few words. Let the state $x$
 
 > **The ideal clock fails here too.** If "yes" at one reading excludes "yes" at every other one, any two readings differ equally. No time fits ([Returns](Returns.lean) `ideal`).
 
-So time in this sense is not put in with the numbers. It is in the relations between the questions, for a while in every universe and for ever in those of the second kind. The energy operator is still given. It makes the family of questions out of one of them.
+So time in this sense is not put in with the numbers. It is in the relations between the questions, for a while in every universe, and for ever in those with a state that never comes back. The energy operator is still given. It makes the family of questions out of one of them.
 
 ## The universe of Kasner
 
@@ -271,7 +273,7 @@ Change is a fact, and so is the lack of it: the rest changes if and only if it i
 - **The question is an input.** If $T$ is any map that commutes with the energy operator, the questions $T^{-1}E_tT$ are as good as $E_t$. They make another clock with another rest. For a clock with all energies from $-\infty$ to $\infty$ there is a choice for which the rest never changes. Stoica makes this point against the usual account. The theorems here say that each question fixes a history. They do not remove the choice. Almost every choice gives a history in which something happens (`typical`), and the histories differ from question to question. This is known as the multiple choice problem. The theorem shows how large it is. It does not solve it.
 - **Finitely many "yes" states.** `typical` treats questions with finitely many "yes" states. In such a question the rest has finitely many states. `vast` has no such limit, but it assumes that no state has a sharp energy. That almost every question or none tells the time (`time`, `all_or_none`) is proved for finitely many "yes" states only.
 - **"Almost every"** means: near every question there is such a question. For finitely many "yes" states it also means all but finitely many questions on a suitable line through any question, or all but countably many where a question must not come back. No probability is assigned to questions.
-- **Which kind of universe is ours** is not said by the theorem `all_or_none`. If the energy of the whole universe takes only separate values, it is of the first kind, and its questions tell the time for a while only. The proof does not say how long.
+- **Which kind of universe is ours** is not said by the theorem `all_or_none`. If the energy of the whole universe takes only separate values, every state comes back, and its questions tell the time for a while only. The proof does not say how long.
 - **What the bare readings show.** The theorems use the differences between questions, exactly and for all readings. Nobody can measure this. It is a statement about what the set of questions contains.
 - **Slices.** General relativity lets one multiply the constraint by any function. The solutions stay the same, but the energy operator, the family of questions and the time change. For the universe of Kasner the time belongs to slices with steps proportional to the volume. The theorems say what each family of questions tells. They do not prefer one choice of slices.
 - **Few degrees of freedom.** The universe of Kasner has the same state at every place of space. Its constraint is exact in general relativity, but it is the constraint of a very special universe, and it is made quantum after the choice of slices.
@@ -349,7 +351,7 @@ No paper found says that overlapping questions fix the clock, the rest and the l
 | [Boundless.lean](Boundless.lean), [Typical.lean](Typical.lean), [Measured.lean](Measured.lean), [Occurs.lean](Occurs.lean) | Almost every question sees time in an infinite universe. Five, three, three, two. |
 | [Kasner.lean](Kasner.lean), [Swells.lean](Swells.lean) | The universe of Kasner, and which time it has. Eight, three. |
 | [Untold.lean](Untold.lean), [Departs.lean](Departs.lean), [Common.lean](Common.lean) | The time read off from the bare set of questions. Two questions with one time. Six, six, three. |
-| [Criterion.lean](Criterion.lean), [AllOrNone.lean](AllOrNone.lean), [Decided.lean](Decided.lean), [Beats.lean](Beats.lean) | Which questions have a time, why it is almost every one or none, and why the law comes with it. Three, five, five, five. |
+| [Criterion.lean](Criterion.lean), [AllOrNone.lean](AllOrNone.lean), [Decided.lean](Decided.lean), [Beats.lean](Beats.lean) | Which questions have a time, why it is almost every one or none, and why the law comes with it. Three, five, five, six. |
 | [Returns.lean](Returns.lean), [Awhile.lean](Awhile.lean) | Universes in which every state comes back. Time for a while. Eight, four. |
 | [Enough.lean](Enough.lean), [Tones.lean](Tones.lean), [Bare.lean](Bare.lean) | Questions that leave only numbers free: one is enough for almost every one, an example, and what they tell. Four, six, eight. |
 | [Levels.lean](Levels.lean), [Suffices.lean](Suffices.lean), [Jointly.lean](Jointly.lean) | Time and law from almost every question, from infinitely many energies and from one state that never comes back. Two questions with one time. Five, eleven, three. |

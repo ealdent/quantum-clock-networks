@@ -318,9 +318,24 @@ theorem all_or_none (dense : DenseRange ι) (state : Decided.State ψ) :
   · push_neg at h
     exact Or.inl fun m c R t bij q => h m c ((Criterion.exactly w c bij).mp q)
 
+/-- **When does time come out of the questions for ever?** If and only if at least one state of the universe never comes back. Then near every question with two or more "yes" states there is one that tells time and law. -/
+theorem exactly (dense : DenseRange ι) (state : Decided.State ψ) : (∃ x : D, Away V ι x) ↔ ∀ k, Dense {c : Fin (k + 2) → D | Tells V ι ψ c} := by
+  refine ⟨fun ⟨x, hx⟩ k => ?_, fun h => ?_⟩
+  · have far : Far V ι (fun _ : Fin 1 => x) := by
+      by_contra n
+      obtain ⟨s, inf, hs⟩ := AllOrNone.returns w n
+      exact hx s inf (hs 0)
+    obtain ⟨a, ha⟩ := found w far (k + 1)
+    obtain ⟨b, hb⟩ := Decided.change w dense state far k
+    exact Decided.one_each w far ha hb
+  · obtain ⟨c, hc⟩ := (h 0).nonempty
+    obtain ⟨⟨κ, f⟩, -⟩ := hc.2.1 ℝ id Function.bijective_id
+    exact single w ((Criterion.exactly w c Function.bijective_id).mp ⟨κ, id, f⟩)
+
 #print axioms free
 #print axioms good
 #print axioms single
 #print axioms found
 #print axioms all_or_none
+#print axioms exactly
 end Beats
