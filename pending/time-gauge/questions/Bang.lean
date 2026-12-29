@@ -1,5 +1,6 @@
 import Around
 import Cylinder
+import Named
 import Numbers
 import Unsharp
 import Unmoved
@@ -138,6 +139,72 @@ theorem still [Nontrivial J] (l : Waves Since m see see' see'' σ ask push lapse
   refine ⟨((Ripples.account smooth (fine since_open) l since_open since_line since_one w e way).order _ _).mpr (Even.nowhere.mpr fun _ => lt.le), Unmoved.not_later (ι := ask) w e (fade t ht) (fade u hu) ?_⟩
   exact (div_lt_div_of_pos_left c0 ht lt).ne'
 
+section names
+variable {F : ℝ → ℝ} {Q₂ : Type*} [AddCommGroup Q₂] [Module ℝ Q₂] {ask₂ : Moment Since 1 Smoothly → Q₂ ≃ₗ[ℝ] K} {push₂ : Test Smoothly → Q₂}
+
+omit [MeasurableSpace Round] [BorelSpace Round] in
+/-- A positive smooth function of the time is a factor. -/
+theorem factor (sF : ContDiffOn ℝ ∞ F Since) (pos : ∀ t ∈ Since, 0 < F t) : Named.Factor Since 1 Smoothly (fun p => F p.1) (fun p => deriv F p.1) fun p => deriv (deriv F) p.1 := by
+  obtain ⟨d₀, s₁⟩ := (contDiffOn_infty_iff_deriv_of_isOpen since_open).mp sF
+  obtain ⟨d₁, s₂⟩ := (contDiffOn_infty_iff_deriv_of_isOpen since_open).mp s₁
+  have rate : ∀ {G : ℝ → ℝ}, DifferentiableOn ℝ G Since → ∀ t ∈ Since, HasDerivAt G (deriv G t) t := fun d t ht => ((d t ht).differentiableAt (since_open.mem_nhds ht)).hasDerivAt
+  have cont : ∀ {G : ℝ → ℝ}, ContDiffOn ℝ ∞ G Since → ContinuousOn (fun p : ℝ × Round => G p.1) (Since ×ˢ univ) := fun s => s.continuousOn.comp continuous_fst.continuousOn fun p hp => hp.1
+  have along : ∀ {G : ℝ → ℝ}, ContDiffOn ℝ ∞ G Since → ∀ T : Moment Since 1 Smoothly, (fun x => G (T.1.1 x)) ∈ Smoothly := fun s T => s.comp_contDiff (show ContDiff ℝ ∞ fun x : ℝ => T.1.1 x from T.2) fun x => T.1.2.1 _
+  exact ⟨fun t ht _ => pos t ht, fun _ => rate d₀, fun _ => rate d₁, ⟨cont sF, cont s₁, cont s₂⟩, fun T => ⟨along sF T, along s₁ T⟩⟩
+
+omit [MeasurableSpace Round] [BorelSpace Round] [AddCommGroup K] [Module ℝ K] in
+/-- **Two waves tell a time from all others, whatever the factor is.** The waves `a + b * log t` are the same at all places. One of them is one at the time `t` and not positive at all later times that are not close to it, another one at all earlier ones. -/
+theorem early (swells : ∀ a b : ℝ, ∃ h, ∀ t ∈ Since, ∀ x, see h (t, x) = a + b * Real.log t) : ∀ t ∈ Since, ∀ x, ∀ ε > 0, ∃ (F : Finset K) (r : ℝ), 0 < r ∧ ∀ s ∈ Since, ε < |s - t| → ∃ h ∈ F, see h (t, x) = 1 ∧ ∀ u ∈ Since, ∀ y, |u - s| ≤ r → dist y x ≤ r → see h (u, y) ≤ 0 := by
+  classical
+  intro t (t0 : 0 < t) x ε ε0
+  have up : 0 < Real.log ((t + ε / 2) / t) := Real.log_pos (by rw [lt_div_iff₀ t0]; linarith)
+  have eL : Real.log ((t + ε / 2) / t) = Real.log (t + ε / 2) - Real.log t := Real.log_div (by linarith) t0.ne'
+  set L := Real.log ((t + ε / 2) / t)
+  obtain ⟨h₁, H₁⟩ := swells (1 + Real.log t / L) (-(1 / L))
+  obtain ⟨h₂, H₂⟩ := swells (1 - Real.log t / L) (1 / L)
+  refine ⟨{h₁, h₂}, ε / 2, by linarith, fun s (s0 : 0 < s) far => ?_⟩
+  rcases le_total t s with l | l
+  · rw [abs_of_nonneg (sub_nonneg.mpr l)] at far
+    refine ⟨h₁, by simp, by rw [H₁ t t0]; ring, fun u hu y hy _ => ?_⟩
+    have := Real.log_le_log (by linarith) (show t + ε / 2 ≤ u by linarith [(abs_le.mp hy).1])
+    rw [H₁ u hu, show 1 + Real.log t / L + -(1 / L) * Real.log u = (L - (Real.log u - Real.log t)) / L by field_simp; ring]
+    exact div_nonpos_of_nonpos_of_nonneg (by linarith) up.le
+  · rw [abs_of_nonpos (sub_nonpos.mpr l)] at far
+    refine ⟨h₂, by simp, by rw [H₂ t t0]; ring, fun u hu y hy _ => ?_⟩
+    have u0 : 0 < u := hu
+    have h₃ : u ≤ t - ε / 2 := by linarith [(abs_le.mp hy).2]
+    have h₄ := Real.log_le_log (mul_pos u0 (by linarith : 0 < t + ε / 2)) (show u * (t + ε / 2) ≤ t * t by nlinarith)
+    rw [Real.log_mul u0.ne' (by linarith), Real.log_mul t0.ne' t0.ne'] at h₄
+    rw [H₂ u hu, show 1 - Real.log t / L + 1 / L * Real.log u = (L + (Real.log u - Real.log t)) / L by field_simp; ring]
+    exact div_nonpos_of_nonpos_of_nonneg (by linarith) up.le
+
+omit [BorelSpace Round] [IsFiniteMeasureOnCompacts m] [m.IsOpenPosMeasure] in
+/-- **The time does not depend on the unit in which the wave is counted at each time.** Which question at one time is the same question as which one at another time? One may multiply the wave by any positive smooth function `F` of the time and ask for the value of `F ψ`. The questions about `F ψ` have all that is used about the questions about `ψ`. So `only`, `age` and all other theorems here hold for them as well, with the same spacetime, the same beginning and the same time since then. -/
+theorem rescaled (l : Waves Since m see see' see'' σ ask push lapse) (sF : ContDiffOn ℝ ∞ F Since) (pos : ∀ t ∈ Since, 0 < F t) (swells : ∀ a b : ℝ, ∃ h, ∀ t ∈ Since, ∀ x, see h (t, x) = a + b * Real.log t)
+    (joint : ∀ h, ContinuousOn (see h) (Since ×ˢ univ) ∧ ContinuousOn (see' h) (Since ×ˢ univ)) (along : ∀ h (T : Moment Since 1 Smoothly), (fun x => see h (T.1.1 x, x)) ∈ Smoothly)
+    (free : ∀ t ∈ Since, ∀ x, ∃ h k, see h (t, x) = 0 ∧ see k (t, x) = 0 ∧ 0 < see' h (t, x) * see'' k (t, x) - see' k (t, x) * see'' h (t, x))
+    (name : ∀ T χ, ask₂ T (push₂ χ) = ask T (push (Named.times smooth (factor sF pos) T χ))) :
+    Waves Since m (fun h p => F p.1 * see h p) (fun h p => deriv F p.1 * see h p + F p.1 * see' h p) (fun h p => deriv (deriv F) p.1 * see h p + 2 * (deriv F p.1 * see' h p) + F p.1 * see'' h p) σ ask₂ push₂ fun T x => F (T.1.1 x) * F (T.1.1 x) * lapse T x :=
+  Named.scaled smooth (fun g (hg : ContDiff ℝ ∞ fun x : ℝ => g x) h (hh : ContDiff ℝ ∞ fun x : ℝ => h x) => hg.add hh) l ⟨joint, along, free, early swells⟩ (factor sF pos) name
+
+omit [MeasurableSpace Round] [BorelSpace Round] in
+/-- **The states can move for one choice at most.** For the questions about `F ψ` the states may have a motion that goes with the time. If they have one from every time to every later time, `F` is the root of the time, times a constant. That there is a motion for this `F` is a result of Corichi, Cortez and Mena Marugán. So whether the states move depends on what one calls the same question. The time does not depend on it. -/
+theorem root [Nontrivial J] (w : Kicks.Weyl W σ) (e : Vacuum.Rest W μ Ω) (pos : ∀ t ∈ Since, 0 < F t) {χ : ℕ → Q} {χ₂ : ℕ → Q₂} {c : ℝ} (c0 : 0 < c) (fade : ∀ t (ht : t ∈ Since), Unmoved.Fades σ μ (fun n => ask (even cones ht) (χ n)) (c / t))
+    (name : ∀ t (ht : t ∈ Since) n, ask₂ (even cones ht) (χ₂ n) = F t • ask (even cones ht) (χ n)) (motion : ∀ t (ht : t ∈ Since) u (hu : u ∈ Since), t < u → Upward.Later (field W ask₂) (even cones ht) (even cones hu)) : ∀ t ∈ Since, F t = F 1 * √t := by
+  intro t (t0 : 0 < t)
+  have key : F t ^ 2 = F 1 ^ 2 * t := by
+    have go : ∀ u (hu : u ∈ Since) v (hv : v ∈ Since), u < v → F u ^ 2 * (c / u) = F v ^ 2 * (c / v) := fun u hu v hv l => Named.moves w e (name u hu) (name v hv) (fade u hu) (fade v hv) (motion u hu v hv l)
+    have : F t ^ 2 * (c / t) = F 1 ^ 2 * (c / 1) := by
+      rcases lt_trichotomy t 1 with h | h | h
+      · exact go t t0 1 since_one h
+      · rw [h]
+      · exact (go 1 since_one t t0 h).symm
+    field_simp at this
+    linarith
+  rw [← Real.sqrt_sq (pos t t0).le, key, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (pos 1 since_one).le]
+
+end names
+
 /-- A moment that is moved around the space by the angle `g`. -/
 noncomputable def spin (g : Round) (T : Moment Since 1 Smoothly) : Moment Since 1 Smoothly := ⟨⟨fun x => T.1.1 (x + g), fun x => T.1.2.1 _, by
   obtain ⟨-, ⟨k, k0, k1, sl⟩, -⟩ := T.1.2
@@ -255,6 +322,8 @@ theorem lost [Nontrivial J] (l : Waves Since m see see' see'' σ ask push lapse)
 #print axioms only
 #print axioms age
 #print axioms still
+#print axioms rescaled
+#print axioms root
 #print axioms origin
 #print axioms beginning
 #print axioms begins

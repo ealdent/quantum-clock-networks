@@ -60,7 +60,17 @@ The reason is short. In every state the values of very short waves spread in the
 
 That no motion exists was found by Corichi and coauthors and by Torre, who also showed it for the states that obey the last constraint. The point here is that it does no harm. What is before and what is after is fixed all the same, so time in this universe does not need states that move.
 
-This depends on which questions at two times count as the same. For the questions about $\sqrt T\,\psi$ there is a motion (Corichi, Cortez and Mena Marugán 2006). It is not shown here that these questions give the same order.
+## Which question is the same question later
+
+All this uses that one knows which question at one time is the same question as which one at another time. Nature does not say so. One may ask for $\psi$ at both times. One may also ask for $F\psi$, where $F$ is any positive function of the time, for example because the unit in which the wave is counted changes. Then other questions count as the same.
+
+> **Time does not depend on this choice** ([Bang](Bang.lean) `rescaled`, [Named](Named.lean) `scaled`, `order`). The questions about $F\psi$ have all that the theorems use. So they give the same order, the same spacetime, the same beginning and the same time since then. This holds for every free field, also if the factor changes from place to place.
+
+> **Motion depends on it** ([Bang](Bang.lean) `root`, [Named](Named.lean) `moves`). If the states have a motion for the questions about $F\psi$, from every time to every later one, then $F$ is $\sqrt T$ times a constant.
+
+For $F=\sqrt T$ there is a motion (Corichi, Cortez and Mena Marugán 2006). So the time is contained in the numbers, and whether the states move is a matter of names.
+
+The theorems on time use that no question draws energy without limit. For a factor $F$ this can be reached by the names of the questions about the change of the wave, which are free as well. With suitable names the energy that a question adds is a sum of squares ([Named](Named.lean) `squares`, `partner`).
 
 ## Close to the big bang
 
@@ -92,7 +102,7 @@ It does not say why there was a beginning, or what the numbers are for a univers
 - **The larger space.** Which occasion is later is defined with states that come out of the state of the universe by questions. They need not obey the last constraint. By `later` everything about them is contained in the numbers, so they are a tool for reading the numbers.
 - **Any state.** The proof of `only` does not use that the state obeys the last constraint. It holds for every state that is not zero. The constraint is what makes the numbers mean something, by `origin`.
 - **The big bang** need not be a place of unlimited curvature. In general it is, but there are exceptions (Isenberg and Moncrief 1990).
-- **The questions are an input**, as in the rest of the study. So is which question at one time is the same as which question at another time.
+- **The questions are an input**, as in the rest of the study. Which question at one time is the same as which one at another time is an input too, but time does not depend on it if the choices differ by a factor. Places at different times are compared by the angle that the geometry shows.
 
 ## Prior work
 
@@ -101,7 +111,7 @@ The search was done on the web. It cannot show that something has not been done 
 | Source | What it has | Relation |
 |---|---|---|
 | Torre 2002, [arXiv:gr-qc/0206083](https://arxiv.org/abs/gr-qc/0206083) | The quantum theory, the last constraint and the states that obey it. The field changes in time without a motion of the states, also among the states that obey the constraint. | **The model is this one, and the nearest work for `still`.** It was read. Time is given there. The proof here is another one and only for the larger space. |
-| Corichi, Cortez and Quevedo 2002, [arXiv:gr-qc/0204053](https://arxiv.org/abs/gr-qc/0204053); Corichi, Cortez and Mena Marugán 2006, [arXiv:gr-qc/0510109](https://arxiv.org/abs/gr-qc/0510109), [arXiv:gr-qc/0603006](https://arxiv.org/abs/gr-qc/0603006) | No motion of the states for $\psi$, but one for $\sqrt T\,\psi$. | Known from the abstracts and introductions. |
+| Corichi, Cortez and Quevedo 2002, [arXiv:gr-qc/0204053](https://arxiv.org/abs/gr-qc/0204053); Corichi, Cortez and Mena Marugán 2006, [arXiv:gr-qc/0510109](https://arxiv.org/abs/gr-qc/0510109), [arXiv:gr-qc/0603006](https://arxiv.org/abs/gr-qc/0603006) | No motion of the states for $\psi$, but one for $\sqrt T\,\psi$. | **Used here** for the motion with $\sqrt T$. Known from the abstracts and introductions. |
 | Torre 2005, [arXiv:gr-qc/0508008](https://arxiv.org/abs/gr-qc/0508008) | All quantities of the theory without quanta that obey all constraints. | The numbers here belong to such quantities. The introduction was read. |
 | Niedermaier and Sedighi Jafari 2025, [arXiv:2509.13162](https://arxiv.org/abs/2509.13162) (preprint); 2026, [arXiv:2602.03663](https://arxiv.org/abs/2602.03663) | Quantities that obey the constraints and stay finite at the big bang. | **The nearest recent work.** Time and the big bang are given there. Parts were read. |
 | Barbero, Gómez Vergel and Villaseñor 2007, [arXiv:0707.3333](https://arxiv.org/abs/0707.3333), [arXiv:0711.1790](https://arxiv.org/abs/0711.1790) | The same for the other shapes of space. | See the limits. Parts of the first one were read. |
@@ -115,6 +125,7 @@ That numbers in a state fix a quantum theory up to names is the theorem of Gelfa
 - That the change of variables keeps the brackets of the theory. `constraints` shows what it does to the constraints at one place.
 - The facts about the waves in `Waves`, `Rest` and `way`, as in the study of [light](LIGHT.md#what-is-taken-from-textbooks). That the questions mix all states (`Mixing`). That the spread of short waves comes near to $c/t$ (`fade`). It can be read from the formulas in Torre's paper.
 - That states exist that obey the last constraint. Torre builds them.
+- That the energy on a moment has the form that `squares` starts from. For the questions about $\psi$ it is the energy in `constraints`.
 - The names: universe, big bang, clock, wave, state of the universe.
 
 ## Files
@@ -124,5 +135,6 @@ That numbers in a state fix a quantum theory up to names is the theorem of Gelfa
 | [Around.lean](Around.lean) | Closed spaces: smooth moments come near to all moments, on a circle in particular. Five audited declarations. |
 | [Numbers.lean](Numbers.lean) | The numbers in given states fix the questions, the order and the spacetime, and one state is enough. Six. |
 | [Unmoved.lean](Unmoved.lean) | Short waves have the same answers in all states, and what follows if they change in time. Three. |
-| [Bang.lean](Bang.lean) | The constraints, the only spacetime, its beginning and its age, time without motion, and the split of the area close to the big bang. Eleven. |
+| [Named.lean](Named.lean) | Which question is the same question later: the time does not depend on it, and the motion does. Six. |
+| [Bang.lean](Bang.lean) | The constraints, the only spacetime, its beginning and its age, time without motion, other names for the questions, and the split of the area close to the big bang. Thirteen. |
 | [bang.py](bang.py) | Einstein's equations, both constraints on bent moments, the momentum that has to be zero, and the even solutions of another shape of space, in exact arithmetic. |
