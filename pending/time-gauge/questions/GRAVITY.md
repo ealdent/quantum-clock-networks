@@ -30,9 +30,11 @@ A question is "is the wave so, when the clocks show the moment $T(R)$?" ([Cylind
 
 > **Time comes out of empty space** ([Cylinder](Cylinder.lean) `only`). Every spacetime that explains the bare questions has the same events, the same nearness of events, and the same order "can influence" as the plane of the times $T$ and the distances $R$ with its light.
 
+> **The clocks come out as well** ([Cylinder](Cylinder.lean) `times`). Take a second account that gives each place $R$ a time on every occasion. Let its questions ask for the value of the wave with the same weights on the places. Then its times are the times that the clocks of the geometry show, plus one number that is the same everywhere.
+
 Here nothing outside the geometry is used: no matter, no dust, no clock from outside, and no given spacetime. The light that comes out is the light of the solutions, because in every one of them light that runs straight to the axis or away from it moves with $dR=\pm dT$. The order does not depend on the state of the wave. So before and after are sharp, even in states in which the geometry is not.
 
-The general theorem ([Ripples](Ripples.lean) `only`) needs smooth functions and smooth moments on the half line. Near the axis this means that they stay smooth when they are continued to the other side. Lean proves that there are enough of them ([Cylinder](Cylinder.lean) `smooth`, `fine`).
+The general theorems ([Ripples](Ripples.lean) `only`, [Tally](Tally.lean) `shift`) need smooth functions and smooth moments on the half line. Near the axis this means that they stay smooth when they are continued to the other side. Lean proves that there are enough of them ([Cylinder](Cylinder.lean) `smooth`, `fine`, `two`).
 
 ## How long it takes
 
@@ -101,6 +103,6 @@ That fields at two times do not commute, and that this gives an uncertainty rela
 
 | File | Contents |
 |---|---|
-| [Cylinder.lean](Cylinder.lean) | The constraints with the clocks of the geometry, smooth moments around an axis, and the only spacetime that fits. Six audited declarations. |
+| [Cylinder.lean](Cylinder.lean) | The constraints with the clocks of the geometry, smooth moments around an axis, and the only spacetime and the only times that fit. Seven audited declarations. |
 | [Unsharp.lean](Unsharp.lean) | No sharp values for questions about a field, and an uncertainty relation for two stretches of time. Five. |
 | [cylinder.py](cylinder.py) | Einstein's equations and the constraint of the clock on bent moments, in exact arithmetic. |

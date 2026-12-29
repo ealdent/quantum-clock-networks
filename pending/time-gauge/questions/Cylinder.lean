@@ -1,5 +1,7 @@
 import Ripples
 import Soft
+import Tally
+import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Topology.MetricSpace.ProperSpace.Real
 
 /- Time out of empty space. General relativity in four dimensions without any matter has solutions in which gravitational waves run towards an axis and away from it, the same all around the axis and along it. Kuchař found in 1971 that the geometry of such a universe contains its own clocks: at every place there is a distance `R` from the axis and a time `T`, both made of the geometry only. If one asks for the rest of the geometry when these clocks show a given moment, the constraints of general relativity become the law of a free field, the wave `ψ`, and nothing else is left. Here the space is therefore the half line of the distances `R`, and a function on it is smooth if it is smooth as a function around the axis.
@@ -142,6 +144,57 @@ theorem fine (oI : IsOpen I) (cI : I.OrdConnected) (ho : o ∈ I) : Even.Fine fu
     show _ ≤ (_ + _) / 2 ∧ (_ + _) / 2 ≤ _
     constructor <;> linarith [h₁.1, h₁.2, h₂.1, h₂.2]
 
+/-- At every distance from the axis there are two smooth moments, one after the other, with any two times. -/
+theorem two (cI : I.OrdConnected) (ho : o ∈ I) (x : ℝ≥0) {t s : ℝ} (ht : t ∈ I) (hs : s ∈ I) (l : t ≤ s) : ∃ r u : Moment I o Round, r.1.1 x = t ∧ u.1.1 x = s ∧ ∀ y, r.1.1 y ≤ u.1.1 y := by
+  obtain ⟨D, D0, hD⟩ := Soft.disc_slope (X := ℝ) zero_le_one
+  set ρ : ℝ := 2 * (|t - o| + |s - o|) * D + 1 + x with hρ
+  have x0 : (0 : ℝ) ≤ x := x.2
+  have ρ0 : 0 < ρ := by positivity
+  let φ : ℝ → ℝ := fun z => Soft.disc 1 (ρ⁻¹ • z)
+  have sφ : ContDiff ℝ ∞ φ := (Soft.disc_smooth 1).comp (contDiff_const.smul contDiff_id)
+  have even : ∀ z, φ (-z) = φ z := fun z => by
+    show Soft.disc 1 (ρ⁻¹ • -z) = Soft.disc 1 (ρ⁻¹ • z)
+    simp only [Soft.disc, smul_neg, norm_neg]
+  have lip : ∀ z y, |φ z - φ y| ≤ D * ρ⁻¹ * |z - y| := fun z y => by
+    have := convex_univ.norm_image_sub_le_of_norm_fderiv_le (𝕜 := ℝ) (f := (Soft.disc 1 : ℝ → ℝ)) (C := D) (x := ρ⁻¹ • y) (y := ρ⁻¹ • z) (fun x _ => (Soft.disc_smooth 1).differentiable (by simp) x) (fun x _ => hD x) trivial trivial
+    rw [← smul_sub, norm_smul, Real.norm_eq_abs ρ⁻¹, abs_of_pos (inv_pos.mpr ρ0), ← mul_assoc] at this
+    exact this
+  have make : ∀ q ∈ I, |q - o| ≤ |t - o| + |s - o| → ∃ r : Moment I o Round, ∀ z, r.1.1 z = o + (q - o) * φ z := fun q hq big => by
+    refine ⟨⟨⟨fun z => o + (q - o) * φ z, fun z => ?_, ⟨1 / 2, by norm_num, by norm_num, fun z y => ?_⟩, _, half (isCompact_closedBall (0 : ℝ) (2 * ρ)), fun z hz => ?_⟩, fun z => o + (q - o) * φ z, contDiff_const.add (contDiff_const.mul sφ), fun z => by beta_reduce; rw [even], fun _ => rfl⟩, fun _ => rfl⟩
+    · have h₀ : 0 ≤ φ z := Soft.disc_nonneg
+      have h₁ : φ z ≤ 1 := Soft.disc_le_one
+      refine cI.uIcc_subset ho hq ?_
+      rcases le_total o q with h | h
+      · rw [uIcc_of_le h]; constructor <;> nlinarith
+      · rw [uIcc_of_ge h]; constructor <;> nlinarith
+    · show o + (q - o) * φ z - (o + (q - o) * φ y) ≤ 1 / 2 * dist z y
+      have e : o + (q - o) * φ z - (o + (q - o) * φ y) = (q - o) * (φ z - φ y) := by ring
+      rw [e, NNReal.dist_eq]
+      calc _ ≤ |q - o| * |φ z - φ y| := (le_abs_self _).trans (abs_mul _ _).le
+        _ ≤ (|t - o| + |s - o|) * (D * ρ⁻¹ * |(z : ℝ) - y|) := mul_le_mul big (lip z y) (abs_nonneg _) (by positivity)
+        _ = (|t - o| + |s - o|) * D * ρ⁻¹ * |(z : ℝ) - y| := by ring
+        _ ≤ 1 / 2 * |(z : ℝ) - y| := by
+          refine mul_le_mul_of_nonneg_right ?_ (abs_nonneg _)
+          rw [← div_eq_mul_inv, div_le_iff₀ ρ0]
+          linarith
+    · have hz : (z : ℝ) ∉ Metric.closedBall (0 : ℝ) (2 * ρ) := fun h => hz (Or.inl h)
+      rw [mem_closedBall_zero_iff, not_le] at hz
+      show o + (q - o) * Soft.disc 1 (ρ⁻¹ • (z : ℝ)) = o
+      rw [Soft.disc_zero zero_le_one, mul_zero, add_zero]
+      rw [norm_smul, Real.norm_eq_abs ρ⁻¹, abs_of_pos (inv_pos.mpr ρ0), ← div_eq_inv_mul, le_div_iff₀ ρ0]
+      linarith
+  obtain ⟨r, hr⟩ := make t ht (by linarith [abs_nonneg (s - o)])
+  obtain ⟨u, hu⟩ := make s hs (by linarith [abs_nonneg (t - o)])
+  have one : φ x = 1 := by
+    refine Soft.disc_one ?_
+    rw [norm_smul, Real.norm_eq_abs ρ⁻¹, abs_of_pos (inv_pos.mpr ρ0), ← div_eq_inv_mul, div_le_one ρ0, Real.norm_of_nonneg x0]
+    have : 0 ≤ 2 * (|t - o| + |s - o|) * D := by positivity
+    linarith
+  refine ⟨r, u, by rw [hr, one]; ring, by rw [hu, one]; ring, fun y => ?_⟩
+  rw [hr, hu]
+  have : 0 ≤ φ y := Soft.disc_nonneg
+  nlinarith
+
 section world
 variable {J : Type*} [NormedAddCommGroup J] [InnerProductSpace ℂ J] {R Q : Type*}
 
@@ -172,10 +225,31 @@ theorem only [Nontrivial J] (l : Waves I m see see' see'' σ ask push lapse) (oI
     ∃ θ : Even.Event I ℝ≥0 ≃ₜ M, (∀ p q, p ≤ q ↔ θ p ≤ θ q) ∧ ∀ T p, p ∈ Even.upto T.1 ↔ θ p ∈ P T :=
   Ripples.only smooth (fine oI cI ho) l oI cI ho w e way a n
 
+/-- **The clocks themselves come out, too.** Take any other account by times and distances with their light. On every occasion it gives every place `r` a time `T' T r`, and the questions `push χ` ask for the value of the wave there, with the same weights `χ` on the places. Then its times are the times that the clocks of the geometry show, up to one common shift. -/
+theorem times [Nontrivial J] (l : Waves I m see see' see'' σ ask push lapse) (oI : IsOpen I) (cI : I.OrdConnected) (ho : o ∈ I) (w : Kicks.Weyl W σ) (e : Vacuum.Rest W μ Ω)
+    (way : ∀ T U : Moment I o Round, (∀ x, T.1.1 x ≤ U.1.1 x) → ∃ c : ℝ → Moment I o Round, c 0 = T ∧ c 1 = U ∧ ∀ s, ∃ v v' : K → V, Vacuum.Carries v v' σ μ (fun q t => ask (c t) q) s)
+    {I' : Set ℝ} {o' : ℝ} (oI' : IsOpen I') (cI' : I'.OrdConnected) (ho' : o' ∈ I') {T' : Moment I o Round → Even.Cut I' o' ℝ≥0} (acc : Drawn.Account (field W ask) fun T => Even.upto (T' T)) (f : Even.Fine T')
+    {see₂ : K → ℝ × ℝ≥0 → ℝ} (along : ∀ h T, Continuous fun x => see₂ h ((T' T).1 x, x)) (pair : ∀ T χ h, σ (ask T (push χ)) h = ∫ x, see₂ h ((T' T).1 x, x) * χ.1 x ∂m)
+    (tells : ∀ x, ∀ t ∈ I', ∀ s ∈ I', (∀ h, see₂ h (t, x) = see₂ h (s, x)) → t = s) :
+    ∃ τ, ∀ T r, (T' T).1 r = T.1.1 r + τ := by
+  have first := Ripples.account smooth (fine oI cI ho) l oI cI ho w e way
+  have conn : PreconnectedSpace ℝ≥0 := Subtype.preconnectedSpace (convex_Ici (0 : ℝ)).isPreconnected
+  have far : ∀ (x : ℝ≥0) (d : ℝ), 0 < d → ∃ y, dist x y = d := fun x d hd => ⟨x + ⟨d, hd.le⟩, by
+    rw [NNReal.dist_eq, NNReal.coe_add, NNReal.coe_mk, sub_add_cancel_left, abs_neg, abs_of_pos hd]⟩
+  exact Tally.shift far (T := fun T : Moment I o Round => T.1) oI cI ho oI' cI' ho'
+    { same := fun h T => alike smooth (l.along h T).1 (along h T) fun χ => (l.pair T χ h).symm.trans (pair T χ h)
+      tells := fun x t ht s hs h => apart l x ht hs h
+      tells' := tells
+      order := fun T U => Even.nowhere.symm.trans (((first.order T U).symm.trans (acc.order T U)).trans Even.nowhere)
+      fine := fine oI cI ho
+      fine' := f
+      two := fun x t ht s hs h => two cI ho x ht hs h }
+
 #print axioms constraints
 #print axioms smooth
 #print axioms fine
 #print axioms answer
 #print axioms seen
 #print axioms only
+#print axioms times
 end Cylinder
