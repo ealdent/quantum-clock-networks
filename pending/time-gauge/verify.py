@@ -297,7 +297,7 @@ EXPECTED = {
     "questions/Bare.lean": 8,
     "questions/Levels.lean": 5,
     "questions/Suffices.lean": 11,
-    "questions/Returns.lean": 5,
+    "questions/Returns.lean": 7,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {

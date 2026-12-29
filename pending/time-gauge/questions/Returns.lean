@@ -1,7 +1,7 @@
 import Untold
 import Kasner
 
-/- The other side. If the states with sharp energy make up the whole universe, every question comes back again and again as close as one likes to what it was. Then no time fits the bare set of questions. -/
+/- The other side. If every state comes back again and again, as close as one likes to what it was, so does every question. Then no time fits the bare set of questions. -/
 namespace Returns
 open Typical Untold Filter
 open scoped InnerProductSpace Topology
@@ -63,17 +63,15 @@ theorem limit {φ : ℝ → X} (h : ∀ ε > 0, ∃ χ : ℝ → X, Back χ ∧ 
   have a' := norm_add_le (φ t - χ t) (χ t - χ s)
   linarith [c t, c s]
 
-/-- An oscillation comes back. -/
-theorem phase (l : ℝ) : Back fun t : ℝ => Kasner.phase (t * l) := fun ε e => by
-  have tb : TotallyBounded (Set.range fun t : ℝ => Kasner.phase (t * l)) :=
-    (isCompact_closedBall (0 : ℂ) 1).totallyBounded.subset (by rintro _ ⟨t, rfl⟩; rw [mem_closedBall_zero_iff, Kasner.phase_norm])
+/-- With finitely many dimensions everything that stays bounded comes back. -/
+theorem bounded [ProperSpace X] {φ : ℝ → X} {C : ℝ} (h : ∀ t, ‖φ t‖ ≤ C) : Back φ := fun ε e => by
+  have tb : TotallyBounded (Set.range φ) := (isCompact_closedBall (0 : X) C).totallyBounded.subset (by rintro _ ⟨t, rfl⟩; rw [mem_closedBall_zero_iff]; exact h t)
   obtain ⟨T, sub, fin, cov⟩ := Metric.finite_approx_of_totallyBounded tb ε e
-  have pre : ∀ x ∈ T, ∃ t : ℝ, Kasner.phase (t * l) = x := fun x hx => sub hx
+  have pre : ∀ x ∈ T, ∃ t : ℝ, φ t = x := fun x hx => sub hx
   choose! g hg using pre
   refine ⟨fin.toFinset.image g, fun t => ?_⟩
   obtain ⟨x, hx, hd⟩ := Set.mem_iUnion₂.mp (cov ⟨t, rfl⟩)
   refine ⟨g x, Finset.mem_image_of_mem g (fin.mem_toFinset.mpr hx), ?_⟩
-  beta_reduce
   rw [hg x hx, ← dist_eq_norm]
   exact hd
 
@@ -103,7 +101,7 @@ theorem state (full : Dense (Submodule.span ℂ {x | Sharp V x} : Set J)) (x : J
     induction hy using Submodule.span_induction with
     | mem y h =>
       obtain ⟨l, hl⟩ := h
-      refine both (phase l) (const (0 : J)) (C := ‖y‖) fun s t => ?_
+      refine both (bounded (φ := fun t : ℝ => Kasner.phase (t * l)) fun t => (Kasner.phase_norm _).le) (const (0 : J)) (C := ‖y‖) fun s t => ?_
       rw [hl, hl, ← sub_smul, norm_smul, sub_self, norm_zero, add_zero, mul_comm]
     | zero => simpa using const (0 : J)
     | add y z _ _ a b => exact both a b (C := 1) fun s t => by rw [map_add, map_add, one_mul, add_sub_add_comm]; exact norm_add_le _ _
@@ -112,14 +110,14 @@ theorem state (full : Dense (Submodule.span ℂ {x | Sharp V x} : Set J)) (x : J
   obtain ⟨y, hy, d⟩ := Metric.mem_closure_iff.mp (full x) ε e
   exact ⟨_, sp y hy, fun t => by rw [← map_sub, (V t).norm_map, ← dist_eq_norm]; exact d.le⟩
 
-/-- **If the states with sharp energy make up the universe, the bare set of questions has no time.** Take any question with finitely many "yes" states. Whatever time `t'` one gives to the questions that the symmetry makes of it, it does not
-    fit the differences between them. -/
-theorem none (w : World V ι U H ψ) (full : Dense (Submodule.span ℂ {x | Sharp V x} : Set J)) (c : Fin k → D) {R : Type*} {t : R → ℝ} (bij : Function.Bijective t) (κ : ℝ) (t' : R → ℝ) :
+/-- **If every state comes back, the bare set of questions has no time.** Take any question with finitely many "yes" states. Whatever time `t'` one gives to the questions that the symmetry makes of it, it does not fit the differences between
+    them. -/
+theorem none (w : World V ι U H ψ) (back : ∀ x, Back fun t => V t x) (c : Fin k → D) {R : Type*} {t : R → ℝ} (bij : Function.Bijective t) (κ : ℝ) (t' : R → ℝ) :
     ¬Pace.Fits (fun a b => ‖asked V ι c (t a) - asked V ι c (t b)‖) κ t' := by
   refine no_time (E := asked V ι c) ?_ bij κ t'
   obtain ⟨m, b, n, -, -, p⟩ := parts w c
   rw [funext p]
-  refine sum _ fun i => both (state full (ι (b i))) (const (0 : J)) (C := 2) fun s r => ?_
+  refine sum _ fun i => both (back (ι (b i))) (const (0 : J)) (C := 2) fun s r => ?_
   rw [sub_self, norm_zero, add_zero]
   have no : ∀ t, ‖V t (ι (b i))‖ = 1 := fun t => by rw [(V t).norm_map, ι.norm_map, n]
   have sw : ∀ u v : J, ‖swap u v‖ ≤ ‖u‖ * ‖v‖ := fun u v => ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun z => by
@@ -138,9 +136,21 @@ theorem none (w : World V ι U H ψ) (full : Dense (Submodule.span ℂ {x | Shar
   rw [no, one_mul] at a₂
   linarith
 
+/-- This is so if the states with sharp energy make up the universe. -/
+theorem sharp (w : World V ι U H ψ) (full : Dense (Submodule.span ℂ {x | Sharp V x} : Set J)) (c : Fin k → D) {R : Type*} {t : R → ℝ} (bij : Function.Bijective t) (κ : ℝ) (t' : R → ℝ) :
+    ¬Pace.Fits (fun a b => ‖asked V ι c (t a) - asked V ι c (t b)‖) κ t' := none w (state full) c bij κ t'
+
+/-- And it is so if the universe has finitely many states. -/
+theorem finite [FiniteDimensional ℂ J] (w : World V ι U H ψ) (c : Fin k → D) {R : Type*} {t : R → ℝ} (bij : Function.Bijective t) (κ : ℝ) (t' : R → ℝ) :
+    ¬Pace.Fits (fun a b => ‖asked V ι c (t a) - asked V ι c (t b)‖) κ t' :=
+  have : ProperSpace J := FiniteDimensional.proper ℂ J
+  none w (fun x => bounded fun t => ((V t).norm_map x).le) c bij κ t'
+
 #print axioms both
-#print axioms phase
+#print axioms bounded
 #print axioms no_time
 #print axioms state
 #print axioms none
+#print axioms sharp
+#print axioms finite
 end Returns
