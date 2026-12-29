@@ -242,7 +242,7 @@ EXPECTED = {
     "questions/Ruler.lean": 5,
     "questions/Needed.lean": 2,
     "questions/Arises.lean": 3,
-    "questions/Possible.lean": 2,
+    "questions/Allowed.lean": 2,
     "questions/Again.lean": 3,
     "questions/InStep.lean": 3,
     "questions/Disturbed.lean": 4,
@@ -433,18 +433,18 @@ IMPORTS = {
     "questions/Solutions.lean": ("questions/Overlap.lean",),
     "direct/Root.lean": ("direct/Sinks.lean", "unlimited/Budget.lean"),
     "questions/Division.lean": ("questions/Overlap.lean",),
-    "questions/Moved.lean": ("questions/Overlap.lean", "questions/Division.lean"),
-    "questions/Built.lean": ("questions/Overlap.lean", "questions/Division.lean"),
+    "questions/Moved.lean": ("questions/Division.lean",),
+    "questions/Built.lean": ("questions/Division.lean",),
     "questions/Needed.lean": ("questions/Overlap.lean",),
-    "questions/Arises.lean": ("questions/Overlap.lean", "questions/Division.lean", "questions/Built.lean", "questions/Moved.lean", "questions/Ruler.lean"),
-    "questions/Possible.lean": ("questions/Overlap.lean", "questions/Division.lean", "questions/Built.lean", "questions/Moved.lean", "questions/Ruler.lean", "questions/Arises.lean"),
-    "questions/Again.lean": ("questions/Overlap.lean", "questions/Division.lean", "questions/Built.lean", "questions/Moved.lean", "questions/Ruler.lean", "questions/Arises.lean"),
-    "questions/InStep.lean": ("questions/Overlap.lean", "questions/Division.lean", "questions/Built.lean", "questions/Moved.lean", "questions/Ruler.lean", "questions/Arises.lean"),
-    "questions/Disturbed.lean": ("questions/Overlap.lean", "questions/Price.lean"),
-    "questions/Factor.lean": ("questions/Overlap.lean", "questions/Division.lean", "questions/Moved.lean"),
-    "questions/Blurred.lean": ("questions/Overlap.lean", "questions/Linked.lean"),
-    "questions/Carrier.lean": ("questions/Overlap.lean", "questions/Linked.lean", "questions/Blurred.lean"),
-    "questions/Volume.lean": ("questions/Overlap.lean", "questions/Linked.lean", "questions/Blurred.lean", "questions/Carrier.lean", "direct/Abating.lean", "direct/Together.lean"),
+    "questions/Arises.lean": ("questions/Built.lean", "questions/Moved.lean", "questions/Ruler.lean"),
+    "questions/Allowed.lean": ("questions/Arises.lean",),
+    "questions/Again.lean": ("questions/Arises.lean",),
+    "questions/InStep.lean": ("questions/Arises.lean",),
+    "questions/Disturbed.lean": ("questions/Price.lean",),
+    "questions/Factor.lean": ("questions/Moved.lean",),
+    "questions/Blurred.lean": ("questions/Linked.lean",),
+    "questions/Carrier.lean": ("questions/Blurred.lean",),
+    "questions/Volume.lean": ("questions/Carrier.lean", "direct/Together.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -455,7 +455,8 @@ TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check
          "divisions/check.py", "own/check.py", "many/check.py", "waves/check.py")
 FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuild/numerics.py",
           "own/numerics.py", "many/numerics.py", "waves/numerics.py", "waves/closed.py", "endless/numerics.py",
-          "forever/numerics.py", "late/check.py", "late/orders.py", "late/ties.py", "capped/numerics.py", "unlimited/numerics.py")
+          "forever/numerics.py", "late/check.py", "late/orders.py", "late/ties.py", "capped/numerics.py", "unlimited/numerics.py",
+          "direct/numerics.py", "questions/check.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
 LEAN = which(os.environ.get("LEAN", "lean"))

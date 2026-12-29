@@ -2,7 +2,7 @@ import Arises
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /- All conditions can hold together, with a rest that changes in any way that a law without a preferred time allows. -/
-namespace Possible
+namespace Allowed
 open Overlap Division Built Arises
 
 variable {S : Type*} [AddCommGroup S] [Module ℂ S]
@@ -77,4 +77,4 @@ theorem possible [Nontrivial S] (w : Multiplicative ℝ →* (S ≃ₗ[ℂ] S)) 
 
 #print axioms fits
 #print axioms possible
-end Possible
+end Allowed
