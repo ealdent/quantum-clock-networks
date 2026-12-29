@@ -705,6 +705,15 @@ EXPECTED = {
     "gravity/HJMiniMixed.lean": 2,
     "gravity/HJMiniBalancedKinetic.lean": 5,
     "gravity/HJMiniReduction.lean": 4,
+    "gravity/GraphOrder.lean": 4,
+    "gravity/GraphPrincipal.lean": 6,
+    "gravity/GraphSymbol.lean": 6,
+    "gravity/GraphPair.lean": 4,
+    "gravity/GraphExtract.lean": 6,
+    "gravity/GraphCollapse.lean": 7,
+    "gravity/GraphCriterion.lean": 6,
+    "gravity/GraphFinite.lean": 6,
+    "gravity/GraphAdjoint.lean": 6,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1332,6 +1341,15 @@ IMPORTS = {
     "gravity/HJMiniMixed.lean": ("gravity/HJMiniLongitudinal.lean",),
     "gravity/HJMiniBalancedKinetic.lean": ("gravity/HJMiniBalanced.lean", "gravity/HJMiniMixed.lean"),
     "gravity/HJMiniReduction.lean": ("gravity/HJMiniBalancedKinetic.lean",),
+    "gravity/GraphOrder.lean": ("gravity/ADMVolume.lean",),
+    "gravity/GraphPrincipal.lean": ("gravity/GraphOrder.lean", "gravity/ADMVolumeSymbol.lean"),
+    "gravity/GraphSymbol.lean": ("gravity/GraphPrincipal.lean", "gravity/HJCounterterm.lean"),
+    "gravity/GraphPair.lean": ("gravity/GraphSymbol.lean",),
+    "gravity/GraphExtract.lean": ("gravity/GraphPair.lean",),
+    "gravity/GraphCollapse.lean": ("gravity/GraphExtract.lean", "gravity/ADMLocalLapse.lean"),
+    "gravity/GraphCriterion.lean": ("gravity/GraphCollapse.lean", "gravity/DustKernel.lean"),
+    "gravity/GraphFinite.lean": ("gravity/GraphCriterion.lean", "gravity/ADMLinearLapse.lean"),
+    "gravity/GraphAdjoint.lean": ("gravity/GraphFinite.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
