@@ -252,11 +252,37 @@ theorem reach (c : Sails a P W S d ζ) (eW : ∀ x, Ŵ x = W (swell a x)) {V : �
     ∃ x : Dom V, ins V x = j (fitted a (sail c.phase.continuous d ζ g t)) ∧ gen V x = j (fitted a (lawed c h t)) :=
   e.gen (f := fitted a (sail c.phase.continuous d ζ g t)) (g := fitted a (lawed c h t)) (fit_smooth a (sail_smooth c.phase h t)) fun x => (fit_flux a c.factor eW (sail_smooth c.phase h t) x).symm
 
+/-- **The motion `V` nearly follows the path.** The states of the path, as states of the universe by way of `Φ`, are ones on which the energy operator is defined, and it does to them what the constraint says, but for something that has a finite sum. -/
+def Reach (c : Sails a P W S d ζ) (V : ℝ → J →ₗᵢ[ℂ] J) (Φ : State (volume : Measure (I ⊕ K → ℝ)) →ₗᵢ[ℂ] J) : Prop :=
+  ∀ (g : State (volume : Measure (I → ℝ))) (h : ContDiff ℝ 2 g), ∃ (u : ℝ → Dom V) (T B : ℝ), 0 ≤ B ∧ (∀ t, ins V (u t) = Φ (sail c.phase.continuous d ζ g t)) ∧ ∀ t, T ≤ t → ‖gen V (u t) - Φ (lawed c h t)‖ ≤ B / t ^ 2
+
+/-- For one energy operator of the constraint itself there is nothing else. -/
+theorem reaches (c : Sails a P W S d ζ) (eW : ∀ x, Ŵ x = W (swell a x)) {V : ℝ → J →ₗᵢ[ℂ] J} (e : Energy j (flux (all a P) Ŵ) V) : Reach c V (j.comp (fitted a)) := fun g h => by
+  choose u hu Hu using reach c eW e h
+  exact ⟨u, 0, 0, le_rfl, hu, fun t _ => by
+    show ‖_ - j (fitted a (lawed c h t))‖ ≤ _
+    rw [Hu, sub_self, norm_zero, zero_div]⟩
+
+variable {V : ℝ → J →ₗᵢ[ℂ] J} {Φ : State (volume : Measure (I ⊕ K → ℝ)) →ₗᵢ[ℂ] J}
+
 /-- **Some state never comes back**, whatever the energy operator. -/
-theorem away (c : Sails a P W S d ζ) (eW : ∀ x, Ŵ x = W (swell a x)) {V : ℝ → J →ₗᵢ[ℂ] J} (e : Energy j (flux (all a P) Ŵ) V) {ψ : Dom V →ₗ[ℂ] ℂ} (still : ∀ t x, ψ (move V e.add t x) = ψ x) : ∃ x : Dom V, Away V (ins V) x := by
+theorem away (c : Sails a P W S d ζ) (re : Reach c V Φ) {U : ℝ → Dom V → Dom V} {ψ : Dom V →ₗ[ℂ] ℂ} (wo : World V (ins V) U (gen V) ψ) : ∃ x : Dom V, Away V (ins V) x := by
   obtain ⟨g, gs, g0, -⟩ := Origin.bump (0 : I → ℝ) one_pos
   have g1 : ContDiff ℝ 1 g := gs.of_le one_le_two
-  obtain ⟨T, B, T1, B0, fa⟩ := finite c gs
+  obtain ⟨T₁, B₁, T1, B₁0, fa'⟩ := finite c gs
+  obtain ⟨u, T₂, B₂, B₂0, hu, Hu⟩ := re g gs
+  obtain ⟨T, hT⟩ : ∃ T, T = max T₁ T₂ := ⟨_, rfl⟩
+  obtain ⟨B, hB⟩ : ∃ B, B = B₁ + B₂ := ⟨_, rfl⟩
+  have B0 : 0 ≤ B := by rw [hB]; positivity
+  let v : ℝ → State (volume : Measure (I ⊕ K → ℝ)) := fun t => drift c.phase.continuous d ζ g g1 t + ebb c.phase.continuous d ζ g t
+  have fa : ∀ t, T ≤ t → ‖Φ (v t) + Complex.I • gen V (u t)‖ ≤ B / t ^ 2 := fun t ht => by
+    rw [hT] at ht
+    have e : Φ (v t) + Complex.I • gen V (u t) = Φ (v t + Complex.I • lawed c gs t) + Complex.I • (gen V (u t) - Φ (lawed c gs t)) := by
+      rw [map_add Φ (v t), map_smul, smul_sub]; abel
+    rw [e, hB, add_div]
+    refine (norm_add_le _ _).trans (add_le_add ?_ ?_)
+    · rw [Φ.norm_map]; exact (fa' t ((le_max_left _ _).trans ht)).1
+    · rw [norm_smul, Complex.norm_I, one_mul]; exact Hu t ((le_max_right _ _).trans ht)
   obtain ⟨r, r0, hr⟩ := far g
   obtain ⟨ρ, hρ⟩ : ∃ ρ, ρ = ‖g‖ * ‖calm ζ 1‖ := ⟨_, rfl⟩
   have ρ0 : 0 < ρ := by rw [hρ]; exact mul_pos (norm_pos_iff.mpr g0) (calm_pos ζ)
@@ -268,24 +294,20 @@ theorem away (c : Sails a P W S d ζ) (eW : ∀ x, Ŵ x = W (swell a x)) {V : �
     rw [div_le_iff₀ t1]
     rw [div_le_iff₀ ρ0] at h₃
     linarith
-  choose u hu Hu using reach c eW e gs
-  let F := fitted (I := I) a
-  let v : ℝ → State (volume : Measure (I ⊕ K → ℝ)) := fun t => drift c.phase.continuous d ζ g g1 t + ebb c.phase.continuous d ζ g t
   have D0 : 0 < ‖d‖ := norm_pos_iff.mpr c.moves
-  refine ⟨u t₀, Escapes.away (world e.none e.add e.cont still) (u := u) (v := fun t => j (F (v t))) (t₀ := t₀) (T := t₀ + (2 * r + 1) / ‖d‖) (r := ρ / 2) (δ := ρ / 2) (b := fun t => B / t₀ - B / t) (b' := fun t => B / t ^ 2) (fun t ht => ?_) (by simp) (fun t ht => ?_) (fun t ht => ?_) (fun t ht => ?_) (half_pos ρ0) fun t ht => ?_⟩
-  · rw [show (fun t => ins V (u t)) = fun t => (j.comp F) (sail c.phase.continuous d ζ g t) from funext hu]
-    exact ((j.comp F).toContinuousLinearMap.restrictScalars ℝ).hasFDerivAt.comp_hasDerivAt t (sail_path c.phase gs (by linarith))
+  refine ⟨u t₀, Escapes.away wo (u := u) (v := fun t => Φ (v t)) (t₀ := t₀) (T := t₀ + (2 * r + 1) / ‖d‖) (r := ρ / 2) (δ := ρ / 2) (b := fun t => B / t₀ - B / t) (b' := fun t => B / t ^ 2) (fun t ht => ?_) (by simp) (fun t ht => ?_) (fun t ht => ?_) (fun t ht => ?_) (half_pos ρ0) fun t ht => ?_⟩
+  · rw [show (fun t => ins V (u t)) = fun t => Φ (sail c.phase.continuous d ζ g t) from funext hu]
+    exact (Φ.toContinuousLinearMap.restrictScalars ℝ).hasFDerivAt.comp_hasDerivAt t (sail_path c.phase gs (by linarith))
   · have tp : 0 < t := t1.trans_le ht
     have := ((hasDerivAt_inv tp.ne').const_mul B).const_sub (B / t₀)
     refine (this.congr_deriv ?_).congr_of_eventuallyEq (Eventually.of_forall fun s => by simp [div_eq_mul_inv])
     field_simp
-  · rw [Hu, ← map_smul, ← map_smul, ← map_add, ← map_add, j.norm_map, LinearIsometry.norm_map]
-    exact (fa t (h₁.trans ht)).1
+  · exact fa t (h₁.trans ht)
   · have : 0 ≤ B / t := div_nonneg B0 (t1.trans_le ht).le
     show B / t₀ - B / t ≤ _; linarith
   · have q0 : 0 ≤ (2 * r + 1) / ‖d‖ := by positivity
     have tt : t₀ ≤ t := by linarith
-    rw [← (ins V).norm_map, map_sub, hu, hu, ← map_sub, ← (fitted a).map_sub, j.norm_map, LinearIsometry.norm_map]
+    rw [← (ins V).norm_map, map_sub, hu, hu, ← map_sub, Φ.norm_map]
     have o : ⟪sail c.phase.continuous d ζ g t, sail c.phase.continuous d ζ g t₀⟫_ℂ = 0 := by
       rw [inner_eq]
       refine integral_eq_zero_of_ae (Eventually.of_forall fun y => ?_)
@@ -308,9 +330,14 @@ theorem away (c : Sails a P W S d ζ) (eW : ∀ x, Ŵ x = W (swell a x)) {V : �
     nlinarith [norm_nonneg (sail c.phase.continuous d ζ g t - sail c.phase.continuous d ζ g t₀), big t, sq_nonneg ‖sail c.phase.continuous d ζ g t₀‖]
 
 /-- **The constraint nearly holds** in some states of finite length, as nearly as one likes. -/
-theorem null (c : Sails a P W S d ζ) (eW : ∀ x, Ŵ x = W (swell a x)) {V : ℝ → J →ₗᵢ[ℂ] J} (e : Energy j (flux (all a P) Ŵ) V) {ε : ℝ} (ε0 : 0 < ε) : ∃ x : Dom V, ‖x‖ = 1 ∧ ‖gen V x‖ ≤ ε := by
+theorem null (c : Sails a P W S d ζ) (re : Reach c V Φ) {ε : ℝ} (ε0 : 0 < ε) : ∃ x : Dom V, ‖x‖ = 1 ∧ ‖gen V x‖ ≤ ε := by
   obtain ⟨w, ws, N0, sl⟩ := slow d (half_pos ε0)
-  obtain ⟨T, B, T1, B0, fa⟩ := finite c ws
+  obtain ⟨T₁, B₁, T1, B₁0, fa'⟩ := finite c ws
+  obtain ⟨u, T₂, B₂, B₂0, hu, Hu⟩ := re w ws
+  obtain ⟨T, hT⟩ : ∃ T, T = max T₁ T₂ := ⟨_, rfl⟩
+  obtain ⟨B, hB'⟩ : ∃ B, B = B₁ + B₂ := ⟨_, rfl⟩
+  have T1 : 1 ≤ T := by rw [hT]; exact T1.trans (le_max_left _ _)
+  have B0 : 0 ≤ B := by rw [hB']; positivity
   obtain ⟨ρ, hρ⟩ : ∃ ρ, ρ = ‖w‖ * ‖calm ζ 1‖ := ⟨_, rfl⟩
   have ρ0 : 0 < ρ := by rw [hρ]; exact mul_pos N0 (calm_pos ζ)
   have p0 : 0 < ε / 2 * ρ := by positivity
@@ -325,28 +352,32 @@ theorem null (c : Sails a P W S d ζ) (eW : ∀ x, Ŵ x = W (swell a x)) {V : �
     have : ε / 2 * ρ ≤ ε / 2 * N := mul_le_mul_of_nonneg_left big (by linarith)
     have := mul_le_mul_of_nonneg_right this (by positivity : 0 ≤ t ^ 2)
     nlinarith [mul_nonneg p0.le (mul_nonneg (by linarith : 0 ≤ t) (by linarith : 0 ≤ t - 1))]
-  obtain ⟨f₁, f₂⟩ := fa t tT
+  obtain ⟨f₁, f₂⟩ := fa' t ((le_max_left _ _).trans (hT ▸ tT))
+  have f₃ := Hu t ((le_max_right _ _).trans (hT ▸ tT))
+  have le₁ : B₁ / t ^ 2 + B₂ / t ^ 2 = B / t ^ 2 := by rw [hB', add_div]
+  have p₁ : 0 ≤ B₂ / t ^ 2 := by positivity
   have hd : ‖drift c.phase.continuous d ζ w (ws.of_le one_le_two) t‖ ≤ ε / 2 * N := by
     refine (drift_norm _ _ _ _).trans ?_
     rw [hN, sail_norm, ← mul_assoc]
     exact mul_le_mul_of_nonneg_right sl (norm_nonneg _)
-  have hn : ‖lawed c ws t‖ ≤ ε * N := by
+  have hn : ‖gen V (u t)‖ ≤ ε * N := by
+    have q' := norm_add_le (gen V (u t) - Φ (lawed c ws t)) (Φ (lawed c ws t))
+    rw [sub_add_cancel, Φ.norm_map] at q'
     have q := norm_sub_le (drift c.phase.continuous d ζ w (ws.of_le one_le_two) t + ebb c.phase.continuous d ζ w t + Complex.I • lawed c ws t) (drift c.phase.continuous d ζ w (ws.of_le one_le_two) t + ebb c.phase.continuous d ζ w t)
     rw [add_sub_cancel_left, norm_smul, Complex.norm_I, one_mul] at q
     linarith [norm_add_le (drift c.phase.continuous d ζ w (ws.of_le one_le_two) t) (ebb c.phase.continuous d ζ w t)]
-  obtain ⟨x, hx, Hx⟩ := reach c eW e ws t
-  have nx : ‖x‖ = N := by rw [← (ins V).norm_map, hx, j.norm_map, LinearIsometry.norm_map, hN]
-  refine ⟨((N⁻¹ : ℝ) : ℂ) • x, ?_, ?_⟩
+  have nx : ‖u t‖ = N := by rw [← (ins V).norm_map, hu, Φ.norm_map, hN]
+  refine ⟨((N⁻¹ : ℝ) : ℂ) • u t, ?_, ?_⟩
   · rw [norm_smul, nx, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr N0'), inv_mul_cancel₀ N0'.ne']
-  · rw [map_smul, norm_smul, Hx, j.norm_map, LinearIsometry.norm_map, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr N0'), inv_mul_le_iff₀ N0', mul_comm N]
+  · rw [map_smul, norm_smul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr N0'), inv_mul_le_iff₀ N0', mul_comm N]
     exact hn
 
 /-- **Time with heavy fields**, for every constraint that carries such a state along. -/
 theorem sails [CompleteSpace J] (dense : DenseRange j) (c : Sails a P W S d ζ) (eW : ∀ x, Ŵ x = W (swell a x)) : Emerges j (flux (all a P) Ŵ) := by
   have cW : Continuous Ŵ := by rw [show Ŵ = fun x => W (swell a x) from funext eW]; exact c.cont.comp (swell_cont a)
-  refine Founded.emerges dense (fluxed (all_smooth a c.factor) cW) (fluxed_at _ cW) (fluxed_swap (all_even a c.even) _ cW) flux_mirror (fun V e => ?_) fun _ e _ ε0 => null c eW e ε0
-  obtain ⟨ψ, -, still⟩ := unchanging e.none e.add e.cont fun _ ε0 => null c eW e ε0
-  exact away c eW e still
+  refine Founded.emerges dense (fluxed (all_smooth a c.factor) cW) (fluxed_at _ cW) (fluxed_swap (all_even a c.even) _ cW) flux_mirror (fun V e => ?_) fun _ e _ ε0 => null c (reaches c eW e) ε0
+  obtain ⟨ψ, -, still⟩ := unchanging e.none e.add e.cont fun _ ε0 => null c (reaches c eW e) ε0
+  exact away c (reaches c eW e) (world e.none e.add e.cont still)
 
 #print axioms finite
 #print axioms away

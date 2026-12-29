@@ -71,46 +71,56 @@ theorem Energy.all {V : ℝ → J →ₗᵢ[ℂ] J} (e : Energy j A V) : DenseRa
 
 variable [CompleteSpace J]
 
-include dense hB in
-/-- **There is an energy operator** for every constraint that is symmetric and real on smooth states. -/
-theorem exists_energy (sym : ∀ f g, ⟪B f, g.1⟫_ℂ = ⟪f.1, B g⟫_ℂ) (real : ∀ f x, A (fun x => conj (f x)) x = conj (A f x)) : ∃ V, Energy j A V := by
+/-- **There is an energy operator** for every symmetric operator `B` on a part `C` of the states that is everywhere, when there is a mirror image `M` that goes along with it. -/
+theorem exists_motion {P : Type*} [NormedAddCommGroup P] [InnerProductSpace ℂ P] {j : P →ₗᵢ[ℂ] J} (dense : DenseRange j) {C : Submodule ℂ P} (fills : Dense (C : Set P)) (B : C →ₗ[ℂ] P) (sym : ∀ f g : C, ⟪B f, (g : P)⟫_ℂ = ⟪(f : P), B g⟫_ℂ)
+    (m : P →ₛₗ[starRingEnd ℂ] P) (mn : ∀ f, ‖m f‖ = ‖f‖) (mm : ∀ f, m (m f) = f) (mem : ∀ f : C, m f ∈ C) (real : ∀ f : C, B ⟨m f, mem f⟩ = m (B f)) :
+    ∃ V : ℝ → J →ₗᵢ[ℂ] J, (∀ x, V 0 x = x) ∧ (∀ s t x, V (s + t) x = V s (V t x)) ∧ (∀ x, Continuous fun t => V t x) ∧ ∀ f : C, HasDerivAt (fun t => V t (j f)) (-Complex.I • j (B f)) 0 := by
   -- The mirror image on all states of the universe.
-  let M : State (volume : Measure (I → ℝ)) →SL[starRingEnd ℂ] J := (j.toLinearMap.comp (mir I)).mkContinuous 1 fun f => by
-    show ‖j (mir I f)‖ ≤ _; rw [j.norm_map, mir_norm, one_mul]
+  let M : P →SL[starRingEnd ℂ] J := (j.toLinearMap.comp m).mkContinuous 1 fun f => by
+    show ‖j (m f)‖ ≤ _; rw [j.norm_map, mn, one_mul]
   let K : J →SL[starRingEnd ℂ] J := M.extend j.toContinuousLinearMap dense j.isometry.isUniformInducing
-  have Kj : ∀ f, K (j f) = j (mir I f) := fun f => ContinuousLinearMap.extend_eq _ _ dense j.isometry.isUniformInducing f
-  have Kn : ∀ x, ‖K x‖ = ‖x‖ := fun x => dense.induction_on (p := fun x => ‖K x‖ = ‖x‖) x (isClosed_eq K.continuous.norm continuous_norm) fun f => by show ‖K (j f)‖ = ‖j f‖; rw [Kj, j.norm_map, j.norm_map, mir_norm]
-  have mm : ∀ f, mir I (mir I f) = f := fun f => ext fun x => Complex.conj_conj _
+  have Kj : ∀ f, K (j f) = j (m f) := fun f => ContinuousLinearMap.extend_eq _ _ dense j.isometry.isUniformInducing f
+  have Kn : ∀ x, ‖K x‖ = ‖x‖ := fun x => dense.induction_on (p := fun x => ‖K x‖ = ‖x‖) x (isClosed_eq K.continuous.norm continuous_norm) fun f => by show ‖K (j f)‖ = ‖j f‖; rw [Kj, j.norm_map, j.norm_map, mn]
   have KK : ∀ x, K (K x) = x := fun x => dense.induction_on (p := fun x => K (K x) = x) x (isClosed_eq (K.continuous.comp K.continuous) continuous_id) fun f => by show K (K (j f)) = j f; rw [Kj, Kj, mm]
-  -- The constraint on the smooth states.
-  let e : smooth I →ₗ[ℂ] J := j.toLinearMap ∘ₗ (smooth I).subtype
+  -- The operator on this part.
+  let e : C →ₗ[ℂ] J := j.toLinearMap ∘ₗ C.subtype
   have ei : Function.Injective e := j.injective.comp Subtype.val_injective
   let E := LinearEquiv.ofInjective e ei
   let H₀ : LinearMap.range e →ₗ[ℂ] J := (j.toLinearMap ∘ₗ B) ∘ₗ E.symm.toLinearMap
-  have hH : ∀ f : smooth I, H₀ ⟨j f.1, f, rfl⟩ = j (B f) := fun f => by
+  have hH : ∀ f : C, H₀ ⟨j f, f, rfl⟩ = j (B f) := fun f => by
     show j (B (E.symm ⟨e f, f, rfl⟩)) = _
     rw [show E.symm ⟨e f, f, rfl⟩ = f from E.symm_apply_apply f]
   have Kmem : ∀ x : LinearMap.range e, K x ∈ LinearMap.range e := by
     rintro ⟨_, f, rfl⟩
-    exact ⟨⟨mirror f.1, mirror_smooth f.2⟩, (Kj f.1).symm⟩
+    exact ⟨⟨m f, mem f⟩, (Kj f).symm⟩
   obtain ⟨V, V0, Va, Vc, d⟩ := exists_group (LinearMap.range e) (by
-      have := fill (I := I) dense
-      exact this.mono (by rintro _ ⟨f, rfl⟩; exact ⟨f, rfl⟩)) H₀ (by
+      have := dense.dense_image j.continuous fills
+      exact this.mono (by rintro _ ⟨f, hf, rfl⟩; exact ⟨⟨f, hf⟩, rfl⟩)) H₀ (by
       rintro ⟨_, f, rfl⟩ ⟨_, g, rfl⟩
-      show ⟪H₀ ⟨j f.1, f, rfl⟩, j g.1⟫_ℂ = ⟪j f.1, H₀ ⟨j g.1, g, rfl⟩⟫_ℂ
+      show ⟪H₀ ⟨j f, f, rfl⟩, j g⟫_ℂ = ⟪j f, H₀ ⟨j g, g, rfl⟩⟫_ℂ
       rw [hH, hH, j.inner_map_map, j.inner_map_map, sym]) K (map_add K) (fun z x => by rw [map_smulₛₗ]) Kn KK Kmem (by
       rintro ⟨_, f, rfl⟩
-      have q : (⟨K (e f), Kmem ⟨e f, f, rfl⟩⟩ : LinearMap.range e) = ⟨j (mirror f.1), ⟨mirror f.1, mirror_smooth f.2⟩, rfl⟩ := Subtype.ext (Kj f.1)
-      show H₀ ⟨K (e f), _⟩ = K (H₀ ⟨j f.1, f, rfl⟩)
-      rw [q, hH, hH ⟨mirror f.1, mirror_smooth f.2⟩, Kj]
-      congr 1
-      refine ext fun x => ?_
-      show B ⟨mirror f.1, _⟩ x = conj (B f x)
-      rw [hB, hB]; exact real f.1 x)
+      have q : (⟨K (e f), Kmem ⟨e f, f, rfl⟩⟩ : LinearMap.range e) = ⟨j (m f), ⟨m f, mem f⟩, rfl⟩ := Subtype.ext (Kj f)
+      show H₀ ⟨K (e f), _⟩ = K (H₀ ⟨j f, f, rfl⟩)
+      rw [q, hH, hH ⟨m f, mem f⟩, Kj, real])
+  refine ⟨V, V0, Va, Vc, fun f => ?_⟩
+  have := d ⟨j f, ⟨f, rfl⟩⟩
+  rwa [hH f] at this
+
+/-- The smooth states are everywhere. -/
+theorem smooth_dense : Dense (smooth I : Set (State (volume : Measure (I → ℝ)))) := by
+  have := fill (I := I) (j := LinearIsometry.id (R := ℂ) (E := State (volume : Measure (I → ℝ)))) denseRange_id
+  exact this.mono (by rintro _ ⟨f, rfl⟩; exact f.2)
+
+include dense hB in
+/-- For every constraint that is symmetric and real on smooth states there is an energy operator. -/
+theorem exists_energy (sym : ∀ f g, ⟪B f, g.1⟫_ℂ = ⟪f.1, B g⟫_ℂ) (real : ∀ f x, A (fun x => conj (f x)) x = conj (A f x)) : ∃ V, Energy j A V := by
+  obtain ⟨V, V0, Va, Vc, d⟩ := exists_motion dense smooth_dense B sym (mir I) mir_norm (fun f => ext fun x => Complex.conj_conj _) (fun f => mirror_smooth f.2) fun f => ext fun x => by
+    show B ⟨mirror f.1, _⟩ x = conj (B f x)
+    rw [hB, hB]; exact real f.1 x
   refine ⟨V, V0, Va, Vc, fun f g fs hg => ?_⟩
-  have := d ⟨j f, ⟨f, fs⟩, rfl⟩
-  rw [hH ⟨f, fs⟩, show B ⟨f, fs⟩ = g from ext fun x => (hB _ x).trans (hg x).symm] at this
-  exact this
+  have := d ⟨f, fs⟩
+  rwa [show B ⟨f, fs⟩ = g from ext fun x => (hB _ x).trans (hg x).symm] at this
 
 include dense hB in
 /-- **What has to be shown.** The constraint is symmetric and real on smooth states, whatever the energy operator some state never comes back, and there are states on which it is as small as one likes. -/

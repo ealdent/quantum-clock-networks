@@ -138,10 +138,24 @@ noncomputable def full (A : Finset I) (a : K → I → ℝ) (Λ : ℝ) (G₁ G�
 
 variable {J : Type*} [NormedAddCommGroup J] [InnerProductSpace ℂ J] [CompleteSpace J] {j : State (volume : Measure (I ⊕ K → ℝ)) →ₗᵢ[ℂ] J}
 
-/-- **Time in a universe with a positive cosmological constant and heavy fields**, in the time of clocks that are carried along with it. The fields may act on each other and on all else, as long as this dies out when the universe grows. Every field may shrink with its own power of the size, and the faster it does, the heavier it has to be.
-    There is an energy operator. Whichever one takes, there are states that never change, and in each of them, almost all questions tell time and law for ever, and they all tell one time. -/
-theorem emerges (dense : DenseRange j) (c : Universe A L p Λ P G₁ G₀ D) {n : ℝ} (n0 : n < 0) (thin : Grows D (up A) n) (a : K → I → ℝ) {m : K → ℝ} (heavy : ∀ k, 4 * p * Λ * gain a k (up A) ^ 2 < m k ^ 2) {Y : (I ⊕ K → ℝ) → ℝ} (cY : Continuous Y) (weak : Weak a A Y) :
-    Emerges j (flux (all a P) (full A a Λ G₁ G₀ D m Y)) := by
+omit [DecidableEq I] [DecidableEq K] in
+theorem full_eq (Λ : ℝ) (G₁ G₀ D : (I → ℝ) → ℝ) (m : K → ℝ) (Y : (I ⊕ K → ℝ) → ℝ) (x : I ⊕ K → ℝ) : full A a Λ G₁ G₀ D m Y x = whole A Λ G₁ G₀ D m (fun y => Y ((turn a).symm y)) (swell a x) := by
+  unfold full Residue.whole
+  show _ = _ + _ + Y ((turn a).symm (swell a x))
+  rw [show (turn a).symm (swell a x) = x from (turn a).symm_apply_apply x, show low (swell a x) = low x from rfl, Finset.mul_sum]
+  congr 2
+  refine Finset.sum_congr rfl fun k _ => ?_
+  show _ = 1 / 2 * (m k ^ 2 * (Real.exp (gain a k (low x)) * x (Sum.inr k)) ^ 2)
+  rw [mul_pow, ← Real.exp_nat_mul]; push_cast; ring
+
+omit [DecidableEq I] [DecidableEq K] in
+theorem full_cont {Λ : ℝ} {m : K → ℝ} (c₁ : Continuous G₁) (c₀ : Continuous G₀) (cD : Continuous D) {Y : (I ⊕ K → ℝ) → ℝ} (cY : Continuous Y) : Continuous (full A a Λ G₁ G₀ D m Y) := by
+  have cE : Continuous (Hubble.energy A Λ G₁ G₀ D) := (((continuous_const.mul (continuous_finset_sum _ fun a _ => Real.continuous_exp.comp (continuous_const.mul (continuous_apply a)))).add c₁).add c₀).add cD
+  exact ((cE.comp low_cont).add (continuous_finset_sum _ fun k _ => (Real.continuous_exp.comp (continuous_const.mul (gain_low a k))).mul ((continuous_const.mul ((continuous_apply _).pow 2)).div_const _))).add cY
+
+/-- **A state is carried along** with the sizes. -/
+theorem carried (c : Universe A L p Λ P G₁ G₀ D) {n : ℝ} (n0 : n < 0) (thin : Grows D (up A) n) (a : K → I → ℝ) {m : K → ℝ} (heavy : ∀ k, 4 * p * Λ * gain a k (up A) ^ 2 < m k ^ 2) {Y : (I ⊕ K → ℝ) → ℝ} (cY : Continuous Y) (weak : Weak a A Y) :
+    ∃ v : ℝ, 0 < v ∧ ∃ (S : (I → ℝ) → ℝ) (ζ : K → ℂ), Sails a P (whole A Λ G₁ G₀ D m fun y => Y ((turn a).symm y)) S (v • up A) ζ := by
   obtain ⟨a₀, h₀⟩ := c.some
   obtain ⟨s, ds⟩ : ∃ s, s = √(Λ / (9 * p)) := ⟨_, rfl⟩
   have s0 : 0 < Λ / (9 * p) := div_pos c.lam (by linarith [c.pos])
@@ -153,7 +167,7 @@ theorem emerges (dense : DenseRange j) (c : Universe A L p Λ P G₁ G₀ D) {n 
     have : b k ^ 2 = 4 * p * Λ * gain a k (up A) ^ 2 := by rw [hb, gain_smul, hs, hv]; ring
     rw [this]; exact heavy k
   have cE : Continuous (Hubble.energy A Λ G₁ G₀ D) := (((continuous_const.mul (continuous_finset_sum _ fun a _ => Real.continuous_exp.comp (continuous_const.mul (continuous_apply a)))).add c.curve.continuous).add c.rest.continuous).add c.cont
-  have sails : Sails a P (whole A Λ G₁ G₀ D m fun y => Y ((turn a).symm y)) (Hubble.wave A G₁ (fun x => G₀ x + hum m b) a₀ s v) (v • up A) (tone m b) :=
+  exact ⟨v, v0, Hubble.wave A G₁ (fun x => G₀ x + hum m b) a₀ s v, tone m b,
     { even := c.even
       factor := c.factor
       cont := ((cE.comp low_cont).add (continuous_const.mul (continuous_finset_sum _ fun k _ => continuous_const.mul ((continuous_apply _).pow 2)))).add (cY.comp (turn a).symm.continuous)
@@ -163,15 +177,14 @@ theorem emerges (dense : DenseRange j) (c : Universe A L p Λ P G₁ G₀ D) {n 
         rw [Pi.smul_apply, up, if_pos h₀, smul_eq_mul, mul_one] at this
         exact v0.ne' this
       pos := tone_pos hm
-      fast := fun g sg cg r => waste_fast a c h₀ hb hm v0 hv hs (weak.fast v0 r) n0 thin sg cg }
-  refine Massive.sails dense sails fun x => ?_
-  unfold full Residue.whole
-  show _ = _ + _ + Y ((turn a).symm (swell a x))
-  rw [show (turn a).symm (swell a x) = x from (turn a).symm_apply_apply x, show low (swell a x) = low x from rfl, Finset.mul_sum]
-  congr 2
-  refine Finset.sum_congr rfl fun k _ => ?_
-  show _ = 1 / 2 * (m k ^ 2 * (Real.exp (gain a k (low x)) * x (Sum.inr k)) ^ 2)
-  rw [mul_pow, ← Real.exp_nat_mul]; push_cast; ring
+      fast := fun g sg cg r => waste_fast a c h₀ hb hm v0 hv hs (weak.fast v0 r) n0 thin sg cg }⟩
+
+/-- **Time in a universe with a positive cosmological constant and heavy fields**, in the time of clocks that are carried along with it. The fields may act on each other and on all else, as long as this dies out when the universe grows. Every field may shrink with its own power of the size, and the faster it does, the heavier it has to be.
+    There is an energy operator. Whichever one takes, there are states that never change, and in each of them, almost all questions tell time and law for ever, and they all tell one time. -/
+theorem emerges (dense : DenseRange j) (c : Universe A L p Λ P G₁ G₀ D) {n : ℝ} (n0 : n < 0) (thin : Grows D (up A) n) (a : K → I → ℝ) {m : K → ℝ} (heavy : ∀ k, 4 * p * Λ * gain a k (up A) ^ 2 < m k ^ 2) {Y : (I ⊕ K → ℝ) → ℝ} (cY : Continuous Y) (weak : Weak a A Y) :
+    Emerges j (flux (all a P) (full A a Λ G₁ G₀ D m Y)) := by
+  obtain ⟨v, _, S, ζ, sails⟩ := carried c n0 thin a heavy cY weak
+  exact Massive.sails dense sails (full_eq Λ G₁ G₀ D m Y)
 
 #print axioms Weak.fast
 #print axioms emerges
