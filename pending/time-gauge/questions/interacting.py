@@ -152,4 +152,87 @@ for g in (0, 0.1, 1, 3):
     print(f"{g:>5} {size(add(back, one(REST), -number)):>8.1e} {freedom(loops, REST):>5} {size(add(law, start, -1)):>8.3f} " + " ".join(f"{e:>10.1e}" for e in errors))
     assert errors[-1] < 1e-2 and errors[-1] < errors[0] / 100
     assert freedom(loops, REST) == (REST ** 2 if g == 0 else 1)
+
+
+def twist(pairs, n):
+    """The matrix X with X a = b X for all pairs (a, b), up to a number, and how far the next best one is from being another solution."""
+    rows = []
+    for a, b in pairs:
+        for i in range(n):
+            for j in range(n):
+                row = [0j] * (n * n)
+                for k in range(n):
+                    row[i * n + k] += a[k][j]
+                    row[k * n + j] -= b[i][k]
+                rows.append(row)
+    m = mul(dagger(rows), rows)
+    # Inverse iteration for the smallest eigenvalue of m, then the same without this direction.
+    found = []
+    for _ in range(2):
+        v = [[gauss()] for _ in range(n * n)]
+        for _ in range(60):
+            for f in found:
+                c = mul(dagger(f), v)[0][0]
+                v = [[x[0] - c * y[0]] for x, y in zip(v, f)]
+            a = [list(row) + w for row, w in zip(add(m, one(n * n), 1e-13), v)]
+            for i in range(n * n):
+                q = max(range(i, n * n), key=lambda r: abs(a[r][i]))
+                a[i], a[q] = a[q], a[i]
+                for r in range(n * n):
+                    if r != i:
+                        f = a[r][i] / a[i][i]
+                        a[r] = [x - f * y for x, y in zip(a[r], a[i])]
+            v = [[a[i][n * n] / a[i][i]] for i in range(n * n)]
+            for _ in range(2):
+                for f in found:
+                    c = mul(dagger(f), v)[0][0]
+                    v = [[x[0] - c * y[0]] for x, y in zip(v, f)]
+            c = size(v)
+            v = [[x[0] / c] for x in v]
+        found.append(v)
+    x = [[found[0][i * n + j][0] * sqrt(n) for j in range(n)] for i in range(n)]
+    return x, size(mul(rows, found[1]))
+
+
+print()
+print("The law found from the matrices of the questions alone, without the energy operator. The questions at t and near t are compared with those at 0 and near 0.")
+print("error: distance from exp(-i t h) up to a number, at t = 1.5. next: how clearly the solution is the only one (0 means that it is not).")
+print("names: how far the state called u at t = 0.5 is from the simple state \"hand at t, rest in u\", and the limit 2 g |interaction| t.")
+print(f"{'g':>5} {'error':>9} {'next':>9} {'names':>9} {'limit':>9}")
+for g in (0.01, 0.1, 1, 3):
+    alone = add(kron(free_c, one(REST)), kron(one(CLOCK), free_s))
+    h = add(alone, both, g)
+    mean = mul(dagger(put), mul(h, put))
+
+    def question(t):
+        a = mul(evolve(h, t), put)
+        return mul(a, dagger(a))
+
+    # Carry the states of the rest from 0 to T by neighbouring questions, and correct the small loss of length.
+    n = 4000
+    turn = evolve(h, T / n)
+    rule, ask = put, question(0)
+    for _ in range(n):
+        ask = mul(turn, mul(ask, dagger(turn)))
+        rule = mul(ask, rule)
+    loss = mul(dagger(rule), rule)
+    # The inverse square root of a matrix close to one.
+    fix = one(REST)
+    for _ in range(4):
+        fix = add([[1.5 * x for x in row] for row in fix], mul(fix, mul(loss, mul(fix, fix))), -0.5)
+    rule = mul(rule, fix)
+    pairs = [(mul(dagger(put), mul(question(s), put)), mul(dagger(rule), mul(question(T + s), rule))) for s in (0.3, 0.7, 1.1, -0.5)]
+    x, gap = twist(pairs, REST)
+    law = evolve(mean, T)
+    c = sum(mul(dagger(law), x)[i][i] for i in range(REST)) / REST
+    error = size(add(x, law, -c))
+    t = 0.5
+    ours = mul(evolve(h, t), mul(put, evolve(mean, -t)))
+    # Without the interaction the averaged energy is that of the rest plus the mean energy of the clock.
+    mean0 = mul(dagger(put), mul(alone, put))
+    simple = mul(evolve(alone, t), mul(put, evolve(mean0, -t)))
+    names = max(size([[row[u]] for row in add(ours, simple, -1)]) for u in range(REST))
+    limit = 2 * g * size(both) * t
+    print(f"{g:>5} {error:>9.1e} {gap:>9.1e} {names:>9.4f} {limit:>9.4f}")
+    assert error < 5e-3 and names <= limit
 print("PASS")

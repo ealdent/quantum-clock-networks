@@ -6,7 +6,7 @@
 
 - **What is new against the other studies here.** They take the clock, the rest of the universe and the law as given. Here only questions are given. Which part of the universe is the clock and which is the rest comes out.
 - **Why real clocks differ from ideal ones.** The known arguments against time from quantum clocks use an ideal clock, whose readings exclude each other. Its history can be removed by a change of description. Readings of a clock with finite energy overlap, and then it cannot.
-- **Interaction helps.** If the clock and the rest act on each other enough, the questions leave no freedom at all, and they fix the law too.
+- **Interaction helps.** If the clock and the rest act on each other enough, the questions leave no freedom at all. The bare set of questions, without times, order or energy operator, then fixes the time and the law.
 - **An expanding universe.** The volume of space, read with a blur of one wave length, is such a clock. The waves in it obey Schrödinger's equation to any precision from some volume on.
 - **What this is not.** The question is an input. Another question gives another clock and another rest. The theorems say what follows from a question. They do not say which question nature asks.
 
@@ -66,6 +66,8 @@ Take one question $E$ and the energy operator $H$ of the universe. Let $E_t=e^{-
 
 > **Interaction leaves less freedom.** The one change of the rest that is still allowed has to commute with everything that the questions do to the rest. If only numbers do so, no freedom is left, not even the choice of a basis, and every symmetry that moves the questions gives the same law. The questions then know the law ([Bound](Bound.lean) `nothing_free`, `law_fixed`).
 
+> **Then the set of questions is enough.** Suppose that nobody is told the times, the order or the energy operator. Two people each find a time and a symmetry that moves the questions along in it. Then their times agree up to the zero point and the unit, and their symmetries up to a number. The direction agrees too, if the energy of the one has no ceiling and that of the other has a floor ([Solely](Solely.lean) `alone`, `direction`).
+
 > **Where change comes from.** The rate at which the rest changes at $t$ depends only on the part of $\Psi$ in which the clock does not show $t$. If the clock shows $t$ for certain, the rest is not changing. This holds for every state and every smooth family of questions ([Unsure](Unsure.lean) `driven`, `sure`).
 
 > **Sharp questions.** If "yes" at one reading excludes "yes" at every other one, no state at all is carried from one reading to the next (`sharp`). This is the ideal clock.
@@ -82,6 +84,17 @@ Take one question $E$ and the energy operator $H$ of the universe. Let $E_t=e^{-
 | 3 | 0.25 | 1 | 1.10 | 1.0 | 0.57 | 0.081 | 0.0085 |
 
 One free number is the common factor of the whole state, which has no meaning.
+
+The second part of the script is given only the questions at some readings, without the energy operator, and finds the law from them. It is compared with $e^{-iht}$ at the time 1.5. The next column says how clearly the law found is the only one. Without interaction it would be zero.
+
+| $g$ | Error of the law found | How clearly it is the only one | Difference of the names at $t=0.5$ | Its limit $2g\lVert B\rVert t$ |
+|---|---|---|---|---|
+| 0.01 | 1.4·10⁻⁸ | 0.008 | 0.014 | 0.096 |
+| 0.1 | 6.3·10⁻⁷ | 0.092 | 0.14 | 0.96 |
+| 1 | 4.5·10⁻⁵ | 0.57 | 1.1 | 9.6 |
+| 3 | 1.8·10⁻⁵ | 0.41 | 1.6 | 29 |
+
+The last two columns are about names. An observer may call the state of the rest at $t$ by a simple name, "the hand shows $t$ and the rest is in the state $u$". This differs from the state that the questions call $u$ at $t$ by at most $2g\lVert B\rVert t$, where $gB$ is the interaction ([Weakly](Weakly.lean) `apart`, `names`). So for a weak interaction the two ways agree for a long time.
 
 ## The volume of an expanding universe
 
@@ -136,7 +149,7 @@ Change is a fact, and so is the lack of it: the rest changes if and only if it i
 ## Limits
 
 - **The question is an input.** If $T$ is any map that commutes with the energy operator, the questions $T^{-1}E_tT$ are as good as $E_t$. They make another clock with another rest. For a clock with all energies from $-\infty$ to $\infty$ there is a choice for which the rest never changes. Stoica makes this point against the usual account. The theorems here say that each question fixes a history. They do not remove the choice.
-- **What the rest is called.** For a clock that acts on the rest, "the same state at $t$" is defined by neighbouring questions. It need not be what an observer would call the same, for instance a state with the same number of particles. The questions $E_t$ also contain the interaction. If one keeps the simple questions "the hand of the clock shows $t$" instead, the comparison is simple, but the law changes with $t$ and need not keep lengths.
+- **What the rest is called.** For a clock that acts on the rest, "the same state at $t$" is defined by neighbouring questions. It need not be what an observer would call the same, for instance a state with the same number of particles. The two agree up to $2g\lVert B\rVert t$, so they part for a strong interaction or a long time. The questions $E_t$ also contain the interaction. If one keeps the simple questions "the hand of the clock shows $t$" instead, the comparison is simple, but the law changes with $t$ and need not keep lengths.
 - **Far readings.** With an interaction, the comparison of two far readings depends on which readings are asked in between. Neighbouring readings have no such choice. The clocks here have a natural order, so this is no gap in the theorems.
 - **Asking questions one after the other** on states that satisfy the constraint is what Kuchař criticized. The answer of Höhn, Smith and Lock is used here. `Solutions` and `Unchanged` show that solutions and products of two readings are enough.
 - **A constant change of basis** of the rest stays free if the clock does not act on it.
@@ -198,7 +211,8 @@ No paper found says that overlapping questions fix the clock, the rest and the l
 | [Unsure.lean](Unsure.lean) | Where change comes from. Sharp questions. Four. |
 | [Pace.lean](Pace.lean), [Floor.lean](Floor.lean) | Time and its direction for clocks that act on the rest. Five, two. |
 | [Bound.lean](Bound.lean), [Unchanged.lean](Unchanged.lean) | How much freedom is left. Only solutions, and nearly unchanged states. Three, three. |
+| [Solely.lean](Solely.lean), [Weakly.lean](Weakly.lean) | Only the set of questions. A weak interaction. Two, two. |
 | [Blurred.lean](Blurred.lean), [Carrier.lean](Carrier.lean), [Volume.lean](Volume.lean) | The volume of an expanding universe. Four, three, five. `Volume` uses files of the [direct study](../direct/README.md). |
 | [check.py](check.py) | The freedom of random clocks, the ratio of times, and the price. |
-| [interacting.py](interacting.py) | The first table above. |
-| [numerics.py](numerics.py) | A hidden clock found again, the order of readings, and the second table. |
+| [interacting.py](interacting.py) | The first two tables above. |
+| [numerics.py](numerics.py) | A hidden clock found again, the order of readings, and the table for the volume. |
