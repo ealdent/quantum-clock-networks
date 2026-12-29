@@ -389,6 +389,8 @@ EXPECTED = {
     "questions/Soft.lean": 3,
     "questions/Tally.lean": 3,
     "questions/Plain.lean": 3,
+    "questions/Cylinder.lean": 6,
+    "questions/Unsharp.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -707,6 +709,8 @@ IMPORTS = {
     "questions/Tally.lean": ("questions/Even.lean",),
     "questions/Plain.lean": ("questions/Ripples.lean", "questions/Soft.lean", "questions/Tally.lean"),
     "questions/Drawn.lean": ("questions/Kicks.lean",),
+    "questions/Cylinder.lean": ("questions/Ripples.lean", "questions/Soft.lean"),
+    "questions/Unsharp.lean": ("questions/Vacuum.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -714,7 +718,7 @@ TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check
          "jt/check.py", "parts/check.py", "cut/check.py", "field/check.py", "apart/check.py",
          "order/check.py", "line/check.py", "sharp/check.py", "rebuild/check.py",
          "relativity/check.py", "spacetime/check.py", "broken/check.py", "matter/check.py",
-         "divisions/check.py", "own/check.py", "many/check.py", "waves/check.py", "questions/waves.py")
+         "divisions/check.py", "own/check.py", "many/check.py", "waves/check.py", "questions/waves.py", "questions/cylinder.py")
 FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuild/numerics.py",
           "own/numerics.py", "many/numerics.py", "waves/numerics.py", "waves/closed.py", "endless/numerics.py",
           "forever/numerics.py", "late/check.py", "late/orders.py", "late/ties.py", "capped/numerics.py", "unlimited/numerics.py",
