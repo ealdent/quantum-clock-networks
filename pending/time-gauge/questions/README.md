@@ -110,9 +110,11 @@ The results so far start from one question. Which questions will do? Here nothin
 >
 > A suitable straight line through any question has only finitely many questions that do not see time ([Boundless](Boundless.lean) `line`, `endless`).
 
+> **States of finite length.** If the unchanging state $\Psi$ of an infinite universe does have a finite length, there are again two cases. Either $H$ multiplies each state at right angles to $\Psi$ by a number, and no question sees change. Or near every question with finitely many "yes" states, two or more, there is a question that sees time ([Measured](Measured.lean) `either`).
+
 > **The conditions can be met** in every space of states with infinitely many dimensions ([Occurs](Occurs.lean) `occurs`).
 
-So time does not need a carefully chosen clock. A universe without time, with an energy operator and an unchanging state, contains a time for almost every question one can ask. There are as many times as questions, and the theorem does not say that one of them is special. It also does not say that the history looks like the world around us. It says that something changes, and by which law.
+So time does not need a carefully chosen clock. A universe without time, with an energy operator and an unchanging state, contains a changing history for almost every question one can ask. All these questions are moved by the same energy operator, so they share one time $t$. What differs from question to question is the rest and its history, and the theorem does not say that one of them is special. It also does not say that the history looks like the world around us. It says that something changes, and by which law.
 
 ## More than one direction of time
 
@@ -194,7 +196,7 @@ Change is a fact, and so is the lack of it: the rest changes if and only if it i
 ## Limits
 
 - **The question is an input.** If $T$ is any map that commutes with the energy operator, the questions $T^{-1}E_tT$ are as good as $E_t$. They make another clock with another rest. For a clock with all energies from $-\infty$ to $\infty$ there is a choice for which the rest never changes. Stoica makes this point against the usual account. The theorems here say that each question fixes a history. They do not remove the choice. Almost every choice gives a history in which something happens (`typical`), and the histories differ from question to question. This is known as the multiple choice problem. The theorem shows how large it is. It does not solve it.
-- **Finitely many "yes" states.** `typical` treats questions with finitely many "yes" states. In such a question the rest has finitely many states. The other theorems have no such limit. The case of a state $\Psi$ of finite length in an infinite universe is not in `typical`.
+- **Finitely many "yes" states.** `typical` treats questions with finitely many "yes" states. In such a question the rest has finitely many states. The other theorems have no such limit.
 - **What the rest is called.** For a clock that acts on the rest, "the same state at $t$" is defined by neighbouring questions. It need not be what an observer would call the same, for instance a state with the same number of particles. The two agree up to $2g\lVert B\rVert t$, so they part for a strong interaction or a long time. The questions $E_t$ also contain the interaction. If one keeps the simple questions "the hand of the clock shows $t$" instead, the comparison is simple, but the law changes with $t$ and need not keep lengths.
 - **Far readings.** With an interaction, the comparison of two far readings depends on which readings are asked in between. Neighbouring readings have no such choice. A clock with one direction of time has a natural order, so this is no gap in the theorems. With several directions of time there is no such order, and the comparison depends on the route as far as the averaged energies fail to commute (`apart`).
 - **Asking questions one after the other** on states that satisfy the constraint is what Kuchař criticized. The answer of Höhn, Smith and Lock is used here. `Solutions` and `Unchanged` show that solutions and products of two readings are enough.
@@ -215,6 +217,8 @@ Change is a fact, and so is the lack of it: the rest changes if and only if it i
 | Smith and Ahmadi 2019, [arXiv:1712.00081](https://arxiv.org/abs/1712.00081) | Clocks that act on the rest. The equation is not local in time. | Uses the simple questions. |
 | Semião and Chataignier 2026, [arXiv:2610.40791](https://arxiv.org/abs/2610.40791) | One frame for several approaches to such clocks. The evolution "is generally not unitary if the clock and the system of interest interact with one another". | With the questions moved by the full energy operator and compared by their neighbours, it is unitary. |
 | Giesel and Sathe 2026, [arXiv:2611.36434](https://arxiv.org/abs/2611.36434) | Questions moved by the full energy operator, for clocks that act on the rest. To first order the energy contains the interaction averaged over the clock, with corrections. | **The nearest work for interacting clocks.** The comparison by neighbouring questions is not used there. With it, the averaged energy is exact. |
+| Favalli and Smerzi 2022, [arXiv:2112.04057](https://arxiv.org/abs/2112.04057) | For "the vast majority of randomly chosen wave-functions of the Universe" a small system changes in time relative to its surroundings as the clock. | The state is random there, and the clock and the rest are given and do not act on each other. In `typical` the state and the energy are given and the question is random. |
+| Albrecht and Iglesias 2008 | With a free choice of the clock, a state contains almost any law ("clock ambiguity"). | Here the energy operator is given and moves the question. Then each question gives one law. |
 | Kato 1950; Wilczek and Zee 1984 | How a moving family of projections compares its states. | The rule `Rule`. It is standard. |
 | Misra and Sudarshan 1977; Burgarth, Facchi, Giovannetti, Nakazato, Pascazio and Yuasa 2013, [arXiv:1305.6433](https://arxiv.org/abs/1305.6433) | Asking a question again and again gives the evolution with $EHE$ (quantum Zeno dynamics). | The energy of the rest is this operator. |
 | Burgarth, Facchi, Giovannetti, Nakazato, Pascazio and Yuasa 2014, [arXiv:1403.5752](https://arxiv.org/abs/1403.5752) | Two energies that commute need not commute after projection. "Almost any quantum dynamics will become universal once 'observed'". | The example `happens` is of this kind. For two directions of time it means that routes can turn a state of the rest into almost any other. |
@@ -261,7 +265,7 @@ No paper found says that overlapping questions fix the clock, the rest and the l
 | [Bound.lean](Bound.lean), [Unchanged.lean](Unchanged.lean) | How much freedom is left. Only solutions, and nearly unchanged states. Three, three. |
 | [Solely.lean](Solely.lean), [Weakly.lean](Weakly.lean) | Only the set of questions. A weak interaction. Two, two. |
 | [Almost.lean](Almost.lean), [Passes.lean](Passes.lean) | Which questions see change in a finite universe. Three, four. |
-| [Boundless.lean](Boundless.lean), [Typical.lean](Typical.lean), [Occurs.lean](Occurs.lean) | Almost every question sees time in an infinite universe. Five, three, two. |
+| [Boundless.lean](Boundless.lean), [Typical.lean](Typical.lean), [Measured.lean](Measured.lean), [Occurs.lean](Occurs.lean) | Almost every question sees time in an infinite universe. Five, three, three, two. |
 | [Routes.lean](Routes.lean), [Agrees.lean](Agrees.lean), [Represent.lean](Represent.lean) | More than one direction of time. Eight, five, five. |
 | [Aloof.lean](Aloof.lean) | Any group of symmetries and a clock that does not act on the rest. Two. |
 | [Solve.lean](Solve.lean), [Slices.lean](Slices.lean) | Laws that change in time. Any path of symmetries. Three, two. |
