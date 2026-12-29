@@ -223,6 +223,9 @@ EXPECTED = {
     "direct/York.lean": 5,
     "direct/Positive.lean": 3,
     "direct/Einstein.lean": 3,
+    "direct/Alike.lean": 2,
+    "direct/Threshold.lean": 1,
+    "direct/Dimensions.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -394,6 +397,9 @@ IMPORTS = {
     "direct/Paired.lean": ("direct/Upheld.lean", "direct/Linear.lean"),
     "direct/Positive.lean": ("direct/Paired.lean",),
     "direct/Einstein.lean": ("direct/York.lean", "direct/Positive.lean"),
+    "direct/Alike.lean": ("direct/Einstein.lean",),
+    "direct/Threshold.lean": ("direct/Paired.lean",),
+    "direct/Dimensions.lean": ("direct/Threshold.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
