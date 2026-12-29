@@ -471,6 +471,19 @@ EXPECTED = {
     "gravity/SplitUniqueness.lean": 2,
     "gravity/ADMSplit.lean": 9,
     "gravity/SplitExample.lean": 4,
+    "gravity/FrozenDirections.lean": 4,
+    "gravity/EvalKin.lean": 2,
+    "gravity/FrozenKinetic.lean": 5,
+    "gravity/FrozenChain.lean": 4,
+    "gravity/FrozenContact.lean": 4,
+    "gravity/FrozenZero.lean": 6,
+    "gravity/ContractionTrace.lean": 4,
+    "gravity/KineticOrder.lean": 4,
+    "gravity/FrozenDegree.lean": 2,
+    "gravity/FrozenLower.lean": 2,
+    "gravity/WaveOrder.lean": 4,
+    "gravity/JointKernel.lean": 4,
+    "gravity/ADMKernelObstruction.lean": 6,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -870,6 +883,19 @@ IMPORTS = {
     "gravity/SplitUniqueness.lean": ("gravity/SplitKernel.lean",),
     "gravity/ADMSplit.lean": ("gravity/SplitOperator.lean", "gravity/SplitUniqueness.lean", "gravity/ADMQuantumAlgebra.lean"),
     "gravity/SplitExample.lean": ("gravity/SplitOperator.lean", "gravity/ADMKernel.lean", "gravity/ADMTorus.lean"),
+    "gravity/FrozenDirections.lean": ("gravity/DistinctPoints.lean",),
+    "gravity/EvalKin.lean": ("gravity/FrozenDirections.lean",),
+    "gravity/FrozenKinetic.lean": ("gravity/EvalKin.lean",),
+    "gravity/FrozenChain.lean": ("gravity/FrozenDirections.lean",),
+    "gravity/FrozenContact.lean": ("gravity/FrozenChain.lean",),
+    "gravity/FrozenZero.lean": ("gravity/FrozenContact.lean",),
+    "gravity/ContractionTrace.lean": ("gravity/EvalKin.lean", "gravity/MetricOperators.lean"),
+    "gravity/KineticOrder.lean": ("gravity/FrozenKinetic.lean", "gravity/FrozenZero.lean", "gravity/ContractionTrace.lean"),
+    "gravity/FrozenDegree.lean": ("gravity/FrozenZero.lean",),
+    "gravity/FrozenLower.lean": ("gravity/FrozenDegree.lean",),
+    "gravity/WaveOrder.lean": ("gravity/FrozenDegree.lean", "gravity/MetricDomain.lean"),
+    "gravity/JointKernel.lean": ("gravity/KineticOrder.lean", "gravity/FrozenLower.lean", "gravity/WaveOrder.lean"),
+    "gravity/ADMKernelObstruction.lean": ("gravity/JointKernel.lean", "gravity/ADMQuantumAlgebra.lean", "gravity/ADMVolumeSpatial.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
