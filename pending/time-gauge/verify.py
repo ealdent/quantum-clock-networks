@@ -300,6 +300,9 @@ EXPECTED = {
     "questions/Returns.lean": 8,
     "questions/Awhile.lean": 4,
     "questions/Jointly.lean": 2,
+    "questions/Criterion.lean": 1,
+    "questions/AllOrNone.lean": 5,
+    "questions/Decided.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -535,6 +538,9 @@ IMPORTS = {
     "questions/Returns.lean": ("questions/Untold.lean", "questions/Kasner.lean"),
     "questions/Awhile.lean": ("questions/Untold.lean",),
     "questions/Jointly.lean": ("questions/Suffices.lean", "questions/Common.lean"),
+    "questions/Criterion.lean": ("questions/Awhile.lean",),
+    "questions/AllOrNone.lean": ("questions/Criterion.lean",),
+    "questions/Decided.lean": ("questions/AllOrNone.lean", "questions/Suffices.lean", "questions/Levels.lean", "questions/Returns.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
