@@ -20,10 +20,19 @@ structure Fits (p : R → R → ℝ) (k : ℝ) (t : R → ℝ) : Prop where
   first : ∀ ε > 0, ∃ δ > 0, ∀ a b, |t a - t b| < δ → |p a b - k * (|t a - t b|)| ≤ ε * |t a - t b|
   small : ∀ ε > 0, ∃ δ > 0, ∀ a b, p a b < δ → |t a - t b| < ε
 
+/-- The same for a part of the times. Nothing is said about which times occur. -/
+structure Part (p : R → R → ℝ) (k : ℝ) (t : R → ℝ) : Prop where
+  inj : Function.Injective t
+  pos : 0 < k
+  first : ∀ ε > 0, ∃ δ > 0, ∀ a b, |t a - t b| < δ → |p a b - k * (|t a - t b|)| ≤ ε * |t a - t b|
+  small : ∀ ε > 0, ∃ δ > 0, ∀ a b, p a b < δ → |t a - t b| < ε
+
 variable {p : R → R → ℝ} {k k' : ℝ} {t t' : R → ℝ}
 
+theorem Fits.part (h : Fits p k t) : Part p k t := ⟨h.bij.1, h.pos, h.first, h.small⟩
+
 /-- Short steps of the one time are short steps of the other, in a fixed ratio. -/
-theorem steps (h : Fits p k t) (h' : Fits p k' t') {ε : ℝ} (e0 : 0 < ε) : ∃ δ > 0, ∀ a b, |t a - t b| < δ → |k' * (|t' a - t' b|) - k * (|t a - t b|)| ≤ ε * |t a - t b| := by
+theorem steps (h : Part p k t) (h' : Part p k' t') {ε : ℝ} (e0 : 0 < ε) : ∃ δ > 0, ∀ a b, |t a - t b| < δ → |k' * (|t' a - t' b|) - k * (|t a - t b|)| ≤ ε * |t a - t b| := by
   have k0 := h.pos; have k0' := h'.pos
   -- A small part of the error is allowed to each of the two comparisons.
   let η := min (k' / 2) (ε * k' / (2 * (2 * k + ε + k')))
@@ -123,7 +132,7 @@ theorem one_time (h : Fits p k t) (h' : Fits p k' t') : ∃ a s : ℝ, (s = k / 
   let e := Equiv.ofBijective t h.bij
   have te : ∀ x, t (e.symm x) = x := fun x => e.apply_symm_apply x
   obtain ⟨s, hs, f⟩ := straight (φ := fun x => t' (e.symm x)) (h'.bij.1.comp e.symm.injective) h.pos h'.pos fun ε e0 => by
-    obtain ⟨δ, d, f⟩ := steps h h' e0
+    obtain ⟨δ, d, f⟩ := steps h.part h'.part e0
     refine ⟨δ, d, fun x y l => ?_⟩
     have := f (e.symm x) (e.symm y) (by rwa [te, te])
     rwa [te, te] at this
