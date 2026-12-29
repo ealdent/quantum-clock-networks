@@ -2,7 +2,7 @@ import Curved
 
 /- The curved universes of general relativity that are the same at every place. `α` is the logarithm of the size, the other quantities say how much more space expands in one direction than in another, and what the fields are. -/
 namespace Bianchi
-open Kasner MeasureTheory Flight Walls Curved
+open Kasner MeasureTheory Flight Walls Founded Curved
 open scoped Topology
 
 variable {I : Type*} [Fintype I] [DecidableEq I]
@@ -90,13 +90,13 @@ variable {J : Type*} [NormedAddCommGroup J] [InnerProductSpace ℂ J] [CompleteS
 
 /-- **The Mixmaster universe.** Closed, curved, with different rates of expansion in different directions, empty or with a field that acts on itself in any way `P` that grows at most exponentially, for instance a field with a mass, and with any cosmological constant. -/
 theorem mixmaster {j : State (volume : Measure (Fin 4 → ℝ)) →ₗᵢ[ℂ] J} (dense : DenseRange j) (κ : ℝ) {P : ℝ → ℝ} (cP : Continuous P) {C b : ℝ} (b0 : 0 ≤ b) (hP : ∀ y, |P y| ≤ C * Real.exp (b * |y|)) :
-    Emerges j ![-1, 1, 1, 1] fun x => κ * nine x + Real.exp (6 * x 0) * P (x 3) :=
-  emerges (by unfold nine; fun_prop) dense (fun i => by fin_cases i <;> norm_num) (back 0) (((nine_fades κ).add (field_fades (a := 0) (f := 3) (by decide) b0 hP)).congr fun x => by push_cast; ring)
+    Emerges j (rule ![-1, 1, 1, 1] fun x => κ * nine x + Real.exp (6 * x 0) * P (x 3)) :=
+  Curved.emerges dense (by unfold nine; fun_prop) (fun i => by fin_cases i <;> norm_num) (back 0) (((nine_fades κ).add (field_fades (a := 0) (f := 3) (by decide) b0 hP)).congr fun x => by push_cast; ring)
 
 /-- **The closed universe that expands evenly**, with a field that acts on itself in any way `P` that grows at most exponentially, and any cosmological constant. For `κ < 0` space is closed, for `κ > 0` it is open. -/
 theorem even {j : State (volume : Measure (Fin 2 → ℝ)) →ₗᵢ[ℂ] J} (dense : DenseRange j) (κ : ℝ) {P : ℝ → ℝ} (cP : Continuous P) {C b : ℝ} (b0 : 0 ≤ b) (hP : ∀ y, |P y| ≤ C * Real.exp (b * |y|)) :
-    Emerges j ![-1, 1] fun x => κ * Real.exp (4 * x 0) + Real.exp (6 * x 0) * P (x 1) :=
-  emerges (by fun_prop) dense (fun i => by fin_cases i <;> norm_num) (back 0) (((born (W := fun x : Fin 2 → ℝ => ((κ * Real.exp (4 * x 0) : ℝ) : ℂ)) (a := 0) (C := |κ|) (k := 4) (b := 0) (by norm_num) fun x _ => by
+    Emerges j (rule ![-1, 1] fun x => κ * Real.exp (4 * x 0) + Real.exp (6 * x 0) * P (x 1)) :=
+  Curved.emerges dense (by fun_prop) (fun i => by fin_cases i <;> norm_num) (back 0) (((born (W := fun x : Fin 2 → ℝ => ((κ * Real.exp (4 * x 0) : ℝ) : ℂ)) (a := 0) (C := |κ|) (k := 4) (b := 0) (by norm_num) fun x _ => by
     rw [Complex.norm_real, Real.norm_eq_abs, abs_mul, abs_of_pos (Real.exp_pos _), zero_mul, add_zero]).add (field_fades (a := 0) (f := 1) (by decide) b0 hP)).congr fun x => by push_cast; ring)
 
 #print axioms born
