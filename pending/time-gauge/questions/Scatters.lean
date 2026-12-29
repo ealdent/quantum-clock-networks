@@ -44,9 +44,8 @@ theorem cancel {w : ℝ → ℂ} (cw : Continuous w) (sw : HasCompactSupport w) 
   rw [Real.sqrt_zero] at l3
   exact tendsto_zero_iff_norm_tendsto_zero.mpr (l3.congr fun t => Real.sqrt_sq (norm_nonneg _))
 
-variable {Y : Type*} [TopologicalSpace Y] [T2Space Y] [SecondCountableTopology Y] [MeasurableSpace Y] [BorelSpace Y] {ν : Measure Y} [IsFiniteMeasureOnCompacts ν] [ν.IsOpenPosMeasure] [SFinite ν] {g : Y → ℝ}
+variable {Y : Type*} [TopologicalSpace Y] [MeasurableSpace Y] [BorelSpace Y] {ν : Measure Y} [IsFiniteMeasureOnCompacts ν] [ν.IsOpenPosMeasure] [SFinite ν] {g : Y → ℝ}
 
-omit [T2Space Y] [SecondCountableTopology Y] in
 /-- **Every state goes away.** With one free field beside anything else, every state becomes in the long run as different as possible from every given state. -/
 theorem leaves (cg : Continuous g) : Untold.Leaves (flow (μ := ν.prod (volume : Measure ℝ)) (FreeField.cont cg)) LinearIsometry.id := fun x y => by
   let W : Y × ℝ → ℂ := fun q => conj (x q) * y q
