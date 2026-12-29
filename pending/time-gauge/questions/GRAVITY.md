@@ -73,7 +73,7 @@ It also separates two things that are called time. **The order of events is exac
 - **Another choice of clocks** may give another answer. This was shown for simpler universes in this study, and it is not excluded here.
 - **The states on all moments.** It is known that the constraints can be solved from moment to moment if the places are named by $R$ and the moments are flat near the axis (Cho and Varadarajan 2006). The theorem `only` uses the questions about the field for all smooth moments. For the known ones they agree with the questions about the solutions (`seen`).
 - **One sharp event.** At one sharp time the wave has an infinite spread, on the axis and elsewhere. So only averages have a meaning, and the logarithm of the rate is averaged, not the rate. Angulo and Mena Marugán concluded that quantum theory makes the smoothness of the geometry at the axis doubtful. The condition $\gamma=0$ there is part of the model.
-- **An infinite axis.** The universe is not empty far away along the axis, and $G$ is the constant of gravity for each unit of its length.
+- **An infinite axis.** The universe is not empty far away along the axis, and $G$ is the constant of gravity for each unit of its length. A universe that is closed in all directions is the subject of [the big bang](BANG.md).
 - **The questions are an input**, as in the rest of the study.
 
 ## Prior work

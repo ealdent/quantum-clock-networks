@@ -9,6 +9,10 @@
    and the energy that belongs to the clock T is not negative on moments that are less steep than light.
 3. If the wave closes around the space, the change of g after one turn is the total momentum of the wave. It
    does not change in time. So g closes, too, if and only if this number is zero.
+4. Another shape of space, a sphere times a circle, has the area sin T sin X with X between two poles. Its
+   even waves are b log tan(T/2). For each b there is a solution that is smooth at both poles. But if b is
+   not 2 or -2, its geometry has no finite value on the light that leaves the poles at the big bang. So in
+   this shape another condition is left for the wave.
 """
 from fractions import Fraction as F
 from itertools import product
@@ -227,9 +231,43 @@ for trial in range(20):
     else:
         closing += 1
 
+def sine(s, c, i):
+    """The series of the sine at a point with the sine s and the cosine c, in the variable i."""
+    x = [(1, 0), (2, 0)] if i == 0 else [(0, 1), (0, 2)]
+    return {(0, 0): s, x[0]: c, x[1]: -s / 2}
+
+
+def ln(p):
+    """The series of the logarithm, without its constant."""
+    u = {k: v / p[0, 0] for k, v in p.items() if k != (0, 0)}
+    return add(u, mul(u, u, 2), F(-1, 2))
+
+
+handle = smooth = 0
+sines = [(F(3, 5), F(4, 5)), (F(5, 13), F(12, 13)), (F(8, 17), F(-15, 17)), (F(4, 5), F(-3, 5))]
+for b in [F(-2), F(2), F(0), F(1), F(3), F(-5, 2)]:
+    p = b * b / 4 - 1
+    for (sT, cT), (sX, cX) in product(sines, sines):
+        if sT == sX:
+            continue
+        sinT, sinX = sine(sT, cT, 0), sine(sX, cX, 1)
+        gap = add(mul(sinT, sinT, 2), mul(sinX, sinX, 2), -1)
+        f = {(1, 0): b / sT, (2, 0): -b * cT / (2 * sT * sT)}
+        g = add({k: v * (2 + 2 * p) for k, v in ln(sinT).items()}, ln(gap), -p)
+        first = exp(add(g, f, -1))
+        area = mul(sinT, sinX, 2)
+        metric = [{k: -v for k, v in first.items()}, first, mul(mul(area, area, 2), exp({k: -v for k, v in f.items()}), 2), exp(f)]
+        assert all(v == 0 for v in ricci(metric).values()), "Einstein's equations in the other shape"
+        handle += 1
+    # g = (2 + 2 p) log sin T - p log |sin^2 T - sin^2 X| is finite where the two sines agree only if p = 0
+    smooth += p == 0
+assert smooth == 2
+
 print(f"solutions of Einstein's equations without matter: {solutions}")
 print(f"geometries with a wrong weight that are no solutions: {wrong}")
 print(f"bending moments on which both constraints hold and the energy is not negative: {moments}")
 print(f"waves around the space with the total momentum zero, whose geometry closes: {closing}")
 print(f"waves with another total momentum, whose geometry does not close: {open_}")
+print(f"events of the other shape at which its even solutions were checked: {handle}")
+print(f"of the six numbers b that were tried, those with a smooth geometry: {smooth}")
 print("PASS")
