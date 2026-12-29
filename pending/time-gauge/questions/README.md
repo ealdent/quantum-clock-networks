@@ -5,6 +5,7 @@
 **Yes, if the questions change smoothly. Take a universe with an energy operator, in a state that never changes, and one yes/no question about it. The energy operator turns this question into a family of questions, one for each reading of a clock. If the family changes smoothly, it fixes how to compare the rest of the universe at two readings, it fixes the time up to the zero point, the unit and the direction, and the rest obeys Schrödinger's equation. The clock and the rest may act on each other in any way. If "yes" at one reading excludes "yes" at every other reading, nothing of this is fixed.**
 
 - **Time is common.** Take a universe with infinitely many states, any energy operator that is not a number, and a state that never changes and has no finite length. Then almost every yes/no question with two or more "yes" states, finitely many, supplies a time and a rest that changes in it by Schrödinger's equation.
+- **It holds for an equation of general relativity.** Take the flat empty universe that expands at different rates in different directions (Kasner), with or without fields without mass. In every state that solves its equation, almost every question sees time. The time does not have to be given: it can be read off from the bare set of questions.
 - **What is new against the other studies here.** They take the clock, the rest of the universe and the law as given. Here only questions are given. Which part of the universe is the clock and which is the rest comes out.
 - **Why real clocks differ from ideal ones.** The known arguments against time from quantum clocks use an ideal clock, whose readings exclude each other. Its history can be removed by a change of description. Readings of a clock with finite energy overlap, and then it cannot.
 - **Interaction helps.** If the clock and the rest act on each other enough, the questions leave no freedom at all. The bare set of questions, without times, order or energy operator, then fixes the time and the law.
@@ -114,7 +115,27 @@ The results so far start from one question. Which questions will do? Here nothin
 
 > **The conditions can be met** in every space of states with infinitely many dimensions ([Occurs](Occurs.lean) `occurs`).
 
+> **A rest of any size.** The theorem `typical` is about finitely many "yes" states, so the rest has finitely many states. If no state has a sharp energy, there is no such limit. Take a question with two "yes" states or more, there may be infinitely many, that finds a state of the rest. As near to it as one likes there is a question that sees time ([Vast](Vast.lean) `near`, `vast`).
+
 So time does not need a carefully chosen clock. A universe without time, with an energy operator and an unchanging state, contains a changing history for almost every question one can ask. All these questions are moved by the same energy operator, so they share one time $t$. What differs from question to question is the rest and its history, and the theorem does not say that one of them is special. It also does not say that the history looks like the world around us. It says that something changes, and by which law.
+
+## The universe of Kasner
+
+This is an example from general relativity. Space is flat and empty, and it expands at different rates in different directions. It may contain any number of fields without mass. If time is measured in steps that are proportional to the volume of space, the constraint is a sum of squares of momenta, one of them with a minus sign:
+
+$$y_0^2+y_1^2+\dots+y_n^2-p^2=0 .$$
+
+Here $p$ belongs to the logarithm of the volume, and the $y_i$ belong to the differences between the rates of expansion and to the fields. The energy operator multiplies a function of the momenta by the left side. A state that never changes lives on the cone where the left side is zero. It has no finite length.
+
+> **Almost every question sees time.** Let $\Psi$ be any solution that is not zero. Near every question with a given finite number of "yes" states, two or more, there is one that sees time ([Kasner](Kasner.lean) `kasner`). The same holds for every constraint that multiplies by a continuous real function $f$ of the momenta, if the places with $f=0$ have no volume (`constraint`). There are such solutions (`sharp`, `solution_on`).
+
+> **The time can be read off from the questions.** In this universe every state becomes, in the long run, as different as possible from every given state ([Departs](Departs.lean) `cone_leaves`). The reason is that the cone contains directions of light. Now take away the numbers $t$ and the order from the questions $E_t$. What is left is a set of questions, and how much each two of them differ. Whoever knows only this finds the time $t$ again, up to the zero point, the unit and the direction ([Untold](Untold.lean) `untold`). Near every question there is one that sees time and tells it in this way ([Departs](Departs.lean) `read`).
+
+> **Different questions tell the same time.** Take two questions that do not exclude each other for ever. Suppose that somebody finds a time for the readings of each, and that the size of the product of a reading of the one and a reading of the other depends only on the time between them. Then the two times run at the same rate and in the same direction ([Common](Common.lean) `common`).
+
+> **Infinitely many "yes" states.** The theorem `vast` holds in this universe, with the largest possible domain of the energy operator ([Wide](Wide.lean) `kasner`). It is not empty: there are a solution and a question with infinitely many "yes" states that finds a state of the rest ([Plenty](Plenty.lean) `plenty`, `endless`).
+
+> **Which time is it?** Let the energy operator move any state of its domain, for instance a "yes" state of a question. The mean of the logarithm of the volume then changes at a constant rate, $-2\langle p\rangle$, and $p$ does not change ([Swells](Swells.lean) `steadily`, `kept`). So the volume grows or shrinks by the same factor in equal times $t$. A clock carried along in this universe shows only a finite time since the volume was zero. In the time $t$ this beginning lies infinitely far back.
 
 ## More than one direction of time
 
@@ -193,12 +214,25 @@ With a sharp volume the contracting part spoils the agreement for ever. With a b
 
 So an ideal clock is the one kind of clock for which the statement fails, and it is the kind that is mostly used to discuss it. An ideal clock needs energies without a floor and without a ceiling. A clock with a finite spread of energy has readings that overlap.
 
+Each part of time needs something else:
+
+| What | What it needs |
+|---|---|
+| The same state of the rest at two readings, and a history | Questions that change smoothly. No symmetry and no constraint ([Gradual](Gradual.lean) `history`). |
+| The length of time | That the questions change at an even pace and do not come back ([Pace](Pace.lean), [Untold](Untold.lean)). |
+| A law of motion | That a symmetry moves the questions and leaves the state of the universe as it is ([Always](Always.lean), [Slices](Slices.lean)). |
+
+The last row has a converse. Take all states of the universe and not only those that never change. If the history of each of them obeyed one law, so that the rate of change of the rest were a function of the state of the rest and of $t$, then the questions would not change at all ([Gradual](Gradual.lean) `lawless`). So the rest has a law of motion only because the state of the universe is not just any state.
+
 Change is a fact, and so is the lack of it: the rest changes if and only if it is entangled with the clock, for a clock that does not act on it. In general the change comes from the part of the state in which the clock shows another reading.
 
 ## Limits
 
 - **The question is an input.** If $T$ is any map that commutes with the energy operator, the questions $T^{-1}E_tT$ are as good as $E_t$. They make another clock with another rest. For a clock with all energies from $-\infty$ to $\infty$ there is a choice for which the rest never changes. Stoica makes this point against the usual account. The theorems here say that each question fixes a history. They do not remove the choice. Almost every choice gives a history in which something happens (`typical`), and the histories differ from question to question. This is known as the multiple choice problem. The theorem shows how large it is. It does not solve it.
-- **Finitely many "yes" states.** `typical` treats questions with finitely many "yes" states. In such a question the rest has finitely many states. The other theorems have no such limit.
+- **Finitely many "yes" states.** `typical` treats questions with finitely many "yes" states. In such a question the rest has finitely many states. `vast` has no such limit, but it assumes that no state has a sharp energy. Reading the time from the bare set of questions (`untold`) is proved for finitely many "yes" states only.
+- **"Almost every"** means: near every question there is such a question. For finitely many "yes" states it also means all but finitely many questions on a suitable line through any question. No probability is assigned to questions.
+- **Slices.** General relativity lets one multiply the constraint by any function. The solutions stay the same, but the energy operator, the family of questions and the time change. For the universe of Kasner the time belongs to slices with steps proportional to the volume. The theorems say what each family of questions tells. They do not prefer one choice of slices.
+- **Few degrees of freedom.** The universe of Kasner has the same state at every place of space. Its constraint is exact in general relativity, but it is the constraint of a very special universe, and it is made quantum after the choice of slices.
 - **What the rest is called.** For a clock that acts on the rest, "the same state at $t$" is defined by neighbouring questions. It need not be what an observer would call the same, for instance a state with the same number of particles. The two agree up to $2g\lVert B\rVert t$, so they part for a strong interaction or a long time. The questions $E_t$ also contain the interaction. If one keeps the simple questions "the hand of the clock shows $t$" instead, the comparison is simple, but the law changes with $t$ and need not keep lengths.
 - **Far readings.** With an interaction, the comparison of two far readings depends on which readings are asked in between. Neighbouring readings have no such choice. A clock with one direction of time has a natural order, so this is no gap in the theorems. With several directions of time there is no such order, and the comparison depends on the route as far as the averaged energies fail to commute (`apart`).
 - **Asking questions one after the other** on states that satisfy the constraint is what Kuchař criticized. The answer of Höhn, Smith and Lock is used here. `Solutions` and `Unchanged` show that solutions and products of two readings are enough.
@@ -220,7 +254,8 @@ Change is a fact, and so is the lack of it: the rest changes if and only if it i
 | Semião and Chataignier 2026, [arXiv:2610.40791](https://arxiv.org/abs/2610.40791) | One frame for several approaches to such clocks. The evolution "is generally not unitary if the clock and the system of interest interact with one another". | With the questions moved by the full energy operator and compared by their neighbours, it is unitary. |
 | Giesel and Sathe 2026, [arXiv:2611.36434](https://arxiv.org/abs/2611.36434) | Questions moved by the full energy operator, for clocks that act on the rest. To first order the energy contains the interaction averaged over the clock, with corrections. | **The nearest work for interacting clocks.** The comparison by neighbouring questions is not used there. With it, the averaged energy is exact. |
 | Favalli and Smerzi 2022, [arXiv:2112.04057](https://arxiv.org/abs/2112.04057) | For "the vast majority of randomly chosen wave-functions of the Universe" a small system changes in time relative to its surroundings as the clock. | The state is random there, and the clock and the rest are given and do not act on each other. In `typical` the state and the energy are given and the question is random. |
-| Albrecht and Iglesias 2008 | With a free choice of the clock, a state contains almost any law ("clock ambiguity"). | Here the energy operator is given and moves the question. Then each question gives one law. |
+| Vishal and Nandy 2026, [arXiv:2605.06093](https://arxiv.org/abs/2605.06093), [arXiv:2610.21528](https://arxiv.org/abs/2610.21528) | The universe of Kasner with a quantum clock. The clock is one difference between the rates of expansion, with sharp readings, and does not act on the rest. | The same constraint. Here no clock is chosen, and the questions are moved by the whole constraint. |
+| Albrecht and Iglesias 2008, [arXiv:0708.2743](https://arxiv.org/abs/0708.2743) | With a free choice of the clock, a state contains almost any law ("clock ambiguity"). | Here the energy operator is given and moves the question. Then each question gives one law. |
 | Kato 1950; Wilczek and Zee 1984 | How a moving family of projections compares its states. | The rule `Rule`. It is standard. |
 | Misra and Sudarshan 1977; Burgarth, Facchi, Giovannetti, Nakazato, Pascazio and Yuasa 2013, [arXiv:1305.6433](https://arxiv.org/abs/1305.6433) | Asking a question again and again gives the evolution with $EHE$ (quantum Zeno dynamics). | The energy of the rest is this operator. |
 | Burgarth, Facchi, Giovannetti, Nakazato, Pascazio and Yuasa 2014, [arXiv:1403.5752](https://arxiv.org/abs/1403.5752) | Two energies that commute need not commute after projection. "Almost any quantum dynamics will become universal once 'observed'". | The example `happens` is of this kind. For two directions of time it means that routes can turn a state of the rest into almost any other. |
@@ -239,8 +274,9 @@ No paper found says that overlapping questions fix the clock, the rest and the l
 - That a question in quantum mechanics is a projection, and that a change of description is a map of all states.
 - The existence of the group $e^{-ith}$ if $h$ is not bounded. `Energy` takes it as given. For bounded $h$ it is proved in `Always`.
 - That the readings of a given real clock change smoothly.
-- That $E_t$ never comes back close to an earlier question. This is a hypothesis of `clocks`, and it fails for a clock that repeats.
-- The step from general relativity to the equation in `Volume`.
+- That $E_t$ never comes back close to an earlier question. This is a hypothesis of `clocks`, and it fails for a clock that repeats. It is proved for the universe of Kasner.
+- The step from general relativity to the equation in `Volume` and to the constraint of the universe of Kasner.
+- That the time since the volume was zero is finite for a clock carried along. This is a one-line calculation in classical relativity.
 - The names: clock, rest, question, time.
 
 ## Files
@@ -268,6 +304,10 @@ No paper found says that overlapping questions fix the clock, the rest and the l
 | [Solely.lean](Solely.lean), [Weakly.lean](Weakly.lean) | Only the set of questions. A weak interaction. Two, two. |
 | [Almost.lean](Almost.lean), [Passes.lean](Passes.lean) | Which questions see change in a finite universe. Three, four. |
 | [Boundless.lean](Boundless.lean), [Typical.lean](Typical.lean), [Measured.lean](Measured.lean), [Occurs.lean](Occurs.lean) | Almost every question sees time in an infinite universe. Five, three, three, two. |
+| [Kasner.lean](Kasner.lean), [Swells.lean](Swells.lean) | The universe of Kasner, and which time it has. Seven, three. |
+| [Untold.lean](Untold.lean), [Departs.lean](Departs.lean), [Common.lean](Common.lean) | The time read off from the bare set of questions. Two questions with one time. Six, six, three. |
+| [Vast.lean](Vast.lean), [Wide.lean](Wide.lean), [Plenty.lean](Plenty.lean) | Questions with infinitely many "yes" states. Six, six, four. |
+| [Gradual.lean](Gradual.lean) | What needs a symmetry and what does not. Five. |
 | [Routes.lean](Routes.lean), [Agrees.lean](Agrees.lean), [Represent.lean](Represent.lean) | More than one direction of time. Eight, five, five. |
 | [Slight.lean](Slight.lean) | Routes for a clock that acts on the rest slightly. Three. |
 | [Aloof.lean](Aloof.lean) | Any group of symmetries and a clock that does not act on the rest. Two. |
