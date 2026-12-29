@@ -279,8 +279,6 @@ theorem good {x : D} (f : Away V ι x) {k : ℕ} {a : ℝ} (a0 : a ≠ 0) (touch
   · rw [h]; exact zero j
   · exact off i j h
 
-variable [CompleteSpace J]
-
 /-- If one question with finitely many "yes" states does not come back, some single state does not come back. -/
 theorem single {m : ℕ} {f : Fin m → D} (far : Far V ι f) : ∃ x : D, Away V ι x := by
   classical

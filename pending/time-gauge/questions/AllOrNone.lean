@@ -1,5 +1,4 @@
 import Criterion
-import Mathlib.Analysis.InnerProductSpace.Orthonormal
 import Mathlib.Analysis.Real.Cardinality
 
 /- One question comes back, another does not. How are the two kinds spread in one universe? -/
@@ -23,17 +22,6 @@ def Along (V : ℝ → J →ₗᵢ[ℂ] J) (s : ℕ → ℝ) : Submodule ℂ J w
 
 theorem mem {s : ℕ → ℝ} {x : J} : x ∈ Along V s ↔ Tendsto (fun n => V (s n) x) atTop (𝓝 x) := Iff.rfl
 
-theorem closed (s : ℕ → ℝ) : IsClosed (Along V s : Set J) := by
-  refine isClosed_of_closure_subset fun x hx => ?_
-  refine Metric.tendsto_atTop.mpr fun ε ε0 => ?_
-  obtain ⟨y, hy, d⟩ := Metric.mem_closure_iff.mp hx (ε / 3) (by linarith)
-  obtain ⟨N, hN⟩ := Metric.tendsto_atTop.mp (mem.mp hy) (ε / 3) (by linarith)
-  refine ⟨N, fun n hn => ?_⟩
-  have a := hN n hn
-  have b := dist_triangle4 (V (s n) x) (V (s n) y) y x
-  rw [(V (s n)).dist_map, dist_comm y x] at b
-  linarith
-
 /-- What keeps a space of states, together with its adjoint, commutes with the projection to it. -/
 theorem commute (M : Submodule ℂ J) [M.HasOrthogonalProjection] {T T' : J → J} (sub : ∀ x y, T (x - y) = T x - T y) (ad : ∀ x y, ⟪T x, y⟫_ℂ = ⟪x, T' y⟫_ℂ) (h : ∀ m ∈ M, T m ∈ M) (h' : ∀ m ∈ M, T' m ∈ M) (x : J) :
     M.starProjection (T x) = T (M.starProjection x) := by
@@ -41,75 +29,139 @@ theorem commute (M : Submodule ℂ J) [M.HasOrthogonalProjection] {T T' : J → 
   rw [← sub, ad]
   exact Submodule.starProjection_inner_eq_zero _ _ (h' m hm)
 
-variable [CompleteSpace J]
-
-instance (s : ℕ → ℝ) : (Along V s).HasOrthogonalProjection :=
-  haveI : CompleteSpace (Along V s) := (closed s).completeSpace_coe
-  inferInstance
-
 variable (w : World V ι U H ψ)
 include w
 
-omit [CompleteSpace J] in
 theorem swapT (a b : ℝ) (x : J) : V a (V b x) = V b (V a x) := by rw [← w.add, ← w.add, add_comm]
 
-omit [CompleteSpace J] in
-theorem moves (s : ℕ → ℝ) (t : ℝ) : ∀ m ∈ Along V s, V t m ∈ Along V s := fun m hm => by
-  have := ((V t).continuous.tendsto m).comp (mem.mp hm)
-  exact this.congr fun n => swapT w t (s n) m
+/-- What the step `V t` changes. -/
+def change (V : ℝ → J →ₗᵢ[ℂ] J) (t : ℝ) (x : J) : J := V t x - x
 
-theorem keeps (r s : ℕ → ℝ) : ∀ m ∈ Along V s, (Along V r).starProjection m ∈ Along V s := fun m hm => by
-  have := ((Along V r).starProjection.continuous.tendsto m).comp (mem.mp hm)
-  exact this.congr fun n => commute (Along V r) (T := V (s n)) (T' := V (-s n)) (map_sub _) (adj w (s n)) (moves w r _) (moves w r _) m
+omit w in
+theorem change_le (t : ℝ) (x : J) : ‖change V t x‖ ≤ 2 * ‖x‖ := by
+  have := norm_sub_le (V t x) x
+  rw [(V t).norm_map] at this
+  unfold change; linarith
+
+omit w in
+theorem change_add (t : ℝ) (x y : J) (z : ℂ) : change V t (y + z • x) = change V t y + z • change V t x := by
+  unfold change; rw [map_add, map_smul, smul_sub]; abel
+
+theorem change_comm (s t : ℝ) (x : J) : change V s (change V t x) = change V t (change V s x) := by
+  unfold change; rw [map_sub, map_sub, swapT w s t]; abel
+
+omit w in
+/-- The product of two changes of `x` is at most as large as what both together do to `x`. -/
+theorem change_inner (s t : ℝ) (x : J) : ‖⟪change V s x, change V t x⟫_ℂ‖ ≤ ‖x‖ * ‖change V s (change V t x)‖ := by
+  have e : ⟪change V s x, change V t x⟫_ℂ = -⟪V s x, change V s (change V t x)⟫_ℂ := by
+    show ⟪V s x - x, change V t x⟫_ℂ = -⟪V s x, V s (change V t x) - change V t x⟫_ℂ
+    rw [inner_sub_left, inner_sub_right, (V s).inner_map_map]; ring
+  rw [e, norm_neg, ← (V s).norm_map x]
+  exact norm_inner_le_norm _ _
+
+omit w in
+theorem change_self (t : ℝ) (x : J) : ‖change V t x‖ ^ 2 = -2 * RCLike.re ⟪x, change V t x⟫_ℂ := by
+  have a := norm_add_sq (𝕜 := ℂ) x (change V t x)
+  have b : x + change V t x = V t x := by unfold change; abel
+  rw [b, (V t).norm_map] at a
+  linarith
+
+/-- **Room for few.** Let finitely many steps, one for each number `ε` in `F`, change `y + ε x` hardly at all, but each of them changes `x` by at least `η`. Then `F` has at most `(4 ‖x‖ ^ 2 + 1) / η ^ 2` members. -/
+theorem room (x y : J) (F : Finset ℝ) {η : ℝ} (η0 : 0 < η) (h : ∀ δ > 0, ∀ ε ∈ F, ∃ t, ‖change V t (y + (ε : ℂ) • x)‖ ≤ δ ∧ η ≤ ‖change V t x‖) : F.card * η ^ 2 ≤ 4 * ‖x‖ ^ 2 + 1 := by
+  classical
+  -- Different numbers in `F` are at least `g` apart.
+  obtain ⟨g, g0, hg⟩ : ∃ g > 0, ∀ a ∈ F, ∀ b ∈ F, a ≠ b → g ≤ |a - b| := by
+    by_cases ne : F.offDiag.Nonempty
+    · obtain ⟨p, hp, mn⟩ := F.offDiag.exists_min_image (fun p => |p.1 - p.2|) ne
+      have := (Finset.mem_offDiag.mp hp).2.2
+      exact ⟨_, abs_pos.mpr (sub_ne_zero.mpr this), fun a ha b hb n => mn (a, b) (Finset.mem_offDiag.mpr ⟨ha, hb, n⟩)⟩
+    · exact ⟨1, one_pos, fun a ha b hb n => absurd ⟨(a, b), Finset.mem_offDiag.mpr ⟨ha, hb, n⟩⟩ ne⟩
+  let N : ℝ := F.card
+  have N0 : 0 ≤ N := Nat.cast_nonneg _
+  let δ := g / (4 * (N ^ 2 * ‖x‖ + 1))
+  have δ0 : 0 < δ := by positivity
+  choose! t small big using fun ε (hε : ε ∈ F) => h δ δ0 ε hε
+  let v : ℝ → J := fun ε => change V (t ε) x
+  -- The changes of `x` are nearly at right angles to each other.
+  have right : ∀ a ∈ F, ∀ b ∈ F, a ≠ b → N ^ 2 * ‖⟪v a, v b⟫_ℂ‖ ≤ 1 := fun a ha b hb n => by
+    have e : ((a : ℂ) - b) • change V (t a) (v b) = change V (t b) (change V (t a) (y + (a : ℂ) • x)) - change V (t a) (change V (t b) (y + (b : ℂ) • x)) := by
+      rw [change_add, change_add, change_add, change_add, change_comm w (t b) (t a), change_comm w (t b) (t a), sub_smul]; abel
+    have l : g * ‖change V (t a) (v b)‖ ≤ 4 * δ := by
+      have h₁ := (change_le (V := V) (t b) (change V (t a) (y + (a : ℂ) • x))).trans (mul_le_mul_of_nonneg_left (small a ha) zero_le_two)
+      have h₂ := (change_le (V := V) (t a) (change V (t b) (y + (b : ℂ) • x))).trans (mul_le_mul_of_nonneg_left (small b hb) zero_le_two)
+      have h₃ : ‖((a : ℂ) - b) • change V (t a) (v b)‖ ≤ 4 * δ := by rw [e]; exact (norm_sub_le _ _).trans (by linarith)
+      rw [norm_smul, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs] at h₃
+      exact (mul_le_mul_of_nonneg_right (hg a ha b hb n) (norm_nonneg _)).trans h₃
+    have l' : (N ^ 2 * ‖x‖ + 1) * ‖change V (t a) (v b)‖ ≤ 1 := by
+      have : 4 * δ * (N ^ 2 * ‖x‖ + 1) = g := by show 4 * (g / (4 * (N ^ 2 * ‖x‖ + 1))) * _ = g; field_simp
+      refine le_of_mul_le_mul_left ?_ g0
+      calc g * ((N ^ 2 * ‖x‖ + 1) * ‖change V (t a) (v b)‖) = (g * ‖change V (t a) (v b)‖) * (N ^ 2 * ‖x‖ + 1) := by ring
+        _ ≤ 4 * δ * (N ^ 2 * ‖x‖ + 1) := mul_le_mul_of_nonneg_right l (by positivity)
+        _ = g * 1 := by rw [this, mul_one]
+    have i := change_inner (V := V) (t a) (t b) x
+    calc N ^ 2 * ‖⟪v a, v b⟫_ℂ‖ ≤ N ^ 2 * (‖x‖ * ‖change V (t a) (v b)‖) := mul_le_mul_of_nonneg_left i (by positivity)
+      _ ≤ (N ^ 2 * ‖x‖ + 1) * ‖change V (t a) (v b)‖ := by nlinarith [norm_nonneg (change V (t a) (v b))]
+      _ ≤ 1 := l'
+  -- Compare `x` with half their sum.
+  let σ := ∑ a ∈ F, ‖v a‖ ^ 2
+  have s₁ : RCLike.re ⟪x, ∑ a ∈ F, v a⟫_ℂ = -(σ / 2) := by
+    rw [inner_sum, map_sum]
+    have : ∀ a ∈ F, RCLike.re ⟪x, v a⟫_ℂ = -(1 / 2) * ‖v a‖ ^ 2 := fun a _ => by rw [change_self]; ring
+    rw [Finset.sum_congr rfl this, ← Finset.mul_sum]
+    show _ = -((∑ a ∈ F, ‖v a‖ ^ 2) / 2); ring
+  have s₂ : ‖∑ a ∈ F, v a‖ ^ 2 ≤ σ + 1 := by
+    have e : ‖∑ a ∈ F, v a‖ ^ 2 = ∑ a ∈ F, ∑ b ∈ F, RCLike.re ⟪v a, v b⟫_ℂ := by
+      rw [← inner_self_eq_norm_sq (𝕜 := ℂ), sum_inner, map_sum]
+      exact Finset.sum_congr rfl fun a _ => by rw [inner_sum, map_sum]
+    have one : ∀ a ∈ F, ∑ b ∈ F, RCLike.re ⟪v a, v b⟫_ℂ ≤ ‖v a‖ ^ 2 + ∑ b ∈ F, 1 / N ^ 2 := fun a ha => by
+      have Np : 0 < N ^ 2 := by have : 0 < N := Nat.cast_pos.mpr (Finset.card_pos.mpr ⟨a, ha⟩); positivity
+      rw [← Finset.add_sum_erase _ _ ha, inner_self_eq_norm_sq (𝕜 := ℂ)]
+      refine add_le_add_left ((Finset.sum_le_sum fun b hb => ?_).trans (Finset.sum_le_sum_of_subset_of_nonneg (Finset.erase_subset a F) fun _ _ _ => by positivity)) _
+      rw [le_div_iff₀ Np, mul_comm]
+      have := right a ha b (Finset.mem_of_mem_erase hb) (Finset.ne_of_mem_erase hb).symm
+      exact (mul_le_mul_of_nonneg_left (RCLike.re_le_norm _) Np.le).trans this
+    rw [e]
+    refine (Finset.sum_le_sum one).trans ?_
+    rw [Finset.sum_add_distrib, Finset.sum_const, Finset.sum_const, nsmul_eq_mul, nsmul_eq_mul]
+    refine add_le_add_left ?_ _
+    show N * (N * (1 / N ^ 2)) ≤ 1
+    rcases eq_or_lt_of_le N0 with z | p
+    · rw [← z]; norm_num
+    · exact le_of_eq (by field_simp)
+  have pos := norm_add_sq (𝕜 := ℂ) x (((1 / 2 : ℝ) : ℂ) • ∑ a ∈ F, v a)
+  have r : ∀ z : ℂ, RCLike.re (((1 / 2 : ℝ) : ℂ) * z) = 1 / 2 * RCLike.re z := fun z => Complex.re_ofReal_mul _ _
+  rw [inner_smul_right, r, s₁, norm_smul, mul_pow, Complex.norm_real] at pos
+  have low : F.card * η ^ 2 ≤ σ := by
+    rw [← nsmul_eq_mul]
+    exact Finset.card_nsmul_le_sum _ _ _ fun a ha => pow_le_pow_left₀ η0.le (big a ha) 2
+  have p0 : 0 ≤ ‖x + ((1 / 2 : ℝ) : ℂ) • ∑ a ∈ F, v a‖ ^ 2 := by positivity
+  have half : ‖(1 / 2 : ℝ)‖ ^ 2 = 1 / 4 := by norm_num
+  rw [pos, half] at p0
+  linarith
 
 /-- **Two states and their sums.** If `y + ε x` comes back along some times and `x` does not, then `ε` is one of countably many numbers. -/
 theorem few (x y : J) : {ε : ℝ | ∃ s, y + (ε : ℂ) • x ∈ Along V s ∧ x ∉ Along V s}.Countable := by
-  let B := {ε : ℝ | ∃ s, y + (ε : ℂ) • x ∈ Along V s ∧ x ∉ Along V s}
-  choose s hs using fun ε : B => ε.2
-  let P : B → J →L[ℂ] J := fun ε => (Along V (s ε)).starProjection
-  let a : B → J := fun ε => x - P ε x
-  have sy : ∀ ε u v, ⟪P ε u, v⟫_ℂ = ⟪u, P ε v⟫_ℂ := fun ε u v => (Along V (s ε)).starProjection_isSymmetric u v
-  have co : ∀ ε δ u, P ε (P δ u) = P δ (P ε u) := fun ε δ u => commute (Along V (s ε)) (map_sub _) (sy δ) (keeps w _ _) (keeps w _ _) u
-  have a0 : ∀ ε, a ε ≠ 0 := fun ε h => (hs ε).2 (by
-    have : x = P ε x := sub_eq_zero.mp h
-    rw [this]; exact Submodule.starProjection_apply_mem _ _)
-  have ya : ∀ ε, y - P ε y = -((ε : ℝ) : ℂ) • a ε := fun ε => by
-    have : P ε (y + ((ε : ℝ) : ℂ) • x) = y + ((ε : ℝ) : ℂ) • x := Submodule.starProjection_eq_self_iff.mpr (hs ε).1
-    rw [map_add, map_smul] at this
-    have e : y = P ε y + ((ε : ℝ) : ℂ) • P ε x - ((ε : ℝ) : ℂ) • x := eq_sub_of_add_eq this.symm
-    show y - P ε y = -((ε : ℝ) : ℂ) • (x - P ε x)
-    nth_rw 1 [e]
-    rw [neg_smul, smul_sub]
-    abel
-  -- The parts of `x` that do not come back are at right angles to each other.
-  have ex : ∀ ε δ u v, ⟪u - P ε u, v - P δ v⟫_ℂ = ⟪u - P δ u, v - P ε v⟫_ℂ := fun ε δ u v => by
-    simp only [inner_sub_left, inner_sub_right, sy, co ε δ]
-    ring
-  have or : ∀ ε δ, ε ≠ δ → ⟪a ε, a δ⟫_ℂ = 0 := fun ε δ n => by
-    have h₁ := ex ε δ y x
-    rw [ya, ya, inner_smul_left, inner_smul_left] at h₁
-    have h₂ : ⟪a ε, a δ⟫_ℂ = ⟪a δ, a ε⟫_ℂ := ex ε δ x x
-    change _ * ⟪a ε, a δ⟫_ℂ = _ * ⟪a δ, a ε⟫_ℂ at h₁
-    rw [← h₂, ← sub_eq_zero, ← sub_mul] at h₁
-    refine (mul_eq_zero.mp h₁).resolve_left fun h => n (Subtype.ext ?_)
-    simp only [map_neg, Complex.conj_ofReal] at h
-    have : ((ε : ℝ) : ℂ) = ((δ : ℝ) : ℂ) := by linear_combination -h
-    exact_mod_cast this
-  let e : B → J := fun ε => ((‖a ε‖⁻¹ : ℝ) : ℂ) • a ε
-  have on : Orthonormal ℂ e := ⟨fun ε => by simp only [e]; rw [norm_smul, Complex.norm_real, norm_inv, norm_norm, inv_mul_cancel₀ (norm_ne_zero_iff.mpr (a0 ε))],
-    fun ε δ n => by simp only [e]; rw [inner_smul_left, inner_smul_right, or ε δ n, mul_zero, mul_zero]⟩
-  have c := (on.inner_products_summable x).countable_support
-  have all : Function.support (fun ε => ‖⟪e ε, x⟫_ℂ‖ ^ 2) = Set.univ := Set.eq_univ_of_forall fun ε => by
-    have h : ⟪a ε, x⟫_ℂ = ⟪a ε, a ε⟫_ℂ := by
-      have := Submodule.starProjection_inner_eq_zero (K := Along V (s ε)) x _ (Submodule.starProjection_apply_mem _ x)
-      show _ = ⟪a ε, x - P ε x⟫_ℂ
-      rw [inner_sub_right, show ⟪a ε, P ε x⟫_ℂ = 0 from this, sub_zero]
-    refine pow_ne_zero 2 (norm_ne_zero_iff.mpr ?_)
-    simp only [e]
-    rw [inner_smul_left, h]
-    exact mul_ne_zero (by rw [Complex.conj_ofReal]; exact_mod_cast inv_ne_zero (norm_ne_zero_iff.mpr (a0 ε))) (inner_self_ne_zero.mpr (a0 ε))
-  rw [all] at c
-  exact Set.countable_coe_iff.mp (Set.countable_univ_iff.mp c)
+  let B : ℕ → Set ℝ := fun m => {ε : ℝ | ∀ δ > 0, ∃ t, ‖change V t (y + (ε : ℂ) • x)‖ ≤ δ ∧ 1 / ((m : ℝ) + 1) ≤ ‖change V t x‖}
+  have fin : ∀ m, (B m).Finite := fun m => by
+    by_contra inf
+    have η0 : 0 < 1 / ((m : ℝ) + 1) := by positivity
+    obtain ⟨M, hM⟩ := exists_nat_gt ((4 * ‖x‖ ^ 2 + 1) / (1 / ((m : ℝ) + 1)) ^ 2)
+    obtain ⟨F, sub, card⟩ := Set.Infinite.exists_subset_card_eq inf M
+    have := room w x y F η0 fun δ δ0 ε hε => sub hε δ δ0
+    rw [div_lt_iff₀ (by positivity)] at hM
+    rw [card] at this
+    linarith
+  refine (Set.countable_iUnion fun m => (fin m).countable).mono fun ε ⟨s, hs, n⟩ => ?_
+  rw [mem, Metric.tendsto_atTop] at n
+  push_neg at n
+  obtain ⟨η, η0, hn⟩ := n
+  obtain ⟨m, hm⟩ := exists_nat_one_div_lt η0
+  refine Set.mem_iUnion.mpr ⟨m, fun δ δ0 => ?_⟩
+  obtain ⟨N, hN⟩ := Metric.tendsto_atTop.mp (mem.mp hs) δ δ0
+  obtain ⟨n, h₁, h₂⟩ := hn N
+  refine ⟨s n, ?_, ?_⟩
+  · have := hN n h₁; rw [dist_eq_norm] at this; exact this.le
+  · rw [dist_eq_norm] at h₂; exact hm.le.trans h₂
 
 /-- Among the sums of finitely many states there is one that comes back only when all of them do. -/
 theorem one (F : Finset J) : ∃ u ∈ Submodule.span ℂ (F : Set J), ∀ s, u ∈ Along V s → ∀ x ∈ F, x ∈ Along V s := by
@@ -132,7 +184,7 @@ theorem one (F : Finset J) : ∃ u ∈ Submodule.span ℂ (F : Set J), ∀ s, u 
     · exact hx
     · exact h s this y hy
 
-omit [CompleteSpace J] w in
+omit w in
 theorem inside {c : Fin k → D} {s : ℕ → ℝ} (h : ∀ i, ι (c i) ∈ Along V s) {x : D} (hx : x ∈ Yes c) : ι x ∈ Along V s := by
   refine Submodule.span_induction (p := fun x _ => ι x ∈ Along V s) ?_ ?_ ?_ ?_ hx
   · rintro _ ⟨j, rfl⟩; exact h j
@@ -140,7 +192,6 @@ theorem inside {c : Fin k → D} {s : ℕ → ℝ} (h : ∀ i, ι (c i) ∈ Alon
   · intro x y _ _ a b; show ι (x + y) ∈ _; rw [map_add]; exact Submodule.add_mem _ a b
   · intro z x _ a; show ι (z • x) ∈ _; rw [map_smul]; exact Submodule.smul_mem _ _ a
 
-omit [CompleteSpace J] in
 theorem yes {c : Fin k → D} {x : D} (h : asked V ι c 0 (ι x) = ι x) : x ∈ Yes c := by
   have e : (LinearMap.range (put ι c).toLinearMap).starProjection (ι x) = ι x := by
     rw [← h]
@@ -151,7 +202,7 @@ theorem yes {c : Fin k → D} {x : D} (h : asked V ι c 0 (ι x) = ι x) : x ∈
   rw [← ι.injective hv']
   exact v.2
 
-omit [CompleteSpace J] w in
+omit w in
 theorem size (u v : J) : ‖swap u u - swap v v‖ ≤ (‖u‖ + ‖v‖) * ‖u - v‖ := by
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun z => ?_
   have e : (swap u u - swap v v) z = ⟪u, z⟫_ℂ • (u - v) + ⟪u - v, z⟫_ℂ • v := by
@@ -163,7 +214,7 @@ theorem size (u v : J) : ‖swap u u - swap v v‖ ≤ (‖u‖ + ‖v‖) * ‖
   have b := mul_le_mul_of_nonneg_right (norm_inner_le_norm (𝕜 := ℂ) (u - v) z) (norm_nonneg v)
   linarith
 
-omit [CompleteSpace J] w in
+omit w in
 theorem follow {m : ℕ} {f : ℕ → Fin m → J} {v : Fin m → J} (l : ∀ i, Tendsto (fun n => f n i) atTop (𝓝 (v i))) : Tendsto (fun n => ∑ i, swap (f n i) (f n i)) atTop (𝓝 (∑ i, swap (v i) (v i))) := by
   refine tendsto_iff_norm_sub_tendsto_zero.mpr (squeeze_zero (g := fun n => ∑ i, (‖f n i‖ + ‖v i‖) * ‖f n i - v i‖) (fun _ => norm_nonneg _) (fun n => ?_) ?_)
   · rw [← Finset.sum_sub_distrib]
@@ -171,7 +222,6 @@ theorem follow {m : ℕ} {f : ℕ → Fin m → J} {v : Fin m → J} (l : ∀ i,
   · have := tendsto_finset_sum Finset.univ fun i _ => ((l i).norm.add_const ‖v i‖).mul (tendsto_iff_norm_sub_tendsto_zero.mp (l i))
     simpa using this
 
-omit [CompleteSpace J] in
 /-- If all "yes" states come back along some times, the question comes back. -/
 theorem back {c : Fin k → D} {s : ℕ → ℝ} (h : ∀ i, ι (c i) ∈ Along V s) : Tendsto (fun n => asked V ι c (s n)) atTop (𝓝 (asked V ι c 0)) := by
   obtain ⟨m, b, -, -, fix, p⟩ := parts w c
@@ -181,7 +231,6 @@ theorem back {c : Fin k → D} {s : ℕ → ℝ} (h : ∀ i, ι (c i) ∈ Along 
   rw [e, p 0]
   exact follow (f := fun n i => V (s n) (ι (b i))) (v := fun i => V 0 (ι (b i))) hb
 
-omit [CompleteSpace J] in
 /-- If a question comes back, then all its "yes" states come back together. -/
 theorem returns {c : Fin k → D} (nf : ¬Far V ι c) : ∃ s : ℕ → ℝ, Tendsto (fun n => |s n|) atTop atTop ∧ ∀ i, ι (c i) ∈ Along V s := by
   unfold Far at nf
@@ -251,7 +300,6 @@ theorem returns {c : Fin k → D} (nf : ¬Far V ι c) : ∃ s : ℕ → ℝ, Ten
   refine ⟨s, tendsto_atTop_mono hs tendsto_natCast_atTop_atTop, fun i => ?_⟩
   exact tendsto_iff_norm_sub_tendsto_zero.mpr (squeeze_zero (fun _ => norm_nonneg _) (fun N => hs' N i) tendsto_one_div_add_atTop_nhds_zero_nat)
 
-omit [CompleteSpace J] in
 theorem not_far {c : Fin k → D} {s : ℕ → ℝ} (inf : Tendsto (fun n => |s n|) atTop atTop) (h : ∀ i, ι (c i) ∈ Along V s) : ¬Far V ι c := fun ⟨η, η0, T, f⟩ => by
   have a := (tendsto_iff_norm_sub_tendsto_zero.mp (back w h)).eventually_lt_const η0
   obtain ⟨n, h₁, h₂⟩ := (a.and (inf.eventually_gt_atTop T)).exists
@@ -305,6 +353,7 @@ theorem all_or_none :
   · push_neg at h
     exact Or.inl fun m c R t bij q => h m c ((Criterion.exactly w c bij).mp q)
 
+#print axioms room
 #print axioms few
 #print axioms one
 #print axioms returns

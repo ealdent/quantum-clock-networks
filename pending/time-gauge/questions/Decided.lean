@@ -8,7 +8,7 @@ namespace Decided
 open Typical Untold Filter Boundless Bare Enough
 open scoped InnerProductSpace Topology
 
-variable {D J : Type*} [NormedAddCommGroup D] [InnerProductSpace ℂ D] [NormedAddCommGroup J] [InnerProductSpace ℂ J] [CompleteSpace J]
+variable {D J : Type*} [NormedAddCommGroup D] [InnerProductSpace ℂ D] [NormedAddCommGroup J] [InnerProductSpace ℂ J]
 variable {V : ℝ → J →ₗᵢ[ℂ] J} {ι : D →ₗᵢ[ℂ] J} {U : ℝ → D → D} {H : D →ₗ[ℂ] J} {ψ : D →ₗ[ℂ] ℂ} {k : ℕ}
 
 variable (w : World V ι U H ψ)
@@ -38,7 +38,7 @@ theorem mix {m : ℕ} {f : Fin m → D} (far : Far V ι f) {A : Set (Fin (k + 1)
   simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_not] at n
   exact ⟨_, hO' (hδ hε), n.2, n.1⟩
 
-omit [CompleteSpace J] w in
+omit w in
 /-- If a question sees change, so do all but finitely many on a straight line through it. -/
 theorem sees {c : Fin (k + 1) → D} (s : Sees ι H ψ c) (d : Fin (k + 1) → D) : {ε : ℝ | ¬Sees ι H ψ fun i => c i + (ε : ℂ) • d i}.Finite := by
   have flip : ∀ ε : ℝ, (fun i => (c i + d i) + (ε : ℂ) • (c i - (c i + d i))) = fun i => c i + ((1 - ε : ℝ) : ℂ) • d i := fun ε => funext fun i => by
@@ -50,12 +50,12 @@ theorem sees {c : Fin (k + 1) → D} (s : Sees ι H ψ c) (d : Fin (k + 1) → D
   show ¬Sees ι H ψ fun i => c i + ((1 - (1 - ε) : ℝ) : ℂ) • d i
   rw [sub_sub_cancel]; exact hε
 
-omit [CompleteSpace J] w in
+omit w in
 theorem leaves {c : Fin (k + 1) → D} (g : Good 0 (products V ι c)) (d : Fin (k + 1) → D) : {ε : ℝ | ¬Good 0 (products V ι fun i => c i + (ε : ℂ) • d i)}.Finite := by
   have := Bare.line (V := V) (ι := ι) (c₀ := c) (c₁ := fun i => c i + d i) (x₀ := 0) (by simpa using g)
   simpa only [add_sub_cancel_left] using this
 
-omit [CompleteSpace J] w in
+omit w in
 /-- If one question sees change, there is such a question near every question. -/
 theorem many {c₁ : Fin (k + 1) → D} (s : Sees ι H ψ c₁) : Dense {c : Fin (k + 1) → D | Sees ι H ψ c} := fun c => by
   have t : Continuous fun ε : ℝ => fun i => c i + (ε : ℂ) • (c₁ i - c i) := by fun_prop
@@ -72,7 +72,6 @@ theorem one_each {m : ℕ} {f : Fin m → D} (far : Far V ι f) {a b : Fin (k + 
   simp only [Set.mem_union, Set.mem_setOf_eq, not_or, not_not] at n
   exact hε n
 
-omit [CompleteSpace J] in
 /-- A state whose energy is a number is sharp. -/
 theorem sharp {x : D} {μ : ℂ} (n : H x = μ • ι x) : Returns.Sharp V (ι x) := by
   by_cases x0 : x = 0
@@ -88,7 +87,6 @@ theorem sharp {x : D} {μ : ℂ} (n : H x = μ • ι x) : Returns.Sharp V (ι x
   rw [zero_mul] at this
   exact sub_eq_zero.mp (norm_eq_zero.mp (le_antisymm this (norm_nonneg _)))
 
-omit [CompleteSpace J] in
 /-- If a question does not come back, the states with a sharp energy do not make up the universe. -/
 theorem mixed (dense : DenseRange ι) {m : ℕ} {f : Fin m → D} (far : Far V ι f) : ∃ y, ι y ∉ Submodule.span ℂ {x | Returns.Sharp V x} := by
   by_contra n
@@ -97,7 +95,6 @@ theorem mixed (dense : DenseRange ι) {m : ℕ} {f : Fin m → D} (far : Far V �
   rintro _ ⟨y, rfl⟩
   exact n y
 
-omit [CompleteSpace J] in
 /-- A state of finite length that never changes has the energy zero. -/
 theorem zero {Ψ : D} (e : ψ = innerₛₗ ℂ Ψ) (dense : DenseRange ι) : H Ψ = 0 := by
   subst e
@@ -115,7 +112,6 @@ theorem zero {Ψ : D} (e : ψ = innerₛₗ ℂ Ψ) (dense : DenseRange ι) : H 
 /-- What is asked of the state of the universe: it is not zero, and it has no finite length, or it has one and the energy operator is defined on it. -/
 def State (ψ : D →ₗ[ℂ] ℂ) : Prop := ¬Continuous ψ ∨ ∃ Ψ : D, Ψ ≠ 0 ∧ ψ = innerₛₗ ℂ Ψ
 
-omit [CompleteSpace J] in
 /-- If a question does not come back, there are questions that see change. -/
 theorem change (dense : DenseRange ι) (state : State ψ) {m : ℕ} {f : Fin m → D} (far : Far V ι f) (k : ℕ) : ∃ b : Fin (k + 2) → D, Sees ι H ψ b := by
   obtain ⟨y, hy⟩ := mixed w dense far
