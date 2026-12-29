@@ -345,6 +345,10 @@ EXPECTED = {
     "questions/Spans.lean": 3,
     "questions/Packets.lean": 3,
     "questions/Lifetime.lean": 7,
+    "questions/Gaps.lean": 3,
+    "questions/Sectors.lean": 4,
+    "questions/Shining.lean": 7,
+    "questions/Coupled.lean": 6,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -624,6 +628,10 @@ IMPORTS = {
     "questions/Packets.lean": ("questions/Spans.lean", "questions/Curved.lean", "questions/Stretched.lean"),
     "questions/Lifetime.lean": ("questions/Packets.lean", "questions/Duration.lean"),
     "questions/Duration.lean": ("questions/HowLong.lean",),
+    "questions/Gaps.lean": ("questions/Duration.lean",),
+    "questions/Sectors.lean": ("questions/Hubble.lean", "questions/Stretched.lean"),
+    "questions/Shining.lean": ("questions/Lifetime.lean", "questions/Sectors.lean"),
+    "questions/Coupled.lean": ("questions/Sectors.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -670,12 +678,12 @@ def library():
 
 def audit(rel, out, expected):
     seen = []
-    for name, used in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", out):
+    for name, used in re.findall(r"'(\S+)' depends on axioms:\s*\[([^\]]*)\]", out):
         keys = {a.strip() for a in used.split(",") if a.strip()}
         if not keys <= AXIOMS:
             raise SystemExit(f"{name} has unexpected axioms {keys - AXIOMS}")
         seen.append(name)
-    seen += re.findall(r"'([^']+)' does not depend on any axioms", out)
+    seen += re.findall(r"'(\S+)' does not depend on any axioms", out)
     if len(seen) != expected or len(set(seen)) != len(seen):
         raise SystemExit(f"{rel}: expected {expected} distinct axiom reports, received {len(seen)}")
     if "sorryAx" in out or "error:" in out or "warning:" in out:

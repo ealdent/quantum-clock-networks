@@ -4,18 +4,19 @@
 
 **[The study of questions](README.md) shows how time comes out of yes/no questions about a universe that does not change. This page asks in which universes this happens, and for how long the time lasts. The answer to the second question is exact and holds for every quantum universe: time lasts until the whole universe is again what it was. If this never happens, there is time of every length. If one state never comes back at all, there is time for ever.**
 
-**The curved universes of general relativity do not need a free field for this. Universes with curved space, a positive cosmological constant, matter, radiation, heavy interacting fields and fermions have time for ever, in a model with finitely many places. A closed universe of light has time for exactly one life, from its beginning to its end.**
+**The curved universes of general relativity do not need a free field for this. Universes with curved space, a positive cosmological constant, matter, radiation, heavy interacting fields and fermions have time for ever, in a model with finitely many places. If space expands evenly, light and charged matter can be quantum fields in continuous space that act on each other, with all the infinitely many waves of light. A closed universe of light has time for exactly one life, from its beginning to its end.**
 
 | Universe | What the clocks count | How long there is time | Lean |
 |---|---|---|---|
 | Curved, expanding at different rates in different directions (Bianchi IX, "Mixmaster"), with or without a field, with any cosmological constant | steps in proportion to the volume | for ever | [Bianchi](Bianchi.lean) `mixmaster`, `even` |
 | Positive cosmological constant, curved space, matter, radiation, finitely many places | time of clocks that are carried along | for ever | [Observed](Observed.lean) `emerges` |
 | The same with heavy fields that act on each other, and with fermions | the same | for ever | [Contents](Contents.lean) `emerges`, [Particles](Particles.lean) `emerges` |
+| Positive cosmological constant, expanding evenly, with light and charged matter as quantum fields that act on each other, all waves of light included | the same | for ever | [Coupled](Coupled.lean) `fields`, `charged` |
 | One constraint at every point of space, any matter | steps in proportion to the volume at the place, at suitable rates | for ever | [Everywhere](Everywhere.lean) `time`, `slicings` |
 | The vacuum of special relativity, beside a horizon | time of someone with constant acceleration | for ever | [Horizon](Horizon.lean) `vacuum` |
-| Closed, with light and fields that move like light | clocks made of light | exactly one life of the universe | [Lifetime](Lifetime.lean) `lifetime` |
+| Closed, with light and fields that move like light | clocks made of light | exactly one life of the universe | [Lifetime](Lifetime.lean) `lifetime`; with all waves of light, [Shining](Shining.lean) `light` |
 | The same, if two quantities swing at rates with an irrational ratio | the same | every length | [Lifetime](Lifetime.lean) `unequal` |
-| Any quantum universe | its own time | until the whole is again what it was | [Duration](Duration.lean) `exactly` |
+| Any quantum universe | its own time | until the whole is again what it was | [Duration](Duration.lean) `exactly`, from its energies [Gaps](Gaps.lean) `energies` |
 
 Read [Limits](#limits) before you use any row of this table. The second column matters: the same universe can have time for ever with one kind of clock and for a while with another.
 
@@ -61,6 +62,23 @@ The larger bound is about $2\cdot10^{-33}$ electronvolt. The Higgs, W and Z part
 
 > **The energy operator exists** if the laws have a mirror image, as they have when all motions can be reversed. Reversing the motion of an electron twice gives a minus sign, and this is covered (`energy`). Laws that treat matter and antimatter differently may have no such mirror image. Then there is an energy operator if the space of states has room for a second copy with the laws reversed. The constraint does not lead from one copy to the other ([Particles](Particles.lean) `wider`). The theorem about time holds for every energy operator, also for this one.
 
+## Light and charged matter with all their waves
+
+The universes above have finitely many quantities. A quantum field has infinitely many waves. If space is continuous and expands evenly, this can be treated as well.
+
+Sort the states into **sectors**. A sector $b$ says how many quanta there are in each wave of light and in each state of motion of the matter. There are infinitely many sectors, and in each of them the size of the universe and a field without mass have a wave function. In the time of clocks that are carried along the constraint contains
+
+- in each sector the terms of the size, of the curvature and of $\Lambda$, the rest masses $M_b$, which may depend on the field without mass, and $E_b/a$, the energy of the light and of all else that goes as one over the size $a$;
+- from sector to sector the terms $z_{cb}/a$, by which the interaction makes and takes up quanta. The electric charge has no unit, so the terms of electrodynamics have this form. They may be as large as one likes.
+
+> **There is time for ever.** Let each sector lead to finitely many others at a time. Then there is an energy operator. Whichever one takes, there are states that never change, and in each of them almost every question tells time and law, for ever ([Coupled](Coupled.lean) `fields`). If the laws have no mirror image, or if reversing time twice gives a minus sign, it is enough that the space of states has room for a second copy (`charged`).
+
+> **One sector is enough** (`one`). Let what leads out of one sector die out as the universe grows. Nothing is asked of the other sectors, and the first may lead to infinitely many. Every energy operator that agrees with this gives time for ever. Elsewhere the interactions may have any form (`emerges`).
+
+> **Light alone, or any matter whose laws contain no length**, however strongly it acts on itself, does not lead from sector to sector ([Sectors](Sectors.lean) `light`, `emerges`).
+
+The condition of finitely many sectors at a time is met if there are finitely many states of motion for the charged matter. With momentum conserved, each step between two of them goes with one wave of light. So the waves of light need no upper limit, but those of the matter do. Without this limit the first step already leads to infinitely many pairs of particles, and the constraint is not defined on such simple states. This is a known problem of quantum fields, and it is not solved here.
+
 ## One constraint at every point of space
 
 In general relativity there is not one constraint but one at every point. One may let the clocks at the point $p$ run at any rate $N(p)$, and the state must not change for any choice of $N$. The symmetries that move the points of space carry the constraint with $N$ to the one with the moved $N$. This alone gives a result. Nothing has to be known about the matter or the number of points.
@@ -97,6 +115,13 @@ So there are three kinds of universe:
 
 In the second case the length has to be chosen first. The theorem gives almost every question for each length, and does not say that one question will do for all lengths.
 
+> **From the energies.** Only the differences between the energies of the universe matter ([Gaps](Gaps.lean) `whole_iff`). Let every state be a sum of states with a sharp energy. Then there are three cases (`energies`):
+> - All energies are the same. Nothing ever changes.
+> - All differences are whole multiples of one number $g$, and of no larger one. Almost every question tells the time over every interval shorter than $2\pi\hbar/g$, and the universe is whole again after exactly this time. This is Planck's constant divided by $g$.
+> - There is no such number. Then there is time of every length.
+>
+> Two energies with the difference $d$ are enough for the time $2\pi\hbar/|d|$ (`least`).
+
 ## A closed universe of light
 
 Here all states come back, and the length of time can be calculated.
@@ -113,6 +138,10 @@ with $w=-1$ for the size and $E$ for the energy of the other light. States that 
 
 > **There is such a state** if the lowest energies of the size and of the fields and $E$ add up to zero, for instance for the size and one field with $w=1$ and $E=0$ (`still`). For other contents this has to be checked.
 
+> **With light as a quantum field.** The same holds with all the infinitely many waves of light, one sector for each way to give them numbers of quanta ([Shining](Shining.lean) `light`). On a round sphere each wave of light swings a whole number of times while the size swings once, so all of them fit into the same time.
+
+> **Not every such universe has an unchanging state.** One exists only if the energy that is there when nothing swings and all waves are empty is a whole number, in the units of the constraint above (`fits`). One exists if in some sector the energies add up to zero when nothing swings (`still`). Conditions of this kind are known for closed universes. If there is no such state, the constraint has no solution, and the question about time does not arise.
+
 So in this model the time that comes out of the questions lasts from the beginning to the end of the universe. The quantum theory was not told where the beginning and the end are. That the period is $\pi$ is a known property of the oscillator. The new part is that the questions supply exactly this much time and no more.
 
 > **If two rates have an irrational ratio**, the universe is never whole again, and there is time over every length (`unequal`).
@@ -122,13 +151,14 @@ So in this model the time that comes out of the questions lasts from the beginni
 - **The clocks decide.** A closed universe has separate energies with clocks made of light, and so time for a while. With steps in proportion to the volume a closed universe has time for ever (`even`), because then the beginning and the end lie infinitely far away. Multiplying the constraint by a function keeps the classical solutions, but gives another energy operator, other questions $E_t$ and another time. No choice is preferred here.
 - **The question and the energy operator are inputs.** What the first study says about this holds here too. The results say what almost every question sees. They do not say which question is ours.
 - **The time $t$ is not seen by the state.** The motion $e^{-iHt}$ does nothing to a state with $H\Psi=0$. This is often taken to mean that $t$ has no physical content. Here $t$ labels a family of questions, and the content is in the relations between them: how much they differ and how the rest changes from one to the next. Whoever does not accept questions that do not commute with $H$ as physical will not accept the result either.
-- **Finitely many places, one constraint.** The universes with a positive cosmological constant have a finite number of places and only the sum of the constraints. What happens when the places are taken closer and closer together is not shown. The theorem for one constraint at every point has no such limit, but it assumes that the constraints and the symmetries of space exist as operators. For full quantum gravity nobody has shown this. It also shows that a state exists for one constraint only. A state that obeys all of them is an assumption.
-- **Left out.** The part of the equations with the slope of the time component of a vector field is left out. The gauge symmetry of the forces is not imposed.
+- **Finitely many places or an even expansion, one constraint.** The universes with a positive cosmological constant have a finite number of places, or their space is continuous and expands evenly. Then the size reacts to the total energy only, and the gravity between single charges is left out. In both cases only the sum of the constraints is used. What happens when the places are taken closer and closer together is not shown. The theorem for one constraint at every point has no such limit, but it assumes that the constraints and the symmetries of space exist as operators. For full quantum gravity nobody has shown this. It also shows that a state exists for one constraint only. A state that obeys all of them is an assumption.
+- **Left out.** For heavy fields with a direction the part of the equations with the slope of the time component is left out, and the gauge symmetry of their forces is not imposed. For light and charges one can solve the gauge condition first and keep only the two directions across each wave.
+- **Short waves of matter.** For charged matter as a quantum field the number of its states of motion is finite. For light it is infinite.
 - **Light fields.** A field with a mass that is not zero and lies below the bound is not covered. Fields without mass are covered.
 - **The cosmological constant** has to be positive for the time of clocks that are carried along. It is a fixed number here.
-- **"Some state"**, not every state, is shown to go away for ever in the universes of the first three rows of the table. For the stretch it is every state without an unchanging part.
+- **"Some state"**, not every state, is shown to go away for ever in the universes above the row with one constraint at every point. For the stretch it is every state without an unchanging part.
 - **"Almost every"** is about all amounts but countably many along a direction. It is not a statement about chance over all questions at once, since there is no even way to choose among infinitely many.
-- **States that never change** have no finite length in the universes of the first four rows. That they exist is proved with the axiom of choice, so they are not written down. For the closed universe of light one is written down, and for the vacuum it is part of the assumptions.
+- **States that never change** need not have a finite length in the universes with curved space or a cosmological constant, just as plane waves have none. That they exist is proved with the axiom of choice, so they are not written down. For the closed universe of light one is written down, and for the vacuum it is part of the assumptions.
 - **The choice of the energy operator** is not made. The theorems hold for each one that agrees with the constraint on smooth states. For the closed universe of light there is only one.
 
 ## Prior work
@@ -148,6 +178,7 @@ The parts of these proofs are well known, and so are most of the universes. The 
 | Narnhofer 2006, [DOI](https://doi.org/10.1007/978-3-7643-7434-1_15); Ouseph, Furuya, Lashkari and others 2024, [DOI](https://doi.org/10.1007/jhep01(2024)112); Gesteau 2024, [DOI](https://doi.org/10.1103/physrevd.110.106005) | Motions that stretch others, chaos, and time at horizons. | The mathematics behind `Stretched` and `Horizon`. |
 | Chataignier, Höhn, Lock and Mele 2026, [DOI](https://doi.org/10.1088/1367-2630/ae46d0) | What one can say relative to a clock that repeats: quantities that do not repeat with it have a value only within one cycle of the clock. | **The nearest work for the closed universe.** The clock is given there. Here no clock is given, and the length of time comes from the whole universe. |
 | Kiefer 1988, [DOI](https://doi.org/10.1103/physrevd.38.1761); Kiefer and Zeh 1995, [DOI](https://doi.org/10.1103/physrevd.51.4145); Lemos 1996, [DOI](https://doi.org/10.1063/1.531443); Pedram 2008, [DOI](https://doi.org/10.1016/j.physletb.2008.11.045) | Closed universes with a field or with radiation, their waves and their oscillators. | Models like the one of `Lifetime` are studied there. |
+| Kung 1995, [DOI](https://doi.org/10.1007/bf02105672); Jalalzadeh 2022, [DOI](https://doi.org/10.1016/j.physletb.2022.137285); Ayala Oña 2026, [DOI](https://doi.org/10.3390/psf2026014010) | A closed universe with light or matter has a solution only for certain energies. The energy of the empty waves of light, made finite. A choice of fields for which it stays finite. | The condition `fits` is of this known kind. Here the energy of the empty waves is any given number. |
 | Kotowski and Oszmaniec 2026, [DOI](https://doi.org/10.1103/crwj-qfw5) | Limits on how long closed quantum systems take to come back. | Such limits also bound the time in universes that come back nearly. The rule in `Duration` is about an exact return. |
 | Mozota Frauca 2026, [DOI](https://doi.org/10.1007/s10838-025-09754-4) | Whether quantum cosmology says how old the universe is. | A related question about the known approaches. |
 
@@ -159,7 +190,8 @@ No paper found says that almost every bare question tells time in the curved, fi
 - That the constraints at all points and the symmetries of space exist as operators in a full theory. `Everywhere` takes them as given.
 - That the vacuum and the symmetries of special relativity exist for a theory with interactions. `Horizon` takes them as given and builds them for one particle.
 - The number for the smallest mass, and the masses of the known particles.
-- The names: size, field, fermion, light, life.
+- That the constraint of light and charged matter has the form with the numbers $E_b$ and $z_{cb}$, and that each sector leads to finitely many others if the states of motion of the matter are finitely many.
+- The names: size, field, fermion, light, charge, life.
 
 ## Files
 
@@ -174,5 +206,6 @@ No paper found says that almost every bare question tells time in the curved, fi
 | [Laden.lean](Laden.lean), [Contents.lean](Contents.lean) | Heavy fields that act on each other. Two, three. |
 | [Fermions.lean](Fermions.lean), [Particles.lean](Particles.lean) | Fermions. Six, four. |
 | [Stretched.lean](Stretched.lean), [Everywhere.lean](Everywhere.lean), [Horizon.lean](Horizon.lean) | Time from a stretch. One constraint at every point. The vacuum beside a horizon. Eight, nine, five. |
-| [Tunes.lean](Tunes.lean), [HowLong.lean](HowLong.lean), [Duration.lean](Duration.lean) | How long there is time. One, eight, five. |
-| [Spans.lean](Spans.lean), [Packets.lean](Packets.lean), [Lifetime.lean](Lifetime.lean) | The closed universe of light. Three, three, seven. |
+| [Sectors.lean](Sectors.lean), [Coupled.lean](Coupled.lean) | Quantum fields with infinitely many waves, without and with an interaction. Four, six. |
+| [Tunes.lean](Tunes.lean), [HowLong.lean](HowLong.lean), [Duration.lean](Duration.lean), [Gaps.lean](Gaps.lean) | How long there is time. One, eight, five, three. |
+| [Spans.lean](Spans.lean), [Packets.lean](Packets.lean), [Lifetime.lean](Lifetime.lean), [Shining.lean](Shining.lean) | The closed universe of light. Three, three, seven, seven. |
