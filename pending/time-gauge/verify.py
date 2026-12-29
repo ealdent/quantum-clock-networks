@@ -324,6 +324,15 @@ EXPECTED = {
     "questions/Drift.lean": 4,
     "questions/Hubble.lean": 2,
     "questions/Observed.lean": 2,
+    "questions/Rescale.lean": 3,
+    "questions/Tame.lean": 2,
+    "questions/Mass.lean": 4,
+    "questions/Heavy.lean": 2,
+    "questions/Residue.lean": 3,
+    "questions/Extent.lean": 4,
+    "questions/Massive.lean": 4,
+    "questions/Laden.lean": 2,
+    "questions/Contents.lean": 3,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -582,6 +591,15 @@ IMPORTS = {
     "questions/Hubble.lean": ("questions/Drift.lean",),
     "questions/Observed.lean": ("questions/Hubble.lean",),
     "questions/Concur.lean": ("questions/Beats.lean", "questions/Jointly.lean"),
+    "questions/Rescale.lean": ("questions/Hubble.lean",),
+    "questions/Tame.lean": ("questions/Rescale.lean",),
+    "questions/Mass.lean": ("questions/Tame.lean",),
+    "questions/Heavy.lean": ("questions/Mass.lean",),
+    "questions/Residue.lean": ("questions/Heavy.lean",),
+    "questions/Extent.lean": ("questions/Residue.lean",),
+    "questions/Massive.lean": ("questions/Extent.lean",),
+    "questions/Laden.lean": ("questions/Massive.lean",),
+    "questions/Contents.lean": ("questions/Laden.lean", "questions/Observed.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

@@ -299,36 +299,60 @@ theorem euler (x : I → ℝ) : ∑ a ∈ A, rise a (tail G₁ G₀ a₀) x = G�
     ext i; rw [Finset.sum_apply]; simp only [dir_at, up, Finset.sum_ite_eq]
   rw [Finset.sum_congr rfl fun a _ => rise_at t a x, ← map_sum, ← u, e]; simp
 
+omit h₀ in
+theorem slowed {s v : ℝ} (hv : v = 6 * p * s) (i : I) : (fun x => 2 * drive P (Hubble.wave A G₁ G₀ a₀ s v) i x + (v • up A) i) = fun x => (-(2 / v)) * ∑ j, P i j x * rise j (tail G₁ G₀ a₀) x := funext fun x => by
+  rw [c.driven]; show _ + v * up A i = _
+  unfold up; split_ifs
+  · rw [hv]; ring
+  · ring
+
+/-- All sizes grow at one rate. What differs from it shrinks. -/
+theorem even_grows {s v : ℝ} (hv : v = 6 * p * s) (i : I) : Grows (fun x => 2 * drive P (Hubble.wave A G₁ G₀ a₀ s v) i x + (v • up A) i) (up A) (-2) := by
+  rw [c.slowed hv]; exact (Grows.sum Finset.univ fun j => c.term h₀ i j).times _
+
+theorem even_grows' (s v : ℝ) (i : I) : Grows (rise i (drive P (Hubble.wave A G₁ G₀ a₀ s v) i)) (up A) (-2) := by
+  rw [show rise i (drive P (Hubble.wave A G₁ G₀ a₀ s v) i) = _ from funext (c.driven_rise s v i)]
+  exact (Grows.sum Finset.univ fun j => c.term' h₀ i j).times _
+
+/-- The energies balance, up to what shrinks. -/
+theorem balance {s v : ℝ} (v0 : 0 < v) (hv : v = 6 * p * s) (hs : Λ = 9 * p * s ^ 2) (x : I → ℝ) :
+    energy A Λ G₁ G₀ D x - ∑ i, rise i (Hubble.wave A G₁ G₀ a₀ s v) x * drive P (Hubble.wave A G₁ G₀ a₀ s v) i x = D x + (-(1 / v ^ 2)) * ∑ i, rise i (tail G₁ G₀ a₀) x * ∑ j, P i j x * rise j (tail G₁ G₀ a₀) x := by
+  have q : ∀ i, rise i (Hubble.wave A G₁ G₀ a₀ s v) x * drive P (Hubble.wave A G₁ G₀ a₀ s v) i x = (if i ∈ A then 9 * p * s ^ 2 * Real.exp (3 * x i) + 6 * p * s / v * rise i (tail G₁ G₀ a₀) x else 0) + 1 / v ^ 2 * (rise i (tail G₁ G₀ a₀) x * ∑ j, P i j x * rise j (tail G₁ G₀ a₀) x) := fun i => by
+    rw [c.driven, c.wave_rise]
+    split_ifs with h
+    · have : ∑ j, P i j x * rise j (tail G₁ G₀ a₀) x = p * Real.exp (-3 * x i) * rise i (tail G₁ G₀ a₀) x := by
+        simp only [c.size i h, ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+      rw [this]
+      have e : Real.exp (3 * x i) * Real.exp (-3 * x i) = 1 := by rw [← Real.exp_add]; simp
+      linear_combination (3 * s / v * p * rise i (tail G₁ G₀ a₀) x) * e
+    · ring
+  rw [Finset.sum_congr rfl fun i _ => q i, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_ite_mem, Finset.univ_inter, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, c.euler h₀, ← hv, div_self v0.ne', ← hs]
+  unfold energy; ring
+
+theorem rest_grows (v : ℝ) : Grows (fun x => (-(1 / v ^ 2)) * ∑ i, rise i (tail G₁ G₀ a₀) x * ∑ j, P i j x * rise j (tail G₁ G₀ a₀) x) (up A) (-1) := by
+  refine (Grows.sum Finset.univ fun i => ?_).times _
+  have := (c.tail_grows h₀ i).mul (Grows.sum Finset.univ fun j => c.term h₀ i j)
+  rwa [show (1 : ℝ) + -2 = -1 by norm_num] at this
+
 /-- **The universe carries a wave along.** All sizes grow at the constant rate that Einstein's equations give for `Λ`, and everything else dies out behind it. -/
 theorem carries {s v : ℝ} (v0 : 0 < v) (hv : v = 6 * p * s) (hs : Λ = 9 * p * s ^ 2) : Carries P (energy A Λ G₁ G₀ D) (Hubble.wave A G₁ G₀ a₀ s v) (v • up A) where
   factor i j := faster ((c.grows i j).dies (by norm_num)) v0
   factor' i j := faster ((c.grows' i j i).dies (by norm_num)) v0
-  even i := by
-    rw [show (fun x => 2 * drive P (Hubble.wave A G₁ G₀ a₀ s v) i x + (v • up A) i) = fun x => (-(2 / v)) * ∑ j, P i j x * rise j (tail G₁ G₀ a₀) x from funext fun x => by
-      rw [c.driven]; show _ + v * up A i = _
-      unfold up; split_ifs
-      · rw [hv]; ring
-      · ring]
-    exact faster (((Grows.sum Finset.univ fun j => c.term h₀ i j).times _).dies (by norm_num)) v0
-  even' i := by
-    rw [show rise i (drive P (Hubble.wave A G₁ G₀ a₀ s v) i) = _ from funext (c.driven_rise s v i)]
-    exact faster (((Grows.sum Finset.univ fun j => c.term' h₀ i j).times _).dies (by norm_num)) v0
+  even i := faster ((c.even_grows h₀ hv i).dies (by norm_num)) v0
+  even' i := faster ((c.even_grows' h₀ s v i).dies (by norm_num)) v0
   rest := by
-    rw [show (fun x => energy A Λ G₁ G₀ D x - ∑ i, rise i (Hubble.wave A G₁ G₀ a₀ s v) x * drive P (Hubble.wave A G₁ G₀ a₀ s v) i x) = fun x => D x + (-(1 / v ^ 2)) * ∑ i, rise i (tail G₁ G₀ a₀) x * ∑ j, P i j x * rise j (tail G₁ G₀ a₀) x from funext fun x => by
-      have q : ∀ i, rise i (Hubble.wave A G₁ G₀ a₀ s v) x * drive P (Hubble.wave A G₁ G₀ a₀ s v) i x = (if i ∈ A then 9 * p * s ^ 2 * Real.exp (3 * x i) + 6 * p * s / v * rise i (tail G₁ G₀ a₀) x else 0) + 1 / v ^ 2 * (rise i (tail G₁ G₀ a₀) x * ∑ j, P i j x * rise j (tail G₁ G₀ a₀) x) := fun i => by
-        rw [c.driven, c.wave_rise]
-        split_ifs with h
-        · have : ∑ j, P i j x * rise j (tail G₁ G₀ a₀) x = p * Real.exp (-3 * x i) * rise i (tail G₁ G₀ a₀) x := by
-            simp only [c.size i h, ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
-          rw [this]
-          have e : Real.exp (3 * x i) * Real.exp (-3 * x i) = 1 := by rw [← Real.exp_add]; simp
-          linear_combination (3 * s / v * p * rise i (tail G₁ G₀ a₀) x) * e
-        · ring
-      rw [Finset.sum_congr rfl fun i _ => q i, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_ite_mem, Finset.univ_inter, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, c.euler h₀, ← hv, div_self v0.ne', ← hs]
-      unfold energy; ring]
-    refine faster (c.thins.add (((Grows.sum Finset.univ fun i => ?_).times _).dies (m := -1) (by norm_num))) v0
-    have := (c.tail_grows h₀ i).mul (Grows.sum Finset.univ fun j => c.term h₀ i j)
-    rwa [show (1 : ℝ) + -2 = -1 by norm_num] at this
+    rw [show (fun x => energy A Λ G₁ G₀ D x - ∑ i, rise i (Hubble.wave A G₁ G₀ a₀ s v) x * drive P (Hubble.wave A G₁ G₀ a₀ s v) i x) = _ from funext (c.balance h₀ v0 hv hs)]
+    exact faster (c.thins.add ((c.rest_grows h₀ v).dies (by norm_num))) v0
+
+omit h₀ in
+/-- An energy that is the same everywhere is like matter at rest. -/
+theorem more (E : ℝ) : Universe A L p Λ P G₁ (fun x => G₀ x + E) D :=
+  { c with
+    rest := c.rest.add contDiff_const
+    rests := fun y s => by show G₀ (y + s • up A) + E = _ * (G₀ y + E); rw [c.rests, zero_mul, Real.exp_zero, one_mul, one_mul]
+    alone₀ := fun i hi x => by
+      have := (rises (c.rest.differentiable one_le_two) i x).add_const E
+      exact (rise_of this).trans (c.alone₀ i hi x) }
 
 end Universe
 
