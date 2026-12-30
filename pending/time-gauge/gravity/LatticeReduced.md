@@ -79,3 +79,5 @@ The correction measures precisely the quadratic-coordinate term above. The seven
 The interval may depend on the triangle and the chosen solutions. The proof uses only finitely many inputs for each test. The word “measured” refers to a finite combination of classical canonical data. No operational quantum measurement model is assumed.
 
 The proof establishes identities of one-forms on the indicated directions, existence for each prescribed first-order pair, and actual amplitude limits. It leaves open a smooth, jointly parameterized reduced phase-space chart, nonlinear spacetime evolution in this clock, and a quantization of the resulting dynamics.
+
+[The joint nonlinear chart](LatticeDynamics.md) constructs and tests the common analytic family needed to go beyond these separate pencils.
