@@ -29,10 +29,13 @@ verified two-sidedly in `signalWeight_three_ge_log`, `signalWeight_three_le_log`
   achieves state error `≤ √(E / (8 W_N(p)))` plus explicit deterministic
   curvature bias `O(t₀⁻⁴ B_N(p) / W_N(p))`.
 - **Matching lower bound (`minimax_squeezed_lower`, `minimax_cov_estimator_lower`):**
-  explicit Gaussian squeezing on modes `1..N` (`squeezeCost_eq_excess`) produces
-  two trajectories `w₁, w₂ : Waves` at areas `t₁, t₂ ≥ t₀` with
-  `|t₁⁻² - t₂⁻²| = 8 √(E / W_N(p))`, weighted `Moments.excess` budgets `≤ E`
-  and `0`, and **derived-equal `N`-mode `(X_k, Y_k)` covariance data**
+  for any two trajectories `w₁, w₂ : Waves` at areas `t₁, t₂ ≥ t₀` with
+  `|t₁⁻² - t₂⁻²| = 8 √(E / W_N(p))` realizing the `t₂`-vacuum `(X_k, Y_k)`
+  covariance on modes `1..N` (`squeezeCost_eq_excess`; existence of such
+  trajectories follows from the linear mode equations conserving `P Q - R²`,
+  and existence of `t₁, t₂ ≥ t₀` holds once `8 √(E / W_N(p)) < t₀⁻²`), Lean
+  derives weighted `Moments.excess` budgets `≤ E` and `= 0` together with
+  **equal `N`-mode `(X_k, Y_k)` covariance data**
   `modeLaw w₁ t₁ N = modeLaw w₂ t₂ N`, forcing worst-case error
   `≥ 4 √(E / W_N(p))` for every estimator of the `N`-mode `(X_k, Y_k)` law
   (and hence, for zero-mean Gaussian states, every measurement on the

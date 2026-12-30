@@ -292,8 +292,9 @@ theorem ensemble_gram_recover {ι : Type*} (s : Finset ι) (w : ι → ℝ) (x y
     rw [hnum, mul_div_cancel_right₀ _ hd]
 
 /-- **Countable / infinite mixed-state Heisenberg Gram floor:**
-for any separable density operator `ρ = ∑_{j=0}^∞ w_j |ψ_j⟩⟨ψ_j|` (`w j ≥ 0`,
-including infinite-level thermal Gibbs states) with finite second moments
+for any mixed state (density operator with countable spectral decomposition)
+`ρ = ∑_{j=0}^∞ w_j |ψ_j⟩⟨ψ_j|` (`w j ≥ 0`, including infinite-level thermal
+Gibbs states) with finite second moments
 `∑' j, w j * ‖x j‖² < ∞` and `∑' j, w j * ‖y j‖² < ∞`, the real and imaginary
 mixed-state correlations converge and satisfy the exact Heisenberg determinant
 floor `(∑' j, w j * Im ⟪x j, y j⟫)² ≤ G00 * G11 - G01²`. -/
@@ -337,7 +338,8 @@ theorem tsum_det_ge_im_sq {w : ℕ → ℝ} {x y : ℕ → E}
     ensemble_det_ge_im_sq (Finset.range N) w x y (fun j _ => hw j))
 
 /-- **Countable / infinite mixed-state Cramer recovery:**
-for any separable density operator `ρ = ∑_{j=0}^∞ w_j |ψ_j⟩⟨ψ_j|` with finite
+for any mixed state (density operator with countable spectral decomposition)
+`ρ = ∑_{j=0}^∞ w_j |ψ_j⟩⟨ψ_j|` with finite
 second moments whose branches all obey `z j = α • y j + β • x j` and whose
 mixed-state 2×2 Gram determinant is positive, Cramer's rule on the infinite-sum
 Gram entries recovers `(β, α)` identically. -/
