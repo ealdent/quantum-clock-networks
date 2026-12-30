@@ -1606,6 +1606,12 @@ EXPECTED = {
     "gravity/ShiftOrder.lean": 7,
     "gravity/ShiftHilbert.lean": 5,
     "gravity/ShiftConsequences.lean": 7,
+    "gravity/ShearWeakProbe.lean": 7,
+    "gravity/ShearWeakHilbert.lean": 5,
+    "gravity/ShearWeakBorn.lean": 3,
+    "gravity/ShearWeakPOVM.lean": 4,
+    "gravity/ShearWeakCurve.lean": 3,
+    "gravity/ShearWeak.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -3118,6 +3124,12 @@ IMPORTS = {
     "gravity/ShiftOrder.lean": ("gravity/ShiftDecay.lean",),
     "gravity/ShiftHilbert.lean": ("gravity/ShiftOrder.lean",),
     "gravity/ShiftConsequences.lean": ("gravity/ShiftHilbert.lean",),
+    "gravity/ShearWeakProbe.lean": ("gravity/ShearSingular.lean",),
+    "gravity/ShearWeakHilbert.lean": ("gravity/ShearWeakProbe.lean",),
+    "gravity/ShearWeakBorn.lean": ("gravity/ShearWeakHilbert.lean", "gravity/ShearCovariantMeasurement.lean"),
+    "gravity/ShearWeakPOVM.lean": ("gravity/ShearWeakBorn.lean",),
+    "gravity/ShearWeakCurve.lean": ("gravity/ShearWeakPOVM.lean",),
+    "gravity/ShearWeak.lean": ("gravity/ShearWeakCurve.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
