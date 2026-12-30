@@ -425,6 +425,13 @@ EXPECTED = {
     "polarized/Glide.lean": 19,
     "polarized/Evolve.lean": 10,
     "polarized/Emergent.lean": 8,
+    "polarized/Symmetric.lean": 7,
+    "polarized/Faithful.lean": 12,
+    "polarized/Metric.lean": 22,
+    "polarized/Pulse.lean": 14,
+    "polarized/Interact.lean": 7,
+    "polarized/Reads.lean": 2,
+    "polarized/Indivisible.lean": 2,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -776,6 +783,13 @@ IMPORTS = {
     "polarized/Glide.lean": ("questions/Allplaces.lean", "polarized/Shift.lean"),
     "polarized/Evolve.lean": ("polarized/Glide.lean", "polarized/Faraway.lean", "polarized/Halfplane.lean", "polarized/Rates.lean"),
     "polarized/Emergent.lean": ("polarized/Evolve.lean", "questions/Suffices.lean"),
+    "polarized/Symmetric.lean": ("polarized/Shift.lean",),
+    "polarized/Faithful.lean": ("polarized/Evolve.lean",),
+    "polarized/Metric.lean": ("polarized/Faithful.lean", "polarized/Symmetric.lean"),
+    "polarized/Pulse.lean": ("polarized/Metric.lean", "polarized/Emergent.lean"),
+    "polarized/Interact.lean": ("polarized/Emergent.lean",),
+    "polarized/Reads.lean": ("polarized/Interact.lean",),
+    "polarized/Indivisible.lean": ("polarized/Glide.lean", "polarized/Symmetric.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
