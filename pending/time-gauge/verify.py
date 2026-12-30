@@ -3474,6 +3474,18 @@ EXPECTED = {
     "gravity/TorusBoundaryClock.lean": 3,
     "gravity/TorusBoundarySamples.lean": 2,
     "gravity/TorusBoundaryRisk.lean": 3,
+    "gravity/TorusRaySpectrumPhase.lean": 2,
+    "gravity/TorusRaySpectrumPoints.lean": 3,
+    "gravity/TorusRaySpectrum.lean": 3,
+    "gravity/TorusBoundaryAntipodes.lean": 2,
+    "gravity/TorusBoundaryBalance.lean": 2,
+    "gravity/TorusBoundaryDichotomy.lean": 2,
+    "gravity/TorusBoundaryMenu.lean": 1,
+    "gravity/TorusBoundarySpeed.lean": 2,
+    "gravity/TorusBoundaryGap.lean": 2,
+    "gravity/TorusBoundaryVariation.lean": 2,
+    "gravity/TorusBoundarySpectrum.lean": 2,
+    "gravity/TorusBoundaryBinary.lean": 3,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -6841,6 +6853,18 @@ IMPORTS = {
     "gravity/TorusBoundaryClock.lean": ("gravity/TorusBoundaryNonreturn.lean", "gravity/TorusBoundaryFinite.lean", "gravity/TorusUniversalClock.lean"),
     "gravity/TorusBoundarySamples.lean": ("gravity/TorusBoundaryClock.lean",),
     "gravity/TorusBoundaryRisk.lean": ("gravity/TorusBoundarySamples.lean",),
+    "gravity/TorusRaySpectrumPhase.lean": ("gravity/TorusRayEvolution.lean",),
+    "gravity/TorusRaySpectrumPoints.lean": ("gravity/TorusRaySpectrumPhase.lean",),
+    "gravity/TorusRaySpectrum.lean": ("gravity/TorusRaySpectrumPoints.lean",),
+    "gravity/TorusBoundaryAntipodes.lean": ("gravity/TorusRaySpectrum.lean", "gravity/TorusTomography.lean"),
+    "gravity/TorusBoundaryBalance.lean": ("gravity/TorusBoundaryAntipodes.lean",),
+    "gravity/TorusBoundaryDichotomy.lean": ("gravity/TorusBoundaryBalance.lean",),
+    "gravity/TorusBoundaryMenu.lean": ("gravity/TorusBoundaryDichotomy.lean",),
+    "gravity/TorusBoundarySpeed.lean": ("gravity/TorusBoundaryMenu.lean",),
+    "gravity/TorusBoundaryGap.lean": ("gravity/TorusBoundaryClock.lean",),
+    "gravity/TorusBoundaryVariation.lean": ("gravity/TorusBoundaryGap.lean",),
+    "gravity/TorusBoundarySpectrum.lean": ("gravity/TorusBoundaryVariation.lean", "gravity/TorusRaySpectrum.lean"),
+    "gravity/TorusBoundaryBinary.lean": ("gravity/TorusBoundarySpeed.lean", "gravity/TorusBoundarySpectrum.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
