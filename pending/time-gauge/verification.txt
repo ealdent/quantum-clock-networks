@@ -6077,6 +6077,164 @@ Lean --trust=0 -DwarningAsError=true
 'Roused.going' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Roused.roused' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+[accord/Accord.lean]
+'Accord.mean_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Accord.shown_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Accord.mean_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Accord.accord_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Accord.mean_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Accord.accord_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Accord.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Accord.reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Accord.needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Accord.only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Accord.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Accord.bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Accord.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Accord.group_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Accord.observers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Accord.quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Accord.calm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Accord.mean_calm' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[accord/Instants.lean]
+'Instants.mark_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Instants.keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Instants.lives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Instants.rung_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Instants.rung_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Instants.rung_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Instants.rung_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Instants.instant_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Instants.around' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Instants.mark_prim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Instants.mark_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Instants.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Instants.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Instants.points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Instants.long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Instants.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Instants.follows' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[accord/OneTime.lean]
+'OneTime.turn_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTime.turn_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTime.mark_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTime.Timeless.mean_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTime.Timeless.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTime.turning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTime.Timeless.turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTime.Timeless.alone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTime.Timeless.emerges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTime.Timeless.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTime.Timeless.each' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneTime.otherwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[accord/Asked.lean]
+'Asked.ask_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Asked.power_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Asked.legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Asked.yield_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Asked.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Asked.own' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Asked.told' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[accord/Mostly.lean]
+'Mostly.any_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mostly.removed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mostly.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mostly.mostly' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[accord/Thermal.lean]
+'Thermal.joins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thermal.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Thermal.none' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[accord/Forced.lean]
+'Forced.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forced.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forced.time' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[accord/Recorded.lean]
+'Recorded.lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recorded.phases_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recorded.phases_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recorded.weighed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[accord/EachWeight.lean]
+'EachWeight.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EachWeight.Uncertain.differ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EachWeight.Uncertain.only_where' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EachWeight.Uncertain.mean_ticks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EachWeight.Uncertain.mean_keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EachWeight.Uncertain.pow_keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EachWeight.Uncertain.go_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EachWeight.Uncertain.turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EachWeight.Uncertain.one_for_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EachWeight.Uncertain.within' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[accord/Dicke.lean]
+'Dicke.low_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicke.high_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicke.flip_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicke.adjoint_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicke.low_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicke.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicke.spin_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicke.together_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicke.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicke.together_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicke.timeless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicke.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicke.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicke.together_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dicke.rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[accord/Drifts.lean]
+'Drifts.hand_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drifts.hand_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drifts.rest_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drifts.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drifts.hands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drifts.part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drifts.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drifts.nothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drifts.none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Drifts.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[accord/Roughly.lean]
+'Roughly.power_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roughly.steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roughly.lasting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Roughly.follows' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[accord/Locks.lean]
+'Locks.diag_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Locks.diag_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Locks.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Locks.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Locks.counted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Locks.time' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[accord/Whether.lean]
+'Whether.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Whether.time' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[accord/Began.lean]
+'Began.turn_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Began.turn_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Began.energies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Began.Parts.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Began.Parts.hand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Began.Parts.accord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Began.accord_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Began.Parts.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Began.Parts.timeless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Began.Parts.inherits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Began.Parts.often' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Began.set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Began.Parts.time' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 [gauge/check.py]
 one-tick laws on three readings: 46656 pairs, 18144 related by a frame, always exactly the pairs with conjugate loop products
 laws with trivial loop product carried to the law that does nothing: 36
@@ -6372,6 +6530,12 @@ three pairs of random waves: Einstein's equations hold in every order up to 4
 the square of the rate of a watch on the axis is the first entry of the matrix
 with the printed number 1/2 in the place of 1/4 they do not hold
 all checks passed
+
+[accord/check.py]
+1, 2: agreement of the pairs, up to 9 clocks
+3, 4: a move of one quantum always changes the energy of gravity
+5: clocks that are set alike, and the parts with a fixed energy
+PASS
 
 [field/numerics.py]
 A. the closed expression
@@ -6928,4 +7092,12 @@ quantum state, distance 0.9, time -0.4: error of the metric 2e-16, determinant 1
 quantum state, distance 0.3, time 1.1: error of the metric 3e-16, determinant 1.01341943, closed form 1.01341943
 all checks passed
 
-PASS: 565 Lean files, 4946 standard-only axiom reports, 26 exact calculation scripts, 22 floating-point scripts.
+[accord/numerics.py]
+1: 3 moments of 10 clocks, hand 0.3590, at least 0.2108
+2: after each answer of one half, the other half points at it with the length 0.2671
+3: agreement 0.300 in the even state, 0.049 on average over random states, bound 0.100
+4: uncertainty of the energy and agreement of different clocks: 2.815 0.250, 2.265 0.248, 1.271 0.214, 0.477 0.105, 0.149 0.035, 0.052 0.016, 0.001 0.000
+5: strength of the exchange over the spread by gravity, and agreement in the lowest state: 0 0.050, 0.25 0.056, 0.5 0.063, 1 0.086, 2 0.159, 4 0.260, 8 0.293, 16 0.299, 32 0.300
+PASS
+
+PASS: 580 Lean files, 5074 standard-only axiom reports, 27 exact calculation scripts, 23 floating-point scripts.
