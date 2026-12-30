@@ -1537,6 +1537,14 @@ EXPECTED = {
     "gravity/HalfStationaryQuotient.lean": 4,
     "gravity/HalfStationaryStates.lean": 7,
     "gravity/HalfStationarySeparation.lean": 6,
+    "gravity/ProfileScale.lean": 4,
+    "gravity/ProfileDerivative.lean": 3,
+    "gravity/ProfileEuler.lean": 5,
+    "gravity/ProfileLifts.lean": 5,
+    "gravity/ProfileHilbert.lean": 7,
+    "gravity/TwoDilation.lean": 9,
+    "gravity/ProfileRaw.lean": 1,
+    "gravity/StationaryDilation.lean": 8,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -2980,6 +2988,14 @@ IMPORTS = {
     "gravity/HalfStationaryQuotient.lean": ("gravity/HalfStationaryPhysical.lean",),
     "gravity/HalfStationaryStates.lean": ("gravity/HalfStationaryPhysical.lean", "gravity/HalfMomentsRigidity.lean"),
     "gravity/HalfStationarySeparation.lean": ("gravity/HalfStationaryQuotient.lean", "gravity/HalfStationaryStates.lean"),
+    "gravity/ProfileScale.lean": ("gravity/HalfVarianceMoment.lean", "gravity/HalfDualProbe.lean"),
+    "gravity/ProfileDerivative.lean": ("gravity/ProfileScale.lean",),
+    "gravity/ProfileEuler.lean": ("gravity/ProfileDerivative.lean", "gravity/HalfVariancePolynomial.lean", "gravity/HalfDilationAlgebra.lean"),
+    "gravity/ProfileLifts.lean": ("gravity/ProfileEuler.lean", "gravity/HalfVarianceLift.lean"),
+    "gravity/ProfileHilbert.lean": ("gravity/ProfileLifts.lean", "gravity/HalfDilation.lean"),
+    "gravity/TwoDilation.lean": ("gravity/ProfileHilbert.lean", "gravity/TwoQuotient.lean"),
+    "gravity/ProfileRaw.lean": ("gravity/ProfileHilbert.lean",),
+    "gravity/StationaryDilation.lean": ("gravity/ProfileRaw.lean", "gravity/HalfStationarySeparation.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
