@@ -197,7 +197,7 @@ theorem look_measurable {V : (Fin n → ℝ) → Sheet n} (hV : ∀ B, Measurabl
 
 end measurable
 
-/-- **A plan**: for every number `n` of instants a measure for the instants and a weight `G` for every choice of the entries. `V` are the mean values of the products in empty space, and `order` is the order in which the instants meet a wave. No instant lies between `p` and `q`. The sum over `n` may be infinite if the weights get small fast enough. -/
+/-- **A plan**: for every number `n` of instants a measure for the instants and a weight `G` for every choice of the entries. `V` are the mean values of the products in empty space, and `order` is the order in which the instants meet a wave. No instant lies between `p` and `q`. The sum over `n` may be infinite if the weights get small fast enough, compared with the bounds `limit` for the mean values. -/
 structure Plan (p q : ℝ) where
   μ : ∀ n, Measure (Fin n → ℝ)
   G : ∀ n, (Fin n → ℝ) → Row n → ℂ
@@ -206,10 +206,10 @@ structure Plan (p q : ℝ) where
   nodup : ∀ n, (order n).Nodup
   int : ∀ n B, Integrable (fun t => G n t B) (μ n)
   seen : ∀ n B, Measurable fun t => V n t B
-  limit : ℝ
-  under : ∀ n t B, ‖V n t B‖ ≤ limit ^ n
+  limit : ℕ → ℝ
+  under : ∀ n t B, ‖V n t B‖ ≤ limit n
   gap : ∀ n t, (∃ j, t j ∈ Ioo p q) → G n t = 0
-  tame : ∀ k : ℝ, Summable fun n => (∑ B, ∫ t, ‖G n t B‖ ∂μ n) * k ^ n
+  tame : ∀ k : ℝ, Summable fun n => (∑ B, ∫ t, ‖G n t B‖ ∂μ n) * (k ^ n * limit n)
 
 variable {p q : ℝ} (A : Plan p q)
 
@@ -226,12 +226,12 @@ variable {A} {w : Script}
 
 theorem order_short (n : ℕ) : (A.order n).length ≤ n := by simpa using (A.nodup n).length_le_card
 
-theorem inner_small (r0 : 0 < r) (h : Safe p q r w) (n : ℕ) (t : Fin n → ℝ) : ‖∑ B, A.G n t B * look (A.order n) (times t) (A.V n t) w B‖ ≤ ∑ B, ‖A.G n t B‖ * (swell r ^ w.length * A.limit) ^ n := by
+theorem inner_small (r0 : 0 < r) (h : Safe p q r w) (n : ℕ) (t : Fin n → ℝ) : ‖∑ B, A.G n t B * look (A.order n) (times t) (A.V n t) w B‖ ≤ ∑ B, ‖A.G n t B‖ * ((swell r ^ w.length) ^ n * A.limit n) := by
   by_cases g : ∃ j, t j ∈ Ioo p q
   · simp [A.gap n t g]
   · push_neg at g
     refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun B _ => ?_)
-    rw [norm_mul, mul_pow]
+    rw [norm_mul]
     exact mul_le_mul_of_nonneg_left (look_small r0 (A.under n t) (order_short n) (fun p hp j => h p hp _ (g j)) B) (norm_nonneg _)
 
 theorem small_integrable (n : ℕ) (k : ℝ) : Integrable (fun t => ∑ B, ‖A.G n t B‖ * k) (A.μ n) := integrable_finset_sum _ fun B _ => (A.int n B).norm.mul_const _
@@ -239,13 +239,13 @@ theorem small_integrable (n : ℕ) (k : ℝ) : Integrable (fun t => ∑ B, ‖A.
 theorem inner_measurable (n : ℕ) (w : Script) : AEStronglyMeasurable (fun t => ∑ B, A.G n t B * look (A.order n) (times t) (A.V n t) w B) (A.μ n) :=
   Finset.aestronglyMeasurable_fun_sum _ fun B _ => (A.int n B).aestronglyMeasurable.mul (look_measurable (A.seen n) w B).aestronglyMeasurable
 
-theorem part_small (r0 : 0 < r) (h : Safe p q r w) (n : ℕ) : ‖part A n w‖ ≤ (∑ B, ∫ t, ‖A.G n t B‖ ∂A.μ n) * (swell r ^ w.length * A.limit) ^ n := by
+theorem part_small (r0 : 0 < r) (h : Safe p q r w) (n : ℕ) : ‖part A n w‖ ≤ (∑ B, ∫ t, ‖A.G n t B‖ ∂A.μ n) * ((swell r ^ w.length) ^ n * A.limit n) := by
   refine (norm_integral_le_of_norm_le (small_integrable n _) (Eventually.of_forall (inner_small r0 h n))).trans (le_of_eq ?_)
   rw [integral_finset_sum _ fun B _ => (A.int n B).norm.mul_const _, Finset.sum_mul]
   exact Finset.sum_congr rfl fun B _ => integral_mul_const _ _
 
 /-- What is seen is bounded, with a bound that depends on the distance from the poles and the number of waves only. -/
-theorem value_small (r0 : 0 < r) (h : Safe p q r w) : ‖value A w‖ ≤ ∑' n, (∑ B, ∫ t, ‖A.G n t B‖ ∂A.μ n) * (swell r ^ w.length * A.limit) ^ n :=
+theorem value_small (r0 : 0 < r) (h : Safe p q r w) : ‖value A w‖ ≤ ∑' n, (∑ B, ∫ t, ‖A.G n t B‖ ∂A.μ n) * ((swell r ^ w.length) ^ n * A.limit n) :=
   tsum_of_norm_bounded (A.tame _).hasSum (part_small r0 h)
 
 theorem value_count (r0 : 0 < r) (h : Safe p q r w) : value A w = ∫ n, part A n w ∂Measure.count := by
@@ -254,7 +254,7 @@ theorem value_count (r0 : 0 < r) (h : Safe p q r w) : value A w = ∫ n, part A 
   exact tsum_congr fun n => by simp
 
 /-- **Around the poles there is room**, also for scripts whose points are moved by up to `δ`. -/
-theorem room {δ : ℝ} (d8 : δ ≤ 1 / 8) {y : ℂ} (hy : y ∈ holes (p + δ) (q - δ)) : ∃ r > 0, ∀ u ∈ ball y r, ∀ h : ℂ, ‖h‖ ≤ δ → ∀ t ∉ Ioo p q, Clear r (h + u + t * Complex.I) := by
+theorem room {η δ : ℝ} (d8 : δ ≤ η) {y : ℂ} (hy : y ∈ holes η (p + δ) (q - δ)) : ∃ r > 0, ∀ u ∈ ball y r, ∀ h : ℂ, ‖h‖ ≤ δ → ∀ t ∉ Ioo p q, Clear r (h + u + t * Complex.I) := by
   have parts : ∀ {r : ℝ} {u h : ℂ}, u ∈ ball y r → ‖h‖ ≤ δ → |u.re - y.re| < r ∧ |u.im - y.im| < r ∧ |h.re| ≤ δ ∧ |h.im| ≤ δ := fun {r u h} hu hh => by
     rw [mem_ball, dist_eq_norm] at hu
     exact ⟨by rw [← Complex.sub_re]; exact (Complex.abs_re_le_norm _).trans_lt hu, by rw [← Complex.sub_im]; exact (Complex.abs_im_le_norm _).trans_lt hu, (Complex.abs_re_le_norm _).trans hh, (Complex.abs_im_le_norm _).trans hh⟩
@@ -263,7 +263,7 @@ theorem room {δ : ℝ} (d8 : δ ≤ 1 / 8) {y : ℂ} (hy : y ∈ holes (p + δ)
   have byim : ∀ {r : ℝ} {z : ℂ} {t : ℝ}, r ≤ |z.im + t| → Clear r (z + t * Complex.I) := fun {r z t} h1 =>
     ⟨h1.trans (by have := Complex.abs_im_le_norm (z + t * Complex.I - 1); simpa using this), h1.trans (by have := Complex.abs_im_le_norm (z + t * Complex.I + 1); simpa using this)⟩
   rcases hy with h | h | h
-  · refine ⟨(|y.re| - 9 / 8) / 2, by linarith, fun u hu h' hh t _ => ?_⟩
+  · refine ⟨(|y.re| - (1 + η)) / 2, by linarith, fun u hu h' hh t _ => ?_⟩
     obtain ⟨a, _, b, _⟩ := parts hu hh
     obtain ⟨a1, a2⟩ := abs_lt.mp a
     obtain ⟨b1, b2⟩ := abs_le.mp b
@@ -272,7 +272,7 @@ theorem room {δ : ℝ} (d8 : δ ≤ 1 / 8) {y : ℂ} (hy : y ∈ holes (p + δ)
     · exact le_trans (by linarith) (neg_abs_le _ |> neg_le.mp)
     · exact le_trans (by linarith) (le_abs_self _)
     · exact le_trans (by linarith) (neg_abs_le _ |> neg_le.mp)
-  · refine ⟨(7 / 8 - |y.re|) / 2, by linarith, fun u hu h' hh t _ => ?_⟩
+  · refine ⟨(1 - η - |y.re|) / 2, by linarith, fun u hu h' hh t _ => ?_⟩
     obtain ⟨a, _, b, _⟩ := parts hu hh
     obtain ⟨a1, a2⟩ := abs_lt.mp a
     obtain ⟨b1, b2⟩ := abs_le.mp b
@@ -300,7 +300,7 @@ theorem value_path {g : Path} {y : ℂ} {ρ r : ℝ} (ρ0 : 0 < ρ) (r0 : 0 < r)
   have len : ∀ u, (along g u).length = g.length := fun u => List.length_map _
   have each : ∀ n, DifferentiableOn ℂ (fun u => part A n (along g u)) (ball y ρ) := fun n u hu => by
     obtain ⟨σ, σ0, hσ⟩ := Metric.isOpen_iff.mp isOpen_ball u hu
-    refine (Ends.holo (F := fun u t => ∑ B, A.G n t B * look (A.order n) (times t) (A.V n t) (along g u) B) σ0 (small_integrable n ((swell r ^ g.length * A.limit) ^ n)) (fun v _ => inner_measurable n _)
+    refine (Ends.holo (F := fun u t => ∑ B, A.G n t B * look (A.order n) (times t) (A.V n t) (along g u) B) σ0 (small_integrable n (((swell r ^ g.length) ^ n * A.limit n))) (fun v _ => inner_measurable n _)
       (Eventually.of_forall fun t => ?_) (Eventually.of_forall fun t v hv => ?_)).differentiableWithinAt
     · by_cases gp : ∃ j, t j ∈ Ioo p q
       · simp only [A.gap n t gp, Pi.zero_apply, zero_mul, Finset.sum_const_zero]
@@ -316,13 +316,13 @@ theorem value_path {g : Path} {y : ℂ} {ρ r : ℝ} (ρ0 : 0 < ρ) (r0 : 0 < r)
     filter_upwards [ball_mem_nhds y ρ0] with u hu
     exact value_count r0 (safe u hu)
   refine DifferentiableAt.congr_of_eventuallyEq ?_ e
-  refine Ends.holo (F := fun u n => part A n (along g u)) (bound := fun n => (∑ B, ∫ t, ‖A.G n t B‖ ∂A.μ n) * (swell r ^ g.length * A.limit) ^ n) ρ0 ?_ (fun u _ => (measurable_of_countable _).aestronglyMeasurable) (Eventually.of_forall each) (Eventually.of_forall fun n u hu => ?_)
+  refine Ends.holo (F := fun u n => part A n (along g u)) (bound := fun n => (∑ B, ∫ t, ‖A.G n t B‖ ∂A.μ n) * ((swell r ^ g.length) ^ n * A.limit n)) ρ0 ?_ (fun u _ => (measurable_of_countable _).aestronglyMeasurable) (Eventually.of_forall each) (Eventually.of_forall fun n u hu => ?_)
   · exact integrable_count_iff.mpr (A.tame _).norm
   · have := part_small (A := A) r0 (safe u hu) n
     rwa [len] at this
 
 /-- The same when all points are moved together, away from the two lines and in the gap. -/
-theorem value_smooth {δ : ℝ} (d8 : δ ≤ 1 / 8) (hw : ∀ l ∈ w, ‖l.1.1‖ ≤ δ) {y : ℂ} (hy : y ∈ holes (p + δ) (q - δ)) : DifferentiableAt ℂ (fun y => value A (shiftBy y w)) y := by
+theorem value_smooth {η δ : ℝ} (d8 : δ ≤ η) (hw : ∀ l ∈ w, ‖l.1.1‖ ≤ δ) {y : ℂ} (hy : y ∈ holes η (p + δ) (q - δ)) : DifferentiableAt ℂ (fun y => value A (shiftBy y w)) y := by
   obtain ⟨r, r0, hr⟩ := room d8 hy
   let g : Path := w.map fun p => ((fun y => p.1.1 + y, p.1.2), p.2)
   have e : ∀ u, along g u = shiftBy u w := fun u => by rw [along, List.map_map]; rfl

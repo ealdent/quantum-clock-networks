@@ -10,46 +10,46 @@ open scoped ComplexConjugate InnerProductSpace
 
 variable {p q : ℝ}
 
-theorem holes_open (p q : ℝ) : IsOpen (holes p q) := by
+theorem holes_open (p q : ℝ) : IsOpen (holes (1 / 8) p q) := by
   have a : Continuous fun y : ℂ => |y.re| := Complex.continuous_re.abs
   have b : Continuous fun y : ℂ => -y.im := Complex.continuous_im.neg
   exact (isOpen_lt continuous_const a).union ((isOpen_lt a continuous_const).union (isOpen_Ioo.preimage b))
 
 /-- Through the gap one can go everywhere. -/
-theorem holes_connected (pq : p < q) : IsPreconnected (holes p q) := by
+theorem holes_connected (pq : p < q) : IsPreconnected (holes (1 / 8) p q) := by
   let m : ℝ := -(p + q) / 2
   have mem : -m ∈ Ioo p q := ⟨by simp only [m]; linarith, by simp only [m]; linarith⟩
   have w : IsPreconnected {y : ℂ | -y.im ∈ Ioo p q} := by
     rw [show {z : ℂ | -z.im ∈ Ioo p q} = {z | -q < z.im} ∩ {z | z.im < -p} from Set.ext fun z => ⟨fun h => ⟨show -q < z.im by linarith [h.2], show z.im < -p by linarith [h.1]⟩, fun h => ⟨by linarith [show z.im < -p from h.2], by linarith [show -q < z.im from h.1]⟩⟩]
     exact ((convex_halfSpace_im_gt _).inter (convex_halfSpace_im_lt _)).isPreconnected
-  have r : IsPreconnected {y : ℂ | 9 / 8 < y.re} := (convex_halfSpace_re_gt _).isPreconnected
-  have l : IsPreconnected {y : ℂ | y.re < -(9 / 8)} := (convex_halfSpace_re_lt _).isPreconnected
-  have s : IsPreconnected {y : ℂ | |y.re| < 7 / 8} := by
-    rw [show {y : ℂ | |y.re| < 7 / 8} = {y | -(7 / 8) < y.re} ∩ {y | y.re < 7 / 8} from Set.ext fun y => show |y.re| < 7 / 8 ↔ _ from abs_lt]
+  have r : IsPreconnected {y : ℂ | 1 + 1 / 8 < y.re} := (convex_halfSpace_re_gt _).isPreconnected
+  have l : IsPreconnected {y : ℂ | y.re < -(1 + 1 / 8)} := (convex_halfSpace_re_lt _).isPreconnected
+  have s : IsPreconnected {y : ℂ | |y.re| < 1 - 1 / 8} := by
+    rw [show {y : ℂ | |y.re| < 1 - 1 / 8} = {y | -(1 - 1 / 8) < y.re} ∩ {y | y.re < 1 - 1 / 8} from Set.ext fun y => show |y.re| < 1 - 1 / 8 ↔ _ from abs_lt]
     exact ((convex_halfSpace_re_gt _).inter (convex_halfSpace_re_lt _)).isPreconnected
-  have one := w.union' (t := {y : ℂ | 9 / 8 < y.re}) ⟨⟨2, m⟩, mem, show (9 / 8 : ℝ) < 2 by norm_num⟩ r
-  have two := one.union' (t := {y : ℂ | y.re < -(9 / 8)}) ⟨⟨-2, m⟩, Or.inl mem, show (-2 : ℝ) < -(9 / 8) by norm_num⟩ l
-  have three := two.union' (t := {y : ℂ | |y.re| < 7 / 8}) ⟨⟨0, m⟩, Or.inl (Or.inl mem), show |(0 : ℝ)| < 7 / 8 by norm_num⟩ s
+  have one := w.union' (t := {y : ℂ | 1 + 1 / 8 < y.re}) ⟨⟨2, m⟩, mem, show (1 + 1 / 8 : ℝ) < 2 by norm_num⟩ r
+  have two := one.union' (t := {y : ℂ | y.re < -(1 + 1 / 8)}) ⟨⟨-2, m⟩, Or.inl mem, show (-2 : ℝ) < -(1 + 1 / 8) by norm_num⟩ l
+  have three := two.union' (t := {y : ℂ | |y.re| < 1 - 1 / 8}) ⟨⟨0, m⟩, Or.inl (Or.inl mem), show |(0 : ℝ)| < 1 - 1 / 8 by norm_num⟩ s
   refine three.subset_closure (fun y hy => ?_) fun y hy => subset_closure ?_
   · rcases hy with ((h | h) | h) | h
     · exact Or.inr (Or.inr h)
     · exact Or.inl (lt_of_lt_of_le h (le_abs_self _))
-    · exact Or.inl (by have : y.re < -(9 / 8) := h; linarith [neg_abs_le y.re])
+    · exact Or.inl (by have : y.re < -(1 + 1 / 8) := h; linarith [neg_abs_le y.re])
     · exact Or.inr (Or.inl h)
   · rcases hy with h | h | h
     · rcases lt_abs.mp h with h | h
       · exact Or.inl (Or.inl (Or.inr h))
-      · exact Or.inl (Or.inr (show y.re < -(9 / 8) by linarith))
+      · exact Or.inl (Or.inr (show y.re < -(1 + 1 / 8) by linarith))
     · exact Or.inr h
     · exact Or.inl (Or.inl (Or.inl h))
 
 /-- All letters of a script stay away from the poles by some common distance. -/
-theorem safe_script (w : Script) (h : ∀ l ∈ w, l.1.1 ∈ holes p q) : ∃ r > 0, Safe p q r w := by
+theorem safe_script (w : Script) (h : ∀ l ∈ w, l.1.1 ∈ holes (1 / 8) p q) : ∃ r > 0, Safe p q r w := by
   induction w with
   | nil => exact ⟨1, one_pos, by simp [Safe]⟩
   | cons l w ih =>
     obtain ⟨r, r0, hr⟩ := ih fun k hk => h k (List.mem_cons_of_mem _ hk)
-    obtain ⟨s, s0, hs⟩ := room (p := p) (q := q) (δ := 0) (by norm_num) (y := l.1.1) (by simpa using h l List.mem_cons_self)
+    obtain ⟨s, s0, hs⟩ := room (η := 1 / 8) (p := p) (q := q) (δ := 0) (by norm_num) (y := l.1.1) (by simpa using h l List.mem_cons_self)
     refine ⟨min r s, lt_min r0 s0, fun k hk t ht => ?_⟩
     rcases List.mem_cons.mp hk with rfl | hk
     · have := hs k.1.1 (mem_ball_self s0) 0 (by simp) t ht
@@ -59,9 +59,9 @@ theorem safe_script (w : Script) (h : ∀ l ∈ w, l.1.1 ∈ holes p q) : ∃ r 
       exact ⟨(min_le_left _ _).trans this.1, (min_le_left _ _).trans this.2⟩
 
 /-- **What a plan sees is smooth in each point.** -/
-theorem value_one (A : Plan p q) (v w : Script) (hv : ∀ l ∈ v, l.1.1 ∈ holes p q) (hw : ∀ l ∈ w, l.1.1 ∈ holes p q) (c d : Bool) : DifferentiableOn ℂ (fun y => value A (v ++ ((y, c), d) :: w)) (holes p q) := fun y hy => by
+theorem value_one (A : Plan p q) (v w : Script) (hv : ∀ l ∈ v, l.1.1 ∈ holes (1 / 8) p q) (hw : ∀ l ∈ w, l.1.1 ∈ holes (1 / 8) p q) (c d : Bool) : DifferentiableOn ℂ (fun y => value A (v ++ ((y, c), d) :: w)) (holes (1 / 8) p q) := fun y hy => by
   obtain ⟨r, r0, hr⟩ := safe_script (p := p) (q := q) (v ++ w) fun l hl => (List.mem_append.mp hl).elim (hv l) (hw l)
-  obtain ⟨s, s0, hs⟩ := room (p := p) (q := q) (δ := 0) (by norm_num) (y := y) (by simpa using hy)
+  obtain ⟨s, s0, hs⟩ := room (η := 1 / 8) (p := p) (q := q) (δ := 0) (by norm_num) (y := y) (by simpa using hy)
   let still : Script → Path := fun w => w.map fun l => ((fun _ => l.1.1, l.1.2), l.2)
   have e : ∀ w u, Plans.along (still w) u = w := fun w u => by
     rw [Plans.along, List.map_map]
@@ -92,20 +92,20 @@ theorem value_one (A : Plan p q) (v w : Script) (hv : ∀ l ∈ v, l.1.1 ∈ hol
 
 /-- **A constant stays a constant**: if a plan sees nothing of waves far to the right, then it sees nothing of waves at any points away from the poles. -/
 theorem everywhere (pq : p < q) (A : Plan p q) {L : ℝ} {c : ℂ} (h : ∀ w : Script, (∀ l ∈ w, L < l.1.1.re) → value A w = c * even w) (v : Script) :
-    ∀ w : Script, (∀ l ∈ v, l.1.1 ∈ holes p q) → (∀ l ∈ w, max L (9 / 8) < l.1.1.re) → value A (v ++ w) = c * even (v ++ w) := by
-  have far : ∀ {y : ℂ}, max L (9 / 8) < y.re → y ∈ holes p q := fun {y} hy => Or.inl ((lt_of_le_of_lt (le_max_right _ _) hy).trans_le (le_abs_self _))
+    ∀ w : Script, (∀ l ∈ v, l.1.1 ∈ holes (1 / 8) p q) → (∀ l ∈ w, max L (1 + 1 / 8) < l.1.1.re) → value A (v ++ w) = c * even (v ++ w) := by
+  have far : ∀ {y : ℂ}, max L (1 + 1 / 8) < y.re → y ∈ holes (1 / 8) p q := fun {y} hy => Or.inl ((lt_of_le_of_lt (le_max_right _ _) hy).trans_le (le_abs_self _))
   induction v using List.reverseRecOn with
   | nil => exact fun w _ hw => h _ fun l hl => (le_max_left _ _).trans_lt (hw l hl)
   | append_singleton v l ih =>
     intro w hv hw
     obtain ⟨⟨y, a⟩, b⟩ := l
-    have hv' : ∀ l ∈ v, l.1.1 ∈ holes p q := fun l hl => hv l (List.mem_append_left _ hl)
-    have hy : y ∈ holes p q := hv ((y, a), b) (List.mem_append_right _ List.mem_cons_self)
+    have hv' : ∀ l ∈ v, l.1.1 ∈ holes (1 / 8) p q := fun l hl => hv l (List.mem_append_left _ hl)
+    have hy : y ∈ holes (1 / 8) p q := hv ((y, a), b) (List.mem_append_right _ List.mem_cons_self)
     rw [List.append_assoc, List.singleton_append]
     have ev : ∀ z : ℂ, even (v ++ ((z, a), b) :: w) = even (v ++ ((y, a), b) :: w) := fun z => by simp [even]
     have s := (value_one A v w hv' (fun l hl => far (hw l hl)) a b).analyticOnNhd (holes_open p q)
-    refine s.eqOn_of_preconnected_of_eventuallyEq (analyticOnNhd_const (v := c * even (v ++ ((y, a), b) :: w))) (holes_connected pq) (z₀ := ((max L (9 / 8) + 1 : ℝ) : ℂ)) (far (by rw [Complex.ofReal_re]; linarith)) ?_ hy
-    filter_upwards [(isOpen_lt continuous_const Complex.continuous_re).mem_nhds (show max L (9 / 8) < ((max L (9 / 8) + 1 : ℝ) : ℂ).re by rw [Complex.ofReal_re]; linarith)] with z hz
+    refine s.eqOn_of_preconnected_of_eventuallyEq (analyticOnNhd_const (v := c * even (v ++ ((y, a), b) :: w))) (holes_connected pq) (z₀ := ((max L (1 + 1 / 8) + 1 : ℝ) : ℂ)) (far (by rw [Complex.ofReal_re]; linarith)) ?_ hy
+    filter_upwards [(isOpen_lt continuous_const Complex.continuous_re).mem_nhds (show max L (1 + 1 / 8) < ((max L (1 + 1 / 8) + 1 : ℝ) : ℂ).re by rw [Complex.ofReal_re]; linarith)] with z hz
     show value A (v ++ ((z, a), b) :: w) = c * even (v ++ ((y, a), b) :: w)
     rw [← ev z]
     exact ih (((z, a), b) :: w) hv' fun l hl => (List.mem_cons.mp hl).elim (fun e => e ▸ hz) (hw l)
@@ -185,11 +185,11 @@ theorem number (pq : p < q) (A : Plan p q) (R : ℝ) (T T' : Deep (1 / 2) → Sp
   have all := fun w hw => everywhere pq A far w [] hw (by simp)
   simp only [List.append_nil] at all
   -- the matrix elements
-  have hole : ∀ {y : ℂ}, L < |y.re| → y ∈ holes p q := fun hy => Or.inl (by linarith [le_max_right R 2])
+  have hole : ∀ {y : ℂ}, L < |y.re| → y ∈ holes (1 / 8) p q := fun hy => Or.inl (by linarith [le_max_right R 2])
   have grid : ∀ (v w : Word Place) (hv : ∀ l ∈ v, L < l.1.1.1.re) (hw : ∀ l ∈ w, L < l.1.1.1.re), ⟪into (state (word v) : Waves), T (made w fun l hl => L1 (hw l hl))⟫_ℂ = ⟪into (state (word v) : Waves), c • into (state (word w) : Waves)⟫_ℂ := fun v w hv hw => by
     have := h v w (fun l hl => L1 (hv l hl)) (fun l hl => L1 (hw l hl)) (fun l hl => LR (hv l hl)) fun l hl => LR (hw l hl)
     refine this.trans ?_
-    rw [element_same (H := holes p q) (g := fun s => c * even s) v (fun l hl => hole ?_) (word_within fun l hl => hole ((hw l hl).trans_le (le_abs_self _))) all, element_mul, element_even, inner_smul_right, into.inner_map_map]
+    rw [element_same (H := holes (1 / 8) p q) (g := fun s => c * even s) v (fun l hl => hole ?_) (word_within fun l hl => hole ((hw l hl).trans_le (le_abs_self _))) all, element_mul, element_even, inner_smul_right, into.inner_map_map]
     · rfl
     · rw [Complex.neg_re, Complex.conj_re, abs_neg]
       exact (hv l hl).trans_le (le_abs_self _)

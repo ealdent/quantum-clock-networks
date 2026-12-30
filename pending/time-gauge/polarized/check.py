@@ -24,6 +24,10 @@ The formula printed in their letter of 1997 has s^2 in the place of s^2 - 1.
 12. Products of the metric at two instants, with a damping after each, between states with waves. Their matrix
    elements follow from the mean values in empty space and from the rule of 11, if the waves on the left are carried
    through the product and appear on the other side of the plane.
+13. Behind a haze e > 1/2 every product of the metric at two or three instants, applied to empty space, is a state with
+   its waves at the points e - i w. Its overlaps with waves are what the rule of 11 gives if their points are moved by
+   e, its length is positive or zero, and the mean values follow from the rule alone. They also give those of the
+   damped products of 12. For the opposite order they are the complex conjugates.
 """
 from fractions import Fraction as F
 from itertools import product
@@ -385,4 +389,44 @@ for left, right in ((0, 1), (1, 0), (1, 1), (1, 1), (2, 1)):
         carried = tuple((z + sum(dampings), a, b) for z, a, b in v)
         assert direct == element(lambda w: look([0, 1], clock, V, w)[row], carried, {u: C(1)})
 print("products of the metric between waves: 20 cases")
+
+
+# 13. states behind a haze wider than half a unit
+def strike(y, a, b, state):
+    return plus(*((1, put(y, b, e, wipe(a, e, -y, state))) for e in B))
+
+
+def mean(order, clock, n):
+    if not order:
+        return {r: C(1) for r in rows(n)}
+    j, rest = order[0], order[1:]
+    V, seen = mean(rest, clock, n), [t - clock[j] for t in clock]
+    parts = {x: chain(rest, C(0), seen, *x, V) for x in product(B, B)}
+    return {r: parts[r[j]][r] for r in V}
+
+
+cases = 0
+for n, many in ((2, 8), (3, 6)):
+    for _ in range(many):
+        e, ts = F(random.randint(8, 20), 14), [F(random.randint(-9, 9), 4) for _ in range(n)]
+        order, clock = random.sample(range(n), n), [C(0, t) for t in ts]
+        V = mean(order, clock, n)
+        back = mean(order[::-1], clock, n)
+        assert all(V[r] == back[r].bar() for r in V)
+        script = words(1)
+        seen = look(order, clock, V, tuple((z + e, a, b) for z, a, b in script))
+        for row in random.sample(rows(n), 4):
+            state = empty
+            for j in reversed(order):
+                state = strike(C(e, ts[j]), *row[j], state)
+            state = {tuple((z.bar(), a, b) for z, a, b in w): v.bar() for w, v in state.items()}
+            length = inner(state, state)
+            assert inner(state, {script: C(1)}) == seen[row] and length.i == 0 and length.r >= 0
+            cases += 1
+for _ in range(6):
+    dampings, ts = [F(random.randint(8, 20), 7) for _ in range(3)], [F(random.randint(-9, 9), 4) for _ in range(3)]
+    V = mean([0, 1, 2], [C(sum(dampings[:j]), ts[j]) for j in range(3)], 3)
+    for row in random.sample(rows(3), 6):
+        assert inner(empty, runs(dampings, ts, row, empty)) == V[row]
+print(f"products behind a haze wider than half a unit: {cases} states; mean values of damped products: 36 cases")
 print("all checks passed")

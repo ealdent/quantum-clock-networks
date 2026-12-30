@@ -96,12 +96,12 @@ noncomputable def alone (hg : ∀ x, Integrable (g x)) (gap : ∀ x, ∀ t ∈ I
     | 0, _ => exact measurable_const
     | 1, _ => exact measurable_const
     | _ + 2, _ => exact measurable_const
-  limit := 1
+  limit _ := 1
   under n t B := by
     match n, t, B with
     | 0, _, _ => simp [levels]
     | 1, _, B =>
-      show ‖level B‖ ≤ 1 ^ 1
+      show ‖level B‖ ≤ 1
       rw [level]
       split_ifs <;> simp
     | _ + 2, _, _ => simp [levels]
@@ -131,7 +131,7 @@ theorem moment_part (s : Script) (t : ℝ) : ∑ B : Row 1, pick g 1 (fun _ => t
 variable (hg : ∀ x, Integrable (g x)) (gap : ∀ x, ∀ t ∈ Ioo p q, g x t = 0)
 
 include hg gap in
-theorem moment_integrable (s : Script) (h : ∀ l ∈ s, l.1.1 ∈ holes p q) : Integrable fun t => moment g t s := by
+theorem moment_integrable (s : Script) (h : ∀ l ∈ s, l.1.1 ∈ holes (1 / 8) p q) : Integrable fun t => moment g t s := by
   obtain ⟨r, r0, safe⟩ := safe_script s h
   have a : Integrable (fun t : Fin 1 → ℝ => ∑ B, pick g 1 t B * look (List.finRange 1) (times t) (levels 1 t) s B) (Measure.map (fun s _ => s) volume) :=
     (small_integrable (A := alone hg gap) 1 _).mono' (inner_measurable (A := alone hg gap) 1 s) (Eventually.of_forall (inner_small (A := alone hg gap) r0 safe 1))
@@ -164,7 +164,7 @@ theorem element_sum {ι : Type*} (S : Finset ι) (k : ι → ℂ) (f : ι → Sc
 theorem alone_element (v w : Word Place) (hv : ∀ l ∈ v, 2 < l.1.1.1.re) (hw : ∀ l ∈ w, 2 < l.1.1.1.re) :
     element (value (alone hg gap)) v (word w) = ∫ t, ∑ x, g x t * metric t x.1 x.2 (made v fun l hl => by linarith [hv l hl]) (made w fun l hl => by linarith [hw l hl]) := by
   classical
-  let H := holes p q
+  let H := holes (1 / 8) p q
   have hv' : ∀ l ∈ v, -conj l.1.1.1 ∈ H := fun l hl => Or.inl (by
     rw [Complex.neg_re, Complex.conj_re, abs_neg]
     linarith [hv l hl, le_abs_self l.1.1.1.re])
