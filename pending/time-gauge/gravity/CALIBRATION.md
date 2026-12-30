@@ -31,3 +31,5 @@ Here \(p\) is the second pulse and \(v\) is the second output time. Indeed \(a_d
 `fixed_triangle` quantifies over all \(c\ne0\). `Protocol.reads` applies to any preparation with the indicated first derivative in the tested coordinates. `Protocol.realizes` constructs normalized vectors with those derivatives.
 
 The control assumes that independent free preparations supply rate information during the run and that the change in coupling is in known units. This is an ideal response experiment. It gives neither a single-copy feedback mechanism nor a reason why a gravitational self-interaction in isolation would be switchable. The time coordinate uses the homogeneous de Sitter normalization. Local proper time on the perturbed spacetime and full constraint-invariant dynamics remain open.
+
+[One nonzero coupling](WickScale.md) replaces the slope limit by a fixed-strength experiment and proves a sampling bound for its final detector under exact triggering.

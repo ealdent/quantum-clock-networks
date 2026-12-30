@@ -32,3 +32,5 @@ The site cutoff \(K\) ranges over all finite sets ordered by inclusion. \(C_K\) 
 `Readout.from_derivative` turns a unit preparation with this strong tangent into the tested probability slopes. `Readout.Scale.Protocol.exact_read` applies it to the rational step, and `Drive.calibrated_group` to the group. These conclusions require access to the response to a specified real control. They leave open the design of such a control in an isolated gravitational system.
 
 For every active switch the vacuum orbit has [zero Taylor radius](WickRadius.md). Even the probability of returning to the vacuum is smooth and nonanalytic. The construction by rational steps avoids an expansion in powers of the interaction.
+
+[Finite calibration](WickScale.md) uses this same unitary group. [The second-order calculation](EinsteinLoop.md) instead keeps the order of the two interaction times and isolates its extra phase.
