@@ -1,7 +1,7 @@
 import Faithful
 import Emergent
 
-/- **The energy per unit length.** Korotkin and Samtleben write the energy of cylindrical waves per unit length as `(2/G) (1 - exp(-Γ/2))`, where `Γ` moves the axis in time. So it is `2/G` times one minus the damping by half a Planck time. It also gives the deficit angle far away. It is never negative, it stays below `2/G`, and it is zero only in the vacuum. -/
+/- **The energy per unit length.** For cylindrical waves the energy per unit length, which also gives the deficit angle far away, is a constant times `1 - exp(-rE)`. Here `E` moves the axis in time, and `r` is a positive number that depends on the units. So it is a constant times one minus a damping. For every `r` it is never negative, it stays below the constant, and it is zero only in the vacuum. -/
 namespace Deficit
 open Swaps Mirror Weave Entries Relations Conjugate Shift Glide Evolve Faithful Emergent
 open Filter Topology
@@ -19,24 +19,24 @@ theorem damp_mean {r : ℝ} (h : 0 ≤ r) (x : Space) : ⟪x, damp (2 * r) (by l
   push_cast
   rfl
 
-/-- The energy per unit length in units of `2/G`. -/
-noncomputable def lost (x : Space) : Space := x - damp (2 * (1 / 4)) (by norm_num) x
+/-- The energy per unit length in units of its bound: `1 - exp(-2 r E)`. -/
+noncomputable def lost {r : ℝ} (h : 0 < r) (x : Space) : Space := x - damp (2 * r) (by linarith) x
 
-theorem lost_mean (x : Space) : ⟪x, lost x⟫_ℂ = ((‖x‖ ^ 2 - ‖damp (1 / 4) (by norm_num) x‖ ^ 2 : ℝ) : ℂ) := by
-  rw [lost, inner_sub_right, damp_mean (by norm_num), inner_self_eq_norm_sq_to_K]
+theorem lost_mean {r : ℝ} (h : 0 < r) (x : Space) : ⟪x, lost h x⟫_ℂ = ((‖x‖ ^ 2 - ‖damp r h.le x‖ ^ 2 : ℝ) : ℂ) := by
+  rw [lost, inner_sub_right, damp_mean h.le, inner_self_eq_norm_sq_to_K]
   push_cast
   rfl
 
 /-- **The energy per unit length is never negative.** -/
-theorem lost_nonneg (x : Space) : 0 ≤ (⟪x, lost x⟫_ℂ).re := by
+theorem lost_nonneg {r : ℝ} (h : 0 < r) (x : Space) : 0 ≤ (⟪x, lost h x⟫_ℂ).re := by
   rw [lost_mean, Complex.ofReal_re]
-  have := pow_le_pow_left₀ (norm_nonneg _) (damp_short (r := 1 / 4) (by norm_num) x) 2
+  have := pow_le_pow_left₀ (norm_nonneg _) (damp_short h.le x) 2
   linarith
 
 /-- **It stays below its bound**: the deficit angle does not close the space. -/
-theorem lost_bounded {x : Space} (x0 : x ≠ 0) : (⟪x, lost x⟫_ℂ).re < ‖x‖ ^ 2 := by
+theorem lost_bounded {r : ℝ} (h : 0 < r) {x : Space} (x0 : x ≠ 0) : (⟪x, lost h x⟫_ℂ).re < ‖x‖ ^ 2 := by
   rw [lost_mean, Complex.ofReal_re]
-  have : 0 < ‖damp (1 / 4) (by norm_num) x‖ := norm_pos_iff.mpr fun h => x0 (damp_injective _ h)
+  have : 0 < ‖damp r h.le x‖ := norm_pos_iff.mpr fun z => x0 (damp_injective _ z)
   have := pow_pos this 2
   linarith
 
@@ -78,20 +78,21 @@ theorem damp_far {s : ℕ → ℝ} (hs : ∀ n, 0 ≤ s n) (big : Tendsto s atTo
   linarith [add_mul ‖into r‖ ‖⟪r, empty⟫_ℂ‖ ‖x - into q‖]
 
 /-- **The energy is zero only in the vacuum.** -/
-theorem lost_zero {x : Space} (h : (⟪x, lost x⟫_ℂ).re = 0) : x = ⟪into empty, x⟫_ℂ • into empty := by
+theorem lost_zero {r : ℝ} (r0 : 0 < r) {x : Space} (h : (⟪x, lost r0 x⟫_ℂ).re = 0) : x = ⟪into empty, x⟫_ℂ • into empty := by
   rw [lost_mean, Complex.ofReal_re] at h
   -- a damping that takes no length away does nothing
-  have fix : damp (2 * (1 / 4)) (by norm_num) x = x := by
+  have two : (0 : ℝ) ≤ 2 * r := by linarith
+  have fix : damp (2 * r) two x = x := by
     rw [← sub_eq_zero, ← norm_eq_zero, ← sq_eq_zero_iff]
     refine le_antisymm ?_ (sq_nonneg _)
-    have m : RCLike.re ⟪damp (2 * (1 / 4)) (by norm_num) x, x⟫_ℂ = ‖damp (1 / 4) (by norm_num) x‖ ^ 2 := by
-      rw [damp_inner, damp_mean (by norm_num)]
+    have m : RCLike.re ⟪damp (2 * r) two x, x⟫_ℂ = ‖damp r r0.le x‖ ^ 2 := by
+      rw [damp_inner, damp_mean r0.le]
       exact Complex.ofReal_re _
     rw [norm_sub_sq (𝕜 := ℂ), m]
-    have := pow_le_pow_left₀ (norm_nonneg _) (damp_short (r := 2 * (1 / 4)) (by norm_num) x) 2
+    have := pow_le_pow_left₀ (norm_nonneg _) (damp_short two x) 2
     linarith
-  have p : ∀ n : ℕ, (0 : ℝ) ≤ 2 ^ n * (1 / 2) := fun n => by positivity
-  have all : ∀ n : ℕ, damp (2 ^ n * (1 / 2)) (p n) x = x := fun n => by
+  have p : ∀ n : ℕ, (0 : ℝ) ≤ 2 ^ n * (2 * r) := fun n => by positivity
+  have all : ∀ n : ℕ, damp (2 ^ n * (2 * r)) (p n) x = x := fun n => by
     induction n with
     | zero =>
       convert fix using 2
@@ -102,7 +103,7 @@ theorem lost_zero {x : Space} (h : (⟪x, lost x⟫_ℂ).re = 0) : x = ⟪into e
       conv_rhs => rw [t]
       congr 2
       ring
-  have big : Tendsto (fun n : ℕ => (2 : ℝ) ^ n * (1 / 2)) atTop atTop := (tendsto_pow_atTop_atTop_of_one_lt one_lt_two).atTop_mul_const (by norm_num)
+  have big : Tendsto (fun n : ℕ => (2 : ℝ) ^ n * (2 * r)) atTop atTop := (tendsto_pow_atTop_atTop_of_one_lt one_lt_two).atTop_mul_const (by linarith)
   have key : ∀ r : Waves, ⟪into r, x⟫_ℂ = ⟪into r, ⟪into empty, x⟫_ℂ • into empty⟫_ℂ := fun r => by
     have := damp_far p big r x
     simp only [all] at this
