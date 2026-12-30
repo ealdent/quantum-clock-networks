@@ -85,52 +85,72 @@ theorem turns_prod (f : Fin n → ℝ → ℂ) : ∫ θ, ∏ i, f i (θ i) ∂tu
     simp_rw [MeasurableEquiv.piFinSuccAbove_symm_apply, Fin.insertNthEquiv, Fin.prod_univ_succ, Fin.insertNth_zero, Equiv.coe_fn_mk, Fin.cons_succ, Fin.cons_zero]
     rfl
 
-theorem good_bounded {f : ℂ → ℂ} (h : Good f) : ∃ C, ∀ θ, ‖f (rim θ)‖ ≤ C := by
-  obtain ⟨C, hC⟩ := (isCompact_closedBall (0 : ℂ) 1).exists_bound_of_continuousOn h.continuousOn_ball
-  exact ⟨C, fun θ => hC _ (rim_mem θ)⟩
+/-- The weight of a choice of entries in a product of `n` averages. The average with the number `i` has the weight `q i`, which depends on the angle and on the entry. -/
+noncomputable def weight (q : Fin n → ℝ → Bool × Bool → ℂ) (θ : Fin n → ℝ) (B : Fin n → Bool × Bool) : ℂ := ∏ i, q i (θ i) (B i)
 
-/-- The weight of a choice of entries in the product of the lengths at the events. -/
-noncomputable def weight (p : Fin n → ℂ → Bool → ℂ) (θ : Fin n → ℝ) (B : Fin n → Bool × Bool) : ℂ := ∏ i, (conj (p i (rim (θ i)) (B i).1) * p i (rim (θ i)) (B i).2)
+/-- A continuous function of the angles has an average. -/
+theorem turns_averaged {E : Type*} [NormedAddCommGroup E] {f : (Fin n → ℝ) → E} (h : Continuous f) : Integrable f (turns n) := by
+  let K : Set (Fin n → ℝ) := Set.univ.pi fun _ => Set.Icc 0 (2 * Real.pi)
+  have cK : IsCompact K := isCompact_univ_pi fun _ => isCompact_Icc
+  obtain ⟨C, hC⟩ := cK.exists_bound_of_continuousOn h.continuousOn
+  have one : ∀ᵐ θ ∂around, θ ∈ Set.Icc 0 (2 * Real.pi) := by
+    refine Measure.ae_smul_measure ?_ _
+    filter_upwards [ae_restrict_mem measurableSet_Ioc] with θ hθ using Set.Ioc_subset_Icc_self hθ
+  have all : ∀ᵐ θ ∂turns n, θ ∈ K := by
+    have : ∀ᵐ θ ∂turns n, ∀ i, θ i ∈ Set.Icc 0 (2 * Real.pi) := ae_all_iff.mpr fun i => (Measure.quasiMeasurePreserving_eval (fun _ : Fin n => around) i).ae one
+    filter_upwards [this] with θ hθ i _ using hθ i
+  exact Integrable.of_bound h.aestronglyMeasurable C (all.mono fun θ hθ => hC θ hθ)
 
-theorem weight_integrable {p : Fin n → ℂ → Bool → ℂ} (hp : ∀ i a, Good fun z => p i z a) (B : Fin n → Bool × Bool) : Integrable (fun θ => weight p θ B) (turns n) := by
-  choose C hC using fun i a => good_bounded (hp i a)
-  have c : Continuous fun θ => weight p θ B := by
-    unfold weight
-    exact continuous_finset_prod _ fun i _ => (Complex.continuous_conj.comp ((hp i (B i).1).continuous.comp (continuous_apply i))).mul ((hp i (B i).2).continuous.comp (continuous_apply i))
-  refine Integrable.of_bound c.aestronglyMeasurable (∏ i, (C i (B i).1 * C i (B i).2)) (Eventually.of_forall fun θ => ?_)
-  rw [weight, norm_prod]
-  refine Finset.prod_le_prod (fun i _ => norm_nonneg _) fun i _ => ?_
-  rw [norm_mul, RCLike.norm_conj]
-  exact mul_le_mul (hC _ _ _) (hC _ _ _) (norm_nonneg _) ((norm_nonneg _).trans (hC _ _ 0))
+theorem weight_continuous {q : Fin n → ℝ → Bool × Bool → ℂ} (hq : ∀ i b, Continuous fun φ => q i φ b) (B : Fin n → Bool × Bool) : Continuous fun θ => weight q θ B := continuous_finset_prod _ fun i _ => (hq i (B i)).comp (continuous_apply i)
 
-/-- The average of the metric on the axis with a trial, at the distance `ρ` and the time `τ`. -/
-noncomputable def average (m : Bool → Bool → ℝ → ℂ) (p : ℂ → Bool → ℂ) (ρ τ : ℝ) : ℂ := ∫ θ, form (fun a b => m a b (τ + ρ * Real.cos θ)) (p (rim θ)) ∂around
+/-- The average of the metric on the axis with a weight, at the distance `ρ` and the time `τ`. -/
+noncomputable def against (m : Bool → Bool → ℝ → ℂ) (q : ℝ → Bool × Bool → ℂ) (ρ τ : ℝ) : ℂ := ∫ φ, ∑ b, q φ b * m b.1 b.2 (τ + ρ * Real.cos φ) ∂around
 
-/-- The classical value of a product of lengths is the product of the averages. -/
-theorem events_value {μ : Bool → Bool → ℝ → ℂ} (x : Fin n → ℝ × ℝ) (p : Fin n → ℂ → Bool → ℂ) {ord : List (Fin n)} (nd : ord.Nodup) (full : ∀ i, i ∈ ord) :
-    ∫ θ, ∑ B, weight p θ B * value μ (entries ord B (instants x θ)) ∂turns n = ∏ i, average (shaped μ) (p i) (x i).1 (x i).2 := by
+/-- The classical value of a product of averages is the product of the values. -/
+theorem products_value {μ : Bool → Bool → ℝ → ℂ} (x : Fin n → ℝ × ℝ) (q : Fin n → ℝ → Bool × Bool → ℂ) {ord : List (Fin n)} (nd : ord.Nodup) (full : ∀ i, i ∈ ord) :
+    ∫ θ, ∑ B, weight q θ B * value μ (entries ord B (instants x θ)) ∂turns n = ∏ i, against (shaped μ) (q i) (x i).1 (x i).2 := by
   have univ : ord.toFinset = Finset.univ := Finset.eq_univ_iff_forall.mpr fun i => List.mem_toFinset.mpr (full i)
   have v : ∀ θ B, value μ (entries ord B (instants x θ)) = ∏ i, shaped μ (B i).1 (B i).2 (instants x θ i) := fun θ B => by
     rw [value, entries, List.map_map, ← univ, List.prod_toFinset _ nd]
     rfl
-  have e : ∀ θ, ∑ B, weight p θ B * value μ (entries ord B (instants x θ)) = ∏ i, form (fun a b => shaped μ a b ((x i).2 + (x i).1 * Real.cos (θ i))) (p i (rim (θ i))) := fun θ => by
-    have f : ∀ i, form (fun a b => shaped μ a b ((x i).2 + (x i).1 * Real.cos (θ i))) (p i (rim (θ i))) = ∑ b : Bool × Bool, conj (p i (rim (θ i)) b.1) * p i (rim (θ i)) b.2 * shaped μ b.1 b.2 (instants x θ i) := fun i => by
-      rw [form, Fintype.sum_prod_type]
-      exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by rw [instants]; ring
-    simp only [f, v, weight]
+  have e : ∀ θ, ∑ B, weight q θ B * value μ (entries ord B (instants x θ)) = ∏ i, ∑ b, q i (θ i) b * shaped μ b.1 b.2 ((x i).2 + (x i).1 * Real.cos (θ i)) := fun θ => by
+    simp only [v, weight]
     rw [Finset.prod_univ_sum, Fintype.piFinset_univ]
-    exact Finset.sum_congr rfl fun B _ => by rw [← Finset.prod_mul_distrib]
-  simp only [e, average]
-  exact turns_prod fun i φ => form (fun a b => shaped μ a b ((x i).2 + (x i).1 * Real.cos φ)) (p i (rim φ))
+    exact Finset.sum_congr rfl fun B _ => Finset.prod_mul_distrib.symm
+  simp only [e, against]
+  exact turns_prod fun i φ => ∑ b, q i φ b * shaped μ b.1 b.2 ((x i).2 + (x i).1 * Real.cos φ)
 
-/-- **Products of lengths, observed on a state.** The length of a vector at the event `x i` is observed with the trial `p i`. The operators act in the order `ord`, and each metric operator stands between two dampings by `r`. The state belongs to the scale `c`, and the events are `c x i`. -/
-noncomputable def lengths {r : ℝ} (hr : 1 / 2 < r) (c : ℝ) (p : Fin n → ℂ → Bool → ℂ) (x : Fin n → ℝ × ℝ) (ord : List (Fin n)) (u : Waves) : Space := ∫ θ, ∑ B, weight p θ B • into (meters hr c (entries ord B (instants x θ)) u) ∂turns n
+/-- **Products of averages, observed on a state.** The average with the number `i` belongs to the event `x i` and has the weight `q i`. The operators act in the order `ord`, and each metric operator stands between two dampings by `r`. The state belongs to the scale `c`, and the events are `c x i`. -/
+noncomputable def products {r : ℝ} (hr : 1 / 2 < r) (c : ℝ) (q : Fin n → ℝ → Bool × Bool → ℂ) (x : Fin n → ℝ × ℝ) (ord : List (Fin n)) (u : Waves) : Space := ∫ θ, ∑ B, weight q θ B • into (meters hr c (entries ord B (instants x θ)) u) ∂turns n
 
-/-- **At large scales all products of lengths at events are sharp**, in every state with a definite geometry. This holds for both polarizations. -/
+/-- **At large scales all products of averages at events are sharp**, in every state with a definite geometry. This holds for both polarizations. -/
+theorem products_sharp {S : ℝ → ℝ → Waves} {μ : Bool → Bool → ℝ → ℂ} (H : Solid S μ) {r : ℝ} (hr : 1 / 2 < r) (cont : ∀ a b, Continuous (μ a b)) {K : ℝ} (bd : ∀ a b τ, ‖μ a b τ‖ ≤ K) (x : Fin n → ℝ × ℝ) (hx : ∀ i, (x i).1 ≠ 0) {q : Fin n → ℝ → Bool × Bool → ℂ} (hq : ∀ i b, Continuous fun φ => q i φ b) {ord : List (Fin n)} (nd : ord.Nodup) (full : ∀ i, i ∈ ord) (κ : ℝ) :
+    (fun c => products hr c q x ord (S c κ) - (∏ i, against (shaped μ) (q i) (x i).1 (x i).2) • into (S c (κ + 2 * r * ord.length))) =o[atTop] size S := by
+  have w := weighed (instants_continuous x).aestronglyMeasurable (events_free x hx) H hr cont bd ord nd (weight q) (fun B => turns_averaged (weight_continuous hq B)) κ
+  rwa [products_value x q nd full] at w
+
+/-- The weight that belongs to a trial. -/
+noncomputable def trial (p : ℂ → Bool → ℂ) (φ : ℝ) (b : Bool × Bool) : ℂ := conj (p (rim φ) b.1) * p (rim φ) b.2
+
+theorem trial_continuous {p : ℂ → Bool → ℂ} (hp : ∀ a, Good fun z => p z a) (b : Bool × Bool) : Continuous fun φ => trial p φ b := (Complex.continuous_conj.comp (hp b.1).continuous).mul (hp b.2).continuous
+
+/-- The average of the metric on the axis with a trial, at the distance `ρ` and the time `τ`. -/
+noncomputable def average (m : Bool → Bool → ℝ → ℂ) (p : ℂ → Bool → ℂ) (ρ τ : ℝ) : ℂ := ∫ θ, form (fun a b => m a b (τ + ρ * Real.cos θ)) (p (rim θ)) ∂around
+
+theorem average_trial (m : Bool → Bool → ℝ → ℂ) (p : ℂ → Bool → ℂ) (ρ τ : ℝ) : against m (trial p) ρ τ = average m p ρ τ := by
+  refine integral_congr_ae (Eventually.of_forall fun φ => ?_)
+  simp only [form, trial]
+  rw [Fintype.sum_prod_type]
+  exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by ring
+
+/-- **Products of lengths, observed on a state.** The length of a vector at the event `x i` is observed with the trial `p i`. -/
+noncomputable def lengths {r : ℝ} (hr : 1 / 2 < r) (c : ℝ) (p : Fin n → ℂ → Bool → ℂ) (x : Fin n → ℝ × ℝ) (ord : List (Fin n)) (u : Waves) : Space := products hr c (fun i => trial (p i)) x ord u
+
+/-- **At large scales all products of lengths at events are sharp**, in every state with a definite geometry. -/
 theorem events {S : ℝ → ℝ → Waves} {μ : Bool → Bool → ℝ → ℂ} (H : Solid S μ) {r : ℝ} (hr : 1 / 2 < r) (cont : ∀ a b, Continuous (μ a b)) {K : ℝ} (bd : ∀ a b τ, ‖μ a b τ‖ ≤ K) (x : Fin n → ℝ × ℝ) (hx : ∀ i, (x i).1 ≠ 0) {p : Fin n → ℂ → Bool → ℂ} (hp : ∀ i a, Good fun z => p i z a) {ord : List (Fin n)} (nd : ord.Nodup) (full : ∀ i, i ∈ ord) (κ : ℝ) :
     (fun c => lengths hr c p x ord (S c κ) - (∏ i, average (shaped μ) (p i) (x i).1 (x i).2) • into (S c (κ + 2 * r * ord.length))) =o[atTop] size S := by
-  have w := weighed (instants_continuous x).aestronglyMeasurable (events_free x hx) H hr cont bd ord nd (weight p) (weight_integrable hp) κ
-  rwa [events_value x p nd full] at w
+  have w := products_sharp H hr cont bd x hx (fun i b => trial_continuous (hp i) b) nd full κ
+  simpa only [average_trial] using w
 
 /-- The length of a vector at an event of the curved spacetime. -/
 noncomputable def span (L : List (ℂ × ℝ)) (x : ℝ × ℝ) (v : Bool → ℂ) : ℝ := ‖v false‖ ^ 2 * Real.exp (height L x.1 x.2) + ‖v true‖ ^ 2 * Real.exp (-height L x.1 x.2)
@@ -148,13 +168,18 @@ theorem best_value (hL : ∀ p ∈ L, 0 < p.1.re) (x : ℝ × ℝ) (v : Bool →
 /-- No trial gives less than the length in the curved spacetime. -/
 theorem span_least (hL : ∀ p ∈ L, 0 < p.1.re) (x : ℝ × ℝ) (v : Bool → ℂ) {q : ℂ → Bool → ℂ} (hq : Trial q v) : span L x v ≤ (average (shaped (tones L)) q x.1 x.2).re := (least_height x.1 x.2 hL v).2 ⟨q, hq, rfl⟩
 
+/-- **All products of averages at events are sharp in the state with many waves.** The number is the product of the averages of the classical metric, times the factor `e^{-2 r E}` for each average. -/
+theorem products_many {ξ : ℝ} (ξ0 : 0 < ξ) (hL : ∀ p ∈ L, ξ ≤ p.1.re ∧ 0 ≤ p.2) {r : ℝ} (hr : 1 / 2 < r) (x : Fin n → ℝ × ℝ) (hx : ∀ i, (x i).1 ≠ 0) {q : Fin n → ℝ → Bool × Bool → ℂ} (hq : ∀ i b, Continuous fun φ => q i φ b) {ord : List (Fin n)} (nd : ord.Nodup) (full : ∀ i, i ∈ ord) :
+    Tendsto (fun c => ‖crest (waves c L)‖⁻¹ * ‖products hr c q x ord (crest (waves c L)) - ((∏ i, against (shaped (tones L)) (q i) (x i).1 (x i).2) * (Real.exp (-(2 * r * ord.length * energy L)) : ℂ)) • into (crest (waves c L))‖) atTop (𝓝 0) := by
+  have s := spacetime ξ0 hL (instants_continuous x).aestronglyMeasurable (events_free x hx) hr ord nd (weight q) (fun B => turns_averaged (weight_continuous hq B))
+  rwa [products_value x q nd full] at s
+
 /-- **The curved spacetime away from the axis comes out of the quantum theory.** There are many waves, about `ν c` at the point `c ζ` for each pair `(ζ, ν)` in the list `L`. At each of the events `c x i` the length of a vector is observed with the trial that has the least value. Any product of these observables, in any order, only multiplies the state by a number, up to a rest that is small compared with the state. The number is the product of the lengths at the events in the curved spacetime, times the factor `e^{-2 r E}` for each length. The heights in these lengths obey the equation for cylinder waves, by `Pulses.height_waves`. -/
 theorem geometry {ξ : ℝ} (ξ0 : 0 < ξ) (hL : ∀ p ∈ L, ξ ≤ p.1.re ∧ 0 ≤ p.2) {r : ℝ} (hr : 1 / 2 < r) (x : Fin n → ℝ × ℝ) (hx : ∀ i, (x i).1 ≠ 0) (v : Fin n → Bool → ℂ) {ord : List (Fin n)} (nd : ord.Nodup) (full : ∀ i, i ∈ ord) :
     Tendsto (fun c => ‖crest (waves c L)‖⁻¹ * ‖lengths hr c (fun i => bestAt L (x i) (v i)) x ord (crest (waves c L)) - (((∏ i, span L (x i) (v i) : ℝ) : ℂ) * (Real.exp (-(2 * r * ord.length * energy L)) : ℂ)) • into (crest (waves c L))‖) atTop (𝓝 0) := by
   have pos : ∀ p ∈ L, 0 < p.1.re := fun p hp => ξ0.trans_le (hL p hp).1
-  have s := spacetime ξ0 hL (instants_continuous x).aestronglyMeasurable (events_free x hx) hr ord nd (weight fun i => bestAt L (x i) (v i)) (weight_integrable fun i a => (best_good pos (x i) (v i)).good a)
-  rw [events_value x _ nd full] at s
-  simp only [best_value pos] at s
+  have s := products_many ξ0 hL hr x hx (fun i b => trial_continuous (best_good pos (x i) (v i)).good b) nd full
+  simp only [average_trial, best_value pos] at s
   rw [Complex.ofReal_prod]
   exact s
 end pulse
@@ -164,12 +189,16 @@ end pulse
 #print axioms instant_rare
 #print axioms events_free
 #print axioms turns_prod
-#print axioms good_bounded
-#print axioms weight_integrable
-#print axioms events_value
+#print axioms turns_averaged
+#print axioms weight_continuous
+#print axioms products_value
+#print axioms products_sharp
+#print axioms trial_continuous
+#print axioms average_trial
 #print axioms events
 #print axioms best_good
 #print axioms best_value
 #print axioms span_least
+#print axioms products_many
 #print axioms geometry
 end Offaxis

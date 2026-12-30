@@ -7,8 +7,8 @@ open MeasureTheory Filter Topology Asymptotics
 open scoped ComplexConjugate InnerProductSpace
 
 /-- **Many small steps give an exponential.** -/
-theorem compound {g : ℝ → ℂ} {n : ℝ → ℕ} {v : ℂ} (g0 : Tendsto g atTop (𝓝 0)) (h : Tendsto (fun c => (n c : ℂ) * g c) atTop (𝓝 v)) : Tendsto (fun c => (1 + g c) ^ n c) atTop (𝓝 (Complex.exp v)) := by
-  have small : Tendsto (fun c : ℝ => (n c : ℝ) * ‖g c‖ ^ 2 * Real.exp ((n c : ℝ) * ‖g c‖)) atTop (𝓝 0) := by
+theorem compound {α : Type*} {l : Filter α} {g : α → ℂ} {n : α → ℕ} {v : ℂ} (g0 : Tendsto g l (𝓝 0)) (h : Tendsto (fun c => (n c : ℂ) * g c) l (𝓝 v)) : Tendsto (fun c => (1 + g c) ^ n c) l (𝓝 (Complex.exp v)) := by
+  have small : Tendsto (fun c => (n c : ℝ) * ‖g c‖ ^ 2 * Real.exp ((n c : ℝ) * ‖g c‖)) l (𝓝 0) := by
     have m := g0.norm
     rw [norm_zero] at m
     have t := (h.norm.mul m).mul ((Real.continuous_exp.tendsto _).comp h.norm)
@@ -17,9 +17,9 @@ theorem compound {g : ℝ → ℂ} {n : ℝ → ℕ} {v : ℂ} (g0 : Tendsto g a
     have : ‖(n c : ℂ) * g c‖ = (n c : ℝ) * ‖g c‖ := by rw [norm_mul, Complex.norm_natCast]
     simp only [Function.comp_def, this]
     ring
-  have diff : Tendsto (fun c : ℝ => (1 + g c) ^ n c - Complex.exp ((n c : ℂ) * g c)) atTop (𝓝 0) := by
+  have diff : Tendsto (fun c => (1 + g c) ^ n c - Complex.exp ((n c : ℂ) * g c)) l (𝓝 0) := by
     refine squeeze_zero_norm' ?_ small
-    have ev : ∀ᶠ c in atTop, ‖g c‖ < 1 := by
+    have ev : ∀ᶠ c in l, ‖g c‖ < 1 := by
       have := g0.norm
       rw [norm_zero] at this
       exact this.eventually_lt_const one_pos
@@ -29,34 +29,42 @@ theorem compound {g : ℝ → ℂ} {n : ℝ → ℕ} {v : ℂ} (g0 : Tendsto g a
   rw [zero_add] at total
   exact total.congr fun c => by simp
 
-theorem inv_scale : Tendsto (fun c : ℝ => ((c : ℂ))⁻¹) atTop (𝓝 0) := by
-  have := (Complex.continuous_ofReal.tendsto (0 : ℝ)).comp tendsto_inv_atTop_zero
+section scales
+variable {α : Type*} {l : Filter α} {C : α → ℝ} (hC : Tendsto C l atTop) {W : α → ℂ} {w : ℂ} (hW : Tendsto W l (𝓝 w)) (w0 : w ≠ 0)
+include hC
+
+theorem inv_scale : Tendsto (fun c => ((C c : ℂ))⁻¹) l (𝓝 0) := by
+  have := ((Complex.continuous_ofReal.tendsto (0 : ℝ)).comp tendsto_inv_atTop_zero).comp hC
   simpa [Function.comp_def] using this
 
-theorem scale_inv {w : ℂ} (w0 : w ≠ 0) (a : ℂ) : Tendsto (fun c : ℝ => (c : ℂ) * (c * w + a)⁻¹) atTop (𝓝 w⁻¹) := by
-  have t : Tendsto (fun c : ℝ => (w + a * ((c : ℂ))⁻¹)⁻¹) atTop (𝓝 w⁻¹) := by simpa using ((inv_scale.const_mul a).const_add w).inv₀ (by rw [mul_zero, add_zero]; exact w0)
+include hW w0 in
+theorem scale_inv (a : ℂ) : Tendsto (fun c => (C c : ℂ) * (C c * W c + a)⁻¹) l (𝓝 w⁻¹) := by
+  have t : Tendsto (fun c => (W c + a * ((C c : ℂ))⁻¹)⁻¹) l (𝓝 w⁻¹) := by simpa using (hW.add ((inv_scale hC).const_mul a)).inv₀ (by rw [mul_zero, add_zero]; exact w0)
   refine t.congr' ?_
-  filter_upwards [eventually_gt_atTop 0] with c hc
-  have : (c : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hc.ne'
-  rw [show w + a * ((c : ℂ))⁻¹ = (c : ℂ)⁻¹ * (c * w + a) by field_simp, mul_inv, inv_inv]
+  filter_upwards [hC.eventually (eventually_gt_atTop 0)] with c hc
+  have : (C c : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hc.ne'
+  rw [show W c + a * ((C c : ℂ))⁻¹ = (C c : ℂ)⁻¹ * (C c * W c + a) by field_simp, mul_inv, inv_inv]
 
-theorem inv_far {w : ℂ} (w0 : w ≠ 0) (a : ℂ) : Tendsto (fun c : ℝ => (c * w + a)⁻¹) atTop (𝓝 0) := by
-  have := inv_scale.mul (scale_inv w0 a)
+include hW w0 in
+theorem inv_far (a : ℂ) : Tendsto (fun c => (C c * W c + a)⁻¹) l (𝓝 0) := by
+  have := (inv_scale hC).mul (scale_inv hC hW w0 a)
   rw [zero_mul] at this
   refine this.congr' ?_
-  filter_upwards [eventually_gt_atTop 0] with c hc
+  filter_upwards [hC.eventually (eventually_gt_atTop 0)] with c hc
   rw [← mul_assoc, inv_mul_cancel₀ (Complex.ofReal_ne_zero.mpr hc.ne'), one_mul]
 
-theorem count {ν : ℝ} (ν0 : 0 ≤ ν) : Tendsto (fun c : ℝ => (⌊ν * c⌋₊ : ℂ) * ((c : ℂ))⁻¹) atTop (𝓝 ν) := by
-  have := (Complex.continuous_ofReal.tendsto ν).comp (tendsto_nat_floor_mul_div_atTop ν0)
+theorem count {ν : ℝ} (ν0 : 0 ≤ ν) : Tendsto (fun c => (⌊ν * C c⌋₊ : ℂ) * ((C c : ℂ))⁻¹) l (𝓝 ν) := by
+  have := ((Complex.continuous_ofReal.tendsto ν).comp (tendsto_nat_floor_mul_div_atTop ν0)).comp hC
   refine this.congr fun c => ?_
   simp [div_eq_mul_inv]
 
-theorem count_scale {ν : ℝ} (ν0 : 0 ≤ ν) {w : ℂ} (w0 : w ≠ 0) (a : ℂ) : Tendsto (fun c : ℝ => (⌊ν * c⌋₊ : ℂ) * (c * w + a)⁻¹) atTop (𝓝 (ν * w⁻¹)) := by
-  refine ((count ν0).mul (scale_inv w0 a)).congr' ?_
-  filter_upwards [eventually_gt_atTop 0] with c hc
-  have : (c : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hc.ne'
+include hW w0 in
+theorem count_scale {ν : ℝ} (ν0 : 0 ≤ ν) (a : ℂ) : Tendsto (fun c => (⌊ν * C c⌋₊ : ℂ) * (C c * W c + a)⁻¹) l (𝓝 (ν * w⁻¹)) := by
+  refine ((count hC ν0).mul (scale_inv hC hW w0 a)).congr' ?_
+  filter_upwards [hC.eventually (eventually_gt_atTop 0)] with c hc
+  have : (C c : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hc.ne'
   field_simp
+end scales
 
 /-- One cluster of waves, at the damping `κ`. -/
 noncomputable def knot (c κ : ℝ) (p : ℂ × ℝ) : List Right := if h : 1 / 2 < (c * p.1 + κ : ℂ).re then List.replicate ⌊p.2 * c⌋₊ ⟨c * p.1 + κ, h⟩ else []
@@ -170,61 +178,67 @@ theorem many_tame (κ : ℝ) : Tame (size (many L)) fun c => many L c κ := fun 
 /-- The number that belongs to the instant `τ`. -/
 noncomputable def tone (L : List (ℂ × ℝ)) (τ : ℝ) : ℂ := (L.map fun p => p.2 * (p.1 + τ * Complex.I)⁻¹).sum
 
-theorem fleet_gain (κ ρ τ : ℝ) : Tendsto (fun c : ℝ => gain (fleet c κ L) (((c * τ : ℝ) : ℂ) * Complex.I + ρ)) atTop (𝓝 (Complex.exp (tone L τ))) := by
+theorem fleet_gain {α : Type*} {l : Filter α} {C : α → ℝ} (hC : Tendsto C l atTop) {T : α → ℝ} {τ : ℝ} (hT : Tendsto T l (𝓝 τ)) (κ ρ : ℝ) : Tendsto (fun c => gain (fleet (C c) κ L) (((C c * T c : ℝ) : ℂ) * Complex.I + ρ)) l (𝓝 (Complex.exp (tone L τ))) := by
   induction L with
-  | nil => simp [fleet, gain, tone]
+  | nil => simpa [fleet, gain, tone] using tendsto_const_nhds
   | cons p L ih =>
     obtain ⟨p1, p2⟩ := hL p List.mem_cons_self
     let w : ℂ := p.1 + τ * Complex.I
+    let W : α → ℂ := fun c => p.1 + T c * Complex.I
     have wr : w.re = p.1.re := by simp [w]
+    have Wr : ∀ c, (W c).re = p.1.re := fun c => by simp [W]
+    have hW : Tendsto W l (𝓝 w) := (((Complex.continuous_ofReal.tendsto τ).comp hT).mul_const Complex.I).const_add p.1
     have w0 : w ≠ 0 := fun h => by rw [h, Complex.zero_re] at wr; linarith
-    have o := compound (inv_far w0 (κ + ρ - 1)) (count_scale p2 w0 (κ + ρ - 1))
+    have o := compound (inv_far hC hW w0 (κ + ρ - 1)) (count_scale hC hW w0 p2 (κ + ρ - 1))
     rw [tone, List.map_cons, List.sum_cons, Complex.exp_add]
     refine (o.mul (ih fun q hq => hL q (List.mem_cons_of_mem _ hq))).congr' ?_
-    filter_upwards [deep ξ0 κ 1, deep ξ0 (κ + ρ) 2] with c hc hc'
-    rw [show fleet c κ (p :: L) = knot c κ p ++ fleet c κ L from List.flatMap_cons, gain_append]
+    filter_upwards [hC.eventually (deep ξ0 κ 1), hC.eventually (deep ξ0 (κ + ρ) 2)] with c hc hc'
+    rw [show fleet (C c) κ (p :: L) = knot (C c) κ p ++ fleet (C c) κ L from List.flatMap_cons, gain_append]
     refine congrArg (· * _) ?_
-    rw [knot, dif_pos (by linarith [hc p.1 p1] : 1 / 2 < (c * p.1 + κ : ℂ).re), gain, List.map_replicate, List.prod_replicate]
+    rw [knot, dif_pos (by linarith [hc p.1 p1] : 1 / 2 < (C c * p.1 + κ : ℂ).re), gain, List.map_replicate, List.prod_replicate]
     congr 1
-    have ne : (c : ℂ) * w + (κ + ρ - 1) ≠ 0 := fun e => by
+    have ne : (C c : ℂ) * W c + (κ + ρ - 1) ≠ 0 := fun e => by
       have := congrArg Complex.re e
-      have h2 := hc' w (by rw [wr]; exact p1)
-      have e2 : (c * w + (κ + ρ - 1) : ℂ).re = (c * w + (κ + ρ : ℝ) : ℂ).re - 1 := by simp; ring
+      have h2 := hc' (W c) (by rw [Wr]; exact p1)
+      have e2 : (C c * W c + (κ + ρ - 1) : ℂ).re = (C c * W c + (κ + ρ : ℝ) : ℂ).re - 1 := by simp; ring
       rw [e2, Complex.zero_re] at this
       linarith
-    have e3 : ((c * τ : ℝ) : ℂ) * Complex.I + ρ + (c * p.1 + κ) = (c : ℂ) * w + (κ + ρ - 1) + 1 := by simp only [w]; push_cast; ring
-    show 1 + ((c : ℂ) * w + (κ + ρ - 1))⁻¹ = (((c * τ : ℝ) : ℂ) * Complex.I + ρ + (c * p.1 + κ)) / (((c * τ : ℝ) : ℂ) * Complex.I + ρ + (c * p.1 + κ) - 1)
+    have e3 : ((C c * T c : ℝ) : ℂ) * Complex.I + ρ + (C c * p.1 + κ) = (C c : ℂ) * W c + (κ + ρ - 1) + 1 := by simp only [W]; push_cast; ring
+    show 1 + ((C c : ℂ) * W c + (κ + ρ - 1))⁻¹ = (((C c * T c : ℝ) : ℂ) * Complex.I + ρ + (C c * p.1 + κ)) / (((C c * T c : ℝ) : ℂ) * Complex.I + ρ + (C c * p.1 + κ) - 1)
     rw [e3, add_sub_cancel_right]
     field_simp
 
-theorem fleet_loss (κ ρ τ : ℝ) : Tendsto (fun c : ℝ => loss (fleet c κ L) (((c * τ : ℝ) : ℂ) * Complex.I + ρ)) atTop (𝓝 (Complex.exp (-tone L τ))) := by
+theorem fleet_loss {α : Type*} {l : Filter α} {C : α → ℝ} (hC : Tendsto C l atTop) {T : α → ℝ} {τ : ℝ} (hT : Tendsto T l (𝓝 τ)) (κ ρ : ℝ) : Tendsto (fun c => loss (fleet (C c) κ L) (((C c * T c : ℝ) : ℂ) * Complex.I + ρ)) l (𝓝 (Complex.exp (-tone L τ))) := by
   induction L with
-  | nil => simp [fleet, loss, tone]
+  | nil => simpa [fleet, loss, tone] using tendsto_const_nhds
   | cons p L ih =>
     obtain ⟨p1, p2⟩ := hL p List.mem_cons_self
     let w : ℂ := p.1 + τ * Complex.I
+    let W : α → ℂ := fun c => p.1 + T c * Complex.I
     have wr : w.re = p.1.re := by simp [w]
+    have Wr : ∀ c, (W c).re = p.1.re := fun c => by simp [W]
+    have hW : Tendsto W l (𝓝 w) := (((Complex.continuous_ofReal.tendsto τ).comp hT).mul_const Complex.I).const_add p.1
     have w0 : w ≠ 0 := fun h => by rw [h, Complex.zero_re] at wr; linarith
-    have g0 := (inv_far w0 (κ + ρ + 1)).neg
+    have g0 := (inv_far hC hW w0 (κ + ρ + 1)).neg
     rw [neg_zero] at g0
-    have o := compound g0 (((count_scale p2 w0 (κ + ρ + 1)).neg).congr fun c => by rw [mul_neg])
+    have o := compound g0 (((count_scale hC hW w0 p2 (κ + ρ + 1)).neg).congr fun c => by rw [mul_neg])
     rw [tone, List.map_cons, List.sum_cons, neg_add, Complex.exp_add]
     refine (o.mul (ih fun q hq => hL q (List.mem_cons_of_mem _ hq))).congr' ?_
-    filter_upwards [deep ξ0 κ 1, deep ξ0 (κ + ρ) 2] with c hc hc'
+    filter_upwards [hC.eventually (deep ξ0 κ 1), hC.eventually (deep ξ0 (κ + ρ) 2)] with c hc hc'
     have lap : ∀ (r s : List Right) (y : ℂ), loss (r ++ s) y = loss r y * loss s y := fun r s y => by rw [loss, List.map_append, List.prod_append, loss, loss]
-    rw [show fleet c κ (p :: L) = knot c κ p ++ fleet c κ L from List.flatMap_cons, lap]
+    rw [show fleet (C c) κ (p :: L) = knot (C c) κ p ++ fleet (C c) κ L from List.flatMap_cons, lap]
     refine congrArg (· * _) ?_
-    rw [knot, dif_pos (by linarith [hc p.1 p1] : 1 / 2 < (c * p.1 + κ : ℂ).re), loss, List.map_replicate, List.prod_replicate]
+    rw [knot, dif_pos (by linarith [hc p.1 p1] : 1 / 2 < (C c * p.1 + κ : ℂ).re), loss, List.map_replicate, List.prod_replicate]
     congr 1
-    have ne : (c : ℂ) * w + (κ + ρ + 1) ≠ 0 := fun e => by
+    have ne : (C c : ℂ) * W c + (κ + ρ + 1) ≠ 0 := fun e => by
       have := congrArg Complex.re e
-      have h2 := hc' w (by rw [wr]; exact p1)
-      have e2 : (c * w + (κ + ρ + 1) : ℂ).re = (c * w + (κ + ρ : ℝ) : ℂ).re + 1 := by simp; ring
+      have h2 := hc' (W c) (by rw [Wr]; exact p1)
+      have e2 : (C c * W c + (κ + ρ + 1) : ℂ).re = (C c * W c + (κ + ρ : ℝ) : ℂ).re + 1 := by simp; ring
       rw [e2, Complex.zero_re] at this
       linarith
-    have e3 : ((c * τ : ℝ) : ℂ) * Complex.I + ρ + (c * p.1 + κ) + 1 = (c : ℂ) * w + (κ + ρ + 1) := by simp only [w]; push_cast; ring
-    have e4 : ((c * τ : ℝ) : ℂ) * Complex.I + ρ + (c * p.1 + κ) = (c : ℂ) * w + (κ + ρ + 1) - 1 := by rw [← e3]; ring
-    show 1 + -((c : ℂ) * w + (κ + ρ + 1))⁻¹ = (((c * τ : ℝ) : ℂ) * Complex.I + ρ + (c * p.1 + κ)) / (((c * τ : ℝ) : ℂ) * Complex.I + ρ + (c * p.1 + κ) + 1)
+    have e3 : ((C c * T c : ℝ) : ℂ) * Complex.I + ρ + (C c * p.1 + κ) + 1 = (C c : ℂ) * W c + (κ + ρ + 1) := by simp only [W]; push_cast; ring
+    have e4 : ((C c * T c : ℝ) : ℂ) * Complex.I + ρ + (C c * p.1 + κ) = (C c : ℂ) * W c + (κ + ρ + 1) - 1 := by rw [← e3]; ring
+    show 1 + -((C c : ℂ) * W c + (κ + ρ + 1))⁻¹ = (((C c * T c : ℝ) : ℂ) * Complex.I + ρ + (C c * p.1 + κ)) / (((C c * T c : ℝ) : ℂ) * Complex.I + ρ + (C c * p.1 + κ) + 1)
     rw [e3, e4]
     field_simp
     ring
@@ -232,18 +246,22 @@ theorem fleet_loss (κ ρ τ : ℝ) : Tendsto (fun c : ℝ => loss (fleet c κ L
 /-- What the four operators give. -/
 noncomputable def tones (L : List (ℂ × ℝ)) (a b : Bool) (τ : ℝ) : ℂ := if a = b then (if a then Complex.exp (-tone L τ) else Complex.exp (tone L τ)) else 0
 
-theorem many_cross (κ : ℝ) {ρ : ℝ} (h : 1 / 2 < ρ) (τ : ℝ) : (fun c => remove true false (post h (c * τ)) (many L c κ)) =o[atTop] size (many L) := by
-  refine IsLittleO.trans_isBigO (isLittleO_iff.mpr fun η η0 => ?_) (many_size ξ0 hL (κ - 1))
+/-- What the fourth operator gives is small, evenly for all instants. -/
+theorem cross_even (κ : ℝ) {ρ : ℝ} (h : 1 / 2 < ρ) {η : ℝ} (η0 : 0 < η) : ∀ᶠ c in atTop, ∀ t, ‖remove true false (post h t) (many L c κ)‖ ≤ η * ‖many L c (κ - 1)‖ := by
   obtain ⟨G, _, hG⟩ := small_one (density L ξ) η (density_nonneg ξ0 hL) η0
-  filter_upwards [fleet_fits ξ0 hL (κ - 1) 3 G, many_slid ξ0 hL (κ - 1) zero_le_one] with c ⟨g, hg, _, len, away⟩ hs
+  filter_upwards [fleet_fits ξ0 hL (κ - 1) 3 G, many_slid ξ0 hL (κ - 1) zero_le_one] with c ⟨g, hg, _, len, away⟩ hs t
   rw [sub_add_cancel] at hs
   rw [← hs]
-  have m : remove true false (post h (c * τ)) (slide (ahead 1 zero_le_one) (many L c (κ - 1))) = slide (ahead 1 zero_le_one) (remove true false (shifted (ahead 1 zero_le_one) (post h (c * τ))) (many L c (κ - 1))) := lower_move _ _ _ _ _
+  have m : remove true false (post h t) (slide (ahead 1 zero_le_one) (many L c (κ - 1))) = slide (ahead 1 zero_le_one) (remove true false (shifted (ahead 1 zero_le_one) (post h t)) (many L c (κ - 1))) := lower_move _ _ _ _ _
   rw [m]
   refine (Cluster.slide_short _ _).trans (hG g hg 1 le_rfl _ len (fun z hz => by push_cast; linarith [away z hz]) [_] rfl ⟨?_, trivial⟩)
-  show 1 ≤ ((post h (c * τ)).1 + ((1 : ℝ) : ℂ)).re
+  show 1 ≤ ((post h t).1 + ((1 : ℝ) : ℂ)).re
   rw [Complex.add_re, Complex.ofReal_re]
-  linarith [(post h (c * τ)).2]
+  linarith [(post h t).2]
+
+theorem many_cross (κ : ℝ) {ρ : ℝ} (h : 1 / 2 < ρ) (τ : ℝ) : (fun c => remove true false (post h (c * τ)) (many L c κ)) =o[atTop] size (many L) := by
+  refine IsLittleO.trans_isBigO (isLittleO_iff.mpr fun η η0 => ?_) (many_size ξ0 hL (κ - 1))
+  filter_upwards [cross_even ξ0 hL κ h η0] with c hc using hc _
 
 /-- **Many waves are states with a definite geometry.** -/
 theorem many_solid : Solid (many L) (tones L) where
@@ -259,7 +277,7 @@ theorem many_solid : Solid (many L) (tones L) where
       refine IsLittleO.of_norm_left (this.congr_left fun c => ?_)
       rw [← sub_smul, norm_smul]
     rcases a with _ | _ <;> rcases b with _ | _
-    · refine (go (fleet_gain ξ0 hL κ ρ τ)).congr_left fun c => ?_
+    · refine (go (fleet_gain ξ0 hL tendsto_id (tendsto_const_nhds (x := τ)) κ ρ)).congr_left fun c => ?_
       rw [many, down]
       rfl
     · refine (isLittleO_zero _ _).congr_left fun c => ?_
@@ -267,7 +285,7 @@ theorem many_solid : Solid (many L) (tones L) where
       simp [tones]
     · refine (many_cross ξ0 hL κ h τ).congr_left fun c => ?_
       simp [tones]
-    · refine (go (fleet_loss ξ0 hL κ ρ τ)).congr_left fun c => ?_
+    · refine (go (fleet_loss ξ0 hL tendsto_id (tendsto_const_nhds (x := τ)) κ ρ)).congr_left fun c => ?_
       rw [many, last]
       rfl
 
@@ -401,10 +419,10 @@ theorem pair_ratio (κ : ℝ) {k : ℝ} (hk : 0 ≤ k) {p q : ℂ × ℝ} (p1 : 
   let a : ℂ := 2 * κ - 1
   let b : ℂ := 2 * (κ + k)
   have g0 : Tendsto (fun c : ℝ => 2 * (k : ℂ) * ((c * w + a)⁻¹ * (c * w + b)⁻¹)) atTop (𝓝 0) := by
-    have := ((inv_far w0 a).mul (inv_far w0 b)).const_mul (2 * (k : ℂ))
+    have := ((inv_far (C := fun c => c) tendsto_id tendsto_const_nhds w0 a).mul (inv_far (C := fun c => c) tendsto_id tendsto_const_nhds w0 b)).const_mul (2 * (k : ℂ))
     rwa [mul_zero, mul_zero] at this
   have gn : Tendsto (fun c : ℝ => ((⌊p.2 * c⌋₊ * ⌊q.2 * c⌋₊ : ℕ) : ℂ) * (2 * (k : ℂ) * ((c * w + a)⁻¹ * (c * w + b)⁻¹))) atTop (𝓝 (((2 * k * (p.2 * q.2) : ℝ) : ℂ) * (w ^ 2)⁻¹)) := by
-    have := ((count_scale p2 w0 a).mul (count_scale q2 w0 b)).const_mul (2 * (k : ℂ))
+    have := ((count_scale (C := fun c => c) tendsto_id tendsto_const_nhds w0 p2 a).mul (count_scale (C := fun c => c) tendsto_id tendsto_const_nhds w0 q2 b)).const_mul (2 * (k : ℂ))
     rw [show 2 * (k : ℂ) * (p.2 * w⁻¹ * (q.2 * w⁻¹)) = ((2 * k * (p.2 * q.2) : ℝ) : ℂ) * (w ^ 2)⁻¹ by push_cast; rw [pow_two, mul_inv]; ring] at this
     exact this.congr fun c => by push_cast; ring
   have o := (compound g0 gn).norm
@@ -547,6 +565,7 @@ end energy
 #print axioms many_tame
 #print axioms fleet_gain
 #print axioms fleet_loss
+#print axioms cross_even
 #print axioms many_cross
 #print axioms many_solid
 #print axioms tones_continuous

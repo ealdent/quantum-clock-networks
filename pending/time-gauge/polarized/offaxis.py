@@ -7,9 +7,12 @@ all trials is v* g v.
 1. With one polarization g is the pulse: e^H and e^(-H) with H = sum of Re 2n/sqrt((s + it)^2 + r^2).
 2. With both polarizations g has the determinant one, goes over into M on the axis, and solves Einstein's equations for the
    metric: d/dr (r g^-1 dg/dr) = d/dt (r g^-1 dg/dt). These equations are not linear.
+3. The averages of e^(i(k - j)x) M(t + r cos x) for j, k < N make a matrix with 2N rows. Its determinant rises with N and
+   has the limit e^(2G), where G obeys Einstein's equations for the rate of clocks:
+   dG/dr = r/4 tr((g^-1 dg/dr)^2 + (g^-1 dg/dt)^2) and dG/dt = r/2 tr(g^-1 dg/dr g^-1 dg/dt).
 """
 from cmath import sqrt
-from math import cos, exp, pi
+from math import cos, exp, log, pi
 
 POINTS, DEGREE = 96, 20
 COS = [cos(2 * pi * k / POINTS) for k in range(POINTS)]
@@ -40,13 +43,27 @@ def inverse(a):
     return [[a[1][1] / d, -a[0][1] / d], [-a[1][0] / d, a[0][0] / d]]
 
 
+def averages(m, r, t, n):
+    """The matrix of the averages of e^(i(k - j)x) M(t + r cos x) for j, k < n."""
+    values = [m(t + r * x) for x in COS]
+    c = [[sum(v[e] * COS[j * k % POINTS] for k, v in enumerate(values)) / POINTS for e in range(3)] for j in range(n)]
+    return [[c[abs(i // 2 - j // 2)][i % 2 + j % 2] for j in range(2 * n)] for i in range(2 * n)]
+
+
+def determinant(a):
+    a, d = [list(row) for row in a], 1.
+    for i in range(len(a)):
+        d *= a[i][i]
+        for k in range(i + 1, len(a)):
+            f = a[k][i] / a[i][i]
+            a[k] = [x - f * y for x, y in zip(a[k], a[i])]
+    return d
+
+
 def least(m, r, t):
     """The matrix g of least lengths. The square form of the averages has the entries c[|i - j|]; the least value for a
     given vector in the middle is the inverse of the first block of its inverse."""
-    values = [m(t + r * x) for x in COS]
-    c = [[sum(v[e] * COS[j * k % POINTS] for k, v in enumerate(values)) / POINTS for e in range(3)] for j in range(DEGREE)]
-    pick = lambda i, j: c[abs(i // 2 - j // 2)][i % 2 + j % 2]
-    first = solve([[pick(i, j) for j in range(2 * DEGREE)] for i in range(2 * DEGREE)], (0, 1))
+    first = solve(averages(m, r, t, DEGREE), (0, 1))
     return inverse(first[:2])
 
 
@@ -89,4 +106,17 @@ for r, t in ((.7, .2), (.9, -.4)):
     rest = largest([[a[i][j] - b[i][j] for j in (0, 1)] for i in (0, 1)])
     print(f"both polarizations, distance {r}, time {t}: twist {g[0][1]:.3f}, size of the terms {largest(a):.2f}, rest {rest:.0e}")
     assert rest < 1e-4 * largest(a) + 1e-5
+
+# the rate of clocks
+for r, t in ((.7, .2), (.9, -.4)):
+    rows = [determinant(averages(both, r, t, n)) for n in (1, 2, 4, 8, 16)]
+    assert all(1 <= x <= y * (1 + 1e-12) for x, y in zip(rows, rows[1:]))
+    G = lambda r, t: log(determinant(averages(both, r, t, 16))) / 2
+    g = inverse(least(both, r, t))
+    a, b = times(g, slope(lambda x: least(both, x, t), r)), times(g, slope(lambda x: least(both, r, x), t))
+    trace = lambda m: m[0][0] + m[1][1]
+    out, on = (G(r + 2e-3, t) - G(r - 2e-3, t)) / 4e-3, (G(r, t + 2e-3) - G(r, t - 2e-3)) / 4e-3
+    rest = max(abs(out - r / 4 * (trace(times(a, a)) + trace(times(b, b)))), abs(on - r / 2 * trace(times(a, b))))
+    print(f"rate of clocks, distance {r}, time {t}: determinants {', '.join(f'{x:.5f}' for x in rows)}, rest of the equations {rest:.0e}")
+    assert rest < 1e-5
 print("all checks passed")
