@@ -3835,6 +3835,15 @@ EXPECTED = {
     "gravity/TorusSectorNorm.lean": 3,
     "gravity/TorusSectorAgreement.lean": 2,
     "gravity/TorusSector.lean": 3,
+    "gravity/TorusInterpolationEnergy.lean": 2,
+    "gravity/TorusInterpolationPoint.lean": 2,
+    "gravity/TorusInterpolation.lean": 2,
+    "gravity/TorusInterpolationExponent.lean": 1,
+    "gravity/TorusInterpolationSharp.lean": 2,
+    "gravity/TorusInterpolationFlatSeries.lean": 3,
+    "gravity/TorusInterpolationFlat.lean": 3,
+    "gravity/TorusInterpolationChart.lean": 2,
+    "gravity/TorusInterpolationDyadic.lean": 1,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -7563,6 +7572,15 @@ IMPORTS = {
     "gravity/TorusSectorNorm.lean": ("gravity/TorusSectorChart.lean",),
     "gravity/TorusSectorAgreement.lean": ("gravity/TorusSectorNorm.lean",),
     "gravity/TorusSector.lean": ("gravity/TorusSectorAgreement.lean",),
+    "gravity/TorusInterpolationEnergy.lean": ("gravity/KernelTraceMean.lean",),
+    "gravity/TorusInterpolationPoint.lean": ("gravity/TorusInterpolationEnergy.lean",),
+    "gravity/TorusInterpolation.lean": ("gravity/TorusInterpolationPoint.lean",),
+    "gravity/TorusInterpolationExponent.lean": ("gravity/TorusInterpolation.lean",),
+    "gravity/TorusInterpolationSharp.lean": ("gravity/TorusInterpolationExponent.lean",),
+    "gravity/TorusInterpolationFlatSeries.lean": ("gravity/TorusComplementStability.lean",),
+    "gravity/TorusInterpolationFlat.lean": ("gravity/TorusInterpolationFlatSeries.lean",),
+    "gravity/TorusInterpolationChart.lean": ("gravity/TorusComplementChart.lean", "gravity/TorusInterpolationFlat.lean"),
+    "gravity/TorusInterpolationDyadic.lean": ("gravity/TorusInterpolation.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
