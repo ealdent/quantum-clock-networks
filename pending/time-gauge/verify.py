@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Replay from this checkout without changing tracked files or fetching packages."""
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from graphlib import TopologicalSorter
+from heapq import heappop, heappush
 import os
 import re
 from pathlib import Path
@@ -8,7 +10,6 @@ from shutil import which
 import subprocess
 import sys
 import tempfile
-from threading import Semaphore
 
 HERE = Path(__file__).resolve().parent
 EXPECTED = {
@@ -2257,6 +2258,34 @@ def audit(rel, out, expected):
     return len(seen)
 
 
+def run_jobs(graph, run, workers):
+    """Submit a job only after its imports have passed. Keep output in manifest order."""
+    # The manifest is topologically ordered. Prefer the longest remaining import
+    # chains so even a narrow part of the graph can run beside independent jobs.
+    depth = dict.fromkeys(graph, 0)
+    for rel in reversed(graph):
+        for need in graph[rel]:
+            depth[need] = max(depth[need], 1 + depth[rel])
+    schedule = TopologicalSorter(graph)
+    schedule.prepare()
+    ready, running, finished = [], {}, {}
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        while schedule.is_active():
+            for rel in schedule.get_ready():
+                heappush(ready, (-depth[rel], rel))
+            while ready and len(running) < workers:
+                _, rel = heappop(ready)
+                running[pool.submit(run, rel)] = rel
+            done, _ = wait(running, return_when=FIRST_COMPLETED)
+            for task in done:
+                rel = running.pop(task)
+                finished[rel] = task.result()
+                schedule.done(rel)
+                if len(finished) % 25 == 0 and (sys.stderr.isatty() or os.getenv("LEAN_PROGRESS")):
+                    print(f"Verified {len(finished)}/{len(graph)} jobs", file=sys.stderr, flush=True)
+    return finished
+
+
 def main():
     if not __debug__ or sys.version_info < (3, 10):
         raise SystemExit("Use Python 3.10+ without optimization")
@@ -2273,6 +2302,8 @@ def main():
     if found != set(EXPECTED):
         raise SystemExit(f"Lean files differ from the manifest: {sorted(found ^ set(EXPECTED))}")
     files, earlier = {Path(rel).stem: rel for rel in EXPECTED}, set()
+    if len(files) != len(EXPECTED):
+        raise SystemExit("Duplicate Lean module basename in manifest")
     for rel, expected in EXPECTED.items():
         text = (HERE / rel).read_text()
         if re.search(r"\b(sorry|admit|native_decide|axiom|unsafe)\b", text):
@@ -2283,37 +2314,29 @@ def main():
         if needs != set(IMPORTS.get(rel, ())) or not needs <= earlier:
             raise SystemExit(f"{rel}: the manifest must list its imports, and those files before it: {sorted(needs)}")
         earlier.add(rel)
-    reports = 0
-    # A thread for every job, of which WORKERS run at a time. Waiting for an import takes no slot.
-    slots = Semaphore(WORKERS)
-    jobs = len(EXPECTED) + len(TESTS + FLOATS)
-    with tempfile.TemporaryDirectory() as built, ThreadPoolExecutor(jobs) as pool:
+    workers = int(os.environ.get("LEAN_JOBS", str(WORKERS)))
+    if workers < 1:
+        raise SystemExit("LEAN_JOBS must be positive")
+    graph = {rel: IMPORTS.get(rel, ()) for rel in EXPECTED}
+    graph.update((rel, ()) for rel in TESTS + FLOATS)
+    with tempfile.TemporaryDirectory() as built:
         env["LEAN_PATH"] += os.pathsep + built
 
         def build(rel):
-            for need in IMPORTS.get(rel, ()):
-                compiled[need].result()
             source = HERE / rel
+            if rel not in EXPECTED:
+                return execute([sys.executable, "-B", source.name], source.parent, env), 0
             keep = ["-o", str(Path(built) / f"{source.stem}.olean")] if rel in IMPORTED else []
-            with slots:
-                return execute([LEAN, "--trust=0", "-DwarningAsError=true", *keep, source.name],
-                               source.parent, env)
+            out = execute([LEAN, "--trust=0", "-DwarningAsError=true", *keep, source.name],
+                          source.parent, env)
+            return out, audit(rel, out, EXPECTED[rel])
 
-        def script(rel):
-            with slots:
-                return execute([sys.executable, "-B", Path(rel).name], HERE / Path(rel).parent, env)
-
-        # Files with imports go first. The manifest lists every file after the ones it imports.
-        compiled = {}
-        for rel in sorted(EXPECTED, key=lambda rel: rel not in IMPORTED and rel not in IMPORTS):
-            compiled[rel] = pool.submit(build, rel)
-        scripts = {rel: pool.submit(script, rel) for rel in TESTS + FLOATS}
-        for rel, expected in EXPECTED.items():
-            out = compiled[rel].result()
-            print(f"\n[{rel}]\n{out.strip()}", flush=True)
-            reports += audit(rel, out, expected)
-        for rel, job in scripts.items():
-            print(f"\n[{rel}]\n{job.result().strip()}", flush=True)
+        results = run_jobs(graph, build, workers)
+    reports = 0
+    for rel in graph:
+        out, count = results[rel]
+        print(f"\n[{rel}]\n{out.strip()}", flush=True)
+        reports += count
     print(f"\nPASS: {len(EXPECTED)} Lean files, {reports} standard-only axiom reports, "
           f"{len(TESTS)} exact calculation scripts, {len(FLOATS)} floating-point scripts.")
 
