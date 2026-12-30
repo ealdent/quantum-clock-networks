@@ -1425,6 +1425,20 @@ EXPECTED = {
     "gravity/HalfVarianceEvents.lean": 7,
     "gravity/HalfVarianceRead.lean": 5,
     "gravity/HalfVariance.lean": 8,
+    "gravity/HalfMomentsStep.lean": 3,
+    "gravity/HalfMomentsRadial.lean": 4,
+    "gravity/HalfMomentsOdd.lean": 1,
+    "gravity/HalfMomentsFactor.lean": 6,
+    "gravity/HalfMoments.lean": 6,
+    "gravity/HalfMomentsBlocks.lean": 4,
+    "gravity/HalfMomentsPositive.lean": 3,
+    "gravity/HalfMomentsCone.lean": 1,
+    "gravity/HalfMomentsStieltjes.lean": 3,
+    "gravity/HalfMomentsHankel.lean": 3,
+    "gravity/HalfMomentsExtension.lean": 1,
+    "gravity/HalfMomentsMeasure.lean": 1,
+    "gravity/HalfMomentsRepresentation.lean": 5,
+    "gravity/HalfMomentsRigidity.lean": 7,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -2758,6 +2772,19 @@ IMPORTS = {
     "gravity/HalfVarianceEvents.lean": ("gravity/HalfVarianceHilbert.lean",),
     "gravity/HalfVarianceRead.lean": ("gravity/HalfVarianceEvents.lean",),
     "gravity/HalfVariance.lean": ("gravity/HalfVarianceAdjoint.lean", "gravity/HalfVarianceRigidity.lean", "gravity/HalfVariancePhase.lean", "gravity/HalfVarianceRead.lean"),
+    "gravity/HalfMomentsStep.lean": ("gravity/HalfVarianceLift.lean", "gravity/DensityCovMean.lean"),
+    "gravity/HalfMomentsRadial.lean": ("gravity/HalfMomentsStep.lean", "gravity/ADMTorus.lean"),
+    "gravity/HalfMomentsOdd.lean": ("gravity/HalfMomentsRadial.lean",),
+    "gravity/HalfMomentsFactor.lean": ("gravity/HalfMomentsOdd.lean",),
+    "gravity/HalfMoments.lean": ("gravity/HalfMomentsFactor.lean",),
+    "gravity/HalfMomentsBlocks.lean": ("gravity/HalfMoments.lean",),
+    "gravity/HalfMomentsPositive.lean": ("gravity/HalfMomentsBlocks.lean", "gravity/HJTensorNorm.lean"),
+    "gravity/HalfMomentsStieltjes.lean": ("gravity/HalfMomentsPositive.lean", "gravity/HalfMomentsCone.lean"),
+    "gravity/HalfMomentsHankel.lean": ("gravity/HalfMomentsStieltjes.lean",),
+    "gravity/HalfMomentsExtension.lean": ("gravity/HalfMomentsCone.lean",),
+    "gravity/HalfMomentsMeasure.lean": ("gravity/HalfMomentsExtension.lean",),
+    "gravity/HalfMomentsRepresentation.lean": ("gravity/HalfMomentsStieltjes.lean", "gravity/HalfMomentsMeasure.lean"),
+    "gravity/HalfMomentsRigidity.lean": ("gravity/HalfMomentsHankel.lean", "gravity/HalfMomentsRepresentation.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
