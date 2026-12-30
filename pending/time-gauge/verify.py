@@ -1545,6 +1545,19 @@ EXPECTED = {
     "gravity/TwoDilation.lean": 9,
     "gravity/ProfileRaw.lean": 1,
     "gravity/StationaryDilation.lean": 8,
+    "gravity/ShearGeometryProfile.lean": 3,
+    "gravity/ShearGeometryFlow.lean": 5,
+    "gravity/ShearGeometryPull.lean": 6,
+    "gravity/ShearGeometry.lean": 3,
+    "gravity/ShearCovariantMeasurement.lean": 4,
+    "gravity/ShearCovariantOrbit.lean": 6,
+    "gravity/ShearDecay.lean": 2,
+    "gravity/ShearDiagonal.lean": 4,
+    "gravity/ShearSeries.lean": 4,
+    "gravity/ShearResponse.lean": 4,
+    "gravity/ShearSingular.lean": 6,
+    "gravity/ShearCovariantSpace.lean": 6,
+    "gravity/ShearCovariant.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -2996,6 +3009,19 @@ IMPORTS = {
     "gravity/TwoDilation.lean": ("gravity/ProfileHilbert.lean", "gravity/TwoQuotient.lean"),
     "gravity/ProfileRaw.lean": ("gravity/ProfileHilbert.lean",),
     "gravity/StationaryDilation.lean": ("gravity/ProfileRaw.lean", "gravity/HalfStationarySeparation.lean"),
+    "gravity/ShearGeometryProfile.lean": ("gravity/VolumeLawCylinders.lean", "gravity/HJModes.lean"),
+    "gravity/ShearGeometryFlow.lean": ("gravity/ShearGeometryProfile.lean",),
+    "gravity/ShearGeometryPull.lean": ("gravity/ShearGeometryFlow.lean",),
+    "gravity/ShearGeometry.lean": ("gravity/ShearGeometryPull.lean",),
+    "gravity/ShearCovariantMeasurement.lean": ("gravity/ShearGeometry.lean",),
+    "gravity/ShearCovariantOrbit.lean": ("gravity/ShearCovariantMeasurement.lean",),
+    "gravity/ShearDecay.lean": ("gravity/HJWeakModes.lean", "gravity/HJTensorNorm.lean"),
+    "gravity/ShearDiagonal.lean": ("gravity/ShearDecay.lean", "gravity/ShearGeometryProfile.lean"),
+    "gravity/ShearSeries.lean": ("gravity/ShearDiagonal.lean",),
+    "gravity/ShearResponse.lean": ("gravity/ShearSeries.lean", "gravity/ShearGeometry.lean"),
+    "gravity/ShearSingular.lean": ("gravity/ShearResponse.lean",),
+    "gravity/ShearCovariantSpace.lean": ("gravity/ShearCovariantOrbit.lean", "gravity/ShearSingular.lean"),
+    "gravity/ShearCovariant.lean": ("gravity/ShearCovariantSpace.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
