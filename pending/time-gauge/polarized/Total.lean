@@ -217,6 +217,21 @@ def Rests {S : Type*} (ρ : Fin m → ℝ) (σ : I → ℝ) (s : S → ℝ → F
     Still (whole hb (ladder K P) N Λ Q ρ c) κ Φ ∧ ∃ moment : (Fin m → Fin K) → ℝ, (∀ d, 0 ≤ moment d) ∧ 1 - η ≤ chance {d | d ∈ near K P (s k (moment d)) δ} Φ ∧
       (∀ t, chance {d | |moment d - t| ≤ τ} Φ ≤ η) ∧ ∀ i, ∑ d, ‖pointer hb N Λ Q (σ i) c (dial Φ d) - (r k i (moment d) : ℂ) • dial Φ d‖ ^ 2 ≤ η
 
+/-- The same for given errors, with one more property. For a pair of spacetimes with `A k k'` the readings of the clocks in the state for `k` are not those of any moment of the spacetime `k'`, not even nearly. -/
+def Found {S : Type*} (A : S → S → Prop) (κ η δ τ : ℝ) (ρ : Fin m → ℝ) (σ : I → ℝ) (s : S → ℝ → Fin m → ℝ) (r : S → I → ℝ → ℝ) : Prop :=
+  ∃ P, 0 < P ∧ ∃ Q : ℝ, ∀ᶠ K : ℕ in atTop, ∀ᶠ N : ℕ in atTop, ∀ᶠ Λ : ℕ in atTop, ∀ᶠ c in atTop, ∀ k, ∃ Φ : World (Fin m → Fin K), ‖Φ‖ = 1 ∧
+    Still (whole hb (ladder K P) N Λ Q ρ c) κ Φ ∧ ∃ moment : (Fin m → Fin K) → ℝ, (∀ d, 0 ≤ moment d) ∧ 1 - η ≤ chance {d | d ∈ near K P (s k (moment d)) δ ∧ ∀ k', A k k' → ∀ t, 0 ≤ t → d ∉ near K P (s k' t) δ} Φ ∧
+      (∀ t, chance {d | |moment d - t| ≤ τ} Φ ≤ η) ∧ ∀ i, ∑ d, ‖pointer hb N Λ Q (σ i) c (dial Φ d) - (r k i (moment d) : ℂ) • dial Φ d‖ ^ 2 ≤ η
+
+omit [Fintype I] in
+theorem plain {S : Type*} {A : S → S → Prop} {κ η δ τ : ℝ} {σ : I → ℝ} {s : S → ℝ → Fin m → ℝ} {r : S → I → ℝ → ℝ} (h : Found hb A κ η δ τ ρ σ s r) : ∃ P, 0 < P ∧ ∃ Q : ℝ, ∀ᶠ K : ℕ in atTop, ∀ᶠ N : ℕ in atTop, ∀ᶠ Λ : ℕ in atTop, ∀ᶠ c in atTop, ∀ k, ∃ Φ : World (Fin m → Fin K), ‖Φ‖ = 1 ∧
+    Still (whole hb (ladder K P) N Λ Q ρ c) κ Φ ∧ ∃ moment : (Fin m → Fin K) → ℝ, (∀ d, 0 ≤ moment d) ∧ 1 - η ≤ chance {d | d ∈ near K P (s k (moment d)) δ} Φ ∧
+      (∀ t, chance {d | |moment d - t| ≤ τ} Φ ≤ η) ∧ ∀ i, ∑ d, ‖pointer hb N Λ Q (σ i) c (dial Φ d) - (r k i (moment d) : ℂ) • dial Φ d‖ ^ 2 ≤ η := by
+  obtain ⟨P, P0, Q, h⟩ := h
+  refine ⟨P, P0, Q, h.mono fun K h => h.mono fun N h => h.mono fun Λ h => h.mono fun c h k => ?_⟩
+  obtain ⟨Φ, Φ1, st, mo, m0, o, im, ga⟩ := h k
+  exact ⟨Φ, Φ1, st, mo, m0, o.trans (chance_mono _ _ (fun d hd => hd.1) Φ), im, ga⟩
+
 /-- Clocks with their hands at `s` show `s`. -/
 theorem hands_show {K : ℕ} (K0 : 0 < K) {P δ : ℝ} (δ0 : 0 < δ) (δP : 4 * δ ≤ P) {s : Fin m → ℝ} (s0 : ∀ j, 0 ≤ s j) (sP : ∀ j, 2 * s j ≤ P) (v : Space) {D : Set (Fin m → Fin K)} (hD : near K P s δ ⊆ D) : ‖out D (hands K (fun j => 1 / 4 + s j / P) v)‖ ^ 2 ≤ m / (4 * (δ / P) ^ 2 * K) * ‖v‖ ^ 2 := by
   have P0 : 0 < P := by linarith
@@ -258,7 +273,7 @@ theorem gap_along {K : ℕ} (K0 : 0 < K) {R : Space →L[ℂ] Space} {a : (Fin m
   nlinarith [sq_nonneg (‖gap R a (hands K t w)‖ - 2 * Q * e)]
 
 /-- The numbers of the main theorem. -/
-theorem budget {T Z Q h : ℝ} (T0 : 0 ≤ T) (TZ : T ≤ Z) (Q1 : 1 ≤ Q) (h1 : h ≤ 1 / (16 * Q)) : 8 * Q * h + T * (4 * (1 / (4 * (Z + 1))) ^ 2 + 12 * Q ^ 2 * (1 / (8 * Q * (Z + 1))) ^ 2) ≤ 1 ∧ T * (2 * (1 / (8 * Q * (Z + 1)))) ^ 2 ≤ 1 ∧ T * (2 * (1 / (2 * (Z + 1)) + 4 * (1 / (8 * Q * (Z + 1))))) ^ 2 ≤ 1 := by
+theorem budget {T Z Q h : ℝ} (T0 : 0 ≤ T) (TZ : T ≤ Z) (Q1 : 1 ≤ Q) (h1 : h ≤ 1 / (16 * Q)) : 8 * Q * h + T * (4 * (1 / (4 * (Z + 1))) ^ 2 + 12 * Q ^ 2 * (1 / (8 * Q * (Z + 1))) ^ 2) ≤ 1 ∧ T * (2 * (1 / (8 * Q * (Z + 1)))) ^ 2 ≤ 1 / 2 ∧ T * (2 * (1 / (2 * (Z + 1)) + 4 * (1 / (8 * Q * (Z + 1))))) ^ 2 ≤ 1 := by
   have Z0 : 0 ≤ Z := T0.trans TZ
   have a : 8 * Q * h ≤ 1 / 2 := by
     calc 8 * Q * h ≤ 8 * Q * (1 / (16 * Q)) := mul_le_mul_of_nonneg_left h1 (by positivity)
@@ -272,16 +287,37 @@ theorem budget {T Z Q h : ℝ} (T0 : 0 ≤ T) (TZ : T ≤ Z) (Q1 : 1 ≤ Q) (h1 
   have e3 : T * (2 * (1 / (2 * (Z + 1)) + 4 * (1 / (8 * Q * (Z + 1))))) ^ 2 = T / (Z + 1) ^ 2 * (1 + 1 / Q) ^ 2 := by field_simp; ring
   refine ⟨by rw [e1]; linarith, ?_, ?_⟩
   · rw [e2]
-    exact mul_le_one₀ (by linarith) (by positivity) (by nlinarith)
+    have r2 : (1 / Q) ^ 2 / 16 ≤ 1 := by nlinarith
+    nlinarith [mul_le_mul q r2 (by positivity) (by norm_num)]
   · rw [e3]
     calc T / (Z + 1) ^ 2 * (1 + 1 / Q) ^ 2 ≤ 1 / 4 * 2 ^ 2 := mul_le_mul q (pow_le_pow_left₀ (by positivity) (by linarith) 2) (by positivity) (by norm_num)
       _ = 1 := by norm_num
+
+/-- If the bound fails only in a set of moments that is not longer than one half, the sum over all moments is still small. -/
+theorem mostly {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (U : Motion V) (O : V →L[ℂ] V) (x : V) {T C : ℝ} (T0 : 0 ≤ T) (hC : T * C ^ 2 ≤ 1 / 2) {B : Set ℝ} (mB : MeasurableSet B) (vB : volume B ≤ ENNReal.ofReal (1 / 2)) (one : ∀ t, ‖O (U.go t x)‖ ≤ 1) (bound : ∀ t ∈ Set.Icc 0 T, t ∉ B → ‖O (U.go t x)‖ ≤ C) :
+    ∫ t in (0 : ℝ)..T, ‖O (U.go t x)‖ ^ 2 ≤ 1 := by
+  have ib : IntervalIntegrable (B.indicator fun _ => (1 : ℝ)) volume 0 T := by
+    rw [intervalIntegrable_iff_integrableOn_Ioc_of_le T0]
+    exact (integrableOn_const (by simp)).indicator mB
+  have i := intervalIntegral.integral_mono_on (μ := volume) (g := fun t => C ^ 2 + B.indicator (fun _ => (1 : ℝ)) t) T0 (((O.continuous.comp (U.flows x)).norm.pow 2).intervalIntegrable 0 T) ((continuous_const.intervalIntegrable 0 T).add ib) fun t ht => by
+    show ‖O (U.go t x)‖ ^ 2 ≤ C ^ 2 + B.indicator (fun _ => (1 : ℝ)) t
+    by_cases h : t ∈ B
+    · rw [Set.indicator_of_mem h]
+      exact (pow_le_one₀ (norm_nonneg _) (one t)).trans (le_add_of_nonneg_left (sq_nonneg _))
+    · rw [Set.indicator_of_notMem h, add_zero]
+      exact pow_le_pow_left₀ (norm_nonneg _) (bound t ht h) 2
+  rw [intervalIntegral.integral_add intervalIntegrable_const ib, intervalIntegral.integral_const, smul_eq_mul, sub_zero] at i
+  have j : ∫ t in (0 : ℝ)..T, B.indicator (fun _ => (1 : ℝ)) t ≤ 1 / 2 := by
+    rw [intervalIntegral.integral_of_le T0, integral_indicator mB, setIntegral_const, smul_eq_mul, mul_one]
+    refine ENNReal.toReal_le_of_le_ofReal (by norm_num) (le_trans ?_ vB)
+    exact Measure.restrict_apply_le _ _
+  exact i.trans (by linarith)
 
 /-- **The state is found in a history with sharp clocks.** Here `N t` has the readings that belong to the moment `t`, and `a d` is the moment that belongs to the reading `d`. -/
 theorem kept {K : ℕ} (K0 : 0 < K) (U : Motion (World (Fin m → Fin K))) {x : World (Fin m → Fin K)} (x1 : ‖x‖ = 1) {θ : ℝ → Fin m → ℝ} {w : ℝ → Space} (w1 : ∀ t, ‖w t‖ = 1) {κ η τ : ℝ} (κ0 : 0 < κ) (η0 : 0 < η) (τ0 : 0 ≤ τ) {n : ℕ} (hn : 8 / η < n) {T Z Q : ℝ}
     (hT : long (min κ (η / (16 * (4 * n * (τ + 1))))) (min η ((η / 8) ^ 2)) 1 (Fintype.card (Option (I ⊕ Fin n))) ≤ T) (T0 : 0 ≤ T) (hZ : T + 4 * n * (τ + 1) ≤ Z) (Q1 : 1 ≤ Q)
     (track : ∀ t ∈ Set.Icc 0 Z, ‖U.go t x - hands K (θ t) (w t)‖ ≤ 1 / (8 * Q * (Z + 1))) {N : ℝ → Set (Fin m → Fin K)} (aim : ∀ t ∈ Set.Icc 0 Z, ‖out (N t) (hands K (θ t) (w t))‖ ≤ 1 / (8 * Q * (Z + 1)))
-    {a : (Fin m → Fin K) → ℝ} (ha : ∀ t ∈ Set.Icc 0 Z, ∀ d ∈ N t, |a d - t| ≤ 1 / (2 * (Z + 1))) {D : Set (Fin m → Fin K)} (hD : ∀ t ∈ Set.Icc 0 T, N t ⊆ D)
+    {a : (Fin m → Fin K) → ℝ} (ha : ∀ t ∈ Set.Icc 0 Z, ∀ d ∈ N t, |a d - t| ≤ 1 / (2 * (Z + 1))) {D : Set (Fin m → Fin K)} {B : Set ℝ} (mB : MeasurableSet B) (vB : volume B ≤ ENNReal.ofReal (1 / 2)) (hD : ∀ t ∈ Set.Icc 0 T, t ∉ B → N t ⊆ D)
     {R : I → Space →L[ℂ] Space} (hR : ∀ i, ‖R i‖ ≤ Q) {f : I → (Fin m → Fin K) → ℝ} (hf : ∀ i d, 0 ≤ f i d ∧ f i d ≤ Q) {r : I → ℝ → ℝ} (hr : ∀ i, ∀ t ∈ Set.Icc 0 T, 0 ≤ r i t ∧ r i t ≤ Q) (fr : ∀ i, ∀ t ∈ Set.Icc 0 T, ∀ d ∈ N t, |f i d - r i t| ≤ 1 / (4 * (Z + 1)))
     {h : I → ℝ → ℝ} (ch : ∀ i, Continuous (h i)) (hh : ∀ i, ∀ t ∈ Set.Icc 0 T, ‖R i (w t) - (r i t : ℂ) • w t‖ = h i t) (less : ∀ i, ∫ t in (0 : ℝ)..T, h i t ≤ 1 / (16 * Q)) :
     ∃ Φ : World (Fin m → Fin K), ‖Φ‖ = 1 ∧ Still U κ Φ ∧ ‖out D Φ‖ ^ 2 ≤ η ∧ (∀ z, chance {d | |a d - z| ≤ τ} Φ ≤ η) ∧ ∀ i, ‖gap (R i) (f i) Φ‖ ^ 2 ≤ η := by
@@ -301,11 +337,11 @@ theorem kept {K : ℕ} (K0 : 0 < K) (U : Motion (World (Fin m → Fin K))) {x : 
   let A : World (Fin m → Fin K) →L[ℂ] World (Fin m → Fin K) := (out D).mkContinuous 1 fun Ψ => by rw [one_mul]; exact out_le K0 D Ψ
   let B : I → World (Fin m → Fin K) →L[ℂ] World (Fin m → Fin K) := fun i => (gap (R i) (f i)).mkContinuous (2 * Q) (gapQ i)
   have hA : ∫ t in (0 : ℝ)..T, ‖A (U.go t x)‖ ^ 2 ≤ 1 := by
-    refine flat U A x T0 (budget T0 TZ Q1 (h := 0) (by positivity)).2.1 fun t ht => ?_
+    refine mostly U A x T0 (budget T0 TZ Q1 (h := 0) (by positivity)).2.1 mB vB (fun t => (out_le K0 D _).trans (((U.go t).norm_map x).trans x1).le) fun t ht tB => ?_
     show ‖out D (U.go t x)‖ ≤ _
     rw [← sub_add_cancel (U.go t x) (hands K (θ t) (w t)), map_add]
     have p := (out_le K0 D (U.go t x - hands K (θ t) (w t))).trans (track t (inZ t ht))
-    have q := (out_mono (hD t ht) _).trans (aim t (inZ t ht))
+    have q := (out_mono (hD t ht tB) _).trans (aim t (inZ t ht))
     refine (norm_add_le _ _).trans ((add_le_add p q).trans_eq ?_)
     ring
   have hB : ∀ i, ∫ t in (0 : ℝ)..T, ‖B i (U.go t x)‖ ^ 2 ≤ 1 := fun i => by
@@ -330,12 +366,20 @@ theorem kept {K : ℕ} (K0 : 0 < K) (U : Motion (World (Fin m → Fin K))) {x : 
 variable {S : Type*} [Fintype S] {u : S → ℝ → Waves} {M : S → Bool → Bool → ℝ → ℂ} {E : S → ℝ} {H γ : S → ℝ → ℝ → ℝ} (g : ∀ k, Known (u k) (M k) (E k) (H k) (γ k)) (ρ0 : ∀ j, 0 < ρ j) (j₀ : Fin m) {σ : I → ℝ} (σ0 : ∀ i, 0 < σ i)
 include g ρ0 j₀ σ0
 
+/-- How long the history has to be. This does not depend on the clocks. -/
+noncomputable def span (I : Type*) [Fintype I] (κ η τ : ℝ) : ℝ := max (long (min κ (η / (16 * (4 * (⌊8 / η⌋₊ + 1 : ℕ) * (τ + 1))))) (min η ((η / 8) ^ 2)) 1 (Fintype.card (Option (I ⊕ Fin (⌊8 / η⌋₊ + 1))))) 0
+
 /-- **A sharp total energy, and the time of general relativity in it.** For each of the states of the geometry, each with a definite spacetime, there is a state of the whole with a sharp total energy. The total energy is the same operator for all of them. In this state no moment is special. The clocks together show the proper times of this spacetime for some moment, and the geometry at other places is the geometry of this spacetime at the same moment. -/
-theorem constraint : Rests hb ρ σ (fun k T j => proper (H k) (γ k) (ρ j) T) fun k i => swift (H k) (γ k) (σ i) := by
+theorem found {A : S → S → Prop} {κ η δ τ : ℝ} (κ0 : 0 < κ) (η0 : 0 < η) (δ0 : 0 < δ) (τ0 : 0 ≤ τ) {B : S → Set ℝ} (mB : ∀ k, MeasurableSet (B k)) (vB : ∀ k, volume (B k) ≤ ENNReal.ofReal (1 / 2))
+    (sep : ∀ k k', A k k' → ∀ t ∈ Set.Icc 0 (span I κ η τ), t ∉ B k → ∀ t', 0 ≤ t' → ∃ j, 2 * δ < |proper (H k) (γ k) (ρ j) t - proper (H k') (γ k') (ρ j) t'|) :
+    Found hb A κ η δ τ ρ σ (fun k T j => proper (H k) (γ k) (ρ j) T) fun k i => swift (H k) (γ k) (σ i) := by
   classical
-  intro κ η δ τ κ0 η0 δ0 τ0
-  obtain ⟨n, hn⟩ := exists_nat_gt (8 / η)
-  let T := max (long (min κ (η / (16 * (4 * n * (τ + 1))))) (min η ((η / 8) ^ 2)) 1 (Fintype.card (Option (I ⊕ Fin n)))) 0
+  let n := ⌊8 / η⌋₊ + 1
+  have hn : 8 / η < n := by
+    show 8 / η < ((⌊8 / η⌋₊ + 1 : ℕ) : ℝ)
+    rw [Nat.cast_add_one]
+    exact Nat.lt_floor_add_one _
+  let T := span I κ η τ
   let Z := T + 4 * n * (τ + 1)
   have T0 : 0 ≤ T := le_max_right _ _
   have TZ : T ≤ Z := le_add_of_nonneg_right (by positivity)
@@ -421,9 +465,15 @@ theorem constraint : Rests hb ρ σ (fun k T j => proper (H k) (γ k) (ρ j) T) 
       have h := hands_show K0 δ'0 δP (fun j => s0 k j t ht.1) (fun j => sP k j t ht.2) (time (c * t) v) subset_rfl
       rw [w1 t, one_pow, mul_one] at h
       exact (sq_le_sq₀ (norm_nonneg _) e0.le).mp (h.trans (le_trans (le_of_eq (by rw [← div_div, div_eq_mul_inv _ (K : ℝ)])) hK)))
-    (a := moment) (fun t ht d hd => (moment_at t ht d hd).2.1) (D := {d | d ∈ near K P (fun j => proper (H k) (γ k) (ρ j) (moment d)) δ}) (fun t ht d hd j => ((moment_at t ⟨ht.1, ht.2.trans TZ⟩ d hd).1 j).trans δ'δ)
-    (R := fun i => pointer hb N Λ Q (σ i) c) (fun i => cap_le (by linarith) _) (f := fun i d => swift (H k) (γ k) (σ i) (moment d)) (fun i d => ⟨(Real.exp_pos _).le, hQ' k i _ (moment_in d)⟩)
-    (r := fun i => swift (H k) (γ k) (σ i)) (fun i t ht => ⟨(Real.exp_pos _).le, hQ' k i t ⟨ht.1, by linarith [ht.2]⟩⟩) (fun i t ht d hd => (moment_at t ⟨ht.1, ht.2.trans TZ⟩ d hd).2.2 i)
+    (a := moment) (fun t ht d hd => (moment_at t ht d hd).2.1) (D := {d | d ∈ near K P (fun j => proper (H k) (γ k) (ρ j) (moment d)) δ ∧ ∀ k', A k k' → ∀ t, 0 ≤ t → d ∉ near K P (fun j => proper (H k') (γ k') (ρ j) t) δ}) (mB k) (vB k)
+    (fun t ht tB d hd => ⟨fun j => ((moment_at t ⟨ht.1, ht.2.trans TZ⟩ d hd).1 j).trans δ'δ, fun k' o t' t0 no => by
+      obtain ⟨j, hj⟩ := sep k k' o t ht tB t' t0
+      have a : |proper (H k) (γ k) (ρ j) t - reading K P (d j)| ≤ δ' := by rw [abs_sub_comm]; exact hd j
+      have b : |reading K P (d j) - proper (H k') (γ k') (ρ j) t'| ≤ δ := no j
+      have c := abs_sub_le (proper (H k) (γ k) (ρ j) t) (reading K P (d j)) (proper (H k') (γ k') (ρ j) t')
+      linarith⟩)
+    (R := fun i => pointer hb N Λ Q (σ i) c) (fun i => cap_le (zero_le_one.trans Q1) _) (f := fun i d => swift (H k) (γ k) (σ i) (moment d)) (fun i d => ⟨(Real.exp_pos _).le, hQ' k i _ (moment_in d)⟩)
+    (r := fun i => swift (H k) (γ k) (σ i)) (fun i t ht => ⟨(Real.exp_pos _).le, hQ' k i t ⟨ht.1, (ht.2.trans TZ).trans (le_add_of_nonneg_right zero_le_one)⟩⟩) (fun i t ht d hd => (moment_at t ⟨ht.1, ht.2.trans TZ⟩ d hd).2.2 i)
     (h := fun i t => ‖(waves c).seen (pointer hb N Λ Q (σ i) c) t v - (swift (H k) (γ k) (σ i) t : ℂ) • v‖) (fun i => (((waves c).seen_flows _ continuous_const).sub ((Complex.continuous_ofReal.comp (cs i)).smul continuous_const)).norm)
     (fun i t _ => by
       show _ = ‖time (c * -t) (pointer hb N Λ Q (σ i) c (time (c * t) v)) - (swift (H k) (γ k) (σ i) t : ℂ) • v‖
@@ -434,6 +484,16 @@ theorem constraint : Rests hb ρ σ (fun k T j => proper (H k) (γ k) (ρ j) T) 
     linarith
   · have o' := ga i
     rwa [gap_sq] at o'
+
+/-- **For any clocks at rest**, at least one, there is such a state. -/
+theorem constraint : Rests hb ρ σ (fun k T j => proper (H k) (γ k) (ρ j) T) fun k i => swift (H k) (γ k) (σ i) := by
+  intro κ η δ τ κ0 η0 δ0 τ0
+  have v : ∀ _ : S, volume (∅ : Set ℝ) ≤ ENNReal.ofReal (1 / 2) := fun _ => by rw [measure_empty]; exact zero_le _
+  have h : Found hb (fun _ _ => False) κ η δ τ ρ σ (fun k T j => proper (H k) (γ k) (ρ j) T) fun k i => swift (H k) (γ k) (σ i) :=
+    found hb g ρ0 j₀ σ0 κ0 η0 δ0 τ0 (fun _ => MeasurableSet.empty) v fun _ _ no => False.elim no
+  have p := plain hb h
+  clear h
+  exact p
 end result
 
 section spacetimes
@@ -473,10 +533,13 @@ end spacetimes
 #print axioms gap_le
 #print axioms gap_hands
 #print axioms tells_moment
+#print axioms plain
 #print axioms hands_show
 #print axioms gap_along
 #print axioms budget
+#print axioms mostly
 #print axioms kept
+#print axioms found
 #print axioms constraint
 #print axioms fair_known
 #print axioms fair_empty
