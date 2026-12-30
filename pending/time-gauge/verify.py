@@ -1439,6 +1439,21 @@ EXPECTED = {
     "gravity/HalfMomentsMeasure.lean": 1,
     "gravity/HalfMomentsRepresentation.lean": 5,
     "gravity/HalfMomentsRigidity.lean": 7,
+    "gravity/HalfDilationAlgebra.lean": 2,
+    "gravity/HalfDilationWeight.lean": 5,
+    "gravity/HalfDilationAction.lean": 5,
+    "gravity/HalfDilationBound.lean": 2,
+    "gravity/HalfDilationGenerator.lean": 3,
+    "gravity/HalfDilationSeries.lean": 2,
+    "gravity/HalfDilationDensity.lean": 3,
+    "gravity/HalfDilationResolvent.lean": 3,
+    "gravity/HalfDilationCore.lean": 4,
+    "gravity/HalfDilationAdjoint.lean": 4,
+    "gravity/HalfDilationLaw.lean": 4,
+    "gravity/HalfDilationChart.lean": 4,
+    "gravity/HalfDilationRead.lean": 7,
+    "gravity/HalfDilationWeighted.lean": 8,
+    "gravity/HalfDilation.lean": 7,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -2785,6 +2800,20 @@ IMPORTS = {
     "gravity/HalfMomentsMeasure.lean": ("gravity/HalfMomentsExtension.lean",),
     "gravity/HalfMomentsRepresentation.lean": ("gravity/HalfMomentsStieltjes.lean", "gravity/HalfMomentsMeasure.lean"),
     "gravity/HalfMomentsRigidity.lean": ("gravity/HalfMomentsHankel.lean", "gravity/HalfMomentsRepresentation.lean"),
+    "gravity/HalfDilationWeight.lean": ("gravity/HalfDilationAlgebra.lean", "gravity/GowdyWeylStrong.lean"),
+    "gravity/HalfDilationAction.lean": ("gravity/HalfDilationWeight.lean",),
+    "gravity/HalfDilationBound.lean": ("gravity/HalfDilationAction.lean",),
+    "gravity/HalfDilationGenerator.lean": ("gravity/HalfDilationBound.lean",),
+    "gravity/HalfDilationSeries.lean": ("gravity/HalfDilationWeight.lean",),
+    "gravity/HalfDilationDensity.lean": ("gravity/HalfDilationSeries.lean", "gravity/HalfDilationAction.lean"),
+    "gravity/HalfDilationResolvent.lean": ("gravity/HalfDilationGenerator.lean", "gravity/HalfDilationDensity.lean"),
+    "gravity/HalfDilationCore.lean": ("gravity/HalfDilationResolvent.lean",),
+    "gravity/HalfDilationAdjoint.lean": ("gravity/HalfDilationCore.lean",),
+    "gravity/HalfDilationLaw.lean": ("gravity/HalfDilationWeight.lean",),
+    "gravity/HalfDilationChart.lean": ("gravity/HalfDilationLaw.lean", "gravity/HalfDilationDensity.lean", "gravity/HalfDilationGenerator.lean"),
+    "gravity/HalfDilationRead.lean": ("gravity/HalfDilationAction.lean", "gravity/ClockEffect.lean"),
+    "gravity/HalfDilationWeighted.lean": ("gravity/HalfDilationChart.lean", "gravity/HalfDilationRead.lean"),
+    "gravity/HalfDilation.lean": ("gravity/HalfDilationAdjoint.lean", "gravity/HalfDilationWeighted.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
