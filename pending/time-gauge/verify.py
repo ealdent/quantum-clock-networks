@@ -453,6 +453,12 @@ EXPECTED = {
     "polarized/Events.lean": 22,
     "polarized/Outwards.lean": 8,
     "polarized/Wavefield.lean": 9,
+    "polarized/Slit.lean": 4,
+    "polarized/Rungs.lean": 14,
+    "polarized/Crest.lean": 18,
+    "polarized/Nothing.lean": 16,
+    "polarized/Arcs.lean": 9,
+    "polarized/Glow.lean": 15,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -828,6 +834,12 @@ IMPORTS = {
     "polarized/Outwards.lean": ("polarized/Events.lean",),
     "polarized/Wavefield.lean": ("polarized/Outwards.lean",),
     "polarized/Grasp.lean": ("polarized/Observe.lean", "polarized/Averages.lean", "polarized/Haze.lean"),
+    "polarized/Slit.lean": ("polarized/Blur.lean",),
+    "polarized/Rungs.lean": ("polarized/Slit.lean",),
+    "polarized/Crest.lean": ("polarized/Rungs.lean", "polarized/Lone.lean", "polarized/Reduced.lean"),
+    "polarized/Nothing.lean": ("polarized/Crest.lean",),
+    "polarized/Arcs.lean": ("polarized/Ends.lean",),
+    "polarized/Glow.lean": ("polarized/Outwards.lean", "polarized/Arcs.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -840,7 +852,8 @@ TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check
 FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuild/numerics.py",
           "own/numerics.py", "many/numerics.py", "waves/numerics.py", "waves/closed.py", "endless/numerics.py",
           "forever/numerics.py", "late/check.py", "late/orders.py", "late/ties.py", "capped/numerics.py", "unlimited/numerics.py",
-          "direct/numerics.py", "questions/check.py", "questions/interacting.py", "questions/numerics.py", "questions/routes.py")
+          "direct/numerics.py", "questions/check.py", "questions/interacting.py", "questions/numerics.py", "questions/routes.py",
+          "polarized/numerics.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
 LEAN = which(os.environ.get("LEAN", "lean"))

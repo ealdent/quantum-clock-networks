@@ -1,6 +1,6 @@
 # A quantum theory of gravitational waves that act on each other
 
-**Gravitational waves act on each other, because gravity acts on everything, and also on itself. The studies of empty space here left this out so far. This page has a quantum theory with this property, for waves around an axis that may have both polarizations and any strength. Korotkin and Samtleben wrote down its rules in 1997. One thing remained open: whether the rules give a quantum theory at all, that is, whether no probability comes out negative. A paper of 2020 still says that this has not been shown. Here it is proved in Lean. So the theory exists. It has a space of states, an energy that is never negative, and one state that never changes, which is empty space. In this state almost every question about the waves tells the time and the law of motion. The geometry on the axis is a quantum quantity. Its lengths are positive, in a set of states that comes near to every state. Even in empty space it has no sharp value, and so a watch that rests on the axis has no sharp rate.**
+**Gravitational waves act on each other, because gravity acts on everything, and also on itself. The studies of empty space here left this out so far. This page has a quantum theory with this property, for waves around an axis that may have both polarizations and any strength. Korotkin and Samtleben wrote down its rules in 1997. One thing remained open: whether the rules give a quantum theory at all, that is, whether no probability comes out negative. A paper of 2020 still says that this has not been shown. Here it is proved in Lean. So the theory exists. It has a space of states, an energy that is never negative, and one state that never changes, which is empty space. In this state almost every question about the waves tells the time and the law of motion. The geometry on the axis is a quantum quantity. Its lengths are positive, in a set of states that comes near to every state. Even in empty space it has no sharp value, and so a watch that rests on the axis has no sharp rate. Time comes out sharp here, and events do not. The geometry at an event is an operator only if one looks at it through a haze in time, and this haze has a smallest width. At distances that are large compared with it, the limit set by light comes back.**
 
 Lean checks the theorems. The rules, and what they have to do with general relativity, are taken from the literature. The waves are the same all around the axis and along it. This symmetry is assumed from the start. This is not quantum gravity in full.
 
@@ -82,7 +82,53 @@ Without quantum theory there would be $x$ in the place of $x-1$ and $x+1$.
 
 ## No sharp events
 
-> **No average with sharp ends is an operator** ([Cuts](Cuts.lean) `no_sharp_ends`; [Torn](Torn.lean) `torn`; [Unowned](Unowned.lean) `no_closed`, `no_operator`). Average an entry of $M$ over time with a weight that vanishes on some stretch of time. Applied to empty space the result is not a state, unless the weight is zero. If the weight is positive, the averages of the rate of the watch have mean values in all states of the set, but these are the mean values of no operator, and there is no closed square root of them. This stays true if one asks only about states whose high energies are damped as much as one likes.
+Without quantum theory the axis fixes the geometry everywhere. The geometry at the distance $\rho$ and the time $\tau$ depends on $M$ between the times $\tau-\rho$ and $\tau+\rho$ only. These are the instants that light can link to the event from both sides. For weak waves it is an average of $M$ over these instants, with the weight
+
+$$r(t)=\frac{1}{\pi\sqrt{\rho^2-(t-\tau)^2}} .$$
+
+This weight has two sharp ends. The question is whether the quantum theory has an operator for such an average.
+
+> **No average with sharp ends is an operator** ([Cuts](Cuts.lean) `no_sharp_ends`; [Torn](Torn.lean) `torn`; [Unowned](Unowned.lean) `no_closed`, `no_operator`; [Events](Events.lean) `no_cut`, `no_sharp_event`). Average an entry of $M$ over time with a weight that vanishes on some stretch of time. Applied to empty space the result is not a state, unless the weight is zero. If the weight is positive, the averages of the rate of the watch have mean values in all states of the set, but these are the mean values of no operator, and there is no closed square root of them. This stays true if one asks only about states whose high energies are damped as much as one likes.
+
+So no operator belongs to the average for a sharp event.
+
+> **The smallest haze is half a unit** ([Grain](Grain.lean) `one_wave`, `spread`, `too_fine`). Average $M^{ab}$ over the haze $\frac{\varepsilon}{\pi((t-\tau)^2+\varepsilon^2)}$ of the width $\varepsilon$. If $\varepsilon>\tfrac12$, then empty space becomes the state with one wave, $T_+^{ab}(\varepsilon-i\tau)$ on empty space. The spread of the rate of the watch, squared, is
+>
+> $$\frac{1}{2\varepsilon-1},$$
+>
+> and that of the twist is $2\varepsilon/(4\varepsilon^2-1)$. If $\varepsilon\le\tfrac12$, the result is not a state.
+
+Half a unit is $2G\hbar$. In a theory of free waves the spread would be $1/(2\varepsilon)$, and every haze would do, however thin. The difference is that the waves act on each other: the fluctuations of the geometry grow exponentially with the energy, and only a wide enough haze damps them.
+
+> **Behind a wider haze the geometry at an event is an operator** ([Grasp](Grasp.lean) `smear_symmetric`; [Veil](Veil.lean) `veil_soft`, `too_thin`; [Events](Events.lean) `geometry`, `no_event`). Blur the weight of an event with a haze of the width $\varepsilon$. For $\varepsilon>\tfrac12$ the average of $M$ is a symmetric operator, defined on a set of states that comes near to every state. For $\varepsilon<\tfrac12$ there is none.
+
+> **What it is like there** ([Outwards](Outwards.lean) `event_flat`, `event_lengths`, `event_time`, `event_spread`; [Wavefield](Wavefield.lean) `field_waves`). In empty space the geometry at the events is flat on average. All lengths are positive. To wait moves the events in time. The mean values $F(\rho,\tau)$ obey the equation of waves on a cylinder in every state,
+>
+> $$F_{\tau\tau}=F_{\rho\rho}+\frac{F_\rho}{\rho},$$
+>
+> and near the axis they go over into the geometry there. The spread in empty space is at most the one on the axis, so it goes to zero for a wide haze.
+
+## Not even with more complicated recipes
+
+One can ask whether another recipe helps. For strong waves the geometry at an event is not an average of $M$. It also has products of $M$ at two instants, at three, and so on.
+
+> **Nothing that the watch shows during a stretch of time is a state of its own** ([Nothing](Nothing.lean) `nothing`; [Slit](Slit.lean) `around`; [Rungs](Rungs.lean) `all_numbers`; [Crest](Crest.lean) `metric_crest`). Take products of $M^{11}$ at up to $N$ instants, average them with any weights that can be integrated, and add up. Sharp instants are allowed. There is one condition: in some stretch of time, however short, there is no instant. Apply this to empty space. If the result is a state, then it is empty space times a number.
+
+So a recipe that uses the watch only between $\tau-\rho$ and $\tau+\rho$ gives nothing but a number, or it gives no state at all.
+
+The proof goes like this. Suppose there is such a state $\Psi$. Its overlaps with waves $T_+^{11}$ at the points $y$ are functions of these points. The recipe says what they are to the right of the line $\mathrm{Re}\,y=1$. That $\Psi$ is a state says that they have no poles as far as $\mathrm{Re}\,y>\tfrac12$. Through the stretch without instants one can go around the line to the left side. Together this gives a bounded function on the whole plane, and such a function is constant. Because waves act on each other, waves can be placed in a row at $y$, $y+1$, and so on. Such a row takes part in the overlaps like a single wave with a factor $m$ in front, and this rules out everything but a number for products of any length.
+
+## Light
+
+> **At large distances the limit set by light comes back** ([Glow](Glow.lean) `dark`, `bright`; [Arcs](Arcs.lean) `arc_square`). Take two events at the distances $\rho_1$ and $\rho_2$ from the axis, both behind a haze $\varepsilon>\tfrac12$. Let $C$ be the mean value in empty space of the commutator of the geometry at both. If no light can go from one to the other, that is if $m=|\tau_1-\tau_2|+\rho_2<\rho_1$, then
+>
+> $$|C|\le\frac{4\,\varepsilon\,m}{(\rho_1^2-m^2)^{3/2}} .$$
+>
+> If the second event is so late that $\sqrt{\rho_1^2+(2\varepsilon+1)^2}+\rho_2\le\tau_2-\tau_1$, then
+>
+> $$|C|\ge\frac{1}{\tau_2-\tau_1+\rho_2} .$$
+
+Make all distances and times larger by a factor, and keep the haze. Then the first number gets smaller like the square of the factor, and the second one only like the factor. For events ten, a hundred and a thousand units away, the script [numerics.py](numerics.py) finds for one example that the part outside is $8\cdot10^{-3}$, $8\cdot10^{-4}$ and $8\cdot10^{-5}$ of the part inside. So whether light can go from one event to another is a sharp question only for events that are far apart. The part outside comes from the haze. Free waves behind the same haze have one of about the same size. The difference is that for free waves the haze may be as thin as one likes, and then nothing is left outside.
 
 ## The waves act on each other
 
@@ -106,13 +152,17 @@ A state of a universe with nothing but gravity in it, in which nothing changes, 
 
 Two things have to be kept apart. The time $\tau$ is what the questions tell. It is the same for all of them and it has sharp values in the sense of the theorem. The time that a watch on the axis shows is a property of the geometry, and like all of the geometry it has no sharp value. In empty space the square of its rate is one on average, and not exactly. When a wave passes, the average changes, too.
 
+The same holds for the events. In this theory a sharp instant of $\tau$ has a meaning, and "the geometry at this distance and this instant" has none, if it is found from the axis by the recipe for weak waves. It gets one behind a haze of at least $2G\hbar$ for each unit of length. So time comes first here, and the events come out of it only roughly. The roughness is far too small to be seen, about $10^{-78}$ seconds for one metre of the axis.
+
 ## Limits
 
 - **The symmetry is put in before the quantum theory.** Waves without symmetry are open.
 - **The rules are an input.** They belong to Korotkin and Samtleben. That their classical limit is general relativity is their result. The script [check.py](check.py) tests it to first order. Other quantum theories with the same classical limit are not excluded.
-- **Only the axis.** Without quantum theory the matrix on the axis fixes the geometry everywhere. For the quantum theory this step is open. No operator for the geometry away from the axis is given here.
+- **Events only by the recipe for weak waves.** The weight $r$ is exact for weak waves. For strong ones the geometry at an event depends on $M$ in a more complicated way. For products of $M^{11}$ of any length it is proved that no state comes out. For products with the other entries this is open. A recipe with infinitely many terms is not covered, and neither is an operator that gives empty space back times a number.
+- **The number one half belongs to this haze.** Behind a haze with the form of a bell curve there are operators for every width. The price is a spread that grows like the exponential of $1/(4\varepsilon^2)$ for thin ones. What does not depend on the form is that sharp ends never work. For an event away from the axis the case $\varepsilon=\tfrac12$ is not decided.
+- **Light only on average.** `dark` and `bright` are about the mean value of the commutator in empty space, not about the commutator as an operator.
 - **No spacetime from the questions.** For [free waves](../questions/GRAVITY.md) the bare questions fix the events and the light as well. This is not shown here. The theorem gives time and law.
-- **Averages.** At one sharp instant $M$ has mean values but is not an operator. The averages here are over bell curves, not over stretches of time with sharp ends. They are symmetric operators. Whether they have only one self-adjoint form is not shown.
+- **Averages.** At one sharp instant $M$ has mean values but is not an operator. The averages over a haze or a bell curve are symmetric operators. Whether they have only one self-adjoint form is not shown.
 - **Which states.** That lengths are positive is proved for the states that are damped by more than $\tfrac32$ units, `Deep (3 / 2)`. They come near to every state.
 - **Two times.** $\tau$ is not the time on a watch, and it is not the time of somebody far away, for whom the clocks run differently by $e^{\gamma_\infty/2}$.
 - **The questions are an input**, as in the rest of the study. "Almost every" means that the others can be changed by as little as one likes to get such a question.
@@ -125,22 +175,26 @@ The search was done on the web and with Consensus. It cannot show that something
 | Source | What it has | Relation |
 |---|---|---|
 | Korotkin and Samtleben 1997, [arXiv:gr-qc/9705013](https://arxiv.org/abs/gr-qc/9705013) | The rules, empty space, the states made from it, $M$ on the axis, and the generator of time. | **The theory is theirs.** It was read in full. That lengths are positive is not discussed. |
-| Korotkin and Samtleben 1998, [arXiv:hep-th/9710210](https://arxiv.org/abs/hep-th/9710210) | The same with the extra factor. "[U]nitarity of this representation is not obvious, so eventually one might have to face states of negative norm; this remains to be investigated." | **The open question that `nonneg` answers.** Large parts were read. |
-| Peraza, Paternain and Reisenberger 2020, [arXiv:1906.04856](https://arxiv.org/abs/1906.04856) | The symmetry of the quantum theory. "[I]t has not yet been demonstrated that the inner product is positive definite on the proposed representation space." If it is, and if $M$ is symmetric, then $M$ is real and no length is negative. | **The nearest work for `shape_real`.** Here both conditions are proved, and lengths are strictly positive. Large parts were read. |
+| Korotkin and Samtleben 1998, [arXiv:hep-th/9710210](https://arxiv.org/abs/hep-th/9710210) | The same with the extra factor. "[U]nitarity of this representation is not obvious, so eventually one might have to face states of negative norm; this remains to be investigated." | **The open question that `nonneg` answers.** Remark 8.1 there says that a consistent quantum theory leads to a problem "where the contour itself (i.e. the real line) spreads out". This is the nearest earlier hint of the smallest haze. Large parts were read. |
+| Peraza, Paternain and Reisenberger 2020, [arXiv:1906.04856](https://arxiv.org/abs/1906.04856) | The symmetry of the quantum theory. "[I]t has not yet been demonstrated that the inner product is positive definite on the proposed representation space." If it is, and if $M$ is symmetric, then $M$ is real and no length is negative. Without quantum theory, $M$ on the stretch from $\tau-\rho$ to $\tau+\rho$ fixes the geometry at the event. For the quantum theory they assume, "somewhat arbitrarily", that $M$ can be averaged with all smooth weights that fall off fast. | **The nearest work for `shape_real`.** Here both conditions are proved, and lengths are strictly positive. `no_sharp_ends` shows that the assumption about the averages does not hold in this theory, because smooth weights may have sharp ends. Large parts were read. |
 | Fuchs and Reisenberger 2017, [arXiv:1704.06992](https://arxiv.org/abs/1704.06992) | The same remark: a representation was proposed, "but unitarity was not demonstrated". | Parts were read. |
 | Niedermaier and Samtleben 2000, [arXiv:hep-th/9912111](https://arxiv.org/abs/hep-th/9912111) | A conjecture for matrix elements in a related theory. | Parts were read. |
 | Runov 2021, [arXiv:2010.09967](https://arxiv.org/abs/2010.09967) | Determinants of these operators. | Parts were read. |
 | Ashtekar and Pierri 1996, [arXiv:gr-qc/9606085](https://arxiv.org/abs/gr-qc/9606085) | The quantum theory for one polarization, with the energy between $0$ and $1/4G$. | **`Deficit` extends this to both.** The unit is from there. Parts were read. |
 | Ashtekar and Varadarajan 1994, [Consensus](https://consensus.app/papers/details/w:c899eba9-5b98-49ad-a809-2982d9c0431e/?utm_source=claude_desktop) | Without quantum theory: the energy is not negative, zero only in flat space, and has a limit. | The same statement as in `Deficit`, without quantum theory. Known from the abstract. |
 | Barbero, Mena Marugán and Villaseñor 2004, [Consensus](https://consensus.app/papers/details/w:28acd53c-2c6a-4219-a24d-e84dd0a97243/?utm_source=claude_desktop) | The case with both polarizations as an expansion in weak waves. It cannot be made finite in the usual sense. | The theory here does not use such an expansion. Known from the abstract. |
+| Barbero, Mena Marugán and Villaseñor 2003, [Consensus](https://consensus.app/papers/details/w:dda81807-34b4-45c7-beb8-96ea7e2251a4/?utm_source=claude_desktop), and 2004, [Consensus](https://consensus.app/papers/details/w:307be58d-d578-40f6-8214-c62c276344e7/?utm_source=claude_desktop) | Light in the case with one polarization: the cone is smeared near the scale of $G\hbar$ and comes back at large distances. | **The nearest work for `Glow`.** Here both polarizations are there, and the geometry is seen behind a haze. Known from the abstracts. |
+| Fainberg and Soloviev 1992, [Consensus](https://consensus.app/papers/details/w:c43c4d0a-b1fe-408c-ab4c-e44724f5d0de/?utm_source=claude_desktop); Brüning and Nagamachi 2004, [Consensus](https://consensus.app/papers/details/w:3fab1acd-d414-4b6a-b213-946bb5df03b6/?utm_source=claude_desktop); Soloviev 2009, [Consensus](https://consensus.app/papers/details/w:f8122c3d-f218-41c3-a77c-a19d5e0863a4/?utm_source=claude_desktop) | Quantum fields whose fluctuations grow exponentially with the energy, so that they cannot be averaged over regions with ends, and a smallest length. | The general kind of theory to which $M$ belongs. That this theory of gravity is one of them was not found there. Known from the abstracts. |
+| Hossenfelder 2013, [Consensus](https://consensus.app/papers/details/w:39762398-a4e1-42dd-9b6d-8e45762b3d7f/?utm_source=claude_desktop) | A review of smallest lengths in quantum gravity. | Most of them are put in or argued for. Here the width follows from the rules. Known from the abstract. |
 
-The tools are standard: the products of tables of overlaps (Schur), and overlaps like those of Bose particles that act on each other at contact (Lieb and Liniger, and the quantum inverse scattering method). No paper was found that proves that lengths are positive in this theory. No priority is claimed.
+The tools are standard: the products of tables of overlaps (Schur), and overlaps like those of Bose particles that act on each other at contact (Lieb and Liniger, and the quantum inverse scattering method). No paper was found that proves that lengths are positive in this theory, or that it has no operators for averages with sharp ends. No priority is claimed.
 
 ## What Lean does not cover
 
 - That the rules come from general relativity, and what $M$, $f$, $\chi$ and $\gamma$ are in it. The script [axis.py](axis.py) checks the formulas above for random waves, up to the fourth order around the axis.
 - That the rule goes over into the classical one. [check.py](check.py) does this to first order.
 - That $\gamma_\infty/2$ is the energy $E$ in the quantum theory. `Deficit` is about $1-e^{-rE}$ for any $r>0$.
+- That the weight $r$ gives the geometry at an event for weak waves. `Wavefield` shows that the averages obey the equation of waves and have the right values on the axis.
 - That the symmetric operators in `Averages` have a self-adjoint form. Because they are positive, a theorem of Friedrichs gives one.
 - The names: wave, watch, geometry, empty space.
 
@@ -168,5 +222,8 @@ The tools are standard: the products of tables of overlaps (Schur), and overlaps
 | [Haze.lean](Haze.lean), [Grain.lean](Grain.lean), [Grasp.lean](Grasp.lean) | A haze over time, the smallest width that gives an operator in empty space, and that every wider one gives an operator. Fourteen, seven, fourteen. |
 | [Veil.lean](Veil.lean), [Events.lean](Events.lean) | Weights behind a haze, and the geometry at events. Ten, twenty-two. |
 | [Outwards.lean](Outwards.lean), [Wavefield.lean](Wavefield.lean) | What the geometry at events is like: flat on average in empty space, positive lengths, how uncertain it is, and the equation of waves. Eight, nine. |
+| [Slit.lean](Slit.lean), [Rungs.lean](Rungs.lean), [Crest.lean](Crest.lean), [Nothing.lean](Nothing.lean) | Recipes with any number of instants: around the line, waves in a row, products of the rate of the watch, and that nothing but empty space comes out. Four, fourteen, eighteen, sixteen. |
+| [Arcs.lean](Arcs.lean), [Glow.lean](Glow.lean) | The average of a pole over a ring, and light at large distances. Nine, fifteen. |
 | [check.py](check.py) | The rules and the results for many states in exact arithmetic, and the state of negative length for the formula as printed. |
 | [axis.py](axis.py) | What the matrix means: Einstein's equations around the axis for waves with both polarizations, in exact arithmetic. |
+| [numerics.py](numerics.py) | The haze, the ring and light, with floating-point numbers. |

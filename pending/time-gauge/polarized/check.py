@@ -14,6 +14,10 @@ The formula printed in their letter of 1997 has s^2 in the place of s^2 - 1.
    the second polarization, its off-diagonal part is (x-1)/((x-1)^2+w^2) + (x+1)/((x+1)^2+w^2).
 7. The two polarizations do not commute. One overlap of a wave with itself at two instants gives the time between them.
 8. In empty space no entry of the metric is sharp: its overlap with one wave has a positive real part at every instant.
+9. The metric behind a haze of the width e > 1/2, applied to empty space, is one wave at the point e - i w. Its spread
+   is 1/(2e-1) for the rate of a watch and 2e/(4e^2-1) for the twist.
+10. Products of the first entry of the metric at several instants, applied to empty space, are waves of the first kind
+   at these instants with a number in front. What other waves see of them is a product of simple factors.
 """
 from fractions import Fraction as F
 from itertools import product
@@ -243,4 +247,44 @@ for a, b in product(B, B):
         assert inner(ripple, empty) == 0 and seen.r > 0
         assert seen == ((s - 1).inv() if a == b else s * (s * s - 1).inv()).bar()
 print("empty space: no entry of the metric is sharp, 12 cases")
+
+# 9. behind a haze
+for a, b in product(B, B):
+    for e, w in ((F(3, 5), F(0)), (F(1), F(5, 3)), (F(4), F(-9, 4))):
+        seen = {((C(e, -w), a, b),): C(1)}
+        mean = inner(empty, seen)
+        assert mean == (1 if a == b else 0)
+        assert inner(seen, seen).r - mean.r**2 == (1 / (2 * e - 1) if a == b else 2 * e / (4 * e * e - 1))
+print("behind a haze: the spread of the metric in empty space, 12 cases")
+
+
+# 10. several instants
+def act(w, a, b, state):
+    out = {}
+    for m in B:
+        for word, v in wipe(b, m, C(0, -w), state).items():
+            key = ((C(0, w), a, m),) + word
+            out[key] = out.get(key, C(0)) + v
+    return out
+
+
+for _ in range(4):
+    ts = [F(random.randint(-30, 30), 7) + F(i, 11) for i in range(3)]
+    state, front = empty, C(1)
+    for t in reversed(ts):
+        state = act(t, 0, 0, state)
+    for i, j in ((0, 1), (0, 2), (1, 2)):
+        front = front * C(0, ts[j] - ts[i]) * C(-1, ts[j] - ts[i]).inv()
+    line = tuple((C(0, t), 0, 0) for t in ts)
+    for _ in range(4):
+        word = tuple((point(F(3, 2)), *random.choices(B, k=2)) for _ in range(2))
+        assert meet(word, state) == front * meet(word, {line: C(1)})
+    zs = [point(F(3, 2)) for _ in range(3)]
+    for a, b in product(B, B):
+        want = C(1)
+        for t in ts:
+            for z, d in ((zs[0], -1), (zs[1], -1), (zs[2], 1)):
+                want = want * (z + C(0, t)) * (z + C(d, t)).inv()
+        assert meet(((zs[0], 0, a), (zs[1], 0, b), (zs[2], 1, 1)), {line: C(1)}) == (want if a == b == 0 else 0)
+print("the watch at three instants: 4 cases")
 print("all checks passed")
