@@ -3247,6 +3247,22 @@ EXPECTED = {
     "gravity/TorusSmoothMetric.lean": 2,
     "gravity/TorusSmooth.lean": 1,
     "gravity/TorusRateLimit.lean": 1,
+    "gravity/TorusUncertaintySpectral.lean": 3,
+    "gravity/TorusUncertaintyPhase.lean": 2,
+    "gravity/TorusUncertaintyPosition.lean": 3,
+    "gravity/TorusUncertaintyWeyl.lean": 3,
+    "gravity/TorusUncertaintyFold.lean": 1,
+    "gravity/TorusUncertaintyArc.lean": 2,
+    "gravity/TorusUncertaintyOverlap.lean": 3,
+    "gravity/TorusUncertaintySum.lean": 3,
+    "gravity/TorusUncertaintyStates.lean": 3,
+    "gravity/TorusUncertaintyChart.lean": 4,
+    "gravity/TorusUncertaintyLimit.lean": 5,
+    "gravity/TorusUncertaintyRadial.lean": 5,
+    "gravity/TorusUncertaintyNeutral.lean": 5,
+    "gravity/TorusUncertaintySharp.lean": 4,
+    "gravity/TorusUncertaintyTail.lean": 3,
+    "gravity/TorusUncertaintyFixed.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -6390,6 +6406,20 @@ IMPORTS = {
     "gravity/TorusSmoothMetric.lean": ("gravity/TorusSmoothRaw.lean",),
     "gravity/TorusSmooth.lean": ("gravity/TorusSmoothMetric.lean",),
     "gravity/TorusRateLimit.lean": ("gravity/TorusRateCanonical.lean", "gravity/TorusSmooth.lean"),
+    "gravity/TorusUncertaintyPhase.lean": ("gravity/TorusUncertaintySpectral.lean", "gravity/DeSitterPhysicalFixed.lean", "gravity/GowdyWeylFourier.lean"),
+    "gravity/TorusUncertaintyPosition.lean": ("gravity/TorusUncertaintyPhase.lean",),
+    "gravity/TorusUncertaintyWeyl.lean": ("gravity/TorusUncertaintyPosition.lean",),
+    "gravity/TorusUncertaintyArc.lean": ("gravity/TorusUncertaintyFold.lean",),
+    "gravity/TorusUncertaintyOverlap.lean": ("gravity/TorusUncertaintySpectral.lean", "gravity/TorusUncertaintyArc.lean"),
+    "gravity/TorusUncertaintySum.lean": ("gravity/TorusUncertaintyOverlap.lean",),
+    "gravity/TorusUncertaintyStates.lean": ("gravity/TorusUncertaintySum.lean",),
+    "gravity/TorusUncertaintyChart.lean": ("gravity/TorusAtlasUnits.lean", "gravity/TorusAtlasCanonical.lean"),
+    "gravity/TorusUncertaintyLimit.lean": ("gravity/TorusUncertaintyStates.lean", "gravity/TorusUncertaintyChart.lean"),
+    "gravity/TorusUncertaintyRadial.lean": ("gravity/TorusUncertaintyWeyl.lean", "gravity/TorusUncertaintyLimit.lean"),
+    "gravity/TorusUncertaintyNeutral.lean": ("gravity/TorusUncertaintyRadial.lean",),
+    "gravity/TorusUncertaintySharp.lean": ("gravity/TorusUncertaintyNeutral.lean", "gravity/GowdyAllStates.lean"),
+    "gravity/TorusUncertaintyTail.lean": ("gravity/TorusUncertaintySharp.lean", "gravity/GowdyTailLaw.lean"),
+    "gravity/TorusUncertaintyFixed.lean": ("gravity/TorusUncertaintyTail.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
