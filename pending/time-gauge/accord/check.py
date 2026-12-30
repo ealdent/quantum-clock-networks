@@ -4,6 +4,7 @@
 2. Over an orthogonal list of all states with n quanta the agreement adds up to C(N, n) n / N^2, which is at most C(N, n) / N.
 3. If a quantum moves from clock j to clock i, the energy of gravity changes by the difference of the attractions of the other quanta.
 4. At places without a coincidence every such move changes the energy, and a state with one exact energy is then a single set, in which no two clocks agree.
+5. Clocks that are set alike, each by itself, agree with 1/N of the chance to be in the upper level plus (1 - 1/N) |alpha|^2. This is the average of the agreements in the parts with a fixed number of quanta.
 """
 from fractions import Fraction as Q
 from itertools import combinations
@@ -17,7 +18,7 @@ def agreement(N, state):
         for i in s:
             t = s - {i}
             out[t] = out.get(t, Q(0)) + x
-    return sum(y * y for y in out.values()) / N ** 2 / sum(x * x for x in state.values())
+    return sum((y * y for y in out.values()), Q(0)) / N ** 2 / sum(x * x for x in state.values())
 
 
 for N in range(1, 10):
@@ -52,4 +53,16 @@ for n in range(2, N):
         for a, b in combinations(sets, 2):
             assert len(a & b) < n - 1
 print("3, 4: a move of one quantum always changes the energy of gravity")
+
+for N in range(1, 8):
+    for x0, x1 in ((Q(1), Q(1)), (Q(3), Q(4)), (Q(2), Q(-1))):
+        sets = [frozenset(c) for n in range(N + 1) for c in combinations(range(N), n)]
+        state = {s: x1 ** len(s) * x0 ** (N - len(s)) for s in sets}
+        whole = sum(x * x for x in state.values())
+        up, alpha = x1 ** 2 / (x0 ** 2 + x1 ** 2), x0 * x1 / (x0 ** 2 + x1 ** 2)
+        c = agreement(N, state)
+        assert c == up / N + (1 - Q(1, N)) * alpha ** 2
+        parts = [{s: x for s, x in state.items() if len(s) == n} for n in range(N + 1)]
+        assert c == sum(sum(x * x for x in p.values()) / whole * agreement(N, p) for p in parts)
+print("5: clocks that are set alike, and the parts with a fixed energy")
 print("PASS")

@@ -591,6 +591,7 @@ EXPECTED = {
     "accord/Roughly.lean": 7,
     "accord/Locks.lean": 10,
     "accord/Whether.lean": 4,
+    "accord/Began.lean": 13,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1095,6 +1096,7 @@ IMPORTS = {
     "accord/Roughly.lean": ("accord/OneTime.lean",),
     "accord/Locks.lean": ("accord/Forced.lean", "accord/Dicke.lean", "accord/Drifts.lean"),
     "accord/Whether.lean": ("accord/OneTime.lean",),
+    "accord/Began.lean": ("accord/OneTime.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
