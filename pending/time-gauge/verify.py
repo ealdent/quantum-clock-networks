@@ -432,6 +432,12 @@ EXPECTED = {
     "polarized/Interact.lean": 7,
     "polarized/Reads.lean": 2,
     "polarized/Indivisible.lean": 2,
+    "polarized/Window.lean": 7,
+    "polarized/Meek.lean": 8,
+    "polarized/Observe.lean": 9,
+    "polarized/Averages.lean": 14,
+    "polarized/Deficit.lean": 7,
+    "polarized/Watch.lean": 9,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -790,6 +796,11 @@ IMPORTS = {
     "polarized/Interact.lean": ("polarized/Emergent.lean",),
     "polarized/Reads.lean": ("polarized/Interact.lean",),
     "polarized/Indivisible.lean": ("polarized/Glide.lean", "polarized/Symmetric.lean"),
+    "polarized/Meek.lean": ("polarized/Entries.lean",),
+    "polarized/Observe.lean": ("polarized/Meek.lean", "polarized/Window.lean", "polarized/Metric.lean"),
+    "polarized/Averages.lean": ("polarized/Observe.lean",),
+    "polarized/Deficit.lean": ("polarized/Faithful.lean", "polarized/Emergent.lean"),
+    "polarized/Watch.lean": ("polarized/Averages.lean", "polarized/Pulse.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -797,7 +808,8 @@ TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check
          "jt/check.py", "parts/check.py", "cut/check.py", "field/check.py", "apart/check.py",
          "order/check.py", "line/check.py", "sharp/check.py", "rebuild/check.py",
          "relativity/check.py", "spacetime/check.py", "broken/check.py", "matter/check.py",
-         "divisions/check.py", "own/check.py", "many/check.py", "waves/check.py", "questions/waves.py", "questions/cylinder.py", "questions/bang.py")
+         "divisions/check.py", "own/check.py", "many/check.py", "waves/check.py", "questions/waves.py", "questions/cylinder.py", "questions/bang.py",
+         "polarized/check.py")
 FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuild/numerics.py",
           "own/numerics.py", "many/numerics.py", "waves/numerics.py", "waves/closed.py", "endless/numerics.py",
           "forever/numerics.py", "late/check.py", "late/orders.py", "late/ties.py", "capped/numerics.py", "unlimited/numerics.py",

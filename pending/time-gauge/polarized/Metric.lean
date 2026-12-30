@@ -1,7 +1,7 @@
 import Faithful
 import Symmetric
 
-/- **The metric on the axis.** At every instant `w` the theory has a two by two matrix `M^{ab}(w)`, the lengths and angles of the two directions of symmetry on the axis. In every state of a dense set it has mean values, and these are always a real symmetric matrix that is positive definite: a geometry. -/
+/- **The metric on the axis.** At every instant `w` the theory has a two by two matrix `M^{ab}(w)`. In the classical theory it holds the geometry on the axis: the length of a step along the axis and the twist. (These are the lengths and angles of the two directions of symmetry in the dual spacetime, which Korotkin and Samtleben use.) In every state of a dense set it has mean values, and these are always a real symmetric matrix that is positive definite: a geometry. -/
 namespace Metric
 open Swaps Mirror Weave Entries Relations Conjugate Shift Symmetric Glide Evolve Faithful
 open scoped ComplexConjugate InnerProductSpace

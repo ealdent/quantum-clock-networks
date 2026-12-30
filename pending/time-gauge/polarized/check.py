@@ -1,0 +1,246 @@
+"""Cylindrical gravitational waves with both polarizations, in exact arithmetic.
+
+A letter (z, a, b) stands for the operator T+^{ab} at the point w = i z. The rule of Korotkin and Samtleben moves an
+operator T-^{ab}(y) through a letter. With s = y + z and the factor that makes the determinant one, it is
+  T-^{ab} T+^{cd} = [s (s-1) T+^{cd} T-^{ab} + s T+^{ad} T-^{cb} + d_{bd} sum_m ((s-1) T+^{cm} T-^{am} + T+^{am} T-^{cm})] / (s^2 - 1).
+The formula printed in their letter of 1997 has s^2 in the place of s^2 - 1.
+
+1. For large s the commutator is the classical bracket of the letter.
+2. The order of two letters, the determinant and the symmetry of the matrix hold as overlaps with other states.
+3. No combination of the tested states with points to the right of 1/2 has a negative length.
+4. With the printed formula, a combination of six states with two letters has a negative length.
+5. With the right formula and a point to the left of 1/2, one letter has a negative length. So 1/2 is the bound.
+6. The metric on the axis has real, symmetric and positive definite mean values. For flat space plus one quantum of
+   the second polarization, its off-diagonal part is (x-1)/((x-1)^2+w^2) + (x+1)/((x+1)^2+w^2).
+7. The two polarizations do not commute. One overlap of a wave with itself at two instants gives the time between them.
+8. In empty space no entry of the metric is sharp: its overlap with one wave has a positive real part at every instant.
+"""
+from fractions import Fraction as F
+from itertools import product
+import random
+
+random.seed(11)
+B = (0, 1)
+
+
+class C:
+    """Complex numbers with rational parts."""
+    __slots__ = ("r", "i")
+
+    def __init__(self, r, i=0):
+        self.r, self.i = F(r), F(i)
+
+    def __add__(self, o):
+        o = c(o)
+        return C(self.r + o.r, self.i + o.i)
+
+    __radd__ = __add__
+
+    def __neg__(self):
+        return C(-self.r, -self.i)
+
+    def __sub__(self, o):
+        return self + (-c(o))
+
+    def __mul__(self, o):
+        o = c(o)
+        return C(self.r * o.r - self.i * o.i, self.r * o.i + self.i * o.r)
+
+    __rmul__ = __mul__
+
+    def inv(self):
+        n = self.r**2 + self.i**2
+        return C(self.r / n, -self.i / n)
+
+    def bar(self):
+        return C(self.r, -self.i)
+
+    def __eq__(self, o):
+        o = c(o)
+        return self.r == o.r and self.i == o.i
+
+    def __hash__(self):
+        return hash((self.r, self.i))
+
+    def __bool__(self):
+        return bool(self.r or self.i)
+
+
+def c(x):
+    return x if isinstance(x, C) else C(x)
+
+
+def rule(s, a, b, p, q, printed=False):
+    """T-^{ab} T+^{pq} as a list of (coefficient, letter of T+, letter of T-)."""
+    k = (s * s if printed else s * s - 1).inv()
+    out = [(k * s * (s - 1), (p, q), (a, b)), (k * s, (a, q), (p, b))]
+    if b == q:
+        for m in B:
+            out += [(k * (s - 1), (p, m), (a, m)), (k, (a, m), (p, m))]
+    return out
+
+
+def wipe(a, b, y, state, printed=False):
+    """T-^{ab}(y) on a combination {word: coefficient}."""
+    out = {}
+    for word, v in state.items():
+        parts = [((), (a, b), v)]
+        for z, p, q in word:
+            parts = [(done + ((z, *up),), down, k * u) for done, (e, f), u in parts for k, up, down in rule(y + z, e, f, p, q, printed) if k]
+        for done, (e, f), u in parts:
+            if e == f:
+                out[done] = out.get(done, C(0)) + u
+    return {w: v for w, v in out.items() if v}
+
+
+def close(state):
+    return sum((v for w, v in state.items() if all(p == q for _, p, q in w)), C(0))
+
+
+def meet(u, state, printed=False):
+    """The overlap of a word u, not reflected, with a combination."""
+    for y, a, b in u:
+        state = wipe(a, b, y, state, printed)
+    return close(state)
+
+
+def inner(x, y, printed=False):
+    """The scalar product: points of x are reflected."""
+    return sum((v.bar() * meet(tuple((z.bar(), a, b) for z, a, b in w), y, printed) for w, v in x.items()), C(0))
+
+
+def put(z, a, b, state):
+    return {((z, a, b),) + w: v for w, v in state.items()}
+
+
+def plus(*terms):
+    out = {}
+    for k, state in terms:
+        for w, v in state.items():
+            out[w] = out.get(w, C(0)) + c(k) * v
+    return {w: v for w, v in out.items() if v}
+
+
+def least(G):
+    """True if a hermitian matrix has no negative eigenvalue, by exact elimination."""
+    G, n = [row[:] for row in G], len(G)
+    left = set(range(n))
+    while left:
+        i = max(left, key=lambda j: G[j][j].r)
+        d = G[i][i]
+        assert d.i == 0
+        if d.r < 0:
+            return False
+        if d.r == 0:
+            return all(not G[i][j] for i in left for j in left)
+        left.remove(i)
+        k = d.inv()
+        for a in left:
+            f = G[a][i] * k
+            if f:
+                for b in left:
+                    G[a][b] = G[a][b] - f * G[i][b]
+    return True
+
+
+empty = {(): C(1)}
+point = lambda low=F(1, 2): C(low + F(random.randint(1, 30), 10), F(random.randint(-20, 20), 10))
+
+# 1. classical limit
+big = C(10**6)
+for a, b, p, q in product(B, repeat=4):
+    got = {}
+    for k, up, down in rule(big, a, b, p, q):
+        got[up, down] = got.get((up, down), C(0)) + k
+    want = {((p, q), (a, b)): C(big.r - 1)}
+    want[(a, q), (p, b)] = want.get(((a, q), (p, b)), C(0)) + 1
+    if b == q:
+        for m in B:
+            want[(p, m), (a, m)] = want.get(((p, m), (a, m)), C(0)) + 1
+    for key in set(got) | set(want):
+        d = got.get(key, C(0)) * big - want.get(key, C(0))
+        assert d.i == 0 and abs(d.r) < F(1, 10**5)
+print("classical limit: the first order of the commutator is the bracket (13) of the letter, 16 cases")
+
+# 2. order, determinant, symmetry
+tests = [()] + [((point(), a, b),) for a, b in product(B, repeat=2)] + [((point(), *random.choices(B, k=2)), (point(), *random.choices(B, k=2))) for _ in range(6)]
+n = 0
+for _ in range(3):
+    z, x, s0 = point(), point(), {((point(), *random.choices(B, k=2)),): C(1)}
+    for a, b, p, q in product(B, repeat=4):
+        d = plus((z - x, put(z, a, b, put(x, p, q, s0))), (1, put(z, p, b, put(x, a, q, s0))), (x - z, put(x, p, q, put(z, a, b, s0))), (-1, put(x, p, b, put(z, a, q, s0))))
+        assert all(not meet(t, d) for t in tests)
+        n += 1
+    d = plus((1, put(z + 1, 0, 0, put(z, 1, 1, s0))), (-1, put(z + 1, 0, 1, put(z, 1, 0, s0))), (-1, s0))
+    assert all(not meet(t, d) for t in tests)
+    d = plus((1, put(z, 0, 1, empty)), (-1, put(z, 1, 0, empty)))
+    assert all(not meet(t, d) for t in tests)
+print(f"order of two letters: {n} cases; determinant one and symmetry on the empty state: 3 cases each, {len(tests)} test states")
+
+# 3. no negative lengths
+for trial in range(3):
+    near = [C(F(1, 2) + F(random.randint(1, 12), 20), F(random.randint(-4, 4), 10)) for _ in range(5)]
+    words = [()] + [((z, a, b),) for z in near[:2] for a, b in product(B, repeat=2)]
+    words += [((near[i], a, b), (near[j], p, q)) for i, j in ((0, 1), (2, 3), (4, 4)) for a, b, p, q in product(B, repeat=4)]
+    G = [[inner({u: C(1)}, {w: C(1)}) for w in words] for u in words]
+    assert all(G[i][j] == G[j][i].bar() for i in range(len(words)) for j in range(i))
+    assert least(G)
+print(f"no negative length: 3 matrices of {len(words)} states with up to two letters")
+
+# 4. the printed formula
+one, eight = C(1), C(8)
+pair = lambda z, a, b, p, q: {((z, a, b), (z, p, q)): C(1)}
+bad = plus((1, pair(one, 0, 0, 1, 1)), (-1, pair(one, 0, 1, 1, 0)), (-1, pair(one, 1, 0, 0, 1)), (1, pair(one, 1, 1, 0, 0)), (-1, pair(eight, 0, 0, 1, 1)), (-1, pair(eight, 1, 1, 0, 0)))
+length = inner(bad, bad, printed=True)
+assert length == F(-230253019, 107495424) and inner(bad, bad).r > 0 and inner(bad, bad).i == 0
+print(f"printed formula of 1997: a state with six terms has the squared length {length.r}; with the factor it has {float(inner(bad, bad).r):.4f}")
+
+# 5. the bound for the points
+low = {((C(F(1, 4)), 0, 0),): C(1)}
+assert inner(low, low) == -1
+print("a letter at 1/4, left of 1/2: squared length", inner(low, low).r)
+
+
+# 6. the metric on the axis
+def metric(w, a, b, u, v):
+    y = C(0, w)
+    return sum((inner(wipe(a, m, y, u), wipe(b, m, y, v)) for m in B), C(0))
+
+
+for x, w in ((F(3, 2), F(0)), (F(2), F(1)), (F(5), F(-7, 2)), (F(11, 10), F(1, 3))):
+    u = plus((1, empty), (1, {((C(x), 0, 1),): C(1)}))
+    M = [[metric(w, a, b, u, u) for b in B] for a in B]
+    assert M[0][1] == M[1][0] == (x - 1) / ((x - 1)**2 + w**2) + (x + 1) / ((x + 1)**2 + w**2)
+    assert inner(u, u) == 1 + 2 * x / (4 * x**2 - 1)
+print("the metric of a passing wave: 4 instants")
+for _ in range(6):
+    deep = lambda: point(F(3, 2))
+    u = plus((1, empty), (C(random.randint(-3, 3), random.randint(-3, 3)), {((deep(), *random.choices(B, k=2)),): C(1)}),
+             (C(random.randint(-3, 3), 1), {((deep(), *random.choices(B, k=2)), (deep(), *random.choices(B, k=2))): C(1)}))
+    w = F(random.randint(-30, 30), 10)
+    M = [[metric(w, a, b, u, u) for b in B] for a in B]
+    assert all(M[a][b].i == 0 for a in B for b in B) and M[0][1] == M[1][0]
+    assert M[0][0].r > 0 and M[0][0].r * M[1][1].r > M[0][1].r**2
+print("real, symmetric and positive definite mean values: 6 states")
+
+# 7. interaction and time
+y, z, x = point(), point(), point()
+s, t = y.bar() + z, y.bar() + x
+probe = {((y, 0, 1),): C(1)}
+d = plus((1, put(z, 0, 0, put(x, 0, 1, empty))), (-1, put(x, 0, 1, put(z, 0, 0, empty))))
+assert inner(probe, d) == -(s * t * ((s * s - 1) * (t * t - 1)).inv())
+for t1, t2 in ((F(1), F(4)), (F(5, 2), F(-1, 3))):
+    n12 = inner({((z + C(0, t1), 0, 0),): C(1)}, {((z + C(0, t2), 0, 0),): C(1)})
+    assert (n12 - 1).inv().i == t2 - t1
+print("the two polarizations do not commute; one overlap gives the time between two instants, with its sign")
+
+# 8. empty space
+for a, b in product(B, B):
+    for x, w in ((F(3, 2), F(0)), (F(2), F(5, 3)), (F(7), F(-9, 4))):
+        ripple = plus((1, {((C(x), a, b),): C(1)}), (-1 if a == b else 0, empty))
+        s = C(x, w)
+        seen = metric(w, a, b, ripple, empty)
+        assert inner(ripple, empty) == 0 and seen.r > 0
+        assert seen == ((s - 1).inv() if a == b else s * (s * s - 1).inv()).bar()
+print("empty space: no entry of the metric is sharp, 12 cases")
+print("all checks passed")

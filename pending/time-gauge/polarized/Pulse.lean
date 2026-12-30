@@ -197,7 +197,7 @@ theorem vacuum_single (c d : Bool) (z : Right) : ⟪empty, create c d z empty⟫
 /-- Flat space with one quantum of the second polarization. -/
 noncomputable def passing (x : ℝ) (h : 1 < x) : Deep (1 / 2) := ⟨empty, empty_deep _⟩ + ⟨crossed (real x h), crossed_deep x h⟩
 
-/-- **The wave turns the metric while it passes.** The angle between the two directions of symmetry changes with the instant `w`: it is a sum of two bell curves. -/
+/-- **The wave turns the metric while it passes.** The entry of the matrix that belongs to the twist changes with the instant `w`: it is a sum of two bell curves. -/
 theorem wave (x : ℝ) (h : 1 < x) (w : ℝ) : shape w (passing x h) false true = (x - 1) / ((x - 1) ^ 2 + w ^ 2) + (x + 1) / ((x + 1) ^ 2 + w ^ 2) := by
   set s : ℂ := w * Complex.I + x with hs
   have m0 : s - 1 ≠ 0 := fun e => by
