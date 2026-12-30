@@ -52,5 +52,6 @@ every such unitary restricts to a unitary on `fixed`. The scaled
 Gowdy transfers pass for every pair of positive times. In the raw
 variables with any fixed ρ > 0 the test passes only at equal times.
 This obstruction concerns the stated representation and ambient Weyl
-covariance. It leaves open other representations and evolution specified
-solely on an algebra of invariant observables.
+covariance. The [invariant detector test](GowdyRawObstruction.md) separately
+rules out a physical unitary identifying even a specific sequence of
+raw radius bits. Other representations remain open.
