@@ -26,4 +26,4 @@ For any polynomial \(P\) with complex coefficients and \(P(0)\ne0\), [ChernHelic
 \]
 It cannot damp both helicities to quadratic order. Higher powers can change higher variations. This result does not forbid other metric functionals or address a wave with a node at the expansion point.
 
-The comparison with [Maldacena and Pimentel, `2.1 and Appendix C](https://arxiv.org/pdf/1104.2846#page=7) concerns their equal-helicity power and discussion of parity-odd contact terms. The torus normalization, finite admissible paths and polynomial test above are separate calculations.
+The comparison with [Maldacena and Pimentel, section 2.1 and Appendix C](https://arxiv.org/pdf/1104.2846#page=7) concerns their equal-helicity power and discussion of parity-odd contact terms. The torus normalization, finite admissible paths and polynomial test above are separate calculations.
