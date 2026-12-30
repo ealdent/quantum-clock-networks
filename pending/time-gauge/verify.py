@@ -1413,6 +1413,18 @@ EXPECTED = {
     "gravity/HalfGeneration.lean": 1,
     "gravity/HalfEliminate.lean": 4,
     "gravity/HalfDualSolution.lean": 14,
+    "gravity/HalfVarianceMoment.lean": 6,
+    "gravity/HalfVariancePolynomial.lean": 6,
+    "gravity/HalfVarianceLift.lean": 6,
+    "gravity/HalfVarianceHilbert.lean": 13,
+    "gravity/HalfVarianceAdjoint.lean": 3,
+    "gravity/HalfVarianceTransport.lean": 3,
+    "gravity/HalfVarianceSeparation.lean": 1,
+    "gravity/HalfVarianceRigidity.lean": 6,
+    "gravity/HalfVariancePhase.lean": 5,
+    "gravity/HalfVarianceEvents.lean": 7,
+    "gravity/HalfVarianceRead.lean": 5,
+    "gravity/HalfVariance.lean": 8,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -2734,6 +2746,18 @@ IMPORTS = {
     "gravity/HalfGeneration.lean": ("gravity/HalfDegreeK.lean",),
     "gravity/HalfEliminate.lean": ("gravity/HalfGeneration.lean",),
     "gravity/HalfDualSolution.lean": ("gravity/HalfDualSymmetry.lean", "gravity/HalfEliminate.lean"),
+    "gravity/HalfVarianceMoment.lean": ("gravity/HalfUnitary.lean",),
+    "gravity/HalfVariancePolynomial.lean": ("gravity/HalfVarianceMoment.lean",),
+    "gravity/HalfVarianceLift.lean": ("gravity/HalfVariancePolynomial.lean",),
+    "gravity/HalfVarianceHilbert.lean": ("gravity/HalfVarianceLift.lean", "gravity/ChernHilbertSpectrum.lean"),
+    "gravity/HalfVarianceAdjoint.lean": ("gravity/HalfVarianceHilbert.lean",),
+    "gravity/HalfVarianceTransport.lean": ("gravity/HalfVariancePolynomial.lean",),
+    "gravity/HalfVarianceSeparation.lean": ("gravity/HalfVariancePolynomial.lean",),
+    "gravity/HalfVarianceRigidity.lean": ("gravity/HalfVarianceTransport.lean", "gravity/HalfVarianceSeparation.lean", "gravity/HalfVarianceHilbert.lean"),
+    "gravity/HalfVariancePhase.lean": ("gravity/HalfVarianceHilbert.lean",),
+    "gravity/HalfVarianceEvents.lean": ("gravity/HalfVarianceHilbert.lean",),
+    "gravity/HalfVarianceRead.lean": ("gravity/HalfVarianceEvents.lean",),
+    "gravity/HalfVariance.lean": ("gravity/HalfVarianceAdjoint.lean", "gravity/HalfVarianceRigidity.lean", "gravity/HalfVariancePhase.lean", "gravity/HalfVarianceRead.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
