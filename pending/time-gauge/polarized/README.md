@@ -266,6 +266,24 @@ From these rows one gets a state with a definite geometry. Take $\alpha,\nu>0$ a
 
 > **Products of lengths at events are sharp in this state** (`twisted_events`), for any events away from the axis, any trials and any order.
 
+The metric at an event away from the axis is a least value, as for one polarization. For this state it can be written down. Let $a$ and $b$ be the points of the unit disc with
+
+$$\rho(a^2+1)=2i(\alpha+i\tau)\,a,\qquad\rho(b^2+1)=2i(\beta+i\tau)\,b .$$
+
+> **The metric away from the axis** ([Whirl](Whirl.lean) `whirl_cut`, `event_least`, `event_det`). The least value is the length in the metric
+>
+> $$g=\begin{pmatrix}c+\mathrm{Re}\,\eta&-\mathrm{Im}\,\eta\\-\mathrm{Im}\,\eta&c-\mathrm{Re}\,\eta\end{pmatrix},\qquad c=\frac{(1+|b|^2)\,|a|}{(1+|a|^2)\,|b|},\qquad\eta=\frac{2i\Delta\,|a||b|}{\rho\,(\bar b-|a|^2b)},\qquad\det g=1 .$$
+>
+> Products of these lengths at any events are sharp in the quantum state (`whirl_events`).
+
+> **Einstein's equations follow from the least value** ([Obeys](Obeys.lean) `potential_time`, `potential_space`). Take matrices of any size, and any metric on the axis for which the least value comes from a splitting that depends smoothly on the event. Then there is a matrix $K$ of potentials with
+>
+> $$g\,\partial_\tau K=\partial_\rho g,\qquad\rho\,g\,\partial_\rho K+g\,K=\rho\,\partial_\tau g .$$
+>
+> For the metric above this is so ([Derived](Derived.lean) `place_potential`).
+
+Together the two equations say $\partial_\rho(\rho\,g^{-1}\partial_\rho g)=\partial_\tau(\rho\,g^{-1}\partial_\tau g)$. This is Einstein's equation for waves with both polarizations around an axis.
+
 ## Light
 
 > **At large distances the limit set by light comes back** ([Glow](Glow.lean) `dark`, `bright`; [Arcs](Arcs.lean) `arc_square`). Take two events at the distances $\rho_1$ and $\rho_2$ from the axis, both behind a haze $\varepsilon>\tfrac12$. Let $C$ be the mean value in empty space of the commutator of the geometry at both. If no light can go from one to the other, that is if $m=|\tau_1-\tau_2|+\rho_2<\rho_1$, then
@@ -402,6 +420,8 @@ The tools are standard: the products of tables of overlaps (Schur), and overlaps
 | [Pulled.lean](Pulled.lean), [Held.lean](Held.lean) | A far wave is pulled through a word of operators, and the bound on all words. Eleven, twenty-two. |
 | [Roots.lean](Roots.lean), [Swell.lean](Swell.lean) | The numbers of a row far away as square roots, and what a damping does to a row. Fourteen, nineteen. |
 | [Turns.lean](Turns.lean), [Twisted.lean](Twisted.lean) | The state with both polarizations, its numbers at large scales, and its metric in closed form. Thirty-four, twenty. |
+| [Parted.lean](Parted.lean), [Whirl.lean](Whirl.lean) | Splittings of matrices, and the metric with both polarizations away from the axis in closed form. Seven, thirty-three. |
+| [Obeys.lean](Obeys.lean), [Derived.lean](Derived.lean) | A least value obeys Einstein's equations if the splitting is smooth, and the metric with both polarizations is such a case. Twenty-one, twenty-nine. |
 | [Arcs.lean](Arcs.lean), [Glow.lean](Glow.lean) | The average of a pole over a ring, and light at large distances. Nine, fifteen. |
 | [check.py](check.py) | The rules and the results for many states in exact arithmetic, and the state of negative length for the formula as printed. |
 | [axis.py](axis.py) | What the matrix means: Einstein's equations around the axis for waves with both polarizations, in exact arithmetic. |
