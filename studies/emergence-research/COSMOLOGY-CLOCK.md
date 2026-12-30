@@ -28,7 +28,7 @@ Equation (2) is linear and homogeneous, so it holds identically for:
 1. any pure state vector trajectory $F(u)=g_k q_k(\eta(u))\psi$,
 2. any **centered** trajectory $F(u)=g_k(q_k(\eta(u))-\langle q_k(\eta(u))\rangle_\psi)\psi$ (`centered_im_inner`),
 3. any translation-invariant cosine+sine direct sum (`ensemble_det_ge_im_sq`, `ensemble_gram_recover` with weights $w=(1,1)$, surviving the Gowdy residual $S^1$ translation constraint), and
-4. any finite **mixed state** $\rho=\sum_j w_j|\psi_j\rangle\langle\psi_j|$ ($w_j\ge0$, $\sum_j w_j=1$, `ensemble_det_ge_im_sq`, `ensemble_gram_recover`).
+4. any separable **mixed state** $\rho=\sum_{j=0}^\infty w_j|\psi_j\rangle\langle\psi_j|$ ($w_j\ge0$, $\sum_j w_j=1$, finite second moments — covering both finite ensembles via `ensemble_det_ge_im_sq`, `ensemble_gram_recover` and infinite-level mixtures such as thermal Gibbs states via `tsum_det_ge_im_sq`, `tsum_gram_recover`, as well as directly via any Hilbert-space purification $\Psi\in\mathcal H\otimes\mathcal H$ since `gram_heisenberg` and `gram_recover` are polymorphic over arbitrary complex inner-product spaces).
 
 ## 2. The Heisenberg determinant floor and $2\times2$ Gram inversion
 
@@ -43,19 +43,19 @@ $$
         =\operatorname{Re}\langle F^{(i)}(u),F^{(j)}(u)\rangle,
   \qquad 0\le i,j\le 2.
 $$
-By Cauchy–Schwarz (`det_ge_im_sq`, and `ensemble_det_ge_im_sq` for finite mixtures and direct sums),
+By Cauchy–Schwarz (`det_ge_im_sq`, `ensemble_det_ge_im_sq` for finite mixtures/direct sums, and `tsum_det_ge_im_sq` for countable/infinite mixed states),
 $$
   \det G_2 := G_{00}G_{11}-G_{01}^2
             \ge \left(\sum_j w_j\operatorname{Im}\langle F_j,\dot F_j\rangle\right)^2 .
 $$
-Because $\dot F_j(u)=\frac{g_k v(u)}{M(\eta(u))}\tilde p_k(\eta(u))\psi_j$ and the weak canonical commutator gives $\operatorname{Im}\langle\tilde q_k\psi_j,\tilde p_k\psi_j\rangle=\frac12\|\psi_j\|^2$ (invariant under subtracting real expectations by `centered_im_inner`), we obtain the **Heisenberg Gram floor** (`gram_heisenberg`, `ensemble_det_ge_im_sq`):
+Because $\dot F_j(u)=\frac{g_k v(u)}{M(\eta(u))}\tilde p_k(\eta(u))\psi_j$ and the weak canonical commutator gives $\operatorname{Im}\langle\tilde q_k\psi_j,\tilde p_k\psi_j\rangle=\frac12\|\psi_j\|^2$ (invariant under subtracting real expectations by `centered_im_inner`), we obtain the **Heisenberg Gram floor** (`gram_heisenberg`, `ensemble_det_ge_im_sq`, `tsum_det_ge_im_sq`):
 $$
   \det G_2 \ge g_k^4\,\frac{v(u)^2}{4 M(\eta(u))^2} > 0
   \qquad (\text{or } g_k^4\,\frac{v(u)^2}{M(\eta(u))^2}\text{ for a cosine+sine pair}). \tag{3}
 $$
 Pure Gaussian states (vacuum or arbitrarily squeezed) saturate $\det G_2 / \Delta_{\rm Heis} = 1$ identically, while mixed thermal states sit strictly above $1$.
 
-Since $\det G_2>0$, Cramer's rule (`gram_recover`, `ensemble_gram_recover`) uniquely extracts $(\beta_k,\alpha)$ at every mark $u$:
+Since $\det G_2>0$, Cramer's rule (`gram_recover`, `ensemble_gram_recover`, `tsum_gram_recover`) uniquely extracts $(\beta_k,\alpha)$ at every mark $u$:
 $$
   \beta_k(u)=\frac{G_{11}G_{02}-G_{01}G_{12}}{G_{00}G_{11}-G_{01}^2},\qquad
   \alpha(u)=\frac{G_{00}G_{12}-G_{01}G_{02}}{G_{00}G_{11}-G_{01}^2}.      \tag{4}
@@ -134,7 +134,7 @@ $$
 
 | Result | Source |
 |---|---|
-| Canonical 2nd-order ODE, nonlinear clock reparameterization, Heisenberg Gram floor, Cramer recovery, gain invariance, centering invariance (`centered_im_inner`), mixed-state / direct-sum ensemble floor & recovery (`ensemble_det_ge_im_sq`, `ensemble_gram_recover`), correlator-to-Gram derivatives (`correlator_gram_derivs`) | [CosmoClock.lean](ModularTime/CosmoClock.lean) |
+| Canonical 2nd-order ODE, nonlinear clock reparameterization, Heisenberg Gram floor, Cramer recovery, gain invariance, centering invariance (`centered_im_inner`), finite & countable/infinite mixed-state ensemble floor and recovery (`ensemble_det_ge_im_sq`, `ensemble_gram_recover`, `tsum_det_ge_im_sq`, `tsum_gram_recover`), repeated partial-derivative correlator-to-Gram link (`correlator_gram_derivs`) | [CosmoClock.lean](ModularTime/CosmoClock.lean) |
 | Single-mode massless FLRW/Gowdy recovery, two-mode unknown potential `V`, increment-only ODE & Heisenberg floor | [CosmoRecovery.lean](ModularTime/CosmoRecovery.lean) |
 | Explicit determinant perturbation, Cramer/lapse stability bounds (`det_perturb`, `cramer_stability`, `lapse_stability`), and derivative-error expansion-rate stability (`expansion_rate_stability`) | [CosmoStability.lean](ModularTime/CosmoStability.lean) |
 | Algebraic formalization of `CLOCK-GEOMETRY.md` (`su(1,1)` rank, Eqs. (3) and (6)) | [CosmoEnergyClock.lean](ModularTime/CosmoEnergyClock.lean) |
