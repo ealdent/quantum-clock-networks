@@ -3732,6 +3732,12 @@ EXPECTED = {
     "gravity/TorusSpacetimeRealJet.lean": 3,
     "gravity/TorusSpacetimeTensor.lean": 3,
     "gravity/TorusSpacetime.lean": 5,
+    "gravity/TorusNoetherBilinear.lean": 3,
+    "gravity/TorusNoetherSpin.lean": 2,
+    "gravity/TorusNoetherLimit.lean": 1,
+    "gravity/TorusNoetherTorque.lean": 3,
+    "gravity/TorusNoetherPropagation.lean": 3,
+    "gravity/TorusNoether.lean": 3,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -7357,6 +7363,12 @@ IMPORTS = {
     "gravity/TorusSpacetimeRealJet.lean": ("gravity/TorusSpacetimeGeometry.lean",),
     "gravity/TorusSpacetimeTensor.lean": ("gravity/TorusSpacetimeEinstein.lean", "gravity/TorusSpacetimeBasis.lean"),
     "gravity/TorusSpacetime.lean": ("gravity/TorusSpacetimeRealJet.lean", "gravity/TorusSpacetimeTensor.lean"),
+    "gravity/TorusNoetherBilinear.lean": ("gravity/TorusSpacetime.lean",),
+    "gravity/TorusNoetherSpin.lean": ("gravity/TorusNoetherBilinear.lean", "gravity/TorusClipCharge.lean", "gravity/TorusResponseNoether.lean", "gravity/TorusAtlasRates.lean"),
+    "gravity/TorusNoetherLimit.lean": ("gravity/TorusNoetherSpin.lean",),
+    "gravity/TorusNoetherTorque.lean": ("gravity/TorusNoetherLimit.lean",),
+    "gravity/TorusNoetherPropagation.lean": ("gravity/TorusNoetherTorque.lean",),
+    "gravity/TorusNoether.lean": ("gravity/TorusNoetherPropagation.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
