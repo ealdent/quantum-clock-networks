@@ -10,6 +10,7 @@ Use the flat compact slicing \(H=-c/4\ne0\), \(a(t)=e^{Ht}\), \(H^2=\Lambda/3\),
 
 * The [quadratic coefficient](LatticeTT.md) of the ADM symbol gives \(p^2/a^3+ak^2x^2/4\) per normalized real oscillator.
 * The [spatial Einstein calculation](EinsteinVertex.md) uses actual positive metric curves, with seven evaluations of the integrated scalar curvature to extract a mixed third coefficient. The factor \(a\) and its sign in the action are fixed by that calculation.
+* [The ADM kinetic calculation](EinsteinKinetic.md) proves the cancellation of all other cubic terms in `adm_limit`, allowing arbitrary controlled second- and third-order lapse and shift. [The constraint lift](LatticeLift.md) characterizes which finite first-order TT data admit simultaneous higher-order vacuum corrections. These checks address different issues. The first computes an action coefficient. The second addresses tangency to the nonlinear constraint surface.
 * For the pure tensor interaction use the exponential parametrization in [Maldacena and Pimentel, equations (2.8)–(2.9)](https://arxiv.org/pdf/1104.2846#page=9) and [Maldacena, section 3.5](https://arxiv.org/pdf/astro-ph/0210603#page=18). There is no cubic tensor term with two time derivatives in these variables. This choice and the perturbative reduction matter for interpreting the calculation. The project uses its own spatial measure and overall action normalization. Neither a finite-cutoff operator ordering for the full constraints nor a proof of the quantum reduction is assumed to have been derived.
 
 Write a formal bookkeeping parameter \(g\) in front of the cubic Hamiltonian. For three different real modes the term is \(-g\,a(t)Vxyw\). The coefficient \(V\) is the full mixed derivative, including all six permutations, with no further factorial. Every statement below about the correction concerns the coefficient of \(g\), with the zero-order state held fixed.
@@ -32,7 +33,7 @@ where \(-i\partial_x\psi_0=K_1 x\psi_0\) and likewise for the other modes. `free
 
 The integrating factor and a primitive are
 \[
- P(z)=\prod_i(1+k_i z)e^{-S z},\qquad
+ P(z)=\left(\prod_i(1+k_i z)\right)e^{-S z},\qquad
  J(z)=\left(z^{-1}+D+Lz\right)e^{-S z},\qquad J'(z)=-P(z)/z^2.
 \]
 The exponential in \(P\) occurs once, outside the product. `unique_end` proves uniqueness of this primitive on the real positive axis under decay at infinity. On the time path put
