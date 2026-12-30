@@ -95,8 +95,8 @@ products. `Prescription.restricted_closure` proves that the restriction
 to `test` has precisely the stated closed physical realization as its
 graph closure before dividing by $T$. `Prescription.metricMean` scales
 the operator by $T^{-1}$ and `Prescription.metric_closed` proves its
-graph closed. Symmetry, density and closability are proved. Essential
-self-adjointness and a spectral measurement theory remain open.
+graph closed. Symmetry, density and closability are proved here. The [spectral analysis](GowdySpectrum.md)
+proves essential self-adjointness and constructs the measurement law.
 
 ## Accumulated operator
 
