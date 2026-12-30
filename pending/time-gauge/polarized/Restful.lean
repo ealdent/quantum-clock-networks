@@ -444,6 +444,76 @@ theorem stands (B : V →L[ℂ] V) (hB : IsSelfAdjoint B) (x : V) (s : ℝ) : �
   simpa only [W.zero, sub_zero, Real.norm_eq_abs] using h
 end law
 
+section total
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V] {m : ℕ}
+
+/-- **The total energy.** The system has the energy `-c * A`. The number `x` is the value that `A` is given for the whole, and `ε` are the energies of the dials. Each of them counts with the rate of its clock. -/
+noncomputable def account (A : V →L[ℂ] V) (R : Fin m → V →L[ℂ] V) (c x : ℝ) (ε : Fin m → ℝ) : V →L[ℂ] V := ((c * x : ℝ) : ℂ) • 1 - (c : ℂ) • A + hung R ε
+
+theorem account_self {A : V →L[ℂ] V} (hA : IsSelfAdjoint A) {R : Fin m → V →L[ℂ] V} (hR : ∀ j, IsSelfAdjoint (R j)) (c x : ℝ) (ε : Fin m → ℝ) : IsSelfAdjoint (account A R c x ε) :=
+  ((IsSelfAdjoint.smul (show IsSelfAdjoint ((c * x : ℝ) : ℂ) from Complex.conj_ofReal _) (IsSelfAdjoint.one _)).sub (IsSelfAdjoint.smul (show IsSelfAdjoint (c : ℂ) from Complex.conj_ofReal _) hA)).add (hung_self hR _)
+
+/-- The motion that the total energy drives, for the system and all clocks. -/
+noncomputable def lawful {A : V →L[ℂ] V} (hA : IsSelfAdjoint A) {R : Fin m → V →L[ℂ] V} (hR : ∀ j, IsSelfAdjoint (R j)) (c x : ℝ) (K : ℕ) (P : ℝ) : Motion (Whole V m K) := side fun l => Followed.driven (account A R c x (ladder K P l)) (account_self hA hR c x _)
+
+theorem lawful_near {A : V →L[ℂ] V} (hA : IsSelfAdjoint A) {R : Fin m → V →L[ℂ] V} (hR : ∀ j, IsSelfAdjoint (R j)) (c x : ℝ) (K : ℕ) (P : ℝ) {κ : ℝ} (κ0 : 0 ≤ κ) {Φ : Whole V m K} (h : ∑ l, ‖account A R c x (ladder K P l) (Φ l)‖ ^ 2 ≤ κ ^ 2) (t : ℝ) : ‖(lawful hA hR c x K P).go t Φ - Φ‖ ≤ κ * |t| := by
+  rw [← sq_le_sq₀ (norm_nonneg _) (by positivity), PiLp.norm_sq_eq_of_L2, mul_pow]
+  refine (Finset.sum_le_sum fun l _ => ?_).trans ((Finset.sum_mul _ _ _).symm.trans_le (mul_le_mul_of_nonneg_right h (sq_nonneg |t|)))
+  rw [← mul_pow]
+  exact pow_le_pow_left₀ (norm_nonneg _) (stands _ (account_self hA hR c x _) (Φ l) t) 2
+
+end total
+
+/-- **A state without a time that has a given total energy.** Let the system be driven by the energy `-c * A` with a large number `c`, and let `A` have the value `a` in the history. For the whole a value `u` below `a` is given. Then there is a number `ν > 0` near `a - u`, and a state of the whole on which the total energy with `ν` is zero up to `κ`, so that nothing changes. In this state the clocks show their proper times for one common moment, no moment is special, and the `B i` have the values that belong to this moment. -/
+theorem founded {m : ℕ} {I : Type*} [Fintype I] {r : Fin m → ℝ → ℝ} (cr : ∀ j, Continuous (r j)) (r0 : ∀ j t, 0 < r j t) (j₀ : Fin m) {f : I → ℝ → ℝ} (cf : ∀ i, Continuous (f i)) (f0 : ∀ i t, 0 ≤ f i t) {a u : ℝ} (a0 : 0 ≤ a) (room : u < a) {C : ℝ} (C0 : 0 ≤ C) {κ η δ τ : ℝ} (κ0 : 0 < κ) (η0 : 0 < η) (δ0 : 0 < δ) (τ0 : 0 ≤ τ) :
+    ∃ P, 0 < P ∧ ∃ Z, 0 ≤ Z ∧ ∀ᶠ K : ℕ in atTop, ∃ e, 0 < e ∧ ∃ c₁ : ℝ, ∀ (V : Type u) [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V] (W : Motion V) (v : V), ‖v‖ = 1 →
+      ∀ (A : V →L[ℂ] V) (hA : IsSelfAdjoint A) (c : ℝ), c₁ ≤ c → (∀ x, HasDerivAt (fun t => W.go t x) (-Complex.I • (-(c : ℂ) • A x)) 0) →
+      ∀ (R : Fin m → V →L[ℂ] V) (hR : ∀ j, IsSelfAdjoint (R j)) (B : I → V →L[ℂ] V), ‖A‖ ≤ C → (∀ j, ‖R j‖ ≤ C) → (∀ i, ‖B i‖ ≤ C) →
+      (∀ t ∈ Set.Icc 0 Z, ‖A (W.go t v) - (a : ℂ) • W.go t v‖ ≤ e) → (∀ t ∈ Set.Icc 0 Z, ∀ j, ‖R j (W.go t v) - (r j t : ℂ) • W.go t v‖ ≤ e) → (∀ t ∈ Set.Icc 0 Z, ∀ i, ‖B i (W.go t v) - (f i t : ℂ) • W.go t v‖ ≤ e) →
+      ∃ ν, 0 < ν ∧ |ν - (a - u)| ≤ η ∧ ∃ Φ : Whole V m K, ‖Φ‖ = 1 ∧ ∑ l, ‖account A R c (u + ν) (ladder K P l) (Φ l)‖ ^ 2 ≤ κ ^ 2 ∧ (∀ t, ‖(lawful hA hR c (u + ν) K P).go t Φ - Φ‖ ≤ κ * |t|) ∧
+        ∃ moment : (Fin m → Fin K) → ℝ, (∀ d, 0 ≤ moment d) ∧ 1 - η ≤ chance {d | d ∈ Untimed.near K P (fun j => ∫ s in (0 : ℝ)..moment d, r j s) δ} Φ ∧ (∀ t, chance {d | |moment d - t| ≤ τ} Φ ≤ η) ∧
+        ∀ i, ∑ d, ‖B i (dial Φ d) - (f i (moment d) : ℂ) • dial Φ d‖ ^ 2 ≤ η := by
+  let η₂ := min η ((a - u) / 2)
+  have η₂0 : 0 < η₂ := lt_min η0 (by linarith)
+  let η' := min η ((η₂ / 2) ^ 2)
+  have η'0 : 0 < η' := lt_min η0 (by positivity)
+  let g : Option I → ℝ → ℝ := fun o => o.elim (fun _ => a) f
+  obtain ⟨P, P0, Z, Z0, all⟩ := timeless cr r0 j₀ (f := g) (fun o => by cases o with | none => exact continuous_const | some i => exact cf i) (fun o t => by cases o with | none => exact a0 | some i => exact f0 i t) C κ0 η'0 δ0 τ0
+  refine ⟨P, P0, Z, Z0, ?_⟩
+  filter_upwards [all, eventually_gt_atTop 0] with K ⟨e, e0, all⟩ K0
+  let F := ∑ l : Fin m → Fin K, ∑ j, ladder K P l j
+  have ε0 : ∀ (l : Fin m → Fin K) j, 0 ≤ ladder K P l j := fun l j => div_nonneg (mul_nonneg (mul_nonneg zero_le_two Real.pi_pos.le) (Nat.cast_nonneg _)) P0.le
+  have F0 : 0 ≤ F := Finset.sum_nonneg fun l _ => Finset.sum_nonneg fun j _ => ε0 l j
+  refine ⟨e, e0, 1 + 2 * (F * C + κ) / η₂, fun V _ _ _ W v v1 A hA c hc hW R hR B nA nR nB sA sR sB => ?_⟩
+  have q0 : 0 ≤ 2 * (F * C + κ) / η₂ := by positivity
+  have c0 : 0 < c := by linarith
+  have hs : (F * C + κ) / c ≤ η₂ / 2 := by
+    have h : 2 * (F * C + κ) / η₂ ≤ c := by linarith
+    rw [div_le_iff₀ η₂0] at h
+    rw [div_le_iff₀ c0]
+    linarith
+  obtain ⟨Φ, Φ1, st, moment, m0, near, spread, other⟩ := all V W v v1 R hR (fun o : Option I => o.elim A B)
+    (fun o => by cases o with | none => exact nA | some i => exact nB i) sR (fun t ht o => by cases o with | none => exact sA t ht | some i => exact sB t ht i)
+  have sharp : ∑ l, ‖A (Φ l) - (a : ℂ) • Φ l‖ ^ 2 ≤ (η₂ / 2) ^ 2 := by
+    have h : ∑ d, ‖A (dial Φ d) - (a : ℂ) • dial Φ d‖ ^ 2 ≤ η' := other none
+    rw [← miss_level K0, miss_sq]
+    exact h.trans (min_le_right _ _)
+  have hb : ∀ l : Fin m → Fin K, ‖hung R (ladder K P l)‖ ≤ F * C := fun l => by
+    refine (norm_sum_le _ _).trans ((Finset.sum_le_sum fun j _ => ?_).trans ((Finset.sum_mul _ _ _).symm.trans_le (mul_le_mul_of_nonneg_right (Finset.single_le_sum (f := fun l => ∑ j, ladder (m := m) K P l j) (fun l _ => Finset.sum_nonneg fun j _ => ε0 l j) (Finset.mem_univ l)) C0)))
+    rw [norm_smul, Complex.norm_real, Real.norm_of_nonneg (ε0 l j)]
+    exact mul_le_mul_of_nonneg_left (nR j) (ε0 l j)
+  obtain ⟨ν, hν, fixed⟩ := settled W A c0 hW hR u (by positivity : 0 ≤ η₂ / 2) (by positivity : 0 ≤ F * C) hb Φ1 st sharp
+  have hν' : |ν - (a - u)| ≤ η₂ := hν.trans (by linarith)
+  have fixed' : ∑ l, ‖account A R c (u + ν) (ladder K P l) (Φ l)‖ ^ 2 ≤ κ ^ 2 := by
+    refine (Finset.sum_congr rfl fun l _ => ?_).trans_le fixed
+    simp only [account, ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply, ContinuousLinearMap.one_apply]
+  refine ⟨ν, ?_, hν'.trans (min_le_left _ _), Φ, Φ1, fixed', lawful_near hA hR c _ K P κ0.le fixed', moment, m0, ?_, fun t => (spread t).trans (min_le_left _ _), fun i => (other (some i)).trans (min_le_left _ _)⟩
+  · have := (abs_le.mp hν').1
+    have : η₂ ≤ (a - u) / 2 := min_le_right _ _
+    linarith
+  · have : η' ≤ η := min_le_left _ _
+    linarith [near]
+
 #print axioms miss_sq
 #print axioms miss_le
 #print axioms miss_hands
@@ -460,4 +530,7 @@ end law
 #print axioms timeless
 #print axioms settled
 #print axioms stands
+#print axioms account_self
+#print axioms lawful_near
+#print axioms founded
 end Restful
