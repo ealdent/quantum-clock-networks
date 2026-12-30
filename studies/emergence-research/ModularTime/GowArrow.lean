@@ -14,7 +14,7 @@ set_option maxHeartbeats 1200000
 Lifts the exact Fourier identities of `GowKernelSum` to arbitrary complex
 pair-amplitude sequences `x_n, y_n` obeying the `GowdyFrozen` short-interval
 error envelope up to an arbitrary unit-modulus per-mode base phase `c_n`
-(`‖c_n‖ = 1`, e.g. `c_k = X_k(t)²` in Gowdy):
+(`‖c_n‖ = 1`, e.g. `c_k = e^{2 i k (t - s)}` in Gowdy):
 `‖x_n - c_n * u_n‖ ≤ C₁ |δ| / (n+1)`, `‖y_n - c_n * v_n‖ ≤ C₂ |δ| / (n+1)`:
 
 1. **Complex cross-correlation perturbation (`inner_comparison`, `perturbed_ratio_limit`, `perturbed_ratio_limit_phased`):**
@@ -398,6 +398,24 @@ theorem echo_area_recovery {t : ℝ} (ht : 0 < t) :
   · dsimp only [ρ]
     rw [div_lt_one hp]; linarith [pi_pos]
 
+/-- **General `m`-th topological echo area recovery:** for any nonzero echo
+index `m : ℤ` (`m ≠ 0`) with `t + m * π > 0`, from `ρ_m = t / (t + m * π)`,
+`m * π * ρ_m / (1 - ρ_m) = t` identically (whereas applying the `m = 1`
+formula to the `m`-th echo returns `t / m`). -/
+theorem echo_area_recovery_m {t : ℝ} {m : ℤ} (hm : m ≠ 0)
+    (htm : 0 < t + (m : ℝ) * π) :
+    let ρ := t / (t + (m : ℝ) * π)
+    (m : ℝ) * π * ρ / (1 - ρ) = t ∧ π * ρ / (1 - ρ) = t / (m : ℝ) := by
+  intro ρ
+  have hmR : (m : ℝ) ≠ 0 := Int.cast_ne_zero.mpr hm
+  have h1 : 1 - t / (t + (m : ℝ) * π) = (m : ℝ) * π / (t + (m : ℝ) * π) := by
+    field_simp [htm.ne']; ring
+  constructor
+  · dsimp only [ρ]; rw [h1]; field_simp [hmR, pi_pos.ne', htm.ne']
+  · dsimp only [ρ]; rw [h1]
+    have htm' : t + π * (m : ℝ) ≠ 0 := by linarith
+    field_simp [hmR, pi_pos.ne', htm.ne', htm']
+
 /-- **Direction of area change from the sign of `1 - ρ_{±1}`:**
 forward echo (`+π`) satisfies `ρ < 1`, whereas backward echo (`-π`, for `t > π`)
 satisfies `ρ > 1`. -/
@@ -717,8 +735,8 @@ theorem perturbed_ratio_limit {t c_t C₁ C₂ : ℝ} {L : ℂ} {f : Filter ℝ}
   rw [div_div_div_cancel_right₀ habs]
 
 /-- **Common per-mode phase invariance for perturbed correlation ratios:**
-exact Gowdy pair amplitudes carry a mode-dependent unit base phase
-`c n = X_n(t)²` (`‖c n‖ = 1`) dropped by `shiftedAmp`. Because
+exact Gowdy pair amplitudes carry the mode-dependent unit base phase
+`c n = e^{2 i (n + 1) (t - s)}` (`‖c n‖ = 1`) dropped by `shiftedAmp`. Because
 `star (c n * a) * (c n * b) = star a * b`, any perturbed sequences `x δ, y δ`
 matching `c n * shiftedAmp t 0 δ n` and `c n * shiftedAmp t (τ δ) δ n` within
 the `GowdyFrozen` envelope `cap C δ n` share the exact same correlation-ratio
