@@ -110,7 +110,7 @@ theorem far_re (R : ℝ) : (far R).1.re = |R| + 1 := Complex.ofReal_re _
 
 theorem far_half (R : ℝ) : 1 / 2 < (far R).1.re := by rw [far_re]; linarith [abs_nonneg R]
 
-theorem word_still (w : Word Place) : Smooth fun _ => word w := by
+theorem word_still (w : Word Place) : Smooth fun _ : ℝ => word w := by
   induction w with
   | nil => exact Smooth.bare
   | cons l r ih =>

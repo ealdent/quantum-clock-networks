@@ -459,6 +459,17 @@ EXPECTED = {
     "polarized/Nothing.lean": 16,
     "polarized/Arcs.lean": 9,
     "polarized/Glow.lean": 15,
+    "polarized/Strip.lean": 3,
+    "polarized/Trains.lean": 15,
+    "polarized/Cluster.lean": 12,
+    "polarized/Plans.lean": 27,
+    "polarized/Carry.lean": 18,
+    "polarized/Silent.lean": 10,
+    "polarized/Handing.lean": 8,
+    "polarized/Presses.lean": 11,
+    "polarized/Vacant.lean": 11,
+    "polarized/Twosided.lean": 8,
+    "polarized/Everytime.lean": 10,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -840,6 +851,17 @@ IMPORTS = {
     "polarized/Nothing.lean": ("polarized/Crest.lean",),
     "polarized/Arcs.lean": ("polarized/Ends.lean",),
     "polarized/Glow.lean": ("polarized/Outwards.lean", "polarized/Arcs.lean"),
+    "polarized/Strip.lean": ("polarized/Ends.lean",),
+    "polarized/Trains.lean": ("polarized/Ends.lean",),
+    "polarized/Cluster.lean": ("polarized/Crest.lean",),
+    "polarized/Plans.lean": ("polarized/Strip.lean", "polarized/Trains.lean"),
+    "polarized/Carry.lean": ("polarized/Conjugate.lean", "polarized/Trains.lean"),
+    "polarized/Silent.lean": ("polarized/Cluster.lean", "polarized/Plans.lean", "polarized/Carry.lean", "polarized/Deficit.lean"),
+    "polarized/Handing.lean": ("polarized/Pulse.lean",),
+    "polarized/Presses.lean": ("polarized/Handing.lean", "polarized/Trains.lean"),
+    "polarized/Vacant.lean": ("polarized/Silent.lean", "polarized/Handing.lean"),
+    "polarized/Twosided.lean": ("polarized/Presses.lean", "polarized/Carry.lean"),
+    "polarized/Everytime.lean": ("polarized/Vacant.lean", "polarized/Twosided.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

@@ -18,6 +18,12 @@ The formula printed in their letter of 1997 has s^2 in the place of s^2 - 1.
    is 1/(2e-1) for the rate of a watch and 2e/(4e^2-1) for the twist.
 10. Products of the first entry of the metric at several instants, applied to empty space, are waves of the first kind
    at these instants with a number in front. What other waves see of them is a product of simple factors.
+11. How the metric passes a wave: M^{ab} T+^{cd} = s/(s^2-1) [(s-1) T+^{cd} M^{ab} + T+^{ad} M^{cb} + T+^{bd} M^{ac}],
+   with s = z + i w. So a product at several instants sees waves by one rule for each instant. The rule turned over
+   to the other side of the plane, z to -z, is the rule for the opposite order.
+12. Products of the metric at two instants, with a damping after each, between states with waves. Their matrix
+   elements follow from the mean values in empty space and from the rule of 11, if the waves on the left are carried
+   through the product and appear on the other side of the plane.
 """
 from fractions import Fraction as F
 from itertools import product
@@ -287,4 +293,96 @@ for _ in range(4):
                 want = want * (z + C(0, t)) * (z + C(d, t)).inv()
         assert meet(((zs[0], 0, a), (zs[1], 0, b), (zs[2], 1, 1)), {line: C(1)}) == (want if a == b == 0 else 0)
 print("the watch at three instants: 4 cases")
+
+
+# 11. how the metric passes a wave
+def words(k):
+    return tuple((point(F(2)), *random.choices(B, k=2)) for _ in range(k))
+
+
+for _ in range(30):
+    v, u = {words(random.randint(0, 2)): C(1)}, {words(random.randint(0, 1)): C(1)}
+    (z, p, q), w, a, b = words(1)[0], F(random.randint(-9, 9), 4), random.choice(B), random.choice(B)
+    s = z + C(0, w)
+    k = s * (s * s - 1).inv()
+
+    def moved(e, f, g, h):
+        return metric(w, g, h, wipe(e, f, z.bar(), v), u)
+
+    assert metric(w, a, b, v, put(z, p, q, u)) == k * ((s - 1) * moved(p, q, a, b) + moved(a, q, p, b) + moved(b, q, a, p))
+
+
+def rows(n):
+    return list(product(product(B, B), repeat=n))
+
+
+def site(j, s, p, q, V):
+    k, out = s * (s * s - 1).inv(), {}
+    for r in V:
+        (a, b), value = r[j], (s - 1) * V[r] if p == q else C(0)
+        if a == q:
+            value = value + V[r[:j] + ((p, b),) + r[j + 1:]]
+        if b == q:
+            value = value + V[r[:j] + ((a, p),) + r[j + 1:]]
+        out[r] = k * value
+    return out
+
+
+def chain(order, z, clock, p, q, V):
+    if not order:
+        return V if p == q else {r: C(0) for r in V}
+    parts = [site(order[0], z + clock[order[0]], p, m, chain(order[1:], z, clock, m, q, V)) for m in B]
+    return {r: parts[0][r] + parts[1][r] for r in V}
+
+
+def look(order, clock, V, script):
+    if not script:
+        return V
+    (z, p, q), rest = script[0], script[1:]
+    return chain(order, z, clock, p, q, look(order, clock, V, rest))
+
+
+def sign(*directions):
+    return (-1) ** sum(directions)
+
+
+for n, k, cases in ((1, 3, 6), (2, 2, 6), (3, 1, 2)):
+    for _ in range(cases):
+        clock = [C(0, F(random.randint(-9, 9), 4)) for _ in range(n)]
+        V = {r: C(random.randint(-3, 3), random.randint(-3, 3)) for r in rows(n)}
+        script, order = words(k), random.sample(range(n), n)
+        over = tuple((-z.bar(), 1 - q, 1 - p) for z, p, q in script)
+        here, there = look(order, clock, V, script), look(order[::-1], clock, {r: V[r].bar() for r in V}, over)
+        assert all(here[r] == sign(*(d for l in script for d in l[1:])) * there[r].bar() for r in V)
+print("how the metric passes waves: 30 cases; the mirror: 14 cases")
+
+
+# 12. damped products between waves
+def shift(r, state):
+    return {tuple((z + r, a, b) for z, a, b in w): v for w, v in state.items()}
+
+
+def runs(dampings, ts, row, state):
+    for r, t, (a, b) in zip(dampings, ts, row):
+        state = shift(r, act(-t, a, b, state))
+    return state
+
+
+def element(f, v, state):
+    if not v:
+        return sum((k * f(w) for w, k in state.items()), C(0))
+    (y, p, q), rest = v[0], v[1:]
+    return sum((sign(p, m) * element(lambda w, m=m: f(((-y.bar(), 1 - m, 1 - p),) + w), rest, wipe(m, q, y.bar(), state)) for m in B), C(0))
+
+
+for left, right in ((0, 1), (1, 0), (1, 1), (1, 1), (2, 1)):
+    dampings, ts = [F(random.randint(8, 20), 7) for _ in range(2)], [F(random.randint(-9, 9), 4) for _ in range(2)]
+    clock = [C(0, ts[0]), C(dampings[0], ts[1])]
+    V = {r: inner(empty, runs(dampings, ts, r, empty)) for r in rows(2)}
+    v, u = words(left), words(right)
+    for row in random.sample(rows(2), 4):
+        direct = inner({v: C(1)}, runs(dampings, ts, row, {u: C(1)}))
+        carried = tuple((z + sum(dampings), a, b) for z, a, b in v)
+        assert direct == element(lambda w: look([0, 1], clock, V, w)[row], carried, {u: C(1)})
+print("products of the metric between waves: 20 cases")
 print("all checks passed")

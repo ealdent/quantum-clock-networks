@@ -6,15 +6,17 @@ open Swaps Mirror Weave Entries Conjugate Reduced
 open scoped ComplexConjugate
 open Filter Topology
 
-/-- States that depend continuously on a number. -/
-inductive Smooth : (ℝ → Acts) → Prop
-  | bare : Smooth fun _ => bare
-  | put {z : ℝ → Right} (hz : Continuous z) (c d : Bool) {s : ℝ → Acts} : Smooth s → Smooth fun t => put ((z t, c), d) (s t)
-  | zero : Smooth fun _ => 0
-  | add {r s : ℝ → Acts} : Smooth r → Smooth s → Smooth fun t => r t + s t
-  | smul {k : ℝ → ℂ} (hk : Continuous k) {s : ℝ → Acts} : Smooth s → Smooth fun t => k t • s t
+variable {X : Type*} [TopologicalSpace X]
 
-theorem Smooth.wipe {s : ℝ → Acts} (h : Smooth s) : ∀ (a b : Bool) {y : ℝ → Right}, Continuous y → Smooth fun t => Entries.wipe a b (y t).1 (s t) := by
+/-- States that depend continuously on a number, or on a point of any space. -/
+inductive Smooth : (X → Acts) → Prop
+  | bare : Smooth fun _ => bare
+  | put {z : X → Right} (hz : Continuous z) (c d : Bool) {s : X → Acts} : Smooth s → Smooth fun t => put ((z t, c), d) (s t)
+  | zero : Smooth fun _ => 0
+  | add {r s : X → Acts} : Smooth r → Smooth s → Smooth fun t => r t + s t
+  | smul {k : X → ℂ} (hk : Continuous k) {s : X → Acts} : Smooth s → Smooth fun t => k t • s t
+
+theorem Smooth.wipe {s : X → Acts} (h : Smooth s) : ∀ (a b : Bool) {y : X → Right}, Continuous y → Smooth fun t => Entries.wipe a b (y t).1 (s t) := by
   induction h with
   | bare =>
     intro a b y _
@@ -38,7 +40,7 @@ theorem Smooth.wipe {s : ℝ → Acts} (h : Smooth s) : ∀ (a b : Bool) {y : �
   | add _ _ h h' => intro a b y hy; simp only [map_add]; exact (h a b hy).add (h' a b hy)
   | smul hk _ h => intro a b y hy; simp only [map_smul]; exact (h a b hy).smul hk
 
-theorem Smooth.close {s : ℝ → Acts} (h : Smooth s) : Continuous fun t => Entries.close (s t) := by
+theorem Smooth.close {s : X → Acts} (h : Smooth s) : Continuous fun t => Entries.close (s t) := by
   induction h with
   | bare => exact continuous_const
   | put _ c d _ ih =>
@@ -51,7 +53,7 @@ theorem Smooth.close {s : ℝ → Acts} (h : Smooth s) : Continuous fun t => Ent
   | smul hk _ h => simpa only [map_smul, smul_eq_mul] using hk.mul h
 
 /-- **The overlap depends continuously on the points.** -/
-theorem Smooth.meet {r : ℝ → Acts} (h : Smooth r) : ∀ {s : ℝ → Acts}, Smooth s → Continuous fun t => Entries.meet (r t) (s t) := by
+theorem Smooth.meet {r : X → Acts} (h : Smooth r) : ∀ {s : X → Acts}, Smooth s → Continuous fun t => Entries.meet (r t) (s t) := by
   induction h with
   | bare => intro s hs; simpa only [meet_bare] using hs.close
   | put hz c d _ ih => intro s hs; simpa only [meet_put] using ih (hs.wipe c d hz)
@@ -92,7 +94,7 @@ theorem nudge_smooth (w : Word Place) : Smooth fun t => word (nudge t w) := by
 
 theorem bar_continuous : Continuous Right.bar := Continuous.subtype_mk (Complex.continuous_conj.comp continuous_subtype_val) _
 
-theorem Smooth.bar {s : ℝ → Acts} (h : Smooth s) : Smooth fun t => Mirror.bar facing (s t) := by
+theorem Smooth.bar {s : X → Acts} (h : Smooth s) : Smooth fun t => Mirror.bar facing (s t) := by
   induction h with
   | bare => simp only [bar_empty]; exact Smooth.bare
   | put hz c d _ ih => simp only [bar_put, facing]; exact ih.put (bar_continuous.comp hz) c d
