@@ -1894,6 +1894,19 @@ EXPECTED = {
     "gravity/OscillatorMixSupport.lean": 4,
     "gravity/OscillatorMixSign.lean": 3,
     "gravity/OscillatorMix.lean": 4,
+    "gravity/GravOrderedEmpirical.lean": 1,
+    "gravity/GravOrderedVariance.lean": 3,
+    "gravity/GravOrderedSection.lean": 2,
+    "gravity/GravOrderedPositive.lean": 2,
+    "gravity/GravOrderedReal.lean": 2,
+    "gravity/GravOrderedExtension.lean": 1,
+    "gravity/GravOrderedCut.lean": 2,
+    "gravity/GravOrderedMeasure.lean": 1,
+    "gravity/GravOrderedMoments.lean": 2,
+    "gravity/GravOrderedStates.lean": 5,
+    "gravity/GravOrderedSupport.lean": 2,
+    "gravity/GravOrderedExposed.lean": 1,
+    "gravity/GravOrderedExtreme.lean": 3,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -3692,6 +3705,19 @@ IMPORTS = {
     "gravity/OscillatorMixSupport.lean": ("gravity/OscillatorMixTangent.lean",),
     "gravity/OscillatorMixSign.lean": ("gravity/OscillatorMixSupport.lean",),
     "gravity/OscillatorMix.lean": ("gravity/OscillatorMixSign.lean",),
+    "gravity/GravOrderedEmpirical.lean": ("gravity/GravStationaryStates.lean",),
+    "gravity/GravOrderedVariance.lean": ("gravity/GravOrderedEmpirical.lean",),
+    "gravity/GravOrderedSection.lean": ("gravity/GravOrderedVariance.lean",),
+    "gravity/GravOrderedPositive.lean": ("gravity/GravOrderedSection.lean",),
+    "gravity/GravOrderedReal.lean": ("gravity/GravOrderedPositive.lean",),
+    "gravity/GravOrderedExtension.lean": ("gravity/GravOrderedReal.lean",),
+    "gravity/GravOrderedCut.lean": ("gravity/GravOrderedExtension.lean",),
+    "gravity/GravOrderedMeasure.lean": ("gravity/GravOrderedCut.lean",),
+    "gravity/GravOrderedMoments.lean": ("gravity/GravOrderedMeasure.lean",),
+    "gravity/GravOrderedStates.lean": ("gravity/GravOrderedMoments.lean",),
+    "gravity/GravOrderedSupport.lean": ("gravity/GravOrderedStates.lean",),
+    "gravity/GravOrderedExposed.lean": ("gravity/GravOrderedSupport.lean",),
+    "gravity/GravOrderedExtreme.lean": ("gravity/GravOrderedExposed.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
