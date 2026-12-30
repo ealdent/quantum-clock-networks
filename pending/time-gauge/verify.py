@@ -1558,6 +1558,20 @@ EXPECTED = {
     "gravity/ShearSingular.lean": 6,
     "gravity/ShearCovariantSpace.lean": 6,
     "gravity/ShearCovariant.lean": 5,
+    "gravity/GravStationaryBase.lean": 4,
+    "gravity/GravStationaryLimit.lean": 4,
+    "gravity/GravStationarySurface.lean": 6,
+    "gravity/GravStationarySpatial.lean": 4,
+    "gravity/GravStationaryNormal.lean": 6,
+    "gravity/GravStationaryPhysical.lean": 6,
+    "gravity/GravStationaryPolynomial.lean": 6,
+    "gravity/GravStationaryFactor.lean": 7,
+    "gravity/GravStationaryQuotient.lean": 6,
+    "gravity/GravStationaryStates.lean": 6,
+    "gravity/GravStationarySeparation.lean": 3,
+    "gravity/InverseNullGeometry.lean": 2,
+    "gravity/InverseNullOrder.lean": 6,
+    "gravity/InverseNull.lean": 6,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -3022,6 +3036,20 @@ IMPORTS = {
     "gravity/ShearSingular.lean": ("gravity/ShearResponse.lean",),
     "gravity/ShearCovariantSpace.lean": ("gravity/ShearCovariantOrbit.lean", "gravity/ShearSingular.lean"),
     "gravity/ShearCovariant.lean": ("gravity/ShearCovariantSpace.lean",),
+    "gravity/GravStationaryBase.lean": ("gravity/HalfStationarySeparation.lean", "gravity/ChernDerivative.lean"),
+    "gravity/GravStationaryLimit.lean": ("gravity/GravStationaryBase.lean", "gravity/ChernNormSegment.lean"),
+    "gravity/GravStationarySurface.lean": ("gravity/GravStationaryLimit.lean",),
+    "gravity/GravStationarySpatial.lean": ("gravity/GravStationarySurface.lean",),
+    "gravity/GravStationaryNormal.lean": ("gravity/GravStationarySpatial.lean",),
+    "gravity/GravStationaryPhysical.lean": ("gravity/GravStationaryNormal.lean",),
+    "gravity/GravStationaryPolynomial.lean": ("gravity/GravStationaryPhysical.lean",),
+    "gravity/GravStationaryFactor.lean": ("gravity/GravStationaryPolynomial.lean",),
+    "gravity/GravStationaryQuotient.lean": ("gravity/GravStationaryFactor.lean",),
+    "gravity/GravStationaryStates.lean": ("gravity/GravStationaryQuotient.lean",),
+    "gravity/GravStationarySeparation.lean": ("gravity/GravStationaryStates.lean",),
+    "gravity/InverseNullGeometry.lean": ("gravity/HalfPure.lean", "gravity/KernelTraceMean.lean", "gravity/WeightOrderGeometry.lean", "gravity/WeightOrderQuotient.lean"),
+    "gravity/InverseNullOrder.lean": ("gravity/InverseNullGeometry.lean",),
+    "gravity/InverseNull.lean": ("gravity/InverseNullOrder.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
