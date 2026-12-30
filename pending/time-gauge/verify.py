@@ -577,6 +577,16 @@ EXPECTED = {
     "polarized/Told.lean": 5,
     "polarized/Forever.lean": 15,
     "polarized/Roused.lean": 11,
+    "accord/Accord.lean": 31,
+    "accord/Instants.lean": 25,
+    "accord/OneTime.lean": 18,
+    "accord/Asked.lean": 11,
+    "accord/Mostly.lean": 8,
+    "accord/Thermal.lean": 6,
+    "accord/Forced.lean": 6,
+    "accord/Recorded.lean": 7,
+    "accord/EachWeight.lean": 16,
+    "accord/Dicke.lean": 22,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1069,6 +1079,14 @@ IMPORTS = {
     "polarized/Told.lean": ("polarized/Standing.lean",),
     "polarized/Forever.lean": ("polarized/Ringed.lean",),
     "polarized/Roused.lean": ("polarized/Forever.lean", "polarized/Weighty.lean"),
+    "accord/OneTime.lean": ("accord/Accord.lean", "accord/Instants.lean"),
+    "accord/Asked.lean": ("accord/OneTime.lean",),
+    "accord/Mostly.lean": ("accord/Accord.lean",),
+    "accord/Thermal.lean": ("accord/Accord.lean",),
+    "accord/Forced.lean": ("accord/OneTime.lean",),
+    "accord/Recorded.lean": ("accord/Accord.lean",),
+    "accord/EachWeight.lean": ("accord/OneTime.lean", "accord/Recorded.lean"),
+    "accord/Dicke.lean": ("accord/OneTime.lean", "accord/Mostly.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
