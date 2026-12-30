@@ -1513,6 +1513,20 @@ EXPECTED = {
     "gravity/TwoSymmetry.lean": 6,
     "gravity/TwoQuotient.lean": 5,
     "gravity/ReciprocalEscape.lean": 5,
+    "gravity/VolumeLawBoost.lean": 5,
+    "gravity/VolumeLawGauge.lean": 6,
+    "gravity/VolumeLawBound.lean": 4,
+    "gravity/VolumeLawState.lean": 4,
+    "gravity/VolumeLawProbability.lean": 5,
+    "gravity/VolumeLawIntegrate.lean": 3,
+    "gravity/VolumeLawMetric.lean": 5,
+    "gravity/VolumeLawADM.lean": 6,
+    "gravity/VolumeLawConcentrate.lean": 3,
+    "gravity/VolumeLawCylinders.lean": 5,
+    "gravity/VolumeLawSharp.lean": 4,
+    "gravity/VolumeLawWords.lean": 4,
+    "gravity/VolumeLawOrbit.lean": 3,
+    "gravity/VolumeLawFinite.lean": 6,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -2932,6 +2946,20 @@ IMPORTS = {
     "gravity/TwoSymmetry.lean": ("gravity/TwoPhysical.lean",),
     "gravity/TwoQuotient.lean": ("gravity/TwoPhysical.lean",),
     "gravity/ReciprocalEscape.lean": ("gravity/ReciprocalFloor.lean", "gravity/ForcedMeasureBase.lean", "gravity/WeightOrderGeometry.lean"),
+    "gravity/VolumeLawBoost.lean": ("gravity/PeriodicSpace.lean",),
+    "gravity/VolumeLawGauge.lean": ("gravity/VolumeLawBoost.lean",),
+    "gravity/VolumeLawBound.lean": ("gravity/VolumeLawGauge.lean",),
+    "gravity/VolumeLawState.lean": ("gravity/VolumeLawBound.lean",),
+    "gravity/VolumeLawProbability.lean": ("gravity/VolumeLawState.lean",),
+    "gravity/VolumeLawIntegrate.lean": ("gravity/VolumeLawGauge.lean",),
+    "gravity/VolumeLawMetric.lean": ("gravity/VolumeLawIntegrate.lean", "gravity/ADMVolume.lean"),
+    "gravity/VolumeLawADM.lean": ("gravity/VolumeLawProbability.lean", "gravity/VolumeLawMetric.lean", "gravity/VariationCell.lean"),
+    "gravity/VolumeLawConcentrate.lean": ("gravity/VolumeLawADM.lean",),
+    "gravity/VolumeLawCylinders.lean": ("gravity/VolumeLawADM.lean",),
+    "gravity/VolumeLawSharp.lean": ("gravity/VolumeLawConcentrate.lean", "gravity/VolumeLawCylinders.lean"),
+    "gravity/VolumeLawWords.lean": ("gravity/VolumeLawCylinders.lean",),
+    "gravity/VolumeLawOrbit.lean": ("gravity/VolumeLawWords.lean",),
+    "gravity/VolumeLawFinite.lean": ("gravity/VolumeLawSharp.lean", "gravity/VolumeLawOrbit.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
