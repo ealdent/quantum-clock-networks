@@ -18,10 +18,10 @@ theorem lapse_ultra (N : R) : Ultralocal (lapse N) := factor_density.lapse_ultra
 theorem whole_ultra (N : R) : Ultralocal (region.constant N * metric.w) :=
   reciprocal_density.lapse_ultra N
 
-def Positive (F : L) := ∀ z x, 0 < eval x (region.read z F)
+def DensityPositive (F : L) := ∀ z x, 0 < eval x (region.read z F)
 
-theorem DensityFactor.sqrt {F : L} {r : ℝ} (h : DensityFactor F r) (p : Positive F) :
-    ∃ B : L, DensityFactor B (r/2) ∧ Positive B ∧ B^2 = F := by
+theorem DensityFactor.sqrt {F : L} {r : ℝ} (h : DensityFactor F r) (p : DensityPositive F) :
+    ∃ B : L, DensityFactor B (r/2) ∧ DensityPositive B ∧ B^2 = F := by
   refine ⟨F * region.invRoot F p, ?_, ?_, ?_⟩
   · rw [show r/2 = r + -r/2 by ring]
     exact h.mul (h.invRoot p)
@@ -35,9 +35,9 @@ theorem DensityFactor.sqrt {F : L} {r : ℝ} (h : DensityFactor F r) (p : Positi
     rw [map_pow,map_mul,map_pow,map_mul,Region.read_root,Density.root_eval (p z),
       mul_pow,inv_pow,Real.sq_sqrt (p z x).le,pow_two,mul_assoc,mul_inv_cancel₀ (p z x).ne',mul_one]
 
-theorem DensityFactor.dyadic {F : L} {r : ℝ} (h : DensityFactor F r) (p : Positive F)
+theorem DensityFactor.dyadic {F : L} {r : ℝ} (h : DensityFactor F r) (p : DensityPositive F)
     (k n : ℕ) :
-    ∃ B : L, DensityFactor B (k*r / 2^n) ∧ Positive B ∧ B^(2^n:ℕ) = F^k := by
+    ∃ B : L, DensityFactor B (k*r / 2^n) ∧ DensityPositive B ∧ B^(2^n:ℕ) = F^k := by
   induction n with
   | zero =>
     refine ⟨F^k,by rw [pow_zero,div_one]; exact h.pow k,?_,by rw [pow_zero,pow_one]⟩
@@ -53,16 +53,16 @@ theorem DensityFactor.dyadic {F : L} {r : ℝ} (h : DensityFactor F r) (p : Posi
     · rw [pow_succ',pow_mul,eb,eg]
 
 theorem dyadic_lapse (k n : ℕ) :
-    ∃ F : L, DensityFactor F ((k:ℝ) / 2^n) ∧ Positive F ∧ F^(2^n:ℕ) = metric.w^k := by
-  have p : Positive metric.w := by
+    ∃ F : L, DensityFactor F ((k:ℝ) / 2^n) ∧ DensityPositive F ∧ F^(2^n:ℕ) = metric.w^k := by
+  have p : DensityPositive metric.w := by
     intro z x
     rw [← factor_sq,map_pow,map_pow]
     exact pow_pos (factor_pos z x) 2
   simpa only [mul_one] using reciprocal_density.dyadic p k n
 
 theorem dyadic_negative (k n : ℕ) :
-    ∃ F : L, DensityFactor F (-(k:ℝ) / 2^n) ∧ Positive F ∧ F^(2^n:ℕ) = metric.v^k := by
-  have p : Positive metric.v := by
+    ∃ F : L, DensityFactor F (-(k:ℝ) / 2^n) ∧ DensityPositive F ∧ F^(2^n:ℕ) = metric.v^k := by
+  have p : DensityPositive metric.v := by
     intro z x
     rw [read_v]
     exact g_positive z x
