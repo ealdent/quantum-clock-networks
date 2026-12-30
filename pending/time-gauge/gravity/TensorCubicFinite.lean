@@ -56,18 +56,23 @@ theorem part_continuous (h : Continuous f) (hc : c ≠ 0) (g : Ordered e) :
 def finite (e : Catalog) (s t c u : ℝ) (f : ℝ → ℂ) (K : Finset Site) :=
   ∫ r in s..t, integrand e c u f K r
 
-theorem finite_sum (h : Bump s t f) (hc : c ≠ 0) (K : Finset Site) :
+theorem continuous_sum (h : Continuous f) (hc : c ≠ 0) (K : Finset Site) :
     finite e s t c u f K =
       ∑ g ∈ Collinear.cutoff e K, Burst.term e c u (data e s t c f) g := by
   unfold finite
   simp_rw [integrand_eq]
   rw [intervalIntegral.integral_finset_sum (fun g _ =>
-    (part_continuous e u h.regular.continuous hc g).intervalIntegrable _ _)]
+    (part_continuous e u h hc g).intervalIntegrable _ _)]
   apply Finset.sum_congr rfl
   intro g _
   unfold part
-  rw [intervalIntegral.integral_smul_const,integrated_source h hc]
+  rw [intervalIntegral.integral_smul_const,continuous_source h hc]
   rfl
+
+theorem finite_sum (h : Bump s t f) (hc : c ≠ 0) (K : Finset Site) :
+    finite e s t c u f K =
+      ∑ g ∈ Collinear.cutoff e K, Burst.term e c u (data e s t c f) g :=
+  continuous_sum e u h.regular.continuous hc K
 
 #print axioms integrand_eq
 #print axioms finite_sum

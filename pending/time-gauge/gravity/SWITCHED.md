@@ -50,3 +50,5 @@ Indeed for \(S>2+4M\) one has \(X>S/2\). Otherwise a direct integral bound suffi
 Although \(f_n\to1\) at every interior point, \(\|\Xi(f_n;u)\|\to\infty\). This holds on every nondegenerate interval. The norm concerns the first derivative in coupling. It is not a transition probability, and no convergence of a perturbation series in coupling follows.
 
 [Recovering a temporal profile](TENSOR-TIMING.md) asks what information remains in the finite response.
+
+[Endpoint data](ENDPOINTS.md) treats every smooth profile and proves the sharp criterion for finite partial responses. [The vacuum phase](EinsteinLoop.md) tests the time-ordered second-order coefficient.

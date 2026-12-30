@@ -21,11 +21,12 @@ namespace Window
 open scoped ContDiff
 variable {s t : ℝ} {f : ℝ → ℂ}
 
-theorem Bump.integral (h : Bump s t f) (hc : c ≠ 0) (T : Triple) :
+theorem regular_integral (h : Continuous f) (hc : c ≠ 0) (T : Triple) :
     (∫ r in s..t, Window.raise c f r * product T c r) = contribution s t c f T := by
   let v (j : ℕ) (r : ℝ) := Window.stencil c j f r * oscillation c T.sum r
   have vi (j : ℕ) : IntervalIntegrable (v j) MeasureTheory.volume s t :=
-    (((h.stencil hc j).regular.continuous).mul (oscillation_cont c T.sum)).intervalIntegrable _ _
+    (((h.mul (size_smooth c).continuous).mul ((path_smooth hc).continuous.pow j)).mul
+      (oscillation_cont c T.sum)).intervalIntegrable _ _
   have a := vi 0
   have b := (vi 1).const_mul (T.sum:ℂ)
   have u := (vi 2).const_mul (T.pairs:ℂ)
@@ -36,17 +37,25 @@ theorem Bump.integral (h : Bump s t f) (hc : c ≠ 0) (T : Triple) :
     intervalIntegral.integral_const_mul,intervalIntegral.integral_const_mul]
   rfl
 
+theorem Bump.integral (h : Bump s t f) (hc : c ≠ 0) (T : Triple) :
+    (∫ r in s..t, Window.raise c f r * product T c r) = contribution s t c f T :=
+  regular_integral h.regular.continuous hc T
+
 def transition (s t c : ℝ) (f : ℝ → ℂ) (g : Triad) :=
   Complex.I * V g * multiplier c (frequencies g) * contribution s t c f (frequencies g)
 
-theorem integrated_source (h : Bump s t f) (hc : c ≠ 0) (g : Triad) (e : Catalog) :
+theorem continuous_source (h : Continuous f) (hc : c ≠ 0) (g : Triad) (e : Catalog) :
     (∫ r in s..t, f r * sourceRate g e c r) = transition s t c f g := by
-  rw [transition,← h.integral hc,← intervalIntegral.integral_const_mul]
+  rw [transition,← regular_integral h hc,← intervalIntegral.integral_const_mul]
   apply intervalIntegral.integral_congr
   intro r _
   dsimp only [Window.raise]
   rw [sourceRate_eq _ _ hc]
   ring
+
+theorem integrated_source (h : Bump s t f) (hc : c ≠ 0) (g : Triad) (e : Catalog) :
+    (∫ r in s..t, f r * sourceRate g e c r) = transition s t c f g :=
+  continuous_source h.regular.continuous hc g e
 
 #print axioms Bump.integral
 #print axioms integrated_source
