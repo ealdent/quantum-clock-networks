@@ -232,7 +232,7 @@ The following are written arguments or calculations only.
 python3 verify.py
 ```
 
-This needs Lean 4.24.0 on `PATH`, or `LEAN` set to its executable, and the compiled Mathlib from `papers/cycle-obstruction/formal`. It compiles every Lean file with `--trust=0 -DwarningAsError=true`, rejects any axiom outside `propext`, `Classical.choice` and `Quot.sound`, and runs the forty-four scripts. The last run is in [verification.txt](verification.txt).
+This needs Lean 4.24.0 on `PATH`, or `LEAN` set to its executable, and the compiled Mathlib from `papers/cycle-obstruction/formal`. It compiles every Lean file with `--trust=0 -DwarningAsError=true`, rejects any axiom outside `propext`, `Classical.choice` and `Quot.sound`, and runs the forty-six scripts. The last run is in [verification.txt](verification.txt).
 
 | Folder | Contents |
 |---|---|
