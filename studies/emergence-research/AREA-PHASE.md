@@ -5,19 +5,19 @@
 Here we close **both** halves of the phase diagram:
 
 1. **Exact dynamical ceiling / time-locking at $p=5$:** The domain $\mathcal D_p(s)=\{\psi:\sum_{k\ge1}k^p e_k(s)<\infty\}$ is dynamically invariant ($\mathcal D_p(s)=\mathcal D_p(t)$) for **every** $p<5$, and **pairwise disjoint** ($\mathcal D_p(s)\cap\mathcal D_p(t)=\emptyset$ for every $s\ne t$) for **every** $p\ge5$. No physical state — pure, mixed, entangled, or non-Gaussian — can be $k^5$-regular relative to the instantaneous oscillator at two distinct cosmic areas.
-2. **Exact finite-$N$ minimax area-recovery rate for $p\in[3,5)$:** Imposing an explicit numerical budget $\sum_{k=1}^N k^p e_k(t)\le E$ resolves the nowhere-continuity obstruction of [AREA.md](AREA.md) with matching upper and lower bounds:
+2. **Exact finite-$N$ minimax area-recovery rate for $p\in[3,5)$ on the calibrated scaled algebra:** Restricting to observables on the **calibrated scaled oscillator algebra** $(X_k, P_k) = (\sqrt{kt}\,q_k, p_k/\sqrt{kt})$ for modes $1\dots N$, over any bounded-below area domain $t\ge t_0>0$ at fixed budget $E>0$ ($\sum_{k=1}^N k^p e_k(t)\le E$) and $N\ge N_0(E, t_0)$, resolves the nowhere-continuity obstruction of [AREA.md](AREA.md) with matching upper and lower bounds:
 $$
-  \epsilon_N^*(p,E) = \Theta\!\left(\sqrt{\frac{E}{W_N(p)}}\right),
-  \qquad W_N(p):=\sum_{k=1}^N k^{p-4},                                    \tag{1}
+  \epsilon_N^*(p,E; t_0) = \Theta\!\left(\sqrt{\frac{E}{W_N(p)}}\right),
+  \qquad W_N(p):=\sum_{k=1}^N k^{p-4}, \qquad 3\le p<5,                   \tag{1}
 $$
-giving a **logarithmically slow** critical rate $\Theta(\sqrt{E/\ln N})$ at $p=3$ and a **polynomial** rate $\Theta(\sqrt{E/N^{p-3}})$ for $3<p<5$ (including parametric $1/\sqrt{N}$ scaling at $p=4$).
+giving a **logarithmically slow** critical rate $\Theta(\sqrt{E/\ln N})$ at $p=3$ and a **polynomial** rate $\Theta(\sqrt{E/N^{p-3}})$ for $3<p<5$ (including parametric $1/\sqrt{N}$ scaling at $p=4$). *(The scaled-algebra restriction is essential: on unscaled raw coordinates $q_k$, the two adversarial states in §2 have different variances and can already be separated to relative error $O(\sqrt{E/N^p})$, matching the caveat in [AREA.md](AREA.md).)*
 
-| Exponent $p$ | Domain $\mathcal D_p(t)$ | Area identifiable? | Minimax error $\|\widehat{t^{-2}}_N-t^{-2}\|$ (budget $E$) | Distinguished slice? |
-|---|---|---|---|---|
-| $p<3$ | Time-independent | **No** | $\Theta(\sqrt{E})$ (no convergence) | No |
-| $p=3$ | Time-independent | **Yes** (critical) | **$\Theta(\sqrt{E/\ln N})$** | No |
-| $3<p<5$ | Time-independent | **Yes** (supercritical) | **$\Theta(\sqrt{E/N^{p-3}})$** | No |
-| $p\ge5$ | **Pairwise disjoint** ($\mathcal D_p(s)\cap\mathcal D_p(t)=\emptyset$) | Yes (at its unique slice) | $\Theta(\sqrt{E/N^{p-3}})$ at $s$; **diverges** at $t\ne s$ | **Yes — unique $s$** |
+| Exponent $p$ | Domain $\mathcal D_p(t)$ | Weighted budget $\sum k^p e_k(t)$ | Area identifiable? | Scaled-algebra minimax error $\|\widehat{t^{-2}}_N-t^{-2}\|$ ($t\ge t_0$, fixed $E>0$, $N\ge N_0$) | Distinguished slice? |
+|---|---|---|---|---|---|
+| $p<3$ | Time-independent | Finite at all $t$ | **No** | Does not converge to $0$ (unidentifiable; bias does not vanish) | No |
+| $p=3$ | Time-independent | Finite at all $t$ | **Yes** (critical) | **$\Theta(\sqrt{E/\ln N})$** | No |
+| $3<p<5$ | Time-independent | Finite at all $t$ | **Yes** (supercritical) | **$\Theta(\sqrt{E/N^{p-3}})$** | No |
+| $p\ge5$ | **Pairwise disjoint** ($\mathcal D_p(s)\cap\mathcal D_p(t)=\emptyset$) | Finite at $s$; **diverges** at every $t\ne s$ | **Yes** (at all $t$, via $p'<5$) | Not governed by $W_N(p)$ at $t\ne s$ (budget diverges, yet area error still $\to 0$ via $p'<5$; for $p>7$, $O(N^{-2})$ curvature bias also dominates $1/\sqrt{W_N(p)}$) | **Yes — unique $s$** |
 
 ## 1. Proof of the exact $p=5$ time-locking theorem
 
@@ -78,14 +78,14 @@ $$
   \qquad \forall\,p\ge5,\; \forall\,s\ne t.                               \tag{5}
 $$
 
-**Why $p=5$ occurs physically (and how adiabatic order shifts it):** The $O(k^{-3})$ forcing in (3) is the exact mismatch between the 0th-order instantaneous oscillator ($b=0$) and the 1st-order adiabatic vacuum with momentum shear $b_k(z)=\frac12 r_k(z)\operatorname{correction}(h,z)=\frac{1}{8k^3z^3r_k(z)^2}$. In [GowAdiabatic.lean](ModularTime/GowAdiabatic.lean) (`adLoad_deriv`) we prove formally that adding this exact shear cancels the $O(h^3)$ $R'$ driving term in the sheared excess identically, leaving only a purely oscillatory $-W'R$ term plus $O(h^5)R, O(h^6)P$ corrections; independent exact-Bessel numerics in [area_phase.py](verification/area_phase.py) confirm both $k^6 e_k(t)\to\frac{1}{64}|e^{2ik(t-s)}/t^3-1/s^3|^2$ (ratio $1.000000$ at the $\pi$-resonance) and that the 1st-order sheared excess drops to $O(k^{-8})$, shifting the disjointness ceiling from $p=5$ to $p=7$.
+**Why $p=5$ occurs physically (and 1st-order adiabatic shear):** The $O(k^{-3})$ forcing in (3) is the exact mismatch between the 0th-order instantaneous oscillator ($b=0$) and the 1st-order adiabatic vacuum with momentum shear $b_k(z)=\frac12 r_k(z)\operatorname{correction}(h,z)=\frac{1}{8k^3z^3r_k(z)^2}$. In [GowAdiabatic.lean](ModularTime/GowAdiabatic.lean) (`adLoad_deriv`, `adExcess_nonneg`) we prove formally that adding this exact shear preserves Heisenberg nonnegativity and cancels the $O(h^3)$ $R'$ driving term in the sheared load identically, leaving `-slopeW h z * R` (whose non-oscillating $O(h^6)$ component cancels against the $O(h^6) P$ shear-squared term) plus $O(h^5) R$ corrections. Proving a full $O(h^8)$ transport and $p=7$ disjointness theorem remains open; independent exact-Bessel numerics in [area_phase.py](verification/area_phase.py) confirm both $k^6 e_k(t)\to\frac{1}{64}|e^{2ik(t-s)}/t^3-1/s^3|^2$ (ratio $1.000000$ at the $\pi$-resonance) and log-log slope `-8.000` (vs `-6.000` for `e_inst`) across multiple sheared initial states.
 
 ## 2. Sharp finite-$N$ minimax area resolution for $p\in[3,5)$
 
-Assume the unknown state at area $t>0$ satisfies the finite-$N$ numerical budget $\sum_{k=1}^N k^p e_k(t)\le E$ ($E\ge0$), and we observe the fixed binary cosine probabilities $f_n=p_{n+1}$ ($k=n+1$) obeying $(f_n-\operatorname{fringe}(\operatorname{base} t\,n))^2\le e_n(t)/8$ (`ModeState.response_bound`).
+Fix $p\in[3,5)$, a positive area floor $t_0>0$, and a finite numerical budget $E>0$. Assume the unknown state at area $t\ge t_0$ satisfies $\sum_{k=1}^N k^p e_k(t)\le E$, and we observe measurements on the **calibrated scaled oscillator algebra** $(X_k, P_k)$ of modes $1\dots N$.
 
 ### Upper bound: budget-optimal $k^{p-2}$ estimator
-Replace the fixed weight $k$ of [AREA.md](AREA.md) by the **budget-optimal weight** $w_k=k^{p-2}$ (`optSignal`):
+For the fixed binary cosine probabilities $f_n=p_{n+1}$ ($k=n+1$) obeying $(f_n-\operatorname{fringe}(\operatorname{base} t\,n))^2\le e_n(t)/8$ (`ModeState.response_bound`), replace the fixed weight $k$ of [AREA.md](AREA.md) by the **budget-optimal weight** $w_k=k^{p-2}$ (`optSignal`):
 $$
   \widehat S_N(p,f):=\frac{\sum_{k=1}^N k^{p-2}(p_k-p_0)}{W_N(p)},
   \qquad W_N(p)=\sum_{k=1}^N k^{p-4},\qquad p_0=\frac{1+e^{-1/4}}{2}.     \tag{6}
@@ -96,47 +96,50 @@ Splitting $p_k-p_0$ into state deviation plus deterministic curvature error give
     \left|\frac{\sum_{k=1}^N k^{p-2}(p_k-F(1/r_k(t)))}{W_N(p)}\right|
     \le \sqrt{\frac{E}{8\,W_N(p)}} .
   $$
-* **Deterministic curvature bias:** elementary algebra (`exp_quad_upper`, `fringe_linear_error`, `reference_linear_error`, `mode_curvature_bias`) proves $|F(1/r_k(t))-p_0-\frac{e^{-1/4}}{64t^2}k^{-2}|\le \frac{1}{16 t^4 k^4}$, contributing at most $\frac{1}{16 t^4}\frac{B_N(p)}{W_N(p)}$ with $B_N(p)=\sum_{k=1}^N k^{p-6}$ — which is bounded uniformly in $N$ throughout $p<5$, hence strictly subleading $O(1/W_N(p))\ll O(\sqrt{E/W_N(p)})$.
+* **Deterministic curvature bias:** elementary algebra (`exp_quad_upper`, `fringe_linear_error`, `reference_linear_error`, `mode_curvature_bias`) proves $|F(1/r_k(t))-p_0-\frac{e^{-1/4}}{64t^2}k^{-2}|\le \frac{1}{16 t^4 k^4}$, contributing at most $\frac{1}{16 t_0^4}\frac{B_N(p)}{W_N(p)}$ with $B_N(p)=\sum_{k=1}^N k^{p-6}$ — which is bounded uniformly in $N$ throughout $p<5$ and uniformly over $t\ge t_0$, hence strictly subleading $O(t_0^{-4}/W_N(p))\ll O(\sqrt{E/W_N(p)})$ for all $N\ge N_0(E,t_0)$.
 
 Converting $\widehat S_N$ to $\widehat{t^{-2}}_N=64e^{1/4}\widehat S_N$ gives:
 $$
   \left|\widehat{t^{-2}}_N-\frac{1}{t^2}\right|
   \le \frac{64 e^{1/4}}{\sqrt8}\sqrt{\frac{E}{W_N(p)}}
-      + \frac{4 e^{1/4}}{t^4}\,\frac{B_N(p)}{W_N(p)} .                    \tag{7}
+      + \frac{4 e^{1/4}}{t_0^4}\,\frac{B_N(p)}{W_N(p)} .                  \tag{7}
 $$
-In particular, $W_N(3)\ge\ln(N+1)$ (`signalWeight_three_ge_log`) yields $O(\sqrt{E/\ln(N+1)})$ at $p=3$, while $W_N(4)=N$ (`signalWeight_four_eq`) yields the parametric rate $O(\sqrt{E/N})$ (whereas the fixed-$k$ estimator of [AREA.md](AREA.md) remains stuck at logarithmic speed even at $p=4$).
+Exact two-sided weight bounds are proved in [GowMinimax.lean](ModularTime/GowMinimax.lean):
+* At $p=3$: $\ln(N+1)\le W_N(3)\le 1+\ln N$ (`signalWeight_three_ge_log`, `signalWeight_three_le_log`), yielding $\Theta(\sqrt{E/\ln N})$.
+* At $p=4$: $W_N(4)=N$ (`signalWeight_four_eq`), yielding parametric $\Theta(\sqrt{E/N})$ (whereas the fixed-$k$ estimator of [AREA.md](AREA.md) remains logarithmic even at $p=4$).
+* For all $3<p<5$: $\min(1,(p-3)^{-1})N^{p-3}\le W_N(p)\le \max(1,(p-3)^{-1})N^{p-3}$ (`signalWeight_poly_bounds`), yielding $\Theta(\sqrt{E/N^{p-3}})$.
 
-### Matching minimax lower bound: adversarial Gaussian squeezing
-Fix any $N\ge1$, $p\in\mathbb R$, $E\ge0$, and any two positive areas $t_1,t_2$ satisfying
+### Matching minimax lower bound: adversarial Gaussian squeezing on the scaled algebra
+Fix any $N\ge1$, $p\in[3,5)$, $t_0>0$, $E>0$, and any two areas $t_1,t_2\ge t_0$ satisfying
 $$
-  \left|\frac{1}{t_1^2}-\frac{1}{t_2^2}\right| = 8\sqrt{\frac{E}{W_N(p)}} .
+  \left|\frac{1}{t_1^2}-\frac{1}{t_2^2}\right| = 8\sqrt{\frac{E}{W_N(p)}}
 $$
-Take the instantaneous oscillator vacuum at $t_2$ (budget $0\le E$), and at $t_1$ squeeze modes $1\dots N$ to the **exact same** scaled covariance $\frac12\operatorname{diag}(1/r_k(t_2),r_k(t_2))$ (leaving modes $k>N$ in the $t_1$ vacuum). Both states have **identical probability distributions on every observable supported on modes $1\dots N$** — including arbitrary adaptive, entangled, or multi-copy measurements.
+(which always exist once $N\ge N_0(E,t_0)$ so $8\sqrt{E/W_N(p)} < t_0^{-2}$). Take the instantaneous oscillator vacuum at $t_2$ (budget $0\le E$), and at $t_1$ squeeze modes $1\dots N$ to the **exact same** scaled-variable covariance $\frac12\operatorname{diag}(1/r_k(t_2),r_k(t_2))$ (leaving modes $k>N$ in the $t_1$ vacuum). Both states induce **identical probability laws $L_1=L_2$ on the calibrated scaled oscillator algebra $(X_k, P_k)$ of modes $1\dots N$** — including arbitrary adaptive, entangled, or multi-copy measurements on that algebra.
 
-Modewise (`squeezeCost_le`),
+Modewise (`squeezeCost_eq_excess`, `squeezeCost_le`), the `Moments.excess` of this squeezed covariance at $t_1$ is
 $$
   e_k(t_1)=\frac{(r_k(t_1)-r_k(t_2))^2}{r_k(t_1)r_k(t_2)}
           \le \frac{1}{64 k^4}\left(\frac{1}{t_1^2}-\frac{1}{t_2^2}\right)^2,
 $$
-so the total weighted budget on modes $1\dots N$ obeys $\sum_{k=1}^N k^p e_k(t_1)\le \frac{W_N(p)}{64}(t_1^{-2}-t_2^{-2})^2=E$ (`prefix_squeeze_budget`). By the triangle inequality (`minimax_squeezed_lower`), **every** estimator $\widehat\theta_N$ of $t^{-2}$ using modes $1\dots N$ suffers worst-case error
+so the total weighted budget on modes $1\dots N$ obeys $\sum_{k=1}^N k^p e_k(t_1)\le \frac{W_N(p)}{64}(t_1^{-2}-t_2^{-2})^2=E$ (`prefix_squeeze_budget`). By the triangle inequality (`minimax_squeezed_lower`, `minimax_estimator_lower`), **every** estimator $\widehat\theta_N$ of $t^{-2}$ acting on scaled-algebra laws of modes $1\dots N$ suffers worst-case error
 $$
-  \sup_{\psi\in\mathcal B_p(E)}\left|\widehat\theta_N(\psi)-\frac{1}{t^2}\right|
+  \sup_{t\ge t_0,\,\psi\in\mathcal B_p(t, E)}\left|\widehat\theta_N(L(\psi))-\frac{1}{t^2}\right|
   \ge 4\sqrt{\frac{E}{W_N(p)}} .                                          \tag{8}
 $$
-Upper bound (7) (leading constant $64e^{1/4}/\sqrt8\approx 29.06$) and lower bound (8) (constant $4$) match up to a universal constant factor across the entire propagating window $p\in[3,5)$, even though (7) uses a single fixed binary bit per mode while (8) permits arbitrary joint quantum measurements.
+*(Without the lower bound $t\ge t_0$, the supremum over all $t>0$ is infinite for any $E>0$, because squeezing cost depends only on $t_1/t_2$ as $t\to 0$ while $|t_1^{-2}-t_2^{-2}|\to\infty$.)* On $t\ge t_0$ for fixed $E>0$ and $N\ge N_0(E,t_0)$, upper bound (7) (leading constant $64e^{1/4}/\sqrt8\approx 29.06$) and lower bound (8) (constant $4$) match up to a universal constant factor across the entire propagating window $p\in[3,5)$, even though (7) uses a single fixed binary bit per mode while (8) permits arbitrary joint measurements on the scaled algebra.
 
 ## 3. Prior results and scope of the claim
 
 * **Gowdy Fock uniqueness and adiabatic regularity:** [Corichi, Cortez and Mena Marugán (gr-qc/0603006)](https://arxiv.org/abs/gr-qc/0603006), [Cortez, Mena Marugán and Velhinho (gr-qc/0702117)](https://arxiv.org/abs/gr-qc/0702117), [Torre (gr-qc/0607084)](https://arxiv.org/abs/gr-qc/0607084), [Junker and Schrohe (math-ph/0109010)](https://arxiv.org/abs/math-ph/0109010), and [Gérard and Wrochna (1209.2604)](https://arxiv.org/abs/1209.2604) establish Fock uniqueness, measure equivalence, and general adiabatic/Hadamard regularity in curved spacetimes.
-* **What is new here:** (a) the exact dynamical disjointness theorem $\mathcal D_p(s)\cap\mathcal D_p(t)=\emptyset$ at $p\ge5$ via the complex anisotropy ODE (3)–(4), completing the sharp phase boundaries $[3,5)$ of instantaneous-oscillator regularity in Gowdy; and (b) the matching finite-$N$ minimax rate $\Theta(\sqrt{E/W_N(p)})$ resolving the open finite-budget question of [AREA.md](AREA.md).
-* **Limitations:** The upper bound uses exact probabilities $p_k$ (infinite-shot limit per harmonic); incorporating finite-shot sampling noise per harmonic would add an extra binomial variance term $\sum w_k^2 p_k(1-p_k)/m_k$ that can be optimized jointly with $w_k$. As in [AREA.md](AREA.md), the cosine effect uses calibrated scaled variables $X_k=\sqrt{kt}\,q_{\rm raw}$; raw-variable chronometry without scaled calibration is treated in [COSMOLOGY-CLOCK.md](COSMOLOGY-CLOCK.md) and [METRIC-ARROW.md](METRIC-ARROW.md).
+* **What is new here:** (a) the exact dynamical disjointness theorem $\mathcal D_p(s)\cap\mathcal D_p(t)=\emptyset$ at $p\ge5$ via the complex anisotropy ODE (3)–(4), completing the sharp phase boundaries $[3,5)$ of instantaneous-oscillator regularity in Gowdy; and (b) the matching finite-$N$ minimax rate $\Theta(\sqrt{E/W_N(p)})$ on the calibrated scaled algebra ($t\ge t_0$, $3\le p<5$), resolving the open finite-budget question of [AREA.md](AREA.md).
+* **Limitations:** The upper bound uses exact probabilities $p_k$ (infinite-shot limit per harmonic); finite-shot sampling adds a binomial variance term $\sum w_k^2 p_k(1-p_k)/m_k$ that can be optimized jointly with $w_k$. The lower bound applies strictly to the calibrated scaled algebra $(X_k, P_k)$ of [AREA.md](AREA.md) and requires $t\ge t_0>0$; raw unscaled variables $q_{\rm raw}$ break the squeezing indistinguishability (and raw-variable chronometry is treated directly in [COSMOLOGY-CLOCK.md](COSMOLOGY-CLOCK.md) and [METRIC-ARROW.md](METRIC-ARROW.md)). Priority assessment is bounded by the web and arXiv searches performed (not covered in `CONSENSUS.md`).
 
 ## 4. Verification map
 
 | Result | Source |
 |---|---|
 | Two-way propagation for all $p<5$ (`Waves.conserved_subfive`) | [GowTimeLock.lean](ModularTime/GowTimeLock.lean) |
-| Complex anisotropy ODE, monomial primitive, non-asymptotic $O(h^6)$ two-slice floor, and exact $p\ge5$ domain disjointness (`Waves.disjoint_five`) | [GowTimeLock.lean](ModularTime/GowTimeLock.lean) |
+| Complex anisotropy ODE, monomial primitive, non-asymptotic $O(h^6)$ two-slice floor (`Moments.two_slice_floor`), and exact $p\ge5$ domain disjointness (`Waves.disjoint_five`) | [GowTimeLock.lean](ModularTime/GowTimeLock.lean) |
 | First-order adiabatic momentum shear (`adShear`) exact cancellation of the $O(h^3)$ `R'` forcing (`adLoad_deriv`) and nonnegativity (`adExcess_nonneg`) | [GowAdiabatic.lean](ModularTime/GowAdiabatic.lean) |
-| Optimal $k^{p-2}$ estimator, curvature bias bound, finite-$N$ upper bound (`budget_estimator_error`), squeezed-state lower bound (`minimax_squeezed_lower`), and `W_N(3) ≥ log(N+1)`, `W_N(4) = N` | [GowMinimax.lean](ModularTime/GowMinimax.lean) |
-| 50-digit exact Bessel check of $p=5$ floor (generic + $\pi$-resonant), 1st-order adiabatic shear lift to $p=7$, and minimax rates across $p\in\{3.0,3.5,4.0,4.5\}$ | [area_phase.py](verification/area_phase.py) |
+| Optimal $k^{p-2}$ estimator, curvature bias bound, finite-$N$ upper bound (`budget_estimator_error`), exact excess link (`squeezeCost_eq_excess`), squeezed-state & estimator-level lower bounds (`minimax_squeezed_lower`, `minimax_estimator_lower`), and two-sided weight rates (`signalWeight_three_ge_log`, `signalWeight_three_le_log`, `signalWeight_four_eq`, `signalWeight_poly_bounds`) | [GowMinimax.lean](ModularTime/GowMinimax.lean) |
+| 50-digit exact Bessel check of $p=5$ floor (generic + $\pi$-resonant), log-log slope `-8.000` for 1st-order adiabatic shear across 3 initial states, and minimax rates across $p\in\{3.0,3.5,4.0,4.5\}$ | [area_phase.py](verification/area_phase.py) |

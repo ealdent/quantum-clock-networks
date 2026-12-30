@@ -9,30 +9,34 @@ open scoped Topology
 set_option maxHeartbeats 1200000
 
 /-!
-# Quantum noncommutativity arrow, topological echo chronometry, and elapsed width
+# Quantum commutator order-reading, topological echo chronometry, and elapsed width
 
 Lifts the exact Fourier identities of `GowKernelSum` to arbitrary complex
 pair-amplitude sequences `x_n, y_n` obeying the `GowdyFrozen` short-interval
-error envelope `‖x_n - u_n‖ ≤ C₁ |δ| / (n+1)`, `‖y_n - v_n‖ ≤ C₂ |δ| / (n+1)`:
+error envelope up to an arbitrary unit-modulus per-mode base phase `c_n`
+(`‖c_n‖ = 1`, e.g. `c_k = X_k(t)²` in Gowdy):
+`‖x_n - c_n * u_n‖ ≤ C₁ |δ| / (n+1)`, `‖y_n - c_n * v_n‖ ≤ C₂ |δ| / (n+1)`:
 
-1. **Complex cross-correlation perturbation (`inner_comparison`):**
-   `|∑ x̄_n y_n - ∑ ū_n v_n| ≤ √U √E₂ + √V √E₁ + √(E₁ E₂)` = `O(|δ|^{3/2})`.
-2. **Universal quantum-commutator arrow (`adjacent_arrow_limit`):**
-   For consecutive short intervals `[t, t+δ]` and `[t+δ, t+2δ]`, the real
-   (symmetrized/classical) ratio vanishes while the imaginary (quantum
-   commutator) ratio converges to `sign(δ) * (2 log 2 / π)` — completely
-   independent of state, gain, and lapse.
-3. **Gain-free, spectrometer-free topological echo (`echo_limit`, `echo_area_recovery`):**
-   At shift `τ = m π` (`t + m π > 0`), the cross-correlation ratio converges to
-   `t / (t + m π)`, recovering `t = π ρ₁ / (1 - ρ₁)` with NO low-mode cutoff
-   and NO gain calibration, and distinguishing expansion (`ρ₊ < 1`) from
-   contraction (`ρ₋ > 1`).
-4. **Non-echo vanishing (`nonecho_limit`):**
-   For every `τ ∉ πℤ`, the short-interval cross-correlation ratio tends to `0`,
-   making the topological echo peaks self-locating.
-5. **Elapsed interval width (`elapsed_width_limit`):**
-   Combining the low-band quadratic variance `W_N ~ N δ² / (16 π² t²)` and the
-   full-band linear cusp `V ~ |δ| / (32 π t²)` recovers `|δ| = lim π W_N / (2 N V)`.
+1. **Complex cross-correlation perturbation (`inner_comparison`, `perturbed_ratio_limit`, `perturbed_ratio_limit_phased`):**
+   `|∑ x̄_n y_n - ∑ ū_n v_n| ≤ √U √E₂ + √V √E₁ + √(E₁ E₂)` = `O(|δ|^{3/2})`,
+   transferring all frozen ratio limits to perturbed sequences even with a
+   mode-dependent base phase `c_n`.
+2. **Universal adjacent commutator constant (`adjacent_arrow_limit`):**
+   For equal-width consecutive short intervals `[t, t+δ]` and `[t+δ, t+2δ]`,
+   the real (symmetrized) ratio vanishes while the imaginary (quantum
+   commutator) ratio converges to `sign(δ) * (2 log 2 / π)`, reading the
+   direction of area change relative to the fixed symplectic orientation.
+3. **Gain-free, spectrometer-free equal-width topological echo (`echo_limit`, `echo_area_recovery`, `echo_direction`):**
+   For equal-area-width intervals aligned at shift `τ = m π` (`t + m π > 0`),
+   the cross-correlation ratio converges to `t / (t + m π)`, recovering
+   `t = π ρ₁ / (1 - ρ₁)` with NO low-mode cutoff and NO gain calibration.
+4. **Non-echo vanishing for all `τ ∉ πℤ` (`nonecho_limit`, `nonecho_limit_all`):**
+   For every `τ ∉ πℤ` with `t + τ > 0`, the short-interval cross-correlation
+   ratio tends to `0`, making the topological echo peaks self-locating.
+5. **Elapsed interval width identity (`elapsed_width_identity`):**
+   Algebraic cancellation between the low-band quadratic variance
+   `W_N ~ N δ² / (16 π² t²)` and the full-band linear cusp `V ~ |δ| / (32 π t²)`
+   gives `π W_N / (2 N V) = |δ|`.
 -/
 
 /-- Complex inner-product perturbation inequality via Cauchy–Schwarz:
@@ -502,6 +506,51 @@ theorem nonecho_limit {t τ : ℝ} (ht : 0 < t) (hτ0 : 0 < τ) (hτπ : τ < π
         rw [← sq_abs δ]
         field_simp [habs.ne', hpi.ne', ht.ne', htτ.ne']
 
+/-- **Non-echo vanishing for EVERY `τ ∉ πℤ` (periodic extension of `nonecho_limit`):**
+for any real shift `τ` with `0 < t + τ` and `∀ m : ℤ, τ ≠ m * π`, reducing
+`τ' = τ - ⌊τ / π⌋ * π ∈ (0, π)` leaves the phase factor `exp(2 i k τ)`
+unchanged (`echo_phase`), so the short-interval cross-correlation ratio tends
+to `0` as `δ → 0`. -/
+theorem nonecho_limit_all {t τ : ℝ} (ht : 0 < t) (htτ : 0 < t + τ)
+    (hnot : ∀ m : ℤ, τ ≠ (m : ℝ) * π) :
+    Tendsto (fun δ : ℝ =>
+        (∑' n : ℕ, star (shiftedAmp t 0 δ n) * shiftedAmp t τ δ n) /
+          ((∑' n : ℕ, ‖shiftedAmp t 0 δ n‖^2 : ℝ) : ℂ))
+      (𝓝[≠] 0) (𝓝 0) := by
+  set m : ℤ := ⌊τ / π⌋
+  set τ' : ℝ := τ - (m : ℝ) * π
+  have hτ'0 : 0 < τ' := by
+    have hle : (m : ℝ) ≤ τ / π := Int.floor_le (τ / π)
+    have hge : (m : ℝ) * π ≤ τ := (le_div_iff₀ pi_pos).mp hle
+    have hne : τ ≠ (m : ℝ) * π := hnot m
+    dsimp only [τ']
+    exact lt_of_le_of_ne (sub_nonneg.mpr hge) (sub_ne_zero.mpr hne).symm
+  have hτ'π : τ' < π := by
+    have hlt : τ / π < (m : ℝ) + 1 := Int.lt_floor_add_one (τ / π)
+    have h1 : τ < ((m : ℝ) + 1) * π := (div_lt_iff₀ pi_pos).mp hlt
+    dsimp only [τ']; linarith
+  have htτ' : 0 < t + τ' := by linarith
+  have hbase := (nonecho_limit ht hτ'0 hτ'π).const_mul ((((t + τ') / (t + τ) : ℝ) : ℂ))
+  rw [mul_zero] at hbase
+  refine hbase.congr' ?_
+  filter_upwards with δ
+  have hterm : ∀ n : ℕ, star (shiftedAmp t 0 δ n) * shiftedAmp t τ δ n =
+      ((((t + τ') / (t + τ) : ℝ) : ℂ)) * (star (shiftedAmp t 0 δ n) * shiftedAmp t τ' δ n) := by
+    intro n
+    rw [shiftedAmp_inner ht htτ n, shiftedAmp_inner ht htτ' n]
+    have hexp : Complex.exp (((2 * ((n : ℝ) + 1) * τ : ℝ) : ℂ) * I) =
+        Complex.exp (((2 * ((n : ℝ) + 1) * τ' : ℝ) : ℂ) * I) := by
+      have hsplit : (((2 * ((n : ℝ) + 1) * τ : ℝ) : ℂ) * I) =
+          (((2 * ((n : ℝ) + 1) * τ' : ℝ) : ℂ) * I) +
+          (((2 * ((n : ℝ) + 1) * ((m : ℝ) * π) : ℝ) : ℂ) * I) := by
+        dsimp only [τ']; push_cast; ring
+      rw [hsplit, Complex.exp_add, echo_phase m n, mul_one]
+    rw [hexp, ← mul_assoc, ← Complex.ofReal_mul]
+    congr 2
+    field_simp [htτ.ne', htτ'.ne']
+  simp_rw [hterm]
+  rw [tsum_mul_left, mul_div_assoc]
+
 /-- **Perturbation stability of short-interval correlation ratios:**
 any pair-amplitude sequences `x δ, y δ` matching the frozen amplitudes
 `shiftedAmp t 0 δ` and `shiftedAmp t (τ δ) δ` within the `GowdyFrozen` envelope
@@ -666,6 +715,62 @@ theorem perturbed_ratio_limit {t c_t C₁ C₂ : ℝ} {L : ℂ} {f : Filter ℝ}
   have habs : ((|δ| : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (abs_ne_zero.mpr hd0)
   simp only [Pi.div_apply, Function.comp_def, Complex.ofReal_div]
   rw [div_div_div_cancel_right₀ habs]
+
+/-- **Common per-mode phase invariance for perturbed correlation ratios:**
+exact Gowdy pair amplitudes carry a mode-dependent unit base phase
+`c n = X_n(t)²` (`‖c n‖ = 1`) dropped by `shiftedAmp`. Because
+`star (c n * a) * (c n * b) = star a * b`, any perturbed sequences `x δ, y δ`
+matching `c n * shiftedAmp t 0 δ n` and `c n * shiftedAmp t (τ δ) δ n` within
+the `GowdyFrozen` envelope `cap C δ n` share the exact same correlation-ratio
+limit `L`. -/
+theorem perturbed_ratio_limit_phased {t c_t C₁ C₂ : ℝ} {L : ℂ} {f : Filter ℝ}
+    {c : ℕ → ℂ} {x y : ℝ → ℕ → ℂ} {τ : ℝ → ℝ} {I : ℝ → ℂ} {X : ℝ → ℝ}
+    (hc : ∀ n, ‖c n‖ = 1)
+    (ht : 0 < t) (hct : 0 < c_t) (hC₁ : 0 ≤ C₁) (hC₂ : 0 ≤ C₂)
+    (hzero : Tendsto (fun δ : ℝ => δ) f (𝓝 0))
+    (hne0 : ∀ᶠ δ in f, δ ≠ 0)
+    (hτ_lb : ∀ᶠ δ in f, c_t ≤ t + τ δ)
+    (hI : ∀ᶠ δ in f, HasSum (fun n => star (x δ n) * y δ n) (I δ))
+    (hX : ∀ᶠ δ in f, HasSum (fun n => ‖x δ n‖^2) (X δ))
+    (hdx : ∀ᶠ δ in f, ∀ n, ‖x δ n - c n * shiftedAmp t 0 δ n‖ ≤ cap C₁ δ n)
+    (hdy : ∀ᶠ δ in f, ∀ n, ‖y δ n - c n * shiftedAmp t (τ δ) δ n‖ ≤ cap C₂ δ n)
+    (href : Tendsto (fun δ =>
+        (∑' n : ℕ, star (shiftedAmp t 0 δ n) * shiftedAmp t (τ δ) δ n) /
+          ((∑' n : ℕ, ‖shiftedAmp t 0 δ n‖^2 : ℝ) : ℂ)) f (𝓝 L)) :
+    Tendsto (fun δ => I δ / ((X δ : ℝ) : ℂ)) f (𝓝 L) := by
+  have hc_mul : ∀ n, star (c n) * c n = 1 := fun n => by
+    rw [Complex.star_def, mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq, hc n]
+    simp
+  have hc_mul' : ∀ n, c n * star (c n) = 1 := fun n => by
+    rw [mul_comm, hc_mul n]
+  let x' : ℝ → ℕ → ℂ := fun δ n => star (c n) * x δ n
+  let y' : ℝ → ℕ → ℂ := fun δ n => star (c n) * y δ n
+  refine perturbed_ratio_limit (x := x') (y := y') ht hct hC₁ hC₂ hzero hne0 hτ_lb ?_ ?_ ?_ ?_ href
+  · refine hI.mono fun δ hIδ => ?_
+    convert hIδ using 1; funext n
+    dsimp only [x', y']
+    rw [star_mul, star_star]
+    calc star (x δ n) * c n * (star (c n) * y δ n)
+        = (c n * star (c n)) * (star (x δ n) * y δ n) := by ring
+      _ = star (x δ n) * y δ n := by rw [hc_mul' n, one_mul]
+  · refine hX.mono fun δ hXδ => ?_
+    convert hXδ using 1; funext n
+    dsimp only [x']
+    rw [norm_mul, norm_star, hc n, one_mul]
+  · refine hdx.mono fun δ hdxδ n => ?_
+    dsimp only [x']
+    have h1 : star (c n) * x δ n - shiftedAmp t 0 δ n =
+        star (c n) * (x δ n - c n * shiftedAmp t 0 δ n) := by
+      rw [mul_sub, ← mul_assoc, hc_mul n, one_mul]
+    rw [h1, norm_mul, norm_star, hc n, one_mul]
+    exact hdxδ n
+  · refine hdy.mono fun δ hdyδ n => ?_
+    dsimp only [y']
+    have h1 : star (c n) * y δ n - shiftedAmp t (τ δ) δ n =
+        star (c n) * (y δ n - c n * shiftedAmp t (τ δ) δ n) := by
+      rw [mul_sub, ← mul_assoc, hc_mul n, one_mul]
+    rw [h1, norm_mul, norm_star, hc n, one_mul]
+    exact hdyδ n
 
 /-- **Unsigned elapsed interval width recovery:**
 comparing the low-mode quadratic variance `W_N ~ N δ² / (16 π² t²)` with the

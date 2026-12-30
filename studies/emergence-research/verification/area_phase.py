@@ -6,9 +6,10 @@ Checks:
    transfer matrices (starting from the instantaneous oscillator vacuum at s,
    verifying k^6 * e_k(t) -> (1/64) |e^{2ik(t-s)}/t^3 - 1/s^3|^2 >= (1/64)(t^-3 - s^-3)^2 > 0
    with ZERO resonance cancellations!).
-2. First-order adiabatic momentum shear b_k(z) = 1/(8 k^3 z^3 r_k(z)^3) cancels
-   the O(k^-6) excess and drops occupation to O(k^-10) (lifting the disjointness
-   wall from p = 5 to p = 7 — actually check exact power!).
+2. First-order adiabatic momentum shear b_k(z) = 1/(8 k^3 z^3 r_k(z)^2) cancels
+   the O(k^-6) excess and drops occupation to O(k^-8) (consistent with lifting
+   the disjointness wall from p = 5 to p = 7; verified via log-log slope and
+   two-sided bounds across multiple initial states).
 3. Optimal k^{p-2} weighted estimator vs AREA.md's fixed-k estimator across
    p = 3.0, 3.5, 4.0, 4.5, verifying the exact minimax scaling Theta(sqrt(E / W_N(p)))
    and the adversarial squeezed-state lower bound.
@@ -59,22 +60,53 @@ def check_time_locking_p5():
 
 
 def check_adiabatic_shear_lift():
-    print("2. First-order adiabatic shear b_k(z) = 1/(8 k^3 z^3 r^3) lifts the wall from p=5 to p=7+")
-    s, t = mp.mpf("0.7"), mp.mpf("1.9")
-    for k in (20, 100, 500, 2000):
-        rs = instantaneous_rate(k, s)
-        rt = instantaneous_rate(k, t)
-        bs = mp.mpf(1) / (8 * k**3 * s**3 * rs**2)
-        bt = mp.mpf(1) / (8 * k**3 * t**3 * rt**2)
-        # Sheared vacuum at s: e_ad(s) = r P + (Q - 2 b R + b^2 P)/r - 2 = 0
-        # achieved by P = 1/r, R = b/r, Q = r + b^2/r (check PQ - R^2 = 1!).
-        P0, R0, Q0 = 1 / rs, bs / rs, rs + bs * bs / rs
-        Pt, Qt, Rt = evolve_moments(k, s, t, P0, Q0, R0)
-        e_inst = rt * Pt + Qt / rt - 2
-        e_ad = rt * Pt + (Qt - 2 * bt * Rt + bt * bt * Pt) / rt - 2
-        # Check scaling of e_ad: should be O(k^-8) (so wall moves to p = 7!)
-        print(f"   k={k:4d}: k^6 e_inst={float(k**6 * e_inst):.5f}  k^8 e_ad={float(k**8 * e_ad):.5f}")
-    assert k**8 * e_ad < mp.mpf("50")  # confirms O(k^-8), moving wall from p=5 to p=7!
+    print("2. First-order adiabatic shear b_k(z) = 1/(8 k^3 z^3 r^2): O(k^-8) scaling across states")
+    # Use resonant t - s = -pi (s = 0.7 + pi -> t = 0.7) so e^{2 i k (t - s)} = 1
+    # (no oscillatory phase zeros) and both e_inst(t) ~ b(t)^2 ~ O(k^-6) and
+    # e_ad(t) ~ O(k^-8) are cleanly in their asymptotic regimes across k = 200..1600.
+    s, t = mp.mpf("0.7") + mp.pi, mp.mpf("0.7")
+    ks = (50, 100, 200, 400, 800, 1600)
+    # Initial states in sheared canonical coordinates: (P0, R0, Q0) with P0*Q0 - R0^2 = 1
+    # Squeezed by factor alpha = 1 + c / k^4 so initial e_ad(s) = O(k^-8)
+    states = [
+        ("sheared_vac", mp.mpf("0")),
+        ("sheared_sq+", mp.mpf("0.5")),
+        ("sheared_sq-", mp.mpf("-0.4")),
+    ]
+    for sname, c_sq in states:
+        e_ads = []
+        e_insts = []
+        for k in ks:
+            rs = instantaneous_rate(k, s)
+            rt = instantaneous_rate(k, t)
+            bs = mp.mpf(1) / (8 * k**3 * s**3 * rs**2)
+            bt = mp.mpf(1) / (8 * k**3 * t**3 * rt**2)
+            lam = 1 + c_sq / (mp.mpf(k) ** 4)
+            # Sheared state: P = lam / r, R = b * P = b * lam / r, Q = r / lam + b^2 * P
+            P0 = lam / rs
+            R0 = bs * P0
+            Q0 = rs / lam + bs * bs * P0
+            assert abs(P0 * Q0 - R0 * R0 - 1) < mp.mpf("1e-40")
+            Pt, Qt, Rt = evolve_moments(k, s, t, P0, Q0, R0)
+            e_inst = rt * Pt + Qt / rt - 2
+            e_ad = rt * Pt + (Qt - 2 * bt * Rt + bt * bt * Pt) / rt - 2
+            e_insts.append(float(e_inst))
+            e_ads.append(float(e_ad))
+        # Fit log-log slope on high-k tail (last 4 points: 200..1600)
+        xs = [math.log(k) for k in ks[2:]]
+        ys_ad = [math.log(v) for v in e_ads[2:]]
+        ys_in = [math.log(v) for v in e_insts[2:]]
+        mx = sum(xs) / len(xs)
+        my_ad = sum(ys_ad) / len(ys_ad)
+        my_in = sum(ys_in) / len(ys_in)
+        slope_ad = sum((x - mx) * (y - my_ad) for x, y in zip(xs, ys_ad)) / sum((x - mx) ** 2 for x in xs)
+        slope_in = sum((x - mx) * (y - my_in) for x, y in zip(xs, ys_in)) / sum((x - mx) ** 2 for x in xs)
+        k8_vals = [(ks[i] ** 8) * e_ads[i] for i in range(2, len(ks))]
+        assert -8.2 < slope_ad < -7.8, (sname, slope_ad)
+        assert -6.2 < slope_in < -5.8, (sname, slope_in)
+        assert min(k8_vals) > 0.05 and max(k8_vals) < 20.0, (sname, k8_vals)
+        print(f"   [{sname:11s}] slope(e_inst)={slope_in:.3f}  slope(e_ad)={slope_ad:.3f}  "
+              f"k^8 e_ad in [{min(k8_vals):.4f}, {max(k8_vals):.4f}]")
 
 
 def check_minimax_rates():

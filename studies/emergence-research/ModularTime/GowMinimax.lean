@@ -1,6 +1,6 @@
 import ModularTime.GowEstimate
 import ModularTime.GowBudget
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 noncomputable section
 namespace ModularTime.Gowdy
@@ -10,23 +10,28 @@ open scoped Topology
 /-!
 # Sharp finite-`N` minimax area resolution across the propagating window `[3, 5)`
 
-Resolves the finite-budget statistical problem left open in `AREA.md`: under an
-explicit weighted excitation budget `∑_{k=1}^N k^p e_k(t) ≤ E` with `p ∈ [3, 5)`,
-the optimal inverse-area resolution scales **exactly** as
+Resolves the finite-budget statistical problem left open in `AREA.md` on the
+**calibrated scaled oscillator algebra** `(X_k, P_k) = (√(kt) q_k, p_k/√(kt))`
+over a bounded-below area domain `t ≥ t₀ > 0` (at fixed budget `E > 0` and
+`N ≥ N₀(E, t₀)`): under an explicit weighted excitation budget
+`∑_{k=1}^N k^p e_k(t) ≤ E` with `p ∈ [3, 5)`, the optimal inverse-area
+resolution scales **exactly** as
 
   `Θ(√(E / W_N(p)))`,   where `W_N(p) = ∑_{k=1}^N k^{p-4}`
 
-(`Θ(√(E / log N))` at the critical exponent `p = 3`, and `Θ(√(E / N^{p-3}))`
-for `3 < p < 5`).
+(`Θ(√(E / log N))` at `p = 3`, and `Θ(√(E / N^{p-3}))` for `3 < p < 5`,
+verified two-sidedly in `signalWeight_three_ge_log`, `signalWeight_three_le_log`,
+`signalWeight_four_eq`, and `signalWeight_poly_bounds`).
 
 - **Upper bound (`budget_estimator_error`):** weighting the fixed binary cosine
   detector probabilities by `w_k = k^{p-2}` achieves state error `≤ √(E / (8 W_N(p)))`
-  plus explicit deterministic curvature bias `O(1 / W_N(p))`.
-- **Matching lower bound (`minimax_squeezed_lower`):** explicit Gaussian
-  squeezing on modes `1..N` produces two states at areas `t₁, t₂` with
-  `|t₁⁻² - t₂⁻²| = 8 √(E / W_N(p))`, budgets `≤ E` and `0`, and **identical
-  scaled covariances** (hence identical probability laws under every possible
-  measurement on modes `1..N`), forcing worst-case error `≥ 4 √(E / W_N(p))`.
+  plus explicit deterministic curvature bias `O(t₀⁻⁴ B_N(p) / W_N(p))`.
+- **Matching lower bound (`minimax_squeezed_lower`, `minimax_estimator_lower`):**
+  explicit Gaussian squeezing on modes `1..N` (`squeezeCost_eq_excess`) produces
+  two states at areas `t₁, t₂ ≥ t₀` with `|t₁⁻² - t₂⁻²| = 8 √(E / W_N(p))`,
+  budgets `≤ E` and `0`, and **identical scaled-variable covariances** (hence
+  identical probability laws under every measurement on the calibrated scaled
+  algebra of modes `1..N`), forcing worst-case error `≥ 4 √(E / W_N(p))`.
 -/
 
 variable {s t p E : ℝ}
@@ -285,6 +290,16 @@ instantaneous vacuum covariance of area `t₂` on mode `h`. -/
 def squeezeCost (t₁ t₂ h : ℝ) : ℝ :=
   rate h t₁ / rate h t₂ + rate h t₂ / rate h t₁ - 2
 
+/-- Direct link between `squeezeCost` and `Moments.excess`: any physical moment
+trajectory `m : Moments h` whose scaled-variable covariance at slice `t₁`
+equals the `t₂`-vacuum covariance `(P, Q, R) = (1/r₂, r₂, 0)` (which saturates
+Heisenberg uncertainty `P * Q = 1 + R²`) has `m.excess t₁ = squeezeCost t₁ t₂ h`. -/
+theorem squeezeCost_eq_excess {h t₁ t₂ : ℝ} (m : Moments h)
+    (hP : m.P t₁ = (rate h t₂)⁻¹) (hQ : m.Q t₁ = rate h t₂) :
+    m.excess t₁ = squeezeCost t₁ t₂ h := by
+  unfold Moments.excess Moments.load squeezeCost
+  rw [hP, hQ]; simp only [div_eq_mul_inv]
+
 theorem squeezeCost_nonneg (t₁ t₂ h : ℝ) : 0 ≤ squeezeCost t₁ t₂ h := by
   have r1 := rate_pos h t₁
   have r2 := rate_pos h t₂
@@ -369,9 +384,27 @@ theorem minimax_squeezed_lower {t₁ t₂ θ : ℝ} {N : ℕ}
       linarith [le_max_left |θ - t₁⁻¹^2| |θ - t₂⁻¹^2|, le_max_right |θ - t₁⁻¹^2| |θ - t₂⁻¹^2|]
     linarith
 
+/-- **Estimator-level minimax lower bound on equal scaled-algebra laws:**
+for any observation/law type `Law`, any estimator `est : Law → ℝ`, and any two
+states at areas `t₁, t₂ ≥ t₀ > 0` satisfying `|t₁⁻² - t₂⁻²| = 8 √(E / W_N(p))`
+that induce the **same** distribution `L₁ = L₂` on the calibrated scaled
+variables `(X_k, P_k)` of modes `1..N` (realized by squeezing `t₁` to the
+`t₂`-vacuum covariance on modes `1..N`, with budgets `≤ E` and `0`), the
+worst-case inverse-area error of `est` is at least `4 √(E / W_N(p))`. -/
+theorem minimax_estimator_lower {Law : Type*} (est : Law → ℝ) {L₁ L₂ : Law}
+    {t₀ t₁ t₂ : ℝ} {N : ℕ}
+    (hN : 0 < N) (ht₀ : 0 < t₀) (h1 : t₀ ≤ t₁) (h2 : t₀ ≤ t₂) (hE : 0 ≤ E)
+    (hlaw : L₁ = L₂)
+    (hsep : |t₁⁻¹^2 - t₂⁻¹^2| = 8 * √(E / signalWeight p N)) :
+    (∑ i ∈ range N, (tick i) ^ (-p) * squeezeCost t₁ t₂ (tick i) ≤ E) ∧
+    (4 * √(E / signalWeight p N) ≤ max |est L₁ - t₁⁻¹^2| |est L₂ - t₂⁻¹^2|) := by
+  rw [hlaw]
+  exact minimax_squeezed_lower hN (ht₀.trans_le h1) (ht₀.trans_le h2) hE hsep
+
 /-- Concrete scaling of `signalWeight p N`:
-1. At the critical threshold `p = 3`, `W_N(3) ≥ log(N + 1)` (logarithmic rate).
-2. At `p = 4`, `W_N(4) = N` (parametric `1/√N` rate). -/
+1. At `p = 3`, `log(N + 1) ≤ W_N(3) ≤ 1 + log N` (`N ≥ 1`).
+2. At `p = 4`, `W_N(4) = N`.
+3. For all `3 < p < 5` and `N ≥ 1`, two-sided polynomial bounds `Θ(N^{p-3})`. -/
 theorem signalWeight_three_ge_log (N : ℕ) :
     Real.log ((N : ℝ) + 1) ≤ signalWeight 3 N := by
   induction N with
@@ -391,8 +424,189 @@ theorem signalWeight_three_ge_log (N : ℕ) :
       linarith
     linarith
 
+theorem signalWeight_three_le_log {N : ℕ} (hN : 1 ≤ N) :
+    signalWeight 3 N ≤ 1 + Real.log (N : ℝ) := by
+  induction N, hN using Nat.le_induction with
+  | base =>
+    unfold signalWeight
+    simp [tick]
+  | succ k hk ih =>
+    unfold signalWeight at ih ⊢
+    rw [Finset.sum_range_succ]
+    have hk_pos : (0 : ℝ) < (k : ℝ) := by exact_mod_cast hk
+    have hk1_pos : (0 : ℝ) < ((k + 1 : ℕ) : ℝ) := by positivity
+    have hstep : (tick k) ^ ((4 : ℝ) - 3) ≤
+        Real.log ((k + 1 : ℕ) : ℝ) - Real.log (k : ℝ) := by
+      rw [show (4 : ℝ) - 3 = 1 by norm_num, Real.rpow_one, tick]
+      have hlog := Real.log_le_sub_one_of_pos (div_pos hk_pos hk1_pos)
+      rw [Real.log_div hk_pos.ne' hk1_pos.ne'] at hlog
+      have hsub : (k : ℝ) / ((k + 1 : ℕ) : ℝ) - 1 = -(((k : ℝ) + 1)⁻¹) := by
+        push_cast; field_simp; ring
+      rw [hsub] at hlog
+      linarith
+    linarith
+
 theorem signalWeight_four_eq (N : ℕ) : signalWeight 4 N = (N : ℝ) := by
   unfold signalWeight
   simp [Real.rpow_zero]
+
+/-- Two-sided polynomial rate bounds on `W_N(p)` for all `p > 3`:
+- For `3 < p ≤ 4`: `N^{p-3} ≤ W_N(p) ≤ N^{p-3} / (p - 3)`.
+- For `4 ≤ p`: `N^{p-3} / (p - 3) ≤ W_N(p) ≤ N^{p-3}`.
+In particular `W_N(p) = Θ(N^{p-3})` with explicit constants across all `p ∈ (3, 5)`. -/
+theorem signalWeight_poly_bounds {p : ℝ} {N : ℕ} (hN : 1 ≤ N) (hp3 : 3 < p) :
+    (p ≤ 4 → (N : ℝ) ^ (p - 3) ≤ signalWeight p N ∧
+        signalWeight p N ≤ (N : ℝ) ^ (p - 3) / (p - 3)) ∧
+    (4 ≤ p → (N : ℝ) ^ (p - 3) / (p - 3) ≤ signalWeight p N ∧
+        signalWeight p N ≤ (N : ℝ) ^ (p - 3)) := by
+  have hα : 0 < p - 3 := by linarith
+  have hN_pos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast hN
+  have hterm_eq : ∀ i : ℕ, (tick i) ^ (4 - p) = ((i : ℝ) + 1) ^ (p - 4) := fun i => by
+    unfold tick
+    rw [Real.inv_rpow (by positivity : (0 : ℝ) ≤ (i : ℝ) + 1), ← Real.rpow_neg (by positivity)]
+    congr 1; ring
+  have hpow_step : ∀ {a b : ℝ}, 0 ≤ a → a ≤ b →
+      (p ≤ 4 → 0 < a → b ^ (p - 4) * (b - a) ≤ (b ^ (p - 3) - a ^ (p - 3)) / (p - 3)) ∧
+      (4 ≤ p → (b ^ (p - 3) - a ^ (p - 3)) / (p - 3) ≤ b ^ (p - 4) * (b - a)) := by
+    intro a b ha hab
+    have hf_cont : ContinuousOn (fun x : ℝ => x ^ (p - 3)) (Icc a b) :=
+      ContinuousOn.rpow_const continuousOn_id (fun _ _ => Or.inr hα.le)
+    have hf_deriv : ∀ x ∈ Ioo a b, HasDerivAt (fun x : ℝ => x ^ (p - 3)) ((p - 3) * x ^ (p - 4)) x := by
+      intro x hx
+      have hx0 : 0 < x := ha.trans_lt hx.1
+      have hd : HasDerivAt (fun w : ℝ => Real.exp ((p - 3) * Real.log w))
+          (Real.exp ((p - 3) * Real.log x) * ((p - 3) * x⁻¹)) x :=
+        ((Real.hasDerivAt_log hx0.ne').const_mul (p - 3)).exp
+      have heq_ev : (fun w : ℝ => w ^ (p - 3)) =ᶠ[𝓝 x] (fun w : ℝ => Real.exp ((p - 3) * Real.log w)) := by
+        filter_upwards [Ioi_mem_nhds hx0] with w hw
+        rw [Real.rpow_def_of_pos hw, mul_comm]
+      have hd' : HasDerivAt (fun w : ℝ => w ^ (p - 3))
+          (Real.exp ((p - 3) * Real.log x) * ((p - 3) * x⁻¹)) x :=
+        hd.congr_of_eventuallyEq heq_ev
+      convert hd' using 1
+      rw [mul_comm (p - 3) (Real.log x), ← Real.rpow_def_of_pos hx0]
+      have hpow : x ^ (p - 4) = x ^ (p - 3) * x⁻¹ := by
+        rw [show x⁻¹ = x ^ (-1 : ℝ) by rw [Real.rpow_neg_one], ← Real.rpow_add hx0]
+        congr 1; ring
+      rw [hpow]; ring
+    constructor
+    · intro hp4 ha0
+      rcases eq_or_lt_of_le hab with rfl | hlt
+      · simp
+      · obtain ⟨c, hc, hmc⟩ := exists_hasDerivAt_eq_slope (fun x : ℝ => x ^ (p - 3))
+          (fun x => (p - 3) * x ^ (p - 4)) hlt hf_cont hf_deriv
+        have hc_pos : 0 < c := ha.trans_lt hc.1
+        have hb_pos : 0 < b := ha.trans_lt hlt
+        have hmono : b ^ (p - 4) ≤ c ^ (p - 4) := by
+          have hneg : 0 ≤ -(p - 4) := by linarith
+          have h1 : c ^ (-(p - 4)) ≤ b ^ (-(p - 4)) :=
+            Real.rpow_le_rpow hc_pos.le hc.2.le hneg
+          rw [Real.rpow_neg hc_pos.le, Real.rpow_neg hb_pos.le] at h1
+          exact (inv_le_inv₀ (Real.rpow_pos_of_pos hc_pos _)
+            (Real.rpow_pos_of_pos hb_pos _)).mp h1
+        have hba : 0 < b - a := sub_pos.mpr hlt
+        have heq : (b ^ (p - 3) - a ^ (p - 3)) / (p - 3) = c ^ (p - 4) * (b - a) := by
+          have := congrArg (fun z => z * (b - a) / (p - 3)) hmc
+          dsimp only at this
+          field_simp [hba.ne', hα.ne'] at this ⊢
+          linarith
+        rw [heq]
+        exact mul_le_mul_of_nonneg_right hmono hba.le
+    · intro hp4
+      rcases eq_or_lt_of_le hab with rfl | hlt
+      · simp
+      · obtain ⟨c, hc, hmc⟩ := exists_hasDerivAt_eq_slope (fun x : ℝ => x ^ (p - 3))
+          (fun x => (p - 3) * x ^ (p - 4)) hlt hf_cont hf_deriv
+        have hc_pos : 0 < c := ha.trans_lt hc.1
+        have hmono : c ^ (p - 4) ≤ b ^ (p - 4) :=
+          Real.rpow_le_rpow hc_pos.le hc.2.le (by linarith)
+        have hba : 0 < b - a := sub_pos.mpr hlt
+        have heq : (b ^ (p - 3) - a ^ (p - 3)) / (p - 3) = c ^ (p - 4) * (b - a) := by
+          have := congrArg (fun z => z * (b - a) / (p - 3)) hmc
+          dsimp only at this
+          field_simp [hba.ne', hα.ne'] at this ⊢
+          linarith
+        rw [heq]
+        exact mul_le_mul_of_nonneg_right hmono hba.le
+  constructor
+  · intro hp4
+    constructor
+    · -- Lower bound: every term `k^{p-4} ≥ N^{p-4}` since `p - 4 ≤ 0`.
+      unfold signalWeight
+      have hterm_ge : ∀ i ∈ range N, (N : ℝ) ^ (p - 4) ≤ (tick i) ^ (4 - p) := by
+        intro i hi
+        rw [hterm_eq i]
+        have hi_le : ((i : ℝ) + 1) ≤ (N : ℝ) := by
+          have : i + 1 ≤ N := Finset.mem_range.mp hi
+          exact_mod_cast this
+        have hi_pos : (0 : ℝ) < (i : ℝ) + 1 := by positivity
+        have h1 : ((i : ℝ) + 1) ^ (-(p - 4)) ≤ (N : ℝ) ^ (-(p - 4)) :=
+          Real.rpow_le_rpow hi_pos.le hi_le (by linarith)
+        rw [Real.rpow_neg hi_pos.le, Real.rpow_neg hN_pos.le] at h1
+        exact (inv_le_inv₀ (Real.rpow_pos_of_pos hi_pos _)
+          (Real.rpow_pos_of_pos hN_pos _)).mp h1
+      have hsum := Finset.sum_le_sum hterm_ge
+      rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul] at hsum
+      have hmul : (N : ℝ) * (N : ℝ) ^ (p - 4) = (N : ℝ) ^ (p - 3) := by
+        rw [show (N : ℝ) * (N : ℝ) ^ (p - 4) = (N : ℝ) ^ (1 : ℝ) * (N : ℝ) ^ (p - 4) by
+          rw [Real.rpow_one], ← Real.rpow_add hN_pos]
+        congr 1; ring
+      rwa [hmul] at hsum
+    · -- Upper bound by induction: `W_N(p) ≤ 1 + (N^{p-3} - 1) / (p - 3) ≤ N^{p-3} / (p - 3)`.
+      have hstrong : ∀ m : ℕ, 1 ≤ m → signalWeight p m ≤ 1 + ((m : ℝ) ^ (p - 3) - 1) / (p - 3) := by
+        intro m hm
+        induction m, hm using Nat.le_induction with
+        | base =>
+          unfold signalWeight; simp [tick]
+        | succ k hk ih =>
+          unfold signalWeight at ih ⊢
+          rw [Finset.sum_range_succ, hterm_eq k]
+          have hk_pos : (0 : ℝ) < (k : ℝ) := by exact_mod_cast hk
+          have hst := (hpow_step hk_pos.le (by linarith : (k : ℝ) ≤ (k : ℝ) + 1)).1 hp4 hk_pos
+          have hsub : ((k : ℝ) + 1) - (k : ℝ) = 1 := by ring
+          rw [hsub, mul_one] at hst
+          push_cast
+          rw [sub_div] at ih hst ⊢
+          linarith
+      have h1 := hstrong N hN
+      have h2 : 1 ≤ 1 / (p - 3) := by rw [le_div_iff₀ hα]; linarith
+      have h3 : 1 + ((N : ℝ) ^ (p - 3) - 1) / (p - 3) ≤ (N : ℝ) ^ (p - 3) / (p - 3) := by
+        rw [sub_div]; linarith
+      exact h1.trans h3
+  · intro hp4
+    constructor
+    · -- Lower bound by induction: `N^{p-3} / (p - 3) ≤ W_N(p)`.
+      have hstrong : ∀ m : ℕ, (m : ℝ) ^ (p - 3) / (p - 3) ≤ signalWeight p m := by
+        intro m
+        induction m with
+        | zero =>
+          unfold signalWeight
+          rw [Finset.sum_range_zero, Nat.cast_zero, Real.zero_rpow hα.ne', zero_div]
+        | succ k ih =>
+          unfold signalWeight at ih ⊢
+          rw [Finset.sum_range_succ, hterm_eq k]
+          have hst := (hpow_step (Nat.cast_nonneg k) (by linarith : (k : ℝ) ≤ (k : ℝ) + 1)).2 hp4
+          have hsub : ((k : ℝ) + 1) - (k : ℝ) = 1 := by ring
+          rw [hsub, mul_one] at hst
+          push_cast
+          rw [sub_div] at hst
+          linarith
+      exact hstrong N
+    · -- Upper bound: every term `k^{p-4} ≤ N^{p-4}` since `p - 4 ≥ 0`.
+      unfold signalWeight
+      have hterm_le : ∀ i ∈ range N, (tick i) ^ (4 - p) ≤ (N : ℝ) ^ (p - 4) := by
+        intro i hi
+        rw [hterm_eq i]
+        have hi_le : ((i : ℝ) + 1) ≤ (N : ℝ) := by
+          have : i + 1 ≤ N := Finset.mem_range.mp hi
+          exact_mod_cast this
+        exact Real.rpow_le_rpow (by positivity) hi_le (by linarith)
+      have hsum := Finset.sum_le_sum hterm_le
+      rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul] at hsum
+      have hmul : (N : ℝ) * (N : ℝ) ^ (p - 4) = (N : ℝ) ^ (p - 3) := by
+        rw [show (N : ℝ) * (N : ℝ) ^ (p - 4) = (N : ℝ) ^ (1 : ℝ) * (N : ℝ) ^ (p - 4) by
+          rw [Real.rpow_one], ← Real.rpow_add hN_pos]
+        congr 1; ring
+      rwa [hmul] at hsum
 
 end ModularTime.Gowdy

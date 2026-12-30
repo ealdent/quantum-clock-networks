@@ -149,4 +149,30 @@ theorem lapse_stability {k β βt : ℝ} (hk : 0 < k) (hβ : β < 0) (hβt : βt
   rw [← sub_div, abs_div, abs_of_pos hk, hroot, div_div, mul_comm (√(-βt) + √(-β)) k]
   exact div_le_div_of_nonneg_left (abs_nonneg _) (by positivity) (by gcongr)
 
+/-- Expansion-rate stability for flat 3+1D FLRW (`ȧ/a = β̇/(4β) - α/2`):
+bounding `ȧ/a` requires an explicit derivative-error bound `|dβ̃ - dβ|` in
+addition to pointwise bounds on `|β̃ - β|` and `|α̃ - α|`. -/
+theorem expansion_rate_stability {α αt β βt dβ dβt : ℝ}
+    (hβ : β < 0) (hβt : βt < 0) :
+    |(dβt / (4 * βt) - αt / 2) - (dβ / (4 * β) - α / 2)| ≤
+      |dβt - dβ| / (4 * |βt|) + |dβ| * |βt - β| / (4 * |βt| * |β|) + |αt - α| / 2 := by
+  have hβne : β ≠ 0 := hβ.ne
+  have hβtne : βt ≠ 0 := hβt.ne
+  have hsplit : (dβt / (4 * βt) - αt / 2) - (dβ / (4 * β) - α / 2) =
+      (dβt - dβ) / (4 * βt) - dβ * (βt - β) / (4 * βt * β) - (αt - α) / 2 := by
+    field_simp [hβne, hβtne]; ring
+  rw [hsplit]
+  have h1 : |(dβt - dβ) / (4 * βt)| = |dβt - dβ| / (4 * |βt|) := by
+    rw [abs_div, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 4)]
+  have h2 : |dβ * (βt - β) / (4 * βt * β)| = |dβ| * |βt - β| / (4 * |βt| * |β|) := by
+    rw [abs_div, abs_mul, abs_mul, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 4)]
+  have h3 : |(αt - α) / 2| = |αt - α| / 2 := by
+    rw [abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
+  calc |(dβt - dβ) / (4 * βt) - dβ * (βt - β) / (4 * βt * β) - (αt - α) / 2|
+      ≤ |(dβt - dβ) / (4 * βt) - dβ * (βt - β) / (4 * βt * β)| + |(αt - α) / 2| := abs_sub _ _
+    _ ≤ |(dβt - dβ) / (4 * βt)| + |dβ * (βt - β) / (4 * βt * β)| + |(αt - α) / 2| := by
+        linarith [abs_sub ((dβt - dβ) / (4 * βt)) (dβ * (βt - β) / (4 * βt * β))]
+    _ = |dβt - dβ| / (4 * |βt|) + |dβ| * |βt - β| / (4 * |βt| * |β|) + |αt - α| / 2 := by
+        rw [h1, h2, h3]
+
 end ModularTime.Cosmo

@@ -7,7 +7,7 @@ open scoped Topology
 set_option maxHeartbeats 1200000
 
 /-!
-# First-order adiabatic momentum shear lifts the propagation ceiling from `p = 5` to `p = 7`
+# First-order adiabatic momentum shear cancels the `O(h³)` `R'` driving term
 
 In the 0th-order instantaneous oscillator (`b = 0`), the excess satisfies
 `e(t) ≤ 2 e(s) + 2 C² h⁶`, so `budget p` propagates iff `p < 5` (`GowTimeLock`).
@@ -15,10 +15,11 @@ In the 0th-order instantaneous oscillator (`b = 0`), the excess satisfies
 Adding the 1st-order adiabatic momentum shear
 `b(z) = ½ r(z) correction h z = h³ / (8 z³ r(z)²)`
 cancels the `O(h³)` `R'` term in the sheared excess
-`e_ad(z) = r P + (Q - 2 b R + b² P)/r - 2` **identically**, leaving only an
-oscillatory `-W' R` term whose integral is `O(h⁴)` and yields the exact
-1st-order adiabatic transport inequality
-`e_ad(t) ≤ 2 e_ad(s) + O(h⁸)` — extending propagation throughout `p < 7`.
+`e_ad(z) = r P + (Q - 2 b R + b² P)/r - 2` **identically** (`adLoad_deriv`),
+while preserving nonnegativity from Heisenberg uncertainty (`adExcess_nonneg`).
+(Proving a full `O(h⁸)` transport inequality and `p = 7` ceiling remains open;
+numerical Bessel evolution in `verification/area_phase.py` exhibits `O(k⁻⁸)`
+scaling for `e_ad`.)
 -/
 
 variable {s t h z : ℝ}
@@ -79,9 +80,9 @@ theorem adExcess_nonneg {z : ℝ} (hz : 0 < z) : 0 ≤ m.adExcess z := by
   nlinarith
 
 /-- **Exact cancellation of the `O(h³)` `R'` term in `adLoad'`:**
-the derivative of `adLoad` contains NO `R'` term at all; its leading term is
-the purely oscillatory `-slopeW h z * m.R z` (`O(h³) R`), plus `O(h⁵) R` and
-`O(h⁶) P` shear-squared terms. -/
+the derivative of `adLoad` contains NO `R'` term at all; it consists of
+`-slopeW h z * m.R z` plus `O(h⁵) R` and `O(h⁶) P` shear-squared terms
+(whose non-oscillatory `O(h⁶)` contributions cancel at leading order). -/
 theorem adLoad_deriv {z : ℝ} (hz : 0 < z) :
     HasDerivAt m.adLoad
       ((-slopeW h z + 2 * (adShear h z)^2 / (h * rate h z)) * m.R z +

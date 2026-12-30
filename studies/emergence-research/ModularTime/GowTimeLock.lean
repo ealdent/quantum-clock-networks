@@ -14,7 +14,7 @@ For the instantaneous-oscillator regularity domains
 `D_p(z) = { w : Waves | budget p (fun n => (w n).excess z) }`:
 1. `Waves.conserved_subfive`: for every real `p < 5`, `D_p(s) = D_p(t)` for all
    positive `s, t` (two-way dynamical propagation).
-2. `Moments.anisotropy_lower`: via the exact complex moment ODE
+2. `Moments.two_slice_floor`: via the exact complex moment ODE
    `Z' + (2 i r / h) Z = (r' / r) E` for `Z = (r P - Q/r) + 2 i R`, every
    state satisfies `e(s) + e(t) ≥ c(s,t) h⁶` for sufficiently small `h` whenever
    `s ≠ t`.

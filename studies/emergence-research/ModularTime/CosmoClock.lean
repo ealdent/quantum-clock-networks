@@ -176,4 +176,159 @@ theorem gain_invariant {g g00 g01 g11 g02 g12 : ℝ} (hg : g ≠ 0) :
         g^4 * (g00 * g11 - g01^2) := by ring
     rw [hnum, hden, mul_div_mul_left _ _ hg4]
 
+/-- **Centering invariance of the canonical commutator:** subtracting real
+expectations `μq • ψ, μp • ψ` (where `⟪ψ, q⟫ = μq ‖ψ‖²` and `⟪ψ, p⟫ = μp ‖ψ‖²`,
+as holds for symmetric operators `q, p` on `ψ`) leaves `Im ⟪q, p⟫` unchanged. -/
+theorem centered_im_inner {q p ψ : E} {μq μp : ℝ}
+    (hq : ⟪ψ, q⟫_ℂ = ((μq * ‖ψ‖^2 : ℝ) : ℂ))
+    (hp : ⟪ψ, p⟫_ℂ = ((μp * ‖ψ‖^2 : ℝ) : ℂ)) :
+    (⟪q - μq • ψ, p - μp • ψ⟫_ℂ).im = (⟪q, p⟫_ℂ).im := by
+  have hq' : ⟪q, ψ⟫_ℂ = ((μq * ‖ψ‖^2 : ℝ) : ℂ) := by
+    rw [← inner_conj_symm, hq, Complex.conj_ofReal]
+  have hψ : ⟪ψ, ψ⟫_ℂ = ((‖ψ‖^2 : ℝ) : ℂ) := by
+    rw [inner_self_eq_norm_sq_to_K (𝕜 := ℂ)]
+    simp
+  rw [inner_sub_left, inner_sub_right, inner_sub_right,
+    ← Complex.coe_smul, ← Complex.coe_smul,
+    inner_smul_left, inner_smul_left, inner_smul_right, inner_smul_right,
+    Complex.conj_ofReal, hq', hp, hψ]
+  simp only [Complex.sub_im, Complex.im_ofReal_mul, Complex.ofReal_im, mul_zero, sub_zero]
+
+/-- **Mixed-state / direct-sum Heisenberg Gram floor:** for any finite ensemble
+`w : ι → ℝ` (`0 ≤ w j`) of trajectories `(x j, y j)` (covering mixed states
+`ρ = ∑ w_j |ψ_j⟩⟨ψ_j|` with `∑ w_j = 1`, as well as translation-invariant
+cosine+sine pairs with `w = (1, 1)`), the ensemble-averaged real 2×2 Gram
+determinant dominates `(∑ w_j Im ⟪x_j, y_j⟫)²`. -/
+theorem ensemble_det_ge_im_sq {ι : Type*} (s : Finset ι) (w : ι → ℝ) (x y : ι → E)
+    (hw : ∀ j ∈ s, 0 ≤ w j) :
+    (∑ j ∈ s, w j * (⟪x j, y j⟫_ℂ).im)^2 ≤
+      (∑ j ∈ s, w j * ‖x j‖^2) * (∑ j ∈ s, w j * ‖y j‖^2) -
+        (∑ j ∈ s, w j * (⟪x j, y j⟫_ℂ).re)^2 := by
+  set z : ℂ := ∑ j ∈ s, ((w j : ℝ) : ℂ) * ⟪x j, y j⟫_ℂ
+  have hz_re : z.re = ∑ j ∈ s, w j * (⟪x j, y j⟫_ℂ).re := by
+    dsimp only [z]; rw [Complex.re_sum]
+    exact Finset.sum_congr rfl fun j _ => Complex.re_ofReal_mul _ _
+  have hz_im : z.im = ∑ j ∈ s, w j * (⟪x j, y j⟫_ℂ).im := by
+    dsimp only [z]; rw [Complex.im_sum]
+    exact Finset.sum_congr rfl fun j _ => Complex.im_ofReal_mul _ _
+  have hnorm_z : ‖z‖ ≤ ∑ j ∈ s, (√(w j) * ‖x j‖) * (√(w j) * ‖y j‖) := by
+    calc ‖z‖ ≤ ∑ j ∈ s, ‖((w j : ℝ) : ℂ) * ⟪x j, y j⟫_ℂ‖ := norm_sum_le _ _
+      _ = ∑ j ∈ s, w j * ‖⟪x j, y j⟫_ℂ‖ := by
+          apply Finset.sum_congr rfl; intro j hj
+          rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (hw j hj)]
+      _ ≤ ∑ j ∈ s, w j * (‖x j‖ * ‖y j‖) := by
+          apply Finset.sum_le_sum; intro j hj
+          exact mul_le_mul_of_nonneg_left (norm_inner_le_norm (𝕜 := ℂ) (x j) (y j)) (hw j hj)
+      _ = ∑ j ∈ s, (√(w j) * ‖x j‖) * (√(w j) * ‖y j‖) := by
+          apply Finset.sum_congr rfl; intro j hj
+          have hsq : √(w j) * √(w j) = w j := Real.mul_self_sqrt (hw j hj)
+          calc w j * (‖x j‖ * ‖y j‖) = (√(w j) * √(w j)) * (‖x j‖ * ‖y j‖) := by rw [hsq]
+            _ = (√(w j) * ‖x j‖) * (√(w j) * ‖y j‖) := by ring
+  have hcs := Finset.sum_mul_sq_le_sq_mul_sq s (fun j => √(w j) * ‖x j‖) (fun j => √(w j) * ‖y j‖)
+  have hx_eq : (∑ j ∈ s, (√(w j) * ‖x j‖)^2) = ∑ j ∈ s, w j * ‖x j‖^2 := by
+    apply Finset.sum_congr rfl; intro j hj
+    rw [mul_pow, Real.sq_sqrt (hw j hj)]
+  have hy_eq : (∑ j ∈ s, (√(w j) * ‖y j‖)^2) = ∑ j ∈ s, w j * ‖y j‖^2 := by
+    apply Finset.sum_congr rfl; intro j hj
+    rw [mul_pow, Real.sq_sqrt (hw j hj)]
+  have hsq_z : ‖z‖^2 ≤ (∑ j ∈ s, w j * ‖x j‖^2) * (∑ j ∈ s, w j * ‖y j‖^2) := by
+    calc ‖z‖^2 ≤ (∑ j ∈ s, (√(w j) * ‖x j‖) * (√(w j) * ‖y j‖))^2 :=
+          pow_le_pow_left₀ (norm_nonneg _) hnorm_z 2
+      _ ≤ (∑ j ∈ s, (√(w j) * ‖x j‖)^2) * (∑ j ∈ s, (√(w j) * ‖y j‖)^2) := hcs
+      _ = (∑ j ∈ s, w j * ‖x j‖^2) * (∑ j ∈ s, w j * ‖y j‖^2) := by rw [hx_eq, hy_eq]
+  have hnsq : z.re^2 + z.im^2 = ‖z‖^2 := by
+    rw [← Complex.normSq_eq_norm_sq, Complex.normSq_apply]; ring
+  rw [← hz_re, ← hz_im]
+  linarith
+
+/-- **Mixed-state / direct-sum Cramer recovery:** if every branch `j ∈ s` obeys
+the same linear ODE `z j = α • y j + β • x j` and the ensemble-averaged 2×2
+Gram determinant is positive, Cramer's rule on the ensemble-averaged Gram
+entries recovers `(β, α)` identically. -/
+theorem ensemble_gram_recover {ι : Type*} (s : Finset ι) (w : ι → ℝ) (x y z : ι → E)
+    {α β : ℝ}
+    (hode : ∀ j ∈ s, z j = α • y j + β • x j)
+    (hdet : 0 < (∑ j ∈ s, w j * ‖x j‖^2) * (∑ j ∈ s, w j * ‖y j‖^2) -
+      (∑ j ∈ s, w j * (⟪x j, y j⟫_ℂ).re)^2) :
+    let g00 := ∑ j ∈ s, w j * ‖x j‖^2
+    let g01 := ∑ j ∈ s, w j * (⟪x j, y j⟫_ℂ).re
+    let g11 := ∑ j ∈ s, w j * ‖y j‖^2
+    let g02 := ∑ j ∈ s, w j * (⟪x j, z j⟫_ℂ).re
+    let g12 := ∑ j ∈ s, w j * (⟪y j, z j⟫_ℂ).re
+    cramerBeta g00 g01 g11 g02 g12 = β ∧ cramerAlpha g00 g01 g11 g02 g12 = α := by
+  intro g00 g01 g11 g02 g12
+  have h02 : g02 = α * g01 + β * g00 := by
+    dsimp only [g02, g01, g00]
+    rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl; intro j hj
+    have hj02 : (⟪x j, z j⟫_ℂ).re = α * (⟪x j, y j⟫_ℂ).re + β * ‖x j‖^2 := by
+      rw [hode j hj, inner_add_right, ← Complex.coe_smul, ← Complex.coe_smul,
+        inner_smul_right, inner_smul_right, inner_self_eq_norm_sq_to_K (𝕜 := ℂ)]
+      simp only [Complex.add_re, Complex.re_ofReal_mul, RCLike.ofReal_eq_complex_ofReal,
+        ← Complex.ofReal_pow, Complex.ofReal_re]
+    rw [hj02]; ring
+  have h12 : g12 = α * g11 + β * g01 := by
+    dsimp only [g12, g11, g01]
+    rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl; intro j hj
+    have hsym : (⟪y j, x j⟫_ℂ).re = (⟪x j, y j⟫_ℂ).re := by
+      rw [← inner_conj_symm, Complex.conj_re]
+    have hj12 : (⟪y j, z j⟫_ℂ).re = α * ‖y j‖^2 + β * (⟪x j, y j⟫_ℂ).re := by
+      rw [hode j hj, inner_add_right, ← Complex.coe_smul, ← Complex.coe_smul,
+        inner_smul_right, inner_smul_right, inner_self_eq_norm_sq_to_K (𝕜 := ℂ)]
+      simp only [Complex.add_re, Complex.re_ofReal_mul, RCLike.ofReal_eq_complex_ofReal,
+        ← Complex.ofReal_pow, Complex.ofReal_re, hsym]
+    rw [hj12]; ring
+  have hd : g00 * g11 - g01^2 ≠ 0 := ne_of_gt hdet
+  constructor
+  · simp only [cramerBeta, h02, h12]
+    have hnum : g11 * (α * g01 + β * g00) - g01 * (α * g11 + β * g01) =
+        β * (g00 * g11 - g01^2) := by ring
+    rw [hnum, mul_div_cancel_right₀ _ hd]
+  · simp only [cramerAlpha, h02, h12]
+    have hnum : g00 * (α * g11 + β * g01) - g01 * (α * g01 + β * g00) =
+        α * (g00 * g11 - g01^2) := by ring
+    rw [hnum, mul_div_cancel_right₀ _ hd]
+
+/-- Real symmetric two-point correlation function `W(F, x, y) = Re ⟪F x, F y⟫`. -/
+def correlator (F : ℝ → E) (x y : ℝ) : ℝ := (⟪F x, F y⟫_ℂ).re
+
+/-- **Correlator-to-Gram derivative link:** for any trajectory `F` with
+`HasDerivAt F (F' x) x` near `u` and `HasDerivAt F' F2 u`, the mixed partial
+derivatives of `W(x, y) = Re ⟪F x, F y⟫` at `(u, u)` yield the exact Gram
+entries `(G00, G01, G11, G02, G12)`. -/
+theorem correlator_gram_derivs {F F' : ℝ → E} {F2 : E} {u : ℝ}
+    (hF : HasDerivAt F (F' u) u) (hF' : HasDerivAt F' F2 u) :
+    correlator F u u = ‖F u‖^2 ∧
+    HasDerivAt (fun y => correlator F u y) (⟪F u, F' u⟫_ℂ).re u ∧
+    HasDerivAt (fun x => (⟪F x, F' u⟫_ℂ).re) (‖F' u‖^2) u ∧
+    HasDerivAt (fun y => (⟪F u, F' y⟫_ℂ).re) (⟪F u, F2⟫_ℂ).re u ∧
+    HasDerivAt (fun y => (⟪F' u, F' y⟫_ℂ).re) (⟪F' u, F2⟫_ℂ).re u := by
+  have hre : ∀ (a : E) {g : ℝ → E} {dg : E}, HasDerivAt g dg u →
+      HasDerivAt (fun t => (⟪a, g t⟫_ℂ).re) (⟪a, dg⟫_ℂ).re u := by
+    intro a g dg hg
+    let L : E →L[ℝ] ℝ := LinearMap.mkContinuous
+      { toFun := fun v => (⟪a, v⟫_ℂ).re
+        map_add' := fun v w => by rw [inner_add_right, Complex.add_re]
+        map_smul' := fun r v => by
+          rw [← Complex.coe_smul, inner_smul_right, Complex.re_ofReal_mul]; rfl }
+      ‖a‖
+      (fun v => by
+        rw [Real.norm_eq_abs]
+        exact (Complex.abs_re_le_norm _).trans (norm_inner_le_norm (𝕜 := ℂ) a v))
+    exact L.hasFDerivAt.comp_hasDerivAt u hg
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · unfold correlator
+    rw [inner_self_eq_norm_sq_to_K (𝕜 := ℂ)]
+    simp [← Complex.ofReal_pow]
+  · exact hre (F u) hF
+  · have hsym : (fun x => (⟪F x, F' u⟫_ℂ).re) = (fun x => (⟪F' u, F x⟫_ℂ).re) := by
+      funext x; rw [← inner_conj_symm, Complex.conj_re]
+    rw [hsym]
+    convert hre (F' u) hF using 1
+    rw [inner_self_eq_norm_sq_to_K (𝕜 := ℂ)]
+    simp [← Complex.ofReal_pow]
+  · exact hre (F u) hF'
+  · exact hre (F' u) hF'
+
 end ModularTime.Cosmo
