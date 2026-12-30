@@ -2693,6 +2693,18 @@ EXPECTED = {
     "gravity/TensorCubicGenerator.lean": 3,
     "gravity/TensorCubicGenerating.lean": 3,
     "gravity/TensorCubicLaboratory.lean": 3,
+    "gravity/ParityCayleyCommutation.lean": 2,
+    "gravity/ParityCayleyPowers.lean": 1,
+    "gravity/ParityCayleyRefinement.lean": 2,
+    "gravity/ParityCayleyAddition.lean": 1,
+    "gravity/ParityCayleyFlow.lean": 4,
+    "gravity/ParityCayleyDynamics.lean": 3,
+    "gravity/ParityCayleyGenerator.lean": 3,
+    "gravity/ParityCayleyEstimate.lean": 2,
+    "gravity/ParityCayleyDetermination.lean": 2,
+    "gravity/ParityCayleyGroup.lean": 7,
+    "gravity/TensorCubicFlow.lean": 5,
+    "gravity/TensorCubicGroup.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -5285,6 +5297,18 @@ IMPORTS = {
     "gravity/TensorCubicGenerator.lean": ("gravity/TensorCubicMatrixBound.lean", "gravity/TensorCubicPulse.lean", "gravity/DeSitterWick.lean", "gravity/DeSitterWickParity.lean", "gravity/ParityCayley.lean"),
     "gravity/TensorCubicGenerating.lean": ("gravity/TensorCubicGenerator.lean",),
     "gravity/TensorCubicLaboratory.lean": ("gravity/TensorCubicProtocol.lean", "gravity/TensorCubicGenerating.lean"),
+    "gravity/ParityCayleyCommutation.lean": ("gravity/ParityCayley.lean",),
+    "gravity/ParityCayleyPowers.lean": ("gravity/ParityCayleyCommutation.lean",),
+    "gravity/ParityCayleyRefinement.lean": ("gravity/ParityCayleyPowers.lean",),
+    "gravity/ParityCayleyAddition.lean": ("gravity/ParityCayleyRefinement.lean",),
+    "gravity/ParityCayleyFlow.lean": ("gravity/ParityCayleyAddition.lean",),
+    "gravity/ParityCayleyDynamics.lean": ("gravity/ParityCayleyFlow.lean",),
+    "gravity/ParityCayleyGenerator.lean": ("gravity/ParityCayleyDynamics.lean",),
+    "gravity/ParityCayleyEstimate.lean": ("gravity/ParityCayleyGenerator.lean",),
+    "gravity/ParityCayleyDetermination.lean": ("gravity/ParityCayleyEstimate.lean",),
+    "gravity/ParityCayleyGroup.lean": ("gravity/ParityCayleyDetermination.lean",),
+    "gravity/TensorCubicFlow.lean": ("gravity/TensorCubicLaboratory.lean", "gravity/ParityCayleyEstimate.lean"),
+    "gravity/TensorCubicGroup.lean": ("gravity/TensorCubicFlow.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
