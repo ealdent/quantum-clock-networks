@@ -278,40 +278,42 @@ theorem rest_limit {K : ℝ} (bd : ∀ a b τ, ‖μ a b τ‖ ≤ K) (h : ∀�
     rw [this]
     refine mul_lt_of_lt_one_right (by linarith) ((div_lt_one (by positivity)).mpr (by linarith))
   linarith
+
+include cμ in
+/-- **The larger determinants, for every metric on the axis.** If the smaller ones go to `e^{2G}` and the least length of the first direction is `e^H`, the larger ones go to `e^{H + 2G}`. -/
+theorem corner_from {K : ℝ} (bd : ∀ a b τ, ‖μ a b τ‖ ≤ K) {H G : ℝ} (lim : Tendsto (fun N => classical (shaped μ) (mode N) (ρ, τ)) atTop (𝓝 (Real.exp (2 * G) : ℂ))) (least : IsLeast {s : ℝ | ∃ p, Trial p (lone 0) ∧ s = (average (shaped μ) p ρ τ).re} (Real.exp H)) :
+    Tendsto (fun N => classical (shaped μ) (more N) (ρ, τ)) atTop (𝓝 (Real.exp (H + 2 * G) : ℂ)) := by
+  have pos : (Real.exp (2 * G) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (Real.exp_pos _).ne'
+  have unit : ∀ᶠ N in atTop, IsUnit (gram (rungs cμ ρ τ N) (rungs cμ ρ τ N)).det := by
+    filter_upwards [lim.eventually_ne pos] with N hN
+    rw [rungs_det]
+    exact isUnit_iff_ne_zero.mpr hN
+  have r2 := (rest_limit cμ ρ τ bd unit least).pow 2
+  rw [Real.sq_sqrt (Real.exp_pos _).le] at r2
+  have t := lim.mul ((Complex.continuous_ofReal.tendsto _).comp r2)
+  rw [← Complex.ofReal_mul, ← Real.exp_add, add_comm (2 * _)] at t
+  refine t.congr' ?_
+  filter_upwards [unit] with N hN
+  exact (more_det cμ ρ τ hN).symm
 end seen
 
 section state
 variable {α ν ρ : ℝ} (α0 : 0 < α) (ν0 : 0 < ν) (ρ0 : 0 < ρ) (τ : ℝ)
 include α0 ν0 ρ0
 
-/-- **The larger determinants go to `e^{H + 2γ}`.** -/
+/-- **The larger determinants for the metric with both polarizations.** -/
 theorem corner_limit : Tendsto (fun N => classical (Rated.axial α ν) (more N) (ρ, τ)) atTop (𝓝 (Real.exp (Entire.height α ν τ ρ + 2 * Tempo.tempo α ν ρ τ) : ℂ)) := by
   obtain ⟨K, bd⟩ := Twisted.tones_bounded α0 ν0
-  have cμ := Twisted.tones_continuous α0 ν0
   have e : shaped (Turns.tones α ν) = Rated.axial α ν := by
     funext a b τ
     exact Twisted.shaped_tones α0 ν0 τ a b
-  have lim := Lumped.rate_limit α0 ν0 ρ0 τ
-  have pos : (Real.exp (2 * Tempo.tempo α ν ρ τ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (Real.exp_pos _).ne'
-  have unit : ∀ᶠ N in atTop, IsUnit (gram (rungs cμ ρ τ N) (rungs cμ ρ τ N)).det := by
-    filter_upwards [lim.eventually_ne pos] with N hN
-    rw [rungs_det, e]
-    exact isUnit_iff_ne_zero.mpr hN
   have least := Whirl.event_least α0 ν0 ρ0 τ (lone 0)
   have l : Whirl.long α ν ρ τ (lone 0) = Real.exp (Entire.height α ν τ ρ) := by
     rw [Entire.height, show Entire.entry α ν false false τ ρ = Whirl.event α ν false false ρ τ from rfl, Real.exp_log (Whirl.event_pos α0 ν0 ρ0 τ).1]
     simp [Whirl.long, lone]
   rw [l] at least
-  have r := rest_limit cμ ρ τ bd unit (by rw [e]; exact least)
-  have r2 := (r.pow 2)
-  rw [Real.sq_sqrt (Real.exp_pos _).le] at r2
-  have t := lim.mul ((Complex.continuous_ofReal.tendsto _).comp r2)
-  rw [← Complex.ofReal_mul, ← Real.exp_add, add_comm (2 * _)] at t
-  refine t.congr' ?_
-  filter_upwards [unit] with N hN
-  have := more_det cμ ρ τ hN
-  rw [e] at this
-  exact this.symm
+  have t := corner_from (Twisted.tones_continuous α0 ν0) ρ τ bd (H := Entire.height α ν τ ρ) (G := Tempo.tempo α ν ρ τ) (by rw [e]; exact Lumped.rate_limit α0 ν0 ρ0 τ) (by rw [e]; exact least)
+  rwa [e] at t
 end state
 
 #print axioms polynomials
@@ -335,5 +337,6 @@ end state
 #print axioms mix_seen
 #print axioms mix_polynomial
 #print axioms rest_limit
+#print axioms corner_from
 #print axioms corner_limit
 end Corner

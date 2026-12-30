@@ -2,9 +2,9 @@ import Paced
 import Corner
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
-/- **Quantum clocks in the quantum geometry show the proper time.** A clock is a quantum system with finitely many energies. It rests at some distance from the axis, and its energy counts in the time that passes at its place. So its motion is driven by its own energy times an operator of the geometry, the rate. This file writes down the rate for every event by a rule that knows nothing about the state. It is made of two determinants of averages and of the energy of the waves. Any finite number of clocks at any places is put into the states with both polarizations. At large scales each clock moves by its own law for the proper time of the metric that solves Einstein's equations, and the geometry stays as it was. -/
+/- **Quantum clocks in the quantum geometry show the proper time.** A clock is a quantum system with finitely many energies. It rests at some distance from the axis, and its energy counts in the time that passes at its place. So its motion is driven by its own energy times an operator of the geometry, the rate. This file writes down the rate for every event by a rule that knows nothing about the state. It is made of two determinants of averages and of the energy of the waves. Any finite number of clocks at any places is put into a state with a definite geometry at large scales. What is asked of the state is written down in `Known`. The value of the rate in such a state is the one that general relativity has for the metric that the state shows. -/
 namespace Clocks
-open Swaps Mirror Weave Entries Glide Evolve Faithful Large Firm Offaxis Determinants Regained Adjoined Paced Applied Corner Rated
+open Swaps Mirror Weave Entries Glide Evolve Faithful Large Firm Offaxis Determinants Regained Adjoined Paced Applied Corner
 open Filter Topology Asymptotics
 open scoped ComplexConjugate InnerProductSpace
 
@@ -48,73 +48,82 @@ theorem half_adjoint (N : ℕ) (Λ : ℝ) (x : ℝ × ℝ) (c : ℝ) : Continuou
   rw [half, ContinuousLinearMap.adjoint_comp, ContinuousLinearMap.adjoint_comp, s, s, s]
 end rate
 
+/-- **A state with a definite geometry at large scales, and what the questions find in it.** The states `u` show the metric `M` on the axis, the energy `E`, and the functions `H` and `γ` away from the axis: every determinant of averages has a sharp value, those with `2N` rows go to `e^{2γ}`, and those with one row more go to `e^{H + 2γ}`. -/
+structure Known (u : ℝ → Waves) (M : Bool → Bool → ℝ → ℂ) (E : ℝ) (H γ : ℝ → ℝ → ℝ) : Prop where
+  there : ∀ᶠ c in atTop, u c ≠ 0
+  real : ∀ a b τ, conj (M a b τ) = M a b τ
+  energy : Acts u (fun c => into (slide (ahead 1 zero_le_one) (u c))) (Real.exp (-E) : ℂ)
+  determinants : ∀ {n : ℕ} {b : ℝ} (hb : 1 / 2 < b) {x : ℝ × ℝ} (_ : x.1 ≠ 0) {q : Fin n → Fin n → ℝ → Bool × Bool → ℂ} (_ : ∀ i j b, Continuous fun φ => q i j φ b) {ord : List (Fin n)} (_ : ord.Nodup) (_ : ∀ i, i ∈ ord), Acts u (fun c => determinant hb c q x ord (u c)) (classical M q x * (Real.exp (-(2 * b * n * E)) : ℂ))
+  small : ∀ {ρ : ℝ}, 0 < ρ → ∀ τ, Tendsto (fun N => classical M (mode N) (ρ, τ)) atTop (𝓝 (Real.exp (2 * γ τ ρ) : ℂ))
+  large : ∀ {ρ : ℝ}, 0 < ρ → ∀ τ, Tendsto (fun N => classical M (more N) (ρ, τ)) atTop (𝓝 (Real.exp (H τ ρ + 2 * γ τ ρ) : ℂ))
+  smooth : ∀ {ρ : ℝ}, 0 < ρ → Continuous fun τ => H τ ρ + γ τ ρ
+
+section state
+variable {u : ℝ → Waves} {M : Bool → Bool → ℝ → ℂ} {E : ℝ} {H γ : ℝ → ℝ → ℝ} (g : Known u M E H γ) {b : ℝ} (hb : 1 / 2 < b)
+
 /-- Conjugate weights give the conjugate determinant, if the metric is real. -/
-theorem classical_mirrored {n : ℕ} (α ν : ℝ) (q : Fin n → Fin n → ℝ → Bool × Bool → ℂ) (x : ℝ × ℝ) : classical (axial α ν) (fun i => mirrored (q i)) x = conj (classical (axial α ν) q x) := by
+theorem classical_mirrored (real : ∀ a b τ, conj (M a b τ) = M a b τ) {n : ℕ} (q : Fin n → Fin n → ℝ → Bool × Bool → ℂ) (x : ℝ × ℝ) : classical M (fun i => mirrored (q i)) x = conj (classical M q x) := by
   rw [classical, classical, RingHom.map_det]
   congr 1
   ext i j
-  show against (axial α ν) (mirrored (q i) j) x.1 x.2 = conj (against (axial α ν) (q i j) x.1 x.2)
+  show against M (mirrored (q i) j) x.1 x.2 = conj (against M (q i j) x.1 x.2)
   rw [against, against, ← integral_conj]
   refine MeasureTheory.integral_congr_ae (Eventually.of_forall fun θ => ?_)
-  simp only [mirrored, map_sum, map_mul, Complex.conj_ofReal]
+  simp only [mirrored, map_sum, map_mul, real]
 
-section state
-variable {α ν : ℝ} (α0 : 0 < α) (ν0 : 0 < ν) {b : ℝ} (hb : 1 / 2 < b)
-include α0 ν0
+include g
 
 /-- Every determinant is sharp together with its adjoint. -/
 theorem matrix_sharp {n : ℕ} {q : Fin n → Fin n → ℝ → Bool × Bool → ℂ} (hq : ∀ i j b, Continuous fun φ => q i j φ b) {x : ℝ × ℝ} (hx : x.1 ≠ 0) :
-    Sharp (states α ν) (fun c => matrix hb c hq x (rows n)) (fun c => matrix hb c (mirrored_continuous hq) x (rows n).reverse) (classical (axial α ν) q x * (Real.exp (-(2 * b * n * Priced.worth α ν)) : ℂ)) where
+    Sharp u (fun c => matrix hb c hq x (rows n)) (fun c => matrix hb c (mirrored_continuous hq) x (rows n).reverse) (classical M q x * (Real.exp (-(2 * b * n * E)) : ℂ)) where
   adjoint c w v := matrix_adjoint hb c hq x _ w v
-  one := IsLittleO.of_norm_right (g' := states α ν) (turned_determinant α0 ν0 hb x hx hq (List.nodup_finRange n) (fun i => List.mem_finRange i) 0)
+  one := g.determinants hb hx hq (List.nodup_finRange n) fun i => List.mem_finRange i
   two := by
-    have := turned_determinant α0 ν0 hb x hx (mirrored_continuous hq) (List.nodup_reverse.mpr (List.nodup_finRange n)) (fun i => List.mem_reverse.mpr (List.mem_finRange i)) 0
-    rw [classical_mirrored] at this
+    have := g.determinants hb hx (mirrored_continuous hq) (List.nodup_reverse.mpr (List.nodup_finRange n)) fun i => List.mem_reverse.mpr (List.mem_finRange i)
+    rw [classical_mirrored g.real] at this
     rw [map_mul, Complex.conj_ofReal]
-    exact IsLittleO.of_norm_right (g' := states α ν) this
+    exact this
 
 /-- The energy of the waves is sharp. -/
-theorem fade_sharp : Sharp (states α ν) (fun _ => fade) (fun _ => fade) (Real.exp (-Priced.worth α ν) : ℂ) := by
-  have e := (shows α0 ν0 (b := 1) (by norm_num)).energy 1 zero_le_one
-  rw [one_mul] at e
+theorem fade_sharp : Sharp u (fun _ => fade) (fun _ => fade) (Real.exp (-E) : ℂ) := by
+  have e := g.energy
   refine ⟨fun _ w v => ?_, e, by rw [Complex.conj_ofReal]; exact e⟩
   have bar : (ahead 1 zero_le_one).bar = ahead 1 zero_le_one := Subtype.ext (Complex.conj_ofReal 1)
   show ⟪into (slide _ w), into v⟫_ℂ = ⟪into w, into (slide _ v)⟫_ℂ
   rw [LinearIsometry.inner_map_map, LinearIsometry.inner_map_map, slide_inner, bar]
 
 /-- What the rate is at large scales, for `N` rows. -/
-noncomputable def pace (α ν : ℝ) (N : ℕ) (x : ℝ × ℝ) : ℝ := (‖classical (axial α ν) (more N) x‖ ^ (1 / 4 : ℝ) * ‖classical (axial α ν) (mode N) x‖ ^ (-(1 / 8) : ℝ)) ^ 2
+noncomputable def pace (M : Bool → Bool → ℝ → ℂ) (N : ℕ) (x : ℝ × ℝ) : ℝ := (‖classical M (more N) x‖ ^ (1 / 4 : ℝ) * ‖classical M (mode N) x‖ ^ (-(1 / 8) : ℝ)) ^ 2
 
-/-- The rate of a clock in the metric that solves Einstein's equations. -/
-noncomputable def swift (α ν ρ τ : ℝ) : ℝ := Real.exp ((Entire.height α ν τ ρ + Tempo.tempo α ν ρ τ) / 2)
+/-- The rate `√(-g₀₀)` of a clock in the metric with the functions `H` and `γ`. -/
+noncomputable def swift (H γ : ℝ → ℝ → ℝ) (ρ τ : ℝ) : ℝ := Real.exp ((H τ ρ + γ τ ρ) / 2)
 
-theorem pace_limit {ρ : ℝ} (ρ0 : 0 < ρ) (τ : ℝ) : Tendsto (fun N => pace α ν N (ρ, τ)) atTop (𝓝 (swift α ν ρ τ)) := by
-  have a := (corner_limit α0 ν0 ρ0 τ).norm
-  have d := (Lumped.rate_limit α0 ν0 ρ0 τ).norm
+theorem pace_limit {ρ : ℝ} (ρ0 : 0 < ρ) (τ : ℝ) : Tendsto (fun N => pace M N (ρ, τ)) atTop (𝓝 (swift H γ ρ τ)) := by
+  have a := (g.large ρ0 τ).norm
+  have d := (g.small ρ0 τ).norm
   rw [Complex.norm_real, Real.norm_of_nonneg (Real.exp_pos _).le] at a d
   have t := ((a.rpow_const (p := 1 / 4) (Or.inl (Real.exp_pos _).ne')).mul (d.rpow_const (p := -(1 / 8)) (Or.inl (Real.exp_pos _).ne'))).pow 2
   rw [← Real.exp_mul, ← Real.exp_mul, ← Real.exp_add, ← Real.exp_nat_mul] at t
-  have e : ((2 : ℕ) : ℝ) * ((Entire.height α ν τ ρ + 2 * Tempo.tempo α ν ρ τ) * (1 / 4) + 2 * Tempo.tempo α ν ρ τ * -(1 / 8)) = (Entire.height α ν τ ρ + Tempo.tempo α ν ρ τ) / 2 := by push_cast; ring
+  have e : ((2 : ℕ) : ℝ) * ((H τ ρ + 2 * γ τ ρ) * (1 / 4) + 2 * γ τ ρ * -(1 / 8)) = (H τ ρ + γ τ ρ) / 2 := by push_cast; ring
   rw [e] at t
   exact t
 
 /-- **The rate is sharp at large scales.** -/
-theorem rate_sharp {ρ : ℝ} (ρ0 : 0 < ρ) (τ : ℝ) : ∀ᶠ N in atTop, ∀ᶠ Λ in atTop, Steady (states α ν) (rate hb N Λ (ρ, τ)) (pace α ν N (ρ, τ) : ℂ) := by
-  have p1 : (Real.exp (Entire.height α ν τ ρ + 2 * Tempo.tempo α ν ρ τ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (Real.exp_pos _).ne'
-  have p2 : (Real.exp (2 * Tempo.tempo α ν ρ τ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (Real.exp_pos _).ne'
-  filter_upwards [(corner_limit α0 ν0 ρ0 τ).eventually_ne p1, (Lumped.rate_limit α0 ν0 ρ0 τ).eventually_ne p2] with N h1 h2
-  set E := Priced.worth α ν
-  set d1 := classical (axial α ν) (more N) (ρ, τ)
-  set d2 := classical (axial α ν) (mode N) (ρ, τ)
+theorem rate_sharp {ρ : ℝ} (ρ0 : 0 < ρ) (τ : ℝ) : ∀ᶠ N in atTop, ∀ᶠ Λ in atTop, Steady u (rate hb N Λ (ρ, τ)) (pace M N (ρ, τ) : ℂ) := by
+  have p1 : (Real.exp (H τ ρ + 2 * γ τ ρ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (Real.exp_pos _).ne'
+  have p2 : (Real.exp (2 * γ τ ρ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (Real.exp_pos _).ne'
+  filter_upwards [(g.large ρ0 τ).eventually_ne p1, (g.small ρ0 τ).eventually_ne p2] with N h1 h2
+  set d1 := classical M (more N) (ρ, τ)
+  set d2 := classical M (mode N) (ρ, τ)
   let z1 : ℂ := d1 * (Real.exp (-(2 * b * (N + N + 1 : ℕ) * E)) : ℂ)
   let z2 : ℂ := d2 * (Real.exp (-(2 * b * (N + N : ℕ) * E)) : ℂ)
   let z3 : ℂ := (Real.exp (-E) : ℂ)
   have n1 : 0 < ‖z1‖ := norm_pos_iff.mpr (mul_ne_zero h1 (Complex.ofReal_ne_zero.mpr (Real.exp_pos _).ne'))
   have n2 : 0 < ‖z2‖ := norm_pos_iff.mpr (mul_ne_zero h2 (Complex.ofReal_ne_zero.mpr (Real.exp_pos _).ne'))
   have n3 : 0 < ‖z3‖ := norm_pos_iff.mpr (Complex.ofReal_ne_zero.mpr (Real.exp_pos _).ne')
-  have s1 : Sharp (states α ν) (large hb N (ρ, τ)) (large' hb N (ρ, τ)) z1 := matrix_sharp α0 ν0 hb (more_continuous N) (x := (ρ, τ)) ρ0.ne'
-  have s2 : Sharp (states α ν) (small hb N (ρ, τ)) (small' hb N (ρ, τ)) z2 := matrix_sharp α0 ν0 hb (mode_continuous N) (x := (ρ, τ)) ρ0.ne'
-  have s3 : Sharp (states α ν) (fun _ => fade) (fun _ => fade) z3 := fade_sharp α0 ν0
+  have s1 : Sharp u (large hb N (ρ, τ)) (large' hb N (ρ, τ)) z1 := matrix_sharp g hb (more_continuous N) (x := (ρ, τ)) ρ0.ne'
+  have s2 : Sharp u (small hb N (ρ, τ)) (small' hb N (ρ, τ)) z2 := matrix_sharp g hb (mode_continuous N) (x := (ρ, τ)) ρ0.ne'
+  have s3 : Sharp u (fun _ => fade) (fun _ => fade) z3 := fade_sharp g
   have low : ∀ {z : ℂ}, 0 < ‖z‖ → ∀ᶠ Λ : ℝ in atTop, Λ⁻¹ ≤ ‖z‖ := fun h => tendsto_inv_atTop_zero.eventually_le_const h
   filter_upwards [eventually_ge_atTop 1, eventually_ge_atTop ‖z1‖, eventually_ge_atTop ‖z2‖, eventually_ge_atTop ‖z3‖, low n1, low n2, low n3] with Λ Λ1 u1 u2 u3 l1 l2 l3
   have t1 := power_steady s1 Λ1 l1 u1 (1 / 4)
@@ -131,7 +140,7 @@ theorem rate_sharp {ρ : ℝ} (ρ0 : 0 < ρ) (τ : ℝ) : ∀ᶠ N in atTop, ∀
       push_cast
       ring
     linear_combination (‖d1‖ ^ (1 / 4 : ℝ) * ‖d2‖ ^ (-(1 / 8) : ℝ)) * k
-  have f : (((‖z3‖ ^ (-(b * (N + 1) / 2)) : ℝ) : ℂ) * ((‖z2‖ ^ (-(1 / 8) : ℝ) : ℝ) : ℂ) * ((‖z1‖ ^ (1 / 4 : ℝ) : ℝ) : ℂ)) * (((‖z1‖ ^ (1 / 4 : ℝ) : ℝ) : ℂ) * (((‖z2‖ ^ (-(1 / 8) : ℝ) : ℝ) : ℂ) * ((‖z3‖ ^ (-(b * (N + 1) / 2)) : ℝ) : ℂ))) = (pace α ν N (ρ, τ) : ℂ) := by
+  have f : (((‖z3‖ ^ (-(b * (N + 1) / 2)) : ℝ) : ℂ) * ((‖z2‖ ^ (-(1 / 8) : ℝ) : ℝ) : ℂ) * ((‖z1‖ ^ (1 / 4 : ℝ) : ℝ) : ℂ)) * (((‖z1‖ ^ (1 / 4 : ℝ) : ℝ) : ℂ) * (((‖z2‖ ^ (-(1 / 8) : ℝ) : ℝ) : ℂ) * ((‖z3‖ ^ (-(b * (N + 1) / 2)) : ℝ) : ℂ))) = (pace M N (ρ, τ) : ℂ) := by
     rw [pace, ← e]
     push_cast
     ring
