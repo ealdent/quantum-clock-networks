@@ -255,16 +255,18 @@ theorem shows (a : Bool → ℝ) (N : ℕ) (Λ Q c T : ℝ) (v : Space) : Superp
   · push_cast; norm_num
   · congr 3; ring
 
+/-- In a sharp geometry the factor `e ^ (-E)` is sharp. -/
+theorem fall_steady {u : ℝ → Waves} {M : Bool → Bool → ℝ → ℂ} {E : ℝ} {H γ : ℝ → ℝ → ℝ} (g : Known u M E H γ) : Steady u (fun _ => fall) (Real.exp (-E) : ℂ) := ⟨⟨‖fall‖, fun _ => le_rfl⟩, by
+  refine (g.energy.congr_left fun c => ?_).congr_right (fun c => rfl) |>.trans_isBigO ?_
+  · show into (slide (ahead 1 zero_le_one) (u c)) - _ = damp 1 zero_le_one (into (u c)) - _
+    rw [damp_into]
+  · exact Asymptotics.isBigO_of_le _ fun c => (into.norm_map (u c)).ge⟩
+
 /-- **In a sharp geometry the clock runs as general relativity says, whatever it weighs.** The two states of the clock give two different spaces, but the clock stays in a state of its own. It shows the time `e ^ (-E) * T`. -/
 theorem runs {u : ℝ → Waves} {M : Bool → Bool → ℝ → ℂ} {E : ℝ} {H γ : ℝ → ℝ → ℝ} (g : Known u M E H γ) (a : Bool → ℝ) (N : ℕ) (Λ Q T : ℝ) :
     Tendsto (fun c => Superposed.alone (later hb a N Λ Q c T (unit u c)) true false) atTop (𝓝 (1 / 2 * Complex.exp (-Complex.I * ((a true - a false) * (Real.exp (-E) * T) : ℝ)))) := by
   set ω := T * (a true - a false)
-  have st : Steady u (fun _ => fall) (Real.exp (-E) : ℂ) := ⟨⟨‖fall‖, fun _ => le_rfl⟩, by
-    refine (g.energy.congr_left fun c => ?_).congr_right (fun c => rfl) |>.trans_isBigO ?_
-    · show into (slide (ahead 1 zero_le_one) (u c)) - _ = damp 1 zero_le_one (into (u c)) - _
-      rw [damp_into]
-    · exact Asymptotics.isBigO_of_le _ fun c => (into.norm_map (u c)).ge⟩
-  have t := (steady_unit st).const_mul |ω|
+  have t := (steady_unit (fall_steady g)).const_mul |ω|
   rw [mul_zero] at t
   refine tendsto_iff_norm_sub_tendsto_zero.mpr (squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_ t)
   filter_upwards [unit_norm g.there] with c n
@@ -317,6 +319,7 @@ end clock
 #print axioms one_stays
 #print axioms alone_axis
 #print axioms shows
+#print axioms fall_steady
 #print axioms runs
 #print axioms stops
 #print axioms lasts
