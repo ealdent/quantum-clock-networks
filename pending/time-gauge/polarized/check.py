@@ -30,6 +30,10 @@ The formula printed in their letter of 1997 has s^2 in the place of s^2 - 1.
    damped products of 12. For the opposite order they are the complex conjugates.
 14. If all instants are stretched by a factor, the overlaps of these states go over into the values for flat space, and
    the difference falls like one over the factor.
+15. Many waves of the first kind: the mean metric is a product with one factor for each wave, and at large scales it is
+   the pulse. The operator T-^{21} gets small on this state.
+16. The squared length of this state is a product over all pairs of waves. So its energy goes over into the energy of the
+   classical pulse. A word of two operators acts as a number up to a rest that gets smaller.
 """
 from fractions import Fraction as F
 from itertools import product
@@ -499,4 +503,41 @@ for tau in (-3, -0.4, 0, 1, 5):
         assert abs(off) < 5 / scale
     far = max(far, abs(off))
 print(f"many waves together: the mean metric is the product, and the pulse is reached up to {far:.5f} for the factor 10000")
+
+# 16. the energy of many waves, and words of several operators on them
+def length(points, shift):
+    # the logarithm of the squared length, from the product over all pairs
+    out = 0
+    for p, n in points:
+        for q, m in points:
+            s = p + q.conjugate() + 2 * shift
+            out += n * m * math.log(abs(s / (s - 1)))
+    return out
+
+
+for n in range(1, 4):
+    zs = [C(F(random.randint(16, 40), 10), F(random.randint(-9, 9), 4)) for _ in range(n)]
+    state = crowd(zs)
+    direct = math.log(inner(state, state).r)
+    assert abs(direct - length([(complex(float(z.r), float(z.i)), 1) for z in zs], 0)) < 1e-12
+kinds, off = [(complex(1, 0.4), 1.5), (complex(0.7, -1.0), 0.6)], []
+energy = sum(v * u * ((z + w.conjugate()) ** -2).real for z, v in kinds for w, u in kinds)
+for scale in (1000, 10000):
+    points = [(scale * z, int(v * scale)) for z, v in kinds]
+    off.append(abs((length(points, 0) - length(points, 2.5)) / (2 * 2.5) - energy))
+assert off[1] < off[0] / 5 and off[1] < 1e-3
+steps = 200000
+slope = sum((2 * 1.5 * x / (1 + x * x) ** 1.5) ** 2 * x * 40 / steps for x in (40 * (k + 0.5) / steps for k in range(steps)))
+assert abs(slope / 4 - 1.5 ** 2 / 4) < 1e-3
+rests = []
+for n in (1, 2, 3):
+    zs = [C(4 * n)] * n
+    state = crowd(zs)
+    size, two = inner(state, state).r, []
+    for a, b in ((0, 1), (0, 0), (1, 0)):
+        left = wipe(a, b, C(1, F(4 * n, 8)), wipe(1, 0, C(F(3, 2), -n), state))
+        two.append(inner(left, left).r / size)
+    rests.append(float(max(two)))
+assert rests == sorted(rests, reverse=True) and 0 < rests[2] < 0.6 * rests[0]
+print(f"the energy of many waves agrees with the classical one up to {off[1]:.6f}, and the rest of words of two operators goes down from {rests[0]:.4f} to {rests[2]:.4f}")
 print("all checks passed")

@@ -158,6 +158,20 @@ Empty space is flat. So the last theorem does not show that curvature comes out 
 
 > **The twist goes to zero** ([Crossed](Crossed.lean) `no_twist`). In the same way $M^{12}$ makes a state whose length goes to zero.
 
+> **Every observable built from the metric is sharp** ([Fleet](Fleet.lean) `spacetime`). Take a product of any number of entries of the metric at the instants $c\,t_1,\dots,c\,t_n$, each entry between two dampings $e^{-rH}$ with a fixed $r>\tfrac12$. Multiply it by a weight $G(t_1,\dots,t_n)$ and add up over all instants and entries. The weight can be any function that can be integrated. For large $c$ this observable multiplies the state by a number, up to a rest that is small compared with the state. The number is what one gets if $M$ is replaced by the classical metric
+>
+> $$\begin{pmatrix}e^{h(\tau)}&0\\0&e^{-h(\tau)}\end{pmatrix},$$
+>
+> times $e^{-2rE}$ for each entry.
+
+> **The energy is sharp, too** ([Fleet](Fleet.lean) `damp_number`). The damping $e^{-kH}$ multiplies the state by $e^{-kE}$, up to a rest that gets small. Here
+>
+> $$E=\sum_{j,k}\operatorname{Re}\frac{\nu_j\,\nu_k}{(\zeta_j+\bar\zeta_k)^2},$$
+>
+> which is the energy of the classical wave, $\tfrac14\int(\dot h^2+h'^2)\rho\,d\rho$, in the units used here.
+
+So the state behaves like one classical spacetime for all these observables at once. The proof uses little about the state ([Firm](Firm.lean) `Solid`, `meets`, [Weighed](Weighed.lean) `weighed`). Each single operator that takes waves away has to act as a number, up to a rest that gets small. All products of such operators have to stay bounded, and a damping may cost only a fixed factor. Then every product of the metric has the value that follows from these numbers. For the many waves the bounds come from an induction over the waves ([Coherent](Coherent.lean) `small_all`, [Words](Words.lean) `words_bounded`). They hold for any strength of the waves.
+
 The function $h$ is not a constant, so this spacetime is not flat. For one point it is the pulse that Weber and Wheeler studied in 1957 as an exact solution of Einstein's equations: a wave that comes in, passes the axis and goes out again. Away from the axis Einstein's equations give
 
 $$h(\rho,\tau)=\sum_k\operatorname{Re}\frac{2\,\nu_k}{\sqrt{(\zeta_k+i\tau)^2+\rho^2}} .$$
@@ -209,7 +223,7 @@ The geometry also cannot be cut into a past and a future in this way. No sum of 
 - **Which recipes.** The theorems hold for sums of products of $M$ with weights that can be integrated. For weak waves the geometry at an event has this form. For strong ones it depends on $M$ between $\tau-\rho$ and $\tau+\rho$ in a more complicated way. That each order of an expansion in the strength of the waves has weights of this kind is not shown here. A sum with infinitely many terms is covered only if the weights fall fast enough. Functions of $M$ that are no such sums, for example a logarithm, are not covered. Whether one of them belongs to a stretch of time is open.
 - **States from empty space.** For products at several instants the positive results behind a haze are about what the recipe and its adjoint make out of empty space. That there is an operator on many states is proved for averages of $M$ only.
 - **Which curved spacetimes.** The theorems are about waves of the kind $T_+^{11}$. They give a spacetime with one polarization, in which $M^{11}$ is at least one. That states with a twist at large scales come out sharply is open.
-- **Which quantities are sharp in it.** This is proved for averages of $M^{11}$ and $M^{12}$ with smooth weights. For $M^{22}$ and for recipes with several instants it is open. The geometry away from the axis is then taken from Einstein's equations, and not from the quantum theory.
+- **Which quantities are sharp in it.** This is proved for products whose entries stand between fixed dampings, with any weights that can be integrated, and for averages of $M^{11}$ and $M^{12}$ without damping and with smooth weights. Products without a damping between the entries are open. The geometry away from the axis is taken from Einstein's equations, and not from the quantum theory.
 - **The number one half belongs to this haze.** Behind a haze with the form of a bell curve every width works. The price is a spread that grows like the exponential of $1/(4\varepsilon^2)$ for thin ones. What does not depend on the form is that sharp ends never work. For recipes with more than one instant the case $\varepsilon=\tfrac12$ is not decided.
 - **Light only on average.** `dark` and `bright` are about the mean value of the commutator in empty space, not about the commutator as an operator.
 - **No spacetime from the questions.** For [free waves](../questions/GRAVITY.md) the bare questions fix the events and the light as well. This is not shown here. The theorem gives time and law.
@@ -286,6 +300,8 @@ The tools are standard: the products of tables of overlaps (Schur), and overlaps
 | [Upright.lean](Upright.lean), [Behind.lean](Behind.lean), [Bells.lean](Bells.lean) | States with all waves on one line, that every recipe gives a state behind a haze wider than half a unit, and other forms of the haze. Nine, twenty, three. |
 | [Scattered.lean](Scattered.lean), [Large.lean](Large.lean) | Waves far apart do not see each other, and empty space is sharp and flat at large scales. Seven, sixteen. |
 | [Gathered.lean](Gathered.lean), [Weber.lean](Weber.lean), [Crossed.lean](Crossed.lean) | Many waves together: the exact mean, the pulse at large scales, and that the twist goes to zero. Twenty-nine, eleven, ten. |
+| [Lowers.lean](Lowers.lean), [Coherent.lean](Coherent.lean), [Words.lean](Words.lean) | The bounds for products of operators on many waves. Twenty-five, twenty-one, fifteen. |
+| [Firm.lean](Firm.lean), [Weighed.lean](Weighed.lean), [Fleet.lean](Fleet.lean) | States with a definite geometry, all observables built from the metric, and the many waves with their energy. Thirty-one, twenty-one, thirty-four. |
 | [Arcs.lean](Arcs.lean), [Glow.lean](Glow.lean) | The average of a pole over a ring, and light at large distances. Nine, fifteen. |
 | [check.py](check.py) | The rules and the results for many states in exact arithmetic, and the state of negative length for the formula as printed. |
 | [axis.py](axis.py) | What the matrix means: Einstein's equations around the axis for waves with both polarizations, in exact arithmetic. |
