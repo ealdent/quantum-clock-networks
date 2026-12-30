@@ -1454,6 +1454,14 @@ EXPECTED = {
     "gravity/HalfDilationRead.lean": 7,
     "gravity/HalfDilationWeighted.lean": 8,
     "gravity/HalfDilation.lean": 7,
+    "gravity/HalfClassification.lean": 4,
+    "gravity/HalfClassificationRealize.lean": 6,
+    "gravity/HalfClassificationKernel.lean": 4,
+    "gravity/HalfClassificationWindow.lean": 3,
+    "gravity/HalfClassificationCluster.lean": 4,
+    "gravity/HalfClassificationRay.lean": 4,
+    "gravity/HalfClassificationOrder.lean": 5,
+    "gravity/HalfClassificationQuartic.lean": 4,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -2814,6 +2822,14 @@ IMPORTS = {
     "gravity/HalfDilationRead.lean": ("gravity/HalfDilationAction.lean", "gravity/ClockEffect.lean"),
     "gravity/HalfDilationWeighted.lean": ("gravity/HalfDilationChart.lean", "gravity/HalfDilationRead.lean"),
     "gravity/HalfDilation.lean": ("gravity/HalfDilationAdjoint.lean", "gravity/HalfDilationWeighted.lean"),
+    "gravity/HalfClassification.lean": ("gravity/HalfUniversal.lean", "gravity/HalfMomentsRigidity.lean"),
+    "gravity/HalfClassificationRealize.lean": ("gravity/HalfClassification.lean",),
+    "gravity/HalfClassificationKernel.lean": ("gravity/HalfClassificationRealize.lean",),
+    "gravity/HalfClassificationWindow.lean": ("gravity/HalfClassification.lean", "gravity/AlgebraicWindows.lean"),
+    "gravity/HalfClassificationCluster.lean": ("gravity/HalfClassificationKernel.lean", "gravity/HalfClassificationWindow.lean"),
+    "gravity/HalfClassificationRay.lean": ("gravity/HalfClassification.lean",),
+    "gravity/HalfClassificationOrder.lean": ("gravity/HalfClassificationKernel.lean", "gravity/HalfClassificationRay.lean"),
+    "gravity/HalfClassificationQuartic.lean": ("gravity/HalfClassificationOrder.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
