@@ -2705,6 +2705,13 @@ EXPECTED = {
     "gravity/ParityCayleyGroup.lean": 7,
     "gravity/TensorCubicFlow.lean": 5,
     "gravity/TensorCubicGroup.lean": 5,
+    "gravity/WickRadiusLadder.lean": 3,
+    "gravity/WickRadiusPower.lean": 2,
+    "gravity/WickRadius.lean": 4,
+    "gravity/WickRadiusMoments.lean": 2,
+    "gravity/WickRadiusAnalytic.lean": 3,
+    "gravity/TensorCubicRadius.lean": 4,
+    "gravity/TensorCubicSurvival.lean": 3,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -5309,6 +5316,13 @@ IMPORTS = {
     "gravity/ParityCayleyGroup.lean": ("gravity/ParityCayleyDetermination.lean",),
     "gravity/TensorCubicFlow.lean": ("gravity/TensorCubicLaboratory.lean", "gravity/ParityCayleyEstimate.lean"),
     "gravity/TensorCubicGroup.lean": ("gravity/TensorCubicFlow.lean",),
+    "gravity/WickRadiusLadder.lean": ("gravity/DeSitterWick.lean",),
+    "gravity/WickRadiusPower.lean": ("gravity/WickRadiusLadder.lean",),
+    "gravity/WickRadius.lean": ("gravity/WickRadiusPower.lean",),
+    "gravity/WickRadiusMoments.lean": ("gravity/WickRadius.lean",),
+    "gravity/WickRadiusAnalytic.lean": ("gravity/WickRadiusMoments.lean", "gravity/ParityCayleyGroup.lean"),
+    "gravity/TensorCubicRadius.lean": ("gravity/TensorCubicGroup.lean", "gravity/WickRadiusAnalytic.lean"),
+    "gravity/TensorCubicSurvival.lean": ("gravity/TensorCubicRadius.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

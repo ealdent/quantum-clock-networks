@@ -30,3 +30,5 @@ The site cutoff \(K\) ranges over all finite sets ordered by inclusion. \(C_K\) 
 `Drive.smooth`, `Drive.derivatives` and `Drive.limit_power` identify each strong derivative at zero with \(i^n A_f^n\Omega\) and show that the corresponding finite-cutoff powers converge. The same initial derivatives would hold for any self-adjoint extension acting on this invariant domain.
 
 `Readout.from_derivative` turns a unit preparation with this strong tangent into the tested probability slopes. `Readout.Scale.Protocol.exact_read` applies it to the rational step, and `Drive.calibrated_group` to the group. These conclusions require access to the response to a specified real control. They leave open the design of such a control in an isolated gravitational system.
+
+For every active switch the vacuum orbit has [zero Taylor radius](WickRadius.md). Even the probability of returning to the vacuum is smooth and nonanalytic. The construction by rational steps avoids an expansion in powers of the interaction.
