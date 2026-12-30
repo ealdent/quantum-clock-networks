@@ -1612,6 +1612,16 @@ EXPECTED = {
     "gravity/ShearWeakPOVM.lean": 4,
     "gravity/ShearWeakCurve.lean": 3,
     "gravity/ShearWeak.lean": 5,
+    "gravity/NormalVirial.lean": 3,
+    "gravity/NormalAct.lean": 14,
+    "gravity/NormalSqueeze.lean": 4,
+    "gravity/NormalSparse.lean": 2,
+    "gravity/NormalHalfSymbol.lean": 5,
+    "gravity/NormalSymbol.lean": 4,
+    "gravity/NormalPure.lean": 6,
+    "gravity/NormalForce.lean": 4,
+    "gravity/NormalTrace.lean": 3,
+    "gravity/NormalThree.lean": 4,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -3130,6 +3140,15 @@ IMPORTS = {
     "gravity/ShearWeakPOVM.lean": ("gravity/ShearWeakBorn.lean",),
     "gravity/ShearWeakCurve.lean": ("gravity/ShearWeakPOVM.lean",),
     "gravity/ShearWeak.lean": ("gravity/ShearWeakCurve.lean",),
+    "gravity/NormalAct.lean": ("gravity/NormalVirial.lean",),
+    "gravity/NormalSqueeze.lean": ("gravity/NormalAct.lean",),
+    "gravity/NormalSparse.lean": ("gravity/NormalSqueeze.lean", "gravity/ShearResponse.lean"),
+    "gravity/NormalHalfSymbol.lean": ("gravity/WeightHalfSymbol.lean", "gravity/HJModes.lean"),
+    "gravity/NormalSymbol.lean": ("gravity/NormalHalfSymbol.lean", "gravity/NormalAct.lean", "gravity/HJTilt.lean"),
+    "gravity/NormalPure.lean": ("gravity/NormalSparse.lean", "gravity/NormalSymbol.lean"),
+    "gravity/NormalForce.lean": ("gravity/NormalVirial.lean",),
+    "gravity/NormalTrace.lean": ("gravity/NormalForce.lean",),
+    "gravity/NormalThree.lean": ("gravity/NormalTrace.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
