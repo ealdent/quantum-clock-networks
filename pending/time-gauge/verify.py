@@ -1598,6 +1598,14 @@ EXPECTED = {
     "gravity/JetStatesFinite.lean": 4,
     "gravity/JetStatesDegree.lean": 3,
     "gravity/JetStatesBlind.lean": 2,
+    "gravity/ShiftSeries.lean": 4,
+    "gravity/ShiftUniform.lean": 4,
+    "gravity/ShiftModes.lean": 9,
+    "gravity/ShiftSeparate.lean": 4,
+    "gravity/ShiftDecay.lean": 5,
+    "gravity/ShiftOrder.lean": 7,
+    "gravity/ShiftHilbert.lean": 5,
+    "gravity/ShiftConsequences.lean": 7,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -3102,6 +3110,14 @@ IMPORTS = {
     "gravity/JetStatesFinite.lean": ("gravity/JetStatesCloud.lean",),
     "gravity/JetStatesDegree.lean": ("gravity/JetStatesFinite.lean",),
     "gravity/JetStatesBlind.lean": ("gravity/JetStatesDegree.lean",),
+    "gravity/ShiftSeries.lean": ("gravity/ShearSeries.lean", "gravity/ReciprocalEscape.lean"),
+    "gravity/ShiftUniform.lean": ("gravity/ShiftSeries.lean",),
+    "gravity/ShiftModes.lean": ("gravity/ShiftSeries.lean",),
+    "gravity/ShiftSeparate.lean": ("gravity/ShiftUniform.lean", "gravity/ShiftModes.lean"),
+    "gravity/ShiftDecay.lean": ("gravity/ShiftSeparate.lean", "gravity/InverseNull.lean", "gravity/HalfDualProbe.lean"),
+    "gravity/ShiftOrder.lean": ("gravity/ShiftDecay.lean",),
+    "gravity/ShiftHilbert.lean": ("gravity/ShiftOrder.lean",),
+    "gravity/ShiftConsequences.lean": ("gravity/ShiftHilbert.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
