@@ -2,7 +2,7 @@
 
 1. One step of a movement with rational entries: over a complete list of states every quantity gains as much as it loses.
 2. K moments with rational phases: the sum of |common|^2 is at least K^2 times the sum of the squares of the weights.
-3. N clocks with two positions: the share of the places where the average hand is at least s is below exp(-N s^2 / 2).
+3. N clocks with two positions: the share of the places where the average hand is at least s is below exp(-N s^2 / 2). N clocks with four positions: the share of the places where the pairs agree with at least c, in any direction, is below 4 exp(-N c / 4).
 4. The chances to get from d different states into e different states add up to at most e, forwards and backwards.
 5. The small universe with clocks and registers: it does not change, its moments follow each other, and "record i comes with record j" holds exactly if i <= j. Reversed records give the reversed order.
 6. A state with an outside time and the mixture of its parts with fixed energies give the same answers to questions inside.
@@ -89,6 +89,16 @@ for N in (2, 5, 10, 20, 40):
         if s >= 0:
             share = Q(sum(comb(N, m) for m in range(up, N + 1)), 2 ** N)
             assert N * s ** 2 / 2 <= 20 and share <= exp_below(N * s ** 2 / 2)
+for N in (2, 4, 8, 16, 24):
+    share = {}
+    for p in range(N + 1):
+        for q in range(N + 1 - p):
+            for r in range(N + 1 - p - q):
+                c = Q((p - q) ** 2 + (r - (N - p - q - r)) ** 2, N ** 2)
+                share[c] = share.get(c, 0) + comb(N, p) * comb(N - p, q) * comb(N - p - q, r)
+    assert sum(share.values()) == 4 ** N
+    for c in share:
+        assert Q(sum(m for d, m in share.items() if d >= c), 4 ** N) <= 4 * exp_below(N * c / 4)
 print("3: few places where the clocks agree")
 
 for start, end in ((4, 1), (3, 2), (5, 3)):

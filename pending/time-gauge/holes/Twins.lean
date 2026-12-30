@@ -143,17 +143,24 @@ theorem one_side [DecidableEq κ] (b : OrthonormalBasis (κ × κ) ℂ V) (p : �
   rw [map_mul]
   linear_combination (conj ((Real.sqrt (p k) : ℂ)) * Real.sqrt (p k) * l k k) * u
 
-/-- **The past looks like the future.** What two moments have in common depends only on how far they are apart, not on which one is first. The beginning, at the time zero, has no direction. -/
-theorem even (E : κ → ℝ) (β t : ℝ) : ‖Zt E β (-t)‖ = ‖Zt E β t‖ := by
-  have h : Zt E β (-t) = conj (Zt E β t) := by
-    rw [Zt, Zt, map_sum]
+/-- **The past looks like the future.** Ask any question about both sides that has real numbers in the states of sharp energy. A change of description that turns motion around keeps such questions. Then the answer at the time `t` before the middle is the same as at the time `t` after it. So the black hole has a middle and two directions, but not one. -/
+theorem mirror (b : OrthonormalBasis (κ × κ) ℂ V) (E : κ → ℝ) (p : κ → ℝ) (X : V →L[ℂ] V) (real : ∀ q r, conj ⟪b q, X (b r)⟫_ℂ = ⟪b q, X (b r)⟫_ℂ) (t : ℝ) :
+    ⟪left b E (-t) (pair b p), X (left b E (-t) (pair b p))⟫_ℂ = conj ⟪left b E t (pair b p), X (left b E t (pair b p))⟫_ℂ := by
+  have gen : ∀ g : κ → ℂ, ⟪∑ k, g k • b (k, k), X (∑ k, g k • b (k, k))⟫_ℂ = ∑ k, ∑ l, conj (g k) * g l * ⟪b (k, k), X (b (l, l))⟫_ℂ := fun g => by
+    rw [sum_inner]
     refine Finset.sum_congr rfl fun k _ => ?_
-    rw [← Complex.exp_conj]
+    rw [map_sum, inner_sum]
+    exact Finset.sum_congr rfl fun l _ => by rw [map_smul, inner_smul_left, inner_smul_right, mul_assoc]
+  have turn : ∀ k, Complex.exp ((-(-t * E k) : ℝ) * Complex.I) = conj (Complex.exp ((-(t * E k) : ℝ) * Complex.I)) := fun k => by
+    rw [← Complex.exp_conj, map_mul, Complex.conj_ofReal, Complex.conj_I]
     congr 1
-    simp only [map_neg, map_mul, map_add, Complex.conj_ofReal, Complex.conj_I]
     push_cast
     ring
-  rw [h, Complex.norm_conj]
+  rw [left, left, move_pair, move_pair, gen, gen, map_sum]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [map_sum]
+  refine Finset.sum_congr rfl fun l _ => ?_
+  simp only [turn, map_mul, Complex.conj_conj, Complex.conj_ofReal, real]
 
 #print axioms Z_pos
 #print axioms weight_pos
@@ -165,5 +172,5 @@ theorem even (E : κ → ℝ) (β t : ℝ) : ‖Zt E β (-t)‖ = ‖Zt E β t�
 #print axioms told
 #print axioms has
 #print axioms one_side
-#print axioms even
+#print axioms mirror
 end Twins

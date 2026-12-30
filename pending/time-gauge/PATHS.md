@@ -20,26 +20,26 @@ The criterion says when a timeless state has a time. Five things were still put 
 
 | Branch | Question | Decision | Outcome |
 |---|---|---|---|
-| A1 | Can the direction of time be a fact that lasts for ever? | Taken | Not in an unchanging universe of finite length with a separate clock, and not with finitely many states. It can with infinitely many ([Comeback](direction/Comeback.lean), [Growing](direction/Growing.lean), [Unending](direction/Unending.lean)) |
+| A1 | Can the direction of time be a fact that lasts for ever? | Taken | Not in an unchanging universe whose state has a finite length and whose clock does not act on the rest ([Comeback](direction/Comeback.lean)). See A8 for the other case |
 | A2 | Does a common beginning give one direction or two? | Taken | Two, if the beginning is its own reverse ([Janus](direction/Janus.lean)) |
-| A3 | Does the existence of a time already imply a special, orderly state? | Taken | Yes. The entropy is below the largest one by at least $Ns^2/2$ ([Costly](direction/Costly.lean)). The reverse is false |
+| A3 | Does the existence of a time already imply a special, orderly state? | Taken | Yes. The entropy is below the largest one by at least $Nc/8-\ln(8/c)$, where $c$ is the agreement of the pairs ([Payment](direction/Payment.lean)). The reverse is false |
 | A4 | Do records give the order of moments without a clock? | Taken | Yes, with the direction ([Blank](direction/Blank.lean)) |
-| A5 | How many different moments can there be? | Taken | At most the exponential of the entropy, and there really are many ([Howmany](direction/Howmany.lean), [Manytimes](direction/Manytimes.lean)) |
+| A5 | How many different moments can there be? | Taken | At most the exponential of the entropy, if they are to be completely different, and there really are many that differ in pairs ([Howmany](direction/Howmany.lean), [Manytimes](direction/Manytimes.lean)) |
 | A6 | Can all conditions hold at once? | Came up on the way, taken | Yes, in a small universe that is written down in full ([Toy](direction/Toy.lean)) |
-| A7 | Could there be a time outside as well? | Came up on the way, taken | Nothing inside can show it ([Redundant](direction/Redundant.lean)) |
-| A8 | Can a direction last if clock and rest act on each other and there are infinitely many states? | Came up on the way, not taken | Open. An answer would change how long a direction lasts, and not whether time emerges |
-| B1 | Can the energy operator be read off from the state? | Taken | Yes, for every pair of entangled parts with different weights ([Ownclock](holes/Ownclock.lean)) |
-| B2 | If so, is there only one way? | Taken | Yes, up to the temperature, if the energies of independent parts add up ([Rulebook](holes/Rulebook.lean)) |
-| C1 | Does a two-sided black hole have a time? | Taken | Yes. One side alone has none ([Twins](holes/Twins.lean)) |
+| A7 | Could there be a time outside as well? | Came up on the way, taken | No comparison of things inside can show it ([Redundant](direction/Redundant.lean)) |
+| A8 | Can a direction last if clock and rest act on each other and there are infinitely many states? | Came up on the way, taken | Yes, but the weights of late moments must go to zero ([Dimmer](direction/Dimmer.lean)) |
+| B1 | Can the energy operator be read off from the state? | Taken | The state supplies one, for every pair of entangled parts with different weights. Others would fit the state too ([Ownclock](holes/Ownclock.lean)) |
+| B2 | If so, is there only one way? | Taken | Yes, up to the temperature, if the energy depends on the weight alone, is never lower for a smaller weight, and adds up for independent parts ([Rulebook](holes/Rulebook.lean)) |
+| C1 | Does a two-sided black hole have a time? | Taken | Yes, if the literature is right about its state. One side alone does not show it ([Twins](holes/Twins.lean)) |
 | C2 | How does the time of a classical black hole differ from that of a quantum one? | Taken | Endlessly many moments against finitely many ([Disk](holes/Disk.lean)) |
 | C3 | Black holes that evaporate | Dropped | The hole and its radiation together are one closed system, and A1, A5 and B1 use nothing about the parts. It would need a model of the radiation and would not change the answer |
 | D1 | Exchange of energy that gets weaker with distance | Dropped | Decides which materials are in order, not whether time emerges |
 | D2 | More kinds of gravitational waves | Dropped | Further examples of something already known to be possible |
-| D3 | Clocks at different rates | Dropped | Changes the length of the period only |
+| D3 | Clocks at different rates | Dropped | Not covered as such: hands with different rates do not agree in an unchanging universe. It is covered if each clock has a hand that turns at a common rate, for example one that counts seconds. Real clocks with many levels have such hands to a good approximation |
 | D4 | Collapse or other changes of quantum mechanics | Dropped | Changes the question |
 
 ## Where this ends
 
-The five things that were put in are now settled as far as proofs go. The direction comes from the state. The energy can come from the state. The agreement of clocks singles out the time. The time need not be a circle if there are infinitely many states ([questions](questions/README.md)). Black holes with two sides meet the conditions if the literature is right about their states. The division of the universe into parts is still given, in the black hole and in the crowd of clocks. The [questions](questions/README.md) study needs none.
+The five things that were put in are now settled as far as proofs go. The direction comes from the state. The state supplies an energy. The agreement of clocks singles out the time. The time need not be a circle if there are infinitely many states ([questions](questions/README.md)). Black holes with two sides meet the conditions if the literature is right about their states. The division of the universe into parts is still given, in the black hole and in the crowd of clocks. The [questions](questions/README.md) study needs none.
 
 What is left is not a matter of proof: whether the universe as a whole never changes, whether quantum mechanics holds for it, and why its state is one of the orderly ones. The answer is on the page [Does time emerge from quantum clocks?](VERDICT.md)

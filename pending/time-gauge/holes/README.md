@@ -2,10 +2,10 @@
 
 30 December 2026 · Research notes · Unreviewed, with Lean checks
 
-**A black hole with two sides does. Its state never changes as a whole, and it still contains a row of moments with a law. The energy that drives them need not be put in: it can be read from the state, and there is only one way to do so. This own time is the time of the outside, multiplied by the temperature. The number of moments is finite and grows with the exponential of the entropy. One side alone shows no time at all.**
+**A black hole with two sides does. Its state does not change if time runs forwards on one side and backwards on the other, and it still contains a row of moments with a law. The state itself supplies the energy that drives them, and three natural demands leave no other. This own time is the time of the outside, multiplied by the temperature. The number of completely different moments is finite, and it is at most the exponential of the entropy. One side alone does not show this time.**
 
 - **What is used.** That a black hole has a finite number of states with different energies, and that the two sides are joined in the state that belongs to its temperature. Both are widely held and not proved for real black holes.
-- **More general.** The own time belongs to every pair of parts that are entangled, whether they have to do with gravity or not. It is missing only if all weights are equal.
+- **More general.** The own time belongs to every pair of parts that are entangled, whether they have to do with gravity or not. It stands still only if all weights are equal.
 - **Smooth spacetime.** If one treats spacetime as smooth, there are as many moments as one likes. The limit comes from the finite number of states.
 
 See [Limits](#limits). The whole answer is on the page [Does time emerge from quantum clocks?](../VERDICT.md)
@@ -26,9 +26,9 @@ The black hole has two outsides, a left and a right one, which are joined behind
 
 > **When something moves.** The left part really moves relative to the right one exactly if the weights are not all equal (`moves`). The speed is the spread of the logarithms of the weights: after the time $t$, the state still has at least $1-\frac{t^2}2\sum_kp_k(\ln p_k-m)^2$ in common with itself (`pace`).
 
-> **Any other time must respect the weights.** Let the two parts move in any way that leaves the pair unchanged. Then the movement of the left part never connects states with different weights (`respects`). If all weights are equal, every movement can be undone by the other part (`open_`). Such a state prefers no movement, and so it gives no time.
+> **Any other time must respect the weights.** Let the two parts move in any way that leaves the pair unchanged. Then the movement of the left part never connects states with different weights (`respects`). So many energies are possible for one state: each state $k$ of the left part may have any energy, if the right part has the opposite one (`others`). If all weights are equal, every movement at all can be undone by the other part (`open_`). Such a state prefers no movement.
 
-> **There is only one rule.** Suppose a rule turns the weight of a state into an energy. A smaller weight never gets a lower energy, and the energies of independent parts add up. Then the energy is $-T\ln p$ with one number $T\ge0$ ([Rulebook](Rulebook.lean) `only`). If $T>0$, the weights are those of heat at the temperature $T$ (`heat`).
+> **There is only one natural rule.** Suppose a rule turns the weight of a state into an energy. A smaller weight never gets a lower energy, and the energies of independent parts add up. Then the energy is $-T\ln p$ with one number $T\ge0$ ([Rulebook](Rulebook.lean) `only`). If $T>0$, the weights are those of heat at the temperature $T$ (`heat`).
 
 ### The black hole
 
@@ -40,9 +40,9 @@ The black hole has two outsides, a left and a right one, which are joined behind
 
 > **But not endlessly many.** There are at most $Z(\beta)^2/Z(2\beta)$ moments that are completely different (`moments`). No measurement on both sides finds the right one of more than $\dfrac{Z(\beta/2)^2}{s\,Z(\beta)}$ moments with a chance of at least $s$ (`told`). These numbers are exponentials of entropies of the black hole.
 
-> **One side alone shows nothing.** Every question about one side has the same answer at every moment (`one_side`). The time is only in the relation of the two sides.
+> **One side alone does not show this time.** Every question about one side has the same answer at every moment (`one_side`). This time is in the relation of the two sides. Clocks inside one side could still have a time among themselves, but in thermal equilibrium a crowd of them has none ([Thermal](../accord/Thermal.lean) `none`).
 
-> **It has no direction.** What two moments have in common depends on their distance only, and not on which one is first (`even`). In the literature the inside of the black hole grows in both directions from the middle.
+> **It has a middle and two directions.** Every question about both sides that has real numbers in the states of sharp energy has the same answer at the time $t$ before the middle and at the time $t$ after it (`mirror`). In the literature the inside of the black hole grows in both directions from the middle.
 
 ### Smooth spacetime
 
@@ -60,11 +60,11 @@ The unit of the own time is $\hbar/k_BT$. For a black hole with the mass of the 
 
 ## What this says about time
 
-In the other studies the energy operator is given, and the time comes out. Here the state gives the energy as well. That a state brings a movement along has been known for a long time, and Connes and Rovelli proposed in 1994 that this movement is time. Two things are added here. The first is the reason for the rule: it is the only one for which independent parts have energies that add up. The second is what the movement is good for in an unchanging universe: whether there are moments that can be told apart, and how many.
+In the other studies the energy operator is given, and the time comes out. Here the state gives the energy as well. That a state brings a movement along has been known for a long time, and Connes and Rovelli proposed in 1994 that this movement is time. Two things are added here. The first is a reason for the rule: it is the only one that depends on the weight alone, is never lower for a smaller weight, and adds up for independent parts. The second is what the movement is good for in an unchanging universe: whether there are moments that can be told apart, and how many.
 
-This fits with the [criterion for clocks](../accord/README.md), which says that thermal equilibrium has no time. One side of the black hole is in thermal equilibrium, and it shows none. The time is in the agreement of the two sides. A state with equal weights, which is the limit of infinite temperature, gives no energy and no time of its own. Then an energy must be put in again.
+This fits with the [criterion for clocks](../accord/README.md), which says that a crowd of clocks in thermal equilibrium has no common time. One side of the black hole is in thermal equilibrium. The time is in the agreement of the two sides. A state with equal weights, which is the limit of infinite temperature, gives no energy and no time of its own. Then an energy must be put in again.
 
-For the question whether time emerges from black holes this means: from a black hole with two sides it does, by the same mathematics as from a pair of clocks. Gravity enters in one place only, the energies. That a quantum black hole has finitely many moments and a smooth one has endlessly many shows what the emergence costs.
+For the question whether time emerges from black holes this means: from a black hole with two sides, as the literature describes it, it does, by the same mathematics as from a pair of clocks. Gravity enters in one place only, the energies. That a quantum black hole has finitely many moments and a smooth one has endlessly many shows what the emergence costs.
 
 ## Limits
 
@@ -103,7 +103,7 @@ The parts are known. No paper was found that puts them together as a statement o
 
 | File | Contents |
 |---|---|
-| [Ownclock.lean](Ownclock.lean) | The movement that every pair brings along, when it moves, and what other movements must respect. Eleven audited declarations. |
+| [Ownclock.lean](Ownclock.lean) | The movement that every pair brings along, when it moves, and what other movements must respect. Twelve audited declarations. |
 | [Rulebook.lean](Rulebook.lean) | The only rule from weights to energies. Two. |
 | [Twins.lean](Twins.lean) | The black hole with two sides. Eleven. |
 | [Disk.lean](Disk.lean) | The smooth formula. Four. |

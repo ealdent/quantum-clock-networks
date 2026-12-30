@@ -65,6 +65,13 @@ theorem unchanging (b : OrthonormalBasis (κ × κ) ℂ V) (p : κ → ℝ) (t :
   calc _ = phase (p k) t * phase (p k) (-t) * Real.sqrt (p k) := by ring
     _ = _ := by rw [phase_undo, one_mul]
 
+/-- **Other energies fit as well.** Give each state `k` of the left part any phase, and the state `k` of the right part the opposite one. The pair does not change. So the state alone allows many energies. That minus the logarithm of the weight is the natural one is shown on the page about rules. -/
+theorem others (b : OrthonormalBasis (κ × κ) ℂ V) (p : κ → ℝ) {f : κ → ℂ} (unit : ∀ k, ‖f k‖ = 1) : move b (fun j k => f j * conj (f k)) (pair b p) = pair b p := by
+  rw [move_pair, pair]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [Complex.mul_conj, Complex.normSq_eq_norm_sq, unit]
+  simp
+
 /-- What the state of the pair has in common with itself after the left part has moved for the time `t`. -/
 theorem moment (b : OrthonormalBasis (κ × κ) ℂ V) {p : κ → ℝ} (pos : ∀ k, 0 ≤ p k) (t : ℝ) : ⟪pair b p, move b (fun j _ => phase (p j) t) (pair b p)⟫_ℂ = ∑ k, (p k : ℂ) * phase (p k) t := by
   classical
@@ -182,6 +189,7 @@ theorem open_ (U : Matrix κ κ ℂ) (hU : U * Uᴴ = 1) (r : ℝ) : U * Matrix.
 #print axioms move_basis
 #print axioms move_pair
 #print axioms unchanging
+#print axioms others
 #print axioms moment
 #print axioms moves
 #print axioms pace
