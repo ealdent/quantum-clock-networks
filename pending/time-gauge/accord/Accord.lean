@@ -298,17 +298,3 @@ end gentle
 #print axioms calm
 #print axioms mean_calm
 end Accord
-
-#print axioms Accord.mean_sq
-#print axioms Accord.accord_le
-#print axioms Accord.best
-#print axioms Accord.reached
-#print axioms Accord.needed
-#print axioms Accord.only
-#print axioms Accord.same
-#print axioms Accord.bessel
-#print axioms Accord.few
-#print axioms Accord.observers
-#print axioms Accord.quiet
-#print axioms Accord.calm
-#print axioms Accord.mean_calm

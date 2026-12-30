@@ -160,8 +160,3 @@ theorem told {A B : V →L[ℂ] V} {Ψ : V} (hΨ : ‖Ψ‖ = 1) (hA : ‖A‖ �
 #print axioms own
 #print axioms told
 end Asked
-
-#print axioms Asked.legal
-#print axioms Asked.even
-#print axioms Asked.own
-#print axioms Asked.told

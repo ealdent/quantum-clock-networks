@@ -99,7 +99,7 @@ The clock need not be chosen. Which quantity shows the time was one of the steps
 
 The answer to "does time emerge from quantum clocks" is then neither yes nor no for all states. That the universe is unchanging and contains clocks is not enough. The clocks must also be in order with each other. This order is of the same kind as the order in a laser or a superfluid, and what is known about such order can be used for time. It appears at low energy if the clocks exchange quanta strongly enough. It is absent in thermal equilibrium with clocks that run evenly.
 
-Why should our universe have this order, if most states do not? A state with a time is exactly as special as a beginning in which the clocks were set alike. If one starts with such a beginning and keeps only what has a fixed energy, so that no time is left as a parameter, the agreement of the clocks is still there. So the question why there is time becomes the question why the clocks had a common beginning. That the early universe was in a very special state is known from cosmology for another reason, the direction of time. Whether both have the same cause is open.
+Why should our universe have this order, if most states do not? Such a state and a beginning in which the clocks were set alike contain each other. The state is a sum of moments, and in each of them the clocks point the same way (`emerges`). In the other direction, if one starts with such a beginning and keeps only what has a fixed energy, so that no time is left as a parameter, the agreement of the clocks is still there (`inherits`). So the question why there is time becomes the question why the clocks had a common beginning. That the early universe was in a very special state is known from cosmology for another reason, the direction of time. Whether both have the same cause is open.
 
 With gravity alone, a common time and a universe that never changes at all exclude each other. Either the clocks also exchange energy, or the energy of the universe is not exactly fixed, or something tells how long ago the clocks were set. The size of an expanding universe can do the last. The studies that use the size as the clock are of this kind.
 
@@ -144,14 +144,14 @@ The ingredients are known: the inequality of Cauchy and Schwarz, order as agreem
 
 | File | Contents |
 |---|---|
-| [Accord.lean](Accord.lean) | Agreement of pairs, the one time they show, and how many there can be. Imports Mathlib only. Thirty-one audited declarations. |
-| [Instants.lean](Instants.lean), [OneTime.lean](OneTime.lean) | From one state without change to moments, and the theorem for clocks. Twenty-five, eighteen. |
-| [Whether.lean](Whether.lean) | The criterion for more and more clocks. Four. |
-| [Asked.lean](Asked.lean) | Asking some of the clocks. Eleven. |
-| [Mostly.lean](Mostly.lean), [Thermal.lean](Thermal.lean) | Typical states and equilibrium. Eight, six. |
-| [Dicke.lean](Dicke.lean), [Forced.lean](Forced.lean) | The example, and exchange. Twenty-two, six. |
+| [Accord.lean](Accord.lean) | Agreement of pairs, the one time they show, and how many there can be. Imports Mathlib only. Eighteen audited declarations. |
+| [Instants.lean](Instants.lean), [OneTime.lean](OneTime.lean) | From one state without change to moments, and the theorem for clocks. Seventeen, twelve. |
+| [Whether.lean](Whether.lean) | The criterion for more and more clocks. Two. |
+| [Asked.lean](Asked.lean) | Asking some of the clocks. Seven. |
+| [Mostly.lean](Mostly.lean), [Thermal.lean](Thermal.lean) | Typical states and equilibrium. Four, three. |
+| [Dicke.lean](Dicke.lean), [Forced.lean](Forced.lean) | The example, and exchange. Fifteen, three. |
 | [Began.lean](Began.lean) | What a common beginning leaves behind. Thirteen. |
-| [EachWeight.lean](EachWeight.lean), [Recorded.lean](Recorded.lean) | Uncertain weight, and a clock that is weighed. Sixteen, seven. |
-| [Drifts.lean](Drifts.lean), [Locks.lean](Locks.lean), [Roughly.lean](Roughly.lean) | Gravity, exchange against gravity, and small disturbances. Seventeen, ten, seven. |
+| [EachWeight.lean](EachWeight.lean), [Recorded.lean](Recorded.lean) | Uncertain weight, and a clock that is weighed. Ten, four. |
+| [Drifts.lean](Drifts.lean), [Locks.lean](Locks.lean), [Roughly.lean](Roughly.lean) | Gravity, exchange against gravity, and small disturbances. Ten, six, four. |
 | [check.py](check.py) | The example, the energy of a move and clocks that are set alike, in exact arithmetic. |
 | [numerics.py](numerics.py) | The numbers above. |

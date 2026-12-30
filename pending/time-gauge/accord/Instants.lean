@@ -289,12 +289,3 @@ theorem follows {U : V →L[ℂ] V} {u p : ℂ} (hu : ‖u‖ = 1) (h : ∀ v, M
 #print axioms moments
 #print axioms follows
 end Instants
-
-#print axioms Instants.keeps
-#print axioms Instants.lives
-#print axioms Instants.apart
-#print axioms Instants.whole
-#print axioms Instants.points
-#print axioms Instants.long
-#print axioms Instants.moments
-#print axioms Instants.follows

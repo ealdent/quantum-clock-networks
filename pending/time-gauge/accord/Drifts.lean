@@ -160,11 +160,3 @@ theorem move (ω : ℝ) {g : Fin N → Fin N → ℝ} (sym : ∀ k l, g k l = g 
 #print axioms none
 #print axioms move
 end Drifts
-
-#print axioms Drifts.hand_small
-#print axioms Drifts.overlap
-#print axioms Drifts.hands
-#print axioms Drifts.price
-#print axioms Drifts.nothing
-#print axioms Drifts.none
-#print axioms Drifts.move

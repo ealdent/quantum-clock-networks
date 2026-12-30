@@ -71,7 +71,3 @@ theorem none (b : OrthonormalBasis κ ℂ V) {ι : Type*} [Fintype ι] {a : ι �
 #print axioms balance
 #print axioms none
 end Thermal
-
-#print axioms Thermal.joins
-#print axioms Thermal.balance
-#print axioms Thermal.none

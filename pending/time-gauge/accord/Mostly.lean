@@ -93,8 +93,3 @@ theorem mostly {a : ι → V →L[ℂ] V} (ha : ∀ i, ‖a i‖ ≤ 1) (h : Kee
 #print axioms average
 #print axioms mostly
 end Mostly
-
-#print axioms Mostly.any_basis
-#print axioms Mostly.removed
-#print axioms Mostly.average
-#print axioms Mostly.mostly

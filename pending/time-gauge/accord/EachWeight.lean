@@ -202,10 +202,3 @@ theorem Uncertain.within [CompleteSpace V] (h : Uncertain go a Q r Ψ) (hs : Sep
 #print axioms Uncertain.one_for_all
 #print axioms Uncertain.within
 end EachWeight
-
-#print axioms EachWeight.split
-#print axioms EachWeight.Uncertain.differ
-#print axioms EachWeight.Uncertain.only_where
-#print axioms EachWeight.Uncertain.turns
-#print axioms EachWeight.Uncertain.one_for_all
-#print axioms EachWeight.Uncertain.within

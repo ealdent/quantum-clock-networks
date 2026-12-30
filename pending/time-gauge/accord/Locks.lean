@@ -102,8 +102,3 @@ theorem time {F : Finset (Fin N) → ℝ} {n : ℕ} (hn : n ≤ N) (hN : 0 < N) 
 #print axioms counted
 #print axioms time
 end Locks
-
-#print axioms Locks.between
-#print axioms Locks.agrees
-#print axioms Locks.counted
-#print axioms Locks.time

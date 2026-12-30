@@ -50,6 +50,3 @@ theorem time [∀ n, CompleteSpace (V n)] {go : ∀ n, ℝ → V n →ₗᵢ[ℂ
 #print axioms criterion
 #print axioms time
 end Whether
-
-#print axioms Whether.criterion
-#print axioms Whether.time

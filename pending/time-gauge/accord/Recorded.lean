@@ -76,7 +76,3 @@ theorem weighed {a X : V →L[ℂ] V} {Q R : κ → V →L[ℂ] V} (hQ : Answers
 #print axioms phases_iso
 #print axioms weighed
 end Recorded
-
-#print axioms Recorded.lost
-#print axioms Recorded.phases_iso
-#print axioms Recorded.weighed

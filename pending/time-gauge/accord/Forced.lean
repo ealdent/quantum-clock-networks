@@ -46,7 +46,3 @@ theorem time {go : ℝ → V →ₗᵢ[ℂ] V} {a : ι → V →L[ℂ] V} {ω : 
 #print axioms agrees
 #print axioms time
 end Forced
-
-#print axioms Forced.price
-#print axioms Forced.agrees
-#print axioms Forced.time

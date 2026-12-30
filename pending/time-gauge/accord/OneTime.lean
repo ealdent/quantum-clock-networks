@@ -211,10 +211,3 @@ theorem otherwise {K : ℕ} (hK : K ≠ 0) {Φ : Fin K → V} (hΦ : Orthonormal
 #print axioms Timeless.each
 #print axioms otherwise
 end OneTime
-
-#print axioms OneTime.turning
-#print axioms OneTime.Timeless.alone
-#print axioms OneTime.Timeless.emerges
-#print axioms OneTime.Timeless.law
-#print axioms OneTime.Timeless.each
-#print axioms OneTime.otherwise

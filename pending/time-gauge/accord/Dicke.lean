@@ -235,11 +235,3 @@ theorem rare {κ : Type*} [Fintype κ] {n : ℕ} (b : OrthonormalBasis κ ℂ (l
 #print axioms together_mem
 #print axioms rare
 end Dicke
-
-#print axioms Dicke.adjoint_low
-#print axioms Dicke.low_small
-#print axioms Dicke.separate
-#print axioms Dicke.timeless
-#print axioms Dicke.agree
-#print axioms Dicke.half
-#print axioms Dicke.rare

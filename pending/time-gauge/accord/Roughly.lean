@@ -114,7 +114,3 @@ theorem follows (hM : ‖M‖ ≤ 1) (one : ‖Ψ‖ = 1) {u p : ℂ} (hu : ‖u
 #print axioms lasting
 #print axioms follows
 end Roughly
-
-#print axioms Roughly.steps
-#print axioms Roughly.lasting
-#print axioms Roughly.follows
