@@ -587,6 +587,9 @@ EXPECTED = {
     "accord/Recorded.lean": 7,
     "accord/EachWeight.lean": 16,
     "accord/Dicke.lean": 22,
+    "accord/Drifts.lean": 17,
+    "accord/Roughly.lean": 7,
+    "accord/Locks.lean": 10,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1087,6 +1090,9 @@ IMPORTS = {
     "accord/Recorded.lean": ("accord/Accord.lean",),
     "accord/EachWeight.lean": ("accord/OneTime.lean", "accord/Recorded.lean"),
     "accord/Dicke.lean": ("accord/OneTime.lean", "accord/Mostly.lean"),
+    "accord/Drifts.lean": ("accord/Mostly.lean",),
+    "accord/Roughly.lean": ("accord/OneTime.lean",),
+    "accord/Locks.lean": ("accord/Forced.lean", "accord/Dicke.lean", "accord/Drifts.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -1095,12 +1101,12 @@ TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check
          "order/check.py", "line/check.py", "sharp/check.py", "rebuild/check.py",
          "relativity/check.py", "spacetime/check.py", "broken/check.py", "matter/check.py",
          "divisions/check.py", "own/check.py", "many/check.py", "waves/check.py", "questions/waves.py", "questions/cylinder.py", "questions/bang.py",
-         "polarized/check.py", "polarized/axis.py")
+         "polarized/check.py", "polarized/axis.py", "accord/check.py")
 FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuild/numerics.py",
           "own/numerics.py", "many/numerics.py", "waves/numerics.py", "waves/closed.py", "endless/numerics.py",
           "forever/numerics.py", "late/check.py", "late/orders.py", "late/ties.py", "capped/numerics.py", "unlimited/numerics.py",
           "direct/numerics.py", "questions/check.py", "questions/interacting.py", "questions/numerics.py", "questions/routes.py",
-          "polarized/numerics.py", "polarized/offaxis.py")
+          "polarized/numerics.py", "polarized/offaxis.py", "accord/numerics.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
 LEAN = which(os.environ.get("LEAN", "lean"))
