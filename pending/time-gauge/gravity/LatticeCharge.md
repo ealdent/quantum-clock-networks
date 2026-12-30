@@ -2,6 +2,8 @@
 
 A finite TT perturbation can solve every **linearized** ADM spatial constraint and still fail to be tangent to any family solving the exact constraints. At the homogeneous torus the three constant shifts give a quadratic test. One traveling mode fails. Two traveling modes of opposite angular charges can pass even though neither passes separately.
 
+For the vacuum at nonzero expansion, [LatticeExact](LatticeExact.md) proves the converse with all nonlinear constraints imposed pointwise. [LatticeLift](LatticeLift.md) gives the order-by-order construction.
+
 The Lean namespace is `ADM.Quantum.LatticeCharge`. The main statements are `Extension.metric_necessary`, `Extension.quadratic`, `Extension.linear`, `Extension.residual` and `sharp`.
 
 ## Normalization and sign

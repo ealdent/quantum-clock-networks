@@ -38,6 +38,8 @@ The zero frequency can use a pure trace. `Stage.extend` proves the exact inducti
 
 ## Analytic local existence argument
 
+For the checked existence proof with a common amplitude interval, see [LatticeExact](LatticeExact.md). It uses uniform Fourier estimates and a direct iteration. The following complementary argument explains the role of the implicit function theorem and the choice of complement.
+
 This argument is separate from the `LatticeLift` Lean results. Fix \(\sigma>0\). Use real periodic functions with conjugate-symmetric Fourier coefficients and norm \(\|f\|_W=\sum_p e^{\sigma|p|}|\hat f_p|\). Give \(W_{-1}\) the additional factor \((1+|p|)^{-1}\) in the sum. Both are Banach by weighted absolute summation. The triangle inequality makes \(W\) an algebra, and differentiation is bounded \(W\to W_{-1}\). All derivatives of elements of either space converge uniformly, since the exponential dominates each polynomial in \(|p|\). Use these spaces componentwise.
 
 Let \(\mathcal C\) be the closed subspace of symmetric \(W\)-tensors with each nonzero frequency coefficient in the complexification of the space \(p u^T+u p^T+aI\), and the constant coefficient pure trace. Set \(P=t k+Z\) with \(Z\in\mathcal C\). Consider the map
