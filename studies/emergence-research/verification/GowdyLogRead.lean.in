@@ -1,0 +1,84 @@
+import GowdyLogClock
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+noncomputable section
+namespace GowdyLogClock
+open Real
+set_option maxHeartbeats 1400000
+
+/-- Translation-free part of convolution with a centered window.
+The second and third moments add in the logarithm of the transform. -/
+def blur (v w : ℝ) (x : Jet) : Jet :=
+  ⟨x.z,x.d,x.e+v*x.z,x.f+3*v*x.d+w*x.z⟩
+
+def gain (a : ℝ) (x : Jet) : Jet :=
+  ⟨a*x.z,a*x.d,a*x.e,a*x.f⟩
+
+theorem blur_add (a b c d : ℝ) (x : Jet) :
+    blur a b (blur c d x)=blur (a+c) (b+d) x := by
+  unfold blur
+  congr 1 <;> ring
+
+theorem shift_blur (a b c : ℝ) (x : Jet) :
+    shift a (blur b c x)=blur b c (shift a x) := by
+  unfold shift blur
+  congr 1 <;> ring
+
+structure Calibration where
+  -- Cumulants of the instrument response, including the difference step.
+  scale : ℝ
+  nonzero : scale ≠ 0
+  delay : ℝ
+  second : ℝ
+  third : ℝ
+
+/-- Power moments *after* third forward differencing, ordered from 0 to 3.
+The relation to the power integral is established in the accompanying note. -/
+def measured (p : Calibration) (t : ℝ) (m : Moments) :=
+  gain p.scale (shift p.delay (blur p.second p.third (data t m)))
+
+def correct (p : Calibration) (u : Jet) :=
+  blur (-p.second) (-p.third) (shift (-p.delay) (gain p.scale⁻¹ u))
+
+theorem undo_measurement (p : Calibration) (t : ℝ) (m : Moments) :
+    correct p (measured p t m)=data t m := by
+  have g (x : Jet) : gain p.scale⁻¹ (gain p.scale x)=x := by
+    simp [gain,inv_mul_cancel_left₀ p.nonzero]
+  rw [correct,measured,g,translate,neg_add_cancel]
+  have j (x : Jet) : shift 0 x=x := by simp [shift]
+  rw [j,blur_add,neg_add_cancel,neg_add_cancel]
+  simp [blur]
+
+/-- No need to fit the covariance before solving for the log area. -/
+theorem unique_zero (p : Calibration) (t : ℝ) (m : Moments) :
+    ∃! x, score (correct p (measured p t m)) x=0 := by
+  rw [undo_measurement]
+  exact ⟨t,true_root t m,fun x h => (monotone t m).injective (h.trans (true_root t m).symm)⟩
+
+/-- Equality allows different incoming fields and different detector
+normalizations, already absorbed into the positive moment matrix. -/
+theorem log_identifiable (p : Calibration) {t s : ℝ} {m n : Moments}
+    (h : measured p t m = measured p s n) : t=s ∧ m=n :=
+  determines (by rw [← undo_measurement p t m,h,undo_measurement])
+
+def clock (h variance skew gamma zeta3 : ℝ) (hh : 0 < h) : Calibration where
+  scale := -2*h^3/π^2
+  nonzero := by have := Real.pi_pos; positivity
+  delay := Real.log 2 - gamma - 3*h/2
+  second := (π^2+h^2)/4+variance
+  third := zeta3+skew
+
+/-- Deterministic error bound from a residual of the estimated cubic
+and a bound on the score error at the estimated root. -/
+theorem approximate {x t ε η : ℝ} (m : Moments) (obs : Jet)
+    (h : |score obs x| ≤ η) (e : |score (data t m) x-score obs x| ≤ ε) :
+    π^2*m.c*|x-t| ≤ ε+η := by
+  apply (residual t x m).trans
+  calc
+    _ = |score (data t m) x-score obs x+score obs x| := by rw [sub_add_cancel]
+    _ ≤ _ := (abs_add_le _ _).trans (add_le_add e h)
+
+#print axioms log_identifiable
+#print axioms approximate
+end GowdyLogClock

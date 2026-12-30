@@ -1,0 +1,70 @@
+import GowdyLogStability
+import Mathlib.Topology.Algebra.InfiniteSum.Basic
+import Mathlib.Tactic.FieldSimp
+
+noncomputable section
+namespace GowdyLogClock
+open Real
+set_option maxHeartbeats 1400000
+
+/-- Symmetric geometric distribution over clock packet displacements. -/
+def prob (r : ℝ) (n : ℤ) := (1-r)/(1+r)*r^n.natAbs
+
+def factor (r : ℝ) (n : ℤ) := if n ≤ 0 then r else r⁻¹
+
+theorem reweight {r : ℝ} (hr : 0 < r) (n : ℤ) :
+    prob r n*factor r n=prob r (n-1) := by
+  unfold prob factor
+  split
+  · rw [show (n-1).natAbs=n.natAbs+1 by omega,pow_succ,mul_assoc]
+  · rw [show n.natAbs=(n-1).natAbs+1 by omega,pow_succ]
+    field_simp
+
+/-- Any response to the untranslated packet. The physical application
+has polynomial growth, so these sums converge absolutely. -/
+def aligned (r L u : ℝ) (F : ℝ → ℝ) :=
+  ∑' n : ℤ, prob r n*F (u+n*L)
+
+def correlated (r L u : ℝ) (F : ℝ → ℝ) :=
+  ∑' n : ℤ, prob r n*(factor r n*F (u+n*L))
+
+theorem shifted_curve {r : ℝ} (hr : 0 < r) (L u : ℝ) (F : ℝ → ℝ) :
+    correlated r L u F=aligned r L (u+L) F := by
+  let e : ℤ ≃ ℤ := ⟨fun n => n-1,fun n => n+1,fun n => by dsimp; omega,fun n => by dsimp; omega⟩
+  rw [correlated,aligned]
+  conv_rhs => rw [← e.tsum_eq]
+  apply tsum_congr
+  intro n
+  rw [← mul_assoc,reweight hr]
+  change _=prob r (n-1)*F (u+L+((n-1:ℤ):ℝ)*L)
+  rw [Int.cast_sub,Int.cast_one]
+  ring_nf
+
+def high (r δ : ℝ) := r+(r⁻¹-r)/δ
+def mix (p a b : ℝ) := (1-p)*a+p*b
+
+theorem rare_amplitude {r δ : ℝ} (hd : 0 < δ) :
+    mix δ r (high r δ)=r⁻¹ := by
+  unfold mix high
+  field_simp
+  ring
+
+theorem same_marginal {r δ : ℝ} (hr : 0 < r) (hd : 0 < δ) :
+    mix (r/(1+r)) r (mix δ r (high r δ))=1 := by
+  rw [rare_amplitude hd,mix]
+  field_simp
+  ring
+
+/-- The squared-power response is scaled by a different factor.
+In the Gaussian example this supplies a measurable distinction. -/
+theorem fourth_gap {r δ : ℝ} (hr : 0 < r) (hd : 0 < δ) :
+    mix (r/(1+r)) (r^2) (mix δ (r^2) ((high r δ)^2)) - r =
+      (1-r)+(1-r)^2/r*((1+r)/δ-r) := by
+  unfold mix high
+  field_simp
+  ring
+
+#print axioms shifted_curve
+#print axioms same_marginal
+#print axioms fourth_gap
+end GowdyLogClock

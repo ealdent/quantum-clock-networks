@@ -1,0 +1,92 @@
+import GowdyPhaseHankel
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+
+noncomputable section
+namespace GowdyLogClock
+open Real Filter
+set_option maxHeartbeats 1900000
+open MeasureTheory Set Function
+open scoped Topology Interval
+namespace Phase
+
+/-- k is the known spatial harmonic, t the log-area offset within
+this conditional component. R is both the clipping radius and the
+lower bound on the negative offset protected by the schedule. -/
+def base (k R t : ℝ) := k*(R+1)^2*Real.exp (R+t)
+def budget (R : ℝ) := (2+4*π)/(R+1)
+
+theorem late {k R t : ℝ} (hk : 1 ≤ k) (r : 0 ≤ R) (h : -R ≤ t) :
+    1 ≤ base k R t ∧ (1+(2+4*π)*R)/base k R t ≤ budget R := by
+  have e := Real.one_le_exp (show 0 ≤ R+t by linarith)
+  have a : (R+1)^2 ≤ base k R t :=
+    (le_mul_of_one_le_left (sq_nonneg _) hk).trans
+      (le_mul_of_one_le_right (by positivity) e)
+  have b : 1 ≤ (R+1)^2 := one_le_pow₀ (by linarith)
+  refine ⟨b.trans a,?_⟩
+  apply (div_le_div_of_nonneg_left (by positivity) (by positivity) a).trans
+  unfold budget
+  field_simp
+  linarith [Real.pi_pos]
+
+/-- nu is the conditional distribution of the log radial power
+at a uniform angle, with both channels in the same conditional state.
+It can depend arbitrarily on the offset. No moment of nu is required. -/
+structure Sweep (k R t : ℝ) (ν : Measure ℝ) where
+  plus : Response R (base k R t)
+  minus : Response R (base k R t)
+  coupling : (avg plus.curve-avg minus.curve)/2=ideal ν R t
+
+namespace Sweep
+variable {k R t : ℝ} {ν : Measure ℝ} (s : Sweep k R t ν)
+
+def value := (channel s.plus.obs-channel s.minus.obs)/2
+
+theorem bounded : |s.value| ≤ R := by
+  rw [value,abs_div,abs_of_pos (by norm_num : (0:ℝ)<2),div_le_iff₀ (by norm_num)]
+  exact (abs_sub _ _).trans (by linarith only [channel_bound s.plus,channel_bound s.minus])
+
+theorem error (hk : 1 ≤ k) (r : 0 ≤ R) (h : -R ≤ t) :
+    |s.value-ideal ν R t| ≤ budget R := by
+  obtain ⟨a,b⟩ := late hk r h
+  have e := abs_le.mp ((channel_error s.plus a).trans b)
+  have f := abs_le.mp ((channel_error s.minus a).trans b)
+  rw [value,← s.coupling,abs_le]
+  constructor <;> linarith only [e.1,e.2,f.1,f.2]
+
+theorem domination [IsProbabilityMeasure ν] (hk : 1 ≤ k) (r : 0 ≤ R) :
+    |s.value| ≤ |t|+(2+4*π) := by
+  rcases le_total (-R) t with h|h
+  · have v := s.error hk r h
+    have b : budget R ≤ 2+4*π :=
+      div_le_self (by positivity) (by linarith)
+    have j := (abs_sub_abs_le_abs_sub s.value (ideal ν R t) |>.trans v).trans b
+    linarith [ideal_bound ν R t]
+  · have a := neg_le_abs t
+    linarith only [a,s.bounded,h,Real.pi_pos]
+
+theorem converges [IsProbabilityMeasure ν] (hk : 1 ≤ k)
+    (w : ∀ n : ℕ, Sweep k n t ν) :
+    Tendsto (fun n => (w n).value) atTop (𝓝 t) := by
+  have l : Tendsto (fun n : ℕ => budget n) atTop (𝓝 0) :=
+    (tendsto_const_nhds (x:=2+4*π)).div_atTop
+      (show Tendsto (fun n : ℕ => (n:ℝ)+1) atTop atTop from
+        tendsto_atTop_mono (fun n => le_add_of_nonneg_right zero_le_one) tendsto_natCast_atTop_atTop)
+  have f := (ideal_limit ν t).sub l
+  have g := (ideal_limit ν t).add l
+  rw [sub_zero] at f
+  rw [add_zero] at g
+  apply tendsto_of_tendsto_of_tendsto_of_le_of_le' f g
+  all_goals
+    filter_upwards [tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop (-t))] with n hn
+    have e := abs_le.mp ((w n).error hk (Nat.cast_nonneg _) (by linarith))
+    linarith only [e.1,e.2]
+
+end Sweep
+
+#print axioms Sweep.error
+#print axioms Sweep.domination
+#print axioms Sweep.converges
+end Phase
+end GowdyLogClock

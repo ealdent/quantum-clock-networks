@@ -1,0 +1,82 @@
+import GowdyPhaseContrast
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+
+noncomputable section
+namespace GowdyLogClock
+open Real Filter
+set_option maxHeartbeats 1900000
+open MeasureTheory Set Function
+open scoped Topology Interval
+namespace Phase
+
+
+/-- Clipping the final ratio, with cutoff 2K, for one clock offset. -/
+theorem trimmed {K t noise bias : ℝ} (h : |t| ≤ K) (b : |bias| ≤ 1) :
+    |clip (2*K) (t+(noise+bias))-(t+(noise+bias))| ≤ max 0 (|noise|+1-K) := by
+  have e := abs_le.mp h
+  have f := abs_le.mp b
+  unfold clip
+  have l := le_abs_self noise
+  have m := neg_le_abs noise
+  have u := le_max_right (0:ℝ) (|noise|+1-K)
+  rw [abs_le]
+  constructor
+  · rw [le_sub_iff_add_le,le_min_iff]
+    exact ⟨by linarith only [l,u,e.2,f.2],
+      le_trans (by linarith only [le_max_left (0:ℝ) (|noise|+1-K)])
+      (le_max_right _ _)⟩
+  · rw [sub_le_iff_le_add]
+    exact (min_le_right _ _).trans (max_le (by linarith only [m,u,e.1,f.1])
+      (by linarith only [le_max_left (0:ℝ) (|noise|+1-K)]))
+
+/-- Error and raw second moment for the conditional clipped reading.
+Nothing at all is assumed about the apparatus law on the bad clock tail
+except clipping. -/
+theorem uniform_local {K t d v a : ℝ} (hk : 0 < K) (ha : 0 ≤ a)
+    (hd : |d| ≤ 2*K) (hv : v ≤ (2*K)^2)
+    (good : |t| ≤ K → |d-t| ≤ a ∧ v ≤ 2*t^2+1100) :
+    |d-t| ≤ a + (3/K)*t^2 ∧ v ≤ 4*t^2+1100 := by
+  rcases le_total |t| K with g|g
+  · obtain ⟨b,c⟩ := good g
+    exact ⟨b.trans (le_add_of_nonneg_right (by positivity)),by nlinarith [sq_nonneg t]⟩
+  · have w : |t| ≤ t^2/K := by
+      rw [le_div_iff₀ hk]
+      nlinarith only [mul_le_mul_of_nonneg_left g (abs_nonneg t),sq_abs t]
+    have f : K^2 ≤ t^2 := by nlinarith only [sq_le_sq₀ hk.le (abs_nonneg _) |>.mpr g,sq_abs t]
+    constructor
+    · rw [div_mul_eq_mul_div,mul_div_assoc]
+      linarith only [abs_sub d t,hd,g,w,ha]
+    · linarith only [hv,f]
+
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+
+/-- With a common second moment for the clock, the bound is uniform
+over the conditional wave states. -/
+theorem uniform_clock {K B a : ℝ} {t d v : Ω → ℝ}
+    (hk : 0 < K) (ha : 0 ≤ a) (it : Integrable t μ)
+    (ib : Integrable (fun w => t w ^ 2) μ) (id' : Integrable d μ) (iv : Integrable v μ)
+    (hb : (∫ w, t w ^ 2 ∂μ) ≤ B)
+    (hd : ∀ w, |d w| ≤ 2*K) (hv : ∀ w, v w ≤ (2*K)^2)
+    (good : ∀ w, |t w| ≤ K → |d w-t w| ≤ a ∧ v w ≤ 2*(t w)^2+1100) :
+    |(∫ w, d w ∂μ)-(∫ w, t w ∂μ)| ≤ a + (3/K)*B ∧
+    (∫ w, v w ∂μ) ≤ 4*B+1100 := by
+  have j := fun w => uniform_local hk ha (hd w) (hv w) (good w)
+  have u := (abs_integral_le_integral_abs (μ:=μ) (f:=fun w => d w-t w)).trans
+    (integral_mono (id'.sub it).abs ((integrable_const a).add (ib.const_mul (3/K)))
+      (fun w => (j w).1))
+  have y := integral_mono iv ((ib.const_mul 4).add (integrable_const 1100)) (fun w => (j w).2)
+  simp only [Pi.add_apply] at u y
+  rw [integral_sub id' it,integral_add (integrable_const a) (ib.const_mul (3/K)),
+    integral_const_mul] at u
+  rw [integral_add (ib.const_mul 4) (integrable_const _),integral_const_mul] at y
+  simp at u y
+  exact ⟨u.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left hb (by positivity))),
+    y.trans (add_le_add (mul_le_mul_of_nonneg_left hb (by norm_num)) le_rfl)⟩
+
+#print axioms uniform_clock
+#print axioms trimmed
+
+end Phase
+end GowdyLogClock

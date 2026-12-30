@@ -1,0 +1,114 @@
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.LinearCombination
+
+noncomputable section
+namespace GowdyLogClock
+open Real
+set_option maxHeartbeats 1600000
+
+/-- First four derivatives, including order zero. -/
+structure Jet where
+  z : ℝ
+  d : ℝ
+  e : ℝ
+  f : ℝ
+
+def shift (u : ℝ) (x : Jet) : Jet :=
+  ⟨x.z,x.d+u*x.z,x.e+2*u*x.d+u^2*x.z,x.f+3*u*x.e+3*u^2*x.d+u^3*x.z⟩
+
+structure Moments where
+  a : ℝ
+  b : ℝ
+  c : ℝ
+  pos : 0 < c
+  det : b^2 ≤ a*c
+
+/-- Analytic input: coefficients of the normalized Bessel transform
+at zero, before translating the real log-time coordinate. -/
+def initial (m : Moments) : Jet :=
+  ⟨4*m.c,-2*π*m.b,π^2*(m.a-m.c),2*π^3*m.b⟩
+
+def data (t : ℝ) (m : Moments) := shift (-t) (initial m)
+
+def score (j : Jet) (x : ℝ) := (shift x j).f+π^2*(shift x j).d
+
+theorem translate (x y : ℝ) (j : Jet) : shift x (shift y j)=shift (x+y) j := by
+  unfold shift
+  congr 1 <;> ring
+
+theorem undo (t : ℝ) (m : Moments) : shift t (data t m)=initial m := by
+  rw [data,translate,add_neg_cancel]
+  simp [shift]
+
+theorem true_root (t : ℝ) (m : Moments) : score (data t m) t=0 := by
+  rw [score,undo,initial]
+  dsimp
+  ring
+
+theorem slope_identity (t x y : ℝ) (m : Moments) :
+    m.c*(score (data t m) y-score (data t m) x) =
+    (y-x)*(3*(m.c*(y+x-2*t)-π*m.b)^2+m.c^2*(y-x)^2+
+      π^2*(3*(m.a*m.c-m.b^2)+m.c^2)) := by
+  simp only [score,data,shift,initial]
+  ring
+
+theorem lower (t x y : ℝ) (m : Moments) (h : x ≤ y) :
+    π^2*m.c*(y-x) ≤ score (data t m) y-score (data t m) x := by
+  apply le_of_mul_le_mul_left _ m.pos
+  rw [slope_identity]
+  have u := sub_nonneg.mpr m.det
+  have v := sub_nonneg.mpr h
+  calc
+    _ = (y-x)*(π^2*m.c^2) := by ring
+    _ ≤ _ := by
+      apply mul_le_mul_of_nonneg_left _ v
+      have a : 0 ≤ 3*(m.c*(y+x-2*t)-π*m.b)^2+m.c^2*(y-x)^2+
+          π^2*(3*(m.a*m.c-m.b^2)) := by positivity
+      linarith only [a]
+
+theorem monotone (t : ℝ) (m : Moments) : StrictMono (score (data t m)) := by
+  intro x y h
+  have p := m.pos
+  exact sub_pos.mp (lt_of_lt_of_le (by have := sub_pos.mpr h; positivity) (lower t x y m h.le))
+
+theorem residual (t x : ℝ) (m : Moments) :
+    π^2*m.c*|x-t| ≤ |score (data t m) x| := by
+  rcases le_total t x with h | h
+  · rw [abs_of_nonneg (sub_nonneg.mpr h)]
+    have w := lower t t x m h
+    rw [true_root,sub_zero] at w
+    exact w.trans (le_abs_self _)
+  · rw [abs_sub_comm,abs_of_nonneg (sub_nonneg.mpr h)]
+    have w := lower t x t m h
+    rw [true_root,zero_sub] at w
+    exact w.trans (neg_le_abs _)
+
+theorem determines {t s : ℝ} {m n : Moments} (e : data t m=data s n) :
+    t=s ∧ m=n := by
+  have z := true_root s n
+  rw [← e] at z
+  have h := (monotone t m).injective ((true_root t m).trans z.symm)
+  subst s
+  have q : initial m=initial n := by rw [← undo t m,e,undo]
+  have a := congrArg Jet.z q
+  have b := congrArg Jet.d q
+  have c := congrArg Jet.e q
+  simp only [initial] at a b c
+  have i := mul_left_cancel₀ (by norm_num : (4:ℝ) ≠ 0) a
+  have j := mul_left_cancel₀ (by have := Real.pi_pos; positivity : (-2:ℝ)*π ≠ 0) b
+  have l := mul_left_cancel₀ (by positivity : π^2 ≠ 0) c
+  rw [i] at l
+  have f : m.a=n.a := by linarith only [l]
+  refine ⟨rfl,?_⟩
+  cases m
+  cases n
+  simp only at i j f
+  congr
+
+#print axioms lower
+#print axioms residual
+#print axioms determines
+end GowdyLogClock

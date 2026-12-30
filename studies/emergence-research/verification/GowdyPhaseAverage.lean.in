@@ -1,0 +1,69 @@
+import GowdyJoint
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+
+noncomputable section
+namespace GowdyLogClock
+open Real Filter
+set_option maxHeartbeats 1900000
+open MeasureTheory Set Function
+open scoped Topology Interval
+namespace Phase
+
+/-- Mean of a pi-periodic response of the measured real pair. -/
+def avg (g : ℝ → ℝ) := (∫ x in (0:ℝ)..π, g x)/π
+def prim (g : ℝ → ℝ) (x : ℝ) := ∫ t in (0:ℝ)..x, g t-avg g
+
+theorem avg_bound {g : ℝ → ℝ} {R : ℝ} (b : ∀ x, |g x| ≤ R) :
+    |avg g| ≤ R := by
+  have h : ‖∫ x in (0:ℝ)..π, g x‖ ≤ R*|π-0| :=
+    intervalIntegral.norm_integral_le_of_norm_le_const fun x _ => Real.norm_eq_abs _ ▸ b x
+  rw [avg,abs_div,div_le_iff₀ (abs_pos.mpr Real.pi_pos.ne')]
+  simpa only [Real.norm_eq_abs,sub_zero] using h
+
+theorem prim_bound {g : ℝ → ℝ} {R : ℝ} (c : Continuous g)
+    (p : Periodic g π) (b : ∀ x, |g x| ≤ R) (x : ℝ) :
+    |prim g x| ≤ 2*R*π := by
+  let f := fun z => g z-avg g
+  have cf : Continuous f := c.sub continuous_const
+  have pf : Periodic f π := fun t => by simp [f,p t]
+  have zero : (∫ y in (0:ℝ)..π, f y)=0 := by
+    rw [show f=fun z => g z-avg g from rfl,
+        intervalIntegral.integral_sub (c.intervalIntegrable _ _)
+          (continuous_const.intervalIntegrable _ _),
+        intervalIntegral.integral_const,smul_eq_mul,sub_zero,avg,
+        mul_div_cancel₀ _ Real.pi_pos.ne',sub_self]
+  obtain ⟨n,hn,_⟩ := existsUnique_sub_zsmul_mem_Ico Real.pi_pos x 0
+  let t := x-n • π
+  have z := pf.intervalIntegral_add_zsmul_eq n 0 (fun u v => cf.intervalIntegrable u v)
+  rw [zero_add,zero_add,zero,smul_zero] at z
+  have e := intervalIntegral.integral_add_adjacent_intervals
+    (cf.intervalIntegrable (0:ℝ) (n • π) (μ:=volume))
+    (cf.intervalIntegrable (n • π) x)
+  rw [z,zero_add] at e
+  have j : ‖∫ y in (n • π)..x, f y‖ ≤ (2*R)*|x-n • π| := by
+    apply intervalIntegral.norm_integral_le_of_norm_le_const
+    intro y _
+    rw [Real.norm_eq_abs]
+    exact (abs_sub _ _).trans (by linarith only [b y,avg_bound b])
+  rw [Real.norm_eq_abs,abs_of_nonneg hn.1,e] at j
+  have r := (abs_nonneg _).trans (b 0)
+  have m : x-n • π ≤ π := by simpa using hn.2.le
+  exact j.trans (mul_le_mul_of_nonneg_left m (by positivity))
+
+theorem antideriv {g : ℝ → ℝ} (c : Continuous g) (x a : ℝ) :
+    HasDerivAt (fun z => ∫ t in a..z, g t) (g x) x :=
+  intervalIntegral.integral_hasDerivAt_right (c.intervalIntegrable _ _)
+    c.aestronglyMeasurable.stronglyMeasurableAtFilter c.continuousAt
+
+theorem prim_deriv {g : ℝ → ℝ} (c : Continuous g) (x : ℝ) :
+    HasDerivAt (prim g) (g x-avg g) x :=
+  antideriv (c.sub continuous_const) x 0
+
+#print axioms prim_bound
+end Phase
+end GowdyLogClock

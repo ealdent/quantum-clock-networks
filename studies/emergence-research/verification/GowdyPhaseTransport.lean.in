@@ -1,0 +1,58 @@
+import GowdyPhaseAverage
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+
+noncomputable section
+namespace GowdyLogClock
+open Real Filter
+set_option maxHeartbeats 1900000
+open MeasureTheory Set Function
+open scoped Topology Interval
+namespace Phase
+
+/-- One log-power channel, before integrating the clock error.
+The schedule is uniform in v between 1 and 2. Its physical mark
+is U+log v. Rate is the derivative of the actual Hankel phase. -/
+def channel (f : ℝ → ℝ) := ∫ v in (1:ℝ)..2, f v
+
+theorem averaging {R X ε : ℝ} (r : 0 ≤ R) (hx : 0 < X)
+    {f g φ rate : ℝ → ℝ} (c : Continuous f) (cg : Continuous g)
+    (p : Periodic g π) (b : ∀ z, |g z| ≤ R)
+    (hd : ∀ v ∈ Icc (1:ℝ) 2, HasDerivAt φ (rate v) v)
+    (hf : ∀ v ∈ Icc (1:ℝ) 2, |f v-g (φ v)| ≤ ε)
+    (hr : ∀ v ∈ Icc (1:ℝ) 2, |1-rate v/X| ≤ ε) :
+    |channel f-avg g| ≤ ε+2*R*ε+4*R*π/X := by
+  let w := fun v => (∫ t in (1:ℝ)..v, f t) - v*avg g - prim g (φ v)/X
+  let dw := fun v => f v-avg g-(g (φ v)-avg g)*rate v/X
+  have hw (v : ℝ) (hv : v ∈ Icc (1:ℝ) 2) : HasDerivAt w (dw v) v := by
+    have e := ((prim_deriv cg (φ v)).comp v (hd v hv)).div_const X
+    have j := (hasDerivAt_id' v).mul_const (avg g)
+    rw [one_mul] at j
+    exact ((antideriv c v 1).sub j).sub e
+  have hwc : ContinuousOn w (Icc 1 2) := fun v hv => (hw v hv).continuousAt.continuousWithinAt
+  obtain ⟨v,hv,eq⟩ := exists_hasDerivAt_eq_slope w dw (by norm_num : (1:ℝ)<2)
+    hwc (fun z hz => hw z (Ioo_subset_Icc_self hz))
+  have i := Ioo_subset_Icc_self hv
+  have a : |g (φ v)-avg g| ≤ 2*R :=
+    (abs_sub _ _).trans (by linarith only [b (φ v),avg_bound b])
+  have u : |dw v| ≤ ε+2*R*ε := by
+    rw [show dw v=f v-g (φ v)+(g (φ v)-avg g)*(1-rate v/X) by unfold dw; ring]
+    apply (abs_add_le _ _).trans
+    rw [abs_mul]
+    exact add_le_add (hf v i)
+      (mul_le_mul a (hr v i) (abs_nonneg _) (by positivity))
+  norm_num [w] at eq
+  have l : |(prim g (φ 2)-prim g (φ 1))/X| ≤ 4*R*π/X := by
+    rw [abs_div,abs_of_pos hx]
+    apply div_le_div_of_nonneg_right _ hx.le
+    exact (abs_sub _ _).trans (by linarith only [prim_bound cg p b (φ 1),prim_bound cg p b (φ 2)])
+  rw [show channel f-avg g = dw v+(prim g (φ 2)-prim g (φ 1))/X by
+    unfold channel
+    rw [eq]
+    ring]
+  exact (abs_add_le _ _).trans (add_le_add u l)
+
+#print axioms averaging
+end Phase
+end GowdyLogClock

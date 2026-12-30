@@ -1,0 +1,71 @@
+import GowdyTwoWaves
+
+noncomputable section
+namespace ADM.Gowdy.ArealClock
+open Filter UV Weyl Physical Inference
+open scoped InnerProductSpace Topology
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 260000
+
+variable {s t k u : ℝ}
+def impulse (k a z : ℝ) := between k a z/(k*Real.sqrt a)
+
+/-- The normalized raw propagator starts at q=0, p=1. -/
+theorem impulse_start (p : 0 < t) : impulse k t t=0 := by
+  rw [impulse,between,(launched k p).1,zero_div]
+
+theorem impulse_deriv (d : Dial) (hk : 0 < k) (u : ℝ) :
+    HasDerivAt (fun z => impulse k (d.date u) (d.date z)) (d.expansion u) u := by
+  have r := d.pos u
+  convert (d.track_deriv (launch k (d.date u) 0 1) u).div_const
+    (k*Real.sqrt (d.date u)) using 1
+  unfold Dial.velocity Dial.expansion
+  rw [(launched k r).2]
+  field_simp
+
+theorem raw_contrast {ψ : fixed} (g : Ready ψ) (d : Dial)
+    (i : ℕ) (u z L : ℝ) :
+    report g d i (d.area u) (L/(freq i*d.date u)) z =
+    2*L^2*rawPower g i (d.area u)*impulse (freq i) (d.date u) (d.date z)^2 := by
+  rw [report,contrast_eq,impulse,between,rawPower]
+  change 2*(L/(freq i*d.date u))^2*‖g.A i‖^2/freq i*
+    (launch (freq i) (d.date u) 0 1).q (d.date z)^2 =
+    2*L^2*(‖g.A i‖^2/(freq i*d.date u))*_
+  have p := d.pos u
+  have h := freq_pos i
+  rw [div_pow ((launch (freq i) (d.date u) 0 1).q (d.date z)) _ 2,
+    mul_pow (freq i) (Real.sqrt (d.date u)),Real.sq_sqrt p.le]
+  field_simp
+
+/-- F is a fixed reference contrast, H the pre-pulse power,
+R a family of contrasts from pulses at varying marks. -/
+def triangle (F H : ℝ → ℝ) (R : ℝ → ℝ → ℝ) (u z : ℝ) :=
+  F u*R u z/(2*H u*F z)
+
+def diagonal (F H : ℝ → ℝ) (R : ℝ → ℝ → ℝ) (u : ℝ) :=
+  limUnder (𝓝[≠] u) (fun z => triangle F H R u z/(z-u)^2)
+
+def scan (d : Dial) (k L : ℝ) (w P : ℝ → ℝ) (u z : ℝ) :=
+  w z*(2*L^2*P u*impulse k (d.date u) (d.date z)^2)
+
+variable {d : Dial} {w P F : ℝ → ℝ} {L : ℝ}
+
+theorem diagonal_eq (hk : 0 < k) (hw : ∀ z, w z ≠ 0) (hp : P u ≠ 0)
+    (hf : F u ≠ 0) (hc : ContinuousAt F u) :
+    diagonal (w*F) (w*P) (scan d k L w P) u = L^2*d.expansion u^2 := by
+  have p : Tendsto F (𝓝[≠] u) (𝓝 (F u)) := hc.continuousWithinAt
+  have a := hasDerivAt_iff_tendsto_slope.mp (impulse_deriv d hk u)
+  have b := ((a.pow 2).const_mul (F u*L^2)).div p hf
+  rw [show F u*L^2*d.expansion u^2/F u=L^2*d.expansion u^2 by field_simp] at b
+  apply Tendsto.limUnder_eq
+  apply b.congr'
+  filter_upwards [self_mem_nhdsWithin,hc.continuousWithinAt.eventually_ne hf] with z zn fz
+  have vu := hw u
+  have vz := hw z
+  have zu : z-u ≠ 0 := sub_ne_zero.mpr zn
+  simp only [slope_def_module,impulse_start (d.pos u),sub_zero,smul_eq_mul,triangle,Pi.div_apply,Pi.mul_apply,scan]
+  field_simp
+
+#print axioms raw_contrast
+#print axioms diagonal_eq
+end ADM.Gowdy.ArealClock

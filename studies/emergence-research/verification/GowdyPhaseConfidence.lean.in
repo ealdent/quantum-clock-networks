@@ -1,0 +1,64 @@
+import GowdyPhaseFinite
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+
+noncomputable section
+namespace GowdyLogClock
+open Real Filter
+set_option maxHeartbeats 1900000
+open MeasureTheory Set Function
+open scoped Topology Interval
+namespace Phase
+
+
+/-- Error from the two alarm channels. The coupling is at a shared
+uniform angle on paper, not a measurement of two quadratures together. -/
+theorem alarms {X X₀ R t : ℝ} (ν : Measure ℝ) (p q : Response 1 X)
+    (h : 1 ≤ X₀) (x : X₀ ≤ X) (j : avg p.curve + avg q.curve = risk ν R t) :
+    risk ν R t ≤ channel p.obs + channel q.obs + 2*((1+(2+4*π)*1)/X₀) := by
+  have b := div_le_div_of_nonneg_left (show 0 ≤ 1+(2+4*π)*1 by positivity)
+    (show 0 < X₀ by linarith) x
+  linarith only [j,(abs_le.mp ((channel_error p (h.trans x)).trans b)).1,
+    (abs_le.mp ((channel_error q (h.trans x)).trans b)).1]
+
+/-- Population certificate from clipped readings and the measured
+frequencies of near-saturation, plus a clock second moment bound. -/
+theorem certificate {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+    (ν : Ω → Measure ℝ) [∀ w, IsProbabilityMeasure (ν w)]
+    {R K T L A a B : ℝ} {d e t : Ω → ℝ}
+    (hK : 0 < K) (ht : 0 < T) (hl : 1 ≤ 4*L*T) (hk : R+K ≤ L*K^2)
+    (hA : 0 ≤ A) (ha : 0 ≤ a) (hd : ∀ w, |d w| ≤ R) (he : ∀ w, 0 ≤ e w)
+    (it : Integrable t μ) (ib : Integrable (fun w => t w ^ 2) μ)
+    (id' : Integrable d μ) (ie : Integrable e μ)
+    (hb : (∫ w, t w ^ 2 ∂μ) ≤ B)
+    (good : ∀ w, -K ≤ t w → |d w-ideal (ν w) R (t w)| ≤ A ∧
+        risk (ν w) R (t w) ≤ e w+2*a) :
+    |(∫ w, d w ∂μ)-(∫ w, t w ∂μ)| ≤ A + T*((∫ w, e w ∂μ)+2*a) + L*B := by
+  have j := fun w => local_bound (ν w) hK ht hl hk hA ha (hd w) (he w) (good w)
+  have ia : Integrable (fun w => e w + 2*a) μ := ie.add (integrable_const _)
+  have is : Integrable (fun w => A + T*(e w+2*a)) μ :=
+    (integrable_const A).add (ia.const_mul T)
+  have v := (abs_integral_le_integral_abs (μ:=μ) (f:=fun w => d w-t w)).trans
+    (integral_mono (id'.sub it).abs (is.add (ib.const_mul L)) j)
+  simp only [Pi.add_apply] at v
+  rw [integral_sub id' it,integral_add is (ib.const_mul L),
+    integral_add (integrable_const A) (ia.const_mul T),integral_const_mul,integral_const_mul,
+    integral_add ie (integrable_const _)] at v
+  simp at v
+  exact v.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left hb (by nlinarith only [hl,ht])))
+
+/-- The two joint one-sided sampling events suffice. -/
+theorem sampled {D E D' E' β C T err : ℝ}
+    (bound : |D-β| ≤ C+T*E)
+    (upper : D+T*E ≤ D'+T*E'+err)
+    (lower : -D+T*E ≤ -D'+T*E'+err) :
+    |D'-β| ≤ C+T*E'+err := by
+  rw [abs_le] at bound ⊢
+  constructor <;> linarith only [bound.1,bound.2,upper,lower]
+
+#print axioms certificate
+#print axioms sampled
+
+end Phase
+end GowdyLogClock

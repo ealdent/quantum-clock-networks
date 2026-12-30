@@ -14,14 +14,15 @@ sys.path.insert(0, str(ROOT/"tools"))
 import verify_frontiers as old
 
 
-def replay_all(tmp, modules, lean, env, write=False):
+def replay_all(tmp, modules, lean, env, write=False, *, files=None, revision=GAUGE, stem="gauge"):
     """Audit every local constant and replay against external imports alone."""
     import json
     here = Path(__file__).resolve().parent
     cmd = [lean, "--trust=0", "-DwarningAsError=true"]
     imports = "\n".join(f"import {m}" for m in sorted(modules))+"\n"
-    key = "GaugeSnapshot"
-    files = {Path(f).stem: f for f in snapshot(GAUGE, "pending/time-gauge") if f.endswith(".lean")}
+    key = stem.capitalize()+"Snapshot"
+    if files is None:
+        files = {Path(f).stem: f for f in snapshot(revision, "pending/time-gauge") if f.endswith(".lean")}
     assert files.keys() == modules.keys()
     (tmp/(key+".lean")).write_text(imports)
     old.run([*cmd, "-o", key+".olean", key+".lean"], tmp, env)
@@ -41,7 +42,8 @@ def replay_all(tmp, modules, lean, env, write=False):
             raise ValueError(line[:240])
     assert axioms and set(axioms) <= AXIOMS and actual
     print(f"Global axiom audit {len(actual)} named locations, {sorted(axioms)}", flush=True)
-    text = (ROOT/"tools/FrontierReplay.lean").read_text()
+    replay = here/"GravityReplay.lean.in" if stem == "gravity" else ROOT/"tools/FrontierReplay.lean"
+    text = replay.read_text()
     text = text.replace("module := `Frontiers", "module := `"+key)
     names = ", ".join("`"+m for m in sorted([*modules, key]))
     text = text.replace("  let mut outside", "  let mine : Array Name := #["+names+"]\n  let mut outside")
@@ -62,13 +64,15 @@ def replay_all(tmp, modules, lean, env, write=False):
             raise ValueError(line[:240])
     if counts.keys() != modules.keys() | {key} or any(counts[m] == 0 for m in modules):
         raise ValueError(f"Missing: {modules.keys()-counts.keys()}")
-    report = {"revision": GAUGE, "logical": counts, "axioms": sorted(axioms),
+    report = {"revision": revision, "logical": counts, "axioms": sorted(axioms),
               "generated": sorted(generated), "renamed": sorted(renamed),
               "locations": len(actual)}
+    if stem == "gravity":
+        report["sourceSHA256"] = {m: old.digest(path) for m, path in modules.items()}
     print(f"PASS replay {sum(counts.values())} logical declarations", flush=True)
     lines = ["source\tstart\tend\tdeclaration"]+["\t".join(map(str,r)) for r in sorted(actual)]
-    for name, data in {"gauge-replay.json": json.dumps(report, sort_keys=True, indent=2, ensure_ascii=False)+"\n",
-                       "gauge-locations.tsv": "\n".join(lines)+"\n"}.items():
+    for name, data in {stem+"-replay.json": json.dumps(report, sort_keys=True, indent=2, ensure_ascii=False)+"\n",
+                       stem+"-locations.tsv": "\n".join(lines)+"\n"}.items():
         path = here/name
         if write:
             path.write_text(data)

@@ -1,0 +1,68 @@
+import GowdyPhaseShell
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+
+noncomputable section
+namespace GowdyLogClock
+open Real Filter
+set_option maxHeartbeats 1900000
+open MeasureTheory Set Function
+open scoped Topology Interval
+namespace Phase
+
+
+/-- Compare both phase densities to the same reference. In the
+application f is the difference of two clipped log magnitudes in
+different (commuting) members at independent uniform phases. -/
+theorem phase_bias {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    {f d₁ d₀ : Ω → ℝ} {X : ℝ} (h : 1 ≤ X)
+    (a : ∀ w, |d₁ w-1| ≤ 7/X) (b : ∀ w, |d₀ w-1| ≤ 7/X)
+    (hf : Integrable f μ) (hd : AEStronglyMeasurable (fun w => (d₁ w-d₀ w)*f w) μ)
+    (m : (∫ w, |f w| ∂μ) ≤ 17) :
+    |∫ w, (d₁ w-d₀ w)*f w ∂μ| ≤ 238/X := by
+  have px : 0 < X := by linarith
+  have e : ∀ w, |(d₁ w-d₀ w)*f w| ≤ (14/X)*|f w| := by
+    intro w
+    rw [abs_mul]
+    apply mul_le_mul_of_nonneg_right _ (abs_nonneg _)
+    have c := abs_sub_le (d₁ w) 1 (d₀ w)
+    rw [abs_sub_comm 1] at c
+    exact c.trans ((add_le_add (a w) (b w)).trans_eq (by ring))
+  have i := hf.abs.const_mul (14/X)
+  have g := i.mono' hd (Eventually.of_forall fun w => (Real.norm_eq_abs _).le.trans (e w))
+  have j := (abs_integral_le_integral_abs (μ:=μ)
+    (f:=fun w => (d₁ w-d₀ w)*f w)).trans (integral_mono g.abs i e)
+  rw [integral_const_mul] at j
+  exact j.trans ((mul_le_mul_of_nonneg_left m (by positivity)).trans_eq (by ring))
+
+/-- Separate integrability of the two log magnitudes is unnecessary. -/
+theorem remove_cutoffs {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    {p q : Ω → ℝ} (hp : AEStronglyMeasurable p μ) (hq : AEStronglyMeasurable q μ)
+    (i : Integrable (fun w => p w-q w) μ) :
+    Tendsto (fun n : ℕ => ∫ w, clip n (p w)-clip n (q w) ∂μ)
+      atTop (𝓝 (∫ w, p w-q w ∂μ)) := by
+  apply tendsto_integral_of_dominated_convergence (F:=fun (n : ℕ) w => clip n (p w)-clip n (q w))
+    (fun w => |p w-q w|) _ i.abs
+  · intro n
+    exact Eventually.of_forall fun w => (Real.norm_eq_abs _).le.trans (clip_lip _ _ _)
+  · apply Eventually.of_forall
+    intro w
+    apply tendsto_const_nhds.congr'
+    filter_upwards [tendsto_natCast_atTop_atTop.eventually
+      (eventually_ge_atTop (max |p w| |q w|))] with n hn
+    obtain ⟨a,b⟩ := abs_le.mp ((le_max_left _ _).trans hn)
+    obtain ⟨c,d⟩ := abs_le.mp ((le_max_right _ _).trans hn)
+    rw [clip,clip,max_eq_right a,min_eq_right b,max_eq_right c,min_eq_right d]
+  · intro n
+    have c : Continuous (clip n) := by unfold clip; fun_prop
+    exact (c.comp_aestronglyMeasurable hp).sub (c.comp_aestronglyMeasurable hq)
+
+theorem late_bias {X b D : ℝ} (h : |D| ≤ 238/X) (e : |b| ≤ 1/X) :
+    |D+b| ≤ 239/X := (abs_add_le _ _).trans ((add_le_add h e).trans_eq (by ring))
+
+#print axioms phase_bias
+#print axioms remove_cutoffs
+
+end Phase
+end GowdyLogClock

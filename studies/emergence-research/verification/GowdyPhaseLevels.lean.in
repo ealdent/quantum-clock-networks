@@ -1,0 +1,75 @@
+import GowdyPhaseLock
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+
+noncomputable section
+namespace GowdyLogClock
+open Real Filter
+set_option maxHeartbeats 1900000
+open MeasureTheory Set Function
+open scoped Topology Interval
+namespace Phase
+
+
+/-- The larger of the two normalization ratios for the Laguerre
+matrix element. a is the lower even-sector index. -/
+def lagRatio (a : ℝ) : ℕ → ℝ
+  | 0 => 1
+  | n+1 => lagRatio a n * ((a+n+1)/(a+n+1/2))
+
+theorem lag_step {a : ℝ} (ha : 0 ≤ a) (n : ℕ) :
+    (a+n+1)/(a+n+1/2) ≤ (n+1:ℝ)/(n+1/2) := by
+  apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr
+  linarith only [ha]
+
+theorem lag_sq {a : ℝ} (ha : 0 ≤ a) (n : ℕ) :
+    lagRatio a (n+1)^2 ≤ 4*((n:ℝ)+1) := by
+  induction n with
+  | zero =>
+    have h := lag_step ha 0
+    norm_num at h
+    rw [lagRatio,lagRatio,one_mul]
+    push_cast
+    have g : 0 ≤ (a+0+1)/(a+0+1/2) := by positivity
+    norm_num at g ⊢
+    nlinarith
+  | succ n ih =>
+    rw [lagRatio,mul_pow]
+    have c := lag_step ha (n+1)
+    have t := pow_le_pow_left₀ (by positivity) c 2
+    apply (mul_le_mul ih t (sq_nonneg _) (by positivity)).trans
+    push_cast
+    field_simp
+    nlinarith [Nat.cast_nonneg (α:=ℝ) n]
+
+/-- r is the ratio of squared normalization factors, m the magnitude
+of the off-diagonal matrix element. The estimate covers both parities. -/
+theorem element_bound {j r m : ℝ} (p : 1 ≤ j) (c : r^2 ≤ 4*j)
+    (e : 4*j^2*m^2=r) : 4*j^3*m^4 ≤ 1 := by
+  apply le_of_mul_le_mul_left _ (show 0 < 4*j by linarith)
+  rw [← e] at c
+  linarith only [c]
+
+/-- Combining the element bound and the excitation tail gives a
+summable fourth-power estimate for each gap, with no state factor. -/
+theorem gap_bound {j m P M : ℝ} (pj : 0 < j)
+    (mat : 4*j^3*m^4 ≤ 1) (mass : 2*j*P^2 ≤ M) :
+    16*j^5*(m*P)^4 ≤ M^2 := by
+  have b := pow_le_pow_left₀ (by positivity) mass 2
+  have e := mul_le_mul mat b (sq_nonneg _) zero_le_one
+  linarith only [e]
+
+theorem quarter_filter (j : ℕ) :
+    (-1:ℝ)^j-1=if Even j then 0 else -2 := by
+  split
+  next h => rw [h.neg_one_pow,sub_self]
+  next h => rw [(Nat.not_even_iff_odd.mp h).neg_one_pow]; norm_num
+
+#print axioms lag_sq
+#print axioms element_bound
+#print axioms gap_bound
+#print axioms quarter_filter
+
+end Phase
+end GowdyLogClock

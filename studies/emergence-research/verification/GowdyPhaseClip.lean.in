@@ -1,0 +1,74 @@
+import GowdyPhaseTransport
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+
+noncomputable section
+namespace GowdyLogClock
+open Real Filter
+set_option maxHeartbeats 1900000
+open MeasureTheory Set Function
+open scoped Topology Interval
+namespace Phase
+
+/-- A common bounded readout, applied to the logarithm of a power
+after shifting by the chosen mark. -/
+def clip (R z : ℝ) := min R (max (-R) z)
+def pair (R t z : ℝ) := (clip R (z+t)-clip R (z-t))/2
+
+theorem clip_bound {R : ℝ} (h : 0 ≤ R) (z : ℝ) : |clip R z| ≤ R := by
+  rw [abs_le,clip]
+  exact ⟨le_min (by linarith) (le_max_left _ _),min_le_left _ _⟩
+
+theorem clip_lip (R z w : ℝ) : |clip R z-clip R w| ≤ |z-w| := by
+  apply (abs_min_sub_min_le_max _ _ _ _).trans
+  rw [sub_self,abs_zero]
+  apply max_le (abs_nonneg _)
+  apply (abs_max_sub_max_le_max _ _ _ _).trans
+  simp [abs_nonneg]
+
+theorem pair_bound (R t z : ℝ) : |pair R t z| ≤ |t| := by
+  rw [pair,abs_div,abs_of_pos (by norm_num : (0:ℝ)<2),div_le_iff₀ (by norm_num)]
+  apply (clip_lip _ _ _).trans
+  rw [show z+t-(z-t)=t*2 by ring,abs_mul,abs_of_pos (by norm_num : (0:ℝ)<2)]
+
+theorem pair_full {t z R : ℝ} (h : |t|+|z| ≤ R) : pair R t z=t := by
+  have a := abs_le.mp ((abs_add_le z t).trans (show |z|+|t| ≤ R by linarith))
+  have b := abs_le.mp ((abs_sub z t).trans (show |z|+|t| ≤ R by linarith))
+  rw [pair,clip,clip,max_eq_right a.1,min_eq_right a.2,max_eq_right b.1,min_eq_right b.2]
+  ring
+
+def ideal (ν : Measure ℝ) (R t : ℝ) := ∫ z, pair R t z ∂ν
+
+theorem ideal_bound (ν : Measure ℝ) [IsProbabilityMeasure ν] (R t : ℝ) :
+    |ideal ν R t| ≤ |t| := by
+  unfold ideal
+  rw [← Real.norm_eq_abs]
+  apply (norm_integral_le_integral_norm _).trans
+  have c : Continuous (pair R t) := by unfold pair clip; fun_prop
+  have p : Integrable (pair R t) ν := (integrable_const |t|).mono'
+    c.aestronglyMeasurable (Eventually.of_forall fun z => by rw [Real.norm_eq_abs]; exact pair_bound _ _ _)
+  refine (integral_mono p.norm (integrable_const |t|)
+    (fun z => ?_)).trans_eq (by simp)
+  exact (Real.norm_eq_abs _).le.trans (pair_bound R t z)
+
+theorem ideal_limit (ν : Measure ℝ) [IsProbabilityMeasure ν] (t : ℝ) :
+    Tendsto (fun n : ℕ => ideal ν n t) atTop (𝓝 t) := by
+  have v : ∀ z : ℝ, Tendsto (fun n : ℕ => pair n t z) atTop (𝓝 t) := by
+    intro z
+    apply tendsto_const_nhds.congr'
+    filter_upwards [tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop (|t|+|z|))] with n hn
+    exact (pair_full hn).symm
+  have w : Tendsto (fun n : ℕ => ideal ν n t) atTop (𝓝 (∫ _z : ℝ, t ∂ν)) := by
+    apply tendsto_integral_of_dominated_convergence (F:=fun n : ℕ => pair n t)
+      (fun _ => |t|) _ (integrable_const _) _ (Eventually.of_forall v)
+    · intro n
+      exact (show Continuous (pair n t) by unfold pair clip; fun_prop).aestronglyMeasurable
+    · intro n
+      exact Eventually.of_forall fun z => (Real.norm_eq_abs _).le.trans (pair_bound _ _ _)
+  simpa using w
+
+#print axioms ideal_limit
+#print axioms ideal_bound
+end Phase
+end GowdyLogClock

@@ -1,0 +1,73 @@
+import GowdyPhaseTail
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+
+noncomputable section
+namespace GowdyLogClock
+open Real Filter
+set_option maxHeartbeats 1900000
+open MeasureTheory Set Function
+open scoped Topology Interval
+namespace Phase
+
+
+theorem ideal_linear (ν : Measure ℝ) [IsProbabilityMeasure ν] {T L : ℝ}
+    (ht : 0 < T) (hl : 1 ≤ 4*L*T) (R t : ℝ) :
+    |ideal ν R t-t| ≤ T * risk ν R t + L*t^2 := by
+  have ip : Integrable (pair R t) ν := (integrable_const |t|).mono'
+    (show Continuous (pair R t) by unfold pair clip; fun_prop).aestronglyMeasurable
+    (Eventually.of_forall fun z => (Real.norm_eq_abs _).le.trans (pair_bound _ _ _))
+  have ir : Integrable (alarm R t) ν := by
+    apply (integrable_const (μ:=ν) (2:ℝ)).mono'
+      (show Continuous (alarm R t) by unfold alarm edge; fun_prop).aestronglyMeasurable
+    apply Eventually.of_forall
+    intro z
+    rw [Real.norm_eq_abs,alarm,abs_of_nonneg (add_nonneg (edge_nonneg _ _) (edge_nonneg _ _))]
+    unfold edge
+    exact (add_le_add (min_le_left _ _) (min_le_left _ _)).trans (by norm_num)
+  have l : 0 ≤ L := by nlinarith
+  have line : |t| ≤ T + L*t^2 := by
+    apply le_of_mul_le_mul_left _ ht
+    nlinarith only [sq_nonneg (2*T-|t|),mul_le_mul_of_nonneg_right hl (sq_nonneg t),sq_abs t]
+  have j : ∀ z, |pair R t z-t| ≤ T * alarm R t z + L*t^2 := by
+    intro z
+    rcases le_total 1 (alarm R t z) with h|h
+    · exact (one_sided _ _ _).trans (line.trans (add_le_add (le_mul_of_one_le_right ht.le h) le_rfl))
+    · apply (pointwise _ _ _).trans
+      have b := mul_le_mul_of_nonneg_right line
+        (show 0 ≤ alarm R t z from add_nonneg (edge_nonneg _ _) (edge_nonneg _ _))
+      linarith only [b,mul_le_mul_of_nonneg_left h (show 0 ≤ L*t^2 by positivity)]
+  have h := (abs_integral_le_integral_abs (μ:=ν) (f:=fun z => pair R t z-t)).trans
+    (integral_mono (ip.sub (integrable_const t)).abs
+      ((ir.const_mul T).add (integrable_const (L*t^2))) j)
+  simp only [Pi.add_apply] at h
+  rw [integral_sub ip (integrable_const _),integral_add (ir.const_mul T) (integrable_const _),
+    integral_const_mul] at h
+  simpa [ideal,risk] using h
+
+/-- K cuts off the early offsets. T prices observed clipping risk.
+L covers the worse of the two disjoint error regimes. -/
+theorem local_bound (ν : Measure ℝ) [IsProbabilityMeasure ν] {R K T L A a d e t : ℝ}
+    (hK : 0 < K) (ht : 0 < T) (hl : 1 ≤ 4*L*T) (hk : R+K ≤ L*K^2)
+    (hA : 0 ≤ A) (ha : 0 ≤ a) (hd : |d| ≤ R) (he : 0 ≤ e)
+    (good : -K ≤ t → |d-ideal ν R t| ≤ A ∧ risk ν R t ≤ e+2*a) :
+    |d-t| ≤ A + T*(e+2*a) + L*t^2 := by
+  rcases le_total (-K) t with h|h
+  · obtain ⟨v,w⟩ := good h
+    linarith only [v,mul_le_mul_of_nonneg_left w ht.le,ideal_linear ν ht hl R t,
+      abs_sub_le d (ideal ν R t) t]
+  · have b : K ≤ |t| := by linarith only [h,neg_le_abs t]
+    have r := (abs_nonneg _).trans hd
+    have c : 1 ≤ L*K := by apply le_of_mul_le_mul_right _ hK; nlinarith only [hk,r]
+    have y : 0 ≤ L := by nlinarith only [hl,ht]
+    have g : R+|t| ≤ L*t^2 := by
+      nlinarith only [hk,congrArg (fun v : ℝ => L*v) (sq_abs t),mul_le_mul_of_nonneg_right c (sub_nonneg.mpr b),
+        mul_nonneg y (sq_nonneg (|t|-K)),mul_nonneg (mul_nonneg y hK.le) (sub_nonneg.mpr b)]
+    linarith only [g,hd,abs_sub d t,hA,show 0 ≤ T*(e+2*a) by positivity]
+
+#print axioms ideal_linear
+#print axioms local_bound
+
+end Phase
+end GowdyLogClock

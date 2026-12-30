@@ -16,7 +16,8 @@ open Operator Physical Finset
 theorem little {f : ℝ → ℝ} {c : ℝ}
     (l : Tendsto (fun u => f u/(u-t)^2) (𝓝[≠] t) (𝓝 c)) :
     Tendsto (fun u => f u/|u-t|) (𝓝[≠] t) (𝓝 0) := by
-  have v := (tendsto_id.mono_left (nhdsWithin_le_nhds (s:=({t}:Set ℝ)ᶜ))).sub_const t
+  have u0 : Tendsto (fun u : ℝ => u) (𝓝[≠] t) (𝓝 t) := nhdsWithin_le_nhds
+  have v := u0.sub_const t
   rw [sub_self] at v
   have k := l.mul v.abs
   rw [abs_zero,mul_zero] at k

@@ -1,0 +1,82 @@
+import GowdyKick
+import GowdyReconstruction
+
+noncomputable section
+namespace ADM.Gowdy.ArealClock
+open Filter UV Weyl Physical Inference
+open scoped InnerProductSpace Topology
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 260000
+
+variable {s t k u : ℝ}
+def report {ψ : fixed} (g : Ready ψ) (d : Dial) (i : ℕ) (a : Time) (b : ℝ) (u : ℝ) :=
+  contrast g i a (d.area u) b
+
+theorem report_eq {ψ : fixed} (g : Ready ψ) (d : Dial) (i : ℕ) (a : Time) (b : ℝ) :
+    report g d i a b=d.trace (launch (freq i) a.val 0 1) (2*b^2*‖g.A i‖^2/freq i) := by
+  funext z
+  exact contrast_eq g i a (d.area z) b
+
+/-- Recovery uses two different pulse locations and just one spatial
+harmonic. The two incoming states and pulse strengths can differ. -/
+theorem single_wave {ψ φ : fixed} (g : Ready ψ) (h : Ready φ) (d : Dial)
+    (i : ℕ) (a b : Time) (e f : ℝ) (p : d.speed u ≠ 0)
+    (v : clear (report g d i a e) (report h d i b f) u) :
+    read (freq i) (report g d i a e) (report h d i b f) u=d.date u ∧
+    signedRate (freq i) (report g d i a e) (report h d i b f) u=d.speed u := by
+  rw [report_eq,report_eq] at v ⊢
+  exact recover (freq_pos i) p v
+
+/-- Check the rank hypothesis by a Wronskian. -/
+theorem separated {d : Dial} {m n : Mode k} {c b : ℝ}
+    (h : d.speed u ≠ 0) (i : c ≠ 0) (j : b ≠ 0)
+    (p : m.q (d.date u) ≠ 0) (q : n.q (d.date u) ≠ 0)
+    (e : m.q (d.date u)*n.p (d.date u)-m.p (d.date u)*n.q (d.date u) ≠ 0) :
+    clear (d.trace m c) (d.trace n b) u := by
+  refine ⟨mul_ne_zero i (pow_ne_zero _ p),mul_ne_zero j (pow_ne_zero _ q),?_⟩
+  rw [log_rate d m i p,log_rate d n j q]
+  unfold Dial.velocity Dial.track
+  have a := d.pos u
+  intro r
+  field_simp at r
+  apply e
+  linear_combination -r
+
+theorem launched (k : ℝ) (p : 0 < s) :
+    (launch k s 0 1).q s=0 ∧ (launch k s 0 1).p s=k*Real.sqrt s := by
+  simpa only [launch,zero_div,mul_one,sub_zero] using start_data k 0 (k*Real.sqrt s) p
+
+def between (k s t : ℝ) := (launch k s 0 1).q t
+
+theorem bracket (hk : 0 < k) (r : 0 < t) {z : ℝ} (v : 0 < z)
+    (e : between k s t ≠ 0) :
+    (launch k s 0 1).q z*(launch k t 0 1).p z-
+      (launch k s 0 1).p z*(launch k t 0 1).q z ≠ 0 := by
+  have w := ((launch k s 0 1).wronskian (launch k t 0 1) v).trans
+    ((launch k s 0 1).wronskian (launch k t 0 1) r).symm
+  rw [w,(launched k r).1,(launched k r).2,mul_zero,sub_zero]
+  exact mul_ne_zero e (by positivity)
+
+theorem earlier {k t : ℝ} (hk : 0 < k) (r : 0 < t) :
+    ∀ᶠ a in 𝓝[<] t, 0 < a ∧ between k a t ≠ 0 := by
+  let m := launch k t 0 1
+  have j := hasDerivAt_iff_tendsto_slope.mp (m.dq r)
+  have h : m.p t/t ≠ 0 := by
+    rw [show m.p t=k*Real.sqrt t from (launched k r).2]
+    positivity
+  have d := j.eventually_ne h
+  filter_upwards [mem_nhdsWithin_of_mem_nhds (lt_mem_nhds r),
+    (nhdsLT_le_nhdsNE t) d] with a ha he
+  refine ⟨ha,fun u => ?_⟩
+  have ea : between k t a ≠ 0 := by
+    intro f
+    apply he
+    rw [slope_def_module,show m.q a=0 from f,show m.q t=0 from (launched k r).1,
+      sub_zero,smul_zero]
+  have b := bracket hk ha r ea
+  rw [(launched k r).1,show (launch k a 0 1).q t=0 from u,zero_mul,mul_zero,sub_zero] at b
+  exact b rfl
+
+#print axioms single_wave
+#print axioms earlier
+end ADM.Gowdy.ArealClock

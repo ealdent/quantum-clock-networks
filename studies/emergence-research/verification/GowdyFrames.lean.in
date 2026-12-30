@@ -1,0 +1,96 @@
+import GowdyJoint
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+
+noncomputable section
+namespace GowdyLogClock
+open Real Filter
+set_option maxHeartbeats 1900000
+
+/-- Symmetric correlations of a Bessel second-moment matrix with
+one centered polynomial of the clock error. -/
+structure Cross where
+  xx : ℝ
+  xy : ℝ
+  yy : ℝ
+
+def blank : Cross := ⟨0,0,0⟩
+def Cross.eval (M : Cross) (r s u v : ℝ) :=
+  r*u*M.xx+(r*v+s*u)*M.xy+s*v*M.yy
+
+/-- M,N,P correspond to z, z²-V and z³-3Vz-W respectively.
+The displayed residual is multiplied by h, the squared squeeze. -/
+def test (M N P : Cross) (r s u v h : ℝ) :=
+  h^2*(3*π^2*M.eval r s r s) - h*(6*π*N.eval r s u v) +
+  (π^2*M.eval u v u v + 4*P.eval u v u v)
+
+theorem at_identity (p : Joint) (a2 a3 b3 : ℝ) :
+    test ⟨p.a1,p.b1,p.c1⟩ ⟨a2,p.b2,p.c2⟩ ⟨a3,b3,p.c3-3*p.V*p.c1⟩ 1 0 0 1 1 =
+      p.bias := by
+  simp only [test,Cross.eval,Joint.bias]
+  ring
+
+def triple (M N P : Cross) (r s u v : ℝ) :=
+  test M N P r s u v 1 = 0 ∧ test M N P r s u v 2 = 0 ∧ test M N P r s u v 3 = 0
+
+theorem coefficients {M N P : Cross} {r s u v : ℝ}
+    (w : triple M N P r s u v) :
+    M.eval r s r s=0 ∧ N.eval r s u v=0 ∧ π^2*M.eval u v u v+4*P.eval u v u v=0 := by
+  rcases w with ⟨a,b,c⟩
+  unfold test at a b c
+  refine ⟨?_,?_,?_⟩
+  · apply (mul_eq_zero.mp (show 6*π^2*M.eval r s r s=0 by linear_combination a-2*b+c)).resolve_left
+    positivity
+  · apply (mul_eq_zero.mp (show 12*π*N.eval r s u v=0 by linear_combination 5*a-8*b+3*c)).resolve_left
+    positivity
+  · linear_combination 3*a-3*b+c
+
+def nine (M N P : Cross) :=
+  triple M N P 1 0 0 1 ∧ triple M N P 1 1 1 2 ∧ triple M N P 1 (-1) (-2) 3
+
+theorem nine_iff (M N P : Cross) : nine M N P ↔ M=blank ∧ N=blank ∧ P=blank := by
+  constructor
+  · rintro ⟨i,j,k⟩
+    obtain ⟨a,b,c⟩ := coefficients i
+    obtain ⟨d,e,f⟩ := coefficients j
+    obtain ⟨g,h,l⟩ := coefficients k
+    have u : M=blank := by
+      cases M
+      simp only [Cross.eval] at a d g
+      unfold blank
+      congr 1 <;> linarith only [a,d,g]
+    have v : N=blank := by
+      cases N
+      simp only [Cross.eval] at b e h
+      unfold blank
+      congr 1 <;> linarith only [b,e,h]
+    refine ⟨u,v,?_⟩
+    cases P
+    simp [u,Cross.eval,blank] at c f l
+    unfold blank
+    congr 1 <;> linarith only [c,f,l]
+  · rintro ⟨rfl,rfl,rfl⟩
+    simp [nine,triple,test,Cross.eval,blank]
+
+/-- Three chosen determinant-one frames, each at three scales,
+suffice for zero residual under every determinant-one frame. -/
+theorem universal_iff (M N P : Cross) :
+    (∀ r s u v h : ℝ, r*v-s*u=1 → 0<h → test M N P r s u v h=0) ↔ nine M N P := by
+  constructor
+  · intro e
+    unfold nine triple
+    exact ⟨⟨e _ _ _ _ _ (by norm_num) (by norm_num),e _ _ _ _ _ (by norm_num) (by norm_num),
+      e _ _ _ _ _ (by norm_num) (by norm_num)⟩,
+      ⟨e _ _ _ _ _ (by norm_num) (by norm_num),e _ _ _ _ _ (by norm_num) (by norm_num),
+      e _ _ _ _ _ (by norm_num) (by norm_num)⟩,
+      ⟨e _ _ _ _ _ (by norm_num) (by norm_num),e _ _ _ _ _ (by norm_num) (by norm_num),
+      e _ _ _ _ _ (by norm_num) (by norm_num)⟩⟩
+  · intro h
+    obtain ⟨rfl,rfl,rfl⟩ := (nine_iff M N P).mp h
+    intros
+    simp [test,Cross.eval,blank]
+
+#print axioms nine_iff
+#print axioms universal_iff
+end GowdyLogClock

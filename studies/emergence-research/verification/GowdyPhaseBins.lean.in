@@ -1,0 +1,78 @@
+import GowdyPhaseConfidence
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+
+noncomputable section
+namespace GowdyLogClock
+open Real Filter
+set_option maxHeartbeats 1900000
+open MeasureTheory Set Function
+open scoped Topology Interval
+namespace Phase
+
+
+/-- Cost of one bin [b,4b) at relative scale x=b exp(-h/5)/sqrt(N+1),
+after removing the common factor exp(-2h/5). -/
+def cost (x : ℝ) := if x ≤ 1 then 20*√x else 1/x^2
+def potential (x : ℝ) := 20*min 2 (√x) - 2*min 1 (1/x^2)
+
+theorem potential_range (x : ℝ) : -2 ≤ potential x ∧ potential x ≤ 40 := by
+  have a : 0 ≤ min 2 (√x) := by positivity
+  have b : 0 ≤ min 1 (1/x^2) := by positivity
+  unfold potential
+  constructor <;> linarith only [a,b,min_le_left (2:ℝ) (√x),min_le_left (1:ℝ) (1/x^2)]
+
+theorem charge {x : ℝ} (p : 0 < x) : cost x ≤ potential (4*x)-potential x := by
+  have s : √(4*x)=2*√x := by rw [Real.sqrt_mul (by norm_num : (0:ℝ) ≤ 4),
+    (Real.sqrt_eq_iff_mul_self_eq_of_pos (by norm_num : (0:ℝ)<2)).mpr (by norm_num : (2:ℝ)*2=4)]
+  unfold cost potential
+  rw [s]
+  split
+  next h =>
+    have a : √x ≤ 1 := by simpa using Real.sqrt_le_sqrt h
+    rw [min_eq_right (show 2*√x ≤ 2 by linarith),min_eq_right (show √x ≤ 2 by linarith),
+      min_eq_left (show 1 ≤ 1/x^2 by rw [le_div_iff₀ (by positivity)]; nlinarith)]
+    linarith only [min_le_left (1:ℝ) (1/(4*x)^2)]
+  next h =>
+    have r : 1 ≤ x := le_of_not_ge h
+    have b := one_le_pow₀ r (n:=2)
+    have c : 1 ≤ (4*x)^2 := one_le_pow₀ (by linarith)
+    rw [min_eq_right (show 1/(4*x)^2 ≤ 1 by rw [div_le_iff₀ (by positivity)]; linarith),
+        min_eq_right (show 1/x^2 ≤ 1 by rw [div_le_iff₀ (by positivity)]; linarith)]
+    have t := min_le_min (le_refl (2:ℝ)) (show √x ≤ 2*√x by linarith [Real.sqrt_nonneg x])
+    have g : 1/(4*x)^2 = (1/x^2)/16 := by field_simp; ring
+    linarith only [t,g,show 0 ≤ 1/x^2 by positivity]
+
+theorem bins {x : ℝ} (p : 0 < x) (J : ℕ) :
+    (∑ j ∈ Finset.range J, cost (4^j*x)) ≤ 42 := by
+  have e := Finset.sum_le_sum (s:=Finset.range J)
+    (f:=fun j : ℕ => cost (4^j*x))
+    (g:=fun j => potential (4^(j+1)*x)-potential (4^j*x))
+    (fun i _ => by
+      dsimp only
+      rw [pow_succ',mul_assoc]
+      exact charge (by positivity))
+  rw [Finset.sum_range_sub (fun j => potential (4^j*x))] at e
+  linarith only [e,(potential_range (4^J*x)).2,(potential_range (4^0*x)).1]
+
+/-- A probabilistic mixture over potentially infinitely many energies.
+The bin estimate is supplied after the two spectral projections and
+angular averaging. No integrability of the scale x itself is used. -/
+theorem ratio_tail {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+    (x : Ω → ℝ) (hx : ∀ w, 0 < x w) (J : ℕ) (P : ℕ → ℝ) {r D : ℝ} (hd : 0 ≤ D)
+    (ic : ∀ j : ℕ, Integrable (fun w => cost (4^j*x w)) μ)
+    (bin : ∀ j ∈ Finset.range J, P j ≤ 2*D*r^2*(∫ w, cost (4^j*x w) ∂μ)) :
+    (∑ j ∈ Finset.range J, P j) ≤ 84*D*r^2 := by
+  have a := Finset.sum_le_sum bin
+  rw [← Finset.mul_sum, ← integral_finset_sum _ (f:=fun j w => cost (4^j*x w)) (fun j _ => ic j)] at a
+  have b := integral_mono (integrable_finset_sum (Finset.range J) (f:=fun j w => cost (4^j*x w)) (fun j _ => ic j))
+    (integrable_const (42:ℝ)) (fun w => bins (hx w) J)
+  simp at b
+  exact a.trans ((mul_le_mul_of_nonneg_left b (show 0 ≤ 2*D*r^2 by positivity)).trans_eq (by ring))
+
+#print axioms bins
+#print axioms ratio_tail
+
+end Phase
+end GowdyLogClock

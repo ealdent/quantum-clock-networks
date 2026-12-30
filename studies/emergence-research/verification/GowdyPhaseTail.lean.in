@@ -1,0 +1,93 @@
+import GowdyPhaseClock
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+
+noncomputable section
+namespace GowdyLogClock
+open Real Filter
+set_option maxHeartbeats 1900000
+open MeasureTheory Set Function
+open scoped Topology Interval
+namespace Phase
+
+/-- Near-saturation is observable from the clipped reading itself. -/
+def edge (R z : ℝ) := min 1 (max 0 (|z|+1-R))
+def alarm (R t z : ℝ) := edge R (z+t)+edge R (z-t)
+def risk (ν : Measure ℝ) (R t : ℝ) := ∫ z, alarm R t z ∂ν
+
+theorem edge_nonneg (R z : ℝ) : 0 ≤ edge R z :=
+  le_min zero_le_one (le_max_left _ _)
+
+theorem edge_lip (R x y : ℝ) : |edge R x-edge R y| ≤ |x-y| := by
+  apply (abs_min_sub_min_le_max _ _ _ _).trans
+  rw [sub_self,abs_zero]
+  refine max_le (abs_nonneg _) ((abs_max_sub_max_le_max _ _ _ _).trans ?_)
+  rw [sub_self,abs_zero,sub_sub_sub_cancel_right,add_sub_add_right_eq_sub]
+  exact max_le (abs_nonneg _) (abs_abs_sub_abs_le_abs_sub x y)
+
+theorem edge_full {R z : ℝ} (e : R ≤ |z|) : edge R z=1 :=
+  min_eq_left (le_max_of_le_right (by linarith))
+
+theorem edge_observed {R : ℝ} (h : 0 ≤ R) (z : ℝ) :
+    edge R (clip R z)=edge R z := by
+  rcases lt_or_ge z (-R) with a|a
+  · rw [clip,max_eq_left a.le,min_eq_right (by linarith only [h]),edge_full (by rw [abs_neg]; exact le_abs_self _),
+      edge_full (by linarith only [neg_le_abs z,a])]
+  rcases le_total z R with b|b
+  · rw [clip,max_eq_right a,min_eq_right b]
+  · rw [clip,max_eq_right a,min_eq_left b,edge_full (le_abs_self _),
+      edge_full (b.trans (le_abs_self _))]
+
+theorem one_sided (R t z : ℝ) : |pair R t z-t| ≤ |t| := by
+  have b := abs_le.mp (pair_bound R t z)
+  have m : Monotone (clip R) :=
+    fun _ _ h => min_le_min le_rfl (max_le_max le_rfl h)
+  rcases le_total 0 t with h|h
+  · have a : 0 ≤ pair R t z := div_nonneg (sub_nonneg.mpr (m (by linarith))) (by norm_num)
+    rw [abs_of_nonneg h] at b ⊢
+    exact abs_le.mpr ⟨by linarith,by linarith⟩
+  · have a : pair R t z ≤ 0 := div_nonpos_of_nonpos_of_nonneg
+      (sub_nonpos.mpr (m (by linarith))) (by norm_num)
+    rw [abs_of_nonpos h] at b ⊢
+    exact abs_le.mpr ⟨by linarith,by linarith⟩
+
+theorem pointwise (R t z : ℝ) :
+    |pair R t z-t| ≤ |t| * alarm R t z := by
+  have u := edge_nonneg R (z+t)
+  have v := edge_nonneg R (z-t)
+  rcases le_total R |z+t| with a|a
+  · exact (one_sided _ _ _).trans (le_mul_of_one_le_right (abs_nonneg _)
+      (by rw [alarm,edge_full a]; linarith))
+  rcases le_total R |z-t| with b|b
+  · exact (one_sided _ _ _).trans (le_mul_of_one_le_right (abs_nonneg _)
+      (by rw [alarm,edge_full b]; linarith))
+  obtain ⟨l,r⟩ := abs_le.mp a
+  obtain ⟨j,k⟩ := abs_le.mp b
+  rw [pair,clip,clip,max_eq_right l,min_eq_right r,max_eq_right j,min_eq_right k,
+    show (z+t-(z-t))/2-t=0 by ring,abs_zero]
+  exact mul_nonneg (abs_nonneg _) (add_nonneg u v)
+
+theorem ideal_risk (ν : Measure ℝ) [IsProbabilityMeasure ν] (R t : ℝ) :
+    |ideal ν R t-t| ≤ |t| * risk ν R t := by
+  have ip : Integrable (pair R t) ν := (integrable_const |t|).mono'
+    (show Continuous (pair R t) by unfold pair clip; fun_prop).aestronglyMeasurable
+    (Eventually.of_forall fun z => (Real.norm_eq_abs _).le.trans (pair_bound _ _ _))
+  have ir : Integrable (alarm R t) ν := by
+    apply (integrable_const (μ:=ν) (2:ℝ)).mono'
+      (show Continuous (alarm R t) by unfold alarm edge; fun_prop).aestronglyMeasurable
+    apply Eventually.of_forall
+    intro z
+    rw [Real.norm_eq_abs,alarm,abs_of_nonneg (add_nonneg (edge_nonneg _ _) (edge_nonneg _ _))]
+    unfold edge
+    exact (add_le_add (min_le_left _ _) (min_le_left _ _)).trans (by norm_num)
+  have j := integral_mono ((ip.sub (integrable_const t)).abs) (ir.const_mul |t|)
+    (show (fun z => |pair R t z-t|) ≤ (fun z => |t| * alarm R t z) from fun z => pointwise R t z)
+  have h := (abs_integral_le_integral_abs (μ:=ν) (f:=fun z => pair R t z-t)).trans j
+  rw [integral_sub ip (integrable_const _),integral_const_mul] at h
+  simpa [ideal,risk] using h
+
+#print axioms edge_observed
+#print axioms ideal_risk
+end Phase
+end GowdyLogClock

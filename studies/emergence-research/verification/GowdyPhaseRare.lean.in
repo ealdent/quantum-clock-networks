@@ -1,0 +1,57 @@
+import GowdyPhaseUniform
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+
+noncomputable section
+namespace GowdyLogClock
+open Real Filter
+set_option maxHeartbeats 1900000
+open MeasureTheory Set Function
+open scoped Topology Interval
+namespace Phase
+
+
+/-- Preserve a fixed mean shift while retaining only a fraction of a
+one-sided tail. M is its integral of the absolute displacement and p
+is its mass. No assumption about the wave system enters. -/
+theorem thin {c M p H : ℝ} (hc : 0 < c) (hM : c ≤ M) (hH : 0 < H)
+    (hp : 0 ≤ p) (hm : H*p ≤ M) :
+    0 ≤ c/M ∧ c/M ≤ 1 ∧ (c/M)*M = c ∧ 0 ≤ (c/M)*p ∧ (c/M)*p ≤ c/H := by
+  have a := hc.trans_le hM
+  refine ⟨by positivity, (div_le_one a).mpr hM, div_mul_cancel₀ c a.ne', by positivity, ?_⟩
+  field_simp
+  linarith only [hm]
+
+/-- Finite second-moment lower-bound construction. η is the rare
+component probability, d the shift of that component, B the extra
+moment allowed above the reference packet's variance. -/
+theorem hard_pair {eps B : ℝ} (p : 0 < eps) (h : 9*eps^2 < B) :
+    ∃ η d : ℝ, 0 < η ∧ η < 1 ∧ η*d = 3*eps ∧ η*d^2 = B ∧ η = 9*eps^2/B := by
+  have hb : 0 < B := by linarith [sq_nonneg eps]
+  refine ⟨9*eps^2/B,B/(3*eps),by positivity,(div_lt_one hb).mpr h,?_,?_,rfl⟩
+  · field_simp; norm_num
+  · field_simp; norm_num
+
+/-- The rare preparation on m copies has an all-reference branch.
+Even a collective effect cannot satisfy both accuracy guarantees
+unless that branch is sufficiently unlikely. -/
+theorem reference_branch {η failure refErr altErr : ℝ} (m : ℕ) (p : η ≤ 1)
+    (a : refErr ≤ failure) (b : altErr ≤ failure) (h : failure ≤ 1/2)
+    (overlap : (1-η)^m*(1-refErr) ≤ altErr) : (1-η)^m ≤ 2*failure := by
+  have c : 0 ≤ (1-η)^m := pow_nonneg (sub_nonneg.mpr p) _
+  nlinarith only [mul_le_mul_of_nonneg_left (show 1/2 ≤ 1-refErr by linarith) c,overlap,b]
+
+theorem impossible_fixed {η failure refErr altErr : ℝ} (m : ℕ) (p : η ≤ 1)
+    (a : refErr ≤ failure) (b : altErr ≤ failure) (h : failure ≤ 1/2)
+    (overlap : (1-η)^m*(1-refErr) ≤ altErr) : 1-2*failure ≤ (m:ℝ)*η := by
+  have q := one_add_mul_le_pow (show (-2:ℝ) ≤ -η by linarith) m
+  rw [← sub_eq_add_neg] at q
+  linarith only [q, reference_branch m p a b h overlap]
+
+#print axioms thin
+#print axioms hard_pair
+#print axioms impossible_fixed
+
+end Phase
+end GowdyLogClock

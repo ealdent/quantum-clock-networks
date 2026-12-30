@@ -1,0 +1,78 @@
+import GowdyTriangle
+
+noncomputable section
+namespace ADM.Gowdy.ArealClock
+open Filter UV Weyl Physical Inference
+open scoped InnerProductSpace Topology
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 260000
+
+variable {s t k u : ℝ}
+def squareRate (k : ℝ) (f H : ℝ → ℝ) (u : ℝ) :=
+  (curvature f u-deriv (logRate H) u/2+logRate H u^2/4)/k^2
+
+def grow (k : ℝ) (f H : ℝ → ℝ) (u : ℝ) :=
+  logRate (squareRate k f H) u-logRate H u
+
+def selfDate (k : ℝ) (f H : ℝ → ℝ) (u : ℝ) :=
+  Real.sqrt (squareRate k f H u)/|grow k f H u|
+
+variable {d : Dial} {L : ℝ} {f H : ℝ → ℝ}
+
+theorem drag_from_scan (p : d.speed u ≠ 0) (hl : L ≠ 0)
+    (v : H =ᶠ[𝓝 u] fun z => L^2*d.expansion z^2) : logRate H u = d.drag u := by
+  have a : d.expansion u ≠ 0 := div_ne_zero p (d.pos u).ne'
+  rw [logRate,v.deriv_eq,v.eq_of_nhds,(((d.expansion_deriv p).fun_pow 2).const_mul (L^2)).deriv]
+  norm_num
+  field_simp
+
+theorem self_speed (hk : 0 < k) (ha : Differentiable ℝ d.accel) (p : d.speed u ≠ 0)
+    (a : curvature f u=d.potential k u) (b : logRate H =ᶠ[𝓝 u] d.drag) :
+    squareRate k f H u=d.speed u^2 := by
+  rw [squareRate,b.deriv_eq,b.eq_of_nhds,(d.drag_deriv ha p).deriv,a,
+    Dial.potential,Dial.stiffness,show d.drag u=d.acceleration u-d.expansion u from rfl]
+  field_simp
+  ring
+
+theorem self_clock (hk : 0 < k) (ha : Differentiable ℝ d.accel) (p : d.speed u ≠ 0)
+    (hl : L ≠ 0) (e : curvature f =ᶠ[𝓝 u] d.potential k)
+    (v : H =ᶠ[𝓝 u] fun z => L^2*d.expansion z^2) :
+    selfDate k f H u=d.date u ∧ selfDate k f H u*grow k f H u=d.speed u := by
+  have h := (d.dv u).continuousAt.eventually_ne p
+  have b : logRate H =ᶠ[𝓝 u] d.drag := by
+    filter_upwards [v.eventuallyEq_nhds,h] with z a q
+    exact drag_from_scan q hl a
+  have c : squareRate k f H =ᶠ[𝓝 u] fun z => d.speed z^2 := by
+    filter_upwards [b.eventuallyEq_nhds,h,e] with z a q j
+    exact self_speed hk ha q j a
+  have r : grow k f H u=d.speed u/d.date u := by
+    rw [grow,b.eq_of_nhds,logRate,c.deriv_eq,c.eq_of_nhds,((d.dv u).fun_pow 2).deriv,Dial.drag]
+    norm_num
+    field_simp
+    ring
+  have a := d.pos u
+  have j : selfDate k f H u=d.date u := by
+    rw [selfDate,r,c.eq_of_nhds,Real.sqrt_sq_eq_abs,abs_div,abs_of_pos a]
+    have := abs_pos.mpr p
+    field_simp
+  exact ⟨j,by rw [j,r]; field_simp⟩
+
+/-- A single harmonic even with an arbitrary shared readout gain.
+The scan uses the same nonzero raw pulse strength, unknown to the reader.
+The average pre-pulse power can vary freely from mark to mark. -/
+theorem scanned_clock {w P : ℝ → ℝ} {m n : Mode k} {c b : ℝ}
+    (hk : 0 < k) (ha : Differentiable ℝ d.accel) (p : d.speed u ≠ 0)
+    (hl : L ≠ 0) (hw : ∀ z, w z ≠ 0) (hp : ∀ z, P z ≠ 0)
+    (v : clear (d.trace m c) (d.trace n b) u) :
+    let y := ratio (w*d.trace m c) (w*d.trace n b)
+    let z := diagonal (w*d.trace m c) (w*P) (scan d k L w P)
+    selfDate k y z u=d.date u ∧ selfDate k y z u*grow k y z u=d.speed u := by
+  dsimp only
+  rw [common_gain _ _ _ hw]
+  apply self_clock hk ha p hl (observed ha p v)
+  filter_upwards [clear_near p v] with z j
+  exact diagonal_eq hk hw (hp z) j.2.1 (d.trace_deriv m c z).continuousAt
+
+#print axioms self_clock
+#print axioms scanned_clock
+end ADM.Gowdy.ArealClock

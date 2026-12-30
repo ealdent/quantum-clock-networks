@@ -1,0 +1,84 @@
+import GowdyDial
+
+noncomputable section
+namespace ADM.Gowdy.ArealClock
+open Filter UV Weyl Physical Inference
+open scoped InnerProductSpace Topology
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 260000
+
+variable {s t k u : ℝ}
+def drift (f g : ℝ → ℝ) (u : ℝ) :=
+  (bending f u-bending g u)/(logRate f u-logRate g u)
+def restoring (f g : ℝ → ℝ) (u : ℝ) := drift f g u*logRate f u-bending f u
+def relative (f g : ℝ → ℝ) (u : ℝ) :=
+  deriv (restoring f g) u/(2*restoring f g u)-drift f g u
+def read (k : ℝ) (f g : ℝ → ℝ) (u : ℝ) :=
+  Real.sqrt (restoring f g u)/(k*|relative f g u|)
+def signedRate (k : ℝ) (f g : ℝ → ℝ) (u : ℝ) := read k f g u*relative f g u
+
+/-- Observable condition. The values and slopes are directly tested on
+the two traces. It makes no assumptions on the two scales. -/
+def clear (f g : ℝ → ℝ) (u : ℝ) :=
+  f u ≠ 0 ∧ g u ≠ 0 ∧ logRate f u ≠ logRate g u
+
+variable {d : Dial} {m n : Mode k} {c b : ℝ}
+
+theorem nonzero_of_trace (h : d.trace m c u ≠ 0) : c ≠ 0 ∧ d.track m u ≠ 0 := by
+  unfold Dial.trace at h
+  exact ⟨left_ne_zero_of_mul h,fun e => h (by rw [e]; ring)⟩
+
+theorem read_ode (h : d.speed u ≠ 0)
+    (v : clear (d.trace m c) (d.trace n b) u) :
+    drift (d.trace m c) (d.trace n b) u=d.drag u ∧
+      restoring (d.trace m c) (d.trace n b) u=d.stiffness k u := by
+  obtain ⟨l,p⟩ := nonzero_of_trace v.1
+  obtain ⟨r,q⟩ := nonzero_of_trace v.2.1
+  have e := bending_eq d m l p h
+  have a := bending_eq d n r q h
+  have i : drift (d.trace m c) (d.trace n b) u=d.drag u := by
+    unfold drift
+    rw [e,a,div_eq_iff (sub_ne_zero.mpr v.2.2)]
+    ring
+  exact ⟨i,by rw [restoring,i,e]; ring⟩
+
+theorem clear_near (h : d.speed u ≠ 0) (v : clear (d.trace m c) (d.trace n b) u) :
+    ∀ᶠ z in 𝓝 u, d.speed z ≠ 0 ∧ clear (d.trace m c) (d.trace n b) z := by
+  have g (l : Mode k) (w : ℝ) (a : d.trace l w u ≠ 0) :
+      ContinuousAt (logRate (d.trace l w)) u :=
+    (d.trace_second l w h).continuousAt.div
+      (continuousAt_const.mul (d.trace_deriv l w u).continuousAt)
+      (mul_ne_zero (by norm_num : (2:ℝ)≠0) a)
+  exact ((d.dv u).continuousAt.eventually_ne h).and
+    (((d.trace_deriv m c u).continuousAt.eventually_ne v.1).and
+      (((d.trace_deriv n b u).continuousAt.eventually_ne v.2.1).and
+      (by
+        have i := ((g m c v.1).sub (g n b v.2.1)).eventually_ne (sub_ne_zero.mpr v.2.2)
+        exact i.mono fun _ j => sub_ne_zero.mp j)))
+
+theorem signed_log (hk : 0 < k) (h : d.speed u ≠ 0)
+    (v : clear (d.trace m c) (d.trace n b) u) :
+    relative (d.trace m c) (d.trace n b) u=d.speed u/d.date u := by
+  have j : restoring (d.trace m c) (d.trace n b) =ᶠ[𝓝 u] d.stiffness k :=
+    (clear_near h v).mono fun _ a => (read_ode a.1 a.2).2
+  rw [relative,j.deriv_eq,(d.stiffness_deriv k u).deriv,
+    (read_ode h v).1,(read_ode h v).2,Dial.drag,Dial.stiffness]
+  have := d.pos u
+  field_simp
+  ring
+
+theorem recover (hk : 0 < k) (h : d.speed u ≠ 0)
+    (v : clear (d.trace m c) (d.trace n b) u) :
+    read k (d.trace m c) (d.trace n b) u=d.date u ∧
+    signedRate k (d.trace m c) (d.trace n b) u=d.speed u := by
+  have ht := d.pos u
+  have r : read k (d.trace m c) (d.trace n b) u=d.date u := by
+    rw [read,signed_log hk h v,(read_ode h v).2,Dial.stiffness,Real.sqrt_mul (sq_nonneg _),
+      Real.sqrt_sq hk.le,Real.sqrt_sq_eq_abs,abs_div,abs_of_pos ht]
+    have i := abs_pos.mpr h
+    field_simp
+  exact ⟨r,by rw [signedRate,r,signed_log hk h v]; field_simp⟩
+
+#print axioms signed_log
+#print axioms recover
+end ADM.Gowdy.ArealClock

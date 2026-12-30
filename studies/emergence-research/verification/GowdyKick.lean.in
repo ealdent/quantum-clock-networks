@@ -1,0 +1,85 @@
+import GowdyDial
+
+noncomputable section
+namespace ADM.Gowdy.ArealClock
+open Filter UV Weyl Physical Inference
+open scoped InnerProductSpace Topology
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 260000
+
+variable {s t k u : ℝ}
+open Product
+/-- Equal shear of the real members of one harmonic. In raw units the
+gain is independent of the area. The value b here is in scaled units. -/
+def push (i : ℕ) (b : ℝ) (j : ℕ) : Step :=
+  ⟨1,0,if j=i then b else 0,1⟩
+
+theorem push_det (i : ℕ) (b : ℝ) (j : ℕ) : (push i b j).det=1 := by
+  simp [push,Step.det]
+
+theorem push_exists (i : ℕ) (b : ℝ) :
+    ∃ T : Op Sector, Covariant (push i b) T := by
+  apply (Physical.criterion _ (push_det i b)).mpr
+  apply HasSum.summable (hasSum_sum_of_ne_finset_zero (s := {i}) ?_)
+  intro j hj
+  have e : j ≠ i := by simpa using hj
+  simp [push,Step.beta_sq,e]
+
+/-- A second moment of one real member. The paired, rotation-invariant
+readout gives twice this value on invariant input vectors. -/
+def rawPower {ψ : fixed} (g : Ready ψ) (i : ℕ) (t : Time) :=
+  ‖g.A i‖^2/(freq i*t.val)
+
+variable {ψ : fixed} (g : Ready ψ)
+
+def result (i : ℕ) (a t : Time) (b : ℝ) :=
+  let M := Fock.transfer a t i
+  ‖M.a • g.A i+M.b • (b • g.A i+g.B i)‖^2/(freq i*t.val)
+
+theorem implemented (i : ℕ) (a : Time) (b : ℝ) :
+    ∃ T : Op Sector, ∃ c : Covariant (push i b) T, ∀ t : Time,
+      rawPower ((twist g (push_det i b) T c).transported a t) i t=result g i a t b := by
+  obtain ⟨T,c⟩ := push_exists i b
+  refine ⟨T,c,fun t => ?_⟩
+  simp only [rawPower,Ready.transported,twist,LinearIsometryEquiv.norm_map,push,
+    one_smul,zero_smul,add_zero,if_true,result]
+  rw [← Complex.coe_smul,← Complex.coe_smul (Fock.transfer a t i).b,← map_smul,
+    ← map_smul,← map_add,T.norm_map,Complex.coe_smul,Complex.coe_smul]
+
+theorem even_power (x y : Sector) :
+    ‖x+y‖^2+‖x-y‖^2-2*‖x‖^2=2*‖y‖^2 := by
+  linarith only [parallelogram_law_with_norm ℂ x y]
+
+def contrast (i : ℕ) (a t : Time) (b : ℝ) :=
+  result g i a t b+result g i a t (-b)-2*result g i a t 0
+
+theorem contrast_eq (i : ℕ) (a t : Time) (b : ℝ) :
+    contrast g i a t b =
+      (2*b^2*‖g.A i‖^2/freq i)*(launch (freq i) a.val 0 1).q t.val^2 := by
+  let M := Fock.transfer a t i
+  let x := M.a • g.A i+M.b • g.B i
+  let y := M.b • b • g.A i
+  have l : M.a • g.A i+M.b • (b • g.A i+g.B i)=x+y := by unfold x y; module
+  have r : M.a • g.A i+M.b • (-b • g.A i+g.B i)=x-y := by unfold x y; module
+  have u : y = M.b • b • g.A i := rfl
+  have p : 0 < t.val := t.property
+  have j : M.b=Real.sqrt t.val*(launch (freq i) a.val 0 1).q t.val := rfl
+  unfold contrast result
+  dsimp only
+  rw [l,r,zero_smul,zero_add,← add_div,← mul_div_assoc,← sub_div,even_power,
+    u,norm_smul,norm_smul,mul_pow,mul_pow,Real.norm_eq_abs,Real.norm_eq_abs,sq_abs,
+    sq_abs,j,mul_pow,Real.sq_sqrt p.le]
+  have hf := freq_pos i
+  field_simp
+
+theorem scale_positive (i : ℕ) (b : ℝ) (e : b ≠ 0) :
+    0 < 2*b^2*‖g.A i‖^2/freq i := by
+  have h := (g.along i 1 0 0 1 (by norm_num)).xx_pos
+  simp only [ModularTime.Gowdy.Input.xx,Ready.along,one_smul,zero_smul,add_zero] at h
+  have a := freq_pos i
+  exact div_pos (by nlinarith [mul_pos (sq_pos_of_ne_zero e) h]) a
+
+#print axioms implemented
+#print axioms contrast_eq
+#print axioms scale_positive
+end ADM.Gowdy.ArealClock

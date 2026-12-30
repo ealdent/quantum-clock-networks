@@ -1,0 +1,69 @@
+import GowdyPhaseReliability
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+
+noncomputable section
+namespace GowdyLogClock
+open Real Filter
+set_option maxHeartbeats 1900000
+open MeasureTheory Set Function
+open scoped Topology Interval
+namespace Phase
+
+
+/-- Moving the setting by a small amount changes the inferred
+score argument and translates the clock-conditioned wave density.
+The modulus here is the L1 distance, twice total variation. -/
+theorem shift_score {K d z h : ℝ} (hk : 0 ≤ K) (s : |h| ≤ d) :
+    |clip (2*K) (z-h)-clip (2*K) z| ≤ d ∧
+    |(clip (2*K) (z-h))^2-(clip (2*K) z)^2| ≤ 4*K*d := by
+  have b := clip_lip (2*K) (z-h) z
+  rw [sub_right_comm,sub_self,zero_sub,abs_neg] at b
+  refine ⟨b.trans s,?_⟩
+  rw [sq_sub_sq,abs_mul]
+  have p := clip_bound (show 0 ≤ 2*K by positivity)
+  have a : |clip (2*K) (z-h)+clip (2*K) z| ≤ 4*K :=
+    (abs_add_le _ _).trans (by linarith only [p (z-h),p z])
+  exact mul_le_mul a (b.trans s) (abs_nonneg _) (by positivity)
+
+theorem transfer {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    {p q f g : Ω → ℝ} {R d M : ℝ} (r : 0 ≤ R)
+    (hp : ∀ w, 0 ≤ p w) (hb : ∀ w, |g w| ≤ R) (hc : ∀ w, |f w-g w| ≤ d)
+    (ip : Integrable p μ) (iq : Integrable q μ)
+    (i : Integrable (fun w => p w*f w) μ) (j : Integrable (fun w => q w*g w) μ)
+    (norm : (∫ w, p w ∂μ) = 1) (tv : (∫ w, |p w-q w| ∂μ) ≤ M) :
+    |(∫ w, p w*f w ∂μ)-(∫ w, q w*g w ∂μ)| ≤ d+R*M := by
+  have k : ∀ w, |p w*f w-q w*g w| ≤ d*p w+R*|p w-q w| := by
+    intro w
+    rw [show p w*f w-q w*g w=(f w-g w)*p w+g w*(p w-q w) by ring]
+    apply (abs_add_le _ _).trans
+    rw [abs_mul,abs_mul,abs_of_nonneg (hp w)]
+    exact add_le_add (mul_le_mul_of_nonneg_right (hc w) (hp w))
+      (mul_le_mul_of_nonneg_right (hb w) (abs_nonneg _))
+  have u := (abs_integral_le_integral_abs (μ:=μ) (f:=fun w => p w*f w-q w*g w)).trans
+    (integral_mono (i.sub j).abs ((ip.const_mul d).add ((ip.sub iq).abs.const_mul R)) k)
+  simp only [Pi.add_apply,Pi.sub_apply] at u
+  rw [integral_sub i j,integral_add (ip.const_mul d)
+    (show Integrable (fun w => R*|p w-q w|) μ from (ip.sub iq).abs.const_mul R),
+    integral_const_mul,integral_const_mul,norm,mul_one] at u
+  exact u.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left tv r))
+
+/-- The reduced width d replaces X by d*X in the estimate on the
+number of turns and the sum of inverse phase speeds. -/
+theorem short_sweep {X d n v : ℝ} (h : 1 ≤ d*X) (pd : 0 < d) (bd : d ≤ 1)
+    (lifts : |n-d*X| ≤ 1+π) (weight : |v-n| ≤ n*(3/(8*X^2))) (hn : 0 ≤ n) :
+    |v/(d*X)-1| ≤ 7/(d*X) := by
+  have px : 0 < X := pos_of_mul_pos_right (by linarith : 0 < d*X) pd.le
+  have a : d*X ≤ X := mul_le_of_le_one_left px.le bd
+  apply angular_distortion h lifts
+  exact weight.trans (mul_le_mul_of_nonneg_left
+    (div_le_div_of_nonneg_left (by norm_num) (by positivity)
+      (by gcongr)) hn)
+
+#print axioms shift_score
+#print axioms transfer
+#print axioms short_sweep
+
+end Phase
+end GowdyLogClock

@@ -1,0 +1,71 @@
+import GowdyPhaseBins
+import Mathlib.Analysis.Real.Pi.Bounds
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+
+noncomputable section
+namespace GowdyLogClock
+open Real Filter
+set_option maxHeartbeats 1900000
+open MeasureTheory Set Function
+open scoped Topology Interval
+namespace Phase
+
+
+/-- Consequence of the integrated oscillator energy estimate on
+[-s/2,s/2] for s=sqrt(n+1). H is the energy density at the origin,
+f is the wave function at the point being bounded. -/
+theorem hermite_bulk {H s f : ℝ} (p : 0 < s)
+    (energy : s*(H-s) ≤ 2*s^2) (bulk : 3*s^2/4*f^2 ≤ H) : f^2 ≤ 4/s := by
+  have a : H ≤ 3*s := by apply le_of_mul_le_mul_left _ p; linarith
+  rw [le_div_iff₀ p]
+  apply le_of_mul_le_mul_left _ p
+  linarith only [a,bulk]
+
+/-- Optimize the radial cutoff at b = sqrt(a*s)/5. The arguments
+u and v pay respectively for small radius and small angular projection. -/
+theorem strip {a s b u v : ℝ} (pa : 0 < a) (ps : 0 < s) (pb : 0 < b)
+    (hb : 25*b^2=a*s) (radial : u ≤ 23*b/s) (angle : v ≤ a/b) :
+    u+v ≤ 10*√(a/s) := by
+  have e : √(a/s)=5*b/s := by
+    rw [Real.sqrt_eq_iff_eq_sq (by positivity) (by positivity)]
+    field_simp
+    nlinarith only [hb]
+  have c : a/b=25*b/s := by field_simp; linarith only [hb]
+  rw [e]
+  rw [c] at angle
+  apply (add_le_add radial angle).trans
+  field_simp
+  linarith
+
+/-- Balancing the two spectral estimates gives cost as a function
+of x=r*b/s alone. The threshold on the small member is 4*b*r^5. -/
+theorem rescale {b s r : ℝ} (pb : 0 < b) (ps : 0 < s) (pr : 0 < r) :
+    (if r*b ≤ s then 10*√(4*b*r^5/s) else s^2/b^2) = r^2*cost (r*b/s) := by
+  unfold cost
+  simp only [div_le_iff₀ ps,one_mul]
+  split
+  · rw [show 4*b*r^5/s=(2*r^2)^2*(r*b/s) by ring,
+      Real.sqrt_mul (by positivity),Real.sqrt_sq (by positivity)]
+    ring
+  · field_simp
+
+theorem angular_distortion {X n d : ℝ} (hx : 1 ≤ X)
+    (lifts : |n-X| ≤ 1+π) (weight : |d-n| ≤ n*(3/(8*X^2))) :
+    |d/X-1| ≤ 7/X := by
+  have p : 0 < X := by linarith
+  have a : n*(3/(8*X^2)) ≤ 2 := by
+    field_simp
+    nlinarith only [(abs_le.mp lifts).2, Real.pi_lt_d2, hx, sq_nonneg (X-1)]
+  rw [div_sub_one p.ne',abs_div,abs_of_pos p]
+  apply div_le_div_of_nonneg_right _ p.le
+  linarith only [abs_sub_le d n X,weight,a,lifts,Real.pi_lt_four]
+
+#print axioms hermite_bulk
+#print axioms strip
+#print axioms rescale
+#print axioms angular_distortion
+
+end Phase
+end GowdyLogClock

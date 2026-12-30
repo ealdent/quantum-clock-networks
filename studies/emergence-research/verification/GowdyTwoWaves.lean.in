@@ -1,0 +1,88 @@
+import GowdyShape
+import GowdyKickClock
+
+noncomputable section
+namespace ADM.Gowdy.ArealClock
+open Filter UV Weyl Physical Inference
+open scoped InnerProductSpace Topology
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 260000
+
+variable {s t k u : ℝ}
+def scaleSq (k l : ℝ) (f g : ℝ → ℝ) (z : ℝ) :=
+  (curvature f z-curvature g z)/(k^2-l^2)
+
+def signal (k l : ℝ) (f g : ℝ → ℝ) (z : ℝ) :=
+  let V := scaleSq k l f g
+  4*(curvature f z-k^2*V z)-2*deriv (logRate V) z+logRate V z^2
+
+def decode (k l : ℝ) (f g : ℝ → ℝ) (z : ℝ) :=
+  Real.sqrt (scaleSq k l f g z/signal k l f g z)
+
+variable {d : Dial} {l : ℝ} {f g : ℝ → ℝ}
+
+theorem speed_sq (ne : k^2 ≠ l^2)
+    (a : curvature f u = d.potential k u) (b : curvature g u = d.potential l u) :
+    scaleSq k l f g u=d.speed u^2 := by
+  rw [scaleSq,a,b,div_eq_iff (sub_ne_zero.mpr ne)]
+  unfold Dial.potential Dial.stiffness
+  ring
+
+theorem decode_eq (ne : k^2 ≠ l^2) (h : d.speed u ≠ 0)
+    (e : curvature f =ᶠ[𝓝 u] d.potential k) (j : curvature g =ᶠ[𝓝 u] d.potential l) :
+    decode k l f g u=d.date u := by
+  have r : scaleSq k l f g =ᶠ[𝓝 u] fun z => d.speed z^2 :=
+    (e.and j).mono fun _ v => speed_sq ne v.1 v.2
+  have w : logRate (scaleSq k l f g) =ᶠ[𝓝 u] d.acceleration := by
+    filter_upwards [r.eventuallyEq_nhds, (d.dv u).continuousAt.eventually_ne h] with z q p
+    rw [logRate,q.deriv_eq,q.eq_of_nhds,((d.dv z).fun_pow 2).deriv,Dial.acceleration]
+    norm_num
+    field_simp
+  have i : signal k l f g u=d.expansion u^2 := by
+    unfold signal
+    dsimp only
+    rw [e.eq_of_nhds,w.deriv_eq,w.eq_of_nhds,r.eq_of_nhds,Dial.potential,Dial.stiffness]
+    ring
+  have p := d.pos u
+  rw [decode,i,r.eq_of_nhds,Dial.expansion,
+    show d.speed u^2 / (d.speed u/d.date u)^2=d.date u^2 by field_simp,Real.sqrt_sq p.le]
+
+theorem shape_clock (ne : k^2 ≠ l^2) (h : d.speed u ≠ 0)
+    (e : curvature f =ᶠ[𝓝 u] d.potential k) (j : curvature g =ᶠ[𝓝 u] d.potential l) :
+    decode k l f g u=d.date u ∧ HasDerivAt (decode k l f g) (d.speed u) u := by
+  have w : decode k l f g =ᶠ[𝓝 u] d.date := by
+    filter_upwards [e.eventuallyEq_nhds,j.eventuallyEq_nhds,
+      (d.dv u).continuousAt.eventually_ne h] with z x y p
+    exact decode_eq ne p x y
+  exact ⟨w.eq_of_nhds,(show HasDerivAt d.date (d.speed u) u from d.dt u).congr_of_eventuallyEq w⟩
+
+/-- Two arbitrary sources, a single unknown nonvanishing readout gain
+for the pair. The second harmonic may use a different gain. -/
+structure Pair (d : Dial) (k : ℝ) where
+  first : Mode k
+  second : Mode k
+  left : ℝ
+  right : ℝ
+  gain : ℝ → ℝ
+  live : ∀ z, gain z ≠ 0
+
+def Pair.response (a : Pair d k) :=
+  ratio (a.gain*d.trace a.first a.left) (a.gain*d.trace a.second a.right)
+def Pair.valid (a : Pair d k) (u : ℝ) :=
+  clear (d.trace a.first a.left) (d.trace a.second a.right) u
+
+theorem Pair.identifies (a : Pair d k) (ha : Differentiable ℝ d.accel)
+    (h : d.speed u ≠ 0) (v : a.valid u) :
+    curvature a.response =ᶠ[𝓝 u] d.potential k := by
+  rw [Pair.response,common_gain _ _ _ a.live]
+  exact observed ha h v
+
+theorem two_waves (a : Pair d k) (b : Pair d l) (ne : k^2 ≠ l^2)
+    (ha : Differentiable ℝ d.accel) (h : d.speed u ≠ 0) (x : a.valid u) (y : b.valid u) :
+    decode k l a.response b.response u=d.date u ∧
+    HasDerivAt (decode k l a.response b.response) (d.speed u) u :=
+  shape_clock ne h (a.identifies ha h x) (b.identifies ha h y)
+
+#print axioms shape_clock
+#print axioms two_waves
+end ADM.Gowdy.ArealClock

@@ -1,0 +1,36 @@
+import GowdyKickClock
+
+noncomputable section
+namespace ADM.Gowdy.ArealClock
+open Filter UV Weyl Physical Inference
+open scoped InnerProductSpace Topology
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 260000
+
+variable {s t k u : ℝ}
+theorem observable {ψ φ : fixed} (g : Ready ψ) (h : Ready φ) (d : Dial)
+    (i : ℕ) {e f : ℝ} (he : e ≠ 0) (hf : f ≠ 0)
+    (p : d.speed u ≠ 0) {m : ℝ} (l : m < d.date u) :
+    ∃ a b : Time, m < a.val ∧ a.val < b.val ∧ b.val < d.date u ∧
+      clear (report g d i a e) (report h d i b f) u := by
+  have k := freq_pos i
+  have r := d.pos u
+  have neigh : ∀ᶠ z in 𝓝[<] d.date u, (0 < z ∧ between (freq i) z (d.date u) ≠ 0)
+      ∧ m < z ∧ z < d.date u :=
+    (earlier k r).and (Eventually.and (mem_nhdsWithin_of_mem_nhds (lt_mem_nhds l)) self_mem_nhdsWithin)
+  obtain ⟨w,pw,ww⟩ := (mem_nhdsWithin_iff_exists_mem_nhds_inter.mp neigh)
+  obtain ⟨w',hw',open',lt'⟩ := mem_nhds_iff.mp pw
+  obtain ⟨b,bw,bt⟩ := ((show ∀ᶠ z in 𝓝[<] d.date u, z ∈ w' from
+    mem_nhdsWithin_of_mem_nhds (open'.mem_nhds lt')).and self_mem_nhdsWithin).exists
+  obtain ⟨⟨pb,x⟩,_,hb⟩ := ww ⟨hw' bw,bt⟩
+  have more : ∀ᶠ z in 𝓝[<] b, (0 < z ∧ between (freq i) z b ≠ 0) ∧ z ∈ w' ∧ z < b :=
+    (earlier k pb).and (Eventually.and (mem_nhdsWithin_of_mem_nhds (open'.mem_nhds bw)) self_mem_nhdsWithin)
+  obtain ⟨a,⟨pa,y⟩,aw,ab⟩ := more.exists
+  obtain ⟨⟨_,z⟩,ma,_⟩ := ww ⟨hw' aw,ab.trans hb⟩
+  refine ⟨⟨a,pa⟩,⟨b,pb⟩,ma,ab,hb,?_⟩
+  rw [report_eq,report_eq]
+  exact separated p (scale_positive g i e he).ne' (scale_positive h i f hf).ne' z x
+    (bracket k pb r y)
+
+#print axioms observable
+end ADM.Gowdy.ArealClock

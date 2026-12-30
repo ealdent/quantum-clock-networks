@@ -1,0 +1,61 @@
+import GowdyPhaseSchedule
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+
+noncomputable section
+namespace GowdyLogClock
+open Real Filter
+set_option maxHeartbeats 1900000
+open MeasureTheory Set Function
+open scoped Topology Interval
+namespace Phase
+
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+  {k : ℝ} {offset : Ω → ℝ} {ν : Ω → Measure ℝ} [∀ w, IsProbabilityMeasure (ν w)]
+
+/-- The mean of matched ensembles. The angular law of the wave is
+indexed by the clock component, not required to be a constant kernel. -/
+def reading (s : ∀ (w : Ω) (n : ℕ), Sweep k n (offset w) (ν w)) (μ : Measure Ω) (n : ℕ) :=
+  ∫ w, (s w n).value ∂μ
+
+theorem recovers (s : ∀ (w : Ω) (n : ℕ), Sweep k n (offset w) (ν w))
+    (hk : 1 ≤ k) (ht : Integrable offset μ)
+    (hm : ∀ n, AEStronglyMeasurable (fun w => (s w n).value) μ) :
+    Tendsto (reading s μ) atTop (𝓝 (∫ w, offset w ∂μ)) := by
+  apply tendsto_integral_of_dominated_convergence (F:=fun n w => (s w n).value)
+    (fun w => |offset w|+(2+4*π)) hm (ht.abs.add (integrable_const _))
+  · intro n
+    exact Eventually.of_forall fun w => (Real.norm_eq_abs _).le.trans
+      ((s w n).domination hk (Nat.cast_nonneg _))
+  · exact Eventually.of_forall fun w => Sweep.converges hk (s w)
+
+/-- Identical asymptotic data rule out a nonzero change of the mean
+log area. Even the underlying spaces and angular laws may differ. -/
+theorem common_date {Ω' : Type*} [MeasurableSpace Ω'] {μ' : Measure Ω'} [IsProbabilityMeasure μ']
+    {offset' : Ω' → ℝ} {ν' : Ω' → Measure ℝ} [∀ w, IsProbabilityMeasure (ν' w)]
+    (s : ∀ (w : Ω) (n : ℕ), Sweep k n (offset w) (ν w))
+    (s' : ∀ (w : Ω') (n : ℕ), Sweep k n (offset' w) (ν' w))
+    (hk : 1 ≤ k) (ht : Integrable offset μ) (ht' : Integrable offset' μ')
+    (hm : ∀ n, AEStronglyMeasurable (fun w => (s w n).value) μ)
+    (hm' : ∀ n, AEStronglyMeasurable (fun w => (s' w n).value) μ')
+    (close : Tendsto (fun n => reading s μ n-reading s' μ' n) atTop (𝓝 0)) :
+    (∫ w, offset w ∂μ)=(∫ w, offset' w ∂μ') := by
+  exact sub_eq_zero.mp (tendsto_nhds_unique
+    ((recovers s hk ht hm).sub (recovers s' hk ht' hm')) close)
+
+/-- The ensemble proof is stable under errors that vanish in mean. -/
+theorem perturbed (s : ∀ (w : Ω) (n : ℕ), Sweep k n (offset w) (ν w))
+    (hk : 1 ≤ k) (ht : Integrable offset μ)
+    (hm : ∀ n, AEStronglyMeasurable (fun w => (s w n).value) μ)
+    {x : ℕ → ℝ} (e : Tendsto (fun n => x n-reading s μ n) atTop (𝓝 0)) :
+    Tendsto x atTop (𝓝 (∫ w, offset w ∂μ)) := by
+  have h := e.add (recovers s hk ht hm)
+  rw [zero_add] at h
+  exact h.congr fun _ => sub_add_cancel _ _
+
+#print axioms recovers
+#print axioms common_date
+#print axioms perturbed
+end Phase
+end GowdyLogClock

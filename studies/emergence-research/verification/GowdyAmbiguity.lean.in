@@ -1,0 +1,56 @@
+import GowdyTriangle
+
+noncomputable section
+namespace ADM.Gowdy.ArealClock
+open Filter UV Weyl Physical Inference
+open scoped InnerProductSpace Topology
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 260000
+
+variable {s t k u : ℝ}
+def base (k : ℝ) := (mode k 1 0).q
+def phaseChart (k z : ℝ) := (mode k 0 1).q z/base k z
+
+theorem chart_deriv (p : 0 < t) (q : base k t ≠ 0) :
+    HasDerivAt (phaseChart k) (1/(t*base k t^2)) t := by
+  convert ((mode k 0 1).dq p).div ((mode k 1 0).dq p) q using 1
+  unfold base at *
+  field_simp
+  linear_combination -(mode_det k p)
+
+theorem kernel_det (hk : 0 < k) (hs : 0 < s) (ht : 0 < t) :
+    impulse k s t=base k s*(mode k 0 1).q t-(mode k 0 1).q s*base k t := by
+  let a := launch k s 0 1
+  have h (m : Mode k) : a.p 1*m.q 1-a.q 1*m.p 1=k*Real.sqrt s*m.q s := by
+    have w := m.wronskian a hs
+    rw [show a.q s=0 from (launched k hs).1,show a.p s=k*Real.sqrt s from (launched k hs).2] at w
+    linear_combination -w
+  have x := h (mode k 1 0)
+  have y := h (mode k 0 1)
+  simp only [mode_q_one,mode_p_one,mul_zero,mul_one,sub_zero,zero_sub] at x y
+  change a.q t/(k*Real.sqrt s)=_
+  rw [(a.transfer ht).1,x,show a.q 1=-(k*Real.sqrt s*(mode k 0 1).q s) by rw [← y,neg_neg]]
+  unfold base
+  field_simp
+  ring
+
+theorem chart_kernel (hk : 0 < k) (hs : 0 < s) (ht : 0 < t)
+    (x : base k s ≠ 0) (y : base k t ≠ 0) :
+    impulse k s t=base k s*base k t*(phaseChart k t-phaseChart k s) := by
+  rw [kernel_det hk hs ht,phaseChart,phaseChart]
+  field_simp
+
+/-- If no per-anchor strengths or common gain are specified, a shift in
+the solution-ratio chart is invisible on every ordered pair of marks. -/
+theorem indistinguishable {v w h c g : ℝ} (hk : 0 < k)
+    (hs : 0 < s) (ht : 0 < t) (hv : 0 < v) (hw : 0 < w)
+    (a : base k s ≠ 0) (b : base k t ≠ 0) (x : base k v ≠ 0) (y : base k w ≠ 0)
+    (i : phaseChart k v=phaseChart k s+h) (j : phaseChart k w=phaseChart k t+h) :
+    c*g*impulse k s t^2 =
+    (c*(base k s/base k v)^2)*(g*(base k t/base k w)^2)*impulse k v w^2 := by
+  rw [chart_kernel hk hs ht a b,chart_kernel hk hv hw x y,i,j,add_sub_add_right_eq_sub]
+  field_simp
+
+#print axioms chart_deriv
+#print axioms indistinguishable
+end ADM.Gowdy.ArealClock

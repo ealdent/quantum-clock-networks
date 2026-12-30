@@ -1,0 +1,90 @@
+import GowdyRegularity
+
+noncomputable section
+namespace ADM.Gowdy.ArealClock
+open Filter UV Weyl Physical Inference
+open scoped InnerProductSpace Topology
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 260000
+
+variable {s t k u : ℝ}
+/-- Labels may have an arbitrary offset, direction and varying rate.
+Only derivatives at and near the reading will matter. -/
+structure Dial where
+  area : ℝ → Time
+  speed : ℝ → ℝ
+  accel : ℝ → ℝ
+  dt : ∀ u, HasDerivAt (fun z => (area z).val) (speed u) u
+  dv : ∀ u, HasDerivAt speed (accel u) u
+
+namespace Dial
+variable (d : Dial)
+
+def date (u : ℝ) := (d.area u).val
+theorem pos (u : ℝ) : 0 < d.date u := (d.area u).property
+
+def track (m : Mode k) (u : ℝ) := m.q (d.date u)
+def velocity (m : Mode k) (u : ℝ) := m.p (d.date u)/d.date u*d.speed u
+
+def drag (u : ℝ) := d.accel u/d.speed u-d.speed u/d.date u
+def stiffness (k u : ℝ) := k^2*d.speed u^2
+
+theorem track_deriv (m : Mode k) (u : ℝ) :
+    HasDerivAt (d.track m) (d.velocity m u) u :=
+  (m.dq (d.pos u)).comp u (d.dt u)
+
+theorem velocity_deriv (m : Mode k) (h : d.speed u ≠ 0) :
+    HasDerivAt (d.velocity m)
+      (d.drag u*d.velocity m u-d.stiffness k u*d.track m u) u := by
+  have p := d.pos u
+  have e : HasDerivAt d.date (d.speed u) u := d.dt u
+  convert (((m.dp p).comp u e).div e p.ne').mul (d.dv u) using 1
+  simp only [drag,velocity,track,stiffness,Pi.div_apply,Function.comp_apply]
+  field_simp
+  ring
+
+def trace (m : Mode k) (c u : ℝ) := c*d.track m u^2
+
+theorem trace_deriv (m : Mode k) (c u : ℝ) :
+    HasDerivAt (d.trace m c) (2*c*d.track m u*d.velocity m u) u := by
+  convert ((d.track_deriv m u).fun_pow 2).const_mul c using 1
+  norm_num
+  ring
+
+theorem trace_second (m : Mode k) (c : ℝ) (h : d.speed u ≠ 0) :
+    HasDerivAt (deriv (d.trace m c)) (2*c*(d.velocity m u^2+
+      d.track m u*(d.drag u*d.velocity m u-d.stiffness k u*d.track m u))) u := by
+  rw [show deriv (d.trace m c)=(fun z => 2*c*d.track m z*d.velocity m z) by
+    funext z; exact (d.trace_deriv m c z).deriv]
+  convert ((d.track_deriv m u).const_mul (2*c)).mul (d.velocity_deriv m h) using 1
+  ring
+
+theorem stiffness_deriv (k u : ℝ) :
+    HasDerivAt (d.stiffness k) (2*k^2*d.speed u*d.accel u) u := by
+  convert ((d.dv u).fun_pow 2).const_mul (k^2) using 1
+  norm_num
+  ring
+
+end Dial
+
+/-- These two ratios are computed entirely from the observed squared
+response. They remove any nonzero constant multiplier and the sign. -/
+def logRate (f : ℝ → ℝ) (u : ℝ) := deriv f u/(2*f u)
+def bending (f : ℝ → ℝ) (u : ℝ) :=
+  deriv (deriv f) u/(2*f u)-logRate f u^2
+
+theorem log_rate (d : Dial) (m : Mode k) {c : ℝ} (hc : c ≠ 0) (p : d.track m u ≠ 0) :
+    logRate (d.trace m c) u = d.velocity m u/d.track m u := by
+  rw [logRate,(d.trace_deriv m c u).deriv, Dial.trace]
+  field_simp
+
+theorem bending_eq (d : Dial) (m : Mode k) {c : ℝ}
+    (hc : c ≠ 0) (p : d.track m u ≠ 0) (h : d.speed u ≠ 0) :
+    bending (d.trace m c) u = d.drag u*logRate (d.trace m c) u-d.stiffness k u := by
+  rw [bending,(d.trace_second m c h).deriv,log_rate d m hc p,Dial.trace]
+  field_simp
+  ring
+
+#print axioms Dial.velocity_deriv
+#print axioms bending_eq
+end ADM.Gowdy.ArealClock

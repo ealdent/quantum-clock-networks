@@ -1,0 +1,82 @@
+import GowdyPhaseRare
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+
+noncomputable section
+namespace GowdyLogClock
+open Real Filter
+set_option maxHeartbeats 1900000
+open MeasureTheory Set Function
+open scoped Topology Interval
+namespace Phase
+
+
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+
+def outside (K t : ℝ) : ℝ := if |t| ≤ K then 0 else |t|
+
+/-- The price of an uncontrolled part of the clock distribution is
+its integrated first absolute moment, with no field factor. -/
+theorem tail_bound {K a : ℝ} {d t : Ω → ℝ} (h : 0 ≤ a)
+    (it : Integrable t μ) (id' : Integrable d μ)
+    (hd : ∀ w, |d w| ≤ 2*K) (good : ∀ w, |t w| ≤ K → |d w-t w| ≤ a) :
+    |(∫ w, d w ∂μ)-(∫ w, t w ∂μ)| ≤ a + 3*(∫ w, outside K (t w) ∂μ) := by
+  have c : Measurable (outside K) :=
+    Measurable.ite (measurableSet_le (show Measurable (fun z : ℝ => |z|) from continuous_id.abs.measurable) measurable_const) measurable_const (show Measurable (fun z : ℝ => |z|) from continuous_id.abs.measurable)
+  have i : Integrable (fun w => outside K (t w)) μ := it.abs.mono'
+    (c.comp_aemeasurable it.aemeasurable).aestronglyMeasurable
+    (Eventually.of_forall fun w => by
+      rw [Real.norm_eq_abs,outside]; split <;> simp [abs_nonneg])
+  have j : ∀ w, |d w - t w| ≤ a+3*outside K (t w) := by
+    intro w
+    rw [outside]
+    split
+    next b => simpa using good w b
+    next b => linarith only [h,b,hd w,abs_sub (d w) (t w)]
+  have u := (abs_integral_le_integral_abs (μ:=μ) (f:=fun w => d w-t w)).trans
+    (integral_mono (id'.sub it).abs ((integrable_const a).add (i.const_mul 3)) j)
+  simp only [Pi.add_apply] at u
+  rw [integral_sub id' it,integral_add (integrable_const a) (i.const_mul 3),
+    integral_const_mul] at u
+  simpa using u
+
+omit [IsProbabilityMeasure μ] in
+theorem tail_vanish {t : Ω → ℝ} (it : Integrable t μ) :
+    Tendsto (fun n : ℕ => ∫ w, outside n (t w) ∂μ) atTop (𝓝 0) := by
+  rw [← integral_zero Ω ℝ (μ:=μ)]
+  apply tendsto_integral_of_dominated_convergence
+    (F:=fun (n : ℕ) w => outside n (t w)) (fun w => |t w|) _ it.abs
+  · intro n
+    apply Eventually.of_forall
+    intro w
+    rw [Real.norm_eq_abs,outside]; split <;> simp [abs_nonneg]
+  · apply Eventually.of_forall
+    intro w
+    apply tendsto_const_nhds.congr'
+    filter_upwards [tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop |t w|)] with n hn
+    simp [outside,hn]
+  · intro n
+    have c : Measurable (outside n) :=
+      Measurable.ite (measurableSet_le (show Measurable (fun z : ℝ => |z|) from continuous_id.abs.measurable) measurable_const) measurable_const (show Measurable (fun z : ℝ => |z|) from continuous_id.abs.measurable)
+    exact (c.comp_aemeasurable it.aemeasurable).aestronglyMeasurable
+
+theorem reliable {a : ℕ → ℝ} {d : ℕ → Ω → ℝ} {t : Ω → ℝ}
+    (h : ∀ n, 0 ≤ a n) (l : Tendsto a atTop (𝓝 0))
+    (it : Integrable t μ) (id' : ∀ n, Integrable (d n) μ)
+    (hd : ∀ n w, |d n w| ≤ 2*(n:ℝ))
+    (good : ∀ (n : ℕ) w, |t w| ≤ n → |d n w-t w| ≤ a n) :
+    Tendsto (fun n => ∫ w, d n w ∂μ) atTop (𝓝 (∫ w, t w ∂μ)) := by
+  have v := l.add ((tail_vanish it).const_mul 3)
+  rw [mul_zero,add_zero] at v
+  rw [tendsto_iff_dist_tendsto_zero]
+  apply squeeze_zero (fun _ => dist_nonneg) _ v
+  intro n
+  rw [Real.dist_eq]
+  exact tail_bound (h n) it (id' n) (hd n) (good n)
+
+#print axioms tail_bound
+#print axioms reliable
+
+end Phase
+end GowdyLogClock

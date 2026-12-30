@@ -1,0 +1,137 @@
+# Study notes
+
+[Research overview and priorities](README.md) · [Verification and scope](VERIFICATION.md)
+
+## Research reviews and evidence
+
+- [Literature search record](CONSENSUS.md)
+- [When do clock correlations spoil a gravitational date?](CORRELATION-LITERATURE.md)
+- [When can geometry tell time?](GRAVITY.md)
+- [Can a clock reading establish that something happened?](RELATIONAL.md)
+- [What can a record establish about the direction of time?](ARROWS.md)
+- [Verification and scope](VERIFICATION.md)
+
+## Geometric clocks in vacuum gravity
+
+- [The exact correlation test across all oscillator levels](PHASE-LEVELS.md)
+- [When a correlation can shift a fixed clock reading](FIXED-MARK.md)
+- [Which clock correlations must be controlled?](JOINT-CLOCK.md)
+- [Calibrating a gravitational clock from separate power readings](PASSIVE-CLOCK.md)
+- [Which correlations preserve the original mean-power clock?](CORRELATION-CRITERION.md)
+- [Calibrating one gravitational clock against another](LOG-CLOCK.md)
+- [A small preparation error can imitate a different gravitational date](LOG-CORRELATION.md)
+- [Can a gravitational wave tell time if the detector drifts?](PULSE.md)
+- [Reading area from the short-interval fluctuations of the metric](METRIC.md)
+- [An areal clock from two finite gravitational harmonics](CLOCK-GEOMETRY.md)
+- [Can a gravitational wave report two unknown areas?](GOWDY.md)
+- [Can an unknown quantum state tell us the current area?](AREA.md)
+
+## What sets the time coordinate?
+
+- [When do static readings define a time coordinate?](INTRINSIC.md)
+- [How much time is fixed by an unordered set of readings?](RULER.md)
+- [When is a time unit part of the comparison?](WEIGHTED.md)
+- [Time from a finite table of comparisons](RECOVERY.md)
+- [A timing error bound from imperfect comparisons](STABILITY.md)
+- [Can undated disagreements come from one clock?](UNDATED.md)
+- [Can stationary data select a clock with a changing world?](CHOICE.md)
+- [A clock and a changing state from one question on two copies](COMPARISON.md)
+- [When low-energy products do suffice](COMPARABLE.md)
+- [What accuracy in one comparison buys in real time](DYNAMICS.md)
+- [A periodic reading and a conditional state that never returns on a whole loop](TRANSPORT.md)
+- [Can the same stationary clock support a change of sampling grid?](GRIDS.md)
+- [A continuous clock with prescribed observations and a bounded Hamiltonian](REALIZATION.md)
+- [From static measurements to an energy spectrum with a sign](ORIGIN.md)
+
+## Orientation and complex phases
+
+- [Which reversal is actually ruled out?](ORIENTATION.md)
+- [Direction without a preferred complex convention](CHIRAL.md)
+- [When a mixed clock can hide a coherent change](SYMMETRY.md)
+- [The energy a backward explanation requires](REVERSE.md)
+- [A precision threshold for assigning direction from three readings](ZOOM.md)
+- [Recovering a clock's complex amplitudes with two families of triples](TRIANGLES.md)
+- [How much of a clock survives in one bit? A sharp fourth-order test](CYCLES.md)
+- [A clock can hide its orientation until the fifth static moment](FIFTH.md)
+- [Recovering a clock when the measurement order was never saved](ERASED.md)
+- [Which energy signs can a complete record miss?](HIDDEN-SIGNS.md)
+- [What a fourth static moment can identify about time](HIDDEN-LINE.md)
+- [Two clocks with the same Gaussian tail can have different reversal costs](HIDDEN.md)
+- [A deviation can reveal the signs that exact agreement hides](LAST-LEVEL.md)
+- [A complete static law can hide a split frequency](STATIC-SPLITS.md)
+- [Recovering hidden energy levels from static moments](HARMONICS.md)
+
+## Energy, resolution and clock design
+
+- [How many dates can a state distinguish at its own modular rate?](MODULAR.md)
+- [A stationary source cannot gain date information by using mixed signals](MIXED.md)
+- [What happens when the clock has room for many readings?](LONG.md)
+- [The limits of reading time from states](PRECISION.md)
+- [Can a stationary clock reliably say that time has passed?](ALARM.md)
+- [Bounding a clock over unbounded delays by finite tests](ALARM-GRID.md)
+- [When the observer has to wait for each reading](ELAPSED.md)
+- [How much order can a record carry?](ORDER.md)
+- [A direct energy inequality for three dates](WITNESS.md)
+- [Finite dates, missing energy bounds and the ground-state question](SAMPLING.md)
+- [Exact finite-grid energy calculation](ENERGY.md)
+- [Ground estimation on a finite clock with an arbitrarily high ceiling](ESTIMATOR.md)
+- [When a wider energy range makes no difference](BANDWIDTH.md)
+- [Making the hidden rotation visible with bounded energies](BOUNDED-READOUT.md)
+- [What can two binary readings tell us about the energy on either side of a stationary state?](TWO-SIDED.md)
+- [When a false clock needs many cycles](WINDINGS.md)
+- [Which changes can a stationary ground state display?](KRYLOV.md)
+- [How many additional levels defeat linear recovery?](LEVELS.md)
+- [Finite-energy calibration can fail even for bounded-energy predictions](BUDGETS.md)
+- [How a weak high-energy component can change the inferred dates](TAILS.md)
+- [A finite version with an intrinsic ground state](FINITE-CLOCK.md)
+- [How much energy does an observer need to see two different times?](DERIVATIVES.md)
+- [Why one fixed delay improves the error power](FORM-DRIFT.md)
+
+## Observer access and interventions
+
+- [Can an observer infer time from the answers alone?](RECORDS.md)
+- [A finite test for a memoryless record without a time parameter](RECORD-RANK.md)
+- [How long does a static reconstruction predict ordered records?](FOURTH-RECORDS.md)
+- [What if only the yes probabilities on separate inputs are known?](PROBES.md)
+- [How many interventions can establish that four questions do not belong to one clock?](DEPTH.md)
+- [From an exact dimension constraint to a leakage budget](PROFILE.md)
+- [What does repeating the clock experiment certify?](BATCH.md)
+- [Which predictions survive an error in the comparison?](OPERATOR.md)
+- [Exact cost of a finite controlled memory](FINITE.md)
+- [How much advance coordination can imitate the two-clock test?](BYPASS.md)
+- [How accurately can one predict a specified record?](STRING.md)
+- [How many different sequences of questions must an optimal observer be able to ask?](SCHEDULES.md)
+- [What a nearly passing comparison certifies](NOISE.md)
+- [A five-level clock where feedback changes the prediction horizon](FEEDBACK.md)
+
+## Prediction and recovery
+
+- [Either the entire future is fixed, or the very next test can expose ambiguity](PREDICTION.md)
+- [The exact set of next answers](NEXT.md)
+- [How much can one further measurement reveal?](BOUNDARY.md)
+- [When two questions suffice](PAIRS.md)
+- [When three successive measurements determine every longer record](THREE.md)
+- [The exact prediction limit after matching quantum moments](HORIZON.md)
+- [How long do short calibrations predict the answers?](REPEAT.md)
+- [How large is the finite counterexample?](SIZE.md)
+- [A sharp reconstruction from the first and last ordinary answers](ENDPOINTS.md)
+- [Predicting a whole history from noisy parity measurements](STABLE-BITS.md)
+- [How many readings certify all future records?](MARKOV-DEPTH.md)
+- [When an energy promise saves measurements](MARKOV-GAP.md)
+- [Certifying every future clock record at finite precision](MARKOV-ROBUST.md)
+- [An exact certificate from a grid and one extra setting](MARKOV-SETTINGS.md)
+- [The two-frequency case needs the right correlation](MARKOV-TRIPLE.md)
+
+## Return experiments
+
+- [When the first answer prepares the clock](RETURN.md)
+- [A single recorded pattern identifies an unknown chain of levels](RETURN-CHAIN.md)
+- [Which random delays stop arbitrarily fast clocks from passing the test?](RETURN-DELAY.md)
+- [A finite experiment for a proposed clock, without a bound on rivals](RETURN-FINITE.md)
+- [Lower bounds even with a known spectrum and a unique ground](RETURN-LOWER.md)
+- [How many return probabilities certify a proposed clock?](RETURN-QUADRATIC.md)
+- [Certifying every future record of a finite clock](RETURN-REUSE.md)
+- [Eleven probabilities for an extremal clock, nineteen for an interior clock](RETURN-SCHEDULE.md)
+- [A randomized delay makes bounded-window prediction stable](RETURN-STABLE.md)
+- [One extra yes or no question recovers the complex history](RETURN-TEST.md)
+- [A sharp forecast horizon, even for a ground clock](REUSE-HORIZON.md)

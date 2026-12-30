@@ -65,7 +65,9 @@ theorem kicked_deriv (s : ℝ) (ha : 0 < a) (ht : 0 < t) (N : ℕ) (x : test) :
   have h : HasDerivAt (fun u => band s a u N x) (truncate s t N x) t := by
     rw [truncate_apply]
     exact HasDerivAt.fun_sum (u:=range N) fun i _ => cell_deriv s ha ht i x
-  exact ((center x.val).restrictScalars ℝ).hasFDerivAt.comp_hasDerivAt t h
+  have i := (hasDerivAt_const t x.val).inner ℂ h
+  simp only [inner_zero_left,add_zero] at i
+  exact h.sub (i.smul_const x.val)
 
 theorem cell_self (s a : ℝ) (i : ℕ) (x : test) :
     (cell s a a i).evaluate x=0 := by
@@ -75,7 +77,7 @@ theorem cell_self (s a : ℝ) (i : ℕ) (x : test) :
   rw [cell,q,v]
   refine test_induction (P := fun v => (atSite i silent 0).evaluate v=0) x
     (fun w => ?_) (map_zero _) ?_ ?_
-  · rw [atSite_packet,silent_action,map_zero]
+  · simp only [atSite_packet,silent_action,map_zero]
   · intro u v hu hv
     rw [map_add,hu,hv,add_zero]
   · intro c u hu

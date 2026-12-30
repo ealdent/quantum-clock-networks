@@ -1,0 +1,104 @@
+import GowdyLogCorrelation
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+
+noncomputable section
+namespace GowdyLogClock
+open Real Filter
+set_option maxHeartbeats 1900000
+
+/-- Joint coefficients in the centered clock-error variable z, with
+true log-area shift t and component shift t-z. For j>0, mj denotes
+Cov(m,z^j), not a raw moment. V and W are E(z²), E(z³). -/
+structure Joint where
+  a : ℝ
+  b : ℝ
+  c : ℝ
+  V : ℝ
+  W : ℝ
+  a1 : ℝ
+  b1 : ℝ
+  b2 : ℝ
+  c1 : ℝ
+  c2 : ℝ
+  c3 : ℝ
+  pos : 0 < c
+
+namespace Joint
+variable (p : Joint)
+
+def A := p.a-4*p.b1/π+4*p.c2/π^2
+def B := p.b-2*p.c1/π
+
+/-- The signed residual at the correct log area. -/
+def bias := π^2*(3*p.a1+p.c1)-6*π*p.b2+4*(p.c3-3*p.V*p.c1)
+
+def averaged : Jet :=
+  ⟨4*p.c,-2*π*p.b+4*p.c1,π^2*(p.a-p.c)-4*π*p.b1+4*(p.c2+p.V*p.c),
+   2*π^3*p.b+3*π^2*(p.a1-p.c1)-6*π*(p.b2+p.V*p.b)+4*(p.c3+p.W*p.c)⟩
+
+def corrected (t : ℝ) := blur (-p.V) (-p.W) (shift (-t) p.averaged)
+
+def poly (q : ℝ) := p.bias+π^2*(3*p.A+p.c)*q-6*π*p.B*q^2+4*p.c*q^3
+
+theorem normal_form (t q : ℝ) : score (p.corrected t) (t+q)=p.poly q := by
+  simp only [score,corrected,blur,shift,averaged,poly,bias,A,B]
+  field_simp
+  ring
+
+theorem unbiased_iff (t : ℝ) : score (p.corrected t) t=0 ↔ p.bias=0 := by
+  have e := p.normal_form t 0
+  simp [poly] at e
+  rw [e]
+
+def margin := π^2*(3*p.A+p.c-3*p.B^2/p.c)
+
+theorem secant (x y : ℝ) :
+    p.poly y-p.poly x=(y-x)*(p.margin+p.c*(y-x)^2+
+        3/p.c*(p.c*(x+y)-π*p.B)^2) := by
+  have h := p.pos
+  unfold margin poly
+  field_simp
+  ring
+
+theorem growth (x y : ℝ) (h : x ≤ y) :
+    (y-x)*p.margin+p.c*(y-x)^3 ≤ p.poly y-p.poly x := by
+  rw [p.secant]
+  have a := p.pos
+  have b := sub_nonneg.mpr h
+  have e : 0 ≤ (y-x)*(3/p.c*(p.c*(x+y)-π*p.B)^2) := by positivity
+  linarith only [e]
+
+theorem strong (h : 0 ≤ p.margin) : StrictMono p.poly := by
+  intro x y hxy
+  have a := p.pos
+  have b := sub_pos.mpr hxy
+  exact sub_pos.mp (lt_of_lt_of_le (by positivity) (p.growth x y hxy.le))
+
+theorem shift_bound {q : ℝ} (root : p.poly q=0) :
+    p.margin*|q| + p.c*|q|^3 ≤ |p.bias| := by
+  have e : p.poly 0=p.bias := by simp [poly]
+  rcases le_total 0 q with h|h
+  · have j := p.growth 0 q h
+    rw [sub_zero,root,e,zero_sub] at j
+    rw [abs_of_nonneg h,mul_comm p.margin]
+    exact j.trans (neg_le_abs _)
+  · have j := p.growth q 0 h
+    rw [zero_sub,root,e,sub_zero] at j
+    rw [abs_of_nonpos h,mul_comm p.margin]
+    exact j.trans (le_abs_self _)
+
+theorem tolerance {q d : ℝ} (h : 0 ≤ p.margin) (root : p.poly q=0) :
+    |q| ≤ d ↔ p.poly (-d) ≤ 0 ∧ 0 ≤ p.poly d := by
+  have m := p.strong h
+  have b : p.poly (-d) ≤ p.poly q ↔ -d ≤ q := m.le_iff_le
+  have c : p.poly q ≤ p.poly d ↔ q ≤ d := m.le_iff_le
+  rw [root] at b c
+  rw [abs_le,b,c]
+
+end Joint
+#print axioms Joint.normal_form
+#print axioms Joint.shift_bound
+#print axioms Joint.tolerance
+end GowdyLogClock

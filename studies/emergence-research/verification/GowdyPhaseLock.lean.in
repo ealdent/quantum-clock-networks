@@ -1,0 +1,69 @@
+import GowdyPhaseFixed
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+
+noncomputable section
+namespace GowdyLogClock
+open Real Filter
+set_option maxHeartbeats 1900000
+open MeasureTheory Set Function
+open scoped Topology Interval
+namespace Phase
+
+
+/-- Denote cos(2φ₀), sin(2φ₀), cos(2φ₁), sin(2φ₁) by u,v,x,y.
+The real and imaginary parts of the off-diagonal density are a,b.
+The leading correction is twice a single real overlap. -/
+def interference (a b u v x y : ℝ) := a*(x-u)+b*(y-v)
+def overlap (a b u v : ℝ) := a*u+b*v
+
+theorem resonant {a b u v x y m d : ℝ} (hm : 0 ≤ m) (hd : 0 ≤ d)
+    (psd : 4*(a^2+b^2) ≤ m^2)
+    (phase : (x+u)^2+(y+v)^2 ≤ 4*d^2) :
+    |interference a b u v x y + 2*overlap a b u v| ≤ m*d := by
+  have h : (a^2+b^2)*((x+u)^2+(y+v)^2) ≤ (m*d)^2 := by
+    have l := mul_le_mul_of_nonneg_right psd (show 0 ≤ (x+u)^2+(y+v)^2 by positivity)
+    nlinarith only [l,mul_le_mul_of_nonneg_left phase (sq_nonneg m)]
+  rw [← sq_le_sq₀ (abs_nonneg _) (mul_nonneg hm hd),sq_abs]
+  unfold interference overlap
+  nlinarith only [h,sq_nonneg (a*(y+v)-b*(x+u))]
+
+theorem lock_identity {u v x y j : ℝ} (unit : u^2+v^2=1)
+    (wronskian : u*x+v*y=1-2*j) :
+    interference (u/2) (v/2) u v x y = -j := by
+  unfold interference
+  linarith only [unit,wronskian]
+
+theorem quarter_turn {u v x y j r s ε : ℝ} (u0 : u^2+v^2=1)
+    (u1 : x^2+y^2=1) (w : u*x+v*y=1-2*j)
+    (wr : j*(r*s)=1) (h : 0 ≤ j) (a : r ≤ 1) (b : 0 ≤ s) (c : s ≤ 1+ε^2) :
+    0 ≤ 1-j ∧ 1-j ≤ ε^2 ∧ (x+u)^2+(y+v)^2 ≤ 4*ε^2 := by
+  have e : (x+u)^2+(y+v)^2=4*(1-j) := by linarith only [u0,u1,w]
+  have l : 0 ≤ 1-j := by linarith only [e,sq_nonneg (x+u),sq_nonneg (y+v)]
+  have p : r*s ≤ 1+ε^2 := (mul_le_of_le_one_left b a).trans c
+  have t : 1-j ≤ ε^2 := by nlinarith only [wr,mul_le_mul_of_nonneg_left p h,mul_nonneg l (sq_nonneg ε)]
+  exact ⟨l,t,by linarith only [t,e]⟩
+
+/-- The overlap can vary with the state as the mark is increased.
+The equivalence therefore also applies along adversarial sequences. -/
+theorem overlap_iff {err mode : ℕ → ℝ}
+    (rem : Tendsto (fun n => err n+2*mode n) atTop (𝓝 0)) :
+    Tendsto err atTop (𝓝 0) ↔ Tendsto mode atTop (𝓝 0) := by
+  constructor
+  · intro h
+    have v := (rem.sub h).div_const 2
+    rw [sub_zero,zero_div] at v
+    exact v.congr fun n => by ring
+  · intro h
+    have v := rem.sub (h.const_mul 2)
+    rw [mul_zero,sub_zero] at v
+    exact v.congr fun n => by ring
+
+#print axioms resonant
+#print axioms lock_identity
+#print axioms quarter_turn
+#print axioms overlap_iff
+
+end Phase
+end GowdyLogClock

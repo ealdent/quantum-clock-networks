@@ -1,0 +1,46 @@
+import GowdyPhaseLevels
+import Mathlib.Analysis.Normed.Group.Tannery
+import Mathlib.Analysis.PSeries
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
+
+noncomputable section
+namespace GowdyLogClock
+open Real Filter
+set_option maxHeartbeats 1900000
+open scoped Topology
+namespace Phase
+
+def envelope (C : ℝ) (j : ℕ) := C*(1/(j:ℝ)^(5/4:ℝ))
+
+theorem summable_envelope (C : ℝ) : Summable (envelope C) := by
+  exact (Real.summable_one_div_nat_rpow.mpr (by norm_num : (1:ℝ) < 5/4)).mul_left C
+
+/-- Along any sequence of preparations and marks, H is the supremum
+of the absolute bias over common oscillator rotations. q is the
+uniform remainder, and f n j is the magnitude of gap j at mark n.
+The comparison inequalities come from Fourier projection and synthesis. -/
+theorem spectrum_iff {H q : ℕ → ℝ} {f : ℕ → ℕ → ℝ} {C : ℝ}
+    (hp : ∀ n, 0 ≤ H n) (pf : ∀ n j, 0 ≤ f n j)
+    (bound : ∀ n j, f n j ≤ envelope C j)
+    (proj : ∀ n j, 2*f n j ≤ H n + q n)
+    (synth : ∀ n, H n ≤ 4*(∑' j, f n j)+q n)
+    (small : Tendsto q atTop (𝓝 0)) :
+    Tendsto H atTop (𝓝 0) ↔ ∀ j, Tendsto (fun n => f n j) atTop (𝓝 0) := by
+  constructor
+  · intro l j
+    have a := (l.add small).div_const 2
+    rw [add_zero,zero_div] at a
+    exact squeeze_zero (fun n => pf n j) (fun n => by linarith only [proj n j]) a
+  · intro l
+    have a := tendsto_tsum_of_dominated_convergence (f:=f) (g:=fun _ => (0:ℝ))
+      (summable_envelope C) l (Eventually.of_forall (fun n j => by
+        rw [Real.norm_eq_abs,abs_of_nonneg (pf n j)]
+        exact bound n j))
+    have b := (a.const_mul 4).add small
+    simp only [tsum_zero,mul_zero,add_zero] at b
+    exact squeeze_zero hp synth b
+
+#print axioms spectrum_iff
+end Phase
+end GowdyLogClock

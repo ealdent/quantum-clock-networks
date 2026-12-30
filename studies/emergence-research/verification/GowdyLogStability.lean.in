@@ -1,0 +1,48 @@
+import GowdyLogBins
+import Mathlib.Tactic.FieldSimp
+
+noncomputable section
+namespace GowdyLogClock
+open Real
+set_option maxHeartbeats 1400000
+
+def remainder (actual model : Jet) : Jet :=
+  ⟨actual.z-model.z,actual.d-model.d,actual.e-model.e,actual.f-model.f⟩
+
+theorem perturb (x y a b : Jet) :
+    gap x y ≤ gap a b+gap (remainder a x) (remainder b y) := by
+  set A := gap a b
+  set E := gap (remainder a x) (remainder b y)
+  have h : gap a b ≤ A := le_rfl
+  have g : gap (remainder a x) (remainder b y) ≤ E := le_rfl
+  simp only [gap,max_le_iff,abs_le,remainder] at h g ⊢
+  obtain ⟨⟨a₀,a₁⟩,a₂,a₃⟩ := h
+  obtain ⟨⟨b₀,b₁⟩,b₂,b₃⟩ := g
+  refine ⟨⟨?_,?_⟩,?_,?_⟩
+  · constructor <;> linarith only [a₀,b₀]
+  · constructor <;> linarith only [a₁,b₁]
+  · constructor <;> linarith only [a₂,b₂]
+  · constructor <;> linarith only [a₃,b₃]
+
+theorem stable {L ε : ℝ} (h : 1 ≤ L) (x y a b : Jet)
+    (tails : gap (remainder a (bins L x)) (remainder b (bins L y)) ≤ ε*gap x y) :
+    (1-21*ε)*gap x y ≤ 21*gap a b := by
+  linarith only [tails, bounded_inverse h x y, perturb (bins L x) (bins L y) a b]
+
+/-- Four actual bin integrals distinguish all offsets and second moments
+once the Lipschitz tail bound holds for the pair under comparison. -/
+theorem finite_clock {L ε s t : ℝ} {m n : Moments} (p : Calibration)
+    (h : 1 ≤ L) (e : ε < 1/21) (a b : Jet)
+    (tails : gap (remainder a (bins L (measured p t m)))
+                 (remainder b (bins L (measured p s n))) ≤
+                 ε * gap (measured p t m) (measured p s n)) (eq : a=b) :
+    t=s ∧ m=n := by
+  have g := stable h _ _ a b tails
+  rw [eq,show gap b b=0 by simp [gap],mul_zero] at g
+  apply log_identifiable p
+  apply gap_zero
+  exact nonpos_of_mul_nonpos_right g (by linarith only [e])
+
+#print axioms stable
+#print axioms finite_clock
+end GowdyLogClock

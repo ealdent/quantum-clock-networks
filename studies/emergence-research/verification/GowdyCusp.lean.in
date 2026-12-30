@@ -29,7 +29,7 @@ theorem position_error (hk : 1 ≤ k) (hr : 0 < r) (hs : r ≤ s) (ha : r ≤ a)
 theorem amplitude_bound (hk : 0 < k) (ha : 0 < a) (b : ℝ) :
     rawAmplitude k a b ≤ |b-a|/(4*a) := by
   unfold rawAmplitude
-  refine (div_le_div_of_nonneg_right (Real.abs_sin_le_abs _) (by positivity)).trans_eq ?_
+  refine (div_le_div_of_nonneg_right Real.abs_sin_le_abs (by positivity)).trans_eq ?_
   rw [abs_mul,abs_of_pos hk]
   field_simp
 

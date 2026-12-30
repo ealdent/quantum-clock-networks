@@ -1,0 +1,61 @@
+import GowdyRiccati
+
+noncomputable section
+namespace ADM.Gowdy.ArealClock
+open Filter UV Weyl Physical Inference
+open scoped InnerProductSpace Topology
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 260000
+
+variable {s t k u : ℝ}
+def ratio (f g : ℝ → ℝ) (u : ℝ) := f u/g u
+
+theorem common_gain (f g w : ℝ → ℝ) (h : ∀ z, w z ≠ 0) :
+    ratio (w*f) (w*g) = ratio f g := by
+  funext z
+  exact mul_div_mul_left (f z) (g z) (h z)
+
+def turn (f : ℝ → ℝ) (u : ℝ) := deriv (logRate f) u/logRate f u
+def curvature (f : ℝ → ℝ) (u : ℝ) :=
+  deriv (turn f) u/2-(logRate f u^2+turn f u^2)/4
+
+variable {d : Dial} {m n : Mode k} {c b : ℝ}
+
+theorem rate_ratio (v : clear (d.trace m c) (d.trace n b) u) :
+    logRate (ratio (d.trace m c) (d.trace n b)) u=d.delta m n u := by
+  obtain ⟨l,p⟩ := nonzero_of_trace v.1
+  obtain ⟨r,q⟩ := nonzero_of_trace v.2.1
+  have i : HasDerivAt (ratio (d.trace m c) (d.trace n b)) _ u :=
+    (d.trace_deriv m c u).div (d.trace_deriv n b u) v.2.1
+  rw [logRate,i.deriv]
+  unfold ratio Dial.trace Dial.delta Dial.slope
+  field_simp
+
+theorem turn_eq (h : d.speed u ≠ 0) (v : clear (d.trace m c) (d.trace n b) u) :
+    turn (ratio (d.trace m c) (d.trace n b)) u=d.factor m n u := by
+  obtain ⟨l,p⟩ := nonzero_of_trace v.1
+  obtain ⟨r,q⟩ := nonzero_of_trace v.2.1
+  have j := v.2.2
+  rw [log_rate d m l p,log_rate d n r q] at j
+  have a : d.delta m n u ≠ 0 := sub_ne_zero.mpr j
+  have e : logRate (ratio (d.trace m c) (d.trace n b)) =ᶠ[𝓝 u] d.delta m n :=
+    (clear_near h v).mono fun _ w => rate_ratio w.2
+  rw [turn,e.deriv_eq,(d.delta_deriv m n h p q).deriv,e.eq_of_nhds,mul_div_cancel_left₀ _ a]
+
+theorem curvature_eq (ha : Differentiable ℝ d.accel) (h : d.speed u ≠ 0)
+    (v : clear (d.trace m c) (d.trace n b) u) :
+    curvature (ratio (d.trace m c) (d.trace n b)) u=d.potential k u := by
+  have e : turn (ratio (d.trace m c) (d.trace n b)) =ᶠ[𝓝 u] d.factor m n :=
+    (clear_near h v).mono fun _ w => turn_eq w.1 w.2
+  rw [curvature,e.deriv_eq,(d.factor_deriv m n ha h (nonzero_of_trace v.1).2
+    (nonzero_of_trace v.2.1).2).deriv,e.eq_of_nhds,rate_ratio v]
+  ring
+
+theorem observed (ha : Differentiable ℝ d.accel) (h : d.speed u ≠ 0)
+    (v : clear (d.trace m c) (d.trace n b) u) :
+    curvature (ratio (d.trace m c) (d.trace n b)) =ᶠ[𝓝 u] d.potential k :=
+  (clear_near h v).mono fun _ w => curvature_eq ha w.1 w.2
+
+#print axioms common_gain
+#print axioms observed
+end ADM.Gowdy.ArealClock

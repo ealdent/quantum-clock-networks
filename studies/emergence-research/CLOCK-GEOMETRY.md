@@ -98,3 +98,23 @@ $$
 $$
 follow from (5), $\dot r=r(n-r)$ and $\dot K=2nK$. The real cube root fixes the sign. Use $t=\sqrt K/(k|r|)$ and $v=tr$. Equation (6) strengthens sufficiency. It makes no claim of an optimal derivative order.
 
+
+## 6. Two harmonics with varying gain inside the integral
+
+There is a useful extension when the integrand is measured with a nonzero varying gain. Assume smooth data and the same real rank test. The two gains may differ. In each harmonic the unknown scalar function multiplies $Y=F'$, **inside** the integral defining $F$. Multiplying the already integrated distance by a function of the endpoints is a different model.
+
+For $Y'''=aY''+bY'+cY$ compute
+$$
+ P=a'-a^2/3-b,\qquad
+ J=-a''/6+aa'/3-2a^3/27-ab/3+b'/2-c .
+$$
+To see the cancellation, set $Y=\exp(\int a/3)\,Z$. The normalized equation is $Z'''+P Z'+(J+P'/2)Z=0$. A multiplier $g$ on $Y$ changes $a$ to $a+3g'/g$. The normalized vector changes only by a constant, so $P,J$ are the same. This is the usual reduction of a linear differential equation. The projective invariant has classical precedents, see [Doubrov](https://arxiv.org/abs/math/0702251).
+
+Substituting (5) and using $r'=r(n-r)$ and $K'=2nK$ gives
+$$
+ P_k=4K+2n'-n^2-r^2/3,\qquad
+ J_k=16r^3/27-8Kr/3 .
+$$
+Consequently two frequencies recover $v^2=(P_k-P_l)/[4(k^2-l^2)]$ and $r=-3(J_k-J_l)/[2(P_k-P_l)]$. The same date and direction formulas apply. This is a written derivation for smooth curves. The relevant [Lean-checked gain cancellation for pulses](PULSE.md) uses a different second-order equation and a different measurement.
+
+[Other gravitational clocks](README.md) · [Verification scope](VERIFICATION.md)

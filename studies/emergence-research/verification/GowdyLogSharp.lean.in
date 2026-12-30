@@ -1,0 +1,52 @@
+import GowdyLogRead
+import Mathlib.Tactic.FieldSimp
+
+noncomputable section
+namespace GowdyLogClock
+open Real
+set_option maxHeartbeats 1400000
+
+/-- A shear of the two Bessel coefficients. -/
+def shear (m : Moments) (q : ℝ) : Moments where
+  a := m.a-2*q*m.b+q^2*m.c
+  b := m.b-q*m.c
+  c := m.c
+  pos := m.pos
+  det := by linarith only [m.det]
+
+theorem determinant_preserved (m : Moments) (q : ℝ) :
+    (shear m q).a*(shear m q).c-(shear m q).b^2=m.a*m.c-m.b^2 := by
+  simp only [shear]
+  ring
+
+def three (x : Jet) : ℝ × ℝ × ℝ := (x.z, x.d, x.e)
+
+theorem first_three (p : Calibration) (m : Moments) (t q : ℝ) :
+    three (measured p (t+π*q/2) (shear m q))=three (measured p t m) := by
+  simp only [three,measured,gain,shift,blur,data,initial,shear]
+  ext <;> ring
+
+theorem any_other_area (p : Calibration) (m : Moments) (t s : ℝ) (h : s ≠ t) :
+    ∃ n, n.a*n.c-n.b^2=m.a*m.c-m.b^2 ∧
+    three (measured p s n)=three (measured p t m) ∧
+    (measured p s n).f ≠ (measured p t m).f := by
+  let q := 2*(s-t)/π
+  have e : t+π*q/2=s := by unfold q; field_simp; ring
+  have j := first_three p m t q
+  rw [e] at j
+  refine ⟨shear m q,determinant_preserved m q,j,?_⟩
+  intro w
+  apply h
+  suffices measured p s (shear m q) = measured p t m from (log_identifiable p this).1
+  generalize measured p s (shear m q) = a at j w ⊢
+  generalize measured p t m = b at j w ⊢
+  cases a
+  cases b
+  simp only [three,Prod.mk.injEq] at j
+  simp only at w
+  obtain ⟨rfl,rfl,rfl⟩ := j
+  cases w
+  rfl
+
+#print axioms any_other_area
+end GowdyLogClock

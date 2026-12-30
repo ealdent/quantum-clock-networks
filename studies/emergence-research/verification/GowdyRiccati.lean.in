@@ -1,0 +1,67 @@
+import GowdyReconstruction
+
+noncomputable section
+namespace ADM.Gowdy.ArealClock
+open Filter UV Weyl Physical Inference
+open scoped InnerProductSpace Topology
+set_option maxHeartbeats 1400000
+set_option synthInstance.maxHeartbeats 260000
+
+variable {s t k u : ℝ}
+namespace Dial
+variable (d : Dial)
+
+def expansion (u : ℝ) := d.speed u/d.date u
+def acceleration (u : ℝ) := d.accel u/d.speed u
+def slope (m : Mode k) (u : ℝ) := d.velocity m u/d.track m u
+
+theorem expansion_deriv (p : d.speed u ≠ 0) :
+    HasDerivAt d.expansion (d.expansion u*d.drag u) u := by
+  have h := d.pos u
+  have f : HasDerivAt d.date (d.speed u) u := d.dt u
+  convert (d.dv u).div f h.ne' using 1
+  unfold expansion drag
+  field_simp
+
+theorem acceleration_deriv (h : Differentiable ℝ d.accel) (p : d.speed u ≠ 0) :
+    HasDerivAt d.acceleration (deriv d.acceleration u) u :=
+  ((h u).div (d.dv u).differentiableAt p).hasDerivAt
+
+theorem drag_deriv (h : Differentiable ℝ d.accel) (p : d.speed u ≠ 0) :
+    HasDerivAt d.drag (deriv d.acceleration u-d.expansion u*d.drag u) u :=
+  (d.acceleration_deriv h p).sub (d.expansion_deriv p)
+
+theorem riccati (m : Mode k) (p : d.speed u ≠ 0) (q : d.track m u ≠ 0) :
+    HasDerivAt (d.slope m)
+      (d.drag u*d.slope m u-d.stiffness k u-d.slope m u^2) u := by
+  convert (d.velocity_deriv m p).div (d.track_deriv m u) q using 1
+  unfold slope
+  field_simp
+
+def delta (m n : Mode k) (u : ℝ) := d.slope m u-d.slope n u
+def factor (m n : Mode k) (u : ℝ) := d.drag u-d.slope m u-d.slope n u
+
+theorem delta_deriv (m n : Mode k) (p : d.speed u ≠ 0)
+    (x : d.track m u ≠ 0) (y : d.track n u ≠ 0) :
+    HasDerivAt (d.delta m n) (d.delta m n u*d.factor m n u) u := by
+  convert (d.riccati m p x).sub (d.riccati n p y) using 1
+  unfold delta factor
+  ring
+
+def potential (k u : ℝ) := d.stiffness k u + deriv d.acceleration u/2 -
+  d.acceleration u^2/4+d.expansion u^2/4
+
+theorem factor_deriv (m n : Mode k) (h : Differentiable ℝ d.accel) (p : d.speed u ≠ 0)
+    (x : d.track m u ≠ 0) (y : d.track n u ≠ 0) :
+    HasDerivAt (d.factor m n)
+      (2*d.potential k u+(d.delta m n u^2+d.factor m n u^2)/2) u := by
+  convert ((d.drag_deriv h p).sub (d.riccati m p x)).sub (d.riccati n p y) using 1
+  unfold potential factor delta
+  rw [show d.drag u=d.acceleration u-d.expansion u from rfl]
+  ring
+
+end Dial
+
+#print axioms Dial.riccati
+#print axioms Dial.factor_deriv
+end ADM.Gowdy.ArealClock

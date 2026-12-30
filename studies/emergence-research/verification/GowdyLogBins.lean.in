@@ -1,0 +1,80 @@
+import GowdyLogSharp
+import Mathlib.Tactic.FieldSimp
+
+noncomputable section
+namespace GowdyLogClock
+open Real
+set_option maxHeartbeats 1400000
+
+/-- Instrument constants for the integrable remainder, without any differencing. -/
+def window (variance skew gamma zeta3 : ℝ) : Calibration where
+  scale := 2/π^2
+  nonzero := by positivity
+  delay := Real.log 2 - gamma
+  second := π^2/4+variance
+  third := zeta3+skew
+
+/-- Input is (2p₂,-p₁,2p₀,6R). Output is the idealized vector of
+integrals in four consecutive bins centered at 0,-L,-2L,-3L.
+The first bin is assigned the full integral of the remainder. -/
+def bins (L : ℝ) (x : Jet) : Jet :=
+  ⟨L*x.e/4+L^2*x.d/8+L^3*x.z/48+x.f/6,
+   L*x.e/2+L^2*x.d+13*L^3*x.z/24,
+   L*x.e/2+2*L^2*x.d+49*L^3*x.z/24,
+   L*x.e/2+3*L^2*x.d+109*L^3*x.z/24⟩
+
+def invert (L : ℝ) (y : Jet) : Jet :=
+  ⟨(y.d-2*y.e+y.f)/L^3,(-5*y.d+8*y.e-3*y.f)/(2*L^2),
+   (71*y.d-70*y.e+23*y.f)/(12*L),6*y.z-57*y.d/8+6*y.e-15*y.f/8⟩
+
+theorem exact_bins (L : ℝ) (h : 0 < L) (x : Jet) : invert L (bins L x)=x := by
+  cases x
+  unfold bins invert
+  congr 1 <;> field_simp <;> ring
+
+def gap (x y : Jet) :=
+  max (max |x.z-y.z| |x.d-y.d|) (max |x.e-y.e| |x.f-y.f|)
+
+theorem gap_nonneg (x y : Jet) : 0 ≤ gap x y :=
+  (abs_nonneg _).trans ((le_max_left _ _).trans (le_max_left _ _))
+
+theorem gap_zero (x y : Jet) (h : gap x y ≤ 0) : x=y := by
+  cases x
+  cases y
+  simp only [gap,max_le_iff,abs_nonpos_iff,sub_eq_zero] at h
+  obtain ⟨⟨rfl,rfl⟩,rfl,rfl⟩ := h
+  rfl
+
+theorem bounded_inverse {L : ℝ} (h : 1 ≤ L) (x y : Jet) :
+    gap x y ≤ 21*gap (bins L x) (bins L y) := by
+  set D := gap (bins L x) (bins L y)
+  have H : 0 ≤ D := gap_nonneg _ _
+  have k : gap (bins L x) (bins L y) ≤ D := le_rfl
+  simp only [gap,max_le_iff,abs_le,bins] at k
+  obtain ⟨⟨ht,hu⟩,hv,hw⟩ := k
+  simp only [gap,max_le_iff]
+  refine ⟨⟨?_,?_⟩,?_,?_⟩
+  · have a : |L^3*(x.z-y.z)| ≤ 4*D := by
+      apply abs_le.mpr
+      constructor <;> linarith only [hu,hv,hw,H]
+    rw [abs_mul,abs_of_nonneg (by positivity : 0 ≤ L^3)] at a
+    have b : 1 ≤ L^3 := one_le_pow₀ h
+    exact (le_mul_of_one_le_left (abs_nonneg _) b).trans (a.trans (by linarith only [H]))
+  · have a : |L^2*(x.d-y.d)| ≤ 8*D := by
+      apply abs_le.mpr
+      constructor <;> linarith only [hu,hv,hw,H]
+    rw [abs_mul,abs_of_nonneg (by positivity : 0 ≤ L^2)] at a
+    have b : 1 ≤ L^2 := one_le_pow₀ h
+    exact (le_mul_of_one_le_left (abs_nonneg _) b).trans (a.trans (by linarith only [H]))
+  · have a : |L^1*(x.e-y.e)| ≤ 14*D := by
+      apply abs_le.mpr
+      constructor <;> linarith only [hu,hv,hw,H]
+    rw [abs_mul,abs_of_nonneg (by positivity : 0 ≤ L^1)] at a
+    have b : 1 ≤ L^1 := one_le_pow₀ h
+    exact (le_mul_of_one_le_left (abs_nonneg _) b).trans (a.trans (by linarith only [H]))
+  · apply abs_le.mpr
+    constructor <;> linarith only [ht,hu,hv,hw,H]
+
+#print axioms exact_bins
+#print axioms bounded_inverse
+end GowdyLogClock

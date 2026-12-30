@@ -15,7 +15,7 @@ open Operator Physical Finset
 def reading (N : ℕ) (low full : ℝ) := Real.sqrt (low/(64*N*full^2))
 
 def coarse (s t : ℝ) (x : test) (N : ℕ) :=
-  reading N ‖gammaFluct s t N x‖^2 (1/(32*Real.pi*t^2))
+  reading N (‖gammaFluct s t N x‖^2) (1/(32*Real.pi*t^2))
 
 theorem reading_cancels (n : ℕ) (low full : ℝ) {d : ℝ} (hd : d ≠ 0) :
     reading n (low/d^2) (full/|d|) = reading n low full := by
