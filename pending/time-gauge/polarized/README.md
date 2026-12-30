@@ -254,6 +254,18 @@ The last line is the surprising one. The state on the right does not depend on t
 
 > **All words of operators are bounded** ([Held](Held.lean) `held`). Take any number $n$ of operators that take waves away, at any points with real part at least one. Applied to $E_N$ they give at most a constant times the length of $E_N$. The constant depends on $n$ and on the largest allowed ratio $N/a$, and on nothing else, if $a$ is large enough.
 
+From these rows one gets a state with a definite geometry. Take $\alpha,\nu>0$ and a scale $c$, put $a=c\,\alpha$, and add up the normalized $E_N$ for the $\lceil\sqrt c\,\rceil$ numbers $N$ after $\nu c$. Call the sum $S_c$. Write $\beta=\alpha+2\nu$ and $\Delta=\sqrt{\beta^2-\alpha^2}$.
+
+> **At large scales the geometry of this state is sharp** ([Turns](Turns.lean) `turned_solid`). In the limit of large $c$ every operator $T_-^{ab}(ic\tau+\rho)$ only multiplies $S_c$ by a number, up to a rest that is small compared with $S_c$.
+
+> **The metric on the axis** ([Twisted](Twisted.lean) `shaped_tones`, `shape_det`). From these numbers one gets
+>
+> $$M(\tau)=\frac{1}{\sqrt{(\alpha^2+\tau^2)(\beta^2+\tau^2)}}\begin{pmatrix}\beta^2+\tau^2+\beta\Delta&\tau\Delta\\ \tau\Delta&\beta^2+\tau^2-\beta\Delta\end{pmatrix},\qquad\det M=1.$$
+
+> **The directions turn** (`shape_axes`, `shape_apart`). The direction in which lengths are stretched most has the angle $\psi$ with $\tan2\psi=\tau/\beta$. It turns by a right angle in all while the wave passes. The matrices $M(\tau)$ and $M(\tau')$ commute only for $\tau=\tau'$. So no choice of directions makes this a wave with one polarization.
+
+> **Products of lengths at events are sharp in this state** (`twisted_events`), for any events away from the axis, any trials and any order.
+
 ## Light
 
 > **At large distances the limit set by light comes back** ([Glow](Glow.lean) `dark`, `bright`; [Arcs](Arcs.lean) `arc_square`). Take two events at the distances $\rho_1$ and $\rho_2$ from the axis, both behind a haze $\varepsilon>\tfrac12$. Let $C$ be the mean value in empty space of the commutator of the geometry at both. If no light can go from one to the other, that is if $m=|\tau_1-\tau_2|+\rho_2<\rho_1$, then
@@ -298,7 +310,7 @@ The geometry also cannot be cut into a past and a future in this way. No sum of 
 - **The rules are an input.** They belong to Korotkin and Samtleben. That their classical limit is general relativity is their result. The script [check.py](check.py) tests it to first order. Other quantum theories with the same classical limit are not excluded.
 - **Which recipes.** The theorems hold for sums of products of $M$ with weights that can be integrated. For weak waves the geometry at an event has this form. For strong ones it depends on $M$ between $\tau-\rho$ and $\tau+\rho$ in a more complicated way. That each order of an expansion in the strength of the waves has weights of this kind is not shown here. A sum with infinitely many terms is covered only if the weights fall fast enough. Functions of $M$ that are no such sums, for example a logarithm, are not covered. Whether one of them belongs to a stretch of time is open.
 - **States from empty space.** For products at several instants the positive results behind a haze are about what the recipe and its adjoint make out of empty space. That there is an operator on many states is proved for averages of $M$ only.
-- **Which curved spacetimes.** The theorems are about waves of the kind $T_+^{11}$. They give a spacetime with one polarization, in which $M^{11}$ is at least one. That states with a twist at large scales come out sharply is open.
+- **Which curved spacetimes.** Most theorems are about waves of the kind $T_+^{11}$. They give a spacetime with one polarization, in which $M^{11}$ is at least one. For states with a twist at large scales the geometry on the axis is sharp and known in closed form for one family with two parameters. Which other geometries can be reached is open.
 - **Which quantities are sharp in it.** This is proved for products whose entries stand between fixed dampings, with any weights that can be integrated, and for averages of $M^{11}$ and $M^{12}$ without damping and with smooth weights. Products without a damping between the entries are open.
 - **The order of the limits.** For the rate of clocks away from the axis the scale $c$ goes to infinity first, for each number of rows, and the number of rows goes to infinity afterwards. That there is one observable which is $e^{\gamma}$, and that the two limits can change places, is not shown. For both polarizations the limit of the determinants is checked for one example only. It is known as a theorem of Widom, but it is not proved here.
 - **The number one half belongs to this haze.** Behind a haze with the form of a bell curve every width works. The price is a spread that grows like the exponential of $1/(4\varepsilon^2)$ for thin ones. What does not depend on the form is that sharp ends never work. For recipes with more than one instant the case $\varepsilon=\tfrac12$ is not decided.
@@ -388,6 +400,8 @@ The tools are standard: the products of tables of overlaps (Schur), and overlaps
 | [Curvature.lean](Curvature.lean), [Delivered.lean](Delivered.lean) | The Ricci tensor of the metric from its definition, and the results on the many-wave states in one theorem. Fifteen, four. |
 | [Circular.lean](Circular.lean), [Evenly.lean](Evenly.lean), [Spin.lean](Spin.lean) | Waves that turn, the exact action on a row of them, and the charge that counts them. Fourteen, sixteen, twenty-six. |
 | [Pulled.lean](Pulled.lean), [Held.lean](Held.lean) | A far wave is pulled through a word of operators, and the bound on all words. Eleven, twenty-two. |
+| [Roots.lean](Roots.lean), [Swell.lean](Swell.lean) | The numbers of a row far away as square roots, and what a damping does to a row. Fourteen, nineteen. |
+| [Turns.lean](Turns.lean), [Twisted.lean](Twisted.lean) | The state with both polarizations, its numbers at large scales, and its metric in closed form. Thirty-four, twenty. |
 | [Arcs.lean](Arcs.lean), [Glow.lean](Glow.lean) | The average of a pole over a ring, and light at large distances. Nine, fifteen. |
 | [check.py](check.py) | The rules and the results for many states in exact arithmetic, and the state of negative length for the formula as printed. |
 | [axis.py](axis.py) | What the matrix means: Einstein's equations around the axis for waves with both polarizations, in exact arithmetic. |
