@@ -1622,6 +1622,11 @@ EXPECTED = {
     "gravity/NormalForce.lean": 4,
     "gravity/NormalTrace.lean": 3,
     "gravity/NormalThree.lean": 4,
+    "gravity/NormalWeakPair.lean": 8,
+    "gravity/NormalWeakSequence.lean": 12,
+    "gravity/NormalWeakLaw.lean": 4,
+    "gravity/NormalWeakMetric.lean": 9,
+    "gravity/NormalWeakGraph.lean": 7,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -3149,6 +3154,11 @@ IMPORTS = {
     "gravity/NormalForce.lean": ("gravity/NormalVirial.lean",),
     "gravity/NormalTrace.lean": ("gravity/NormalForce.lean",),
     "gravity/NormalThree.lean": ("gravity/NormalTrace.lean",),
+    "gravity/NormalWeakPair.lean": ("gravity/NormalPure.lean",),
+    "gravity/NormalWeakSequence.lean": ("gravity/NormalWeakPair.lean",),
+    "gravity/NormalWeakLaw.lean": ("gravity/NormalWeakSequence.lean",),
+    "gravity/NormalWeakMetric.lean": ("gravity/NormalWeakLaw.lean",),
+    "gravity/NormalWeakGraph.lean": ("gravity/NormalWeakMetric.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
