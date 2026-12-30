@@ -96,7 +96,7 @@ private theorem moment_integrable (i : Fin 3) (f : R) (x : Point) :
   (continuous_id.smul ((smooth f).continuous.comp (by fun_prop))).intervalIntegrable 0 L
 
 /-- First moments preserve periodicity in all three directions. -/
-private def firstMoment (i : Fin 3) : R →ₗ[ℝ] R where
+def firstMoment (i : Fin 3) : R →ₗ[ℝ] R where
   toFun f := ⟨moment i (fun x => eval x f), moment_smooth i (smooth f), by
     intro j x
     unfold moment
@@ -116,7 +116,7 @@ private def firstMoment (i : Fin 3) : R →ₗ[ℝ] R where
     change moment i (fun y => eval y (r • f)) x = r • moment i (fun y => eval y f) x
     simp only [moment, map_smul, smul_comm _ r, intervalIntegral.integral_smul]
 
-private theorem d_firstMoment (i j : Fin 3) (f : R) :
+theorem d_firstMoment (i j : Fin 3) (f : R) :
     chart.d j (firstMoment i f) = firstMoment i (chart.d j f) := by
   apply eval_ext
   intro x
@@ -133,8 +133,8 @@ private theorem d_firstMoment (i j : Fin 3) (f : R) :
 
 /-- The derivative of t f' - f is t f''. Both f and f' are periodic,
 so the boundary term is precisely the period times f' at the basepoint. -/
-private theorem firstMoment_second (i : Fin 3) (f : R) :
-    firstMoment i (chart.d i (chart.d i f)) = L • chart.d i f := by
+theorem firstMoment_second (i : Fin 3) (f : R) :
+    firstMoment i (chart.d i (chart.d i f)) = (2 * Real.pi) • chart.d i f := by
   apply eval_ext
   intro x
   let F (t : ℝ) := t * eval (x + t • axis i) (chart.d i f) - eval (x + t • axis i) f
@@ -211,7 +211,7 @@ private theorem d_reduced (E : chart.Flux) (j k : Fin 3) :
   · exact d_project _ _ _
 
 /-- If all coordinate derivatives vanish, the function equals its mean. -/
-private theorem scalar_of_d_zero (f : R) (h : ∀ i, chart.d i f = 0) :
+theorem scalar_of_d_zero (f : R) (h : ∀ i, chart.d i f = 0) :
     f = algebraMap ℝ R (avg f) := by
   have hd (x : Point) : fderiv ℝ (fun y => eval y f) x = 0 := by
     apply ContinuousLinearMap.ext
