@@ -3027,6 +3027,21 @@ EXPECTED = {
     "gravity/TorusFormLogWeight.lean": 3,
     "gravity/TorusFormPolar.lean": 3,
     "gravity/TorusForm.lean": 6,
+    "gravity/TorusMixData.lean": 3,
+    "gravity/TorusMixPolar.lean": 5,
+    "gravity/TorusMixRays.lean": 2,
+    "gravity/TorusMixChannel.lean": 1,
+    "gravity/TorusMixUnit.lean": 4,
+    "gravity/TorusMixSupport.lean": 3,
+    "gravity/TorusMixCompatibility.lean": 3,
+    "gravity/TorusMixModes.lean": 5,
+    "gravity/TorusMixRate.lean": 4,
+    "gravity/TorusMixTriangle.lean": 3,
+    "gravity/TorusMixExperiment.lean": 2,
+    "gravity/TorusMixGeneral.lean": 3,
+    "gravity/TorusMixSeparation.lean": 3,
+    "gravity/TorusMixRadial.lean": 2,
+    "gravity/TorusMix.lean": 3,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -5950,6 +5965,21 @@ IMPORTS = {
     "gravity/TorusFormLogWeight.lean": ("gravity/TorusFormPower.lean",),
     "gravity/TorusFormPolar.lean": ("gravity/TorusFormFinite.lean",),
     "gravity/TorusForm.lean": ("gravity/TorusFormLogWeight.lean", "gravity/TorusFormPolar.lean"),
+    "gravity/TorusMixData.lean": ("gravity/TorusResponse.lean", "gravity/ScaleTTWaveValue.lean", "gravity/LatticeCompatibility.lean"),
+    "gravity/TorusMixPolar.lean": ("gravity/TorusMixData.lean", "gravity/EinsteinCollinearCatalog.lean"),
+    "gravity/TorusMixRays.lean": ("gravity/TorusMixPolar.lean",),
+    "gravity/TorusMixChannel.lean": ("gravity/TorusMixRays.lean",),
+    "gravity/TorusMixUnit.lean": ("gravity/TorusMixChannel.lean",),
+    "gravity/TorusMixSupport.lean": ("gravity/TorusMixData.lean",),
+    "gravity/TorusMixCompatibility.lean": ("gravity/TorusMixData.lean",),
+    "gravity/TorusMixModes.lean": ("gravity/TorusMixUnit.lean", "gravity/TorusMixSupport.lean", "gravity/TorusMixCompatibility.lean"),
+    "gravity/TorusMixRate.lean": ("gravity/TorusMixSupport.lean",),
+    "gravity/TorusMixTriangle.lean": ("gravity/TorusMixCompatibility.lean", "gravity/TorusMixRate.lean"),
+    "gravity/TorusMixExperiment.lean": ("gravity/TorusMixTriangle.lean",),
+    "gravity/TorusMixGeneral.lean": ("gravity/TorusMixModes.lean", "gravity/TorusMixExperiment.lean"),
+    "gravity/TorusMixSeparation.lean": ("gravity/TorusMixGeneral.lean", "gravity/LatticeQuotientGeometry.lean"),
+    "gravity/TorusMixRadial.lean": ("gravity/TorusMixExperiment.lean", "gravity/EinsteinLoopSites.lean"),
+    "gravity/TorusMix.lean": ("gravity/TorusMixSeparation.lean", "gravity/TorusMixRadial.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
