@@ -100,7 +100,7 @@ So the angle that is missing is never the full angle, in any state.
 
 A state of a universe with nothing but gravity in it, in which nothing changes, contains time and the law of motion, also if the waves act on each other. Before, this study had it only for waves that do not. One could think that this was the reason, because free waves are clocks that do not disturb each other. It is not the reason.
 
-Two things have to be kept apart. The time $\tau$ is what the questions tell. It is the same for all of them and it has sharp values in the sense of the theorem. The time that a watch on the axis shows is a property of the geometry, and like all of the geometry it has no sharp value. In empty space the square of its rate is one on average, and not exactly. In other states the average is another one, and it changes when a wave passes.
+Two things have to be kept apart. The time $\tau$ is what the questions tell. It is the same for all of them and it has sharp values in the sense of the theorem. The time that a watch on the axis shows is a property of the geometry, and like all of the geometry it has no sharp value. In empty space the square of its rate is one on average, and not exactly. When a wave passes, the average changes, too.
 
 ## Limits
 
