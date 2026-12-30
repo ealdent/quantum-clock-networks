@@ -80,6 +80,10 @@ Without quantum theory there would be $x$ in the place of $x-1$ and $x+1$.
 
 > **A watch has no sharp rate, not even in empty space** ([Watch](Watch.lean) `runs`, `even`, `restless`, `uneven`). The mean of the square of its rate is positive in every state of the set. In empty space it is one at all times. But averaged over a bell curve it is not sharp there: the mean of its square is larger than the square of its mean. The same holds for all entries of $M$.
 
+## No sharp events
+
+> **No average with sharp ends is an operator** ([Cuts](Cuts.lean) `no_sharp_ends`; [Torn](Torn.lean) `torn`; [Unowned](Unowned.lean) `no_closed`, `no_operator`). Average an entry of $M$ over time with a weight that vanishes on some stretch of time. Applied to empty space the result is not a state, unless the weight is zero. If the weight is positive, the averages of the rate of the watch have mean values in all states of the set, but these are the mean values of no operator, and there is no closed square root of them. This stays true if one asks only about states whose high energies are damped as much as one likes.
+
 ## The waves act on each other
 
 > **Two waves of the same kind can be made in either order** ([Interact](Interact.lean) `alike`). **A wave of the first and one of the second polarization cannot** (`act`, `price`). The two results differ for all widths and all instants, even if the waves pass the axis at times that are far apart.
@@ -158,5 +162,8 @@ The tools are standard: the products of tables of overlaps (Schur), and overlaps
 | [Window.lean](Window.lean), [Meek.lean](Meek.lean), [Observe.lean](Observe.lean), [Averages.lean](Averages.lean) | Bell curves, and the averages as operators. Seven, eight, nine, fourteen. |
 | [Watch.lean](Watch.lean) | A watch on the axis. Nine. |
 | [Deficit.lean](Deficit.lean) | The energy far away. Seven. |
+| [Ends.lean](Ends.lean), [Blur.lean](Blur.lean), [Lone.lean](Lone.lean) | Averages with sharp ends: the functions of a complex point that belong to them, a general statement about families with a pole, and states with one wave at any point. Thirteen, ten, nineteen. |
+| [Cuts.lean](Cuts.lean), [Torn.lean](Torn.lean), [Unowned.lean](Unowned.lean) | No average of the geometry with sharp ends is an operator. Five, thirty-one, two. |
+| [Rim.lean](Rim.lean) | The weight that belongs to an event at a distance from the axis. Eight. |
 | [check.py](check.py) | The rules and the results for many states in exact arithmetic, and the state of negative length for the formula as printed. |
 | [axis.py](axis.py) | What the matrix means: Einstein's equations around the axis for waves with both polarizations, in exact arithmetic. |
