@@ -6235,6 +6235,168 @@ Lean --trust=0 -DwarningAsError=true
 'Began.set' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Began.Parts.time' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+[direction/Growing.lean]
+'Growing.clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growing.always' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growing.still' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growing.any_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growing.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Growing.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direction/Comeback.lean]
+'Comeback.again' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comeback.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comeback.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comeback.never' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comeback.no_lasting' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direction/Howmany.lean]
+'Howmany.is_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Howmany.share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Howmany.most' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Howmany.entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Howmany.endless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Howmany.tell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Howmany.told' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direction/Manytimes.lean]
+'Manytimes.even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Manytimes.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Manytimes.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Manytimes.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Manytimes.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Manytimes.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direction/Janus.lean]
+'Janus.reversed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Janus.two_ways' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Janus.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Janus.neither' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Janus.allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Janus.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direction/Costly.lean]
+'Costly.sinh_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Costly.cosh_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Costly.one_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Costly.all_clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Costly.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Costly.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direction/Likely.lean]
+'Likely.squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Likely.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Likely.both_ways' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Likely.rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Likely.records' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direction/Blank.lean]
+'Blank.found' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blank.weigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blank.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blank.only' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direction/Unending.lean]
+'Unending.go_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unending.cut_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unending.ask_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unending.shown' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unending.fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unending.grows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Unending.really' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direction/Toy.lean]
+'Toy.upto_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toy.label_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toy.act_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toy.quantity_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toy.points_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toy.step_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toy.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toy.unchanging' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toy.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toy.root_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toy.written' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toy.moment_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toy.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toy.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toy.everything' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toy.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[holes/Ownclock.lean]
+'Ownclock.phase_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ownclock.phase_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ownclock.phase_undo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ownclock.move_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ownclock.move_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ownclock.unchanging' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ownclock.others' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ownclock.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ownclock.moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ownclock.pace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ownclock.respects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ownclock.open_' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[holes/Rulebook.lean]
+'Rulebook.only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rulebook.heat' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[holes/Disk.lean]
+'Disk.is_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk.fades' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Disk.unlimited' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[holes/Twins.lean]
+'Twins.Z_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twins.weight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twins.weight_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twins.own_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twins.unchanging' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twins.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twins.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twins.told' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twins.has' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twins.one_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Twins.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direction/Redundant.lean]
+'Redundant.hands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Redundant.unseen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Redundant.parted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Redundant.same_answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Redundant.undecided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Redundant.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direction/Dimmer.lean]
+'Dimmer.share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimmer.fades' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimmer.unequal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimmer.c_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimmer.c_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimmer.whole_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimmer.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimmer.c_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimmer.tie_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimmer.energy_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimmer.energy_is' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimmer.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimmer.proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimmer.tied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimmer.still' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimmer.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimmer.record_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimmer.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dimmer.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+[direction/Payment.lean]
+'Payment.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Payment.places' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Payment.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Payment.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Payment.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Payment.chance' depends on axioms: [propext, Classical.choice, Quot.sound]
+
 [gauge/check.py]
 one-tick laws on three readings: 46656 pairs, 18144 related by a frame, always exactly the pairs with conjugate loop products
 laws with trivial loop product carried to the law that does nothing: 36
@@ -6536,6 +6698,20 @@ all checks passed
 3, 4: a move of one quantum always changes the energy of gravity
 5: clocks that are set alike, and the parts with a fixed energy
 PASS
+
+[direction/check.py]
+1: gains and losses cancel
+2: the moments share at least this much
+3: few places where the clocks agree
+4: many states do not fit into few
+5: a small universe with everything
+6: an outside time changes no answer inside
+
+[holes/check.py]
+1: a pair does not change
+2: a time must respect the weights
+3: one side alone shows no time
+4: the number of moments of a black hole
 
 [field/numerics.py]
 A. the closed expression
@@ -7100,4 +7276,16 @@ all checks passed
 5: strength of the exchange over the spread by gravity, and agreement in the lowest state: 0 0.050, 0.25 0.056, 0.5 0.063, 1 0.086, 2 0.159, 4 0.260, 8 0.293, 16 0.299, 32 0.300
 PASS
 
-PASS: 580 Lean files, 5074 standard-only axiom reports, 27 exact calculation scripts, 23 floating-point scripts.
+[direction/numerics.py]
+1: after the time 7584 the whole is 0.993 of what it was
+2: before the beginning is like after it
+3: 12 moments up to the time 19.2, largest overlap 0.0166, bound 0.0568, most that can be told apart 306
+4: the bound on what can be told apart is reached
+
+[holes/numerics.py]
+1: the smooth formula holds at early times
+2: late average 0.02751, Z(2b)/Z(b)^2 = 0.02694, smooth formula 4.0e-11
+3: own time = outside time times temperature
+4: speed of the own time 1.855, at most 329 moments can be told apart
+
+PASS: 597 Lean files, 5202 standard-only axiom reports, 29 exact calculation scripts, 25 floating-point scripts.
