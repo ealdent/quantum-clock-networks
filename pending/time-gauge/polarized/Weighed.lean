@@ -215,9 +215,12 @@ theorem value_bounded {K : ℝ} (bd : ∀ a b τ, ‖μ a b τ‖ ≤ K) (ord : 
     rw [this, norm_mul, List.length_cons, pow_succ']
     exact mul_le_mul (s _ _ _) ih (norm_nonneg _) (by positivity)
 
-/-- **At large scales every observable that is built from the metric is sharp.** The state belongs to the scale `c` and has a definite geometry in the sense of `Solid`. A product of `n` metric entries at the instants `c t₁, …, c tₙ` is multiplied by a weight `G` and added up over all instants and all choices of the entries. The weight is any function that can be integrated. Compared with the length of the state, the result differs from a number times the damped state by an amount that goes to zero for large `c`. The number is what the classical geometry gives for the same observable. -/
-theorem weighed (H : Solid S μ) (hr : 1 / 2 < r) (cont : ∀ a b, Continuous (μ a b)) {K : ℝ} (bd : ∀ a b τ, ‖μ a b τ‖ ≤ K) (ord : List (Fin n)) (nd : ord.Nodup) {ν : Measure (Fin n → ℝ)} (free : Loose ν) (G : (Fin n → ℝ) → (Fin n → Bool × Bool) → ℂ) (Gi : ∀ B, Integrable (fun t => G t B) ν) (κ : ℝ) :
-    (fun c => (∫ t, ∑ B, G t B • into (meters hr c (entries ord B t) (S c κ)) ∂ν) - (∫ t, ∑ B, G t B * value μ (entries ord B t) ∂ν) • into (S c (κ + 2 * r * ord.length))) =o[atTop] size S := by
+/-- Instants that depend on a label. Two of them, for the same label or for two labels, agree only by an exception that does not count. -/
+def Free {Ω : Type*} [MeasurableSpace Ω] (ν : Measure Ω) (T : Ω → Fin n → ℝ) : Prop := (∀ᵐ ω ∂ν, Function.Injective (T ω)) ∧ ∀ᵐ ω ∂ν, ∀ᵐ ω' ∂ν, ∀ i j, T ω i ≠ T ω' j
+
+/-- **At large scales every observable that is built from the metric is sharp.** The state belongs to the scale `c` and has a definite geometry in the sense of `Solid`. A product of `n` metric entries at the instants `c t₁, …, c tₙ` is multiplied by a weight `G` and added up over all choices of the entries and over a label `ω`, on which the instants and the weight may depend in any way. The label can be the instants themselves. The weight is any function that can be integrated. Compared with the length of the state, the result differs from a number times the damped state by an amount that goes to zero for large `c`. The number is what the classical geometry gives for the same observable. -/
+theorem weighed {Ω : Type*} [MeasurableSpace Ω] {ν : Measure Ω} {T : Ω → Fin n → ℝ} (Tm : AEStronglyMeasurable T ν) (free : Free ν T) (H : Solid S μ) (hr : 1 / 2 < r) (cont : ∀ a b, Continuous (μ a b)) {K : ℝ} (bd : ∀ a b τ, ‖μ a b τ‖ ≤ K) (ord : List (Fin n)) (nd : ord.Nodup) (G : Ω → (Fin n → Bool × Bool) → ℂ) (Gi : ∀ B, Integrable (fun t => G t B) ν) (κ : ℝ) :
+    (fun c => (∫ t, ∑ B, G t B • into (meters hr c (entries ord B (T t)) (S c κ)) ∂ν) - (∫ t, ∑ B, G t B * value μ (entries ord B (T t)) ∂ν) • into (S c (κ + 2 * r * ord.length))) =o[atTop] size S := by
   have len : ∀ B t, (entries ord B t).length = ord.length := fun B t => List.length_map _
   have K0 : 0 ≤ K := (norm_nonneg _).trans (bd true true 0)
   -- bounds that hold for all instants at once
@@ -225,37 +228,37 @@ theorem weighed (H : Solid S μ) (hr : 1 / 2 < r) (cont : ∀ a b, Continuous (�
   obtain ⟨C', hC'⟩ := (H.tame (κ + 2 * r * ord.length) [] (by simp)).bound
   let V := (2 * K ^ 2) ^ ord.length
   have V0 : 0 ≤ V := by positivity
-  let R : ℝ → (Fin n → Bool × Bool) → (Fin n → ℝ) → Waves := fun c B t => meters hr c (entries ord B t) (S c κ) - value μ (entries ord B t) • S c (κ + 2 * r * ord.length)
-  let W : ℝ → (Fin n → ℝ) → Space := fun c t => ((size S c)⁻¹ : ℂ) • ∑ B, G t B • into (R c B t)
-  let D : (Fin n → ℝ) → ℝ := fun t => ∑ B, ‖G t B‖ * (C B + V * |C'|)
+  let R : ℝ → (Fin n → Bool × Bool) → Ω → Waves := fun c B t => meters hr c (entries ord B (T t)) (S c κ) - value μ (entries ord B (T t)) • S c (κ + 2 * r * ord.length)
+  let W : ℝ → Ω → Space := fun c t => ((size S c)⁻¹ : ℂ) • ∑ B, G t B • into (R c B t)
+  let D : Ω → ℝ := fun t => ∑ B, ‖G t B‖ * (C B + V * |C'|)
   have Rb : ∀ᶠ c in atTop, ∀ B t, ‖into (R c B t)‖ ≤ (C B + V * |C'|) * size S c := by
     filter_upwards [eventually_all.mpr hC, hC', H.there] with c h1 h2 h3 B t
     rw [Real.norm_of_nonneg h3.le] at h1 h2
     rw [into.norm_map, add_mul, mul_assoc]
-    refine (norm_sub_le _ _).trans (add_le_add (h1 B t) ?_)
+    refine (norm_sub_le _ _).trans (add_le_add (h1 B (T t)) ?_)
     rw [norm_smul]
-    exact mul_le_mul (value_bounded bd ord B t) (h2.trans (mul_le_mul_of_nonneg_right (le_abs_self _) h3.le)) (norm_nonneg _) V0
+    exact mul_le_mul (value_bounded bd ord B (T t)) (h2.trans (mul_le_mul_of_nonneg_right (le_abs_self _) h3.le)) (norm_nonneg _) V0
   have f := fades (ν := ν) (W := W) (D := D) (integrable_finset_sum _ fun B _ => (Gi B).norm.mul_const _) (fun c => ?_) ?_ ?_
   · -- the statement in terms of these vectors
-    have Ri : ∀ᶠ c in atTop, ∀ B, Integrable (fun t => G t B • into (meters hr c (entries ord B t) (S c κ))) ν := by
+    have Ri : ∀ᶠ c in atTop, ∀ B, Integrable (fun t => G t B • into (meters hr c (entries ord B (T t)) (S c κ))) ν := by
       filter_upwards [eventually_all.mpr hC] with c h1 B
-      refine ((Gi B).norm.mul_const (C B * ‖size S c‖)).mono' ((Gi B).aestronglyMeasurable.smul (entries_continuous hr ord B c _).aestronglyMeasurable) (Eventually.of_forall fun t => ?_)
+      refine ((Gi B).norm.mul_const (C B * ‖size S c‖)).mono' ((Gi B).aestronglyMeasurable.smul ((entries_continuous hr ord B c _).comp_aestronglyMeasurable Tm)) (Eventually.of_forall fun t => ?_)
       rw [norm_smul, into.norm_map]
-      exact mul_le_mul_of_nonneg_left (h1 B t) (norm_nonneg _)
-    have Vi : ∀ B, Integrable (fun t => G t B * value μ (entries ord B t)) ν := fun B => by
-      refine ((Gi B).norm.mul_const V).mono' ((Gi B).aestronglyMeasurable.mul (value_continuous cont ord B).aestronglyMeasurable) (Eventually.of_forall fun t => ?_)
+      exact mul_le_mul_of_nonneg_left (h1 B (T t)) (norm_nonneg _)
+    have Vi : ∀ B, Integrable (fun t => G t B * value μ (entries ord B (T t))) ν := fun B => by
+      refine ((Gi B).norm.mul_const V).mono' ((Gi B).aestronglyMeasurable.mul ((value_continuous cont ord B).comp_aestronglyMeasurable Tm)) (Eventually.of_forall fun t => ?_)
       rw [norm_mul]
-      exact mul_le_mul_of_nonneg_left (value_bounded bd ord B t) (norm_nonneg _)
+      exact mul_le_mul_of_nonneg_left (value_bounded bd ord B (T t)) (norm_nonneg _)
     have o := (isLittleO_one_iff ℝ).mpr f
     refine IsLittleO.of_norm_left (((o.norm_norm).mul_isBigO (isBigO_refl (size S) atTop)).congr' ?_ (Eventually.of_forall fun c => by simp))
     filter_upwards [Ri, H.there] with c hc pos
     have s0 : (size S c : ℂ) ≠ 0 := by exact_mod_cast pos.ne'
-    have e1 : ∀ t, ∑ B, G t B • into (R c B t) = ∑ B, G t B • into (meters hr c (entries ord B t) (S c κ)) - (∑ B, G t B * value μ (entries ord B t)) • into (S c (κ + 2 * r * ord.length)) := fun t => by
+    have e1 : ∀ t, ∑ B, G t B • into (R c B t) = ∑ B, G t B • into (meters hr c (entries ord B (T t)) (S c κ)) - (∑ B, G t B * value μ (entries ord B (T t))) • into (S c (κ + 2 * r * ord.length)) := fun t => by
       rw [Finset.sum_smul, ← Finset.sum_sub_distrib]
       refine Finset.sum_congr rfl fun B _ => ?_
       simp only [R]
       rw [map_sub, map_smul, smul_sub, smul_smul]
-    have e2 : ∫ t, W c t ∂ν = ((size S c)⁻¹ : ℂ) • ((∫ t, ∑ B, G t B • into (meters hr c (entries ord B t) (S c κ)) ∂ν) - (∫ t, ∑ B, G t B * value μ (entries ord B t) ∂ν) • into (S c (κ + 2 * r * ord.length))) := by
+    have e2 : ∫ t, W c t ∂ν = ((size S c)⁻¹ : ℂ) • ((∫ t, ∑ B, G t B • into (meters hr c (entries ord B (T t)) (S c κ)) ∂ν) - (∫ t, ∑ B, G t B * value μ (entries ord B (T t)) ∂ν) • into (S c (κ + 2 * r * ord.length))) := by
       simp only [W, e1]
       rw [integral_smul, integral_sub (integrable_finset_sum _ fun B _ => hc B) ((integrable_finset_sum _ fun B _ => Vi B).smul_const _), integral_smul_const]
     rw [e2, norm_smul, norm_inv, Complex.norm_real, Real.norm_of_nonneg pos.le]
@@ -264,7 +267,7 @@ theorem weighed (H : Solid S μ) (hr : 1 / 2 < r) (cont : ∀ a b, Continuous (�
     · exact m.const_smul ((size S c)⁻¹ : ℂ)
     refine Finset.aestronglyMeasurable_fun_sum _ fun B _ => (Gi B).aestronglyMeasurable.smul ?_
     simp only [R, map_sub, map_smul]
-    exact ((entries_continuous hr ord B c _).sub ((value_continuous cont ord B).smul continuous_const)).aestronglyMeasurable
+    exact ((entries_continuous hr ord B c _).sub ((value_continuous cont ord B).smul continuous_const)).comp_aestronglyMeasurable Tm
   · filter_upwards [Rb, H.there] with c h1 pos t
     show ‖((size S c)⁻¹ : ℂ) • _‖ ≤ _
     rw [norm_smul, norm_inv, Complex.norm_real, Real.norm_of_nonneg pos.le, inv_mul_le_iff₀ pos, Finset.mul_sum]
@@ -276,7 +279,7 @@ theorem weighed (H : Solid S μ) (hr : 1 / 2 < r) (cont : ∀ a b, Continuous (�
     filter_upwards [inj, ap] with t h1 h2
     filter_upwards [inj, h2] with t' h1' h2'
     have one : ∀ B B', Tendsto (fun c => ⟪R c B t, R c B' t'⟫_ℂ / ((size S c ^ 2 : ℝ) : ℂ)) atTop (𝓝 0) := fun B B' => by
-      have a := apart H hr κ (entries ord B t) (entries ord B' t') (by
+      have a := apart H hr κ (entries ord B (T t)) (entries ord B' (T t')) (by
         have s : ∀ (B : Fin n → Bool × Bool) (t : Fin n → ℝ), (entries ord B t).map Prod.snd = ord.map t := fun B t => by simp [entries]
         rw [List.map_append, s, s, List.nodup_append]
         refine ⟨nd.map h1, nd.map h1', fun x hx y hy => ?_⟩

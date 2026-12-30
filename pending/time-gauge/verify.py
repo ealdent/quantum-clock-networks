@@ -487,6 +487,9 @@ EXPECTED = {
     "polarized/Firm.lean": 31,
     "polarized/Weighed.lean": 21,
     "polarized/Fleet.lean": 34,
+    "polarized/Least.lean": 21,
+    "polarized/Pulses.lean": 37,
+    "polarized/Offaxis.lean": 13,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -896,6 +899,9 @@ IMPORTS = {
     "polarized/Firm.lean": ("polarized/Words.lean", "polarized/Reversed.lean", "polarized/Large.lean"),
     "polarized/Weighed.lean": ("polarized/Firm.lean",),
     "polarized/Fleet.lean": ("polarized/Weighed.lean",),
+    "polarized/Least.lean": ("polarized/Fleet.lean",),
+    "polarized/Pulses.lean": ("polarized/Least.lean",),
+    "polarized/Offaxis.lean": ("polarized/Pulses.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -909,7 +915,7 @@ FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuil
           "own/numerics.py", "many/numerics.py", "waves/numerics.py", "waves/closed.py", "endless/numerics.py",
           "forever/numerics.py", "late/check.py", "late/orders.py", "late/ties.py", "capped/numerics.py", "unlimited/numerics.py",
           "direct/numerics.py", "questions/check.py", "questions/interacting.py", "questions/numerics.py", "questions/routes.py",
-          "polarized/numerics.py")
+          "polarized/numerics.py", "polarized/offaxis.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
 LEAN = which(os.environ.get("LEAN", "lean"))

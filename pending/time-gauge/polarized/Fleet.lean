@@ -509,13 +509,13 @@ theorem damp_number (κ : ℝ) {k : ℝ} (hk : 0 ≤ k) : (fun c => many L c (κ
     exact hc.symm
   exact IsLittleO.of_norm_left (o.of_pow two_ne_zero)
 
-/-- **The curved spacetime, for every observable.** There are many waves, about `ν c` at the point `c ζ` for each pair `(ζ, ν)` in the list `L`. A product of `n` metric entries at the instants `c t₁, …, c tₙ`, each between two dampings by the fixed amount `r > 1/2`, is multiplied by a weight `G` and added up over all instants and all choices of the entries. For large `c` this observable, acting on the state, only multiplies it by a number, up to a rest that is small compared with the state. The number is the value of the same observable for the classical metric `diag (e^h, e^{-h})`, times the factor `e^{-2 r E}` for each entry, where `E` is the energy of the classical wave. -/
-theorem spacetime {r : ℝ} (hr : 1 / 2 < r) {n : ℕ} (ord : List (Fin n)) (nd : ord.Nodup) {ν : Measure (Fin n → ℝ)} (free : Loose ν) (G : (Fin n → ℝ) → (Fin n → Bool × Bool) → ℂ) (Gi : ∀ B, Integrable (fun t => G t B) ν) :
-    Tendsto (fun c => ‖crest (waves c L)‖⁻¹ * ‖(∫ t, ∑ B, G t B • into (meters hr c (entries ord B t) (crest (waves c L))) ∂ν) - ((∫ t, ∑ B, G t B * value (tones L) (entries ord B t) ∂ν) * (Real.exp (-(2 * r * ord.length * energy L)) : ℂ)) • into (crest (waves c L))‖) atTop (𝓝 0) := by
+/-- **The curved spacetime, for every observable.** There are many waves, about `ν c` at the point `c ζ` for each pair `(ζ, ν)` in the list `L`. A product of `n` metric entries at the instants `c t₁, …, c tₙ`, each between two dampings by the fixed amount `r > 1/2`, is multiplied by a weight `G` and added up over all choices of the entries and over a label on which the instants and the weight may depend in any way. The label can be the instants themselves. For large `c` this observable, acting on the state, only multiplies it by a number, up to a rest that is small compared with the state. The number is the value of the same observable for the classical metric `diag (e^h, e^{-h})`, times the factor `e^{-2 r E}` for each entry, where `E` is the energy of the classical wave. -/
+theorem spacetime {Ω : Type*} [MeasurableSpace Ω] {ν : Measure Ω} {n : ℕ} {T : Ω → Fin n → ℝ} (Tm : AEStronglyMeasurable T ν) (free : Free ν T) {r : ℝ} (hr : 1 / 2 < r) (ord : List (Fin n)) (nd : ord.Nodup) (G : Ω → (Fin n → Bool × Bool) → ℂ) (Gi : ∀ B, Integrable (fun t => G t B) ν) :
+    Tendsto (fun c => ‖crest (waves c L)‖⁻¹ * ‖(∫ t, ∑ B, G t B • into (meters hr c (entries ord B (T t)) (crest (waves c L))) ∂ν) - ((∫ t, ∑ B, G t B * value (tones L) (entries ord B (T t)) ∂ν) * (Real.exp (-(2 * r * ord.length * energy L)) : ℂ)) • into (crest (waves c L))‖) atTop (𝓝 0) := by
   have r0 : 0 ≤ 2 * r * ord.length := by positivity
-  have w := weighed (many_solid ξ0 hL) hr (tones_continuous ξ0 hL) (tones_bounded ξ0 hL) ord nd free G Gi 0
+  have w := weighed Tm free (many_solid ξ0 hL) hr (tones_continuous ξ0 hL) (tones_bounded ξ0 hL) ord nd G Gi 0
   have d := damp_number ξ0 hL 0 r0
-  let v := ∫ t, ∑ B, G t B * value (tones L) (entries ord B t) ∂ν
+  let v := ∫ t, ∑ B, G t B * value (tones L) (entries ord B (T t)) ∂ν
   have d' : (fun c => v • into (many L c (0 + 2 * r * ord.length) - (Real.exp (-(2 * r * ord.length * energy L)) : ℂ) • many L c 0)) =o[atTop] size (many L) := by
     refine IsLittleO.of_norm_left ((d.norm_left.const_mul_left ‖v‖).congr_left fun c => ?_)
     rw [norm_smul, into.norm_map]
