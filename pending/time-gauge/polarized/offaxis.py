@@ -10,6 +10,8 @@ all trials is v* g v.
 3. The averages of e^(i(k - j)x) M(t + r cos x) for j, k < N make a matrix with 2N rows. Its determinant rises with N and
    has the limit e^(2G), where G obeys Einstein's equations for the rate of clocks:
    dG/dr = r/4 tr((g^-1 dg/dr)^2 + (g^-1 dg/dt)^2) and dG/dt = r/2 tr(g^-1 dg/dr g^-1 dg/dt).
+4. For the quantum state with both polarizations, with the two lengths A and B, the least values and the limit of the
+   determinants are the ones in closed form.
 """
 from cmath import sqrt
 from math import cos, exp, log, pi
@@ -119,4 +121,30 @@ for r, t in ((.7, .2), (.9, -.4)):
     rest = max(abs(out - r / 4 * (trace(times(a, a)) + trace(times(b, b)))), abs(on - r / 2 * trace(times(a, b))))
     print(f"rate of clocks, distance {r}, time {t}: determinants {', '.join(f'{x:.5f}' for x in rows)}, rest of the equations {rest:.0e}")
     assert rest < 1e-5
+
+# the quantum state with both polarizations
+A, B = .9, 1.6
+S = (B * B - A * A)**.5
+
+
+def turned(t):
+    d = ((A * A + t * t) * (B * B + t * t))**.5
+    return (B * B + t * t + B * S) / d, t * S / d, (B * B + t * t - B * S) / d
+
+
+def wide(a, r, t):
+    s = r * r + t * t + a * a
+    return (s + (s * s - 4 * r * r * t * t)**.5) / 2
+
+
+for r, t in ((.7, .2), (.9, -.4), (.3, 1.1)):
+    u, v, q, p = wide(A, r, t), wide(B, r, t), r * r, t * t
+    o = u * v - q * p
+    c, x, y = (v / u)**.5, ((v - u) * (v - p) / o)**.5, t * ((v - u) * (u - q) / (u * o))**.5
+    g, h = least(turned, r, t), ((c + x, y), (y, c - x))
+    error = largest([[g[i][j] - h[i][j] for j in (0, 1)] for i in (0, 1)])
+    clock = (u * (v - q) * o * o / (v * (u - q) * (u * u - q * p) * (v * v - q * p)))**.5
+    limit = determinant(averages(turned, r, t, 16))
+    print(f"quantum state, distance {r}, time {t}: error of the metric {error:.0e}, determinant {limit:.8f}, closed form {clock:.8f}")
+    assert error < 1e-6 and abs(limit / clock - 1) < 1e-6
 print("all checks passed")

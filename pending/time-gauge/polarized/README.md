@@ -1,6 +1,6 @@
 # A quantum theory of gravitational waves that act on each other
 
-**Gravitational waves act on each other, because gravity acts on everything, and also on itself. The studies of empty space here left this out so far. This page has a quantum theory with this property, for waves around an axis that may have both polarizations and any strength. Korotkin and Samtleben wrote down its rules in 1997. One thing remained open: whether the rules give a quantum theory at all, that is, whether no probability comes out negative. A paper of 2020 still says that this has not been shown. Here it is proved in Lean. So the theory exists. It has a space of states, an energy that is never negative, and one state that never changes, which is empty space. In this state almost every question about the waves tells the time and the law of motion. The geometry on the axis is a quantum quantity. Its lengths are positive, in a set of states that comes near to every state. Even in empty space it has no sharp value, and so a watch that rests on the axis has no sharp rate. Time comes out sharp here, and events do not. Take any quantity that is a sum of products of the geometry on the axis at any instants. It draws on every stretch of time, however short the stretch is. If it leaves one out, it is a plain number and says nothing about the state. So the geometry at an event can only be seen through a haze in time that has no ends. If the haze has the simplest form, it has to be wider than half a unit, for every recipe. Far above this scale nothing of it is left. There the geometry of empty space is sharp and flat at all events, and the limit set by light comes back. A curved spacetime comes out in the same way. Many waves together make a state in which the geometry on the axis is sharp and curved at large scales. It is a pulse that is known from general relativity. The geometry away from the axis comes out as well: it is the least value of averages of the geometry on the axis, and products of these averages at any events are sharp. The rate of clocks away from the axis comes out too: it is the limit of determinants of such averages, which are sharp as well. The states fix exactly one metric in four dimensions, and it solves Einstein's equations for empty space.**
+**Gravitational waves act on each other, because gravity acts on everything, and also on itself. The studies of empty space here left this out so far. This page has a quantum theory with this property, for waves around an axis that may have both polarizations and any strength. Korotkin and Samtleben wrote down its rules in 1997. One thing remained open: whether the rules give a quantum theory at all, that is, whether no probability comes out negative. A paper of 2020 still says that this has not been shown. Here it is proved in Lean. So the theory exists. It has a space of states, an energy that is never negative, and one state that never changes, which is empty space. In this state almost every question about the waves tells the time and the law of motion. The geometry on the axis is a quantum quantity. Its lengths are positive, in a set of states that comes near to every state. Even in empty space it has no sharp value, and so a watch that rests on the axis has no sharp rate. Time comes out sharp here, and events do not. Take any quantity that is a sum of products of the geometry on the axis at any instants. It draws on every stretch of time, however short the stretch is. If it leaves one out, it is a plain number and says nothing about the state. So the geometry at an event can only be seen through a haze in time that has no ends. If the haze has the simplest form, it has to be wider than half a unit, for every recipe. Far above this scale nothing of it is left. There the geometry of empty space is sharp and flat at all events, and the limit set by light comes back. A curved spacetime comes out in the same way. Many waves together make a state in which the geometry on the axis is sharp and curved at large scales. It is a pulse that is known from general relativity. The geometry away from the axis comes out as well: it is the least value of averages of the geometry on the axis, and products of these averages at any events are sharp. The rate of clocks away from the axis comes out too: it is the limit of determinants of such averages, which are sharp as well. The states fix exactly one metric in four dimensions, and it solves Einstein's equations for empty space. There are also states with both polarizations whose geometry is sharp at large scales. Their spacetime is written down here for all events, and it solves Einstein's equations, too.**
 
 Lean checks the theorems. The rules, and what they have to do with general relativity, are taken from the literature. The waves are the same all around the axis and along it. This symmetry is assumed from the start. This is not quantum gravity in full.
 
@@ -196,7 +196,7 @@ This matters for the quantum theory. There $M$ is a matrix of operators that do 
 
 > **All products of lengths at events are sharp** ([Offaxis](Offaxis.lean) `geometry`). Take the state of many waves and any number of events at the distances $c\rho_i>0$ and the times $c\tau_i$, with a vector $v_i$ at each. Observe the length of each vector with the best trial, with the operators in any order. For large $c$ the product of these observables multiplies the state by the product of the lengths in the curved spacetime, times $e^{-2rE}$ for each length, up to a rest that is small compared with the state.
 
-So all lengths along the axis and around it come out, at all events at once, and not only on the axis. The theorem `events` says the same for every state with a definite geometry on the axis in the sense of `Solid`, with one or both polarizations and for all trials. For both polarizations no such state is known here yet.
+So all lengths along the axis and around it come out, at all events at once, and not only on the axis. The theorem `events` says the same for every state with a definite geometry on the axis in the sense of `Solid`, with one or both polarizations and for all trials. A state with both polarizations follows below.
 
 ### The state fixes the spacetime
 
@@ -266,15 +266,17 @@ From these rows one gets a state with a definite geometry. Take $\alpha,\nu>0$ a
 
 > **Products of lengths at events are sharp in this state** (`twisted_events`), for any events away from the axis, any trials and any order.
 
-The metric at an event away from the axis is a least value, as for one polarization. For this state it can be written down. Let $a$ and $b$ be the points of the unit disc with
+### Away from the axis
 
-$$\rho(a^2+1)=2i(\alpha+i\tau)\,a,\qquad\rho(b^2+1)=2i(\beta+i\tau)\,b .$$
+The metric at an event away from the axis is a least value, as for one polarization. For this state it can be written down. For each event let $u$ and $v$ be the larger solutions of
 
-> **The metric away from the axis** ([Whirl](Whirl.lean) `whirl_cut`, `event_least`, `event_det`). The least value is the length in the metric
+$$(u-\rho^2)(u-\tau^2)=\alpha^2u,\qquad(v-\rho^2)(v-\tau^2)=\beta^2v .$$
+
+> **The metric with both polarizations** ([Whirl](Whirl.lean) `whirl_cut`, `event_least`, [Surds](Surds.lean) `event_surds`). The least value of the averages is the length in the metric with the determinant one and the entries
 >
-> $$g=\begin{pmatrix}c+\mathrm{Re}\,\eta&-\mathrm{Im}\,\eta\\-\mathrm{Im}\,\eta&c-\mathrm{Re}\,\eta\end{pmatrix},\qquad c=\frac{(1+|b|^2)\,|a|}{(1+|a|^2)\,|b|},\qquad\eta=\frac{2i\Delta\,|a||b|}{\rho\,(\bar b-|a|^2b)},\qquad\det g=1 .$$
+> $$g_{11}=\sqrt{\frac vu}+\sqrt{\frac{(v-u)(v-\tau^2)}{uv-\rho^2\tau^2}},\qquad g_{12}=\tau\sqrt{\frac{(v-u)(u-\rho^2)}{u\,(uv-\rho^2\tau^2)}},\qquad g_{22}=\sqrt{\frac vu}-\sqrt{\frac{(v-u)(v-\tau^2)}{uv-\rho^2\tau^2}} .$$
 >
-> Products of these lengths at any events are sharp in the quantum state (`whirl_events`).
+> Products of these lengths at any events are sharp in the quantum state ([Whirl](Whirl.lean) `whirl_events`).
 
 > **Einstein's equations follow from the least value** ([Obeys](Obeys.lean) `potential_time`, `potential_space`). Take matrices of any size, and any metric on the axis for which the least value comes from a splitting that depends smoothly on the event. Then there is a matrix $K$ of potentials with
 >
@@ -282,7 +284,21 @@ $$\rho(a^2+1)=2i(\alpha+i\tau)\,a,\qquad\rho(b^2+1)=2i(\beta+i\tau)\,b .$$
 >
 > For the metric above this is so ([Derived](Derived.lean) `place_potential`).
 
-Together the two equations say $\partial_\rho(\rho\,g^{-1}\partial_\rho g)=\partial_\tau(\rho\,g^{-1}\partial_\tau g)$. This is Einstein's equation for waves with both polarizations around an axis.
+Together the two equations say $\partial_\rho(\rho\,g^{-1}\partial_\rho g)=\partial_\tau(\rho\,g^{-1}\partial_\tau g)$. This is Einstein's equation for waves with both polarizations around an axis. The first column of $\rho K$ has the function $A$, which ties the angle to the length along the axis.
+
+> **The rate of clocks** ([Tempo](Tempo.lean) `tempo`, `time_equation`, `space_equation`, [Entire](Entire.lean) `tempo_rate`). The function
+>
+> $$\gamma=\frac14\log\frac{u\,(v-\rho^2)\,(uv-\rho^2\tau^2)^2}{v\,(u-\rho^2)\,(u^2-\rho^2\tau^2)(v^2-\rho^2\tau^2)}$$
+>
+> obeys the two equations that general relativity asks for with this metric.
+
+With $H=\log g_{11}$ these three functions make a metric in four dimensions,
+
+$$ds^2=e^{H}\big(e^{\gamma}(-d\tau^2+d\rho^2)+\rho^2d\varphi^2\big)+e^{-H}(dz+A\,d\varphi)^2 .$$
+
+> **It solves Einstein's equations** ([Swirl](Swirl.lean) `empty`, [Crosswise](Crosswise.lean) `First.empty`, [Entire](Entire.lean) `vacuum`). The Ricci tensor, computed from its definition with partial derivatives, is zero at every event away from the axis. This holds for every $\alpha,\nu>0$, so for waves of any strength.
+
+So here a spacetime in which two polarizations act on each other comes out of a quantum state. The first two of the three functions come from the quantum theory alone. The third one, $\gamma$, comes here from Einstein's equations. That the determinants of the averages go to $e^{2\gamma}$ is checked to eight digits for this state by [offaxis.py](offaxis.py), and is not proved.
 
 ## Light
 
@@ -328,9 +344,9 @@ The geometry also cannot be cut into a past and a future in this way. No sum of 
 - **The rules are an input.** They belong to Korotkin and Samtleben. That their classical limit is general relativity is their result. The script [check.py](check.py) tests it to first order. Other quantum theories with the same classical limit are not excluded.
 - **Which recipes.** The theorems hold for sums of products of $M$ with weights that can be integrated. For weak waves the geometry at an event has this form. For strong ones it depends on $M$ between $\tau-\rho$ and $\tau+\rho$ in a more complicated way. That each order of an expansion in the strength of the waves has weights of this kind is not shown here. A sum with infinitely many terms is covered only if the weights fall fast enough. Functions of $M$ that are no such sums, for example a logarithm, are not covered. Whether one of them belongs to a stretch of time is open.
 - **States from empty space.** For products at several instants the positive results behind a haze are about what the recipe and its adjoint make out of empty space. That there is an operator on many states is proved for averages of $M$ only.
-- **Which curved spacetimes.** Most theorems are about waves of the kind $T_+^{11}$. They give a spacetime with one polarization, in which $M^{11}$ is at least one. For states with a twist at large scales the geometry on the axis is sharp and known in closed form for one family with two parameters. Which other geometries can be reached is open.
+- **Which curved spacetimes.** Most theorems are about waves of the kind $T_+^{11}$. They give a spacetime with one polarization, in which $M^{11}$ is at least one. For states with a twist at large scales the geometry is sharp and known in closed form for one family with two parameters. Which other geometries can be reached is open.
 - **Which quantities are sharp in it.** This is proved for products whose entries stand between fixed dampings, with any weights that can be integrated, and for averages of $M^{11}$ and $M^{12}$ without damping and with smooth weights. Products without a damping between the entries are open.
-- **The order of the limits.** For the rate of clocks away from the axis the scale $c$ goes to infinity first, for each number of rows, and the number of rows goes to infinity afterwards. That there is one observable which is $e^{\gamma}$, and that the two limits can change places, is not shown. For both polarizations the limit of the determinants is checked for one example only. It is known as a theorem of Widom, but it is not proved here.
+- **The order of the limits.** For the rate of clocks away from the axis the scale $c$ goes to infinity first, for each number of rows, and the number of rows goes to infinity afterwards. That there is one observable which is $e^{\gamma}$, and that the two limits can change places, is not shown. For both polarizations the limit of the determinants is checked with numbers only. It is known as a theorem of Widom, but it is not proved here.
 - **The number one half belongs to this haze.** Behind a haze with the form of a bell curve every width works. The price is a spread that grows like the exponential of $1/(4\varepsilon^2)$ for thin ones. What does not depend on the form is that sharp ends never work. For recipes with more than one instant the case $\varepsilon=\tfrac12$ is not decided.
 - **Light only on average.** `dark` and `bright` are about the mean value of the commutator in empty space, not about the commutator as an operator.
 - **No spacetime from the questions.** For [free waves](../questions/GRAVITY.md) the bare questions fix the events and the light as well. This is not shown here. The theorem gives time and law.
@@ -373,7 +389,8 @@ The tools are standard: the products of tables of overlaps (Schur), and overlaps
 - That the geometry at an event depends on $M$ between $\tau-\rho$ and $\tau+\rho$ only. This is a result about the classical theory (Peraza, Paternain and Reisenberger).
 - That the weight $r$ gives the geometry at an event for weak waves. `Wavefield` shows that the averages obey the equation of waves and have the right values on the axis.
 - That the symmetric operators in `Averages` have a self-adjoint form. Because they are positive, a theorem of Friedrichs gives one.
-- For both polarizations: that the matrix $M$ splits on the circle, and that the least value solves Einstein's equations. The first is a known theorem on positive matrices on a circle (Wiener and Masani), and the second is checked for one example by [offaxis.py](offaxis.py).
+- For any metric on the axis with both polarizations: that it splits on the circle, and that the splitting is smooth. The first is a known theorem on positive matrices on a circle (Wiener and Masani). For the state `turned` both are proved. For another example [offaxis.py](offaxis.py) checks the equations.
+- For both polarizations: that the determinants go to $e^{2\gamma}$. [offaxis.py](offaxis.py) finds this to eight digits for the state `turned`, at three events.
 - The names: wave, watch, geometry, empty space.
 
 ## Files
@@ -422,8 +439,11 @@ The tools are standard: the products of tables of overlaps (Schur), and overlaps
 | [Turns.lean](Turns.lean), [Twisted.lean](Twisted.lean) | The state with both polarizations, its numbers at large scales, and its metric in closed form. Thirty-four, twenty. |
 | [Parted.lean](Parted.lean), [Whirl.lean](Whirl.lean) | Splittings of matrices, and the metric with both polarizations away from the axis in closed form. Seven, thirty-three. |
 | [Obeys.lean](Obeys.lean), [Derived.lean](Derived.lean) | A least value obeys Einstein's equations if the splitting is smooth, and the metric with both polarizations is such a case. Twenty-one, twenty-nine. |
+| [Swirl.lean](Swirl.lean), [Crosswise.lean](Crosswise.lean) | The Ricci tensor for waves with both polarizations, and what it asks of the metric at first order. Fifty-nine, thirty. |
+| [Surds.lean](Surds.lean), [Tempo.lean](Tempo.lean) | The metric with both polarizations as square roots, and its rate of clocks. Sixteen, thirteen. |
+| [Entire.lean](Entire.lean) | The spacetime from the state with both polarizations solves Einstein's equations. Twenty-seven. |
 | [Arcs.lean](Arcs.lean), [Glow.lean](Glow.lean) | The average of a pole over a ring, and light at large distances. Nine, fifteen. |
 | [check.py](check.py) | The rules and the results for many states in exact arithmetic, and the state of negative length for the formula as printed. |
 | [axis.py](axis.py) | What the matrix means: Einstein's equations around the axis for waves with both polarizations, in exact arithmetic. |
 | [numerics.py](numerics.py) | The haze, the ring and light, with floating-point numbers. |
-| [offaxis.py](offaxis.py) | The geometry at an event as a least value for one and for both polarizations, the rate of clocks from determinants, and Einstein's equations for both, with floating-point numbers. |
+| [offaxis.py](offaxis.py) | The geometry at an event as a least value for one and for both polarizations, the rate of clocks from determinants, Einstein's equations for both, and the closed form for the quantum state, with floating-point numbers. |
