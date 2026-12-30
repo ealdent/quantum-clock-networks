@@ -3810,6 +3810,10 @@ EXPECTED = {
     "gravity/TorusHelixCutoff.lean": 3,
     "gravity/TorusHelixExpansion.lean": 5,
     "gravity/TorusHelix.lean": 1,
+    "gravity/TorusLinearCenterEnergy.lean": 6,
+    "gravity/TorusLinearCenterJets.lean": 4,
+    "gravity/TorusLinearCenterLimit.lean": 4,
+    "gravity/TorusLinearCenter.lean": 6,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -7513,6 +7517,10 @@ IMPORTS = {
     "gravity/TorusHelixCutoff.lean": ("gravity/TorusHelixSignal.lean", "gravity/TorusSmoothRecompute.lean"),
     "gravity/TorusHelixExpansion.lean": ("gravity/TorusHelixCutoff.lean",),
     "gravity/TorusHelix.lean": ("gravity/TorusHelixExpansion.lean",),
+    "gravity/TorusLinearCenterEnergy.lean": ("gravity/TorusAtlasUnits.lean", "gravity/TorusResponseExpansion.lean", "gravity/LatticeChartLinearMixed.lean"),
+    "gravity/TorusLinearCenterJets.lean": ("gravity/TorusLinearCenterEnergy.lean",),
+    "gravity/TorusLinearCenterLimit.lean": ("gravity/TorusLinearCenterJets.lean",),
+    "gravity/TorusLinearCenter.lean": ("gravity/TorusAtlasForce.lean", "gravity/TorusLinearCenterLimit.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
