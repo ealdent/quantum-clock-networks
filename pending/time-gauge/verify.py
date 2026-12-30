@@ -2314,6 +2314,20 @@ EXPECTED = {
     "gravity/LocalHessianTensor.lean": 5,
     "gravity/LocalHessianPull.lean": 3,
     "gravity/LocalHessianChern.lean": 4,
+    "gravity/WhiteCubicCore.lean": 8,
+    "gravity/WhiteCubicBound.lean": 3,
+    "gravity/WhiteCubic.lean": 3,
+    "gravity/WhiteCubicDerivative.lean": 4,
+    "gravity/WhiteCubicProjection.lean": 6,
+    "gravity/WhiteCubicLattice.lean": 2,
+    "gravity/WhiteCubicTriad.lean": 2,
+    "gravity/WhiteCubicBand.lean": 2,
+    "gravity/WhiteCubicLimits.lean": 2,
+    "gravity/GroundCubicBase.lean": 4,
+    "gravity/GroundCubicGap.lean": 2,
+    "gravity/GroundCubic.lean": 7,
+    "gravity/WhiteCubicGround.lean": 7,
+    "gravity/WhiteCubicUV.lean": 6,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -4530,6 +4544,20 @@ IMPORTS = {
     "gravity/LocalHessianTensor.lean": ("gravity/LocalHessianAlternating.lean", "gravity/ChernHelicityModes.lean"),
     "gravity/LocalHessianPull.lean": ("gravity/LocalHessianCover.lean",),
     "gravity/LocalHessianChern.lean": ("gravity/LocalHessianConnection.lean", "gravity/LocalHessianTensor.lean", "gravity/LocalHessianPull.lean"),
+    "gravity/WhiteCubicCore.lean": ("gravity/OscillatorGrade.lean", "gravity/HJWeakModes.lean", "gravity/HJTensorNorm.lean"),
+    "gravity/WhiteCubicBound.lean": ("gravity/WhiteCubicCore.lean", "gravity/HalfUnitaryControl.lean"),
+    "gravity/WhiteCubic.lean": ("gravity/WhiteCubicBound.lean",),
+    "gravity/WhiteCubicDerivative.lean": ("gravity/WhiteCubic.lean", "gravity/Variation.lean"),
+    "gravity/WhiteCubicProjection.lean": ("gravity/WhiteCubicDerivative.lean", "gravity/OscillatorApproxProjection.lean"),
+    "gravity/WhiteCubicLattice.lean": ("gravity/WhiteCubicProjection.lean", "gravity/DensityCovADMMomentum.lean"),
+    "gravity/WhiteCubicTriad.lean": ("gravity/WhiteCubicLattice.lean",),
+    "gravity/WhiteCubicBand.lean": ("gravity/WhiteCubicTriad.lean",),
+    "gravity/WhiteCubicLimits.lean": ("gravity/WhiteCubicProjection.lean",),
+    "gravity/GroundCubicBase.lean": ("gravity/OrderFamilyLifted.lean",),
+    "gravity/GroundCubicGap.lean": ("gravity/GroundCubicBase.lean",),
+    "gravity/GroundCubic.lean": ("gravity/GroundCubicGap.lean",),
+    "gravity/WhiteCubicGround.lean": ("gravity/WhiteCubicLimits.lean", "gravity/GroundCubic.lean"),
+    "gravity/WhiteCubicUV.lean": ("gravity/WhiteCubicBand.lean", "gravity/WhiteCubicGround.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
