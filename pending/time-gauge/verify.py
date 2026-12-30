@@ -1527,6 +1527,16 @@ EXPECTED = {
     "gravity/VolumeLawWords.lean": 4,
     "gravity/VolumeLawOrbit.lean": 3,
     "gravity/VolumeLawFinite.lean": 6,
+    "gravity/HalfStationaryBase.lean": 4,
+    "gravity/HalfStationaryLimit.lean": 5,
+    "gravity/HalfStationarySurface.lean": 7,
+    "gravity/HalfStationaryKinetic.lean": 3,
+    "gravity/HalfStationaryNormal.lean": 5,
+    "gravity/HalfStationarySpatial.lean": 4,
+    "gravity/HalfStationaryPhysical.lean": 9,
+    "gravity/HalfStationaryQuotient.lean": 4,
+    "gravity/HalfStationaryStates.lean": 7,
+    "gravity/HalfStationarySeparation.lean": 6,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -2960,6 +2970,16 @@ IMPORTS = {
     "gravity/VolumeLawWords.lean": ("gravity/VolumeLawCylinders.lean",),
     "gravity/VolumeLawOrbit.lean": ("gravity/VolumeLawWords.lean",),
     "gravity/VolumeLawFinite.lean": ("gravity/VolumeLawSharp.lean", "gravity/VolumeLawOrbit.lean"),
+    "gravity/HalfStationaryBase.lean": ("gravity/HalfClassificationRay.lean", "gravity/TwoTransport.lean"),
+    "gravity/HalfStationaryLimit.lean": ("gravity/HalfStationaryBase.lean",),
+    "gravity/HalfStationarySurface.lean": ("gravity/HalfStationaryLimit.lean",),
+    "gravity/HalfStationaryKinetic.lean": ("gravity/HalfStationarySurface.lean",),
+    "gravity/HalfStationaryNormal.lean": ("gravity/HalfStationaryKinetic.lean",),
+    "gravity/HalfStationarySpatial.lean": ("gravity/HalfStationaryNormal.lean", "gravity/HalfDualSymmetry.lean"),
+    "gravity/HalfStationaryPhysical.lean": ("gravity/HalfStationarySpatial.lean", "gravity/HalfMoments.lean"),
+    "gravity/HalfStationaryQuotient.lean": ("gravity/HalfStationaryPhysical.lean",),
+    "gravity/HalfStationaryStates.lean": ("gravity/HalfStationaryPhysical.lean", "gravity/HalfMomentsRigidity.lean"),
+    "gravity/HalfStationarySeparation.lean": ("gravity/HalfStationaryQuotient.lean", "gravity/HalfStationaryStates.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
