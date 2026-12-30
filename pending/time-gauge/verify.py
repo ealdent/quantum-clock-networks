@@ -592,6 +592,20 @@ EXPECTED = {
     "accord/Locks.lean": 6,
     "accord/Whether.lean": 2,
     "accord/Began.lean": 13,
+    "direction/Growing.lean": 6,
+    "direction/Comeback.lean": 5,
+    "direction/Howmany.lean": 7,
+    "direction/Manytimes.lean": 6,
+    "direction/Janus.lean": 6,
+    "direction/Costly.lean": 6,
+    "direction/Likely.lean": 5,
+    "direction/Blank.lean": 4,
+    "direction/Unending.lean": 7,
+    "direction/Toy.lean": 16,
+    "holes/Ownclock.lean": 11,
+    "holes/Rulebook.lean": 2,
+    "holes/Disk.lean": 4,
+    "holes/Twins.lean": 11,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1097,6 +1111,9 @@ IMPORTS = {
     "accord/Locks.lean": ("accord/Forced.lean", "accord/Dicke.lean", "accord/Drifts.lean"),
     "accord/Whether.lean": ("accord/OneTime.lean",),
     "accord/Began.lean": ("accord/OneTime.lean",),
+    "direction/Unending.lean": ("direction/Growing.lean",),
+    "direction/Toy.lean": ("accord/Accord.lean", "direction/Blank.lean"),
+    "holes/Twins.lean": ("direction/Howmany.lean", "direction/Manytimes.lean", "holes/Ownclock.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
