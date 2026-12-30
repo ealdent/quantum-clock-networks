@@ -11,7 +11,8 @@ open scoped Topology
 # Sharp finite-`N` minimax area resolution across the propagating window `[3, 5)`
 
 Resolves the finite-budget statistical problem left open in `AREA.md` on the
-**calibrated scaled oscillator algebra** `(X_k, P_k) = (√(kt) q_k, p_k/√(kt))`
+**calibrated sheared scaled oscillator algebra**
+`(X_k, Y_k) = (√(kt) q_k, ∂_t(√t q_k)/√k) = (√(kt) q_k, p_k/√(kt) + X_k/(2kt))`
 over a bounded-below area domain `t ≥ t₀ > 0` (at fixed budget `E > 0` and
 `N ≥ N₀(E, t₀)`): under an explicit weighted excitation budget
 `∑_{k=1}^N k^p e_k(t) ≤ E` with `p ∈ [3, 5)`, the optimal inverse-area
@@ -24,14 +25,19 @@ verified two-sidedly in `signalWeight_three_ge_log`, `signalWeight_three_le_log`
 `signalWeight_four_eq`, and `signalWeight_poly_bounds`).
 
 - **Upper bound (`budget_estimator_error`):** weighting the fixed binary cosine
-  detector probabilities by `w_k = k^{p-2}` achieves state error `≤ √(E / (8 W_N(p)))`
-  plus explicit deterministic curvature bias `O(t₀⁻⁴ B_N(p) / W_N(p))`.
-- **Matching lower bound (`minimax_squeezed_lower`, `minimax_estimator_lower`):**
+  detector probabilities (which depend only on `X_k`) by `w_k = k^{p-2}`
+  achieves state error `≤ √(E / (8 W_N(p)))` plus explicit deterministic
+  curvature bias `O(t₀⁻⁴ B_N(p) / W_N(p))`.
+- **Matching lower bound (`minimax_squeezed_lower`, `minimax_cov_estimator_lower`):**
   explicit Gaussian squeezing on modes `1..N` (`squeezeCost_eq_excess`) produces
-  two states at areas `t₁, t₂ ≥ t₀` with `|t₁⁻² - t₂⁻²| = 8 √(E / W_N(p))`,
-  budgets `≤ E` and `0`, and **identical scaled-variable covariances** (hence
-  identical probability laws under every measurement on the calibrated scaled
-  algebra of modes `1..N`), forcing worst-case error `≥ 4 √(E / W_N(p))`.
+  two trajectories `w₁, w₂ : Waves` at areas `t₁, t₂ ≥ t₀` with
+  `|t₁⁻² - t₂⁻²| = 8 √(E / W_N(p))`, weighted `Moments.excess` budgets `≤ E`
+  and `0`, and **derived-equal `N`-mode `(X_k, Y_k)` covariance data**
+  `modeLaw w₁ t₁ N = modeLaw w₂ t₂ N`, forcing worst-case error
+  `≥ 4 √(E / W_N(p))` for every estimator of the `N`-mode `(X_k, Y_k)` law
+  (and hence, for zero-mean Gaussian states, every measurement on the
+  `(X_k, Y_k)` Weyl algebra of modes `1..N`; note that the lower bound does NOT
+  hold on raw `(q_k, p_k)` or the unsheared pair `(X_k, p_k/√(kt))`).
 -/
 
 variable {s t p E : ℝ}
@@ -384,13 +390,76 @@ theorem minimax_squeezed_lower {t₁ t₂ θ : ℝ} {N : ℕ}
       linarith [le_max_left |θ - t₁⁻¹^2| |θ - t₂⁻¹^2|, le_max_right |θ - t₁⁻¹^2| |θ - t₂⁻¹^2|]
     linarith
 
-/-- **Estimator-level minimax lower bound on equal scaled-algebra laws:**
-for any observation/law type `Law`, any estimator `est : Law → ℝ`, and any two
-states at areas `t₁, t₂ ≥ t₀ > 0` satisfying `|t₁⁻² - t₂⁻²| = 8 √(E / W_N(p))`
-that induce the **same** distribution `L₁ = L₂` on the calibrated scaled
-variables `(X_k, P_k)` of modes `1..N` (realized by squeezing `t₁` to the
-`t₂`-vacuum covariance on modes `1..N`, with budgets `≤ E` and `0`), the
-worst-case inverse-area error of `est` is at least `4 √(E / W_N(p))`. -/
+/-- Single-mode `(X_k, Y_k)` second-moment covariance triple `(P, Q, R) = (2⟨X²⟩, 2⟨Y²⟩, ⟨XY + YX⟩)`. -/
+abbrev ModeCov : Type := ℝ × ℝ × ℝ
+
+/-- The `N`-mode `(X_k, Y_k)` covariance data on harmonics `1..N`. -/
+abbrev PrefixLaw (N : ℕ) : Type := Fin N → ModeCov
+
+/-- Instantaneous-oscillator vacuum covariance `(1/r_k(t), r_k(t), 0)` in `(X_k, Y_k)`. -/
+def vacCov (t : ℝ) (n : ℕ) : ModeCov :=
+  ((rate (tick n) t)⁻¹, rate (tick n) t, 0)
+
+/-- The `N`-mode `(X_k, Y_k)` covariance data extracted from a trajectory `w : Waves` at slice `t`. -/
+def modeLaw (w : Waves) (t : ℝ) (N : ℕ) : PrefixLaw N :=
+  fun i => ((w i.1).P t, (w i.1).Q t, (w i.1).R t)
+
+/-- **Derived-equality minimax lower bound on `N`-mode `(X_k, Y_k)` covariance data:**
+for any two wave trajectories `w₁, w₂ : Waves` at areas `t₁, t₂ ≥ t₀ > 0` with
+`|t₁⁻² - t₂⁻²| = 8 √(E / W_N(p))` such that on modes `1..N` both have `(X_k, Y_k)`
+covariance equal to `vacCov t₂` (`w₁` squeezed at `t₁`, `w₂` in the instantaneous
+vacuum at `t₂`), Lean **derives**:
+1. Exact equality of the `N`-mode `(X_k, Y_k)` covariance laws `modeLaw w₁ t₁ N = modeLaw w₂ t₂ N`;
+2. Exact weighted `Moments.excess` budgets `≤ E` for `w₁` at `t₁` and `= 0` for `w₂` at `t₂`;
+3. For every estimator `est : PrefixLaw N → ℝ`, worst-case inverse-area error
+   `≥ 4 √(E / W_N(p))`. -/
+theorem minimax_cov_estimator_lower {N : ℕ} (est : PrefixLaw N → ℝ)
+    {w₁ w₂ : Waves} {t₀ t₁ t₂ : ℝ}
+    (hN : 0 < N) (ht₀ : 0 < t₀) (h1 : t₀ ≤ t₁) (h2 : t₀ ≤ t₂) (hE : 0 ≤ E)
+    (hw₁ : ∀ i < N, ((w₁ i).P t₁, (w₁ i).Q t₁, (w₁ i).R t₁) = vacCov t₂ i)
+    (hw₂ : ∀ i < N, ((w₂ i).P t₂, (w₂ i).Q t₂, (w₂ i).R t₂) = vacCov t₂ i)
+    (hsep : |t₁⁻¹^2 - t₂⁻¹^2| = 8 * √(E / signalWeight p N)) :
+    (modeLaw w₁ t₁ N = modeLaw w₂ t₂ N) ∧
+    (∑ i ∈ range N, (tick i) ^ (-p) * (w₁ i).excess t₁ ≤ E) ∧
+    (∑ i ∈ range N, (tick i) ^ (-p) * (w₂ i).excess t₂ = 0) ∧
+    (4 * √(E / signalWeight p N) ≤
+      max |est (modeLaw w₁ t₁ N) - t₁⁻¹^2| |est (modeLaw w₂ t₂ N) - t₂⁻¹^2|) := by
+  have ht₁ : 0 < t₁ := ht₀.trans_le h1
+  have ht₂ : 0 < t₂ := ht₀.trans_le h2
+  have hlaw : modeLaw w₁ t₁ N = modeLaw w₂ t₂ N := by
+    funext i
+    unfold modeLaw
+    rw [hw₁ i.1 i.2, hw₂ i.1 i.2]
+  have hbase := minimax_squeezed_lower (θ := est (modeLaw w₂ t₂ N)) hN ht₁ ht₂ hE hsep
+  have hbud₁ : ∑ i ∈ range N, (tick i) ^ (-p) * (w₁ i).excess t₁ ≤ E := by
+    have heq : ∑ i ∈ range N, (tick i) ^ (-p) * (w₁ i).excess t₁ =
+        ∑ i ∈ range N, (tick i) ^ (-p) * squeezeCost t₁ t₂ (tick i) := by
+      apply Finset.sum_congr rfl; intro i hi
+      have hci := hw₁ i (Finset.mem_range.mp hi)
+      unfold vacCov at hci
+      have hP : (w₁ i).P t₁ = (rate (tick i) t₂)⁻¹ := congrArg Prod.fst hci
+      have hQ : (w₁ i).Q t₁ = rate (tick i) t₂ := congrArg (fun x => x.2.1) hci
+      rw [squeezeCost_eq_excess (w₁ i) hP hQ]
+    rw [heq]; exact hbase.1
+  have hbud₂ : ∑ i ∈ range N, (tick i) ^ (-p) * (w₂ i).excess t₂ = 0 := by
+    apply Finset.sum_eq_zero; intro i hi
+    have hci := hw₂ i (Finset.mem_range.mp hi)
+    unfold vacCov at hci
+    have hP : (w₂ i).P t₂ = (rate (tick i) t₂)⁻¹ := congrArg Prod.fst hci
+    have hQ : (w₂ i).Q t₂ = rate (tick i) t₂ := congrArg (fun x => x.2.1) hci
+    have hr := rate_pos (tick i) t₂
+    have hex : (w₂ i).excess t₂ = 0 := by
+      rw [squeezeCost_eq_excess (w₂ i) hP hQ]
+      unfold squeezeCost; field_simp [hr.ne']; ring
+    rw [hex, mul_zero]
+  refine ⟨hlaw, hbud₁, hbud₂, ?_⟩
+  rw [hlaw]
+  exact hbase.2
+
+/-- **Abstract equal-law lift** for any law type determined by the `(X_k, Y_k)`
+covariance (e.g., zero-mean Gaussian Weyl states on modes `1..N`, where equal
+`(P, Q, R)` data implies equal probability distributions on every observable in
+the `(X_k, Y_k)` algebra). -/
 theorem minimax_estimator_lower {Law : Type*} (est : Law → ℝ) {L₁ L₂ : Law}
     {t₀ t₁ t₂ : ℝ} {N : ℕ}
     (hN : 0 < N) (ht₀ : 0 < t₀) (h1 : t₀ ≤ t₁) (h2 : t₀ ≤ t₂) (hE : 0 ≤ E)
