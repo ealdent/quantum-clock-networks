@@ -1,0 +1,68 @@
+import GowdyPhysicalReading
+import ModularTime.GowStrong
+
+noncomputable section
+namespace ADM.Gowdy.Inference
+open ModularTime.Gowdy
+open Physical UV Product Weyl
+open scoped InnerProductSpace Topology
+set_option maxHeartbeats 1500000
+set_option synthInstance.maxHeartbeats 270000
+
+open ModularTime.Gowdy.Gaussian
+
+def launchLine (i : ℕ) (a b u : ℝ) := line i a b u vacuumKet
+
+theorem kernel_identity (i : ℕ) (a b c d : ℝ) :
+    Linked (launchLine i a b) (launchLine i c d)
+      (((a:ℂ)*c+(b:ℂ)*d+Complex.I*((a:ℂ)*d-(b:ℂ)*c))/2) := by
+  refine ⟨-((a:ℂ)^2+b^2)/4,-((c:ℂ)^2+d^2)/4,?_⟩
+  intro u v
+  unfold launchLine
+  rw [← (line i a b (-u)).inner_map_map,line_add,neg_add_cancel,line_zero]
+  unfold line
+  rw [local_law,inner_smul_right,Endpoints.local_coefficient,Weyl.phase,
+    Complex.ofReal_exp,← Complex.exp_add,Gaussian.kernel]
+  congr 1
+  push_cast
+  ring
+
+theorem unit_line (i : ℕ) : Linked (launchLine i 1 0) (launchLine i 1 0) (1/2) := by
+  simpa using kernel_identity i 1 0 1 0
+
+theorem ground_tangent {i : ℕ} {A : Sector} (h : HasDerivAt (launchLine i 1 0) A 0)
+    (a b : ℝ) :
+    HasDerivAt (launchLine i a b) (a • A+b • (Complex.I • A)) 0 := by
+  let c := ((a:ℂ)+Complex.I*b)/2
+  have g : Linked (launchLine i 1 0) (launchLine i a b) c := by
+    simpa [c] using kernel_identity i 1 0 a b
+  have d : Linked (launchLine i a b) (launchLine i a b) (2*starRingEnd ℂ c*c) := by
+    convert kernel_identity i a b a b using 1
+    unfold c
+    rw [map_div₀,map_add,map_mul,Complex.conj_ofReal,Complex.conj_ofReal,
+      Complex.conj_I,map_ofNat]
+    linear_combination -(b:ℂ)^2/2*Complex.I_sq
+  obtain ⟨B,f⟩ := strong d
+  rw [tangent g (unit_line i) d h f] at f
+  rw [← Complex.coe_smul,← Complex.coe_smul,smul_smul,← add_smul,
+    show (a:ℂ)+b*Complex.I=2*c by unfold c; ring]
+  exact f
+
+theorem ground : ∃ w : Ready Physical.vacuum,
+    ∀ i, w.B i=Complex.I • w.A i ∧ ‖w.A i‖^2=1/2 := by
+  choose A h using fun i => strong (unit_line i)
+  refine ⟨⟨Physical.vacuum_unit,A,fun i => Complex.I • A i,fun i => ground_tangent (h i)⟩,?_⟩
+  intro i
+  refine ⟨rfl,?_⟩
+  have p := pair_derivative (unit_line i) (h i) (h i)
+  rw [inner_self_eq_norm_sq_to_K,RCLike.ofReal_eq_complex_ofReal] at p
+  change ‖A i‖^2=1/2
+  apply Complex.ofReal_injective
+  push_cast
+  exact p
+
+#print axioms unit_line
+#print axioms ground_tangent
+#print axioms ground
+end ADM.Gowdy.Inference
+

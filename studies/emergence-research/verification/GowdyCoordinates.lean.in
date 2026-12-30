@@ -1,0 +1,61 @@
+import GowdyCanonical
+
+noncomputable section
+namespace ADM.Gowdy.Inference
+open ModularTime.Gowdy
+open Physical UV Product Weyl
+open scoped InnerProductSpace Topology
+set_option maxHeartbeats 1500000
+set_option synthInstance.maxHeartbeats 270000
+
+namespace Ready
+variable {ψ : fixed} (g : Ready ψ)
+
+def position (s : Time) (i : ℕ) (z : ℝ) :=
+  (scaled (freq i) s.val z).a • g.A i + (scaled (freq i) s.val z).b • g.B i
+def momentum (s : Time) (i : ℕ) (z : ℝ) :=
+  (scaled (freq i) s.val z).c • g.A i + (scaled (freq i) s.val z).d • g.B i
+
+theorem dposition (s : Time) (i : ℕ) (z : ℝ) (p : 0 < z) :
+    HasDerivAt (g.position s i) ((1/tick i) • g.momentum s i z) z := by
+  let f := launch (freq i) s.val 1 0
+  let l := launch (freq i) s.val 0 1
+  have h := ((y_deriv_k f (freq_pos i) p).smul_const (g.A i)).fun_add
+    ((y_deriv_k l (freq_pos i) p).smul_const (g.B i))
+  rw [show 1/tick i=freq i by unfold tick freq; simp]
+  simpa only [position,momentum,scaled,f,l,smul_add,smul_smul] using h
+
+theorem dmomentum (s : Time) (i : ℕ) (z : ℝ) (p : 0 < z) :
+    HasDerivAt (g.momentum s i) ((-q (tick i) z/tick i) • g.position s i z) z := by
+  have a (f : Mode (freq i)) :
+      HasDerivAt (v f) ((-q (tick i) z/tick i)*y f z) z := by
+    convert v_deriv f (freq_pos i) p using 1
+    change (-q (freq i)⁻¹ z/(freq i)⁻¹)*y f z=_
+    have k := freq_pos i
+    unfold q
+    field_simp
+    ring
+  have h := ((a (launch (freq i) s.val 1 0)).smul_const (g.A i)).fun_add
+    ((a (launch (freq i) s.val 0 1)).smul_const (g.B i))
+  simpa only [position,momentum,scaled,smul_add,smul_smul] using h
+
+def field (s : Time) : ModularTime.Gowdy.Field Sector := fun i =>
+  { hp := tick_pos i
+    A := g.position s i
+    B := g.momentum s i
+    dA := g.dposition s i
+    dB := g.dmomentum s i
+    test := fun z p =>
+      let M := scaled (freq i) s.val z
+      plane i M.a M.b M.c M.d (scaled_det (freq_pos i) s.property p)
+    state := fun z p =>
+      let M := scaled (freq i) s.val z
+      g.along i M.a M.b M.c M.d (scaled_det (freq_pos i) s.property p)
+    a := fun _ _ => rfl
+    b := fun _ _ => rfl }
+
+end Ready
+
+#print axioms Ready.field
+end ADM.Gowdy.Inference
+

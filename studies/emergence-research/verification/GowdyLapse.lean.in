@@ -1,0 +1,78 @@
+import GowdyMetricLimit
+
+noncomputable section
+namespace ADM.Gowdy.Short
+open Renorm Filter
+open UV (freq freq_ge freq_pos scaled)
+open Weyl (phase phase_norm phase_add phase_zero)
+open scoped InnerProductSpace Topology Interval
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 260000
+
+variable {s t a b r k : ℝ}
+open Operator Physical Finset
+
+def reading (N : ℕ) (low full : ℝ) := Real.sqrt (low/(64*N*full^2))
+
+def coarse (s t : ℝ) (x : test) (N : ℕ) :=
+  reading N ‖gammaFluct s t N x‖^2 (1/(32*Real.pi*t^2))
+
+theorem reading_cancels (n : ℕ) (low full : ℝ) {d : ℝ} (hd : d ≠ 0) :
+    reading n (low/d^2) (full/|d|) = reading n low full := by
+  unfold reading
+  rw [div_pow,sq_abs]
+  congr 1
+  rw [← mul_div_assoc,div_div_div_cancel_right₀ (pow_ne_zero _ hd)]
+
+theorem ratio_limit (hs : 0 < s) (ht : 0 < t) {x : test} (hx : ‖x.val‖=1)
+    (N : ℕ) :
+    Tendsto (fun u => reading N (partialVariance s t u N x) (variance s t u x))
+      (𝓝[≠] t) (𝓝 (coarse s t x N)) := by
+  by_cases n : N=0
+  · simp only [coarse,reading,n,Nat.cast_zero,mul_zero,zero_mul,div_zero,Real.sqrt_zero]
+    exact tendsto_const_nhds
+  have w := (physical_rate s ht x N).div
+    (((physical_cusp hs ht hx).pow 2).const_mul (64*(N:ℝ))) (by positivity)
+  apply w.sqrt.congr'
+  filter_upwards [self_mem_nhdsWithin] with u h
+  exact reading_cancels N _ _ (sub_ne_zero.mpr h)
+
+theorem recover_area (hs : 0 < s) (ht : 0 < t) {x : test} (hx : ‖x.val‖=1) :
+    Tendsto (coarse s t x) atTop (𝓝 t) := by
+  have w := ((gamma_universal hs ht hx).div_const (64*(1/(32*Real.pi*t^2))^2)).sqrt
+  rw [show 1/(16*Real.pi^2*t^2)/(64*(1/(32*Real.pi*t^2))^2)=t^2 by field_simp; ring,
+    Real.sqrt_sq ht.le] at w
+  refine w.congr fun n => ?_
+  unfold coarse reading
+  congr 1
+  ring
+
+/-- No differentiable lapse or parameterized temporal rate is supplied.
+Both instruments take the same (unlabeled) interval. -/
+theorem unknown_lapse {ι : Type*} {f : Filter ι} {u : ι → ℝ}
+    (hs : 0 < s) (ht : 0 < t) {x : test} (hx : ‖x.val‖=1)
+    (motion : Tendsto u f (𝓝[≠] t)) :
+    ∃ v : ℕ → ℝ, (∀ N, Tendsto
+      (fun i => reading N (partialVariance s t (u i) N x) (variance s t (u i) x))
+      f (𝓝 (v N))) ∧ Tendsto v atTop (𝓝 t) :=
+  ⟨coarse s t x,fun N => (ratio_limit hs ht hx N).comp motion,recover_area hs ht hx⟩
+
+/-- Even the two input states, preparation labels, and the rate and
+direction of approach of samples can be different. -/
+theorem unique_area {ι : Type*} {f : Filter ι} [NeBot f] {u v : ι → ℝ}
+    (hs : 0 < s) (ht : 0 < t) (ha : 0 < a) (hb : 0 < b)
+    {x y : test} (hx : ‖x.val‖=1) (hy : ‖y.val‖=1)
+    (i : Tendsto u f (𝓝[≠] t)) (j : Tendsto v f (𝓝[≠] b))
+    (e : ∀ᶠ N in atTop, ∀ᶠ n in f,
+      reading N (partialVariance s t (u n) N x) (variance s t (u n) x)=
+      reading N (partialVariance a b (v n) N y) (variance a b (v n) y)) : t=b := by
+  refine tendsto_nhds_unique (recover_area hs ht hx) ((recover_area ha hb hy).congr' ?_)
+  filter_upwards [e] with N p
+  exact tendsto_nhds_unique ((ratio_limit ha hb hy N).comp j)
+    (((ratio_limit hs ht hx N).comp i).congr' p)
+
+#print axioms reading_cancels
+#print axioms unknown_lapse
+#print axioms unique_area
+end ADM.Gowdy.Short
+

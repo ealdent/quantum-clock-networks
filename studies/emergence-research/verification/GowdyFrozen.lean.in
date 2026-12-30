@@ -1,0 +1,84 @@
+import GowdyCarrier
+
+noncomputable section
+namespace ADM.Gowdy.Short
+open Renorm Filter
+open UV (freq freq_ge freq_pos scaled)
+open Weyl (phase phase_norm phase_add phase_zero)
+open scoped InnerProductSpace Topology Interval
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 260000
+
+variable {s t a b r k : ℝ}
+def turnBound (r : ℝ) := S r*B r/(2*r)+S r/(8*r^2)
+def incrementBound (r : ℝ) := slowBound r+turnBound r
+
+theorem shifted (k s a b : ℝ) (hk : 0 < k) (ha : 0 < a) (hb : 0 < b) :
+    endpoint k s b-phase (k*(b-a))^2*endpoint k s a =
+      (X (scaled k s b)^2-(phase (k*(b-a))*X (scaled k s a))^2)/(8*k*a)+
+        X (scaled k s b)^2*((a:ℂ)-b)/(8*k*a*b) := by
+  unfold endpoint
+  have ca : (a:ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr ha.ne'
+  have cb : (b:ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hb.ne'
+  have ck : (k:ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hk.ne'
+  field_simp
+  ring
+
+theorem turn_error (hk : 1 ≤ k) (hr : 0 < r) (hs : r ≤ s)
+    (ha : r ≤ a) (hb : r ≤ b) :
+    ‖endpoint k s b-phase (k*(b-a))^2*endpoint k s a‖ ≤ turnBound r / k * |b-a| := by
+  have hp := zero_lt_one.trans_le hk
+  have hu := hr.trans_le ha
+  have hv := hr.trans_le hb
+  have h₁ := B_nonneg r
+  have h₂ := S_pos r
+  rw [shifted _ _ _ _ hp hu hv]
+  apply (norm_add_le _ _).trans
+  simp only [norm_div,norm_mul,norm_pow,← Complex.ofReal_sub,Complex.norm_real,Real.norm_eq_abs,
+    abs_of_pos hp,abs_of_pos hu,abs_of_pos hv,abs_sub_comm a b]
+  norm_num
+  rw [turnBound,add_div,add_mul]
+  apply add_le_add
+  · calc
+      _ ≤ (2*S r)*(2*B r/k*|b-a|)/(8*k*r) :=
+        div_le_div₀ (by positivity) (restart_square hk hr hs ha hb) (by positivity) (by gcongr)
+      _ = S r*B r/(2*r) / k * |b-a| / k := by field_simp; ring
+      _ ≤ _ := div_le_self (by positivity) hk
+  · calc
+      _ ≤ S r*|b-a|/(8*k*r*r) := by
+        exact div_le_div₀ (by positivity)
+          (mul_le_mul_of_nonneg_right (X_uniform_sq hk hr hs hb) (abs_nonneg _))
+            (by positivity) (by gcongr)
+      _ = _ := by ring
+
+def frozen (k s a b : ℝ) := (1-phase (k*(b-a))^2)*endpoint k s a
+
+/-- Unlike a bare O(1/k) primitive estimate, this bound is small in
+both the interval and frequency variables. -/
+theorem short_error (hk : 1 ≤ k) (hr : 0 < r) (hs : r ≤ s)
+    (ha : r ≤ a) (hb : r ≤ b) :
+    ‖(integrated k s a b).pair-frozen k s a b‖ ≤ incrementBound r / k * |b-a| := by
+  have he : ‖∫ t in a..b, slow k s t‖ ≤ slowBound r / k * |b-a| := by
+    apply intervalIntegral.norm_integral_le_of_norm_le_const
+    intro u hu
+    exact slow_uniform hk hr hs ((le_min ha hb).trans (Set.uIoc_subset_uIcc hu).1)
+  rw [integrated_pair_formula (zero_lt_one.trans_le hk) s (hr.trans_le ha) (hr.trans_le hb)]
+  rw [show ∀ z : ℂ, z-(endpoint k s b-endpoint k s a)-frozen k s a b=
+    z-(endpoint k s b-phase (k*(b-a))^2*endpoint k s a) from fun z => by unfold frozen; ring]
+  rw [incrementBound,add_div,add_mul]
+  exact (norm_sub_le _ _).trans (add_le_add he (turn_error hk hr hs ha hb))
+
+def rawAmplitude (k a b : ℝ) := |Real.sin (k*(b-a))|/(4*k*a)
+
+theorem frozen_size (hk : 0 < k) (ha : 0 < a) (s b : ℝ) :
+    ‖frozen k s a b‖=‖X (scaled k s a)‖^2 * rawAmplitude k a b := by
+  rw [frozen,endpoint,norm_mul,fringe_size,norm_div,norm_pow,norm_mul,norm_mul,
+    Complex.norm_real,Complex.norm_real,Real.norm_eq_abs,Real.norm_eq_abs,abs_of_pos hk,
+    abs_of_pos ha,rawAmplitude]
+  norm_num
+  ring
+
+#print axioms short_error
+#print axioms frozen_size
+end ADM.Gowdy.Short
+

@@ -1,0 +1,45 @@
+import GowdyLimits
+import ModularTime.GowEstimate
+
+noncomputable section
+namespace ADM.Gowdy.Inference
+open ModularTime.Gowdy
+open Physical UV Product Weyl
+open scoped InnerProductSpace Topology
+set_option maxHeartbeats 1500000
+set_option synthInstance.maxHeartbeats 270000
+
+open Filter
+
+theorem current (s : Time) {ψ : fixed} (p : Eligible 3 s ψ) :
+    close (observed 0 ψ) (fringe ∘ base s.val) := by
+  have a := fit (is_regular le_rfl p) s
+  simpa only [report,LinearIsometryEquiv.apply_symm_apply] using a
+
+/-- A single explicit estimator on the unlabeled probability panel. -/
+theorem decode (s : Time) {ψ : fixed} (p : Eligible 3 s ψ) {f : ℕ → ℝ}
+    (d : close f (observed 0 ψ)) :
+    Tendsto (estimateArea f) atTop (𝓝 s.val) :=
+  area_convergence s.property (d.trans (current s p))
+
+theorem decode_history {z : History.Space} (h : Regular z) (t : Time) :
+    Tendsto (estimateArea (report 0 t z)) atTop (𝓝 t.val) :=
+  area_convergence t.property (fit h t)
+
+theorem no_finite_prefix (s t : Time) {ψ : fixed} (p : Eligible 3 s ψ)
+    (K : ℕ) {ε : ℝ} (h : 0 < ε) :
+    ∃ φ : fixed, Eligible 3 t φ ∧ dist φ ψ < ε ∧
+      (∀ i, i<K → ∀ l, observed l ψ i=observed l φ i) ∧
+      Tendsto (estimateArea (observed 0 ψ)) atTop (𝓝 s.val) ∧
+      Tendsto (estimateArea (observed 0 φ)) atTop (𝓝 t.val) := by
+  obtain ⟨φ,q,v,w⟩ := any_area t p K h
+  have r := p
+  obtain ⟨g,_⟩ := p
+  exact ⟨φ,q,w,v.observed_eq g.unit,area_convergence s.property (current s r),
+    area_convergence t.property (current t q)⟩
+
+#print axioms decode
+#print axioms decode_history
+#print axioms no_finite_prefix
+end ADM.Gowdy.Inference
+

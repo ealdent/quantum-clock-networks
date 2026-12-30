@@ -1,0 +1,99 @@
+import GowdyOperator
+
+noncomputable section
+namespace ADM.Gowdy.Short
+open Renorm Filter
+open UV (freq freq_ge freq_pos scaled)
+open Weyl (phase phase_norm phase_add phase_zero)
+open scoped InnerProductSpace Topology Interval
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 260000
+
+variable {s t a b r k : ℝ}
+open Operator Physical Finset
+
+def cell (s a b : ℝ) (i : ℕ) :=
+  atSite i (integrated (freq i) s a b) (integratedCounter (freq i) a b)
+
+def band (s a b : ℝ) (N : ℕ) (x : test) :=
+  ∑ i ∈ range N, (cell s a b i).evaluate x
+
+def center (x : fixed) : fixed →L[ℂ] fixed :=
+  ContinuousLinearMap.id ℂ _ - (innerSL ℂ x).smulRight x
+
+theorem center_apply (x y : fixed) : center x y=y-⟪x,y⟫_ℂ • x := rfl
+
+def kicked (s a b : ℝ) (N : ℕ) (x : test) := center x.val (band s a b N x)
+def energy (s a b : ℝ) (N : ℕ) (x : test) := ‖kicked s a b N x‖^2
+
+def variance (s a b : ℝ) (x : test) :=
+  ‖center x.val (gammaChange s a b x)‖^2
+
+def partialVariance (s a b : ℝ) (N : ℕ) (x : test) :=
+  ‖center x.val (truncChange s a b N x)‖^2
+
+theorem physical_partial (s a b : ℝ) (N : ℕ) (x : test) :
+    partialVariance s a b N x=energy s a b N x/Back.period^2 := by
+  have h : truncChange s a b N x=period⁻¹ • band s a b N x := by
+    simp only [truncChange,LinearMap.smul_apply,LinearMap.sum_apply,band,cell]
+  rw [partialVariance,h,map_smul,norm_smul,mul_pow,norm_inv,period_norm,energy,kicked]
+  ring
+
+theorem partial_tendsto (hs : 0 < s) (ha : 0 < a) (hb : 0 < b) (x : test) :
+    Tendsto (fun N => partialVariance s a b N x) atTop (𝓝 (variance s a b x)) :=
+  (((center x.val).continuous.continuousAt.tendsto.comp
+    (truncChange_limit hs ha hb x)).norm).pow 2
+
+theorem cell_deriv (s : ℝ) (ha : 0 < a) (ht : 0 < t) (i : ℕ) (x : test) :
+    HasDerivAt (fun u => (cell s a u i).evaluate x) ((oscillator s t i).evaluate x) t := by
+  refine test_induction (P:=fun v =>
+    HasDerivAt (fun u => (cell s a u i).evaluate v) ((oscillator s t i).evaluate v) t)
+    x (fun w => ?_) ?_ ?_ ?_
+  · simp only [cell,oscillator,atSite_packet]
+    exact (avgMap.restrictScalars ℝ).hasFDerivAt.comp_hasDerivAt t (contribution_deriv s ha ht w i)
+  · simp only [map_zero]
+    exact hasDerivAt_const _ _
+  · intro x y h k
+    simp only [map_add]
+    exact h.add k
+  · intro c x h
+    simp only [map_smul]
+    exact h.const_smul c
+
+theorem kicked_deriv (s : ℝ) (ha : 0 < a) (ht : 0 < t) (N : ℕ) (x : test) :
+    HasDerivAt (fun u => kicked s a u N x) (fluct s t N x) t := by
+  have h : HasDerivAt (fun u => band s a u N x) (truncate s t N x) t := by
+    rw [truncate_apply]
+    exact HasDerivAt.fun_sum (u:=range N) fun i _ => cell_deriv s ha ht i x
+  exact ((center x.val).restrictScalars ℝ).hasFDerivAt.comp_hasDerivAt t h
+
+theorem cell_self (s a : ℝ) (i : ℕ) (x : test) :
+    (cell s a a i).evaluate x=0 := by
+  have q : integrated (freq i) s a a=silent := by
+    simp [integrated,Form.integral,silent]
+  have v : integratedCounter (freq i) a a=0 := by simp [integratedCounter]
+  rw [cell,q,v]
+  refine test_induction (P := fun v => (atSite i silent 0).evaluate v=0) x
+    (fun w => ?_) (map_zero _) ?_ ?_
+  · rw [atSite_packet,silent_action,map_zero]
+  · intro u v hu hv
+    rw [map_add,hu,hv,add_zero]
+  · intro c u hu
+    rw [map_smul,hu,smul_zero]
+
+theorem kicked_self (s a : ℝ) (N : ℕ) (x : test) : kicked s a a N x=0 := by
+  simp [kicked,band,cell_self]
+
+theorem finite_slope (s : ℝ) (ht : 0 < t) (N : ℕ) (x : test) :
+    Tendsto (fun u => energy s t u N x/(u-t)^2) (𝓝[≠] t) (𝓝 (‖fluct s t N x‖^2)) := by
+  have v := hasDerivAt_iff_tendsto_slope.mp (kicked_deriv s ht ht N x)
+  refine (v.norm.pow 2).congr (fun u => ?_)
+  rw [slope_def_module,kicked_self,sub_zero,norm_smul,mul_pow,norm_inv,Real.norm_eq_abs,
+    inv_pow,sq_abs,energy]
+  ring
+
+#print axioms partial_tendsto
+#print axioms kicked_deriv
+#print axioms finite_slope
+end ADM.Gowdy.Short
+

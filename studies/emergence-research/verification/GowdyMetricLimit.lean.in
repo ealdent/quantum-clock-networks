@@ -1,0 +1,79 @@
+import GowdyMetricBand
+import GowdyCusp
+
+noncomputable section
+namespace ADM.Gowdy.Short
+open Renorm Filter
+open UV (freq freq_ge freq_pos scaled)
+open Weyl (phase phase_norm phase_add phase_zero)
+open scoped InnerProductSpace Topology Interval
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 260000
+
+variable {s t a b r k : ℝ}
+open Operator Physical Finset
+
+theorem little {f : ℝ → ℝ} {c : ℝ}
+    (l : Tendsto (fun u => f u/(u-t)^2) (𝓝[≠] t) (𝓝 c)) :
+    Tendsto (fun u => f u/|u-t|) (𝓝[≠] t) (𝓝 0) := by
+  have v := (tendsto_id.mono_left (nhdsWithin_le_nhds (s:=({t}:Set ℝ)ᶜ))).sub_const t
+  rw [sub_self] at v
+  have k := l.mul v.abs
+  rw [abs_zero,mul_zero] at k
+  apply k.congr
+  intro u
+  change f u/(u-t)^2*|u-t|=_
+  rw [← sq_abs]
+  by_cases e : |u-t|=0
+  · simp [e]
+  · field_simp
+
+theorem finite_modes (s : ℝ) (ht : 0 < t) (N : ℕ) :
+    Tendsto (fun u => modesPower s t u N/|u-t|) (𝓝[≠] t) (𝓝 0) := by
+  have d (i : ℕ) : Tendsto (fun u => ‖(integrated (freq i) s t u).pair‖^2 / |u-t|)
+      (𝓝[≠] t) (𝓝 0) := by
+    have h := hasDerivAt_iff_tendsto_slope.mp (integrated_pair_deriv (freq_pos i) s ht ht)
+    have z : (integrated (freq i) s t t).pair=0 := by
+      rw [integrated_pair (freq_pos i) s ht ht,intervalIntegral.integral_same]
+    apply little (c:=‖(raw (freq i) s t).pair‖^2)
+    refine (h.norm.pow 2).congr (fun u => ?_)
+    rw [slope_def_module,z,sub_zero,norm_smul,mul_pow,norm_inv,Real.norm_eq_abs,inv_pow,sq_abs]
+    ring
+  simpa only [modesPower,Finset.sum_const_zero,Finset.sum_div] using
+    (tendsto_finset_sum (range N) (fun i _ => d i))
+
+theorem offset_small (s : ℝ) (ht : 0 < t) (N : ℕ) (x : test) :
+    Tendsto (fun u => offset s t u N x/|u-t|) (𝓝[≠] t) (𝓝 0) := by
+  have w := (little (finite_slope s ht N x)).sub ((finite_modes s ht N).const_mul 4)
+  simpa only [offset,sub_div,mul_div_assoc,mul_zero,sub_zero] using w
+
+/-- All modes first. The connected quadratic form of the short change
+is linear to leading order in the absolute area difference. -/
+theorem physical_cusp (hs : 0 < s) (ht : 0 < t) {x : test} (hx : ‖x.val‖=1) :
+    Tendsto (fun u => variance s t u x/|u-t|) (𝓝[≠] t)
+      (𝓝 (1/(32*Real.pi*t^2))) := by
+  obtain ⟨N,v⟩ := beyond x
+  have u := (((cusp hs ht).const_mul 4).add (offset_small s ht N x)).div_const (Back.period^2)
+  rw [show (4*(Real.pi/(32*t^2))+0)/Back.period^2=1/(32*Real.pi*t^2) by
+    unfold Back.period
+    field_simp
+    ring] at u
+  refine u.congr' ?_
+  filter_upwards [mem_nhdsWithin_of_mem_nhds (lt_mem_nhds ht)] with z p
+  rw [variance_formula hs ht p hx v]
+  ring
+
+/-- Fixed cutoff first. Here the connected form is quadratic. -/
+theorem physical_rate (s : ℝ) (ht : 0 < t) (x : test) (N : ℕ) :
+    Tendsto (fun u => partialVariance s t u N x/(u-t)^2) (𝓝[≠] t)
+      (𝓝 (‖gammaFluct s t N x‖^2)) := by
+  rw [gammaFluct_eq,norm_smul,mul_pow,norm_inv,period_norm,inv_pow,inv_mul_eq_div]
+  refine ((finite_slope s ht N x).div_const _).congr fun u => ?_
+  rw [physical_partial]
+  ring
+
+#print axioms offset_small
+#print axioms physical_cusp
+#print axioms physical_rate
+end ADM.Gowdy.Short
+

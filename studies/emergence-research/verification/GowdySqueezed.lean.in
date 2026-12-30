@@ -1,0 +1,59 @@
+import GowdyGround
+import GowdyPhysicalCriterion
+
+noncomputable section
+namespace ADM.Gowdy.Inference
+open ModularTime.Gowdy
+open Physical UV Product Weyl
+open scoped InnerProductSpace Topology
+set_option maxHeartbeats 1500000
+set_option synthInstance.maxHeartbeats 270000
+
+theorem rotate_line (M : Step) (h : M.det=1) (a b u : ℝ) :
+    Label.transfer M ⟨-(M.b*a+M.d*b)*u,(M.a*a+M.c*b)*u,0,0⟩ =
+      ⟨-b*u,a*u,0,0⟩ := by
+  unfold Step.det at h
+  simp only [Label.transfer,Step.top,Step.bot,Label.mk.injEq]
+  refine ⟨?_,?_,by ring,by ring⟩
+  · linear_combination -b*u*h
+  · linear_combination a*u*h
+
+def twist {ψ : fixed} (g : Ready ψ) {M : ℕ → Step} (h : ∀ i, (M i).det=1)
+    (T : Op Sector) (c : Covariant M T) :
+    Ready (⟨T ψ.val,(covariant_fixed M h T c _).mpr ψ.property⟩ : fixed) where
+  unit := (T.norm_map ψ.val).trans g.unit
+  A i := T ((M i).a • g.A i + (M i).b • g.B i)
+  B i := T ((M i).c • g.A i + (M i).d • g.B i)
+  differentiable i a b := by
+    have m := Probe.mapped T
+      (g.differentiable i ((M i).a*a+(M i).c*b) ((M i).b*a+(M i).d*b))
+    simp only [line,c i,rotate_line _ (h i)] at m
+    have e :
+        ((M i).a*a+(M i).c*b) • g.A i+((M i).b*a+(M i).d*b) • g.B i =
+        a • ((M i).a • g.A i+(M i).b • g.B i)+b • ((M i).c • g.A i+(M i).d • g.B i) := by
+      module
+    rw [e,map_add,← Complex.coe_smul,← Complex.coe_smul b,map_smul,map_smul] at m
+    simpa only [Complex.coe_smul] using m
+
+def squeeze (r b : ℝ) : Step :=
+  ⟨(Real.sqrt r)⁻¹,0,b/Real.sqrt r,Real.sqrt r⟩
+
+theorem squeeze_det {r : ℝ} (hr : 0 < r) (b : ℝ) : (squeeze r b).det=1 := by
+  simp [squeeze,Step.det,(Real.sqrt_pos.mpr hr).ne']
+
+def mass (r b : ℝ) := ((r-1)^2+b^2)/(4*r)
+
+theorem squeeze_mass {r : ℝ} (hr : 0 < r) (b : ℝ) :
+    ‖(squeeze r b).beta‖^2=mass r b := by
+  have p := Real.sqrt_pos.mpr hr
+  rw [Step.beta_sq,squeeze,mass]
+  dsimp
+  field_simp
+  ring_nf
+  rw [show (Real.sqrt r)^4=((Real.sqrt r)^2)^2 by ring,Real.sq_sqrt hr.le]
+  ring
+
+#print axioms twist
+#print axioms squeeze_mass
+end ADM.Gowdy.Inference
+

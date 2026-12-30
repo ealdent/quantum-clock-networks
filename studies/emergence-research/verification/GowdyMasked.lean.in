@@ -1,0 +1,64 @@
+import GowdyRegularity
+import GowdyTail
+
+noncomputable section
+namespace ADM.Gowdy.Inference
+open ModularTime.Gowdy
+open Physical UV Product Weyl
+open scoped InnerProductSpace Topology
+set_option maxHeartbeats 1500000
+set_option synthInstance.maxHeartbeats 270000
+
+open Filter
+
+def Unchanged (K : ℕ) (ψ : fixed) : Prop :=
+  ∃ T : Op Sector, ψ.val=T vacuumKet ∧
+    ∀ i, i<K → ∀ z : Label, ∀ x, T (Local i z x)=Local i z (T x)
+
+theorem Unchanged.local_eq {K : ℕ} {ψ : fixed} (h : Unchanged K ψ) (i : ℕ) (a : i<K)
+    (z : Label) : ⟪ψ.val,Local i z ψ.val⟫_ℂ=⟪vacuumKet,Local i z vacuumKet⟫_ℂ := by
+  obtain ⟨T,hT,p⟩ := h
+  rw [hT,← p i a z,LinearIsometryEquiv.inner_map_map]
+
+theorem hidden (s : Time) (r b : ℕ → ℝ) (p : ∀ n, 0 < r n)
+    (d : Summable (fun n => mass (r n) (b n))) (K : ℕ) {ε : ℝ} (h : 0 < ε) :
+    ∃ ψ : fixed, Unchanged K ψ ∧ dist ψ Physical.vacuum ≤ ε ∧ ∃ g : Ready ψ,
+      ∀ᶠ i in atTop, let m := (g.field s).modes i
+                    m.P s.val=(r i)⁻¹ ∧ m.Q s.val=r i+(b i)^2/r i ∧ m.R s.val=b i/r i := by
+  let M (i : ℕ) := squeeze (r i) (b i)
+  have det (i : ℕ) : (M i).det=1 := squeeze_det (p i) _
+  obtain ⟨N,hN,T,c,w⟩ := approximate det
+    (d.congr (fun i => (squeeze_mass (p i) (b i)).symm)) K h
+  obtain ⟨g,hg⟩ := ground
+  refine ⟨_,⟨T,rfl,?_⟩,w,twist g (mask_det det N) T c,?_⟩
+  · intro i hi z x
+    rw [c i,masked,if_pos (hi.trans_le hN),trivial_law]
+  · filter_upwards [eventually_ge_atTop N] with i hi
+    obtain ⟨a,l,j⟩ := transformed g hg (mask_det det N) T c s i
+    refine ⟨a.trans ?_,l.trans ?_,j.trans ?_⟩
+    · simp [masked,if_neg hi.not_gt,M,squeeze,Real.sq_sqrt (p i).le]
+    · simp [masked,if_neg hi.not_gt,M,squeeze,div_pow,Real.sq_sqrt (p i).le,add_comm]
+    · simp only [masked,if_neg hi.not_gt,M,squeeze,zero_mul,add_zero,div_eq_mul_inv]
+      rw [mul_left_comm,← sq,inv_pow,Real.sq_sqrt (p i).le]
+
+theorem masked_regular (s : Time) (K : ℕ) {ε : ℝ} (h : 0 < ε) :
+    ∃ ψ : fixed, Unchanged K ψ ∧ dist ψ Physical.vacuum ≤ ε ∧
+      ∀ p : ℝ, Eligible p s ψ := by
+  obtain ⟨ψ,v,w,g,d⟩ := hidden s (fun i => rate (tick i) s.val) (fun _ => 0)
+    (fun _ => rate_pos _ _) (reference_mass s) K h
+  refine ⟨ψ,v,w,fun p => ⟨g,?_⟩⟩
+  unfold budget
+  apply Summable.of_norm_bounded_eventually_nat (show Summable (fun _ : ℕ => (0:ℝ)) from summable_zero)
+  filter_upwards [d] with i hi
+  have k : ((g.field s).modes i).excess s.val=0 := by
+    rw [Moments.excess,Moments.load,hi.1,hi.2.1]
+    have l := rate_pos (tick i) s.val
+    field_simp
+    ring
+  simp [k]
+
+#print axioms Unchanged.local_eq
+#print axioms hidden
+#print axioms masked_regular
+end ADM.Gowdy.Inference
+

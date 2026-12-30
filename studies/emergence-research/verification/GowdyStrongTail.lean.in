@@ -1,0 +1,71 @@
+import GowdyMasked
+
+noncomputable section
+namespace ADM.Gowdy.Inference
+open ModularTime.Gowdy
+open Physical UV Product Weyl
+open scoped InnerProductSpace Topology
+set_option maxHeartbeats 1500000
+set_option synthInstance.maxHeartbeats 270000
+
+open Filter
+variable {M : ℕ → Step} (d : ∀ i, (M i).det=1) (s : Summable (fun i => ‖(M i).beta‖^2))
+
+def topUnitary (N : ℕ) : Op Sector :=
+  implement Position₂.h (highPlane M d N) (buried d N s).1
+
+theorem top_covariant (N : ℕ) : Covariant (masked M N) (topUnitary d s N) :=
+  supported d N _
+
+theorem low (N : ℕ) (i : ℕ) (a : i < N) (z : Label) (x : Sector) :
+    topUnitary d s N (Local i z x)=Local i z (topUnitary d s N x) := by
+  rw [top_covariant d s N i,masked,if_pos a,trivial_law]
+
+theorem disappears (x : Sector) :
+    Tendsto (fun N => topUnitary d s N x) atTop (𝓝 x) := by
+  apply tendsto_of_ket Position₂.h (topUnitary d s)
+    (LinearIsometryEquiv.refl ℂ Sector) _ x
+  intro f
+  apply Metric.tendsto_nhds.mpr
+  intro ε h
+  obtain ⟨m,p⟩ := uniform_tail Position₂.h (full_plane d s).summable f (half_pos h)
+  filter_upwards [eventually_ge_atTop m] with N hi
+  have e := p _ (buried d N s).1 (buried d N s).2
+  have k : cutoff Position₂.h (highPlane M d N) m (ket f)=ket f := by
+    rw [cutoff_ket]
+    apply congrArg ket
+    apply Subtype.ext
+    funext i
+    by_cases b : i<m
+    · simp [change_apply,b,highPlane,b.trans_le hi]
+    · simp [change_apply,b]
+  rw [k,dist_comm] at e
+  exact lt_of_le_of_lt e (half_lt_self h)
+
+def EquivalentBelow (K : ℕ) (ψ φ : fixed) : Prop :=
+  ∃ T : Op Sector, φ.val=T ψ.val ∧
+    ∀ i, i<K → ∀ z : Label, ∀ x, T (Local i z x)=Local i z (T x)
+
+theorem EquivalentBelow.trans {K : ℕ} {ψ φ ξ : fixed}
+    (a : EquivalentBelow K ψ φ) (b : EquivalentBelow K φ ξ) : EquivalentBelow K ψ ξ := by
+  obtain ⟨A,h,f⟩ := a
+  obtain ⟨B,j,g⟩ := b
+  refine ⟨A.trans B,by rw [j,h]; rfl,fun i hi z x => ?_⟩
+  simp only [LinearIsometryEquiv.trans_apply,f i hi,g i hi]
+
+theorem EquivalentBelow.observed_eq {K : ℕ} {ψ φ : fixed}
+    (q : EquivalentBelow K ψ φ) (p : ‖ψ‖=1) (i : ℕ) (a : i<K) (l : ℝ) :
+    observed l ψ i=observed l φ i := by
+  obtain ⟨A,h,f⟩ := q
+  have u : ‖φ‖=1 := by
+    change ‖φ.val‖=1
+    rw [h,A.norm_map]
+    exact p
+  rw [observed,effect,Binary.test_rule _ _ p,observed,effect,Binary.test_rule _ _ u]
+  change (1+(⟪ψ.val,Local i _ ψ.val⟫_ℂ).re)/2=(1+(⟪φ.val,Local i _ φ.val⟫_ℂ).re)/2
+  rw [h,← f i a,LinearIsometryEquiv.inner_map_map]
+
+#print axioms disappears
+#print axioms EquivalentBelow.observed_eq
+end ADM.Gowdy.Inference
+

@@ -1,0 +1,106 @@
+import GowdyInitial
+
+noncomputable section
+namespace ADM.Gowdy.Inference
+open ModularTime.Gowdy
+open Physical UV Product Weyl
+open scoped InnerProductSpace Topology
+set_option maxHeartbeats 1500000
+set_option synthInstance.maxHeartbeats 270000
+
+/-- A normal physical vector with arbitrarily prescribed sequence of
+pure covariances, subject only to square-summable squeezing. -/
+theorem realize (s : Time) (r b : ℕ → ℝ) (p : ∀ n, 0 < r n)
+    (d : Summable (fun n => mass (r n) (b n))) :
+    ∃ ψ : fixed, ∃ g : Ready ψ, ∀ i,
+      let m := (g.field s).modes i
+      m.P s.val=(r i)⁻¹ ∧ m.Q s.val=r i+(b i)^2/r i ∧ m.R s.val=b i/r i := by
+  let M (i : ℕ) := squeeze (r i) (b i)
+  have h (i : ℕ) : (M i).det=1 := squeeze_det (p i) _
+  obtain ⟨T,c⟩ := (Physical.criterion M h).mpr
+    (d.congr (fun i => (squeeze_mass (p i) (b i)).symm))
+  obtain ⟨g,hg⟩ := ground
+  refine ⟨_,twist g h T c,fun i => ?_⟩
+  obtain ⟨a,l,j⟩ := transformed g hg h T c s i
+  refine ⟨a.trans ?_,l.trans ?_,j.trans ?_⟩
+  · simp [M,squeeze,Real.sq_sqrt (p i).le]
+  · simp [M,squeeze,div_pow,Real.sq_sqrt (p i).le,add_comm]
+  · simp only [M,squeeze,zero_mul,add_zero,div_eq_mul_inv]
+    rw [mul_left_comm,← sq,inv_pow,Real.sq_sqrt (p i).le]
+
+def Eligible (p : ℝ) (t : Time) (ψ : fixed) : Prop :=
+  ∃ g : Ready ψ, budget p (fun n => ((g.field t).modes n).excess t.val)
+
+theorem is_regular {p : ℝ} {s : Time} {ψ : fixed} (a : 3 ≤ p)
+    (h : Eligible p s ψ) : Regular ((History.atArea s).symm ψ) := by
+  refine ⟨s,?_⟩
+  rw [LinearIsometryEquiv.apply_symm_apply]
+  obtain ⟨g,d⟩ := h
+  exact ⟨g,budget.cubic.mp (d.lower a)⟩
+
+theorem massless (s : Time) {p : ℝ} (h : p < 3) :
+    Eligible p s Physical.vacuum := by
+  obtain ⟨g,hg⟩ := ground
+  refine ⟨g,?_⟩
+  have e (n : ℕ) : ((g.field s).modes n).excess s.val=launchCost s.val n := by
+    obtain ⟨a,b,_⟩ := self_data g s n
+    rw [Moments.excess,Moments.load,a,b,(hg n).1,norm_smul,Complex.norm_I,one_mul,
+      (hg n).2,launchCost]
+    ring
+  simp_rw [e]
+  exact (launch_iff s.property p).mpr h
+
+theorem reference_mass (s : Time) :
+    Summable (fun n => mass (rate (tick n) s.val) 0) := by
+  have i := (launch_iff s.property 0).mpr (by norm_num)
+  simp only [budget,neg_zero,Real.rpow_zero,one_mul] at i
+  apply (i.mul_left (1/4)).congr
+  intro n
+  have a := rate_pos (tick n) s.val
+  unfold mass launchCost
+  field_simp
+  ring
+
+theorem regular_exists (s : Time) :
+    ∃ ψ : fixed, ∀ p : ℝ, Eligible p s ψ := by
+  obtain ⟨ψ,g,d⟩ := realize s (fun n => rate (tick n) s.val) (fun _ => 0)
+    (fun _ => rate_pos _ _) (reference_mass s)
+  refine ⟨ψ,fun p => ⟨g,?_⟩⟩
+  have k (n : ℕ) : ((g.field s).modes n).excess s.val=0 := by
+    rw [Moments.excess,Moments.load,(d n).1,(d n).2.1]
+    have l := rate_pos (tick n) s.val
+    field_simp
+    ring
+  simp [budget,k]
+  exact summable_zero
+
+theorem nonempty_regular : ∃ z, Regular z := by
+  let t := History.areaAt 0
+  obtain ⟨ψ,h⟩ := regular_exists t
+  exact ⟨_,is_regular le_rfl (h 3)⟩
+
+/-- Exact threshold on the common scaled physical Hilbert space.
+Both candidate vectors and both slices may vary. -/
+theorem critical (p : ℝ) :
+    (∀ s t : Time, ∀ ψ φ : fixed, Eligible p s ψ → Eligible p t φ →
+      close (observed 0 ψ) (observed 0 φ) → s=t) ↔ 3 ≤ p := by
+  constructor
+  · intro h
+    by_contra! b
+    let s : Time := ⟨1,show (0:ℝ) < 1 by norm_num⟩
+    let t : Time := ⟨2,show (0:ℝ) < 2 by norm_num⟩
+    have eq := h s t _ _ (massless s b) (massless t b)
+      (by simp [close,finiteCost]; exact summable_zero)
+    have bad : (1:ℝ)=2 := congrArg Subtype.val eq
+    norm_num at bad
+  · intro h s t ψ φ a b c
+    apply unique_area (is_regular h a) (is_regular h b)
+    simpa only [report,LinearIsometryEquiv.apply_symm_apply] using c
+
+#print axioms critical
+#print axioms realize
+#print axioms massless
+#print axioms regular_exists
+#print axioms nonempty_regular
+end ADM.Gowdy.Inference
+

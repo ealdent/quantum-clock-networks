@@ -1,0 +1,81 @@
+import GowdyTruncated
+
+noncomputable section
+namespace ADM.Gowdy.Short
+open Renorm Filter
+open UV (freq freq_ge freq_pos scaled)
+open Weyl (phase phase_norm phase_add phase_zero)
+open scoped InnerProductSpace Topology Interval
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 260000
+
+variable {s t a b r k : ℝ}
+open Operator Physical Finset
+
+def quiet (x : test) (N : ℕ) := ∀ i, N ≤ i → EmptyAt x i ∧ tailAction x i
+
+theorem beyond (x : test) : ∃ N, quiet x N :=
+  eventually_atTop.mp ((empty_tail x).and (action_tail x))
+
+theorem next_cell (s a b : ℝ) {x : test} (hx : ‖x.val‖=1)
+    {i : ℕ} (e : EmptyAt x i) (p : tailAction x i) :
+    kicked s a b (i+1) x = kicked s a b i x +
+      (2*(integrated (freq i) s a b).pair) • insertPair i x.val := by
+  let F := integrated (freq i) s a b
+  let c := integratedCounter (freq i) a b
+  have h : (cell s a b i).evaluate x =
+      tracePart F c • x.val + (2*F.pair) • insertPair i x.val := Subtype.ext (p F c)
+  have hv : ⟪x.val,x.val⟫_ℂ=1 := by rw [inner_self_eq_norm_sq_to_K,hx]; norm_num
+  have ho : ⟪x.val,insertPair i x.val⟫_ℂ=0 := by rw [←inner_conj_symm,e.orthogonal,map_zero]
+  have ht : band s a b (i+1) x = band s a b i x+(cell s a b i).evaluate x := sum_range_succ _ _
+  rw [kicked,ht,h,map_add,← kicked,center_apply,inner_add_right,inner_smul_right,inner_smul_right,
+    hv,ho]
+  dsimp only [F]
+  module
+
+theorem energy_add (s a b : ℝ) {x : test} (hx : ‖x.val‖=1)
+    {i : ℕ} (e : EmptyAt x i) (p : tailAction x i) :
+    energy s a b (i+1) x = energy s a b i x + 4*‖(integrated (freq i) s a b).pair‖^2 := by
+  have hn : ‖insertPair i x.val‖ = 1 := ((flipAt i).norm_map _).trans hx
+  have ho : ⟪insertPair i x.val,kicked s a b i x⟫_ℂ = 0 := by
+    rw [kicked,center_apply,inner_sub_right,inner_smul_right,e.orthogonal,mul_zero,sub_zero,
+      band,inner_sum]
+    refine sum_eq_zero fun j hj => ?_
+    have h := (mem_range.mp hj).ne'
+    rw [e.amplitude]
+    simp [cell,atSite,h,silent_pair]
+  rw [energy,next_cell s a b hx e p,pythagoras]
+  · rw [norm_smul,hn,mul_one,norm_mul,Complex.norm_ofNat,energy]
+    ring
+  · rw [inner_smul_right,←inner_conj_symm,ho,map_zero,mul_zero]
+
+def modesPower (s a b : ℝ) (N : ℕ) :=
+  ∑ j ∈ range N, ‖(integrated (freq j) s a b).pair‖^2
+
+def offset (s a b : ℝ) (N : ℕ) (x : test) :=
+  energy s a b N x - 4*modesPower s a b N
+
+theorem freeze (s a b : ℝ) {x : test} (hx : ‖x.val‖=1) {N : ℕ} (v : quiet x N)
+    (n : ℕ) (h : N ≤ n) : offset s a b n x=offset s a b N x := by
+  induction n, h using Nat.le_induction with
+  | base => rfl
+  | succ n h ih =>
+    obtain ⟨e,p⟩ := v n h
+    rw [← ih,offset,energy_add s a b hx e p,modesPower,sum_range_succ,offset,modesPower]
+    ring
+
+theorem variance_formula (hs : 0 < s) (ha : 0 < a) (hb : 0 < b)
+    {x : test} (hx : ‖x.val‖=1) {N : ℕ} (v : quiet x N) :
+    variance s a b x=(4*pairPower s a b+offset s a b N x)/Back.period^2 := by
+  have h : Tendsto (modesPower s a b) atTop (𝓝 (pairPower s a b)) :=
+    (integrated_pair_summable hs ha hb).hasSum.tendsto_sum_nat
+  refine tendsto_nhds_unique (partial_tendsto hs ha hb x)
+    ((((h.const_mul 4).add_const (offset s a b N x)).div_const _).congr' ?_)
+  filter_upwards [eventually_ge_atTop N] with n hn
+  rw [physical_partial,← freeze s a b hx v n hn,offset]
+  ring
+
+#print axioms energy_add
+#print axioms variance_formula
+end ADM.Gowdy.Short
+

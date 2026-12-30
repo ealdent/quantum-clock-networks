@@ -1,0 +1,57 @@
+import GowdySqueezed
+
+noncomputable section
+namespace ADM.Gowdy.Inference
+open ModularTime.Gowdy
+open Physical UV Product Weyl
+open scoped InnerProductSpace Topology
+set_option maxHeartbeats 1500000
+set_option synthInstance.maxHeartbeats 270000
+
+theorem self_data {ψ : fixed} (g : Ready ψ) (s : Time) (i : ℕ) :
+    let m := (g.field s).modes i
+    m.P s.val=2*‖g.A i‖^2 ∧ m.Q s.val=2*‖g.B i‖^2 ∧
+    m.R s.val=2*(⟪g.A i,g.B i⟫_ℂ).re := by
+  have a : g.position s i s.val=g.A i := by
+    simp [Ready.position,scaled,(launch_data (freq_pos i) s.property 1 0).1,
+      (launch_data (freq_pos i) s.property 0 1).1]
+  have b : g.momentum s i s.val=g.B i := by
+    simp [Ready.momentum,scaled,(launch_data (freq_pos i) s.property 1 0).2,
+      (launch_data (freq_pos i) s.property 0 1).2]
+  change 2*‖g.position s i s.val‖^2=_ ∧ 2*‖g.momentum s i s.val‖^2=_ ∧
+    2*(⟪g.position s i s.val,g.momentum s i s.val⟫_ℂ).re=_
+  rw [a,b]
+  exact ⟨rfl,rfl,rfl⟩
+
+theorem gram {A B : Sector} (e : B=Complex.I • A) (h : ‖A‖^2=1/2)
+    (a b c d : ℝ) :
+    2*(⟪a • A+b • B,c • A+d • B⟫_ℂ).re=a*c+b*d := by
+  rw [e,← Complex.coe_smul,← Complex.coe_smul b,← Complex.coe_smul c,← Complex.coe_smul d,
+    smul_smul,smul_smul,← add_smul,← add_smul,inner_smul_left,inner_smul_right,
+    inner_self_eq_norm_sq_to_K,RCLike.ofReal_eq_complex_ofReal,← Complex.ofReal_pow,h]
+  simp
+  ring
+
+theorem norm_data {A B : Sector} (e : B=Complex.I • A) (h : ‖A‖^2=1/2)
+    (a b : ℝ) : 2*‖a • A+b • B‖^2=a^2+b^2 := by
+  have k := gram e h a b a b
+  rw [inner_self_eq_norm_sq_to_K,RCLike.ofReal_eq_complex_ofReal,← Complex.ofReal_pow,
+    Complex.ofReal_re] at k
+  linarith
+
+theorem transformed (g : Ready Physical.vacuum)
+    (hg : ∀ i, g.B i=Complex.I • g.A i ∧ ‖g.A i‖^2=1/2)
+    {M : ℕ → Step} (h : ∀ i, (M i).det=1)
+    (T : Op Sector) (c : Covariant M T) (s : Time) (i : ℕ) :
+    let m := ((twist g h T c).field s).modes i
+    m.P s.val=(M i).a^2+(M i).b^2 ∧ m.Q s.val=(M i).c^2+(M i).d^2 ∧
+    m.R s.val=(M i).a*(M i).c+(M i).b*(M i).d := by
+  obtain ⟨a,b,d⟩ := self_data (twist g h T c) s i
+  refine ⟨a.trans ?_,b.trans ?_,d.trans ?_⟩
+  · simp only [twist,T.norm_map,norm_data (hg i).1 (hg i).2]
+  · simp only [twist,T.norm_map,norm_data (hg i).1 (hg i).2]
+  · simp only [twist,T.inner_map_map,gram (hg i).1 (hg i).2]
+
+#print axioms transformed
+end ADM.Gowdy.Inference
+

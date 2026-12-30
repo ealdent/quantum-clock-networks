@@ -1,0 +1,76 @@
+import GowdyRenormIntegralPair
+import GowdyWeylAction
+
+noncomputable section
+namespace ADM.Gowdy.Short
+open Renorm Filter
+open UV (freq freq_ge freq_pos scaled)
+open Weyl (phase phase_norm phase_add phase_zero)
+open scoped InnerProductSpace Topology Interval
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 260000
+
+variable {s t a b r k : ℝ}
+open Set
+open Complex (I)
+
+theorem quadrature (M : UV.Step) : R M-I*X M= -2*I*M.beta := by
+  apply Complex.ext <;> simp [R,X,UV.Step.beta] <;> ring
+
+def rotating (k s b z : ℝ) := phase (k*(b-z))*X (scaled k s z)
+def rotatingSlope (k s b z : ℝ) :=
+  phase (k*(b-z))*(k:ℂ)*(-2*I)*(scaled k s z).beta
+
+theorem rotating_deriv (hk : 0 < k) (s b : ℝ) (ht : 0 < t) :
+    HasDerivAt (rotating k s b) (rotatingSlope k s b t) t := by
+  have u := ((((hasDerivAt_id' t).const_sub b).const_mul k).ofReal_comp.mul_const I).cexp
+  convert u.mul (X_deriv hk s ht) using 1
+  unfold rotatingSlope phase
+  push_cast
+  linear_combination -Complex.exp ((k:ℂ)*((b:ℂ)-t)*I)*(k:ℂ)*quadrature (scaled k s t)
+
+theorem rotating_norm (hk : 0 < k) (hr : 0 < r) (hs : r ≤ s) (ht : r ≤ t) (b : ℝ) :
+    ‖rotatingSlope k s b t‖ ≤ 2*B r/k := by
+  simp only [rotatingSlope,norm_mul,phase_norm,one_mul,Complex.norm_real,Real.norm_eq_abs,
+    abs_of_pos hk,norm_neg,Complex.norm_I,mul_one]
+  norm_num
+  exact (mul_le_mul_of_nonneg_left (beta_uniform hk hr hs ht) (by positivity)).trans_eq
+    (by field_simp)
+
+theorem restart (hk : 1 ≤ k) (hr : 0 < r) (hs : r ≤ s) (ha : r ≤ a) (hb : r ≤ b) :
+    ‖X (scaled k s b)-phase (k*(b-a))*X (scaled k s a)‖ ≤ 2*B r/k*|b-a| := by
+  have hp := zero_lt_one.trans_le hk
+  have g (z : ℝ) (hz : z ∈ Icc (min a b) (max a b)) : r ≤ z := (le_min ha hb).trans hz.1
+  have e := (convex_Icc (min a b) (max a b)).norm_image_sub_le_of_norm_hasDerivWithin_le
+    (fun z hz => (rotating_deriv hp s b (hr.trans_le (g z hz))).hasDerivWithinAt)
+    (fun z hz => rotating_norm hp hr hs (g z hz) b)
+    (show a ∈ Icc (min a b) (max a b) from ⟨min_le_left _ _,le_max_left _ _⟩)
+    (show b ∈ Icc (min a b) (max a b) from ⟨min_le_right _ _,le_max_right _ _⟩)
+  simpa only [rotating,sub_self,mul_zero,phase_zero,one_mul,Real.norm_eq_abs] using e
+
+theorem restart_square (hk : 1 ≤ k) (hr : 0 < r) (hs : r ≤ s)
+    (ha : r ≤ a) (hb : r ≤ b) :
+    ‖X (scaled k s b)^2-(phase (k*(b-a))*X (scaled k s a))^2‖ ≤
+      (2*S r)*(2*B r/k*|b-a|) := by
+  rw [sq_sub_sq,norm_mul]
+  apply mul_le_mul _ (restart hk hr hs ha hb) (norm_nonneg _) (by have := S_pos r; positivity)
+  apply (norm_add_le _ _).trans
+  rw [norm_mul,phase_norm,one_mul,two_mul]
+  exact add_le_add (X_uniform hk hr hs hb) (X_uniform hk hr hs ha)
+
+theorem fringe_size (t : ℝ) : ‖1-phase t^2‖ = 2*|Real.sin t| := by
+  have h : 1-phase t^2 = -2*phase t*(Real.sin t:ℂ)*I := by
+    have a : phase t*phase (-t)=1 := by rw [← phase_add,add_neg_cancel,phase_zero]
+    have b : phase (-t)-phase t= -2*(Real.sin t:ℂ)*I := by
+      simp only [phase,Complex.exp_mul_I,Complex.ofReal_neg,Complex.cos_neg,
+        Complex.sin_neg,Complex.ofReal_sin]
+      ring
+    linear_combination -a+phase t*b
+  rw [h,norm_mul,norm_mul,norm_mul,norm_neg,phase_norm,Complex.norm_real,Real.norm_eq_abs,
+    Complex.norm_I]
+  norm_num
+
+#print axioms restart
+#print axioms fringe_size
+end ADM.Gowdy.Short
+

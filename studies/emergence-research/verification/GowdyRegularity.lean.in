@@ -1,0 +1,72 @@
+import GowdyAdmissible
+
+noncomputable section
+namespace ADM.Gowdy.Inference
+open ModularTime.Gowdy
+open Physical UV Product Weyl
+open scoped InnerProductSpace Topology
+set_option maxHeartbeats 1500000
+set_option synthInstance.maxHeartbeats 270000
+
+open History
+namespace Ready
+variable {ψ : fixed} (g : Ready ψ)
+
+def transported (s t : Time) : Ready (Physical.evolve s t ψ) :=
+  twist g (Fock.determinant s t) (evolution s t) (covariant s t)
+
+theorem transported_moments (s t : Time) (i : ℕ) :
+    let m := (g.field s).modes i
+    let w := ((g.transported s t).field t).modes i
+    w.P t.val=m.P t.val ∧ w.Q t.val=m.Q t.val ∧ w.R t.val=m.R t.val := by
+  obtain ⟨a,b,c⟩ := self_data (g.transported s t) t i
+  refine ⟨a.trans ?_,b.trans ?_,c.trans ?_⟩
+  · rw [transported,twist]
+    dsimp
+    rw [(evolution s t).norm_map]
+    rfl
+  · rw [transported,twist]
+    dsimp
+    rw [(evolution s t).norm_map]
+    rfl
+  · rw [transported,twist]
+    dsimp
+    rw [(evolution s t).inner_map_map]
+    rfl
+
+end Ready
+
+theorem preserve (s t : Time) {ψ : fixed} (d : Eligible 3 s ψ) :
+    Eligible 3 t (Physical.evolve s t ψ) := by
+  obtain ⟨g,e⟩ := d
+  have v := Waves.move s.property t.property
+    (w:=(g.field s).modes) (budget.cubic.mp e)
+  refine ⟨g.transported s t,budget.cubic.mpr ?_⟩
+  have f (i : ℕ) :
+      (((g.transported s t).field t).modes i).excess t.val=
+      ((g.field s).modes i).excess t.val := by
+    obtain ⟨j,k,_⟩ := g.transported_moments s t i
+    rw [Moments.excess,Moments.load,j,k]
+    rfl
+  simp_rw [f]
+  exact v
+
+theorem regular_at (t : Time) (z : History.Space) :
+    Regular z ↔ Eligible 3 t (atArea t z) := by
+  constructor
+  · rintro ⟨s,g,d⟩
+    rw [← transition s t z]
+    exact preserve s t ⟨g,budget.cubic.mpr d⟩
+  · rintro ⟨g,h⟩
+    exact ⟨t,g,budget.cubic.mp h⟩
+
+theorem exclusion (s t : Time) {ψ : fixed} (a : Eligible 3 s ψ)
+    (b : Eligible 3 t ψ) : s=t :=
+  (critical 3).mpr le_rfl s t ψ ψ a b (by simp [close,finiteCost]; exact summable_zero)
+
+#print axioms Ready.transported_moments
+#print axioms preserve
+#print axioms regular_at
+#print axioms exclusion
+end ADM.Gowdy.Inference
+

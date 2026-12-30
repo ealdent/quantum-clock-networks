@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="566" viewBox="0 0 1110 566" role="img" aria-labelledby="title desc">
+<title id="title">Perfectly distinguishable conditional states</title>
+<desc id="desc">The limiting conditional reading weight increases with width times duration, with flat intervals and short regions where approaching the boundary requires four energies. At a budget of 13.3981 the four optimal weights are 45.93, 45.93, 4.07 and 4.07 percent.</desc>
+<rect width="1110" height="566" fill="#fff"/>
+<g font-family="DejaVu Sans,Arial,sans-serif" stroke-linecap="round">
+<text x="42.00" y="43.00" fill="#162b41" text-anchor="start" font-size="26" font-weight="700">When can two readings give perfectly distinguishable states?</text>
+<text x="43.00" y="73.00" fill="#4b5d70" text-anchor="start" font-size="17" font-weight="400">β is the probability of the reading ray given that the state lies in the observer space.</text>
+<text x="83.00" y="124.00" fill="#162b41" text-anchor="start" font-size="16" font-weight="700">Upper limit on β,  Λ(W)</text>
+<path d="M82.00 424.20L672.00 424.20" stroke="#d8e1e7" stroke-width="1"/>
+<text x="68.00" y="429.20" fill="#4b5d70" text-anchor="end" font-size="14" font-weight="400">50%</text>
+<path d="M82.00 372.20L672.00 372.20" stroke="#d8e1e7" stroke-width="1"/>
+<text x="68.00" y="377.20" fill="#4b5d70" text-anchor="end" font-size="14" font-weight="400">55%</text>
+<path d="M82.00 320.20L672.00 320.20" stroke="#d8e1e7" stroke-width="1"/>
+<text x="68.00" y="325.20" fill="#4b5d70" text-anchor="end" font-size="14" font-weight="400">60%</text>
+<path d="M82.00 268.20L672.00 268.20" stroke="#d8e1e7" stroke-width="1"/>
+<text x="68.00" y="273.20" fill="#4b5d70" text-anchor="end" font-size="14" font-weight="400">65%</text>
+<path d="M82.00 216.20L672.00 216.20" stroke="#d8e1e7" stroke-width="1"/>
+<text x="68.00" y="221.20" fill="#4b5d70" text-anchor="end" font-size="14" font-weight="400">70%</text>
+<path d="M82.00 164.20L672.00 164.20" stroke="#d8e1e7" stroke-width="1"/>
+<text x="68.00" y="169.20" fill="#4b5d70" text-anchor="end" font-size="14" font-weight="400">75%</text>
+<path d="M82.00 449.00L82.00 455.00" stroke="#4b5d70" stroke-width="1.5"/>
+<text x="82.00" y="478.00" fill="#4b5d70" text-anchor="middle" font-size="15" font-weight="400">π</text>
+<path d="M180.33 449.00L180.33 455.00" stroke="#4b5d70" stroke-width="1.5"/>
+<text x="180.33" y="478.00" fill="#4b5d70" text-anchor="middle" font-size="15" font-weight="400">2π</text>
+<path d="M278.67 449.00L278.67 455.00" stroke="#4b5d70" stroke-width="1.5"/>
+<text x="278.67" y="478.00" fill="#4b5d70" text-anchor="middle" font-size="15" font-weight="400">3π</text>
+<path d="M377.00 449.00L377.00 455.00" stroke="#4b5d70" stroke-width="1.5"/>
+<text x="377.00" y="478.00" fill="#4b5d70" text-anchor="middle" font-size="15" font-weight="400">4π</text>
+<path d="M475.33 449.00L475.33 455.00" stroke="#4b5d70" stroke-width="1.5"/>
+<text x="475.33" y="478.00" fill="#4b5d70" text-anchor="middle" font-size="15" font-weight="400">5π</text>
+<path d="M573.67 449.00L573.67 455.00" stroke="#4b5d70" stroke-width="1.5"/>
+<text x="573.67" y="478.00" fill="#4b5d70" text-anchor="middle" font-size="15" font-weight="400">6π</text>
+<path d="M672.00 449.00L672.00 455.00" stroke="#4b5d70" stroke-width="1.5"/>
+<text x="672.00" y="478.00" fill="#4b5d70" text-anchor="middle" font-size="15" font-weight="400">7π</text>
+<path d="M82.00 449.00L672.00 449.00" stroke="#4b5d70" stroke-width="1"/>
+<text x="377.00" y="508.00" fill="#162b41" text-anchor="middle" font-size="16" font-weight="400">Energy width × duration / ℏ   (radians)</text>
+<text x="377.00" y="540.00" fill="#4b5d70" text-anchor="middle" font-size="14" font-weight="400">Perfect distinction requires β strictly below the curve.</text>
+<polyline points="82.00,424.20 84.01,424.20 86.01,424.20 88.02,424.20 90.03,424.20 92.03,424.20 94.04,424.20 96.05,424.20 98.05,424.20 100.06,424.20 102.07,424.20 104.07,424.20 106.08,424.20 108.09,424.20 110.10,424.20 112.10,424.20 114.11,424.20 116.12,424.20 118.12,424.20 120.13,424.20 122.14,424.20 124.14,424.20 126.15,424.20 128.16,424.20 130.16,424.20 132.17,424.20 134.18,424.20 136.18,424.20 138.19,424.20 140.20,424.20 142.20,424.20 144.21,424.20 146.22,424.20 148.22,424.20 150.23,424.20 152.24,424.20 154.24,424.20 156.25,424.20 158.26,424.20 160.27,424.20 162.27,424.20 164.28,424.20 166.29,424.20 168.29,424.20 170.30,424.20 172.31,424.20 174.31,424.20 176.32,424.20 178.33,424.20 180.33,424.20" fill="none" stroke="#006c72" stroke-width="5" stroke-linejoin="round"/>
+<polyline points="180.33,424.20 182.42,424.14 184.52,423.96 186.61,423.66 188.70,423.22 190.79,422.66 192.88,421.97 194.97,421.14 197.06,420.17 199.15,419.06 201.24,417.81 203.34,416.42 205.43,414.88 207.52,413.19 209.61,411.35 211.70,409.37 213.79,407.24 215.88,404.95 217.97,402.52 220.06,399.94 222.15,397.21 224.25,394.33 226.34,391.31 228.43,388.14 230.52,384.83 232.61,381.39 234.70,377.82 236.79,374.12 238.88,370.30 240.97,366.37 243.07,362.33 245.16,358.20 247.25,353.99 249.34,349.72 251.43,345.38 253.52,341.02 255.61,336.63 257.70,332.25 259.79,327.89 261.89,323.58 263.98,319.35 266.07,315.23 268.16,311.23 270.25,307.41 272.34,303.77 274.43,300.35 276.52,297.18 278.61,294.27 280.71,291.64 282.80,289.30 284.89,287.25 286.98,285.50 289.07,284.02 291.16,282.82 293.25,281.88 295.34,281.18 297.43,280.70 299.52,280.43 301.62,280.35" fill="none" stroke="#162b41" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="301.62,280.35 303.58,280.35 305.54,280.35 307.50,280.35 309.46,280.35 311.43,280.35 313.39,280.35 315.35,280.35 317.31,280.35 319.27,280.35 321.24,280.35 323.20,280.35 325.16,280.35 327.12,280.35 329.09,280.35 331.05,280.35 333.01,280.35 334.97,280.35 336.93,280.35 338.90,280.35 340.86,280.35 342.82,280.35 344.78,280.35 346.74,280.35 348.71,280.35 350.67,280.35 352.63,280.35 354.59,280.35 356.55,280.35 358.52,280.35 360.48,280.35 362.44,280.35 364.40,280.35 366.37,280.35 368.33,280.35 370.29,280.35 372.25,280.35 374.21,280.35 376.18,280.35 378.14,280.35 380.10,280.35 382.06,280.35 384.02,280.35 385.99,280.35 387.95,280.35 389.91,280.35 391.87,280.35 393.83,280.35" fill="none" stroke="#006c72" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="393.83,280.35 394.67,280.32 395.50,280.26 396.34,280.15 397.17,279.99 398.00,279.79 398.84,279.54 399.67,279.24 400.50,278.90 401.34,278.50 402.17,278.07 403.00,277.58 403.84,277.04 404.67,276.45 405.50,275.81 406.34,275.12 407.17,274.38 408.01,273.59" fill="none" stroke="#b04712" stroke-width="7" stroke-linejoin="round"/>
+<text x="347.73" y="265.35" fill="#006c72" text-anchor="middle" font-size="14" font-weight="700">63.83%</text>
+<polyline points="408.01,273.59 409.99,271.60 411.97,269.54 413.95,267.41 415.93,265.22 417.91,262.96 419.89,260.64 421.88,258.26 423.86,255.83 425.84,253.35 427.82,250.82 429.80,248.25 431.78,245.65 433.77,243.01 435.75,240.35 437.73,237.67 439.71,234.98 441.69,232.28 443.67,229.58 445.65,226.90 447.64,224.22 449.62,221.57 451.60,218.96 453.58,216.38 455.56,213.85 457.54,211.38 459.52,208.98 461.51,206.65 463.49,204.41 465.47,202.25 467.45,200.19 469.43,198.24 471.41,196.39 473.40,194.66 475.38,193.05 477.36,191.57 479.34,190.20 481.32,188.96 483.30,187.85 485.28,186.86 487.27,185.99 489.25,185.24 491.23,184.61 493.21,184.09 495.19,183.67 497.17,183.36 499.16,183.15 501.14,183.02 503.12,182.98" fill="none" stroke="#162b41" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="503.12,182.98 505.08,182.98 507.03,182.98 508.99,182.98 510.95,182.98 512.90,182.98 514.86,182.98 516.82,182.98 518.77,182.98 520.73,182.98 522.69,182.98 524.64,182.98 526.60,182.98 528.56,182.98 530.51,182.98 532.47,182.98 534.43,182.98 536.38,182.98 538.34,182.98 540.30,182.98 542.26,182.98 544.21,182.98 546.17,182.98 548.13,182.98 550.08,182.98 552.04,182.98 554.00,182.98 555.95,182.98 557.91,182.98 559.87,182.98 561.82,182.98 563.78,182.98 565.74,182.98 567.69,182.98 569.65,182.98 571.61,182.98 573.57,182.98 575.52,182.98 577.48,182.98 579.44,182.98 581.39,182.98 583.35,182.98 585.31,182.98 587.26,182.98 589.22,182.98 591.18,182.98 593.13,182.98 595.09,182.98 597.05,182.98" fill="none" stroke="#006c72" stroke-width="6" stroke-linejoin="round"/>
+<polyline points="597.05,182.98 597.73,182.97 598.42,182.93 599.11,182.87 599.80,182.78 600.48,182.66 601.17,182.52 601.86,182.35 602.55,182.15 603.23,181.93 603.92,181.67 604.61,181.39 605.29,181.08 605.98,180.75 606.67,180.38 607.36,179.98 608.04,179.56" fill="none" stroke="#b04712" stroke-width="7" stroke-linejoin="round"/>
+<text x="550.08" y="167.98" fill="#006c72" text-anchor="middle" font-size="14" font-weight="700">73.19%</text>
+<polyline points="608.04,179.56 609.82,178.39 611.60,177.19 613.37,175.96 615.15,174.69 616.93,173.38 618.70,172.05 620.48,170.69 622.26,169.30 624.03,167.89 625.81,166.45 627.59,165.00 629.36,163.53 631.14,162.05 632.92,160.55 634.69,159.05 636.47,157.55 638.25,156.04 640.02,154.54 641.80,153.04 643.58,151.56 645.35,150.08 647.13,148.62 648.90,147.18 650.68,145.77 652.46,144.38 654.23,143.02 656.01,141.69 657.79,140.40 659.56,139.15 661.34,137.94 663.12,136.77 664.89,135.66 666.67,134.59 668.45,133.57 670.22,132.61 672.00,131.70" fill="none" stroke="#162b41" stroke-width="3" stroke-linejoin="round"/>
+<path d="M374.00 120.00L402.00 120.00" stroke="#006c72" stroke-width="5"/>
+<text x="411.00" y="125.00" fill="#006c72" text-anchor="start" font-size="14" font-weight="400">Flat interval</text>
+<path d="M526.00 120.00L554.00 120.00" stroke="#b04712" stroke-width="5"/>
+<text x="563.00" y="125.00" fill="#b04712" text-anchor="start" font-size="14" font-weight="400">Four levels</text>
+<text x="176.00" y="234.00" fill="#4b5d70" text-anchor="middle" font-size="17" font-weight="400">Impossible</text>
+<text x="528.00" y="397.00" fill="#4b5d70" text-anchor="middle" font-size="17" font-weight="400">Possible</text>
+<path d="M712.00 106.00L712.00 525.00" stroke="#d8e1e7" stroke-width="1.5"/>
+<text x="751.00" y="128.00" fill="#162b41" text-anchor="start" font-size="21" font-weight="700">Inside the first</text>
+<text x="751.00" y="155.00" fill="#b04712" text-anchor="start" font-size="21" font-weight="700">four-level interval</text>
+<text x="751.00" y="191.00" fill="#162b41" text-anchor="start" font-size="17" font-weight="400">W = 13.3981 radians</text>
+<text x="751.00" y="216.00" fill="#162b41" text-anchor="start" font-size="17" font-weight="400">Λ(W) = 64.1001%</text>
+<text x="751.00" y="265.00" fill="#162b41" text-anchor="start" font-size="15" font-weight="700">Optimal populations</text>
+<path d="M756.00 449.00L1060.00 449.00" stroke="#4b5d70" stroke-width="1"/>
+<path d="M778.00 311.20L778.00 449.00" stroke="#b04712" stroke-width="4"/>
+<circle cx="778.00" cy="311.20" r="6" fill="#b04712"/>
+<text x="778.00" y="296.20" fill="#162b41" text-anchor="middle" font-size="14" font-weight="700">45.9%</text>
+<text x="778.00" y="476.00" fill="#4b5d70" text-anchor="middle" font-size="14" font-weight="400">0</text>
+<path d="M838.50 311.20L838.50 449.00" stroke="#b04712" stroke-width="4"/>
+<circle cx="838.50" cy="311.20" r="6" fill="#b04712"/>
+<text x="838.50" y="296.20" fill="#162b41" text-anchor="middle" font-size="14" font-weight="700">45.9%</text>
+<text x="838.50" y="476.00" fill="#4b5d70" text-anchor="middle" font-size="14" font-weight="400">π</text>
+<path d="M975.50 436.80L975.50 449.00" stroke="#b04712" stroke-width="4"/>
+<circle cx="975.50" cy="436.80" r="6" fill="#b04712"/>
+<text x="975.50" y="421.80" fill="#162b41" text-anchor="middle" font-size="14" font-weight="700">4.1%</text>
+<text x="975.50" y="476.00" fill="#4b5d70" text-anchor="middle" font-size="14" font-weight="400">10.26</text>
+<path d="M1036.00 436.80L1036.00 449.00" stroke="#b04712" stroke-width="4"/>
+<circle cx="1036.00" cy="436.80" r="6" fill="#b04712"/>
+<text x="1036.00" y="421.80" fill="#162b41" text-anchor="middle" font-size="14" font-weight="700">4.1%</text>
+<text x="1036.00" y="476.00" fill="#4b5d70" text-anchor="middle" font-size="14" font-weight="400">13.40</text>
+<text x="906.00" y="505.00" fill="#162b41" text-anchor="middle" font-size="14" font-weight="400">Relative energies × duration / ℏ</text>
+<text x="906.00" y="537.00" fill="#4b5d70" text-anchor="middle" font-size="14" font-weight="400">Both small populations are required.</text>
+</g></svg>

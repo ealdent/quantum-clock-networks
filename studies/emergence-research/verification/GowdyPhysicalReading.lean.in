@@ -1,0 +1,79 @@
+import GowdyCoordinates
+
+noncomputable section
+namespace ADM.Gowdy.Inference
+open ModularTime.Gowdy
+open Physical UV Product Weyl
+open scoped InnerProductSpace Topology
+set_option maxHeartbeats 1500000
+set_option synthInstance.maxHeartbeats 270000
+
+open Binary
+
+theorem adjoint_row (M : Step) (e : M.det=1) (l : ℝ) :
+    Label.transfer M ⟨-(M.b+l*M.d)*1,(M.a+l*M.c)*1,0,0⟩ = ⟨-l,1,0,0⟩ := by
+  unfold Step.det at e
+  simp only [Label.transfer,Step.top,Step.bot,Label.mk.injEq]
+  refine ⟨?_,?_,by ring,by ring⟩
+  · linear_combination -l*e
+  · linear_combination e
+
+def effect (i : ℕ) (l : ℝ) : fixed →ₗ[ℂ] fixed :=
+  test fixed.subtypeₗᵢ (Local i ⟨-l,1,0,0⟩)
+
+theorem valid (i : ℕ) (l : ℝ) : Effect (effect i l) :=
+  test_effect _ _
+
+theorem same_position (i : ℕ) : effect i 0=Endpoints.look i := by
+  simp only [effect,neg_zero,Endpoints.look,Endpoints.eye]
+
+def observed (l : ℝ) (x : fixed) (i : ℕ) := prob (effect i l) x
+
+theorem actual (s t : Time) (i : ℕ) (l : ℝ) (x : fixed) (hx : ‖x‖=1) :
+    observed l (Physical.evolve s t x) i =
+      (1+(⟪x.val,line i ((Fock.transfer s t i).a+l*(Fock.transfer s t i).c)
+        ((Fock.transfer s t i).b+l*(Fock.transfer s t i).d) 1 x.val⟫_ℂ).re)/2 := by
+  have j : ‖Physical.evolve s t x‖=1 := ((Physical.evolve s t).norm_map _).trans hx
+  rw [observed,effect,test_rule _ _ j]
+  change (1+(⟪evolution s t x.val,Local i ⟨-l,1,0,0⟩ (evolution s t x.val)⟫_ℂ).re)/2=_
+  rw [← adjoint_row _ (Fock.determinant s t i) l,← covariant,LinearIsometryEquiv.inner_map_map]
+  rfl
+
+theorem position_read {ψ : fixed} (g : Ready ψ) (s t : Time) :
+    observed 0 (Physical.evolve s t ψ) = (g.field s).read t.property := by
+  funext i
+  rw [actual s t i 0 ψ g.unit,zero_mul,zero_mul,add_zero,add_zero]
+  rfl
+
+def report (l : ℝ) (t : Time) (z : History.Space) := observed l (History.atArea t z)
+
+def Regular (z : History.Space) : Prop :=
+  ∃ s : Time, ∃ g : Ready (History.atArea s z), (g.field s).modes.regular s.val
+
+theorem fit {z : History.Space} (g : Regular z) (t : Time) :
+    close (report 0 t z) (fringe ∘ base t.val) := by
+  obtain ⟨s,d,h⟩ := g
+  rw [report,← History.transition s t z,position_read d]
+  exact ModularTime.Gowdy.Field.near s.property t.property h
+
+/-- The same position interference probabilities on two arbitrary
+regular histories determine the same geometric area. The input areas
+may differ and both preparations can be unknown. -/
+theorem unique_area {z w : History.Space} {t u : Time} (g : Regular z) (h : Regular w)
+    (e : close (report 0 t z) (report 0 u w)) : t=u :=
+  Subtype.ext (fringe_unique t.property u.property (fit g t) (e.trans (fit h u)))
+
+theorem calibration {z : History.Space} (g : Regular z) (t u : Time) :
+    close (report 0 t z) (fringe ∘ base u.val) ↔ t=u := by
+  constructor
+  · exact fun h => Subtype.ext (fringe_unique t.property u.property (fit g t) h)
+  · rintro rfl
+    exact fit g _
+
+#print axioms valid
+#print axioms actual
+#print axioms fit
+#print axioms unique_area
+#print axioms calibration
+end ADM.Gowdy.Inference
+

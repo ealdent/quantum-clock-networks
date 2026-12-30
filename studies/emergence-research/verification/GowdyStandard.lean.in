@@ -1,0 +1,84 @@
+import GowdyStrongTail
+
+noncomputable section
+namespace ADM.Gowdy.Inference
+open ModularTime.Gowdy
+open Physical UV Product Weyl
+open scoped InnerProductSpace Topology
+set_option maxHeartbeats 1500000
+set_option synthInstance.maxHeartbeats 270000
+
+open Filter
+
+structure Tag where
+  r : ℕ → ℝ
+  b : ℕ → ℝ
+  p : ∀ i, 0 < r i
+  sq : Summable (fun i => mass (r i) (b i))
+
+def Tag.reverse (t : Tag) : Tag where
+  r i := (t.r i)⁻¹
+  b i := -t.b i/t.r i
+  p i := inv_pos.mpr (t.p i)
+  sq := t.sq.congr fun i => by
+    have a := t.p i
+    -- The inverse linear map has c = - b/sqrt r, hence new b = - b/r.
+    unfold mass
+    field_simp
+    ring
+
+def flat : Tag := ⟨fun _ => 1,fun _ => 0,fun _ => zero_lt_one,by
+  simp [mass]; exact summable_zero⟩
+
+def instant (s : Time) : Tag := ⟨fun i => rate (tick i) s.val,fun _ => 0,
+  fun _ => rate_pos _ _,reference_mass s⟩
+
+def tariff (r b : ℝ) (A B : Sector) := 2*(r*‖A‖^2+‖B-b • A‖^2/r)-2
+
+def Ready.charge {ψ : fixed} (g : Ready ψ) (t : Tag) (i : ℕ) :=
+  tariff (t.r i) (t.b i) (g.A i) (g.B i)
+
+def Fits (p : ℝ) (t : Tag) (ψ : fixed) : Prop := ∃ g : Ready ψ, budget p (g.charge t)
+
+theorem observed_eligible (p : ℝ) (s : Time) (ψ : fixed) :
+    Eligible p s ψ ↔ Fits p (instant s) ψ := by
+  have a (g : Ready ψ) :
+      (fun i => ((g.field s).modes i).excess s.val)=g.charge (instant s) := by
+    funext i
+    obtain ⟨e,d,_⟩ := self_data g s i
+    rw [Moments.excess,Moments.load,e,d]
+    simp only [Ready.charge,tariff,instant,zero_smul,sub_zero]
+    ring
+  simp_rw [Eligible,Fits,a]
+
+theorem pay (A B : Sector) {r : ℝ} (b : ℝ) (p : 0 < r) :
+    tariff r b ((Real.sqrt r)⁻¹ • A) ((b/Real.sqrt r) • A+Real.sqrt r • B) =
+      tariff 1 0 A B := by
+  have l := Real.sqrt_pos.mpr p
+  have f : (b/Real.sqrt r) • A+Real.sqrt r • B-b • (Real.sqrt r)⁻¹ • A=Real.sqrt r • B := by
+    rw [smul_smul,← div_eq_mul_inv]
+    abel
+  unfold tariff
+  rw [f,zero_smul,sub_zero,norm_smul,norm_smul,Real.norm_of_nonneg l.le,
+    Real.norm_of_nonneg (inv_pos.mpr l).le,mul_pow,mul_pow,inv_pow,Real.sq_sqrt p.le]
+  field_simp
+
+theorem refund (A B : Sector) {r : ℝ} (b : ℝ) (p : 0 < r) :
+    tariff 1 0 ((Real.sqrt r⁻¹)⁻¹ • A) (((-b/r)/Real.sqrt r⁻¹) • A+Real.sqrt r⁻¹ • B) =
+      tariff r b A B := by
+  have l := Real.sqrt_pos.mpr p
+  rw [Real.sqrt_inv,inv_inv]
+  have f : (-b/r)/(Real.sqrt r)⁻¹= -b*(Real.sqrt r)⁻¹ := by
+    field_simp
+    rw [Real.sq_sqrt p.le]
+  rw [f,neg_mul,neg_smul,mul_comm b,← smul_smul,neg_add_eq_sub,← smul_sub]
+  unfold tariff
+  rw [zero_smul,sub_zero,norm_smul,norm_smul,Real.norm_of_nonneg l.le,
+    Real.norm_of_nonneg (inv_pos.mpr l).le,mul_pow,mul_pow,inv_pow,Real.sq_sqrt p.le]
+  field_simp
+
+#print axioms observed_eligible
+#print axioms pay
+#print axioms refund
+end ADM.Gowdy.Inference
+

@@ -1,0 +1,57 @@
+import GowdyStandard
+
+noncomputable section
+namespace ADM.Gowdy.Inference
+open ModularTime.Gowdy
+open Physical UV Product Weyl
+open scoped InnerProductSpace Topology
+set_option maxHeartbeats 1500000
+set_option synthInstance.maxHeartbeats 270000
+
+open Filter
+
+theorem switch_tail {p : ℝ} {ψ : fixed} (x y v : Tag) (a : Fits p x ψ)
+    (law : ∀ i : ℕ, ∀ A B : Sector, tariff (y.r i) (y.b i)
+      ((Real.sqrt (v.r i))⁻¹ • A) ((v.b i/Real.sqrt (v.r i)) • A+Real.sqrt (v.r i) • B)=
+      tariff (x.r i) (x.b i) A B)
+    (K : ℕ) {ε : ℝ} (h : 0 < ε) :
+    ∃ φ : fixed, Fits p y φ ∧ EquivalentBelow K ψ φ ∧ dist φ ψ < ε := by
+  obtain ⟨g,d⟩ := a
+  let M (i : ℕ) := squeeze (v.r i) (v.b i)
+  have e (i : ℕ) : (M i).det=1 := squeeze_det (v.p i) _
+  have s : Summable (fun i => ‖(M i).beta‖^2) :=
+    v.sq.congr (fun i => (squeeze_mass (v.p i) _).symm)
+  obtain ⟨N,hN,w⟩ := ((eventually_ge_atTop K).and
+    (Metric.tendsto_nhds.mp (disappears e s ψ.val) ε h)).exists
+  let T := topUnitary e s N
+  let j := twist g (mask_det e N) T (top_covariant e s N)
+  refine ⟨_,⟨j,?_⟩,⟨T,rfl,fun i hi => low e s N i (hi.trans_le hN)⟩,w⟩
+  unfold budget at *
+  apply d.congr_atTop
+  filter_upwards [eventually_ge_atTop N] with i hi
+  have k : j.charge y i=g.charge x i := by
+    simp only [j,Ready.charge,twist,masked,if_neg hi.not_gt,M,squeeze,zero_smul,add_zero]
+    rw [tariff,← Complex.coe_smul (y.b i),← map_smul,← map_sub,T.norm_map,T.norm_map,
+      Complex.coe_smul]
+    exact law i _ _
+  rw [k]
+
+theorem exchange {p : ℝ} {ψ : fixed} {x : Tag} (y : Tag) (a : Fits p x ψ)
+    (K : ℕ) {ε : ℝ} (h : 0 < ε) :
+    ∃ φ : fixed, Fits p y φ ∧ EquivalentBelow K ψ φ ∧ dist φ ψ < ε := by
+  obtain ⟨τ,d,u,k⟩ := switch_tail x flat x.reverse a
+    (fun i A B => refund A B _ (x.p i)) K (half_pos h)
+  obtain ⟨φ,b,v,l⟩ := switch_tail flat y y d
+    (fun i A B => pay A B _ (y.p i)) K (half_pos h)
+  exact ⟨φ,b,u.trans v,(dist_triangle φ τ ψ).trans_lt (by linarith)⟩
+
+theorem any_area {p : ℝ} {ψ : fixed} {s : Time} (t : Time) (a : Eligible p s ψ)
+    (K : ℕ) {ε : ℝ} (h : 0 < ε) :
+    ∃ φ : fixed, Eligible p t φ ∧ EquivalentBelow K ψ φ ∧ dist φ ψ < ε := by
+  simp_rw [observed_eligible] at a ⊢
+  exact exchange _ a K h
+
+#print axioms exchange
+#print axioms any_area
+end ADM.Gowdy.Inference
+

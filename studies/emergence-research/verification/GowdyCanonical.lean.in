@@ -1,0 +1,91 @@
+import GowdyHistoryEvents
+import GowdyDetector
+import ModularTime.GowRead
+
+noncomputable section
+namespace ADM.Gowdy.Inference
+open ModularTime.Gowdy
+open Physical UV Product Weyl
+open scoped InnerProductSpace Topology
+set_option maxHeartbeats 1500000
+set_option synthInstance.maxHeartbeats 270000
+
+/-- Displacement along the real quadrature aX+bP of one
+oscillator of the physical mode pair, before compression. -/
+def line (i : ℕ) (a b u : ℝ) : Op Sector := Local i ⟨-b*u,a*u,0,0⟩
+
+theorem pair_law (q p r s : ℝ) (z : H₂) :
+    W₂ ⟨q,p,0,0⟩ (W₂ ⟨r,s,0,0⟩ z)=
+      Weyl.phase ((p*r-q*s)/2) • W₂ ⟨q+r,p+s,0,0⟩ z := by
+  let U := W₂ ⟨q,p,0,0⟩
+  let V := W₂ ⟨r,s,0,0⟩
+  let T := W₂ ⟨q+r,p+s,0,0⟩
+  let c := Weyl.phase ((p*r-q*s)/2)
+  refine ket₂_induction z (P:=fun x => U (V x) = c • T x)
+    (isClosed_eq (U.continuous.comp V.continuous) (continuous_const.smul T.continuous))
+    ?_ (by simp) ?_ ?_
+  · intro x y
+    simp only [U,V,W₂,T,c,pair_ket₂,W_zero,W_mul,ket₂_smul_left]
+  · intro x y h g
+    simp only [map_add,h,g,smul_add]
+  · intro d x h
+    simp only [map_smul,h,smul_comm d c]
+
+theorem local_law (i : ℕ) (q p r s : ℝ) (z : Sector) :
+    Local i ⟨q,p,0,0⟩ (Local i ⟨r,s,0,0⟩ z)=
+      Weyl.phase ((p*r-q*s)/2) • Local i ⟨q+r,p+s,0,0⟩ z := by
+  unfold Local
+  rw [← LinearIsometryEquiv.trans_apply,← site_trans]
+  exact site_smul Position₂.h i _ _ _ (pair_law q p r s) z
+
+theorem line_zero (i : ℕ) (a b : ℝ) (x : Sector) : line i a b 0 x=x := by
+  have e := local_law i 0 0 0 0 x
+  simp only [zero_mul,sub_zero,zero_div,phase_zero,one_smul,add_zero] at e
+  simpa [line] using (Local i ⟨0,0,0,0⟩).injective e
+
+theorem line_add (i : ℕ) (a b u v : ℝ) (x : Sector) :
+    line i a b u (line i a b v x)=line i a b (u+v) x := by
+  rw [line,line,local_law,
+    show (a*u*(-b*v)- -b*u*(a*v))/2=0 by ring,phase_zero,one_smul,
+    line,mul_add,mul_add]
+
+theorem line_pair (i : ℕ) {a b c d : ℝ} (e : a*d-b*c=1) (u v : ℝ) (x : Sector) :
+    line i a b u (line i c d v x)=
+      Complex.exp (-(u:ℂ)*v*Complex.I) • line i c d v (line i a b u x) := by
+  rw [line,line,local_law,local_law,smul_smul,add_comm (-d*v),add_comm (c*v)]
+  have f : (a*u*(-d*v)- -b*u*(c*v))/2= -u*v+(c*v*(-b*u)- -d*v*(a*u))/2 := by
+    linear_combination -u*v*e
+  rw [f,phase_add]
+  simp only [Weyl.phase,Complex.ofReal_mul,Complex.ofReal_neg]
+
+def plane (i : ℕ) (a b c d : ℝ) (e : a*d-b*c=1) : Probe Sector where
+  U := line i a b
+  V := line i c d
+  U0 := line_zero _ _ _
+  V0 := line_zero _ _ _
+  group := line_add _ _ _
+  weyl := line_pair _ e
+
+structure Ready (ψ : fixed) where
+  unit : ‖ψ‖=1
+  A : ℕ → Sector
+  B : ℕ → Sector
+  differentiable : ∀ i a b, HasDerivAt (fun u : ℝ => line i a b u ψ.val)
+    (a • A i+b • B i) 0
+
+namespace Ready
+variable {ψ : fixed} (g : Ready ψ)
+def along (i : ℕ) (a b c d : ℝ) (e : a*d-b*c=1) : Input (plane i a b c d e) where
+  ψ := ψ.val
+  unit := g.unit
+  A := a • g.A i+b • g.B i
+  B := c • g.A i+d • g.B i
+  dA := g.differentiable _ _ _
+  dB := g.differentiable _ _ _
+end Ready
+
+#print axioms local_law
+#print axioms plane
+#print axioms Ready.along
+end ADM.Gowdy.Inference
+

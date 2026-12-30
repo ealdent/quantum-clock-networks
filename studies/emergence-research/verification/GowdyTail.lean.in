@@ -1,0 +1,98 @@
+import GowdyAdmissible
+
+noncomputable section
+namespace ADM.Gowdy.Inference
+open ModularTime.Gowdy
+open Physical UV Product Weyl
+open scoped InnerProductSpace Topology
+set_option maxHeartbeats 1500000
+set_option synthInstance.maxHeartbeats 270000
+
+open Filter
+
+def trivialStep : Step := ⟨1,0,0,1⟩
+
+def masked (M : ℕ → Step) (N i : ℕ) : Step :=
+  if i<N then trivialStep else M i
+
+theorem mask_det {M : ℕ → Step} (d : ∀ i, (M i).det=1) (N i : ℕ) :
+    (masked M N i).det=1 := by
+  unfold masked
+  split
+  · simp [trivialStep,Step.det]
+  · exact d i
+
+theorem trivial_law (z : Label) : Label.transfer trivialStep z=z := by
+  simp [trivialStep,Label.transfer,Step.top,Step.bot]
+
+def highPlane (M : ℕ → Step) (d : ∀ i, (M i).det=1) (N i : ℕ) : Op H₂ :=
+  if i<N then LinearIsometryEquiv.refl ℂ H₂ else Physical.plane M d i
+
+variable {M : ℕ → Step} (d : ∀ i, (M i).det=1)
+
+theorem full_plane (s : Summable (fun i => ‖(M i).beta‖^2)) :
+    Restricted Position₂.h (Physical.plane M d) := by
+  exact Restricted.of_overlap (fun i => 1/‖(M i).alpha‖)
+    (fun i => pair_U_overlap _ (d i))
+    (fun _ => one_div_nonneg.mpr (norm_nonneg _)) ((pair_deficit_iff M d).mpr s)
+
+theorem buried (N : ℕ) (s : Summable (fun i => ‖(M i).beta‖^2)) :
+    Restricted Position₂.h (highPlane M d N) ∧
+      ∀ i, deficit Position₂.h (highPlane M d N) i ≤
+        deficit Position₂.h (Physical.plane M d) i := by
+  have w := full_plane d s
+  have b (i : ℕ) :
+      overlap Position₂.h (Physical.plane M d) i ≤ overlap Position₂.h (highPlane M d N) i := by
+    by_cases h : i<N
+    · have g : overlap Position₂.h (highPlane M d N) i=1 := by
+        simp [overlap,highPlane,h,inner_self_eq_norm_sq_to_K,Position₂.h.property]
+      rw [g]
+      exact overlap_le _ _ _
+    · simp [overlap,highPlane,h]
+  have e (i : ℕ) : deficit Position₂.h (highPlane M d N) i ≤
+      deficit Position₂.h (Physical.plane M d) i := sub_le_sub_left (b i) 1
+  refine ⟨⟨fun i => ?_,fun i => (w.nonneg i).trans (b i),
+    Summable.of_nonneg_of_le (deficit_nonneg _ _) e w.summable⟩,e⟩
+  by_cases g : i<N
+  · simp [overlap,highPlane,g,inner_self_eq_norm_sq_to_K,Position₂.h.property]
+  · simpa only [overlap,highPlane,if_neg g] using w.real i
+
+theorem supported (N : ℕ) (u : Restricted Position₂.h (highPlane M d N)) :
+    Covariant (masked M N) (implement Position₂.h (highPlane M d N) u) := by
+  intro i z x
+  apply implement_site
+  intro f
+  by_cases g : i<N
+  · simp [highPlane,masked,g,trivial_law]
+  · simp only [highPlane,masked,if_neg g]
+    exact plane_covariance M d i z f
+
+theorem unobserved {N m : ℕ} (a : m ≤ N) :
+    cutoff Position₂.h (highPlane M d N) m vacuumKet=vacuumKet := by
+  rw [vacuumKet,cutoff_ket]
+  apply congrArg ket
+  apply Subtype.ext
+  funext i
+  by_cases b : i<m
+  · simp [change_apply,b,highPlane,b.trans_le a]
+  · simp [change_apply,b]
+
+include d in
+theorem approximate (s : Summable (fun i => ‖(M i).beta‖^2))
+    (K : ℕ) {ε : ℝ} (h : 0 < ε) :
+    ∃ N : ℕ, K ≤ N ∧ ∃ T : Op Sector, Covariant (masked M N) T ∧
+      dist (T vacuumKet) vacuumKet ≤ ε := by
+  obtain ⟨m,p⟩ := uniform_tail Position₂.h (full_plane d s).summable
+    (Product.reference Position₂.h) h
+  let N := max K m
+  obtain ⟨r,b⟩ := buried d N s
+  refine ⟨N,le_max_left _ _,_,supported d N r,?_⟩
+  have e := p _ r b
+  change dist (cutoff _ _ m vacuumKet) (implement _ _ r vacuumKet) ≤ ε at e
+  rw [unobserved d (le_max_right _ _),dist_comm] at e
+  exact e
+
+#print axioms supported
+#print axioms approximate
+end ADM.Gowdy.Inference
+

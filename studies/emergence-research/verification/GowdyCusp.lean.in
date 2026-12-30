@@ -1,0 +1,79 @@
+import GowdyFrozen
+import GowdyRenormPairPath
+import ModularTime.GowPulseError
+
+noncomputable section
+namespace ADM.Gowdy.Short
+open Renorm Filter
+open UV (freq freq_ge freq_pos scaled)
+open Weyl (phase phase_norm phase_add phase_zero)
+open scoped InnerProductSpace Topology Interval
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 260000
+
+variable {s t a b r k : ℝ}
+open ModularTime.Gowdy.Metric
+open Set
+
+def totalBound (r : ℝ) := incrementBound r+S r*B r/(2*r)
+
+theorem position_error (hk : 1 ≤ k) (hr : 0 < r) (hs : r ≤ s) (ha : r ≤ a) :
+    |‖X (scaled k s a)‖^2-1| ≤ 2*S r*B r/k^2 := by
+  have h := zero_lt_one.trans_le hk
+  rw [X_sq,← UV.scaled_det h (hr.trans_le hs) (hr.trans_le ha),← (X_beta _).1,abs_mul,
+    abs_of_pos (by norm_num : (0:ℝ)<2)]
+  refine (mul_le_mul_of_nonneg_left ((Complex.abs_re_le_norm _).trans
+    (X_beta_bound hk hr hs ha)) (by norm_num : (0:ℝ)≤2)).trans_eq ?_
+  ring
+
+theorem amplitude_bound (hk : 0 < k) (ha : 0 < a) (b : ℝ) :
+    rawAmplitude k a b ≤ |b-a|/(4*a) := by
+  unfold rawAmplitude
+  refine (div_le_div_of_nonneg_right (Real.abs_sin_le_abs _) (by positivity)).trans_eq ?_
+  rw [abs_mul,abs_of_pos hk]
+  field_simp
+
+theorem abs_error (hk : 1 ≤ k) (hr : 0 < r) (hs : r ≤ s)
+    (ha : r ≤ a) (hb : r ≤ b) :
+    |‖(integrated k s a b).pair‖-rawAmplitude k a b| ≤ totalBound r / k * |b-a| := by
+  have hp := zero_lt_one.trans_le hk
+  have hu := hr.trans_le ha
+  have h₁ := B_nonneg r
+  have h₂ := S_pos r
+  rw [totalBound,add_div,add_mul]
+  apply (abs_sub_le _ ‖frozen k s a b‖ _).trans
+  refine add_le_add ((abs_norm_sub_norm_le _ _).trans (short_error hk hr hs ha hb)) ?_
+  rw [frozen_size hp hu,← sub_one_mul,abs_mul,
+    abs_of_nonneg (show 0 ≤ rawAmplitude k a b from by unfold rawAmplitude; positivity)]
+  calc
+    _ ≤ 2*S r*B r/k^2*(|b-a|/(4*r)) := by
+      exact mul_le_mul (position_error hk hr hs ha)
+        ((amplitude_bound hp hu b).trans (by gcongr))
+        (by unfold rawAmplitude; positivity) (by positivity)
+    _ = S r*B r/(2*r)/k*|b-a|/k := by field_simp; ring
+    _ ≤ _ := div_le_self (by positivity) hk
+
+theorem cusp_bound (hr : 0 < r) (hs : r ≤ s)
+    (ha : r ≤ a) (hb : r ≤ b) (hn : b ≠ a) (d : |b-a| ≤ Real.pi) :
+    |pairPower s a b/|b-a|-density a| ≤ envelope a (totalBound r) |b-a| := by
+  have v := integrated_pair_summable (hr.trans_le hs) (hr.trans_le ha) (hr.trans_le hb)
+  exact window v.hasSum (sub_ne_zero.mpr hn) d (fun i => by
+    simpa only [cap,amplitude,rawAmplitude,freq,mul_div_right_comm]
+      using abs_error (freq_ge i) hr hs ha hb)
+
+theorem cusp (hs : 0 < s) (ht : 0 < t) :
+    Tendsto (fun u => pairPower s t u/|u-t|) (𝓝[≠] t) (𝓝 (Real.pi/(32*t^2))) := by
+  let m := min s (t/2)
+  have j : m < t := lt_of_le_of_lt (min_le_right _ _) (half_lt_self ht)
+  have r : 0 < m := lt_min hs (half_pos ht)
+  apply short_limit (C:=totalBound m)
+  filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (lt_mem_nhds j),
+    mem_nhdsWithin_of_mem_nhds (Metric.ball_mem_nhds t Real.pi_pos)] with u e p d
+  rw [Metric.mem_ball,Real.dist_eq] at d
+  exact cusp_bound r (min_le_left _ _) j.le p.le e d.le
+
+#print axioms abs_error
+#print axioms cusp_bound
+#print axioms cusp
+end ADM.Gowdy.Short
+

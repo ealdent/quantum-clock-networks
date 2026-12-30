@@ -1,0 +1,108 @@
+import GowdyHistoryEvents
+import GowdyRadialEvent
+import ModularTime.GowSharp
+
+/-! Application to the exact scaled Gowdy transfer and the physical
+    history projections on the pinned gravity branch. -/
+noncomputable section
+namespace ADM.Gowdy.Passive
+open UV
+open Weyl (Time)
+open ModularTime.Gowdy Filter
+open scoped Topology
+
+set_option maxHeartbeats 1250000
+set_option synthInstance.maxHeartbeats 220000
+
+def power (s t : Time) (n : ℕ) : ℝ := (Fock.transfer s t n).position
+
+theorem data (s t : Time) : Spectrum s.val t.val (power s t) := by
+  intro n
+  let k := freq n
+  let f := launch k t.val 0 1
+  have hk : 0 < k := freq_pos n
+  have e := scaled_reverse hk s.property t.property
+  have j := launch_data hk t.property 0 1
+  refine ⟨(scaled k s.val t.val).a,(scaled k s.val t.val).b,rfl,
+    ⟨⟨y f,v f,tick_pos n,s.property,t.property,?_,?_,j.1,j.2,?_,?_⟩⟩⟩
+  · exact congrArg Step.b e
+  · exact congrArg Step.d e
+  · intro z p
+    convert y_deriv_k f hk p using 1
+    change v f z/k⁻¹ = k*v f z
+    rw [div_inv_eq_mul,mul_comm]
+  · intro z p
+    convert v_deriv f hk p using 1
+    change -(1+(k⁻¹/z)^2/4)*y f z/k⁻¹=_
+    field_simp
+    ring
+
+/-- The probability of a fixed threshold on the two dimensionless
+position quadratures at the observation slice of the vacuum history. -/
+def record (s t : Time) (n : ℕ) : ℝ :=
+  ‖History.eventAt t (Physical.cut_measurable n 1) (History.vacuumHistory s)‖^2
+
+theorem born (s t : Time) : record s t = bit ∘ power s t := by
+  funext n
+  unfold record
+  rw [← (History.atArea t).norm_map,History.eventAt_read,History.vacuumHistory_at]
+  exact Physical.threshold_probability s t n 1 zero_le_one
+
+variable {s t u v : Time}
+
+theorem robust (h : Indistinguishable (record s t) (record u v)) :
+    (s=u ∧ t=v) ∨ (s=t ∧ u=v) := by
+  rw [born,born] at h
+  rcases bit_identifies (data s t) (data u v) h with ⟨a,b⟩|⟨a,b⟩
+  · exact Or.inl ⟨Subtype.ext a,Subtype.ext b⟩
+  · exact Or.inr ⟨Subtype.ext a,Subtype.ext b⟩
+
+theorem identifies :
+    (∀ᶠ n in atTop, record s t n=record u v n) ↔ (s=u ∧ t=v) ∨ (s=t ∧ u=v) := by
+  constructor
+  · intro h
+    apply robust
+    unfold Indistinguishable
+    refine tendsto_const_nhds.congr' ?_
+    filter_upwards [h] with n hn
+    simp [hn]
+  · rintro (⟨rfl,rfl⟩|⟨rfl,rfl⟩)
+    · exact Eventually.of_forall (fun _ => rfl)
+    · exact Eventually.of_forall (fun n => by
+        rw [born,born,Function.comp_apply,Function.comp_apply,
+          (data s s).diagonal n,(data u u).diagonal n])
+
+theorem optimal :
+    ∃ s t u v : Time, t.val-s.val=Real.pi ∧ v.val-u.val=2*Real.pi ∧
+      ∃ C : ℝ, C≠0 ∧ Tendsto (fun n => (record s t n-record u v n)/(tick n)^6)
+        atTop (𝓝 C) := by
+  obtain ⟨a,b,c,d,C,p,g,j,k,h,l,m,z⟩ := sharp
+  let s : Time := ⟨a,p⟩
+  let t : Time := ⟨b,g⟩
+  let u : Time := ⟨c,j⟩
+  let v : Time := ⟨d,k⟩
+  refine ⟨s,t,u,v,h,l,C,m,?_⟩
+  rw [born,born]
+  exact z _ _ (data s t) (data u v)
+
+/-- A fixed family evaluated solely on the preparation history
+cannot report a freely chosen observation slice. -/
+theorem slice_required (s : Time) (F : History.Space → ℕ → ℝ)
+    (h : ∀ t, record s t = F (History.vacuumHistory s)) : False := by
+  let u : Time := ⟨s.val+1,show 0 < s.val+1 from add_pos (show 0 < s.val from s.property) zero_lt_one⟩
+  have d : s≠u := fun e => by
+    have g : s.val=s.val+1 := congrArg Subtype.val e
+    linarith
+  have hsu := (h s).trans (h u).symm
+  rcases (identifies (s:=s) (t:=s) (u:=s) (v:=u)).mp
+    (Eventually.of_forall (fun n => congrFun hsu n)) with g | g
+  · exact d g.2
+  · exact d g.2
+
+#print axioms data
+#print axioms born
+#print axioms robust
+#print axioms identifies
+#print axioms optimal
+#print axioms slice_required
+end ADM.Gowdy.Passive

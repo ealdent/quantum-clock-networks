@@ -1,0 +1,26 @@
+import Lean
+-- INSERT GAUGE IMPORTS
+open Lean
+
+/- Collect once across the whole local snapshot. This checks definitions
+   and generated helpers too. The inventory below counts source results,
+   independently of which #print commands the author included. -/
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let localMods := env.header.imports.map (·.module)
+  let mut names := #[]
+  for mod in env.header.moduleNames, data in env.header.moduleData do
+    if mod == `Lean || mod == `Init || !localMods.contains mod then continue
+    names := names ++ data.constNames
+    for c in data.constants do
+      if let .thmInfo info := c then
+        let n := privateToUserName info.name
+        if n.isInternalDetail then continue
+        let some ds ← findDeclarationRanges? info.name | continue
+        IO.println s!"T\t{mod}\t{ds.selectionRange.pos.line}\t{ds.range.endPos.line}\t{n}"
+  let (_, state) := ((names.forM CollectAxioms.collect).run env).run {}
+  for dep in state.axioms do
+    unless [`propext, `Classical.choice, `Quot.sound].contains dep do
+      throwError "unexpected dependency: {dep}"
+    IO.println s!"A\t{dep}"

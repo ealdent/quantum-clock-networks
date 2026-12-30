@@ -1,0 +1,55 @@
+import GowdyExchange
+
+noncomputable section
+namespace ADM.Gowdy.Inference
+open ModularTime.Gowdy
+open Physical UV Product Weyl
+open scoped InnerProductSpace Topology
+set_option maxHeartbeats 1500000
+set_option synthInstance.maxHeartbeats 270000
+
+open Filter Set
+
+def Candidates (p : ℝ) : Set fixed := {ψ | ∃ s : Time, Eligible p s ψ}
+
+theorem nowhere {p : ℝ} {F : fixed → ℝ}
+    (w : ∀ (s : Time) (φ : fixed), Eligible p s φ → F φ = s.val)
+    {ψ : fixed} (e : ψ ∈ Candidates p) :
+    ¬ContinuousWithinAt F (Candidates p) ψ := by
+  obtain ⟨s,a⟩ := e
+  let t : Time := ⟨s.val+1,show (0:ℝ) < s.val+1 from add_pos (show (0:ℝ)<s.val from s.property) zero_lt_one⟩
+  intro c
+  obtain ⟨δ,g,b⟩ := Metric.continuousWithinAt_iff.mp c 1 zero_lt_one
+  obtain ⟨φ,q,_,d⟩ := any_area t a 0 g
+  have h := b (show φ ∈ Candidates p from ⟨t,q⟩) d
+  rw [Real.dist_eq,w _ _ q,w _ _ a] at h
+  have i : t.val-s.val=1 := by dsimp [t]; ring
+  rw [i,abs_one] at h
+  exact lt_irrefl _ h
+
+/-- Even pointwise strict advantage on both classes is impossible for a
+single continuous decision rule, including any fixed finite-copy test. -/
+theorem indistinguishable {p : ℝ} (s t : Time) (F : fixed → ℝ)
+    (c : Continuous F) (a : ∀ ψ : fixed, Eligible p s ψ → 1/2 < F ψ) (K : ℕ) :
+    ∃ ψ φ : fixed, Eligible p s ψ ∧ Eligible p t φ ∧ EquivalentBelow K ψ φ ∧ 1/2 < F φ := by
+  obtain ⟨ψ,e⟩ := regular_exists s
+  have d := (c.continuousAt (x:=ψ)).eventually (lt_mem_nhds (a ψ (e p)))
+  obtain ⟨δ,g,b⟩ := Metric.eventually_nhds_iff.mp d
+  obtain ⟨φ,q,w,h⟩ := any_area t (e p) K g
+  exact ⟨ψ,φ,e p,q,w,b h⟩
+
+/-- A high-frequency statistic has to fail on at least one state in
+each neighborhood if it is required to be continuous. -/
+theorem dense_other {p : ℝ} {ψ : fixed} (e : ψ ∈ Candidates p) (t : Time) (K : ℕ) :
+    ψ ∈ closure {φ | Eligible p t φ ∧ EquivalentBelow K ψ φ} := by
+  obtain ⟨s,a⟩ := e
+  apply Metric.mem_closure_iff.mpr
+  intro ε h
+  obtain ⟨φ,q,w,b⟩ := any_area t a K h
+  exact ⟨φ,⟨q,w⟩,by rwa [dist_comm]⟩
+
+#print axioms nowhere
+#print axioms indistinguishable
+#print axioms dense_other
+end ADM.Gowdy.Inference
+
