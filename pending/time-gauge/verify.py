@@ -3430,6 +3430,21 @@ EXPECTED = {
     "gravity/TorusChoiceFlat.lean": 4,
     "gravity/TorusChoiceRead.lean": 6,
     "gravity/TorusChoice.lean": 2,
+    "gravity/TorusRayEmbed.lean": 3,
+    "gravity/TorusRayProject.lean": 2,
+    "gravity/TorusRayEvent.lean": 2,
+    "gravity/TorusProjectionBound.lean": 1,
+    "gravity/TorusGaussianTail.lean": 1,
+    "gravity/TorusRayPackets.lean": 2,
+    "gravity/TorusRayConcentration.lean": 2,
+    "gravity/TorusRay.lean": 2,
+    "gravity/TorusTomographyRays.lean": 3,
+    "gravity/TorusTomographyDense.lean": 3,
+    "gravity/TorusTomographyCover.lean": 1,
+    "gravity/TorusTomographyStability.lean": 4,
+    "gravity/TorusTomographyDecode.lean": 5,
+    "gravity/TorusTomographyNecessity.lean": 5,
+    "gravity/TorusTomography.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -6753,6 +6768,21 @@ IMPORTS = {
     "gravity/TorusChoiceFlat.lean": ("gravity/TorusChoiceMatrix.lean",),
     "gravity/TorusChoiceRead.lean": ("gravity/TorusChoiceOperator.lean", "gravity/TorusChoiceFlat.lean", "gravity/TorusRead.lean"),
     "gravity/TorusChoice.lean": ("gravity/TorusChoiceRead.lean",),
+    "gravity/TorusRayEmbed.lean": ("gravity/TorusAntiWickCompression.lean", "gravity/TorusAntiWickCylinder.lean", "gravity/TorusAntiWickSquare.lean"),
+    "gravity/TorusRayProject.lean": ("gravity/TorusRayEmbed.lean",),
+    "gravity/TorusRayEvent.lean": ("gravity/TorusRayProject.lean",),
+    "gravity/TorusProjectionBound.lean": ("gravity/TorusAntiWickLattice.lean",),
+    "gravity/TorusGaussianTail.lean": ("gravity/TorusAntiWickMoments.lean",),
+    "gravity/TorusRayPackets.lean": ("gravity/TorusRayEvent.lean", "gravity/TorusProjectionBound.lean", "gravity/TorusGaussianTail.lean"),
+    "gravity/TorusRayConcentration.lean": ("gravity/TorusRayPackets.lean",),
+    "gravity/TorusRay.lean": ("gravity/TorusRayConcentration.lean",),
+    "gravity/TorusTomographyRays.lean": ("gravity/TorusRead.lean",),
+    "gravity/TorusTomographyDense.lean": ("gravity/TorusTomographyRays.lean",),
+    "gravity/TorusTomographyCover.lean": ("gravity/TorusTomographyDense.lean",),
+    "gravity/TorusTomographyStability.lean": ("gravity/TorusTomographyCover.lean",),
+    "gravity/TorusTomographyDecode.lean": ("gravity/TorusTomographyStability.lean",),
+    "gravity/TorusTomographyNecessity.lean": ("gravity/TorusTomographyCover.lean",),
+    "gravity/TorusTomography.lean": ("gravity/TorusTomographyDecode.lean", "gravity/TorusTomographyNecessity.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
