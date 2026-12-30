@@ -68,7 +68,7 @@ theorem lone_right (a : Bool) {y z : ℂ} (hy : 1 / 2 < y.re) (hz : 1 / 2 < z.re
   rw [lone_eq _ _ hy, lone_eq _ _ hz, into.inner_map_map, singles]
   cases a <;> simp
 
-theorem lone_bounded (a b : Bool) {η : ℝ} (e0 : 0 < η) {z : ℂ} (hz : 1 / 2 + η ≤ z.re) : ‖lone a b z‖ ≤ 1 + 1 / (2 * η) := by
+theorem lone_square_bounded (a b : Bool) {η : ℝ} (e0 : 0 < η) {z : ℂ} (hz : 1 / 2 + η ≤ z.re) : ‖lone a b z‖ ^ 2 ≤ 1 + 1 / (2 * η) := by
   have h : 1 / 2 < z.re := by linarith
   have k : 2 * z.re / (2 * z.re - 1) ≤ 1 + 1 / (2 * η) := by
     have : 2 * z.re / (2 * z.re - 1) = 1 + 1 / (2 * z.re - 1) := by
@@ -78,12 +78,14 @@ theorem lone_bounded (a b : Bool) {η : ℝ} (e0 : 0 < η) {z : ℂ} (hz : 1 / 2
     rw [this]
     have : 1 / (2 * z.re - 1) ≤ 1 / (2 * η) := one_div_le_one_div_of_le (by linarith) (by linarith)
     linarith
-  have sq : ‖lone a b z‖ ^ 2 ≤ 1 + 1 / (2 * η) := by
-    rw [lone_length a b h]
-    split_ifs
-    · exact k
-    · refine le_trans ?_ k
-      refine div_le_div_of_nonneg_left (by linarith) (by linarith) (by nlinarith)
+  rw [lone_length a b h]
+  split_ifs
+  · exact k
+  · refine le_trans ?_ k
+    refine div_le_div_of_nonneg_left (by linarith) (by linarith) (by nlinarith)
+
+theorem lone_bounded (a b : Bool) {η : ℝ} (e0 : 0 < η) {z : ℂ} (hz : 1 / 2 + η ≤ z.re) : ‖lone a b z‖ ≤ 1 + 1 / (2 * η) := by
+  have sq := lone_square_bounded a b e0 hz
   have one : 1 ≤ 1 + 1 / (2 * η) := by
     have : 0 < 1 / (2 * η) := by positivity
     linarith
@@ -198,6 +200,7 @@ theorem feel_other (a : Bool) (w : ℝ) {z : ℂ} (h1 : 1 / 2 < z.re) (h : 1 < z
 #print axioms lone_inner
 #print axioms lone_length
 #print axioms lone_right
+#print axioms lone_square_bounded
 #print axioms lone_bounded
 #print axioms lone_fair
 #print axioms lone_continuous

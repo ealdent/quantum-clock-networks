@@ -440,11 +440,19 @@ EXPECTED = {
     "polarized/Watch.lean": 9,
     "polarized/Ends.lean": 13,
     "polarized/Blur.lean": 10,
-    "polarized/Lone.lean": 19,
+    "polarized/Lone.lean": 20,
     "polarized/Cuts.lean": 5,
     "polarized/Torn.lean": 31,
     "polarized/Unowned.lean": 2,
     "polarized/Rim.lean": 8,
+    "polarized/Haze.lean": 14,
+    "polarized/Grain.lean": 7,
+    "polarized/Grasp.lean": 14,
+    "polarized/Veil.lean": 10,
+    "polarized/Drum.lean": 6,
+    "polarized/Events.lean": 22,
+    "polarized/Outwards.lean": 8,
+    "polarized/Wavefield.lean": 9,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -813,6 +821,13 @@ IMPORTS = {
     "polarized/Cuts.lean": ("polarized/Lone.lean",),
     "polarized/Torn.lean": ("polarized/Cuts.lean",),
     "polarized/Unowned.lean": ("polarized/Torn.lean",),
+    "polarized/Haze.lean": ("polarized/Window.lean",),
+    "polarized/Grain.lean": ("polarized/Cuts.lean", "polarized/Haze.lean"),
+    "polarized/Veil.lean": ("polarized/Grasp.lean", "polarized/Grain.lean", "polarized/Rim.lean", "polarized/Torn.lean"),
+    "polarized/Events.lean": ("polarized/Veil.lean", "polarized/Drum.lean", "polarized/Unowned.lean"),
+    "polarized/Outwards.lean": ("polarized/Events.lean",),
+    "polarized/Wavefield.lean": ("polarized/Outwards.lean",),
+    "polarized/Grasp.lean": ("polarized/Observe.lean", "polarized/Averages.lean", "polarized/Haze.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

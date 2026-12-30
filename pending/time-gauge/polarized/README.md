@@ -162,8 +162,11 @@ The tools are standard: the products of tables of overlaps (Schur), and overlaps
 | [Window.lean](Window.lean), [Meek.lean](Meek.lean), [Observe.lean](Observe.lean), [Averages.lean](Averages.lean) | Bell curves, and the averages as operators. Seven, eight, nine, fourteen. |
 | [Watch.lean](Watch.lean) | A watch on the axis. Nine. |
 | [Deficit.lean](Deficit.lean) | The energy far away. Seven. |
-| [Ends.lean](Ends.lean), [Blur.lean](Blur.lean), [Lone.lean](Lone.lean) | Averages with sharp ends: the functions of a complex point that belong to them, a general statement about families with a pole, and states with one wave at any point. Thirteen, ten, nineteen. |
+| [Ends.lean](Ends.lean), [Blur.lean](Blur.lean), [Lone.lean](Lone.lean) | Averages with sharp ends: the functions of a complex point that belong to them, a general statement about families with a pole, and states with one wave at any point. Thirteen, ten, twenty. |
 | [Cuts.lean](Cuts.lean), [Torn.lean](Torn.lean), [Unowned.lean](Unowned.lean) | No average of the geometry with sharp ends is an operator. Five, thirty-one, two. |
-| [Rim.lean](Rim.lean) | The weight that belongs to an event at a distance from the axis. Eight. |
+| [Rim.lean](Rim.lean), [Drum.lean](Drum.lean) | The weight that belongs to an event at a distance from the axis, and that averages with it obey the equation of waves on a cylinder. Eight, six. |
+| [Haze.lean](Haze.lean), [Grain.lean](Grain.lean), [Grasp.lean](Grasp.lean) | A haze over time, the smallest width that gives an operator in empty space, and that every wider one gives an operator. Fourteen, seven, fourteen. |
+| [Veil.lean](Veil.lean), [Events.lean](Events.lean) | Weights behind a haze, and the geometry at events. Ten, twenty-two. |
+| [Outwards.lean](Outwards.lean), [Wavefield.lean](Wavefield.lean) | What the geometry at events is like: flat on average in empty space, positive lengths, how uncertain it is, and the equation of waves. Eight, nine. |
 | [check.py](check.py) | The rules and the results for many states in exact arithmetic, and the state of negative length for the formula as printed. |
 | [axis.py](axis.py) | What the matrix means: Einstein's equations around the axis for waves with both polarizations, in exact arithmetic. |
