@@ -15,15 +15,15 @@ set_option synthInstance.maxHeartbeats 230000
 
 variable {σ : ℂ →+* ℂ} (F : Wave →ₛₗ[σ] Wave →ₗ[ℂ] ℂ)
 
-theorem simultaneous
-    (h : ∀ B : R, 0 < avg (B^2) → ∀ p q, Clear B p → Clear B q → F p q = 0) : F = 0 := by
+theorem simultaneous_at {N : R} (hn : N ≠ 0)
+    (h : ∀ B : R, 0 < avg ((N*B)^2) → ∀ p q, Clear B p → Clear B q → F p q = 0) : F = 0 := by
   apply LinearMap.ext
   intro p
   apply LinearMap.ext
   intro q
   obtain ⟨d,hp⟩ := cover p
   obtain ⟨e,hq⟩ := cover q
-  obtain ⟨B,b,hb,hj,hu⟩ := windows (d+e)
+  obtain ⟨B,b,hb,hj,hu⟩ := weighted_windows (d+e) hn
   change p ∈ LinearMap.ker (F.flip q)
   apply hp _ B b hb hj
   intro s hs r hr
@@ -38,6 +38,11 @@ theorem simultaneous
     omega
   rw [Finset.mem_union,not_or] at hi
   exact h _ (hu i) r w (hr i hi.1) (hw i hi.2)
+
+theorem simultaneous
+    (h : ∀ B : R, 0 < avg (B^2) → ∀ p q, Clear B p → Clear B q → F p q = 0) : F = 0 := by
+  apply simultaneous_at F (N := 1) one_ne_zero
+  simpa only [one_mul] using h
 
 theorem annihilates_form
     (h : ∀ N M p, S N M p = 0 → ∀ r, F p (S N M r) = 0) : F = 0 := by
@@ -94,6 +99,7 @@ theorem no_symmetric (u : Interaction) (Λ : ℝ)
     (hs : ∀ N, formSymmetric j (H u Λ N)) : j = 0 :=
   (brackets_ADM u Λ).all_null j hs
 
+#print axioms simultaneous_at
 #print axioms simultaneous
 #print axioms annihilates_form
 #print axioms adjoint_pair_zero
