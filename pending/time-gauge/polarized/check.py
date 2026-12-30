@@ -28,6 +28,8 @@ The formula printed in their letter of 1997 has s^2 in the place of s^2 - 1.
    its waves at the points e - i w. Its overlaps with waves are what the rule of 11 gives if their points are moved by
    e, its length is positive or zero, and the mean values follow from the rule alone. They also give those of the
    damped products of 12. For the opposite order they are the complex conjugates.
+14. If all instants are stretched by a factor, the overlaps of these states go over into the values for flat space, and
+   the difference falls like one over the factor.
 """
 from fractions import Fraction as F
 from itertools import product
@@ -429,4 +431,26 @@ for _ in range(6):
     for row in random.sample(rows(3), 6):
         assert inner(empty, runs(dampings, ts, row, empty)) == V[row]
 print(f"products behind a haze wider than half a unit: {cases} states; mean values of damped products: 36 cases")
+
+
+# 14. large scales
+def wake(e, order, ts, row):
+    state = empty
+    for j in reversed(order):
+        state = strike(C(e, ts[j]), *row[j], state)
+    return {tuple((z.bar(), a, b) for z, a, b in w): v.bar() for w, v in state.items()}
+
+
+worst = 0
+for _ in range(12):
+    e, places = F(random.randint(8, 20), 14), random.sample(range(-9, 10), 4)
+    row, other = random.choice(rows(2)), random.choice(rows(2))
+    goal, off = int(all(a == b for a, b in row + other)), []
+    for factor in (100, 1000):
+        ts, us = [F(factor * t) for t in places[:2]], [F(factor * t) for t in places[2:]]
+        d = inner(wake(e, [0, 1], ts, row), wake(e, [0, 1], us, other)) - goal
+        off.append(float(d.r**2 + d.i**2) ** 0.5)
+    assert off[1] < off[0] / 9 or off[0] == 0
+    worst = max(worst, off[1])
+print(f"large scales: 12 overlaps, at most {worst:.4f} away from flat space for the factor 1000")
 print("all checks passed")

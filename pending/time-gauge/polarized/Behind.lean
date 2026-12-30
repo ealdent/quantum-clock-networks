@@ -35,7 +35,7 @@ theorem apart (e : 1 / 2 < ε) (t : Fin n → ℝ) (i : Fin n) : -(upon e (t i))
   exact no_pole _
 
 /-- The products applied to empty space have all their waves on one line. -/
-theorem wakes_lined (e : 1 / 2 < ε) (l : List (Fin n)) (B : Row n) : Lined ε fun t : Fin n → ℝ => wakes (fun j => upon e (t j)) l B := by
+theorem wakes_lined (e : 1 / 2 < ε) (l : List (Fin n)) (B : Row n) : Lined ε Set.univ fun t : Fin n → ℝ => wakes (fun j => upon e (t j)) l B := by
   induction l with
   | nil => exact Lined.bare
   | cons j l ih =>
@@ -43,7 +43,7 @@ theorem wakes_lined (e : 1 / 2 < ε) (l : List (Fin n)) (B : Row n) : Lined ε f
     have m : Continuous fun t : Fin n → ℝ => -(upon e (t j)).1 := (continuous_subtype_val.comp c).neg
     have r : ∀ t : Fin n → ℝ, (-(upon e (t j)).1).re = -ε := fun t => by rw [Complex.neg_re, upon_re]
     simp only [wakes, strike_apply]
-    exact ((ih.wipe e _ true m (Or.inr r)).put c (fun t => upon_re e _) _ true).add ((ih.wipe e _ false m (Or.inr r)).put c (fun t => upon_re e _) _ false)
+    exact ((ih.wipe e _ true m (Or.inr r)).put (Set.mem_univ _) c (fun t => upon_re e _) _ true).add ((ih.wipe e _ false m (Or.inr r)).put (Set.mem_univ _) c (fun t => upon_re e _) _ false)
 
 /-- **The state that the product of the metric at the instants `t` leaves in empty space**, behind a haze `ε`. -/
 noncomputable def wake (e : 1 / 2 < ε) (l : List (Fin n)) (t : Fin n → ℝ) (B : Row n) : Space := into (state (bar facing (wakes (fun j => upon e (t j)) l B)))

@@ -9,18 +9,20 @@ open Filter Topology
 
 variable {X : Type*} [TopologicalSpace X] {ε : ℝ}
 
-/-- Combinations of words with all points on the line `ε`, continuous and with bounded numbers in front. -/
-inductive Lined (ε : ℝ) : (X → Acts) → Prop
-  | bare : Lined ε fun _ => bare
-  | put {z : X → Right} (hz : Continuous z) (re : ∀ t, (z t).1.re = ε) (c d : Bool) {s : X → Acts} : Lined ε s → Lined ε fun t => put ((z t, c), d) (s t)
-  | zero : Lined ε fun _ => 0
-  | add {r s : X → Acts} : Lined ε r → Lined ε s → Lined ε fun t => r t + s t
-  | smul {k : X → ℂ} (hk : Continuous k) {C : ℝ} (b : ∀ t, ‖k t‖ ≤ C) {s : X → Acts} : Lined ε s → Lined ε fun t => k t • s t
+/-- Combinations of words with all points on the line `ε`, continuous and with bounded numbers in front. All points come from the family `Z`. -/
+inductive Lined (ε : ℝ) (Z : Set (X → Right)) : (X → Acts) → Prop
+  | bare : Lined ε Z fun _ => bare
+  | put {z : X → Right} (mem : z ∈ Z) (hz : Continuous z) (re : ∀ t, (z t).1.re = ε) (c d : Bool) {s : X → Acts} : Lined ε Z s → Lined ε Z fun t => put ((z t, c), d) (s t)
+  | zero : Lined ε Z fun _ => 0
+  | add {r s : X → Acts} : Lined ε Z r → Lined ε Z s → Lined ε Z fun t => r t + s t
+  | smul {k : X → ℂ} (hk : Continuous k) {C : ℝ} (b : ∀ t, ‖k t‖ ≤ C) {s : X → Acts} : Lined ε Z s → Lined ε Z fun t => k t • s t
 
-theorem Lined.smooth {s : X → Acts} (h : Lined ε s) : Smooth s := by
+variable {Z : Set (X → Right)}
+
+theorem Lined.smooth {s : X → Acts} (h : Lined ε Z s) : Smooth s := by
   induction h with
   | bare => exact Smooth.bare
-  | put hz _ c d _ ih => exact ih.put hz c d
+  | put _ hz _ c d _ ih => exact ih.put hz c d
   | zero => exact Smooth.zero
   | add _ _ h h' => exact h.add h'
   | smul hk _ _ h => exact h.smul hk
@@ -49,7 +51,7 @@ theorem factor {r : ℝ} (r0 : 0 < r) {s : ℂ} (h : r ≤ ‖s - 1‖) (h' : r 
     linarith
 
 /-- To take a wave away on the same line, or on the opposite one, does not lead out of these states. -/
-theorem Lined.wipe (e : 1 / 2 < ε) {s : X → Acts} (h : Lined ε s) : ∀ (a b : Bool) {y : X → ℂ}, Continuous y → ((∀ t, (y t).re = ε) ∨ ∀ t, (y t).re = -ε) → Lined ε fun t => Entries.wipe a b (y t) (s t) := by
+theorem Lined.wipe (e : 1 / 2 < ε) {s : X → Acts} (h : Lined ε Z s) : ∀ (a b : Bool) {y : X → ℂ}, Continuous y → ((∀ t, (y t).re = ε) ∨ ∀ t, (y t).re = -ε) → Lined ε Z fun t => Entries.wipe a b (y t) (s t) := by
   induction h with
   | bare =>
     intro a b y _ _
@@ -57,7 +59,7 @@ theorem Lined.wipe (e : 1 / 2 < ε) {s : X → Acts} (h : Lined ε s) : ∀ (a b
     split_ifs
     · exact Lined.bare
     · exact Lined.zero
-  | @put z hz re c d s _ ih =>
+  | @put z mem hz re c d s _ ih =>
     intro a b y hy line
     let σ : X → ℂ := fun t => y t + (z t).1
     have cs : Continuous σ := hy.add (continuous_subtype_val.comp hz)
@@ -80,26 +82,26 @@ theorem Lined.wipe (e : 1 / 2 < ε) {s : X → Acts} (h : Lined ε s) : ∀ (a b
         exact ⟨a1, a2⟩
     have F := fun t => factor r0 (hr t).1 (hr t).2
     have c0 : Continuous fun t => (σ t ^ 2 - 1)⁻¹ := ((cs.pow 2).sub continuous_const).inv₀ fun t => (F t).1
-    have P : ∀ a' b' c' d', Lined ε fun t => Swaps.put ((z t, c'), d') (Entries.wipe a' b' (y t) (s t)) := fun a' b' c' d' => (ih a' b' hy line).put hz re c' d'
-    have k0 : ∀ a' b' c' d', Lined ε fun t => (σ t ^ 2 - 1)⁻¹ • Swaps.put ((z t, c'), d') (Entries.wipe a' b' (y t) (s t)) := fun a' b' c' d' => (P a' b' c' d').smul c0 fun t => (F t).2.1
-    have k1 : ∀ a' b' c' d', Lined ε fun t => ((σ t ^ 2 - 1)⁻¹ * σ t) • Swaps.put ((z t, c'), d') (Entries.wipe a' b' (y t) (s t)) := fun a' b' c' d' => (P a' b' c' d').smul (c0.mul cs) fun t => (F t).2.2.1
-    have k2 : ∀ a' b' c' d', Lined ε fun t => ((σ t ^ 2 - 1)⁻¹ * (σ t - 1)) • Swaps.put ((z t, c'), d') (Entries.wipe a' b' (y t) (s t)) := fun a' b' c' d' => (P a' b' c' d').smul (c0.mul (cs.sub continuous_const)) fun t => (F t).2.2.2.1
-    have k3 : ∀ a' b' c' d', Lined ε fun t => ((σ t ^ 2 - 1)⁻¹ * (σ t * (σ t - 1))) • Swaps.put ((z t, c'), d') (Entries.wipe a' b' (y t) (s t)) := fun a' b' c' d' => (P a' b' c' d').smul (c0.mul (cs.mul (cs.sub continuous_const))) fun t => (F t).2.2.2.2
+    have P : ∀ a' b' c' d', Lined ε Z fun t => Swaps.put ((z t, c'), d') (Entries.wipe a' b' (y t) (s t)) := fun a' b' c' d' => (ih a' b' hy line).put mem hz re c' d'
+    have k0 : ∀ a' b' c' d', Lined ε Z fun t => (σ t ^ 2 - 1)⁻¹ • Swaps.put ((z t, c'), d') (Entries.wipe a' b' (y t) (s t)) := fun a' b' c' d' => (P a' b' c' d').smul c0 fun t => (F t).2.1
+    have k1 : ∀ a' b' c' d', Lined ε Z fun t => ((σ t ^ 2 - 1)⁻¹ * σ t) • Swaps.put ((z t, c'), d') (Entries.wipe a' b' (y t) (s t)) := fun a' b' c' d' => (P a' b' c' d').smul (c0.mul cs) fun t => (F t).2.2.1
+    have k2 : ∀ a' b' c' d', Lined ε Z fun t => ((σ t ^ 2 - 1)⁻¹ * (σ t - 1)) • Swaps.put ((z t, c'), d') (Entries.wipe a' b' (y t) (s t)) := fun a' b' c' d' => (P a' b' c' d').smul (c0.mul (cs.sub continuous_const)) fun t => (F t).2.2.2.1
+    have k3 : ∀ a' b' c' d', Lined ε Z fun t => ((σ t ^ 2 - 1)⁻¹ * (σ t * (σ t - 1))) • Swaps.put ((z t, c'), d') (Entries.wipe a' b' (y t) (s t)) := fun a' b' c' d' => (P a' b' c' d').smul (c0.mul (cs.mul (cs.sub continuous_const))) fun t => (F t).2.2.2.2
     by_cases bd : b = d
-    · refine (congrArg (Lined ε) (funext fun t => ?_)).mpr ((((k3 a b c d).add (k1 c b a d)).add ((k2 a true c true).add (k0 c true a true))).add ((k2 a false c false).add (k0 c false a false)))
+    · refine (congrArg (Lined ε Z) (funext fun t => ?_)).mpr ((((k3 a b c d).add (k1 c b a d)).add ((k2 a true c true).add (k0 c true a true))).add ((k2 a false c false).add (k0 c false a false)))
       rw [wipe_put, if_pos bd, Fintype.sum_bool]
       module
-    · refine (congrArg (Lined ε) (funext fun t => ?_)).mpr ((k3 a b c d).add (k1 c b a d))
+    · refine (congrArg (Lined ε Z) (funext fun t => ?_)).mpr ((k3 a b c d).add (k1 c b a d))
       rw [wipe_put, if_neg bd]
       module
   | zero => intro a b y _ _; simp only [map_zero]; exact Lined.zero
   | add _ _ h h' => intro a b y hy l; simp only [map_add]; exact (h a b hy l).add (h' a b hy l)
   | smul hk hb _ h => intro a b y hy l; simp only [map_smul]; exact (h a b hy l).smul hk hb
 
-theorem Lined.close {s : X → Acts} (h : Lined ε s) : ∃ C, ∀ t, ‖Entries.close (s t)‖ ≤ C := by
+theorem Lined.close {s : X → Acts} (h : Lined ε Z s) : ∃ C, ∀ t, ‖Entries.close (s t)‖ ≤ C := by
   induction h with
   | bare => exact ⟨1, fun _ => by simp⟩
-  | put _ _ c d _ ih =>
+  | put _ _ _ c d _ ih =>
     obtain ⟨C, hC⟩ := ih
     refine ⟨max C 0, fun t => ?_⟩
     rw [close_put]
@@ -116,10 +118,10 @@ theorem Lined.close {s : X → Acts} (h : Lined ε s) : ∃ C, ∀ t, ‖Entries
     exact ⟨K * C, fun t => by rw [map_smul, smul_eq_mul, norm_mul]; exact mul_le_mul (hb t) (hC t) (norm_nonneg _) ((norm_nonneg _).trans (hb t))⟩
 
 /-- **Overlaps stay bounded.** -/
-theorem Lined.meet (e : 1 / 2 < ε) {r : X → Acts} (h : Lined ε r) : ∀ {s : X → Acts}, Lined ε s → ∃ C, ∀ t, ‖Entries.meet (bar facing (r t)) (s t)‖ ≤ C := by
+theorem Lined.meet {Z' : Set (X → Right)} (e : 1 / 2 < ε) {r : X → Acts} (h : Lined ε Z r) : ∀ {s : X → Acts}, Lined ε Z' s → ∃ C, ∀ t, ‖Entries.meet (bar facing (r t)) (s t)‖ ≤ C := by
   induction h with
   | bare => intro s hs; simpa only [bar_empty, meet_bare] using hs.close
-  | @put z hz re c d _ _ ih =>
+  | @put z _ hz re c d _ _ ih =>
     intro s hs
     simp only [bar_put, facing, meet_put]
     exact ih (hs.wipe e c d (continuous_subtype_val.comp (bar_continuous.comp hz)) (Or.inl fun t => (Complex.conj_re _).trans (re t)))
@@ -142,7 +144,7 @@ theorem length_sq (x : Acts) : ‖into (state x)‖ ^ 2 = ‖Entries.meet (bar f
   exact h _
 
 /-- **Lengths stay bounded**, however far apart the waves are. -/
-theorem Lined.length (e : 1 / 2 < ε) {s : X → Acts} (h : Lined ε s) : ∃ C, ∀ t, ‖into (state (s t))‖ ≤ C := by
+theorem Lined.length (e : 1 / 2 < ε) {s : X → Acts} (h : Lined ε Z s) : ∃ C, ∀ t, ‖into (state (s t))‖ ≤ C := by
   obtain ⟨C, hC⟩ := h.meet e h
   refine ⟨Real.sqrt C, fun t => Real.le_sqrt_of_sq_le ?_⟩
   rw [length_sq]
