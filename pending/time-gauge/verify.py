@@ -3263,6 +3263,20 @@ EXPECTED = {
     "gravity/TorusUncertaintySharp.lean": 4,
     "gravity/TorusUncertaintyTail.lean": 3,
     "gravity/TorusUncertaintyFixed.lean": 5,
+    "gravity/TorusComplementLaplace.lean": 1,
+    "gravity/TorusComplementKernel.lean": 2,
+    "gravity/TorusComplementPoisson.lean": 3,
+    "gravity/TorusComplementSplit.lean": 3,
+    "gravity/TorusComplementDecomposition.lean": 3,
+    "gravity/TorusComplementPolar.lean": 4,
+    "gravity/TorusComplementStability.lean": 4,
+    "gravity/TorusComplementCaps.lean": 3,
+    "gravity/TorusComplementChart.lean": 4,
+    "gravity/TorusComplementSlice.lean": 3,
+    "gravity/TorusComplementConnected.lean": 2,
+    "gravity/TorusComplementCurve.lean": 3,
+    "gravity/TorusComplement.lean": 3,
+    "gravity/TorusComplementBranches.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -6420,6 +6434,20 @@ IMPORTS = {
     "gravity/TorusUncertaintySharp.lean": ("gravity/TorusUncertaintyNeutral.lean", "gravity/GowdyAllStates.lean"),
     "gravity/TorusUncertaintyTail.lean": ("gravity/TorusUncertaintySharp.lean", "gravity/GowdyTailLaw.lean"),
     "gravity/TorusUncertaintyFixed.lean": ("gravity/TorusUncertaintyTail.lean",),
+    "gravity/TorusComplementLaplace.lean": ("gravity/TorusMetricRates.lean", "gravity/TorusAtlasProject.lean", "gravity/TorusLapseUnique.lean"),
+    "gravity/TorusComplementKernel.lean": ("gravity/TorusComplementLaplace.lean",),
+    "gravity/TorusComplementPoisson.lean": ("gravity/TorusComplementKernel.lean",),
+    "gravity/TorusComplementSplit.lean": ("gravity/TorusComplementPoisson.lean",),
+    "gravity/TorusComplementDecomposition.lean": ("gravity/TorusComplementSplit.lean",),
+    "gravity/TorusComplementPolar.lean": ("gravity/TorusComplementDecomposition.lean",),
+    "gravity/TorusComplementStability.lean": ("gravity/TorusComplementPolar.lean",),
+    "gravity/TorusComplementCaps.lean": ("gravity/TorusComplementStability.lean",),
+    "gravity/TorusComplementChart.lean": ("gravity/TorusComplementCaps.lean", "gravity/TorusAtlasUnique.lean", "gravity/TorusAtlasRead.lean", "gravity/TorusMetricField.lean", "gravity/TorusAtlasCharge.lean"),
+    "gravity/TorusComplementSlice.lean": ("gravity/TorusComplementChart.lean",),
+    "gravity/TorusComplementConnected.lean": ("gravity/TorusComplementChart.lean", "gravity/TorusSmoothRaw.lean"),
+    "gravity/TorusComplementCurve.lean": ("gravity/TorusComplementConnected.lean",),
+    "gravity/TorusComplement.lean": ("gravity/TorusComplementSlice.lean", "gravity/TorusComplementCurve.lean"),
+    "gravity/TorusComplementBranches.lean": ("gravity/TorusComplement.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
