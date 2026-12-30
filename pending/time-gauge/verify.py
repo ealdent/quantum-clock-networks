@@ -3445,6 +3445,16 @@ EXPECTED = {
     "gravity/TorusTomographyDecode.lean": 5,
     "gravity/TorusTomographyNecessity.lean": 5,
     "gravity/TorusTomography.lean": 5,
+    "gravity/TorusRayEvolutionUniform.lean": 1,
+    "gravity/TorusRayEvolution.lean": 3,
+    "gravity/TorusRayLimitPacket.lean": 1,
+    "gravity/TorusRayLimitSection.lean": 2,
+    "gravity/TorusRayLimit.lean": 2,
+    "gravity/TorusSaturationBase.lean": 1,
+    "gravity/TorusSaturationRadial.lean": 3,
+    "gravity/TorusSaturationLimit.lean": 3,
+    "gravity/TorusSaturationDirections.lean": 5,
+    "gravity/TorusSaturation.lean": 4,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -6783,6 +6793,16 @@ IMPORTS = {
     "gravity/TorusTomographyDecode.lean": ("gravity/TorusTomographyStability.lean",),
     "gravity/TorusTomographyNecessity.lean": ("gravity/TorusTomographyCover.lean",),
     "gravity/TorusTomography.lean": ("gravity/TorusTomographyDecode.lean", "gravity/TorusTomographyNecessity.lean"),
+    "gravity/TorusRayEvolutionUniform.lean": ("gravity/TorusUnitary.lean",),
+    "gravity/TorusRayEvolution.lean": ("gravity/TorusRayEvolutionUniform.lean",),
+    "gravity/TorusRayLimitPacket.lean": ("gravity/TorusClipFlow.lean", "gravity/TorusRay.lean", "gravity/TorusRayEvolution.lean"),
+    "gravity/TorusRayLimitSection.lean": ("gravity/TorusRayLimitPacket.lean",),
+    "gravity/TorusRayLimit.lean": ("gravity/TorusRayLimitSection.lean",),
+    "gravity/TorusSaturationBase.lean": ("gravity/TorusClipPack.lean",),
+    "gravity/TorusSaturationRadial.lean": ("gravity/TorusSaturationBase.lean",),
+    "gravity/TorusSaturationLimit.lean": ("gravity/TorusSaturationRadial.lean", "gravity/TorusClipContinuous.lean"),
+    "gravity/TorusSaturationDirections.lean": ("gravity/TorusSaturationBase.lean", "gravity/TorusClipLabels.lean"),
+    "gravity/TorusSaturation.lean": ("gravity/TorusSaturationLimit.lean", "gravity/TorusSaturationDirections.lean", "gravity/TorusClipSymbol.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
