@@ -175,10 +175,9 @@ theorem behind_finite (e : 1 / 2 < ε) (A : Plan p q) (true : True A) (N : ℕ) 
   refine hK A rfl true (summable_of_ne_finset_zero (s := Finset.range N) fun n hn => ?_)
   simp [few n (not_lt.mp fun h => hn (Finset.mem_range.mpr h))]
 
-/-- **What the haze means.** For waves far to the right, to move their points by `ε` is the same as to move the whole recipe in time by `s` and to average over `s` with the haze of width `ε`. -/
-theorem through_haze (e0 : 0 < ε) (A : Plan p q) (w : Word Place) (hw : ∀ l ∈ w, 1 < l.1.1.1.re) : ∫ s : ℝ, (Haze.haze ε 0 s : ℂ) * value A (shiftBy (-(s * Complex.I)) (plain w)) = value A (shiftBy ε (plain w)) := by
+/-- For waves far to the right, what a plan sees is a bounded and smooth function if the whole plan is moved in time by `ζ`, where `ζ` may be complex. -/
+theorem moved (A : Plan p q) (w : Word Place) (hw : ∀ l ∈ w, 1 < l.1.1.1.re) : ∃ δ > 0, DifferentiableOn ℂ (fun ζ : ℂ => value A (shiftBy (-(ζ * Complex.I)) (plain w))) {ζ | -δ < ζ.im} ∧ ∃ C, ∀ ζ : ℂ, 0 ≤ ζ.im → ‖value A (shiftBy (-(ζ * Complex.I)) (plain w))‖ ≤ C := by
   obtain ⟨δ, d0, hδ⟩ : ∃ δ > 0, ∀ l ∈ w, 1 + 2 * δ ≤ l.1.1.1.re := by
-    clear e0
     induction w with
     | nil => exact ⟨1, one_pos, by simp⟩
     | cons l w ih =>
@@ -188,7 +187,6 @@ theorem through_haze (e0 : 0 < ε) (A : Plan p q) (w : Word Place) (hw : ∀ l �
       rcases List.mem_cons.mp hl' with rfl | h'
       · linarith [min_le_right δ ((l'.1.1.1.re - 1) / 2)]
       · linarith [min_le_left δ ((l.1.1.1.re - 1) / 2), h l' h']
-  let F : ℂ → ℂ := fun ζ => value A (shiftBy (-(ζ * Complex.I)) (plain w))
   have safe : ∀ ζ : ℂ, -δ < ζ.im → Safe p q δ (shiftBy (-(ζ * Complex.I)) (plain w)) := fun ζ hζ l hl t _ => by
     obtain ⟨l', h1, rfl⟩ := List.mem_map.mp hl
     obtain ⟨l'', h2, rfl⟩ := List.mem_map.mp h1
@@ -206,8 +204,8 @@ theorem through_haze (e0 : 0 < ε) (A : Plan p q) (w : Word Place) (hw : ∀ l �
   let g : Path := (plain w).map fun p => ((fun ζ => p.1.1 + -(ζ * Complex.I), p.1.2), p.2)
   have ge : ∀ ζ, along g ζ = shiftBy (-(ζ * Complex.I)) (plain w) := fun ζ => by rw [Plans.along, List.map_map]; rfl
   have open' : IsOpen {ζ : ℂ | -δ < ζ.im} := isOpen_lt continuous_const Complex.continuous_im
-  have smooth : DifferentiableOn ℂ F {ζ | -δ < ζ.im} := fun ζ hζ => by
-    obtain ⟨σ, σ0, hσ⟩ := Metric.isOpen_iff.mp open' ζ hζ
+  refine ⟨δ, d0, fun ζ hζ => ?_, ∑' n, (∑ B, ∫ t, ‖A.G n t B‖ ∂A.μ n) * ((swell δ ^ (plain w).length) ^ n * A.limit n), fun ζ hζ => ?_⟩
+  · obtain ⟨σ, σ0, hσ⟩ := Metric.isOpen_iff.mp open' ζ hζ
     have := value_path (A := A) (g := g) (y := ζ) σ0 d0 (fun l hl => ?_) fun u hu => ?_
     · simp only [ge] at this
       exact this.differentiableWithinAt
@@ -215,9 +213,12 @@ theorem through_haze (e0 : 0 < ε) (A : Plan p q) (w : Word Place) (hw : ∀ l �
       fun_prop
     · rw [ge]
       exact safe u (hσ hu)
-  have bound : ∀ ζ : ℂ, 0 ≤ ζ.im → ‖F ζ‖ ≤ ∑' n, (∑ B, ∫ t, ‖A.G n t B‖ ∂A.μ n) * ((swell δ ^ (plain w).length) ^ n * A.limit n) := fun ζ hζ => by
-    have := value_small (A := A) d0 (safe ζ (by linarith))
+  · have := value_small (A := A) d0 (safe ζ (by linarith))
     rwa [show (shiftBy (-(ζ * Complex.I)) (plain w)).length = (plain w).length from List.length_map _] at this
+
+/-- **What the haze means.** For waves far to the right, to move their points by `ε` is the same as to move the whole recipe in time by `s` and to average over `s` with the haze of width `ε`. -/
+theorem through_haze (e0 : 0 < ε) (A : Plan p q) (w : Word Place) (hw : ∀ l ∈ w, 1 < l.1.1.1.re) : ∫ s : ℝ, (Haze.haze ε 0 s : ℂ) * value A (shiftBy (-(s * Complex.I)) (plain w)) = value A (shiftBy ε (plain w)) := by
+  obtain ⟨δ, d0, smooth, C, bound⟩ := moved A w hw
   have h := Haze.poisson d0 smooth bound e0 0
   refine h.trans ?_
   show value A (shiftBy (-(((0 : ℝ) + ε * Complex.I) * Complex.I)) (plain w)) = _
@@ -248,6 +249,7 @@ theorem half (A : Plan p q) (true : True A) (N : ℕ) (few : ∀ n, N ≤ n → 
 #print axioms pile_sees
 #print axioms behind
 #print axioms behind_finite
+#print axioms moved
 #print axioms through_haze
 #print axioms half
 end Behind
