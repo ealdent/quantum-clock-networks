@@ -4799,6 +4799,20 @@ EXPECTED = {
     "gravity/TorusReferenceMinimax.lean": 6,
     "gravity/TorusReversalReference.lean": 3,
     "gravity/TorusReversalSeparation.lean": 2,
+    "gravity/TorusShearLiftSymbol.lean": 2,
+    "gravity/TorusShearLiftFields.lean": 4,
+    "gravity/TorusShearLiftBracket.lean": 3,
+    "gravity/TorusShearLiftCofactor.lean": 4,
+    "gravity/TorusShearLiftTrace.lean": 2,
+    "gravity/TorusShearLiftWave.lean": 5,
+    "gravity/TorusShearLiftJacobi.lean": 7,
+    "gravity/TorusShearLiftBuild.lean": 6,
+    "gravity/TorusShearLiftWeak.lean": 6,
+    "gravity/TorusShearLiftAtlas.lean": 6,
+    "gravity/TorusShearLiftOrbit.lean": 4,
+    "gravity/TorusShearLiftSlice.lean": 7,
+    "gravity/TorusShearLiftInverse.lean": 4,
+    "gravity/TorusShearLift.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -9488,6 +9502,20 @@ IMPORTS = {
     "gravity/TorusReferenceMinimax.lean": ("gravity/TorusReferenceOptimal.lean",),
     "gravity/TorusReversalReference.lean": ("gravity/TorusReversalDirection.lean", "gravity/TorusReferenceMinimax.lean"),
     "gravity/TorusReversalSeparation.lean": ("gravity/TorusReversalDirection.lean", "gravity/TorusReferenceDistance.lean"),
+    "gravity/TorusShearLiftSymbol.lean": ("gravity/EraseBracket.lean", "gravity/NormalWaveShift.lean"),
+    "gravity/TorusShearLiftFields.lean": ("gravity/TorusShearLiftSymbol.lean", "gravity/ConformalExtract.lean"),
+    "gravity/TorusShearLiftBracket.lean": ("gravity/TorusShearLiftFields.lean",),
+    "gravity/TorusShearLiftCofactor.lean": ("gravity/TorusShearLiftBracket.lean", "gravity/EraseRecovery.lean"),
+    "gravity/TorusShearLiftTrace.lean": ("gravity/TorusShearLiftCofactor.lean",),
+    "gravity/TorusShearLiftWave.lean": ("gravity/TorusShearLiftBracket.lean",),
+    "gravity/TorusShearLiftJacobi.lean": ("gravity/TorusShearLiftWave.lean", "gravity/NormalForceInstance.lean"),
+    "gravity/TorusShearLiftBuild.lean": ("gravity/TorusShearLiftTrace.lean", "gravity/TorusShearLiftJacobi.lean"),
+    "gravity/TorusShearLiftWeak.lean": ("gravity/TorusShearLiftBuild.lean",),
+    "gravity/TorusShearLiftAtlas.lean": ("gravity/TorusShearLiftWeak.lean", "gravity/TorusMetricPath.lean", "gravity/TorusAtlasProjectUnits.lean", "gravity/TorusHomogeneousRead.lean"),
+    "gravity/TorusShearLiftOrbit.lean": ("gravity/TorusShearLiftAtlas.lean",),
+    "gravity/TorusShearLiftSlice.lean": ("gravity/TorusShearLiftOrbit.lean",),
+    "gravity/TorusShearLiftInverse.lean": ("gravity/TorusShearLiftSlice.lean",),
+    "gravity/TorusShearLift.lean": ("gravity/TorusShearLiftInverse.lean", "gravity/NormalSqueeze.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
