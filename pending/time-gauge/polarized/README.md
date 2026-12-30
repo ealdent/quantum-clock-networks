@@ -298,6 +298,16 @@ $$ds^2=e^{H}\big(e^{\gamma}(-d\tau^2+d\rho^2)+\rho^2d\varphi^2\big)+e^{-H}(dz+A\
 
 > **It solves Einstein's equations** ([Swirl](Swirl.lean) `empty`, [Crosswise](Crosswise.lean) `First.empty`, [Entire](Entire.lean) `vacuum`). The Ricci tensor, computed from its definition with partial derivatives, is zero at every event away from the axis. This holds for every $\alpha,\nu>0$, so for waves of any strength.
 
+> **The energy** ([Priced](Priced.lean) `turned_energy`, `worth_all`). The energy of the quantum state is sharp, too. The damping $e^{-kH}$ multiplies it by $e^{-kE}$, up to a rest that gets small. Here
+>
+> $$E=\tfrac14\log\frac{\alpha+2\nu}{\alpha} .$$
+>
+> Every positive energy occurs.
+
+> **The two ends of the spacetime** ([Brinks](Brinks.lean) `event_axis`, `tempo_axis`, `tempo_far`). On the axis the metric is the matrix $M(\tau)$ of the quantum state, and $\gamma$ is zero there. For $\rho\to\infty$ the function $\gamma$ goes to $2E$.
+
+The last statement joins two results that were found in different ways. The number $E$ is what the damping does to the quantum state. The limit of $\gamma$ belongs to the solution of Einstein's equations, and it says how much of the full angle is missing far away. The two fit, as they do for one polarization.
+
 So here a spacetime in which two polarizations act on each other comes out of a quantum state. The first two of the three functions come from the quantum theory alone. The third one, $\gamma$, comes here from Einstein's equations. That the determinants of the averages go to $e^{2\gamma}$ is checked to eight digits for this state by [offaxis.py](offaxis.py), and is not proved.
 
 ## Light
@@ -385,7 +395,7 @@ The tools are standard: the products of tables of overlaps (Schur), and overlaps
 
 - That the rules come from general relativity, and what $M$, $f$, $\chi$ and $\gamma$ are in it. The script [axis.py](axis.py) checks the formulas above for random waves, up to the fourth order around the axis.
 - That the rule goes over into the classical one. [check.py](check.py) does this to first order.
-- That $\gamma_\infty/2$ is the energy $E$ in every state. `Deficit` is about $1-e^{-rE}$ for any $r>0$. For the pulse at large scales `gamma_far` proves it.
+- That $\gamma_\infty/2$ is the energy $E$ in every state. `Deficit` is about $1-e^{-rE}$ for any $r>0$. For the pulse at large scales `gamma_far` proves it, and for the state with both polarizations `tempo_far`.
 - That the geometry at an event depends on $M$ between $\tau-\rho$ and $\tau+\rho$ only. This is a result about the classical theory (Peraza, Paternain and Reisenberger).
 - That the weight $r$ gives the geometry at an event for weak waves. `Wavefield` shows that the averages obey the equation of waves and have the right values on the axis.
 - That the symmetric operators in `Averages` have a self-adjoint form. Because they are positive, a theorem of Friedrichs gives one.
@@ -442,6 +452,7 @@ The tools are standard: the products of tables of overlaps (Schur), and overlaps
 | [Swirl.lean](Swirl.lean), [Crosswise.lean](Crosswise.lean) | The Ricci tensor for waves with both polarizations, and what it asks of the metric at first order. Fifty-nine, thirty. |
 | [Surds.lean](Surds.lean), [Tempo.lean](Tempo.lean) | The metric with both polarizations as square roots, and its rate of clocks. Sixteen, thirteen. |
 | [Entire.lean](Entire.lean) | The spacetime from the state with both polarizations solves Einstein's equations. Twenty-seven. |
+| [Priced.lean](Priced.lean), [Brinks.lean](Brinks.lean) | The energy of this state, and its spacetime on the axis and far away. Fifteen, six. |
 | [Arcs.lean](Arcs.lean), [Glow.lean](Glow.lean) | The average of a pole over a ring, and light at large distances. Nine, fifteen. |
 | [check.py](check.py) | The rules and the results for many states in exact arithmetic, and the state of negative length for the formula as printed. |
 | [axis.py](axis.py) | What the matrix means: Einstein's equations around the axis for waves with both polarizations, in exact arithmetic. |
