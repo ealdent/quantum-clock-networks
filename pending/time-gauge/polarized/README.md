@@ -236,6 +236,24 @@ $$ds^2=e^{H}\big(e^{\gamma}(-d\tau^2+d\rho^2)+\rho^2d\varphi^2\big)+e^{-H}dz^2 .
 
 For both polarizations the script [offaxis.py](offaxis.py) computes the determinants for the example with a strong twist. They rise in the same way, 16 blocks of rows are enough for five digits, and the limit obeys Einstein's equations for $\gamma$ up to $3\cdot10^{-7}$.
 
+## Waves that turn
+
+So far the states at large scales have one polarization. States with both polarizations, whose directions of stretching turn while the wave passes, need a new idea, because then the waves really act on each other. There is a family of such states on which all operators act in a way that can be written down exactly.
+
+Take the complex directions $u=(1,i)/\sqrt2$ and $\bar u=(1,-i)/\sqrt2$. A wave of the kind $T_+^{uu}$ turns in one sense. Put $N$ of them in a row at the points $z_j=a+2j$ and call this state $E_N$.
+
+> **The exact action on a row** ([Evenly](Evenly.lean) `turning_known`, `link`). For every $N$, every $a$ and every point $y$ with real part above $\tfrac12$, with $s_j=y+z_j$,
+>
+> $$T_-^{uu}(y)E_N=0,\qquad T_-^{u\bar u}(y)E_N=\prod_{j<N}\frac{s_j}{s_j-1}\,E_N,\qquad T_-^{\bar uu}(y)E_N=\prod_{j<N}\frac{s_j}{s_j+1}\,E_N,$$
+>
+> $$T_-^{\bar u\bar u}(y)E_N=\frac{2N}{s_N-1}\prod_{j<N}\frac{s_j}{s_j-1}\;T_+^{u\bar u}(z_{N-1})E_{N-1}.$$
+
+The last line is the surprising one. The state on the right does not depend on the point $y$. The proof uses that the metric at a mirrored point is symmetric.
+
+> **Different numbers of waves are orthogonal** ([Spin](Spin.lean) `charge_symm`, `charge_turning`, `band_apart`). The generator of rotations about the axis is symmetric, and $E_N$ has the value $2N$.
+
+> **All words of operators are bounded** ([Held](Held.lean) `held`). Take any number $n$ of operators that take waves away, at any points with real part at least one. Applied to $E_N$ they give at most a constant times the length of $E_N$. The constant depends on $n$ and on the largest allowed ratio $N/a$, and on nothing else, if $a$ is large enough.
+
 ## Light
 
 > **At large distances the limit set by light comes back** ([Glow](Glow.lean) `dark`, `bright`; [Arcs](Arcs.lean) `arc_square`). Take two events at the distances $\rho_1$ and $\rho_2$ from the axis, both behind a haze $\varepsilon>\tfrac12$. Let $C$ be the mean value in empty space of the commutator of the geometry at both. If no light can go from one to the other, that is if $m=|\tau_1-\tau_2|+\rho_2<\rho_1$, then
@@ -368,6 +386,8 @@ The tools are standard: the products of tables of overlaps (Schur), and overlaps
 | [Minors.lean](Minors.lean), [Pointed.lean](Pointed.lean), [Szego.lean](Szego.lean), [Rising.lean](Rising.lean) | The strong limit theorem for determinants on the circle: one row more, least values at a point of the disc, how a factor changes the determinant, and the limit. Eighteen, sixteen, twenty-two, twenty-four. |
 | [Clockrate.lean](Clockrate.lean), [Recovered.lean](Recovered.lean) | The function $\gamma$ of the pulse with Einstein's equations, and that it comes out of the quantum theory. Twenty-eight, nine. |
 | [Curvature.lean](Curvature.lean), [Delivered.lean](Delivered.lean) | The Ricci tensor of the metric from its definition, and the results on the many-wave states in one theorem. Fifteen, four. |
+| [Circular.lean](Circular.lean), [Evenly.lean](Evenly.lean), [Spin.lean](Spin.lean) | Waves that turn, the exact action on a row of them, and the charge that counts them. Fourteen, sixteen, twenty-six. |
+| [Pulled.lean](Pulled.lean), [Held.lean](Held.lean) | A far wave is pulled through a word of operators, and the bound on all words. Eleven, twenty-two. |
 | [Arcs.lean](Arcs.lean), [Glow.lean](Glow.lean) | The average of a pole over a ring, and light at large distances. Nine, fifteen. |
 | [check.py](check.py) | The rules and the results for many states in exact arithmetic, and the state of negative length for the formula as printed. |
 | [axis.py](axis.py) | What the matrix means: Einstein's equations around the axis for waves with both polarizations, in exact arithmetic. |

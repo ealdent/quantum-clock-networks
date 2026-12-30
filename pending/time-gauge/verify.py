@@ -500,6 +500,11 @@ EXPECTED = {
     "polarized/Recovered.lean": 9,
     "polarized/Curvature.lean": 15,
     "polarized/Delivered.lean": 4,
+    "polarized/Circular.lean": 14,
+    "polarized/Evenly.lean": 16,
+    "polarized/Spin.lean": 26,
+    "polarized/Pulled.lean": 11,
+    "polarized/Held.lean": 22,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -922,6 +927,11 @@ IMPORTS = {
     "polarized/Recovered.lean": ("polarized/Rising.lean", "polarized/Clockrate.lean", "polarized/Determinants.lean"),
     "polarized/Curvature.lean": ("polarized/Clockrate.lean",),
     "polarized/Delivered.lean": ("polarized/Recovered.lean", "polarized/Curvature.lean", "polarized/Readoff.lean"),
+    "polarized/Circular.lean": ("polarized/Strike.lean", "polarized/Glide.lean"),
+    "polarized/Evenly.lean": ("polarized/Circular.lean",),
+    "polarized/Spin.lean": ("polarized/Evenly.lean", "polarized/Words.lean"),
+    "polarized/Pulled.lean": ("polarized/Spin.lean", "polarized/Firm.lean"),
+    "polarized/Held.lean": ("polarized/Pulled.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
