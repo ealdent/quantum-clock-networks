@@ -121,6 +121,7 @@ theorem endless {P : κ → ℝ} (pos : ∀ e, 0 ≤ P e) (total : HasSum P 1) {
   rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, pow_two, mul_assoc] at h
   exact le_of_mul_le_mul_left h n
 
+/-- **No measurement can do better.** Now somebody tries to find out by any measurement at which of `K` moments the universe is. The measurement has one outcome for each moment, and `‖B j x‖²` is the chance of the outcome `j` in the state `x`. The chances to be right, added up over all moments, are at most the square of the sum of the roots of the weights. So if one is right with a chance of at least `s` at each moment, there are at most `(∑ √P)² / s` moments. -/
 theorem tell [Fintype κ] {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (v : κ → V) {z : κ → J → ℂ} (unit : ∀ e j, ‖z e j‖ = 1) (B : J → V →L[ℂ] V) (chances : ∀ x, ∑ j, ‖B j x‖ ^ 2 ≤ ‖x‖ ^ 2) : ∑ j, ‖B j (∑ e, z e j • v e)‖ ^ 2 ≤ (∑ e, ‖v e‖) ^ 2 := by
   have one : ∀ j, ‖B j (∑ e, z e j • v e)‖ ≤ ∑ e, ‖B j (v e)‖ := fun j => by
     rw [map_sum]

@@ -606,6 +606,7 @@ EXPECTED = {
     "holes/Rulebook.lean": 2,
     "holes/Disk.lean": 4,
     "holes/Twins.lean": 11,
+    "direction/Redundant.lean": 6,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1114,6 +1115,7 @@ IMPORTS = {
     "direction/Unending.lean": ("direction/Growing.lean",),
     "direction/Toy.lean": ("accord/Accord.lean", "direction/Blank.lean"),
     "holes/Twins.lean": ("direction/Howmany.lean", "direction/Manytimes.lean", "holes/Ownclock.lean"),
+    "direction/Redundant.lean": ("accord/Began.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -1122,12 +1124,13 @@ TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check
          "order/check.py", "line/check.py", "sharp/check.py", "rebuild/check.py",
          "relativity/check.py", "spacetime/check.py", "broken/check.py", "matter/check.py",
          "divisions/check.py", "own/check.py", "many/check.py", "waves/check.py", "questions/waves.py", "questions/cylinder.py", "questions/bang.py",
-         "polarized/check.py", "polarized/axis.py", "accord/check.py")
+         "polarized/check.py", "polarized/axis.py", "accord/check.py", "direction/check.py", "holes/check.py")
 FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuild/numerics.py",
           "own/numerics.py", "many/numerics.py", "waves/numerics.py", "waves/closed.py", "endless/numerics.py",
           "forever/numerics.py", "late/check.py", "late/orders.py", "late/ties.py", "capped/numerics.py", "unlimited/numerics.py",
           "direct/numerics.py", "questions/check.py", "questions/interacting.py", "questions/numerics.py", "questions/routes.py",
-          "polarized/numerics.py", "polarized/offaxis.py", "accord/numerics.py")
+          "polarized/numerics.py", "polarized/offaxis.py", "accord/numerics.py",
+          "direction/numerics.py", "holes/numerics.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
 LEAN = which(os.environ.get("LEAN", "lean"))

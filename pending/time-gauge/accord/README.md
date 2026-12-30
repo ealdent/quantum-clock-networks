@@ -99,7 +99,7 @@ The clock need not be chosen. Which quantity shows the time was one of the steps
 
 The answer to "does time emerge from quantum clocks" is then neither yes nor no for all states. That the universe is unchanging and contains clocks is not enough. The clocks must also be in order with each other. This order is of the same kind as the order in a laser or a superfluid, and what is known about such order can be used for time. It appears at low energy if the clocks exchange quanta strongly enough. It is absent in thermal equilibrium with clocks that run evenly.
 
-Why should our universe have this order, if most states do not? Such a state and a beginning in which the clocks were set alike contain each other. The state is a sum of moments, and in each of them the clocks point the same way (`emerges`). In the other direction, if one starts with such a beginning and keeps only what has a fixed energy, so that no time is left as a parameter, the agreement of the clocks is still there (`inherits`). So the question why there is time becomes the question why the clocks had a common beginning. That the early universe was in a very special state is known from cosmology for another reason, the direction of time. Whether both have the same cause is open.
+Why should our universe have this order, if most states do not? Such a state and a beginning in which the clocks were set alike contain each other. The state is a sum of moments, and in each of them the clocks point the same way (`emerges`). In the other direction, if one starts with such a beginning and keeps only what has a fixed energy, so that no time is left as a parameter, the agreement of the clocks is still there (`inherits`). So the question why there is time becomes the question why the clocks had a common beginning. That the early universe was in a very special state is known from cosmology for another reason, the direction of time. A common time needs a low entropy as well ([Costly](../direction/Costly.lean) `price`). Whether both have the same cause is open.
 
 With gravity alone, a common time and a universe that never changes at all exclude each other. Either the clocks also exchange energy, or the energy of the universe is not exactly fixed, or something tells how long ago the clocks were set. The size of an expanding universe can do the last. The studies that use the size as the clock are of this kind.
 
@@ -114,7 +114,7 @@ With gravity alone, a common time and a universe that never changes at all exclu
 - **"Special places"** are those where the attraction of all other quanta is exactly the same at two clocks. For eight clocks at sample places there was no such case.
 - **No agreement in an unchanging universe** means on average over its whole history. If something tells how long ago the clocks were set, they can agree given this.
 - **A common beginning is put in** in `Began`. It has finitely many energies there. That something sets the clocks alike is not derived.
-- **No direction of time.** The moments are in a circle and are all present in the state together. Nothing here says which way is later.
+- **No direction of time.** The moments are in a circle and are all present in the state together. Nothing here says which way is later. The page on the [direction of time](../direction/README.md) takes this up.
 - **Gravity is Newton's attraction between energies** in `Drifts` and `Locks`, and any energy that depends on where the quanta are. It is not a quantum theory of general relativity.
 
 ## Prior work

@@ -1,4 +1,4 @@
-# Which ways lead to an answer?
+# Which ways led to an answer?
 
 30 December 2026 · Working list · Unreviewed
 
@@ -18,19 +18,28 @@ The criterion says when a timeless state has a time. Five things were still put 
 
 ## Branches
 
-| Branch | Question | Decision |
-|---|---|---|
-| A1 | Can the direction of time be a fact that lasts for ever? | Taken |
-| A2 | Does a common beginning give one direction or two? | Taken |
-| A3 | Does the existence of a time already imply a special, orderly state, so that both have one cause? | Taken |
-| A4 | Do records give the order of moments without a clock? | Taken |
-| A5 | How many different moments can there be? | Taken |
-| B1 | Can the energy operator be read off from the state, so that it need not be put in? | Taken |
-| B2 | If so, is there only one way? | Taken |
-| C1 | Does a two-sided black hole have a time in the sense of the criterion? | Taken |
-| C2 | How does the time of a classical black hole differ from that of a quantum one? | Taken |
-| C3 | Black holes that evaporate | Open, see below |
-| D1 | Exchange of energy that gets weaker with distance | Dropped: decides which materials are in order, not whether time emerges |
-| D2 | More kinds of gravitational waves | Dropped: gives further examples of something already known to be possible |
-| D3 | Clocks at different rates | Dropped for now: changes the length of the period only |
-| D4 | Collapse or other changes of quantum mechanics | Dropped: changes the question |
+| Branch | Question | Decision | Outcome |
+|---|---|---|---|
+| A1 | Can the direction of time be a fact that lasts for ever? | Taken | Not in an unchanging universe of finite length with a separate clock, and not with finitely many states. It can with infinitely many ([Comeback](direction/Comeback.lean), [Growing](direction/Growing.lean), [Unending](direction/Unending.lean)) |
+| A2 | Does a common beginning give one direction or two? | Taken | Two, if the beginning is its own reverse ([Janus](direction/Janus.lean)) |
+| A3 | Does the existence of a time already imply a special, orderly state? | Taken | Yes. The entropy is below the largest one by at least $Ns^2/2$ ([Costly](direction/Costly.lean)). The reverse is false |
+| A4 | Do records give the order of moments without a clock? | Taken | Yes, with the direction ([Blank](direction/Blank.lean)) |
+| A5 | How many different moments can there be? | Taken | At most the exponential of the entropy, and there really are many ([Howmany](direction/Howmany.lean), [Manytimes](direction/Manytimes.lean)) |
+| A6 | Can all conditions hold at once? | Came up on the way, taken | Yes, in a small universe that is written down in full ([Toy](direction/Toy.lean)) |
+| A7 | Could there be a time outside as well? | Came up on the way, taken | Nothing inside can show it ([Redundant](direction/Redundant.lean)) |
+| A8 | Can a direction last if clock and rest act on each other and there are infinitely many states? | Came up on the way, not taken | Open. An answer would change how long a direction lasts, and not whether time emerges |
+| B1 | Can the energy operator be read off from the state? | Taken | Yes, for every pair of entangled parts with different weights ([Ownclock](holes/Ownclock.lean)) |
+| B2 | If so, is there only one way? | Taken | Yes, up to the temperature, if the energies of independent parts add up ([Rulebook](holes/Rulebook.lean)) |
+| C1 | Does a two-sided black hole have a time? | Taken | Yes. One side alone has none ([Twins](holes/Twins.lean)) |
+| C2 | How does the time of a classical black hole differ from that of a quantum one? | Taken | Endlessly many moments against finitely many ([Disk](holes/Disk.lean)) |
+| C3 | Black holes that evaporate | Dropped | The hole and its radiation together are one closed system, and A1, A5 and B1 use nothing about the parts. It would need a model of the radiation and would not change the answer |
+| D1 | Exchange of energy that gets weaker with distance | Dropped | Decides which materials are in order, not whether time emerges |
+| D2 | More kinds of gravitational waves | Dropped | Further examples of something already known to be possible |
+| D3 | Clocks at different rates | Dropped | Changes the length of the period only |
+| D4 | Collapse or other changes of quantum mechanics | Dropped | Changes the question |
+
+## Where this ends
+
+The five things that were put in are now settled as far as proofs go. The direction comes from the state. The energy can come from the state. The agreement of clocks singles out the time. The time need not be a circle if there are infinitely many states ([questions](questions/README.md)). Black holes with two sides meet the conditions if the literature is right about their states. The division of the universe into parts is still given, in the black hole and in the crowd of clocks. The [questions](questions/README.md) study needs none.
+
+What is left is not a matter of proof: whether the universe as a whole never changes, whether quantum mechanics holds for it, and why its state is one of the orderly ones. The answer is on the page [Does time emerge from quantum clocks?](VERDICT.md)
