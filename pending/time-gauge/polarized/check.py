@@ -33,6 +33,7 @@ The formula printed in their letter of 1997 has s^2 in the place of s^2 - 1.
 """
 from fractions import Fraction as F
 from itertools import product
+import math
 import random
 
 random.seed(11)
@@ -453,4 +454,49 @@ for _ in range(12):
     assert off[1] < off[0] / 9 or off[0] == 0
     worst = max(worst, off[1])
 print(f"large scales: 12 overlaps, at most {worst:.4f} away from flat space for the factor 1000")
+
+# 15. many waves together
+def crowd(zs):
+    state = empty
+    for z in reversed(zs):
+        state = put(z, 0, 0, state)
+    return state
+
+
+def gain(y, zs):
+    out = C(1)
+    for z in zs:
+        out = out * (y + z) * (y + z - 1).inv()
+    return out
+
+
+def square(z):
+    return z * z.bar()
+
+
+for n in range(4):
+    zs = [C(F(random.randint(16, 40), 10), F(random.randint(-9, 9), 4)) for _ in range(n)]
+    state, w = crowd(zs), F(random.randint(-9, 9), 4)
+    size, m = inner(state, state), square(gain(C(0, w), zs))
+    assert metric(w, 0, 0, state, state) == m * size and metric(w, 0, 1, state, state) == 0
+    z = C(F(random.randint(8, 30), 10), F(random.randint(-9, 9), 4))
+    more, lift = crowd([z] + zs), square(gain(z.bar(), zs)) * size
+    assert inner(more, more) == lift * (2 * z.r / (2 * z.r - 1))
+    assert inner(state, more) == gain(z.bar(), zs).bar() * size
+sizes = []
+for n in range(1, 5):
+    scale = 4 * n
+    zs, y = [C(scale)] * n, C(F(scale, 4), F(3 * scale, 10))
+    state = crowd(zs)
+    left = wipe(1, 0, y, state)
+    sizes.append(float(inner(left, left).r / inner(state, state).r) * scale)
+assert all(0.06 < x < 0.075 for x in sizes) and sizes == sorted(sizes, reverse=True)
+far = 0
+for tau in (-3, -0.4, 0, 1, 5):
+    for scale in (1000, 10000):
+        point = scale * complex(1, 0.4) + 1j * scale * tau
+        off = abs((point / (point - 1)) ** (3 * scale // 2)) ** 2 / math.exp(3 / (1 + (tau + 0.4) ** 2)) - 1
+        assert abs(off) < 5 / scale
+    far = max(far, abs(off))
+print(f"many waves together: the mean metric is the product, and the pulse is reached up to {far:.5f} for the factor 10000")
 print("all checks passed")
