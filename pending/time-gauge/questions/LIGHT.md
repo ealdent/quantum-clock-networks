@@ -173,7 +173,7 @@ The field is still built with a space in mind, because someone who knows the spa
 
 ## Limits
 
-- **Free fields only.** The fields in the examples have no forces between their waves. For fields with forces the energy that a question adds has more terms. If the energy of the force has a lowest value, one would expect the same result. This is not proven. In our spacetime no field with forces has been built with full rigour so far.
+- **Free fields only.** The fields in the examples have no forces between their waves. For fields with forces the energy that a question adds has more terms. If the energy of the force has a lowest value, one would expect the same result. This is not proven. In our spacetime no field with forces has been built with full rigour so far. Time and law do come out for one theory with such forces, [gravitational waves with both polarizations](../polarized/README.md) around an axis.
 - **The account has to exist** in the theorems of [Upward](Upward.lean) and in `emerges`. In the theorems called `only` it is shown to exist, with facts about the field from textbooks.
 - **Sharp moments.** The questions are asked on one sharp moment. For free fields this makes sense. For fields with forces in our spacetime it may not.
 - **One spacetime.** The occasions all belong to one spacetime, curved or not. In a full theory of quantum gravity there may be no single one. For universes that are filled with gravitational waves around an axis there is one, and its clocks are made of the geometry. See [empty space](GRAVITY.md). There is also one for a closed universe with a big bang. See [the big bang](BANG.md).

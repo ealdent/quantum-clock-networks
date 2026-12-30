@@ -96,7 +96,7 @@ It does not say why there was a beginning, or what the numbers are for a univers
 
 ## Limits
 
-- **The symmetry is put in before the quantum theory.** All waves are the same in two directions and have one of the two possible polarizations. Whether anything changes without the symmetry is not known.
+- **The symmetry is put in before the quantum theory.** All waves are the same in two directions and have one of the two possible polarizations. Whether anything changes without the symmetry is not known. For waves with both polarizations around an axis see the [polarized](../polarized/README.md) study. For a closed universe this is open here.
 - **This shape of space only.** Universes of the same kind whose space has another shape begin and also end. There the wave has to obey one more condition, on the light that leaves the two poles at the big bang. Gowdy found it in 1974, and Ståhl shows that it leaves only two values for how the wave starts at the poles. The script [bang.py](bang.py) finds the same two values for the even solutions. The papers on the quantum theory of these shapes say that no constraint is left after the clocks are used, and in the parts that were read this condition is not treated. How a quantum state can obey it is open here, and the theorems do not cover these shapes.
 - **The clock is not a watch.** $T$ is an area, and it is also the time that light needs. The time on a watch that is carried along contains $\gamma$ and $\psi$ and is not sharp.
 - **Another choice of clocks** may give another answer.
