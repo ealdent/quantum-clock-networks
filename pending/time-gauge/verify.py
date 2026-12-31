@@ -642,12 +642,12 @@ EXPECTED = {
     "holes/Halfway.lean": 9,
     "holes/Outflow.lean": 11,
     "holes/Worked.lean": 11,
+    "ours/Peaked.lean": 10,
     "ours/Realclocks.lean": 41,
     "ours/Digital.lean": 12,
     "ours/Unaided.lean": 19,
     "ours/Whichever.lean": 7,
     "ours/Detours.lean": 2,
-    "ours/Peaked.lean": 10,
     "ours/Pinned.lean": 13,
     "ours/Closely.lean": 20,
     "ours/Meetings.lean": 3,
@@ -1215,7 +1215,7 @@ FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuil
           "forever/numerics.py", "late/check.py", "late/orders.py", "late/ties.py", "capped/numerics.py", "unlimited/numerics.py",
           "direct/numerics.py", "questions/check.py", "questions/interacting.py", "questions/numerics.py", "questions/routes.py",
           "polarized/numerics.py", "polarized/offaxis.py", "accord/numerics.py",
-          "direction/numerics.py", "holes/numerics.py")
+          "direction/numerics.py", "holes/numerics.py", "ours/numerics.py", "ours/rarity.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
 LEAN = which(os.environ.get("LEAN", "lean"))

@@ -1,0 +1,122 @@
+"""Numbers for the page "Does this hold for our universe?".
+
+1. A small universe with noisy clocks: the errors in Realclocks.time, computed and compared with the bounds.
+2. What the bounds give for the time scales of national laboratories.
+Plain Python, a few seconds.
+"""
+import cmath
+import math
+import random
+
+TAU = 2 * math.pi
+random.seed(20261230)
+
+
+def turn(x):
+    return cmath.exp(1j * x)
+
+
+def norm(v):
+    return math.sqrt(sum(abs(x) ** 2 for x in v))
+
+
+def act(m, v):
+    return [sum(m[i][j] * v[j] for j in range(len(v))) for i in range(len(v))]
+
+
+def times(a, b):
+    return [[sum(a[i][k] * b[k][j] for k in range(len(b))) for j in range(len(b))] for i in range(len(a))]
+
+
+def inner(u, v):
+    return sum(x.conjugate() * y for x, y in zip(u, v))
+
+
+D, LABELS, CLOCKS = 3, 720, 4
+PHI = [0.6 + 0j, 0.48j, 0.64 + 0j]
+
+
+def near_one(size):
+    """A matrix of length at most one that is close to 1: a product of small turns of two coordinates and phases."""
+    m = [[turn(random.gauss(0, size)) if i == j else 0j for j in range(D)] for i in range(D)]
+    for i in range(D):
+        j = (i + 1) % D
+        c, s = math.cos(x := random.gauss(0, size)), math.sin(x)
+        r = [[1 + 0j if a == b else 0j for b in range(D)] for a in range(D)]
+        r[i][i], r[j][j], r[i][j], r[j][i] = c, c, -s, s
+        m = times(r, m)
+    return m
+
+
+def universe(size):
+    """The hand of each clock at each label: the angle of the label times something close to 1."""
+    return [[[[turn(TAU * t / LABELS) * x for x in row] for row in near_one(size)] for t in range(LABELS)] for _ in range(CLOCKS)]
+
+
+def quality(clocks):
+    return max(norm([x - turn(TAU * t / LABELS) * y for x, y in zip(act(c[t], PHI), PHI)]) for c in clocks for t in range(LABELS))
+
+
+def steps(clocks, K):
+    """The even part of the common hand is the hand of the label times one matrix. These are its powers on PHI, with length one."""
+    m = [[sum(turn(-TAU * t / LABELS) * c[t][i][j] for c in clocks for t in range(LABELS)) / (CLOCKS * LABELS) for j in range(D)] for i in range(D)]
+    v, out = PHI, []
+    for _ in range(K):
+        out.append([x / norm(v) for x in v])
+        v = act(m, v)
+    return out
+
+
+def moment(rungs, theta):
+    """The moment as a list of vectors, one for each label. Averages over the labels are its inner products."""
+    K = len(rungs)
+    return [[sum(turn(l * (TAU * t / LABELS - theta)) * rungs[l][i] for l in range(K)) / math.sqrt(K) for i in range(D)] for t in range(LABELS)]
+
+
+print("1. Four noisy clocks, 720 labels")
+print("   noise   delta    K   largest overlap   clock error (bound)   everything else (bound)")
+worst = 0.0
+for size, K in ((0.0005, 8), (0.0005, 24), (0.002, 24), (0.005, 12)):
+    clocks = universe(size)
+    d = quality(clocks)
+    assert (K - 1) * d < 1
+    rungs = steps(clocks, K)
+    ms = {k: moment(rungs, TAU * k / K) for k in (0, 1, K // 2)}
+
+    def average(u, v):
+        return sum(inner(a, b) for a, b in zip(u, v)) / LABELS
+
+    overlap = max(abs(average(ms[a], ms[b]) - (a == b)) for a in ms for b in ms)
+    err = 0.0
+    for k, m in ms.items():
+        for c in clocks:
+            diff = [[x - turn(TAU * k / K) * y for x, y in zip(act(c[t], m[t]), m[t])] for t in range(LABELS)]
+            err = max(err, math.sqrt(sum(norm(v) ** 2 for v in diff) / LABELS))
+    bound = (4 * (K - 1) + 1) * d + 2 / math.sqrt(K)
+    # Something else: the chance of a yes to a question that changes slowly with the label.
+    ask = []
+    for t in range(LABELS):
+        a = 0.3 * math.sin(TAU * t / LABELS)
+        w = [math.cos(a), 1j * math.sin(a), 0j]
+        ask.append([[w[i] * w[j].conjugate() for j in range(D)] for i in range(D)])
+    chance = [inner(PHI, act(ask[t], PHI)) for t in range(LABELS)]
+    other, other_bound = 0.0, 0.0
+    for k, m in ms.items():
+        s = round(k * LABELS / K) % LABELS
+        shown = sum(inner(m[t], act(ask[t], m[t])) for t in range(LABELS)) / LABELS
+        here = abs(shown - chance[s])
+        best = min(max(abs(chance[t] - chance[s]) for t in range(LABELS) if abs(turn(TAU * t / LABELS) - turn(TAU * s / LABELS)) <= r) + 4 * (K - 1) * d + 16 / (K * r) for r in (0.1, 0.2, 0.5, 1, 1.5, 2))
+        assert here <= best
+        other, other_bound = max(other, here), max(other_bound, best)
+    print(f"   {size:<7} {d:.4f}  {K:3d}   {overlap:.1e}           {err:.3f} ({bound:.3f})         {other:.3f} ({other_bound:.3f})")
+    assert overlap < 1e-9 and err <= bound
+    worst = max(worst, err / bound)
+print(f"   The clock error reaches at most {100 * worst:.0f} % of its bound.")
+
+print("2. Time scales of laboratories, taken to show the time up to 10 ns for 30 days")
+T, tau = 30 * 86400.0, 1e-8
+d = TAU * tau / T
+print(f"   delta = {d:.2e}, so (K - 1) delta < 1 allows up to {1 / d:.1e} moments, {TAU * tau * 1e9:.0f} ns apart")
+for K, reach in ((1e6, 3600.0), (1e8, 60.0), (1e10, 1.0), (1e11, 0.1)):
+    r = 2 * math.sin(math.pi * reach / T)
+    print(f"   K = {K:.0e}: moments {T / K:.2g} s apart, clocks {(4 * (K - 1) + 1) * d + 2 / math.sqrt(K):.1e} rad, chances up to {4 * (K - 1) * d + 16 / (K * r):.1e} plus their change within {reach:g} s")
