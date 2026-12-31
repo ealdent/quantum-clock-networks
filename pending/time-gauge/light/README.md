@@ -162,7 +162,7 @@ The script computes one of the histories directly from the law, with $K=40$ and 
 
 The length of the dipole is given in units of its largest value. With more terms and more quanta the numbers come as close as one likes to those of the moving wave.
 
-> **The light moves the atom, in a universe that never changes.** Take the same universe and a third wave of the light that does nothing to the atom. There are two ways in which the atom and the second wave can share a quantum and stay as they are. They have different energies, and the difference is one quantum of the third wave. The state is the sum of both ways, and in the second one the third wave has one quantum more. The size is tied to the first wave as before. The law of this universe exists, and it does the same at every time. The state obeys the constraint, so nothing in it ever changes. The mean of $a^2$ is $E$ at all times, and the chance to find the atom up is one half. But the state is a mixture of histories, and in them the following holds at every time $t$ up to $T$ ([Driven](Driven.lean) `light_moves`):
+> **The light moves the atom, in a universe that never changes.** Take the same universe and a third wave of the light that does nothing to the atom. There are two ways in which the atom and the second wave can share a quantum and stay as they are. They have different energies, and the difference is one quantum of the third wave. The state is the sum of both ways, and in the second one the third wave has one quantum more. The size is tied to the first wave as before. The law of this universe exists, and it does the same at every time. The state obeys the constraint, so nothing in it ever changes. The mean of $a^2$ is $E$ at all times, and the chance to find the atom up is one half. But the state is a mixture of histories, and in them the following holds at every time $t$ up to $T$ ([Movedatom](Movedatom.lean) `light_moves`):
 >
 > - the three waves go on, each at its own frequency;
 > - the size grows from almost nothing and shrinks again, and it obeys Friedmann's equation as before;
@@ -334,7 +334,7 @@ No paper was found that says that nearly every state of one energy is a mixture 
 | [Whichwave](Whichwave.lean) | The same state, if another wave of the light is asked. Ten machine-checked statements |
 | [Alltogether](Alltogether.lean) | A closed universe with light and an atom, in one state that never changes. Eighteen machine-checked statements |
 | [Twoways](Twoways.lean) | Two ways in which atom and wave share a quantum, and a state that is the sum of both. Twenty-seven machine-checked statements |
-| [Driven](Driven.lean) | In this state the size swings, and the light moves the atom up and down. Twelve machine-checked statements |
+| [Movedatom](Movedatom.lean) | In this state the size swings, and the light moves the atom up and down. Twelve machine-checked statements |
 | [Travels](Travels.lean) | All waves compared with the lowest one, for whole multiples of one frequency. Fourteen machine-checked statements |
 | [Counted](Counted.lean) | Counting quanta makes two clocks agree. Sixty-three machine-checked statements |
 | [Countedlight](Countedlight.lean) | The same for two waves of a field. Six machine-checked statements |

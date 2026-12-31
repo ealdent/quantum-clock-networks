@@ -1,7 +1,7 @@
 import Twoways
 
 /- **A universe in which the light moves an atom.** In `Alltogether` the atom has the frequency of its wave, and its dipole would turn in the same way if the two did nothing to each other. Here is a state in which the light does something to the atom. Space is closed and has a size. A wave `l` of the light drives an atom with two levels: the atom goes up when it takes a quantum, and it goes down when it gives one back. There are two ways in which atom and wave can share one quantum and stay as they are, and they have different energies. A third wave `c` makes up for the difference: the state is a sum of both ways, and in the second one the wave `c` has one quantum more. This state never changes, and in it the chance to find the atom up is one half at all times. In its histories the universe grows and shrinks, and the atom goes up and down with the wave `c` (`light_moves`). If light and atom do nothing to each other, this chance never changes, whatever the state is (`left_alone`). -/
-namespace Driven
+namespace Movedatom
 open scoped InnerProductSpace ComplexConjugate
 open Overall OneTime Within Unfolds Matched Allwaves Inlight ContinuousLinearMap
 open Histories hiding push
@@ -224,4 +224,4 @@ end lives
 #print axioms stirred_rests
 #print axioms stirred_happens
 #print axioms light_moves
-end Driven
+end Movedatom

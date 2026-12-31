@@ -405,7 +405,7 @@ for t in (0, 0.4, 0.8, math.pi / 2, 2.4, math.pi):
     assert abs(s - 1 + math.cos(2 * t)) < 0.12 and abs(abs(d) - 1) < 0.11 and abs(away) < 0.05
 
 
-# The light moves the atom (Driven.light_moves). Each entry is (quanta in the wave k, in the wave l, in the wave c, level of the size, atom up).
+# The light moves the atom (Movedatom.light_moves). Each entry is (quanta in the wave k, in the wave l, in the wave c, level of the size, atom up).
 print("10. The same universe with a third wave, in a state in which the light moves the atom")
 FREQ, THIRD, PULL, MANY = 3, 4, 1.6, 400
 LOW, TERMS, SHIFTS = 2, 40, (20, 8, 8)
