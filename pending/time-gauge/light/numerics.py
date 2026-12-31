@@ -2,6 +2,7 @@
 import cmath
 import math
 import random
+from fractions import Fraction
 
 print("1. Light between two mirrors: how many of the patterns with one energy have fewer than J quanta in one of the lowest waves (Overtones.few, light)")
 print("   There are two polarisations, and the frequencies are 1, 2, ..., M times the lowest one. The energy is given in quanta of the lowest wave.")
@@ -314,3 +315,23 @@ for K in (10, 100, 1000):
     far = max(abs(s - 1 - math.cos(2 * math.pi * i / 100)) for i, s in enumerate(squares))
     print(f"    {K:4d}    {min(squares):.4f}            {max(squares):.4f}                {far:.4f}                          {2 / math.sqrt(K):.4f}")
     assert min(squares) > 0 and far <= 2 / math.sqrt(K)
+print("   A weak gravitational wave in this universe: in new variables its energy is the one of a wave with the frequency n (Friedmann.gravity_waves)")
+
+
+def constraint(a, p, h, q, n):
+    """Minus the energy of the size and the energy of a gravitational wave h with the momentum q, in conformal time."""
+    return -p * p / 2 - a * a / 2 + q * q / (2 * a * a) + a * a * (n * n - 1) * h * h / 2
+
+
+for n in (3, 4, 7):
+    size, push_, v_, pi_ = (Fraction(2 * rng.randint(3, 30) + 1, 7) for _ in range(4))
+    rests = []
+    for weak in (Fraction(1, 100), Fraction(1, 1000)):
+        v, momentum = weak * v_, weak * pi_
+        a = size - v * v / (2 * size)
+        between = momentum + push_ / size * v
+        p = push_ - push_ * v * v / (2 * size * size) + v * between / a
+        plain = -push_ * push_ / 2 - size * size / 2 + (momentum * momentum + n * n * v * v) / 2
+        rests.append((constraint(a, p, v / a, a * between, n) - plain) / weak ** 4)
+    print(f"   n = {n}: what is left, divided by the fourth power of the strength: {float(rests[0]):.4f} and {float(rests[1]):.4f}")
+    assert abs(float(rests[0] / rests[1]) - 1) < 0.02

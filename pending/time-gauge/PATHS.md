@@ -62,7 +62,7 @@ The answer above was one about what is possible. These branches ask what is left
 | E16 | Would anybody notice? | Counters do. Every list of counts has the chance that a randomly chosen moving wave gives ([Counters](light/Counters.lean)), also with the true strengths ([Truecounts](light/Truecounts.lean)) |
 | E17 | Does matter have a time in such light? | Yes. In each history it obeys Schrödinger's equation with a moving classical wave ([Atomlight](light/Atomlight.lean)) |
 | E18 | Does anything happen in these histories? | A thing that does not act on the light is hardly connected with a single wave in most states ([Uneventful](light/Uneventful.lean)). Matter that has interaction energy with the light has to move ([Eventful](light/Eventful.lean)) |
-| E19 | Does this work with real gravity? | For a closed universe with light, if gravity has only one part, the size of space. In its histories the size follows Friedmann's equation, and there are solutions with a big bang ([Friedmann](light/Friedmann.lean)) |
+| E19 | Does this work with real gravity? | For a closed universe with light, if gravity has only the size of space and weak waves. In its histories the size follows Friedmann's equation, and there are solutions with a big bang ([Friedmann](light/Friedmann.lean)) |
 
 Tried and found false: that the average hand of clocks with different rates can show a time; that comparisons in a quantum theory can fail to close by an operator that loses nothing; that the best choice of the hands is always unique; that the own time of the radiation of a black hole is always the outside time times a temperature.
 

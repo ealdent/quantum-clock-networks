@@ -686,7 +686,7 @@ EXPECTED = {
     "light/Swings.lean": 17,
     "light/Truecounts.lean": 62,
     "light/Eventful.lean": 10,
-    "light/Friedmann.lean": 31,
+    "light/Friedmann.lean": 32,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {

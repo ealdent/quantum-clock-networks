@@ -131,6 +131,12 @@ theorem Sizes.moves (h : Sizes R G r) (M : ℕ) (v : Field κ W) : ∃ S' : ℝ 
   · rw [e]
     exact ((((two t).cos.const_mul d.im).sub ((two t).sin.const_mul d.re)).const_mul 4).congr_deriv (by ring)
 
+omit κ [Countable κ] W [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W] in
+/-- **Weak gravitational waves are waves of the same kind.** The size `a` of a closed universe with light obeys `a'' = -a`. A weak gravitational wave `h` in it obeys `a h'' + 2 a' h' + (n ^ 2 - 1) a h = 0`, with a whole number `n` from `3` on. Then the size times the wave swings evenly, with the frequency `n`, as a wave of light does. The growth of space does not disturb it. -/
+theorem gravity_waves {a a' h h' h'' : ℝ → ℝ} {n : ℝ} (da : ∀ t, HasDerivAt a (a' t) t) (da' : ∀ t, HasDerivAt a' (-a t) t) (dh : ∀ t, HasDerivAt h (h' t) t) (dh' : ∀ t, HasDerivAt h' (h'' t) t) (wave : ∀ t, a t * h'' t + 2 * a' t * h' t + (n ^ 2 - 1) * (a t * h t) = 0) :
+    ∃ v' : ℝ → ℝ, (∀ t, HasDerivAt (fun t => a t * h t) (v' t) t) ∧ ∀ t, HasDerivAt v' (-(n ^ 2) * (a t * h t)) t :=
+  ⟨fun t => a' t * h t + a t * h' t, fun t => (da t).mul (dh t), fun t => (((da' t).mul (dh t)).add ((da t).mul (dh' t))).congr_deriv (by linarith [wave t])⟩
+
 theorem link_le (m : ℕ) : link m ≤ m + 5 / 4 := by
   rw [link, div_le_iff₀ two_pos]
   exact Real.sqrt_le_iff.mpr ⟨by positivity, by nlinarith⟩
@@ -491,6 +497,7 @@ end state
 #print axioms mean_grow
 #print axioms Sizes.follows
 #print axioms Sizes.moves
+#print axioms gravity_waves
 #print axioms link_le
 #print axioms link_ge
 #print axioms swing_le
