@@ -682,7 +682,7 @@ def factors(e):    # the energy of everything minus e, in the form L D L^T with 
             diagonal -= low[i][k] ** 2 * d[j]
         d[i] = diagonal or 1e-300
     return d, low
-def both_calm():    # the state with the lowest exact energy above zero
+def both_calm():    # the state with the lowest exact energy above zero (zero is the energy of 10^6 quanta with both atoms down)
     count_ = lambda e: sum(x < 0 for x in factors(e)[0])
     low_, top_, k = 0.0, 4.0, count_(0.0)
     while top_ - low_ > 1e-11:
@@ -730,7 +730,7 @@ energy_2, calm_ = both_calm()
 rest_2 = ups(calm_)
 print("    chance for \"up\" in the whole state, at every time:  first atom %.3f, second atom %.3f" % tuple(rest_2))
 v = [0j] * len(calm_)
-for i, x in enumerate(calm_):    # the wave gets the position 1, and the atoms are asked for their levels: both are up
+for i, x in enumerate(calm_):    # the wave starts at its highest point, and the atoms are asked for their levels: both are up
     for r in range(WINDOW):
         j = i + 4 * (r - WINDOW // 2)
         if i % 4 == 3 and 0 <= j < len(v):

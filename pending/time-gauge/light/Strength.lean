@@ -493,6 +493,16 @@ theorem seen_sum' {χ : J → V} {Φ : V} {P : (V →L[ℂ] V) → Prop} (seen :
   simp only [← hf, ← hf'] at h ⊢
   exact seen_sum seen X X' z r h
 
+/-- The size of the error of `L` equal steps. -/
+theorem steps_sq (L : ℕ) : (2 / √(L : ℝ)) ^ 2 = 4 / L := by
+  rw [div_pow, Real.sq_sqrt (Nat.cast_nonneg L)]
+  norm_num
+
+/-- **A division of a state by the positions of hands.** `D i` is the reversed hand of the wave `i`. The state `Φ` is divided into finitely many states `χ j`. In each of them the hand points at the number `ζ j i`, up to `β` in the mean square. All together show what `Φ` shows after some steps of the hands, fewer than `L` for each. -/
+def Divides [DecidableEq ι] (D : ι → V →L[ℂ] V) (L : ℕ) (s : Finset ι) (Φ : V) (β : ℝ) : Prop :=
+  ∃ (J : Type) (_ : Fintype J) (χ : J → V) (ζ : J → ι → ℂ), (∀ j i, ‖ζ j i‖ = 1) ∧ (∀ i ∈ s, ∑ j, ‖D i (χ j) - ζ j i • χ j‖ ^ 2 ≤ β ^ 2) ∧
+    ∀ (X X' : V →L[ℂ] V) (z : ℂ) (r : ℝ), (∀ Y, Word D L s Y → ‖⟪X (Y Φ), X' (Y Φ)⟫_ℂ - z‖ ≤ r) → ‖∑ j, ⟪X (χ j), X' (χ j)⟫_ℂ - z‖ ≤ r
+
 section mixing
 variable [DecidableEq ι] (h : Strong U₀ U b v r ω η s) (hq : Sorts U₀ b v r s q κ) (k0 : 0 ≤ κ) (n0 : 0 ≤ η) (one : ‖Φ‖ = 1) {ε T ν : ℝ} (e0 : 0 ≤ ε)
   (empty : ∀ t, 0 ≤ t → t ≤ T → ∀ i ∈ s, ‖r i (U t Φ) - adjoint (b i) (b i (r i (U t Φ)))‖ ≤ ε) (hν : T * ((∑ i ∈ s, ‖v i‖) * (ε + 2 * (L * η + κ))) ≤ ν)
@@ -539,17 +549,14 @@ theorem Strong.stepped (hY : Word (fun i => adjoint (b i)) L s Y) {i : ι} (hi :
   exact (norm_add_le _ _).trans (add_le_add ((norm_sub_le _ _).trans (add_le_add (norm_neg _).le (Anyclocks.below (h.short i) _))) le_rfl)
 
 /-- In the histories the reversed hands point at the numbers `ζ j i`, turned at the rates of the waves. -/
-theorem Strong.hands {χ : J → V} {ζ : J → ι → ℂ} (hL : L ≠ 0) (seen : ∀ (X X' : V →L[ℂ] V) (z : ℂ) (r : ℝ), (∀ Y, Word (fun i => adjoint (b i)) L s Y → ‖⟪X (Y Φ), X' (Y Φ)⟫_ℂ - z‖ ≤ r) → ‖∑ j, ⟪X (χ j), X' (χ j)⟫_ℂ - z‖ ≤ r) (near : ∀ i ∈ s, ∑ j, ‖adjoint (b i) (χ j) - ζ j i • χ j‖ ^ 2 ≤ 4 / L) {i : ι} (hi : i ∈ s) {t : ℝ} (t0 : 0 ≤ t) (tT : t ≤ T) :
-    ∑ x : J × A, ‖adjoint (b i) (U t (q x.2 (χ x.1))) - (ζ x.1 i * turn (-ω i * t)) • U t (q x.2 (χ x.1))‖ ^ 2 ≤ (2 / √L + (κ + ν + ν)) ^ 2 := by
-  have L0 : (0 : ℝ) < L := by exact_mod_cast Nat.pos_of_ne_zero hL
+theorem Strong.hands_by {χ : J → V} {ζ : J → ι → ℂ} {β : ℝ} (b0 : 0 ≤ β) (seen : ∀ (X X' : V →L[ℂ] V) (z : ℂ) (r : ℝ), (∀ Y, Word (fun i => adjoint (b i)) L s Y → ‖⟪X (Y Φ), X' (Y Φ)⟫_ℂ - z‖ ≤ r) → ‖∑ j, ⟪X (χ j), X' (χ j)⟫_ℂ - z‖ ≤ r) (near : ∀ i ∈ s, ∑ j, ‖adjoint (b i) (χ j) - ζ j i • χ j‖ ^ 2 ≤ β ^ 2) {i : ι} (hi : i ∈ s) {t : ℝ} (t0 : 0 ≤ t) (tT : t ≤ T) :
+    ∑ x : J × A, ‖adjoint (b i) (U t (q x.2 (χ x.1))) - (ζ x.1 i * turn (-ω i * t)) • U t (q x.2 (χ x.1))‖ ^ 2 ≤ (β + (κ + ν + ν)) ^ 2 := by
   have ν0 : 0 ≤ ν := le_trans (by positivity) hν
   have a : ∑ j, ∑ a, ‖adjoint (b i) (U t (q a (χ j))) - turn (-ω i * t) • U t (q a (adjoint (b i) (χ j)))‖ ^ 2 ≤ (κ + ν + ν) ^ 2 :=
     squares' seen (fun a => adjoint (b i) * (((U t).toContinuousLinearEquiv : V →L[ℂ] V) * q a) - turn (-ω i * t) • (((U t).toContinuousLinearEquiv : V →L[ℂ] V) * (q a * adjoint (b i)))) (fun _ _ => rfl) fun Y hY => h.stepped hq k0 n0 one e0 empty hν T0 hY hi t0 tT
-  have c : ∑ j, ∑ a, ‖q a (adjoint (b i) (χ j) - ζ j i • χ j)‖ ^ 2 ≤ (2 / √L) ^ 2 := by
+  have c : ∑ j, ∑ a, ‖q a (adjoint (b i) (χ j) - ζ j i • χ j)‖ ^ 2 ≤ β ^ 2 := by
     simp only [hq.parts]
-    refine (near i hi).trans_eq ?_
-    rw [div_pow, Real.sq_sqrt L0.le]
-    norm_num
+    exact near i hi
   refine mink (p := fun x : J × A => ‖q x.2 (adjoint (b i) (χ x.1) - ζ x.1 i • χ x.1)‖) (q := fun x : J × A => ‖adjoint (b i) (U t (q x.2 (χ x.1))) - turn (-ω i * t) • U t (q x.2 (adjoint (b i) (χ x.1)))‖) (by positivity) (by positivity) (fun _ => norm_nonneg _) (fun x => ?_) ((Fintype.sum_prod_type _).trans_le c) ((Fintype.sum_prod_type _).trans_le a)
   have e : adjoint (b i) (U t (q x.2 (χ x.1))) - (ζ x.1 i * turn (-ω i * t)) • U t (q x.2 (χ x.1)) = turn (-ω i * t) • U t (q x.2 (adjoint (b i) (χ x.1) - ζ x.1 i • χ x.1)) + (adjoint (b i) (U t (q x.2 (χ x.1))) - turn (-ω i * t) • U t (q x.2 (adjoint (b i) (χ x.1)))) := by
     simp only [map_sub, map_smul]
@@ -558,6 +565,11 @@ theorem Strong.hands {χ : J → V} {ζ : J → ι → ℂ} (hL : L ≠ 0) (seen
   rw [e]
   refine (norm_add_le _ _).trans_eq ?_
   rw [norm_smul, turn_norm, one_mul, LinearIsometryEquiv.norm_map]
+
+/-- `hands_by` for a division with `L` equal steps. -/
+theorem Strong.hands {χ : J → V} {ζ : J → ι → ℂ} (hL : L ≠ 0) (seen : ∀ (X X' : V →L[ℂ] V) (z : ℂ) (r : ℝ), (∀ Y, Word (fun i => adjoint (b i)) L s Y → ‖⟪X (Y Φ), X' (Y Φ)⟫_ℂ - z‖ ≤ r) → ‖∑ j, ⟪X (χ j), X' (χ j)⟫_ℂ - z‖ ≤ r) (near : ∀ i ∈ s, ∑ j, ‖adjoint (b i) (χ j) - ζ j i • χ j‖ ^ 2 ≤ 4 / L) {i : ι} (hi : i ∈ s) {t : ℝ} (t0 : 0 ≤ t) (tT : t ≤ T) :
+    ∑ x : J × A, ‖adjoint (b i) (U t (q x.2 (χ x.1))) - (ζ x.1 i * turn (-ω i * t)) • U t (q x.2 (χ x.1))‖ ^ 2 ≤ (2 / √L + (κ + ν + ν)) ^ 2 :=
+  h.hands_by hq k0 n0 one e0 empty hν T0 (by positivity) seen (fun i hi => (near i hi).trans_eq (steps_sq L).symm) hi t0 tT
 
 /-- In the histories the strengths are the numbers `ρ a i`. -/
 theorem Strong.strengths {χ : J → V} {ρ : A → ι → ℝ} (ρ1 : ∀ a i, |ρ a i| ≤ 1) {σ : ℝ} (s0 : 0 ≤ σ) (sharp : ∀ t, 0 ≤ t → t ≤ T → ∀ i ∈ s, ∀ Y, Word (fun i => adjoint (b i)) L s Y → ∑ a, ‖r i (q a (Y (U t Φ))) - (ρ a i : ℂ) • q a (Y (U t Φ))‖ ^ 2 ≤ σ ^ 2)
@@ -607,6 +619,13 @@ theorem Strong.shows {χ : J → V} (seen : ∀ (X X' : V →L[ℂ] V) (z : ℂ)
 
 end mixing
 
+/-- With `L` equal steps the hands are sharp up to `2 / √L`. -/
+theorem Strong.divides [DecidableEq ι] (h : Strong U₀ U b v r ω η s) (one : ‖Φ‖ = 1) (hL : L ≠ 0) : Divides (fun i => adjoint (b i)) L s Φ (2 / √L) := by
+  obtain ⟨J, i, χ, ζ, ζ1, -, -, near, seen⟩ := compared (p := fun _ => (1 : V →L[ℂ] V)) (q := fun i => adjoint (b i)) (fun i => Anyclocks.single (h.short i)) (fun i j => by rw [Anyclocks.alone, Anyclocks.alone]; exact h.puts i j) hL Φ s
+  simp only [Anyclocks.alone] at near seen
+  simp only [one, one_pow, mul_one] at near
+  exact ⟨J, i, χ, ζ, ζ1, fun i hi => (near i hi).trans_eq (steps_sq L).symm, seen⟩
+
 /-- **Matter in light with a strength, for any state.** Matter and waves act on each other with the energy `pull b v r s`, which does not depend on time. The law of the whole is `U`. Take any state `Φ`, a number `L` of steps, and a question `q` about the strengths with the answers `a`. Then `Φ` is a mixture of finitely many histories `χ (j, a)`, all moved by the law of the whole. Their chances add up to one.
 
 * In the history `(j, a)` the hand of the wave `i` points at `w j i` at the time `0`, and it goes on at its own rate as if there were no matter.
@@ -620,10 +639,10 @@ What is asked of the state, at every time up to `T`:
 * `sharp`: after the question, and after any steps `Y` of the reversed hands, the strength of the wave `i` is `ρ a i` up to `σ`, in the mean square over the answers.
 
 The errors are in the mean square over the histories. `G` is the strength of the interaction, at least the sum of all `‖v i‖`. The error `ν = T G (ε + 2 (L η + κ))` comes from the interaction: `L η` is the change of a strength over `L` steps, and `κ` is the change of the question over one step. The hands are sharp up to `y = 2 / √L + κ + 2 ν` and the strengths up to `z = σ + 2 ν`. -/
-theorem Strong.mixed [DecidableEq ι] (h : Strong U₀ U b v r ω η s) (hq : Sorts U₀ b v r s q κ) (k0 : 0 ≤ κ) (n0 : 0 ≤ η) (one : ‖Φ‖ = 1) (hL : L ≠ 0) {ε T : ℝ} (e0 : 0 ≤ ε) (T0 : 0 ≤ T)
+theorem Strong.mixed_by [DecidableEq ι] (h : Strong U₀ U b v r ω η s) (hq : Sorts U₀ b v r s q κ) (k0 : 0 ≤ κ) (n0 : 0 ≤ η) (one : ‖Φ‖ = 1) {β : ℝ} (b0 : 0 ≤ β) (hd : Divides (fun i => adjoint (b i)) L s Φ β) {ε T : ℝ} (e0 : 0 ≤ ε) (T0 : 0 ≤ T)
     (empty : ∀ t, 0 ≤ t → t ≤ T → ∀ i ∈ s, ‖r i (U t Φ) - adjoint (b i) (b i (r i (U t Φ)))‖ ≤ ε) {ρ : A → ι → ℝ} (ρ1 : ∀ a i, |ρ a i| ≤ 1) {σ : ℝ} (s0 : 0 ≤ σ)
     (sharp : ∀ t, 0 ≤ t → t ≤ T → ∀ i ∈ s, ∀ Y, Word (fun i => adjoint (b i)) L s Y → ∑ a, ‖r i (q a (Y (U t Φ))) - (ρ a i : ℂ) • q a (Y (U t Φ))‖ ^ 2 ≤ σ ^ 2)
-    {G ν y z : ℝ} (hG : ∑ i ∈ s, ‖v i‖ ≤ G) (hν : ν = T * (G * (ε + 2 * (L * η + κ)))) (hy : y = 2 / √L + κ + 2 * ν) (hz : z = σ + 2 * ν) :
+    {G ν y z : ℝ} (hG : ∑ i ∈ s, ‖v i‖ ≤ G) (hν : ν = T * (G * (ε + 2 * (L * η + κ)))) (hy : y = β + κ + 2 * ν) (hz : z = σ + 2 * ν) :
     ∃ (J : Type) (_ : Fintype J) (χ : J × A → V) (w : J → ι → ℂ), (∀ j i, ‖w j i‖ = 1) ∧ ∑ x, ‖χ x‖ ^ 2 = 1 ∧ ∀ t, 0 ≤ t → t ≤ T →
       (∀ i ∈ s, ∑ x, ‖adjoint (b i) (U t (χ x)) - conj (w x.1 i * turn (ω i * t)) • U t (χ x)‖ ^ 2 ≤ y ^ 2) ∧
       (∀ i ∈ s, ∑ x, ‖b i (U t (χ x)) - (w x.1 i * turn (ω i * t)) • U t (χ x)‖ ^ 2 ≤ y ^ 2) ∧
@@ -631,7 +650,6 @@ theorem Strong.mixed [DecidableEq ι] (h : Strong U₀ U b v r ω η s) (hq : So
       (∀ B : V →L[ℂ] V, (∀ i ∈ s, B * adjoint (b i) = adjoint (b i) * B) → (∀ a, B * q a = q a * B) → ‖∑ x, ⟪U t (χ x), B (U t (χ x))⟫_ℂ - ⟪U t Φ, B (U t Φ)⟫_ℂ‖ ≤ 2 * ν * ‖B‖) ∧
       (∑ x, ‖(pull b v r s - drive v ω s (fun i => ρ x.2 i * w x.1 i) t) (U t (χ x))‖ ^ 2 ≤ (2 * G * (y + z)) ^ 2) ∧
       ∀ M : J × A → ℝ → V ≃ₗᵢ[ℂ] V, (∀ x, Evolves U₀ (M x) (drive v ω s fun i => ρ x.2 i * w x.1 i)) → ∑ x, ‖U t (χ x) - M x t (χ x)‖ ^ 2 ≤ (t * (2 * G * (y + z))) ^ 2 := by
-  have L0 : (0 : ℝ) < L := by exact_mod_cast Nat.pos_of_ne_zero hL
   have G0 : 0 ≤ G := le_trans (Finset.sum_nonneg fun _ _ => norm_nonneg _) hG
   have ν0 : 0 ≤ ν := by rw [hν]; positivity
   have hν' : T * ((∑ i ∈ s, ‖v i‖) * (ε + 2 * (L * η + κ))) ≤ ν := by
@@ -639,17 +657,15 @@ theorem Strong.mixed [DecidableEq ι] (h : Strong U₀ U b v r ω η s) (hq : So
     exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hG (by positivity)) T0
   have y0 : 0 ≤ y := by rw [hy]; positivity
   have z0 : 0 ≤ z := by rw [hz]; positivity
-  have ey : 2 / √L + (κ + ν + ν) = y := by rw [hy]; ring
+  have ey : β + (κ + ν + ν) = y := by rw [hy]; ring
   have ez : 2 * ν + σ = z := by rw [hz]; ring
-  obtain ⟨J, _, χ, ζ, ζ1, -, -, near, seen⟩ := compared (p := fun _ => (1 : V →L[ℂ] V)) (q := fun i => adjoint (b i)) (fun i => Anyclocks.single (h.short i)) (fun i j => by rw [Anyclocks.alone, Anyclocks.alone]; exact h.puts i j) hL Φ s
-  simp only [Anyclocks.alone] at near seen
-  simp only [one, one_pow, mul_one] at near
+  obtain ⟨J, _, χ, ζ, ζ1, near, seen⟩ := hd
   have w1 : ∀ j i, ‖conj (ζ j i)‖ = 1 := fun j i => by rw [RCLike.norm_conj, ζ1]
   have cw : ∀ j i t, conj (conj (ζ j i) * turn (ω i * t)) = ζ j i * turn (-ω i * t) := fun j i t => by
     rw [map_mul, Complex.conj_conj, turn_conj, neg_mul]
   have unit : ∀ j i t, ‖conj (ζ j i) * turn (ω i * t)‖ = 1 := fun j i t => by rw [norm_mul, w1, turn_norm, one_mul]
   have hands : ∀ t, 0 ≤ t → t ≤ T → ∀ i ∈ s, ∑ x : J × A, ‖adjoint (b i) (U t (q x.2 (χ x.1))) - conj (conj (ζ x.1 i) * turn (ω i * t)) • U t (q x.2 (χ x.1))‖ ^ 2 ≤ y ^ 2 := fun t t0 tT i hi => by
-    have a := h.hands hq k0 n0 one e0 empty hν' T0 hL seen near hi t0 tT
+    have a := h.hands_by hq k0 n0 one e0 empty hν' T0 b0 seen near hi t0 tT
     rw [ey] at a
     simpa only [cw] using a
   have fore : ∀ t, 0 ≤ t → t ≤ T → ∀ i ∈ s, ∑ x : J × A, ‖b i (U t (q x.2 (χ x.1))) - (conj (ζ x.1 i) * turn (ω i * t)) • U t (q x.2 (χ x.1))‖ ^ 2 ≤ y ^ 2 := fun t t0 tT i hi =>
@@ -679,11 +695,25 @@ theorem Strong.mixed [DecidableEq ι] (h : Strong U₀ U b v r ω η s) (hq : So
     exact force t' a (c.trans tT)
   simpa [turn] using d
 
+/-- `mixed_by` for a division with `L` equal steps, which is sharp up to `β = 2 / √L`. -/
+theorem Strong.mixed [DecidableEq ι] (h : Strong U₀ U b v r ω η s) (hq : Sorts U₀ b v r s q κ) (k0 : 0 ≤ κ) (n0 : 0 ≤ η) (one : ‖Φ‖ = 1) (hL : L ≠ 0) {ε T : ℝ} (e0 : 0 ≤ ε) (T0 : 0 ≤ T)
+    (empty : ∀ t, 0 ≤ t → t ≤ T → ∀ i ∈ s, ‖r i (U t Φ) - adjoint (b i) (b i (r i (U t Φ)))‖ ≤ ε) {ρ : A → ι → ℝ} (ρ1 : ∀ a i, |ρ a i| ≤ 1) {σ : ℝ} (s0 : 0 ≤ σ)
+    (sharp : ∀ t, 0 ≤ t → t ≤ T → ∀ i ∈ s, ∀ Y, Word (fun i => adjoint (b i)) L s Y → ∑ a, ‖r i (q a (Y (U t Φ))) - (ρ a i : ℂ) • q a (Y (U t Φ))‖ ^ 2 ≤ σ ^ 2)
+    {G ν y z : ℝ} (hG : ∑ i ∈ s, ‖v i‖ ≤ G) (hν : ν = T * (G * (ε + 2 * (L * η + κ)))) (hy : y = 2 / √L + κ + 2 * ν) (hz : z = σ + 2 * ν) :
+    ∃ (J : Type) (_ : Fintype J) (χ : J × A → V) (w : J → ι → ℂ), (∀ j i, ‖w j i‖ = 1) ∧ ∑ x, ‖χ x‖ ^ 2 = 1 ∧ ∀ t, 0 ≤ t → t ≤ T →
+      (∀ i ∈ s, ∑ x, ‖adjoint (b i) (U t (χ x)) - conj (w x.1 i * turn (ω i * t)) • U t (χ x)‖ ^ 2 ≤ y ^ 2) ∧
+      (∀ i ∈ s, ∑ x, ‖b i (U t (χ x)) - (w x.1 i * turn (ω i * t)) • U t (χ x)‖ ^ 2 ≤ y ^ 2) ∧
+      (∀ i ∈ s, ∑ x, ‖r i (U t (χ x)) - (ρ x.2 i : ℂ) • U t (χ x)‖ ^ 2 ≤ z ^ 2) ∧
+      (∀ B : V →L[ℂ] V, (∀ i ∈ s, B * adjoint (b i) = adjoint (b i) * B) → (∀ a, B * q a = q a * B) → ‖∑ x, ⟪U t (χ x), B (U t (χ x))⟫_ℂ - ⟪U t Φ, B (U t Φ)⟫_ℂ‖ ≤ 2 * ν * ‖B‖) ∧
+      (∑ x, ‖(pull b v r s - drive v ω s (fun i => ρ x.2 i * w x.1 i) t) (U t (χ x))‖ ^ 2 ≤ (2 * G * (y + z)) ^ 2) ∧
+      ∀ M : J × A → ℝ → V ≃ₗᵢ[ℂ] V, (∀ x, Evolves U₀ (M x) (drive v ω s fun i => ρ x.2 i * w x.1 i)) → ∑ x, ‖U t (χ x) - M x t (χ x)‖ ^ 2 ≤ (t * (2 * G * (y + z))) ^ 2 :=
+  h.mixed_by hq k0 n0 one (by positivity) (h.divides one hL) e0 T0 empty ρ1 s0 sharp hG hν hy hz
+
 /-- `Strong.mixed` for a state `Φ` that the law of the whole only multiplies by a number. The two conditions are now conditions on `Φ` alone, and the mixture shows at every time what `Φ` shows. -/
-theorem Strong.unchanging [DecidableEq ι] (h : Strong U₀ U b v r ω η s) (hq : Sorts U₀ b v r s q κ) (k0 : 0 ≤ κ) (n0 : 0 ≤ η) (one : ‖Φ‖ = 1) (rest : ∀ t, ∃ p : ℂ, U t Φ = p • Φ) (hL : L ≠ 0) {ε T : ℝ} (e0 : 0 ≤ ε) (T0 : 0 ≤ T)
+theorem Strong.unchanging_by [DecidableEq ι] (h : Strong U₀ U b v r ω η s) (hq : Sorts U₀ b v r s q κ) (k0 : 0 ≤ κ) (n0 : 0 ≤ η) (one : ‖Φ‖ = 1) (rest : ∀ t, ∃ p : ℂ, U t Φ = p • Φ) {β : ℝ} (b0 : 0 ≤ β) (hd : Divides (fun i => adjoint (b i)) L s Φ β) {ε T : ℝ} (e0 : 0 ≤ ε) (T0 : 0 ≤ T)
     (empty : ∀ i ∈ s, ‖r i Φ - adjoint (b i) (b i (r i Φ))‖ ≤ ε) {ρ : A → ι → ℝ} (ρ1 : ∀ a i, |ρ a i| ≤ 1) {σ : ℝ} (s0 : 0 ≤ σ)
     (sharp : ∀ i ∈ s, ∀ Y, Word (fun i => adjoint (b i)) L s Y → ∑ a, ‖r i (q a (Y Φ)) - (ρ a i : ℂ) • q a (Y Φ)‖ ^ 2 ≤ σ ^ 2)
-    {G ν y z : ℝ} (hG : ∑ i ∈ s, ‖v i‖ ≤ G) (hν : ν = T * (G * (ε + 2 * (L * η + κ)))) (hy : y = 2 / √L + κ + 2 * ν) (hz : z = σ + 2 * ν) :
+    {G ν y z : ℝ} (hG : ∑ i ∈ s, ‖v i‖ ≤ G) (hν : ν = T * (G * (ε + 2 * (L * η + κ)))) (hy : y = β + κ + 2 * ν) (hz : z = σ + 2 * ν) :
     ∃ (J : Type) (_ : Fintype J) (χ : J × A → V) (w : J → ι → ℂ), (∀ j i, ‖w j i‖ = 1) ∧ ∑ x, ‖χ x‖ ^ 2 = 1 ∧ ∀ t, 0 ≤ t → t ≤ T →
       (∀ i ∈ s, ∑ x, ‖b i (U t (χ x)) - (w x.1 i * turn (ω i * t)) • U t (χ x)‖ ^ 2 ≤ y ^ 2) ∧
       (∀ i ∈ s, ∑ x, ‖r i (U t (χ x)) - (ρ x.2 i : ℂ) • U t (χ x)‖ ^ 2 ≤ z ^ 2) ∧
@@ -692,7 +722,7 @@ theorem Strong.unchanging [DecidableEq ι] (h : Strong U₀ U b v r ω η s) (hq
   have p1 : ∀ (t : ℝ) (p : ℂ), U t Φ = p • Φ → ‖p‖ = 1 := fun t p hp => by
     have := congrArg norm hp
     rwa [LinearIsometryEquiv.norm_map, norm_smul, one, mul_one, eq_comm] at this
-  obtain ⟨J, i, χ, w, w1, sum, all⟩ := h.mixed hq k0 n0 one hL e0 T0 (fun t _ _ i hi => by
+  obtain ⟨J, i, χ, w, w1, sum, all⟩ := h.mixed_by hq k0 n0 one b0 hd e0 T0 (fun t _ _ i hi => by
     obtain ⟨p, hp⟩ := rest t
     rw [hp, map_smul, map_smul, map_smul, ← smul_sub, norm_smul, p1 t p hp, one_mul]
     exact empty i hi) ρ1 s0 (fun t _ _ i hi Y hY => by
@@ -713,6 +743,18 @@ theorem Strong.unchanging [DecidableEq ι] (h : Strong U₀ U b v r ω η s) (hq
   rw [← e]
   exact d B hB hBq
 
+/-- `unchanging_by` for a division with `L` equal steps, which is sharp up to `β = 2 / √L`. -/
+theorem Strong.unchanging [DecidableEq ι] (h : Strong U₀ U b v r ω η s) (hq : Sorts U₀ b v r s q κ) (k0 : 0 ≤ κ) (n0 : 0 ≤ η) (one : ‖Φ‖ = 1) (rest : ∀ t, ∃ p : ℂ, U t Φ = p • Φ) (hL : L ≠ 0) {ε T : ℝ} (e0 : 0 ≤ ε) (T0 : 0 ≤ T)
+    (empty : ∀ i ∈ s, ‖r i Φ - adjoint (b i) (b i (r i Φ))‖ ≤ ε) {ρ : A → ι → ℝ} (ρ1 : ∀ a i, |ρ a i| ≤ 1) {σ : ℝ} (s0 : 0 ≤ σ)
+    (sharp : ∀ i ∈ s, ∀ Y, Word (fun i => adjoint (b i)) L s Y → ∑ a, ‖r i (q a (Y Φ)) - (ρ a i : ℂ) • q a (Y Φ)‖ ^ 2 ≤ σ ^ 2)
+    {G ν y z : ℝ} (hG : ∑ i ∈ s, ‖v i‖ ≤ G) (hν : ν = T * (G * (ε + 2 * (L * η + κ)))) (hy : y = 2 / √L + κ + 2 * ν) (hz : z = σ + 2 * ν) :
+    ∃ (J : Type) (_ : Fintype J) (χ : J × A → V) (w : J → ι → ℂ), (∀ j i, ‖w j i‖ = 1) ∧ ∑ x, ‖χ x‖ ^ 2 = 1 ∧ ∀ t, 0 ≤ t → t ≤ T →
+      (∀ i ∈ s, ∑ x, ‖b i (U t (χ x)) - (w x.1 i * turn (ω i * t)) • U t (χ x)‖ ^ 2 ≤ y ^ 2) ∧
+      (∀ i ∈ s, ∑ x, ‖r i (U t (χ x)) - (ρ x.2 i : ℂ) • U t (χ x)‖ ^ 2 ≤ z ^ 2) ∧
+      (∀ B : V →L[ℂ] V, (∀ i ∈ s, B * adjoint (b i) = adjoint (b i) * B) → (∀ a, B * q a = q a * B) → ‖∑ x, ⟪U t (χ x), B (U t (χ x))⟫_ℂ - ⟪Φ, B Φ⟫_ℂ‖ ≤ 2 * ν * ‖B‖) ∧
+      ∀ M : J × A → ℝ → V ≃ₗᵢ[ℂ] V, (∀ x, Evolves U₀ (M x) (drive v ω s fun i => ρ x.2 i * w x.1 i)) → ∑ x, ‖U t (χ x) - M x t (χ x)‖ ^ 2 ≤ (t * (2 * G * (y + z))) ^ 2 :=
+  h.unchanging_by hq k0 n0 one rest (by positivity) (h.divides one hL) e0 T0 empty ρ1 s0 sharp hG hν hy hz
+
 /-- **Matter in true light, for a state that never changes.** Matter and waves act on each other with the energy `pull b v r s`: the matter takes and gives quanta as strongly as the strengths `r i` of the waves say. This energy does not depend on time. The law `U` of the whole only multiplies the state `Φ` by a number. So nothing happens in `Φ`.
 
 A question `q` sorts the states by the strengths of the waves: where the answer is `a`, the strength of the wave `i` is the number `ρ a i` up to `σ` (`window`). Then `Φ` is a mixture of finitely many histories `χ (j, a)`, all moved by the law of the whole. Their chances add up to one. At every time `t` up to `T`:
@@ -723,6 +765,20 @@ A question `q` sorts the states by the strengths of the waves: where the answer 
 * In the history `(j, a)` the matter follows a law that depends on time. Its energy is `drive v ω s (fun i => ρ a i * w j i)`: the force of a classical wave with the strength `ρ a i` and the position `w j i`.
 
 The errors are in the mean square over the histories. `G` is at least the sum of all `‖v i‖`. `ε` bounds the part of `Φ` in which a wave is empty and still acts; for true light it is zero. `η` is the change of a strength by one quantum and `κ` the change of the question by one quantum. With `ν = T G (ε + 2 (L η + κ))`, the hands are sharp up to `y = 2 / √L + κ + 2 ν`, the strengths up to `z = σ + 2 ν`, and the matter follows its law up to `t · 2 G (y + z)`. -/
+theorem Strong.matter_by [DecidableEq ι] (h : Strong U₀ U b v r ω η s) (hq : Sorts U₀ b v r s q κ) (k0 : 0 ≤ κ) (n0 : 0 ≤ η) (one : ‖Φ‖ = 1) (rest : ∀ t, ∃ p : ℂ, U t Φ = p • Φ) {β : ℝ} (b0 : 0 ≤ β) (hd : Divides (fun i => adjoint (b i)) L s Φ β) {ε T : ℝ} (e0 : 0 ≤ ε) (T0 : 0 ≤ T)
+    (empty : ∀ i ∈ s, ‖r i Φ - adjoint (b i) (b i (r i Φ))‖ ≤ ε) {ρ : A → ι → ℝ} (ρ1 : ∀ a i, |ρ a i| ≤ 1) {σ : ℝ} (s0 : 0 ≤ σ) (window : ∀ a, ∀ i ∈ s, ∀ x, ‖r i (q a x) - (ρ a i : ℂ) • q a x‖ ≤ σ * ‖q a x‖)
+    {G ν y z : ℝ} (hG : ∑ i ∈ s, ‖v i‖ ≤ G) (hν : ν = T * (G * (ε + 2 * (L * η + κ)))) (hy : y = β + κ + 2 * ν) (hz : z = σ + 2 * ν) :
+    ∃ (J : Type) (_ : Fintype J) (χ : J × A → V) (w : J → ι → ℂ), (∀ j i, ‖w j i‖ = 1) ∧ ∑ x, ‖χ x‖ ^ 2 = 1 ∧ ∀ t, 0 ≤ t → t ≤ T →
+      (∀ i ∈ s, ∑ x, ‖b i (U t (χ x)) - (w x.1 i * turn (ω i * t)) • U t (χ x)‖ ^ 2 ≤ y ^ 2) ∧
+      (∀ i ∈ s, ∑ x, ‖r i (U t (χ x)) - (ρ x.2 i : ℂ) • U t (χ x)‖ ^ 2 ≤ z ^ 2) ∧
+      (∀ B : V →L[ℂ] V, (∀ i ∈ s, B * adjoint (b i) = adjoint (b i) * B) → (∀ a, B * q a = q a * B) → ‖∑ x, ⟪U t (χ x), B (U t (χ x))⟫_ℂ - ⟪Φ, B Φ⟫_ℂ‖ ≤ 2 * ν * ‖B‖) ∧
+      ∀ M : J × A → ℝ → V ≃ₗᵢ[ℂ] V, (∀ x, Evolves U₀ (M x) (drive v ω s fun i => ρ x.2 i * w x.1 i)) → ∑ x, ‖U t (χ x) - M x t (χ x)‖ ^ 2 ≤ (t * (2 * G * (y + z))) ^ 2 :=
+  h.unchanging_by hq k0 n0 one rest b0 hd e0 T0 empty ρ1 s0 (fun i hi Y hY => by
+    refine (Finset.sum_le_sum fun a _ => pow_le_pow_left₀ (norm_nonneg _) (window a i hi (Y Φ)) 2).trans_eq ?_
+    simp only [mul_pow]
+    rw [← Finset.mul_sum, hq.parts, same_len (word_whole h.keeps hY), one, one_pow, mul_one]) hG hν hy hz
+
+/-- `matter_by` for a division with `L` equal steps, which is sharp up to `β = 2 / √L`. -/
 theorem Strong.matter [DecidableEq ι] (h : Strong U₀ U b v r ω η s) (hq : Sorts U₀ b v r s q κ) (k0 : 0 ≤ κ) (n0 : 0 ≤ η) (one : ‖Φ‖ = 1) (rest : ∀ t, ∃ p : ℂ, U t Φ = p • Φ) (hL : L ≠ 0) {ε T : ℝ} (e0 : 0 ≤ ε) (T0 : 0 ≤ T)
     (empty : ∀ i ∈ s, ‖r i Φ - adjoint (b i) (b i (r i Φ))‖ ≤ ε) {ρ : A → ι → ℝ} (ρ1 : ∀ a i, |ρ a i| ≤ 1) {σ : ℝ} (s0 : 0 ≤ σ) (window : ∀ a, ∀ i ∈ s, ∀ x, ‖r i (q a x) - (ρ a i : ℂ) • q a x‖ ≤ σ * ‖q a x‖)
     {G ν y z : ℝ} (hG : ∑ i ∈ s, ‖v i‖ ≤ G) (hν : ν = T * (G * (ε + 2 * (L * η + κ)))) (hy : y = 2 / √L + κ + 2 * ν) (hz : z = σ + 2 * ν) :
@@ -731,10 +787,7 @@ theorem Strong.matter [DecidableEq ι] (h : Strong U₀ U b v r ω η s) (hq : S
       (∀ i ∈ s, ∑ x, ‖r i (U t (χ x)) - (ρ x.2 i : ℂ) • U t (χ x)‖ ^ 2 ≤ z ^ 2) ∧
       (∀ B : V →L[ℂ] V, (∀ i ∈ s, B * adjoint (b i) = adjoint (b i) * B) → (∀ a, B * q a = q a * B) → ‖∑ x, ⟪U t (χ x), B (U t (χ x))⟫_ℂ - ⟪Φ, B Φ⟫_ℂ‖ ≤ 2 * ν * ‖B‖) ∧
       ∀ M : J × A → ℝ → V ≃ₗᵢ[ℂ] V, (∀ x, Evolves U₀ (M x) (drive v ω s fun i => ρ x.2 i * w x.1 i)) → ∑ x, ‖U t (χ x) - M x t (χ x)‖ ^ 2 ≤ (t * (2 * G * (y + z))) ^ 2 :=
-  h.unchanging hq k0 n0 one rest hL e0 T0 empty ρ1 s0 (fun i hi Y hY => by
-    refine (Finset.sum_le_sum fun a _ => pow_le_pow_left₀ (norm_nonneg _) (window a i hi (Y Φ)) 2).trans_eq ?_
-    simp only [mul_pow]
-    rw [← Finset.mul_sum, hq.parts, same_len (word_whole h.keeps hY), one, one_pow, mul_one]) hG hν hy hz
+  h.matter_by hq k0 n0 one rest (by positivity) (h.divides one hL) e0 T0 empty ρ1 s0 window hG hν hy hz
 
 /-- The question that asks nothing. -/
 theorem sorts_one (U₀ : ℝ → V ≃ₗᵢ[ℂ] V) (b v r : ι → V →L[ℂ] V) (s : Finset ι) : Sorts U₀ b v r s (fun _ : Unit => (1 : V →L[ℂ] V)) 0 where
@@ -820,14 +873,20 @@ end strength
 #print axioms Strong.forced
 #print axioms squares'
 #print axioms seen_sum'
+#print axioms steps_sq
 #print axioms Strong.kept
 #print axioms Strong.returns
 #print axioms Strong.stepped
+#print axioms Strong.hands_by
 #print axioms Strong.hands
 #print axioms Strong.strengths
 #print axioms Strong.shows
+#print axioms Strong.divides
+#print axioms Strong.mixed_by
 #print axioms Strong.mixed
+#print axioms Strong.unchanging_by
 #print axioms Strong.unchanging
+#print axioms Strong.matter_by
 #print axioms Strong.matter
 #print axioms sorts_one
 #print axioms unit_sum

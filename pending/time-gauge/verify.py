@@ -688,7 +688,7 @@ EXPECTED = {
     "light/Eventful.lean": 10,
     "light/Friedmann.lean": 35,
     "light/Onlywaves.lean": 108,
-    "light/Strength.lean": 49,
+    "light/Strength.lean": 55,
     "light/Truelight.lean": 40,
     "light/Populated.lean": 28,
     "light/Lawstands.lean": 39,
@@ -752,6 +752,8 @@ EXPECTED = {
     "light/Twobodies.lean": 31,
     "light/Strongstate.lean": 7,
     "light/Sharedtime.lean": 13,
+    "light/Softly.lean": 17,
+    "light/Fewquanta.lean": 14,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1338,7 +1340,6 @@ IMPORTS = {
     "light/Uneventful.lean": ("ours/Happens.lean", "ours/Evenhanded.lean", "light/Waveclocks.lean"),
     "light/Friedmann.lean": ("light/Swings.lean", "light/Uneventful.lean"),
     "light/Onlywaves.lean": ("light/Atomlight.lean", "light/Truecounts.lean"),
-    "light/Strength.lean": ("light/Inlight.lean",),
     "light/Truelight.lean": ("light/Strength.lean", "light/Atomlight.lean", "light/Truecounts.lean"),
     "light/Populated.lean": ("light/Truelight.lean", "light/Friedmann.lean", "light/Onlywaves.lean"),
     "light/Lawstands.lean": ("light/Truelight.lean", "light/Onlywaves.lean", "questions/Solve.lean"),
@@ -1401,6 +1402,9 @@ IMPORTS = {
     "light/Strongstate.lean": ("light/Everymatter.lean", "light/Enoughstates.lean", "light/Tieduniverse.lean", "light/Twobodies.lean", "light/Sharpstates.lean"),
     "light/Sharedtime.lean": ("light/Commontime.lean", "light/Strongstate.lean"),
     "light/Bodylight.lean": ("light/Eachbody.lean", "light/Howstrong.lean"),
+    "light/Strength.lean": ("light/Inlight.lean",),
+    "light/Softly.lean": ("light/Strength.lean",),
+    "light/Fewquanta.lean": ("light/Softly.lean", "light/Truelight.lean", "ours/Digital.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
