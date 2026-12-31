@@ -1,0 +1,108 @@
+\section{The exact price of relative calibration}\label{sec:critical}
+
+At the critical decay $\epsilon_j=\eta/j^2$, the constant multiplying
+$\eta$ has a direct operational meaning. It also reveals a limitation
+of comparing adjacent octaves.
+
+\begin{theorem}[Critical calibration]\label{thm:critical}
+Fix $p\ge3$, $0\le E<\infty$, $0\le\eta\le1/2$ and $s=2$.
+For either $r$ reference and for the transported Hankel reference,
+the limiting minimax root mean squared error for $\theta$ as both
+$N,m\to\infty$ is as follows. The result holds for any $B\ge1$,
+including a single comparison per preparation.
+\begin{center}\normalfont
+\begin{tabular}{@{}ll@{}}
+\toprule
+Available observations & Limiting error\\
+\midrule
+All permitted raw position observations & $\min(L/2,8\eta)$\\
+Only ratios within $(k,2k)$, odd $k$ & $\min(L/2,40\eta/3)$\\
+Only ratios within $(k,2k^2)$, odd $k$ & $\min(L/2,8\eta)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+One binary ratio effect per preparation attains the corresponding
+limit. The same values give the worst-case absolute error with exact
+ratio probabilities over the entire band of positive harmonics, even
+without a common numerical budget. In the first row one can instead
+supply the entire position law.
+\end{theorem}
+
+\begin{proof}
+Write $R(z)=\sqrt{1+z/4}$ or $G(z)$, $z=\theta/j^2$. Then
+$A(z)=(\log R)'(z)$ is positive, decreasing and $A(0)=1/8$.
+For $G$, this follows because the integrand of
+\eqref{eq:nicholson} at $u=\sqrt z$ is log-convex in $z$, and
+Hölder's inequality preserves log-convexity under integration.
+Equation~\eqref{eq:monotone} also applies to the elementary $R$
+by direct differentiation.
+
+\paragraph{Indistinguishable vacua.}
+For $\theta_1-\theta_0=\Delta>0$ the log precision shift obeys
+$0\le\ell_j\le\Delta/(8j^2)$, while
+$h_j=\log[(1+\epsilon_j)/(1-\epsilon_j)]\ge 2\eta/j^2$.
+If $\Delta\le16\eta$ the entire shift can be absorbed by the ratio
+of two allowed gains at every frequency. Choose common gains to
+match $g^2/t$. The two reference vacua then give identical full
+position laws. This bound uses uncertainty at \emph{both} hypotheses.
+
+For a retained ratio within a doublet pair, only the difference
+$\ell_k-\ell_{2k}$ has to be absorbed. By \eqref{eq:monotone} and
+monotonicity of $A$,
+\[
+ 0\le A(z)-A(z/4)/4\le 3/32,\qquad
+ 0\le\ell_k-\ell_{2k}\le 3\Delta/(32k^2).
+\]
+The interval of available log gain differences now has half-width
+$h_k+h_{2k}\ge 5\eta/(2k^2)$. It covers the entire shift for
+$\Delta\le80\eta/3$. The odd pairs are disjoint, so the gains can
+be chosen simultaneously. Since both preparations are products of
+independent radial Gaussians, the joint law of all retained ratios
+agrees, including any subsequent binary processing.
+Two identical data laws give worst-case error at least $\Delta/2$.
+Take the supremum over admissible separations, allowing
+$\theta_0\downarrow0$ if necessary.
+
+\paragraph{Attainment.}
+Let $l=2k$ or $2k^2$ for odd $k$. Write $b_k$ for the actual bit
+probability, $q_k$ for its reference value with the actual gains,
+and $\lambda=k/l$. In the log precision ratio the gains add
+$\log a_l-\log a_k$. Expanding the integral in \eqref{eq:curves}
+as a function of the log ratio gives, uniformly over allowed gains,
+\[
+ q_k-\tfrac12=\frac{\theta(1-\lambda^2)}{48k^2}
+       +\frac{(a_l-1)-(a_k-1)}6+O_L(k^{-4}).
+\]
+The derivative in the log ratio at zero is $\int_0^1 z(1-z)\,dz=1/6$.
+For $l=2k$ set $(c,D)=(64,40\eta/3)$ and for $l=2k^2$ set
+$(c,D)=(48,8\eta)$. In either case
+$|ck^2(q_k-1/2)-\theta|\le D+C_L'/k^2$.
+
+Take the first $K$ odd indices. Let $W=\sum 1/k$ over these indices.
+The estimator $Z=(c/W)\sum k(b_k-1/2)$ then satisfies
+\begin{equation}\label{eq:critupper}
+ |Z-\theta|\le D+
+ \frac{C_L'\sum k^{-3}}{W}+c\sqrt{\frac{E}{2W}}
+\end{equation}
+by \eqref{eq:local}. Both schedules have disjoint pairs and $l\ge k$.
+For exact probabilities, $\limsup Z$ clipped to $[0,L]$ incurs
+error at most $D$ for every finite, possibly unknown budget.
+
+For finite samples put $S=\sum k=K^2$. On each preparation select
+one pair with probability $k/S$ and return $cS(B-1/2)/W$, where
+$B$ here denotes the observed bit. The mean of $m$ such readings has
+expectation $Z$ and standard deviation at most $cK^2/(2W\sqrt m)$.
+Choose
+\[
+ K=\left\lfloor\min\{\sqrt{N/8},m^{1/4}\}\right\rfloor
+\]
+once $N\ge8$. Then $2(2K-1)^2\le N$, $W\to\infty$ and the extra
+term vanishes with no restriction on the relative growth of $m$ and
+$N$. The constant estimate $L/2$ supplies the range cap.
+\end{proof}
+
+The wider spacing removes the extra factor $5/3$ in calibration error
+but consumes more bandwidth. It is useful for attaining the exact
+critical limit. It need not optimize the error at a finite cutoff.
+The lower bounds concern systematic gain uncertainty. More repetitions
+at the same calibration cannot average it away.
