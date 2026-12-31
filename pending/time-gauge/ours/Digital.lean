@@ -19,11 +19,6 @@ noncomputable def times (g : (ι → ZMod n) → ℂ) : Dials ι n →L[ℂ] Dia
 
 theorem times_apply (g : (ι → ZMod n) → ℂ) (f : Dials ι n) (x : ι → ZMod n) : times g f x = g x * f x := rfl
 
-theorem times_star (g : (ι → ZMod n) → ℂ) : adjoint (times g) = times fun x => conj (g x) := by
-  refine ((ContinuousLinearMap.eq_adjoint_iff _ _).mpr fun f h => ?_).symm
-  simp only [PiLp.inner_apply, times_apply, RCLike.inner_apply, map_mul, Complex.conj_conj]
-  exact Finset.sum_congr rfl fun x _ => by ring
-
 theorem times_small {g : (ι → ZMod n) → ℂ} (h : ∀ x, ‖g x‖ ≤ 1) : ‖times g‖ ≤ 1 := by
   refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun f => ?_
   rw [one_mul, EuclideanSpace.norm_eq, EuclideanSpace.norm_eq]
@@ -40,9 +35,6 @@ theorem jump_apply (k : ℕ) (f : Dials ι n) (x : ι → ZMod n) : jump k f x =
   have : (x - fun _ => (k : ZMod n)) = x + -fun _ => (k : ZMod n) := sub_eq_add_neg _ _
   rw [this]
   simp [jump, LinearIsometryEquiv.piLpCongrLeft_apply, Equiv.piCongrLeft']
-
-theorem jump_back (k : ℕ) (f : Dials ι n) (x : ι → ZMod n) : (jump k).symm f x = f (x + fun _ => (k : ZMod n)) := by
-  rw [← (jump k).apply_symm_apply f, jump_apply, LinearIsometryEquiv.apply_symm_apply, add_sub_cancel_right]
 
 /-- The hand of clock `i`: the angle of the mark at which it stands. -/
 noncomputable def dial (i : ι) : Dials ι n →L[ℂ] Dials ι n := times fun x => mark n ^ (x i).val
@@ -73,23 +65,6 @@ theorem turn_near (α β : ℝ) : ‖turn α - turn β‖ ≤ |α - β| := by
 noncomputable def law (n : ℕ) [NeZero n] (T t : ℝ) : Dials ι n ≃ₗᵢ[ℂ] Dials ι n := jump (jumps n T t)
 
 theorem dial_small (i : ι) : ‖dial (n := n) i‖ ≤ 1 := times_small fun x => by rw [norm_pow, mark_norm, one_pow]
-
-theorem dial_reading (i j : ι) : dial (n := n) i * adjoint (dial (n := n) j) = adjoint (dial (n := n) j) * dial (n := n) i := by
-  rw [dial, dial, times_star]
-  ext f x
-  simp only [ContinuousLinearMap.mul_apply, times_apply]
-  ring
-
-theorem dial_quiet (T s t : ℝ) (i j : ι) (f : Dials ι n) :
-    (law n T s).symm (dial i (law n T s ((law n T t).symm (dial j (law n T t f))))) = (law n T t).symm (dial j (law n T t ((law n T s).symm (dial i (law n T s f))))) := by
-  ext x
-  simp only [law, jump_back, jump_apply, dial, times_apply]
-  have e : ∀ a b : ι → ZMod n, f (x + a - a + b - b) = f (x + b - b + a - a) := fun a b => by
-    have : x + a - a + b - b = x + b - b + a - a := by simp only [add_sub_cancel_right]
-    rw [this]
-  have h : ∀ a b : ι → ZMod n, x + a - a + b = x + b := fun a b => by rw [add_sub_cancel_right]
-  rw [e, h, h]
-  ring
 
 omit [Fintype ι] [DecidableEq ι] [NeZero n] in
 theorem start_place (z : ι → ℕ) (k : ℕ) (x : ι → ZMod n) : (x - fun _ => (k : ZMod n)) = (fun i => (z i : ZMod n)) ↔ x = fun i => ((z i + k : ℕ) : ZMod n) := by
@@ -126,29 +101,25 @@ theorem dial_shows {T : ℝ} (hT : 0 < T) (z : ι → ℕ) {r : ℕ} (hz : ∀ i
   rw [abs_le]
   constructor <;> linarith
 
-/-- **Digital clocks that differ from each other are good clocks**, with the error `δ = 2 π (r + 1) / n`. So everything that `Realclocks.time` says holds for them, as long as `4 (K - 1) δ < 1`. -/
+/-- **Digital clocks that differ from each other are good clocks**, with the error `δ = 2 π (r + 1) / n`. So everything that `Realclocks.time` says holds for them, as long as `(K - 1) δ < 1`. -/
 theorem good {T : ℝ} (hT : 0 < T) (z : ι → ℕ) {r : ℕ} (hz : ∀ i, z i ≤ r) :
     Realclocks.Good (fun i t => (((law (ι := ι) n T t).symm.toContinuousLinearEquiv : Dials ι n ≃L[ℂ] Dials ι n) : Dials ι n →L[ℂ] Dials ι n) ∘L dial i ∘L (((law (ι := ι) n T t).toContinuousLinearEquiv : Dials ι n ≃L[ℂ] Dials ι n) : Dials ι n →L[ℂ] Dials ι n)) (start z) T (2 * Real.pi / T) (2 * Real.pi * (r + 1) / n) :=
-  Realclocks.lawful (start_one z) dial_small dial_reading (fun s t _ _ _ _ i j f => dial_quiet T s t i j f) (fun _ t0 _ i => dial_shows hT z hz t0 i) (by positivity) ⟨1, by field_simp; simp⟩
+  Realclocks.lawful (start_one z) dial_small (fun _ t0 _ i => dial_shows hT z hz t0 i) (by positivity) ⟨1, by field_simp; simp⟩
 
-/-- **The conditions can be met with as many moments as one likes.** For each number of clocks, each difference `r` between them and each number `K` of moments there is a number of marks for which `4 (K - 1) δ < 1`. -/
-theorem enough (K r : ℕ) : ∃ n : ℕ, n ≠ 0 ∧ 4 * (K - 1 : ℝ) * (2 * Real.pi * (r + 1) / n) < 1 := by
-  obtain ⟨n, hn⟩ := exists_nat_gt (max 0 (4 * (K - 1 : ℝ) * (2 * Real.pi * (r + 1))))
+/-- **The conditions can be met with as many moments as one likes.** For each number of clocks, each difference `r` between them and each number `K` of moments there is a number of marks for which `(K - 1) δ < 1`. -/
+theorem enough (K r : ℕ) : ∃ n : ℕ, n ≠ 0 ∧ (K - 1 : ℝ) * (2 * Real.pi * (r + 1) / n) < 1 := by
+  obtain ⟨n, hn⟩ := exists_nat_gt (max 0 ((K - 1 : ℝ) * (2 * Real.pi * (r + 1))))
   have n0 : (0 : ℝ) < n := (le_max_left _ _).trans_lt hn
   refine ⟨n, fun h => by rw [h, Nat.cast_zero] at n0; exact lt_irrefl _ n0, ?_⟩
   rw [← mul_div_assoc, div_lt_one n0]
   exact (le_max_right _ _).trans_lt hn
 
 #print axioms times_apply
-#print axioms times_star
 #print axioms times_small
 #print axioms jump_apply
-#print axioms jump_back
 #print axioms mark_val
 #print axioms turn_near
 #print axioms dial_small
-#print axioms dial_reading
-#print axioms dial_quiet
 #print axioms start_place
 #print axioms start_one
 #print axioms dial_start

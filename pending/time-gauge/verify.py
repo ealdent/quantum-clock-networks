@@ -642,11 +642,15 @@ EXPECTED = {
     "holes/Halfway.lean": 9,
     "holes/Outflow.lean": 11,
     "holes/Worked.lean": 11,
-    "ours/Realclocks.lean": 12,
-    "ours/Digital.lean": 16,
+    "ours/Realclocks.lean": 41,
+    "ours/Digital.lean": 12,
     "ours/Unaided.lean": 19,
     "ours/Whichever.lean": 7,
     "ours/Detours.lean": 2,
+    "ours/Peaked.lean": 10,
+    "ours/Pinned.lean": 13,
+    "ours/Closely.lean": 20,
+    "ours/Meetings.lean": 3,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1188,11 +1192,15 @@ IMPORTS = {
     "holes/Outflow.lean": ("direction/Blank.lean",),
     "holes/Worked.lean": ("holes/Halfway.lean", "holes/Outflow.lean", "accord/Instants.lean"),
     "ours/Ourtime.lean": ("ours/Anyhow.lean", "ours/Foretold.lean"),
-    "ours/Realclocks.lean": ("ours/Ourtime.lean", "ours/Nochoice.lean"),
-    "ours/Digital.lean": ("ours/Realclocks.lean",),
     "ours/Unaided.lean": ("ours/Nochoice.lean", "ours/Partless.lean", "ours/Corrections.lean"),
     "ours/Whichever.lean": ("ours/Unaided.lean", "ours/Ourtime.lean", "ours/Cases.lean"),
     "ours/Detours.lean": ("ours/Compared.lean",),
+    "ours/Peaked.lean": ("ours/Histories.lean",),
+    "ours/Realclocks.lean": ("ours/Ourtime.lean", "ours/Peaked.lean"),
+    "ours/Digital.lean": ("ours/Realclocks.lean",),
+    "ours/Pinned.lean": ("ours/Unaided.lean",),
+    "ours/Closely.lean": ("ours/Pinned.lean",),
+    "ours/Meetings.lean": ("ours/Detours.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
