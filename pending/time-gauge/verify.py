@@ -6245,6 +6245,21 @@ EXPECTED = {
     "gravity/SliceHolonomyCostSpacing.lean": 2,
     "gravity/SliceHolonomyCostPhase.lean": 2,
     "gravity/SliceHolonomyCost.lean": 9,
+    "gravity/SliceLocalFormGrid.lean": 3,
+    "gravity/SliceLocalFormCubic.lean": 3,
+    "gravity/SliceLocalForm.lean": 4,
+    "gravity/SliceLocalFormSpikes.lean": 1,
+    "gravity/SliceLocalFormScarce.lean": 1,
+    "gravity/SliceLocalFormMatch.lean": 2,
+    "gravity/SliceLocalFormTimes.lean": 1,
+    "gravity/SliceLocalFormSensitive.lean": 1,
+    "gravity/SliceLocalFormBudget.lean": 2,
+    "gravity/SliceLocalFormMetric.lean": 4,
+    "gravity/SliceLocalFormVacuum.lean": 1,
+    "gravity/SliceLocalFormSublinear.lean": 2,
+    "gravity/SliceLocalFormPoint.lean": 1,
+    "gravity/SliceLocalFormExcess.lean": 2,
+    "gravity/SliceLocalFormPrice.lean": 1,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -12365,6 +12380,21 @@ IMPORTS = {
     "gravity/SliceHolonomyCostSpacing.lean": ("gravity/SliceHolonomyCostTriangle.lean",),
     "gravity/SliceHolonomyCostPhase.lean": ("gravity/SliceHolonomyCostSpacing.lean",),
     "gravity/SliceHolonomyCost.lean": ("gravity/SliceHolonomyCostPhase.lean",),
+    "gravity/SliceLocalFormGrid.lean": ("gravity/SliceSiteGridBase.lean", "gravity/SliceReductionSkew.lean"),
+    "gravity/SliceLocalFormCubic.lean": ("gravity/SliceLocalFormGrid.lean",),
+    "gravity/SliceLocalForm.lean": ("gravity/SliceLocalFormCubic.lean",),
+    "gravity/SliceLocalFormSpikes.lean": ("gravity/SliceLocalForm.lean",),
+    "gravity/SliceLocalFormScarce.lean": ("gravity/SliceLocalFormSpikes.lean",),
+    "gravity/SliceLocalFormMatch.lean": ("gravity/SliceLocalFormScarce.lean",),
+    "gravity/SliceLocalFormTimes.lean": ("gravity/SliceLocalFormMatch.lean",),
+    "gravity/SliceLocalFormSensitive.lean": ("gravity/SliceLocalFormTimes.lean", "gravity/SliceReductionPersist.lean"),
+    "gravity/SliceLocalFormBudget.lean": ("gravity/SliceLocalFormSensitive.lean",),
+    "gravity/SliceLocalFormMetric.lean": ("gravity/SliceLocalFormBudget.lean", "gravity/SliceReductionPhysical.lean"),
+    "gravity/SliceLocalFormVacuum.lean": ("gravity/SliceLocalFormMetric.lean",),
+    "gravity/SliceLocalFormSublinear.lean": ("gravity/SliceLocalFormBudget.lean",),
+    "gravity/SliceLocalFormPoint.lean": ("gravity/SliceLocalFormVacuum.lean", "gravity/SliceLocalFormSublinear.lean"),
+    "gravity/SliceLocalFormExcess.lean": ("gravity/SliceLocalFormPoint.lean",),
+    "gravity/SliceLocalFormPrice.lean": ("gravity/SliceLocalFormExcess.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
