@@ -1,6 +1,6 @@
 import Nothingacts
 
-/- **Matter in strong light always changes.** Take light of one frequency. It can consist of several waves, for example of two polarizations. A state of the matter can be left alone by this light and by the energy of the matter. If this happens for no state of the matter and no light of this frequency (`Bright`), then the matter changes in every division into histories in which it has a state of its own (`division_moves`). The amount is at least a fixed number times the strength of the light in the histories. There is no exception for matter in equilibrium. -/
+/- **Matter in strong light always changes.** Take light of one frequency. A state of the matter can be left alone by this light and by the energy of the matter. If this happens for no state of the matter and no light of this frequency (`Bright`), then the matter changes in every division into histories in which it has a state of its own (`division_moves`). The amount is at least a fixed number times the strength of the light in the histories. There is no exception for matter in equilibrium. `Bright` fails if several waves of this frequency act on the matter in the same way, because they can cancel each other at its place. `Anylight` has a weaker condition that allows this. -/
 namespace Everystate
 open scoped InnerProductSpace ComplexConjugate
 open ContinuousLinearMap
