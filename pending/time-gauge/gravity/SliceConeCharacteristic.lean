@@ -11,7 +11,7 @@ set_option synthInstance.maxHeartbeats 340000
 set_option synthInstance.maxSize 3900
 set_option maxHeartbeats 1500000
 
-private theorem rescale {r u m t b w : ℝ} (hm : 0 ≤ m)
+theorem characteristic_rescale {r u m t b w : ℝ} (hm : 0 ≤ m)
     (hs : 0 < b*r) (hb : b^2 = (r-t*u)^2 - t^2*m) (hw : b^2*w = m*r^2) :
     r * Real.sqrt (quad (upper r u m) (lower r u m) t) = b ∧
     r^2 * (upper r u m - lower r u m)^2 / quad (upper r u m) (lower r u m) t = 4*w := by
@@ -82,7 +82,7 @@ theorem characteristic (hh : h ≠ 0) (hz : z ∈ Multi.common F)
   have hd (i : ι) : d i ≠ 0 := left_ne_zero_of_mul (hsign i).ne'
   have hq := read_pull (l:=l) (w:=w) hh hz' he hd hr (fun _ => rfl) (ha.proj_slant l t)
   have hval (i : ι) : freq r a b t i = d i ∧ symbol r a b t i = 4 * w i :=
-    rescale (component_nonneg (hz i) l) (hsign i) (hsq i) (hw i)
+    characteristic_rescale (component_nonneg (hz i) l) (hsign i) (hsq i) (hw i)
   have hf : freq r a b t = d := funext fun i => (hval i).1
   have hg : symbol r a b t = fun i => 4*w i := funext fun i => (hval i).2
   change weighted Finset.univ P (freq r a b t) *
