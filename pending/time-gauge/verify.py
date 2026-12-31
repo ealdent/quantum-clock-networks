@@ -663,8 +663,10 @@ EXPECTED = {
     "ours/Unfolds.lean": 30,
     "ours/Loosely.lean": 8,
     "ours/Somewhere.lean": 9,
-    "ours/Matched.lean": 33,
+    "ours/Matched.lean": 38,
     "ours/Happens.lean": 8,
+    "light/Stored.lean": 23,
+    "light/Waveclocks.lean": 27,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1227,8 +1229,9 @@ IMPORTS = {
     "ours/Unfolds.lean": ("ours/Within.lean", "ours/Nochoice.lean", "ours/Partless.lean"),
     "ours/Loosely.lean": ("ours/Unfolds.lean",),
     "ours/Somewhere.lean": ("ours/Unfolds.lean",),
-    "ours/Matched.lean": ("ours/Unfolds.lean",),
     "ours/Happens.lean": ("ours/Unfolds.lean",),
+    "ours/Matched.lean": ("ours/Unfolds.lean",),
+    "light/Waveclocks.lean": ("ours/Matched.lean", "light/Stored.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

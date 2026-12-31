@@ -98,10 +98,10 @@ How far one hand is ahead of the other does not change by the law ([Matched](Mat
 > **Comparing two clocks makes them agree.** After the comparison ([Matched](Matched.lean)):
 >
 > 1. The state still never changes, whatever the answer is (`Two.rest`).
-> 2. The two hands do the same to it, once the second clock is set back by the answer. On average over the answers, the mean square of the difference is at most $4/L$ (`Two.agrees`, `Two.average`).
-> 3. So nearly every answer leaves a state as in the section before. A history that follows the law comes out of it, and both clocks show the time in it (`Two.crowd`, `Two.often`).
+> 2. The two hands do the same to it, once the second clock is set back by the answer. On average over the answers, the mean square of the difference is at most $(2+\varepsilon)^2/L$ (`Pair.agrees`, `Pair.average`). Here $\varepsilon^2$ is the chance that nothing is found if the difference is asked $L+K$ times in a row.
+> 3. So nearly every answer leaves a state as in the section before. A history that follows the law comes out of it, and both clocks show the time in it (`Two.crowd`, `Pair.often`).
 
-> **Every state that never changes and has two such clocks in it is a mixture of histories in which both show the same time.** This is so even if nobody compares the clocks. Take anything that leaves the second clock alone, and also the difference between the two clocks. What it shows in the unchanging state is the average of what it shows in these histories, over all answers and all times. With many marks the error is as small as one likes, if the second clock always shows something (`Two.time`). For a clock with a lowest energy this means that its energy is high enough. Whoever measures the energy of one of the two clocks can tell the state from the mixture.
+> **Every state that never changes and has two such clocks in it is a mixture of histories in which both show the same time.** This is so even if nobody compares the clocks. Take anything that leaves the second clock alone, and also the difference between the two clocks. What it shows in the unchanging state is the average of what it shows in these histories, over all answers and all times. With many marks the error is as small as one likes, if $\varepsilon$ is small enough (`Two.time`). For clocks with a lowest energy this means that there is enough energy in them. With one number $x$ for all errors, $L\ge5K^2/x^3$ marks are enough for $K$ moments (`Two.histories`). Whoever measures the energy of one of the two clocks can tell the state from the mixture.
 
 > **An extreme example.** Two clocks and nothing else. Every position of the one goes with every position of the other, and all have the same chance. The two hands are at right angles, so they do not agree at all. The state never changes, and all of this holds for it (`two`, `strange_rest`).
 
@@ -248,7 +248,7 @@ The ingredients are known. No paper was found that has the main result with its 
 |---|---|
 | [Within.lean](Within.lean) | The main result: clocks that are fixed things in the universe divide the state without time into moments, in any spacetime. Thirty-five audited declarations. |
 | [Unfolds.lean](Unfolds.lean) | The other way round: a history with a law from a state that never changes. Thirty. |
-| [Matched.lean](Matched.lean) | Any two clocks that run by one law agree after they have been compared, so every unchanging state with two of them is a mixture of histories. Thirty-three. |
+| [Matched.lean](Matched.lean) | Any two clocks that run by one law agree after they have been compared, so every unchanging state with two of them is a mixture of histories. Thirty-eight. |
 | [Happens.lean](Happens.lean) | What happens in such a history, read from the unchanging state. Eight. |
 | [Loosely.lean](Loosely.lean) | A history from an unchanging state for clocks that run only nearly evenly. Eight. |
 | [Somewhere.lean](Somewhere.lean) | Clocks when every place can be moved on by itself, as in general relativity. Nine. |

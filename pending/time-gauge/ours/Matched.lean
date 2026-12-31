@@ -1,5 +1,6 @@
 import Unfolds
 import Mathlib.Analysis.InnerProductSpace.Adjoint
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
 /- **Comparing two clocks makes them agree.** `Unfolds` starts from clocks that agree in a state that never changes. This page shows that the agreement need not be assumed. Take any state that never changes, and two clocks that run by the same law. They may know nothing of each other. How far one is ahead of the other does not change by the law, so it can be asked in a universe without time. After it has been asked, the state still never changes, and the two clocks agree. So a history with a law comes out of it. -/
 namespace Matched
@@ -8,16 +9,18 @@ open Overall Histories OneTime Accord Instants Within Unfolds ContinuousLinearMa
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
 
-/-- **Two clocks that run by the same law.** Nothing is said about a state, and nothing about agreement.
+/-- **Two clocks that do not disturb each other.** `a` and `b` are their hands. Nothing is said about a law, a state, or agreement.
 
-* `full`: the hand `a` can be set back from every position. This holds for a perfect clock and also for a clock with a lowest energy.
-* `apart`, `free`: the two clocks do not disturb each other.
-* `first`, `second`: the law turns both hands at the rate `ω`. -/
-structure Two (U : ℝ → V ≃ₗᵢ[ℂ] V) (a b : V →L[ℂ] V) (ω : ℝ) : Prop where
-  full : a * adjoint a = 1
+* `short`, `small`: a hand has at most the length one. It may show nothing in some states.
+* `apart`, `free`: the two clocks do not disturb each other. -/
+structure Pair (a b : V →L[ℂ] V) : Prop where
+  short : ‖a‖ ≤ 1
   small : ‖b‖ ≤ 1
   apart : a * b = b * a
   free : adjoint a * b = b * adjoint a
+
+/-- **Two clocks that run by the same law.** The law `U` turns both hands at the rate `ω`. Nothing is said about a state, and nothing about agreement. -/
+structure Two (U : ℝ → V ≃ₗᵢ[ℂ] V) (a b : V →L[ℂ] V) (ω : ℝ) : Prop extends Pair a b where
   first : ∀ t v, a (U t v) = turn (ω * t) • U t (a v)
   second : ∀ t v, b (U t v) = turn (ω * t) • U t (b v)
   runs : ω ≠ 0
@@ -41,14 +44,10 @@ theorem turn_steps {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] 
     ring
 
 /-- **The clocks need not have the same rate.** Let the law turn the hand `a` at the rate `α` and the hand `b` at the rate `β`. If `q` steps of the first take as long as `p` steps of the second, then these steps are two clocks of one rate, and everything on this page holds for them. The common hand goes round `q` times while the hand `a` goes round once, so it shows the time within one of its own rounds. -/
-theorem geared {α β : ℝ} {p q : ℕ} (full : a * adjoint a = 1) (small : ‖b‖ ≤ 1) (apart : a * b = b * a) (free : adjoint a * b = b * adjoint a) (first : ∀ t v, a (U t v) = turn (α * t) • U t (a v)) (second : ∀ t v, b (U t v) = turn (β * t) • U t (b v)) (same : q * α = p * β) (runs : q * α ≠ 0) : Two U (a ^ q) (b ^ p) (q * α) where
-  full := by
-    have star : ∀ n : ℕ, adjoint (a ^ n) = adjoint a ^ n := fun n => star_pow a n
-    rw [star]
-    clear same runs
-    induction q with
-    | zero => simp
-    | succ n ih => rw [pow_succ, pow_succ', mul_assoc, ← mul_assoc a, full, one_mul, ih]
+theorem geared {α β : ℝ} {p q : ℕ} (short : ‖a‖ ≤ 1) (small : ‖b‖ ≤ 1) (apart : a * b = b * a) (free : adjoint a * b = b * adjoint a) (first : ∀ t v, a (U t v) = turn (α * t) • U t (a v)) (second : ∀ t v, b (U t v) = turn (β * t) • U t (b v)) (same : q * α = p * β) (runs : q * α ≠ 0) : Two U (a ^ q) (b ^ p) (q * α) where
+  short := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by
+    rw [one_mul]
+    exact Foretold.pow_small (fun v => (a.le_opNorm v).trans (mul_le_of_le_one_left (norm_nonneg _) short)) q v
   small := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by
     rw [one_mul]
     exact Foretold.pow_small (fun v => (b.le_opNorm v).trans (mul_le_of_le_one_left (norm_nonneg _) small)) p v
@@ -61,37 +60,53 @@ theorem geared {α β : ℝ} {p q : ℕ} (full : a * adjoint a = 1) (small : ‖
   second t v := by rw [same]; exact turn_steps second p t v
   runs := runs
 
+section pair
+variable (h : Pair a b)
+include h
+
+theorem Pair.back (v : V) : ‖adjoint a v‖ ≤ ‖v‖ := by
+  refine ((adjoint a).le_opNorm v).trans (mul_le_of_le_one_left (norm_nonneg _) ?_)
+  rw [LinearIsometryEquiv.norm_map]
+  exact h.short
+
+theorem Pair.a_le (v : V) : ‖a v‖ ≤ ‖v‖ := (a.le_opNorm v).trans (mul_le_of_le_one_left (norm_nonneg _) h.short)
+
+theorem Pair.b_le (v : V) : ‖b v‖ ≤ ‖v‖ := (b.le_opNorm v).trans (mul_le_of_le_one_left (norm_nonneg _) h.small)
+
+theorem Pair.ahead_le (v : V) : ‖ahead a b v‖ ≤ ‖v‖ := (h.back _).trans (h.b_le v)
+
+theorem Pair.ahead_small : ‖ahead a b‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by rw [one_mul]; exact h.ahead_le v
+
+omit h in
+/-- If the first hand can be set back from every position, asking for the difference loses no more than the second hand does. This holds for a perfect clock and also for a clock with a lowest energy. -/
+theorem ahead_norm (full : a * adjoint a = 1) (v : V) : ‖ahead a b v‖ = ‖b v‖ := by
+  have e : ⟪adjoint a (b v), adjoint a (b v)⟫_ℂ = ⟪b v, b v⟫_ℂ := by
+    rw [adjoint_inner_left, ← ContinuousLinearMap.mul_apply, full, ContinuousLinearMap.one_apply]
+  rw [inner_self_eq_norm_sq_to_K, inner_self_eq_norm_sq_to_K] at e
+  have e' : ‖adjoint a (b v)‖ ^ 2 = ‖b v‖ ^ 2 := by exact_mod_cast e
+  exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp e'
+
+/-- What is lost if the first hand is turned back and on again. -/
+theorem Pair.lost (v : V) : ‖v - a (adjoint a v)‖ ^ 2 ≤ ‖v‖ ^ 2 - ‖adjoint a v‖ ^ 2 := by
+  have e : RCLike.re ⟪v, a (adjoint a v)⟫_ℂ = ‖adjoint a v‖ ^ 2 := by
+    rw [← adjoint_inner_left, inner_self_eq_norm_sq_to_K]
+    norm_cast
+  have s := norm_sub_sq (𝕜 := ℂ) v (a (adjoint a v))
+  rw [e] at s
+  have := pow_le_pow_left₀ (norm_nonneg _) (h.a_le (adjoint a v)) 2
+  linarith
+
+theorem Pair.split (m : ℕ) : ahead a b ^ m = adjoint a ^ m * b ^ m := (show Commute (adjoint a) b from h.free).mul_pow m
+
+theorem Pair.com : Commute b (ahead a b) := by
+  show b * (adjoint a * b) = adjoint a * b * b
+  rw [← mul_assoc, ← h.free]
+
+end pair
+
 section two
 variable (h : Two U a b ω)
 include h
-
-theorem Two.back (v : V) : ‖adjoint a v‖ = ‖v‖ := by
-  have e : ⟪adjoint a v, adjoint a v⟫_ℂ = ⟪v, v⟫_ℂ := by
-    rw [adjoint_inner_left, ← ContinuousLinearMap.mul_apply, h.full, ContinuousLinearMap.one_apply]
-  rw [inner_self_eq_norm_sq_to_K, inner_self_eq_norm_sq_to_K] at e
-  have e' : ‖adjoint a v‖ ^ 2 = ‖v‖ ^ 2 := by exact_mod_cast e
-  exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp e'
-
-theorem Two.a_small : ‖a‖ ≤ 1 := by
-  rw [← (adjoint (𝕜 := ℂ) (E := V) (F := V)).norm_map a]
-  exact ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by rw [h.back, one_mul]
-
-theorem Two.a_le (v : V) : ‖a v‖ ≤ ‖v‖ := (a.le_opNorm v).trans (mul_le_of_le_one_left (norm_nonneg _) h.a_small)
-
-theorem Two.b_le (v : V) : ‖b v‖ ≤ ‖v‖ := (b.le_opNorm v).trans (mul_le_of_le_one_left (norm_nonneg _) h.small)
-
-theorem Two.ahead_norm (v : V) : ‖ahead a b v‖ = ‖b v‖ := h.back _
-
-theorem Two.ahead_le (v : V) : ‖ahead a b v‖ ≤ ‖v‖ := (h.ahead_norm v).trans_le (h.b_le v)
-
-theorem Two.ahead_small : ‖ahead a b‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by rw [one_mul]; exact h.ahead_le v
-
-/-- The first hand, turned by as much as the second one is ahead, is the second hand. -/
-theorem Two.reach : a * ahead a b = b := by rw [ahead, ← mul_assoc, h.full, one_mul]
-
-theorem Two.com : Commute b (ahead a b) := by
-  show b * (adjoint a * b) = adjoint a * b * b
-  rw [← mul_assoc, ← h.free]
 
 /-- The law turns the first hand back as evenly as it turns it on. -/
 theorem Two.back_ticks (t : ℝ) (v : V) : adjoint a (U t v) = conj (turn (ω * t)) • U t (adjoint a v) := by
@@ -121,8 +136,14 @@ theorem Two.rest (rest : ∀ t, ∃ p : ℂ, U t Φ = p • Φ) (L : ℕ) (w : �
   simp only [left, ask, ContinuousLinearMap.smul_apply, ContinuousLinearMap.sum_apply, map_smul, map_sum, e]
   simp only [smul_comm _ p, ← Finset.smul_sum]
 
-/-- **After the comparison the clocks agree.** The two hands do the same to what is left, up to `2 / L`, if the second is turned back by what it was found ahead. -/
-theorem Two.agrees (hL : L ≠ 0) (one : ‖Φ‖ = 1) (hw : ‖w‖ = 1) : ‖b (left a b L w Φ) - w • a (left a b L w Φ)‖ ≤ 2 / L := by
+end two
+
+section agree
+variable (h : Pair a b)
+include h
+
+/-- **After the comparison the clocks agree.** The two hands do the same to what is left, if the second is turned back by what it was found ahead. The first part of the error is `2 / L`. The second part is what is lost if the first hand is turned back and on again. It is zero if the hand can be set back from every position. -/
+theorem Pair.agrees (hL : L ≠ 0) (one : ‖Φ‖ = 1) (hw : ‖w‖ = 1) : ‖b (left a b L w Φ) - w • a (left a b L w Φ)‖ ≤ 2 / L + ‖b (left a b L w Φ) - a (adjoint a (b (left a b L w Φ)))‖ := by
   have L0 : (0 : ℝ) < L := by exact_mod_cast Nat.pos_of_ne_zero hL
   have ww : w * conj w = 1 := by rw [Complex.mul_conj, Complex.normSq_eq_norm_sq, hw]; simp
   set u := ahead a b with hu
@@ -141,10 +162,11 @@ theorem Two.agrees (hL : L ≠ 0) (one : ‖Φ‖ = 1) (hw : ‖w‖ = 1) : ‖b
   have e : left a b L w Φ = ((L : ℝ)⁻¹ : ℂ) • ∑ l ∈ Finset.range L, conj w ^ l • (u ^ l) Φ := by
     rw [left, ask, ContinuousLinearMap.smul_apply, ContinuousLinearMap.sum_apply, smul_smul, ← Complex.ofReal_mul, ← mul_inv, Real.mul_self_sqrt L0.le, Complex.ofReal_inv]
     rfl
-  have r : ∀ x : V, b x - w • a x = a (u x - w • x) := fun x => by
-    rw [map_sub, map_smul, ← ContinuousLinearMap.mul_apply, hu, h.reach]
+  have r : ∀ x : V, b x - w • a x = a (u x - w • x) + (b x - a (adjoint a (b x))) := fun x => by
+    rw [map_sub, map_smul, hu, ahead, ContinuousLinearMap.mul_apply]
+    abel
   rw [r]
-  refine (h.a_le _).trans ?_
+  refine (norm_add_le _ _).trans (add_le_add ((h.a_le _).trans ?_) le_rfl)
   rw [e, map_smul, smul_comm w, ← smul_sub, s, norm_smul, norm_smul, hw, one_mul, norm_inv, Complex.norm_real, Real.norm_of_nonneg L0.le, inv_mul_eq_div]
   gcongr
   refine (norm_sub_le _ _).trans ?_
@@ -153,17 +175,7 @@ theorem Two.agrees (hL : L ≠ 0) (one : ‖Φ‖ = 1) (hw : ‖w‖ = 1) : ‖b
   rw [one] at this
   linarith
 
-/-- The mean square of the disagreement after the comparison, over all outcomes with their chances, is at most `4 / L`. -/
-theorem Two.average (hL : L ≠ 0) (one : ‖Φ‖ = 1) : ∑ k : Fin L, ‖b (left a b L (mark L ^ (k : ℕ)) Φ) - mark L ^ (k : ℕ) • a (left a b L (mark L ^ (k : ℕ)) Φ)‖ ^ 2 ≤ 4 / L := by
-  have L0 : (0 : ℝ) < L := by exact_mod_cast Nat.pos_of_ne_zero hL
-  refine (Finset.sum_le_sum fun k _ => (?_ : _ ≤ (2 / (L : ℝ)) ^ 2)).trans_eq ?_
-  · gcongr
-    exact h.agrees hL one (by rw [norm_pow, mark_norm, one_pow])
-  · rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-    field_simp
-    norm_num
-
-end two
+end agree
 
 /-- What is left after all outcomes together, seen by an operator. -/
 theorem left_sum (hL : L ≠ 0) (B : V →L[ℂ] V) (v : V) : ∑ k : Fin L, ⟪left a b L (mark L ^ (k : ℕ)) v, B (left a b L (mark L ^ (k : ℕ)) v)⟫_ℂ = (L : ℂ)⁻¹ * ∑ l ∈ Finset.range L, ⟪(ahead a b ^ l) v, B ((ahead a b ^ l) v)⟫_ℂ := by
@@ -184,96 +196,149 @@ theorem left_sq (hL : L ≠ 0) (C : V →L[ℂ] V) (com : Commute C (ahead a b))
   exact Complex.ofReal_inj.mp e'
 
 
+/-- What an operator finds in all outcomes together. -/
+theorem left_len (hL : L ≠ 0) (C : V →L[ℂ] V) (v : V) : ∑ k : Fin L, ‖C (left a b L (mark L ^ (k : ℕ)) v)‖ ^ 2 = (L : ℝ)⁻¹ * ∑ l ∈ Finset.range L, ‖C ((ahead a b ^ l) v)‖ ^ 2 := by
+  have e := left_sum (a := a) (b := b) hL (adjoint C * C) v
+  simp only [ContinuousLinearMap.mul_apply, adjoint_inner_right, inner_self_eq_norm_sq_to_K] at e
+  have e' : ((∑ k : Fin L, ‖C (left a b L (mark L ^ (k : ℕ)) v)‖ ^ 2 : ℝ) : ℂ) = (((L : ℝ)⁻¹ * ∑ l ∈ Finset.range L, ‖C ((ahead a b ^ l) v)‖ ^ 2 : ℝ) : ℂ) := by push_cast; exact e
+  exact Complex.ofReal_inj.mp e'
 
 section chances
-variable {K : ℕ} (h : Two U a b ω)
+variable {K : ℕ} (h : Pair a b)
 include h
 
-theorem Two.ahead_pow (l : ℕ) (v : V) : ‖(ahead a b ^ l) v‖ = ‖(b ^ l) v‖ := by
+theorem Pair.ahead_pow (full : a * adjoint a = 1) (l : ℕ) (v : V) : ‖(ahead a b ^ l) v‖ = ‖(b ^ l) v‖ := by
   induction l generalizing v with
   | zero => simp
   | succ l ih =>
-    rw [pow_succ', ContinuousLinearMap.mul_apply, h.ahead_norm, ← ContinuousLinearMap.mul_apply, (h.com.pow_right l).eq, ContinuousLinearMap.mul_apply, ih, pow_succ, ContinuousLinearMap.mul_apply]
+    rw [pow_succ', ContinuousLinearMap.mul_apply, ahead_norm full, ← ContinuousLinearMap.mul_apply, (h.com.pow_right l).eq, ContinuousLinearMap.mul_apply, ih, pow_succ, ContinuousLinearMap.mul_apply]
 
-theorem Two.reach_pow (m d : ℕ) : a ^ m * ahead a b ^ (m + d) = ahead a b ^ d * b ^ m := by
-  induction m generalizing d with
-  | zero => simp
-  | succ m ih =>
-    rw [pow_succ', mul_assoc, show m + 1 + d = m + (d + 1) by omega, ih (d + 1), pow_succ' (ahead a b), ← mul_assoc, ← mul_assoc, h.reach, mul_assoc, ← mul_assoc, (h.com.pow_right d).eq, mul_assoc, ← pow_succ']
-
-theorem Two.high (l : ℕ) {n : ℕ} (ln : l ≤ n) {ε : ℝ} (high : 1 - ε ^ 2 ≤ ‖(b ^ n) Φ‖ ^ 2) : 1 - ε ^ 2 ≤ ‖(b ^ l) Φ‖ ^ 2 := by
+theorem Pair.high {l n : ℕ} (ln : l ≤ n) {ε : ℝ} (high : 1 - ε ^ 2 ≤ ‖(ahead a b ^ n) Φ‖ ^ 2) : 1 - ε ^ 2 ≤ ‖(ahead a b ^ l) Φ‖ ^ 2 := by
   refine high.trans ?_
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le ln
   rw [add_comm, pow_add, ContinuousLinearMap.mul_apply]
   gcongr
-  exact Foretold.pow_small h.b_le d _
+  exact Foretold.pow_small h.ahead_le d _
 
-/-- **The chances of all outcomes.** They add up to at most one, and to one if the second clock always shows something. -/
-theorem Two.sum_le (hL : L ≠ 0) (one : ‖Φ‖ = 1) : ∑ k : Fin L, ‖left a b L (mark L ^ (k : ℕ)) Φ‖ ^ 2 ≤ 1 := by
+/-- Turning the first hand back many times makes nothing longer. -/
+theorem Pair.back_pow (m : ℕ) (v : V) : ‖(adjoint a ^ m) v‖ ≤ ‖v‖ := Foretold.pow_small h.back m v
+
+/-- If the difference can still be asked `m + l` times, then after `l` times the second hand can still be read `m` times. -/
+theorem Pair.second_high (m l : ℕ) : ‖(ahead a b ^ (m + l)) Φ‖ ≤ ‖(b ^ m) ((ahead a b ^ l) Φ)‖ := by
+  rw [pow_add, h.split m, ContinuousLinearMap.mul_apply, ContinuousLinearMap.mul_apply]
+  exact h.back_pow m _
+
+/-- And the first hand as well, once it has been moved by the question. -/
+theorem Pair.first_high (one : ‖Φ‖ = 1) (m l : ℕ) : 2 * ‖(ahead a b ^ (m + l)) Φ‖ ^ 2 - 1 ≤ ‖(a ^ m) ((ahead a b ^ (m + l)) Φ)‖ ^ 2 := by
+  set y := (b ^ m) ((ahead a b ^ l) Φ) with hy
+  have e : (ahead a b ^ (m + l)) Φ = (adjoint a ^ m) y := by rw [pow_add, h.split m, ContinuousLinearMap.mul_apply, ContinuousLinearMap.mul_apply]
+  have y1 : ‖y‖ ≤ 1 := (Foretold.pow_small h.b_le m _).trans ((Foretold.pow_small h.ahead_le l Φ).trans_eq one)
+  rw [e]
+  set z := (adjoint a ^ m) y with hz
+  have star : adjoint (a ^ m) = adjoint a ^ m := star_pow a m
+  have i : ‖z‖ ^ 2 ≤ ‖(a ^ m) z‖ := by
+    have k : ⟪y, (a ^ m) z⟫_ℂ = ((‖z‖ ^ 2 : ℝ) : ℂ) := by
+      rw [← adjoint_inner_left, star, ← hz, inner_self_eq_norm_sq_to_K]
+      norm_cast
+    have n := norm_inner_le_norm (𝕜 := ℂ) y ((a ^ m) z)
+    rw [k, Complex.norm_real, Real.norm_of_nonneg (sq_nonneg _)] at n
+    exact n.trans (mul_le_of_le_one_left (norm_nonneg _) y1)
+  have q := pow_le_pow_left₀ (sq_nonneg _) i 2
+  nlinarith [sq_nonneg (‖z‖ ^ 2 - 1)]
+
+/-- **The chances of all outcomes.** They add up to at most one. -/
+theorem Pair.sum_le (hL : L ≠ 0) (one : ‖Φ‖ = 1) : ∑ k : Fin L, ‖left a b L (mark L ^ (k : ℕ)) Φ‖ ^ 2 ≤ 1 := by
   have L0 : (0 : ℝ) < L := by exact_mod_cast Nat.pos_of_ne_zero hL
   have e := left_sq (a := a) (b := b) hL 1 (Commute.one_left _) Φ
   simp only [ContinuousLinearMap.one_apply] at e
   rw [e, inv_mul_le_iff₀ L0, mul_one]
   refine (Finset.sum_le_sum fun l _ => (?_ : _ ≤ (1 : ℝ))).trans_eq (by simp)
-  rw [h.ahead_pow]
-  exact pow_le_one₀ (norm_nonneg _) ((Foretold.pow_small h.b_le l Φ).trans_eq one)
+  exact pow_le_one₀ (norm_nonneg _) ((Foretold.pow_small h.ahead_le l Φ).trans_eq one)
 
 /-- The second clock still shows something after the comparison, on average over the outcomes. -/
-theorem Two.second_clear (hL : L ≠ 0) {ε : ℝ} (high : 1 - ε ^ 2 ≤ ‖(b ^ (L + K)) Φ‖ ^ 2) {m : ℕ} (mK : m ≤ K) : 1 - ε ^ 2 ≤ ∑ k : Fin L, ‖(b ^ m) (left a b L (mark L ^ (k : ℕ)) Φ)‖ ^ 2 := by
+theorem Pair.second_clear (hL : L ≠ 0) {ε : ℝ} (high : 1 - ε ^ 2 ≤ ‖(ahead a b ^ (L + K)) Φ‖ ^ 2) {m : ℕ} (mK : m ≤ K) : 1 - ε ^ 2 ≤ ∑ k : Fin L, ‖(b ^ m) (left a b L (mark L ^ (k : ℕ)) Φ)‖ ^ 2 := by
   have L0 : (0 : ℝ) < L := by exact_mod_cast Nat.pos_of_ne_zero hL
   rw [left_sq hL (b ^ m) (h.com.pow_left m), le_inv_mul_iff₀ L0]
   refine (Eq.trans_le ?_ (Finset.sum_le_sum fun l hl => (?_ : 1 - ε ^ 2 ≤ _)))
   · rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-  · rw [h.ahead_pow, ← ContinuousLinearMap.mul_apply, ← pow_add]
-    exact h.high _ (by have := Finset.mem_range.mp hl; omega) high
+  · have c : (ahead a b ^ l) ((b ^ m) Φ) = (b ^ m) ((ahead a b ^ l) Φ) := by
+      rw [← ContinuousLinearMap.mul_apply, ← ((h.com.pow_left m).pow_right l).eq, ContinuousLinearMap.mul_apply]
+    rw [c]
+    refine (h.high (by have := Finset.mem_range.mp hl; omega : m + l ≤ L + K) high).trans ?_
+    gcongr
+    exact h.second_high m l
 
 /-- So does the first clock, up to `K / L`, even if it stood at its lowest energy before. -/
-theorem Two.first_clear (hL : L ≠ 0) {ε : ℝ} (high : 1 - ε ^ 2 ≤ ‖(b ^ (L + K)) Φ‖ ^ 2) {m : ℕ} (mK : m ≤ K) : 1 - ε ^ 2 - K / L ≤ ∑ k : Fin L, ‖(a ^ m) (left a b L (mark L ^ (k : ℕ)) Φ)‖ ^ 2 := by
+theorem Pair.first_clear (one : ‖Φ‖ = 1) (hL : L ≠ 0) {ε : ℝ} (high : 1 - ε ^ 2 ≤ ‖(ahead a b ^ (L + K)) Φ‖ ^ 2) {m : ℕ} (mK : m ≤ K) : 1 - 2 * ε ^ 2 - K / L ≤ ∑ k : Fin L, ‖(a ^ m) (left a b L (mark L ^ (k : ℕ)) Φ)‖ ^ 2 := by
   have L0 : (0 : ℝ) < L := by exact_mod_cast Nat.pos_of_ne_zero hL
   have m0 : (0 : ℝ) ≤ m := Nat.cast_nonneg m
   have mK' : (m : ℝ) ≤ K := by exact_mod_cast mK
-  have e := left_sum (a := a) (b := b) hL (adjoint (a ^ m) * a ^ m) Φ
-  simp only [ContinuousLinearMap.mul_apply, adjoint_inner_right, inner_self_eq_norm_sq_to_K] at e
-  have e' : ((∑ k : Fin L, ‖(a ^ m) (left a b L (mark L ^ (k : ℕ)) Φ)‖ ^ 2 : ℝ) : ℂ) = (((L : ℝ)⁻¹ * ∑ l ∈ Finset.range L, ‖(a ^ m) ((ahead a b ^ l) Φ)‖ ^ 2 : ℝ) : ℂ) := by push_cast; exact e
-  rw [Complex.ofReal_inj.mp e', le_inv_mul_iff₀ L0]
-  have each : ∀ l ∈ Finset.range L, (if m ≤ l then 1 - ε ^ 2 else 0) ≤ ‖(a ^ m) ((ahead a b ^ l) Φ)‖ ^ 2 := fun l hl => by
+  rw [left_len hL, le_inv_mul_iff₀ L0]
+  have each : ∀ l ∈ Finset.range L, (1 - 2 * ε ^ 2) - (if l < m then 1 else 0) ≤ ‖(a ^ m) ((ahead a b ^ l) Φ)‖ ^ 2 := fun l hl => by
     split_ifs with ml
-    · obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le ml
-      rw [← ContinuousLinearMap.mul_apply, h.reach_pow, ContinuousLinearMap.mul_apply, h.ahead_pow, ← ContinuousLinearMap.mul_apply, ← pow_add]
-      exact h.high _ (by have := Finset.mem_range.mp hl; omega) high
-    · positivity
+    · have := sq_nonneg ‖(a ^ m) ((ahead a b ^ l) Φ)‖
+      linarith [sq_nonneg ε]
+    · obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le (not_lt.mp ml)
+      have g := h.high (by have := Finset.mem_range.mp hl; omega : m + d ≤ L + K) high
+      linarith [h.first_high one m d]
   refine le_trans ?_ (Finset.sum_le_sum each)
-  rcases le_total (1 - ε ^ 2) 0 with neg | pos
-  · have s : (L : ℝ) * (1 - ε ^ 2) ≤ ∑ l ∈ Finset.range L, (if m ≤ l then 1 - ε ^ 2 else 0) := by
-      refine Eq.trans_le ?_ (Finset.sum_le_sum fun l _ => (?_ : 1 - ε ^ 2 ≤ _))
-      · rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-      · split_ifs
-        · exact le_rfl
-        · exact neg
-    exact (mul_le_mul_of_nonneg_left (by linarith [div_nonneg (m0.trans mK') L0.le]) L0.le).trans s
-  · have s : ∑ l ∈ Finset.range L, ((1 - ε ^ 2) - if l < m then 1 else 0) ≤ ∑ l ∈ Finset.range L, (if m ≤ l then 1 - ε ^ 2 else 0) := by
-      refine Finset.sum_le_sum fun l _ => ?_
-      by_cases ml : m ≤ l
-      · rw [if_pos ml, if_neg (by omega), sub_zero]
-      · rw [if_neg ml, if_pos (by omega)]
-        linarith [sq_nonneg ε]
-    refine le_trans ?_ s
-    rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul, Finset.sum_boole]
-    have c : ((Finset.filter (fun l => l < m) (Finset.range L)).card : ℝ) ≤ m := by
-      have : (Finset.filter (fun l => l < m) (Finset.range L)).card ≤ (Finset.range m).card := Finset.card_le_card fun l hl => by
-        rw [Finset.mem_filter] at hl
-        exact Finset.mem_range.mpr hl.2
-      rw [Finset.card_range] at this
-      exact_mod_cast this
-    have : (L : ℝ) * (1 - ε ^ 2 - K / L) = L * (1 - ε ^ 2) - K := by field_simp
-    rw [this]
+  rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul, Finset.sum_boole]
+  have c : ((Finset.filter (fun l => l < m) (Finset.range L)).card : ℝ) ≤ m := by
+    have : (Finset.filter (fun l => l < m) (Finset.range L)).card ≤ (Finset.range m).card := Finset.card_le_card fun l hl => by
+      rw [Finset.mem_filter] at hl
+      exact Finset.mem_range.mpr hl.2
+    rw [Finset.card_range] at this
+    exact_mod_cast this
+  have : (L : ℝ) * (1 - 2 * ε ^ 2 - K / L) = L * (1 - 2 * ε ^ 2) - K := by field_simp
+  rw [this]
+  linarith
+
+/-- **How well the clocks agree after the comparison.** The mean square of the disagreement, over all outcomes with their chances, is at most `(2 + ε) ^ 2 / L`. -/
+theorem Pair.average (hL : L ≠ 0) (one : ‖Φ‖ = 1) {ε : ℝ} (e0 : 0 ≤ ε) (high : 1 - ε ^ 2 ≤ ‖(ahead a b ^ (L + K)) Φ‖ ^ 2) : ∑ k : Fin L, ‖b (left a b L (mark L ^ (k : ℕ)) Φ) - mark L ^ (k : ℕ) • a (left a b L (mark L ^ (k : ℕ)) Φ)‖ ^ 2 ≤ (2 + ε) ^ 2 / L := by
+  have L0 : (0 : ℝ) < L := by exact_mod_cast Nat.pos_of_ne_zero hL
+  set p : Fin L → ℝ := fun k => ‖b (left a b L (mark L ^ (k : ℕ)) Φ) - a (adjoint a (b (left a b L (mark L ^ (k : ℕ)) Φ)))‖ with hp
+  have p0 : ∀ k, 0 ≤ p k := fun k => norm_nonneg _
+  have sq : ∑ k, p k ^ 2 ≤ ε ^ 2 / L := by
+    have e := left_len (a := a) (b := b) hL (b - a * adjoint a * b) Φ
+    simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.mul_apply] at e
+    rw [hp]
+    simp only
+    rw [e, inv_mul_eq_div]
+    gcongr
+    have t : ∀ l ∈ Finset.range L, ‖b ((ahead a b ^ l) Φ) - a (adjoint a (b ((ahead a b ^ l) Φ)))‖ ^ 2 ≤ ‖(ahead a b ^ l) Φ‖ ^ 2 - ‖(ahead a b ^ (l + 1)) Φ‖ ^ 2 := fun l _ => by
+      refine (h.lost _).trans ?_
+      have g := pow_le_pow_left₀ (norm_nonneg _) (h.b_le ((ahead a b ^ l) Φ)) 2
+      rw [pow_succ' (ahead a b), ContinuousLinearMap.mul_apply (ahead a b)]
+      show _ - ‖adjoint a (b _)‖ ^ 2 ≤ _ - ‖adjoint a (b _)‖ ^ 2
+      linarith
+    refine (Finset.sum_le_sum t).trans ?_
+    rw [Finset.sum_range_sub' (fun l => ‖(ahead a b ^ l) Φ‖ ^ 2)]
+    have := h.high (by omega : L ≤ L + K) high
+    simp only [pow_zero, ContinuousLinearMap.one_apply, one]
+    linarith
+  have sum : ∑ k, p k ≤ ε := by
+    refine le_of_sq_le_sq ?_ e0
+    have c := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun _ : Fin L => (1 : ℝ)) p
+    simp only [one_mul, one_pow, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one] at c
+    refine c.trans ((mul_le_mul_of_nonneg_left sq L0.le).trans_eq ?_)
+    field_simp
+  refine (Finset.sum_le_sum fun k _ => (?_ : _ ≤ (2 / (L : ℝ)) ^ 2 + 4 / L * p k + p k ^ 2)).trans ?_
+  · refine (pow_le_pow_left₀ (norm_nonneg _) (h.agrees hL one (by rw [norm_pow, mark_norm, one_pow])) 2).trans_eq ?_
+    simp only [hp]
+    ring
+  · rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    have a1 : (L : ℝ) * (2 / L) ^ 2 = 4 / L := by field_simp; norm_num
+    have a2 : 4 / (L : ℝ) * ∑ k, p k ≤ 4 / L * ε := mul_le_mul_of_nonneg_left sum (by positivity)
+    have a3 : (2 + ε) ^ 2 / (L : ℝ) = 4 / L + 4 / L * ε + ε ^ 2 / L := by field_simp; ring
+    rw [a1, a3]
     linarith
 
 end chances
 
-/-- What an outcome `χ` has to satisfy so that the clocks in it are good ones: the disagreement `2 / L` is small compared with its length, and both hands still show something. -/
-structure Good (a b : V →L[ℂ] V) (L K : ℕ) (δ ε : ℝ) (χ : V) : Prop where
-  close : 2 / L ≤ δ * ‖χ‖
+/-- What an outcome `χ` with the answer `w` has to satisfy so that the clocks in it are good ones: it can happen, the two hands do nearly the same to it once the second one is set back by `w`, and both hands still show something. -/
+structure Good (a b : V →L[ℂ] V) (w : ℂ) (K : ℕ) (δ ε : ℝ) (χ : V) : Prop where
+  some : χ ≠ 0
+  close : ‖b χ - w • a χ‖ ≤ δ * ‖χ‖
   first : (1 - ε ^ 2) * ‖χ‖ ^ 2 ≤ ‖(a ^ (K - 1)) χ‖ ^ 2
   second : (1 - ε ^ 2) * ‖χ‖ ^ 2 ≤ ‖(b ^ (K - 1)) χ‖ ^ 2
 
@@ -292,7 +357,7 @@ theorem Two.stays (w : ℂ) (t : ℝ) (v : V) : ‖b (U t v) - w • a (U t v)�
   rw [h.second, h.first, smul_comm w, ← smul_sub, norm_smul, turn_norm, one_mul, ← map_smul, ← map_sub, LinearIsometryEquiv.norm_map]
 
 /-- **A comparison with a third clock does not spoil the agreement of the first two**, on average over its outcomes. The first clock is taken as perfect: its hand can be turned on and back without loss. So any number of clocks can be set one after the other. -/
-theorem Two.lasting {c : V →L[ℂ] V} (h' : Two U a c ω) (whole : adjoint a * a = 1) (bc : b * c = c * b) (hL : L ≠ 0) (w : ℂ) (v : V) :
+theorem Two.lasting {c : V →L[ℂ] V} (h' : Two U a c ω) (full : a * adjoint a = 1) (whole : adjoint a * a = 1) (bc : b * c = c * b) (hL : L ≠ 0) (w : ℂ) (v : V) :
     ∑ k : Fin L, ‖b (left a c L (mark L ^ (k : ℕ)) v) - w • a (left a c L (mark L ^ (k : ℕ)) v)‖ ^ 2 ≤ ‖b v - w • a v‖ ^ 2 := by
   have L0 : (0 : ℝ) < L := by exact_mod_cast Nat.pos_of_ne_zero hL
   have com : Commute (b - w • a) (ahead a c) := by
@@ -300,7 +365,7 @@ theorem Two.lasting {c : V →L[ℂ] V} (h' : Two U a c ω) (whole : adjoint a *
     · show b * (adjoint a * c) = adjoint a * c * b
       rw [← mul_assoc, ← h.free, mul_assoc, bc, mul_assoc]
     · show a * (adjoint a * c) = adjoint a * c * a
-      rw [← mul_assoc, h.full, one_mul, mul_assoc, ← h'.apart, ← mul_assoc, whole, one_mul]
+      rw [← mul_assoc, full, one_mul, mul_assoc, ← h'.apart, ← mul_assoc, whole, one_mul]
   have e := left_sq (a := a) (b := c) hL (b - w • a) com v
   simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply] at e
   rw [e, inv_mul_le_iff₀ L0]
@@ -315,17 +380,11 @@ variable {K : ℕ} {δ ε ε' : ℝ} (h : Two U a b ω)
 include h
 
 /-- **Two clocks that have been compared are a crowd.** In the state that is left they agree, the law still does nothing to it, and it turns both hands. So everything in `Unfolds` holds, and a history with a law comes out. That the clocks agreed before is not used. -/
-theorem Two.crowd (one : ‖Φ‖ = 1) (rest : ∀ t, ∃ p : ℂ, U t Φ = p • Φ) (hL : L ≠ 0) (hw : ‖w‖ = 1) (e0 : 0 ≤ ε) (good : Good a b L K δ ε (left a b L w Φ)) : Crowd U (both a b w) (found a b L w Φ) K ω δ ε := by
-  have L0 : (0 : ℝ) < L := by exact_mod_cast Nat.pos_of_ne_zero hL
+theorem Two.crowd (rest : ∀ t, ∃ p : ℂ, U t Φ = p • Φ) (hw : ‖w‖ = 1) (e0 : 0 ≤ ε) (good : Good a b w K δ ε (left a b L w Φ)) : Crowd U (both a b w) (found a b L w Φ) K ω δ ε := by
   have ww : conj w * w = 1 := by rw [mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq, hw]; simp
   have cw : ‖conj w‖ = 1 := by rw [RCLike.norm_conj, hw]
   set χ := left a b L w Φ with hχ
-  have x0 : 0 < ‖χ‖ := by
-    rcases (norm_nonneg χ).eq_or_lt with z | z
-    · have := good.close
-      rw [← z, mul_zero] at this
-      exact absurd this (not_le.mpr (by positivity))
-    · exact z
+  have x0 : 0 < ‖χ‖ := norm_pos_iff.mpr good.some
   have n : ∀ C : V →L[ℂ] V, ‖C (found a b L w Φ)‖ = ‖χ‖⁻¹ * ‖C χ‖ := fun C => by
     rw [found, map_smul, norm_smul, Complex.norm_real, norm_inv, norm_norm]
   have sq : ∀ C : V →L[ℂ] V, (1 - ε ^ 2) * ‖χ‖ ^ 2 ≤ ‖C χ‖ ^ 2 → 1 - ε ^ 2 ≤ ‖C (found a b L w Φ)‖ ^ 2 := fun C hC => by
@@ -336,13 +395,13 @@ theorem Two.crowd (one : ‖Φ‖ = 1) (rest : ∀ t, ∃ p : ℂ, U t Φ = p �
     have := n (a - conj w • b)
     rw [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply] at this
     rw [this, e, ContinuousLinearMap.neg_apply, norm_neg, ContinuousLinearMap.smul_apply, norm_smul, cw, one_mul, inv_mul_le_iff₀ x0, mul_comm]
-    exact (h.agrees hL one hw).trans good.close
+    exact good.close
   refine ⟨⟨?_, fun i => ?_, fun i j => ?_, fun i j => ?_, fun i => ?_, e0⟩, fun t => ?_, fun t i v => ?_, h.runs⟩
   · have := n 1
     rw [ContinuousLinearMap.one_apply, ContinuousLinearMap.one_apply, inv_mul_cancel₀ x0.ne'] at this
     exact this
   · cases i
-    · exact h.a_small
+    · exact h.short
     · simp only [both, if_true]
       rw [norm_smul, cw, one_mul]
       exact h.small
@@ -365,32 +424,43 @@ theorem Two.crowd (one : ‖Φ‖ = 1) (rest : ∀ t, ∃ p : ℂ, U t Φ = p �
     · simp only [both, if_true, ContinuousLinearMap.smul_apply]
       rw [h.second, map_smul, smul_comm]
 
+end emerge
+
+section most
+variable {K : ℕ} {δ ε ε' : ℝ} (h : Pair a b)
+include h
+
 open Classical in
-/-- **Nearly every comparison leaves good clocks.** The chance of all outcomes in which the clocks agree up to `δ` and still show something is nearly one, if the comparison has many marks `L`. The state may be any state in which the energy of the second clock is not among the `L + K` lowest steps, except with the chance `ε ^ 2`. For a perfect clock `ε = 0`. -/
-theorem Two.often (one : ‖Φ‖ = 1) (hL : L ≠ 0) (d0 : 0 < δ) (e0 : 0 < ε') (high : 1 - ε ^ 2 ≤ ‖(b ^ (L + K)) Φ‖ ^ 2) :
-    1 - ε ^ 2 - 4 / (L * δ ^ 2) - (2 * ε ^ 2 + K / L) / ε' ^ 2 ≤ ∑ k : Fin L, if Good a b L K δ ε' (left a b L (mark L ^ (k : ℕ)) Φ) then ‖left a b L (mark L ^ (k : ℕ)) Φ‖ ^ 2 else 0 := by
+/-- **Nearly every comparison leaves good clocks.** The chance of all outcomes in which the clocks agree up to `δ` and still show something is nearly one, if the comparison has many marks `L`. The state may be any state in which the difference can be asked `L + K` times and something is found, except with the chance `ε ^ 2`. If the first hand can be set back from every position, this says that the second clock is not in one of its `L + K` lowest steps (`Pair.ahead_pow`). For perfect clocks `ε = 0`. -/
+theorem Pair.often (one : ‖Φ‖ = 1) (hL : L ≠ 0) (d0 : 0 < δ) (e : 0 ≤ ε) (e0 : 0 < ε') (high : 1 - ε ^ 2 ≤ ‖(ahead a b ^ (L + K)) Φ‖ ^ 2) :
+    1 - ε ^ 2 - (2 + ε) ^ 2 / (L * δ ^ 2) - (3 * ε ^ 2 + K / L) / ε' ^ 2 ≤ ∑ k : Fin L, if Good a b (mark L ^ (k : ℕ)) K δ ε' (left a b L (mark L ^ (k : ℕ)) Φ) then ‖left a b L (mark L ^ (k : ℕ)) Φ‖ ^ 2 else 0 := by
   have L0 : (0 : ℝ) < L := by exact_mod_cast Nat.pos_of_ne_zero hL
   have x1 := h.sum_le hL one
   have x0 := h.second_clear hL high (Nat.zero_le K)
   have xb := h.second_clear hL high (Nat.sub_le K 1)
-  have xa := h.first_clear hL high (Nat.sub_le K 1)
+  have xa := h.first_clear one hL high (Nat.sub_le K 1)
+  have xd := h.average hL one e high
   simp only [pow_zero, ContinuousLinearMap.one_apply] at x0
   set χ : Fin L → V := fun k => left a b L (mark L ^ (k : ℕ)) Φ with hχ
+  set q : Fin L → ℝ := fun k => ‖b (χ k) - mark L ^ (k : ℕ) • a (χ k)‖ with hq
   have ale : ∀ k, ‖(a ^ (K - 1)) (χ k)‖ ^ 2 ≤ ‖χ k‖ ^ 2 := fun k => by
     gcongr
     exact Foretold.pow_small h.a_le _ _
   have ble : ∀ k, ‖(b ^ (K - 1)) (χ k)‖ ^ 2 ≤ ‖χ k‖ ^ 2 := fun k => by
     gcongr
     exact Foretold.pow_small h.b_le _ _
-  have each : ∀ k, ‖χ k‖ ^ 2 - 4 / (L ^ 2 * δ ^ 2) - (‖χ k‖ ^ 2 - ‖(a ^ (K - 1)) (χ k)‖ ^ 2) / ε' ^ 2 - (‖χ k‖ ^ 2 - ‖(b ^ (K - 1)) (χ k)‖ ^ 2) / ε' ^ 2 ≤ if Good a b L K δ ε' (χ k) then ‖χ k‖ ^ 2 else 0 := fun k => by
-    have p1 : 0 ≤ 4 / ((L : ℝ) ^ 2 * δ ^ 2) := by positivity
+  have each : ∀ k, ‖χ k‖ ^ 2 - q k ^ 2 / δ ^ 2 - (‖χ k‖ ^ 2 - ‖(a ^ (K - 1)) (χ k)‖ ^ 2) / ε' ^ 2 - (‖χ k‖ ^ 2 - ‖(b ^ (K - 1)) (χ k)‖ ^ 2) / ε' ^ 2 ≤ if Good a b (mark L ^ (k : ℕ)) K δ ε' (χ k) then ‖χ k‖ ^ 2 else 0 := fun k => by
+    have p1 : 0 ≤ q k ^ 2 / δ ^ 2 := by positivity
     have p2 : 0 ≤ (‖χ k‖ ^ 2 - ‖(a ^ (K - 1)) (χ k)‖ ^ 2) / ε' ^ 2 := div_nonneg (sub_nonneg.mpr (ale k)) (by positivity)
     have p3 : 0 ≤ (‖χ k‖ ^ 2 - ‖(b ^ (K - 1)) (χ k)‖ ^ 2) / ε' ^ 2 := div_nonneg (sub_nonneg.mpr (ble k)) (by positivity)
     split_ifs with g
     · linarith
-    · by_cases c1 : 2 / L ≤ δ * ‖χ k‖
+    · by_cases c0 : χ k = 0
+      · have : ‖χ k‖ ^ 2 = 0 := by rw [c0, norm_zero]; norm_num
+        linarith
+      by_cases c1 : q k ≤ δ * ‖χ k‖
       · by_cases c2 : (1 - ε' ^ 2) * ‖χ k‖ ^ 2 ≤ ‖(a ^ (K - 1)) (χ k)‖ ^ 2
-        · have c3 : ¬ (1 - ε' ^ 2) * ‖χ k‖ ^ 2 ≤ ‖(b ^ (K - 1)) (χ k)‖ ^ 2 := fun c3 => g ⟨c1, c2, c3⟩
+        · have c3 : ¬ (1 - ε' ^ 2) * ‖χ k‖ ^ 2 ≤ ‖(b ^ (K - 1)) (χ k)‖ ^ 2 := fun c3 => g ⟨c0, c1, c2, c3⟩
           have : ‖χ k‖ ^ 2 ≤ (‖χ k‖ ^ 2 - ‖(b ^ (K - 1)) (χ k)‖ ^ 2) / ε' ^ 2 := by
             rw [le_div_iff₀ (by positivity)]
             push_neg at c3
@@ -401,31 +471,32 @@ theorem Two.often (one : ‖Φ‖ = 1) (hL : L ≠ 0) (d0 : 0 < δ) (e0 : 0 < ε
             push_neg at c2
             linarith
           linarith
-      · have : ‖χ k‖ ^ 2 ≤ 4 / (L ^ 2 * δ ^ 2) := by
+      · have : ‖χ k‖ ^ 2 ≤ q k ^ 2 / δ ^ 2 := by
           push_neg at c1
-          have q : (δ * ‖χ k‖) ^ 2 ≤ (2 / L) ^ 2 := by gcongr
+          have s : (δ * ‖χ k‖) ^ 2 ≤ q k ^ 2 := by gcongr
           rw [le_div_iff₀ (by positivity)]
-          rw [mul_pow, div_pow, le_div_iff₀ (by positivity)] at q
+          rw [mul_pow] at s
           linarith
         linarith
   refine le_trans ?_ (Finset.sum_le_sum fun k _ => each k)
-  have split : ∑ k : Fin L, (‖χ k‖ ^ 2 - 4 / (L ^ 2 * δ ^ 2) - (‖χ k‖ ^ 2 - ‖(a ^ (K - 1)) (χ k)‖ ^ 2) / ε' ^ 2 - (‖χ k‖ ^ 2 - ‖(b ^ (K - 1)) (χ k)‖ ^ 2) / ε' ^ 2) = ∑ k, ‖χ k‖ ^ 2 - L * (4 / (L ^ 2 * δ ^ 2)) - (∑ k, ‖χ k‖ ^ 2 - ∑ k, ‖(a ^ (K - 1)) (χ k)‖ ^ 2) / ε' ^ 2 - (∑ k, ‖χ k‖ ^ 2 - ∑ k, ‖(b ^ (K - 1)) (χ k)‖ ^ 2) / ε' ^ 2 := by
-    simp only [Finset.sum_sub_distrib, ← Finset.sum_div, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-    ring
+  have split : ∑ k : Fin L, (‖χ k‖ ^ 2 - q k ^ 2 / δ ^ 2 - (‖χ k‖ ^ 2 - ‖(a ^ (K - 1)) (χ k)‖ ^ 2) / ε' ^ 2 - (‖χ k‖ ^ 2 - ‖(b ^ (K - 1)) (χ k)‖ ^ 2) / ε' ^ 2) = ∑ k, ‖χ k‖ ^ 2 - (∑ k, q k ^ 2) / δ ^ 2 - (∑ k, ‖χ k‖ ^ 2 - ∑ k, ‖(a ^ (K - 1)) (χ k)‖ ^ 2) / ε' ^ 2 - (∑ k, ‖χ k‖ ^ 2 - ∑ k, ‖(b ^ (K - 1)) (χ k)‖ ^ 2) / ε' ^ 2 := by
+    simp only [Finset.sum_sub_distrib, ← Finset.sum_div]
   rw [split]
-  have e4 : (L : ℝ) * (4 / (L ^ 2 * δ ^ 2)) = 4 / (L * δ ^ 2) := by field_simp
-  have ea : (∑ k, ‖χ k‖ ^ 2 - ∑ k, ‖(a ^ (K - 1)) (χ k)‖ ^ 2) / ε' ^ 2 ≤ (ε ^ 2 + K / L) / ε' ^ 2 := by
+  have e4 : (∑ k, q k ^ 2) / δ ^ 2 ≤ (2 + ε) ^ 2 / (L * δ ^ 2) := by
+    rw [← div_div]
+    gcongr
+  have ea : (∑ k, ‖χ k‖ ^ 2 - ∑ k, ‖(a ^ (K - 1)) (χ k)‖ ^ 2) / ε' ^ 2 ≤ (2 * ε ^ 2 + K / L) / ε' ^ 2 := by
     gcongr
     linarith
   have eb : (∑ k, ‖χ k‖ ^ 2 - ∑ k, ‖(b ^ (K - 1)) (χ k)‖ ^ 2) / ε' ^ 2 ≤ ε ^ 2 / ε' ^ 2 := by
     gcongr
     linarith
-  have es : (2 * ε ^ 2 + K / L) / ε' ^ 2 = (ε ^ 2 + K / L) / ε' ^ 2 + ε ^ 2 / ε' ^ 2 := by ring
-  rw [e4, es]
+  have es : (3 * ε ^ 2 + K / L) / ε' ^ 2 = (2 * ε ^ 2 + K / L) / ε' ^ 2 + ε ^ 2 / ε' ^ 2 := by ring
+  rw [es]
   linarith
 
 /-- **Nobody else can tell that the clocks have been compared.** Whatever leaves the difference of the two clocks alone sees the same before and after, up to `ε`. -/
-theorem Two.unseen (one : ‖Φ‖ = 1) (hL : L ≠ 0) (e0 : 0 ≤ ε) (high : 1 - ε ^ 2 ≤ ‖(b ^ (L + K)) Φ‖ ^ 2) {B : V →L[ℂ] V} (apart : B * ahead a b = ahead a b * B) :
+theorem Pair.unseen (one : ‖Φ‖ = 1) (hL : L ≠ 0) (e0 : 0 ≤ ε) (high : 1 - ε ^ 2 ≤ ‖(ahead a b ^ (L + K)) Φ‖ ^ 2) {B : V →L[ℂ] V} (apart : B * ahead a b = ahead a b * B) :
     ‖∑ k : Fin L, ⟪left a b L (mark L ^ (k : ℕ)) Φ, B (left a b L (mark L ^ (k : ℕ)) Φ)⟫_ℂ - ⟪Φ, B Φ⟫_ℂ‖ ≤ ε * ‖B‖ := by
   have L0 : (0 : ℝ) < L := by exact_mod_cast Nat.pos_of_ne_zero hL
   have Lc : (L : ℂ) ≠ 0 := by exact_mod_cast hL
@@ -437,16 +508,21 @@ theorem Two.unseen (one : ‖Φ‖ = 1) (hL : L ≠ 0) (e0 : 0 ≤ ε) (high : 1
   rw [left_sum hL, e, norm_mul, norm_inv, Complex.norm_natCast, inv_mul_le_iff₀ L0]
   refine (norm_sum_le_of_le _ fun l hl => (?_ : _ ≤ ε * ‖B‖)).trans_eq (by rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul])
   refine (keeps (C := ahead a b ^ l) (fun v => Foretold.pow_small h.ahead_le l v) e0 one ?_ (B Φ)).trans ?_
-  · rw [h.ahead_pow]
-    exact h.high l (by have := Finset.mem_range.mp hl; omega) high
+  · exact h.high (by have := Finset.mem_range.mp hl; omega : l ≤ L + K) high
   · gcongr
     simpa [one] using B.le_opNorm Φ
 
+end most
+
+section time
+variable {K : ℕ} {δ ε ε' : ℝ} (h : Two U a b ω)
+include h
+
 open Classical in
-/-- **Every state that never changes and has two clocks in it is a mixture of histories.** The two clocks run by one law and do not disturb each other. That they agree is not assumed. Compare them with `L` marks. For every outcome that is `Good`, and nearly all are (`Two.often`), what is left is a history `told` with the law, in which both clocks show the time (`Two.crowd`, `Unfolds.Crowd.history`). Everything that leaves the second clock and the difference of the two clocks alone sees the first state `Φ` as the mixture of these histories: it shows in `Φ` the average over the outcomes and over all times. The error goes to zero if the marks `L` are many, the wanted errors `δ` and `ε'` are small, and the second clock always shows something (`ε = 0`). -/
-theorem Two.time {T : ℝ} [Fact (0 < T)] (one : ‖Φ‖ = 1) (rest : ∀ t, ∃ p : ℂ, U t Φ = p • Φ) (round : ∃ m : ℤ, ω * T = 2 * Real.pi * m) (hK : K ≠ 0) (hL : L ≠ 0) (d0 : 0 < δ) (e0 : 0 ≤ ε) (e1 : 0 < ε') (fits : (K - 1) * δ + ε' ≤ 1 / 2) (high : 1 - ε ^ 2 ≤ ‖(b ^ (L + K)) Φ‖ ^ 2) {B : V →L[ℂ] V} (alone : B * b = b * B) (apart : B * ahead a b = ahead a b * B) :
-    ‖(∑ k : Fin L, if Good a b L K δ ε' (left a b L (mark L ^ (k : ℕ)) Φ) then ((‖left a b L (mark L ^ (k : ℕ)) Φ‖ ^ 2 : ℝ) : ℂ) * given T (told (both a b (mark L ^ (k : ℕ))) (found a b L (mark L ^ (k : ℕ)) Φ) K ω) 1 (fun _ => B) else 0) - ⟪Φ, B Φ⟫_ℂ‖ ≤ (ε + ε ^ 2 + 4 / (L * δ ^ 2) + (2 * ε ^ 2 + K / L) / ε' ^ 2 + 4 * ((K - 1) * δ + ε')) * ‖B‖ := by
-  have often := h.often (K := K) one hL d0 e1 high
+/-- **Every state that never changes and has two clocks in it is a mixture of histories.** The two clocks run by one law and do not disturb each other. That they agree is not assumed. Compare them with `L` marks. For every outcome that is `Good`, and nearly all are (`Pair.often`), what is left is a history `told` with the law, in which both clocks show the time (`Two.crowd`, `Unfolds.Crowd.history`). Everything that leaves the second clock and the difference of the two clocks alone sees the first state `Φ` as the mixture of these histories: it shows in `Φ` the average over the outcomes and over all times. The error goes to zero if the marks `L` are many, the wanted errors `δ` and `ε'` are small, and the difference can always be asked `L + K` times (`ε = 0`). -/
+theorem Two.time {T : ℝ} [Fact (0 < T)] (one : ‖Φ‖ = 1) (rest : ∀ t, ∃ p : ℂ, U t Φ = p • Φ) (round : ∃ m : ℤ, ω * T = 2 * Real.pi * m) (hK : K ≠ 0) (hL : L ≠ 0) (d0 : 0 < δ) (e0 : 0 ≤ ε) (e1 : 0 < ε') (fits : (K - 1) * δ + ε' ≤ 1 / 2) (high : 1 - ε ^ 2 ≤ ‖(ahead a b ^ (L + K)) Φ‖ ^ 2) {B : V →L[ℂ] V} (alone : B * b = b * B) (apart : B * ahead a b = ahead a b * B) :
+    ‖(∑ k : Fin L, if Good a b (mark L ^ (k : ℕ)) K δ ε' (left a b L (mark L ^ (k : ℕ)) Φ) then ((‖left a b L (mark L ^ (k : ℕ)) Φ‖ ^ 2 : ℝ) : ℂ) * given T (told (both a b (mark L ^ (k : ℕ))) (found a b L (mark L ^ (k : ℕ)) Φ) K ω) 1 (fun _ => B) else 0) - ⟪Φ, B Φ⟫_ℂ‖ ≤ (ε + ε ^ 2 + (2 + ε) ^ 2 / (L * δ ^ 2) + (3 * ε ^ 2 + K / L) / ε' ^ 2 + 4 * ((K - 1) * δ + ε')) * ‖B‖ := by
+  have often := h.often (K := K) one hL d0 e0 e1 high
   have unseen := h.unseen one hL e0 high apart
   have all := h.sum_le hL one
   have K1 : (1 : ℝ) ≤ K := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hK
@@ -455,19 +531,15 @@ theorem Two.time {T : ℝ} [Fact (0 < T)] (one : ‖Φ‖ = 1) (rest : ∀ t, �
   have f0 : 0 ≤ f := by
     have : 0 ≤ ((K : ℝ) - 1) * δ := mul_nonneg (by linarith) d0.le
     rw [hf]; linarith
-  set P : Fin L → Prop := fun k => Good a b L K δ ε' (χ k) with hP
+  set P : Fin L → Prop := fun k => Good a b (mark L ^ (k : ℕ)) K δ ε' (χ k) with hP
   set G : Fin L → ℂ := fun k => if P k then ((‖χ k‖ ^ 2 : ℝ) : ℂ) * given T (told (both a b (mark L ^ (k : ℕ))) (found a b L (mark L ^ (k : ℕ)) Φ) K ω) 1 (fun _ => B) else 0 with hG
   have each : ∀ k, ‖G k - ⟪χ k, B (χ k)⟫_ℂ‖ ≤ (f * ‖χ k‖ ^ 2 + (‖χ k‖ ^ 2 - if P k then ‖χ k‖ ^ 2 else 0)) * ‖B‖ := fun k => by
     by_cases g : P k
     · have w1 : ‖mark L ^ (k : ℕ)‖ = 1 := by rw [norm_pow, mark_norm, one_pow]
-      have hist := ((h.crowd one rest hL w1 e1.le g).history round hK fits).2.2 true B (by
+      have hist := ((h.crowd rest w1 e1.le g).history round hK fits).2.2 true B (by
         simp only [both, if_true]
         rw [mul_smul_comm, alone, smul_mul_assoc])
-      have x0 : ‖χ k‖ ≠ 0 := fun z => by
-        have := g.close
-        rw [z, mul_zero] at this
-        exact absurd this (not_le.mpr (by have : (0 : ℝ) < L := by exact_mod_cast Nat.pos_of_ne_zero hL
-                                          positivity))
+      have x0 : ‖χ k‖ ≠ 0 := norm_ne_zero_iff.mpr g.some
       have e : ⟪χ k, B (χ k)⟫_ℂ = ((‖χ k‖ ^ 2 : ℝ) : ℂ) * ⟪found a b L (mark L ^ (k : ℕ)) Φ, B (found a b L (mark L ^ (k : ℕ)) Φ)⟫_ℂ := by
         have y0 : ((‖χ k‖ : ℝ) : ℂ) ≠ 0 := by exact_mod_cast x0
         rw [found, map_smul, inner_smul_left, inner_smul_right, Complex.conj_ofReal, Complex.ofReal_inv, Complex.ofReal_pow]
@@ -495,7 +567,85 @@ theorem Two.time {T : ℝ} [Fact (0 < T)] (one : ‖Φ‖ = 1) (rest : ∀ t, �
   have fx : f * ∑ k, ‖χ k‖ ^ 2 ≤ f := mul_le_of_le_one_right f0 all
   linarith
 
-end emerge
+/-- **`Φ` is a mixture of histories with `K` moments, up to `x`.** Two clocks with the hands `a` and `b` have been compared with `L` marks. There is one history `ψ k` for each answer `w k`, with a weight `p k`. The weights add up to one, up to `3 x`. In each history that has a weight:
+
+* The state at a later time is what the law `U` makes of the state at the earlier time.
+* Both clocks show the time, up to `5 / √K`, once the second one is set back by the answer.
+
+For everything that leaves the second clock and the difference of the two clocks alone, `Φ` shows the average over these histories and over all times, up to `11 x`. -/
+def Mixture (U : ℝ → V ≃ₗᵢ[ℂ] V) (a b : V →L[ℂ] V) (T : ℝ) [Fact (0 < T)] (ω : ℝ) (Φ : V) (K L : ℕ) (x : ℝ) : Prop :=
+  ∃ (p : Fin L → ℝ) (w : Fin L → ℂ) (ψ : Fin L → ℝ → V), (∀ k, 0 ≤ p k ∧ ‖w k‖ = 1) ∧ 1 - 3 * x ≤ ∑ k, p k ∧ ∑ k, p k ≤ 1 ∧
+    (∀ k, p k ≠ 0 → (∀ s t, ∃ q : ℂ, ‖q‖ = 1 ∧ ψ k (t + s) = q • U s (ψ k t)) ∧ Clock (fun _ => a) (ψ k) T ω (5 / √K) ∧ Clock (fun _ => conj (w k) • b) (ψ k) T ω (5 / √K)) ∧
+    ∀ B : V →L[ℂ] V, B * b = b * B → B * ahead a b = ahead a b * B → ‖∑ k, (p k : ℂ) * given T (ψ k) 1 (fun _ => B) - ⟪Φ, B Φ⟫_ℂ‖ ≤ 11 * x * ‖B‖
+
+/-- **The whole result in one statement.** Take a state `Φ` that never changes and two clocks that the law turns at one rate. Let `K` be a number of moments and `x` an error of at most `1 / 4`. Compare the clocks with `L ≥ 5 K ^ 2 / x ^ 3` marks. Let the chance that nothing is found if the difference is asked `L + K` times be at most `x ^ 4`. Then `Φ` is a mixture of histories with `K` moments, up to `x`, in the sense of `Mixture`. -/
+theorem Two.histories {T : ℝ} [Fact (0 < T)] (one : ‖Φ‖ = 1) (rest : ∀ t, ∃ p : ℂ, U t Φ = p • Φ) (round : ∃ m : ℤ, ω * T = 2 * Real.pi * m) (hK : K ≠ 0) {x : ℝ} (x0 : 0 < x) (x1 : x ≤ 1 / 4) (many : 5 * K ^ 2 / x ^ 3 ≤ L) (high : 1 - x ^ 4 ≤ ‖(ahead a b ^ (L + K)) Φ‖ ^ 2) : Mixture U a b T ω Φ K L x := by
+  classical
+  have K0 : (0 : ℝ) < K := by exact_mod_cast Nat.pos_of_ne_zero hK
+  have K1 : (1 : ℝ) ≤ K := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hK
+  have L0 : (0 : ℝ) < L := lt_of_lt_of_le (by positivity) many
+  have hL : L ≠ 0 := by rintro rfl; exact absurd L0 (by simp)
+  have hd : 0 < x / K := by positivity
+  have e2 : (x ^ 2) ^ 2 = x ^ 4 := by ring
+  have high' : 1 - (x ^ 2) ^ 2 ≤ ‖(ahead a b ^ (L + K)) Φ‖ ^ 2 := by rw [e2]; exact high
+  have g1 : ((K : ℝ) - 1) * (x / K) ≤ x := by
+    rw [mul_div_assoc', div_le_iff₀ K0]
+    nlinarith
+  have fits : ((K : ℝ) - 1) * (x / K) + x ≤ 1 / 2 := by linarith
+  have x2 : x ^ 2 ≤ x / 4 := by nlinarith
+  have x4 : x ^ 4 ≤ x / 64 := by nlinarith [mul_nonneg x0.le x0.le, sq_nonneg (x ^ 2)]
+  have many' : 5 * (K : ℝ) ^ 2 ≤ L * x ^ 3 := by rwa [div_le_iff₀ (by positivity)] at many
+  have g2 : (2 + x ^ 2) ^ 2 / (L * (x / K) ^ 2) ≤ x := by
+    rw [div_le_iff₀ (by positivity)]
+    have : (x : ℝ) * (L * (x / K) ^ 2) = L * x ^ 3 / K ^ 2 := by field_simp
+    rw [this, le_div_iff₀ (by positivity)]
+    have : (2 + x ^ 2) ^ 2 ≤ 5 := by nlinarith [sq_nonneg x]
+    nlinarith [sq_nonneg (K : ℝ)]
+  have g3 : (3 * (x ^ 2) ^ 2 + K / L) / x ^ 2 ≤ x := by
+    rw [div_le_iff₀ (by positivity)]
+    have : (K : ℝ) / L ≤ x ^ 3 / 5 := by
+      rw [div_le_div_iff₀ L0 (by norm_num)]
+      nlinarith
+    nlinarith [pow_pos x0 3]
+  have often := h.often (K := K) (δ := x / K) one hL hd (sq_nonneg x) x0 high'
+  set χ : Fin L → V := fun k => left a b L (mark L ^ (k : ℕ)) Φ with hχ
+  have w1 : ∀ k : Fin L, ‖mark L ^ (k : ℕ)‖ = 1 := fun k => by rw [norm_pow, mark_norm, one_pow]
+  refine ⟨fun k => if Good a b (mark L ^ (k : ℕ)) K (x / K) x (χ k) then ‖χ k‖ ^ 2 else 0, fun k => mark L ^ (k : ℕ), fun k => told (both a b (mark L ^ (k : ℕ))) (found a b L (mark L ^ (k : ℕ)) Φ) K ω, fun k => ⟨?_, w1 k⟩, ?_, ?_, fun k pk => ?_, fun B alone apart => ?_⟩
+  · dsimp only
+    split_ifs
+    · positivity
+    · exact le_rfl
+  · refine le_trans ?_ often
+    linarith
+  · refine (Finset.sum_le_sum fun k _ => ?_).trans (h.sum_le hL one)
+    split_ifs
+    · exact le_rfl
+    · positivity
+  · have g : Good a b (mark L ^ (k : ℕ)) K (x / K) x (χ k) := by
+      by_contra n
+      exact pk (if_neg n)
+    obtain ⟨law, clock, -⟩ := (h.crowd rest (w1 k) x0.le g).history (T := T) round hK fits
+    have s0 : 0 < √(K : ℝ) := Real.sqrt_pos.mpr K0
+    have small : 2 * (√(K : ℝ) * (x / K) + 2 / √K) ≤ 5 / √K := by
+      have : √(K : ℝ) * (x / K) = x / √K := by
+        rw [mul_div_assoc', div_eq_div_iff K0.ne' s0.ne', mul_right_comm, Real.mul_self_sqrt K0.le]
+        ring
+      rw [this, ← add_div, mul_div_assoc']
+      gcongr
+      linarith
+    have c : ∀ i, Clock (fun _ => both a b (mark L ^ (k : ℕ)) i) (told (both a b (mark L ^ (k : ℕ))) (found a b L (mark L ^ (k : ℕ)) Φ) K ω) T ω (5 / √K) := fun i =>
+      ⟨(clock i).one, (clock i).small, fun t t0 t1 => ((clock i).shows t t0 t1).trans small, (clock i).runs, (clock i).round⟩
+    exact ⟨law, c false, by simpa [both] using c true⟩
+  · have m := h.time (T := T) one rest round hK hL hd (sq_nonneg x) x0 fits high' alone apart
+    have e : ∀ k : Fin L, (((if Good a b (mark L ^ (k : ℕ)) K (x / K) x (χ k) then ‖χ k‖ ^ 2 else 0 : ℝ) : ℝ) : ℂ) * given T (told (both a b (mark L ^ (k : ℕ))) (found a b L (mark L ^ (k : ℕ)) Φ) K ω) 1 (fun _ => B) = if Good a b (mark L ^ (k : ℕ)) K (x / K) x (χ k) then ((‖χ k‖ ^ 2 : ℝ) : ℂ) * given T (told (both a b (mark L ^ (k : ℕ))) (found a b L (mark L ^ (k : ℕ)) Φ) K ω) 1 (fun _ => B) else 0 := fun k => by
+      split_ifs
+      · rfl
+      · rw [Complex.ofReal_zero, zero_mul]
+    rw [Finset.sum_congr rfl fun k _ => e k]
+    refine m.trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
+    linarith
+
+end time
 
 section example_
 
@@ -515,17 +665,25 @@ theorem two : Two (fun t : ℝ => Anyhow.go (Nochoice.idle (ℝ × ℝ) ℂ) (t,
     rw [Nochoice.spun_turns (angle_norm i) (angle_add i), one_mul]
     congr 1
     cases i <;> simp [angle]
-  refine ⟨?_, ?_, swap (angle_norm _) (angle_norm _), ?_, ticks false, ticks true, one_ne_zero⟩
-  · rw [Nochoice.spun_star (angle_norm _), st]
-    refine agree fun f hf => ?_
-    rw [ContinuousLinearMap.mul_apply, Nochoice.spun_as (cn _) _ hf, Nochoice.spun_as (angle_norm _) _ (held (cn _) hf)]
-    refine congrArg as (funext fun g => ?_)
-    simp only [ContinuousLinearMap.one_apply]
-    rw [smul_smul, Complex.mul_conj, Complex.normSq_eq_norm_sq, angle_norm]
-    simp
-  · exact (Nochoice.spun_small (angle_norm _) _).trans (ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by simp)
-  · rw [Nochoice.spun_star (angle_norm _), st]
-    exact swap (cn _) (angle_norm _)
+  have size : ∀ i, ‖Nochoice.spun (angle i) (1 : ℂ →L[ℂ] ℂ)‖ ≤ 1 := fun i => (Nochoice.spun_small (angle_norm _) _).trans (ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by simp)
+  refine ⟨⟨size _, size _, swap (angle_norm _) (angle_norm _), ?_⟩, ticks false, ticks true, one_ne_zero⟩
+  rw [Nochoice.spun_star (angle_norm _), st]
+  exact swap (cn _) (angle_norm _)
+
+/-- The hands of these clocks can be set back from every position. -/
+theorem two_full : Nochoice.spun (angle false) (1 : ℂ →L[ℂ] ℂ) * adjoint (Nochoice.spun (angle false) (1 : ℂ →L[ℂ] ℂ)) = 1 := by
+  have cn : ∀ (i : Bool) (g : ℝ × ℝ), ‖conj (angle i g)‖ = 1 := fun i g => by rw [RCLike.norm_conj, angle_norm]
+  have st : adjoint (1 : ℂ →L[ℂ] ℂ) = 1 := star_one _
+  have held : ∀ {q : ℝ × ℝ → ℂ}, (∀ g, ‖q g‖ = 1) → ∀ {f : ℝ × ℝ → ℂ}, Held f → Held fun g => q g • (1 : ℂ →L[ℂ] ℂ) (f g) := fun hq f hf => by
+    obtain ⟨C, hC⟩ := hf
+    exact ⟨C, fun g => by rw [norm_smul, hq, one_mul, ContinuousLinearMap.one_apply]; exact hC g⟩
+  rw [Nochoice.spun_star (angle_norm _), st]
+  refine agree fun f hf => ?_
+  rw [ContinuousLinearMap.mul_apply, Nochoice.spun_as (cn _) _ hf, Nochoice.spun_as (angle_norm _) _ (held (cn _) hf)]
+  refine congrArg as (funext fun g => ?_)
+  simp only [ContinuousLinearMap.one_apply]
+  rw [smul_smul, Complex.mul_conj, Complex.normSq_eq_norm_sq, angle_norm]
+  simp
 
 /-- The state in which the two clocks know nothing of each other. -/
 noncomputable def strange : World (ℝ × ℝ) ℂ := as fun _ => 1
@@ -561,35 +719,40 @@ end example_
 
 #print axioms turn_steps
 #print axioms geared
-#print axioms Two.back
-#print axioms Two.a_small
-#print axioms Two.a_le
-#print axioms Two.b_le
-#print axioms Two.ahead_norm
-#print axioms Two.ahead_le
-#print axioms Two.ahead_small
-#print axioms Two.reach
-#print axioms Two.com
+#print axioms Pair.back
+#print axioms Pair.a_le
+#print axioms Pair.b_le
+#print axioms Pair.ahead_le
+#print axioms Pair.ahead_small
+#print axioms ahead_norm
+#print axioms Pair.lost
+#print axioms Pair.split
+#print axioms Pair.com
 #print axioms Two.back_ticks
 #print axioms Two.steady
 #print axioms Two.steady_pow
 #print axioms Two.rest
-#print axioms Two.agrees
-#print axioms Two.average
+#print axioms Pair.agrees
 #print axioms left_sum
 #print axioms left_sq
-#print axioms Two.ahead_pow
-#print axioms Two.reach_pow
-#print axioms Two.high
-#print axioms Two.sum_le
-#print axioms Two.second_clear
-#print axioms Two.first_clear
+#print axioms left_len
+#print axioms Pair.ahead_pow
+#print axioms Pair.high
+#print axioms Pair.back_pow
+#print axioms Pair.second_high
+#print axioms Pair.first_high
+#print axioms Pair.sum_le
+#print axioms Pair.second_clear
+#print axioms Pair.first_clear
+#print axioms Pair.average
 #print axioms Two.stays
 #print axioms Two.lasting
 #print axioms Two.crowd
-#print axioms Two.often
-#print axioms Two.unseen
+#print axioms Pair.often
+#print axioms Pair.unseen
 #print axioms Two.time
+#print axioms Two.histories
 #print axioms two
+#print axioms two_full
 #print axioms strange_rest
 end Matched
