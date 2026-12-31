@@ -104,17 +104,23 @@ theorem leading_K (hf : Good f) (hg : Good g) (hd : 0 < d) (he : Leading f g d C
   unfold b K
   linear_combination (-1/2)*h4 + ((J f u+J g u)/4-1/2)*h3
 
-theorem advance (hf : Good f) (hg : Exact g) (hd : 0 < d) (he : Leading f g d C) :
-    Leading (step f) g (d+2) (-((d:ℝ)+1)*d*C/4) := by
-  obtain ⟨a,ha,ha0,he⟩ := leading_K hf hg.toGood hd he
-  let b (u : ℝ) := a u / (step f u + g u)
-  have hb : Smooth b := ha.div (hf.next.smooth.add hg.smooth)
-    (by rw [hf.next.unit,hg.unit];norm_num)
-  refine ⟨b,hb,by unfold b; rw [ha0,hf.next.unit,hg.unit]; ring,?_⟩
-  filter_upwards [hf.next.pos,hg.toGood.pos,hf.step_sq,hg.law,he] with u h1 h2 h3 h4 h5
+theorem advance_to {G : Fn} (hf : Good f) (hg : Good g) (hG : Good G)
+    (law : ∀ᶠ u in 𝓝 (0:ℝ), (G u)^2 = rad g u)
+    (hd : 0 < d) (he : Leading f g d C) :
+    Leading (step f) G (d+2) (-((d:ℝ)+1)*d*C/4) := by
+  obtain ⟨a,ha,ha0,he⟩ := leading_K hf hg hd he
+  let b (u : ℝ) := a u / (step f u + G u)
+  have hb : Smooth b := ha.div (hf.next.smooth.add hG.smooth)
+    (by rw [hf.next.unit,hG.unit];norm_num)
+  refine ⟨b,hb,by unfold b; rw [ha0,hf.next.unit,hG.unit]; ring,?_⟩
+  filter_upwards [hf.next.pos,hG.pos,hf.step_sq,law,he] with u h1 h2 h3 h4 h5
   unfold b
   rw [← mul_div_assoc,eq_div_iff (by positivity),pow_add]
   unfold rad at h3 h4
   linear_combination h3-h4 + u^2*h5
+
+theorem advance (hf : Good f) (hg : Exact g) (hd : 0 < d) (he : Leading f g d C) :
+    Leading (step f) g (d+2) (-((d:ℝ)+1)*d*C/4) :=
+  advance_to hf hg.toGood hg.toGood hg.law hd he
 
 end ModularTime.Gowdy.WKB

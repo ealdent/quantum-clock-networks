@@ -1,0 +1,69 @@
+\appendix
+\section{A direct proof from the moment equations}\label{sec:direct}
+
+The finite-iteration threshold can be proved independently of the
+existence and asymptotics of the Hankel solution. This version has
+been formalized in Lean for any family of moments satisfying
+\eqref{eq:moment}, $P>0$ and $PQ-R^2\ge1$. It makes clear why
+resonant phases cannot remove the obstruction.
+
+Put $h=1/k$, varying area $z$, $u=h/z$, $q=1+u^2/4$, and fix
+$n\ge0$. In this appendix $q$ denotes the potential factor, and
+$d=2+2n$. Apply the subtraction argument in
+Theorem~\ref{thm:threshold} to two \emph{successive} iterates.
+Start with $1-f_1=-u^2/[4(1+f_1)]$. Rationalizing with
+$f_{n+1}+f_{n+2}$ gives exactly the same recurrence for the leading
+coefficient $C_n(0)$. Thus, with $A_j=A(f_j,b_{f_j})$ indexed here by
+iteration,
+\[
+ D(A_{n+1},A_n)/h^{2d}\ \longrightarrow\
+ a_z=C_n(0)^2/z^{2d},\qquad
+ \delta=1+u^2/4+u^2 K_{f_{n+1}}-f_{n+1}^2=O(h^{d+2}).
+\]
+The second estimate follows by factoring $f_{n+2}^2-f_{n+1}^2$.
+The constant can be chosen uniformly on the closed interval between
+the two positive endpoints, where sufficiently high modes have
+$f_{n+1}\ge1/2$.
+
+Let $f=f_{n+1}$, $b=b_f$, $e=e_{A_{n+1}}(V)$ and $T=e+h^{2d}$.
+Derivatives here are with respect to $z$. Direct differentiation gives
+\[
+ hf'=-2bf,\qquad hb'=\delta+f^2-q-b^2,\qquad
+ he'=\frac{2\delta}{f}(bP-R).
+\]
+By the uncertainty inequality,
+\[
+ (bP-R)^2\le fP(e+2)-(fP)^2-1\le e+e^2/4 .
+\]
+Consequently $h^d|bP-R|\le T$ for $h\le1$. Thus $|T'|\le ChT$
+with $C$ independent of the mode and the history. By applying the
+mean-value bound at a maximum of $T$ and taking $h$ small,
+$\max T\le 2T(s)$ and
+\begin{equation}\label{eq:near}
+ |e(t)-e(s)|\le 2C|t-s|h(e(s)+h^{2d}).
+\end{equation}
+
+For $p<2d-1$, summability of $k^p h^{2d}$ and
+\eqref{eq:near} give propagation for the comparator $A_{n+1}$.
+The domain comparison in Section~\ref{sec:domains} identifies its
+class with the $A_n$ class at each endpoint.
+
+For $p\ge2d-1$, suppose the $A_n$ condition held at both endpoints.
+On a common subsequence the two nonnegative losses
+$e_{A_n}(V)/h^{2d}$ must both tend to zero. Otherwise their sum
+would eventually be bounded below by a positive constant and the
+weighted sum would dominate the harmonic series. In
+\eqref{eq:angular} take $H=A_n$, $A=A_{n+1}$ and $B=V$.
+The same inequality holds for $\det V\ge1$, since in the $H=I$
+frame this can only decrease the norm of the traceless part of $V$
+at fixed trace. Dividing by $h^{2d}$ shows that $e(z)/h^{2d}\to a_z$
+at both endpoints on this subsequence. Equation~\eqref{eq:near}
+forces $a_s=a_t$, impossible for $s\ne t$.
+
+Finally, removing the shear from both successive references only
+decreases their mutual cost \eqref{eq:gap}. Thus all prescriptions
+$(f_n,0)$ for $n\ge1$ have the same domain as $(f_1,0)$ at every
+$p<7$. Equality at $p=5$ already implies disjointness across areas
+for all larger exponents by nesting. This last argument uses the
+instantaneous threshold, also proved directly from the moment
+equations in the companion file \texttt{GowTimeLock}.

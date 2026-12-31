@@ -40,16 +40,31 @@ theorem first (u : ℝ) : iter 1 u = √(1+u^2/4) := by
   rw [iter,step,rad,K,hJ]
   simp [Euler]
 
-theorem seed (hg : Exact g) : Leading (iter 0) g 2 (-1/8) := by
-  let a (u : ℝ) := -(1/4+K g u)/(1+g u)
-  have ha : Smooth a := ((contDiffAt_const.add hg.toGood.smooth_K).neg).div
+theorem seed_to (hf : Good f) (hg : Good g)
+    (law : ∀ᶠ u in 𝓝 (0:ℝ), (g u)^2 = rad f u) : Leading (iter 0) g 2 (-1/8) := by
+  let a (u : ℝ) := -(1/4+K f u)/(1+g u)
+  have ha : Smooth a := ((contDiffAt_const.add hf.smooth_K).neg).div
     (contDiffAt_const.add hg.smooth) (by rw [hg.unit]; norm_num)
   refine ⟨a,ha,by norm_num [a,K,J,Euler,hg.unit],?_⟩
-  filter_upwards [hg.toGood.pos,hg.law] with u hp he
+  filter_upwards [hg.pos,law] with u hp he
   unfold a
   rw [iter,← mul_div_assoc,eq_div_iff (by positivity)]
   unfold rad at he
   linarith
+
+theorem seed (hg : Exact g) : Leading (iter 0) g 2 (-1/8) :=
+  seed_to hg.toGood hg.toGood hg.law
+
+/-- Successive iterates carry the same nonzero coefficient even without
+a smooth fixed point. -/
+theorem adjacent (n : ℕ) :
+    Leading (iter n) (iter (n+1)) (order n) (coeff n) := by
+  induction n with
+  | zero => exact seed_to (iter_good 0) (iter_good 1) (iter_good 0).step_sq
+  | succ n ih =>
+    rw [coeff,show order (n+1) = order n+2 by unfold order;omega]
+    exact advance_to (iter_good n) (iter_good (n+1)) (iter_good (n+2))
+      (iter_good (n+1)).step_sq (order_pos n) ih
 
 theorem leading (hg : Exact g) (n : ℕ) :
     Leading (iter n) g (order n) (coeff n) := by
