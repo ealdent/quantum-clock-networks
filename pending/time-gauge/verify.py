@@ -6409,6 +6409,13 @@ EXPECTED = {
     "gravity/SliceRodSelect.lean": 2,
     "gravity/SliceRodBoth.lean": 1,
     "gravity/SliceRod.lean": 1,
+    "gravity/SliceRodStripeBase.lean": 5,
+    "gravity/SliceRodStripeFields.lean": 4,
+    "gravity/SliceRodStripeOrigin.lean": 4,
+    "gravity/SliceRodStripeMeter.lean": 4,
+    "gravity/SliceRodStripeRate.lean": 3,
+    "gravity/SliceRodStripeSignal.lean": 4,
+    "gravity/SliceRodStripe.lean": 2,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -12693,6 +12700,13 @@ IMPORTS = {
     "gravity/SliceRodSelect.lean": ("gravity/SliceRodMeter.lean",),
     "gravity/SliceRodBoth.lean": ("gravity/SliceRodSelect.lean",),
     "gravity/SliceRod.lean": ("gravity/SliceRodLimit.lean", "gravity/SliceRodBoth.lean"),
+    "gravity/SliceRodStripeBase.lean": ("gravity/SliceRod.lean", "gravity/TorusMovingInhomogeneous.lean"),
+    "gravity/SliceRodStripeFields.lean": ("gravity/SliceRodStripeBase.lean",),
+    "gravity/SliceRodStripeOrigin.lean": ("gravity/SliceRodStripeFields.lean",),
+    "gravity/SliceRodStripeMeter.lean": ("gravity/SliceRodStripeOrigin.lean",),
+    "gravity/SliceRodStripeRate.lean": ("gravity/SliceRodStripeBase.lean",),
+    "gravity/SliceRodStripeSignal.lean": ("gravity/SliceRodStripeMeter.lean", "gravity/SliceRodStripeRate.lean"),
+    "gravity/SliceRodStripe.lean": ("gravity/SliceRodStripeSignal.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
