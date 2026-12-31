@@ -79,7 +79,11 @@ Now ask the clocks in this state whether they show the time $t$. This leaves a s
 
 > **The two ways fit together.** Take any universe with an outside time in which a law turns the hands and the clocks agree. Without the outside time it is a universe of this kind (`seen`). It does not matter much which clocks are asked (`either`).
 
-This way back needs more than the main result. The law has to turn all hands at exactly one rate, and the clocks must not disturb each other at all.
+> **Real clocks are good enough.** Let the law turn the hands only up to an error $\gamma$, and let it leave the whole unchanged only up to $\gamma$. Then the same history comes out, and it follows the law up to $2\sqrt K\,(K+1)\,\gamma$. In point 3, $\sqrt K\,(K+1)\,\gamma$ is added to $(K-1)\,\delta+\varepsilon$, and this sum must be at most $\frac12$ ([Loosely](Loosely.lean) `Loose.history`).
+
+With an error of 10 nanoseconds in 30 days for $\delta$ and $\gamma$, and with clocks that always show something, this allows ten million moments, one every quarter of a second. The history then follows the law up to 0.0015, every clock shows the time up to 0.0013 of a radian, and no chance differs by more than 0.0031 ([numerics.py](numerics.py)).
+
+This way back needs more than the main result in one point. The clocks must not disturb each other at all.
 
 ### The same with one pure state
 
@@ -101,7 +105,7 @@ Take 10 nanoseconds as the error, for 30 days. Then $\delta=2.4\cdot10^{-14}$, a
 
 More than $4\cdot10^{13}$ moments are not covered, which is one every 63 nanoseconds. If the universe moves on by one second, no chance in the state without time changes by more than one millionth. The clocks themselves show the moments up to $0.0005$ of a radian for $10^{10}$ moments, which is about 3 minutes in 30 days. This is much more than the distance of two moments, because the average of squares counts the rare readings that are far off. Point 4 is the better measure of how sharp the moments are.
 
-The script also computes three small universes: one with four noisy clocks, one with a clock whose hand is not sharp, and one with two clocks that have a lowest energy and a state that never changes. The errors stay below the bounds, and most are far below.
+The script also computes three small universes: one with four noisy clocks, one with a clock whose hand is not sharp, and one that never changes and has two clocks with a lowest energy. The errors stay below the bounds, and most are far below.
 
 ## What was needed on the way
 
@@ -156,7 +160,7 @@ So "time emerges from quantum clocks" holds for our universe in this sense: the 
 - **Quantum mechanics for everything.** One state for the whole universe, operators for the things in it, and probabilities as squares. If quantum mechanics fails for large systems, this fails with it.
 - **Equivalence and not evidence.** The unchanging description exists for every history with good clocks. So the clocks we have do not count as evidence against a time outside.
 - **The hands are given.** The theorem does not say which operator is the hand of the clock on the wall. Its question for a moment is made from the hand, so the moments are those of the clocks that one has chosen.
-- **What is put in.** The main result starts from a history with a time $t$ and leaves the time out. `Unfolds` starts from a state that never changes, but there the law is put in, and that it turns the hands. None of them says why there is a universe whose state has such clocks in it.
+- **What is put in.** The main result starts from a history with a time $t$ and leaves the time out. `Unfolds` and `Loosely` start from a state that never changes, but there the law is put in, and that it turns the hands. None of them says why there is a universe whose state has such clocks in it.
 - **A mixture.** The state without the time is a mixture. In the version with a pure state there is something in addition to the universe, and one may see in it the time that was left out.
 - **A stretch, closed to a circle.** The history from $0$ to $T$ is looked at as if its end were followed by its beginning. Near both ends point 4 is therefore only useful if the question has a similar chance at both ends, or if one takes a larger stretch and uses the middle.
 - **Number of moments.** It is limited by the clocks. One can choose fewer moments, and the state without the time is the same for each choice.
@@ -198,7 +202,8 @@ The ingredients are known. No paper was found that has the main result with its 
 |---|---|
 | [Within.lean](Within.lean) | The main result: clocks that are fixed things in the universe divide the state without time into moments, in any spacetime. Thirty-five audited declarations. |
 | [Unfolds.lean](Unfolds.lean) | The other way round: a history with a law from a state that never changes. Thirty. |
-| [Realclocks.lean](Realclocks.lean) | The same with one pure state. Forty-one. |
+| [Loosely.lean](Loosely.lean) | The same for clocks that run only nearly evenly. Eight. |
+| [Realclocks.lean](Realclocks.lean) | The main result with one pure state. Forty-one. |
 | [Peaked.lean](Peaked.lean) | How sharp a moment is. Ten. |
 | [Digital.lean](Digital.lean) | An example: digital clocks that jump and differ from each other. Thirteen. |
 | [Overall.lean](Overall.lean) | The average over all times, also where no ordinary average exists. Eighteen. |

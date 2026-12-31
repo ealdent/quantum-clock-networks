@@ -9,23 +9,27 @@ open Overall Histories OneTime Accord Instants Within ContinuousLinearMap
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] {ι : Type*} [Fintype ι]
 
-/-- **Clocks that agree in a state that never changes.** Everything is said about the one state `Φ`.
+/-- **Clocks that agree in one state.** Nothing is said about a law.
 
-* `rest`: the law `U` does nothing to the state.
-* `ticks`: the law turns the hand of each clock at the rate `ω`.
 * `separate`: the clocks do not disturb each other.
 * `agree`: any two hands do the same to the state, up to `δ`.
 * `clear`: each hand always shows something, up to rare cases. If every hand is exact, `ε = 0`. For a clock with a lowest energy, `ε ^ 2` is the chance that its energy is among the `K - 1` lowest steps. -/
-structure Crowd (U : ℝ → V ≃ₗᵢ[ℂ] V) (b : ι → V →L[ℂ] V) (Φ : V) (K : ℕ) (ω δ ε : ℝ) : Prop where
+structure Agree (b : ι → V →L[ℂ] V) (Φ : V) (K : ℕ) (δ ε : ℝ) : Prop where
   one : ‖Φ‖ = 1
-  rest : ∀ t, ∃ p : ℂ, U t Φ = p • Φ
   small : ∀ i, ‖b i‖ ≤ 1
   separate : ∀ i j, b i * b j = b j * b i
-  ticks : ∀ t i v, b i (U t v) = turn (ω * t) • U t (b i v)
-  runs : ω ≠ 0
   agree : ∀ i j, ‖b i Φ - b j Φ‖ ≤ δ
   clear : ∀ i, 1 - ε ^ 2 ≤ ‖(b i ^ (K - 1)) Φ‖ ^ 2
   pos : 0 ≤ ε
+
+/-- **Clocks that agree in a state that never changes.** Everything is said about the one state `Φ`.
+
+* `rest`: the law `U` does nothing to the state.
+* `ticks`: the law turns the hand of each clock at the rate `ω`. -/
+structure Crowd (U : ℝ → V ≃ₗᵢ[ℂ] V) (b : ι → V →L[ℂ] V) (Φ : V) (K : ℕ) (ω δ ε : ℝ) : Prop extends Agree b Φ K δ ε where
+  rest : ∀ t, ∃ p : ℂ, U t Φ = p • Φ
+  ticks : ∀ t i v, b i (U t v) = turn (ω * t) • U t (b i v)
+  runs : ω ≠ 0
 
 omit [Fintype ι] in
 /-- An operator that hardly shortens one state keeps the comparison of this state with all others. -/
@@ -77,23 +81,23 @@ theorem stride {M c : V →L[ℂ] V} (hM : ‖M‖ ≤ 1) (hc : ‖c‖ ≤ 1) (
 
 variable {U : ℝ → V ≃ₗᵢ[ℂ] V} {b : ι → V →L[ℂ] V} {Φ : V} {K : ℕ} {ω δ ε : ℝ}
 
-section crowd
-variable (h : Crowd U b Φ K ω δ ε)
+section agree
+variable (h : Agree b Φ K δ ε)
 include h
 
-theorem Crowd.mean_small : ‖mean b‖ ≤ 1 := mean_le b h.small
+theorem Agree.mean_small : ‖mean b‖ ≤ 1 := mean_le b h.small
 
-theorem Crowd.pow_le (l : ℕ) (v : V) : ‖(mean b ^ l) v‖ ≤ ‖v‖ := Foretold.pow_small (fun v => ((mean b).le_opNorm v).trans (mul_le_of_le_one_left (norm_nonneg _) h.mean_small)) l v
+theorem Agree.pow_le (l : ℕ) (v : V) : ‖(mean b ^ l) v‖ ≤ ‖v‖ := Foretold.pow_small (fun v => ((mean b).le_opNorm v).trans (mul_le_of_le_one_left (norm_nonneg _) h.mean_small)) l v
 
 omit [Fintype ι] in
-theorem Crowd.each_le (j : ι) (l : ℕ) (v : V) : ‖(b j ^ l) v‖ ≤ ‖v‖ := Foretold.pow_small (fun v => ((b j).le_opNorm v).trans (mul_le_of_le_one_left (norm_nonneg _) (h.small j))) l v
+theorem Agree.each_le (j : ι) (l : ℕ) (v : V) : ‖(b j ^ l) v‖ ≤ ‖v‖ := Foretold.pow_small (fun v => ((b j).le_opNorm v).trans (mul_le_of_le_one_left (norm_nonneg _) (h.small j))) l v
 
-theorem Crowd.mean_com (j : ι) : mean b * b j = b j * mean b := by
+theorem Agree.mean_com (j : ι) : mean b * b j = b j * mean b := by
   rw [mean, smul_mul_assoc, mul_smul_comm, Finset.sum_mul, Finset.mul_sum]
   exact congrArg _ (Finset.sum_congr rfl fun i _ => h.separate i j)
 
 /-- The average hand does what each hand does. -/
-theorem Crowd.near (j : ι) : ‖mean b Φ - b j Φ‖ ≤ δ := by
+theorem Agree.near (j : ι) : ‖mean b Φ - b j Φ‖ ≤ δ := by
   haveI : Nonempty ι := ⟨j⟩
   have n0 : (Fintype.card ι : ℂ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero (α := ι)
   have r0 : (0 : ℝ) < Fintype.card ι := by exact_mod_cast Fintype.card_pos (α := ι)
@@ -103,10 +107,10 @@ theorem Crowd.near (j : ι) : ‖mean b Φ - b j Φ‖ ≤ δ := by
   exact (norm_sum_le_of_le _ fun i _ => h.agree i j).trans_eq (by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul])
 
 omit [Fintype ι] in
-theorem Crowd.pos' [Nonempty ι] : 0 ≤ δ := (norm_nonneg _).trans (h.agree (Classical.arbitrary ι) (Classical.arbitrary ι))
+theorem Agree.pos' [Nonempty ι] : 0 ≤ δ := (norm_nonneg _).trans (h.agree (Classical.arbitrary ι) (Classical.arbitrary ι))
 
 /-- **Reading the clocks changes nothing for whoever leaves one clock alone.** `B` may be any thing, or a question about many things at once. It may also touch the clocks, all but one. Then turning the common hand by `l` steps changes what `B` shows by at most `(2 l δ + ε) ‖B‖`. -/
-theorem Crowd.leaves {j : ι} {B : V →L[ℂ] V} (apart : B * b j = b j * B) {l : ℕ} (hl : l < K) : ‖⟪(mean b ^ l) Φ, B ((mean b ^ l) Φ)⟫_ℂ - ⟪Φ, B Φ⟫_ℂ‖ ≤ (2 * (l * δ) + ε) * ‖B‖ := by
+theorem Agree.leaves {j : ι} {B : V →L[ℂ] V} (apart : B * b j = b j * B) {l : ℕ} (hl : l < K) : ‖⟪(mean b ^ l) Φ, B ((mean b ^ l) Φ)⟫_ℂ - ⟪Φ, B Φ⟫_ℂ‖ ≤ (2 * (l * δ) + ε) * ‖B‖ := by
   set x := (mean b ^ l) Φ with hx
   set y := (b j ^ l) Φ with hy
   have d : ‖x - y‖ ≤ l * δ := stride h.mean_small (h.small j) (h.mean_com j) (h.near j) l
@@ -142,7 +146,7 @@ theorem Crowd.leaves {j : ι} {B : V →L[ℂ] V} (apart : B * b j = b j * B) {l
   linarith [norm_add_le ⟪x - y, B x⟫_ℂ ⟪y, B (x - y)⟫_ℂ]
 
 /-- The same on average over the first `K` steps. -/
-theorem Crowd.level (hK : K ≠ 0) {j : ι} {B : V →L[ℂ] V} (apart : B * b j = b j * B) : ‖(K : ℂ)⁻¹ * ∑ l ∈ Finset.range K, ⟪(mean b ^ l) Φ, B ((mean b ^ l) Φ)⟫_ℂ - ⟪Φ, B Φ⟫_ℂ‖ ≤ ((K - 1) * δ + ε) * ‖B‖ := by
+theorem Agree.level (hK : K ≠ 0) {j : ι} {B : V →L[ℂ] V} (apart : B * b j = b j * B) : ‖(K : ℂ)⁻¹ * ∑ l ∈ Finset.range K, ⟪(mean b ^ l) Φ, B ((mean b ^ l) Φ)⟫_ℂ - ⟪Φ, B Φ⟫_ℂ‖ ≤ ((K - 1) * δ + ε) * ‖B‖ := by
   have k0 : (0 : ℝ) < K := by exact_mod_cast Nat.pos_of_ne_zero hK
   have c0 : (K : ℂ) ≠ 0 := by exact_mod_cast hK
   have e : (K : ℂ)⁻¹ * ∑ l ∈ Finset.range K, ⟪(mean b ^ l) Φ, B ((mean b ^ l) Φ)⟫_ℂ - ⟪Φ, B Φ⟫_ℂ = (K : ℂ)⁻¹ * ∑ l ∈ Finset.range K, (⟪(mean b ^ l) Φ, B ((mean b ^ l) Φ)⟫_ℂ - ⟪Φ, B Φ⟫_ℂ) := by
@@ -159,10 +163,53 @@ theorem Crowd.level (hK : K ≠ 0) {j : ι} {B : V →L[ℂ] V} (apart : B * b j
   ring
 
 /-- **The state is the even mixture of its moments** for whoever leaves one clock alone. No law is used here. The `K` questions "is it the moment `k`?" are asked one after the other, each in the state `Φ`, and the answers of `B` are averaged. -/
-theorem Crowd.mixture (hK : K ≠ 0) {j : ι} {B : V →L[ℂ] V} (apart : B * b j = b j * B) :
+theorem Agree.mixture (hK : K ≠ 0) {j : ι} {B : V →L[ℂ] V} (apart : B * b j = b j * B) :
     ‖(K : ℂ)⁻¹ * ∑ k : Fin K, ⟪ask (mean b) K (mark K ^ (k : ℕ)) Φ, B (ask (mean b) K (mark K ^ (k : ℕ)) Φ)⟫_ℂ - ⟪Φ, B Φ⟫_ℂ‖ ≤ ((K - 1) * δ + ε) * ‖B‖ := by
   rw [asks hK]
   exact h.level hK apart
+
+/-- **In what the question for a moment leaves, every clock shows this moment**, up to `√K δ + 2 / √K`. -/
+theorem Agree.shown {z : ℂ} (hz : ‖z‖ = 1) (i : ι) : ‖b i (ask (mean b) K z Φ) - z • ask (mean b) K z Φ‖ ≤ √K * δ + 2 / √K := by
+  have zz : z * conj z = 1 := by rw [Complex.mul_conj, Complex.normSq_eq_norm_sq, hz]; simp
+  have com : b i (ask (mean b) K z Φ) = ask (mean b) K z (b i Φ) := by
+    have c : Commute (b i) (mean b) := (h.mean_com i).symm
+    simp only [ask, ContinuousLinearMap.smul_apply, ContinuousLinearMap.sum_apply, map_smul, map_sum]
+    exact congrArg _ (Finset.sum_congr rfl fun l _ => congrArg _ (DFunLike.congr_fun (c.pow_right l).eq Φ))
+  have tel : ask (mean b) K z (mean b Φ) - z • ask (mean b) K z Φ = (((√K)⁻¹ : ℝ) : ℂ) • z • (conj z ^ K • (mean b ^ K) Φ - Φ) := by
+    have t := Finset.sum_range_sub (fun l => conj z ^ l • (mean b ^ l) Φ) K
+    simp only [pow_zero, one_smul, ContinuousLinearMap.one_apply] at t
+    simp only [ask, ContinuousLinearMap.smul_apply, ContinuousLinearMap.sum_apply]
+    rw [smul_comm z, ← smul_sub, ← t, Finset.smul_sum, Finset.smul_sum, ← Finset.sum_sub_distrib]
+    refine congrArg _ (Finset.sum_congr rfl fun l _ => ?_)
+    rw [smul_sub, smul_smul z, smul_smul z, pow_succ', ← mul_assoc, zz, one_mul, show (mean b ^ (l + 1)) Φ = (mean b ^ l) (mean b Φ) by rw [pow_succ]; rfl]
+  have sq : (√K)⁻¹ * K = √K := by
+    rcases Nat.eq_zero_or_pos K with rfl | k
+    · simp
+    · have : (0 : ℝ) < √K := Real.sqrt_pos.mpr (by exact_mod_cast k)
+      field_simp
+      rw [Real.sq_sqrt (Nat.cast_nonneg K)]
+  have p1 : ‖ask (mean b) K z (b i Φ - mean b Φ)‖ ≤ √K * δ := by
+    refine ((ask (mean b) K z).le_of_opNorm_le (ask_small h.mean_small K hz) _).trans ?_
+    rw [sq, norm_sub_rev]
+    gcongr
+    exact h.near i
+  have p2 : ‖ask (mean b) K z (mean b Φ) - z • ask (mean b) K z Φ‖ ≤ 2 / √K := by
+    rw [tel, norm_smul, norm_smul, hz, one_mul, Complex.norm_real, norm_inv, Real.norm_of_nonneg (Real.sqrt_nonneg _), div_eq_inv_mul]
+    gcongr
+    refine (norm_sub_le _ _).trans ?_
+    rw [norm_smul, norm_pow, RCLike.norm_conj, hz, one_pow, one_mul, h.one]
+    linarith [(h.pow_le K Φ).trans_eq h.one]
+  have e : b i (ask (mean b) K z Φ) - z • ask (mean b) K z Φ = ask (mean b) K z (b i Φ - mean b Φ) + (ask (mean b) K z (mean b Φ) - z • ask (mean b) K z Φ) := by
+    rw [com, map_sub]
+    abel
+  rw [e]
+  exact (norm_add_le _ _).trans (add_le_add p1 p2)
+
+end agree
+
+section crowd
+variable (h : Crowd U b Φ K ω δ ε)
+include h
 
 theorem Crowd.mean_ticks (t : ℝ) (v : V) : mean b (U t v) = turn (ω * t) • U t (mean b v) := by
   simp only [mean_apply, h.ticks, map_smul, map_sum, ← Finset.smul_sum]
@@ -219,43 +266,6 @@ theorem Crowd.weight [Nonempty ι] (hK : K ≠ 0) : |‖ask (mean b) K 1 Φ‖ ^
   calc |‖ask (mean b) K 1 Φ‖ ^ 2 - 1| = ‖((‖ask (mean b) K 1 Φ‖ ^ 2 : ℝ) : ℂ) - ((1 : ℝ) : ℂ) ^ 2‖ := by rw [r, Complex.norm_real, Real.norm_eq_abs]
     _ ≤ ((K - 1) * δ + ε) * ‖(1 : V →L[ℂ] V)‖ := m
     _ ≤ _ := mul_le_of_le_one_right nn o
-
-/-- **In what the question for a moment leaves, every clock shows this moment**, up to `√K δ + 2 / √K`. -/
-theorem Crowd.shown {z : ℂ} (hz : ‖z‖ = 1) (i : ι) : ‖b i (ask (mean b) K z Φ) - z • ask (mean b) K z Φ‖ ≤ √K * δ + 2 / √K := by
-  have zz : z * conj z = 1 := by rw [Complex.mul_conj, Complex.normSq_eq_norm_sq, hz]; simp
-  have com : b i (ask (mean b) K z Φ) = ask (mean b) K z (b i Φ) := by
-    have c : Commute (b i) (mean b) := (h.mean_com i).symm
-    simp only [ask, ContinuousLinearMap.smul_apply, ContinuousLinearMap.sum_apply, map_smul, map_sum]
-    exact congrArg _ (Finset.sum_congr rfl fun l _ => congrArg _ (DFunLike.congr_fun (c.pow_right l).eq Φ))
-  have tel : ask (mean b) K z (mean b Φ) - z • ask (mean b) K z Φ = (((√K)⁻¹ : ℝ) : ℂ) • z • (conj z ^ K • (mean b ^ K) Φ - Φ) := by
-    have t := Finset.sum_range_sub (fun l => conj z ^ l • (mean b ^ l) Φ) K
-    simp only [pow_zero, one_smul, ContinuousLinearMap.one_apply] at t
-    simp only [ask, ContinuousLinearMap.smul_apply, ContinuousLinearMap.sum_apply]
-    rw [smul_comm z, ← smul_sub, ← t, Finset.smul_sum, Finset.smul_sum, ← Finset.sum_sub_distrib]
-    refine congrArg _ (Finset.sum_congr rfl fun l _ => ?_)
-    rw [smul_sub, smul_smul z, smul_smul z, pow_succ', ← mul_assoc, zz, one_mul, show (mean b ^ (l + 1)) Φ = (mean b ^ l) (mean b Φ) by rw [pow_succ]; rfl]
-  have sq : (√K)⁻¹ * K = √K := by
-    rcases Nat.eq_zero_or_pos K with rfl | k
-    · simp
-    · have : (0 : ℝ) < √K := Real.sqrt_pos.mpr (by exact_mod_cast k)
-      field_simp
-      rw [Real.sq_sqrt (Nat.cast_nonneg K)]
-  have p1 : ‖ask (mean b) K z (b i Φ - mean b Φ)‖ ≤ √K * δ := by
-    refine ((ask (mean b) K z).le_of_opNorm_le (ask_small h.mean_small K hz) _).trans ?_
-    rw [sq, norm_sub_rev]
-    gcongr
-    exact h.near i
-  have p2 : ‖ask (mean b) K z (mean b Φ) - z • ask (mean b) K z Φ‖ ≤ 2 / √K := by
-    rw [tel, norm_smul, norm_smul, hz, one_mul, Complex.norm_real, norm_inv, Real.norm_of_nonneg (Real.sqrt_nonneg _), div_eq_inv_mul]
-    gcongr
-    refine (norm_sub_le _ _).trans ?_
-    rw [norm_smul, norm_pow, RCLike.norm_conj, hz, one_pow, one_mul, h.one]
-    linarith [(h.pow_le K Φ).trans_eq h.one]
-  have e : b i (ask (mean b) K z Φ) - z • ask (mean b) K z Φ = ask (mean b) K z (b i Φ - mean b Φ) + (ask (mean b) K z (mean b Φ) - z • ask (mean b) K z Φ) := by
-    rw [com, map_sub]
-    abel
-  rw [e]
-  exact (norm_add_le _ _).trans (add_le_add p1 p2)
 
 end crowd
 
@@ -642,21 +652,21 @@ end example_
 
 #print axioms keeps
 #print axioms stride
-#print axioms Crowd.mean_small
-#print axioms Crowd.pow_le
-#print axioms Crowd.each_le
-#print axioms Crowd.mean_com
-#print axioms Crowd.near
-#print axioms Crowd.pos'
-#print axioms Crowd.leaves
-#print axioms Crowd.level
-#print axioms Crowd.mixture
+#print axioms Agree.mean_small
+#print axioms Agree.pow_le
+#print axioms Agree.each_le
+#print axioms Agree.mean_com
+#print axioms Agree.near
+#print axioms Agree.pos'
+#print axioms Agree.leaves
+#print axioms Agree.level
+#print axioms Agree.mixture
+#print axioms Agree.shown
 #print axioms Crowd.mean_ticks
 #print axioms Crowd.phase
 #print axioms Crowd.moves
 #print axioms Crowd.alike
 #print axioms Crowd.weight
-#print axioms Crowd.shown
 #print axioms dialled
 #print axioms Crowd.history
 #print axioms Crowd.turns

@@ -4,6 +4,7 @@
 2. A universe with one fixed clock that is not sharp and something else that turns: the errors in Within.time.
 3. What the bounds give for the time scales of national laboratories.
 4. Two clocks with a lowest energy in a state that never changes, and the history that comes out: the errors in Unfolds.Crowd.history.
+5. What Loosely.Loose.history gives for the time scales of national laboratories.
 Plain Python, a few seconds.
 """
 import cmath
@@ -205,3 +206,11 @@ for levels, K, width in ((400, 4, 50), (2000, 16, 250), (6000, 48, 700)):
     assert off <= clock_bound and mixed <= 4 * fits
     # Whoever reaches both clocks: the chance of the whole state in the mixture of its moments is one over K.
     print(f"   {levels:5d}   {K:3d}   {d:.4f}   {eps:.1e}   {fits:.3f}               {off:.3f} ({clock_bound:.3f})     {mixed:.1e} ({4 * fits:.2f})      {1 / K:.3f}")
+
+print("5. The same time scales in a state that never changes, with 10 ns in 30 days for delta and gamma (Loosely.Loose.history)")
+gamma = d = TAU * 10e-9 / (30 * 86400)
+for K in (1e5, 1e6, 1e7):
+    slip = math.sqrt(K) * (K + 1) * gamma
+    fits = (K - 1) * d + slip
+    assert fits <= 0.5
+    print(f"   K = {K:.0e}: moments {30 * 86400 / K:.2g} s apart, law {2 * slip:.1e}, clocks {2 * (math.sqrt(K) * d + 2 / math.sqrt(K)):.1e} rad, chances {4 * fits:.1e}")
