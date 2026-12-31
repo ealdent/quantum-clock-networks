@@ -403,3 +403,69 @@ for t in (0, 0.4, 0.8, math.pi / 2, 2.4, math.pi):
     away = cmath.phase(d * cmath.exp(1j * FREQ * t))
     print(f"      {t:5.2f}        {s:6.3f}            {1 - math.cos(2 * t):6.3f}        {abs(d):.3f}, {cmath.phase(d) % (2 * math.pi):5.3f}                {cmath.phase(w) % (2 * math.pi):5.3f}")
     assert abs(s - 1 + math.cos(2 * t)) < 0.12 and abs(abs(d) - 1) < 0.11 and abs(away) < 0.05
+
+
+# The light moves the atom (Driven.light_moves). Each entry is (quanta in the wave k, in the wave l, in the wave c, level of the size, atom up).
+print("10. The same universe with a third wave, in a state in which the light moves the atom")
+FREQ, THIRD, PULL, MANY = 3, 4, 1.6, 400
+LOW, TERMS, SHIFTS = 2, 40, (20, 8, 8)
+reach = PULL * math.sqrt((MANY + 1) / MANY)
+angle = math.asin(2 * reach / THIRD) / 2
+OWN = FREQ + THIRD * math.cos(2 * angle)
+rest_ = 2 * LOW - FREQ * MANY - FREQ - THIRD * math.cos(angle) ** 2
+
+
+def waits(v, t, pull):
+    """The state after the time t. Only two entries at a time act on each other, so this is exact."""
+    out = {}
+    for n, r, q, m in {(n, r if up else r - 1, q, m) for (n, r, q, m, up) in v}:
+        a, b = v.get((n, r, q, m, True), 0), v.get((n, r + 1, q, m, False), 0)
+        high = 2 * n + FREQ * r + THIRD * q - 2 * m + rest_ + OWN
+        low = 2 * n + FREQ * (r + 1) + THIRD * q - 2 * m + rest_
+        g = pull * math.sqrt((r + 1) / MANY)
+        mean, half = (high + low) / 2, (high - low) / 2
+        rate = math.hypot(half, g)
+        co, si = math.cos(rate * t), -1j * (math.sin(rate * t) / rate if rate else t)
+        turn_ = cmath.exp(-1j * mean * t)
+        out[n, r, q, m, True] = turn_ * ((co + si * half) * a + si * g * b)
+        out[n, r + 1, q, m, False] = turn_ * ((co - si * half) * b + si * g * a)
+    return out
+
+
+def is_up(v):
+    """The chance to find the atom up."""
+    return math.fsum(abs(c) ** 2 for (n, r, q, m, up), c in v.items() if up)
+
+
+def square_(v):
+    """The mean of the squared size."""
+    still = math.fsum((2 * m + 1.5) * abs(c) ** 2 for (n, r, q, m, up), c in v.items())
+    return still + 2 * math.fsum((v[n, r, q, m + 1, up].conjugate() * link(m) * c).real for (n, r, q, m, up), c in v.items() if (n, r, q, m + 1, up) in v)
+
+
+whole = {}
+for i in range(TERMS):
+    for q, x, y in ((0, math.cos(angle), math.sin(angle)), (1, -math.sin(angle), math.cos(angle))):
+        whole[i, MANY, q, LOW + i, True] = x / math.sqrt(2 * TERMS)
+        whole[i, MANY + 1, q, LOW + i, False] = y / math.sqrt(2 * TERMS)
+middle = 2 * LOW + TERMS + 0.5
+for t in (0.7, 3):
+    assert max(abs(c - whole[key]) for key, c in waits(whole, t, PULL).items()) < 1e-9
+assert abs(is_up(whole) - 0.5) < 1e-12 and abs(square_(whole) - middle) < 1e-9
+print(f"   The state as a whole does not change. Its squared size is {square_(whole):.1f} = E, and the chance to find the atom up is {is_up(whole):.3f}, at all times.")
+part_ = {}
+for (n, r, q, m, up), c in whole.items():
+    for a in range(SHIFTS[0]):
+        for b in range(SHIFTS[1]):
+            for d in range(SHIFTS[2]):
+                key = n + a, r + b, q + d, m, up
+                part_[key] = part_.get(key, 0) + c * (-1) ** a / math.sqrt(math.prod(SHIFTS))
+size_ = math.fsum(abs(c) ** 2 for c in part_.values())
+part_ = {key: c / math.sqrt(size_) for key, c in part_.items()}
+print(f"   One of its histories, with sin(2 theta) = {math.sin(2 * angle):.2f}. Time is counted from the smallest size.")
+print("       time    squared size / E    1 - cos 2t    chance for up    1/2 - sin(2 theta) cos(4t) / 2    without the interaction")
+for t in (0, 0.4, 0.8, 1.2, math.pi / 2, 2.4, math.pi):
+    then = waits(part_, t, PULL)
+    s, c, plain, alone = square_(then) / middle, is_up(then), 0.5 - math.sin(2 * angle) * math.cos(THIRD * t) / 2, is_up(waits(part_, t, 0))
+    print(f"      {t:5.2f}        {s:6.3f}            {1 - math.cos(2 * t):6.3f}         {c:.3f}                  {plain:.3f}                         {alone:.3f}")
+    assert abs(s - 1 + math.cos(2 * t)) < 0.12 and abs(c - plain) < 0.08 and abs(alone - is_up(part_)) < 1e-9

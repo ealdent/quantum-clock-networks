@@ -9,7 +9,7 @@
 - **Matter in the light has a time.** Let matter and light act on each other, with the strength of real light and with an energy between them that does not depend on time. Take any state of both that never changes. In its histories the matter follows Schrödinger's equation with a moving classical wave, on average over the histories, for as long as one likes and up to an error as small as one likes, if there are enough quanta. There is an example in which an atom goes up and down for ever, although the state as a whole stands still.
 - **Where light and matter have interaction energy, matter must move.** The energy of an unchanging state tells how much happens in its histories. The only other condition is that the waves are never empty.
 - **Light acts like a force only as a moving wave.** A state can be divided in many ways. Ask that an atom beside the light keeps a state of its own in each part, as it does under an outside force. Then the wave has a sharp position in each part, and all such divisions have the same positions with the same chances. This is proved for one atom and one wave at a time, with the strength one.
-- **The size of the universe has a time as well.** Take a closed universe filled with light. Its state obeys the constraint of general relativity, so it never changes. There are solutions that are mixtures of histories in which the universe begins with a big bang, grows and shrinks again as Friedmann's equation says, and a wave of the light shows how long ago the beginning was. Such solutions are special ones. Matter can act on the light at the same time, and then light, matter and size go on in one common time. One such state is written down in full. Gravity has only the size of space here.
+- **The size of the universe has a time as well.** Take a closed universe filled with light. Its state obeys the constraint of general relativity, so it never changes. There are solutions that are mixtures of histories in which the universe begins with a big bang, grows and shrinks again as Friedmann's equation says, and a wave of the light shows how long ago the beginning was. Such solutions are special ones. Matter can act on the light at the same time, and then light, matter and size go on in one common time. One such state is written down in full. In its histories the size grows and shrinks, and the light moves an atom up and down. Gravity has only the size of space here.
 - **Counters see it.** Whoever only counts quanta, at any places and times, finds what a randomly chosen moving wave would give. One count tells where the next ones are likely. For counters like the real ones this holds for every state of light.
 - **This is the usual case.** If the energy is large, nearly all states of light that never change have enough quanta for all of this.
 
@@ -147,7 +147,7 @@ How much the size swings in the histories, and how much the matter moves, depend
 >
 > For every strength of the interaction, every $T$ and every error there are numbers $K$ and $N$ for which all of this holds up to the error, if the waves are measured in units of at least $N$ quanta.
 
-The example shows that all of this fits into one state. It does not show that the light moves the atom. Atom and wave have one frequency here, so the dipole would turn in the same way if they did nothing to each other, and the chance to find the atom up stays one half.
+The example shows that all of this fits into one state. It does not show that the light moves the atom. Atom and wave have one frequency here, so the dipole would turn in the same way if they did nothing to each other, and the chance to find the atom up stays one half. The next state is different.
 
 The script computes one of the histories directly from the law, with $K=40$ and 400 quanta as the unit. The time is counted from the smallest size, and the frequency of the atom is 3.
 
@@ -161,6 +161,31 @@ The script computes one of the histories directly from the law, with $K=40$ and 
 | 3.14 | 1 | 0.07 | 0 | 0 | 0.90, 3.13 | 3.13 |
 
 The length of the dipole is given in units of its largest value. With more terms and more quanta the numbers come as close as one likes to those of the moving wave.
+
+> **The light moves the atom, in a universe that never changes.** Take the same universe and a third wave of the light that does nothing to the atom. There are two ways in which the atom and the second wave can share a quantum and stay as they are. They have different energies, and the difference is one quantum of the third wave. The state is the sum of both ways, and in the second one the third wave has one quantum more. The size is tied to the first wave as before. The law of this universe exists, and it does the same at every time. The state obeys the constraint, so nothing in it ever changes. The mean of $a^2$ is $E$ at all times, and the chance to find the atom up is one half. But the state is a mixture of histories, and in them the following holds at every time $t$ up to $T$ ([Driven](Driven.lean) `light_moves`):
+>
+> - the three waves go on, each at its own frequency;
+> - the size grows from almost nothing and shrinks again, and it obeys Friedmann's equation as before;
+> - the atom obeys Schrödinger's equation in the moving second wave;
+> - the atom goes up and down. Let $f$ be the frequency of the third wave and $s$ the strength of the interaction in this state, in units of $f/2$. From the time 0 to the time $t$ the chance to find the atom up changes by at least $\tfrac12\lvert s\sin(ft/2)\rvert$, added up over the histories with their chances.
+>
+> All of this holds up to an error as small as one likes, if there are enough terms and enough quanta. It is the light that moves the atom: without the interaction the chance to find it up never changes, in no state at all (`left_alone`).
+
+There is such a state for every strength up to $s=1$ (`angle`). The frequency of the atom is chosen for it. It is larger than the one of the second wave by $f\sqrt{1-s^2}$.
+
+The script computes one of the histories exactly, for $s=0.8$ and a third wave with the frequency 4. The state has 40 terms, and the second wave has 400 quanta.
+
+| Time | $a^2/E$ in the whole state | $a^2/E$ in the history | $1-\cos 2t$ | Chance for "up" in the whole state | Chance for "up" in the history | The same start without the interaction |
+|---|---|---|---|---|---|---|
+| 0 | 1 | 0.07 | 0 | 0.500 | 0.150 | 0.150 |
+| 0.4 | 1 | 0.36 | 0.30 | 0.500 | 0.512 | 0.150 |
+| 0.8 | 1 | 1.03 | 1.03 | 0.500 | 0.851 | 0.150 |
+| 1.2 | 1 | 1.68 | 1.74 | 0.500 | 0.465 | 0.150 |
+| 1.57 | 1 | 1.93 | 2.00 | 0.500 | 0.150 | 0.150 |
+| 2.4 | 1 | 0.92 | 0.91 | 0.500 | 0.844 | 0.150 |
+| 3.14 | 1 | 0.07 | 0 | 0.500 | 0.150 | 0.150 |
+
+While the universe grows and shrinks once, the atom goes up and down twice. Both go on in the same time. The state as a whole does not change.
 
 > **A universe with a visible beginning is a special one.** Take $D$ different solutions of the constraint, each with definite numbers of quanta, with at least $N-1$ quanta in one wave, and with levels of the size up to $C$. All their combinations are solutions as well. Ask the wave for the time, with $N$ marks on its dial. The share of the combinations in which the mean of $a^2$ then differs by $\eta$ or more from its mean in the whole state, for any answer, is at most $N^2(4C+2)^2/((D-1)\,\eta^2)$ (`mostly_still`).
 
@@ -250,7 +275,7 @@ The condition on $\gamma$ is hard. It is the one from the section on clocks that
 - **Finitely many waves, and a bounded force.** The matter exchanges quanta with finitely many waves, one at a time. The error for matter grows with the time. With the true strength the number of quanta has to be larger if the time is longer.
 - **The strength is held fixed while the number of quanta grows.** The strength $G$ in these theorems is the one at $N$ quanta. One quantum acts with $g_1=G/\sqrt N$. So if $N$ goes up and $G$ stays, the atom gets weaker, as in the usual step from quantum light to a classical wave. For one given atom $g_1$ is fixed and $G$ grows with $\sqrt N$. Then the bounds are useful only for times that are short compared with $1/g_1$, however many quanta there are.
 - **An atom that goes up takes a quantum, and one that goes down gives one back.** The terms in which atom and wave gain together or lose together are left out in the examples with an atom. This is the usual approximation for weak light in tune with the atom, and the states that never change exactly are exact only for this law.
-- **What must move is the answer of the matter to the light.** `moves` speaks about the quantity in the interaction, for an atom its dipole. It does not say that the atom goes up and down, and the change can be a mere turning of the dipole at the frequency of the wave. The state with the swinging atom is made by hand.
+- **What must move is the answer of the matter to the light.** `moves` speaks about the quantity in the interaction, for an atom its dipole. It does not say that the atom goes up and down, and the change can be a mere turning of the dipole at the frequency of the wave. The states in which an atom goes up and down (`swings`, `light_moves`) are made by hand, and the frequencies in them are chosen to fit.
 - **The number of moments.** In the comparison of two clocks with $K$ moments in one round, everything that happens faster is lost. In `any_room` and for matter in the light there is no such limit.
 - **"Nearly all states" is a way of counting.** It says what is usual if no state with this energy is preferred. It does not say that our universe was picked in this way. The order that we see speaks against it.
 
@@ -308,6 +333,8 @@ No paper was found that says that nearly every state of one energy is a mixture 
 | [Oneatom](Oneatom.lean) | An atom with two levels beside the size, and the numbers for which all errors are small. Twenty-seven machine-checked statements |
 | [Whichwave](Whichwave.lean) | The same state, if another wave of the light is asked. Ten machine-checked statements |
 | [Alltogether](Alltogether.lean) | A closed universe with light and an atom, in one state that never changes. Eighteen machine-checked statements |
+| [Twoways](Twoways.lean) | Two ways in which atom and wave share a quantum, and a state that is the sum of both. Twenty-seven machine-checked statements |
+| [Driven](Driven.lean) | In this state the size swings, and the light moves the atom up and down. Twelve machine-checked statements |
 | [Travels](Travels.lean) | All waves compared with the lowest one, for whole multiples of one frequency. Fourteen machine-checked statements |
 | [Counted](Counted.lean) | Counting quanta makes two clocks agree. Sixty-three machine-checked statements |
 | [Countedlight](Countedlight.lean) | The same for two waves of a field. Six machine-checked statements |

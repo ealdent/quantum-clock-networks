@@ -224,7 +224,7 @@ theorem world_lives [DecidableEq κ] {T ε : ℝ} (a : ℝ) (T0 : 0 ≤ T) (e0 :
 * The state `world` has the length one, and the law does nothing to it. **It never changes.** Its size has the same mean for ever, and the dipole of the atom is zero.
 * This state is a mixture of histories (`Happens`). In them the universe grows from almost nothing and shrinks again, the light goes on, and the dipole of the atom turns with the light. The size obeys Friedmann's equation, and the atom obeys Schrödinger's equation in the moving wave. The time is the same in all of these statements.
 
-Atom and wave have one frequency here. So the dipole would turn in the same way if the two did nothing to each other. -/
+Atom and wave have one frequency here. So the dipole would turn in the same way if the two did nothing to each other. A state in which the light moves the atom is in `Driven`. -/
 theorem all_together [DecidableEq κ] {T ε : ℝ} (a : ℝ) (T0 : 0 ≤ T) (e0 : 0 < ε) : ∃ K N₀ : ℕ, K ≠ 0 ∧ ∀ (f : κ → ℝ) {k l : κ}, k ≠ l → f k = 2 → ∀ N : κ → ℕ, (∀ j, N₀ ≤ N j) → ∀ (n₀ : κ →₀ ℕ) (M : ℕ) (e : ℝ), energy f n₀ + e + f l + a * root (N l) (n₀ l + 1) = 2 * M →
     ∃ U : ℝ → Field κ (Field Unit Two) ≃ₗᵢ[ℂ] Field κ (Field Unit Two), Evolves (apart f l e) U (fun _ => touch k l a N) ∧ (∀ s t v, U (s + t) v = U s (U t v)) ∧
       (‖world k l n₀ M K‖ = 1 ∧ (∀ t, U t (world k l n₀ M K) = world k l n₀ M K) ∧ shown (square (M + K)) (world k l n₀ M K) = 2 * M + K + 1 / 2 ∧ sees (beside dipole) (world k l n₀ M K) = 0) ∧
