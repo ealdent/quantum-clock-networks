@@ -798,6 +798,15 @@ EXPECTED = {
     "light/Askedbodies.lean": 2,
     "light/Levelstime.lean": 5,
     "light/Outside.lean": 5,
+    "light/Twoweights.lean": 5,
+    "light/Cutlight.lean": 11,
+    "light/Cutstates.lean": 19,
+    "light/Truestates.lean": 4,
+    "light/Pairsums.lean": 50,
+    "light/Lightforce.lean": 20,
+    "light/Forceoften.lean": 5,
+    "light/Forcestates.lean": 19,
+    "light/Zeroenergy.lean": 10,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1491,6 +1500,15 @@ IMPORTS = {
     "light/Askedbodies.lean": ("light/Askedlevels.lean", "light/Askeach.lean"),
     "light/Levelstime.lean": ("light/Askedbodies.lean", "light/Commontime.lean"),
     "light/Outside.lean": ("light/Askedlevels.lean",),
+    "light/Twoweights.lean": ("light/Geomcount.lean",),
+    "light/Cutlight.lean": ("light/Fulllists.lean", "light/Asklight.lean"),
+    "light/Cutstates.lean": ("light/Twoweights.lean", "light/Cutlight.lean", "light/Allstrong.lean", "light/Mattermoves.lean"),
+    "light/Truestates.lean": ("light/Cutstates.lean", "light/Lightclock.lean"),
+    "light/Pairsums.lean": ("light/Asklight.lean",),
+    "light/Lightforce.lean": ("light/Pairsums.lean", "light/Lightclock.lean"),
+    "light/Forceoften.lean": ("light/Lightforce.lean",),
+    "light/Forcestates.lean": ("light/Truestates.lean", "light/Forceoften.lean", "light/Litwaves.lean"),
+    "light/Zeroenergy.lean": ("light/Forcestates.lean", "light/Strongstate.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
