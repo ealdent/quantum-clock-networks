@@ -16,4 +16,6 @@ At Jason’s request Codex also developed the [stationary clock extensions](stud
 
 Jason supplied the [later collections](studies/frontiers/README.md) from ChatGPT conversations. Codex organized them into investigations, wrote the summaries and comparisons, implemented the three-lab illustration, built the searchable links and checked the new Lean sources and calculation outputs. The original notes give the available provenance of their derivations. Automated verification and AI-assisted reconciliation leave the mathematical interpretation, physical assumptions and literature comparisons for human review.
 
+The [areal-time working draft](papers/areal-time/AUTHORSHIP.md) records Jason’s research direction and the AI-assisted derivations, proofs, manuscript and literature review separately.
+
 The manuscripts are working drafts for verification. Neither the AI assistance nor the finite checks establish priority or independent peer review.

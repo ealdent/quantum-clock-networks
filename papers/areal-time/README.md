@@ -1,0 +1,42 @@
+# Reading areal time from an unknown quantum state in polarized Gowdy cosmology
+
+[Working PDF](paper/areal-time.pdf) · [LaTeX](paper/areal-time.tex) · [Literature comparison](../../studies/emergence-research/AREA-LITERATURE.md) · [Contributions](AUTHORSHIP.md)
+
+This draft follows the [instantaneous oscillator study](../../studies/emergence-research/AREA-PHASE.md). It asks when an observer can recover the area label of a slice of the reduced polarized vacuum Gowdy model. The reduction already uses area as time. The argument does not construct time in the unreduced theory.
+
+The preparation condition weights the occupation of harmonic $j$ by $j^p$. There are two different thresholds.
+
+* **Can one read the label?** Raw momentum with reciprocal gains needs $p\ge1$, relative position powers need $p\ge3$, and an unknown common shift with independent reciprocal gains generally needs $p\ge5$. Section 11 gives the qualifications and the exact loss of identification for an allowed half shift in the instantaneous convention.
+* **Does the condition allow a whole history?** For the instantaneous vacuum this holds below $5$. For full WKB iteration $n\ge1$ it holds below $4n+3$. At and above the threshold, finite occupation at two distinct areas is impossible for that reference. The exact transported reference has no finite upper threshold.
+
+Sections 7–11 give numerical-budget bounds and many-preparation limits. Section 12 counts the increase in the scaled field Hamiltonian from balanced dilation measurements on independent preparations. For bandwidth and copy count tending to infinity and a sufficient occupation weight, consistency requires and suffices that $\min(R,m)\mathcal B$ diverge. Here $R$ counts coherent interactions per independently initialized meter, $m$ counts copies, and $\mathcal B$ bounds the total expected field energy added. The result excludes apparatus costs.
+
+## Checking the draft
+
+Run from the repository root. The Lean check uses Lean 4.24.0 and the pinned Mathlib environment of [cycle-obstruction](../cycle-obstruction/formal/). It builds the local sources afresh in a temporary tree, including the required Gowdy dependencies. It audits axioms and replays the logical declarations. Use one build at a time.
+
+```sh
+python3 -B papers/areal-time/checks/check.py --jobs 3
+```
+
+The [theorem inventory](checks/lean.tsv) gives statements, source locations, dependencies and axioms. [Replay data](checks/replay.json) includes source hashes. These scripts live under `checks/` so the repository's older release runner does not mistake the draft verifier for an archived numerical example. The default command compares both files. Use `--write` only to record a reviewed change. These checks cover this draft and its imports.
+
+| Part | Formal entry points under [ModularTime](formal/ModularTime/) | Boundary |
+| --- | --- | --- |
+| Preparation | AreaGeometry, AreaAmbiguity, AreaDynamics, AreaBare | The direct WKB proof takes physical moment equations as input. |
+| Sampling | AreaDesign, AreaUpper, AreaConverse, AreaAdaptive | Assumes the indicated Born probabilities, projection bounds and purified updates. |
+| Calibration and radius | AreaMask, AreaReadout, AreaDiameter, AreaClip | Includes scalar minimization, uncertainty and compactness steps. |
+| Momentum | AreaEnergy, AreaConvention, AreaOrbit, AreaFusion | Includes propagation, the observation bound as a hypothesis, cross moments and inverse stability. |
+| Disturbance | AreaHeating, AreaCharge, AreaHeatPair, AreaAlignment, AreaMeterBound, AreaCoherence, AreaReplace, AreaPointer, AreaMedian | Covers the energy identity, allocation, individual comparison and grouping bounds, replacement inequalities and product-law median. |
+
+The Hilbert-space realization, special-function identities, measurement implementations and parts of the minimax proofs remain arguments in the text. In particular, the adaptive stopping and assembly of the finite-coherence bound need human mathematical review.
+
+The numerical checks use Python 3.12, NumPy 2.3.5 and mpmath 1.3.0. They use synthetic data only. Build the paper with Tectonic.
+
+```sh
+for name in design vacua calibration diameter momentum disturbance
+do
+  python3 -B -Werror "papers/areal-time/checks/$name.py" || exit 1
+done
+tectonic papers/areal-time/paper/areal-time.tex
+```

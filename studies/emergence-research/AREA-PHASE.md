@@ -1,5 +1,7 @@
 # The exact $[3, 5)$ regularity window and minimax area resolution in quantum Gowdy gravity
 
+> The [areal-time working draft](../../papers/areal-time/README.md) resolves the first-order propagation question below and extends the measurement analysis to uncertain calibration and finite samples. This note records the earlier instantaneous result.
+
 **Both endpoints of the instantaneous-oscillator regularity window in polarized vacuum $T^3$ Gowdy gravity are sharp.** [AREA.md](AREA.md) established that area inference from the fixed binary cosine test succeeds if and only if the weighted excitation sum $\sum_{k\ge1}k^p e_k(t)$ converges with $p\ge3$, while noting that propagation held below $p=5$ and leaving the finite-budget statistical problem open.
 
 Here we close **both** halves of the phase diagram:
