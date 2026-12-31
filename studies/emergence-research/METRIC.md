@@ -90,5 +90,6 @@ The later snapshot `693bfd51` on `research/quantum-gravity` includes `pending/ti
 * The Fourier estimate is in [GowPulse](ModularTime/GowPulse.lean) and [GowPulseError](ModularTime/GowPulseError.lean).
 * The uniform transfer and cusp bounds are in [Carrier](verification/GowdyCarrier.lean.in), [Frozen](verification/GowdyFrozen.lean.in) and [Cusp](verification/GowdyCusp.lean.in).
 * The physical operator comparison and inverse are in [Truncated](verification/GowdyTruncated.lean.in), [MetricBand](verification/GowdyMetricBand.lean.in), [MetricLimit](verification/GowdyMetricLimit.lean.in) and [Lapse](verification/GowdyLapse.lean.in). See `physical_cusp`, `physical_rate`, `unknown_lapse` and `unique_area`.
+* Standalone Lean formalizations of the adjacent $\pm(2\ln 2)/\pi$ commutator limit, non-echo vanishing for all $h\notin\pi\mathbb Z$, equal-width $\pi$-echo area recovery $t=m\pi\rho_m/(1-\rho_m)$, and phase-factored perturbed-sequence transfer from item 3 above (together with the self-matching coherence diagnostic and $r\ge2$ Hilbert kernel) are in [METRIC-ARROW.md](METRIC-ARROW.md) ([GowKernelSum](ModularTime/GowKernelSum.lean) and [GowArrow](ModularTime/GowArrow.lean)).
 
 [Verification scope](VERIFICATION.md) · [Overview](README.md)
