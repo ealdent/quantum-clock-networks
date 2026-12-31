@@ -1,0 +1,355 @@
+\section{Can the field disturbance tend to zero?}\label{sec:backaction}
+
+The number of preparations does not specify the energy added to the
+field by the reading. In the following experiment it matters whether
+one meter can interact coherently with several preparations. We count
+the change in the scaled field Hamiltonian. Preparation of the meter,
+its coherence time and the energetic cost of providing the interaction
+are outside this account.
+
+Coupling a pointer weakly to a sum of observables on an ensemble
+is a familiar idea \cite[Eq.~(2.8) and discussion]{TA}. Poulin
+\cite{Poulin} bounds disturbance for coarse macroscopic measurements.
+Chen and Yang \cite{CY} include preparation and control in an energy
+budget for metrology. Here we ask about a specific field Hamiltonian,
+unknown excitations and a limit on the number of coherent interactions.
+
+\subsection{A meter with finite memory}
+
+Use independent preparations, arbitrary reciprocal gains, and either the
+raw momentum ($\nu=1$) or the unknown shift with $\mu_->0$ or $\kappa=1$
+($\nu=3$). Put
+\[
+ D=\tfrac12\sum_{h=c,s}(X'_hY'_h+Y'_hX'_h),\qquad
+ U_{\exp s}=\exp(i s D).
+\]
+Here $D$ denotes the dilation generator on one doublet. It is independent
+of reciprocal gain. Each accessed doublet undergoes a single controlled
+dilation $\exp(i S\otimes D)$ and is then discarded. A control $S$ is
+a self-adjoint observable of the meter, with a symmetric spectral
+distribution at the interaction, conditional on the classical history.
+A two-path example uses $S=\pm(\log 2)/2$ with equal probabilities.
+It gives \eqref{eq:dil}, since only the relative dilation enters the
+interference. In this section the reader is restricted to this form
+of coupling to the field.
+
+A block begins with a fresh meter, independent of the retained
+quantum memory given the classical record. The meter can carry quantum
+information through at most $R$ successive interactions. Inside the
+block allow arbitrary meter operations and classical adaptive requests.
+At the end, the outgoing registers may be stored or processed jointly
+with earlier ones. During a block the earlier registers are inaccessible.
+We can choose each new block on the basis of the classical history.
+Take $1\le R\le 2mB$, with at most $m$ uses per harmonic and
+$2mB$ uses overall. Every address is used at most once. At $R=1$
+all incoming meters are fresh. At $R=2mB$ the entire reader can be
+coherent. We allow continuous meter spectra.
+
+For every allowed input, the expected increase in the sum of the
+instantaneous field Hamiltonians across the measured band and all
+copies must be at most $\mathcal B>0$. We average over outcomes and
+random schedules. There are no later operations on discarded fields.
+
+For a fresh doublet independent of the meter, put
+$\beta=\mu v/j$, $\widetilde Y=Y-\beta X$,
+$\widetilde Q=Q-2\beta R+\beta^2 P$. The two squared quadratures
+$X^2,\widetilde Y^2$ acquire reciprocal multipliers $\exp(\mp 2s)$
+and the symmetrized cross term is unchanged. Thus the increase is
+\begin{equation}\label{eq:heating}
+ j\,\mathbb E\sinh^2 S\,\big[\widetilde Q+(r_j^2+\beta^2)P\big]
+ \ \ge\ 2j\,\mathbb E\sinh^2 S.
+\end{equation}
+Use $P\widetilde Q\ge1$ and $r_j\ge1$. The bracket is also at most
+$C(2+e_j)$ by \eqref{eq:excess} and uniform bounds on the reference
+parameters and their inverse precisions.
+We need independence in \eqref{eq:heating} only on the product inputs
+in the converse. In the attaining protocol the controls are fixed
+multiples of independent pointer momenta, one per block.
+Their joint spectral probabilities with any unused doublet are
+unchanged by the earlier controlled dilations after discarding
+the used doublets. Indeed each spectral sector acts unitarily on
+the used subsystems alone. This gives the identity for the upper
+bound even for entangled harmonics.
+
+\begin{theorem}[Energy added by the meter]\label{thm:heating}
+Let $p\ge0$, $0\le E\le E_0<\infty$ and take sufficiently large $N$.
+Write $c_j=j^{-\nu}$, $d_j=E j^{-p}$, $h_j=1+j/\mathcal B$. Define
+\begin{equation}\label{eq:heatdesign}
+ J=\max_{\substack{0\le n_j\le m,\ \sum n_j\le 2mB\\
+                 \sum j n_j/h_j\le R\mathcal B}}
+       \sum_{j\le N}\frac{n_jc_j^2}{h_j+d_j n_j}.
+\end{equation}
+The minimax root mean squared error for $v$ is of order
+$\min\{H-l,J^{-1/2}\}$. Constants may also depend on $E_0$ but
+are uniform in $m,N,B,R,\mathcal B$.
+
+In particular, at $p\ge 2\nu-1$ as $N,m\to\infty$, consistency
+is equivalent to $\min(R,m)\mathcal B\to\infty$. With fresh
+meters the total field energy allowance must diverge. A sufficiently
+long coherent block permits it to tend to zero.
+\end{theorem}
+
+\begin{proof}
+Fix a maximizing allocation $n$ and set
+$q_j=c_j/(h_j+d_jn_j)$, $w_j=n_jq_j$.
+The analogues of \eqref{eq:balance} and \eqref{eq:dual} are
+\begin{equation}\label{eq:heatdual}
+ \sum w_j c_j=J,\quad c_j=d_j w_j+h_j q_j,\quad
+ \sum d_jw_j^2+\sum z_j h_j q_j^2\le J
+\end{equation}
+for every feasible $z$, with equality at $n$. The last assertion follows
+again by differentiating along the feasible segment.
+
+\paragraph{Lower bounds.}
+Choose two nearby parameters as in Theorem~\ref{thm:two},
+matching $M$ in the unknown-shift case, at distance
+$\Delta=\varepsilon\min\{H-l,1/\sqrt J\}$. Then
+$|\chi_{j,1}-\chi_{j,0}|\le C\Delta c_j$.
+Use reciprocal scales to set the observed reference precisions to one.
+Leave the first reference unchanged and change the cross parameter of
+the second to
+\[
+ \chi'_j=\chi_{j,0}+
+  (\chi_{j,1}-\chi_{j,0})\,\frac{h_j}{h_j+d_j n_j}.
+\]
+Its weighted cost is at most $C^2\Delta^2 E\sum d_jw_j^2\le E$
+for small $\varepsilon$. The remaining differences
+$\gamma_j=|\chi'_j-\chi_{j,0}|$ satisfy
+$\gamma_j\le C\Delta h_j q_j$. These are physical product alternatives.
+
+To compare their meter outputs, write
+$\psi_a(x)=\pi^{-1/2}\exp[-(1+ia)|x|^2/2]$.
+For $a,b$ in a compact interval there is a unitary $W$ on the
+discarded doublet mapping $\psi_b$ to $\psi_a$ with
+$\|W-I\|\le C|a-b|$. Indeed in their two-dimensional span, if
+$\psi_a=c\psi_b+d e$ for an orthogonal unit vector $e$ and $d\ge0$,
+use the matrix with columns $(c,d)$ and $(-d,\bar c)$.
+The collinear case needs only a phase. For every real $s$,
+\begin{equation}\label{eq:align}
+ \|W U_{\exp s}\psi_b-U_{\exp s}\psi_a\|
+ \le C |a-b|\min(1,|s|).
+\end{equation}
+Subtract the equality at $s=0$. The difference is
+$(W-I)(U_{\exp s}-I)\psi_b+
+(U_{\exp s}-I)(\psi_b-\psi_a)$.
+Use $\|(U_{\exp s}-I)\phi\|\le\min(2\|\phi\|,|s|\|D\phi\|)$
+and the bounded norms of $\psi_a,\partial_a\psi_a$ and their
+images under $D$. These bounds follow directly from the Gaussian.
+
+The rest of the lower bound explains the factor $R$. It is useful
+to interpret $z_j=n_j/h_j$ as an effective count. If
+\begin{equation}\label{eq:effective}
+ 0\le z_j\le m,\qquad \sum z_j\le2mB,\qquad
+ jz_j\le m\mathcal B,\qquad \sum jz_j\le R\mathcal B ,
+\end{equation}
+then $h_jz_j/2$ is feasible in \eqref{eq:heatdesign} because
+$R\le2mB$. By \eqref{eq:heatdual} and the bound on $\gamma_j$,
+\begin{equation}\label{eq:effgap}
+ \sum z_j\gamma_j^2\le C\Delta^2J .
+\end{equation}
+
+Purify the protocol as in Lemma~\ref{lem:adaptive}. For the comparison
+only, stop before a block if the probabilities of the classical
+history under the two hypotheses differ by a factor greater than
+four, retaining that history. For continuous records use densities
+with respect to the sum of the two laws. This ensures that a charge
+conditional on the history can be averaged against either incoming
+probability at a cost of at most a factor four. Denote the averages
+over the two hypotheses of the expected visits and of the expected
+heating at $j$ before stopping by $a_j$ and $e'_j$.
+Then $\sum e'_j\le\mathcal B$ since each conditional heating term is
+nonnegative on these product alternatives. Put
+\[
+ u_j=\min(a_j,R e'_j/j),\qquad
+ z_j=\min(u_j,m\mathcal B/j).
+\]
+These $z$ satisfy \eqref{eq:effective}.
+
+Within a block started at a given history compare the two normalized
+meter purifications. They start equal. For each request use one of
+three comparisons, keeping all classical histories orthogonal.
+\begin{enumerate}
+\item If $z_j=u_j=a_j$, append the field vectors with nonnegative
+overlap before the common controlled operation. As in
+Lemma~\ref{lem:adaptive} the squared distance increases by at most
+$C\gamma_j^2$ times the sum of the two request probabilities.
+\item If $z_j=u_j<a_j$, apply $W$ on the discarded field in the
+second alternative. For incoming vectors $x,y$ in this sector, the
+outgoing distance is at most
+$\|x-y\|+C\gamma_j\|(\sinh S)x\|$ by \eqref{eq:align} and the
+triangle inequality. Squaring multiplies the old squared distance by
+at most $1+1/R$ and adds at most
+$C R\gamma_j^2\|(\sinh S)x\|^2$.
+\item If $z_j<u_j$, use the same $W$ but bound the change of the
+inner product directly. The cross operator of the two isometries
+acts by multiplication in the spectral representation of $S$.
+By \eqref{eq:align} its multiplier differs from one by at most
+$C\gamma_j|\sinh S|$. The increase in squared distance is therefore
+at most $C\gamma_j\|(\sinh S)x\|\,\|y\|$.
+\end{enumerate}
+Summing sectors and iterating within the block costs a factor at most
+$(1+1/R)^R\le \exp(1)$. Between blocks there is no such factor.
+Indeed choose the overall phases of the normalized block outputs to
+give nonnegative overlap. They tensor with the incoming retained
+registers conditional on this classical record. The increase in
+squared distance is at most the block squared distance times the
+geometric mean of the two record probabilities, by expanding the
+inner product. The stopping rule bounds this weight by twice either
+probability. Common processing preserves purified distances.
+
+Consequently the first two cases together cost at most
+$C\sum z_j\gamma_j^2$ by \eqref{eq:heating}. For the third apply
+Cauchy--Schwarz over histories and interactions to obtain a cost
+at most
+\[
+ C\sqrt{\mathcal B\sum_{z_j<u_j}a_j\gamma_j^2/j}
+ \le C\sqrt{\sum z_j\gamma_j^2},
+\]
+since $a_j\le m$. Thus the stopped squared distance is at most
+$C(\Delta^2J+\Delta\sqrt J)$ by \eqref{eq:effgap}.
+The stopping probability under either label is at most four times
+this squared distance. On each stopped record the difference of
+the two vector norms is at least half the larger norm. Their
+orthogonal squared distances add. The original testing probabilities
+differ from the stopped ones by at most the corresponding stopping
+probability. Choosing $\varepsilon$ sufficiently small now gives a
+constant testing obstruction as in Lemma~\ref{lem:adaptive}.
+
+\paragraph{Upper bound.}
+We will estimate a weighted sum of the generators themselves.
+For one doublet $\langle D\rangle_{\rm ref}=-\chi_j$.
+The reference response now uses $F_j=j\chi_j$ in the construction
+of \eqref{eq:triangular}, omitting $9M^3/25$. The same inverse
+bounds apply. Work on sufficiently high, disjoint blocks as before,
+with one index or a pair in each block. The target is the scalar
+or vector response averaged with weights $w_jc_j/J$.
+Each unnormalized coordinate is a linear combination of reference
+generator means with coefficients bounded by $C w_j$ per block.
+
+We need the following moment estimate for commuting generators $D_i$
+on distinct doublets, indexed also by preparation. For real coefficients
+$\alpha_i$ and any allowed joint input,
+\begin{equation}\label{eq:weakmoment}
+ \mathbb E\left|\sum_i\alpha_i(D_i-\langle D_i\rangle_{\rm ref})\right|
+ \le C\left[\sqrt{\sum_i\alpha_i^2}+
+             \sum_i|\alpha_i|(\sqrt{e_i}+e_i)\right].
+\end{equation}
+Here the expectation denotes the joint spectral law. A second moment
+of $D_i$ in the unknown state need not exist.
+For a proof first use the product reference, where the variances
+are uniformly bounded. Replace one marginal at a time by its reference
+in product with the remaining state. The change in expectation of the
+absolute value at step $i$ is bounded by
+$C|\alpha_i|(\sqrt{e_i}+e_i)$, as follows.
+
+In the reference oscillator basis $D_i$ is quadratic with uniformly
+bounded coefficients. If $N_i$ is the doublet number, then
+$\|D_i\phi\|\le C\|(N_i+1)\phi\|$ by the ladder coefficients,
+first on finite particle vectors and then by closure. Consequently
+$|D_i|\le C(N_i+1)$ in form order. To see the last implication,
+take square roots of the positive form inequality for $D_i^2$.
+The inverse of a positive operator plus $t>0$ reverses form order
+by the variational formula for its quadratic form, and
+$\sqrt{x}=\pi^{-1}\int_0^\infty x(x+t)^{-1}t^{-1/2}\,dt$.
+Subtract from the absolute value function its value at $D_i=0$.
+The resulting operator $T$ satisfies $|T|\le|\alpha_i||D_i|$ and
+$\|T P_i\|\le C|\alpha_i|$ for the local reference projection $P_i$.
+The $P_i,P_i$ block agrees with reference replacement on that block.
+The two cross terms cost at most $2C|\alpha_i|\|Q_i\psi\|$ with
+$Q_i=I-P_i$, and the $Q_i,Q_i$ block costs at most
+$C|\alpha_i|\langle Q_i(N_i+1)Q_i\rangle$ plus the reference
+replacement on this weight. The latter total is $O(|\alpha_i| e_i)$
+since $\langle N_i\rangle=e_i/2$. This proves \eqref{eq:weakmoment}.
+
+Use disjoint groups of copies for three repetitions per coordinate.
+Divide the copies and allowance among the repetitions and coordinates.
+Group the design on high odd pairs as in Section~\ref{sec:two}.
+Both $h_j$ and $j/h_j$ change by bounded factors when the frequency
+and allowance change by bounded factors. Dividing the grouped counts
+by a fixed constant enforces all constraints, retaining a constant
+fraction of $J$. Below use $J,n,q,h,\mathcal B$ for this restricted
+experiment. For bounded $m$ the constant estimate suffices
+since $J\le m\sum j^{-2\nu}$. In one group of size $m'$ select
+blocks by the independent slots of Section~\ref{sec:stats}.
+Each selection contributes $q_j$ times the linear combination for
+that block, with bounded multipliers. Combine repeated selections
+in one coefficient per doublet $\alpha_i$. If $a_{ij}$ is the number
+of times block $j$ is selected in copy $i$, then
+$\sum_i\mathbb E a_{ij}=n_j$ and
+$\sum_i\mathbb E a_{ij}^2\le n_j+n_j^2/m'\le2n_j$.
+Consequently
+\[
+ \mathbb E\sum_i(1+j_i/\mathcal B)\alpha_i^2\le C J ,
+\]
+where $j_i$ here is the frequency of an individual doublet.
+The random sum of reference means has standard deviation at most
+$C\sqrt J$ by independence of the slots. In \eqref{eq:weakmoment}
+the expected second term is at most $C\sqrt J$ by
+$e_i\le E_0$, weighted Cauchy--Schwarz and
+$\sum d_j w_j^2\le J$. Within a pair both frequencies are at least
+the block index.
+
+To enforce the coherence limit, order the nonzero coefficients by
+decreasing $b_i=\sqrt{j_i}|\alpha_i|$ and split them into groups $G$
+of size $R$, with possibly one shorter last group. Write
+$L_G=\sum_{i\in G}b_i^2$, $S_*=\sum_G\sqrt{L_G}$.
+Each entry after the first group is at most the mean of the preceding
+full group. Hence
+\[
+ S_*\le\sqrt{\sum b_i^2}+R^{-1/2}\sum b_i,\qquad
+ \mathbb E S_*^2\le C\mathcal B J .
+\]
+Indeed the first squared term has the required bound by the preceding
+display. The sum of the $b_i$ is bounded by a sum of independent
+slot contributions $C\sqrt j q_j$. Their summed second moments are
+$O(\sum j n_jq_j^2)=O(\mathcal B J)$, and
+\[
+ \left(\sum\sqrt j\, n_jq_j\right)^2
+ \le \left(\sum jn_j/h_j\right)\left(\sum n_jh_jq_j^2\right)
+ \le R\mathcal B J .
+\]
+
+Give group $G$ the allowance $\mathcal B_G=\mathcal B\sqrt{L_G}/S_*$
+using the budget of this repetition. With no selections return zero.
+Use an independent pointer per group with even smooth normalized
+wavefunction supported in $[-1,1]$ in its momentum $P_G$.
+Couple it to each doublet in the group by $S_i=\lambda_G\alpha_i P_G$,
+where
+\[
+ \lambda_G^{-2}=C_*\sum_{i\in G}(1+j_i/\mathcal B_G)\alpha_i^2 .
+\]
+Then $|\lambda_G\alpha_i|\le1$. By \eqref{eq:heating} and
+$\sinh^2 s\le C s^2$ for $|s|\le1$ a sufficiently large $C_*$
+enforces each allowance. Defer readout until all interactions are complete.
+Read each conjugate position, divide by
+$-\lambda_G$ and add. Conditioning on the commuting spectral values
+translates the pointers. The result is the spectral sum
+$\sum_i\alpha_iD_i$ plus independent centered pointer noises, of
+combined conditional variance
+\[
+ O\left(\sum_G\lambda_G^{-2}\right)
+ =O\left(\sum_i\alpha_i^2+S_*^2/\mathcal B\right).
+\]
+Averaging gives $O(J)$. After division by $J$, each coordinate
+therefore has mean absolute error at most $C/\sqrt J$.
+The squared error of the median of three is bounded by the sum
+of the three pairwise products of absolute errors, since at least
+two errors are as large in magnitude. Independence across repetitions
+gives a mean squared error of order at most $1/J$.
+Fit the averaged reference response as in Theorem~\ref{thm:two}.
+
+Finally, $n_j/h_j$ satisfies \eqref{eq:effective}, so
+$J\le R\mathcal B$ and $J\le m\mathcal B\sum j^{-2\nu-1}$.
+Conversely if both products diverge, take equal effective counts
+on any fixed band. These counts can diverge under all four constraints
+in \eqref{eq:effective} since $m\to\infty$. Realize half these counts
+as above, then enlarge the band. For $E>0$ use
+$\sum j^{p-2\nu}=\infty$. At $E=0$ one high block suffices.
+\end{proof}
+
+The saving comes from coupling each pointer to a weighted sum.
+The displacements add before the pointer is read while the field
+energy increments are quadratic in the individual couplings.
+This conclusion is specific to the allowed interactions, discarding
+the measured field and availability of independent preparations.
+It is not a universal lower bound for measuring a gravitational field.
