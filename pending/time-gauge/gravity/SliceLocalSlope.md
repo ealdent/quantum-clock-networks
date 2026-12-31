@@ -111,3 +111,8 @@ used.
   no sufficiency theorem for arbitrary variable projections. It leaves
   coincident metric and orientation, smaller domains, modified principal
   actions and higher-jet weight dependence open.
+
+The [first-order extension](SliceLocalTilt.md) identifies the missing
+condition for the centered tests with self-adjoint weights. It treats
+the case where the two normals agree separately. The bracket on general
+sections still requires further analysis.

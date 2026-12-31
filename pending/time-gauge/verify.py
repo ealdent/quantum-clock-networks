@@ -5807,6 +5807,13 @@ EXPECTED = {
     "gravity/SliceLinearSharpLower.lean": 2,
     "gravity/SliceLinearSharpRate.lean": 3,
     "gravity/SliceLinearSharp.lean": 2,
+    "gravity/SliceLocalTiltBase.lean": 2,
+    "gravity/SliceLocalTiltDerivative.lean": 2,
+    "gravity/SliceLocalTiltDefect.lean": 3,
+    "gravity/SliceLocalTiltProjector.lean": 3,
+    "gravity/SliceLocalTiltRigidity.lean": 3,
+    "gravity/SliceLocalTiltEqual.lean": 2,
+    "gravity/SliceLocalTilt.lean": 3,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -11493,6 +11500,13 @@ IMPORTS = {
     "gravity/SliceLinearSharpLower.lean": ("gravity/SliceLinearSharpTests.lean",),
     "gravity/SliceLinearSharpRate.lean": ("gravity/SliceLinearSharpLower.lean",),
     "gravity/SliceLinearSharp.lean": ("gravity/SliceLinearSharpRate.lean", "gravity/SliceLinearRepair.lean"),
+    "gravity/SliceLocalTiltBase.lean": ("gravity/SliceLocalSlopeAutoOrientation.lean",),
+    "gravity/SliceLocalTiltDerivative.lean": ("gravity/SliceLocalTiltBase.lean",),
+    "gravity/SliceLocalTiltDefect.lean": ("gravity/SliceLocalTiltDerivative.lean",),
+    "gravity/SliceLocalTiltProjector.lean": ("gravity/SliceLocalTiltBase.lean",),
+    "gravity/SliceLocalTiltRigidity.lean": ("gravity/SliceLocalTiltDefect.lean", "gravity/SliceLocalTiltProjector.lean", "gravity/SliceConeRead.lean"),
+    "gravity/SliceLocalTiltEqual.lean": ("gravity/SliceLocalTiltRigidity.lean",),
+    "gravity/SliceLocalTilt.lean": ("gravity/SliceLocalTiltEqual.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
