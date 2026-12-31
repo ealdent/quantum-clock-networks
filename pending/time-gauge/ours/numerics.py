@@ -3,6 +3,7 @@
 1. A small universe with noisy clocks: the errors in Realclocks.time, computed and compared with the bounds.
 2. A universe with one fixed clock that is not sharp and something else that turns: the errors in Within.time.
 3. What the bounds give for the time scales of national laboratories.
+4. Two clocks with a lowest energy in a state that never changes, and the history that comes out: the errors in Unfolds.Crowd.history.
 Plain Python, a few seconds.
 """
 import cmath
@@ -160,3 +161,47 @@ for K, reach in ((1e6, 3600.0), (1e8, 60.0), (1e10, 1.0), (1e11, 0.1)):
     r = 2 * math.sin(math.pi * reach / T)
     print(f"   K = {K:.0e}: moments {T / K:.2g} s apart, clocks {(2 * K - 1) * d + 2 / math.sqrt(K):.1e} rad, chances up to {3 * (K - 1) * d + 16 / (K * r):.1e} plus their change within {reach:g} s")
 print(f"   If the universe moves on by one second, no chance changes by more than {2 / T:.0e}.")
+
+print("4. No history given: two clocks with a lowest energy in a state that never changes (Unfolds.Crowd.history)")
+print("   levels   K   delta    eps      (K-1) delta + eps   clock (bound)     mixture (bound)     chance of the whole state")
+# A state of total energy E is a list a with a[m] in front of |m> |E - m>. Each hand lowers the energy of its clock by one step.
+for levels, K, width in ((400, 4, 50), (2000, 16, 250), (6000, 48, 700)):
+    top = levels - 1
+    a = [math.exp(-(((m - top / 2) / width) ** 2) / 4) for m in range(levels)]
+    size = math.sqrt(sum(x * x for x in a))
+    start = [x / size for x in a]
+
+    def first(a):
+        return a[1:] + [0.0]
+
+    def second(a, total):
+        return [x if total - m >= 1 else 0.0 for m, x in enumerate(a)]
+
+    d = math.sqrt(sum((x - y) ** 2 for x, y in zip(first(start), second(start, top))))
+    eps = 0.0
+    for hand in (0, 1):
+        a = start
+        for l in range(K - 1):
+            a = first(a) if hand == 0 else second(a, top - l)
+        eps = max(eps, math.sqrt(max(0.0, 1 - sum(x * x for x in a))))
+    rungs = [start]
+    for l in range(K - 1):
+        rungs.append([(x + y) / 2 for x, y in zip(first(rungs[-1]), second(rungs[-1], top - l))])
+    # Steps with different total energy are at right angles, so every length is a sum over the steps.
+    weight = sum(x * x for a in rungs for x in a) / K
+    fits = (K - 1) * d + eps
+    assert fits <= 0.5 and abs(weight - 1) <= fits
+    # The clock in the moment z = 1. All other moments are the same up to the law.
+    off = 0.0
+    for hand in (0, 1):
+        moved = [first(a) if hand == 0 else second(a, top - l) for l, a in enumerate(rungs)]
+        gap = sum(x * x for x in rungs[0]) + sum(x * x for x in moved[-1])
+        gap += sum((x - y) ** 2 for l in range(K - 1) for x, y in zip(moved[l], rungs[l + 1]))
+        off = max(off, math.sqrt(gap / K / weight))
+    clock_bound = 2 * (math.sqrt(K) * d + 2 / math.sqrt(K))
+    # A question about the second clock alone: is its energy below the middle?
+    ask = lambda a, l: sum(x * x for m, x in enumerate(a) if top - l - m < top / 2)
+    mixed = abs(sum(ask(a, l) for l, a in enumerate(rungs)) / K / weight - ask(start, 0))
+    assert off <= clock_bound and mixed <= 4 * fits
+    # Whoever reaches both clocks: the chance of the whole state in the mixture of its moments is one over K.
+    print(f"   {levels:5d}   {K:3d}   {d:.4f}   {eps:.1e}   {fits:.3f}               {off:.3f} ({clock_bound:.3f})     {mixed:.1e} ({4 * fits:.2f})      {1 / K:.3f}")

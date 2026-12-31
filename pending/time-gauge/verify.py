@@ -660,6 +660,7 @@ EXPECTED = {
     "holes/Lifelong.lean": 8,
     "holes/Remaining.lean": 17,
     "holes/Hawking.lean": 9,
+    "ours/Unfolds.lean": 30,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1219,6 +1220,7 @@ IMPORTS = {
     "holes/Remaining.lean": ("holes/Itself.lean",),
     "holes/Hawking.lean": ("holes/Remaining.lean",),
     "ours/Within.lean": ("ours/Realclocks.lean",),
+    "ours/Unfolds.lean": ("ours/Within.lean", "ours/Nochoice.lean", "ours/Partless.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
