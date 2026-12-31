@@ -21,12 +21,12 @@ variable {E : Fock.Lift.Scheme} {a s c ε : ℝ} {u : Atlas s c}
 variable (ρ : TorusQuantum.Width) (w : Window u a)
 
 variable (J : Reserve E) (L : ℕ → Finset (Multiset WaveMode)) (A : ℕ → Finset Site)
-  (hs : ∀ k, carrierSites J k (L k) ⊆ A k) (cost : ℕ → ℝ)
+  (hs : ∀ k, carrierSites J k (L k) ⊆ A k) (cost : ℕ → ℕ → ℕ → ℝ)
 
 private def budget (k : ℕ) : ℝ := 1 / ((k:ℝ)+1)
 
 private def testBank (v : ℕ → Fock.Space) (k n m : ℕ) (h : ℝ) : Prop :=
-  |h * cost k| < budget k ∧ ∀ β : ScaleTT.Frame, Pair.Matched s β →
+  |h * cost k n m| < budget k ∧ ∀ β : ScaleTT.Frame, Pair.Matched s β →
     ∀ j ∈ Finset.range k, ∀ t : Reading a, ∀ B : Fock.Space →L[ℂ] Fock.Space, ‖B‖ ≤ 1 →
     bankGap ρ w J k (L k) (A k) β h n m (v j) t B < budget k
 
@@ -40,21 +40,21 @@ private theorem apparatus (v : ℕ → Fock.Space) (k : ℕ) :
   obtain ⟨n,hn,hh⟩ := ((eventually_ge_atTop k).and h1).exists
   obtain ⟨m,hm,hdis,hm'⟩ := ((eventually_ge_atTop k).and hh).exists
   refine ⟨n,m,hn,hm,hdis,?_⟩
-  have ht : Tendsto (fun h => |h * cost k|) (𝓝[>] (0:ℝ)) (𝓝 0) := by
+  have ht : Tendsto (fun h => |h * cost k n m|) (𝓝[>] (0:ℝ)) (𝓝 0) := by
     have hn' : Tendsto (fun h : ℝ => h) (𝓝[>] 0) (𝓝 0) :=
       tendsto_nhdsWithin_of_tendsto_nhds tendsto_id
-    simpa only [zero_mul,abs_zero] using (hn'.mul_const (cost k)).abs
+    simpa only [zero_mul,abs_zero] using (hn'.mul_const (cost k n m)).abs
   filter_upwards [ht.eventually (gt_mem_nhds he),hm'] with h hc hh'
   refine ⟨hc,fun β hβ j hj => ?_⟩
   exact hh' β hβ _ ⟨j,hj,rfl⟩
 
 include hs in
 /-- The design functions depend only on the reserve, level-dependent
-finite label and site sets, and a prescribed finite cost. At a given
+finite label and site sets, and a prescribed finite cost of all three indices. At a given
 Planck parameter they work for the whole radiative unit ball. -/
-theorem bank_exists :
+theorem bank_expenses :
     ∃ N n m : ℝ → ℕ, BankSchedule ρ w J L A N n m ∧
-      Tendsto (fun h => h * cost (N h)) (𝓝[>] (0:ℝ)) (𝓝 0) := by
+      Tendsto (fun h => h * cost (N h) (n h) (m h)) (𝓝[>] (0:ℝ)) (𝓝 0) := by
   letI := radiative_second_countable J
   obtain ⟨v,hv⟩ := TopologicalSpace.exists_dense_seq Fock.Space
   choose n m hn hm hdis happ using apparatus ρ w J L A hs cost v
@@ -95,6 +95,12 @@ theorem bank_exists :
   rw [Real.dist_eq,sub_zero]
   exact hh.1.trans hb'
 
+include hs in
+theorem bank_exists (cost : ℕ → ℝ) :
+    ∃ N n m : ℝ → ℕ, BankSchedule ρ w J L A N n m ∧
+      Tendsto (fun h => h * cost (N h)) (𝓝[>] (0:ℝ)) (𝓝 0) :=
+  bank_expenses ρ w J L A hs (fun i _ _ => cost i)
+
 theorem carrierOp_smul (J : Reserve E) (R : ℕ) (L : Finset (Multiset WaveMode))
     (z : ℂ) (B : Fock.Space →L[ℂ] Fock.Space) :
     carrierOp J R L (z • B) = z • carrierOp J R L B := by
@@ -132,6 +138,7 @@ theorem BankSchedule.close_bound {N n m : ℝ → ℕ} (g : BankSchedule ρ w J 
   exact (div_lt_div_iff_of_pos_right hm).mp ht
 
 #print axioms BankSchedule.close_bound
+#print axioms bank_expenses
 #print axioms bank_exists
 
 end ADM.Quantum.Osgood.Quadratic.Canonical.Stationary
