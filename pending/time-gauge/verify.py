@@ -7124,6 +7124,21 @@ EXPECTED = {
     "gravity/TorusCanonicalModeContrast.lean": 1,
     "gravity/TorusCanonicalModeLaw.lean": 1,
     "gravity/TorusCanonicalQubit.lean": 1,
+    "gravity/TorusCanonicalCausalPorts.lean": 7,
+    "gravity/TorusCanonicalCausalControl.lean": 6,
+    "gravity/TorusCanonicalCausalPhase.lean": 5,
+    "gravity/TorusCanonicalCausalUniform.lean": 2,
+    "gravity/TorusCanonicalCausalFringe.lean": 5,
+    "gravity/TorusCanonicalCausalRate.lean": 6,
+    "gravity/TorusCanonicalCausalDetection.lean": 4,
+    "gravity/TorusCanonicalCausalLimits.lean": 2,
+    "gravity/TorusCanonicalCausalClock.lean": 3,
+    "gravity/TorusCanonicalCausalPresent.lean": 6,
+    "gravity/TorusCanonicalCausalJoint.lean": 4,
+    "gravity/TorusCanonicalCausalConditional.lean": 3,
+    "gravity/TorusCanonicalCausalContrast.lean": 4,
+    "gravity/TorusCanonicalCausalSuccess.lean": 3,
+    "gravity/TorusCanonicalCausal.lean": 2,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -14122,6 +14137,21 @@ IMPORTS = {
     "gravity/TorusCanonicalModeContrast.lean": ("gravity/TorusCanonicalModeMotion.lean",),
     "gravity/TorusCanonicalModeLaw.lean": ("gravity/TorusCanonicalModeContrast.lean",),
     "gravity/TorusCanonicalQubit.lean": ("gravity/TorusCanonicalModeLaw.lean",),
+    "gravity/TorusCanonicalCausalPorts.lean": ("gravity/TorusCanonicalKick.lean", "gravity/TorusGravitonSampleBound.lean", "gravity/SlicePointerQubit.lean"),
+    "gravity/TorusCanonicalCausalControl.lean": ("gravity/TorusCanonicalCausalPorts.lean", "gravity/TorusCanonicalNearby.lean"),
+    "gravity/TorusCanonicalCausalPhase.lean": ("gravity/TorusCanonicalKick.lean", "gravity/SliceWeylExchangePulse.lean"),
+    "gravity/TorusCanonicalCausalUniform.lean": ("gravity/TorusCanonicalCausalControl.lean", "gravity/TorusCanonicalCausalPhase.lean"),
+    "gravity/TorusCanonicalCausalFringe.lean": ("gravity/TorusCanonicalCausalUniform.lean",),
+    "gravity/TorusCanonicalCausalRate.lean": ("gravity/TorusCanonicalCausalFringe.lean", "gravity/TorusCanonicalCone.lean"),
+    "gravity/TorusCanonicalCausalDetection.lean": ("gravity/TorusCanonicalCausalRate.lean",),
+    "gravity/TorusCanonicalCausalLimits.lean": ("gravity/TorusCanonicalCausalDetection.lean",),
+    "gravity/TorusCanonicalCausalClock.lean": ("gravity/TorusCanonicalCausalLimits.lean", "gravity/TorusCanonicalProtocolBase.lean"),
+    "gravity/TorusCanonicalCausalPresent.lean": ("gravity/TorusCanonicalCausalClock.lean", "gravity/TorusCanonicalStationaryEffects.lean"),
+    "gravity/TorusCanonicalCausalJoint.lean": ("gravity/TorusCanonicalCausalPresent.lean", "gravity/TorusCanonicalAdaptive.lean"),
+    "gravity/TorusCanonicalCausalConditional.lean": ("gravity/TorusCanonicalCausalJoint.lean",),
+    "gravity/TorusCanonicalCausalContrast.lean": ("gravity/TorusCanonicalCausalConditional.lean",),
+    "gravity/TorusCanonicalCausalSuccess.lean": ("gravity/TorusCanonicalCausalContrast.lean", "gravity/TorusCanonicalProtocolBounds.lean"),
+    "gravity/TorusCanonicalCausal.lean": ("gravity/TorusCanonicalCausalSuccess.lean", "gravity/TorusCanonicalProtocolPoint.lean", "gravity/TorusCanonicalOneSystem.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
