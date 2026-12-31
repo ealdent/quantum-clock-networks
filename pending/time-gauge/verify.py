@@ -686,7 +686,7 @@ EXPECTED = {
     "light/Swings.lean": 17,
     "light/Truecounts.lean": 62,
     "light/Eventful.lean": 10,
-    "light/Friedmann.lean": 32,
+    "light/Friedmann.lean": 35,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1271,7 +1271,7 @@ IMPORTS = {
     "light/Truecounts.lean": ("light/Counters.lean",),
     "light/Eventful.lean": ("light/Swings.lean", "light/Uneventful.lean"),
     "light/Uneventful.lean": ("ours/Happens.lean", "ours/Evenhanded.lean", "light/Waveclocks.lean"),
-    "light/Friedmann.lean": ("light/Swings.lean",),
+    "light/Friedmann.lean": ("light/Swings.lean", "light/Uneventful.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

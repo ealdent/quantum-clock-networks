@@ -1,4 +1,5 @@
 import Swings
+import Uneventful
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 /- **A closed universe filled with light.** Its size `a` obeys the constraint of general relativity: the energy of the light and the energy of the size, which is negative, add up to zero. So the state of the universe never changes. In the time of the light (conformal time) the size is an oscillator, `(p ^ 2 + a ^ 2) / 2`, for `a > 0`. Its levels are `2 m + 3 / 2`, and the matrix of `a ^ 2` between the levels is the one of the textbooks. Here it is shown that in the histories of such a universe the size follows Friedmann's law for a universe filled with light, and that a wave of the light tells how long ago the big bang was. -/
@@ -485,6 +486,76 @@ theorem sizes (r : ℝ) : Sizes (W := Store ℕ ℂ) (fun t => swing (fun m => t
 
 end state
 
+section usual
+open Uneventful (state haar)
+
+omit κ [Countable κ] [CompleteSpace W] in
+/-- A sum of steps along lists of states at right angles is not longer than its largest number allows. -/
+theorem spread {G V : ℕ → W} (hG : Orthonormal ℂ G) (hV : Orthonormal ℂ V) (s : Finset ℕ) {c : ℕ → ℝ} {b : ℝ} (b0 : 0 ≤ b) (hc : ∀ m ∈ s, |c m| ≤ b) : ‖∑ m ∈ s, (c m : ℂ) • step (G m) (V m)‖ ≤ b := by
+  refine ContinuousLinearMap.opNorm_le_bound _ b0 fun x => ?_
+  have e : (∑ m ∈ s, (c m : ℂ) • step (G m) (V m)) x = ∑ m ∈ s, ((c m : ℂ) * ⟪G m, x⟫_ℂ) • V m := by
+    rw [ContinuousLinearMap.sum_apply]
+    exact Finset.sum_congr rfl fun m _ => by rw [ContinuousLinearMap.smul_apply, step_at, smul_smul]
+  refine le_of_sq_le_sq ?_ (mul_nonneg b0 (norm_nonneg x))
+  have n : ‖∑ m ∈ s, ((c m : ℂ) * ⟪G m, x⟫_ℂ) • V m‖ ^ 2 = ∑ m ∈ s, ‖(c m : ℂ) * ⟪G m, x⟫_ℂ‖ ^ 2 := by
+    have a := hV.inner_sum (fun m => (c m : ℂ) * ⟪G m, x⟫_ℂ) (fun m => (c m : ℂ) * ⟪G m, x⟫_ℂ) s
+    rw [inner_self_eq_norm_sq_to_K] at a
+    have b : ∑ m ∈ s, conj ((c m : ℂ) * ⟪G m, x⟫_ℂ) * ((c m : ℂ) * ⟪G m, x⟫_ℂ) = ((∑ m ∈ s, ‖(c m : ℂ) * ⟪G m, x⟫_ℂ‖ ^ 2 : ℝ) : ℂ) := by
+      rw [Complex.ofReal_sum]
+      exact Finset.sum_congr rfl fun m _ => by rw [← Complex.normSq_eq_conj_mul_self, Complex.normSq_eq_norm_sq]
+    rw [← Complex.ofReal_inj, Complex.ofReal_pow]
+    exact a.trans b
+  rw [e, n, mul_pow]
+  refine (Finset.sum_le_sum fun m hm => ?_).trans ((Finset.mul_sum _ _ _).symm.trans_le (mul_le_mul_of_nonneg_left (hG.sum_inner_products_le (x := x) (s := s)) (sq_nonneg b)))
+  rw [norm_mul, mul_pow, Complex.norm_real, Real.norm_eq_abs]
+  exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (abs_nonneg _) (hc m hm) 2) (sq_nonneg _)
+
+omit κ [Countable κ] in
+/-- The squared size is at most `4 C + 2` if there are the levels up to `C`. -/
+theorem square_norm (h : Orthonormal ℂ G) (C : ℕ) : ‖square G C‖ ≤ 4 * C + 2 := by
+  have a : ‖stay G C‖ ≤ 2 * C + 3 / 2 := spread h h _ (by positivity) fun m hm => by
+    have : (m : ℝ) ≤ C := by exact_mod_cast Nat.lt_succ_iff.mp (Finset.mem_range.mp hm)
+    rw [abs_of_nonneg (by positivity)]
+    linarith
+  have b : ‖grow G C‖ ≤ C + 1 / 4 := spread h (h.comp _ (add_left_injective 1)) _ (by positivity) fun m hm => by
+    have : (m : ℝ) + 1 ≤ C := by exact_mod_cast Finset.mem_range.mp hm
+    rw [abs_of_nonneg (by linarith [link_ge m, (Nat.cast_nonneg m : (0 : ℝ) ≤ m)])]
+    linarith [link_le m]
+  refine (norm_add_le _ _).trans ?_
+  have c := norm_add_le (grow G C) (adjoint (grow G C))
+  rw [LinearIsometryEquiv.norm_map] at c
+  linarith
+
+/-- **But in nearly all universes of this kind a single wave does not show that the size changes.** Take a list of `D ≥ 2` different patterns of quanta, each with the level of the size that belongs to it. Each of them obeys the constraint, and so does every combination of them. Let every pattern have at least `N - 1` quanta in the wave `k`. Ask this wave for the time, with `N` marks on its dial. Take all combinations of length one, with the average that prefers none. The share of them in which the mean squared size, for some answer of the wave, differs by `η` or more from its mean in the whole state is at most `N ^ 2 (4 C + 2) ^ 2 / ((D - 1) η ^ 2)`, where `C` is the highest level that is used. So the universes of `big_bang` are special ones. -/
+theorem mostly_still [DecidableEq κ] (h : Sizes R G r) (k : κ) {ι : Type*} [Fintype ι] [DecidableEq ι] (two : 2 ≤ Fintype.card ι) {n : ι → κ →₀ ℕ} (apart : Function.Injective n) {m : ι → ℕ} (fits : ∀ i, energy f (n i) = 2 * m i + r) (C : ℕ) {N : ℕ} (N0 : N ≠ 0) (enough : ∀ i, N - 1 ≤ n i k) {η : ℝ} (η0 : 0 < η) {ψ : EuclideanSpace ℂ ι} (one : ‖ψ‖ = 1) :
+    (∀ (x : ι → ℂ) t, law f R t (state (fun i => only (n i) (G (m i))) x) = state (fun i => only (n i) (G (m i))) x) ∧
+      (haar ι ψ).real {x | ∃ z : ℂ, ‖z‖ = 1 ∧ η ≤ ‖mean (square G C) (Within.ask (hand k) N z (state (fun i => only (n i) (G (m i))) x)) - mean (square G C) (state (fun i => (only (n i) (G (m i)) : Field κ W)) x)‖} ≤ N ^ 2 * (4 * C + 2) ^ 2 / ((Fintype.card ι - 1) * η ^ 2) := by
+  have orth : Orthonormal ℂ fun i => (only (n i) (G (m i)) : Field κ W) := by
+    refine orthonormal_iff_ite.mpr fun i j => ?_
+    rw [only_inner, only_at]
+    by_cases ij : i = j
+    · subst ij
+      rw [if_pos rfl, if_pos rfl, inner_self_eq_norm_sq_to_K, h.apart.1]
+      simp
+    · rw [if_neg ij, if_neg fun e => ij (apart e), inner_zero_right]
+  refine ⟨fun x t => ?_, ?_⟩
+  · rw [state, map_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    have z : (2 * m i + r) * t + -energy f (n i) * t = 0 := by rw [fits]; ring
+    rw [map_smul, law_only, h.turns, only_smul, smul_smul (turn _), ← turn_add, z]
+    simp [turn]
+  · have com : beside (κ := κ) (square G C) * hand k = hand k * beside (square G C) := by rw [hand_take]; exact (beside_take _ _).eq
+    have com' : beside (κ := κ) (square G C) * adjoint (hand (W := W) k) = adjoint (hand (W := W) k) * beside (square G C) := by rw [hand_take]; exact (beside_put _ _).eq
+    refine (Uneventful.asked (Uneventful.haar_fair one) two orth (fun i => Uneventful.counted k _ _) (swap_small _ _) com com' (Uneventful.wave_keeps k (N - 1) n _ enough orth) N0 η0).trans ?_
+    have D : (0 : ℝ) < Fintype.card ι - 1 := by
+      have : (2 : ℝ) ≤ Fintype.card ι := by exact_mod_cast two
+      linarith
+    have small : ‖beside (κ := κ) (square G C)‖ ≤ 4 * C + 2 := (beside_norm (κ := κ) (square G C)).trans (square_norm h.apart C)
+    have sq : ‖beside (κ := κ) (square G C)‖ ^ 2 ≤ (4 * C + 2) ^ 2 := pow_le_pow_left₀ (beside (κ := κ) (square G C)).opNorm_nonneg small 2
+    exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left sq (sq_nonneg _)) (by positivity)
+
+end usual
+
 #print axioms part_at
 #print axioms step_at
 #print axioms crossing
@@ -517,4 +588,7 @@ end state
 #print axioms every
 #print axioms big_bang
 #print axioms sizes
+#print axioms spread
+#print axioms square_norm
+#print axioms mostly_still
 end Friedmann
