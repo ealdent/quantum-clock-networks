@@ -49,15 +49,22 @@ theorem segment (hn : n ∈ feasible m T) (hz : z ∈ feasible m T)
     rw [sum_add_distrib,← mul_sum,sum_sub_distrib]
     exact h _ _ _ hn.2 hz.2
 
-/-- Use exact directional secants so that zero allocations are included. -/
-theorem supporting (hd : ∀ i, 0 ≤ d i) (hn : n ∈ feasible m T)
-    (hmax : IsMaxOn (value d u) (feasible m T) n) (hz : z ∈ feasible m T) :
-    ∑ i, z i * (residual d u n i)^2 ≤ ∑ i, n i * (residual d u n i)^2 := by
-  let f (i : ι) (t : ℝ) := (z i-n i) * (u i)^2 /
-    ((1+d i*n i)*(1+d i*(n i+t*(z i-n i))))
-  have hp (i : ι) : 0 < 1+d i*n i := by
+/-- Also used when pointer noise adds a positive mode-dependent term. -/
+def signal (h d u n : ι → ℝ) := ∑ i, n i * (u i)^2 / (h i + d i*n i)
+
+/-- A segment suffices, including at boundary optima with zero allocations. -/
+theorem directional {h : ι → ℝ} (hh : ∀ i, 0 < h i) (hd : ∀ i, 0 ≤ d i)
+    (hn : n ∈ feasible m T) (hz : z ∈ feasible m T)
+    (hmax : ∀ t ∈ Set.Icc (0:ℝ) 1,
+      signal h d u (fun i => n i + t*(z i - n i)) ≤ signal h d u n) :
+    ∑ i, z i * h i * (u i / (h i + d i*n i))^2 ≤
+      ∑ i, n i * h i * (u i / (h i + d i*n i))^2 := by
+  let f (i : ι) (t : ℝ) := (z i-n i) * h i * (u i)^2 /
+    ((h i+d i*n i)*(h i+d i*(n i+t*(z i-n i))))
+  have hp (i : ι) : 0 < h i+d i*n i := by
     have : 0 ≤ n i := hn.1.1 i
     have := hd i
+    have := hh i
     positivity
   have hlim : Tendsto (fun t => ∑ i, f i t) (𝓝[>] 0) (𝓝 (∑ i, f i 0)) := by
     refine tendsto_finset_sum _ (fun i _ => ?_)
@@ -71,27 +78,36 @@ theorem supporting (hd : ∀ i, 0 ≤ d i) (hn : n ∈ feasible m T)
     filter_upwards [Ioc_mem_nhdsGT zero_lt_one] with t ht
     let a : ι → ℝ := fun i => n i+t*(z i-n i)
     have ha : a ∈ feasible m T := segment hn hz ⟨ht.1.le,ht.2⟩
-    have eq : t * (∑ i, f i t) = value d u a - value d u n := by
-      rw [mul_sum,value,value,← sum_sub_distrib]
+    have eq : t * (∑ i, f i t) = signal h d u a - signal h d u n := by
+      rw [mul_sum,signal,signal,← sum_sub_distrib]
       apply sum_congr rfl
       intro i _
       have ha0 : 0 ≤ a i := ha.1.1 i
       have := hd i
-      have ha1 : 0 < 1+d i*a i := by positivity
+      have := hh i
+      have ha1 : 0 < h i+d i*a i := by positivity
       have hi := hp i
-      change t*((z i-n i)*u i^2 / ((1+d i*n i)*(1+d i*a i))) = _
-      rw [div_sub_div _ _ ha1.ne' hi.ne', mul_comm (1+d i*n i), ← mul_div_assoc]
+      change t*((z i-n i)*h i*u i^2 / ((h i+d i*n i)*(h i+d i*a i))) = _
+      rw [div_sub_div _ _ ha1.ne' hi.ne', mul_comm (h i+d i*n i), ← mul_div_assoc]
       congr 1
       unfold a
       ring
-    exact nonpos_of_mul_nonpos_right (eq.le.trans (sub_nonpos.mpr (hmax ha))) ht.1
+    exact nonpos_of_mul_nonpos_right (eq.le.trans (sub_nonpos.mpr (hmax t ⟨ht.1.le,ht.2⟩))) ht.1
   apply sub_nonpos.mp
   rw [← sum_sub_distrib]
   refine le_trans (le_of_eq ?_) hsum
   apply sum_congr rfl
   intro i _
-  rw [← sub_mul, residual, div_pow, ← mul_div_assoc]
-  simp [f,pow_two]
+  simp only [f,zero_mul,add_zero,div_eq_mul_inv,mul_inv_rev]
+  ring
+
+/-- Use exact directional secants so that zero allocations are included. -/
+theorem supporting (hd : ∀ i, 0 ≤ d i) (hn : n ∈ feasible m T)
+    (hmax : IsMaxOn (value d u) (feasible m T) n) (hz : z ∈ feasible m T) :
+    ∑ i, z i * (residual d u n i)^2 ≤ ∑ i, n i * (residual d u n i)^2 := by
+  have h := directional (h:=fun _ => 1) (u:=u) (fun _ => one_pos) hd hn hz
+    (fun _ ht => hmax (segment hn hz ht))
+  simpa only [residual,mul_one] using h
 
 theorem split (hd : ∀ i, 0 ≤ d i) (hn : n ∈ feasible m T) (u : ι → ℝ) (i : ι) :
     hidden d u n i + residual d u n i = u i := by
