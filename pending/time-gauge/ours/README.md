@@ -6,7 +6,7 @@
 
 - **What is used.** The rules of quantum mechanics, and clocks that show the time up to a known error. For the main result it is not used that the universe never changes, that the clocks are perfect, that they run for ever, that the readings do not disturb each other, or what the spacetime is.
 - **What is observed.** The time scales of national laboratories are within a few billionths of a second of each other ([numbers](#in-numbers)).
-- **What stays open.** Quantum mechanics for the universe as a whole is an assumption. Somebody still has to say which things are the hands of the clocks. Why our universe contains clocks is not explained here.
+- **What stays open.** Quantum mechanics for the universe as a whole is an assumption. Somebody still has to say which things are the hands of the clocks. Where clocks come from is the subject of the page [Where do the clocks come from?](../light/README.md): light and other fields contain them.
 
 See [Limits](#limits). The whole answer is on the page [Does time emerge from quantum clocks?](../VERDICT.md)
 
@@ -21,11 +21,11 @@ The earlier studies show that an unchanging universe can contain a complete time
 | The universe as a whole never changes | **Not needed.** Name some things in it and say how each of them turns. Then there is a universe that never changes and gives the same answer to every comparison of these things, and there is only one, as far as these things reach |
 | All clocks run perfectly and at one rate | **Not needed.** Each clock has to show the time up to a known error, only in our own history and only for the stretch that is looked at. Readings of clocks with different rates have to be converted to one time first |
 | Somebody says what the parts of the universe are | **Not needed.** But somebody has to say what the hands are |
-| Somebody says what the clocks are | **Partly needed.** Given each part and how fast its operators turn, the state decides whether there is a crowd of clocks and supplies the hands. But energy and state alone can never say what is the case at which moment |
+| Somebody says what the clocks are | **Partly needed.** Given each part and how fast its operators turn, the state decides whether there is a crowd of clocks and supplies the hands. But energy and state alone can never say what is the case at which moment. A field such as light contains clocks, in nearly all of its states with much energy ([light](../light/README.md)) |
 | Gravity only in simplified models | **Not needed for the time itself.** The main theorem uses no model of spacetime. If every place can be moved on by itself, as in general relativity, every place where clocks are read together and agree has a time of its own. If only comparisons between clocks have a meaning, they are enough to fix the time that the clocks show, if the theory of gravity obeys the rules of quantum mechanics and it is known how fast the clocks run |
 | Black holes have two sides | **Not needed, under conditions.** An evaporating hole is itself a clock, if it loses energy as Hawking's law says. A hole with one side and its radiation also have a time together, if all states with the right energy have the same chance and the hole is still the larger part ([black holes](../holes/README.md)) |
 | Quantum mechanics holds for the whole universe | **Still needed.** This is a question for observation |
-| The clocks agree | **Not needed.** If the law turns two clocks at the same rate, comparing them once makes them agree, and they agree for ever after. That there are clocks with the same rate is observed |
+| The clocks agree | **Not needed.** If the law turns two clocks at the same rate, comparing them once makes them agree, and they agree for ever after. That there are clocks with the same rate is observed, and light contains them: two waves of one frequency ([light](../light/README.md)) |
 
 ## The main result
 
@@ -125,11 +125,13 @@ A comparison asks only for the difference of two clocks. This keeps the state un
 
 > **Every state that hardly changes is a mixture of histories in which every clock goes on.** Take any number $n$ of clocks that do not disturb each other, each with its own rate. The law may turn them unevenly by up to $\gamma$ and may change the state by up to $\rho$, during the whole stretch that is looked at. Let $L\ge4n/x^3$ steps of every hand find something, except with a chance of at most $x^2$. Then the state is a mixture of finitely many histories that follow the law exactly. In each of them every clock shows at every time of the stretch the position that it had at the start, moved on at its own rate, up to $x+\gamma$. For everything that does not disturb the clocks, the mixture shows at every time what the state shows, up to $2x+2\,(\rho+nL\gamma)$ ([Anyclocks](Anyclocks.lean) `Runs.histories`).
 
-Nothing is said here about moments, so their number is not limited: the time in the histories is a continuous one. And the clocks need not be compared or agree. In each history each clock has its own zero point, and the same time $t$ moves all of them on. Whoever reads one clock knows how far all others have moved since its last reading.
+Nothing is said here about moments, so their number is not limited: the time in the histories is a continuous one. And the clocks need not be compared or agree. In each history each clock has its own zero point, and the same time $t$ moves all of them on. Let all clocks be read once. Whoever then reads one of them again, within one round of its hand, knows how far all others have moved since.
 
 With an error of 10 nanoseconds in 30 days for $\rho$ and $\gamma$, the total error is 0.003 for 2 clocks, 0.006 for 10 clocks and 0.02 for 100 clocks. The clocks show their positions up to 0.001, 0.002 and 0.007 ([numerics.py](numerics.py)). Each hand then has to be able to make between one and seven billion steps.
 
 The mixture is the same as the state for everything that leaves the hands alone. Whoever measures the energy of a clock can tell the two from each other. This is the price for asking a clock for its position.
+
+Such a mixture exists for every state, also for one that changes. For a state that never changes, the law moves the histories while their mixture stays the same. And it is one way to divide the state among others. The histories are what one finds if the clocks are read.
 
 ### The same with one pure state
 

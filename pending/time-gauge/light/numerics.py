@@ -118,8 +118,8 @@ for t in (0, 1.5, 3, 4.5):
     print(f"   {t:.1f}    {top:.2f} ({(crest + t) % (2 * math.pi):.2f})          {abs(mean(top)):.3f}              {offs[-1]:.3f}")
 assert before < 0.15 and max(offs) < 0.3
 
-print("4. Two counters in a square room, in a state that never changes (Anyroom.counters)")
-print("   No two of the frequencies need to fit together. Every standing wave has the same number of quanta. The counters see frequencies around a middle one.")
+print("4. Two counters in a square room, in a state that never changes (Counters.counters)")
+print("   No two of the frequencies need to fit together. Every standing wave has the same number of quanta. The counters see slow waves best: a wave with the frequency f counts with the weight exp(-(f / 14)^2 / 2).")
 top, middle = 40, 14.0
 odd = range(1, top + 1)
 waves = [(p, q, math.hypot(p, q)) for p in odd for q in odd]
@@ -150,7 +150,7 @@ for t in (0.3, 0.6, 0.9, 1.2):
     print(f"   {t:.1f}                          {distances[best]:.2f}                                             {values[best]:.3f}   {values[max(best - 25, 0) if best >= 25 else best + 25]:.3f}")
     assert abs(distances[best] - t) < 0.1
 
-# The average over classical waves with random angles gives the same (Anyroom.counters).
+# The average over classical waves with random angles gives the same (Counters.counters).
 some = rng.sample(range(len(waves)), 12)
 u, v = [first[i] for i in some], [targets[30][i] for i in some]
 link = sum(a * b * cmath.exp(-0.9j * waves[i][2]) for a, b, i in zip(u, v, some))
@@ -163,3 +163,84 @@ for _ in range(tries):
     drawn += abs(one * two) ** 2 / tries
 print(f"   Check with 12 of the waves: the chance of both counts is {exact:.4f} in the state and {drawn:.4f} on average over {tries} classical waves")
 assert abs(drawn / exact - 1) < 0.05
+
+print("5. A room with finitely many waves: the share of the patterns with an energy up to E that have fewer than N quanta in one of the waves (Roomcount.lacking)")
+print("   The waves are those of part 1. All of them are used, or only the two lowest ones.")
+print("    waves     E       N   used     share, counted   bound proven")
+for top in (5, 20):
+    everything = top * (top + 1)
+    for energy in (20000, 200000):
+        # Numbers with 16 digits are enough here. All terms are positive.
+        ways = [1.0] + [0.0] * energy
+        for f in range(1, top + 1):
+            for _ in range(2):
+                for e in range(f, energy + 1):
+                    ways[e] += ways[e - f]
+        total = math.fsum(ways)
+        for N, name, used in ((2, "all", everything), (2, "two", 2), (10, "all", everything)):
+            share = 1 - math.fsum(ways[:energy - N * used + 1]) / total
+            bound = 2 * top * (N * used + everything) / (energy + everything)
+            assert -1e-9 <= share <= bound
+            print(f"    {2 * top:3d}   {energy:6d}   {N:4d}   {name}      {share:.4f}           {min(bound, 1):.4f}")
+
+print("6. An atom with two levels, a wave that drives it, and a second wave, in a state that never changes (Swings.swings)")
+strength, light, slow = 1.0, 7.0, 2.0  # the frequency of the second wave is twice the strength
+
+
+def add(out, key, c):
+    out[key] = out.get(key, 0) + c
+
+
+def exact(v, t):
+    """The law of atom and waves. A pattern is (1 if the atom is up, quanta of the driving wave, quanta of the second wave)."""
+    out = {}
+    for (up, n, m), c in v.items():
+        free = cmath.exp(-1j * t * (light * (up + n) + slow * m)) * c
+        if not up and n == 0:
+            add(out, (up, n, m), free)
+            continue
+        add(out, (up, n, m), math.cos(strength * t) * free)
+        add(out, (1 - up, n + 1 if up else n - 1, m), -1j * math.sin(strength * t) * free)
+    return out
+
+
+def driven_by(v, w, t):
+    """The law of the atom alone, with the force of a classical wave that has the position w. The waves only go on."""
+    out = {}
+    for (up, n, m), c in v.items():
+        waves_ = cmath.exp(-1j * t * (light * n + slow * m)) * c
+        add(out, (up, n, m), cmath.exp(-1j * light * up * t) * math.cos(strength * t) * waves_)
+        add(out, (1 - up, n, m), -1j * math.sin(strength * t) * (w.conjugate() if up else w) * cmath.exp(-1j * light * (1 - up) * t) * waves_)
+    return out
+
+
+def chance_up(v):
+    return sum(abs(c) ** 2 for (up, _, _), c in v.items() if up)
+
+
+still = {}
+for sign, extra in ((1, 0), (-1, 1)):
+    add(still, (1, 1, 1 + extra), 0.5)
+    add(still, (0, 2, 1 + extra), sign * 0.5)
+SIZE = 200
+
+
+def history(w, w_slow):
+    """One part of the comparison: quanta are put in, with angles that belong to the positions of the two waves."""
+    out = {}
+    for i in range(SIZE):
+        for j in range(SIZE):
+            turned = (w ** i * w_slow ** j).conjugate() / SIZE
+            for (up, n, m), c in still.items():
+                add(out, (up, n + i, m + j), turned * c)
+    return scaled(out, 1 / norm(out))
+
+
+one = history(1 + 0j, 1 + 0j)
+print("   time   chance for up in the whole state   in the history   (1 + cos 2t) / 2   distance from Schroedinger's equation with a classical wave")
+for t in (0, 0.4, 0.8, 1.2, math.pi / 2):
+    whole, part, wave = exact(still, t), exact(one, t), driven_by(one, 1 + 0j, t)
+    off = norm({k: part.get(k, 0) - wave.get(k, 0) for k in set(part) | set(wave)})
+    print(f"   {t:.2f}   {chance_up(whole):.3f}                              {chance_up(part):.3f}            {(1 + math.cos(2 * t)) / 2:.3f}              {off:.3f}")
+    assert abs(abs(overlap(still, whole)) - 1) < 1e-9 and abs(chance_up(whole) - 0.5) < 1e-9
+    assert abs(chance_up(part) - (1 + math.cos(2 * t)) / 2) < 0.01 and off < 0.15

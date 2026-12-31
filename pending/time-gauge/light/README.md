@@ -5,41 +5,78 @@
 **From an ordinary quantum field, such as light. The study [Does this hold for our universe?](../ours/README.md) shows that a state that never changes is a mixture of histories, if there are clocks in it that the law turns at the same rate. There the clocks are given. Here they are made from the field.**
 
 - **The waves of light are clocks.** Any exchange of quanta that changes the energy of the field is the hand of a clock.
-- **The light moves.** Take a state of light in a room of any shape that never changes, with enough quanta in it. It is a mixture of histories. In each of them the light has nearly a sharp value at every place and time, and these values follow the classical wave equation.
+- **The light moves.** Take a state of light in a room of any shape that never changes. It is a mixture of histories. In each of them the light has nearly a sharp value at every place and time, and these values follow the classical wave equation.
+- **Matter in the light has a time.** Let matter and light act on each other, with one law that does not depend on time. In a state of both that never changes, the matter follows Schrödinger's equation with a moving classical wave in each history. There is an example in which an atom goes up and down for ever, although the state as a whole stands still.
 - **Counters see it.** Whoever only counts quanta, at any places and times, finds what a randomly chosen moving wave would give. One count tells where the next ones are likely.
-- **This is the usual case.** If the energy is large, nearly all states that never change are of this kind.
+- **This is the usual case.** If the energy is large, nearly all states of light that never change have enough quanta for all of this.
 
-So time and movement need not be put into the state. They are in nearly every state of enough light, although the state as a whole never changes. What this does not explain is order. In nearly all of these states the waves are random, as in the light of a glowing body, and things that are not compared with the light hardly change with its time.
+So time and movement need not be put into the state. They are in nearly every state of light, although the state as a whole never changes. What this does not explain is order. In nearly all of these states the waves are random, as in the light of a glowing body, and most things hardly change with their time.
+
+All of this is shown for hands that take out one quantum with the strength one. Real light has another strength, see [Limits](#limits).
 
 Part of [Which part of a quantum clock fixes the history?](../README.md)
 
 ## What is proven
 
-The field is in a box, so its waves can be counted. A pattern says how many quanta are in each wave. The rest of the universe can be anything with any law, as long as it does not act on the waves that are used.
+The field is in a box, so its waves can be counted. A pattern says how many quanta are in each wave. The rest of the universe can be anything with any law. Except in the section on matter, it does not act on the waves that are used.
 
 > **An exchange of quanta is the hand of a clock.** Take the quanta $q$ out of the field and put the quanta $p$ into it. The law turns this operation evenly, at the rate that belongs to the change of the energy ([Waveclocks](Waveclocks.lean) `swap_ticks`). Two exchanges with the same change of the energy and with no wave in common are two clocks with one rate (`clocks`). The simplest pair are two waves of one frequency (`pair`), for example the two polarisations of one wave of light. One quantum that goes from one wave to another one with nearly the same frequency gives a slow hand (`beat`).
 
-> **An unchanging state with enough quanta is a mixture of histories.** Let the state never change, and let the chance that there are too few quanta be at most $x^4$. Here enough means that the two clocks can be compared $5K^2/x^3+K$ times. Then the state is a mixture of histories with $K$ moments. They follow the law, and in each of them both hands show the same time. The errors are at most $5/\sqrt K$ for the clocks and $11\,x$ for everything else (`light`).
-
 ### All waves go on together
 
-Two waves give two clocks. But all waves can be used at once, in a room of any shape. Their frequencies can be anything. Ask each wave for its position.
+Ask each wave of the field for its position. The question is put with the reversed hands, which put a quantum in. This is always possible, also if the wave is empty.
 
-> **Every unchanging state with enough light is a mixture of moving waves.** Let the state never change, and let $n$ waves have at least $4n/x^3$ quanta each, except with a chance of at most $x^2$. Then the state is a mixture of finitely many histories. Each of them follows the law, for ever. In each of them every one of these waves is at every time where a wave of its frequency has to be, up to $x$. At every time the mixture shows what the unchanging state shows, up to $2x$, for everything that does not disturb the hands of these waves ([Anyroom](Anyroom.lean) `any_room`).
+> **Every unchanging state is a mixture of moving waves.** Let the state never change, and take $n$ waves of a room of any shape, with any frequencies. Then the state is a mixture of finitely many histories. Each of them follows the law, for ever. In each of them every one of the $n$ waves is at every time where a wave of its frequency has to be, up to $x$. At every time the mixture shows what the unchanging state shows, up to $2x$, for everything that leaves the reversed hands of these waves alone. The number $x<1/2$ can be as small as one likes ([Anyroom](Anyroom.lean) `any_room`).
 
 > **These are classical waves.** In each history the field has nearly a sharp value at every place and time (`sharp`). The values follow the equation of the room, for light the wave equation (`follows`). The same holds for sound, for weak gravitational waves in a box and for every other field without interaction, with its own equation.
 
+The error of the field is at most $x$ times the largest value that the field can have. A typical value of $n$ waves together is smaller than this by about $\sqrt n$, so $x$ has to be small against $1/\sqrt n$.
+
 The rest of the universe can be anything with any law, and it is part of the histories.
 
-> **What counters find.** A counter takes one quantum out of the field and cannot tell from which wave it comes. Take any list of at most $N$ counts, at any places and times. The chance of all these counts together is the average over the classical waves of the mixture: the product of the squared values of the wave at these places and times. The error is at most $(2N+3)\,x$ in units of the largest possible value (`counters`).
+**What this mixture is.** It is the old picture of a wave by its phase, for many waves at once. It exists for every state, also for one that changes. What is special about an unchanging state is that the law carries the histories along while the mixture as a whole stays the same. It is not the only way to divide the state. One can also say that the state is a mixture of itself, and then nothing moves. The histories are what one finds if the waves are asked for their positions, that is, if clocks are read.
 
-So two counts in a state that never changes are connected in the way in which a moving wave connects them. This has been seen: Hanbury Brown and Twiss found in 1956 that the quanta of steady light do not arrive independently of each other.
+### What counters find
 
-A small calculation shows it for a square room with 1600 standing waves ([numerics.py](numerics.py)). The side of the room has the length $\pi$, in units in which light goes the distance 1 in the time 1. All waves have the same number of quanta, so the state never changes and no time is special in it. A counter in the middle finds a quantum. Then a second count is most likely on a circle around the first one, and this circle grows with the speed of light. After the times 0.3, 0.6, 0.9 and 1.2 its radius is 0.24, 0.58, 0.88 and 1.18. The effect is small here, between 1 and 6 percent, because so many waves take part.
+> **For counters, light is a classical wave picked at random.** A counter takes one quantum out of the field and cannot tell from which wave it comes. Take a state with at least $N$ quanta in each wave, except with a chance of $\varepsilon^2$. There is one mixture of classical waves such that for any list of at most $N$ counts, at any places and times, the chance of all these counts together is the average over the mixture: the product of the squared values of the wave at these places and times. The error is at most $x+4\varepsilon$ in units of the largest possible value, and $x$ can be as small as one likes ([Counters](Counters.lean) `counters`).
+
+So two counts in a state that never changes are connected in the way in which a moving wave connects them. This has been seen: Hanbury Brown and Twiss found in 1956 that the quanta of steady light do not arrive independently of each other. The connection needs at least two waves. In a single wave the counts are independent here, while real thermal light in one wave comes in groups, because its strength varies.
+
+A small calculation shows it for a square room with 1600 standing waves ([numerics.py](numerics.py)). The side of the room has the length $\pi$, in units in which light goes the distance 1 in the time 1. All waves have the same number of quanta, so the state never changes and no time is special in it. The counters see slow waves best, and a counter in the middle sees only a quarter of all waves. It finds a quantum. Then a second count is most likely on a circle around the first one, and this circle grows with the speed of light. After the times 0.3, 0.6, 0.9 and 1.2 its radius is 0.24, 0.58, 0.88 and 1.18. The effect is small here, between 1 and 6 percent, because so many waves take part.
+
+### Matter in the light
+
+Now let something act on the light: an atom, a molecule or a larger piece of matter with any law of its own. It takes quanta out of the waves and puts them back. Light and matter together have one law, and this law does not depend on time.
+
+> **The matter follows Schrödinger's equation with a moving wave.** Let the state of light and matter never change, and let the matter exchange quanta with finitely many waves. The chance that one of these waves is empty is at most $\varepsilon^2$. Then the state is a mixture of finitely many histories. In each of them every wave goes on with its own frequency, and the matter follows a law that depends on time: Schrödinger's equation with the force of this classical wave. The error at the time $t\le T$ is at most $2\,t\,G\,(x+2TG\varepsilon)$ in the mean square over the histories. Here $G$ is the strength of the interaction, and $x$ can be as small as one likes ([Atomlight](Atomlight.lean) `in_light`, [Inlight](Inlight.lean) `matter`).
+
+> **Without empty waves the error goes away.** If the waves are never empty, every error is as small as one likes, for any time $T$. The mixture then shows exactly what the unchanging state shows, at every time, for everything about the matter (`sure`).
+
+So a force that depends on time comes out of a law that does not. The state of the whole has no time in it. The matter in each history has one, and it is shown by the light around it. The same holds for states that change (`mixed`).
+
+> **How much happens.** Take any quantity $P$ of the matter. In the whole state its mean never changes. In the histories it changes at least as much as it is connected with one of the waves: from the time $0$ to the time $t$ the changes in all histories together are at least $2\,\lvert\langle b\,\Phi,P\,\Phi\rangle\rvert\,\lvert\sin(ft/2)\rvert$, up to an error as small as one likes. Here $b$ is the hand of the wave and $f$ its frequency ([Swings](Swings.lean) `happens`).
+
+> **An atom goes up and down in a state that never changes.** The atom has two levels. One wave drives it with the strength $a$. A second wave does nothing to the atom and has the frequency $2a$. There is a state of the three that never changes, and in it the chance to find the atom up is one half at all times. In its histories this chance changes with time, together by at least $\tfrac12\lvert\sin(at)\rvert$, up to an error as small as one likes (`swings`).
+
+A few quanta are enough for this. The script computes one of the histories exactly, for $a=1$. The driving wave has one or two quanta and the second wave one or two.
+
+| Time | Chance for "up" in the whole state | Chance for "up" in the history |
+|---|---|---|
+| 0 | 0.500 | 0.998 |
+| 0.4 | 0.500 | 0.847 |
+| 0.8 | 0.500 | 0.485 |
+| 1.2 | 0.500 | 0.133 |
+| 1.57 | 0.500 | 0.003 |
+
+With only the driving wave there is no such swing. The state in which atom and wave share one quantum (`atom`) does not change either. In its histories the atom follows the moving wave, but its chance to be up stays one half.
 
 ### The comparison leaves an unchanging state
 
-In the section above every wave is asked for its position. One can ask for less, and only compare the waves with each other. Then the state still never changes after the question. This works for waves whose frequencies are whole multiples of one frequency, as for light between two mirrors or in a ring.
+Above every wave is asked for its position. One can ask for less, and only compare the waves with each other. Then the state still never changes after the question.
+
+> **Two waves of one frequency.** Let the state never change, and let the chance that there are too few quanta be at most $x^4$. Here enough means that the two clocks can be compared $5K^2/x^3+K$ times. Then the state is a mixture of histories with $K$ moments. They follow the law, and in each of them both hands show the same time. The errors are at most $5/\sqrt K$ for the clocks and $11\,x$ for everything else ([Waveclocks](Waveclocks.lean) `light`).
+
+This works for all waves together if their frequencies are whole multiples of one frequency, as for light between two mirrors or in a ring.
 
 > **All waves show one time.** Let the state never change, and let there be enough quanta in each of the waves, except with a chance of at most $x^4$. Then it is a mixture of histories that follow the law. In each history every wave is at every time where a wave of its frequency has to be, up to $5m/\sqrt K$ for a wave with $m$ times the lowest frequency ([Travels](Travels.lean) `together`).
 
@@ -63,13 +100,15 @@ The logarithm of the number of states is the entropy. For a universe with many p
 
 > **Light between two mirrors is full of clocks.** The frequencies are whole multiples of the lowest one, up to a highest frequency, and there is nothing else in the universe. The two clocks are the two polarisations of the lowest wave. If the energy goes up, the share of the states that do not contain these clocks goes to zero, with a bound that is computed ([Overtones](Overtones.lean) `light`).
 
-> **Light moves in nearly every state that never changes.** Take a room of any shape with finitely many waves, and nothing else. Take all energies up to $E$, each with the number of its states as its weight. The average share of the states that are not mixtures of moving waves is at most
+> **Nearly all states of light have enough quanta.** Take a room of any shape with $d$ waves, and nothing else. Take all energies up to $E$, each with the number of its states as its weight. The average share of the states for which $N$ counts do not look like counts of a moving wave, up to $x+4\varepsilon$, is at most
 >
-> $$\frac{L\,2^{d+1}F}{E\,x^2}.$$
+> $$\frac{d\,(N F_s+F)}{(E+F)\,\varepsilon^2}.$$
 >
-> Here $d$ is the number of waves, $L$ the number of quanta that each of the used waves needs, and $F$ the sum of their frequencies. So the share goes to zero if the energy goes up ([Anyroom](Anyroom.lean) `nearly_every`). For light between two mirrors it goes to zero for every single energy ([Travels](Travels.lean) `mirrors`).
+> Here $F$ is the sum of all frequencies and $F_s$ the sum for the waves that are used. So the share goes to zero if the energy goes up ([Roomcount](Roomcount.lean) `nearly_every`). For light between two mirrors it goes to zero for every single energy ([Travels](Travels.lean) `mirrors`).
 
-A count shows how large the share is ([numerics.py](numerics.py)). With 40 waves, up to 20 times the lowest frequency, and an energy of 20000 quanta of the lowest wave, 1.9 % of the patterns have fewer than 10 quanta in one of the lowest waves, and 18 % have fewer than 100. The proven bound is about twenty times larger than the count for small numbers.
+The proof counts patterns with the help of a volume. If no two patterns have the same energy, there is only one state for each energy, and the statement is simply a count of patterns. The script compares the bound with the exact share. For 10 waves, energies up to 200000 quanta of the lowest wave and 10 quanta in each wave, 1.5 % of the patterns have too few quanta, and the bound is 1.7 %. For 40 waves and 2 quanta in each it is 15 % and the bound 25 %. The bound is useful if the energy for each wave is large against the sum of all frequencies.
+
+For single energies between two mirrors the script counts as well. With 40 waves, up to 20 times the lowest frequency, and an energy of 20000 quanta of the lowest wave, 1.9 % of the patterns have fewer than 10 quanta in one of the lowest waves, and 18 % have fewer than 100. The bound of [Overtones](Overtones.lean) `few` is about twenty times larger than the count for small numbers.
 
 ### A counter sets two waves together
 
@@ -77,7 +116,7 @@ In [the study before](../ours/README.md), the comparison of two clocks was a que
 
 > **Counting makes two clocks agree.** Let each wave have more than $r$ quanta. After $r$ counts the hand of the second wave does what the hand of the first one does, times a number $u$ that the counts tell. The mean square of the difference, over all possible lists of counts, is exactly $3/r$ ([Counted](Counted.lean) `counted`, [Countedlight](Countedlight.lean) `light_counted`). If quanta are missing with a chance of $\varepsilon^2$, it is at most $2\,\varepsilon^2$ more (`nearly`).
 
-> **So a state that never changes becomes a mixture of histories by counting.** Each list of counts leaves a state that still never changes. For nearly all lists it is a history in which both waves show the same time (`light_histories`).
+> **So the counts prepare the histories.** Each list of counts leaves a state that still never changes. For nearly all lists the two waves then agree. Whoever asks one of them for the time finds a history in which the other one shows the same time (`light_histories`).
 
 That such counts set two waves together is known for beams of light and of atoms. The exact number for this counter, and the step to histories, are worked out here.
 
@@ -85,13 +124,13 @@ That such counts set two waves together is known for beams of light and of atoms
 
 In nearly all states with one energy the light moves in the histories. But this does not mean that much happens in other things. Take a thing $B$ that leaves one wave alone, and ask what it shows when this wave shows the time.
 
-> **Hardly anything is connected with a single wave.** Take $D$ independent states of the universe with one energy, each with a definite number of quanta in the wave. Take all states that are combinations of them. The share of the states in which the mean of $B$ changes by more than $\eta$ in the course of $K$ moments of this wave is at most $K^2\lVert B\rVert^2/((D-1)\,\eta^2)$ ([Uneventful](Uneventful.lean) `uneventful`).
+> **Hardly anything is connected with a single wave.** Take $D$ independent states of the universe with one energy, each with a definite number of quanta in the wave. Take all states that are combinations of them. The share of the states in which the mean of $B$, at some of $K$ moments of this wave, differs by $\eta$ or more from its mean in the whole state is at most $K^2\lVert B\rVert^2/((D-1)\,\eta^2)$ ([Uneventful](Uneventful.lean) `uneventful`).
 
-If there are many states with the same energy, this share is tiny. It is the reason why the movement of the light is hidden from somebody who knows only one wave: the other waves are such things as well. With only two states, $D=2$, an atom can swing fully with the time of the wave (`atom_swings`). What an atom does in the histories of `any_room`, in which all waves have their positions, is not worked out here. From what is known about nearly all states of large systems one expects that it moves at random. So a universe with an ordered history, like ours, seems to be a rare one among all universes with its energy.
+If there are many states with the same energy, this share is tiny. It is the reason why the movement of the light is hidden from somebody who knows only one wave: the other waves are such things as well. With only two states, $D=2$, an atom can swing fully with the time of the wave (`atom_swings`). What an atom does in the histories of `in_light` is Schrödinger's equation with the waves around it. In a typical state these waves are random, so one expects that it moves at random. So a universe with an ordered history, like ours, seems to be a rare one among all universes with its energy.
 
-### Real light acts on other things
+### Hands that do not turn evenly
 
-So far the law turned the hands exactly evenly. Real light is absorbed and scattered, so this holds only nearly and only for a while.
+For matter that takes and gives single quanta, the section on matter has all that is needed. For any other law, the hands turn only nearly evenly and only for a while. Something is left even then.
 
 > **Clocks are common for any law.** Take any law that turns two hands at one rate up to an error $\gamma$ during the stretch $T$, and any finite number of independent states that this law changes by at most $\rho$. Then the share of all their combinations that are not nearly mixtures of histories is at most $m/x^4$. Here $m$ is the chance that quanta are missing in the even mixture of all these states. The errors $\gamma$ and $\rho$ have to be small compared with $x^2/(K L^3)^{1/2}$ and $x^2/(KL)^{1/2}$ ([Allstates](Allstates.lean) `any_law`).
 
@@ -102,21 +141,25 @@ The condition on $\gamma$ is hard. It is the one from the section on clocks that
 ## Limits
 
 - **A field in a box.** Its waves can be counted. In infinite space the frequencies of a field lie dense, and in thermal equilibrium there no exact clock of this kind is to be expected. This case is not treated.
-- **The hands have the length one.** The hand of a wave takes out one quantum with the strength one. Real light and real counters take it out with a strength that grows like the root of the number of quanta. The law moves both in the same way. But the values of the field and the chances of counts are computed here for the hands. In a random state the strength of the real field is not sharp.
+- **The hands have the strength one.** The hand of a wave takes out one quantum with the strength one. Real light and real counters take it out with a strength that grows like the root of the number of quanta. The law moves both in the same way. But the values of the field, the chances of counts and the force on the matter are computed here for the hands.
 - **Asking for the position changes the numbers.** The mixture shows what the unchanging state shows for everything that leaves the hands alone, and for what counters find. Whoever measures the number of quanta in a wave can tell the state from the mixture.
-- **No matter that acts on the waves.** The exact statements need waves that nothing acts on. With absorption and scattering only `any_law` is left, with its hard condition.
-- **The number of moments.** In the comparison with $K$ moments in one round of the lowest wave, everything that happens faster is lost. In `any_room` there is no such limit.
-- **The bound for all rooms is weak.** The factor $2^{d+1}$ makes it useful only for few waves or very large energies. The bound for two mirrors is better.
+- **Finitely many waves, and a bounded force.** The matter exchanges quanta with finitely many waves, one at a time. The error for matter grows with the square of the time if waves can be empty.
+- **The example is made by hand.** The state with the swinging atom is special. In nearly all states a small thing is hardly connected with a single wave.
+- **The number of moments.** In the comparison of two clocks with $K$ moments in one round, everything that happens faster is lost. In `any_room` and for matter in the light there is no such limit.
 - **"Nearly all states" is a way of counting.** It says what is usual if no state with this energy is preferred. It does not say that our universe was picked in this way. The order that we see speaks against it.
 
 ## Prior work
 
 | Source | What it has | Relation |
 |---|---|---|
-| [Susskind and Glogower 1964](https://doi.org/10.1103/PhysicsPhysiqueFizika.1.49) | The operator that takes one quantum out of a wave with the strength one. | The hand of a single wave. |
+| [Susskind and Glogower 1964](https://doi.org/10.1103/PhysicsPhysiqueFizika.1.49); [Carruthers and Nieto 1968](https://doi.org/10.1103/RevModPhys.40.411); [Shapiro and Shepard 1991](https://doi.org/10.1103/PhysRevA.43.3795) | The operator that takes one quantum out of a wave with the strength one, and the chances for the phase of a wave. | The hand of a single wave, and the mixture of `any_room` for one wave. |
 | [Glauber 1963](https://doi.org/10.1103/PhysRevLett.10.84); [Sudarshan 1963](https://doi.org/10.1103/PhysRevLett.10.277) | Every state of light can be written as a weighted sum of classical waves. The weights can be negative. For light in thermal equilibrium they are positive. | So it was known that equilibrium light can be seen as a mixture of waves that move. A state with one exact energy is not covered by this, because its weights are not positive. |
 | Brańczyk, Chenu and Sipe 2017, [arXiv:1605.06518](https://arxiv.org/abs/1605.06518) | Thermal light in one dimension as a mixture of sets of pulses. A mixture of single pulses is not enough ([arXiv:1409.1926](https://arxiv.org/abs/1409.1926)). | Near `any_room` and `Travels`, for one state, the thermal one. Time and clocks are not discussed there. |
 | Rovelli 1990, [Phys. Rev. D 42, 2638](https://doi.org/10.1103/PhysRevD.42.2638); Colosi 2007, [arXiv:0711.4641](https://arxiv.org/abs/0711.4641); Milburn and Poulin 2005, [arXiv:quant-ph/0505175](https://arxiv.org/abs/quant-ph/0505175) | Two oscillators with a fixed total energy. One can tell the time for the other. | The simplest case of the pair of clocks used here. |
+| [Shirley 1965](https://doi.org/10.1103/PhysRev.138.B979); [Białynicki-Birula 1973](https://doi.org/10.1103/PhysRevA.8.3146); Guérin and Jauslin 2003, [arXiv:quant-ph/0402173](https://arxiv.org/abs/quant-ph/0402173) | An atom in a wave with many quanta follows Schrödinger's equation with a classical wave. A wave with a fixed number of quanta acts like a classical wave whose phase is not known. | The known limit behind `in_light`. |
+| Ginibre, Nironi and Velo 2006, [arXiv:math-ph/0411046](https://arxiv.org/abs/math-ph/0411046); Correggi, Falconi and Olivieri 2023, [arXiv:1909.13313](https://arxiv.org/abs/1909.13313) | A proof that matter in a field with very many quanta follows a law that depends on time. The second paper treats any family of states, many waves and the true strength. | The nearest work to `mixed`. It is stronger in the kind of states and in the strength. It is a limit without a bound for the error. Unchanging states are not discussed there. Here there are bounds for the error, and few quanta are enough because the hands have the strength one. |
+| Pérez-González, Kohler and Benito 2026, [arXiv:2609.21741](https://arxiv.org/abs/2609.21741) (preprint) | An unchanging state of an atom and one wave contains the movement of the driven atom. | The nearest work to `atom` in physics, for one wave and with the true strength. |
+| Briggs and Rost 2000, [arXiv:quant-ph/9902035](https://arxiv.org/abs/quant-ph/9902035); Gemsheim and Rost 2023, [arXiv:2309.05159](https://arxiv.org/abs/2309.05159) | Time in Schrödinger's equation comes from the surroundings of a system, in a state of the whole with one energy. | The same aim. There the surroundings are given, and the force depends on the state that is chosen for them. Here they are the waves of a field. |
 | Hanbury Brown and Twiss 1956, [Nature 177, 27](https://doi.org/10.1038/177027a0) | Counts of quanta in steady light come in groups. | An observation of what `counters` says for two counts. |
 | Javanainen and Yoo 1996; Castin and Dalibard 1997; Mølmer 1997 | Counting atoms or quanta from two sources, without knowing from which, gives them a phase difference. | The mechanism of `Counted`. |
 | Sanders, Bartlett, Rudolph and Knight 2003, [arXiv:quant-ph/0306076](https://arxiv.org/abs/quant-ph/0306076) | Light with a fixed number of quanta behaves like light with a phase if only phase differences are asked for. | The reason why comparing waves makes a field visible. |
@@ -125,7 +168,7 @@ The condition on $\gamma$ is hard. It is the one from the section on clocks that
 | Albrecht and Iglesias 2008, [arXiv:0708.2743](https://arxiv.org/abs/0708.2743) | Other clocks give other laws. | Here the law is given, and it decides what is a clock. |
 | Boddy, Carroll and Pollack 2014, [arXiv:1405.0298](https://arxiv.org/abs/1405.0298) | In a state that never changes nothing fluctuates, as long as nothing in it makes a record. | Not in conflict with this page: the histories are found by comparing things inside. |
 
-No paper was found that says that nearly every state of one energy is a mixture of histories with moving light, that takes the clock from the field itself, or that has these bounds. The search cannot show that there is none, and no priority is claimed. The mathematics is simple: a comparison, an average and a count.
+No paper was found that says that nearly every state of one energy is a mixture of histories with moving light, that takes the clock from the field itself, or that has bounds for matter in every unchanging state. The search cannot show that there is none, and no priority is claimed. The mathematics is simple: a comparison, an average and a count.
 
 ## Files
 
@@ -135,7 +178,12 @@ No paper was found that says that nearly every state of one energy is a mixture 
 | [Waveclocks](Waveclocks.lean) | Exchanges of quanta as the hands of clocks. Twenty-seven machine-checked statements |
 | [Frequent](Frequent.lean) | The share of all unchanging states with one energy that contain the clocks. Twenty-two machine-checked statements |
 | [Overtones](Overtones.lean) | The same for light between two mirrors, with the states counted. Twelve machine-checked statements |
-| [Anyroom](Anyroom.lean) | Light in a room of any shape: moving waves, counters, and the share of the states. Twenty-five machine-checked statements |
+| [Anyroom](Anyroom.lean) | Light in a room of any shape: every unchanging state is a mixture of moving waves. Sixteen machine-checked statements |
+| [Counters](Counters.lean) | What somebody finds who counts quanta. Thirty machine-checked statements |
+| [Roomcount](Roomcount.lean) | How many states have enough quanta, for a room of any shape. Eleven machine-checked statements |
+| [Inlight](Inlight.lean) | Matter and waves that act on each other, for any waves and any state. Twenty-four machine-checked statements |
+| [Atomlight](Atomlight.lean) | Matter in the waves of a field, and an atom in one wave. Thirty-two machine-checked statements |
+| [Swings](Swings.lean) | How much happens in the histories, and an atom that goes up and down. Seventeen machine-checked statements |
 | [Travels](Travels.lean) | All waves compared with the lowest one, for whole multiples of one frequency. Fourteen machine-checked statements |
 | [Counted](Counted.lean) | Counting quanta makes two clocks agree. Sixty-three machine-checked statements |
 | [Countedlight](Countedlight.lean) | The same for two waves of a field. Six machine-checked statements |

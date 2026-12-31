@@ -675,10 +675,15 @@ EXPECTED = {
     "ours/Allwaves.lean": 14,
     "light/Travels.lean": 14,
     "ours/Anyclocks.lean": 12,
-    "light/Anyroom.lean": 25,
+    "light/Anyroom.lean": 16,
     "light/Counted.lean": 63,
     "light/Countedlight.lean": 6,
     "light/Uneventful.lean": 51,
+    "light/Counters.lean": 30,
+    "light/Roomcount.lean": 11,
+    "light/Inlight.lean": 24,
+    "light/Atomlight.lean": 32,
+    "light/Swings.lean": 17,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1252,10 +1257,15 @@ IMPORTS = {
     "light/Overtones.lean": ("light/Frequent.lean",),
     "light/Travels.lean": ("ours/Allwaves.lean", "light/Overtones.lean"),
     "ours/Anyclocks.lean": ("ours/Allwaves.lean",),
-    "light/Anyroom.lean": ("ours/Anyclocks.lean", "light/Travels.lean"),
     "light/Counted.lean": ("ours/Matched.lean",),
     "light/Countedlight.lean": ("light/Counted.lean", "light/Waveclocks.lean"),
     "light/Uneventful.lean": ("ours/Happens.lean", "ours/Evenhanded.lean", "light/Waveclocks.lean"),
+    "light/Anyroom.lean": ("ours/Anyclocks.lean", "light/Travels.lean"),
+    "light/Counters.lean": ("light/Anyroom.lean",),
+    "light/Roomcount.lean": ("light/Counters.lean",),
+    "light/Inlight.lean": ("light/Anyroom.lean",),
+    "light/Atomlight.lean": ("light/Inlight.lean", "light/Counters.lean", "ours/Meddled.lean"),
+    "light/Swings.lean": ("light/Atomlight.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
