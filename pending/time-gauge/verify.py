@@ -663,7 +663,7 @@ EXPECTED = {
     "ours/Unfolds.lean": 30,
     "ours/Loosely.lean": 8,
     "ours/Somewhere.lean": 9,
-    "ours/Matched.lean": 31,
+    "ours/Matched.lean": 33,
     "ours/Happens.lean": 8,
 }
 # Files that import others here. Each is compiled after the files it lists.

@@ -6,7 +6,7 @@
 
 - **What is used.** The rules of quantum mechanics, and clocks that show the time up to a known error. For the main result it is not used that the universe never changes, that the clocks are perfect, that they run for ever, that the readings do not disturb each other, or what the spacetime is.
 - **What is observed.** The time scales of national laboratories are within a few billionths of a second of each other ([numbers](#in-numbers)).
-- **What stays open.** Quantum mechanics for the universe as a whole is an assumption. Somebody still has to say which things are the hands of the clocks. Why our universe contains things that run by one law is not explained here.
+- **What stays open.** Quantum mechanics for the universe as a whole is an assumption. Somebody still has to say which things are the hands of the clocks. Why our universe contains clocks is not explained here.
 
 See [Limits](#limits). The whole answer is on the page [Does time emerge from quantum clocks?](../VERDICT.md)
 
@@ -109,7 +109,9 @@ A small calculation shows what happens ([numerics.py](numerics.py)). One clock h
 
 > **Clocks that agree once agree for ever.** The law does not change by how much two hands miss each other. This holds in every state, also in a universe that changes (`Two.stays`). Comparing the first clock with a third one does not spoil the agreement of the first two, if the first clock is perfect (`Two.lasting`). So any number of clocks can be set one after the other.
 
-This is why the agreement of the clocks is not one more assumption about the state of our universe. Two clocks with the same rate have a fixed difference, and one has to ask for it once. The mathematics of this is simple. What is needed is that there are clocks with the same rate. We observe this: atoms of one kind all have the same frequency.
+> **The clocks need not have the same rate.** It is enough that some number of steps of one takes as long as some number of steps of the other. Then these steps are two clocks with one rate, and everything above holds for them (`geared`). Their common hand goes round faster, so it shows the time within one of its own rounds.
+
+This is why the agreement of the clocks is not one more assumption about the state of our universe. Two clocks with the same rate have a fixed difference, and one has to ask for it once. The mathematics of this is simple. What is needed is that there are clocks whose rates have a common measure. We observe this: atoms of one kind all have the same frequency.
 
 Here the law turns the hands exactly evenly. For clocks that gain and lose, the number of marks is limited, and this is not computed here. Such clocks have to be compared again from time to time, as the laboratories do. For our best clocks the section before is enough, because they already agree.
 
@@ -204,7 +206,7 @@ So "time emerges from quantum clocks" holds for our universe in this sense: the 
 - **Comparisons in gravity.** `Unaided` assumes a comparison for every two clocks, not only for clocks that meet, and that the comparisons come from states with positive lengths. A full theory of gravity that supplies them is not known.
 - **The direction of time** is not treated here. It needs records ([direction](../direction/README.md)).
 - **Mixtures of histories.** For given clocks that keep their own energy, most states have no agreement, so there is no single time that everybody would read. They are mixtures of histories in which the clocks agree, with other zero points in each. Which of these histories one is in shows when the clocks are compared.
-- **Why there are clocks** is not explained: things that the law turns at the same rate and that do not disturb each other.
+- **Why there are clocks** is not explained: things that the law turns evenly and that do not disturb each other. Quantum field theory has candidates. A free wave of one frequency has energies at equal distances, so it has a hand that the law turns evenly. This is not proved here.
 
 ## Prior work
 
@@ -246,7 +248,7 @@ The ingredients are known. No paper was found that has the main result with its 
 |---|---|
 | [Within.lean](Within.lean) | The main result: clocks that are fixed things in the universe divide the state without time into moments, in any spacetime. Thirty-five audited declarations. |
 | [Unfolds.lean](Unfolds.lean) | The other way round: a history with a law from a state that never changes. Thirty. |
-| [Matched.lean](Matched.lean) | Any two clocks that run by one law agree after they have been compared, so every unchanging state with two of them is a mixture of histories. Thirty-one. |
+| [Matched.lean](Matched.lean) | Any two clocks that run by one law agree after they have been compared, so every unchanging state with two of them is a mixture of histories. Thirty-three. |
 | [Happens.lean](Happens.lean) | What happens in such a history, read from the unchanging state. Eight. |
 | [Loosely.lean](Loosely.lean) | A history from an unchanging state for clocks that run only nearly evenly. Eight. |
 | [Somewhere.lean](Somewhere.lean) | Clocks when every place can be moved on by itself, as in general relativity. Nine. |

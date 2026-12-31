@@ -30,6 +30,37 @@ noncomputable def left (a b : V →L[ℂ] V) (L : ℕ) (w : ℂ) (Φ : V) : V :=
 
 variable {U : ℝ → V ≃ₗᵢ[ℂ] V} {a b : V →L[ℂ] V} {ω : ℝ} {Φ : V} {L : ℕ} {w : ℂ}
 
+/-- An even turn, made several times. -/
+theorem turn_steps {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] {U : ℝ → V ≃ₗᵢ[ℂ] V} {c : V →L[ℂ] V} {α : ℝ} (ticks : ∀ t v, c (U t v) = turn (α * t) • U t (c v)) (n : ℕ) (t : ℝ) (v : V) : (c ^ n) (U t v) = turn (n * α * t) • U t ((c ^ n) v) := by
+  induction n with
+  | zero => simp [turn]
+  | succ n ih =>
+    rw [pow_succ', ContinuousLinearMap.mul_apply, ih, map_smul, ticks, smul_smul, ContinuousLinearMap.mul_apply, ← turn_add]
+    congr 2
+    push_cast
+    ring
+
+/-- **The clocks need not have the same rate.** Let the law turn the hand `a` at the rate `α` and the hand `b` at the rate `β`. If `q` steps of the first take as long as `p` steps of the second, then these steps are two clocks of one rate, and everything on this page holds for them. The common hand goes round `q` times while the hand `a` goes round once, so it shows the time within one of its own rounds. -/
+theorem geared {α β : ℝ} {p q : ℕ} (full : a * adjoint a = 1) (small : ‖b‖ ≤ 1) (apart : a * b = b * a) (free : adjoint a * b = b * adjoint a) (first : ∀ t v, a (U t v) = turn (α * t) • U t (a v)) (second : ∀ t v, b (U t v) = turn (β * t) • U t (b v)) (same : q * α = p * β) (runs : q * α ≠ 0) : Two U (a ^ q) (b ^ p) (q * α) where
+  full := by
+    have star : ∀ n : ℕ, adjoint (a ^ n) = adjoint a ^ n := fun n => star_pow a n
+    rw [star]
+    clear same runs
+    induction q with
+    | zero => simp
+    | succ n ih => rw [pow_succ, pow_succ', mul_assoc, ← mul_assoc a, full, one_mul, ih]
+  small := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by
+    rw [one_mul]
+    exact Foretold.pow_small (fun v => (b.le_opNorm v).trans (mul_le_of_le_one_left (norm_nonneg _) small)) p v
+  apart := (Commute.pow_pow (show Commute a b from apart) q p).eq
+  free := by
+    have star : adjoint (a ^ q) = adjoint a ^ q := star_pow a q
+    rw [star]
+    exact (Commute.pow_pow (show Commute (adjoint a) b from free) q p).eq
+  first t v := turn_steps first q t v
+  second t v := by rw [same]; exact turn_steps second p t v
+  runs := runs
+
 section two
 variable (h : Two U a b ω)
 include h
@@ -499,7 +530,7 @@ theorem two : Two (fun t : ℝ => Anyhow.go (Nochoice.idle (ℝ × ℝ) ℂ) (t,
 /-- The state in which the two clocks know nothing of each other. -/
 noncomputable def strange : World (ℝ × ℝ) ℂ := as fun _ => 1
 
-/-- **It never changes, and in it the two hands are at right angles**: they do not agree at all. The second clock always shows something. So `Two.time` holds for it without any agreement: comparing the clocks makes their time. -/
+/-- **It never changes, and in it the two hands are at right angles**: they do not agree at all. The second clock always shows something. So `Two.time` holds for it without any agreement: comparing the clocks makes one time that both of them show. -/
 theorem strange_rest : ‖strange‖ = 1 ∧ (∀ t : ℝ, ∃ p : ℂ, Anyhow.go (Nochoice.idle (ℝ × ℝ) ℂ) (t, t) strange = p • strange) ∧
     ⟪Nochoice.spun (angle false) (1 : ℂ →L[ℂ] ℂ) strange, Nochoice.spun (angle true) (1 : ℂ →L[ℂ] ℂ) strange⟫_ℂ = 0 ∧ ∀ n : ℕ, ‖(Nochoice.spun (angle true) (1 : ℂ →L[ℂ] ℂ) ^ n) strange‖ = 1 := by
   have h1 : Held fun _ : ℝ × ℝ => (1 : ℂ) := ⟨1, fun _ => by simp⟩
@@ -528,6 +559,8 @@ theorem strange_rest : ‖strange‖ = 1 ∧ (∀ t : ℝ, ∃ p : ℂ, Anyhow.g
 
 end example_
 
+#print axioms turn_steps
+#print axioms geared
 #print axioms Two.back
 #print axioms Two.a_small
 #print axioms Two.a_le
