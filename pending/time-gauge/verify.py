@@ -778,6 +778,14 @@ EXPECTED = {
     "light/Manyforce.lean": 7,
     "light/Manyworld.lean": 7,
     "light/Litwaves.lean": 3,
+    "light/Powers.lean": 23,
+    "light/Rowsum.lean": 8,
+    "light/Askall.lean": 18,
+    "light/Asklight.lean": 22,
+    "light/Courses.lean": 1,
+    "light/Lightclock.lean": 15,
+    "light/Coursetime.lean": 4,
+    "light/Lighttime.lean": 6,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1452,6 +1460,13 @@ IMPORTS = {
     "light/Manyforce.lean": ("light/Litatoms.lean",),
     "light/Manyworld.lean": ("light/Strongwaves.lean", "light/Sharedtime.lean"),
     "light/Litwaves.lean": ("light/Manyworld.lean", "light/Manyforce.lean"),
+    "light/Askall.lean": ("light/Powers.lean", "light/Rowsum.lean"),
+    "light/Asklight.lean": ("light/Askall.lean", "light/Geomcount.lean"),
+    "light/Courses.lean": ("light/Inlight.lean",),
+    "light/Coursetime.lean": ("light/Lightclock.lean", "light/Lawstands.lean"),
+    "light/Lighttime.lean": ("light/Lightclock.lean", "light/Coursetime.lean"),
+    "light/Powers.lean": ("polarized/Portrait.lean",),
+    "light/Lightclock.lean": ("light/Asklight.lean", "light/Courses.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
