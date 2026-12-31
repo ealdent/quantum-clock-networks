@@ -597,7 +597,7 @@ for i in (5, 50, 500):
     print(f"    {cap:9d}        {most:5d}                              {max(abs(x) for x in rest_.values())}                 {largest}                                         {whole_}")
     assert all(x == 0 for x in rest_.values()) and largest == 0 and whole_ == Fraction(1, 4)
 
-# The same state, divided further (Always.own_pushed, Everystate.division_moves). In each part the atom has a state of its own.
+# The same state, divided further (Nothingacts.own_pushed, Everystate.division_moves). In each part the atom has a state of its own.
 print("13. The same state, divided until the atom has a state of its own in each history")
 def rung(v, t):    # the law, solved exactly: only the two states of a pair exchange a quantum, with the strength one
     out = {}

@@ -740,8 +740,9 @@ EXPECTED = {
     "light/Owndivide.lean": 7,
     "light/Owndivided.lean": 2,
     "light/Ownfiner.lean": 10,
-    "light/Notstill.lean": 7,
+    "light/Notstill.lean": 11,
     "light/Nothingacts.lean": 10,
+    "light/Tieduniverse.lean": 9,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1381,6 +1382,7 @@ IMPORTS = {
     "light/Alwaysmoves.lean": ("light/Atomalways.lean", "light/Howstrong.lean"),
     "light/Notalone.lean": ("light/Alwaysmoves.lean",),
     "light/Notstill.lean": ("light/Notalone.lean", "light/Ownfiner.lean"),
+    "light/Tieduniverse.lean": ("light/Notstill.lean", "light/Nothingtuned.lean", "light/Alltogether.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
