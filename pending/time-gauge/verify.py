@@ -769,6 +769,15 @@ EXPECTED = {
     "light/Everylight.lean": 6,
     "light/Litatoms.lean": 10,
     "light/Anystate.lean": 9,
+    "light/Twolists.lean": 6,
+    "light/Geomcount.lean": 12,
+    "light/Fulllists.lean": 6,
+    "light/Allstrong.lean": 3,
+    "light/Manylaid.lean": 21,
+    "light/Strongwaves.lean": 11,
+    "light/Manyforce.lean": 7,
+    "light/Manyworld.lean": 7,
+    "light/Litwaves.lean": 3,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1430,11 +1439,19 @@ IMPORTS = {
     "light/Lightkept.lean": ("light/Glowkept.lean", "light/Lawstands.lean"),
     "light/Partslight.lean": ("light/Askeach.lean", "light/Lightkept.lean", "light/Bodybound.lean"),
     "light/Selectedbody.lean": ("light/Partslight.lean", "light/Commontime.lean"),
-    "light/Manywaves.lean": ("light/Selectedbody.lean",),
-    "light/Everylight.lean": ("light/Manywaves.lean", "light/Atomalways.lean"),
-    "light/Litatoms.lean": ("light/Everylight.lean", "light/Sharedtime.lean"),
     "light/Stirring.lean": ("light/Everystate.lean",),
     "light/Anystate.lean": ("light/Lightkept.lean", "ours/Digital.lean"),
+    "light/Manywaves.lean": ("light/Selectedbody.lean", "light/Anystate.lean"),
+    "light/Everylight.lean": ("light/Manywaves.lean", "light/Atomalways.lean"),
+    "light/Litatoms.lean": ("light/Everylight.lean", "light/Sharedtime.lean"),
+    "light/Geomcount.lean": ("light/Waveclocks.lean",),
+    "light/Fulllists.lean": ("light/Twolists.lean", "light/Anyenergy.lean"),
+    "light/Allstrong.lean": ("light/Fulllists.lean", "light/Geomcount.lean"),
+    "light/Manylaid.lean": ("light/Strongstate.lean",),
+    "light/Strongwaves.lean": ("light/Allstrong.lean", "light/Manylaid.lean"),
+    "light/Manyforce.lean": ("light/Litatoms.lean",),
+    "light/Manyworld.lean": ("light/Strongwaves.lean", "light/Sharedtime.lean"),
+    "light/Litwaves.lean": ("light/Manyworld.lean", "light/Manyforce.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

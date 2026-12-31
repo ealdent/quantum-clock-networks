@@ -40,9 +40,9 @@ def Entangled (h : ∀ i, Qk i →L[ℂ] Qk i) (D : ∀ i, Submodule ℝ (Qk i �
 theorem no_own_state (all : Bound.{u, v} h D A hi c e) : Entangled.{u, v} h D A hi (fun i => c i / 6) e := fun lo δ lo0 δ0 G G0 => by
   have d0 : 0 < min δ (δ ^ 2 / 8) := lt_min δ0 (by positivity)
   obtain ⟨T, -, -, all⟩ := all lo _ 0 lo0 d0
-  obtain ⟨N₀, all⟩ := all G G0
+  obtain ⟨r, N₀, r0, all⟩ := all G G0
   refine ⟨N₀, fun {κ _ _ W _ _ _ β _ _} kind f s a E P R g U N Φ L B hU one rest big b p p1 => ?_⟩
-  obtain ⟨J, _, χ, w, ρ, q, M⟩ := all kind f s a E P R g U N Φ L B hU one rest big
+  obtain ⟨J, _, χ, w, ρ, q, M⟩ := all kind f s a E P R g U N Φ L B hU one (Anystate.never_hardly one rest T r0.le) big
   obtain ⟨X, x1, t, t0, tT, more⟩ := M.changes b
   have k := more.trans_le (change_small B.inside M.common p1 x1 t0 tT d0.le)
   set η := ‖other (fun X => beside (κ := κ) (E b X)) p Φ‖ with hη

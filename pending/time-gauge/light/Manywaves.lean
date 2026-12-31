@@ -1,6 +1,9 @@
 import Selectedbody
+import Anystate
 
 /- **All bodies in strong light change, and the number of the waves does not matter.** `Commontime.one_time` has a number `c b` for each body that depends on the waves: on how many there are and on how near their frequencies are to each other. For real light, with very many waves whose frequencies are very near each other, this number can be extremely small. Here the number `c` depends only on the kind of the body and on the highest frequency (`many_waves`). The time depends also on the lowest frequency and on the error. The number of quanta in a unit depends also on the whole strength of the interaction. None of them depends on the number of the waves, on the distances between their frequencies, on the state, or on the number of the bodies, except through the bounds for the strength of the interaction. These bounds add up the strengths of all waves. If very many waves act with phases that have nothing to do with each other, the sum can be much larger than the force that the matter feels, and then the number `c` is small again. What counts is the whole force of the light on the body (`strength`), and the bound is linear in it.
+
+The state need not be exactly unchanging. It is enough that it hardly changes during the time `T` (`Anystate.Hardly`). A state that never changes is of this kind for all times (`Anystate.never_hardly`).
 
 `Everylight` puts in the two conditions of `Stirring`, and it says what follows for the unchanging state itself.
 
@@ -11,6 +14,7 @@ open ContinuousLinearMap
 open Inlight (Evolves drive)
 open Waveclocks (Field law beside)
 open Truelight (glow)
+open Anystate (Hardly)
 open Standstill Restless Onlyeven Eachbody Askeach Commontime Notalone Stirring Bodybound Selectedbody Partslight
 
 universe u v
@@ -72,18 +76,18 @@ variable {K : Type} {Qk : K → Type*} [∀ i, NormedAddCommGroup (Qk i)] [∀ i
 
 /-- **The bound for all light and all states at once.** There are finitely many kinds `i` of bodies. A body of the kind `i` has the energy `h i`, a coupling to the light of at most `A i`, and forces from the set `D i`. The highest frequency is `hi`. The numbers `c i` and `e i` are given.
 
-For every lowest frequency `lo > 0` and every error `δ` there is a time `T`. For every strength `G` of the whole interaction there is a number `N₀`. All this is fixed before anything is said about the waves, about the bodies, and about the state. Now take any light with finitely many waves and frequencies between `lo` and `hi`, any finite number of bodies of these kinds (`Bodies`), and any state `Φ` of all of it that never changes, with waves measured in units of at least `N₀` quanta. Then there are finitely many histories as in `Moved`. They are a mixture that shows for each single body what `Φ` shows. -/
+For every lowest frequency `lo > 0` and every error `δ` there is a time `T`. For every strength `G` of the whole interaction there are a number `N₀` and a number `r > 0`. All this is fixed before anything is said about the waves, about the bodies, and about the state. Now take any light with finitely many waves and frequencies between `lo` and `hi`, any finite number of bodies of these kinds (`Bodies`), and any state `Φ` of all of it that changes by at most `r` during the time `T`, up to a phase, with waves measured in units of at least `N₀` quanta. Then there are finitely many histories as in `Moved`. They are a mixture that shows for each single body what `Φ` shows. -/
 def Bound (h : ∀ i, Qk i →L[ℂ] Qk i) (D : ∀ i, Submodule ℝ (Qk i →L[ℂ] Qk i)) (A : K → ℝ) (hi : ℝ) (c e : K → ℝ) : Prop :=
-  ∀ lo δ T₀ : ℝ, 0 < lo → 0 < δ → ∃ T : ℝ, T₀ ≤ T ∧ 0 < T ∧ ∀ G : ℝ, 0 ≤ G → ∃ N₀ : ℕ,
+  ∀ lo δ T₀ : ℝ, 0 < lo → 0 < δ → ∃ T : ℝ, T₀ ≤ T ∧ 0 < T ∧ ∀ G : ℝ, 0 ≤ G → ∃ (r : ℝ) (N₀ : ℕ), 0 < r ∧
     ∀ {κ : Type u} [Countable κ] [DecidableEq κ] {W : Type v} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W] {β : Type} [Fintype β] [DecidableEq β] (kind : β → K)
       (f : κ → ℝ) (s : Finset κ) (a : ∀ b, κ → Qk (kind b) →L[ℂ] Qk (kind b)) (E : ∀ b, (Qk (kind b) →L[ℂ] Qk (kind b)) → (W →L[ℂ] W)) (P : ∀ b, ℝ → Qk (kind b) ≃ₗᵢ[ℂ] Qk (kind b)) (R : ℝ → W ≃ₗᵢ[ℂ] W) (g : κ → W →L[ℂ] W) (U : ℝ → Field κ W ≃ₗᵢ[ℂ] Field κ W) (N : κ → ℕ) (Φ : Field κ W),
-    Between lo hi G (fun b => A (kind b)) (fun b => D (kind b)) f s a g → Bodies E P (fun b => h (kind b)) a R g s → (Evolves (law f R) U fun _ => glow g N s) → ‖Φ‖ = 1 → (∀ t, ∃ p : ℂ, U t Φ = p • Φ) → (∀ k ∈ s, N₀ ≤ N k) →
+    Between lo hi G (fun b => A (kind b)) (fun b => D (kind b)) f s a g → Bodies E P (fun b => h (kind b)) a R g s → (Evolves (law f R) U fun _ => glow g N s) → ‖Φ‖ = 1 → Hardly U Φ T r → (∀ k ∈ s, N₀ ≤ N k) →
     ∃ (J : Type) (_ : Fintype J) (χ : J → Field κ W) (w : J → κ → ℂ) (ρ : J → κ → ℝ) (q : J → ∀ b, Qk (kind b)),
       Moved (fun b => c (kind b)) (fun b => e (kind b)) f R U g E P a N s Φ T δ χ w ρ q
 
 variable [∀ i, FiniteDimensional ℂ (Qk i)]
 
-/-- **In every unchanging state, all bodies in light change in one common time, however many waves the light has.** The bodies have finitely many levels, and they answer to the forces of the light (`Stirring.Answer`). Then there is a number `c i > 0` for each kind of body with the property `Bound`. This number depends only on the energy `h i`, on the set `D i` of the forces, on the bound `A i` for the coupling, on the numbers of `Answer`, and on the highest frequency `hi`. -/
+/-- **In every state that never or hardly changes, all bodies in light change in one common time, however many waves the light has.** The bodies have finitely many levels, and they answer to the forces of the light (`Stirring.Answer`). Then there is a number `c i > 0` for each kind of body with the property `Bound`. This number depends only on the energy `h i`, on the set `D i` of the forces, on the bound `A i` for the coupling, on the numbers of `Answer`, and on the highest frequency `hi`. -/
 theorem many_waves [Fintype K] {h : ∀ i, Qk i →L[ℂ] Qk i} {D : ∀ i, Submodule ℝ (Qk i →L[ℂ] Qk i)} {A c₀ e : K → ℝ} {hi : ℝ} (A0 : ∀ i, 0 ≤ A i) (hi0 : 0 < hi) (c0 : ∀ i, 0 < c₀ i) (e0 : ∀ i, 0 ≤ e i) (ans : ∀ i, Answer (h i) (D i) (2 * A i) (c₀ i) (e i)) :
     ∃ c : K → ℝ, (∀ i, 0 < c i) ∧ Bound.{u, v} h D A hi c e := by
   choose c c1 all using fun i => works.{u} (A0 i) hi0 (c0 i) (e0 i) (ans i)
@@ -119,8 +123,9 @@ theorem many_waves [Fintype K] {h : ∀ i, Qk i →L[ℂ] Qk i} {D : ∀ i, Subm
   have hy' : d ^ 2 + 2 * d ≤ y ^ 2 := by nlinarith
   have hη' : G * (2 * d + (d + y)) ≤ η := (mul_le_mul_of_nonneg_left (by linarith) G0).trans hη
   have hs' : 2 * T * η + 2 * T * d + d ≤ ε := by nlinarith
-  obtain ⟨N₀, there⟩ := Lightkept.moving_kept.{u, v} T0 G0 d0
-  refine ⟨N₀, fun {κ _ _ W _ _ _ β _ _} kind f s a E P R g U N Φ L B hU one rest big => ?_⟩
+  obtain ⟨r, r0, there⟩ := Anystate.moving_hardly.{u, v} G0 d0
+  obtain ⟨N₀, there⟩ := there T T0
+  refine ⟨r, N₀, r0, fun {κ _ _ W _ _ _ β _ _} kind f s a E P R g U N Φ L B hU one rest big => ?_⟩
   have hG : ∑ k ∈ s, ‖g k‖ ≤ G := L.total.trans (by linarith [Finset.sum_nonneg fun i (_ : i ∈ Finset.univ) => A0 i])
   have aG : ∀ b, ∑ k ∈ s, ‖a b k‖ ≤ G := fun b => (L.body b).trans (AG _)
   obtain ⟨J, _, χ, w, ρ, mov, str, _, lit₀, later⟩ := there f R U g N s Φ hU one rest big hG

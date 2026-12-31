@@ -128,7 +128,7 @@ theorem lit_universes [FiniteDimensional ℂ W] [Nontrivial W] (hE : ∀ b, Insi
   -- the error is small beside the strength
   obtain ⟨x, x0, xδ, xb⟩ := low (e := fun b => r b ^ 2 / 4 / (4 * r b ^ 2 + 1)) (fun b => by have := r0 b; positivity) δ0
   obtain ⟨T, T1, T0, all⟩ := all (f l) x (max T₀ (Real.pi / (2 * f l))) fl x0
-  obtain ⟨N₀, all⟩ := all (∑ b, ‖(r b : ℂ) • d b‖) (Finset.sum_nonneg fun b _ => norm_nonneg _)
+  obtain ⟨r₁, N₀, r1, all⟩ := all (∑ b, ‖(r b : ℂ) • d b‖) (Finset.sum_nonneg fun b _ => norm_nonneg _)
   refine ⟨T, (le_max_left _ _).trans T1, T0, max N₀ N₁, fun N big => ?_⟩
   obtain ⟨e, U, M, Ψ, small, strong⟩ := there N ((le_max_right _ _).trans big)
   refine ⟨e, U, _, small, strong, ?_⟩
@@ -137,7 +137,7 @@ theorem lit_universes [FiniteDimensional ℂ W] [Nontrivial W] (hE : ∀ b, Insi
   have at_l : ∀ j ∈ ({l} : Finset κ), j = l := fun j hj => Finset.mem_singleton.mp hj
   obtain ⟨J, y, χ, w, ρ, q, M⟩ := all (fun b => b) f {l} (fun b _ => (r b : ℂ) • d b) (placed E) P (sizes (later e R)) (does fun _ => ∑ b, E b ((r b : ℂ) • d b)) U N _
     ⟨fun j hj => by rw [at_l j hj], fun j hj => by rw [at_l j hj], fun b => by rw [Finset.sum_singleton], does_small (Sharedtime.force hE (fun b => (r b : ℂ) • d b) l), fun b _ _ z => dipole_real (dsym b) (r b) z⟩
-    B (Tieduniverse.one_wave kl hU) one (fun t => ⟨1, by rw [still t, one_smul]⟩) fun j hj => by rw [at_l j hj]; exact (le_max_left _ _).trans big
+    B (Tieduniverse.one_wave kl hU) one (Anystate.never_hardly one (fun t => ⟨1, by rw [still t, one_smul]⟩) T r1.le) fun j hj => by rw [at_l j hj]; exact (le_max_left _ _).trans big
   refine ⟨fun b => ?_, J, y, χ, w, ρ, q, ⟨M.common.weaker x0.le xδ, fun b m hm t t0 tT => (M.light b m hm t t0 tT).trans xδ, fun b m hm S => ?_, fun b => ?_⟩⟩
   · refine le_trans ?_ (strength_low fl one b (dsym b) (sq b) ((le_max_right _ _).trans T1) (contP b) M)
     have k := (le_div_iff₀ (by positivity)).mp (xb b)
