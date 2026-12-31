@@ -596,3 +596,58 @@ for i in (5, 50, 500):
     whole_ = max(abs(tied_(r, q, b, c)) for r in range(-3 * i - 3, 3 * i + 4) for q in (most, -most) for b in (0, 1) for c in (0, 1))
     print(f"    {cap:9d}        {most:5d}                              {max(abs(x) for x in rest_.values())}                 {largest}                                         {whole_}")
     assert all(x == 0 for x in rest_.values()) and largest == 0 and whole_ == Fraction(1, 4)
+
+# The same state, divided further (Always.own_pushed, Everystate.division_moves). In each part the atom has a state of its own.
+print("13. The same state, divided until the atom has a state of its own in each history")
+def rung(v, t):    # the law, solved exactly: only the two states of a pair exchange a quantum, with the strength one
+    out = {}
+    for (n, m, up), c in v.items():
+        turning_ = cmath.exp(-1j * (n + up + 1.5 * m) * t)
+        add(out, (n, m, up), c * turning_ * math.cos(t))
+        add(out, (n + 1, m, 0) if up else (n - 1, m, 1), -1j * c * turning_ * math.sin(t))
+    return out
+def positions(v, first_, second_, steps):    # a history: both waves get a position, in this number of steps
+    out = {}
+    for (n, m, up), c in v.items():
+        for r in range(steps):
+            for q in range(steps):
+                add(out, (n + r, m + q, up), c * cmath.exp(1j * (r * first_ + q * second_)) / steps)
+    return out
+def own(v):    # what the atom shows: the chance to be up, and how far its state is from a state of its own (0: it has one, 1/2: as far as possible)
+    m_ = [[sum(c * complex(v.get((n, m, b), 0)).conjugate() for (n, m, up), c in v.items() if up == a) for b in (0, 1)] for a in (0, 1)]
+    all_ = (m_[0][0] + m_[1][1]).real
+    return m_[1][1].real / all_, 1 - (sum(abs(x) ** 2 for row in m_ for x in row)) / all_ ** 2
+i = 10
+cap, most = 400 * i * i, 2 * i + 2
+here = cap + 3 * i + 1
+state_ = {(here - 1, 0, 1): .5, (here, 0, 0): .5, (cap - 1, most, 1): -.5, (cap, most, 0): .5}
+one_ = positions(state_, .7, 1.9, 16)
+parts_ = {b: {k: c for k, c in one_.items() if k[2] == b} for b in (1, 0)}
+print("    One history with a position of both waves, and its two parts, in which the atom starts up or down.")
+print("    time   up in the whole history   in the first part   in the second part   parts together   distance from a state of its own: whole, parts")
+for t in (0, .4, .8, 1.2, math.pi / 2):
+    w_, u_, d_ = own(rung(one_, t)), own(rung(parts_[1], t)), own(rung(parts_[0], t))
+    print(f"    {t:4.2f}   {w_[0]:.3f}                     {u_[0]:.3f}               {d_[0]:.3f}                {(u_[0] + d_[0]) / 2:.3f}            {w_[1]:.3f}, {u_[1]:.3f}, {d_[1]:.3f}")
+    assert abs(w_[0] - .5) < 1e-9 and abs(u_[0] - math.cos(t) ** 2) < .02 and abs(u_[0] + d_[0] - 1) < 1e-9 and abs(w_[1] - .5) < 1e-9 and max(u_[1], d_[1]) < .09
+
+# How usual is this? States drawn at random from one energy, for an atom in tune with the first wave, the usual approximation and a second wave that does nothing to it.
+print("14. States drawn at random from one energy: how much of the atom can change in the histories if only the waves have positions there")
+import random
+def movable(pairs, steps=16, angles=16):    # the state is a sum of pairs; in each pair atom and first wave have the interaction energy +1 or -1, and pairs differ in the quanta of the second wave
+    c_ = [[complex(dice.gauss(0, 1), dice.gauss(0, 1)) for _ in range(pairs)] for _ in (0, 1)]
+    size = sum(abs(x) ** 2 for row in c_ for x in row)
+    found_ = 0
+    for q in range(angles):
+        by = [cmath.exp(2j * math.pi * q * b / angles) for b in range(steps)]
+        p_, r_ = [[sum(by[b] * row[j - b] for b in range(max(0, j - pairs + 1), min(steps, j + 1))) for j in range(pairs + steps - 1)] for row in c_]
+        x_, y_ = sum(abs(z) ** 2 for z in p_), sum(abs(z) ** 2 for z in r_)
+        z_ = sum(u * v.conjugate() for u, v in zip(p_, r_))
+        found_ += math.sqrt((x_ - y_) ** 2 + 4 * abs(z_) ** 2) / (steps * angles * size)
+    return found_
+dice = random.Random(1)
+print("    independent states of this energy    distance from equal chances (1: a state of its own, 0: equal chances), mean of five states")
+seen_ = []
+for pairs in (1, 10, 100, 1000):
+    seen_.append(sum(movable(pairs) for _ in range(5)) / 5)
+    print(f"    {2 * pairs:8d}                             {seen_[-1]:.3f}")
+assert abs(seen_[0] - 1) < 1e-9 and seen_[0] > seen_[1] > seen_[2] > seen_[3] and seen_[3] < .2
