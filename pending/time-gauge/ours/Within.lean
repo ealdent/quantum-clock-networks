@@ -539,7 +539,7 @@ theorem Clock.law {b : V →L[ℂ] V} {ψ : ℝ → V} {ω δ : ℝ} {K : ℕ} (
   linarith
 
 omit [Fact (0 < T)] in
-/-- **Where nothing happens there is no clock.** If the states at two labels are the same up to a phase, then one hand cannot point in two opposite directions, unless its error is at least one. So an empty universe has no clock in the sense of `time`. In `Realclocks` it has one, because there the hand may be another operator at each label. -/
+/-- **Where nothing happens there is no clock.** If the states at two labels are the same up to a phase, then one hand cannot point in two opposite directions, unless its error is at least one. So an empty universe has no clock with an error below one. In `Realclocks` it has one, because there the hand may be another operator at each label. -/
 theorem none {b : V →L[ℂ] V} {v u : V} {p z : ℂ} {δ : ℝ} (one : ‖v‖ = 1) (same : u = p • v) (hp : ‖p‖ = 1) (hz : ‖z‖ = 1) (h1 : ‖b v - z • v‖ ≤ δ) (h2 : ‖b u - (-z) • u‖ ≤ δ) : 1 ≤ δ := by
   have e : b u - (-z) • u = p • (b v - (-z) • v) := by rw [same, map_smul, smul_sub, smul_comm]
   rw [e, norm_smul, hp, one_mul] at h2

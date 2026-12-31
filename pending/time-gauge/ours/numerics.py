@@ -214,3 +214,59 @@ for K in (1e5, 1e6, 1e7):
     fits = (K - 1) * d + slip
     assert fits <= 0.5
     print(f"   K = {K:.0e}: moments {30 * 86400 / K:.2g} s apart, law {2 * slip:.1e}, clocks {2 * (math.sqrt(K) * d + 2 / math.sqrt(K)):.1e} rad, chances {4 * fits:.1e}")
+
+print("6. Two clocks that know nothing of each other, before and after they are compared (Matched)")
+print("   marks L   K   disagreement before   mean square after (bound)   told: chance of the needle at 0, 1/4, 1/2 of the dial")
+# The state |5> |B> |0> + |5> |B - 1> |1>: a clock at a fixed energy, a clock and a needle with two levels. The total energy is fixed.
+for L, K in ((64, 8), (1024, 32), (8192, 64)):
+    high = L + K + 5
+    state = {(5, high, 0): math.sqrt(0.5), (5, high - 1, 1): math.sqrt(0.5)}
+    lower = lambda v, i: {tuple(x - (j == i) for j, x in enumerate(k)): c for k, c in v.items() if k[i] >= 1}
+    raise_ = lambda v, i: {tuple(x + (j == i) for j, x in enumerate(k)): c for k, c in v.items()}
+    dot = lambda u, v: sum(c.conjugate() * v[k] for k, c in u.items() if k in v)
+    gap = lambda u, v, w: math.sqrt(sum(abs(u.get(k, 0) - w * v.get(k, 0)) ** 2 for k in {**u, **v}))
+    before = gap(lower(state, 1), lower(state, 0), 1)
+    assert abs(dot(lower(state, 0), lower(state, 1))) == 0
+    rungs = [state]
+    for l in range(L - 1):
+        rungs.append(raise_(lower(rungs[-1], 1), 0))
+
+    def left(w):
+        out = {}
+        for l, v in enumerate(rungs):
+            c = w.conjugate() ** l / L
+            for k, x in v.items():
+                out[k] = out.get(k, 0) + c * x
+        return out
+
+    # The rungs are at right angles here, so all outcomes have the same chance and the same disagreement. Three of them are computed.
+    worst = 0.0
+    for k in (0, 1, L // 3):
+        w = turn(TAU * k / L)
+        chi = left(w)
+        assert abs(norm(chi.values()) ** 2 - 1 / L) < 1e-9
+        assert gap(lower(chi, 1), lower(chi, 0), w) <= 2 / L + 1e-12
+        worst = max(worst, L * gap(lower(chi, 1), lower(chi, 0), w) ** 2)
+    assert worst <= 4 / L + 1e-12
+    found = {k: c * math.sqrt(L) for k, c in left(1 + 0j).items()}
+
+    def mean(v):
+        one, two = lower(v, 0), lower(v, 1)
+        return {k: (one.get(k, 0) + two.get(k, 0)) / 2 for k in {**one, **two}}
+
+    steps6 = [found]
+    for l in range(K - 1):
+        steps6.append(mean(steps6[-1]))
+    shown = []
+    for theta in (0, TAU / 4, TAU / 2):
+        psi = {}
+        for l, v in enumerate(steps6):
+            c = turn(-theta * l) / math.sqrt(K)
+            for k, x in v.items():
+                psi[k] = psi.get(k, 0) + c * x
+        size = norm(psi.values()) ** 2
+        yes = sum(abs(psi.get((m, n, 0), 0) + psi.get((m, n, 1), 0)) ** 2 / 2 for m, n in {k[:2] for k in psi}) / size
+        shown.append(yes)
+    plus = sum(abs(state.get((m, n, 0), 0) + state.get((m, n, 1), 0)) ** 2 / 2 for m, n in {k[:2] for k in state})
+    assert abs(plus - 0.5) < 1e-12
+    print(f"   {L:7d}  {K:2d}   {before:.3f}                 {worst:.1e} ({4 / L:.1e})         " + ", ".join(f"{x:.3f}" for x in shown) + f"   (in the state without time: {plus:.3f})")

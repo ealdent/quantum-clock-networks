@@ -445,7 +445,7 @@ theorem Crowd.apart [Nonempty ι] (hK : K ≠ 0) {z : ℂ} (hz : ‖z‖ = 1) {k
   refine norm_sum_le_of_le _ fun l _ => ?_
   rw [norm_mul, norm_pow, norm_pow, mark_norm, one_pow, one_pow, one_mul, Complex.norm_real, Real.norm_eq_abs, abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr (x1 l))]
 
-/-- **One clock has to be left alone.** Whoever could reach the whole universe, with all its clocks, could tell the unchanging state from the mixture of its moments. The question "is the universe in the state `Φ`?" has the chance one in `Φ`. In the mixture of the `K` moments its chance is only `1 / K`. -/
+/-- **One clock has to be left alone.** Whoever could reach the whole universe, with all its clocks, could tell the unchanging state from the mixture of its moments. The question "is the universe in the state `Φ`?" has the chance one in `Φ`. In the mixture of the `K` moments its chance is only about `1 / K`. The moments are not brought to the length one here, and with their own lengths the sum is exactly `1 / K`. -/
 theorem Crowd.noticed (hK : K ≠ 0) : (K : ℝ)⁻¹ * ∑ k : Fin K, ‖⟪Φ, ask (mean b) K (mark K ^ (k : ℕ)) Φ⟫_ℂ‖ ^ 2 = 1 / K := by
   have k0 : 0 < K := Nat.pos_of_ne_zero hK
   have r0 : (0 : ℝ) < K := by exact_mod_cast k0
@@ -577,7 +577,7 @@ theorem pair_norm {L : ℕ} (hL : L ≠ 0) : ‖pair L‖ = 1 := by
     exact inv_mul_cancel₀ r0.ne'
   nlinarith [norm_nonneg (pair L), sq_nonneg (‖pair L‖ - 1)]
 
-/-- **Two clocks are enough, and nothing else is there.** The universe consists of two clocks. Its state never changes, and neither clock points anywhere. But the clocks are entangled, so that their hands agree as well as one likes. The conditions of `Crowd` hold for every number of moments `K`, with exact hands, `ε = 0`. So a history comes out in which both clocks turn. There is no outside time, no label and no further reference: each clock has only the other one. -/
+/-- **Two clocks are enough, and nothing else is there.** The universe consists of two clocks. Its state never changes, and neither clock points anywhere. But the clocks are entangled, so that their hands agree as well as one likes. The conditions of `Crowd` hold for every number of moments `K`, with exact hands, `ε = 0`. If `L` is so large that `(K - 1) 2 / √L ≤ 1 / 2`, a history comes out in which both clocks turn. There is no outside time, no label and no further reference: each clock has only the other one. -/
 theorem two {L : ℕ} (hL : L ≠ 0) (K : ℕ) : Crowd (fun t : ℝ => Anyhow.go (Nochoice.idle (ℝ × ℝ) ℂ) (t, t)) (fun i : Bool => Nochoice.spun (angle i) (1 : ℂ →L[ℂ] ℂ)) (pair L) K 1 (2 / √L) 0 where
   one := pair_norm hL
   rest t := ⟨1, by

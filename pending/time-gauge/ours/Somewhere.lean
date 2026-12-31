@@ -141,7 +141,7 @@ theorem ahead : Peaked.Reading fun g : (S → ℝ) × ℝ => turn g.2 where
 /-- The two clocks at a place are nearly together. Nothing else is fixed. -/
 noncomputable def places (S : Type*) (L : ℕ) : World ((S → ℝ) × ℝ) ℂ := as fun g => Peaked.kernel L (turn g.2)
 
-/-- **There is such a universe.** For any set of places `S` there is a state that obeys every constraint, with two clocks at every place that agree as well as one likes, for any number of moments. So every place has a history (`here`), and clocks at different places do not agree (`never`). -/
+/-- **There is such a universe.** For any set of places `S` there is a state that obeys every constraint, with two clocks at every place that agree as well as one likes, for any number of moments. If `L` is large enough for this number, every place has a history (`here`), and clocks at different places do not agree (`never`). -/
 theorem possible {L : ℕ} (hL : L ≠ 0) (K : ℕ) :
     Obeys (fun N : S → ℝ => Anyhow.go (Nochoice.idle ((S → ℝ) × ℝ) ℂ) (N, 0)) (places S L) ∧
     ∀ x : S, Agree (fun i : Bool => Nochoice.spun (angle x i) (1 : ℂ →L[ℂ] ℂ)) (places S L) K (2 / √L) 0 ∧
