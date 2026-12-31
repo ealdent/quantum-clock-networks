@@ -1,0 +1,182 @@
+\section{Can a more powerful quantum measurement improve the rate?}
+\label{sec:joint}
+
+Consider an ideal second experiment on the same $m$ preparations.
+The reader receives the calibrated oscillator pair $(X,Y)$ for both
+members of each chosen harmonic, with no gain error. The reader can
+retain the modes, use arbitrary quantum memory and perform a collective
+measurement. Each choice of a fresh doublet is classical and can use
+outcomes of operations on the memory. A mode already acquired is
+available for reuse. Grant at most $m$ copies of each harmonic and at
+most $2mB$ fresh doublets in total. This even allows reallocating access
+between preparations.
+
+\begin{theorem}[Collective measurements]\label{thm:joint}
+For either of the two references with frequency $r$, the minimax
+root mean squared error in this experiment satisfies
+\[
+ \frac{7}{32}\min(L,\delta_F)
+ \le \mathcal R_{\rm joint}
+ \le \min\{L/2,\sqrt{3}\,C_L\delta_P\},
+ \qquad \eta=0.
+\]
+The lower bound also holds if the total cap holds only in expectation
+for each input. The number of distinct available doublets is finite.
+\end{theorem}
+
+\begin{proof}
+The position comparisons are feasible, so only the lower bound needs
+proof. Use the full design at $\delta_F$ and $\epsilon_j=0$.
+Choose $\theta_0=L/2$, $\theta_1=\theta_0+\Delta$,
+$\Delta=\min(L,\delta_F)/2$. Write
+$(r,b)$ and $(s',c)$ for the two reference precision and shear pairs
+at $j$. Then
+\begin{equation}\label{eq:jointgap}
+ (s'-r)^2+(c-b)^2\le u_j^2/64,\qquad u_j=\delta_F/j^2 .
+\end{equation}
+Indeed $r$ has derivative at most $1/8$ in $z=\theta/j^2$.
+The WKB shear is $z^{3/2}/(8(1+z/4))$, with derivative bounded by
+$3/16$ since $\sqrt z\le 1+z/4$. Use
+$(1/8)^2+(3/16)^2<1/16$.
+
+At the first label take its reference vector. At the second use a
+product of pure doublets, leaving modes outside the band unchanged
+from their second reference. For $j\le N$ choose
+\[
+ (\rho,\beta)=(r,b)+\frac{(s'-r,c-b)}{1+d_j n_j}.
+\]
+Now $\rho\ge1$. The cost against the second reference is at most
+$(d_jw_j)^2/64$ by \eqref{eq:gap} and \eqref{eq:jointgap}, hence the
+weighted cost is at most $E/64$.
+Integrating the two radial wavefunctions on $\mathbb R^2$ gives the
+squared overlap $F_j$,
+\begin{equation}\label{eq:jointF}
+ F_j=\frac{4r\rho}{(r+\rho)^2+(b-\beta)^2},
+ \qquad 1-F_j\le v_j^2/256 .
+\end{equation}
+Both alternatives obey the spatial constraint. A momentum measurement
+can detect the different quadratic phases, but their residual separation
+is already included in \eqref{eq:jointF}.
+
+To see why adaptive quantum processing gives the same obstruction,
+purify the reader and keep orthogonal records of every classical
+address choice. One may defer all other readouts. At each stage the
+reader applies the same isometry under both hypotheses. An instrument
+with finitely many addresses can be represented this way by retaining
+the environment of its channel \cite[Theorem~8]{Ozawa}. Include an idle
+choice for stopped branches and pad to $mN$ stages. A fresh doublet
+is independent of the memory for these product alternatives.
+Choose the phases of its two vectors to give overlap $\sqrt{F_j}$.
+These choices preserve the output laws because the address histories
+are classical.
+
+At step $i$ let $a_{ij},b_{ij}$ be the subnormalized memory vectors
+in the sector requesting harmonic $j$, summing histories by orthogonal
+direct sum. Their squared norms are request probabilities. For the
+squared distance of the two purifications, appending the fresh vector
+changes the contribution of that sector by
+\[
+ 2(1-\sqrt{F_j})\Re\langle a_{ij},b_{ij}\rangle
+ \le (1-F_j)(\|a_{ij}\|^2+\|b_{ij}\|^2).
+\]
+This identity follows by expanding the squared distance before and
+after the tensor product. Common isometries preserve it. The initial
+distance is zero. Each of the two expected count vectors
+$(\sum_i\|a_{ij}\|^2)_j$ and $(\sum_i\|b_{ij}\|^2)_j$ is feasible.
+By \eqref{eq:dual} and \eqref{eq:jointF} the final squared distance is at
+most $2/256$. This argument also applies when all modes are supplied at
+once, by appending them before the joint operation.
+
+For unit final vectors $\psi,\varphi$ and an effect $M$, expand the
+difference of the expectations of the contraction $2M-I$ to bound
+the difference of the two probabilities by $\|\psi-\varphi\|\le1/8$.
+From any estimate report the second label with probability
+$(\widehat\theta-\theta_0)/\Delta$ clipped to $[0,1]$.
+The sum of the two testing errors is at least $7/8$ and each is at
+most the corresponding mean absolute error divided by $\Delta$.
+This proves the claimed lower bound.
+\end{proof}
+
+The calibrated quantum experiment uses the canonical convention
+\eqref{eq:canonical}. Access to $p_q/\sqrt{kt}=Y-X/(2kt)$ would expose
+an additional shear of order $1/k$. Likewise a known absolute raw
+position gain retains a leading area dependence. Theorem~\ref{thm:joint}
+makes no claim for either experiment. Nor does it model an oracle that
+supplies a coherent superposition of addresses.
+
+\subsection{Finite resources for the transported reference}
+\label{sec:hankelrate}
+
+The exactly conserved class is of particular interest. For this class
+one can specify a single numerical budget on the history without
+knowing the slice. Extending the finite result requires sensitivity at
+the lowest harmonics as well as an ultraviolet expansion.
+
+\begin{theorem}[Transported vacuum]\label{thm:hankelrate}
+For the Hankel prescription the raw-position experiment of
+Theorem~\ref{thm:finite} and the calibrated quantum experiment of
+Theorem~\ref{thm:joint} have the same respective orders
+$\min(L,\delta_F)$ as for the two $r$ references, with constants
+depending only on $L,p,s$. In the second experiment use $\eta=0$.
+The assertion holds for every $p\ge0$.
+\end{theorem}
+
+\begin{proof}
+Let $G(z)=g(\sqrt z)$, with $g$ from \eqref{eq:hankel}. By
+\eqref{eq:nicholson}, $G\ge1$ and $G$ is increasing and smooth from
+the right at zero. The precision and shear are
+$G(z)$ and $z^{3/2}G'(z)/G(z)$ at $z=\theta/j^2$. Both have bounded
+first derivatives on $[0,L]$. These facts give the lower bounds.
+For the raw experiment reduce the separation $\Delta$ by a fixed
+positive factor so that $G(\theta_1/j^2)-G(\theta_0/j^2)\le
+\delta_F/(8j^2)$. The construction \eqref{eq:lower} then works
+unchanged with these precisions. For joint access reduce the
+separation to ensure \eqref{eq:jointgap} for the new pair of functions.
+
+For the upper bound the key fact is
+\begin{equation}\label{eq:monotone}
+ \frac{d}{dz}\log\frac{G(z)}{G(z/4)}>0
+ \qquad (z\ge0).
+\end{equation}
+At zero this derivative is $3/32$. For $z>0$ differentiate
+\eqref{eq:nicholson} under the integral and then put $y=v\sqrt z/2$.
+The logarithmic slope $zG'(z)/G(z)$ is the mean of $h(y)=y^2/[2(1+y^2)]$
+under the density proportional to
+\[
+ p_z(y)=K_0(2y/\sqrt z)/\sqrt{1+y^2},\qquad y>0.
+\]
+The function $q(v)=-vK_0'(v)/K_0(v)$ is strictly increasing.
+Indeed the modified Bessel equation gives
+$q'(v)=v[(K_0'(v)/K_0(v))^2-1]>0$ because
+$K_0(v)=\int_0^\infty e^{-v\cosh a}\,da$ implies
+$-K_0'(v)>K_0(v)>0$ \cite[10.25.1, 10.32.9]{DLMF}.
+Thus for $0<a<b$ the logarithmic derivative of
+$K_0(ay)/K_0(by)$ is $[q(by)-q(ay)]/y>0$.
+In particular $p_z/p_{z/4}$ increases strictly.
+To compare means, choose $y_0$ with $h(y_0)$ the mean at $z/4$.
+The integral of
+\[
+ [h(y)-h(y_0)]\left[p_z(y)-
+       \frac{p_z(y_0)}{p_{z/4}(y_0)}p_{z/4}(y)\right]
+\]
+is strictly positive, proving \eqref{eq:monotone}.
+The derivative has a positive minimum on $[0,L]$.
+The reference bit probability in \eqref{eq:curves} is a smooth
+function of the log precision ratio with strictly positive derivative
+on its compact range. This gives a lower slope $c_L/j^2$ with
+$c_L>0$. The gain estimate and the entire score argument now apply.
+\end{proof}
+
+Each fixed finite WKB iteration $n\ge1$ also gives these rates with a
+specified low-mode completion. Choose a cutoff depending only on $n,L$
+and use $(r,b_r)$ below it at every area in the experiment. Above it
+the WKB precision as a function of $z$ has value $1$ and derivative
+$1/8$ at zero. Its log derivative can therefore be kept in
+$[1/10,3/20]$ by increasing the cutoff. The shear has bounded derivative
+there. In any pair crossing the cutoff the first harmonic uses $r$ and
+has $z\le 4L/(\text{cutoff})^2$. Its log derivative can be put in the
+same interval. In both cases the derivative of the log ratio is at
+least $1/10-(3/20)/4>0$. The finitely many lower pairs use
+Lemma~\ref{lem:meter}. This argument explains why arbitrary low-mode
+completions are harmless for qualitative propagation but require
+attention in a finite experiment.
