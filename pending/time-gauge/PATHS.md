@@ -45,13 +45,14 @@ The answer above was one about what is possible. These branches ask what is left
 | Branch | Question | Outcome |
 |---|---|---|
 | E1 | Does the universe have to be one that never changes? | No. Every universe has exactly one unchanging counterpart ([Anyhow](ours/Anyhow.lean), [Nochoice](ours/Nochoice.lean)). So this is a choice of description, and no evidence |
-| E2 | Do clocks have to be perfect? | No. A known error is enough ([Realclocks](ours/Realclocks.lean)). First attempts asked that the clocks are even in every state ([Imperfect](ours/Imperfect.lean)), then only in our history ([Foretold](ours/Foretold.lean), [Ourtime](ours/Ourtime.lean)). The last version asks nothing about how the clocks disturb each other |
-| E3 | Does the whole history come out, or only the clocks? | The whole history, up to errors that are computed ([Realclocks](ours/Realclocks.lean) `Good.everything`) |
+| E2 | Do clocks have to be perfect? | No. A known error is enough ([Within](ours/Within.lean)). First attempts asked that the clocks are even in every state ([Imperfect](ours/Imperfect.lean)), then only in our history ([Foretold](ours/Foretold.lean), [Ourtime](ours/Ourtime.lean)). The last version asks nothing about how the clocks disturb each other |
+| E3 | Does the whole history come out, or only the clocks? | The whole history, up to errors that are computed ([Within](ours/Within.lean) `time`) |
 | E4 | Can the parts be left out? | Yes ([Partless](ours/Partless.lean)). But which operators are the hands cannot be read from energy and state ([Retold](ours/Retold.lean)) |
 | E5 | Does the state say which things are clocks? | For given parts with given rates, yes ([Found](ours/Found.lean)). A crowd settles how each clock is to be read, a single clock does not ([Preferred](ours/Preferred.lean)) |
-| E6 | What if only comparisons between clocks have a meaning, as in gravity? | They are enough ([Unaided](ours/Unaided.lean)), and they fix the time ([Pinned](ours/Pinned.lean)). Comparisons of pairs are not enough |
+| E6 | What if only comparisons between clocks have a meaning, as in gravity? | They are enough ([Unaided](ours/Unaided.lean)), and they fix the time ([Pinned](ours/Pinned.lean)). Comparisons of pairs are not enough. That the clocks run has to be known: clocks that all stand still agree as well |
 | E7 | Do real black holes have a time? | Yes, in two ways. For the time in the relation between hole and radiation see C3. An evaporating hole is also a clock itself, for its whole life, with about as many moments as the square root of its entropy ([Remaining](holes/Remaining.lean), [Hawking](holes/Hawking.lean)) |
 | E8 | Can the moments of one universe have both an exact law and an order? | An exact law and an order that is sure up to a small chance, for moments that are far enough apart ([Fuller](holes/Fuller.lean)) |
+| E9 | Do the moments come from the clocks, or from the time that was left out? | From the clocks, if each clock is one fixed thing ([Within](ours/Within.lean)). The version before this one ([Realclocks](ours/Realclocks.lean)) let the hand be another operator at each time. Then an empty universe has moments as well, so that version alone does not answer the question |
 
 Tried and found false: that the average hand of clocks with different rates can show a time; that comparisons in a quantum theory can fail to close by an operator that loses nothing; that the best choice of the hands is always unique; that the own time of the radiation of a black hole is always the outside time times a temperature.
 

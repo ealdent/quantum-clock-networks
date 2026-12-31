@@ -1,9 +1,9 @@
-import Realclocks
+import Within
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
-/- **A universe with digital clocks.** Every clock has a dial with `n` marks and jumps from one mark to the next. The clocks need not show the same: clock `i` is ahead by `z i` marks, with `z i` at most `r`. The law jumps as well. This universe meets all conditions of `Realclocks.time`, so they can be met, and they can be met by clocks that are not perfect. -/
+/- **A universe with digital clocks.** Every clock has a dial with `n` marks and jumps from one mark to the next. The clocks need not show the same: clock `i` is ahead by `z i` marks, with `z i` at most `r`. The law jumps as well. This universe meets all conditions of `Within.time` and of `Realclocks.time`, so they can be met, and they can be met by clocks that are not perfect. -/
 namespace Digital
 open scoped InnerProductSpace ComplexConjugate
 open OneTime Instants ContinuousLinearMap
@@ -106,6 +106,14 @@ theorem good {T : ℝ} (hT : 0 < T) (z : ι → ℕ) {r : ℕ} (hz : ∀ i, z i 
     Realclocks.Good (fun i t => (((law (ι := ι) n T t).symm.toContinuousLinearEquiv : Dials ι n ≃L[ℂ] Dials ι n) : Dials ι n →L[ℂ] Dials ι n) ∘L dial i ∘L (((law (ι := ι) n T t).toContinuousLinearEquiv : Dials ι n ≃L[ℂ] Dials ι n) : Dials ι n →L[ℂ] Dials ι n)) (start z) T (2 * Real.pi / T) (2 * Real.pi * (r + 1) / n) :=
   Realclocks.lawful (start_one z) dial_small (fun _ t0 _ i => dial_shows hT z hz t0 i) (by positivity) ⟨1, by field_simp; simp⟩
 
+/-- **Each of these clocks is one fixed thing inside the universe**, so everything that `Within.time` says holds for them. -/
+theorem fixed {T : ℝ} (hT : 0 < T) (z : ι → ℕ) {r : ℕ} (hz : ∀ i, z i ≤ r) (i : ι) : Within.Clock (fun _ => dial i) (fun t => law (ι := ι) n T t (start z)) T (2 * Real.pi / T) (2 * Real.pi * (r + 1) / n) :=
+  { one := fun t _ _ => (LinearIsometryEquiv.norm_map (law n T t) (start z)).trans (start_one z)
+    small := fun _ _ _ => dial_small i
+    shows := fun t t0 _ => dial_shows hT z hz t0 i
+    runs := by positivity
+    round := ⟨1, by field_simp; simp⟩ }
+
 /-- **The conditions can be met with as many moments as one likes.** For each number of clocks, each difference `r` between them and each number `K` of moments there is a number of marks for which `(K - 1) δ < 1`. -/
 theorem enough (K r : ℕ) : ∃ n : ℕ, n ≠ 0 ∧ (K - 1 : ℝ) * (2 * Real.pi * (r + 1) / n) < 1 := by
   obtain ⟨n, hn⟩ := exists_nat_gt (max 0 ((K - 1 : ℝ) * (2 * Real.pi * (r + 1))))
@@ -125,5 +133,6 @@ theorem enough (K r : ℕ) : ∃ n : ℕ, n ≠ 0 ∧ (K - 1 : ℝ) * (2 * Real.
 #print axioms dial_start
 #print axioms dial_shows
 #print axioms good
+#print axioms fixed
 #print axioms enough
 end Digital

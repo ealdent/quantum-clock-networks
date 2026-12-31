@@ -1,7 +1,8 @@
 """Numbers for the page "Does this hold for our universe?".
 
 1. A small universe with noisy clocks: the errors in Realclocks.time, computed and compared with the bounds.
-2. What the bounds give for the time scales of national laboratories.
+2. A universe with one fixed clock that is not sharp and something else that turns: the errors in Within.time.
+3. What the bounds give for the time scales of national laboratories.
 Plain Python, a few seconds.
 """
 import cmath
@@ -113,10 +114,49 @@ for size, K in ((0.0005, 8), (0.0005, 24), (0.002, 24), (0.005, 12)):
     worst = max(worst, err / bound)
 print(f"   The clock error reaches at most {100 * worst:.0f} % of its bound.")
 
-print("2. Time scales of laboratories, taken to show the time up to 10 ns for 30 days")
+print("2. One fixed clock with a hand that is not sharp, and a needle that turns three times (Within.time)")
+print("   spread   delta    K   weight of a moment   clock (bound)      needle (bound)")
+MARKS, STEPS = 360, 360
+for spread, K in ((0.3, 40), (1.0, 20), (2.0, 10)):
+    # The clock at the time t is a wave around the mark t. The needle has two levels and turns, also a little at random with the clock.
+    reach = range(-12, 13)
+    wave = [math.exp(-(x / spread) ** 2 / 4) for x in reach]
+    size = math.sqrt(sum(a * a for a in wave))
+    wave = [a / size for a in wave]
+    d = math.sqrt(sum(a * a * abs(turn(TAU * x / MARKS) - 1) ** 2 for a, x in zip(wave, reach)))
+    yes = [math.cos(1.5 * TAU * t / STEPS) ** 2 for t in range(STEPS)]
+
+    def kernel(k):
+        return [abs(sum(turn(TAU * l * (y / MARKS - k / K)) for l in range(K))) ** 2 / K for y in range(MARKS)]
+
+    worst_weight = worst_clock = worst_needle = needle_bound = 0.0
+    for k in range(0, K, max(1, K // 8)):
+        w = kernel(k)
+        z = turn(TAU * k / K)
+        weight = clock = needle = 0.0
+        for t in range(STEPS):
+            for a, x in zip(wave, reach):
+                y = (t + x) % MARKS
+                part = a * a * w[y] / STEPS
+                weight += part
+                clock += part * abs(turn(TAU * y / MARKS) - z) ** 2
+                needle += part * yes[t]
+        s = k * STEPS / K
+        here = math.cos(1.5 * TAU * s / STEPS) ** 2
+        best = min(max(abs(yes[t] - here) for t in range(STEPS) if abs(turn(TAU * t / STEPS) - turn(TAU * s / STEPS)) <= r) + 16 / (K * r) + 3 * (K - 1) * d for r in (0.05, 0.1, 0.2, 0.5, 1, 1.5, 2))
+        assert abs(weight - 1) <= 3 * (K - 1) * d + 1e-9
+        assert abs(needle - here) <= best
+        worst_weight, worst_clock = max(worst_weight, abs(weight - 1)), max(worst_clock, math.sqrt(clock))
+        worst_needle, needle_bound = max(worst_needle, abs(needle - here)), max(needle_bound, best)
+    bound = (2 * K - 1) * d + 2 / math.sqrt(K)
+    assert worst_clock <= bound and (K - 1) * d <= 1
+    print(f"   {spread:4.1f}   {d:.4f}  {K:3d}   1 +- {worst_weight:.1e}          {worst_clock:.3f} ({bound:.3f})      {worst_needle:.3f} ({needle_bound:.3f})")
+
+print("3. Time scales of laboratories, taken to show the time up to 10 ns for 30 days (Within.time)")
 T, tau = 30 * 86400.0, 1e-8
 d = TAU * tau / T
-print(f"   delta = {d:.2e}, so (K - 1) delta < 1 allows up to {1 / d:.1e} moments, {TAU * tau * 1e9:.0f} ns apart")
+print(f"   delta = {d:.2e}, so (K - 1) delta <= 1 allows up to {1 / d:.1e} moments, {TAU * tau * 1e9:.0f} ns apart")
 for K, reach in ((1e6, 3600.0), (1e8, 60.0), (1e10, 1.0), (1e11, 0.1)):
     r = 2 * math.sin(math.pi * reach / T)
-    print(f"   K = {K:.0e}: moments {T / K:.2g} s apart, clocks {(4 * (K - 1) + 1) * d + 2 / math.sqrt(K):.1e} rad, chances up to {4 * (K - 1) * d + 16 / (K * r):.1e} plus their change within {reach:g} s")
+    print(f"   K = {K:.0e}: moments {T / K:.2g} s apart, clocks {(2 * K - 1) * d + 2 / math.sqrt(K):.1e} rad, chances up to {3 * (K - 1) * d + 16 / (K * r):.1e} plus their change within {reach:g} s")
+print(f"   If the universe moves on by one second, no chance changes by more than {2 / T:.0e}.")

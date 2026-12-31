@@ -70,7 +70,7 @@ A real black hole has one outside. It is a pair together with what it has radiat
 
 ### The hole itself is a clock
 
-So far the time was in the relation between the hole and its radiation. Now what has come out is read as the hand of a clock, and this hand is put into the theorem for [real clocks](../ours/README.md). Only the outside is read. No second side is used, and nothing is said about the inside of the hole.
+So far the time was in the relation between the hole and its radiation. Now what has come out is read as the hand of a clock, and this hand is put into the theorems for [real clocks](../ours/README.md). Only the outside is read. No second side is used, and nothing is said about the inside of the hole.
 
 > **A hole with random emission shows the time.** Let what is expected outside grow at least at the rate $r$, and let the reading scatter around it by a mean square of at most $v$. Then the hand made from the reading points at the angle $\omega t$ up to $|\omega|\sqrt v/r$ ([Emission](Emission.lean) `Steady.shows`).
 
@@ -80,7 +80,9 @@ So far the time was in the relation between the hole and its radiation. Now what
 
 > **It holds for any table of chances.** The states of the hole may contain its energy, spin and charge, and a list of everything that has come out. If a single quantum never takes more than the time $s$ from the average life $T$ that remains, and never adds to it, the error is at most $2\pi\sqrt{s/T}$ (`steps`, `error`). For every such table there is one pure state of hole and radiation with exactly these chances (`pure`, `possible`).
 
-> **The hole alone makes a time.** If $8(K-1)<\sqrt N$, there is a universe without outside time in which nothing changes. Its state is an equal sum of $K$ moments that can be told apart perfectly and that are made from the hand of the hole alone. Each moves exactly to the next (`hole`, and in general [Itself](Itself.lean) `alone`).
+> **The hand is one fixed thing.** The time is not used to say what the hand is. It is the same operator during the whole life ([Itself](Itself.lean) `fixed`). So the main result for [our universe](../ours/README.md) holds with the hole as the only clock: leave out the time, and what remains does not change and is divided into moments by the hole.
+
+> **The same with one pure state.** If $8(K-1)<\sqrt N$, there is a universe without outside time in which nothing changes. Its state is an equal sum of $K$ moments that can be told apart perfectly and that are made from the hand of the hole alone. Each moves exactly to the next (`hole`, and in general [Itself](Itself.lean) `alone`).
 
 > **It agrees with other clocks.** In the moments that other good clocks make, the hand of the hole shows the right moment up to its own error and the small errors of the others (`joins`).
 
@@ -173,7 +175,7 @@ The parts are known. No paper was found that puts them together as a statement o
 | [Emission.lean](Emission.lean) | A hand made from what has come out, and its error. Twenty-four. |
 | [Leaving.lean](Leaving.lean) | Quanta that leave independently, with an example in one pure state. Sixteen. |
 | [Sharpest.lean](Sharpest.lean) | How good any hand made from the emission can be. Eleven. |
-| [Itself.lean](Itself.lean) | The hole in the theorem for real clocks, alone and with other clocks. Four. |
+| [Itself.lean](Itself.lean) | The hole in the theorems for real clocks, alone and with other clocks. Five. |
 | [Fuller.lean](Fuller.lean) | Order and law for the same moments. Seven. |
 | [Lifelong.lean](Lifelong.lean) | The number of moments as the square root of the entropy. Eight. |
 | [Remaining.lean](Remaining.lean) | A hole that changes with every quantum, for its whole life. Seventeen. |

@@ -1,4 +1,4 @@
-import Realclocks
+import Within
 import Emission
 
 /- **The hole by itself, and the hole together with other clocks.** The hand made from the emission of a black hole is put into the theorem about real clocks. Nothing is asked besides `Emission.Steady`. -/
@@ -14,6 +14,19 @@ theorem good (h : Steady P x Φ T m r v) (runs : ω ≠ 0) (round : ∃ k : ℤ,
   one := h.one
   small t t0 tT _ := h.dial_small ω t t0 tT
   shows _ t0 tT _ := h.shows ω t0 tT
+  runs := runs
+  round := round
+
+/-- **The hole is one fixed thing inside the universe.** Let there be a law `U`, and let the reading `P` of what is outside be the same at all times. Then the hand of the hole is one fixed operator, and it is a clock in the sense of `Within`. So everything in `Within.time` holds for the hole alone, and no label is added to the universe. -/
+theorem fixed {U : ℝ → V ≃ₗᵢ[ℂ] V} {P : ν → V →L[ℂ] V} (reads : Reading P) (h : Steady (Emission.back U P) x Φ T m r v) (runs : ω ≠ 0) (round : ∃ k : ℤ, ω * T = 2 * Real.pi * k) : Within.Clock (fun _ => dial P x m T ω) (fun t => U t Φ) T ω (|ω| * √v / r) where
+  one _ _ _ := (LinearIsometryEquiv.norm_map _ _).trans h.one
+  small _ _ _ := reads.small fun _ => (turn_norm _).le
+  shows t t0 tT := by
+    have e : dial (Emission.back U P t) x m T ω Φ - turn (ω * t) • Φ = (U t).symm (dial P x m T ω (U t Φ) - turn (ω * t) • U t Φ) := by
+      rw [map_sub, map_smul, LinearIsometryEquiv.symm_apply_apply, dial, dial, hand_apply, hand_apply, map_sum]
+      simp only [back_apply, map_smul]
+    have := h.shows ω t0 tT
+    rwa [e, LinearIsometryEquiv.norm_map] at this
   runs := runs
   round := round
 
@@ -60,6 +73,7 @@ theorem joins {ι : Type*} [Fintype ι] [Nonempty ι] {a : ι → ℝ → V →L
   other k (good h k.runs k.round) hK () θ
 
 #print axioms good
+#print axioms fixed
 #print axioms alone
 #print axioms other
 #print axioms joins
