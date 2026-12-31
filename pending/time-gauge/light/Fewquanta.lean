@@ -239,6 +239,40 @@ theorem enough [DecidableEq κ] {U : ℝ → Field κ W ≃ₗᵢ[ℂ] Field κ 
 
 end light
 
+section limit
+variable {κ : Type*} [Countable κ] {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W]
+
+/-- The hand used `l` times takes `l` quanta out of the wave. -/
+theorem hand_pow (k : κ) (l : ℕ) (x : Field κ W) (n : κ →₀ ℕ) : (hand k ^ l) x n = x (n + Finsupp.single k l) := by
+  induction l generalizing n with
+  | zero => simp
+  | succ l ih =>
+    rw [pow_succ', ContinuousLinearMap.mul_apply, hand_at, ih, add_assoc, ← Finsupp.single_add, add_comm 1 l]
+
+/-- **Time from a wave with finitely many quanta is never exact.** Let the wave `k` have at most `N` quanta in the state `x`. Then its hand points at no number `w` better than up to `1 / (N + 1)`. The reason: after `N + 1` steps of the hand nothing is left of the state. -/
+theorem never_exact {k : κ} {N : ℕ} {x : Field κ W} (few : ∀ n : κ →₀ ℕ, N < n k → x n = 0) {w : ℂ} (hw : ‖w‖ = 1) : ‖x‖ / (N + 1) ≤ ‖hand k x - w • x‖ := by
+  have gone : (hand k ^ (N + 1)) x = 0 := same fun n => by
+    have z : x (n + Finsupp.single k (N + 1)) = 0 := few _ (by rw [Finsupp.add_apply, Finsupp.single_eq_same]; omega)
+    exact (hand_pow k (N + 1) x n).trans (z.trans (Truecounts.at_zero n).symm)
+  have e := Within.steps (hand k) w x (N + 1)
+  rw [gone, zero_sub] at e
+  have a : ‖x‖ = ‖∑ j ∈ Finset.range (N + 1), w ^ (N + 1 - 1 - j) • (hand k ^ j) (hand k x - w • x)‖ := by
+    rw [← e, norm_neg, norm_smul, norm_pow, hw, one_pow, one_mul]
+  have b : ‖x‖ ≤ (N + 1) * ‖hand k x - w • x‖ := by
+    rw [a]
+    refine (norm_sum_le_of_le _ fun j _ => (?_ : _ ≤ ‖hand k x - w • x‖)).trans_eq (by rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]; push_cast; rfl)
+    rw [norm_smul, norm_pow, hw, one_pow, one_mul]
+    exact Foretold.pow_small (Truecounts.hand_small k) j _
+  rw [div_le_iff₀ (by positivity), mul_comm]
+  exact b
+
+/-- The same for all histories of a mixture together, in the mean square. The directions `w j` can be chosen freely. -/
+theorem never_exact_all {J : Type*} [Fintype J] {k : κ} {N : ℕ} {χ : J → Field κ W} (few : ∀ j, ∀ n : κ →₀ ℕ, N < n k → χ j n = 0) {w : J → ℂ} (hw : ∀ j, ‖w j‖ = 1) (one : ∑ j, ‖χ j‖ ^ 2 = 1) : (1 / ((N : ℝ) + 1)) ^ 2 ≤ ∑ j, ‖hand k (χ j) - w j • χ j‖ ^ 2 := by
+  calc (1 / ((N : ℝ) + 1)) ^ 2 = ∑ j, (‖χ j‖ / (N + 1)) ^ 2 := by simp only [div_pow, ← Finset.sum_div, one, one_pow]
+    _ ≤ _ := Finset.sum_le_sum fun j _ => pow_le_pow_left₀ (by positivity) (never_exact (few j) (hw j)) 2
+
+end limit
+
 #print axioms arc_far
 #print axioms arc_sq
 #print axioms arc_sum
@@ -253,4 +287,7 @@ end light
 #print axioms soft_light
 #print axioms sizes
 #print axioms enough
+#print axioms hand_pow
+#print axioms never_exact
+#print axioms never_exact_all
 end Fewquanta

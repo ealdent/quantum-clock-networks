@@ -753,7 +753,7 @@ EXPECTED = {
     "light/Strongstate.lean": 7,
     "light/Sharedtime.lean": 13,
     "light/Softly.lean": 17,
-    "light/Fewquanta.lean": 14,
+    "light/Fewquanta.lean": 17,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {

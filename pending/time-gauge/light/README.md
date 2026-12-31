@@ -84,6 +84,10 @@ In these two theorems a quantum is taken out with the strength one, whatever the
 
 The errors fall like the fourth root of the number of quanta. For the time in which the light takes the atom from the lower level to the upper one, about $3\cdot10^{12}$ quanta are enough for an error of ten percent, and about $3\cdot10^{16}$ for one percent. In green light this is a millionth and a hundredth of a joule. The bound is not sharp: for the two atoms below, the script finds differences of about one percent in the chances with $10^6$ quanta.
 
+> **Time from light is never exact.** If a wave has at most $N$ quanta, then in no state, and in no mixture of histories, is its position sharper than $1/(N+1)$ ([Fewquanta](Fewquanta.lean) `never_exact`, `never_exact_all`).
+
+The reason is short: after $N+1$ quanta have been taken out, nothing is left of the state. That a limit of this kind holds for every wave with finitely many quanta is well known. For the question of this study it means that the time in the histories is an approximation. It becomes exact only in the limit of infinitely many quanta. What is proved with $N$ quanta lies between the two bounds, $1/(N+1)$ and a number times $N^{-1/4}$.
+
 Nothing is asked of the numbers of quanta in the state. A wave can also be empty, and then it has the amplitude zero. The strength is counted up to $N$ quanta. Above this number it does not grow any more in this model, so $N$ has to be larger than the numbers that occur.
 
 > **These laws exist.** The theorems speak about a law of light and matter together and about laws of the matter in a moving wave. For every law of the matter that is continuous in time, and for every bounded energy between matter and light, there is exactly one such law of the whole and exactly one law of the matter in each moving wave ([Lawstands](Lawstands.lean) `exists_law`, `one_law`, `true_law`, `wave_law`).
@@ -540,7 +544,7 @@ No paper was found that says that nearly every state of one energy is a mixture 
 | [Strongstate](Strongstate.lean) | For any matter with finitely many levels there are closed universes with strong light. Seven machine-checked statements |
 | [Sharedtime](Sharedtime.lean) | The same in closed universes, and the existence of such universes. Thirteen machine-checked statements |
 | [Softly](Softly.lean) | A state is divided by the positions of hands, with weights that rise and fall step by step. Seventeen machine-checked statements |
-| [Fewquanta](Fewquanta.lean) | How many quanta are enough for matter to obey Schrödinger's equation with a moving classical wave, in numbers. Fourteen machine-checked statements |
+| [Fewquanta](Fewquanta.lean) | How many quanta are enough for matter to obey Schrödinger's equation with a moving classical wave, in numbers, and why no finite number makes it exact. Seventeen machine-checked statements |
 | [Warmtime](Warmtime.lean) | Matter in ordinary equilibrium changes in strong light also if only the waves have positions, if none of its quantities is conserved. Eleven machine-checked statements |
 | [Evenpair](Evenpair.lean) | An atom at rest beside two waves, if only the waves have positions. Thirty-three machine-checked statements |
 | [Travels](Travels.lean) | All waves compared with the lowest one, for whole multiples of one frequency. Fourteen machine-checked statements |
