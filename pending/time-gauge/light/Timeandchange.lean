@@ -1,7 +1,7 @@
 import Lawmoves
 import Weakuniverse
 
-/- **Time out of one unchanging state: Schrödinger's equation and a change that is there.** The two halves are joined. Matter with finitely many levels couples by one quantity `d` to finitely many waves of light with different frequencies, with the true strength of light and no largest number of quanta. The only condition on the matter is that no state is left alone both by its energy `h` and by `d`. Then there are states of matter and light that solve the equation without time, and in each of them the light shows a time for the matter (`time_from_light`): the matter that is found along the course of the light follows Schrödinger's equation, with an error that goes to zero with the strength of single quanta, and in a fixed time this equation changes the state of the matter by a fixed amount. The same holds in a closed universe with a size whose whole energy is zero (`time_in_universe`). Nothing about the states is assumed. -/
+/- **Time out of one unchanging state: Schrödinger's equation and a change that is there.** The two halves are joined. Matter with finitely many levels couples by one quantity `d` to finitely many waves of light with different frequencies, with the true strength of light and no largest number of quanta. The only condition on the matter is that no state is left alone both by its energy `h` and by `d`. Then there are states of matter and light that solve the equation without time, and in each of them the light shows a time for the matter (`time_from_light`): the matter that is found along the course of the light follows Schrödinger's equation, with an error that goes to zero with the strength of single quanta, and in a fixed time this equation changes the state of the matter by a fixed amount. The same holds in a closed universe with a size whose whole energy is zero (`time_in_universe`). No state is put in: that such solutions exist is a part of the theorems, and every solution whose field has this size does the same (`every_shown`). The size of the universe has one sharp level and acts on nothing. Its constant energy `e` is chosen for each solution so that the whole energy is zero. So `time_in_universe` is `time_from_light` with the energy counted from another zero. -/
 namespace Timeandchange
 open MeasureTheory Filter Topology ContinuousLinearMap
 open scoped InnerProductSpace
@@ -119,6 +119,19 @@ theorem time_from_light [FiniteDimensional ℂ W] [Nontrivial W] [Nonempty κ] (
   obtain ⟨E, Φ, -, true_, st⟩ := states l l0 e1
   exact ⟨E, Φ, shown cont (fun w => (R 0).injective (by rw [← group, add_zero])) sym st.one true_ (mul_nonneg l0.le (Real.sqrt_nonneg _)) (single_le l ρ le_rfl) y0 (change l l0 e2 e3 E Φ true_ st) e4⟩
 
+/-- **Every solution with a field of this size shows the time and the change.** `Steady` says that the field of the light at the matter has a mean square of at least `m`, and bounds the numbers of quanta and the fourth power of the field. For every small enough strength `l` of single quanta there are such solutions of the equation without time, and in every one of them the light shows a time in which the matter changes by a fixed amount. Without the bound `m` this would be wrong: in the state with the lowest energy the change goes to zero with `l`. -/
+theorem every_shown [FiniteDimensional ℂ W] [Nontrivial W] [Nonempty κ] (pos : ∀ k, 0 < f k) (diff : ∀ k l, k ≠ l → f k ≠ f l) (cont : ∀ w, Continuous fun t => R t w) (group : ∀ s t w, R (s + t) w = R s (R t w)) {h d : W →L[ℂ] W} (hh : ∀ w t, HasDerivAt (fun t => (R t).symm w) (Complex.I • (R t).symm (h w)) t) (sym : adjoint d = d) (apart : Apart h d) (ρ : κ → ℝ) (some : ∃ k, ρ k ≠ 0) :
+    ∃ N m M y T G l₀ : ℝ, 0 < m ∧ 0 < y ∧ 0 < T ∧ 0 ≤ G ∧ 0 < l₀ ∧ ∀ l, 0 < l → l ≤ l₀ →
+      (∃ (E : ℝ) (Φ : (κ →₀ ℕ) → W), Timeless f R (fun k => ((l * ρ k : ℝ) : ℂ) • d) E Φ ∧ Steady (fun k => l * ρ k) l N m M Φ) ∧
+      ∀ (E : ℝ) (Φ : (κ →₀ ℕ) → W), Timeless f R (fun k => ((l * ρ k : ℝ) : ℂ) • d) E Φ → Steady (fun k => l * ρ k) l N m M Φ → Shown f R d (fun k => l * ρ k) E Φ (l * G) T y := by
+  obtain ⟨N, m, M, l₀, N0, m0, M0, l₀0, states⟩ := weak_states pos diff cont group d ρ some
+  obtain ⟨y, T, g₀, y0, T0, g₀0, change⟩ := all_change pos diff group hh (self_energy cont group hh) sym apart ρ N0 m0 M0
+  obtain ⟨l₁, l₁0, weak⟩ := weak_enough (G := √(∑ k, (ρ k * ‖d‖) ^ 2)) y0 T0 g₀0 (Real.sqrt_nonneg _) l₀0
+  refine ⟨N, m, M, y / 2, T, √(∑ k, (ρ k * ‖d‖) ^ 2), l₁, m0, by positivity, T0, Real.sqrt_nonneg _, l₁0, fun l l0 le => ?_⟩
+  obtain ⟨e1, e2, e3, e4⟩ := weak l l0 le
+  obtain ⟨E, Φ, -, true_, st⟩ := states l l0 e1
+  exact ⟨⟨E, Φ, true_, st⟩, fun E Φ true_ st => shown cont (fun w => (R 0).injective (by rw [← group, add_zero])) sym st.one true_ (mul_nonneg l0.le (Real.sqrt_nonneg _)) (single_le l ρ le_rfl) y0 (change l l0 e2 e3 E Φ true_ st) e4⟩
+
 omit [DecidableEq κ] in
 /-- If the matter in the universe hardly changes, then the matter without the size hardly changes. -/
 theorem still_floor {Φ : (κ →₀ ℕ) → W} (adds : Summable fun n => ‖Φ n‖ ^ 2) (i : ℕ) {T y : ℝ} (still : Hardly (area κ) (turned f) (seen fun n => floor i (Φ n)) T y) : Hardly (area κ) (turned f) (seen Φ) T y := fun u u0 uT => (still u u0 uT).mono fun z => by
@@ -132,7 +145,7 @@ theorem shown_floor (cont : ∀ x, Continuous fun t => R t x) (start : ∀ v, R 
   have sym' : adjoint (beside (κ := Unit) d) = beside d := by rw [Atomlight.beside_star, sym]
   exact shown (Lawstands.field_cont (later_cont cont e)) (Alwaysmoves.law_start start') sym' one h (mul_nonneg l0.le (Real.sqrt_nonneg _)) (single_le l ρ (Atomlight.beside_norm d)) y0 (fun still => moves (still_floor adds i still)) small
 
-/-- **The same in a closed universe whose whole energy is zero.** The universe has a size, light and matter. The energy of the size is that of `Populated.sizes`: it is negative. The constant energy `e` is at most one. The state `Ψ` of the whole solves "energy times state = zero", so it does not change at all. The matter that is found along the course of the light follows Schrödinger's equation, and it changes. -/
+/-- **The same in a closed universe whose whole energy is zero.** The universe has a size, light and matter. The energy of the size is that of `Populated.sizes`: it is negative. The constant energy `e` is at most one, and it is chosen for each `l`. The state `Ψ` of the whole solves "energy times state = zero", so it does not change at all. The matter that is found along the course of the light follows Schrödinger's equation, and it changes. -/
 theorem time_in_universe [FiniteDimensional ℂ W] [Nontrivial W] [Nonempty κ] (pos : ∀ k, 0 < f k) (diff : ∀ k l, k ≠ l → f k ≠ f l) (cont : ∀ w, Continuous fun t => R t w) (group : ∀ s t w, R (s + t) w = R s (R t w)) {h d : W →L[ℂ] W} (hh : ∀ w t, HasDerivAt (fun t => (R t).symm w) (Complex.I • (R t).symm (h w)) t) (sym : adjoint d = d) (apart : Apart h d) (ρ : κ → ℝ) (some : ∃ k, ρ k ≠ 0) :
     ∃ y T G l₀ : ℝ, 0 < y ∧ 0 < T ∧ 0 ≤ G ∧ 0 < l₀ ∧ ∀ l, 0 < l → l ≤ l₀ → ∃ (e : ℝ) (i : ℕ) (Ψ : (κ →₀ ℕ) → Field Unit W), |e| ≤ 1 ∧ (∀ n, ∃ w, Ψ n = floor i w) ∧ Shown f (sizes (later e R)) (beside d) (fun k => l * ρ k) 0 Ψ (l * G) T y := by
   obtain ⟨N, m, M, l₀, N0, m0, M0, l₀0, states⟩ := weak_universe pos diff cont group d ρ some
@@ -151,6 +164,7 @@ theorem time_in_universe [FiniteDimensional ℂ W] [Nontrivial W] [Nonempty κ] 
 #print axioms self_energy
 #print axioms weak_enough
 #print axioms time_from_light
+#print axioms every_shown
 #print axioms still_floor
 #print axioms shown_floor
 #print axioms time_in_universe
