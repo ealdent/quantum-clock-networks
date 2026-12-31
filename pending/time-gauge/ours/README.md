@@ -103,6 +103,8 @@ How far one hand is ahead of the other does not change by the law ([Matched](Mat
 
 > **Every state that never changes and has two such clocks in it is a mixture of histories in which both show the same time.** This is so even if nobody compares the clocks. Take anything that leaves the second clock alone, and also the difference between the two clocks. What it shows in the unchanging state is the average of what it shows in these histories, over all answers and all times. With many marks the error is as small as one likes, if $\varepsilon$ is small enough (`Two.time`). For clocks with a lowest energy this means that there is enough energy in them. With one number $x$ for all errors, $L\ge5K^2/x^3$ marks are enough for $K$ moments (`Two.histories`). Whoever measures the energy of one of the two clocks can tell the state from the mixture.
 
+> **Any number of clocks at once.** Take one clock whose hand can be set back from every position, and any finite number of others that run at whole multiples of its rate. Compare each of them with the first one. Then all of them show the time of the first one. So every state that never changes and has such clocks in it is a mixture of histories in which all these clocks go on together. With $n$ other clocks, $L\ge4nK^2/x^3$ marks are enough for $K$ moments ([Allwaves](Allwaves.lean) `Choir.all`).
+
 > **An extreme example.** Two clocks and nothing else. Every position of the one goes with every position of the other, and all have the same chance. The two hands are at right angles, so they do not agree at all. The state never changes, and all of this holds for it (`two`, `strange_rest`).
 
 A small calculation shows what happens ([numerics.py](numerics.py)). One clock has a fixed energy. A second clock and a needle with two positions have a fixed energy together. So the needle is connected with the second clock and not with the first. Ask the first clock for the time: the chance to find the needle up is 0.500, whatever time it shows. Now compare the two clocks with 8192 marks. The state still never changes. But now the first clock tells where the needle is: the chance is 0.992 at one time, 0.500 a quarter turn later and 0.008 after half a turn.
@@ -253,6 +255,7 @@ The ingredients are known. No paper was found that has the main result with its 
 | [Matched.lean](Matched.lean) | Any two clocks that run by one law agree after they have been compared, so every unchanging state with two of them is a mixture of histories. Thirty-eight. |
 | [Happens.lean](Happens.lean) | What happens in such a history, read from the unchanging state. Eight. |
 | [Loosely.lean](Loosely.lean) | A history from an unchanging state for clocks that run only nearly evenly. Ten. |
+| [Allwaves.lean](Allwaves.lean) | One clock compared with any number of others at once, and the mixture of histories in which all of them go on together. Fourteen. |
 | [Meddled.lean](Meddled.lean) | The comparison of two clocks that gain and lose, and what a weak disturbance does to a clock. Twenty-four. |
 | [Somewhere.lean](Somewhere.lean) | Clocks when every place can be moved on by itself, as in general relativity. Nine. |
 | [Realclocks.lean](Realclocks.lean) | The main result with one pure state. Forty-one. |

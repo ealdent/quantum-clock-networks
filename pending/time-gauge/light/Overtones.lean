@@ -218,6 +218,20 @@ theorem two_waves (jk : j ≠ k) : Apart 0 (Finsupp.single j 1) 0 (Finsupp.singl
   · right; subst e; exact Finsupp.single_eq_of_ne jk
   · left; exact Finsupp.single_eq_of_ne (Ne.symm e)
 
+/-- The share of the patterns that are lost, in the form in which it is needed. -/
+theorem rare_bound (some : ∀ i, 1 ≤ m i) {b : κ} (hb : m b = 1) {M : ℕ} (most : ∀ i, m i ≤ M) {x : ℝ} (x0 : 0 < x) (N J : ℕ) (other : 2 ≤ Fintype.card κ) (A0 : (0 : ℝ) < #(fits m (N + J))) : (1 - (#(fits m N) : ℝ) / #(fits m (N + J))) / x ^ 4 ≤ J * (M * (Fintype.card κ - 1 : ℕ)) / ((N + M * (Fintype.card κ - 1 : ℕ)) * x ^ 4) := by
+  have f := few some hb most N J
+  have C0 : (0 : ℝ) < M * (Fintype.card κ - 1 : ℕ) := by
+    have := (some b).trans (most b)
+    have : 0 < M * (Fintype.card κ - 1) := Nat.mul_pos (by omega) (by omega)
+    exact_mod_cast this
+  set C : ℝ := M * (Fintype.card κ - 1 : ℕ)
+  have NC : (0 : ℝ) < N + C := by positivity
+  rw [← div_div]
+  refine div_le_div_of_nonneg_right ?_ (by positivity)
+  rw [one_sub_div A0.ne', div_le_div_iff₀ A0 NC]
+  exact f
+
 /-- **Light between two mirrors is full of clocks.** There are finitely many waves. Their frequencies are whole multiples of the lowest one, `u`, and at most `M u`. Two of the waves, `j` and `k`, have the lowest frequency, for instance the two polarisations. There is nothing else. Look at all states of length one with the energy `(N + L + K) u`. None of them ever changes. The share of them that are not mixtures of histories with `K` moments, up to `x`, in which the two waves are clocks that show the same time, is at most `(L + K) C / ((N + C) x ^ 4)`. Here `C` is `M` times the number of the other waves. So for a large energy nearly every unchanging state contains these clocks. -/
 theorem light {T : ℝ} [Fact (0 < T)] (some : ∀ i, 1 ≤ m i) {M : ℕ} (most : ∀ i, m i ≤ M) (jk : j ≠ k) (hj : m j = 1) (hk : m k = 1) {u : ℝ} (u0 : u ≠ 0) {K L : ℕ} (hK : K ≠ 0) {x : ℝ} (x0 : 0 < x) (x1 : x ≤ 1 / 4) (many : 5 * K ^ 2 / x ^ 3 ≤ L) (round : ∃ z : ℤ, -u * T = 2 * Real.pi * z) (N : ℕ)
     [FiniteDimensional ℂ (shell (alone fun i => m i * u) ((N + (L + K) : ℕ) * u))] {Ψ : shell (alone fun i => m i * u) ((N + (L + K) : ℕ) * u)} (one : ‖Ψ‖ = 1) :
@@ -237,21 +251,11 @@ theorem light {T : ℝ} [Fact (0 < T)] (some : ∀ i, 1 ≤ m i) {M : ℕ} (most
   have down : ((N + (L + K) : ℕ) : ℝ) * u - (L + K) * u = N * u := by push_cast; ring
   rw [down, (number some u0 N).2, (number some u0 (N + (L + K))).2] at c
   refine c.trans ?_
-  have f := few some hj most N (L + K)
-  have card : 1 ≤ Fintype.card κ - 1 := by
+  have := rare_bound some hj most x0 N (L + K) (by
     have := Fintype.one_lt_card_iff.mpr ⟨j, k, jk⟩
-    omega
-  have C0 : (0 : ℝ) < M * (Fintype.card κ - 1 : ℕ) := by
-    have := (some j).trans (most j)
-    have : 0 < M * (Fintype.card κ - 1) := Nat.mul_pos (by omega) (by omega)
-    exact_mod_cast this
-  set C : ℝ := M * (Fintype.card κ - 1 : ℕ)
-  have NC : (0 : ℝ) < N + C := by positivity
-  rw [← div_div]
-  refine div_le_div_of_nonneg_right ?_ (by positivity)
-  rw [one_sub_div A0.ne', div_le_div_iff₀ A0 NC]
-  push_cast at f ⊢
-  exact f
+    omega) A0
+  push_cast at this ⊢
+  exact this
 
 end light
 
@@ -265,5 +269,6 @@ end light
 #print axioms energy_units
 #print axioms number
 #print axioms two_waves
+#print axioms rare_bound
 #print axioms light
 end Overtones

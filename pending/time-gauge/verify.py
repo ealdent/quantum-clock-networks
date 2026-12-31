@@ -669,9 +669,11 @@ EXPECTED = {
     "light/Waveclocks.lean": 27,
     "ours/Meddled.lean": 24,
     "light/Frequent.lean": 22,
-    "light/Overtones.lean": 11,
+    "light/Overtones.lean": 12,
     "light/Allstates.lean": 5,
     "light/Endure.lean": 4,
+    "ours/Allwaves.lean": 14,
+    "light/Travels.lean": 14,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1239,9 +1241,11 @@ IMPORTS = {
     "ours/Loosely.lean": ("ours/Unfolds.lean",),
     "ours/Meddled.lean": ("ours/Matched.lean", "ours/Loosely.lean"),
     "light/Frequent.lean": ("light/Waveclocks.lean", "ours/Evenhanded.lean"),
-    "light/Overtones.lean": ("light/Frequent.lean",),
     "light/Allstates.lean": ("light/Frequent.lean", "ours/Meddled.lean"),
     "light/Endure.lean": ("light/Frequent.lean",),
+    "ours/Allwaves.lean": ("ours/Matched.lean",),
+    "light/Overtones.lean": ("light/Frequent.lean",),
+    "light/Travels.lean": ("ours/Allwaves.lean", "light/Overtones.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
