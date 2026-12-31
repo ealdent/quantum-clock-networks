@@ -664,6 +664,7 @@ EXPECTED = {
     "ours/Loosely.lean": 8,
     "ours/Somewhere.lean": 9,
     "ours/Matched.lean": 31,
+    "ours/Happens.lean": 8,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1227,6 +1228,7 @@ IMPORTS = {
     "ours/Loosely.lean": ("ours/Unfolds.lean",),
     "ours/Somewhere.lean": ("ours/Unfolds.lean",),
     "ours/Matched.lean": ("ours/Unfolds.lean",),
+    "ours/Happens.lean": ("ours/Unfolds.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
