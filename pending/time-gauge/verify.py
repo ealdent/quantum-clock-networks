@@ -690,11 +690,11 @@ EXPECTED = {
     "light/Onlywaves.lean": 108,
     "light/Strength.lean": 49,
     "light/Truelight.lean": 40,
-    "light/Populated.lean": 24,
+    "light/Populated.lean": 28,
     "light/Lawstands.lean": 39,
-    "light/Onestate.lean": 27,
-    "light/Oneatom.lean": 26,
-    "light/Alltogether.lean": 17,
+    "light/Onestate.lean": 28,
+    "light/Oneatom.lean": 27,
+    "light/Alltogether.lean": 18,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {

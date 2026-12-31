@@ -388,24 +388,27 @@ theorem Stage.strengths (h : Stage R Gu Gl p A D B g C a e ω) (kl : k ≠ l) (M
     · rw [Finsupp.add_apply, Finsupp.add_apply, Finsupp.single_eq_same, Finsupp.single_eq_of_ne kl, add_zero]; exact small i iK.le
     · rw [Finsupp.add_apply, Finsupp.add_apply, Finsupp.single_eq_same, Finsupp.single_eq_of_ne kl.symm, add_zero]; exact small 1 (Nat.pos_of_ne_zero K0)
 
+omit [Countable κ] in
+/-- If the part that swings points in the direction `z` as far as it can, the whole is `1 + z.re` times the part that does not swing. -/
+theorem as_seen (A D : W →L[ℂ] W) (x : Field κ W) (z : ℂ) : |shown (D + (A + adjoint A)) x - shown D x * (1 + z.re)| ≤ ‖2 * ⟪x, beside (κ := κ) A x⟫_ℂ - z * (shown D x : ℂ)‖ := by
+  refine le_trans (le_of_eq ?_) (Complex.abs_re_le_norm _)
+  rw [shown_parts, Complex.sub_re, Complex.re_mul_ofReal]
+  have e2 : (2 * ⟪x, beside (κ := κ) A x⟫_ℂ).re = 2 * (⟪x, beside (κ := κ) A x⟫_ℂ).re := by rw [Complex.mul_re]; simp
+  rw [e2]
+  congr 1
+  ring
+
 /-- **The size follows the wave `k` in every mixture that shows enough.** The histories are `x j`, and the wave `k` is at `z j` in them. -/
 theorem Stage.size_follows (h : Stage R Gu Gl p A D B g C a e ω) {M K : ℕ} (K0 : K ≠ 0) (cap : M + K ≤ C) {J : Type*} [Fintype J] {x : J → Field κ W} {z : J → ℂ} (z1 : ∀ j, ‖z j‖ = 1) (one : ∑ j, ‖x j‖ ^ 2 = 1) {y ν E : ℝ} (y0 : 0 ≤ y) (ν0 : 0 ≤ ν) (hE : E = 2 * M + K + 1 / 2) (goes : ∑ j, ‖hand k (x j) - z j • x j‖ ^ 2 ≤ y ^ 2)
     (both : ‖∑ j, ⟪hand k (x j), beside A (x j)⟫_ℂ - ⟪hand k (cosmos Gu Gl k l n₀ M K), beside A (cosmos Gu Gl k l n₀ M K)⟫_ℂ‖ ≤ 2 * ν * ‖A‖) (alone : ‖∑ j, ⟪x j, beside D (x j)⟫_ℂ - ⟪cosmos Gu Gl k l n₀ M K, beside D (cosmos Gu Gl k l n₀ M K)⟫_ℂ‖ ≤ 2 * ν * ‖D‖) :
-    |∑ j, shown D (x j) - E| ≤ 2 * ν * (2 * C + 3 / 2) ∧ ∑ j, |shown (D + (A + adjoint A)) (x j) - shown D (x j) * (1 + (z j).re)| ≤ √(2 * (E + 2 * ν * (2 * C + 3 / 2)) * (2 * E / K + 2 * (2 * ν * (C + 2)) + 2 * (y * (C + 2)) + 2 * ν * (2 * C + 3 / 2))) := by
+    |∑ j, shown D (x j) - E| ≤ 2 * ν * (2 * C + 3 / 2) ∧ ∑ j, ‖2 * ⟪x j, beside A (x j)⟫_ℂ - z j * (shown D (x j) : ℂ)‖ ≤ √(2 * (E + 2 * ν * (2 * C + 3 / 2)) * (2 * E / K + 2 * (2 * ν * (C + 2)) + 2 * (y * (C + 2)) + 2 * ν * (2 * C + 3 / 2))) := by
   have meanD : |∑ j, (⟪x j, beside D (x j)⟫_ℂ).re - E| ≤ 2 * ν * (2 * C + 3 / 2) := by
     have s := alone.trans (mul_le_mul_of_nonneg_left h.normD (by positivity))
     rw [h.size_mean K0 cap] at s
     have r := (Complex.abs_re_le_norm _).trans s
     rwa [Complex.sub_re, Complex.re_sum, Complex.ofReal_re, ← hE] at r
   refine ⟨meanD, ?_⟩
-  have lock := locked (κ := κ) (lift h.leA) z1 one y0 h.normA goes (both.trans (mul_le_mul_of_nonneg_left h.normA (by positivity))) (F := E) (e := 2 * E / K) meanD (by rw [hE]; exact h.size_tied K0 cap)
-  refine (Finset.sum_le_sum fun j _ => ?_).trans lock
-  refine le_trans (le_of_eq ?_) (Complex.abs_re_le_norm _)
-  rw [shown_parts, Complex.sub_re, Complex.re_mul_ofReal]
-  have e2 : (2 * ⟪x j, beside (κ := κ) A (x j)⟫_ℂ).re = 2 * (⟪x j, beside (κ := κ) A (x j)⟫_ℂ).re := by rw [Complex.mul_re]; simp
-  rw [e2, Populated.shown]
-  congr 1
-  ring
+  exact locked (κ := κ) (lift h.leA) z1 one y0 h.normA goes (both.trans (mul_le_mul_of_nonneg_left h.normA (by positivity))) (F := E) (e := 2 * E / K) meanD (by rw [hE]; exact h.size_tied K0 cap)
 
 /-- **The dipole follows the wave `l` in every mixture that shows enough.** -/
 theorem Stage.dipole_follows (h : Stage R Gu Gl p A D B g C a e ω) {M K : ℕ} (K0 : K ≠ 0) {J : Type*} [Fintype J] {x : J → Field κ W} {z : J → ℂ} (z1 : ∀ j, ‖z j‖ = 1) (one : ∑ j, ‖x j‖ ^ 2 = 1) {y ν : ℝ} (y0 : 0 ≤ y) (ν0 : 0 ≤ ν) (goes : ∑ j, ‖hand l (x j) - z j • x j‖ ^ 2 ≤ y ^ 2)
@@ -426,7 +429,7 @@ theorem Stage.dipole_follows (h : Stage R Gu Gl p A D B g C a e ω) {M K : ℕ} 
 
 * `same`: taken together, the histories show what the state shows.
 * `goes`: the waves `k` and `l` go on, each at its own frequency.
-* `size`: in the history `j` the squared size is `D` times `1 + cos`, where the cosine belongs to the position of the wave `k` at this time.
+* `size`: in the history `j` the part `A` of the squared size has the largest possible value, half of `D`, and it points to the position of the wave `k` at this time. So the squared size is `D` times `1 + cos` (`as_seen`).
 * `dipole`: in the history `j` the dipole of the atom is half of its position in the wave `l` at this time, times the chance of the history. An atom cannot have a larger dipole.
 * `law`: size and atom obey Schrödinger's equation in the classical wave `l`. -/
 theorem Stage.histories [DecidableEq κ] (h : Stage R Gu Gl p A D B g C a e ω) {U : ℝ → Field κ W ≃ₗᵢ[ℂ] Field κ W} {N : κ → ℕ} (kl : k ≠ l) (two : f k = 2) (tune : f l = ω) {M K : ℕ} (K0 : K ≠ 0) (cap : M + K ≤ C) (hU : Evolves (law f R) U fun _ => glow (only_l g l) N {k, l}) (fits : energy f n₀ + e + ω + a * root (N l) (n₀ l + 1) = 2 * M)
@@ -435,7 +438,7 @@ theorem Stage.histories [DecidableEq κ] (h : Stage R Gu Gl p A D B g C a e ω) 
       (∀ X : W →L[ℂ] W, ‖∑ j, ⟪U t (χ j), beside X (U t (χ j))⟫_ℂ - ⟪cosmos Gu Gl k l n₀ M K, beside X (cosmos Gu Gl k l n₀ M K)⟫_ℂ‖ ≤ 2 * ν * ‖X‖) ∧
       (∀ i, i = k ∨ i = l → ∑ j, ‖hand i (U t (χ j)) - (w j i * turn (-f i * t)) • U t (χ j)‖ ^ 2 ≤ y ^ 2) ∧
       |∑ j, shown D (U t (χ j)) - E| ≤ 2 * ν * (2 * C + 3 / 2) ∧
-      ∑ j, |shown (D + (A + adjoint A)) (U t (χ j)) - shown D (U t (χ j)) * (1 + (w j k * turn (-2 * t)).re)| ≤ √(2 * (E + 2 * ν * (2 * C + 3 / 2)) * (2 * E / K + 2 * (2 * ν * (C + 2)) + 2 * (y * (C + 2)) + 2 * ν * (2 * C + 3 / 2))) ∧
+      ∑ j, ‖2 * ⟪U t (χ j), beside A (U t (χ j))⟫_ℂ - w j k * turn (-2 * t) * (shown D (U t (χ j)) : ℂ)‖ ≤ √(2 * (E + 2 * ν * (2 * C + 3 / 2)) * (2 * E / K + 2 * (2 * ν * (C + 2)) + 2 * (y * (C + 2)) + 2 * ν * (2 * C + 3 / 2))) ∧
       ∑ j, ‖2 * ⟪U t (χ j), beside B (U t (χ j))⟫_ℂ - w j l * turn (-ω * t) * (‖χ j‖ ^ 2 : ℝ)‖ ≤ √(2 * (1 + 2 * ν) * (0 + 2 * (2 * ν) + 2 * (y * 1) + 2 * ν)) ∧
       ∀ m : J → ℝ → W ≃ₗᵢ[ℂ] W, (∀ j, Evolves R (m j) (drive (only_l g l) (fun k => -f k) {k, l} fun i => root (N i) (n₀ i) * w j i)) → ∑ j, ‖U t (χ j) - law f (m j) t (χ j)‖ ^ 2 ≤ (t * (2 * G * (y + z))) ^ 2 := by
   have n0 : 0 ≤ η := (Real.sqrt_nonneg _).trans (hη k)
@@ -491,6 +494,7 @@ end state
 #print axioms dim_near
 #print axioms occurs
 #print axioms Stage.strengths
+#print axioms as_seen
 #print axioms Stage.size_follows
 #print axioms Stage.dipole_follows
 #print axioms Stage.histories

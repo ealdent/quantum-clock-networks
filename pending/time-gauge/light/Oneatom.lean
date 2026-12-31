@@ -168,16 +168,14 @@ end stage
 section numbers
 
 /-- There are numbers `K`, `L` and `N₀` for which all errors are small. -/
-theorem numbers {T G ε : ℝ} (G0 : 0 ≤ G) (e0 : 0 < ε) : ∃ (c : ℝ) (K L N₀ : ℕ), 0 < c ∧ 3 * c ≤ 1 ∧ 68 * c ≤ ε ^ 2 ∧ 3 * c ≤ ε ∧ 10 * G * c ≤ ε ∧ K ≠ 0 ∧ L ≠ 0 ∧ N₀ ≠ 0 ∧ 1 / (K : ℝ) ≤ c ∧ 2 / √(L : ℝ) ≤ c ∧ 2 * (T * (G * (2 * (L * √(1 / N₀))))) ≤ c ∧ √(K : ℝ) * √(1 / N₀) ≤ c ∧ L * √(1 / N₀) ≤ c := by
-  obtain ⟨c, c0, h1, h2, h3, h4⟩ : ∃ c : ℝ, 0 < c ∧ 3 * c ≤ 1 ∧ 68 * c ≤ ε ^ 2 ∧ 3 * c ≤ ε ∧ 10 * G * c ≤ ε := by
-    refine ⟨min (1 / 3) (min (ε ^ 2 / 68) (min (ε / 3) (ε / (10 * G + 1)))), by positivity, ?_, ?_, ?_, ?_⟩
-    · linarith [min_le_left (1 / 3) (min (ε ^ 2 / 68) (min (ε / 3) (ε / (10 * G + 1))))]
-    · linarith [(min_le_right (1 / 3) (min (ε ^ 2 / 68) (min (ε / 3) (ε / (10 * G + 1))))).trans (min_le_left _ _)]
-    · linarith [((min_le_right (1 / 3) (min (ε ^ 2 / 68) (min (ε / 3) (ε / (10 * G + 1))))).trans (min_le_right _ _)).trans (min_le_left _ _)]
-    · have x := ((min_le_right (1 / 3) (min (ε ^ 2 / 68) (min (ε / 3) (ε / (10 * G + 1))))).trans (min_le_right _ _)).trans (min_le_right _ _)
-      refine (mul_le_mul_of_nonneg_left x (by positivity)).trans ?_
-      rw [← mul_div_assoc, div_le_iff₀ (by positivity)]
-      nlinarith
+theorem numbers {T G ε : ℝ} (G0 : 0 ≤ G) (e0 : 0 < ε) : ∃ (c : ℝ) (K L N₀ : ℕ), 0 < c ∧ 3 * c ≤ 1 ∧ 68 * c ≤ ε ^ 2 ∧ 1088 * c ≤ ε ^ 4 ∧ 3 * c ≤ ε ∧ 10 * G * c ≤ ε ∧ K ≠ 0 ∧ L ≠ 0 ∧ N₀ ≠ 0 ∧ 1 / (K : ℝ) ≤ c ∧ 2 / √(L : ℝ) ≤ c ∧ 2 * (T * (G * (2 * (L * √(1 / N₀))))) ≤ c ∧ √(K : ℝ) * √(1 / N₀) ≤ c ∧ L * √(1 / N₀) ≤ c := by
+  obtain ⟨c, c0, h1, h2, h5, h3, h4⟩ : ∃ c : ℝ, 0 < c ∧ 3 * c ≤ 1 ∧ 68 * c ≤ ε ^ 2 ∧ 1088 * c ≤ ε ^ 4 ∧ 3 * c ≤ ε ∧ 10 * G * c ≤ ε := by
+    have small : ∀ {a b : ℝ}, 0 ≤ a → 0 < b → ∀ᶠ c in nhdsWithin (0 : ℝ) (Set.Ioi 0), a * c ≤ b := fun {a b} _ b0 => by
+      have t : Filter.Tendsto (fun c : ℝ => a * c) (nhds 0) (nhds (a * 0)) := (continuous_const.mul continuous_id).tendsto 0
+      rw [mul_zero] at t
+      exact (t.eventually (gt_mem_nhds b0)).filter_mono nhdsWithin_le_nhds |>.mono fun _ => le_of_lt
+    obtain ⟨c, c0, x⟩ := (eventually_mem_nhdsWithin.and ((small zero_le_three one_pos).and ((small (a := 68) (by norm_num) (pow_pos e0 2)).and ((small (a := 1088) (by norm_num) (pow_pos e0 4)).and ((small zero_le_three e0).and (small (a := 10 * G) (by positivity) e0)))))).exists
+    exact ⟨c, c0, x⟩
   obtain ⟨K, hK⟩ := exists_nat_gt (1 / c)
   obtain ⟨L, hL⟩ := exists_nat_gt ((2 / c) ^ 2)
   have K0 : (0 : ℝ) < K := lt_trans (by positivity) hK
@@ -195,9 +193,24 @@ theorem numbers {T G ε : ℝ} (G0 : 0 ≤ G) (e0 : 0 < ε) : ∃ (c : ℝ) (K L
     rw [Real.sqrt_lt' d0, div_lt_iff₀ N0, ← div_lt_iff₀' (by positivity)]
     simpa [div_pow] using hN
   obtain ⟨a1, a2, a3⟩ := hd (y := √(1 / (N : ℝ))) (by rw [Real.dist_eq, sub_zero, abs_of_nonneg (Real.sqrt_nonneg _)]; exact small)
-  refine ⟨c, K, L, N, c0, h1, h2, h3, h4, by exact_mod_cast K0.ne', by exact_mod_cast L0.ne', by exact_mod_cast N0.ne', ?_, ?_, a1.le, a2.le, a3.le⟩
+  refine ⟨c, K, L, N, c0, h1, h2, h5, h3, h4, by exact_mod_cast K0.ne', by exact_mod_cast L0.ne', by exact_mod_cast N0.ne', ?_, ?_, a1.le, a2.le, a3.le⟩
   · rw [div_le_iff₀ K0, ← div_le_iff₀' c0]; exact hK.le
   · rw [div_le_iff₀ (Real.sqrt_pos.mpr L0), ← div_le_iff₀' c0]; exact Real.le_sqrt_of_sq_le hL.le
+
+/-- If each history nearly has its largest reach `r j`, then what is missing from Friedmann's equation is small. -/
+theorem misses {J : Type*} [Fintype J] {E r d : J → ℝ} {F δ ε : ℝ} (r0 : ∀ j, 0 ≤ r j) (le : ∀ j, r j ≤ E j) (near : ∀ j, E j - r j ≤ d j) (F0 : 0 ≤ F) (e0 : 0 ≤ ε) (sum : ∑ j, E j ≤ 2 * F) (small : ∑ j, d j ≤ δ * F) (hδ : 4 * δ ≤ ε ^ 2) : ∑ j, √(E j ^ 2 - r j ^ 2) ≤ ε * F := by
+  have d0 : ∀ j, 0 ≤ d j := fun j => (sub_nonneg.mpr (le j)).trans (near j)
+  have E0 : ∀ j, 0 ≤ E j := fun j => (r0 j).trans (le j)
+  have each : ∀ j, √(E j ^ 2 - r j ^ 2) ≤ √(2 * E j) * √(d j) := fun j => by
+    rw [← Real.sqrt_mul (by linarith [E0 j])]
+    refine Real.sqrt_le_sqrt ?_
+    nlinarith [mul_le_mul_of_nonneg_left (near j) (add_nonneg (E0 j) (r0 j)), mul_nonneg (d0 j) (sub_nonneg.mpr (le j))]
+  refine (Finset.sum_le_sum fun j _ => each j).trans ((Real.sum_sqrt_mul_sqrt_le _ (fun j => by linarith [E0 j]) d0).trans ?_)
+  rw [← Finset.mul_sum, ← Real.sqrt_mul (by linarith [Finset.sum_nonneg fun j (_ : j ∈ Finset.univ) => E0 j])]
+  refine Real.sqrt_le_iff.mpr ⟨by positivity, ?_⟩
+  have s0 : 0 ≤ ∑ j, d j := Finset.sum_nonneg fun j _ => d0 j
+  refine (mul_le_mul (mul_le_mul_of_nonneg_left sum zero_le_two) small s0 (by linarith)).trans ?_
+  nlinarith [mul_le_mul_of_nonneg_right hδ (mul_nonneg F0 F0)]
 
 end numbers
 
@@ -227,4 +240,5 @@ end numbers
 #print axioms dipole_small
 #print axioms stage
 #print axioms numbers
+#print axioms misses
 end Oneatom

@@ -81,8 +81,8 @@ theorem world_size [DecidableEq κ] (kl : k ≠ l) (two : f k = 2) (hU : Evolves
 /-- The mean of what a quantity `X` of matter and size shows in the state `v` of the whole. `shown` is its real part. -/
 noncomputable def sees {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℂ W] (X : W →L[ℂ] W) (v : Field κ W) : ℂ := ⟪v, beside X v⟫_ℂ
 
-/-- **What happens in a universe with light, an atom and a size.** The state `Φ` is a mixture of the histories `χ j`. `S` is the squared size, `D` is the part of it that does not swing, and `B` is the dipole of the atom. `E` is the mean of the squared size in the state itself, where it never changes. All statements hold for all times `t` from zero to `T` and up to the error `ε`, and the time `t` is the same in all of them. -/
-structure Lives {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W] (f : κ → ℝ) (k l : κ) (S D B : W →L[ℂ] W) (U : ℝ → Field κ W ≃ₗᵢ[ℂ] Field κ W) (Φ : Field κ W) (T E ε : ℝ) {J : Type} [Fintype J] (χ : J → Field κ W) (w : J → κ → ℂ) : Prop where
+/-- **What happens in a universe with light, an atom and a size.** The state `Φ` is a mixture of the histories `χ j`. `S` is the squared size. It consists of `D`, which does not swing, and of `A` and its adjoint, which do. `B` is the dipole of the atom. `E` is the mean of the squared size in the state itself, where it never changes. All statements hold for all times `t` from zero to `T` and up to the error `ε`, and the time `t` is the same in all of them. -/
+structure Lives {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W] (f : κ → ℝ) (k l : κ) (S A D B : W →L[ℂ] W) (U : ℝ → Field κ W ≃ₗᵢ[ℂ] Field κ W) (Φ : Field κ W) (T E ε : ℝ) {J : Type} [Fintype J] (χ : J → Field κ W) (w : J → κ → ℂ) : Prop where
   /-- In each history every wave has a position on its circle at the time zero. -/
   phases : ∀ j i, ‖w j i‖ = 1
   /-- The chances of the histories add up to one. -/
@@ -93,12 +93,14 @@ structure Lives {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [Co
   light : ∀ t, 0 ≤ t → t ≤ T → ∀ i, i = k ∨ i = l → ∑ j, ‖hand i (U t (χ j)) - (w j i * turn (-f i * t)) • U t (χ j)‖ ^ 2 ≤ ε ^ 2
   /-- The squared size is its mean times `1 + cos`. It grows from almost nothing, shrinks again to almost nothing, and the wave `k` shows how far this has gone. -/
   size : ∀ t, 0 ≤ t → t ≤ T → ∑ j, |shown S (U t (χ j)) - shown D (U t (χ j)) * (1 + (w j k * turn (-2 * t)).re)| ≤ ε * E
+  /-- In each history the size swings nearly as far as it can. This is what is missing from Friedmann's equation, see `Populated.friedmann`. -/
+  full : ∀ t, 0 ≤ t → t ≤ T → ∑ j, √(shown D (U t (χ j)) ^ 2 - reach A (U t (χ j)) ^ 2) ≤ ε * E
   /-- The dipole of the atom turns with the wave `l`, and it is as large as the dipole of an atom can be. -/
   dipoles : ∀ t, 0 ≤ t → t ≤ T → ∑ j, ‖2 * sees B (U t (χ j)) - w j l * turn (-f l * t) * (‖χ j‖ ^ 2 : ℝ)‖ ≤ ε
 
 /-- The estimates of `Stage.histories` for the numbers of `numbers`. -/
 theorem estimates {c ε y ν E M K C : ℝ} (c0 : 0 < c) (c1 : 3 * c ≤ 1) (c2 : 68 * c ≤ ε ^ 2) (e0 : 0 < ε) (M0 : 0 ≤ M) (K1 : 1 ≤ K) (hK : 1 / K ≤ c) (hC : C = M + K) (hE : E = 2 * M + K + 1 / 2) (ν0 : 0 ≤ ν) (y0 : 0 ≤ y) (hν : 2 * ν ≤ c) (hy : y ≤ 2 * c) :
-    √(2 * (E + 2 * ν * (2 * C + 3 / 2)) * (2 * E / K + 2 * (2 * ν * (C + 2)) + 2 * (y * (C + 2)) + 2 * ν * (2 * C + 3 / 2))) ≤ ε * E ∧ √(2 * (1 + 2 * ν) * (0 + 2 * (2 * ν) + 2 * (y * 1) + 2 * ν)) ≤ ε := by
+    √(2 * (E + 2 * ν * (2 * C + 3 / 2)) * (2 * E / K + 2 * (2 * ν * (C + 2)) + 2 * (y * (C + 2)) + 2 * ν * (2 * C + 3 / 2))) ≤ √(68 * c) * E ∧ 2 * ν * (2 * C + 3 / 2) ≤ E ∧ √(2 * (1 + 2 * ν) * (0 + 2 * (2 * ν) + 2 * (y * 1) + 2 * ν)) ≤ ε := by
   have E0 : 0 < E := by linarith
   have a1 : 2 * C + 3 / 2 ≤ 3 * E := by linarith
   have a2 : C + 2 ≤ 2 * E := by linarith
@@ -109,14 +111,12 @@ theorem estimates {c ε y ν E M K C : ℝ} (c0 : 0 < c) (c1 : 3 * c ≤ 1) (c2 
   have b3 : y * (C + 2) ≤ 2 * c * (2 * E) := mul_le_mul hy a2 C0 (by positivity)
   have b4 : 2 * E / K ≤ 2 * E * c := by rw [div_eq_mul_one_div]; exact mul_le_mul_of_nonneg_left hK (by positivity)
   have cE : c * E * 3 ≤ E := by nlinarith
-  constructor
+  refine ⟨?_, by linarith, ?_⟩
   · refine Real.sqrt_le_iff.mpr ⟨by positivity, ?_⟩
     have s1 : 2 * (E + 2 * ν * (2 * C + 3 / 2)) ≤ 4 * E := by linarith
     have s2 : 2 * E / K + 2 * (2 * ν * (C + 2)) + 2 * (y * (C + 2)) + 2 * ν * (2 * C + 3 / 2) ≤ 17 * c * E := by linarith
     refine (mul_le_mul s1 s2 (by positivity) (by positivity)).trans ?_
-    calc 4 * E * (17 * c * E) = 68 * c * E ^ 2 := by ring
-      _ ≤ ε ^ 2 * E ^ 2 := mul_le_mul_of_nonneg_right c2 (sq_nonneg _)
-      _ = (ε * E) ^ 2 := by ring
+    exact le_of_eq (by rw [mul_pow, Real.sq_sqrt (by positivity)]; ring)
   · refine Real.sqrt_le_iff.mpr ⟨e0.le, ?_⟩
     have s1 : 2 * (1 + 2 * ν) ≤ 4 := by linarith
     have s2 : 0 + 2 * (2 * ν) + 2 * (y * 1) + 2 * ν ≤ 7 * c := by linarith
@@ -126,9 +126,9 @@ theorem estimates {c ε y ν E M K C : ℝ} (c0 : 0 < c) (c1 : 3 * c ≤ 1) (c2 
 /-- **The histories of such a state**, for everything that is a `Stage`. The numbers `K` and `N₀` depend only on the time `T`, the strength `a` and the error `ε`. -/
 theorem lives [DecidableEq κ] {T ε : ℝ} (a : ℝ) (T0 : 0 ≤ T) (e0 : 0 < ε) : ∃ K N₀ : ℕ, K ≠ 0 ∧ ∀ {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W] {f : κ → ℝ} {k l : κ} {R : ℝ → W ≃ₗᵢ[ℂ] W} {A D B g : W →L[ℂ] W} {Gu Gl : ℕ → W} {p : W →L[ℂ] W} {e : ℝ} {N : κ → ℕ} {n₀ : κ →₀ ℕ} {M : ℕ} {U : ℝ → Field κ W ≃ₗᵢ[ℂ] Field κ W},
     Stage R Gu Gl p A D B g (M + K) a e (f l) → ‖g‖ ≤ |a| → k ≠ l → f k = 2 → (∀ j, N₀ ≤ N j) → Evolves (law f R) U (fun _ => glow (only_l g l) N {k, l}) → energy f n₀ + e + f l + a * root (N l) (n₀ l + 1) = 2 * M →
-    ∃ (J : Type) (_ : Fintype J) (χ : J → Field κ W) (w : J → κ → ℂ), Lives f k l (D + (A + adjoint A)) D B U (cosmos Gu Gl k l n₀ M K) T (2 * M + K + 1 / 2) ε χ w ∧
+    ∃ (J : Type) (_ : Fintype J) (χ : J → Field κ W) (w : J → κ → ℂ), Lives f k l (D + (A + adjoint A)) A D B U (cosmos Gu Gl k l n₀ M K) T (2 * M + K + 1 / 2) ε χ w ∧
       ∀ t, 0 ≤ t → t ≤ T → ∀ m : J → ℝ → W ≃ₗᵢ[ℂ] W, (∀ j, Evolves R (m j) (drive (only_l g l) (fun i => -f i) {k, l} fun i => root (N i) (n₀ i) * w j i)) → ∑ j, ‖U t (χ j) - law f (m j) t (χ j)‖ ^ 2 ≤ (t * ε) ^ 2 := by
-  obtain ⟨c, K, L, N₀, c0, c1, c2, c3, c4, K0, L0, N0, n1, n2, n3, n4, n5⟩ := numbers (T := T) (abs_nonneg a) e0
+  obtain ⟨c, K, L, N₀, c0, c1, c2, c5, c3, c4, K0, L0, N0, n1, n2, n3, n4, n5⟩ := numbers (T := T) (abs_nonneg a) e0
   refine ⟨K, N₀, K0, fun {W} _ _ _ {f k l R A D B g Gu Gl p e N n₀ M U} h hg kl two big hU fits => ?_⟩
   have N1 : (0 : ℝ) < N₀ := by exact_mod_cast Nat.pos_of_ne_zero N0
   have big' : ∀ j, (N₀ : ℝ) ≤ N j := fun j => by exact_mod_cast big j
@@ -142,8 +142,22 @@ theorem lives [DecidableEq κ] {T ε : ℝ} (a : ℝ) (T0 : 0 ≤ T) (e0 : 0 < �
   have ν0 : 0 ≤ ν := by positivity
   have y0 : 0 ≤ y := by positivity
   have y2 : y ≤ 2 * c := by linarith
-  obtain ⟨s1, s2⟩ := estimates (K := K) (M := M) (C := ((M + K : ℕ) : ℝ)) (E := 2 * M + K + 1 / 2) c0 c1 c2 e0 (Nat.cast_nonneg _) (by exact_mod_cast Nat.pos_of_ne_zero K0) n1 (by push_cast; ring) rfl ν0 y0 n3 y2
-  refine ⟨J, i, χ, w, ⟨w1, sum, fun t t0 tT X => ((all t t0 tT).1 X).trans (mul_le_mul_of_nonneg_right (by linarith) (norm_nonneg _)), fun t t0 tT i hi => ((all t t0 tT).2.1 i hi).trans (pow_le_pow_left₀ y0 (by linarith) 2), fun t t0 tT => ((all t t0 tT).2.2.2.1).trans s1, fun t t0 tT => ((all t t0 tT).2.2.2.2.1).trans s2⟩, fun t t0 tT m hm => ?_⟩
+  obtain ⟨s0, s3, s2⟩ := estimates (K := K) (M := M) (C := ((M + K : ℕ) : ℝ)) (E := 2 * M + K + 1 / 2) c0 c1 c2 e0 (Nat.cast_nonneg _) (by exact_mod_cast Nat.pos_of_ne_zero K0) n1 (by push_cast; ring) rfl ν0 y0 n3 y2
+  have s1 : √(68 * c) * (2 * M + K + 1 / 2) ≤ ε * (2 * M + K + 1 / 2) := mul_le_mul_of_nonneg_right (Real.sqrt_le_iff.mpr ⟨e0.le, c2⟩) (by positivity)
+  have s4 : 4 * √(68 * c) ≤ ε ^ 2 := by
+    refine (abs_le_of_sq_le_sq' ?_ (sq_nonneg ε)).2
+    have e4 : (ε ^ 2) ^ 2 = ε ^ 4 := by ring
+    rw [mul_pow, Real.sq_sqrt (by positivity), e4]
+    linarith
+  refine ⟨J, i, χ, w, ⟨w1, sum, fun t t0 tT X => ((all t t0 tT).1 X).trans (mul_le_mul_of_nonneg_right (by linarith) (norm_nonneg _)), fun t t0 tT i hi => ((all t t0 tT).2.1 i hi).trans (pow_le_pow_left₀ y0 (by linarith) 2), fun t t0 tT => ((Finset.sum_le_sum fun j _ => as_seen A D (U t (χ j)) _).trans ((all t t0 tT).2.2.2.1)).trans (s0.trans s1), fun t t0 tT => ?_, fun t t0 tT => ((all t t0 tT).2.2.2.2.1).trans s2⟩, fun t t0 tT m hm => ?_⟩
+  · refine misses (r := fun j => reach A (U t (χ j))) (d := fun j => ‖2 * ⟪U t (χ j), beside A (U t (χ j))⟫_ℂ - w j k * turn (-2 * t) * (shown D (U t (χ j)) : ℂ)‖) (fun j => mul_nonneg zero_le_two (norm_nonneg _)) (fun j => lift h.leA (U t (χ j))) (fun j => ?_) (by positivity) e0.le ?_ ((all t t0 tT).2.2.2.1.trans s0) s4
+    · have pos : 0 ≤ shown D (U t (χ j)) := (mul_nonneg zero_le_two (norm_nonneg _)).trans (lift h.leA (U t (χ j)))
+      have n : ‖w j k * turn (-2 * t) * (shown D (U t (χ j)) : ℂ)‖ = shown D (U t (χ j)) := by rw [norm_mul, norm_mul, w1, turn_norm, Complex.norm_real, Real.norm_of_nonneg pos, one_mul, one_mul]
+      have m : ‖2 * ⟪U t (χ j), beside (κ := κ) A (U t (χ j))⟫_ℂ‖ = reach A (U t (χ j)) := by rw [norm_mul, Complex.norm_ofNat, reach]
+      have := norm_sub_norm_le (w j k * turn (-2 * t) * (shown D (U t (χ j)) : ℂ)) (2 * ⟪U t (χ j), beside (κ := κ) A (U t (χ j))⟫_ℂ)
+      rwa [n, m, norm_sub_rev] at this
+    · have := (abs_le.mp (((all t t0 tT).2.2.1).trans s3)).2
+      linarith
   refine ((all t t0 tT).2.2.2.2.2 m hm).trans (pow_le_pow_left₀ (by positivity) (mul_le_mul_of_nonneg_left ?_ t0) 2)
   have : 2 * |a| * (y + (√(K : ℝ) * √(1 / N₀) + L * √(1 / N₀) + 2 * ν)) ≤ 2 * |a| * (5 * c) := mul_le_mul_of_nonneg_left (by linarith) (by positivity)
   linarith
@@ -157,12 +171,19 @@ theorem size_beside [DecidableEq κ] {Q : Type*} [NormedAddCommGroup Q] [InnerPr
 /-- **What happens in the universe**, with the size and the atom apart. `P` is the law of the atom alone, `B` is its dipole, `g` is what it does when it takes up a quantum, and `ρ i` is the strength of the wave `i`. The state `Φ` is a mixture of finitely many histories `χ j`, with a position `w j i` of each wave.
 
 * `Lives`: the light goes on, the universe grows from almost nothing and shrinks again, and the dipole of the atom turns with the light. All errors are at most `ε`.
-* In each history the mean of the squared size obeys Friedmann's equation `S'' = 4 (E - S)`, without any error.
+* In each history the mean of the squared size obeys Friedmann's equation `Breathes`. What is missing is the number `q j ^ 2`, which does not change, and all `q j` together are at most `ε E`.
 * The atom obeys Schrödinger's equation in the moving wave `l`, up to the error `t ε`. -/
 def Happens [DecidableEq κ] {Q : Type} [NormedAddCommGroup Q] [InnerProductSpace ℂ Q] [CompleteSpace Q] (f : κ → ℝ) (k l : κ) (P : ℝ → Q ≃ₗᵢ[ℂ] Q) (B g : Q →L[ℂ] Q) (ρ : κ → ℝ) (C : ℕ) (U : ℝ → Field κ (Field Unit Q) ≃ₗᵢ[ℂ] Field κ (Field Unit Q)) (Φ : Field κ (Field Unit Q)) (T E ε : ℝ) : Prop :=
-  ∃ (J : Type) (_ : Fintype J) (χ : J → Field κ (Field Unit Q)) (w : J → κ → ℂ), Lives f k l (square C) (stay C) (beside B) U Φ T E ε χ w ∧
-    (∀ j, ∃ S' : ℝ → ℝ, (∀ t, HasDerivAt (fun t => shown (square C) (U t (χ j))) (S' t) t) ∧ ∀ t, HasDerivAt S' (4 * (shown (stay C) (χ j) - shown (square C) (U t (χ j)))) t) ∧
+  ∃ (J : Type) (_ : Fintype J) (χ : J → Field κ (Field Unit Q)) (w : J → κ → ℂ) (q : J → ℝ), Lives f k l (square C) (grow C) (stay C) (beside B) U Φ T E ε χ w ∧
+    (∑ j, q j ≤ ε * E ∧ ∀ j, 0 ≤ q j ∧ Breathes (fun t => shown (square C) (U t (χ j))) (shown (stay C) (χ j)) (q j ^ 2)) ∧
     ∀ t, 0 ≤ t → t ≤ T → ∀ m : J → ℝ → Q ≃ₗᵢ[ℂ] Q, (∀ j, Evolves P (m j) (drive (only_l g l) (fun i => -f i) {k, l} fun i => ρ i * w j i)) → ∑ j, ‖U t (χ j) - law f (sizes (m j)) t (χ j)‖ ^ 2 ≤ (t * ε) ^ 2
+
+/-- **Friedmann's equation in every state**, with the missing part written as a square. -/
+theorem breathes {Q : Type*} [NormedAddCommGroup Q] [InnerProductSpace ℂ Q] [CompleteSpace Q] {P : ℝ → Q ≃ₗᵢ[ℂ] Q} {V : ℝ → Field κ (Field Unit Q) ≃ₗᵢ[ℂ] Field κ (Field Unit Q)} {g : κ → Q →L[ℂ] Q} {s : Finset κ} (hV : Evolves (law f (sizes P)) V fun _ => glow (does g) N s) (C : ℕ) (v : Field κ (Field Unit Q)) : Breathes (fun t => shown (square C) (V t v)) (shown (stay C) v) (√(shown (stay C) v ^ 2 - reach (grow C) v ^ 2) ^ 2) := by
+  have le : reach (grow C) v ≤ shown (stay C) v := lift (size_le C) v
+  have pos : 0 ≤ shown (stay C) v ^ 2 - reach (grow C) v ^ 2 := sub_nonneg.mpr (pow_le_pow_left₀ (mul_nonneg zero_le_two (norm_nonneg _)) le 2)
+  rw [Real.sq_sqrt pos]
+  exact friedmann hV C v
 
 /-- **The histories, with the size and the atom apart**, for matter of any kind that is a `Stage` together with the size. -/
 theorem any_atom [DecidableEq κ] {T ε : ℝ} (a : ℝ) (T0 : 0 ≤ T) (e0 : 0 < ε) : ∃ K N₀ : ℕ, K ≠ 0 ∧ ∀ {Q : Type} [NormedAddCommGroup Q] [InnerProductSpace ℂ Q] [CompleteSpace Q] {f : κ → ℝ} {k l : κ} {P : ℝ → Q ≃ₗᵢ[ℂ] Q} {B g : Q →L[ℂ] Q} {Gu Gl : ℕ → Field Unit Q} {p : Field Unit Q →L[ℂ] Field Unit Q} {e : ℝ} {N : κ → ℕ} {n₀ : κ →₀ ℕ} {M : ℕ} {U : ℝ → Field κ (Field Unit Q) ≃ₗᵢ[ℂ] Field κ (Field Unit Q)},
@@ -173,7 +194,9 @@ theorem any_atom [DecidableEq κ] {T ε : ℝ} (a : ℝ) (T0 : 0 ≤ T) (e0 : 0 
   have hU' := hU
   rw [does_only] at hU'
   obtain ⟨J, i, χ, w, H, obeys⟩ := all h hg kl two big hU' fits
-  exact ⟨J, i, χ, w, H, fun j => moves hU (M + K) (χ j), fun t t0 tT m hm => obeys t t0 tT (fun j => sizes (m j)) fun j => size_beside (fun i => ⟨root_nonneg _ _, root_le_one _ _⟩) (H.phases j) (hm j)⟩
+  have sum : ∑ j, √(shown (stay (M + K)) (χ j) ^ 2 - reach (grow (M + K)) (χ j) ^ 2) ≤ ε * (2 * M + K + 1 / 2) :=
+    (Finset.sum_le_sum fun j _ => le_of_eq (by rw [(kept hU (M + K) (χ j) 0).1, (kept hU (M + K) (χ j) 0).2])).trans (H.full 0 le_rfl T0)
+  exact ⟨J, i, χ, w, _, H, ⟨sum, fun j => ⟨Real.sqrt_nonneg _, breathes hU (M + K) (χ j)⟩⟩, fun t t0 tT m hm => obeys t t0 tT (fun j => sizes (m j)) fun j => size_beside (fun i => ⟨root_nonneg _ _, root_le_one _ _⟩) (H.phases j) (hm j)⟩
 
 omit [Countable κ] in
 /-- **For the whole state the dipole of the atom is zero.** -/
@@ -221,6 +244,7 @@ end final
 #print axioms estimates
 #print axioms lives
 #print axioms size_beside
+#print axioms breathes
 #print axioms any_atom
 #print axioms world_dipole
 #print axioms world_rests

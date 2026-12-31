@@ -2,7 +2,7 @@ import Truelight
 import Friedmann
 import Onlywaves
 
-/- **A closed universe with light and matter that act on each other.** In `Friedmann` the light was alone with the size of the universe. Here there is matter as well, of any kind and with any law of its own. It takes quanta out of the light and puts them back, with the strength of real light. Only one law holds for the whole. The energy between light and matter does not depend on time, and the state of the universe never changes. This state is a mixture of histories. In each of them the waves of the light go on, the matter obeys Schrödinger's equation with this moving light as a force, and the size of the universe obeys Friedmann's equation. All of this happens in one time.
+/- **A closed universe with light and matter that act on each other.** In `Friedmann` the light was alone with the size of the universe. Here there is matter as well, of any kind and with any law of its own. It takes quanta out of the light and puts them back, with the strength of real light. Only one law holds for the whole. The energy between light and matter does not depend on time, and the state of the universe never changes. This state is a mixture of histories. In each of them the waves of the light go on, the matter obeys Schrödinger's equation with this moving light as a force, and the size of the universe obeys Friedmann's equation, up to a number that never changes. All of this happens in one time.
 
 The size is treated as one more wave whose energy is negative: the level `m` of the size counts as `m` quanta with the energy `-2` each. -/
 namespace Populated
@@ -167,6 +167,12 @@ variable {κ : Type*} [Countable κ] {W : Type*} [NormedAddCommGroup W] [InnerPr
 /-- What a quantity `B` of the rest of the universe shows on average in the state `v`. -/
 noncomputable def shown (B : W →L[ℂ] W) (v : Field κ W) : ℝ := (⟪v, beside (κ := κ) B v⟫_ℂ).re
 
+/-- **Friedmann's equation for a closed universe with light.** `S t` is the square of the size at the time `t`, and `E` is the energy that stands against the size. For a classical universe Friedmann's equation says `S' ^ 2 = 4 S (2 E - S)`. Then the size swings between zero and its largest value. The number `q` says how much is missing from this. The second derivative of `S` is `4 (E - S)` for every `q`. -/
+def Breathes (S : ℝ → ℝ) (E q : ℝ) : Prop := ∃ S' : ℝ → ℝ, (∀ t, HasDerivAt S (S' t) t) ∧ (∀ t, HasDerivAt S' (4 * (E - S t)) t) ∧ ∀ t, S' t ^ 2 = 4 * S t * (2 * E - S t) - 4 * q
+
+/-- How far the mean of `A + A†` can swing if the law only turns `A`. -/
+noncomputable def reach (A : W →L[ℂ] W) (v : Field κ W) : ℝ := 2 * ‖⟪v, beside (κ := κ) A v⟫_ℂ‖
+
 omit [Countable κ] in
 theorem shown_parts (A D : W →L[ℂ] W) (v : Field κ W) : shown (D + (A + adjoint A)) v = shown D v + 2 * (⟪v, beside (κ := κ) A v⟫_ℂ).re := by
   have a : beside (κ := κ) (adjoint A) = adjoint (beside A) := (beside_star _).symm
@@ -189,8 +195,15 @@ theorem Swinging.follows (h : Swinging R g A D) (hU : Evolves (law f R) U fun _ 
   rw [zero_mul, show turn 0 = 1 by simp [turn], one_mul] at a
   rw [shown_parts, shown, a, b, shown]
 
-theorem Swinging.moves (h : Swinging R g A D) (hU : Evolves (law f R) U fun _ => glow g N s) (v : Field κ W) :
-    ∃ S' : ℝ → ℝ, (∀ t, HasDerivAt (fun t => shown (D + (A + adjoint A)) (U t v)) (S' t) t) ∧ ∀ t, HasDerivAt S' (4 * (shown D v - shown (D + (A + adjoint A)) (U t v))) t := by
+/-- The law changes neither the part that does not swing nor the reach of the other part. -/
+theorem Swinging.kept (h : Swinging R g A D) (hU : Evolves (law f R) U fun _ => glow g N s) (v : Field κ W) (t : ℝ) : shown D (U t v) = shown D v ∧ reach A (U t v) = reach A v := by
+  have a := untouched hU (beside_ticks h.stays) (fun _ => glow_free h.still h.still' N s) v t
+  have b := untouched hU (beside_ticks h.turns) (fun _ => glow_free h.free h.free' N s) v t
+  rw [zero_mul, show turn 0 = 1 by simp [turn], one_mul] at a
+  exact ⟨by rw [shown, a, shown], by rw [reach, b, norm_mul, turn_norm, one_mul, reach]⟩
+
+/-- **Friedmann's equation, up to a number.** For the mean of a quantity that swings, the number that is missing is `E ^ 2` minus the square of its reach. So the equation is exact if the quantity swings as far as it can, between zero and `2 E`. -/
+theorem Swinging.first (h : Swinging R g A D) (hU : Evolves (law f R) U fun _ => glow g N s) (v : Field κ W) : Breathes (fun t => shown (D + (A + adjoint A)) (U t v)) (shown D v) (shown D v ^ 2 - reach A v ^ 2) := by
   set d := ⟪v, beside (κ := κ) A v⟫_ℂ with hd
   have e : ∀ t, shown (D + (A + adjoint A)) (U t v) = shown D v + 2 * (d.re * Real.cos (2 * t) + d.im * Real.sin (2 * t)) := fun t => by
     rw [h.follows hU, ← hd, Complex.mul_re]
@@ -199,11 +212,21 @@ theorem Swinging.moves (h : Swinging R g A D) (hU : Evolves (law f R) U fun _ =>
     rw [c, s]
     ring
   have two : ∀ t : ℝ, HasDerivAt (fun t : ℝ => 2 * t) 2 t := fun t => by simpa using (hasDerivAt_id t).const_mul (2 : ℝ)
-  refine ⟨fun t => 4 * (d.im * Real.cos (2 * t) - d.re * Real.sin (2 * t)), fun t => ?_, fun t => ?_⟩
+  refine ⟨fun t => 4 * (d.im * Real.cos (2 * t) - d.re * Real.sin (2 * t)), fun t => ?_, fun t => ?_, fun t => ?_⟩
   · rw [funext e]
     exact (((((two t).cos.const_mul d.re).add ((two t).sin.const_mul d.im)).const_mul 2).const_add _).congr_deriv (by ring)
-  · rw [e]
+  · beta_reduce
+    rw [e]
     exact ((((two t).cos.const_mul d.im).sub ((two t).sin.const_mul d.re)).const_mul 4).congr_deriv (by ring)
+  · have n : ‖d‖ ^ 2 = d.re ^ 2 + d.im ^ 2 := by rw [Complex.sq_norm, Complex.normSq_apply]; ring
+    beta_reduce
+    rw [e, reach, ← hd]
+    linear_combination (16 * (d.re ^ 2 + d.im ^ 2)) * Real.sin_sq_add_cos_sq (2 * t) - 16 * n
+
+/-- **The same as an equation of motion.** -/
+theorem Swinging.moves (h : Swinging R g A D) (hU : Evolves (law f R) U fun _ => glow g N s) (v : Field κ W) :
+    ∃ S' : ℝ → ℝ, (∀ t, HasDerivAt (fun t => shown (D + (A + adjoint A)) (U t v)) (S' t) t) ∧ ∀ t, HasDerivAt S' (4 * (shown D v - shown (D + (A + adjoint A)) (U t v))) t :=
+  (h.first hU v).imp fun _ x => ⟨x.1, x.2.1⟩
 
 /-- **A mixture of histories in moving light.** The histories are `χ j`, finitely many. They are moved by the law `U` of light and matter together, where `R` is the law of everything except the light, and `g k` is what the matter does when it takes a quantum out of the wave `k`.
 
@@ -258,10 +281,17 @@ theorem follows (hU : Evolves (law f (sizes P)) U fun _ => glow (does g) N s) (C
     shown (square C) (U t v) = shown (stay C) v + 2 * (turn (-2 * t) * ⟪v, beside (κ := κ) (grow (Q := Q) C) v⟫_ℂ).re :=
   (swinging P g C).follows hU v t
 
-/-- **Friedmann's equation, with matter that acts on the light.** Let `S t` be the mean of the squared size at the time `t`. Its second derivative is `4 (E - S)`. Here `E` is the energy that stands against the size. If the state obeys the constraint, this is the energy of light and matter with everything they do to each other, up to a constant number. The equation holds exactly and in every state. -/
+/-- **An equation of motion for the size, with matter that acts on the light.** Let `S t` be the mean of the squared size at the time `t`. Its second derivative is `4 (E - S)`. Here `E` is the energy that stands against the size. If the state obeys the constraint, this is the energy of light and matter with everything they do to each other, up to a constant number. The equation holds exactly and in every state. It follows from Friedmann's equation, but it says less: a size that stands still at `E` obeys it as well. Friedmann's equation itself is in `friedmann`. -/
 theorem moves (hU : Evolves (law f (sizes P)) U fun _ => glow (does g) N s) (C : ℕ) (v : Field κ (Field Unit Q)) :
     ∃ S' : ℝ → ℝ, (∀ t, HasDerivAt (fun t => shown (square C) (U t v)) (S' t) t) ∧ ∀ t, HasDerivAt S' (4 * (shown (stay C) v - shown (square C) (U t v))) t :=
   (swinging P g C).moves hU v
+
+/-- The energy that stands against the size and the reach of the size never change. -/
+theorem kept (hU : Evolves (law f (sizes P)) U fun _ => glow (does g) N s) (C : ℕ) (v : Field κ (Field Unit Q)) (t : ℝ) : shown (stay C) (U t v) = shown (stay C) v ∧ reach (grow C) (U t v) = reach (grow C) v := (swinging P g C).kept hU v t
+
+/-- **Friedmann's equation in every state, up to a number that never changes.** `Breathes` is Friedmann's equation for a closed universe with light. For the mean of the squared size it holds in every state, with the energy `E` that stands against the size. What is missing is `E ^ 2` minus the square of the largest swing in this state. It is zero exactly if the size swings between zero and `2 E`. -/
+theorem friedmann (hU : Evolves (law f (sizes P)) U fun _ => glow (does g) N s) (C : ℕ) (v : Field κ (Field Unit Q)) : Breathes (fun t => shown (square C) (U t v)) (shown (stay C) v) (shown (stay C) v ^ 2 - reach (grow C) v ^ 2) :=
+  (swinging P g C).first hU v
 
 omit [Countable κ] in
 theorem does_drive (g : κ → Q →L[ℂ] Q) (ω : κ → ℝ) (s : Finset κ) (a : κ → ℂ) (t : ℝ) : beside (κ := Unit) (drive g ω s a t) = drive (does g) ω s a t := by
@@ -286,7 +316,7 @@ Fix a time `T`, a strength `G` of the interaction and an error `ε`. Then there 
 
 * The waves of the light go on, each at its own frequency (`Moving`).
 * The matter obeys Schrödinger's equation with the force of this moving light, up to `t ε` in the mean square over the histories.
-* The size obeys Friedmann's equation in each history, exactly. -/
+* The mean `S` of the squared size obeys `S'' = 4 (E - S)` in each history, exactly. This is the equation of motion that follows from Friedmann's equation. How far the size swings depends on the state (`friedmann`). -/
 theorem one_time [DecidableEq κ] {T G ε : ℝ} (T0 : 0 ≤ T) (G0 : 0 ≤ G) (e0 : 0 < ε) : ∃ N₀ : ℕ, ∀ (f : κ → ℝ) (P : ℝ → Q ≃ₗᵢ[ℂ] Q) (U : ℝ → Field κ (Field Unit Q) ≃ₗᵢ[ℂ] Field κ (Field Unit Q)) (g : κ → Q →L[ℂ] Q) (N : κ → ℕ) (s : Finset κ) (Φ : Field κ (Field Unit Q)),
     (Evolves (law f (sizes P)) U fun _ => glow (does g) N s) → ‖Φ‖ = 1 → (∀ t, U t Φ = Φ) → (∀ k ∈ s, N₀ ≤ N k) → ∑ k ∈ s, ‖g k‖ ≤ G →
     ∃ (J : Type) (_ : Fintype J) (χ : J → Field κ (Field Unit Q)) (w : J → κ → ℂ) (ρ : J → κ → ℝ), Moving f (sizes P) U (does g) N s Φ T ε χ w ρ ∧
@@ -312,12 +342,16 @@ end world
 #print axioms glow_free
 #print axioms shown_parts
 #print axioms Swinging.follows
+#print axioms Swinging.kept
+#print axioms Swinging.first
 #print axioms Swinging.moves
 #print axioms moving
 #print axioms Moving.force_le
 #print axioms swinging
 #print axioms follows
 #print axioms moves
+#print axioms kept
+#print axioms friedmann
 #print axioms does_drive
 #print axioms beside_size
 #print axioms matter_obeys
