@@ -1,0 +1,76 @@
+\section{When is an unknown preparation readable?}\label{sec:identification}
+
+\begin{theorem}[Ideal position data]\label{thm:ident}
+Consider either reference with frequency $r_k$, including the WKB
+choice of shear. In the absence of relative gain errors, the sequence
+of probabilities of the bits $B_k$ for odd $k$ determines the current
+area for every state in the weighted domain with exponent $p$ if and
+only if $p\ge3$. No common numerical budget is needed. For $p<3$ there
+are distinct labels with identical full calibrated quantum data.
+The same threshold holds for each full WKB iterate $n\ge1$ and for the
+transported Hankel reference. The massless reference alone does not
+distinguish labels at any $p$.
+\end{theorem}
+
+\begin{proof}
+Let $b_k$ denote the actual probability of $B_k$ in this proof.
+Let $P$ project on the four-oscillator reference vector for the two
+doublets, leaving all other modes alone. Then
+$1-\langle P\rangle\le(e_k+e_{2k})/2$ by the oscillator number gap
+and translation symmetry. The reduced state on these doublets has
+trace distance from the reference at most
+$\sqrt{1-\langle P\rangle}$, by projecting a purification and using
+the pure-state trace distance. Thus
+\begin{equation}\label{eq:local}
+ \sum_{k\ {\rm odd}} k^p |b_k-f_k(\theta)|^2
+ \le \tfrac12\sum_{j\ge1}j^p e_j
+ \qquad (p\ge0).
+\end{equation}
+No product structure between harmonics is assumed here.
+
+In every listed nonmassless case the reference precision has expansion
+$1+\theta/(8k^2)+O(k^{-4})$ at fixed $\theta$. The integral in
+\eqref{eq:curves}, with the respective precisions, consequently gives
+$f_k(\theta)=1/2+\theta/(64k^2)+O(k^{-4})$.
+With $J_N=\{k\text{ odd}:2k\le N\}$,
+\begin{equation}\label{eq:ideal}
+ \widehat\theta_N=64\,
+ \frac{\sum_{k\in J_N} k(b_k-1/2)}{\sum_{k\in J_N}1/k}
+ \longrightarrow\theta .
+\end{equation}
+Indeed Cauchy--Schwarz bounds the state contribution by a constant
+times $(\sum 1/k)^{-1/2}$ using \eqref{eq:local} at $p=3$.
+The weighted Taylor remainder has a bounded numerator.
+This argument works on an arbitrarily sparse set of excited modes
+without requiring $k^2(b_k-f_k)\to0$.
+
+For $p<3$ choose the same massless vacuum at both candidate labels
+in the calibrated coordinates. Its cost against every listed
+nonmassless reference is $O(k^{-4})$. The position comparison also
+gives identical data. For the massless reference it costs zero at
+every label, proving the final assertion.
+\end{proof}
+
+For any fixed finite band an unrestricted finite amount of excitation
+can mask any pair of labels by Theorem~\ref{thm:ambiguity}. This is why
+\eqref{eq:ideal} has no uniform finite-band guarantee without a budget.
+At the critical exponent the averaging has real content. For instance,
+on the sparse sequence $k=3^j$ change just the first doublet in each
+pair from precision $r_k$ to $r_k+\alpha/k^2$ with fixed $\alpha>0$.
+This costs $O(k^{-4})$ on those modes and preserves the cubic domain.
+The rescaled one-pair probabilities have a different limit along the
+changed subsequence than along the unaffected odd harmonics.
+
+Combining Theorems~\ref{thm:threshold} and \ref{thm:ident}, the exponents
+that both permit identification and impose no preferred slice form
+$[3,5)$ for the instantaneous Hamiltonian, $[3,7)$ for its
+derivative-retaining WKB data, $[3,4n+3)$ at iteration $n\ge1$ and
+$[3,\infty)$ for the Hankel reference. Here a preferred slice means
+that a given history can satisfy the restriction at \emph{at most} one
+area. Some histories meet it nowhere.
+
+The distinction between one configuration and a probability law is
+essential. A known absolute position gain would keep the leading
+$t^{-1}$ dependence of the power. In this experiment that common
+amplitude is unavailable. The useful signal is the subleading
+change across frequencies, and a single realization need not reveal it.

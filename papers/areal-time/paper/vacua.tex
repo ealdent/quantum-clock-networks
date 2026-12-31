@@ -1,0 +1,129 @@
+\section{Which restrictions select a slice?}\label{sec:vacua}
+
+We now follow a \emph{single} physical history between two areas
+$s\ne t$. The question is whether a weighted condition can hold throughout
+that evolution. All statements concern fixed positive areas. No
+uniformity as an endpoint approaches the singularity is assumed.
+
+\subsection{A transported reference}
+
+For $x=kt$ let
+\[
+ v(x)=\sqrt{\pi x/2}\,H_0^{(2)}(x),\qquad
+ P_*=|v|^2,\quad R_*=\Re(\bar v v'),\quad Q_*=|v'|^2 ,
+\]
+where prime here denotes $d/dx$. The Bessel equation gives
+$v''+(1+1/(4x^2))v=0$. The Wronskian gives
+$\Im(\bar v v')=-1$ \cite{DLMF}. Thus
+$H=\left(\begin{smallmatrix}P_*&R_*\\R_*&Q_*\end{smallmatrix}\right)$
+is positive, has determinant one and is transported exactly by the
+mode flow. In particular $e_H(V)$ is conserved mode by mode.
+
+Use $u=1/x$ and $\mathcal D=u\,d/du$.
+Writing $F(u)=P_*$, Nicholson's integral for $J_0^2+Y_0^2$ with the
+substitution $v=2x\sinh y$ gives
+\begin{equation}\label{eq:nicholson}
+ F(u)=\frac{2}{\pi}\int_0^\infty
+       \frac{K_0(v)}{\sqrt{1+u^2 v^2/4}}\,dv .
+\end{equation}
+The integration variable in \eqref{eq:nicholson} is real.
+The $n$th derivative of the factor multiplying $K_0$ is bounded by
+$C_n v^n$ uniformly for real $u$, by differentiating
+$(1+y^2)^{-1/2}$ at $y=uv/2$.
+All such moments exist, since
+$\int_0^\infty v^n K_0(v)\,dv=2^{n-1}\Gamma((n+1)/2)^2$
+\cite[10.9.30, 10.43.19]{DLMF}. This proves that $F$ extends smoothly
+and evenly through zero. Direct differentiation gives
+\begin{equation}\label{eq:hankel}
+ F(u)=1-u^2/8+27u^4/128+O(u^6),\qquad
+ g(u)=1/F(u)=1+u^2/8-25u^4/128+O(u^6).
+\end{equation}
+The first expansion agrees with the mode power in \cite[Eq.~(4.4)]{NSJ}.
+We only use finite Taylor expansions with smooth remainders.
+
+For a positive frequency $f$ normalized by $f(0)=1$, put
+\begin{align}
+ J_f &=\mathcal D f/f,\qquad b_f=uJ_f/2,\nonumber\\
+ K_f&=-(\mathcal D J_f+J_f)/2+J_f^2/4,\qquad
+ \mathcal W(f)=\sqrt{1+u^2/4+u^2K_f}.
+ \label{eq:wkb}
+\end{align}
+Then $H=A(g,b_g)$. In fact the modulus of the solution is $g^{-1/2}$
+and its phase derivative in $x$ is $-g$. The real part of its equation
+gives $g^2=1+u^2/4+u^2K_g$. This identity extends evenly and smoothly to
+a neighborhood of zero. Equation~\eqref{eq:wkb} is the usual frequency
+iteration written in $u$. We specify the derivative data because different
+order conventions appear in the literature \cite{EMT,BGH}.
+
+\subsection{Time propagation and the choice of vacuum}
+
+\begin{theorem}[Reference-dependent upper threshold]\label{thm:threshold}
+For each reference in the table, the weighted domains of histories at
+distinct positive areas coincide for $p<p_{\rm c}$ and are disjoint
+for $p\ge p_{\rm c}$ when $p_{\rm c}$ is finite.
+Here $r=\sqrt{1+u^2/4}$, $f_0=1$ and $f_{n+1}=\mathcal W(f_n)$.
+\begin{center}
+\begin{tabular}{llc}
+\toprule
+Reference & Frequency and shear & $p_{\rm c}$\\
+\midrule
+Massless & $1,\ 0$ & $3$\\
+Instantaneous Hamiltonian & $r,\ 0$ & $5$\\
+WKB at $f_1=r$ & $r,\ u^3/(8r^2)$ & $7$\\
+Full WKB iteration $n\ge1$ & $f_n,\ b_{f_n}$ & $4n+3$\\
+Transported Hankel & $g,\ b_g$ & $\infty$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The WKB prescriptions need only hold for sufficiently high frequencies
+at each endpoint. Where an iterate fails to be positive or real one
+may complete the finitely many low modes with any positive frequency
+and finite real shear.
+\end{theorem}
+
+\begin{proof}
+At a fixed positive $t$ we have $u=1/(kt)$. The following local costs
+are immediate from \eqref{eq:gap} and \eqref{eq:hankel}:
+\begin{align}
+ D(H,A(1,0))&\sim u^4/64,\nonumber\\
+ D(H,A(r,0))&\sim u^6/64,\nonumber\\
+ D(H,A(r,b_r))&\sim 9u^8/256 .
+ \label{eq:orders0}
+\end{align}
+In particular $b_g=u^3/8+O(u^5)$ and
+$r-g=3u^4/16+O(u^6)$. Pull the reference at $s$ forward to $t$.
+Its cost against $H(t)$ still equals its cost against $H(s)$ before
+transport. Each leading coefficient in \eqref{eq:orders0} is therefore
+a positive constant times $s^{-q}$ or $t^{-q}$, with $q=4,6,8$,
+respectively. Apply \eqref{eq:orders}.
+
+For the general case let $f-g=u^d C(u)$, $d>0$, with $C$ smooth
+and $C(0)\ne0$. Then
+\[
+ J_f-J_g=u^d Z,\qquad
+ Z=\frac{dC+\mathcal DC-J_g C}{f},\qquad Z(0)=d C(0).
+\]
+Subtracting the two $K$ terms and rationalizing the square root gives
+\[
+ \mathcal W(f)-g
+ = u^{d+2}
+ \frac{-((d+1)Z+\mathcal D Z)/2+Z(J_f+J_g)/4}{\mathcal W(f)+g}.
+\]
+The quotient is smooth at zero with value $-d(d+1)C(0)/4$.
+Starting with $d_0=2$, $C_0(0)=-1/8$, we obtain
+$d_n=2+2n$ with nonzero coefficients at every finite iteration.
+The shear difference is of order $u^{d_n+1}$.
+Hence $D(H,A(f_n,b_{f_n}))\sim C_n(0)^2 u^{2d_n}$ and
+\eqref{eq:orders} yields $p_{\rm c}=2d_n-1$.
+Exact conservation proves the last row.
+\end{proof}
+
+Two consequences distinguish the time dependence of the preparation
+restriction from that of the data. First, the instantaneous and
+derivative-retaining $r$ references have \emph{identical} position laws.
+Their same-slice cost is $b_r^2/r^2\sim u^6/64$, so their state classes
+coincide for $p<5$ and are disjoint already at $p=5$.
+Second, omitting the amplitude derivative from \emph{every} $f_n$,
+$n\ge1$, leaves the threshold at 5, however accurately the frequency
+is approximated. The missing momentum correlation dominates.
+No finite upper threshold is forced by the reduced field equation alone.

@@ -23,30 +23,37 @@ theorem risk_transfer {x C S δ D μ F : ℝ}
     (hsep : δ*S = 1+D) (hb : |μ-F| ≤ D)
     (hest : ∀ y, S * |est y - x| ≤ C * |y-F|)
     (hsecond : ∑ i, P i*(Z i-μ)^2 ≤ 3) :
-    (∑ i, P i*(est (Z i)-x)^2) ≤ 6*C^2*δ^2 := by
-  have hbound (i : Ω) : S^2*(est (Z i)-x)^2 ≤ C^2*(2*(Z i-μ)^2+2*D^2) := by
+    (∑ i, P i*(est (Z i)-x)^2) ≤ 3*C^2*δ^2 := by
+  have hbound (i : Ω) : S^2*(est (Z i)-x)^2 ≤ C^2*((1+D)*((Z i-μ)^2+D)) := by
     have ha := pow_le_pow_left₀ (mul_nonneg hS.le (abs_nonneg _)) (hest (Z i)) 2
     rw [mul_pow,sq_abs,mul_pow,sq_abs] at ha
-    have hsq := pow_le_pow_left₀ (abs_nonneg _) hb 2
-    rw [sq_abs] at hsq
-    exact ha.trans (mul_le_mul_of_nonneg_left
-      (by nlinarith only [hsq,sq_nonneg ((Z i-μ)-(μ-F))]) (sq_nonneg _))
+    have ht : |Z i-F| ≤ |Z i-μ|+D :=
+      (abs_sub_le _ μ _).trans (add_le_add_left hb _)
+    have hu := pow_le_pow_left₀ (abs_nonneg _) ht 2
+    rw [sq_abs] at hu
+    refine ha.trans (mul_le_mul_of_nonneg_left (hu.trans ?_) (sq_nonneg _))
+    have he : (1+D)*((Z i-μ)^2+D) = (|Z i-μ|+D)^2+D*(|Z i-μ|-1)^2 := by
+      conv_lhs => rw [← sq_abs (Z i-μ)]
+      ring
+    rw [he]
+    exact le_add_of_nonneg_right (mul_nonneg hD (sq_nonneg _))
   apply le_of_mul_le_mul_left _ (sq_pos_of_pos hS)
   calc
-    _ ≤ ∑ i, P i * (C^2 * (2*(Z i-μ)^2+2*D^2)) := by
+    _ ≤ ∑ i, P i * (C^2 * ((1+D)*((Z i-μ)^2+D))) := by
       rw [mul_sum]
       apply sum_le_sum
       intro i _
       rw [mul_left_comm]
       exact mul_le_mul_of_nonneg_left (hbound i) (hp i)
-    _ = C^2 * (2*(∑ i, P i*(Z i-μ)^2) + 2*D^2) := by
-      conv_rhs => rw [← mul_one (2*D^2),← h1]
-      rw [mul_sum,mul_sum,← sum_add_distrib,mul_sum]
+    _ = C^2 * ((1+D)*((∑ i, P i*(Z i-μ)^2) + D)) := by
+      have hw : (∑ i, P i*D) = D := by rw [← sum_mul,h1,one_mul]
+      conv_rhs => rhs; rhs; rhs; rw [← hw]
+      rw [← sum_add_distrib,mul_sum,mul_sum]
       apply sum_congr rfl
       intro i _
       ring
-    _ ≤ C^2*(6*(1+D)^2) := mul_le_mul_of_nonneg_left
-      (by nlinarith only [hsecond,hD,sq_nonneg D]) (sq_nonneg _)
+    _ ≤ C^2*(3*(1+D)^2) := mul_le_mul_of_nonneg_left
+      (by nlinarith only [hD,sq_nonneg D,hsecond,mul_le_mul_of_nonneg_left hsecond hD]) (sq_nonneg _)
     _ = _ := by rw [← hsep]; ring
 
 /-- At design value one the clipped inverse attains the prescribed risk
@@ -58,7 +65,7 @@ theorem decision {h w a : ι → ℝ} {δ L : ℝ}
     ∃ est : ℝ → ℝ, ∀ x ∈ Set.Icc (0:ℝ) L, ∀ (g : ι → ℝ) (P Z : Ω → ℝ),
       (∀ i, 0 ≤ P i) → (∑ i, P i = 1) → (∀ i, |g i-meter (h i) x| ≤ a i) →
       (∑ i, P i*(Z i-∑ j, w j*g j)^2 ≤ 3) →
-      (∑ i, P i*(est (Z i)-x)^2) ≤ 6*(64 * (freq 1 L)^4)^2*δ^2 := by
+      (∑ i, P i*(est (Z i)-x)^2) ≤ 3*(64 * (freq 1 L)^4)^2*δ^2 := by
   obtain ⟨est,hest⟩ := decode hL hh hw
   refine ⟨est,fun x hx g P Z hp h1 hb hsecond => ?_⟩
   have hD := sum_nonneg (s:=univ) (fun i _ => mul_nonneg (hw i) (ha i))

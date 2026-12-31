@@ -1,0 +1,92 @@
+\section{What the reading would establish}\label{sec:discussion}
+
+Consider an observer told only that the instantaneous occupation sum
+with $p=4$ is finite. That observer can assign a unique area from all
+the pair probabilities. The same prior remains valid at every positive
+area along the history. But its numerical budget can be arbitrarily
+large. No finite list of measurements works uniformly over this class.
+With a known bound on the sum, Theorem~\ref{thm:finite} quantifies
+how slowly the ambiguity can be reduced. At $p=6$ the same instantaneous
+prior would itself single out a slice. Including a momentum correlation
+in the prior restores propagation while leaving the proposed detector
+and its reference response unchanged.
+
+These distinctions matter to the interpretation as a clock.
+The observer needs an area unit, a spatial period, mode identification
+and a justified restriction on the preparation. A common gain may be
+completely unknown, while a relative gain error of order $k^{-2}$
+can reproduce the signal. The meter uses global spatial modes and an
+externally supplied interaction on a chosen slice. Copies at a common
+area are a statistical resource. Nothing here makes independent copies
+of a cosmological history available to an internal observer. In
+particular, the commuting bits on a single slice of one history are
+already included in the case $m=1$.
+
+The risk bounds concern $\theta=t^{-2}$. On a known compact interval
+$0<t_{\min}\le t\le t_{\max}<\infty$, clip the inferred $\theta$ to
+the corresponding interval. Conversion back to area multiplies the
+absolute error by a factor between $t_{\min}^3/2$ and $t_{\max}^3/2$.
+The upper factor diverges without an upper bound on area. The result
+does not choose a time orientation or derive a physical clock from the
+unreduced Hamiltonian constraint. It identifies when field statistics
+carry a label that was already used to solve that constraint.
+
+A next physical test would replace the ideal mode coupling by an
+interaction supported in a finite spatial region with a specified
+switching procedure. One would have to bound frequency mixing,
+calibration drift and disturbance on the same scale as the
+$k^{-2}$ signal. A separate question is which dynamical preparation
+mechanisms would furnish an independently justified bound on the
+occupation sum.
+
+\subsection{Verification and scope}\label{sec:verification}
+
+The companion Lean 4 sources use real covariances, moment equations,
+finite designs and Hilbert-space inequalities. The following list gives
+entry points under \texttt{ModularTime}. The accompanying verification
+notes specify the assumptions of the checked results.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.34\linewidth}X@{}}
+\toprule
+Modules & Scope of the formal arguments\\
+\midrule
+\texttt{AreaGeometry}, \texttt{AreaAmbiguity},
+\texttt{AreaDomains}, \texttt{AreaHierarchy}
+& Covariance inequalities, the optimum simultaneous cost, summability
+and separation by unequal leading coefficients.\\
+\texttt{GowTimeLock}, \texttt{AreaSeven}
+& Instantaneous and first full WKB thresholds using the moment
+equations directly.\\
+\texttt{AreaWKB}, \texttt{AreaOrders}, \texttt{AreaHistory}
+& All finite iterations given a smooth normalized solution of the
+frequency equation and its exact symplectic transport.\\
+\texttt{AreaPair}, \texttt{AreaGain}, \texttt{AreaMeter}
+& Cancellation, calibration estimates and the slope of the reference
+integral.\\
+\texttt{AreaDesign}, \texttt{AreaLower}
+& Finite optimization, the simultaneous bound on competing allocations
+and the two-point construction at the level of scalar costs and affinities.\\
+\texttt{AreaFluctuation}, \texttt{AreaRisk},
+\texttt{AreaInverse}, \texttt{AreaDecision}
+& Hilbert-space estimate, score moments and clipped inversion
+including the factor $3$ in the squared-error bound.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The construction of the physical Hilbert space and instruments,
+the Hankel representation, Gaussian integrations, passage to adaptive
+measurement laws and parts of the statistical analysis are mathematical
+arguments in the text. The verification is partial. Computations with
+synthetic data test formulas and conventions, without constituting an
+experiment or a proof of the physical model.
+
+\subsection{Contributions and review status}\label{sec:review}
+Jason Adams directed the research through questions, prompts and
+suggestions. He did not derive the proofs. OpenAI's ChatGPT and Codex
+contributed to the mathematical development. Codex developed the
+extensions, Lean proofs, numerical checks, literature comparisons and
+text of this draft. Consensus assisted with literature discovery.
+The companion files document attribution and verification in more
+detail. Human review and final authorship confirmation are pending.
+No claim of priority or independent review is made.

@@ -1,0 +1,139 @@
+\section{The cost of two indistinguishable explanations}\label{sec:geometry}
+
+We first ask which state preparations are consistent with the same ideal
+data. This question can be settled exactly before accounting for the
+statistical cost of obtaining the data.
+
+For symmetric matrices with entries $(P,Q,R)$ as in \eqref{eq:V}, write
+\[
+ [A,V]=A_{22}V_{11}+A_{11}V_{22}-2A_{12}V_{12}.
+\]
+For a positive reference $A$ of determinant one, set
+$e_A(V)=[A,V]-2=\operatorname{tr}(A^{-1}V)-2$. Two such references satisfy
+\begin{equation}\label{eq:gap}
+ D(A,B)=e_A(B)=e_B(A),\qquad
+ D(A(r,b),A(s,c))=\frac{(r-s)^2+(b-c)^2}{rs}.
+\end{equation}
+The form $[A,V]=\det(A+V)-\det A-\det V$ is unchanged under
+simultaneous congruence by a matrix of determinant one. This allows
+comparisons either of current states at two labels using the same
+coordinate conventions, or of one history by transporting both
+references to a common slice. The two comparisons give different answers.
+
+\begin{theorem}[Exact ambiguity cost]\label{thm:ambiguity}
+For positive reference covariances $A_j,B_j$ of determinant one,
+positive weights $w_j$ and a finite band, one covariance family $V_j$
+can satisfy both budgets $\sum w_j e_{A_j}(V_j)\le E$ and
+$\sum w_j e_{B_j}(V_j)\le E$ if and only if
+\begin{equation}\label{eq:price}
+ \sum_j w_j\,\pi(A_j,B_j)\le E,\qquad
+ \pi(A,B)=\sqrt{4+D(A,B)}-2 .
+\end{equation}
+For calibrated $(X,Y)$ the same condition characterizes the existence
+of two preparations with identical full quantum states on the band.
+\end{theorem}
+\begin{proof}
+For any admissible $V$,
+\[
+ e_A(V)+e_B(V)+4
+ =\operatorname{tr}((A^{-1}+B^{-1})V)
+ \ge 2\sqrt{\det(A^{-1}+B^{-1})\det V}
+ \ge 2\sqrt{4+D(A,B)} .
+\]
+The first inequality applies the arithmetic--geometric mean inequality
+to the two positive eigenvalues. Set $M=(A+B)/\sqrt{4+D(A,B)}$.
+Then $\det M=1$ and $e_A(M)=e_B(M)=\pi(A,B)$.
+Sum with the given weights. The optimizing covariance is realized by
+putting the same centered pure Gaussian on both members of each doublet.
+Their product is radial. The two preparations can use their own
+reference states outside the band. Conversely equality of band states
+implies equality of their second moments. Even if measurements are
+restricted to translation-invariant effects, invariant band states
+are separated by such effects, by group averaging.
+\end{proof}
+
+\subsection{Exactly known positions with unknown gain}\label{sec:exactgain}
+
+Let $U_j$ be the expected measured radial power.
+The two unscaled position coordinates
+are multiplied by $g\sqrt{j a_j}$, so
+$U_j=G_j P_j$ with $G_j=g^2 a_j/t$. For a specified $P>0$ the minimum
+excess at precision $r$ is
+\begin{equation}\label{eq:floor}
+ rP+(rP)^{-1}-2 .
+\end{equation}
+Indeed $Q\ge (1+R^2)/P$ and equality is attained at $R=bP$,
+$Q=1/P+b^2P$. Thus the effective precision for $U$ is $r/G$.
+The shear drops out. For precisions $\rho,\sigma$ the minimizing
+common power is $U=1/\sqrt{\rho\sigma}$, with equal excesses
+$\sqrt{\rho/\sigma}+\sqrt{\sigma/\rho}-2$.
+This is \eqref{eq:price} for zero shear. The extremizers have identical
+Gaussian position laws even if their momentum laws differ.
+
+Suppose the common amplitude gain $g$ is unspecified and the
+relative power gains obey $|a_j-1|\le\epsilon_j<1$.
+For labels $x,y$ define
+\[
+ \ell_j=\log r_j(y)-\log r_j(x),\quad
+ h_j=\log\frac{1+\epsilon_j}{1-\epsilon_j},\quad
+ d_j(c)=(|\ell_j-c|-h_j)_+ .
+\]
+There exist preparations and allowed gains at the two labels with
+identical position laws on the band if and only if
+\begin{equation}\label{eq:calcost}
+ \min_{c\in\mathbb R}\sum_j 2w_j
+       \big[\cosh(d_j(c)/2)-1\big]\ \le E .
+\end{equation}
+In fact $c$ is the log ratio of the two common power scale factors
+$g^2/t$. The remaining log gain ratio ranges over $[-h_j,h_j]$
+independently at each $j$. Projecting $\ell_j-c$ onto that interval
+minimizes the absolute log precision gap. The finite objective is
+continuous and tends to infinity as $|c|\to\infty$.
+For perfect relative calibration the minimum is explicit,
+\[
+ 2\sqrt{\Big(\sum_j w_j e^{\ell_j/2}\Big)
+         \Big(\sum_j w_j e^{-\ell_j/2}\Big)}
+   -2\sum_j w_j .
+\]
+A single frequency then costs zero at any two labels. With several
+frequencies it is the variation of $\ell_j$ across the band that matters.
+When the absolute gain is known, $c$ is instead fixed by the two areas.
+In particular the effective precisions of calibrated raw positions
+are proportional to $t r_j(t^{-2})$. Their log gap at distinct areas
+approaches a nonzero constant. This explains why a result about the
+scaled coordinates cannot be applied unchanged to absolutely calibrated
+raw positions.
+
+\subsection{A criterion for infinite families}\label{sec:domains}
+
+Fix any common coordinate frame for a countable sequence of doublets.
+Suppose $D_j=D(A_j,B_j)\to0$. Then for every real $p$ the two
+weighted domains are identical if $\sum j^pD_j<\infty$ and disjoint
+otherwise. For disjointness use \eqref{eq:price} on increasing bands
+and $\pi=D/(\sqrt{4+D}+2)$. For equality, when $D\le1$,
+\begin{equation}\label{eq:transfer}
+ e_A(V)\le4e_B(V)+2D .
+\end{equation}
+Indeed $4B-A$ is positive definite, since the eigenvalues of
+$B^{-1/2}AB^{-1/2}$ sum to $2+D\le3$.
+Its determinant is $9-4D\ge(3-D)^2$. Hence
+$[4B-A,V]\ge 2(3-D)$, giving \eqref{eq:transfer}.
+Interchange the two references and discard finitely many low modes.
+
+There is a useful way to apply this criterion without solving for an
+oscillatory relative phase. Let $H_j$ be a third pure reference and
+suppose
+\begin{equation}\label{eq:orders}
+ j^q D(H_j,A_j)\longrightarrow a>0,\qquad
+ j^q D(H_j,B_j)\longrightarrow b>0,\qquad a\ne b,\quad q>0 .
+\end{equation}
+The two domains coincide for $p<q-1$ and are disjoint for $p\ge q-1$.
+To see this, put $u=D(H,A)$, $v=D(H,B)$. In the frame $H=I$,
+the eigenvalues of $A$ have sum $2+u$ and product one, and likewise for
+$B$. Comparing the traceless parts by Cauchy--Schwarz gives
+\begin{equation}\label{eq:angular}
+ |2(D(A,B)-u-v)-uv|\le \sqrt{u(u+4)v(v+4)} .
+\end{equation}
+Consequently the lower and upper limits of $j^qD(A_j,B_j)$ lie
+between $(\sqrt a-\sqrt b)^2$ and $(\sqrt a+\sqrt b)^2$.
+This proves the assertion, including the logarithmic boundary.
