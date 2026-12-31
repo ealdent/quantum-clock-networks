@@ -755,6 +755,19 @@ EXPECTED = {
     "light/Softly.lean": 17,
     "light/Fewquanta.lean": 17,
     "light/Wholebody.lean": 11,
+    "light/Sinesum.lean": 10,
+    "light/Speedlimit.lean": 8,
+    "light/Ratebound.lean": 4,
+    "light/Stirring.lean": 12,
+    "light/Drivenbody.lean": 14,
+    "light/Bodybound.lean": 7,
+    "light/Glowkept.lean": 4,
+    "light/Lightkept.lean": 6,
+    "light/Partslight.lean": 5,
+    "light/Selectedbody.lean": 5,
+    "light/Manywaves.lean": 3,
+    "light/Everylight.lean": 6,
+    "light/Litatoms.lean": 10,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1407,6 +1420,19 @@ IMPORTS = {
     "light/Strongstate.lean": ("light/Everymatter.lean", "light/Enoughstates.lean", "light/Tieduniverse.lean", "light/Twobodies.lean", "light/Sharpstates.lean"),
     "light/Sharedtime.lean": ("light/Commontime.lean", "light/Strongstate.lean"),
     "light/Wholebody.lean": ("light/Sharedtime.lean",),
+    "light/Sinesum.lean": ("light/Anyroom.lean",),
+    "light/Speedlimit.lean": ("light/Sinesum.lean",),
+    "light/Ratebound.lean": ("light/Speedlimit.lean", "light/Samepitch.lean"),
+    "light/Drivenbody.lean": ("light/Ratebound.lean", "light/Stirring.lean"),
+    "light/Bodybound.lean": ("light/Drivenbody.lean",),
+    "light/Glowkept.lean": ("light/Howstrong.lean",),
+    "light/Lightkept.lean": ("light/Glowkept.lean", "light/Lawstands.lean"),
+    "light/Partslight.lean": ("light/Askeach.lean", "light/Lightkept.lean", "light/Bodybound.lean"),
+    "light/Selectedbody.lean": ("light/Partslight.lean", "light/Commontime.lean"),
+    "light/Manywaves.lean": ("light/Selectedbody.lean",),
+    "light/Everylight.lean": ("light/Manywaves.lean", "light/Atomalways.lean"),
+    "light/Litatoms.lean": ("light/Everylight.lean", "light/Sharedtime.lean"),
+    "light/Stirring.lean": ("light/Everystate.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
