@@ -80,15 +80,15 @@ def coreMove (ω : Occ → ℝ) (t : ℝ) : Core →ₗᵢ[ℂ] Core where
 theorem coreMove_val (ω : Occ → ℝ) (t : ℝ) (v : Core) :
     embed (coreMove ω t v) = move ω t (embed v) := rfl
 
-def dynamics (E : ℕ → Occ → Occ) (R : ℕ) : ℝ → Pair.Op Space := move (relative E R)
+def dynamics (E : Scheme) (R : ℕ) : ℝ → Pair.Op Space := move (relative E R)
 
-theorem dynamics_law (E : ℕ → Occ → Occ) (R : ℕ) : GroupLaw (dynamics E R) :=
+theorem dynamics_law (E : Scheme) (R : ℕ) : GroupLaw (dynamics E R) :=
   move_law _
 
-theorem dynamics_entry (E : ℕ → Occ → Occ) (R : ℕ) (t : ℝ) (x : Space) (μ : Occ) :
-    incl (dynamics E R t x) μ = phase (-((total (E R μ) - 6*(R:ℝ)) * t)) * incl x μ := rfl
+theorem dynamics_entry (E : Scheme) (R : ℕ) (t : ℝ) (x : Space) (μ : Occ) :
+    incl (dynamics E R t x) μ = phase (-((total (E R μ) - E.fee R) * t)) * incl x μ := rfl
 
-theorem ground_phase (E : ℕ → Occ → Occ) (R : ℕ) (t : ℝ) :
+theorem ground_phase (E : Scheme) (R : ℕ) (t : ℝ) :
     dynamics E R t (embed ground) = phase (-(relative E R 0 * t)) • embed ground := by
   apply incl.injective
   apply lp.ext
@@ -100,15 +100,15 @@ theorem ground_phase (E : ℕ → Occ → Occ) (R : ℕ) (t : ℝ) :
   · subst μ; rfl
   · rw [mul_zero,mul_zero]
 
-theorem ground_fixed {E : ℕ → Occ → Occ} {R : ℕ} (h0 : total (E R 0) = 6*(R:ℝ)) (t : ℝ) :
+theorem ground_fixed {E : Scheme} {R : ℕ} (h0 : total (E R 0) = E.fee R) (t : ℝ) :
     dynamics E R t (embed ground) = embed ground := by
   rw [ground_phase,relative,h0,sub_self,zero_mul,neg_zero,Particles.phase_zero,one_smul]
 
 namespace Reserve
-variable {E : ℕ → Occ → Occ} (h : Reserve E)
+variable {E : Scheme} (h : Reserve E)
 
 theorem intertwine (R : ℕ) (t : ℝ) (x : Space) :
-    h.seat R (dynamics E R t x) = phase (6*(R:ℝ)*t) • flow t (h.seat R x) := by
+    h.seat R (dynamics E R t x) = phase (E.fee R*t) • flow t (h.seat R x) := by
   apply incl.injective
   apply lp.ext
   funext μ
@@ -116,18 +116,18 @@ theorem intertwine (R : ℕ) (t : ℝ) (x : Space) :
   by_cases hm : μ ∈ range (E R)
   · obtain ⟨ν,rfl⟩ := hm
     rw [h.seat_coeff,h.seat_coeff,dynamics_entry,
-      show -((total (E R ν) - 6*(R:ℝ)) * t) = 6*(R:ℝ)*t + -(total (E R ν)*t) by ring,
+      show -((total (E R ν) - E.fee R) * t) = E.fee R*t + -(total (E R ν)*t) by ring,
       phase_add,mul_assoc]
   rw [h.seat_zero _ _ hm,h.seat_zero _ _ hm,mul_zero,mul_zero]
 
 theorem physical_flow (R : ℕ) (t : ℝ) (x : Space) :
     (h.physical R (dynamics E R t x)).val =
-      phase (6*(R:ℝ)*t) • toAmbient (flow t (h.seat R x)) := by
+      phase (E.fee R*t) • toAmbient (flow t (h.seat R x)) := by
   rw [h.physical_val,h.intertwine,map_smul]
 
 theorem core_intertwine (R : ℕ) (t : ℝ) (x : Core) :
     h.onCore R (coreMove (relative E R) t x) =
-      phase (6*(R:ℝ)*t) • coreMove total t (h.onCore R x) := by
+      phase (E.fee R*t) • coreMove total t (h.onCore R x) := by
   apply embed.injective
   rw [map_smul,coreMove_val,h.onCore_val,h.onCore_val,coreMove_val,move_total]
   exact h.intertwine R t (embed x)

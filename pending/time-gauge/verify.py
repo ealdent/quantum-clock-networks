@@ -6553,6 +6553,21 @@ EXPECTED = {
     "gravity/SliceWeylCrossoverJoint.lean": 5,
     "gravity/SliceWeylCrossoverOrder.lean": 4,
     "gravity/SliceWeylCrossover.lean": 2,
+    "gravity/SliceWeylExtrapolate.lean": 6,
+    "gravity/SliceWeylPadBase.lean": 4,
+    "gravity/SliceWeylPadEnergy.lean": 3,
+    "gravity/SliceWeylPad.lean": 3,
+    "gravity/SliceWeylExtrapolateTailBase.lean": 4,
+    "gravity/SliceWeylExtrapolateTail.lean": 3,
+    "gravity/SliceWeylExtrapolateTailBound.lean": 4,
+    "gravity/SliceWeylCorrectBase.lean": 4,
+    "gravity/SliceWeylCorrectEnergy.lean": 6,
+    "gravity/SliceWeylCorrectFlow.lean": 3,
+    "gravity/SliceWeylCorrectBand.lean": 3,
+    "gravity/SliceWeylCorrectSelect.lean": 5,
+    "gravity/SliceWeylCorrectPlan.lean": 5,
+    "gravity/SliceWeylCorrectSchedule.lean": 4,
+    "gravity/SliceWeylCorrect.lean": 3,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -12981,6 +12996,21 @@ IMPORTS = {
     "gravity/SliceWeylCrossoverJoint.lean": ("gravity/SliceWeylCrossoverShape.lean",),
     "gravity/SliceWeylCrossoverOrder.lean": ("gravity/SliceWeylCrossoverJoint.lean",),
     "gravity/SliceWeylCrossover.lean": ("gravity/SliceWeylCrossoverOrder.lean",),
+    "gravity/SliceWeylExtrapolate.lean": ("gravity/SliceWeylReserve.lean",),
+    "gravity/SliceWeylPadBase.lean": ("gravity/SliceWeylExtrapolate.lean",),
+    "gravity/SliceWeylPadEnergy.lean": ("gravity/SliceWeylPadBase.lean",),
+    "gravity/SliceWeylPad.lean": ("gravity/SliceWeylPadEnergy.lean",),
+    "gravity/SliceWeylExtrapolateTailBase.lean": ("gravity/SliceWeylExtrapolate.lean",),
+    "gravity/SliceWeylExtrapolateTail.lean": ("gravity/SliceWeylExtrapolateTailBase.lean",),
+    "gravity/SliceWeylExtrapolateTailBound.lean": ("gravity/SliceWeylExtrapolateTail.lean",),
+    "gravity/SliceWeylCorrectBase.lean": ("gravity/SliceWeylPad.lean", "gravity/SliceWeylExtrapolateTailBound.lean"),
+    "gravity/SliceWeylCorrectEnergy.lean": ("gravity/SliceWeylCorrectBase.lean", "gravity/SliceWeylLift.lean"),
+    "gravity/SliceWeylCorrectFlow.lean": ("gravity/SliceWeylCorrectEnergy.lean", "gravity/SliceWeylEscape.lean", "gravity/SliceHardyCostFlow.lean"),
+    "gravity/SliceWeylCorrectBand.lean": ("gravity/SliceWeylCorrectFlow.lean",),
+    "gravity/SliceWeylCorrectSelect.lean": ("gravity/SliceWeylCorrectBand.lean",),
+    "gravity/SliceWeylCorrectPlan.lean": ("gravity/SliceWeylCorrectSelect.lean",),
+    "gravity/SliceWeylCorrectSchedule.lean": ("gravity/SliceWeylCorrectPlan.lean",),
+    "gravity/SliceWeylCorrect.lean": ("gravity/SliceWeylCorrectSchedule.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

@@ -15,7 +15,7 @@ set_option maxHeartbeats 250000
 open Quantum.AntiWick.Infinite (neutral)
 
 namespace Reserve
-variable {E : ℕ → Occ → Occ} (h : Reserve E)
+variable {E : Scheme} (h : Reserve E)
 
 include h in
 theorem uniform_eval {Y G : Type} [TopologicalSpace Y] [UniformSpace G]
@@ -60,14 +60,14 @@ theorem uniform_norm (x : Space) (T : ℝ) {ε : ℝ} (he : 0 < ε) :
 /-- The target vectors are re-encoded at the same carrier level on both sides. -/
 theorem uniform_encoded (x : Space) (T : ℝ) {ε : ℝ} (he : 0 < ε) :
     ∀ᶠ R : ℕ in atTop, ∀ t : ℝ, |t| ≤ T →
-      ‖phase (6*(R:ℝ)*t) • flow t (h.seat R x) - h.seat R (flow t x)‖ < ε := by
+      ‖phase (E.fee R*t) • flow t (h.seat R x) - h.seat R (flow t x)‖ < ε := by
   filter_upwards [h.uniform_norm x T he] with R hr t ht
   rw [← h.intertwine,← map_sub,LinearIsometry.norm_map]
   exact hr t ht
 
 theorem uniform_physical (x : Space) (T : ℝ) {ε : ℝ} (he : 0 < ε) :
     ∀ᶠ R : ℕ in atTop, ∀ t : ℝ, |t| ≤ T →
-      ‖phase (6*(R:ℝ)*t) • toAmbient (flow t (h.seat R x)) -
+      ‖phase (E.fee R*t) • toAmbient (flow t (h.seat R x)) -
         (h.physical R (flow t x)).val‖ < ε := by
   filter_upwards [h.uniform_encoded x T he] with R hr t ht
   rw [h.physical_val,← map_smul,← map_sub,LinearIsometry.norm_map]

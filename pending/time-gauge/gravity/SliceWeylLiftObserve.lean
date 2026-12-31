@@ -15,7 +15,7 @@ set_option maxHeartbeats 1000000
 open Quantum.AntiWick.Infinite (neutral)
 
 namespace Reserve
-variable {E : ℕ → Occ → Occ} (h : Reserve E)
+variable {E : Scheme} (h : Reserve E)
 
 /-- The physical encoding of the original radiative core. -/
 def put (R : ℕ) : Core →ₗᵢ[ℂ] ↥neutral := (h.physical R).comp embed
@@ -85,7 +85,7 @@ theorem advance_apply (R : ℕ) (t : ℝ) (x : Core) :
 
 theorem advance_physical (R : ℕ) (t : ℝ) (x : Core) :
     (h.advance R t (h.identify R x)).val.val =
-      phase (6*(R:ℝ)*t) • toAmbient (flow t (embed (h.onCore R x))) := by
+      phase (E.fee R*t) • toAmbient (flow t (embed (h.onCore R x))) := by
   rw [h.advance_apply,h.identify_apply,coreMove_val,h.onCore_val]
   exact h.physical_flow R t (embed x)
 

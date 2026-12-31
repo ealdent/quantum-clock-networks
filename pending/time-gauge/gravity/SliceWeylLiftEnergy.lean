@@ -40,20 +40,20 @@ theorem move_energy_sum (ω : Occ → ℝ) (v : ↥(GroupLaw.domain (move ω))) 
     ← Complex.ofReal_pow,← Complex.ofReal_mul]
   rfl
 
-theorem dynamics_energy (E : ℕ → Occ → Occ) (R : ℕ)
+theorem dynamics_energy (E : Scheme) (R : ℕ)
     (v : ↥(GroupLaw.domain (dynamics E R))) (μ : Occ) :
     incl (GroupLaw.energy (dynamics E R) v) μ =
-      ((total (E R μ) - 6*(R:ℝ) : ℝ):ℂ) * incl v.val μ :=
+      ((total (E R μ) - E.fee R : ℝ):ℂ) * incl v.val μ :=
   move_energy (relative E R) v μ
 
-theorem dynamics_lower {E : ℕ → Occ → Occ} {R : ℕ}
-    (he : ∀ μ, 6*(R:ℝ) ≤ total (E R μ)) : GroupLaw.Lower (dynamics E R) 0 := by
+theorem dynamics_lower {E : Scheme} {R : ℕ}
+    (he : ∀ μ, E.fee R ≤ total (E R μ)) : GroupLaw.Lower (dynamics E R) 0 := by
   intro v
   rw [zero_mul]
   exact (move_energy_sum (relative E R) v).nonneg fun μ =>
     mul_nonneg (sub_nonneg.mpr (he μ)) (sq_nonneg _)
 
-theorem dynamics_above {E : ℕ → Occ → Occ} {R : ℕ}
+theorem dynamics_above {E : Scheme} {R : ℕ}
     (he : ∀ μ, total μ ≤ relative E R μ) (v : ↥(GroupLaw.domain (dynamics E R))) :
     ∃ r : ℝ, HasSum (fun μ => total μ * ‖incl v.val μ‖^2) r ∧
       r ≤ (⟪v.val,GroupLaw.energy (dynamics E R) v⟫_ℂ).re := by

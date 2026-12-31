@@ -15,7 +15,7 @@ set_option maxHeartbeats 1000000
 open Quantum.AntiWick.Infinite (neutral)
 
 namespace Reserve
-variable {E : ℕ → Occ → Occ} (h : Reserve E)
+variable {E : Scheme} (h : Reserve E)
 
 include h in
 private theorem mass (R : ℕ) (v : H) :
@@ -93,7 +93,7 @@ def physical (R : ℕ) : Space →ₗᵢ[ℂ] ↥neutral where
 theorem physical_val (R : ℕ) (x : Space) : (h.physical R x).val = toAmbient (h.seat R x) := rfl
 
 theorem seat_below (R : ℕ) (x : Space) (N : ℕ) :
-    Particles.Below (N+6) (incl (h.seat R x)) ↔ Particles.Below N (incl x) := by
+    Particles.Below (N+E.extra R) (incl (h.seat R x)) ↔ Particles.Below N (incl x) := by
   constructor
   · intro hx μ hm
     rw [← h.seat_coeff R x μ]
@@ -111,7 +111,7 @@ theorem seat_core (R : ℕ) (x : Space) : h.seat R x ∈ core ↔ x ∈ core := 
   · rintro ⟨N,hN⟩
     exact ⟨N,(h.seat_below R x N).mp fun μ hm => hN μ (by omega)⟩
   · rintro ⟨N,hN⟩
-    exact ⟨N+6,(h.seat_below R x N).mpr hN⟩
+    exact ⟨N+E.extra R,(h.seat_below R x N).mpr hN⟩
 
 def onCore (R : ℕ) : Core →ₗᵢ[ℂ] Core where
   toFun x := ⟨h.seat R (embed x),(h.seat_core R _).mpr x.property⟩

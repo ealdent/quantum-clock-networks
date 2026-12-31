@@ -49,7 +49,7 @@ theorem standard_word (ps : List (Reading Y)) (y : Y) (x : Core) :
     rw [p.act_total,ih]; rfl
 
 namespace Reserve
-variable {E : ℕ → Occ → Occ} (h : Reserve E)
+variable {E : Scheme} (h : Reserve E)
 
 /-- Both orders use the same neutralization, dispersion and physical input.
 A position or packet cutoff independent of the input is unnecessary. -/

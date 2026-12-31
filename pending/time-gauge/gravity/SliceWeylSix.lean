@@ -19,7 +19,9 @@ open scoped InnerProduct Real
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 3200
 
-theorem six : Lift.Reserve Reserve.encode where
+def sixPlan : Lift.Scheme := ⟨Reserve.encode,fun _ => 6,fun R => 6*(R:ℝ)⟩
+
+theorem six : Lift.Reserve sixPlan where
   inj := Reserve.encode_injective
   zero := Reserve.encode_hasZero
   charge := Reserve.encode_charge
@@ -28,7 +30,7 @@ theorem six : Lift.Reserve Reserve.encode where
     have h := (Reserve.cost_limit μ).add_const (total μ)
     rw [zero_add] at h
     refine h.congr' (Eventually.of_forall fun n => ?_)
-    dsimp
+    dsimp [sixPlan]
     ring
 
 theorem six_neutral (R : ℕ) (x : Space) : toAmbient (six.seat R x) ∈ neutral :=
