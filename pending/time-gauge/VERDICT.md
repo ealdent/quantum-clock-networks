@@ -28,6 +28,7 @@ The theorems in the table are checked by Lean, for systems that obey the rules o
 | Real clocks, with errors and for a limited stretch, are enough | Proved. The history of everything in this stretch is in one unchanging state, and the clocks find it there | [Realclocks](ours/Realclocks.lean) `time` |
 | Comparisons between clocks fix the time, its moments and its law | Proved, for comparisons of any number of hands. Pairs alone do not | [Pinned](ours/Pinned.lean) `fixed`, `pairs_fail` |
 | A black hole with one side contains a time together with its radiation | Proved for almost all states in which all possibilities with the right energy have the same chance, as long as the hole has more states than the radiation | [Radiates](holes/Radiates.lean) `hole`, [Halfway](holes/Halfway.lean) `turned` |
+| An evaporating black hole is itself a clock and alone makes a time | Proved for its whole life, if the chances of the next quantum depend only on the hole as it is. The number of moments is about the square root of the number of quanta | [Remaining](holes/Remaining.lean) `hole`, [Fuller](holes/Fuller.lean) `both` |
 | A question inside can show whether there is also a time outside | **Disproved**, for questions that compare things inside with each other | [Redundant](direction/Redundant.lean) `undecided` |
 
 ## How the pieces fit together
@@ -54,7 +55,7 @@ Mathematics also cannot refute somebody who says that there is a time outside as
 - **What the clocks are.** The hands are given. The state can say which operators of given parts make a crowd of clocks, but energy and state alone never say what is the case at which moment ([ours](ours/README.md)). If one starts from a single question about the universe, no clock and no parts are given ([questions](questions/README.md)).
 - **What observers can do.** They are part of the universe and can only compare things in it with each other.
 - **That the clocks agree.** We observe it. Most states have no such clocks. This can come from a common beginning ([Began](accord/Began.lean)) or from an exchange of energy at low temperature ([Locks](accord/Locks.lean)). Why our universe is in such a state is not explained.
-- **For the statements on black holes:** finitely many states with different energies, and for two sides that they are joined in the state of their temperature. For one side, that all states with the right energy have the same chance.
+- **For the statements on black holes:** finitely many states with different energies, and for two sides that they are joined in the state of their temperature. For one side, that all states with the right energy have the same chance. For the evaporating hole as a clock, that the quanta come out by chance as the literature describes it.
 
 ## What is not shown
 

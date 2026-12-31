@@ -50,7 +50,8 @@ The answer above was one about what is possible. These branches ask what is left
 | E4 | Can the parts be left out? | Yes ([Partless](ours/Partless.lean)). But which operators are the hands cannot be read from energy and state ([Retold](ours/Retold.lean)) |
 | E5 | Does the state say which things are clocks? | For given parts with given rates, yes ([Found](ours/Found.lean)). A crowd settles how each clock is to be read, a single clock does not ([Preferred](ours/Preferred.lean)) |
 | E6 | What if only comparisons between clocks have a meaning, as in gravity? | They are enough ([Unaided](ours/Unaided.lean)), and they fix the time ([Pinned](ours/Pinned.lean)). Comparisons of pairs are not enough |
-| E7 | Do real black holes have a time? | See C3 |
+| E7 | Do real black holes have a time? | Yes, in two ways. For the time in the relation between hole and radiation see C3. An evaporating hole is also a clock itself, for its whole life, with about as many moments as the square root of its entropy ([Remaining](holes/Remaining.lean)) |
+| E8 | Can the moments of one universe have both an exact law and an order? | An exact law and an order that is sure up to a small chance, for moments that are far enough apart ([Fuller](holes/Fuller.lean)) |
 
 Tried and found false: that the average hand of clocks with different rates can show a time; that comparisons in a quantum theory can fail to close by an operator that loses nothing; that the best choice of the hands is always unique; that the own time of the radiation of a black hole is always the outside time times a temperature.
 

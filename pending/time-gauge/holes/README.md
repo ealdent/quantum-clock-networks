@@ -2,10 +2,11 @@
 
 30 December 2026 · Research notes · Unreviewed, with Lean checks
 
-**A black hole with two sides does. Its state does not change if time runs forwards on one side and backwards on the other, and it still contains a row of moments with a law. The state itself supplies the energy that drives them, and three natural demands leave no other. This own time is the time of the outside, multiplied by the temperature. The number of completely different moments is finite, and it is at most the exponential of the entropy. One side alone does not show this time. A black hole with one side, which is what a star leaves behind, contains a time together with its radiation, as long as it has more states than the radiation. After that the own time of the radiation runs backwards.**
+**A black hole with two sides does. Its state does not change if time runs forwards on one side and backwards on the other, and it still contains a row of moments with a law. The state itself supplies the energy that drives them, and three natural demands leave no other. This own time is the time of the outside, multiplied by the temperature. The number of completely different moments is finite, and it is at most the exponential of the entropy. One side alone does not show this time. A black hole with one side, which is what a star leaves behind, contains a time together with its radiation, as long as it has more states than the radiation. After that the own time of the radiation runs backwards. An evaporating black hole is also a clock itself, for its whole life. What has come out shows the outside time, with an error that shrinks like one over the square root of the entropy.**
 
 - **What is used for two sides.** That a black hole has a finite number of states with different energies, and that the two sides are joined in the state that belongs to its temperature. Both are widely held and not proved for real black holes.
 - **What is used for one side.** That hole and radiation have one state with one total energy, that the number of states of the hole is the exponential of its entropy, and that all states with the right energy have the same chance.
+- **What is used for the hole as a clock.** That the quanta come out by chance, and that the chances of the next one depend only on the hole as it is then. This is how the literature describes the radiation.
 - **More general.** The own time belongs to every pair of parts that are entangled, whether they have to do with gravity or not. It stands still only if all weights are equal.
 - **Smooth spacetime.** If one treats spacetime as smooth, there are as many moments as one likes. The limit comes from the finite number of states.
 
@@ -67,6 +68,24 @@ A real black hole has one outside. It is a pair together with what it has radiat
 
 [Worked](Worked.lean) has one example that meets all conditions at once. In it the turn comes when 29 percent of the energy has been radiated (`evaporation`).
 
+### The hole itself is a clock
+
+So far the time was in the relation between the hole and its radiation. Now what has come out is read as the hand of a clock, and this hand is put into the theorem for [real clocks](../ours/README.md). Only the outside is read. No second side is used, and nothing is said about the inside of the hole.
+
+> **A hole with random emission shows the time.** Let what is expected outside grow at least at the rate $r$, and let the reading scatter around it by a mean square of at most $v$. Then the hand made from the reading points at the angle $\omega t$ up to $|\omega|\sqrt v/r$ ([Emission](Emission.lean) `Steady.shows`).
+
+> **This holds for the whole life, although every quantum changes the hole.** A hole sends out $N$ quanta at random. Each one makes the hole smaller and hotter, and the next one comes sooner on average. Read the life that remains on average. Its scatter is computed and not assumed ([Remaining](Remaining.lean) `Life.scatter`). The hand that goes round once in the average life then has an error of at most $8/\sqrt N$ at every time, up to the end (`hole`). The number of quanta is about the entropy of the hole divided by a small number.
+
+> **It holds for any table of chances.** The states of the hole may contain its energy, spin and charge, and a list of everything that has come out. If a single quantum never takes more than the time $s$ from the average life $T$ that remains, and never adds to it, the error is at most $2\pi\sqrt{s/T}$ (`steps`, `error`). For every such table there is one pure state of hole and radiation with exactly these chances (`pure`, `possible`).
+
+> **The hole alone makes a time.** If $8(K-1)<\sqrt N$, there is a universe without outside time in which nothing changes. Its state is an equal sum of $K$ moments that can be told apart perfectly and that are made from the hand of the hole alone. Each moves exactly to the next (`hole`, and in general [Itself](Itself.lean) `alone`).
+
+> **It agrees with other clocks.** In the moments that other good clocks make, the hand of the hole shows the right moment up to its own error and the small errors of the others (`joins`).
+
+> **Better than one over the square root is not possible for independent quanta.** Any hand that is made from what is outside then has at least the error $\frac3{4\sqrt N}$ at one of two nearby times ([Sharpest](Sharpest.lean) `limit`). For such quanta the hand used here has at most the error $\pi/\sqrt N$, so no hand is more than about four times better. So the limit comes from the chance in the emission. The energy of the hole alone would allow many more moments ([Shell](Shell.lean) `most`).
+
+> **Order and law hold for the same moments.** The moments of the hole follow each other by an exact law. If two of them are at least $2w$ apart, then more is outside in the later one, except for a small chance that is computed ([Fuller](Fuller.lean) `both`). So the law runs in the direction in which the radiation grows.
+
 > **The own time of any pair is stable.** If the weights of a state are close to known ones, its own movement is close to the known one, with an exact bound ([Nearly](Nearly.lean) `nearly`).
 
 ## Numbers
@@ -76,6 +95,8 @@ A real black hole has one outside. It is a pair together with what it has radiat
 - At early times the sum over the energies follows the smooth formula, within 0.04.
 - At late times the smooth formula falls below $10^{-10}$. The sum over the energies stays at 0.028 on average, and $Z(2\beta)/Z(\beta)^2$ is 0.027. So at most 37 moments are completely different.
 - No measurement can tell more than 329 moments apart.
+
+[lifetimes.py](lifetimes.py) solves the equation for the chances of a hole that changes with every quantum. For 300 quanta the error of the hand is at most 0.36 during the life, and the bound is 0.46. In a simulation with quanta of random energies the typical error of the time is about two lives divided by $\sqrt S$. For a black hole with the mass of the sun the bound is about $5\cdot10^{-38}$. This allows up to $2\cdot10^{37}$ moments in the life of $2\cdot10^{67}$ years. A single look at such a clock is still wrong by up to about $2\cdot10^{29}$ years, much longer than the age of our universe. So these holes are clocks, but useless ones for anything that happens now.
 
 The unit of the own time is $\hbar/k_BT$. For a black hole with the mass of the sun this is about $1.2\cdot10^{-4}$ seconds.
 
@@ -94,7 +115,9 @@ For the question whether time emerges from black holes this means: from a black 
 - **Equal chances.** The results on one side take all states with the right energy as equally likely. This describes a hole that is in balance with its radiation. That a hole which a star leaves behind gets there is not shown. For a hole that radiates into empty space the state is a different one (`barrier`).
 - **Almost all signs.** What is shown for almost all states is shown for almost all signs of the amplitudes, with given sizes. Other random states are not covered.
 - **The rule $-T\ln p$ with $T>0$** gives an energy that grows with the physical energy only for the part with fewer states. For the larger part it falls.
-- **Order and law.** The stages of the evaporation in `row` have an order, but the law that is used there does not lead from one to the next. The moments of the outside time follow a law, but nothing there says which is earlier.
+- **Order and law.** The stages of the evaporation in `row` have an exact order, but the law that is used there does not lead from one to the next. For the moments in `both` the law is exact, but the order is not. It holds only between moments that are far enough apart, up to a small chance, and not across the end of the stretch, which is joined to its beginning.
+- **The chances of the quanta.** That the next quantum depends only on the hole as it is at that time is taken from the literature. It is not derived from a quantum theory of gravity. In `hole` every quantum takes the same share of the entropy. For quanta with random energies the general theorem `error` applies, but the average life that remains then has to be computed for the table at hand.
+- **One hole is a poor clock.** Its error in time is large for all black holes that a star can leave behind.
 - **The temperature** remains as one free number. It is the unit of time.
 - **`has` needs energies that are all different.** Without a symmetry this is expected.
 - **Finitely many states on each side.** For infinitely many the own movement still exists for ordinary matrices. In field theory, with the smooth horizon, more care is needed (Tomita and Takesaki).
@@ -116,6 +139,10 @@ For the question whether time emerges from black holes this means: from a black 
 | Goldstein, Lebowitz, Tumulka and Zanghì 2006; Popescu, Short and Winter 2006 | A small part of a typical state looks like heat. | The idea behind `Radiates`. |
 | Parikh and Wilczek 2000, [arXiv:hep-th/9907001](https://arxiv.org/abs/hep-th/9907001) | The chance of a quantum follows the change of the entropy. | `chain`. |
 | Wald 1975, Hawking 1976 | The chances of the quanta with a barrier. | The input of `barrier`. |
+| Hawking 1975; Page 1976 | The random emission, its rate, and the life of the hole. | The input of `Remaining`. |
+| Salecker and Wigner 1958; Barrow 1996, [Phys. Rev. D 54, 6563](https://doi.org/10.1103/PhysRevD.54.6563) | Limits on the size and the running time of clocks, applied to a black hole. | They ask how good a clock of a given mass can be. Here the error of the hand made from the emission is computed. |
+| Gambini, Porto and Pullin 2005, [arXiv:gr-qc/0501027](https://arxiv.org/abs/gr-qc/0501027) | The best possible clock is a black hole, read by its own oscillations. | Another hand, which is much finer. Here the hand is what comes out. |
+| [Coppo, Pranzini and Verrucchi 2026](https://consensus.app/papers/details/w:f84f5497-044b-4576-af5b-57c76db7a170/?utm_source=claude_desktop), [arXiv:2601.07437](https://arxiv.org/abs/2601.07437), preprint | A quantum model of a black hole in an unchanging state with a test particle. The hole has all properties of a perfect clock for the particle. | Near `Itself`. There the clock is perfect and time is what belongs to the energy of the hole. In the parts that were read, the quanta are not the hand and no error is computed. |
 | Zurek 1982; Bekenstein and Mayo 2001 | The entropy that a hole loses and gives off. | Near `clock`. |
 
 The parts are known. No paper was found that puts them together as a statement on when a pair has a time of its own and how many moments a measurement can find. The search cannot show that there is none. No priority is claimed.
@@ -141,4 +168,11 @@ The parts are known. No paper was found that puts them together as a statement o
 | [Halfway.lean](Halfway.lean) | The whole evaporation, and the turn. Nine. |
 | [Outflow.lean](Outflow.lean) | Quanta as records, the life of the hole in its own time, the barrier. Eleven. |
 | [Worked.lean](Worked.lean) | An example that meets all conditions. Eleven. |
-| [check.py](check.py), [numerics.py](numerics.py) | Examples with fractions, and the model with random energies. |
+| [Emission.lean](Emission.lean) | A hand made from what has come out, and its error. Twenty-four. |
+| [Leaving.lean](Leaving.lean) | Quanta that leave independently, with an example in one pure state. Sixteen. |
+| [Sharpest.lean](Sharpest.lean) | How good any hand made from the emission can be. Eleven. |
+| [Itself.lean](Itself.lean) | The hole in the theorem for real clocks, alone and with other clocks. Four. |
+| [Fuller.lean](Fuller.lean) | Order and law for the same moments. Seven. |
+| [Lifelong.lean](Lifelong.lean) | The number of moments as the square root of the entropy. Eight. |
+| [Remaining.lean](Remaining.lean) | A hole that changes with every quantum, for its whole life. Seventeen. |
+| [check.py](check.py), [numerics.py](numerics.py), [lifetimes.py](lifetimes.py) | Examples with fractions, the model with random energies, and the hole as a clock. |

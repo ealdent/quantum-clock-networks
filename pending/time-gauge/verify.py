@@ -651,6 +651,13 @@ EXPECTED = {
     "ours/Pinned.lean": 13,
     "ours/Closely.lean": 20,
     "ours/Meetings.lean": 3,
+    "holes/Emission.lean": 24,
+    "holes/Leaving.lean": 16,
+    "holes/Sharpest.lean": 11,
+    "holes/Itself.lean": 4,
+    "holes/Fuller.lean": 7,
+    "holes/Lifelong.lean": 8,
+    "holes/Remaining.lean": 17,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1201,6 +1208,13 @@ IMPORTS = {
     "ours/Pinned.lean": ("ours/Unaided.lean",),
     "ours/Closely.lean": ("ours/Pinned.lean",),
     "ours/Meetings.lean": ("ours/Detours.lean",),
+    "holes/Emission.lean": ("accord/OneTime.lean",),
+    "holes/Leaving.lean": ("holes/Emission.lean",),
+    "holes/Sharpest.lean": ("holes/Leaving.lean",),
+    "holes/Itself.lean": ("ours/Realclocks.lean", "holes/Emission.lean"),
+    "holes/Fuller.lean": ("holes/Itself.lean",),
+    "holes/Lifelong.lean": ("holes/Itself.lean", "holes/Leaving.lean", "holes/Outflow.lean"),
+    "holes/Remaining.lean": ("holes/Itself.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -1215,7 +1229,8 @@ FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuil
           "forever/numerics.py", "late/check.py", "late/orders.py", "late/ties.py", "capped/numerics.py", "unlimited/numerics.py",
           "direct/numerics.py", "questions/check.py", "questions/interacting.py", "questions/numerics.py", "questions/routes.py",
           "polarized/numerics.py", "polarized/offaxis.py", "accord/numerics.py",
-          "direction/numerics.py", "holes/numerics.py", "ours/numerics.py", "ours/rarity.py")
+          "direction/numerics.py", "holes/numerics.py", "ours/numerics.py", "ours/rarity.py",
+          "holes/lifetimes.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
 LEAN = which(os.environ.get("LEAN", "lean"))

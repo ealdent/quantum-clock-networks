@@ -23,7 +23,7 @@ The earlier studies show that an unchanging universe can contain a complete time
 | Somebody says what the parts of the universe are | **Not needed by itself.** It comes down to saying what the hands are |
 | Somebody says what the clocks are | **Partly needed.** Given each part and how fast its operators turn, the state decides whether there is a crowd of clocks and supplies the hands. But energy and state alone can never say what is the case at which moment |
 | Gravity only in simplified models | **Not needed for the time itself.** The main theorem uses no model of spacetime. Comparisons between clocks are enough, whatever the theory of gravity is, if it obeys the rules of quantum mechanics |
-| Black holes have two sides | **Not needed.** A hole with one side and its radiation have a time as well ([black holes](../holes/README.md)) |
+| Black holes have two sides | **Not needed.** A hole with one side and its radiation have a time as well, and the evaporating hole is itself a clock ([black holes](../holes/README.md)) |
 | Quantum mechanics holds for the whole universe | **Still needed.** This is a question for observation |
 | The clocks agree | **Observed**, not derived |
 
