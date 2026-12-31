@@ -2,3 +2,8 @@ import SignalInfo.Domination
 import SignalInfo.JozsaSchlienzOpt
 import SignalInfo.JozsaSchlienzCounterexamples
 import SignalInfo.FannesCounterexample
+import SignalInfo.Mixed.Loss
+import SignalInfo.GMT.Equivalence
+import SignalInfo.Extension.Capacity
+import SignalInfo.Extension.GoldenDeficiency
+import SignalInfo.Extension.GoldenRigidity

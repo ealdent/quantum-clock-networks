@@ -1,0 +1,45 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checked Frontiers.curve_information.Domination
+Checked Frontiers.signal_information.VonNeumann
+Checked Frontiers.signal_information.JozsaSchlienzCounterexamples
+Checked Frontiers.signal_information.JozsaSchlienzOpt
+Checked Frontiers.signal_information.extensions.Rate
+Checked Frontiers.signal_information.extensions.Ensemble
+Checked Frontiers.signal_information.extensions.Probe
+Checked Frontiers.signal_information.extensions.Dual
+Checked Frontiers.signal_information.extensions.Quadratic
+Checked Frontiers.signal_information.extensions.Strict
+Checked Frontiers.signal_information.extensions.Measured
+Checked Frontiers.signal_information.extensions.Gain
+Checked Frontiers.signal_information.extensions.GibbsBound
+Checked Frontiers.signal_information.extensions.BlockHeat
+Checked Frontiers.signal_information.extensions.BlockBound
+Checked Frontiers.signal_information.extensions.Polar
+Checked Frontiers.signal_information.extensions.Signals
+Checked Frontiers.signal_information.extensions.Edges
+Checked Frontiers.signal_information.extensions.Rays
+Checked Frontiers.signal_information.extensions.Optimum
+Checked Frontiers.signal_information.extensions.Fidelity
+Checked Frontiers.signal_information.extensions.Replacement
+Checked Frontiers.GMT.Statements
+Checked Frontiers.GMT.Unitary
+Checked Frontiers.GMT.Gibbs
+Checked Frontiers.GMT.Perron
+Checked Frontiers.GMT.Optimum
+Checked Frontiers.GMT.Weights
+Checked Frontiers.GMT.Blocks
+Checked Frontiers.GMT.Logarithm
+Checked Frontiers.GMT.Normalize
+Checked Frontiers.GMT.Forward
+Checked Frontiers.GMT.Graph
+Checked Frontiers.GMT.Representation
+Checked Frontiers.GMT.Reverse
+Checked Frontiers.GMT.Equivalence
+PASS: 563 links between named project results.
+PASS: 61 Appendix A theorems, 265 including dependencies. All six reductions linked.
+SignalRead.GMT.graphIffState Classical.choice,Quot.sound,propext
+SignalRead.GMT.stateIffEntropy Classical.choice,Quot.sound,propext
+SignalRead.GMT.entropyIffOptimum Classical.choice,Quot.sound,propext
+SignalRead.GMT.finiteGraphDuality Classical.choice,Quot.sound,propext
+SignalRead.GMT.finiteTraceBound Classical.choice,Quot.sound,propext
+PASS: kernel replay of 589 local constants

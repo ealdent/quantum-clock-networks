@@ -265,6 +265,22 @@ theorem feasible_strict_point {n : ℕ} [NeZero n] {p : Fin n → ℝ} {c : Fin 
       exact mul_le_mul_of_nonneg_right (hpmin_le i) (sq_nonneg _)
     linarith
 
+/-- A single witness has both strict off-diagonal slack and a positive
+spectral lower bound. Apply the feasible-point construction at higher floors. -/
+theorem feasible_with_slack {n : ℕ} [NeZero n] {p : Fin n → ℝ} {c : Fin n → Fin n → ℝ}
+    (hp : ∀ i, 0 < p i) (hc : ∀ i j, i ≠ j → c i j < 1) :
+    ∃ G ∈ Feasible p c, (∀ i j, i ≠ j → Real.sqrt (p i * p j) * c i j < G i j) ∧
+      ∃ μ : ℝ, 0 < μ ∧ ∀ x : Fin n → ℝ, μ * (∑ i, (x i) ^ 2) ≤ x ⬝ᵥ G.mulVec x := by
+  let d (i j : Fin n) := (1 + c i j) / 2
+  have hd (i j : Fin n) (h : i ≠ j) : d i j < 1 := by unfold d; linarith [hc i j h]
+  obtain ⟨G,⟨ps,diag,floor⟩,gap⟩ := feasible_strict_point hp hd
+  have slack (i j : Fin n) (h : i ≠ j) : Real.sqrt (p i * p j) * c i j < G i j := by
+    refine lt_of_lt_of_le (mul_lt_mul_of_pos_left ?_ (Real.sqrt_pos.mpr (mul_pos (hp i) (hp j))))
+      (floor i j h)
+    unfold d
+    linarith [hc i j h]
+  exact ⟨G,⟨ps,diag,fun i j h => (slack i j h).le⟩,slack,gap⟩
+
 theorem feasible_isCompact {n : ℕ} {p : Fin n → ℝ} {c : Fin n → Fin n → ℝ}
     (hp_pos : ∀ i, 0 < p i) (hp_sum : ∑ i, p i = 1) :
     IsCompact (Feasible p c) := by

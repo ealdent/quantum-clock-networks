@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Verify this standalone source archive with Python 3.10+, Lean 4.24.0, Lake and Git."""
+"""Verify the standalone Paper V sources with Python 3.10+ and Lean 4.24.0."""
 from __future__ import annotations
 
 import argparse
@@ -7,9 +7,10 @@ import csv
 import hashlib
 import json
 import os
+from graphlib import TopologicalSorter
 from pathlib import Path
 import re
-from shutil import which
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -19,17 +20,9 @@ ENV = os.environ.copy()
 for key in ("LEAN_PATH", "LEAN_SRC_PATH", "LEAN_SYSROOT", "LAKE_PACKAGES_DIR", "LAKE_HOME"):
     ENV.pop(key, None)
 
-# Compilation order for --offline mode (when precompiled Mathlib is provided via LEAN_PACKAGES).
-ORDER = [
-    "SignalInfo.Imports",
-    "SignalInfo.VonNeumann",
-    "SignalInfo.Domination",
-    "SignalInfo.JozsaSchlienzOpt",
-    "SignalInfo.JozsaSchlienzCounterexamples",
-    "SignalInfo.FannesCounterexample",
-    "SignalInfo",
-]
-PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
+IMPORT = re.compile(r"^(?:public\s+)?import\s+([\w.]+)\b", re.M)
+DECL = re.compile(r"^\s*(?:@\[[^]]+\]\s*)*(?:private\s+)?(?:lemma|theorem)\s+(\S+)")
+COLUMNS = ("module", "declaration", "first", "last", "axioms", "signature_sha256")
 
 
 def require(ok, message):
@@ -52,6 +45,27 @@ def sha(content):
     return hashlib.sha256(content).hexdigest()
 
 
+def project(lean):
+    """Derive one dependency order for every source, and all Mathlib cache roots."""
+    paths = {rel[:-5].replace("/", "."): ROOT / rel for rel in sorted(lean) if rel != "Audit.lean"}
+    deps, external = {}, set()
+    for mod, path in paths.items():
+        text = path.read_text(encoding="utf-8")
+        stripped = re.sub(r"/-.*?-/", "", text, flags=re.S)
+        stripped = re.sub(r"--[^\n]*", "", stripped)
+        require(not re.search(r"\b(sorry|admit|native_decide|axiom|unsafe)\b", stripped),
+                f"Forbidden token in {mod}")
+        refs = set(IMPORT.findall(stripped))
+        deps[mod] = refs & paths.keys()
+        external.update(refs - paths.keys())
+    bad = {name for name in external if not name.startswith("Mathlib.")}
+    require(external and not bad, f"Missing or unexpected imports: {sorted(bad)}")
+    roots = paths.keys() - set().union(*deps.values())
+    require(roots == {"SignalInfo"}, f"SignalInfo must import the entire library. Roots: {sorted(roots)}")
+    order = TopologicalSorter({m: sorted(d) for m, d in deps.items()}).static_order()
+    return {name: paths[name] for name in order}, sorted(external)
+
+
 def sources():
     listed = {}
     for line in (ROOT / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
@@ -59,22 +73,17 @@ def sources():
             continue
         digest, path = line.split("  ", 1)
         p = ROOT / path
-        require(p.resolve().is_relative_to(ROOT) and not p.is_symlink(), f"Bad path {path}")
+        require(p.resolve().is_relative_to(ROOT) and p.resolve() == p and p.is_file(), f"Bad path {path}")
         require(path not in listed and sha(p.read_bytes()) == digest, f"Checksum failure {path}")
         listed[path] = digest
+    needed = {"verify.py", "proof_links.py", "inventory.tsv", "theorems.tsv", "SignalInfo.lean",
+              "Audit.lean", "lakefile.toml", "lake-manifest.json", "lean-toolchain"}
+    require(needed <= listed.keys(), f"Missing source hashes: {needed - listed.keys()}")
     lean = {p.relative_to(ROOT).as_posix() for p in ROOT.glob("SignalInfo/**/*.lean")}
     lean.update(p.name for p in ROOT.glob("*.lean"))
     require(lean == {p for p in listed if p.endswith(".lean")}, "Unexpected Lean file list")
-    for rel in sorted(lean):
-        if rel == "Audit.lean":
-            continue
-        text = (ROOT / rel).read_text(encoding="utf-8")
-        stripped = re.sub(r"/-.*?-/", "", text, flags=re.S)
-        stripped = re.sub(r"--[^\n]*", "", stripped)
-        require(not re.search(r"\b(sorry|admit|native_decide|axiom|unsafe)\b", stripped),
-                f"Forbidden token in {rel}")
-    print(f"Checked {len(listed)} source files. No local imports outside this distribution are needed.")
-    return {p[:-5].replace("/", ".") for p in lean if p != "Audit.lean"}
+    print(f"Checked {len(listed)} source files against SHA256SUMS.")
+    return project(lean)
 
 
 def table(name):
@@ -85,76 +94,150 @@ def table(name):
     return ix
 
 
-def offline_library():
-    roots = []
-    if os.environ.get("LEAN_PACKAGES"):
-        roots.append(Path(os.environ["LEAN_PACKAGES"]))
-    roots.append(ROOT / ".lake/packages")
-    if len(ROOT.parents) >= 3:
-        roots.append(ROOT.parents[2] / PACKAGES)
-    git = subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"],
-                         cwd=ROOT, text=True, capture_output=True)
-    if git.returncode == 0 and git.stdout.strip():
-        roots.append(Path(git.stdout.strip()).parent / PACKAGES)
-    for root in roots:
-        paths = sorted(root.glob("*/.lake/build/lib/lean"))
-        if paths:
-            return paths
-    raise SystemExit("No compiled Mathlib found. Run `python3 verify.py --cache` or set LEAN_PACKAGES.")
+def packages():
+    return json.loads((ROOT / "lake-manifest.json").read_text(encoding="utf-8"))["packages"]
 
 
-def dependencies(cache):
-    version = run("lean", "--version").strip()
+def check_revisions(root, offline=False):
+    checked = 0
+    for dep in packages():
+        folder = root / dep["name"]
+        if offline and not (folder / ".git").exists():
+            continue
+        require(folder.resolve().is_relative_to(root), f"External checkout {folder}")
+        actual = run("git", "-C", str(folder), "rev-parse", "HEAD").strip()
+        require(actual == dep["rev"], f"Wrong commit for {dep['name']}")
+        checked += 1
+    print(f"Matched {checked}/{len(packages())} pinned Git revisions.")
+    if checked != len(packages()):
+        print("Trusting user-supplied offline dependencies without Git metadata.")
+
+
+def check_version(lean):
+    version = run(lean, "--version").strip()
     require("version 4.24.0," in version, f"Expected Lean 4.24.0, got {version}")
     print(version)
+
+
+def offline_environment(built, external):
+    lean = shutil.which(ENV.get("LEAN", "lean"))
+    require(lean, "Add Lean 4.24.0 to PATH, or set LEAN to its executable.")
+    lean = os.path.abspath(lean)
+    check_version(lean)
+    root = Path(ENV.get("LEAN_PACKAGES", ROOT / ".lake/packages")).expanduser().resolve()
+    libraries = [root / dep["name"] / ".lake/build/lib/lean" for dep in packages()]
+    mathlib = root / "mathlib"
+    cache = mathlib / ".lake/build/lib/lean/Mathlib"
+    require(cache.is_dir(), "No precompiled Mathlib found. Set LEAN_PACKAGES or use --cache.")
+    check_revisions(root, offline=True)
+    overlay = built / "imports"
+    paths = [built, overlay, *(p for p in libraries if p.is_dir())]
+    env = dict(ENV, LEAN=lean, LEAN_PATH=os.pathsep.join(map(str, paths)))
+
+    def ensure(key):
+        # Lean resolves the entire Mathlib namespace from its first directory.
+        # Supply any missing imports in a temporary view of the partial cache.
+        if not key.startswith("Mathlib."):
+            return
+        stem = Path(*key.split("."))
+        target = (overlay / stem).with_suffix(".olean")
+        if target.is_file() or (cache.parent / stem).with_suffix(".olean").is_file():
+            return
+        if not overlay.exists():
+            shutil.copytree(cache, overlay / "Mathlib", copy_function=os.symlink,
+                            ignore=shutil.ignore_patterns("*.hash", "*.trace", "*.ilean"))
+        source = stem.with_suffix(".lean")
+        require((mathlib / source).is_file(), f"Missing offline source and object for {key}")
+        for dep in IMPORT.findall((mathlib / source).read_text(encoding="utf-8")):
+            ensure(dep)
+        target.parent.mkdir(exist_ok=True, parents=True)
+        print(f"Filling partial cache in temporary directory: {key}", flush=True)
+        subprocess.run([lean, "-o", str(target), str(source)], cwd=mathlib, env=env, check=True)
+
+    for key in external:
+        ensure(key)
+    return lean, env
+
+
+def dependencies(cache, external):
+    check_version("lean")
     if cache:
-        modules = re.findall(r"^import (Mathlib\.\S+)$",
-                             (ROOT / "SignalInfo/Imports.lean").read_text(encoding="utf-8"), re.M)
-        require(bool(modules), "Could not read Mathlib roots")
-        run("lake", "exe", "cache", "get", *modules, show=True)
+        print(f"Requesting the cache for all {len(external)} direct Mathlib imports.", flush=True)
+        run("lake", "exe", "cache", "get", *external, show=True)
     prefix = Path(run("lake", "env", "lean", "--print-prefix").strip()).resolve()
     paths = run("lake", "env", "printenv", "LEAN_PATH").strip().split(os.pathsep)
     for item in paths:
         location = (ROOT / item).resolve()
         require(location.is_relative_to(ROOT) or location.is_relative_to(prefix),
                 f"Unexpected package search path {location}")
-    packages = json.loads((ROOT / "lake-manifest.json").read_text(encoding="utf-8"))["packages"]
-    for dep in packages:
-        folder = ROOT / ".lake/packages" / dep["name"]
-        require(folder.resolve().is_relative_to(ROOT), f"External checkout {folder}")
-        actual = run("git", "-C", str(folder), "rev-parse", "HEAD").strip()
-        require(actual == dep["rev"], f"Wrong commit for {dep['name']}")
-    print(f"Matched {len(packages)} dependency revisions. Package search path is local to the toolchain and project.")
+    check_revisions(ROOT / ".lake/packages")
+    print("Package search path is local to the toolchain and project.")
 
 
-def audit(log, expected, modules):
-    seen, found = set(), set()
-    count = 0
+def local_references(start, names, graph):
+    """Follow definitions and generated helpers to the first named theorems."""
+    todo, visited, found = [start], {start}, set()
+    while todo:
+        for dep in graph.get(todo.pop(), ()):
+            if dep not in visited:
+                visited.add(dep)
+                if dep in names:
+                    found.add(names[dep])
+                else:
+                    todo.append(dep)
+    return found
+
+
+def inventory(log, modules):
+    sizes, candidates, graph = {}, {}, {}
     for line in log.splitlines():
         fields = line.split("\t")
         if fields[0] == "M":
-            _, module, size = fields
-            require(module not in seen, f"Repeated module {module}")
-            seen.add(module)
-            count += int(size)
-            continue
-        require(fields[0] == "T", f"Unexpected checker output {line[:240]}")
-        _, module, name, first, last, deps, sig = fields
-        if name not in expected:
-            continue
-        r = expected[name]
-        require(name not in found, f"Repeated declaration {name}")
-        found.add(name)
-        axioms = ",".join(sorted(filter(None, deps.split(",")))) or "-"
-        require((module, first, last) == (r["module"], r["first"], r["last"]),
-                f"Source moved for {name}")
-        require(sha(sig.encode("utf-8")) == r["signature_sha256"], f"Signature changed for {name}")
-        require(axioms == r["axioms"], f"Axioms changed for {name}")
-    require(seen == modules, f"Unexpected module set {seen ^ modules}")
-    require(found == expected.keys(), f"Missing source theorems {expected.keys() - found}")
-    print(f"PASS  {len(seen)} modules, {count} local constants checked for forbidden axioms.")
-    print(f"PASS  {len(found)} named theorem locations, printed signatures and axiom sets agree.")
-    return count
+            _, mod, size = fields
+            require(mod not in sizes, f"Repeated module {mod}")
+            sizes[mod] = int(size)
+        elif fields[0] == "R":
+            _, raw, *refs = fields
+            graph.setdefault(raw, set()).update(refs)
+        else:
+            require(fields[0] == "T", f"Unexpected checker output {line[:240]}")
+            _, mod, name, first, last, deps, sig, raw = fields
+            axioms = ",".join(sorted(filter(None, deps.split(",")))) or "-"
+            entry = dict(zip(COLUMNS, (mod, name, first, last, axioms, sha(sig.encode("utf-8")))))
+            candidates.setdefault((mod, int(first)), []).append((raw, entry))
+    require(sizes.keys() == modules.keys(), f"Unexpected module set {sizes.keys() ^ modules.keys()}")
+    entries, names = {}, {}
+    for mod, path in modules.items():
+        for num, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            match = DECL.match(line)
+            if not match:
+                continue
+            short = match[1]
+            hits = [(raw, row) for raw, row in candidates.get((mod, num), ())
+                    if row["declaration"] == short or row["declaration"].endswith("." + short)]
+            require(len(hits) == 1, f"Expected one source theorem at {mod}:{num} ({short})")
+            raw, row = hits[0]
+            name = row["declaration"]
+            require(name not in entries and raw not in names, f"Repeated source theorem {name}")
+            names[raw] = name
+            entries[name] = row
+    links = {name: local_references(raw, names, graph) for raw, name in names.items()}
+    TopologicalSorter(links).prepare()
+    return entries, sizes, links
+
+
+def audit(log, expected, modules):
+    from proof_links import check_links
+    rows, sizes, links = inventory(log, modules)
+    require(rows.keys() == expected.keys(), f"Unexpected theorem set: {rows.keys() ^ expected.keys()}")
+    for name, row in rows.items():
+        require(row == expected[name], f"Location, signature or axiom mismatch for {name}")
+    print(f"PASS  {len(sizes)} modules, {sum(sizes.values())} local constants checked for forbidden axioms.")
+    print(f"PASS  {len(rows)} named theorem locations, printed signatures and axiom sets agree.")
+    require("SignalRead.loss" in links["SignalRead.unique"] and
+            "SignalRead.strong_entropy" in links["SignalRead.loss"], "Missing quantitative uniqueness proof")
+    check_links(links, {n: row["axioms"] for n, row in rows.items()})
+    return sizes
 
 
 # Lean source for the kernel replay. Environment.replay is part of the Lean distribution.
@@ -171,8 +254,19 @@ run_cmd do
     if !(`SignalInfo).isPrefixOf mod then continue
     lines := lines.push s!"R\t{mod}\t{data.constants.size}"
     for c in data.constants do
-      if consts.contains c.name then throwError "repeated constant {c.name}"
-      consts := consts.insert c.name c
+      if c.isPartial || c.isUnsafe then throwError "non-logical constant {c.name}"
+      if let some prev := consts[c.name]? then
+        -- Sibling modules generate identical simp or equation lemmas. Check
+        -- every field, including the proof, then replay the extra copy too.
+        let (.thmInfo a, .thmInfo b) := (prev, c) | throwError "duplicate {c.name}"
+        unless c.name.getString! ∈ ["congr_simp", "eq_1"] && a == b && b.all == [c.name] do
+          throwError "unexpected duplicate {c.name}"
+        let fresh := `_signalReplay ++ mod ++ c.name
+        if consts.contains fresh then throwError "replay name collision {fresh}"
+        consts := consts.insert fresh (.thmInfo { b with name := fresh, all := [fresh] })
+        lines := lines.push s!"E\t{mod}\t{c.name}"
+      else
+        consts := consts.insert c.name c
     for i in data.imports do
       unless (`SignalInfo).isPrefixOf i.module do outside := outside.push i
   let base <- importModules outside {}
@@ -185,7 +279,7 @@ run_cmd do
 """
 
 
-def replay(modules, count, lean_cmd, env, tmp_root=None):
+def replay(expected_sizes, lean_cmd, env, tmp_root=None):
     """Send every constant of the compiled project modules back through the Lean kernel."""
     with tempfile.TemporaryDirectory(dir=tmp_root) as temp:
         target = Path(temp) / "Replay.lean"
@@ -193,12 +287,16 @@ def replay(modules, count, lean_cmd, env, tmp_root=None):
         report = run(*lean_cmd, "-DwarningAsError=true", str(target), env=env)
     sizes = {}
     for line in report.splitlines():
+        if extra := re.fullmatch(r"E\t(\S+)\t(\S+)", line):
+            require(extra[1] in expected_sizes, "Unexpected replay source")
+            print(f"Replayed identical generated lemma {extra[2]} from {extra[1]} under a fresh name.")
+            continue
         hit = re.fullmatch(r"R\t(\S+)\t(\d+)", line)
         require(hit and hit[1] not in sizes, f"Unexpected replay report {line[:240]}")
         sizes[hit[1]] = int(hit[2])
-    require(sizes.keys() == modules and sum(sizes.values()) == count,
+    require(sizes == expected_sizes,
             "The replay covered a different set of modules or constants")
-    print(f"PASS  {len(sizes)} modules, {count} local constants accepted again by the Lean kernel.")
+    print(f"PASS  {len(sizes)} modules, {sum(sizes.values())} local constants accepted again by the Lean kernel.")
 
 
 def headlines(expected, lean_cmd, env, tmp_root=None):
@@ -220,54 +318,46 @@ def headlines(expected, lean_cmd, env, tmp_root=None):
     print(f"PASS  {len(records)} paper links independently checked with #print axioms.")
 
 
+def verify_build(modules, lean_cmd, env, tmp_root=None):
+    print("Auditing transitive axiom use in the compiled modules.", flush=True)
+    log = run(*lean_cmd, "--trust=0", "-DwarningAsError=true", "Audit.lean", env=env)
+    expected = table("inventory.tsv")
+    sizes = audit(log, expected, modules)
+    print("Replaying the compiled project modules through the Lean kernel.", flush=True)
+    replay(sizes, lean_cmd, env, tmp_root)
+    headlines(expected, lean_cmd, env, tmp_root)
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--cache", action="store_true", help="Fetch the pinned Mathlib binary cache first.")
+    modes = cli.add_mutually_exclusive_group()
+    modes.add_argument("--cache", action="store_true", help="Fetch the pinned Mathlib binary cache first.")
+    modes.add_argument("--offline", action="store_true",
+                       help="Compile directly against precompiled Mathlib (LEAN / LEAN_PACKAGES).")
     cli.add_argument("--fresh", action="store_true", help="Refuse prior project objects. Run in a new extraction.")
-    cli.add_argument("--offline", action="store_true",
-                     help="Compile directly with Lean 4.24.0 against precompiled Mathlib (LEAN / LEAN_PACKAGES).")
     opts = cli.parse_args()
-    modules = sources()
+    modules, external = sources()
     if opts.fresh:
         for base in (ROOT / ".lake/build", ROOT / "SignalInfo", ROOT):
             prior = base.glob("*.olean") if base == ROOT else base.rglob("*.olean")
             require(not any(prior), "Found a prior project object. Extract a new copy for --fresh.")
         print("Fresh project object check passed.")
-    expected = table("inventory.tsv")
-    if opts.offline or os.environ.get("LEAN_PACKAGES"):
-        lean = which(os.environ.get("LEAN", "lean"))
-        require(bool(lean), "Add Lean 4.24.0 to PATH, or set LEAN to its executable.")
-        env = dict(ENV, LEAN=lean, LEAN_PATH=os.pathsep.join(map(str, offline_library())),
-                   PYTHONDONTWRITEBYTECODE="1")
-        version = run(lean, "--version", env=env).strip()
-        require("version 4.24.0," in version, f"Expected Lean 4.24.0, got {version}")
-        print(version)
-        print("Compiling the proof library with --trust=0 -DwarningAsError=true.", flush=True)
-        with tempfile.TemporaryDirectory() as built:
-            env["LEAN_PATH"] = built + os.pathsep + env["LEAN_PATH"]
-            require(set(ORDER) == modules, f"Unexpected module set {set(ORDER) ^ modules}")
-            for mod in ORDER:
-                src = ROOT.joinpath(*mod.split(".")).with_suffix(".lean")
-                olean = Path(built).joinpath(*mod.split(".")).with_suffix(".olean")
-                olean.parent.mkdir(parents=True, exist_ok=True)
-                run(lean, "--trust=0", "-DwarningAsError=true", "-o", str(olean), str(src), env=env)
-                print(f"  [{mod}] OK", flush=True)
-            print("Auditing transitive axiom use in the compiled modules.", flush=True)
-            count = audit(run(lean, "--trust=0", "-DwarningAsError=true", "Audit.lean", env=env),
-                          expected, modules)
-            print("Replaying the compiled project modules through the Lean kernel.", flush=True)
-            replay(modules, count, [lean], env)
-            headlines(expected, [lean], env)
+    if opts.offline or (ENV.get("LEAN_PACKAGES") and not opts.cache):
+        with tempfile.TemporaryDirectory() as tmp:
+            built = Path(tmp)
+            lean, env = offline_environment(built, external)
+            print("Compiling the proof library with --trust=0 -DwarningAsError=true.", flush=True)
+            for i, (mod, src) in enumerate(modules.items(), 1):
+                obj = (built / src.relative_to(ROOT)).with_suffix(".olean")
+                obj.parent.mkdir(parents=True, exist_ok=True)
+                run(lean, "--trust=0", "-DwarningAsError=true", "-o", str(obj), str(src), env=env)
+                print(f"  [{i}/{len(modules)}] {mod} OK", flush=True)
+            verify_build(modules, [lean], env)
     else:
-        dependencies(opts.cache)
+        dependencies(opts.cache, external)
         print("Compiling the proof library with warnings as errors.", flush=True)
         run("lake", "build", "SignalInfo", show=True)
-        print("Auditing transitive axiom use in the compiled modules.", flush=True)
-        count = audit(run("lake", "env", "lean", "--trust=0", "-DwarningAsError=true", "Audit.lean"),
-                      expected, modules)
-        print("Replaying the compiled project modules through the Lean kernel.", flush=True)
-        replay(modules, count, ["lake", "env", "lean"], ENV, tmp_root=ROOT / ".lake")
-        headlines(expected, ["lake", "env", "lean"], ENV, tmp_root=ROOT / ".lake")
+        verify_build(modules, ["lake", "env", "lean"], ENV, ROOT / ".lake")
     sources()
     print("PASS  Signal information verification complete.")
 
@@ -275,4 +365,5 @@ def main():
 if __name__ == "__main__":
     if sys.version_info < (3, 10):
         raise SystemExit("Use Python 3.10 or newer.")
+    sys.dont_write_bytecode = True
     main()
