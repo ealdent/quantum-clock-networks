@@ -66,27 +66,32 @@ theorem as_sub {G : Type*} [AddCommGroup G] {f g : G → V} (hf : Held f) (hg : 
 
 variable [CompleteSpace V]
 
-/-- If a hand can nearly be exchanged with its opposite in each state, then also in each history. -/
-theorem thing_calm {G : Type*} [AddCommGroup G] {M : V →L[ℂ] V} {κ : ℝ} (calm : ∀ v, ‖adjoint M v‖ ^ 2 ≤ ‖M v‖ ^ 2 + κ * ‖v‖ ^ 2) (x : World G V) : ‖adjoint (thing G M) x‖ ^ 2 ≤ ‖thing G M x‖ ^ 2 + κ * ‖x‖ ^ 2 := by
-  refine every (p := fun x => ‖adjoint (thing G M) x‖ ^ 2 ≤ ‖thing G M x‖ ^ 2 + κ * ‖x‖ ^ 2) (isClosed_le (by fun_prop) (by fun_prop)) (fun f hf => ?_) x
-  have held : ∀ B : V →L[ℂ] V, Held fun t => B (f t) := fun B => by simpa using (held_const (G := G) B).pushed hf 0
+/-- If a hand can nearly be exchanged with its opposite at each time, then also in each history. The hand may be another operator at each time. -/
+theorem push_calm {G : Type*} [AddCommGroup G] {B : G → V →L[ℂ] V} (hB : Held B) {κ : ℝ} (calm : ∀ t v, ‖adjoint (B t) v‖ ^ 2 ≤ ‖B t v‖ ^ 2 + κ * ‖v‖ ^ 2) (x : World G V) : ‖adjoint (push 0 B) x‖ ^ 2 ≤ ‖push 0 B x‖ ^ 2 + κ * ‖x‖ ^ 2 := by
+  refine every (p := fun x => ‖adjoint (push 0 B) x‖ ^ 2 ≤ ‖push 0 B x‖ ^ 2 + κ * ‖x‖ ^ 2) (isClosed_le (by fun_prop) (by fun_prop)) (fun f hf => ?_) x
+  have h1 : Held fun t => adjoint (B t) (f t) := by simpa using hB.star.pushed hf 0
+  have h2 : Held fun t => B t (f t) := by simpa using hB.pushed hf 0
   beta_reduce
-  rw [← ContinuousLinearMap.star_eq_adjoint, ← map_star, thing_as _ hf, thing_as _ hf, as_sq (held _), as_sq (held _), as_sq hf]
-  have lim : ∀ B : V →L[ℂ] V, Limited fun t => ⟪B (f t), B (f t)⟫_ℂ := fun B => (held B).inner (held B)
-  have l1 := lim (star M)
-  have l2 := lim M
+  rw [push_star hB, push_as hB.star hf, push_as hB hf]
+  simp only [sub_zero]
+  rw [as_sq h1, as_sq h2, as_sq hf]
+  have l1 := h1.inner h1
+  have l2 := h2.inner h2
   have l3 := hf.inner hf
   have c : Limited fun t => (κ : ℂ) * ⟪f t, f t⟫_ℂ := by obtain ⟨C, hC⟩ := l3; exact ⟨‖(κ : ℂ)‖ * C, fun t => by rw [norm_mul]; gcongr; exact hC t⟩
-  have d : Limited fun t => (-1 : ℂ) * ⟪star M (f t), star M (f t)⟫_ℂ := by obtain ⟨C, hC⟩ := l1; exact ⟨C, fun t => by rw [norm_mul, norm_neg, norm_one, one_mul]; exact hC t⟩
-  have b : Limited fun t => ⟪M (f t), M (f t)⟫_ℂ + (κ : ℂ) * ⟪f t, f t⟫_ℂ := by obtain ⟨C, hC⟩ := l2; obtain ⟨C', hC'⟩ := c; exact ⟨C + C', fun t => (norm_add_le _ _).trans (add_le_add (hC t) (hC' t))⟩
-  have p := overall_pos (f := fun t => (⟪M (f t), M (f t)⟫_ℂ + (κ : ℂ) * ⟪f t, f t⟫_ℂ) + (-1 : ℂ) * ⟪star M (f t), star M (f t)⟫_ℂ) (by obtain ⟨C, hC⟩ := b; obtain ⟨C', hC'⟩ := d; exact ⟨C + C', fun t => (norm_add_le _ _).trans (add_le_add (hC t) (hC' t))⟩) fun t => by
-    have q := calm (f t)
+  have d : Limited fun t => (-1 : ℂ) * ⟪adjoint (B t) (f t), adjoint (B t) (f t)⟫_ℂ := by obtain ⟨C, hC⟩ := l1; exact ⟨C, fun t => by rw [norm_mul, norm_neg, norm_one, one_mul]; exact hC t⟩
+  have b : Limited fun t => ⟪B t (f t), B t (f t)⟫_ℂ + (κ : ℂ) * ⟪f t, f t⟫_ℂ := by obtain ⟨C, hC⟩ := l2; obtain ⟨C', hC'⟩ := c; exact ⟨C + C', fun t => (norm_add_le _ _).trans (add_le_add (hC t) (hC' t))⟩
+  have p := overall_pos (f := fun t => (⟪B t (f t), B t (f t)⟫_ℂ + (κ : ℂ) * ⟪f t, f t⟫_ℂ) + (-1 : ℂ) * ⟪adjoint (B t) (f t), adjoint (B t) (f t)⟫_ℂ) (by obtain ⟨C, hC⟩ := b; obtain ⟨C', hC'⟩ := d; exact ⟨C + C', fun t => (norm_add_le _ _).trans (add_le_add (hC t) (hC' t))⟩) fun t => by
+    have q := calm t (f t)
     have s : ∀ x : V, ⟪x, x⟫_ℂ = ((‖x‖ ^ 2 : ℝ) : ℂ) := fun x => by rw [inner_self_eq_norm_sq_to_K]; push_cast; rfl
     beta_reduce
-    rw [s, s, s, show ((‖M (f t)‖ ^ 2 : ℝ) : ℂ) + (κ : ℂ) * ((‖f t‖ ^ 2 : ℝ) : ℂ) + (-1 : ℂ) * ((‖star M (f t)‖ ^ 2 : ℝ) : ℂ) = ((‖M (f t)‖ ^ 2 + κ * ‖f t‖ ^ 2 - ‖star M (f t)‖ ^ 2 : ℝ) : ℂ) by push_cast; ring, Complex.ofReal_re]
+    rw [s, s, s, show ((‖B t (f t)‖ ^ 2 : ℝ) : ℂ) + (κ : ℂ) * ((‖f t‖ ^ 2 : ℝ) : ℂ) + (-1 : ℂ) * ((‖adjoint (B t) (f t)‖ ^ 2 : ℝ) : ℂ) = ((‖B t (f t)‖ ^ 2 + κ * ‖f t‖ ^ 2 - ‖adjoint (B t) (f t)‖ ^ 2 : ℝ) : ℂ) by push_cast; ring, Complex.ofReal_re]
     exact sub_nonneg.mpr q
   rw [overall_add b d, overall_add l2 c, overall_smul _ l3, overall_smul _ l1, Complex.add_re, Complex.add_re, Complex.re_ofReal_mul, neg_one_mul, Complex.neg_re] at p
   linarith
+
+theorem thing_calm {G : Type*} [AddCommGroup G] {M : V →L[ℂ] V} {κ : ℝ} (calm : ∀ v, ‖adjoint M v‖ ^ 2 ≤ ‖M v‖ ^ 2 + κ * ‖v‖ ^ 2) (x : World G V) : ‖adjoint (thing G M) x‖ ^ 2 ≤ ‖thing G M x‖ ^ 2 + κ * ‖x‖ ^ 2 :=
+  push_calm (held_const M) (fun _ => calm) x
 
 /-- **True readings.** Suppose that all hands and their opposites can be exchanged with each other. This is so if every hand is made from a number that the clock shows, and the clocks can be read together. Then the common hand can be exchanged with its opposite, and `κ = 0`. -/
 theorem readings (free : ∀ i j, a i * adjoint (a j) = adjoint (a j) * a i) (v : V) : ‖adjoint (mean a) v‖ ^ 2 ≤ ‖mean a v‖ ^ 2 + 0 * ‖v‖ ^ 2 := by
@@ -122,21 +127,34 @@ theorem clock_as (ω : ℝ) {f : AddCircle T → V} (hf : Held f) : clock ω (as
   rw [clock, push_as (clock_bound ω) hf]
   simp
 
-/-- The outside time is not disturbed by any reading, at any time. -/
-theorem clock_free (U : ℝ → V ≃ₗᵢ[ℂ] V) (M : V →L[ℂ] V) (ω s : ℝ) (v : World (AddCircle T) V) :
-    clock ω (move U (-s) (thing (AddCircle T) M (move U s v))) = move U (-s) (thing (AddCircle T) M (move U s (clock ω v))) := by
-  refine every (p := fun v => clock ω (move U (-s) (thing (AddCircle T) M (move U s v))) = move U (-s) (thing (AddCircle T) M (move U s (clock ω v)))) (isClosed_eq ?_ ?_) (fun f hf => ?_) v
-  · exact (clock ω).continuous.comp ((move U (-s)).continuous.comp ((thing (AddCircle T) M).continuous.comp (move U s).continuous))
-  · exact (move U (-s)).continuous.comp ((thing (AddCircle T) M).continuous.comp ((move U s).continuous.comp (clock ω).continuous))
-  have hm : ∀ {f : AddCircle T → V}, Held f → Held fun g => M (f g) := fun hf => by simpa using (held_const (G := AddCircle T) M).pushed hf 0
+omit [CompleteSpace V] in
+/-- What a thing `B` with another operator at each time is, seen from another moment. -/
+theorem seen_as (U : ℝ → V ≃ₗᵢ[ℂ] V) {B : AddCircle T → V →L[ℂ] V} (hB : Held B) (s : ℝ) {f : AddCircle T → V} (hf : Held f) :
+    move U (-s) (push 0 B (move U s (as f))) = as fun g => lived U g ((lived U (g + (s : AddCircle T))).symm (B (g + (s : AddCircle T)) (lived U (g + (s : AddCircle T)) ((lived U g).symm (f g))))) := by
   have h1 := Anyhow.shift_held (lived U) (s : AddCircle T) hf
-  have h2 := Anyhow.shift_held (lived U) (s : AddCircle T) (clock_held ω hf)
-  beta_reduce
-  rw [clock_as ω hf]
-  show clock ω (Anyhow.go (lived U) ((-s : ℝ) : AddCircle T) (thing _ M (Anyhow.go (lived U) (s : AddCircle T) (as f)))) = Anyhow.go (lived U) ((-s : ℝ) : AddCircle T) (thing _ M (Anyhow.go (lived U) (s : AddCircle T) (as _)))
-  rw [Anyhow.go_as _ _ hf, Anyhow.go_as _ _ (clock_held ω hf), thing_as _ h1, thing_as _ h2, Anyhow.go_as _ _ (hm h1), Anyhow.go_as _ _ (hm h2), clock_as ω (Anyhow.shift_held _ _ (hm h1))]
+  have h2 : Held fun g => B g (lived U g ((lived U (g - (s : AddCircle T))).symm (f (g - (s : AddCircle T))))) := by simpa using hB.pushed h1 0
+  show Anyhow.go (lived U) ((-s : ℝ) : AddCircle T) (push 0 B (Anyhow.go (lived U) (s : AddCircle T) (as f))) = _
+  rw [Anyhow.go_as _ _ hf, push_as hB h1]
+  simp only [sub_zero]
+  rw [Anyhow.go_as _ _ h2]
   refine congrArg as (funext fun g => ?_)
-  rw [show g - ((-s : ℝ) : AddCircle T) - (s : AddCircle T) = g by rw [AddCircle.coe_neg]; abel]
+  rw [show g - ((-s : ℝ) : AddCircle T) = g + (s : AddCircle T) by rw [AddCircle.coe_neg]; abel, add_sub_cancel_right]
+
+omit [CompleteSpace V] in
+/-- The outside time is not disturbed by any reading, at any time. -/
+theorem clock_free (U : ℝ → V ≃ₗᵢ[ℂ] V) {B : AddCircle T → V →L[ℂ] V} (hB : Held B) (ω s : ℝ) (v : World (AddCircle T) V) :
+    clock ω (move U (-s) (push 0 B (move U s v))) = move U (-s) (push 0 B (move U s (clock ω v))) := by
+  refine every (p := fun v => clock ω (move U (-s) (push 0 B (move U s v))) = move U (-s) (push 0 B (move U s (clock ω v)))) (isClosed_eq ?_ ?_) (fun f hf => ?_) v
+  · exact (clock ω).continuous.comp ((move U (-s)).continuous.comp ((push 0 B).continuous.comp (move U s).continuous))
+  · exact (move U (-s)).continuous.comp ((push 0 B).continuous.comp ((move U s).continuous.comp (clock ω).continuous))
+  beta_reduce
+  have h1 := Anyhow.shift_held (lived U) (s : AddCircle T) hf
+  have h2 : Held fun g => B g (lived U g ((lived U (g - (s : AddCircle T))).symm (f (g - (s : AddCircle T))))) := by simpa using hB.pushed h1 0
+  have h3 := Anyhow.shift_held (lived U) ((-s : ℝ) : AddCircle T) h2
+  have h4 : Held fun g => lived U g ((lived U (g + (s : AddCircle T))).symm (B (g + (s : AddCircle T)) (lived U (g + (s : AddCircle T)) ((lived U g).symm (f g))))) := by
+    convert h3 using 2 with g
+    rw [show g - ((-s : ℝ) : AddCircle T) = g + (s : AddCircle T) by rw [AddCircle.coe_neg]; abel, add_sub_cancel_right]
+  rw [seen_as U hB s hf, clock_as ω h4, clock_as ω hf, seen_as U hB s (clock_held ω hf)]
   simp only [map_smul]
 
 theorem Known.reliable [Nonempty ι] {n : ℕ} (h : Known U a Φ T ω κ D ε n) (hε : 0 ≤ ε) : Foretold.Reliable (move (T := T) U) (mean fun i => thing (AddCircle T) (a i)) ω (all (T := T) U Φ) κ (D / 2) ε n := by
@@ -210,7 +228,7 @@ theorem ours [Nonempty ι] {K : ℕ} (hK : K ≠ 0) (h : Known U a Φ T ω κ D 
     exact this
   · refine r.joins hK hκ (by positivity) hε fits (clock_small ω) (fun v => Foretold.smooth_free r.small (fun s v => ?_) v) ?_
     · rw [Anyhow.mean_thing]
-      exact clock_free U (mean a) ω s v
+      exact clock_free U (held_const (mean a)) ω s v
     · have d0 := (norm_nonneg _).trans (hδ 0 le_rfl (Fact.out : 0 < T))
       have held := Anyhow.history_held (G := AddCircle T) (lived U) Φ
       have hB : Held fun g : AddCircle T => mean a (lived U g Φ) := by simpa using (held_const (G := AddCircle T) (mean a)).pushed held 0
@@ -225,12 +243,14 @@ theorem parts (small : ∀ i, ‖a i‖ ≤ 1) (separate : Separate a) (v : V) :
 #print axioms as_ge
 #print axioms as_le
 #print axioms as_sub
+#print axioms push_calm
 #print axioms thing_calm
 #print axioms readings
 #print axioms clock_bound
 #print axioms clock_small
 #print axioms clock_held
 #print axioms clock_as
+#print axioms seen_as
 #print axioms clock_free
 #print axioms Known.reliable
 #print axioms ours
