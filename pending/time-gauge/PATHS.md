@@ -1,6 +1,6 @@
 # Which ways led to an answer?
 
-30 December 2026 · Working list · Unreviewed
+31 December 2026 · Working list · Unreviewed
 
 **The question is whether time emerges from quantum clocks and black holes. This list has every branch that came up after the [criterion for a crowd of clocks](accord/README.md), what was decided about it, and why.**
 
@@ -57,11 +57,17 @@ The answer above was one about what is possible. These branches ask what is left
 | E11 | What if every place can be moved on by itself, as in general relativity? | Then clocks at different places never agree, and there is no common time. Every place where clocks are read together and agree has a time of its own ([Somewhere](ours/Somewhere.lean)) |
 | E12 | Why do the clocks agree? | Because the law turns them at the same rate and they have been compared. The difference of two such clocks does not change, so it can be asked in a state that never changes. The answer leaves an unchanging state in which they agree. So the agreement is no condition: every unchanging state with two such clocks is a mixture of histories in which both show the same time ([Matched](ours/Matched.lean)) |
 | E13 | What is the history a history of? | Of everything that is connected with the hand of a clock in the unchanging state, and of nothing else. What a thing shows at each time is a sum over these connections ([Happens](ours/Happens.lean)) |
+| E14 | Where do clocks come from? | From an ordinary field. Taking quanta out of a wave or putting them in is an operation that the law turns evenly ([Waveclocks](light/Waveclocks.lean)). Nearly all states of light with one high energy contain two clocks with one rate and enough quanta to compare them ([Overtones](light/Overtones.lean)) |
+| E15 | Do the clocks need one rate? | No. Every unchanging state is a mixture of histories in which any finite number of clocks go on, each at its own rate ([Anyclocks](ours/Anyclocks.lean)). For light in a room of any shape these are all its waves, and no quanta are needed if the hands put quanta in ([Anyroom](light/Anyroom.lean)) |
+| E16 | Would anybody notice? | Counters do. Every list of counts has the chance that a randomly chosen moving wave gives ([Counters](light/Counters.lean)), also with the true strengths ([Truecounts](light/Truecounts.lean)) |
+| E17 | Does matter have a time in such light? | Yes. In each history it obeys Schrödinger's equation with a moving classical wave ([Atomlight](light/Atomlight.lean)) |
+| E18 | Does anything happen in these histories? | A thing that does not act on the light is hardly connected with a single wave in most states ([Uneventful](light/Uneventful.lean)). Matter that has interaction energy with the light has to move ([Eventful](light/Eventful.lean)) |
+| E19 | Does this work with real gravity? | For a closed universe with light, if gravity has only one part, the size of space. In its histories the size follows Friedmann's equation, and there are solutions with a big bang ([Friedmann](light/Friedmann.lean)) |
 
 Tried and found false: that the average hand of clocks with different rates can show a time; that comparisons in a quantum theory can fail to close by an operator that loses nothing; that the best choice of the hands is always unique; that the own time of the radiation of a black hole is always the outside time times a temperature.
 
 ## Where this ends
 
-The five things that were put in are now settled as far as proofs go. The direction comes from the state. The state supplies an energy. The agreement of clocks singles out the time. The time need not be a circle if there are infinitely many states ([questions](questions/README.md)). Black holes meet the conditions if the literature is right about their states. The division of the universe into parts is still given in the black hole. A crowd of clocks and the [questions](questions/README.md) study need none.
+The five things that were put in are now settled as far as proofs go. The direction comes from the state. The state supplies an energy. The agreement of clocks singles out the time, and light contains the clocks. The time need not be a circle if there are infinitely many states ([questions](questions/README.md)). Black holes meet the conditions if the literature is right about their states. The division of the universe into parts is still given in the black hole. A crowd of clocks and the [questions](questions/README.md) study need none.
 
 For our universe the conditions are met as far as clocks go. What is left is not a matter of proof: whether quantum mechanics holds for the universe as a whole, and why its state is one of the orderly ones. The answer is on the page [Does time emerge from quantum clocks?](VERDICT.md)

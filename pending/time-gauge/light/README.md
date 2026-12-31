@@ -177,7 +177,7 @@ The condition on $\gamma$ is hard. It is the one from the section on clocks that
 ## Limits
 
 - **Gravity is only the size of space.** Other parts of the geometry, such as gravitational waves, are not in the section on the universe. They are treated in [other studies](../README.md), in other models.
-- **A field in a box.** Its waves can be counted. In infinite space the frequencies of a field lie dense, and in thermal equilibrium there no exact clock of this kind is to be expected. This case is not treated.
+- **A field in a box.** Its waves can be counted. A closed universe is such a box. In infinite space the frequencies of a field lie dense, and in thermal equilibrium there no exact clock of this kind is to be expected. This case is not treated.
 - **The hands have the strength one.** The hand of a wave takes out one quantum with the strength one. Real light takes it out with a strength that grows like the root of the number of quanta. The law moves both in the same way, and the counts are computed for the true strength as well. But the values of the field in `any_room` and the force on the matter are computed here for the hands.
 - **Asking for the position changes the numbers.** The mixture shows what the unchanging state shows for everything that leaves the hands alone, and for what counters find. Whoever measures the number of quanta in a wave can tell the state from the mixture.
 - **Finitely many waves, and a bounded force.** The matter exchanges quanta with finitely many waves, one at a time. The error for matter grows with the square of the time if waves can be empty.

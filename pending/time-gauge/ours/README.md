@@ -1,6 +1,6 @@
 # Does this hold for our universe?
 
-30 December 2026 · Research notes · Unreviewed, with Lean checks
+31 December 2026 · Research notes · Unreviewed, with Lean checks
 
 **Yes, if quantum mechanics holds for all of it. Take any stretch of our history in which clocks show the time with a small error. Leave out the time. What remains is one state of the universe that hardly changes any more. The clocks in it divide this state into moments. In each moment every question has nearly the chance that it had at that time, if this chance does not change too fast. The errors are computed. The moments are found with the clocks and with nothing else. It also works the other way round, and no history has to be given for this. Take any state that never changes, with clocks in it that the law turns at the same rate. For everything that does not reach the clocks it is a mixture of histories that follow the law, and in each of them the clocks show the same time. The clocks need not agree before: comparing them makes them agree. This does not prove that there is no time outside. It proves that none is needed, and that no comparison of things inside could show one.**
 
@@ -224,7 +224,7 @@ So "time emerges from quantum clocks" holds for our universe in this sense: the 
 - **Comparisons in gravity.** `Unaided` assumes a comparison for every two clocks, not only for clocks that meet, and that the comparisons come from states with positive lengths. A full theory of gravity that supplies them is not known.
 - **The direction of time** is not treated here. It needs records ([direction](../direction/README.md)).
 - **Mixtures of histories.** For given clocks that keep their own energy, most states have no agreement, so there is no single time that everybody would read. They are mixtures of histories in which the clocks agree, with other zero points in each. Which of these histories one is in shows when the clocks are compared.
-- **Why there are clocks** is not explained: things that the law turns evenly and that do not disturb each other. A part of the answer is on the page [Where do the clocks come from?](../light/README.md): the waves of a free quantum field are such clocks, and if the field has enough energy, nearly every state of it that never changes contains them.
+- **Why there are clocks** is not explained on this page. The page [Where do the clocks come from?](../light/README.md) has an answer: the waves of an ordinary field, such as light, are things that the law turns evenly and that do not disturb each other. That there is such a field is taken for granted.
 
 ## Prior work
 
