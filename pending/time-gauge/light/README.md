@@ -316,6 +316,10 @@ Now let there be matter as well, of any kind, that takes quanta out of the light
 
 In this theorem the matter does not notice the size. This is right for matter that behaves like light: without mass, and without another connection to the bending of space. The time is conformal time. The energy of matter with a mass grows with the size. Then size and matter follow Schrödinger's equation together, in the moving light (`moving`, where the rest of the universe can be anything), and Friedmann's equation gets a further term.
 
+> **The size may act on the matter, as strongly as one likes.** Let there be any bounded energy between size and matter, and take *any* solution of the constraint for size, matter and light. Ask all waves that act on the matter for amplitude and phase. Then size and matter together obey Schrödinger's equation, with this energy and with the force of the classical light that is found. After the time $t$ the mean square of the error is at most $(g\,t)^2$. The number $g$ is the one of `light_time`: it contains only what single quanta of light do to the matter, and not how strongly the size acts ([Sizeacts](Sizeacts.lean) `size_and_matter`).
+
+So the waves of light show a time for the size of a universe that is not free. Energies without a bound are allowed as well, if size and matter by themselves have a law (`light_time`, with the energy zero for the whole). That there are solutions for a given energy between size and matter is not proved here.
+
 How much the size swings in the histories, and how much the matter moves, depends on the state. Here is a state in which both happen. It is written down in full.
 
 > **All of it in one state.** The matter is an atom with two levels. One wave of the light has the frequency 2, and a second one has the frequency of the atom. The two act on each other with the strength of real light. The state is an even sum of $K$ terms. From term to term the first wave has one quantum more, and the size is one level higher. In each term atom and second wave share one quantum. The law of this universe exists, and it does the same at every time. The state obeys the constraint, so nothing in it ever changes: the mean of $a^2$ is $E=2M+K+\tfrac12$ at all times, where $M$ is the lowest level of the size, and the dipole of the atom is zero. But the state is a mixture of histories, and in the average over them the following holds at every time $t$ up to $T$ ([Alltogether](Alltogether.lean) `all_together`):
@@ -623,6 +627,7 @@ No paper was found that says that nearly every state of one energy is a mixture 
 | [Lightclock](Lightclock.lean) | Every solution of the equation without time gives such a course. Fifteen machine-checked statements |
 | [Coursetime](Coursetime.lean) | How near the matter stays to Schrödinger's equation. Four machine-checked statements |
 | [Lighttime](Lighttime.lean) | Time out of a state without time, for any number of waves and quanta. Six machine-checked statements |
+| [Sizeacts](Sizeacts.lean) | The same for a universe whose size acts on the matter. Three machine-checked statements |
 | [Softly](Softly.lean) | A state is divided by the positions of hands, with weights that rise and fall step by step. Seventeen machine-checked statements |
 | [Fewquanta](Fewquanta.lean) | How many quanta are enough for matter to obey Schrödinger's equation with a moving classical wave, in numbers, and why no finite number makes it exact. Seventeen machine-checked statements |
 | [Warmtime](Warmtime.lean) | Matter in ordinary equilibrium changes in strong light also if only the waves have positions, if none of its quantities is conserved. Eleven machine-checked statements |

@@ -786,6 +786,7 @@ EXPECTED = {
     "light/Lightclock.lean": 15,
     "light/Coursetime.lean": 4,
     "light/Lighttime.lean": 6,
+    "light/Sizeacts.lean": 3,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1467,6 +1468,7 @@ IMPORTS = {
     "light/Lighttime.lean": ("light/Lightclock.lean", "light/Coursetime.lean"),
     "light/Powers.lean": ("polarized/Portrait.lean",),
     "light/Lightclock.lean": ("light/Asklight.lean", "light/Courses.lean"),
+    "light/Sizeacts.lean": ("light/Lighttime.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
