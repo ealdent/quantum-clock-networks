@@ -691,6 +691,10 @@ EXPECTED = {
     "light/Strength.lean": 49,
     "light/Truelight.lean": 40,
     "light/Populated.lean": 24,
+    "light/Lawstands.lean": 39,
+    "light/Onestate.lean": 27,
+    "light/Oneatom.lean": 26,
+    "light/Alltogether.lean": 17,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1280,6 +1284,10 @@ IMPORTS = {
     "light/Strength.lean": ("light/Inlight.lean",),
     "light/Truelight.lean": ("light/Strength.lean", "light/Atomlight.lean", "light/Truecounts.lean"),
     "light/Populated.lean": ("light/Truelight.lean", "light/Friedmann.lean", "light/Onlywaves.lean"),
+    "light/Lawstands.lean": ("light/Truelight.lean", "light/Onlywaves.lean", "questions/Solve.lean"),
+    "light/Onestate.lean": ("light/Populated.lean", "light/Lawstands.lean"),
+    "light/Oneatom.lean": ("light/Onestate.lean",),
+    "light/Alltogether.lean": ("light/Oneatom.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

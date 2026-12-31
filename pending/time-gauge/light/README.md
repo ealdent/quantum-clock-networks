@@ -6,10 +6,10 @@
 
 - **The waves of light are clocks.** Any exchange of quanta that changes the energy of the field is the hand of a clock.
 - **The light moves.** Take a state of light in a room of any shape that never changes. It is a mixture of histories. In each of them the light has nearly a sharp value at every place and time, and these values follow the classical wave equation.
-- **Matter in the light has a time.** Let matter and light act on each other, with the strength of real light and with one law that does not depend on time. In every state of both that never changes, the matter follows Schrödinger's equation with a moving classical wave in each history. There is an example in which an atom goes up and down for ever, although the state as a whole stands still.
+- **Matter in the light has a time.** Let matter and light act on each other, with the strength of real light and with an energy between them that does not depend on time. In every state of both that never changes, the matter follows Schrödinger's equation with a moving classical wave in each history. There is an example in which an atom goes up and down for ever, although the state as a whole stands still.
 - **Where light and matter have interaction energy, matter must move.** The energy of an unchanging state tells how much happens in its histories. Nothing else is asked of the state.
 - **This is the only division in which light acts like a force.** A state can be divided in many ways. Ask that an atom beside the light keeps a state of its own, as it does under an outside force. Then the parts are the histories with moving waves, and their chances are fixed.
-- **The size of the universe has a time as well.** Take a closed universe filled with light. Its state obeys the constraint of general relativity, so it never changes. There are solutions in whose histories the universe begins with a big bang, grows and shrinks again as Friedmann's equation says, and the waves of the light show how long ago the beginning was. Such solutions are special ones. Matter can act on the light at the same time, and then light, matter and size go on in one common time. Gravity has only the size and weak waves here.
+- **The size of the universe has a time as well.** Take a closed universe filled with light. Its state obeys the constraint of general relativity, so it never changes. There are solutions in whose histories the universe begins with a big bang, grows and shrinks again as Friedmann's equation says, and the waves of the light show how long ago the beginning was. Such solutions are special ones. Matter can act on the light at the same time, and then light, matter and size go on in one common time. One such state is written down in full. Gravity has only the size and weak waves here.
 - **Counters see it.** Whoever only counts quanta, at any places and times, finds what a randomly chosen moving wave would give. One count tells where the next ones are likely. For counters like the real ones this holds for every state of light.
 - **This is the usual case.** If the energy is large, nearly all states of light that never change have enough quanta for all of this.
 
@@ -65,7 +65,7 @@ A small calculation shows it for a square room with 1600 standing waves ([numeri
 
 ### Matter in the light
 
-Now let something act on the light: an atom, a molecule or a larger piece of matter with any law of its own. It takes quanta out of the waves and puts them back. Light and matter together have one law, and this law does not depend on time.
+Now let something act on the light: an atom, a molecule or a larger piece of matter with any law of its own. It takes quanta out of the waves and puts them back. Light and matter together have one law, and the energy between them does not depend on time. If the law of the matter alone does the same at every time, then so does the law of the whole ([Lawstands](Lawstands.lean) `true_law`).
 
 > **The matter follows Schrödinger's equation with a moving wave.** Let the state of light and matter never change, and let the matter exchange quanta with finitely many waves. The chance that one of these waves is empty is at most $\varepsilon^2$. Then the state is a mixture of finitely many histories. In each of them every wave goes on with its own frequency, and the matter follows a law that depends on time: Schrödinger's equation with the force of this classical wave. The error at the time $t\le T$ is at most $2\,t\,G\,(x+2TG\varepsilon)$ in the mean square over the histories. Here $G$ is the strength of the interaction, and $x$ can be as small as one likes ([Atomlight](Atomlight.lean) `in_light`, [Inlight](Inlight.lean) `matter`).
 
@@ -78,6 +78,8 @@ In these two theorems a quantum is taken out with the strength one, whatever the
 > **The same with the strength of real light.** Measure each wave in units of $N$ quanta, and let $G$ be the strength of the interaction in a wave with $N$ quanta. Fix $G$, a time $T$ and an error $\varepsilon$. If $N$ is large enough, *every* state of light and matter that never changes is a mixture of finitely many histories. In each of them every wave has a phase and an amplitude. The phase goes on at the frequency of the wave, and the amplitude stays. The matter obeys Schrödinger's equation with the force of this classical wave, up to $t\,\varepsilon$ in the mean square ([Truelight](Truelight.lean) `true_limit`, and `any_light` with all errors written out).
 
 Nothing is asked of the numbers of quanta in the state. A wave can also be empty, and then it has the amplitude zero. The strength is counted up to $N$ quanta. Above this number it does not grow any more in this model, so $N$ has to be larger than the numbers that occur.
+
+> **These laws exist.** The theorems speak about a law of light and matter together and about laws of the matter in a moving wave. For every law of the matter that is continuous in time, and for every bounded energy between matter and light, there is exactly one such law of the whole and exactly one law of the matter in each moving wave ([Lawstands](Lawstands.lean) `exists_law`, `one_law`, `true_law`, `wave_law`).
 
 > **How much happens.** Take any quantity $P$ of the matter. In the whole state its mean never changes. In the histories it changes at least as much as it is connected with one of the waves: from the time $0$ to the time $t$ the changes in all histories together are at least $2\,\lvert\langle b\,\Phi,P\,\Phi\rangle\rvert\,\lvert\sin(ft/2)\rvert$, up to an error as small as one likes. Here $b$ is the hand of the wave and $f$ its frequency ([Swings](Swings.lean) `happens`).
 
@@ -123,15 +125,40 @@ So these waves are further waves of the field, and the theorems hold for them as
 
 Now let there be matter as well, of any kind, that takes quanta out of the light and puts them back.
 
-> **One time for light, matter and the size of the universe.** Light, matter and size have one law together that does not depend on time. The state obeys the constraint: the law does nothing to it. Matter acts on the light with the true strength. If the waves are measured in units of enough quanta, the state is a mixture of finitely many histories, and in each of them three things happen in the same time. The waves of the light go on, each at its own frequency. The matter obeys Schrödinger's equation with the force of this moving light. And the size obeys Friedmann's equation $S''=4\,(E-S)$, exactly, where $E$ is now the energy of light and matter with everything they do to each other, up to a constant ([Populated](Populated.lean) `one_time`).
+> **One time for light, matter and the size of the universe.** Light, matter and size have one law together, and the energy between light and matter does not depend on time. The state obeys the constraint: the law does nothing to it. Matter acts on the light with the true strength. If the waves are measured in units of enough quanta, the state is a mixture of finitely many histories, and in each of them three things happen in the same time. The waves of the light go on, each at its own frequency. The matter obeys Schrödinger's equation with the force of this moving light. And the size obeys Friedmann's equation $S''=4\,(E-S)$, exactly, where $E$ is now the energy of light and matter with everything they do to each other, up to a constant ([Populated](Populated.lean) `one_time`).
 
-In this theorem the matter does not notice the size. This is right for matter without mass, in conformal time. The energy of matter with a mass grows with the size. Then size and matter follow Schrödinger's equation together, in the moving light (`moving`, where the rest of the universe can be anything), and Friedmann's equation gets a further term. How much the size swings in the histories depends on the state, as before.
+In this theorem the matter does not notice the size. This is right for matter without mass, in conformal time. The energy of matter with a mass grows with the size. Then size and matter follow Schrödinger's equation together, in the moving light (`moving`, where the rest of the universe can be anything), and Friedmann's equation gets a further term.
+
+How much the size swings in the histories, and how much the matter moves, depends on the state. Here is a state in which both happen. It is written down in full.
+
+> **All of it in one state.** The matter is an atom with two levels. One wave of the light has the frequency 2, and a second one has the frequency of the atom. The two act on each other with the strength of real light. The state is an even sum of $K$ terms. From term to term the first wave has one quantum more, and the size is one level higher. In each term atom and second wave share one quantum. The law of this universe exists, and it does the same at every time. The state obeys the constraint, so nothing in it ever changes: the mean of $a^2$ is $E=2M+K+\tfrac12$ at all times, where $M$ is the lowest level of the size, and the dipole of the atom is zero. But the state is a mixture of histories, and in the average over them the following holds at every time $t$ up to $T$ ([Alltogether](Alltogether.lean) `all_together`):
+>
+> - both waves of the light go on, each at its own frequency;
+> - the mean of $a^2$ is $E\,(1+\cos\varphi)$, where $\varphi$ is the position of the first wave at the time $t$, so the universe grows from almost nothing and shrinks again;
+> - it obeys Friedmann's equation exactly;
+> - the dipole of the atom turns with the second wave, and it is as large as the dipole of an atom can be;
+> - the atom obeys Schrödinger's equation in the moving second wave.
+>
+> For every strength of the interaction, every $T$ and every error there are numbers $K$ and $N$ for which all of this holds up to the error, if the waves are measured in units of at least $N$ quanta.
+
+The script computes one of the histories directly from the law, with $K=40$ and 400 quanta as the unit. The time is counted from the smallest size, and the frequency of the atom is 3.
+
+| Time | $a^2/E$ in the whole state | $a^2/E$ in the history | $1-\cos 2t$ | Dipole in the whole state | Dipole in the history: length, angle | Angle of the second wave |
+|---|---|---|---|---|---|---|
+| 0 | 1 | 0.07 | 0 | 0 | 0.90, 0.00 | 0.00 |
+| 0.4 | 1 | 0.36 | 0.30 | 0 | 0.90, 5.08 | 5.08 |
+| 0.8 | 1 | 1.03 | 1.03 | 0 | 0.90, 3.88 | 3.88 |
+| 1.57 | 1 | 1.93 | 2.00 | 0 | 0.90, 1.56 | 1.56 |
+| 2.4 | 1 | 0.92 | 0.91 | 0 | 0.90, 5.36 | 5.36 |
+| 3.14 | 1 | 0.07 | 0 | 0 | 0.90, 3.13 | 3.13 |
+
+The length of the dipole is given in units of its largest value. With more terms and more quanta the numbers come as close as one likes to those of the moving wave.
 
 > **A universe with a visible beginning is a special one.** Take $D$ different solutions of the constraint, each with definite numbers of quanta, with at least $N-1$ quanta in one wave, and with levels of the size up to $C$. All their combinations are solutions as well. Ask the wave for the time, with $N$ marks on its dial. The share of the combinations in which the mean of $a^2$ then differs by $\eta$ or more from its mean in the whole state, for any answer, is at most $N^2(4C+2)^2/((D-1)\,\eta^2)$ (`mostly_still`).
 
 The number $D$ grows with the energy like the exponential of an entropy, so for a large universe this share is tiny. In nearly all closed universes with light, nobody who looks at one wave would see the size change. The constraint permits a universe like ours and does not prefer it.
 
-Two things are left out. Gravity has only the size and weak waves here, so light that is spread unevenly does not bend space, and strong waves are left out. The constraint has solutions of finite length only if the lowest energies of light and size fit together, and the model does not say why they do.
+Two things are left out. Gravity has only the size and weak waves here, so light that is spread unevenly does not bend space, and strong waves are left out. The constraint has solutions of finite length only if the lowest energies of light and size fit together, and the model does not say why they do. In the state with everything in it the lowest energy of the atom is chosen so that they do. This atom is also a simple one: its levels do not change when space grows, as it would be for a thing without mass.
 
 ### The comparison leaves an unchanging state
 
@@ -265,6 +292,10 @@ No paper was found that says that nearly every state of one energy is a mixture 
 | [Swings](Swings.lean) | How much happens in the histories, and an atom that goes up and down. Seventeen machine-checked statements |
 | [Friedmann](Friedmann.lean) | A closed universe filled with light: its size in the time of the light, and weak gravitational waves in it. Thirty-five machine-checked statements |
 | [Populated](Populated.lean) | A closed universe with light and matter that act on each other. Twenty-four machine-checked statements |
+| [Lawstands](Lawstands.lean) | The laws in all these theorems exist, and there is only one of each. Thirty-nine machine-checked statements |
+| [Onestate](Onestate.lean) | A state of light, size and atom together, and its histories with all errors. Twenty-seven machine-checked statements |
+| [Oneatom](Oneatom.lean) | An atom with two levels beside the size, and the numbers for which all errors are small. Twenty-six machine-checked statements |
+| [Alltogether](Alltogether.lean) | A closed universe with light and an atom, in one state that never changes. Seventeen machine-checked statements |
 | [Travels](Travels.lean) | All waves compared with the lowest one, for whole multiples of one frequency. Fourteen machine-checked statements |
 | [Counted](Counted.lean) | Counting quanta makes two clocks agree. Sixty-three machine-checked statements |
 | [Countedlight](Countedlight.lean) | The same for two waves of a field. Six machine-checked statements |

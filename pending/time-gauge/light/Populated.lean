@@ -2,7 +2,7 @@ import Truelight
 import Friedmann
 import Onlywaves
 
-/- **A closed universe with light and matter that act on each other.** In `Friedmann` the light was alone with the size of the universe. Here there is matter as well, of any kind and with any law of its own. It takes quanta out of the light and puts them back, with the strength of real light. Only one law holds for the whole, it does not depend on time, and the state of the universe never changes. This state is a mixture of histories. In each of them the waves of the light go on, the matter obeys Schrödinger's equation with this moving light as a force, and the size of the universe obeys Friedmann's equation. All of this happens in one time.
+/- **A closed universe with light and matter that act on each other.** In `Friedmann` the light was alone with the size of the universe. Here there is matter as well, of any kind and with any law of its own. It takes quanta out of the light and puts them back, with the strength of real light. Only one law holds for the whole. The energy between light and matter does not depend on time, and the state of the universe never changes. This state is a mixture of histories. In each of them the waves of the light go on, the matter obeys Schrödinger's equation with this moving light as a force, and the size of the universe obeys Friedmann's equation. All of this happens in one time.
 
 The size is treated as one more wave whose energy is negative: the level `m` of the size counts as `m` quanta with the energy `-2` each. -/
 namespace Populated
@@ -280,7 +280,7 @@ theorem matter_obeys {Φ : Field κ (Field Unit Q)} {T ε : ℝ} {J : Type} [Fin
     {m : J → ℝ → Q ≃ₗᵢ[ℂ] Q} (hm : ∀ j, Evolves P (m j) (drive g (fun k => -f k) s fun k => ρ j k * w j k)) : ∑ j, ‖U t (χ j) - law f (sizes (m j)) t (χ j)‖ ^ 2 ≤ (t * ε) ^ 2 :=
   h.obeys t t0 tT (fun j => sizes (m j)) fun j => beside_size (h.force_le j) (hm j)
 
-/-- **One time for light, matter and the size of the universe.** Space is closed. The universe contains light with any number of waves, matter of any kind, and it has a size. Matter and light act on each other with the strength of real light. The law `U` of the whole does not depend on time, and the state `Φ` of the universe obeys the constraint: the law does nothing to it, so it never changes.
+/-- **One time for light, matter and the size of the universe.** Space is closed. The universe contains light with any number of waves, matter of any kind, and it has a size. Matter and light act on each other with the strength of real light. The energy between them does not depend on time. If the law `P` of the matter alone does the same at every time, so does the law `U` of the whole (`Alltogether.law_exists`). The state `Φ` of the universe obeys the constraint: the law does nothing to it, so it never changes.
 
 Fix a time `T`, a strength `G` of the interaction and an error `ε`. Then there is a number `N₀` such that the following holds, if the waves are measured in units of at least `N₀` quanta (`N k ≥ N₀`, and the cap at `N k`). The state `Φ` is a mixture of finitely many histories `χ j`, and the time `t` is the same in all three statements:
 

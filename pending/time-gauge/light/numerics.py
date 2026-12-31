@@ -335,3 +335,71 @@ for n in (3, 4, 7):
         rests.append((constraint(a, p, v / a, a * between, n) - plain) / weak ** 4)
     print(f"   n = {n}: what is left, divided by the fourth power of the strength: {float(rests[0]):.4f} and {float(rests[1]):.4f}")
     assert abs(float(rests[0] / rests[1]) - 1) < 0.02
+
+
+# One state with everything in it (Alltogether.all_together). Each entry is (quanta in the wave k, quanta in the wave l, level of the size, atom up).
+print("9. A universe in one state: the size, two waves of light, and an atom that acts on one of them")
+FREQ, PULL, UNIT = 3, 0.5, 400
+FIRST, SECOND, LOW, TERMS, SHIFTS = 5, 3, 2, 40, (20, 10)
+own = 2 * LOW - 2 * FIRST - FREQ * SECOND - FREQ - PULL * math.sqrt((SECOND + 1) / UNIT)
+
+
+def pushes(v):
+    """The energy of light, size and atom, with what atom and light do to each other."""
+    out = {}
+    for (n, r, m, up), c in v.items():
+        add(out, (n, r, m, up), (2 * n + FREQ * r - 2 * m + own + (FREQ if up else 0)) * c)
+        if up:
+            add(out, (n, r + 1, m, False), PULL * math.sqrt((r + 1) / UNIT) * c)
+        elif r > 0:
+            add(out, (n, r - 1, m, True), PULL * math.sqrt(r / UNIT) * c)
+    return out
+
+
+def later(v, t):
+    """The state after the time t, by the series of the exponential in short steps."""
+    steps = max(1, math.ceil(10 * t))
+    for _ in range(steps):
+        term, total = v, dict(v)
+        for order in range(1, 60):
+            term = scaled(pushes(term), -1j * t / steps / order)
+            for key, c in term.items():
+                add(total, key, c)
+            if norm(term) < 1e-13:
+                break
+        v = total
+    return v
+
+
+def squared(v):
+    """The mean of the squared size."""
+    still = math.fsum((2 * m + 1.5) * abs(c) ** 2 for (n, r, m, up), c in v.items())
+    return still + 2 * math.fsum((v[n, r, m + 1, up].conjugate() * link(m) * c).real for (n, r, m, up), c in v.items() if (n, r, m + 1, up) in v)
+
+
+def turning(v):
+    """Twice the mean of the dipole."""
+    return 2 * sum(v[n, r, m, False].conjugate() * c for (n, r, m, up), c in v.items() if up and (n, r, m, False) in v)
+
+
+whole = {}
+for i in range(TERMS):
+    whole[FIRST + i, SECOND, LOW + i, True] = whole[FIRST + i, SECOND + 1, LOW + i, False] = complex(1 / math.sqrt(2 * TERMS))
+middle = 2 * LOW + TERMS + 0.5
+assert norm(pushes(whole)) < 1e-12 and abs(squared(whole) - middle) < 1e-9 and abs(turning(whole)) < 1e-12
+print(f"   The constraint holds for the state as a whole. Its squared size is {squared(whole):.1f} = E, and its dipole is {abs(turning(whole)):.1f}, at all times.")
+part_ = {}
+for (n, r, m, up), c in whole.items():
+    for a in range(SHIFTS[0]):
+        for b in range(SHIFTS[1]):
+            part_[n + a, r + b, m, up] = c * (-1) ** a / math.sqrt(SHIFTS[0] * SHIFTS[1])
+assert abs(norm(part_) - 1) < 1e-12
+print("   One of its histories. Time is counted from the smallest size.")
+print("       time    squared size / E    1 - cos 2t    dipole: length and angle    angle of the wave l")
+then, before = part_, 0
+for t in (0, 0.4, 0.8, math.pi / 2, 2.4, math.pi):
+    then, before = later(then, t - before), t
+    s, d, w = squared(then) / middle, turning(then), overlap(then, {(n, r - 1, m, up): c for (n, r, m, up), c in then.items() if r > 0})
+    away = cmath.phase(d * cmath.exp(1j * FREQ * t))
+    print(f"      {t:5.2f}        {s:6.3f}            {1 - math.cos(2 * t):6.3f}        {abs(d):.3f}, {cmath.phase(d) % (2 * math.pi):5.3f}                {cmath.phase(w) % (2 * math.pi):5.3f}")
+    assert abs(s - 1 + math.cos(2 * t)) < 0.12 and abs(abs(d) - 1) < 0.11 and abs(away) < 0.05

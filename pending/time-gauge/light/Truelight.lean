@@ -188,7 +188,7 @@ theorem sorts_light (g : κ → W →L[ℂ] W) (N : κ → ℕ) (s : Finset κ) 
   slow k hk x := by simpa only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.mul_apply] using shade_slow θ h1 k (step k hk) x
   back k hk x := by simpa only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.mul_apply, hand_take] using shade_back θ h1 k (step k hk) x
 
-/-- **Matter in true light obeys Schrödinger's equation with a classical wave, if the strengths are sharp.** Matter exchanges quanta with the waves of `s` through the lowering operators of the field (`glow`). The law `U` of light and matter together does not depend on time, and the state `Φ` never changes. In `Φ` the strength of each wave `k` of `s`, the root of its number of quanta in units of `√(N k)`, is the number `ρ k` up to `δ`.
+/-- **Matter in true light obeys Schrödinger's equation with a classical wave, if the strengths are sharp.** Matter exchanges quanta with the waves of `s` through the lowering operators of the field (`glow`). The law of light and matter together is `U`. The energy between them does not depend on time, and the state `Φ` never changes. In `Φ` the strength of each wave `k` of `s`, the root of its number of quanta in units of `√(N k)`, is the number `ρ k` up to `δ`.
 
 Then `Φ` is a mixture of finitely many histories `χ j`, and at every time `t` up to `T`:
 
@@ -214,7 +214,7 @@ theorem sharp_light [DecidableEq κ] {U : ℝ → Field κ W ≃ₗᵢ[ℂ] Fiel
   have := carry (f := f) (hm j) (fun t => drive_le g _ s (fun k => by rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, w1, mul_one]; exact ρ1 k) t) fun t => by rw [beside_star, (hm j).sym]
   simpa only [beside_drive] using this
 
-/-- **Matter in true light obeys Schrödinger's equation with a classical wave.** Matter exchanges quanta with the waves of `s` through the lowering operators of the field (`glow`). The law `U` of light and matter together does not depend on time, and the state `Φ` never changes. Nothing is asked of the numbers of quanta in `Φ`.
+/-- **Matter in true light obeys Schrödinger's equation with a classical wave.** Matter exchanges quanta with the waves of `s` through the lowering operators of the field (`glow`). The law of light and matter together is `U`. The energy between them does not depend on time, and the state `Φ` never changes. Nothing is asked of the numbers of quanta in `Φ`.
 
 A soft question sorts the patterns of quanta by the strengths of the waves. Its weights `θ a` share out every pattern (`unity`), they change by at most `γ` from one pattern to the next (`step`), and where `θ a` is not zero the strength of the wave `k` is `ρ a k` up to `σ` (`win`).
 
@@ -421,7 +421,7 @@ end panes
 section any
 variable {κ : Type*} [Countable κ] {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W] {f : κ → ℝ} {R : ℝ → W ≃ₗᵢ[ℂ] W}
 
-/-- **Matter in true light obeys Schrödinger's equation with a classical wave: every state that never changes.** Matter exchanges quanta with the waves of `s` through the lowering operators of the field (`glow`), in units of `√(N k)` and capped at `N k` quanta. The law `U` of light and matter together does not depend on time, and the state `Φ` never changes. Nothing else is asked of `Φ`.
+/-- **Matter in true light obeys Schrödinger's equation with a classical wave: every state that never changes.** Matter exchanges quanta with the waves of `s` through the lowering operators of the field (`glow`), in units of `√(N k)` and capped at `N k` quanta. The law of light and matter together is `U`. The energy between them does not depend on time, and the state `Φ` never changes. Nothing else is asked of `Φ`.
 
 Choose a number `L` of steps and a number `m` of levels of strength. Then `Φ` is a mixture of finitely many histories `χ j`, and at every time `t` up to `T`:
 

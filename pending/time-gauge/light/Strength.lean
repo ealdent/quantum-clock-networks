@@ -607,7 +607,7 @@ theorem Strong.shows {χ : J → V} (seen : ∀ (X X' : V →L[ℂ] V) (z : ℂ)
 
 end mixing
 
-/-- **Matter in light with a strength, for any state.** Matter and waves act on each other with the energy `pull b v r s`, and the law `U` of the whole does not depend on time. Take any state `Φ`, a number `L` of steps, and a question `q` about the strengths with the answers `a`. Then `Φ` is a mixture of finitely many histories `χ (j, a)`, all moved by the law of the whole. Their chances add up to one.
+/-- **Matter in light with a strength, for any state.** Matter and waves act on each other with the energy `pull b v r s`, which does not depend on time. The law of the whole is `U`. Take any state `Φ`, a number `L` of steps, and a question `q` about the strengths with the answers `a`. Then `Φ` is a mixture of finitely many histories `χ (j, a)`, all moved by the law of the whole. Their chances add up to one.
 
 * In the history `(j, a)` the hand of the wave `i` points at `w j i` at the time `0`, and it goes on at its own rate as if there were no matter.
 * In the history `(j, a)` the strength of the wave `i` is the number `ρ a i`.
@@ -713,7 +713,7 @@ theorem Strong.unchanging [DecidableEq ι] (h : Strong U₀ U b v r ω η s) (hq
   rw [← e]
   exact d B hB hBq
 
-/-- **Matter in true light, for a state that never changes.** Matter and waves act on each other with the energy `pull b v r s`: the matter takes and gives quanta as strongly as the strengths `r i` of the waves say. The law `U` of the whole does not depend on time, and it only multiplies the state `Φ` by a number. So nothing happens in `Φ`.
+/-- **Matter in true light, for a state that never changes.** Matter and waves act on each other with the energy `pull b v r s`: the matter takes and gives quanta as strongly as the strengths `r i` of the waves say. This energy does not depend on time. The law `U` of the whole only multiplies the state `Φ` by a number. So nothing happens in `Φ`.
 
 A question `q` sorts the states by the strengths of the waves: where the answer is `a`, the strength of the wave `i` is the number `ρ a i` up to `σ` (`window`). Then `Φ` is a mixture of finitely many histories `χ (j, a)`, all moved by the law of the whole. Their chances add up to one. At every time `t` up to `T`:
 

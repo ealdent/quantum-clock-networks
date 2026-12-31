@@ -153,7 +153,7 @@ theorem Moves.less {U : ℝ → Field κ W ≃ₗᵢ[ℂ] Field κ W} {g : κ �
   obtain ⟨a, b, c, d⟩ := all t t0 tT
   exact ⟨a, b, c, fun σ s0 hs => (sub_le_sub_right (mul_le_mul_of_nonneg_left le s0) _).trans (d σ s0 hs)⟩
 
-/-- **Where there is interaction energy, things happen.** Light and matter act on each other, with one law `U` that does not depend on time. Their state `Φ` never changes, and the waves of `s` are never empty. The matter can be anything. Then the matter moves in the histories of `Φ`, at least as much as belongs to the mean interaction energy of `Φ`. Nothing else is asked of the state. -/
+/-- **Where there is interaction energy, things happen.** Light and matter act on each other. They have one law `U`, and the energy between them does not depend on time. Their state `Φ` never changes, and the waves of `s` are never empty. The matter can be anything. Then the matter moves in the histories of `Φ`, at least as much as belongs to the mean interaction energy of `Φ`. Nothing else is asked of the state. -/
 theorem moves [DecidableEq κ] {U : ℝ → Field κ W ≃ₗᵢ[ℂ] Field κ W} (g : κ → W →L[ℂ] W) (s : Finset κ) (hU : Evolves (law f R) U fun _ => push hand (fun k => beside (g k)) s) {Φ : Field κ W} (one : ‖Φ‖ = 1) (rest : ∀ t, ∃ p : ℂ, U t Φ = p • Φ) (never : ∀ k ∈ s, ‖hand k Φ‖ = 1) : Moves f R U g s ‖⟪Φ, push hand (fun k => beside (κ := κ) (g k)) s Φ⟫_ℂ‖ Φ := fun T T0 δ d0 => by
   have G0 : 0 ≤ ∑ k ∈ s, ‖g k‖ := Finset.sum_nonneg fun k _ => norm_nonneg _
   have p : 0 < 2 * ∑ k ∈ s, ‖g k‖ + 1 := by positivity

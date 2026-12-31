@@ -2,7 +2,7 @@ import Anyroom
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Calculus.MeanValue
 
-/- **Matter in light.** So far nothing acted on the waves. Here matter and waves act on each other, and the law of the whole does not depend on time. Take any state of the whole that never changes and in which the waves are hardly ever empty. It is a mixture of histories. In each of them the waves go on as if nothing acted on them, and the matter obeys Schrödinger's equation with the moving wave of this history as a force that depends on time. So a law that depends on time comes out of a law and a state that do not. -/
+/- **Matter in light.** So far nothing acted on the waves. Here matter and waves act on each other, and the energy between them does not depend on time. Take any state of the whole that never changes and in which the waves are hardly ever empty. It is a mixture of histories. In each of them the waves go on as if nothing acted on them, and the matter obeys Schrödinger's equation with the moving wave of this history as a force that depends on time. So a law that depends on time comes out of a law and a state that do not. -/
 namespace Inlight
 open scoped InnerProductSpace ComplexConjugate
 open Overall Histories OneTime Accord Within Unfolds Matched Allwaves ContinuousLinearMap
@@ -284,7 +284,7 @@ theorem Coupled.felt (w : ι → ℂ) (w1 : ∀ i, ‖w i‖ = 1) (t : ℝ) (u :
   rw [LinearIsometryEquiv.norm_map] at c
   linarith
 
-/-- **Matter in light, for any state.** Matter and waves act on each other, and the law `U` of the whole does not depend on time. During the time `T` the waves are hardly ever empty: for each wave the chance for this is at most `ε ^ 2`. Then for every small number `x` the state is a mixture of finitely many histories `χ j`, all moved by the law of the whole.
+/-- **Matter in light, for any state.** Matter and waves act on each other. The law of the whole is `U`, and the energy between them does not depend on time. During the time `T` the waves are hardly ever empty: for each wave the chance for this is at most `ε ^ 2`. Then for every small number `x` the state is a mixture of finitely many histories `χ j`, all moved by the law of the whole.
 
 * In the history `j` the hand of the wave `i` points at `w j i` at the time `0`, and it goes on at its own rate as if there were no matter.
 * At every time the mixture shows what the state shows at this time, for everything that leaves the reversed hands alone. This includes everything about the matter.
