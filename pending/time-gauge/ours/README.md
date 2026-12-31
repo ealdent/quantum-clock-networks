@@ -22,7 +22,7 @@ The earlier studies show that an unchanging universe can contain a complete time
 | All clocks run perfectly and at one rate | **Not needed.** Each clock has to show the time up to a known error, only in our own history and only for the stretch that is looked at |
 | Somebody says what the parts of the universe are | **Not needed by itself.** It comes down to saying what the hands are |
 | Somebody says what the clocks are | **Partly needed.** Given each part and how fast its operators turn, the state decides whether there is a crowd of clocks and supplies the hands. But energy and state alone can never say what is the case at which moment |
-| Gravity only in simplified models | **Not needed for the time itself.** The main theorem uses no model of spacetime. If only comparisons between clocks have a meaning, they are enough to fix the time, if the theory of gravity obeys the rules of quantum mechanics and it is known that the clocks run |
+| Gravity only in simplified models | **Not needed for the time itself.** The main theorem uses no model of spacetime. If every place can be moved on by itself, as in general relativity, every place has a time of its own. If only comparisons between clocks have a meaning, they are enough to fix the time, if the theory of gravity obeys the rules of quantum mechanics and it is known that the clocks run |
 | Black holes have two sides | **Not needed.** A hole with one side and its radiation have a time as well, and the evaporating hole is itself a clock ([black holes](../holes/README.md)) |
 | Quantum mechanics holds for the whole universe | **Still needed.** This is a question for observation |
 | The clocks agree | **Observed**, not derived |
@@ -137,7 +137,7 @@ This is why "the universe never changes" is no longer on the list of assumptions
 
 ### Gravity
 
-Two problems come with gravity. In quantum field theory there is in general no operator that takes the state at one time to the state at another. This is so already in flat spacetime with more than two dimensions, if the two times are allowed to be curved surfaces (Torre and Varadarajan). And in a theory of gravity only comparisons between things inside have a meaning.
+Three problems come with gravity. In quantum field theory there is in general no operator that takes the state at one time to the state at another. This is so already in flat spacetime with more than two dimensions, if the two times are allowed to be curved surfaces (Torre and Varadarajan). In a theory of gravity only comparisons between things inside have a meaning. And there is not one law that moves everything on, but one for every choice of how far each place goes on. None of them changes the state of the universe. This is what the constraints of general relativity say.
 
 The main result avoids the first problem in the form `anywhere`. It asks only that things stay the same things from slice to slice. For the second:
 
@@ -146,6 +146,14 @@ The main result avoids the first problem in the form `anywhere`. It asks only th
 > **The comparisons fix everything.** Two universes without change in which all comparisons of clocks show the same are the same universe, with the same movement and the same moments, as far as anything can be reached ([Pinned](Pinned.lean) `fixed`). The only thing left free is the unit of time. Comparisons of more than two hands are needed for this: pairs alone do not fix it (`pairs_fail`). Nearly the same comparisons give nearly the same moments ([Closely](Closely.lean) `nearly`).
 
 > **It does not matter much which clock is the reference**, if the clocks agree with both ([Whichever](Whichever.lean) `references`). Where comparisons lose much, it does matter (`differs`).
+
+For the third:
+
+> **Clocks at different places never agree.** Let the state obey the constraint of every place, and let each of two hands be turned only if its own place is moved on. Then the hands are at right angles in this state: their agreement is exactly zero ([Somewhere](Somewhere.lean) `strangers`, `never`). So there is no common now of distant places in such a state. Whoever compares distant clocks has to read them at one place, for instance by signals. This is also how the laboratories do it.
+
+> **But every place has a time.** Let clocks be read at one place and agree there. Then a history with a law comes out for this place, as in [the other way round](#the-other-way-round-no-history-is-given) (`here`). It does not matter how far all other places are moved on (`slices`). So the history does not depend on how space is cut out of spacetime. There are states that obey every constraint and have clocks that agree at every place (`possible`).
+
+Here it is taken for granted that a place can be named, for instance by an observer who is there, and that there are things that are turned in this way. A full quantum theory of gravity would have to supply them.
 
 > **What gravity can do to comparisons.** Comparisons that lose nothing have loops that close exactly ([Compared](Compared.lean) `lossless`). A loop fails to close by at most what the comparisons lose (`Sound.price`), or by numbers that corrections remove, as they do for clocks at different heights ([Corrections](Corrections.lean) `corrected`, `survives`).
 
@@ -179,6 +187,9 @@ So "time emerges from quantum clocks" holds for our universe in this sense: the 
 | Bartlett, Rudolph and Spekkens 2007; Poulin 2006 | What can be said without an outside frame. | The equivalence of the two descriptions is known in this form. |
 | [Höhn, Smith and Lock 2021](https://consensus.app/papers/details/w:4e110633-741a-474c-9fb3-b14ee88b635c/?utm_source=claude_desktop) | Three ways to describe a clock and a rest are equivalent. | For ideal clocks with a constraint. Here the clocks have errors and are many. |
 | [Chataignier, Höhn and others 2026](https://consensus.app/papers/details/w:b4ccfa6f-4a3e-4355-9f80-aa77c779137b/?utm_source=claude_desktop) | Clocks that are periodic. | The circle of the main result. |
+| [Kuypers and Rijavec 2025](https://consensus.app/papers/details/w:473e04c5-7a09-412c-9f27-e996470ab9ad/?utm_source=claude_desktop) | A clock in an unchanging state can be measured, and two clocks can be synchronous. | Near `Unfolds`. There the clocks are ideal and interact. |
+| [Moreva and others 2014](https://consensus.app/papers/details/w:bfef150d-8e4f-425c-a2a7-0b237fc016cf/?utm_source=claude_desktop) | An experiment with two photons. Inside, one photon is the clock for the other. Outside, one can show that the pair does not change. | The idea of `noticed`. |
+| Zurek 2009, [arXiv:0903.5082](https://arxiv.org/abs/0903.5082) | If many things carry a record of something, whoever sees only a part finds no trace of a superposition. | The reason behind `Unfolds`, used there for time. |
 | [Marletto and Vedral 2017](https://consensus.app/papers/details/w:bd62b431-0a53-43e0-9b80-3dc2f504f1cb/?utm_source=claude_desktop) | The choice of the clock is settled by asking that it does not act on the rest. | `Retold` shows what remains free. |
 | [Stoica 2026](https://consensus.app/papers/details/w:ea769270-c6d4-4060-9454-1bada890086f/?utm_source=claude_desktop), preprint, [arXiv:2604.21805](https://arxiv.org/abs/2604.21805) | The choice of clock and parts changes even the law. | `any` and `undecided` agree with this. `share` says how rare the other choices are for crowds. |
 | [Stoica 2026](https://consensus.app/papers/details/w:be98d539-cf49-48c1-ab8d-cc733c9691c2/?utm_source=claude_desktop), preprint | One clock can be read in many ways that are equally valid. | `Preferred`: true for one clock, not for a crowd. |
@@ -187,7 +198,7 @@ So "time emerges from quantum clocks" holds for our universe in this sense: the 
 | Penrose and Onsager 1956, Yang 1962 | Order as a large value in the table of pairs. | `Found` uses this for hands. |
 | Torre and Varadarajan 1999, [arXiv:hep-th/9811222](https://arxiv.org/abs/hep-th/9811222) | For free fields in flat spacetime with more than two dimensions, the step from one curved time surface to another is in general not an operator on states. | The reason why the main result does not use one. |
 
-The ingredients are known. No paper was found that has the main result with its errors, or that says that comparisons of more than two hands are needed and enough. The search cannot show that there is none. No priority is claimed.
+The ingredients are known. No paper was found that has the main result with its errors, that shows for clocks with errors that an unchanging state is the mixture of a history for everything that leaves one clock alone, or that says that comparisons of more than two hands are needed and enough. The search cannot show that there is none. No priority is claimed.
 
 ## What Lean does not cover
 
@@ -203,6 +214,7 @@ The ingredients are known. No paper was found that has the main result with its 
 | [Within.lean](Within.lean) | The main result: clocks that are fixed things in the universe divide the state without time into moments, in any spacetime. Thirty-five audited declarations. |
 | [Unfolds.lean](Unfolds.lean) | The other way round: a history with a law from a state that never changes. Thirty. |
 | [Loosely.lean](Loosely.lean) | The same for clocks that run only nearly evenly. Eight. |
+| [Somewhere.lean](Somewhere.lean) | Clocks when every place can be moved on by itself, as in general relativity. Nine. |
 | [Realclocks.lean](Realclocks.lean) | The main result with one pure state. Forty-one. |
 | [Peaked.lean](Peaked.lean) | How sharp a moment is. Ten. |
 | [Digital.lean](Digital.lean) | An example: digital clocks that jump and differ from each other. Thirteen. |
