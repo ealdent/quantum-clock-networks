@@ -266,3 +266,24 @@ for L, K in ((64, 8), (1024, 32), (8192, 64)):
     assert all(abs(x - 0.5) < 1e-12 for x in earlier) and later[0] > 0.9 and later[2] < 0.1
     show = lambda xs: ", ".join(f"{x:.3f}" for x in xs)
     print(f"   {L:7d}  {K:2d}   {before:.3f}                 {worst:.1e} ({4 / L:.1e})         {show(earlier)}     {show(later)}")
+
+print("7. Two clocks that gain and lose, compared with the best number of marks: 10 ns in 30 days for rho and gamma (Meddled.Shaken.time)")
+print("   K    marks L    total error (bound)")
+
+
+def total(K, L, d, e, g):
+    # The bound of Shaken.time for eps = 0 and the smallest c.
+    return 4 / (L * d * d) + K / (L * e * e) + 4 * ((K - 1) * d + e) + 8 * math.sqrt(K * L) * (g + (L + K / 2) * g)
+
+
+g = TAU * 1e-8 / (30 * 86400)
+for K in (10, 100, 1000):
+    best = (math.inf, 0)
+    for step in range(400, 1100):
+        # For given L the best delta and eps' are known, because each stands in two terms only.
+        L = 10 ** (step / 100)
+        d, e = (2 / (L * (K - 1))) ** (1 / 3), (K / (2 * L)) ** (1 / 3)
+        best = min(best, (total(K, L, d, e, g), L, (K - 1) * d + e))
+    assert abs(best[0] - {10: 0.21, 100: 0.85, 1000: 3.5}[K]) < 0.05
+    note = "" if best[2] <= 0.25 and best[0] < 1 else "   says nothing"
+    print(f"   {K:4d}   {best[1]:.1e}    {best[0]:.2f}{note}")

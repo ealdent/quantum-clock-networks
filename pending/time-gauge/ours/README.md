@@ -83,9 +83,9 @@ Now ask the clocks in this state whether they show the time $t$. This leaves a s
 
 One clock is enough for a history, because it always agrees with itself. But then nothing else has to show the time of this clock. With several clocks that agree there is one time that all of them show.
 
-> **Real clocks are good enough.** Let the law turn the hands only up to an error $\gamma$, and let it leave the whole unchanged only up to $\gamma$. Then the same history comes out, and it follows the law up to $2\sqrt K\,(K+1)\,\gamma$. In point 3, $\sqrt K\,(K+1)\,\gamma$ is added to $(K-1)\,\delta+\varepsilon$, and this sum must be at most $\frac12$ ([Loosely](Loosely.lean) `Loose.history`).
+> **Real clocks are good enough.** Let the law turn the hands only up to an error $\gamma$, and let it leave the whole unchanged only up to an error $\rho$. Then the same history comes out, and it follows the law up to $4\sqrt K\,(\rho+\frac{K-1}2\gamma)$. In point 3, half of this is added to $(K-1)\,\delta+\varepsilon$, and this sum must be at most $\frac12$ ([Loosely](Loosely.lean) `Loose.history`).
 
-With an error of 10 nanoseconds in 30 days for $\delta$ and $\gamma$, and with clocks that always show something, this allows ten million moments, one every quarter of a second. That the state of the whole universe is unchanged up to $\gamma$ is assumed here, because no clock measures it. The history then follows the law up to 0.0015, every clock shows the time up to 0.0013 of a radian, which is 9 minutes in 30 days, and no chance differs by more than 0.0031 for anything that leaves at least one clock alone ([numerics.py](numerics.py)).
+With an error of 10 nanoseconds in 30 days for $\delta$, $\gamma$ and $\rho$, and with clocks that always show something, this allows ten million moments, one every quarter of a second. That the state of the whole universe is unchanged up to $\rho$ is assumed here, because no clock measures it. The history then follows the law up to 0.0015, every clock shows the time up to 0.0013 of a radian, which is 9 minutes in 30 days, and no chance differs by more than 0.0031 for anything that leaves at least one clock alone ([numerics.py](numerics.py)).
 
 This way back needs more than the main result: a law that turns the hands, and clocks that do not disturb each other at all.
 
@@ -113,7 +113,9 @@ A small calculation shows what happens ([numerics.py](numerics.py)). One clock h
 
 This is why the agreement of the clocks is not one more assumption about the state of our universe. Two clocks with the same rate have a fixed difference, and one has to ask for it once. The mathematics of this is simple. What is needed is that there are clocks whose rates have a common measure. We observe this: atoms of one kind all have the same frequency.
 
-Here the law turns the hands exactly evenly. For clocks that gain and lose, the number of marks is limited, and this is not computed here. Such clocks have to be compared again from time to time, as the laboratories do. For our best clocks the section before is enough, because they already agree.
+> **Clocks that gain and lose can be compared as well.** Let the law turn the two hands only up to an error $\gamma$, and let it leave the state unchanged only up to $\rho$. Then the state is still a mixture of histories in which both clocks show the same time ([Meddled](Meddled.lean) `Shaken.time`). The law and the chances then have an extra error of the size $\sqrt{KL}\,(\rho+L\,\gamma)$. So the number of marks $L$ is limited: more marks make the clocks agree better, but the error $\gamma$ counts more. All errors go to zero if $\rho$ and $\gamma$ go to zero (`enough`, `Shaken.suffices`). It is also computed what a weak disturbance by the rest of the universe does to a clock (`disturbed`, `weak`).
+
+For the clocks of our laboratories this bound is weak. With an error of 10 nanoseconds in 30 days for $\rho$ and $\gamma$ it allows 10 moments with a total error of 0.21, and 100 moments with 0.85, which says little ([numerics.py](numerics.py)). But the section before is enough for them, because they already agree.
 
 ### The same with one pure state
 
@@ -206,7 +208,7 @@ So "time emerges from quantum clocks" holds for our universe in this sense: the 
 - **Comparisons in gravity.** `Unaided` assumes a comparison for every two clocks, not only for clocks that meet, and that the comparisons come from states with positive lengths. A full theory of gravity that supplies them is not known.
 - **The direction of time** is not treated here. It needs records ([direction](../direction/README.md)).
 - **Mixtures of histories.** For given clocks that keep their own energy, most states have no agreement, so there is no single time that everybody would read. They are mixtures of histories in which the clocks agree, with other zero points in each. Which of these histories one is in shows when the clocks are compared.
-- **Why there are clocks** is not explained: things that the law turns evenly and that do not disturb each other. Quantum field theory has candidates. A free wave of one frequency has energies at equal distances, so it has a hand that the law turns evenly. This is not proved here.
+- **Why there are clocks** is not explained: things that the law turns evenly and that do not disturb each other. A part of the answer is on the page [Where do the clocks come from?](../light/README.md): a free quantum field contains such clocks, and if it has enough energy, nearly every state of it that never changes contains them.
 
 ## Prior work
 
@@ -250,7 +252,8 @@ The ingredients are known. No paper was found that has the main result with its 
 | [Unfolds.lean](Unfolds.lean) | The other way round: a history with a law from a state that never changes. Thirty. |
 | [Matched.lean](Matched.lean) | Any two clocks that run by one law agree after they have been compared, so every unchanging state with two of them is a mixture of histories. Thirty-eight. |
 | [Happens.lean](Happens.lean) | What happens in such a history, read from the unchanging state. Eight. |
-| [Loosely.lean](Loosely.lean) | A history from an unchanging state for clocks that run only nearly evenly. Eight. |
+| [Loosely.lean](Loosely.lean) | A history from an unchanging state for clocks that run only nearly evenly. Ten. |
+| [Meddled.lean](Meddled.lean) | The comparison of two clocks that gain and lose, and what a weak disturbance does to a clock. Twenty-four. |
 | [Somewhere.lean](Somewhere.lean) | Clocks when every place can be moved on by itself, as in general relativity. Nine. |
 | [Realclocks.lean](Realclocks.lean) | The main result with one pure state. Forty-one. |
 | [Peaked.lean](Peaked.lean) | How sharp a moment is. Ten. |

@@ -1,6 +1,6 @@
 import Unfolds
 
-/- **Clocks that run only nearly evenly, in a state that hardly changes.** In `Unfolds` the law turns each hand at exactly one rate, and it does nothing at all to the state of the whole. Real clocks gain and lose a little. This page allows both errors, `γ` for each. A history still comes out, and it follows the law up to an error that is computed. -/
+/- **Clocks that run only nearly evenly, in a state that hardly changes.** In `Unfolds` the law turns each hand at exactly one rate, and it does nothing at all to the state of the whole. Real clocks gain and lose a little. This page allows both errors: `ρ` for the state and `γ` for the hands. They are kept apart, because the state may change much more than the hands go wrong. A history still comes out, and it follows the law up to an error that is computed. -/
 namespace Loosely
 open scoped InnerProductSpace ComplexConjugate
 open Overall Histories OneTime Accord Instants Within Unfolds ContinuousLinearMap
@@ -9,15 +9,15 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] {ι : Type
 
 /-- **Real clocks in a state that hardly changes.** To the clocks that agree (`Agree`) a law is added.
 
-* `rest`: during the stretch `T` the law changes the state of the whole by at most `γ`, up to a phase.
+* `rest`: during the stretch `T` the law changes the state of the whole by at most `ρ`, up to a phase.
 * `ticks`: the law turns the hand of each clock at the rate `ω`, up to `γ`. This is asked only in the state `Φ` and in what up to `K - 1` readings of the clocks make of it. -/
-structure Loose (U : ℝ → V ≃ₗᵢ[ℂ] V) (b : ι → V →L[ℂ] V) (Φ : V) (K : ℕ) (T ω γ δ ε : ℝ) : Prop extends Agree b Φ K δ ε where
-  rest : ∀ s, 0 ≤ s → s < T → ∃ p : ℂ, ‖p‖ = 1 ∧ ‖U s Φ - p • Φ‖ ≤ γ
+structure Loose (U : ℝ → V ≃ₗᵢ[ℂ] V) (b : ι → V →L[ℂ] V) (Φ : V) (K : ℕ) (T ω ρ γ δ ε : ℝ) : Prop extends Agree b Φ K δ ε where
+  rest : ∀ s, 0 ≤ s → s < T → ∃ p : ℂ, ‖p‖ = 1 ∧ ‖U s Φ - p • Φ‖ ≤ ρ
   ticks : ∀ s, 0 ≤ s → s < T → ∀ i, ∀ l < K, ‖b i (U s ((mean b ^ l) Φ)) - turn (ω * s) • U s (b i ((mean b ^ l) Φ))‖ ≤ γ
   runs : ω ≠ 0
 
 /-- Clocks that run evenly in a state that does not change are a special case. -/
-theorem even {U : ℝ → V ≃ₗᵢ[ℂ] V} {b : ι → V →L[ℂ] V} {Φ : V} {K : ℕ} {ω δ ε : ℝ} (h : Crowd U b Φ K ω δ ε) (T : ℝ) : Loose U b Φ K T ω 0 δ ε where
+theorem even {U : ℝ → V ≃ₗᵢ[ℂ] V} {b : ι → V →L[ℂ] V} {Φ : V} {K : ℕ} {ω δ ε : ℝ} (h : Crowd U b Φ K ω δ ε) (T : ℝ) : Loose U b Φ K T ω 0 0 δ ε where
   toAgree := h.toAgree
   rest s _ _ := by
     obtain ⟨p, p1, hp⟩ := h.phase s
@@ -25,13 +25,16 @@ theorem even {U : ℝ → V ≃ₗᵢ[ℂ] V} {b : ι → V →L[ℂ] V} {Φ : V
   ticks s _ _ i l _ := by rw [h.ticks, sub_self, norm_zero]
   runs := h.runs
 
-variable {U : ℝ → V ≃ₗᵢ[ℂ] V} {b : ι → V →L[ℂ] V} {Φ : V} {K : ℕ} {T ω γ δ ε : ℝ}
+variable {U : ℝ → V ≃ₗᵢ[ℂ] V} {b : ι → V →L[ℂ] V} {Φ : V} {K : ℕ} {T ω ρ γ δ ε : ℝ}
 
-/-- How far the law can lead away from the moments, all in all: `√K (K + 1) γ / 2`. -/
-noncomputable def drift (K : ℕ) (γ : ℝ) : ℝ := √K * ((K + 1) * γ / 2)
+/-- How far the law can lead away from the moments, all in all: `√K (ρ + (K - 1) γ / 2)`. -/
+noncomputable def drift (K : ℕ) (ρ γ : ℝ) : ℝ := √K * (ρ + (K - 1) * γ / 2)
+
+/-- If both errors are the same, this is `√K (K + 1) γ / 2`. -/
+theorem drift_same (K : ℕ) (γ : ℝ) : drift K γ γ = √K * ((K + 1) * γ / 2) := by rw [drift]; ring
 
 section loose
-variable (h : Loose U b Φ K T ω γ δ ε)
+variable (h : Loose U b Φ K T ω ρ γ δ ε)
 include h
 
 omit [Fintype ι] h in
@@ -45,8 +48,8 @@ theorem Loose.mean_ticks [Nonempty ι] {s : ℝ} (s0 : 0 ≤ s) (sT : s < T) {l 
   rw [e, norm_smul, norm_inv, Complex.norm_natCast, inv_mul_le_iff₀ r0]
   exact (norm_sum_le_of_le _ fun i _ => h.ticks s s0 sT i l hl).trans_eq (by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul])
 
-/-- What the law does to the state after `l` readings. The errors add up one by one. -/
-theorem Loose.follow [Nonempty ι] {s : ℝ} (s0 : 0 ≤ s) (sT : s < T) {p : ℂ} (hp : ‖U s Φ - p • Φ‖ ≤ γ) : ∀ l < K, ‖U s ((mean b ^ l) Φ) - (p * conj (turn (ω * s)) ^ l) • (mean b ^ l) Φ‖ ≤ (l + 1) * γ := fun l => by
+/-- What the law does to the state after `l` readings. The error `γ` is added once for each reading. -/
+theorem Loose.follow [Nonempty ι] {s : ℝ} (s0 : 0 ≤ s) (sT : s < T) {p : ℂ} (hp : ‖U s Φ - p • Φ‖ ≤ ρ) : ∀ l < K, ‖U s ((mean b ^ l) Φ) - (p * conj (turn (ω * s)) ^ l) • (mean b ^ l) Φ‖ ≤ ρ + l * γ := fun l => by
   induction l with
   | zero => intro _; simpa using hp
   | succ l ih =>
@@ -68,8 +71,8 @@ theorem Loose.follow [Nonempty ι] {s : ℝ} (s0 : 0 ≤ s) (sT : s < T) {p : �
     push_cast
     linarith
 
-/-- **The law comes along**, up to `drift K γ`. -/
-theorem Loose.moves [Nonempty ι] (hK : K ≠ 0) {s : ℝ} (s0 : 0 ≤ s) (sT : s < T) : ∃ p : ℂ, ‖p‖ = 1 ∧ ∀ z : ℂ, ‖z‖ = 1 → ‖U s (ask (mean b) K z Φ) - p • ask (mean b) K (z * turn (ω * s)) Φ‖ ≤ drift K γ := by
+/-- **The law comes along**, up to `drift K ρ γ`. -/
+theorem Loose.moves [Nonempty ι] (hK : K ≠ 0) {s : ℝ} (s0 : 0 ≤ s) (sT : s < T) : ∃ p : ℂ, ‖p‖ = 1 ∧ ∀ z : ℂ, ‖z‖ = 1 → ‖U s (ask (mean b) K z Φ) - p • ask (mean b) K (z * turn (ω * s)) Φ‖ ≤ drift K ρ γ := by
   obtain ⟨p, p1, hp⟩ := h.rest s s0 sT
   have r0 : (0 : ℝ) < K := by exact_mod_cast Nat.pos_of_ne_zero hK
   have q0 : 0 < √(K : ℝ) := Real.sqrt_pos.mpr r0
@@ -81,26 +84,25 @@ theorem Loose.moves [Nonempty ι] (hK : K ≠ 0) {s : ℝ} (s0 : 0 ≤ s) (sT : 
     rw [smul_sub, smul_smul, smul_smul, map_mul, mul_pow]
     congr 2
     ring
-  have st : ∀ l ∈ Finset.range K, ‖conj z ^ l • (U s ((mean b ^ l) Φ) - (p * conj (turn (ω * s)) ^ l) • (mean b ^ l) Φ)‖ ≤ ((l : ℝ) + 1) * γ := fun l hl => by
+  have st : ∀ l ∈ Finset.range K, ‖conj z ^ l • (U s ((mean b ^ l) Φ) - (p * conj (turn (ω * s)) ^ l) • (mean b ^ l) Φ)‖ ≤ ρ + (l : ℝ) * γ := fun l hl => by
     rw [norm_smul, norm_pow, RCLike.norm_conj, hz, one_pow, one_mul]
     exact h.follow s0 sT hp l (Finset.mem_range.mp hl)
-  have c : ∑ l ∈ Finset.range K, (((l : ℕ) : ℝ) + 1) = K * (K + 1) / 2 := by
+  have c : ∑ l ∈ Finset.range K, (ρ + ((l : ℕ) : ℝ) * γ) = K * (ρ + (K - 1) * γ / 2) := by
     have := Finset.sum_range_id_mul_two K
     have c : ((∑ l ∈ Finset.range K, l : ℕ) : ℝ) * 2 = K * (K - 1) := by
       rw [← Nat.cast_ofNat, ← Nat.cast_mul, this, Nat.cast_mul, Nat.cast_sub (Nat.one_le_iff_ne_zero.mpr hK), Nat.cast_one]
     push_cast at c
-    rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]
-    linarith
+    rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul, ← Finset.sum_mul, eq_div_of_mul_eq two_ne_zero c]
+    ring
   rw [e, norm_smul, Complex.norm_real, norm_inv, Real.norm_of_nonneg q0.le, inv_mul_le_iff₀ q0]
   refine (norm_sum_le_of_le _ st).trans_eq ?_
-  rw [← Finset.sum_mul, c, drift, ← mul_assoc, Real.mul_self_sqrt r0.le]
-  ring
+  rw [c, drift, ← mul_assoc, Real.mul_self_sqrt r0.le]
 
 section circle
 variable [Fact (0 < T)]
 
 /-- All moments weigh nearly the same. -/
-theorem Loose.alike [Nonempty ι] (round : ∃ m : ℤ, ω * T = 2 * Real.pi * m) (hK : K ≠ 0) (x y : ℝ) : ‖ask (mean b) K (turn y) Φ‖ ≤ ‖ask (mean b) K (turn x) Φ‖ + drift K γ := by
+theorem Loose.alike [Nonempty ι] (round : ∃ m : ℤ, ω * T = 2 * Real.pi * m) (hK : K ≠ 0) (x y : ℝ) : ‖ask (mean b) K (turn y) Φ‖ ≤ ‖ask (mean b) K (turn x) Φ‖ + drift K ρ γ := by
   obtain ⟨m, hm⟩ := round
   have w := Anyhow.when_mem (((y - x) / ω : ℝ) : AddCircle T)
   obtain ⟨p, p1, hp⟩ := h.moves hK w.1 w.2
@@ -118,7 +120,7 @@ theorem Loose.alike [Nonempty ι] (round : ∃ m : ℤ, ω * T = 2 * Real.pi * m
   linarith
 
 /-- How much a moment weighs: nearly one. -/
-theorem Loose.weight [Nonempty ι] (round : ∃ m : ℤ, ω * T = 2 * Real.pi * m) (hK : K ≠ 0) (fits : (K - 1) * δ + ε ≤ 1) (x : ℝ) : |‖ask (mean b) K (turn x) Φ‖ - 1| ≤ (K - 1) * δ + ε + drift K γ := by
+theorem Loose.weight [Nonempty ι] (round : ∃ m : ℤ, ω * T = 2 * Real.pi * m) (hK : K ≠ 0) (fits : (K - 1) * δ + ε ≤ 1) (x : ℝ) : |‖ask (mean b) K (turn x) Φ‖ - 1| ≤ (K - 1) * δ + ε + drift K ρ γ := by
   have r0 : (0 : ℝ) < K := by exact_mod_cast Nat.pos_of_ne_zero hK
   have c0 : (K : ℂ) ≠ 0 := by exact_mod_cast hK
   haveI : NeZero K := ⟨hK⟩
@@ -172,23 +174,25 @@ omit h in
 /-- **The state at the time `t`**: what the state `Φ` becomes when the clocks are asked whether they show the time `t`, brought back to the length one. -/
 noncomputable def told (b : ι → V →L[ℂ] V) (Φ : V) (K : ℕ) (ω : ℝ) (t : ℝ) : V := ((‖ask (mean b) K (turn (ω * t)) Φ‖⁻¹ : ℝ) : ℂ) • ask (mean b) K (turn (ω * t)) Φ
 
-/-- **A history comes out, also with real clocks.** The clocks agree in the state `Φ` up to `δ`. The law turns their hands and leaves the whole unchanged, both up to `γ`. Let `K` be a number of moments with `f = (K - 1) δ + ε + √K (K + 1) γ ≤ 1 / 2`. Then the states `told b Φ K ω t`, made from `Φ` with the clocks alone, are a history:
+/-- **A history comes out, also with real clocks.** The clocks agree in the state `Φ` up to `δ`. The law leaves the whole unchanged up to `ρ`, and it turns the hands up to `γ`. Let `K` be a number of moments with `f = (K - 1) δ + ε + 2 drift K ρ γ ≤ 1 / 2`, where `drift K ρ γ = √K (ρ + (K - 1) γ / 2)`. Then the states `told b Φ K ω t`, made from `Φ` with the clocks alone, are a history:
 
-* **It has the law**: what the law makes in the time `s` of the state at the time `t` is the state at the time `t + s`, up to `2 √K (K + 1) γ` in length.
+* **It has the law**: what the law makes in the time `s` of the state at the time `t` is the state at the time `t + s`, up to `4 drift K ρ γ` in length.
 * **Every clock shows the time in it**, up to `2 (√K δ + 2 / √K)`.
 * **The state `Φ` is the even mixture of this history** for everything that leaves at least one clock alone, up to `4 f ‖B‖`. -/
-theorem Loose.history [Nonempty ι] (round : ∃ m : ℤ, ω * T = 2 * Real.pi * m) (hK : K ≠ 0) (fits : (K - 1) * δ + ε + √K * ((K + 1) * γ) ≤ 1 / 2) :
-    (∀ s t, 0 ≤ s → s < T → ∃ p : ℂ, ‖p‖ = 1 ∧ ‖U s (told b Φ K ω t) - p • told b Φ K ω (t + s)‖ ≤ 2 * (√K * ((K + 1) * γ))) ∧
+theorem Loose.history [Nonempty ι] (round : ∃ m : ℤ, ω * T = 2 * Real.pi * m) (hK : K ≠ 0) (fits : (K - 1) * δ + ε + 2 * drift K ρ γ ≤ 1 / 2) :
+    (∀ s t, 0 ≤ s → s < T → ∃ p : ℂ, ‖p‖ = 1 ∧ ‖U s (told b Φ K ω t) - p • told b Φ K ω (t + s)‖ ≤ 4 * drift K ρ γ) ∧
     (∀ i, Clock (fun _ => b i) (told b Φ K ω) T ω (2 * (√K * δ + 2 / √K))) ∧
-    ∀ (j : ι) (B : V →L[ℂ] V), B * b j = b j * B → ‖(given T (told b Φ K ω) 1 fun _ => B) - ⟪Φ, B Φ⟫_ℂ‖ ≤ 4 * ((K - 1) * δ + ε + √K * ((K + 1) * γ)) * ‖B‖ := by
-  have dr : √(K : ℝ) * ((K + 1) * γ) = 2 * drift K γ := by rw [drift]; ring
-  rw [dr] at fits ⊢
-  set d := drift K γ with hd
+    ∀ (j : ι) (B : V →L[ℂ] V), B * b j = b j * B → ‖(given T (told b Φ K ω) 1 fun _ => B) - ⟪Φ, B Φ⟫_ℂ‖ ≤ 4 * ((K - 1) * δ + ε + 2 * drift K ρ γ) * ‖B‖ := by
+  set d := drift K ρ γ with hd
   set η := (K - 1 : ℝ) * δ + ε with hη
-  have γ0 : 0 ≤ γ := by
+  have ρ0 : 0 ≤ ρ := by
     obtain ⟨p, _, hp⟩ := h.rest 0 le_rfl Fact.out
     exact (norm_nonneg _).trans hp
-  have d0 : 0 ≤ d := by rw [hd, drift]; positivity
+  have γ0 : 0 ≤ γ := (norm_nonneg _).trans (h.ticks 0 le_rfl Fact.out (Classical.arbitrary ι) 0 (Nat.pos_of_ne_zero hK))
+  have d0 : 0 ≤ d := by
+    have k1 : (0 : ℝ) ≤ K - 1 := sub_nonneg.mpr (by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hK)
+    rw [hd, drift]
+    positivity
   have η0 : 0 ≤ η := by
     have := h.pos'
     have := h.pos
@@ -281,11 +285,22 @@ theorem Loose.history [Nonempty ι] (round : ∃ m : ℤ, ω * T = 2 * Real.pi *
       nlinarith
     linarith
 
+omit h in
+/-- The same with one error `γ` for both. -/
+theorem Loose.history_same [Nonempty ι] (h : Loose U b Φ K T ω γ γ δ ε) (round : ∃ m : ℤ, ω * T = 2 * Real.pi * m) (hK : K ≠ 0) (fits : (K - 1) * δ + ε + √K * ((K + 1) * γ) ≤ 1 / 2) :
+    (∀ s t, 0 ≤ s → s < T → ∃ p : ℂ, ‖p‖ = 1 ∧ ‖U s (told b Φ K ω t) - p • told b Φ K ω (t + s)‖ ≤ 2 * (√K * ((K + 1) * γ))) ∧
+    (∀ i, Clock (fun _ => b i) (told b Φ K ω) T ω (2 * (√K * δ + 2 / √K))) ∧
+    ∀ (j : ι) (B : V →L[ℂ] V), B * b j = b j * B → ‖(given T (told b Φ K ω) 1 fun _ => B) - ⟪Φ, B Φ⟫_ℂ‖ ≤ 4 * ((K - 1) * δ + ε + √K * ((K + 1) * γ)) * ‖B‖ := by
+  have e : √(K : ℝ) * ((K + 1) * γ) = 2 * drift K γ γ := by rw [drift_same]; ring
+  rw [e, ← mul_assoc, show (2 : ℝ) * 2 = 4 by norm_num]
+  exact h.history round hK (by rwa [e] at fits)
+
 end circle
 
 end loose
 
 #print axioms even
+#print axioms drift_same
 #print axioms turn_back
 #print axioms Loose.mean_ticks
 #print axioms Loose.follow
@@ -293,4 +308,5 @@ end loose
 #print axioms Loose.alike
 #print axioms Loose.weight
 #print axioms Loose.history
+#print axioms Loose.history_same
 end Loosely

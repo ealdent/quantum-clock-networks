@@ -661,12 +661,15 @@ EXPECTED = {
     "holes/Remaining.lean": 17,
     "holes/Hawking.lean": 9,
     "ours/Unfolds.lean": 30,
-    "ours/Loosely.lean": 8,
+    "ours/Loosely.lean": 10,
     "ours/Somewhere.lean": 9,
     "ours/Matched.lean": 38,
     "ours/Happens.lean": 8,
     "light/Stored.lean": 23,
     "light/Waveclocks.lean": 27,
+    "ours/Meddled.lean": 24,
+    "light/Frequent.lean": 21,
+    "light/Overtones.lean": 12,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1227,11 +1230,14 @@ IMPORTS = {
     "holes/Hawking.lean": ("holes/Remaining.lean",),
     "ours/Within.lean": ("ours/Realclocks.lean",),
     "ours/Unfolds.lean": ("ours/Within.lean", "ours/Nochoice.lean", "ours/Partless.lean"),
-    "ours/Loosely.lean": ("ours/Unfolds.lean",),
     "ours/Somewhere.lean": ("ours/Unfolds.lean",),
     "ours/Happens.lean": ("ours/Unfolds.lean",),
     "ours/Matched.lean": ("ours/Unfolds.lean",),
     "light/Waveclocks.lean": ("ours/Matched.lean", "light/Stored.lean"),
+    "ours/Loosely.lean": ("ours/Unfolds.lean",),
+    "ours/Meddled.lean": ("ours/Matched.lean", "ours/Loosely.lean"),
+    "light/Frequent.lean": ("light/Waveclocks.lean", "ours/Evenhanded.lean"),
+    "light/Overtones.lean": ("light/Frequent.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -1246,7 +1252,7 @@ FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuil
           "forever/numerics.py", "late/check.py", "late/orders.py", "late/ties.py", "capped/numerics.py", "unlimited/numerics.py",
           "direct/numerics.py", "questions/check.py", "questions/interacting.py", "questions/numerics.py", "questions/routes.py",
           "polarized/numerics.py", "polarized/offaxis.py", "accord/numerics.py",
-          "direction/numerics.py", "holes/numerics.py", "ours/numerics.py", "ours/rarity.py",
+          "direction/numerics.py", "holes/numerics.py", "ours/numerics.py", "ours/rarity.py", "light/numerics.py",
           "holes/lifetimes.py")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 PACKAGES = "papers/cycle-obstruction/formal/.lake/packages"
