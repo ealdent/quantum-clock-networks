@@ -1,6 +1,6 @@
 # From a clock orbit to gravitational observables
 
-Research plan, started 29 December 2026 at `4268c9a`. Local, unreviewed work.
+Research plan, started 29 December 2026 at `4268c9a`. Local, unreviewed work. See the [31 December checkpoint](CHECKPOINT.md) for results and verification limits.
 
 ## What would count as success?
 
