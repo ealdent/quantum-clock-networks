@@ -658,6 +658,7 @@ EXPECTED = {
     "holes/Fuller.lean": 7,
     "holes/Lifelong.lean": 8,
     "holes/Remaining.lean": 17,
+    "holes/Hawking.lean": 9,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1215,6 +1216,7 @@ IMPORTS = {
     "holes/Fuller.lean": ("holes/Itself.lean",),
     "holes/Lifelong.lean": ("holes/Itself.lean", "holes/Leaving.lean", "holes/Outflow.lean"),
     "holes/Remaining.lean": ("holes/Itself.lean",),
+    "holes/Hawking.lean": ("holes/Remaining.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

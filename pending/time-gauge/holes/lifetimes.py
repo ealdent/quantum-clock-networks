@@ -1,9 +1,9 @@
-"""An evaporating black hole as a clock: numbers for Remaining.lean.
+"""An evaporating black hole as a clock: numbers for Remaining.lean and Hawking.lean.
 
 1. The hole of `Remaining.hole`: N quanta, each makes the hole smaller and hotter. The chances are computed
    by solving the equation in `Remaining.Chances`, and the scatter and the error of the hand are compared
    with the bounds `Life.scatter` and `hole`.
-2. A hole whose quanta have random energies (a simulation, not covered by the numbers in `hole`).
+2. A hole whose quanta have random energies, simulated and compared with `Hawking.Hole.scatter`.
 3. A black hole with the mass of the sun.
 Plain Python, a few seconds.
 """
@@ -51,6 +51,7 @@ for N in (100, 300):
         assert hand <= 8 / math.sqrt(N)
         print(f"   {N:4d}  {t:5.3f}  {scatter:.2e}  {bound:.2e}      {hand:.3f}            {8 / math.sqrt(N):.3f}")
 
+Y = 4.0  # mean square of the energy of a quantum divided by the mean, in units of the temperature
 print("2. Random energies: a quantum has the temperature times a random number of mean 3 (simulation)")
 for S, holes in ((300, 300), (3000, 100)):
     E0 = math.sqrt(S / (4 * math.pi))
@@ -70,7 +71,10 @@ for S, holes in ((300, 300), (3000, 100)):
             E -= heat * random.gammavariate(3, 1)
     for m, xs in zip(marks, seen):
         miss = math.sqrt(sum((1 - x - m) ** 2 for x in xs) / len(xs))
-        print(f"   entropy {S:5d}, time {m:4.2f}: typical error {miss:.4f} of the life, that is {miss * math.sqrt(S):.1f}/sqrt(S)")
+        end = math.sqrt(3 / S) ** 3  # the reading stops at the entropy 3
+        bound = math.sqrt(9 * Y / (2 * S) + 2 * end)
+        assert miss <= bound
+        print(f"   entropy {S:5d}, time {m:4.2f}: typical error {miss:.4f} of the life, that is {miss * math.sqrt(S):.1f}/sqrt(S), bound {bound:.4f}")
 
 print("3. A black hole with the mass of the sun")
 G, c, hbar, kB, M, year = 6.674e-11, 2.998e8, 1.0546e-34, 1.381e-23, 1.989e30, 3.156e7
@@ -79,4 +83,5 @@ life = 5120 * math.pi * G ** 2 * M ** 3 / (hbar * c ** 4) / year
 N = S / 4
 print(f"   entropy {S:.1e}, life about {life:.0e} years, about {N:.0e} quanta if each takes 4 units of entropy")
 print(f"   error of the hand at most {8 / math.sqrt(N):.0e}, moments up to {math.sqrt(N) / 8:.0e}")
-print(f"   the same as a time: about {8 / math.sqrt(N) / TAU * life:.0e} years")
+print(f"   with random energies like the light of a black body: at most {TAU * math.sqrt(9 * 3.83 / (2 * S)):.0e}")
+print(f"   the first bound as a time: about {8 / math.sqrt(N) / TAU * life:.0e} years")
