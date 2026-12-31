@@ -240,7 +240,7 @@ omit [Countable κ] in
 theorem moved_up (h : Stage R Gu Gl p A D B g C a e ω) (x y : ℝ) : beside (κ := κ) p (moved Gu Gl k l c n₀ M K x y) = ((√2 : ℝ) : ℂ)⁻¹ • ((x : ℂ) • burst Gu k n₀ M K + ((-y : ℝ) : ℂ) • burst Gu k (n₀ + Finsupp.single c 1) M K) := by
   rw [moved, sharing, sharing, map_smul, map_add, map_add, map_add, map_smul, map_smul, map_smul, map_smul, on_burst h.on, on_burst h.on, no_burst h.off, no_burst h.off, smul_zero, smul_zero, add_zero, add_zero]
 
-/-- **The level of the atom is tied to the wave `c`.** The tie is `x y / 2`. -/
+/-- **The level of the atom is tied to the wave `c`.** The tie is `-(x y) / 2`. -/
 theorem moved_joined (h : Stage R Gu Gl p A D B g C a e ω) (ck : c ≠ k) (x y : ℝ) (M : ℕ) (K0 : K ≠ 0) : ⟪moved Gu Gl k l c n₀ M K x y, adjoint (hand (W := W) c) (beside (κ := κ) p (moved Gu Gl k l c n₀ M K x y))⟫_ℂ = ((-(x * y) / 2 : ℝ) : ℂ) := by
   have q : conj (((√2 : ℝ) : ℂ)⁻¹) * ((√2 : ℝ) : ℂ)⁻¹ = 1 / 2 := by
     rw [map_inv₀, Complex.conj_ofReal, ← mul_inv, ← Complex.ofReal_mul, Real.mul_self_sqrt zero_le_two, Complex.ofReal_ofNat, one_div]

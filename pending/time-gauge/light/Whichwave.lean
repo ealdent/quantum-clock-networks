@@ -119,7 +119,7 @@ theorem together {L : ℕ} (L0 : L ≠ 0) (k' : κ) (A : W →L[ℂ] W) (v : Fie
   simp only [mean, found]
   exact h
 
-/-- In each history the wave `k'` points in one direction, up to `2 / L`, and it turns evenly for ever. -/
+/-- In each history the wave `k'` points in one direction, up to `2 / L`, and it turns evenly for ever. A history has the length `1 / √L` here, so compared with this length the error is `2 / √L`. -/
 theorem goes_on {L : ℕ} (L0 : L ≠ 0) (f : κ → ℝ) (R : ℝ → W ≃ₗᵢ[ℂ] W) (k' : κ) {z : ℂ} (hz : ‖z‖ = 1) (t : ℝ) (v : Field κ W) :
     ‖hand k' (law f R t (found k' L z v)) - (conj z * turn (-f k' * t)) • law f R t (found k' L z v)‖ ≤ 2 / L * ‖v‖ := by
   have g : hand k' (law f R t (found k' L z v)) - (conj z * turn (-f k' * t)) • law f R t (found k' L z v) = turn (-f k' * t) • law f R t (hand k' (found k' L z v) - conj z • found k' L z v) := by

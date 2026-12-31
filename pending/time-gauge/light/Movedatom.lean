@@ -31,7 +31,7 @@ structure Stirs {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [Co
   size : ∀ t, 0 ≤ t → t ≤ T → ∑ j, |shown S (U t (χ j)) - shown D (U t (χ j)) * (1 + (w j k * turn (-2 * t)).re)| ≤ ε * E
   /-- In each history the size swings nearly as far as it can. -/
   full : ∀ t, 0 ≤ t → t ≤ T → ∑ j, √(shown D (U t (χ j)) ^ 2 - reach A (U t (χ j)) ^ 2) ≤ ε * E
-  /-- The chance to find the atom up is tied to the wave `c`: it is large where the wave has the position `-1` and small where it has the position `1`, at every time. -/
+  /-- The chance to find the atom up is tied to the wave `c`: for positive `b` it is large where the wave has the position `-1` and small where it has the position `1`, and for negative `b` the other way round, at every time. -/
   level : ∀ t, 0 ≤ t → t ≤ T → |∑ j, (w j c * turn (-f c * t)).re * shown p (U t (χ j)) + b / 2| ≤ ε
   /-- **The atom goes up and down.** From the time zero to the time `t` the chance to find it up changes by at least `|b sin (f c t / 2)|`, added up over the histories. The chances of the histories are contained in `shown`. -/
   moves : ∀ t, 0 ≤ t → t ≤ T → |b| * |Real.sin (f c * t / 2)| - ε ≤ ∑ j, |shown p (U t (χ j)) - shown p (U 0 (χ j))|
@@ -210,6 +210,41 @@ theorem light_moves [DecidableEq κ] {T ε : ℝ} (a : ℝ) (T0 : 0 ≤ T) (e0 :
   refine (stirred_happens (κ := κ) a T0 e0).imp fun K h => h.imp fun N₀ h => ⟨h.1, fun f {k l c} kl cl ck two N big n₀ M e θ strong fits => ?_⟩
   exact (law_exists (beats_cont e _) (beats_group e _) f (only_l (takes a) l) N {k, l, c}).imp fun U hU => ⟨hU.1, hU.2, stirred_rests kl cl ck two hU.1 strong fits h.1, h.2 f kl cl ck two N big n₀ M e θ strong fits U hU.1, left_alone f l c e θ⟩
 
+omit [Countable κ] in
+/-- **How much the atom moves.** The number in `light_moves` is the strength of the interaction divided by the frequency of the wave `c`. -/
+theorem by_strength {F θ g : ℝ} (F0 : 0 < F) (strong : F * Real.sin (2 * θ) = 2 * g) : |Real.sin (2 * θ) / 2| = |g| / F := by
+  have h : Real.sin (2 * θ) / 2 = g / F := by field_simp; linarith
+  rw [h, abs_div, abs_of_pos F0]
+
+omit [Countable κ] in
+/-- Numbers that fit together. The waves `k`, `l`, `c` have the frequencies 2, 7 and 2, the strength is 1, and the size starts at its lowest level. -/
+theorem numbers_fit [DecidableEq κ] {k l c : κ} (kl : k ≠ l) (cl : c ≠ l) (N₀ : ℕ) : ∃ (f : κ → ℝ) (n₀ : κ →₀ ℕ) (e : ℝ), f k = 2 ∧ f c = 2 ∧
+    f c * Real.sin (2 * (Real.pi / 4)) = 2 * (1 * root (N₀ + 1) (n₀ l + 1)) ∧ energy f n₀ + e + f l + f c * Real.cos (Real.pi / 4) ^ 2 = 2 * ((0 : ℕ) : ℝ) := by
+  have s2 : Real.sin (2 * (Real.pi / 4)) = 1 := by rw [show 2 * (Real.pi / 4) = Real.pi / 2 by ring, Real.sin_pi_div_two]
+  have full : root (N₀ + 1) (N₀ + 1) = 1 := by
+    have h : ((N₀ : ℝ) + 1) ≠ 0 := by positivity
+    simp [root, div_self h]
+  obtain ⟨f, fk, fc⟩ : ∃ f : κ → ℝ, f k = 2 ∧ f c = 2 := ⟨fun i => if i = l then 7 else 2, by simp [kl], by simp [cl]⟩
+  obtain ⟨n₀, nl⟩ : ∃ n₀ : κ →₀ ℕ, n₀ l + 1 = N₀ + 1 := ⟨Finsupp.single l N₀, by simp⟩
+  refine ⟨f, n₀, -(energy f n₀ + f l + f c * Real.cos (Real.pi / 4) ^ 2), fk, fc, ?_, ?_⟩
+  · rw [fc, s2, nl, full]; norm_num
+  · push_cast; ring
+
+/-- The same with another name for the number `b`. -/
+theorem renamed [DecidableEq κ] {Q : Type} [NormedAddCommGroup Q] [InnerProductSpace ℂ Q] [CompleteSpace Q] {f : κ → ℝ} {k l c : κ} {P : ℝ → Q ≃ₗᵢ[ℂ] Q} {r g : Q →L[ℂ] Q} {ρ : κ → ℝ} {C : ℕ} {U : ℝ → Field κ (Field Unit Q) ≃ₗᵢ[ℂ] Field κ (Field Unit Q)} {Φ : Field κ (Field Unit Q)} {T E b b' ε : ℝ} (e : b = b') (h : Happens f k l c P r g ρ C U Φ T E b ε) : Happens f k l c P r g ρ C U Φ T E b' ε := e ▸ h
+
+/-- **There is such a universe.** With the numbers of `numbers_fit` all conditions of `light_moves` are met. The law exists, the state has the length one and never changes, and in its histories the size swings, the light goes on, and the chance to find the atom up changes by at least `|sin t| / 2` from the time zero to the time `t`, up to `ε`. -/
+theorem one_universe [DecidableEq κ] {k l c : κ} (kl : k ≠ l) (cl : c ≠ l) (ck : c ≠ k) {T ε : ℝ} (T0 : 0 ≤ T) (e0 : 0 < ε) :
+    ∃ (K : ℕ) (f : κ → ℝ) (N : κ → ℕ) (n₀ : κ →₀ ℕ) (e : ℝ), f k = 2 ∧ f c = 2 ∧ ∃ U : ℝ → Field κ (Field Unit Two) ≃ₗᵢ[ℂ] Field κ (Field Unit Two),
+      Evolves (idle f l c e (Real.pi / 4)) U (fun _ => glow (does (only_l (takes 1) l)) N {k, l, c}) ∧ (∀ s t v, U (s + t) v = U s (U t v)) ∧
+      ‖stirred k l c n₀ 0 K (Real.pi / 4)‖ = 1 ∧ (∀ t, U t (stirred k l c n₀ 0 K (Real.pi / 4)) = stirred k l c n₀ 0 K (Real.pi / 4)) ∧
+      Happens f k l c (beats e (f l + f c * Real.cos (2 * (Real.pi / 4)))) upper (takes 1) (fun i => root (N i) (n₀ i)) (0 + K) U (stirred k l c n₀ 0 K (Real.pi / 4)) T (2 * (0 : ℕ) + K + 1 / 2) (1 / 2) ε := by
+  refine Exists.elim (light_moves (κ := κ) (T := T) (ε := ε) 1 T0 e0) fun K h => Exists.elim h fun N₀ h => ?_
+  refine Exists.elim (numbers_fit kl cl N₀) fun f p => Exists.elim p fun n₀ p => Exists.elim p fun e p => ?_
+  have h := h.2 f kl cl ck p.1 (fun _ => N₀ + 1) (fun _ => Nat.le_succ _) n₀ 0 e (Real.pi / 4) p.2.2.1 p.2.2.2
+  have b : Real.sin (2 * (Real.pi / 4)) / 2 = 1 / 2 := by rw [show 2 * (Real.pi / 4) = Real.pi / 2 by ring, Real.sin_pi_div_two]
+  exact ⟨K, f, fun _ => N₀ + 1, n₀, e, p.1, p.2.1, h.imp fun U h => ⟨h.1, h.2.1, h.2.2.1.1, h.2.2.1.2.1, renamed b h.2.2.2.1⟩⟩
+
 end lives
 
 #print axioms level_goes
@@ -224,4 +259,8 @@ end lives
 #print axioms stirred_rests
 #print axioms stirred_happens
 #print axioms light_moves
+#print axioms by_strength
+#print axioms numbers_fit
+#print axioms renamed
+#print axioms one_universe
 end Movedatom
