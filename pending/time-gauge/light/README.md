@@ -248,6 +248,17 @@ There is no time in the solution. The number $t$ only says which classical light
 
 **When this says something.** The rest is what single quanta do, also in empty light: they shift levels and make atoms radiate. If the light is strong, the classical force is much larger than $g$. Its mean square is that of the true interaction in the whole state, and the two roots differ by at most $g$ (`force`). So for times that are short against $1/g$ and long against one over the force, very much happens and the error is small. In light in which most waves have less than one quantum, such as the visible light of a lamp, the force is not larger than $g$. There the theorem holds, but it says little.
 
+The script checks this for an atom with two levels and one wave, with the full interaction. The state has one exact energy and 2,501 quanta on average. The atom has the frequency 1.7 in units of the wave. A single quantum acts with $g=0.02$, and the whole wave with a force up to 2. The history starts at the crest of the wave.
+
+| Part of a round of the wave | Chance for "up" in the whole state | In the history | By Schrödinger's equation | Mean square of the error | Bound $(g\,t)^2$ |
+|---|---|---|---|---|---|
+| 0 | 0.446 | 0.025 | 0.025 | 0 | 0 |
+| 1/12 | 0.446 | 0.562 | 0.562 | 0.0001 | 0.0001 |
+| 1/6 | 0.446 | 0.581 | 0.580 | 0.0003 | 0.0004 |
+| 1/4 | 0.446 | 0.364 | 0.364 | 0.0006 | 0.0010 |
+| 1/2 | 0.446 | 0.025 | 0.025 | 0.0009 | 0.0039 |
+| 1 | 0.446 | 0.025 | 0.025 | 0.0030 | 0.0158 |
+
 **What this does not do.** Coherent states of different classical light are not exclusive answers. This question to the light gives a small additional noise, as large as that of empty light. If the matter consists of several bodies, $\psi(z)$ is a state of all of them together, and a single body need not have a state of its own. And it is not proved here that there are solutions with strong light without a largest number of quanta.
 
 The way itself is known. Braun, Strunz and Briggs found Schrödinger's equation of an atom with a classical field in this way in 2004, out of the equation without time for atom and light, in the limit of many quanta. The same representation of the surroundings is used for open quantum systems. Added here are the bound that holds for every solution at once and for any number of waves, and the proof in Lean.

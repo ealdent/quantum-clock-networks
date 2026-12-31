@@ -751,3 +751,89 @@ for piece in range(PIECES + 1):
     seen_2, by = ups(v), [alone_(k, True, t) for k in KINDS]
     print(f"      {piece}/{PIECES}                  {seen_2[0]:.3f}           {by[0]:.3f}                 {seen_2[1]:.3f}            {by[1]:.3f}")
     assert all(abs(a - b) < .05 for a, b in zip(seen_2, by))
+
+print()
+print("16. One atom and one wave with the full interaction, without a largest number of quanta. The wave is asked for amplitude and phase (Lighttime.light_time)")
+W_, G_, MEAN_, HALF_ = 1.7, 0.02, 2500, 300    # the frequency of the atom (the wave has 1), the strength of a single quantum, and the numbers of quanta that are kept in the sum
+NUMBERS = range(MEAN_ - HALF_, MEAN_ + HALF_ + 1)    # the interaction changes the level and the number of quanta by one, so the level is fixed by the number: up if it is odd
+DIAGONAL = [n - MEAN_ + W_ * (n % 2) for n in NUMBERS]
+BESIDE = [G_ * math.sqrt(n + 1) for n in NUMBERS]
+
+
+def lower(e):    # how many exact energies lie below e
+    found_, q = 0, 1.
+    for i, d in enumerate(DIAGONAL):
+        q = d - e - (BESIDE[i - 1] ** 2 / q if i else 0)
+        found_ += q < 0
+    return found_
+def solved(e, y):    # x with (energy of everything - e) x = y
+    y, rows, n = y[:], [], len(y)
+    row = [DIAGONAL[0] - e, BESIDE[0], 0.]
+    for i in range(n - 1):
+        below_ = [BESIDE[i], DIAGONAL[i + 1] - e, BESIDE[i + 1] if i < n - 2 else 0.]
+        if abs(below_[0]) > abs(row[0]):
+            row, below_, y[i], y[i + 1] = below_, row, y[i + 1], y[i]
+        r = below_[0] / row[0]
+        rows.append(row); y[i + 1] -= r * y[i]; row = [below_[1] - r * row[1], below_[2] - r * row[2], 0.]
+    rows.append(row); x = [0.] * (n + 2)
+    for i in reversed(range(n)):
+        x[i] = (y[i] - rows[i][1] * x[i + 1] - rows[i][2] * x[i + 2]) / (rows[i][0] or 1e-14)
+    return x[:n]
+
+
+low_, high_, which = -9., 9., lower(.3)
+for _ in range(60):    # the first exact energy above 0.3
+    middle_ = (low_ + high_) / 2
+    low_, high_ = (low_, middle_) if lower(middle_) > which else (middle_, high_)
+exact_, calm = (low_ + high_) / 2, [math.sin(1.3 * i + .4) for i in range(len(DIAGONAL))]
+for _ in range(3):
+    calm = solved(exact_, calm); size_ = math.sqrt(math.fsum(x * x for x in calm)); calm = [x / size_ for x in calm]
+assert max(abs((DIAGONAL[i] - exact_) * calm[i] + BESIDE[i - 1] * calm[i - 1] + BESIDE[i] * calm[i + 1]) for i in range(1, len(calm) - 1)) < 1e-12 and max(abs(calm[0]), abs(calm[-1])) < 1e-12
+kept_ = [(n, x) for n, x in zip(NUMBERS, calm) if abs(x) > 1e-9]
+
+
+def belongs(z):    # the state of the atom that belongs to the classical wave z
+    out, log_ = [0j, 0j], cmath.log(z.conjugate())
+    for n, x in kept_:
+        out[n % 2] += x * cmath.exp(n * log_ - abs(z) ** 2 / 2 - math.lgamma(n + 1) / 2)
+    return out
+def by_equation(q, z, rounds_, steps):    # Schroedinger's equation of the atom in the classical wave that starts at z, after each part of a round
+    def rate(q, s):
+        force_ = 2 * G_ * (z * cmath.exp(-1j * s)).real
+        return [-1j * force_ * q[1], -1j * (force_ * q[0] + W_ * q[1])]
+    out, h_ = [q], 2 * math.pi / rounds_ / steps
+    for i in range(rounds_ * steps):
+        s = i * h_
+        k1 = rate(q, s); k2 = rate([a + h_ / 2 * b for a, b in zip(q, k1)], s + h_ / 2); k3 = rate([a + h_ / 2 * b for a, b in zip(q, k2)], s + h_ / 2); k4 = rate([a + h_ * b for a, b in zip(q, k3)], s + h_)
+        q = [a + h_ / 6 * (b + 2 * c + 2 * d + e) for a, b, c, d, e in zip(q, k1, k2, k3, k4)]
+        if (i + 1) % steps == 0:
+            out.append(q)
+    return out
+def share_up(q):
+    return abs(q[1]) ** 2 / (abs(q[0]) ** 2 + abs(q[1]) ** 2)
+
+
+quanta_, up_ = math.fsum(n * x * x for n, x in kept_), math.fsum(x * x for n, x in kept_ if n % 2)
+ROUND, STEP = 12, .3
+whole_, together_, wrong_ = 0., [0.] * (ROUND + 1), [0.] * (ROUND + 1)
+for i in range(24):    # the mean over all classical waves, by radius and angle
+    radius_ = math.sqrt(quanta_) + (i - 11.5) * STEP
+    ring = [belongs(radius_ * cmath.exp(2j * math.pi * a / ROUND)) for a in range(ROUND)]
+    share_ = 2 * radius_ * STEP / ROUND
+    for a in range(ROUND):
+        path_ = by_equation(ring[a], radius_ * cmath.exp(2j * math.pi * a / ROUND), ROUND, 20)
+        whole_ += share_ * math.fsum(abs(c) ** 2 for c in ring[a])
+        for j in range(ROUND + 1):    # after j parts of a round the wave has moved on by the angle 2 pi j / ROUND
+            there_, turn_ = ring[(a - j) % ROUND], cmath.exp(-1j * (exact_ + MEAN_) * 2 * math.pi * j / ROUND)
+            together_[j] += share_ * abs(there_[1]) ** 2
+            wrong_[j] += share_ * math.fsum(abs(turn_ * c - d) ** 2 for c, d in zip(there_, path_[j]))
+assert abs(whole_ - 1) < 1e-6 and max(abs(x - up_) for x in together_) < 1e-4
+print(f"    The state has one exact energy and {quanta_:.0f} quanta on average. A single quantum acts with the strength g = {G_}, all of them with up to {2 * G_ * math.sqrt(quanta_):.2f}.")
+print(f"    The chance for \"up\" is {up_:.3f} in the state, at every time. The history starts at the crest of a wave with the mean number of quanta.")
+print("    part of a round   up in the history   by Schroedinger's equation   up in all histories together   mean square of the error   bound (g t)^2")
+crest = complex(math.sqrt(quanta_)); path_ = by_equation(belongs(crest), crest, ROUND, 40)
+for j in range(ROUND + 1):
+    time_ = 2 * math.pi * j / ROUND
+    here_ = share_up(belongs(crest * cmath.exp(-1j * time_)))
+    print(f"      {j:2d}/{ROUND}               {here_:.3f}               {share_up(path_[j]):.3f}                        {together_[j]:.3f}                          {wrong_[j]:.5f}                    {(G_ * time_) ** 2:.5f}")
+    assert wrong_[j] <= (G_ * time_) ** 2 + 1e-9 and abs(here_ - share_up(path_[j])) < .01
