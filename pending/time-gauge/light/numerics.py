@@ -651,3 +651,103 @@ for pairs in (1, 10, 100, 1000):
     seen_.append(sum(movable(pairs) for _ in range(5)) / 5)
     print(f"    {2 * pairs:8d}                             {seen_[-1]:.3f}")
 assert abs(seen_[0] - 1) < 1e-9 and seen_[0] > seen_[1] > seen_[2] > seen_[3] and seen_[3] < .2
+
+# Two different atoms and one wave with the full interaction, in a state with one exact energy (Commontime.one_time). The atoms do not act on each other.
+print("15. Two different atoms and one wave with the full interaction, in a state with one exact energy")
+KINDS, QUANTA, WIDTH, WINDOW = ((0.7, 0.3), (1.6, 0.25)), 10 ** 6, 70, 60    # the distance of the levels and the strength of each atom; the wave has the frequency 1
+LEVELS = [(x, y) for x in (0, 1) for y in (0, 1)]    # is the first atom up, is the second atom up
+SPOTS = 2 * WIDTH + 1
+def grow(m):    # the strength with which one quantum more is taken or given
+    return math.sqrt((QUANTA + m - WIDTH + 1) / QUANTA)
+def flips(s):    # the levels of both atoms after one of them has changed, with the strength
+    return [(s ^ 2, KINDS[0][1]), (s ^ 1, KINDS[1][1])]
+def factors(e):    # the energy of everything minus e, in the form L D L^T with a narrow band
+    size, band = 4 * SPOTS, 6
+    d, low = [0.0] * size, [[0.0] * band for _ in range(size)]    # low[i][k] joins i with i - 1 - k
+    for i in range(size):
+        m, s = divmod(i, 4)
+        row = [0.0] * band
+        if m:
+            for r, c in flips(s):
+                row[i - 4 * (m - 1) - r - 1] = c * grow(m - 1)
+        diagonal = m - WIDTH + sum(k[0] for k, up in zip(KINDS, LEVELS[s]) if up) - e
+        for k in range(band - 1, -1, -1):
+            j = i - 1 - k
+            if j < 0:
+                continue
+            for q in range(k + 1, band):
+                if i - 1 - q >= 0 and q - k - 1 < band:
+                    row[k] -= low[i][q] * d[i - 1 - q] * low[j][q - k - 1]
+            low[i][k] = row[k] / d[j]
+            diagonal -= low[i][k] ** 2 * d[j]
+        d[i] = diagonal or 1e-300
+    return d, low
+def both_calm():    # the state with the lowest exact energy above zero
+    count_ = lambda e: sum(x < 0 for x in factors(e)[0])
+    low_, top_, k = 0.0, 4.0, count_(0.0)
+    while top_ - low_ > 1e-11:
+        mid = (low_ + top_) / 2
+        low_, top_ = (low_, mid) if count_(mid) > k else (mid, top_)
+    d, low = factors(top_ + 1e-10)
+    v = [1.0 + 0.001 * i for i in range(4 * SPOTS)]
+    for _ in range(4):
+        for i in range(len(v)):
+            v[i] -= sum(low[i][k] * v[i - 1 - k] for k in range(6) if i - 1 - k >= 0)
+        v = [x / y for x, y in zip(v, d)]
+        for i in range(len(v) - 1, -1, -1):
+            for k in range(6):
+                if i - 1 - k >= 0:
+                    v[i - 1 - k] -= low[i][k] * v[i]
+        norm_ = math.sqrt(math.fsum(x * x for x in v))
+        v = [x / norm_ for x in v]
+    return top_, v
+def shoves(v, t):    # the law without the energies of wave and atoms, which only turn the numbers (they are in the angles)
+    out = [0j] * len(v)
+    for m in range(SPOTS - 1):
+        g_ = grow(m)
+        for s in range(4):
+            for r, c in flips(s):    # from the pattern (m, s) to (m + 1, r) and back
+                change_ = 1 + sum(k[0] * (b - a) for k, a, b in zip(KINDS, LEVELS[s], LEVELS[r]))
+                z = c * g_ * cmath.exp(1j * change_ * t)
+                out[4 * m + 4 + r] += -1j * z * v[4 * m + s]
+                out[4 * m + s] += -1j * z.conjugate() * v[4 * m + 4 + r]
+    return out
+def alone_(kind, up, t, steps=400):    # one atom under Schrödinger's equation with the classical wave 2 a cos t
+    w, a = kind
+    q, h_ = ([0j, 1 + 0j] if up else [1 + 0j, 0j]), t / steps
+    def rate(q, s):
+        x = 2 * a * math.cos(s)
+        return [-1j * x * q[1], -1j * (x * q[0] + w * q[1])]
+    for i in range(steps):
+        s = i * h_
+        k1 = rate(q, s); k2 = rate([a_ + h_ / 2 * b for a_, b in zip(q, k1)], s + h_ / 2); k3 = rate([a_ + h_ / 2 * b for a_, b in zip(q, k2)], s + h_ / 2); k4 = rate([a_ + h_ * b for a_, b in zip(q, k3)], s + h_)
+        q = [a_ + h_ / 6 * (b + 2 * c + 2 * d + e) for a_, b, c, d, e in zip(q, k1, k2, k3, k4)]
+    return abs(q[1]) ** 2
+def ups(v):    # the chance for "up" of each atom
+    whole_ = math.fsum(abs(x) ** 2 for x in v)
+    return [math.fsum(abs(x) ** 2 for i, x in enumerate(v) if LEVELS[i % 4][b]) / whole_ for b in (0, 1)]
+energy_2, calm_ = both_calm()
+rest_2 = ups(calm_)
+print("    chance for \"up\" in the whole state, at every time:  first atom %.3f, second atom %.3f" % tuple(rest_2))
+v = [0j] * len(calm_)
+for i, x in enumerate(calm_):    # the wave gets the position 1, and the atoms are asked for their levels: both are up
+    for r in range(WINDOW):
+        j = i + 4 * (r - WINDOW // 2)
+        if i % 4 == 3 and 0 <= j < len(v):
+            v[j] += x / math.sqrt(WINDOW)
+norm_ = math.sqrt(math.fsum(abs(x) ** 2 for x in v))
+v = [x / norm_ for x in v]
+print("    One history: the wave starts at the position 1, and both atoms start up. Each atom is compared with its own equation in the classical wave.")
+print("    rounds of the wave   first atom up   by its own equation   second atom up   by its own equation")
+PIECES, FINE = 8, 16
+for piece in range(PIECES + 1):
+    t = 2 * math.pi * piece / PIECES
+    if piece:
+        h_ = 2 * math.pi / PIECES / FINE
+        for i in range(FINE):
+            s = t - 2 * math.pi / PIECES + i * h_
+            k1 = shoves(v, s); k2 = shoves([a + h_ / 2 * b for a, b in zip(v, k1)], s + h_ / 2); k3 = shoves([a + h_ / 2 * b for a, b in zip(v, k2)], s + h_ / 2); k4 = shoves([a + h_ * b for a, b in zip(v, k3)], s + h_)
+            v = [a + h_ / 6 * (b + 2 * c + 2 * d + e) for a, b, c, d, e in zip(v, k1, k2, k3, k4)]
+    seen_2, by = ups(v), [alone_(k, True, t) for k in KINDS]
+    print(f"      {piece}/{PIECES}                  {seen_2[0]:.3f}           {by[0]:.3f}                 {seen_2[1]:.3f}            {by[1]:.3f}")
+    assert all(abs(a - b) < .05 for a, b in zip(seen_2, by))
