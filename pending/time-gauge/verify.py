@@ -725,6 +725,7 @@ EXPECTED = {
     "light/Ownstate.lean": 3,
     "light/Samepitch.lean": 9,
     "light/Pushed.lean": 10,
+    "light/Nothingacts.lean": 10,
     "light/Everystate.lean": 8,
     "light/Everylevel.lean": 2,
     "light/Evenpair.lean": 33,
@@ -741,7 +742,6 @@ EXPECTED = {
     "light/Owndivided.lean": 2,
     "light/Ownfiner.lean": 10,
     "light/Notstill.lean": 11,
-    "light/Nothingacts.lean": 10,
     "light/Tieduniverse.lean": 9,
 }
 # Files that import others here. Each is compiled after the files it lists.
