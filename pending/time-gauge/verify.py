@@ -787,6 +787,17 @@ EXPECTED = {
     "light/Coursetime.lean": 4,
     "light/Lighttime.lean": 6,
     "light/Sizeacts.lean": 3,
+    "light/Manylevels.lean": 28,
+    "light/Leastlevels.lean": 6,
+    "light/Levelrates.lean": 5,
+    "light/Nearlevels.lean": 11,
+    "light/Nostate.lean": 11,
+    "light/Boxatom.lean": 13,
+    "light/Levelmoves.lean": 4,
+    "light/Askedlevels.lean": 18,
+    "light/Askedbodies.lean": 2,
+    "light/Levelstime.lean": 5,
+    "light/Outside.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1469,6 +1480,17 @@ IMPORTS = {
     "light/Powers.lean": ("polarized/Portrait.lean",),
     "light/Lightclock.lean": ("light/Asklight.lean", "light/Courses.lean"),
     "light/Sizeacts.lean": ("light/Lighttime.lean",),
+    "light/Manylevels.lean": ("light/Commontime.lean",),
+    "light/Leastlevels.lean": ("light/Manylevels.lean",),
+    "light/Levelrates.lean": ("light/Leastlevels.lean",),
+    "light/Nearlevels.lean": ("light/Levelrates.lean",),
+    "light/Nostate.lean": ("light/Nearlevels.lean",),
+    "light/Boxatom.lean": ("light/Nostate.lean",),
+    "light/Levelmoves.lean": ("light/Nostate.lean",),
+    "light/Askedlevels.lean": ("light/Levelmoves.lean",),
+    "light/Askedbodies.lean": ("light/Askedlevels.lean", "light/Askeach.lean"),
+    "light/Levelstime.lean": ("light/Askedbodies.lean", "light/Commontime.lean"),
+    "light/Outside.lean": ("light/Askedlevels.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
