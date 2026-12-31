@@ -1,0 +1,235 @@
+\section{Exact precision after many preparations}\label{sec:radius}
+
+How much is lost by giving up the common calibration? The order
+bounds leave this unresolved. We first take arbitrarily many
+preparations at a fixed bandwidth. There is an obstruction to
+replacing empirical powers by their expectations. A state can put
+probability of order $1/n$ on a Gaussian of mean power of order $n$
+while keeping its mean excitation bounded. The rare component is
+missed with probability bounded away from zero in $n$ trials.
+
+Let $\Psi_N$ denote the minimum in \eqref{eq:calcost} for $j=1,\ldots,N$.
+Write $\Pi_N$ for the sum in \eqref{eq:price} for the corresponding
+reference covariances at the two labels. In either case put
+\begin{equation}\label{eq:diam}
+ D_N(C,E)=\max\{y-x:0\le x\le y\le L,\ C_N(x,y)\le E\},
+ \qquad C=\Psi\text{ or }\Pi .
+\end{equation}
+Use $w_j=j^p$ with $p\ge0$. We allow the instantaneous, full WKB
+and Hankel prescriptions with continuous positive frequencies and
+continuous shears on the closed interval, using the completions of
+Section~\ref{sec:joint} when needed.
+
+\begin{theorem}[Many preparations]\label{thm:radius}
+At fixed $N$ and $0\le E<\infty$, for any $B\ge1$,
+\[
+ \lim_{m\to\infty}\mathcal R=\tfrac12 D_N(\Psi,E),\qquad
+ \lim_{m\to\infty}\mathcal R_{\rm joint}=\tfrac12 D_N(\Pi,E).
+\]
+The first identity uses gains fixed across preparations, with any
+$0\le\epsilon_j<1$. Each limit as $m,N$ tend jointly to infinity
+is half the infimum of the corresponding diameters over $N$.
+The statement about joint limits is in absolute error.
+\end{theorem}
+
+\begin{proof}
+Both costs are continuous. In $\Psi_N$ the optimizing $c$ can be
+restricted to the interval between the smallest and largest log shifts
+and thus to a fixed compact set. Compactness also gives
+$D_N(C,E')\downarrow D_N(C,E)$ as $E'\downarrow E$.
+Any feasible pair at positive labels gives identical data laws by
+Section~\ref{sec:geometry}, implying the lower bounds by averaging the
+two squared errors.
+
+The endpoint $x=0$ is a mathematical closure. To justify the same
+lower bound there, move the first preparation to $x'>0$ tending to zero.
+On the band transport its optimizing Gaussian by the symplectic map
+taking the old reference frame to the new one. Explicitly, the columns
+of
+\[
+ S(\rho,b)=
+ \begin{pmatrix}\rho^{-1/2}&0\\b\rho^{-1/2}&\rho^{1/2}\end{pmatrix}
+\]
+give $SS^\top=A(\rho,b)$. Use $S_{\rm new} S_{\rm old}^{-1}$ on both
+real members. Each cost stays fixed. Use the new reference outside
+the band and in the position experiment keep $g^2/t$ fixed.
+The finite product Gaussian vectors converge in norm by their explicit
+densities and phases. Hence for any fixed $m$ the observed laws converge
+in total variation, uniformly over measurements and subsequent processing.
+The loss is bounded after clipping to $[0,L]$, which suffices.
+
+\paragraph{A position estimate with no fourth-moment hypothesis.}
+Write $U=G|X|^2$ for one measured power with unknown
+$G=g^2a_j/t$, where $X$ here is the real two-vector.
+Put $P=\mathbb E|X|^2$, $Q_b=Q-2bR+b^2P$ and
+$M_T=\mathbb E\min(|X|^2,T)$. We claim
+\begin{equation}\label{eq:clip}
+ M_T Q_b\ \ge\ \Pr\{|X|^2\le T\}^2,\qquad T>0 .
+\end{equation}
+Indeed take the bounded Lipschitz vector field
+$F(X)=X\min(1,\sqrt{T}/|X|)$, with $F(0)=0$.
+Its divergence is two inside the disk and nonnegative elsewhere.
+Integrating by parts and using Cauchy--Schwarz gives
+\[
+  \tfrac12\mathbb E\operatorname{div} F
+  \le \|F\psi\|\,
+      \Big(\sum_{i=c,s}\|(Y_i-bX_i)\psi\|^2\Big)^{1/2}
+  =\sqrt{M_TQ_b}.
+\]
+The real shear contributes nothing to the imaginary part of the
+inner product. This calculation extends from smooth compactly
+supported vectors by approximation in the position and derivative
+form norms. The circle has zero position probability. A purification
+includes mixed states and spectators.
+
+Take $n=\lfloor m/N\rfloor\ge1$ independent readings per harmonic,
+using disjoint preparations. Choose $0<\tau<1$, set
+$\alpha=\tau^2/2$, and let $V$ be the empirical quantile of order
+$1-\tau+\alpha$ (round the rank up). In measured units compute
+\[
+ \widehat U=\frac1n\sum_{i=1}^n\min(U_i,V)+\alpha V .
+\]
+Except with probability at most $2N\exp(-n\tau^4/2)$ all empirical
+distribution functions differ from their true ones by at most $\alpha$
+uniformly \cite{Massart}. On that event set $T=V/G$ for analysis.
+The population probabilities below or at and above or at $T$ in
+canonical units are at least $1-\tau$ and $\tau(1-\tau)$ respectively.
+The second assertion uses the left limit of the distribution function.
+Thus $\tau(1-\tau)T\le P$. Integrating the two survival functions
+from zero to $T$ gives
+\[
+ M_T\le\widehat U/G\le M_T+\tau^2 T\le P/(1-\tau).
+\]
+Equation~\eqref{eq:clip} supplies the complementary bound
+$(1-\tau)^2/(\widehat U/G)\le Q_b$. It follows that the sum of
+the floors \eqref{eq:floor} at the true precisions $\rho_j/G_j$ and
+observed $\widehat U_j$ is at most
+\[
+ E_\tau=\frac{E+2\sum w_j}{(1-\tau)^2}-2\sum w_j .
+\]
+
+Report the midpoint of the extreme labels for which some allowed gains
+make this sum at most $E_\tau$, defaulting to $L/2$ for the empty set.
+For positive data the common power scale is bounded away from zero and
+infinity locally by the floor inequalities. The extrema are measurable
+by projecting closed feasible sets on compact boxes. On the good event
+the true label is retained. Any two retained labels explain the same
+positive vector with budget $E_\tau$, so their separation is at most
+$D_N(\Psi,E_\tau)$ by Section~\ref{sec:exactgain}. Consequently
+\begin{equation}\label{eq:confidence}
+ \mathcal R\ \le\ D_N(\Psi,E_\tau)/2+
+        L\sqrt{2N\exp(-n\tau^4/2)} .
+\end{equation}
+Take, for example, $\tau=n^{-1/8}$ for $n>1$ and use right continuity.
+This estimate serves the fixed-band limit. It is conservative when
+the number of harmonics is large.
+
+\paragraph{Calibrated quantum experiment.}
+Consider tuples of the label and one rotation-invariant density
+operator per doublet, subject to the summed budget. This larger set
+includes every physical tuple of marginals. It is compact in the
+ordinary label and trace norms. Indeed the budget bounds the mean
+number in a fixed oscillator basis at every index, since the finitely
+many reference forms are uniformly positive definite. Projection to
+number at most $d$ discards probability $O(1/d)$ and changes the
+density operator in trace norm by $O(d^{-1/2})$, as follows by projecting
+a purification. This gives total boundedness. Closedness follows by
+lower semicontinuity, taking increasing bounded spectral truncations
+of the reference number operators. At each finite cutoff their
+finite-rank eigenspace projections vary continuously by dilation and
+multiplication by a quadratic phase.
+
+Two tuples separated in label by at least $D_N(\Pi,E)+\varepsilon$
+must differ in at least one marginal by Theorem~\ref{thm:ambiguity}.
+A two-outcome effect separates these marginals, and averaging the
+effect over rotations keeps the separation. It persists on an open
+neighborhood of the pair. Compactness of the separated pairs gives
+finitely many tests and a common positive gap, unless the set is
+empty. Estimate each probability on separate copies to within a
+third of that gap. The failure probability tends uniformly to zero
+by Chebyshev's inequality. The midpoint for the compatible tuples
+now has limiting error at most $(D_N(\Pi,E)+\varepsilon)/2$.
+Let $\varepsilon$ decrease to zero.
+
+Finally each diameter decreases weakly with $N$. For the joint limit,
+the lower bound applies at every $N,m$ and the upper bound can always
+use a fixed initial band before increasing it.
+\end{proof}
+
+\paragraph{Locating the extreme pair.}
+For the elementary frequency $r_j$ the least costly pair with fixed
+separation $\Delta$ for $\Psi_N$ ends at $L$. Indeed for $a=4i^2$,
+$b=4j^2$ and $i\le j$,
+\[
+ \ell_i-\ell_j=\tfrac12\log\!\left(
+ 1+\frac{\Delta(b-a)}{(a+x)(b+x+\Delta)}\right)
+\]
+decreases as $x$ increases. If all pairwise distances shrink from
+$\ell$ to $\ell'$, every center $c$ admits a new center $c'$ with
+$|\ell'_i-c'|\le|\ell_i-c|$. The corresponding closed intervals for
+$c'$ intersect pairwise, hence all intersect. Each term of
+\eqref{eq:calcost} can therefore only decrease. The same endpoint
+works for $\Pi_N$ at zero shear since each $\ell_j$ decreases individually.
+This reduces \eqref{eq:diam} to a scalar search in these cases.
+
+\subsection{The constant lost to common calibration}
+
+\begin{corollary}\label{cor:cost}
+Let $\eta=0$, $E>0$, $p\ge3$ and $W_N=\sum_{j\le N}j^{p-4}$. Put
+\[
+ W_N^\perp=W_N-\frac{(\sum_{j\le N}j^{p-2})^2}{\sum_{j\le N}j^p}.
+\]
+As $N\to\infty$, after taking the many-preparation limit,
+\[
+ \tfrac12D_N(\Psi,E)\sim 8\sqrt{E/W_N^\perp},
+ \qquad
+ \tfrac12D_N(\Pi,E)\sim 8\sqrt{E/W_N}.
+\]
+The ratio of the two errors tends to $1$ at $p=3$ and to
+$(p-1)/2$ at $p>3$. At $p=4$ a missing common gain costs exactly
+$50\%$ in leading root mean squared error.
+\end{corollary}
+
+\begin{proof}
+Uniformly for $\Delta=y-x>0$ in the parameter range, differentiation
+of the expansions at zero gives
+\[
+ \ell_j=\frac{\Delta}{8j^2}+O_L(\Delta/j^4),\qquad
+ b_j(y)-b_j(x)=O_L(\Delta/j^3).
+\]
+Constants may also depend on the fixed reference. In \eqref{eq:gap}
+and \eqref{eq:price} this gives
+$\Pi_N=\Delta^2 W_N(1+o(1))/256$.
+For $\Psi_N$ use $2(\cosh(v/2)-1)\ge v^2/4$. Minimizing the resulting
+quadratic over $c$ subtracts the weighted mean of $\ell$.
+For the reverse bound use that same mean in the original objective.
+The Taylor remainder is $O_L(\sum w_j|\ell_j|^4)$ by Jensen's
+inequality. This is $o(\Delta^2 W_N)$, since
+$\sum j^{p-8}=o(W_N)$. The squared weighted norm of the remainder
+in $\ell$ is also $o(\Delta^2 W_N)$. Orthogonal projection contracts
+that norm, so $\Psi_N=\Delta^2(W_N^\perp+o(W_N))/256$.
+Power sums give $W_N^\perp/W_N\to1$ at $p=3$, and
+$1-(p-3)(p+1)/(p-1)^2=4/(p-1)^2$ at $p>3$.
+The estimates are uniform in the two labels, so inverting at fixed
+$E$ proves the claim. Calibrated positions $X$ alone give the same
+leading constant as $\Pi_N$, by the fixed-gain floor calculation with
+$G=1$. Thus the penalty here can be attributed to the scale.
+\end{proof}
+
+For example, the following limiting errors use the instantaneous
+reference, $L=4$, $E=1/8$ and $p=4$. They are computed from the
+finite-band costs by bisection, before the large-$N$ approximation.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$N$ & Calibrated $(X,Y)$ & Raw positions, unknown gain & Ratio\\
+\midrule
+8     & 1.093939 & 1.831794 & 1.67449\\
+32    & 0.513266 & 0.800750 & 1.56011\\
+128   & 0.251732 & 0.381669 & 1.51617\\
+512   & 0.125221 & 0.188354 & 1.50417\\
+2048  & 0.062528 & 0.093858 & 1.50106\\
+32768 & 0.015625 & 0.023439 & 1.50007\\
+\bottomrule
+\end{tabular}
+\end{center}
