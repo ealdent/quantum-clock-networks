@@ -287,3 +287,12 @@ for K in (10, 100, 1000):
     assert abs(best[0] - {10: 0.21, 100: 0.85, 1000: 3.5}[K]) < 0.05
     note = "" if best[2] <= 0.25 and best[0] < 1 else "   says nothing"
     print(f"   {K:4d}   {best[1]:.1e}    {best[0]:.2f}{note}")
+
+print("8. Any clocks with any rates, 10 ns in 30 days for rho and gamma (Anyclocks.Runs.histories)")
+print("   clocks n   error x of the readings   steps L   total error (bound)")
+for n in (2, 10, 100, 1000):
+    # The bound is 2 x + 2 (rho + n L gamma) with L = 4 n / x^3. It is smallest at x^4 = 12 n^2 gamma.
+    x = (12 * n * n * g) ** 0.25
+    L = math.ceil(4 * n / x ** 3)
+    print(f"   {n:4d}       {x:.4f}                    {L:.1e}   {2 * x + 2 * (g + n * L * g):.4f}")
+    assert 2 * x + 2 * (g + n * L * g) < 0.07

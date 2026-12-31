@@ -117,7 +117,19 @@ This is why the agreement of the clocks is not one more assumption about the sta
 
 > **Clocks that gain and lose can be compared as well.** Let the law turn the two hands only up to an error $\gamma$, and let it leave the state unchanged only up to $\rho$. Then the state is still a mixture of histories in which both clocks show the same time ([Meddled](Meddled.lean) `Shaken.time`). The law and the chances then have an extra error of the size $\sqrt{KL}\,(\rho+L\,\gamma)$. So the number of marks $L$ is limited: more marks make the clocks agree better, but the error $\gamma$ counts more. All errors go to zero if $\rho$ and $\gamma$ go to zero (`enough`, `Shaken.suffices`). It is also computed what a weak disturbance by the rest of the universe does to a clock (`disturbed`, `weak`).
 
-For the clocks of our laboratories this bound is weak. With an error of 10 nanoseconds in 30 days for $\rho$ and $\gamma$ it allows 10 moments with a total error of 0.21, and 100 moments with 0.85, which says little ([numerics.py](numerics.py)). But the section before is enough for them, because they already agree.
+For the clocks of our laboratories this bound is weak. With an error of 10 nanoseconds in 30 days for $\rho$ and $\gamma$ it allows 10 moments with a total error of 0.21, and 100 moments with 0.85, which says little ([numerics.py](numerics.py)). The next section does much better.
+
+### Any clocks with any rates
+
+A comparison asks only for the difference of two clocks. This keeps the state unchanging, but it needs rates with a common measure. One can also ask every clock for its own position. Then the rates can be anything.
+
+> **Every state that hardly changes is a mixture of histories in which every clock goes on.** Take any number $n$ of clocks that do not disturb each other, each with its own rate. The law may turn them unevenly by up to $\gamma$ and may change the state by up to $\rho$, during the whole stretch that is looked at. Let $L\ge4n/x^3$ steps of every hand find something, except with a chance of at most $x^2$. Then the state is a mixture of finitely many histories that follow the law exactly. In each of them every clock shows at every time of the stretch the position that it had at the start, moved on at its own rate, up to $x+\gamma$. For everything that does not disturb the clocks, the mixture shows at every time what the state shows, up to $2x+2\,(\rho+nL\gamma)$ ([Anyclocks](Anyclocks.lean) `Runs.histories`).
+
+Nothing is said here about moments, so their number is not limited: the time in the histories is a continuous one. And the clocks need not be compared or agree. In each history each clock has its own zero point, and the same time $t$ moves all of them on. Whoever reads one clock knows how far all others have moved since its last reading.
+
+With an error of 10 nanoseconds in 30 days for $\rho$ and $\gamma$, the total error is 0.003 for 2 clocks, 0.006 for 10 clocks and 0.02 for 100 clocks. The clocks show their positions up to 0.001, 0.002 and 0.007 ([numerics.py](numerics.py)). Each hand then has to be able to make between one and seven billion steps.
+
+The mixture is the same as the state for everything that leaves the hands alone. Whoever measures the energy of a clock can tell the two from each other. This is the price for asking a clock for its position.
 
 ### The same with one pure state
 
@@ -210,7 +222,7 @@ So "time emerges from quantum clocks" holds for our universe in this sense: the 
 - **Comparisons in gravity.** `Unaided` assumes a comparison for every two clocks, not only for clocks that meet, and that the comparisons come from states with positive lengths. A full theory of gravity that supplies them is not known.
 - **The direction of time** is not treated here. It needs records ([direction](../direction/README.md)).
 - **Mixtures of histories.** For given clocks that keep their own energy, most states have no agreement, so there is no single time that everybody would read. They are mixtures of histories in which the clocks agree, with other zero points in each. Which of these histories one is in shows when the clocks are compared.
-- **Why there are clocks** is not explained: things that the law turns evenly and that do not disturb each other. A part of the answer is on the page [Where do the clocks come from?](../light/README.md): a free quantum field contains such clocks, and if it has enough energy, nearly every state of it that never changes contains them.
+- **Why there are clocks** is not explained: things that the law turns evenly and that do not disturb each other. A part of the answer is on the page [Where do the clocks come from?](../light/README.md): the waves of a free quantum field are such clocks, and if the field has enough energy, nearly every state of it that never changes contains them.
 
 ## Prior work
 
@@ -256,6 +268,7 @@ The ingredients are known. No paper was found that has the main result with its 
 | [Happens.lean](Happens.lean) | What happens in such a history, read from the unchanging state. Eight. |
 | [Loosely.lean](Loosely.lean) | A history from an unchanging state for clocks that run only nearly evenly. Ten. |
 | [Allwaves.lean](Allwaves.lean) | One clock compared with any number of others at once, and the mixture of histories in which all of them go on together. Fourteen. |
+| [Anyclocks.lean](Anyclocks.lean) | Any number of clocks with any rates, also ones that gain and lose: every state that hardly changes is a mixture of histories in which all of them go on. Twelve. |
 | [Meddled.lean](Meddled.lean) | The comparison of two clocks that gain and lose, and what a weak disturbance does to a clock. Twenty-four. |
 | [Somewhere.lean](Somewhere.lean) | Clocks when every place can be moved on by itself, as in general relativity. Nine. |
 | [Realclocks.lean](Realclocks.lean) | The main result with one pure state. Forty-one. |

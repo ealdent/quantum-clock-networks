@@ -117,3 +117,49 @@ for t in (0, 1.5, 3, 4.5):
     top = max(turn, key=lambda y: abs(mean(y)))
     print(f"   {t:.1f}    {top:.2f} ({(crest + t) % (2 * math.pi):.2f})          {abs(mean(top)):.3f}              {offs[-1]:.3f}")
 assert before < 0.15 and max(offs) < 0.3
+
+print("4. Two counters in a square room, in a state that never changes (Anyroom.counters)")
+print("   No two of the frequencies need to fit together. Every standing wave has the same number of quanta. The counters see frequencies around a middle one.")
+top, middle = 40, 14.0
+odd = range(1, top + 1)
+waves = [(p, q, math.hypot(p, q)) for p in odd for q in odd]
+seen = [math.exp(-(f / middle) ** 2 / 2) for _, _, f in waves]
+
+
+def amplitude(x, y):
+    """The strength of each standing wave at the place x, y. The side of the room has the length pi, and light goes 1 in the time 1."""
+    a, b = [math.sin(p * x) for p in range(top + 1)], [math.sin(q * y) for q in range(top + 1)]
+    return [s * a[p] * b[q] for s, (p, q, _) in zip(seen, waves)]
+
+
+def together(first, second, t):
+    """The chance of both counts, divided by the product of the two chances. Exact for this state."""
+    link = sum(u * v * cmath.exp(-1j * f * t) for u, v, (_, _, f) in zip(first, second, waves))
+    alike = sum((u * v) ** 2 for u, v in zip(first, second))
+    return 1 + (abs(link) ** 2 - alike) / (sum(u * u for u in first) * sum(v * v for v in second))
+
+
+start = (math.pi / 2, math.pi / 2)
+first = amplitude(*start)
+distances = [0.02 * k for k in range(1, 75)]
+targets = [amplitude(start[0] + d, start[1]) for d in distances]
+print("   time after the first count   distance at which a second count is most likely   chance there, against chance far from it")
+for t in (0.3, 0.6, 0.9, 1.2):
+    values = [together(first, v, t) for v in targets]
+    best = max(range(len(values)), key=values.__getitem__)
+    print(f"   {t:.1f}                          {distances[best]:.2f}                                             {values[best]:.3f}   {values[max(best - 25, 0) if best >= 25 else best + 25]:.3f}")
+    assert abs(distances[best] - t) < 0.1
+
+# The average over classical waves with random angles gives the same (Anyroom.counters).
+some = rng.sample(range(len(waves)), 12)
+u, v = [first[i] for i in some], [targets[30][i] for i in some]
+link = sum(a * b * cmath.exp(-0.9j * waves[i][2]) for a, b, i in zip(u, v, some))
+exact = sum(a * a for a in u) * sum(b * b for b in v) + abs(link) ** 2 - sum((a * b) ** 2 for a, b in zip(u, v))
+drawn, tries = 0.0, 40000
+for _ in range(tries):
+    w = [cmath.exp(2j * math.pi * rng.random()) for _ in some]
+    one = sum(a * c for a, c in zip(u, w))
+    two = sum(b * c * cmath.exp(-0.9j * waves[i][2]) for b, c, i in zip(v, w, some))
+    drawn += abs(one * two) ** 2 / tries
+print(f"   Check with 12 of the waves: the chance of both counts is {exact:.4f} in the state and {drawn:.4f} on average over {tries} classical waves")
+assert abs(drawn / exact - 1) < 0.05
