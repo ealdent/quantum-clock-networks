@@ -1,0 +1,74 @@
+\subsection{What the rate costs}\label{sec:rates}
+
+In this subsection $\asymp$ allows positive constants depending only on
+$L,p,s$. Suppose first that $\eta=0$. The root is just the reciprocal
+square root of the optimized quadratic coefficient in \eqref{eq:design}.
+With access to every harmonic on each preparation ($2B\ge N$),
+\[
+ \delta_F=\left(\sum_{j=1}^N\frac{j^{-4}}{E j^{-p}+1/m}\right)^{-1/2}.
+\]
+In particular, taking $m\to\infty$ first gives
+$\sqrt{E/W_N}$ for $E>0$, where $W_N=\sum_{j\le N}j^{p-4}$.
+For $E=0$ and finite $m$, even an exact reference vacuum gives
+$\delta_F\asymp m^{-1/2}$ since $\sum j^{-4}<\infty$.
+A single preparation cannot supply unbounded precision by adding modes.
+
+For $p\ge3$, $E>0$ and $Em\ge1$, put
+\begin{equation}\label{eq:cut}
+ K=\left\lfloor\min\{N,(Em)^{1/p},(EmB)^{1/(p+1)}\}\right\rfloor .
+\end{equation}
+Then $\delta_F\asymp\sqrt{E/W_K}$. To see this, allocate
+$m\min(1,B/K)$ to each $j\le K$. For each such $j$,
+$d_jn_j\ge1$, giving at least $W_K/(2E)$ for the coefficient.
+Conversely the contribution up to $K$ is at most $W_K/E$.
+Above $K$ it is at most
+$\min\{m/(3K^3),2mB/K^4\}$ by summing the per-index cap
+or using the total cap. If $K<N$, one term is $O(K^{p-3}/E)$,
+which suffices. For $Em<1$ the first mode alone already gives the
+order $m^{-1/2}$.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Fixed $E>0$, large available band & One pair per preparation & Full band per preparation\\
+\midrule
+$p=3$ & $(\log m)^{-1/2}$ & $(\log m)^{-1/2}$\\
+$p=4$ & $m^{-1/10}$ & $m^{-1/8}$\\
+$p>3$ & $m^{-(p-3)/(2p+2)}$ & $m^{-(p-3)/(2p)}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table gives orders for sufficiently large $N$ at each $m$.
+At $p=4$, reaching the order of the $N$-mode exact-probability limit
+costs order $N^5/E$ preparations with one pair, or $N^4/E$ with the
+whole band. For fixed $E$ and $p=3$ there is no unique polynomial
+cutoff for matching the logarithmic order.
+
+For nonzero relative errors an especially simple conclusion follows.
+When $s\le2$, $I_{J_F,2B}(x)=0$ for $x\le\eta$. Thus an error floor
+persists even with unlimited repetitions and bandwidth. When $s>2$
+and $p\ge3$, every fixed $x>0$ eventually has $u_j\ge xj^{-2}/2$
+at large $j$. First take enough such indices, then enough repetitions
+to make $I_{J_F,2B}(x)>1$. This proves uniform consistency as $N,m$
+both diverge even with $B=1$. For $0\le p<3$ and $E>0$ the finite sum
+$W_\infty$ prevents consistency even at zero relative error.
+
+For $p>3$ and $s>2$, a concrete version including all three costs is
+\begin{equation}\label{eq:threecost}
+ \delta_F\asymp\min_{1\le J\le N}
+ \left[
+ \sqrt E J^{-(p-3)/2}+\eta J^{-(s-2)}+
+ \max\left\{\frac{J^{3/2}}{\sqrt m},\frac{J^2}{\sqrt{mB}}\right\}
+ \right].
+\end{equation}
+For the upper bound allocate $m\min(1,B/J)$ at indices in $[J/2,J]$.
+At a sufficiently large multiple of the bracket, $u_j\ge xj^{-2}/2$
+there and this block contributes at least one. For the reverse bound
+take $x=\delta_F$. Discard all $j>J$ where $J$ is the smallest integer
+in $[1,N]$ with $J=N$ or
+$x^2\min\{m/(3J^3),2mB/J^4\}\le1/2$.
+The retained contribution is at least $1/2$, hence
+$x\gtrsim \sqrt E J^{-(p-3)/2}$ and $x\ge\eta J^{-(s-2)}$.
+Minimality gives the last term up to a constant if $J>1$.
+At $J=1$ use $1\le x^2m\sum_{j\ge1}j^{-4}$. This proves
+\eqref{eq:threecost}, including the case $E=0$.

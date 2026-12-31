@@ -1,0 +1,211 @@
+\section{Finite measurements and uncertain relative gains}\label{sec:stats}
+
+How much can one learn with $m$ preparations, a largest harmonic $N$
+and a limit on how many harmonics can be read together? Even with a
+known regularity bound, an analysis in terms of exact probabilities
+omits the cost of resolving a small deviation from $1/2$.
+
+\paragraph{Experiment.}
+Take $N\ge2$ and positive integers $m,B$. Use $m$ independent
+preparations of the same unknown state at $0<\theta\le L$.
+The observer can select at most $2B$ distinct harmonics per preparation,
+with choices allowed to depend on previous observations. A selected
+harmonic $j$ gives access to the two commuting position coordinates
+\begin{equation}\label{eq:rawgain}
+ g\sqrt{j a_j}\,(q_{j,c},q_{j,s}),\qquad
+ g>0,\quad |a_j-1|\le \epsilon_j=\eta j^{-s},\quad
+ 0\le\eta\le1/2,\quad s\ge0 .
+\end{equation}
+The gains are unknown. We allow the full position data for a lower
+bound, even granting a spatial origin. The upper bound uses only
+invariant bits from at most $B$ comparisons. It also works if the common
+factor varies arbitrarily between comparisons.
+There is no access to the homogeneous mode, an independent calibration
+signal or a conjugate momentum. Assume
+$\sum_{j\ge1} j^p e_j(t)\le E$ with $p\ge0$ and $E\ge0$ known.
+Only the first $N$ terms are needed for the upper bound. The result
+applies for any of the reference shears used below, with the same $r_j$.
+Write $\mathcal R$ for the infimum over protocols of the supremum
+root mean squared error for $\theta$, over all allowed states, areas and gains.
+
+\paragraph{One finite design problem.}
+For a set of harmonics $J$, a positive integer $b$ and a proposed
+resolution $x>0$, define
+\begin{align}
+ c_j&=j^{-2},\qquad d_j=E j^{-p},\qquad
+ u_j=(x c_j-\epsilon_j)_+,\notag\\
+ I_{J,b}(x)&=
+ \max_{\substack{0\le n_j\le m\\\sum_{j\in J}n_j\le mb}}
+ \sum_{j\in J}\frac{n_j u_j^2}{1+d_jn_j}.
+ \label{eq:design}
+\end{align}
+Here $(v)_+=\max(v,0)$. The real allocation $n_j$ need not be rounded.
+An explicit random schedule below realizes it in expectation.
+For nonempty finite $J$ there is a unique positive $\delta_{J,b}$
+with $I_{J,b}(\delta_{J,b})=1$. Indeed the maximum is continuous
+by uniform continuity on each compact parameter box, starts at zero,
+and diverges by using just one index. Once positive it grows strictly,
+as is seen by reusing the previous maximizer.
+
+Let $J_F=\{1,\ldots,N\}$ and $J_P=\{k\text{ odd}:2k\le N\}$.
+Write $\delta_F=\delta_{J_F,2B}$ and $\delta_P=\delta_{J_P,B}$.
+The pair blocks $(k,2k)$ for $k\in J_P$ are disjoint.
+\begin{theorem}[Resolution with a finite readout]\label{thm:finite}
+In the experiment above, for $C_L=64(1+L/4)^2$,
+\begin{equation}\label{eq:risk}
+ \frac{7}{32}\min(L,\delta_F)\ \le\ \mathcal R\
+ \le\ \min\{L/2,\sqrt{3}\,C_L\delta_P\},\qquad
+ \delta_P\le 5^{\max\{s,(1+\max(1,p))/2\}}\delta_F .
+\end{equation}
+The constants are conservative. Thus one scalar equation gives the
+minimax order jointly in the copy count, bandwidth, parallel access,
+excitation budget and relative gain tolerance.
+\end{theorem}
+
+\subsection{Two identities for an optimal design}
+
+For a maximizing $n$ at any $x$, write
+\[
+ v_j=\frac{u_j}{1+d_jn_j},\qquad w_j=n_jv_j,\qquad
+ D=\sum_j w_j\epsilon_j,\qquad I=I_{J,b}(x).
+\]
+Direct multiplication gives
+\begin{equation}\label{eq:balance}
+ u_j=d_j w_j+v_j,\qquad
+ \sum_j d_j w_j^2 + \sum_j n_j v_j^2=I,\qquad
+ x\sum_j w_j c_j=I+D .
+\end{equation}
+The one-sided derivative along the segment to any other feasible $z$
+is nonpositive at the maximum. Hence
+\begin{equation}\label{eq:dual}
+ \sum_j d_j w_j^2 + \sum_j z_j v_j^2 \le I .
+\end{equation}
+In particular, for every subset $S$ of at most $b$ harmonics,
+$m\sum_{j\in S} v_j^2\le I$. This simultaneous bound permits a single
+adversarial preparation to work against adaptive choices.
+
+\subsection{Why independent harmonics are unnecessary}
+
+We record a Hilbert-space estimate. For each disjoint block $i$ let $P_i$
+project onto the reference vector in that block, $Q_i=1-P_i$. A local
+binary outcome minus its reference expectation is a self-adjoint
+contraction $A_i$ with $P_i A_i P_i=0$, using a fresh pointer and
+including its initial state in $P_i$. Operators belonging to distinct
+blocks commute. For a unit vector $\psi$ and $\alpha_i\ge0$,
+\begin{equation}\label{eq:fluct}
+ \Big\|\sum_i\alpha_i A_i\psi\Big\|^2
+ \le 2\sum_i\alpha_i^2+
+ 4\Big(\sum_i\alpha_i\|Q_i\psi\|\Big)^2 .
+\end{equation}
+To prove this, split $A_i\psi=A_iP_i\psi+A_iQ_i\psi$.
+The first term lies in the range of $Q_i$. For $i\ne j$ the inner
+product of the first terms equals
+$\langle A_iP_iQ_j\psi,A_jP_jQ_i\psi\rangle$, of modulus at most
+$\|Q_i\psi\|\|Q_j\psi\|$. Sum these bounds, use the triangle
+inequality on the second terms and square. A purification allows
+arbitrary normal mixed inputs. In particular, small excitation does
+not have to imply a product input.
+
+\subsection{An attaining protocol}
+
+Take the pair design at $x=\delta_P$, so $I=1$. For the moment imagine
+measuring the entire joint panel of binary meters. Write $Y_{\ell k}$
+for the potential bit of pair $k$ in preparation $\ell$,
+$f_k^a$ for its reference probability with the actual gains, and
+$\mu=\sum_k w_k f_k^a$. The hypothetical full score is
+$\bar Z=\sum_{\ell,k}(w_k/m)Y_{\ell k}$.
+In the initial pointer state the probability of leaving the reference
+sector in one block satisfies
+\[
+ \|Q_{\ell k}\psi\|^2\le (e_k+e_{2k})/2
+\]
+by the number-operator gap on the four modes.
+Consequently $\sum_{\ell,k}k^p\|Q_{\ell k}\psi\|^2\le mE/2$.
+Apply \eqref{eq:fluct} on all preparations at once and then
+Cauchy--Schwarz with weights $k^p$. The joint measurement law satisfies
+\begin{equation}\label{eq:second}
+ \mathbb E(\bar Z-\mu)^2
+ \le 2\sum_k w_k^2/m + 2\sum_k d_k w_k^2\le 2I .
+\end{equation}
+This argument uses only the total marginal excitation bound. The
+upper bound therefore extends to correlated preparations subject to
+that same aggregate bound at one common area.
+
+For each preparation draw $B$ labels independently with replacement,
+using probabilities $n_k/(mB)$ and assigning leftover probability to
+a null reading. A label $k$ contributes $v_kY_{\ell k}$ to the
+\emph{sum} $Z$ over all slots. If the same label recurs within one
+preparation, reuse its bit. Only distinct selected pairs need to be
+measured. The unmeasured bits have a joint law because the effects act
+on disjoint blocks. Conditional on that full panel, the slot draws are
+independent, their sum has mean $\bar Z$, and their summed second
+moments are bounded by $\sum_k n_kv_k^2$. Thus
+\[
+ \mathbb E(Z-\mu)^2 \le 2I+\sum_k n_kv_k^2\le 3I .
+\]
+No independence of outcomes on different harmonics was used.
+
+Clip $Z$ to the range of $F(x)=\sum_k w_k f_k(x)$ on $[0,L]$ and
+apply $F^{-1}$. Lemma~\ref{lem:meter} ensures $|\mu-F(\theta)|\le D$
+and a lower slope of $\sum w_kc_k/C_L$. The root mean squared error
+is at most $C_L(\sqrt{3}+D)/\sum w_kc_k\le\sqrt{3} C_L\delta_P$.
+One can always use the constant $L/2$ instead.
+
+\subsection{A lower bound with physical states}
+
+Take the full design at $x=\delta_F$. Compare
+$\theta_0=L/2$ and $\theta_1=\theta_0+\Delta$ with
+$\Delta=\min(L/2,\delta_F)$. At the first label use the reference
+vacuum and unit relative gains. For each $j\le N$ set
+$r=r_j(\theta_0)$, $s'=r_j(\theta_1)$ and use at the second label
+\begin{equation}\label{eq:lower}
+ a_j=\min(s'/r,1+\epsilon_j),\qquad
+ z_j=\max(a_j r,s'-d_jw_j/8).
+\end{equation}
+Use a centered product of doublets of position precision $z_j$, with
+the shear of the second reference. Outside the band keep that reference.
+These radial Gaussian states satisfy the constraint. The common gain
+at each hypothesis can be chosen as $\sqrt{t}$ to remove the raw
+normalization. These are two possible nuisance values, each constant
+across all modes and preparations.
+
+We have $0\le s'-a_jr\le u_j/8$ by \eqref{eq:gainmask}.
+Thus $0\le s'-z_j\le d_jw_j/8$ and $0\le z_j/a_j-r\le v_j/8$.
+The oscillator cost is $(s'-z_j)^2/(s'z_j)$. Its weighted sum
+is at most $E\sum d_j w_j^2/64\le E/64$.
+The observed centered doublet densities have precisions $r$ and
+$\zeta=z_j/a_j$. Their squared affinity is
+$4r\zeta/(r+\zeta)^2$ by direct Gaussian integration. Its deficit
+from one is at most $v_j^2/256$.
+For any selected set of $2B$ or fewer harmonics the squared affinity
+of the product is at least $1-1/(256m)$ by \eqref{eq:dual}.
+This remains true conditionally at every history under a common
+decision rule. Integrating the square root of the two conditional
+densities, starting at the last preparation, therefore lower bounds
+the transcript affinity by $(1-1/(256m))^{m/2}$. Random seeds may be
+included in the transcript. Even if positions are read sequentially
+within a preparation, the same argument applies down the decision
+tree, charging the product of the remaining per-mode affinity bounds
+along the least favorable path. A repeated access to an already
+recorded position gives no new sample.
+
+The squared transcript affinity is at least $1-1/256$. Total variation
+is at most $1/16$ by Cauchy--Schwarz applied to the sum and difference
+of square-root densities. Integrating the triangle inequality against
+the pointwise minimum of the two densities gives worst-case mean
+absolute error at least $\Delta(1-1/16)/2$. This also bounds root
+mean squared error from below and implies the slightly looser
+constant in \eqref{eq:risk}.
+
+\paragraph{Comparison of the designs.}
+Map indices $1$ through $5$ to $1$, indices $6$ through $9$ to $3$,
+and continue with groups of four mapped to successive odd indices.
+Truncate at $N$. Each image $k$ belongs to $J_P$ and
+$k\le j\le5k$. Allocate $n'_k=\sum_{j\mapsto k} n_j/5$.
+This respects both pair caps. At
+$x'=5^{\max\{s,(1+\max(1,p))/2\}}x$ the new $u'_k$ is at least
+$5^{(1+\max(1,p))/2}u_j$.
+Also $n'_k/(1+d_kn'_k)\ge 5^{-\max(1,p)} n_j/(1+d_jn_j)$
+by comparing reciprocals when $n_j>0$. Each image contribution
+therefore dominates the sum over its at most five preimages.
+Taking $x=\delta_F$ proves the last claim of Theorem~\ref{thm:finite}.
