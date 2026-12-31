@@ -14,6 +14,24 @@ theorem turn_back (x : ℝ) : conj (turn x) = turn (-x) := by
   rw [turn, turn, ← Complex.exp_conj]
   simp
 
+/-- Two hands that turn together at all times have one rate. -/
+theorem turn_same {a b : ℝ} (h : ∀ t, turn (a * t) = turn (b * t)) : a = b := by
+  by_contra ne
+  have d : a - b ≠ 0 := sub_ne_zero.mpr ne
+  have e := h (Real.pi / (a - b))
+  have : turn (a * (Real.pi / (a - b))) = turn (b * (Real.pi / (a - b))) * turn Real.pi := by
+    rw [← turn_add]
+    congr 1
+    field_simp
+    ring
+  rw [e] at this
+  have p : turn Real.pi = -1 := by rw [turn, Complex.exp_pi_mul_I]
+  rw [p, mul_neg_one] at this
+  have z : turn (b * (Real.pi / (a - b))) = 0 := by linear_combination (1 / 2 : ℂ) * this
+  have n := turn_norm (b * (Real.pi / (a - b)))
+  rw [z, norm_zero] at n
+  exact zero_ne_one n
+
 /-- **The states with the energy `E`.** The law does nothing to them but multiply them by a number of size one. -/
 def shell (U : ℝ → V ≃ₗᵢ[ℂ] V) (E : ℝ) : Submodule ℂ V where
   carrier := {v | ∀ t, U t v = turn (-E * t) • v}
@@ -286,6 +304,7 @@ end field
 
 #print axioms turn_none
 #print axioms turn_back
+#print axioms turn_same
 #print axioms shell_closed
 #print axioms down
 #print axioms up

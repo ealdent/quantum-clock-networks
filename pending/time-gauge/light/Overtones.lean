@@ -140,23 +140,6 @@ variable {κ : Type*} [Countable κ] {w : κ → ℝ} {E : ℝ}
 /-- The law of a field alone, with nothing else in the universe. -/
 noncomputable abbrev alone (w : κ → ℝ) : ℝ → Field κ ℂ ≃ₗᵢ[ℂ] Field κ ℂ := law w fun _ => LinearIsometryEquiv.refl ℂ ℂ
 
-theorem turn_same {a b : ℝ} (h : ∀ t, turn (a * t) = turn (b * t)) : a = b := by
-  by_contra ne
-  have d : a - b ≠ 0 := sub_ne_zero.mpr ne
-  have e := h (Real.pi / (a - b))
-  have : turn (a * (Real.pi / (a - b))) = turn (b * (Real.pi / (a - b))) * turn Real.pi := by
-    rw [← turn_add]
-    congr 1
-    field_simp
-    ring
-  rw [e] at this
-  have p : turn Real.pi = -1 := by rw [turn, Complex.exp_pi_mul_I]
-  rw [p, mul_neg_one] at this
-  have z : turn (b * (Real.pi / (a - b))) = 0 := by linear_combination (1 / 2 : ℂ) * this
-  have n := turn_norm (b * (Real.pi / (a - b)))
-  rw [z, norm_zero] at n
-  exact zero_ne_one n
-
 /-- A state of the field has the energy `E` if all its patterns have it. -/
 theorem in_shell {f : Field κ ℂ} : f ∈ shell (alone w) E ↔ ∀ n, f n ≠ 0 → energy w n = E := by
   have at_law : ∀ t n, alone w t f n = turn (-energy w n * t) * f n := fun t n => by
@@ -277,7 +260,6 @@ end light
 #print axioms lift
 #print axioms trade
 #print axioms few
-#print axioms turn_same
 #print axioms in_shell
 #print axioms as_patterns
 #print axioms energy_units

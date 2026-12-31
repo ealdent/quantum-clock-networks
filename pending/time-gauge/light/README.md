@@ -30,6 +30,16 @@ The logarithm of the number of states is the entropy. For a universe with many p
 
 A count shows how large the share is ([numerics.py](numerics.py)). With 40 waves, up to 20 times the lowest frequency, and an energy of 20000 quanta of the lowest wave, 1.9 % of the patterns have fewer than 10 quanta in one of the lowest waves, and 18 % have fewer than 100. The proven bound is about twenty times larger than the count for small numbers.
 
+### Real light acts on other things
+
+So far the law turned the hands exactly evenly. Real light is absorbed and scattered, so this holds only nearly and only for a while.
+
+> **Clocks are common for any law.** Take any law that turns two hands at one rate up to an error $\gamma$ during the stretch $T$, and any finite number of independent states that this law changes by at most $\rho$. Then the share of all their combinations that are not nearly mixtures of histories is at most $m/x^4$. Here $m$ is the chance that quanta are missing in the even mixture of all these states. The errors $\gamma$ and $\rho$ have to be small compared with $x^2/(K L^3)^{1/2}$ and $x^2/(KL)^{1/2}$ ([Allstates](Allstates.lean) `any_law`).
+
+The condition on $\gamma$ is hard. It is the one from the section on clocks that gain and lose in [the study before](../ours/README.md).
+
+> **How long a clock can run.** Use the hand once on the unchanging state, and wait. If the hand is exactly even, then the overlap of the state with what it was does not get smaller, however long one waits (`never`). If the hand is even only up to $\gamma$ during the time $t$, the overlap at the time $t$ is smaller by at most the share $(\gamma+\rho)/\lVert c\,\Phi\rVert$ ([Endure](Endure.lean) `memory`). So a clock runs evenly only as long as the universe remembers that it was touched. An exact clock needs a second state of the universe that never changes, with another energy (`second`). In a box there are many. If there is only one such state, there is no exact clock.
+
 The operator that takes one quantum out of one wave is known since [Susskind and Glogower](https://doi.org/10.1103/PhysicsPhysiqueFizika.1.49).
 
 ## Files
@@ -38,5 +48,7 @@ The operator that takes one quantum out of one wave is known since [Susskind and
 |---|---|
 | [Stored](Stored.lean) | A state for each pattern, operators that move the patterns, and chances. Twenty-three machine-checked statements |
 | [Waveclocks](Waveclocks.lean) | Exchanges of quanta as the hands of clocks. Twenty-seven machine-checked statements |
-| [Frequent](Frequent.lean) | The share of all unchanging states with one energy that contain the clocks. Twenty-one machine-checked statements |
-| [Overtones](Overtones.lean) | The same for light between two mirrors, with the states counted. Twelve machine-checked statements |
+| [Frequent](Frequent.lean) | The share of all unchanging states with one energy that contain the clocks. Twenty-two machine-checked statements |
+| [Overtones](Overtones.lean) | The same for light between two mirrors, with the states counted. Eleven machine-checked statements |
+| [Allstates](Allstates.lean) | The share for any law and any states that change little. Five machine-checked statements |
+| [Endure](Endure.lean) | How long a clock can run evenly. Four machine-checked statements |
