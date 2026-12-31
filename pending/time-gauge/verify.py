@@ -6477,6 +6477,17 @@ EXPECTED = {
     "gravity/SliceWeylProbe.lean": 4,
     "gravity/SliceWeylTetrad.lean": 5,
     "gravity/SliceWeylLocal.lean": 4,
+    "gravity/SliceRodCalibratePower.lean": 5,
+    "gravity/SliceRodCalibrateInverse.lean": 1,
+    "gravity/SliceRodCalibrateDecoder.lean": 4,
+    "gravity/SliceRodCalibrateJoint.lean": 3,
+    "gravity/SliceRodCalibrateVariance.lean": 2,
+    "gravity/SliceRodCalibrateRisk.lean": 3,
+    "gravity/SliceRodCalibrateUniform.lean": 2,
+    "gravity/SliceRodCalibrate.lean": 3,
+    "gravity/SliceRodCalibrateMenus.lean": 2,
+    "gravity/SliceRodCalibrateMoments.lean": 3,
+    "gravity/SliceRodCalibrateCompact.lean": 1,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -12829,6 +12840,17 @@ IMPORTS = {
     "gravity/SliceWeylProbe.lean": ("gravity/SliceWeylProbePositive.lean",),
     "gravity/SliceWeylTetrad.lean": ("gravity/SliceWeylModePacket.lean", "gravity/SliceWeylResponse.lean", "gravity/SliceWeylProbe.lean"),
     "gravity/SliceWeylLocal.lean": ("gravity/SliceWeylTetrad.lean",),
+    "gravity/SliceRodCalibratePower.lean": ("gravity/SliceRodStripe.lean",),
+    "gravity/SliceRodCalibrateInverse.lean": ("gravity/SliceRodCalibratePower.lean",),
+    "gravity/SliceRodCalibrateDecoder.lean": ("gravity/SliceRodCalibrateInverse.lean",),
+    "gravity/SliceRodCalibrateJoint.lean": ("gravity/SliceRodCalibratePower.lean", "gravity/SliceMeshGrid.lean"),
+    "gravity/SliceRodCalibrateVariance.lean": ("gravity/SliceRodCalibrateJoint.lean",),
+    "gravity/SliceRodCalibrateRisk.lean": ("gravity/SliceRodCalibrateVariance.lean",),
+    "gravity/SliceRodCalibrateUniform.lean": ("gravity/SliceRodCalibrateRisk.lean",),
+    "gravity/SliceRodCalibrate.lean": ("gravity/SliceRodCalibrateDecoder.lean", "gravity/SliceRodCalibrateUniform.lean"),
+    "gravity/SliceRodCalibrateMenus.lean": ("gravity/SliceRodCalibrate.lean",),
+    "gravity/SliceRodCalibrateMoments.lean": ("gravity/SliceRodCalibrateUniform.lean",),
+    "gravity/SliceRodCalibrateCompact.lean": ("gravity/SliceRodCalibrateMenus.lean", "gravity/SliceRodCalibrateMoments.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
