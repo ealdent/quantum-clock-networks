@@ -2,7 +2,9 @@
 
 30 December 2026 · The answer so far · Unreviewed, with Lean checks
 
-**It can, and there is an exact condition for it. A universe that never changes can contain a complete time, with moments, a law, one time for all clocks and an order from earlier to later. A crowd of clocks that run at one rate has a common time exactly if the pairs of clocks agree on average. In most unchanging universes in which every clock keeps its own energy, they do not. The direction needs records as well. A black hole with two sides, as the literature describes it, contains a time too. So the sentence "time emerges from quantum clocks" is proved as a statement about what is possible and when, and it is disproved as a statement about every quantum universe. If observers can only compare things inside the universe, nothing they see can tell them whether there is a time outside as well.**
+**It can, and for our universe it does, if quantum mechanics holds for all of it. Our clocks show the time with small errors. From this alone it follows that the whole stretch of history in which they do so is contained in one state in which nothing changes. The clocks divide this state into moments, a law leads from each moment to the next, and in each moment everything shows what it showed at that time, up to small errors. So a time outside is not needed.**
+
+**It is not true of every quantum universe. A crowd of clocks has a common time exactly if the pairs of clocks agree on average, and in most unchanging universes in which every clock keeps its own energy they do not. Nor does it show that there is no time outside. It shows that nobody inside could notice one.**
 
 The theorems in the table are checked by Lean, for systems that obey the rules of quantum mechanics. What they take for granted is listed below.
 
@@ -22,6 +24,10 @@ The theorems in the table are checked by Lean, for systems that obey the rules o
 | A direction can last for ever | **Disproved** in an unchanging universe whose state has a finite length and whose clock does not act on the rest. Possible if they act on each other, but then the weights of late moments go to zero | [Comeback](direction/Comeback.lean) `no_lasting`, [Dimmer](direction/Dimmer.lean) `fades`, `possible` |
 | A state can move through as many completely different moments as one likes | **Disproved** at finite entropy. Proved for a black hole in smooth spacetime, if the known formula holds | [Howmany](direction/Howmany.lean) `entropy`, `told`, [Disk](holes/Disk.lean) `unlimited` |
 | Clocks come to agree by chance | **Disproved**, up to a chance that falls exponentially with the number of clocks | [Payment](direction/Payment.lean) `chance`, `price` |
+| Our universe has to be one that never changes | **Disproved.** Every universe, changing or not, has exactly one unchanging counterpart with the same answers to everything inside | [Anyhow](ours/Anyhow.lean) `always`, [Nochoice](ours/Nochoice.lean) `exactly_one` |
+| Real clocks, with errors and for a limited stretch, are enough | Proved. The history of everything in this stretch is in one unchanging state, and the clocks find it there | [Realclocks](ours/Realclocks.lean) `time` |
+| Comparisons between clocks fix the time, its moments and its law | Proved, for comparisons of any number of hands. Pairs alone do not | [Pinned](ours/Pinned.lean) `fixed`, `pairs_fail` |
+| A black hole with one side contains a time together with its radiation | Proved for almost all states in which all possibilities with the right energy have the same chance, as long as the hole has more states than the radiation | [Radiates](holes/Radiates.lean) `hole`, [Halfway](holes/Halfway.lean) `turned` |
 | A question inside can show whether there is also a time outside | **Disproved**, for questions that compare things inside with each other | [Redundant](direction/Redundant.lean) `undecided` |
 
 ## How the pieces fit together
@@ -36,28 +42,28 @@ The theorems in the table are checked by Lean, for systems that obey the rules o
 
 ## What this means for our universe
 
-Our clocks do agree. The best atomic clocks in different places keep the same time to better than one part in $10^{17}$, after known corrections. So the condition is met as far as anyone can check it, which is for our stretch of the history. If the universe as a whole never changes and quantum mechanics holds for it, then our time is in the state of the universe, and it is what the clocks share. It is not needed as an extra ingredient.
+Our clocks do agree. The time scales of the national laboratories are within a few nanoseconds of each other. If such clocks show the time up to 10 nanoseconds for 30 days, the theorem gives ten billion moments, one every quarter of a millisecond. In each of them every question with the answers yes and no has the chance that it had at that time, up to 0.2 percent and up to what changes within a second. The page [Does this hold for our universe?](ours/README.md) has the details.
 
-The two "ifs" are physics, and mathematics cannot remove them. It also cannot refute somebody who says that there is a time outside as well, because this makes no difference to anything inside. In this sense the question whether time is *only* emergent has no answer, and proofs cannot go further here. What remains for observation is whether quantum mechanics holds for very large systems, and in the end for the universe as a whole.
+For this it is not needed that the universe as a whole never changes. It is not needed either that the clocks are perfect, that somebody divides the universe into parts, or that there is a model of spacetime. What is needed is quantum mechanics for the whole universe. This is physics, and mathematics cannot supply it. What remains for observation is whether quantum mechanics holds for very large systems.
+
+Mathematics also cannot refute somebody who says that there is a time outside as well, because this makes no difference to anything inside. In this sense the question whether time is *only* emergent has no answer, and proofs cannot go further here.
 
 ## What is taken for granted
 
 - **Quantum mechanics.** The universe has a state in a space with inner products, and probabilities are squares.
-- **The universe as a whole never changes.** For a closed universe this comes out if general relativity is treated like other theories in quantum mechanics. It is not an observation.
-- **What the clocks are.** The hands are given in the criterion, and so are the two parts of a pair. If one starts from a single question about the universe, no clock and no parts are given ([questions](questions/README.md)).
-- **One rate.** The hands of a crowd turn at one rate, and their zero points fit together. The time of a crowd is then a circle. A longer time needs slower hands.
+- **What the clocks are.** The hands are given. The state can say which operators of given parts make a crowd of clocks, but energy and state alone never say what is the case at which moment ([ours](ours/README.md)). If one starts from a single question about the universe, no clock and no parts are given ([questions](questions/README.md)).
 - **What observers can do.** They are part of the universe and can only compare things in it with each other.
-- **That the state is one of those with a time.** Most are not. This can come from a common beginning ([Began](accord/Began.lean)) or from an exchange of energy at low temperature ([Locks](accord/Locks.lean)). Why our universe is in such a state is not explained.
-- **That black holes have finitely many states with different energies**, and that two sides are joined in the state of their temperature.
+- **That the clocks agree.** We observe it. Most states have no such clocks. This can come from a common beginning ([Began](accord/Began.lean)) or from an exchange of energy at low temperature ([Locks](accord/Locks.lean)). Why our universe is in such a state is not explained.
+- **For the statements on black holes:** finitely many states with different energies, and for two sides that they are joined in the state of their temperature. For one side, that all states with the right energy have the same chance.
 
 ## What is not shown
 
-- **Gravity without a symmetry.** The studies of relativity here have a symmetry or finitely many places. They show that a time comes out for closed universes with a big bang, for gravitational waves that act on each other and for matter as we know it, each in a simplified model. The [main page](README.md) lists them.
+- **A full theory of gravity.** The results for our universe use no model of spacetime. They assume that a theory of gravity obeys the rules of quantum mechanics and supplies comparisons between clocks. The studies of relativity here have a symmetry or finitely many places. They show that a time comes out for closed universes with a big bang, for gravitational waves that act on each other and for matter as we know it, each in a simplified model. The [main page](README.md) lists them.
 - **The number of dimensions and the constants of nature.**
 - **Why we feel that time passes.** The moments are all in the state together. Nothing moves from one to the next.
 
 ## Known before, and added here
 
-That time could come out of an unchanging state was proposed by Page and Wootters in 1983. That a state brings its own movement along is behind the proposal of Connes and Rovelli in 1994. That an outside time can be left out is known too. Added here are the condition for many clocks with both directions, the counting of states with and without a common time, the price in entropy, the limits on direction and on the number of moments for any energies, and Lean proofs. Each step uses known mathematics, and single steps may be in print where the search did not find them. No priority is claimed. See the lists of prior work on the pages about [clocks](accord/README.md), [direction](direction/README.md) and [black holes](holes/README.md).
+That time could come out of an unchanging state was proposed by Page and Wootters in 1983. That a state brings its own movement along is behind the proposal of Connes and Rovelli in 1994. That an outside time can be left out is known too. Added here are the condition for many clocks with both directions, the counting of states with and without a common time, the price in entropy, the limits on direction and on the number of moments for any energies, and Lean proofs. For our universe the errors for real clocks were added, and that comparisons of more than two hands are needed and enough. Each step uses known mathematics, and single steps may be in print where the search did not find them. No priority is claimed. See the lists of prior work on the pages about [our universe](ours/README.md), [clocks](accord/README.md), [direction](direction/README.md) and [black holes](holes/README.md).
 
 The routes that were considered on the way, and why some were not taken, are in [PATHS.md](PATHS.md).

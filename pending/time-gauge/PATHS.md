@@ -32,14 +32,30 @@ The criterion says when a timeless state has a time. Five things were still put 
 | B2 | If so, is there only one way? | Taken | Yes, up to the temperature, if the energy depends on the weight alone, is never lower for a smaller weight, and adds up for independent parts ([Rulebook](holes/Rulebook.lean)) |
 | C1 | Does a two-sided black hole have a time? | Taken | Yes, if the literature is right about its state. One side alone does not show it ([Twins](holes/Twins.lean)) |
 | C2 | How does the time of a classical black hole differ from that of a quantum one? | Taken | Endlessly many moments against finitely many ([Disk](holes/Disk.lean)) |
-| C3 | Black holes that evaporate | Dropped | The hole and its radiation together are one closed system, and A1, A5 and B1 use nothing about the parts. It would need a model of the radiation and would not change the answer |
+| C3 | Black holes that evaporate and have one side | Dropped at first, taken later | They have a time together with their radiation until the radiation has more states than the hole ([Radiates](holes/Radiates.lean), [Halfway](holes/Halfway.lean)) |
 | D1 | Exchange of energy that gets weaker with distance | Dropped | Decides which materials are in order, not whether time emerges |
 | D2 | More kinds of gravitational waves | Dropped | Further examples of something already known to be possible |
-| D3 | Clocks at different rates | Dropped | Not covered as such: hands with different rates do not agree in an unchanging universe. It is covered if each clock has a hand that turns at a common rate, for example one that counts seconds. Real clocks with many levels have such hands to a good approximation |
+| D3 | Clocks at different rates | Dropped at first, taken later | In a universe without change they never agree. If the rates have a common measure, hands that count several steps do ([Assorted](ours/Assorted.lean)) |
 | D4 | Collapse or other changes of quantum mechanics | Dropped | Changes the question |
+
+## Our own universe
+
+The answer above was one about what is possible. These branches ask what is left of the conditions for the universe we live in ([ours](ours/README.md)).
+
+| Branch | Question | Outcome |
+|---|---|---|
+| E1 | Does the universe have to be one that never changes? | No. Every universe has exactly one unchanging counterpart ([Anyhow](ours/Anyhow.lean), [Nochoice](ours/Nochoice.lean)). So this is a choice of description, and no evidence |
+| E2 | Do clocks have to be perfect? | No. A known error is enough ([Realclocks](ours/Realclocks.lean)). First attempts asked that the clocks are even in every state ([Imperfect](ours/Imperfect.lean)), then only in our history ([Foretold](ours/Foretold.lean), [Ourtime](ours/Ourtime.lean)). The last version asks nothing about how the clocks disturb each other |
+| E3 | Does the whole history come out, or only the clocks? | The whole history, up to errors that are computed ([Realclocks](ours/Realclocks.lean) `Good.everything`) |
+| E4 | Can the parts be left out? | Yes ([Partless](ours/Partless.lean)). But which operators are the hands cannot be read from energy and state ([Retold](ours/Retold.lean)) |
+| E5 | Does the state say which things are clocks? | For given parts with given rates, yes ([Found](ours/Found.lean)). A crowd settles how each clock is to be read, a single clock does not ([Preferred](ours/Preferred.lean)) |
+| E6 | What if only comparisons between clocks have a meaning, as in gravity? | They are enough ([Unaided](ours/Unaided.lean)), and they fix the time ([Pinned](ours/Pinned.lean)). Comparisons of pairs are not enough |
+| E7 | Do real black holes have a time? | See C3 |
+
+Tried and found false: that the average hand of clocks with different rates can show a time; that comparisons in a quantum theory can fail to close by an operator that loses nothing; that the best choice of the hands is always unique; that the own time of the radiation of a black hole is always the outside time times a temperature.
 
 ## Where this ends
 
-The five things that were put in are now settled as far as proofs go. The direction comes from the state. The state supplies an energy. The agreement of clocks singles out the time. The time need not be a circle if there are infinitely many states ([questions](questions/README.md)). Black holes with two sides meet the conditions if the literature is right about their states. The division of the universe into parts is still given, in the black hole and in the crowd of clocks. The [questions](questions/README.md) study needs none.
+The five things that were put in are now settled as far as proofs go. The direction comes from the state. The state supplies an energy. The agreement of clocks singles out the time. The time need not be a circle if there are infinitely many states ([questions](questions/README.md)). Black holes meet the conditions if the literature is right about their states. The division of the universe into parts is still given in the black hole. A crowd of clocks and the [questions](questions/README.md) study need none.
 
-What is left is not a matter of proof: whether the universe as a whole never changes, whether quantum mechanics holds for it, and why its state is one of the orderly ones. The answer is on the page [Does time emerge from quantum clocks?](VERDICT.md)
+For our universe the conditions are met as far as clocks go. What is left is not a matter of proof: whether quantum mechanics holds for the universe as a whole, and why its state is one of the orderly ones. The answer is on the page [Does time emerge from quantum clocks?](VERDICT.md)

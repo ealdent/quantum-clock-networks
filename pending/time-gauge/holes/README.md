@@ -2,9 +2,10 @@
 
 30 December 2026 · Research notes · Unreviewed, with Lean checks
 
-**A black hole with two sides does. Its state does not change if time runs forwards on one side and backwards on the other, and it still contains a row of moments with a law. The state itself supplies the energy that drives them, and three natural demands leave no other. This own time is the time of the outside, multiplied by the temperature. The number of completely different moments is finite, and it is at most the exponential of the entropy. One side alone does not show this time.**
+**A black hole with two sides does. Its state does not change if time runs forwards on one side and backwards on the other, and it still contains a row of moments with a law. The state itself supplies the energy that drives them, and three natural demands leave no other. This own time is the time of the outside, multiplied by the temperature. The number of completely different moments is finite, and it is at most the exponential of the entropy. One side alone does not show this time. A black hole with one side, which is what a star leaves behind, contains a time together with its radiation, as long as it has more states than the radiation. After that the own time of the radiation runs backwards.**
 
-- **What is used.** That a black hole has a finite number of states with different energies, and that the two sides are joined in the state that belongs to its temperature. Both are widely held and not proved for real black holes.
+- **What is used for two sides.** That a black hole has a finite number of states with different energies, and that the two sides are joined in the state that belongs to its temperature. Both are widely held and not proved for real black holes.
+- **What is used for one side.** That hole and radiation have one state with one total energy, that the number of states of the hole is the exponential of its entropy, and that all states with the right energy have the same chance.
 - **More general.** The own time belongs to every pair of parts that are entangled, whether they have to do with gravity or not. It stands still only if all weights are equal.
 - **Smooth spacetime.** If one treats spacetime as smooth, there are as many moments as one likes. The limit comes from the finite number of states.
 
@@ -48,6 +49,26 @@ The black hole has two outsides, a left and a right one, which are joined behind
 
 > **As many moments as one likes.** For the simplest theory of gravity, with two dimensions, the literature has $Z(\beta)=C\beta^{-3/2}e^{a/\beta}$ if spacetime is treated as smooth. Then what two moments have in common goes to zero with their distance ([Disk](Disk.lean) `is_common`, `fades`). So there is an endless row of moments (`unlimited`).
 
+### Black holes with one side
+
+A real black hole has one outside. It is a pair together with what it has radiated. The energy of the hole and the energy of the radiation add up to one fixed total energy $M$.
+
+> **The pair never changes as a whole, and it contains a time.** This needs only the fixed total energy ([Shell](Shell.lean) `rest`). The radiation moves relative to the hole exactly if two different energies of the radiation occur in the state (`still`). The radiation alone shows nothing of it (`blind`).
+
+> **The own time of the radiation is the outside time multiplied by Hawking's temperature.** Let all pairs of states with the total energy $M$ have the same chance, with any signs. For almost all choices of the signs the own movement of the radiation is the outside time multiplied by $1/(8\pi GM)$, with an error that is computed ([Radiates](Radiates.lean) `hole`). It is small as long as the hole has more states than the radiation, and the radiation has little energy compared with $M$. The two sides are not needed for this, and that the radiation is in the state of a temperature is not assumed. It comes out.
+
+> **The temperature is the one at each stage.** The own time compares two energies of the radiation at the temperature that the hole has in between (`stage`). A black hole is never exactly in the state of one temperature (`never`).
+
+> **After half of the entropy is gone the own time runs backwards.** Once the radiation has more states than the hole, a higher energy of the radiation means a lower own energy ([Halfway](Halfway.lean) `whole`, `turned`). When the hole is gone, there is no time between the two parts any more (`gone`). A time must then be looked for inside the radiation.
+
+> **The quanta that come out are records in an order.** An unchanging state can contain the whole evaporation, and the quanta outside say which stage is earlier ([Outflow](Outflow.lean) `row`). Their number is of the order of the entropy that is lost (`records`). The own time that passes during the evaporation is the entropy that the hole loses, times a constant (`clock`, `life`).
+
+> **For a hole that radiates into empty space there is a correction.** The barrier around the hole holds back part of the radiation. The own energy of a quantum is then its energy divided by the temperature plus a term between zero and $-\ln\Gamma$, where $\Gamma$ is the chance to get out (`barrier`).
+
+[Worked](Worked.lean) has one example that meets all conditions at once. In it the turn comes when 29 percent of the energy has been radiated (`evaporation`).
+
+> **The own time of any pair is stable.** If the weights of a state are close to known ones, its own movement is close to the known one, with an exact bound ([Nearly](Nearly.lean) `nearly`).
+
 ## Numbers
 
 [numerics.py](numerics.py) has a model of a black hole with 1500 energies. They are the energies of a random matrix, stretched to the density of the smooth formula with $a=2$. The temperature is $1/2$.
@@ -70,8 +91,10 @@ For the question whether time emerges from black holes this means: from a black 
 
 - **The state of the two sides is taken from the literature.** So are the finite number of energies and the smooth formula. For black holes in our universe none of this is proved.
 - **The two sides are given.** What divides the universe into two parts is not derived here.
-- **A real black hole** comes from a star and has one side. It is then a pair together with what fell in and what it radiates. The results about pairs hold for this too. Which weights such a pair has is not worked out here.
-- **Black holes that evaporate** are not treated separately. The black hole and its radiation together are one closed system, and what is shown on the page about [direction](../direction/README.md) holds for it.
+- **Equal chances.** The results on one side take all states with the right energy as equally likely. This describes a hole that is in balance with its radiation. That a hole which a star leaves behind gets there is not shown. For a hole that radiates into empty space the state is a different one (`barrier`).
+- **Almost all signs.** What is shown for almost all states is shown for almost all signs of the amplitudes, with given sizes. Other random states are not covered.
+- **The rule $-T\ln p$ with $T>0$** gives an energy that grows with the physical energy only for the part with fewer states. For the larger part it falls.
+- **Order and law.** The stages of the evaporation in `row` have an order, but the law that is used there does not lead from one to the next. The moments of the outside time follow a law, but nothing there says which is earlier.
 - **The temperature** remains as one free number. It is the unit of time.
 - **`has` needs energies that are all different.** Without a symmetry this is expected.
 - **Finitely many states on each side.** For infinitely many the own movement still exists for ordinary matrices. In field theory, with the smooth horizon, more care is needed (Tomita and Takesaki).
@@ -89,13 +112,18 @@ For the question whether time emerges from black holes this means: from a black 
 | [Balasubramanian and others 2024](https://consensus.app/papers/details/w:19063fd1-b026-42a2-b7d3-c5df0f181bc8/?utm_source=claude_desktop) | The finite number of inner states counted in gravity. | Supports the finite number of energies. |
 | [Leutheusser and Liu 2023](https://consensus.app/papers/details/w:140d2c59-614e-4953-a009-b9230b6e21ff/?utm_source=claude_desktop) | A sharp horizon and a time inside appear only for infinitely many degrees of freedom. | The same difference as between `moments` and `unlimited`. |
 | [Del Campo and others 2017](https://consensus.app/papers/details/w:d2f7ab1f-c50f-464c-89e6-a89a6526fb20/?utm_source=claude_desktop) | $Z(\beta+it)/Z(\beta)$ as the overlap of the moving pair. | The formula of `overlap`. |
+| Page 1993; [Page 2013](https://arxiv.org/abs/1301.4995) | How much of the entropy is in the radiation, and the turn after half of it. | `Halfway` has the same turn for the own time. |
+| Goldstein, Lebowitz, Tumulka and Zanghì 2006; Popescu, Short and Winter 2006 | A small part of a typical state looks like heat. | The idea behind `Radiates`. |
+| Parikh and Wilczek 2000, [arXiv:hep-th/9907001](https://arxiv.org/abs/hep-th/9907001) | The chance of a quantum follows the change of the entropy. | `chain`. |
+| Wald 1975, Hawking 1976 | The chances of the quanta with a barrier. | The input of `barrier`. |
+| Zurek 1982; Bekenstein and Mayo 2001 | The entropy that a hole loses and gives off. | Near `clock`. |
 
 The parts are known. No paper was found that puts them together as a statement on when a pair has a time of its own and how many moments a measurement can find. The search cannot show that there is none. No priority is claimed.
 
 ## What Lean does not cover
 
 - That black holes have these states and energies, and the smooth formula.
-- That every state of two parts can be written with weights $p_k$. This is a textbook theorem (Schmidt).
+- That every state of two parts can be written with weights $p_k$ on both sides at once. This is a textbook theorem (Schmidt). `Nearly` has the part that is used for one side.
 - The numbers above.
 - The names: black hole, side, temperature, time.
 
@@ -107,4 +135,10 @@ The parts are known. No paper was found that puts them together as a statement o
 | [Rulebook.lean](Rulebook.lean) | The only rule from weights to energies. Two. |
 | [Twins.lean](Twins.lean) | The black hole with two sides. Eleven. |
 | [Disk.lean](Disk.lean) | The smooth formula. Four. |
+| [Nearly.lean](Nearly.lean) | The own time of a pair is stable. Thirteen. |
+| [Shell.lean](Shell.lean) | A pair with one total energy: when it has a time and how fine. Nine. |
+| [Radiates.lean](Radiates.lean) | A hole and its radiation, with the hole larger. Twenty-two. |
+| [Halfway.lean](Halfway.lean) | The whole evaporation, and the turn. Nine. |
+| [Outflow.lean](Outflow.lean) | Quanta as records, the life of the hole in its own time, the barrier. Eleven. |
+| [Worked.lean](Worked.lean) | An example that meets all conditions. Eleven. |
 | [check.py](check.py), [numerics.py](numerics.py) | Examples with fractions, and the model with random energies. |
