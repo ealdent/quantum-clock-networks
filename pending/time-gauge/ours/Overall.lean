@@ -106,14 +106,16 @@ noncomputable def overall (f : G → ℂ) : ℂ := limUnder (far G : Filter (Fin
 /-- `f` is bounded. -/
 def Limited (f : G → ℂ) : Prop := ∃ C : ℝ, ∀ t, ‖f t‖ ≤ C
 
-/-- A bounded list of numbers has a limit along every ultrafilter. -/
-theorem settles {X : Type*} (F : Ultrafilter X) {u : X → ℂ} {C : ℝ} (h : ∀ x, ‖u x‖ ≤ C) : ∃ y, Tendsto u F (𝓝 y) := by
-  obtain ⟨y, -, hy⟩ := (isCompact_closedBall (0 : ℂ) C).ultrafilter_le_nhds (F.map u) (le_principal_iff.mpr (Filter.mem_map.mpr (Filter.univ_mem' fun x => by simpa using h x)))
-  exact ⟨y, hy⟩
-
 theorem limit {f : G → ℂ} (h : Limited f) : Tendsto (fun x : Finset G × ℕ => walk x.2 x.1.toList f) (far G) (𝓝 (overall f)) := by
   obtain ⟨C, hC⟩ := h
-  exact tendsto_nhds_limUnder (settles (far G) fun x => walk_le x.2 x.1.toList hC)
+  set w : Finset G × ℕ → ℂ := fun x => walk x.2 x.1.toList f with hw
+  have m : ∀ x, w x ∈ Metric.closedBall (0 : ℂ) C := fun x => by simpa [hw] using walk_le x.2 x.1.toList hC
+  clear_value w
+  have k : Metric.closedBall (0 : ℂ) C ∈ (far G).map w := Ultrafilter.mem_map.mpr (Filter.univ_mem' m)
+  obtain ⟨y, -, hy⟩ := (isCompact_closedBall (0 : ℂ) C).ultrafilter_le_nhds _ (le_principal_iff.mpr k)
+  have hy' : Tendsto w (far G) (𝓝 y) := hy
+  rw [overall, ← hw]
+  exact tendsto_nhds_limUnder ⟨y, hy'⟩
 
 theorem overall_add {f g : G → ℂ} (hf : Limited f) (hg : Limited g) : overall (fun t => f t + g t) = overall f + overall g := by
   refine tendsto_nhds_unique (limit ?_) (((limit hf).add (limit hg)).congr fun x => (walk_add _ _ _ _).symm)
@@ -168,6 +170,33 @@ theorem overall_turning {f : G → ℂ} (hf : Limited f) {s : G} {c : ℂ} (hc :
   have : (c - 1) * overall f = 0 := by linear_combination this
   exact (mul_eq_zero.mp this).resolve_left (sub_ne_zero.mpr hc)
 
+/-- **Where an ordinary average exists, it is this one.** Suppose that the average of `f` over some number of equal steps is as near to `L` as one likes, whatever time one starts at. Then the average over all outside times is `L`. -/
+theorem overall_even {f : G → ℂ} (hf : Limited f) {L : ℂ} (h : ∀ ε : ℝ, 0 < ε → ∃ (n : ℕ) (s : G), ∀ t, ‖((n : ℂ) + 1)⁻¹ * ∑ k ∈ Finset.range (n + 1), f (t + k • s) - L‖ ≤ ε) : overall f = L := by
+  obtain ⟨C, hC⟩ := hf
+  refine sub_eq_zero.mp (norm_le_zero_iff.mp (le_of_forall_pos_le_add fun ε hε => ?_))
+  obtain ⟨n, s, hn⟩ := h ε hε
+  have moved : ∀ k : ℕ, Limited fun t => f (t + k • s) := fun k => ⟨C, fun t => hC _⟩
+  have sums : ∀ m : ℕ, Limited (fun t => ∑ k ∈ Finset.range m, f (t + k • s)) ∧ overall (fun t => ∑ k ∈ Finset.range m, f (t + k • s)) = m * overall f := fun m => by
+    induction m with
+    | zero => simpa using ⟨⟨0, fun t => by simp⟩, overall_const (G := G) 0⟩
+    | succ m ih =>
+      obtain ⟨⟨D, hD⟩, e⟩ := ih
+      simp only [Finset.sum_range_succ]
+      refine ⟨⟨D + C, fun t => norm_add_le_of_le (hD t) (hC _)⟩, ?_⟩
+      rw [overall_add ⟨D, hD⟩ (moved m), e, overall_shift ⟨C, hC⟩]
+      push_cast
+      ring
+  have n0 : ((n : ℂ) + 1) ≠ 0 := by exact_mod_cast n.succ_ne_zero
+  obtain ⟨l, e⟩ := sums (n + 1)
+  have a : overall (fun t => ((n : ℂ) + 1)⁻¹ * ∑ k ∈ Finset.range (n + 1), f (t + k • s)) = overall f := by
+    rw [overall_smul _ l, e]
+    push_cast
+    rw [inv_mul_cancel_left₀ n0]
+  have b : overall (fun t => (((n : ℂ) + 1)⁻¹ * ∑ k ∈ Finset.range (n + 1), f (t + k • s)) + -L) = overall f + -L := by
+    rw [overall_add ⟨C, fun t => step_le hC s t⟩ ⟨‖-L‖, fun _ => le_rfl⟩, a, overall_const]
+  rw [sub_eq_add_neg, ← b, zero_add]
+  exact overall_le fun t => by rw [← sub_eq_add_neg]; exact hn t
+
 #print axioms walk_add
 #print axioms walk_smul
 #print axioms walk_conj
@@ -176,7 +205,6 @@ theorem overall_turning {f : G → ℂ} (hf : Limited f) {s : G} {c : ℂ} (hc :
 #print axioms walk_le
 #print axioms walk_pos
 #print axioms walk_shift
-#print axioms settles
 #print axioms limit
 #print axioms overall_add
 #print axioms overall_smul
@@ -186,4 +214,5 @@ theorem overall_turning {f : G → ℂ} (hf : Limited f) {s : G} {c : ℂ} (hc :
 #print axioms overall_le
 #print axioms overall_shift
 #print axioms overall_turning
+#print axioms overall_even
 end Overall
