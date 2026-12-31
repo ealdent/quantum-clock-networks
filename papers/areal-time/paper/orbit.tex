@@ -1,0 +1,132 @@
+\subsection{An exact price for reciprocal scale uncertainty}\label{sec:orbit}
+
+For arbitrary reciprocal gains in \eqref{eq:shifted}, a scalar
+cost again determines the exact many-preparation limit. This time
+it is based on cross moments. Put
+\[
+ J(a)=\begin{pmatrix}\sqrt{1+a^2}&-a\\-a&\sqrt{1+a^2}\end{pmatrix},
+ \qquad \xi_j=\operatorname{arsinh}\chi_j .
+\]
+For two candidate inverse areas and shifts define
+\begin{equation}\label{eq:orbit}
+ \Omega_N=\sum_{j\le N}2j^p
+   \left[\cosh\!\left(\frac{\xi_{j,1}-\xi_{j,0}}{2}\right)-1\right].
+\end{equation}
+
+\begin{theorem}\label{thm:orbit}
+Under arbitrary reciprocal gains the limiting minimax error for $v$
+at fixed $N$ as $m\to\infty$ equals
+\[
+ \tfrac12\max\{v_1-v_0:\ l\le v_0\le v_1\le H,\quad
+      \mu_0,\mu_1\text{ admissible},\ \Omega_N\le E\}.
+\]
+The upper bound can be attained in the limit with single-doublet
+dilation tests. Only independent preparations are assumed here.
+\end{theorem}
+
+\begin{proof}
+A positive determinant-one covariance with cross entry $-a$ can be
+rescaled to $J(a)$ by a reciprocal gain. For arbitrary physical $V$
+and reference $U$ with cross entries $-b,-a$, respectively,
+\[
+ U_{22}V_{11}+U_{11}V_{22}\ge 2\sqrt{1+a^2}\sqrt{1+b^2}.
+\]
+Thus replacing each by its $J$ representative can only reduce the
+excess. If both candidates have the same observed cross entry, their
+normalized inputs coincide. Conversely the midpoint construction of
+Theorem~\ref{thm:ambiguity} for the two $J$ representatives supplies
+a common pure Gaussian in the normalized frame. The cost is
+\eqref{eq:orbit} since $[J(a),J(b)]=
+2\cosh(\operatorname{arsinh}a-\operatorname{arsinh}b)$.
+This proves the exact converse, including for joint measurements.
+
+For achievability use the compact set of canonical marginals from
+Theorem~\ref{thm:radius}, now including the shift parameter.
+The bounded tests $(I\pm i U_{\exp s})/2$ have continuous probabilities
+on that set for each fixed $s$ independently of the unknown gain.
+Equality for all $s$ implies equal cross moments. Indeed
+\[
+ \left.\frac{d}{ds}\Im\langle U_{\exp s}\rangle\right|_{s=0}
+ = \sum_{h\in\{c,s\}}\Re\langle X'_h\psi,Y'_h\psi\rangle .
+\]
+For smooth vectors this is the generator identity. In the derivative
+at nonzero $s$, integrate once by parts to write the matrix element
+as a sum of products of first position and momentum vectors with
+dilates of such vectors. Approximation in the form norm then gives
+uniform convergence of these derivatives on bounded $s$ intervals,
+since dilation rescales those norms by $\exp(\pm s)$.
+This proves the identity without requiring a second moment of the
+generator. Compactness now yields finitely many separating tests for
+any prescribed positive slack in the diameter, as before.
+\end{proof}
+
+With known raw momentum, $\xi_j=v/(2j)+O(j^{-3})$ with differentiated
+remainder. For fixed $E>0$, $p\ge1$ the exact limit in
+Theorem~\ref{thm:orbit} is therefore asymptotic as $N\to\infty$ to
+\[
+ 2\sqrt{E/\sum_{j\le N}j^{p-2}} .
+\]
+The same leading constant applies with a single unknown gain.
+For a lower bound take equal common power factors at both labels.
+The extra precision difference is $O(|\Delta v|/j^2)$ and the shear
+difference is $-\Delta v/(2j)+O(|\Delta v|/j^3)$, giving the same
+leading cost by \eqref{eq:gap}. For an upper bound discard the scale
+information and use the dilation tests.
+
+\begin{corollary}[Cost of an unknown momentum shift]\label{cor:shiftcost}
+Assume $E>0$ and a nondegenerate shift interval with $\mu_->0$ or
+$\kappa=1$. For arbitrary reciprocal gains let $p\ge5$ and set
+\[
+ V_N=\sum j^{p-6},\quad Z_N=\sum j^{p-2},\quad
+ V_N^\perp=V_N-\frac{(\sum j^{p-4})^2}{Z_N},\qquad
+ s_*=(2\mu_-+3\kappa)l^2/8 ,
+\]
+where the sums run from $1$ to $N$. The limiting error in
+Theorem~\ref{thm:orbit} is asymptotic to
+$\sqrt{E/V_N^\perp}/s_*$ as $N\to\infty$.
+For a single unknown gain and $p\ge3$, the corresponding ordered
+limit for $\theta$ has the same leading value
+$8\sqrt{E/W_N^\perp}$ as raw positions alone.
+\end{corollary}
+
+\begin{proof}
+Use the norm with weights $j^p$. Put $d=\Delta v$, $a=\Delta M$,
+$b=\Delta(C+M^3/6)$. Then
+\[
+ \Delta\xi_j = a/j-b/j^3+O((|a|+d)/j^5),\qquad
+ b\ge s_*d-O(|a|).
+\]
+The squared norm of $j^{-3}$ after projection off $j^{-1}$ is
+$V_N^\perp$, and $V_N^\perp/V_N$ tends to $1$ at $p=5$ or
+$4/(p-3)^2$ above it. Thus the angle between the two directions
+stays bounded away from zero. The norm of $a/j-b/j^3$ bounds
+$|a|\sqrt{Z_N}+d\sqrt{V_N}$ from below up to a positive constant.
+The remainder has uniformly smaller order since
+$\sum j^{p-10}=o(V_N)$. The fourth-order error from the cosh
+expansion is also negligible relative to the squared norm, by
+$\sum j^{p-4}=o(Z_N)$ and $\sum j^{p-12}=o(V_N)$.
+Hence $4\Omega_N=(1+o(1))\|a/j-b/j^3\|^2$.
+
+Feasibility implies $|a|=O(1/\sqrt{Z_N})=o(1/\sqrt{V_N})$.
+Projecting off $j^{-1}$ now bounds
+$s_*d\sqrt{V_N^\perp}$ by $2\sqrt E+o(1)$.
+For the reverse inequality fix interior $v,\mu$, put
+$s_0=\partial_v C(v,M)$, take
+$d=(1-\varepsilon)2\sqrt{E/V_N^\perp}/s_0$ and choose
+$a=s_0d\,\sum j^{p-4}/Z_N$.
+The perturbed shift is admissible for large $N$ and
+$b=s_0d+o(d)$. This realizes the projected cost with slack.
+Let $\varepsilon$ tend to zero and the interior point approach
+$(l,\mu_-)$.
+
+With one common gain, the position procedure already achieves the
+claimed leading value. For a matching lower bound keep $M$ fixed
+at an interior point and take a common log scale offset equal to the
+weighted mean of $\ell_j$. This is $O(|\Delta\theta|/N^2)$.
+The measured shear differences are then
+$O(|\Delta\theta|(j^{-3}+N^{-2}/j))$,
+whose squared weighted norm is $o((\Delta\theta)^2 W_N)$.
+The reference cost in \eqref{eq:price} therefore has the same leading
+term as the projected position cost in Corollary~\ref{cor:cost}.
+The optimizing Gaussian alternatives give the lower bound.
+\end{proof}

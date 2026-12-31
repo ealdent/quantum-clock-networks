@@ -46,7 +46,7 @@ finite designs and Hilbert-space inequalities. The following list gives
 entry points under \texttt{ModularTime}. The accompanying verification
 notes specify the assumptions of the checked results.
 
-\begin{center}\small
+\begin{center}\footnotesize
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.34\linewidth}X@{}}
 \toprule
 Modules & Scope of the formal arguments\\
@@ -91,6 +91,14 @@ risk bound given the distance update for a purified reader.\\
 \texttt{AreaDiameter}
 & Gain minimization, weighted projection, clipped feasibility
 given the localized uncertainty bound, and the compact limit argument.\\
+\texttt{AreaOrbit}, \texttt{AreaDilation}, \texttt{AreaIndex},
+\texttt{AreaConvention}, \texttt{AreaEnergy}
+& Reciprocal gains, first and third coefficients, thresholds,
+ambiguities and finite-energy identification from the bit bound.\\
+\texttt{AreaBlend}, \texttt{AreaTriangular}, \texttt{AreaFit},
+\texttt{AreaAggregate}, \texttt{AreaFusion}
+& Stability and sampled risk of the two-component fit and a
+common hard pair given the two signal bounds.\\
 \texttt{AreaOrderIntegral}, \texttt{AreaNicholson}
 & Strict ordering of the integrals in \eqref{eq:monotone} given
 the modified Bessel identities and integrability.\\

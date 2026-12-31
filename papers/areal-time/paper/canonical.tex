@@ -1,0 +1,157 @@
+\subsection{Finite samples with two sources of information}\label{sec:two}
+
+Keep the copy and access restrictions of Theorem~\ref{thm:joint},
+now with \eqref{eq:shifted}. For $\nu=1,2,3$ define $\delta_\nu$
+by \eqref{eq:design} on the full band with $b=2B$ and $c_j=j^{-\nu}$.
+Use zero gain errors in $\delta_1,\delta_3$. For $\delta_2$ take
+$\epsilon_j=\eta j^{-s}$ as in \eqref{eq:rawgain}. This describes
+intermediate calibration $g_j^2=g^2 a_j$ with bounded relative
+errors.
+
+\begin{theorem}[Resolution for raw canonical data]\label{thm:two}
+For all sufficiently large $N$, uniformly in $m,B,E$,
+the minimax root mean squared error for $v$ has the following orders.
+\begin{center}\normalfont
+\begin{tabular}{@{}lll@{}}
+\toprule
+Momentum & Gain information & Error up to constants\\
+\midrule
+Raw $p_q$ & Any reciprocal & $\min\{H-l,\delta_1\}$\\
+Unknown shift & $|a_j-1|\le\eta j^{-s}$ & $\min\{H-l,\delta_2,\delta_3\}$\\
+Unknown shift & Arbitrary reciprocal & $\min\{H-l,\delta_3\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the unknown shift assume $\mu_->0$ or $\kappa=1$.
+Constants and the minimum bandwidth may depend on the fixed
+parameter intervals, reference, $p$ and $s$. The bounds allow any
+joint input with the same area and total marginal budget $mE$.
+\end{theorem}
+
+\begin{proof}
+We use the two signals separately for the upper bounds and jointly
+in the converse.
+
+\paragraph{Upper bounds.}
+For $\delta_2$ use Theorems~\ref{thm:finite} and \ref{thm:hankelrate}
+and convert $\theta$ to $v$ on the compact interval.
+For $\delta_1$ the left side of \eqref{eq:crosscoeff} has derivative
+$1/2+O(j^{-2})$ in $v$ with the raw momentum, so a weighted average
+over sufficiently large modes has a uniformly Lipschitz inverse.
+
+The case of $\delta_3$ requires jointly estimating the unknown $M$.
+Use odd $k$ above a fixed cutoff with $2k\le N$ and write
+$F_j=(25/6)j(f_j-1/2)$. Define the vector response
+\begin{equation}\label{eq:triangular}
+ T_k(v,M)=\left(F_{2k},\,\frac{4k^2}3(F_{2k}-F_k)\right)
+ \longrightarrow T_\infty(v,M)=\left(M,\,C(v,M)+9M^3/25\right).
+\end{equation}
+Convergence holds in $C^1$ on the rectangle
+$[l,H]\times[\mu_-l,\mu_+ H]$. There
+$\partial_v C\ge (2\mu_-+3\kappa)l^2/8>0$.
+By bounding the derivative in $M$ as well, the mean value theorem
+gives $\|x-y\|\le C_0\|T_\infty(x)-T_\infty(y)\|$ on the rectangle.
+For large enough $k$ the Lipschitz constant of $T_k-T_\infty$
+is below $1/(2C_0)$. Every convex average of those $T_k$ has an
+inverse on its range with Lipschitz constant at most $2C_0$.
+We fit that exact average. Replacing it by its limit would introduce
+a bias for very precise data.
+
+Here is how to estimate the average. Given dilation bits $Y_k,Y_{2k}$,
+generate two bits with conditional probabilities
+\[
+ \tfrac12+\frac{Y_{2k}-1/2}{2k^2},\qquad
+ \frac{1-Y_k+2Y_{2k}}3 .
+\]
+Their reference expectations are
+$1/2+(3/50)k^{-3}T_{k,i}$ for components $i=1,2$.
+Neither bit requires the unknown parameters.
+At the root $\delta$ of the restricted zero-error design use
+\eqref{eq:balance} to get convex weights
+$\omega_k=\delta w_k k^{-\nu}$.
+For any bit with reference expectation $1/2+c k^{-\nu}T_{k,i}$,
+the sampled score $(\delta/c)(Z-\sum w_k/2)$ has mean squared
+deviation at most $3(\delta/c)^2$ from $\sum\omega_k T_{k,i}$
+by \eqref{eq:second} and the slot bound. This covers the raw
+momentum with $\nu=1$, $c=6/25$ and scalar $F_j$ as well.
+For the two-component reading use the same schedule for both scores.
+Take a closest point on the compact image of the rectangle.
+Its distance to the true response is at most twice the estimation
+error, so the required root mean squared bound follows.
+Only the marginal second moments of the scores are used here.
+
+Discarding the fixed low modes and using disjoint odd pairs changes
+each zero-error design root by at most a constant factor.
+Indeed use the grouping in Section~\ref{sec:stats}, moving images
+below the cutoff to the first eligible odd index. For $N$ large
+enough the group sizes and both ratios $k/j,j/k$ are uniformly
+bounded. Divide each group's total allocation by the maximum of two
+and the largest group size and compare the summands as before.
+
+\paragraph{Lower bounds.}
+To apply Lemma~\ref{lem:adaptive} it suffices to find two labels whose
+\emph{measured reference} precision and shear pairs $(r'_j,b'_j)$,
+$(s'_j,c'_j)$ have precisions at least one and satisfy
+\begin{equation}\label{eq:combined}
+ (s'_j-r'_j)^2+(c'_j-b'_j)^2\le u_j^2/64,\qquad
+ \max_{n\ {\rm feasible}}\sum_j\frac{n_j u_j^2}{1+d_j n_j}\le1 .
+\end{equation}
+Indeed use the maximizer and the interpolation in
+Section~\ref{sec:joint}. The budget is unchanged on pulling the
+resulting physical states back through their own symplectic frames.
+A fixed common rescaling can enforce the lower bound of one on the
+precisions, changing only constants. All reference frequencies on
+the interval are bounded above and away from zero.
+
+With the raw momentum set $G_j=1$ at both labels, up to this
+rescaling. The two reference parameters vary by $O(|\Delta v|/j)$,
+so take $u_j=\delta_1/j$ and sufficiently small constant times
+$\min(H-l,\delta_1)$ for $|\Delta v|$.
+With the unknown shift choose nearby inverse areas in the interior
+and match $M$ as before. Then
+$|\Delta\chi_j|\le C_1|\Delta v|/j^3$ by \eqref{eq:cross}.
+For arbitrary gains choose $G_j=\rho_j$. This gives the third row
+with $u_j=\delta_3/j^3$.
+
+For intermediate calibration write
+$r=\rho_j(v_0)$, $s'=\rho_j(v_1)$, $v_1>v_0$. We have $s'\ge r\ge1$
+and $s'-r\le C_2|\Delta v|/j^2$ for the references specified above,
+using the monotone low-mode completion of Section~\ref{sec:joint}.
+Use relative gain one on the first and
+$g_*=\min(s'/r,1+\epsilon_j)$ on the second. Put
+\[
+ u^{(2)}_j=(\delta_2/j^2-\epsilon_j)_+,\qquad
+ u^{(3)}_j=\delta_3/j^3,\qquad
+ u_j=(u^{(2)}_j+u^{(3)}_j)/2 .
+\]
+Convexity of the square gives the second bound of \eqref{eq:combined}
+for every allocation. Take $|\Delta v|$ a sufficiently small
+constant times $\min(H-l,\delta_2,\delta_3)$. Then for any prescribed
+fixed $K\ge1$ we can ensure
+\[
+ K(s'/g_*-r)\le u^{(2)}_j,\qquad K|\Delta\chi_j|\le u^{(3)}_j.
+\]
+For the first inequality use $K(s'-r)\le\delta_2/j^2$ and either
+exact cancellation or $K(s'/g_*)\epsilon_j\ge\epsilon_j$.
+The measured shear is minus the measured precision times $\chi_j$.
+Uniform boundedness therefore gives the first bound of
+\eqref{eq:combined} by choosing $K$ large enough.
+This one pair of alternatives limits every joint use of the two
+signals, including adaptive choice of the measured quadrature.
+\end{proof}
+
+For the instantaneous reference with $\mu_-=0$ an adversary can set
+$\mu=0$ at both labels. The same construction then needs only
+$u_j=u^{(2)}_j$, giving the middle row with $\delta_3$ removed.
+For arbitrary gains the exact error is $(H-l)/2$ even at zero budget.
+
+For $E>0$, $Em\ge1$ and $p\ge 2\nu-1$, the proof of
+\eqref{eq:cut} for a zero-error design gives
+$\delta_\nu\asymp (E/\sum_{j\le K} j^{p-2\nu})^{1/2}$ with the
+same $K$. The bound above $K$ now uses
+$\min(mK^{1-2\nu}/(2\nu-1),2mB/K^{2\nu})$.
+At finite energy ($p=1$) and known raw momentum, the critical
+precision thus improves only as $1/\sqrt{\log K}$.
+At $p=4$, large available bandwidth and fixed $B,E>0$, the raw
+momentum gives $m^{-3/10}$ in place of the $m^{-1/10}$ position rate.
+Both comparisons are on intervals bounded away from zero.

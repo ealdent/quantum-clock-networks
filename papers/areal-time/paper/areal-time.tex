@@ -53,31 +53,26 @@ Reading areal time from an unknown quantum state in polarized Gowdy cosmology\pa
 \vspace{6pt}
 \begingroup\small
 \noindent\textbf{Abstract.}
-Can an observer recover the area of the symmetry orbits from gravitational
-waves without knowing their preparation or the gain of the detector?
-In polarized vacuum $T^3$ Gowdy cosmology, a binary comparison of raw
-powers at harmonics $k$ and $2k$ removes the common gain.
-For a family of oscillator references we find that exact probabilities
-identify areal time precisely when the exponent $p$ in a weighted
-occupation condition is at least 3. A separate question is whether
-the condition itself selects a preferred slice. The upper endpoint
-for propagation is 5 for the instantaneous Hamiltonian vacuum,
-7 on retaining the amplitude derivative, and $4n+3$ for the $n$th
-full WKB iteration starting at the massless frequency. An exactly
-transported Hankel reference has no finite upper endpoint.
-We give an exact finite-band ambiguity cost and matching bounds, up to
-constants, for estimation with finite preparations, partial access to
-harmonics and uncertain relative gains. The statistical lower bound
-allows adaptive access to raw positions. The upper bound uses commuting
-bits and permits entanglement across harmonics. At perfect relative
-calibration even collective measurements of the scaled canonical
-modes have the same rate. At weight $k^4$, after the large-copy limit, an unknown common gain
-increases the leading root mean squared error by $50\%$.
-For relative power errors bounded by
-$\eta/k^2$, changing the comparison from $(k,2k)$ to $(k,2k^2)$
-reduces the limiting inverse-squared-area error from $40\eta/3$
-to $8\eta$ before saturation by the parameter range. These results
-concern an existing reduced time coordinate.
+In polarized vacuum $T^3$ Gowdy cosmology, can a single slice
+of the gravitational wave field tell us the area of the symmetry orbits?
+The answer depends on which observables are calibrated. For the raw
+canonical momentum, finite excitation energy of the scaled field suffices
+for recovery from exact probabilities of bounded dilation tests.
+The tests tolerate arbitrary reciprocal gains. If only positions
+with an unknown common gain are available, comparing powers at two
+harmonics requires the stronger weight $p\ge3$ on the occupation
+numbers, where finite energy corresponds to $p=1$. With both an
+unknown momentum shift and independent gain uncertainties the
+threshold can rise to $p=5$. We construct indistinguishable physical
+states below the thresholds. We also determine when the preparation
+condition itself singles out a slice. The upper threshold for
+propagation is $5$ for the instantaneous vacuum, $4n+3$ for full
+WKB iteration $n\ge1$, and infinite for a transported Hankel vacuum.
+For known numerical budgets we give matching finite-sample rates
+against adaptive readers and sharp many-preparation limits.
+At $p=4$, loss of a common position calibration increases the leading
+error for inverse squared area by $50\%$ relative to calibrated scaled
+positions. These results concern an existing reduced time coordinate.
 \par\endgroup
 
 \section{What would make a time label observable?}
@@ -102,6 +97,17 @@ thresholds. At the critical weight, perfect relative calibration
 allows recovery from exact probabilities, yet the statistical
 precision improves only logarithmically with the number of
 preparations.
+
+A useful example is an unknown field of finite excitation energy.
+If the apparatus can couple to the symmetrized product of the
+original field and its canonical momentum, that energy condition is
+enough. The same condition leaves the area ambiguous to an observer
+who reads only relative field powers. Even with exact probabilities,
+a change in which momentum is coupled can reverse the conclusion.
+Sections~\ref{sec:geometry}--\ref{sec:vacua} establish the geometry
+of the preparation class. Sections~\ref{sec:meter}--\ref{sec:radius}
+analyze position readings and their precision. Section~\ref{sec:raw}
+gives the momentum comparison and the finite-energy result.
 
 \subsection{Relation to prior work}
 The reduction, scaled field and unitary implementation of its
@@ -207,6 +213,9 @@ history by unitary evolution.
 \input{extensions}
 \input{critical}
 \input{diameter}
+\input{momentum}
+\input{canonical}
+\input{orbit}
 \input{discussion}
 \input{direct}
 \input{references}

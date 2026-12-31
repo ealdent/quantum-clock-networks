@@ -1,0 +1,154 @@
+\section{Which momentum can the observer measure?}\label{sec:raw}
+
+The distinction between scaled and raw position data has a second
+consequence. The raw momentum contains a term of order $j^{-1}$
+in \eqref{eq:canonical}. It is larger than the $j^{-2}$ position
+signal. We now show precisely when this improves a reading.
+In particular, for one physically specified momentum, finite excitation
+energy alone suffices.
+
+This is a different experiment from supplying calibrated $(X,Y)$.
+The momentum shift by half the field already occurs in the canonical
+transformation of Corichi, Cortez and Mena Marugán
+\cite[Eq.~(3.9)]{CCM}. The freedom to add a multiple of the field to
+its momentum is discussed in \cite{CMV}. The dependence of cosmological
+squeezing on a choice of reference is studied in \cite{ABR,CC}.
+The comparison of power and quantum measurements in \cite{PCAS}
+assumes a parametrized family of perturbation states. Here each
+candidate area allows an entire class of preparations.
+
+\subsection{A bounded, invariant momentum test}\label{sec:bitshift}
+
+Work on a compact interval $0<l\le v=1/t\le H$, $l<H$, with $H^2\le L$.
+We report errors for $v$ in this section. The observer receives the
+canonical pair in a selected doublet, in both real members,
+\begin{equation}\label{eq:shifted}
+ X'_j=g_j\sqrt j\,q_j=\sqrt{G_j}X_j,\qquad
+ Y'_j=\frac{p_{q,j}+\lambda q_j}{g_j\sqrt j}
+     =\frac{Y_j-\mu vX_j/j}{\sqrt{G_j}},
+ \quad G_j=g_j^2/t,\quad \mu=\tfrac12-\lambda .
+\end{equation}
+The positive gains are reciprocal, as required to keep the commutator.
+The physical momentum $p_q$ has $\mu=1/2$. We also allow a single
+unknown $\mu$ in a fixed nondegenerate interval $[\mu_-,\mu_+]$
+inside $[0,1/2]$, constant across the modes and the preparations.
+This describes uncertainty in the apparatus. If one can independently
+add a known multiple of the raw field to the measured momentum, one has
+supplied extra calibration. Only finite sets of these variables are
+observed. No infinite product of gain changes is assumed to be unitary.
+
+Let $\chi_j$ be the negative of the reference cross moment in this frame.
+By \eqref{eq:excess}, setting $M=\mu v$ gives
+\begin{equation}\label{eq:cross}
+ \chi_j=\frac{M/j-b_j}{\rho_j}
+       =\frac M j-\frac{C(v,M)}{j^3}+O(j^{-5}),\qquad
+ C(v,M)=\frac{Mv^2+\kappa v^3}{8}.
+\end{equation}
+Here $\kappa=0$ for the instantaneous Hamiltonian and $\kappa=1$
+for full WKB at any fixed iteration $n\ge1$ and for Hankel.
+The expansion and its first parameter derivatives are uniform on
+compact sets by Section~\ref{sec:vacua}. In particular $\chi_j$ does
+not depend on $G_j$.
+
+In the measured position coordinates of a real doublet use the
+unitary dilation $(U_d\psi)(x)=d\,\psi(dx)$ for $d>0$. Its generator
+is the symmetrized product of position and momentum summed over the
+two real members, the usual squeeze generator \cite[Eq.~(5)]{KOZ}.
+It commutes with rotations and with changes of reciprocal scale.
+The two Kraus operators $(I\pm iU_d)/2$ define a binary instrument
+by interference with a controlled dilation. Both preserve the finite
+oscillator form domain. In the reference state the complex Gaussian
+has precision $r'=\rho_j/G_j$ and shear $-r'\chi_j$.
+Direct integration gives
+\[
+ \langle U_d\rangle=\frac{2d}{1+d^2+i(d^2-1)\chi_j},\qquad
+ \Pr(+)=\tfrac12(1-\Im\langle U_d\rangle).
+\]
+We use $d=2$ and denote the reference probability by
+\begin{equation}\label{eq:dil}
+ f_j=\tfrac12+\frac{6\chi_j}{25+9\chi_j^2}.
+\end{equation}
+The bit is invariant even if the gain changes on every trial.
+The dilation is defined by the supplied canonical pair. Changing
+$\lambda$ changes the physical operation.
+
+\begin{theorem}[Calibration and the critical weight]\label{thm:canonical}
+Suppose the ideal data comprise all probabilities of the allowed
+measurements on finite sets of harmonics. The following thresholds
+are necessary and sufficient for identification throughout the
+preparation class, with no common numerical budget.
+\begin{center}\normalfont
+\begin{tabular}{@{}llc@{}}
+\toprule
+Available momentum & Position calibration & Required $p$\\
+\midrule
+Raw $p_q$ & Arbitrary reciprocal gains & $p\ge1$\\
+Unknown common shift & One common unknown gain & $p\ge3$\\
+Unknown common shift & Arbitrary reciprocal gains & $p\ge5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the last row assume $\mu_->0$ or $\kappa=1$. With the instantaneous
+reference and $\mu_-=0$, that row fails at every $p$.
+The first and last rows use just the dilation probabilities
+\eqref{eq:dil}. The middle row uses position comparisons.
+\end{theorem}
+
+\begin{proof}
+If $b_j^{\rm obs}$ are the actual dilation probabilities, the
+single-doublet version of \eqref{eq:local} bounds
+$|b_j^{\rm obs}-f_j|^2\le e_j/2$. Two candidate responses that explain
+the same data must therefore have a square-summable difference with
+weight $j^p$. The reference probabilities satisfy
+\begin{equation}\label{eq:crosscoeff}
+ \frac{25}6j(f_j-\tfrac12)
+ =M-\frac{C(v,M)+9M^3/25}{j^2}+O(j^{-4}).
+\end{equation}
+Unequal $M$ is excluded at $p\ge1$. For the raw momentum one can
+explicitly recover $v$ as the limit of
+\[
+ \frac{25}{3}\frac{\sum_{j\le N}(b_j^{\rm obs}-1/2)}
+                         {\sum_{j\le N}1/j}
+\]
+by weighted Cauchy--Schwarz. With $M$ matched, $p\ge5$ also forces
+$C$ to agree. Since $\partial_v C=(2Mv+3\kappa v^2)/8>0$ under the
+last-row assumption, this determines $v$. The middle-row upper bound
+is Theorem~\ref{thm:ident}.
+
+For the converse use products of physical Gaussians. Below $p=1$
+choose $G_j=1$ in each hypothesis and the same measured covariance
+$I$ throughout. The required covariance in $(X,Y)$ is $A(1,\mu v/j)$,
+costing $O(j^{-2})$. With an unknown shift,
+choose two close distinct inverse areas and admissible $\mu$ values
+giving the same $M$, possible by starting in the interior.
+Take the massless vacuum in $(X,Y)$ at each and $G_j=1$. The measured
+states coincide and the cost is $O(j^{-4})$.
+
+Finally allow $G_j=\rho_j$ independently at each label. In this frame
+the reference is $A(1,-\chi_j)$. Use the same measured covariance
+$A(1,-M/j)$ for both. Their individual costs are
+$(\chi_j-M/j)^2=O(j^{-6})$. In canonical coordinates the substitutions
+differ from the respective references by a square-summable sequence
+of shears, so the Gaussian products exist. For $\mu=\kappa=0$ every
+$\chi_j$ vanishes and the two reference vacua themselves match.
+\end{proof}
+
+\paragraph{A physical meaning of the first threshold.}
+The instantaneous Hamiltonian of the scaled field gives, after
+subtracting the ground energy of each doublet,
+\begin{equation}\label{eq:energy}
+ \langle H_j\rangle-jr_j
+ =\frac j2(Q_j+r_j^2P_j-2r_j)=\frac{jr_j}{2}e_j^{\rm inst}.
+\end{equation}
+At fixed positive area $r_j$ is bounded above and below. Thus finite
+total excitation energy is \emph{exactly} the $p=1$ condition.
+Its finiteness propagates by Theorem~\ref{thm:threshold}. The same
+domain is obtained for the other references since their discrepancy
+from the instantaneous one is $O(j^{-6})$. An observer who knows
+which momentum is coupled can therefore read the area from ideal
+probabilities under an energy condition that permits the whole history.
+This energy is that of the reduced scaled field. It is neither the
+Hamiltonian constraint nor the energy of an external apparatus.
+With uncalibrated shifts and per-mode gains the last row instead
+requires a weight at which the instantaneous prior already selects a
+slice. At first full WKB order a window $5\le p<7$ remains.
