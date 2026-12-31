@@ -3,7 +3,7 @@ import Evenhanded
 import Waveclocks
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
-/- **In nearly every state that never changes, nothing happens.** Take all states with one energy. They are the states `∑ i, x i • u i` with amplitudes `x`, for a list `u` of states of this energy at right angles. Choose the amplitudes evenly. Then a thing that is not the clock is connected with the steps of the hand only by about `1 / √D`, where `D` is the number of states in the list. So in the history that the clock makes, the thing shows the same at all times, up to about `K / √D`. -/
+/- **In nearly every state that never changes, nothing happens.** Take all states with one energy. They are the states `∑ i, x i • u i` with amplitudes `x`, for a list `u` of states of this energy at right angles. Choose the amplitudes evenly. Then a thing that is not the clock is connected with the steps of the hand only by about `1 / √D`, where `D` is the number of states in the list. So in the history that the clock makes, the thing shows the same at all times, up to about `K / √D` for all moments at once and about `√(K / D)` at one given moment. With two states of one energy this fails: there is an unchanging state in which a thing swings (`atom_swings`). -/
 namespace Uneventful
 open scoped InnerProductSpace ComplexConjugate
 open MeasureTheory ContinuousLinearMap Happens
@@ -423,6 +423,163 @@ theorem except_few (h : Fair ν) (two : 2 ≤ Fintype.card ι) (hu : Orthonormal
 
 end rare
 
+section moment
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V] {ι : Type*} [Fintype ι] [DecidableEq ι] {ν : Measure (ι → ℂ)} [IsProbabilityMeasure ν] {b B : V →L[ℂ] V} {u : ι → V} {K : ℕ} {z : ℂ}
+
+theorem pow_full (full : b * adjoint b = 1) (d : ℕ) : b ^ d * adjoint b ^ d = 1 := by
+  induction d with
+  | zero => rw [pow_zero, pow_zero, mul_one]
+  | succ d ih => rw [pow_succ, pow_succ', mul_assoc, ← mul_assoc b, full, one_mul, ih]
+
+/-- **States with different numbers of steps are connected only through the right number of steps of the hand.** `v` has `n` steps and `v'` has `n'` steps. The hand can always be set back (`b * adjoint b = 1`), and `B` commutes with the hand and with its adjoint. Then `⟪v, B b^d v'⟫ = 0` unless `n' = n + d`. -/
+theorem Counted.across (full : b * adjoint b = 1) (com : B * b = b * B) (com' : B * adjoint b = adjoint b * B) {v v' w w' : V} {n n' : ℕ} (e : v = (adjoint b ^ n) w) (o : (b ^ (n + 1)) v = 0) (e' : v' = (adjoint b ^ n') w') (o' : (b ^ (n' + 1)) v' = 0) {d : ℕ} (ne : n' ≠ n + d) : ⟪v, B ((b ^ d) v')⟫_ℂ = 0 := by
+  rcases Nat.lt_or_gt_of_ne ne with h | h
+  · have q : b ^ n * (B * b ^ d) = B * (b ^ (n + d - (n' + 1)) * b ^ (n' + 1)) := by
+      rw [← mul_assoc, ← ((show Commute B b from com).pow_right n).eq, mul_assoc, ← pow_add, ← pow_add]
+      congr 2
+      omega
+    calc ⟪v, B ((b ^ d) v')⟫_ℂ = ⟪adjoint (b ^ n) w, B ((b ^ d) v')⟫_ℂ := by rw [← adjoint_pow, ← e]
+      _ = ⟪w, (b ^ n * (B * b ^ d)) v'⟫_ℂ := adjoint_inner_left _ _ _
+      _ = ⟪w, B ((b ^ (n + d - (n' + 1))) ((b ^ (n' + 1)) v'))⟫_ℂ := by rw [q]; rfl
+      _ = 0 := by rw [o', map_zero, map_zero, inner_zero_right]
+  · obtain ⟨r, rfl⟩ : ∃ r, n' = d + r := ⟨n' - d, by omega⟩
+    have s : b ^ d * adjoint b ^ (d + r) = adjoint b ^ r := by rw [pow_add, ← mul_assoc, pow_full full, one_mul]
+    have bv : (b ^ d) v' = (adjoint b ^ r) w' := by rw [e', ← ContinuousLinearMap.mul_apply, s]
+    have c : B ((adjoint b ^ r) w') = (adjoint b ^ r) (B w') := congrArg (fun T : V →L[ℂ] V => T w') ((show Commute B (adjoint b) from com').pow_right r).eq
+    have p : b ^ r = b ^ (r - (n + 1)) * b ^ (n + 1) := by
+      rw [← pow_add]
+      congr 1
+      omega
+    calc ⟪v, B ((b ^ d) v')⟫_ℂ = ⟪v, adjoint (b ^ r) (B w')⟫_ℂ := by rw [bv, c, adjoint_pow]
+      _ = ⟪(b ^ r) v, B w'⟫_ℂ := adjoint_inner_right _ _ _
+      _ = ⟪(b ^ (r - (n + 1))) ((b ^ (n + 1)) v), B w'⟫_ℂ := by rw [p]; rfl
+      _ = 0 := by rw [o, map_zero, inner_zero_left]
+
+/-- The same for steps back: `⟪b^d v', B v⟫ = 0` unless `n' = n + d`. -/
+theorem Counted.across' (full : b * adjoint b = 1) (com : B * b = b * B) (com' : B * adjoint b = adjoint b * B) {v v' w w' : V} {n n' : ℕ} (e : v = (adjoint b ^ n) w) (o : (b ^ (n + 1)) v = 0) (e' : v' = (adjoint b ^ n') w') (o' : (b ^ (n' + 1)) v' = 0) {d : ℕ} (ne : n' ≠ n + d) : ⟪(b ^ d) v', B v⟫_ℂ = 0 := by
+  have a1 : adjoint B * b = b * adjoint B := by
+    have := congrArg star com'
+    simp only [star_mul, ContinuousLinearMap.star_eq_adjoint, adjoint_adjoint] at this
+    exact this.symm
+  have a2 : adjoint B * adjoint b = adjoint b * adjoint B := by
+    have := congrArg star com
+    simp only [star_mul, ContinuousLinearMap.star_eq_adjoint] at this
+    exact this.symm
+  rw [← inner_conj_symm, ← adjoint_inner_right B v ((b ^ d) v'), Counted.across full a1 a2 e o e' o' ne, map_zero]
+
+/-- The connection `link` between a state with `n` steps and a state with `n'` steps is zero unless `n' + l = n + m`. -/
+theorem link_apart (full : b * adjoint b = 1) (com : B * b = b * B) (com' : B * adjoint b = adjoint b * B) {v v' w w' : V} {n n' : ℕ} (e : v = (adjoint b ^ n) w) (o : (b ^ (n + 1)) v = 0) (e' : v' = (adjoint b ^ n') w') (o' : (b ^ (n' + 1)) v' = 0) {l m : ℕ} (ne : n' + l ≠ n + m) : ⟪v, link b B l m v'⟫_ℂ = 0 := by
+  unfold link
+  split_ifs with h
+  · exact Counted.across full com com' e o e' o' (by omega)
+  · rw [ContinuousLinearMap.mul_apply, adjoint_inner_right]
+    exact Counted.across' full com com' e' o' e o (by omega)
+
+/-- The operator whose mean in a state is the difference between what `B` shows at the moment `z` and what it shows in the unchanging state. -/
+noncomputable def drift (b B : V →L[ℂ] V) (K : ℕ) (z : ℂ) : V →L[ℂ] V := (K : ℂ)⁻¹ • ∑ l ∈ Finset.range K, ∑ m ∈ (Finset.range K).erase l, (z ^ l * conj z ^ m) • link b B l m
+
+theorem drift_inner (b B : V →L[ℂ] V) (K : ℕ) (z : ℂ) (x y : V) : ⟪x, drift b B K z y⟫_ℂ = (K : ℂ)⁻¹ * ∑ l ∈ Finset.range K, ∑ m ∈ (Finset.range K).erase l, z ^ l * conj z ^ m * ⟪x, link b B l m y⟫_ℂ := by
+  simp only [drift, ContinuousLinearMap.smul_apply, ContinuousLinearMap.sum_apply, inner_smul_right, inner_sum]
+
+theorem course_drift (b B : V →L[ℂ] V) (Φ : V) (hK : K ≠ 0) (hz : ‖z‖ = 1) : course b B Φ K z - ⟪Φ, B Φ⟫_ℂ = ⟪Φ, drift b B K z Φ⟫_ℂ := by
+  have k0 : (K : ℂ) ≠ 0 := by exact_mod_cast hK
+  have zz : z * conj z = 1 := by rw [Complex.mul_conj, Complex.normSq_eq_norm_sq, hz]; simp
+  have split : ∀ l ∈ Finset.range K, ∑ m ∈ Finset.range K, z ^ l * conj z ^ m * tie b B Φ l m = ⟪Φ, B Φ⟫_ℂ + ∑ m ∈ (Finset.range K).erase l, z ^ l * conj z ^ m * tie b B Φ l m := fun l hl => by
+    rw [← Finset.add_sum_erase _ _ hl, ← mul_pow, zz, one_pow, one_mul, tie, if_pos le_rfl, Nat.sub_self, pow_zero, ContinuousLinearMap.one_apply]
+  rw [drift_inner, course, Finset.sum_congr rfl split, Finset.sum_add_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_add, inv_mul_cancel_left₀ k0, add_sub_cancel_left]
+  simp only [tie_link]
+
+theorem lone_sq {α : Type*} (s : Finset α) (f : α → ℂ) (lone : ∀ i ∈ s, ∀ j ∈ s, f i ≠ 0 → f j ≠ 0 → i = j) : ‖∑ i ∈ s, f i‖ ^ 2 ≤ ∑ i ∈ s, ‖f i‖ ^ 2 := by
+  by_cases h : ∃ i ∈ s, f i ≠ 0
+  · obtain ⟨i, hi, fi⟩ := h
+    rw [Finset.sum_eq_single_of_mem i hi fun j hj ji => by_contra fun fj => ji (lone j hj i hi fj fi)]
+    exact Finset.single_le_sum (f := fun i => ‖f i‖ ^ 2) (fun _ _ => sq_nonneg _) hi
+  · push_neg at h
+    rw [Finset.sum_eq_zero h, norm_zero, zero_pow two_ne_zero]
+    exact Finset.sum_nonneg fun _ _ => sq_nonneg _
+
+theorem scaled_sq (hK : K ≠ 0) (Y : ℕ → ℂ) : ‖(K : ℂ)⁻¹ * ∑ l ∈ Finset.range K, Y l‖ ^ 2 ≤ (K : ℝ)⁻¹ * ∑ l ∈ Finset.range K, ‖Y l‖ ^ 2 := by
+  have kne : (K : ℝ) ≠ 0 := by exact_mod_cast hK
+  have s := sum_sq_le (Finset.range K) fun l => ‖Y l‖
+  rw [Finset.card_range] at s
+  have s1 : ‖∑ l ∈ Finset.range K, Y l‖ ^ 2 ≤ K * ∑ l ∈ Finset.range K, ‖Y l‖ ^ 2 := (pow_le_pow_left₀ (norm_nonneg _) (norm_sum_le _ _) 2).trans s
+  rw [norm_mul, norm_inv, Complex.norm_natCast, mul_pow]
+  calc ((K : ℝ)⁻¹) ^ 2 * ‖∑ l ∈ Finset.range K, Y l‖ ^ 2 ≤ ((K : ℝ)⁻¹) ^ 2 * (K * ∑ l ∈ Finset.range K, ‖Y l‖ ^ 2) := mul_le_mul_of_nonneg_left s1 (sq_nonneg _)
+    _ = (K : ℝ)⁻¹ * ∑ l ∈ Finset.range K, ‖Y l‖ ^ 2 := by rw [sq, mul_assoc, inv_mul_cancel_left₀ kne]
+
+/-- Between two states with definite numbers of steps, each row of `drift` has at most one connection that is not zero. So the squares add. -/
+theorem drift_entry (full : b * adjoint b = 1) (com : B * b = b * B) (com' : B * adjoint b = adjoint b * B) {v v' w w' : V} {n n' : ℕ} (e : v = (adjoint b ^ n) w) (o : (b ^ (n + 1)) v = 0) (e' : v' = (adjoint b ^ n') w') (o' : (b ^ (n' + 1)) v' = 0) (hK : K ≠ 0) (hz : ‖z‖ = 1) : ‖⟪v, drift b B K z v'⟫_ℂ‖ ^ 2 ≤ (K : ℝ)⁻¹ * ∑ l ∈ Finset.range K, ∑ m ∈ (Finset.range K).erase l, ‖⟪v, link b B l m v'⟫_ℂ‖ ^ 2 := by
+  have row : ∀ l ∈ Finset.range K, ‖∑ m ∈ (Finset.range K).erase l, z ^ l * conj z ^ m * ⟪v, link b B l m v'⟫_ℂ‖ ^ 2 ≤ ∑ m ∈ (Finset.range K).erase l, ‖⟪v, link b B l m v'⟫_ℂ‖ ^ 2 := fun l _ => by
+    refine (lone_sq _ _ fun i _ j _ fi fj => ?_).trans_eq (Finset.sum_congr rfl fun m _ => ?_)
+    · have ei : n' + l = n + i := by_contra fun ne => fi (by rw [link_apart full com com' e o e' o' ne, mul_zero])
+      have ej : n' + l = n + j := by_contra fun ne => fj (by rw [link_apart full com com' e o e' o' ne, mul_zero])
+      omega
+    · rw [norm_mul, norm_mul, norm_pow, norm_pow, RCLike.norm_conj, hz, one_pow, one_pow, one_mul, one_mul]
+  rw [drift_inner]
+  exact (scaled_sq hK _).trans (mul_le_mul_of_nonneg_left (Finset.sum_le_sum row) (inv_nonneg.mpr (Nat.cast_nonneg K)))
+
+omit [CompleteSpace V] in
+theorem entries_le (hu : Orthonormal ℂ u) (A : V →L[ℂ] V) : ∑ p ∈ (Finset.univ : Finset ι).offDiag, ‖⟪u p.1, A (u p.2)⟫_ℂ‖ ^ 2 ≤ Fintype.card ι * ‖A‖ ^ 2 := by
+  calc ∑ p ∈ (Finset.univ : Finset ι).offDiag, ‖⟪u p.1, A (u p.2)⟫_ℂ‖ ^ 2 ≤ ∑ p ∈ (Finset.univ : Finset ι) ×ˢ (Finset.univ : Finset ι), ‖⟪u p.1, A (u p.2)⟫_ℂ‖ ^ 2 :=
+        Finset.sum_le_sum_of_subset_of_nonneg (fun p _ => Finset.mem_product.mpr ⟨Finset.mem_univ _, Finset.mem_univ _⟩) fun p _ _ => sq_nonneg _
+    _ = ∑ j, ∑ i, ‖⟪u i, A (u j)⟫_ℂ‖ ^ 2 := by rw [Finset.sum_product, Finset.sum_comm]
+    _ ≤ ∑ _j : ι, ‖A‖ ^ 2 := Finset.sum_le_sum fun j _ => (hu.sum_inner_products_le (A (u j))).trans (pow_le_pow_left₀ (norm_nonneg _) ((A.le_opNorm _).trans_eq (by rw [hu.1 j, mul_one])) 2)
+    _ = Fintype.card ι * ‖A‖ ^ 2 := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+
+omit [CompleteSpace V] in
+theorem mean_le (h : Fair ν) (two : 2 ≤ Fintype.card ι) (u : ι → V) (A : V →L[ℂ] V) (diag : ∀ i, ⟪u i, A (u i)⟫_ℂ = 0) : ∫ x, ‖⟪state u x, A (state u x)⟫_ℂ‖ ^ 2 ∂ν ≤ (∑ p ∈ (Finset.univ : Finset ι).offDiag, ‖⟪u p.1, A (u p.2)⟫_ℂ‖ ^ 2) / (Fintype.card ι * (Fintype.card ι - 1)) := by
+  have D2 : (2 : ℝ) ≤ Fintype.card ι := by exact_mod_cast two
+  have m : ∀ p ∈ (Finset.univ : Finset ι).offDiag, ∫ x, ‖x p.1‖ ^ 2 * ‖x p.2‖ ^ 2 ∂ν ≤ 1 / (Fintype.card ι * (Fintype.card ι - 1)) := fun p hp => by
+    rw [le_div_iff₀' (by nlinarith)]
+    exact h.few (Finset.mem_offDiag.mp hp).2.2
+  rw [mean_form h u A diag, div_eq_mul_one_div, Finset.sum_mul]
+  exact Finset.sum_le_sum fun p hp => mul_le_mul_of_nonneg_left (m p hp) (sq_nonneg _)
+
+/-- The mean square of `drift` over the states. -/
+theorem mean_drift (h : Fair ν) (two : 2 ≤ Fintype.card ι) (hu : Orthonormal ℂ u) (steps : ∀ i, Counted b (u i)) (small : ‖b‖ ≤ 1) (full : b * adjoint b = 1) (com : B * b = b * B) (com' : B * adjoint b = adjoint b * B) (hK : K ≠ 0) (hz : ‖z‖ = 1) : ∫ x, ‖⟪state u x, drift b B K z (state u x)⟫_ℂ‖ ^ 2 ∂ν ≤ (K - 1) * ‖B‖ ^ 2 / (Fintype.card ι - 1) := by
+  have D2 : (2 : ℝ) ≤ Fintype.card ι := by exact_mod_cast two
+  have k0 : (0 : ℝ) < K := by exact_mod_cast Nat.pos_of_ne_zero hK
+  choose N w eN oN using steps
+  have diag : ∀ i, ⟪u i, drift b B K z (u i)⟫_ℂ = 0 := fun i => by
+    have zero : ∑ l ∈ Finset.range K, ∑ m ∈ (Finset.range K).erase l, z ^ l * conj z ^ m * ⟪u i, link b B l m (u i)⟫_ℂ = 0 := Finset.sum_eq_zero fun l _ => Finset.sum_eq_zero fun m hm => by
+      rw [link_none ⟨N i, w i, eN i, oN i⟩ com com' (Finset.ne_of_mem_erase hm).symm, mul_zero]
+    rw [drift_inner, zero, mul_zero]
+  have cnt : ∑ l ∈ Finset.range K, ∑ _m ∈ (Finset.range K).erase l, ((Fintype.card ι : ℝ) * ‖B‖ ^ 2) = K * ((K - 1) * ((Fintype.card ι : ℝ) * ‖B‖ ^ 2)) := by
+    rw [Finset.sum_congr rfl fun l hl => show ∑ _m ∈ (Finset.range K).erase l, ((Fintype.card ι : ℝ) * ‖B‖ ^ 2) = ((K - 1 : ℕ) : ℝ) * ((Fintype.card ι : ℝ) * ‖B‖ ^ 2) by rw [Finset.sum_const, Finset.card_erase_of_mem hl, Finset.card_range, nsmul_eq_mul], Finset.sum_const, Finset.card_range, nsmul_eq_mul, Nat.cast_sub (Nat.one_le_iff_ne_zero.mpr hK), Nat.cast_one]
+  have entries : ∑ p ∈ (Finset.univ : Finset ι).offDiag, ‖⟪u p.1, drift b B K z (u p.2)⟫_ℂ‖ ^ 2 ≤ (K - 1) * ((Fintype.card ι : ℝ) * ‖B‖ ^ 2) := by
+    calc ∑ p ∈ (Finset.univ : Finset ι).offDiag, ‖⟪u p.1, drift b B K z (u p.2)⟫_ℂ‖ ^ 2
+        ≤ ∑ p ∈ (Finset.univ : Finset ι).offDiag, (K : ℝ)⁻¹ * ∑ l ∈ Finset.range K, ∑ m ∈ (Finset.range K).erase l, ‖⟪u p.1, link b B l m (u p.2)⟫_ℂ‖ ^ 2 := Finset.sum_le_sum fun p _ => drift_entry full com com' (eN p.1) (oN p.1) (eN p.2) (oN p.2) hK hz
+      _ = (K : ℝ)⁻¹ * ∑ l ∈ Finset.range K, ∑ m ∈ (Finset.range K).erase l, ∑ p ∈ (Finset.univ : Finset ι).offDiag, ‖⟪u p.1, link b B l m (u p.2)⟫_ℂ‖ ^ 2 := by
+        rw [← Finset.mul_sum, Finset.sum_comm]
+        exact congrArg _ (Finset.sum_congr rfl fun l _ => Finset.sum_comm)
+      _ ≤ (K : ℝ)⁻¹ * ∑ l ∈ Finset.range K, ∑ _m ∈ (Finset.range K).erase l, ((Fintype.card ι : ℝ) * ‖B‖ ^ 2) := mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun l _ => Finset.sum_le_sum fun m _ => (entries_le hu _).trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) (link_small small B l m) 2) (Nat.cast_nonneg _))) (inv_nonneg.mpr k0.le)
+      _ = (K - 1) * ((Fintype.card ι : ℝ) * ‖B‖ ^ 2) := by rw [cnt, inv_mul_cancel_left₀ k0.ne']
+  refine (mean_le h two u _ diag).trans ((div_le_div_of_nonneg_right entries (by nlinarith)).trans_eq ?_)
+  have d0 : (Fintype.card ι : ℝ) ≠ 0 := by linarith
+  have d1 : (Fintype.card ι : ℝ) - 1 ≠ 0 := by linarith
+  field_simp
+
+/-- **At one given moment a thing differs little from what it shows in the unchanging state, on average over the states.** The assumptions are those of `mean_stir`, and the hand can always be set back (`b * adjoint b = 1`, true for a wave). Then states with different numbers of steps are connected only through the right number of steps of the hand, so connections with different numbers of steps do not add up. For one moment `z` the mean of the square of the difference is at most `(K - 1) ‖B‖ ^ 2 / (D - 1)`, in place of `K ^ 2 ‖B‖ ^ 2 / (D - 1)` for all moments at once. -/
+theorem mean_moment (h : Fair ν) (two : 2 ≤ Fintype.card ι) (hu : Orthonormal ℂ u) (steps : ∀ i, Counted b (u i)) (small : ‖b‖ ≤ 1) (full : b * adjoint b = 1) (com : B * b = b * B) (com' : B * adjoint b = adjoint b * B) (hK : K ≠ 0) (hz : ‖z‖ = 1) : ∫ x, ‖course b B (state u x) K z - ⟪state u x, B (state u x)⟫_ℂ‖ ^ 2 ∂ν ≤ (K - 1) * ‖B‖ ^ 2 / (Fintype.card ι - 1) := by
+  have key : ∀ x : ι → ℂ, course b B (state u x) K z - ⟪state u x, B (state u x)⟫_ℂ = ⟪state u x, drift b B K z (state u x)⟫_ℂ := fun x => course_drift b B (state u x) hK hz
+  simp only [key]
+  exact mean_drift h two hu steps small full com com' hK hz
+
+/-- **At one given moment, nothing happens to a given thing in nearly all states.** The assumptions are those of `mean_moment`. Take one moment `z` on the dial and any `η > 0`. The share of the states in which `B` differs at this moment by `η` or more from what it shows in the unchanging state is at most `(K - 1) ‖B‖ ^ 2 / ((D - 1) η ^ 2)`. -/
+theorem at_moment (h : Fair ν) (two : 2 ≤ Fintype.card ι) (hu : Orthonormal ℂ u) (steps : ∀ i, Counted b (u i)) (small : ‖b‖ ≤ 1) (full : b * adjoint b = 1) (com : B * b = b * B) (com' : B * adjoint b = adjoint b * B) (hK : K ≠ 0) (hz : ‖z‖ = 1) {η : ℝ} (η0 : 0 < η) : ν.real {x | η ≤ ‖course b B (state u x) K z - ⟪state u x, B (state u x)⟫_ℂ‖} ≤ (K - 1) * ‖B‖ ^ 2 / ((Fintype.card ι - 1) * η ^ 2) := by
+  have sub : {x | η ≤ ‖course b B (state u x) K z - ⟪state u x, B (state u x)⟫_ℂ‖} ⊆ {x | η ^ 2 ≤ ‖⟪state u x, drift b B K z (state u x)⟫_ℂ‖ ^ 2} := fun x hx => by
+    rw [Set.mem_setOf_eq, ← course_drift b B (state u x) hK hz]
+    exact pow_le_pow_left₀ η0.le hx 2
+  have m := mul_meas_ge_le_integral_of_nonneg (Filter.Eventually.of_forall fun x => sq_nonneg ‖⟪state u x, drift b B K z (state u x)⟫_ℂ‖) (form_integrable h hu (drift b B K z)) (η ^ 2)
+  calc ν.real {x | η ≤ ‖course b B (state u x) K z - ⟪state u x, B (state u x)⟫_ℂ‖} ≤ ν.real {x | η ^ 2 ≤ ‖⟪state u x, drift b B K z (state u x)⟫_ℂ‖ ^ 2} := measureReal_mono sub
+    _ ≤ (∫ x, ‖⟪state u x, drift b B K z (state u x)⟫_ℂ‖ ^ 2 ∂ν) / η ^ 2 := by
+      rw [le_div_iff₀' (by positivity)]
+      exact m
+    _ ≤ (K - 1) * ‖B‖ ^ 2 / (Fintype.card ι - 1) / η ^ 2 := div_le_div_of_nonneg_right (mean_drift h two hu steps small full com com' hK hz) (sq_nonneg _)
+    _ = (K - 1) * ‖B‖ ^ 2 / ((Fintype.card ι - 1) * η ^ 2) := div_div _ _ _
+
+end moment
+
 section history
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] {b B : V →L[ℂ] V} {Φ : V} {K : ℕ} {z : ℂ} {ε : ℝ}
 
@@ -434,6 +591,28 @@ theorem history (small : ∀ v, ‖b v‖ ≤ ‖v‖) (one : ‖Φ‖ = 1) (e0 
   exact (norm_add_le _ _).trans (add_le_add (happens small one e0 high apart hK hz) (calm b B Φ hK hz))
 
 end history
+
+section asked
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V] {ι : Type*} [Fintype ι] [DecidableEq ι] {ν : Measure (ι → ℂ)} [IsProbabilityMeasure ν] {b B : V →L[ℂ] V} {u : ι → V} {K : ℕ}
+
+omit [CompleteSpace V] [DecidableEq ι] in
+theorem state_map (A : V →L[ℂ] V) (u : ι → V) (x : ι → ℂ) : A (state u x) = state (fun i => A (u i)) x := by
+  simp only [state, map_sum, map_smul]
+
+/-- **The same for what is really found after asking.** In addition `K - 1` steps of the hand keep the states of the list of length one and at right angles. For a wave this holds if every state of the list has at least `K - 1` quanta in the wave (`wave_keeps`). Then no quanta are missing, and `Happens.course` is what `B` shows in the state after the clock has been asked for the time and has answered `z` (`Happens.happens` without error). The share of the states in which this differs for some answer `z` by `η` or more from what `B` shows in the unchanging state is at most `K ^ 2 ‖B‖ ^ 2 / ((D - 1) η ^ 2)`. -/
+theorem asked (h : Fair ν) (two : 2 ≤ Fintype.card ι) (hu : Orthonormal ℂ u) (steps : ∀ i, Counted b (u i)) (small : ‖b‖ ≤ 1) (com : B * b = b * B) (com' : B * adjoint b = adjoint b * B) (keep : Orthonormal ℂ fun i => (b ^ (K - 1)) (u i)) (hK : K ≠ 0) {η : ℝ} (η0 : 0 < η) :
+    ν.real {x | ∃ z : ℂ, ‖z‖ = 1 ∧ η ≤ ‖⟪Within.ask b K z (state u x), B (Within.ask b K z (state u x))⟫_ℂ - ⟪state u x, B (state u x)⟫_ℂ‖} ≤ K ^ 2 * ‖B‖ ^ 2 / ((Fintype.card ι - 1) * η ^ 2) := by
+  have sm : ∀ v, ‖b v‖ ≤ ‖v‖ := fun v => (b.le_opNorm v).trans (mul_le_of_le_one_left (norm_nonneg _) small)
+  have exact : ∀ᵐ x ∂ν, ∀ z : ℂ, ‖z‖ = 1 → ⟪Within.ask b K z (state u x), B (Within.ask b K z (state u x))⟫_ℂ = course b B (state u x) K z := h.unit.mono fun x hx z hz => by
+    have one : ‖state u x‖ = 1 := (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).mp ((state_norm hu x).trans hx)
+    have kept : ‖(b ^ (K - 1)) (state u x)‖ ^ 2 = 1 := by rw [state_map, state_norm keep x, hx]
+    have high : 1 - (0 : ℝ) ^ 2 ≤ ‖(b ^ (K - 1)) (state u x)‖ ^ 2 := by rw [kept]; norm_num
+    have := happens (B := B) sm one le_rfl high com hK hz
+    rwa [mul_zero, zero_mul, norm_le_zero_iff, sub_eq_zero] at this
+  have sub : {x | ∃ z : ℂ, ‖z‖ = 1 ∧ η ≤ ‖⟪Within.ask b K z (state u x), B (Within.ask b K z (state u x))⟫_ℂ - ⟪state u x, B (state u x)⟫_ℂ‖} ≤ᵐ[ν] {x | ∃ z : ℂ, ‖z‖ = 1 ∧ η ≤ ‖course b B (state u x) K z - ⟪state u x, B (state u x)⟫_ℂ‖} := exact.mono fun x hx ⟨z, hz, hη⟩ => ⟨z, hz, by rwa [← hx z hz]⟩
+  exact (ENNReal.toReal_mono (measure_ne_top ν _) (measure_mono_ae sub)).trans (nearly_all h two hu steps small com com' hK η0)
+
+end asked
 
 section haar
 open Evenhanded
@@ -509,10 +688,15 @@ end haar
 section all
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V] {ι : Type*} [Fintype ι] [DecidableEq ι] {b B : V →L[ℂ] V} {u : ι → V} {K : ℕ}
 
-/-- **Clocks are common, events are rare.** `u` is a list of `D ≥ 2` states at right angles, for example a basis of the states with one energy. Each state of the list has a definite number of steps of the hand `b` (`Counted`), `‖b‖ ≤ 1`, and `B` commutes with `b` and with its adjoint. Average over all states `∑ i, x i • u i` of length one, with the average that prefers none (`haar`). Take any `η > 0`. The share of the states in which `B` shows, at some time on the dial of `K` moments, something that differs by `η` or more from what it shows in the unchanging state, is at most `K ^ 2 ‖B‖ ^ 2 / ((D - 1) η ^ 2)`. -/
+/-- **Clocks are common, events are rare.** `u` is a list of `D ≥ 2` states at right angles, for example a basis of the states with one energy. Each state of the list has a definite number of steps of the hand `b` (`Counted`), `‖b‖ ≤ 1`, and `B` commutes with `b` and with its adjoint. Average over all states `∑ i, x i • u i` of length one, with the average that prefers none (`haar`). Take any `η > 0`. The share of the states in which `B` differs at some moment by `η` or more from what it shows in the unchanging state is at most `K ^ 2 ‖B‖ ^ 2 / ((D - 1) η ^ 2)`. Here `K` is the number of marks on the dial, and what `B` shows at the moment `z` is the formula `Happens.course`. This formula is what `B` really shows after the clock has been asked for the time, if `K - 1` steps of the hand keep the length of the state (`Happens.happens` and `asked`). For a wave this means that every state of the list has at least `K - 1` quanta in the wave (`wave_keeps`). With fewer quanta the formula and what is found after asking differ (`swings`). -/
 theorem uneventful {ψ : EuclideanSpace ℂ ι} (one : ‖ψ‖ = 1) (two : 2 ≤ Fintype.card ι) (hu : Orthonormal ℂ u) (steps : ∀ i, Counted b (u i)) (small : ‖b‖ ≤ 1) (com : B * b = b * B) (com' : B * adjoint b = adjoint b * B) (hK : K ≠ 0) {η : ℝ} (η0 : 0 < η) :
     (haar ι ψ).real {x | ∃ z : ℂ, ‖z‖ = 1 ∧ η ≤ ‖course b B (state u x) K z - ⟪state u x, B (state u x)⟫_ℂ‖} ≤ K ^ 2 * ‖B‖ ^ 2 / ((Fintype.card ι - 1) * η ^ 2) :=
   nearly_all (haar_fair one) two hu steps small com com' hK η0
+
+/-- **The same at one given moment, with a smaller bound.** In addition the hand can always be set back (`b * adjoint b = 1`, true for a wave: `hand_full`). Take one moment `z` on the dial. The share of the states in which `B` differs at this moment by `η` or more from what it shows in the unchanging state is at most `(K - 1) ‖B‖ ^ 2 / ((D - 1) η ^ 2)`. -/
+theorem uneventful_at {ψ : EuclideanSpace ℂ ι} (one : ‖ψ‖ = 1) (two : 2 ≤ Fintype.card ι) (hu : Orthonormal ℂ u) (steps : ∀ i, Counted b (u i)) (small : ‖b‖ ≤ 1) (full : b * adjoint b = 1) (com : B * b = b * B) (com' : B * adjoint b = adjoint b * B) (hK : K ≠ 0) {z : ℂ} (hz : ‖z‖ = 1) {η : ℝ} (η0 : 0 < η) :
+    (haar ι ψ).real {x | η ≤ ‖course b B (state u x) K z - ⟪state u x, B (state u x)⟫_ℂ‖} ≤ (K - 1) * ‖B‖ ^ 2 / ((Fintype.card ι - 1) * η ^ 2) :=
+  at_moment (haar_fair one) two hu steps small full com com' hK hz η0
 
 end all
 
@@ -564,30 +748,70 @@ theorem law_only (ω : κ → ℝ) (R : ℝ → W ≃ₗᵢ[ℂ] W) (t : ℝ) (n
   · rw [h]
   · rw [map_zero, smul_zero, smul_zero]
 
+/-- The hand of a wave takes quanta out of a state with one pattern of quanta. -/
+theorem hand_pow_only (k : κ) (d : ℕ) (n : κ →₀ ℕ) (w : W) : (hand k ^ d) (only (n + Finsupp.single k d) w : Field κ W) = only n w := by
+  classical
+  refine same fun p => ?_
+  rw [hand_pow_at, only_at, only_at]
+  exact if_congr (add_left_inj _) rfl rfl
+
+/-- **With enough quanta, the steps of the hand keep a list of states of length one and at right angles.** Each state of the list has one pattern of quanta, with at least `d` quanta in the wave `k`. Then `d` steps of the hand of this wave lose nothing. -/
+theorem wave_keeps {ι : Type*} (k : κ) (d : ℕ) (n : ι → κ →₀ ℕ) (w : ι → W) (enough : ∀ i, d ≤ n i k) (hu : Orthonormal ℂ fun i => (only (n i) (w i) : Field κ W)) : Orthonormal ℂ fun i => (hand k ^ d) (only (n i) (w i) : Field κ W) := by
+  classical
+  have le : ∀ i, Finsupp.single k d ≤ n i := fun i j => by
+    by_cases h : k = j
+    · subst h
+      rw [Finsupp.single_eq_same]
+      exact enough i
+    · rw [Finsupp.single_eq_of_ne (Ne.symm h)]
+      exact Nat.zero_le _
+  have e : ∀ i, (hand k ^ d) (only (n i) (w i) : Field κ W) = only (n i - Finsupp.single k d) (w i) := fun i => by
+    conv_lhs => rw [← tsub_add_cancel_of_le (le i)]
+    exact hand_pow_only k d _ _
+  rw [orthonormal_iff_ite] at hu ⊢
+  intro i j
+  rw [← hu i j, e, e, only_inner, only_inner, only_at, only_at]
+  exact congrArg _ (if_congr (tsub_left_inj (le i) (le j)) rfl rfl)
+
+omit [Countable κ] [CompleteSpace W] in
+theorem beside_one : beside (κ := κ) (1 : W →L[ℂ] W) = 1 := ContinuousLinearMap.ext fun f => same fun n => by
+  rw [beside_at]
+  rfl
+
+omit [Countable κ] [CompleteSpace W] in
+theorem beside_single (B : W →L[ℂ] W) (n : κ →₀ ℕ) (w : W) : beside B (only n w : Field κ W) = only n (B w) := by
+  classical
+  refine same fun p => ?_
+  rw [beside_at, only_at, only_at]
+  split_ifs
+  · rfl
+  · rw [map_zero]
+
+/-- The hand of a wave can always be set back: putting a quantum in and taking it out changes nothing. -/
+theorem hand_full (k : κ) : hand (W := W) k * adjoint (hand (W := W) k) = 1 := by
+  have e : hand (W := W) k = take (Finsupp.single k 1) := ContinuousLinearMap.ext fun f => same fun n => by rw [hand_at, take_at]
+  rw [e]
+  exact lower_full _
+
+omit [Countable κ] in
+theorem inner_only (f : Field κ W) (n : κ →₀ ℕ) (w : W) : ⟪f, only n w⟫_ℂ = ⟪f n, w⟫_ℂ := by rw [← inner_conj_symm, only_inner, inner_conj_symm]
+
 end wave
 
 section swing
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] {b B : V →L[ℂ] V} {Φ : V} {K : ℕ} {z c : ℂ}
 
-/-- What a thing shows in the course of time, if the state connects it with one step of the hand only, by the number `c` in both directions, and two steps of the hand give nothing. -/
-theorem course_step (t0 : ⟪Φ, B Φ⟫_ℂ = 0) (t1 : ⟪Φ, B (b Φ)⟫_ℂ = c) (t1' : ⟪b Φ, B Φ⟫_ℂ = c) (t2 : (b ^ 2) Φ = 0) (hK : K ≠ 0) (hz : ‖z‖ = 1) : course b B Φ K z = (K - 1 : ℂ) / K * (c * (z + conj z)) := by
+/-- What a thing shows in the course of time, if the state connects it with one step of the hand only, by the number `c` in both directions. -/
+theorem course_step (fw : ∀ d : ℕ, ⟪Φ, B ((b ^ d) Φ)⟫_ℂ = if d = 1 then c else 0) (bw : ∀ d : ℕ, ⟪(b ^ d) Φ, B Φ⟫_ℂ = if d = 1 then c else 0) (hK : K ≠ 0) (hz : ‖z‖ = 1) : course b B Φ K z = (K - 1 : ℂ) / K * (c * (z + conj z)) := by
   have zz : z * conj z = 1 := by rw [Complex.mul_conj, Complex.normSq_eq_norm_sq, hz]; simp
   have k1 : ∀ l : ℕ, z ^ l * conj z ^ (l + 1) = conj z := fun l => by rw [pow_succ (conj z), ← mul_assoc, ← mul_pow, zz, one_pow, one_mul]
   have k2 : ∀ l : ℕ, z ^ (l + 1) * conj z ^ l = z := fun l => by rw [pow_succ z, mul_right_comm, ← mul_pow, zz, one_pow, one_mul]
-  have high : ∀ d : ℕ, 2 ≤ d → (b ^ d) Φ = 0 := fun d hd => by
-    obtain ⟨e, rfl⟩ := Nat.exists_eq_add_of_le hd
-    rw [add_comm, pow_add, ContinuousLinearMap.mul_apply, t2, map_zero]
   have T : ∀ l m : ℕ, tie b B Φ l m = (if m = l + 1 then c else 0) + (if l = m + 1 then c else 0) := fun l m => by
-    rcases lt_trichotomy l m with h | h | h
-    · rw [tie, if_pos h.le, if_neg (show ¬l = m + 1 by omega), add_zero]
-      by_cases e : m = l + 1
-      · rw [if_pos e, e, Nat.add_sub_cancel_left, pow_one, t1]
-      · rw [if_neg e, high (m - l) (by omega), map_zero, inner_zero_right]
-    · rw [h, tie, if_pos le_rfl, Nat.sub_self, pow_zero, ContinuousLinearMap.one_apply, t0, if_neg (show ¬m = m + 1 by omega), add_zero]
-    · rw [tie, if_neg (show ¬l ≤ m by omega), if_neg (show ¬m = l + 1 by omega), zero_add]
-      by_cases e : l = m + 1
-      · rw [if_pos e, e, Nat.add_sub_cancel_left, pow_one, t1']
-      · rw [if_neg e, high (l - m) (by omega), inner_zero_left]
+    by_cases h : l ≤ m
+    · rw [tie, if_pos h, fw, if_neg (show ¬l = m + 1 by omega), add_zero]
+      exact if_congr (by omega) rfl rfl
+    · rw [tie, if_neg h, bw, if_neg (show ¬m = l + 1 by omega), zero_add]
+      exact if_congr (by omega) rfl rfl
   have first : ∀ l ∈ Finset.range K, ∑ m ∈ Finset.range K, (if m = l + 1 then z ^ l * conj z ^ m * c else 0) = if l + 1 < K then c * conj z else 0 := fun l _ => by
     simp only [Finset.sum_ite_eq', Finset.mem_range]
     refine if_congr Iff.rfl ?_ rfl
@@ -620,101 +844,184 @@ theorem course_step (t0 : ⟪Φ, B Φ⟫_ℂ = 0) (t1 : ⟪Φ, B (b Φ)⟫_ℂ =
 end swing
 
 section atom
-open Stored Waveclocks
+open Stored Waveclocks OneTime Within
 variable {κ : Type*} [Countable κ] {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W]
 
-/-- The two states of a field and a thing with two states `e₀` and `e₁` that have the energy of one quantum of the wave `k`, if the upper state `e₁` of the thing has this energy: one quantum and the thing below, no quantum and the thing above. -/
-noncomputable def duo (k : κ) (e₀ e₁ : W) : Fin 2 → Field κ W := ![only (Finsupp.single k 1) e₀, only 0 e₁]
+/-- Two states of one energy of a field and a thing with two states `e₀` and `e₁`, if the upper state `e₁` of the thing has the energy of one quantum of the wave `k`: `m + 1` quanta and the thing below, `m` quanta and the thing above. -/
+noncomputable def duo (k : κ) (m : ℕ) (e₀ e₁ : W) : Fin 2 → Field κ W := ![only (Finsupp.single k (m + 1)) e₀, only (Finsupp.single k m) e₁]
 
 /-- The equal sum of the two states `duo`. -/
-noncomputable def blend (k : κ) (e₀ e₁ : W) : Field κ W := state (duo k e₀ e₁) fun _ => ((√2 : ℝ) : ℂ)⁻¹
+noncomputable def blend (k : κ) (m : ℕ) (e₀ e₁ : W) : Field κ W := state (duo k m e₀ e₁) fun _ => ((√2 : ℝ) : ℂ)⁻¹
 
-/-- **With two states of one energy, something happens.** The universe is a field and a thing with two states `e₀` and `e₁` of length one, at right angles, for example an atom. The law of the thing leaves `e₀` alone and turns `e₁` as the law of the field turns one quantum of the wave `k`, so that the two states `duo` of the universe have the same energy. The hand is the wave `k`. The thing `σ` exchanges `e₀` and `e₁`. Then all conditions of `uneventful` hold with two states: the two states are of length one and at right angles, each has a definite number of steps of the hand, the hand does not lengthen, and `σ` commutes with the hand and with its adjoint. The equal sum `blend` of the two states has length one and the law only turns it. But in the course of time on a dial with `K` places, `σ` shows `(K - 1) / K` times the real part of the time `z`: it goes from `(K - 1) / K` to `-(K - 1) / K` and back. -/
-theorem swings (k : κ) {ω : κ → ℝ} {R : ℝ → W ≃ₗᵢ[ℂ] W} {e₀ e₁ : W} (n0 : ‖e₀‖ = 1) (n1 : ‖e₁‖ = 1) (perp : ⟪e₀, e₁⟫_ℂ = 0) {σ : W →L[ℂ] W} (s0 : σ e₀ = e₁) (s1 : σ e₁ = e₀) (r0 : ∀ t, R t e₀ = e₀) (r1 : ∀ t, R t e₁ = OneTime.turn (-ω k * t) • e₁) : Orthonormal ℂ (duo k e₀ e₁) ∧ (∀ i, Counted (hand k) (duo k e₀ e₁ i)) ∧ ‖hand (W := W) k‖ ≤ 1 ∧ beside σ * hand k = hand k * beside σ ∧ beside σ * adjoint (hand (W := W) k) = adjoint (hand (W := W) k) * beside σ ∧ ‖blend k e₀ e₁‖ = 1 ∧ (∀ t, law ω R t (blend k e₀ e₁) = OneTime.turn (-ω k * t) • blend k e₀ e₁) ∧ ∀ (K : ℕ) (z : ℂ), K ≠ 0 → ‖z‖ = 1 → course (hand k) (beside σ) (blend k e₀ e₁) K z = (K - 1 : ℂ) / K * z.re := by
+omit [Countable κ] [CompleteSpace W] in
+theorem blend_eq (k : κ) (m : ℕ) (e₀ e₁ : W) : blend k m e₀ e₁ = ((√2 : ℝ) : ℂ)⁻¹ • only (Finsupp.single k (m + 1)) e₀ + ((√2 : ℝ) : ℂ)⁻¹ • only (Finsupp.single k m) e₁ := by
+  rw [blend, state, Fin.sum_univ_two]
+  rfl
+
+omit [Countable κ] in
+theorem duo_orthonormal (k : κ) (m : ℕ) {e₀ e₁ : W} (n0 : ‖e₀‖ = 1) (n1 : ‖e₁‖ = 1) (perp : ⟪e₀, e₁⟫_ℂ = 0) : Orthonormal ℂ (duo k m e₀ e₁) := by
   classical
-  have Q0 : Finsupp.single k 1 ≠ (0 : κ →₀ ℕ) := Finsupp.single_ne_zero.mpr one_ne_zero
   have h0 : ⟪e₀, e₀⟫_ℂ = 1 := by rw [inner_self_eq_norm_sq_to_K, n0]; simp
   have h1 : ⟪e₁, e₁⟫_ℂ = 1 := by rw [inner_self_eq_norm_sq_to_K, n1]; simp
-  have i00 : ⟪(only (Finsupp.single k 1) e₀ : Field κ W), only (Finsupp.single k 1) e₀⟫_ℂ = 1 := by rw [only_inner, only_at, if_pos rfl, h0]
-  have i01 : ⟪(only (Finsupp.single k 1) e₀ : Field κ W), only 0 e₁⟫_ℂ = 0 := by rw [only_inner, only_at, if_neg Q0, inner_zero_right]
-  have i10 : ⟪(only 0 e₁ : Field κ W), only (Finsupp.single k 1) e₀⟫_ℂ = 0 := by rw [only_inner, only_at, if_neg Q0.symm, inner_zero_right]
-  have i11 : ⟪(only 0 e₁ : Field κ W), only 0 e₁⟫_ℂ = 1 := by rw [only_inner, only_at, if_pos rfl, h1]
-  have hu : Orthonormal ℂ (duo k e₀ e₁) := by
-    rw [orthonormal_iff_ite]
-    intro i j
-    fin_cases i <;> fin_cases j
-    · exact i00
-    · exact i01
-    · exact i10
-    · exact i11
+  have i00 : ⟪(only (Finsupp.single k (m + 1)) e₀ : Field κ W), only (Finsupp.single k (m + 1)) e₀⟫_ℂ = 1 := by rw [only_inner, only_at, if_pos rfl, h0]
+  have i01 : ⟪(only (Finsupp.single k (m + 1)) e₀ : Field κ W), only (Finsupp.single k m) e₁⟫_ℂ = 0 := by rw [only_inner, only_at, apply_ite (fun w => ⟪e₀, w⟫_ℂ), perp, inner_zero_right, ite_self]
+  have i10 : ⟪(only (Finsupp.single k m) e₁ : Field κ W), only (Finsupp.single k (m + 1)) e₀⟫_ℂ = 0 := by rw [only_inner, only_at, apply_ite (fun w => ⟪e₁, w⟫_ℂ), inner_eq_zero_symm.mp perp, inner_zero_right, ite_self]
+  have i11 : ⟪(only (Finsupp.single k m) e₁ : Field κ W), only (Finsupp.single k m) e₁⟫_ℂ = 1 := by rw [only_inner, only_at, if_pos rfl, h1]
+  rw [orthonormal_iff_ite]
+  intro i j
+  fin_cases i <;> fin_cases j
+  · exact i00
+  · exact i01
+  · exact i10
+  · exact i11
+
+omit [Countable κ] in
+theorem blend_norm (k : κ) (m : ℕ) {e₀ e₁ : W} (n0 : ‖e₀‖ = 1) (n1 : ‖e₁‖ = 1) (perp : ⟪e₀, e₁⟫_ℂ = 0) : ‖blend k m e₀ e₁‖ = 1 := by
+  have cn : ‖(((√2 : ℝ) : ℂ)⁻¹)‖ ^ 2 = 1 / 2 := by
+    rw [norm_inv, Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg _), inv_pow, Real.sq_sqrt (by norm_num)]
+    norm_num
+  have := state_norm (duo_orthonormal k m n0 n1 perp) fun _ => ((√2 : ℝ) : ℂ)⁻¹
+  rw [Fin.sum_univ_two, cn] at this
+  exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).mp (this.trans (by norm_num))
+
+/-- Steps of the hand take quanta out of both states alike. -/
+theorem hand_pow_blend (k : κ) (d m : ℕ) (e₀ e₁ : W) : (hand k ^ d) (blend k (m + d) e₀ e₁) = blend k m e₀ e₁ := by
+  have a : Finsupp.single k (m + d + 1) = Finsupp.single k (m + 1) + Finsupp.single k d := by
+    rw [← Finsupp.single_add]
+    congr 1
+    omega
+  rw [blend_eq, blend_eq, map_add, map_smul, map_smul, a, Finsupp.single_add k m d, hand_pow_only, hand_pow_only]
+
+/-- **How the equal sum connects a thing with the steps of the wave.** `τ` is any operator on the thing. Only no step and one step are connected. -/
+theorem blend_ties (k : κ) (m : ℕ) (e₀ e₁ : W) (τ : W →L[ℂ] W) (d : ℕ) : ⟪blend k m e₀ e₁, beside τ ((hand k ^ d) (blend k m e₀ e₁))⟫_ℂ = 1 / 2 * ((if d = 0 then ⟪e₀, τ e₀⟫_ℂ + ⟪e₁, τ e₁⟫_ℂ else 0) + if d = 1 then ⟪e₁, τ e₀⟫_ℂ else 0) ∧ ⟪(hand k ^ d) (blend k m e₀ e₁), beside τ (blend k m e₀ e₁)⟫_ℂ = 1 / 2 * ((if d = 0 then ⟪e₀, τ e₀⟫_ℂ + ⟪e₁, τ e₁⟫_ℂ else 0) + if d = 1 then ⟪e₀, τ e₁⟫_ℂ else 0) := by
+  classical
+  have inj : ∀ a b : ℕ, Finsupp.single k a = Finsupp.single k b ↔ a = b := fun a b => (Finsupp.single_injective k).eq_iff
   obtain ⟨c, hc⟩ : ∃ c : ℂ, c = ((√2 : ℝ) : ℂ)⁻¹ := ⟨_, rfl⟩
   have cc : conj c * c = 1 / 2 := by
     rw [hc, map_inv₀, Complex.conj_ofReal, ← mul_inv, ← Complex.ofReal_mul, Real.mul_self_sqrt (by norm_num)]
     norm_num
-  have cn : ‖c‖ ^ 2 = 1 / 2 := by
-    rw [hc, norm_inv, Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg _), inv_pow, Real.sq_sqrt (by norm_num)]
-    norm_num
-  have Φs : blend k e₀ e₁ = state (duo k e₀ e₁) fun _ => c := by rw [hc]; rfl
-  have Φe : blend k e₀ e₁ = c • only (Finsupp.single k 1) e₀ + c • only 0 e₁ := Φs.trans (by rw [state, Fin.sum_univ_two]; rfl)
-  set Φ : Field κ W := blend k e₀ e₁ with hΦ
-  have pt : ∀ m : κ →₀ ℕ, Φ m = (if m = Finsupp.single k 1 then c • e₀ else 0) + (if m = 0 then c • e₁ else 0) := fun m => by
+  have Φe : blend k m e₀ e₁ = c • only (Finsupp.single k (m + 1)) e₀ + c • only (Finsupp.single k m) e₁ := by rw [hc, blend_eq]
+  set Φ : Field κ W := blend k m e₀ e₁ with hΦ
+  have pt : ∀ q : κ →₀ ℕ, Φ q = (if q = Finsupp.single k (m + 1) then c • e₀ else 0) + (if q = Finsupp.single k m then c • e₁ else 0) := fun q => by
     rw [Φe, at_add, at_smul, at_smul, only_at, only_at, smul_ite, smul_ite, smul_zero]
-  have two : ∀ m : κ →₀ ℕ, m + Finsupp.single k 2 ≠ Finsupp.single k 1 ∧ m + Finsupp.single k 2 ≠ 0 := fun m => by
-    refine ⟨fun e => ?_, fun e => ?_⟩
-    · have := DFunLike.congr_fun e k
-      rw [Finsupp.add_apply, Finsupp.single_eq_same, Finsupp.single_eq_same] at this
-      omega
-    · have := DFunLike.congr_fun e k
-      rw [Finsupp.add_apply, Finsupp.single_eq_same, Finsupp.zero_apply] at this
-      omega
-  have t2 : (hand k ^ 2) Φ = 0 := same fun m => by
-    rw [hand_pow_at, pt, if_neg (two m).1, if_neg (two m).2, add_zero]
-    exact (Measure.ae_count_iff.mp (Lp.coeFn_zero W 2 (Measure.count : Measure (κ →₀ ℕ))) m).symm
-  have left : ∀ f : Field κ W, ⟪Φ, f⟫_ℂ = conj c * ⟪e₀, f (Finsupp.single k 1)⟫_ℂ + conj c * ⟪e₁, f 0⟫_ℂ := fun f => by
+  have v0 : ∀ d : ℕ, Φ (Finsupp.single k (m + 1) + Finsupp.single k d) = if d = 0 then c • e₀ else 0 := fun d => by
+    rw [pt, ← Finsupp.single_add]
+    simp only [inj]
+    rw [if_neg (show ¬m + 1 + d = m by omega), add_zero]
+    exact if_congr (by omega) rfl rfl
+  have v1 : ∀ d : ℕ, Φ (Finsupp.single k m + Finsupp.single k d) = (if d = 1 then c • e₀ else 0) + (if d = 0 then c • e₁ else 0) := fun d => by
+    rw [pt, ← Finsupp.single_add]
+    simp only [inj]
+    exact congrArg₂ (· + ·) (if_congr (by omega) rfl rfl) (if_congr (by omega) rfl rfl)
+  have left : ∀ f : Field κ W, ⟪Φ, f⟫_ℂ = conj c * ⟪e₀, f (Finsupp.single k (m + 1))⟫_ℂ + conj c * ⟪e₁, f (Finsupp.single k m)⟫_ℂ := fun f => by
     rw [Φe, inner_add_left, inner_smul_left, inner_smul_left, only_inner, only_inner]
-  have BΦ : ∀ m : κ →₀ ℕ, beside σ Φ m = (if m = Finsupp.single k 1 then c • e₁ else 0) + (if m = 0 then c • e₀ else 0) := fun m => by
-    rw [beside_at, pt, map_add]
-    split_ifs <;> simp [s0, s1]
-  have bΦ : hand k Φ = c • only 0 e₀ := same fun m => by
-    have z : m + Finsupp.single k 1 ≠ 0 := fun e => by
-      have := DFunLike.congr_fun e k
-      rw [Finsupp.add_apply, Finsupp.single_eq_same, Finsupp.zero_apply] at this
-      omega
-    rw [hand_at, pt, at_smul, only_at, if_neg z, add_zero]
-    by_cases h : m = 0
-    · rw [if_pos h, if_pos (show m + Finsupp.single k 1 = Finsupp.single k 1 by rw [h, zero_add])]
-    · rw [if_neg h, if_neg (fun e => h (add_right_cancel (e.trans (zero_add _).symm)) : ¬m + Finsupp.single k 1 = Finsupp.single k 1), smul_zero]
-  have t0 : ⟪Φ, beside σ Φ⟫_ℂ = 0 := by
-    rw [left, BΦ, BΦ, if_pos rfl, if_neg Q0, if_neg Q0.symm, if_pos rfl, add_zero, zero_add, inner_smul_right, inner_smul_right, perp, inner_eq_zero_symm.mp perp, mul_zero, mul_zero, add_zero]
-  have t1 : ⟪Φ, beside σ (hand k Φ)⟫_ℂ = 1 / 2 := by
-    rw [left, bΦ, beside_at, beside_at, at_smul, at_smul, only_at, only_at, if_neg Q0, if_pos rfl, smul_zero, map_zero, inner_zero_right, mul_zero, zero_add, map_smul, s0, inner_smul_right, h1, ← mul_assoc, cc, mul_one]
-  have t1' : ⟪hand k Φ, beside σ Φ⟫_ℂ = 1 / 2 := by
-    rw [bΦ, inner_smul_left, only_inner, BΦ, if_neg Q0.symm, if_pos rfl, zero_add, inner_smul_right, h0, ← mul_assoc, cc, mul_one]
-  refine ⟨hu, fun i => ?_, swap_small _ _, (beside_swap σ 0 (Finsupp.single k 1)).eq, ?_, ?_, fun t => ?_, fun K z hK hz => ?_⟩
+  have right : ∀ g : Field κ W, ⟪g, beside τ Φ⟫_ℂ = c * ⟪g (Finsupp.single k (m + 1)), τ e₀⟫_ℂ + c * ⟪g (Finsupp.single k m), τ e₁⟫_ℂ := fun g => by
+    rw [Φe, map_add, map_smul, map_smul, beside_single, beside_single, inner_add_right, inner_smul_right, inner_smul_right, inner_only, inner_only]
+  constructor
+  · rw [left, beside_at, beside_at, hand_pow_at, hand_pow_at, v0, v1, ← cc]
+    by_cases d0 : d = 0
+    · have d1 : ¬d = 1 := by omega
+      simp only [if_pos d0, if_neg d1, zero_add, add_zero, map_smul, inner_smul_right]
+      ring
+    · by_cases d1 : d = 1
+      · simp only [if_neg d0, if_pos d1, zero_add, add_zero, map_smul, map_zero, inner_smul_right, inner_zero_right, mul_zero]
+        ring
+      · simp only [if_neg d0, if_neg d1, add_zero, map_zero, inner_zero_right, mul_zero]
+  · rw [right, hand_pow_at, hand_pow_at, v0, v1, ← cc]
+    by_cases d0 : d = 0
+    · have d1 : ¬d = 1 := by omega
+      simp only [if_pos d0, if_neg d1, zero_add, add_zero, inner_smul_left]
+      ring
+    · by_cases d1 : d = 1
+      · simp only [if_neg d0, if_pos d1, zero_add, add_zero, inner_smul_left, inner_zero_left, mul_zero]
+        ring
+      · simp only [if_neg d0, if_neg d1, add_zero, inner_zero_left, mul_zero]
+
+omit [CompleteSpace W] in
+/-- The law only turns the equal sum, if the law of the thing leaves `e₀` alone and turns `e₁` as the law of the field turns one quantum of the wave. -/
+theorem blend_rests (k : κ) (m : ℕ) {ω : κ → ℝ} {R : ℝ → W ≃ₗᵢ[ℂ] W} {e₀ e₁ : W} (r0 : ∀ t, R t e₀ = e₀) (r1 : ∀ t, R t e₁ = turn (-ω k * t) • e₁) (t : ℝ) : law ω R t (blend k m e₀ e₁) = turn (-(((m + 1 : ℕ) : ℝ) * ω k) * t) • blend k m e₀ e₁ := by
+  have a0 : law ω R t (only (Finsupp.single k (m + 1)) e₀) = turn (-(((m + 1 : ℕ) : ℝ) * ω k) * t) • only (Finsupp.single k (m + 1)) e₀ := by rw [law_only, r0, energy_one]
+  have a1 : law ω R t (only (Finsupp.single k m) e₁) = turn (-(((m + 1 : ℕ) : ℝ) * ω k) * t) • only (Finsupp.single k m) e₁ := by
+    rw [law_only, r1, only_smul, smul_smul, ← turn_add, energy_one]
+    congr 2
+    push_cast
+    ring
+  rw [blend_eq, map_add, map_smul, map_smul, a0, a1, smul_comm, smul_comm _ (turn _) (only (Finsupp.single k m) e₁), smul_add]
+
+/-- A thing that exchanges the two states of the thing is connected with one step of the wave only, by one half in both directions. -/
+theorem blend_step (k : κ) (m : ℕ) {e₀ e₁ : W} (n0 : ‖e₀‖ = 1) (n1 : ‖e₁‖ = 1) (perp : ⟪e₀, e₁⟫_ℂ = 0) {σ : W →L[ℂ] W} (s0 : σ e₀ = e₁) (s1 : σ e₁ = e₀) (d : ℕ) : ⟪blend k m e₀ e₁, beside σ ((hand k ^ d) (blend k m e₀ e₁))⟫_ℂ = (if d = 1 then 1 / 2 else 0) ∧ ⟪(hand k ^ d) (blend k m e₀ e₁), beside σ (blend k m e₀ e₁)⟫_ℂ = if d = 1 then 1 / 2 else 0 := by
+  have h0 : ⟪e₀, e₀⟫_ℂ = 1 := by rw [inner_self_eq_norm_sq_to_K, n0]; simp
+  have h1 : ⟪e₁, e₁⟫_ℂ = 1 := by rw [inner_self_eq_norm_sq_to_K, n1]; simp
+  have perp' : ⟪e₁, e₀⟫_ℂ = 0 := inner_eq_zero_symm.mp perp
+  constructor
+  · rw [(blend_ties k m e₀ e₁ σ d).1, s0, s1, perp, perp', h1]
+    split_ifs <;> norm_num
+  · rw [(blend_ties k m e₀ e₁ σ d).2, s0, s1, perp, perp', h0]
+    split_ifs <;> norm_num
+
+/-- The equal sum is at right angles to what any number of steps of the wave make of it. -/
+theorem blend_free (k : κ) (m : ℕ) {e₀ e₁ : W} (perp : ⟪e₀, e₁⟫_ℂ = 0) {d : ℕ} (hd : d ≠ 0) : ⟪blend k m e₀ e₁, (hand k ^ d) (blend k m e₀ e₁)⟫_ℂ = 0 ∧ ⟪(hand k ^ d) (blend k m e₀ e₁), blend k m e₀ e₁⟫_ℂ = 0 := by
+  have perp' : ⟪e₁, e₀⟫_ℂ = 0 := inner_eq_zero_symm.mp perp
+  have f := (blend_ties k m e₀ e₁ 1 d).1
+  have g := (blend_ties k m e₀ e₁ 1 d).2
+  rw [beside_one, if_neg hd, zero_add] at f g
+  simp only [ContinuousLinearMap.one_apply, perp, perp', ite_self, mul_zero] at f g
+  exact ⟨f, g⟩
+
+/-- What the exchanging thing shows by the formula `Happens.course`, for any number of quanta. -/
+theorem blend_course (k : κ) (m : ℕ) {e₀ e₁ : W} (n0 : ‖e₀‖ = 1) (n1 : ‖e₁‖ = 1) (perp : ⟪e₀, e₁⟫_ℂ = 0) {σ : W →L[ℂ] W} (s0 : σ e₀ = e₁) (s1 : σ e₁ = e₀) {K : ℕ} {z : ℂ} (hK : K ≠ 0) (hz : ‖z‖ = 1) : course (hand k) (beside σ) (blend k m e₀ e₁) K z = (K - 1 : ℂ) / K * z.re := by
+  rw [course_step (fun d => (blend_step k m n0 n1 perp s0 s1 d).1) (fun d => (blend_step k m n0 n1 perp s0 s1 d).2) hK hz, Complex.add_conj]
+  push_cast
+  ring
+
+theorem hand_small (k : κ) (v : Field κ W) : ‖hand k v‖ ≤ ‖v‖ := (ContinuousLinearMap.le_opNorm _ v).trans (mul_le_of_le_one_left (norm_nonneg _) (swap_small _ _))
+
+/-- If the wave has at least `K - 1` quanta, `K - 1` steps of the hand keep the length of the equal sum. No quanta are missing. -/
+theorem blend_keep (k : κ) {m : ℕ} {e₀ e₁ : W} (n0 : ‖e₀‖ = 1) (n1 : ‖e₁‖ = 1) (perp : ⟪e₀, e₁⟫_ℂ = 0) {K : ℕ} (Km : K ≤ m + 1) : ‖(hand k ^ (K - 1)) (blend k m e₀ e₁)‖ = 1 := by
+  obtain ⟨j, hj⟩ : ∃ j, m = j + (K - 1) := ⟨m - (K - 1), by omega⟩
+  rw [hj, hand_pow_blend]
+  exact blend_norm k j n0 n1 perp
+
+/-- The state after the answer has length one, if the wave has at least `K - 1` quanta. -/
+theorem blend_whole (k : κ) {m : ℕ} {e₀ e₁ : W} (n0 : ‖e₀‖ = 1) (n1 : ‖e₁‖ = 1) (perp : ⟪e₀, e₁⟫_ℂ = 0) {K : ℕ} {z : ℂ} (hK : K ≠ 0) (hz : ‖z‖ = 1) (Km : K ≤ m + 1) : ‖ask (hand k) K z (blend k m e₀ e₁)‖ = 1 := by
+  have one := blend_norm (κ := κ) k m n0 n1 perp
+  have high : 1 - (0 : ℝ) ^ 2 ≤ ‖(hand k ^ (K - 1)) (blend k m e₀ e₁)‖ ^ 2 := by rw [blend_keep k n0 n1 perp Km]; norm_num
+  have same := @happens (Field κ W) _ _ (hand k) 1 (blend k m e₀ e₁) K 0 z (hand_small k) one le_rfl high (by rw [one_mul, mul_one]) hK hz
+  have free : ∀ d : ℕ, 0 < d → d < K → ⟪blend k m e₀ e₁, (1 : Field κ W →L[ℂ] Field κ W) ((hand k ^ d) (blend k m e₀ e₁))⟫_ℂ = 0 ∧ ⟪(hand k ^ d) (blend k m e₀ e₁), (1 : Field κ W →L[ℂ] Field κ W) (blend k m e₀ e₁)⟫_ℂ = 0 := fun d d0 _ => by
+    rw [ContinuousLinearMap.one_apply, ContinuousLinearMap.one_apply]
+    exact blend_free k m perp (by omega)
+  have flat := @idle (Field κ W) _ _ (hand k) 1 (blend k m e₀ e₁) K z free hK hz
+  rw [mul_zero, zero_mul, norm_le_zero_iff, sub_eq_zero, flat, ContinuousLinearMap.one_apply, ContinuousLinearMap.one_apply] at same
+  have n2 : ‖ask (hand k) K z (blend k m e₀ e₁)‖ ^ 2 = 1 := by rw [norm_sq_eq_re_inner (𝕜 := ℂ), same, ← norm_sq_eq_re_inner, one, one_pow]
+  exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).mp n2
+
+/-- What the exchanging thing shows in the state after the answer `z`, if the wave has at least `K - 1` quanta. -/
+theorem blend_found (k : κ) {m : ℕ} {e₀ e₁ : W} (n0 : ‖e₀‖ = 1) (n1 : ‖e₁‖ = 1) (perp : ⟪e₀, e₁⟫_ℂ = 0) {σ : W →L[ℂ] W} (s0 : σ e₀ = e₁) (s1 : σ e₁ = e₀) {K : ℕ} {z : ℂ} (hK : K ≠ 0) (hz : ‖z‖ = 1) (Km : K ≤ m + 1) : ⟪ask (hand k) K z (blend k m e₀ e₁), beside σ (ask (hand k) K z (blend k m e₀ e₁))⟫_ℂ = (K - 1 : ℂ) / K * z.re := by
+  have one := blend_norm (κ := κ) k m n0 n1 perp
+  have com : beside σ * hand (W := W) k = hand k * beside σ := (beside_swap σ 0 (Finsupp.single k 1)).eq
+  have high : 1 - (0 : ℝ) ^ 2 ≤ ‖(hand k ^ (K - 1)) (blend k m e₀ e₁)‖ ^ 2 := by rw [blend_keep k n0 n1 perp Km]; norm_num
+  have found := @happens (Field κ W) _ _ (hand k) (beside σ) (blend k m e₀ e₁) K 0 z (hand_small k) one le_rfl high com hK hz
+  rw [mul_zero, zero_mul, norm_le_zero_iff, sub_eq_zero] at found
+  exact found.trans (blend_course k m n0 n1 perp s0 s1 hK hz)
+
+/-- **What is found after the wave has been asked for the time**, if it has at least `K - 1` quanta: the steps of the hand keep the length of the state, the state after the answer `z` has length one, and the exchanging thing shows `(K - 1) / K` times the real part of `z`. -/
+theorem blend_asked (k : κ) {m : ℕ} {e₀ e₁ : W} (n0 : ‖e₀‖ = 1) (n1 : ‖e₁‖ = 1) (perp : ⟪e₀, e₁⟫_ℂ = 0) {σ : W →L[ℂ] W} (s0 : σ e₀ = e₁) (s1 : σ e₁ = e₀) {K : ℕ} {z : ℂ} (hK : K ≠ 0) (hz : ‖z‖ = 1) (Km : K ≤ m + 1) : ‖(hand k ^ (K - 1)) (blend k m e₀ e₁)‖ = 1 ∧ ‖ask (hand k) K z (blend k m e₀ e₁)‖ = 1 ∧ ⟪ask (hand k) K z (blend k m e₀ e₁), beside σ (ask (hand k) K z (blend k m e₀ e₁))⟫_ℂ = (K - 1 : ℂ) / K * z.re :=
+  ⟨blend_keep k n0 n1 perp Km, blend_whole k n0 n1 perp hK hz Km, blend_found k n0 n1 perp s0 s1 hK hz Km⟩
+
+/-- **With two states of one energy, something happens.** The universe is a field and a thing with two states `e₀` and `e₁` of length one, at right angles, for example an atom. The law of the thing leaves `e₀` alone and turns `e₁` as the law of the field turns one quantum of the wave `k`. So the two states `duo` of the universe have the same energy: `m + 1` quanta and the thing below, `m` quanta and the thing above. The hand is the wave `k`. The thing `σ` exchanges `e₀` and `e₁`. Then all conditions of `uneventful` hold with two states: the two states are of length one and at right angles, each has a definite number of steps of the hand, the hand does not lengthen, and `σ` commutes with the hand and with its adjoint. The equal sum `blend` of the two states has length one and the law only turns it.
+
+What is asked: the wave is asked for the time on a dial with `K` marks, by the question `Within.ask`, and the answer is `z`. What is found: if the wave has at least `K - 1` quanta (`K ≤ m + 1`), then `K - 1` steps of the hand keep the length of the state, the state after the answer has length one, and `σ` shows in it `(K - 1) / K` times the real part of `z`. So `σ` goes from `(K - 1) / K` to `-(K - 1) / K` and back. The formula `Happens.course` gives this number for every `m`. With fewer than `K - 1` quanta it is not what is found after asking. -/
+theorem swings (k : κ) (m : ℕ) {ω : κ → ℝ} {R : ℝ → W ≃ₗᵢ[ℂ] W} {e₀ e₁ : W} (n0 : ‖e₀‖ = 1) (n1 : ‖e₁‖ = 1) (perp : ⟪e₀, e₁⟫_ℂ = 0) {σ : W →L[ℂ] W} (s0 : σ e₀ = e₁) (s1 : σ e₁ = e₀) (r0 : ∀ t, R t e₀ = e₀) (r1 : ∀ t, R t e₁ = turn (-ω k * t) • e₁) : Orthonormal ℂ (duo k m e₀ e₁) ∧ (∀ i, Counted (hand k) (duo k m e₀ e₁ i)) ∧ ‖hand (W := W) k‖ ≤ 1 ∧ beside σ * hand k = hand k * beside σ ∧ beside σ * adjoint (hand (W := W) k) = adjoint (hand (W := W) k) * beside σ ∧ ‖blend k m e₀ e₁‖ = 1 ∧ (∀ t, law ω R t (blend k m e₀ e₁) = turn (-(((m + 1 : ℕ) : ℝ) * ω k) * t) • blend k m e₀ e₁) ∧ ∀ (K : ℕ) (z : ℂ), K ≠ 0 → ‖z‖ = 1 → course (hand k) (beside σ) (blend k m e₀ e₁) K z = (K - 1 : ℂ) / K * z.re ∧ (K ≤ m + 1 → ‖(hand k ^ (K - 1)) (blend k m e₀ e₁)‖ = 1 ∧ ‖ask (hand k) K z (blend k m e₀ e₁)‖ = 1 ∧ ⟪ask (hand k) K z (blend k m e₀ e₁), beside σ (ask (hand k) K z (blend k m e₀ e₁))⟫_ℂ = (K - 1 : ℂ) / K * z.re) := by
+  refine ⟨duo_orthonormal k m n0 n1 perp, fun i => ?_, swap_small _ _, (beside_swap σ 0 (Finsupp.single k 1)).eq, ?_, blend_norm k m n0 n1 perp, blend_rests k m r0 r1, fun K z hK hz => ⟨blend_course k m n0 n1 perp s0 s1 hK hz, blend_asked k n0 n1 perp s0 s1 hK hz⟩⟩
   · fin_cases i <;> exact counted k _ _
   · have := (beside_swap σ (Finsupp.single k 1) 0).eq
     rw [← swap_star 0 (Finsupp.single k 1)] at this
     exact this
-  · have := state_norm hu fun _ => c
-    rw [Fin.sum_univ_two, cn, ← Φs] at this
-    exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).mp (this.trans (by norm_num))
-  · rw [Φs]
-    refine state_rest (fun i => ?_) _
-    fin_cases i
-    · show law ω R t (only (Finsupp.single k 1) e₀) = OneTime.turn (-ω k * t) • only (Finsupp.single k 1) e₀
-      rw [law_only, r0, energy_one, Nat.cast_one, one_mul]
-    · show law ω R t (only 0 e₁) = OneTime.turn (-ω k * t) • only 0 e₁
-      have e0 : energy ω 0 = 0 := Finsupp.sum_zero_index
-      have o : OneTime.turn (-0 * t) = 1 := by simp [OneTime.turn]
-      rw [law_only, r1, only_smul, e0, o, one_smul]
-  · rw [course_step t0 t1 t1' t2 hK hz, Complex.add_conj]
-    push_cast
-    ring
 
 end atom
 
 section two
-open Stored Waveclocks OneTime
+open Stored Waveclocks OneTime Within
 variable {κ : Type*} [Countable κ]
 
 /-- A thing with two states: two amplitudes. -/
@@ -741,9 +1048,11 @@ theorem only_norm {X : Type*} [Countable X] [MeasurableSpace X] [DiscreteMeasura
   refine (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp ?_
   rw [norm_sq_eq_re_inner (𝕜 := ℂ), only_inner, only_at, if_pos rfl, ← norm_sq_eq_re_inner]
 
-/-- **There is a universe with an unchanging state in which something happens.** The universe is a field with a wave `k` of any frequency, and a thing with two states whose upper state has the energy of one quantum of this wave. There are no further assumptions. Two states of this universe have the energy of one quantum: one quantum and the thing below, no quantum and the thing above. All conditions of `uneventful` hold for these two states, the wave as the hand and the thing `flip` that exchanges the two states of the thing. The equal sum `blend` of the two states has length one and the law only turns it. In the course of time on a dial with `K` places, `flip` shows `(K - 1) / K` times the real part of the time `z`. So with two states of one energy the bound of `uneventful` must fail, and it does: it is then `K ^ 2 ‖B‖ ^ 2 / η ^ 2`. -/
-theorem atom_swings (k : κ) (ω : κ → ℝ) : Orthonormal ℂ (duo k low high) ∧ (∀ i, Counted (hand k) (duo k low high i)) ∧ ‖hand (W := Atom) k‖ ≤ 1 ∧ beside flip * hand k = hand k * beside flip ∧ beside flip * adjoint (hand (W := Atom) k) = adjoint (hand (W := Atom) k) * beside flip ∧ ‖blend k low high‖ = 1 ∧ (∀ t, law ω (own (ω k)) t (blend k low high) = turn (-ω k * t) • blend k low high) ∧ ∀ (K : ℕ) (z : ℂ), K ≠ 0 → ‖z‖ = 1 → course (hand k) (beside flip) (blend k low high) K z = (K - 1 : ℂ) / K * z.re := by
-  refine swings k ((only_norm _ _).trans norm_one) ((only_norm _ _).trans norm_one) ?_ ?_ ?_ (fun t => same fun i => ?_) fun t => same fun i => ?_
+/-- **There is a universe with an unchanging state in which something happens.** The universe is a field with a wave `k` of any frequency, and a thing with two states whose upper state has the energy of one quantum of this wave. There are no further assumptions. Two states of this universe have the same energy: `m + 1` quanta and the thing below, `m` quanta and the thing above. All conditions of `uneventful` hold for these two states, the wave as the hand, and the thing `flip` that exchanges the two states of the thing. The equal sum `blend` of the two states has length one and the law only turns it.
+
+What is asked: the wave is asked for the time on a dial with `K` marks, by the question `Within.ask`, and the answer is `z`. What is found: if the wave has at least `K - 1` quanta (`K ≤ m + 1`), then `K - 1` steps of the hand keep the length of the state, so no quanta are missing and `Happens.happens` holds without error. The state after the answer has length one, and `flip` shows in it `(K - 1) / K` times the real part of `z`. So with two states of one energy the bound of `uneventful` must fail, and it does: it is then `K ^ 2 ‖B‖ ^ 2 / η ^ 2`. The formula `Happens.course` gives the same number for every `m`. With fewer than `K - 1` quanta it is not what is found after asking. -/
+theorem atom_swings (k : κ) (ω : κ → ℝ) (m : ℕ) : Orthonormal ℂ (duo k m low high) ∧ (∀ i, Counted (hand k) (duo k m low high i)) ∧ ‖hand (W := Atom) k‖ ≤ 1 ∧ beside flip * hand k = hand k * beside flip ∧ beside flip * adjoint (hand (W := Atom) k) = adjoint (hand (W := Atom) k) * beside flip ∧ ‖blend k m low high‖ = 1 ∧ (∀ t, law ω (own (ω k)) t (blend k m low high) = turn (-(((m + 1 : ℕ) : ℝ) * ω k) * t) • blend k m low high) ∧ ∀ (K : ℕ) (z : ℂ), K ≠ 0 → ‖z‖ = 1 → course (hand k) (beside flip) (blend k m low high) K z = (K - 1 : ℂ) / K * z.re ∧ (K ≤ m + 1 → ‖(hand k ^ (K - 1)) (blend k m low high)‖ = 1 ∧ ‖ask (hand k) K z (blend k m low high)‖ = 1 ∧ ⟪ask (hand k) K z (blend k m low high), beside flip (ask (hand k) K z (blend k m low high))⟫_ℂ = (K - 1 : ℂ) / K * z.re) := by
+  refine swings k m ((only_norm _ _).trans norm_one) ((only_norm _ _).trans norm_one) ?_ ?_ ?_ (fun t => same fun i => ?_) fun t => same fun i => ?_
   · rw [only_inner, only_at, if_neg (by decide), inner_zero_right]
   · have := lower_only (W := ℂ) (Equiv.injective (Equiv.swap (0 : Fin 2) 1)) 1 1
     rwa [Equiv.swap_apply_right] at this
@@ -793,17 +1102,54 @@ end two
 #print axioms mean_stir
 #print axioms nearly_all
 #print axioms except_few
+#print axioms pow_full
+#print axioms Counted.across
+#print axioms Counted.across'
+#print axioms link_apart
+#print axioms drift_inner
+#print axioms course_drift
+#print axioms lone_sq
+#print axioms scaled_sq
+#print axioms drift_entry
+#print axioms entries_le
+#print axioms mean_le
+#print axioms mean_drift
+#print axioms mean_moment
+#print axioms at_moment
 #print axioms history
+#print axioms state_map
+#print axioms asked
 #print axioms orbit_continuous
 #print axioms haar_moved
 #print axioms haar_same
 #print axioms haar_fair
 #print axioms uneventful
+#print axioms uneventful_at
 #print axioms hand_pow_at
 #print axioms counted
 #print axioms only_smul
 #print axioms law_only
+#print axioms hand_pow_only
+#print axioms wave_keeps
+#print axioms beside_one
+#print axioms beside_single
+#print axioms hand_full
+#print axioms inner_only
 #print axioms course_step
+#print axioms blend_eq
+#print axioms duo_orthonormal
+#print axioms blend_norm
+#print axioms hand_pow_blend
+#print axioms blend_ties
+#print axioms blend_rests
+#print axioms blend_step
+#print axioms blend_free
+#print axioms blend_course
+#print axioms hand_small
+#print axioms blend_keep
+#print axioms blend_whole
+#print axioms blend_found
+#print axioms blend_asked
 #print axioms swings
 #print axioms only_norm
 #print axioms atom_swings

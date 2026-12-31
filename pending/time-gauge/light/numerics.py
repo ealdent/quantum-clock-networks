@@ -244,3 +244,38 @@ for t in (0, 0.4, 0.8, 1.2, math.pi / 2):
     print(f"   {t:.2f}   {chance_up(whole):.3f}                              {chance_up(part):.3f}            {(1 + math.cos(2 * t)) / 2:.3f}              {off:.3f}")
     assert abs(abs(overlap(still, whole)) - 1) < 1e-9 and abs(chance_up(whole) - 0.5) < 1e-9
     assert abs(chance_up(part) - (1 + math.cos(2 * t)) / 2) < 0.01 and off < 0.15
+
+print("7. The same atom with only the driving wave: how far its dipole moves in the histories, and the bound from the interaction energy (Eventful.moves)")
+calm = {(1, 1, 0): math.sqrt(0.5), (0, 2, 0): math.sqrt(0.5)}
+
+
+def dipole(v):
+    """The answer of the atom to the wave, with the strength of the coupling."""
+    return strength * sum(c.conjugate() * v.get((1, n, m), 0) for (up, n, m), c in v.items() if not up)
+
+
+def interaction(v):
+    """The mean interaction energy."""
+    pushed = {}
+    for (up, n, m), c in v.items():
+        if up or n:
+            add(pushed, (1 - up, n + 1 if up else n - 1, m), strength * c)
+    return overlap(v, pushed).real
+
+
+energy_ = interaction(calm)
+parts = []
+for turned in range(12):
+    w = cmath.exp(2j * math.pi * turned / 12)
+    out = {}
+    for i in range(SIZE):
+        for (up, n, m), c in calm.items():
+            add(out, (up, n + i, m), (w ** i).conjugate() * c)
+    parts.append(scaled(out, 1 / norm(out)))
+print(f"   Mean interaction energy of the whole state: {energy_:.3f}. Its dipole: {abs(dipole(calm)):.3f}")
+print("   time   change in the histories   bound: sin(f t / 2) times the interaction energy")
+for t in (0, 0.1, 0.2, 0.3, 0.4):
+    change = sum(abs(dipole(exact(v, t)) - dipole(v)) for v in parts) / len(parts)
+    bound = abs(math.sin(light * t / 2)) * abs(energy_)
+    print(f"   {t:.2f}   {change:.3f}                     {bound:.3f}")
+    assert abs(change - bound) < 0.02 and abs(overlap(calm, exact(calm, t))) > 1 - 1e-9

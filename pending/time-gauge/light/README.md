@@ -7,12 +7,13 @@
 - **The waves of light are clocks.** Any exchange of quanta that changes the energy of the field is the hand of a clock.
 - **The light moves.** Take a state of light in a room of any shape that never changes. It is a mixture of histories. In each of them the light has nearly a sharp value at every place and time, and these values follow the classical wave equation.
 - **Matter in the light has a time.** Let matter and light act on each other, with one law that does not depend on time. In a state of both that never changes, the matter follows Schrödinger's equation with a moving classical wave in each history. There is an example in which an atom goes up and down for ever, although the state as a whole stands still.
-- **Counters see it.** Whoever only counts quanta, at any places and times, finds what a randomly chosen moving wave would give. One count tells where the next ones are likely.
+- **Where light and matter have interaction energy, matter must move.** The energy of an unchanging state tells how much happens in its histories. Nothing else is asked of the state.
+- **Counters see it.** Whoever only counts quanta, at any places and times, finds what a randomly chosen moving wave would give. One count tells where the next ones are likely. For counters like the real ones this holds for every state of light.
 - **This is the usual case.** If the energy is large, nearly all states of light that never change have enough quanta for all of this.
 
-So time and movement need not be put into the state. They are in nearly every state of light, although the state as a whole never changes. What this does not explain is order. In nearly all of these states the waves are random, as in the light of a glowing body, and most things hardly change with their time.
+So time and movement need not be put into the state. They are in nearly every state of light, although the state as a whole never changes. What this does not explain is order. In nearly all of these states the waves are random, as in the light of a glowing body. A thing that does not act on the light is hardly connected with a single wave.
 
-All of this is shown for hands that take out one quantum with the strength one. Real light has another strength, see [Limits](#limits).
+The section on matter is about hands that take out one quantum with the strength one. Real light has another strength, see [Limits](#limits).
 
 Part of [Which part of a quantum clock fixes the history?](../README.md)
 
@@ -40,6 +41,10 @@ The rest of the universe can be anything with any law, and it is part of the his
 
 > **For counters, light is a classical wave picked at random.** A counter takes one quantum out of the field and cannot tell from which wave it comes. Take a state with at least $N$ quanta in each wave, except with a chance of $\varepsilon^2$. There is one mixture of classical waves such that for any list of at most $N$ counts, at any places and times, the chance of all these counts together is the average over the mixture: the product of the squared values of the wave at these places and times. The error is at most $x+4\varepsilon$ in units of the largest possible value, and $x$ can be as small as one likes ([Counters](Counters.lean) `counters`).
 
+> **For real counters no condition is needed.** A real counter takes quanta out of a wave with a strength that grows like the root of their number. Take any state of the field, and count at most $M$ quanta in a wave as such: a larger number counts as $M$. Then the chance of every list of at most $N$ counts is the average over a mixture of classical waves. Not only the phases of the waves are random now, their strengths are as well. The error is at most $8N/M^{1/4}$ in units of the largest possible value ([Truecounts](Truecounts.lean) `true_counters`). For a field alone with the energy $E$ and used frequencies of at least $m$, take $M=\lfloor E/m\rfloor$. Then no wave has more than $M$ quanta, the counts are exactly those of the textbooks, and the error goes to zero if the energy goes up. No state of this energy is an exception (`level_counters`).
+
+The error has to be compared with the chance itself. If the energy is spread over $d$ waves and the counter sees $n$ of them, a list of $N$ counts has a chance of about $(1/(dn))^N$ in these units. So $M$ has to be much larger than $(8N)^4(dn)^{4N}$. For two waves and two counts this is a large number of quanta, and for many waves it is a very large one.
+
 So two counts in a state that never changes are connected in the way in which a moving wave connects them. This has been seen: Hanbury Brown and Twiss found in 1956 that the quanta of steady light do not arrive independently of each other. The connection needs at least two waves. In a single wave the counts are independent here, while real thermal light in one wave comes in groups, because its strength varies.
 
 A small calculation shows it for a square room with 1600 standing waves ([numerics.py](numerics.py)). The side of the room has the length $\pi$, in units in which light goes the distance 1 in the time 1. All waves have the same number of quanta, so the state never changes and no time is special in it. The counters see slow waves best, and a counter in the middle sees only a quarter of all waves. It finds a quantum. Then a second count is most likely on a circle around the first one, and this circle grows with the speed of light. After the times 0.3, 0.6, 0.9 and 1.2 its radius is 0.24, 0.58, 0.88 and 1.18. The effect is small here, between 1 and 6 percent, because so many waves take part.
@@ -55,6 +60,16 @@ Now let something act on the light: an atom, a molecule or a larger piece of mat
 So a force that depends on time comes out of a law that does not. The state of the whole has no time in it. The matter in each history has one, and it is shown by the light around it. The same holds for states that change (`mixed`).
 
 > **How much happens.** Take any quantity $P$ of the matter. In the whole state its mean never changes. In the histories it changes at least as much as it is connected with one of the waves: from the time $0$ to the time $t$ the changes in all histories together are at least $2\,\lvert\langle b\,\Phi,P\,\Phi\rangle\rvert\,\lvert\sin(ft/2)\rvert$, up to an error as small as one likes. Here $b$ is the hand of the wave and $f$ its frequency ([Swings](Swings.lean) `happens`).
+
+How can one see from the unchanging state that it is connected with the waves? By its energy.
+
+> **Where there is interaction energy, matter moves.** Let the state $\Phi$ of light and matter never change, and let the waves that are used never be empty. Let $I=\lvert\langle\Phi,V\Phi\rangle\rvert$ be the mean of the interaction energy $V$ in this state. Take the quantities with which the matter answers to the waves. For an atom this is its dipole, times the strength of the coupling. Wait until each of the waves has gone some way, so that $\lvert\sin(f_kt/2)\rvert\ge\sigma$. Then these quantities have changed in the histories, all changes together by at least $\sigma I$, up to an error as small as one likes ([Eventful](Eventful.lean) `moves`).
+
+The reason is short. The interaction energy *is* the connection between the matter and the hands of the waves. If the matter stood still in every history while the waves go on, this energy would have to change with time. But in the whole state nothing changes. The matter can be anything here, also something with many parts.
+
+> **This is no matter of luck.** Take $D$ independent states of light and matter that never change and have one energy. Let the mean interaction energy be at least $I$ in each of them. The share of their combinations in which matter does not move as much as belongs to $I-\eta$ is at most $\lVert V\rVert^2/((D-1)\,\eta^2)$ (`typical`). And for an atom that shares one quantum with one wave, in a field with any number of other waves, there are no exceptions at all: in every combination of such states with one energy the dipole moves, at least as much as belongs to the strength $a$ (`atoms`).
+
+The bound cannot be better in general: the script shows that the atom with one wave reaches it. The dipole of the whole state is zero at all times there. At the time 0.3 the dipole has changed by 0.863 in the histories, and the bound is 0.867 for exact histories. The states have to have interaction energies of one sign. If one adds states with energies of both signs, the mean can be zero, and then the theorem says nothing.
 
 > **An atom goes up and down in a state that never changes.** The atom has two levels. One wave drives it with the strength $a$. A second wave does nothing to the atom and has the frequency $2a$. There is a state of the three that never changes, and in it the chance to find the atom up is one half at all times. In its histories this chance changes with time, together by at least $\tfrac12\lvert\sin(at)\rvert$, up to an error as small as one likes (`swings`).
 
@@ -120,13 +135,17 @@ In [the study before](../ours/README.md), the comparison of two clocks was a que
 
 That such counts set two waves together is known for beams of light and of atoms. The exact number for this counter, and the step to histories, are worked out here.
 
-### Events elsewhere are rare
+### Things that do not act on the light
 
-In nearly all states with one energy the light moves in the histories. But this does not mean that much happens in other things. Take a thing $B$ that leaves one wave alone, and ask what it shows when this wave shows the time.
+In nearly all states with one energy the light moves in the histories, and matter that has interaction energy with the light moves as well. What about other things? Take a thing $B$ that leaves one wave alone, and ask what it shows when this wave shows the time.
 
-> **Hardly anything is connected with a single wave.** Take $D$ independent states of the universe with one energy, each with a definite number of quanta in the wave. Take all states that are combinations of them. The share of the states in which the mean of $B$, at some of $K$ moments of this wave, differs by $\eta$ or more from its mean in the whole state is at most $K^2\lVert B\rVert^2/((D-1)\,\eta^2)$ ([Uneventful](Uneventful.lean) `uneventful`).
+> **Hardly anything else is connected with a single wave.** Take $D$ independent states of the universe with one energy, each with a definite number of quanta in the wave, and at least $K-1$ of them. Take all states that are combinations of them. Ask the wave for its time, with $K$ marks on its dial. The share of the states in which the mean of $B$, for some answer of the wave, differs by $\eta$ or more from its mean in the whole state is at most $K^2\lVert B\rVert^2/((D-1)\,\eta^2)$ ([Uneventful](Uneventful.lean) `asked`, `uneventful`). For one given answer it is at most $(K-1)\lVert B\rVert^2/((D-1)\,\eta^2)$ (`uneventful_at`).
 
-If there are many states with the same energy, this share is tiny. It is the reason why the movement of the light is hidden from somebody who knows only one wave: the other waves are such things as well. With only two states, $D=2$, an atom can swing fully with the time of the wave (`atom_swings`). What an atom does in the histories of `in_light` is Schrödinger's equation with the waves around it. In a typical state these waves are random, so one expects that it moves at random. So a universe with an ordered history, like ours, seems to be a rare one among all universes with its energy.
+If there are many states with the same energy, this share is tiny. It is the reason why the movement of the light is hidden from somebody who knows only one wave: the other waves are such things as well. With only two states, $D=2$, an atom can swing with the time of the wave. After the wave has been asked, the atom shows $(K-1)/K$ times the position of the hand, if the wave has at least $K-1$ quanta (`atom_swings`).
+
+This does not contradict the section on matter. There the matter acts on the light, and the interaction energy connects them in each of the $D$ states already. The bound here is for the connection that only comes from adding the states.
+
+What an atom does in the histories of a typical state is Schrödinger's equation with the waves around it. These waves are random, so one expects that it moves at random. A universe with an ordered history, like ours, seems to be a rare one among all universes with its energy.
 
 ### Hands that do not turn evenly
 
@@ -141,10 +160,10 @@ The condition on $\gamma$ is hard. It is the one from the section on clocks that
 ## Limits
 
 - **A field in a box.** Its waves can be counted. In infinite space the frequencies of a field lie dense, and in thermal equilibrium there no exact clock of this kind is to be expected. This case is not treated.
-- **The hands have the strength one.** The hand of a wave takes out one quantum with the strength one. Real light and real counters take it out with a strength that grows like the root of the number of quanta. The law moves both in the same way. But the values of the field, the chances of counts and the force on the matter are computed here for the hands.
+- **The hands have the strength one.** The hand of a wave takes out one quantum with the strength one. Real light takes it out with a strength that grows like the root of the number of quanta. The law moves both in the same way, and the counts are computed for the true strength as well. But the values of the field in `any_room` and the force on the matter are computed here for the hands.
 - **Asking for the position changes the numbers.** The mixture shows what the unchanging state shows for everything that leaves the hands alone, and for what counters find. Whoever measures the number of quanta in a wave can tell the state from the mixture.
 - **Finitely many waves, and a bounded force.** The matter exchanges quanta with finitely many waves, one at a time. The error for matter grows with the square of the time if waves can be empty.
-- **The example is made by hand.** The state with the swinging atom is special. In nearly all states a small thing is hardly connected with a single wave.
+- **What must move is the answer of the matter to the light.** `moves` speaks about the quantity in the interaction, for an atom its dipole. It does not say that the atom goes up and down. The state with the swinging atom is made by hand.
 - **The number of moments.** In the comparison of two clocks with $K$ moments in one round, everything that happens faster is lost. In `any_room` and for matter in the light there is no such limit.
 - **"Nearly all states" is a way of counting.** It says what is usual if no state with this energy is preferred. It does not say that our universe was picked in this way. The order that we see speaks against it.
 
@@ -180,6 +199,7 @@ No paper was found that says that nearly every state of one energy is a mixture 
 | [Overtones](Overtones.lean) | The same for light between two mirrors, with the states counted. Twelve machine-checked statements |
 | [Anyroom](Anyroom.lean) | Light in a room of any shape: every unchanging state is a mixture of moving waves. Sixteen machine-checked statements |
 | [Counters](Counters.lean) | What somebody finds who counts quanta. Thirty machine-checked statements |
+| [Truecounts](Truecounts.lean) | The same for counters with the true strength, for every state. Sixty-two machine-checked statements |
 | [Roomcount](Roomcount.lean) | How many states have enough quanta, for a room of any shape. Eleven machine-checked statements |
 | [Inlight](Inlight.lean) | Matter and waves that act on each other, for any waves and any state. Twenty-four machine-checked statements |
 | [Atomlight](Atomlight.lean) | Matter in the waves of a field, and an atom in one wave. Thirty-two machine-checked statements |
@@ -187,6 +207,7 @@ No paper was found that says that nearly every state of one energy is a mixture 
 | [Travels](Travels.lean) | All waves compared with the lowest one, for whole multiples of one frequency. Fourteen machine-checked statements |
 | [Counted](Counted.lean) | Counting quanta makes two clocks agree. Sixty-three machine-checked statements |
 | [Countedlight](Countedlight.lean) | The same for two waves of a field. Six machine-checked statements |
-| [Uneventful](Uneventful.lean) | In nearly all states hardly anything is connected with a single clock. Fifty-one machine-checked statements |
+| [Uneventful](Uneventful.lean) | In nearly all states hardly anything is connected with a single clock. Eighty-eight machine-checked statements |
+| [Eventful](Eventful.lean) | Where there is interaction energy, matter moves. Ten machine-checked statements |
 | [Allstates](Allstates.lean) | The share for any law and any states that change little. Five machine-checked statements |
 | [Endure](Endure.lean) | How long a clock can run evenly. Four machine-checked statements |

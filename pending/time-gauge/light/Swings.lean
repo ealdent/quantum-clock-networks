@@ -8,15 +8,16 @@ open Histories hiding push
 open Accord hiding only
 
 section general
-variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V] {J : Type*} [Fintype J] {b P : V →L[ℂ] V} {δ p : ℝ} {c u : ℂ} {z : J → ℂ}
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V] {J : Type*} [Fintype J] {b P : V →L[ℂ] V} {δ p r : ℝ} {c u : ℂ} {z : J → ℂ}
 
-/-- If the hand `b` points nearly at `z j` in the part `j`, then the connection of `P` with the hand is the average of what `P` shows, with the positions of the hand as weights. -/
-theorem tied {ψ : J → V} (one : ∑ j, ‖ψ j‖ ^ 2 = 1) (d0 : 0 ≤ δ) (hP : ‖P‖ ≤ p) (goes : ∑ j, ‖b (ψ j) - z j • ψ j‖ ^ 2 ≤ δ ^ 2) (mean : ∑ j, ⟪ψ j, adjoint b (P (ψ j))⟫_ℂ = c) : ‖∑ j, conj (z j) * ⟪ψ j, P (ψ j)⟫_ℂ - c‖ ≤ δ * p := by
+/-- If the hand `b` points nearly at `z j` in the part `j`, then the connection of `P` with the hand is the average of what `P` shows, with the positions of the hand as weights. The connection is `c` up to `r`. -/
+theorem tied {ψ : J → V} (one : ∑ j, ‖ψ j‖ ^ 2 = 1) (d0 : 0 ≤ δ) (hP : ‖P‖ ≤ p) (goes : ∑ j, ‖b (ψ j) - z j • ψ j‖ ^ 2 ≤ δ ^ 2) (mean : ‖∑ j, ⟪ψ j, adjoint b (P (ψ j))⟫_ℂ - c‖ ≤ r) : ‖∑ j, conj (z j) * ⟪ψ j, P (ψ j)⟫_ℂ - c‖ ≤ δ * p + r := by
   have p0 : 0 ≤ p := (norm_nonneg _).trans hP
   have e : ∀ j, conj (z j) * ⟪ψ j, P (ψ j)⟫_ℂ - ⟪ψ j, adjoint b (P (ψ j))⟫_ℂ = -⟪b (ψ j) - z j • ψ j, P (ψ j)⟫_ℂ := fun j => by
     rw [adjoint_inner_right, inner_sub_left, inner_smul_left]
     ring
-  rw [← mean, ← Finset.sum_sub_distrib, Finset.sum_congr rfl fun j _ => e j]
+  refine (norm_sub_le_norm_sub_add_norm_sub _ (∑ j, ⟪ψ j, adjoint b (P (ψ j))⟫_ℂ) _).trans (add_le_add ?_ mean)
+  rw [← Finset.sum_sub_distrib, Finset.sum_congr rfl fun j _ => e j]
   have each : ∀ j ∈ Finset.univ, ‖-⟪b (ψ j) - z j • ψ j, P (ψ j)⟫_ℂ‖ ≤ ‖b (ψ j) - z j • ψ j‖ * ‖ψ j‖ * p := fun j _ => by
     rw [norm_neg]
     refine (norm_inner_le_norm _ _).trans ?_
@@ -31,9 +32,9 @@ theorem tied {ψ : J → V} (one : ∑ j, ‖ψ j‖ ^ 2 = 1) (d0 : 0 ≤ δ) (h
   rw [one, Real.sqrt_one, mul_one] at cs
   exact cs.trans (Real.sqrt_le_iff.mpr ⟨d0, goes⟩)
 
-/-- **What is connected with a hand that moves, changes.** At two moments the hand points at `z j` and at `z j * u`. The connection of `P` with the hand is the same number `c` at both moments, because the state as a whole does not change. Then what `P` shows in the parts has changed, in the sum over the parts by at least the size of `c` times the way that the hand has gone. -/
-theorem change {ψ φ : J → V} (one : ∑ j, ‖ψ j‖ ^ 2 = 1) (one' : ∑ j, ‖φ j‖ ^ 2 = 1) (z1 : ∀ j, ‖z j‖ = 1) (u1 : ‖u‖ = 1) (d0 : 0 ≤ δ) (hP : ‖P‖ ≤ p) (goes : ∑ j, ‖b (ψ j) - z j • ψ j‖ ^ 2 ≤ δ ^ 2) (goes' : ∑ j, ‖b (φ j) - (z j * u) • φ j‖ ^ 2 ≤ δ ^ 2) (mean : ∑ j, ⟪ψ j, adjoint b (P (ψ j))⟫_ℂ = c) (mean' : ∑ j, ⟪φ j, adjoint b (P (φ j))⟫_ℂ = c) :
-    ‖c‖ * ‖u - 1‖ - 2 * (δ * p) ≤ ∑ j, ‖⟪φ j, P (φ j)⟫_ℂ - ⟪ψ j, P (ψ j)⟫_ℂ‖ := by
+/-- **What is connected with a hand that moves, changes.** At two moments the hand points at `z j` and at `z j * u`. The connection of `P` with the hand is the same number `c` at both moments, up to `r`, because the state as a whole does not change. Then what `P` shows in the parts has changed, in the sum over the parts by at least the size of `c` times the way that the hand has gone. -/
+theorem change {ψ φ : J → V} (one : ∑ j, ‖ψ j‖ ^ 2 = 1) (one' : ∑ j, ‖φ j‖ ^ 2 = 1) (z1 : ∀ j, ‖z j‖ = 1) (u1 : ‖u‖ = 1) (d0 : 0 ≤ δ) (hP : ‖P‖ ≤ p) (goes : ∑ j, ‖b (ψ j) - z j • ψ j‖ ^ 2 ≤ δ ^ 2) (goes' : ∑ j, ‖b (φ j) - (z j * u) • φ j‖ ^ 2 ≤ δ ^ 2) (mean : ‖∑ j, ⟪ψ j, adjoint b (P (ψ j))⟫_ℂ - c‖ ≤ r) (mean' : ‖∑ j, ⟪φ j, adjoint b (P (φ j))⟫_ℂ - c‖ ≤ r) :
+    ‖c‖ * ‖u - 1‖ - 2 * (δ * p + r) ≤ ∑ j, ‖⟪φ j, P (φ j)⟫_ℂ - ⟪ψ j, P (ψ j)⟫_ℂ‖ := by
   have a := tied one d0 hP goes mean
   have a' := tied one' d0 hP goes' mean'
   set A := ∑ j, conj (z j) * ⟪ψ j, P (ψ j)⟫_ℂ
@@ -42,7 +43,7 @@ theorem change {ψ φ : J → V} (one : ∑ j, ‖ψ j‖ ^ 2 = 1) (one' : ∑ j
   have e : ∑ j, conj (z j * u) * ⟪φ j, P (φ j)⟫_ℂ = conj u * B := by
     rw [hB, Finset.mul_sum]
     exact Finset.sum_congr rfl fun j _ => by rw [map_mul]; ring
-  have a2 : ‖B - u * c‖ ≤ δ * p := by
+  have a2 : ‖B - u * c‖ ≤ δ * p + r := by
     have : B - u * c = u * (conj u * B - c) := by rw [mul_sub, ← mul_assoc, uu, one_mul]
     rw [this, norm_mul, u1, one_mul, ← e]
     exact a'
@@ -103,8 +104,8 @@ theorem happens [DecidableEq κ] {U : ℝ → Field κ W ≃ₗᵢ[ℂ] Field κ
   have z : ∀ j, w j k * turn (-f k * 0) = w j k := fun j => by rw [mul_zero]; simp [turn]
   have b0 := a' k hk
   simp only [z] at b0
-  have r := change (V := Field κ W) (P := P) (p := ‖P‖) (by simpa only [LinearIsometryEquiv.norm_map] using sum) (by simpa only [LinearIsometryEquiv.norm_map] using sum) (fun j => w1 j k) (turn_norm _) d0.le le_rfl b0 (a k hk) c' c
-  rw [adjoint_inner_right, way, neg_mul, neg_div, Real.sin_neg, abs_neg] at r
+  have r := change (V := Field κ W) (P := P) (p := ‖P‖) (by simpa only [LinearIsometryEquiv.norm_map] using sum) (by simpa only [LinearIsometryEquiv.norm_map] using sum) (fun j => w1 j k) (turn_norm _) d0.le le_rfl b0 (a k hk) (by rw [c', sub_self, norm_zero]) (by rw [c, sub_self, norm_zero])
+  rw [adjoint_inner_right, way, neg_mul, neg_div, Real.sin_neg, abs_neg, add_zero] at r
   exact r
 
 section example_
