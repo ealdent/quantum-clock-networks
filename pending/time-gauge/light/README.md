@@ -28,9 +28,9 @@ Two waves give two clocks. But all waves can be compared at once. Take waves who
 
 > **So the light has a shape, and the shape moves.** Look at the field in a ring. At the time $t$ its mean at the place $y$ is $f(y+\omega t)$, with a function $f$ that belongs to the history. The number $f(y)$ is a sum of waves, and the strength of each wave in it does not depend on the history (`moves`). Between two mirrors the light runs in both directions.
 
-In a universe with nothing but light, this is a history in which something happens. The state as a whole has no such movement in it: before the waves are compared, the mean of the field is zero at every place, whatever time the lowest wave shows.
+In a universe with nothing but light, this is a history in which something happens. For somebody who knows only the lowest wave this movement is hidden. In most of these states the mean of the field is nearly zero at every place, whatever time the lowest wave shows, as long as the waves are not compared.
 
-A small calculation shows it ([numerics.py](numerics.py)). Three waves have the frequencies 1, 2 and 3 and share 120 quanta of energy. The state is a random mixture of all 1261 patterns. Asked for the time, the lowest wave finds a mean field of at most 0.02 at every place. After the comparison the field has a crest of the height 0.76. It is at the place 0.91 at first, at 2.40 when the lowest wave shows the time 1.5, and at 3.90 when it shows 3.0.
+A small calculation shows it ([numerics.py](numerics.py)). Three waves have the frequencies 1, 2 and 3 and share 120 quanta of energy. The state is a sum of all 1261 patterns with this energy, with random weights. Asked for the time, the lowest wave finds a mean field of at most 0.02 at every place. After the comparison the field has a crest of the height 0.76. It is at the place 0.91 at first, at 2.40 when the lowest wave shows the time 1.5, and at 3.90 when it shows 3.0.
 
 ### How common are such states?
 
@@ -60,7 +60,31 @@ The condition on $\gamma$ is hard. It is the one from the section on clocks that
 
 > **How long a clock can run.** Use the hand once on the unchanging state, and wait. If the hand is exactly even, then the overlap of the state with what it was does not get smaller, however long one waits (`never`). If the hand is even only up to $\gamma$ during the time $t$, the overlap at the time $t$ is smaller by at most the share $(\gamma+\rho)/\lVert c\,\Phi\rVert$ ([Endure](Endure.lean) `memory`). So a clock runs evenly only as long as the universe remembers that it was touched. An exact clock needs a second state of the universe that never changes, with another energy (`second`). In a box there are many. If there is only one such state, there is no exact clock.
 
-The operator that takes one quantum out of one wave is known since [Susskind and Glogower](https://doi.org/10.1103/PhysicsPhysiqueFizika.1.49).
+## Limits
+
+- **A field in a box.** Its waves can be counted. In infinite space the frequencies of a field lie dense, and in thermal equilibrium there no exact clock of this kind is to be expected. This case is not treated.
+- **Frequencies with a common measure.** That all waves go on together is shown for frequencies that are whole multiples of one frequency. This fits light in a ring or between two mirrors, seen in one direction. In a room with three dimensions many pairs of frequencies have no common measure. Then each set of waves that fit together has its own clock.
+- **The hands have the length one.** The hand of a wave takes out one quantum with the strength one. The electric field takes it out with a strength that grows like the root of the number of quanta. The law moves both in the same way, but the shape in `moves` is computed for the hands.
+- **No matter that acts on the waves.** The exact statements need waves that nothing acts on. With absorption and scattering only `any_law` is left, with its hard condition.
+- **The number of moments.** With $K$ moments in one round of the lowest wave, everything that happens faster is lost.
+- **The chance of an answer.** The histories are weighted with the chance of the answer that the comparison gives. An answer that is rare can have large errors.
+- **"Nearly all states" is a way of counting.** It says what is usual if no state with this energy is preferred. It does not say that our universe was picked in this way. The order that we see speaks against it.
+
+## Prior work
+
+| Source | What it has | Relation |
+|---|---|---|
+| [Susskind and Glogower 1964](https://doi.org/10.1103/PhysicsPhysiqueFizika.1.49) | The operator that takes one quantum out of a wave with the strength one. | The hand of a single wave. |
+| [Glauber 1963](https://doi.org/10.1103/PhysRevLett.10.84); [Sudarshan 1963](https://doi.org/10.1103/PhysRevLett.10.277) | Every state of light can be written as a weighted sum of classical waves. The weights can be negative. For light in thermal equilibrium they are positive. | So it was known that equilibrium light can be seen as a mixture of waves that move. A state with one exact energy is not covered by this, because its weights are not positive. |
+| Brańczyk, Chenu and Sipe 2017, [arXiv:1605.06518](https://arxiv.org/abs/1605.06518) | Thermal light in one dimension as a mixture of sets of pulses. A mixture of single pulses is not enough ([arXiv:1409.1926](https://arxiv.org/abs/1409.1926)). | Near `Travels`, for one state, the thermal one. Time and clocks are not discussed there. |
+| Rovelli 1990, [Phys. Rev. D 42, 2638](https://doi.org/10.1103/PhysRevD.42.2638); Colosi 2007, [arXiv:0711.4641](https://arxiv.org/abs/0711.4641); Milburn and Poulin 2005, [arXiv:quant-ph/0505175](https://arxiv.org/abs/quant-ph/0505175) | Two oscillators with a fixed total energy. One can tell the time for the other. | The simplest case of the pair of clocks used here. |
+| Sanders, Bartlett, Rudolph and Knight 2003, [arXiv:quant-ph/0306076](https://arxiv.org/abs/quant-ph/0306076); Mølmer 1997 | Light with a fixed number of quanta behaves like light with a phase if only phase differences are asked for. | The reason why comparing waves makes a field visible. |
+| Favalli and Smerzi 2022, [arXiv:2112.04057](https://arxiv.org/abs/2112.04057) | In a randomly chosen state of the universe, a small part changes with the time of its large surroundings. | The nearest work to `common`. There the clock is the whole of the surroundings, and it is assumed to have suitable levels. Here the clock is one wave of a field, the other waves show its time as well, and the share of the exceptions is bounded. |
+| Popescu, Short and Winter 2006, [arXiv:quant-ph/0511225](https://arxiv.org/abs/quant-ph/0511225); Goldstein and others 2016, [arXiv:1104.5482](https://arxiv.org/abs/1104.5482) | Nearly all states of a large universe with one energy look alike to a small part of it. | The method of `Frequent`: an average over all states and a bound for the exceptions. |
+| Albrecht and Iglesias 2008, [arXiv:0708.2743](https://arxiv.org/abs/0708.2743) | Other clocks give other laws. | Here the law is given, and it decides what is a clock. |
+| Boddy, Carroll and Pollack 2014, [arXiv:1405.0298](https://arxiv.org/abs/1405.0298) | In a state that never changes nothing fluctuates, as long as nothing in it makes a record. | Not in conflict with this page: the histories are found by comparing things inside. |
+
+No paper was found that says that nearly every state of one energy is a mixture of histories with moving light, that takes the clock from the field itself, or that has these bounds. The search cannot show that there is none, and no priority is claimed. The mathematics is simple: a comparison, an average and a count.
 
 ## Files
 
