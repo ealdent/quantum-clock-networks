@@ -78,7 +78,7 @@ theorem identify_of_cc_ne_zero (hk : k ≠ 0) (hl : l ≠ 0) (hc : cc l y u ≠ 
   exact (mul_left_cancel₀ hnum ((div_eq_div_iff hk hl).mp he)).symm
 
 /-- Infinite descent for the only arithmetic obstruction to simultaneous resonance. -/
-private theorem sq_twice_sq {m n : ℤ} (h : m ^ 2 = 2 * n ^ 2) : n = 0 := by
+theorem sq_twice_sq {m n : ℤ} (h : m ^ 2 = 2 * n ^ 2) : n = 0 := by
   by_contra hn
   have hm : Even (m ^ 2) := by rw [h]; exact even_two_mul _
   obtain ⟨a, ha⟩ := (Int.even_pow.mp hm).1
