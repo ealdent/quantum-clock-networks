@@ -699,6 +699,17 @@ EXPECTED = {
     "light/Twoways.lean": 27,
     "light/Movedatom.lean": 16,
     "light/Backforth.lean": 33,
+    "light/Sharpstates.lean": 6,
+    "light/Raisedlaw.lean": 9,
+    "light/Boxlaw.lean": 15,
+    "light/Enoughstates.lean": 6,
+    "light/Inquanta.lean": 36,
+    "light/Eachpart.lean": 24,
+    "light/Goesup.lean": 18,
+    "light/Morewaves.lean": 25,
+    "light/Anymatter.lean": 33,
+    "light/Anyenergy.lean": 5,
+    "light/Nothingtuned.lean": 22,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1296,6 +1307,16 @@ IMPORTS = {
     "light/Whichwave.lean": ("light/Friedmann.lean", "light/Populated.lean", "light/Countedlight.lean"),
     "light/Movedatom.lean": ("light/Twoways.lean",),
     "light/Backforth.lean": ("light/Truecounts.lean",),
+    "light/Raisedlaw.lean": ("light/Onlywaves.lean", "light/Sharpstates.lean"),
+    "light/Boxlaw.lean": ("light/Raisedlaw.lean", "light/Lawstands.lean"),
+    "light/Enoughstates.lean": ("light/Boxlaw.lean",),
+    "light/Inquanta.lean": ("light/Backforth.lean", "light/Movedatom.lean"),
+    "light/Eachpart.lean": ("light/Inquanta.lean", "light/Onlywaves.lean"),
+    "light/Goesup.lean": ("light/Inquanta.lean", "light/Eachpart.lean"),
+    "light/Morewaves.lean": ("light/Lawstands.lean", "light/Onestate.lean"),
+    "light/Anymatter.lean": ("light/Twoways.lean", "light/Morewaves.lean"),
+    "light/Anyenergy.lean": ("light/Enoughstates.lean", "light/Inquanta.lean"),
+    "light/Nothingtuned.lean": ("light/Goesup.lean", "light/Anymatter.lean", "light/Anyenergy.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
