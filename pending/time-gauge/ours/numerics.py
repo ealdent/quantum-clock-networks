@@ -216,7 +216,7 @@ for K in (1e5, 1e6, 1e7):
     print(f"   K = {K:.0e}: moments {30 * 86400 / K:.2g} s apart, law {2 * slip:.1e}, clocks {2 * (math.sqrt(K) * d + 2 / math.sqrt(K)):.1e} rad, chances {4 * fits:.1e}")
 
 print("6. Two clocks that know nothing of each other, before and after they are compared (Matched)")
-print("   marks L   K   disagreement before   mean square after (bound)   told: chance of the needle at 0, 1/4, 1/2 of the dial")
+print("   marks L   K   disagreement before   mean square after (bound)   needle at 0, 1/4, 1/2 of the first clock: before   after")
 # The state |5> |B> |0> + |5> |B - 1> |1>: a clock at a fixed energy, a clock and a needle with two levels. The total energy is fixed.
 for L, K in ((64, 8), (1024, 32), (8192, 64)):
     high = L + K + 5
@@ -250,23 +250,19 @@ for L, K in ((64, 8), (1024, 32), (8192, 64)):
     assert worst <= 4 / L + 1e-12
     found = {k: c * math.sqrt(L) for k, c in left(1 + 0j).items()}
 
-    def mean(v):
-        one, two = lower(v, 0), lower(v, 1)
-        return {k: (one.get(k, 0) + two.get(k, 0)) / 2 for k in {**one, **two}}
-
-    steps6 = [found]
-    for l in range(K - 1):
-        steps6.append(mean(steps6[-1]))
-    shown = []
-    for theta in (0, TAU / 4, TAU / 2):
+    def told(v, theta):
+        # The chance of the needle if the first clock alone is asked for the time theta.
         psi = {}
-        for l, v in enumerate(steps6):
+        for l in range(K):
             c = turn(-theta * l) / math.sqrt(K)
             for k, x in v.items():
                 psi[k] = psi.get(k, 0) + c * x
+            v = lower(v, 0)
         size = norm(psi.values()) ** 2
-        yes = sum(abs(psi.get((m, n, 0), 0) + psi.get((m, n, 1), 0)) ** 2 / 2 for m, n in {k[:2] for k in psi}) / size
-        shown.append(yes)
-    plus = sum(abs(state.get((m, n, 0), 0) + state.get((m, n, 1), 0)) ** 2 / 2 for m, n in {k[:2] for k in state})
-    assert abs(plus - 0.5) < 1e-12
-    print(f"   {L:7d}  {K:2d}   {before:.3f}                 {worst:.1e} ({4 / L:.1e})         " + ", ".join(f"{x:.3f}" for x in shown) + f"   (in the state without time: {plus:.3f})")
+        return sum(abs(psi.get((m, n, 0), 0) + psi.get((m, n, 1), 0)) ** 2 / 2 for m, n in {k[:2] for k in psi}) / size
+
+    quarters = (0, TAU / 4, TAU / 2)
+    earlier, later = [told(state, t) for t in quarters], [told(found, t) for t in quarters]
+    assert all(abs(x - 0.5) < 1e-12 for x in earlier) and later[0] > 0.9 and later[2] < 0.1
+    show = lambda xs: ", ".join(f"{x:.3f}" for x in xs)
+    print(f"   {L:7d}  {K:2d}   {before:.3f}                 {worst:.1e} ({4 / L:.1e})         {show(earlier)}     {show(later)}")
