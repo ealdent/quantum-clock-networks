@@ -293,12 +293,12 @@ Thus restricting to the ordinary positions or changing the real multiplication p
 The shared domain is stable under position multiplication. Normal outputs are in every indicated position domain. They are **not** asserted to be tests or in a second normal domain. In particular the status of \(V_N\) as a multiplication potential in (7) does not place curvature insertions in the differentiated algebra (6). Sharp point evaluations, nonsmeared canonical momenta, an invariant domain for all operator words and a solution of all ADM constraints are outside these conclusions.
 
 
-## 7. Additional domain tests and remaining gap
+## 7. Additional domain tests and follow-up
 
-The final modules provide **necessary conditions** for an extra observable to belong to the minimal adjoint domain. They do not establish a characterization of the curvature potential's domain.
+The final modules provide **necessary conditions** for an extra observable to belong to the minimal adjoint domain. The follow-up below adds the curvature-specific data.
 
 * `Positions.Variation.closable` shows that if real test approximations converge in value, potential product and every contracted first variation, adjoint membership forces the limit derivation to be closable for convergence after each fixed position weight.
 * `Mode.detect` uses quadratic probes pairing the Fourier modes at \(-nk\) and \((n+m)k\). Given the indicated bounded atomic expansions after scaling values by \(n^6\) and derivatives by \(n^4\), membership forces the product of the two leading amplitudes to vanish at each mark. Each fixed offset \(m\) extracts one Fourier moment of those products.
 * `Curvature.kinetic` and `Curvature.inject` compute the algebraic contracted Ricci symbol and distinguish every nonzero marked tensor by finitely many directions and component sums. At Hessian equal to the metric the symbol is minus one half the tensor.
 
-The pending application would require constructing the potential approximants and verifying the derivative expansion with these amplitudes for the concrete law. The disjoint-support direction would also require graph approximation. No claim about membership or nonmembership of the constant vector in the domain of a product of two normals is made here.
+[GraphCurvature](GraphCurvature.md) supplies the approximants and the expansion for the classical curvature potential. It characterizes the ordered product on the constant by disjointness of lapse values. [GraphSkew](GraphSkew.md) tests the difference of orders, including the failure probability for a loop. [GraphSmearing](GraphSmearing.md) treats smooth two-point kernels. The conclusions use the particular law, potential and ordering of this construction.
