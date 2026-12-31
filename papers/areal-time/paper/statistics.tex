@@ -84,6 +84,19 @@ In particular, for every subset $S$ of at most $b$ harmonics,
 $m\sum_{j\in S} v_j^2\le I$. This simultaneous bound permits a single
 adversarial preparation to work against adaptive choices.
 
+The allocation itself can be computed with one scalar multiplier.
+For $E>0$, if at most $b$ coordinates have $u_j>0$, use $n_j=m$
+on those coordinates and zero elsewhere. Otherwise set
+\[
+ n_j=\min\{m,\max\{0,(u_j/\tau-1)/d_j\}\},
+ \qquad \sum n_j=mb .
+\]
+The sum is continuous in $\tau>0$ and brackets the desired total.
+The marginal derivatives $v_j^2$ equal $\tau^2$ in the interior,
+are at most $\tau^2$ at zero and at least $\tau^2$ at the cap.
+Concavity proves optimality. At $E=0$ use the largest $b$ positive
+$u_j$ or all of them if fewer are positive.
+
 \subsection{Why independent harmonics are unnecessary}
 
 We record a Hilbert-space estimate. For each disjoint block $i$ let $P_i$
@@ -151,11 +164,67 @@ and a lower slope of $\sum w_kc_k/C_L$. The root mean squared error
 is at most $C_L(\sqrt{3}+D)/\sum w_kc_k\le\sqrt{3} C_L\delta_P$.
 One can always use the constant $L/2$ instead.
 
+\subsection{An adaptive testing bound}\label{sec:adaptive}
+
+\begin{lemma}\label{lem:adaptive}
+Consider two products of pure doublets, with $m$ copies available
+at each harmonic and squared overlaps $F_j$ for an individual
+doublet. A reader may acquire fresh doublets at classically chosen
+addresses, retain them in quantum memory and process them jointly.
+Suppose under each hypothesis the expected count vector lies in the
+feasible set of \eqref{eq:design} and that
+\[
+ \sum_j z_j(1-F_j)\le 1/256
+ \quad\text{for every feasible count vector }z.
+\]
+For labels separated by $\Delta$ the larger of the two root mean
+squared errors is at least $7\Delta/16$.
+\end{lemma}
+\begin{proof}
+To see why adaptive quantum processing gives the same obstruction,
+purify the reader and keep orthogonal records of every classical
+address choice. One may defer all other readouts. At each stage the
+reader applies the same isometry under both hypotheses. An instrument
+with finitely many addresses can be represented this way by retaining
+the environment of its channel \cite[Theorem~8]{Ozawa}. Include an idle
+choice for stopped branches and pad to $mN$ stages. A fresh doublet
+is independent of the memory for these product alternatives.
+Choose the phases of its two vectors to give overlap $\sqrt{F_j}$.
+These choices preserve the output laws because the address histories
+are classical.
+
+At step $i$ let $a_{ij},b_{ij}$ be the subnormalized memory vectors
+in the sector requesting harmonic $j$, summing histories by orthogonal
+direct sum. Their squared norms are request probabilities. For the
+squared distance of the two purifications, appending the fresh vector
+changes the contribution of that sector by
+\[
+ 2(1-\sqrt{F_j})\Re\langle a_{ij},b_{ij}\rangle
+ \le (1-F_j)(\|a_{ij}\|^2+\|b_{ij}\|^2).
+\]
+This identity follows by expanding the squared distance before and
+after the tensor product. Common isometries preserve it. The initial
+distance is zero. Each of the two expected count vectors
+$(\sum_i\|a_{ij}\|^2)_j$ and $(\sum_i\|b_{ij}\|^2)_j$ is feasible.
+Applying the assumed overlap bound to each vector gives a final
+squared distance of at most $2/256$. This argument also applies when all modes are supplied at
+once, by appending them before the joint operation.
+
+For unit final vectors $\psi,\varphi$ and an effect $M$, expand the
+difference of the expectations of the contraction $2M-I$ to bound
+the difference of the two probabilities by $\|\psi-\varphi\|\le1/8$.
+From any estimate report the second label with probability
+$(\widehat\theta-\theta_0)/\Delta$ clipped to $[0,1]$.
+The sum of the two testing errors is at least $7/8$ and each is at
+most the corresponding mean absolute error divided by $\Delta$.
+This proves the claimed lower bound.
+\end{proof}
+
 \subsection{A lower bound with physical states}
 
 Take the full design at $x=\delta_F$. Compare
 $\theta_0=L/2$ and $\theta_1=\theta_0+\Delta$ with
-$\Delta=\min(L/2,\delta_F)$. At the first label use the reference
+$\Delta=\min(L,\delta_F)/2$. At the first label use the reference
 vacuum and unit relative gains. For each $j\le N$ set
 $r=r_j(\theta_0)$, $s'=r_j(\theta_1)$ and use at the second label
 \begin{equation}\label{eq:lower}
@@ -177,25 +246,17 @@ The observed centered doublet densities have precisions $r$ and
 $\zeta=z_j/a_j$. Their squared affinity is
 $4r\zeta/(r+\zeta)^2$ by direct Gaussian integration. Its deficit
 from one is at most $v_j^2/256$.
-For any selected set of $2B$ or fewer harmonics the squared affinity
-of the product is at least $1-1/(256m)$ by \eqref{eq:dual}.
-This remains true conditionally at every history under a common
-decision rule. Integrating the square root of the two conditional
-densities, starting at the last preparation, therefore lower bounds
-the transcript affinity by $(1-1/(256m))^{m/2}$. Random seeds may be
-included in the transcript. Even if positions are read sequentially
-within a preparation, the same argument applies down the decision
-tree, charging the product of the remaining per-mode affinity bounds
-along the least favorable path. A repeated access to an already
-recorded position gives no new sample.
 
-The squared transcript affinity is at least $1-1/256$. Total variation
-is at most $1/16$ by Cauchy--Schwarz applied to the sum and difference
-of square-root densities. Integrating the triangle inequality against
-the pointwise minimum of the two densities gives worst-case mean
-absolute error at least $\Delta(1-1/16)/2$. This also bounds root
-mean squared error from below and implies the slightly looser
-constant in \eqref{eq:risk}.
+For a direct application of Lemma~\ref{lem:adaptive}, use auxiliary
+pure doublets whose position wavefunctions are the positive square
+roots of these observed densities. A position measurement of each
+auxiliary doublet generates exactly the observation in the experiment.
+Their squared overlaps are the squared affinities just calculated.
+Equation~\eqref{eq:dual} therefore proves the required lower bound,
+even with sequential access within a preparation.
+These auxiliary vectors are used only to compare the data laws.
+The actual physical preparations satisfying the budget are those
+constructed in \eqref{eq:lower}.
 
 \paragraph{Comparison of the designs.}
 Map indices $1$ through $5$ to $1$, indices $6$ through $9$ to $3$,

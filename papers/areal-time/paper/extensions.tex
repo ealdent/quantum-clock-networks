@@ -58,43 +58,8 @@ Both alternatives obey the spatial constraint. A momentum measurement
 can detect the different quadratic phases, but their residual separation
 is already included in \eqref{eq:jointF}.
 
-To see why adaptive quantum processing gives the same obstruction,
-purify the reader and keep orthogonal records of every classical
-address choice. One may defer all other readouts. At each stage the
-reader applies the same isometry under both hypotheses. An instrument
-with finitely many addresses can be represented this way by retaining
-the environment of its channel \cite[Theorem~8]{Ozawa}. Include an idle
-choice for stopped branches and pad to $mN$ stages. A fresh doublet
-is independent of the memory for these product alternatives.
-Choose the phases of its two vectors to give overlap $\sqrt{F_j}$.
-These choices preserve the output laws because the address histories
-are classical.
-
-At step $i$ let $a_{ij},b_{ij}$ be the subnormalized memory vectors
-in the sector requesting harmonic $j$, summing histories by orthogonal
-direct sum. Their squared norms are request probabilities. For the
-squared distance of the two purifications, appending the fresh vector
-changes the contribution of that sector by
-\[
- 2(1-\sqrt{F_j})\Re\langle a_{ij},b_{ij}\rangle
- \le (1-F_j)(\|a_{ij}\|^2+\|b_{ij}\|^2).
-\]
-This identity follows by expanding the squared distance before and
-after the tensor product. Common isometries preserve it. The initial
-distance is zero. Each of the two expected count vectors
-$(\sum_i\|a_{ij}\|^2)_j$ and $(\sum_i\|b_{ij}\|^2)_j$ is feasible.
-By \eqref{eq:dual} and \eqref{eq:jointF} the final squared distance is at
-most $2/256$. This argument also applies when all modes are supplied at
-once, by appending them before the joint operation.
-
-For unit final vectors $\psi,\varphi$ and an effect $M$, expand the
-difference of the expectations of the contraction $2M-I$ to bound
-the difference of the two probabilities by $\|\psi-\varphi\|\le1/8$.
-From any estimate report the second label with probability
-$(\widehat\theta-\theta_0)/\Delta$ clipped to $[0,1]$.
-The sum of the two testing errors is at least $7/8$ and each is at
-most the corresponding mean absolute error divided by $\Delta$.
-This proves the claimed lower bound.
+Use Lemma~\ref{lem:adaptive} with these two product inputs.
+Their squared overlaps meet its hypothesis by \eqref{eq:dual}.
 \end{proof}
 
 The calibrated quantum experiment uses the canonical convention
