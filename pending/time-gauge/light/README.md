@@ -8,6 +8,7 @@
 - **The light moves.** Take a state of light in a room of any shape that never changes. It is a mixture of histories. In each of them the light has nearly a sharp value at every place and time, and these values follow the classical wave equation.
 - **Matter in the light has a time.** Let matter and light act on each other, with one law that does not depend on time. In a state of both that never changes, the matter follows Schrödinger's equation with a moving classical wave in each history. There is an example in which an atom goes up and down for ever, although the state as a whole stands still.
 - **Where light and matter have interaction energy, matter must move.** The energy of an unchanging state tells how much happens in its histories. Nothing else is asked of the state.
+- **The size of the universe has a time as well.** Take a closed universe filled with light. Its state obeys the constraint of general relativity, so it never changes. In its histories the universe begins with a big bang, grows and shrinks again as Friedmann's equation says, and the waves of the light show how long ago the beginning was. Gravity has only this one part here, the size.
 - **Counters see it.** Whoever only counts quanta, at any places and times, finds what a randomly chosen moving wave would give. One count tells where the next ones are likely. For counters like the real ones this holds for every state of light.
 - **This is the usual case.** If the energy is large, nearly all states of light that never change have enough quanta for all of this.
 
@@ -85,6 +86,22 @@ A few quanta are enough for this. The script computes one of the histories exact
 
 With only the driving wave there is no such swing. The state in which atom and wave share one quantum (`atom`) does not change either. In its histories the atom follows the moving wave, but its chance to be up stays one half.
 
+### The universe itself
+
+So far it was given that the state never changes. For a closed universe general relativity demands it. The energy of gravity is negative, and together with the energy of everything else it has to give zero. Take the simplest case that has real gravity in it: space is closed and has the same size $a$ everywhere, and it is filled with light. Light does not notice that space grows, if time is counted in steps in proportion to the size (conformal time). In this time the size is an oscillator with the energy $-\tfrac12(p^2+a^2)$, for $a>0$, in units near the Planck length. Its levels are $2m+\tfrac32$. The waves of light have the frequencies 2, 3, 4 and so on.
+
+The size is then a "rest of the universe" with a law of its own, and all theorems above hold for it. Every solution of the constraint is a mixture of histories in which all waves of the light go on. What does the size do in them?
+
+> **In every history the size follows Friedmann's equation.** In any state the mean $S$ of $a^2$ obeys $S''=4\,(E-S)$ exactly, where $E$ is the mean energy of the light, up to a constant (the lowest energies) ([Friedmann](Friedmann.lean) `Sizes.moves`). In the unchanging state as a whole $S$ is constant. In its histories it swings, in all together at least as much as the size is tied to a wave of the light (`every`).
+
+> **There are histories with a big bang.** Take a wave of the light with the frequency 2 and any quanta in the other waves. The state is an even sum of $K$ terms. From term to term the wave has one quantum more, and the size is one level higher. This state obeys the constraint, and its size never changes. In each of its histories the mean of $a^2$ is $E\,(1+\cos\varphi)$, where $\varphi$ is the position of the wave at this time. So the universe begins with nearly the size zero, grows to $a^2=2E$ and shrinks again. The wave shows how much time has gone since the beginning. The error, in the average over the histories, is at most the share $2/\sqrt K$ of $E$ (`big_bang`).
+
+This is the law of a closed universe with light in general relativity, $a=a_{\max}\sin\eta$. The script checks the levels by integration and computes the sizes. For $K=100$ the smallest value of $a^2$ is $0.01\,E$ and the largest $1.99\,E$.
+
+Matter fits in as well. In `in_light` the matter can be anything with any law. So it can be the size of the universe together with matter that has a mass, whose energy depends on the size. If the law of the whole exists, then each history has a time in which the light moves as a classical wave, and size and matter together follow Schrödinger's equation with this wave.
+
+Three things are left out. Gravity has only the size here, so light that is spread unevenly does not bend space. The constraint has solutions of finite length only if the lowest energies of light and size fit together, and the model does not say why they do. And in most solutions with many quanta the size is hardly tied to a single wave, as the section on things that do not act on the light says. A universe with a clear beginning is a special solution.
+
 ### The comparison leaves an unchanging state
 
 Above every wave is asked for its position. One can ask for less, and only compare the waves with each other. Then the state still never changes after the question.
@@ -159,6 +176,7 @@ The condition on $\gamma$ is hard. It is the one from the section on clocks that
 
 ## Limits
 
+- **Gravity is only the size of space.** Other parts of the geometry, such as gravitational waves, are not in the section on the universe. They are treated in [other studies](../README.md), in other models.
 - **A field in a box.** Its waves can be counted. In infinite space the frequencies of a field lie dense, and in thermal equilibrium there no exact clock of this kind is to be expected. This case is not treated.
 - **The hands have the strength one.** The hand of a wave takes out one quantum with the strength one. Real light takes it out with a strength that grows like the root of the number of quanta. The law moves both in the same way, and the counts are computed for the true strength as well. But the values of the field in `any_room` and the force on the matter are computed here for the hands.
 - **Asking for the position changes the numbers.** The mixture shows what the unchanging state shows for everything that leaves the hands alone, and for what counters find. Whoever measures the number of quanta in a wave can tell the state from the mixture.
@@ -179,6 +197,9 @@ The condition on $\gamma$ is hard. It is the one from the section on clocks that
 | Ginibre, Nironi and Velo 2006, [arXiv:math-ph/0411046](https://arxiv.org/abs/math-ph/0411046); Correggi, Falconi and Olivieri 2023, [arXiv:1909.13313](https://arxiv.org/abs/1909.13313) | A proof that matter in a field with very many quanta follows a law that depends on time. The second paper treats any family of states, many waves and the true strength. | The nearest work to `mixed`. It is stronger in the kind of states and in the strength. It is a limit without a bound for the error. Unchanging states are not discussed there. Here there are bounds for the error, and few quanta are enough because the hands have the strength one. |
 | Pérez-González, Kohler and Benito 2026, [arXiv:2609.21741](https://arxiv.org/abs/2609.21741) (preprint) | An unchanging state of an atom and one wave contains the movement of the driven atom. | The nearest work to `atom` in physics, for one wave and with the true strength. |
 | Briggs and Rost 2000, [arXiv:quant-ph/9902035](https://arxiv.org/abs/quant-ph/9902035); Gemsheim and Rost 2023, [arXiv:2309.05159](https://arxiv.org/abs/2309.05159) | Time in Schrödinger's equation comes from the surroundings of a system, in a state of the whole with one energy. | The same aim. There the surroundings are given, and the force depends on the state that is chosen for them. Here they are the waves of a field. |
+| Pedram 2008, [arXiv:0811.3668](https://arxiv.org/abs/0811.3668) | A closed universe with a field that does not notice its growth: two oscillators with opposite energies. Some solutions of the constraint are packets that follow the classical path from big bang to big crunch. | The model of `big_bang`, for one wave. The packets there run along a path without a time. Here the field is light with all its waves, a wave shows the time, every solution is covered by `every`, and the error is bounded. |
+| Kiefer 1988, [Phys. Rev. D 38, 1761](https://doi.org/10.1103/PhysRevD.38.1761) (abstract) | Packets in a Friedmann universe with other fields, one of them with a mass. They exist only for certain masses, and the paper doubts that they can be followed through the largest size. | A warning for more general fields. For light the packets do not spread, because all levels of the size have the same distance. |
+| Gielen and Menéndez-Pidal 2020, [Class. Quantum Grav. 37, 205018](https://doi.org/10.1088/1361-6382/abb14f) | Whether a quantum universe has a big bang depends on which clock is used. | A warning for `big_bang`: it holds for the light as the clock and for a wave function that is zero at the size zero. |
 | Hanbury Brown and Twiss 1956, [Nature 177, 27](https://doi.org/10.1038/177027a0) | Counts of quanta in steady light come in groups. | An observation of what `counters` says for two counts. |
 | Javanainen and Yoo 1996; Castin and Dalibard 1997; Mølmer 1997 | Counting atoms or quanta from two sources, without knowing from which, gives them a phase difference. | The mechanism of `Counted`. |
 | Sanders, Bartlett, Rudolph and Knight 2003, [arXiv:quant-ph/0306076](https://arxiv.org/abs/quant-ph/0306076) | Light with a fixed number of quanta behaves like light with a phase if only phase differences are asked for. | The reason why comparing waves makes a field visible. |
@@ -204,6 +225,7 @@ No paper was found that says that nearly every state of one energy is a mixture 
 | [Inlight](Inlight.lean) | Matter and waves that act on each other, for any waves and any state. Twenty-four machine-checked statements |
 | [Atomlight](Atomlight.lean) | Matter in the waves of a field, and an atom in one wave. Thirty-two machine-checked statements |
 | [Swings](Swings.lean) | How much happens in the histories, and an atom that goes up and down. Seventeen machine-checked statements |
+| [Friedmann](Friedmann.lean) | A closed universe filled with light: its size in the time of the light. Thirty-one machine-checked statements |
 | [Travels](Travels.lean) | All waves compared with the lowest one, for whole multiples of one frequency. Fourteen machine-checked statements |
 | [Counted](Counted.lean) | Counting quanta makes two clocks agree. Sixty-three machine-checked statements |
 | [Countedlight](Countedlight.lean) | The same for two waves of a field. Six machine-checked statements |

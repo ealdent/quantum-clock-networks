@@ -279,3 +279,38 @@ for t in (0, 0.1, 0.2, 0.3, 0.4):
     bound = abs(math.sin(light * t / 2)) * abs(energy_)
     print(f"   {t:.2f}   {change:.3f}                     {bound:.3f}")
     assert abs(change - bound) < 0.02 and abs(overlap(calm, exact(calm, t))) > 1 - 1e-9
+
+print("8. A closed universe filled with light, in a state that never changes (Friedmann.big_bang)")
+
+
+def level(m, x):
+    """The state of the size with the energy 2 m + 3/2. It is zero at the size zero. These are the odd functions of the harmonic oscillator, for positive x."""
+    before, now = 0.0, math.pi ** -0.25 * math.exp(-x * x / 2)
+    for n in range(2 * m + 1):
+        before, now = now, math.sqrt(2 / (n + 1)) * x * now - math.sqrt(n / (n + 1)) * before
+    return math.sqrt(2) * now
+
+
+def link(m):
+    return math.sqrt((2 * m + 2) * (2 * m + 3)) / 2
+
+
+step_ = 0.01
+points = [step_ * i for i in range(1, 1500)]
+worst = 0
+for m in (0, 1, 5):
+    for other in (m, m + 1, m + 2):
+        found = step_ * math.fsum(level(m, x) * level(other, x) * x * x for x in points)
+        worst = max(worst, abs(found - {m: 2 * m + 1.5, m + 1: link(m)}.get(other, 0)))
+print(f"   The matrix of the squared size, by integration over the sizes and by formula: largest difference {worst:.1e}")
+assert worst < 1e-9
+print("   K terms in the state, M = K. The squared size in units of its mean E, which it has at all times in the state as a whole.")
+print("       K    at the big bang   at the largest size   largest distance from 1 + cos   proven bound 2 / sqrt(K)")
+for K in (10, 100, 1000):
+    mean_ = math.fsum(2 * (K + i) + 1.5 for i in range(K)) / K
+    tie = math.fsum(link(K + i) for i in range(K - 1)) / K
+    assert abs(mean_ - (3 * K + 0.5)) < 1e-6
+    squares = [(mean_ + 2 * tie * math.cos(a)) / mean_ for a in (2 * math.pi * i / 100 for i in range(101))]
+    far = max(abs(s - 1 - math.cos(2 * math.pi * i / 100)) for i, s in enumerate(squares))
+    print(f"    {K:4d}    {min(squares):.4f}            {max(squares):.4f}                {far:.4f}                          {2 / math.sqrt(K):.4f}")
+    assert min(squares) > 0 and far <= 2 / math.sqrt(K)
