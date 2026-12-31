@@ -825,6 +825,8 @@ EXPECTED = {
     "light/Lawmoves.lean": 3,
     "light/Timeandchange.lean": 10,
     "light/Atomintime.lean": 4,
+    "light/Ownpace.lean": 12,
+    "light/Otherrates.lean": 3,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1544,6 +1546,8 @@ IMPORTS = {
     "light/Lawmoves.lean": ("light/Reallight.lean", "light/Onedipole.lean"),
     "light/Timeandchange.lean": ("light/Lawmoves.lean", "light/Weakuniverse.lean"),
     "light/Atomintime.lean": ("light/Timeandchange.lean", "light/Atomalways.lean", "light/Evenatom.lean"),
+    "light/Ownpace.lean": ("light/Timeandchange.lean",),
+    "light/Otherrates.lean": ("light/Ownpace.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

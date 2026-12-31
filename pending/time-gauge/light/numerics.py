@@ -797,12 +797,12 @@ def belongs(z):    # the state of the atom that belongs to the classical wave z
     for n, x in kept_:
         out[n % 2] += x * cmath.exp(n * log_ - abs(z) ** 2 / 2 - math.lgamma(n + 1) / 2)
     return out
-def by_equation(q, z, rounds_, steps):    # Schroedinger's equation of the atom in the classical wave that starts at z, after each part of a round
+def by_equation(q, z, rounds_, steps, pace=1., parts=None):    # Schroedinger's equation of the atom in the classical wave that starts at z and turns with this pace, after each part of a round of the wave
     def rate(q, s):
-        force_ = 2 * G_ * (z * cmath.exp(-1j * s)).real
+        force_ = 2 * G_ * (z * cmath.exp(-1j * pace * s)).real
         return [-1j * force_ * q[1], -1j * (force_ * q[0] + W_ * q[1])]
-    out, h_ = [q], 2 * math.pi / rounds_ / steps
-    for i in range(rounds_ * steps):
+    out, h_ = [q], 2 * math.pi / rounds_ / steps / pace
+    for i in range((parts or rounds_) * steps):
         s = i * h_
         k1 = rate(q, s); k2 = rate([a + h_ / 2 * b for a, b in zip(q, k1)], s + h_ / 2); k3 = rate([a + h_ / 2 * b for a, b in zip(q, k2)], s + h_ / 2); k4 = rate([a + h_ * b for a, b in zip(q, k3)], s + h_)
         q = [a + h_ / 6 * (b + 2 * c + 2 * d + e) for a, b, c, d, e in zip(q, k1, k2, k3, k4)]
@@ -837,3 +837,19 @@ for j in range(ROUND + 1):
     here_ = share_up(belongs(crest * cmath.exp(-1j * time_)))
     print(f"      {j:2d}/{ROUND}               {here_:.3f}               {share_up(path_[j]):.3f}                        {together_[j]:.3f}                          {wrong_[j]:.5f}                    {(G_ * time_) ** 2:.5f}")
     assert wrong_[j] <= (G_ * time_) ** 2 + 1e-9 and abs(here_ - share_up(path_[j])) < .01
+
+PACES, PARTS = (.8, .9, 1., 1.1, 1.25), 4    # the same state, if one lets the wave turn too slowly or too fast (Ownpace.own_pace)
+overlap_ = [0j] * len(PACES)
+for i in range(24):
+    radius_ = math.sqrt(quanta_) + (i - 11.5) * STEP
+    ring = [belongs(radius_ * cmath.exp(2j * math.pi * a / ROUND)) for a in range(ROUND)]
+    for a in range(ROUND):
+        for p, pace in enumerate(PACES):
+            end_ = by_equation(ring[a], radius_ * cmath.exp(2j * math.pi * a / ROUND), ROUND, 20, pace, PARTS)[-1]
+            overlap_[p] += 2 * radius_ * STEP / ROUND * sum(c.conjugate() * d for c, d in zip(ring[(a - PARTS) % ROUND], end_))
+print(f"    The same state, if one lets the wave turn with another pace. After {PARTS}/{ROUND} of a round of the wave, with the best choice of the energy in the phase:")
+print("    pace   mean square of the error of Schroedinger's equation")
+errors_ = [2 - 2 * abs(x) for x in overlap_]
+for pace, x in zip(PACES, errors_):
+    print(f"      {pace:.2f}     {x:.5f}")
+assert errors_[2] <= (G_ * 2 * math.pi * PARTS / ROUND) ** 2 and min(errors_[:2] + errors_[3:]) > 10 * errors_[2]
