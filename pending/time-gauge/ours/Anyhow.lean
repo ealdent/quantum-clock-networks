@@ -121,7 +121,7 @@ theorem exactly (zero : ∀ v, U 0 v = v) (X : V →L[ℂ] V) : (∀ Φ t, ⟪st
   have := congrArg (U t) (DFunLike.congr_fun (ext_inner_map _ _ |>.mp e) v)
   simpa using this
 
-/-- **What does turn in the outside time shows nothing in the unchanging universe.** This is all that is lost: where a single hand points, compared with nothing else. -/
+/-- **What does turn in the outside time shows nothing in the unchanging universe.** An example is where a single hand points, compared with nothing else. -/
 theorem lost {χ : G → ℂ} (hχ : ∀ s t, χ (s + t) = χ s * χ t) {s : G} (hs : χ s ≠ 1) {B : V →L[ℂ] V} (hB : ∀ t v, B (U t v) = χ t • U t (B v)) (Φ : V) :
     ⟪still U Φ, thing G B (still U Φ)⟫_ℂ = 0 ∧ ∀ t, ⟪U t Φ, B (U t Φ)⟫_ℂ = χ t * ⟪Φ, B Φ⟫_ℂ := by
   have e : ∀ t, ⟪U t Φ, B (U t Φ)⟫_ℂ = χ t * ⟪Φ, B Φ⟫_ℂ := fun t => by rw [hB, inner_smul_right, LinearIsometryEquiv.inner_map_map]

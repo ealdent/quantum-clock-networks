@@ -2,7 +2,7 @@
 
 30 December 2026 · Research notes · Unreviewed, with Lean checks
 
-**Yes, if quantum mechanics holds for all of it, and as far as anyone inside it can tell. Take any stretch of our history in which clocks show the time with a small error. Leave out the time. What remains is one state of the universe that does not change any more. The clocks in it divide this state into moments, and in each moment everything shows what it showed at that time, up to errors that are computed. Nothing but the clocks is needed to find the moments. It also works the other way round: a state that never changes and in which clocks agree contains a history that follows the law, and no history has to be given for this. This does not prove that there is no time outside. It proves that none is needed, and that nobody inside could notice one.**
+**Yes, if quantum mechanics holds for all of it. Take any stretch of our history in which clocks show the time with a small error. Leave out the time. What remains is one state of the universe that does not change any more. The clocks in it divide this state into moments. In each moment every question has nearly the chance that it had at that time, if this chance does not change too fast. The errors are computed. The moments are found with the clocks and with nothing else. It also works the other way round: a state that never changes and in which clocks agree contains a history that follows the law, and no history has to be given for this. This does not prove that there is no time outside. It proves that none is needed, and that no comparison of things inside could show one.**
 
 - **What is used.** The rules of quantum mechanics, and clocks that show the time up to a known error. It is not used that the universe never changes, that the clocks are perfect, that they run for ever, that the readings do not disturb each other, or what the spacetime is.
 - **What is observed.** The time scales of national laboratories are within a few billionths of a second of each other ([numbers](#in-numbers)).
@@ -18,22 +18,22 @@ The earlier studies show that an unchanging universe can contain a complete time
 
 | Taken for granted before | Now |
 |---|---|
-| The universe as a whole never changes | **Not needed.** Every universe, changing or not, has exactly one counterpart that never changes and gives the same answers to everything that can be asked inside |
-| All clocks run perfectly and at one rate | **Not needed.** Each clock has to show the time up to a known error, only in our own history and only for the stretch that is looked at |
-| Somebody says what the parts of the universe are | **Not needed by itself.** It comes down to saying what the hands are |
+| The universe as a whole never changes | **Not needed.** Name some things in it and say how each of them turns. Then there is a universe that never changes and gives the same answer to every comparison of these things, and there is only one, as far as these things reach |
+| All clocks run perfectly and at one rate | **Not needed.** Each clock has to show the time up to a known error, only in our own history and only for the stretch that is looked at. Readings of clocks with different rates have to be converted to one time first |
+| Somebody says what the parts of the universe are | **Not needed.** But somebody has to say what the hands are |
 | Somebody says what the clocks are | **Partly needed.** Given each part and how fast its operators turn, the state decides whether there is a crowd of clocks and supplies the hands. But energy and state alone can never say what is the case at which moment |
-| Gravity only in simplified models | **Not needed for the time itself.** The main theorem uses no model of spacetime. If every place can be moved on by itself, as in general relativity, every place has a time of its own. If only comparisons between clocks have a meaning, they are enough to fix the time, if the theory of gravity obeys the rules of quantum mechanics and it is known that the clocks run |
-| Black holes have two sides | **Not needed.** A hole with one side and its radiation have a time as well, and the evaporating hole is itself a clock ([black holes](../holes/README.md)) |
+| Gravity only in simplified models | **Not needed for the time itself.** The main theorem uses no model of spacetime. If every place can be moved on by itself, as in general relativity, every place has a time of its own. If only comparisons between clocks have a meaning, they are enough to fix the time that the clocks show, if the theory of gravity obeys the rules of quantum mechanics and it is known how fast the clocks run |
+| Black holes have two sides | **Not needed, under conditions.** An evaporating hole is itself a clock, if it loses energy as Hawking's law says. A hole with one side and its radiation also have a time together, if all states with the right energy have the same chance and the hole is still the larger part ([black holes](../holes/README.md)) |
 | Quantum mechanics holds for the whole universe | **Still needed.** This is a question for observation |
-| The clocks agree | **Observed**, not derived |
+| The clocks agree | **Observed** for the best time scales, not derived |
 
 ## The main result
 
-At the time $t$ between $0$ and $T$ the universe is in the state $\psi_t$. It may change in any way. A clock is one fixed thing in the universe. Its hand is an operator $b$ of length at most one, the same at all times. A hand that shows exactly the time $t$ points at the angle $\omega t$, and the hand goes round a whole number of times in the stretch. The clock shows the time up to an error $\delta$:
+At the time $t$ between $0$ and $T$ the universe is in the state $\psi_t$. It may change in any way. A clock is one fixed thing in the universe. Its hand is an operator $b$ of length at most one, the same at all times. A hand that shows exactly the time $t$ points at the angle $\omega t$, and the hand goes round once in the stretch. The clock shows the time up to an error $\delta$:
 
 $$\lVert b\,\psi_t-e^{i\omega t}\,\psi_t\rVert\le\delta .$$
 
-If a clock is off by $\tau$ seconds in a stretch of $T$ seconds, then $\delta$ is at most $2\pi\tau/T$. Here $\tau$ is the root mean square of the error, so rare failures count too. That is all that is asked of the clocks.
+This has to hold for every clock at every time in the stretch. If a clock is off by $\tau$ seconds in a stretch of $T$ seconds, then $\delta$ is at most $2\pi\tau/T$. Here $\tau$ is the root mean square of the error, so rare failures count too. Nothing else is asked of the clocks. (In Lean the hand may also go round several times. Then a moment is several times at once, and point 4 is only useful for questions that repeat with it.)
 
 Now leave out the time. Nobody says any more which $t$ it is. What remains of the universe is its average over the stretch: the thing $B$ shows the average of $\langle\psi_t,B\,\psi_t\rangle$ over all $t$. This is one state of the universe, a mixture. The question "is it the moment $z$?" can still be asked, because it can be put together from the hand alone: $\frac1{\sqrt K}\sum_{l<K}\bar z^{\,l}\,b^{\,l}$. For many clocks $b$ is their average hand.
 
@@ -44,7 +44,7 @@ Now leave out the time. Nobody says any more which $t$ it is. What remains of th
 > 3. In every moment every single clock shows this moment, up to $(2K-1)\,\delta+2/\sqrt K$.
 > 4. In every moment everything else shows what it showed at that time. Take any question with the answers yes and no. Let its chance be within $\eta$ of the one at that time whenever the hands point within $r$ of the same direction. Then its chance in the moment is the one at that time, up to $\eta+3(K-1)\,\delta+\dfrac{16}{K\,r}$.
 
-Point 4 is the reason why this is about the whole history and not only about clocks. The question can also be about several things at once, such as whether a record agrees with what is there now.
+Point 4 is the reason why this is about the whole history and not only about clocks. The question can also be about several things at once, such as whether a record agrees with what is there now. Each question has its own error, which depends on how fast its chance changes.
 
 > **The law comes along.** If there is a law, the moment of a later time is what the law makes of the moment of the earlier one (`Clock.law`). The questions for the $K$ moments are one measurement: their chances never add up to more than one (`chances`).
 
@@ -52,9 +52,9 @@ Point 4 is the reason why this is about the whole history and not only about clo
 
 > **Where nothing happens there is no clock.** If the universe is in the same state at two times, no fixed hand can point in opposite directions at these times, unless its error is at least 1 (`none`). A hand that shows nothing at all has the error 1. So the moments come from what happens in the universe and not from the time that was left out.
 
-> **The conditions can be met by clocks that are not perfect.** Clocks with a dial of $n$ marks that jump from mark to mark and differ from each other by up to $q$ marks meet them, with $\delta=2\pi(q+1)/n$ ([Digital](Digital.lean) `fixed`). So does a black hole that evaporates ([Itself](../holes/Itself.lean) `fixed`).
+> **The conditions can be met by clocks that are not perfect.** Clocks with a dial of $n$ marks that jump from mark to mark at the same moments and are apart by a fixed number of up to $q$ marks meet them, with $\delta=2\pi(q+1)/n$ ([Digital](Digital.lean) `fixed`). So does a black hole that evaporates ([Itself](../holes/Itself.lean) `fixed`).
 
-> **The better the clocks, the sharper the time.** All errors can be made as small as one likes by better clocks and more moments ([Realclocks](Realclocks.lean) `better`).
+> **The better the clocks, the sharper the time.** Choose the number of moments first and then clocks that are good enough. Then all errors are as small as one likes, except $\eta$, which belongs to the question ([Realclocks](Realclocks.lean) `better`). With the same clocks more moments make the errors larger.
 
 ### The other way round: no history is given
 
@@ -83,11 +83,11 @@ Now ask the clocks in this state whether they show the time $t$. This leaves a s
 
 With an error of 10 nanoseconds in 30 days for $\delta$ and $\gamma$, and with clocks that always show something, this allows ten million moments, one every quarter of a second. The history then follows the law up to 0.0015, every clock shows the time up to 0.0013 of a radian, and no chance differs by more than 0.0031 ([numerics.py](numerics.py)).
 
-This way back needs more than the main result in one point. The clocks must not disturb each other at all.
+This way back needs more than the main result in one point. The clocks must not disturb each other at all. In quantum field theory this is so for clocks that are read so far apart that no light can pass between the readings.
 
 ### The same with one pure state
 
-A mixture can always be written as a pure state of something larger. Here the larger thing is the universe together with the time that was left out. Then the statement gets sharper ([Realclocks](Realclocks.lean) `time`): the state does not change at all, it is exactly an equal sum of $K$ moments that can be told apart perfectly, and the movement takes each moment exactly to the next. The errors for the clocks and for everything else are about the same as above.
+A mixture can always be written as a pure state of something larger. Here the larger thing is the universe together with the time that was left out. Then the statement gets sharper ([Realclocks](Realclocks.lean) `time`): the state does not change at all, it is exactly an equal sum of $K$ moments at right angles to each other, and the movement takes each moment exactly to the next. The errors for the clocks and for everything else are about the same as above.
 
 This version has a weakness, and it is the reason why the first one is the main result. It lets the hand be another operator at each time without saying how. The bare number $e^{i\omega t}$ then counts as a hand as well, and even an empty universe has moments. These moments come only from the time that was written into the state. `Within` asks that the hand is one thing, and then an empty universe has none.
 
@@ -95,7 +95,7 @@ This version has a weakness, and it is the reason why the first one is the main 
 
 The Bureau International des Poids et Mesures publishes every month how far the time scales of the national laboratories are from the common one. In November 2026 the ones of NIST, PTB, USNO, Paris and Tokyo were at most 1 nanosecond away and the one of NPL at most 4.2, with uncertainties of up to 2.7 nanoseconds ([Circular T 467](https://webtai.bipm.org/ftp/pub/tai/Circular-T/cirt/cirt.467)).
 
-Take 10 nanoseconds as the error, for 30 days. Then $\delta=2.4\cdot10^{-14}$, and ([numerics.py](numerics.py)):
+Take 10 nanoseconds as the error, for 30 days. This is an assumption: the published differences do not say how often a clock fails. Then $\delta=2.4\cdot10^{-14}$, and ([numerics.py](numerics.py)):
 
 | Moments | Distance of two moments | Everything else in a moment, at most off by |
 |---|---|---|
@@ -103,37 +103,37 @@ Take 10 nanoseconds as the error, for 30 days. Then $\delta=2.4\cdot10^{-14}$, a
 | $10^{8}$ | 0.026 seconds | 0.0011, plus its change within a minute |
 | $10^{10}$ | 0.26 milliseconds | 0.0014, plus its change within a second |
 
-More than $4\cdot10^{13}$ moments are not covered, which is one every 63 nanoseconds. If the universe moves on by one second, no chance in the state without time changes by more than one millionth. The clocks themselves show the moments up to $0.0005$ of a radian for $10^{10}$ moments, which is about 3 minutes in 30 days. This is much more than the distance of two moments, because the average of squares counts the rare readings that are far off. Point 4 is the better measure of how sharp the moments are.
+More than $4\cdot10^{13}$ moments are not covered, which is one every 63 nanoseconds. If the universe moves on by one second, no chance in the state without time changes by more than one millionth. The clocks themselves show the moments up to $0.0005$ of a radian for $10^{10}$ moments, which is about 3 minutes in 30 days. This is much more than the distance of two moments. It is an upper bound, and almost all of it is the error of the clocks, which is counted once for every step up to $K$. Point 4 is the better measure of how sharp the moments are.
 
-The script also computes three small universes: one with four noisy clocks, one with a clock whose hand is not sharp, and one that never changes and has two clocks with a lowest energy. The errors stay below the bounds, and most are far below.
+The script also computes three small universes: one with four noisy clocks, one with a clock whose hand is not sharp, and one that never changes and has two clocks with a lowest energy. All errors stay below the bounds. In such small universes the bounds are weak: those for the chances are often above 1.
 
 ## What was needed on the way
 
 ### The universe may change
 
-> **Every universe has exactly one unchanging counterpart.** Take any universe with any law, also one that changes with time. Then there is one universe that never changes and gives the same answer to every question about things inside, and, as far as anything can be reached from its state, there is only one ([Anyhow](Anyhow.lean) `always`, [Nochoice](Nochoice.lean) `exactly_one`). What is lost is only the answer to where a hand points compared with nothing (`lost`).
+> **Every universe has exactly one unchanging counterpart.** Take any universe with any law, also one that changes with time, and name some things in it that turn evenly or stay as they are. Then there is one universe that never changes and gives the same answer to every question that does not depend on the time outside, such as every comparison of these things. As far as these things reach, there is only one ([Anyhow](Anyhow.lean) `always`, [Nochoice](Nochoice.lean) `exactly_one`). Questions whose answer depends on the time outside are lost. Only their average over all times is left (`exactly`, `shows`), and for a single hand that turns this average is zero (`lost`).
 
 > **The state at one instant is enough**, if one says how each thing is to turn (`one_instant`). So the description without change says nothing about whether there is a time outside. It exists for every rate at which one lets the things turn.
 
-This is why "the universe never changes" is no longer on the list of assumptions. It is a choice of description, and both descriptions agree about everything that can be observed.
+This is why "the universe never changes" is no longer on the list of assumptions. It is a choice of description, and both descriptions give the same answer to every comparison of things inside.
 
 ### Real clocks
 
-> **The agreement of the clocks is what one measures.** It is one minus half of the mean square difference of two hands ([Scatter](Scatter.lean) `agreement`).
+> **The agreement of the clocks is what one measures.** If every clock always shows something, it is one minus half of the mean square difference of two hands, averaged over all pairs ([Scatter](Scatter.lean) `agreement`).
 
-> **Imperfect clocks still give exact moments.** Uneven clocks do not blur the moments. They limit how many there are ([Imperfect](Imperfect.lean) `emerges`). It is enough that the clocks behave in our own history and not in every state one can think of ([Foretold](Foretold.lean) `Reliable.emerges`), and only for a stretch ([Ourtime](Ourtime.lean) `ours`).
+> **Imperfect clocks still give exact moments.** Uneven clocks do not blur the moments. They limit how many there are ([Imperfect](Imperfect.lean) `emerges`). It is enough that the clocks behave in our own history, also after they have been read, and not in every state one can think of ([Foretold](Foretold.lean) `Reliable.emerges`), and only for a stretch ([Ourtime](Ourtime.lean) `ours`).
 
-> **Clocks of different rates.** In a universe without change two hands of different rates never agree ([Assorted](Assorted.lean) `apart`). If the rates have a common measure, then hands that count several steps agree, and the rates and the zero points come out ([Assorted](Assorted.lean) `emerges`). If not, there is no common time that holds for ever (`no_measure`), only one for a stretch.
+> **Clocks of different rates.** In a universe without change two hands of different rates never agree ([Assorted](Assorted.lean) `apart`). If some number of steps of one clock agrees at least a little with some number of steps of every other clock, then the ratios of the rates follow, and there is one common time ([Assorted](Assorted.lean) `emerges`). If the rates have no common measure, this never happens, and there is no common time that holds for ever (`no_measure`). For a stretch there is one, by the main result.
 
 ### Which things are the clocks, and what are the parts
 
-> **The state decides whether there is a crowd of clocks.** Let each part have a list of operators that turn at one rate. The table of all pairs of them in the state has a large value exactly if hands can be chosen that agree, and then it supplies the hands and their zero points ([Found](Found.lean) `Parts.emerges`, `criterion`).
+> **The state decides whether there is a crowd of clocks.** Let each part have a list of operators that turn at one rate. Make the table of all pairs of these operators in the state. If it has a large value, it supplies hands that agree, with their zero points. For larger and larger universes it has large values exactly if there are hands that agree ([Found](Found.lean) `Parts.emerges`, `criterion`). The parts and the rate are given here.
 
-> **A crowd settles which time it is, and a single clock does not.** One clock can be read in many ways that fit equally well ([Preferred](Preferred.lean) `alone`). For a crowd every other reading agrees less, unless it shows something else (`rival`), and what the crowd shows fixes every step of every clock up to one zero point for all (`unique`).
+> **A crowd settles which time it is, and a single clock does not.** One clock can be read in many ways that fit equally well ([Preferred](Preferred.lean) `alone`). For a crowd every other reading agrees less, unless it shows something else (`rival`), and what the crowd shows fixes every step that takes part in it, up to one zero point for all (`unique`). But one state can hold two crowds, and they can show different times.
 
 > **No division into parts is needed.** The hands only have to disturb each other little enough ([Partless](Partless.lean) `emerges`). In the main result not even this is asked.
 
-> **But energy and state alone never say what is the case at which moment.** Every row of states with the right energies is the history for some choice of the hands ([Retold](Retold.lean) `any`, `undecided`). Such other choices are rare: at most a share $1/(\varepsilon N)$ of all divisions into $N$ clocks agrees with the strength $\varepsilon$ ([Evenhanded](Evenhanded.lean) `share`).
+> **But energy and state alone never say what is the case at which moment.** If there is one crowd that agrees, then every row of states that begins with the state itself and has the right energies is the history for some choice of the hands ([Retold](Retold.lean) `any`, `undecided`). Such other choices are rare. Take a universe with finitely many levels and $N$ clocks that keep their own energy, and change the division into clocks in all ways that keep the energy. At most a share $1/(\varepsilon N)$ of these divisions agrees with the strength $\varepsilon$ ([Evenhanded](Evenhanded.lean) `share`).
 
 ### Gravity
 
@@ -141,11 +141,11 @@ Three problems come with gravity. In quantum field theory there is in general no
 
 The main result avoids the first problem in the form `anywhere`. It asks only that things stay the same things from slice to slice. For the second:
 
-> **Comparisons between clocks are enough.** Take any theory that supplies the comparisons between each two clocks, with lengths that are never negative. If all clocks agree with one of them well enough in the one state that exists, there is a universe without change with a row of moments, and its hands compare as the clocks do, up to what the comparisons lose ([Unaided](Unaided.lean) `time`). Loops of comparisons need not close. The rate at which the hands turn is put in here. Comparisons say that the clocks agree, but not that they run: clocks that all stand still agree perfectly.
+> **Comparisons between clocks are enough for the time of the clocks.** Take any theory that supplies the comparisons between each two clocks, with lengths that are never negative. If all clocks agree with one of them well enough in the one state that exists, there is a universe without change with a row of moments, and its hands compare as the clocks do, up to what the comparisons lose ([Unaided](Unaided.lean) `time`). Loops of comparisons need not close. The rate at which the hands turn is put in here. Comparisons say that the clocks agree, but not that they run: clocks that all stand still agree perfectly. Nothing is said here about what other things show.
 
-> **The comparisons fix everything.** Two universes without change in which all comparisons of clocks show the same are the same universe, with the same movement and the same moments, as far as anything can be reached ([Pinned](Pinned.lean) `fixed`). The only thing left free is the unit of time. Comparisons of more than two hands are needed for this: pairs alone do not fix it (`pairs_fail`). Nearly the same comparisons give nearly the same moments ([Closely](Closely.lean) `nearly`).
+> **The comparisons fix the time of the clocks.** Take two universes without change whose hands turn at the same rate. If all comparisons of any number of hands show the same in both, then their movement and their moments are the same, as far as the hands reach ([Pinned](Pinned.lean) `fixed`). The rate itself is not fixed. Comparisons of more than two hands are needed for this: pairs alone do not fix it (`pairs_fail`). If the comparisons are nearly the same, then what they show in the moments is nearly the same ([Closely](Closely.lean) `nearly`).
 
-> **It does not matter much which clock is the reference**, if the clocks agree with both ([Whichever](Whichever.lean) `references`). Where comparisons lose much, it does matter (`differs`).
+> **It does not matter much which clock is the reference**, if the clocks agree with both very well. The bound grows with the number of moments ([Whichever](Whichever.lean) `references`). Where comparisons lose much, it does matter (`differs`).
 
 For the third:
 
@@ -155,27 +155,27 @@ For the third:
 
 Here it is taken for granted that a place can be named, for instance by an observer who is there, and that there are things that are turned in this way. A full quantum theory of gravity would have to supply them.
 
-> **What gravity can do to comparisons.** Comparisons that lose nothing have loops that close exactly ([Compared](Compared.lean) `lossless`). A loop fails to close by at most what the comparisons lose (`Sound.price`), or by numbers that corrections remove, as they do for clocks at different heights ([Corrections](Corrections.lean) `corrected`, `survives`).
+> **What gravity can do to comparisons.** Comparisons that lose nothing have loops that close exactly ([Compared](Compared.lean) `lossless`). A loop fails to close by at most what the comparisons lose (`Sound.price`). If they lose nothing and loops fail to close only by numbers, corrections of the clocks remove this ([Corrections](Corrections.lean) `corrected`). If every clock agrees well with one of them, then all pairs agree well on average after such corrections (`survives`).
 
 ## What this says about time
 
-Suppose that somebody believes in a time outside, and somebody else does not. The first describes our history with a state that changes. The second describes it with one state that does not, and with the time that the clocks in it make. The theorems say that the two always agree about everything that can be observed inside, and that each description can be made from the other. The second needs one thing less.
+Suppose that somebody believes in a time outside, and somebody else does not. The first describes our history with a state that changes. The second describes it with one state that does not, and with the time that the clocks in it make. The theorems say that the two give the same answer to every comparison of things inside, that all other answers at a time come out in the moments up to small errors, and that each description can be made from the other. The second does without the time outside.
 
-So "time emerges from quantum clocks" holds for our universe in this sense: the clocks we have are good enough to make a complete time out of a state without time, and this time is the one we use. Whether there is another one outside is not a question that observation or mathematics can decide.
+So "time emerges from quantum clocks" holds for our universe in this sense: the clocks we have are good enough to divide one unchanging state into the moments of our history, and the time that they make is the one we use. Whether there is another one outside is not a question that observation or mathematics can decide.
 
 ## Limits
 
 - **Quantum mechanics for everything.** One state for the whole universe, operators for the things in it, and probabilities as squares. If quantum mechanics fails for large systems, this fails with it.
-- **Equivalence and not evidence.** The unchanging description exists for every history with good clocks. So the clocks we have do not count as evidence against a time outside.
-- **The hands are given.** The theorem does not say which operator is the hand of the clock on the wall. Its question for a moment is made from the hand, so the moments are those of the clocks that one has chosen.
+- **Equivalence and not evidence.** The unchanging description exists for every history. So the clocks we have do not count as evidence against a time outside.
+- **The hands are given.** The theorem does not say which operator is the hand of the clock on the wall. Its question for a moment is made from the hand, so the moments are those of the clocks that one has chosen. One universe can hold two crowds of clocks with different times.
 - **What is put in.** The main result starts from a history with a time $t$ and leaves the time out. `Unfolds` and `Loosely` start from a state that never changes, but there the law is put in, and that it turns the hands. None of them says why there is a universe whose state has such clocks in it.
 - **A mixture.** The state without the time is a mixture. In the version with a pure state there is something in addition to the universe, and one may see in it the time that was left out.
-- **A stretch, closed to a circle.** The history from $0$ to $T$ is looked at as if its end were followed by its beginning. Near both ends point 4 is therefore only useful if the question has a similar chance at both ends, or if one takes a larger stretch and uses the middle.
+- **A stretch, closed to a circle.** The history from $0$ to $T$ is looked at as if its end were followed by its beginning. So the last moment is followed by the first, and both show about half of the beginning and half of the end. Near both ends point 4 is therefore only useful if the question has a similar chance at both ends, or if one takes a larger stretch and uses the middle.
 - **Number of moments.** It is limited by the clocks. One can choose fewer moments, and the state without the time is the same for each choice.
 - **Where the hands act.** In `Pinned` the universes are the same on everything that can be reached from the state with the hands. Nothing is said about things that no clock ever touches.
-- **Positive lengths in gravity.** `Unaided` assumes that the comparisons come from states with positive lengths. A full theory of gravity that supplies them is not known.
+- **Comparisons in gravity.** `Unaided` assumes a comparison for every two clocks, not only for clocks that meet, and that the comparisons come from states with positive lengths. A full theory of gravity that supplies them is not known.
 - **The direction of time** is not treated here. It needs records ([direction](../direction/README.md)).
-- **Why the clocks agree** is not explained. Most states have no clocks that agree.
+- **Why the clocks agree** is not explained. For given clocks that keep their own energy, most states have no agreement.
 
 ## Prior work
 
@@ -194,7 +194,8 @@ So "time emerges from quantum clocks" holds for our universe in this sense: the 
 | [Stoica 2026](https://consensus.app/papers/details/w:ea769270-c6d4-4060-9454-1bada890086f/?utm_source=claude_desktop), preprint, [arXiv:2604.21805](https://arxiv.org/abs/2604.21805) | The choice of clock and parts changes even the law. | `any` and `undecided` agree with this. `share` says how rare the other choices are for crowds. |
 | [Stoica 2026](https://consensus.app/papers/details/w:be98d539-cf49-48c1-ab8d-cc733c9691c2/?utm_source=claude_desktop), preprint | One clock can be read in many ways that are equally valid. | `Preferred`: true for one clock, not for a crowd. |
 | [Ludescher and others 2026](https://consensus.app/papers/details/w:1c8877e4-08e7-40f7-bb28-3c1f94d19bf9/?utm_source=claude_desktop); [Chataignier and Smith 2026](https://consensus.app/papers/details/w:1518952d-6bac-431d-939a-5efb702da7d1/?utm_source=claude_desktop), preprint, [arXiv:2610.28732](https://arxiv.org/abs/2610.28732) | Reference frames that are not parts, or that act on each other. | Near `Partless`. |
-| Kolmogorov 1941, Naimark 1943, Choi 1974 | Comparisons with positive lengths come from hands in a larger space. | `Hands` and `Compared`. |
+| Kolmogorov 1941, Naimark 1943 | Comparisons with positive lengths come from hands in a larger space. | `Hands` and `Compared`. |
+| Choi 1974 | When a map that keeps positive things positive also respects products. | The reason why comparisons that lose nothing close in `Compared`. |
 | Penrose and Onsager 1956, Yang 1962 | Order as a large value in the table of pairs. | `Found` uses this for hands. |
 | Torre and Varadarajan 1999, [arXiv:hep-th/9811222](https://arxiv.org/abs/hep-th/9811222) | For free fields in flat spacetime with more than two dimensions, the step from one curved time surface to another is in general not an operator on states. | The reason why the main result does not use one. |
 
