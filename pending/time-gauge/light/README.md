@@ -335,6 +335,7 @@ No paper was found that says that nearly every state of one energy is a mixture 
 | [Alltogether](Alltogether.lean) | A closed universe with light and an atom, in one state that never changes. Eighteen machine-checked statements |
 | [Twoways](Twoways.lean) | Two ways in which atom and wave share a quantum, and a state that is the sum of both. Twenty-seven machine-checked statements |
 | [Movedatom](Movedatom.lean) | In this state the size swings, and the light moves the atom up and down. Sixteen machine-checked statements |
+| [Backforth](Backforth.lean) | An atom and one wave with the full interaction: in every state with one exact energy the level of the atom is tied to a power of the wave. Thirty-three machine-checked statements |
 | [Travels](Travels.lean) | All waves compared with the lowest one, for whole multiples of one frequency. Fourteen machine-checked statements |
 | [Counted](Counted.lean) | Counting quanta makes two clocks agree. Sixty-three machine-checked statements |
 | [Countedlight](Countedlight.lean) | The same for two waves of a field. Six machine-checked statements |

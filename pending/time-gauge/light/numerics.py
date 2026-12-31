@@ -469,3 +469,92 @@ for t in (0, 0.4, 0.8, 1.2, math.pi / 2, 2.4, math.pi):
     s, c, plain, alone = square_(then) / middle, is_up(then), 0.5 - math.sin(2 * angle) * math.cos(THIRD * t) / 2, is_up(waits(part_, t, 0))
     print(f"      {t:5.2f}        {s:6.3f}            {1 - math.cos(2 * t):6.3f}         {c:.3f}                  {plain:.3f}                         {alone:.3f}")
     assert abs(s - 1 + math.cos(2 * t)) < 0.12 and abs(c - plain) < 0.08 and abs(alone - is_up(part_)) < 1e-9
+
+
+# With the full interaction the atom has to go up and down in every such state (Backforth.must). Nothing is chosen to fit here.
+print("11. An atom and one wave with the full interaction, in a state with one exact energy")
+WAVE, ATOM, FULL, UNIT = 1.0, 0.7, 0.3, 10 ** 6
+WIDE, STEPS = 110, 60
+
+
+def chain(parity, whole=True):
+    """The numbers of quanta are counted from the unit. The interaction joins only neighbours in the chain "up, n", "down, n + 1", "up, n + 2", ..., and there are two such chains. If `whole` is false, the usual approximation is used: only "down, n + 1" and "up, n" are joined."""
+    high = [(n + parity) % 2 == 0 for n in range(-WIDE, WIDE + 1)]
+    own = [WAVE * n + (ATOM if x else 0) for n, x in zip(range(-WIDE, WIDE + 1), high)]
+    joins = [FULL * math.sqrt((UNIT + n + 1) / UNIT) if whole or high[n + WIDE] else 0.0 for n in range(-WIDE, WIDE)]
+    return high, own, joins
+
+
+def exact_state(own, joins):
+    """The state with the lowest exact energy above the one of the unit: the energy by counting signs, the state by repeated solving."""
+    def under(e):
+        k, q = 0, 1.0
+        for i, d in enumerate(own):
+            q = d - e - (joins[i - 1] ** 2 / q if i else 0) or 1e-300
+            k += q < 0
+        return k
+    low, top, k = 0.0, 10.0, under(0.0)
+    while top - low > 1e-13:
+        middle_ = (low + top) / 2
+        low, top = (low, middle_) if under(middle_) > k else (middle_, top)
+    v = [1.0 + 0.01 * i for i in range(len(own))]
+    for _ in range(4):
+        b, r = [d - top - 1e-11 for d in own], v[:]
+        for i in range(1, len(v)):
+            m = joins[i - 1] / b[i - 1]
+            b[i] -= m * joins[i - 1]
+            r[i] -= m * r[i - 1]
+        r[-1] /= b[-1]
+        for i in range(len(v) - 2, -1, -1):
+            r[i] = (r[i] - joins[i] * r[i + 1]) / b[i]
+        norm = math.sqrt(math.fsum(x * x for x in r))
+        v = [x / norm for x in r]
+    return v
+
+
+def goes(own, joins, v, t, h=0.002):
+    """The chain after the time t, in small steps of the law."""
+    steps = max(1, round(t / h))
+    h = t / steps
+    for _ in range(steps):
+        y = v
+        for j in range(1, 5):
+            z = [d * x for d, x in zip(own, y)]
+            for i, c in enumerate(joins):
+                z[i] += c * y[i + 1]
+                z[i + 1] += c * y[i]
+            y = [-1j * h / j * x for x in z]
+            v = [p + q for p, q in zip(v, y)]
+    return v
+
+
+def history(whole):
+    """The history in which the wave starts at the position 1. Prints the chance for "up" and the position of the wave."""
+    parts = [chain(p, whole) for p in (0, 1)]
+    calm = exact_state(*parts[0][1:])
+    steady_ = math.fsum(x * x for x, up in zip(calm, parts[0][0]) if up)
+    now = [[0j] * len(calm), [0j] * len(calm)]
+    for s in range(STEPS):
+        for i, x in enumerate(calm):
+            if 0 <= i + s - STEPS // 2 < len(calm):
+                now[s % 2][i + s - STEPS // 2] += x / math.sqrt(STEPS)
+    before, found = 0, []
+    for t in (0, math.pi / 4, math.pi / 2, 3 * math.pi / 4, math.pi):
+        if t > before:
+            now = [goes(*parts[p][1:], now[p], t - before) for p in (0, 1)]
+        before = t
+        total = math.fsum(abs(x) ** 2 for v in now for x in v)
+        high = math.fsum(abs(x) ** 2 for p in (0, 1) for x, up in zip(now[p], parts[p][0]) if up) / total
+        place = sum(now[1 - p][i].conjugate() * now[p][i + 1] for p in (0, 1) for i in range(len(calm) - 1)) / total
+        assert abs(total - 1) < 0.02 and abs(place - abs(place) * cmath.exp(-1j * WAVE * t)) < 1e-3 and abs(place) > 0.98
+        found.append(high)
+    return steady_, found
+
+
+print("    chance for \"up\" in the state, and in the history after 0, 1/8, 1/4, 3/8, 1/2 round of the wave")
+steady_, found = history(True)
+print("    full interaction:    ", f"{steady_:.3f}     ", "  ".join(f"{x:.3f}" for x in found))
+assert max(found) - min(found) > 0.3 and abs(found[0] - found[-1]) < 1e-3
+steady_, found = history(False)
+print("    usual approximation: ", f"{steady_:.3f}     ", "  ".join(f"{x:.3f}" for x in found))
+assert max(found) - min(found) < 1e-3
