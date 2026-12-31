@@ -218,11 +218,13 @@ The number $c$ of the last section depends on the waves: on how many there are, 
 >
 > Take *any* unchanging state. Let $S$ be the strength of the light on a body in this state: the mean square of the whole force, with all waves added up ([Manywaves](Manywaves.lean) `strength`). Choose any $e>0$. Then there is a number $c>0$, and in the histories some quantity $B$ of the body with $\lVert B\rVert\le1$ changes by more than $c\,(S-e)-\delta$ ([Everylight](Everylight.lean) `every_light`, Manywaves `Moved`). The error $\delta$ is as small as one likes if a single quantum acts weakly enough.
 >
-> The number $c$ depends on the kind of the body, on the highest frequency $f_1$, on $e$, and on a bound $A$ for the strengths with which the waves act on the body, all added up. It does not depend on the number of the waves, on the distances between their frequencies, on the number of the bodies, or on the state.
+> The number $c$ depends on the kind of the body, on the highest frequency $f_1$, on $e$, and on a bound $A$ for the strengths with which the waves act on the body, all added up. It does not depend on the number of the waves, on the distances between their frequencies, on the number of the bodies, or on the state. So the same number holds in boxes of every size, as long as $f_1$ and $A$ do not grow with the box.
 
 If the energy and the force of the light have no state in common that they only multiply by a number, then $e=0$ is allowed (`every_force`). Atoms with two levels are an example (`atom_light`). The histories are those of the last section, so all bodies follow the same waves. The strength of the light in them is $S$ at every time, up to $\delta$ (`Moved.light`). In the unchanging state itself such a body has no state of its own, with a bound of the same kind (`no_own_state`).
 
 Dark levels are no exception here. What counts is how strongly the light acts on the body in the state that the body has. If the body is in a level that the light does not reach, then $S$ is small and nothing has to change.
+
+**The state need not be exactly unchanging.** The division into histories works for every state, also for one that changes. Then the histories show together at each time what the state shows at this time ([Anystate](Anystate.lean) `moving_any`). If the state stays the same during the time that one looks at, up to a phase and a small error, the histories show during this time what the state shows at the start (`Hardly`, `moving_hardly`). This is so if the energy of the state is sharp up to a small part of one over this time (`narrow_hardly`).
 
 **Why the number of the waves does not matter.** The mean of a quantity changes at a rate that is a sum of terms, and each term turns with the frequency of its wave. If the mean stays nearly the same for a long time, the whole rate is small at every moment in the middle of this time, as long as no term turns too fast. The bound contains only the highest frequency ([Speedlimit](Speedlimit.lean) `few_readings`, [Ratebound](Ratebound.lean) `now`). The idea is Bernstein's inequality of 1912: something that stays small and has no fast parts cannot change fast.
 
@@ -579,6 +581,7 @@ No paper was found that says that nearly every state of one energy is a mixture 
 | [Lightkept](Lightkept.lean) | The division into histories with this property. Six machine-checked statements |
 | [Partslight](Partslight.lean) | The same when each body has a state of its own. Five machine-checked statements |
 | [Selectedbody](Selectedbody.lean) | One body in a selection of the histories. Five machine-checked statements |
+| [Anystate](Anystate.lean) | The division into histories for states that change, or that hardly change. Nine machine-checked statements |
 | [Manywaves](Manywaves.lean) | All bodies in light change, with a bound that does not depend on the number of the waves. Three machine-checked statements |
 | [Everylight](Everylight.lean) | The same with the conditions on the matter, and for the unchanging state itself. Six machine-checked statements |
 | [Litatoms](Litatoms.lean) | The strength of the light in this bound, and closed universes in which it is not zero. Ten machine-checked statements |

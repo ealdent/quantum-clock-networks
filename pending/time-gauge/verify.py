@@ -768,6 +768,7 @@ EXPECTED = {
     "light/Manywaves.lean": 3,
     "light/Everylight.lean": 6,
     "light/Litatoms.lean": 10,
+    "light/Anystate.lean": 9,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1433,6 +1434,7 @@ IMPORTS = {
     "light/Everylight.lean": ("light/Manywaves.lean", "light/Atomalways.lean"),
     "light/Litatoms.lean": ("light/Everylight.lean", "light/Sharedtime.lean"),
     "light/Stirring.lean": ("light/Everystate.lean",),
+    "light/Anystate.lean": ("light/Lightkept.lean", "ours/Digital.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
