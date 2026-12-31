@@ -1,7 +1,9 @@
 import Askeach
 import Notalone
 
-/- **All bodies in strong light change, in one common time.** Several bodies act on the same light and not on each other. Take any state of all of it that never changes. It can be divided into histories with one classical wave each, in which every body has a state of its own. Each of these states obeys the Schrödinger equation of its body, and all of them with the same wave (`goes_on`). Take a body in which no state is left alone by light that acts on it (`Anylight.Wakes`). It changes in these histories by at least a fixed number times the strength with which the light acts on it, and in every selection of them (`one_time`). The light can have any number of waves of one frequency. Two equal atoms in the state that common light leaves alone are no exception, because the atoms are asked separately. In the unchanging state itself such a body has no state of its own if light acts on it (`no_body_state`). How strongly the light acts on a body is a property of the unchanging state too (`Bodylight.intensity`).
+/- **All bodies in strong light change, in one common time.** Several bodies act on the same light and not on each other. Take any state of all of it that never changes. There is a mixture of histories with one classical wave each, in which every body has a state of its own, and which shows for each single body what the state shows. (The histories do not add up to the state. They are a mixture.) Each of these states obeys the Schrödinger equation of its body, and all of them with the same wave (`goes_on`). Take a body in which no state is left alone by light that acts on it (`Anylight.Wakes`). It changes in these histories by at least a fixed number times the strength with which the light acts on it, and in every selection of them (`one_time`). The light can have any number of waves of one frequency. What the bodies have in common is the wave of each history and the time. The quantity that changes, and the time at which it has changed, are found for each body and each selection.
+
+The bodies are asked for their states separately, and this matters. Two equal atoms can be in a state of the pair to which common light does nothing (`Twobodies.odd`). The theorem holds for these atoms as well, but the change in the histories then comes only from asking the atoms separately. If no two states of all bodies together have the same energy, this is different: then all bodies together change as well, without being asked separately (`Wholebody.crowd_time`). In the unchanging state itself such a body has no state of its own if light acts on it (`no_body_state`). How strongly the light acts on a body is a property of the unchanging state too (`Bodylight.intensity`).
 
 What the histories do not show: quantities of two bodies together. -/
 namespace Commontime
@@ -17,11 +19,11 @@ open Standstill Restless Onlyeven Samepitch Everystate Anylight Ownmoves Bodylaw
 variable {κ : Type*} [Countable κ] {β : Type} {Q : β → Type*} [∀ b, NormedAddCommGroup (Q b)] [∀ b, InnerProductSpace ℂ (Q b)] [∀ b, CompleteSpace (Q b)] [∀ b, FiniteDimensional ℂ (Q b)] {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W]
   {E : ∀ b, (Q b →L[ℂ] Q b) → (W →L[ℂ] W)} {f : κ → ℝ} {R : ℝ → W ≃ₗᵢ[ℂ] W} {U : ℝ → Field κ W ≃ₗᵢ[ℂ] Field κ W} {g : κ → W →L[ℂ] W} {N : κ → ℕ} {s : Finset κ} {Φ : Field κ W} {P : ∀ b, ℝ → Q b ≃ₗᵢ[ℂ] Q b} {h : ∀ b, Q b →L[ℂ] Q b} {a : ∀ b, κ → Q b →L[ℂ] Q b} {J : Type} [Fintype J] {χ : J → Field κ W} {w : J → κ → ℂ} {ρ : J → κ → ℝ} {q : J → ∀ b, Q b} {T ε : ℝ}
 
-/-- **At every time each body has a state of its own, and all bodies follow the same wave.** In the history `j` let `m j b` be the law of the body `b` alone in the classical wave of this history: the phases are `w j` and the amplitudes `ρ j` for all bodies. Then at each time `t` up to `T` the histories are near states `y j` in which every body `b` is in the state `m j b t (q j b)`. The distance is at most `t ε` in the mean square. So a product of states stays a product. -/
+/-- **At every time each body has a state of its own, and all bodies follow the same wave.** In the history `j` let `m j b` be the law of the body `b` alone in the classical wave of this history: the phases are `w j` and the amplitudes `ρ j` for all bodies. Then at each time `t` up to `T` the histories are near states `y j` in which every body `b` is in the state `m j b t (q j b)`. The distance is at most `ε` in the mean square, for all these times. So a product of states stays a product. -/
 theorem goes_on (B : Bodies E P h a R g s) (C : Common f R U g E a N s Φ T ε χ w ρ q) {m : J → ∀ b, ℝ → Q b ≃ₗᵢ[ℂ] Q b} (hm : ∀ j b, Evolves (P b) (m j b) (drive (a b) (fun k => -f k) s fun k => ρ j k * w j k)) {t : ℝ} (t0 : 0 ≤ t) (tT : t ≤ T) :
-    ∃ y : J → Field κ W, ∑ j, ‖U t (χ j) - y j‖ ^ 2 ≤ (t * ε) ^ 2 ∧ ∀ j b, beside (E b (step (m j b t (q j b)) (m j b t (q j b)))) (y j) = y j := by
+    ∃ y : J → Field κ W, ∑ j, ‖U t (χ j) - y j‖ ^ 2 ≤ ε ^ 2 ∧ ∀ j b, beside (E b (step (m j b t (q j b)) (m j b t (q j b)))) (y j) = y j := by
   choose μ m' hμ hm' free using fun j => body_laws (f := f) B fun k => (ρ j k : ℂ) * w j k
-  refine ⟨fun j => law f (μ j) t (χ j), C.waves.obeys t t0 tT μ hμ, fun j b => ?_⟩
+  refine ⟨fun j => law f (μ j) t (χ j), C.follows t t0 tT μ hμ, fun j b => ?_⟩
   have F : Free (fun X => beside (κ := κ) (E b X)) (m' j b) (law f (μ j)) := fun t X z => law_beside (free j b t X) z
   rw [Lawstands.one_law (hm j b) (hm' j b)]
   exact keeps_state F ((C.has b).own j) t
@@ -44,14 +46,14 @@ theorem low {β : Type} [Fintype β] {e : β → ℝ} (e0 : ∀ b, 0 < e b) {d :
 
 /-- **In every unchanging state, all bodies in strong light change in one common time.** The light has finitely many waves that act, with positive frequencies. The bodies `b` have finitely many levels, the energies `h b` and the interactions `a b k` with the light. They do not act on each other (`Bodies`). Everything together acts on the light with a strength of at most `G`.
 
-Then there is a number `c b > 0` for each body with the following property. Choose an error `δ` and a time `T₀`. There are a time `T ≥ T₀` and a number `N₀` such that every state `Φ` of light and bodies that never changes, with waves measured in units of at least `N₀` quanta, can be divided into finitely many histories `χ j` (`Askeach.Common`):
+Then there is a number `c b > 0` for each body with the following property. Choose an error `δ` and a time `T₀`. There are a time `T ≥ T₀` and a number `N₀` such that every state `Φ` of light and bodies that never changes, with waves measured in units of at least `N₀` quanta, is matched by finitely many histories `χ j` (`Askeach.Common`). They are a mixture, they do not add up to `Φ`:
 
 * each history has one classical wave, with one phase and one amplitude for each wave of the light, for all bodies;
 * every body has a state of its own in each history, and it obeys its own Schrödinger equation with this wave (`goes_on`);
 * for each quantity of a single body, the histories show together what `Φ` shows;
 * the light in the histories is the light in `Φ`: it has the same mean amplitudes, and it acts as strongly on each body.
 
-Take a body `b` in which light with the frequency of the wave `i` leaves no state alone, unless it has no force on this body at all (`Wakes`). Then in every selection `S` of the histories some quantity of this body with a size of at most one changes. It changes by more than `c b` times the strength with which this light acts on the body in these histories (`might`).
+Take a body `b` in which light with the frequency of the wave `i` leaves no state alone, unless it has no force on this body at all (`Wakes`). Then for every selection `S` of the histories some quantity of this body with a size of at most one changes. It changes by more than `c b` times the strength with which this light acts on the body in these histories (`might`).
 
 All of this holds up to `δ`. The errors do not depend on the state. -/
 theorem one_time [Fintype β] [DecidableEq β] [DecidableEq κ] (pos : ∀ k ∈ s, 0 < f k) (h : ∀ b, Q b →L[ℂ] Q b) (a : ∀ b, κ → Q b →L[ℂ] Q b) {i : κ} (hi : i ∈ s) {G : ℝ} (G0 : 0 ≤ G) (aG : ∀ b, ∑ k ∈ s, ‖a b k‖ ≤ G) :

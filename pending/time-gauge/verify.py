@@ -754,6 +754,7 @@ EXPECTED = {
     "light/Sharedtime.lean": 13,
     "light/Softly.lean": 17,
     "light/Fewquanta.lean": 17,
+    "light/Wholebody.lean": 11,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1396,15 +1397,16 @@ IMPORTS = {
     "light/Anylight.lean": ("light/Everystate.lean",),
     "light/Bodylaw.lean": ("light/Ownstate.lean",),
     "light/Eachbody.lean": ("light/Bodylaw.lean", "light/Anylight.lean"),
+    "light/Bodylight.lean": ("light/Eachbody.lean", "light/Howstrong.lean"),
+    "light/Strength.lean": ("light/Inlight.lean",),
+    "light/Softly.lean": ("light/Strength.lean",),
+    "light/Fewquanta.lean": ("light/Softly.lean", "light/Truelight.lean", "ours/Digital.lean"),
     "light/Askeach.lean": ("light/Bodylight.lean", "light/Ownfiner.lean"),
     "light/Commontime.lean": ("light/Askeach.lean", "light/Notalone.lean"),
     "light/Twobodies.lean": ("light/Askeach.lean", "light/Everylevel.lean"),
     "light/Strongstate.lean": ("light/Everymatter.lean", "light/Enoughstates.lean", "light/Tieduniverse.lean", "light/Twobodies.lean", "light/Sharpstates.lean"),
     "light/Sharedtime.lean": ("light/Commontime.lean", "light/Strongstate.lean"),
-    "light/Bodylight.lean": ("light/Eachbody.lean", "light/Howstrong.lean"),
-    "light/Strength.lean": ("light/Inlight.lean",),
-    "light/Softly.lean": ("light/Strength.lean",),
-    "light/Fewquanta.lean": ("light/Softly.lean", "light/Truelight.lean", "ours/Digital.lean"),
+    "light/Wholebody.lean": ("light/Sharedtime.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

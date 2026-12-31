@@ -98,12 +98,14 @@ variable {f : κ → ℝ} {R : ℝ → W ≃ₗᵢ[ℂ] W} {U : ℝ → Field κ
 /-- **All bodies in one time.** This is how the histories `χ j` belong to the state `Φ`.
 
 * `waves`: each history has one classical wave.
+* `follows`: up to the time `T`, everything in `W` goes in each history by the law with this classical wave. The error is at most `ε` in the mean square at all these times. (`Waves.obeys` says that it is at most `t ε`. That is more for short times, and nothing for long ones.)
 * `has`: every body has a state `q j b` of its own in each of them.
 * `shows`: for every quantity of a single body, the histories show together what `Φ` shows.
 * `strong`: the mean amplitude of each wave in the histories is its mean strength in `Φ`.
 * `light`: for each frequency `v`, the light acts as strongly on each body in the histories as in `Φ` (`intensity`). -/
 structure Common (f : κ → ℝ) (R : ℝ → W ≃ₗᵢ[ℂ] W) (U : ℝ → Field κ W ≃ₗᵢ[ℂ] Field κ W) (g : κ → W →L[ℂ] W) (E : ∀ b, (Q b →L[ℂ] Q b) → (W →L[ℂ] W)) (a : ∀ b, κ → Q b →L[ℂ] Q b) (N : κ → ℕ) (s : Finset κ) (Φ : Field κ W) (T ε : ℝ) {J : Type} [Fintype J] (χ : J → Field κ W) (w : J → κ → ℂ) (ρ : J → κ → ℝ) (q : J → ∀ b, Q b) : Prop where
   waves : Waves f R U g N s T ε χ w ρ
+  follows : ∀ t, 0 ≤ t → t ≤ T → ∀ m : J → ℝ → W ≃ₗᵢ[ℂ] W, (∀ j, Evolves R (m j) (drive g (fun k => -f k) s fun k => ρ j k * w j k)) → ∑ j, ‖U t (χ j) - law f (m j) t (χ j)‖ ^ 2 ≤ ε ^ 2
   has : ∀ b, Has (E b) χ fun j => q j b
   shows : ∀ t, 0 ≤ t → t ≤ T → ∀ b X, ‖∑ j, ⟪U t (χ j), beside (E b X) (U t (χ j))⟫_ℂ - ⟪Φ, beside (E b X) Φ⟫_ℂ‖ ≤ ε * ‖X‖
   strong : ∀ k ∈ s, |∑ j, ρ j k * ‖χ j‖ ^ 2 - (⟪Φ, dim k (N k) Φ⟫_ℂ).re| ≤ ε
@@ -112,6 +114,7 @@ structure Common (f : κ → ℝ) (R : ℝ → W ≃ₗᵢ[ℂ] W) (U : ℝ → 
 omit [∀ b, CompleteSpace (Q b)] [∀ b, FiniteDimensional ℂ (Q b)] in
 theorem Common.weaker {q : J → ∀ b, Q b} {ε' : ℝ} (C : Common f R U g E a N s Φ T ε' χ w ρ q) (e0 : 0 ≤ ε') (le : ε' ≤ ε) : Common f R U g E a N s Φ T ε χ w ρ q where
   waves := C.waves.weaker le_rfl e0 le
+  follows t t0 tT m hm := (C.follows t t0 tT m hm).trans (pow_le_pow_left₀ e0 le 2)
   has := C.has
   shows t t0 tT b X := (C.shows t t0 tT b X).trans (mul_le_mul_of_nonneg_right le (norm_nonneg _))
   strong k hk := (C.strong k hk).trans le
@@ -167,7 +170,7 @@ theorem divide [DecidableEq β] [Fintype β] (B : Bodies E P h a R g s) {G ε₁
   have obμ : ∀ t, 0 ≤ t → ∑ x, ‖U t (u x) - law f (μ x.1) t (u x)‖ ^ 2 ≤ (t * η) ^ 2 := fun t t0 => ob t t0 (fun x => μ x.1) fun x => hμ x.1
   have num : ∀ t, 0 ≤ t → t ≤ T → t * η + ε₁ + t * η ≤ ε := fun t t0 tT => by
     nlinarith [mul_le_mul_of_nonneg_right tT n0, mul_nonneg T0 e1]
-  refine ⟨I, inferInstance, u, fun x => q x.1 x.2, ⟨⟨fun x k => M.phases x.1 k, fun x k => M.strengths x.1 k, uu, ?_, ?_, ?_⟩, fun b => ⟨fun x => (A x.1).unit b (Finset.mem_univ b) x.2, fun x => (A x.1).own b (Finset.mem_univ b) x.2⟩, ?_, fun k hk => ?_, fun b v => ?_⟩, fun j => (A j).full (χ j), fun j => (A j).adds (χ j)⟩
+  refine ⟨I, inferInstance, u, fun x => q x.1 x.2, ⟨⟨fun x k => M.phases x.1 k, fun x k => M.strengths x.1 k, uu, ?_, ?_, ?_⟩, fun t t0 tT m hm => (ob t t0 m hm).trans (pow_le_pow_left₀ (mul_nonneg t0 n0) (by linarith [num t t0 tT, mul_nonneg t0 n0]) 2), fun b => ⟨fun x => (A x.1).unit b (Finset.mem_univ b) x.2, fun x => (A x.1).own b (Finset.mem_univ b) x.2⟩, ?_, fun k hk => ?_, fun b v => ?_⟩, fun j => (A j).full (χ j), fun j => (A j).adds (χ j)⟩
   · intro t t0 tT k hk
     have st := stays_sharp (V := Field κ W) (C := hand (W := W) k) (fun v => Truecounts.hand_small k v) (c := fun x : J × I => w x.1 k * turn (-f k * t)) (fun x => le_of_eq (by rw [norm_mul, M.phases, turn_norm, mul_one])) (fun x => U t (u x)) (fun x => law f (μ x.1) t (u x)) (mul_nonneg t0 n0) e1 (obμ t t0) (by simpa only [hand_after] using uh k hk)
     exact st.trans (pow_le_pow_left₀ (by positivity) (num t t0 tT) 2)
