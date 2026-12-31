@@ -558,3 +558,41 @@ assert max(found) - min(found) > 0.3 and abs(found[0] - found[-1]) < 1e-3
 steady_, found = history(False)
 print("    usual approximation: ", f"{steady_:.3f}     ", "  ".join(f"{x:.3f}" for x in found))
 assert max(found) - min(found) < 1e-3
+
+# How much the level is tied to the wave (Backforth.must says that it is, and not how much). The strength is the one of the wave with UNIT quanta.
+print("    How much the level is tied to the wave, for other atoms and strengths. A rule for weak waves: a^2 / |f^2 - w^2| out of tune, a / 4 f in tune")
+print("       w      a      largest tie    rule")
+for ATOM, FULL in ((0.7, 0.3), (0.7, 0.1), (0.7, 0.03), (0.7, 0.01), (1.0, 0.3), (1.0, 0.1), (1.0, 0.03), (1.0, 0.01)):
+    high, own, joins = chain(0)
+    v = [x if h else 0.0 for x, h in zip(exact_state(own, joins), high)]
+    tie = max(abs(math.fsum(v[i] * v[i + m] for i in range(len(v) - m))) for m in range(1, 9))
+    rule = FULL / 4 / WAVE if ATOM == WAVE else FULL ** 2 / abs(WAVE ** 2 - ATOM ** 2)
+    print(f"      {ATOM:.1f}   {FULL:.2f}      {tie:.2e}     {rule:.2e}")
+    assert abs(tie / rule - 1) < (0.6 if FULL > 0.2 else 0.2 if FULL > 0.05 else 0.05)
+
+
+# Matter in complete equilibrium beside two waves. Each entry is (quanta in the first wave, quanta in the second wave, atom up). Everything is exact: only fractions occur.
+print("12. An atom in complete equilibrium, in an unchanging state with two waves (the exception in Onlyeven.only_even)")
+from fractions import Fraction
+FAST, SLOW, JOIN = Fraction(3, 2), Fraction(1), Fraction(1)
+print("    The first wave and the atom have the frequency 1, the second wave 3/2, and the strength is 1, counted up to N quanta.")
+print("       N        quanta that go from wave to wave   rest of the law   largest tie of the atom to fewer steps   tie to all of them")
+for i in (5, 50, 500):
+    cap, most = 400 * i * i, 2 * i + 2
+    here = cap + 3 * i + 1
+    half = Fraction(1, 2)
+    both = {(here - 1, 0, 1): half, (here, 0, 0): half, (cap - 1, most, 1): -half, (cap, most, 0): half}
+    energy_ = SLOW * here + JOIN
+    rest_ = {}
+    for (n, m, up), c in both.items():
+        rest_[n, m, up] = rest_.get((n, m, up), 0) + c * (SLOW * (n + up) + FAST * m - energy_)
+        assert n + up >= cap    # at least N quanta take part, so the strength is the largest one
+        to = (n + 1, m, 0) if up else (n - 1, m, 1)
+        rest_[to] = rest_.get(to, 0) + c * JOIN
+    def tied_(r, q, b, c):
+        return sum(x * both.get((n - r, m - q, b), 0) for (n, m, up), x in both.items() if up == c)
+    few_ = min(most - 1, 12)
+    largest = max(abs(tied_(r, q, b, c) - (half if r == q == 0 and b == c else 0)) for r in range(-12, 13) for q in range(-few_, few_ + 1) for b in (0, 1) for c in (0, 1))
+    whole_ = max(abs(tied_(r, q, b, c)) for r in range(-3 * i - 3, 3 * i + 4) for q in (most, -most) for b in (0, 1) for c in (0, 1))
+    print(f"    {cap:9d}        {most:5d}                              {max(abs(x) for x in rest_.values())}                 {largest}                                         {whole_}")
+    assert all(x == 0 for x in rest_.values()) and largest == 0 and whole_ == Fraction(1, 4)
