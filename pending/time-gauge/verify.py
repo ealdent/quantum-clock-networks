@@ -6260,6 +6260,15 @@ EXPECTED = {
     "gravity/SliceLocalFormPoint.lean": 1,
     "gravity/SliceLocalFormExcess.lean": 2,
     "gravity/SliceLocalFormPrice.lean": 1,
+    "gravity/SliceLoopStateBase.lean": 2,
+    "gravity/SliceLoopStateForm.lean": 2,
+    "gravity/SliceLoopStateScan.lean": 2,
+    "gravity/SliceLoopStateNear.lean": 2,
+    "gravity/SliceLoopStateRegular.lean": 4,
+    "gravity/SliceLoopStateCompact.lean": 2,
+    "gravity/SliceLoopStateOrbit.lean": 2,
+    "gravity/SliceLoopStateTest.lean": 3,
+    "gravity/SliceLoopState.lean": 5,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -12395,6 +12404,15 @@ IMPORTS = {
     "gravity/SliceLocalFormPoint.lean": ("gravity/SliceLocalFormVacuum.lean", "gravity/SliceLocalFormSublinear.lean"),
     "gravity/SliceLocalFormExcess.lean": ("gravity/SliceLocalFormPoint.lean",),
     "gravity/SliceLocalFormPrice.lean": ("gravity/SliceLocalFormExcess.lean",),
+    "gravity/SliceLoopStateBase.lean": ("gravity/SliceHolonomyCost.lean", "gravity/SliceLocalFormMetric.lean"),
+    "gravity/SliceLoopStateForm.lean": ("gravity/SliceLoopStateBase.lean",),
+    "gravity/SliceLoopStateScan.lean": ("gravity/SliceLoopStateForm.lean",),
+    "gravity/SliceLoopStateNear.lean": ("gravity/SliceLoopStateScan.lean",),
+    "gravity/SliceLoopStateRegular.lean": ("gravity/SliceLoopStateNear.lean",),
+    "gravity/SliceLoopStateCompact.lean": ("gravity/SliceLoopStateRegular.lean",),
+    "gravity/SliceLoopStateOrbit.lean": ("gravity/SliceLoopStateCompact.lean",),
+    "gravity/SliceLoopStateTest.lean": ("gravity/SliceLoopStateOrbit.lean",),
+    "gravity/SliceLoopState.lean": ("gravity/SliceLoopStateTest.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
