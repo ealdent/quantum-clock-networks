@@ -196,6 +196,7 @@ theorem Known.reliable [Nonempty ι] {n : ℕ} (h : Known U a Φ T ω κ D ε n)
 
 /-- **Time in our universe.** Suppose that quantum mechanics holds for the whole, and that `N` clocks are known to behave as in `Known` during a stretch of the history. Their readings scatter by `D`, and later readings can be foretold up to `ε`. Let `K` be any number of moments with `x < 1`, where `x = (K - 1) (ε + D / 2 + (K - 1) κ)`. Then there is a state `all U Φ` of a universe with the same clocks such that:
 
+* The moments are made from the clocks. `Foretold.when` uses the average hand of the clocks, the movement and the state, and nothing else.
 * Nothing changes in it: the movement does nothing to the state.
 * Whatever is asked in it is answered by the average over the stretch. So a question whose answer does not depend on the outside time has the same answer as in our universe at every outside time.
 * The state is exactly an equal sum of `K` moments that can be told apart perfectly.
@@ -204,6 +205,7 @@ theorem Known.reliable [Nonempty ι] {n : ℕ} (h : Known U a Φ T ω κ D ε n)
 * Suppose that there is an outside time and that the common hand shows it up to `δ`. Then the moments are moments of the outside time: `clock` is the hand that shows the outside time itself, and in the moments it points at their angles, with a mean square difference of at most `(x + (δ + ε) / (1 - x))² + 4 / K`. -/
 theorem ours [Nonempty ι] {K : ℕ} (hK : K ≠ 0) (h : Known U a Φ T ω κ D ε (K - 1)) (hκ : 0 ≤ κ) (hD : 0 ≤ D) (hε : 0 ≤ ε) (fits : Foretold.loss κ (D / 2) ε (K - 1) < 1) :
     ∃ moment : ℝ → World (AddCircle T) V,
+      (∃ size : ‖mean fun i => thing (AddCircle T) (a i)‖ ≤ 1, moment = Foretold.when (move U) ω (mean fun i => thing (AddCircle T) (a i)) size (all U Φ) K) ∧
       (∀ t, move U t (all (T := T) U Φ) = all U Φ) ∧
       (∀ B : V →L[ℂ] V, ⟪all (T := T) U Φ, thing (AddCircle T) B (all U Φ)⟫_ℂ = overall fun g : AddCircle T => ⟪U (Anyhow.when g) Φ, B (U (Anyhow.when g) Φ)⟫_ℂ) ∧
       (∀ (B : V →L[ℂ] V) (c : ℂ), (∀ t, 0 ≤ t → t < T → ⟪U t Φ, B (U t Φ)⟫_ℂ = c) → ⟪all (T := T) U Φ, thing (AddCircle T) B (all U Φ)⟫_ℂ = c) ∧
@@ -218,7 +220,7 @@ theorem ours [Nonempty ι] {K : ℕ} (hK : K ≠ 0) (h : Known U a Φ T ω κ D 
   have rest : ∀ t, move (T := T) U t (all U Φ) = all U Φ := fun t => Anyhow.go_still (lived U) _ Φ
   have ans : ∀ B : V →L[ℂ] V, ⟪all (T := T) U Φ, thing (AddCircle T) B (all U Φ)⟫_ℂ = overall fun g : AddCircle T => ⟪U (Anyhow.when g) Φ, B (U (Anyhow.when g) Φ)⟫_ℂ := fun B => Anyhow.shows B Φ
   obtain ⟨o, w, -⟩ := r.emerges hK hκ (by positivity) fits
-  refine ⟨Foretold.when (move U) ω _ r.small (all U Φ) K, rest, ans, fun B c hc => ?_, o, w, fun t θ => ?_, r.singles (fun i => (thing_norm (a i)).trans_le (h.small i)) hK hκ (by positivity) hε fits, fun δ hδ => ?_⟩
+  refine ⟨Foretold.when (move U) ω _ r.small (all U Φ) K, ⟨r.small, rfl⟩, rest, ans, fun B c hc => ?_, o, w, fun t θ => ?_, r.singles (fun i => (thing_norm (a i)).trans_le (h.small i)) hK hκ (by positivity) hε fits, fun δ hδ => ?_⟩
   · rw [ans]
     simp only [hc _ (Anyhow.when_mem _).1 (Anyhow.when_mem _).2, overall_const]
   · have := Instants.follows (U := (move (T := T) U t).toContinuousLinearMap) (p := 1) (turn_norm (ω * t)) (fun v => Imperfect.smooth_ticks r.zero r.add r.small t v) (by rw [one_smul]; exact rest t) K (turn θ)

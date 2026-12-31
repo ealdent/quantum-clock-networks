@@ -156,6 +156,7 @@ theorem Good.known [Nonempty ι] (h : Good a Φ T ω δ) (n : ℕ) : Known a Φ 
 
 /-- **Time from good clocks.** There is one state `Φ` of the whole. It is not said that there is a law that takes states to states, nor what the spacetime is. There is at least one clock, and each clock shows the label `t`, which runs from `0` to `T`, with a mean square error of at most `δ²`. Let `K` be any number of moments with `x < 1`, where `x = 4 (K - 1) δ`. Then there is a state `same Φ` of a universe without labels, in which each clock is one single thing `whole (a i)`, such that:
 
+* The moments are made from the clocks. `Foretold.when` uses the average hand of the clocks, the movement and the state, and nothing else. This matters, because with the label itself one could cut the state into pieces without any clock.
 * Nothing changes in it: the movement does nothing to the state.
 * Whatever is asked in it is answered by the average over the labels. So a question that has the same answer at all labels has this answer.
 * The state is exactly an equal sum of `K` moments that can be told apart perfectly.
@@ -164,6 +165,7 @@ theorem Good.known [Nonempty ι] (h : Good a Φ T ω δ) (n : ℕ) : Known a Φ 
 * And the moments are moments of the labels: `clock` shows the label itself, and in the moments it points at their angles, up to the same error. -/
 theorem time [Nonempty ι] (h : Good a Φ T ω δ) {K : ℕ} (hK : K ≠ 0) (fits : 4 * (K - 1) * δ < 1) :
     ∃ moment : ℝ → World (AddCircle T) V,
+      (∃ size : ‖mean fun i => whole (T := T) (a i)‖ ≤ 1, moment = Foretold.when slide ω (mean fun i => whole (a i)) size (same Φ) K) ∧
       (∀ t, slide t (same (T := T) Φ) = same Φ) ∧
       (∀ (B : ℝ → V →L[ℂ] V) (C : ℝ), (∀ t, 0 ≤ t → t < T → ‖B t‖ ≤ C) → ⟪same (T := T) Φ, whole B (same Φ)⟫_ℂ = overall fun g : AddCircle T => ⟪Φ, B (Anyhow.when g) Φ⟫_ℂ) ∧
       (∀ (B : ℝ → V →L[ℂ] V) (C : ℝ), (∀ t, 0 ≤ t → t < T → ‖B t‖ ≤ C) → ∀ c : ℂ, (∀ t, 0 ≤ t → t < T → ⟪Φ, B t Φ⟫_ℂ = c) → ⟪same (T := T) Φ, whole B (same Φ)⟫_ℂ = c) ∧
@@ -189,7 +191,7 @@ theorem time [Nonempty ι] (h : Good a Φ T ω δ) {K : ℕ} (hK : K ≠ 0) (fit
       (∑ k : Fin K, ‖X (Foretold.when slide ω _ r.small (same Φ) K (2 * Real.pi * (k : ℕ) / K)) - turn (2 * Real.pi * (k : ℕ) / K) • Foretold.when slide ω _ r.small (same Φ) K (2 * Real.pi * (k : ℕ) / K)‖ ^ 2) / K ≤ (4 * (K - 1) * δ + 4 * δ / (1 - 4 * (K - 1) * δ)) ^ 2 + 4 / K := fun {X} hX free near => by
     have := r.joins hK le_rfl (by positivity) (by positivity) fits' hX (fun v => Foretold.smooth_free r.small (by rw [whole_mean h.small]; exact free) v) (δ := 2 * δ) (by rwa [whole_mean h.small])
     rwa [x, show 2 * δ + 2 * δ = 4 * δ by ring] at this
-  refine ⟨Foretold.when slide ω _ r.small (same Φ) K, rest, ans, fun B C hB c hc => ?_, o, w, fun t θ => ?_, fun i => ?_, ?_⟩
+  refine ⟨Foretold.when slide ω _ r.small (same Φ) K, ⟨r.small, rfl⟩, rest, ans, fun B C hB c hc => ?_, o, w, fun t θ => ?_, fun i => ?_, ?_⟩
   · rw [ans B C hB]
     simp only [hc _ (Anyhow.when_mem _).1 (Anyhow.when_mem _).2, overall_const]
   · have := Instants.follows (U := (slide (T := T) (V := V) t).toContinuousLinearMap) (p := 1) (turn_norm (ω * t)) (fun v => Imperfect.smooth_ticks r.zero r.add r.small t v) (by rw [one_smul]; exact rest t) K (turn θ)
