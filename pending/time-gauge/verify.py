@@ -695,6 +695,7 @@ EXPECTED = {
     "light/Onestate.lean": 28,
     "light/Oneatom.lean": 27,
     "light/Alltogether.lean": 18,
+    "light/Whichwave.lean": 10,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1288,6 +1289,7 @@ IMPORTS = {
     "light/Onestate.lean": ("light/Populated.lean", "light/Lawstands.lean"),
     "light/Oneatom.lean": ("light/Onestate.lean",),
     "light/Alltogether.lean": ("light/Oneatom.lean",),
+    "light/Whichwave.lean": ("light/Friedmann.lean", "light/Populated.lean", "light/Countedlight.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4

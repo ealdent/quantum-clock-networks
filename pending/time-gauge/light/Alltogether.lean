@@ -87,11 +87,11 @@ structure Lives {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [Co
   phases : ∀ j i, ‖w j i‖ = 1
   /-- The chances of the histories add up to one. -/
   chances : ∑ j, ‖χ j‖ ^ 2 = 1
-  /-- Taken together, the histories show at every time what the state shows. -/
+  /-- Taken together, the histories show at every time what the state shows of size and atom. The numbers of quanta in the light are not compared here. -/
   same : ∀ t, 0 ≤ t → t ≤ T → ∀ X : W →L[ℂ] W, ‖∑ j, sees X (U t (χ j)) - sees X Φ‖ ≤ ε * ‖X‖
   /-- Both waves of the light go on, each at its own frequency. -/
   light : ∀ t, 0 ≤ t → t ≤ T → ∀ i, i = k ∨ i = l → ∑ j, ‖hand i (U t (χ j)) - (w j i * turn (-f i * t)) • U t (χ j)‖ ^ 2 ≤ ε ^ 2
-  /-- The squared size is its mean times `1 + cos`. It grows from almost nothing, shrinks again to almost nothing, and the wave `k` shows how far this has gone. -/
+  /-- The squared size is its mean times `1 + cos`. It grows from almost nothing, shrinks again to almost nothing, and the wave `k` shows how far this has gone. The mean is the one of this history, times the chance of the history. Only the sum of these numbers over all histories is fixed, it is `E`. -/
   size : ∀ t, 0 ≤ t → t ≤ T → ∑ j, |shown S (U t (χ j)) - shown D (U t (χ j)) * (1 + (w j k * turn (-2 * t)).re)| ≤ ε * E
   /-- In each history the size swings nearly as far as it can. This is what is missing from Friedmann's equation, see `Populated.friedmann`. -/
   full : ∀ t, 0 ≤ t → t ≤ T → ∑ j, √(shown D (U t (χ j)) ^ 2 - reach A (U t (χ j)) ^ 2) ≤ ε * E
@@ -222,7 +222,9 @@ theorem world_lives [DecidableEq κ] {T ε : ℝ} (a : ℝ) (T0 : 0 ≤ T) (e0 :
 
 * The law `U` of the whole exists, and it does the same at every time.
 * The state `world` has the length one, and the law does nothing to it. **It never changes.** Its size has the same mean for ever, and the dipole of the atom is zero.
-* This state is a mixture of histories (`Happens`). In them the universe grows from almost nothing and shrinks again, the light goes on, and the dipole of the atom turns with the light. The size obeys Friedmann's equation, and the atom obeys Schrödinger's equation in the moving wave. The time is the same in all of these statements. -/
+* This state is a mixture of histories (`Happens`). In them the universe grows from almost nothing and shrinks again, the light goes on, and the dipole of the atom turns with the light. The size obeys Friedmann's equation, and the atom obeys Schrödinger's equation in the moving wave. The time is the same in all of these statements.
+
+Atom and wave have one frequency here. So the dipole would turn in the same way if the two did nothing to each other. -/
 theorem all_together [DecidableEq κ] {T ε : ℝ} (a : ℝ) (T0 : 0 ≤ T) (e0 : 0 < ε) : ∃ K N₀ : ℕ, K ≠ 0 ∧ ∀ (f : κ → ℝ) {k l : κ}, k ≠ l → f k = 2 → ∀ N : κ → ℕ, (∀ j, N₀ ≤ N j) → ∀ (n₀ : κ →₀ ℕ) (M : ℕ) (e : ℝ), energy f n₀ + e + f l + a * root (N l) (n₀ l + 1) = 2 * M →
     ∃ U : ℝ → Field κ (Field Unit Two) ≃ₗᵢ[ℂ] Field κ (Field Unit Two), Evolves (apart f l e) U (fun _ => touch k l a N) ∧ (∀ s t v, U (s + t) v = U s (U t v)) ∧
       (‖world k l n₀ M K‖ = 1 ∧ (∀ t, U t (world k l n₀ M K) = world k l n₀ M K) ∧ shown (square (M + K)) (world k l n₀ M K) = 2 * M + K + 1 / 2 ∧ sees (beside dipole) (world k l n₀ M K) = 0) ∧
