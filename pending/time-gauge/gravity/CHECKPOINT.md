@@ -88,9 +88,11 @@ In any larger representation, a unitary implementing a change of coordinates tha
 
 [Mixed brackets](SplitMixed.md) close the remaining case. The spatial or mixed bracket necessarily fails at one exact solution for every such kernel. With bounded momenta and positive lapses, the unshifted divided quantum signal can stay away from zero as the grid is refined. The smooth inputs in that test depend on the grid.
 
+[One fixed lapse](SplitWaveTest.md) now distinguishes two effects. Changing the sampling origin by half a cell reverses the quantum response for a high harmonic, and every finer grid gives zero on that same input. The weak continuum limit of the momenta independently violates the Hamiltonian constraint by −A² at unit lapse. Control of mean square neighbor increments suffices for decay of the mixed quantum response at fixed smooth lapse.
+
 ## Where to resume
 
-Control regularity in the mixed test and relate the polarized data to an evolving vacuum spacetime with a geometric clock. The physical inner product for **all** local constraints, a positive metric and a clock that works across different choices of slicing remain open.
+Relate the polarized data to an evolving vacuum spacetime with a geometric clock. The physical inner product for **all** local constraints, a positive metric and a clock that works across different choices of slicing remain open.
 
 ## Other results saved at `c963265a`
 
@@ -100,4 +102,4 @@ In the reduced model the [uniform shear test](TorusShearUniform.md) uses one app
 
 ## Verification boundary
 
-Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 620 registered Lean modules and 3,407 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A full clean replay of the current branch and independent physics review are pending.
+Lean 4.24.0 incremental checks used `--trust=0 -DwarningAsError=true`. This checkpoint adds 634 registered Lean modules and 3,506 requested axiom reports since the December checkpoint. The curvature change required an incremental replay of all 470 affected modules with 2,625 axiom reports. New import roots were also checked together. The last complete clean replay at `6ff19b67` covered 5,968 Lean files, 22,926 axiom reports, 23 exact scripts and 22 floating-point checks. A full clean replay of the current branch and independent physics review are pending.

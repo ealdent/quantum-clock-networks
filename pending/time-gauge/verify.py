@@ -8840,6 +8840,20 @@ EXPECTED = {
     "gravity/SplitRoundLift.lean": 6,
     "gravity/SplitMixedUniform.lean": 3,
     "gravity/SplitMixedGap.lean": 5,
+    "gravity/SplitEdgeDefectBase.lean": 10,
+    "gravity/SplitEdgeDefectBound.lean": 7,
+    "gravity/SplitEdgeDefectLimit.lean": 6,
+    "gravity/SplitEdgeDefect.lean": 6,
+    "gravity/SplitWaveTest.lean": 3,
+    "gravity/SplitAliasCostBase.lean": 9,
+    "gravity/SplitAliasCost.lean": 15,
+    "gravity/SplitWaveAlias.lean": 3,
+    "gravity/SplitAliasPhaseBase.lean": 5,
+    "gravity/SplitAliasPhase.lean": 10,
+    "gravity/SplitWaveOrigin.lean": 3,
+    "gravity/SplitWeakAxialProfile.lean": 7,
+    "gravity/SplitWeakAxial.lean": 12,
+    "gravity/SplitWaveWeak.lean": 3,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -17547,6 +17561,20 @@ IMPORTS = {
     "gravity/SplitRoundLift.lean": ("gravity/SplitRoundLiftBase.lean",),
     "gravity/SplitMixedUniform.lean": ("gravity/SplitMixedLapse.lean", "gravity/SplitMixedSmooth.lean", "gravity/SplitRoundLift.lean"),
     "gravity/SplitMixedGap.lean": ("gravity/SplitMixedUniform.lean",),
+    "gravity/SplitEdgeDefectBase.lean": ("gravity/SplitMixedGap.lean",),
+    "gravity/SplitEdgeDefectBound.lean": ("gravity/SplitEdgeDefectBase.lean", "gravity/LatticeShearBase.lean"),
+    "gravity/SplitEdgeDefectLimit.lean": ("gravity/SplitEdgeDefectBound.lean",),
+    "gravity/SplitEdgeDefect.lean": ("gravity/SplitEdgeDefectLimit.lean",),
+    "gravity/SplitWaveTest.lean": ("gravity/SplitEdgeDefectLimit.lean", "gravity/SplitMixedGap.lean"),
+    "gravity/SplitAliasCostBase.lean": ("gravity/SplitMixedGap.lean", "gravity/SplitDispWaveOrthogonal.lean"),
+    "gravity/SplitAliasCost.lean": ("gravity/SplitAliasCostBase.lean", "gravity/SplitNyquist.lean"),
+    "gravity/SplitWaveAlias.lean": ("gravity/SplitWaveTest.lean", "gravity/SplitAliasCost.lean"),
+    "gravity/SplitAliasPhaseBase.lean": ("gravity/SplitAliasCost.lean",),
+    "gravity/SplitAliasPhase.lean": ("gravity/SplitAliasPhaseBase.lean",),
+    "gravity/SplitWaveOrigin.lean": ("gravity/SplitWaveAlias.lean", "gravity/SplitAliasPhase.lean"),
+    "gravity/SplitWeakAxialProfile.lean": ("gravity/SplitAxialVacuum.lean",),
+    "gravity/SplitWeakAxial.lean": ("gravity/SplitWeakAxialProfile.lean",),
+    "gravity/SplitWaveWeak.lean": ("gravity/SplitWaveAlias.lean", "gravity/SplitWeakAxial.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
