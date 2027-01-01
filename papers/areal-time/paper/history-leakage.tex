@@ -1,0 +1,159 @@
+\section{How far does a large ceiling go?}\label{sec:leakage}
+
+For an exact history the best success below vacuum resolution
+is a classical time and bandwidth concentration eigenvalue.
+For a reading that must succeed with probability tending to one,
+it is the \emph{squared excess frequency} that enters
+\eqref{eq:hardthreshold}. The extra weight changes both the
+power of the bandwidth and the numerical coefficient.
+
+Write $G_{\rm Cat}=-\int_0^{\pi/4}\log\tan t\,dt$ for Catalan's
+constant. Hold $\tau$ fixed and take the field limit first.
+
+\begin{theorem}[Large-ceiling law]\label{th:leakage}
+As $T=\tau c\to\infty$,
+\begin{align}
+  1-\lambda(T)&\sim 4\sqrt{\pi T}\,e^{-2T},
+                      \label{eq:slepclassic}\\
+  M_\tau(c)&\sim
+     4e^{-8G_{\rm Cat}/\pi}c^2\sqrt{\pi T}\,e^{-2T},\qquad
+  \underline M_\tau(c)\sim M_\tau(c).
+                      \label{eq:slepweighted}
+\end{align}
+For any $H^1$ unit waves $f_c$ supported in $[-\tau,\tau]$
+with $K_c(f_c)/M_\tau(c)$ bounded, after multiplying each by
+a scalar phase,
+\begin{equation}\label{eq:largegaussian}
+    (c/\tau)^{1/4}\widehat f_c(\sqrt{c/\tau}\,z)
+       \longrightarrow \pi^{-1/4}\exp(-z^2/2)
+                         \quad\text{in }L^2(dz).
+\end{equation}
+\end{theorem}
+
+Formula \eqref{eq:slepclassic} is the known leading prolate
+asymptotic \cite{SlepianAsym,Imai}. It is included because
+Appendix~\ref{app:leakage} proves both formulas with the same
+normalization. More general masks occur in Fourier concentration
+problems \cite{Faou}. Here the frequency penalty is unbounded,
+is zero on an interval and grows quadratically outside it.
+The proof uses the large imaginary argument of an entire
+function after a square-root substitution. The reflection
+symmetry of that function matters for the coefficient.
+
+For example, at small positive $B$ the least ceiling $C$
+permitting reliability satisfies
+\[
+ \frac{\tau C}{4} =
+     U+\tfrac54\log U+\log 2+\tfrac14\log\pi
+                        -4G_{\rm Cat}/\pi+o(1),
+                  \qquad U=\log\frac1{\tau B}.
+\]
+This follows by taking logarithms in \eqref{eq:slepweighted}
+and using strict monotonicity. The same expression holds
+for the least mean $e$ under the phase uncertainty in
+Theorem~\ref{th:diffusecont}. A vanishingly small change
+of the transported preparation has a calculable effect on
+how high the excitation distribution must reach.
+
+\subsection{The other end of the curve}
+
+For small $c$ we have
+\begin{equation}\label{eq:smallclip}
+     m_\tau(c)=\frac{\pi}{2\tau}
+       -\frac{2}{\pi}\left(\operatorname{Si}(\pi)-\frac2\pi\right)c
+       +o(c),\qquad \operatorname{Si}(x)=\int_0^x\frac{\sin t}{t}\,dt .
+\end{equation}
+The magnitude of this slope is about $0.774$,
+whereas for a mean bound $4c$ alone it is one.
+
+To prove it, take $\tau=1$ by scaling. Uniformly for unit waves,
+\[
+     K_c(f)=\|f'\|_2^2-2c\int|\omega|\,|\widehat f(\omega)|^2d\omega
+                                                       +O(c^2).
+\]
+The minimizers converge up to phase to the unique first
+Dirichlet wave $f_0(t)=\cos(\pi t/2)$ on $[-1,1]$, by
+compactness and simplicity. In fact convergence holds in $H^1$
+since the derivative norms converge by the bounds in
+Section~\ref{sec:cutoff}. Compare with the trial $f_0$ to get
+the first variation by evaluating the integral there.
+For $a=\pi/2$ the integral is
+\[
+  \frac{4a^2}{\pi}\int_0^\infty\frac{x\cos^2 x}{(a^2-x^2)^2}\,dx
+   =-\frac2\pi+\frac{2a^2}{\pi}
+                       \int_0^\infty\frac{\sin(2x)}{a^2-x^2}\,dx
+   =-\frac2\pi+\operatorname{Si}(\pi).
+\]
+Integrate by parts, then split the last denominator into simple
+fractions and shift by $\pm a$. The apparent singularities are
+removable. Take the square root to obtain \eqref{eq:smallclip}.
+
+\subsection{A small change to the preparation at fixed ceiling}
+
+For $c>0$ fixed, write $\lambda=\lambda(\tau c)$ and let $K$
+on frequencies have kernel $\sin(\tau(x-y))/(\pi(x-y))$.
+This is the orthogonal projection onto waves supported in
+$[-\tau,\tau]$ in the conjugate variable. Put $I=[-c,c]$,
+let $K_I$ be its compression there, and define
+\[
+ J=\frac{\pi}{2\sqrt\lambda}
+     \max_{\|g\|=1,\,K_Ig=\lambda g}
+             (|(Kg)(c)|^2+|(Kg)(-c)|^2),
+\]
+extending $g$ by zero. The top eigenspace has finite
+dimension by compactness. Also $J>0$. If all its members
+vanished at both endpoints, the eigenspace would be closed
+under differentiation by integration by parts. Its analytic
+representatives would vanish to all orders at the endpoint.
+
+\begin{theorem}[Initial improvement in success]\label{th:clipresponse}
+In the limit $h\sqrt w\to0$ of Theorem~\ref{th:clip},
+\begin{equation}\label{eq:clipresponse}
+         S_{\tau,c}(B)=\lambda+3(J/2)^{2/3} B^{2/3}
+                                      +o(B^{2/3})\quad(B\downarrow0).
+\end{equation}
+\end{theorem}
+\begin{proof}
+For penalty $u$ on $K_c$ let $L(u)$ be the supremum of
+$P_\tau-u K_c$ over unit waves. We first show
+\[
+                     L(u)=\lambda+J/\sqrt u+o(u^{-1/2}).
+\]
+Write the Fourier wave as $(g,h)$ inside and outside $I$,
+let $y=(|\omega|-c)_+$ and $R=(\lambda+u y^2)^{-1}$
+on the outside. With $v=(Kg)|_{I^c}$ the objective minus
+$\lambda$ times the squared norm equals
+\[
+  \langle g,(K_I-\lambda)g\rangle
+    +2\operatorname{Re}\langle v,h\rangle-\|R^{-1/2}h\|^2
+                           +\langle h,Kh\rangle .
+\]
+The last term is at most $(\tau/\pi)(\int_{I^c} R)\|R^{-1/2}h\|^2$
+by the kernel bound. Its coefficient is $O(u^{-1/2})$.
+Completing the square in $h$ gives an upper contribution
+$(1+O(u^{-1/2}))\int_{I^c}R|v|^2$.
+For a unit $g$ the functions $Kg$ and their first derivatives
+are uniformly bounded by the kernel on a finite input interval.
+Thus
+\[
+ \int_{I^c}R|v|^2=
+   \frac{\pi}{2\sqrt{\lambda u}}(|v(c)|^2+|v(-c)|^2)
+                                    +O((1+\log u)/u).
+\]
+Indeed integrate the Lipschitz error to distance one, then
+bound the remaining tails by $O(1/u)$. The first term in the
+objective forces near optimizers onto the top eigenspace as
+$u\to\infty$, by the spectral gap below it. Conversely choose
+a maximizing $g$ there and $h=Rv$. This has $\|h\|^2=O(u^{-1/2})$.
+After normalization it gives the matching leading term.
+These estimates yield $L(u)=\lambda+J/\sqrt u+o(u^{-1/2})$,
+which suffices.
+
+Finally $S_{\tau,c}(\sqrt t)$ is concave, continuous and
+nondecreasing, so for $t>0$ it is $\inf_{u\ge0}(L(u)+ut)$
+by supporting lines. Since $J>0$, $L(u)>\lambda$ at every
+finite $u$ by monotonicity and the expansion at infinity.
+The relevant penalties go to infinity. Use $J\pm\epsilon$
+in the leading term and minimize explicitly to obtain
+\eqref{eq:clipresponse}.
+\end{proof}

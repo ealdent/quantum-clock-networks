@@ -1,0 +1,242 @@
+\section{Weighted leakage through a finite frequency interval}\label{app:leakage}
+
+We prove Theorem~\ref{th:leakage}. Use $b=0$ for the exterior
+probability and $b=1$ for the squared excess. Rescale frequency
+by $\omega=cy$. Optimize over nonzero entire functions $H(y)$
+of exponential type at most $T=\tau c$ which are square
+integrable on the real line, with finite numerator in
+\begin{equation}\label{eq:leakray}
+   \mathcal L_b(T)=\inf_H
+        \frac{\displaystyle\int_{|y|>1}(|y|-1)^{2b}|H(y)|^2dy}
+             {\displaystyle\int_{\mathbb R}|H(y)|^2dy}.
+\end{equation}
+By the $L^2$ Paley--Wiener theorem these are precisely
+Fourier transforms of waves supported on $[-T,T]$, with
+the extra derivative condition when $b=1$. Therefore
+$\mathcal L_0=1-\lambda(T)$ and $\mathcal L_1=M_\tau(c)/c^2$.
+In the first identity one can exchange time and bandwidth by
+taking the adjoint of the truncated Fourier transform.
+
+\subsection{Opening the exterior interval}
+
+Both forms split by parity. For parity $j=0,1$ write
+\[
+         H(y)=y^j G(\sqrt{y^2-1}),\qquad
+         G(z)=H(\sqrt{1+z^2})/(1+z^2)^{j/2}.
+\]
+These expressions have no choice of branch. Divide $H$ by
+$y^j$ before making the substitution and use its power series
+in $y^2$. The function $G$ is even, entire and of type at
+most $T$, since $|\sqrt{1+z^2}|\le|z|+1$. It is square
+integrable on the real line by the change of variables at
+infinity and continuity near zero. Conversely even entire
+trials for $G$ of type at most $T$ give entire $H$ of the
+same type, with integrability checked below.
+
+The numerator for this parity becomes $\int W|G|^2$ on
+the real line, where
+\begin{equation}\label{eq:extweight}
+   W(x)=\frac{|x|}{\sqrt{1+x^2}}(1+x^2)^j
+                                (\sqrt{1+x^2}-1)^{2b}.
+\end{equation}
+The part of the denominator on $|y|<1$ is
+$\int_{-1}^1 |y|^{2j}|G(i\sqrt{1-y^2})|^2dy$.
+We use the following positive geometric mean
+\[
+       \mathcal D(W)=\exp\left(\frac1\pi\int_{\mathbb R}
+                                   \frac{\log W(x)}{1+x^2}dx\right).
+\]
+The logarithm is integrable with this weight at zero and infinity.
+
+Here are two elementary tools for the weight.
+\begin{enumerate}
+\item There are rational functions $D_\pm$, with all poles
+in the open lower half-plane, no zeros in the open upper
+half-plane and growth degree $b+j$ at infinity, such that
+\[
+       |D_-|^2\le W\le |D_+|^2\quad\text{on }\mathbb R,\qquad
+       |D_\pm(i)|^2\ \text{arbitrarily close to }\mathcal D(W).
+\]
+To see this set $u=x^2/(1+x^2)$. Then
+\[
+     W=(1+x^2)^{b+j}u^{2b+1/2}
+                       (1+\sqrt{1-u})^{-2b}.
+\]
+Bound $\sqrt u$ below by $u/\sqrt{u+\eta}$ and above by
+$\sqrt{u+\eta}$. For fixed $\eta>0$ approximate the remaining
+strictly positive continuous factors of $u$ by polynomials
+from the respective sides to arbitrarily small relative error,
+retaining the powers of $u$ at zero. The logarithmic means
+converge as $\eta\downarrow0$ by domination by a constant
+plus $|\log u|$ for the altered factor. These positive rational
+weights off zero factor as squared moduli by separating roots
+and poles into conjugate pairs, halving real zero multiplicities
+and choosing lower half-plane roots. For each factor $D$,
+$\mathcal D(|D|^2)=|D(i)|^2$. Indeed with $x$ the boundary
+value of $i(1+z)/(1-z)$ the measure $dx/(\pi(1+x^2))$
+becomes uniform on the circle. The log mean of each transformed
+linear factor is its central log modulus by the power series
+for $\log(1-az)$ for $|a|<1$, with the boundary case following
+by the log-sine integral.
+\item Normalize $\int W|G|^2=1$. Then, for $T\ge1$,
+\begin{equation}\label{eq:polyloss}
+       \|G\|_2^2=O(T^{4b+1}),\qquad
+       |G(is)|\le\sqrt{T/\pi}\,e^{T|s|}\|G\|_2 .
+\end{equation}
+The second estimate, also valid with arbitrary real part of
+the argument, follows by Cauchy--Schwarz in Fourier inversion
+on $[-T,T]$. Thus the integral on $|x|<1/(2T)$ is at most
+$\|G\|_2^2/\pi$. On the complement $W$ is bounded below by
+a positive constant times $T^{-4b-1}$, giving the first estimate.
+\end{enumerate}
+
+It follows that the exterior part of the denominator is at
+most polynomial in $T$. For $|x|\ge2$ compare its weight
+to $W$, and on $|x|\le2$ use \eqref{eq:polyloss}. The part
+where $1/2\le|y|\le1$ is at most polynomial times
+$e^{\sqrt3 T}$. These errors are negligible on the scale
+$e^{2T}/\sqrt T$.
+
+\subsection{An upper bound by reflection}
+
+Fix a lower factor $D=D_-$. For $s>0$ set
+$A_T(z)=e^{iTz}D(z)G(z)$. Its real-axis norm is at most one
+and its Fourier transform is supported on the positive half-line.
+Indeed the translated spectrum of $e^{iTz}G(z)$ lies in $[0,2T]$.
+The polynomial part of $D$ differentiates this spectrum in
+distributions, and the proper rational part has positive-frequency
+support by its lower half-plane poles. More explicitly each
+$(x-a)^{-l}$, $\operatorname{Im}a<0$, is a constant times
+$\int_0^\infty t^{l-1}e^{it(x-a)}dt$. The polynomial terms
+are square integrable after multiplication by $G$ because
+$W(x)$ grows as $|x|^{2(b+j)}$ at infinity. It follows that
+\begin{equation}\label{eq:cauchyeval}
+       A_T(is)=\frac1{2\pi i}\int_{\mathbb R}
+                           \frac{e^{iTx}D(x)G(x)}{x-is}\,dx .
+\end{equation}
+Indeed for a function with nonnegative frequencies, evaluation
+at $is$ multiplies its Fourier amplitudes by $e^{-st}$ before
+integration. The displayed kernel gives exactly this operation
+by Plancherel. The polynomial and rational representations
+above give the same analytic continuation term by term.
+
+As a linear functional of $D G$ the kernel has squared norm
+$1/(4\pi s)$. Since $G$ is even we may equally use the
+substitution $x\mapsto-x$ in \eqref{eq:cauchyeval}, giving
+the kernel $e^{-iTx}D(-x)/(2\pi i(-x-is)D(x))$.
+The ratio has modulus one almost everywhere, since $|D|^2$
+is even. The inner product of the two kernels tends to zero
+uniformly on $\sqrt3/2\le s\le1$. It is the integral of
+$e^{2iTx}$ times an $L^1$ function depending continuously
+on $s$ in $L^1$, so use the Riemann--Lebesgue lemma and
+compactness. Average the two kernels before applying
+Cauchy--Schwarz. This gives
+\begin{equation}\label{eq:reflection}
+     e^{-2Ts}|G(is)|^2\le
+                     \frac{1/(8\pi s)+o(1)}{|D(is)|^2}.
+\end{equation}
+
+Put $y=z/\sqrt T$, $s=\sqrt{1-y^2}$. On $|y|\le1/2$
+the remaining exponential is
+\[
+           e^{2T(s-1)}=\exp(-2z^2/(1+s))\le e^{-z^2}.
+\]
+Dominated convergence in the rescaled integral and
+\eqref{eq:polyloss} now show
+\[
+ \limsup_{T\to\infty}\sqrt T e^{-2T}\int_{\mathbb R}|H(y)|^2dy
+   \ \le\
+   \begin{cases}
+       (8\sqrt\pi\,|D(i)|^2)^{-1},&j=0,\\
+       0,&j=1 .
+   \end{cases}
+\]
+The bounds hold for arbitrary sequences with unit numerator.
+In the odd case $|y|^2$ tends to zero in the rescaled integral.
+Let the lower factors approach the geometric mean.
+
+\subsection{Matching trials}
+
+For $j=0$ fix an upper factor $D=D_+$. Let $A$ have smooth
+Fourier transform compactly supported in $(0,\infty)$ and
+$A(i)\ne0$. Take
+\[
+            G_T(z)=e^{-iTz}A(z)+e^{iTz}A(-z).
+\]
+For $T$ larger than the upper frequency of $A$, this is even
+and of type at most $T$. The corresponding $H_T$ is rapidly
+decreasing on the real line at infinity. The weighted numerator
+is at most $2\|D A\|_2^2+o(1)$ by Riemann--Lebesgue. Its
+denominator on $|y|\le1/2$ alone is asymptotic to
+$e^{2T}\sqrt{\pi/T}\,|A(i)|^2$ by the same substitution as
+in \eqref{eq:reflection}, now with the second term exponentially
+small. It remains to show
+\begin{equation}\label{eq:trialsharp}
+        \sup_A\frac{|A(i)|^2}{\|D A\|_2^2}
+                            =\frac1{4\pi|D(i)|^2}.
+\end{equation}
+The upper bound is the single Cauchy kernel. To approach it
+start with $A_\eta(z)=1/((z+i)D(z+i\eta))$.
+These rational functions have all poles strictly below the
+real axis. As $\eta\downarrow0$ their denominators in
+\eqref{eq:trialsharp} tend to $\pi$, since $D(x)/D(x+i\eta)$
+is uniformly bounded for small $\eta$ by the factorization,
+including at real zeros. Their values at $i$ tend to
+$1/(2iD(i))$.
+
+For each fixed $\eta$, approximate $A_\eta$ by the specified
+trials in $L^2((1+x^2)^b dx)$. Indeed its Fourier transform
+is zero on the negative axis, exponentially decreasing at
+positive infinity and $O(t^b)$ at $0+$, by partial fractions
+and $A_\eta(x)=O(|x|^{-b-1})$. When $b=1$ the constant
+term cancels because the simple pole coefficients sum to zero.
+The right derivative stays bounded there. Cutting off smoothly
+near zero and infinity therefore approximates in $H^b$ on the
+frequency side. This controls $\|D A\|_2$ and the single
+Cauchy kernel controls evaluation at $i$. This proves
+\eqref{eq:trialsharp}. Taking the upper factors to the
+geometric mean gives the matching bound, so
+\begin{equation}\label{eq:weightedlead}
+        \mathcal L_b(T)\sim
+          8\sqrt{\pi T}\,\mathcal D(W_{b,0})\,e^{-2T}.
+\end{equation}
+
+For $x=\tan t$, $0<t<\pi/2$, the Jacobian factor of
+\eqref{eq:extweight} is $\sin t$ and
+$\sqrt{1+x^2}-1=\tan t\,\tan(t/2)$. Thus
+\[
+ \log\mathcal D(W_{b,0})
+    =\frac2\pi\int_0^{\pi/2}
+          \left(\log\sin t+2b\log\tan t+2b\log\tan(t/2)\right)dt
+    =-\log2-\frac{8bG_{\rm Cat}}{\pi}.
+\]
+This proves \eqref{eq:slepclassic} and the first equivalence
+in \eqref{eq:slepweighted}.
+
+\subsection{Near minimizers and mixtures}
+
+For waves with bounded ratio to the minimum, normalize the
+numerator to one and split by parity. Each part satisfies the
+same upper bounds as above, and the full squared norm is at
+least a positive constant times $e^{2T}/\sqrt T$. The odd
+part is negligible in relative norm. For the even part,
+$e^{-Ts}G(is)=A_T(is)/D(is)$ is bounded and equicontinuous
+on $\sqrt3/2\le s\le1$ for a single fixed lower factor,
+by \eqref{eq:cauchyeval} and the same formula differentiated
+in $s$. The denominator has no zeros there. Consequently
+$e^{-T}H(z/\sqrt T)$ for that part differs from
+$e^{-T}G(i)e^{-z^2/2}$ by $o(1)$ in $L^2(dz)$, by domination
+on the central interval and the estimates away from it.
+The coefficient stays bounded away from zero by the full
+norm lower bound. Normalize in $L^2$ and choose the phase.
+This proves \eqref{eq:largegaussian}.
+
+Finally let $F(c)$ denote the right side of \eqref{eq:slepweighted}
+before the second equivalence. This function is positive, decreasing
+and convex for large $c$. For any fixed $\epsilon>0$ small, its
+tangent at $c$, multiplied by $1-\epsilon$, lies below $M_\tau$
+on a fixed final half-line when $c$ is large, by convexity and
+the asymptotic just proved. On the remaining compact interval
+this tangent tends uniformly to zero, while $M_\tau$ is bounded
+below by a positive number. Thus the convex envelope is at least
+$(1-\epsilon)F(c)$ at $c$. This completes the proof.
