@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: >-
-  This expanded working draft includes the Paper V sharp bounds and both proof routes.
+  This expanded working draft includes the Paper V sharp bounds and their alternative proofs.
   The base release was version 0.1.0. Please cite the manuscript for the
   mathematical results and identify this unreleased Lean package by its
   archive SHA-256 digest when using the formalization.
@@ -25,8 +25,9 @@ abstract: >-
   equality classification by measurement and by Golden-Thompson. They also
   cover exact overlaps, graph families, rank restrictions, three-state
   deformations and exact examples. Sharp bounds cover weighted root fidelity
-  at fixed information and entropy gain under block dephasing. Independent
-  polar proofs establish both entropy inequalities directly.
+  at fixed information and entropy gain under block dephasing. Two polar
+  proofs use exponential and variance estimates. Convex separation reduces
+  the weighted optimization to the finite graph trace bound.
   The project is in papers/signal-information/formal.
   The accompanying explanatory text is licensed under CC BY 4.0.
 preferred-citation:

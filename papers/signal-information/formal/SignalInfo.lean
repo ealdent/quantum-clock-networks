@@ -9,3 +9,5 @@ import SignalInfo.Extension.GoldenDeficiency
 import SignalInfo.Extension.GoldenRigidity
 import SignalInfo.Sharp.Dephasing
 import SignalInfo.Sharp.Direct
+import SignalInfo.Sharp.SeparationGMT
+import SignalInfo.Sharp.VarianceBounds

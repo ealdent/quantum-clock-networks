@@ -120,3 +120,19 @@ pages	item	declaration	scope
 24	Appendix B	SignalRead.Sharp.momentEntropyBasis	Entropy bound from the two reference moments in any reference eigenbasis, including zero weights on unused directions.
 24	Appendix B	SignalRead.Sharp.directDephasing	Direct polar test for the block trace-norm range and entropy cost, including zero block masses and unequal sizes.
 24	Appendix B	SignalRead.Sharp.directInformation	Direct polar test for the forward Holevo bound, extended to every prior by continuity.
+25	Appendix C	SignalRead.Sharp.polarVariance	Trace-norm duality gives the second moment bound in the tested state.
+25	Appendix C	SignalRead.Sharp.varianceMeasure	Measurement in an eigenbasis, support inclusion and the classical entropy lower bound.
+25	Appendix C	SignalRead.Sharp.slopeSumIntegral	Integral representation of finite relative entropy, including vanishing coordinates.
+25	Appendix C	SignalRead.Sharp.mixtureVariance	Variance of a mixture about its own mean.
+25	Appendix C	SignalRead.Sharp.varianceTest	Quadratic test for the derivative without dividing by a variance.
+25	Appendix C	SignalRead.Sharp.binaryIntegral	Binary integral with continuous endpoint convention.
+25	Appendix C	SignalRead.Sharp.varianceIntegral	Sharp binary comparison for two finite laws with second moments bounded by their means.
+25	Appendix C	SignalRead.Sharp.varianceEntropyBasis	Variance proof of the entropy bound in a reference eigenbasis.
+25	Appendix C	SignalRead.Sharp.varianceInformation	Holevo bound for all priors by the variance comparison.
+25	Appendix C	SignalRead.Sharp.varianceDephasing	Range and entropy cost for arbitrary nonempty blocks by the variance comparison.
+25	Appendix C	SignalRead.Sharp.supportMaximum	Gibbs maximum over real densities with free diagonal and attainment by an entrywise nonnegative matrix.
+25	Appendix C	SignalRead.Sharp.weightedHalfspace	Each linear test has a witness assuming the finite graph trace inequality.
+25	Appendix C	SignalRead.Sharp.weightedSeparation	Strict separation gives one witness at the prescribed diagonal, including zero entropy coefficient.
+25	Appendix C	SignalRead.Sharp.weightedGramViaGMT	Simultaneous entropy and score domination for a fixed mixed ensemble given the graph inequality.
+25	Appendix C	SignalRead.Sharp.weightedViaGMT	Theorem 8 from the finite graph trace inequality by separation, including exact-level attainment.
+25	Appendix C	SignalRead.Sharp.weightedViaSeparation	Unconditional Theorem 8 by separation using the archive's proof of the graph inequality.

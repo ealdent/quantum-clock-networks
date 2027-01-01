@@ -81,3 +81,9 @@ run_cmd do
 -- and priors with zero entries. Lean checks definitional equality of the types.
 example : @SignalRead.Sharp.directInformation = @SignalRead.Sharp.informationBound := rfl
 example : @SignalRead.Sharp.directDephasing = @SignalRead.Sharp.dephasingBound := rfl
+
+-- The independent reductions recover the same unrestricted, exact-level
+-- statements. The weighted specialization discharges the trace hypothesis.
+example : @SignalRead.Sharp.varianceInformation = @SignalRead.Sharp.informationBound := rfl
+example : @SignalRead.Sharp.varianceDephasing = @SignalRead.Sharp.dephasingBound := rfl
+example : @SignalRead.Sharp.weightedViaSeparation = @SignalRead.Sharp.weightedVariational := rfl
