@@ -10075,6 +10075,16 @@ EXPECTED = {
     "gravity/GowdyVolumeUVFieldOverlap.lean": 4,
     "gravity/GowdyVolumeUVFieldSeparate.lean": 2,
     "gravity/GowdyVolumeUVFieldWorst.lean": 2,
+    "gravity/GowdyVolumeUVFieldDense.lean": 1,
+    "gravity/GowdyBinaryRecord.lean": 8,
+    "gravity/GowdyBitsBase.lean": 9,
+    "gravity/GowdyBits.lean": 2,
+    "gravity/GowdyBinaryLaw.lean": 8,
+    "gravity/GowdyBitsLimit.lean": 3,
+    "gravity/GowdyBinaryExt.lean": 5,
+    "gravity/GowdyVolumeUVFieldLaw.lean": 6,
+    "gravity/GowdyVolumeUVFieldRecord.lean": 6,
+    "gravity/GowdyVolumeUVFieldDecode.lean": 6,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -20005,6 +20015,16 @@ IMPORTS = {
     "gravity/GowdyVolumeUVFieldOverlap.lean": ("gravity/GowdyVolumeUVFieldMimic.lean",),
     "gravity/GowdyVolumeUVFieldSeparate.lean": ("gravity/GowdyVolumeUVFieldOverlap.lean",),
     "gravity/GowdyVolumeUVFieldWorst.lean": ("gravity/GowdyVolumeUVFieldSeparate.lean",),
+    "gravity/GowdyVolumeUVFieldDense.lean": ("gravity/GowdyVolumeUVFieldError.lean", "gravity/GowdyVolumeUVFrameDense.lean"),
+    "gravity/GowdyBinaryRecord.lean": ("gravity/GowdyBinary.lean",),
+    "gravity/GowdyBitsBase.lean": ("gravity/GowdyBinaryBase.lean",),
+    "gravity/GowdyBits.lean": ("gravity/GowdyBitsBase.lean",),
+    "gravity/GowdyBinaryLaw.lean": ("gravity/GowdyBinaryRecord.lean", "gravity/GowdyBits.lean"),
+    "gravity/GowdyBitsLimit.lean": ("gravity/GowdyBinaryBase.lean",),
+    "gravity/GowdyBinaryExt.lean": ("gravity/GowdyBitsBase.lean",),
+    "gravity/GowdyVolumeUVFieldLaw.lean": ("gravity/GowdyVolumeUVFieldDense.lean", "gravity/GowdyVolumeUVFieldEstimate.lean", "gravity/GowdyBinaryLaw.lean", "gravity/GowdyBitsLimit.lean", "gravity/GowdyBinaryExt.lean"),
+    "gravity/GowdyVolumeUVFieldRecord.lean": ("gravity/GowdyVolumeUVFieldLaw.lean",),
+    "gravity/GowdyVolumeUVFieldDecode.lean": ("gravity/GowdyVolumeUVFieldRecord.lean", "gravity/GowdyVolumeUVFieldPropagation.lean"),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
