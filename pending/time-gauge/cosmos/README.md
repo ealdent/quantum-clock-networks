@@ -212,7 +212,7 @@ The numbers that are left in the second row at higher orders come from stopping 
 
 Here only the sum of the rules has to be zero. At a single place Hamilton's rule can have any value. If the lapse is one everywhere, this value is, up to the sign, the energy of matter without pressure that rests there. So this is relativity with dust, and the time is the one that clocks carried by the dust show. Husain and Pawlowski use this time. In Hořava's theory, where the lapse depends on the time only, Mukohyama found the same dust as a constant that can be chosen. Two things are different here: the amount of dust is not fixed and can also be negative, and the rules for the momentum need not be true one by one. That this is relativity with dust is a way to read the equation and not a theorem here.
 
-This one equation has states other than zero near every point, if its coefficients are given by power series. That is the theorem of Cauchy and Kovalevskaya. It is not proved here in Lean.
+This one equation has many states. Near every point there is a state for each start that is given by a series of powers, and each wave `exp (i K k q)` is such a start ([Beginnings](Beginnings.lean) `begins`, `begins_wave`). The coefficients of the equation must be given by series of powers too. This is the theorem of Cauchy and Kovalevskaya from 1875, now checked in Lean for this equation. One thing is added: the region in which the state exists is the same for every `K`. In the usual proof it could get smaller when `K` grows. For two places of the model above everything that is asked is true ([Twoplaces](Twoplaces.lean) `states`, `waves`). So with two such places one equation for each place leaves no state, and one equation for both leaves a state for each start. For the lattice of relativity this step is not done in Lean: its coefficients have quotients and roots.
 
 > **A state has one lapse only.** Let there be two places of the model above. If a state obeys the one equation for two fixed lapses that are not multiples of each other, it is zero ([Twolapses](Twolapses.lean) `one_lapse`).
 
@@ -498,6 +498,13 @@ That time comes out of this equation in some limit is old. What was not found in
 | [Nojoint.lean](Nojoint.lean) | If neighbours act on each other with the factor of relativity, no state obeys the equations of both. Seventy-nine reports |
 | [Twolapses.lean](Twolapses.lean) | With two such places a state belongs to one lapse only. Six reports |
 | [Jointstates.lean](Jointstates.lean) | States of two places that act on each other without this factor. Thirteen reports |
+| [Seriessize.lean](Seriessize.lean) | Series of powers in several variables, and a size in which slopes and factors `K` count alike. Forty-one reports |
+| [Seriesstep.lean](Seriesstep.lean) | A series that solves an equation of second order, with a radius that does not depend on `K`. Nineteen reports |
+| [Seriesvalue.lean](Seriesvalue.lean) | The function that a series gives, and its slopes. Thirty-eight reports |
+| [Seriesequation.lean](Seriesequation.lean) | From the equation for a series to the one for a function. Fourteen reports |
+| [Seriesexp.lean](Seriesexp.lean) | The series of exponentials and waves. Sixteen reports |
+| [Beginnings.lean](Beginnings.lean) | One equation for all places has a state for each start near every point, in a region that does not depend on `K`. Thirty-seven reports |
+| [Twoplaces.lean](Twoplaces.lean) | This for two places that act on each other. Ten reports |
 | [Onelapse.lean](Onelapse.lean) | One equation for all places: every state of it tells time. Twelve reports |
 | [Crossings.lean](Crossings.lean) | The flow of a state through a surface is the flow of its histories, and few of them fail. Fifty reports |
 | [Onceeach.lean](Onceeach.lean) | The same with histories and packets that are made and not assumed. One report |
