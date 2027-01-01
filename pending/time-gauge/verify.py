@@ -10000,6 +10000,14 @@ EXPECTED = {
     "gravity/GowdyHistoryAutonomous.lean": 3,
     "gravity/GowdyVolumeUVFrozenInitial.lean": 4,
     "gravity/GowdyVolumeUVFrozenSelf.lean": 4,
+    "gravity/GowdyVolumeUVWeighted.lean": 4,
+    "gravity/GowdyVolumeUVVacLip.lean": 3,
+    "gravity/GowdyVolumeUVVacCriterion.lean": 6,
+    "gravity/GowdyHistoryTangent.lean": 3,
+    "gravity/GowdyVolumeUVSecant.lean": 6,
+    "gravity/GowdyVolumeUVVacDomain.lean": 5,
+    "gravity/GowdyVolumeUVVacQuadratic.lean": 4,
+    "gravity/GowdyVolumeUVVacInfinite.lean": 4,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -19856,6 +19864,14 @@ IMPORTS = {
     "gravity/GowdyHistoryAutonomous.lean": ("gravity/GowdyHistoryAutonomousBase.lean",),
     "gravity/GowdyVolumeUVFrozenInitial.lean": ("gravity/GowdyHistoryAutonomous.lean", "gravity/GowdyHistoryTestUnique.lean"),
     "gravity/GowdyVolumeUVFrozenSelf.lean": ("gravity/GowdyVolumeUVFrozenPath.lean", "gravity/GowdyVolumeUVFrozenInitial.lean", "gravity/GowdyVolumeUVRowHamiltonian.lean"),
+    "gravity/GowdyVolumeUVWeighted.lean": ("gravity/GowdyVolumeUVSectionDeriv.lean",),
+    "gravity/GowdyVolumeUVVacLip.lean": ("gravity/GowdyVolumeUVSmoothBound.lean", "gravity/GowdyVolumeUVShearTower.lean", "gravity/GowdyVolumeUVPhaseProd.lean"),
+    "gravity/GowdyVolumeUVVacCriterion.lean": ("gravity/GowdyVolumeUVWeighted.lean", "gravity/GowdyVolumeUVVacLip.lean", "gravity/GowdyVolumeUVDerivativeNorm.lean", "gravity/GowdyVolumeUVFrozenSelf.lean"),
+    "gravity/GowdyHistoryTangent.lean": ("gravity/GowdyHistoryAutonomous.lean", "gravity/GowdyProductKernel.lean"),
+    "gravity/GowdyVolumeUVSecant.lean": ("gravity/GowdyHistoryTangent.lean", "gravity/GowdyVolumeUVFrozenSelf.lean", "gravity/GowdyVolumeUVWeighted.lean"),
+    "gravity/GowdyVolumeUVVacDomain.lean": ("gravity/GowdyVolumeUVVacCriterion.lean", "gravity/GowdyVolumeUVSecant.lean", "gravity/GowdyVolumeUVPacketLimit.lean"),
+    "gravity/GowdyVolumeUVVacQuadratic.lean": ("gravity/GowdyVolumeUVVacDomain.lean",),
+    "gravity/GowdyVolumeUVVacInfinite.lean": ("gravity/GowdyVolumeUVVacQuadratic.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
