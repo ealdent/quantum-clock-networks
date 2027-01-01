@@ -1,0 +1,147 @@
+\section{The asymptotic cost of following the optimum}\label{app:rate}
+
+\subsection{A scalar cost at each radius}
+
+In the variational problem \eqref{eq:drift} add $\alpha/4$ times
+the price. Conditional on $A$ let $q$ be the second moment of
+$\theta$. By \eqref{eq:wavebound} the resulting integrand at
+positive $A$ is at least
+\[
+   U(t,A,q)=\frac1{d^2+4q}+\frac{\alpha A}4+\frac{\alpha q}A ,
+                 \qquad d=d(t).
+\]
+This bound is exact for centered normals. At $A=0$ use $q=0$
+and value $d^{-2}$. Minimization in $q$ gives
+\begin{equation}\label{eq:radiuswell}
+ V(t,A)=
+ \begin{cases}
+   d^{-2}+\alpha A/4,& 2\sqrt{A/\alpha}\le d^2,\\[2pt]
+   \sqrt{\alpha/A}+\alpha A/4-\alpha d^2/(4A),& 2\sqrt{A/\alpha}>d^2 .
+ \end{cases}
+\end{equation}
+The optimal variance is $q_*(t,A)=(2\sqrt{A/\alpha}-d^2)_+/4$.
+Write $V_*(t)=\min_{A\ge0}V(t,A)$ and $D(t,A)=V(t,A)-V_*(t)$.
+Minimizing first over $A$ in $U$ recovers \eqref{eq:allocate}.
+In particular
+\[
+    \int_0^1 V_*(t)\,dt=\mathcal V_\infty(e)+\alpha e/4,\qquad
+    \int_0^1\int D(t,A)\,dm_t(A)\,dt
+                 \le\mathcal V_C(e)-\mathcal V_\infty(e)
+\]
+for $m_t$ the $A$ marginal of a minimizing path at allowance $C$.
+On $I$ there is a unique minimum at $A=a(t)$ on the positive
+variance branch, where $q_*=a(t)^2/4$. With $a=a(t)$,
+\[
+   D(t,A)=K(t)(A-a)^2+O(|A-a|^3).
+\]
+The expansion holds uniformly near that graph up to both ends
+from within $I$, since $\alpha=4a/(d^2+a^2)^2$ there. In fact
+with $z=\sqrt{A/a}$ and $H=d^2+a^2$, the exact differences on
+the positive variance branch are
+\begin{align}
+ D(t,A)&=\frac{(z-1)^2(a^2z(z+2)-d^2)}{z^2 H^2},\qquad
+ D(t,0)=\frac{a^2(a^2-d^2)}{d^2H^2},\label{eq:radiusdiff}\\
+ U(t,A,q)-V(t,A)&=\frac{16(q-q_*)^2}{z^2 H^2(d^2+4q)} .
+\end{align}
+These follow by clearing denominators and $d^2+4q_*=zH$.
+The radial gap is nonnegative since $zH\ge d^2$ and $a\ge d$.
+These formulas also allow a numerical check without subtracting
+two nearly equal integrated risks.
+
+\subsection{Lower bound from the path derivative}
+
+Write $u(t,A)=\sqrt{dm_t/d\xi}$ with a common dominating
+measure as in Appendix~\ref{app:drift}. Then
+$\int\|\partial_t u\|_2^2\le C^2$. For any smooth real
+$\psi(t,A)$ compactly supported inside $I\times(0,\infty)$,
+integrating the derivative of $\int\psi u^2\,d\xi$ gives
+\begin{equation}\label{eq:pathparts}
+   \left|\iint\partial_t\psi\,dm_t\,dt\right|
+             \le 2C\left(\iint\psi^2\,dm_t\,dt\right)^{1/2}.
+\end{equation}
+Take $0\le b\le1$ smooth and compactly supported in $I$.
+For fixed $0<\eta<1$, use
+\[
+ \psi(t,A)=b(t)\sqrt{(1-\eta)K(t)}(A-a(t))\,\omega(A-a(t))
+\]
+where $0\le\omega\le1$ equals one near zero and is smoothly
+supported close enough to zero that $\psi^2\le D$.
+On the support in $t$, mass outside any fixed neighborhood
+of the graph tends to zero after integration in $t$. Indeed
+$D$ has a strictly positive lower bound there away from the graph
+by uniqueness, compactness and growth at infinity, and its
+integral tends to zero by Theorem~\ref{th:drift}. The left side
+of \eqref{eq:pathparts} therefore tends to
+$\int_I b\sqrt{(1-\eta)K}\,a'\,dt$. Exhaust $I$ and let
+$\eta\downarrow0$. This gives the lower bound $S^2/4$.
+
+\subsection{Matching construction, including a switch from vacuum}
+
+Choose a smooth, even, nonnegative real function $g$ of compact
+support and unit $L^2$ norm on the line. Put
+\[
+     M_2=\int z^2g(z)^2\,dz,\qquad I_g=\int |g'(z)|^2\,dz,
+     \qquad s(t)^2=S I_g\,a'(t)/\sqrt{K(t)} .
+\]
+For a large parameter $P$ use on $I$ the positive-radius
+probability density
+\[
+       m_t(A)=\frac P{s(t)}
+                  g^2\left(\frac{P(A-a(t))}{s(t)}\right)
+\]
+with respect to $dA$, and a centered normal in $\theta$ of
+variance $q_*(t,A)$ conditional on $A$. The radii and variances
+on the support stay bounded above and away from zero. The
+conditional law is allowed to vary at fixed $A$.
+For this active preparation, integrating the squared derivative
+of the square-root density over $I$ gives
+\[
+           P^2 I_g\int_I\frac{a'^2}{s^2}\,dt+O(1)=P^2+O(1).
+\]
+In detail, in the radius amplitude the translation and scale
+derivatives are odd and even in the centered variable. The
+scale derivative contributes a constant times
+$\int_I(s'/s)^2\,dt$. At fixed radius the squared norm of the
+derivative of the normal amplitude is $(\partial_t q_*/q_*)^2/8$,
+also bounded. Its cross term with the radius derivative vanishes
+by normalization. The integrated excess of $U$ above $V_*$ is
+\begin{equation}\label{eq:activeloss}
+          \frac{M_2}{P^2}\int_I K s^2\,dt+O(P^{-3})
+                       =\frac{M_2 I_g S^2}{P^2}+O(P^{-3}).
+\end{equation}
+This uses the uniform Taylor estimate. The integrated price
+differs from the target by $O(P^{-2})$, since $g^2$ has zero
+first moment and the price is smooth near the graph.
+
+If $I$ begins at zero, no switch is required. Otherwise write
+$t_0=\inf I$ and use the mass at $(0,0)$ below $t_0$.
+On $[t_0,t_0+\epsilon]$ let the active amplitude rise as
+$\sin(\pi(t-t_0)/(2\epsilon))$, with the vacuum amplitude
+given by the cosine. The two components have disjoint radii.
+This adds at most $\pi^2/(4\epsilon)$ to the derivative cost,
+since the normalized active amplitude is orthogonal to its
+derivative. The new excess in \eqref{eq:activeloss} increases by
+at most $O(\epsilon^2)$. Indeed $V(t,0)-V_*(t)$ vanishes at
+$t_0$ and is Lipschitz from the right there. The integrated
+price changes by $O(\epsilon)$.
+
+In either case correct the total price to exactly $e$ by adding
+a scalar times a fixed nonnegative smooth bump in $t$ to the
+conditional variance on an interior subinterval of $I$, away
+from the switch. The scalar is $O(P^{-2}+\epsilon)$, since the
+price derivative in that direction is the integral of the bump
+times $4/A$ against the radius law and is bounded away from zero.
+The variance stays positive. The extra cost in $U$ is only
+$O((P^{-2}+\epsilon)^2)$ since $\partial_q U=0$ at $q_*$.
+The derivative estimate retains its bounded remainder on this
+subinterval.
+
+Take $P=C-C^{3/4}$, $\epsilon=P^{-3/2}$ for all sufficiently
+large $C$. The total action is at most $C^2$. The exact price
+makes the excess in the augmented objective equal the risk gap
+for this construction. It gives a limit superior after
+multiplication by $C^2$ of at most $M_2 I_g S^2$.
+Finally take smooth symmetric cutoffs of the square root of a
+standard normal density and normalize. Then $M_2\to1$ and
+$I_g\to1/4$. Together with \eqref{eq:pathparts} this proves
+Theorem~\ref{th:rate}.

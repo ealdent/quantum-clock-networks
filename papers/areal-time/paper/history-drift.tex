@@ -87,3 +87,40 @@ The question addressed by Theorem~\ref{th:drift} is which
 families of such experiments can be realized simultaneously
 with one field measurement and the stated two physical bounds.
 The proof is in Appendix~\ref{app:drift}.
+
+\subsection{How quickly does the gain saturate?}
+
+The rate of approach in Theorem~\ref{th:drift} can also be
+calculated. This is an iterated limit. We first solve the field
+problem at each fixed $C$, then increase $C$.
+
+Keep $0<e<\infty$, $W,\delta>0$. Write
+$\mathcal V_\infty(e)$ for the freely allocated value with
+vanishing speed per step. In \eqref{eq:allocate} let $\alpha$
+be chosen for price $e$, let $I$ be the open subinterval of
+$(0,1)$ on which $\alpha<d(t)^{-3}$ and put $a(t)=2r(t)$ there.
+This $a(t)$ denotes the optimal radius. On $I$ set
+\begin{equation}\label{eq:rateS}
+ K(t)=\frac{3a(t)^2-d(t)^2}{4a(t)^2(d(t)^2+a(t)^2)^2},
+ \qquad
+ S=\int_I\sqrt{K(t)}\,a'(t)\,dt .
+\end{equation}
+All the terms are positive and extend smoothly to the closure
+from inside $I$. In fact
+$a'=2Wa d^2/(3a^2-d^2)$ by \eqref{eq:allocate} and $a\ge d$.
+
+\begin{theorem}[Approach to free allocation]\label{th:rate}
+Under these hypotheses,
+\begin{equation}\label{eq:rate}
+   \lim_{C\to\infty}C^2
+    \big(\mathcal V_C(e)-\mathcal V_\infty(e)\big)=\frac{S^2}4.
+\end{equation}
+\end{theorem}
+
+This coefficient measures the cost of following a continuously
+changing optimal radius. When part of the window uses the
+vacuum alone, the radius also jumps where the other preparation
+first becomes favorable. That jump makes no leading contribution
+to \eqref{eq:rate}. Appendix~\ref{app:rate} proves this using a
+smooth transition occupying a much smaller part of the window
+than the width of the distributions used to follow the radius.
