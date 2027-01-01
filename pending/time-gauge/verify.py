@@ -1007,6 +1007,10 @@ EXPECTED = {
     "cosmos/Crossings.lean": 50,
     "cosmos/Onceeach.lean": 1,
     "cosmos/Mostexample.lean": 13,
+    "cosmos/Jointstates.lean": 13,
+    "cosmos/Nojoint.lean": 79,
+    "cosmos/Twolapses.lean": 6,
+    "cosmos/Onelapse.lean": 12,
 }
 # Files that import others here. Each is compiled after the files it lists.
 IMPORTS = {
@@ -1904,6 +1908,10 @@ IMPORTS = {
     "cosmos/Crossings.lean": ("cosmos/Mostof.lean", "cosmos/Strongweak.lean"),
     "cosmos/Onceeach.lean": ("cosmos/Crossings.lean", "cosmos/Moststates.lean"),
     "cosmos/Mostexample.lean": ("cosmos/Mostgravity.lean", "cosmos/Ownages.lean"),
+    "cosmos/Jointstates.lean": ("cosmos/Placestates.lean",),
+    "cosmos/Nojoint.lean": ("cosmos/Strongweak.lean",),
+    "cosmos/Twolapses.lean": ("cosmos/Anylapse.lean", "cosmos/Nojoint.lean"),
+    "cosmos/Onelapse.lean": ("cosmos/Mostgravity.lean",),
 }
 IMPORTED = {rel for needs in IMPORTS.values() for rel in needs}
 WORKERS = 4
@@ -1912,7 +1920,7 @@ TESTS = ("gauge/check.py", "rigidity/check.py", "code/check.py", "spectrum/check
          "order/check.py", "line/check.py", "sharp/check.py", "rebuild/check.py",
          "relativity/check.py", "spacetime/check.py", "broken/check.py", "matter/check.py",
          "divisions/check.py", "own/check.py", "many/check.py", "waves/check.py", "questions/waves.py", "questions/cylinder.py", "questions/bang.py",
-         "polarized/check.py", "polarized/axis.py", "accord/check.py", "direction/check.py", "holes/check.py")
+         "polarized/check.py", "polarized/axis.py", "accord/check.py", "direction/check.py", "holes/check.py", "cosmos/jointstates.py")
 FLOATS = ("field/numerics.py", "apart/numerics.py", "sharp/numerics.py", "rebuild/numerics.py",
           "own/numerics.py", "many/numerics.py", "waves/numerics.py", "waves/closed.py", "endless/numerics.py",
           "forever/numerics.py", "late/check.py", "late/orders.py", "late/ties.py", "capped/numerics.py", "unlimited/numerics.py",

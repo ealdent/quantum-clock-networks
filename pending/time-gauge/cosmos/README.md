@@ -11,6 +11,7 @@
 - **Any number of heavy things.** If other heavy things change beside the size, such as heavy fields, a state is no longer a sum of two quick waves. Then the statement is this: along *every* history that relativity allows, every state contains a content that changes by Schrödinger's equation in the time of this history. This holds for any metric on the space of the heavy variables, any shift and any order of the factors, as in the equations of relativity for finitely many places. And the answer to a question about a motion that relativity forbids falls faster than any power of $1/K$.
 - **No history has to be chosen.** Ask a state about all starts in a region at once. Nearly all of what it says comes from starts at which the content follows Schrödinger's equation in the time of relativity. This holds for every state that obeys the equations of gravity at finitely many places, if its momenta are bounded and it is not much smaller in the region than around it.
 - **Not every state contains time.** A state can also grow or shrink like an exponential and not swing. Where it does, no start tells time.
+- **One time for all places, or one for each.** If space is cut into finitely many places and neighbours act on each other as in relativity, one equation for each place is too much: in a simple model no state obeys them all. One equation for all places together is enough for the theorem. Then there is one time for all places.
 - **The amount of matter need not be known.** A state can be spread over universes with very different amounts of matter. Then each amount has a universe of its own and a time of its own, and questions that do not ask for the amount find a mixture of these.
 - **What is put in.** That a body at rest has the energy that relativity says. So how fast each clock runs is not derived. What comes out is that a state without time contains the clock at all its ages, one for each size, in the right order and with the right distances.
 
@@ -92,7 +93,7 @@ The dots are the terms that depend on the order of the factors. All coefficients
 
 > **Only whole histories.** Suppose $\mathcal H_x$ is not zero at one place and at one moment of a history. Then the answer is small at *all* moments of this history ([Wholestory](Wholestory.lean) `whole_story`). This matters because space is cut into finitely many places here. Then Hamilton's equations do not always keep all the rules true. The state leaves out the histories for which they do not.
 
-The last point can also be read as a warning. If only few histories keep all the rules true, a state that obeys all the equations has little to say. That there are such states is not shown, except where the places do not act on each other.
+The last point can also be read as a warning. If only few histories keep all the rules true, a state that obeys all the equations has little to say. That there are such states is shown where the places do not act on each other. Where they do, there may be none (`Nojoint`).
 
 > **States that obey all equations, if the places do not act on each other.** Let the equation of each place depend only on one heavy variable of this place. Then products of solutions, with any amplitudes that can also entangle the places, obey the equations of all places at once, and there are such states for every start ([Placestates](Placestates.lean) `product_state`, `exists_states`). For plane waves everything can be estimated. The answer along the history is not zero, and the error is at most $C/\sqrt K$ times *this answer*, with the age $\int N_x\,ds$ at each place (`places_example`, `two_places`).
 
@@ -120,7 +121,7 @@ On finitely many places the curvature has to be made from differences between ne
 
 > **Yes: a space that is the same at all places.** It can stretch along its three axes by any solution of the equations for one place. The forces between the places then add up to zero, and the rules of all places are true at every moment ([Evenspace](Evenspace.lean) `even_moves`, `even_rule`, [Allrules](Allrules.lean) `stretch_moves`, `stays`). Every state that obeys all equations of the lattice contains time along such a history, and bodies at rest get older by the time of relativity (`stretch_time`). Examples are Kasner's universe, which stretches at three different rates, and a universe that grows at a constant rate because of a cosmological constant (`kasner`, `growing`).
 
-It is not shown that a state other than zero obeys all equations of such a lattice. In these examples all bodies get older at the same pace. If the lapse is different at different places, space bends, and for this lattice it is not shown that the rules stay true.
+It is not shown that a state other than zero obeys all equations of such a lattice, and there may be none ([see below](#if-the-places-act-on-each-other)). In these examples all bodies get older at the same pace. If the lapse is different at different places, space bends, and for this lattice it is not shown that the rules stay true.
 
 ## Nearly all of every state
 
@@ -162,7 +163,7 @@ If the set of starts is given, no bound for the momenta is needed, and the time 
 - A bound for the momenta does not follow from the equations, because DeWitt's metric has both signs. Without one, nothing is said about how much of a state is fast.
 - Nothing is said about how much of a state leaves. The $K$ that is needed depends on $T$.
 - No number is given for $E$, $D$, $c_0$ or for the size of $K$ that is needed, and not how they grow with the number of places. So nothing follows yet for a given universe.
-- It is still not shown that there are states other than zero, if the places act on each other.
+- If the places act on each other, there may be no states other than zero that obey the equations of all places. The [section on such places](#if-the-places-act-on-each-other) has more.
 
 **States for which all of this is met.** If the places do not act on each other, such states can be written down. For any finite number of places, any smooth lapse, any closed and bounded set $k_0$ of positive metrics that contains a ball, and bodies with any levels of energy there are a time $T>0$ and a number $v>0$, and for every large $K$ a state that obeys the equations of Hamilton at all places. In every grid its good starts weigh together at least $v$. The starts with metrics in $k_0$ that are not good weigh together at most one hundredth of this ([Mostexample](Mostexample.lean) `example_follow`). Any other share can be chosen in place of one hundredth, and there can be a curvature that depends on the volume at the place (`sites_follow`). Nothing is assumed about these states. The size of space at each place is a wave that runs in one direction. The rules of the momentum are left out.
 
@@ -173,6 +174,48 @@ If the set of starts is given, no bound for the momenta is needed, and the time 
 If the factors stand in the order $\partial_iG_{ij}\partial_j$, this flow is what the equation without time keeps: its slopes add up to zero at every point (`flow_kept`). So this way to count comes from the equation. To call the result the share of a history is still a choice. Along each history the weight stays the same up to $1/\sqrt K$ (`sizes_kept`). The histories on the surface along which the content does not follow Schrödinger's equation with the relative error $\lambda/\sqrt K$ carry together at most $C/\lambda^2$ times the weight of the state in the layer, up to a power of $1/K$ ([Onceeach](Onceeach.lean) `once_each`).
 
 Two limits remain. The flow has a sign: a state that expands and contracts in equal parts has the flow zero, and the number of its histories is not zero. And the weight in the layer is not always bounded by the flow: a state that moves along the surface has a layer and no flow.
+
+## If the places act on each other
+
+In all of this the state has to obey an equation at each place. In relativity neighbours act on each other. Are there states then that obey the equations of all places?
+
+**On a lattice with one equation for each place: none.** Take the simplest model that has both. Each place $x$ has a size $a_x$ and a field $f_x$. A field stores energy in its differences between neighbours, and by relativity this energy counts with the factor $e^{4a_x}$ in the equation of the place $x$:
+
+$$\frac1{K^2}\Bigl(-\frac{\partial^2}{\partial a_x^2}+\frac{\partial^2}{\partial f_x^2}\Bigr)\Psi=\Bigl(U_x(a_x,f_x)+e^{4a_x}\sum_{y}(f_x-f_y)^2\Bigr)\Psi+\frac2KE_x\Psi$$
+
+where $y$ runs over the neighbours of $x$.
+
+> **No state is left.** If a continuous state obeys the equations of two neighbours, it is zero. The other places do not matter. $U_x$ can be any continuous function, and the energies $E_x$ and $E_y$ of the content only have to be continuous and to commute ([Nojoint](Nojoint.lean) `no_joint_weak`, `no_joint_gravity_weak`). Also in a region as small as one likes, the state is zero near each point with equal fields and different sizes (`no_joint_near`).
+
+The reason is short. Use the equations of two neighbours $x$ and $y$ in one order and in the other. The two results must be equal, and this leaves a third equation. With $w_x=e^{4a_x}$ it is
+
+$$(w_y-w_x)\Psi+2(f_x-f_y)\Bigl(w_y\frac{\partial}{\partial f_x}+w_x\frac{\partial}{\partial f_y}\Bigr)\Psi=0.$$
+
+Go along the line $f_x=g+w_ys$, $f_y=g+w_xs$. The equation says that $s\,\|\Psi\|^2$ does not change on it. At $s=0$ it is zero. So it is zero everywhere.
+
+**This says something about the lattice and not about space.** In space without a smallest distance this third equation is the rule for the momentum (Moncrief and Teitelboim), which a state has to obey anyway. So nothing is lost there. On a lattice it is a new condition, and the state has nothing left to obey it with. That the rules of relativity no longer fit together on a lattice is known. Lang and Schander computed by how much. The misfit goes to zero with the distance between the places. Whether there is a quantum theory of space without a smallest distance in which all equations fit together is not known.
+
+**The factor of the size matters.** If the energy of the differences does not depend on the sizes, there are infinitely many states of two places that obey both equations ([Jointstates](Jointstates.lean) `joint_solves`, `there_are`). [jointstates.py](jointstates.py) counts in exact arithmetic how many numbers can be chosen freely in such a state, up to a given order in the variables:
+
+| Two places with a size and a field each | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| Without the factor | 1 | 4 | 8 | 12 | 16 | 20 |
+| With $e^{4a_x}$, as in relativity | 0 | 0 | 1 | 1 | 1 | 5 |
+| With $e^{2a_1+2a_2}$ in both equations | 1 | 3 | 5 | 7 | 9 | 13 |
+
+The numbers that are left in the second row at higher orders come from stopping the count at the order eight. By `Nojoint` nothing is left in the end. Three places in a row with one field each have no state either, also without the factor.
+
+**One equation for all places is enough for time.** Choose a lapse $N_x$ and a shift once, and ask only that the sum $\sum_xN_x\cdot(\text{equation of }x)$ is true, with the rules for the momentum added with the shift. This is less than before, and every state that obeys all equations obeys this one too ([Onelapse](Onelapse.lean) `obeyed_one`). The places can act on each other in any way, for example with the curvature of `Latticegravity`.
+
+> **Every state of the one equation tells time.** Choose $T$, $\rho$, $\varepsilon$ and then $\eta$, as above. For all large $K$ and every state that obeys the one equation: of all starts with metrics in $k_0$ and momenta of at most $\rho$, those at which the content does not follow Schrödinger's equation with the energy $\sum NE+\sum SP$, and whose histories do not leave, weigh together at most $\varepsilon$ times the state near $k$ (`one_every`). If the momenta of the state are bounded and it is not much smaller in the region than around it, the starts that fail weigh at most $\varepsilon$ times what the good ones weigh (`one_share`). The histories are those of Arnowitt, Deser and Misner for this lapse and this shift (`same_motion`).
+
+Here only the sum of the rules has to be zero. At a single place Hamilton's rule can have any value. If the lapse is one everywhere, this value is, up to the sign, the energy of matter without pressure that rests there. So this is relativity with dust, and the time is the one that clocks carried by the dust show. Husain and Pawlowski use this time. In Hořava's theory, where the lapse depends on the time only, Mukohyama found the same dust as a constant that can be chosen. Two things are different here: the amount of dust is not fixed and can also be negative, and the rules for the momentum need not be true one by one. That this is relativity with dust is a way to read the equation and not a theorem here.
+
+This one equation has states other than zero near every point, if its coefficients are given by power series. That is the theorem of Cauchy and Kovalevskaya. It is not proved here in Lean.
+
+> **A state has one lapse only.** Let there be two places of the model above. If a state obeys the one equation for two fixed lapses that are not multiples of each other, it is zero ([Twolapses](Twolapses.lean) `one_lapse`).
+
+**What follows for time.** If neighbours act on each other and space is a lattice, a state cannot give each place a time of its own in this model. It can give one time to all places together, for a lapse that is chosen. Another lapse is another theory with other states. In relativity before quantum theory all lapses describe the same spacetime, and a lattice loses this.
 
 ## A complete example with a different age at each place
 
@@ -274,7 +317,7 @@ The square of the energy is a real effect. More energy makes the universe expand
 ## What this does not show
 
 - **Gravity is cut down.** In the main theorems it is only the size of space. Waves of gravity are weak and do not act on each other, and there are finitely many of them with finitely many quanta each. What is left out by this is larger than the error of the theorem, about $1/\sqrt K$ by counting powers. There are no clumps.
-- **The places do not act on each other in `every_place`.** That theorem describes places so large that no signal passes between them, larger than the part of space that can be seen from one point. Five of the six numbers that say how space is stretched at each place are left out, and so are the equations for the momentum at each place. If a fixed volume is cut into $N$ places, the bound grows like $N^2/K$, so nothing follows for infinitely many places. The energies at different places must not disturb each other. In `places_time` the places can act on each other in any way, but it is not shown that there are states that obey all equations, and nothing is said about more and more places.
+- **The places do not act on each other in `every_place`.** That theorem describes places so large that no signal passes between them, larger than the part of space that can be seen from one point. Five of the six numbers that say how space is stretched at each place are left out, and so are the equations for the momentum at each place. If a fixed volume is cut into $N$ places, the bound grows like $N^2/K$, so nothing follows for infinitely many places. The energies at different places must not disturb each other. In `places_time` the places can act on each other in any way, but then there may be no state other than zero that obeys all equations (`Nojoint`). With one equation for all places this does not happen, but then there is one time for all of them and not one for each. Nothing is said about more and more places.
 - **With one heavy variable the result is no surprise.** Each state is a sum of two quick waves there, and what had to be proved is the bound. With more heavy variables the answer along a history is asked for, and the theorem does not choose the history. That waves go along classical paths and have no weight where Hamilton's function is not zero is well known in the theory of wave equations. New is at most the form with a content, with any state and with all numbers bounded.
 - **Long histories in a chaotic universe.** The packet spreads, and the number $C$ then grows quickly with the length of the history.
 - **The condition at the size zero is put in.** The equation does not ask for it. A condition that acts on the content would change the content there. And all this holds for the order of the factors in which the equation has no term with $\Psi'$. Most other orders have such a term, and it is singular at the size zero. Whether general relativity can be used at all at such small sizes is not known.
@@ -323,6 +366,11 @@ That time comes out of this equation in some limit is old. What was not found in
 | Gérard, Markowich, Mauser and Poupaud 1997; Dencker 1982 | Quick waves with an inner content: where they can be, and how the content changes along the paths. Cited from memory. | The nearest mathematics to `any_time` and `any_true`, in the limit and without a content energy of this kind. |
 | Kiefer and Singh 1991, *Phys. Rev. D* 44, 1067; Halliwell 1987, *Phys. Rev. D* 36, 3626 | Schrödinger's equation with $\sum_xN_xh_x$ for one chosen quick wave; packets and Wigner functions in quantum cosmology. Cited from memory. | The equation of `places_time`. Here the state is any solution. |
 | Bahr and Dittrich 2009, [arXiv:0905.1670](https://arxiv.org/abs/0905.1670); Gambini and Pullin 2002, [arXiv:gr-qc/0108062](https://arxiv.org/abs/gr-qc/0108062) | On a lattice the equations of the places are in general not kept true in time; one way out fixes the lapse. Abstracts. | The reason for `whole_story`. |
+| Moncrief and Teitelboim 1972, [Phys. Rev. D 6, 966](https://doi.org/10.1103/PhysRevD.6.966) | If Hamilton's rule holds at every place and for every choice of the slices, the rules for the momentum follow. Abstract. | The reason why nothing is lost in space without a smallest distance. |
+| Lang and Schander 2023, [arXiv:2305.10097](https://arxiv.org/abs/2305.10097) | The rules of relativity on a lattice, before quantum theory. They no longer fit together, and the misfit is proportional to the distance of the places. The result and the conclusion were read. | The same misfit. `Nojoint` shows what it does to the states in a simple model. |
+| Husain and Pawlowski 2011, [arXiv:1108.1145](https://arxiv.org/abs/1108.1145) | Relativity with dust, in the time of the dust: the energy is the sum of Hamilton's rule over all places. Abstract. | The reading of `Onelapse` for the lapse one. |
+| Mukohyama 2009, [arXiv:0905.3563](https://arxiv.org/abs/0905.3563) | If there is no rule of Hamilton at each place but only one for all, something like dust appears as a constant of integration. Abstract. | The same, in another theory of gravity. |
+| Montesinos, Rovelli and Thiemann 1999, [arXiv:gr-qc/9901073](https://arxiv.org/abs/gr-qc/9901073) | A small model with two equations of Hamilton that fit together as in relativity, and its states. Abstract. | The equations can be made to fit, with few variables and no neighbours. |
 | Chua and Callender 2021, [arXiv:2303.14854](https://arxiv.org/abs/2303.14854) | The charge that such derivations put time in with the quick wave. Abstract. | See "What is put in by hand". |
 | Olver 1974, *Asymptotics and Special Functions* | Bounds for the error of quick waves, for single equations. Cited from memory. | The mathematics of `near`. |
 
@@ -387,11 +435,16 @@ That time comes out of this equation in some limit is old. What was not found in
 | [Mostgood.lean](Mostgood.lean) | Nearly all of a state follows Schrödinger's equation, for all starts of a grid, for any length of time and with no history given. Fifteen reports |
 | [Mostgravity.lean](Mostgravity.lean) | The same for the equations of gravity. Twelve reports |
 | [Mostexample.lean](Mostexample.lean) | States for which all hypotheses are met, and the good starts carry at least 99% of the weight that is told. Thirteen reports |
+| [Nojoint.lean](Nojoint.lean) | If neighbours act on each other with the factor of relativity, no state obeys the equations of both. Seventy-nine reports |
+| [Twolapses.lean](Twolapses.lean) | With two such places a state belongs to one lapse only. Six reports |
+| [Jointstates.lean](Jointstates.lean) | States of two places that act on each other without this factor. Thirteen reports |
+| [Onelapse.lean](Onelapse.lean) | One equation for all places: every state of it tells time. Twelve reports |
 | [Crossings.lean](Crossings.lean) | The flow of a state through a surface is the flow of its histories, and few of them fail. Fifty reports |
 | [Onceeach.lean](Onceeach.lean) | The same with histories and packets that are made and not assumed. One report |
 | [Localgravity.lean](Localgravity.lean) | States that obey the equation of gravity at every place, if the places do not act on each other. One hundred and twenty-five reports |
 | [Ownages.lean](Ownages.lean) | In such states the body at each place gets older by the lapse of its place, with nothing assumed about a history or a state. Thirty-six reports |
 | [Contained.lean](Contained.lean) | States that contain a history, with an error that is small against the answer. Forty-nine reports |
+| [jointstates.py](jointstates.py) | How many numbers are free in a state that obeys the equations of several places. Exact arithmetic |
 | [growing.py](growing.py) | The share of the starts that fail, for states that swing and for one that grows. Floating point |
 | [mostof.py](mostof.py) | Which share of a state follows Schrödinger's equation, computed for five kinds of states and three wrong laws. Floating point |
 | [packets.py](packets.py) | The answers along many histories, computed for random states with two to four heavy variables. Floating point |
