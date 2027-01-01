@@ -8,6 +8,10 @@ For a growing grid in a bounded log-area window, Theorem 8 in the short paper gi
 
 When $h\sqrt w\to0$, Theorem 11 gives the optimum probability of identifying the exact mark on a growing grid for one known history. In the same scaled units as above, cost $2\pi$ suffices for two marks. It buys about $97.84\%$ success on a long list. The [success check](checks/history_success.py) tests the profile by independent quadrature and compares exact finite Gram matrices with the Fourier bound in Section 10. These calculations use the limiting angular states.
 
+**Prescribing an entire clock state.** Section 11 of the short draft preserves every entry of the transported Gram matrix $\Gamma$ at each list size. Theorem 12 reduces the preparation and reading problem to positive matrices and one normal observation. Theorem 14 gives a particularly simple criterion for a vanishing fraction of the scale $\log(w)/h$. For each fixed positive step count $k$, the mean of $|\Gamma_{j,j+k}|$ must vanish, and this suffices for vanishing mean error. Use maxima for both the cost and the error to get the corresponding uniform test. This is about designing a compatible field record. A spectator carrying the same overlaps could leave the field unreadable.
+
+When the matrix depends only on delay, Corollary 16 gives the leading threshold using the actual finite diagonals, with no regularity condition on the sequence of matrices. [Numerical comparisons](checks/prescribed_clock.py) exercise subnormalized square-root measurements, nonuniform normal spacings, the equivalence of Fourier smoothing and random windows, isolated bad pairs, repeated records and the finite shift construction.
+
 The long draft studies what remains possible for **unknown** preparations and for different physical restrictions. A mean cost ceiling allows the vacuum, so it cannot by itself guarantee the accuracy of a deliberately engineered record. Both manuscripts are local working drafts for human review.
 
 ## Technical companion
@@ -85,6 +89,9 @@ The [theorem inventory](checks/lean.tsv) gives statements, source locations, dep
 
 | Part | Formal entry points under [ModularTime](formal/ModularTime/) | Boundary |
 | --- | --- | --- |
+| Prescribed clock state | [AreaMarkLag](formal/ModularTime/AreaMarkLag.lean), [AreaMarkLocal](formal/ModularTime/AreaMarkLocal.lean), AreaMarkBlock, AreaMarkCharge, AreaMarkPair, AreaMarkMean | The lag obstruction in (12.5) assuming the observation Gram relation, the conditional phase prices, and a simultaneous tapered reader with mean and individual error bounds. The reduction of field decisions, Gaussian overlap and sequence limits are analytic. |
+| Window realization | [AreaMarkWindow](formal/ModularTime/AreaMarkWindow.lean), AreaMarkFejer, AreaMarkBlur, AreaMarkBand | Fejér coefficients, price increase under randomization, counting pairs and the positive tapered Gram matrix. Compactness and finite quadrature are treated in the text. |
+| Square-root measurement | [AreaMarkPoint](formal/ModularTime/AreaMarkPoint.lean), AreaMarkTangent, AreaMarkColumn, AreaMarkReader, AreaMarkRoot, AreaMarkSquares, AreaMarkRotation | Montanaro's pointwise inequality, consequences for one mark and a total error bound with arbitrary nonnegative weights. |
 | Long-list accuracy | [AreaReadMixture](formal/ModularTime/AreaReadMixture.lean), [AreaReadOptimum](formal/ModularTime/AreaReadOptimum.lean), AreaReadDecision, AreaReadRange, AreaReadSupport, AreaReadWidth, AreaReadProfile | Interior and upper endpoint angular optima, explicit amplitude, supporting line in conditional price, finite-block bounds under arbitrary mixing and vanishing block remainder. The field limit, packet measurement and strict concavity argument remain in the text. |
 | Spectral bound for a finite measurement | [AreaReadOrbit](formal/ModularTime/AreaReadOrbit.lean), [AreaReadWeight](formal/ModularTime/AreaReadWeight.lean), AreaReadBlur, AreaReadFejer, AreaReadSpectrum, AreaReadCircle | Weighted bound in (10.3) for Hilbert vectors indexed by outcome and input, their spectral density, and (10.4) under the single-history Gram condition. |
 | Rigidity for a fixed grid | [AreaGridGeometry](formal/ModularTime/AreaGridGeometry.lean), [AreaGridUniform](formal/ModularTime/AreaGridUniform.lean), AreaGridSupport, AreaGridStability, AreaGridCoefficient, AreaGridRemainder | The lower bound in (7.4), all four nonnegative contributions in (7.5), equal mass at every grid point and equality of the quadrature bounds at threshold. The exact radial integral in (7.4) is in the paper. |
@@ -141,7 +148,7 @@ The Hilbert-space realization, special-function identities, measurement implemen
 The numerical checks use Python 3.12, NumPy 2.3.5 and mpmath 1.3.0. They use synthetic data only. Build the paper with Tectonic.
 
 ```sh
-for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal frontier fixed typical phases mean_access early search_band baseline contrast spread pair_response clock_roof local_response vacuum_readout known_history long_grid clock_curves history_success
+for name in design vacua calibration diameter momentum disturbance correlated shared radial simultaneous marks history clock_heat defect diagnostic clock_graph aperture normal frontier fixed typical phases mean_access early search_band baseline contrast spread pair_response clock_roof local_response vacuum_readout known_history long_grid clock_curves history_success prescribed_clock
 do
   python3 -B -Werror "papers/areal-time/checks/$name.py" || exit 1
 done
