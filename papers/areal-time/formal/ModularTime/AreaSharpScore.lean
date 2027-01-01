@@ -2,8 +2,8 @@ import ModularTime.AreaCutoff
 
 /-! Retain the unit coefficient of the excitation term. The projection
 Q is now only onto the local circular level |1,1>, with four units of
-excess per unit probability. The measured observable need not admit
-a second moment on the untruncated input. -/
+excess per unit probability. On the untruncated input, the measured
+observable may have infinite second moment. -/
 noncomputable section
 namespace ModularTime.Gowdy.Meter
 open Real Finset Pair
